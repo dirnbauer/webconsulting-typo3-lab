@@ -568,16 +568,16 @@
         },
         {
             "name": "dirnbauer/innesto",
-            "version": "1.1.1",
+            "version": "1.1.2",
             "source": {
                 "type": "git",
                 "url": "https://github.com/dirnbauer/innesto",
-                "reference": "9ed4ae86edd87a46bf19244e0b3150b9538bd140"
+                "reference": "bef39757861bcc7296a95e94ca3a2af8f930404c"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/dirnbauer/innesto/zipball/9ed4ae86edd87a46bf19244e0b3150b9538bd140",
-                "reference": "9ed4ae86edd87a46bf19244e0b3150b9538bd140",
+                "url": "https://api.github.com/repos/dirnbauer/innesto/zipball/bef39757861bcc7296a95e94ca3a2af8f930404c",
+                "reference": "bef39757861bcc7296a95e94ca3a2af8f930404c",
                 "shasum": ""
             },
             "require": {
@@ -597,6 +597,11 @@
                     "Webconsulting\\Innesto\\": "Classes/"
                 }
             },
+            "scripts": {
+                "audit:content-elements": [
+                    "php scripts/audit-content-elements.php"
+                ]
+            },
             "license": [
                 "GPL-2.0-or-later"
             ],
@@ -606,7 +611,7 @@
                 }
             ],
             "description": "Innesto — grafts shadcn/ui registry components onto TYPO3 as Desiderio-styled Content Blocks",
-            "time": "2026-06-13T08:02:31+00:00"
+            "time": "2026-06-13T08:15:15+00:00"
         },
         {
             "name": "doctrine/dbal",
