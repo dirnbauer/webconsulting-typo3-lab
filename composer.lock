@@ -12453,16 +12453,16 @@
         },
         {
             "name": "webconsulting/desiderio",
-            "version": "v4.24.4",
+            "version": "v4.25.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/dirnbauer/desiderio.git",
-                "reference": "fcc766010facfb2b110373cc7dd0b7b9428d114b"
+                "reference": "9c6ae7f875bd17d4ce19368f4d3c332bf15f3a43"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/dirnbauer/desiderio/zipball/fcc766010facfb2b110373cc7dd0b7b9428d114b",
-                "reference": "fcc766010facfb2b110373cc7dd0b7b9428d114b",
+                "url": "https://api.github.com/repos/dirnbauer/desiderio/zipball/9c6ae7f875bd17d4ce19368f4d3c332bf15f3a43",
+                "reference": "9c6ae7f875bd17d4ce19368f4d3c332bf15f3a43",
                 "shasum": ""
             },
             "require": {
@@ -12505,7 +12505,7 @@
             "extra": {
                 "typo3/cms": {
                     "extension-key": "desiderio",
-                    "version": "4.24.4",
+                    "version": "4.25.0",
                     "Package": {
                         "providesPackages": []
                     }
@@ -12556,7 +12556,7 @@
                 }
             ],
             "description": "Desiderio — shadcn/ui-inspired Fluid 5 component library, 244 Desiderio Content Blocks, and theme layer for TYPO3 14",
-            "time": "2026-10-24T04:06:20+00:00"
+            "time": "2026-10-25T10:09:22+00:00"
         },
         {
             "name": "webconsulting/docx-editor",
@@ -14159,7 +14159,7 @@
             "source": {
                 "type": "git",
                 "url": "git@gitlab.webconsulting.at:extensions/typo3-webcon-templates.git",
-                "reference": "e40a7299420c3dcd3e8e456fe5e5615ab9c2adc5"
+                "reference": "cc6b79712249bb42139bef364e02cf00dd0b18bb"
             },
             "require": {
                 "friendsoftypo3/content-blocks": "^2.4",
@@ -14175,7 +14175,11 @@
                 "phpstan/phpstan": "^2",
                 "phpunit/phpunit": "^12.4 || ^13.0",
                 "saschaegerer/phpstan-typo3": "^3.1",
+                "typo3/cms-scheduler": "^14.3",
                 "typo3/testing-framework": "^9.5"
+            },
+            "suggest": {
+                "typo3/cms-scheduler": "Runs the \"Delete old form submissions\" task (stored form submissions are deleted after 3 months); without it use webcon-templates:forms:cleanup"
             },
             "default-branch": true,
             "type": "typo3-cms-extension",
@@ -14235,7 +14239,7 @@
                 "templates",
                 "themes"
             ],
-            "time": "2026-10-25T06:21:12+00:00"
+            "time": "2026-10-25T15:51:51+00:00"
         },
         {
             "name": "webconsulting/workos-auth",
