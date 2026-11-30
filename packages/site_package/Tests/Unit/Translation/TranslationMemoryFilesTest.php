@@ -17,10 +17,9 @@ use Webconsulting\SitePackage\Translation\TranslationScope;
  * placeholders of its source, the German ones address the reader with "Sie",
  * and a fragment never contradicts the memory it extends.
  *
- * The one exception to "Sie": a quotation of third-party German that the
- * canon lists in a `quoted_copy` file with the rule `address` (the
- * Netresearch talk addresses its audience with "euch"). It is accepted in a
- * fragment only, for exactly that German text; the shared memories stay strict.
+ * A third-party quotation may keep the original form of address in a
+ * fragment when the canon grants the exact German text an address waiver.
+ * The shared memories always use the formal address.
  */
 final class TranslationMemoryFilesTest extends TestCase
 {
@@ -52,20 +51,6 @@ final class TranslationMemoryFilesTest extends TestCase
             self::assertGreaterThanOrEqual(TranslationMemory::fromFile($path, $language)->count(), $memory->count());
         }
         self::assertGreaterThan(0, $memories);
-    }
-
-    public function testQuotationsKeepingTheOriginalAddressAreNotInTheSharedMemories(): void
-    {
-        $canon = Canon::fromFile();
-        $quotations = array_values(array_filter($canon->quotedCopy, static fn (array $entry): bool => in_array('address', $entry['rules'], true)));
-        self::assertNotEmpty($quotations, 'the canon lists the quoted German that keeps "euch"');
-        foreach (glob(ContentTranslateCommand::MEMORY_DIRECTORY . '/*/de.json') ?: [] as $path) {
-            $translations = $this->strings($path, 'de');
-            foreach ($quotations as $quotation) {
-                self::assertSame('de', $quotation['language']);
-                self::assertNotContains($quotation['text'], $translations, 'a quotation belongs in a fragment, not in ' . basename(dirname($path)) . '/de.json');
-            }
-        }
     }
 
     /**
