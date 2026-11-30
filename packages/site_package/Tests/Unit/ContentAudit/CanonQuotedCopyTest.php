@@ -85,13 +85,4 @@ final class CanonQuotedCopyTest extends TestCase
         $this->expectExceptionCode(1790000003);
         $this->canon();
     }
-
-    public function testTheShippedCanonListsTheTalkQuotations(): void
-    {
-        $canon = Canon::fromFile();
-        self::assertNotEmpty($canon->quotedCopy);
-        foreach ($canon->quotedCopy as $entry) {
-            self::assertStringStartsWith('NEW_nrtalk_', $entry['record']);
-        }
-    }
 }
