@@ -19,6 +19,7 @@ use TYPO3\CMS\Core\Database\Query\QueryBuilder;
 use TYPO3\CMS\Core\DataHandling\DataHandler;
 use TYPO3\CMS\Core\Resource\File;
 use TYPO3\CMS\Core\Resource\StorageRepository;
+use TYPO3\CMS\Core\Site\Entity\Site;
 use TYPO3\CMS\Core\Site\SiteFinder;
 use TYPO3\CMS\Core\Utility\GeneralUtility;
 use Webconsulting\SitePackage\NetresearchTalk\TalkOrdering;
@@ -26,23 +27,23 @@ use Webconsulting\SitePackage\NetresearchTalk\TalkPayload;
 
 /**
  * The Netresearch talk "KI in TYPO3" (Sebastian Mendel, MTUG München,
- * 9 November 2026) as lab-owned Desiderio pages below /ai, plus a card on
+ * 9 November 2026) as one lab-owned Desiderio page below /ai, plus a card on
  * /ai and on /resources.
  *
  * Lab-owned, not part of Desiderio: the payload lives in
- * Resources/Private/Data/Content/netresearch-talk/ (one file per page).
+ * Resources/Private/Data/Content/netresearch-talk/.
  * Parents are found by slug within the Desiderio site, so the same payload
  * runs on the lab and on production. All writes go through
  * sitepackage:content:apply (DataHandler, live workspace); afterwards this
  * command links the collection items, orders the elements by their
- * `nrtalk:*` markers, keeps the hub first below /ai and puts the two cards
- * back after a Desiderio reseed removed them. A second run changes nothing.
+ * `nrtalk:*` markers, retires the old subpages with section redirects, keeps
+ * the talk first below /ai and restores the two cards after a Desiderio reseed.
  *
  *     ddev exec vendor/bin/typo3 sitepackage:seed-netresearch-talk --dry-run
  *     ddev exec vendor/bin/typo3 sitepackage:seed-netresearch-talk
  *
  * Run it after desiderio:styleguide:seed and sitepackage:films:seed, then
- * translate the touched pages (docs/content/seeding.md).
+ * translate the talk and the pages carrying its cards (docs/content/seeding.md).
  *
  * Screenshots keep their file names when they are recaptured. content:apply
  * imports a file by name only once, so this command first compares every
@@ -53,11 +54,29 @@ use Webconsulting\SitePackage\NetresearchTalk\TalkPayload;
  * modification time; the command then flushes the page caches of the pages
  * that show the file.
  */
-#[AsCommand(name: 'sitepackage:seed-netresearch-talk', description: 'Publish the Netresearch talk pages below /ai and their cards on /ai and /resources.')]
+#[AsCommand(name: 'sitepackage:seed-netresearch-talk', description: 'Publish the Netresearch talk and its cards on /ai and /resources.')]
 final class SeedNetresearchTalkCommand extends Command
 {
     public const PARENT_SLUG = '/ai';
     public const HUB_KEY = 'NEW_nrtalk_page';
+    private const TALK_SLUG = '/ai/netresearch-talk';
+    private const FORMER_SUBPAGES = [
+        'possibilities',
+        'questions-before-you-start',
+        'answers-and-limits',
+        'agent-paths',
+        'context-and-exchange',
+        'technical-details',
+        'sources-and-links',
+        'modular-ai-stack',
+    ];
+    private const FORMER_HUB_MARKERS = [
+        'nrtalk:hub:agenda',
+        'nrtalk:hub:more',
+        'nrtalk:hub:lab',
+        'nrtalk:hub:source',
+        'nrtalk:hub:next',
+    ];
 
     public function __construct(
         private readonly ConnectionPool $pool,
@@ -88,8 +107,18 @@ final class SeedNetresearchTalkCommand extends Command
             $io->error(array_merge(['The talk payload is inconsistent:'], $problems));
             return Command::FAILURE;
         }
-        $root = $this->sites->getSiteByIdentifier('desiderio')->getRootPageId();
+        $site = $this->sites->getSiteByIdentifier('desiderio');
+        $root = $site->getRootPageId();
         $parent = $this->pageWithinRoot(self::PARENT_SLUG, $root);
+        $existingHub = $this->pageWithinRootOrNull(self::TALK_SLUG, $root);
+        $legacy = $existingHub === null ? [] : $this->legacyDeleteCommands($existingHub);
+        $redirects = $this->redirectUpdates($site);
+        $io->writeln(sprintf(
+            'Consolidation: %d old subpage(s), %d old index element(s), %d redirect update(s).',
+            count($legacy['pages'] ?? []),
+            count($legacy['tt_content'] ?? []),
+            count($redirects)
+        ));
         $notices = [];
         $payload = $talk->resolve(
             $parent,
@@ -138,7 +167,13 @@ final class SeedNetresearchTalkCommand extends Command
                 $uids[(string)$key] = is_numeric($uid) ? (int)$uid : 0;
             }
             $changes = $this->finish($payload['records'], $uids, $parent, $io);
-            $io->success(sprintf('Talk in place: %d collection(s) linked, %d move(s). Translate the talk pages next (docs/content/seeding.md).', $changes['linked'], $changes['moves']));
+            if ($redirects !== []) {
+                $this->dataHandler(['sys_redirect' => $redirects], []);
+            }
+            if ($legacy !== []) {
+                $this->dataHandler([], $legacy);
+            }
+            $io->success(sprintf('Talk in place: %d collection(s) linked, %d move(s). Translate the talk and its cards next (docs/netresearch-talk.md).', $changes['linked'], $changes['moves']));
 
             return Command::SUCCESS;
         } finally {
@@ -212,16 +247,8 @@ final class SeedNetresearchTalkCommand extends Command
             $moves += $this->order('tt_content', $pageUid, $this->elements($pageUid), $wanted);
         }
 
-        // 3. Sub-pages in payload order below the hub; the hub first below /ai.
+        // 3. The talk is first below /ai.
         $hub = $uids[self::HUB_KEY] ?? 0;
-        $subPages = [];
-        foreach ($records as $record) {
-            $key = self::text($record['key'] ?? '');
-            if (($record['table'] ?? '') === 'pages' && $key !== self::HUB_KEY) {
-                $subPages[] = $uids[$key];
-            }
-        }
-        $moves += $this->order('pages', $hub, $this->children($hub), $subPages);
         $siblings = $this->children($parent);
         if (($siblings[0] ?? $hub) !== $hub) {
             $this->move('pages', $hub, $parent);
@@ -229,6 +256,67 @@ final class SeedNetresearchTalkCommand extends Command
         }
 
         return ['linked' => $linked, 'moves' => $moves];
+    }
+
+    /** @return array<string, array<int, array{delete: int}>> */
+    private function legacyDeleteCommands(int $hub): array
+    {
+        $commands = [];
+        $pages = $this->pool->getConnectionForTable('pages');
+        foreach (self::FORMER_SUBPAGES as $section) {
+            $slug = self::TALK_SLUG . '/' . $section;
+            $uids = $pages->select(['uid'], 'pages', [
+                'pid' => $hub, 'slug' => $slug, 'sys_language_uid' => 0, 'deleted' => 0, 't3ver_wsid' => 0,
+            ])->fetchFirstColumn();
+            foreach ($uids as $uid) {
+                $uid = (int)self::text($uid);
+                if ($this->children($uid) !== []) {
+                    throw new \RuntimeException('Move the child pages before retiring ' . $slug . '.', 1794000209);
+                }
+                $commands['pages'][$uid] = ['delete' => 1];
+            }
+        }
+        foreach ($this->elementRows($hub) as $row) {
+            if (in_array($row['rowDescription'], self::FORMER_HUB_MARKERS, true)) {
+                $commands['tt_content'][$row['uid']] = ['delete' => 1];
+            }
+        }
+
+        return $commands;
+    }
+
+    /** @return array<int|string, array<string, mixed>> */
+    private function redirectUpdates(Site $site): array
+    {
+        $connection = $this->pool->getConnectionForTable('sys_redirect');
+        $updates = [];
+        foreach ($site->getLanguages() as $language) {
+            $base = $language->getBase();
+            $talkPath = rtrim($base->getPath(), '/') . self::TALK_SLUG . '/';
+            $talkUrl = (string)$base->withPath($talkPath);
+            foreach (self::FORMER_SUBPAGES as $section) {
+                // A flat TYPO3 redirect also matches the path without its trailing slash.
+                $source = [
+                    'source_host' => $base->getHost() ?: '*',
+                    'source_path' => $talkPath . $section . '/',
+                ];
+                $target = $talkUrl . '#' . $section;
+                $current = $connection->select(
+                    ['uid', 'target', 'target_statuscode', 'disabled'],
+                    'sys_redirect',
+                    $source + ['deleted' => 0, 'is_regexp' => 0, 'respect_query_parameters' => 0]
+                )->fetchAssociative();
+                if ($current !== false && $current['target'] === $target
+                    && (int)$current['target_statuscode'] === 301 && (int)$current['disabled'] === 0
+                ) {
+                    continue;
+                }
+                $key = $current === false ? 'NEW_nrtalk_redirect_' . count($updates) : (int)$current['uid'];
+                $updates[$key] = $source + ['pid' => 0, 'target' => $target, 'target_statuscode' => 301, 'disabled' => 0];
+            }
+        }
+
+        return $updates;
     }
 
     /**
@@ -353,7 +441,7 @@ final class SeedNetresearchTalkCommand extends Command
     }
 
     /**
-     * @param array<string, array<int, array<string, mixed>>> $dataMap
+     * @param array<string, array<int|string, array<string, mixed>>> $dataMap
      * @param array<string, array<int, array<string, mixed>>> $commandMap
      */
     private function dataHandler(array $dataMap, array $commandMap): void

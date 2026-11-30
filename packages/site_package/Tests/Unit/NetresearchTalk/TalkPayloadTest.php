@@ -15,8 +15,8 @@ use Webconsulting\SitePackage\NetresearchTalk\TalkPayload;
 /**
  * The shipped Netresearch talk payload: consistent keys and markers, only
  * fields the Desiderio elements have, well-formed links, every image slot
- * declared, the copy canon met (quotations excepted) and the attribution on
- * every page.
+ * declared, the copy canon met (quotations excepted) and the attribution at
+ * the top of the page.
  */
 final class TalkPayloadTest extends TestCase
 {
@@ -49,10 +49,10 @@ final class TalkPayloadTest extends TestCase
         $firstOther = array_search('tt_content', $tables, true);
         self::assertIsInt($firstOther);
         self::assertSame([], array_values(array_filter(array_slice($tables, $firstOther), static fn (string $table): bool => $table === 'pages')));
-        self::assertSame(9, $firstOther, 'hub + eight pages');
+        self::assertSame(1, $firstOther, 'the talk has one page record');
     }
 
-    public function testEveryTalkPageStartsWithItsHeadingAndTheAttributionAndEndsWithTheSourceOrPager(): void
+    public function testTheTalkStartsWithItsHeadingAndAttribution(): void
     {
         $byPage = [];
         foreach (self::records() as $record) {
@@ -60,19 +60,17 @@ final class TalkPayloadTest extends TestCase
                 $byPage[(string)$record['pid']][] = (string)$record['set']['rowDescription'];
             }
         }
-        self::assertCount(9, $byPage);
-        foreach ($byPage as $page => $markers) {
-            $names = array_map(static fn (string $marker): string => (string)substr($marker, (int)strrpos($marker, ':') + 1), $markers);
-            self::assertSame(['hero', 'credit'], array_slice($names, 0, 2), $page . ' opens with its heading and the attribution');
-            self::assertContains('source', $names, $page . ' names the slide range it comes from');
-            self::assertContains(end($names), ['next', 'pager'], $page . ' ends with the way to the next page');
-        }
+        self::assertSame(['@NEW_nrtalk_page'], array_keys($byPage));
+        self::assertSame(
+            ['nrtalk:hub:hero', 'nrtalk:hub:credit'],
+            array_slice($byPage['@NEW_nrtalk_page'], 0, 2)
+        );
     }
 
     public function testTheAttributionNamesSpeakerEventAndAllFourSources(): void
     {
         $credits = array_values(array_filter(self::records(), static fn (array $record): bool => str_ends_with((string)($record['set']['rowDescription'] ?? ''), ':credit')));
-        self::assertCount(9, $credits);
+        self::assertCount(1, $credits);
         foreach ($credits as $credit) {
             self::assertSame('muted', $credit['set']['frame_class']);
             self::assertStringContainsString('Sebastian Mendel, Netresearch DTT GmbH', (string)$credit['set']['subheadline']);
@@ -85,24 +83,16 @@ final class TalkPayloadTest extends TestCase
                 'https://netresearch.github.io/modularer-ki-stack-page/',
             ], array_map(static fn (array $card): string => (string)$card['set']['link'], $cards));
         }
+        self::assertStringContainsString('Adapted for this page by webconsulting.', (string)$credits[0]['set']['subheadline']);
         $thanks = $this->record('NEW_nrtalk_hub_thanks');
-        foreach (['Content, structure and the screenshot concept are by Netresearch', 'The English translation and the page layout are by webconsulting', 'The opinions are the speaker’s'] as $statement) {
-            self::assertStringContainsString($statement, (string)$thanks['set']['content']);
-        }
+        self::assertStringContainsString('The screenshots show our own TYPO3 Lab.', (string)$thanks['set']['content']);
     }
 
-    public function testEverySourceLineLinksTheSlideRange(): void
+    public function testTheSourcesLinkDirectlyToTheTechnicalBackup(): void
     {
-        $sources = array_values(array_filter(self::records(), static fn (array $record): bool => str_ends_with((string)($record['set']['rowDescription'] ?? ''), ':source')));
-        self::assertCount(9, $sources);
-        foreach ($sources as $source) {
-            $content = (string)$source['set']['content'];
-            if ($source['key'] === 'NEW_nrtalk_stack_source') {
-                self::assertStringContainsString('https://netresearch.github.io/modularer-ki-stack-page/en/', $content);
-                continue;
-            }
-            self::assertSame(1, preg_match('#slides <a href="' . preg_quote(self::SLIDES, '#') . '\#/(\d+)">\1</a> to <a href="' . preg_quote(self::SLIDES, '#') . '\#/(\d+)">\2</a>#', $content), $content);
-        }
+        $source = $this->record('NEW_nrtalk_technical_source');
+        self::assertSame('technical-details', $source['set']['tx_desiderio_anchor']);
+        self::assertStringContainsString(self::SLIDES . '#/38', (string)$source['set']['content']);
     }
 
     public function testElementsUseOnlyFieldsAndValuesTheirContentBlockHas(): void
@@ -343,7 +333,7 @@ final class TalkPayloadTest extends TestCase
     {
         $data = json_decode((string)file_get_contents(TalkPayload::DIRECTORY . '/quoted-copy.json'), true);
         self::assertIsArray($data);
-        self::assertNotEmpty($data['entries']);
+        self::assertIsArray($data['entries']);
         foreach ($data['entries'] as $entry) {
             $record = $this->record((string)$entry['record']);
             self::assertArrayHasKey((string)$entry['field'], $record['set']);
