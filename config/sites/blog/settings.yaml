@@ -33,10 +33,9 @@ elementLibrary.hosts: 'desiderio,innesto,core'
 redirects:
   httpStatusCode: 301
 
-# No header search: the site has no search results page (EXT:blog has none,
-# and the Solr results plugin sits only on typo3-blog and desiderio), so the
-# form would post to the home page and return it unchanged (QA crawl 2026-12-05).
-desiderio.search.enabled: false
+# Header search: the search page with the Solr results plugin (WP22, seeded by
+# blog-classico/search-page.payload.json; until then the header had no search, as there was no results page).
+desiderio.search.targetPageId: '10781'
 
 # Footer tagline without words, so it reads the same in German, English and
 # Chinese (the set's default sentence is English on every language, QA crawl 2026-12-05).

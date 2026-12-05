@@ -68,6 +68,17 @@ final readonly class AiStackSeeder
      */
     public const EDITOR_CUSTOM_OPTIONS = ['tx_nrmcpagent:approve_own_changes'];
 
+    /**
+     * The Skillflow stage review the lab shows (feature page /ai/skillflow,
+     * its screenshot, the AI film): these skills review every record sent to
+     * the workspace stage, automatically (auto-run). Skills are found by name,
+     * never by uid: nr-llm gives them new uids on every re-import of a source.
+     */
+    public const REVIEW_STAGE = 'Chief editor approval';
+
+    /** @var list<string> */
+    public const REVIEW_STAGE_SKILLS = ['typo3-seo', 'typo3-accessibility', 'typo3-structured-data'];
+
     private const CHAT_SYSTEM_PROMPT = <<<'PROMPT'
 You are the TYPO3 Backend AI Chat by Netresearch (EXT:nr_mcp_agent), running in the backend of the webconsulting TYPO3 Lab: a TYPO3 14 LTS installation with several demo sites (Desiderio, Astryx, the MTUG camp site and others). You help administrators and editors inspect, operate and maintain these sites.
 
@@ -202,6 +213,7 @@ PROMPT;
 
         array_push($changes, ...$this->ensureTools($dryRun));
         array_push($changes, ...$this->ensureEditorGrants($dryRun));
+        array_push($changes, ...$this->ensureStageReview($dryRun));
         array_push($changes, ...$this->synchronizeSettings($dryRun));
 
         return $changes;
@@ -442,6 +454,78 @@ PROMPT;
         foreach (array_diff(self::EDITOR_GROUPS, $found) as $missing) {
             // A group is a rights decision; the seed never creates one.
             $changes[] = sprintf('be_groups "%s": not found, no grant (create the group in the backend if it is wanted)', $missing);
+        }
+
+        return $changes;
+    }
+
+    /**
+     * Assigns {@see self::REVIEW_STAGE_SKILLS} to the workspace stage
+     * {@see self::REVIEW_STAGE} and switches on its auto-run (EXT:skillflow's
+     * fields on sys_workspace_stage). The stage itself is a workflow decision:
+     * the seed never creates one. A skill that is missing, disabled, hidden or
+     * orphaned is reported and left out, so the stage never points at a skill
+     * nr-llm would refuse.
+     *
+     * @return list<string>
+     */
+    private function ensureStageReview(bool $dryRun): array
+    {
+        $queryBuilder = $this->connectionPool->getQueryBuilderForTable('sys_workspace_stage');
+        $queryBuilder->getRestrictions()->removeAll();
+        $stages = $queryBuilder
+            ->select('*')
+            ->from('sys_workspace_stage')
+            ->where(
+                $queryBuilder->expr()->eq('deleted', $queryBuilder->createNamedParameter(0, Connection::PARAM_INT)),
+                $queryBuilder->expr()->eq('title', $queryBuilder->createNamedParameter(self::REVIEW_STAGE)),
+            )
+            ->orderBy('uid')
+            ->executeQuery()
+            ->fetchAllAssociative();
+        if ($stages === []) {
+            return [sprintf('sys_workspace_stage "%s": not found, no stage review (create the stage in the workspace if it is wanted)', self::REVIEW_STAGE)];
+        }
+        if (count($stages) > 1) {
+            throw new \RuntimeException(sprintf('%d workspace stages are called "%s"; rename or remove the extra ones first.', count($stages), self::REVIEW_STAGE), 1795600013);
+        }
+
+        $changes = [];
+        $skillUids = [];
+        foreach (self::REVIEW_STAGE_SKILLS as $name) {
+            $skillQuery = $this->connectionPool->getQueryBuilderForTable('tx_nrllm_skill');
+            $skillQuery->getRestrictions()->removeAll();
+            $uids = $skillQuery
+                ->select('uid')
+                ->from('tx_nrllm_skill')
+                ->where(
+                    $skillQuery->expr()->eq('name', $skillQuery->createNamedParameter($name)),
+                    $skillQuery->expr()->eq('deleted', $skillQuery->createNamedParameter(0, Connection::PARAM_INT)),
+                    $skillQuery->expr()->eq('hidden', $skillQuery->createNamedParameter(0, Connection::PARAM_INT)),
+                    $skillQuery->expr()->eq('enabled', $skillQuery->createNamedParameter(1, Connection::PARAM_INT)),
+                    $skillQuery->expr()->eq('orphaned', $skillQuery->createNamedParameter(0, Connection::PARAM_INT)),
+                )
+                ->orderBy('uid')
+                ->executeQuery()
+                ->fetchFirstColumn();
+            if (count($uids) !== 1 || !is_numeric($uids[0])) {
+                $changes[] = sprintf('stage review: skill "%s" %s, left out', $name, $uids === [] ? 'is not enabled (or missing)' : 'is enabled ' . count($uids) . ' times');
+                continue;
+            }
+            $skillUids[] = (int)$uids[0];
+        }
+
+        $stage = $stages[0];
+        $stageUid = is_numeric($stage['uid'] ?? null) ? (int)$stage['uid'] : 0;
+        $differences = self::changedFields([
+            'tx_skillflow_nrllm_skills' => implode(',', $skillUids),
+            'tx_skillflow_auto_run' => $skillUids === [] ? 0 : 1,
+        ], $stage);
+        if ($differences !== []) {
+            $changes[] = sprintf('sys_workspace_stage "%s" (uid %d): update %s', self::REVIEW_STAGE, $stageUid, implode(', ', array_keys($differences)));
+            if (!$dryRun) {
+                $this->writer->update('sys_workspace_stage', $stageUid, $differences);
+            }
         }
 
         return $changes;

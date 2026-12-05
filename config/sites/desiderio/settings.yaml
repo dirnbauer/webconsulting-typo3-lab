@@ -14,6 +14,9 @@ elementLibrary.hosts: 'desiderio,innesto,core'
 
 news.pages.detail: 992
 news.pages.list: 992
+# The news list on /news sits below the section heading "Desiderio news (demo)" (h2),
+# so its item titles are h3 (the set's default, 2, fits a list right after the h1).
+desiderio.news.listHeadingLevel: 3
 
 # Success stories double as the blog section (posts live below page 987).
 plugin.tx_blog.settings.blogUid: 987

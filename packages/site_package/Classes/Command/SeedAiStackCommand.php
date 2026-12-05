@@ -24,7 +24,7 @@ use Webconsulting\SitePackage\AiStack\AiStackSeeder;
  */
 #[AsCommand(
     name: 'sitepackage:seed-ai-stack',
-    description: 'Configure the Netresearch AI chat, the Cowriter tasks, the chat tools and the editor grants (idempotent).',
+    description: 'Configure the Netresearch AI chat, the Cowriter tasks, the chat tools, the editor grants and the Skillflow stage review (idempotent).',
 )]
 final class SeedAiStackCommand extends Command
 {

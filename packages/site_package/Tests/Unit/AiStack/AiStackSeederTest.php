@@ -35,11 +35,17 @@ final class AiStackSeederTest extends TestCase
         $this->connection->executeStatement("CREATE TABLE tx_nrllm_configuration ($common, identifier TEXT, name TEXT, description TEXT, model_uid INTEGER DEFAULT 0, model_selection_mode TEXT DEFAULT '', system_prompt TEXT DEFAULT '', temperature NUMERIC DEFAULT 0.7, max_tokens INTEGER DEFAULT 0, is_active INTEGER DEFAULT 1, is_default INTEGER DEFAULT 0)");
         $this->connection->executeStatement("CREATE TABLE tx_nrllm_task ($common, identifier TEXT, name TEXT, description TEXT, category TEXT, configuration_uid INTEGER DEFAULT 0, prompt_template TEXT, input_type TEXT, output_format TEXT, is_active INTEGER DEFAULT 1, is_system INTEGER DEFAULT 0)");
         $this->connection->executeStatement('CREATE TABLE be_groups (uid INTEGER PRIMARY KEY AUTOINCREMENT, pid INTEGER DEFAULT 0, deleted INTEGER DEFAULT 0, hidden INTEGER DEFAULT 0, title TEXT, groupMods TEXT, custom_options TEXT)');
+        $this->connection->executeStatement("CREATE TABLE sys_workspace_stage (uid INTEGER PRIMARY KEY AUTOINCREMENT, pid INTEGER DEFAULT 0, deleted INTEGER DEFAULT 0, title TEXT, parentid INTEGER DEFAULT 0, tx_skillflow_nrllm_skills TEXT DEFAULT '', tx_skillflow_auto_run INTEGER DEFAULT 0)");
+        $this->connection->executeStatement("CREATE TABLE tx_nrllm_skill ($common, name TEXT, identifier TEXT, enabled INTEGER DEFAULT 0, orphaned INTEGER DEFAULT 0)");
 
         // Uids as in no particular installation: the seed must not care.
         $this->connection->executeStatement("INSERT INTO tx_nrllm_model (uid, identifier, capabilities, is_active, is_default) VALUES (31, 'image', 'image', 1, 0), (32, 'chat-only', 'chat', 1, 1), (33, 'tool-model', 'chat,tools', 1, 0), (34, 'retired', 'chat,tools', 0, 0)");
         $this->connection->executeStatement("INSERT INTO tx_nrllm_configuration (uid, identifier, name, model_uid) VALUES (77, 'content-assistant', 'Content Assistant', 32)");
         $this->connection->executeStatement("INSERT INTO be_groups (uid, title, groupMods, custom_options) VALUES (5, 'main', 'web_layout', ''), (6, 'Vault provisioning', '', '')");
+        // The stage as the lab has it (no skills), and skills whose uids follow
+        // no pattern: a re-import of the source gives them new ones.
+        $this->connection->executeStatement("INSERT INTO sys_workspace_stage (uid, title, parentid) VALUES (1, 'Chief editor approval', 1)");
+        $this->connection->executeStatement("INSERT INTO tx_nrllm_skill (uid, name, identifier, enabled, orphaned, hidden, deleted) VALUES (146, 'typo3-a11y', '2:skills/typo3-a11y/SKILL.md', 1, 0, 0, 0), (171, 'typo3-seo', '2:skills/typo3-seo/SKILL.md', 1, 0, 0, 0), (147, 'typo3-accessibility', '2:skills/typo3-accessibility/SKILL.md', 1, 0, 0, 0), (176, 'typo3-structured-data', '2:skills/typo3-structured-data/SKILL.md', 1, 0, 0, 0), (12, 'typo3-seo', '1:skills/typo3-seo/SKILL.md', 1, 0, 0, 1)");
 
         $this->writer = new SqliteRecordWriter($this->connection);
         $this->tools = new MemoryToolStates([
@@ -93,6 +99,9 @@ final class AiStackSeederTest extends TestCase
         self::assertSame('tx_nrmcpagent:approve_own_changes', $main['custom_options']);
         $vault = $this->connection->fetchAssociative('SELECT groupMods FROM be_groups WHERE uid = 6');
         self::assertSame(['groupMods' => ''], $vault, 'technical groups get nothing');
+
+        $stage = $this->connection->fetchAssociative('SELECT tx_skillflow_nrllm_skills, tx_skillflow_auto_run FROM sys_workspace_stage WHERE uid = 1');
+        self::assertSame(['tx_skillflow_nrllm_skills' => '171,147,176', 'tx_skillflow_auto_run' => 1], ['tx_skillflow_nrllm_skills' => $stage['tx_skillflow_nrllm_skills'] ?? null, 'tx_skillflow_auto_run' => (int)($stage['tx_skillflow_auto_run'] ?? 0)], 'the three review skills by name, in order, deleted duplicates ignored; auto-run on');
 
         $writes = $this->writer->writes;
         self::assertSame([], $this->seeder()->seed(false), 'a second run must report no change');
@@ -189,6 +198,26 @@ final class AiStackSeederTest extends TestCase
         } finally {
             self::assertSame(0, $this->writer->writes);
         }
+    }
+
+    public function testAStageReviewSkillThatIsNotEnabledIsReportedAndLeftOut(): void
+    {
+        $this->connection->executeStatement("UPDATE tx_nrllm_skill SET enabled = 0 WHERE uid = 147");
+
+        $changes = $this->seeder()->seed(false);
+
+        self::assertContains('stage review: skill "typo3-accessibility" is not enabled (or missing), left out', $changes);
+        self::assertSame('171,176', $this->connection->fetchOne('SELECT tx_skillflow_nrllm_skills FROM sys_workspace_stage WHERE uid = 1'));
+    }
+
+    public function testWithoutTheStageTheSeedCreatesNone(): void
+    {
+        $this->connection->executeStatement('UPDATE sys_workspace_stage SET deleted = 1');
+
+        $changes = $this->seeder()->seed(false);
+
+        self::assertContains('sys_workspace_stage "Chief editor approval": not found, no stage review (create the stage in the workspace if it is wanted)', $changes);
+        self::assertSame(1, (int)$this->connection->fetchOne('SELECT COUNT(*) FROM sys_workspace_stage'));
     }
 
     public function testChangedFieldsComparesNumbersAsNumbers(): void

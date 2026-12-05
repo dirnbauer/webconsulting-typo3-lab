@@ -13,7 +13,6 @@ plugin:
 elementLibrary.storagePid: 1026
 elementLibrary.hosts: 'desiderio,innesto,core'
 
-# No header search: the site has no search results page (EXT:blog has none,
-# and the Solr results plugin sits only on typo3-blog and desiderio), so the
-# form would post to the home page and return it unchanged (QA crawl 2026-12-05).
-desiderio.search.enabled: false
+# Header search: the search page with the Solr results plugin (WP22, seeded by
+# v14-blog/search-page.payload.json; until then the header had no search, as there was no results page).
+desiderio.search.targetPageId: '10784'
