@@ -1,0 +1,226 @@
+<?php
+
+declare(strict_types=1);
+
+namespace Webconsulting\SitePackage\Tests\Unit\DeveloperTools;
+
+use PHPUnit\Framework\Attributes\DataProvider;
+use PHPUnit\Framework\TestCase;
+use Webconsulting\SitePackage\DeveloperTools\DeveloperToolsPayload;
+use Webconsulting\SitePackage\Translation\TranslationMemory;
+
+final class DeveloperToolsPayloadTest extends TestCase
+{
+    private const ROOT = 505;
+
+    /** Fields each element type may set, besides the ones every element has. */
+    private const FIELDS = [
+        'desiderio_headerpage' => ['eyebrow', 'header', 'subheadline', 'variant'],
+        'desiderio_headersection' => ['header', 'subheadline', 'tx_desiderio_anchor', 'variant'],
+        'desiderio_textmedia' => ['header', 'content', 'shadcn_layout', 'media_rounded', 'button_link', 'button_text'],
+        'desiderio_codeblock' => ['header', 'language', 'code', 'filename'],
+        'desiderio_callout' => ['header', 'content', 'variant'],
+        'desiderio_contenthighlight' => ['header', 'content', 'variant', 'alignment', 'link', 'link_text'],
+        'desiderio_benefitcards' => ['eyebrow', 'header', 'subheadline', 'columns'],
+        'desiderio_howtosteps' => ['header', 'description'],
+        'desiderio_datatable' => ['header', 'show_header_row', 'show_caption'],
+    ];
+    private const COMMON = ['CType', 'colPos', 'hidden', 'sys_language_uid', 'rowDescription'];
+
+    private static function section(): DeveloperToolsPayload
+    {
+        return DeveloperToolsPayload::fromDirectory();
+    }
+
+    /** @return list<array<string, mixed>> */
+    private static function records(): array
+    {
+        return self::section()->payload(self::ROOT)['records'];
+    }
+
+    public function testTheSourceIsConsistent(): void
+    {
+        self::assertSame([], self::section()->problems(dirname(__DIR__, 3) . '/Resources/Public/Images/DeveloperTools'));
+    }
+
+    public function testTheSectionHasItsSevenPagesBelowOneOverview(): void
+    {
+        $pages = array_values(array_filter(self::records(), static fn (array $record): bool => $record['table'] === 'pages'));
+        self::assertSame([
+            '/developer-tools',
+            '/developer-tools/openidea-t3-idea',
+            '/developer-tools/t3-code',
+            '/developer-tools/local-models',
+            '/developer-tools/local-models/inkling-small',
+            '/developer-tools/local-models/qwen-4-35b',
+            '/developer-tools/local-models/hardware',
+        ], array_map(static fn (array $page): string => $page['set']['slug'], $pages));
+        self::assertSame(self::ROOT, $pages[0]['pid'], 'the overview sits below the site root');
+        foreach (array_slice($pages, 1) as $page) {
+            self::assertStringStartsWith('@NEW_devtools_page_', (string)$page['pid']);
+            self::assertSame(0, $page['set']['nav_hide'], 'every page is in the menu');
+        }
+        self::assertSame(['root' => ['overview'], 'overview' => ['openidea', 't3code', 'localmodels'], 'localmodels' => ['inkling', 'qwen', 'hardware']], self::section()->pageOrder());
+    }
+
+    public function testPagesComeFirstAndEveryReferenceNamesAnEarlierRecord(): void
+    {
+        $seen = [];
+        $contentStarted = false;
+        foreach (self::records() as $record) {
+            if ($record['table'] === 'pages') {
+                self::assertFalse($contentStarted, sprintf('%s comes after content', $record['key']));
+            } else {
+                $contentStarted = true;
+            }
+            $values = [$record['pid'], ...array_values($record['match']), ...array_values($record['set'])];
+            foreach ($values as $value) {
+                if (is_string($value) && str_starts_with($value, '@')) {
+                    self::assertArrayHasKey(substr($value, 1), $seen, sprintf('%s refers to %s before it exists', $record['key'], $value));
+                }
+            }
+            self::assertArrayNotHasKey($record['key'], $seen, 'keys are unique');
+            $seen[$record['key']] = true;
+        }
+    }
+
+    public function testElementsUseOnlyFieldsTheirTypeHas(): void
+    {
+        foreach (self::records() as $record) {
+            if ($record['table'] !== 'tt_content') {
+                continue;
+            }
+            $type = (string)$record['set']['CType'];
+            self::assertArrayHasKey($type, self::FIELDS, $record['key']);
+            self::assertSame([], array_diff(array_keys($record['set']), [...self::COMMON, ...self::FIELDS[$type]]), $record['key']);
+            self::assertStringStartsWith(DeveloperToolsPayload::MARKER_PREFIX, (string)$record['set']['rowDescription']);
+            if ($type === 'desiderio_codeblock') {
+                self::assertNotSame('', trim((string)$record['set']['code']), $record['key'] . ' has code');
+            }
+        }
+    }
+
+    public function testEveryPageStartsWithItsHeroAndEndsWithItsSources(): void
+    {
+        foreach (self::section()->contentOrder() as $page => $markers) {
+            self::assertSame(DeveloperToolsPayload::marker($page, 'hero'), $markers[0]);
+            self::assertSame(DeveloperToolsPayload::marker($page, 'sources'), $markers[array_key_last($markers)]);
+            self::assertSame($markers, array_values(array_unique($markers)));
+        }
+    }
+
+    public function testTheSourcesListLinksAndDatesEveryEntry(): void
+    {
+        foreach (self::records() as $record) {
+            if (!str_ends_with((string)($record['set']['rowDescription'] ?? ''), ':sources')) {
+                continue;
+            }
+            $html = (string)$record['set']['content'];
+            self::assertSame('Sources', $record['set']['header']);
+            self::assertSame(substr_count($html, '<li>'), substr_count($html, 'read on 5 December 2026'), $record['key']);
+            preg_match_all('/href="([^"]+)"/', $html, $links);
+            foreach ($links[1] as $url) {
+                self::assertMatchesRegularExpression('#^https://[a-z0-9.-]+\.[a-z]{2,}(/|$)#', html_entity_decode($url), $record['key']);
+            }
+        }
+    }
+
+    public function testTheThankYousNameWhatEachPersonPublished(): void
+    {
+        $byMarker = [];
+        foreach (self::records() as $record) {
+            $byMarker[(string)($record['set']['rowDescription'] ?? '')] = $record['set'];
+        }
+        self::assertSame('Thank you, Patrick Gaumond', $byMarker['devtools:openidea:thanks']['header']);
+        self::assertSame('https://github.com/gaumondp/t3-idea', $byMarker['devtools:openidea:thanks']['link']);
+        self::assertSame('Thank you, Theo', $byMarker['devtools:t3code:thanks']['header']);
+        self::assertSame('https://github.com/pingdotgg/t3code', $byMarker['devtools:t3code:thanks']['link']);
+        self::assertSame('Thank you, Mia', $byMarker['devtools:localmodels:thanks-mia']['header']);
+        self::assertSame('https://mia-ai.net/', $byMarker['devtools:localmodels:thanks-mia']['link']);
+    }
+
+    public function testNothingNamesTheLabOwner(): void
+    {
+        $json = (string)json_encode(self::records(), JSON_UNESCAPED_UNICODE);
+        foreach (['dirnbauer', 'Kurt', '@webconsulting.at'] as $private) {
+            self::assertStringNotContainsStringIgnoringCase($private, $json);
+        }
+    }
+
+    public function testCardGridsHaveNoOrphansAndUseIconsTheSiteRenders(): void
+    {
+        $known = ['code', 'bot', 'server', 'file-code', 'layout-grid', 'messages', 'database', 'key-round', 'users', 'git-branch', 'monitor', 'shield-check', 'sparkles', 'zap', 'layers', 'terminal'];
+        $columns = [];
+        $counts = [];
+        foreach (self::records() as $record) {
+            if (($record['set']['CType'] ?? '') === 'desiderio_benefitcards') {
+                $columns[(string)$record['key']] = (int)$record['set']['columns'];
+                $counts[(string)$record['key']] = 0;
+            }
+            if ($record['table'] === 'desiderio_icon_card_link') {
+                self::assertContains($record['set']['icon'], $known, $record['key']);
+                $parent = substr((string)$record['set']['foreign_table_parent_uid'], 1);
+                self::assertArrayHasKey($parent, $counts, $record['key']);
+                $counts[$parent]++;
+            }
+        }
+        foreach ($columns as $key => $width) {
+            self::assertSame(0, $counts[$key] % $width, sprintf('%s: %d cards in %d columns', $key, $counts[$key], $width));
+        }
+    }
+
+    public function testEveryCollectionIsLinkedToAllItsItemsInOrder(): void
+    {
+        $section = self::section();
+        $keys = [];
+        $uid = 100;
+        foreach (self::records() as $record) {
+            $keys[$record['key']] = $uid++;
+        }
+        $children = 0;
+        foreach ($section->linkPayload($keys)['records'] as $link) {
+            self::assertSame('update', $link['action']);
+            [$field, $value] = [array_key_first($link['set']), (string)reset($link['set'])];
+            $uids = array_map('intval', explode(',', $value));
+            self::assertSame($uids, array_values(array_unique($uids)), $field);
+            $sorted = $uids;
+            sort($sorted);
+            self::assertSame($sorted, $uids, 'items are linked in payload order');
+            $children += count($uids);
+        }
+        $items = array_filter(self::records(), static fn (array $record): bool => !in_array($record['table'], ['pages', 'tt_content'], true));
+        self::assertSame(count($items), $children, 'every collection item belongs to exactly one link');
+
+        $this->expectException(\RuntimeException::class);
+        $section->linkPayload([]);
+    }
+
+    /** @return iterable<string, array{string}> */
+    public static function languages(): iterable
+    {
+        foreach (DeveloperToolsPayload::LANGUAGES as $language) {
+            yield $language => [$language];
+        }
+    }
+
+    #[DataProvider('languages')]
+    public function testTheSiteMemoryTranslatesEveryTextAsTheSourceSays(string $language): void
+    {
+        $directory = dirname(__DIR__, 3) . '/Resources/Private/Data/Translations/desiderio';
+        // fromFiles also fails when a fragment contradicts the rest of the memory.
+        $memory = TranslationMemory::fromFiles($directory . '/' . $language . '.json', $language);
+        foreach (self::section()->memory($language) as $source => $translation) {
+            $found = $memory->translate($source);
+            self::assertNotNull($found, sprintf('%s: no translation for "%s"; run Build/Scripts/build-developer-tools-memory.php', $language, $source));
+            if ($translation !== $source) {
+                self::assertSame($translation, $found, sprintf('%s: "%s"', $language, $source));
+            }
+        }
+    }
+
+    public function testTheGermanTextAddressesTheReaderFormally(): void
+    {
+        $german = implode(' ', self::section()->memory('de'));
+        self::assertDoesNotMatchRegularExpression('/\b(du|dein|deine|deinen|dir|dich)\b/u', $german);
+    }
+}

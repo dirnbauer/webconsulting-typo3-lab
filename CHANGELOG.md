@@ -4,6 +4,22 @@ All notable changes to Webconsulting TYPO3 Lab are documented in this file.
 
 ## Unreleased
 
+### Developer tools section — 2026-12-05
+
+- A new first-level section "Developer tools" on the Desiderio site, after
+  "Software", in en, de, zh and hu: an overview, OpenIDEA with t3-idea (with
+  thanks to Patrick Gaumond), T3 Code (with thanks to Theo), local models
+  (runtimes, install steps per operating system, how to connect a model to the
+  coding agent, the IDE and nr-llm), Inkling Small, Qwen 4 35B, and the
+  hardware page with four machines as worked examples. Every page lists its
+  sources with the date they were read; speeds are published measurements of
+  others, with their conditions.
+- The pages come from one YAML file per page, seeded by
+  `sitepackage:seed-developer-tools`, which `ddev lab-update` runs before the
+  translation step. With the new entry, "Packages" moves into "More" in
+  English, German and Hungarian
+  (`docs/reports/2026-12-overhaul/wp10-developer-tools.md`).
+
 ### Blog post about the European Civilization Atlas — 2026-12-05
 
 - TYPO3 v14 blog: "European Civilization Atlas: Europe's public data on a hex

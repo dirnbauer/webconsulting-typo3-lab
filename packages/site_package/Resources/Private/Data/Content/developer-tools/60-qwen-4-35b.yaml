@@ -1,0 +1,413 @@
+# Qwen 4 35B (/developer-tools/local-models/qwen-4-35b). Facts read on 2026-12-05.
+key: qwen
+slug: /developer-tools/local-models/qwen-4-35b
+parent: localmodels
+title: Qwen 4 35B
+nav_title: Qwen 4 35B
+description:
+  en: 'Qwen4-35B-A3B from Alibaba’s Qwen team, run locally with Ollama, llama.cpp or MLX: licence, sizes, memory, install steps for macOS, Windows and Linux, and limits.'
+  de: 'Qwen4-35B-A3B vom Qwen-Team von Alibaba lokal mit Ollama, llama.cpp oder MLX betreiben: Lizenz, Größen, Speicher, Installationsschritte für macOS, Windows und Linux und Grenzen.'
+  zh: 用 Ollama、llama.cpp 或 MLX 在本地运行阿里巴巴 Qwen 团队的 Qwen4-35B-A3B：许可证、大小、内存、macOS、Windows 和 Linux 安装步骤以及限制。
+  hu: 'Az Alibaba Qwen-csapatának Qwen4-35B-A3B modellje helyben Ollamával, llama.cpp-vel vagy MLX-szel: licenc, méretek, memória, telepítési lépések macOS-re, Windowsra és Linuxra, korlátok.'
+abstract:
+  en: A new 35-billion-parameter open-weight model with 3 billion active that runs on a laptop with 32 GB.
+  de: Ein neues Modell mit offenen Gewichten und 35 Milliarden Parametern, davon 3 Milliarden aktiv, das auf einem Laptop mit 32 GB läuft.
+  zh: 一个新的 350 亿参数（激活 30 亿）开放权重模型，可在 32 GB 内存的笔记本上运行。
+  hu: Új, 35 milliárd paraméteres nyílt súlyú modell 3 milliárd aktív paraméterrel, amely egy 32 GB-os laptopon is fut.
+blocks:
+  - id: hero
+    type: hero
+    eyebrow:
+      en: Local model
+      de: Lokales Modell
+      zh: 本地模型
+      hu: Helyi modell
+    header: Qwen 4 35B
+    text:
+      en: Qwen4-35B-A3B, published on 3 and 4 December 2026, with a context of one million tokens. With 3 billion active parameters it is the model of this section that fits a laptop.
+      de: Qwen4-35B-A3B, veröffentlicht am 3. und 4. Dezember 2026, mit einem Kontext von einer Million Tokens. Mit 3 Milliarden aktiven Parametern ist es das Modell dieses Bereichs, das auf einen Laptop passt.
+      zh: Qwen4-35B-A3B 于 2026 年 12 月 3 日至 4 日发布，上下文长度为一百万 token。凭借 30 亿激活参数，它是本栏目中能在笔记本上运行的模型。
+      hu: A 2026. december 3–4-én megjelent Qwen4-35B-A3B egymillió tokenes kontextussal. 3 milliárd aktív paraméterével ez a szakasz laptopra is férő modellje.
+  - id: what-intro
+    type: section
+    anchor: what
+    header:
+      en: What it is
+      de: Was es ist
+      zh: 它是什么
+      hu: Mi ez
+  - id: facts
+    type: table
+    columns:
+      - en: Property
+        de: Eigenschaft
+        zh: 属性
+        hu: Tulajdonság
+      - Qwen4-35B-A3B
+    rows:
+      - - en: Maker
+          de: Hersteller
+          zh: 开发者
+          hu: Készítő
+        - en: Qwen team, Alibaba
+          de: Qwen-Team, Alibaba
+          zh: 阿里巴巴 Qwen 团队
+          hu: Qwen-csapat, Alibaba
+      - - en: Published
+          de: Veröffentlicht
+          zh: 发布
+          hu: Megjelenés
+        - en: 3 December 2026 on Hugging Face (repository created), with an FP8 version; Ollama added it on 4 December
+          de: 3. Dezember 2026 auf Hugging Face (Repository angelegt), mit einer FP8-Version; Ollama folgte am 4. Dezember
+          zh: 2026 年 12 月 3 日发布于 Hugging Face（创建仓库），同时提供 FP8 版本；Ollama 于 12 月 4 日上架
+          hu: 2026. december 3. a Hugging Face-en (tároló létrehozása), FP8-változattal; az Ollama december 4-én vette fel
+      - - en: Licence
+          de: Lizenz
+          zh: 许可
+          hu: Licenc
+        - Apache 2.0
+      - - en: Parameters
+          de: Parameter
+          zh: 参数量
+          hu: Paraméterek
+        - en: 35 billion with 3 billion active, plus a 20-billion n-gram embedding and 2 billion for multi-token prediction
+          de: 35 Milliarden, davon 3 Milliarden aktiv, plus ein N-Gramm-Embedding mit 20 Milliarden und 2 Milliarden für Multi-Token-Prediction
+          zh: 350 亿（激活 30 亿），另有 200 亿 n-gram 嵌入和 20 亿多 token 预测参数
+          hu: 35 milliárd, ebből 3 milliárd aktív, plusz 20 milliárdos n-gram beágyazás és 2 milliárd a többtokenes előrejelzéshez
+      - - en: Architecture
+          de: Architektur
+          zh: 架构
+          hu: Architektúra
+        - en: 40 layers, linear attention (Gated DeltaNet) mixed with sparse attention, 256 experts with 8 routed and 1 shared per token
+          de: 40 Schichten, lineare Attention (Gated DeltaNet) gemischt mit Sparse Attention, 256 Experten, pro Token 8 geroutete und 1 gemeinsamer
+          zh: 40 层，线性注意力（Gated DeltaNet）与稀疏注意力混合，256 个专家，每个 token 使用 8 个路由专家和 1 个共享专家
+          hu: 40 réteg, lineáris attention (Gated DeltaNet) ritka attentionnel vegyítve, 256 szakértő, tokenenként 8 irányított és 1 közös
+      - - en: Context
+          de: Kontext
+          zh: 上下文
+          hu: Kontextus
+        - en: 1,048,576 tokens natively
+          de: 1.048.576 Tokens nativ
+          zh: 原生 1,048,576 token
+          hu: natívan 1 048 576 token
+      - - en: Input
+          de: Eingabe
+          zh: 输入
+          hu: Bemenet
+        - en: Text, images and video; text out
+          de: Text, Bilder und Video; Text heraus
+          zh: 文本、图像和视频；输出文本
+          hu: Szöveg, kép és videó; szöveg ki
+      - - en: Thinking
+          de: Denkmodus
+          zh: 思考模式
+          hu: Gondolkodás
+        - en: 'reasoning_effort: xhigh, high (default), low or off'
+          de: 'reasoning_effort: xhigh, high (Standard), low oder off'
+          zh: reasoning_effort：xhigh、high（默认）、low 或 off
+          hu: 'reasoning_effort: xhigh, high (alapértelmezett), low vagy off'
+  - id: sizes-intro
+    type: section
+    anchor: sizes
+    header:
+      en: Sizes and memory
+      de: Größen und Speicher
+      zh: 大小与内存
+      hu: Méretek és memória
+    text:
+      en: The n-gram embedding is large but only looked up, not computed, so Unsloth’s files can leave it on the SSD. That is why the weights in memory are smaller than the download.
+      de: Das N-Gramm-Embedding ist groß, wird aber nur nachgeschlagen, nicht berechnet; die Dateien von Unsloth können es daher auf der SSD lassen. Deshalb sind die Gewichte im Speicher kleiner als der Download.
+      zh: n-gram 嵌入体积很大，但只用于查表、不参与计算，因此 Unsloth 的文件可以把它留在 SSD 上。这就是内存中的权重小于下载大小的原因。
+      hu: Az n-gram beágyazás nagy, de csak kikeresik, nem számolnak vele, ezért az Unsloth fájljai az SSD-n hagyhatják. Ezért kisebbek a memóriában lévő súlyok a letöltésnél.
+  - id: sizes
+    type: table
+    columns:
+      - en: Model files
+        de: Modelldateien
+        zh: 模型文件
+        hu: Modellfájlok
+      - en: Download
+        de: Download
+        zh: 下载
+        hu: Letöltés
+      - en: In memory
+        de: Im Speicher
+        zh: 占用内存
+        hu: Memóriában
+      - en: Runs with
+        de: Läuft mit
+        zh: 运行环境
+        hu: Futtató
+    rows:
+      - - Ollama qwen4 (35b-a3b, q4_K_M)
+        - 36–37 GB
+        - en: not stated
+          de: nicht angegeben
+          zh: 未注明
+          hu: nincs megadva
+        - Ollama 0.40.21+
+      - - unsloth UD-IQ3_XXS (GGUF)
+        - 28.7 GB
+        - en: 17.2 GB of weights, engram on SSD
+          de: 17,2 GB Gewichte, Engram auf der SSD
+          zh: 权重 17.2 GB，engram 放在 SSD 上
+          hu: 17,2 GB súly, engram az SSD-n
+        - llama.cpp v1.1.1+, Unsloth
+      - - unsloth UD-Q4_K_XL (GGUF)
+        - 36.2 GB
+        - en: 24.7 GB of weights, engram on SSD
+          de: 24,7 GB Gewichte, Engram auf der SSD
+          zh: 权重 24.7 GB，engram 放在 SSD 上
+          hu: 24,7 GB súly, engram az SSD-n
+        - llama.cpp v1.1.1+, Unsloth
+      - - unsloth/Qwen4-35B-A3B-MLX-4bit
+        - 34.9 GB
+        - en: 35.0 GB peak (512-token prompt)
+          de: 35,0 GB Spitze (Prompt mit 512 Tokens)
+          zh: 峰值 35.0 GB（512 token 提示）
+          hu: 35,0 GB csúcs (512 tokenes prompt)
+        - en: MLX on Apple silicon
+          de: MLX auf Apple Silicon
+          zh: Apple 芯片上的 MLX
+          hu: MLX Apple siliconon
+      - - Qwen/Qwen4-35B-A3B-FP8
+        - 60.2 GB
+        - en: not stated
+          de: nicht angegeben
+          zh: 未注明
+          hu: nincs megadva
+        - vLLM, SGLang
+      - - Qwen/Qwen4-35B-A3B (BF16)
+        - 112.8 GB
+        - en: not stated
+          de: nicht angegeben
+          zh: 未注明
+          hu: nincs megadva
+        - vLLM, SGLang, Transformers
+  - id: memory
+    type: table
+    header:
+      en: Total memory by precision (Unsloth, engram on SSD)
+      de: Gesamtspeicher je Genauigkeit (Unsloth, Engram auf der SSD)
+      zh: 各精度所需总内存（Unsloth，engram 放在 SSD 上）
+      hu: Összes memória pontosság szerint (Unsloth, engram az SSD-n)
+    columns:
+      - 1-bit
+      - 2-bit
+      - 3-bit
+      - 4-bit
+      - 5-bit
+      - 6-bit
+      - 8-bit
+    rows:
+      - - 10–11 GB
+        - 12–16 GB
+        - 17–19 GB
+        - 21–25 GB
+        - 26–28 GB
+        - 29–31 GB
+        - 41 GB
+  - id: install-intro
+    type: section
+    anchor: install
+    header:
+      en: Install and run it
+      de: Installieren und starten
+      zh: 安装与运行
+      hu: Telepítés és futtatás
+    text:
+      en: Two ways that work on macOS, Windows and Linux. The steps follow Ollama’s model page and Unsloth’s guide of 5 December 2026; we have not downloaded the model on our machines yet.
+      de: Zwei Wege, die unter macOS, Windows und Linux funktionieren. Die Schritte folgen der Modellseite von Ollama und der Anleitung von Unsloth vom 5. Dezember 2026; auf unseren Rechnern haben wir das Modell noch nicht heruntergeladen.
+      zh: 以下两种方式适用于 macOS、Windows 和 Linux。步骤依据 Ollama 的模型页面和 Unsloth 2026 年 12 月 5 日的指南；我们尚未在自己的机器上下载该模型。
+      hu: Két út, amely macOS-en, Windowson és Linuxon is működik. A lépések az Ollama modelloldalát és az Unsloth 2026. december 5-i útmutatóját követik; a modellt saját gépeinkre még nem töltöttük le.
+  - id: ollama-steps
+    type: steps
+    header:
+      en: 'With Ollama, the shortest way'
+      de: 'Mit Ollama, der kürzeste Weg'
+      zh: 使用 Ollama：最简单的方式
+      hu: 'Ollamával, a legrövidebb úton'
+    items:
+      - title:
+          en: Install Ollama 0.40.21 or later
+          de: Ollama 0.40.21 oder neuer installieren
+          zh: 安装 Ollama 0.40.21 或更高版本
+          hu: Telepítse az Ollama 0.40.21-es vagy újabb verzióját
+        text:
+          en: <p>Release 0.40.21 of 4 December 2026 is the first to announce Qwen4-35B-A3B. Install commands for each operating system are on the local models overview.</p>
+          de: <p>Release 0.40.21 vom 4. Dezember 2026 ist das erste, das Qwen4-35B-A3B ankündigt. Die Installationsbefehle je Betriebssystem stehen in der Übersicht zu lokalen Modellen.</p>
+          zh: <p>2026 年 12 月 4 日发布的 0.40.21 版是首个宣布支持 Qwen4-35B-A3B 的版本。各操作系统的安装命令见本地模型概览页。</p>
+          hu: <p>A 2026. december 4-i 0.40.21-es kiadás az első, amely bejelenti a Qwen4-35B-A3B-t. Az operációs rendszerenkénti telepítési parancsok a helyi modellek áttekintő oldalán találhatók.</p>
+      - title:
+          en: Download and start the model
+          de: Modell herunterladen und starten
+          zh: 下载并启动模型
+          hu: Töltse le és indítsa el a modellt
+        text:
+          en: <p>ollama run qwen4 downloads the default 4-bit build (36 to 37 GB) and opens a chat in the terminal. The same tag works on every operating system.</p>
+          de: <p>ollama run qwen4 lädt den 4-Bit-Standard-Build (36 bis 37 GB) und öffnet einen Chat im Terminal. Derselbe Tag funktioniert auf jedem Betriebssystem.</p>
+          zh: <p>ollama run qwen4 会下载默认的 4 位构建（36 至 37 GB），并在终端中打开聊天。同一个标签在所有操作系统上都可用。</p>
+          hu: <p>Az ollama run qwen4 letölti az alapértelmezett 4 bites buildet (36–37 GB), és csevegést nyit a terminálban. Ugyanez a tag minden operációs rendszeren működik.</p>
+      - title:
+          en: Ask a first TYPO3 question
+          de: Eine erste TYPO3-Frage stellen
+          zh: 提出第一个 TYPO3 问题
+          hu: Tegye fel az első TYPO3-kérdést
+        text:
+          en: '<p>For example: “Write a TCA column of type select with renderType selectSingle for TYPO3 14.” Check the answer against the TYPO3 documentation; a local model knows only what it learned before its cutoff.</p>'
+          de: '<p>Zum Beispiel: „Schreibe eine TCA-Spalte vom Typ select mit renderType selectSingle für TYPO3 14.“ Prüfen Sie die Antwort gegen die TYPO3-Dokumentation; ein lokales Modell weiß nur, was es vor seinem Stichtag gelernt hat.</p>'
+          zh: <p>例如：“为 TYPO3 14 编写一个 type 为 select、renderType 为 selectSingle 的 TCA 字段。”请对照 TYPO3 文档检查答案；本地模型只知道它在训练截止日期之前学到的内容。</p>
+          hu: '<p>Például: „Írj egy select típusú TCA-oszlopot selectSingle renderType-pal TYPO3 14-hez.” Vesse össze a választ a TYPO3-dokumentációval; egy helyi modell csak azt tudja, amit a tudás-határideje előtt megtanult.</p>'
+  - id: ollama-code
+    type: code
+    header:
+      en: Ollama, on macOS, Windows or Linux
+      de: Ollama unter macOS, Windows oder Linux
+      zh: Ollama（macOS、Windows 或 Linux）
+      hu: Ollama macOS-en, Windowson vagy Linuxon
+    language: Bash
+    code: ollama run qwen4
+  - id: llamacpp-text
+    type: text
+    header:
+      en: With llama.cpp v1.1.1 or later
+      de: Mit llama.cpp v1.1.1 oder neuer
+      zh: 使用 llama.cpp v1.1.1 或更高版本
+      hu: llama.cpp v1.1.1-gyel vagy újabbal
+    html:
+      en: <p>Qwen 4 support was merged into llama.cpp on 3 December 2026 (pull request 33626) and is part of release v1.1.1 of 4 December 2026; v1.1.0 does not have it. Install llama.cpp with Homebrew or winget as shown on the overview, then start the server below. It downloads the 4-bit Unsloth build with -hf and keeps the n-gram embedding on the SSD. The flags are those of Unsloth’s guide for the thinking mode.</p>
+      de: <p>Die Unterstützung für Qwen 4 kam am 3. Dezember 2026 in llama.cpp (Pull Request 33626) und ist Teil von Release v1.1.1 vom 4. Dezember 2026; v1.1.0 hat sie nicht. Installieren Sie llama.cpp mit Homebrew oder winget wie in der Übersicht gezeigt und starten Sie dann den Server unten. Er lädt mit -hf den 4-Bit-Build von Unsloth und lässt das N-Gramm-Embedding auf der SSD. Die Parameter sind die der Unsloth-Anleitung für den Denkmodus.</p>
+      zh: <p>Qwen 4 支持于 2026 年 12 月 3 日合并进 llama.cpp（pull request 33626），并包含在 2026 年 12 月 4 日发布的 v1.1.1 中；v1.1.0 不包含。请按概览页所示用 Homebrew 或 winget 安装 llama.cpp，然后启动下面的服务器。它通过 -hf 下载 Unsloth 的 4 位构建，并把 n-gram 嵌入留在 SSD 上。参数取自 Unsloth 指南中的思考模式设置。</p>
+      hu: <p>A Qwen 4 támogatása 2026. december 3-án került a llama.cpp-be (33626-os pull request), és a 2026. december 4-i v1.1.1-es kiadás része; a v1.1.0-ban nincs benne. Telepítse a llama.cpp-t Homebrew-val vagy winget-tel az áttekintő oldal szerint, majd indítsa el az alábbi szervert. Az -hf kapcsolóval letölti az Unsloth 4 bites buildjét, és az SSD-n hagyja az n-gram beágyazást. A kapcsolók az Unsloth útmutatójának gondolkodási módhoz tartozó beállításai.</p>
+  - id: llamacpp-code
+    type: code
+    header:
+      en: llama-server with the Unsloth 4-bit build (thinking mode)
+      de: llama-server mit dem 4-Bit-Build von Unsloth (Denkmodus)
+      zh: 使用 Unsloth 4 位构建运行 llama-server（思考模式）
+      hu: llama-server az Unsloth 4 bites buildjével (gondolkodási mód)
+    language: Bash
+    code: |-
+      llama-server \
+          -hf unsloth/Qwen4-35B-A3B-GGUF:UD-Q4_K_XL \
+          --load-mode mmap --lazy-mode on -ot per_layer_token_embd=CPU \
+          --temp 1.0 --top-p 0.95 --top-k 20 --min-p 0.0
+  - id: settings
+    type: callout
+    variant: info
+    html:
+      en: '<p><strong>Recommended settings from the model card.</strong> Thinking mode: temperature 1.0, top_p 0.95, top_k 20, min_p 0. Without thinking: temperature 0.7, top_p 0.8, top_k 20, presence_penalty 1.5. Unsloth found that the smallest quantisations sometimes loop and recommends min_p 0.01 with presence_penalty 1.5 for them.</p>'
+      de: '<p><strong>Empfohlene Einstellungen laut Model Card.</strong> Denkmodus: Temperatur 1,0, top_p 0,95, top_k 20, min_p 0. Ohne Denken: Temperatur 0,7, top_p 0,8, top_k 20, presence_penalty 1,5. Unsloth hat beobachtet, dass die kleinsten Quantisierungen manchmal in Schleifen geraten, und empfiehlt für sie min_p 0,01 mit presence_penalty 1,5.</p>'
+      zh: '<p><strong>模型卡推荐的设置。</strong>思考模式：temperature 1.0、top_p 0.95、top_k 20、min_p 0。非思考模式：temperature 0.7、top_p 0.8、top_k 20、presence_penalty 1.5。Unsloth 发现最小的量化版本有时会陷入循环，建议对它们使用 min_p 0.01 和 presence_penalty 1.5。</p>'
+      hu: '<p><strong>A modellkártya ajánlott beállításai.</strong> Gondolkodási mód: temperature 1,0, top_p 0,95, top_k 20, min_p 0. Gondolkodás nélkül: temperature 0,7, top_p 0,8, top_k 20, presence_penalty 1,5. Az Unsloth azt tapasztalta, hogy a legkisebb kvantálások néha hurokba kerülnek, és ezekhez min_p 0,01-et javasol presence_penalty 1,5 mellett.</p>'
+  - id: speed-intro
+    type: section
+    anchor: speed
+    header:
+      en: Published speeds
+      de: Veröffentlichte Geschwindigkeiten
+      zh: 已公布的速度
+      hu: Közzétett sebességek
+    text:
+      en: Measured by Unsloth on a MacBook Pro with M5 Max and 128 GB, not by us. Our own numbers follow on the hardware page.
+      de: Gemessen von Unsloth auf einem MacBook Pro mit M5 Max und 128 GB, nicht von uns. Unsere eigenen Werte folgen auf der Hardware-Seite.
+      zh: 以下数据由 Unsloth 在配备 M5 Max 和 128 GB 内存的 MacBook Pro 上测得，并非我们的测量。我们自己的数据稍后在硬件页补充。
+      hu: Az Unsloth mérte egy M5 Maxos, 128 GB-os MacBook Prón, nem mi. Saját számaink a hardveroldalon következnek.
+  - id: speed
+    type: table
+    columns:
+      - en: Setup
+        de: Aufbau
+        zh: 配置
+        hu: Beállítás
+      - en: Writing speed
+        de: Schreibgeschwindigkeit
+        zh: 生成速度
+        hu: Írási sebesség
+      - en: Conditions
+        de: Bedingungen
+        zh: 条件
+        hu: Feltételek
+    rows:
+      - - en: MLX 4-bit (Unsloth), mlx 0.32.5
+          de: MLX 4 Bit (Unsloth), mlx 0.32.5
+          zh: MLX 4 位（Unsloth），mlx 0.32.5
+          hu: MLX 4 bit (Unsloth), mlx 0.32.5
+        - en: 75 tokens/s
+          de: 75 Tokens/s
+          zh: 75 token/秒
+          hu: 75 token/s
+        - en: 512-token prompt, 128 tokens generated, 35.0 GB peak memory
+          de: Prompt mit 512 Tokens, 128 erzeugte Tokens, 35,0 GB Spitzenspeicher
+          zh: 512 token 提示，生成 128 token，峰值内存 35.0 GB
+          hu: 512 tokenes prompt, 128 generált token, 35,0 GB csúcsmemória
+      - - en: MLX 4-bit (Unsloth), mlx 0.32.5
+          de: MLX 4 Bit (Unsloth), mlx 0.32.5
+          zh: MLX 4 位（Unsloth），mlx 0.32.5
+          hu: MLX 4 bit (Unsloth), mlx 0.32.5
+        - en: 69 tokens/s
+          de: 69 Tokens/s
+          zh: 69 token/秒
+          hu: 69 token/s
+        - en: 4,096-token prompt, 36.2 GB peak memory
+          de: Prompt mit 4.096 Tokens, 36,2 GB Spitzenspeicher
+          zh: 4,096 token 提示，峰值内存 36.2 GB
+          hu: 4096 tokenes prompt, 36,2 GB csúcsmemória
+      - - llama.cpp, UD-Q4_K_XL
+        - en: 91.2 tokens/s
+          de: 91,2 Tokens/s
+          zh: 91.2 token/秒
+          hu: 91,2 token/s
+        - en: greedy, thinking off, no draft
+          de: Greedy, Denken aus, ohne Entwurf
+          zh: 贪婪解码，关闭思考，无草稿
+          hu: greedy, gondolkodás ki, vázlat nélkül
+      - - en: llama.cpp, UD-Q4_K_XL, with MTP
+          de: llama.cpp, UD-Q4_K_XL, mit MTP
+          zh: llama.cpp，UD-Q4_K_XL，启用 MTP
+          hu: llama.cpp, UD-Q4_K_XL, MTP-vel
+        - en: 118.5 tokens/s on code
+          de: 118,5 Tokens/s bei Code
+          zh: 代码场景 118.5 token/秒
+          hu: 118,5 token/s kódon
+        - en: built-in multi-token prediction head, draft depth 1
+          de: eingebauter Kopf für Multi-Token-Prediction, Entwurfstiefe 1
+          zh: 内置多 token 预测头，草稿深度 1
+          hu: beépített többtokenes előrejelző fej, 1-es vázlatmélység
+  - id: typo3
+    type: callout
+    variant: note
+    html:
+      en: '<p><strong>On TYPO3 tasks.</strong> We have not measured Qwen 4 35B on TYPO3 work yet. The first tests will be TCA and TypoScript questions with known answers, Fluid template fixes and German–English translations of seeded content, and the results will be published here with the prompts.</p>'
+      de: '<p><strong>Bei TYPO3-Aufgaben.</strong> Qwen 4 35B haben wir noch nicht an TYPO3-Arbeit gemessen. Die ersten Tests werden TCA- und TypoScript-Fragen mit bekannten Antworten, Korrekturen an Fluid-Templates und Übersetzungen von Seed-Inhalten zwischen Deutsch und Englisch sein; die Ergebnisse veröffentlichen wir hier mit den Prompts.</p>'
+      zh: '<p><strong>在 TYPO3 任务上的表现。</strong>我们尚未在 TYPO3 工作中测量 Qwen 4 35B。首批测试将包括有标准答案的 TCA 和 TypoScript 问题、Fluid 模板修复，以及种子内容的德英互译，结果会连同提示词一起在此公布。</p>'
+      hu: '<p><strong>TYPO3-feladatokon.</strong> A Qwen 4 35B-t még nem mértük TYPO3-munkán. Az első tesztek ismert válaszú TCA- és TypoScript-kérdések, Fluid-sablonjavítások és seedelt tartalmak német–angol fordításai lesznek; az eredményeket a promptokkal együtt itt tesszük közzé.</p>'
+  - id: limits
+    type: callout
+    variant: warning
+    html:
+      en: '<p><strong>Limits.</strong> The model was published on 3 December 2026: runtimes are still adding support, and instructions change from version to version. The model card recommends Qwen’s own tokenizer implementation, which needs trust_remote_code; the Jinja chat template is included only for compatibility and can produce different token IDs. Long agent tasks need generous output limits: the card suggests up to 262,144 tokens for reasoning.</p>'
+      de: '<p><strong>Grenzen.</strong> Das Modell erschien am 3. Dezember 2026: Laufzeiten ergänzen die Unterstützung noch, und Anleitungen ändern sich von Version zu Version. Die Model Card empfiehlt die eigene Tokenizer-Implementierung von Qwen, die trust_remote_code braucht; das Jinja-Chat-Template liegt nur zur Kompatibilität bei und kann andere Token-IDs erzeugen. Lange Agenten-Aufgaben brauchen großzügige Ausgabegrenzen: Die Card nennt bis zu 262.144 Tokens für das Denken.</p>'
+      zh: '<p><strong>限制。</strong>该模型于 2026 年 12 月 3 日发布：各运行环境仍在补充支持，安装说明也随版本变化。模型卡推荐使用 Qwen 自己的分词器实现，需要 trust_remote_code；附带的 Jinja 聊天模板仅为兼容而提供，可能生成不同的 token ID。长时间的智能体任务需要宽松的输出上限：模型卡建议推理部分最多 262,144 token。</p>'
+      hu: '<p><strong>Korlátok.</strong> A modell 2026. december 3-án jelent meg: a futtatókörnyezetek még most adják hozzá a támogatást, és az útmutatók verzióról verzióra változnak. A modellkártya a Qwen saját tokenizáló-implementációját ajánlja, amelyhez trust_remote_code kell; a Jinja csevegősablon csak a kompatibilitás miatt van mellékelve, és eltérő tokenazonosítókat adhat. A hosszú ágensfeladatokhoz bőséges kimeneti korlát kell: a kártya a gondolkodáshoz legfeljebb 262 144 tokent javasol.</p>'
+  - id: sources
+    type: sources
+    items:
+      - title: Qwen4-35B-A3B model card (Qwen/Qwen4-35B-A3B)
+        url: https://huggingface.co/Qwen/Qwen4-35B-A3B
+      - title: Qwen4-35B-A3B-FP8 (file sizes)
+        url: https://huggingface.co/Qwen/Qwen4-35B-A3B-FP8
+      - title: 'Hugging Face blog: Welcome Qwen 4'
+        url: https://huggingface.co/blog/qwen4
+      - title: Ollama qwen4 model page and tags
+        url: https://ollama.com/library/qwen4/tags
+      - title: Ollama release 0.40.21 (2026-12-04)
+        url: https://github.com/ollama/ollama/releases/tag/v0.40.21
+      - title: 'Unsloth: Qwen4 35B-A3B, how to run locally'
+        url: https://unsloth.ai/docs/models/qwen4
+      - title: unsloth/Qwen4-35B-A3B-GGUF (file sizes)
+        url: https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF
+      - title: llama.cpp pull request 33626 (model qwen4, merged 2026-12-03) and release v1.1.1
+        url: https://github.com/ggml-org/llama.cpp/releases/tag/v1.1.1
+      - title: TensorFold release 1.3.10 (Qwen4-35B-A3B pack)
+        url: https://github.com/ashhart/TensorFold/releases/tag/v1.3.10

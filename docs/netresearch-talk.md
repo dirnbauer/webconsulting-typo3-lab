@@ -5,10 +5,10 @@ Anforderungen** at the **MTUG – TYPO3 User Group München** on 9 November 2026
 Lab adapts the talk as one page at `/ai/netresearch-talk/` in English, German,
 Chinese and Hungarian.
 
-- [Original slides](https://netresearch.github.io/modularer-ki-stack-page/vortraege/mtug-2026-11-09/)
-- [Slides as PDF](https://netresearch.github.io/modularer-ki-stack-page/vortraege/mtug-2026-11-09/MTUG-KI-in-TYPO3.pdf)
-- [Source repository](https://github.com/netresearch/modularer-ki-stack-page)
-- [Modular AI stack](https://netresearch.github.io/modularer-ki-stack-page/)
+- [Original slides](https://lufox-digital.github.io/modularer-ki-stack-page/vortraege/mtug-2026-11-09/)
+- [Slides as PDF](https://lufox-digital.github.io/modularer-ki-stack-page/vortraege/mtug-2026-11-09/MTUG-KI-in-TYPO3.pdf)
+- [Source repository](https://github.com/lufox-digital/modularer-ki-stack-page)
+- [Modular AI stack](https://lufox-digital.github.io/modularer-ki-stack-page/)
 
 ## Page and former URLs
 

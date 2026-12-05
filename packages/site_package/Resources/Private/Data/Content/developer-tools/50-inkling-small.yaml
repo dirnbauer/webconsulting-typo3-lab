@@ -1,0 +1,333 @@
+# Inkling Small (/developer-tools/local-models/inkling-small). Facts read on 2026-12-05.
+key: inkling
+slug: /developer-tools/local-models/inkling-small
+parent: localmodels
+title: Inkling Small
+nav_title: Inkling Small
+description:
+  en: 'Inkling Small by Thinking Machines Lab, run locally: licence, sizes and quantisations, memory needs, install steps for macOS, Windows and Linux, and limits.'
+  de: 'Inkling Small von Thinking Machines Lab lokal betreiben: Lizenz, Größen und Quantisierungen, Speicherbedarf, Installationsschritte für macOS, Windows und Linux und Grenzen.'
+  zh: 在本地运行 Thinking Machines Lab 的 Inkling Small：许可证、大小与量化、内存需求、macOS、Windows 和 Linux 安装步骤以及限制。
+  hu: 'A Thinking Machines Lab Inkling Small modelljének helyi futtatása: licenc, méretek és kvantálások, memóriaigény, telepítési lépések macOS-re, Windowsra és Linuxra, korlátok.'
+abstract:
+  en: A 276-billion-parameter open-weight model with 12 billion active, for a Mac Studio or two DGX Sparks.
+  de: Ein Modell mit offenen Gewichten und 276 Milliarden Parametern, davon 12 Milliarden aktiv, für ein Mac Studio oder zwei DGX Spark.
+  zh: 一个 2760 亿参数（激活 120 亿）的开放权重模型，适合 Mac Studio 或两台 DGX Spark。
+  hu: 276 milliárd paraméteres, nyílt súlyú modell 12 milliárd aktív paraméterrel, Mac Studióhoz vagy két DGX Sparkhoz.
+blocks:
+  - id: hero
+    type: hero
+    eyebrow:
+      en: Local model
+      de: Lokales Modell
+      zh: 本地模型
+      hu: Helyi modell
+    header: Inkling Small
+    text:
+      en: Thinking Machines Lab’s efficient open-weight model. Large for a desk, but within reach of a Mac Studio with 256 GB or two DGX Sparks.
+      de: Das effiziente Modell mit offenen Gewichten von Thinking Machines Lab. Groß für einen Schreibtisch, aber in Reichweite eines Mac Studio mit 256 GB oder zweier DGX Spark.
+      zh: Thinking Machines Lab 推出的高效开放权重模型。对桌面设备来说体量很大，但 256 GB 的 Mac Studio 或两台 DGX Spark 可以运行。
+      hu: A Thinking Machines Lab hatékony, nyílt súlyú modellje. Asztali gépnek nagy, de egy 256 GB-os Mac Studio vagy két DGX Spark elbírja.
+  - id: what-intro
+    type: section
+    anchor: what
+    header:
+      en: What it is
+      de: Was es ist
+      zh: 它是什么
+      hu: Mi ez
+  - id: facts
+    type: table
+    columns:
+      - en: Property
+        de: Eigenschaft
+        zh: 属性
+        hu: Tulajdonság
+      - en: Inkling Small
+        de: Inkling Small
+        zh: Inkling Small
+        hu: Inkling Small
+    rows:
+      - - en: Maker
+          de: Hersteller
+          zh: 开发者
+          hu: Készítő
+        - Thinking Machines Lab
+      - - en: Published
+          de: Veröffentlicht
+          zh: 发布
+          hu: Megjelenés
+        - en: End of July 2026 on Hugging Face
+          de: Ende Juli 2026 auf Hugging Face
+          zh: 2026 年 7 月底发布于 Hugging Face
+          hu: 2026. július végén a Hugging Face-en
+      - - en: Licence
+          de: Lizenz
+          zh: 许可
+          hu: Licenc
+        - en: Apache 2.0, with Thinking Machines’ acceptable use policy
+          de: Apache 2.0, mit der Nutzungsrichtlinie von Thinking Machines
+          zh: Apache 2.0，并附 Thinking Machines 的可接受使用政策
+          hu: Apache 2.0, a Thinking Machines elfogadható használati szabályzatával
+      - - en: Parameters
+          de: Parameter
+          zh: 参数量
+          hu: Paraméterek
+        - en: 276 billion in total, 12 billion active per token
+          de: 276 Milliarden insgesamt, 12 Milliarden aktiv pro Token
+          zh: 共 2760 亿，每个 token 激活 120 亿
+          hu: összesen 276 milliárd, tokenenként 12 milliárd aktív
+      - - en: Architecture
+          de: Architektur
+          zh: 架构
+          hu: Architektúra
+        - en: 42-layer mixture of experts, 6 of 256 experts plus 2 shared per token, local and global attention
+          de: Mixture of Experts mit 42 Schichten, pro Token 6 von 256 Experten plus 2 gemeinsame, lokale und globale Attention
+          zh: 42 层混合专家模型，每个 token 使用 256 个专家中的 6 个外加 2 个共享专家，局部与全局注意力结合
+          hu: 42 rétegű mixture of experts, tokenenként 256 szakértőből 6 plusz 2 közös, helyi és globális attention
+      - - en: Input and output
+          de: Eingabe und Ausgabe
+          zh: 输入与输出
+          hu: Bemenet és kimenet
+        - en: Text, images and audio in; text out
+          de: Text, Bilder und Audio hinein; Text heraus
+          zh: 输入文本、图像和音频；输出文本
+          hu: Szöveg, kép és hang be; szöveg ki
+      - - en: Context
+          de: Kontext
+          zh: 上下文
+          hu: Kontextus
+        - en: 1 million tokens, according to Unsloth’s guide
+          de: 1 Million Tokens laut Unsloth-Anleitung
+          zh: 据 Unsloth 指南为 100 万 token
+          hu: 1 millió token az Unsloth útmutatója szerint
+  - id: family
+    type: callout
+    variant: info
+    html:
+      en: '<p><strong>Inkling Small, Inkling 2 Small and Inkling 2 Mini.</strong> Thinking Machines Lab has since published two newer models. Inkling 2 Small (November 2026) is larger: its NVFP4 checkpoint needs at least 500 GB of graphics memory, which is data-centre hardware. Inkling 2 Mini (26 billion parameters, 5.4 billion active, a checkpoint of about 20 GB) runs on Apple silicon with 32 GB or more and on one DGX Spark. This page is about Inkling Small; the hardware page shows where the others fit.</p>'
+      de: '<p><strong>Inkling Small, Inkling 2 Small und Inkling 2 Mini.</strong> Thinking Machines Lab hat seitdem zwei neuere Modelle veröffentlicht. Inkling 2 Small (November 2026) ist größer: Sein NVFP4-Checkpoint braucht mindestens 500 GB Grafikspeicher, also Rechenzentrums-Hardware. Inkling 2 Mini (26 Milliarden Parameter, 5,4 Milliarden aktiv, ein Checkpoint von etwa 20 GB) läuft auf Apple Silicon ab 32 GB und auf einem DGX Spark. Diese Seite behandelt Inkling Small; die Hardware-Seite zeigt, wo die anderen passen.</p>'
+      zh: '<p><strong>Inkling Small、Inkling 2 Small 与 Inkling 2 Mini。</strong>Thinking Machines Lab 之后又发布了两个新模型。Inkling 2 Small（2026 年 11 月）更大：其 NVFP4 检查点至少需要 500 GB 显存，属于数据中心级硬件。Inkling 2 Mini（260 亿参数，激活 54 亿，检查点约 20 GB）可在 32 GB 及以上的 Apple 芯片设备和一台 DGX Spark 上运行。本页介绍 Inkling Small；硬件页说明其他模型适合哪些机器。</p>'
+      hu: '<p><strong>Inkling Small, Inkling 2 Small és Inkling 2 Mini.</strong> A Thinking Machines Lab azóta két újabb modellt adott ki. Az Inkling 2 Small (2026. november) nagyobb: NVFP4-checkpointjához legalább 500 GB grafikus memória kell, ami adatközponti hardver. Az Inkling 2 Mini (26 milliárd paraméter, 5,4 milliárd aktív, körülbelül 20 GB-os checkpoint) 32 GB-os vagy nagyobb Apple siliconon és egy DGX Sparkon fut. Ez az oldal az Inkling Smallról szól; a hardveroldal megmutatja, hová férnek a többiek.</p>'
+  - id: sizes-intro
+    type: section
+    anchor: sizes
+    header:
+      en: Sizes and quantisations
+      de: Größen und Quantisierungen
+      zh: 大小与量化
+      hu: Méretek és kvantálások
+    text:
+      en: Download sizes as listed on Hugging Face on 5 December 2026, and the total memory Unsloth gives for each precision. Plan for more memory than the file is large.
+      de: Download-Größen laut Hugging Face am 5. Dezember 2026 und der Gesamtspeicher, den Unsloth je Genauigkeit angibt. Planen Sie mehr Speicher ein, als die Datei groß ist.
+      zh: 下载大小为 2026 年 12 月 5 日 Hugging Face 上的数据，总内存为 Unsloth 针对各精度给出的数值。请预留比文件更大的内存。
+      hu: A letöltési méretek a Hugging Face 2026. december 5-i adatai, az összes memória pedig az Unsloth által pontosságonként megadott érték. Tervezzen több memóriával, mint amekkora a fájl.
+  - id: sizes
+    type: table
+    columns:
+      - en: Model files
+        de: Modelldateien
+        zh: 模型文件
+        hu: Modellfájlok
+      - en: File format
+        de: Dateiformat
+        zh: 文件格式
+        hu: Fájlformátum
+      - en: Download
+        de: Download
+        zh: 下载
+        hu: Letöltés
+      - en: Runs with
+        de: Läuft mit
+        zh: 运行环境
+        hu: Futtató
+    rows:
+      - - thinkingmachines/Inkling-Small
+        - BF16
+        - 531.9 GB
+        - vLLM, SGLang
+      - - thinkingmachines/Inkling-Small-NVFP4
+        - en: NVFP4 (4-bit experts)
+          de: NVFP4 (Experten mit 4 Bit)
+          zh: NVFP4（专家层 4 位）
+          hu: NVFP4 (4 bites szakértők)
+        - 170.8 GB
+        - en: SGLang, vLLM; MLX according to the mlx-community card
+          de: SGLang, vLLM; MLX laut mlx-community-Card
+          zh: SGLang、vLLM；据 mlx-community 模型卡也可用 MLX
+          hu: SGLang, vLLM; az mlx-community kártyája szerint MLX is
+      - - mlx-community/Inkling-Small-mxfp4
+        - MXFP4
+        - 140.3 GB
+        - en: mlx-vlm on Apple silicon
+          de: mlx-vlm auf Apple Silicon
+          zh: Apple 芯片上的 mlx-vlm
+          hu: mlx-vlm Apple siliconon
+      - - unsloth/Inkling-Small-GGUF UD-Q4_K_XL
+        - en: GGUF, 4 bits
+          de: GGUF, 4 Bit
+          zh: GGUF，4 位
+          hu: GGUF, 4 bit
+        - 163.3 GB
+        - en: llama.cpp with pull request 25731, Unsloth
+          de: llama.cpp mit Pull Request 25731, Unsloth
+          zh: 带 pull request 25731 的 llama.cpp、Unsloth
+          hu: llama.cpp a 25731-es pull requesttel, Unsloth
+      - - unsloth/Inkling-Small-GGUF UD-Q2_K_XL
+        - en: GGUF, 2 bits
+          de: GGUF, 2 Bit
+          zh: GGUF，2 位
+          hu: GGUF, 2 bit
+        - 87.9 GB
+        - en: llama.cpp with pull request 25731, Unsloth
+          de: llama.cpp mit Pull Request 25731, Unsloth
+          zh: 带 pull request 25731 的 llama.cpp、Unsloth
+          hu: llama.cpp a 25731-es pull requesttel, Unsloth
+      - - unsloth/Inkling-Small-GGUF UD-IQ1_S
+        - en: GGUF, about 1 bit
+          de: GGUF, etwa 1 Bit
+          zh: GGUF，约 1 位
+          hu: GGUF, nagyjából 1 bit
+        - 74.8 GB
+        - en: llama.cpp with pull request 25731, Unsloth
+          de: llama.cpp mit Pull Request 25731, Unsloth
+          zh: 带 pull request 25731 的 llama.cpp、Unsloth
+          hu: llama.cpp a 25731-es pull requesttel, Unsloth
+  - id: memory
+    type: table
+    header:
+      en: Total memory by precision (Unsloth)
+      de: Gesamtspeicher je Genauigkeit (Unsloth)
+      zh: 各精度所需总内存（Unsloth）
+      hu: Összes memória pontosság szerint (Unsloth)
+    columns:
+      - 2-bit
+      - 3-bit
+      - 4-bit
+      - 6/8-bit
+      - BF16
+    rows:
+      - - 89 GB
+        - 128 GB
+        - 132–170 GB
+        - 256 GB
+        - 543 GB
+  - id: install-intro
+    type: section
+    anchor: install
+    header:
+      en: Install and run it
+      de: Installieren und starten
+      zh: 安装与运行
+      hu: Telepítés és futtatás
+    text:
+      en: 'We have not run Inkling Small ourselves yet. The steps follow the vendors’ documentation and Mia’s recipe as of 5 December 2026. Download only once you are sure the machine has the memory: the files are 75 to 532 GB.'
+      de: 'Wir haben Inkling Small noch nicht selbst betrieben. Die Schritte folgen der Dokumentation der Hersteller und Mias Rezept mit Stand 5. Dezember 2026. Laden Sie erst herunter, wenn sicher ist, dass der Rechner genug Speicher hat: Die Dateien sind 75 bis 532 GB groß.'
+      zh: 我们尚未亲自运行过 Inkling Small。以下步骤依据各厂商文档以及 Mia 的方案，截至 2026 年 12 月 5 日。请确认机器内存足够后再下载：文件大小为 75 至 532 GB。
+      hu: 'Az Inkling Smallt még nem futtattuk saját magunk. A lépések a gyártók dokumentációját és Mia receptjét követik 2026. december 5-i állapot szerint. Csak akkor töltse le, ha biztos benne, hogy a gépnek van elég memóriája: a fájlok 75 és 532 GB közöttiek.'
+  - id: mac-text
+    type: text
+    header:
+      en: macOS on Apple silicon (Mac Studio with 256 GB)
+      de: macOS mit Apple Silicon (Mac Studio mit 256 GB)
+      zh: Apple 芯片的 macOS（256 GB 的 Mac Studio）
+      hu: macOS Apple siliconnal (256 GB-os Mac Studio)
+    html:
+      en: '<p>The mlx-community build in MXFP4 (140.3 GB) runs with mlx-vlm. Its model card asks for the mlx-vlm pull request that adds Inkling Small: check the release notes of your mlx-vlm version before you download. The card also says the official NVFP4 checkpoint runs directly with MLX, at better quality and with more memory.</p>'
+      de: '<p>Der Build von mlx-community in MXFP4 (140,3 GB) läuft mit mlx-vlm. Seine Model Card verlangt den Pull Request für mlx-vlm, der Inkling Small ergänzt: Prüfen Sie die Release Notes Ihrer mlx-vlm-Version, bevor Sie herunterladen. Laut Card läuft auch der offizielle NVFP4-Checkpoint direkt mit MLX, in besserer Qualität und mit mehr Speicher.</p>'
+      zh: <p>mlx-community 的 MXFP4 构建（140.3 GB）通过 mlx-vlm 运行。其模型卡要求使用为 mlx-vlm 添加 Inkling Small 支持的 pull request：下载前请查看你所用 mlx-vlm 版本的发布说明。模型卡还指出，官方 NVFP4 检查点也可直接用 MLX 运行，质量更好，但需要更多内存。</p>
+      hu: '<p>Az mlx-community MXFP4-buildje (140,3 GB) mlx-vlm-mel fut. Modellkártyája az Inkling Smallt hozzáadó mlx-vlm pull requestet kéri: letöltés előtt nézze meg az mlx-vlm verziója kiadási jegyzeteit. A kártya szerint a hivatalos NVFP4-checkpoint is közvetlenül fut MLX-szel, jobb minőségben és több memóriával.</p>'
+  - id: mac-code
+    type: code
+    header:
+      en: 'First run with mlx-vlm, as the model card gives it'
+      de: 'Erster Start mit mlx-vlm, wie in der Model Card angegeben'
+      zh: 按模型卡说明用 mlx-vlm 首次运行
+      hu: 'Első futtatás mlx-vlm-mel, a modellkártya szerint'
+    language: Bash
+    code: mlx_vlm.generate --prompt "who are you?" --model mlx-community/Inkling-Small-mxfp4
+  - id: spark-text
+    type: text
+    header:
+      en: Linux with NVIDIA, two DGX Sparks
+      de: Linux mit NVIDIA, zwei DGX Spark
+      zh: 配备 NVIDIA 的 Linux：两台 DGX Spark
+      hu: Linux NVIDIA-val, két DGX Spark
+    html:
+      en: '<p>Mia’s recipe serves the official NVFP4 checkpoint with SGLang across two DGX Sparks: each Spark runs one half of the model (tensor parallelism of 2), the two talk through their ConnectX-7 link with RoCE, and the second Spark reads the weights from the first over SSHFS, so they are stored only once. It adds DSpark speculative decoding with a small draft model. The recipe’s published measurement: about 34 tokens per second per user at moderate load, with a KV cache of 1,142,712 tokens across both Sparks. The recipe credits the runtime it wraps to keys (drowzeys) and lists SGLang, NVIDIA ModelOpt and RadixArk’s draft model.</p>'
+      de: '<p>Mias Rezept bedient den offiziellen NVFP4-Checkpoint mit SGLang über zwei DGX Spark: Jeder Spark rechnet eine Hälfte des Modells (Tensor-Parallelität 2), die beiden sprechen über ihre ConnectX-7-Verbindung mit RoCE, und der zweite Spark liest die Gewichte per SSHFS vom ersten, sodass sie nur einmal gespeichert sind. Dazu kommt spekulatives Decoding mit DSpark und einem kleinen Entwurfsmodell. Die im Rezept veröffentlichte Messung: etwa 34 Tokens pro Sekunde je Nutzer bei mäßiger Last, mit einem KV-Cache von 1.142.712 Tokens über beide Sparks. Das Rezept nennt keys (drowzeys) als Quelle der verwendeten Laufzeit und führt SGLang, NVIDIA ModelOpt und das Entwurfsmodell von RadixArk auf.</p>'
+      zh: '<p>Mia 的方案用 SGLang 在两台 DGX Spark 上运行官方 NVFP4 检查点：每台 Spark 负责模型的一半（张量并行度为 2），两台通过 ConnectX-7 连接以 RoCE 通信，第二台通过 SSHFS 从第一台读取权重，因此权重只需存储一份。方案还使用了带小型草稿模型的 DSpark 推测解码。方案公布的测量结果：中等负载下每位用户约每秒 34 个 token，两台 Spark 合计 KV 缓存为 1,142,712 个 token。方案注明其封装的运行环境来自 keys（drowzeys），并列出了 SGLang、NVIDIA ModelOpt 和 RadixArk 的草稿模型。</p>'
+      hu: '<p>Mia receptje a hivatalos NVFP4-checkpointot SGLanggel szolgálja ki két DGX Sparkon: mindkét Spark a modell felét számolja (2-es tenzorpárhuzamosság), a kettő ConnectX-7-kapcsolatukon RoCE-vel kommunikál, a második Spark pedig SSHFS-en olvassa a súlyokat az elsőről, így azok csak egyszer tárolódnak. Ehhez DSpark spekulatív dekódolás társul egy kis vázlatmodellel. A receptben közzétett mérés: mérsékelt terhelésnél felhasználónként körülbelül 34 token másodpercenként, a két Sparkon összesen 1 142 712 tokenes KV-gyorsítótárral. A recept a becsomagolt futtatókörnyezet forrásaként keyst (drowzeys) nevezi meg, és felsorolja az SGLangot, az NVIDIA ModelOptot és a RadixArk vázlatmodelljét.</p>'
+    link: https://github.com/MiaAI-Lab/Inkling-Small-NVFP4-Dual-DGX-Sparks
+    link_text:
+      en: Mia’s recipe on GitHub
+      de: Mias Rezept auf GitHub
+      zh: GitHub 上的 Mia 方案
+      hu: Mia receptje a GitHubon
+  - id: other-text
+    type: text
+    header:
+      en: Windows, and Linux on other hardware
+      de: Windows und Linux auf anderer Hardware
+      zh: Windows 以及其他硬件上的 Linux
+      hu: Windows és Linux más hardveren
+    html:
+      en: <p>Thinking Machines lists SGLang, vLLM, TokenSpeed, Unsloth and Hugging Face Transformers for local deployment. Unsloth’s app runs on macOS, Windows and Linux and offers Inkling in its model search; it installs with one command. The GGUF files need llama.cpp built from pull request 25731, which was still open on 5 December 2026, so no llama.cpp release and no Ollama version runs Inkling Small yet.</p>
+      de: <p>Thinking Machines nennt SGLang, vLLM, TokenSpeed, Unsloth und Hugging Face Transformers für den lokalen Betrieb. Die App von Unsloth läuft unter macOS, Windows und Linux und bietet Inkling in ihrer Modellsuche an; sie installiert sich mit einem Befehl. Die GGUF-Dateien brauchen llama.cpp aus Pull Request 25731, der am 5. Dezember 2026 noch offen war; daher betreibt noch kein llama.cpp-Release und keine Ollama-Version Inkling Small.</p>
+      zh: <p>Thinking Machines 列出的本地部署方式包括 SGLang、vLLM、TokenSpeed、Unsloth 和 Hugging Face Transformers。Unsloth 应用可在 macOS、Windows 和 Linux 上运行，模型搜索中提供 Inkling，一条命令即可安装。GGUF 文件需要用 pull request 25731 构建的 llama.cpp，而该 PR 截至 2026 年 12 月 5 日仍未合并，因此目前还没有任何 llama.cpp 正式版或 Ollama 版本能运行 Inkling Small。</p>
+      hu: <p>A Thinking Machines helyi futtatáshoz az SGLangot, a vLLM-et, a TokenSpeedet, az Unslothot és a Hugging Face Transformerst nevezi meg. Az Unsloth alkalmazása macOS-en, Windowson és Linuxon fut, a modellkeresőjében kínálja az Inklinget, és egyetlen paranccsal települ. A GGUF-fájlokhoz a 25731-es pull requestből épített llama.cpp kell, amely 2026. december 5-én még nyitott volt, így egyetlen llama.cpp-kiadás és Ollama-verzió sem futtatja még az Inkling Smallt.</p>
+  - id: unsloth-unix
+    type: code
+    header:
+      en: 'Unsloth on macOS or Linux'
+      de: 'Unsloth unter macOS oder Linux'
+      zh: 在 macOS 或 Linux 上安装 Unsloth
+      hu: 'Unsloth macOS-en vagy Linuxon'
+    language: Bash
+    code: curl -fsSL https://unsloth.ai/install.sh | sh
+  - id: unsloth-win
+    type: code
+    header:
+      en: 'Unsloth on Windows (PowerShell)'
+      de: 'Unsloth unter Windows (PowerShell)'
+      zh: 在 Windows 上安装 Unsloth（PowerShell）
+      hu: 'Unsloth Windowson (PowerShell)'
+    language: PowerShell
+    code: irm https://unsloth.ai/install.ps1 | iex
+  - id: typo3
+    type: callout
+    variant: note
+    html:
+      en: '<p><strong>On TYPO3 tasks.</strong> We have not measured Inkling Small on TYPO3 work yet; numbers from the Mac Studio and the DGX Spark pair of our hardware page follow. Thinking Machines reports general results on its model card, for example 80.2% on SWE-bench Verified. These are the vendor’s own figures.</p>'
+      de: '<p><strong>Bei TYPO3-Aufgaben.</strong> Inkling Small haben wir noch nicht an TYPO3-Arbeit gemessen; Werte vom Mac Studio und vom DGX-Spark-Paar unserer Hardware-Seite folgen. Thinking Machines nennt in der Model Card allgemeine Ergebnisse, zum Beispiel 80,2 % bei SWE-bench Verified. Das sind Angaben des Herstellers.</p>'
+      zh: '<p><strong>在 TYPO3 任务上的表现。</strong>我们尚未在 TYPO3 工作中测量 Inkling Small；硬件页中 Mac Studio 和两台 DGX Spark 的数据稍后补充。Thinking Machines 在模型卡中公布了通用结果，例如 SWE-bench Verified 为 80.2%。这些是厂商自己的数据。</p>'
+      hu: '<p><strong>TYPO3-feladatokon.</strong> Az Inkling Smallt még nem mértük TYPO3-munkán; a hardveroldal Mac Studiójának és DGX Spark-párosának adatai következnek. A Thinking Machines a modellkártyán általános eredményeket közöl, például 80,2%-ot a SWE-bench Verifiedon. Ezek a gyártó saját adatai.</p>'
+  - id: limits
+    type: callout
+    variant: warning
+    html:
+      en: '<p><strong>Limits.</strong> The model card names hallucination, imprecise instruction following and weaker results in long multi-turn conversations, a knowledge cutoff and possible biases, and asks for human review where results matter. For local use the main limit is size: even at about 1 bit the file is 74.8 GB, and llama.cpp support was not merged on 5 December 2026.</p>'
+      de: '<p><strong>Grenzen.</strong> Die Model Card nennt Halluzinationen, ungenaues Befolgen von Anweisungen und schwächere Ergebnisse in langen Gesprächen mit vielen Runden, einen Wissensstichtag und mögliche Verzerrungen, und sie verlangt menschliche Prüfung, wo Ergebnisse zählen. Lokal ist die wichtigste Grenze die Größe: Selbst mit etwa 1 Bit ist die Datei 74,8 GB groß, und die Unterstützung in llama.cpp war am 5. Dezember 2026 nicht übernommen.</p>'
+      zh: '<p><strong>限制。</strong>模型卡指出了幻觉、指令遵循不精确、长时间多轮对话中表现下降、知识截止日期以及可能存在的偏差，并要求在结果重要的场合进行人工审核。本地使用时最主要的限制是体积：即使约 1 位量化，文件也有 74.8 GB，而且截至 2026 年 12 月 5 日 llama.cpp 的支持尚未合并。</p>'
+      hu: '<p><strong>Korlátok.</strong> A modellkártya hallucinációt, pontatlan utasításkövetést, hosszú, sokkörös beszélgetésekben gyengébb eredményeket, tudás-határidőt és lehetséges torzításokat említ, és emberi ellenőrzést kér, ahol az eredmény számít. Helyi használatnál a fő korlát a méret: még nagyjából 1 biten is 74,8 GB a fájl, a llama.cpp-támogatás pedig 2026. december 5-én még nem volt beolvasztva.</p>'
+  - id: sources
+    type: sources
+    items:
+      - title: Inkling-Small model card (thinkingmachines/Inkling-Small)
+        url: https://huggingface.co/thinkingmachines/Inkling-Small
+      - title: Inkling-Small-NVFP4 (file sizes)
+        url: https://huggingface.co/thinkingmachines/Inkling-Small-NVFP4
+      - title: mlx-community/Inkling-Small-mxfp4 model card
+        url: https://huggingface.co/mlx-community/Inkling-Small-mxfp4
+      - title: unsloth/Inkling-Small-GGUF (file sizes)
+        url: https://huggingface.co/unsloth/Inkling-Small-GGUF
+      - title: 'Unsloth: Inkling, how to run locally'
+        url: https://unsloth.ai/docs/models/inkling
+      - title: llama.cpp pull request 25731, Add TML Inkling architecture (open)
+        url: https://github.com/ggml-org/llama.cpp/pull/25731
+      - title: Inkling 2 Small and Inkling 2 Mini model cards
+        url: https://huggingface.co/thinkingmachines/Inkling-2-Mini
+      - title: 'Mia’s AI Lab: Inkling-Small-NVFP4 on Dual DGX Spark'
+        url: https://github.com/MiaAI-Lab/Inkling-Small-NVFP4-Dual-DGX-Sparks
+      - title: Ollama model search (no Inkling Small)
+        url: https://ollama.com/search?q=inkling

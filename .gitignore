@@ -52,6 +52,9 @@ dump.sql.gz
 /public/fileadmin/user_upload/redaktion/
 # Imported by sitepackage:seed-netresearch-talk from Resources/Public/Images/NetresearchTalk
 /public/fileadmin/user_upload/netresearch-talk/
+# Copies the Developer tools seeder makes of the images in
+# packages/site_package/Resources/Public/Images/DeveloperTools/.
+/public/fileadmin/user_upload/developer-tools/
 
 # Optional private Redaktion connector: local Composer profile only
 /.composer-redaktion-dev.json
