@@ -105,7 +105,7 @@ webconsulting builds. For: agencies and their clients.
 | 4 | T3 Ops, Ledger, MedAtlas, CapexOne Plus, each with its label, English screens | Four products we build and run: T3 Ops for the fleet, Ledger for the books, MedAtlas for medicine shortages, CapexOne Plus for capital projects. |
 | 5 | The template gallery, three templates opened | Ten website templates, each one a live site you can open. |
 | 6 | The strategy page, with its headline | And our strategy for a web where agents are visitors too. |
-| 7 | The close: `ddev start` typing | Download the lab, start it with DDEV, and try it on your laptop. |
+| 7 | The close: `ddev start` typing | Download the lab and try it on your laptop. |
 
 ### 4.2 `ai` (page /ai), at most 60 s
 
@@ -162,9 +162,9 @@ the markup at the source. For: developers who build sitepackage frontends.
 | # | Ask (typed) | Answer (real result) | Voice |
 |---|---|---|---|
 | 1 | | The scan report, a finding with its template, the title over it | An accessibility report is useful when every finding names the template that causes it. Three skills get your coding agent there. |
-| 2 | Scan our site and tell me which template causes each finding. | The report: page, rule, Fluid template | The scan runs Playwright and axe-core on real pages and names the Fluid template behind every violation. |
+| 2 | Which template causes each finding? | The report: page, rule, Fluid template | The scan runs Playwright and axe-core on real pages and names the Fluid template behind every violation. |
 | 3 | Our accordion is nested divs. Fix it. | The template's diff; the accordion in the accessibility tree | The fix happens in that template: an accordion a screen reader announces as expandable, not a patch in the browser. |
-| 4 | Make the navigation and the filters accessible. | The patterns applied; the manual checklist | Navigation, filters, tables and language switchers come as accessible patterns, with a checklist for what only a person can verify. |
+| 4 | Make navigation and filters accessible. | The patterns applied; the manual checklist | Navigation, filters, tables and language switchers come as accessible patterns, with a checklist for what only a person can verify. |
 | 5 | | The drafted accessibility statement; the clone line typing | WCAG 2.2 AA, traced to the source, with a drafted accessibility statement. Open source: clone the skills. |
 
 ### 4.6 `skills-code-migration`, at most 75 s
@@ -176,7 +176,7 @@ review. For: extension developers and agencies.
 |---|---|---|---|
 | 1 | | Rector's diff and "[OK] Rector is done!", the title over it | Forty extensions and one deprecated API: your coding agent migrates them to TYPO3 version 14 in steps you can review. |
 | 2 | Fix the deprecated PHP calls in Classes. | Dry run, the diff, apply, the second dry run | Rector fixes deprecated PHP: dry run, read the diff, apply, and run again until it reports nothing left. |
-| 3 | Rector left every YAML and TypoScript file alone. | Fractor's diff of TypoScript and a FlexForm | Fractor does the same for what Rector does not read: TypoScript, FlexForms, Fluid and YAML. |
+| 3 | Rector skipped YAML and TypoScript. | Fractor's diff of TypoScript and a FlexForm | Fractor does the same for what Rector does not read: TypoScript, FlexForms, Fluid and YAML. |
 | 4 | Make this extension work with TYPO3 14. | Extension Scanner, PHPStan, the commit hook passing | For one extension the agent runs the Extension Scanner, Rector, Fractor and PHPStan, and treats a failing commit hook as a check to fix. |
 | 5 | Apply this change to all our extensions. | The batches as a list of small commits | For many extensions it applies one change in small batches, so no commit is too large to review. |
 | 6 | | The clone line typing | Open source. Clone the skills, and help us improve them. |
@@ -189,7 +189,7 @@ DataHandler, fix translations and tag news without breaking a relation. For: dev
 | # | Ask (typed) | Answer (real result) | Voice |
 |---|---|---|---|
 | 1 | | The new teaser element in the editor's wizard, the title over it | New content types, imported records and translations, and not one broken relation: four skills for the data side of TYPO3 version 14. |
-| 2 | I need a teaser with a headline, an image and a link. | The config file; the element in the wizard; filled in and saved | Ask for a teaser element. The agent defines it in one config file, and it is in the editor's wizard at once. |
+| 2 | A teaser: headline, image and link. | The config file; the element in the wizard; filled in and saved | Ask for a teaser element. The agent defines it in one config file, and it is in the editor's wizard at once. |
 | 3 | Create [500] pages from this spreadsheet. | The page tree; the reference index check with no errors | [500] pages from a spreadsheet go through the DataHandler, so the reference index and the page tree stay right. |
 | 4 | Editors see raw label keys. | The XLIFF diff; the label on screen | It fixes labels and XLIFF files: no raw label key on screen, no duplicate ids after a merge. |
 | 5 | Tag our news archive. | The tags and the number of articles tagged | And it tags a news archive too large to tag by hand, article by article. |
@@ -291,7 +291,7 @@ Playwright journeys, check conformance and simplify code without changing behavi
 | # | Ask (typed) | Answer (real result) | Voice |
 |---|---|---|---|
 | 1 | | A test going from red to green, the title over it | A bug that comes back should have been a test the first time. Four skills make your coding agent work that way. |
-| 2 | Users report that the filter loses its value. | The failing test, the fix, the test passing | A reported bug becomes a failing test first. Then comes the fix, and the test turns green. |
+| 2 | Users say the filter loses its value. | The failing test, the fix, the test passing | A reported bug becomes a failing test first. Then comes the fix, and the test turns green. |
 | 3 | Test the editor's journey. | The Playwright run with its steps | Playwright journeys cover what a unit test cannot: clicking a filter, saving a link dialog, as visitor and as editor. |
 | 4 | Is this extension ready for TER? | The conformance score with its findings | The extension is scored against TYPO3's standards, down to a version bump that left half the files behind. |
 | 5 | Simplify this class. | The diff; the tests still passing | And the code is simplified to what TYPO3 already provides, with proof that it behaves the same. |
@@ -349,23 +349,35 @@ the caption tracks stay selectable. Safe area: 5 % on every side; the bottom 14 
 no label and no evidence.
 
 **Opening (R1).** No start card. Frame 0 is the film's strongest real picture, full frame, under a veil in the
-stage colour at 55 %. Title bottom left on a gradient scrim: at most two lines, 96 px, line height 1.05, weight
+stage colour at 55 % and blurred by 8 px while the title shows, so the picture's own text never competes with
+the title; it sharpens over 400 ms as the title leaves. Title bottom left on a gradient scrim: at most two lines, 96 px, line height 1.05, weight
 650; below it one audience line, 36 px. Skill films add one quiet line with the clients (R8), 28 px at 70 %:
 "Claude Code · Codex · Cursor · Gemini". The voice starts at 0.3 s. The title fades in 300 ms and is gone by 2.8 s,
 when the first beat starts.
 
 **Ask and answer (R2).** A beat is two parts. The ask: the prompt types into a one-line bar at the top (monospace
-34 px, 28 characters a second, at most 1.6 s; longer asks are shortened in the text, never sped up), holds 0.5 s,
-then shrinks to a chip in the top left corner (24 px) that stays for the beat. The answer: the real result takes
+34 px, 36 characters a second, at most 1.2 s; an ask has at most 44 characters, longer ones are shortened in the
+text, never sped up), holds 0.3 s, then shrinks to a chip in the top left corner (24 px) that stays for the beat.
+The voice line starts when the answer appears. The answer: the real result takes
 at least 78 % of the frame height, arrives with the montage's dissolve (360 ms lead, 160 ms tail) and is pushed
 in slowly (scale 1.00 to 1.03 over the beat). It holds at least 2.5 s and at least as long as its voice line
 plus 0.4 s. One highlight per beat at most: a 3 px outline in the accent colour around the evidence, the rest of
 the picture at 85 %. A beat without a real answer cannot be built: the builder throws.
 
-**Labels (R5).** Chapter label and window titles at 1.5 times today's size, text never below 36 px, on their own
-surface (stage colour at 88 % with a 1 px line) so that contrast is at least 4.5:1 on any picture. Every beat
-declares where its evidence is (`focus`: left, right, top, bottom or a rectangle); the label takes the opposite
-corner and never overlaps the highlight. It leaves after 2.2 s or with the beat, whichever is first.
+**Frame layout.** Three bands. The top 8 % (86 px) holds the ask chip on the left and the label on the right;
+the answer has the 78 % below it; the bottom 14 % is the caption area. Nothing of the top band lies over the
+answer.
+
+**Labels (R5).** One line in the top band, right-aligned: the skill or chapter name and the beat's title, 36 px,
+on its own surface (stage colour at 88 % with a 1 px line) so that contrast is at least 4.5:1. Window titles at
+1.5 times today's size. It leaves after 2.2 s or with the beat, whichever is first. A film without asks (the hub
+films) uses the same band for its label.
+
+**Pictures are read, not glanced at.** A page or application screenshot is never shown whole when its text would
+be small: the specification gives the rectangle that holds the evidence, the builder fills the answer area with
+it, and the text the voice points at is at least 24 px tall in the frame (the specification states the text
+size in the source picture; the render fails below the limit). A terminal or diff is set in the film's own type
+at 30 px or more.
 
 **Close (R6).** At most 4 s. The install or clone line types in the centre of the stage (monospace 40 px), the
 address appears under it, the voice says where to get it. The film ends 0.3 s after the last word; the audio
