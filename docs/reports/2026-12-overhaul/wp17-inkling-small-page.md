@@ -466,3 +466,65 @@ shows a change (a Solr label for `tx_nrllm_skill`) made at 20:04 by another work
 - Seeder: memory rebuilt, 2 updates (the overview's card and thank-you), then idempotent; translate 0 missing.
 - Qwen measurements: F7's report still says "preliminary: taken under load … will be repeated"; the Qwen page is left
   as it is.
+
+---
+
+# Round 4: the Qwen measurements (2026-12-05, late evening)
+
+Not committed (rounds 1–3 were committed by the planning thread). Source of every number: the F7 report, section
+"Qwen 4 35B measured on this machine" (status final), and its raw transcripts.
+
+**Qwen 4 35B page**
+- Speeds table: three rows "This lab · MacBook Pro M1 Max, 64 GB · 5 December 2026": Ollama 0.40.21, qwen4, 16k
+  context, 507-token prompt: 43.9–44.3 tokens/s; same with a 3,943-token prompt: 40.1–45.2 tokens/s; llama.cpp 1.1.1,
+  UD-Q4_K_XL, llama-bench: 44.6 tokens/s. The note below names the conditions: shared machine, quiet starts (load
+  5.9 → 11.1 and 6.6 → 21.3, so lower bounds), thinking off, temperature 0, 128 tokens, prompt processing 568–572 and
+  481–485 tokens/s, load time 8.3 s, `ollama ps` 24.9–25.8 GB, peak 27.7 GB, llama.cpp 23,565 MiB projected with the
+  10,986 MiB n-gram table on disk, and Unsloth's 91.2 tokens/s on an M5 Max for comparison.
+- "On TYPO3 tasks": "4 of 10 right" with the conditions (Ollama 0.40.21, thinking on "high", model card settings,
+  16k context, 12,000-token limit, three runs, checked against TYPO3 14.3.12), 11 of 30 runs right, 7 runs at the
+  limit, 5 without an answer; a table of the ten questions with runs right and what went wrong; the meaning: it knows
+  short, well-known APIs and older TYPO3 better than what is new in 14 and guesses more than it admits not knowing, so
+  give it the documentation or source and check every answer.
+- Memory: the stats card "Download with Ollama" adds "held 24.9 to 25.8 GB in memory"; the machines note replaces
+  "plan the full 37 GB" with the measurement for both runtimes and says what was not tested (IDE, browser, longer
+  context next to it on a 32 GB laptop); the laptop row now lists both runtimes; the other rows say "download" where
+  they gave download sizes.
+- Install: "How these steps came about" now says the macOS steps were run on the fifth machine and worked as
+  written, Windows/Linux/Spark not run; macOS step 4 says `-hf` also downloads the 0.9 GB vision file; "Use it" step 3
+  warns before `ollama launch claude` that it writes into `~/.ollama/config.json`, `~/.claude.json` and `~/.claude/`,
+  that Claude Code assumes a 1-million-token window for qwen4 while Ollama serves 4,096 unless started larger, and that
+  its TYPO3 14 answer in the lab was wrong (FLUIDTEMPLATE instead of PAGEVIEW).
+
+**Local models overview**: the nr-llm paragraph now says that `host.docker.internal` must be added to
+`$GLOBALS['TYPO3_CONF_VARS']['HTTP']['allowed_hosts']` in `config/system/additional.php` (new PHP code block) or the
+SSRF host filter refuses it, and that the AI chat needs about 46,000 tokens (start Ollama with
+`OLLAMA_CONTEXT_LENGTH=65536` or more and enter it on the model record; at 16,384 it stops without an answer; about 25 GB
+at 16k measured, 64k not measured). The coding-agent paragraph names where `ollama launch claude` writes. Mia's
+thank-you: "the recipe our Inkling Small page describes for a pair of Sparks". The YAML file was re-written by the
+YAML writer (formatting only).
+
+**Hardware page**: callout "The one own measurement, on a fifth machine" after the comparison table; the arithmetic
+example now says Ollama's qwen4 is a 37 GB download that held about 25 GB, so at least 90 of 128 GB stay free; the
+film worker's diagram `hardware-four-machines.svg` is on the page (block `compare-diagram`, before the table).
+- Layout: `media-top` is not a value of the text-media element (`media-right`, `media-left`, `media-above`,
+  `media-below`); used `media-above`. New Desiderio rule for the reading page: a text with media above keeps the
+  full container for its figure (1,216 px at 1280), and below 48rem the figure keeps 45rem (720 px) and scrolls inside
+  its frame (`03-article-layout.css`, test in `ReadingLayoutAndCodeTest`). Screenshots
+  `img-wp17/round4-hardware-diagram-{1280,390}-{light,dark}.png`; the diagram is a dark panel and reads the same in
+  both themes.
+- Figures checked against the page: all match except the MacBook row, which drew the 37 GB download as "the build in
+  memory, ≈ 90 GB left"; corrected in the SVG to "37 GB · download · ≥ 90 GB left", subline "≈ 25 GB in memory
+  (measured)", legend "the build's download size", and in the alt text.
+
+**Search for promises** over the seven YAML files and the rendered pages in four languages (patterns for "will
+follow", "own numbers", "measurements that follow", "稍后补充", "következnek", "on its own pair" and the like): no
+sentence promises own numbers or claims a run on the owner's four machines. Two pages of another worker still
+promise **screenshots** ("Screenshots from a clean demo project follow" on T3 Code; "screenshots of t3-idea at work
+in this lab follow" on OpenIDEA, zh/hu wording); not changed.
+
+**Checks**: memory in sync (561 entries), seeder idempotent, translate 0 missing for pages 10678, 10680, 10681 in
+de/zh/hu; Qwen, overview and hardware: 16 views each, no overflow, axe 0 in en/de, links all 200 (145, 35, 25),
+keyboard on the Qwen step list/accordion/copy buttons; lab tests for Developer tools, translation memory and the new
+translate rule: OK (79 tests); Desiderio `ReadingLayoutAndCodeTest` OK. The list for the film worker:
+`~/lab-backups/2026-12-05/wp17-pages-final.txt`.

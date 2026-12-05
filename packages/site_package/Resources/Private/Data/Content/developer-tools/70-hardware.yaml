@@ -2,7 +2,7 @@
 # The four machines are the hardware this lab's owner uses. Specifications from
 # the vendors, speeds only from published measurements, read on 2026-12-05.
 key: hardware
-slug: /developer-tools/local-models/hardware
+slug: "/developer-tools/local-models/hardware"
 parent: localmodels
 layout: reading
 title:
@@ -26,324 +26,354 @@ abstract:
   zh: 每台机器是什么、能放下哪些模型、适合哪种运行环境，以及最适合做什么工作。
   hu: Mi az egyes gép, mely modellek férnek rá, melyik futtatókörnyezet illik hozzá, és melyik feladatra a legjobb.
 blocks:
-  - id: hero
-    type: hero
-    eyebrow:
-      en: Local models
-      de: Lokale Modelle
-      zh: 本地模型
-      hu: Helyi modellek
-    header:
-      en: Four machines for local models
-      de: Vier Rechner für lokale Modelle
-      zh: 运行本地模型的四台机器
-      hu: Négy gép helyi modellekhez
-    text:
-      en: The hardware this lab’s owner uses, as worked examples. For each machine, what it is, which models fit, which runtime suits it and what it is good for in TYPO3 work.
-      de: 'Die Hardware, die der Betreiber dieses Labs nutzt, als durchgerechnete Beispiele. Für jeden Rechner: was er ist, welche Modelle passen, welche Laufzeit sich eignet und wofür er in der TYPO3-Arbeit taugt.'
-      zh: 以本 Lab 负责人使用的硬件为实例。逐台说明：它是什么、能放下哪些模型、适合哪种运行环境，以及在 TYPO3 工作中适合做什么。
-      hu: 'A Lab üzemeltetője által használt hardver kidolgozott példaként. Gépenként: mi ez, mely modellek férnek rá, melyik futtatókörnyezet illik hozzá, és mire jó a TYPO3-munkában.'
-  - id: how-to-read
-    type: callout
-    variant: note
-    html:
-      en: '<p><strong>How to read this page.</strong> Specifications come from Apple and NVIDIA. Speeds come only from measurements others published, with their conditions. None of the four machines was measured for this page: the Mac these pages were written on is a different one. The page describes what each machine can hold by the memory arithmetic and what others have published.</p>'
-      de: '<p><strong>So lesen Sie diese Seite.</strong> Spezifikationen stammen von Apple und NVIDIA. Geschwindigkeiten stammen nur aus Messungen, die andere veröffentlicht haben, mit ihren Bedingungen. Keiner der vier Rechner wurde für diese Seite gemessen: Der Mac, auf dem diese Seiten entstanden sind, ist ein anderer. Die Seite beschreibt, was jeder Rechner nach der Speicherrechnung fasst und was andere veröffentlicht haben.</p>'
-      zh: '<p><strong>如何阅读本页。</strong>规格数据来自 Apple 和 NVIDIA。速度数据仅来自他人公布的测量结果，并注明其条件。本页没有对这四台机器做任何测量：编写这些页面所用的 Mac 是另一台。本页根据内存计算说明每台机器能容纳什么，以及他人公布了哪些结果。</p>'
-      hu: '<p><strong>Hogyan olvassa ezt az oldalt.</strong> A specifikációk az Apple-től és az NVIDIA-tól származnak. A sebességek csak mások által közzétett mérésekből, azok feltételeivel. Egyik gépet sem mértük ehhez az oldalhoz: a Mac, amelyen ezek az oldalak készültek, egy másik gép. Az oldal a memóriaszámítás alapján írja le, mit bír el az egyes gép, és mit tettek közzé mások.</p>'
-  - id: arithmetic-intro
-    type: section
-    anchor: arithmetic
-    header:
-      en: Memory arithmetic you can redo
-      de: Speicherrechnung zum Nachrechnen
-      zh: 可自行复算的内存计算
-      hu: Újraszámolható memóriaszámítás
-  - id: arithmetic
-    type: text
-    html:
-      en: '<p><strong>Weights:</strong> the download size of the build you choose. <strong>Context:</strong> the KV cache grows with the length of the conversation and the number of parallel requests; the runtime reports it at start. <strong>Overhead:</strong> the runtime, the operating system and the other programs you keep open.</p><p><strong>Example, Qwen 4 35B with Ollama on the MacBook Pro:</strong> 37 GB of weights leave about 90 of 128 GB for context, the system and your IDE. <strong>Example, Inkling Small on the Mac Studio:</strong> the MXFP4 build takes 140.3 of 256 GB, the NVFP4 build 170.8 GB; the rest has to hold the context and macOS. <strong>Example, Inkling Small on two DGX Sparks:</strong> split in two, the NVFP4 build needs about 85 GB per Spark, and Mia’s recipe reports room for a KV cache of 1,142,712 tokens across both.</p><p>Do the same sum for your machine: download size plus a comfortable margin must stay below the memory the model runs from.</p>'
-      de: '<p><strong>Gewichte:</strong> die Download-Größe des gewählten Builds. <strong>Kontext:</strong> Der KV-Cache wächst mit der Länge des Gesprächs und der Zahl paralleler Anfragen; die Laufzeit meldet ihn beim Start. <strong>Zusatzbedarf:</strong> die Laufzeit, das Betriebssystem und die anderen Programme, die Sie offen halten.</p><p><strong>Beispiel, Qwen 4 35B mit Ollama auf dem MacBook Pro:</strong> 37 GB Gewichte lassen von 128 GB etwa 90 GB für Kontext, System und Ihre IDE. <strong>Beispiel, Inkling Small auf dem Mac Studio:</strong> Der MXFP4-Build belegt 140,3 von 256 GB, der NVFP4-Build 170,8 GB; der Rest muss Kontext und macOS tragen. <strong>Beispiel, Inkling Small auf zwei DGX Spark:</strong> Halbiert braucht der NVFP4-Build etwa 85 GB pro Spark, und Mias Rezept meldet Platz für einen KV-Cache von 1.142.712 Tokens über beide.</p><p>Rechnen Sie dasselbe für Ihren Rechner: Download-Größe plus eine bequeme Reserve muss unter dem Speicher bleiben, aus dem das Modell läuft.</p>'
-      zh: '<p><strong>权重：</strong>所选构建的下载大小。<strong>上下文：</strong>KV 缓存随对话长度和并发请求数增长，运行环境启动时会报告其大小。<strong>额外开销：</strong>运行环境、操作系统以及你同时打开的其他程序。</p><p><strong>示例：在 MacBook Pro 上用 Ollama 运行 Qwen 4 35B。</strong>37 GB 权重占用后，128 GB 中约剩 90 GB 留给上下文、系统和 IDE。<strong>示例：在 Mac Studio 上运行 Inkling Small。</strong>MXFP4 构建占用 256 GB 中的 140.3 GB，NVFP4 构建占用 170.8 GB；剩余部分要容纳上下文和 macOS。<strong>示例：在两台 DGX Spark 上运行 Inkling Small。</strong>拆成两半后，NVFP4 构建每台约需 85 GB，Mia 的方案报告两台合计可容纳 1,142,712 个 token 的 KV 缓存。</p><p>请为你自己的机器做同样的计算：下载大小加上足够的余量，必须低于模型运行所用的内存。</p>'
-      hu: '<p><strong>Súlyok:</strong> a választott build letöltési mérete. <strong>Kontextus:</strong> a KV-gyorsítótár a beszélgetés hosszával és a párhuzamos kérések számával nő; a futtatókörnyezet induláskor kiírja. <strong>Többletigény:</strong> a futtatókörnyezet, az operációs rendszer és a nyitva tartott egyéb programok.</p><p><strong>Példa, Qwen 4 35B Ollamával a MacBook Prón:</strong> a 37 GB súly után a 128 GB-ból nagyjából 90 GB marad kontextusra, rendszerre és az IDE-re. <strong>Példa, Inkling Small a Mac Studión:</strong> az MXFP4-build a 256 GB-ból 140,3 GB-ot foglal, az NVFP4-build 170,8 GB-ot; a maradéknak kell elbírnia a kontextust és a macOS-t. <strong>Példa, Inkling Small két DGX Sparkon:</strong> kettéosztva az NVFP4-build Sparkonként nagyjából 85 GB-ot igényel, és Mia receptje a kettőn összesen 1 142 712 tokenes KV-gyorsítótárnak jelez helyet.</p><p>Végezze el ugyanezt a saját gépére: a letöltési méret plusz egy kényelmes ráhagyás maradjon a modellt futtató memória alatt.</p>'
-  - id: compare-intro
-    type: section
-    anchor: compare
-    header:
-      en: The four machines compared
-      de: Die vier Rechner im Vergleich
-      zh: 四台机器对比
-      hu: A négy gép összehasonlítása
-  - id: compare
-    type: table
-    columns:
-      - en: Machine
-        de: Rechner
-        zh: 机器
-        hu: Gép
-      - en: Memory for models
-        de: Speicher für Modelle
-        zh: 模型可用内存
-        hu: Memória a modelleknek
-      - en: Memory bandwidth
-        de: Speicherbandbreite
-        zh: 内存带宽
-        hu: Memória-sávszélesség
-      - en: Runtimes that fit
-        de: Passende Laufzeiten
-        zh: 适合的运行环境
-        hu: Illő futtatókörnyezetek
-      - Qwen 4 35B
-      - Inkling Small
-    rows:
-      - - en: Mac Studio, M5 Ultra
-          de: Mac Studio, M5 Ultra
-          zh: Mac Studio，M5 Ultra
-          hu: Mac Studio, M5 Ultra
-        - en: 256 GB unified
-          de: 256 GB gemeinsam
-          zh: 256 GB 统一内存
-          hu: 256 GB egyesített
-        - 1.2 TB/s
-        - MLX, llama.cpp, Ollama
-        - en: Yes, up to BF16 (114 GB)
-          de: Ja, bis BF16 (114 GB)
-          zh: 可以，最高 BF16（114 GB）
-          hu: Igen, BF16-ig (114 GB)
-        - en: Yes, MXFP4 or NVFP4 with mlx-vlm
-          de: Ja, MXFP4 oder NVFP4 mit mlx-vlm
-          zh: 可以，通过 mlx-vlm 运行 MXFP4 或 NVFP4
-          hu: Igen, MXFP4 vagy NVFP4 mlx-vlm-mel
-      - - en: Two DGX Sparks, GB10, joined by ConnectX-7
-          de: Zwei DGX Spark, GB10, über ConnectX-7 verbunden
-          zh: 两台 DGX Spark（GB10），通过 ConnectX-7 连接
-          hu: Két DGX Spark, GB10, ConnectX-7-tel összekötve
-        - en: 2 × 128 GB unified
-          de: 2 × 128 GB gemeinsam
-          zh: 2 × 128 GB 统一内存
-          hu: 2 × 128 GB egyesített
-        - en: 273 GB/s each
-          de: je 273 GB/s
-          zh: 每台 273 GB/s
-          hu: egyenként 273 GB/s
-        - en: vLLM, SGLang, TensorFold, llama.cpp, Ollama
-          de: vLLM, SGLang, TensorFold, llama.cpp, Ollama
-          zh: vLLM、SGLang、TensorFold、llama.cpp、Ollama
-          hu: vLLM, SGLang, TensorFold, llama.cpp, Ollama
-        - en: Yes, on one Spark
-          de: Ja, auf einem Spark
-          zh: 可以，一台即可
-          hu: Igen, egy Sparkon
-        - en: Yes, NVFP4 across both (Mia’s recipe)
-          de: Ja, NVFP4 über beide (Mias Rezept)
-          zh: 可以，NVFP4 跨两台运行（Mia 的方案）
-          hu: Igen, NVFP4 a kettőn (Mia receptje)
-      - - en: MacBook Pro, M5 Max (40-core GPU)
-          de: MacBook Pro, M5 Max (40-Kern-GPU)
-          zh: MacBook Pro，M5 Max（40 核 GPU）
-          hu: MacBook Pro, M5 Max (40 magos GPU)
-        - en: 128 GB unified
-          de: 128 GB gemeinsam
-          zh: 128 GB 统一内存
-          hu: 128 GB egyesített
-        - 614 GB/s
-        - MLX, llama.cpp, Ollama
-        - en: Yes, 4-bit or 8-bit
-          de: Ja, 4 Bit oder 8 Bit
-          zh: 可以，4 位或 8 位
-          hu: Igen, 4 vagy 8 biten
-        - en: Only 1–2-bit GGUF with an unmerged llama.cpp pull request; not recommended
-          de: Nur GGUF mit 1–2 Bit und einem nicht übernommenen llama.cpp-Pull-Request; nicht empfohlen
-          zh: 只能用 1–2 位 GGUF 加未合并的 llama.cpp pull request；不推荐
-          hu: Csak 1–2 bites GGUF egy be nem olvasztott llama.cpp pull requesttel; nem ajánlott
-      - - en: Mac Pro 5,1 with GeForce RTX 3090, under Linux or Windows
-          de: Mac Pro 5,1 mit GeForce RTX 3090, unter Linux oder Windows
-          zh: 配 GeForce RTX 3090 的 Mac Pro 5,1，运行 Linux 或 Windows
-          hu: Mac Pro 5,1 GeForce RTX 3090-nel, Linux vagy Windows alatt
-        - en: 24 GB on the card; up to 64 GB system memory
-          de: 24 GB auf der Karte; bis 64 GB Arbeitsspeicher
-          zh: 显卡 24 GB；系统内存最高 64 GB
-          hu: 24 GB a kártyán; legfeljebb 64 GB rendszermemória
-        - en: card memory GDDR6X; system DDR3
-          de: Kartenspeicher GDDR6X; System DDR3
-          zh: 显存为 GDDR6X；系统内存为 DDR3
-          hu: kártyamemória GDDR6X; rendszer DDR3
-        - en: CUDA builds of llama.cpp or Ollama
-          de: CUDA-Builds von llama.cpp oder Ollama
-          zh: llama.cpp 或 Ollama 的 CUDA 版本
-          hu: A llama.cpp vagy az Ollama CUDA-buildjei
-        - en: 3- or 4-bit, engram outside the card
-          de: 3 oder 4 Bit, Engram außerhalb der Karte
-          zh: 3 位或 4 位，engram 放在显卡之外
-          hu: 3 vagy 4 bit, engram a kártyán kívül
-        - en: 'No'
-          de: Nein
-          zh: 不可以
-          hu: Nem
-  - id: studio-intro
-    type: section
-    anchor: mac-studio
-    header:
-      en: Mac Studio with 256 GB
-      de: Mac Studio mit 256 GB
-      zh: 256 GB 的 Mac Studio
-      hu: Mac Studio 256 GB-tal
-  - id: studio
-    type: text
-    html:
-      en: '<p><strong>What it is.</strong> In Apple’s current specifications (read 5 December 2026), 256 GB of unified memory comes with the M5 Ultra: 36-core CPU, 80-core GPU and 1.2 TB/s of memory bandwidth; 512 GB is the other option. An older Mac Studio with 256 GB has a different chip and bandwidth, but the memory arithmetic stays the same.</p><p><strong>What fits.</strong> Qwen 4 35B in any build, even BF16, with room to spare. Inkling Small as the MXFP4 build (140.3 GB) or the official NVFP4 checkpoint (170.8 GB) with mlx-vlm. Inkling 2 Mini as well.</p><p><strong>Runtime.</strong> MLX for the large models; Ollama and llama.cpp for Qwen 4.</p><p><strong>In TYPO3 work.</strong> The quiet single-user machine for the largest model of this section: long contexts such as a whole extension in one prompt, or two models side by side, for example Qwen 4 for completion and Inkling Small for harder reviews.</p>'
-      de: '<p><strong>Was er ist.</strong> In Apples aktuellen Spezifikationen (gelesen am 5. Dezember 2026) gibt es 256 GB gemeinsamen Speicher mit dem M5 Ultra: 36-Kern-CPU, 80-Kern-GPU und 1,2 TB/s Speicherbandbreite; 512 GB ist die andere Option. Ein älteres Mac Studio mit 256 GB hat einen anderen Chip und eine andere Bandbreite, die Speicherrechnung bleibt aber dieselbe.</p><p><strong>Was passt.</strong> Qwen 4 35B in jedem Build, selbst BF16, mit Reserve. Inkling Small als MXFP4-Build (140,3 GB) oder als offizieller NVFP4-Checkpoint (170,8 GB) mit mlx-vlm. Inkling 2 Mini ebenso.</p><p><strong>Laufzeit.</strong> MLX für die großen Modelle; Ollama und llama.cpp für Qwen 4.</p><p><strong>In der TYPO3-Arbeit.</strong> Der leise Einzelplatzrechner für das größte Modell dieses Bereichs: lange Kontexte wie eine ganze Extension in einem Prompt, oder zwei Modelle nebeneinander, etwa Qwen 4 für die Vervollständigung und Inkling Small für schwierigere Reviews.</p>'
-      zh: '<p><strong>它是什么。</strong>根据 Apple 当前规格（2026 年 12 月 5 日查阅），256 GB 统一内存配置搭配 M5 Ultra：36 核 CPU、80 核 GPU、1.2 TB/s 内存带宽；另一选项是 512 GB。较早的 256 GB Mac Studio 芯片和带宽不同，但内存计算方法相同。</p><p><strong>能放下什么。</strong>Qwen 4 35B 的任何构建，甚至 BF16，且仍有余量。Inkling Small 的 MXFP4 构建（140.3 GB）或官方 NVFP4 检查点（170.8 GB），通过 mlx-vlm 运行。Inkling 2 Mini 也可以。</p><p><strong>运行环境。</strong>大模型用 MLX；Qwen 4 可用 Ollama 和 llama.cpp。</p><p><strong>在 TYPO3 工作中。</strong>运行本栏目最大模型的安静单用户机器：适合长上下文，例如把整个扩展放进一个提示，或同时运行两个模型，比如用 Qwen 4 做补全、用 Inkling Small 做更难的审查。</p>'
-      hu: '<p><strong>Mi ez.</strong> Az Apple jelenlegi specifikációi szerint (2026. december 5-én olvasva) a 256 GB egyesített memória az M5 Ultrával érhető el: 36 magos CPU, 80 magos GPU és 1,2 TB/s memória-sávszélesség; a másik lehetőség 512 GB. Egy régebbi, 256 GB-os Mac Studióban más chip és sávszélesség van, de a memóriaszámítás ugyanaz.</p><p><strong>Mi fér rá.</strong> A Qwen 4 35B bármely buildje, még a BF16 is, tartalékkal. Az Inkling Small MXFP4-buildként (140,3 GB) vagy hivatalos NVFP4-checkpointként (170,8 GB) mlx-vlm-mel. Az Inkling 2 Mini szintén.</p><p><strong>Futtatókörnyezet.</strong> MLX a nagy modellekhez; Ollama és llama.cpp a Qwen 4-hez.</p><p><strong>A TYPO3-munkában.</strong> Csendes, egyfelhasználós gép a szakasz legnagyobb modelljéhez: hosszú kontextusok, például egy teljes bővítmény egyetlen promptban, vagy két modell egymás mellett, például a Qwen 4 kódkiegészítésre és az Inkling Small nehezebb átnézésekre.</p>'
-  - id: spark-intro
-    type: section
-    anchor: dgx-spark
-    header:
-      en: Two DGX Sparks with their connecting cable
-      de: Zwei DGX Spark mit Verbindungskabel
-      zh: 用连接线相连的两台 DGX Spark
-      hu: Két DGX Spark összekötő kábellel
-  - id: spark
-    type: text
-    html:
-      en: '<p><strong>What it is.</strong> NVIDIA DGX Spark is a desktop computer with the GB10 Grace Blackwell superchip: up to 20 Grace CPU cores, up to 1 petaFLOP of FP4 compute, 64 or 128 GB of coherent unified LPDDR5x memory at 273 GB/s, up to 4 TB of NVMe storage, 10 GbE and a ConnectX-7 network interface at 200 Gbps. It ships with DGX OS, a Linux distribution based on Ubuntu. NVIDIA rates one unit for inference with models of up to 200 billion parameters; the table above assumes the 128 GB version.</p><p><strong>Joined by cable.</strong> NVIDIA says up to four DGX Sparks can work together over ConnectX-7. Mia’s recipe joins two directly: a second network on the ConnectX-7 ports carries RDMA traffic (RoCE) for NCCL, each Spark computes half of every layer (tensor parallelism of 2), and the weights live once on the first Spark. Together the pair has 256 GB, enough for models that do not fit on one unit, longer contexts and more requests at the same time.</p><p><strong>What fits.</strong> Qwen 4 35B on one Spark, in any build. Inkling Small in NVFP4 across both, as in Mia’s recipe. Inkling 2 Mini on one Spark, as Thinking Machines supports it.</p><p><strong>In TYPO3 work.</strong> The always-on model server for a team: an OpenAI-compatible endpoint for nr-llm tasks of several TYPO3 instances, batch translation of site content overnight, and the model behind coding agents that run in T3 Code on other machines.</p>'
-      de: '<p><strong>Was er ist.</strong> NVIDIA DGX Spark ist ein Desktop-Rechner mit dem Superchip GB10 Grace Blackwell: bis zu 20 Grace-CPU-Kerne, bis zu 1 PetaFLOP FP4-Rechenleistung, 64 oder 128 GB kohärenter gemeinsamer LPDDR5x-Speicher mit 273 GB/s, bis zu 4 TB NVMe-Speicher, 10 GbE und eine ConnectX-7-Netzwerkschnittstelle mit 200 Gbit/s. Er kommt mit DGX OS, einer Linux-Distribution auf Basis von Ubuntu. NVIDIA nennt für eine Einheit Inferenz mit Modellen bis 200 Milliarden Parameter; die Tabelle oben geht von der Version mit 128 GB aus.</p><p><strong>Per Kabel verbunden.</strong> Laut NVIDIA können bis zu vier DGX Spark über ConnectX-7 zusammenarbeiten. Mias Rezept verbindet zwei direkt: Ein zweites Netz über die ConnectX-7-Ports trägt RDMA-Verkehr (RoCE) für NCCL, jeder Spark rechnet die Hälfte jeder Schicht (Tensor-Parallelität 2), und die Gewichte liegen einmal auf dem ersten Spark. Zusammen hat das Paar 256 GB, genug für Modelle, die auf eine Einheit nicht passen, für längere Kontexte und mehr gleichzeitige Anfragen.</p><p><strong>Was passt.</strong> Qwen 4 35B auf einem Spark, in jedem Build. Inkling Small in NVFP4 über beide, wie in Mias Rezept. Inkling 2 Mini auf einem Spark, wie Thinking Machines es unterstützt.</p><p><strong>In der TYPO3-Arbeit.</strong> Der ständig laufende Modellserver für ein Team: ein OpenAI-kompatibler Endpunkt für nr-llm-Aufgaben mehrerer TYPO3-Instanzen, Batch-Übersetzung von Website-Inhalten über Nacht und das Modell hinter Coding-Agenten, die in T3 Code auf anderen Rechnern laufen.</p>'
-      zh: '<p><strong>它是什么。</strong>NVIDIA DGX Spark 是一台搭载 GB10 Grace Blackwell 超级芯片的桌面计算机：最多 20 个 Grace CPU 核心、最高 1 PetaFLOP 的 FP4 算力、64 GB 或 128 GB 的一致性统一 LPDDR5x 内存（273 GB/s）、最多 4 TB NVMe 存储、10 GbE 网口，以及 200 Gbps 的 ConnectX-7 网卡。它预装 DGX OS，一个基于 Ubuntu 的 Linux 发行版。NVIDIA 标称单台可对最多 2000 亿参数的模型进行推理；上表按 128 GB 版本计算。</p><p><strong>用线缆连接。</strong>NVIDIA 表示最多四台 DGX Spark 可以通过 ConnectX-7 协同工作。Mia 的方案将两台直接相连：ConnectX-7 端口上的第二个网络为 NCCL 承载 RDMA 流量（RoCE），每台 Spark 计算每一层的一半（张量并行度 2），权重只在第一台上存一份。两台合计 256 GB，足以运行单台放不下的模型，支持更长的上下文和更多并发请求。</p><p><strong>能放下什么。</strong>Qwen 4 35B 的任何构建，单台即可。Inkling Small 的 NVFP4 构建，按 Mia 的方案跨两台运行。Inkling 2 Mini 单台即可，Thinking Machines 官方支持。</p><p><strong>在 TYPO3 工作中。</strong>团队的常驻模型服务器：为多个 TYPO3 实例的 nr-llm 任务提供 OpenAI 兼容端点，夜间批量翻译网站内容，并作为在其他机器上的 T3 Code 中运行的编程智能体背后的模型。</p>'
-      hu: '<p><strong>Mi ez.</strong> Az NVIDIA DGX Spark asztali számítógép a GB10 Grace Blackwell szuperchippel: legfeljebb 20 Grace CPU-mag, legfeljebb 1 petaFLOP FP4-számítási teljesítmény, 64 vagy 128 GB koherens, egyesített LPDDR5x memória 273 GB/s-mal, legfeljebb 4 TB NVMe-tároló, 10 GbE és egy 200 Gbps-os ConnectX-7 hálózati csatoló. DGX OS-sel érkezik, amely Ubuntu-alapú Linux-disztribúció. Az NVIDIA egy egységre legfeljebb 200 milliárd paraméteres modellek következtetését adja meg; a fenti táblázat a 128 GB-os változattal számol.</p><p><strong>Kábellel összekötve.</strong> Az NVIDIA szerint legfeljebb négy DGX Spark dolgozhat együtt ConnectX-7-en keresztül. Mia receptje kettőt közvetlenül köt össze: a ConnectX-7 portokon futó második hálózat viszi az RDMA-forgalmat (RoCE) az NCCL-nek, mindkét Spark minden réteg felét számolja (2-es tenzorpárhuzamosság), a súlyok pedig egyszer, az első Sparkon vannak. A pár együtt 256 GB, ami elég az egy egységre nem férő modellekhez, hosszabb kontextusokhoz és több egyidejű kéréshez.</p><p><strong>Mi fér rá.</strong> A Qwen 4 35B bármely buildje egy Sparkon. Az Inkling Small NVFP4-ben a kettőn, Mia receptje szerint. Az Inkling 2 Mini egy Sparkon, ahogy a Thinking Machines támogatja.</p><p><strong>A TYPO3-munkában.</strong> Folyamatosan futó modellszerver egy csapatnak: OpenAI-kompatibilis végpont több TYPO3-példány nr-llm-feladataihoz, webhelytartalmak éjszakai kötegelt fordítása, és a más gépeken a T3 Code-ban futó kódoló ágensek mögötti modell.</p>'
-  - id: macbook-intro
-    type: section
-    anchor: macbook-pro
-    header:
-      en: MacBook Pro with M5 Max and 128 GB
-      de: MacBook Pro mit M5 Max und 128 GB
-      zh: 配 M5 Max 和 128 GB 的 MacBook Pro
-      hu: MacBook Pro M5 Maxszal és 128 GB-tal
-  - id: macbook
-    type: text
-    html:
-      en: '<p><strong>What it is.</strong> In Apple’s current MacBook Pro specifications, 128 GB of unified memory is available only with the M5 Max with 18-core CPU and 40-core GPU, at 614 GB/s of memory bandwidth.</p><p><strong>What fits.</strong> Qwen 4 35B at 4 or 8 bits. Unsloth measured its MLX 4-bit build on this configuration at 75 tokens per second (512-token prompt, 35.0 GB peak memory) and llama.cpp with the 4-bit GGUF at 91.2 tokens per second. Inkling 2 Mini fits too. Inkling Small would only fit as a 1- or 2-bit GGUF with an unmerged llama.cpp pull request, at a clear loss of quality.</p><p><strong>Runtime.</strong> Ollama for the quickest start, MLX or llama.cpp for control over the build.</p><p><strong>What it is best used for.</strong> The model you carry: Qwen 4 35B as the local model of a coding agent and for code completion in the IDE, on a train or at a client without sending code anywhere. The bigger, always-on or parallel jobs belong on the Mac Studio or the DGX Spark pair.</p>'
-      de: '<p><strong>Was er ist.</strong> In Apples aktuellen MacBook-Pro-Spezifikationen gibt es 128 GB gemeinsamen Speicher nur mit dem M5 Max mit 18-Kern-CPU und 40-Kern-GPU, bei 614 GB/s Speicherbandbreite.</p><p><strong>Was passt.</strong> Qwen 4 35B mit 4 oder 8 Bit. Unsloth hat seinen MLX-4-Bit-Build auf dieser Konfiguration mit 75 Tokens pro Sekunde gemessen (Prompt mit 512 Tokens, 35,0 GB Spitzenspeicher) und llama.cpp mit dem 4-Bit-GGUF mit 91,2 Tokens pro Sekunde. Inkling 2 Mini passt ebenfalls. Inkling Small würde nur als GGUF mit 1 oder 2 Bit und mit einem nicht übernommenen llama.cpp-Pull-Request passen, bei deutlichem Qualitätsverlust.</p><p><strong>Laufzeit.</strong> Ollama für den schnellsten Start, MLX oder llama.cpp für die Kontrolle über den Build.</p><p><strong>Wofür er sich am besten eignet.</strong> Das Modell zum Mitnehmen: Qwen 4 35B als lokales Modell eines Coding-Agenten und für die Code-Vervollständigung in der IDE, im Zug oder beim Kunden, ohne Code irgendwohin zu schicken. Die größeren, ständig laufenden oder parallelen Aufgaben gehören auf das Mac Studio oder das DGX-Spark-Paar.</p>'
-      zh: '<p><strong>它是什么。</strong>根据 Apple 当前的 MacBook Pro 规格，128 GB 统一内存只能搭配 18 核 CPU、40 核 GPU 的 M5 Max，内存带宽为 614 GB/s。</p><p><strong>能放下什么。</strong>4 位或 8 位的 Qwen 4 35B。Unsloth 在这一配置上测得其 MLX 4 位构建为每秒 75 个 token（512 token 提示，峰值内存 35.0 GB），llama.cpp 运行 4 位 GGUF 为每秒 91.2 个 token。Inkling 2 Mini 也能放下。Inkling Small 只能以 1 位或 2 位 GGUF 加未合并的 llama.cpp pull request 运行，质量损失明显。</p><p><strong>运行环境。</strong>想最快上手用 Ollama；想控制构建用 MLX 或 llama.cpp。</p><p><strong>最适合的用途。</strong>随身携带的模型：在火车上或客户现场，把 Qwen 4 35B 用作编程智能体的本地模型和 IDE 中的代码补全，代码不必发送到任何地方。更大、需常驻或并行的任务应交给 Mac Studio 或两台 DGX Spark。</p>'
-      hu: '<p><strong>Mi ez.</strong> Az Apple jelenlegi MacBook Pro-specifikációi szerint 128 GB egyesített memória csak a 18 magos CPU-val és 40 magos GPU-val szerelt M5 Maxszal érhető el, 614 GB/s memória-sávszélességgel.</p><p><strong>Mi fér rá.</strong> A Qwen 4 35B 4 vagy 8 biten. Az Unsloth ezen a konfiguráción az MLX 4 bites buildjét másodpercenként 75 tokenre mérte (512 tokenes prompt, 35,0 GB csúcsmemória), a llama.cpp-t a 4 bites GGUF-fel 91,2 tokenre. Az Inkling 2 Mini is ráfér. Az Inkling Small csak 1 vagy 2 bites GGUF-ként, egy be nem olvasztott llama.cpp pull requesttel férne rá, érezhető minőségvesztéssel.</p><p><strong>Futtatókörnyezet.</strong> Ollama a leggyorsabb kezdéshez, MLX vagy llama.cpp, ha a buildet maga választja.</p><p><strong>Mire a legjobb.</strong> A magával vitt modellre: a Qwen 4 35B egy kódoló ágens helyi modelljeként és kódkiegészítésre az IDE-ben, vonaton vagy az ügyfélnél, anélkül hogy a kódot bárhová elküldené. A nagyobb, folyamatosan futó vagy párhuzamos feladatok a Mac Studióra vagy a DGX Spark-párosra valók.</p>'
-  - id: macpro-intro
-    type: section
-    anchor: mac-pro
-    header:
-      en: Mac Pro 5,1 with an RTX 3090
-      de: Mac Pro 5,1 mit RTX 3090
-      zh: 配 RTX 3090 的 Mac Pro 5,1
-      hu: Mac Pro 5,1 RTX 3090-nel
-  - id: macpro
-    type: text
-    html:
-      en: '<p><strong>What is the machine and what is the card.</strong> The machine is Apple’s Mac Pro tower of 2010 and 2012 (model identifier MacPro5,1). Apple lists Xeon processors such as the W3565 and E5645, a double-wide PCI Express 2.0 x16 graphics slot, and up to 64 GB of DDR3 ECC memory in the dual-processor models; the newest macOS Apple lists for it is Mojave, with a Metal-capable graphics card. The card is an NVIDIA GeForce RTX 3090: Ampere architecture, 10,496 CUDA cores and 24 GB of GDDR6X memory.</p><p><strong>Which operating systems and drivers.</strong> NVIDIA ended CUDA for macOS with CUDA 10.2, so under macOS the card runs no CUDA model runtime. For local models the machine needs Linux or Windows with NVIDIA’s current driver; Ollama lists the RTX 3090 (compute capability 8.6) among its supported GPUs with driver 550 or newer. The Xeon processors predate Intel’s Sandy Bridge generation, the first with AVX; Ollama documents a fallback library without AVX for such CPUs. Which Linux and Windows versions install on this tower, and whether the runtimes use the card without AVX, is not documented by the vendors.</p><p><strong>What fits.</strong> Qwen 4 35B at 3 or 4 bits: Unsloth recommends its UD-IQ4_XS build for 24 GB cards, with the n-gram embedding outside the card. Inkling Small does not fit. Inkling 2 Mini is recommended for 32 GB or more, so not this card.</p><p><strong>In TYPO3 work.</strong> A CUDA test bench: embeddings for search, a small completion model, and experiments with tools that run only on NVIDIA under Linux.</p>'
-      de: '<p><strong>Was ist der Rechner, was die Karte.</strong> Der Rechner ist Apples Mac-Pro-Tower von 2010 und 2012 (Modell-ID MacPro5,1). Apple nennt Xeon-Prozessoren wie W3565 und E5645, einen doppelt breiten PCI-Express-2.0-x16-Grafiksteckplatz und bis zu 64 GB DDR3-ECC-Speicher in den Modellen mit zwei Prozessoren; als neuestes macOS nennt Apple Mojave, mit einer Metal-fähigen Grafikkarte. Die Karte ist eine NVIDIA GeForce RTX 3090: Ampere-Architektur, 10.496 CUDA-Kerne und 24 GB GDDR6X-Speicher.</p><p><strong>Welche Betriebssysteme und Treiber.</strong> NVIDIA hat CUDA für macOS mit CUDA 10.2 beendet; unter macOS läuft auf der Karte also keine CUDA-Modelllaufzeit. Für lokale Modelle braucht der Rechner Linux oder Windows mit dem aktuellen NVIDIA-Treiber; Ollama führt die RTX 3090 (Compute Capability 8.6) unter den unterstützten GPUs ab Treiber 550. Die Xeon-Prozessoren sind älter als Intels Sandy-Bridge-Generation, die erste mit AVX; Ollama dokumentiert für solche CPUs eine Ausweichbibliothek ohne AVX. Welche Linux- und Windows-Versionen sich auf diesem Tower installieren lassen und ob die Laufzeiten die Karte ohne AVX nutzen, dokumentieren die Hersteller nicht.</p><p><strong>Was passt.</strong> Qwen 4 35B mit 3 oder 4 Bit: Unsloth empfiehlt für Karten mit 24 GB seinen Build UD-IQ4_XS, mit dem N-Gramm-Embedding außerhalb der Karte. Inkling Small passt nicht. Inkling 2 Mini wird ab 32 GB empfohlen, also nicht für diese Karte.</p><p><strong>In der TYPO3-Arbeit.</strong> Ein CUDA-Prüfstand: Embeddings für die Suche, ein kleines Vervollständigungsmodell und Versuche mit Werkzeugen, die nur auf NVIDIA unter Linux laufen.</p>'
-      zh: '<p><strong>机器和显卡分别是什么。</strong>机器是 Apple 2010 年和 2012 年的 Mac Pro 塔式机（型号标识 MacPro5,1）。Apple 列出的配置包括 W3565、E5645 等 Xeon 处理器，一个双槽宽的 PCI Express 2.0 x16 显卡插槽，双处理器型号最多支持 64 GB DDR3 ECC 内存；Apple 列出的最新兼容 macOS 为 Mojave，需配备支持 Metal 的显卡。显卡是 NVIDIA GeForce RTX 3090：Ampere 架构，10,496 个 CUDA 核心，24 GB GDDR6X 显存。</p><p><strong>可用的操作系统和驱动。</strong>NVIDIA 在 CUDA 10.2 之后停止支持 macOS，因此在 macOS 下这张卡无法运行任何 CUDA 模型运行环境。要运行本地模型，这台机器需要安装 Linux 或 Windows 以及 NVIDIA 当前驱动；Ollama 将 RTX 3090（计算能力 8.6）列为支持的 GPU，要求驱动 550 或更高版本。这些 Xeon 处理器早于 Intel 首个支持 AVX 的 Sandy Bridge 代；Ollama 为此类 CPU 提供了不依赖 AVX 的后备库。哪些 Linux 和 Windows 版本能装在这台塔式机上、运行环境在没有 AVX 时能否使用这张显卡，厂商都没有说明。</p><p><strong>能放下什么。</strong>3 位或 4 位的 Qwen 4 35B：Unsloth 为 24 GB 显卡推荐其 UD-IQ4_XS 构建，n-gram 嵌入放在显卡之外。Inkling Small 放不下。Inkling 2 Mini 建议 32 GB 及以上，因此不适合这张卡。</p><p><strong>在 TYPO3 工作中。</strong>一台 CUDA 试验台：为搜索生成嵌入、运行小型补全模型，以及试验只能在 Linux 下 NVIDIA 平台上运行的工具。</p>'
-      hu: '<p><strong>Mi a gép és mi a kártya.</strong> A gép az Apple 2010-es és 2012-es Mac Pro tornya (modellazonosító: MacPro5,1). Az Apple olyan Xeon processzorokat sorol fel, mint a W3565 és az E5645, egy dupla széles PCI Express 2.0 x16 grafikus foglalatot, és a kétprocesszoros modellekben legfeljebb 64 GB DDR3 ECC memóriát; az Apple szerint a legújabb kompatibilis macOS a Mojave, Metal-képes videokártyával. A kártya egy NVIDIA GeForce RTX 3090: Ampere-architektúra, 10 496 CUDA-mag és 24 GB GDDR6X memória.</p><p><strong>Milyen operációs rendszerek és illesztőprogramok.</strong> Az NVIDIA a CUDA 10.2-vel befejezte a macOS-támogatást, így macOS alatt a kártyán nem fut CUDA-alapú modell-futtatókörnyezet. Helyi modellekhez a gépre Linux vagy Windows kell az NVIDIA aktuális illesztőprogramjával; az Ollama a támogatott GPU-k között sorolja fel az RTX 3090-et (8.6-os compute capability) 550-es vagy újabb illesztőprogrammal. A Xeon processzorok régebbiek az Intel Sandy Bridge generációjánál, az első AVX-es generációnál; az Ollama AVX nélküli tartalékkönyvtárat dokumentál az ilyen CPU-khoz. Hogy mely Linux- és Windows-verziók telepíthetők erre a toronyra, és hogy a futtatókörnyezetek AVX nélkül használják-e a kártyát, a gyártók nem dokumentálják.</p><p><strong>Mi fér rá.</strong> A Qwen 4 35B 3 vagy 4 biten: az Unsloth 24 GB-os kártyákhoz az UD-IQ4_XS buildjét ajánlja, az n-gram beágyazással a kártyán kívül. Az Inkling Small nem fér rá. Az Inkling 2 Minit 32 GB-tól ajánlják, így erre a kártyára nem.</p><p><strong>A TYPO3-munkában.</strong> CUDA-próbapad: beágyazások a kereséshez, egy kis kiegészítő modell, és kísérletek olyan eszközökkel, amelyek csak NVIDIA-n, Linux alatt futnak.</p>'
-  - id: jobs-intro
-    type: section
-    anchor: which-machine
-    header:
-      en: Which machine for which job
-      de: Welcher Rechner für welche Aufgabe
-      zh: 哪台机器做哪类工作
-      hu: Melyik gép melyik feladatra
-  - id: jobs
-    type: table
-    columns:
-      - en: Job in TYPO3 work
-        de: Aufgabe in der TYPO3-Arbeit
-        zh: TYPO3 工作中的任务
-        hu: Feladat a TYPO3-munkában
-      - en: Machine
-        de: Rechner
-        zh: 机器
-        hu: Gép
-      - en: Why
-        de: Warum
-        zh: 原因
-        hu: Miért
-    rows:
-      - - en: Coding agent and IDE completion on the road
-          de: Coding-Agent und IDE-Vervollständigung unterwegs
-          zh: 外出时的编程智能体和 IDE 补全
-          hu: Kódoló ágens és IDE-kiegészítés útközben
-        - MacBook Pro
-        - en: Qwen 4 35B fits with room for the IDE; no network needed
-          de: Qwen 4 35B passt mit Platz für die IDE; kein Netz nötig
-          zh: Qwen 4 35B 放得下，还能给 IDE 留出空间；无需网络
-          hu: A Qwen 4 35B ráfér, és marad hely az IDE-nek; nem kell hálózat
-      - - en: Shared model for nr-llm tasks of several sites
-          de: Gemeinsames Modell für nr-llm-Aufgaben mehrerer Websites
-          zh: 为多个网站的 nr-llm 任务提供共享模型
-          hu: Közös modell több webhely nr-llm-feladataihoz
-        - en: DGX Spark pair
-          de: DGX-Spark-Paar
-          zh: 两台 DGX Spark
-          hu: DGX Spark-páros
-        - en: Always on, Linux, OpenAI-compatible servers built for parallel requests
-          de: Läuft ständig, Linux, OpenAI-kompatible Server für parallele Anfragen
-          zh: 常驻运行，Linux，为并发请求设计的 OpenAI 兼容服务器
-          hu: Folyamatosan fut, Linux, párhuzamos kérésekre épített OpenAI-kompatibilis szerverek
-      - - en: Batch translation or alt texts for a whole site
-          de: Batch-Übersetzung oder Alternativtexte für eine ganze Website
-          zh: 为整个网站批量翻译或生成替代文本
-          hu: Kötegelt fordítás vagy alternatív szövegek egy teljes webhelyhez
-        - en: DGX Spark pair or Mac Studio
-          de: DGX-Spark-Paar oder Mac Studio
-          zh: 两台 DGX Spark 或 Mac Studio
-          hu: DGX Spark-páros vagy Mac Studio
-        - en: Runs overnight without blocking a laptop
-          de: Läuft über Nacht, ohne einen Laptop zu blockieren
-          zh: 可整夜运行，不占用笔记本
-          hu: Éjszaka fut, nem foglal le laptopot
-      - - en: The largest model, one user, long context
-          de: Das größte Modell, ein Nutzer, langer Kontext
-          zh: 最大的模型、单用户、长上下文
-          hu: A legnagyobb modell, egy felhasználó, hosszú kontextus
-        - Mac Studio
-        - en: 256 GB in one machine for Inkling Small, quietly on a desk
-          de: 256 GB in einem Rechner für Inkling Small, leise auf dem Schreibtisch
-          zh: 单台 256 GB 即可运行 Inkling Small，安静地放在桌上
-          hu: 256 GB egy gépben az Inkling Smallhoz, csendben az asztalon
-      - - en: Embeddings and CUDA-only experiments
-          de: Embeddings und Versuche nur mit CUDA
-          zh: 嵌入以及仅支持 CUDA 的实验
-          hu: Beágyazások és csak CUDA-s kísérletek
-        - en: Mac Pro with RTX 3090
-          de: Mac Pro mit RTX 3090
-          zh: 配 RTX 3090 的 Mac Pro
-          hu: Mac Pro RTX 3090-nel
-        - en: 24 GB of CUDA memory for tools that need NVIDIA
-          de: 24 GB CUDA-Speicher für Werkzeuge, die NVIDIA brauchen
-          zh: 24 GB CUDA 显存，满足需要 NVIDIA 的工具
-          hu: 24 GB CUDA-memória az NVIDIA-t igénylő eszközökhöz
-  - id: sources
-    type: sources
-    items:
-      - title: Apple, Mac Studio technical specifications
-        url: https://www.apple.com/mac-studio/specs/
-      - title: Apple, MacBook Pro technical specifications
-        url: https://www.apple.com/macbook-pro/specs/
-      - title: Apple, Identify your Mac Pro model (MacPro5,1, newest macOS)
-        url: https://support.apple.com/en-us/102887
-      - title: Apple, Mac Pro (Mid 2010) technical specifications
-        url: https://support.apple.com/en-us/112578
-      - title: Apple, Mac Pro (Mid 2012) technical specifications
-        url: https://support.apple.com/kb/SP652
-      - title: NVIDIA DGX Spark product page and specifications
-        url: https://www.nvidia.com/en-us/products/workstations/dgx-spark/
-      - title: NVIDIA GeForce RTX 3090 specifications
-        url: https://www.nvidia.com/en-us/geforce/graphics-cards/30-series/rtx-3090-3090ti/
-      - title: NVIDIA CUDA 10.2 release notes (last CUDA for macOS)
-        url: https://docs.nvidia.com/cuda/archive/10.2/cuda-toolkit-release-notes/index.html
-      - title: 'Ollama docs: hardware support and troubleshooting (CPU libraries)'
-        url: https://docs.ollama.com/gpu
-      - title: 'Wikipedia: Advanced Vector Extensions, CPUs with AVX'
-        url: https://en.wikipedia.org/wiki/Advanced_Vector_Extensions
-      - title: 'Unsloth: Qwen4 35B-A3B, hardware requirements and speeds'
-        url: https://unsloth.ai/docs/models/qwen4
-      - title: Inkling 2 Mini model card (required hardware)
-        url: https://huggingface.co/thinkingmachines/Inkling-2-Mini
-      - title: 'Mia’s AI Lab: Inkling-Small-NVFP4 on Dual DGX Spark'
-        url: https://github.com/MiaAI-Lab/Inkling-Small-NVFP4-Dual-DGX-Sparks
+- id: hero
+  type: hero
+  eyebrow:
+    en: Local models
+    de: Lokale Modelle
+    zh: 本地模型
+    hu: Helyi modellek
+  header:
+    en: Four machines for local models
+    de: Vier Rechner für lokale Modelle
+    zh: 运行本地模型的四台机器
+    hu: Négy gép helyi modellekhez
+  text:
+    en: The hardware this lab’s owner uses, as worked examples. For each machine, what it is, which models fit, which runtime suits it and what it is good for in TYPO3 work.
+    de: 'Die Hardware, die der Betreiber dieses Labs nutzt, als durchgerechnete Beispiele. Für jeden Rechner: was er ist, welche Modelle passen, welche Laufzeit sich eignet und wofür er in der TYPO3-Arbeit taugt.'
+    zh: 以本 Lab 负责人使用的硬件为实例。逐台说明：它是什么、能放下哪些模型、适合哪种运行环境，以及在 TYPO3 工作中适合做什么。
+    hu: 'A Lab üzemeltetője által használt hardver kidolgozott példaként. Gépenként: mi ez, mely modellek férnek rá, melyik futtatókörnyezet illik hozzá, és mire jó a TYPO3-munkában.'
+- id: how-to-read
+  type: callout
+  variant: note
+  html:
+    en: "<p><strong>How to read this page.</strong> Specifications come from Apple and NVIDIA. Speeds come only from measurements others published, with their conditions. None of the four machines was measured for this page: the Mac these pages were written on is a different one. The page describes what each machine can hold by the memory arithmetic and what others have published.</p>"
+    de: "<p><strong>So lesen Sie diese Seite.</strong> Spezifikationen stammen von Apple und NVIDIA. Geschwindigkeiten stammen nur aus Messungen, die andere veröffentlicht haben, mit ihren Bedingungen. Keiner der vier Rechner wurde für diese Seite gemessen: Der Mac, auf dem diese Seiten entstanden sind, ist ein anderer. Die Seite beschreibt, was jeder Rechner nach der Speicherrechnung fasst und was andere veröffentlicht haben.</p>"
+    zh: "<p><strong>如何阅读本页。</strong>规格数据来自 Apple 和 NVIDIA。速度数据仅来自他人公布的测量结果，并注明其条件。本页没有对这四台机器做任何测量：编写这些页面所用的 Mac 是另一台。本页根据内存计算说明每台机器能容纳什么，以及他人公布了哪些结果。</p>"
+    hu: "<p><strong>Hogyan olvassa ezt az oldalt.</strong> A specifikációk az Apple-től és az NVIDIA-tól származnak. A sebességek csak mások által közzétett mérésekből, azok feltételeivel. Egyik gépet sem mértük ehhez az oldalhoz: a Mac, amelyen ezek az oldalak készültek, egy másik gép. Az oldal a memóriaszámítás alapján írja le, mit bír el az egyes gép, és mit tettek közzé mások.</p>"
+- id: arithmetic-intro
+  type: section
+  anchor: arithmetic
+  header:
+    en: Memory arithmetic you can redo
+    de: Speicherrechnung zum Nachrechnen
+    zh: 可自行复算的内存计算
+    hu: Újraszámolható memóriaszámítás
+- id: arithmetic
+  type: text
+  html:
+    en: "<p><strong>Weights:</strong> the download size of the build you choose. <strong>Context:</strong> the KV cache grows with the length of the conversation and the number of parallel requests; the runtime reports it at start. <strong>Overhead:</strong> the runtime, the operating system and the other programs you keep open.</p><p><strong>Example, Qwen 4 35B with Ollama on the MacBook Pro:</strong> Ollama’s qwen4 is a 37 GB download; in the lab (M1 Max, 16,384-token context) it held about 25 GB in memory, so at least 90 of 128 GB stay for context, the system and your IDE. <strong>Example, Inkling Small on the Mac Studio:</strong> the MXFP4 build takes 140.3 of 256 GB, the NVFP4 build 170.8 GB; the rest has to hold the context and macOS. <strong>Example, Inkling Small on two DGX Sparks:</strong> split in two, the NVFP4 build needs about 85 GB per Spark, and Mia’s recipe reports room for a KV cache of 1,142,712 tokens across both.</p><p>Do the same sum for your machine: download size plus a comfortable margin must stay below the memory the model runs from.</p>"
+    de: "<p><strong>Gewichte:</strong> die Download-Größe des gewählten Builds. <strong>Kontext:</strong> Der KV-Cache wächst mit der Länge des Gesprächs und der Zahl paralleler Anfragen; die Laufzeit meldet ihn beim Start. <strong>Zusatzbedarf:</strong> die Laufzeit, das Betriebssystem und die anderen Programme, die Sie offen halten.</p><p><strong>Beispiel, Qwen 4 35B mit Ollama auf dem MacBook Pro:</strong> Ollamas qwen4 ist ein Download von 37 GB; im Lab (M1 Max, Kontext 16.384 Tokens) belegte es etwa 25 GB Speicher, von 128 GB bleiben also mindestens 90 GB für Kontext, System und Ihre IDE. <strong>Beispiel, Inkling Small auf dem Mac Studio:</strong> Der MXFP4-Build belegt 140,3 von 256 GB, der NVFP4-Build 170,8 GB; der Rest muss Kontext und macOS tragen. <strong>Beispiel, Inkling Small auf zwei DGX Spark:</strong> Halbiert braucht der NVFP4-Build etwa 85 GB pro Spark, und Mias Rezept meldet Platz für einen KV-Cache von 1.142.712 Tokens über beide.</p><p>Rechnen Sie dasselbe für Ihren Rechner: Download-Größe plus eine bequeme Reserve muss unter dem Speicher bleiben, aus dem das Modell läuft.</p>"
+    zh: "<p><strong>权重：</strong>所选构建的下载大小。<strong>上下文：</strong>KV 缓存随对话长度和并发请求数增长，运行环境启动时会报告其大小。<strong>额外开销：</strong>运行环境、操作系统以及你同时打开的其他程序。</p><p><strong>示例：在 MacBook Pro 上用 Ollama 运行 Qwen 4 35B。</strong>Ollama 的 qwen4 下载为 37 GB；在本 Lab（M1 Max，上下文 16,384 token）中它在内存中占用约 25 GB，因此 128 GB 中至少有 90 GB 留给上下文、系统和 IDE。<strong>示例：在 Mac Studio 上运行 Inkling Small。</strong>MXFP4 构建占用 256 GB 中的 140.3 GB，NVFP4 构建占用 170.8 GB；剩余部分要容纳上下文和 macOS。<strong>示例：在两台 DGX Spark 上运行 Inkling Small。</strong>拆成两半后，NVFP4 构建每台约需 85 GB，Mia 的方案报告两台合计可容纳 1,142,712 个 token 的 KV 缓存。</p><p>请为你自己的机器做同样的计算：下载大小加上足够的余量，必须低于模型运行所用的内存。</p>"
+    hu: "<p><strong>Súlyok:</strong> a választott build letöltési mérete. <strong>Kontextus:</strong> a KV-gyorsítótár a beszélgetés hosszával és a párhuzamos kérések számával nő; a futtatókörnyezet induláskor kiírja. <strong>Többletigény:</strong> a futtatókörnyezet, az operációs rendszer és a nyitva tartott egyéb programok.</p><p><strong>Példa, Qwen 4 35B Ollamával a MacBook Prón:</strong> az Ollama qwen4-e 37 GB-os letöltés; a Labban (M1 Max, 16 384 tokenes kontextus) kb. 25 GB memóriát foglalt, így a 128 GB-ból legalább 90 GB marad kontextusra, rendszerre és az IDE-re. <strong>Példa, Inkling Small a Mac Studión:</strong> az MXFP4-build a 256 GB-ból 140,3 GB-ot foglal, az NVFP4-build 170,8 GB-ot; a maradéknak kell elbírnia a kontextust és a macOS-t. <strong>Példa, Inkling Small két DGX Sparkon:</strong> kettéosztva az NVFP4-build Sparkonként nagyjából 85 GB-ot igényel, és Mia receptje a kettőn összesen 1 142 712 tokenes KV-gyorsítótárnak jelez helyet.</p><p>Végezze el ugyanezt a saját gépére: a letöltési méret plusz egy kényelmes ráhagyás maradjon a modellt futtató memória alatt.</p>"
+- id: compare-intro
+  type: section
+  anchor: compare
+  header:
+    en: The four machines compared
+    de: Die vier Rechner im Vergleich
+    zh: 四台机器对比
+    hu: A négy gép összehasonlítása
+- id: compare-diagram
+  type: text
+  layout: media-above
+  image:
+    file: hardware-four-machines.svg
+    alt:
+      en: Diagram of the four machines with their memory as bars. The Mac Studio with 256 GB holds Inkling Small as NVFP4 with 170.8 GB. Two DGX Sparks with 128 GB each, joined by a cable, hold about 85 GB of Inkling Small each. The MacBook Pro with M5 Max and 128 GB holds Qwen 4 35B with Ollama, a 37 GB download that held about 25 GB in memory when measured, so at least 90 GB stay free. The Mac Pro 5,1 has an RTX 3090 with 24 GB beside up to 64 GB of system memory.
+      de: Diagramm der vier Rechner mit ihrem Speicher als Balken. Das Mac Studio mit 256 GB fasst Inkling Small als NVFP4 mit 170,8 GB. Zwei DGX Spark mit je 128 GB, per Kabel verbunden, fassen je etwa 85 GB von Inkling Small. Das MacBook Pro mit M5 Max und 128 GB fasst Qwen 4 35B mit Ollama, einen Download von 37 GB, der gemessen etwa 25 GB Speicher belegte, sodass mindestens 90 GB frei bleiben. Der Mac Pro 5,1 hat eine RTX 3090 mit 24 GB neben bis zu 64 GB Arbeitsspeicher.
+      zh: 四台机器及其内存的条形示意图。256 GB 的 Mac Studio 可容纳 170.8 GB 的 Inkling Small NVFP4 版本。两台通过线缆相连、各有 128 GB 的 DGX Spark 各承载约 85 GB 的 Inkling Small。搭载 M5 Max 和 128 GB 的 MacBook Pro 用 Ollama 运行 Qwen 4 35B：下载 37 GB，实测在内存中约占 25 GB，因此至少剩 90 GB。Mac Pro 5,1 配有 24 GB 的 RTX 3090，另有最多 64 GB 系统内存。
+      hu: 'A négy gép ábrája, a memóriájuk sávként. A 256 GB-os Mac Studio az Inkling Small 170,8 GB-os NVFP4 buildjét fogadja be. Két, kábellel összekötött, egyenként 128 GB-os DGX Spark gépenként körülbelül 85 GB-ot tart az Inkling Smallból. Az M5 Max chipes, 128 GB-os MacBook Pro Ollamával futtatja a Qwen 4 35B-t: 37 GB-os letöltés, amely mérve kb. 25 GB memóriát foglalt, így legalább 90 GB szabad marad. A Mac Pro 5,1-ben egy 24 GB-os RTX 3090 van, mellette legfeljebb 64 GB rendszermemória.'
+    caption:
+      en: Our diagram of the four machines and what fits into their memory, with the figures of this page.
+      de: Unser Diagramm der vier Rechner und dessen, was in ihren Speicher passt, mit den Zahlen dieser Seite.
+      zh: 我们绘制的四台机器及其内存可容纳内容的示意图，数据取自本页。
+      hu: Saját ábránk a négy gépről és arról, mi fér a memóriájukba, ennek az oldalnak az adataival.
+  html:
+    en: "<p>The model’s build plus room for the context must fit into the memory it runs from. The table below gives the details.</p>"
+    de: "<p>Der Build des Modells und Platz für den Kontext müssen in den Speicher passen, aus dem es läuft. Die Tabelle darunter nennt die Einzelheiten.</p>"
+    zh: "<p>模型的构建版本加上上下文所需空间，必须能放进其运行所用的内存。详细数据见下表。</p>"
+    hu: "<p>A modell buildjének és a kontextus helyének bele kell férnie abba a memóriába, amelyből fut. A részleteket az alábbi táblázat adja.</p>"
+- id: compare
+  type: table
+  columns:
+  - en: Machine
+    de: Rechner
+    zh: 机器
+    hu: Gép
+  - en: Memory for models
+    de: Speicher für Modelle
+    zh: 模型可用内存
+    hu: Memória a modelleknek
+  - en: Memory bandwidth
+    de: Speicherbandbreite
+    zh: 内存带宽
+    hu: Memória-sávszélesség
+  - en: Runtimes that fit
+    de: Passende Laufzeiten
+    zh: 适合的运行环境
+    hu: Illő futtatókörnyezetek
+  - Qwen 4 35B
+  - Inkling Small
+  rows:
+  - - en: Mac Studio, M5 Ultra
+      de: Mac Studio, M5 Ultra
+      zh: Mac Studio，M5 Ultra
+      hu: Mac Studio, M5 Ultra
+    - en: 256 GB unified
+      de: 256 GB gemeinsam
+      zh: 256 GB 统一内存
+      hu: 256 GB egyesített
+    - 1.2 TB/s
+    - MLX, llama.cpp, Ollama
+    - en: Yes, up to BF16 (114 GB)
+      de: Ja, bis BF16 (114 GB)
+      zh: 可以，最高 BF16（114 GB）
+      hu: Igen, BF16-ig (114 GB)
+    - en: Yes, MXFP4 or NVFP4 with mlx-vlm
+      de: Ja, MXFP4 oder NVFP4 mit mlx-vlm
+      zh: 可以，通过 mlx-vlm 运行 MXFP4 或 NVFP4
+      hu: Igen, MXFP4 vagy NVFP4 mlx-vlm-mel
+  - - en: Two DGX Sparks, GB10, joined by ConnectX-7
+      de: Zwei DGX Spark, GB10, über ConnectX-7 verbunden
+      zh: 两台 DGX Spark（GB10），通过 ConnectX-7 连接
+      hu: Két DGX Spark, GB10, ConnectX-7-tel összekötve
+    - en: 2 × 128 GB unified
+      de: 2 × 128 GB gemeinsam
+      zh: 2 × 128 GB 统一内存
+      hu: 2 × 128 GB egyesített
+    - en: 273 GB/s each
+      de: je 273 GB/s
+      zh: 每台 273 GB/s
+      hu: egyenként 273 GB/s
+    - en: vLLM, SGLang, TensorFold, llama.cpp, Ollama
+      de: vLLM, SGLang, TensorFold, llama.cpp, Ollama
+      zh: vLLM、SGLang、TensorFold、llama.cpp、Ollama
+      hu: vLLM, SGLang, TensorFold, llama.cpp, Ollama
+    - en: Yes, on one Spark
+      de: Ja, auf einem Spark
+      zh: 可以，一台即可
+      hu: Igen, egy Sparkon
+    - en: Yes, NVFP4 across both (Mia’s recipe)
+      de: Ja, NVFP4 über beide (Mias Rezept)
+      zh: 可以，NVFP4 跨两台运行（Mia 的方案）
+      hu: Igen, NVFP4 a kettőn (Mia receptje)
+  - - en: MacBook Pro, M5 Max (40-core GPU)
+      de: MacBook Pro, M5 Max (40-Kern-GPU)
+      zh: MacBook Pro，M5 Max（40 核 GPU）
+      hu: MacBook Pro, M5 Max (40 magos GPU)
+    - en: 128 GB unified
+      de: 128 GB gemeinsam
+      zh: 128 GB 统一内存
+      hu: 128 GB egyesített
+    - 614 GB/s
+    - MLX, llama.cpp, Ollama
+    - en: Yes, 4-bit or 8-bit
+      de: Ja, 4 Bit oder 8 Bit
+      zh: 可以，4 位或 8 位
+      hu: Igen, 4 vagy 8 biten
+    - en: Only 1–2-bit GGUF with an unmerged llama.cpp pull request; not recommended
+      de: Nur GGUF mit 1–2 Bit und einem nicht übernommenen llama.cpp-Pull-Request; nicht empfohlen
+      zh: 只能用 1–2 位 GGUF 加未合并的 llama.cpp pull request；不推荐
+      hu: Csak 1–2 bites GGUF egy be nem olvasztott llama.cpp pull requesttel; nem ajánlott
+  - - en: Mac Pro 5,1 with GeForce RTX 3090, under Linux or Windows
+      de: Mac Pro 5,1 mit GeForce RTX 3090, unter Linux oder Windows
+      zh: 配 GeForce RTX 3090 的 Mac Pro 5,1，运行 Linux 或 Windows
+      hu: Mac Pro 5,1 GeForce RTX 3090-nel, Linux vagy Windows alatt
+    - en: 24 GB on the card; up to 64 GB system memory
+      de: 24 GB auf der Karte; bis 64 GB Arbeitsspeicher
+      zh: 显卡 24 GB；系统内存最高 64 GB
+      hu: 24 GB a kártyán; legfeljebb 64 GB rendszermemória
+    - en: card memory GDDR6X; system DDR3
+      de: Kartenspeicher GDDR6X; System DDR3
+      zh: 显存为 GDDR6X；系统内存为 DDR3
+      hu: kártyamemória GDDR6X; rendszer DDR3
+    - en: CUDA builds of llama.cpp or Ollama
+      de: CUDA-Builds von llama.cpp oder Ollama
+      zh: llama.cpp 或 Ollama 的 CUDA 版本
+      hu: A llama.cpp vagy az Ollama CUDA-buildjei
+    - en: 3- or 4-bit, engram outside the card
+      de: 3 oder 4 Bit, Engram außerhalb der Karte
+      zh: 3 位或 4 位，engram 放在显卡之外
+      hu: 3 vagy 4 bit, engram a kártyán kívül
+    - en: 'No'
+      de: Nein
+      zh: 不可以
+      hu: Nem
+  space: joined
+- id: own-measurement
+  type: callout
+  variant: info
+  space: joined
+  html:
+    en: "<p><strong>The one own measurement, on a fifth machine.</strong> The lab ran Qwen 4 35B on a MacBook Pro with M1 Max and 64 GB, which is not one of the four machines above, on 5 December 2026. Ollama 0.40.21 wrote 40 to 45 tokens per second and held 24.9 to 25.8 GB in memory at a 16,384-token context; llama.cpp 1.1.1 wrote 44.6 tokens per second with the UD-Q4_K_XL build. The details, the conditions and a TYPO3 test are on the Qwen 4 35B page. None of the four machines on this page was measured.</p>"
+    de: "<p><strong>Die eine eigene Messung, auf einem fünften Rechner.</strong> Das Lab hat Qwen 4 35B am 5. Dezember 2026 auf einem MacBook Pro mit M1 Max und 64 GB betrieben, das keiner der vier Rechner oben ist. Ollama 0.40.21 schrieb 40 bis 45 Tokens pro Sekunde und belegte bei einem Kontext von 16.384 Tokens 24,9 bis 25,8 GB Speicher; llama.cpp 1.1.1 schrieb mit dem Build UD-Q4_K_XL 44,6 Tokens pro Sekunde. Einzelheiten, Bedingungen und ein TYPO3-Test stehen auf der Seite zu Qwen 4 35B. Keiner der vier Rechner dieser Seite wurde gemessen.</p>"
+    zh: "<p><strong>唯一的一次自测，在第五台机器上。</strong>本 Lab 于 2026 年 12 月 5 日在一台 M1 Max、64 GB 的 MacBook Pro 上运行了 Qwen 4 35B，它不属于上面的四台机器。Ollama 0.40.21 每秒生成 40 至 45 个 token，在 16,384 token 上下文下占用 24.9 至 25.8 GB 内存；llama.cpp 1.1.1 使用 UD-Q4_K_XL 版本每秒生成 44.6 个 token。详细数据、测试条件和一项 TYPO3 测试见 Qwen 4 35B 页面。本页的四台机器都没有测量过。</p>"
+    hu: "<p><strong>Az egyetlen saját mérés, egy ötödik gépen.</strong> A Lab 2026. december 5-én egy M1 Max-os, 64 GB-os MacBook Prón futtatta a Qwen 4 35B-t, amely nem tartozik a fenti négy gép közé. Az Ollama 0.40.21 másodpercenként 40–45 tokent írt, és 16 384 tokenes kontextusnál 24,9–25,8 GB memóriát foglalt; a llama.cpp 1.1.1 az UD-Q4_K_XL builddel 44,6 token/s-ot írt. A részletek, a feltételek és egy TYPO3-teszt a Qwen 4 35B oldalán olvashatók. Az oldal négy gépe közül egyiket sem mértük.</p>"
+- id: studio-intro
+  type: section
+  anchor: mac-studio
+  header:
+    en: Mac Studio with 256 GB
+    de: Mac Studio mit 256 GB
+    zh: 256 GB 的 Mac Studio
+    hu: Mac Studio 256 GB-tal
+- id: studio
+  type: text
+  html:
+    en: "<p><strong>What it is.</strong> In Apple’s current specifications (read 5 December 2026), 256 GB of unified memory comes with the M5 Ultra: 36-core CPU, 80-core GPU and 1.2 TB/s of memory bandwidth; 512 GB is the other option. An older Mac Studio with 256 GB has a different chip and bandwidth, but the memory arithmetic stays the same.</p><p><strong>What fits.</strong> Qwen 4 35B in any build, even BF16, with room to spare. Inkling Small as the MXFP4 build (140.3 GB) or the official NVFP4 checkpoint (170.8 GB) with mlx-vlm. Inkling 2 Mini as well.</p><p><strong>Runtime.</strong> MLX for the large models; Ollama and llama.cpp for Qwen 4.</p><p><strong>In TYPO3 work.</strong> The quiet single-user machine for the largest model of this section: long contexts such as a whole extension in one prompt, or two models side by side, for example Qwen 4 for completion and Inkling Small for harder reviews.</p>"
+    de: "<p><strong>Was er ist.</strong> In Apples aktuellen Spezifikationen (gelesen am 5. Dezember 2026) gibt es 256 GB gemeinsamen Speicher mit dem M5 Ultra: 36-Kern-CPU, 80-Kern-GPU und 1,2 TB/s Speicherbandbreite; 512 GB ist die andere Option. Ein älteres Mac Studio mit 256 GB hat einen anderen Chip und eine andere Bandbreite, die Speicherrechnung bleibt aber dieselbe.</p><p><strong>Was passt.</strong> Qwen 4 35B in jedem Build, selbst BF16, mit Reserve. Inkling Small als MXFP4-Build (140,3 GB) oder als offizieller NVFP4-Checkpoint (170,8 GB) mit mlx-vlm. Inkling 2 Mini ebenso.</p><p><strong>Laufzeit.</strong> MLX für die großen Modelle; Ollama und llama.cpp für Qwen 4.</p><p><strong>In der TYPO3-Arbeit.</strong> Der leise Einzelplatzrechner für das größte Modell dieses Bereichs: lange Kontexte wie eine ganze Extension in einem Prompt, oder zwei Modelle nebeneinander, etwa Qwen 4 für die Vervollständigung und Inkling Small für schwierigere Reviews.</p>"
+    zh: "<p><strong>它是什么。</strong>根据 Apple 当前规格（2026 年 12 月 5 日查阅），256 GB 统一内存配置搭配 M5 Ultra：36 核 CPU、80 核 GPU、1.2 TB/s 内存带宽；另一选项是 512 GB。较早的 256 GB Mac Studio 芯片和带宽不同，但内存计算方法相同。</p><p><strong>能放下什么。</strong>Qwen 4 35B 的任何构建，甚至 BF16，且仍有余量。Inkling Small 的 MXFP4 构建（140.3 GB）或官方 NVFP4 检查点（170.8 GB），通过 mlx-vlm 运行。Inkling 2 Mini 也可以。</p><p><strong>运行环境。</strong>大模型用 MLX；Qwen 4 可用 Ollama 和 llama.cpp。</p><p><strong>在 TYPO3 工作中。</strong>运行本栏目最大模型的安静单用户机器：适合长上下文，例如把整个扩展放进一个提示，或同时运行两个模型，比如用 Qwen 4 做补全、用 Inkling Small 做更难的审查。</p>"
+    hu: "<p><strong>Mi ez.</strong> Az Apple jelenlegi specifikációi szerint (2026. december 5-én olvasva) a 256 GB egyesített memória az M5 Ultrával érhető el: 36 magos CPU, 80 magos GPU és 1,2 TB/s memória-sávszélesség; a másik lehetőség 512 GB. Egy régebbi, 256 GB-os Mac Studióban más chip és sávszélesség van, de a memóriaszámítás ugyanaz.</p><p><strong>Mi fér rá.</strong> A Qwen 4 35B bármely buildje, még a BF16 is, tartalékkal. Az Inkling Small MXFP4-buildként (140,3 GB) vagy hivatalos NVFP4-checkpointként (170,8 GB) mlx-vlm-mel. Az Inkling 2 Mini szintén.</p><p><strong>Futtatókörnyezet.</strong> MLX a nagy modellekhez; Ollama és llama.cpp a Qwen 4-hez.</p><p><strong>A TYPO3-munkában.</strong> Csendes, egyfelhasználós gép a szakasz legnagyobb modelljéhez: hosszú kontextusok, például egy teljes bővítmény egyetlen promptban, vagy két modell egymás mellett, például a Qwen 4 kódkiegészítésre és az Inkling Small nehezebb átnézésekre.</p>"
+- id: spark-intro
+  type: section
+  anchor: dgx-spark
+  header:
+    en: Two DGX Sparks with their connecting cable
+    de: Zwei DGX Spark mit Verbindungskabel
+    zh: 用连接线相连的两台 DGX Spark
+    hu: Két DGX Spark összekötő kábellel
+- id: spark
+  type: text
+  html:
+    en: "<p><strong>What it is.</strong> NVIDIA DGX Spark is a desktop computer with the GB10 Grace Blackwell superchip: up to 20 Grace CPU cores, up to 1 petaFLOP of FP4 compute, 64 or 128 GB of coherent unified LPDDR5x memory at 273 GB/s, up to 4 TB of NVMe storage, 10 GbE and a ConnectX-7 network interface at 200 Gbps. It ships with DGX OS, a Linux distribution based on Ubuntu. NVIDIA rates one unit for inference with models of up to 200 billion parameters; the table above assumes the 128 GB version.</p><p><strong>Joined by cable.</strong> NVIDIA says up to four DGX Sparks can work together over ConnectX-7. Mia’s recipe joins two directly: a second network on the ConnectX-7 ports carries RDMA traffic (RoCE) for NCCL, each Spark computes half of every layer (tensor parallelism of 2), and the weights live once on the first Spark. Together the pair has 256 GB, enough for models that do not fit on one unit, longer contexts and more requests at the same time.</p><p><strong>What fits.</strong> Qwen 4 35B on one Spark, in any build. Inkling Small in NVFP4 across both, as in Mia’s recipe. Inkling 2 Mini on one Spark, as Thinking Machines supports it.</p><p><strong>In TYPO3 work.</strong> The always-on model server for a team: an OpenAI-compatible endpoint for nr-llm tasks of several TYPO3 instances, batch translation of site content overnight, and the model behind coding agents that run in T3 Code on other machines.</p>"
+    de: "<p><strong>Was er ist.</strong> NVIDIA DGX Spark ist ein Desktop-Rechner mit dem Superchip GB10 Grace Blackwell: bis zu 20 Grace-CPU-Kerne, bis zu 1 PetaFLOP FP4-Rechenleistung, 64 oder 128 GB kohärenter gemeinsamer LPDDR5x-Speicher mit 273 GB/s, bis zu 4 TB NVMe-Speicher, 10 GbE und eine ConnectX-7-Netzwerkschnittstelle mit 200 Gbit/s. Er kommt mit DGX OS, einer Linux-Distribution auf Basis von Ubuntu. NVIDIA nennt für eine Einheit Inferenz mit Modellen bis 200 Milliarden Parameter; die Tabelle oben geht von der Version mit 128 GB aus.</p><p><strong>Per Kabel verbunden.</strong> Laut NVIDIA können bis zu vier DGX Spark über ConnectX-7 zusammenarbeiten. Mias Rezept verbindet zwei direkt: Ein zweites Netz über die ConnectX-7-Ports trägt RDMA-Verkehr (RoCE) für NCCL, jeder Spark rechnet die Hälfte jeder Schicht (Tensor-Parallelität 2), und die Gewichte liegen einmal auf dem ersten Spark. Zusammen hat das Paar 256 GB, genug für Modelle, die auf eine Einheit nicht passen, für längere Kontexte und mehr gleichzeitige Anfragen.</p><p><strong>Was passt.</strong> Qwen 4 35B auf einem Spark, in jedem Build. Inkling Small in NVFP4 über beide, wie in Mias Rezept. Inkling 2 Mini auf einem Spark, wie Thinking Machines es unterstützt.</p><p><strong>In der TYPO3-Arbeit.</strong> Der ständig laufende Modellserver für ein Team: ein OpenAI-kompatibler Endpunkt für nr-llm-Aufgaben mehrerer TYPO3-Instanzen, Batch-Übersetzung von Website-Inhalten über Nacht und das Modell hinter Coding-Agenten, die in T3 Code auf anderen Rechnern laufen.</p>"
+    zh: "<p><strong>它是什么。</strong>NVIDIA DGX Spark 是一台搭载 GB10 Grace Blackwell 超级芯片的桌面计算机：最多 20 个 Grace CPU 核心、最高 1 PetaFLOP 的 FP4 算力、64 GB 或 128 GB 的一致性统一 LPDDR5x 内存（273 GB/s）、最多 4 TB NVMe 存储、10 GbE 网口，以及 200 Gbps 的 ConnectX-7 网卡。它预装 DGX OS，一个基于 Ubuntu 的 Linux 发行版。NVIDIA 标称单台可对最多 2000 亿参数的模型进行推理；上表按 128 GB 版本计算。</p><p><strong>用线缆连接。</strong>NVIDIA 表示最多四台 DGX Spark 可以通过 ConnectX-7 协同工作。Mia 的方案将两台直接相连：ConnectX-7 端口上的第二个网络为 NCCL 承载 RDMA 流量（RoCE），每台 Spark 计算每一层的一半（张量并行度 2），权重只在第一台上存一份。两台合计 256 GB，足以运行单台放不下的模型，支持更长的上下文和更多并发请求。</p><p><strong>能放下什么。</strong>Qwen 4 35B 的任何构建，单台即可。Inkling Small 的 NVFP4 构建，按 Mia 的方案跨两台运行。Inkling 2 Mini 单台即可，Thinking Machines 官方支持。</p><p><strong>在 TYPO3 工作中。</strong>团队的常驻模型服务器：为多个 TYPO3 实例的 nr-llm 任务提供 OpenAI 兼容端点，夜间批量翻译网站内容，并作为在其他机器上的 T3 Code 中运行的编程智能体背后的模型。</p>"
+    hu: "<p><strong>Mi ez.</strong> Az NVIDIA DGX Spark asztali számítógép a GB10 Grace Blackwell szuperchippel: legfeljebb 20 Grace CPU-mag, legfeljebb 1 petaFLOP FP4-számítási teljesítmény, 64 vagy 128 GB koherens, egyesített LPDDR5x memória 273 GB/s-mal, legfeljebb 4 TB NVMe-tároló, 10 GbE és egy 200 Gbps-os ConnectX-7 hálózati csatoló. DGX OS-sel érkezik, amely Ubuntu-alapú Linux-disztribúció. Az NVIDIA egy egységre legfeljebb 200 milliárd paraméteres modellek következtetését adja meg; a fenti táblázat a 128 GB-os változattal számol.</p><p><strong>Kábellel összekötve.</strong> Az NVIDIA szerint legfeljebb négy DGX Spark dolgozhat együtt ConnectX-7-en keresztül. Mia receptje kettőt közvetlenül köt össze: a ConnectX-7 portokon futó második hálózat viszi az RDMA-forgalmat (RoCE) az NCCL-nek, mindkét Spark minden réteg felét számolja (2-es tenzorpárhuzamosság), a súlyok pedig egyszer, az első Sparkon vannak. A pár együtt 256 GB, ami elég az egy egységre nem férő modellekhez, hosszabb kontextusokhoz és több egyidejű kéréshez.</p><p><strong>Mi fér rá.</strong> A Qwen 4 35B bármely buildje egy Sparkon. Az Inkling Small NVFP4-ben a kettőn, Mia receptje szerint. Az Inkling 2 Mini egy Sparkon, ahogy a Thinking Machines támogatja.</p><p><strong>A TYPO3-munkában.</strong> Folyamatosan futó modellszerver egy csapatnak: OpenAI-kompatibilis végpont több TYPO3-példány nr-llm-feladataihoz, webhelytartalmak éjszakai kötegelt fordítása, és a más gépeken a T3 Code-ban futó kódoló ágensek mögötti modell.</p>"
+- id: macbook-intro
+  type: section
+  anchor: macbook-pro
+  header:
+    en: MacBook Pro with M5 Max and 128 GB
+    de: MacBook Pro mit M5 Max und 128 GB
+    zh: 配 M5 Max 和 128 GB 的 MacBook Pro
+    hu: MacBook Pro M5 Maxszal és 128 GB-tal
+- id: macbook
+  type: text
+  html:
+    en: "<p><strong>What it is.</strong> In Apple’s current MacBook Pro specifications, 128 GB of unified memory is available only with the M5 Max with 18-core CPU and 40-core GPU, at 614 GB/s of memory bandwidth.</p><p><strong>What fits.</strong> Qwen 4 35B at 4 or 8 bits. Unsloth measured its MLX 4-bit build on this configuration at 75 tokens per second (512-token prompt, 35.0 GB peak memory) and llama.cpp with the 4-bit GGUF at 91.2 tokens per second. Inkling 2 Mini fits too. Inkling Small would only fit as a 1- or 2-bit GGUF with an unmerged llama.cpp pull request, at a clear loss of quality.</p><p><strong>Runtime.</strong> Ollama for the quickest start, MLX or llama.cpp for control over the build.</p><p><strong>What it is best used for.</strong> The model you carry: Qwen 4 35B as the local model of a coding agent and for code completion in the IDE, on a train or at a client without sending code anywhere. The bigger, always-on or parallel jobs belong on the Mac Studio or the DGX Spark pair.</p>"
+    de: "<p><strong>Was er ist.</strong> In Apples aktuellen MacBook-Pro-Spezifikationen gibt es 128 GB gemeinsamen Speicher nur mit dem M5 Max mit 18-Kern-CPU und 40-Kern-GPU, bei 614 GB/s Speicherbandbreite.</p><p><strong>Was passt.</strong> Qwen 4 35B mit 4 oder 8 Bit. Unsloth hat seinen MLX-4-Bit-Build auf dieser Konfiguration mit 75 Tokens pro Sekunde gemessen (Prompt mit 512 Tokens, 35,0 GB Spitzenspeicher) und llama.cpp mit dem 4-Bit-GGUF mit 91,2 Tokens pro Sekunde. Inkling 2 Mini passt ebenfalls. Inkling Small würde nur als GGUF mit 1 oder 2 Bit und mit einem nicht übernommenen llama.cpp-Pull-Request passen, bei deutlichem Qualitätsverlust.</p><p><strong>Laufzeit.</strong> Ollama für den schnellsten Start, MLX oder llama.cpp für die Kontrolle über den Build.</p><p><strong>Wofür er sich am besten eignet.</strong> Das Modell zum Mitnehmen: Qwen 4 35B als lokales Modell eines Coding-Agenten und für die Code-Vervollständigung in der IDE, im Zug oder beim Kunden, ohne Code irgendwohin zu schicken. Die größeren, ständig laufenden oder parallelen Aufgaben gehören auf das Mac Studio oder das DGX-Spark-Paar.</p>"
+    zh: "<p><strong>它是什么。</strong>根据 Apple 当前的 MacBook Pro 规格，128 GB 统一内存只能搭配 18 核 CPU、40 核 GPU 的 M5 Max，内存带宽为 614 GB/s。</p><p><strong>能放下什么。</strong>4 位或 8 位的 Qwen 4 35B。Unsloth 在这一配置上测得其 MLX 4 位构建为每秒 75 个 token（512 token 提示，峰值内存 35.0 GB），llama.cpp 运行 4 位 GGUF 为每秒 91.2 个 token。Inkling 2 Mini 也能放下。Inkling Small 只能以 1 位或 2 位 GGUF 加未合并的 llama.cpp pull request 运行，质量损失明显。</p><p><strong>运行环境。</strong>想最快上手用 Ollama；想控制构建用 MLX 或 llama.cpp。</p><p><strong>最适合的用途。</strong>随身携带的模型：在火车上或客户现场，把 Qwen 4 35B 用作编程智能体的本地模型和 IDE 中的代码补全，代码不必发送到任何地方。更大、需常驻或并行的任务应交给 Mac Studio 或两台 DGX Spark。</p>"
+    hu: "<p><strong>Mi ez.</strong> Az Apple jelenlegi MacBook Pro-specifikációi szerint 128 GB egyesített memória csak a 18 magos CPU-val és 40 magos GPU-val szerelt M5 Maxszal érhető el, 614 GB/s memória-sávszélességgel.</p><p><strong>Mi fér rá.</strong> A Qwen 4 35B 4 vagy 8 biten. Az Unsloth ezen a konfiguráción az MLX 4 bites buildjét másodpercenként 75 tokenre mérte (512 tokenes prompt, 35,0 GB csúcsmemória), a llama.cpp-t a 4 bites GGUF-fel 91,2 tokenre. Az Inkling 2 Mini is ráfér. Az Inkling Small csak 1 vagy 2 bites GGUF-ként, egy be nem olvasztott llama.cpp pull requesttel férne rá, érezhető minőségvesztéssel.</p><p><strong>Futtatókörnyezet.</strong> Ollama a leggyorsabb kezdéshez, MLX vagy llama.cpp, ha a buildet maga választja.</p><p><strong>Mire a legjobb.</strong> A magával vitt modellre: a Qwen 4 35B egy kódoló ágens helyi modelljeként és kódkiegészítésre az IDE-ben, vonaton vagy az ügyfélnél, anélkül hogy a kódot bárhová elküldené. A nagyobb, folyamatosan futó vagy párhuzamos feladatok a Mac Studióra vagy a DGX Spark-párosra valók.</p>"
+- id: macpro-intro
+  type: section
+  anchor: mac-pro
+  header:
+    en: Mac Pro 5,1 with an RTX 3090
+    de: Mac Pro 5,1 mit RTX 3090
+    zh: 配 RTX 3090 的 Mac Pro 5,1
+    hu: Mac Pro 5,1 RTX 3090-nel
+- id: macpro
+  type: text
+  html:
+    en: "<p><strong>What is the machine and what is the card.</strong> The machine is Apple’s Mac Pro tower of 2010 and 2012 (model identifier MacPro5,1). Apple lists Xeon processors such as the W3565 and E5645, a double-wide PCI Express 2.0 x16 graphics slot, and up to 64 GB of DDR3 ECC memory in the dual-processor models; the newest macOS Apple lists for it is Mojave, with a Metal-capable graphics card. The card is an NVIDIA GeForce RTX 3090: Ampere architecture, 10,496 CUDA cores and 24 GB of GDDR6X memory.</p><p><strong>Which operating systems and drivers.</strong> NVIDIA ended CUDA for macOS with CUDA 10.2, so under macOS the card runs no CUDA model runtime. For local models the machine needs Linux or Windows with NVIDIA’s current driver; Ollama lists the RTX 3090 (compute capability 8.6) among its supported GPUs with driver 550 or newer. The Xeon processors predate Intel’s Sandy Bridge generation, the first with AVX; Ollama documents a fallback library without AVX for such CPUs. Which Linux and Windows versions install on this tower, and whether the runtimes use the card without AVX, is not documented by the vendors.</p><p><strong>What fits.</strong> Qwen 4 35B at 3 or 4 bits: Unsloth recommends its UD-IQ4_XS build for 24 GB cards, with the n-gram embedding outside the card. Inkling Small does not fit. Inkling 2 Mini is recommended for 32 GB or more, so not this card.</p><p><strong>In TYPO3 work.</strong> A CUDA test bench: embeddings for search, a small completion model, and experiments with tools that run only on NVIDIA under Linux.</p>"
+    de: "<p><strong>Was ist der Rechner, was die Karte.</strong> Der Rechner ist Apples Mac-Pro-Tower von 2010 und 2012 (Modell-ID MacPro5,1). Apple nennt Xeon-Prozessoren wie W3565 und E5645, einen doppelt breiten PCI-Express-2.0-x16-Grafiksteckplatz und bis zu 64 GB DDR3-ECC-Speicher in den Modellen mit zwei Prozessoren; als neuestes macOS nennt Apple Mojave, mit einer Metal-fähigen Grafikkarte. Die Karte ist eine NVIDIA GeForce RTX 3090: Ampere-Architektur, 10.496 CUDA-Kerne und 24 GB GDDR6X-Speicher.</p><p><strong>Welche Betriebssysteme und Treiber.</strong> NVIDIA hat CUDA für macOS mit CUDA 10.2 beendet; unter macOS läuft auf der Karte also keine CUDA-Modelllaufzeit. Für lokale Modelle braucht der Rechner Linux oder Windows mit dem aktuellen NVIDIA-Treiber; Ollama führt die RTX 3090 (Compute Capability 8.6) unter den unterstützten GPUs ab Treiber 550. Die Xeon-Prozessoren sind älter als Intels Sandy-Bridge-Generation, die erste mit AVX; Ollama dokumentiert für solche CPUs eine Ausweichbibliothek ohne AVX. Welche Linux- und Windows-Versionen sich auf diesem Tower installieren lassen und ob die Laufzeiten die Karte ohne AVX nutzen, dokumentieren die Hersteller nicht.</p><p><strong>Was passt.</strong> Qwen 4 35B mit 3 oder 4 Bit: Unsloth empfiehlt für Karten mit 24 GB seinen Build UD-IQ4_XS, mit dem N-Gramm-Embedding außerhalb der Karte. Inkling Small passt nicht. Inkling 2 Mini wird ab 32 GB empfohlen, also nicht für diese Karte.</p><p><strong>In der TYPO3-Arbeit.</strong> Ein CUDA-Prüfstand: Embeddings für die Suche, ein kleines Vervollständigungsmodell und Versuche mit Werkzeugen, die nur auf NVIDIA unter Linux laufen.</p>"
+    zh: "<p><strong>机器和显卡分别是什么。</strong>机器是 Apple 2010 年和 2012 年的 Mac Pro 塔式机（型号标识 MacPro5,1）。Apple 列出的配置包括 W3565、E5645 等 Xeon 处理器，一个双槽宽的 PCI Express 2.0 x16 显卡插槽，双处理器型号最多支持 64 GB DDR3 ECC 内存；Apple 列出的最新兼容 macOS 为 Mojave，需配备支持 Metal 的显卡。显卡是 NVIDIA GeForce RTX 3090：Ampere 架构，10,496 个 CUDA 核心，24 GB GDDR6X 显存。</p><p><strong>可用的操作系统和驱动。</strong>NVIDIA 在 CUDA 10.2 之后停止支持 macOS，因此在 macOS 下这张卡无法运行任何 CUDA 模型运行环境。要运行本地模型，这台机器需要安装 Linux 或 Windows 以及 NVIDIA 当前驱动；Ollama 将 RTX 3090（计算能力 8.6）列为支持的 GPU，要求驱动 550 或更高版本。这些 Xeon 处理器早于 Intel 首个支持 AVX 的 Sandy Bridge 代；Ollama 为此类 CPU 提供了不依赖 AVX 的后备库。哪些 Linux 和 Windows 版本能装在这台塔式机上、运行环境在没有 AVX 时能否使用这张显卡，厂商都没有说明。</p><p><strong>能放下什么。</strong>3 位或 4 位的 Qwen 4 35B：Unsloth 为 24 GB 显卡推荐其 UD-IQ4_XS 构建，n-gram 嵌入放在显卡之外。Inkling Small 放不下。Inkling 2 Mini 建议 32 GB 及以上，因此不适合这张卡。</p><p><strong>在 TYPO3 工作中。</strong>一台 CUDA 试验台：为搜索生成嵌入、运行小型补全模型，以及试验只能在 Linux 下 NVIDIA 平台上运行的工具。</p>"
+    hu: "<p><strong>Mi a gép és mi a kártya.</strong> A gép az Apple 2010-es és 2012-es Mac Pro tornya (modellazonosító: MacPro5,1). Az Apple olyan Xeon processzorokat sorol fel, mint a W3565 és az E5645, egy dupla széles PCI Express 2.0 x16 grafikus foglalatot, és a kétprocesszoros modellekben legfeljebb 64 GB DDR3 ECC memóriát; az Apple szerint a legújabb kompatibilis macOS a Mojave, Metal-képes videokártyával. A kártya egy NVIDIA GeForce RTX 3090: Ampere-architektúra, 10 496 CUDA-mag és 24 GB GDDR6X memória.</p><p><strong>Milyen operációs rendszerek és illesztőprogramok.</strong> Az NVIDIA a CUDA 10.2-vel befejezte a macOS-támogatást, így macOS alatt a kártyán nem fut CUDA-alapú modell-futtatókörnyezet. Helyi modellekhez a gépre Linux vagy Windows kell az NVIDIA aktuális illesztőprogramjával; az Ollama a támogatott GPU-k között sorolja fel az RTX 3090-et (8.6-os compute capability) 550-es vagy újabb illesztőprogrammal. A Xeon processzorok régebbiek az Intel Sandy Bridge generációjánál, az első AVX-es generációnál; az Ollama AVX nélküli tartalékkönyvtárat dokumentál az ilyen CPU-khoz. Hogy mely Linux- és Windows-verziók telepíthetők erre a toronyra, és hogy a futtatókörnyezetek AVX nélkül használják-e a kártyát, a gyártók nem dokumentálják.</p><p><strong>Mi fér rá.</strong> A Qwen 4 35B 3 vagy 4 biten: az Unsloth 24 GB-os kártyákhoz az UD-IQ4_XS buildjét ajánlja, az n-gram beágyazással a kártyán kívül. Az Inkling Small nem fér rá. Az Inkling 2 Minit 32 GB-tól ajánlják, így erre a kártyára nem.</p><p><strong>A TYPO3-munkában.</strong> CUDA-próbapad: beágyazások a kereséshez, egy kis kiegészítő modell, és kísérletek olyan eszközökkel, amelyek csak NVIDIA-n, Linux alatt futnak.</p>"
+- id: jobs-intro
+  type: section
+  anchor: which-machine
+  header:
+    en: Which machine for which job
+    de: Welcher Rechner für welche Aufgabe
+    zh: 哪台机器做哪类工作
+    hu: Melyik gép melyik feladatra
+- id: jobs
+  type: table
+  columns:
+  - en: Job in TYPO3 work
+    de: Aufgabe in der TYPO3-Arbeit
+    zh: TYPO3 工作中的任务
+    hu: Feladat a TYPO3-munkában
+  - en: Machine
+    de: Rechner
+    zh: 机器
+    hu: Gép
+  - en: Why
+    de: Warum
+    zh: 原因
+    hu: Miért
+  rows:
+  - - en: Coding agent and IDE completion on the road
+      de: Coding-Agent und IDE-Vervollständigung unterwegs
+      zh: 外出时的编程智能体和 IDE 补全
+      hu: Kódoló ágens és IDE-kiegészítés útközben
+    - MacBook Pro
+    - en: Qwen 4 35B fits with room for the IDE; no network needed
+      de: Qwen 4 35B passt mit Platz für die IDE; kein Netz nötig
+      zh: Qwen 4 35B 放得下，还能给 IDE 留出空间；无需网络
+      hu: A Qwen 4 35B ráfér, és marad hely az IDE-nek; nem kell hálózat
+  - - en: Shared model for nr-llm tasks of several sites
+      de: Gemeinsames Modell für nr-llm-Aufgaben mehrerer Websites
+      zh: 为多个网站的 nr-llm 任务提供共享模型
+      hu: Közös modell több webhely nr-llm-feladataihoz
+    - en: DGX Spark pair
+      de: DGX-Spark-Paar
+      zh: 两台 DGX Spark
+      hu: DGX Spark-páros
+    - en: Always on, Linux, OpenAI-compatible servers built for parallel requests
+      de: Läuft ständig, Linux, OpenAI-kompatible Server für parallele Anfragen
+      zh: 常驻运行，Linux，为并发请求设计的 OpenAI 兼容服务器
+      hu: Folyamatosan fut, Linux, párhuzamos kérésekre épített OpenAI-kompatibilis szerverek
+  - - en: Batch translation or alt texts for a whole site
+      de: Batch-Übersetzung oder Alternativtexte für eine ganze Website
+      zh: 为整个网站批量翻译或生成替代文本
+      hu: Kötegelt fordítás vagy alternatív szövegek egy teljes webhelyhez
+    - en: DGX Spark pair or Mac Studio
+      de: DGX-Spark-Paar oder Mac Studio
+      zh: 两台 DGX Spark 或 Mac Studio
+      hu: DGX Spark-páros vagy Mac Studio
+    - en: Runs overnight without blocking a laptop
+      de: Läuft über Nacht, ohne einen Laptop zu blockieren
+      zh: 可整夜运行，不占用笔记本
+      hu: Éjszaka fut, nem foglal le laptopot
+  - - en: The largest model, one user, long context
+      de: Das größte Modell, ein Nutzer, langer Kontext
+      zh: 最大的模型、单用户、长上下文
+      hu: A legnagyobb modell, egy felhasználó, hosszú kontextus
+    - Mac Studio
+    - en: 256 GB in one machine for Inkling Small, quietly on a desk
+      de: 256 GB in einem Rechner für Inkling Small, leise auf dem Schreibtisch
+      zh: 单台 256 GB 即可运行 Inkling Small，安静地放在桌上
+      hu: 256 GB egy gépben az Inkling Smallhoz, csendben az asztalon
+  - - en: Embeddings and CUDA-only experiments
+      de: Embeddings und Versuche nur mit CUDA
+      zh: 嵌入以及仅支持 CUDA 的实验
+      hu: Beágyazások és csak CUDA-s kísérletek
+    - en: Mac Pro with RTX 3090
+      de: Mac Pro mit RTX 3090
+      zh: 配 RTX 3090 的 Mac Pro
+      hu: Mac Pro RTX 3090-nel
+    - en: 24 GB of CUDA memory for tools that need NVIDIA
+      de: 24 GB CUDA-Speicher für Werkzeuge, die NVIDIA brauchen
+      zh: 24 GB CUDA 显存，满足需要 NVIDIA 的工具
+      hu: 24 GB CUDA-memória az NVIDIA-t igénylő eszközökhöz
+- id: sources
+  type: sources
+  items:
+  - title: Apple, Mac Studio technical specifications
+    url: https://www.apple.com/mac-studio/specs/
+  - title: Apple, MacBook Pro technical specifications
+    url: https://www.apple.com/macbook-pro/specs/
+  - title: Apple, Identify your Mac Pro model (MacPro5,1, newest macOS)
+    url: https://support.apple.com/en-us/102887
+  - title: Apple, Mac Pro (Mid 2010) technical specifications
+    url: https://support.apple.com/en-us/112578
+  - title: Apple, Mac Pro (Mid 2012) technical specifications
+    url: https://support.apple.com/kb/SP652
+  - title: NVIDIA DGX Spark product page and specifications
+    url: https://www.nvidia.com/en-us/products/workstations/dgx-spark/
+  - title: NVIDIA GeForce RTX 3090 specifications
+    url: https://www.nvidia.com/en-us/geforce/graphics-cards/30-series/rtx-3090-3090ti/
+  - title: NVIDIA CUDA 10.2 release notes (last CUDA for macOS)
+    url: https://docs.nvidia.com/cuda/archive/10.2/cuda-toolkit-release-notes/index.html
+  - title: 'Ollama docs: hardware support and troubleshooting (CPU libraries)'
+    url: https://docs.ollama.com/gpu
+  - title: 'Wikipedia: Advanced Vector Extensions, CPUs with AVX'
+    url: https://en.wikipedia.org/wiki/Advanced_Vector_Extensions
+  - title: 'Unsloth: Qwen4 35B-A3B, hardware requirements and speeds'
+    url: https://unsloth.ai/docs/models/qwen4
+  - title: Inkling 2 Mini model card (required hardware)
+    url: https://huggingface.co/thinkingmachines/Inkling-2-Mini
+  - title: 'Mia’s AI Lab: Inkling-Small-NVFP4 on Dual DGX Spark'
+    url: https://github.com/MiaAI-Lab/Inkling-Small-NVFP4-Dual-DGX-Sparks
