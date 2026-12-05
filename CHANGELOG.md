@@ -4,6 +4,15 @@ All notable changes to Webconsulting TYPO3 Lab are documented in this file.
 
 ## Unreleased
 
+### Blog post about the European Civilization Atlas — 2026-12-05
+
+- TYPO3 v14 blog: "European Civilization Atlas: Europe's public data on a hex
+  map", a walk through atlas.webconsulting.at with seven screenshots taken
+  from the live application, a new category "Open data" and the tags "Open
+  data" and "Maps". It says only what the Atlas itself shows or states. A unit
+  test keeps the blog post definitions and their payload in step
+  (`docs/reports/2026-12-overhaul/wp13-atlas-blog-post.md`).
+
 ### Powermail Studio — 2026-12-05
 
 - Form Studio is now **Powermail Studio**: package `webconsulting/powermail-studio`, extension
