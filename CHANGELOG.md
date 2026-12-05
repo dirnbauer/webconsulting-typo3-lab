@@ -45,6 +45,12 @@ All notable changes to Webconsulting TYPO3 Lab are documented in this file.
   links, the Poppy pages (private repository, access on request).
 - No request to an outside host for an avatar; Vite ships fonts as files
   instead of inlining them, which ends the `font-src data:` reports.
+- Fixes that live in other extensions are prepared in their clones under
+  `packages/` (Innesto 2.3.5, Agent Nexus 4.1.4, Astryx 2.7.1, x402 paywall
+  1.4.3; `docs/reports/2026-12-overhaul/wp15-other-extensions.md`); the
+  Astryx translation memory has the German texts of its corrected seed, and
+  the Typewright connector diagram is a named group, so its controls are
+  reachable by keyboard and screen reader.
 
 ### Database cleanup: proven against real databases, safer on production — 2026-12-05
 
