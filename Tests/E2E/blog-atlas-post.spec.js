@@ -106,16 +106,37 @@ test("the Atlas post's pictures carry their sources and licences", async ({ page
   const captions = await page.locator("main figcaption").allTextContents();
   expect(captions).toHaveLength(3);
   for (const caption of captions) {
-    expect(caption, "each caption names a data source and the screenshot's date").toMatch(/Statistik Austria[\s\S]*5 December 2026/);
+    // CC BY 4.0: the source's own attribution, the licence, that the picture is changed, and where the rest is.
+    expect(caption).toContain("Datenquelle: Statistik Austria – data.statistik.gv.at");
+    expect(caption).toContain("CC BY 4.0");
+    expect(caption).toMatch(/cropped/);
+    expect(caption).toContain("5 December 2026");
+    expect(caption).toContain("full credits and licences under Links");
   }
   const lens = captions.find((caption) => caption.includes("unemployment lens")) ?? "";
-  for (const notice of ["CC BY 4.0", "Natural Earth (public domain)", "Copernicus WorldDEM™-90 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018", "do not incur any liability", "usaciv © 2026 Andrej Karpathy (MIT)"]) {
+  for (const notice of ["aggregated to hexagons by the Atlas", "BMLUK – data.gv.at, CC BY 4.0, redrawn by the Atlas", "Natural Earth", "Copernicus WorldDEM™-90"]) {
     expect(lens, `lens caption: ${notice}`).toContain(notice);
   }
 
+  // The full credits under Links, on the same page: licence link, modification notes, Copernicus notice.
+  const links = page.locator("main").getByText("Picture credits.", { exact: false });
+  await expect(links).toHaveCount(1);
+  const credits = await page.locator('main a[href="https://creativecommons.org/licenses/by/4.0/"]').count();
+  expect(credits, "links to the CC BY 4.0 licence").toBeGreaterThanOrEqual(2);
+  await expect(page.locator('main a[href="https://www.data.gv.at/katalog/dataset/c2287ccb-f44c-48cd-bf7c-ac107b771246"]')).toHaveCount(1);
   const text = await page.locator("main").innerText();
   expect(text).toContain("© EuroGeographics, free of charge for non-commercial use only");
   expect(text).toContain("licensed for non-commercial use only; the Austrian atlas lists none of them among its sources");
+  for (const notice of [
+    "Changed: the Atlas aggregates the municipalities to hexagons.",
+    "Changed: the Atlas draws rivers with catchments of 500 km² or more on its hex map.",
+    "Natural Earth: neighbouring land, lakes and rivers abroad, public domain.",
+    "Relief produced using Copernicus WorldDEM™-90 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved.",
+    "do not incur any liability for any use of the Copernicus WorldDEM™-90",
+    "usaciv © 2026 Andrej Karpathy, MIT licence",
+  ]) {
+    expect(text, `credits: ${notice}`).toContain(notice);
+  }
 });
 
 test("the Atlas post has no horizontal overflow at 390 px", async ({ page }) => {

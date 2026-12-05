@@ -220,6 +220,15 @@ Facts, without a recommendation:
 
 - Round 1 and 2 checks as reported there: the 7 external links answered 200; the translation-gap check on the Desiderio site found no missing translation.
 
+## 8a. Round 4: CC BY 4.0 credits
+
+After `e71af7b2`, the licence review (`wp18-licences.md`, round 3, item 5) asked for the CC BY 4.0 elements: the source's own attribution, a link to the licence, a note that the data was changed.
+- **Captions**, two sentences each: what the picture shows and that it is a cropped screenshot of a dated page; then "Datenquelle: Statistik Austria – data.statistik.gv.at" with the licence, for the lens also "river network: BMLUK – data.gv.at, CC BY 4.0, redrawn by the Atlas", Natural Earth and Copernicus by name, and "full credits and licences under Links".
+- **Links section**, new paragraph "Picture credits" and list: Statistik Austria (licence link to creativecommons.org/licenses/by/4.0/, "Changed: the Atlas aggregates the municipalities to hexagons"), BMLUK (dataset link, licence link, "Changed: the Atlas draws rivers with catchments of 500 km² or more on its hex map", from the Almanac's `riversNote`), Eurostat, Natural Earth, the full Copernicus notice and liability sentence, usaciv (MIT). Alternative texts carry no credits.
+- German, Chinese and Hungarian in the three translation files; Statistik Austria's attribution stays in its own German wording in every language.
+- Playwright: the credits test checks the attribution line, licence, "cropped", date and the pointer in each caption, the two licence links and the dataset link, and every credit line under Links.
+- Load before the apply (two-minute steps): 19.7, 17.2, 10.5, applied at 9.9: 4 updated (the Links body and the three captions), 8 unchanged. Dry run of the full payload: 179 unchanged; the other posts' records identical to `e71af7b2`. Page checks as in §8; 8 Playwright tests passed; unit suite OK, 527 tests. The two new links answer 200.
+
 ## 9. Files
 
 - `packages/site_package/Build/Data/v14-blog/extension-posts.json` (Atlas entry; the two edits carried from the payload)
