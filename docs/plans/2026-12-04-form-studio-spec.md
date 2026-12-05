@@ -1,5 +1,11 @@
 # Form Studio (`webcon_forms`): specification for the first version
 
+> **Now called Powermail Studio** (2026-12-05, `docs/plans/2026-12-05-powermail-studio.md`): Composer
+> package `webconsulting/powermail-studio`, extension key `powermail_studio`, namespace
+> `Webconsulting\PowermailStudio`, module `/module/content/powermail-studio`, AJAX routes
+> `powermail_studio_*`, site settings `powermailStudio.*`, elements `<powermail-studio-*>`. The names below
+> are the ones of this specification's time; the contract itself stays in force.
+
 Written 2026-12-04 by the planning thread (Fable 5.2). It makes section 7 of
 `docs/plans/2026-12-04-installation-overhaul-concept.md` buildable: one data contract, two owners.
 

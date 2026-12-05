@@ -4,6 +4,21 @@ All notable changes to Webconsulting TYPO3 Lab are documented in this file.
 
 ## Unreleased
 
+### Powermail Studio — 2026-12-05
+
+- Form Studio is now **Powermail Studio**: package `webconsulting/powermail-studio`, extension
+  `powermail_studio`, module Content → Powermail Studio (`/typo3/module/content/powermail-studio`),
+  site settings `powermailStudio.*`, set `webconsulting/powermail-studio`. Nothing keeps the old names;
+  the lab's site settings, Composer files and the remembered site in `be_users.uc` were moved by hand.
+- The overview uses TYPO3's own frame: New form, Settings, reload and shortcut in the DocHeader; one
+  heading; search, a filter with counts and sorting kept in the address; a compact table whose row actions
+  are TYPO3 icon buttons with names (Edit, Rename, Duplicate, Hide/Show, Delete). Only core icons.
+- Mail defaults (sender and receiver of every form that sets none) are shown on the overview and the
+  editor's Delivery tab and can be set there by administrators; the server now checks addresses, header
+  lines and pages, and writes `settings.yaml` without losing its comments.
+- The editor's Close, Save, Undo and Redo moved to the DocHeader
+  (`docs/plans/2026-12-05-powermail-studio.md`, `docs/reports/2026-12-overhaul/wp4c-powermail-studio.md`).
+
 ### nr-llm 0.55, nr-landingpage removed — 2026-12-05
 
 - `netresearch/nr-llm` 0.55.2 (was 0.51.1), with `open-telemetry/api` 1.13.0

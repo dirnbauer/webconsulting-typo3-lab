@@ -45,8 +45,8 @@ skillflow.search.groupPages: '/ai/agentic-skills'
 # TYPO3 trademark notice in the footer (Desiderio 4.35.0).
 desiderio.footer.trademarkNotice: true
 
-# Form Studio (webcon_forms): new forms go to the folder "Forms" (created by
-# webcon-forms:setup-storage --site=desiderio); existing forms stay in 712. The
+# Powermail Studio (powermail_studio): new forms go to the folder "Forms" (created by
+# powermail-studio:setup-storage --site=desiderio); existing forms stay in 712. The
 # preview renders a form with Desiderio's single-element template and its CSS.
-webconForms.storagePid: 10608
-webconForms.preview.template: 'EXT:desiderio/Resources/Private/Templates/Pages/ElementPreview.fluid.html'
+powermailStudio.storagePid: 10608
+powermailStudio.preview.template: 'EXT:desiderio/Resources/Private/Templates/Pages/ElementPreview.fluid.html'

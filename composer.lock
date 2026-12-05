@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "705461f43231c4a5421126841a544b3b",
+    "content-hash": "b056415bfd756f931251b53ce13d6f28",
     "packages": [
         {
             "name": "apache-solr-for-typo3/solr",
@@ -13425,6 +13425,76 @@
             "time": "2026-10-24T03:40:58+00:00"
         },
         {
+            "name": "webconsulting/powermail-studio",
+            "version": "0.1.0",
+            "dist": {
+                "type": "path",
+                "url": "packages/webcon_forms",
+                "reference": "06a705cecb57e35b87547f42dde37d501ce7c7db"
+            },
+            "require": {
+                "in2code/powermail": "^14.3",
+                "php": "^8.4",
+                "typo3/cms-backend": "^14.3",
+                "typo3/cms-core": "^14.3",
+                "typo3/cms-extbase": "^14.3",
+                "typo3/cms-fluid": "^14.3",
+                "typo3/cms-frontend": "^14.3"
+            },
+            "require-dev": {
+                "phpstan/phpstan": "^2.4",
+                "phpunit/phpunit": "^13.5",
+                "saschaegerer/phpstan-typo3": "^3.1",
+                "typo3/testing-framework": "^9.2"
+            },
+            "suggest": {
+                "in2code/powermail_cond": "Rules: show or hide fields and pages depending on the answers (the Logic view)",
+                "webconsulting/desiderio": "Six ready-made form templates for new forms",
+                "webconsulting/webcon-jev": "Jev as a rule source and routing of submissions by a Jev decision"
+            },
+            "type": "typo3-cms-extension",
+            "extra": {
+                "typo3/cms": {
+                    "extension-key": "powermail_studio",
+                    "version": "0.1.0",
+                    "Package": {
+                        "providesPackages": []
+                    }
+                }
+            },
+            "autoload": {
+                "psr-4": {
+                    "Webconsulting\\PowermailStudio\\": "Classes/"
+                }
+            },
+            "autoload-dev": {
+                "psr-4": {
+                    "Webconsulting\\PowermailStudio\\Tests\\": "Tests/"
+                }
+            },
+            "license": [
+                "GPL-2.0-or-later"
+            ],
+            "authors": [
+                {
+                    "name": "Kurt Dirnbauer",
+                    "homepage": "https://webconsulting.at",
+                    "role": "Developer"
+                }
+            ],
+            "description": "Powermail Studio: a backend module for editors to create and manage Powermail forms, their conditions (powermail_cond) and Jev routing (webcon_jev).",
+            "keywords": [
+                "TYPO3 CMS",
+                "conditions",
+                "forms",
+                "powermail"
+            ],
+            "transport-options": {
+                "symlink": true,
+                "relative": true
+            }
+        },
+        {
             "name": "webconsulting/records-list-examples",
             "version": "v2.0.3",
             "source": {
@@ -14467,76 +14537,6 @@
                 "source": "https://github.com/dirnbauer/typo3-webcon-easy-workspace"
             },
             "time": "2026-10-24T03:39:22+00:00"
-        },
-        {
-            "name": "webconsulting/webcon-forms",
-            "version": "0.1.0",
-            "dist": {
-                "type": "path",
-                "url": "packages/webcon_forms",
-                "reference": "25fbde0e46f0a600ce4c53cbeeb6e77b26308885"
-            },
-            "require": {
-                "in2code/powermail": "^14.3",
-                "php": "^8.4",
-                "typo3/cms-backend": "^14.3",
-                "typo3/cms-core": "^14.3",
-                "typo3/cms-extbase": "^14.3",
-                "typo3/cms-fluid": "^14.3",
-                "typo3/cms-frontend": "^14.3"
-            },
-            "require-dev": {
-                "phpstan/phpstan": "^2.4",
-                "phpunit/phpunit": "^13.5",
-                "saschaegerer/phpstan-typo3": "^3.1",
-                "typo3/testing-framework": "^9.2"
-            },
-            "suggest": {
-                "in2code/powermail_cond": "Rules: show or hide fields and pages depending on the answers (the Logic view)",
-                "webconsulting/desiderio": "Six ready-made form templates for new forms",
-                "webconsulting/webcon-jev": "Jev as a rule source and routing of submissions by a Jev decision"
-            },
-            "type": "typo3-cms-extension",
-            "extra": {
-                "typo3/cms": {
-                    "extension-key": "webcon_forms",
-                    "version": "0.1.0",
-                    "Package": {
-                        "providesPackages": []
-                    }
-                }
-            },
-            "autoload": {
-                "psr-4": {
-                    "Webconsulting\\WebconForms\\": "Classes/"
-                }
-            },
-            "autoload-dev": {
-                "psr-4": {
-                    "Webconsulting\\WebconForms\\Tests\\": "Tests/"
-                }
-            },
-            "license": [
-                "GPL-2.0-or-later"
-            ],
-            "authors": [
-                {
-                    "name": "Kurt Dirnbauer",
-                    "homepage": "https://webconsulting.at",
-                    "role": "Developer"
-                }
-            ],
-            "description": "Form Studio: a backend module for editors to create and manage Powermail forms, their conditions (powermail_cond) and Jev routing (webcon_jev).",
-            "keywords": [
-                "TYPO3 CMS",
-                "conditions",
-                "forms",
-                "powermail"
-            ],
-            "transport-options": {
-                "symlink": true,
-                "relative": true
-            }
         },
         {
             "name": "webconsulting/webcon-jev",
