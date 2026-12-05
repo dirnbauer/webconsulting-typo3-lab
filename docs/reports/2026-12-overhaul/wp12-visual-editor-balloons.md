@@ -1,7 +1,8 @@
 # WP12: Text balloons on the Visual Editor's icon buttons
 
 2026-12-05. Extension `webconsulting/visual-editor-enhancements`, clone `packages/visual_editor_enhancements`,
-branch `icon-balloons-2026-12` (15 commits on top of the 1.7.0 release `1a176b0`, not pushed, no tag).
+branch `icon-balloons-2026-12` (29 commits on top of the 1.7.0 release `1a176b0`, not pushed, no tag; one of them,
+`ed552cd` "Licence: canonical text …", was made on this branch by another worker on 2026-12-05 19:41).
 Lab: TYPO3 14.3.12, `friendsoftypo3/visual-editor` 1.12.0, PHP 8.5. The clone is linked into the lab
 (`Build/Scripts/lab-link.sh webconsulting/visual-editor-enhancements`, recorded in `.lab-links`).
 
@@ -16,8 +17,13 @@ nested elements, an `overflow: hidden` + `transform` container, a sticky site he
 settings panel) in Chromium, on three real lab pages at 1440 and 1024 px module width, in light and dark. In every
 measured case it was fully inside the frame, on top of everything at its centre, never over its button, with the
 right text, and gone after Escape and after the pointer left. Where it does *not* hold, see "Where it does not work"
-below; the main finding there is not the balloon but the Visual Editor's action bar, which a sticky site header can
-cover completely when the bar is pinned to the top of the frame.
+below.
+
+Round 2 (after the design review) added three things: **action bars that a site's sticky header can no longer
+cover** (the Visual Editor pins a bar at the frame's top, where Desiderio's header lies), **a field settings panel
+that opens at once** (the owner: "the dropdown takes very long"), and fixes for **the three component tests that
+were red** with Visual Editor 1.12. The lab was measured after the reseed of 2026-12-05 (content element uids are
+looked up on every run, never stored).
 
 ## Mechanism and why it cannot be clipped
 
@@ -149,30 +155,35 @@ Escape → gone; pointer back → shown; pointer leaves → gone; keyboard focus
 Plus per page and width: the library button, the first preview's Enlarge button in the open library, the field
 settings' Close button (Escape closes the panel and the balloon), the context chip when an editable offers it.
 
-Two kinds of runs, each in the backend's light and dark scheme (the backend user's `colorScheme`, so the theme
-bridge really delivers dark tokens):
+Final runs, each in the backend's light and dark scheme (the backend user's `colorScheme`, so the theme bridge
+really delivers dark tokens), after the reseed and with the bar placement of round 2. The pointer is moved with raw
+mouse moves to the measured, settled button centre (Playwright's `hover()` scrolls until its target is hittable,
+which had hidden the covered bars in round 1); a button that something outside its element covers fails the test.
 
-| Run | How the pointer gets there | Result |
+| Test (per page and width) | Light | Dark |
 |---|---|---|
-| A, light | Playwright's `hover()`, which scrolls until the button is hittable | **12/12 tests; 216/216 button checks passed** (Edit, Show, Delete, Add, Library, Settings × top, bottom, left, right, small, scrolled × 3 pages × 2 widths); collection editing was off for this user (the step writing its User settings had failed) |
-| A, dark | same | **9/13 tests; 264/264 button checks passed** (also Entries and Add entry, and the top-edge case); the 4 failures were all in the "other controls" test and found a real bug: Escape on a keyboard balloon held off the next pointer hover of the same button (fixed in `970a29d`, regression test added) |
-| B, light (final) | raw mouse moves to the measured, settled button centre, no scrolling | **12/12 tests passed. 264 buttons met: 92 reachable, 92 passed; 172 covered by the site's sticky header** (see below). Library button, Enlarge preview, field settings Close: passed on all 6 page/width pairs |
-| B, dark (final) | same | **12/12 tests passed. 92 reachable, 92 passed; 172 covered** (164 by `div.desiderio-header__inner`, 8 by `header.desiderio-header`). Other controls as in light |
+| Every action-bar button of the placement cases (top, bottom, left, right, small, scrolled, top-edge) on 505, 1253, 666 at 1440 and 1024 px: balloon shown, inside, top-most, not over its button, right text, gone after Escape and leave, keyboard focus | **6/6 tests, 264/264 buttons** (505: 44 and 46, 1253: 42 and 42, 666: 44 and 46), none covered | **6/6, 264/264**, none covered |
+| Library button, preview zoom, field settings Close | 6/6 (18 controls) | 6/6 |
+| Reachability: every shown bar button top-most at its centre, hovered by the real pointer, no scrolling, bar holding still; at 0/25/50/75/100 % and in the middle of every element taller than the frame | **8/8**: 505: 148 and 112 buttons (14 and 12 bars moved below the header), 1253: 36 and 36 (5 and 5 moved), 666: 80 and 94 (8 and 10 moved), Camino 99: 78 and 84 (**0 moved**, as in 1.7.0); 0 failures | **8/8**, the same counts |
+| Context chip (Camino 99, "Edit related field settings") and link button (505, "Edit link: Page Content: Primary Button Link") | 1/1 | 1/1 |
+| Field settings panel on 666 (timings below) | 6/6 | 5/6: the warm click showed its fields after **101 ms** against the "< 100 ms" check (load average about 15 at the time) |
 
-Reachable buttons per page and width in run B: 505: 12 and 12, 666: 38 and 30, 1253: none (its four elements are all
-taller than the frame, so every bar is pinned at the top, under the header). Every reachable balloon went above its
-button; the library button's went below (it sits at the frame's top). Covered buttons by case: top, left, right,
-scrolled and top-edge on 505, every case on 1253, top-edge and part of scrolled on 666. The context chip did not
-appear for the first 15 editables of these pages (only outputs with related settings fields show it), so on real
-pages it is untested; its markup is the same as the other controls'.
+Every balloon of a reachable bar went above its button, also on bars moved below the header (above them is the header,
+and the balloon is in the top layer); the library button's went below (it sits at the frame's top). In round 1 the
+same pages had 172 of 264 buttons covered per scheme; now 0.
+
+Round 1, for the record: with Playwright's scrolling `hover()` 216 (light) and 264 (dark) button checks passed; with
+raw moves only 92 of 264 buttons per scheme were reachable, 172 lay under Desiderio's sticky header (every bar of
+page 1253). Those `covered-by-site` cases are gone: see the next section.
 
 ### Login-free component cases (Chromium, `Tests/E2E/icon-balloons-component.spec.js`, project `components`)
 
 The real Visual Editor content element, Core's contextual edit trigger and this extension's injection pass, on a page
 built for the hard cases: an element at the very top (bar pinned inside, balloon below), left and right edge, a
 nested element, one inside `overflow: hidden` + `transform: translateZ(0)` + `isolation: isolate` + `z-index`, one
-under a `position: sticky; z-index: 1000` site header, the last one at the bottom; at 1440 and 1024 px. **14/14
-passed**, plus 1 in `collection-rows-component.spec.js` (row toolbar balloons, refusal line):
+under a `position: sticky; z-index: 1000` site header, the last one at the bottom; at 1440 and 1024 px. **17/17
+passed** (14 balloon cases, 3 bar-placement cases), plus 1 in `collection-rows-component.spec.js` (row toolbar
+balloons, refusal line):
 
 - every case: shown, inside, top-most, not over its button, right text, gone after Escape and pointer leave, keyboard
   focus; top edge → below, bottom → above, left/right → shifted inside;
@@ -191,17 +202,10 @@ passed**, plus 1 in `collection-rows-component.spec.js` (row toolbar balloons, r
 
 ### Where it does not work, or was not proven
 
-- **The Visual Editor's pinned bar under a sticky site header (found here, not caused by the balloon).** When an
-  element's top is above the frame's top (a tall element scrolled into the middle, or the first element of a page
-  under a sticky header), the Visual Editor pins its action bar inside, at the frame's top edge. Desiderio's sticky
-  header (`header.desiderio-header`) lies over that spot: at the buttons' centres `elementFromPoint` hits the header,
-  and only a few pixels of the bar show under it. Nobody can point at those buttons there, so no tooltip of any kind
-  can show; the balloon is fine wherever its button can be reached. The lab spec records such buttons with what
-  covers them (`coveredBy`) and a `…-bar-covered-by-site*.png` screenshot instead of counting them as balloon
-  failures. Playwright's own `hover()` had hidden this in the first runs: it scrolls until its target is hittable.
-  The fix belongs to the bar's placement (an offset below a sticky header, in the Visual Editor or in this
-  extension's `visual-editor-patches.js`); open point 8.
-
+- **The context chip takes the hover from its element.** When the chip appears under a resting pointer (it sits at
+  an editable text's top-left corner), the pointer is over the chip, not the element: the Visual Editor un-hovers the
+  element and its action bar disappears until the pointer moves. Older than this work (the chip appeared at once
+  before; now after the 250 ms dwell); the lab spec keeps its pointer off editable texts. Open point 8.
 - **WCAG 1.4.13 "hoverable"**: the pointer cannot move onto the balloon (it never takes the pointer, as asked: it
   must never block a click). It only repeats the button's accessible name, which 1.4.13's intent covers poorly; if the
   owner wants strict conformance, the balloon would have to take the pointer and the 6 px gap would need a bridge.
@@ -212,27 +216,129 @@ passed**, plus 1 in `collection-rows-component.spec.js` (row toolbar balloons, r
   Not reachable in the module at sensible sizes.
 - **Nested elements and clipping containers on real pages**: the lab has no container extension and the three pages
   have no clipping ancestor of a content element; those cases are proven in the component spec only.
-- The **link button** and the **context chip** on real pages: the link button appears only while a link field is
-  edited (not driven by the lab spec, which does not edit content); covered by markup only. The chip did not appear
-  on the three pages (see above).
+- The **link button** and the **context chip** on real pages: checked in round 2 (next sections). The chip appears on
+  Camino's header (page 99): Desiderio's content blocks give their texts no related settings fields, so it does not
+  appear on Desiderio pages.
 - Firefox and Safari were not run (the suites are Chromium-only, as the extension's CI); the Popover API and
   `light-dark()` are supported in the versions TYPO3 14.3 supports, and `@supports` falls back to the dark balloon.
 
+## Action bars clear of the site's header (round 2)
+
+**The problem** (found in round 1): the Visual Editor puts an element's action bar on the element's top edge, and when
+that edge is scrolled above the viewport it pins the bar at y = 0 (`#updateActionBar` in `ve-content-element.js`,
+private). A site header that is `position: fixed` or `sticky` lies exactly there. On Desiderio pages the bar of every
+element whose top was scrolled away was under the header; on page 1253 (tall elements) no bar could be reached at all.
+
+**The fix, without patching the Visual Editor** (`Frontend/action-bar-placement.js`, rule in
+`Shared/bar-occlusion.js`):
+
+- *Measured, not named:* every element of the page whose computed `position` is `fixed` or `sticky` (outside the
+  editor's own chrome), plus its absolutely or fixed positioned descendants (a mega menu hanging below a header). The
+  list is rebuilt on DOM changes (throttled to 250 ms: a page that never stops changing must still be rescanned) and
+  on resize; the boxes are read live on every placement, so a header that shrinks, grows, opens a menu or hides on
+  scroll is followed (`ResizeObserver` on them, scroll in any scroller, resize, class or style changes of a bar). A box
+  covering most of the viewport (a modal backdrop) is ignored; `pointer-events: none` still counts (Desiderio's
+  outer sticky header lets the pointer through to its inner bar).
+- *The rule:* below every box chained down from the top edge that overlaps the bar horizontally (a header, then a bar
+  stuck below it; `scroll-padding-top` counts while such a box is there); above every box chained up from the bottom
+  edge; sideways out of any other box by the shorter move; when top and bottom cannot both be met, the top wins: the
+  bar stays reachable below the header. A bar stays a child of its element, so moving it never ends the hover.
+- *Applied with the CSS `translate` property* on the bar; the vendor's `top`, `bottom` and `--_ve-action-bar-top` stay
+  untouched and are simply measured again. A bar that needs no shift has no `translate`: on a site without fixed or
+  sticky boxes nothing differs from the Visual Editor (Camino, page 99: 0 bars moved).
+- The balloon follows the bar's real position (it measures its control every frame).
+- *Two interactions found on the way:* (1) a bar moved onto one of this extension's own "Add entry" appenders
+  (`ve-row-appender`, z-index 100000) was covered by it, and a pointer crossing it left the element and hid the bar
+  (page 505 at 1024 px): such an appender now steps aside while the moved bar is shown, and the placement follows the
+  appender's own moves; where the Visual Editor itself puts a bar, 1.7's arrangement stays. (2) the anchored entries
+  panel lagged behind its trigger when the Visual Editor pinned the bar in its own scroll handler (see the tests
+  below).
+
+**Proof:** node `bar-occlusion.test.js` (11: header, chained bars, a hidden header, partial width,
+`scroll-padding-top`, bottom bar, top wins, side boxes, a modal backdrop, a grid of header heights × bar positions
+that never intersect); component: a bar pinned under a sticky header moves below it, holds still over 20 frames, every
+button top-most, and returns when the header hides (1440 and 1024 px); no bar moves on a page without such boxes. Lab:
+the reachability test in the table above (every shown bar button the top-most element at its centre and hovered by the
+real pointer at its centre, without the page scrolling, at 0/25/50/75/100 % and in the middle of every element taller
+than the frame; the bar holds still over 10 frames).
+
+## Field settings open at once (round 2)
+
+The owner opened the field settings ("Feld-Einstellungen", the sliders button) and saw "Wird geladen…" for a long
+time. The planning thread measured afterwards: 307 ms from the first click to content on a quiet system (ten lazily
+imported modules, then `?veFieldOptions=1&editMode=1&table=…&uid=…`, a full frontend request of about 160 ms), 57 ms
+on the next element; the machine was overloaded and TYPO3's caches had just been flushed by the reseed.
+
+**What changed** (`Frontend/field-chooser-warmup.js`, the panel's loading state):
+
+1. The panel's module graph is imported once the edit frame is idle after `load` (`requestIdleCallback`, 3 s
+   fallback) and at the latest when the pointer rests on an element. Measured on page 666: the panel module is
+   requested about 2.9 s after domInteractive, after the frame's load event; no options request before an intent.
+2. An element's field options are requested when the pointer rests on it or focus enters it for 250 ms; at most two
+   requests in flight, a newer intent replaces a queued one; the shared promise cache hands the answer to the panel
+   and the context chip (which uses the same dwell and limit now). The page-level collection index cannot replace the
+   request: it names collection fields, the panel needs every field's values and items.
+3. The panel paints at once with its header and a skeleton of rows; one live region says "Loading…" once (its text
+   never changes); after 2 s a note (not live) says "The server is slow to answer. Still loading…" ("Der Server
+   antwortet langsam. Es wird weiter geladen…"); after 10 s or on an error, *Try again* starts a new request
+   (`fetchFieldOptions(..., {fresh: true})`). The Settings button is `aria-busy` while its module is still arriving.
+
+**Numbers** (click to panel painted / to fields shown, in ms, measured in the page; delays added by route
+interception):
+
+| | Before (1.8 round 1) | After |
+|---|---|---|
+| Component, options +0 ms, click 500 ms after hovering | 30 / 30 | 29 / 29 |
+| Component, options +1 s, click 500 ms after hovering | 30 / 1029 | 29 / 29 |
+| Component, options +5 s, click 500 ms after hovering | 30 / 5030, no message | 30 / 30 |
+| Component, options +5 s, cold click | 27 / 5042, "Loading…" only | 27 / 5027, "slow" note at 2027 |
+| Lab 666, no delay, cold click (bar shown, clicked at once) | 307 (planning thread) | 122 / 438 (quiet, 18:xx); 173 / 286 (final dark run) |
+| Lab 666, no delay, click 500 ms after hovering | 57 on the next element (planning thread) | 47 / 47 (quiet); 43 / 43 (final light); 45 / 101 (final dark, load average 15) |
+| Lab 666, options +1 s / +5 s, cold click | - | 115-135 / 1252-1374; 117-134 / 5257-5400, "slow" note at 2069-2084 |
+| Lab 666, modules +5 s, clicked right after load | - | 424-2145 / 424-2145 (the idle preload had already started; the button is `aria-busy` meanwhile) |
+| Lab 666, overloaded host (load average 50-117, answers 5-20 s) | "Wird geladen…" for a long time (owner) | painted in 6-155 ms every time, "slow" note at about 2 s, fields when the answer arrived |
+| Request storm: twenty elements crossed in about a second | (1.7: the chip fetched on every editable entered) | component 0 requests (resting on one: 1); lab 666: 0 requests for 21 elements |
+
+The component "before" was measured on the unchanged code of `38d7cdb` with the same spec. The "under 100 ms
+after hovering" holds on a quiet system; under the overloaded host the prefetch itself waited for the server, which
+is why the spec's < 100 ms check failed once in the first final run and passed in the next.
+
+## The three component tests that were red
+
+All three failed the same way on unchanged 1.7.0 with Core 14.3.12 and Visual Editor 1.12.0. What each asserts, why
+it failed, and what was wrong:
+
+| Test | Asserts | Why it failed | Wrong was | Fix |
+|---|---|---|---|---|
+| `action-bar-labels-component` "the caption stays while the pointer moves onto it inside the bar" | caption mode: the name of the pointed button stays while the pointer moves down into the reserved caption row and along it | Visual Editor 1.12 added its own absolutely positioned `.action-bar::after` (a pointer bridge to the frame). Caption mode used the bar's `::after` as its reserved row: the row vanished (bar 30 px instead of 43 px), captions overlapped the icons, and on touch our rule even removed the vendor's bridge | **the code** | the row is reserved as bottom padding (`0181891`) |
+| `action-bar-labels-component` "#7/#10 anchored layout … scrolls with the element" | the anchored entries panel follows the Entries button when the page scrolls | 1.12 pins the bar at the viewport's top once its element's top scrolls away, so the trigger no longer moves by the scroll distance; and the panel re-anchored before the Visual Editor had moved the trigger, so it lagged 14 px behind | **both**: the test's assumption was outdated; the code lagged | `ViewportTracker` re-runs two frames after a scroll (`8dae374`); the test checks the panel against its trigger (`d44979f`) |
+| `field-chooser-component` "pending, invalid and active multi-frame saves block structure" | an invalid field blocks every structural action (Add disabled) | 1.12's `invalidCount` counts only invalid fields that also have a staged change ("unchanged fields are not saved"); the test marked a field invalid without changing it | **the test** (the extension follows the editor's own save rule) | the test stages a change on the invalid field and asserts that an invalid unchanged field no longer blocks (`d44979f`) |
+
+A fourth test, "inspector, tray and anchored render the same actions", had the same outdated "moves with the scroll"
+assertion and now checks the panel against its trigger as well.
+
 ## Screenshots
 
-`docs/reports/2026-12-overhaul/img-visual-editor-balloons/`:
+`docs/reports/2026-12-overhaul/img-visual-editor-balloons/`, one final set (round 1's `covered-by-site` shots are
+gone):
 
 - `component-<case>-<light|dark>.png`: top, bottom, left, right, nested, clipped, sticky-header (balloon of "Add
-  content element");
-- `lab-<page>-<width>-<case>-<light|dark>.png`: the full backend window with the last reachable button of each case's
-  bar hovered; `…-bar-covered-by-site-<scheme>.png` where the whole bar was under the site's header (evidence for
-  the finding below);
-- `lab-<page>-<width>-library-loupe*.png`, `-field-settings-close*.png`, `-library-button*.png`, `-context-chip*.png`.
+  content element"); `component-pinned-under-sticky-header-<1440|1024>.png`: a pinned bar moved below a sticky header;
+- `lab-<page>-<width>-<case>-<light|dark>.png`: the full backend window, the last reachable button of each placement
+  case hovered (top, bottom, left, right, small, scrolled, top-edge) on pages 505, 1253 and 666;
+- `lab-<page>-<width>-reach-middle-of-uid-<uid>-<scheme>.png`: the middle of every element taller than the frame
+  (1253's tall rich-text element included), its bar below Desiderio's header;
+- `lab-<page>-<width>-library-button|library-loupe|field-settings-close-<scheme>.png`;
+- `lab-99-1440-context-chip-<scheme>.png`, `lab-505-1440-link-button-<scheme>.png`;
+- `lab-666-panel-slow-server-<scheme>.png`: the field settings panel 2.3 s into a 5 s answer (skeleton and the
+  "slow" note).
 
 ![Clipped container: the balloon leaves the overflow:hidden box](img-visual-editor-balloons/component-clipped-light.png)
 ![Top edge, dark: below the pinned bar](img-visual-editor-balloons/component-top-dark.png)
-![Real page 666 at 1024 px, dark backend](img-visual-editor-balloons/lab-666-1024-left-dark.png)
-![The Visual Editor's pinned bar under Desiderio's sticky header (page 505)](img-visual-editor-balloons/lab-505-1440-scrolled-bar-covered-by-site-light.png)
+![Page 1253 at 1440 px: the bar of the tall element moved below Desiderio's header](img-visual-editor-balloons/lab-1253-1440-top-light.png)
+![Page 666, dark backend](img-visual-editor-balloons/lab-666-1024-left-dark.png)
+![Field settings 2.3 s into a 5 s answer](img-visual-editor-balloons/lab-666-panel-slow-server-light.png)
+![Context chip on Camino](img-visual-editor-balloons/lab-99-1440-context-chip-light.png)
 
 ## Rich text in the editor (added on the planning thread's request)
 
@@ -280,21 +386,22 @@ changed here: follow-up).
 | `composer cgl:check` | 0 of 95 files to fix |
 | `composer phpstan` (level 8, no baseline) | no errors |
 | `composer lint:php` | clean |
-| `composer test:unit` | 209 tests, 977 assertions, OK |
-| `composer test:functional` (sqlite) | 198 tests: 197 passed + 1 error fixed (`UserSettingsOverrideTest` did not load `rte_ckeditor`, which visual-editor 1.12 requires; the other tests already did), now green; 1 deprecation notice in `PageEditToolbarListenerTest` (untouched) |
-| `composer test:js` (node) | 131 tests, OK (new: `balloon-placement.test.js` 9, `editable-overrides-css.test.js` 5) |
-| Component specs (Chromium) | **106 of 109 pass**: 87 existing (4 updated for the removed `title`s and the `icons` mode), 14 balloon, 7 rich-text, 1 row toolbar. **3 fail on the unchanged 1.7.0 code as well** with the current vendor versions (verified in a worktree of `1a176b0`): "the caption stays while the pointer moves onto it", "#7/#10 anchored layout … scrolls with the element", "pending, invalid and active multi-frame saves block structure". Not caused by this work; open point. The axe spec needs `node_modules/axe-core` in the package root (here a symlink to `Tests/E2E/node_modules`). |
-| Lab specs | balloons: final runs light 12/12 and dark 12/12 (92 reachable buttons each, all passed; 172 covered by the site header); rich text 3/3 |
+| `composer test:unit` | 209 tests, 983 assertions, OK |
+| `composer test:functional` (sqlite) | 198 tests, 2061 assertions, green (round 1 fixed `UserSettingsOverrideTest`, which did not load `rte_ckeditor`); 1 deprecation notice in `PageEditToolbarListenerTest` (untouched) |
+| `composer test:js` (node) | 142 tests, OK (new: `balloon-placement` 9, `editable-overrides-css` 5, `bar-occlusion` 11) |
+| Component specs (Chromium) | **120 of 120 pass**: 87 existing (6 updated: removed `title`s, the `icons` mode, three Visual Editor 1.12 assumptions), 17 balloon and bar placement, 8 panel loading, 7 rich text, 1 row toolbar |
+| Lab specs (after the reseed) | balloons, reachability, chip and link button, panel: light **28/28**, dark **27/28** (the one: 101 ms against < 100 ms under load); rich text 3/3 (round 1) |
 
 The component harness did not boot at all with Core 14.3.12 (the contextual edit trigger now imports
 `@typo3/backend/utility/top-level-module-import.js`, `confirm-delete` pulls `@typo3/backend/severity.js`); two import
 map entries fix it (`118255f`). The existing suite had therefore been red in this environment before this work.
 
-How the lab runs were made: a one-run admin `ve-balloons-e2e` created with `backend:user:create` from environment
+How the lab runs were made (all after `~/lab-backups/2026-12-05/reseed-done.txt`, 18:04): a one-run admin `ve-balloons-e2e` created with `backend:user:create` from environment
 variables inside the container, the password generated there into a 0600 file, copied to a 0700 temporary host folder
 for the run only, passed to Playwright as an environment variable, never printed or passed as an argument. After every
 run (also failed ones) the user, its sessions, locks and dashboard rows were deleted and the folder removed; each run
-logged "rows left: 0". Nothing was saved through the editor; no scratch page was needed. Playwright wrote to private
+logged "rows left: 0". Nothing was saved through the editor; no scratch page was needed (the chip and the link button appear on real pages;
+focusing a link label places the caret only, and the spec checks that nothing was staged). Playwright wrote to private
 output folders.
 
 ## State of the lab
@@ -313,11 +420,12 @@ icon-balloons.spec.js rich-text-overrides.spec.js auth.setup.js --output <privat
 
 ## The prepared release (1.8.0, not made)
 
-In the clone, commit `7b14316`, the places the 1.7.0 release commit changed: `CHANGELOG.md` (`## [1.8.0] — not
+In the clone (first in `7b14316`, extended in round 2), the places the 1.7.0 release commit changed: `CHANGELOG.md` (`## [1.8.0] — not
 released yet (prepared 2026-12-05)` with behaviour changes, Added, Fixed, Tests), `Documentation/guides.xml`
 (release 1.8.0, version 1.8), `Documentation/Index.rst` (1.8.0), `Documentation/Compatibility.rst` (tested with
 visual-editor 1.12.0 and TYPO3 14.3.12, a 1.8.x row, the balloon attributes in the action-bar audit). Documentation:
-`Usage.rst` (label modes, "Text balloons on icon-only buttons", "Rich text while editing"), `Configuration.rst`
+`Usage.rst` (label modes, "Text balloons on icon-only buttons", "Action bars stay clear of the site's header",
+"Field settings open at once", "Rich text while editing"), `Configuration.rst`
 (`tx_visualeditor_actionLabels` default `balloon`), `README.md`. Before releasing: set the date, tag `v1.8.0`, push
 the branch, and require `^1.8` in the lab.
 
@@ -326,14 +434,14 @@ the branch, and require `^1.8` in the lab.
 1. **Stored `caption`**: users who saved their settings since 1.6 keep `caption`. If the owner wants balloons for
    everyone, set `setup.override.tx_visualeditor_actionLabels = balloon` for the editor groups, or decide on an
    upgrade wizard (not written).
-2. **Edge margins `0` instead of `revert-layer`** (above): please confirm with the rich-text worker; Desiderio does not
-   depend on it.
-3. **Three pre-existing component failures** with visual-editor 1.12.0 / Core 14.3.12 (above).
-4. **`lab-link.sh`** should clear `/tmp/opcache` when linking, not only on `--relink`.
-5. **Strict WCAG 1.4.13 hoverable** (above), if wanted.
-6. Upstream: the Visual Editor binds `title` and `aria-label` to the same text on its bar buttons; a `title`-free
-   template upstream would make the emptying here unnecessary.
-7. The context chip and the link button were not met on real pages (above); the component specs cover the markup.
-8. **The pinned action bar under a sticky site header** (above): offset the pinned bar by the height of a sticky
-   header at the frame's top (Visual Editor upstream, or a patch here), then the top-edge case becomes testable on
-   Desiderio pages too.
+2. **Edge margins `0` instead of `revert-layer`** (accepted in the design review).
+3. **`lab-link.sh`** should clear `/tmp/opcache` when linking, not only on `--relink`.
+4. **Strict WCAG 1.4.13 hoverable** (above), if wanted.
+5. Upstream: the Visual Editor binds `title` and `aria-label` to the same text on its bar buttons; a `title`-free
+   template upstream would make the emptying here unnecessary. And its pinned bar could take sticky headers into
+   account itself (`#updateActionBar`); this extension's placement would then find nothing to do.
+6. The bar placement moves bars out of fixed and sticky boxes only; content of the page that stacks above a bar by
+   its own `z-index` in normal flow is not handled (not met on the lab's pages).
+7. Firefox and Safari were not run.
+8. The context chip under a resting pointer takes the hover from its element (above); a fix would place the chip
+   beside the pointer or keep the element hovered while the pointer is on its chip.
