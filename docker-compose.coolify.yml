@@ -28,6 +28,8 @@ services:
       # setup before serving; data wizards and audit re-signing stay explicit.
       TYPO3_RUN_SETUP: ${TYPO3_RUN_SETUP:-1}
       TYPO3_FLUSH_PAGE_CACHE: ${TYPO3_FLUSH_PAGE_CACHE:-1}
+      # Build the system caches before Apache serves (entrypoint, WP24); 0 skips it.
+      TYPO3_CACHE_WARMUP: ${TYPO3_CACHE_WARMUP:-1}
       # Netresearch AI Chat (EXT:nr_mcp_agent): write the chat's task uid into
       # settings.php and keep TYPO3_CHAT_WORKERS `ai-chat:worker` processes
       # alive (docker/coolify/entrypoint.sh, docs/ai-chat.md). The cleanup

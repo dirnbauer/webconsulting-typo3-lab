@@ -272,6 +272,14 @@ nothing visible. Only that group is dropped: the system caches stay warm, so a
 deployment does not send every worker off to rebuild TCA and the DI container
 at once.
 
+As the last command-line step before Apache serves, the container builds the
+system caches (`cache:warmup --group system`: DI container, `ext_localconf`, TCA
+and the ~300 MB TCA schema; 13 s, 828 MB peak). Without it the first visitors'
+requests rebuild the schema themselves, several at once, each 8–9 s and up to the
+2 GB `memory_limit`. If the warmup fails the container does not start
+(`TYPO3_CACHE_WARMUP=0` skips the step in an emergency). Added 2026-12-05; see
+[wp24-schema-cache-performance.md](reports/2026-12-overhaul/wp24-schema-cache-performance.md).
+
 On start the container also rotates any log in `var/log` over 50 MB
 (`TYPO3_LOG_MAX_BYTES`), keeping one previous generation as `.log.1`. TYPO3's
 FileWriter appends forever and nothing else rotates it, so the main log had

@@ -418,3 +418,208 @@ The probes `public/wp24-<hex>.php` and `…-m.php` were removed at 22:28; the is
 - Changed: `.ddev/php/performance.ini`, `docker/coolify/php.ini`, `.ddev/commands/host/lab-db-cleanup`,
   `Build/Scripts/ve-runtime.sh`, `Build/Scripts/check-powermail.sh`, `Build/Scripts/test-poppy.sh`,
   `Build/Scripts/lab-link.sh`.
+
+---
+
+# Round 2 (2026-12-05, 22:28–22:55)
+
+Same rules as round 1. Nothing committed, nothing sent, nothing on production. No Composer run in the lab, no reseed,
+no flush of the lab. All experiments ran in isolated copies in the web container: app A
+(`/tmp/wp24-<hex>`, the lab's `vendor/` linked), app B (`/tmp/wp24b-<hex>`, its own **copy** of `vendor/` with
+the patch applied), a Core clone (`/tmp/wp24core`) and the plain scratch project (`/tmp/wp24plain`).
+
+## R2.1 The production image builds its system caches before Apache serves
+
+**Changed** (takes effect only with the next deploy of the image):
+
+| File | Change |
+|---|---|
+| `docker/coolify/entrypoint.sh` | New step `cache:warmup --group system` as `www-data`, with the image's own PHP settings (`php-cli.ini` + `zz-typo3-production.ini`, `-d memory_limit=1536M` like every other step). |
+| `docker-compose.coolify.yml` | `TYPO3_CACHE_WARMUP: ${TYPO3_CACHE_WARMUP:-1}`. |
+| `docs/coolify-deployment.md` | One paragraph describing the step. |
+
+**Where the step runs.** It is the last command-line step, after `extension:setup`, the upgrade wizards, the
+language packs, the page-cache flush, the chat settings and cleanup and the Agent Nexus cleanup. It runs before the
+chat workers start and before `exec docker-php-entrypoint` starts Apache. The start empties `var/cache/code` near
+its beginning. The earlier steps rebuild parts of it as a side effect, and this step rebuilds all system caches
+explicitly, so nothing after it changes them.
+
+**How it fails.** If the command fails, or if it succeeds without writing a `TcaSchema_*.php`, the entrypoint prints
+an `ERROR` line and exits 1. The container does not start, and the deployment log says why. `TYPO3_CACHE_WARMUP=0`
+skips the step in an emergency.
+
+**Cost.** Measured with the image's CLI settings (OPcache on, 1024 MB, file cache, `memory_limit=1536M`) on the lab's
+code: **13.0 s and 828 MB peak** from empty caches, 10.5 s and 772 MB when caches already exist. The deploy takes
+about 13 s longer.
+
+**Effect.** No visitor's request rebuilds the schema after a deploy. Apache's OPcache still compiles the 298 MB file
+once, on the first request that needs it: 2.0 s for that request, then 60–70 ms. With 1024 MB the schema fits no
+matter which request compiles it.
+
+### RAM with the settings now in the repository
+
+Six prefork workers, 1024 MB shared OPcache, unpatched Core. Measured in the isolated server with the new production
+settings; private and shared memory from `/proc/<pid>/status`.
+
+| Part | Memory |
+|---|---|
+| Shared OPcache, right after a start | 330–455 MB |
+| Shared OPcache, ceiling (as rebuilds leave waste) | 1024 MB |
+| Shared OPcache, cgroup accounting | counted once, not per worker |
+| Per worker, warm: own memory (`RssAnon`) | 25–71 MB |
+| Per worker, warm: shared OPcache pages it has touched | 175–259 MB (already counted above) |
+| Per worker, warm: PHP's own peak | 32–46 MB |
+| Per worker, while compiling the schema (first request, or the first after a rebuild) | **1.26–1.47 GB** (`VmHWM` 1,472 MB) |
+| Two chat workers (`ai-chat:worker`, from `docker-compose.coolify.yml`'s own figures) | ~180 MB peak each |
+| One CLI run (scheduler, a data run) | ~0.8–1.0 GB peak (warmup: 828 MB) |
+
+**Totals:**
+- **Steady state** (schema in OPcache): 1 GB shared + 6 × ~70 MB + 2 × ~180 MB ≈ **1.8 GB** at most. Today's
+  comments assume 6 × ~700 MB = 4.2 GB, because without room in OPcache every worker kept the schema in its own heap.
+- **Worst moment** (several workers compile the schema in the same 1–2 s, after a schema rebuild while Apache runs):
+  1 GB + n × 1.47 GB. Two at once ≈ 4 GB; four would exceed the 5.5 GB `mem_limit`, and the kernel would kill a
+  worker. The warmup removes this moment at a deploy, but a backend "flush all caches" on production can still cause
+  it.
+- **With the patch** (R2.2), compiling the schema takes ~0.2 GB instead of 1.47 GB, so even six at once stay below
+  2.5 GB.
+- **What the owner compares with the machine:** about 2 GB for the web container in normal operation (of 15.6 GB on
+  the host and a 5.5 GB `mem_limit`), plus the short compile peaks above.
+
+## R2.2 The deduplicating schema cache writer as a Core patch
+
+**Form.** The lab applies patches with `cweagans/composer-patches` 2.0.0:
+- a diff relative to the package root;
+- declared under `extra.patches` in `composer.json`, with checksums in `patches.lock.json`;
+- `composer-exit-on-patch-failure: true`.
+
+The patch has that form:
+
+- `docs/reports/2026-12-overhaul/wp24-patch/typo3-cms-core-tca-schema-cache-dedup.patch` (SHA-256 `9463ac73…aea8`).
+  It changes one file, `Classes/Schema/TcaSchemaFactory.php`: 115 lines added, 1 removed. The reader is unchanged:
+  the cache entry stays a PHP file returning the `SchemaCollection`.
+- **Not applied in the lab.** To apply it later: copy it to `patches/`, add
+  `"typo3/cms-core": {"TCA schema cache: write shared arrays once": "patches/typo3-cms-core-tca-schema-cache-dedup.patch"}`
+  under `extra.patches`, run `composer patches-relock`, then `composer install`, then
+  `cache:flush` + `cache:warmup --group system`.
+
+**What it does.**
+- `load()` calls `exportSchemata()` instead of `var_export()`.
+- The exporter walks the collection. Each array that contains no object and whose code is longer than 512 bytes goes
+  into a pool `$p[]` once and is referenced from everywhere it occurs. Objects are written as
+  `\Class::__set_state([...])` with the same property names `var_export()` uses (taken from `(array)$object`), so
+  each occurrence is still its own object.
+- The code is wrapped in `return (static function (): SchemaCollection { $p = []; …; return …; })();`, so no variable
+  leaks into `SimpleFileBackend::require()`.
+- **Before anything is written,** the code is `eval`ed and compared strictly with the built collection (same classes,
+  property names and order, keys and order, scalars with `===`, enums by identity). On any difference or exception
+  the method returns the Core's original `var_export()` form. A wrong cache entry is never written.
+
+**Proof.**
+
+| Check | Result |
+|---|---|
+| File size, lab TCA | 298,579,884 → **11,969,178 bytes** (−96 %) |
+| Equality, every table and record type | 339 tables and 906 record types compared with a strict structural comparison: freshly built = patched file = unpatched file, **0 differences** |
+| `tt_content` with 1 type | equal, deduplicated format, 4.75 MB |
+| `tt_content` with 0 types (no `types` key) | equal, deduplicated format, 4.74 MB |
+| Only the `pages` table / empty TCA | equal / equal |
+| Fallback (a `stdClass` placed in a column's config) | plain `var_export()` form written |
+| Core unit tests `Tests/Unit/Schema` (v14.3.12 clone) | 86/86 pass, patched and unpatched |
+| Core unit suite (all of `core/Tests/Unit`, 8,450 tests) | 3 errors + 19 failures, **the identical list unpatched and patched** (MFA recovery codes, locales, date formatter, rotating file writer, XML parser, one DataHandler test: environment) |
+| Core functional tests (SQLite): `Functional/Schema`, `Functional/Domain`, `Functional/DataHandling/Regular` | 65 + 83 + 16 pass. All 17 schema cache files the test instances wrote are in the deduplicated format, so the new code ran. |
+| Lab unit suite (`Build/UnitTests.xml`) in app B, Core class loaded from the patched copy | **527 tests, OK** |
+
+**Costs, unpatched (A) and patched (B).** Same moment, host load 6–8, VM load 2–2.7, lab settings (2048 MB) unless
+noted.
+
+| Measurement | Unpatched | Patched |
+|---|---:|---:|
+| OPcache memory for the schema | 174.8 MB | **57.2 MB** |
+| `require` without OPcache | 1.31–1.34 s, 1,194 MB peak | **0.13–0.16 s, 122 MB** |
+| `require`, compile (as after a restart) | 1.40 s, 1,196 MB | 0.63 s, 179 MB |
+| `require`, warm | 4.5–4.9 ms | 4.0–4.8 ms |
+| `cache:warmup --group system` (CLI, OPcache off) | 10.8–11.5 s, 996 MB | 12.2 s, 535 MB |
+| Request after an OPcache start (first, then warm) | 2.58 s / 66–72 ms | 1.17–1.79 s / 55–85 ms |
+| Cold system caches, first two requests | 8.59 s (766 MB), 1.87 s (**1,258 MB**) | 8.71 s (315 MB), 0.84 s (**204 MB**) |
+| Production settings (256 MB), cold caches, requests 2–4 | **1.57–1.77 s each, 1,258 MB** (schema not cached) | **0.17–0.18 s** (schema cached) |
+
+**When the Core is updated and the patch no longer applies.** Shown in the plain project with composer-patches 2.0.0
+and `composer-exit-on-patch-failure: true`:
+1. The patch applies to 14.3.12.
+2. A Core change to the replaced line was simulated by changing the patch's `-` line. The next `composer install`
+   (Core reinstalled) stops with "No available patcher was able to apply patch … to typo3/cms-core" and **exit code
+   1**. The Core in `vendor/` stays the unpatched original, which writes the correct, large format.
+
+So an update cannot leave a wrong cache:
+- either the patch applies exactly and the runtime check guards the output;
+- or the install fails loudly and the Core stays original.
+
+One caveat: `composer patches-repatch` reported the same failure but **exited 0**. Scripts must use `composer
+install`'s exit code, as the Dockerfile does. A patch that still applies to a changed Core whose schema classes gained
+new kinds of values is caught by the runtime comparison, which then writes the plain form.
+
+## R2.3 Text for the Core team
+
+`docs/reports/2026-12-overhaul/wp24-core-schema-cache-writeup.md`: the mechanism, the arithmetic, the minimal
+reproduction (plain 14.3.12, 600 trivial types → 219 MB), the measurements, the fix in brief and the patch as an
+attachment. It names no project and no owner. Not sent.
+
+## R2.4 The `TypeError` with a logged-in administrator
+
+**Setup** (app A, lab code unpatched, own `var/`, the lab's database):
+- A one-run administrator `wp24-typeerror` (uid 347): random password in a 0600 file, never printed; admin panel
+  switched on by user TSconfig (`admPanel.enable.all = 1`).
+- Logged in through the login form; a backend session cookie was received (303).
+- PHP built-in server with 3 workers sharing one OPcache, own file cache (as the lab has), `memory_limit=2G`.
+- Each round: the isolated `var/cache/code` removed (a full flush of system caches), then 9 parallel requests with the
+  session: page module, `/typo3/main` (×2), dashboard, the agentation AJAX proxy, media and site configuration
+  modules, and `/`. Five rounds per configuration.
+- Afterwards the user, its sessions, locks and log rows were deleted and the password file removed (checked: 0 rows
+  left).
+
+| Configuration | Requests | OPcache restarts | Max peak | Requests at 2 GB, died | `TypeError` |
+|---|---:|---:|---:|---:|---:|
+| Old lab: 1024 MB + file cache | 48 | 1 | 1,547 MB | 0 | 0 |
+| New lab: 2048 MB + file cache | 48 | 0 | 1,378 MB | 0 | 0 |
+| Forced restarts: 384 MB + file cache | 48 | 5 | **2,050 MB** | **13**: "Allowed memory size of 2147483648 bytes exhausted (tried to allocate 499564544 bytes)" in `SimpleFileBackend.php:278` (`require` of the schema) | 0 |
+| Same, **patched Core** | 48 | 3 | **369 MB** | 0 | 0 |
+
+The 401 responses come from the AJAX proxy without its token, and the 500 on `/` is the isolated server's image
+folder issue from round 1. Neither is related.
+
+**Result.**
+- **The `TypeError` did not reproduce**, in 20 rounds and 180 parallel cold requests with a backend session, the
+  admin panel on and up to 5 OPcache restarts.
+- **What does reproduce, under one condition: memory exhaustion.** The condition is OPcache unable to hold the new
+  schema (full or restarting) while several requests rebuild or compile it in parallel. Each such request compiles the
+  298 MB file in its own memory, and with the file cache PHP allocates another 476 MB to write it there, so it passes
+  2 GB and dies.
+- **Do the new settings remove the condition?** They make it rarer, they don't remove it. 2048 MB had no restart in
+  these rounds, but the condition comes back whenever waste fills the memory. The warmup after every flush (round 1)
+  keeps web requests from rebuilding. The patch removes the condition: 369 MB peak with restarts forced.
+- The logged `TypeError`s of 18:28–18:38 happened in exactly such windows. Whether they are a second face of the same
+  state (a request whose class loading is cut short when another worker restarts OPcache) stays open. Repeating the
+  test with real PHP-FPM workers is the next step if it recurs.
+
+## R2.5 What my flush of 21:14 removed, and whether it matters
+
+| Cache | Who reads it | Could a page view or a test now trigger an outside call to refill it? | Refill |
+|---|---|---|---|
+| `nrllm_responses` (model answers and embeddings) | nr-llm's `CacheMiddleware`. Chat/completion answers are cached only if the configuration's `answer_cache_ttl` > 0; embeddings only if the caller passes `cache_ttl` > 0. | **No new exposure.** All 12 configurations have `answer_cache_ttl = 0` (provider: OpenAI, paid), and no caller in the lab passes `cache_ttl`, so nothing durable was kept there; the default lifetime is 3600 s anyway. Agent Nexus demos and the backend AI features call the model on every request, with or without this cache, and Agent Nexus is budget-guarded by `LlmGuard`. | Not needed. |
+| `nrllm_idempotency`, `nrllm_circuit`, `nrllm_health`, `nrllm_reachability` | Duplicate-request protection, circuit breaker, health and reachability probes | Transient state with lifetimes of seconds to minutes. Reachability is probed without tokens. | Not needed. |
+| `ttaddress_geocoding` | Only `GeocodeService`, which only the CLI command `tt_address:geocode <google-key>` uses. No scheduler task, no web path. | **No.** Nothing in a page view or a test geocodes. The service stores only successful results, and those were also written into the `tt_address` rows (12 of 4,813 have coordinates and keep them). A future command run asks only for rows without coordinates, as before. | Not needed. |
+| `cowriter_ratelimit` | Cowriter's per-user rate limit | The current window's counters reset: one window allows a few more requests. | Not needed. |
+| `pages`, `hash`, `rootline`, `staticfilecache`, Solr configuration, news/address categories | Rendering | Refill on demand, at the first page view of each page. No outside calls. | Refilled by use. If wanted: `ddev warm`. |
+
+**Answer.** The flush removed no paid result that would have been reused. A visitor's page view or a test cannot
+trigger a paid model call or a geocoding request *because* of it. Where the lab makes paid model calls (Agent Nexus
+demos, backend AI tools), it makes them whether or not these caches are full.
+
+## Left in place for the owner
+
+- Container `/tmp`: app A, app B (with its `vendor/` copy, 583 MB), `/tmp/wp24core` (the Core clone with dev
+  dependencies) and `/tmp/wp24plain`. Their `patches/` copy is the deliberately broken one from the failure test. All
+  can be deleted. Scripts are in `/tmp/wp24-scripts/` (`proof.php`, `te.sh`, `suite2-in.sh`).
+- The patch: composer-patches stored its copy in the shared Composer cache
+  (`/mnt/ddev-global-cache/composer/patches/<sha256>.patch`), as it does for every patch.
+- No probe file is served, no isolated server is running, and the one-run administrator is gone.
