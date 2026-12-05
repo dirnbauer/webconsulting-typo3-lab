@@ -11,19 +11,76 @@ licence. Each notice travels with the package.
 | [Archify viewer](#archify) | [tt-a1i/archify](https://github.com/tt-a1i/archify) | commit not recorded | MIT | `Resources/Public/Diagrams/typewright-create-content.html` |
 | [JetBrains Mono](#jetbrains-mono) | [JetBrains/JetBrainsMono](https://github.com/JetBrains/JetBrainsMono) | Google Fonts revision v24 | OFL-1.1 | embedded in `Resources/Public/Diagrams/typewright-create-content.html` |
 
-## What is not third-party material
+## Generated material
 
-- The images in `Resources/Private/ContentImages/` and `Resources/Public/Images/` were
-  generated for the lab with image models, drawn as SVG, or are screenshots taken by
-  webconsulting of its own TYPO3 installations (they show the user interfaces of TYPO3 and of
-  the extensions installed there).
-- The films in `Resources/Private/Fixtures/Films/` are screen recordings of the lab with
-  narration from an ElevenLabs library voice and a generated music bed, both produced
-  through the ElevenLabs models on fal.ai (`Build/Film/generate-film-audio.mjs`).
-- `Resources/Public/Css/Backend/nr-chat-shadcn.css` is webconsulting's own stylesheet; it
+These files were made for the lab with generative services and are not third-party works.
+Whether they are protected by copyright at all depends on the law where they are used.
+
+| Files | What | Service | Date added |
+|---|---|---|---|
+| `Resources/Private/ContentImages/blog/lib-blog-*.webp` (31) | featured and inline images of the blog posts | OpenAI `gpt-image-2` (commits `5fe98205`, `a050b571`; `Build/Scripts/generate-library-images.mjs`) | 2026-09-23 |
+| `Resources/Private/Fixtures/Films/*/*.mp4` (one per film) | overview films: screen recordings of the lab with narration in a synthetic voice (an ElevenLabs library voice) and a generated music bed | ElevenLabs text-to-speech and ElevenLabs Music through fal.ai (`Build/Film/generate-film-audio.mjs`); the voice takes and music stay in a local cache and are not distributed | 2026-10-26 to 2026-11-21 |
+
+### Terms of the services, as published
+
+- **OpenAI** (API), [OpenAI Services Agreement](https://openai.com/policies/services-agreement/),
+  updated 1 December 2025, effective 1 January 2026, read 2026-12-05, section 4.1: "As between
+  Customer and OpenAI, to the extent permitted by applicable law, Customer: (a) retains all
+  ownership rights in Input; and (b) owns all Output. OpenAI hereby assigns to Customer all
+  OpenAI's right, title, and interest, if any, in and to Output." The
+  [Service Terms](https://openai.com/policies/service-terms/) and the
+  [Usage Policies](https://openai.com/policies/usage-policies/) (effective 20 November 2026)
+  require no label for generated images.
+- **ElevenLabs through fal.ai** (models `fal-ai/elevenlabs/tts/multilingual-v2` and
+  `fal-ai/elevenlabs/music`, both marked "Commercial use" on their fal.ai model pages, read
+  2026-12-05). [fal.ai Terms of Service](https://fal.ai/terms), last updated 8 September 2026:
+  "Company does not represent, warrant, or covenant that any Output Content will be original,
+  will not infringe rights of any third party (including intellectual property rights), or
+  otherwise entitle Company to any intellectual property rights in any Output Content."
+  [ElevenLabs Terms of Service (EEA)](https://elevenlabs.io/terms-of-use-eu), last updated
+  9 October 2026: "if you access or use our Services through a paid subscription plan (such a
+  user, a "Paid User"), you may use the Services for commercial purposes". The
+  [ElevenLabs Music Terms](https://elevenlabs.io/music-terms) (9 October 2026) allow, on every
+  paid plan, "All online and offline commercial use … except film, TV, radio, and Studio Games"
+  and prohibit "Music Library Creation and Distribution", a Music Library being "any
+  collection of Output, in whole or in part, made available to third parties for those third
+  parties to use, license, download, or incorporate into their content". Applied here: the
+  music exists only mixed into the films, and no music file is distributed on its own. The
+  [Prohibited Use Policy](https://elevenlabs.io/use-policy) (9 October 2026), section 10: "You
+  must clearly disclose when people are interacting with AI where required by law or where
+  failing to do so would materially mislead them." Applied here: the narration is named as a
+  synthetic voice in this file. The films narrate product tours and are not presented as a
+  person speaking, so the policy requires no label in the films themselves.
+
+## Own material
+
+- Screenshots taken by webconsulting of its own TYPO3 installations and tools:
+  `Resources/Public/Images/Redaktion/`, `Resources/Public/Images/NetresearchTalk/`,
+  `Resources/Public/Images/Blog/AiAssistant/` and `Resources/Private/ContentImages/blog/v14/blog-templates-*.webp`.
+  They show the user interfaces of TYPO3 and of the extensions installed there, including
+  Netresearch's AI extensions.
+- SVG diagrams drawn for the lab: `Resources/Public/Images/DeveloperTools/`, `Resources/Public/Images/Poppy/`.
+- `Resources/Public/Css/Backend/nr-chat-shadcn.css` is webconsulting's own stylesheet. It
   restyles the Netresearch AI Chat extension and contains none of its code.
 - Content payloads under `Resources/Private/Data/Content/` refer to some files that live
   only in a site's `fileadmin` and are not part of this package.
+
+## Screenshots of the European Civilization Atlas
+
+`Resources/Private/ContentImages/blog/v14/atlas-*.webp` are screenshots of webconsulting's
+European Civilization Atlas for a blog post. The atlas pages shown in them name two
+third-party sources:
+
+- "Original concept and usaciv © 2026 Andrej Karpathy · MIT": the game-style map design of
+  usaciv, MIT-licensed.
+- "© EuroGeographics for the administrative boundaries": the boundaries come from
+  Eurostat/GISCO. Eurostat grants their use on condition "that the data will not be used for
+  commercial purposes" and that this copyright notice is shown
+  (<https://ec.europa.eu/eurostat/web/gisco/geodata/administrative-units>, read 2026-12-05).
+
+The screenshots that show the map carry the notice in the picture. Whether they may stay in
+this package is an open question of the licence report (wp18, round 2); they are listed here
+so that nothing ships unnamed.
 
 ## Compatibility with GPL-2.0-or-later
 
