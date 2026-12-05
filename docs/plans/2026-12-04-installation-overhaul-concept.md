@@ -473,8 +473,8 @@ Kurt went through the open points one by one. These decisions replace the open q
 | # | Point | Decision |
 |---|---|---|
 | 1 | The six skill films whose footage is lost | No colour-only repair. All videos are made again at the very end, completely and with more care, voices included (see 6). |
-| 2a | `sys_history` (146 MB after a reseed) | The seeders write no history. The 28,114 rows of the seeder's user are removed once. History of real editors stays. |
-| 2b | `tt_content.l18n_diffsource` (about 100 MB) | Emptied in the local lab, as a step of the cleanup command that can be switched off. Production stays untouched until point 8. |
+| 2a | `sys_history` (146 MB after a reseed) | The seeders write no history. The 28,114 rows of the seeder's user are removed once. History of real editors stays. Done 2026-12-05: `lab-update` sets `SITEPACKAGE_RESEED_WITHOUT_HISTORY=1` on its seeders, a reseed writes 0 rows; 28,043 of the 28,114 rows were the reseed and are gone, the other 71 are later edits and stay. |
+| 2b | `tt_content.l18n_diffsource` (about 100 MB) | Emptied in the local lab, as a step of the cleanup command that can be switched off. Production stays untouched until point 8. Done 2026-12-05: step `g diffsource`, in the default set, left out with `--skip=diffsource`; it changes the database only in a Development context. `tt_content` 184 → 30 MB. |
 | 3 | `webcon_forms` | Its own private repository, `github.com/dirnbauer/typo3-webcon-forms`. Kurt creates it; everything is prepared locally (first commit, tag 0.1.0, the lab's Composer entry) and pushed on his word. |
 | 4 | Who saves Form Studio's settings | Admins only, as built. |
 | 5 | The temporary admin `webcon-forms-e2e` (be_users 78) | Deleted. A command creates such a user with a random password for a test run and removes it again. |

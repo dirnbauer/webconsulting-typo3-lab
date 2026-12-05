@@ -29,7 +29,7 @@ class CleanupPlanner
     /** @var array<string, bool> */
     private array $existingTables = [];
 
-    /** @var array<string, array<string, true>> */
+    /** @var array<string, array<string, bool>> column name (lower case) => whether it may be NULL */
     private array $columns = [];
 
     /** @var array<mixed> */
@@ -435,6 +435,77 @@ class CleanupPlanner
     }
 
     /**
+     * Step "diffsource": the translation diff source of every table whose TCA
+     * names a transOrigDiffSourceField (l10n_diffsource, l18n_diffsource).
+     *
+     * DataHandler stores in it, per translation, the original record as it was
+     * when the translation was made (on localize: every column of it, as JSON),
+     * so FormEngine can show what changed in the original since. Emptying it
+     * loses that comparison and nothing else; DataHandler writes it again on
+     * the next translation and on the next save of a translation.
+     *
+     * "Empty" is what TYPO3 itself leaves in a record without diff source: NULL
+     * (the column TYPO3 generates is `mediumblob DEFAULT NULL`), or '' for a
+     * column that may not be NULL. Workspace versions keep theirs (as in every
+     * other step, versions belong to their workspace); protected tables are
+     * listed and left alone.
+     *
+     * @return array{
+     *     tables: array<string, array{field: string, empty: ?string, condition: string, rows: int, bytes: int, versions: int}>,
+     *     kept: array<string, array{rows: int, reason: string}>
+     * }
+     */
+    public function diffSources(): array
+    {
+        $tables = [];
+        $kept = [];
+        foreach ($this->tca as $table => $definition) {
+            $field = is_string($table) && is_array($definition) && is_array($definition['ctrl'] ?? null)
+                ? ($definition['ctrl']['transOrigDiffSourceField'] ?? null)
+                : null;
+            if (!is_string($table) || !is_string($field) || $field !== trim($field) || $field === ''
+                || !$this->tableExists($table) || !$this->hasColumn($table, $field)
+            ) {
+                continue;
+            }
+            $quoted = $this->quote($table, $field);
+            $filled = $quoted . ' IS NOT NULL AND ' . $quoted . ' <> ' . $this->literal($table, '');
+            if (ProtectedTables::isProtected($table)) {
+                $rows = $this->count($table, $filled);
+                if ($rows > 0) {
+                    $kept[$table] = ['rows' => $rows, 'reason' => ProtectedTables::reason($table)];
+                }
+                continue;
+            }
+            $condition = $filled;
+            $versions = 0;
+            if ($this->hasColumn($table, 't3ver_wsid')) {
+                $condition .= ' AND ' . $this->quote($table, 't3ver_wsid') . ' = 0';
+                $versions = $this->count($table, $filled . ' AND ' . $this->quote($table, 't3ver_wsid') . ' <> 0');
+            }
+            $measured = $this->connection($table)->executeQuery(
+                'SELECT COUNT(*) AS r, SUM(LENGTH(' . $quoted . ')) AS b FROM ' . $this->quote($table, $table) . ' WHERE ' . $condition
+            )->fetchAssociative();
+            $rows = self::int($measured['r'] ?? 0);
+            if ($rows === 0 && $versions === 0) {
+                continue;
+            }
+            $tables[$table] = [
+                'field' => $field,
+                'empty' => $this->isNullable($table, $field) ? null : '',
+                'condition' => $condition,
+                'rows' => $rows,
+                'bytes' => self::int($measured['b'] ?? 0),
+                'versions' => $versions,
+            ];
+        }
+        uasort($tables, static fn(array $a, array $b): int => [$b['bytes'], $b['rows']] <=> [$a['bytes'], $a['rows']]);
+        ksort($kept);
+
+        return ['tables' => $tables, 'kept' => $kept];
+    }
+
+    /**
      * Reference-index rows that point from or to a row that does not exist,
      * or from a row marked deleted. A cheap SQL view of what
      * referenceindex:update would remove; the full check walks every relation
@@ -525,12 +596,17 @@ class CleanupPlanner
             $this->columns[$table] = [];
             if ($this->tableExists($table)) {
                 foreach ($this->connection($table)->createSchemaManager()->listTableColumns($table) as $definition) {
-                    $this->columns[$table][strtolower($definition->getName())] = true;
+                    $this->columns[$table][strtolower($definition->getName())] = !$definition->getNotnull();
                 }
             }
         }
 
         return isset($this->columns[$table][strtolower($column)]);
+    }
+
+    public function isNullable(string $table, string $column): bool
+    {
+        return $this->hasColumn($table, $column) && $this->columns[$table][strtolower($column)];
     }
 
     /**

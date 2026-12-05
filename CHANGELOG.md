@@ -4,6 +4,27 @@ All notable changes to Webconsulting TYPO3 Lab are documented in this file.
 
 ## Unreleased
 
+### A reseed writes no history, translation diff sources emptied locally — 2026-12-05
+
+- `ddev lab-update` runs its seeders with
+  `SITEPACKAGE_RESEED_WITHOUT_HISTORY=1`. On the command line, site_package
+  then gives DataHandler a history store that writes nothing
+  (`ReseedHistorySwitch`), so a reseed adds no rows to `sys_history`; it used
+  to add about 28,000 rows and 127 MB, nearly all from the translation step.
+  Backend editing, Form Studio, the Visual Editor and every command run
+  without the variable write history as before.
+- `sitepackage:db:cleanup` has a new step `g diffsource`. It empties the
+  translation diff source (`l10n_diffsource`, `l18n_diffsource`) by SQL, so
+  no history and no `tstamp` change, leaves workspace versions and protected
+  tables alone, and changes the database only in a Development context;
+  elsewhere it only reports. It is part of the default set and of the cleanup
+  after `lab-update`; `--skip=diffsource` leaves it out. An editor loses the
+  box "Changed in original translation" for existing translations; the field
+  fills again with the next translation or save.
+- The history rows of the reseeds of 2026-12-04 and 2026-12-05 were removed
+  once (56,260 rows). Local database: 478 MB → 200 MB
+  (`docs/reports/2026-12-overhaul/wp1b-history-and-diffsource.md`).
+
 ### Start page after a reseed — 2026-12-05
 
 - `ddev lab-update` runs `sitepackage:home:stage-wall` after the seeders. A

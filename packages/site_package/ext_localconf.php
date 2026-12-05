@@ -149,3 +149,15 @@ $GLOBALS['TYPO3_CONF_VARS']['BE']['stylesheets']['site_package_nr_chat_shadcn']
 // Cowriter module and buttons; the Visual Editor resolves the same preset names.
 $GLOBALS['TYPO3_CONF_VARS']['RTE']['Presets']['desiderio'] = 'EXT:site_package/Configuration/RTE/Desiderio.yaml';
 $GLOBALS['TYPO3_CONF_VARS']['RTE']['Presets']['default'] = 'EXT:site_package/Configuration/RTE/Default.yaml';
+
+// A reseed writes no sys_history (decision 2a of 2026-12-05, docs/plans/
+// 2026-12-04-installation-overhaul-concept.md section 14). `ddev lab-update`
+// runs its seeders with SITEPACKAGE_RESEED_WITHOUT_HISTORY=1; only then, and
+// only on the command line, DataHandler gets a history store that writes
+// nothing. Without the variable, and in every web request, history is written
+// as always. See Classes/DatabaseCleanup/ReseedHistorySwitch.php.
+\Webconsulting\SitePackage\DatabaseCleanup\ReseedHistorySwitch::apply(
+    $GLOBALS['TYPO3_CONF_VARS'],
+    getenv(\Webconsulting\SitePackage\DatabaseCleanup\ReseedHistorySwitch::ENVIRONMENT_VARIABLE),
+    \TYPO3\CMS\Core\Core\Environment::isCli(),
+);

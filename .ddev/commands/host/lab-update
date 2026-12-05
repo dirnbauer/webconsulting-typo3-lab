@@ -57,36 +57,43 @@ unset COMPOSER_AUTH
 echo "==> Running TYPO3 extension setup"
 ddev exec vendor/bin/typo3 extension:setup --no-interaction
 
+# A reseed writes no sys_history (decision 2a of 2026-12-05): with this
+# variable site_package gives DataHandler a history store that writes nothing,
+# for these seeder commands only. Without it (every other command, every
+# backend request) history is written as always. The reseed of 2026-12-04
+# wrote 28,043 rows (127 MB) without it.
+reseed=(env SITEPACKAGE_RESEED_WITHOUT_HISTORY=1)
+
 echo "==> Refreshing Desiderio styleguide seed content"
-ddev exec vendor/bin/typo3 desiderio:styleguide:seed --no-interaction
+ddev exec "${reseed[@]}" vendor/bin/typo3 desiderio:styleguide:seed --no-interaction
 # The styleguide seed replaces content in every language, which takes the
 # German/Chinese/Hungarian 404, search and accessibility texts with it.
-ddev exec vendor/bin/typo3 sitepackage:seed-utility-translations --no-interaction
+ddev exec "${reseed[@]}" vendor/bin/typo3 sitepackage:seed-utility-translations --no-interaction
 # It also replaces the content of the Powermail Lab page, including the section
 # that lists the Jev example forms 07-11. Their seeder builds that section
 # again, together with the forms, decisions and conditions it lists.
 echo "==> Refreshing the Jev Powermail examples"
-ddev exec vendor/bin/typo3 webcon-jev:examples:seed --no-interaction
+ddev exec "${reseed[@]}" vendor/bin/typo3 webcon-jev:examples:seed --no-interaction
 # The styleguide seed deletes every Desiderio element on its pages, the
 # overview films and their transcripts too.
 echo "==> Putting the overview films back on their pages"
-ddev exec vendor/bin/typo3 sitepackage:films:seed --no-interaction
+ddev exec "${reseed[@]}" vendor/bin/typo3 sitepackage:films:seed --no-interaction
 # It also rebuilds the breadcrumb demo and the RTE regression page with the
 # core Text element. They are Desiderio pages, so the HTML moves into Split
 # Text & Media before the translations are made.
 echo "==> Using Desiderio elements on the remaining subpages"
-ddev exec vendor/bin/typo3 sitepackage:classic-text:convert --no-interaction
+ddev exec "${reseed[@]}" vendor/bin/typo3 sitepackage:classic-text:convert --no-interaction
 # The seeders above create the site in English. Its German, Chinese and
 # Hungarian pages come from the translation memories in site_package, keyed by
 # the English text, so they survive the new uids of a reseed.
 echo "==> Translating the Desiderio site (de, zh, hu)"
-ddev exec vendor/bin/typo3 sitepackage:content:translate --site=desiderio --no-interaction
+ddev exec "${reseed[@]}" vendor/bin/typo3 sitepackage:content:translate --site=desiderio --no-interaction
 # The reseed creates the start page's elements anew, as full-width tiles. The
 # start page is "Stage and Wall": its backend layout and the tile widths of
 # the design are put back (idempotent; translations follow the default
 # language when the page renders).
 echo "==> Start page: Stage and Wall"
-ddev exec vendor/bin/typo3 sitepackage:home:stage-wall --no-interaction
+ddev exec "${reseed[@]}" vendor/bin/typo3 sitepackage:home:stage-wall --no-interaction
 
 # Legacy URLs from when Desiderio lived below /desiderio/ keep working: each
 # points at the page that holds that content now, resolved by slug at run time
@@ -153,12 +160,14 @@ done
 # docs/plans/2026-12-04-installation-overhaul-concept.md). Only the steps that
 # follow a reseed run: deleted records, orphans, reference index and OPTIMIZE.
 # The schema step, which drops tables and columns, stays a manual decision
-# (ddev lab-db-cleanup). --quick-refindex removes the index rows of the
+# (ddev lab-db-cleanup). The translation diff source the translation step
+# wrote is emptied in the local lab (decision 2b of 2026-12-05; leave out
+# --step=diffsource to keep it). --quick-refindex removes the index rows of the
 # records that went by SQL; DataHandler keeps the rest of the index current
 # while it deletes. The full rebuild (referenceindex:update) takes some 18
 # minutes on this lab and runs with a plain `ddev lab-db-cleanup --execute`.
 echo "==> Removing the records the reseed replaced"
-ddev exec vendor/bin/typo3 sitepackage:db:cleanup --execute --step=deleted --step=orphans --step=rebuild --quick-refindex \
+ddev exec vendor/bin/typo3 sitepackage:db:cleanup --execute --step=deleted --step=orphans --step=diffsource --step=rebuild --quick-refindex \
   --report="var/db-cleanup/$(date +%Y%m%d-%H%M%S)-lab-update.md" --no-interaction \
   || echo "    The cleanup reported a problem (see the report under var/db-cleanup/); the update goes on." >&2
 

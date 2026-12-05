@@ -13,7 +13,9 @@ use Symfony\Component\Console\Output\BufferedOutput;
 use Symfony\Component\Console\Output\OutputInterface;
 use Symfony\Component\Console\Style\SymfonyStyle;
 use TYPO3\CMS\Core\Cache\CacheManager;
+use TYPO3\CMS\Core\Core\ApplicationContext;
 use TYPO3\CMS\Core\Core\Bootstrap;
+use TYPO3\CMS\Core\Core\Environment;
 use TYPO3\CMS\Core\Database\ConnectionPool;
 use TYPO3\CMS\Core\Database\ReferenceIndex;
 use TYPO3\CMS\Core\Database\Schema\SchemaMigrator;
@@ -22,6 +24,7 @@ use TYPO3\CMS\Core\Utility\GeneralUtility;
 use TYPO3\CMS\Lowlevel\Service\CleanUpLocalProcessedFilesService;
 use Webconsulting\SitePackage\DatabaseCleanup\CleanupPlanner;
 use Webconsulting\SitePackage\DatabaseCleanup\CleanupReport;
+use Webconsulting\SitePackage\DatabaseCleanup\DiffSourceEraser;
 use Webconsulting\SitePackage\DatabaseCleanup\ProtectedTables;
 use Webconsulting\SitePackage\DatabaseCleanup\QuietDataHandler;
 use Webconsulting\SitePackage\DatabaseCleanup\SchemaRemovalPlan;
@@ -51,7 +54,14 @@ use Webconsulting\SitePackage\DatabaseCleanup\TableMetrics;
  *                to the report before anything is dropped
  *  e transient   old traces, stale locks, expired sessions and preview links,
  *                processed-file records without file, deleted redirects
+ *  g diffsource  empties the translation diff source (l10n_diffsource,
+ *                l18n_diffsource) by SQL; changes the database only in the
+ *                Development context (decision 2b/8 of 2026-12-05), reports
+ *                everywhere. Runs before f so that f rebuilds those tables.
  *  f rebuild     reference index, OPTIMIZE TABLE for every table that shrank
+ *                or whose diff source was emptied
+ *
+ * --step selects steps, --skip leaves steps out (e.g. --skip=diffsource).
  *
  * ProtectedTables lists what no step may change. Nothing is ever deleted from
  * disk: only database rows, tables and columns.
@@ -67,17 +77,25 @@ use Webconsulting\SitePackage\DatabaseCleanup\TableMetrics;
 )]
 final class DatabaseCleanupCommand extends Command
 {
-    /** Step name => letter, in the order they run. */
+    /**
+     * Step name => letter, in the order they run. "diffsource" came later
+     * and got the next letter; it runs before "rebuild", which optimises the
+     * tables it rewrote.
+     */
     public const STEPS = [
         'deleted' => 'a',
         'orphans' => 'b',
         'workspaces' => 'c',
         'schema' => 'd',
         'transient' => 'e',
+        'diffsource' => 'g',
         'rebuild' => 'f',
     ];
 
     private const ORPHAN_PASSES = 5;
+
+    /** Rows per UPDATE of step diffsource. */
+    private const DIFF_SOURCE_CHUNK = 500;
 
     private bool $execute = false;
 
@@ -109,6 +127,9 @@ final class DatabaseCleanupCommand extends Command
     /** @var list<string> tables that lost columns in step d: they need a rebuild too */
     private array $altered = [];
 
+    /** @var list<string> tables whose diff source step g empties (dry run) or emptied: they need a rebuild too */
+    private array $rewritten = [];
+
     public function __construct(
         private readonly ConnectionPool $connectionPool,
         private readonly TableMetrics $metrics,
@@ -134,7 +155,8 @@ final class DatabaseCleanupCommand extends Command
             ->addOption('execute', null, InputOption::VALUE_NONE, 'Change the database. Without it, nothing is changed.')
             ->addOption('report', null, InputOption::VALUE_REQUIRED, 'Write the report as Markdown to this file.')
             ->addOption('quick-refindex', null, InputOption::VALUE_NONE, 'Step rebuild: delete stale reference-index rows by SQL instead of rebuilding the whole index (minutes instead of an hour on this lab).')
-            ->addOption('step', null, InputOption::VALUE_REQUIRED | InputOption::VALUE_IS_ARRAY, 'Run only these steps (name or letter, repeatable).');
+            ->addOption('step', null, InputOption::VALUE_REQUIRED | InputOption::VALUE_IS_ARRAY, 'Run only these steps (name or letter, repeatable).')
+            ->addOption('skip', null, InputOption::VALUE_REQUIRED | InputOption::VALUE_IS_ARRAY, 'Leave these steps out (name or letter, repeatable), e.g. --skip=diffsource.');
     }
 
     protected function execute(InputInterface $input, OutputInterface $output): int
@@ -142,9 +164,9 @@ final class DatabaseCleanupCommand extends Command
         $this->io = new SymfonyStyle($input, $output);
         $this->execute = (bool)$input->getOption('execute');
         $this->quickReferenceIndex = (bool)$input->getOption('quick-refindex');
-        $steps = self::selectSteps($input->getOption('step'));
+        $steps = self::selectSteps($input->getOption('step'), $input->getOption('skip'));
         if ($steps === null) {
-            $this->io->error('Unknown --step. Use: ' . implode(', ', array_keys(self::STEPS)) . ' (or the letters a-f).');
+            $this->io->error('Unknown --step or --skip. Use: ' . implode(', ', array_keys(self::STEPS)) . ' (or the letters a-g).');
             return Command::INVALID;
         }
         $reportOption = $input->getOption('report');
@@ -177,6 +199,7 @@ final class DatabaseCleanupCommand extends Command
                 'workspaces' => $this->stepWorkspaces(),
                 'schema' => $this->stepSchema(),
                 'transient' => $this->stepTransient(),
+                'diffsource' => $this->stepDiffSource(),
                 'rebuild' => $this->stepRebuild(),
                 default => null,
             };
@@ -193,16 +216,47 @@ final class DatabaseCleanupCommand extends Command
     }
 
     /**
+     * The steps to run, in their order: those --step names (all when none),
+     * without those --skip names. Null when a name is unknown.
+     *
      * @return list<string>|null
      */
-    public static function selectSteps(mixed $option): ?array
+    public static function selectSteps(mixed $option, mixed $skip = null): ?array
     {
-        $requested = is_array($option) ? $option : [];
-        if ($requested === []) {
-            return array_keys(self::STEPS);
+        $selected = self::stepNames($option);
+        $skipped = self::stepNames($skip);
+        if ($selected === null || $skipped === null) {
+            return null;
         }
-        $selected = [];
-        foreach ($requested as $value) {
+        if ($selected === []) {
+            $selected = array_fill_keys(array_keys(self::STEPS), true);
+        }
+
+        return array_values(array_filter(
+            array_keys(self::STEPS),
+            static fn(string $step): bool => isset($selected[$step]) && !isset($skipped[$step]),
+        ));
+    }
+
+    /**
+     * Whether step diffsource may change the database in this context. Only
+     * a Development context (the local lab, Development/DDEV) qualifies:
+     * on production the owner wants a dry run and his explicit go first
+     * (decision 8 of 2026-12-05), and Testing or Production/Staging are no
+     * place to throw away editors' translation comparisons either.
+     */
+    public static function diffSourceMayChange(ApplicationContext $context): bool
+    {
+        return $context->isDevelopment();
+    }
+
+    /**
+     * @return array<string, true>|null
+     */
+    private static function stepNames(mixed $option): ?array
+    {
+        $names = [];
+        foreach (is_array($option) ? $option : [] as $value) {
             foreach (explode(',', is_scalar($value) ? (string)$value : '') as $name) {
                 $name = strtolower(trim($name));
                 $letter = array_search($name, self::STEPS, true);
@@ -212,11 +266,11 @@ final class DatabaseCleanupCommand extends Command
                 if (!isset(self::STEPS[$name])) {
                     return null;
                 }
-                $selected[$name] = true;
+                $names[$name] = true;
             }
         }
 
-        return array_values(array_filter(array_keys(self::STEPS), static fn(string $step): bool => isset($selected[$step])));
+        return $names;
     }
 
     // ---------------------------------------------------------------- a
@@ -566,6 +620,85 @@ final class DatabaseCleanupCommand extends Command
         }
     }
 
+    // ---------------------------------------------------------------- g
+
+    /**
+     * Empties the translation diff source by SQL, in chunks: no DataHandler,
+     * no history, no tstamp change, nothing else in the row moves. Rows stay,
+     * so the space comes back with OPTIMIZE TABLE in step f.
+     */
+    private function stepDiffSource(): void
+    {
+        $report = $this->report();
+        $planner = $this->planner();
+        $report->section('g) Translation diff sources (transOrigDiffSourceField)');
+        $plan = $planner->diffSources();
+        $context = Environment::getContext();
+        $mayChange = self::diffSourceMayChange($context);
+
+        $report->text('The copy of the original record TYPO3 keeps in each translation to show what changed in the original since. Emptied to NULL (or \'\' where the column may not be NULL), as in a record without diff source; DataHandler fills it again on the next translation or save of a translation.');
+        if ($plan['kept'] !== []) {
+            $report->text('Kept (protected):');
+            $report->listing(array_map(
+                static fn(string $table, array $info): string => sprintf('%s: %d row(s) — %s', $table, $info['rows'], $info['reason']),
+                array_keys($plan['kept']),
+                $plan['kept'],
+            ));
+        }
+        $versions = array_filter(array_map(static fn(array $info): int => $info['versions'], $plan['tables']));
+        if ($versions !== []) {
+            $report->text(sprintf('Kept: %d workspace version(s) with a diff source (versions belong to their workspace): %s.', array_sum($versions), implode(', ', array_map(
+                static fn(string $table, int $rows): string => $table . ' ' . $rows,
+                array_keys($versions),
+                $versions,
+            ))));
+        }
+        $tables = array_filter($plan['tables'], static fn(array $info): bool => $info['rows'] > 0);
+        $rows = array_sum(array_column($tables, 'rows'));
+        $this->todo['diffsource'] += $rows;
+        if ($tables === []) {
+            $report->text('Nothing to do.');
+            return;
+        }
+        $verb = $this->execute && $mayChange ? 'Emptying' : 'Would empty';
+        $report->table(
+            ['Table', 'Field', 'Rows (start)', 'MB (start)', $verb . ': rows', 'MB in the field'],
+            array_map(fn(string $table, array $info): array => [
+                $table,
+                $info['field'],
+                $this->start[$table]['rows'] ?? 0,
+                TableMetrics::megabytes($this->start[$table]['bytes'] ?? 0),
+                $info['rows'],
+                TableMetrics::megabytes($info['bytes']),
+            ], array_keys($tables), $tables),
+            ['Total', '', '', '', $rows, TableMetrics::megabytes(array_sum(array_column($tables, 'bytes')))],
+        );
+        $this->rewritten = array_keys($tables);
+        if (!$this->execute) {
+            return;
+        }
+        if (!$mayChange) {
+            $this->rewritten = [];
+            $report->warning(sprintf(
+                'TYPO3 context %s: step diffsource changes the database only in a Development context (decision 8 of 2026-12-05: on production a dry run first, then the owner\'s go). Nothing was emptied.',
+                (string)$context,
+            ));
+            return;
+        }
+        $emptied = (new DiffSourceEraser($planner, self::DIFF_SOURCE_CHUNK))->erase($tables);
+        $left = 0;
+        foreach ($tables as $table => $info) {
+            $left += $planner->count($table, $info['condition']);
+        }
+        $report->text(sprintf(
+            'Emptied the diff source of %d row(s) in %d table(s); %s MB of field content. The tables shrink with OPTIMIZE TABLE in step f.%s',
+            array_sum($emptied),
+            count(array_filter($emptied)),
+            TableMetrics::megabytes(array_sum(array_column($tables, 'bytes'))),
+            $left > 0 ? sprintf(' %d row(s) got a diff source meanwhile (someone translated during the run).', $left) : '',
+        ));
+    }
+
     // ---------------------------------------------------------------- f
 
     private function stepRebuild(): void
@@ -626,11 +759,12 @@ final class DatabaseCleanupCommand extends Command
             $shrunk = array_keys(array_filter($this->planned, static fn(int $rows): bool => $rows > 0));
         }
         if ($this->execute) {
-            $shrunk = array_values(array_unique(array_merge($shrunk, $this->altered)));
+            $shrunk = array_merge($shrunk, $this->altered);
         }
+        $shrunk = array_values(array_unique(array_merge($shrunk, $this->rewritten)));
         sort($shrunk);
         $shrunk = array_values(array_filter($shrunk, static fn(string $table): bool => !ProtectedTables::isNeverTouched($table)));
-        $report->text(sprintf('OPTIMIZE TABLE for %d table(s) that lost rows or columns%s', count($shrunk), $shrunk === [] ? '.' : ':'));
+        $report->text(sprintf('OPTIMIZE TABLE for %d table(s) that lost rows or columns or whose diff source was emptied%s', count($shrunk), $shrunk === [] ? '.' : ':'));
         $report->listing($shrunk, 30);
         if ($this->execute && $shrunk !== []) {
             foreach ($shrunk as $table) {

@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
 
-## Description: Clean up the lab database: deleted records, orphans, dead workspaces, ownerless tables/columns, stale transient rows (dry run unless --execute)
-## Usage: lab-db-cleanup [--execute] [--step=<name>]... [--report=<file>] [--no-snapshot]
-## Example: "ddev lab-db-cleanup" | "ddev lab-db-cleanup --execute" | "ddev lab-db-cleanup --execute --step=deleted --step=orphans --step=rebuild"
+## Description: Clean up the lab database: deleted records, orphans, dead workspaces, ownerless tables/columns, stale transient rows, translation diff sources (dry run unless --execute)
+## Usage: lab-db-cleanup [--execute] [--step=<name>]... [--skip=<name>]... [--report=<file>] [--no-snapshot]
+## Example: "ddev lab-db-cleanup" | "ddev lab-db-cleanup --execute" | "ddev lab-db-cleanup --execute --skip=diffsource" | "ddev lab-db-cleanup --execute --step=deleted --step=orphans --step=rebuild"
 
 # Everything happens in `sitepackage:db:cleanup` (site_package). This wrapper
 # adds what only the host can do: a DDEV snapshot before --execute, a report
