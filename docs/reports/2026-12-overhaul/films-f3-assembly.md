@@ -210,3 +210,190 @@ New: `films/remake/skills-accessibility.mjs`, `skills-content-modelling.mjs`, `s
 
 An accidental `render-films.mjs --help` started the default film (`docx-editor`) and stopped on missing resources
 within seconds; nothing was written (its Fixture files keep their dates of 22 Nov and 4 Dec).
+
+# Round 2 (2026-12-05, after the design review; plan section 6, "What a person would look at", `126bad84`)
+
+Same rules. Nothing committed, seeded or voiced; no paid call; the lab not touched (no capture of its pages: the
+reseed marker `~/lab-backups/2026-12-05/reseed-done.txt` still did not exist at 16:14, the last check).
+
+## Result
+
+| Film | Length | Beats with a page or application first | Terminal-only beats (longest run) | Pending | Failing checks |
+|---|---|---|---|---|---|
+| skills-accessibility | 51.8 s | 3 of 4 (4 checklist, 5 statement as rendered documents; 3 the before/after page second) | 1 (beat 2's run log is followed by the rendered report) | 0 | 0 |
+| skills-content-modelling | 55.6 s | 3 of 4 (3 page tree, 4 form before/after, 5 news tags); beat 2 config then the wizard | 0 | 0 | 0 |
+| skills-design-system | 53.3 s | 3 of 4 (2 the preset clip second, 3 style guide, 5 icons) | 1 (beat 4, Vite) | 0 (preset clip: optional fresh capture) | 0 |
+| skills-editor-experience | 52.6 s | 3 of 4 (3 Publish module, 4 Records views, 5 the toolbar); beat 2 the Visual Editor second | 0 | 0 | 0 |
+| skills-search-seo-agents | 48.5 s | 2 of 3 built (3 the article, 5 the filled form) | 1 (beat 4, until the lab's search page exists) | beat 2 whole, beat 4's first picture: the lab, after the reseed | 0 |
+| skills-security-operations | 53.7 s | 3 of 4 rendered reports (3 rights, 4 scheduler, 5 score per section) | 1 (beat 2, two pictures) | 0 (backend rights view: optional, after the reseed) | 0 |
+
+Every opening is a page or an application: the focus ring on a page, the saved Teaser in the page module, the
+pricing page switching presets, the Visual Editor, the news article, the rights audit as a rendered report.
+Silent cuts, stills, contact sheets, `checks.json` and `<id>-silent.en.vtt` are in `Build/Film/reviews/<id>/`.
+`verify-film-lines.mjs`: 0 problems for all six (26, 43, 27, 46, 29, 46 lines). Tests: 35 pass, 0 fail.
+
+## Changes to the pipeline (allowed by the review)
+
+1. **Terminal commands are quiet** (`film.html`, `lib/design.mjs`): the prompt and every `$ ` line are set at
+   24 px in the muted colour; a command longer than two lines shows its first line and an ellipsis line
+   (`COMMAND`, `isCommandLine`, `shownCommand`). Results keep 52 → 30 px.
+2. **Each picture carries its own window title** (`film.html`, `lib/design.mjs` `windowTitles`): in a skill beat
+   the label holds the band for 2.2 s, then each picture shows its own title while it is on screen (a picture
+   without one keeps the title before it).
+3. Test file `Tests/JavaScript/FilmTerminalAndTitles.test.mjs` (3 tests). Old films are unaffected: both changes
+   are in the format-2 builders only.
+
+## Real addresses and commands (review point 3): what was found
+
+The stored footage transcripts had been rewritten after the runs, not only for host names:
+
+| File | What the footage showed | What ran | Now |
+|---|---|---|---|
+| design-system `styleguide.transcript.txt` | `$ python3 -I <skills>/…/audit_design_tokens.py tokens.json` followed by the audit's output | that command with the literal `<skills>` (it failed: `bash: skills: No such file or directory`) and `; cat styleguide/audit.txt` | the raw capture restored; the audit and `pdfinfo` run again on the stored files with the real path (`styleguide-check.transcript.txt`) |
+| design-system `icon-redraw.transcript.txt` | `verify-icon.sh Extension.svg (before)` with `<skills>` | a label, not a path (the run's raw capture shows the same) | run again on the stored icons (`icon-check.transcript.txt`): same FAIL → PASS |
+| security `conformance.txt` | title "(the lab)", no command | the checker on the repository | run again read-only (`conformance-check.transcript.txt`): same 40 %, 222/550, 41 failing; title "(webconsulting-typo3-lab)" |
+| search `seo.transcript.txt` | `<lab>` in commands and output | the run itself piped every curl through `sed` to write `<lab>` | not shown; run again after the reseed |
+| search `structured-data.transcript.txt` | shortened paths (`schemaorg-current-https.jsonld article-before.html`) | `input-schemaorg/data/releases/30.1/… /tmp/f1-art.html` | the raw capture restored |
+| vite, ws, ve, hardening transcripts | `<scratch>` | the scratch host | the raw captures restored (only the host and the header differed) |
+
+`verify-film-lines.mjs` now searches every reading of a source (a command can occur twice, e.g. a failed and a
+repeated check) and accepts only one where every gap is marked.
+
+## Scratch sites built again (review point 4)
+
+`film-skills-search-seo-agents`, `film-skills-content-modelling`, `film-skills-editor-experience`, each from its
+folder under `~/projects/film-runs/` (TYPO3 14.3.12 from its `composer.lock`, a new empty database; at most two
+running at a time), captured at 2–4 device px with Playwright, then removed (`ddev delete -Oy`; `vendor/` stays in
+the folders). Never the lab. Every step is in the films' `raw/rebuild-f3.transcript.txt` or the capture scripts
+`footage/<film>/capture/scratch-f3.mjs`; helper scripts in `raw/f3-scripts/`; `manifest.json` has an `f3_round2`
+entry per film. What differs from the first runs, honestly:
+
+- content-modelling: the import, the news and the tags gave the same numbers (576 pages, 0 errors; 1,251 of 1,255
+  tagged, 6,422 links). The teaser image is named `f3-teaser-photo.jpg` (an upload of the same file under the
+  first name hit "file exists").
+- editor-experience: the workspace version was made by a script as the admin (the run had the editor do it in the
+  Visual Editor), so the Publish module shows "admin" as the last editor. The first Timestamp press went into the
+  workspace by mistake (the admin was still in it); it was tidied and pressed again in LIVE (16:00 and 16:06 in the
+  saved text). The first news import also landed in the workspace (the CLI user had been switched); removed and
+  imported again. All in the transcript.
+- search: the news list needed `detailPid = 4` in the set's TypoScript to link `/news/article` as in the run; the
+  article's JSON-LD and cHash are the run's. The WebMCP call was repeated in Chrome 158 (same tool, same form
+  state, no POST).
+
+## Per film
+
+**skills-accessibility.** Beat 2: the Playwright run, then the report as a rendered document (`_tools/render-
+markdown.py`, new: renders the run's Markdown; gaps marked) with the first finding's file and line highlighted.
+Beat 3: the patch, then the before/after page. Beat 4: the checklist as a document. Beat 5: the statement as a
+document, then `npm run a11y:statement`. Weakest: beat 4, still German under an English voice.
+
+**skills-content-modelling.** Beat 2: config.yaml, then the wizard with the Teaser (35 px source × 0.98). Beat 3:
+the page tree (Austria > regions > cities), then the import. Beat 4: the same form with field names, then with
+labels, then the duplicate-id check. Beat 5: a news record's tags, then the tagging run. Weakest: beat 4's
+duplicate-id terminal: long paths wrap into four lines.
+
+**skills-design-system.** Unchanged pictures; the style-guide terminal is now `pdfinfo` and the three downloads
+from the raw capture, the icon terminal the check run again. Weakest: beat 4 (Vite), the one terminal-only beat;
+a page of the built site would help, but the scratch site's home page showed nothing of the build (round 1).
+
+**skills-editor-experience.** Beat 3: the Publish module ("Ready to publish"), then the run's workspace
+transcript. Beat 4: grid, compact and teaser views at readable size (42 px source), then TSconfig. Beat 5: the
+toolbar with "Timestamp" and the inserted times, then the preset, then the saved text. Weakest: beat 2's diff:
+a template change reads as code; the Visual Editor picture follows it.
+
+**skills-search-seo-agents.** Opening and beat 3: the news article in the browser (the same picture twice until
+the lab blog can open the film). Beat 4: terminals until the lab's search page exists. Beat 5: the filled form,
+consent box empty, highlighted; then what Chrome returned. Weakest: beat 2 is missing (the lab blog and an honest
+hreflang run need the reseed), so the cut has three beats.
+
+**skills-security-operations.** Beat 2: two pictures (the check after hardening, the bound query) instead of three.
+Beat 5: the score per section (rendered report), then the checker run again. Weakest: beat 2, two terminals; the
+backend rights view after the reseed would give the opening a real application instead of a rendered report.
+
+## Pending, all waiting for the reseed marker
+
+| Film | Picture | How |
+|---|---|---|
+| search 2 | the lab blog in English and German with its language switch | a named capture in `capture-frontend.mjs`, English UI |
+| search 2 | canonical and hreflang of `/blog/en/` and `/blog/` | plain `curl` against the lab, no `sed` |
+| search 4 | the lab's search page with a query that misses a new page | a named capture |
+| search opening (optional) | a lab blog article | then the article picture appears only in beat 3 |
+| security opening (optional) | the backend Users module, groups view | `capture-backend.mjs` |
+| design-system (optional) | the preset clip again | `capture-frontend.mjs --only=clips` |
+
+## What the planning thread should look at first
+
+1. search-seo-agents: three beats until the reseed; decide whether to wait for the lab pictures.
+2. The table "Real addresses and commands": the footage folders of the other worker may have the same rewrites.
+3. The new capture details (admin instead of editor in the Publish module; the extra Timestamp insert).
+
+# Round 3 (2026-12-05, the released skills; the blind testers' weak spots)
+
+Same rules. Fixed skills: `~/projects/skill-fixes/typo3-skills`, branch `fixes-2026-12`, cloned read-only to
+`~/projects/film-runs/_skills-f3` at **`6095a84`**. Records List Types: `packages/records_list_types`, branch
+`fixes-2026-12`, cloned to `~/projects/film-runs/_rlt-f3` at **`882f1c1`** (2.0.4), copied into the scratch project.
+Scratch projects built again and removed: `film-skills-editor-experience`, `film-skills-content-modelling` (never
+two at once with anything else of mine). The lab: read-only file reads (the conformance gate, the Desiderio
+templates through the accessibility scan's symlink) and, after the reseed, read-only GETs.
+
+## Per film
+
+### skills-security-operations
+
+- **Beat 2** (blind test: no "before"): the check before hardening (13 checks, 6 FIX, "6 of 13 checks need a fix")
+  is the beat's first picture again, then the check after ("0 of 13", highlighted), then one bound query. Lines from
+  `raw/hardening.transcript.txt` (the run's raw capture). Line unchanged.
+- **Beat 5**, `typo3-site-conformance` at `b301780` (`scripts/webconsulting-check-site.sh`, PyYAML from the earlier
+  venv), `raw/site-conformance-f3.transcript.txt`:
+  - the lab repository: `typo3-site-conformance gate: NOT APPLICABLE … no root Compose file (compose.yaml); a
+    DDEV-only project is not in scope … No score.` (exit 3);
+  - a scratch site the gate applies to, `~/projects/film-runs/skills-security-operations/compose-project` (git repo,
+    not run): the base distribution's `composer.json`/`composer.lock`/`config/` of the content-modelling scratch
+    site, plus what the skill's rule families describe: `compose.yaml` with app, MariaDB 11.4.4, Valkey 8.0.2
+    (requirepass, no persistence, maxmemory + allkeys-lru), ofelia v3.0.8 through `tecnativa/docker-socket-proxy`
+    0.3.0, healthchecks, memory limits, restart policies; `compose.override.yaml` (Mailpit pinned); a `Dockerfile`
+    (pinned bases, BuildKit secret for `COMPOSER_AUTH`, OCI labels, `g+s`); `settings.php` without secrets,
+    `additional.php` reading `$_SERVER` (`TYPO3_ENCRYPTION_KEY` and the rest), logs to `php://stderr`; `.gitignore`,
+    `.env.dist`, `AGENTS.md` + `CLAUDE.md` symlink, `README.md`, `Makefile` (`make install`), `ofelia/config.ini`
+    with a failure webhook. **No CI pipeline**, so composer audit, Trivy, SBOM, cosign, restore-verify, secret
+    detection and the test gate fail: **85 % (470/550 pts, 9 failing)**.
+  - Both shown in the beat: the lab's N/A, then the Compose site's report with the score highlighted. The per-section
+    page of the old run (40 %) is gone.
+  - **Line changed** (see the list at the end).
+
+### skills-design-system
+
+- **Beat 2**, `typo3-shadcn-content-elements` at `58c7984`: `audit-content-elements.php` on the Desiderio clone at
+  `e0537cd9` (run from the content-modelling scratch site's `vendor/` for symfony/yaml), `raw/audit-f3.transcript.txt`:
+  `"colourLiterals": 0, "elements": 244, "elementsWithColourLiterals": 0` (the other counts as before: 27, 227). The
+  picture is now the audit's own summary with those three lines highlighted; the grep with "12" is gone. Line
+  unchanged ("All 244 elements run on semantic tokens, not one raw colour.").
+- **Dark mode** (review loop: 135 of 255 in one frame): the clip jumps from light to dark between two recorded frames
+  (clip time 10,033 ms, mean luma 246 → 27). No builder change: the specification shows the clip as two pictures,
+  8.2–10.0 s and 10.033–12.6 s (cue "dark"), so the switch is the design's picture-to-picture dissolve (360 + 160 ms).
+  Measured on the new silent cut: largest step between two frames **10** (YAVG, 192 × 108).
+
+### skills-editor-experience
+
+- **Beat 4**, `typo3-records-list-types` at `42ec71e` with Records List Types 2.0.4 (`882f1c1`):
+  `raw/records-f3.transcript.txt`. The site package now requires `webconsulting/records-list-types` and appends the
+  view with `allowed := addToList(timeline)`, as the fixed SKILL-CUSTOM-VIEWS.md says; resolved TSconfig of the
+  folder: `allowed` = `list,grid,compact,teaser,timeline`. **The Timeline view appears in the View menu and
+  renders** (`png/f3-records-timeline.png`), and **the grid cards show their teaser text** (`descriptionField`,
+  `png/f3-records-grid.png`). Pictures: grid, timeline (cue "timeline"), teaser, the TSconfig with `addToList`
+  highlighted.
+- **Line changed**: "cards, compact rows or teasers" → "cards, a timeline or teasers". The original "a grid, a
+  timeline or a catalogue" does not fit: there is no catalogue view.
+
+### skills-content-modelling
+
+- **Beat 2**, `typo3-content-blocks` at `8d8b471`: the first block of a new extension (`film_blocks`), then
+  `cache:flush -g system`, `extension:setup`, and `composer dump-autoload` as the fixed skill says
+  (`raw/teaser-f3.transcript.txt`). **The page module opened without the `CanNotResolvePublicResourceException`**;
+  the first run's stumble is gone (it was never on screen). Two things on the way, both in the transcript: a first
+  kickstart attempt met the rebuilt site's system cache (the moved-aside block of the first build) and was run again
+  after a flush; and the generated backend preview still repeats the header and shows the link as "Link", so the
+  run's edited preview template was used again (the first run had made the same edit without recording it).
+- New pictures from this run: the wizard (`png/f3-wizard.png`, same text) and the saved Teaser in the page module
+  (`png/f3-page-module.png`, the opening). On screen nothing else changed. **Line unchanged.**
+

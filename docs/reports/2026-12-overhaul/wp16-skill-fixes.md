@@ -159,3 +159,31 @@ Nothing. All seven patches were in `~/projects/film-runs/skill-patches/` at 15:1
 7. **Not re-run here**: the v14 module-label fix live (source-checked only), the Mutagen rollback
    (F2's evidence), the CKEditor case (same mechanism as Content Blocks), the `sys_template` step (F2's
    evidence).
+
+## Round 2 (2026-12-05, evening): defects found by the film re-runs, and two owner decisions
+
+Same rules as before: commits only on `fixes-2026-12` in the three clones, nothing pushed, tagged
+or filed, scratch projects only (`skillfix-ddev` again, removed with its volumes; `ddev list` shows
+no `skillfix-*`). The lab's DDEV project was not touched; in the lab only this section was added and
+the Records List Examples clone was created in the ignored `packages/records_list_examples`.
+
+| Item | Cause | Fix | Proof |
+|---|---|---|---|
+| `typo3-conformance` wrapper fails with `powermail_studio` from the parent folder (F4 round 3, `footage/skills-testing-quality/raw/f4/76-conformance-released.txt`) | Upstream `check-conformance.sh` builds the report path from its argument and then `cd`s into that folder; the 1.1.0 wrapper passed the relative path on. The upstream script has the same defect | Wrapper resolves the folder to an absolute path, exits 2 on a missing folder, no longer `exec`s (its temp copy is now removed) — `d67efd4` | Shipped: "No such file or directory", exit 1, for both wrapper and upstream script. Fixed: bare name, `./x`, `../x` from a sibling, absolute from `/`, `.`, no argument, a path with spaces: exit 0 and one report each. New test (3 cases) fails 3/3 on the 1.1.0 wrapper, passes 3/3 now |
+| `typo3-rector`: `withPhpSets()` without arguments applied `array_any` to a `^8.2` package (F4, `footage/skills-code-migration/`) | Rector reads `composer.json` of the **working directory** for `withPhpSets()` and its feature version (Rector 2.9.3, `ComposerJsonPhpVersionResolver`/`PhpVersionProvider` use `getcwd()`; the documentation names `composer.json` `require.php` as the recommended source). My 1.1.0 note claimed the extension's `require.php` was used — wrong | Run Rector from the extension's folder with a config that sets no PHP version (`withPaths([getcwd()])`, `withPhpSets()`), never `withPhpVersion()`/`phpXX` for a reusable extension — `c1c8e71`; `typo3-batch`: one run per extension when PHP floors differ — `8ff3449` | Tool project `^8.4`, extension `^8.2`: from the tool project both the 1.1.0 config and `withPhpSets()` apply `ForeachToArrayAnyRector`; from the extension's folder it is not applied while the 7.4 and TYPO3 rules are; with the extension at `^8.4` it applies again. Works with and without `--autoload-file` |
+| Records List Examples pins Types `2.0.3` (owner decision: prepare the paired release) | Since 2.0.2 every Examples release requires the exactly matching Types version; a unit test enforces `extra.typo3/cms.version` = the Types constraint | Clone `github.com/dirnbauer/typo3-records-list-examples` (URL from the lab's `composer.lock`, as before instead of running Composer in the busy lab) into `packages/records_list_examples`, branch `fixes-2026-12`, commit `28e7d5f`: requires Types `2.0.4`, version 2.0.4 in `composer.json`, `guides.xml`, manual, README and the stylesheet cache keys, CHANGELOG "unreleased" — the same files as its 2.0.3 release | Against Types 2.0.4 from my clone (path repository): composer validate (only the intended exact-pin warning), lint, cgl 0 of 9, PHPStan clean, unit 46/46, functional 14/14 (every example view renders through the Records module) on PHP 8.4; unit 46 and functional 14 on 8.5; manual renders with 0 warnings. Its `allowed := addToList(...)` TSconfig needed no change |
+| `typo3-ddev`: `install-v11`..`v13` report success after a failed step (owner decision) | Same cause as `install-v14` (no `set -e`); v11/v12 additionally fail at Composer for another reason: Packagist advisories block every free 11.5 and 12.4 release | The repair script adds `set -euo pipefail` to `install-v11`..`v13` and `install-all` — `f62c789`; the overlay documents the explicit local opt-in (`composer config policy.advisories.block false` in that throwaway install only) | As shipped: v13 13.4.40, exit 0, `/typo3/` 200; v12 and v11 "complete", exit 0, `/typo3/` 404. Repaired: v13 unchanged (exit 0, 200); v12 and v11 exit 1 at Composer. With the opt-in, v12 installs 12.4.45, exit 0, `/typo3/` 200; v11 with the opt-in not tried (it also calls `typo3cms`). `install-v14` re-run after the change: exit 0, both URLs 200 |
+
+**Checks.** Skills repository, full gate: 8 of 8, exit 0; collection tests 48 (3 new); harness 642 of
+642; trigger evals 274 (reviewed 37/37, proposed 236/236); 525 eval cases (1 new, `typo3-rector`);
+skill-doctor unchanged (1 pre-existing `inspect-owned`). Records List Types (unchanged this round,
+re-run): composer, lint, cgl 0 of 57, PHPStan clean, unit 146, functional 105 on PHP 8.4. Records
+List Examples: as in the table.
+
+**Commits this round.** Skills: `d67efd4`, `c1c8e71`, `8ff3449`, `f62c789`, `a78913a` (changelog,
+the Types/Examples pairing note in the custom-views guide, catalogs). Records List Examples:
+`28e7d5f`. Records List Types: none.
+
+**Left open.** Releasing Types 2.0.4 and Examples 2.0.4 together (tags, Packagist/TER are the
+owner's); `install-v11` with the advisory opt-in untested; the vendored references that still show
+`LevelSetList::UP_TO_PHP_*` (item 6 above) are unchanged.
