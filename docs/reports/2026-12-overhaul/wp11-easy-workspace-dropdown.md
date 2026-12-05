@@ -1,6 +1,6 @@
 # WP11 — Easy Workspace: the toolbar dropdown, easier and calmer
 
-2026-12-05 · Easy Workspace 1.11.2 → **1.12.0 (prepared, not released; date left open)** · TYPO3 14.3.12, PHP 8.5.13 · clone `packages/webcon_easy_workspace`, branch `dropdown-2026-12` (12 commits, not pushed) · round 2 after the design review: see [the module, wording, publish in progress](#round-2-the-module-wording-publish-in-progress)
+2026-12-05 · Easy Workspace 1.11.2 → **1.12.0 (prepared, not released; date left open)** · TYPO3 14.3.12, PHP 8.5.13 · clone `packages/webcon_easy_workspace`, branch `dropdown-2026-12` (15 commits, not pushed) · round 2 after the design review: see [the module, wording, publish in progress](#round-2-the-module-wording-publish-in-progress) · round 3: [German label files, "Created"](#round-3-german-label-files-created)
 
 ## The answer to the owner's question
 
@@ -124,6 +124,7 @@ In the clone, branch `dropdown-2026-12`: version **1.12.0** in `composer.json` (
 - Removed: user `easy-workspace-e2e` (with sessions, locks, dashboards, log rows; password file in the container deleted), scratch page 10663 and its translations 10664–10666, 22 content rows, 4 file references, 16 `feature_stats_items` (the copied stats element's collection), workspace 21, and their history, log and refindex rows. `ddev lab-db-cleanup` (dry run) lists nothing of mine any more; its remaining items (472 deleted rows, powermail orphans, 4 transient, 1886 diff sources, refindex rebuild) predate or belong to other work — **not executed, for the planning thread**.
 - The publish case put "Publish E2E …" live on the scratch hero before it was deleted — no other live content touched.
 - Round 2 recreated the scratch set (workspace 22, page 10708 with translations 10709–10711, same elements) and the one-run user, and removed them the same way afterwards: user with sessions, locks, dashboards and log rows; 26 content rows, 4 pages, 8 file references, the stats element's collection items, workspace 22, their history, log and refindex rows. A scan of every table with a `pid` finds nothing on 10708–10711. `ddev lab-db-cleanup` (dry run) again lists nothing of mine (its 476 deleted rows are seed pages 740–879 and file references of other work, soft-deleted at 11:45–12:04 by other workers) — **not executed**.
+- Round 3 did the same with workspace 23 and page 10743–10746 (the one-run user had backend language German for the proof, English for the suite): user, 22 content rows, 4 pages, 4 file references, collection items and workspace 23 removed; nothing left on 10743–10746 in any table with a `pid`.
 - The lab stays linked to the branch, as the planning thread asked.
 - Git-ignored helper scripts of the run are in the clone's `typo3temp/lab/` (boot, setup, experiment, seed, e2e-user, run-e2e, cleanup.sql) for repeating it.
 
@@ -182,7 +183,7 @@ Kept apart on purpose: the module's history badge **"Created / Erstellt"** — i
 | M5 | Translations line under the title | only translations that change, one line per kind, dropdown's words; identical copies → expanded view |
 | M6 | Type line (table · type) | unchanged |
 | M7 | Related changes `<details>` with "Show / Hide related changes" | unchanged, ends with the copies line |
-| M8 | Change badges (state and history) | Changed / Deleted unified; Created kept |
+| M8 | Change badges (state and history) | Changed / Deleted unified; "Created" only on records new in the workspace (round 3) |
 | M9 | "Unchanged copy" badge on leftover copies, no checkbox | unchanged |
 | M10 | Live and Hidden badges | unchanged |
 | M11 | Changes and history button | "Show changes and history" |
@@ -195,11 +196,45 @@ Kept apart on purpose: the module's history badge **"Created / Erstellt"** — i
 
 The dropdown's 46 features stay as listed above; three gained behaviour (F40 publish is busy and single, F41 more announcements, F36 the cleanup is called "Unchanged copies" in TYPO3 Core too).
 
-### Tests (round 2, all run again)
+### Tests (round 2; round 3 below has the current numbers)
 
 - `composer test` (container, PHP 8.5.13): lint OK, CGL 0 of 112 files, PHPStan level 8 no errors, **unit 99 tests / 237 assertions**, **functional 154 tests / 946 assertions**. New: `EasyWorkspaceModuleControllerCompanionTest` (unchanged copies not on the row and named in the expanded view; synced translations on the row; "Mark for review" from the module takes the copies along; "Approve and publish" already covered), `CoreWorkspaceChangesConcurrentWriteTest`; the module texts' tests and the page snapshot follow the unified words.
 - Vitest/jsdom: **220 tests** (213 → 220): `module-rows.test.js` (3: no copy line on the row, the expanded view's line, counts and posts changes only, one submit), 4 publish-in-progress cases with a delayed answer, a lost answer (partly published, fully published) and a refusal.
 - Playwright in the lab (user `easy-workspace-e2e`, publishing only the scratch page): `badge.spec.js` **10/10**, `dropdown.spec.js` **11/11** including the new "a slow publish stays busy, runs once and ends published" (publish answer delayed 10 s by the browser: busy, checkboxes disabled, second click ignored, slow note, one POST, published). Galleries: dropdown 3 layouts × 2 schemes × states (now also `*-publishing.png`, `*-publish-failed.png`), module 2 schemes × 3 states + expanded view. Earlier attempts in this round failed while the lab's PHP-FPM pool was saturated and while another worker's Composer run broke Content Blocks (12:11, logged); the reruns passed. The re-shoot of `core-dark-error.png` timed out twice under that load; the round-1 shot stays (its texts did not change).
+
+## Round 3: German label files, "Created"
+
+### What was wrong with the label files
+
+TYPO3 14.3.12's `XliffLoader::parseXliff2()` (read in the lab's `vendor/typo3/cms-core/Classes/Localization/Loader/XliffLoader.php`) takes a translation's state from the **`<segment>`** element, as XLIFF 2.0 defines it. With `$GLOBALS['TYPO3_CONF_VARS']['LANG']['requireApprovedLocalizations']` true (Core's default, and the lab's value) it skips a segment in state `initial` or `translated` and reads `reviewed`, `final` or a segment without state.
+
+Easy Workspace's four label files (`locallang.xlf`, `de.locallang.xlf`, `Modules/easy_workspace.xlf`, `Modules/de.easy_workspace.xlf`) carried `state="translated"` on **`<target>`** in **all 954 units** (477 German, 477 English). XLIFF 2.0 has no `state` on `<target>`, and Core never looks there, so the lab showed German anyway: measured with a German `LanguageService` before the fix, `toolbar.empty.title` returned "Auf dieser Seite gibt es nichts zu veröffentlichen". So the defect was latent, not visible: the moment a translation tool or editor put the state where XLIFF 2.0 wants it, as `translated`, all 477 German units would have been skipped. This is the same problem the crawl worker fixed in Desiderio's zh and hu files, but there the state already sat on `<segment>` and the labels really were missing. Here, the brief's "skipped" did not hold on the lab, and I fixed it all the same.
+
+Fix: every unit is `<segment state="final">` with a plain `<target>` (all four files, 954 units). `Tests/Unit/Localization/LabelFilesTest.php` (9 tests) loads every file with **Core's own `XliffLoader`** under `requireApprovedLocalizations = true` and fails when a unit is skipped or read empty, when a segment is not `reviewed`/`final`, when a target is missing, or when a state sits on `<target>`. Checked that it bites: with the files as shipped it fails on "state on `<target>`"; with `state="translated"` moved to `<segment>` it fails because Core skips the units.
+
+### What the German backend shows now
+
+Proved in the lab with the one-run admin set to backend language German:
+
+![German dropdown](img-easy-workspace/german-dropdown.png) ![German module](img-easy-workspace/german-module.png)
+
+Also `german-dropdown-view.png` (View menu: Darstellung, Klar / Effizient / TYPO3 Core, Zugehörige Datensätze zeigen), `german-dropdown-efficiency.png` (shortcut hints Strg Enter veröffentlichen, Entf verwerfen, A alle, bewegen), `german-dropdown-core-dark.png` and `german-module-details.png` (the expanded view). All texts of the extension are German. The words that stay English are data, not labels: titles of the scratch records and the site language "English" in "English · in dieser Ansicht" (the site configuration's title). The labels address the reader with "Sie" ("Wählen Sie die Änderungen aus …", "Prüfen Sie die Verbindung …"), and a search of all 477 German targets finds no "du/dich/dein" forms. (Its two "ihr" are "mit ihr", meaning "with it".)
+
+Found on the way: in German, "13 Änderungen veröffentlichen" was **clipped** at the footer's right edge (464 px). The dropdown is now 480 px (the top of the direction's 440–480 range) and the footer wraps instead of clipping. "Effizient" keeps one line; "Klar" puts the actions on a second line. All English "after" shots were taken again at 480 px.
+
+### "Created" next to "Changed"
+
+The module's history badge "Created / Erstellt" now appears only on a record that is new in the workspace, and such a record always gets it first. A record that exists live no longer gets it, even when its history began today (`PendingItemTimelineResolver::changeBadgesFromTimeline()`). Two functional tests cover it: one for an element made live through DataHandler and then edited in the workspace (no "Created"; this test fails with the old code), and one for a new element (shows "Created"). The module "after" shots were taken again.
+
+### Feature lists
+
+Nothing removed. Module M8: "Created" only on records new in the workspace. Dropdown: the footer wraps (F38–F40 unchanged in function); labels are unchanged in content, only their XLIFF state moved.
+
+### Tests (round 3, current)
+
+- `composer test`: lint OK, CGL 0 of 113 files, PHPStan level 8 no errors, **unit 108 tests / 258 assertions** (+9 `LabelFilesTest`), **functional 156 tests / 956 assertions** (+2 "Created").
+- Vitest/jsdom: **220 tests** (the label fixture reads `<segment state="final">`).
+- Playwright in the lab: `badge.spec.js` **10/10** and `dropdown.spec.js` **11/11** in one run (2.1 min, publish cases included). Galleries: all 54 dropdown shots and 8 module shots taken again, plus 6 German ones.
 
 ## Open points for the owner
 
@@ -208,4 +243,4 @@ The dropdown's 46 features stay as listed above; three gained behaviour (F40 pub
 3. ~~Designer review~~ — accepted by the planning thread.
 4. ~~Lab link~~ — stays linked to the branch (planning thread).
 5. The lab's own `lab-db-cleanup --execute` is pending for the items above (not mine).
-6. The module's history badge "Created" next to "Changed" on an element created today reads oddly; it is history, not state. Show it only when the record is new in the workspace?
+6. ~~"Created" next to "Changed"~~ — done in round 3.
