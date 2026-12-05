@@ -1,0 +1,851 @@
+{
+    "version": 1,
+    "site": "blog-classico",
+    "root": 15,
+    "language": 0,
+    "languageCode": "de",
+    "generated": "2026-12-05T21:45:00+01:00",
+    "_note": "Featured images of the English and Chinese post translations. pages.featured_image allows language synchronisation and the translations follow the German record, so they carried the German alt text; featured-images-alt-translations.payload.json had the texts but addresses file references that the later re-import replaced. This payload sets each translated page's featured image with the alt text of its language (and one reference per page; the Chinese pages had two). Apply after featured-images.payload.json, like stock-photos-translations.payload.json after stock-photos.payload.json.",
+    "records": [
+        {
+            "table": "pages",
+            "uid": 292,
+            "set": {},
+            "files": {
+                "featured_image": [
+                    {
+                        "source": "EXT:site_package/Resources/Private/ContentImages/blog/lib-blog-classico-21-willkommen-c3746d66.webp",
+                        "folder": "1:/blog-classico/featured/",
+                        "alternative": "A wooden table by a window with a notebook, tea and a small vase of spring flowers.",
+                        "title": "",
+                        "description": ""
+                    }
+                ]
+            },
+            "_context": {
+                "language": 1,
+                "image": "lib-blog-classico-21-willkommen-c3746d66.webp"
+            }
+        },
+        {
+            "table": "pages",
+            "uid": 321,
+            "set": {},
+            "files": {
+                "featured_image": [
+                    {
+                        "source": "EXT:site_package/Resources/Private/ContentImages/blog/lib-blog-classico-21-willkommen-c3746d66.webp",
+                        "folder": "1:/blog-classico/featured/",
+                        "alternative": "窗边的木桌上放着笔记本、一杯茶和一小瓶春天的花。",
+                        "title": "",
+                        "description": ""
+                    }
+                ]
+            },
+            "_context": {
+                "language": 2,
+                "image": "lib-blog-classico-21-willkommen-c3746d66.webp"
+            }
+        },
+        {
+            "table": "pages",
+            "uid": 290,
+            "set": {},
+            "files": {
+                "featured_image": [
+                    {
+                        "source": "EXT:site_package/Resources/Private/ContentImages/blog/lib-blog-classico-22-osterwetter-af5e461d.webp",
+                        "folder": "1:/blog-classico/featured/",
+                        "alternative": "Morning light over a quiet spring garden, with a few Easter eggs on a stone step.",
+                        "title": "",
+                        "description": ""
+                    }
+                ]
+            },
+            "_context": {
+                "language": 1,
+                "image": "lib-blog-classico-22-osterwetter-af5e461d.webp"
+            }
+        },
+        {
+            "table": "pages",
+            "uid": 322,
+            "set": {},
+            "files": {
+                "featured_image": [
+                    {
+                        "source": "EXT:site_package/Resources/Private/ContentImages/blog/lib-blog-classico-22-osterwetter-af5e461d.webp",
+                        "folder": "1:/blog-classico/featured/",
+                        "alternative": "晨光洒在安静的春日花园里，石阶上放着几颗复活节彩蛋。",
+                        "title": "",
+                        "description": ""
+                    }
+                ]
+            },
+            "_context": {
+                "language": 2,
+                "image": "lib-blog-classico-22-osterwetter-af5e461d.webp"
+            }
+        },
+        {
+            "table": "pages",
+            "uid": 293,
+            "set": {},
+            "files": {
+                "featured_image": [
+                    {
+                        "source": "EXT:site_package/Resources/Private/ContentImages/blog/lib-blog-classico-23-eier-im-gras-de919c45.webp",
+                        "folder": "1:/blog-classico/featured/",
+                        "alternative": "Pastel Easter eggs in fresh grass.",
+                        "title": "",
+                        "description": ""
+                    }
+                ]
+            },
+            "_context": {
+                "language": 1,
+                "image": "lib-blog-classico-23-eier-im-gras-de919c45.webp"
+            }
+        },
+        {
+            "table": "pages",
+            "uid": 320,
+            "set": {},
+            "files": {
+                "featured_image": [
+                    {
+                        "source": "EXT:site_package/Resources/Private/ContentImages/blog/lib-blog-classico-23-eier-im-gras-de919c45.webp",
+                        "folder": "1:/blog-classico/featured/",
+                        "alternative": "新鲜草地上的粉彩色复活节彩蛋。",
+                        "title": "",
+                        "description": ""
+                    }
+                ]
+            },
+            "_context": {
+                "language": 2,
+                "image": "lib-blog-classico-23-eier-im-gras-de919c45.webp"
+            }
+        },
+        {
+            "table": "pages",
+            "uid": 286,
+            "set": {},
+            "files": {
+                "featured_image": [
+                    {
+                        "source": "EXT:site_package/Resources/Private/ContentImages/blog/lib-blog-classico-24-schlichte-ostereier-842c3c5e.webp",
+                        "folder": "1:/blog-classico/featured/",
+                        "alternative": "A bright table with a linen cloth and a bowl of plain Easter eggs.",
+                        "title": "",
+                        "description": ""
+                    }
+                ]
+            },
+            "_context": {
+                "language": 1,
+                "image": "lib-blog-classico-24-schlichte-ostereier-842c3c5e.webp"
+            }
+        },
+        {
+            "table": "pages",
+            "uid": 324,
+            "set": {},
+            "files": {
+                "featured_image": [
+                    {
+                        "source": "EXT:site_package/Resources/Private/ContentImages/blog/lib-blog-classico-24-schlichte-ostereier-842c3c5e.webp",
+                        "folder": "1:/blog-classico/featured/",
+                        "alternative": "铺着亚麻桌布的明亮餐桌上放着一碗素色复活节彩蛋。",
+                        "title": "",
+                        "description": ""
+                    }
+                ]
+            },
+            "_context": {
+                "language": 2,
+                "image": "lib-blog-classico-24-schlichte-ostereier-842c3c5e.webp"
+            }
+        },
+        {
+            "table": "pages",
+            "uid": 300,
+            "set": {},
+            "files": {
+                "featured_image": [
+                    {
+                        "source": "EXT:site_package/Resources/Private/ContentImages/blog/lib-blog-classico-25-osternester-cfb3495d.webp",
+                        "folder": "1:/blog-classico/featured/",
+                        "alternative": "A woven Easter nest with eggs on a mossy garden bench.",
+                        "title": "",
+                        "description": ""
+                    }
+                ]
+            },
+            "_context": {
+                "language": 1,
+                "image": "lib-blog-classico-25-osternester-cfb3495d.webp"
+            }
+        },
+        {
+            "table": "pages",
+            "uid": 326,
+            "set": {},
+            "files": {
+                "featured_image": [
+                    {
+                        "source": "EXT:site_package/Resources/Private/ContentImages/blog/lib-blog-classico-25-osternester-cfb3495d.webp",
+                        "folder": "1:/blog-classico/featured/",
+                        "alternative": "长满青苔的花园长椅上放着一个装着彩蛋的编织复活节巢。",
+                        "title": "",
+                        "description": ""
+                    }
+                ]
+            },
+            "_context": {
+                "language": 2,
+                "image": "lib-blog-classico-25-osternester-cfb3495d.webp"
+            }
+        },
+        {
+            "table": "pages",
+            "uid": 303,
+            "set": {},
+            "files": {
+                "featured_image": [
+                    {
+                        "source": "EXT:site_package/Resources/Private/ContentImages/blog/lib-blog-classico-26-osterhase-8ccf4b3b.webp",
+                        "folder": "1:/blog-classico/featured/",
+                        "alternative": "A brown hare sits in a spring meadow at the edge of a field.",
+                        "title": "",
+                        "description": ""
+                    }
+                ]
+            },
+            "_context": {
+                "language": 1,
+                "image": "lib-blog-classico-26-osterhase-8ccf4b3b.webp"
+            }
+        },
+        {
+            "table": "pages",
+            "uid": 327,
+            "set": {},
+            "files": {
+                "featured_image": [
+                    {
+                        "source": "EXT:site_package/Resources/Private/ContentImages/blog/lib-blog-classico-26-osterhase-8ccf4b3b.webp",
+                        "folder": "1:/blog-classico/featured/",
+                        "alternative": "一只野兔坐在田边的春日草地上。",
+                        "title": "",
+                        "description": ""
+                    }
+                ]
+            },
+            "_context": {
+                "language": 2,
+                "image": "lib-blog-classico-26-osterhase-8ccf4b3b.webp"
+            }
+        },
+        {
+            "table": "pages",
+            "uid": 299,
+            "set": {},
+            "files": {
+                "featured_image": [
+                    {
+                        "source": "EXT:site_package/Resources/Private/ContentImages/blog/lib-blog-classico-27-weisse-kaninchen-0905ef75.webp",
+                        "folder": "1:/blog-classico/featured/",
+                        "alternative": "Two white rabbits rest on straw in soft daylight.",
+                        "title": "",
+                        "description": ""
+                    }
+                ]
+            },
+            "_context": {
+                "language": 1,
+                "image": "lib-blog-classico-27-weisse-kaninchen-0905ef75.webp"
+            }
+        },
+        {
+            "table": "pages",
+            "uid": 328,
+            "set": {},
+            "files": {
+                "featured_image": [
+                    {
+                        "source": "EXT:site_package/Resources/Private/ContentImages/blog/lib-blog-classico-27-weisse-kaninchen-0905ef75.webp",
+                        "folder": "1:/blog-classico/featured/",
+                        "alternative": "两只白兔在柔和的日光下躺在稻草上休息。",
+                        "title": "",
+                        "description": ""
+                    }
+                ]
+            },
+            "_context": {
+                "language": 2,
+                "image": "lib-blog-classico-27-weisse-kaninchen-0905ef75.webp"
+            }
+        },
+        {
+            "table": "pages",
+            "uid": 298,
+            "set": {},
+            "files": {
+                "featured_image": [
+                    {
+                        "source": "EXT:site_package/Resources/Private/ContentImages/blog/lib-blog-classico-28-schokohasen-c4be8627.webp",
+                        "folder": "1:/blog-classico/featured/",
+                        "alternative": "Chocolate bunnies and small painted wooden figures on a light table.",
+                        "title": "",
+                        "description": ""
+                    }
+                ]
+            },
+            "_context": {
+                "language": 1,
+                "image": "lib-blog-classico-28-schokohasen-c4be8627.webp"
+            }
+        },
+        {
+            "table": "pages",
+            "uid": 332,
+            "set": {},
+            "files": {
+                "featured_image": [
+                    {
+                        "source": "EXT:site_package/Resources/Private/ContentImages/blog/lib-blog-classico-28-schokohasen-c4be8627.webp",
+                        "folder": "1:/blog-classico/featured/",
+                        "alternative": "浅色桌子上的巧克力兔子和彩绘小木偶。",
+                        "title": "",
+                        "description": ""
+                    }
+                ]
+            },
+            "_context": {
+                "language": 2,
+                "image": "lib-blog-classico-28-schokohasen-c4be8627.webp"
+            }
+        },
+        {
+            "table": "pages",
+            "uid": 296,
+            "set": {},
+            "files": {
+                "featured_image": [
+                    {
+                        "source": "EXT:site_package/Resources/Private/ContentImages/blog/lib-blog-classico-29-laemmer-wiesen-b0248aec.webp",
+                        "folder": "1:/blog-classico/featured/",
+                        "alternative": "Lambs in a green meadow with blossoming fruit trees behind them.",
+                        "title": "",
+                        "description": ""
+                    }
+                ]
+            },
+            "_context": {
+                "language": 1,
+                "image": "lib-blog-classico-29-laemmer-wiesen-b0248aec.webp"
+            }
+        },
+        {
+            "table": "pages",
+            "uid": 329,
+            "set": {},
+            "files": {
+                "featured_image": [
+                    {
+                        "source": "EXT:site_package/Resources/Private/ContentImages/blog/lib-blog-classico-29-laemmer-wiesen-b0248aec.webp",
+                        "folder": "1:/blog-classico/featured/",
+                        "alternative": "绿色草地上的小羊，背后是开花的果树。",
+                        "title": "",
+                        "description": ""
+                    }
+                ]
+            },
+            "_context": {
+                "language": 2,
+                "image": "lib-blog-classico-29-laemmer-wiesen-b0248aec.webp"
+            }
+        },
+        {
+            "table": "pages",
+            "uid": 294,
+            "set": {},
+            "files": {
+                "featured_image": [
+                    {
+                        "source": "EXT:site_package/Resources/Private/ContentImages/blog/lib-blog-classico-30-osternachmittag-b3471027.webp",
+                        "folder": "1:/blog-classico/featured/",
+                        "alternative": "A young lamb lies in the grass of a spring pasture in the afternoon.",
+                        "title": "",
+                        "description": ""
+                    }
+                ]
+            },
+            "_context": {
+                "language": 1,
+                "image": "lib-blog-classico-30-osternachmittag-b3471027.webp"
+            }
+        },
+        {
+            "table": "pages",
+            "uid": 331,
+            "set": {},
+            "files": {
+                "featured_image": [
+                    {
+                        "source": "EXT:site_package/Resources/Private/ContentImages/blog/lib-blog-classico-30-osternachmittag-b3471027.webp",
+                        "folder": "1:/blog-classico/featured/",
+                        "alternative": "一只小羊午后躺在春天牧场的草地上。",
+                        "title": "",
+                        "description": ""
+                    }
+                ]
+            },
+            "_context": {
+                "language": 2,
+                "image": "lib-blog-classico-30-osternachmittag-b3471027.webp"
+            }
+        },
+        {
+            "table": "pages",
+            "uid": 295,
+            "set": {},
+            "files": {
+                "featured_image": [
+                    {
+                        "source": "EXT:site_package/Resources/Private/ContentImages/blog/lib-blog-classico-31-fruehlingsregen-f6f26152.webp",
+                        "folder": "1:/blog-classico/featured/",
+                        "alternative": "Two people, seen from behind, walk hand in hand under one umbrella in the spring rain.",
+                        "title": "",
+                        "description": ""
+                    }
+                ]
+            },
+            "_context": {
+                "language": 1,
+                "image": "lib-blog-classico-31-fruehlingsregen-f6f26152.webp"
+            }
+        },
+        {
+            "table": "pages",
+            "uid": 333,
+            "set": {},
+            "files": {
+                "featured_image": [
+                    {
+                        "source": "EXT:site_package/Resources/Private/ContentImages/blog/lib-blog-classico-31-fruehlingsregen-f6f26152.webp",
+                        "folder": "1:/blog-classico/featured/",
+                        "alternative": "两个人的背影，在春雨中共撑一把伞手牵手散步。",
+                        "title": "",
+                        "description": ""
+                    }
+                ]
+            },
+            "_context": {
+                "language": 2,
+                "image": "lib-blog-classico-31-fruehlingsregen-f6f26152.webp"
+            }
+        },
+        {
+            "table": "pages",
+            "uid": 297,
+            "set": {},
+            "files": {
+                "featured_image": [
+                    {
+                        "source": "EXT:site_package/Resources/Private/ContentImages/blog/lib-blog-classico-82-wintersachen-7e5f3165.webp",
+                        "folder": "1:/blog-classico/featured/",
+                        "alternative": "Folded wool jumpers and scarves go into a breathable storage box.",
+                        "title": "",
+                        "description": ""
+                    }
+                ]
+            },
+            "_context": {
+                "language": 1,
+                "image": "lib-blog-classico-82-wintersachen-7e5f3165.webp"
+            }
+        },
+        {
+            "table": "pages",
+            "uid": 330,
+            "set": {},
+            "files": {
+                "featured_image": [
+                    {
+                        "source": "EXT:site_package/Resources/Private/ContentImages/blog/lib-blog-classico-82-wintersachen-7e5f3165.webp",
+                        "folder": "1:/blog-classico/featured/",
+                        "alternative": "叠好的羊毛衫和围巾被放进透气的收纳箱。",
+                        "title": "",
+                        "description": ""
+                    }
+                ]
+            },
+            "_context": {
+                "language": 2,
+                "image": "lib-blog-classico-82-wintersachen-7e5f3165.webp"
+            }
+        },
+        {
+            "table": "pages",
+            "uid": 302,
+            "set": {},
+            "files": {
+                "featured_image": [
+                    {
+                        "source": "EXT:site_package/Resources/Private/ContentImages/blog/lib-blog-classico-88-kraeuter-balkon-5bd44207.webp",
+                        "folder": "1:/blog-classico/featured/",
+                        "alternative": "Small pots of cress, chives and parsley on a sunny balcony.",
+                        "title": "",
+                        "description": ""
+                    }
+                ]
+            },
+            "_context": {
+                "language": 1,
+                "image": "lib-blog-classico-88-kraeuter-balkon-5bd44207.webp"
+            }
+        },
+        {
+            "table": "pages",
+            "uid": 335,
+            "set": {},
+            "files": {
+                "featured_image": [
+                    {
+                        "source": "EXT:site_package/Resources/Private/ContentImages/blog/lib-blog-classico-88-kraeuter-balkon-5bd44207.webp",
+                        "folder": "1:/blog-classico/featured/",
+                        "alternative": "阳光充足的阳台上种着水芹、细香葱和欧芹的小花盆。",
+                        "title": "",
+                        "description": ""
+                    }
+                ]
+            },
+            "_context": {
+                "language": 2,
+                "image": "lib-blog-classico-88-kraeuter-balkon-5bd44207.webp"
+            }
+        },
+        {
+            "table": "pages",
+            "uid": 308,
+            "set": {},
+            "files": {
+                "featured_image": [
+                    {
+                        "source": "EXT:site_package/Resources/Private/ContentImages/blog/lib-blog-classico-89-fruehjahrsputz-d26c50cb.webp",
+                        "folder": "1:/blog-classico/featured/",
+                        "alternative": "An open window with a bucket, a cloth and a spray bottle on the sill.",
+                        "title": "",
+                        "description": ""
+                    }
+                ]
+            },
+            "_context": {
+                "language": 1,
+                "image": "lib-blog-classico-89-fruehjahrsputz-d26c50cb.webp"
+            }
+        },
+        {
+            "table": "pages",
+            "uid": 336,
+            "set": {},
+            "files": {
+                "featured_image": [
+                    {
+                        "source": "EXT:site_package/Resources/Private/ContentImages/blog/lib-blog-classico-89-fruehjahrsputz-d26c50cb.webp",
+                        "folder": "1:/blog-classico/featured/",
+                        "alternative": "打开的窗户，窗台上放着水桶、抹布和喷壶。",
+                        "title": "",
+                        "description": ""
+                    }
+                ]
+            },
+            "_context": {
+                "language": 2,
+                "image": "lib-blog-classico-89-fruehjahrsputz-d26c50cb.webp"
+            }
+        },
+        {
+            "table": "pages",
+            "uid": 306,
+            "set": {},
+            "files": {
+                "featured_image": [
+                    {
+                        "source": "EXT:site_package/Resources/Private/ContentImages/blog/lib-blog-classico-90-spargel-574c1884.webp",
+                        "folder": "1:/blog-classico/featured/",
+                        "alternative": "White and green asparagus on a wooden board next to a vegetable peeler.",
+                        "title": "",
+                        "description": ""
+                    }
+                ]
+            },
+            "_context": {
+                "language": 1,
+                "image": "lib-blog-classico-90-spargel-574c1884.webp"
+            }
+        },
+        {
+            "table": "pages",
+            "uid": 337,
+            "set": {},
+            "files": {
+                "featured_image": [
+                    {
+                        "source": "EXT:site_package/Resources/Private/ContentImages/blog/lib-blog-classico-90-spargel-574c1884.webp",
+                        "folder": "1:/blog-classico/featured/",
+                        "alternative": "木板上的白芦笋和绿芦笋，旁边放着削皮刀。",
+                        "title": "",
+                        "description": ""
+                    }
+                ]
+            },
+            "_context": {
+                "language": 2,
+                "image": "lib-blog-classico-90-spargel-574c1884.webp"
+            }
+        },
+        {
+            "table": "pages",
+            "uid": 312,
+            "set": {},
+            "files": {
+                "featured_image": [
+                    {
+                        "source": "EXT:site_package/Resources/Private/ContentImages/blog/lib-blog-classico-91-radtour-5c3e5553.webp",
+                        "folder": "1:/blog-classico/featured/",
+                        "alternative": "A bicycle leans against a wooden fence by a country lane in early spring.",
+                        "title": "",
+                        "description": ""
+                    }
+                ]
+            },
+            "_context": {
+                "language": 1,
+                "image": "lib-blog-classico-91-radtour-5c3e5553.webp"
+            }
+        },
+        {
+            "table": "pages",
+            "uid": 338,
+            "set": {},
+            "files": {
+                "featured_image": [
+                    {
+                        "source": "EXT:site_package/Resources/Private/ContentImages/blog/lib-blog-classico-91-radtour-5c3e5553.webp",
+                        "folder": "1:/blog-classico/featured/",
+                        "alternative": "早春时节，一辆自行车靠在乡间小路旁的木栅栏上。",
+                        "title": "",
+                        "description": ""
+                    }
+                ]
+            },
+            "_context": {
+                "language": 2,
+                "image": "lib-blog-classico-91-radtour-5c3e5553.webp"
+            }
+        },
+        {
+            "table": "pages",
+            "uid": 307,
+            "set": {},
+            "files": {
+                "featured_image": [
+                    {
+                        "source": "EXT:site_package/Resources/Private/ContentImages/blog/lib-blog-classico-92-tulpen-e40b8f04.webp",
+                        "folder": "1:/blog-classico/featured/",
+                        "alternative": "Fresh tulips in a glass vase with a little water on a cool windowsill.",
+                        "title": "",
+                        "description": ""
+                    }
+                ]
+            },
+            "_context": {
+                "language": 1,
+                "image": "lib-blog-classico-92-tulpen-e40b8f04.webp"
+            }
+        },
+        {
+            "table": "pages",
+            "uid": 342,
+            "set": {},
+            "files": {
+                "featured_image": [
+                    {
+                        "source": "EXT:site_package/Resources/Private/ContentImages/blog/lib-blog-classico-92-tulpen-e40b8f04.webp",
+                        "folder": "1:/blog-classico/featured/",
+                        "alternative": "凉爽窗台上插在玻璃花瓶里的新鲜郁金香，瓶中只有少量清水。",
+                        "title": "",
+                        "description": ""
+                    }
+                ]
+            },
+            "_context": {
+                "language": 2,
+                "image": "lib-blog-classico-92-tulpen-e40b8f04.webp"
+            }
+        },
+        {
+            "table": "pages",
+            "uid": 304,
+            "set": {},
+            "files": {
+                "featured_image": [
+                    {
+                        "source": "EXT:site_package/Resources/Private/ContentImages/blog/lib-blog-classico-93-osterbrunch-eabb4ff1.webp",
+                        "folder": "1:/blog-classico/featured/",
+                        "alternative": "An Easter brunch table with bread, eggs, jam and coffee, seen from above.",
+                        "title": "",
+                        "description": ""
+                    }
+                ]
+            },
+            "_context": {
+                "language": 1,
+                "image": "lib-blog-classico-93-osterbrunch-eabb4ff1.webp"
+            }
+        },
+        {
+            "table": "pages",
+            "uid": 340,
+            "set": {},
+            "files": {
+                "featured_image": [
+                    {
+                        "source": "EXT:site_package/Resources/Private/ContentImages/blog/lib-blog-classico-93-osterbrunch-eabb4ff1.webp",
+                        "folder": "1:/blog-classico/featured/",
+                        "alternative": "从上方看摆好的复活节早午餐桌，有面包、鸡蛋、果酱和咖啡。",
+                        "title": "",
+                        "description": ""
+                    }
+                ]
+            },
+            "_context": {
+                "language": 2,
+                "image": "lib-blog-classico-93-osterbrunch-eabb4ff1.webp"
+            }
+        },
+        {
+            "table": "pages",
+            "uid": 309,
+            "set": {},
+            "files": {
+                "featured_image": [
+                    {
+                        "source": "EXT:site_package/Resources/Private/ContentImages/blog/lib-blog-classico-94-picknick-0ae15423.webp",
+                        "folder": "1:/blog-classico/featured/",
+                        "alternative": "A picnic blanket over a second, waterproof sheet on a spring meadow, with a basket and a thermos flask.",
+                        "title": "",
+                        "description": ""
+                    }
+                ]
+            },
+            "_context": {
+                "language": 1,
+                "image": "lib-blog-classico-94-picknick-0ae15423.webp"
+            }
+        },
+        {
+            "table": "pages",
+            "uid": 345,
+            "set": {},
+            "files": {
+                "featured_image": [
+                    {
+                        "source": "EXT:site_package/Resources/Private/ContentImages/blog/lib-blog-classico-94-picknick-0ae15423.webp",
+                        "folder": "1:/blog-classico/featured/",
+                        "alternative": "春日草地上铺着野餐毯，下面垫着一层防水布，旁边有篮子和保温瓶。",
+                        "title": "",
+                        "description": ""
+                    }
+                ]
+            },
+            "_context": {
+                "language": 2,
+                "image": "lib-blog-classico-94-picknick-0ae15423.webp"
+            }
+        },
+        {
+            "table": "pages",
+            "uid": 305,
+            "set": {},
+            "files": {
+                "featured_image": [
+                    {
+                        "source": "EXT:site_package/Resources/Private/ContentImages/blog/lib-blog-classico-95-osterzopf-580948ef.webp",
+                        "folder": "1:/blog-classico/featured/",
+                        "alternative": "A golden braided yeast loaf fresh from the oven on a baking tray.",
+                        "title": "",
+                        "description": ""
+                    }
+                ]
+            },
+            "_context": {
+                "language": 1,
+                "image": "lib-blog-classico-95-osterzopf-580948ef.webp"
+            }
+        },
+        {
+            "table": "pages",
+            "uid": 339,
+            "set": {},
+            "files": {
+                "featured_image": [
+                    {
+                        "source": "EXT:site_package/Resources/Private/ContentImages/blog/lib-blog-classico-95-osterzopf-580948ef.webp",
+                        "folder": "1:/blog-classico/featured/",
+                        "alternative": "刚出炉的金黄色辫子面包放在烤盘上。",
+                        "title": "",
+                        "description": ""
+                    }
+                ]
+            },
+            "_context": {
+                "language": 2,
+                "image": "lib-blog-classico-95-osterzopf-580948ef.webp"
+            }
+        },
+        {
+            "table": "pages",
+            "uid": 310,
+            "set": {},
+            "files": {
+                "featured_image": [
+                    {
+                        "source": "EXT:site_package/Resources/Private/ContentImages/blog/lib-blog-classico-97-gemuesebeet-0452755b.webp",
+                        "folder": "1:/blog-classico/featured/",
+                        "alternative": "A freshly loosened vegetable bed with a garden fork and a bowl of seeds.",
+                        "title": "",
+                        "description": ""
+                    }
+                ]
+            },
+            "_context": {
+                "language": 1,
+                "image": "lib-blog-classico-97-gemuesebeet-0452755b.webp"
+            }
+        },
+        {
+            "table": "pages",
+            "uid": 341,
+            "set": {},
+            "files": {
+                "featured_image": [
+                    {
+                        "source": "EXT:site_package/Resources/Private/ContentImages/blog/lib-blog-classico-97-gemuesebeet-0452755b.webp",
+                        "folder": "1:/blog-classico/featured/",
+                        "alternative": "刚松过土的菜畦，旁边有一把园艺叉和一碗种子。",
+                        "title": "",
+                        "description": ""
+                    }
+                ]
+            },
+            "_context": {
+                "language": 2,
+                "image": "lib-blog-classico-97-gemuesebeet-0452755b.webp"
+            }
+        }
+    ]
+}
