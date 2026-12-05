@@ -189,7 +189,9 @@ step_declarations() {
 }
 
 step_validate() {
-  in_web composer validate --strict --no-check-publish --no-interaction
+  # --no-check-all: nr-llm is required without an upper bound on purpose
+  # (>=0.51.1, "always the newest"); --strict still fails on every other warning.
+  in_web composer validate --strict --no-check-publish --no-check-all --no-interaction
 }
 
 step_installed() {

@@ -9,10 +9,13 @@ All notable changes to Webconsulting TYPO3 Lab are documented in this file.
 - `netresearch/nr-llm` 0.55.2 (was 0.51.1), with `open-telemetry/api` 1.13.0
   and `open-telemetry/context` 1.7.0, which it now requires (nothing is emitted
   without an OpenTelemetry SDK). The lab and site_package require
-  `>=0.51.1 <2.0`, so later nr-llm releases come with a plain update.
-  Skillflow 1.10.2, Skillspector 1.2.5 and Image Workbench 0.3.5, released for
-  it, are installed. No schema change, no new upgrade wizard; every nr-llm
-  class the lab uses is unchanged.
+  `>=0.51.1`, with no upper limit ("always the newest"), so later nr-llm
+  releases come with a plain update. Skillflow 1.10.3, Skillspector 1.2.6 and
+  Image Workbench 0.3.6, released without a limit on nr-llm, are installed.
+  `composer validate` runs with `--strict --no-check-all`: the check for
+  loose constraints is off because the open constraint is intended, every
+  other warning still fails. No schema change, no new upgrade wizard; every
+  nr-llm class the lab uses is unchanged.
 - `netresearch/nr-landingpage` is removed with its content: the backend
   modules "Landing Pages" and "Content Workspace", the four shipped templates,
   the group `main`'s access to both modules, its site set and settings, the

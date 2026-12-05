@@ -37,7 +37,8 @@ fi
 
 case "${SUITE}" in
     composerValidate)
-        composer validate --strict --no-check-publish
+        # --no-check-all: nr-llm is required without an upper bound on purpose.
+        composer validate --strict --no-check-publish --no-check-all
         ;;
     composerAudit)
         composer audit

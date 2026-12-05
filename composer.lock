@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "ef6aee07733154366adf903edb7f32f4",
+    "content-hash": "705461f43231c4a5421126841a544b3b",
     "packages": [
         {
             "name": "apache-solr-for-typo3/solr",
@@ -13218,21 +13218,21 @@
         },
         {
             "name": "webconsulting/image-workbench",
-            "version": "v0.3.5",
+            "version": "v0.3.6",
             "source": {
                 "type": "git",
                 "url": "https://github.com/dirnbauer/typo3-image-workbench.git",
-                "reference": "fb49dc488f1aa4ec14bd8ba039dc551d02fe924f"
+                "reference": "945a2bbdc133b91c2fc2904d0bdf56518f9817e7"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/dirnbauer/typo3-image-workbench/zipball/fb49dc488f1aa4ec14bd8ba039dc551d02fe924f",
-                "reference": "fb49dc488f1aa4ec14bd8ba039dc551d02fe924f",
+                "url": "https://api.github.com/repos/dirnbauer/typo3-image-workbench/zipball/945a2bbdc133b91c2fc2904d0bdf56518f9817e7",
+                "reference": "945a2bbdc133b91c2fc2904d0bdf56518f9817e7",
                 "shasum": ""
             },
             "require": {
                 "ext-gd": "*",
-                "netresearch/nr-llm": "^0.34 || ^0.35 || ^0.41.3 || >=0.51.1 <2.0",
+                "netresearch/nr-llm": "^0.34 || ^0.35 || ^0.41.3 || >=0.51.1",
                 "php": "^8.4",
                 "typo3/cms-backend": "^14.3.7",
                 "typo3/cms-core": "^14.3.7",
@@ -13250,7 +13250,7 @@
             "extra": {
                 "typo3/cms": {
                     "extension-key": "image_workbench",
-                    "version": "0.3.5",
+                    "version": "0.3.6",
                     "web-dir": ".Build/public",
                     "Package": {
                         "providesPackages": []
@@ -13319,7 +13319,7 @@
                 "source": "https://github.com/dirnbauer/typo3-image-workbench",
                 "docs": "https://github.com/dirnbauer/typo3-image-workbench/tree/main/Documentation"
             },
-            "time": "2026-12-05T05:33:40+00:00"
+            "time": "2026-12-05T09:33:55+00:00"
         },
         {
             "name": "webconsulting/innesto",
@@ -13610,14 +13610,14 @@
             "dist": {
                 "type": "path",
                 "url": "packages/site_package",
-                "reference": "ae65f5e1af92e1228b631d1f0aa1aecd599400b5"
+                "reference": "738c47c1f4f421d71cb2cea39aac002daeb2a868"
             },
             "require": {
                 "apache-solr-for-typo3/solr": "^14.0.1",
                 "friendsoftypo3/tt-address": "^10.0",
                 "friendsoftypo3/visual-editor": "^1.10.2",
                 "georgringer/news": "^14.0",
-                "netresearch/nr-llm": ">=0.51.1 <2.0",
+                "netresearch/nr-llm": ">=0.51.1",
                 "php": "^8.4",
                 "praetorius/vite-asset-collector": "^2.0.1",
                 "studiomitte/solr-numbered-pagination": "^1.0.5",
@@ -13661,22 +13661,22 @@
         },
         {
             "name": "webconsulting/skillflow",
-            "version": "v1.10.2",
+            "version": "v1.10.3",
             "source": {
                 "type": "git",
                 "url": "https://github.com/dirnbauer/skillflow.git",
-                "reference": "86c21f613a91c0a6e807b68217ee9bef5f84b3a5"
+                "reference": "7a093f4fdc7cfb48c786b9b20038355133a03cc0"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/dirnbauer/skillflow/zipball/86c21f613a91c0a6e807b68217ee9bef5f84b3a5",
-                "reference": "86c21f613a91c0a6e807b68217ee9bef5f84b3a5",
+                "url": "https://api.github.com/repos/dirnbauer/skillflow/zipball/7a093f4fdc7cfb48c786b9b20038355133a03cc0",
+                "reference": "7a093f4fdc7cfb48c786b9b20038355133a03cc0",
                 "shasum": ""
             },
             "require": {
                 "apache-solr-for-typo3/solr": "^14.0.1",
                 "league/commonmark": "^2.10",
-                "netresearch/nr-llm": "^0.34 || ^0.35 || ^0.41.3 || >=0.51.1 <2.0",
+                "netresearch/nr-llm": "^0.34 || ^0.35 || ^0.41.3 || >=0.51.1",
                 "php": "^8.4",
                 "symfony/process": "^7.4",
                 "typo3/cms-backend": "^14.3.7",
@@ -13706,7 +13706,7 @@
             "extra": {
                 "typo3/cms": {
                     "extension-key": "skillflow",
-                    "version": "1.10.2"
+                    "version": "1.10.3"
                 }
             },
             "autoload": {
@@ -13772,24 +13772,24 @@
                 "source": "https://github.com/dirnbauer/skillflow",
                 "docs": "https://github.com/dirnbauer/skillflow/tree/main/Documentation"
             },
-            "time": "2026-12-05T05:33:40+00:00"
+            "time": "2026-12-05T09:31:10+00:00"
         },
         {
             "name": "webconsulting/skillspector",
-            "version": "v1.2.5",
+            "version": "v1.2.6",
             "source": {
                 "type": "git",
                 "url": "https://github.com/dirnbauer/typo3-skillspector.git",
-                "reference": "d90ba8bfe2c186dc3a10a0cd2456003524cd0b7c"
+                "reference": "0b59aa78d8560adbe6f81c427cbe4a3c13290bfe"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/dirnbauer/typo3-skillspector/zipball/d90ba8bfe2c186dc3a10a0cd2456003524cd0b7c",
-                "reference": "d90ba8bfe2c186dc3a10a0cd2456003524cd0b7c",
+                "url": "https://api.github.com/repos/dirnbauer/typo3-skillspector/zipball/0b59aa78d8560adbe6f81c427cbe4a3c13290bfe",
+                "reference": "0b59aa78d8560adbe6f81c427cbe4a3c13290bfe",
                 "shasum": ""
             },
             "require": {
-                "netresearch/nr-llm": "^0.34 || ^0.35 || ^0.41.3 || >=0.51.1 <2.0",
+                "netresearch/nr-llm": "^0.34 || ^0.35 || ^0.41.3 || >=0.51.1",
                 "php": "^8.4",
                 "symfony/process": "^7.4",
                 "symfony/yaml": "^7.4",
@@ -13811,7 +13811,7 @@
             "extra": {
                 "typo3/cms": {
                     "extension-key": "skillspector",
-                    "version": "1.2.5",
+                    "version": "1.2.6",
                     "web-dir": ".Build/public"
                 }
             },
@@ -13872,7 +13872,7 @@
                 "issues": "https://github.com/dirnbauer/typo3-skillspector/issues",
                 "source": "https://github.com/dirnbauer/typo3-skillspector"
             },
-            "time": "2026-12-05T05:33:40+00:00"
+            "time": "2026-12-05T09:33:55+00:00"
         },
         {
             "name": "webconsulting/typo3-abilities",
