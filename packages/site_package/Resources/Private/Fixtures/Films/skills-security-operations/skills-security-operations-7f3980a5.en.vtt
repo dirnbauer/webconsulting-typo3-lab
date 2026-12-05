@@ -1,0 +1,64 @@
+WEBVTT - Security and operations: agent skills for TYPO3 (en)
+
+1
+00:00:00.275 --> 00:00:02.934
+Editors with exactly the rights they need,
+
+2
+00:00:02.934 --> 00:00:06.800
+on an installation that is
+hardened and runs the right jobs:
+
+3
+00:00:06.800 --> 00:00:09.552
+four skills for operators.
+
+4
+00:00:11.275 --> 00:00:14.816
+The agent hardens TYPO3 version 14:
+
+5
+00:00:14.816 --> 00:00:17.765
+trusted hosts, two-factor sign-in,
+
+6
+00:00:17.765 --> 00:00:22.561
+a content security policy,
+queries with bound values.
+
+7
+00:00:23.840 --> 00:00:26.614
+It audits editor groups and rights.
+
+8
+00:00:26.614 --> 00:00:33.271
+Our own lab fails: three
+groups, no leaves, 56 findings.
+
+9
+00:00:34.906 --> 00:00:38.876
+It finds Scheduler jobs that
+are missing, late or ungrouped:
+
+10
+00:00:38.876 --> 00:00:42.642
+in our lab, eight late
+and seven without a group.
+
+11
+00:00:43.793 --> 00:00:46.835
+And it scores a project
+against a gold standard:
+
+12
+00:00:46.835 --> 00:00:49.134
+our DDEV lab is out of scope,
+
+13
+00:00:49.134 --> 00:00:52.978
+a Docker Compose site reaches 85 percent.
+
+14
+00:00:53.093 --> 00:00:57.250
+Open source. Clone the skills,
+and help us improve them.

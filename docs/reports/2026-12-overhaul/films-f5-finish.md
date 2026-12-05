@@ -2013,3 +2013,1822 @@ The captioned tester read `config.pageTitle` as a processing option rather than 
 #### Takes
 
 None to record again.
+
+# Round 2 of finishing (2026-12-05, evening)
+
+Same rules: no paid call, nothing committed, nothing seeded, one render at a time. Eight films were rendered, one
+after the other: the six films of the first group from their new state (F3 round 3), and two films of the second
+group with the planning thread's decided changes. Editor-experience was then rendered once more for part C.
+
+**Shared pipeline file changed:** `lib/captions.mjs`. An optional split (one made for length, not because the cue
+would not fit) may no longer leave a part shorter than 20 characters (`CUES.minChars`). There is a new test in
+`Tests/JavaScript/FilmCaptions.test.mjs`. This changes the cues of exactly two of the twelve films:
+search-seo-agents ("Apache Solr," was a 1-second cue of its own) and proven-site-upgrade ("step by step." was one).
+Both were rendered and translated after the change; the other ten keep identical cues. `node --test
+Tests/JavaScript/`: 40 tests, 39 pass. The one failure is not this worker's: `FilmDesign.test.mjs` "the remade films
+are valid format-2 specifications" fails on **`developer-tools`**, a remake registered by another worker with no
+old film in `films/index.mjs` ("the old film stays registered until the remake replaces it").
+`verify-film-lines.mjs`: 548 lines, 0 problems.
+
+## Result
+
+| Film | Length | Loudness / true peak | Review loop | Blind test with captions | Pictures only | Takes |
+|---|---|---|---|---|---|---|
+| skills-accessibility | 48.7 s | −16.1 LUFS / −1.8 dBTP | pass | pass | 4 of 4 | none |
+| skills-content-modelling | 56.6 s | −16.1 / −1.9 | pass | pass | 3 of 4 (beat 4) | none |
+| skills-design-system | 55.2 s | −16.0 / −1.8 | pass (dark switch now 27, was 135) | pass | 4 of 4 | none |
+| skills-editor-experience | 49.4 s | −16.1 / −1.7 | pass | pass | 4 of 4 | none |
+| skills-security-operations | 57.3 s | −16.1 / −1.9 | pass | pass | 3 of 4 (beat 5) | none |
+| skills-search-seo-agents | 56.3 s | −16.1 / −1.9 | pass | pass | 4 of 4 | none |
+| skills-code-migration (B) | 57.4 s | −16.1 / −1.8, unchanged | pass on the changed beats | (round 1) | 3 of 4; the new opening reads as "errors" | none |
+| skills-proven-site-upgrade (B) | 52.2 s | −16.1 / −1.7, unchanged | pass on the changed beat | (round 1) | (round 1) | none |
+
+Each film was mixed with both takes of its bed (`focus-1` rendered, `focus-2` mixed into scratch files). All
+mixes pass the sound checks. The closest is editor-experience with `focus-2`: −16.2 LUFS, **−1.5 dBTP**, exactly
+at the limit, still a pass. If the owner picks `focus-2`, that film should be watched on the next render. Every
+check runs on the encoded file. Every film has 0 failing design checks, 6 of 6 lines with takes, 0 decode errors,
+no flash (largest brightness step within 0.1 s: 36 of 255), no still stretch without voice, and no silence at the
+end.
+
+**Captions:** four tracks per film. Search-seo-agents (all six lines) and the two new lines (security line 5, editor
+line 4) got their translations: 17 cue texts, 4 film texts and the joined cue of proven-site-upgrade. The caption of
+security line 5 reads "a Docker Compose site reaches 85 percent.", like the take and the specification.
+
+**The three contact sheets left to this worker** (accessibility, content-modelling, design-system) pass:
+- The text the voice points at is readable.
+- Each picture proves its line.
+- No film has more than one terminal-only beat in a row (design-system's Vite beat is the only one).
+
+## Part C: consistency across the twelve
+
+| Film | Length | Opening | Close | Close line | Eyebrows | Terminal type | Captions | LUFS / dBTP / LRA | Bed |
+|---|---|---|---|---|---|---|---|---|---|
+| accessibility | 48.7 s | 96 px title, 1 line; audience; four clients | 2.89 s; ends 300 ms after the last word | own line | skill names | 24–52 px | 12 cues, widest 41, shortest 2.14 s | -16.1 / -1.8 / 5.5 | focus |
+| content-modelling | 56.6 s | 96 px title, 1 line; audience; four clients | 2.94 s; ends 300 ms after the last word | default line | skill names | 24–52 px | 13 cues, widest 41, shortest 2.07 s | -16.1 / -1.9 / 4.6 | focus |
+| design-system | 55.2 s | 96 px title, 1 line; audience; four clients | 3.12 s; ends 300 ms after the last word | default line | skill names | 24–52 px | 11 cues, widest 36, shortest 2.38 s | -16 / -1.8 / 5.2 | focus |
+| editor-experience | 49.4 s | 96 px title, 1 line; audience; four clients | 2.99 s; ends 300 ms after the last word | default line | skill names | 24–52 px | 12 cues, widest 36, shortest 2.30 s | -16.1 / -1.7 / 5.2 | focus |
+| security-operations | 57.3 s | 96 px title, 1 line; audience; four clients | 2.89 s; ends 300 ms after the last word | default line | skill names | 24–52 px | 14 cues, widest 42, shortest 2.30 s | -16.1 / -1.9 / 4.8 | focus |
+| search-seo-agents | 56.3 s | 96 px title, 1 line; audience; four clients | 2.81 s; ends 300 ms after the last word | default line | skill names | 24–52 px | 13 cues, widest 38, shortest 1.35 s | -16.1 / -1.9 / 5.5 | focus |
+| code-migration | 57.4 s | 96 px title, 1 line; audience; four clients | 3.01 s; ends 300 ms after the last word | default line | skill names | 24–52 px | 13 cues, widest 42, shortest 2.31 s | -16.1 / -1.8 / 4.7 | focus |
+| proven-site-upgrade | 52.2 s | 96 px title, 1 line; audience; four clients | 2.90 s; ends 300 ms after the last word | own line | skill names | 24–52 px | 11 cues, widest 40, shortest 2.51 s | -16.1 / -1.7 / 5.5 | focus |
+| upgrade-planning | 50.8 s | 96 px title, 1 line; audience; four clients | 2.99 s; ends 300 ms after the last word | default line | skill names | 24–52 px | 12 cues, widest 42, shortest 2.74 s | -16.1 / -2 / 4.3 | focus |
+| release-open-source | 49.1 s | 96 px title, 1 line; audience; four clients | 2.98 s; ends 300 ms after the last word | default line | skill names | 24–52 px | 13 cues, widest 39, shortest 1.92 s | -16.1 / -1.9 / 4.6 | focus |
+| testing-quality | 46.5 s | 96 px title, 1 line; audience; four clients | 2.98 s; ends 300 ms after the last word | default line | skill names | 24–52 px | 11 cues, widest 39, shortest 2.55 s | -16.1 / -1.9 / 4.6 | focus |
+| v14-development | 49.2 s | 96 px title, 1 line; audience; four clients | 3.04 s; ends 300 ms after the last word | default line | skill names | 24–51 px | 11 cues, widest 42, shortest 2.48 s | -16.1 / -1.9 / 5.3 | focus |
+
+Every film uses the same factory (`skillFilm`) and `film.html`, so these match without exception:
+- **Opening:** title at 96 px, audience line, the four clients, voice at 0.3 s.
+- **Close:** the clone line `git clone https://github.com/dirnbauer/typo3-skills.git` with its address, the film
+  ending 300 ms after the last word, all closes 2.8–3.1 s.
+- **Labels:** "eyebrow · head" in the label band at 36 px. Every eyebrow is the skill's name; the one exception is
+  the decided "declared" label.
+- **Terminals:** commands at 24 px, results fitted between 52 and 30 px. No specification overrides a size.
+- **Captions:** at most two lines of 42 columns, cues between 1.35 and 9.1 s.
+- **Loudness:** −16.0 to −16.1 LUFS, within 0.1 LU of each other.
+- **Music:** bed level, 0.3 s fade-in, 12 dB duck and 200 ms end fade come from the same `lib/sound.mjs`.
+
+**Outliers and what was done:**
+1. **Bed.** Editor-experience was the only skill film on `calm`, with no reason in its specification, the plan or
+   the reports. It is now on `focus` and rendered again: voice, timing and captions unchanged, −16.1 LUFS,
+   −1.7 dBTP.
+2. **Caption fragments.** "Apache Solr," and "step by step." were cues of their own. The rule above fixes both.
+3. **Close lines.** (Round 3: accessibility now has the shared close; proven-site-upgrade is the one deliberate exception, see round 3.) Accessibility ("Open source: clone the skills.") and proven-site-upgrade ("It never refreshes the
+   baseline … Open source: clone the skills.") end on their own lines; the other ten use the default "Open source.
+   Clone the skills, and help us improve them." Both are recorded, approved lines (the plan's tables 4.5 and 4.10),
+   so they were not changed. If all twelve should end alike, two takes are needed: accessibility line 6 and
+   proven-site-upgrade line 6, with the default text.
+4. **Shortest cue.** Search-seo-agents' "For your own search:" lasts 1.35 s, the only cue under 1.9 s, above the
+   1 s rule. Left as it is.
+
+## The two decided changes (part B)
+
+- **Code migration.** The opening and the closing picture are now the migrated plugin's form on 14.3.12. Length,
+  loudness, peak, LRA, last word, voice gaps and caption cues are identical to the round-1 render. A fresh
+  pictures-only tester read the new opening as "the plugin record shows errors even though the fields have values":
+  the required fields are empty, showing only the extension's placeholders, so they carry red markers. The page
+  module said "No feed found"; the form now says "required". A capture with the fields filled and saved would read as
+  working, but the run has none.
+- **Proven site upgrade.** At the verdict the label band reads **"declared · differences accepted before the
+  compare"**. It uses the builder's per-picture labels: the footer pair keeps "typo3-upgrade-closure · Nothing
+  unexplained", and each picture's window title follows after 2.2 s. The label sits in the top band, not over the
+  evidence. The Before/After band on the footer is unchanged. Sound and timing are identical to before; the captions
+  changed in one cue (part C, point 2).
+
+## Takes to record again
+
+None. No line runs over its beat, and no picture contradicts its line.
+
+## Left for the planning thread
+
+1. **`developer-tools` breaks `FilmDesign.test.mjs`** (another worker's remake, no old film registered).
+2. **Code-migration opening.** The form's red required-field markers read as errors without the voice (above).
+3. **Close lines.** Two films end on their own approved lines; making all twelve end alike needs two takes (part C,
+   point 3).
+4. **`focus-2` bed.** Editor-experience peaks at exactly −1.5 dBTP with it.
+5. **Seeding.** All twelve are ready for seeding (`sitepackage:films:seed`), each with en, de, zh and hu.
+
+## Per film
+
+## Round 3 (2026-12-05, about 19:00): the shared close, the code-migration opening, the shortest cue
+
+The machine was overloaded (1-minute load 23 to 36). Before each render the load was checked every two minutes until
+it was 12 or less (`waitload.sh` in the scratchpad): code-migration rendered at load 8, accessibility at load 10.
+
+**1. `skills-accessibility`, the shared close.** Rendered with the new take `voice-06` ("Open source. Clone the skills,
+and help us improve them.", 3.9 s): ``skills-accessibility-ddf4b72e.mp4``, **50.06 s**, −16.1 LUFS, −1.7 dBTP (LRA 5.4; `focus-2`: −16.1 / −1.9).
+The close is **3.03 s** (the rule: at most 4 s) and the film ends **300 ms after the last word** (timeline;
+`tail` check passed on the sound; no silence at the end). 0 failing checks, 6 of 6 lines with takes; the last cue,
+"Open source. Clone the skills, / and help us improve them.", 45.78–50.00 s; captions en, de, zh, hu (12 cues, the
+close's translations were already in the memories); the new alt text ("Film, 50 seconds …") added to the three
+memories. Review loop: largest step within 0.1 s −33.2, no still stretch, no end silence.
+
+**2. `skills-proven-site-upgrade`, the deliberate exception.** Its close stays: "It never refreshes the baseline to
+make a difference disappear. Open source: clone the skills." Reason (planning thread): the first sentence is the
+skill's promise (the sealed baseline is never refreshed to hide a difference) and has no other place in the film. In
+the consistency table of round 2 it is now the **one deliberate exception**; accessibility, the other outlier there,
+has the shared close since this round, so eleven films end alike.
+
+**3. `skills-code-migration`, the opening and closing picture.** The scratch project of the run (DDEV
+`film-code-migration`, `~/projects/film-runs/skills-code-migration-2/site14`) was deleted with `ddev delete -Oy` after
+the run (the folder is left, its database is gone: `ddev list` has no such project), so the form could not be captured
+again with its required fields filled without rebuilding the site; it was not rebuilt. The best existing real
+picture: **the same record's General tab** from the same capture job (`shots-hd/r3-edit-general.png`, TYPO3 14.3.12,
+English backend), cropped below the tab bar so neither the Plugin tab's red marker nor the toolbar's is in view: Type
+"Instagram", Column "Normal", Header "Our Instagram". Opening crop `[0.22, 0.5, 0.5, 0.5]`, closing crop
+`[0.22, 0.47, 0.56, 0.485]`, `textPx: 46` (the field labels). Rendered: ``skills-code-migration-5dbf773f.mp4``, 57.41 s, −16.1 LUFS, −1.8 dBTP, LRA
+4.7: **length, loudness, peak, LRA and voice gaps identical** to round 2; the 13 cues unchanged. If the planning thread
+wants the Plugin tab itself, the site has to be rebuilt from `site14/` (TYPO3 14.3.12 from its lock file), the element
+created again with real values, captured, and removed.
+
+Pictures-only test on the new opening (case-k9), a fresh subagent; prompt as in round 2 (folder `case-k9`).
+Answer, verbatim:
+
+> All ten frames were there. None were missing.
+>
+> **1. Frame by frame**
+>
+> - **2 s:** A TYPO3 backend form for a content element of type "Instagram", column "Normal", with the header "Our Instagram". The picture is heavily darkened, so it looks like a fade-in. It sets the scene. Nothing has been done yet.
+> - **8 s:** The same form, a little brighter. It is still the starting point, the extension's plugin as it looks in the backend. I cannot tell its state or the TYPO3 version from this picture, because no version or address is visible.
+> - **14 s:** A terminal (Claude Code, labelled "in2code/instagram · scanner of 14.3.12") with the prompt "What breaks if we move this to TYPO3 14?". The extension scanner has run against TYPO3 14.3.12. It found 32 files with **10 strong and 4 weak findings, plus 1 known false positive**. Examples shown:
+>   - use of `PageLayoutView`
+>   - `GeneralUtility::_GET()`
+>   - a `configurePlugin()` warning, explained as a false positive
+>
+>   At this point the upgrade problems have been listed.
+> - **20 s:** An empty input prompt with a cursor. This is a gap between steps. Nothing visible has happened.
+> - **25 s:** The prompt "Fix the deprecated PHP calls in Classes." It shows a Rector git diff for `BackendUtility.php`: the `GeneralUtility::_GET()` calls are replaced with `$GLOBALS['TYPO3_REQUEST']->getQueryParams()`. Faded log lines behind it say "21 files have been changed by Rector" and later "1 file has been changed by Rector", with exit=0. The deprecated PHP calls in the classes have been rewritten automatically.
+> - **31 s:** Someone is typing "Rector left the FlexForm alon…". This points out that the automatic pass did not touch the plugin's FlexForm configuration.
+> - **37 s:** A browser view of the Instagram plugin's edit form on TYPO3 14.3.12, dimmed, with the prompt "Rector left the FlexForm alone." The App ID, App secret and App return URL fields are filled in, but each is outlined in red with a warning icon. A notice at the bottom asks to add a username, appId, appSecret and app return URL and save. Something is still wrong with the plugin's settings after the Rector pass. From the picture alone I cannot tell whether the red marks mean failed validation or just required fields.
+> - **43 s:** The prompt "Make this extension work with TYPO3 14.", labelled "typo3-extension-upgrade · By hand, then running". It shows a diff of `Configuration/TCA/Overrides/tt_content.php`:
+>   - `registerPlugin(...)` now returns a plugin signature and is given the FlexForm file directly.
+>   - A `previewRenderer` (`Pi1PreviewRenderer`) is registered.
+>   - The old `addPiFlexFormValue(` call is removed.
+>
+>   The plugin and FlexForm registration has been changed by hand to the TYPO3 14 way.
+> - **48 s:** The terminal labelled "scanner after the fix". The scanner runs again on TYPO3 14.3.12 and finds 31 files with **0 strong and 1 weak finding, plus 1 known false positive**. The fixes worked: all strong findings are gone, down from 10.
+> - **54 s:** A nearly empty screen with only a `$` shell prompt and a cursor. This looks like the closing shot. I cannot tell of anything more being done.
+>
+> **2. The video as a whole**
+>
+> The video shows the legacy in2code Instagram extension being brought up to TYPO3 14 in a Claude Code session. First the extension scanner lists the problems (10 strong findings). Then Rector rewrites the deprecated PHP calls automatically, and the FlexForm and plugin registration, which Rector left alone, is fixed by hand. A final scanner run shows no strong findings left, only one weak finding and one known false positive.
+
+**Result.** The opening now reads as what it is: "the extension's plugin as it looks in the backend" (2 s, 8 s), no error. Beats read from the pictures: 3 of 4 as before (2 scanner, 3 Rector, 5 hand fix and 0 strong); beat 4's form (the Plugin tab, empty required fields) still reads as "something is still wrong". The closing picture (the General tab, 52 s) was not among the sampled frames; it shows the same tab as the opening.
+
+**4. The shortest cue.** "For your own search:" (1.35 s) joined with the next cue would be "For your own search:
+Apache Solr, from indexing and facets to finding why a queue is stuck." (91 characters): more than two lines of 42
+in English already. Left as it is.
+
+**Ready to seed:** yes, all twelve skill films: every one rendered with every take and its bed (`focus-1`), 0 failing checks, captions in en, de, zh and hu, the memories complete for their cues, titles, descriptions and alt texts (`node --test Tests/JavaScript/`: 40 of 40 pass now; `developer-tools` was fixed by its worker). Nothing was seeded.
+
+## Per film (round 2)
+
+### skills-security-operations
+
+Rendered with every take (6 of 6) and the `focus` bed (`focus-1`): `skills-security-operations-7f3980a5.mp4`, 57.31 s, -16.1 LUFS, -1.9 dBTP, LRA 4.8 LU, 0 decode errors, 0 failing checks; with `focus-2` mixed into a scratch file the sound checks pass too. Captions en, de, zh, hu, 14 cues, each at most two lines of 42 columns. Not seeded.
+
+Review loop: largest brightness step within 0.1 s -30.3 at 32.97 s (no flash); no still stretch without voice; no silence at the end; first and last frame in `reviews/skills-security-operations/f5/`.
+
+**Blind test with captions (case-s3).** Prompt:
+
+```text
+You are shown a short video as ten still frames, evenly spread over its length, plus the text of its captions. That is all you get: do not open, list or search any other file, and do not use the web.
+
+Frames: 10 files in the folder ~/lab-backups/2026-12-05/f5-blind/case-s3/ named frameNN_tSSSs.jpg (NN = order, SSS = second in the video): frame01_t002s.jpg, frame02_t008s.jpg, frame03_t014s.jpg, frame04_t020s.jpg, frame05_t025s.jpg, frame06_t031s.jpg, frame07_t037s.jpg, frame08_t042s.jpg, frame09_t048s.jpg, frame10_t054s.jpg. Open each with the Read tool, in order; if a name does not exist, skip it and say so (do not list the folder). The video is 57 seconds long.
+
+Captions ([m:ss] = when the caption appears):
+[0:00] Editors with exactly the rights they need,
+[0:02] on an installation that is hardened and runs the right jobs:
+[0:06] four skills for operators.
+[0:11] The agent hardens TYPO3 version 14:
+[0:14] trusted hosts, two-factor sign-in,
+[0:17] a content security policy, queries with bound values.
+[0:23] It audits editor groups and rights.
+[0:26] Our own lab fails: three groups, no leaves, 56 findings.
+[0:34] It finds Scheduler jobs that are missing, late or ungrouped:
+[0:38] in our lab, eight late and seven without a group.
+[0:43] And it scores a project against a gold standard:
+[0:46] our DDEV lab is out of scope,
+[0:49] a Docker Compose site reaches 85 percent.
+[0:53] Open source. Clone the skills, and help us improve them.
+
+Answer in this form, in your own words:
+1. What is the product?
+2. Who is it for?
+3. What does one get from it?
+4. List anything on screen you could not read or understand, or that did not make sense to you, each with the frame's second.
+```
+
+Answer, verbatim:
+
+> 1. **What is the product?**
+> A set of four open-source "skills" for an AI coding agent. The window headers say Claude Code. The skills look after TYPO3 sites:
+>    - One hardens a TYPO3 14 installation: trusted hosts, two-factor sign-in, a content security policy, and database queries rewritten to use bound values.
+>    - One audits editor groups and their rights.
+>    - One checks Scheduler jobs for missing, late or ungrouped tasks.
+>    - One scores a project against a reference standard ("site conformance").
+>
+> 2. **Who is it for?**
+> People who run TYPO3 installations ("operators"): admins, agencies and developers who are responsible for security, editor rights and background jobs. It is not aimed at editors themselves.
+>
+> 3. **What does one get from it?**
+> You ask the agent in plain language ("Harden this installation before go-live.", "Audit our editor groups.", "Which Scheduler jobs are we missing?", "Score this project."). It runs scripts and gives back concrete reports:
+>    - a fix list (6 of 13 checks failed)
+>    - code patches (an unsafe query turned into a parameterised one)
+>    - a rights audit with counted findings (3 groups, 56 findings)
+>    - a list of late, ungrouped and missing Scheduler tasks
+>    - a conformance score, or an honest "not applicable"
+>
+>    It is free and you can contribute to it.
+>
+> 4. **What I could not read, could not follow, or that did not make sense:**
+>    - **All 10 frames existed.**
+>    - **t002, t008:** The opening shows only the dimmed editor-rights table, while the captions announce "four skills for operators". There is no overview of the four skills and no product or project name.
+>    - **t002, t008:** In the right-hand panel ("first 12 of its findings · values"), three rows have no value, and one has 578. Group "main" has only 19 findings, so it is unclear what these values count.
+>    - **t014:** The hardening check runs on a "scratch TYPO3 14.3.12 · before" installation. No "after" state is ever shown, so I never see that the fixes worked.
+>    - **t020:** The diff is from a different project (the lab's site_package). It is marked "1 of 5 queries", and the line wraps break mid-expression ("-" and "&gt;from"), which makes it hard to read. It is also unclear why a query fix belongs under hardening an installation.
+>    - **t025, t031:**
+>      - "LEAVES 0 of 4" and the caption's "no leaves" are not explained.
+>      - "Flue Agents (sandboxed)" looks like a typo or an internal name.
+>      - In t025 the "3 groups · 56 findings" box overlaps the table and is cut off at the bottom.
+>    - **t037:**
+>      - A narrow column on the left edge with orange dots is cut off and unreadable.
+>      - The top line ("missing: baseline tasks with no record") is clipped.
+>      - The frame lists only the 3 missing tasks; the 8 late and 7 ungrouped jobs from the caption only appear as counts in the summary line.
+>      - "13 Sites without a Solr worker" is never explained.
+>    - **t042:** An empty prompt, while the caption already talks about scoring against a gold standard.
+>    - **t048:** The scorer says "NOT APPLICABLE ... DDEV-only project is not in scope". The caption's "Docker Compose site reaches 85 percent" is not in any frame I saw, so the one positive score is never seen. The command line shows internal paths (".venv-f1", "_skills-f3", "film-runs"). The timestamp, 16:52, differs from the 13:53 in the other frames.
+>    - **t054:** The end frame is a bare "$" prompt. "Clone the skills" comes with no repository address, product name or link on screen.
+>    - **In general:** Only two skill names are visible: typo3-backend-rights and typo3-site-conformance. The hardening and Scheduler skills are never named on screen.
+
+**Grade: pass.** In one sentence: Four skills for operators of TYPO3 v14: hardening, editor rights, Scheduler jobs, a conformance score "or an honest not applicable".
+
+**Pictures only (case-s3).** The same frames, no captions, another fresh subagent. Prompt:
+
+```text
+You are shown a short video as ten still frames, evenly spread over its length. There is no sound and there are no captions: the pictures are all you get. Do not open, list or search any other file, and do not use the web.
+
+Frames: 10 files in the folder ~/lab-backups/2026-12-05/f5-blind/case-s3/ named frameNN_tSSSs.jpg (NN = order, SSS = second in the video): frame01_t002s.jpg, frame02_t008s.jpg, frame03_t014s.jpg, frame04_t020s.jpg, frame05_t025s.jpg, frame06_t031s.jpg, frame07_t037s.jpg, frame08_t042s.jpg, frame09_t048s.jpg, frame10_t054s.jpg. Open each with the Read tool, in order; if a name does not exist, skip it and say so (do not list the folder). The video is 57 seconds long.
+
+Answer in this form, in your own words:
+1. For each frame (by its second): what does it show, and what has happened or been achieved at that point? If you cannot tell from the picture, say "cannot tell" and why.
+2. In two or three sentences: what happens in the video as a whole?
+```
+
+Answer, verbatim:
+
+> All ten frames were there, and I opened them in order.
+>
+> **1. Frame by frame**
+>
+> - **2 s:** A dimmed page titled "Audit our editor groups" (the lab, TYPO3 14.3.12, 2026-12-05 13:53). On the left is a read-only audit table of three backend groups: main, Flue Agents (sandboxed) and Vault provisioning, plus one installation-wide finding. In total there are 48 errors and 8 warnings, with the headline "3 groups · 56 findings". On the right are the first 12 findings for the group "main", for example "used-editorial-ctypes-not-allowed 578" and "site-root-mounts-missing 28". The audit has already run and its results are on screen. The dimming suggests a fade-in, but I cannot tell that from a single still.
+> - **8 s:** The same page at full brightness. Nothing new has been achieved; the same audit result is still shown.
+> - **14 s:** A dark terminal labelled "Claude Code · scratch TYPO3 14.3.12 · before", with the prompt "Harden this installation before go-live." An assess script has listed 13 security settings. Six are marked FIX: trustedHostsPattern `.*.*`, displayErrors 1, devIPmask `*`, BE.lockSSL false, requireMfa 0 and frontend CSP not enforced. The verdict is "6 of 13 checks need a fix". The weaknesses have been found, but none has been fixed yet.
+> - **20 s:** Same prompt. The header reads "query.diff · 1 of 5 queries". It is a code diff in ConvertClassicTextCommand.php: a query that joined `$uid` into its SQL string is rewritten to use a bound integer parameter. The first of five queries has been made safe. No frame shows whether the six settings from 14 s were fixed, so I cannot tell.
+> - **25 s:** New prompt "Audit our editor groups." with the label "typo3-backend-rights · Editor rights". This is a zoomed-in view of the same audit table, with "3 groups · 56 findings" highlighted in a box. The audit result is presented again, this time in close-up.
+> - **31 s:** The same table, slightly further zoomed. The header now shows the command (audit-backend-rights.php --pretty, 13:53). Nothing new is achieved.
+> - **37 s:** New prompt "Which Scheduler jobs are we missing?" The output from audit-scheduler.php lists three baseline tasks that have no scheduler record: CachingFrameworkGarbageCollectionTask, IpAnonymizationTask and TableGarbageCollectionTask. The summary reads "8 late · 7 without a group · 13 Sites without a Solr worker · 3 baseline tasks missing". The gaps are identified; nothing shows them being fixed.
+> - **42 s:** An empty prompt box with a cursor on a black screen. I cannot tell what is happening, because nothing is on screen. It looks like a transition to the next request.
+> - **48 s:** Prompt "Score this project." (Claude Code, webconsulting-typo3-lab (DDEV), 16:52). A conformance check script answers "gate: NOT APPLICABLE", because there is no root compose.yaml and a DDEV-only project is out of scope. It says "No score", and that you can report N/A or run with --score-anyway. No score is given; the tool declines.
+> - **54 s:** A black screen with only a `$` shell prompt and cursor. I cannot tell whether anything follows; it looks like the end or an idle closing shot.
+>
+> **2. The video as a whole**
+>
+> The video is a montage of short Claude Code tasks on TYPO3 installations: an editor-group rights audit (56 findings), a go-live hardening check (6 of 13 settings need a fix, then a diff that binds a query parameter), a check for missing scheduler jobs (3 baseline tasks missing), and a project scoring request that is declined as out of scope. Each clip mainly shows a problem being found. Apart from one query fix, no frame shows the problems being solved, and there is no "after" state for the hardening settings.
+
+| beat | read from the pictures |
+|---|---|
+| 2 Hardening | yes: "6 of 13 checks need a fix" and "the first of five queries has been made safe" (the frame after hardening, "0 of 13", was not among the sampled frames) |
+| 3 Editor rights | yes: "3 groups · 56 findings" |
+| 4 Scheduler jobs | yes: "the gaps are identified" |
+| 5 Conformance | no: only the lab's "NOT APPLICABLE" was sampled; the Compose site's 85 % follows it |
+
+**Result: 3 of 4, pass.**
+
+**Changed:** Nothing in this round (F3 round 3 re-ran beats 2 and 5; line 5 recorded with "a Docker Compose site": the take, the specification and the caption agree, `Docker Compose` in all four tracks).
+
+**Still weak:** Neither tester saw "0 of 13" or the 85 %: both are second pictures of their beats, and the ten evenly spread frames fall on the first. A viewer of the film sees both.
+
+**Takes:** none to record again.
+
+### skills-editor-experience
+
+Rendered with every take (6 of 6) and the `focus` bed (`focus-1`): `skills-editor-experience-bb11f22e.mp4`, 49.40 s, -16.1 LUFS, -1.7 dBTP, LRA 5.2 LU, 0 decode errors, 0 failing checks; with `focus-2` mixed into a scratch file the sound checks pass too. Captions en, de, zh, hu, 12 cues, each at most two lines of 42 columns. Not seeded.
+
+Review loop: largest brightness step within 0.1 s -26.7 at 34.4 s (no flash); no still stretch without voice; no silence at the end; first and last frame in `reviews/skills-editor-experience/f5/`.
+
+**Blind test with captions (case-x5).** Prompt:
+
+```text
+You are shown a short video as ten still frames, evenly spread over its length, plus the text of its captions. That is all you get: do not open, list or search any other file, and do not use the web.
+
+Frames: 10 files in the folder ~/lab-backups/2026-12-05/f5-blind/case-x5/ named frameNN_tSSSs.jpg (NN = order, SSS = second in the video): frame01_t002s.jpg, frame02_t007s.jpg, frame03_t012s.jpg, frame04_t017s.jpg, frame05_t022s.jpg, frame06_t027s.jpg, frame07_t032s.jpg, frame08_t037s.jpg, frame09_t041s.jpg, frame10_t046s.jpg. Open each with the Read tool, in order; if a name does not exist, skip it and say so (do not list the folder). The video is 49 seconds long.
+
+Captions ([m:ss] = when the caption appears):
+[0:00] Editors want to click into the page and type.
+[0:03] Four skills let your coding agent set that up in TYPO3 version 14.
+[0:11] Templates are prepared for the Visual Editor:
+[0:14] click the headline, type, save.
+[0:17] The record is updated.
+[0:21] Content is prepared in a workspace,
+[0:23] reviewed, and published on its launch date.
+[0:28] Records appear as cards, a timeline or teasers,
+[0:31] set in TSconfig, with nothing in the core patched.
+[0:37] And the rich-text editor gets its own preset and plugins:
+[0:42] here a button that inserts the time.
+[0:45] Open source. Clone the skills, and help us improve them.
+
+Answer in this form, in your own words:
+1. What is the product?
+2. Who is it for?
+3. What does one get from it?
+4. List anything on screen you could not read or understand, or that did not make sense to you, each with the frame's second.
+```
+
+Answer, verbatim:
+
+> All ten frames were there and I read them in order.
+>
+> **1. What is the product?**
+> It is a set of four open-source "skills" for AI coding agents: instructions the agent follows to set up editing features in TYPO3 v14. The opening card calls it "Editor experience" and names Claude Code, Codex, Cursor and Gemini as the agents. The four areas shown are:
+> - **Visual Editor:** the templates are prepared so editors can edit straight on the page.
+> - **Workspaces:** content is staged, reviewed and published on a launch date.
+> - **Records module:** records are shown as cards, a timeline or teasers, set in TSconfig.
+> - **Rich-text editor:** a custom preset and plugins, with a timestamp button as the example.
+>
+> **2. Who is it for?**
+> Integrators and developers who set up TYPO3 v14 sites using an AI coding agent. The title card says this directly ("For integrators who set up editing in TYPO3 v14"). The editors who then work in the backend benefit indirectly.
+>
+> **3. What does one get from it?**
+> You tell your agent what you want in plain language, for example "Add a timestamp button to the editor", and it makes the matching configuration changes. The video shows a TypoScript/Fluid change for the Visual Editor, a YAML preset for the rich-text editor, and TSconfig for the records view, with no core patches. The result:
+> - Editors can click a headline on the page, type and save, and the database record really changes.
+> - Content can be staged for a launch date.
+> - Record lists are easier to read.
+> - The rich-text editor can have custom buttons.
+>
+> It is open source; you clone the skills and are invited to help improve them.
+>
+> **4. Things I could not read, understand, or that did not make sense**
+> - **t002:** The page behind the title card is blurred and unreadable. That is fine for a title card.
+> - **t007:** The toolbar text "to enable autosave, switch to a workspace" seems to be cut off at the start. The site name "Film run 14.3.12" is unexplained. It is not clear what the green highlight on the headline means: being edited, or changed and not yet saved.
+> - **t012:** A raw TypoScript diff: CONTENT replaced by PAGEVIEW, a `film_site` path, an `f:render.contentArea` line. Without TYPO3 knowledge it does not say what changed for the editor. The "\ No newline at end of file" line is diff noise.
+> - **t017:** Two layers sit on top of each other, terminal output over a faded page screenshot, and both are hard to read. Timestamps wrap onto new lines and the columns break apart. The second table (tablename / recuid / username / at) and the value `t3ver_wsid 0` are not explained. The small grey text at the top right ("scratch TYP… 3.12 · Vis…") is unreadable. Only the toast "1 change saved" is clear.
+> - **t022:** The workspace module is cropped on the left: "el", "workspace:", "me/" are cut off. The language filter shows a German flag while the record is English. No launch date or scheduled publish time is visible, only "Ready to publish", so the caption's "published on its launch date" is not shown. The "Integrity" column is empty.
+> - **t027:** Almost a black screen, only "› The" being typed. Nothing to see.
+> - **t032:** The prompt says "The Records module is a plain table.", but the frame already shows cards. It reads like a contradiction unless you realise the prompt is the problem and the screen is the result. The caption says "cards, a timeline or teasers", but only the teaser view is shown, and the TSconfig is not shown. The sample entry is a deprecation notice ("Lowlevel DatabaseIntegrityCheck class") under "Release notes", which is an odd example.
+> - **t037:** A black screen while "Add a timestamp b…" is typed.
+> - **t041:** The YAML module path wraps mid-word ("film-" / "site/ckeditor/timestamp.js"). The "…" stands for left-out toolbar items. The caption says "here a button that inserts the time", but no frame shows the button in the editor or the inserted time.
+> - **t046:** "git clone ht…" is still being typed, so the repository address never appears. I could not tell where to clone the skills from.
+> - **Overall:** The caption promises four skills, but only two skill names appear on screen (`typo3-visual-editor`, `typo3-workspaces`). The records and rich-text parts show only context labels at the top right ("Records · Teaser view", "RTE preset Film.yaml"), not a skill name.
+
+**Grade: pass.** In one sentence: Four skills that set up editing in TYPO3 v14 for integrators: on-page editing, workspaces, record views as cards, a timeline or teasers, a rich-text preset with its own button.
+
+**Pictures only (case-x5).** The same frames, no captions, another fresh subagent. Prompt:
+
+```text
+You are shown a short video as ten still frames, evenly spread over its length. There is no sound and there are no captions: the pictures are all you get. Do not open, list or search any other file, and do not use the web.
+
+Frames: 10 files in the folder ~/lab-backups/2026-12-05/f5-blind/case-x5/ named frameNN_tSSSs.jpg (NN = order, SSS = second in the video): frame01_t002s.jpg, frame02_t007s.jpg, frame03_t012s.jpg, frame04_t017s.jpg, frame05_t022s.jpg, frame06_t027s.jpg, frame07_t032s.jpg, frame08_t037s.jpg, frame09_t041s.jpg, frame10_t046s.jpg. Open each with the Read tool, in order; if a name does not exist, skip it and say so (do not list the folder). The video is 49 seconds long.
+
+Answer in this form, in your own words:
+1. For each frame (by its second): what does it show, and what has happened or been achieved at that point? If you cannot tell from the picture, say "cannot tell" and why.
+2. In two or three sentences: what happens in the video as a whole?
+```
+
+Answer, verbatim:
+
+> All ten frames were there.
+>
+> **1. Frame by frame**
+>
+> - **2 s:** A title card over a blurred TYPO3 backend: "Editor experience – For integrators who set up editing in TYPO3 v14", with "Claude Code · Codex · Cursor · Gemini" below. This is the opening, so nothing has happened yet.
+> - **7 s:** The TYPO3 backend (labelled "Film run 14.3.12", logged in as "editor") is open in the Content > Edit view of the Home page. The heading "Editors type right on the page" is highlighted and being edited directly on the page, and the toolbar shows "Save 1 change". An editor has typed a change straight into the page that hasn't been saved yet.
+> - **12 s:** A code diff labelled "typo3-visual-editor · Typing on the page", under the prompt "Editors want to type on the page." The old `page.10.20 = CONTENT` TypoScript is removed and replaced with `page.20 = PAGEVIEW` (Fluid templates plus page-content data processing), and an `f:render.contentArea` tag is added. The setup change behind on-page editing is shown.
+> - **17 s:** A terminal `ddev mysql` query overlaid on a faded copy of the page, under the same prompt. The tt_content record uid 1 now has the header "Editors type right on the page", saved at 14:21:19 in workspace 0 (live). Three history entries by "editor" are listed, and a "1 change saved" toast appears. This proves the edit really reached the database.
+> - **22 s:** Under the prompt "Prepare content for a launch date", labelled "typo3-workspaces · A launch date", the Workspaces module shows the page "Launch day: the new website is live" as "modified" by admin (2026-12-05 15:59), at the stage "Ready to publish". The change is staged in a workspace and waiting to be published.
+> - **27 s:** An almost empty black screen with the prompt being typed ("The…"). This is a transition, and I can't tell what follows from this frame alone.
+> - **32 s:** Under the prompt "The Records module is a plain table" (labelled "scratch TYPO3 14.3.12 · Records · Teaser view"), the Records view shows "Release notes", "News (23)" and a card-style entry, "Lowlevel DatabaseIntegrityCheck class", dated 05.12.2026 with a description. Records now appear as readable teaser cards instead of a plain table.
+> - **37 s:** A black screen with the prompt being typed: "Add a timestamp b…". The next task is being introduced, and nothing has been achieved yet.
+> - **41 s:** Under the prompt "Add a timestamp button to the editor." (labelled "RTE preset Film.yaml"), YAML for the rich-text editor imports a module `@film/film-site/ckeditor/timestamp.js` and adds `timestamp` to the toolbar items. The configuration for a custom CKEditor button is shown. I can't tell whether the button working in the editor is ever shown.
+> - **46 s:** A black screen with `$ git clone ht…` being typed. This is probably the closing call to action, cloning the skills repository, but the URL isn't visible, so I can't tell the target.
+>
+> **2. Overall**
+>
+> The video promotes a set of "editor experience" skills for TYPO3 v14 that work with several AI coding agents. It moves quickly through short task scenes, each started by a typed prompt: typing directly on the page (shown in the backend, the TypoScript change and a database check), staging a launch-day page in a workspace, a teaser view for the Records module, and a custom timestamp button for the rich-text editor. It ends on a `git clone` command, presumably telling viewers how to get the skills.
+
+| beat | read from the pictures |
+|---|---|
+| 2 Typing on the page | yes: "proves the edit really reached the database" |
+| 3 A launch date | yes: "staged in a workspace and waiting to be published" |
+| 4 Record views | yes: "readable teaser cards instead of a plain table" |
+| 5 An editor plugin | yes: "the configuration for a custom CKEditor button is shown" (the button in the editor not sampled) |
+
+**Result: 4 of 4, pass.**
+
+**Changed:** `music: 'calm'` → `'focus'` (round 2, part C): it was the only skill film on `calm`, with no reason given; rendered again, timing and voice unchanged, loudness the same (−16.1 LUFS, −1.7 dBTP). Line 4 is the recorded new line ("cards, a timeline or teasers").
+
+**Still weak:** The captioned tester missed the launch date (the Publish module shows "Ready to publish"; the date is in the transcript after it).
+
+**Takes:** none to record again.
+
+Note: the tests ran on the frames of the render with the `calm` bed (`skills-editor-experience-93735470.mp4`); the render with `focus` that followed changed only the music, so the picture and the captions they saw are the same.
+
+### skills-search-seo-agents
+
+Rendered with every take (6 of 6) and the `focus` bed (`focus-1`): `skills-search-seo-agents-39b19945.mp4`, 56.30 s, -16.1 LUFS, -1.9 dBTP, LRA 5.5 LU, 0 decode errors, 0 failing checks; with `focus-2` mixed into a scratch file the sound checks pass too. Captions en, de, zh, hu, 13 cues, each at most two lines of 42 columns. Not seeded.
+
+Review loop: largest brightness step within 0.1 s -25.5 at 27.83 s (no flash); no still stretch without voice; no silence at the end; first and last frame in `reviews/skills-search-seo-agents/f5/`.
+
+**Blind test with captions (case-g4).** Prompt:
+
+```text
+You are shown a short video as ten still frames, evenly spread over its length, plus the text of its captions. That is all you get: do not open, list or search any other file, and do not use the web.
+
+Frames: 10 files in the folder ~/lab-backups/2026-12-05/f5-blind/case-g4/ named frameNN_tSSSs.jpg (NN = order, SSS = second in the video): frame01_t002s.jpg, frame02_t008s.jpg, frame03_t014s.jpg, frame04_t019s.jpg, frame05_t025s.jpg, frame06_t030s.jpg, frame07_t036s.jpg, frame08_t042s.jpg, frame09_t047s.jpg, frame10_t053s.jpg. Open each with the Read tool, in order; if a name does not exist, skip it and say so (do not list the folder). The video is 56 seconds long.
+
+Captions ([m:ss] = when the caption appears):
+[0:00] A site has to be found three ways now:
+[0:02] by search engines, by its own search and by AI agents.
+[0:07] Four skills cover all three.
+[0:11] For search engines:
+[0:13] sitemaps, canonical URLs, hreflang and meta tags,
+[0:18] starting where the symptom shows.
+[0:23] Structured data is built from the records that render the page.
+[0:27] The schema check found one error; now none.
+[0:33] For your own search:
+[0:34] Apache Solr, from indexing and facets to finding why a queue is stuck.
+[0:42] For agents: forms become typed WebMCP tools.
+[0:47] Chrome runs the tool and fills the form; a person sends it.
+[0:52] Open source. Clone the skills, and help us improve them.
+
+Answer in this form, in your own words:
+1. What is the product?
+2. Who is it for?
+3. What does one get from it?
+4. List anything on screen you could not read or understand, or that did not make sense to you, each with the frame's second.
+```
+
+Answer, verbatim:
+
+> 1. **What is the product?** It is a set of four open-source skills for an AI coding agent. The frames show Claude Code, and labels like "typo3-seo" and "typo3-structured-data". The skills work on TYPO3 websites and cover how a site gets found. One handles search-engine basics: sitemaps, canonical and hreflang links, and meta tags. One builds structured data (schema.org JSON-LD) and checks it. One looks after the site's own Apache Solr search. One turns web forms into typed WebMCP tools that AI agents in Chrome can use.
+>
+> 2. **Who is it for?** TYPO3 developers, integrators and agencies who run TYPO3 sites. They should be comfortable with a terminal and with an AI coding assistant. They want their sites to be found by Google, by their own search, and by AI agents.
+>
+> 3. **What does one get from it?** You ask in plain words, for example "Check our language versions for Google", "Add structured data to the news pages", "Why is our search queue not empty?" or "Let agents use our contact form". The agent then does concrete, checkable work:
+>    - It checks canonical and hreflang links and the sitemap.
+>    - It builds JSON-LD and validates it against schema.org. The video shows the result going from 1 error to 0.
+>    - It finds Solr index-queue problems with database queries and a config check.
+>    - It exposes a contact form as an agent tool. The tool fills in the form but leaves the consent box unticked and does not send, so a person still reviews and sends it.
+>
+>    The skills are free to clone and improve.
+>
+> 4. **What I could not read or understand:**
+>    - **2s:** The frame is a dimmed, greyed-out blog post about a spring picnic. It's only an intro shot, and it isn't clear what it has to do with SEO.
+>    - **14s:** English and German versions of the blog are faded over each other, so the text is doubled and mostly unreadable. I can guess it means "language versions", but I can't read what is being compared.
+>    - **25s:** The label says "typo3-structured-data · Structured data", but the screen shows a TYPO3 changelog page about deprecating the "Lowlevel DatabaseIntegrityCheck class". That has nothing to do with structured data or news pages. It looks like the wrong page was captured.
+>    - **30s:** The header names a different project ("film-skills-search-seo-agents") from the other frames ("webconsulting-typo3-lab"). The error it fixes is dateModified being one second before datePublished, which looks like a minor timing glitch rather than a convincing example. The command paths are partly cut off ("/tmp/f1-art.html", "article-after.html").
+>    - **36s:** The table columns don't line up with their headers. The highlighted row "pages 294 13 1" is hard to map to items, never_indexed and with_errors. The frame doesn't say why the queue is stuck: it ends with "solr_enabled_read: false" for a site called "agent-nexus" and never explains the link.
+>    - **42s:** This frame is very dark and dimmed. The contact form is unstyled plain HTML in a serif font, which looks unfinished, and the message text is cut off mid-sentence ("price list for").
+>    - **47s:** "Desiderio support" in the form message is a name I don't know. The tool list is cut short with "…", so I can't see the typed fields.
+>    - **53s:** The screen is an empty terminal with only a "$" prompt. The caption says "Clone the skills", but no repository name, URL or clone command is shown, so a viewer doesn't know where to get them.
+>    - **Throughout:** Only two of the four skill names are ever shown (typo3-seo and typo3-structured-data). The Solr and WebMCP skills are never named on screen.
+>
+> All ten frames existed and were viewed.
+
+**Grade: pass.** In one sentence: Four skills that make a TYPO3 site findable by search engines (canonical, hreflang, sitemap), by its own Solr search and by browser agents through WebMCP, with consent and sending left to a person.
+
+**Pictures only (case-g4).** The same frames, no captions, another fresh subagent. Prompt:
+
+```text
+You are shown a short video as ten still frames, evenly spread over its length. There is no sound and there are no captions: the pictures are all you get. Do not open, list or search any other file, and do not use the web.
+
+Frames: 10 files in the folder ~/lab-backups/2026-12-05/f5-blind/case-g4/ named frameNN_tSSSs.jpg (NN = order, SSS = second in the video): frame01_t002s.jpg, frame02_t008s.jpg, frame03_t014s.jpg, frame04_t019s.jpg, frame05_t025s.jpg, frame06_t030s.jpg, frame07_t036s.jpg, frame08_t042s.jpg, frame09_t047s.jpg, frame10_t053s.jpg. Open each with the Read tool, in order; if a name does not exist, skip it and say so (do not list the folder). The video is 56 seconds long.
+
+Answer in this form, in your own words:
+1. For each frame (by its second): what does it show, and what has happened or been achieved at that point? If you cannot tell from the picture, say "cannot tell" and why.
+2. In two or three sentences: what happens in the video as a whole?
+```
+
+Answer, verbatim:
+
+> All ten frames were there and I opened each in order. None was missing.
+>
+> **1. Frame by frame**
+>
+> - **2 s**: A blog page called "Blog classico", showing an article titled "A spring picnic: a packing list" (May 11, 2026). It has a picnic-basket photo, a "Recent posts" sidebar, categories and tags. The picture is dimmed, so the video is fading in. Nothing has been done yet; this is the opening shot of the site.
+> - **8 s**: The same article, now at full brightness. Still just the starting point: the website the video is about.
+> - **14 s**: A new section starts. A prompt reads "Check our language versions for Google." and a label in the corner says "typo3-seo · Language versions". The blog's start page cross-fades between English ("Sowing herbs on the balcony") and German ("Kräuter auf dem Balkon aussäen"), with the language switch set to EN. So far it only shows that the site exists in more than one language.
+> - **19 s**: Same task, now as terminal output labelled "Claude Code … read-only". A curl of the English blog page returns a canonical tag and hreflang alternates for de-DE, en-US, zh-CN and x-default. A second curl shows the blog sitemap.xml answering 200 with XML. Result: the language versions are correctly announced to search engines, and the sitemap is reachable.
+> - **25 s**: A new task: "Add structured data to the news pages.", labelled "typo3-structured-data · Structured data". The screen shows a TYPO3-branded page, "Lowlevel DatabaseIntegrityCheck class", a changelog-style entry dated 12/05/2026 about a class deprecated in TYPO3 14.3. It is probably one of the news pages the task is about. **Cannot tell** whether any structured data has been added yet, because this frame only shows the page.
+> - **30 s**: The same task in a terminal, checked against schema.org 30.1. The first check of the page's JSON-LD finds 1 error (dateModified is earlier than datePublished, by one second) and 1 note (no image, which Google recommends for articles). A second check, of a fixed version, gives "0 error(s), 1 note(s)", and that line is highlighted. Result: the structured data now passes, and only the image recommendation is left.
+> - **36 s**: A new question: "Why is our search queue not empty?", run read-only. Database queries on the Solr index queue show 294 page items, 13 never indexed and 1 with an error; that row is highlighted. News and skill items are fully indexed. Split by site root, root 1400 holds 12 never-indexed pages and root 15 holds 1 page that has an error. A grep shows `solr_enabled_read: false` in the agent-nexus site configuration. Result: the cause is found. Most of the backlog belongs to a site whose Solr indexing is switched off, plus one page that fails.
+> - **42 s**: A new prompt is being typed: "Let agents use our contact form." Behind it, dimmed, is a plain contact form already filled in: name "Alex Example", email alex@example.org, and a message beginning "Please send me the price list for…". The consent box is not ticked. This is the setup, and I **cannot tell** from this frame alone who filled in the form.
+> - **47 s**: The same task, labelled "Chrome 158 · WebMCP testing". In the browser, `getTools()` lists a tool called `prepare_contact_message`. It fills in name, email and message but deliberately does not tick consent or send, so the visitor reviews and sends. The form state afterwards shows the three fields filled ("…price list for Desiderio support.") and `consentChecked: false`. Result: an agent can fill in the form through WebMCP, and sending stays with the human.
+> - **53 s**: An empty black terminal with only a `$` prompt and a cursor. This is the closing frame. **Cannot tell** whether anything else follows, because nothing is shown.
+>
+> **2. The video as a whole**
+>
+> The video starts on a TYPO3 blog site. It then runs through four short tasks, each opened by a one-line request: checking the language versions for Google (hreflang and sitemap), fixing the news pages' structured data until it shows zero errors, finding out why the search index queue is not empty (mostly a site with Solr turned off), and letting browser agents fill in the contact form via WebMCP without sending it. Each task ends on terminal or browser output that shows the result. The video closes on an empty terminal.
+
+| beat | read from the pictures |
+|---|---|
+| 2 Language versions | yes: "the language versions are correctly announced to search engines" |
+| 3 Structured data | yes: "the structured data now passes" |
+| 4 Site search | yes: "the cause is found. Most of the backlog belongs to a site whose Solr indexing is switched off" |
+| 5 Forms for agents | yes: "an agent can fill in the form through WebMCP, and sending stays with the human" |
+
+**Result: 4 of 4, pass.**
+
+**Changed:** First render with all six takes, the lab blog opening and the ask "Why is our search queue not empty?" (planning thread). Caption rule (part C): line 4 no longer leaves "Apache Solr," as a 1-second cue of its own: "For your own search:" / "Apache Solr, from indexing and facets to finding why a queue is stuck."
+
+**Still weak:** The captioned tester read beat 3's first picture (a news article from the TYPO3 changelog, the record the JSON-LD is built from) as "the wrong page", and the cross-fade of the English and German blog (14 s) as unreadable.
+
+**Takes:** none to record again.
+
+### skills-accessibility
+
+Rendered with every take (6 of 6) and the `focus` bed (`focus-1`): `skills-accessibility-0f537470.mp4`, 48.73 s, -16.1 LUFS, -1.8 dBTP, LRA 5.5 LU, 0 decode errors, 0 failing checks; with `focus-2` mixed into a scratch file the sound checks pass too. Captions en, de, zh, hu, 12 cues, each at most two lines of 42 columns. Not seeded.
+
+Review loop: largest brightness step within 0.1 s -33.5 at 35.27 s (no flash); no still stretch without voice; no silence at the end; first and last frame in `reviews/skills-accessibility/f5/`.
+
+**Blind test with captions (case-a6).** Prompt:
+
+```text
+You are shown a short video as ten still frames, evenly spread over its length, plus the text of its captions. That is all you get: do not open, list or search any other file, and do not use the web.
+
+Frames: 10 files in the folder ~/lab-backups/2026-12-05/f5-blind/case-a6/ named frameNN_tSSSs.jpg (NN = order, SSS = second in the video): frame01_t002s.jpg, frame02_t007s.jpg, frame03_t012s.jpg, frame04_t017s.jpg, frame05_t021s.jpg, frame06_t026s.jpg, frame07_t031s.jpg, frame08_t036s.jpg, frame09_t041s.jpg, frame10_t046s.jpg. Open each with the Read tool, in order; if a name does not exist, skip it and say so (do not list the folder). The video is 49 seconds long.
+
+Captions ([m:ss] = when the caption appears):
+[0:00] An accessibility report is useful
+[0:02] when every finding names the template that causes it.
+[0:06] Three skills get your coding agent there.
+[0:10] The scan runs Playwright and axe-core on real pages
+[0:14] and checks every template by file and line.
+[0:19] The fix happens at the source:
+[0:21] a clipped focus ring on image buttons now shows at five to one.
+[0:27] And it lists what only a person can verify:
+[0:31] alt texts, the keyboard, a screen reader.
+[0:37] WCAG 2.2 AA, traced to the source,
+[0:42] with a statement drafted in German for this site.
+[0:45] Open source: clone the skills.
+
+Answer in this form, in your own words:
+1. What is the product?
+2. Who is it for?
+3. What does one get from it?
+4. List anything on screen you could not read or understand, or that did not make sense to you, each with the frame's second.
+```
+
+Answer, verbatim:
+
+> 1. **What is the product?**
+> A set of three open-source skills for AI coding agents, meant to make a TYPO3 site accessible. One skill is named on screen: `typo3-wcag22-aa-agentic`. A second name, `typo3-accessibility`, shows up only inside a code comment. The skills do four things:
+>    - They run an automated check of real pages with Playwright and axe-core.
+>    - They also check the template files directly and give the file and line number behind each finding, e.g. `Input.fluid.html:21`.
+>    - They fix problems in the source code. The example is a CSS change so the keyboard focus outline on image buttons is no longer cut off.
+>    - They list the checks only a person can do, and draft an accessibility statement in German.
+>
+>    The target is WCAG 2.2 AA.
+>
+> 2. **Who is it for?**
+> Developers who build site-package frontends for TYPO3 v14 and use an AI coding agent. The agents named are Claude Code, Codex, Cursor and Gemini. It is probably also useful for teams that need to publish an accessibility statement in Germany or Austria.
+>
+> 3. **What does one get from it?**
+>    - An accessibility report where each finding points to the template file and line that causes it.
+>    - Fixes made in the source code rather than patched on top.
+>    - A checklist of what still needs a person: alt texts, keyboard use, a screen reader test, how to treat PDFs, videos, maps and embedded content from other providers, and legal sign-off.
+>    - A draft accessibility statement ("Erklärung zur Barrierefreiheit") that states how far the site meets the standard.
+>    - All of it as files you can clone.
+>
+> 4. **Things I could not read, understand, or that did not make sense**
+>    - **2s:** The title says only "Accessibility". The product name does not appear until 12s, and the opening never says these are skills.
+>    - **7s and 17s:** The report shows "Axe issue types: 0" and "Axe occurrences: 0" next to "Template/static findings: 127". So the check on real pages found nothing and every finding came from reading the templates. That is not explained, and "127" sounds alarming with no context.
+>    - **12s:** All five tests are marked "passed", yet the report has 127 findings. Not clear how the two fit together.
+>    - **17s and 41s:** The page is called "Film scratch page" and the address is example.org. It looks like an internal test page, not a real site. The small header line at the top of the report is cut off and I could not read it.
+>    - **21s:**
+>      - The caption says the focus ring "now shows at five to one", but the code only changes the outline from 2px to 3px and the offset from 2px to -3px. No contrast ratio is shown, so "five to one" is not backed up on screen.
+>      - The finding shown earlier was a form input label problem in a template, but the fix shown is a lightbox CSS file. The fix is not for the finding we saw.
+>      - "typo3-accessibility: 3px" in the code comment looks like another skill name, but it is not explained.
+>      - "Desiderio @ e0537cd9" in the header is not explained.
+>    - **26s:** An empty prompt while the caption says "it lists what only a person can verify". Nothing is shown at that point.
+>    - **31s:**
+>      - The review list is in German. The caption covers the first three items. The last two (classify PDFs, videos, maps and embedded content from other providers; approve the legal wording and publication status) are not translated, so a non-German viewer misses them.
+>      - The top of the panel is partly cut off.
+>    - **36s:** Only a half-typed prompt ("Draft the accessibility").
+>    - **41s:**
+>      - The statement is all in German. Non-German viewers cannot tell that "teilweise vereinbar" means "partially compliant".
+>      - The top line is cut off.
+>    - **46s:** "git clone" with no address. I cannot tell where to get the skills.
+>    - **Overall:** The video says "three skills", but I could only identify one name clearly, possibly two. The third is never shown.
+>
+> All ten frames were there; none were missing.
+
+**Grade: pass.** In one sentence: Three open-source skills for TYPO3 v14 sitepackage developers that scan pages against WCAG 2.2 AA, trace each finding to its template file and line, fix at the source and draft a German statement.
+
+**Pictures only (case-a6).** The same frames, no captions, another fresh subagent. Prompt:
+
+```text
+You are shown a short video as ten still frames, evenly spread over its length. There is no sound and there are no captions: the pictures are all you get. Do not open, list or search any other file, and do not use the web.
+
+Frames: 10 files in the folder ~/lab-backups/2026-12-05/f5-blind/case-a6/ named frameNN_tSSSs.jpg (NN = order, SSS = second in the video): frame01_t002s.jpg, frame02_t007s.jpg, frame03_t012s.jpg, frame04_t017s.jpg, frame05_t021s.jpg, frame06_t026s.jpg, frame07_t031s.jpg, frame08_t036s.jpg, frame09_t041s.jpg, frame10_t046s.jpg. Open each with the Read tool, in order; if a name does not exist, skip it and say so (do not list the folder). The video is 49 seconds long.
+
+Answer in this form, in your own words:
+1. For each frame (by its second): what does it show, and what has happened or been achieved at that point? If you cannot tell from the picture, say "cannot tell" and why.
+2. In two or three sentences: what happens in the video as a whole?
+```
+
+Answer, verbatim:
+
+> All ten frames were there and I opened each one in order.
+>
+> **1. Frame by frame**
+>
+> - **2 s:** A title card reading "Accessibility", with the subtitle "For developers who build sitepackage frontends for TYPO3 v14." and "Claude Code · Codex · Cursor · Gemini". A blurred, greyed-out accessibility report sits behind it. Nothing has happened yet. This frame only introduces the topic and who it is for.
+> - **7 s:** The report from behind the title, now readable and full-screen. It was generated on 2026-12-05 at 17:06 UTC. The summary says 5 URLs and 5 page states were scanned, with 0 axe issue types, 0 axe occurrences and 127 template/static findings. The first finding is a warning: the Desiderio `Input.fluid.html` template, line 21, seems to rely on a placeholder instead of a proper label. So a scan has already run, and the report says the rendered pages are clean but the templates have findings. This looks like a preview or transition shot. It has no header bar and no prompt.
+> - **12 s:** The prompt "Which template causes each finding?" with the label "typo3-wcag22-aa-agentic · Scan and trace". The terminal shows `bash scripts/run-a11y.sh` running 5 Playwright tests in Chromium. Each is a WCAG 2.2 AA automated scan of one page: `/`, `/resources/`, `/ai/agentic-skills/`, `/content-types/content-editorial/` and `/content-types/navigation-wayfinding/`. All 5 passed in 1.2 minutes. The automated page scans are done and none failed.
+> - **17 s:** The same prompt, now over the rendered `report.md`, titled "Accessibility report: Film scratch page". The same figures appear, and the Input template warning is highlighted. The scan has been tied to a specific template file and line, which answers "which template causes it".
+> - **21 s:** The prompt "Fix the missing focus styles." over a code diff to `16-lightbox.css` in Desiderio, labelled "scratch TYPO3 14.3.12". The `.d-lightbox:focus-visible` outline changes from 2px with a +2px offset to 3px with a −3px offset. A new comment explains why: the containers clip their overflow, so the outer outline was cut off and keyboard focus could not be seen. Drawing it inside the button fixes that. A focus-visibility fix has been made in the CSS. The picture does not show whether it was tested afterwards.
+> - **26 s:** An empty dark screen with an empty prompt box and a cursor. Cannot tell what is happening. Nothing has been typed yet, so this is most likely the pause before the next request.
+> - **31 s:** The prompt "What can only a person check?" over the "Required human review" section of `report.md`, noted as German, the skill's default. The items are: check alt texts for meaning, check keyboard use of the main and mobile navigation, search and forms, run a screen-reader smoke test with VoiceOver or NVDA, classify PDFs, videos, maps and third-party embeds, and approve the legal wording, scope and publication status. The first three are highlighted. The report has separated out the checks that automation cannot do and a person must.
+> - **36 s:** A dark screen with "Draft the accessibility" being typed into the prompt. The next request is being entered. Nothing has been produced yet.
+> - **41 s:** The prompt "Draft the accessibility statement." over `accessibility-statement-draft.de.md`. It is a German "Erklärung zur Barrierefreiheit — Entwurf" (accessibility statement, draft) for the "Film scratch page" at example.org/scratch, aiming at WCAG 2.2 AA. The status section says the site is "teilweise vereinbar" (partially compliant), pending a final review. It names its basis as automated testing with Playwright and axe-core plus static checks of the Fluid templates, SCSS and JavaScript. A draft statement has been produced, and it is openly marked as partial and provisional.
+> - **46 s:** A dark screen with `$ git clone ` typed and a cursor. No address follows yet. Cannot tell what is being cloned. It looks like the closing call to action to get the skill.
+>
+> **2. The video as a whole**
+>
+> The video shows an AI accessibility skill for TYPO3 v14 sitepackage frontends, apparently called "typo3-wcag22-aa-agentic". It runs automated WCAG 2.2 AA scans on five pages and traces the findings back to template files. Then it fixes a focus outline that was being clipped, lists the checks only a person can do, and drafts a German accessibility statement that honestly says "partially compliant". It ends on a `git clone` prompt, which suggests an invitation to install the skill.
+
+| beat | read from the pictures |
+|---|---|
+| 2 Scan and trace | yes: "tied to a specific template file and line" |
+| 3 Fixed at the source | yes: "a focus-visibility fix has been made in the CSS" |
+| 4 What a person checks | yes |
+| 5 A drafted statement | yes: "openly marked as partial and provisional" |
+
+**Result: 4 of 4, pass.**
+
+**Changed:** Nothing (F3 round 3 re-ran the scan: 5 of 5 pages, 5 states; the opening uses the new report).
+
+**Still weak:** "five to one" is in beat 3's second picture, not in the diff the tester saw; checklist and statement are German (the skill's only output).
+
+**Takes:** none to record again.
+
+### skills-content-modelling
+
+Rendered with every take (6 of 6) and the `focus` bed (`focus-1`): `skills-content-modelling-917e9bcb.mp4`, 56.60 s, -16.1 LUFS, -1.9 dBTP, LRA 4.6 LU, 0 decode errors, 0 failing checks; with `focus-2` mixed into a scratch file the sound checks pass too. Captions en, de, zh, hu, 13 cues, each at most two lines of 42 columns. Not seeded.
+
+Review loop: largest brightness step within 0.1 s 31.8 at 19.73 s (no flash); no still stretch without voice; no silence at the end; first and last frame in `reviews/skills-content-modelling/f5/`.
+
+**Blind test with captions (case-m2).** Prompt:
+
+```text
+You are shown a short video as ten still frames, evenly spread over its length, plus the text of its captions. That is all you get: do not open, list or search any other file, and do not use the web.
+
+Frames: 10 files in the folder ~/lab-backups/2026-12-05/f5-blind/case-m2/ named frameNN_tSSSs.jpg (NN = order, SSS = second in the video): frame01_t002s.jpg, frame02_t008s.jpg, frame03_t014s.jpg, frame04_t019s.jpg, frame05_t025s.jpg, frame06_t031s.jpg, frame07_t036s.jpg, frame08_t042s.jpg, frame09_t048s.jpg, frame10_t053s.jpg. Open each with the Read tool, in order; if a name does not exist, skip it and say so (do not list the folder). The video is 57 seconds long.
+
+Captions ([m:ss] = when the caption appears):
+[0:00] New content types, imported records and translations,
+[0:04] and not one broken relation:
+[0:06] four skills for the data side of TYPO3 version 14.
+[0:13] Ask for a teaser element.
+[0:15] The agent defines it in one config file,
+[0:18] and it is in the editor's wizard at once.
+[0:23] 576 pages from a spreadsheet go through the DataHandler,
+[0:28] so the reference index and the page tree stay right.
+[0:34] It fixes labels and XLIFF files:
+[0:37] real labels instead of field names, and no duplicate ids.
+[0:43] And it tags a news archive too large to tag by hand:
+[0:47] 1,251 of 1,255 articles.
+[0:52] Open source. Clone the skills, and help us improve them.
+
+Answer in this form, in your own words:
+1. What is the product?
+2. Who is it for?
+3. What does one get from it?
+4. List anything on screen you could not read or understand, or that did not make sense to you, each with the frame's second.
+```
+
+Answer, verbatim:
+
+> All ten frames were there and I opened each one in order.
+>
+> **1. What is the product?**
+> A set of four open-source "skills" for an AI coding agent working on TYPO3 version 14. The frames show the agent is Claude Code. They cover the data side of a TYPO3 site: defining content types, importing records, fixing labels and translation files, and tagging content in bulk. Only two skills are named on screen: `typo3-content-blocks` and `typo3-datahandler`.
+>
+> **2. Who is it for?**
+> TYPO3 developers and integrators who use an AI agent. It suits people who build content elements, migrate data into TYPO3 or clean up an existing site, and who want that done the proper TYPO3 way.
+>
+> **3. What does one get from it?**
+> - You ask for a content element, for example a teaser with a headline, an image and a link. The agent writes one config file, and the element appears straight away in the editor's "new content" wizard.
+> - Large imports, such as hundreds of pages from a spreadsheet, go through TYPO3's own DataHandler. The page tree and the reference index stay consistent, and the run reports 0 errors.
+> - Editors see proper field labels instead of raw field names, and the XLIFF files have no duplicate ids.
+> - Bulk work too big to do by hand gets done, such as tagging a news archive of about 1,250 articles.
+> - It is open source, so you can clone the skills and help improve them.
+>
+> **4. Things I could not read or understand, or that did not make sense**
+> - **2s:** The whole backend screenshot is dimmed, as if a grey layer covers it. The site is called "Film run", which I did not understand.
+> - **14s:** The config file has "…" in several places, so it is not shown whole. "useExistingField: true" is not explained.
+> - **19s:** The new Teaser's description in the wizard reads "Description for Content Element film/teaser". That looks like unfinished placeholder text. The screenshot is also greyed. "scratch TYPO3" in the corner is unclear.
+> - **25s:** The tree shows countries and Austrian states, but no cities, so it does not clearly show the spreadsheet import. The last row at the bottom is cut off.
+> - **31s:**
+>   - The log says "read 490 rows" but "created 576 pages", and the gap is not explained. The per-country counts do add up to 576.
+>   - The reference index check ends with a "[WARNING] … Updates: 3". That seems to contradict "the reference index stays right".
+>   - The progress bar shows as an empty "[]".
+>   - The command lines are faint grey and hard to read.
+>   - "GeoNames cities, CC BY 4.0" appears without context.
+> - **36s:** This frame shows only the problem: the raw field names "image", "link" and "link_text". None of my frames shows the fixed state with real labels, and no XLIFF file or duplicate id is visible. "labels.xlf of the kickstart" is unclear, because "kickstart" is never explained.
+> - **42s:** The frame is almost empty, with only "Tag" being typed in a black screen.
+> - **48s:**
+>   - The green line says "[OK] Tagged 1255 news", but the table shows "unmatched (0 tags) 4". The caption says 1,251 of 1,255. So the OK line overstates the result.
+>   - The terms "Storage PID", "p25/p75", "MM rows" and "filmsite:" are jargon or unexplained.
+>   - The flags "--reset --force" sound risky, and nothing explains them.
+> - **53s:** There is only an empty "$" prompt. The caption says "Clone the skills", but no repository name or link is visible, so a viewer would not know where to get them.
+> - **Overall:** The caption promises four skills, but only two skill names appear in the frames (14s, 25s). The label and tagging scenes name no skill.
+
+**Grade: pass.** In one sentence: Four skills for the data side of TYPO3 v14: content types from one config file, imports through the DataHandler (576 pages, 0 errors), real labels and clean XLIFF, a tagged news archive.
+
+**Pictures only (case-m2).** The same frames, no captions, another fresh subagent. Prompt:
+
+```text
+You are shown a short video as ten still frames, evenly spread over its length. There is no sound and there are no captions: the pictures are all you get. Do not open, list or search any other file, and do not use the web.
+
+Frames: 10 files in the folder ~/lab-backups/2026-12-05/f5-blind/case-m2/ named frameNN_tSSSs.jpg (NN = order, SSS = second in the video): frame01_t002s.jpg, frame02_t008s.jpg, frame03_t014s.jpg, frame04_t019s.jpg, frame05_t025s.jpg, frame06_t031s.jpg, frame07_t036s.jpg, frame08_t042s.jpg, frame09_t048s.jpg, frame10_t053s.jpg. Open each with the Read tool, in order; if a name does not exist, skip it and say so (do not list the folder). The video is 57 seconds long.
+
+Answer in this form, in your own words:
+1. For each frame (by its second): what does it show, and what has happened or been achieved at that point? If you cannot tell from the picture, say "cannot tell" and why.
+2. In two or three sentences: what happens in the video as a whole?
+```
+
+Answer, verbatim:
+
+> All ten frames were there and opened.
+>
+> **1. Frame by frame**
+>
+> - **2 s:** The backend of a TYPO3 14.3.12 site called "Film run", shown dimmed as if fading in. The Layout module is open on the page "Home". Its "Normal" column holds one content element, "Teaser" ("Film teaser: a headline, an image and a link"), with a test-card image and the link text "Read the story". Nothing has been done yet. This is the starting point, or a preview of the result.
+> - **8 s:** The same backend screen, now at full brightness and slightly zoomed. It still shows the finished teaser element on Home. I cannot tell whether anything new has happened since 2 s, because the screen is the same.
+> - **14 s:** A prompt reads "A teaser: headline, image and link.", labelled "typo3-content-blocks · One config file". Below it is a YAML definition named `film/teaser` with the fields header (an existing field), image (File), link (Link) and link_text (Text). The teaser content type has been defined in one config file.
+> - **19 s:** The same prompt, labelled "scratch TYPO3 14.3.12 · New Page Content". It shows TYPO3's new-content picker, where "Teaser" ("Description for Content Element film/teaser") is listed under "Typical page content". The new content type is registered and editors can choose it. Its description is still the generic default text.
+> - **25 s:** A new prompt reads "Build a page tree from this spreadsheet.", labelled "typo3-datahandler · A page tree". A page tree shows countries (Czechia, Switzerland, Austria), with Austria expanded into its regions (Vorarlberg, Salzburg, Carinthia, Upper Austria, Styria, Lower Austria). A nested page tree now exists in the backend.
+> - **31 s:** The same prompt, labelled "Claude Code · scratch TYPO3 · GeoNames cities, CC BY 4.0". A terminal shows an import script reading 490 rows from cities.csv and creating pages for six countries. The highlighted line reads "created 576 pages, DataHandler errors: 0". A reference index update follows (577/577, 100%). The import has finished with no errors.
+> - **36 s:** A prompt reads "Editors see raw field names.", labelled "Teaser · labels.xlf of the kickstart". It shows the teaser's editing form, whose fields are labelled with the raw identifiers "image", "link" and "link_text". The fields hold f3-teaser-photo.jpg, https://typo3.org/ and "Read the story". This frame points out a problem: the editor sees technical field names instead of readable labels. I cannot tell whether a fix is shown later, because no later frame returns to this form.
+> - **42 s:** An almost empty dark screen with "Tag" being typed into the prompt field. This is a transition into the next task, so nothing has been achieved yet.
+> - **48 s:** The prompt reads "Tag our news archive.", labelled "Claude Code · scratch TYPO3 · 1,255 news". A terminal runs `filmsite:news:assign-tags --reset --force`, which creates 55 tags through DataHandler and loads 1255 news items. A highlighted statistics box shows a median of 5 tags per item, a maximum of 10, an average of 5.12 and 4 items left without tags. It ends with "[OK] Tagged 1255 news with 6422 MM rows." The news archive has been tagged.
+> - **53 s:** A black screen with only an empty shell prompt (`$`) and a cursor. This looks like the closing or a transition to something further. I cannot tell what follows, because nothing has been typed.
+>
+> **2. The whole video**
+>
+> The video is a short showcase of an AI assistant (Claude Code, with TYPO3 skills) doing several tasks on a test TYPO3 14 site, one after another. Each task starts from a one-line request in plain language. A teaser content element is built from a single config file and appears in the backend. A spreadsheet of cities becomes a page tree of 576 pages with no errors. Raw field names in the editing form are pointed out as a problem. A news archive of 1,255 items is tagged automatically. The video shows each result as proof that the request was carried out, then ends on an empty prompt.
+
+| beat | read from the pictures |
+|---|---|
+| 2 One config file | yes |
+| 3 A page tree | yes: "the import has finished with no errors" |
+| 4 Labels, not field names | no: the sampled frame is the "before" form; "I cannot tell whether a fix is shown later" |
+| 5 A tagged archive | yes |
+
+**Result: 3 of 4, pass.**
+
+**Changed:** Nothing (new pictures from F3 round 3: the wizard and the page module).
+
+**Still weak:** Beat 4: the labelled form follows the raw one by about a second; the sampled frame catches the raw one (as in round 1). Showing the labelled form first would put the result before its problem; left as it is.
+
+**Takes:** none to record again.
+
+### skills-design-system
+
+Rendered with every take (6 of 6) and the `focus` bed (`focus-1`): `skills-design-system-79c66abe.mp4`, 55.20 s, -16 LUFS, -1.8 dBTP, LRA 5.2 LU, 0 decode errors, 0 failing checks; with `focus-2` mixed into a scratch file the sound checks pass too. Captions en, de, zh, hu, 11 cues, each at most two lines of 42 columns. Not seeded.
+
+Review loop: largest brightness step within 0.1 s -27.2 at 25.17 s (no flash); no still stretch without voice; no silence at the end; first and last frame in `reviews/skills-design-system/f5/`.
+
+**Blind test with captions (case-d9).** Prompt:
+
+```text
+You are shown a short video as ten still frames, evenly spread over its length, plus the text of its captions. That is all you get: do not open, list or search any other file, and do not use the web.
+
+Frames: 10 files in the folder ~/lab-backups/2026-12-05/f5-blind/case-d9/ named frameNN_tSSSs.jpg (NN = order, SSS = second in the video): frame01_t002s.jpg, frame02_t008s.jpg, frame03_t013s.jpg, frame04_t019s.jpg, frame05_t024s.jpg, frame06_t030s.jpg, frame07_t035s.jpg, frame08_t041s.jpg, frame09_t046s.jpg, frame10_t052s.jpg. Open each with the Read tool, in order; if a name does not exist, skip it and say so (do not list the folder). The video is 55 seconds long.
+
+Captions ([m:ss] = when the caption appears):
+[0:00] A design system only helps when it reaches the content elements.
+[0:04] These four skills take it there.
+[0:08] All 244 elements run on semantic tokens, not one raw colour.
+[0:15] Switch the preset or go dark: every element follows.
+[0:21] The agent builds a living style-guide page in your site,
+[0:25] with design.md, tokens.json and a one-page PDF.
+[0:32] It sets up Vite for the sitepackage,
+[0:35] because TYPO3 version 14 no longer bundles frontend assets itself.
+[0:42] And it redraws extension icons in the version 14 line style,
+[0:47] visible in light and in dark mode.
+[0:50] Open source. Clone the skills, and help us improve them.
+
+Answer in this form, in your own words:
+1. What is the product?
+2. Who is it for?
+3. What does one get from it?
+4. List anything on screen you could not read or understand, or that did not make sense to you, each with the frame's second.
+```
+
+Answer, verbatim:
+
+> All ten frames were there and I opened each one.
+>
+> **1. What is the product?**
+> A set of four open-source "skills" for AI coding agents, used on TYPO3 sites. They are built around Desiderio, which looks like a TYPO3 package of content elements styled with shadcn. The skills do four jobs:
+> - Check that the content elements use design tokens and no hard-coded colours.
+> - Build a style-guide page for the site, with a design.md file, a tokens.json file and a one-page PDF.
+> - Set up a Vite frontend build for the site package.
+> - Redraw extension icons so they work in light and dark mode.
+>
+> **2. Who is it for?**
+> Frontend developers and agencies who build TYPO3 version 14 sites and want their design system carried through to the content elements. The opening overlay names the agents it works with: Claude Code, Codex, Cursor and Gemini.
+>
+> **3. What does one get from it?**
+> - Proof that all 244 elements use semantic tokens. The audit shows 0 colour literals.
+> - Themes and dark mode that apply to every element.
+> - A style-guide page in the site, plus the design.md, tokens.json and a one-page A4 PDF.
+> - A working Vite build whose files the site serves.
+> - Extension icons that show up in light and dark mode.
+> - All of it is open source to clone and improve.
+>
+> **4. What I could not read or understand, or that did not make sense**
+> - **2s:** The title overlay ("Design system and frontend", "For frontend developers who bri… design system into…") sits on top of a washed-out pricing page and is partly hidden. I could not read the full subtitle. A pricing page with €590 to €4,900 plans is also an odd first picture for a film about free, open-source skills.
+> - **13s:** The audit shows `templatesWithCollectionIssues: 27` and `templatesWithUndeclaredTopFields: 227`. Nothing explains these non-zero numbers, and they look like problems next to the "all clean" message. The paths (`_skills-f3`, `film-runs`) and the hash `e0537cd9` look like internal working names.
+> - **19s:** The caption says "switch the preset or go dark", but the frame shows only a dark pricing page. No switch is shown, and no second preset. The buttons at the bottom are cut off.
+> - **24s:** The style guide says "one theme", which seems to contradict switching presets. "Steps present in the implementation (audited_existing)" is jargon that I did not understand.
+> - **30s:** The second command is cut off on the right. The PDF itself is never shown, only its file size.
+> - **35s:** The command is cut off. The site address changes from `webconsulting-typo3-lab.ddev.site` to `film-skills-design-system.ddev.site` with no explanation. I cannot check the caption's claim that TYPO3 14 no longer bundles frontend assets.
+> - **41s:** The screen is almost empty, just a prompt and a cursor, while the caption introduces the icon skill. Nothing is shown.
+> - **46s:** Only the "after" icons appear, with no "before" for comparison. I could not tell what "version 14 line style" means from this picture. The bottom half of the panel is empty white.
+> - **52s:** Only "git clo" has been typed, so no repository address is visible. A viewer would not know where to get the skills.
+> - **Overall:** The film says "four skills" but never names them all. Only `typo3-shadcn-content-elements` appears on screen.
+
+**Grade: pass.** In one sentence: Four skills that carry a design system into TYPO3 v14 content elements: 0 colour literals in 244 elements, a style-guide page with design.md, tokens.json and a PDF, a Vite build, icons for light and dark.
+
+**Pictures only (case-d9).** The same frames, no captions, another fresh subagent. Prompt:
+
+```text
+You are shown a short video as ten still frames, evenly spread over its length. There is no sound and there are no captions: the pictures are all you get. Do not open, list or search any other file, and do not use the web.
+
+Frames: 10 files in the folder ~/lab-backups/2026-12-05/f5-blind/case-d9/ named frameNN_tSSSs.jpg (NN = order, SSS = second in the video): frame01_t002s.jpg, frame02_t008s.jpg, frame03_t013s.jpg, frame04_t019s.jpg, frame05_t024s.jpg, frame06_t030s.jpg, frame07_t035s.jpg, frame08_t041s.jpg, frame09_t046s.jpg, frame10_t052s.jpg. Open each with the Read tool, in order; if a name does not exist, skip it and say so (do not list the folder). The video is 55 seconds long.
+
+Answer in this form, in your own words:
+1. For each frame (by its second): what does it show, and what has happened or been achieved at that point? If you cannot tell from the picture, say "cannot tell" and why.
+2. In two or three sentences: what happens in the video as a whole?
+```
+
+Answer, verbatim:
+
+> All ten frames were there and I opened each one. The frames had no sound and no captions, so everything below comes only from what is on screen.
+>
+> **1. Frame by frame**
+>
+> - **2 s:** This is a title card. It sits over a dimmed, light-themed pricing page for "Desiderio" headed "Four plans" (Community €0, Studio €590/year, Agency €1,990/year, Partner €4,900/year). The large overlaid title reads "Design system and frontend", with a subtitle "For frontend developers who bring [a] design system into …" and a tool list: "Claude Code · Codex · Cursor · Gemini". Nothing has been done yet; the film is being introduced.
+> - **8 s:** A dark screen with a prompt box. Someone is partway through typing "Do our elements use hard-c…". A question is being asked, with no answer yet.
+> - **13 s:** The full question now reads "Do our elements use hard-coded colours?". The header says Claude Code, Desiderio, and a "typo3-shadcn-content-elements audit". An audit script printed a JSON summary, and the highlighted lines say `colourLiterals: 0`, `elements: 244`, `elementsWithColourLiterals: 0`. So all 244 elements were checked and none of them use hard-coded colours. Other counts are also shown, such as 27 templates with collection issues and 227 with undeclared top fields, but they are not highlighted.
+> - **19 s:** The same question stays at the top. The Desiderio pricing page from the start now appears in a dark theme at `webconsulting-typo3-lab.ddev.site/content-types/plans-pricing/`. The live page apparently switches to dark mode cleanly, which supports the "no hard-coded colours" result.
+> - **24 s:** A new prompt: "Build a style guide for this site." The header shows a scratch TYPO3 14.3.12 install, Desiderio, at `/style-guide`. A "Style guide" page has been built (Design system, Version 2026.1, "one theme, semantic tokens, checked contrast"). It lists colour tokens with hex values (brand, action, link, focus, ink, muted_ink, canvas, surface, border, destructive) and a row of grey steps. The style guide page exists and is live.
+> - **30 s:** Same prompt, now in a terminal. `pdfinfo` shows that `overview.pdf` is one A4 landscape page. A loop over the page's download links returns HTTP 200 for `overview.pdf` (48,274 bytes), `design.md` (2,605 bytes) and `tokens.json` (3,468 bytes). So the style guide also offers working downloads: a PDF overview, a design document and a token file.
+> - **35 s:** A new prompt: "Set up the frontend build." The header shows vite 8.4.1. `ddev exec npx vite build` reports "10 modules transformed" and "built in 212ms" and writes CSS and JS bundles. A curl check against the site returns 200 for the built `Components.entry-….js` and `Main-….css`. The frontend build works, and the site serves its output.
+> - **41 s:** An almost black screen with an empty prompt and cursor. Cannot tell what happened here: it looks like a pause or transition between tasks, but no content is shown.
+> - **46 s:** A new prompt: "Our extension icon ignores dark mode." The header names `site_package · Resources/Public/Icons/Extension.svg`. Two panels show a house icon with an orange chimney: dark lines on light, labelled "after · light", and light lines on dark, labelled "after · dark". The icon has been fixed so it adapts to both themes. Only the "after" state is shown, so the "before" cannot be judged.
+> - **52 s:** A black screen with `$ git clo` being typed in the middle. This is probably the start of a `git clone`, as a closing call to action or the lead-in to the next part. Cannot tell what is being cloned, because the command is unfinished.
+>
+> **2. The video as a whole**
+>
+> This is a short demo film about using an AI coding assistant (Claude Code is named, along with Codex, Cursor and Gemini) on a TYPO3 site called "Desiderio" with a design-system focus. It works through four short tasks, each a typed request followed by proof on screen. An audit finds no hard-coded colours in 244 elements, and the pricing page renders in dark mode. A style guide page is generated with downloadable PDF, Markdown and JSON files. A Vite frontend build is set up and served. An extension icon is fixed for light and dark mode. It ends on a `git clone` command being typed, apparently inviting the viewer to try it.
+
+| beat | read from the pictures |
+|---|---|
+| 2 Tokens, not colours | yes: "all 244 elements were checked and none of them use hard-coded colours" |
+| 3 A living style guide | yes |
+| 4 The frontend build | yes: "the frontend build works, and the site serves its output" |
+| 5 Icons in v14 style | yes: "the icon has been fixed so it adapts to both themes" |
+
+**Result: 4 of 4, pass.**
+
+**Changed:** Nothing in this round. F3 round 3's audit summary replaced the grep with "12" (round 1's weak spot: no tester now reads raw colours), and the dark switch is now two pictures with the design's dissolve: the largest brightness step within 0.1 s is 27 of 255 (was 135).
+
+**Still weak:** The opening is a pricing page; one tester found it odd for open-source skills.
+
+**Takes:** none to record again.
+
+### skills-code-migration (part B)
+
+Decided by the planning thread: the opening and the closing picture are the migrated plugin's form in the backend of 14.3.12 (`shots-hd/r3-edit-configuration.png`, the record's Plugin tab; opening crop `[0.22, 0.18, 0.76, 0.82]`, closing crop `[0.215, 0.27, 0.765, 0.48]`, `textPx: 86` on "Our Instagram"), not the page module with "No feed found".
+Rendered again: `skills-code-migration-3535aeac.mp4`, 57.411 s, -16.1 LUFS, -1.8 dBTP, LRA 4.7: **the same length, loudness, peak, LRA, last word (56.894 s) and voice gaps as the round-1 render**; the caption cues are unchanged (13, same texts and times). Review loop on the changed beats: largest step within 0.1 s -36.3 (the close), no still stretch, no end silence.
+
+**Pictures only (case-k7)**, a fresh subagent. Prompt:
+
+```text
+You are shown a short video as ten still frames, evenly spread over its length. There is no sound and there are no captions: the pictures are all you get. Do not open, list or search any other file, and do not use the web.
+
+Frames: 10 files in the folder ~/lab-backups/2026-12-05/f5-blind/case-k7/ named frameNN_tSSSs.jpg (NN = order, SSS = second in the video): frame01_t002s.jpg, frame02_t008s.jpg, frame03_t014s.jpg, frame04_t020s.jpg, frame05_t025s.jpg, frame06_t031s.jpg, frame07_t037s.jpg, frame08_t043s.jpg, frame09_t048s.jpg, frame10_t054s.jpg. Open each with the Read tool, in order; if a name does not exist, skip it and say so (do not list the folder). The video is 57 seconds long.
+
+Answer in this form, in your own words:
+1. For each frame (by its second): what does it show, and what has happened or been achieved at that point? If you cannot tell from the picture, say "cannot tell" and why.
+2. In two or three sentences: what happens in the video as a whole?
+```
+
+Answer, verbatim:
+
+> All ten frames were there and I opened each one in order.
+>
+> **1. Frame by frame**
+>
+> - **2 s:** A TYPO3 backend edit form for a content element called "Our Instagram" (Instagram [2]), open on the "Plugin" tab. The tab has a red warning icon. Under "Plugin Options" the Instagram Username is "in2code". The App ID and App secret fields are filled in but outlined in red with warning icons, and there is a red alert button in the toolbar. The whole picture is dimmed, like a backdrop. What it shows is the starting problem: the plugin record shows errors even though the fields have values. I cannot tell the TYPO3 version from this frame.
+> - **8 s:** The same form, slightly larger, as if the camera is slowly zooming in. Nothing new has happened. It is still the "problem" shot.
+> - **14 s:** A dark terminal-style panel. The prompt reads "What breaks if we move this to TYPO3 14?" and the header says "Claude Code · in2code/instagram · scanner of 14.3.12". An extension scanner run is shown, with the summary line highlighted: 32 files in 1 package, 10 strong, 4 weak, 1 known false positive, 0 parse errors. Two strong hits are listed (use of `PageLayoutView` and of `GeneralUtility::_GET()`). There is also a `configurePlugin()` finding, explained as a Core scanner false positive. **Achieved:** the extension has been checked against TYPO3 14 and the breaking spots are counted.
+> - **20 s:** An empty prompt box with a blinking cursor on black. This is a transition. Cannot tell what has happened, because there is no content.
+> - **25 s:** The prompt reads "Fix the deprecated PHP calls in Classes." with the header "Rector (git diff)". Two layers are faded over each other. On top is a diff of `Classes/Utility/BackendUtility.php` in which `GeneralUtility::_GET(...)` calls are replaced by `$GLOBALS['TYPO3_REQUEST']->getQueryParams()`. Underneath, a faded Rector log shows "21 files have been changed", then "1 file has been changed", plus a dry run. **Achieved:** Rector has automatically rewritten the deprecated PHP calls.
+> - **31 s:** A new prompt is being typed: "Rector left the FlexForm alon…". This is a transition. It signals that Rector did not cover everything.
+> - **37 s:** The completed line "Rector left the FlexForm alone." over a dimmed backend screenshot. The header reads "film-code-migration.ddev.site/typo3/record/edit · Instagram plugin · TYPO3 14.3.12". App ID, App secret and App return URL are still outlined in red, Limit is 12, and a notice at the bottom says "Please add a username, appId, appSecret and app return URL and save this content element". **Achieved:** nothing new is fixed. It shows that on TYPO3 14 the plugin's FlexForm settings are still not recognised after the Rector pass.
+> - **43 s:** The prompt reads "Make this extension work with TYPO3 14." with the label "typo3-extension-upgrade · By hand, then running". A diff of `Configuration/TCA/Overrides/tt_content.php` shows three changes:
+>   - `registerPlugin` now passes the FlexForm file directly.
+>   - A `previewRenderer` (`Pi1PreviewRenderer`) is registered for the plugin.
+>   - The old `addPiFlexFormValue(...)` call is removed.
+>
+>   **Achieved:** the part Rector skipped has been migrated by hand, through a skill.
+> - **48 s:** The prompt is the same, with the header "scanner after the fix". The scanner summary is highlighted: 31 files, 0 strong, 1 weak, 1 known false positive, 0 parse errors. **Achieved:** the strong findings went from 10 to 0, and the weak ones from 4 to 1.
+> - **54 s:** An empty shell prompt (`$` and a cursor) on black. This is the closing or end card. Cannot tell what is achieved here, because there is no content.
+>
+> **2. The video as a whole**
+>
+> The video starts from a TYPO3 Instagram plugin whose settings form shows errors. It then scans the extension for TYPO3 14 problems (10 strong findings). Rector fixes the deprecated PHP calls, but it leaves the FlexForm alone, so the backend form still shows its warnings. The rest is migrated by hand, and a final scan shows 0 strong findings.
+>
+> None of the frames shows the backend form after the fix. So the pictures don't prove that the red warnings are actually gone; only the scanner numbers show the improvement.
+
+| beat | read from the pictures |
+|---|---|
+| opening | read as "the starting problem: the plugin record shows errors even though the fields have values" (the red markers of the required fields, empty but for the extension's placeholders) |
+| 2 What breaks | yes |
+| 3 Rector | yes |
+| 4 Fractor | no: "the plugin's FlexForm settings are still not recognised" |
+| 5 By hand, then running | yes: 10 strong → 0 |
+
+**Result: 3 of 4, pass.** The decided opening trades "No feed found" for the form's red required-field markers, which a pictures-only viewer reads as errors as well. A capture of the form with the required fields filled (and saved) would read as working; the run has none.
+
+### skills-proven-site-upgrade (part B)
+
+Decided by the planning thread: at the verdict, a label in the label band saying what "declared" means. Beat 5's two pictures now carry their own labels (the builder's per-picture labels: the label band, then each picture's window title): the footer pair "typo3-upgrade-closure · Nothing unexplained" (as before), the verdict "**declared · differences accepted before the compare**" (APR-005: the footer change accepted as Bootstrap Package 16 before the compare). Not over the evidence: the label sits in the top band, right of the ask chip, and leaves after 2.2 s for the window title. The Before/After band on the footer pair is unchanged.
+Rendered again: `skills-proven-site-upgrade-7ade33ff.mp4`, 52.17 s, -16.1 LUFS, -1.7 dBTP, LRA 5.5: **the same length, loudness, peak, LRA, last word and voice gaps as before**. The captions changed in one place, on purpose (part C of the round): line 4, "The agent upgrades the site from version 12 or 13 to 14.3 in DDEV, step by step.", is one two-line cue instead of a cue and a "step by step." of its own; 11 cues, times of all others unchanged; German and Hungarian of that cue shortened to fit two lines ("Der Agent hebt die Website in DDEV schrittweise von 12 oder 13 auf 14.3.", "Az ágens DDEV-ben lépésenként frissíti a webhelyet 12-ről vagy 13-ról 14.3-ra."), the film's old translated transcript entry replaced in the three memories.
+Review loop on the changed beat: the label is in from 40.7 s with the verdict, readable at 36 px; largest step within 0.1 s -9; no still stretch; no end silence. Stills: `reviews/skills-proven-site-upgrade/stills/05b-differences-accepted-before-the-compare-045002ms.png`.
+
+# Round 4 (2026-12-05, evening): the four hub films
+
+Rules as before. Each render was started only when the 1-minute load was 12 or less; the load-wait gave up after 20
+minutes once (the second `agentic-skills` render ran at about 18 load). One render loop hit the tool's 30-minute
+background limit while it was waiting for the load and was restarted. No pipeline file changed in this round.
+`node --test Tests/JavaScript/`: 40 of 40 pass; `verify-film-lines.mjs`: 593 lines, 0 problems.
+
+## Result
+
+| Film | Length | Loudness / true peak | Bed | Blind test with captions | Pictures only | Takes |
+|---|---|---|---|---|---|---|
+| lab-overview | 55.9 s of 60 | −16.1 LUFS / −1.8 dBTP | calm | pass | pass | none |
+| ai | 54.1 s of 60 | −16.1 / −1.9 | focus | pass | pass | none |
+| agentic-skills | 54.3 s of 65 | −16.1 / −1.9 | focus | pass | pass | none |
+| redaktion | 56.4 s of 90 | −16.1 / −1.8 | calm | pass | pass | none |
+
+Every film:
+- 0 failing checks and every line with its take (7, 7, 6 and 9 lines).
+- With the bed's other take (`calm-2` or `focus-2`) the sound checks pass as well.
+- No flash (largest brightness step within 0.1 s: 37 of 255), no still stretch without voice, no silence at the
+  end.
+- Captions in en, de, zh and hu: 70 caption texts and 9 film texts were added to the three memories.
+
+**The new pronunciation entries** (`MTUG` → "em tug", `TYPO3camp` → "typo three camp"): after them, every skill film
+and every other hub film still reports all its lines as recorded (`render-films.mjs --remake --list`). No line
+changed because of them.
+
+**The bed of `lab-overview`.** I chose **`calm`**. I cannot listen, so I measured the two chosen takes:
+
+| Take | Loudness range | Spectral centroid |
+|---|---|---|
+| `calm-1` | 4.9 LU, steady | 1.56 kHz, the brighter |
+| `focus-1` | 15.2 LU, swelling | 0.99 kHz |
+
+- `calm` is the closest of the two to the `bright` the specification asked for.
+- It sits evenly under a seven-line tour.
+- It is the hub factory's own default.
+- It makes the two overview films for clients and editors (`lab-overview`, `redaktion`) share a bed, while the two
+  developer-facing hub films (`ai`, `agentic-skills`) share `focus` with the skill films.
+
+The film rendered with `calm-1` at −16.1 LUFS, −1.8 dBTP; with `calm-2`, −16.0 / −1.8.
+
+**Label band.** The hub films have no ask chip. Every picture carries its own label ("eyebrow · head", 36 px in the
+band), followed by its window title. The testers used the labels to name the beats ("For editors · Nothing saved
+before approval", "Website tools · Powermail forms", "Typewright · TYPO3's element wizard"), so the band does the
+chip's work.
+
+**Fixed.**
+1. `lab-overview`: `music: 'bright'` → `'calm'` (above).
+2. `agentic-skills`: the upgrade verdict's label is now "typo3-upgrade-closure · declared: accepted before the
+   compare" (was "An upgrade, proven"). Both testers read "0/360 identical … 360 declared … proof identical" as a
+   contradiction, the question the planning thread already answered in skills-proven-site-upgrade's label. The film
+   was rendered again; length, loudness, peak, LRA and voice gaps are unchanged, and the captions are unchanged.
+
+**Pictures to capture again** (as announced; the testers saw each one):
+- the hero's "Download the demo" button (`lab-overview`, both testers);
+- the MCP server's "Warning" at "Connection check" (`ai`, both testers);
+- the Solr suggestions' file name and the Visual Editor 1.8.0 toolbar (`lab-overview`, not among the sampled
+  frames);
+- the accessibility result (`agentic-skills`, already the re-run's report, 18:06).
+
+Also seen:
+- `lab-overview`: the T3 Ops and CapexOne crops cut the page's left edge ("MORNING, ADMINISTRATOR", "alue").
+- `redaktion`: the app window's left edge is cut in two beats.
+- `agentic-skills`: the install terminal shows the home path `~/…`, as the run printed it (the plan's
+  rule: addresses as they are); the owner may prefer a run from a neutral folder.
+
+**Phone check of `redaktion`** (frames at 390 px wide): every beat is understood from the label, the caption and the
+large text, though the labels are only about 7 px tall at that width.
+- **Beat 3, the element wizard, is the weakest:** all of the dialog's own words are small German, so only the label
+  ("TYPO3's element wizard") and the caption carry it.
+- The other six app beats each have one large element that carries them: the tree and cards, the field "Every pair
+  of block types in 100 blocks", the German heading of the translation, the thumbnail grid, the article's headline,
+  and "33 Änderungen warten".
+- Details are in `reviews/redaktion.md`.
+
+## Consistency: the hub block
+
+| Film | Length | Opening | Close | Labels | Terminal type | Captions | LUFS / dBTP / LRA | Bed |
+|---|---|---|---|---|---|---|---|---|
+| lab-overview | 55.9 s of 60 | 96 px, 2 lines; audience; no clients line | 3.67 s; ends 300 ms after the last word | per picture, 36 px | none | 15 cues, widest 41, shortest 1.38 s | -16.1 / -1.8 / 2.9 | calm |
+| ai | 54.1 s of 60 | 96 px, 2 lines; audience; no clients line | 3.49 s; ends 300 ms after the last word | per picture, 36 px | 24–32 | 12 cues, widest 41, shortest 1.78 s | -16.1 / -1.9 / 2.5 | focus |
+| agentic-skills | 54.3 s of 65 | 96 px, 2 lines; audience; no clients line | 2.97 s; ends 300 ms after the last word | per picture, 36 px | 24–52 | 14 cues, widest 42, shortest 2.01 s | -16.1 / -1.9 / 3.3 | focus |
+| redaktion | 56.4 s of 90 | 96 px, 2 lines; audience; no clients line | 2.08 s; ends 300 ms after the last word | per picture, 36 px | none | 15 cues, widest 42, shortest 1.82 s | -16.1 / -1.8 / 2.6 | calm |
+
+These match the skill films:
+- loudness: −16.1 LUFS in every film of both blocks, within 0.1 LU;
+- the title size (96 px) and the audience line;
+- the label style ("eyebrow · head", 36 px, in the band);
+- caption style (at most two lines of 42 columns, four tracks);
+- terminal type (commands at 24 px, results at 52 to 30 px);
+- the end, 300 ms after the last word;
+- the bed's entry and duck (the same `lib/sound.mjs`).
+
+Differences to the skill films:
+1. **No clients line under the audience.** By design: the hub factory sets `clients: false`. The skill films' line
+   says which agents a skill works with, and the hub films are not about one client. `agentic-skills` is the one hub
+   film about coding agents; its opening picture, the hub page, names the four clients itself. **No change.**
+2. **Titles on two lines** (skill films: one). The hub titles are longer ("The webconsulting TYPO3 lab", "Typewright,
+   a Mac app for TYPO3 editors"). Within the two-line rule; no reason to shorten.
+3. **Close length.** The skill films' closes run 2.8–3.1 s. `lab-overview` (3.67 s) and `ai` (3.49 s) type the lab's
+   address, which is longer than the clone line; `redaktion` (2.08 s) has a short line. All are under the 4 s rule,
+   and the differences follow the line. **No change.**
+4. **Shortest cue.** `lab-overview`'s "Website tools:" lasts 1.38 s, like "For your own search:" in
+   search-seo-agents: a needed split (the line does not fit two lines of 42 otherwise), above the 1 s rule.
+   **No change.**
+5. **Bed: `ai` is on `focus`** although the hub factory's default is `calm`. No reason is recorded in its
+   specification. It is developer-facing like `agentic-skills`, so `focus` fits the grouping above. **Left as it
+   is; the planning thread may want it stated or changed.**
+6. **Loudness range** 2.5–3.3 LU (skill films 4.3–5.5): the hub films' voice runs more continuously, with fewer
+   pauses between asks. The level is the same; **no change.**
+
+No difference was found without a reason, except point 5, which is for the planning thread to confirm.
+
+## Per film (round 4)
+
+### lab-overview
+
+Rendered with every take and the `calm` bed (`calm-1`): `lab-overview-4e6eefa6.mp4`, 55.93 s, -16.1 LUFS, -1.8 dBTP, LRA 2.9 LU; with `calm-2` the sound checks pass too. 0 failing checks, every line with its take, 0 decode errors. Captions en, de, zh, hu (15 cues, at most two lines of 42 columns). Not seeded.
+
+Review loop: largest brightness step within 0.1 s -22.5 at 52 s (no flash), no still stretch without voice, no silence at the end. Label band: hub films have no ask chip; every picture carries its own label ("eyebrow · head", 36 px), which both testers quoted to name the beats.
+
+**Blind test with captions (case-h3).** Prompt:
+
+```text
+You are shown a short video as ten still frames, evenly spread over its length, plus the text of its captions. That is all you get: do not open, list or search any other file, and do not use the web.
+
+Frames: 10 files in the folder ~/lab-backups/2026-12-05/f5-blind/case-h3/ named frameNN_tSSSs.jpg (NN = order, SSS = second in the video): frame01_t002s.jpg, frame02_t008s.jpg, frame03_t013s.jpg, frame04_t019s.jpg, frame05_t025s.jpg, frame06_t030s.jpg, frame07_t036s.jpg, frame08_t041s.jpg, frame09_t047s.jpg, frame10_t053s.jpg. Open each with the Read tool, in order; if a name does not exist, skip it and say so (do not list the folder). The video is 56 seconds long.
+
+Captions ([m:ss] = when the caption appears):
+[0:00] Everything webconsulting builds for TYPO3 version 14 runs in one installation.
+[0:06] Agencies and their clients can click through all of it.
+[0:11] Website tools:
+[0:12] 244 content elements in 15 themes,
+[0:16] editing on the page, search and forms.
+[0:19] AI tools, with a person approving every change:
+[0:23] a chat for editors, skills for coding agents,
+[0:26] and safe access for agents from outside.
+[0:30] Four products we build and run:
+[0:32] T3 Ops for the fleet, Ledger for the books,
+[0:36] MedAtlas for medicine shortages,
+[0:38] CapexOne Plus for capital projects.
+[0:42] Ten website templates, each one a live site you can open.
+[0:48] And our strategy for a web where agents are visitors too.
+[0:52] Click through the lab, or ask us for a demonstration.
+
+Answer in this form, in your own words:
+1. What is the product?
+2. Who is it for?
+3. What does one get from it?
+4. List anything on screen you could not read or understand, or that did not make sense to you, each with the frame's second.
+```
+
+Answer, verbatim:
+
+> All ten frames were there, so none had to be skipped.
+>
+> **1. What is the product?**
+> It's a TYPO3 "lab" from webconsulting: one website where you can try everything they build for TYPO3 version 14. It has:
+> - **Website building blocks:** 244 content elements, 15 visual themes, editing directly on the page, search and forms.
+> - **AI tools:** an editor chat, skills that coding agents can use to upgrade and build TYPO3 sites, and controlled access for outside agents. A person approves every change.
+> - **Four of their own software products:**
+>   - T3 Ops, a dashboard for monitoring many TYPO3 sites
+>   - Ledger, for bookkeeping
+>   - MedAtlas, which tracks medicine supply and shortages in Austria
+>   - CapexOne Plus, for tracking the value of capital projects
+> - **Ten website templates**, each a live site you can open.
+> - **A strategy** for a web where AI agents are visitors too.
+>
+> **2. Who is it for?**
+> Mainly agencies that build TYPO3 sites (the first screen says "For TYPO3 agencies"), and also their clients. Some parts are for specific buyers: MedAtlas for healthcare and pharmacy, CapexOne for finance and project controllers (the screen mentions the CFO), and T3 Ops for whoever runs many sites.
+>
+> **3. What does one get from it?**
+> A single place to click through and judge everything before buying. The promise is to ship client sites "in days, not weeks" with ready-made elements and themes that come "free with every release". You also get AI help where a human stays in control, ready-made products for operations, finance and medicine data, and templates to start from. You can download a demo, see the pricing, or ask for a demonstration.
+>
+> **4. What I couldn't read, didn't understand, or that didn't add up**
+> - **t002:** The whole frame is greyed out, probably a fade-in. "PRODUCT FILM" sits cut off at the bottom right.
+> - **t008:**
+>   - The screen and the caption pitch different things. The screen says "Ship TYPO3 client sites in days, not weeks"; the caption says everything runs in one installation that people can click through.
+>   - "Free with every release" next to a "See pricing" button is confusing: what exactly do you pay for?
+> - **t013:**
+>   - Some theme IDs are cryptic codes ("b4hb38Fyj", "b3IWPgRmI"), while others are readable names ("aurora", "marine").
+>   - The address bar shows "…ddev.site", which looks like a local development address rather than a public one.
+> - **t019:**
+>   - I don't know what the small "Jev" badge means.
+>   - Some form names carry a "Powermail 07:" prefix and others don't.
+>   - The "–" column has no label.
+>   - "Powermail" is jargon I can't explain from the frame.
+>   - The last row is cut off ("Powermail 08: Support triage").
+> - **t025:** Small faint text above "12 groups, 3 or 4 skills each" is unreadable. The caption mentions an editor chat and a person approving every change, but the frame shows only the skills.
+> - **t030:**
+>   - The screenshot is cropped on both sides: "MORNING, ADMINISTRATOR" (probably "Good morning"), "Inbox", "TYPO3 versions in us…", "Where your sites are c…".
+>   - The numbers don't add up for me: "15 sites at risk" but "3 of 22 healthy". What are the other 4?
+> - **t036:** A dark strip at the bottom has partly visible text I can't read.
+> - **t041:**
+>   - The page is cropped on the left: "alue", "ery approved", "mbers", and a cut-off "ACME" logo.
+>   - The product name "CapexOne Plus" from the caption doesn't appear on screen; only the address "capex-one" does.
+>   - Number formats are mixed: German "€824.145", "26,3 Mio." and "24,9%" alongside English text.
+>   - "38 checked" (2+8+28) plus "19 no baseline" leaves the total number of projects unclear.
+> - **t047:** The Parley template advertises "The AI agent…" with "Hire Parley". Without the "Templates" label, a viewer could think webconsulting sells an AI agent called Parley.
+> - **t053:**
+>   - The address is caught mid-typing ("typo3-lab.webconsulting.a…"), so I can't see how it ends (probably .at).
+>   - The caption offers a demonstration, but the frame shows no contact detail or button.
+
+**Grade: pass.** In one sentence: webconsulting's TYPO3 lab: one installation with everything they build for TYPO3 v14 (elements and themes, AI tools with a person approving, four products, ten templates), for agencies and their clients to click through.
+
+**Pictures only (case-h3).** Prompt:
+
+```text
+You are shown a short video as ten still frames, evenly spread over its length. There is no sound and there are no captions: the pictures are all you get. Do not open, list or search any other file, and do not use the web.
+
+Frames: 10 files in the folder ~/lab-backups/2026-12-05/f5-blind/case-h3/ named frameNN_tSSSs.jpg (NN = order, SSS = second in the video): frame01_t002s.jpg, frame02_t008s.jpg, frame03_t013s.jpg, frame04_t019s.jpg, frame05_t025s.jpg, frame06_t030s.jpg, frame07_t036s.jpg, frame08_t041s.jpg, frame09_t047s.jpg, frame10_t053s.jpg. Open each with the Read tool, in order; if a name does not exist, skip it and say so (do not list the folder). The video is 56 seconds long.
+
+Answer in this form, in your own words:
+1. For each frame (by its second): what does it show, and what has happened or been achieved at that point? If you cannot tell from the picture, say "cannot tell" and why.
+2. In two or three sentences: what happens in the video as a whole?
+```
+
+Answer, verbatim:
+
+> All ten frames were there, and I opened them in order. None were missing.
+>
+> **1. Frame by frame**
+>
+> - **2 s:** The landing page of a TYPO3 product, still darkened as if fading in from black. A small tag says "For TYPO3 agencies". The headline reads "Ship TYPO3 client sites in days, not weeks", with a line about 244 content elements and 15 theme presets, and two buttons, "Download the demo" and "See pricing". A label at the bottom right says "PRODUCT FILM". This is the opening title shot; nothing has happened yet.
+> - **8 s:** The same page, now at full brightness. The fade-in is done and the pitch can be read clearly. Nothing has been clicked; no pointer or interaction is visible.
+> - **13 s:** A themes catalogue, framed as a browser window on a dark background, with the address "webconsulting-typo3-lab.ddev.site/themes/" shown above it. Preset cards ("Olive product system", "Mist dashboard", "Aurora", and below them Marine, Forest, Ember) each show colour swatches, sample buttons, fonts, corner radius, icon set and a "Best for" line. The film has moved from the claim to evidence for the theme presets. Nothing is being changed.
+> - **19 s:** A backend list labelled "Website tools · Powermail forms". It shows forms (Callback request, Contact form, Newsletter sign-up, Powermail 07 and 08), each with field counts, the page it is used on "(4 languages)" and the date Dec 5, 2026. It shows that ready-made forms exist and are placed on pages. One badge reads "Jev", which looks odd or truncated; I cannot tell what it means.
+> - **25 s:** "AI tools · Agentic skills": a page headed "12 groups, 3 or 4 skills each", with cards such as Proven site upgrade, Upgrade planning and migration, Automated code migration, Content modelling and data, Editor experience, and Design system and frontend. This is a tour stop showing the AI skill catalogue, not a skill being run.
+> - **30 s:** "Software · T3 Ops": a monitoring dashboard showing "15 sites at risk", 22 sites, 12 projects, 3 runs in progress, and a ring chart with "3 of 22 healthy". An inbox with 20 items shows a security warning for one site and an "Update staging..." button. It shows the ops product; I cannot tell whether the button gets pressed. The left edge is cropped (the greeting is cut to "MORNING, ADMINISTRATOR").
+> - **36 s:** "Software · MedAtlas": a landing page, "Every medicine in Austria and its supply status", with "Book a demo" and "See the strategy". Another product presented; no action.
+> - **41 s:** A finance dashboard at ".../software/capex-one/" titled "Value". It shows current NPV, value at risk, capex forecast, portfolio IRR, portfolio ROCE and "38 checked" projects with an on-track/at-risk bar. Another product page. The left edge is cut off here too (the title reads "alue").
+> - **47 s:** "Templates · Parley": a landing page for an AI agent ("The AI agent that works with you, not just for you") over a painted desert hero image. It shows the range of templates.
+> - **53 s:** A black screen with an address being typed, "typo3-lab.webconsulting.a", and a block cursor. This is the closing call to action, the site's address. It is cut off mid-word in this frame, probably heading for ".at", but I cannot confirm the ending from this frame.
+>
+> **2. The video as a whole**
+>
+> This is a short promotional "product film" for a TYPO3 lab or offering aimed at agencies. It opens on the pitch "Ship TYPO3 client sites in days, not weeks" and then runs through quick showcase screens: theme presets, Powermail forms, AI agent skills, three software products (T3 Ops, MedAtlas, Capex One) and a landing-page template (Parley). It ends with the site's web address typed onto a black screen. As far as ten stills show, it is a tour with no visible interaction; screens are presented, not used.
+
+**Result: pass.** In one sentence: A tour of the lab: the pitch, themes, forms, the AI skills, T3 Ops, MedAtlas, CapexOne, a template, then the lab's address. Beats read: Website tools (themes, forms), AI tools (skills), products (T3 Ops, MedAtlas, CapexOne), templates (Parley): each named from its picture and label. The strategy beat was not among the sampled frames.
+
+**Noted:** The hero still shows "Download the demo" (both testers; re-capture planned). "CapexOne Plus" is only in the caption, the page says "capex-one". The T3 Ops and CapexOne crops cut the page's left edge ("MORNING, ADMINISTRATOR", "alue").
+
+**Changed:** `music: 'bright'` → `'calm'` (no `bright` take was chosen; see the report).
+
+**Takes:** none to record again.
+
+### ai
+
+Rendered with every take and the `focus` bed (`focus-1`): `ai-d0dc1a9b.mp4`, 54.15 s, -16.1 LUFS, -1.9 dBTP, LRA 2.5 LU; with `focus-2` the sound checks pass too. 0 failing checks, every line with its take, 0 decode errors. Captions en, de, zh, hu (12 cues, at most two lines of 42 columns). Not seeded.
+
+Review loop: largest brightness step within 0.1 s -26.1 at 28.2 s (no flash), no still stretch without voice, no silence at the end. Label band: hub films have no ask chip; every picture carries its own label ("eyebrow · head", 36 px), which both testers quoted to name the beats.
+
+**Blind test with captions (case-i8).** Prompt:
+
+```text
+You are shown a short video as ten still frames, evenly spread over its length, plus the text of its captions. That is all you get: do not open, list or search any other file, and do not use the web.
+
+Frames: 10 files in the folder ~/lab-backups/2026-12-05/f5-blind/case-i8/ named frameNN_tSSSs.jpg (NN = order, SSS = second in the video): frame01_t002s.jpg, frame02_t008s.jpg, frame03_t013s.jpg, frame04_t018s.jpg, frame05_t024s.jpg, frame06_t029s.jpg, frame07_t035s.jpg, frame08_t040s.jpg, frame09_t046s.jpg, frame10_t051s.jpg. Open each with the Read tool, in order; if a name does not exist, skip it and say so (do not list the folder). The video is 54 seconds long.
+
+Captions ([m:ss] = when the caption appears):
+[0:00] AI can write for your TYPO3 site, review it and act on it.
+[0:05] In this lab a person approves every change.
+[0:09] For editors: the AI chat proposes a page and waits.
+[0:13] Nothing is saved until someone approves it.
+[0:16] Skillflow runs review skills on a draft before it is published,
+[0:20] and Skillspector checks each skill before it may run.
+[0:25] For developers: 61 agentic skills teach coding agents how TYPO3 work is done.
+[0:32] For agents from outside:
+[0:34] the MCP server and the Abilities registry open TYPO3 within rules you set,
+[0:40] and llms.txt tells them what the site holds.
+[0:46] Eleven tools, one rule: people stay in charge.
+[0:50] Try them in the lab, or ask us for a demonstration.
+
+Answer in this form, in your own words:
+1. What is the product?
+2. Who is it for?
+3. What does one get from it?
+4. List anything on screen you could not read or understand, or that did not make sense to you, each with the frame's second.
+```
+
+Answer, verbatim:
+
+> 1. **What is the product?** It's a set of AI add-ons for TYPO3, the content management system, shown in a TYPO3 test lab. The video calls them "eleven tools". The ones I could name are:
+>    - an AI chat that proposes changes;
+>    - Skillflow, which runs review skills on a draft;
+>    - Skillspector, a checker for skills (the screen calls it "Skills Inspector");
+>    - 61 agent skills that teach coding agents how to do TYPO3 work;
+>    - an MCP server;
+>    - an Abilities registry;
+>    - an llms.txt file.
+>
+>    The idea throughout is that AI may suggest and do work, but a person approves every change.
+>
+> 2. **Who is it for?** TYPO3 teams. That means editors, who use the chat; developers, who use the skills and code tools; and outside AI agents that the team chooses to let in.
+>
+> 3. **What does one get from it?**
+>    - The AI can draft pages, but nothing is saved until a person clicks approve. The example is a "Summer party 2027" page, created as a hidden draft.
+>    - Drafts are checked before publishing, for example an SEO review on a staging workspace.
+>    - Each skill is checked for risky instructions before it may run.
+>    - Developers get skills that do real jobs, such as an upgrade scan that finds outdated code.
+>    - Outside agents get controlled access. Each tool and ability is labelled read-only, changes data, low risk and so on, and is limited by permissions.
+>    - The site gets a machine-readable summary (llms.txt).
+>    - The video ends by inviting you to try it in the lab or ask for a demonstration.
+>
+> 4. **What I could not read, or what did not make sense:**
+>    - **2s:** The title ("AI for TYPO3, with people in charge" and a subtitle about TYPO3 teams) is laid over the chat screenshot and is hard to read.
+>    - **8s and 13s:** "Desiderio" is the parent page, but the video never says what Desiderio is. At 13s the "Approval required" heading is cut off at the top.
+>    - **18s:** The engine is listed as "nr-llm", which isn't explained. The draft that was reviewed is a page about the MCP server itself, which is a bit circular. The date 2026-09-27 is fine.
+>    - **24s:**
+>      - The caption says "Skillspector" but the screen says "Skills Inspector", so I wasn't sure they are the same thing.
+>      - The right-hand column is cut off ("review (M…", "Verify wheth…", "compatible w…", "skill's conten…").
+>      - The skill is marked "enabled" while it shows a "Warning" with 5 findings. That doesn't fit "checks each skill before it may run".
+>    - **29s:**
+>      - The terminal output is dense and technical.
+>      - The command line at the top is faint and cut off ("--root=…/skills-code-migration/tools-v14 --path=instagram").
+>      - The label "One skill, one result" sits oddly next to the caption about 61 skills.
+>      - The "FALSE+" line is hard to follow without TYPO3 knowledge.
+>    - **35s:**
+>      - The tab says "Tools 69", but the video speaks of eleven tools.
+>      - "Connection check" shows a yellow "Warning", which looks like something is wrong.
+>      - The description line and the Effect column are cut off on the right ("…acting backend user and…", "Developm…", "Admin…").
+>      - "Access tokens 0" is unexplained.
+>    - **40s:** The screen says "13 of 13 shown" abilities. That is another number, next to 61 skills, 69 tools and "eleven tools", and they don't add up to a clear picture. "Surface" and "Risk tier" aren't explained.
+>    - **46s:**
+>      - The closing title ("AI in TYPO3, with people in charge", an "11 AI tools" label and a subtitle) is laid over the llms.txt text, and both are hard to read.
+>      - The opening title at 2s seemed to say "AI for TYPO3", so the two titles don't match.
+>      - The llms.txt content describes Desiderio as "shadcn/ui for TYPO3 v14, 244 content elements…". That has nothing to do with the AI tools and adds to the confusion about what Desiderio is.
+>      - The URL label at the top right is faded and unreadable.
+>    - **51s:** The web address is caught mid-typing ("typo3-lab.webconsultin…"), so the full address is never readable. It also differs from the address shown on the earlier screens (webconsulting-typo3-lab.ddev.site, which looks like a local development address).
+>
+> All ten frames were present.
+
+**Grade: pass.** In one sentence: AI tools for TYPO3 in the lab (an editor chat, Skillflow, Skillspector, 61 agent skills, the MCP server, the Abilities registry, llms.txt) for editors, developers and outside agents, with a person approving every change.
+
+**Pictures only (case-i8).** Prompt:
+
+```text
+You are shown a short video as ten still frames, evenly spread over its length. There is no sound and there are no captions: the pictures are all you get. Do not open, list or search any other file, and do not use the web.
+
+Frames: 10 files in the folder ~/lab-backups/2026-12-05/f5-blind/case-i8/ named frameNN_tSSSs.jpg (NN = order, SSS = second in the video): frame01_t002s.jpg, frame02_t008s.jpg, frame03_t013s.jpg, frame04_t018s.jpg, frame05_t024s.jpg, frame06_t029s.jpg, frame07_t035s.jpg, frame08_t040s.jpg, frame09_t046s.jpg, frame10_t051s.jpg. Open each with the Read tool, in order; if a name does not exist, skip it and say so (do not list the folder). The video is 54 seconds long.
+
+Answer in this form, in your own words:
+1. For each frame (by its second): what does it show, and what has happened or been achieved at that point? If you cannot tell from the picture, say "cannot tell" and why.
+2. In two or three sentences: what happens in the video as a whole?
+```
+
+Answer, verbatim:
+
+> All ten frames were there; none were missing.
+>
+> **1. Frame by frame**
+>
+> - **2 s:** An AI chat with a faded overlay on top. Behind it, the chat asks "Shall I proceed?" and shows an "Approval required" box: a draft page called "Summer party 2027" is to be created under "Desiderio". The page would be hidden at first, have no content, and need a person to make it visible. The buttons are "Create new page as draft" and "Cancel". The faded overlay title reads "AI for TYPO3, with people in charge", with the subtitle "For TYPO3 teams: editors, developers and the agents they let in." **Achieved:** the AI has proposed a change and is waiting for approval. Nothing has been created yet.
+> - **8 s:** The same approval box, now sharp because the title has faded out. **Achieved:** still waiting. I cannot tell whether anyone clicks a button.
+> - **13 s:** The same box shown smaller, with the label "For editors · Nothing saved before approval". **Achieved:** the point being made is that nothing is saved until a person approves. I cannot tell whether the page is ever created, because no frame shows a click or a result.
+> - **18 s:** A record headed "Skill run #12: typo3-seo", marked "Success". It ran on 2026-09-27 at 01:14 in the Staging workspace with the nr-llm engine, against the page "MCP Server: connect your AI assistant to TYPO3" (pages:1070). The label reads "Review and checks · Skillflow: a review of a draft". **Achieved:** an SEO skill finished reviewing a draft page in staging.
+> - **24 s:** A "Skills Inspector" page for the skill "php-modernization", which is enabled and flagged "Warning" with 5 findings. Two are visible: a "Destructive command" warning about an `rm -rf` of PHPStan cache paths, and an "Autonomy prompt" info note saying an instruction pushes the agent to act without confirmation. **Achieved:** the inspector has scanned the skill's text and flagged risky instructions for a person to review.
+> - **29 s:** Terminal output from an extension scanner, labelled "For developers · One skill, one result". The highlighted summary reads: TYPO3 14.3.12, 32 files in 1 package, 10 strong, 4 weak, 1 known false positive, 0 parse errors. Below it are hits in an "instagram" extension, for example the use of PageLayoutView and `GeneralUtility::_GET()`, plus one finding marked as a Core scanner false positive. **Achieved:** an upgrade scan ran and produced a sorted list of findings.
+> - **35 s:** The MCP Server backend module on the "Tools" tab, showing 69 tools, 0 access tokens and a "Warning" on the connection check. Each tool is listed with its effect, for example ApplicationInfo marked "Read only" and ApplyShadcnPreset marked "Changes data" and "Admin". **Achieved:** what connected AI clients are allowed to do is listed and labelled. I cannot tell from this frame what the warning is about.
+> - **40 s:** An "Abilities registry" page showing 13 of 13 abilities, with filters for category, surface and risk tier. abilities/catalog and abilities/describe are shown as low risk, read-only and idempotent, with the scope abilities:read and no side effects. **Achieved:** each ability is listed with its risk level and scopes.
+> - **46 s:** A cross-fade. Underneath is a plain-text Desiderio page: shadcn/ui for TYPO3 v14, 244 content elements, 62 Fluid components, 15 theme presets, GPL-2.0, with a pointer to agents.md. On top, the title "AI in TYPO3, with people in charge" comes back with the line: "An AI chat, one model setup, AI form logic, agent skills and open agent protocols. The chat asks before every write." **Achieved:** the closing summary.
+> - **51 s:** A black screen where a web address is being typed: "typo3-lab.webconsultin…" with a cursor. **Achieved:** the end card showing the site address. It is cut off mid-word, so I cannot see the full address.
+>
+> **2. The whole video**
+>
+> This is a short promotional film about AI features in a TYPO3 lab site, built around the idea that people stay in charge. It starts with an AI chat that asks for approval before creating a draft page. It then shows review and safety tools: a skill run on a draft, a skill inspector flagging risky instructions, an upgrade scanner's results, and lists of MCP tools and abilities labelled by risk. It ends with the summary line "the chat asks before every write" and the site address.
+
+**Result: pass.** In one sentence: An AI chat that asks before it creates a draft, then review and safety tools (a skill run on a draft, a skill inspector, an upgrade scan, MCP tools and abilities labelled by risk), ending on "the chat asks before every write". Beats read: All: the chat's approval card, Skillflow and Skillspector, the developer's scan, the MCP tools and the Abilities registry, the "11 AI tools" summary.
+
+**Noted:** The MCP server's "Warning" at "Connection check" (both testers; re-capture planned). "Skillspector" on the voice, "Skills Inspector" on the screen. The numbers 11 tools, 61 skills, 69 MCP tools and 13 abilities read as a muddle to the captioned tester.
+
+**Changed:** Nothing.
+
+**Takes:** none to record again.
+
+### agentic-skills
+
+Rendered with every take and the `focus` bed (`focus-1`): `agentic-skills-89633f88.mp4`, 54.28 s, -16.1 LUFS, -1.9 dBTP, LRA 3.3 LU; with `focus-2` the sound checks pass too. 0 failing checks, every line with its take, 0 decode errors. Captions en, de, zh, hu (14 cues, at most two lines of 42 columns). Not seeded.
+
+Review loop: largest brightness step within 0.1 s -37.1 at 10.23 s (no flash), no still stretch without voice, no silence at the end. Label band: hub films have no ask chip; every picture carries its own label ("eyebrow · head", 36 px), which both testers quoted to name the beats.
+
+**Blind test with captions (case-n5).** Prompt:
+
+```text
+You are shown a short video as ten still frames, evenly spread over its length, plus the text of its captions. That is all you get: do not open, list or search any other file, and do not use the web.
+
+Frames: 10 files in the folder ~/lab-backups/2026-12-05/f5-blind/case-n5/ named frameNN_tSSSs.jpg (NN = order, SSS = second in the video): frame01_t002s.jpg, frame02_t008s.jpg, frame03_t013s.jpg, frame04_t018s.jpg, frame05_t024s.jpg, frame06_t029s.jpg, frame07_t035s.jpg, frame08_t040s.jpg, frame09_t046s.jpg, frame10_t051s.jpg. Open each with the Read tool, in order; if a name does not exist, skip it and say so (do not list the folder). The video is 54 seconds long.
+
+Captions ([m:ss] = when the caption appears):
+[0:00] Your coding agent knows TYPO3 in general.
+[0:03] typo3-skills teaches it how experienced TYPO3 developers do the work.
+[0:10] 61 open-source skills in twelve groups,
+[0:13] for Claude Code, Codex, Cursor and Gemini.
+[0:17] One clone, one install script.
+[0:21] Each skill is a whole job:
+[0:23] an upgrade checked screen by screen against the old site,
+[0:27] an accessibility scan that names the template,
+[0:30] a release checked before the tag.
+[0:33] They build on the TYPO3 Dev Companion's version-aware knowledge,
+[0:37] and on what the community teaches at MTUG and TYPO3camp München.
+[0:43] Find a skill in seconds:
+[0:45] search, filter by group, copy the install line.
+[0:50] Open source. Clone the skills, and help us improve them.
+
+Answer in this form, in your own words:
+1. What is the product?
+2. Who is it for?
+3. What does one get from it?
+4. List anything on screen you could not read or understand, or that did not make sense to you, each with the frame's second.
+```
+
+Answer, verbatim:
+
+> 1. **What is the product?**
+>    typo3-skills is a free, open-source set of 61 "skills" for AI coding agents. A skill is a folder of instructions, references and scripts. The agent loads one when a task matches it. Together they teach the agent how to work with TYPO3 v14. You clone the repository and run one install script, and the skills go into the folders that Claude Code, Cursor, Gemini CLI, Codex and others read. The skills build on the TYPO3 Dev Companion, a local, read-only helper that knows which TYPO3 version you run, and on talks from the TYPO3 community (MTUG, TYPO3camp München). A web page lets you search the skills and filter them.
+>
+> 2. **Who is it for?**
+>    TYPO3 developers and agencies who already use an AI coding agent (Claude Code, Codex, Cursor, Gemini) and want it to work the way experienced TYPO3 people do, not just from general knowledge.
+>
+> 3. **What does one get from it?**
+>    - Ready-made, complete workflows instead of generic answers. The video shows three:
+>      - a site upgrade that is checked against the old site, comparing HTTP, page structure and screenshots
+>      - an accessibility scan that points to the exact template file and line
+>      - a check of a release before it is tagged
+>    - A quick install for several agents at once.
+>    - A searchable catalogue with filters, plus a ready install line to copy.
+>    - Knowledge that follows the installed TYPO3 version and draws on community talks.
+>    - The chance to contribute, since it is open source.
+>
+> 4. **Things I could not read, could not understand, or that did not make sense:**
+>    - **2 s:** Two images are blended over each other. A title, "typo3-skills: TYPO3 work, done right", and the line "For TYPO3 developers who work with a coding agent" sit on top of the web page's headline and buttons. At the bottom, a terminal line is cut off and cannot be read.
+>    - **13 s / 18 s:** These two frames are almost the same terminal screen. "16 pinned Netresearch skills" is not explained, and I don't know what Netresearch is here. The output also lists "Generic agents" and "Windsurf", but the captions name only four tools, and the box highlights only four. The "twelve groups" from the caption never appear on screen. The clone mentioned in "One clone" is not shown, only the install command. A personal home path (~/...) is visible.
+>    - **24 s:** The numbers look like they contradict the claim. The screen says "Visual: 0/360 identical", "DOM: 0/80 identical" and "HTTP/metadata: 1/80 identical". Yet the last line says "HTTP, DOM and visual proof identical". I cannot tell what "declared" means, or what the "loop 140" and "Loop gate" are. To a newcomer it looks like the upgrade failed.
+>    - **29 s:** "Axe issue types: 0", but "Template/static findings: 127". It is not clear whether that is good or bad. The labels "15 lines left out" and "108 lines left out" make it feel cut short. "packages/desiderio" is not explained.
+>    - **35 s:** The diagram names "Claude Code, Cursor, GitHub Copilot or Codex". The captions say Gemini, not Copilot. The bottom of the diagram is cut off: there are boxes whose text cannot be read. The credit text at the top right is very small. Beyond this one diagram, it is not explained what the Dev Companion is.
+>    - **40 s:** The example talk is from 2023, is about TYPO3 v12 and has a German description. The product is pitched for v14, so it looks dated.
+>    - **46 s:** Another blend of two images, with doubled and ghosted text. It shows "4 skills for 'upgrade'" and "28 skills for 'upgrade'" at the same time. The right edge is cut off ("Content mode…", "Testing…", "Comma…"), and so is the description of the first result.
+>    - **51 s:** Only "$ git" is typed. No repository address or clone command can be seen, so the closing call to "clone the skills" has nothing on screen to act on, at least in this frame. The only repository address appears earlier, in small type in the diagram at 35 s: github.com/dirnbauer/typo3-skills.
+>
+> All ten frames existed. None were skipped.
+
+**Grade: pass.** In one sentence: typo3-skills: 61 open-source skills that teach coding agents (Claude Code, Codex, Cursor, Gemini) how experienced developers do TYPO3 v14 work, installed by one script, findable in a catalogue.
+
+**Pictures only (case-n5).** Prompt:
+
+```text
+You are shown a short video as ten still frames, evenly spread over its length. There is no sound and there are no captions: the pictures are all you get. Do not open, list or search any other file, and do not use the web.
+
+Frames: 10 files in the folder ~/lab-backups/2026-12-05/f5-blind/case-n5/ named frameNN_tSSSs.jpg (NN = order, SSS = second in the video): frame01_t002s.jpg, frame02_t008s.jpg, frame03_t013s.jpg, frame04_t018s.jpg, frame05_t024s.jpg, frame06_t029s.jpg, frame07_t035s.jpg, frame08_t040s.jpg, frame09_t046s.jpg, frame10_t051s.jpg. Open each with the Read tool, in order; if a name does not exist, skip it and say so (do not list the folder). The video is 54 seconds long.
+
+Answer in this form, in your own words:
+1. For each frame (by its second): what does it show, and what has happened or been achieved at that point? If you cannot tell from the picture, say "cannot tell" and why.
+2. In two or three sentences: what happens in the video as a whole?
+```
+
+Answer, verbatim:
+
+> All ten frames were there and I opened each one in order.
+>
+> **1. Frame by frame**
+>
+> - **2 s:** Two pictures overlap, so one scene is fading into the next. Underneath is a web page under the breadcrumb "Agentic skills" with the heading "Skills that teach your coding agent TYPO3 v14". It says 61 open-source skills work with Claude Code, Codex, Cursor and Gemini, and has two buttons, "Find a skill" and "Install the skills". On top, fading out, is a title card: "typo3-skills: TYPO3 work, done right" and "For TYPO3 developers who work with a coding agent." A terminal bar labelled "typo3-skills — install.sh" sits at the bottom. So far only the topic has been introduced.
+> - **8 s:** The same page, now clear and with no overlay. The bar "typo3-skills — install.sh" is still at the bottom, so the install step seems to be coming next. Nothing has been done yet.
+> - **13 s:** A terminal runs `../typo3-skills/install.sh --project-only` in a project called "my-site". It refreshes the lists (61 skills, 16 pinned Netresearch skills) and installs the skills at project level. Each tool gets a tick with "61 skills available": generic agents, Claude Code, Cursor, Gemini CLI, Codex and Windsurf. A box highlights Claude Code, Cursor, Gemini CLI and Codex. It ends in green with "Installation Complete!" At this point the skills are installed for all these agents.
+> - **18 s:** The same terminal result, shifted a few pixels, most likely a slow zoom or pan. Nothing new happens; it stays on the finished installation.
+> - **24 s:** A Claude Code screen titled "film-upgrade-proof · final compare-all, loop 140". The command `t3u compare-all` compares a baseline (before) with captures taken after. The results:
+>   - HTTP/metadata: 1/80 identical, 0 different, 79 declared, 0 missing
+>   - DOM: 0/80 identical, 80 declared
+>   - Visual: 0/360 identical, 0 different, 360 declared, 0 errors
+>   - Loop gate: green
+>   - Final line, in green: "HTTP, DOM and visual proof identical; loop gate green", followed by `exit=0`
+>
+>   So the tool reports that the site upgrade passed its before-and-after proof. One caution: almost all the differences are "declared" (accepted in advance) rather than truly identical, even though the last line says "identical". I cannot tell from the picture what those declared differences are.
+> - **29 s:** A file called report.md, shown rendered, dated 2026-12-05 18:06, which looks like an accessibility check. Its summary: 5 URLs and 5 page states scanned, 0 axe issue types, 0 axe occurrences, but 127 template/static findings. One warning is visible: an Input component in `packages/desiderio/.../Input.fluid.html:21` seems to rely on a placeholder instead of a proper label. The finding is that the live pages are clean in the automated (axe) check, but the static check of the templates still flags 127 points. A lot of the report is cut ("15 lines left out", "108 lines left out"), so I cannot tell how bad the rest is.
+> - **35 s:** A diagram titled "One line leaves the machine", with the tag "Built on · TYPO3 Dev Companion". It credits Benjamin Kott as the original author and says it was redrawn by webconsulting with a typo3-skills card added. On "your machine", a coding agent (Claude Code, Cursor, GitHub Copilot or Codex) talks to the TYPO3 Dev Companion, which reads docs.typo3.org and TYPO3 services read-only. On the outside, a "NEW" typo3-skills card (61 skills, a github.com link) feeds skills into the agent. The point is to show where the skills fit in the architecture, not to show a result.
+> - **40 s:** A web page section on webconsulting-typo3-lab.ddev.site/ai/agentic-skills/ titled "Built on talks from the TYPO3 community". It mentions MTUG (the Munich TYPO3 User Group) and TYPO3camp München. Timeline entry no. 1 is dated 9 October 2023: "Content types with Content Blocks" by Nikita Hovratov, with the related skill typo3-content-blocks. This shows where the skills come from; it is not a result.
+> - **46 s:** The skills search panel, mid-transition: two layouts overlap, one says "4 skills for 'upgrade'" and the other "28 skills for 'upgrade'". "upgrade" has been typed in the search box. You can see category chips (Proven site upgrade 4, Upgrade planning and migration 4, Automated code migration 4, and others) and filters. The top result is typo3-upgrade-run by webconsulting, which updates a DDEV TYPO3 site from 12/13 to 14.3 LTS and proves visitors see no difference. A search for upgrade skills is shown. I cannot tell which count, 4 or 28, is the final one.
+> - **51 s:** A black terminal with `$ git` typed and the cursor still blinking. Probably the start of the closing call to action, such as a `git clone` of the repo, but the command is not finished, so I cannot tell what follows.
+>
+> **2. The video as a whole**
+>
+> The video promotes "typo3-skills", a set of 61 open-source skills that teach coding agents (Claude Code, Cursor, Codex, Gemini and others) how to work with TYPO3 v14. It shows the one-command install, then evidence of what the skills achieve: an upgrade proof the tool reports as passing (with almost all differences declared in advance) and an accessibility report that is clean in the automated check but lists 127 template findings. It closes by placing the skills in the TYPO3 Dev Companion architecture, crediting community talks, demonstrating the skills search, and ending on a terminal where `git` is being typed.
+
+**Result: pass.** In one sentence: The one-command install for several agents, an upgrade proof and an accessibility report as evidence, the Dev Companion diagram and the community talks, the skill search. Beats read: All: install, upgrade proof, accessibility report, where the skills come from, the finder.
+
+**Noted:** Both testers read "0/360 identical … 360 declared … proof identical" as a contradiction (fixed below). The install terminal shows a home path (`~/…`, the run as it ran; R-rule "addresses as they are"); the Dev Companion diagram names "GitHub Copilot" where the voice names Gemini (it is Benjamin Kott's diagram); the finder dissolve shows "4 skills" and "28 skills" at once.
+
+**Changed:** The upgrade verdict's label is now "typo3-upgrade-closure · declared: accepted before the compare" (was "An upgrade, proven"): the same meaning the planning thread gave the verdict in skills-proven-site-upgrade; rendered again, sound and timing unchanged (see the numbers).
+
+**Takes:** none to record again.
+
+### redaktion
+
+Rendered with every take and the `calm` bed (`calm-1`): `redaktion-8c07bed2.mp4`, 56.44 s, -16.1 LUFS, -1.8 dBTP, LRA 2.6 LU; with `calm-2` the sound checks pass too. 0 failing checks, every line with its take, 0 decode errors. Captions en, de, zh, hu (15 cues, at most two lines of 42 columns). Not seeded.
+
+Review loop: largest brightness step within 0.1 s -22.9 at 54.1 s (no flash), no still stretch without voice, no silence at the end. Label band: hub films have no ask chip; every picture carries its own label ("eyebrow · head", 36 px), which both testers quoted to name the beats.
+
+**Blind test with captions (case-w2).** Prompt:
+
+```text
+You are shown a short video as ten still frames, evenly spread over its length, plus the text of its captions. That is all you get: do not open, list or search any other file, and do not use the web.
+
+Frames: 10 files in the folder ~/lab-backups/2026-12-05/f5-blind/case-w2/ named frameNN_tSSSs.jpg (NN = order, SSS = second in the video): frame01_t002s.jpg, frame02_t008s.jpg, frame03_t014s.jpg, frame04_t019s.jpg, frame05_t025s.jpg, frame06_t031s.jpg, frame07_t036s.jpg, frame08_t042s.jpg, frame09_t047s.jpg, frame10_t053s.jpg. Open each with the Read tool, in order; if a name does not exist, skip it and say so (do not list the folder). The video is 56 seconds long.
+
+Captions ([m:ss] = when the caption appears):
+[0:00] Typewright is a Mac app for TYPO3 editors.
+[0:03] Write, translate and prepare whole pages,
+[0:06] and TYPO3 still decides what goes live.
+[0:11] It shows your pages the way TYPO3 builds them:
+[0:14] the page tree, and each element as a card.
+[0:18] New elements come from TYPO3's own wizard,
+[0:21] in the groups your site defines.
+[0:24] Every field TYPO3 defines is there,
+[0:27] and you type straight into it.
+[0:30] Translations are written in the same form, field by field.
+[0:34] The media library shows the folders and files TYPO3 already has.
+[0:40] News articles get their text, images and videos in one window.
+[0:45] Before anything goes live,
+[0:46] every change waits for review, and TYPO3 publishes it.
+[0:51] Typewright, by webconsulting. Ask us for a demonstration.
+
+Answer in this form, in your own words:
+1. What is the product?
+2. Who is it for?
+3. What does one get from it?
+4. List anything on screen you could not read or understand, or that did not make sense to you, each with the frame's second.
+```
+
+Answer, verbatim:
+
+> All ten frames were there and I opened each one in order.
+>
+> **1. What is the product?**
+> Typewright, made by webconsulting. It's a desktop app for macOS, still marked "macOS beta", that works on the content of a TYPO3 website. In the app you can browse the page tree and edit content elements as cards. You can add new elements through TYPO3's own element picker, fill in every field and translate field by field. It also lets you manage the media library and edit news articles with their images and video. Changes are collected and sent to TYPO3 for review and publishing.
+>
+> **2. Who is it for?**
+> Editors who keep TYPO3 websites up to date, especially on sites with several languages. The interface shown is in German, so German-speaking teams seem to be included. The demo page is aimed at agencies ("Für TYPO3-Agenturen").
+>
+> **3. What does one get from it?**
+> A quieter, native Mac place to write and prepare whole pages, translations, media and news. It still sticks to TYPO3's own structure: the page tree, the element types, the fields and the files already in the system. Drafts stay on your Mac. Nothing goes live until it has been reviewed and TYPO3 publishes it, so you stay in control of what appears on the site.
+>
+> **4. Things I couldn't read, couldn't follow, or that seemed odd**
+> - **2s:** The whole frame is dimmed grey, probably mid-fade. The text is readable but faint.
+> - **14s:**
+>   - The left edge of the app window is cut off: there is a stray "e" at the top and "po3-" at the bottom.
+>   - It isn't clear what the "+3" next to every page in the tree means.
+>   - "17/17" on the language tabs isn't explained (probably 17 of 17 elements translated).
+> - **19s:**
+>   - The category at the bottom of the list ("Footer & Servicebereiche 23"?) is cut off.
+>   - The app logo behind the dialog is hidden.
+>   - The element descriptions are in small German text that ends in "…", so they are only partly readable.
+> - **25s:**
+>   - The demo heading "Every pair of block types in 100 blocks" means nothing to an outsider. Its subheader runs off the edge.
+>   - Page names in the tree are cut short ("Inline records in th…", "Navigation & Wayfi…").
+>   - One sentence says it uses italic emphasis, but it is shown in tiny type and doesn't look italic.
+>   - I don't know what the "Schreibfokus" button does.
+> - **31s:** Again the left edge is cut off ("tte", "typo3-"). The German translation screen is readable, but the English originals are shown small.
+> - **36s:**
+>   - The file names are long hash strings.
+>   - The text inside the thumbnail images is too small to read.
+>   - "631 Dateien … 60 geladen" ("631 files, 60 loaded") is unclear.
+>   - The file details at the bottom are cut off.
+> - **42s:**
+>   - The overlay "Its images and its video" doesn't say whose. I could only assume it means the news article.
+>   - The list of allowed file types is too small to read comfortably.
+>   - "Me_at_the_zoo.youtube" looks odd as a file name.
+>   - The checkbox line at the bottom is cut off.
+> - **47s:**
+>   - The status badge says "modified" in English inside an otherwise German interface.
+>   - The "Bereich" column shows technical table names ("accordion_items", "content_grid_items") that an editor wouldn't understand.
+> - **53s:**
+>   - The frame is dimmed and shows the TYPO3 backend rather than the app. The labels say this is TYPO3's Publish module, workspace "Typewright Tests".
+>   - The "Integrity" column is empty.
+>   - The user is called "Film admin".
+>   - The closing caption ("Typewright, by webconsulting. Ask us for a demonstration.") starts at 0:51. Even so, this frame shows no end card, logo or contact details, so I couldn't see how to reach them.
+> - **Across the video:** The page says "macOS beta" (2s), but the overlay says version 2.4.0 (14s, 47s). A beta at version 2.4 seems a little contradictory.
+
+**Grade: pass.** In one sentence: Typewright by webconsulting, a Mac app (beta) for TYPO3 editors: pages, elements, translations, media and news in TYPO3's own structure; nothing goes live until it is reviewed and TYPO3 publishes it.
+
+**Pictures only (case-w2).** Prompt:
+
+```text
+You are shown a short video as ten still frames, evenly spread over its length. There is no sound and there are no captions: the pictures are all you get. Do not open, list or search any other file, and do not use the web.
+
+Frames: 10 files in the folder ~/lab-backups/2026-12-05/f5-blind/case-w2/ named frameNN_tSSSs.jpg (NN = order, SSS = second in the video): frame01_t002s.jpg, frame02_t008s.jpg, frame03_t014s.jpg, frame04_t019s.jpg, frame05_t025s.jpg, frame06_t031s.jpg, frame07_t036s.jpg, frame08_t042s.jpg, frame09_t047s.jpg, frame10_t053s.jpg. Open each with the Read tool, in order; if a name does not exist, skip it and say so (do not list the folder). The video is 56 seconds long.
+
+Answer in this form, in your own words:
+1. For each frame (by its second): what does it show, and what has happened or been achieved at that point? If you cannot tell from the picture, say "cannot tell" and why.
+2. In two or three sentences: what happens in the video as a whole?
+```
+
+Answer, verbatim:
+
+> All ten frames were there and I opened each one.
+>
+> **1. Frame by frame**
+>
+> - **2 s:** A web page that is dimmed, probably fading in. The breadcrumb reads Home / Software / Typewright. The title is "Typewright: a calm Mac workspace for TYPO3 content". Above the tagline "Write now. Publish when you are ready." is the label "Software by webconsulting · macOS beta", and below it a short description: write news, build pages, translate, manage images, keep drafts on the Mac and send them to TYPO3 when you decide. At this point the product has only been introduced.
+> - **8 s:** The same page at full brightness. Nothing new has happened; the fade-in has simply finished.
+> - **14 s:** A cut to the app. The caption reads "Typewright 2.4.0 · macOS · German interface · TYPO3 lab demo content". It shows a page tree for "Desiderio" with sections such as Product, Features, AI and Pricing. The page "Desiderio" is open, with language tabs for English (the original), Deutsch, 中文 and Magyar, each marked 17/17. Below is a list of its 17 content elements, such as a hero section and a video feature, tagged "Übersetzt" (translated). So far the video has shown that the app opens a TYPO3 site and that this page is fully translated.
+> - **19 s:** The caption reads "Typewright · TYPO3's element wizard". A "Neues Element" (new element) dialog is open, with a search field, categories on the left and choices such as Text, Text & Bilder, Bilder and Text & Medien. The user is about to add a content element. I cannot tell which one they pick, because no frame shows the choice.
+> - **25 s:** The caption reads "Every field of an element". A text element is open for editing, with the heading "Every pair of block types in 100 blocks", a link field, a subheader and a rich-text editor holding formatted sample text. This shows that every field of one element can be edited in the app. I cannot tell from a still whether anything was actually changed.
+> - **31 s:** The caption reads "Translating into German, field by field". A section header is open in its German translation, with the heading "Layouts für Artikel und Textseiten". Each field has the English original folded underneath it. The German text is already filled in. I cannot tell whether it was typed during the video or was there before.
+> - **36 s:** The caption reads "The media library: folders and files". The "Medien" view shows a folder tree under fileadmin, a grid of thumbnails in "desiderio-styleguide" (631 files) and a detail panel for one selected image. The user is browsing the files and has selected one.
+> - **42 s:** The caption reads "Its images and its video". A news list is on the left. On the right is the media section of one record, with three files: two photos and a YouTube video. The first photo is selected and has German alt text: "Zwei Menschen mit Schirm auf einem Weg im Frühlingsregen" (two people with umbrellas on a path in spring rain). This shows that images and video are attached to a record and that the image has alt text.
+> - **47 s:** The opening caption is back. The "Freigabe" (approval) screen asks "Bereit für die Freigabe?" (ready for approval?) and says "33 Änderungen warten" (33 changes waiting). It has a "Veröffentlichen" (publish) button and a list of the modified items. So by now there are 33 pending changes. I cannot tell whether the publish button has been pressed yet.
+> - **53 s:** The caption reads "webconsulting-typo3-lab.ddev.site/typo3 · Publish · workspace 'Typewright Tests'". This is TYPO3's own backend, in its workspace view, dimmed, probably fading out. It lists items marked "modified" by "Film admin" at 2026-12-05 19:11, under the Typewright page. So the changes made in the app have reached TYPO3 as pending changes in a workspace. I cannot tell whether they have been published live, because the items still show "modified" and no step that publishes them is visible.
+>
+> **2. The video as a whole**
+>
+> The video is a short product film for Typewright, a Mac app for editing TYPO3 content. It opens on the product's web page, then tours the app with a German interface: page tree and languages, adding an element, editing every field, translating field by field, the media library, and the images and video on a record. It ends with the approval screen showing 33 pending changes, followed by the same changes waiting in a TYPO3 workspace. The stills do not show whether they were finally published.
+
+**Result: pass.** In one sentence: The product page, then the app (German interface): the page tree and languages, the element wizard, every field, a translation field by field, the media library, a record's images and video, 33 changes waiting, and the same changes in TYPO3's workspace. Beats read: All seven app beats and the TYPO3 workspace were read from the pictures, label and large text; the tester translated the German headings itself.
+
+**Noted:** The window's left edge is cut in two beats ("e", "po3-", "tte"); "macOS beta" on the page and "2.4.0" in the label read as a contradiction; the element wizard's German descriptions are small.
+
+**Changed:** Nothing.
+
+**Phone-sized view (frames scaled to 390 px wide).** The label (≈ 7 px tall at that width) and the caption carry each beat; the app's own text is unreadable at that size, so each beat rests on the label, the caption and the large text:
+
+| beat | understood at 390 px from |
+|---|---|
+| 2 Pages and elements | the tree and the cards as shapes; label "Page tree, elements as cards" |
+| 3 Add an element | **weakest:** a dialog with a list, every word of it small German; only the label "TYPO3's element wizard" and the caption say what it is |
+| 4 Every field | the large field "Every pair of block types in 100 blocks" |
+| 5 Translate | the large German heading "Layouts für Artikel und Textseiten" with the label "Translating into German" |
+| 6 Media | the thumbnail grid; label "The media library" |
+| 7 News | the large English headline of the article, then the photos and the video thumbnail |
+| 8 Review | the large German "Bereit für die Freigabe? 33 Änderungen warten", label "Review: 33 changes waiting", then TYPO3's list with its "modified" badges |
+
+**Takes:** none to record again.
+
+# Round 5 (2026-12-05, 21:34 to 21:55): the twelve skill films on their pages
+
+## Seeding
+
+The fixture folders were already complete and in the seeder's form (`Resources/Private/Fixtures/Films/<id>/`):
+- `film.json` with the same keys as the films seeded before, plus `captions.cueLines`;
+- one MP4, one poster, four caption tracks;
+- every file named in `film.json`, and nothing else. The render had removed the old files of each id.
+
+**The twelve were already seeded when this round began**, at 20:49–20:50, by another process, not by this worker:
+- `fileadmin/films/<id>/` held the current files.
+- `sitepackage:films:seed --film=<the twelve> --dry-run` reported **0 changes**.
+
+So this worker did no real seeder run, and there was nothing for a second dry run to confirm. What was done:
+
+1. **A DDEV snapshot** before any write: `f5-films-before-translate-20261205-2135`.
+2. **Translations of the twelve pages only:** `sitepackage:content:translate --site=desiderio --pages=<the twelve
+   pages>`. It updated 10 rows and 18 fields per language (de, zh, hu): the film elements' alt texts, descriptions
+   and transcripts, which the earlier seed had left at their former translations. A second dry run reported 0. Load
+   was 7.6 at the time (the limit for this round is 14).
+3. **Caches of the twelve pages only:** `cache:flushtags pageId_<uid>` for each. There are no static file cache
+   entries for these pages; no full flush.
+4. **Solr:** only the twelve pages' queue items were marked changed, and the desiderio index-queue worker (task 2)
+   ran until none of them was pending (one round). The English documents already held the new transcripts.
+
+## On the pages
+
+Checked with a Playwright script in Chromium. Each film was opened in four languages (`/`, `/de/`, `/zh/`, `/hu/`),
+light and dark, at 390 and 1280 px: 16 page views per film. Once per language at 1280 px, the film was played at
+16× speed to its `ended` event. axe ran in English and German (WCAG 2.0, 2.1 and 2.2 A/AA rules).
+
+| Film | Page | Length shown | Caption tracks | Views passing | axe en / de |
+|---|---|---|---|---|---|
+| skills-accessibility | /ai/agentic-skills/accessibility/ (uid 8532) | 50.06 s; played to 50.07 s in en, de, zh, hu | en, de, zh, hu; the page language default and showing in all four | 16 of 16 | 0 / 0 |
+| skills-code-migration | /ai/agentic-skills/code-migration/ (uid 8527) | 57.41 s; played to 57.41 s in en, de, zh, hu | en, de, zh, hu; the page language default and showing in all four | 16 of 16 | 0 / 0 |
+| skills-content-modelling | /ai/agentic-skills/content-modelling/ (uid 8528) | 56.59 s; played to 56.60 s in en, de, zh, hu | en, de, zh, hu; the page language default and showing in all four | 16 of 16 | 0 / 0 |
+| skills-design-system | /ai/agentic-skills/design-system/ (uid 8530) | 55.19 s; played to 55.20 s in en, de, zh, hu | en, de, zh, hu; the page language default and showing in all four | 16 of 16 | 0 / 0 |
+| skills-editor-experience | /ai/agentic-skills/editor-experience/ (uid 8529) | 49.40 s; played to 49.40 s in en, de, zh, hu | en, de, zh, hu; the page language default and showing in all four | 16 of 16 | 0 / 0 |
+| skills-proven-site-upgrade | /ai/agentic-skills/proven-site-upgrade/ (uid 8525) | 52.17 s; played to 52.17 s in en, de, zh, hu | en, de, zh, hu; the page language default and showing in all four | 16 of 16 | 0 / 0 |
+| skills-release-open-source | /ai/agentic-skills/release-open-source/ (uid 8536) | 49.13 s; played to 49.14 s in en, de, zh, hu | en, de, zh, hu; the page language default and showing in all four | 16 of 16 | 0 / 0 |
+| skills-search-seo-agents | /ai/agentic-skills/search-seo-agents/ (uid 8533) | 56.30 s; played to 56.30 s in en, de, zh, hu | en, de, zh, hu; the page language default and showing in all four | 16 of 16 | 0 / 0 |
+| skills-security-operations | /ai/agentic-skills/security-operations/ (uid 8534) | 57.31 s; played to 57.31 s in en, de, zh, hu | en, de, zh, hu; the page language default and showing in all four | 16 of 16 | 0 / 0 |
+| skills-testing-quality | /ai/agentic-skills/testing-quality/ (uid 8535) | 46.54 s; played to 46.54 s in en, de, zh, hu | en, de, zh, hu; the page language default and showing in all four | 16 of 16 | 0 / 0 |
+| skills-upgrade-planning | /ai/agentic-skills/upgrade-planning/ (uid 8526) | 50.84 s; played to 50.84 s in en, de, zh, hu | en, de, zh, hu; the page language default and showing in all four | 16 of 16 | 0 / 0 |
+| skills-v14-development | /ai/agentic-skills/v14-development/ (uid 8531) | 49.23 s; played to 49.24 s in en, de, zh, hu | en, de, zh, hu; the page language default and showing in all four | 16 of 16 | 0 / 0 |
+
+Checked in every view:
+- **The film's files:** HTTP 200; exactly one video of the film; its MP4 and poster are the current files.
+- **Tracks:** four (en, de, zh, hu); the page language's track is `default` and is the one showing.
+- **Length:** the media duration equals `film.json` to the millisecond.
+- **Texts in the page's language:** the aria label and the section's lead text, and the alt text of the video and
+  of the poster file reference, checked in the database for all four languages.
+- **Layout:** no horizontal overflow, no console error.
+- **Position:** the video section comes straight after the first content element, as the database's sorting puts
+  it, and no element appears twice.
+
+The posters and tracks of four films carry an older hash in their names: content-modelling's tracks, and
+design-system's tracks and poster; editor-experience's and security-operations' posters. These are byte-identical
+to the new renders (checked with `cmp`), and the seeder reuses a file with the same content. The film shown is
+the new one.
+
+## Old files
+
+Before cleaning, `fileadmin/films/` held 6 to 13 unused files per film: 99 in total, from the films of 8 November,
+the picture refresh of 4 December and the intermediate renders of today. For each one, checked that nothing refers
+to it:
+- no `sys_file_reference`;
+- no `sys_refindex` entry other than the file's own `sys_file_metadata` record;
+- no text in the whole database names it (full dump searched; only the `sys_file` rows themselves);
+- no Solr core holds a film path;
+- the sitemaps and `llms.txt` name none.
+
+**Removed: 99 files,** deleted through TYPO3's file API (`File::delete()`: the file, its `sys_file` record and its
+processed files) by a temporary CLI script, `var/f5/delete-old-films.php`. It is in `var/` on the host and in the
+container, both ignored by Git, and kept for the hub films. Each film's folder now holds exactly its six files
+(72 `sys_file` rows for the twelve).
+
+## Texts that mention a film's length or chapters
+
+Searched:
+- the site package's content sources (`Resources/Private/Data/Content`, `Classes`, the language files);
+- the translation memories;
+- the whole database: the sixteen films' old lengths in four languages, and "chapters" or "in fifteen features".
+
+For the twelve skill films there is nothing left to correct. Their pages say the length only in the alt text,
+which now matches.
+
+Found for the hub films: `lab-overview`'s seeded header still reads "Das webconsulting TYPO3-Labor in 59 Sekunden"
+(and the other languages). It is its old seeded film; seeding the new film replaces it. The other "… in N seconds"
+headers in the lab belong to films outside the sixteen (Agentation, Astryx, the element-group films …) and are
+correct for those films. The "ten chapters" texts are about the content-element catalogue, not films.
+
+## The hub films
+
+Not seeded. At 21:53 the capture worker was still rendering:
+- `ai` again, started at 21:53;
+- `lab-overview` with only its English track (21:51).
+
+Round 3 of `films-f6-hub-films.md` has no results table yet. They will be seeded when that worker is done, the
+same way:
+- dry run, seed, second dry run;
+- translations of their pages, then each page's cache;
+- page checks in four languages;
+- old files, then the "in 59 Sekunden" header.
+
+# Round 6 (2026-12-05, 22:00 to 22:10): the four hub films on their pages
+
+## The refreshed renders, checked against round 4
+
+The capture worker kept my round-4 files in its scratchpad (`…/0d7ad0ff…/scratchpad/before/<id>/`). Each one's
+SHA-256 begins with the hash in its name (the render names files that way), so they are my files, untouched.
+
+| Film | Round 4 → now | Audio stream (md5 of the copied AAC) | Frames | Duration | Captions en, de, zh, hu | Loudness / true peak now (round 4) |
+|---|---|---|---|---|---|---|
+| lab-overview | `4e6eefa6` → `f09d8e1b` | identical | 1678 = 1678 | 55.933 s = 55.933 s | byte-identical | −16.1 / −1.8 (−16.1 / −1.8) |
+| ai | `d0dc1a9b` → `0261c772` | identical | 1624 = 1624 | 54.148 s = 54.148 s | byte-identical | −16.1 / −1.9 (−16.1 / −1.9) |
+| agentic-skills | `89633f88` → `ff12a9a8` | identical | 1628 = 1628 | 54.276 s = 54.276 s | byte-identical | −16.1 / −1.9 (−16.1 / −1.9) |
+| redaktion | `8c07bed2` → `85140250` | identical | 1693 = 1693 | 56.443 s = 56.443 s | byte-identical | −16.1 / −1.8 (−16.1 / −1.8) |
+
+The worker's claim holds. Comparing frames one per second, the picture changed in the beats it names; on the four
+new contact sheets:
+- the hero now says "Request a demo";
+- the MCP list no longer shows the "Warning" badge;
+- the search suggestions, theme presets, finder, llms.txt and edge crops are the corrected pictures;
+- the "declared" label of agentic-skills' verdict is unchanged;
+- no text is cut at an edge.
+
+Nothing in sound or timing moved.
+
+## Seeding
+
+1. **DDEV snapshot:** `f5-hubs-before-seed-20261205-2201`.
+2. **Seeder:** `sitepackage:films:seed --film=lab-overview,ai,agentic-skills,redaktion`. The dry run showed 7 file
+   fields, the run changed 7 file fields (7 files imported), and a second dry run reported 0. The films' texts were
+   already current: they had been seeded earlier with the round-4 texts, which did not change.
+3. **Translations:** `sitepackage:content:translate --pages=2232,2229,8243,8447` updated 14 rows and 25 fields per
+   language. Among them are the film elements' headers, alt texts, descriptions and transcripts, including
+   lab-overview's former "Das webconsulting TYPO3-Labor in 59 Sekunden". A second dry run reported 0.
+4. **Caches:** `cache:flushtags pageId_2232,pageId_2229,pageId_8243,pageId_8447` only.
+5. **Solr:** the four pages' queue items re-indexed (desiderio worker); none pending, no errors.
+
+The load was between 4.8 and 8.4 at every step.
+
+## On the pages
+
+Same checks as round 5: four languages, light and dark, 390 and 1280 px, played to the end once per language, axe
+in English and German. Two adaptations:
+- `/resources` exists in three sites, so the desiderio page (2232) is named explicitly.
+- The film position is checked as "rendered order equals database order", because `agentic-skills` and
+  `redaktion` sit after a named element, not after the first one.
+
+All 64 views pass. axe finds 0 violations on all four pages in both languages.
+
+`redaktion`'s poster has the older name `redaktion-poster-8c07bed2.webp`: it is byte-identical to the refreshed
+poster, and the seeder reused it. The same holds for the four hub films' caption tracks (round-4 names, identical
+content).
+
+## Old files
+
+68 unused files of the four ids were deleted, after checking that nothing refers to them:
+- no file reference, no reference-index entry other than the files' own metadata;
+- no text in the database (full dump), no sitemap, no `llms.txt`;
+- nothing in the site package's sources.
+
+They were deleted with the same script through TYPO3's file API. Each folder now holds its six files (28 in all,
+since the four hub films' folders hold the current MP4 and poster plus the four reused tracks). The temporary script
+`var/f5/delete-old-films.php` has been removed again (host and container).
+
+## Texts around the players
+
+All sixteen pages were searched, rendered, in English and German, plus the whole database: no stated length, no
+chapter count and no "in fifteen features" that belongs to a film remains.
+- lab-overview's "in 59 Sekunden" header is gone (step 3 above).
+- The Typewright page's "Features 1 to 5 of 15" (and German "Funktionen 1 bis 5 von 15") headings describe the
+  app's fifteen features in three tabs. They are about the product, not the old film, so they stay.
+- Nothing else on the page refers to a length or a number of chapters.
+
+No source had to be corrected.
+
+## Downloads next to the player
+
+No page with one of the sixteen films offers the lab as a download.
+- The player's own "Download the video" is the `<video>` element's fallback link, which browsers do not show.
+- The only visible "download" wording on the sixteen pages is the Hungarian "Skillek letöltése" on
+  `/hu/ai/agentic-skills/`. That is the memory's translation of the hub's "Get the skills" button: it leads to the
+  skills on GitHub, which matches the films' "clone the skills". Left as it is.
+
+## All sixteen films on their pages
+
+| Film | Page (uid) | File | Length shown | Tracks | Page checks | axe en / de |
+|---|---|---|---|---|---|---|
+| lab-overview | /resources/ (2232) | `lab-overview-f09d8e1b.mp4` | 55.92 s | en, de, zh, hu | 16/16 views, played to the end in 4 languages | 0 / 0 |
+| ai | /ai/ (2229) | `ai-0261c772.mp4` | 54.15 s | en, de, zh, hu | 16/16 views, played to the end in 4 languages | 0 / 0 |
+| agentic-skills | /ai/agentic-skills/ (8243) | `agentic-skills-ff12a9a8.mp4` | 54.28 s | en, de, zh, hu | 16/16 views, played to the end in 4 languages | 0 / 0 |
+| redaktion | /software/typewright/ (8447) | `redaktion-85140250.mp4` | 56.44 s | en, de, zh, hu | 16/16 views, played to the end in 4 languages | 0 / 0 |
+| skills-accessibility | /ai/agentic-skills/accessibility/ (8532) | `skills-accessibility-ddf4b72e.mp4` | 50.06 s | en, de, zh, hu | 16/16 views, played to the end in 4 languages | 0 / 0 |
+| skills-code-migration | /ai/agentic-skills/code-migration/ (8527) | `skills-code-migration-5dbf773f.mp4` | 57.41 s | en, de, zh, hu | 16/16 views, played to the end in 4 languages | 0 / 0 |
+| skills-content-modelling | /ai/agentic-skills/content-modelling/ (8528) | `skills-content-modelling-917e9bcb.mp4` | 56.59 s | en, de, zh, hu | 16/16 views, played to the end in 4 languages | 0 / 0 |
+| skills-design-system | /ai/agentic-skills/design-system/ (8530) | `skills-design-system-79c66abe.mp4` | 55.19 s | en, de, zh, hu | 16/16 views, played to the end in 4 languages | 0 / 0 |
+| skills-editor-experience | /ai/agentic-skills/editor-experience/ (8529) | `skills-editor-experience-bb11f22e.mp4` | 49.40 s | en, de, zh, hu | 16/16 views, played to the end in 4 languages | 0 / 0 |
+| skills-proven-site-upgrade | /ai/agentic-skills/proven-site-upgrade/ (8525) | `skills-proven-site-upgrade-7ade33ff.mp4` | 52.17 s | en, de, zh, hu | 16/16 views, played to the end in 4 languages | 0 / 0 |
+| skills-release-open-source | /ai/agentic-skills/release-open-source/ (8536) | `skills-release-open-source-c028e3e6.mp4` | 49.13 s | en, de, zh, hu | 16/16 views, played to the end in 4 languages | 0 / 0 |
+| skills-search-seo-agents | /ai/agentic-skills/search-seo-agents/ (8533) | `skills-search-seo-agents-39b19945.mp4` | 56.30 s | en, de, zh, hu | 16/16 views, played to the end in 4 languages | 0 / 0 |
+| skills-security-operations | /ai/agentic-skills/security-operations/ (8534) | `skills-security-operations-7f3980a5.mp4` | 57.31 s | en, de, zh, hu | 16/16 views, played to the end in 4 languages | 0 / 0 |
+| skills-testing-quality | /ai/agentic-skills/testing-quality/ (8535) | `skills-testing-quality-5757ab05.mp4` | 46.54 s | en, de, zh, hu | 16/16 views, played to the end in 4 languages | 0 / 0 |
+| skills-upgrade-planning | /ai/agentic-skills/upgrade-planning/ (8526) | `skills-upgrade-planning-408a0891.mp4` | 50.84 s | en, de, zh, hu | 16/16 views, played to the end in 4 languages | 0 / 0 |
+| skills-v14-development | /ai/agentic-skills/v14-development/ (8531) | `skills-v14-development-76cb12d5.mp4` | 49.23 s | en, de, zh, hu | 16/16 views, played to the end in 4 languages | 0 / 0 |

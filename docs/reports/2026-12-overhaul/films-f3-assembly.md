@@ -406,3 +406,69 @@ editor-experience run; nothing was re-run for it. Records List Examples 2.0.4 (p
 on its own fix branch; it was not installed: the skill's own custom view is the Timeline, and the line names only what
 the skill set up.
 
+### skills-accessibility (after the reseed, 18:05)
+
+`typo3-wcag22-aa-agentic` at `734d8cd`, re-scaffolded into `~/projects/film-runs/skills-accessibility/scan-f3-target`
+(the template's example config with the first run's values: the same five lab pages, `maxDynamicActionsPerPage: 0`,
+`testTimeoutMs: 120000`; the example's manual-method line is gone in the template). `raw/scan-f3.log`,
+`raw/report-f3.md`, `raw/accessibility-statement-draft-f3.de.md`.
+
+| | First run (14:41, `c158583`) | Now (18:05, fixed) |
+|---|---|---|
+| pages scanned | 4 of 5 (home page lost at the 60 s timeout) | **5 of 5** (home page 57.0 s, result kept) |
+| page states | 38 (menus and summaries opened despite `0`) | **5** (`0` opens nothing) |
+| axe violations | 0 | 0 |
+| template findings | 127 | 127 |
+| statement status sentence | "**teilweise vereinbar** mit … vereinbar" | "mit den oben genannten Anforderungen **teilweise vereinbar**." |
+| methods listed | automated, static, and a manual spot check nobody did | automated and static only |
+
+On screen: the run log (5 ✓), the rendered report (5 states), the checklist (unchanged), the statement with the new
+status sentence highlighted; its window title names `accessibility-statement-draft.de.md · German, the skill's
+default`. The opening (F5's choice, the report's first finding) uses the new report. **Lines unchanged.**
+
+### skills-search-seo-agents (after the reseed)
+
+- **Beat 2**: the lab blog in English and in German through its language switch (`capture/lab-f3.mjs blog`,
+  `png/lab-blog-en.png`, `png/lab-blog-de.png`, 3 device px), then the `typo3-seo` check run again against the lab
+  **with the real address and no `sed`** (`raw/seo-f3.transcript.txt`, 18:08): canonical and four hreflang links of
+  `/blog/en/`, sitemap 200. Same result as the first run. Line unchanged.
+- **Opening**: a lab blog article (`png/lab-article.png`) instead of the scratch news article, which now appears only in
+  beat 3.
+- **Beat 4**: **no honest search-page picture exists after the reseed.** The queue changed: 294 pages, **13 never
+  indexed** (was 115), 1 with an error; 12 of them belong to Agent Nexus (root 1400), whose site config says
+  `solr_enabled_read: false`, and 1 to the blog (root 15), which has no search page. A query on a site with a search
+  page (`/search/`) finds what it should (e.g. "Poppy": 5 results). So the beat shows the queue, where the unindexed
+  pages are, and the index workers' last runs (still September). The line ("from indexing and facets to finding why a
+  queue is stuck") still holds; the ask "Why does the search miss new pages?" holds only loosely: the missing pages
+  are on sites without search. **Not changed; for the planning thread to decide** (a different ask, e.g. "Why is our
+  search queue not empty?", would fit the run better; it changes no voice line).
+- Silent cut: 56.3 s, 0 failing checks, all six lines have takes in the cache and **no line text changed**.
+
+## Final line tables
+
+Unchanged except the two lines below; the plan's section 4 tables (4.9, 4.12, 4.13) carry the new answers and lines.
+
+## Voice lines whose text changed (to record)
+
+| Film | Line | Old text | New text |
+|---|---|---|---|
+| skills-security-operations | 5 | And it scores the project against a gold standard: our DDEV lab reaches forty percent. | And it scores a project against a gold standard: our DDEV lab is out of scope, a Compose site reaches 85 percent. |
+| skills-editor-experience | 4 | Records appear as cards, compact rows or teasers, set in TSconfig, with nothing in the core patched. | Records appear as cards, a timeline or teasers, set in TSconfig, with nothing in the core patched. |
+
+No other line changed (accessibility, content-modelling, design-system, search-seo-agents: same text; the takes in
+the cache stay valid).
+
+## What a fixed skill still gets wrong
+
+- `typo3-content-blocks`: the generated backend preview repeats the header (the page module prints it already) and
+  shows the link as the word "Link"; the run's hand-edited preview is used (both runs).
+- `typo3-wcag22-aa-agentic`: the statement and the checklist are German only (R5; window title says so).
+- Not a skill defect, but the reason beat 4 of search-seo-agents cannot show a search page: the lab's queue holds 12
+  pages of a site with Solr switched off.
+
+## Checks
+
+Silent cuts rendered for all six (`reviews/<id>/<id>-silent.mp4`, stills, contact sheets, `checks.json`, preview VTT):
+accessibility 48.7 s, content-modelling 56.6 s, design-system 55.2 s, editor-experience 50.3 s, search-seo-agents
+56.3 s, security-operations 58.7 s; 0 failing checks. `verify-film-lines.mjs`: 548 lines over all remakes, 0
+problems. `node --test Tests/JavaScript/`: 39 pass. No scratch DDEV project left (`ddev list`).

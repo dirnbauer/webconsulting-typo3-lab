@@ -6,61 +6,41 @@
       "slug": "/ai/agentic-skills/upgrade-planning"
     }
   ],
-  "title": "Upgrade planning and migration: agent skills for TYPO3",
-  "header": "Upgrade planning and migration in 95 seconds",
-  "description": "<p>Estimate the effort before you start, migrate one cause at a time with a rollback point, and learn from every run. For each skill: the prompt you would type and what it does. Narrated, with selectable captions.</p>",
-  "mp4": "skills-upgrade-planning-5ea43bcf.mp4",
-  "poster": "skills-upgrade-planning-poster-5ea43bcf.webp",
-  "vtt": "skills-upgrade-planning-5ea43bcf.en.vtt",
-  "duration": 95.226,
+  "title": "Upgrade planning: agent skills for TYPO3",
+  "header": "Upgrade planning",
+  "description": "<p>For agencies who plan and run LTS upgrades of client sites. Narrated, with selectable captions.</p>",
+  "mp4": "skills-upgrade-planning-408a0891.mp4",
+  "poster": "skills-upgrade-planning-poster-408a0891.webp",
+  "vtt": "skills-upgrade-planning-408a0891.en.vtt",
+  "duration": 50.835,
   "width": 1920,
   "height": 1080,
   "fps": 30,
   "sound": true,
-  "alt": "Film, 95 seconds: Upgrade planning and migration, 4 agent skills for TYPO3 v14 (typo3-upgrade-effort-model, typo3-project-upgrade, typo3-upgrade-migration, typo3-upgrade-retrospective). Each skill with its own prompt and what it delivers. Narrated, with selectable captions.",
+  "alt": "Film, 51 seconds: Upgrade planning. For agencies who plan and run LTS upgrades of client sites. Each step shows what you ask your coding agent and the real result. Narrated, with selectable captions.",
   "transcript": [
     {
-      "at": "0:02",
-      "text": "How long will the upgrade take, and what happens when a step goes wrong?"
+      "at": "0:00",
+      "text": "How long will the upgrade take, and what if a step goes wrong? Four skills give your coding agent a plan before it touches the code."
     },
     {
-      "at": "0:08",
-      "text": "Upgrade planning and migration: four skills for TYPO3 v14."
+      "at": "0:11",
+      "text": "It estimates the upgrade per extension, from the lock file and each package's constraints: here two and a half to nine hours."
     },
     {
-      "at": "0:16",
-      "text": "Estimates an LTS upgrade per extension, with risk multipliers for the v14 breaking changes."
+      "at": "0:21",
+      "text": "It moves the project itself to the new LTS: site configuration, TypoScript, stored content and database."
     },
     {
-      "at": "0:25",
-      "text": "A number per extension is easier to plan with than a gut feeling, and it shows how much Rector saves: 15 to 20 per cent."
+      "at": "0:32",
+      "text": "Every step runs behind a rollback point, so a failed attempt costs minutes."
     },
     {
-      "at": "0:35",
-      "text": "Moves a deployed project to a new LTS: site configuration, TypoScript, templates, Docker and database."
+      "at": "0:39",
+      "text": "And it reviews a run that stopped halfway: what was done, what is open, what went wrong."
     },
     {
       "at": "0:46",
-      "text": "It covers the project; typo3-extension-upgrade covers extension code."
-    },
-    {
-      "at": "0:53",
-      "text": "Carries out one migration step behind a rollback point: Composer, Rector, Fractor, database or data."
-    },
-    {
-      "at": "1:03",
-      "text": "Small, reversible steps make a failed attempt cheap, and the graph decides how often a step may be retried."
-    },
-    {
-      "at": "1:13",
-      "text": "Reviews past or unfinished upgrade runs: what was done, what is open and what went wrong."
-    },
-    {
-      "at": "1:21",
-      "text": "Git may say a branch is done while the run says otherwise."
-    },
-    {
-      "at": "1:28",
       "text": "Open source. Clone the skills, and help us improve them."
     }
   ],
@@ -68,6 +48,20 @@
     "language": "en",
     "label": "English",
     "burnedIn": false,
+    "cueLines": [
+      0,
+      0,
+      1,
+      1,
+      1,
+      2,
+      2,
+      3,
+      3,
+      4,
+      4,
+      5
+    ],
     "languages": [
       "en",
       "de",
@@ -76,21 +70,21 @@
     ]
   },
   "bytes": {
-    "mp4": 4254032,
-    "poster": 31130,
-    "vtt": 1367,
+    "mp4": 3913607,
+    "poster": 21454,
+    "vtt": 1040,
     "captionTracks": {
-      "en": 1367,
-      "de": 1456,
-      "zh": 1284,
-      "hu": 1492
+      "en": 1040,
+      "de": 1113,
+      "zh": 1046,
+      "hu": 1149
     }
   },
   "generator": "packages/site_package/Build/Film/render-films.mjs",
   "captionTracks": {
-    "en": "skills-upgrade-planning-5ea43bcf.en.vtt",
-    "de": "skills-upgrade-planning-5ea43bcf.de.vtt",
-    "zh": "skills-upgrade-planning-5ea43bcf.zh.vtt",
-    "hu": "skills-upgrade-planning-5ea43bcf.hu.vtt"
+    "en": "skills-upgrade-planning-408a0891.en.vtt",
+    "de": "skills-upgrade-planning-408a0891.de.vtt",
+    "zh": "skills-upgrade-planning-408a0891.zh.vtt",
+    "hu": "skills-upgrade-planning-408a0891.hu.vtt"
   }
 }
