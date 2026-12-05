@@ -3,6 +3,12 @@ import typo3 from "vite-plugin-typo3";
 
 export default defineConfig({
   plugins: [typo3({ aliases: "EXT" })],
+  build: {
+    // Fonts stay files: an inlined url(data:font/woff2;…) breaks the site's
+    // Content Security Policy (font-src without data:), reported on 422 pages
+    // of the QA crawl of 2026-12-05. Every other asset keeps Vite's default.
+    assetsInlineLimit: (filePath) => (/\.(woff2?|ttf|otf)$/.test(filePath) ? false : undefined),
+  },
   resolve: {
     // Manifest keys must be the vendor/ paths TYPO3 knows the extensions by
     // (vendor/webconsulting/<package>/...), whether vendor/ holds a symlink

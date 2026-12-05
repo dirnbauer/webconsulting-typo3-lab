@@ -17,3 +17,6 @@ elementLibrary.hosts: 'desiderio,innesto,core'
 # new slugs), so the redirects TYPO3 creates for them say so.
 redirects:
   httpStatusCode: 301
+
+# Header search: the home page carries the Solr results plugin ("Search the blog").
+desiderio.search.targetPageId: '390'

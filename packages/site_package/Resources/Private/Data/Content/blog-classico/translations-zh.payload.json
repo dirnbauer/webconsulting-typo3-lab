@@ -3437,7 +3437,7 @@
             },
             "set": {
                 "header": "感谢你们的到来",
-                "bodytext": "<p>感谢所有和我们一起庆祝 TYPO3 v14 LTS 的朋友：有演讲、有交流，还有在 <strong>Gleis//Garten</strong> 度过的一个晚上。也感谢主持人 <strong>Georg Ringer</strong> 和 <strong>Sabina Leitner</strong>，以及提供场地和第一轮饮料的 <strong>plan2net</strong>。</p>\r\n<p><em>示意图：活动现场欢呼的观众。照片：<a href=\"https://unsplash.com/license\" rel=\"noopener noreferrer\">Unsplash</a>（Unsplash 许可）。</em></p>",
+                "bodytext": "<p>感谢所有和我们一起庆祝 TYPO3 v14 LTS 的朋友：有演讲、有交流，还有在 <strong>Gleis//Garten</strong> 度过的一个晚上。也感谢主持人 <strong>Georg Ringer</strong> 和 <strong>Sabina Leitner</strong>，以及提供场地和第一轮饮料的 <strong>plan2net</strong>。</p>",
                 "subheader": "TUGA 102 · TYPO3 v14 LTS · 维也纳 Gleis//Garten",
                 "hidden": 0
             },
@@ -4619,16 +4619,8 @@
         {
             "table": "sys_file_reference",
             "uid": 3760,
-            "expect": {
-                "alternative": "活动现场欢呼的人群（示意图）",
-                "title": "感谢 TUGA 102 · 观众",
-                "description": "Photo via Unsplash (Unsplash License)"
-            },
-            "set": {
-                "alternative": "示意图：活动现场欢呼的观众。",
-                "title": "感谢 TUGA 102 · 观众",
-                "description": "Photo via Unsplash (Unsplash License)"
-            },
+            "action": "delete",
+            "_note": "The photo (fileadmin/user_upload/tuga102/tuga102-thanks-crowd-unsplash.jpg, an Unsplash image without a recorded photo id) was never committed and is not in the lab; the reference and its caption are removed (QA crawl 2026-12-05).",
             "_context": {
                 "element": 7631,
                 "table": "tt_content",

@@ -5,7 +5,18 @@
 #
 # Clones the repository, fetches the sanitised database and Fileadmin pair,
 # and runs the documented DDEV bootstrap. Needs Docker or OrbStack, DDEV
-# >= 1.25.4 and Git.
+# >= 1.25.4 and Git, and for `composer install` two kinds of access that are
+# not public:
+#
+#   - Powermail 14 and Powermail Conditions 14 (in2code/powermail,
+#     in2code/powermail_cond) come from in2code's Early Access Packagist.
+#     Export the token in2code gave you:  export IN2CODE_PACKAGIST_TOKEN=...
+#   - webconsulting/typo3-poppy and webconsulting/webcon-templates come over
+#     SSH from gitlab.webconsulting.at, a private GitLab (access on request).
+#     Your SSH key must be able to read them.
+#
+# The script checks both before it downloads anything and stops if one is
+# missing: without them `composer install` cannot finish.
 #
 # The lab sits behind HTTP basic auth, so the downloads need the same
 # credentials you used to reach this script. Either export them:
@@ -22,6 +33,15 @@ target="${1:-webconsulting-typo3-lab}"
 for tool in git ddev curl; do
   command -v "$tool" >/dev/null || { echo "$tool is required but not installed" >&2; exit 1; }
 done
+
+if [ -z "${IN2CODE_PACKAGIST_TOKEN:-}" ]; then
+  echo "IN2CODE_PACKAGIST_TOKEN is not set: Powermail 14 comes from in2code's Early Access Packagist, which needs a token from in2code." >&2
+  exit 1
+fi
+if ! ssh -o BatchMode=yes -o StrictHostKeyChecking=accept-new -T git@gitlab.webconsulting.at 2>&1 | grep -qi 'welcome'; then
+  echo "No SSH access to gitlab.webconsulting.at: two packages of the lab (Poppy, the template sites) are on that private GitLab; access is on request." >&2
+  exit 1
+fi
 
 if [ -e "$target" ]; then
   echo "$target already exists - pass a different directory" >&2
@@ -61,7 +81,14 @@ fetch .tarballs/fileadmin-public.zip "$BASE/fileadmin-public.zip"
 
 echo "==> starting DDEV"
 ddev start
-ddev composer install
+# The container reaches the private GitLab with your SSH key through DDEV's
+# agent; the in2code token goes in as COMPOSER_AUTH through the environment of
+# `docker exec`, never on a command line and never into an auth.json.
+ddev auth ssh
+project="$(awk '/^name:/ { print $2; exit }' .ddev/config.yaml)"
+COMPOSER_AUTH="{\"http-basic\":{\"in2code.repo.packagist.com\":{\"username\":\"token\",\"password\":\"${IN2CODE_PACKAGIST_TOKEN}\"}}}" \
+  docker exec -i -e COMPOSER_AUTH -u "$(id -u):$(id -g)" -w /var/www/html "ddev-${project}-web" \
+  composer install --no-interaction
 ddev npm ci
 
 echo "==> importing"

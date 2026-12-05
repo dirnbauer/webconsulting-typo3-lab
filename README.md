@@ -15,7 +15,7 @@ content editing, search, forms, APIs and governed agent workflows.
 |---|---|
 | TYPO3 | `14.3.12` (minimum `^14.3.12`) |
 | PHP | `8.5` minimum |
-| DDEV | `>=1.25.3`, Apache FPM, Mutagen |
+| DDEV | `>=1.25.4`, Apache FPM, Mutagen |
 | Database | MariaDB `10.11` |
 | Node.js | `26.12.1` inside DDEV (`.ddev/config.yaml`) |
 | npm | `12.2.1`, pinned for DDEV, CI and production builds |
@@ -30,7 +30,7 @@ native Node packages are installed for Linux rather than the host platform.
 
 ## Quick start
 
-Requirements: Docker or OrbStack, DDEV `>=1.25.3`, Git and the two demo-data
+Requirements: Docker or OrbStack, DDEV `>=1.25.4`, Git and the two demo-data
 artifacts described in [DDEV bootstrap](docs/ddev-bootstrap.md). Powermail 14
 comes from in2code's Early Access Packagist: `composer install` needs the in2code
 token. It lives only in Coolify (build-only variable) and in

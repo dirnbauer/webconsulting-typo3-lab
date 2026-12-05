@@ -40,6 +40,28 @@ final class TranslationMemoryTest extends TestCase
         );
     }
 
+    public function testFindsThePlainTextForASingleParagraph(): void
+    {
+        $memory = new TranslationMemory('de', ['Add entries from the toolbar.' => 'Fügen Sie Einträge über die Aktionsleiste hinzu.']);
+
+        self::assertSame('<p>Fügen Sie Einträge über die Aktionsleiste hinzu.</p>', $memory->translate("<p>Add entries from the toolbar.</p>\n"));
+        self::assertSame([], $memory->unused());
+    }
+
+    public function testFindsTheParagraphForThePlainText(): void
+    {
+        $memory = new TranslationMemory('de', ['<p>Add entries from the toolbar.</p>' => '<p>Fügen Sie Einträge über die Aktionsleiste hinzu.</p>']);
+
+        self::assertSame('Fügen Sie Einträge über die Aktionsleiste hinzu.', $memory->translate('Add entries from the toolbar.'));
+    }
+
+    public function testTwoParagraphsAreNotOneParagraph(): void
+    {
+        $memory = new TranslationMemory('de', ['First.</p><p>Second.' => 'Erstens.</p><p>Zweitens.']);
+
+        self::assertNull($memory->translate('<p>First.</p><p>Second.</p>'));
+    }
+
     public function testReportsMissingTranslationsAsNull(): void
     {
         self::assertNull(new TranslationMemory('de')->translate('Book a call'));

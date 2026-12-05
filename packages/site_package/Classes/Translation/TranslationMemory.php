@@ -153,8 +153,45 @@ final class TranslationMemory
 
             return self::retarget($this->strings[$key], $this->sources[$key], $source);
         }
+        $paragraph = $this->translateParagraphVariant($key, $source);
+        if ($paragraph !== null) {
+            return $paragraph;
+        }
 
         return self::isLanguageNeutral($key) ? $source : null;
+    }
+
+    /**
+     * The same text with or without one paragraph around it: a teaser field
+     * stores "<p>…</p>" where the memory recorded the plain text (or the other
+     * way round), depending on whether the field is a rich-text field. Without
+     * this the English text stayed on the German, Chinese and Hungarian
+     * features page (QA crawl 2026-12-05).
+     */
+    private function translateParagraphVariant(string $key, string $source): ?string
+    {
+        if (preg_match('#^<p>((?:(?!<p[\s>]|</p>).)*)</p>$#su', $key, $match) === 1) {
+            $inner = $match[1];
+            if (isset($this->strings[$inner])) {
+                $this->used[$inner] = true;
+                $innerSource = preg_replace('#^\s*<p>|</p>\s*$#u', '', $source) ?? $source;
+
+                return '<p>' . self::retarget($this->strings[$inner], $this->sources[$inner], $innerSource) . '</p>';
+            }
+
+            return null;
+        }
+        $wrapped = '<p>' . $key . '</p>';
+        if (isset($this->strings[$wrapped])) {
+            $translation = $this->strings[$wrapped];
+            if (preg_match('#^\s*<p>((?:(?!<p[\s>]|</p>).)*)</p>\s*$#su', $translation, $match) === 1) {
+                $this->used[$wrapped] = true;
+
+                return self::retarget($match[1], $this->sources[$wrapped], $source);
+            }
+        }
+
+        return null;
     }
 
     /**

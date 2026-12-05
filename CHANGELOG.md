@@ -4,6 +4,30 @@ All notable changes to Webconsulting TYPO3 Lab are documented in this file.
 
 ## Unreleased
 
+### Whole-site check: crawl, references, fixes — 2026-12-05
+
+- Every page of all 19 sites in every language was crawled at 390 and 1440 px
+  (1,060 pages), and every external link, download, package name and install
+  block was checked (852 URLs, 185 files, 52 packages, 32 install blocks).
+  After the fixes, pages without any finding went from 133 to 568, and from
+  549 to 1,021 when the report-only CSP notes are left out
+  (`docs/reports/2026-12-overhaul/qa-crawl.md`, `qa-references.md`,
+  `wp14-crawl-fixes.md`).
+- Search: MTUG and the TYPO3 blog search a real results page; sites without
+  one no longer show a search field; the corporate starter's search page has
+  its results plugin; blog posts are indexed again.
+- Languages: the German language packs are installed by `lab-update`; missing
+  entries of the translation memories are added, a text finds its translation
+  with or without a wrapping paragraph, and `lab-update` ends with a check
+  that fails when a seeded English text has no translation.
+- Links and versions: the Netresearch repositories that moved to
+  `lufox-digital`, version statements that contradicted the lock file, the
+  Powermail install block (in2code's Early Access release, a token is needed),
+  the downloads page (what an outsider needs; DDEV 1.25.4), old `/features/*`
+  links, the Poppy pages (private repository, access on request).
+- No request to an outside host for an avatar; Vite ships fonts as files
+  instead of inlining them, which ends the `font-src data:` reports.
+
 ### Database cleanup: proven against real databases, safer on production — 2026-12-05
 
 - `sitepackage:db:cleanup` has a functional test suite on MariaDB
