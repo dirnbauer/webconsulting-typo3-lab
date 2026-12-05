@@ -8,7 +8,7 @@ licence. Each notice travels with the package.
 |---|---|---|---|---|
 | [Hanken Grotesk](#hanken-grotesk) | [marcologous/hanken-grotesk](https://github.com/marcologous/hanken-grotesk) | not recorded | OFL-1.1 | `Resources/Public/Backend/Fonts/` |
 | [Inter](#inter) | [rsms/inter](https://github.com/rsms/inter) | not recorded | OFL-1.1 | `Resources/Public/Css/Backend/fonts/` |
-| [Archify viewer](#archify) | [tt-a1i/archify](https://github.com/tt-a1i/archify) | commit not recorded | MIT | `Resources/Public/Diagrams/typewright-create-content.html` |
+| [Archify viewer](#archify) | [tt-a1i/archify](https://github.com/tt-a1i/archify) | 3.2.0 (`208acba`) | MIT | `Resources/Public/Diagrams/typewright-create-content.html` |
 | [JetBrains Mono](#jetbrains-mono) | [JetBrains/JetBrainsMono](https://github.com/JetBrains/JetBrainsMono) | Google Fonts revision v24 | OFL-1.1 | embedded in `Resources/Public/Diagrams/typewright-create-content.html` |
 
 ## Generated material
@@ -112,9 +112,10 @@ OFL covers the font files only.
 
 ## Archify viewer
 
-- Source: <https://github.com/tt-a1i/archify>; the commit used for this file is not recorded
-  (Agent Nexus renders its diagrams with commit `208acba8d412335185b2056fedf54b3405df43fb`,
-  whose licence is the text below)
+- Source: <https://github.com/tt-a1i/archify>, version 3.2.0 (the file's
+  `<meta name="generator" content="archify 3.2.0">`), which is tag `v3.2.0`, commit
+  `208acba8d412335185b2056fedf54b3405df43fb`. Archify moved to Apache-2.0 on 2026-10-25,
+  after this release; 3.2.0 is MIT, and its licence text follows
 - Licence: MIT, Copyright (c) 2026 tt-a1i (Archify), Copyright (c) 2025 Cocoon AI
 - Used in: the viewer markup, styles and script of
   `Resources/Public/Diagrams/typewright-create-content.html`; the diagram content is
