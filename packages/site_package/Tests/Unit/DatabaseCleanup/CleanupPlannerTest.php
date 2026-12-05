@@ -159,7 +159,10 @@ final class CleanupPlannerTest extends TestCase
         self::assertSame(['records' => ['pages' => [7]], 'reported' => []], $planner->translationsWithoutOriginal());
 
         $missing = $planner->recordsOnMissingPages();
-        self::assertSame([4], $missing['pages']);
+        // Page 4 exists but its parent 99 does not: it stays and is listed for a person
+        // to decide (review finding 10). Before 2026-12-05 the cleanup removed it.
+        self::assertSame([], $missing['pages']);
+        self::assertSame([4], $missing['disconnected']['pages'] ?? null);
         self::assertSame(['tt_content' => [12]], $missing['records']);
 
         self::assertSame([52], $planner->fileReferencesWithoutFile());
@@ -193,7 +196,10 @@ final class CleanupPlannerTest extends TestCase
 
     public function testStepSelection(): void
     {
-        self::assertSame(array_keys(DatabaseCleanupCommand::STEPS), DatabaseCleanupCommand::selectSteps([]));
+        // Every step except schema, which runs only when named (review finding 3).
+        self::assertSame(['deleted', 'orphans', 'workspaces', 'transient', 'diffsource', 'rebuild'], DatabaseCleanupCommand::selectSteps([]));
+        self::assertSame(['schema'], DatabaseCleanupCommand::selectSteps(['schema']));
+        self::assertSame(['schema'], DatabaseCleanupCommand::selectSteps(['d']));
         self::assertSame(['deleted', 'orphans', 'rebuild'], DatabaseCleanupCommand::selectSteps(['f', 'deleted', 'b']));
         self::assertSame(['deleted', 'orphans', 'rebuild'], DatabaseCleanupCommand::selectSteps(['a,b,f']));
         self::assertNull(DatabaseCleanupCommand::selectSteps(['everything']));

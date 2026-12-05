@@ -109,6 +109,90 @@ final class RelationMap
     }
 
     /**
+     * Relations by which a row of one table refers to rows of other tables
+     * (or its own): what a row that stays needs to keep (step a, finding 1 of
+     * the 2026-12-05 review). A select, category or group field without MM
+     * stores the uids in the row ("csv"; a group field with several allowed
+     * tables stores table_uid); one with MM keeps them in the MM table ("mm",
+     * this row on side "own", the target on side "other"); an inline field
+     * without foreign_field stores the child uids in the row.
+     *
+     * Not references in this sense:
+     * - inline and file fields with foreign_field: there the child points to
+     *   its parent; a child goes with its parent, and a kept child keeps its
+     *   parent (inlineRelations(), the "ancestors");
+     * - the structural fields TYPO3 itself manages (language, translation
+     *   pointer and source, original uid, versioning): a translation follows
+     *   its original, not the other way round;
+     * - fields that may point to any table (allowed = '*', such as a
+     *   category's item list): they list every record that uses the category,
+     *   so every deleted element with a category would stay forever;
+     * - the mirror side of an MM relation (MM_opposite_field, such as a blog
+     *   author's posts or a record's categories): it shows the owning side's
+     *   rows backwards; followed, a live author would keep every deleted post
+     *   forever. The owning side (pages.authors) is followed.
+     *
+     * @param array<mixed> $tca
+     * @return list<array{table: string, field: string, type: string, targets: list<string>, mm: string, own: string, other: string, match: array<string, string>}>
+     */
+    public static function references(array $tca): array
+    {
+        $references = [];
+        foreach ($tca as $table => $definition) {
+            if (!is_string($table) || !is_array($definition) || !is_array($definition['columns'] ?? null)) {
+                continue;
+            }
+            $ctrl = is_array($definition['ctrl'] ?? null) ? $definition['ctrl'] : [];
+            $structural = [];
+            foreach (['languageField', 'transOrigPointerField', 'translationSource', 'origUid', 'transOrigDiffSourceField'] as $key) {
+                if (is_string($ctrl[$key] ?? null) && $ctrl[$key] !== '') {
+                    $structural[$ctrl[$key]] = true;
+                }
+            }
+            foreach ($definition['columns'] as $field => $column) {
+                $field = (string)$field;
+                $config = is_array($column) && is_array($column['config'] ?? null) ? $column['config'] : [];
+                $type = $config['type'] ?? '';
+                if (isset($structural[$field]) || str_starts_with($field, 't3ver_')
+                    || !in_array($type, ['select', 'category', 'group', 'inline', 'file'], true)
+                ) {
+                    continue;
+                }
+                $mm = is_string($config['MM'] ?? null) ? $config['MM'] : '';
+                if (($type === 'inline' || $type === 'file') && $mm === '' && (($config['foreign_field'] ?? '') !== '' || $type === 'file')) {
+                    continue;
+                }
+                $targets = $type === 'file' ? ['sys_file_reference'] : self::targetTables($config);
+                if ($targets === [] || in_array('*', $targets, true)) {
+                    continue;
+                }
+                $match = [];
+                foreach (is_array($config['MM_match_fields'] ?? null) ? $config['MM_match_fields'] : [] as $matchField => $matchValue) {
+                    if (is_string($matchField) && is_scalar($matchValue)) {
+                        $match[$matchField] = (string)$matchValue;
+                    }
+                }
+                $opposite = is_string($config['MM_opposite_field'] ?? null) && $config['MM_opposite_field'] !== '';
+                if ($mm !== '' && $opposite) {
+                    continue;
+                }
+                $references[] = [
+                    'table' => $table,
+                    'field' => $field,
+                    'type' => $mm === '' ? 'csv' : 'mm',
+                    'targets' => $targets,
+                    'mm' => $mm,
+                    'own' => $mm === '' ? '' : ($opposite ? 'uid_foreign' : 'uid_local'),
+                    'other' => $mm === '' ? '' : ($opposite ? 'uid_local' : 'uid_foreign'),
+                    'match' => $match,
+                ];
+            }
+        }
+
+        return $references;
+    }
+
+    /**
      * The one table a side points to, or null when it is ambiguous.
      *
      * @param list<string> $tables
@@ -125,7 +209,7 @@ final class RelationMap
     private static function targetTables(array $config): array
     {
         $type = $config['type'] ?? '';
-        $value = $type === 'group' ? ($config['allowed'] ?? '') : ($config['foreign_table'] ?? '');
+        $value = $type === 'group' ? ($config['allowed'] ?? '') : ($config['foreign_table'] ?? ($type === 'category' ? 'sys_category' : ''));
         if (!is_string($value) || $value === '') {
             return [];
         }

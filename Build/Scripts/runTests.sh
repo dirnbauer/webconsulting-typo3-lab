@@ -53,6 +53,37 @@ case "${SUITE}" in
     unit)
         vendor/bin/phpunit --configuration=Build/UnitTests.xml
         ;;
+    functional|functionalRehearsal)
+        # site_package functional tests (the database cleanup) on MariaDB. The
+        # testing framework creates one database per test class,
+        # <typo3DatabaseName>_ft<hash>, never the lab's `db`. The defaults are
+        # the DDEV database server's root account, given to this run only;
+        # set typo3Database* to use another server. The rehearsal (a large
+        # synthetic database) is a group of its own and takes minutes.
+        export typo3DatabaseDriver="${typo3DatabaseDriver:-mysqli}"
+        export typo3DatabaseHost="${typo3DatabaseHost:-db}"
+        export typo3DatabaseUsername="${typo3DatabaseUsername:-root}"
+        export typo3DatabasePassword="${typo3DatabasePassword:-root}"
+        export typo3DatabaseName="${typo3DatabaseName:-sitepackage_ft}"
+        if [[ "${typo3DatabaseName}" == "db" ]]; then
+            echo "typo3DatabaseName must not be the lab's database name (db)." >&2
+            exit 2
+        fi
+        status=0
+        if [[ "${SUITE}" == "functionalRehearsal" ]]; then
+            vendor/bin/phpunit --configuration=Build/FunctionalTests.xml --group=rehearsal || status=$?
+        else
+            vendor/bin/phpunit --configuration=Build/FunctionalTests.xml || status=$?
+        fi
+        # The framework keeps one database per test class; drop this run's.
+        if command -v mysql >/dev/null 2>&1; then
+            for database in $(MYSQL_PWD="${typo3DatabasePassword}" mysql -h "${typo3DatabaseHost}" -u "${typo3DatabaseUsername}" -N \
+                -e "SHOW DATABASES LIKE '${typo3DatabaseName//_/\\_}\\_ft%'"); do
+                MYSQL_PWD="${typo3DatabasePassword}" mysql -h "${typo3DatabaseHost}" -u "${typo3DatabaseUsername}" -e "DROP DATABASE \`${database}\`"
+            done
+        fi
+        exit "${status}"
+        ;;
     yaml)
         YAML_FILE_COUNT=0
         while IFS= read -r -d '' YAML_FILE; do

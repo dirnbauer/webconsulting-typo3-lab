@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Webconsulting\SitePackage\DatabaseCleanup;
 
+use TYPO3\CMS\Core\Core\Environment;
 use TYPO3\CMS\Core\DataHandling\History\RecordHistoryStore;
 
 /**
@@ -23,7 +24,7 @@ use TYPO3\CMS\Core\DataHandling\History\RecordHistoryStore;
  * the whole process. The switch is the environment variable
  * SITEPACKAGE_RESEED_WITHOUT_HISTORY=1, which `ddev lab-update` sets on its
  * seeder commands only, and it is honoured on the command line only: a web
- * request (backend editor, Visual Editor, Form Studio, MCP) never sees it, and
+ * request (backend editor, Visual Editor, Powermail Studio, MCP) never sees it, and
  * every command run without it writes history as before.
  *
  * Not covered, on purpose: Extbase's ExtbaseHistoryTracker builds its store
@@ -32,6 +33,33 @@ use TYPO3\CMS\Core\DataHandling\History\RecordHistoryStore;
 final class ReseedHistorySwitch
 {
     public const ENVIRONMENT_VARIABLE = 'SITEPACKAGE_RESEED_WITHOUT_HISTORY';
+
+    /** What a command-line run prints on stderr while the switch is on (review finding 9). */
+    public const NOTICE = 'sys_history is not written in this run: SITEPACKAGE_RESEED_WITHOUT_HISTORY=1';
+
+    /**
+     * What ext_localconf.php calls on every boot: reads the variable and the
+     * process type, registers the replacement when both say so, and then
+     * prints one line on stderr, so nobody switches history off unnoticed
+     * (an exported variable in a shell, a Coolify setting, a worker started
+     * from such a shell). Web requests never get here with true.
+     *
+     * @param array<mixed> $configuration $GLOBALS['TYPO3_CONF_VARS']
+     * @param resource|null $stderr defaults to STDERR
+     * @param bool|null $isCli defaults to Environment::isCli()
+     */
+    public static function applyFromEnvironment(array &$configuration, mixed $stderr = null, ?bool $isCli = null): bool
+    {
+        if (!self::apply($configuration, getenv(self::ENVIRONMENT_VARIABLE), $isCli ?? Environment::isCli())) {
+            return false;
+        }
+        $stream = $stderr ?? (defined('STDERR') ? STDERR : null);
+        if (is_resource($stream)) {
+            fwrite($stream, self::NOTICE . PHP_EOL);
+        }
+
+        return true;
+    }
 
     public static function isRequested(string|false $value, bool $isCli): bool
     {

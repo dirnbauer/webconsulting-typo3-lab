@@ -19,6 +19,10 @@ namespace Webconsulting\SitePackage\DatabaseCleanup;
  * does: TCA alone is enough for TYPO3 to read and write it. A protected table
  * (ProtectedTables) in the list stops the whole step; that decision belongs
  * to a person.
+ *
+ * Indexes the analyser does not know are listed, never dropped (review
+ * finding 7): on production they may have been added by hand for
+ * performance. An index on a column that is dropped goes with the column.
  */
 final class SchemaRemovalPlan
 {
@@ -26,10 +30,11 @@ final class SchemaRemovalPlan
 
     /**
      * @param array<string, array{connection: string, table: string, origin: string}> $tables keyed by table
-     * @param array<string, array{connection: string, columns: list<string>, indexes: list<string>}> $alterations keyed by table
+     * @param array<string, array{connection: string, columns: list<string>}> $alterations keyed by table
      * @param array<string, list<string>> $keptColumns table => columns that TCA declares
      * @param list<string> $protectedHits
      * @param list<string> $unrecognised statements the plan does not understand (never executed)
+     * @param array<string, list<string>> $unknownIndexes table => indexes no installed extension declares (reported, never dropped)
      */
     private function __construct(
         public readonly array $tables,
@@ -37,6 +42,7 @@ final class SchemaRemovalPlan
         public readonly array $keptColumns,
         public readonly array $protectedHits,
         public readonly array $unrecognised,
+        public readonly array $unknownIndexes = [],
     ) {}
 
     /**
@@ -50,6 +56,7 @@ final class SchemaRemovalPlan
         $kept = [];
         $protected = [];
         $unrecognised = [];
+        $indexes = [];
 
         foreach ($suggestions as $connection => $actions) {
             if (!is_array($actions)) {
@@ -79,11 +86,11 @@ final class SchemaRemovalPlan
                         $tables[$table] = ['connection' => $connection, 'table' => $table, 'origin' => $action];
                         continue;
                     }
-                    $alterations[$table] ??= ['connection' => $connection, 'columns' => [], 'indexes' => []];
                     if ($kind === 'index') {
-                        $alterations[$table]['indexes'][] = $name;
+                        $indexes[$table][] = $name;
                         continue;
                     }
+                    $alterations[$table] ??= ['connection' => $connection, 'columns' => []];
                     $declaredName = ProtectedTables::stripRenamePrefix($name);
                     if (in_array($declaredName, $declaredColumns[$table] ?? [], true)) {
                         $kept[$table][] = $name;
@@ -94,25 +101,29 @@ final class SchemaRemovalPlan
             }
         }
 
-        // A table that is dropped needs no ALTER.
+        // A table that is dropped needs no ALTER and has no indexes to report.
         foreach (array_keys($tables) as $table) {
-            unset($alterations[$table]);
+            unset($alterations[$table], $indexes[$table]);
         }
         foreach ($alterations as $table => $alteration) {
-            if ($alteration['columns'] === [] && $alteration['indexes'] === []) {
+            if ($alteration['columns'] === []) {
                 unset($alterations[$table]);
                 continue;
             }
             $alterations[$table]['columns'] = array_values(array_unique($alteration['columns']));
-            $alterations[$table]['indexes'] = array_values(array_unique($alteration['indexes']));
             sort($alterations[$table]['columns']);
-            sort($alterations[$table]['indexes']);
+        }
+        foreach ($indexes as $table => $names) {
+            $names = array_values(array_unique($names));
+            sort($names);
+            $indexes[$table] = $names;
         }
         ksort($tables);
         ksort($alterations);
         ksort($kept);
+        ksort($indexes);
 
-        return new self($tables, $alterations, $kept, $protected, $unrecognised);
+        return new self($tables, $alterations, $kept, $protected, $unrecognised, $indexes);
     }
 
     public function isEmpty(): bool
@@ -125,9 +136,12 @@ final class SchemaRemovalPlan
         return array_sum(array_map(static fn(array $alteration): int => count($alteration['columns']), $this->alterations));
     }
 
+    /**
+     * Indexes the analyser would drop; the cleanup only lists them.
+     */
     public function indexCount(): int
     {
-        return array_sum(array_map(static fn(array $alteration): int => count($alteration['indexes']), $this->alterations));
+        return array_sum(array_map('count', $this->unknownIndexes));
     }
 
     /**

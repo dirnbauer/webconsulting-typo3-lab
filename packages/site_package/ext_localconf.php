@@ -155,9 +155,6 @@ $GLOBALS['TYPO3_CONF_VARS']['RTE']['Presets']['default'] = 'EXT:site_package/Con
 // runs its seeders with SITEPACKAGE_RESEED_WITHOUT_HISTORY=1; only then, and
 // only on the command line, DataHandler gets a history store that writes
 // nothing. Without the variable, and in every web request, history is written
-// as always. See Classes/DatabaseCleanup/ReseedHistorySwitch.php.
-\Webconsulting\SitePackage\DatabaseCleanup\ReseedHistorySwitch::apply(
-    $GLOBALS['TYPO3_CONF_VARS'],
-    getenv(\Webconsulting\SitePackage\DatabaseCleanup\ReseedHistorySwitch::ENVIRONMENT_VARIABLE),
-    \TYPO3\CMS\Core\Core\Environment::isCli(),
-);
+// as always. When it is on, the run says so on stderr. See
+// Classes/DatabaseCleanup/ReseedHistorySwitch.php.
+\Webconsulting\SitePackage\DatabaseCleanup\ReseedHistorySwitch::applyFromEnvironment($GLOBALS['TYPO3_CONF_VARS']);

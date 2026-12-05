@@ -45,13 +45,17 @@ use Webconsulting\SitePackage\DatabaseCleanup\TableMetrics;
  *                core's cleanup:deletedrecords does it (inline children, file
  *                references, translations, versions and the reference index
  *                follow), then inline children whose parent is gone
- *  b orphans     records on pages that do not connect to the root
- *                (cleanup:orphanrecords), file references without file, MM
- *                rows without one of their two records, inline orphans again
- *  c workspaces  deleted workspaces with their versions; live ones are listed
- *  d schema      tables and columns no installed extension declares (the
- *                schema analyser's "remove" suggestions); the list is written
- *                to the report before anything is dropped
+ *  b orphans     translations without original, records whose page does
+ *                not exist, file references without file, MM rows without
+ *                one of their two records, inline orphans again; records on
+ *                pages that exist but do not reach a root are only listed
+ *  c workspaces  versions of deleted and missing workspaces are discarded,
+ *                then the workspace rows; live workspaces are listed
+ *  d schema      only when named (--step=schema): tables and columns no
+ *                installed extension declares (the schema analyser's
+ *                "remove" suggestions); unknown indexes are listed, never
+ *                dropped; the list is written to the report before anything
+ *                is dropped
  *  e transient   old traces, stale locks, expired sessions and preview links,
  *                processed-file records without file, deleted redirects
  *  g diffsource  empties the translation diff source (l10n_diffsource,
@@ -62,6 +66,14 @@ use Webconsulting\SitePackage\DatabaseCleanup\TableMetrics;
  *                or whose diff source was emptied
  *
  * --step selects steps, --skip leaves steps out (e.g. --skip=diffsource).
+ * Without --step every step except d schema runs.
+ *
+ * Outside a Development context --execute needs the steps named (--step) and
+ * --backup-confirmed (review finding 3; decision 8 of 2026-12-05).
+ *
+ * What stays although it is flagged deleted or would be taken along: see
+ * CleanupPlanner::deletedRecords() (rows a staying row refers to, pages with
+ * protected rows, live pages or kept records below them).
  *
  * ProtectedTables lists what no step may change. Nothing is ever deleted from
  * disk: only database rows, tables and columns.
@@ -91,6 +103,9 @@ final class DatabaseCleanupCommand extends Command
         'diffsource' => 'g',
         'rebuild' => 'f',
     ];
+
+    /** Steps that run only when named with --step. */
+    public const OPT_IN = ['schema'];
 
     private const ORPHAN_PASSES = 5;
 
@@ -130,6 +145,17 @@ final class DatabaseCleanupCommand extends Command
     /** @var list<string> tables whose diff source step g empties (dry run) or emptied: they need a rebuild too */
     private array $rewritten = [];
 
+    /**
+     * Rows an earlier step of this run removes (dry run: plans to remove), so
+     * that a later step of a dry run is planned on the state after it.
+     *
+     * @var array<string, array<int, true>>
+     */
+    private array $counted = [];
+
+    /** @var array<string, string> table => why its number is a lower bound */
+    private array $lowerBound = [];
+
     public function __construct(
         private readonly ConnectionPool $connectionPool,
         private readonly TableMetrics $metrics,
@@ -146,27 +172,53 @@ final class DatabaseCleanupCommand extends Command
     {
         $this
             ->setHelp(
-                'Dry run by default. Steps: ' . implode(', ', array_map(
+                'Dry run by default. Steps in run order: ' . implode(', ', array_map(
                     static fn(string $step, string $letter): string => $letter . ' ' . $step,
                     array_keys(self::STEPS),
                     self::STEPS,
-                )) . '. Take a database backup (ddev snapshot) before --execute.'
+                )) . '. Without --step all of them run except d schema, which runs only when named (--step=schema).' . PHP_EOL
+                . 'The dry run lists per table what --execute removes, including what goes along (translations, inline children, file references, MM rows, records on removed pages); later steps are planned on the state after the earlier ones.' . PHP_EOL
+                . 'In a Development context (the DDEV lab) --execute needs nothing more; ddev lab-db-cleanup takes a snapshot first. '
+                . 'In any other context (production) --execute is refused unless the steps are named with --step and --backup-confirmed states that a fresh database dump exists.'
             )
             ->addOption('execute', null, InputOption::VALUE_NONE, 'Change the database. Without it, nothing is changed.')
             ->addOption('report', null, InputOption::VALUE_REQUIRED, 'Write the report as Markdown to this file.')
             ->addOption('quick-refindex', null, InputOption::VALUE_NONE, 'Step rebuild: delete stale reference-index rows by SQL instead of rebuilding the whole index (minutes instead of an hour on this lab).')
             ->addOption('step', null, InputOption::VALUE_REQUIRED | InputOption::VALUE_IS_ARRAY, 'Run only these steps (name or letter, repeatable).')
-            ->addOption('skip', null, InputOption::VALUE_REQUIRED | InputOption::VALUE_IS_ARRAY, 'Leave these steps out (name or letter, repeatable), e.g. --skip=diffsource.');
+            ->addOption('skip', null, InputOption::VALUE_REQUIRED | InputOption::VALUE_IS_ARRAY, 'Leave these steps out (name or letter, repeatable), e.g. --skip=diffsource.')
+            ->addOption('backup-confirmed', null, InputOption::VALUE_NONE, 'Outside a Development context: confirms that a fresh database dump exists. Needed there for --execute, together with --step.');
     }
 
     protected function execute(InputInterface $input, OutputInterface $output): int
     {
+        // The command is a shared service: a second run in the same process
+        // (scheduler, tests) must not inherit the counters of the first.
+        $this->start = [];
+        $this->planned = [];
+        $this->todo = [];
+        $this->problems = 0;
+        $this->orphanPassShown = false;
+        $this->altered = [];
+        $this->rewritten = [];
+        $this->counted = [];
+        $this->lowerBound = [];
+        $this->dataHandler = null;
         $this->io = new SymfonyStyle($input, $output);
         $this->execute = (bool)$input->getOption('execute');
         $this->quickReferenceIndex = (bool)$input->getOption('quick-refindex');
         $steps = self::selectSteps($input->getOption('step'), $input->getOption('skip'));
         if ($steps === null) {
             $this->io->error('Unknown --step or --skip. Use: ' . implode(', ', array_keys(self::STEPS)) . ' (or the letters a-g).');
+            return Command::INVALID;
+        }
+        $refusal = self::executeRefusal(
+            $this->execute,
+            Environment::getContext(),
+            is_array($input->getOption('step')) && $input->getOption('step') !== [],
+            (bool)$input->getOption('backup-confirmed'),
+        );
+        if ($refusal !== null) {
+            $this->io->error($refusal);
             return Command::INVALID;
         }
         $reportOption = $input->getOption('report');
@@ -182,42 +234,93 @@ final class DatabaseCleanupCommand extends Command
         $report->title('Database cleanup ' . ($this->execute ? '(execute)' : '(dry run)'));
         $this->start = $this->metrics->all();
         $report->text(sprintf(
-            'Started %s. Steps: %s. Database before: %d tables, %d rows, %s MB.',
+            'Started %s in context %s. Steps: %s. Database before: %d tables, %d rows, %s MB.',
             date('Y-m-d H:i:s T'),
+            (string)Environment::getContext(),
             implode(', ', array_map(static fn(string $step): string => self::STEPS[$step] . ' ' . $step, $steps)),
             count($this->start),
             array_sum(array_column($this->start, 'rows')),
             TableMetrics::megabytes(array_sum(array_column($this->start, 'bytes'))),
         ));
-
-        foreach ($steps as $step) {
-            $started = microtime(true);
-            $this->todo[$step] = 0;
-            match ($step) {
-                'deleted' => $this->stepDeleted(),
-                'orphans' => $this->stepOrphans(),
-                'workspaces' => $this->stepWorkspaces(),
-                'schema' => $this->stepSchema(),
-                'transient' => $this->stepTransient(),
-                'diffsource' => $this->stepDiffSource(),
-                'rebuild' => $this->stepRebuild(),
-                default => null,
-            };
-            $report->text(sprintf('_Step %s took %.1f s._', $step, microtime(true) - $started));
+        if (!in_array('schema', $steps, true)) {
+            $report->text('Step d schema is not part of this run (it runs only when named: --step=schema).');
         }
 
-        $this->summary();
-        if ($this->reportPath !== null) {
-            $report->write($this->reportPath);
-            $this->io()->writeln('Report written to ' . $this->reportPath);
+        $current = null;
+        try {
+            foreach ($steps as $step) {
+                $current = $step;
+                $started = microtime(true);
+                memory_reset_peak_usage();
+                $this->todo[$step] = 0;
+                match ($step) {
+                    'deleted' => $this->stepDeleted(),
+                    'orphans' => $this->stepOrphans(),
+                    'workspaces' => $this->stepWorkspaces(),
+                    'schema' => $this->stepSchema(),
+                    'transient' => $this->stepTransient(),
+                    'diffsource' => $this->stepDiffSource(),
+                    'rebuild' => $this->stepRebuild(),
+                    default => null,
+                };
+                $report->text(sprintf('_Step %s took %.1f s, peak memory %s MB._', $step, microtime(true) - $started, TableMetrics::megabytes(memory_get_peak_usage(true))));
+                $this->writeReport();
+            }
+            $current = null;
+            $this->summary();
+        } catch (\Throwable $exception) {
+            $this->problems++;
+            $report->error(sprintf(
+                'Step %s stopped with an exception: %s (%s:%d). The steps before it are complete; run the command again to finish.',
+                $current ?? 'summary',
+                $exception->getMessage(),
+                $exception->getFile(),
+                $exception->getLine(),
+            ));
+            throw $exception;
+        } finally {
+            if ($this->writeReport()) {
+                $this->io()->writeln('Report written to ' . $this->reportPath);
+            }
         }
 
         return $this->problems > 0 ? Command::FAILURE : Command::SUCCESS;
     }
 
     /**
-     * The steps to run, in their order: those --step names (all when none),
-     * without those --skip names. Null when a name is unknown.
+     * Why --execute may not run here, or null when it may (review finding 3,
+     * decision 8 of 2026-12-05): in a Development context (the DDEV lab,
+     * whose wrapper takes a snapshot) always; anywhere else only with the
+     * steps named and a backup confirmed.
+     */
+    public static function executeRefusal(bool $execute, ApplicationContext $context, bool $stepsNamed, bool $backupConfirmed): ?string
+    {
+        if (!$execute || $context->isDevelopment() || ($stepsNamed && $backupConfirmed)) {
+            return null;
+        }
+
+        return sprintf(
+            '--execute refused in context %s. Outside Development the cleanup changes the database only when you name the steps and confirm a backup: '
+            . '1) dump the database, 2) run the dry run and read its report, 3) run again with --execute --step=<name> (repeatable) --backup-confirmed. '
+            . 'Nothing was changed.',
+            (string)$context,
+        );
+    }
+
+    private function writeReport(): bool
+    {
+        if ($this->reportPath === null || $this->report === null) {
+            return false;
+        }
+        $this->report->write($this->reportPath);
+
+        return true;
+    }
+
+    /**
+     * The steps to run, in their order: those --step names (when none: all
+     * except the opt-in step schema), without those --skip names. Null when a
+     * name is unknown.
      *
      * @return list<string>|null
      */
@@ -229,7 +332,7 @@ final class DatabaseCleanupCommand extends Command
             return null;
         }
         if ($selected === []) {
-            $selected = array_fill_keys(array_keys(self::STEPS), true);
+            $selected = array_fill_keys(array_diff(array_keys(self::STEPS), self::OPT_IN), true);
         }
 
         return array_values(array_filter(
@@ -282,15 +385,48 @@ final class DatabaseCleanupCommand extends Command
         $report->section('a) Records marked deleted');
         $plan = $planner->deletedRecords();
 
-        $counts = array_map('count', $plan['records']);
+        $flagged = array_map('count', $plan['records']);
         if ($plan['pages'] !== []) {
-            $counts['pages'] = count($plan['pages']);
+            $flagged['pages'] = count($plan['pages']);
         }
-        ksort($counts);
         $this->kept($plan['keptTables'], $plan['keptPages'], $plan['keptRecords']);
-        $this->plannedTable('deleted', $counts, 'Pages go last, subpages first, each with every record on it. Inline children, file references and translations of a removed record follow it, so more rows than listed can go.');
+        $this->keptByReference($plan['keptByReference']);
 
-        if ($this->execute && $counts !== []) {
+        // What goes in total: the flagged rows and everything DataHandler
+        // (and the passes after it) takes along.
+        $total = array_map('count', $plan['cascade']['rows']);
+        $rows = [];
+        $sum = [0, 0, 0];
+        foreach ($total as $table => $count) {
+            $own = $flagged[$table] ?? 0;
+            $rows[] = [$table, $this->start[$table]['rows'] ?? 0, TableMetrics::megabytes($this->start[$table]['bytes'] ?? 0), $own, $count - $own, $count];
+            $sum = [$sum[0] + $own, $sum[1] + $count - $own, $sum[2] + $count];
+        }
+        foreach ($plan['cascade']['mm'] as $table => $count) {
+            $rows[] = [$table . ' (MM rows)', $this->start[$table]['rows'] ?? 0, TableMetrics::megabytes($this->start[$table]['bytes'] ?? 0), 0, $count, $count];
+            $sum = [$sum[0], $sum[1] + $count, $sum[2] + $count];
+        }
+        if ($rows === []) {
+            $report->text('Nothing to do.');
+        } else {
+            $report->table(
+                ['Table', 'Rows (start)', 'MB (start)', 'Flagged deleted', 'Going along', $this->execute ? 'Removing' : 'Would remove'],
+                $rows,
+                ['Total', '', '', $sum[0], $sum[1], $sum[2]],
+            );
+            $report->text('"Going along": rows on removed pages and their subpages, inline children and file references, translations (DataHandler marks them deleted, step b removes them in the same run) and versions of the flagged rows, and the MM rows of all of them. Pages go last, subpages first.');
+            $this->countPlanned('deleted', $plan['cascade']['rows'], $plan['cascade']['mm']);
+            $live = $this->liveRowsGoingAlong($plan['cascade']['rows'], $plan['records']);
+            if ($live !== []) {
+                $report->text('Of these, live (not flagged) rows that go because their page, parent or original goes: ' . implode(', ', array_map(
+                    static fn(string $table, int $count): string => $table . ' ' . $count,
+                    array_keys($live),
+                    $live,
+                )) . '.');
+            }
+        }
+
+        if ($this->execute && ($plan['records'] !== [] || $plan['pages'] !== [])) {
             $this->measured(function () use ($plan): void {
                 $this->deleteWithDataHandler($plan['records']);
                 $this->deleteWithDataHandler(['pages' => $plan['pages']]);
@@ -306,42 +442,52 @@ final class DatabaseCleanupCommand extends Command
         $report = $this->report();
         $planner = $this->planner();
         $report->section('b) Orphans');
+        if (!$this->execute && $this->counted !== []) {
+            $report->text('Planned on the state after the steps above: rows they remove (or take along) are counted there, not again here.');
+        }
 
         $report->subsection('Translations whose original record is gone');
         $translations = $planner->translationsWithoutOriginal();
         $this->reported($translations['reported']);
-        $this->plannedTable('orphans', array_map('count', $translations['records']));
-        if ($this->execute && $translations['records'] !== []) {
-            $this->measured(function () use ($translations): void {
-                foreach ($translations['records'] as $table => $uids) {
+        $records = $this->protect($this->execute ? $translations['records'] : $this->notCounted($translations['records']));
+        $this->plannedTable('orphans', array_map('count', $records));
+        $this->countRows($records);
+        if ($this->execute && $records !== []) {
+            $this->measured(function () use ($records): void {
+                foreach ($records as $table => $uids) {
                     $this->deleteUids($table, $uids);
                 }
             });
         }
 
-        $report->subsection('Records on pages that do not connect to the root (cleanup:orphanrecords)');
+        $report->subsection('Records whose page does not exist');
         $missing = $planner->recordsOnMissingPages();
-        $counts = array_map('count', $missing['records']);
-        if ($missing['pages'] !== []) {
-            $counts['pages'] = count($missing['pages']);
-        }
-        ksort($counts);
         $this->reported($missing['reported']);
-        $this->plannedTable('orphans', $counts);
-        if ($this->execute && $counts !== []) {
-            $this->measured(function () use ($missing): void {
-                foreach ($missing['records'] as $table => $uids) {
+        if ($missing['disconnected'] !== []) {
+            $report->text('Live pages and records on pages that exist but do not reach a root stay; a person decides about them. First uids: ' . implode('; ', array_map(
+                static fn(string $table, array $uids): string => $table . ' ' . implode(', ', array_slice($uids, 0, 10)) . (count($uids) > 10 ? ', …' : ''),
+                array_keys($missing['disconnected']),
+                $missing['disconnected'],
+            )) . '.');
+        }
+        $records = $this->protect($this->execute ? $missing['records'] : $this->notCounted($missing['records']));
+        $this->plannedTable('orphans', array_map('count', $records));
+        $this->countRows($records);
+        if ($this->execute && $records !== []) {
+            $this->measured(function () use ($records): void {
+                foreach ($records as $table => $uids) {
                     $this->deleteUids($table, $uids);
                 }
-                $this->deleteUids('pages', $missing['pages']);
             });
         }
 
         $report->subsection('File references without file');
-        $references = $planner->fileReferencesWithoutFile();
-        $this->plannedTable('orphans', $references === [] ? [] : ['sys_file_reference' => count($references)]);
+        $references = ['sys_file_reference' => $planner->fileReferencesWithoutFile()];
+        $references = $this->protect($this->execute ? array_filter($references) : $this->notCounted($references));
+        $this->plannedTable('orphans', array_map('count', $references));
+        $this->countRows($references);
         if ($this->execute && $references !== []) {
-            $this->measured(fn() => $this->deleteUids('sys_file_reference', $references));
+            $this->measured(fn() => $this->deleteUids('sys_file_reference', $references['sys_file_reference']));
         }
 
         $report->subsection('MM rows without one of their records');
@@ -353,9 +499,15 @@ final class DatabaseCleanupCommand extends Command
                 ['MM table', 'Side', 'Points to', 'Rows'],
                 array_map(static fn(array $plan): array => [$plan['table'], $plan['side'], $plan['target'], $plan['rows']], $mm),
             );
+            $byTable = [];
             foreach ($mm as $plan) {
-                $this->planned[$plan['table']] = ($this->planned[$plan['table']] ?? 0) + $plan['rows'];
-                $this->todo['orphans'] += $plan['rows'];
+                // A row can lack both of its records; the DELETEs run one after the other.
+                $byTable[$plan['table']][] = $plan['condition'];
+            }
+            foreach ($byTable as $table => $conditions) {
+                $rows = $planner->count($table, '(' . implode(') OR (', $conditions) . ')');
+                $this->planned[$table] = ($this->planned[$table] ?? 0) + $rows;
+                $this->todo['orphans'] += $rows;
             }
             if ($this->execute) {
                 $this->measured(function () use ($mm, $planner): void {
@@ -382,7 +534,7 @@ final class DatabaseCleanupCommand extends Command
         $planner = $this->planner();
         $report->subsection($letter . ') Inline children and file references whose parent is gone');
         if (!$this->execute && $this->orphanPassShown) {
-            $report->text('Same as in step a: a dry run removes nothing in between.');
+            $report->text('Same as in step a: a dry run removes nothing in between, and the children of rows removed above are counted there.');
             return;
         }
         $this->orphanPassShown = true;
@@ -391,17 +543,28 @@ final class DatabaseCleanupCommand extends Command
             if ($pass === 1) {
                 $this->reported($plan['reported']);
             }
-            $counts = array_map('count', $plan['records']);
+            $records = $this->protect($this->execute ? $plan['records'] : $this->notCounted($plan['records']));
+            $counts = array_map('count', $records);
             if ($pass === 1 || $counts !== []) {
                 if ($pass > 1) {
                     $report->text(sprintf('Pass %d:', $pass));
                 }
                 $this->plannedTable($letter === 'a' ? 'deleted' : 'orphans', $counts);
             }
-            if (!$this->execute || $counts === []) {
+            if (!$this->execute) {
+                $this->countRows($records);
+                if ($records !== []) {
+                    $report->text('Their own children, translations and MM rows are not counted here (lower bound).');
+                    foreach (array_keys($records) as $table) {
+                        $this->lowerBound[$table] = 'children of orphaned children are not counted in the dry run';
+                    }
+                }
                 return;
             }
-            $this->measured(fn() => $this->deleteWithDataHandler($plan['records']));
+            if ($counts === []) {
+                return;
+            }
+            $this->measured(fn() => $this->deleteWithDataHandler($records));
         }
     }
 
@@ -410,7 +573,8 @@ final class DatabaseCleanupCommand extends Command
     private function stepWorkspaces(): void
     {
         $report = $this->report();
-        $plan = $this->planner()->workspaces();
+        $planner = $this->planner();
+        $plan = $planner->workspaces();
         $report->section('c) Workspaces');
 
         $report->subsection('Kept');
@@ -437,18 +601,37 @@ final class DatabaseCleanupCommand extends Command
             array_keys($plan['deleted']),
             $plan['deleted'],
         ));
-        $counts = array_map('count', $plan['versions']);
+        $versions = $this->execute ? $plan['versions'] : $this->notCounted($plan['versions']);
+        $counts = array_map('count', $versions);
         if ($plan['deleted'] !== []) {
             $counts['sys_workspace'] = count($plan['deleted']);
         }
         ksort($counts);
-        $this->plannedTable('workspaces', $counts, 'Versions listed here belong to deleted or non-existing workspaces and are discarded (cleanup:versions would move them to live instead).');
-        if ($this->execute && $counts !== []) {
-            $this->measured(function () use ($plan): void {
-                $this->deleteWithDataHandler($plan['versions']);
-                $this->deleteWithDataHandler(['sys_workspace' => array_keys($plan['deleted'])]);
-            });
+        $this->plannedTable('workspaces', $counts, 'Versions listed here belong to deleted or non-existing workspaces and are discarded with their translations and relations (cleanup:versions would move them to live instead). A workspace row goes only when none of its versions is left.');
+        $this->countRows($versions);
+        if (!$this->execute || $counts === []) {
+            return;
         }
+        $this->measured(function () use ($plan, $planner): void {
+            $this->deleteWithDataHandler($plan['versions']);
+            $left = $planner->workspaces()['versions'];
+            $gone = [];
+            foreach (array_keys($plan['deleted']) as $workspace) {
+                $remaining = 0;
+                foreach (array_keys($left) as $table) {
+                    $remaining += $planner->count($table, $planner->quote($table, 't3ver_wsid') . ' = ' . $workspace);
+                }
+                if ($remaining === 0) {
+                    $gone[] = $workspace;
+                } else {
+                    $this->problems++;
+                    $this->report()->error(sprintf('Workspace %d keeps its row: %d of its version(s) could not be discarded.', $workspace, $remaining));
+                }
+            }
+            if ($gone !== []) {
+                $this->deleteWithDataHandler(['sys_workspace' => $gone]);
+            }
+        });
     }
 
     // ---------------------------------------------------------------- d
@@ -479,18 +662,24 @@ final class DatabaseCleanupCommand extends Command
                 $table['origin'] === 'drop_table' ? 'renamed earlier, drop' : 'ownerless',
             ], array_values($plan->tables)),
         );
-        $report->subsection(sprintf('Columns to drop (%d in %d tables) and indexes (%d)', $plan->columnCount(), count($plan->alterations), $plan->indexCount()));
+        $report->subsection(sprintf('Columns to drop (%d in %d tables)', $plan->columnCount(), count($plan->alterations)));
         foreach ($plan->alterations as $table => $alteration) {
             $filled = $this->filledRows($table, $alteration['columns']);
             $report->text(sprintf('**%s** (%d rows):', $table, $this->start[$table]['rows'] ?? 0));
-            $report->listing(array_merge(
-                array_map(static fn(string $column): string => sprintf(
-                    'column `%s`%s',
-                    $column,
-                    isset($filled[$column]) ? sprintf(' — %d row(s) with a value', $filled[$column]) : ''
-                ), $alteration['columns']),
-                array_map(static fn(string $index): string => sprintf('index `%s`', $index), $alteration['indexes']),
-            ), 25);
+            $report->listing(array_map(static fn(string $column): string => sprintf(
+                'column `%s`%s',
+                $column,
+                isset($filled[$column]) ? sprintf(' — %d row(s) with a value', $filled[$column]) : ''
+            ), $alteration['columns']), 25);
+        }
+        if ($plan->unknownIndexes !== []) {
+            $report->subsection(sprintf('Indexes no installed extension declares (%d): listed, never dropped', $plan->indexCount()));
+            $report->text('They may have been added by hand (for performance). Drop one only on purpose, by hand.');
+            $report->listing(array_map(
+                static fn(string $table, array $indexes): string => $table . ': ' . implode(', ', $indexes),
+                array_keys($plan->unknownIndexes),
+                $plan->unknownIndexes,
+            ));
         }
         if ($plan->keptColumns !== []) {
             $report->subsection('Kept: columns without SQL that TCA declares');
@@ -504,7 +693,7 @@ final class DatabaseCleanupCommand extends Command
             $report->warning('Suggestions the cleanup does not understand are left alone:');
             $report->listing($plan->unrecognised);
         }
-        $this->todo['schema'] += count($plan->tables) + $plan->columnCount() + $plan->indexCount();
+        $this->todo['schema'] += count($plan->tables) + $plan->columnCount();
         if ($plan->isEmpty()) {
             $report->text('Nothing to do.');
             return;
@@ -523,10 +712,7 @@ final class DatabaseCleanupCommand extends Command
             }
             foreach ($plan->alterations as $table => $alteration) {
                 $connection = $this->connectionPool->getConnectionByName($alteration['connection']);
-                $parts = array_merge(
-                    array_map(static fn(string $index): string => 'DROP INDEX ' . $connection->quoteIdentifier($index), $alteration['indexes']),
-                    array_map(static fn(string $column): string => 'DROP COLUMN ' . $connection->quoteIdentifier($column), $alteration['columns']),
-                );
+                $parts = array_map(static fn(string $column): string => 'DROP COLUMN ' . $connection->quoteIdentifier($column), $alteration['columns']);
                 $connection->executeStatement('ALTER TABLE ' . $connection->quoteIdentifier($table) . ' ' . implode(', ', $parts));
                 // MariaDB drops columns in place (ALGORITHM=INSTANT) and
                 // keeps their space until the table is rebuilt.
@@ -596,7 +782,24 @@ final class DatabaseCleanupCommand extends Command
             is_numeric($backend) ? (int)$backend : 28800,
             max(86400, is_numeric($frontendLifetime) ? (int)$frontendLifetime : 0, is_numeric($frontendTimeout) ? (int)$frontendTimeout : 0),
         );
-        $report->text('Kept on purpose: sys_log (empty), sys_history, tx_nrvault_audit_log, Powermail mails. tx_abilities_trace keeps its last 30 days.');
+        $report->text('Kept on purpose: sys_log, sys_history, tx_nrvault_audit_log, Powermail mails. tx_abilities_trace keeps its last 30 days.');
+        if (!$this->execute) {
+            // Planned on the state after the steps above, and a row two
+            // conditions match (a processed file without original and
+            // without file) counted once.
+            foreach ($plans as $i => $plan) {
+                if (!$planner->hasColumn($plan['table'], 'uid')) {
+                    continue;
+                }
+                $uids = array_values(array_filter(
+                    $planner->uids($plan['table'], $plan['condition']),
+                    fn(int $uid): bool => !isset($this->counted[$plan['table']][$uid]),
+                ));
+                $plans[$i]['rows'] = count($uids);
+                $this->countRows([$plan['table'] => $uids]);
+            }
+            $plans = array_values(array_filter($plans, static fn(array $plan): bool => $plan['rows'] > 0));
+        }
         if ($plans === []) {
             $report->text('Nothing to do.');
             return;
@@ -725,6 +928,10 @@ final class DatabaseCleanupCommand extends Command
             $report->listing(array_map(static fn(string $side, array $info): string => $side . ': ' . $info['rows'], array_keys($dangling), $dangling), 10);
         }
         $this->todo['rebuild'] += $staleRows;
+        if ($staleRows > 0 || array_filter($this->planned) !== []) {
+            $this->planned['sys_refindex'] = ($this->planned['sys_refindex'] ?? 0) + $staleRows;
+            $this->lowerBound['sys_refindex'] = 'the index rows of the records removed above go as well; a full rebuild also adds rows that are missing';
+        }
         if ($this->execute && $this->quickReferenceIndex) {
             $report->text('--quick-refindex: the stale rows above are deleted by SQL; no full rebuild.');
             if ($stale !== []) {
@@ -839,7 +1046,9 @@ final class DatabaseCleanupCommand extends Command
             }
             foreach ($uids as $uid) {
                 if (isset($versions[$uid])) {
-                    $dataHandler->discardVersion($table, $uid);
+                    if (!$dataHandler->discardVersion($table, $uid)) {
+                        $this->report()->warning(sprintf('Version %s:%d could not be discarded.', $table, $uid));
+                    }
                 } else {
                     $dataHandler->deleteAction($table, $uid, true, true);
                 }
@@ -847,6 +1056,7 @@ final class DatabaseCleanupCommand extends Command
             }
         }
         $io->progressFinish();
+        $dataHandler->updateReferenceIndex();
         foreach ($records as $table => $uids) {
             $left = [];
             foreach (array_chunk($uids, 1000) as $chunk) {
@@ -919,6 +1129,127 @@ final class DatabaseCleanupCommand extends Command
             ['Table', 'Rows before', 'Rows after', 'MB before', 'MB after'],
             $rows,
             ['Total', $totals[0], $totals[1], TableMetrics::megabytes($totals[2]), TableMetrics::megabytes($totals[3])],
+        );
+    }
+
+    /**
+     * Dry run: remembers the rows a step plans to remove, so that later steps
+     * are planned on the state after it.
+     *
+     * @param array<string, list<int>> $rows
+     */
+    private function countRows(array $rows): void
+    {
+        if ($this->execute) {
+            return;
+        }
+        foreach ($rows as $table => $uids) {
+            foreach ($uids as $uid) {
+                $this->counted[$table][$uid] = true;
+            }
+        }
+    }
+
+    /**
+     * @param array<string, list<int>> $rows
+     * @param array<string, int> $mm MM rows per MM table
+     */
+    private function countPlanned(string $step, array $rows, array $mm): void
+    {
+        foreach ($rows as $table => $uids) {
+            $this->planned[$table] = ($this->planned[$table] ?? 0) + count($uids);
+            $this->todo[$step] = ($this->todo[$step] ?? 0) + count($uids);
+        }
+        foreach ($mm as $table => $count) {
+            $this->planned[$table] = ($this->planned[$table] ?? 0) + $count;
+            $this->todo[$step] = ($this->todo[$step] ?? 0) + $count;
+        }
+        $this->countRows($rows);
+    }
+
+    /**
+     * Without the rows an earlier step of this dry run already removes.
+     *
+     * @param array<string, list<int>> $records
+     * @return array<string, list<int>>
+     */
+    private function notCounted(array $records): array
+    {
+        $result = [];
+        foreach ($records as $table => $uids) {
+            $left = array_values(array_filter($uids, fn(int $uid): bool => !isset($this->counted[$table][$uid])));
+            if ($left !== []) {
+                $result[$table] = $left;
+            }
+        }
+
+        return $result;
+    }
+
+    /**
+     * Without the rows a row that stays refers to (and their ancestors),
+     * which are listed as kept.
+     *
+     * @param array<string, list<int>> $records
+     * @return array<string, list<int>>
+     */
+    private function protect(array $records): array
+    {
+        if ($records === []) {
+            return [];
+        }
+        $result = $this->planner()->withoutReferenced($records);
+        $this->keptByReference($result['kept']);
+
+        return $result['records'];
+    }
+
+    /**
+     * Rows in $cascade that are not flagged deleted (live rows that go along).
+     *
+     * @param array<string, list<int>> $cascade
+     * @param array<string, list<int>> $flagged
+     * @return array<string, int>
+     */
+    private function liveRowsGoingAlong(array $cascade, array $flagged): array
+    {
+        $planner = $this->planner();
+        $deletedFields = $planner->softDeleteTables();
+        $live = [];
+        foreach ($cascade as $table => $uids) {
+            $field = $deletedFields[$table] ?? null;
+            if ($field === null) {
+                continue;
+            }
+            $count = 0;
+            foreach (array_chunk($uids, 5000) as $chunk) {
+                $count += $planner->count($table, $planner->quote($table, 'uid') . ' IN (' . implode(',', $chunk) . ') AND ' . $planner->quote($table, $field) . ' = 0');
+            }
+            if ($count > 0) {
+                $live[$table] = $count;
+            }
+        }
+
+        return $live;
+    }
+
+    /**
+     * @param array<string, array{uids: list<int>, reasons: array<string, int>}> $kept
+     */
+    private function keptByReference(array $kept): void
+    {
+        if ($kept === []) {
+            return;
+        }
+        $this->report()->text('Kept because a row that stays refers to them (with their inline parents, originals and live records):');
+        $this->report()->table(
+            ['Table', 'Rows kept', 'Referred to by (rows)', 'First uids'],
+            array_map(static fn(string $table, array $info): array => [
+                $table,
+                count($info['uids']),
+                implode(', ', array_map(static fn(string $referrer, int $rows): string => $referrer . ' ' . $rows, array_keys($info['reasons']), $info['reasons'])),
+                implode(', ', array_slice($info['uids'], 0, 10)) . (count($info['uids']) > 10 ? ', …' : ''),
+            ], array_keys($kept), $kept),
         );
     }
 
@@ -1000,6 +1331,21 @@ final class DatabaseCleanupCommand extends Command
                 ['Step', 'Rows, tables, columns or index entries to handle'],
                 array_map(static fn(string $step, int $count): array => [self::STEPS[$step] . ' ' . $step, $count], array_keys($this->todo), $this->todo),
             );
+            $perTable = array_filter($this->planned, fn(int $rows, string $table): bool => $rows > 0 || isset($this->lowerBound[$table]), ARRAY_FILTER_USE_BOTH);
+            ksort($perTable);
+            if ($perTable !== []) {
+                $report->subsection('Per table: rows --execute removes');
+                $report->table(
+                    ['Table', 'Rows (start)', 'Rows removed', 'Note'],
+                    array_map(fn(string $table, int $rows): array => [
+                        $table,
+                        $this->start[$table]['rows'] ?? 0,
+                        isset($this->lowerBound[$table]) ? 'at least ' . $rows : (string)$rows,
+                        isset($this->lowerBound[$table]) ? 'lower bound: ' . $this->lowerBound[$table] : '',
+                    ], array_keys($perTable), $perTable),
+                    ['Total', '', (string)array_sum($perTable), ''],
+                );
+            }
             $report->text($todo === 0 ? '**Nothing left to do.**' : sprintf('Dry run: %d item(s) to handle. Run with --execute after a database backup.', $todo));
             return;
         }

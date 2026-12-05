@@ -40,9 +40,11 @@ final class SchemaRemovalPlanTest extends TestCase
         self::assertSame(['zzz_deleted_image'], $plan->alterations['compliance_badges_items']['columns']);
         self::assertSame(['tx_skillflow_skills'], $plan->alterations['pages']['columns']);
         self::assertSame(['show_rating'], $plan->alterations['tt_content']['columns']);
-        self::assertSame([], $plan->alterations['tx_blog_domain_model_tag']['columns']);
-        self::assertSame(['t3ver_oid'], $plan->alterations['tx_blog_domain_model_tag']['indexes']);
-        self::assertSame(4, $plan->columnCount() + $plan->indexCount());
+        // Unknown indexes are listed, never dropped (review finding 7).
+        self::assertArrayNotHasKey('tx_blog_domain_model_tag', $plan->alterations);
+        self::assertSame(['tx_blog_domain_model_tag' => ['t3ver_oid']], $plan->unknownIndexes);
+        self::assertSame(3, $plan->columnCount());
+        self::assertSame(1, $plan->indexCount());
         self::assertSame([], $plan->protectedHits);
         self::assertSame([], $plan->unrecognised);
         self::assertFalse($plan->isEmpty());

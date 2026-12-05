@@ -1,0 +1,18 @@
+{
+    "name": "webconsulting/cleanup-fixture",
+    "description": "Test extension of the site_package functional tests: registers the database cleanup and a few relation shapes the core does not have.",
+    "type": "typo3-cms-extension",
+    "license": "GPL-2.0-or-later",
+    "require": {
+        "typo3/cms-core": "^14.3"
+    },
+    "extra": {
+        "typo3/cms": {
+            "extension-key": "cleanup_fixture",
+            "version": "1.0.0",
+            "Package": {
+                "providesPackages": {}
+            }
+        }
+    }
+}

@@ -23,6 +23,9 @@ class CleanupPlanner
         'sys_workspace' => 'step workspaces discards their versions first',
     ];
 
+    /** Rounds of "a kept row keeps what it needs" before the plan is final. */
+    private const KEEP_ROUNDS = 25;
+
     /** Child tables the orphan pass reports but never removes. */
     private const NEVER_ORPHANED = ['pages', 'tt_content'];
 
@@ -53,14 +56,32 @@ class CleanupPlanner
     }
 
     /**
-     * Step "deleted": every row with the TCA delete flag set.
+     * Step "deleted": every row with the TCA delete flag set, and what goes
+     * along with it.
+     *
+     * Kept, and listed with the reason:
+     * - rows of "never" tables; deleted parents with live children in a
+     *   protected table (protectedChildrenOf());
+     * - deleted pages with a protected row, a live page or a kept record on
+     *   them or below them (DataHandler removes a page with its whole subtree);
+     * - every row the removal would take (flagged or taken along) that a row
+     *   which stays refers to, through a TCA relation (references()), with
+     *   its inline ancestors, its original and its live record
+     *   (keptByReference: a kept Powermail field keeps its page and form).
+     *
+     * "cascade" is what the removal takes in total: the flagged rows, every
+     * row on the removed pages, inline children and file references,
+     * translations (DataHandler marks them deleted, step b removes them) and
+     * versions, recursively, and the MM rows of all of them.
      *
      * @return array{
      *     records: array<string, list<int>>,
      *     pages: list<int>,
      *     keptPages: array<int, string>,
      *     keptRecords: array<string, string>,
-     *     keptTables: array<string, array{rows: int, reason: string}>
+     *     keptTables: array<string, array{rows: int, reason: string}>,
+     *     keptByReference: array<string, array{uids: list<int>, reasons: array<string, int>}>,
+     *     cascade: array{rows: array<string, list<int>>, mm: array<string, int>}
      * }
      */
     public function deletedRecords(): array
@@ -94,17 +115,87 @@ class CleanupPlanner
             $keptRecords[$key] = $reason;
         }
 
-        $pages = ['deletable' => [], 'kept' => []];
+        $deletedPages = [];
+        $blocked = [];
+        $tree = null;
         if ($this->tableExists('pages')) {
             $deletedField = $this->softDeleteTables()['pages'] ?? 'deleted';
             $deletedPages = $this->uids('pages', $this->quote('pages', $deletedField) . ' <> 0');
             if ($deletedPages !== []) {
-                $pages = $this->pageTree()->splitDeletable($deletedPages, $this->blockedPages());
+                $tree = $this->pageTree();
+                $blocked = $this->blockedPages();
+                // A live page below a deleted one stays with its content, and
+                // so does the deleted page above it (review S1).
+                foreach ($this->uids('pages', $this->quote('pages', $deletedField) . ' = 0') as $live) {
+                    $blocked[$live] = isset($blocked[$live]) ? $blocked[$live] . ', live page' : 'live page';
+                }
             }
+        }
+
+        $kept = [];
+        $pages = ['deletable' => [], 'kept' => []];
+        $cascade = ['rows' => [], 'mm' => []];
+        for ($round = 0; $round < self::KEEP_ROUNDS; $round++) {
+            $pages = $tree !== null ? $tree->splitDeletable($deletedPages, $blocked) : ['deletable' => [], 'kept' => []];
+            $cascade = $this->cascade($records, $pages['deletable']);
+            $new = [];
+            foreach ($this->referencedRows($cascade['rows']) as $table => $referenced) {
+                foreach ($referenced as $uid => $referrers) {
+                    if (!isset($kept[$table][$uid])) {
+                        $new[$table][$uid] = $referrers;
+                    }
+                }
+            }
+            if ($new === []) {
+                break;
+            }
+            $closure = self::asSets($cascade['rows']);
+            foreach ($new as $table => $referenced) {
+                foreach ($referenced as $uid => $referrers) {
+                    $kept[$table][$uid] = $referrers;
+                    foreach ($this->ancestors($table, $uid) as [$ancestorTable, $ancestorUid]) {
+                        if (isset($closure[$ancestorTable][$ancestorUid]) && !isset($kept[$ancestorTable][$ancestorUid])) {
+                            $kept[$ancestorTable][$ancestorUid] = ['ancestor of a kept ' . $table . ' row' => 1];
+                        }
+                    }
+                }
+            }
+            foreach ($kept as $table => $rows) {
+                if (isset($records[$table])) {
+                    $records[$table] = array_values(array_diff($records[$table], array_keys($rows)));
+                    if ($records[$table] === []) {
+                        unset($records[$table]);
+                    }
+                }
+                foreach ($this->pids($table, array_keys($rows)) as $uid => $pid) {
+                    $page = $table === 'pages' ? $uid : $pid;
+                    if ($page > 0) {
+                        $note = sprintf('kept %s %d (referred to)', $table, $uid);
+                        if (!str_contains($blocked[$page] ?? '', $note)) {
+                            $blocked[$page] = isset($blocked[$page]) ? $blocked[$page] . ', ' . $note : $note;
+                        }
+                    }
+                }
+            }
+        }
+
+        $keptByReference = [];
+        foreach ($kept as $table => $rows) {
+            $uids = array_keys($rows);
+            sort($uids);
+            $reasons = [];
+            foreach ($rows as $referrers) {
+                foreach ($referrers as $referrer => $count) {
+                    $reasons[$referrer] = ($reasons[$referrer] ?? 0) + $count;
+                }
+            }
+            ksort($reasons);
+            $keptByReference[$table] = ['uids' => $uids, 'reasons' => $reasons];
         }
         ksort($records);
         ksort($keptRecords);
         ksort($keptTables);
+        ksort($keptByReference);
 
         return [
             'records' => $records,
@@ -112,7 +203,313 @@ class CleanupPlanner
             'keptPages' => $pages['kept'],
             'keptRecords' => $keptRecords,
             'keptTables' => $keptTables,
+            'keptByReference' => $keptByReference,
+            'cascade' => $cascade,
         ];
+    }
+
+    /**
+     * Everything DataHandler (and the passes after it) removes when the
+     * given records and pages go: the rows themselves, every row on the
+     * pages and their subpages, inline children and file references,
+     * translations and versions, recursively; and per MM table the rows that
+     * name one of them.
+     *
+     * @param array<string, list<int>> $records
+     * @param list<int> $pages deleted pages that go (their subtrees go too)
+     * @return array{rows: array<string, list<int>>, mm: array<string, int>}
+     */
+    public function cascade(array $records, array $pages): array
+    {
+        $rows = [];
+        $queue = [];
+        $add = static function (string $table, array $uids) use (&$rows, &$queue): void {
+            foreach ($uids as $uid) {
+                if ($uid > 0 && !isset($rows[$table][$uid])) {
+                    $rows[$table][$uid] = true;
+                    $queue[$table][$uid] = true;
+                }
+            }
+        };
+        foreach ($records as $table => $uids) {
+            $add($table, $uids);
+        }
+        if ($pages !== [] && $this->tableExists('pages')) {
+            $tree = $this->pageTree();
+            $subtree = [];
+            foreach ($pages as $page) {
+                foreach ($tree->subtree($page) as $uid) {
+                    $subtree[$uid] = true;
+                }
+            }
+            $subtree = array_keys($subtree);
+            $add('pages', $subtree);
+            foreach ($this->tcaTables() as $table) {
+                if ($table !== 'pages' && $this->tableExists($table) && $this->hasColumn($table, 'pid')) {
+                    $add($table, $this->uidsIn($table, 'pid', $subtree));
+                }
+            }
+        }
+        $inline = RelationMap::inlineRelations($this->tca);
+        while ($queue !== []) {
+            $table = array_key_first($queue);
+            $uids = array_keys($queue[$table]);
+            unset($queue[$table]);
+            foreach ($inline as $relation) {
+                $child = $relation['child'];
+                if (!in_array($table, $relation['parents'], true) || !$this->tableExists($child) || !$this->hasColumn($child, $relation['foreignField'])) {
+                    continue;
+                }
+                $extra = '';
+                if ($relation['tableField'] !== '' && $this->hasColumn($child, $relation['tableField'])) {
+                    $extra = $this->quote($child, $relation['tableField']) . ' = ' . $this->literal($child, $table);
+                }
+                $add($child, $this->uidsIn($child, $relation['foreignField'], $uids, $extra));
+            }
+            $ctrl = is_array($this->tca[$table]['ctrl'] ?? null) ? $this->tca[$table]['ctrl'] : [];
+            $pointer = $ctrl['transOrigPointerField'] ?? null;
+            if (is_string($pointer) && $pointer !== '' && $this->tableExists($table) && $this->hasColumn($table, $pointer)) {
+                $add($table, $this->uidsIn($table, $pointer, $uids));
+            }
+            if ($this->tableExists($table) && $this->hasColumn($table, 't3ver_oid')) {
+                $add($table, $this->uidsIn($table, 't3ver_oid', $uids));
+            }
+        }
+
+        $mm = [];
+        foreach (RelationMap::mmTables($this->tca) as $mmTable => $sides) {
+            if (ProtectedTables::isProtected($mmTable) || !$this->tableExists($mmTable)
+                || !$this->hasColumn($mmTable, 'uid_local') || !$this->hasColumn($mmTable, 'uid_foreign')
+            ) {
+                continue;
+            }
+            $conditions = [];
+            $local = RelationMap::singleTable($sides['local']);
+            if ($local !== null && isset($rows[$local])) {
+                $conditions[] = $this->quote($mmTable, 'uid_local') . ' IN (' . implode(',', array_keys($rows[$local])) . ')';
+            }
+            if ($this->hasColumn($mmTable, 'tablenames')) {
+                foreach ($rows as $table => $set) {
+                    $conditions[] = '(' . $this->quote($mmTable, 'tablenames') . ' = ' . $this->literal($mmTable, $table)
+                        . ' AND ' . $this->quote($mmTable, 'uid_foreign') . ' IN (' . implode(',', array_keys($set)) . '))';
+                }
+                $foreign = RelationMap::singleTable($sides['foreign']);
+                if ($foreign !== null && isset($rows[$foreign])) {
+                    $conditions[] = '(' . $this->quote($mmTable, 'tablenames') . ' = ' . $this->literal($mmTable, '')
+                        . ' AND ' . $this->quote($mmTable, 'uid_foreign') . ' IN (' . implode(',', array_keys($rows[$foreign])) . '))';
+                }
+            } else {
+                $foreign = RelationMap::singleTable($sides['foreign']);
+                if ($foreign !== null && isset($rows[$foreign])) {
+                    $conditions[] = $this->quote($mmTable, 'uid_foreign') . ' IN (' . implode(',', array_keys($rows[$foreign])) . ')';
+                }
+            }
+            if ($conditions !== []) {
+                $count = $this->count($mmTable, '(' . implode(' OR ', $conditions) . ')');
+                if ($count > 0) {
+                    $mm[$mmTable] = $count;
+                }
+            }
+        }
+        $result = [];
+        foreach ($rows as $table => $set) {
+            $uids = array_keys($set);
+            sort($uids);
+            $result[$table] = $uids;
+        }
+        ksort($result);
+        ksort($mm);
+
+        return ['rows' => $result, 'mm' => $mm];
+    }
+
+    /**
+     * Rows among $rows that a row outside $rows refers to (references()),
+     * with the referring table.field and how many rows refer.
+     *
+     * @param array<string, list<int>> $rows rows that would go
+     * @return array<string, array<int, array<string, int>>> table => uid => "table.field" => referring rows
+     */
+    public function referencedRows(array $rows): array
+    {
+        $going = self::asSets($rows);
+        $kept = [];
+        $csv = [];
+        foreach (RelationMap::references($this->tca) as $reference) {
+            $targets = array_values(array_filter($reference['targets'], static fn(string $target): bool => isset($going[$target])));
+            $table = $reference['table'];
+            if ($targets === [] || !$this->tableExists($table)) {
+                continue;
+            }
+            if ($reference['type'] === 'csv') {
+                if ($this->hasColumn($table, $reference['field'])) {
+                    $csv[$table][$reference['field']] = $reference['targets'];
+                }
+                continue;
+            }
+            $mmTable = $reference['mm'];
+            if (!$this->tableExists($mmTable) || !$this->hasColumn($mmTable, $reference['own']) || !$this->hasColumn($mmTable, $reference['other'])) {
+                continue;
+            }
+            $match = $reference['match'];
+            if ($reference['own'] === 'uid_foreign' && !isset($match['tablenames']) && $this->hasColumn($mmTable, 'tablenames')) {
+                $match['tablenames'] = $table;
+            }
+            foreach ($targets as $target) {
+                $condition = $this->quote($mmTable, $reference['other']) . ' IN (' . implode(',', array_keys($going[$target])) . ')';
+                foreach ($match as $field => $value) {
+                    if ($this->hasColumn($mmTable, $field)) {
+                        $condition .= ' AND ' . $this->quote($mmTable, $field) . ' = ' . $this->literal($mmTable, $value);
+                    }
+                }
+                if ($reference['other'] === 'uid_foreign' && count($reference['targets']) > 1 && $this->hasColumn($mmTable, 'tablenames')) {
+                    $condition .= ' AND ' . $this->quote($mmTable, 'tablenames') . ' = ' . $this->literal($mmTable, $target);
+                }
+                $pairs = $this->connection($mmTable)->executeQuery(
+                    'SELECT ' . $this->quote($mmTable, $reference['own']) . ' AS o, ' . $this->quote($mmTable, $reference['other']) . ' AS t FROM '
+                    . $this->quote($mmTable, $mmTable) . ' WHERE ' . $condition
+                )->fetchAllAssociative();
+                $owners = array_values(array_unique(array_map(static fn(array $pair): int => self::int($pair['o'] ?? 0), $pairs)));
+                $existing = array_flip($this->uidsIn($table, 'uid', $owners));
+                foreach ($pairs as $pair) {
+                    $owner = self::int($pair['o'] ?? 0);
+                    $uid = self::int($pair['t'] ?? 0);
+                    if (isset($existing[$owner]) && !isset($going[$table][$owner])) {
+                        $key = $table . '.' . $reference['field'];
+                        $kept[$target][$uid][$key] = ($kept[$target][$uid][$key] ?? 0) + 1;
+                    }
+                }
+            }
+        }
+        foreach ($csv as $table => $fields) {
+            $columns = array_keys($fields);
+            $filled = implode(' OR ', array_map(
+                fn(string $field): string => '(' . $this->quote($table, $field) . ' IS NOT NULL AND CAST(' . $this->quote($table, $field) . ' AS CHAR) NOT IN (\'\', \'0\'))',
+                $columns,
+            ));
+            $result = $this->connection($table)->executeQuery(
+                'SELECT ' . $this->quote($table, 'uid') . ', ' . implode(', ', array_map(fn(string $field): string => $this->quote($table, $field), $columns))
+                . ' FROM ' . $this->quote($table, $table) . ' WHERE ' . $filled
+            );
+            while ($row = $result->fetchAssociative()) {
+                $referrer = self::int($row['uid'] ?? 0);
+                if (isset($going[$table][$referrer])) {
+                    continue;
+                }
+                foreach ($fields as $field => $targets) {
+                    $value = $row[$field] ?? '';
+                    foreach (explode(',', is_scalar($value) ? (string)$value : '') as $entry) {
+                        [$target, $uid] = self::parseRelationEntry(trim($entry), $targets);
+                        if ($target !== null && isset($going[$target][$uid])) {
+                            $key = $table . '.' . $field;
+                            $kept[$target][$uid][$key] = ($kept[$target][$uid][$key] ?? 0) + 1;
+                        }
+                    }
+                }
+            }
+        }
+        ksort($kept);
+
+        return $kept;
+    }
+
+    /**
+     * What a kept row needs to stay meaningful: its inline parents (up the
+     * chain), its original (translations) and its live record (versions).
+     *
+     * @return list<array{0: string, 1: int}>
+     */
+    public function ancestors(string $table, int $uid): array
+    {
+        $found = [];
+        $queue = [[$table, $uid]];
+        $inline = RelationMap::inlineRelations($this->tca);
+        while ($queue !== []) {
+            [$current, $currentUid] = array_shift($queue);
+            if (!$this->tableExists($current)) {
+                continue;
+            }
+            $row = $this->connection($current)->executeQuery(
+                'SELECT * FROM ' . $this->quote($current, $current) . ' WHERE ' . $this->quote($current, 'uid') . ' = ' . $currentUid
+            )->fetchAssociative();
+            if (!is_array($row)) {
+                continue;
+            }
+            $parents = [];
+            foreach ($inline as $relation) {
+                if ($relation['child'] !== $current || self::int($row[$relation['foreignField']] ?? 0) <= 0) {
+                    continue;
+                }
+                $named = $relation['tableField'] !== '' && is_string($row[$relation['tableField']] ?? null) ? $row[$relation['tableField']] : '';
+                foreach ($named !== '' ? [$named] : $relation['parents'] as $parent) {
+                    $parents[] = [$parent, self::int($row[$relation['foreignField']])];
+                }
+            }
+            $ctrl = is_array($this->tca[$current]['ctrl'] ?? null) ? $this->tca[$current]['ctrl'] : [];
+            $pointer = $ctrl['transOrigPointerField'] ?? null;
+            if (is_string($pointer) && self::int($row[$pointer] ?? 0) > 0) {
+                $parents[] = [$current, self::int($row[$pointer])];
+            }
+            if (self::int($row['t3ver_oid'] ?? 0) > 0) {
+                $parents[] = [$current, self::int($row['t3ver_oid'])];
+            }
+            foreach ($parents as [$parent, $parentUid]) {
+                $key = $parent . ':' . $parentUid;
+                if (!isset($found[$key]) && isset($this->tca[$parent]) && $this->tableExists($parent)) {
+                    $found[$key] = [$parent, $parentUid];
+                    $queue[] = [$parent, $parentUid];
+                }
+            }
+        }
+
+        return array_values($found);
+    }
+
+    /**
+     * Records among $records that must stay because a row that stays refers
+     * to them (or to a row they are an ancestor of): the rule of
+     * deletedRecords() for the plain passes of step b.
+     *
+     * @param array<string, list<int>> $records
+     * @return array{records: array<string, list<int>>, kept: array<string, array{uids: list<int>, reasons: array<string, int>}>}
+     */
+    public function withoutReferenced(array $records): array
+    {
+        $referenced = $this->referencedRows($records);
+        if ($referenced === []) {
+            return ['records' => $records, 'kept' => []];
+        }
+        $going = self::asSets($records);
+        $kept = [];
+        foreach ($referenced as $table => $rows) {
+            foreach ($rows as $uid => $referrers) {
+                $kept[$table][$uid] = $referrers;
+                foreach ($this->ancestors($table, $uid) as [$ancestorTable, $ancestorUid]) {
+                    if (isset($going[$ancestorTable][$ancestorUid])) {
+                        $kept[$ancestorTable][$ancestorUid] ??= ['ancestor of a kept ' . $table . ' row' => 1];
+                    }
+                }
+            }
+        }
+        $summary = [];
+        foreach ($kept as $table => $rows) {
+            $records[$table] = array_values(array_diff($records[$table] ?? [], array_keys($rows)));
+            if ($records[$table] === []) {
+                unset($records[$table]);
+            }
+            $reasons = [];
+            foreach ($rows as $referrers) {
+                foreach ($referrers as $referrer => $count) {
+                    $reasons[$referrer] = ($reasons[$referrer] ?? 0) + $count;
+                }
+            }
+            $uids = array_keys($rows);
+            sort($uids);
+            $summary[$table] = ['uids' => $uids, 'reasons' => $reasons];
+        }
+        ksort($summary);
+
+        return ['records' => $records, 'kept' => $summary];
     }
 
     /**
@@ -196,22 +593,30 @@ class CleanupPlanner
     }
 
     /**
-     * Pages whose chain of parents does not reach the root, and records whose
-     * pid is not such a connected page: cleanup:orphanrecords semantics.
+     * Records whose page does not exist at all go (pid points nowhere).
+     * Records on a page that exists but does not reach a root, and such pages
+     * themselves, stay and are listed for a person to decide (review finding
+     * 10): such a page can still serve as a storage folder by uid, and its
+     * records are live. cleanup:orphanrecords would remove them.
      *
-     * @return array{pages: list<int>, records: array<string, list<int>>, reported: array<string, array{rows: int, reason: string}>}
+     * @return array{
+     *     pages: list<int>,
+     *     records: array<string, list<int>>,
+     *     reported: array<string, array{rows: int, reason: string}>,
+     *     disconnected: array<string, list<int>>
+     * }
      */
     public function recordsOnMissingPages(): array
     {
         if (!$this->tableExists('pages')) {
-            return ['pages' => [], 'records' => [], 'reported' => []];
+            return ['pages' => [], 'records' => [], 'reported' => [], 'disconnected' => []];
         }
-        $tree = $this->pageTree();
-        $connected = $tree->connected();
-        $orphanPages = [];
-        foreach ($this->pidByUid() as $uid => $pid) {
+        $pidByUid = $this->pidByUid();
+        $connected = $this->pageTree()->connected();
+        $disconnected = [];
+        foreach (array_keys($pidByUid) as $uid) {
             if (!isset($connected[$uid])) {
-                $orphanPages[] = $uid;
+                $disconnected['pages'][] = $uid;
             }
         }
         $records = [];
@@ -226,7 +631,13 @@ class CleanupPlanner
                 . ' WHERE ' . $this->quote($table, 'pid') . ' > 0'
             );
             while ($row = $rows->fetchAssociative()) {
-                if (!isset($connected[self::int($row['pid'] ?? 0)])) {
+                $pid = self::int($row['pid'] ?? 0);
+                if (isset($connected[$pid])) {
+                    continue;
+                }
+                if (isset($pidByUid[$pid])) {
+                    $disconnected[$table][] = self::int($row['uid'] ?? 0);
+                } else {
                     $uids[] = self::int($row['uid'] ?? 0);
                 }
             }
@@ -240,9 +651,18 @@ class CleanupPlanner
             sort($uids);
             $records[$table] = $uids;
         }
-        sort($orphanPages);
+        foreach ($disconnected as $table => $uids) {
+            sort($uids);
+            $disconnected[$table] = $uids;
+            $reported[$table . ' (on a page that does not reach a root)'] = [
+                'rows' => count($uids),
+                'reason' => 'the page exists; a person decides (cleanup:orphanrecords would remove ' . ($table === 'pages' ? 'these pages' : 'these rows') . ')',
+            ];
+        }
+        ksort($disconnected);
+        ksort($reported);
 
-        return ['pages' => $orphanPages, 'records' => $records, 'reported' => $reported];
+        return ['pages' => [], 'records' => $records, 'reported' => $reported, 'disconnected' => $disconnected];
     }
 
     /**
@@ -638,6 +1058,83 @@ class CleanupPlanner
         )->fetchFirstColumn();
 
         return array_map(self::int(...), $uids);
+    }
+
+    /**
+     * Uids of rows whose $column is one of $values (chunked).
+     *
+     * @param list<int> $values
+     * @return list<int>
+     */
+    public function uidsIn(string $table, string $column, array $values, string $extra = ''): array
+    {
+        $uids = [];
+        foreach (array_chunk(array_values(array_unique(array_filter($values, static fn(int $value): bool => $value > 0))), 5000) as $chunk) {
+            $uids = array_merge($uids, $this->uids(
+                $table,
+                $this->quote($table, $column) . ' IN (' . implode(',', $chunk) . ')' . ($extra !== '' ? ' AND ' . $extra : '')
+            ));
+        }
+        sort($uids);
+
+        return array_values(array_unique($uids));
+    }
+
+    /**
+     * @param list<int> $uids
+     * @return array<int, int> uid => pid
+     */
+    public function pids(string $table, array $uids): array
+    {
+        $pids = [];
+        if ($uids === [] || !$this->tableExists($table) || !$this->hasColumn($table, 'pid')) {
+            return $pids;
+        }
+        foreach (array_chunk($uids, 5000) as $chunk) {
+            $rows = $this->connection($table)->executeQuery(
+                'SELECT ' . $this->quote($table, 'uid') . ' AS u, ' . $this->quote($table, 'pid') . ' AS p FROM ' . $this->quote($table, $table)
+                . ' WHERE ' . $this->quote($table, 'uid') . ' IN (' . implode(',', $chunk) . ')'
+            );
+            while ($row = $rows->fetchAssociative()) {
+                $pids[self::int($row['u'] ?? 0)] = self::int($row['p'] ?? 0);
+            }
+        }
+
+        return $pids;
+    }
+
+    /**
+     * @param array<string, list<int>> $rows
+     * @return array<string, array<int, true>>
+     */
+    public static function asSets(array $rows): array
+    {
+        return array_map(static fn(array $uids): array => array_fill_keys($uids, true), $rows);
+    }
+
+    /**
+     * One entry of a relation field: "12" (the only target table) or
+     * "tx_table_12" (one of several).
+     *
+     * @param list<string> $targets
+     * @return array{0: ?string, 1: int}
+     */
+    public static function parseRelationEntry(string $entry, array $targets): array
+    {
+        if ($entry === '') {
+            return [null, 0];
+        }
+        if (ctype_digit($entry)) {
+            return count($targets) === 1 ? [$targets[0], (int)$entry] : [null, 0];
+        }
+        foreach ($targets as $target) {
+            $prefix = $target . '_';
+            if (str_starts_with($entry, $prefix) && ctype_digit(substr($entry, strlen($prefix)))) {
+                return [$target, (int)substr($entry, strlen($prefix))];
+            }
+        }
+
+        return [null, 0];
     }
 
     public function count(string $table, string $condition): int

@@ -4,6 +4,27 @@ All notable changes to Webconsulting TYPO3 Lab are documented in this file.
 
 ## Unreleased
 
+### Database cleanup: proven against real databases, safer on production — 2026-12-05
+
+- `sitepackage:db:cleanup` has a functional test suite on MariaDB
+  (`Build/Scripts/runTests.sh -s functional`, 29 tests) and a rehearsal on a
+  synthetic database of 1.28 million rows (`-s functionalRehearsal`).
+- Following the review of 2026-12-05
+  (`docs/reports/2026-12-overhaul/review-overhaul-branches.md`): a deleted
+  record that a remaining record refers to stays, with its parents (Powermail
+  forms, pages and fields of kept mails and answers, and the same for every
+  TCA relation); versions of deleted or missing workspaces are really
+  discarded; the schema step runs only when named (`--step=schema`) and never
+  drops unknown indexes; outside Development `--execute` needs `--step` and
+  `--backup-confirmed`; the dry run lists per table what `--execute` removes,
+  including what goes along; live pages below a deleted page and live records
+  on pages that do not reach a root stay and are listed; the report is written
+  after every step and when a step fails.
+- `lab-update` exits non-zero when the cleanup failed; a reseed with the
+  history switch says so on stderr; a unit test keeps every Composer
+  requirement except nr-llm bounded. The steps for production are in
+  `docs/reports/2026-12-overhaul/wp1c-production-runbook.md`.
+
 ### Developer tools section — 2026-12-05
 
 - A new first-level section "Developer tools" on the Desiderio site, after

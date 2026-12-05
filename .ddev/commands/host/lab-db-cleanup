@@ -1,9 +1,16 @@
 #!/usr/bin/env bash
 
-## Description: Clean up the lab database: deleted records, orphans, dead workspaces, ownerless tables/columns, stale transient rows, translation diff sources (dry run unless --execute)
+## Description: Clean up the lab database: deleted records, orphans, dead workspaces, stale transient rows, translation diff sources; ownerless tables/columns only with --step=schema (dry run unless --execute)
 ## Usage: lab-db-cleanup [--execute] [--step=<name>]... [--skip=<name>]... [--report=<file>] [--no-snapshot]
-## Example: "ddev lab-db-cleanup" | "ddev lab-db-cleanup --execute" | "ddev lab-db-cleanup --execute --skip=diffsource" | "ddev lab-db-cleanup --execute --step=deleted --step=orphans --step=rebuild"
+## Example: "ddev lab-db-cleanup" | "ddev lab-db-cleanup --execute" | "ddev lab-db-cleanup --step=schema" | "ddev lab-db-cleanup --execute --skip=diffsource" | "ddev lab-db-cleanup --execute --step=deleted --step=orphans --step=rebuild"
 
+# Without --step every step runs except d schema (it drops tables and columns
+# and runs only when named: --step=schema). The lab is a Development context,
+# so --execute needs no --backup-confirmed here; the snapshot below is the
+# backup. On production the command itself refuses --execute unless the steps
+# are named and --backup-confirmed is given (docs/reports/2026-12-overhaul/
+# wp1c-production-runbook.md).
+#
 # Everything happens in `sitepackage:db:cleanup` (site_package). This wrapper
 # adds what only the host can do: a DDEV snapshot before --execute, a report
 # file under var/db-cleanup/ unless --report names one, and a cache flush
