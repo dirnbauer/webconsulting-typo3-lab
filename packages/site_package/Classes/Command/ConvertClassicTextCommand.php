@@ -187,7 +187,10 @@ final class ConvertClassicTextCommand extends Command
 
     private function pagePid(int $uid): int
     {
-        return (int)$this->queryBuilder('pages')->select('pid')->from('pages')->where('uid = ' . $uid)->executeQuery()->fetchOne();
+        $queryBuilder = $this->queryBuilder('pages');
+        return (int)$queryBuilder->select('pid')->from('pages')
+            ->where($queryBuilder->expr()->eq('uid', $queryBuilder->createNamedParameter($uid, Connection::PARAM_INT)))
+            ->executeQuery()->fetchOne();
     }
 
     private function queryBuilder(string $table): QueryBuilder

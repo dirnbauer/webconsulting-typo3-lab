@@ -710,7 +710,10 @@ final class SeedFilmsCommand extends Command
      */
     private function update(string $table, int $uid, array $fields, string $label): void
     {
-        $row = $this->queryBuilder($table)->select('*')->from($table)->where('uid = ' . $uid)->executeQuery()->fetchAssociative() ?: [];
+        $queryBuilder = $this->queryBuilder($table);
+        $row = $queryBuilder->select('*')->from($table)
+            ->where($queryBuilder->expr()->eq('uid', $queryBuilder->createNamedParameter($uid, Connection::PARAM_INT)))
+            ->executeQuery()->fetchAssociative() ?: [];
         $changed = [];
         foreach ($fields as $name => $value) {
             if (!array_key_exists($name, $row)) {
@@ -778,7 +781,10 @@ final class SeedFilmsCommand extends Command
         if ($first === null) {
             return null;
         }
-        $type = (string)$this->queryBuilder('tt_content')->select('CType')->from('tt_content')->where('uid = ' . $first)->executeQuery()->fetchOne();
+        $queryBuilder = $this->queryBuilder('tt_content');
+        $type = (string)$queryBuilder->select('CType')->from('tt_content')
+            ->where($queryBuilder->expr()->eq('uid', $queryBuilder->createNamedParameter($first, Connection::PARAM_INT)))
+            ->executeQuery()->fetchOne();
 
         return preg_match('/^desiderio_(hero|headersection)/', $type) === 1 ? $first : null;
     }
@@ -853,12 +859,18 @@ final class SeedFilmsCommand extends Command
 
     private function pagePid(int $uid): int
     {
-        return (int)$this->queryBuilder('pages')->select('pid')->from('pages')->where('uid = ' . $uid)->executeQuery()->fetchOne();
+        $queryBuilder = $this->queryBuilder('pages');
+        return (int)$queryBuilder->select('pid')->from('pages')
+            ->where($queryBuilder->expr()->eq('uid', $queryBuilder->createNamedParameter($uid, Connection::PARAM_INT)))
+            ->executeQuery()->fetchOne();
     }
 
     private function pid(int $uid): int
     {
-        return (int)$this->queryBuilder('tt_content')->select('pid')->from('tt_content')->where('uid = ' . $uid)->executeQuery()->fetchOne();
+        $queryBuilder = $this->queryBuilder('tt_content');
+        return (int)$queryBuilder->select('pid')->from('tt_content')
+            ->where($queryBuilder->expr()->eq('uid', $queryBuilder->createNamedParameter($uid, Connection::PARAM_INT)))
+            ->executeQuery()->fetchOne();
     }
 
     private function foreignTable(string $field): string
