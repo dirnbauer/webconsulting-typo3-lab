@@ -512,7 +512,9 @@ publish_downloads_page() {
 
     ssh "${SSH_OPTIONS[@]}" "${REMOTE_HOST}" "rm -rf '${stage}'"
     echo
-    echo "The page links to files published by 'publish-snapshot'; run that too if you have not."
+    # Since 2026-12-05 the page offers a copy on request and links to no file;
+    # publish-snapshot would put a public download back, which is withdrawn.
+    echo "The page offers a copy on request; it links to no files. Do not run 'publish-snapshot' unless the download offer is back."
 }
 
 command="${1:-}"

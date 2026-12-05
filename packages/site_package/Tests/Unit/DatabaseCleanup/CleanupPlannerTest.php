@@ -64,7 +64,8 @@ final class CleanupPlannerTest extends TestCase
             'tx_powermail_domain_model_answer' => 'uid INTEGER PRIMARY KEY, pid INTEGER, deleted INTEGER DEFAULT 0, mail INTEGER',
             'tx_nrvault_audit_log' => 'uid INTEGER PRIMARY KEY, pid INTEGER, deleted INTEGER DEFAULT 0',
             'tx_abilities_trace' => 'uid INTEGER PRIMARY KEY, crdate INTEGER',
-            'sys_lockedrecords' => 'uid INTEGER PRIMARY KEY, tstamp INTEGER',
+            'sys_lockedrecords' => 'uid INTEGER PRIMARY KEY, tstamp INTEGER, userid INTEGER DEFAULT 0',
+            'be_sessions' => "ses_id TEXT PRIMARY KEY, ses_userid INTEGER, ses_tstamp INTEGER",
             'sys_redirect' => 'uid INTEGER PRIMARY KEY, deleted INTEGER DEFAULT 0',
             'sys_preview' => 'uid INTEGER PRIMARY KEY, endtime INTEGER',
         ];
@@ -87,7 +88,10 @@ final class CleanupPlannerTest extends TestCase
             'tx_powermail_domain_model_answer' => [[80, 1, 1, 70], [81, 1, 0, 71], [82, 1, 0, 555]],
             'tx_nrvault_audit_log' => [[90, 0, 1]],
             'tx_abilities_trace' => [[1, self::NOW - 40 * 86400], [2, self::NOW - 86400]],
-            'sys_lockedrecords' => [[1, self::NOW - 8000], [2, self::NOW - 60]],
+            // 1 is older than two hours; 2 belongs to a live session; 3 to a user without a
+            // session; 4 to a user whose session expired; 5 is a frontend lock (userid 0)
+            'sys_lockedrecords' => [[1, self::NOW - 8000, 5], [2, self::NOW - 60, 5], [3, self::NOW - 60, 6], [4, self::NOW - 60, 7], [5, self::NOW - 60, 0]],
+            'be_sessions' => [['live', 5, self::NOW - 600], ['expired', 7, self::NOW - 30000]],
             'sys_redirect' => [[1, 1], [2, 0]],
             'sys_preview' => [[1, self::NOW - 1], [2, self::NOW + 3600]],
             'sys_file_processedfile' => [[1, 40], [2, 41], [3, 40]],
@@ -187,7 +191,9 @@ final class CleanupPlannerTest extends TestCase
         self::assertSame([
             'tx_abilities_trace=1',
             'sys_lockedrecords=1',
+            'be_sessions=1',
             'sys_preview=1',
+            'sys_lockedrecords=2',
             'sys_redirect=1',
             'sys_file_processedfile=1',
             'sys_file_processedfile=1',

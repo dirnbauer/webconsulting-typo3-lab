@@ -832,6 +832,22 @@ class CleanupPlanner
             }
             $plans[] = $this->conditionPlan($table, $label, $this->quote($table, $column) . ' < ' . $limit);
         }
+        // A recent lock whose backend user has no live session: nobody can
+        // be editing, but for two hours the record still says "<name> is
+        // editing" to everyone else (a session that ended without closing
+        // the record, a deleted user, an editor that never released its lock).
+        if ($this->tableExists('sys_lockedrecords') && $this->hasColumn('sys_lockedrecords', 'userid')
+            && $this->tableExists('be_sessions') && $this->hasColumn('be_sessions', 'ses_userid') && $this->hasColumn('be_sessions', 'ses_tstamp')
+        ) {
+            $plans[] = $this->conditionPlan(
+                'sys_lockedrecords',
+                'Record locks of backend users without a live session',
+                $this->quote('sys_lockedrecords', 'tstamp') . ' >= ' . ($now - 7200)
+                . ' AND ' . $this->quote('sys_lockedrecords', 'userid') . ' > 0'
+                . ' AND ' . $this->quote('sys_lockedrecords', 'userid') . ' NOT IN (SELECT ' . $this->quote('be_sessions', 'ses_userid')
+                . ' FROM ' . $this->quote('be_sessions', 'be_sessions') . ' WHERE ' . $this->quote('be_sessions', 'ses_tstamp') . ' >= ' . ($now - $backendSessionTimeout) . ')'
+            );
+        }
         if ($this->tableExists('sys_redirect') && $this->hasColumn('sys_redirect', 'deleted')) {
             $plans[] = $this->conditionPlan('sys_redirect', 'Redirects already marked deleted', $this->quote('sys_redirect', 'deleted') . ' <> 0');
         }

@@ -161,7 +161,17 @@ restore does not require reseeding or purging records.
 `dump.sql.gz` and `.tarballs/fileadmin.tar.gz` stay private, and
 `Build/Scripts/make-bootstrap-pair.sh` exports that pair in one run.
 
-What may be handed out is a different artifact, built by
+> **The public download is withdrawn (2026-12-05).** `install.txt` and
+> `db-public.zip` were removed from `fileadmin/_downloads` on the live site and
+> locally; the lab is clicked through online, and a copy or a demonstration is
+> available on request. `/downloads/` now says exactly that
+> (`Build/Scripts/lib/downloads-page.json`) and links to the callback form, as
+> the product pages' "Book a call" buttons do. The scripts below stay so the
+> offer can come back in a protected form; do **not** run
+> `make-public-snapshot.sh` followed by `sync-coolify.sh push`, or
+> `sync-coolify.sh publish-snapshot`, unless that offer is back.
+
+What could be handed out is a different artifact, built by
 `Build/Scripts/make-public-snapshot.sh`:
 
 ```bash
@@ -171,7 +181,7 @@ Build/Scripts/make-public-snapshot.sh
 It writes `db-public.zip`, `fileadmin-public.zip`, `snapshot-readme.txt`
 and a copy of `Build/Scripts/install.sh` (published as `install.txt`) into
 `public/fileadmin/_downloads/`, which the *Downloads* page (`/downloads/`)
-links to. `public/fileadmin` is a bind mount rather than part of the Mutagen
+linked to until 2026-12-05. `public/fileadmin` is a bind mount rather than part of the Mutagen
 sync, so serving 350 MB from there costs the file watcher nothing.
 
 Those extensions are deliberate, and they dodge two separate Apache rules.
