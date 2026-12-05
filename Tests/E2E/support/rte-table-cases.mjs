@@ -66,6 +66,23 @@ try {
     await frontContext.close();
   }
 
+  // At 390px the table scrolls inside its element; the page does not get wider than the screen.
+  const narrow = await browser.newContext({ viewport: { width: 390, height: 844 }, ignoreHTTPSErrors: true, reducedMotion: 'reduce' });
+  const phone = await narrow.newPage();
+  await phone.goto(base + SCRATCH_SLUG, { waitUntil: 'networkidle' });
+  report.narrow = await phone.evaluate((wrappers) => ({
+    pageOverflow: document.documentElement.scrollWidth - window.innerWidth,
+    tables: Object.fromEntries(Object.entries(wrappers).map(([preset, wrapper]) => {
+      const table = document.querySelector(`${wrapper} table`);
+      const scroller = [table, table.closest('figure')].find((node) => node && node.scrollWidth > node.clientWidth && ['auto', 'scroll'].includes(getComputedStyle(node).overflowX));
+      return [preset, { tableWidth: table.scrollWidth, boxWidth: table.clientWidth, scrollsInside: Boolean(scroller) }];
+    })),
+  }), PRESETS);
+  for (const preset of Object.keys(PRESETS)) {
+    await phone.locator(`${PRESETS[preset]} table`).first().screenshot({ path: join(shotDir, `table-${preset}-frontend-390.png`) });
+  }
+  await narrow.close();
+
   for (const [preset, uid] of [['desiderio', scratch.desiderio], ['default', scratch.classic]]) {
     const frame = await formFrame(backend, uid);
     for (const scheme of ['light', 'dark']) {
@@ -89,6 +106,7 @@ try {
   writeFileSync(outFile, JSON.stringify(report, null, 1));
   removeScratch(scratch);
 }
+console.log(`390px: page overflow ${report.narrow?.pageOverflow}px; ${JSON.stringify(report.narrow?.tables)}`);
 for (const [preset, entry] of Object.entries(report.presets)) {
   for (const key of Object.keys(entry).filter((name) => name.startsWith('diff-'))) {
     const diff = entry[key];

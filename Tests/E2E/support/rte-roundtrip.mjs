@@ -98,13 +98,79 @@ async function save(page, frame) {
   await page.waitForLoadState('networkidle');
 }
 
+/**
+ * What a save may change and still count as "the editor did not edit it": CKEditor's accepted rewrites.
+ *   - adjacent lists of one type are merged (ol/ul counts drop);
+ *   - inline nesting is reordered (<strong><em> as <em><strong>, <cite><a> as <a><cite>: counts of the inline tags
+ *     involved can change);
+ *   - text-part language spans gain dir="ltr";
+ *   - <li><p>text</p></li> loses its <p>.
+ * And, once per record, what earlier saves left in stored text: <i> becomes <em>, data-list-item-id goes (see
+ * desiderio:rte:strip-list-item-ids), a bare <table> gets CKEditor's figure.table wrapper.
+ */
+export const ACCEPTED = new Set(['ol', 'ul', 'cite', 'a', 'em', 'strong', 'span[dir]', 'p']);
+
+/** The changes of a round trip that are not accepted (an empty object when there are none). */
+export function unacceptedChanges(original, saved) {
+  const before = inventory(original);
+  const after = inventory(saved);
+  const diff = inventoryDiff(before, after);
+  const bareTables = (original.match(/<table\b/g) ?? []).length - (original.match(/<figure class="table">\s*<table\b/g) ?? []).length;
+  const out = {};
+  for (const [key, change] of Object.entries(diff)) {
+    if (key === 'p' && (before.li ?? 0) > 0) continue;
+    if (ACCEPTED.has(key) && key !== 'p') continue;
+    if (key === 'i' && (after.i ?? 0) === 0) continue;
+    if (key === 'li[data-list-item-id]' && (after[key] ?? 0) === 0) continue;
+    if ((key === 'figure' || key === 'figure.table') && (after[key] ?? 0) - (before[key] ?? 0) <= bareTables) continue;
+    out[key] = change;
+  }
+  // <em> may only grow by the <i> it replaced (plus the nesting reorder, which keeps the count).
+  if ((after.em ?? 0) - (before.em ?? 0) > (before.i ?? 0)) out.em = diff.em;
+  return out;
+}
+
+async function setEditorDataToItself(frame, field) {
+  await frame.evaluate((name) => {
+    const host = [...document.querySelectorAll('typo3-rte-ckeditor-ckeditor5')].find((element) => element.querySelector(`textarea[name*="[${name}]"]`))
+      ?? document.querySelector('typo3-rte-ckeditor-ckeditor5');
+    const editor = host.querySelector('.ck-editor__editable').ckeditorInstance;
+    editor.setData(editor.getData());
+  }, field);
+}
+
+/**
+ * Opens the record in the form, saves without a change (A), opens it again, lets CKEditor serialise
+ * (setData(getData()), what any edit does) and saves (B). Returns the stored HTML after each save.
+ */
+export async function roundTrip(page, uid, field) {
+  let frame = await openForm(page, uid);
+  const loaded = await editorData(frame, field);
+  await save(page, frame);
+  const savedA = storedHtml('tt_content', field, uid);
+  frame = await openForm(page, uid);
+  await setEditorDataToItself(frame, field);
+  await page.waitForTimeout(500);
+  await save(page, frame);
+  const savedB = storedHtml('tt_content', field, uid);
+  return { loaded, savedA, savedB };
+}
+
+/** The two texts of the round trip: page 1253's text and the classic records that use every feature, each + the seed table. */
+export function roundTripTexts() {
+  const sample = classicSample();
+  return {
+    sample,
+    desiderio: `${storedHtml('tt_content', 'content', 216114)}\n${TABLE_HTML}`,
+    default: `${sample.html}\n${TABLE_HTML}`,
+  };
+}
+
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
   const keep = process.argv.includes('--keep');
-  const sample = classicSample();
-  const desiderioOriginal = `${storedHtml('tt_content', 'content', 216114)}\n${TABLE_HTML}`;
-  const defaultOriginal = `${sample.html}\n${TABLE_HTML}`;
-  const report = { measuredAt: new Date().toISOString(), classicSample: { records: sample.records, features: sample.features, chosen: sample.chosen }, records: {} };
-  const scratch = createScratch({ desiderioHtml: desiderioOriginal, defaultHtml: defaultOriginal });
+  const texts = roundTripTexts();
+  const report = { measuredAt: new Date().toISOString(), classicSample: { records: texts.sample.records, features: texts.sample.features, chosen: texts.sample.chosen }, records: {} };
+  const scratch = createScratch({ desiderioHtml: texts.desiderio, defaultHtml: texts.default });
   report.scratch = scratch;
   const browser = await chromium.launch();
   try {
@@ -115,33 +181,21 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
     await page.fill('#t3-password', readFileSync(process.env.RTE_PARITY_E2E_PASSWORD_FILE, 'utf8').trim());
     await Promise.all([page.waitForURL(/\/typo3\/(main|module)/, { timeout: 45_000 }), page.click('#t3-login-submit')]);
     for (const [preset, uid, field, original] of [
-      ['desiderio', scratch.desiderio, 'content', desiderioOriginal],
-      ['default', scratch.classic, 'bodytext', defaultOriginal],
+      ['desiderio', scratch.desiderio, 'content', texts.desiderio],
+      ['default', scratch.classic, 'bodytext', texts.default],
     ]) {
-      const entry = { uid, field, original: inventory(original) };
-      let frame = await openForm(page, uid);
-      const loaded = await editorData(frame, field);
-      entry.loadedDiff = inventoryDiff(entry.original, inventory(loaded));
-      await save(page, frame);
-      const savedA = storedHtml('tt_content', field, uid);
-      entry.plainSave = { identical: savedA === original, diff: inventoryDiff(entry.original, inventory(savedA)) };
-      frame = await openForm(page, uid);
-      await frame.evaluate((name) => {
-        const host = [...document.querySelectorAll('typo3-rte-ckeditor-ckeditor5')].find((element) => element.querySelector(`textarea[name*="[${name}]"]`))
-          ?? document.querySelector('typo3-rte-ckeditor-ckeditor5');
-        const editor = host.querySelector('.ck-editor__editable').ckeditorInstance;
-        editor.setData(editor.getData());
-      }, field);
-      await page.waitForTimeout(500);
-      await save(page, frame);
-      const savedB = storedHtml('tt_content', field, uid);
-      entry.editorSave = { identical: savedB === original, diff: inventoryDiff(entry.original, inventory(savedB)) };
-      entry.samples = { original: original.slice(-700), savedB: savedB.slice(-700) };
-      entry.tableAfterSave = (savedB.match(/<(figure|table)[\s\S]*?<\/(figure|table)>\s*$/) ?? [''])[0];
+      const { loaded, savedA, savedB } = await roundTrip(page, uid, field);
+      const entry = {
+        uid, field, original: inventory(original),
+        loadedDiff: inventoryDiff(inventory(original), inventory(loaded)),
+        plainSave: { identical: savedA === original, diff: inventoryDiff(inventory(original), inventory(savedA)) },
+        editorSave: { identical: savedB === original, diff: inventoryDiff(inventory(original), inventory(savedB)) },
+        unaccepted: unacceptedChanges(original, savedB),
+      };
       report.records[preset] = entry;
       writeFileSync(join(dirname(outFile), `roundtrip-${preset}-saved.html`), savedB);
       writeFileSync(join(dirname(outFile), `roundtrip-${preset}-original.html`), original);
-      console.log(`${preset}: on load ${JSON.stringify(entry.loadedDiff)}; plain save identical ${entry.plainSave.identical}; editor save identical ${entry.editorSave.identical} ${JSON.stringify(entry.editorSave.diff)}`);
+      console.log(`${preset}: editor save ${JSON.stringify(entry.editorSave.diff)}; not accepted: ${JSON.stringify(entry.unaccepted)}`);
     }
     await context.close();
   } catch (error) {

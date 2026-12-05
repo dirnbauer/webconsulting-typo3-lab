@@ -4,6 +4,24 @@ All notable changes to Webconsulting TYPO3 Lab are documented in this file.
 
 ## Unreleased
 
+### Rich text looks the same in the editors as on the page — 2026-12-05
+
+- Visual Editor and backend form show rich text as the published page does
+  (Desiderio: generated editor copies of every rich-text rule, content
+  stylesheets for the `desiderio` and the classic presets). On the regression
+  page 1253 the Visual Editor went from 809 differing values to 12, all of
+  them CKEditor's own HTML rewrites.
+- The lab's `default` RTE preset keeps inline `code` and the other elements
+  that classic, news and blog content uses; italics are stored as `<em>` and
+  list items without editing ids in both presets, so a save without an edit
+  changes nothing beyond four documented rewrites. Twelve classic records
+  that already carried the ids were cleaned through DataHandler.
+- Published pages change only where intended: the Style class "Muted" is
+  readable, headings and tables inside content-block rich text have a shared
+  look, CTA Banner and CTA Gradient meet 4.5:1 in every preset
+  (`docs/reports/2026-12-overhaul/wp9-rte-parity.md`,
+  `Tests/E2E/rte-editing-parity.spec.js`).
+
 ### Whole-site check: crawl, references, fixes — 2026-12-05
 
 - Every page of all 19 sites in every language was crawled at 390 and 1440 px

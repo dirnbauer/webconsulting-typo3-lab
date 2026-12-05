@@ -12,6 +12,8 @@
 import { expect, test } from '@playwright/test';
 import { readFileSync } from 'node:fs';
 import { PROPS, SELECTORS, compare, formFrame, measure, sharedLookCss, visualEditorFrame } from './support/rte-parity-measure.mjs';
+import { createScratch, removeScratch } from './support/rte-scratch.mjs';
+import { roundTrip, roundTripTexts, unacceptedChanges } from './support/rte-roundtrip.mjs';
 
 const user = process.env.RTE_PARITY_E2E_USER;
 const passwordFile = process.env.RTE_PARITY_E2E_PASSWORD_FILE;
@@ -144,6 +146,39 @@ test.describe('rich text while it is edited', () => {
     await frame.evaluate(() => document.documentElement.removeAttribute('data-color-scheme'));
     expect(luminanceIsDark(contrast.background), 'the editing area is dark').toBe(true);
     expect(contrast.worst, 'lowest text contrast in the dark scheme').toBeGreaterThanOrEqual(4.5);
+  });
+
+  // A save changes only what the editor edited: italics stay <em>, no data-list-item-id, nothing but CKEditor's
+  // accepted rewrites (merged lists, reordered nesting, dir on language spans, <li><p>), in both presets. On a
+  // scratch page (support/rte-scratch.mjs), removed for good afterwards.
+  test('a save without an edit changes nothing but the accepted rewrites, in both presets', async () => {
+    test.setTimeout(240_000);
+    const texts = roundTripTexts();
+    const scratch = createScratch({ desiderioHtml: texts.desiderio, defaultHtml: texts.default });
+    try {
+      for (const [preset, uid, field, original] of [
+        ['desiderio', scratch.desiderio, 'content', texts.desiderio],
+        ['default', scratch.classic, 'bodytext', texts.default],
+      ]) {
+        const { savedA, savedB } = await roundTrip(backend, uid, field);
+        for (const saved of [savedA, savedB]) {
+          expect(unacceptedChanges(original, saved), `${preset} preset`).toEqual({});
+          expect(saved).not.toContain('data-list-item-id');
+          expect(saved).not.toMatch(/<i[ >]/);
+        }
+        expect(savedB, 'the seed table survives').toContain('<figcaption>Support desk hours</figcaption></figure>');
+      }
+    } finally {
+      removeScratch(scratch);
+    }
+  });
+
+  test('the Visual Editor\'s editor writes <em> and no list-item ids either', async () => {
+    const frame = await visualEditorFrame(backend, 1253, '/content-types/rte-combinations');
+    const data = await frame.evaluate(() => document.querySelector('.d-richtext .ck-editor__editable').ckeditorInstance.getData());
+    expect(data).toContain('<em>');
+    expect(data).not.toMatch(/<i[ >]/);
+    expect(data).not.toContain('data-list-item-id');
   });
 });
 

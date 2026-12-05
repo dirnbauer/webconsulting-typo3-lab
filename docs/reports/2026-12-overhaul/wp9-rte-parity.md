@@ -688,3 +688,316 @@ Removed again in round 2 (never committed): `Resources/Public/Css/rte-contents.c
   `classic-after/report.json.gz`, `form-distance.json.gz`, `muted-after.json.gz`, `muted-before.json.gz`,
   `roundtrip-after/` (`report.json.gz` and the original and saved HTML of both scratch records as four `roundtrip-*.html`), `roundtrip-before/report.json.gz`,
   `sweep-after.json.gz`, `sweep-before-simulated.json.gz`, `tables.json.gz`
+
+## Round 3 (last round): what a save stores, headings, tables, CTA contrast
+
+Rounds 1 and 2 are committed (Desiderio `728c4859`, lab `e7e5dcfb`). This round has four parts:
+1. a save no longer changes what the editor did not edit;
+2. content-block rich text gets shared default headings;
+3. it gets shared default tables;
+4. CTA Banner and CTA Gradient pass AA in every preset.
+
+Parts 2–4 are intended changes to published pages, and the proof below shows that nothing else changed.
+
+### 1. A save stores what the editor edited
+
+**Why `data-list-item-id` reached the stored HTML.** It comes from CKEditor, not from TYPO3. The list plugin
+(`@ckeditor/ckeditor5-list`, `_setupListItemIdConversionStrategy`) writes `data-list-item-id` on every downcast
+unless the caller passes `skipListItemIds`, and TYPO3 asks for the data with a plain `getData()`. TYPO3's
+processing on the way to the database is not the right place to stop it: tried in round 2 with `HTMLparser_db`, it
+does not reach list items inside list blocks.
+
+**The fix** is a small plugin in Desiderio, `Resources/Public/JavaScript/Rte/stored-markup-plugin.js`, next to the
+abbreviation plugin. It is loaded by the `desiderio` preset and, through `Default.yaml`, by the lab's `default`
+preset:
+- `ItalicAsEm` is a downcast converter at high priority that writes `<em>` for italics. Reading stays with CKEditor's
+  Italic plugin, which takes `<em>`, `<i>` and `font-style: italic`.
+- `NoListItemIds` adds `skipListItemIds: true` to every `getData()` of the editor, through a high-priority listener
+  on CKEditor's decorated `DataController#get`.
+
+The Visual Editor uses the same preset, and its editor's `getData()` also returns `<em>` and no ids (checked in the
+spec).
+
+**Existing content:** `desiderio:rte:strip-list-item-ids` (`Classes/Command/StripListItemIdsCommand.php`, dry run by
+default, `--apply` writes).
+- It searches every rich-text field of every table (TCA `enableRichtext`, also in a type's `columnsOverrides`).
+- It runs each cleaned value through the RTE's own processing for the database first, the way DataHandler does on
+  save, and writes through DataHandler only where removing the attribute is the only change.
+- In the lab, 12 values carried the attribute, all in classic `tt_content.bodytext`: uid 1359, 1360, 1362, 1363,
+  1371–1376, 1394, 1403. All 12 were cleaned and none left alone. After the write, each stored value equals the
+  original minus the attribute, byte for byte (the originals are in `round3/list-item-ids-before.tsv.gz`). A
+  second run finds 0.
+
+**Accepted rewrites, documented with the presets** (comments in `Desiderio.yaml` and the lab's `Default.yaml`, and a
+new documentation page `Documentation/Configuration/RichTextEditor.rst`):
+1. adjacent lists of one type are merged;
+2. nested inline elements may change order (`<strong><em>`, `<cite><a>`);
+3. a text-part language span gets `dir="ltr"`;
+4. `<li><p>text</p></li>` becomes `<li>text</li>`.
+
+**Round trip** (`rte-roundtrip.mjs`, scratch page, both presets, a plain save and a save after CKEditor's own
+serialisation):
+
+| Preset | Text | Changed by a save | Not accepted |
+|---|---|---|---|
+| `desiderio` | page 1253's text + the seed table | `cite` 12 → 16 (nesting), `ol` 11 → 9 and `ul` 9 → 8 (merged lists), `span[dir]` +10 | **none** |
+| `default` | the 8 classic records that use every feature + the seed table | `p` 68 → 54 (`<li><p>`); and, once, the legacy forms of earlier saves: 3 stored `<i>` → `<em>`, a stored bare `<table>` gains CKEditor's `figure.table` | **none** |
+
+Before this round both presets also turned every `<em>` into `<i>` and added 60 `data-list-item-id`.
+
+The legacy forms change only once and only where they are stored. In the lab that is `<i>` in tt_content 66, 1674
+and 1742 (text & media on page 24), and a bare `<table>` in tt_content 161701 and 161758. They are not cleaned
+here: the brief limits the one-off clean-up to the list-item ids (open point 1).
+
+`Tests/E2E/rte-editing-parity.spec.js` asserts the round trip for both presets (no change outside the accepted list;
+no `data-list-item-id`; no `<i>`; the seed table survives), and that the Visual Editor's editor writes `<em>` and no
+ids.
+
+### 2. Headings in content-block rich text
+
+`Resources/Private/Css/desiderio/28-richtext-defaults.css` (new partial) sets, at zero specificity:
+- `:where(.d-richtext) :where(h2, h3, h4, h5, h6)`: foreground ink, `text-base`, semibold, snug;
+- `:where(.d-richtext) > * + :where(h2 … h6)`: 24px before.
+
+These are the values the 13 heading-styling blocks agree on (the vote of round 2); the JavaScript test fails if the
+file and the vote part ways. Every block's own rule still wins.
+
+The Visual Editor's copies and the `desiderio` form stylesheet follow from the build. One generator change was needed:
+editor copies are now four classes heavier than their original (`.ck.ck-content.ck-editor__editable.ck-editor__editable_inline`
+instead of two). A copy of a zero-specificity rule then still beats CKEditor's table rules (up to 0-3-1) and the
+resets in `25-richtext-editing.css`; the order among Desiderio's own rules is unchanged.
+
+**Which published elements change** (the lab's content, queried: content-block records whose stored rich text
+contains an h2–h6):
+
+| Element | Records with a heading | Before | After |
+|---|---|---|---|
+| Content Sidebar | 200 | styles its headings | unchanged |
+| Accessibility Statement | 13 | styled its h3 except the line height | h3 line height `snug` (4 element views on the sweep pages; the only change) |
+| Split Text & Media | 8 | styles its headings | unchanged |
+| Imprint | 4 | **no heading rule: h3 looked like body text** | foreground, `text-base`, semibold, snug, 24px before (on `/mtug-camp-munich-2026/impressum`: 5 h3, light and dark) |
+| Content Highlight | 4 | styles its headings | unchanged |
+
+No collection-entry table holds headings or tables. Screenshots:
+`img-rte-parity/round3-imprint-heading-without-defaults-{light,dark}.png` (the state without the new partial,
+simulated in the browser) and `round3-imprint-heading-after-{light,dark}.png`.
+
+### 3. Tables in content-block rich text
+
+The same partial, at zero specificity, gives the classic table one step smaller:
+- frame, row lines, header row on `--muted` in the foreground ink, caption in `text-xs` muted;
+- cells with `xs`/`sm` padding, in the element's own text size.
+
+CKEditor's `figure.table` is the frame and scrolls (`overflow-x: auto`) while the table fills it. A bare `<table>`
+from older content is its own frame, as in classic content.
+
+Measured on the scratch page (`rte-table-cases.mjs`), light and dark:
+
+| | `desiderio` (Split Text & Media) | `default` (classic) |
+|---|---|---|
+| Visual Editor vs page | 3 values: the caption's 1px nested-editable frame (CKEditor's affordance) | 4 values: the same frame |
+| Backend form vs page | 49 values, all from Split Text & Media's own size, ink and rhythm (as on page 1253); 0 table-specific | **0** |
+| 390px | the table (430px) scrolls inside its frame (356px box); page overflow **0px** | fits (358px), no overflow |
+
+Screenshots: `img-rte-parity/table-desiderio-{frontend,visual-editor,backend-form}-{light,dark}.png`,
+`table-desiderio-frontend-390.png`, and the same for `default`.
+
+### 4. CTA Banner and CTA Gradient
+
+**Cause:**
+- Both painted raw `--primary` with `--primary-foreground` text. The presets solve that pair for about 4.5:1 at full
+  strength, for buttons.
+- For the banner, `07-content-frames.css` also repainted the copy with `--primary-foreground` at 88% ("Painted bands
+  own their ink").
+
+**Fix, in the two elements' own CSS, with theme tokens only, no layout change:**
+- Both paint a band as the theme's `.desiderio-section.bg-primary` does: `--d-band` is `--primary` 12% toward the
+  page's `--foreground`, and `--d-band-ink` is `--primary-foreground` 40% toward `--background`. Both flip with the
+  scheme, so no dark-mode override is needed.
+- The banner's copy takes the band ink at full strength. Its rule is one class heavier than the shared rule
+  (`.desiderio-section.cta-banner.cta-banner--primary`), because the element-library preview loads the element's
+  CSS before `desiderio.css`; with the same weight, the shared rule won there, and Visual QA found it.
+- The gradient's sheen and shade move away from the ink, and headings in its description take the band ink.
+- The first attempt used literal `oklch(0 0 none)`/`oklch(1 0 none)` and redeclared `--foreground` in the rich text.
+  Desiderio's own audits (`ContentElementAuditTest`, `ThemeContrastMenuAuditTest`) rejected both, so the final
+  version does neither.
+
+Lowest text contrast per preset (`rte-cta-contrast.mjs`: headline, description, links and a Muted phrase, against
+the surface; for the gradient, its worst colour stop):
+
+| Preset | Scheme | CTA Banner before | after | CTA Gradient before | after |
+|---|---|---|---|---|---|
+| (page: marine) | light | 4.26 | **6.38** | 3.85 | **6.38** |
+| (theme default) | light | 13.38 | **17.8** | 10.68 | **17.8** |
+| b4hb38Fyj | light | 4.35 | **6.34** | 3.82 | **6.34** |
+| b3IWPgRwnI | light | 4.62 | **6.77** | 4.06 | **6.77** |
+| b6G5977cw | light | 12.71 | **16.89** | 10.01 | **16.89** |
+| b27GcrRo | light | 13.38 | **17.8** | 10.68 | **17.8** |
+| aurora | light | 4.24 | **6.26** | 3.74 | **6.26** |
+| marine | light | 4.26 | **6.38** | 3.85 | **6.38** |
+| forest | light | 4.33 | **6.96** | 3.87 | **6.96** |
+| ember | light | 4.24 | **6.31** | 3.94 | **6.31** |
+| bloom | light | 4.21 | **6.32** | 4.1 | **6.32** |
+| lagoon | light | 4.32 | **6.47** | 3.83 | **6.47** |
+| gold | light | 4.28 | **6.33** | 3.72 | **6.33** |
+| midnight | light | 4.27 | **6.29** | 3.75 | **6.29** |
+| blossom | light | 4.24 | **6.29** | 4.01 | **6.29** |
+| citrus | light | 4.28 | **6.32** | 3.71 | **6.32** |
+| (page: marine) | dark | 3.75 | **6.62** | 3.68 | **6.62** |
+| (theme default) | dark | 10.47 | **15.26** | 10.3 | **15.26** |
+| b4hb38Fyj | dark | 4.81 | **7.63** | 4.7 | **7.63** |
+| b3IWPgRwnI | dark | 4.2 | **6.88** | 4.1 | **6.88** |
+| b6G5977cw | dark | 10.07 | **15.05** | 10.05 | **15.05** |
+| b27GcrRo | dark | 10.47 | **15.26** | 10.3 | **15.26** |
+| aurora | dark | 3.75 | **6.67** | 3.66 | **6.67** |
+| marine | dark | 3.75 | **6.62** | 3.68 | **6.62** |
+| forest | dark | 3.8 | **6.57** | 3.65 | **6.57** |
+| ember | dark | 3.81 | **6.62** | 3.7 | **6.62** |
+| bloom | dark | 3.77 | **6.54** | 3.64 | **6.54** |
+| lagoon | dark | 3.75 | **6.53** | 3.66 | **6.53** |
+| gold | dark | 3.76 | **6.56** | 3.67 | **6.56** |
+| midnight | dark | 3.76 | **6.7** | 3.68 | **6.7** |
+| blossom | dark | 3.77 | **6.61** | 3.65 | **6.61** |
+| citrus | dark | 3.72 | **6.66** | 3.64 | **6.66** |
+
+Totals: before, 49 of 64 preset × scheme × element results were below 4.5:1 (lowest 3.64:1); after, **0** (lowest
+6.26:1 light, 6.53:1 dark). Desiderio's Visual QA agrees: the `contrast` tier (15 presets × light/dark × 1440, axe)
+and T1 (390/768/1440, light/dark) give 0 findings for both elements.
+
+Screenshots: `img-rte-parity/round3-cta-banner-{light,dark}.png`, `round3-cta-gradient-{light,dark}.png` (page preset
+`marine`).
+
+### Proof that nothing else changed on published pages
+
+`Tests/E2E/support/rte-page-snapshot.mjs` records 31 computed properties of every element in `<main>` of page 1253
+and the 10 element-library pages, light and dark (22 page views). The baseline was taken before this round's first
+change. As a noise check, two baselines taken back to back differed only in one Feature Video box.
+
+Before against after, every changed element by category:
+
+| Category | Element views | What changed |
+|---|---|---|
+| CTA Banner | 164 | section background, text and link colours, the section's top border colour (it is drawn in `--border`, which mixes over the band); heading and paragraph colour |
+| CTA Gradient | 14 | card background and gradient, text, heading, link colours |
+| rich text with a heading | 4 | Accessibility Statement h3 line height |
+| rich text with a table | 0 | (no stored table on these pages) |
+| **anything else** | **0** | |
+
+On the pages outside the sweep where Imprint has headings, the comparison against the simulated state without the new
+partial changes only those h3 (10 element views).
+
+### Measurements of round 1/2, again
+
+| | Round 2 | Round 3 |
+|---|---|---|
+| Page 1253, Visual Editor vs page | 1 / 12 | **0 / 12** (CKEditor now writes `<em>` in its editing view too; the 12 are the nesting and list merge) |
+| Page 1253, form vs the shared look | 1 / 9 | **0 / 9** |
+| Page 1253, form vs the published element | 82 / 1157 | 81 / 1157 (as named in round 2) |
+| `/downloads`, Visual Editor and form | 0 | 0 |
+| Visual Editor sweep, 319 rich texts | 4 values | 4 values (the same affordances) |
+
+### Tests (round 3)
+
+| Check | Result |
+|---|---|
+| `Tests/E2E/rte-editing-parity.spec.js` (now also: the round trip in both presets, the Visual Editor's `getData()`) | 6 pass |
+| `Tests/JavaScript/RichTextEditing.test.mjs` (now also: the heading defaults equal the vote and are zero specificity; both presets load the plugin) | 12 pass |
+| Desiderio unit suite | **OK, 1534 tests** (the two `ShowcaseAiChatPageTest` failures of round 2 are gone; `ContentElementAuditTest` and `ThemeContrastMenuAuditTest` caught the first CTA attempt and pass now) |
+| PHPStan, whole Desiderio project | no errors |
+| Lab unit suite | OK, 478 tests |
+| `npm run test:powermail` | 8 pass |
+| Visual QA (`Build/VisualQa/run.mjs`), `--only ctabanner`/`ctagradient`, tiers `contrast` and `t1` | 0 findings (30 + 6 renders each) |
+| Visual QA T1, `--only accessibilitystatement`/`imprint`/`textmedia`/`contentsidebar` | 0 findings |
+
+### Files of round 3 (exact; not in the commits of rounds 1 and 2)
+
+Desiderio clone (`packages/desiderio`):
+- New:
+  - `Classes/Command/StripListItemIdsCommand.php`
+  - `Documentation/Configuration/RichTextEditor.rst`
+  - `Resources/Private/Css/desiderio/28-richtext-defaults.css`
+  - `Resources/Public/JavaScript/Rte/stored-markup-plugin.js`
+- Changed:
+  - `Build/Scripts/build-desiderio-css.mjs` (the defaults in the `desiderio` stylesheet)
+  - `Build/Scripts/lib/richtext-css.mjs` (`EDITABLE`, four classes)
+  - `Configuration/RTE/Desiderio.yaml` (plugin, accepted rewrites)
+  - `Documentation/Configuration/Index.rst` (toctree)
+  - `Resources/Private/Css/desiderio/25-richtext-editing.css` (comments)
+  - `Resources/Private/Css/desiderio/manifest.txt`
+  - `Resources/Public/Css/desiderio.css` (generated)
+  - `Resources/Public/Css/rte-contents-desiderio.css` (generated)
+  - `Tests/JavaScript/RichTextEditing.test.mjs`
+  - `ContentBlocks/ContentElements/cta-banner/assets/frontend.css` and `cta-gradient/assets/frontend.css` (their own
+    rules and their generated sections)
+  - the generated `<richtext-editing>` section of the other 124 content blocks' `assets/frontend.css` (the same
+    elements as in round 2, only the inserted editor classes changed; `stats-bar/assets/frontend.css` is still
+    another worker's)
+
+Lab:
+- `packages/site_package/Configuration/RTE/Default.yaml` (plugin, accepted rewrites)
+- `Tests/E2E/rte-editing-parity.spec.js`, `Tests/E2E/support/rte-roundtrip.mjs`, `Tests/E2E/support/rte-table-cases.mjs` (changed)
+- `Tests/E2E/support/rte-page-snapshot.mjs`, `Tests/E2E/support/rte-cta-contrast.mjs` (new)
+- this report (round 3 section)
+- `img-rte-parity/`:
+  - changed: `table-{default,desiderio}-{frontend,visual-editor}-{light,dark}.png`,
+    `table-desiderio-backend-form-{light,dark}.png`
+  - new: `table-{default,desiderio}-frontend-390.png`, `round3-cta-{banner,gradient}-{light,dark}.png`,
+    `round3-imprint-heading-{without-defaults,after}-{light,dark}.png`
+- `rte-parity-data/round3/` (new): `after/report.json.gz`, `classic/report.json.gz`, `cta-before.json.gz`,
+  `cta-after.json.gz`, `pages-before.json.gz`, `pages-after.json.gz`, `pages-compare.json.gz`,
+  `imprint-without-defaults.json.gz`, `imprint-after.json.gz`, `imprint-compare.json.gz`, `list-item-ids-before.tsv.gz`,
+  `roundtrip.json.gz`, four `roundtrip-*.html`, `sweep-after.json.gz`, `tables.json.gz`
+
+Lab database: the 12 tt_content records above were changed through DataHandler (only the attribute removed;
+history entries written by DataHandler).
+
+Not mine, in the same folders: `img-visual-editor-balloons/`, `wp12-visual-editor-balloons.md`, and the other
+workers' files listed in round 2.
+
+### Proposed changelog text (round 3)
+
+**Desiderio**:
+
+```markdown
+### Fixed
+- A save from the RTE no longer changes text the editor did not touch: italics are stored as <em> (CKEditor wrote
+  <i>) and list items carry no data-list-item-id (an editing attribute of CKEditor's list plugin). Both come from
+  the new stored-markup plugin (Resources/Public/JavaScript/Rte/stored-markup-plugin.js), loaded by the desiderio
+  preset. `vendor/bin/typo3 desiderio:rte:strip-list-item-ids --apply` removes the attribute from records saved
+  before, through DataHandler, only where it is the only change.
+- Headings in content-block rich text: 107 elements had no heading style, so an h2 looked like body text. Every
+  .d-richtext now has default headings (foreground, text-base, semibold, 24px before), at zero specificity, so an
+  element's own rule still wins.
+- Tables in content-block rich text: a framed table with row lines, a header row and a caption, one step smaller
+  than in classic content; a wide table scrolls inside the element instead of widening the page.
+- CTA Banner and CTA Gradient: text on the primary surface was below 4.5:1 in most presets (3.64:1 at worst). Both
+  paint the theme's band now (the brand colour 12% deeper, its ink 40% further out); at least 6.26:1 light and
+  6.53:1 dark in every preset.
+
+### Added
+- Documentation/Configuration/RichTextEditor.rst: the RTE presets, their content stylesheets, what a save stores
+  and the four rewrites CKEditor still makes.
+```
+
+**Lab**:
+
+```markdown
+### Changed
+- The default RTE preset loads Desiderio's stored-markup plugin: italics are stored as <em>, list items without
+  data-list-item-id. The 12 classic records that carried the attribute were cleaned with
+  desiderio:rte:strip-list-item-ids.
+
+### Added
+- Tests/E2E/rte-editing-parity.spec.js asserts the round trip of both presets; rte-page-snapshot.mjs (computed
+  styles of published pages, before and after) and rte-cta-contrast.mjs (CTA contrast in every preset).
+```
+
+### Open points after round 3
+
+1. Five records still carry forms of earlier saves that their next save changes once: `<i>` in tt_content 66, 1674
+   and 1742, a bare `<table>` in 161701 and 161758. The command could normalise them the same safe way, if wanted.
+2. The shared heading default is in the foreground ink. Where an element paints its own surface without setting a
+   heading colour (as CTA Banner and CTA Gradient did), a heading in its rich text would need its own rule. The lab's
+   content has no such case (checked by the page comparison and Visual QA), but new content could.
+3. CKEditor's caption frame (1px nested-editable border) remains the one difference between the page and the Visual
+   Editor for tables: an editing affordance.
