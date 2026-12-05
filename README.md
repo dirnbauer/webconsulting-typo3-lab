@@ -324,6 +324,14 @@ prints the PHPStan level, CI, README and docs state of every own extension clone
 - [WorkOS frontend plugins](docs/workos-frontend-plugins.md)
 - [Site-package internals](packages/site_package/README.md)
 
+## Licence
+
+[GNU General Public License, version 2 or later](LICENSE) (SPDX: `GPL-2.0-or-later`).
+
+Copyright (C) 2026 webconsulting GmbH
+
+Third-party material in the site package keeps its own licence; see [packages/site_package/THIRD_PARTY_NOTICES.md](packages/site_package/THIRD_PARTY_NOTICES.md). The other folders under `packages/` are separate repositories with their own `LICENSE` and notices.
+
 ## Credits and licences
 
 Thank you to the TYPO3 community; Simon Praetorius and the Vite integration
