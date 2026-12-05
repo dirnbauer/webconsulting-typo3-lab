@@ -67,20 +67,21 @@ Whether they are protected by copyright at all depends on the law where they are
 
 ## Screenshots of the European Civilization Atlas
 
-`Resources/Private/ContentImages/blog/v14/atlas-*.webp` are screenshots of webconsulting's
-European Civilization Atlas for a blog post. The atlas pages shown in them name two
-third-party sources:
+`Resources/Private/ContentImages/blog/v14/atlas-at-*.webp` are screenshots of webconsulting's
+European Civilization Atlas (Austrian atlas, <https://atlas.webconsulting.at/at>) for a blog post.
+The Atlas's map artwork and interface come from usaciv, © 2026 Andrej Karpathy, MIT. Every
+picture's caption names its sources; the post's report (`docs/reports/2026-12-overhaul/wp19-atlas-blog-post.md`)
+lists them with the licence checked at each source.
 
-- "Original concept and usaciv © 2026 Andrej Karpathy · MIT": the game-style map design of
-  usaciv, MIT-licensed.
-- "© EuroGeographics for the administrative boundaries": the boundaries come from
-  Eurostat/GISCO. Eurostat grants their use on condition "that the data will not be used for
-  commercial purposes" and that this copyright notice is shown
-  (<https://ec.europa.eu/eurostat/web/gisco/geodata/administrative-units>, read 2026-12-05).
+| File | Shows | Third-party material in it | Licence |
+|---|---|---|---|
+| `atlas-at-dossier-45133928.webp` | the head of the data dossier | text only, no map | own text of the Atlas |
+| `atlas-at-graz-panel-f103c2da.webp` | the Graz city panel alone | figures from Statistik Austria and Eurostat | Statistik Austria open data: CC BY 4.0; Eurostat: free reuse with acknowledgement |
+| `atlas-at-reconciliation-5a577eba.webp` | the dossier's reconciliation table | figures from Statistik Austria and Eurostat | as above |
+| `atlas-at-unemployment-lens-8f6e3c7d.webp` | the unemployment lens, roads, railways, resources and landmarks switched off | municipal boundaries of 1 January 2026 (Statistik Austria), Natural Earth, river network (BMLUK, Gesamtgewässernetz v17), relief (Copernicus WorldDEM™-90) | CC BY 4.0; public domain; CC BY 4.0; Copernicus WorldDEM™-90 licence (free use, notice and liability sentence required, both in the caption) |
 
-The screenshots that show the map carry the notice in the picture. Whether they may stay in
-this package is an open question of the licence report (wp18, round 2); they are listed here
-so that nothing ships unnamed.
+None of the pictures shows the EU map, whose boundaries (Eurostat GISCO, © EuroGeographics) are
+licensed for non-commercial use only; the Austrian atlas does not use them.
 
 ## Compatibility with GPL-2.0-or-later
 
