@@ -22,6 +22,10 @@
   screen for TAIL ms more instead of fading to black: the last frame is the
   card.
 
+  Films in the design of 2026-12-05 (`format: 2`, films/remake/, ?remake=1)
+  have no start card and no end hold: builders opening, askAnswer and close,
+  numbers and checks in lib/design.mjs, the spec format in README.md.
+
   Paths: render-films.mjs serves the lab root at / and the film cache
   (~/.cache/lab-films) at /cache/. Images under vendor/ or packages/ come
   from the lab, everything else from /cache/footage/.
@@ -209,6 +213,44 @@ html.style-home body { font-feature-settings: "cv11", "ss01"; }
 html.style-home :is(.headline, .start-head, .wordmark, .copy h2, .label b, .points-head, .grid-head, .end-head, .stats-head) { font-weight: 650; letter-spacing: -0.042em; }
 html.style-home :is(.wordmark, .start-head) { letter-spacing: -0.045em; }
 html.style-home :is(.headline, .serif, .wordmark, .end-head, .copy h2, .points-head, .grid-head, .start-head, .label b, .stats-head) em { font-style: normal; color: var(--accent); }
+
+/* The design of 2026-12-05 (SPEC.format === 2, lib/design.mjs; plan 2026-12-05-film-remake.md, section 6).
+   No decoration: a plain stage, real pictures, type on its own surface. */
+.d-layer { position: absolute; inset: 0; }
+.d-full, .d-frame { position: absolute; overflow: hidden; }
+.d-frame { border-radius: 12px; background: #fff; }
+.d-view { position: absolute; inset: 0; overflow: hidden; background: #fff; }
+.d-view.d-dark { background: #0b0c0f; }
+.d-push { position: absolute; inset: 0; will-change: transform; }
+.d-cam { position: absolute; }
+.d-cam img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: top left; }
+.d-hl { position: absolute; border-radius: 6px; box-shadow: 0 0 0 3px var(--accent), 0 0 0 4000px rgb(0 0 0 / 0.15); opacity: 0; z-index: 5; pointer-events: none; }
+.d-veil { position: absolute; inset: 0; background: var(--stage); z-index: 6; pointer-events: none; }
+.d-term { position: absolute; left: 0; right: 0; top: 0; padding: 26px 40px; font-family: var(--mono); line-height: 1.4; color: #d6d3cf; }
+.d-term .term-line { min-height: 1.4em; }
+.d-term .t-success { color: #86efac; } .d-term .t-warning { color: #fcd34d; } .d-term .t-error { color: #fca5a5; } .d-term .t-muted { color: #8f8a84; }
+.d-term .ps { color: var(--accent); margin-right: 0.6em; }
+.d-scrim { position: absolute; inset: 0; z-index: 7; background: linear-gradient(15deg, rgb(7 7 9 / 0.94) 0%, rgb(7 7 9 / 0.82) 30%, rgb(7 7 9 / 0.35) 52%, rgb(7 7 9 / 0) 70%); }
+.d-title { position: absolute; left: 96px; bottom: 151px; z-index: 8; max-width: 1320px; display: flex; flex-direction: column; gap: 18px; }
+.d-title h1 { font-family: var(--sans); font-size: 96px; line-height: 1.05; font-weight: 650; letter-spacing: -0.035em; color: var(--ink); text-wrap: balance; }
+.d-title p { font-size: 36px; line-height: 1.25; color: #ece8e2; letter-spacing: -0.01em; }
+.d-title .d-clients { font-size: 28px; opacity: 0.7; letter-spacing: 0; }
+/* The top band (86 px): the ask and its chip on the left, the label and the window title on the right. */
+.d-ask { position: absolute; z-index: 12; height: 56px; display: flex; align-items: center; padding: 0 22px; border-radius: 12px; transform-origin: 0 50%; white-space: nowrap;
+  background: color-mix(in srgb, var(--stage) 88%, transparent); border: 1px solid rgb(255 255 255 / 0.22); font-family: var(--mono); font-size: 34px; color: var(--ink); }
+.d-ask .ps { color: var(--accent); margin-right: 0.55em; }
+.d-ask i { display: inline-block; width: 0.55em; height: 1.1em; margin-left: 2px; background: var(--ink); vertical-align: -0.18em; }
+.d-label { position: absolute; z-index: 11; display: flex; align-items: baseline; gap: 14px; height: 56px; padding: 0 22px; border-radius: 12px; white-space: nowrap; line-height: 54px;
+  background: color-mix(in srgb, var(--stage) 88%, transparent); border: 1px solid rgb(255 255 255 / 0.22); font-family: var(--sans); font-size: 36px; letter-spacing: -0.01em; }
+.d-label span { color: var(--accent); }
+.d-label i { font-style: normal; color: var(--muted); }
+.d-label b { font-weight: 600; color: var(--ink); }
+.d-window { position: absolute; z-index: 10; height: 56px; line-height: 56px; white-space: nowrap; font-family: var(--mono); font-size: 22px; color: #b4aea6; }
+.d-close { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 30px; }
+.d-close-line { font-family: var(--mono); font-size: 40px; color: var(--ink); white-space: pre; }
+.d-close-line .ps { color: var(--accent); }
+.d-close-line i { display: inline-block; width: 0.55em; height: 1.1em; margin-left: 2px; background: var(--ink); vertical-align: -0.18em; }
+.d-close-address { font-family: var(--sans); font-size: 36px; color: #d9d4cd; letter-spacing: -0.01em; }
 </style>
 </head>
 <body>
@@ -219,15 +261,26 @@ html.style-home :is(.headline, .serif, .wordmark, .end-head, .copy h2, .points-h
 import { films as registry } from './films/index.mjs';
 import { HOST } from './films/feature-film.mjs';
 import { createBackground } from './lib/backgrounds.mjs';
-import { LEAD, TAIL, cue, header, timeline } from './lib/timeline.mjs';
+import { LEAD, TAIL, cue, header, leadOf, tailOf, timeline } from './lib/timeline.mjs';
+import { remakes } from './films/remake/index.mjs';
+import { ANSWER, AREA, ASK, BAND, CLIENTS, CLOSE, DISSOLVE, FRAME, LABEL, OPENING, SAFE, TEXT, answerHeightProblem, answersOf, askMs, coverGeometry, labelProblems, overlaps, placeChip, placeLabel, readabilityProblems, validateDesignSpec, withoutUnanswered } from './lib/design.mjs';
 
 const params = new URLSearchParams(location.search);
 // ?spec=/cache/specs/draft.mjs adds the films of an unregistered spec module
 // (render-films.mjs --spec=…): a draft or a test scene, previewed without films/index.mjs.
-const films = params.get('spec') ? { ...registry, ...(await import(params.get('spec'))).default } : registry;
+// ?remake=1 takes the film from films/remake/ (the design of 2026-12-05) instead of films/index.mjs.
+const base = params.get('remake') ? remakes : registry;
+const films = params.get('spec') ? { ...base, ...(await import(params.get('spec'))).default } : base;
 const ID = params.get('film') ?? 'docx-editor';
-const SPEC = films[ID];
-if (!SPEC) throw new Error(`No film ${ID}`);
+const RAW = films[ID];
+if (!RAW) throw new Error(`No film ${ID}`);
+/** A film in the design of 2026-12-05: opening, askAnswer and close; no start card, no decoration. */
+const DESIGN = RAW.format === 2;
+// ?skip-unanswered=1 (silent review cuts only) leaves out the beats whose answer is still missing.
+const SKIPPED = DESIGN && params.get('skip-unanswered') ? withoutUnanswered(RAW) : null;
+const SPEC = SKIPPED ? SKIPPED.spec : RAW;
+const FILM_LEAD = leadOf(SPEC);
+const FILM_TAIL = tailOf(SPEC);
 const FOOT = '/cache/footage/';
 const src = (path) => (/^(vendor|packages|public)\//.test(path) ? `/${path}` : `${FOOT}${path}`);
 
@@ -391,10 +444,11 @@ class Clip {
 const PALETTE = SPEC.palette ?? (HOME ? ['#7b51da', '#3730a3', '#1d4ed8'] : ['#c7863f', '#4a57ff', '#2c5a52']);
 const BACKGROUND = SPEC.background ?? (HOME ? 'mesh' : 'aurora');
 const FINISH = SPEC.finish ?? BACKGROUND !== 'aurora';
-if (FINISH) stage.classList.add('finish');
+if (FINISH && !DESIGN) stage.classList.add('finish');
 // The home film runs its mesh a little stronger (Desiderio: backgroundGain 1.4).
 const GAIN = SPEC.backgroundGain ?? (HOME ? 1.4 : 1);
-const paint = createBackground($('aura'), { style: BACKGROUND, palette: PALETTE, seed: SPEC.seed ?? 1, ...(HOME ? { base: '#060608' } : {}) });
+// The design of 2026-12-05 has no decoration: no background lights, no grain (plan section 6, Motion).
+const paint = DESIGN ? null : createBackground($('aura'), { style: BACKGROUND, palette: PALETTE, seed: SPEC.seed ?? 1, ...(HOME ? { base: '#060608' } : {}) });
 let AURA = [];
 function auraAt(t) {
   let i = 0;
@@ -413,8 +467,9 @@ function focusAt(t) {
   const f = FOCI.findLast(({ a, b }) => t >= a && t < b);
   return f ? { x: f.x, y: f.y, k: smooth((t - f.a) / 700) * (1 - smooth((t - f.b + 500) / 500)) } : null;
 }
-custom.push((t) => paint(t, auraAt(t) * GAIN, { focus: focusAt(t) }));
+if (!DESIGN) custom.push((t) => paint(t, auraAt(t) * GAIN, { focus: focusAt(t) }));
 // Light grain: it costs bits in every frame, so it stays faint.
+if (!DESIGN) {
 const grain = node('div', 'grain');
 grain.style.opacity = String(0.22 * Number(params.get('grain') ?? 1));
 {
@@ -435,6 +490,7 @@ custom.push((t) => {
   const random = rng(Math.floor(t / 100) + 1);
   grain.style.backgroundPosition = `${Math.floor(random() * 256)}px ${Math.floor(random() * 256)}px`;
 });
+}
 
 // ---------------------------------------------------------------------------
 // The camera: a view of W × H showing a source of the same aspect, scaled by
@@ -617,9 +673,9 @@ builders.title = (scene) => {
  * lifts over a second, and comes back before the frame leaves. A dark screenshot hardly changes.
  * In a short scene the two fades share the time instead of overlapping.
  */
-function veilOver(view, start, end) {
+function veilOver(view, start, end, lift = 1160) {
   const veil = node('div', 'veil', view);
-  const lit = Math.min(start + 1160, start + (end - start) * 0.45);
+  const lit = Math.min(start + lift, start + (end - start) * 0.45);
   const dims = Math.max(lit + 1, end - 760);
   track(veil, [[start, { opacity: 0.94 }], [Math.min(start + 120, lit - 1), { opacity: 0.94 }, SOFT], [lit, { opacity: 0 }], [dims, { opacity: 0 }, SOFT], [Math.max(dims + 1, end - 80), { opacity: 0.72 }]]);
 }
@@ -1038,6 +1094,304 @@ builders.end = (scene) => {
 };
 
 // ---------------------------------------------------------------------------
+// The design of 2026-12-05 (SPEC.format === 2): opening, askAnswer, close.
+// Numbers and rules live in lib/design.mjs; the README explains the spec.
+// Every answer is real: an image, a clip or a terminal with what a run printed.
+// The frame has three bands: the top band (ask chip left, label right), the
+// answer band (78 % of the height, the safe width), the caption area.
+// The checks below go to window.TIMELINE.checks; render-films.mjs fails on them.
+// ---------------------------------------------------------------------------
+const CHECKS = [];
+const STILLS = [];
+/** Natural sizes of the design's images (read before building; clips: footage.json). */
+const SIZES = {};
+const flag = (check, message) => CHECKS.push({ check, message, estimated: false });
+const slug = (text) => String(text ?? '').toLowerCase().replace(/<[^>]+>/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 40);
+
+/** Opacity over film time: in over [a, b], out over [c, d] (linear: the montage's even rate). */
+function opacity(element, a, b, c = null, d = null) {
+  const steps = [[a, { opacity: 0 }], [Math.max(a + 1, b), { opacity: 1 }]];
+  if (c != null) steps.push([Math.max(a + 2, b + 1, c), { opacity: 1 }], [Math.max(a + 3, b + 2, c + 1, d), { opacity: 0 }]);
+  track(element, steps);
+}
+
+function sourceSize(part) {
+  if (part.clip) {
+    const meta = FOOTAGE[part.clip];
+    return { width: meta?.width ?? 1920, height: meta?.height ?? 1080 };
+  }
+  return SIZES[part.image] ?? { width: 1, height: 1 };
+}
+
+/**
+ * Where an answer sits and what of its source it shows. Framed answers fill the answer band (AREA); the
+ * opening fills the frame. Pictures cover the area with the rectangle that holds their evidence (`crop`),
+ * at most 1:1 of the capture (lib/design.mjs coverGeometry). Terminals take the area as it is.
+ */
+function answerGeometry(part, full) {
+  const area = full ? { x: 0, y: 0, w: FRAME.width, h: FRAME.height } : AREA;
+  if (part.terminal) return { ...area };
+  const size = sourceSize(part);
+  return { ...area, ...coverGeometry(size, part.crop ?? [0, 0, 1, 1], area), size };
+}
+
+/** Source fractions [x, y, w, h] → px in the area of a geometry. */
+const toView = (g, [x, y, w, h]) => ({ x: (x * g.size.width - g.vx) * g.s, y: (y * g.size.height - g.vy) * g.s, w: w * g.size.width * g.s, h: h * g.size.height * g.s });
+
+/** Plays a clip's segments [[clipFrom, clipTo, speed]] back to back from film time a. */
+function playClip(clip, part, a, b) {
+  const segments = part.segments ?? [[part.from ?? 0, Infinity, part.speed ?? 1]];
+  let t = a;
+  for (const [c0, c1, speed] of segments) {
+    const length = c1 === Infinity ? Math.max(1, b - t) : (c1 - c0) / speed;
+    clip.play(t, t + length, c0, speed);
+    t += length;
+  }
+}
+
+const titleOf = (part) => part.title ?? part.terminal?.title ?? part.url ?? '';
+
+/**
+ * One answer in the answer band, for film time [a, b] (a = complete, b = covered or gone). Returns the box,
+ * its geometry, its view (for the veil) and the highlight's rectangle in frame px at the end of the push-in.
+ */
+function answerPart(layer, part, a, b, { full = false, focus = null, name = 'answer' } = {}) {
+  const g = answerGeometry(part, full);
+  const box = place(node('div', full ? 'd-full' : 'd-frame', layer, '<div class="d-view"></div>'), g.x, g.y, g.w, g.h);
+  const view = box.querySelector('.d-view');
+  if (part.terminal) view.classList.add('d-dark');
+  const push = node('div', 'd-push', view);
+  let lines = [];
+  if (part.terminal) {
+    const term = part.terminal;
+    const body = node('div', 'd-term', push);
+    if (term.prompt) node('div', 'term-line', body, `<span class="ps">${escape(term.ps ?? '$')}</span>${escape(term.prompt)}`);
+    lines = term.lines.map((line, i) => node('div', 'term-line', body, terminalLine(line, i, [])));
+    // Set in the film's own type, as large as the area allows: from 52 px down, never under 30 px.
+    let px = term.px ?? TEXT.terminalMaxPx;
+    body.style.fontSize = `${px}px`;
+    while (!term.px && px > TEXT.terminalMinPx && body.offsetHeight > g.h) body.style.fontSize = `${--px}px`;
+    if (px < TEXT.terminalMinPx) flag('text-size', `${name}: terminal type at ${px} px; at least ${TEXT.terminalMinPx} px`);
+    if (body.offsetHeight > g.h) flag('answer-fit', `${name}: ${body.offsetHeight} px of output at ${px} px in a ${g.h} px area; shorten the lines`);
+    // Vertically centred: the output is the picture, not a window with an empty bottom.
+    body.style.top = `${Math.max(0, Math.round((g.h - body.offsetHeight) / 2))}px`;
+  } else {
+    const cam = place(node('div', 'd-cam', push), -g.vx * g.s, -g.vy * g.s, g.size.width * g.s, g.size.height * g.s);
+    if (part.clip) {
+      const clip = new Clip(cam, part.clip);
+      playClip(clip, part, a - DISSOLVE.lead, b);
+      const meta = FOOTAGE[part.clip];
+      if (meta?.pointer?.length && part.cursor !== false) pointer({ cam, W: g.size.width * g.s }, meta, clip, a - DISSOLVE.lead, b);
+    } else picture(part.image, cam);
+    readabilityProblems(part, g, name).forEach((message) => flag('text-size', message));
+  }
+  // The highlight: a 3 px outline in the accent around the evidence, the rest of the picture at 85 %.
+  let hl = null;
+  if (part.highlight) {
+    let r;
+    if (Array.isArray(part.highlight)) r = toView(g, part.highlight);
+    else {
+      const [from, to] = part.highlight.lines;
+      const origin = view.getBoundingClientRect();
+      const top = lines[from].getBoundingClientRect();
+      const bottom = lines[to].getBoundingClientRect();
+      // As wide as the text of those lines (a Range measures the text, not the full-width line box).
+      const right = Math.max(...lines.slice(from, to + 1).map((line) => { const range = document.createRange(); range.selectNodeContents(line); return range.getBoundingClientRect().right; }));
+      const left = Math.min(...lines.slice(from, to + 1).map((line) => line.getBoundingClientRect().left));
+      r = { x: left - origin.left - 14, y: top.top - origin.top - 8, w: Math.min(g.w - 24, right - left + 28), h: bottom.bottom - top.top + 16 };
+    }
+    hl = place(node('div', 'd-hl', push), r.x, r.y, r.w, r.h);
+    track(hl, [[a + 300, { opacity: 0 }], [a + 600, { opacity: 1 }]]);
+    hl.rect = r;
+  }
+  // The push-in, 1.00 → 1.03 over the picture's time, around the evidence (or the centre).
+  const centre = hl ? hl.rect : (Array.isArray(focus) && !part.terminal ? toView(g, focus) : null);
+  const ox = centre ? centre.x + centre.w / 2 : { left: g.w * 0.25, right: g.w * 0.75 }[focus] ?? g.w / 2;
+  const oy = centre ? centre.y + centre.h / 2 : { top: g.h * 0.25, bottom: g.h * 0.75 }[focus] ?? g.h / 2;
+  push.style.transformOrigin = `${ox}px ${oy}px`;
+  const p0 = a - DISSOLVE.lead;
+  custom.push((t) => { push.style.transform = `scale(${(1 + (ANSWER.push - 1) * smooth((t - p0) / Math.max(1, b - p0))).toFixed(5)})`; });
+  if (!full) {
+    const problem = answerHeightProblem(view.getBoundingClientRect().height, name);
+    if (problem) flag('answer-height', problem);
+  }
+  return { box, view, push, g };
+}
+
+/**
+ * The label: one line in the top band, right-aligned: the skill or chapter name and the beat's title. It
+ * leaves after 2.2 s (or with the picture); then the band shows the window title of the picture there.
+ */
+function bandLabel(layer, spec, part, at, until, chip, name) {
+  const out = Math.min(until, at + LABEL.leavesAfter);
+  if (spec?.head || spec?.eyebrow) {
+    const el = node('div', 'd-label', layer, `${spec.eyebrow ? `<span>${escape(spec.eyebrow)}</span>` : ''}${spec.eyebrow && spec.head ? '<i>·</i>' : ''}${spec.head ? `<b>${spec.head}</b>` : ''}`);
+    const size = { w: el.offsetWidth, h: el.offsetHeight };
+    const spot = placeLabel(size);
+    place(el, spot.x, spot.y);
+    const sizes = [...el.querySelectorAll('span, b, i')].map((child) => parseFloat(getComputedStyle(child).fontSize));
+    labelProblems({ rect: { ...spot, ...size }, fontSizes: sizes, chip, name }).forEach((message) => flag('label', message));
+    opacity(el, at, at + 200, out - 200, out);
+  }
+  const title = titleOf(part);
+  if (title && until - out > 600) {
+    const el = node('div', 'd-window', layer, escape(title));
+    const size = { w: el.offsetWidth, h: el.offsetHeight };
+    const spot = placeLabel(size);
+    place(el, spot.x, spot.y);
+    if (chip && overlaps({ ...spot, ...size }, chip)) flag('label', `${name}: the window title "${title}" overlaps the ask chip`);
+    opacity(el, out, out + 300, until - 200, until);
+  }
+}
+
+/** Whether the scene after this one opens on a picture (it covers this one) or on the stage (ask, close). */
+function coveredByNext(scene) {
+  const next = TL.scenes[scene.index + 1];
+  return next && next.type === 'askAnswer' && next.ask == null;
+}
+
+/**
+ * The answers of a scene: each dissolves in under the veil; a picture leaves under the next one, or fades to
+ * the stage before an ask or the close. Every framed answer fills the same band, so one simply covers the
+ * one before; the full-frame opening fades over 0.9 s while the next comes up.
+ */
+const VEIL_LIFT = 1600;
+/** The second half of the veil: the picture sinks into the stage colour before it leaves for an ask or the close. */
+function dimBefore(view, end) {
+  const veil = node('div', 'veil', view);
+  track(veil, [[end - 1300, { opacity: 0 }], [end - 80, { opacity: 0.72 }]]);
+}
+function answerFrames(layer, scene, parts, { full = false } = {}) {
+  const covered = coveredByNext(scene);
+  return parts.map((part, i) => {
+    const { at, end } = scene.parts[i];
+    const last = i === parts.length - 1;
+    const name = `${scene.type === 'opening' ? 'opening picture' : `beat ${scene.index}${scene.chapter ? ` (${scene.chapter})` : ''}`}${parts.length > 1 ? `, picture ${i + 1}` : ''}`;
+    const built = answerPart(layer, part, at, end, { full, focus: scene.focus ?? part.focus ?? null, name });
+    const inAt = full && i === 0 ? -1 : at - DISSOLVE.lead;
+    const inEnd = full && i === 0 ? 0 : at + DISSOLVE.tail;
+    // The veil lifts only for a picture that comes onto the dark stage (after an ask) or after a dark
+    // terminal; a picture that replaces another one dissolves over it directly, or it would dip and rise.
+    const onStage = !full && ((i === 0 && scene.ask != null) || (i > 0 && parts[i - 1].terminal != null && !part.terminal));
+    if (last && !covered) {
+      if (onStage) veilOver(built.view, inAt, end, VEIL_LIFT);
+      else if (!full) dimBefore(built.view, end);
+      opacity(built.box, inAt, inEnd, end - DISSOLVE.lead, end);
+    } else {
+      if (onStage) veilOver(built.view, inAt, end + 5000, VEIL_LIFT);
+      if (full) opacity(built.box, inAt, inEnd, end - 200, end + 700);
+      else opacity(built.box, inAt, inEnd, end + DISSOLVE.tail, end + DISSOLVE.tail + 1);
+    }
+    return built;
+  });
+}
+
+builders.opening = (scene) => {
+  const layer = node('section', 'd-layer');
+  const [built] = answerFrames(layer, { ...scene, parts: [{ at: 0, end: scene.end }] }, answersOf({ answer: scene.picture }, 'opening'), { full: true });
+  const gone = OPENING.titleGone;
+  // While the title shows, the picture lies blurred under the veil, so its own text never competes with the
+  // title; it sharpens over 400 ms as the title leaves, then the veil lifts: the picture is the first beat.
+  track(built.push.firstChild ?? built.push, [[0, { filter: `blur(${OPENING.blur}px)` }], [gone - 300, { filter: `blur(${OPENING.blur}px)` }, SOFT], [gone - 300 + OPENING.sharpen, { filter: 'blur(0px)' }]]);
+  const veil = node('div', 'd-veil', built.view);
+  const steps = [[0, { opacity: OPENING.veil }], [gone - 200, { opacity: OPENING.veil }, SOFT], [gone + 1400, { opacity: 0 }]];
+  // A full-frame page that leaves for the dark stage: an even rate, so its brightness never jumps.
+  if (!coveredByNext(scene)) steps.push([Math.max(gone + 1401, scene.end - 1600), { opacity: 0 }], [Math.max(gone + 1402, scene.end - 100), { opacity: 0.94 }], [Math.max(gone + 1403, scene.end), { opacity: 1 }]);
+  track(veil, steps);
+  const scrim = node('div', 'd-scrim', layer);
+  const title = node('div', 'd-title', layer, `<h1>${scene.title}</h1><p>${scene.audience}</p>${scene.clients ? `<p class="d-clients">${escape(CLIENTS)}</p>` : ''}`);
+  opacity(title, 0, OPENING.titleIn, gone - 300, gone);
+  opacity(scrim, 0, OPENING.titleIn, gone - 300, gone);
+  const head = title.querySelector('h1');
+  const lines = Math.round(head.offsetHeight / (OPENING.titlePx * 1.05));
+  if (lines > 2) flag('title-lines', `the title "${scene.title}" takes ${lines} lines; at most two (shorten it)`);
+  if (title.getBoundingClientRect().bottom > SAFE.captionTop + 0.5) flag('title-caption', 'the title reaches into the caption area');
+  STILLS.push({ name: '00-opening', at: 1500 }, { name: '01-first-beat', at: Math.round((gone + 1400 + scene.end) / 2) });
+};
+
+builders.askAnswer = (scene) => {
+  const parts = answersOf(scene, `beat ${scene.index}`);
+  const layer = node('section', 'd-layer');
+  const { start, end } = scene;
+  let chip = null;
+  if (scene.ask != null) {
+    const typing = askMs(scene.ask);
+    const typeAt = start + ASK.at;
+    const shrinkAt = typeAt + typing + ASK.hold;
+    const bar = node('div', 'd-ask', layer, `<span class="ps">›</span><span></span><i></i>`);
+    const text = bar.children[1];
+    const caret = bar.children[2];
+    text.textContent = scene.ask;
+    bar.style.width = `${bar.offsetWidth + 2}px`;
+    place(bar, SAFE.left, Math.round(BAND.top + (BAND.height - bar.offsetHeight) / 2));
+    const chars = [...scene.ask];
+    text.textContent = '';
+    const k = ASK.chipPx / ASK.px;
+    chip = placeChip({ w: bar.offsetWidth * k, h: bar.offsetHeight * k });
+    opacity(bar, start, start + 200, end - 200, end);
+    track(bar, [[shrinkAt, { transform: 'scale(1)' }, SOFT], [shrinkAt + ASK.shrink, { transform: `scale(${k})` }]]);
+    custom.push((t) => {
+      const n = clamp(Math.floor(((t - typeAt) * ASK.cps) / 1000) + 1, 0, chars.length);
+      text.textContent = t < typeAt ? '' : chars.slice(0, n).join('');
+      caret.style.opacity = t >= shrinkAt ? '0' : (t < typeAt + typing || Math.floor((t - start) / 530) % 2 === 0 ? '1' : '0');
+    });
+  }
+  answerFrames(layer, scene, parts);
+  const n = String(scene.index + 1).padStart(2, '0');
+  // One label for the beat (its name and title), or one per picture in a hub beat.
+  if (parts.some((part) => part.label)) {
+    parts.forEach((part, i) => bandLabel(layer, part.label, part, scene.parts[i].at, scene.parts[i].end, chip, `label "${part.label?.head ?? ''}"`));
+  } else {
+    bandLabel(layer, scene.label ?? { head: scene.chapter }, parts[0], scene.answerAt, end, chip, `label of beat ${scene.index}`);
+  }
+  STILLS.push({ name: `${n}-${slug(scene.chapter ?? 'beat')}`, at: Math.round((start + end) / 2) });
+  // Beyond the plan's list: the beat with its label and the ask chip, to review the top band.
+  STILLS.push({ name: `${n}-${slug(scene.chapter ?? 'beat')}-label`, at: scene.answerAt + 1200 });
+  if (parts.length > 1) scene.parts.forEach((part, i) => STILLS.push({ name: `${n}${'abcdefgh'[i]}-${slug(parts[i].label?.head ?? scene.chapter)}`, at: Math.round((Math.max(part.at, start) + part.end) / 2) }));
+};
+
+builders.close = (scene) => {
+  const layer = node('section', 'd-layer');
+  const box = node('div', 'd-close', layer, `<div class="d-close-line"><span class="ps">$ </span><span></span><i></i></div><div class="d-close-address">${escape(scene.address)}</div>`);
+  const line = box.children[0];
+  const typed = line.children[1];
+  const caret = line.children[2];
+  const address = box.children[1];
+  typed.textContent = scene.line;
+  if (line.offsetWidth > SAFE.right - SAFE.left) flag('close-width', `the close's line is ${line.offsetWidth} px wide; at most ${SAFE.right - SAFE.left} px`);
+  line.style.minWidth = `${line.offsetWidth}px`;
+  typed.textContent = '';
+  const chars = [...scene.line];
+  const { start, end } = scene;
+  const typeAt = start + CLOSE.typeAt;
+  const per = Math.min(1000 / ASK.cps, Math.max(10, (end - typeAt - 900) / chars.length));
+  const typedEnd = typeAt + chars.length * per;
+  opacity(box, start - DISSOLVE.lead / 2, start + DISSOLVE.tail);
+  opacity(address, typedEnd, typedEnd + 300);
+  custom.push((t) => {
+    const count = clamp(Math.floor((t - typeAt) / per) + 1, 0, chars.length);
+    typed.textContent = t < typeAt ? '' : chars.slice(0, count).join('');
+    caret.style.opacity = t < typedEnd || Math.floor((t - start) / 530) % 2 === 0 ? '1' : '0';
+  });
+  STILLS.push({ name: '99-close', at: end - Math.round(1000 / 30) });
+};
+
+/** Reads the natural size of every image the design's answers use (the cover geometry needs it). */
+async function readSizes(spec) {
+  const parts = [];
+  for (const scene of spec.scenes) {
+    if (scene.type === 'opening') parts.push(scene.picture);
+    if (scene.type === 'askAnswer') parts.push(...(Array.isArray(scene.answer) ? scene.answer : [scene.answer]));
+  }
+  await Promise.all(parts.filter((part) => part?.image).map((part) => new Promise((done) => {
+    const img = new Image();
+    img.onload = () => { SIZES[part.image] = { width: img.naturalWidth, height: img.naturalHeight }; done(); };
+    img.onerror = () => { flag('picture', `cannot load ${part.image}`); done(); };
+    img.src = src(part.image);
+  })));
+}
+
+// ---------------------------------------------------------------------------
 // Start card, before the scenes' clock starts (scene time -LEAD to 0): there
 // complete in the first frame, then it leaves the way the scenes hand over,
 // while the first scene comes in. Eyebrow and header as the page shows them,
@@ -1129,37 +1483,47 @@ function subtitles() {
 
 /** Film time t: the scenes' clock runs LEAD ms behind it. */
 window.seek = async (t) => {
-  const scene = t - LEAD;
+  const scene = t - FILM_LEAD;
   for (const animation of document.getAnimations()) animation.currentTime = scene;
   for (const update of custom) update(scene);
   await Promise.all(clips.map((clip) => clip.update(scene)).filter(Boolean));
 };
 window.ready = (async () => {
   const json = async (url, fallback) => { try { const r = await fetch(url); return r.ok ? await r.json() : fallback; } catch { return fallback; } };
-  const narration = await json(`audio/${ID}/narration.json`, null);
+  const narration = await json(`audio/${SPEC.audio ?? ID}/narration.json`, null);
   FOOTAGE = await json(`${FOOT}footage.json`, {});
   FOCUS = await json('data/focus.json', {});
+  if (DESIGN) validateDesignSpec(SPEC, ID);
   TL = timeline(SPEC, narration);
-  const DURATION = LEAD + TL.duration + TAIL;
+  const DURATION = FILM_LEAD + TL.duration + FILM_TAIL;
   await Promise.all(['400 168px "Newsreader"', 'italic 400 168px "Newsreader"', '500 22px "Geist"', '500 17px "Geist Mono"'].map((font) => document.fonts.load(font)));
+  // The design measures its type while it builds (title lines, label corners): its fonts first.
+  if (DESIGN) await Promise.all(['650 96px "Geist"', '400 34px "Geist Mono"', '650 96px "Inter Variable"', '400 34px "JetBrains Mono Variable"'].map((font) => document.fonts.load(font)));
+  if (DESIGN) $('aura').style.display = 'none';
+  if (DESIGN) await readSizes(SPEC);
   for (const scene of TL.scenes) builders[scene.type](scene);
-  start(DURATION);
-  hud();
-  aura();
-  node('div', 'vignette');
+  if (!DESIGN) {
+    start(DURATION);
+    hud();
+    aura();
+    node('div', 'vignette');
+  }
   subtitles();
   // The frame sheen: one 9 s cycle of --sheen on the stage, inherited by every frame.
-  if (FINISH) stage.animate([{ '--sheen': 0 }, { '--sheen': 1 }], { duration: 9000, iterations: Infinity, easing: SOFT }).pause();
+  if (FINISH && !DESIGN) stage.animate([{ '--sheen': 0 }, { '--sheen': 1 }], { duration: 9000, iterations: Infinity, easing: SOFT }).pause();
   // Film time throughout: lines and scenes LEAD later than on the scenes' clock.
   window.TIMELINE = {
     id: ID,
     duration: DURATION,
-    lead: LEAD,
+    lead: FILM_LEAD,
     content: TL.duration,
-    lines: TL.lines.map(({ at, duration, end, file, show, say, measured }) => ({ at: at + LEAD, duration, end, file, show, say, measured })),
-    scenes: TL.scenes.map(({ type, start, end, chapter }) => ({ type, start: start + LEAD, end: end + LEAD, chapter })),
+    lines: TL.lines.map(({ at, duration, end, file, show, say, measured }) => ({ at: at + FILM_LEAD, duration, end, file, show, say, measured })),
+    scenes: TL.scenes.map(({ type, start, end, chapter }) => ({ type, start: start + FILM_LEAD, end: end + FILM_LEAD, chapter })),
+    // The design of 2026-12-05: its checks (render-films.mjs fails on those not resting on estimates),
+    // the review stills and the beats left out of a review cut.
+    ...(DESIGN ? { design: true, maxSeconds: SPEC.maxSeconds, checks: [...TL.problems, ...CHECKS], stills: STILLS, skipped: SKIPPED?.skipped ?? [] } : {}),
   };
-  window.POSTER_AT = LEAD + (SPEC.poster ?? (() => { const shot = TL.scenes.find((s) => s.type === 'shot' || s.type === 'montage') ?? TL.scenes[1] ?? TL.scenes[0]; return Math.round(shot.start + Math.min(3200, (shot.end - shot.start) * 0.6)); })());
+  window.POSTER_AT = DESIGN ? (SPEC.poster ?? 1500) : LEAD + (SPEC.poster ?? (() => { const shot = TL.scenes.find((s) => s.type === 'shot' || s.type === 'montage') ?? TL.scenes[1] ?? TL.scenes[0]; return Math.round(shot.start + Math.min(3200, (shot.end - shot.start) * 0.6)); })());
   await document.fonts.ready;
   await Promise.all([...document.images].filter((img) => img.src).map((img) => img.decode().catch(() => {})));
   await window.seek(0);

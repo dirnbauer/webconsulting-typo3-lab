@@ -1,0 +1,271 @@
+# Film pipeline
+
+`film.html` draws a film frame by frame in headless Chromium, `render-films.mjs` steps through it at 30 fps and
+encodes with ffmpeg (BT.709, limited range: `lib/encode.mjs`). A film is a specification in `films/`; its
+narration timings are in `audio/<id>/narration.json`, the takes in `~/.cache/lab-films/audio/`; footage
+(stills, clips) in `~/.cache/lab-films/footage/`, made by `capture-frontend.mjs`, `capture-backend.mjs`,
+`capture-docx.mjs`. Reviews go to `reviews/`.
+
+There are two designs:
+
+| | old films | the design of 2026-12-05 |
+|---|---|---|
+| registry | `films/index.mjs` | `films/remake/index.mjs` |
+| render with | `render-films.mjs --film=<id>` | `render-films.mjs --remake --film=<id>` |
+| scenes | `hook`, `title`, `shot`, `montage`, `terminal`, `points`, … | `opening`, `askAnswer`, `close` |
+| start card / end hold | 1.5 s / 0.8 s | none |
+| sound | `score()` in `render-films.mjs` | `lib/sound.mjs` (R7) |
+
+Old films render exactly as before. A remake uses the same id and lives beside the old specification until it is
+approved; then the old one is removed from `films/index.mjs` and the remake moves into it (and `audio` stays
+`remake/<id>` or the takes are moved with it).
+
+The rules behind the new design are in `docs/plans/2026-12-05-film-remake.md` (sections 2 and 6). Every number
+is in `lib/design.mjs`; this file is all you need to write a film.
+
+## Writing a film in the new design
+
+Use the factories in `films/remake/design-film.mjs`: `skillFilm()` for a skill-group film, `hubFilm()` for an
+overview film. Put the film in `films/remake/<id>.mjs` and add it to `films/remake/index.mjs`.
+
+### The frame in three bands
+
+| band | height | holds |
+|---|---|---|
+| top band | 0–86 px (8 %) | the ask (typing, then a 24 px chip) on the left; the label on the right, then the window title |
+| answer band | 86–929 px (78 %), 96–1824 px wide (the safe width) | the answer, filling the band: nothing of the top band lies over it |
+| caption area | 929–1080 px (14 %) | the player's captions; no label, no evidence |
+
+### The parts of a film
+
+**`opening`**: frame 0 is the film's strongest real picture, full frame, under a 55 % veil and blurred by 8 px
+while the title shows (the picture's own text never competes with the title); it sharpens over 400 ms as the
+title leaves, then the veil lifts. The title stands
+bottom left (96 px, **at most two lines**: the render fails on a third), the audience line under it, on skill
+films the clients line ("Claude Code · Codex · Cursor · Gemini", added by `skillFilm`). The voice starts at
+0.3 s; the title is gone at 2.8 s and the picture stays as the first beat while the opening's voice finishes.
+
+```js
+opening: {
+    picture: { image | clip | terminal, … },   // an answer part, see below; full frame
+    say: 'The promise, and who it is for.',      // caption text; the voice reads it through lib/timeline.mjs SPOKEN
+}
+```
+
+**`askAnswer`** (a beat): what you ask, then what you get.
+
+```js
+{
+    chapter: 'Tokens, not colours',              // the label's head unless `label` says otherwise
+    ask: 'These elements have hard-coded colours.', // 36 characters a second, at most 1.2 s: 43 characters; skill films only
+    answer: part | [part, part, …],              // the real result; null + `pending` while the run is missing
+    pending: 'what run is still missing',        // only with answer: null
+    focus: 'left' | 'right' | 'top' | 'bottom' | [x, y, w, h],  // where the evidence is (required, here or on every part): the push-in's centre
+    label: { eyebrow: 'typo3-shadcn-content-elements', head: 'Tokens, not colours' },  // one line in the top band: "eyebrow · head"; default: the chapter
+    voiceAt: 'answer' | 'ask',                   // default 'answer': the voice starts when the answer is in
+    say: 'One or more sentences about the answer.',
+}
+```
+
+An **answer part** is exactly one of:
+
+```js
+{ image: 'stills/wp6d/x.png' | shot('Frontend/…webp') | 'vendor/…', crop: [x, y, w, h], textPx: 28 | evidence: 'visual', url?: 'window title' }
+{ clip: 'wp6e-shadcn-presets', segments?: [[clipFromMs, clipToMs, speed], …], crop?, textPx | evidence: 'visual', url?, cursor?: false }
+{ terminal: { title: 'Claude Code · project', prompt: 'the command that ran', lines: [ 'text', ['success', 'ok'], ['muted', '$ cmd'] ], px?: 36 } }
+{ pending: 'what the production step must capture', was?: 'the picture it replaces', label?, cue? }   // a picture not yet usable
+```
+
+**Pictures are read, not glanced at.** A screenshot or clip names the rectangle that holds its evidence
+(`crop`, fractions of the source) and the height of the text the voice points at in the source (`textPx`,
+source pixels). The builder shows the rectangle whole and as large as the band allows, never above 1:1 of the
+capture (where the push-in starts), and fills the rest of the band with the picture around it: no margins. The
+render fails when `textPx × scale` is under 24 px, or when the capture is too small to fill the band without
+enlarging it. Measure `textPx` on one line of the text the voice points at:
+
+```sh
+node packages/site_package/Build/Film/measure-text.mjs <picture> <x>,<y>,<w>,<h>   # a rectangle (fractions) around ONE line
+# {"textPx":28,"width":2400,"height":1500,...}: ink height from the tallest letter to the lowest descender
+```
+
+`evidence: 'visual'` instead of `textPx` says the voice points at no text (a colour switch, a layout, a
+photograph); the reviewer checks that claim. A picture that cannot reach 24 px from today's capture stays in the
+specification as `{ pending: 'a closer capture of …' }`: the render refuses it, and `--skip-unanswered` leaves it
+out of a review cut and lists it. A terminal is set in the film's own type, as large as the band allows (52 px
+down to 30 px, never below), and centred in the band.
+
+plus, on any part:
+
+- `highlight`: the one piece of evidence the voice points at, `[x, y, w, h]` in fractions of the source picture,
+  or `{ lines: [from, to] }` (indices into a terminal's `lines`). A 3 px outline in the accent; the rest of the
+  picture goes to 85 %. **One per beat at most.**
+- `focus`: as on the beat, for a picture of its own (hub films).
+- `label`: `{ eyebrow, head }`, a label per picture (hub films).
+- `cue`: the spoken word that brings this picture up (pictures after the first).
+
+Rules the factories and the render enforce:
+
+- Every beat has a real answer: a still or clip from a real run, a screenshot of the lab, or the lines a run
+  really printed. **No answer, no beat**: the builder throws. While a run is missing, write the beat with
+  `answer: null` and `pending: '…'`; `--skip-unanswered` leaves it out of a silent review cut and lists it.
+- Every answer fills the answer band (1728 × 843 px). A terminal whose lines do not fit at 30 px fails: shorten
+  the output to what the voice points at.
+- The answer holds at least 2.5 s and at least its voice plus 0.4 s. Pictures in one beat hold 1.2 s each; a
+  cue that comes sooner waits.
+- The label is one line at 36 px in the top band, right-aligned; it must not touch the ask chip (shorten one of
+  them); it leaves after 2.2 s, and the window title of the picture (`url`, `title` or the terminal's title,
+  22 px) takes its place.
+- In skill films every beat has an `ask` (R2); hub films have none.
+
+**`close`**: at most 4 s. The line types in the centre, the address appears under it, the film ends 0.3 s after
+the last word and the sound fades over 200 ms. When the close's voice is longer, the close starts at a sentence
+boundary inside its line ("Open source. | Clone the skills…"): the first sentence is said over the last beat.
+With no boundary that fits, the check `close-length` fails: shorten the line.
+
+```js
+close: { line: 'ddev start', address: 'typo3-lab.webconsulting.at/downloads/', say: '…' }
+```
+
+**`maxSeconds`**: skill films 75 (the factory's default), hub films 60, `redaktion` 90. The render fails above it.
+
+### Example: a skill film
+
+```js
+// films/remake/skills-design-system.mjs (abridged; the file is the complete proof film)
+import { skillFilm } from './design-film.mjs';
+
+export default Object.fromEntries([skillFilm({
+    slug: 'design-system',                       // id skills-design-system, page /ai/agentic-skills/design-system
+    name: 'Design system and frontend',          // the title, unless `title` is given
+    audience: 'For frontend developers who bring a design system into TYPO3 v14.',
+    music: 'bright',
+    opening: {
+        // The voice points at the colours switching; the recorded pointer is not drawn.
+        picture: { clip: 'wp6e-shadcn-presets', segments: [[900, 6900, 1]], url: 'webconsulting-typo3-lab.ddev.site/content-types/plans-pricing/', evidence: 'visual', cursor: false },
+        say: 'A design system only helps when it reaches the content elements. These four skills take it there.',
+    },
+    beats: [
+        {
+            chapter: 'Tokens, not colours',
+            ask: 'These elements have hard-coded colours.',
+            label: { eyebrow: 'typo3-shadcn-content-elements', head: 'Tokens, not colours' },
+            answer: [
+                { terminal: { title: 'Claude Code · webconsulting-typo3-lab', prompt: 'php …/audit-content-elements.php packages/desiderio | jq .summary',
+                    lines: ['{', '  "elements": 244,', /* … what the run printed … */ ['muted', '$ … rg … | grep -vc …'], ['success', '0']] },
+                  highlight: { lines: [13, 14] } },
+                { clip: 'wp6e-shadcn-presets', segments: [[8200, 12600, 1]], url: '…/plans-pricing/', cue: 'switch', evidence: 'visual' },
+            ],
+            focus: 'bottom',
+            say: 'shadcn/ui presets become Fluid content elements on semantic tokens. Switch the preset or go dark: every element follows.',
+        },
+        {
+            chapter: 'A living style guide',
+            ask: 'Build a style guide for this site.',
+            answer: null,
+            pending: 'a run of typo3-design-system-page: the page, design.md, tokens.json, the PDF',
+            say: 'The agent builds a living style-guide page in your site, with design.md, tokens.json and a one-page PDF.',
+        },
+        // … one beat per step of the job
+    ],
+    // close: the clone line, github.com/dirnbauer/typo3-skills and "Open source. Clone the skills, and help us
+    // improve them." are the default; pass close: { line, address, say } to change them.
+})]);
+```
+
+### Example: a hub film
+
+```js
+// films/remake/lab-overview.mjs (abridged)
+import { HOST, hubFilm, shot } from './design-film.mjs';
+
+const tool = (image, head, eyebrow, cue, extra = {}) => ({ image, url: extra.url ?? '', label: { eyebrow, head }, ...(cue ? { cue } : {}), ...extra });
+const closer = (head, eyebrow, cue, pending) => ({ pending, label: { eyebrow, head }, ...(cue ? { cue } : {}) });
+
+export default Object.fromEntries([hubFilm({
+    id: 'lab-overview',
+    name: 'The webconsulting TYPO3 lab',
+    title: 'Everything we build for TYPO3 v14',
+    audience: 'One installation for agencies and their clients to click through, or download.',
+    page: 2232, slug: '/resources', url: `${HOST}/`,
+    music: 'bright',                             // maxSeconds: 60 by default
+    opening: {
+        picture: { image: shot('Frontend/frontend-feature-desiderio-home-hero-b85b6c67.webp'), url: 'webconsulting-typo3-lab.ddev.site/', textPx: 94 },
+        say: 'Everything webconsulting builds for TYPO3 version 14 runs in one installation. Agencies and their clients can click through it, or download it.',
+    },
+    beats: [
+        {
+            chapter: 'Website tools',
+            answer: [
+                // Preset names 36 px in the source (measure-text.mjs …theme-presets….webp 0.135,0.042,0.12,0.03); the first row of presets.
+                tool(shot('Frontend/frontend-feature-desiderio-theme-presets-f63d31b0.webp'), 'Desiderio: elements and themes', 'Website tools', null,
+                    { focus: 'top', crop: [0.12, 0, 0.76, 0.46], textPx: 36 }),
+                // Text 19–21 px at 1:1: cannot reach 24 px; the production step captures it closer.
+                closer('Visual Editor', 'Website tools', 'editing', 'a closer capture of the Visual Editor on a page: toolbar and entries panel, text at least 24 px'),
+                closer('Solr search', 'Website tools', 'search', 'a closer capture of the search suggestions'),
+                closer('Powermail forms', 'Website tools', 'forms', 'a closer capture of the form list'),
+            ],
+            say: 'Website tools: 244 content elements in 15 themes, editing on the page, search and forms.',
+        },
+        // … AI tools, Software, Templates, Strategy
+    ],
+    close: { line: 'ddev start', address: `${HOST}/downloads/`, say: 'Download the lab and try it on your laptop.' },
+})]);
+```
+
+## Rendering and reviewing
+
+```sh
+# Checks, one still per beat (plus the opening, the close and each beat with its label), contact sheet:
+node packages/site_package/Build/Film/render-films.mjs --remake --film=<id> --review [--skip-unanswered]
+# The same and a silent picture cut, for the planning thread, before any voice exists:
+node packages/site_package/Build/Film/render-films.mjs --remake --film=<id> --silent [--skip-unanswered]
+# The finished film with its sound, into Resources/Private/Fixtures/Films/<id>/ (needs every take):
+node packages/site_package/Build/Film/render-films.mjs --remake --film=<id>
+# Timings and checks of every remake, quickly:
+node packages/site_package/Build/Film/render-films.mjs --remake --list
+```
+
+Output of `--review` and `--silent`, never in `Fixtures`:
+
+- `reviews/<id>/stills/NN-<chapter>-<ms>ms.png`: `00-opening` (title over the picture, 1.5 s), `01-first-beat`
+  (the opening picture after the title), per beat its midpoint, `NN-…-label` (label and ask chip in place),
+  `NNa…` per picture of a beat with several, `99-close` (the last frame);
+- `reviews/<id>/contact-sheet.png`: all stills, three to a row so text can be judged, labelled with name and
+  time (laid out in the browser: the host's ffmpeg has no `drawtext`);
+- `reviews/<id>/checks.json`: failing checks, warnings, beats left out;
+- `reviews/<id>/<id>-silent.mp4` with `--silent`.
+
+### Checks
+
+The render fails on each of these:
+
+| check | where | rule |
+|---|---|---|
+| no answer | `lib/design.mjs` `answersOf` (builder throws) | R2 |
+| a pending picture | `answersOf` (builder throws) | captured first |
+| ask over 44 characters or 1.2 s | `askMs` | R2 |
+| `answer-height`, `answer-fit` | `film.html`, measured | answer fills the 78 % band; terminal lines fit at 30 px |
+| `text-size` | `film.html` via `readabilityProblems` | the text the voice points at ≥ 24 px in the frame; no enlargement beyond 1:1; terminals ≥ 30 px |
+| `label` | `film.html` via `labelProblems` | one line in the top band, clear of the chip, text ≥ 36 px |
+| `title-lines`, `title-caption` | `film.html` | title at most two lines, above the captions |
+| `close-width`, `close-length` | `film.html`, `designTimeline` | the line fits the safe area; close ≤ 4 s |
+| `max-seconds` | `designTimeline` | R4 |
+| `tail` | `designTimeline`, and measured on the sound | ≤ 0.3 s after the last word |
+| loudness, true peak | `lib/sound.mjs`, measured after AAC encoding | −16 ± 0.5 LUFS, ≤ −1.5 dBTP |
+
+`max-seconds`, `close-length` and `tail` rest on line lengths. While a line has no take its length is an
+estimate (2.3 words a second): the problem is then printed and written to `checks.json` as an estimate and does
+not stop a review cut. With the takes recorded it fails the render.
+
+### Sound (R7)
+
+`lib/sound.mjs`: the voice lines at their times, the voice alone brought to −16 LUFS; the music bed alone at
+−22 LUFS, ducked by 12 dB under each line (250 ms attack, starting just before the line; 400 ms release); a
+200 ms fade at the end; encoded to AAC, measured (`ebur128`, true peak), and when it misses, gain and limiter
+ceiling are corrected and it is encoded again (at most three passes). A film still off target fails.
+
+### Narration of a remake
+
+`skillFilm`/`hubFilm` set `audio: 'remake/<id>'`: `audio/remake/<id>/narration.json` and the takes in
+`~/.cache/lab-films/audio/remake/<id>/`, so the old film's narration (and with it `--refresh-picture` of the old
+film) stays intact. `generate-film-audio.mjs --remake --film=<id> --voice` writes there (paid, fal.ai).

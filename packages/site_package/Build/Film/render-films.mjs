@@ -14,6 +14,18 @@
  *   node render-films.mjs --spec=~/.cache/lab-films/specs/draft.mjs --film=draft --stills=3000
  *                                                            # a spec module not in films/index.mjs
  *
+ * Films in the design of 2026-12-05 (films/remake/, `format: 2`; README.md):
+ *   node render-films.mjs --remake --film=lab-overview --review        # checks, review stills, contact sheet
+ *   node render-films.mjs --remake --film=lab-overview --silent        # + a silent picture cut, into reviews/<id>/
+ *   node render-films.mjs --remake --film=skills-design-system --silent --skip-unanswered
+ *                                                            # leaves out beats whose answer is still missing
+ *   node render-films.mjs --remake --film=lab-overview                 # the film with its sound (R7), into Fixtures
+ * Every render of such a film first writes Build/Film/reviews/<id>/stills/ (one still per beat at its
+ * midpoint, the opening, the close), contact-sheet.png and checks.json, and fails on a check that does not
+ * rest on an estimated line length: a beat without an answer, an answer under 78 % of the frame height, a
+ * label on the highlight or in the caption area, label text under 36 px, a film over `maxSeconds`, a silent
+ * hold over 0.3 s at the end, loudness or true peak off target after AAC encoding.
+ *
  * --spec: a module whose default export is { id: spec } (standalone: it is
  * imported by node and by film.html, so it cannot import the films/ helpers by
  * relative path); it must sit under the lab root or the film cache, which the
@@ -37,17 +49,29 @@
 
 import { spawn, spawnSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
-import { createReadStream, existsSync, mkdirSync, readFileSync, readdirSync, renameSync, statSync, unlinkSync, writeFileSync } from 'node:fs';
+import { createReadStream, existsSync, mkdirSync, readFileSync, readdirSync, renameSync, rmSync, statSync, unlinkSync, writeFileSync } from 'node:fs';
 import { createServer } from 'node:http';
-import { extname, join, normalize, resolve } from 'node:path';
-import { pathToFileURL } from 'node:url';
+import { dirname, extname, join, normalize, relative, resolve } from 'node:path';
+import { fileURLToPath, pathToFileURL } from 'node:url';
 import { CACHE, FILM, LAB, argument, chromium } from './lib/capture.mjs';
-import { films } from './films/index.mjs';
+import { films as registry } from './films/index.mjs';
+import { remakes } from './films/remake/index.mjs';
 import { header } from './lib/timeline.mjs';
+import { CLOSE, soundProblems, verdict } from './lib/design.mjs';
+import { mixDesign } from './lib/sound.mjs';
 import { pictureRefreshSource } from './lib/picture-refresh.mjs';
 import { audioArgs, audioBitrate, intermediateArgs, webArgs } from './lib/encode.mjs';
 
 const REFRESH_PICTURE = process.argv.includes('--refresh-picture') || process.argv.includes('--check-picture');
+/** The design of 2026-12-05: films from films/remake/ (same ids as the old films, which stay in films/index.mjs). */
+const REMAKE = process.argv.includes('--remake');
+const SILENT = process.argv.includes('--silent');
+const REVIEW_ONLY = process.argv.includes('--review');
+const SKIP_UNANSWERED = process.argv.includes('--skip-unanswered');
+const films = REMAKE ? remakes : registry;
+if (REMAKE && REFRESH_PICTURE) throw new Error('--refresh-picture/--check-picture are for films already rendered; a remake renders whole');
+if (SKIP_UNANSWERED && !(SILENT || REVIEW_ONLY || process.argv.includes('--list'))) throw new Error('--skip-unanswered is for silent review cuts only (--silent or --review): a film that ships has an answer in every beat');
+const REVIEWS = join(dirname(fileURLToPath(import.meta.url)), 'reviews');
 // Independent renders must never share intermediate frame parts.
 const OUT = REFRESH_PICTURE ? join(CACHE, 'out', `refresh-${process.pid}`) : join(CACHE, 'out');
 if (REFRESH_PICTURE && ['remix', 'range', 'stills', 'spec', 'query'].some((name) => argument(name) !== undefined)) {
@@ -90,7 +114,7 @@ if (specFile) {
     specUrl = servedFrom[1] + specFile.slice(servedFrom[0].length);
     Object.assign(films, (await import(pathToFileURL(specFile).href)).default);
 }
-const filmUrl = (id) => `${base}/packages/site_package/Build/Film/film.html?film=${id}${specUrl ? `&spec=${encodeURIComponent(specUrl)}` : ''}${argument('query') ? `&${argument('query')}` : ''}`;
+const filmUrl = (id) => `${base}/packages/site_package/Build/Film/film.html?film=${id}${REMAKE ? '&remake=1' : ''}${SKIP_UNANSWERED ? '&skip-unanswered=1' : ''}${specUrl ? `&spec=${encodeURIComponent(specUrl)}` : ''}${argument('query') ? `&${argument('query')}` : ''}`;
 
 function lufs(file) {
     const report = spawnSync('ffmpeg', ['-hide_banner', '-nostats', '-i', file, '-af', 'ebur128=framelog=quiet', '-f', 'null', '-'], { encoding: 'utf8' }).stderr;
@@ -176,9 +200,36 @@ async function score(id, spec, mp4, timeline) {
     return true;
 }
 
+/**
+ * The soundtrack of a film in the design of 2026-12-05 (lib/sound.mjs): measured after AAC encoding, and
+ * the render fails when loudness, true peak or the end's silence miss the target. Every line needs its take.
+ */
+function designScore(id, spec, mp4, timeline) {
+    const voices = join(VOICE, spec.audio ?? id);
+    const missing = timeline.lines.filter((line) => !line.measured || !existsSync(join(voices, line.file)));
+    if (missing.length) throw new Error(`${id}: ${missing.length} of ${timeline.lines.length} narration lines have no take; render a silent picture cut with --silent`);
+    const music = join(MUSIC, `${spec.music ?? 'calm'}.mp3`);
+    if (!existsSync(music)) console.warn(`${id}: no music bed ${music}, voice only`);
+    const scored = join(OUT, `${id}-scored.mp4`);
+    const result = mixDesign({
+        lines: timeline.lines.map((line) => ({ ...line, file: join(voices, line.file) })),
+        music: existsSync(music) ? music : null,
+        duration: timeline.duration,
+        picture: mp4,
+        out: scored,
+        work: join(OUT, id),
+        bitrate: AUDIO_BITRATE,
+    });
+    const problems = [...soundProblems(result), ...(result.tail > CLOSE.tail + 50 ? [`${result.tail} ms of silence at the end; at most ${CLOSE.tail} ms`] : [])];
+    console.log(`${id}: ${result.integrated} LUFS, true peak ${result.truePeak} dBTP after AAC, ${result.passes} pass(es), gain ${result.gain.toFixed(2)} dB, ceiling ${result.ceiling.toFixed(2)} dBFS`);
+    if (problems.length) throw new Error(`${id}: sound check failed: ${problems.join('; ')}`);
+    renameSync(scored, mp4);
+    return true;
+}
+
 async function finish(id, spec, mp4, posterPng, timeline) {
     if (REFRESH_PICTURE) return refreshPicture(id, spec, mp4, posterPng, timeline);
-    const sound = await score(id, spec, mp4, timeline);
+    const sound = spec.format === 2 ? designScore(id, spec, mp4, timeline) : await score(id, spec, mp4, timeline);
     const target = join(TARGET, id);
     mkdirSync(target, { recursive: true });
     const hash = createHash('sha256').update(readFileSync(mp4)).digest('hex').slice(0, 8);
@@ -245,6 +296,63 @@ async function refreshPicture(id, spec, mp4, posterPng, timeline) {
     console.log(`${id}: ${names.mp4}, original audio and all caption tracks preserved`);
 }
 
+/**
+ * Review material of a film in the design of 2026-12-05: one still per beat at its midpoint, the opening and
+ * the close (reviews/<id>/stills/), a contact sheet with the still names and times as labels (the host's
+ * ffmpeg has no drawtext, so the sheet is laid out in the browser), checks.json. Throws on a failing check.
+ */
+async function review(browser, page, id, timeline) {
+    const dir = join(REVIEWS, id);
+    const stillsDir = join(dir, 'stills');
+    rmSync(stillsDir, { recursive: true, force: true });
+    mkdirSync(stillsDir, { recursive: true });
+    const shots = [];
+    for (const { name, at } of [...timeline.stills].sort((a, b) => a.at - b.at)) {
+        await page.evaluate((time) => window.seek(time), at);
+        const file = join(stillsDir, `${name}-${String(at).padStart(6, '0')}ms.png`);
+        await page.screenshot({ path: file });
+        shots.push({ file, name, at });
+    }
+    await contactSheet(browser, shots, join(dir, 'contact-sheet.png'), id, timeline);
+    const { failing, estimated } = verdict(timeline.checks);
+    const measured = timeline.lines.filter((line) => line.measured).length;
+    writeFileSync(join(dir, 'checks.json'), JSON.stringify({
+        id,
+        duration: timeline.duration,
+        maxSeconds: timeline.maxSeconds,
+        lines: { total: timeline.lines.length, measured },
+        failing,
+        estimated,
+        skipped: timeline.skipped,
+        stills: shots.map(({ file, at }) => ({ file: relative(dir, file), at })),
+    }, null, 2) + '\n');
+    console.log(`${id}: ${shots.length} stills and contact-sheet.png in ${relative(LAB, dir)}/`);
+    for (const problem of estimated) console.warn(`${id}: on estimated line lengths (${measured}/${timeline.lines.length} lines have takes): ${problem.check}: ${problem.message}`);
+    for (const beat of timeline.skipped) console.warn(`${id}: left out, no answer yet: beat ${beat.index}${beat.chapter ? ` (${beat.chapter})` : ''}: ${beat.pending ?? ''}`);
+    if (failing.length) throw new Error(`${id}: ${failing.length} check(s) failed:\n  ${failing.map((p) => `${p.check}: ${p.message}`).join('\n  ')}`);
+}
+
+async function contactSheet(browser, shots, file, id, timeline) {
+    const page = await browser.newPage({ viewport: { width: 1920, height: 800 }, deviceScaleFactor: 1 });
+    const time = (ms) => `${(ms / 1000).toFixed(2)} s`;
+    const tiles = shots.map(({ file: still, name, at }) => `<figure><img src="${base}/${relative(LAB, still)}"><figcaption><b>${name}</b><span>${time(at)}</span></figcaption></figure>`).join('');
+    const notes = [
+        `${(timeline.duration / 1000).toFixed(1)} s of at most ${timeline.maxSeconds} s`,
+        `${timeline.lines.filter((line) => line.measured).length}/${timeline.lines.length} lines with takes`,
+        ...(timeline.skipped.length ? [`left out (no answer yet): ${timeline.skipped.map((beat) => beat.chapter ?? beat.index).join(', ')}`] : []),
+    ].join(' · ');
+    await page.setContent(`<!doctype html><meta charset="utf-8"><style>
+        body { margin: 0; padding: 28px; background: #111114; color: #eee; font: 18px/1.3 ui-sans-serif, system-ui, sans-serif; }
+        h1 { margin: 0 0 6px; font-size: 26px; } p { margin: 0 0 22px; color: #aaa; }
+        main { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+        figure { margin: 0; } img { width: 100%; display: block; border-radius: 6px; border: 1px solid #333; }
+        figcaption { display: flex; justify-content: space-between; gap: 12px; margin-top: 6px; font-family: ui-monospace, Menlo, monospace; font-size: 16px; }
+        figcaption span { color: #9a9a9a; }</style><h1>${id}</h1><p>${notes}</p><main>${tiles}</main>`, { waitUntil: 'load' });
+    await page.evaluate(() => Promise.all([...document.images].map((img) => img.decode().catch(() => {}))));
+    await page.screenshot({ path: file, fullPage: true });
+    await page.close();
+}
+
 async function open(browser, id) {
     const page = await browser.newPage({ viewport: SIZE, deviceScaleFactor: 1 });
     page.on('pageerror', (error) => console.error(`film.html (${id}): ${error.message}`));
@@ -303,9 +411,17 @@ async function finishEncoding() {
 try {
     if (process.argv.includes('--list')) {
         for (const id of Object.keys(films)) {
-            const { page } = await open(browser, id);
+            let opened;
+            try {
+                opened = await open(browser, id);
+            } catch (error) {
+                console.warn(`FAIL ${id}: ${error.message.split('\n')[0]}`);
+                continue;
+            }
+            const { page } = opened;
             const timeline = await page.evaluate(() => window.TIMELINE);
             console.log(`${id.padEnd(28)} page ${String(films[id].page ?? '-').padEnd(6)} ${(timeline.duration / 1000).toFixed(1)} s, ${timeline.lines.length} lines, ${timeline.lines.filter((l) => l.measured).length} recorded`);
+            if (timeline.design) for (const problem of timeline.checks) console.warn(`${problem.estimated ? 'estimate' : 'FAIL'} ${id}: ${problem.check}: ${problem.message}`);
             // `cap`: the longest the film may run, start card and end hold included (skill films: 50 s).
             if (films[id].cap && timeline.duration / 1000 > films[id].cap) console.warn(`WARNING ${id}: ${(timeline.duration / 1000).toFixed(1)} s is over its ${films[id].cap} s cap`);
             await page.close();
@@ -316,6 +432,31 @@ try {
         if (!spec) throw new Error(`No film ${id}`);
         const { page, duration } = await open(browser, id);
         const timeline = await page.evaluate(() => window.TIMELINE);
+        if (timeline.design && !argument('stills') && !argument('range')) {
+            await review(browser, page, id, timeline);
+            const untaken = timeline.lines.filter((line) => !line.measured).length;
+            if (!SILENT && !REVIEW_ONLY && untaken) throw new Error(`${id}: ${untaken} of ${timeline.lines.length} lines have no take; render a silent picture cut with --silent`);
+            if (REVIEW_ONLY) {
+                await page.close();
+                continue;
+            }
+            if (SILENT) {
+                // The silent picture cut for the planning thread: into reviews/<id>/, never into Fixtures.
+                console.log(`${id}: ${(duration / 1000).toFixed(1)} s, silent picture cut`);
+                const pages = [page, ...(await Promise.all(Array.from({ length: workers - 1 }, () => open(browser, id).then((o) => o.page))))];
+                const master = join(OUT, `${id}-master.mp4`);
+                await frames(pages, 0, duration, master);
+                await Promise.all(pages.slice(1).map((p) => p.close()));
+                const cut = join(REVIEWS, id, `${id}-silent.mp4`);
+                await ffmpeg(webArgs({ input: master, crf: CRF, output: cut }));
+                unlinkSync(master);
+                console.log(`${id}: ${relative(LAB, cut)} ${(statSync(cut).size / 1024 / 1024).toFixed(2)} MB`);
+                await page.close();
+                continue;
+            }
+        } else if (SILENT || REVIEW_ONLY) {
+            throw new Error(`${id}: --silent and --review are for films in the design of 2026-12-05 (--remake)`);
+        }
         if (REFRESH_PICTURE) {
             const current = JSON.parse(readFileSync(join(TARGET, id, 'film.json'), 'utf8'));
             // The bulk caption clean-up (--film=all) leaves clean films alone; a film

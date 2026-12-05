@@ -34,7 +34,8 @@ import { copyFileSync, existsSync, mkdirSync, readFileSync, writeFileSync } from
 import { join } from 'node:path';
 import { CACHE, FILM, argument } from './lib/capture.mjs';
 import { linesOf, timeline } from './lib/timeline.mjs';
-import { films } from './films/index.mjs';
+import { films as registry } from './films/index.mjs';
+import { remakes } from './films/remake/index.mjs';
 
 const KEY = process.env.FAL_KEY;
 const VOICE = 'George';
@@ -43,6 +44,10 @@ const DELIVERY = { stability: 0.62, similarity_boost: 0.78, style: 0.18, speed: 
 const TAKES = join(CACHE, 'audio');
 const MUSIC = join(CACHE, 'music');
 const has = (name) => process.argv.includes(`--${name}`);
+// --remake: the films of the design of 2026-12-05 (films/remake/); their narration lives under audio/remake/<id>/.
+const films = has('remake') ? remakes : registry;
+/** Where a film's narration and takes live: its `audio` key (remakes: 'remake/<id>'), else its id. */
+const audioKey = (id) => films[id]?.audio ?? id;
 
 /** Shared beds: one per family of films, long enough for the longest of them. */
 const BEDS = {
@@ -153,8 +158,8 @@ function trim(id) {
     if (!narration) return console.log(`${id}: no narration`);
     for (const line of narration.lines) {
         delete line.end;
-        if (!line.file || !line.duration || !existsSync(join(TAKES, id, line.file))) continue;
-        const end = speechEnd(join(TAKES, id, line.file));
+        if (!line.file || !line.duration || !existsSync(join(TAKES, audioKey(id), line.file))) continue;
+        const end = speechEnd(join(TAKES, audioKey(id), line.file));
         if (end) {
             line.end = end;
             console.log(`${id} ${line.file}: speech to ${end} of ${line.duration} ms, then a fragment`);
@@ -186,7 +191,7 @@ function words(timestamps) {
     return out;
 }
 
-const narrationFile = (id) => join(FILM, 'audio', id, 'narration.json');
+const narrationFile = (id) => join(FILM, 'audio', audioKey(id), 'narration.json');
 function readNarration(id) {
     return existsSync(narrationFile(id)) ? JSON.parse(readFileSync(narrationFile(id), 'utf8')) : null;
 }
@@ -196,13 +201,13 @@ async function voice(id) {
     const lines = linesOf(spec);
     const before = readNarration(id)?.lines ?? [];
     const only = argument('line') ? Number(argument('line')) : null;
-    const dir = join(TAKES, id);
+    const dir = join(TAKES, audioKey(id));
     mkdirSync(dir, { recursive: true });
     // Scene insertion can overwrite a take before its new position is reached.
     // Keep the old audio in memory while renumbering the new sequence.
     const retainedAudio = new Map(before.filter((take) => existsSync(join(dir, take.file)))
         .map((take) => [take.file, readFileSync(join(dir, take.file))]));
-    mkdirSync(join(FILM, 'audio', id), { recursive: true });
+    mkdirSync(join(FILM, 'audio', audioKey(id)), { recursive: true });
     const out = [];
     let made = 0;
     for (const [index, line] of lines.entries()) {
