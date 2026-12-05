@@ -22,8 +22,17 @@ use Webconsulting\SitePackage\Translation\TranslationMemory;
  * - the order of the elements on each page and of the pages below the section,
  * - the translation memory fragments `<lang>.d/developer-tools.json`.
  *
- * Block types: hero, section, text, code, table, cards, steps, callout,
- * highlight, sources. See the YAML files for their fields.
+ * Block types: hero, section, text, code, table, cards, steps, stats,
+ * accordion, callout, highlight, sources. See the YAML files for their fields.
+ *
+ * How a block sits: a block directly after a section heading is joined to it
+ * (space_before_class "joined": no seam, the reading gap), so a heading sits
+ * on its content; `space: joined` joins any other block to the one above,
+ * `space: default` keeps the section rhythm. `anchor` names a block (and its
+ * steps or accordion items, "#anchor-2"). A page with `layout: reading` is a
+ * Desiderio reading page (one text measure, tighter rhythm). A hero with an
+ * `image` is a hero with an illustration; sources with `collapsed: true` are
+ * an accordion, one item per `group`.
  */
 final class DeveloperToolsPayload
 {
@@ -45,6 +54,8 @@ final class DeveloperToolsPayload
     private const COLLECTIONS = [
         'cards' => ['tt_content', 'desiderio_benefitcards_items', 'desiderio_icon_card_link', true],
         'steps' => ['tt_content', 'desiderio_howtosteps_items', 'how_to_steps_items', false],
+        'stats' => ['tt_content', 'desiderio_stats_stats', 'stats_stats', false],
+        'accordion' => ['tt_content', 'desiderio_accordion_items', 'accordion_items', false],
         'columns' => ['tt_content', 'desiderio_datatable_column_definitions', 'data_table_columns', false],
         'rows' => ['tt_content', 'desiderio_datatable_rows', 'data_table_rows', false],
         'cells' => ['data_table_rows', 'cells', 'data_table_cells', false],
@@ -157,7 +168,7 @@ final class DeveloperToolsPayload
                 }
                 $ids[$id] = true;
                 $hero += ($block['type'] ?? '') === 'hero' ? 1 : 0;
-                if (!in_array($block['type'] ?? '', ['hero', 'section', 'text', 'code', 'table', 'cards', 'steps', 'callout', 'highlight', 'sources'], true)) {
+                if (!in_array($block['type'] ?? '', ['hero', 'section', 'text', 'code', 'table', 'cards', 'steps', 'stats', 'accordion', 'callout', 'highlight', 'sources'], true)) {
                     $problems[] = sprintf('%s:%s: unknown block type "%s".', $key, $id, (string)($block['type'] ?? ''));
                 }
                 if (isset($block['image'])) {
@@ -217,13 +228,17 @@ final class DeveloperToolsPayload
                     'description' => self::text($page['description'] ?? ''),
                     'abstract' => self::text($page['abstract'] ?? ''),
                     'tx_desiderio_h1_sronly' => 1,
+                    'layout' => ($page['layout'] ?? '') === 'reading' ? 1 : 0,
                 ],
             ];
         }
         // Content after every page, so a card can link a page that comes later.
         foreach ($this->pages as $page) {
             $key = (string)$page['key'];
+            $previous = null;
             foreach ($page['blocks'] as $block) {
+                $block['_after'] = $previous;
+                $previous = (string)($block['type'] ?? '');
                 foreach ($this->blockRecords($key, $block) as $record) {
                     $records[] = $record;
                 }
@@ -247,9 +262,10 @@ final class DeveloperToolsPayload
             foreach ($page['blocks'] as $block) {
                 $parent = self::elementKey($pageKey, (string)$block['id']);
                 $type = (string)$block['type'];
-                if ($type === 'cards' || $type === 'steps') {
+                if (in_array($type, ['cards', 'steps', 'stats', 'accordion'], true) || self::isCollapsedSources($block)) {
+                    $type = self::isCollapsedSources($block) ? 'accordion' : $type;
                     $children = [];
-                    foreach (array_values($block['items'] ?? []) as $index => $item) {
+                    foreach (array_values(self::collapsedItems($block)) as $index => $item) {
                         $children[] = $parent . '_' . ($index + 1);
                     }
                     $links[] = [self::COLLECTIONS[$type][0], $parent, self::COLLECTIONS[$type][1], $children];
@@ -325,6 +341,31 @@ final class DeveloperToolsPayload
     }
 
     /**
+     * Elements of a page that this seeder created and whose block left the
+     * YAML: rows whose rowDescription carries this page's marker
+     * (devtools:<page>:<block>) for a block id the page no longer has. An
+     * element without such a marker (added by an editor) is never returned,
+     * whatever its position or title.
+     *
+     * @param list<array<string, mixed>> $rows default-language elements of the page (uid, rowDescription)
+     * @return list<int> uids to delete
+     */
+    public function staleElements(string $pageKey, array $rows): array
+    {
+        $wanted = array_flip($this->contentOrder()[$pageKey] ?? []);
+        $prefix = self::MARKER_PREFIX . $pageKey . ':';
+        $stale = [];
+        foreach ($rows as $row) {
+            $marker = is_scalar($row['rowDescription'] ?? null) ? (string)$row['rowDescription'] : '';
+            if (str_starts_with($marker, $prefix) && strlen($marker) > strlen($prefix) && !isset($wanted[$marker])) {
+                $stale[] = is_numeric($row['uid'] ?? null) ? (int)$row['uid'] : 0;
+            }
+        }
+
+        return $stale;
+    }
+
+    /**
      * The child pages of each page, in file order.
      *
      * @return array<string, list<string>> parent key => child keys
@@ -388,7 +429,7 @@ final class DeveloperToolsPayload
     {
         $values = [$page['title'], $page['nav_title'] ?? $page['title'], $page['description'] ?? '', $page['abstract'] ?? ''];
         foreach ($page['blocks'] as $block) {
-            foreach (['eyebrow', 'header', 'text', 'html', 'link_text'] as $field) {
+            foreach (['eyebrow', 'header', 'text', 'html', 'link_text', 'link2_text'] as $field) {
                 if (isset($block[$field])) {
                     $values[] = $block[$field];
                 }
@@ -399,14 +440,26 @@ final class DeveloperToolsPayload
             }
             foreach ($block['items'] ?? [] as $item) {
                 if (($block['type'] ?? '') === 'sources') {
+                    if (isset($item['group'])) {
+                        $values[] = $item['group'];
+                    }
                     continue;
                 }
                 $values[] = $item['title'] ?? '';
                 $values[] = $item['text'] ?? '';
+                if (($block['type'] ?? '') === 'stats') {
+                    $values[] = $item['value'] ?? '';
+                }
             }
             if (($block['type'] ?? '') === 'sources') {
                 $values[] = self::SOURCES_HEADER;
-                $values[] = $this->sourcesHtmlByLanguage($block);
+                if (self::isCollapsedSources($block)) {
+                    foreach (self::collapsedItems($block) as $item) {
+                        $values[] = $item['text'];
+                    }
+                } else {
+                    $values[] = $this->sourcesHtmlByLanguage($block);
+                }
             }
             if (($block['type'] ?? '') === 'table') {
                 foreach ($block['columns'] as $column) {
@@ -455,14 +508,7 @@ final class DeveloperToolsPayload
     {
         $html = [];
         foreach (['en', ...self::LANGUAGES] as $language) {
-            $items = '';
-            foreach ($block['items'] as $item) {
-                $title = htmlspecialchars(self::text($item['title'], $language), ENT_QUOTES | ENT_HTML5);
-                $url = (string)($item['url'] ?? '');
-                $label = $url === '' ? $title : sprintf('<a href="%s">%s</a>', htmlspecialchars($url, ENT_QUOTES | ENT_HTML5), $title);
-                $items .= sprintf('<li>%s, %s</li>', $label, self::SOURCES_DATE[$language]);
-            }
-            $html[$language] = '<ul>' . $items . '</ul>';
+            $html[$language] = self::sourcesList(array_values($block['items']), $language);
         }
 
         return $html;
@@ -479,14 +525,35 @@ final class DeveloperToolsPayload
         $key = self::elementKey($pageKey, $id);
         $pid = '@' . self::pageKey($pageKey);
         $marker = self::marker($pageKey, $id);
-        $set = ['colPos' => 0, 'hidden' => 0, 'sys_language_uid' => 0, 'rowDescription' => $marker];
+        $set = ['colPos' => 0, 'hidden' => 0, 'sys_language_uid' => 0, 'rowDescription' => $marker, 'space_before_class' => self::spaceBefore($block)];
+        if (isset($block['anchor']) && $type !== 'section') {
+            $set['tx_desiderio_anchor'] = (string)$block['anchor'];
+        }
         $text = static fn (string $field): string => self::text($block[$field] ?? '');
         $files = null;
         $children = [];
 
         switch ($type) {
             case 'hero':
-                $set += ['CType' => 'desiderio_headerpage', 'eyebrow' => $text('eyebrow'), 'header' => $text('header'), 'subheadline' => $text('text'), 'variant' => 'left'];
+                if (!isset($block['image'])) {
+                    $set += ['CType' => 'desiderio_headerpage', 'eyebrow' => $text('eyebrow'), 'header' => $text('header'), 'subheadline' => $text('text'), 'variant' => 'left'];
+                    break;
+                }
+                // A hero with a picture of our own: text left, picture right from 768 px.
+                $set += ['CType' => 'desiderio_heroillustration', 'header' => $text('header'), 'subheadline' => $text('text'), 'image_position' => 'right'];
+                if (isset($block['link'])) {
+                    $set += ['primary_button_link' => self::link((string)$block['link']), 'primary_button_text' => $text('link_text')];
+                }
+                if (isset($block['link2'])) {
+                    $set += ['secondary_button_link' => self::link((string)$block['link2']), 'secondary_button_text' => $text('link2_text')];
+                }
+                $files = ['illustration' => [[
+                    'source' => self::IMAGE_DIRECTORY . $block['image']['file'],
+                    'folder' => self::IMAGE_FOLDER,
+                    'alternative' => self::text($block['image']['alt'] ?? ''),
+                    'title' => '',
+                    'description' => self::text($block['image']['caption'] ?? ''),
+                ]]];
                 break;
             case 'section':
                 $set += ['CType' => 'desiderio_headersection', 'header' => $text('header'), 'subheadline' => $text('text'), 'tx_desiderio_anchor' => (string)($block['anchor'] ?? ''), 'variant' => 'left'];
@@ -509,6 +576,10 @@ final class DeveloperToolsPayload
                 break;
             case 'code':
                 $set += ['CType' => 'desiderio_codeblock', 'header' => $text('header'), 'language' => (string)($block['language'] ?? ''), 'code' => (string)$block['code'], 'filename' => (string)($block['filename'] ?? '')];
+                if (isset($block['frame'])) {
+                    // A muted band: no section seam between a step's text and its commands.
+                    $set['frame_class'] = (string)$block['frame'];
+                }
                 break;
             case 'callout':
                 $set += ['CType' => 'desiderio_callout', 'header' => $text('header'), 'content' => $text('html'), 'variant' => (string)($block['variant'] ?? 'info')];
@@ -520,8 +591,21 @@ final class DeveloperToolsPayload
                 }
                 break;
             case 'sources':
+                if (self::isCollapsedSources($block)) {
+                    $set += ['CType' => 'desiderio_accordion', 'header' => self::SOURCES_HEADER['en'], 'allow_multiple' => 1];
+                    foreach (array_values(self::collapsedItems($block)) as $index => $item) {
+                        $children[] = $this->child('accordion_items', $key . '_' . ($index + 1), $pid, $key, $index + 1, ['title' => self::text($item['title']), 'content' => self::text($item['text']), 'open_by_default' => 0]);
+                    }
+                    break;
+                }
                 $set += ['CType' => 'desiderio_textmedia', 'header' => self::SOURCES_HEADER['en'], 'content' => $this->sourcesHtmlByLanguage($block)['en'], 'shadcn_layout' => 'media-right', 'media_rounded' => 1];
                 $files = ['media' => []];
+                break;
+            case 'accordion':
+                $set += ['CType' => 'desiderio_accordion', 'header' => $text('header'), 'allow_multiple' => 1];
+                foreach (array_values($block['items']) as $index => $item) {
+                    $children[] = $this->child('accordion_items', $key . '_' . ($index + 1), $pid, $key, $index + 1, ['title' => self::text($item['title']), 'content' => self::text($item['text'] ?? ''), 'open_by_default' => !empty($item['open']) ? 1 : 0]);
+                }
                 break;
             case 'cards':
                 $set += ['CType' => 'desiderio_benefitcards', 'eyebrow' => $text('eyebrow'), 'header' => $text('header'), 'subheadline' => $text('text'), 'columns' => (string)($block['columns'] ?? '3')];
@@ -542,6 +626,12 @@ final class DeveloperToolsPayload
                 $set += ['CType' => 'desiderio_howtosteps', 'header' => $text('header'), 'description' => $text('text')];
                 foreach (array_values($block['items']) as $index => $item) {
                     $children[] = $this->child('how_to_steps_items', $key . '_' . ($index + 1), $pid, $key, $index + 1, ['title' => self::text($item['title']), 'content' => self::text($item['text'] ?? '')]);
+                }
+                break;
+            case 'stats':
+                $set += ['CType' => 'desiderio_stats', 'eyebrow' => $text('eyebrow'), 'header' => $text('header'), 'subheadline' => $text('text'), 'columns' => (string)($block['columns'] ?? '3')];
+                foreach (array_values($block['items']) as $index => $item) {
+                    $children[] = $this->child('stats_stats', $key . '_' . ($index + 1), $pid, $key, $index + 1, ['value' => self::text($item['value']), 'label' => self::text($item['title']), 'description' => self::text($item['text'] ?? '')]);
                 }
                 break;
             case 'table':
@@ -573,6 +663,78 @@ final class DeveloperToolsPayload
         }
 
         return [$record, ...$children];
+    }
+
+    /**
+     * How a block sits under the one above: joined directly after a section
+     * heading or when it says `space: joined`, otherwise the section rhythm.
+     *
+     * @param array<string, mixed> $block
+     */
+    private static function spaceBefore(array $block): string
+    {
+        $space = (string)($block['space'] ?? '');
+        $type = (string)($block['type'] ?? '');
+        if ($space === 'joined') {
+            return 'joined';
+        }
+        if ($space === '' && ($block['_after'] ?? null) === 'section' && !in_array($type, ['hero', 'section'], true)) {
+            return 'joined';
+        }
+
+        return '';
+    }
+
+    /** @param array<string, mixed> $block */
+    private static function isCollapsedSources(array $block): bool
+    {
+        return ($block['type'] ?? '') === 'sources' && !empty($block['collapsed']);
+    }
+
+    /**
+     * The items of a collection block. Collapsed sources become one accordion
+     * item per group: the group's title, and its sources as a dated list in
+     * every language.
+     *
+     * @param array<string, mixed> $block
+     * @return list<array<string, mixed>>
+     */
+    private static function collapsedItems(array $block): array
+    {
+        if (!self::isCollapsedSources($block)) {
+            return array_values($block['items'] ?? []);
+        }
+        $groups = [];
+        foreach ($block['items'] as $item) {
+            $group = $item['group'] ?? self::SOURCES_HEADER;
+            $name = self::text($group);
+            $groups[$name] ??= ['title' => $group, 'sources' => []];
+            $groups[$name]['sources'][] = $item;
+        }
+        $items = [];
+        foreach ($groups as $group) {
+            $html = [];
+            foreach (['en', ...self::LANGUAGES] as $language) {
+                $html[$language] = self::sourcesList($group['sources'], $language);
+            }
+            $items[] = ['title' => $group['title'], 'text' => $html];
+        }
+
+        return $items;
+    }
+
+    /** @param list<array<string, mixed>> $items */
+    private static function sourcesList(array $items, string $language): string
+    {
+        $list = '';
+        foreach ($items as $item) {
+            $title = htmlspecialchars(self::text($item['title'], $language), ENT_QUOTES | ENT_HTML5);
+            $url = (string)($item['url'] ?? '');
+            $label = $url === '' ? $title : sprintf('<a href="%s">%s</a>', htmlspecialchars($url, ENT_QUOTES | ENT_HTML5), $title);
+            $list .= sprintf('<li>%s, %s</li>', $label, self::SOURCES_DATE[$language]);
+        }
+
+        return '<ul>' . $list . '</ul>';
     }
 
     /**

@@ -77,6 +77,8 @@ final class SeedDeveloperToolsCommand extends Command
 
         $keys = $this->apply($section->payload($root), $dryRun, $output, true);
         if ($dryRun) {
+            $stale = $this->staleElements($section, $this->existingPages($section));
+            $this->listStale($io, $stale, 'would be deleted');
             $io->note('Dry run: collections and order are checked after a real run only.');
             return Command::SUCCESS;
         }
@@ -85,6 +87,9 @@ final class SeedDeveloperToolsCommand extends Command
         foreach ($section->pages() as $page) {
             $pages[(string)$page['key']] = (int)$keys[DeveloperToolsPayload::pageKey((string)$page['key'])];
         }
+        $stale = $this->staleElements($section, $pages);
+        $this->listStale($io, $stale, 'deleted');
+        $this->deleteElements($stale);
         $moves = $this->orderContent($section, $pages) + $this->orderPages($section, $pages, $after, $root);
         $io->writeln(sprintf('Order: %d move(s).', $moves));
         $io->success(sprintf('Developer tools pages: %s', implode(',', $pages)));
@@ -183,6 +188,84 @@ final class SeedDeveloperToolsCommand extends Command
         }
 
         return $moves;
+    }
+
+    /**
+     * Elements this seeder created whose block left the YAML, per page.
+     *
+     * @param array<string, int> $pages page key => uid
+     * @return array<int, string> uid => marker
+     */
+    private function staleElements(DeveloperToolsPayload $section, array $pages): array
+    {
+        $stale = [];
+        foreach ($pages as $key => $uid) {
+            $rows = $this->pool->getConnectionForTable('tt_content')->select(['uid', 'rowDescription'], 'tt_content', [
+                'pid' => $uid, 'sys_language_uid' => 0, 'deleted' => 0, 't3ver_wsid' => 0,
+            ])->fetchAllAssociative();
+            $markers = array_column($rows, 'rowDescription', 'uid');
+            foreach ($section->staleElements($key, $rows) as $staleUid) {
+                $stale[$staleUid] = (string)$markers[$staleUid];
+            }
+        }
+
+        return $stale;
+    }
+
+    /** @param array<int, string> $stale */
+    private function listStale(SymfonyStyle $io, array $stale, string $what): void
+    {
+        if ($stale === []) {
+            return;
+        }
+        $io->writeln(sprintf('Blocks that left the YAML, %s:', $what));
+        foreach ($stale as $uid => $marker) {
+            $io->writeln(sprintf('  tt_content:%d %s', $uid, $marker));
+        }
+    }
+
+    /**
+     * Deletes through DataHandler: history, reference index and the element's
+     * translations and collection items go with it.
+     *
+     * @param array<int, string> $stale
+     */
+    private function deleteElements(array $stale): void
+    {
+        if ($stale === []) {
+            return;
+        }
+        $commands = [];
+        foreach (array_keys($stale) as $uid) {
+            $commands['tt_content'][$uid]['delete'] = 1;
+        }
+        $handler = GeneralUtility::makeInstance(DataHandler::class);
+        $handler->start([], $commands);
+        $handler->process_cmdmap();
+        if ($handler->errorLog !== []) {
+            throw new \RuntimeException('DataHandler could not delete stale elements: ' . implode('; ', $handler->errorLog));
+        }
+    }
+
+    /**
+     * The section's pages that exist already, found by their slugs (for the
+     * dry run, before content:apply reported their uids).
+     *
+     * @return array<string, int> page key => uid
+     */
+    private function existingPages(DeveloperToolsPayload $section): array
+    {
+        $pages = [];
+        foreach ($section->pages() as $page) {
+            $uids = $this->pool->getConnectionForTable('pages')->select(['uid'], 'pages', [
+                'slug' => (string)$page['slug'], 'sys_language_uid' => 0, 'deleted' => 0, 't3ver_wsid' => 0,
+            ])->fetchFirstColumn();
+            if (count($uids) === 1) {
+                $pages[(string)$page['key']] = (int)$uids[0];
+            }
+        }
+
+        return $pages;
     }
 
     /** @return list<int> */

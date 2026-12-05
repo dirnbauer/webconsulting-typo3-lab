@@ -18,14 +18,17 @@ final class DeveloperToolsPayloadTest extends TestCase
         'desiderio_headerpage' => ['eyebrow', 'header', 'subheadline', 'variant'],
         'desiderio_headersection' => ['header', 'subheadline', 'tx_desiderio_anchor', 'variant'],
         'desiderio_textmedia' => ['header', 'content', 'shadcn_layout', 'media_rounded', 'button_link', 'button_text'],
-        'desiderio_codeblock' => ['header', 'language', 'code', 'filename'],
+        'desiderio_codeblock' => ['header', 'language', 'code', 'filename', 'frame_class'],
         'desiderio_callout' => ['header', 'content', 'variant'],
         'desiderio_contenthighlight' => ['header', 'content', 'variant', 'alignment', 'link', 'link_text'],
         'desiderio_benefitcards' => ['eyebrow', 'header', 'subheadline', 'columns'],
         'desiderio_howtosteps' => ['header', 'description'],
+        'desiderio_stats' => ['eyebrow', 'header', 'subheadline', 'columns'],
+        'desiderio_heroillustration' => ['header', 'subheadline', 'image_position', 'primary_button_link', 'primary_button_text', 'secondary_button_link', 'secondary_button_text'],
+        'desiderio_accordion' => ['header', 'allow_multiple'],
         'desiderio_datatable' => ['header', 'show_header_row', 'show_caption'],
     ];
-    private const COMMON = ['CType', 'colPos', 'hidden', 'sys_language_uid', 'rowDescription'];
+    private const COMMON = ['CType', 'colPos', 'hidden', 'sys_language_uid', 'rowDescription', 'space_before_class', 'tx_desiderio_anchor'];
 
     private static function section(): DeveloperToolsPayload
     {
@@ -111,11 +114,19 @@ final class DeveloperToolsPayloadTest extends TestCase
 
     public function testTheSourcesListLinksAndDatesEveryEntry(): void
     {
-        foreach (self::records() as $record) {
+        $records = self::records();
+        foreach ($records as $record) {
             if (!str_ends_with((string)($record['set']['rowDescription'] ?? ''), ':sources')) {
                 continue;
             }
-            $html = (string)$record['set']['content'];
+            $html = (string)($record['set']['content'] ?? '');
+            if (($record['set']['CType'] ?? '') === 'desiderio_accordion') {
+                // Collapsed sources: one accordion item per group holds the list.
+                $items = array_filter($records, static fn (array $item): bool => $item['table'] === 'accordion_items'
+                    && ($item['set']['foreign_table_parent_uid'] ?? '') === '@' . $record['key']);
+                self::assertNotEmpty($items, $record['key']);
+                $html = implode('', array_map(static fn (array $item): string => (string)$item['set']['content'], $items));
+            }
             self::assertSame('Sources', $record['set']['header']);
             self::assertSame(substr_count($html, '<li>'), substr_count($html, 'read on 5 December 2026'), $record['key']);
             preg_match_all('/href="([^"]+)"/', $html, $links);
@@ -137,6 +148,54 @@ final class DeveloperToolsPayloadTest extends TestCase
         self::assertSame('https://github.com/pingdotgg/t3code', $byMarker['devtools:t3code:thanks']['link']);
         self::assertSame('Thank you, Mia', $byMarker['devtools:localmodels:thanks-mia']['header']);
         self::assertSame('https://mia-ai.net/', $byMarker['devtools:localmodels:thanks-mia']['link']);
+    }
+
+    public function testABlockAfterASectionHeadingIsJoinedToIt(): void
+    {
+        $section = self::section();
+        foreach ($section->pages() as $page) {
+            $previous = null;
+            $byMarker = [];
+            foreach (self::records() as $record) {
+                $byMarker[(string)($record['set']['rowDescription'] ?? '')] = $record['set'];
+            }
+            foreach ($page['blocks'] as $block) {
+                $set = $byMarker[DeveloperToolsPayload::marker((string)$page['key'], (string)$block['id'])];
+                $expected = ($block['space'] ?? '') === 'joined'
+                    || (!isset($block['space']) && $previous === 'section' && !in_array($block['type'], ['hero', 'section'], true));
+                self::assertSame($expected ? 'joined' : '', $set['space_before_class'], $page['key'] . ':' . $block['id']);
+                $previous = $block['type'];
+            }
+        }
+    }
+
+    public function testAReadingPageIsDesideriosFrontendLayoutOne(): void
+    {
+        foreach (self::records() as $record) {
+            if ($record['table'] !== 'pages') {
+                continue;
+            }
+            self::assertContains($record['set']['layout'], [0, 1], (string)$record['key']);
+        }
+        $layouts = array_column(array_column(array_filter(self::records(), static fn (array $r): bool => $r['table'] === 'pages'), 'set'), 'layout', 'slug');
+        self::assertSame(1, $layouts['/developer-tools/local-models/inkling-small']);
+        self::assertSame(1, $layouts['/developer-tools/local-models/qwen-4-35b']);
+    }
+
+    public function testOnlyElementsOfTheSeederWhoseBlockLeftTheYamlAreStale(): void
+    {
+        $section = self::section();
+        $rows = [
+            ['uid' => 1, 'rowDescription' => 'devtools:inkling:hero'],
+            ['uid' => 2, 'rowDescription' => 'devtools:inkling:a-block-that-left'],
+            ['uid' => 3, 'rowDescription' => null],
+            ['uid' => 4, 'rowDescription' => 'An editor’s note'],
+            ['uid' => 5, 'rowDescription' => 'devtools:qwen:hero'],
+            ['uid' => 6, 'rowDescription' => 'devtools:inkling:'],
+            ['uid' => 7, 'rowDescription' => 'devtools:inklingx:hero'],
+        ];
+        self::assertSame([2], $section->staleElements('inkling', $rows));
+        self::assertSame([], $section->staleElements('inkling', [['uid' => 1, 'rowDescription' => 'devtools:inkling:hero']]));
     }
 
     public function testNothingNamesTheLabOwner(): void

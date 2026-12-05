@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="640" viewBox="0 0 720 640" role="img" aria-labelledby="title desc">
+  <title id="title">Two routes for Inkling Small</title>
+  <desc id="desc">A Mac Studio with 256 GB holds the 140.3 GB MXFP4 build and keeps about 116 GB free. Two DGX Sparks with 128 GB each, joined by their ConnectX-7 cable, hold about 85 GB each of the 170.8 GB NVFP4 build.</desc>
+  <rect width="720" height="640" rx="20" fill="#111827"></rect>
+  <text x="36" y="62" fill="#fff" font-family="Inter,Arial,sans-serif" font-weight="700" font-size="30">Two routes for Inkling Small</text>
+  <rect x="36" y="94" width="648" height="210" rx="14" fill="#1e293b" stroke="#334155" stroke-width="2"></rect>
+  <text x="60" y="134" fill="#a3e635" font-family="Inter,Arial,sans-serif" font-size="22">01</text>
+  <text x="104" y="134" fill="#fff" font-family="Inter,Arial,sans-serif" font-weight="700" font-size="24">Mac Studio, 256 GB</text>
+  <text x="60" y="170" fill="#cbd5e1" font-family="Inter,Arial,sans-serif" font-size="19">mlx-vlm with the MXFP4 build</text>
+  <rect x="60" y="192" width="600" height="40" rx="8" fill="#334155"></rect>
+  <rect x="60" y="192" width="329" height="40" rx="8" fill="#a3e635"></rect>
+  <text x="76" y="219" fill="#111827" font-family="Inter,Arial,sans-serif" font-weight="700" font-size="19">140.3 GB build</text>
+  <text x="644" y="219" text-anchor="end" fill="#e2e8f0" font-family="Inter,Arial,sans-serif" font-size="19">≈ 116 GB free</text>
+  <text x="60" y="270" fill="#94a3b8" font-family="Inter,Arial,sans-serif" font-size="17">the free part holds the context and macOS</text>
+  <rect x="36" y="326" width="648" height="246" rx="14" fill="#1f2937" stroke="#a3e635" stroke-width="2"></rect>
+  <text x="60" y="366" fill="#a3e635" font-family="Inter,Arial,sans-serif" font-size="22">02</text>
+  <text x="104" y="366" fill="#fff" font-family="Inter,Arial,sans-serif" font-weight="700" font-size="24">Two DGX Sparks, 128 GB each</text>
+  <text x="60" y="402" fill="#cbd5e1" font-family="Inter,Arial,sans-serif" font-size="19">SGLang splits the 170.8 GB NVFP4 build</text>
+  <rect x="60" y="424" width="248" height="112" rx="12" fill="#111827" stroke="#334155" stroke-width="2"></rect>
+  <text x="80" y="458" fill="#fff" font-family="Inter,Arial,sans-serif" font-weight="700" font-size="19">Spark 1, 128 GB</text>
+  <rect x="80" y="476" width="208" height="30" rx="6" fill="#334155"></rect>
+  <rect x="80" y="476" width="138" height="30" rx="6" fill="#a3e635"></rect>
+  <text x="90" y="497" fill="#111827" font-family="Inter,Arial,sans-serif" font-weight="700" font-size="17">≈ 85 GB</text>
+  <rect x="412" y="424" width="248" height="112" rx="12" fill="#111827" stroke="#334155" stroke-width="2"></rect>
+  <text x="432" y="458" fill="#fff" font-family="Inter,Arial,sans-serif" font-weight="700" font-size="19">Spark 2, 128 GB</text>
+  <rect x="432" y="476" width="208" height="30" rx="6" fill="#334155"></rect>
+  <rect x="432" y="476" width="138" height="30" rx="6" fill="#a3e635"></rect>
+  <text x="442" y="497" fill="#111827" font-family="Inter,Arial,sans-serif" font-weight="700" font-size="17">≈ 85 GB</text>
+  <path d="M308 480L412 480" stroke="#a3e635" stroke-width="4" fill="none"></path>
+  <circle cx="308" cy="480" r="5" fill="#a3e635"></circle>
+  <circle cx="412" cy="480" r="5" fill="#a3e635"></circle>
+  <text x="360" y="466" text-anchor="middle" fill="#a3e635" font-family="Inter,Arial,sans-serif" font-size="15">ConnectX-7</text>
+  <text x="360" y="504" text-anchor="middle" fill="#a3e635" font-family="Inter,Arial,sans-serif" font-size="15">cable</text>
+  <text x="60" y="560" fill="#94a3b8" font-family="Inter,Arial,sans-serif" font-size="17">170.8 ÷ 2 ≈ 85 GB of weights on each Spark</text>
+  <text x="684" y="614" text-anchor="end" fill="#64748b" font-family="Inter,Arial,sans-serif" font-size="15">Diagram: webconsulting, from the model cards and the recipe (5 Dec 2026)</text>
+</svg>
