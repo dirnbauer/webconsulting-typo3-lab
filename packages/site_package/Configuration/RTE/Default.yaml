@@ -7,11 +7,33 @@ imports:
 
 editor:
   config:
+    # The lab renders the core content types through Desiderio's classic
+    # content templates (.ce-fsc__richtext), so Desiderio's content stylesheet
+    # fits this preset too. Appended to TYPO3's contents.css (Base.yaml).
+    contentsCss:
+      - 'EXT:desiderio/Resources/Public/Css/rte-contents-classic.css'
+
+    # What core text elements and news in the lab hold and TYPO3's default
+    # preset dropped on load, so the next save removed it (found by querying
+    # the stored HTML, see docs/reports/2026-12-overhaul/wp9-rte-parity.md):
+    # inline <code> (CKEditor's Code plugin, as in Desiderio's preset), <kbd>,
+    # the token classes of highlighted code (span.tok-*), and the class and id
+    # of article headings.
     importModules:
+      - { module: '@ckeditor/ckeditor5-basic-styles', exports: ['Code'] }
       - { module: '@netresearch/t3_cowriter/cowriter', exports: ['Cowriter'] }
+
+    htmlSupport:
+      allow:
+        - { name: 'kbd' }
+        - { name: 'code' }
+        - { name: 'span', classes: [{ pattern: '^tok-[a-z]+$' }] }
+        - { name: { pattern: '^h[2-6]$' }, classes: ['article__minor'], attributes: [{ key: 'id', value: true }] }
 
     toolbar:
       items:
+        - '|'
+        - code
         - '|'
         - cowriter
         - cowriterVision
