@@ -159,13 +159,18 @@ header changes from "in fifteen features" to "in 90 seconds".
 Purpose: three skills let TYPO3 developers find WCAG 2.2 AA barriers, trace each one to its Fluid template and fix
 the markup at the source. For: developers who build sitepackage frontends.
 
+**Final after the runs of 2026-12-05** (`films-f1-skill-runs.md`, round 2; built in `films/remake/skills-accessibility.mjs`, report `films-f3-assembly.md`).
+
+Beat 5's ask is the assembly's (the runs' table had none; R2 needs one; the manifest's wording), and the statement line moved out of the close because it does not fit 4 s: the planning thread confirms both.
+
 | # | Ask (typed) | Answer (real result) | Voice |
 |---|---|---|---|
-| 1 | | The scan report, a finding with its template, the title over it | An accessibility report is useful when every finding names the template that causes it. Three skills get your coding agent there. |
-| 2 | Which template causes each finding? | The report: page, rule, Fluid template | The scan runs Playwright and axe-core on real pages and names the Fluid template behind every violation. |
-| 3 | Our accordion is nested divs. Fix it. | The template's diff; the accordion in the accessibility tree | The fix happens in that template: an accordion a screen reader announces as expandable, not a patch in the browser. |
-| 4 | Make navigation and filters accessible. | The patterns applied; the manual checklist | Navigation, filters, tables and language switchers come as accessible patterns, with a checklist for what only a person can verify. |
-| 5 | | The drafted accessibility statement; the clone line typing | WCAG 2.2 AA, traced to the source, with a drafted accessibility statement. Open source: clone the skills. |
+| 1 | | The focus ring after the fix, the title over it | An accessibility report is useful when every finding names the template that causes it. Three skills get your coding agent there. |
+| 2 | Which template causes each finding? | The report: 4 pages, 38 states, 0 axe violations, 127 template findings with file and line | The scan runs Playwright and axe-core on real pages and checks every template by file and line. |
+| 3 | Fix the missing focus styles. | Focus before and after on the image button; the CSS diff; 0 → 5.2:1 | The fix happens at the source: a clipped focus ring on image buttons now shows at five to one. |
+| 4 | What can only a person check? | The report's human-review checklist | And it lists what only a person can verify: alt texts, the keyboard, a screen reader. |
+| 5 | Draft the accessibility statement. | The drafted statement (German) | WCAG 2.2 AA, traced to the source, with a statement drafted in German for this site. |
+| 6 | | The clone line typing | Open source: clone the skills. |
 
 ### 4.6 `skills-code-migration`, at most 75 s
 
@@ -186,13 +191,15 @@ review. For: extension developers and agencies.
 Purpose: four skills let TYPO3 developers have a coding agent define content types, write records through the
 DataHandler, fix translations and tag news without breaking a relation. For: developers and integrators.
 
+**Final after the runs of 2026-12-05** (`films-f1-skill-runs.md`, round 2; built in `films/remake/skills-content-modelling.mjs`, report `films-f3-assembly.md`).
+
 | # | Ask (typed) | Answer (real result) | Voice |
 |---|---|---|---|
-| 1 | | The new teaser element in the editor's wizard, the title over it | New content types, imported records and translations, and not one broken relation: four skills for the data side of TYPO3 version 14. |
+| 1 | | The saved teaser in the page module, the title over it | New content types, imported records and translations, and not one broken relation: four skills for the data side of TYPO3 version 14. |
 | 2 | A teaser: headline, image and link. | The config file; the element in the wizard; filled in and saved | Ask for a teaser element. The agent defines it in one config file, and it is in the editor's wizard at once. |
-| 3 | Create [500] pages from this spreadsheet. | The page tree; the reference index check with no errors | [500] pages from a spreadsheet go through the DataHandler, so the reference index and the page tree stay right. |
-| 4 | Editors see raw label keys. | The XLIFF diff; the label on screen | It fixes labels and XLIFF files: no raw label key on screen, no duplicate ids after a merge. |
-| 5 | Tag our news archive. | The tags and the number of articles tagged | And it tags a news archive too large to tag by hand, article by article. |
+| 3 | Build a page tree from this spreadsheet. | 490 rows → 576 pages, 0 errors; the page tree; 0 stale page references | 576 pages from a spreadsheet go through the DataHandler, so the reference index and the page tree stay right. |
+| 4 | Editors see raw field names. | The form before and after; the XLIFF 2.0 diff; 0 duplicate ids | It fixes labels and XLIFF files: real labels instead of field names, and no duplicate ids. |
+| 5 | Tag our news archive. | 55 tags; 1,251 of 1,255 news tagged; the tags on a record | And it tags a news archive too large to tag by hand: 1,251 of 1,255 articles. |
 | 6 | | The clone line typing | Open source. Clone the skills, and help us improve them. |
 
 ### 4.8 `skills-design-system`, at most 75 s
@@ -200,13 +207,15 @@ DataHandler, fix translations and tag news without breaking a relation. For: dev
 Purpose: four skills let frontend developers have a coding agent turn a shadcn/ui design system into TYPO3 content
 elements, a style-guide page, a Vite build and v14-style icons. For: frontend developers.
 
+**Final after the runs of 2026-12-05** (`films-f1-skill-runs.md`, round 2; built in `films/remake/skills-design-system.mjs`, report `films-f3-assembly.md`).
+
 | # | Ask (typed) | Answer (real result) | Voice |
 |---|---|---|---|
-| 1 | | A page switching preset and going dark, the title over it | A design system only helps when it reaches the content elements. These four skills take it there. |
-| 2 | These elements have hard-coded colours. | The elements on tokens; the preset switched; dark mode | shadcn/ui presets become Fluid content elements on semantic tokens. Switch the preset or go dark: every element follows. |
-| 3 | Build a style guide for this site. | The page; design.md, tokens.json, the PDF | The agent builds a living style-guide page in your site, with design.md, tokens.json and a one-page PDF. |
-| 4 | Set up the frontend build. | The Vite build's output, one entry per element | It sets up Vite for the sitepackage, because TYPO3 version 14 no longer bundles frontend assets itself. |
-| 5 | Our module icon vanishes in dark mode. | The icons before and after, light and dark | And it redraws extension icons in the version 14 line style, visible in light and in dark mode. |
+| 1 | | The generated style guide, the title over it | A design system only helps when it reaches the content elements. These four skills take it there. |
+| 2 | Do our elements use hard-coded colours? | The colour scan: 244 elements, 0 raw colours; the preset clip after the reseed | All 244 elements run on semantic tokens, not one raw colour. Switch the preset or go dark: every element follows. |
+| 3 | Build a style guide for this site. | The page; design.md, tokens.json, the one-page PDF; the token audit | The agent builds a living style-guide page in your site, with design.md, tokens.json and a one-page PDF. |
+| 4 | Set up the frontend build. | The Vite build's output; the page loading the built files | It sets up Vite for the sitepackage, because TYPO3 version 14 no longer bundles frontend assets itself. |
+| 5 | Our extension icon ignores dark mode. | The site package icon before and after, light and dark; the check FAIL → PASS | And it redraws extension icons in the version 14 line style, visible in light and in dark mode. |
 | 6 | | The clone line typing | Open source. Clone the skills, and help us improve them. |
 
 ### 4.9 `skills-editor-experience`, at most 75 s
@@ -214,13 +223,15 @@ elements, a style-guide page, a Vite build and v14-style icons. For: frontend de
 Purpose: four skills let integrators have a coding agent set up on-page editing, workspaces, record views and
 CKEditor 5, so editors work on the page instead of in forms. For: integrators.
 
+**Final after the runs of 2026-12-05** (`films-f1-skill-runs.md`, round 2; built in `films/remake/skills-editor-experience.mjs`, report `films-f3-assembly.md`).
+
 | # | Ask (typed) | Answer (real result) | Voice |
 |---|---|---|---|
-| 1 | | A headline typed on the page in the Visual Editor, the title over it | Editors want to click into the page and type. Four skills let your coding agent set that up in TYPO3 version 14. |
+| 1 | | The headline typed on the page in the Visual Editor, the title over it | Editors want to click into the page and type. Four skills let your coding agent set that up in TYPO3 version 14. |
 | 2 | Editors want to type on the page. | The template's change; click, type, save; the record updated | Templates are prepared for the Visual Editor: click the headline, type, save. The record is updated. |
-| 3 | Prepare content for a launch date. | A workspace: changed, reviewed, published | Content is prepared in a workspace, reviewed and published, with the traps named: previews, and images that lose their references. |
-| 4 | The Records module is a plain table. | Grid, timeline, catalogue | Records appear as a grid, a timeline or a catalogue, set in TSconfig, with nothing in the core patched. |
-| 5 | Migrate our CKEditor 4 plugin. | The preset; the plugin in the editor | And the rich-text editor gets its presets and plugins, including a plan for plugins written for CKEditor 4. |
+| 3 | Prepare content for a launch date. | A workspace: changed, ready to publish, published at the launch date | Content is prepared in a workspace, reviewed, and published on its launch date. |
+| 4 | The Records module is a plain table. | Grid, compact and teaser views | Records appear as cards, compact rows or teasers, set in TSconfig, with nothing in the core patched. |
+| 5 | Add a timestamp button to the editor. | The preset; the button in the editor; saved | And the rich-text editor gets its own preset and plugins: here a button that inserts the time. |
 | 6 | | The clone line typing | Open source. Clone the skills, and help us improve them. |
 
 ### 4.10 `skills-proven-site-upgrade`, at most 75 s
@@ -256,13 +267,15 @@ documentation, Core patches and a supply-chain check. For: extension authors.
 Purpose: four skills let developers have a coding agent make a TYPO3 site findable by search engines, by its own
 Solr search and by browser agents. For: developers.
 
+**Final after the runs of 2026-12-05** (`films-f1-skill-runs.md`, round 2; built in `films/remake/skills-search-seo-agents.mjs`, report `films-f3-assembly.md`).
+
 | # | Ask (typed) | Answer (real result) | Voice |
 |---|---|---|---|
-| 1 | | A page, its structured data, its search result, the title over it | A site has to be found three ways now: by search engines, by its own search and by AI agents. Four skills cover all three. |
-| 2 | Google mixes up our language versions. | hreflang and canonical tags before and after; the sitemap | For search engines: sitemaps, canonical URLs, hreflang and meta tags, starting where the symptom shows. |
-| 3 | Add structured data to the product pages. | The JSON-LD built from the record; the validation without errors | Structured data is built from the records that render the page. The validator finds no errors. |
-| 4 | The search finds nothing since yesterday. | The index queue, the fix, the result list | For your own search: Apache Solr, from indexing and facets to a queue that is stuck. |
-| 5 | Let agents use our contact form. | The tool definitions; the form filled, the consent box empty | For agents: search, navigation and forms become typed WebMCP tools. An agent fills the form; a person sends it. |
+| 1 | | The JSON-LD next to its record, the title over it | A site has to be found three ways now: by search engines, by its own search and by AI agents. Four skills cover all three. |
+| 2 | Check our language versions for Google. | canonical and hreflang of both versions; the sitemap | For search engines: sitemaps, canonical URLs, hreflang and meta tags, starting where the symptom shows. |
+| 3 | Add structured data to the news pages. | The record, its JSON-LD, the schema check: 1 error, fixed, 0 | Structured data is built from the records that render the page. The schema check found one error; now none. |
+| 4 | Why does the search miss new pages? | The queue: 115 pages never indexed; the workers' last runs | For your own search: Apache Solr, from indexing and facets to finding why a queue is stuck. |
+| 5 | Let agents use our contact form. | The tool definition in Chrome; the form filled, consent empty, nothing sent | For agents: forms become typed WebMCP tools. Chrome runs the tool and fills the form; a person sends it. |
 | 6 | | The clone line typing | Open source. Clone the skills, and help us improve them. |
 
 ### 4.13 `skills-security-operations`, at most 75 s
@@ -270,13 +283,15 @@ Solr search and by browser agents. For: developers.
 Purpose: four skills let administrators have a coding agent harden an installation, set editor rights, plan
 Scheduler jobs and score the project against a standard. For: administrators and operators.
 
+**Final after the runs of 2026-12-05** (`films-f1-skill-runs.md`, round 2; built in `films/remake/skills-security-operations.mjs`, report `films-f3-assembly.md`).
+
 | # | Ask (typed) | Answer (real result) | Voice |
 |---|---|---|---|
-| 1 | | The rights audit's findings in the backend, the title over it | Editors with exactly the rights they need, on an installation that is hardened and runs the right jobs: four skills for operators. |
-| 2 | Harden this installation before go-live. | The findings fixed: trusted hosts, CSP, a query with bound values | The agent hardens TYPO3 version 14: trusted hosts, the Install Tool, two-factor sign-in, a content security policy, queries with bound values. |
-| 3 | Audit our editor groups. | The audit of the lab: its groups and findings | It audits editor groups and rights. Our own lab fails: [three] groups, no leaves, [56] findings. |
-| 4 | Which Scheduler jobs are we missing? | The task list: missing, late, repaired | It finds Scheduler jobs that are missing, late or ungrouped, and repairs task rows a version 14 update left without a type. |
-| 5 | Score this project. | The score against the standard, per section | And it scores the whole project, Docker and Compose included, against a gold standard. |
+| 1 | | The rights audit's findings, the title over it | Editors with exactly the rights they need, on an installation that is hardened and runs the right jobs: four skills for operators. |
+| 2 | Harden this installation before go-live. | The checks 6 of 13 → 0; trusted hosts, two-factor, CSP; 5 queries with bound values | The agent hardens TYPO3 version 14: trusted hosts, two-factor sign-in, a content security policy, queries with bound values. |
+| 3 | Audit our editor groups. | The audit of the lab: 3 groups, 0 leaves, 56 findings | It audits editor groups and rights. Our own lab fails: three groups, no leaves, 56 findings. |
+| 4 | Which Scheduler jobs are we missing? | The task list: 8 late, 7 ungrouped, 3 baseline tasks missing | It finds Scheduler jobs that are missing, late or ungrouped: in our lab, eight late and seven without a group. |
+| 5 | Score this project. | 40 %, 41 rules failing, per section | And it scores the project against a gold standard: our DDEV lab reaches forty percent. |
 | 6 | | The clone line typing | Open source. Clone the skills, and help us improve them. |
 
 Capture note: the film's current still of the Users module (49–57 s) shows "Landing Pages" and "Content
@@ -382,6 +397,19 @@ at 30 px or more.
 **Close (R6).** At most 4 s. The install or clone line types in the centre of the stage (monospace 40 px), the
 address appears under it, the voice says where to get it. The film ends 0.3 s after the last word; the audio
 fades over 200 ms. No silent hold.
+
+**What a person would look at.** The audit's second finding was that five skill films never left a dark stage;
+a film of terminals only repeats it. So:
+
+- The opening picture is a page or an application, never a terminal or code.
+- At least two beats of a film show a page or an application as their answer or as the first picture of their
+  answer: the page a visitor sees, the form an editor fills, the report as a rendered document. The terminal that
+  produced it may follow as the second picture.
+- No more than two beats in a row whose pictures are all terminals.
+- In a terminal the command is the quiet part (24 px, dimmed) and the result the loud part (30 px or more). A
+  command longer than two lines shows its first line and an ellipsis line; the whole command is in the transcript.
+- Addresses are shown as they are. The lab's local DDEV host name is not a secret; a command or an output is
+  never rewritten with a placeholder, because then it is no longer what ran.
 
 **Length (R4).** Every film specification carries `maxSeconds`; the render fails above it.
 
