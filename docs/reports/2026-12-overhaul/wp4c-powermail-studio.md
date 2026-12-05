@@ -21,21 +21,19 @@ list the places as links; the module's menu icon is larger and whiter than its n
   page title above the form, and under each page "<" (not on the first) and ">" (not on the last), with
   the page validated before going on.
 
-The sentence under the tabs, from that (English / German):
+The text under the tabs, from that: two short sentences, with Powermail's option in the words its
+FlexForm shows the user (English from `locallang_db.xlf`, German from the installed language pack), and
+how this form is shown on its own line (English / German):
 
-> A form consists of form pages. Visitors see each form page as a section with its heading, one below the
-> other. When the content element that shows the form has "Do you want to split each page (step by
-> step)?" switched on (tab "Main Settings"), they see one form page at a time, with a button for each form
-> page at the top and buttons to go back and forward below it.
+> A form consists of form pages. Visitors see them one below the other, or one at a time when "Do you
+> want to split each page (step by step)?" is switched on in the content element.
 
-> Ein Formular besteht aus Formularseiten. Besucherinnen und Besucher sehen jede Formularseite als
-> Abschnitt mit ihrer Überschrift, eine unter der anderen. Ist im Inhaltselement, das das Formular zeigt,
-> „Mehrschrittformular aktivieren (Schritt für Schritt)“ eingeschaltet (Reiter „Einstellungen“), sehen sie
-> eine Formularseite nach der anderen, oben eine Schaltfläche je Formularseite und darunter Schaltflächen
-> zum Zurück- und Weitergehen.
+> Ein Formular besteht aus Formularseiten. Besucherinnen und Besucher sehen sie untereinander oder einzeln
+> nacheinander, wenn im Inhaltselement „Mehrschrittformular aktivieren (Schritt für Schritt)“ eingeschaltet
+> ist.
 
-For this form it adds what the module can tell: the reader now reads `moresteps` from every plugin's
-FlexForm (`FormRepository::stepsFromFlexForm()`), so the sentence ends with "This form is shown as steps
+For this form a second line says what the module can tell: the reader reads `moresteps` from every
+plugin's FlexForm (`FormRepository::stepsFromFlexForm()`): "This form is shown as steps
 everywhere it is used." / "… on 2 of the 4 content elements that show it, elsewhere one form page below the
 other." / "Wherever this form is used, its form pages are shown one below the other." The TypoScript
 constant is not looked at (a site-wide default the plugin's FlexForm normally sets).
@@ -71,10 +69,18 @@ constant is not looked at (a site-wide default the plugin's FlexForm normally se
   new tab. No "(4 pages)" grouping there.
 - **Overview**: still compact; a title several pages share is a `<details>` disclosure, "Element Library
   (4 pages)", that opens those pages with the same links and paths.
-- **"12 mails received"** links to Powermail's mail list (`powermail_list`, `id` = the folder that holds
-  most of the form's mails) when there are mails, the user may open that module and that folder; otherwise
-  plain text. Not built: Powermail's own form filter inside that list (its Extbase argument namespace could
-  not be confirmed without mails in the lab; the folder is the reliable part).
+- **"12 mails received"** links to Powermail's mail list filtered to this form, when there are mails and the
+  user may open that module and the folder: `powermail_list?id=<folder>&filter[form]=<form>`. Read in the
+  code, not tried: in TYPO3 14.3 an Extbase backend module takes its arguments without a namespace
+  (`Extbase\Mvc\Web\RequestBuilder`, `$useArgumentsWithoutNamespace` for an `ExtbaseModule`), Powermail's
+  `ModuleController` reads them with `$this->request->getArguments()`, and
+  `MailRepository::getConstraintsForFindAllInPid()` turns `filter[form]` into `equals('form', …)`; `id` is
+  the folder that holds most of the form's mails. The journey checks the URL's shape (path
+  `/module/powermail/list`, `id`, `filter[form]`).
+- **Folders have no frontend link.** The lab's four "Element Library" pages are folders (`doktype` 254);
+  the first journey run after the reseed followed the view link of one and got 404. The reader now gives a
+  frontend address only for pages the frontend shows (not folders, spacers, the recycler), as TYPO3's own
+  "View" button does; functional test `aFolderHasNoFrontendAddress`.
 
 ### F.4 The module's icon
 
@@ -93,6 +99,69 @@ with fields, and nothing in this lab uses it (the Task Center left the core in v
 `currentColor` and the accent variable, so the menu gives it the size and tone of its neighbours in light
 and dark. `Extension.svg` is the same SVG. The overview's rows keep `content-form` (they are form
 records), the document header's title shows the module icon.
+
+### F.5 The two intermittent failures, found and fixed
+
+Ten journey runs in a row before the fixes all passed, so repetition alone did not catch them. Two stress
+tests did, each run through `Build/e2e.sh` (the same one-run admins; new switch `E2E_ONLY=<file>`) while a
+second process crawled the frontend as the other workers did.
+
+**1. Saved mail defaults read back as the old ones** (the reseed worker's failure:
+`tests/powermail-studio-e2e.log`, line 167, "Saved" in the band, then `list` returned the empty defaults).
+Stress test: 60 rounds of save → list → refuse `forms@`. Before the fix, rounds 18, 21 and 30 saved with 200
+and the very next `list` returned the previous round's address. Cause: TYPO3 keeps the resolved site
+configuration in the `core` cache entry `sites-configuration` and never compares it with the file. A write
+flushes it, but a request that read the old `settings.yaml` just before the write stores the old
+configuration again just after the flush; every request after that reads stale settings. The core's own
+settings writer has the same window. Fix:
+- `SiteSettingsReader`: the module reads its settings from the file (`getUncachedSettings()`), never from the
+  cached site; if the cached configuration disagrees, it has it rebuilt (heals the frontend too).
+- `SiteConfigurationCache::refresh()`: after a write, only `sites-configuration` is removed and rebuilt from
+  the files at once (instead of flushing all of `core`), which makes the window as short as it gets.
+- Functional test `aStaleSiteConfigurationCacheIsNotBelievedAndHeals` builds the stale state on purpose.
+- After the fix: 60 rounds under crawl, **0** stale reads, **0** wrong answers to `forms@` (all 400).
+
+**2. The preview without its robots header.** Stress test: 120 preview requests, the mail defaults written
+every second round. Before the fix, round 3 (the first request after a write) answered **500** with TYPO3's
+exception page — an exception page is made outside the middleware chain, so it carries none of the guard's
+headers. The log (`sys_log`, 18:38) names it: `FormPersistenceManager::__construct(): Argument #3
+($eventDispatcher) must be of type EventDispatcherInterface, TYPO3\CMS\Adminpanel\Service\EventDispatcher
+given`, thrown in `Bootstrap::init()` → `TcaSchemaFactory::rebuild()` → `FlexFormTools` → EXT:form's
+`DataStructureIdentifierListener`. Cause: the module flushed the whole `core` cache on every settings write
+(as `SiteSettingsService::writeSettings()` does), so the next request rebuilt the TCA schema from cold, and
+that cold bootstrap fails in this lab for a request of a logged-in administrator (the admin panel's event
+dispatcher; it does extend the core's, so the TypeError itself is a TYPO3/lab bootstrap problem worth a
+look on its own). Fix: the targeted refresh above leaves the TCA schema cache alone. After the fix: 120
+requests, 60 writes, **0** anomalies, no new `FormPersistenceManager` error in `sys_log`.
+
+**What I could not show**: the case recorded in round 2 as "the server accepted `forms@`" (200 instead of
+400). That assertion did not yet print the response, and in 60 refusals of the stress run after the fix and 20
+journey runs every answer was 400 with the field named. A 200 is not possible from `settingsSaveAction()`
+for that input; the likeliest explanation is a non-JSON 200 page from the same cache window (the stress
+test's first run saw 503s and 500s from the web server under load). The assertion now prints status,
+content type and body, so a recurrence names itself.
+
+### F.6 Tests, journey and screenshots (final state of this round)
+
+| Gate | Result |
+|---|---|
+| Package unit | **142 OK** (860 assertions) |
+| Functional (SQLite) | **38 OK** (291 assertions; 5 deprecations from Powermail, as before): + places with path, language, frontend address, step setting and access; mails with folder and access, and without access for an editor; a folder has no frontend address; the stale site configuration is not believed and heals |
+| PHPStan (lab and standalone) | **0 errors** |
+| JS unit (`node --test`) | **56 pass**: + the two words never mixed (interface and server labels, English and German), page sitePagesOf |
+| Browser harness (axe WCAG 2.2 A/AA) | **13 pass**: + form pages (header, count, icon, keyboard move with undo, model lines, sketch blocks and step buttons, add/empty/remove), "Used on" (rows, links, path, languages, view link, no link without access, mails link to the folder filtered by form), the overview disclosure |
+| Backend journey `Build/e2e.sh` | **10 of 10 valid runs pass** after the fixes (an 11th, run 1 of the series, was spoiled by my own edit of `e2e.sh` while it ran: Bash read the changed file mid-run); before the fixes 10 of 10 had passed too, the failures needed load. Covers this round: form pages in English and German, the places list and the overview disclosure on the lab form used on most pages (looked up, no stored uids), a viewable page's frontend link answering below 400, the mail link's URL shape, the module menu icon. No one-run user, no test form and no change to `settings.yaml` left after any run. |
+| Stress, mail defaults (60 rounds, crawl) | before the fix 3 stale reads; after **0** |
+| Stress, preview (120 requests, 60 writes, crawl) | before the fix one 500 (cold bootstrap); after **0** |
+| Manual (render-guides) | 8 pages, **0 warnings** |
+| `composer validate --strict` (package) | valid |
+| Lab unit suite | 478 tests, **6 failures, none in Powermail Studio**: all in `site_package`'s developer-tools translation memory (`DeveloperToolsPayloadTest`, `TranslationMemoryFilesTest`), files another worker has uncommitted changes in right now |
+
+Screenshots (`img-powermail-studio/`), all from this round's journey: `editor-build.png`, `editor-form-pages-german.png`,
+`editor-used-on.png`, `german-overview.png`, `german-editor.png`, `german-settings.png`, `module-menu-light.png`,
+`module-menu-dark.png` (Powermail Studio between Preview and Skills, same size and tone as its neighbours), and the
+overview, new-form, logic, delivery and settings images of the earlier rounds taken anew. The manual's
+`Documentation/Images/` took the ones it uses, `EditorUsedOn.png` new.
 
 ## R. Release preparation (2026-12-05, third round)
 
@@ -472,13 +541,19 @@ Taken by the journey (`SCREENSHOTS=…`), window 1600 or 1100 wide, the module b
   open editor keeps it fresh, so the overview's "… is editing" means someone has the form open now.
 - In a narrow module the overview folds columns under the form's name instead of hiding its row
   actions.
+- A form's parts are called "form pages" ("Formularseiten") and never just "pages"; the editor shows each
+  as a block with its number, heading and fields, explains in two sentences how Powermail shows them, and
+  lists the pages of the site that show a form as links (page module, frontend), with their path.
+- Saved site settings are no longer read back stale while other requests rebuild the site configuration,
+  and a settings save no longer flushes TYPO3's whole core cache.
+- The module menu uses TYPO3's `module-taskcenter` icon.
 ```
 
 ## 9. Open points for the owner
 
 1. **`ReseedHistorySwitch.php:26`** in `site_package` still says "Form Studio" in a comment — another
    worker's area; change it with their next commit, or leave it as history.
-2. **German labels** for the new strings (band, tools, DocHeader buttons, server messages) are missing.
+2. **German labels**: done in the third round (257 interface words, then 274; every label file loaded by the core in a test).
 3. **Locks shown in the overview**: done in the second round (section 0). The two old locks on forms 07 and
    10 expire on their own.
 4. **`SettingsFile` vs. Site Management**: once someone saves the site in Site Management → Settings, TYPO3
@@ -489,3 +564,12 @@ Taken by the journey (`SCREENSHOTS=…`), window 1600 or 1100 wide, the module b
 6. The repository `github.com/dirnbauer/typo3-powermail-studio` and the directory rename
    `packages/webcon_forms` → `packages/powermail_studio` wait for the first push, as planned; the CI question
    of WP4 §8.1 (path repository in CI) is unchanged.
+7. **Cold bootstrap with the admin panel (fourth round).** After a full flush of the `core` cache, the first
+   request of a logged-in administrator can fail in `TcaSchemaFactory::rebuild()` with EXT:form's
+   `FormPersistenceManager` receiving the admin panel's event dispatcher (`sys_log` 18:38). Powermail Studio no
+   longer causes such flushes; any other full flush (cache:flush, the core's settings writer, other workers)
+   can still hit it. Worth a look outside this module (admin panel + EXT:form on TYPO3 14.3.12).
+8. **German language titles**: "Used on" shows a language's title as the site configuration names it
+   ("German", "Chinese (Simplified)"), also for a German user.
+9. **Mail link**: Powermail's list filters by the form's default-language uid; mails of a translated form
+   (own uid) are counted in "12 mails received" but not shown by that filter.
