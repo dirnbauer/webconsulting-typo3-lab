@@ -1,0 +1,6 @@
+$ grep -rcE "configurePlugin\(|addPlugin\(|'list_type'" packages/*/ext_localconf.php packages/*/ext_tables.php packages/*/Configuration/TCA/Overrides/*.php  (non-zero only)
+packages/femanager/ext_localconf.php:1
+packages/powermail_cond/ext_localconf.php:1
+packages/solr/ext_localconf.php:4
+packages/powermail/ext_localconf.php:5
+packages/news/ext_localconf.php:9

@@ -1,0 +1,42 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>How long will the upgrade to 14 take?</title><style>
+:root { --bg:#f6f7f9; --panel:#ffffff; --ink:#14171c; --muted:#5b6472; --line:#d9dde3;
+  --ok:#0f7b3f; --bad:#b4231b; --warn:#9a5b00; --add:#e7f6ec; --del:#fbe9e8; --accent:#2c5cc5; }
+* { box-sizing:border-box; }
+html,body { margin:0; width:1536px; height:864px; overflow:hidden; background:var(--bg); color:var(--ink);
+  font-family:"Inter","Helvetica Neue",Arial,sans-serif; }
+.frame { position:absolute; inset:24px 28px; display:flex; flex-direction:column; gap:14px; }
+.bar { display:flex; align-items:baseline; gap:16px; }
+.bar h1 { margin:0; font-size:30px; font-weight:650; letter-spacing:-0.01em; }
+.bar .where { font-size:19px; color:var(--muted); font-family:"JetBrains Mono","SF Mono",Menlo,monospace; }
+.panel { background:var(--panel); border:1px solid var(--line); border-radius:12px; overflow:hidden; flex:1; display:flex; flex-direction:column; }
+.panel .head { padding:10px 16px; border-bottom:1px solid var(--line); font-size:17px; color:var(--muted);
+  font-family:"JetBrains Mono","SF Mono",Menlo,monospace; display:flex; gap:10px; align-items:center; }
+.dots { display:inline-flex; gap:6px; } .dots i { width:12px; height:12px; border-radius:50%; background:#d0d4da; display:block; }
+pre { margin:0; padding:14px 18px; font-family:"JetBrains Mono","SF Mono",Menlo,monospace; font-size:21px; line-height:1.38;
+  white-space:pre; overflow:hidden; }
+pre .cmd { color:var(--accent); font-weight:600; }
+pre .ok { color:var(--ok); } pre .bad { color:var(--bad); font-weight:600; } pre .warn { color:var(--warn); }
+pre .add { background:var(--add); display:inline-block; width:100%; } pre .del { background:var(--del); display:inline-block; width:100%; }
+pre .hunk { color:var(--muted); }
+.gap { display:block; margin:4px 0; padding:2px 10px; font-family:"Inter",Arial,sans-serif; font-size:15px; color:var(--muted);
+  background:repeating-linear-gradient(135deg,#eef0f3 0 8px,#f6f7f9 8px 16px); border-radius:6px; width:max-content; }
+table { border-collapse:collapse; width:100%; font-size:22px; }
+th, td { text-align:left; padding:9px 16px; border-bottom:1px solid var(--line); vertical-align:top; }
+th { font-size:16px; text-transform:uppercase; letter-spacing:.06em; color:var(--muted); font-weight:600; }
+td.num { text-align:right; font-variant-numeric:tabular-nums; font-weight:650; }
+td.mono, span.mono { font-family:"JetBrains Mono","SF Mono",Menlo,monospace; font-size:19px; }
+.pill { display:inline-block; padding:2px 10px; border-radius:999px; font-size:16px; font-weight:650; }
+.pill.bad { background:var(--del); color:var(--bad); } .pill.ok { background:var(--add); color:var(--ok); } .pill.warn { background:#fdf1dc; color:var(--warn); }
+.cols { display:flex; gap:14px; flex:1; min-height:0; } .cols > .panel { flex:1; }
+.big { font-size:64px; font-weight:700; letter-spacing:-0.02em; }
+.note { font-size:15px; color:var(--muted); }
+#focus { outline:0; }
+</style></head><body><div class="frame"><div class="bar"><h1>How long will the upgrade to 14 take?</h1><span class="where">one row per extension: category, risk, hours</span></div><div class="panel"><div class="head"><span class="dots"><i></i><i></i><i></i></span>film-upgrade-demo · TYPO3 13.4.40 → 14.3 · typo3-upgrade-effort-model, phases 1 to 6</div><pre><span class="cmd">$ python3 scripts/estimate.py</span>
+<span id="focus" style="display:inline-block;width:100%">Extension                                        Installed  Target                                 Category                     Risk       Hours
+27 TYPO3 system extensions                       13.4.40    14.3.12                                TYPO3 Core                   low       0–0 h
+bk2k/bootstrap-package                           15.0.4     16.0.1 (^13.4 || ^14.3)                Public third-party (active)  low       0–4 h
+typo3/cms-introduction                           4.7.0      none stable; 5.0.x-dev (^13.4 || ^14.3) Public third-party (stale)   medium    2–4 h
+Project (site config, 3 sys_template records)    -          -                                      Project ops                  low     0.5–1 h
+Total (calibration 1.0; Phase 4 found no trigger, so no multiplier applies)                                                            2.5–9 h
+</span>exit=0
+</pre></div><div class="note">Inputs: composer.lock (2 extensions, 27 system extensions), Packagist constraints, no custom code (raw/01-03). Calibration-free: the model has no team history here.</div></div></body></html>

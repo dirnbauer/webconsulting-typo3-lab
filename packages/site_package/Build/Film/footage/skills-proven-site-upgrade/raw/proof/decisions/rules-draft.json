@@ -1,0 +1,196 @@
+{
+  "schema": "typo3-upgrade-run/declared-changes@1",
+  "changes": [
+    {
+      "id": "DC-001",
+      "stage": "dom",
+      "before": "Icons/favicon\\.ico\"",
+      "after": "Icons/favicon.ico?1788945567\"",
+      "reason": "TYPO3 14 adds the file's modification time to the favicon URL"
+    },
+    {
+      "id": "DC-002",
+      "stage": "dom",
+      "before": "<meta http-equiv=\"x-ua-compatible\" content=\"IE=edge\">",
+      "after": "",
+      "reason": "Bootstrap Package 16 no longer renders the x-ua-compatible meta tag"
+    },
+    {
+      "id": "DC-003",
+      "stage": "dom",
+      "before": "<link rel=\"stylesheet\" href=\"/typo3temp/assets/bootstrappackage/fonts/[0-9a-f]+/webfont\\.css\\?<V>\" media=\"all\">",
+      "after": "<link rel=\"stylesheet\" href=\"/typo3temp/assets/bootstrappackage/fonts/104afe195dcf1614dcc3cb011cf2b8a908cfc25a/webfont.css?<V>\" media=\"all\" disablecompression=\"1\" excludefromconcatenation=\"1\"><link rel=\"stylesheet\" href=\"/_assets/9b80d86a98af3ecc38aabe297d2c3695/Fonts/bootstrappackageicon.min.css?<V>\" media=\"all\"><link rel=\"stylesheet\" href=\"/typo3temp/assets/bootstrappackage/css/theme-84039e2d7c2a80d9ec302a68f4e73d29ff4b03830c56643633c2f9cc9127e33d.css?<V>\" media=\"all\">",
+      "reason": "Bootstrap Package 16 ships a new font CSS and its icon and theme CSS as separate files"
+    },
+    {
+      "id": "DC-009",
+      "stage": "dom",
+      "before": "<link rel=\"stylesheet\" href=\"/typo3temp/assets/compressed/merged-[0-9a-f]+-<H>\\.css\\?<V>\" media=\"all\">",
+      "after": "",
+      "reason": "TYPO3 14 removed CSS concatenation (#108055): the merged files are gone"
+    },
+    {
+      "id": "DC-010",
+      "stage": "dom",
+      "before": "<link rel=\"stylesheet\" href=\"/typo3temp/assets/compressed/([0-9a-f]{32})-<H>\\.css\\?<V>\" media=\"all\">",
+      "after": "<link rel=\"stylesheet\" href=\"/typo3temp/assets/css/$1.css?<V>\" media=\"all\">",
+      "reason": "TYPO3 14 removed CSS compression (#108055): page CSS is served from typo3temp/assets/css"
+    },
+    {
+      "id": "DC-004",
+      "stage": "dom",
+      "before": "<script src=\"/typo3temp/assets/compressed/merged-[0-9a-f]+-<H>\\.js\\?<V>\"></script>",
+      "after": "<script src=\"/_assets/9b80d86a98af3ecc38aabe297d2c3695/Contrib/popper-core/popper.min.js?<V>\"></script><script src=\"/_assets/9b80d86a98af3ecc38aabe297d2c3695/Contrib/bootstrap5/js/bootstrap.min.js?<V>\"></script><script src=\"/_assets/9b80d86a98af3ecc38aabe297d2c3695/Contrib/cookieconsent/cookieconsent.min.js?<V>\"></script><script src=\"/_assets/9b80d86a98af3ecc38aabe297d2c3695/JavaScript/Dist/bootstrap.cookieconsent.min.js?<V>\"></script><script src=\"/_assets/9b80d86a98af3ecc38aabe297d2c3695/Contrib/photoswipe/photoswipe.umd.min.js?<V>\"></script><script src=\"/_assets/9b80d86a98af3ecc38aabe297d2c3695/Contrib/photoswipe/photoswipe-lightbox.umd.min.js?<V>\"></script><script src=\"/_assets/9b80d86a98af3ecc38aabe297d2c3695/Contrib/photoswipe/photoswipe-dynamic-caption-plugin.umd.min.js?<V>\"></script><script src=\"/_assets/9b80d86a98af3ecc38aabe297d2c3695/JavaScript/Dist/bootstrap.accordion.min.js?<V>\"></script><script src=\"/_assets/9b80d86a98af3ecc38aabe297d2c3695/JavaScript/Dist/bootstrap.popover.min.js?<V>\"></script><script src=\"/_assets/9b80d86a98af3ecc38aabe297d2c3695/JavaScript/Dist/bootstrap.stickyheader.min.js?<V>\"></script><script src=\"/_assets/9b80d86a98af3ecc38aabe297d2c3695/JavaScript/Dist/bootstrap.smoothscroll.min.js?<V>\"></script><script src=\"/_assets/9b80d86a98af3ecc38aabe297d2c3695/JavaScript/Dist/bootstrap.lightbox.min.js?<V>\"></script><script src=\"/_assets/9b80d86a98af3ecc38aabe297d2c3695/JavaScript/Dist/bootstrap.navbar.min.js?<V>\"></script>",
+      "reason": "TYPO3 14 removed JavaScript concatenation (#108055); Bootstrap Package 16 loads its scripts as separate files"
+    },
+    {
+      "id": "DC-005",
+      "stage": "dom",
+      "before": "rel=\"noreferrer noopener\"",
+      "after": "rel=\"noopener\"",
+      "reason": "TYPO3 14 typolink renders rel=noopener without noreferrer for external links"
+    },
+    {
+      "id": "DC-006",
+      "stage": "dom",
+      "before": "data-cookieconsent-value=\"0\"",
+      "after": "data-cookieconsent-value=\"\"",
+      "reason": "Bootstrap Package 16 site settings render false cookie-consent options as an empty value instead of 0"
+    },
+    {
+      "id": "DC-007",
+      "stage": "dom",
+      "before": "<ul class=\"sociallinks-list\">[\\s\\S]*?</ul>",
+      "after": "<ul class=\"sociallinks-list\"><li class=\"sociallinks-item sociallinks-item-youtube\" title=\"YouTube\"><a class=\"sociallinks-link sociallinks-link-youtube\" href=\"https://www.youtube.com/user/typo3\" title=\"YouTube\" rel=\"noopener\" target=\"_blank\"><span class=\"sociallinks-link-icon bootstrappackageicon bootstrappackageicon-youtube\" aria-hidden=\"true\"></span><span class=\"sociallinks-link-label\">YouTube</span></a></li><li class=\"sociallinks-item sociallinks-item-github\" title=\"GitHub\"><a class=\"sociallinks-link sociallinks-link-github\" href=\"https://github.com/TYPO3/typo3\" title=\"GitHub\" rel=\"noopener\" target=\"_blank\"><span class=\"sociallinks-link-icon bootstrappackageicon bootstrappackageicon-github\" aria-hidden=\"true\"></span><span class=\"sociallinks-link-label\">GitHub</span></a></li><li class=\"sociallinks-item sociallinks-item-x\" title=\"X\"><a class=\"sociallinks-link sociallinks-link-x\" href=\"https://x.com/typo3\" title=\"X\" rel=\"noopener\" target=\"_blank\"><span class=\"sociallinks-link-icon bootstrappackageicon bootstrappackageicon-x\" aria-hidden=\"true\"></span><span class=\"sociallinks-link-label\">X</span></a></li><li class=\"sociallinks-item sociallinks-item-facebook\" title=\"Facebook\"><a class=\"sociallinks-link sociallinks-link-facebook\" href=\"https://www.facebook.com/typo3/\" title=\"Facebook\" rel=\"noopener\" target=\"_blank\"><span class=\"sociallinks-link-icon bootstrappackageicon bootstrappackageicon-facebook\" aria-hidden=\"true\"></span><span class=\"sociallinks-link-label\">Facebook</span></a></li></ul>",
+      "reason": "Bootstrap Package 16 renders the social channels in its own order (YouTube, GitHub, X, Facebook)"
+    },
+    {
+      "id": "DC-008",
+      "stage": "dom",
+      "before": "(<div class=\"frame-inner\">)(<div class=\"footer-info-section\">)",
+      "after": "$1<div class=\"footer-menu-section footer-menu-section-has-navigation\"><div class=\"footer-navigation\"></div></div>$2",
+      "reason": "Bootstrap Package 16 adds an (empty) footer navigation section to the footer"
+    },
+    {
+      "id": "DC-011",
+      "stage": "dom",
+      "before": "<link rel=\"(?:prev|next)\" href=\"[^\"]*\">",
+      "after": "",
+      "reason": "Bootstrap Package 16 no longer renders rel=prev and rel=next links in the head"
+    },
+    {
+      "id": "DC-012",
+      "stage": "dom",
+      "before": " data-lightbox-alt=\"\"",
+      "after": "",
+      "reason": "Bootstrap Package 16 no longer renders an empty data-lightbox-alt attribute"
+    },
+    {
+      "id": "DC-013",
+      "stage": "dom",
+      "before": "allowfullscreen class=\"embed-responsive-item\"",
+      "after": "allowfullscreen referrerpolicy=\"strict-origin-when-cross-origin\" class=\"embed-responsive-item\"",
+      "reason": "TYPO3 14 adds referrerpolicy=strict-origin-when-cross-origin to YouTube iframes"
+    },
+    {
+      "id": "DC-021",
+      "stage": "dom",
+      "before": "class=\"embed-responsive-item\" allowfullscreen>",
+      "after": "class=\"embed-responsive-item\" referrerpolicy=\"strict-origin-when-cross-origin\" allowfullscreen>",
+      "reason": "TYPO3 14 adds referrerpolicy=strict-origin-when-cross-origin to external media iframes"
+    },
+    {
+      "id": "DC-014",
+      "stage": "dom",
+      "before": "<style nonce=\"<N>\">(#(?:carousel|frame)-backgroundimage[\\s\\S]*?)</style>([\\s\\S]*)</body>",
+      "after": "$2<style>$1</style></body>",
+      "reason": "Bootstrap Package 16 moves each background-image CSS block (carousel slides and frames), unchanged, from the element to the end of the body (one rule per block)"
+    },
+    {
+      "id": "DC-015",
+      "stage": "dom",
+      "before": "<style nonce=\"<N>\">(#(?:carousel|frame)-backgroundimage[\\s\\S]*?)</style>([\\s\\S]*)</body>",
+      "after": "$2<style>$1</style></body>",
+      "reason": "Bootstrap Package 16 moves each background-image CSS block (carousel slides and frames), unchanged, from the element to the end of the body (one rule per block)"
+    },
+    {
+      "id": "DC-016",
+      "stage": "dom",
+      "before": "<style nonce=\"<N>\">(#(?:carousel|frame)-backgroundimage[\\s\\S]*?)</style>([\\s\\S]*)</body>",
+      "after": "$2<style>$1</style></body>",
+      "reason": "Bootstrap Package 16 moves each background-image CSS block (carousel slides and frames), unchanged, from the element to the end of the body (one rule per block)"
+    },
+    {
+      "id": "DC-017",
+      "stage": "dom",
+      "before": "<style nonce=\"<N>\">(#(?:carousel|frame)-backgroundimage[\\s\\S]*?)</style>([\\s\\S]*)</body>",
+      "after": "$2<style>$1</style></body>",
+      "reason": "Bootstrap Package 16 moves each background-image CSS block (carousel slides and frames), unchanged, from the element to the end of the body (one rule per block)"
+    },
+    {
+      "id": "DC-018",
+      "stage": "dom",
+      "before": "<style nonce=\"<N>\">(#(?:carousel|frame)-backgroundimage[\\s\\S]*?)</style>([\\s\\S]*)</body>",
+      "after": "$2<style>$1</style></body>",
+      "reason": "Bootstrap Package 16 moves each background-image CSS block (carousel slides and frames), unchanged, from the element to the end of the body (one rule per block)"
+    },
+    {
+      "id": "DC-019",
+      "stage": "dom",
+      "before": "<style nonce=\"<N>\">(#(?:carousel|frame)-backgroundimage[\\s\\S]*?)</style>([\\s\\S]*)</body>",
+      "after": "$2<style>$1</style></body>",
+      "reason": "Bootstrap Package 16 moves each background-image CSS block (carousel slides and frames), unchanged, from the element to the end of the body (one rule per block)"
+    },
+    {
+      "id": "DC-020",
+      "stage": "dom",
+      "whole_document": true,
+      "url": "/content-examples/form-elements/search$",
+      "reason": "pre-existing: the search page showed TYPO3's 'Oops, an error occurred!' before the upgrade too; only its random request id differs"
+    },
+    {
+      "id": "DC-022",
+      "stage": "dom",
+      "before": " data-lightbox-title=\"\"",
+      "after": "",
+      "reason": "Bootstrap Package 16 no longer renders empty data-lightbox-title attributes"
+    },
+    {
+      "id": "DC-023",
+      "stage": "dom",
+      "before": " data-lightbox-caption=\"\"",
+      "after": "",
+      "reason": "Bootstrap Package 16 no longer renders empty data-lightbox-caption attributes"
+    },
+    {
+      "id": "DC-024",
+      "stage": "dom",
+      "url": "/content-examples/media/gallery$",
+      "before": "href=\"/content-examples/media/gallery\\?paginate%5Bgallery-(\\d+)%5D%5Bpage%5D=(\\d+)&amp;cHash=<T>\"",
+      "after": "href=\"/content-examples/media/gallery/gallery-$1/page-$2#c$1\"",
+      "reason": "Bootstrap Package 16's pagination route enhancer: speaking page URLs with an anchor instead of query parameters with cHash"
+    },
+    {
+      "id": "DC-025",
+      "stage": "dom",
+      "url": "/content-examples/media/gallery$",
+      "before": "(class=\"page-link\" )href=\"/content-examples/media/gallery\"(><span class=\"page-link-title\">1</span>)",
+      "after": "$1href=\"/content-examples/media/gallery#c105\"$2",
+      "reason": "Bootstrap Package 16's pagination links carry the gallery's anchor"
+    },
+    {
+      "id": "DC-026",
+      "stage": "dom",
+      "whole_document": true,
+      "url": "/content-examples/form-elements/forms$",
+      "reason": "TYPO3 14 signs the form state with HMAC-SHA256 (#106307) and adds random honeypot names to it; static text is rendered in a div. The signed values cannot be reproduced by a rule"
+    },
+    {
+      "id": "DC-027",
+      "stage": "dom",
+      "whole_document": true,
+      "url": "/content-examples/form-elements/login$",
+      "reason": "TYPO3 14 signs the login form's referrer and trusted properties with HMAC-SHA256 instead of SHA1 (#106307); the signed values cannot be reproduced by a rule"
+    }
+  ]
+}

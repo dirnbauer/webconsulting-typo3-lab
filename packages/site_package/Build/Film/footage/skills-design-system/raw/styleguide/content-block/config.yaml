@@ -1,0 +1,16 @@
+name: film/design-system
+typeName: film_designsystem
+group: default
+description: "The design-system overview: message and version editable; colours, contrast, type and facts generated from tokens.json and design.md"
+prefixFields: true
+prefixType: full
+fields:
+  -
+    identifier: header
+    useExistingField: true
+  -
+    identifier: version
+    type: Text
+  -
+    identifier: message
+    type: Textarea

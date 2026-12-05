@@ -1,0 +1,72 @@
+WEBVTT - Inkling Small: overview film (de)
+
+1
+00:00:00.275 --> 00:00:03.920
+Inkling Small, das offene
+Modell von Thinking Machines:
+
+2
+00:00:03.920 --> 00:00:09.134
+276 Milliarden Parameter,
+davon 12 Milliarden aktiv.
+
+3
+00:00:09.246 --> 00:00:13.913
+Mit vier Bit braucht es
+132 bis 170 Gigabyte:
+
+4
+00:00:13.913 --> 00:00:17.082
+ein Mac Studio mit 256 Gigabyte
+
+5
+00:00:17.082 --> 00:00:21.838
+oder zwei DGX Sparks, die es
+sich über ihr Kabel teilen.
+
+6
+00:00:21.950 --> 00:00:24.957
+Die Seite rechnet das
+für jeden Rechner vor.
+
+7
+00:00:24.957 --> 00:00:30.545
+Ein Spark oder ein Laptop mit
+128 Gigabyte reicht nicht.
+
+8
+00:00:30.668 --> 00:00:34.558
+Auf dem Mac Studio ist
+es ein mlx-vlm-Befehl,
+
+9
+00:00:34.558 --> 00:00:36.692
+der von der Model Card.
+
+10
+00:00:36.815 --> 00:00:42.330
+Auf zwei Sparks verteilt das Rezept von
+Mia's AI Lab jede Schicht auf beide,
+
+11
+00:00:42.330 --> 00:00:45.347
+aufgebaut auf der
+Laufzeitumgebung von keys.
+
+12
+00:00:45.459 --> 00:00:49.789
+keys maß etwa 24 Token pro
+Sekunde für offene Aufgaben;
+
+13
+00:00:49.789 --> 00:00:54.237
+Mia's AI Lab 34 für eine einzelne Anfrage.
+
+14
+00:00:54.372 --> 00:00:59.261
+In llama.cpp oder Ollama
+läuft es noch nicht.
+
+15
+00:00:59.384 --> 00:01:01.829
+Jede Quelle ist auf der Seite verlinkt.

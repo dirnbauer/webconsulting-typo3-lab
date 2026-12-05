@@ -1,0 +1,75 @@
+# 2026-12-05 19:15:48 start; 19:15  up 19:51, 2 users, load averages: 7.99 12.08 21.09
+q01-tca-select-run1: 298 tokens in 7.9 s (37.8 tok/s), stop
+q01-tca-select-run2: 662 tokens in 16.0 s (41.5 tok/s), stop
+q01-tca-select-run3: 1201 tokens in 33.4 s (36.0 tok/s), stop
+q02-pageview-run1: 8660 tokens in 229.7 s (37.7 tok/s), stop
+q02-pageview-run2: 5433 tokens in 282.9 s (19.2 tok/s), stop
+# 2026-12-05 19:27:46 stopped by hand after q02 run 2 (load rose to 77); 19:27  up 20:03, 2 users, load averages: 72.91 64.42 43.94
+# 2026-12-05 19:37:30 start; 19:37  up 20:12, 2 users, load averages: 7.60 20.16 29.90
+q02-pageview-run3: 3762 tokens in 113.7 s (33.1 tok/s), stop
+# 2026-12-05T18:39:40.018Z waiting, load 22.3
+# 2026-12-05T18:41:40.020Z waiting, load 32.8
+# 2026-12-05T18:43:40.023Z waiting, load 43.7
+# 2026-12-05T18:45:40.026Z waiting, load 28.5
+# 2026-12-05T18:47:40.029Z waiting, load 20.0
+# 2026-12-05T18:49:40.031Z waiting, load 26.7
+# 2026-12-05T18:51:40.034Z waiting, load 19.2
+# 2026-12-05T18:53:40.036Z waiting, load 14.0
+# 2026-12-05T18:55:40.039Z waiting, load 29.8
+# 2026-12-05T18:57:40.041Z waiting, load 18.1
+# 2026-12-05T18:59:40.040Z waiting, load 18.8
+# 2026-12-05T19:01:40.043Z waiting, load 16.6
+# 2026-12-05T19:03:40.047Z waiting, load 17.1
+# 2026-12-05T19:05:40.049Z waiting, load 22.3
+# 2026-12-05T19:07:40.051Z waiting, load 14.8
+# 2026-12-05T19:09:40.052Z waiting, load 9.7
+# 2026-12-05T19:11:40.055Z waiting, load 32.1
+# 2026-12-05T19:13:40.057Z waiting, load 22.1
+# 2026-12-05T19:15:40.060Z waiting, load 15.5
+# 2026-12-05T19:17:40.062Z waiting, load 14.5
+# 2026-12-05T19:19:40.064Z waiting, load 10.6
+# 2026-12-05 20:21:42 stopped: the planning thread allowed the correctness runs without a load gate; restarted with --gate=false
+# 2026-12-05 20:21:45 start (no gate); 20:21  up 20:57, 2 users, load averages: 23.81 17.60 18.66
+q03-link-page-run1: 8565 tokens in 235.7 s (36.3 tok/s), stop
+q03-link-page-run2: 1872 tokens in 73.5 s (25.5 tok/s), stop
+q03-link-page-run3: 521 tokens in 18.8 s (27.7 tok/s), stop
+q04-xliff2-run1: 5678 tokens in 195.4 s (29.1 tok/s), stop
+q04-xliff2-run2: 4423 tokens in 110.9 s (39.9 tok/s), stop
+q04-xliff2-run3: 7112 tokens in 163.5 s (43.5 tok/s), stop
+q05-public-service-run1: 4702 tokens in 135.6 s (34.7 tok/s), stop
+q05-public-service-run2: 5081 tokens in 132.4 s (38.4 tok/s), stop
+q05-public-service-run3: 3248 tokens in 79.8 s (40.7 tok/s), stop
+q06-site-set-setting-run1: 12000 tokens in 291.8 s (41.1 tok/s), length
+q06-site-set-setting-run2: 12000 tokens in 292.4 s (41.0 tok/s), length
+q06-site-set-setting-run3: 8315 tokens in 198.9 s (41.8 tok/s), stop
+q07-event-listener-run1: 8177 tokens in 197.8 s (41.3 tok/s), stop
+q07-event-listener-run2: 8713 tokens in 207.2 s (42.1 tok/s), stop
+q07-event-listener-run3: 12000 tokens in 297.7 s (40.3 tok/s), length
+node:internal/modules/run_main:111
+    triggerUncaughtException(
+    ^
+
+[TypeError: fetch failed] {
+  [cause]: HeadersTimeoutError: Headers Timeout Error
+      at FastTimer.onParserTimeout [as _onTimeout] (node:internal/deps/undici/undici:7918:32)
+      at Timeout.onTick [as _onTimeout] (node:internal/deps/undici/undici:1407:17)
+      at listOnTimeout (node:internal/timers:685:17)
+      at process.processTimers (node:internal/timers:618:7) {
+    code: 'UND_ERR_HEADERS_TIMEOUT'
+  }
+}
+
+Node.js v26.14.0
+# 2026-12-05 21:11:03 end; 21:11  up 21:46, 2 users, load averages: 17.29 13.71 15.52
+# 2026-12-05 21:11:31 runner stopped at q08 run 1 (fetch header timeout after 5 min); switched to streaming, resumed
+# 2026-12-05 21:11:33 start (no gate); 21:11  up 21:46, 2 users, load averages: 15.93 13.89 15.53
+q08-datahandler-run1: 12000 tokens in 330.0 s (36.4 tok/s), length
+q08-datahandler-run2: 12000 tokens in 350.0 s (34.3 tok/s), length
+q08-datahandler-run3: 12000 tokens in 338.5 s (35.5 tok/s), length
+q09-content-blocks-run1: 6117 tokens in 160.8 s (38.0 tok/s), stop
+q09-content-blocks-run2: 4971 tokens in 121.1 s (41.1 tok/s), stop
+q09-content-blocks-run3: 2641 tokens in 61.2 s (43.1 tok/s), stop
+q10-console-command-run1: 4939 tokens in 120.1 s (41.1 tok/s), stop
+q10-console-command-run2: 12000 tokens in 288.3 s (41.6 tok/s), length
+q10-console-command-run3: 9162 tokens in 235.5 s (38.9 tok/s), stop
+# 2026-12-05 21:45:14 end; 21:45  up 22:20, 2 users, load averages: 13.95 15.14 14.78

@@ -1,0 +1,13 @@
+## manual-migration on 13.4: the contact form (tt_content 146, page 40) loads its definition from EXT:introduction
+$ ddev snapshot --name form-migration-pre
+Restore this snapshot with 'ddev snapshot restore form-migration-pre'
+$ cp vendor/typo3/cms-introduction/Resources/Private/Forms/introduction-contact-form.form.yaml public/fileadmin/form_definitions/
+$ ddev mysql -e "UPDATE tt_content SET pi_flexform = REPLACE(pi_flexform, 'EXT:introduction/Resources/Private/Forms/', '1:/form_definitions/') WHERE uid = 146"
+1
+$ ddev mysql -e "SELECT count(*) FROM tt_content WHERE pi_flexform LIKE '%EXT:introduction%' AND deleted = 0"
+0
+$ ddev exec vendor/bin/typo3 cache:flush
+$ curl -s …/content-examples/form-elements/forms | grep -c '<form'
+1
+$ git add public/fileadmin/form_definitions && git commit
+3568390 Contact form definition moved from EXT:introduction to fileadmin/form_definitions (before the package is removed)

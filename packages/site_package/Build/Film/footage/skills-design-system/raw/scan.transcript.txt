@@ -1,0 +1,98 @@
+# 2026-12-05T14:38:36+01:00 Desiderio clone at e0537cd9: the skill's literal-colour scan (references/styling-token-contract.md, Verification)
+$ rg -c "#[0-9a-fA-F]{3,8}\b|rgba?\(|hsla?\(|hsl\(|oklch\(" ContentBlocks/ContentElements | wc -l; rg -n "#[0-9a-fA-F]{3,8}\b|rgba?\(|hsla?\(|hsl\(|oklch\(" ContentBlocks/ContentElements | wc -l
+       7
+      12
+$ rg -n "#[0-9a-fA-F]{3,8}\b|rgba?\(|hsla?\(|hsl\(|oklch\(" ContentBlocks/ContentElements Resources/Public/Css/content-preview.css Resources/Public/Css/components.css Resources/Public/Css/desiderio.css Resources/Public/Js/ Build/Scripts/ -g "*.css" -g "*.html" -g "*.js" -g "*.svg" -g "*.php" | cut -c1-170
+rg: Resources/Public/Css/components.css: No such file or directory (os error 2)
+Resources/Public/Js/astro.js:115:        "'": '&#039;'
+Build/Scripts/generate-shadcn-presets.php:65:    'none' => '0 0 #0000',
+Build/Scripts/generate-shadcn-presets.php:80:function oklchToSrgb(float $L, float $C, float $H): array
+Build/Scripts/generate-shadcn-presets.php:128: * the browser blends an oklch(... / alpha) tint over what lies beneath it.
+Build/Scripts/generate-shadcn-presets.php:134:function compositeSrgb(array $foreground, float $alpha, array $background): array
+Build/Scripts/generate-shadcn-presets.php:161:/** True when oklch(L C H) converts to sRGB without any channel clamping. */
+Build/Scripts/generate-shadcn-presets.php:178: * Largest chroma <= $cap keeping oklch(L C H) inside the sRGB gamut, so the
+Build/Scripts/generate-shadcn-presets.php:213:        $rgb = oklchToSrgb($L, $C, (float)$hue);
+Build/Scripts/generate-shadcn-presets.php:248:        $rgb = oklchToSrgb($L, $C, (float)$hue);
+Build/Scripts/generate-shadcn-presets.php:283:        if (contrastRatio(oklchToSrgb($mid, $chroma, (float)$hue), $reference) >= $target) {
+Build/Scripts/generate-shadcn-presets.php:306:        $rgb = oklchToSrgb($L, $chroma, (float)$hue);
+Build/Scripts/generate-shadcn-presets.php:312:        if (contrastRatio($rgb, compositeSrgb($rgb, $tintAlpha, $tintSurface)) < $target) {
+Build/Scripts/generate-shadcn-presets.php:315:        $mixedTint = oklchToSrgb(...mixOklch([$L, $chroma, (float)$hue], $tintSurfaceOklch, 1 - $tintAlpha));
+Build/Scripts/generate-shadcn-presets.php:343:        $rgb = oklchToSrgb($L, $chroma, (float)$hue);
+Build/Scripts/generate-shadcn-presets.php:349:        if (contrastRatio($rgb, compositeSrgb($rgb, $tintAlpha, $tintSurface)) < $target) {
+Build/Scripts/generate-shadcn-presets.php:352:        $mixedTint = oklchToSrgb(...mixOklch([$L, $chroma, (float)$hue], $tintSurfaceOklch, 1 - $tintAlpha));
+Build/Scripts/generate-shadcn-presets.php:383:    $lightAccentSurface = oklchToSrgb(0.97, 0.02, (float)$hue);
+Build/Scripts/generate-shadcn-presets.php:384:    $lightMuted = oklchToSrgb(0.97, 0.0, 0.0);
+Build/Scripts/generate-shadcn-presets.php:385:    $darkAccentSurface = oklchToSrgb(0.33, 0.045, (float)$hue);
+Build/Scripts/generate-shadcn-presets.php:386:    $darkMuted = oklchToSrgb(0.269, 0.0, 0.0);
+Build/Scripts/generate-shadcn-presets.php:387:    $darkCard = oklchToSrgb(0.205, 0.0, 0.0);
+Build/Scripts/generate-shadcn-presets.php:388:    $lightCard = oklchToSrgb(1.0, 0.0, 0.0);
+Build/Scripts/generate-shadcn-presets.php:396:    $lp = sprintf('oklch(%s %s %s)', (string)$lpL, (string)$lpC, $h);
+Build/Scripts/generate-shadcn-presets.php:397:    $dp = sprintf('oklch(%s %s %s)', (string)$dpL, (string)$dpC, $h);
+Build/Scripts/generate-shadcn-presets.php:398:    $lpFg = 'oklch(0.985 0 0)';
+Build/Scripts/generate-shadcn-presets.php:403:        $dpFgL = solveMaxLightness(0.1, 0.45, 0.05, $hue, oklchToSrgb($dpL, $dpC, (float)$hue), $textTarget);
+Build/Scripts/generate-shadcn-presets.php:404:        $dpFg = "oklch({$dpFgL} 0.05 {$h})";
+Build/Scripts/generate-shadcn-presets.php:408:        $dpFgL = solveMaxLightness(0.1, 0.4, 0.035, $hue, oklchToSrgb($dpL, $dpC, (float)$hue), $textTarget);
+Build/Scripts/generate-shadcn-presets.php:409:        $dpFg = "oklch({$dpFgL} 0.035 {$h})";
+Build/Scripts/generate-shadcn-presets.php:419:    $lightPrimaryRgb = oklchToSrgb($lpL, $lpC, (float)$hue);
+Build/Scripts/generate-shadcn-presets.php:420:    $darkPrimaryRgb = oklchToSrgb($dpL, $dpC, (float)$hue);
+Build/Scripts/generate-shadcn-presets.php:421:    $lightTint = compositeSrgb($lightPrimaryRgb, 0.1, $lightCard);
+Build/Scripts/generate-shadcn-presets.php:422:    $darkTint = compositeSrgb($darkPrimaryRgb, 0.2, $darkCard);
+Build/Scripts/generate-shadcn-presets.php:430:        compositeSrgb($lightPrimaryRgb, 0.1, $lightMuted),
+Build/Scripts/generate-shadcn-presets.php:431:        compositeSrgb($lightPrimaryRgb, 0.1, $lightAccentSurface),
+Build/Scripts/generate-shadcn-presets.php:437:        compositeSrgb($darkPrimaryRgb, 0.2, $darkMuted),
+Build/Scripts/generate-shadcn-presets.php:438:        compositeSrgb($darkPrimaryRgb, 0.2, $darkAccentSurface),
+Build/Scripts/generate-shadcn-presets.php:455:        $lightPrimaryText = "oklch({$lptL} {$lptC} {$h})";
+Build/Scripts/generate-shadcn-presets.php:461:        $darkPrimaryText = "oklch({$dptL} {$dptC} {$h})";
+Build/Scripts/generate-shadcn-presets.php:467:        '--accent' => "oklch(0.97 0.02 {$h})",
+Build/Scripts/generate-shadcn-presets.php:468:        '--accent-foreground' => "oklch(0.32 0.07 {$h})",
+Build/Scripts/generate-shadcn-presets.php:478:        '--d-primary-hover' => 'color-mix(in oklch, var(--primary), oklch(0 0 none) 14%)',
+Build/Scripts/generate-shadcn-presets.php:483:        '--accent' => "oklch(0.33 0.045 {$h})",
+Build/Scripts/generate-shadcn-presets.php:484:        '--accent-foreground' => "oklch(0.96 0.02 {$h})",
+Build/Scripts/generate-shadcn-presets.php:492:        '--d-primary-hover' => 'color-mix(in oklch, var(--primary), oklch(1 0 none) 14%)',
+Build/Scripts/generate-shadcn-presets.php:525:    return oklchToSrgb(...$parseOklchValues($value));
+Build/Scripts/generate-shadcn-presets.php:533:        'background' => oklchToSrgb(1.0, 0.0, 0.0),
+Build/Scripts/generate-shadcn-presets.php:534:        'card' => oklchToSrgb(1.0, 0.0, 0.0),
+Build/Scripts/generate-shadcn-presets.php:535:        'muted' => oklchToSrgb(0.97, 0.0, 0.0),
+Build/Scripts/generate-shadcn-presets.php:536:        'secondary' => oklchToSrgb(0.97, 0.0, 0.0),
+Build/Scripts/generate-shadcn-presets.php:537:        'muted-foreground' => oklchToSrgb(0.542, 0.0, 0.0),
+Build/Scripts/generate-shadcn-presets.php:540:        'background' => oklchToSrgb(0.145, 0.0, 0.0),
+Build/Scripts/generate-shadcn-presets.php:541:        'card' => oklchToSrgb(0.205, 0.0, 0.0),
+Build/Scripts/generate-shadcn-presets.php:542:        'muted' => oklchToSrgb(0.269, 0.0, 0.0),
+Build/Scripts/generate-shadcn-presets.php:543:        'secondary' => oklchToSrgb(0.269, 0.0, 0.0),
+Build/Scripts/generate-shadcn-presets.php:544:        'muted-foreground' => oklchToSrgb(0.708, 0.0, 0.0),
+Build/Scripts/generate-shadcn-presets.php:567:            ? compositeSrgb($primary, 0.2, $surfaces['card'])
+Build/Scripts/generate-shadcn-presets.php:568:            : compositeSrgb($primary, 0.1, $surfaces['card']);
+Build/Scripts/generate-shadcn-presets.php:569:        $mixedTint = oklchToSrgb(...mixOklch($primaryOklch, $cardOklch, $mode === 'dark' ? 0.8 : 0.9));
+Resources/Public/Js/styleguide.js:488:          (stars ? '<div class="stack stack--horizontal stack--gap-sm" style="color:#f59e0b;">' + stars + '</div>' : '') +
+ContentBlocks/ContentElements/mega-menu/templates/frontend.html:65:                                                    <span class="mega-menu__link-label">{group -> f:ren
+ContentBlocks/ContentElements/mega-menu/templates/frontend.html:77:                                                    <span class="mega-menu__link-label">{group -> f:ren
+ContentBlocks/ContentElements/mega-menu/templates/frontend.html:89:                                                    <span class="mega-menu__link-label">{group -> f:ren
+ContentBlocks/ContentElements/mega-menu/templates/frontend.html:101:                                                    <span class="mega-menu__link-label">{group -> f:re
+ContentBlocks/ContentElements/mega-menu/templates/frontend.html:113:                                                    <span class="mega-menu__link-label">{group -> f:re
+Resources/Public/Css/desiderio.css:1:*,*::before,*::after{box-sizing: border-box}body{margin: 0;font-family: var(--font-sans,ui-sans-serif,system-ui,sans-serif);font-size
+ContentBlocks/ContentElements/feature-comparison/templates/frontend.html:32:                                    <f:else><span class="feature-comparison__no"><span aria-hi
+ContentBlocks/ContentElements/feature-comparison/templates/frontend.html:38:                                    <f:else><span class="feature-comparison__no"><span aria-hi
+ContentBlocks/ContentElements/chart-stacked-bar/templates/frontend.html:99:                    <caption>{chartTitle}<f:if condition="{unit}"> &#8212; <f:translate key="LL
+ContentBlocks/ContentElements/chart-heatmap/templates/frontend.html:69:                    <caption>{chartTitle}<f:if condition="{unit}"> &#8211; {f:translate(key: 'LLL:E
+Build/Scripts/audit-icon-contrast.php:29:    foreach (['#000', '#fff', 'black', 'white'] as $forbidden) {
+ContentBlocks/ContentElements/chart-line/templates/frontend.html:87:                    <caption>{chartTitle}<f:if condition="{unit}"> &#8211; {f:translate(key: 'LLL:EXT:
+Build/Scripts/audit-theme-contrast.php:20: *    3:1). A translucent token (dark mode's `--input: oklch(1 0 0 / 15%)`) is
+Build/Scripts/audit-theme-contrast.php:116:    // (oklch(0.922 0 0) on white = 1.2:1) and is decorative: no component is
+Build/Scripts/audit-theme-contrast.php:275:    return sprintf('oklch(%.6F %.6F %.6F / %.6F)', $color[0], $color[1], $color[2], $color[3]);
+Build/Scripts/audit-theme-contrast.php:429:function toSrgb(array $oklch): array
+Build/Scripts/audit-theme-contrast.php:463:    $rgb = toSrgb($top);
+ContentBlocks/ContentElements/content-grid/templates/frontend.html:35:                            <span class="content-grid__link-arrow" aria-hidden="true">&#8594;</span>
+ContentBlocks/ContentElements/article-grid/templates/frontend.html:32:                            <span class="article-grid__link-arrow" aria-hidden="true">&#8594;</span>
+$ rg -o -n "#[0-9a-fA-F]{3,8}\b|rgba?\(|hsla?\(|hsl\(|oklch\(" ContentBlocks/ContentElements | sed "s|ContentBlocks/ContentElements/||; s|/templates/frontend.html||" | sort
+article-grid:32:#8594
+chart-heatmap:69:#8211
+chart-line:87:#8211
+chart-stacked-bar:99:#8212
+content-grid:35:#8594
+feature-comparison:32:#8212
+feature-comparison:38:#8212
+mega-menu:101:#8594
+mega-menu:113:#8594
+mega-menu:65:#8594
+mega-menu:77:#8594
+mega-menu:89:#8594

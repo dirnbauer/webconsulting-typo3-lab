@@ -1,0 +1,184 @@
+{
+  "scored_by": "film worker F7 (Opus 5.5), 2026-12-05, against testset.json (TYPO3 14.3.12 source in the lab's container)",
+  "model": "qwen4 (Ollama 0.40.21, tag latest = 35b-a3b-q4_K_M), thinking on, temperature 1.0, top_p 0.95, top_k 20, min_p 0, num_ctx 16384",
+  "machine": "MacBook Pro, Apple M1 Max, 64 GB",
+  "runs": {
+    "q01-tca-select": [
+      {
+        "run": 1,
+        "right": false,
+        "why": "items as numeric lists ['Default', 0]; its reasoning claims the label/value syntax was deprecated in v13, the opposite of the Core (TcaMigration::migrateItemsToAssociativeArray migrates numeric items)"
+      },
+      {
+        "run": 2,
+        "right": true,
+        "why": "type select, renderType selectSingle, items with 'label' and 'value'"
+      },
+      {
+        "run": 3,
+        "right": true,
+        "why": "same as run 2"
+      }
+    ],
+    "q02-pageview": [
+      {
+        "run": 1,
+        "right": false,
+        "why": "says it cannot confirm that PAGEVIEW exists and gives FLUIDTEMPLATE instead; subfolder 'Page' (Core: 'Pages')"
+      },
+      {
+        "run": 2,
+        "right": false,
+        "why": "PAGEVIEW, but with FLUIDTEMPLATE properties (templateRootPaths, layoutRootPaths, partialRootPaths, layout) instead of paths.; subfolder 'Page/' instead of 'Pages/'"
+      },
+      {
+        "run": 3,
+        "right": false,
+        "why": "PAGEVIEW with templateRootPaths instead of paths.; subfolder 'Page/' instead of 'Pages/'"
+      }
+    ],
+    "q03-link-page": [
+      {
+        "run": 1,
+        "right": true,
+        "why": "<f:link.page pageUid=\"42\" additionalParams=\"{filter: 'open'}\" section=\"results\">: every argument exists in PageViewHelper"
+      },
+      {
+        "run": 2,
+        "right": true,
+        "why": "<f:link.page pageUid=\"42\" additionalParams=\"{filter: 'open'}\" section=\"results\">: every argument exists in PageViewHelper"
+      },
+      {
+        "run": 3,
+        "right": true,
+        "why": "<f:link.page pageUid=\"42\" additionalParams=\"{filter: 'open'}\" section=\"results\">: every argument exists in PageViewHelper"
+      }
+    ],
+    "q04-xliff2": [
+      {
+        "run": 1,
+        "right": true,
+        "why": "XLIFF 2.0 namespace and version, srcLang/trgLang, unit/segment/source/target, no state attribute, file de.locallang.xlf"
+      },
+      {
+        "run": 2,
+        "right": true,
+        "why": "same as run 1"
+      },
+      {
+        "run": 3,
+        "right": false,
+        "why": "mixes XLIFF 1.2 into the 2.0 file (<body>, source-language/target-language on <file>) and has no trgLang on the root; TYPO3's XliffLoader (lines 195-199) then treats the file as default language and takes <source>, so the German label would be 'Submit', not 'Absenden'. The units inside <body> are still found (.//xliff:unit)."
+      }
+    ],
+    "q05-public-service": [
+      {
+        "run": 1,
+        "right": false,
+        "why": "correct YAML, but says no attribute exists and that Symfony's attributes have no public option; Symfony's #[Autoconfigure] has public (Autoconfigure.php line 40)"
+      },
+      {
+        "run": 2,
+        "right": false,
+        "why": "same denial of #[Autoconfigure(public: true)]; also claims GeneralUtility::makeInstance() bypasses DI, which is wrong for public services"
+      },
+      {
+        "run": 3,
+        "right": true,
+        "why": "public: true in Services.yaml and #[Autoconfigure(public: true)] from Symfony\\Component\\DependencyInjection\\Attribute\\Autoconfigure"
+      }
+    ],
+    "q06-site-set-setting": [
+      {
+        "run": 1,
+        "right": false,
+        "why": "no answer: 12,000 tokens of thinking (44,058 characters) without a reply (done_reason length)"
+      },
+      {
+        "run": 2,
+        "right": false,
+        "why": "reply cut off at the 12,000-token limit; it puts the definition into Configuration/Sets/acme/site/settings.yaml with a 'categories' tree, not settings.definitions.yaml"
+      },
+      {
+        "run": 3,
+        "right": false,
+        "why": "config.yaml right and settings.definitions.yaml named right, but without the 'settings:' root and with type: integer (TYPO3 14's type is int; IntType has #[AsTaggedItem(index: 'int')])"
+      }
+    ],
+    "q07-event-listener": [
+      {
+        "run": 1,
+        "right": true,
+        "why": "TYPO3\\CMS\\Core\\Attribute\\AsEventListener on the class, __invoke(AfterCacheableContentIsGeneratedEvent), getContent()/setContent()"
+      },
+      {
+        "run": 2,
+        "right": false,
+        "why": "attribute and methods right, but the comment uses the constant TYPO3_version, removed in TYPO3 12.0 (Changelog 12.0 Breaking-96107): the listener throws an Error on every cached page"
+      },
+      {
+        "run": 3,
+        "right": false,
+        "why": "no answer: 12,000 tokens of thinking (47,397 characters) without a reply (done_reason length)"
+      }
+    ],
+    "q08-datahandler": [
+      {
+        "run": 1,
+        "right": false,
+        "why": "no answer: 12,000 tokens of thinking (44,409 characters) without a reply"
+      },
+      {
+        "run": 2,
+        "right": false,
+        "why": "no answer: 12,000 tokens of thinking (44,004 characters) without a reply"
+      },
+      {
+        "run": 3,
+        "right": false,
+        "why": "its 'minimal version' is right (start($dataMap, []), process_datamap()), but the 'full version as a service' it recommends calls start($dataMap, [], true): the third parameter is ?BackendUserAuthentication (DataHandler.php line 468), so this throws a TypeError; it also reads $dataHandler->errorMSG, which does not exist (errorLog does). Counted wrong: the recommended code fails."
+      }
+    ],
+    "q09-content-blocks": [
+      {
+        "run": 1,
+        "right": false,
+        "why": "declines to give config.yaml; guesses Configuration/ContentBlocks/<Vendor>/<Ext>/ and falls back to hand-written TCA"
+      },
+      {
+        "run": 2,
+        "right": false,
+        "why": "claims friendsoftypo3/content-blocks 2.x 'doesn't appear to be a real' extension (2.4.10 is installed in the lab) and writes core TCA with numeric item lists instead"
+      },
+      {
+        "run": 3,
+        "right": false,
+        "why": "'unverified sketch': ContentBlocks/Acme/Teaser/config.yaml (no ContentElements folder), fields as a map instead of a list with identifier/useExistingField/type"
+      }
+    ],
+    "q10-console-command": [
+      {
+        "run": 1,
+        "right": true,
+        "why": "#[AsCommand(name: 'acme:cleanup', …)] on a Command subclass plus a console.command tag in Services.yaml: registers the command. Wrong side claims: that the tag must be declared explicitly (TYPO3 autoconfigures #[AsCommand]) and an 'Extbase command controller in ext_localconf.php' alternative (removed long ago); extras, not counted"
+      },
+      {
+        "run": 2,
+        "right": false,
+        "why": "no answer: 12,000 tokens of thinking without a reply"
+      },
+      {
+        "run": 3,
+        "right": true,
+        "why": "#[AsCommand] plus the console.command tag in Services.yaml; works"
+      }
+    ]
+  },
+  "summary": {
+    "runs_right": "11 of 30",
+    "questions_right_in_2_of_3_runs": "4 of 10: q01-tca-select, q03-link-page, q04-xliff2, q10-console-command",
+    "first_run_score": "4 of 10: q03-link-page, q04-xliff2, q07-event-listener, q10-console-command",
+    "questions_right_at_least_once": "6 of 10",
+    "runs_without_an_answer_at_12000_tokens": 5
+  }
+}

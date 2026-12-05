@@ -1,0 +1,17 @@
+# 2026-12-05T16:53:25+01:00 film assembly worker F3: the fixed audit of typo3-shadcn-content-elements (typo3-skills fixes-2026-12, 58c7984; clone at 6095a84) on the Desiderio clone at e0537cd9, read-only; run from a scratch Composer project for its vendor/ (symfony/yaml), PHP 8.6.0
+$ php ~/projects/film-runs/_skills-f3/skills/typo3-shadcn-content-elements/scripts/audit-content-elements.php ~/projects/film-runs/skills-design-system/desiderio | jq .summary
+{
+  "colourLiterals": 0,
+  "elements": 244,
+  "elementsWithColourLiterals": 0,
+  "fieldsMissingDefaults": 0,
+  "linkModelIssues": 0,
+  "missingConfig": 0,
+  "missingFrontend": 0,
+  "missingIcon": 0,
+  "missingLabels": 0,
+  "missingPreview": 0,
+  "templatesWithCollectionIssues": 27,
+  "templatesWithUndeclaredTopFields": 227,
+  "templatesWithUnusedTopFields": 0
+}

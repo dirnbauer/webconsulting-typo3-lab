@@ -1,0 +1,113 @@
+# 2026-12-05T15:59:55+01:00 film assembly worker F3: scratch project film-skills-editor-experience built again (TYPO3 14.3.12 from its composer.lock, empty database); the Timestamp button pressed once in the record form (scratch-f3.mjs rte), then saved
+$ ddev mysql -e "SELECT uid, bodytext FROM tt_content WHERE uid=1"
+uid	bodytext
+1	<p>This website is made with <a href="https://typo3.org" target="_blank">TYPO3</a>.</p>
+$ ddev exec php scripts/import-news.php news-24.json
+storage folder uid 2
+created 23 news, DataHandler errors: 0
+$ bash ~/projects/film-runs/_skills-f1/skills/typo3-ckeditor5/scripts/verify-ckeditor5.sh packages/film_site
+=== CKEditor 5 TYPO3 Integration Verification ===
+Extension: packages/film_site
+
+=== Checking RTE Configuration ===
+✅ Found        1 RTE YAML configuration file(s)
+   Checking: Film.yaml
+   ✅ Has 'editor' configuration
+   ⚠️  Missing 'processing' section (HTML sanitization)
+   ✅ Has toolbar configuration
+   ✅ Has module imports configured
+
+=== Checking CKEditor 5 Plugins ===
+✅ Found CKEditor JavaScript directory: packages/film_site/Resources/Public/JavaScript/Ckeditor
+✅ Found        1 JavaScript file(s)
+   Checking: timestamp.js
+   ✅ Uses ES module imports
+   ✅ Uses CKEditor 5 Plugin class
+   ✅ Has exports
+
+=== Checking CKEditor 5 Stylesheets ===
+ℹ️  No CKEditor CSS directory found (optional)
+
+=== Checking Plugin Registration ===
+✅ RTE preset registration found
+ℹ️  No CKEditor 5 plugin registration in ext_localconf.php
+
+=== Checking TCA RTE Configuration ===
+ℹ️  No TCA directory found
+
+=== Migration Check (CKEditor 4 Remnants) ===
+✅ No CKEditor 4 patterns detected
+
+=== Processing Configuration Check ===
+
+=== Documentation Check ===
+⚠️  No README.md or Documentation/Index.rst found
+
+=== Summary ===
+Errors: 0
+Warnings: 2
+✅ Verification PASSED
+# 2026-12-05T16:00:23+01:00 the first press went into workspace Launch (the admin was still in it after the Publish picture); the admin switched to LIVE, the button pressed again (scratch-f3.mjs rte), saved
+$ ddev mysql -e "SELECT uid, t3ver_wsid, bodytext FROM tt_content"
+uid	t3ver_wsid	bodytext
+1	0	<p>This website is made with <a href="https://typo3.org" target="_blank">TYPO3</a>. Updated: 2026-12-05 16:00</p>
+2	1	<p>This website is made with <a href="https://typo3.org" target="_blank">TYPO3</a>. Updated: 2026-12-05 15:59</p>
+$ bash ~/projects/film-runs/_skills-f1/skills/typo3-ckeditor5/scripts/verify-ckeditor5.sh packages/film_site
+=== CKEditor 5 TYPO3 Integration Verification ===
+Extension: packages/film_site
+
+=== Checking RTE Configuration ===
+✅ Found        1 RTE YAML configuration file(s)
+   Checking: Film.yaml
+   ✅ Has 'editor' configuration
+   ⚠️  Missing 'processing' section (HTML sanitization)
+   ✅ Has toolbar configuration
+   ✅ Has module imports configured
+
+=== Checking CKEditor 5 Plugins ===
+✅ Found CKEditor JavaScript directory: packages/film_site/Resources/Public/JavaScript/Ckeditor
+✅ Found        1 JavaScript file(s)
+   Checking: timestamp.js
+   ✅ Uses ES module imports
+   ✅ Uses CKEditor 5 Plugin class
+   ✅ Has exports
+
+=== Checking CKEditor 5 Stylesheets ===
+ℹ️  No CKEditor CSS directory found (optional)
+
+=== Checking Plugin Registration ===
+✅ RTE preset registration found
+ℹ️  No CKEditor 5 plugin registration in ext_localconf.php
+
+=== Checking TCA RTE Configuration ===
+ℹ️  No TCA directory found
+
+=== Migration Check (CKEditor 4 Remnants) ===
+✅ No CKEditor 4 patterns detected
+
+=== Processing Configuration Check ===
+
+=== Documentation Check ===
+⚠️  No README.md or Documentation/Index.rst found
+
+=== Summary ===
+Errors: 0
+Warnings: 2
+✅ Verification PASSED
+# the 23 news went into workspace 1 (the CLI user had been switched to it by scripts/f3-ws-edit.php); removed and imported again in LIVE
+$ ddev mysql -e "UPDATE be_users SET workspace_id=0 WHERE username=\"_cli_\"; DELETE FROM tx_news_domain_model_news WHERE t3ver_wsid=1"
+$ ddev exec php scripts/import-news.php news-24.json
+storage folder uid 3
+created 23 news, DataHandler errors: 0
+$ ddev mysql -e "SELECT pid, t3ver_wsid, COUNT(*) AS news FROM tx_news_domain_model_news GROUP BY pid, t3ver_wsid"
+pid	t3ver_wsid	news
+3	0	23
+# 2026-12-05T16:07:21+01:00 pictures taken again at 3 device px (scratch-f3.mjs, DSF 3): the Publish module, the Timestamp button pressed once more in LIVE and saved, the record views
+$ ddev mysql -e "SELECT uid, t3ver_wsid, bodytext FROM tt_content"
+uid	t3ver_wsid	bodytext
+1	0	<p>This website is made with <a href="https://typo3.org" target="_blank">TYPO3</a>. Updated: 2026-12-05 16:00 Updated: 2026-12-05 16:06</p>
+2	1	<p>This website is made with <a href="https://typo3.org" target="_blank">TYPO3</a>. Updated: 2026-12-05 15:59</p>
+# 2026-12-05T16:14:01+01:00 the first Timestamp press had edited the workspace version (stage back to Editing) and the first news import had left a page in the workspace: scripts/f3-ws-tidy.php discards the page and sets the stage to Ready to publish again; the Publish module taken again
+$ ddev mysql -e "SELECT uid, header, t3ver_wsid AS workspace, t3ver_stage AS stage FROM tt_content WHERE t3ver_wsid=1"
+uid	header	workspace	stage
+2	Launch day: the new website is live	1	-10

@@ -1,0 +1,7 @@
+# 2026-12-05T15:22:45+01:00 Desiderio clone at e0537cd9 (the clone of scan.transcript.txt), read-only; run by the film assembly worker F3 to count the matches that are not HTML entities
+$ ls ContentBlocks/ContentElements | wc -l
+     244
+$ rg -n "#[0-9a-fA-F]{3,8}\b|rgba?\(|hsla?\(|hsl\(|oklch\(" ContentBlocks/ContentElements | grep -c '&#'
+12
+$ rg -n "#[0-9a-fA-F]{3,8}\b|rgba?\(|hsla?\(|hsl\(|oklch\(" ContentBlocks/ContentElements | grep -vc '&#'
+0

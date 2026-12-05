@@ -1,0 +1,37 @@
+diff --git a/Resources/Public/JavaScript/page-filter.js b/Resources/Public/JavaScript/page-filter.js
+index 06ca455..586b50b 100644
+--- a/Resources/Public/JavaScript/page-filter.js
++++ b/Resources/Public/JavaScript/page-filter.js
+@@ -1,4 +1,7 @@
+ import { LitElement, html } from 'lit';
++import Persistent from '@typo3/backend/storage/persistent.js';
++
++const KEY = 'filmV14Demo.recentPages.filter';
+ 
+ /**
+  * <film-page-filter label="…">: a search field that hides the rows of the
+@@ -19,7 +22,14 @@ export class FilmPageFilter extends LitElement {
+   constructor() {
+     super();
+     this.label = 'Filter';
+-    this.query = '';
++    // The editor's last query, kept in the backend user's settings (uc).
++    this.query = Persistent.get(KEY) ?? '';
++  }
++
++  onInput(event) {
++    this.query = event.target.value;
++    clearTimeout(this.saveTimer);
++    this.saveTimer = setTimeout(() => Persistent.set(KEY, this.query), 300);
+   }
+ 
+   updated() {
+@@ -33,7 +43,7 @@ export class FilmPageFilter extends LitElement {
+     return html`
+       <label class="form-label" for="film-page-filter">${this.label}</label>
+       <input id="film-page-filter" class="form-control mb-3" type="search"
+-        .value=${this.query} @input=${(event) => { this.query = event.target.value; }}>
++        .value=${this.query} @input=${this.onInput}>
+     `;
+   }
+ }

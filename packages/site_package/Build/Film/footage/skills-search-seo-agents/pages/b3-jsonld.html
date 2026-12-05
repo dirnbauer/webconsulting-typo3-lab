@@ -1,0 +1,59 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Add structured data to the news pages.</title><style>
+:root { --bg:#f6f7f9; --panel:#ffffff; --ink:#14171c; --muted:#5b6472; --line:#d9dde3;
+  --ok:#0f7b3f; --bad:#b4231b; --warn:#9a5b00; --add:#e7f6ec; --del:#fbe9e8; --accent:#2c5cc5; }
+* { box-sizing:border-box; }
+html,body { margin:0; width:1536px; height:864px; overflow:hidden; background:var(--bg); color:var(--ink);
+  font-family:"Inter","Helvetica Neue",Arial,sans-serif; }
+.frame { position:absolute; inset:24px 28px; display:flex; flex-direction:column; gap:14px; }
+.bar { display:flex; align-items:baseline; gap:16px; }
+.bar h1 { margin:0; font-size:30px; font-weight:650; letter-spacing:-0.01em; }
+.bar .where { font-size:19px; color:var(--muted); font-family:"JetBrains Mono","SF Mono",Menlo,monospace; }
+.panel { background:var(--panel); border:1px solid var(--line); border-radius:12px; overflow:hidden; flex:1; display:flex; flex-direction:column; }
+.panel .head { padding:10px 16px; border-bottom:1px solid var(--line); font-size:17px; color:var(--muted);
+  font-family:"JetBrains Mono","SF Mono",Menlo,monospace; display:flex; gap:10px; align-items:center; }
+.dots { display:inline-flex; gap:6px; } .dots i { width:12px; height:12px; border-radius:50%; background:#d0d4da; display:block; }
+pre { margin:0; padding:14px 18px; font-family:"JetBrains Mono","SF Mono",Menlo,monospace; font-size:21px; line-height:1.38;
+  white-space:pre; overflow:hidden; }
+pre .cmd { color:var(--accent); font-weight:600; }
+pre .ok { color:var(--ok); } pre .bad { color:var(--bad); font-weight:600; } pre .warn { color:var(--warn); }
+pre .add { background:var(--add); display:inline-block; width:100%; } pre .del { background:var(--del); display:inline-block; width:100%; }
+pre .hunk { color:var(--muted); }
+.gap { display:block; margin:4px 0; padding:2px 10px; font-family:"Inter",Arial,sans-serif; font-size:15px; color:var(--muted);
+  background:repeating-linear-gradient(135deg,#eef0f3 0 8px,#f6f7f9 8px 16px); border-radius:6px; width:max-content; }
+table { border-collapse:collapse; width:100%; font-size:22px; }
+th, td { text-align:left; padding:9px 16px; border-bottom:1px solid var(--line); vertical-align:top; }
+th { font-size:16px; text-transform:uppercase; letter-spacing:.06em; color:var(--muted); font-weight:600; }
+td.num { text-align:right; font-variant-numeric:tabular-nums; font-weight:650; }
+td.mono, span.mono { font-family:"JetBrains Mono","SF Mono",Menlo,monospace; font-size:19px; }
+.pill { display:inline-block; padding:2px 10px; border-radius:999px; font-size:16px; font-weight:650; }
+.pill.bad { background:var(--del); color:var(--bad); } .pill.ok { background:var(--add); color:var(--ok); } .pill.warn { background:#fdf1dc; color:var(--warn); }
+.cols { display:flex; gap:14px; flex:1; min-height:0; } .cols > .panel { flex:1; }
+.big { font-size:64px; font-weight:700; letter-spacing:-0.02em; }
+.note { font-size:15px; color:var(--muted); }
+#focus { outline:0; }
+</style></head><body><div class="frame"><div class="bar"><h1>Add structured data to the news pages.</h1><span class="where">typo3-structured-data · scratch TYPO3 14.3.12 with news</span></div><div class="cols"><div class="panel"><div class="head"><span class="dots"><i></i><i></i><i></i></span>the record (tx_news_domain_model_news 1)</div><pre>uid: 1
+title: Lowlevel DatabaseIntegrityCheck class
+teaser: The class \TYPO3\CMS\Lowlevel\Integrity\DatabaseInte
+datetime: 2026-12-05 15:10:52
+tstamp: 2026-12-05 15:10:51
+author: TYPO3 Core changelog 14.3
+</pre></div><div class="panel"><div class="head"><span class="dots"><i></i><i></i><i></i></span>JSON-LD on its detail page (brotkrueml/schema, from the record)</div><pre>{
+ &quot;@type&quot;: &quot;NewsArticle&quot;,
+ &quot;headline&quot;: &quot;Lowlevel DatabaseIntegrityCheck class&quot;,
+ &quot;description&quot;: &quot;The class \\TYPO3\\CMS\\Lowlevel\\Integrity\\Da
+ &quot;datePublished&quot;: &quot;2026-12-05T15:10:52+01:00&quot;,
+ &quot;author&quot;: {
+  &quot;@type&quot;: &quot;Person&quot;,
+  &quot;name&quot;: &quot;TYPO3 Core changelog 14.3&quot;
+ },
+ &quot;inLanguage&quot;: &quot;en&quot;
+}
+</pre></div><div class="panel"><div class="head"><span class="dots"><i></i><i></i><i></i></span>offline check (schema.org 30.1 vocabulary)</div><pre>before:
+<span class="bad">ERROR   block0[0]:WebPage.mainEntity.dateModified 2026-12-05</span>
+NOTE    block0[0]:WebPage.mainEntity: no image (recommended 
+1 error(s), 1 note(s)
+
+<span id="focus" style="display:inline-block;width:100%">after the template fix:
+NOTE    block0[0]:WebPage.mainEntity: no image (recommended by Google for articles)
+0 error(s), 1 note(s)
+</span></pre></div></div><div class="note">The check found dateModified (the record&#x27;s timestamp) one second before datePublished; dateModified is now emitted only when the record changed later. EXT:news&#x27; parallel Microdata was removed from the overridden templates.</div></div></body></html>

@@ -1,0 +1,4 @@
+[{"base":"https://v14.film-skills-v14-development.ddev.site","login":{"user":"admin","passwordEnv":"FILM_PW"},"steps":[
+ {"goto":"/typo3/module/content/recent-pages","frame":true,"fill":["film-page-filter input","elements"],"wait":2500},
+ {"goto":"/typo3/module/content/records","wait":1500},
+ {"goto":"/typo3/module/content/recent-pages","frame":true,"wait":2000,"out":"../shots-hd/module-kept.png"}]}]

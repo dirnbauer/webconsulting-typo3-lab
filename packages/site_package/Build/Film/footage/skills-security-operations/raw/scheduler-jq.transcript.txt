@@ -1,0 +1,14 @@
+# 2026-12-05T15:25:04+01:00 film assembly worker F3: jq over the stored output of the Scheduler audit of the lab (raw/scheduler-audit.json, run 2026-12-05T13:53:55+01:00, read-only); nothing re-run against the lab
+$ jq -r '.findings[].code' scheduler-audit.json | sort | uniq -c | sort -rn
+  13 solr-site-worker-missing
+   8 task-late
+   7 task-ungrouped
+$ jq -r '.findings[] | select(.code=="task-late") | "\(.context.uid) \(.context.task_type)"' scheduler-audit.json
+2 ApacheSolrForTypo3\Solr\Task\IndexQueueWorkerTask
+3 ApacheSolrForTypo3\Solr\Task\IndexQueueWorkerTask
+4 ApacheSolrForTypo3\Solr\Task\IndexQueueWorkerTask
+7 ApacheSolrForTypo3\Solr\Task\IndexQueueWorkerTask
+8 ApacheSolrForTypo3\Solr\Task\IndexQueueWorkerTask
+9 ApacheSolrForTypo3\Solr\Task\ReIndexTask
+10 ApacheSolrForTypo3\Solr\Task\IndexQueueWorkerTask
+11 Webconsulting\WebconTemplates\Task\DeleteOldFormSubmissionsTask

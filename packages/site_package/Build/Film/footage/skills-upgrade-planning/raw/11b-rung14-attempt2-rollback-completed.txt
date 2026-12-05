@@ -1,0 +1,21 @@
+## the rollback above left vendor/ at 14.3.12 (composer install over a half-updated vendor/); completing it
+$ rm -rf vendor && ddev composer install --no-interaction
+This usually happens when composer files are incorrectly merged or the composer.json file is manually edited.
+Read more about correctly resolving merge conflicts https://getcomposer.org/doc/articles/resolving-merge-conflicts.md
+and prefer using the "require" command over editing the composer.json file directly https://getcomposer.org/doc/03-cli.md#require--r
+
+exit=0
+$ ddev snapshot restore rung14-attempt2-pre
+Database snapshot rung14-attempt2-pre was restored in 15s
+$ ddev exec vendor/bin/typo3 cache:flush
+Failed to execute command `vendor/bin/typo3 cache:flush`: exit status 127
+$ ddev exec vendor/bin/typo3 --version
+Failed to execute command `vendor/bin/typo3 --version`: exit status 127
+$ curl -s -o /dev/null -w '%{http_code}' https://film-upgrade-demo.ddev.site/
+200
+$ curl -s -o /dev/null -w '%{http_code}' https://film-upgrade-demo.ddev.site/content-examples/form-elements/forms
+200
+$ git status --short
+ M composer.lock
+?? .typo3-update/
+[rollback completed in 21 s]

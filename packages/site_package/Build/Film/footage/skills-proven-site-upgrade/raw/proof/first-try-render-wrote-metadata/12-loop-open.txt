@@ -1,0 +1,5 @@
+$ t3u loop-open --loop 140 --snapshot rung14-pre --rollback-ref git:7a8aad9467124f5be4b60af22047db814f5f9597 --stateful
+[t3u] ✗ INVALID: Live environment or content drifted from the sealed inputs. Comparisons are void.
+[t3u] ✗ The run cannot be judged. Do NOT treat this as a site regression.
+[t3u] exit 3 (INVALID): The run cannot be judged (fingerprint/baseline/manifest/self-test). Do not treat as a site regression.
+exit=3

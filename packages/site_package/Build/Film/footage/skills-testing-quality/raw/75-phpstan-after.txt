@@ -1,0 +1,12 @@
+$ vendor/bin/phpstan analyse -c Build/phpstan.standalone.neon   # level 8, after the change (the same 1 error before it)
+ ------ ----------------------------------------------------------------------- 
+  Line   Classes/Domain/TemplateProvider.php                                    
+ ------ ----------------------------------------------------------------------- 
+  196    Parameter #1 $callback of function call_user_func expects callable():  
+         mixed, array{'Webconsulting…', 'demoForms'} given.                     
+         🪪  argument.type                                                      
+ ------ ----------------------------------------------------------------------- 
+
+
+ [ERROR] Found 1 error                                                          
+

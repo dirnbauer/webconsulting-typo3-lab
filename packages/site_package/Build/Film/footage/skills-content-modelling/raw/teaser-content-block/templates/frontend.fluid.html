@@ -1,0 +1,11 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" data-namespace-typo3-fluid="true">
+<article class="teaser">
+    <f:for each="{data.image}" as="image">
+        <f:image image="{image}" class="teaser__image" width="800"/>
+    </f:for>
+    <h2 class="teaser__headline">{data.header}</h2>
+    <f:if condition="{data.link}">
+        <f:link.typolink parameter="{data.link}" class="teaser__link">{data.link_text -> f:or(alternative: 'Read more')}</f:link.typolink>
+    </f:if>
+</article>
+</html>

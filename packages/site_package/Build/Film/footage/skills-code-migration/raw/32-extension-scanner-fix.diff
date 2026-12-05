@@ -1,0 +1,25 @@
+--- ~/projects/film-runs/_skills-f2/typo3-skills/skills/typo3-upgrade-run/scripts/extension-scanner.php	2026-12-05 13:53:32
++++ tools-v14/extension-scanner.php	2026-12-05 14:01:10
+@@ -29,8 +29,8 @@
+ use PhpParser\PhpVersion;
+ use Symfony\Component\Finder\Finder;
+ use TYPO3\CMS\Install\Controller\UpgradeController;
+-use TYPO3\CMS\Install\ExtensionScanner\Php\CodeStatistics;
+-use TYPO3\CMS\Install\ExtensionScanner\Php\GeneratorClassesResolver;
++use TYPO3\CMS\Install\ExtensionScanner\Php\Visitor\CodeStatistics;
++use TYPO3\CMS\Install\ExtensionScanner\Php\Visitor\GeneratorClassesResolver;
+ use TYPO3\CMS\Install\ExtensionScanner\Php\MatcherFactory;
+ 
+ const USAGE = "Usage: php extension-scanner.php [--root=.] [--packages-dir=packages] [--path=DIR ...] [--output=FILE]\n";
+@@ -81,7 +81,10 @@
+ $installPath = (string)InstalledVersions::getInstallPath('typo3/cms-install');
+ 
+ // The backend's own registry, not a copy: new or changed Core matchers are picked up automatically.
+-$declared = (new ReflectionProperty(UpgradeController::class, 'matchers'))->getDefaultValue();
++// 14.3.12 moved the list out of UpgradeController into MatcherRegistry (film run fix, 2026-12-05).
++$declared = class_exists(\TYPO3\CMS\Install\ExtensionScanner\Php\MatcherRegistry::class)
++    ? (new \TYPO3\CMS\Install\ExtensionScanner\Php\MatcherRegistry())->getMatcherConfigurations()
++    : (new ReflectionProperty(UpgradeController::class, 'matchers'))->getDefaultValue();
+ $matcherConfigurations = [];
+ foreach ($declared as $matcher) {
+     $file = (string)($matcher['configurationFile'] ?? '');

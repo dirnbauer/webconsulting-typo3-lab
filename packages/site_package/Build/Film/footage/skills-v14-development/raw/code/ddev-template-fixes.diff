@@ -1,0 +1,102 @@
+diff --git a/.ddev/commands/host/docs b/.ddev/commands/host/docs
+old mode 100644
+new mode 100755
+diff --git a/.ddev/commands/host/pre-start-git-info b/.ddev/commands/host/pre-start-git-info
+old mode 100644
+new mode 100755
+diff --git a/.ddev/commands/host/setup b/.ddev/commands/host/setup
+old mode 100644
+new mode 100755
+diff --git a/.ddev/commands/install-all b/.ddev/commands/web/install-all
+old mode 100644
+new mode 100755
+similarity index 100%
+rename from .ddev/commands/install-all
+rename to .ddev/commands/web/install-all
+diff --git a/.ddev/commands/install-v11 b/.ddev/commands/web/install-v11
+old mode 100644
+new mode 100755
+similarity index 100%
+rename from .ddev/commands/install-v11
+rename to .ddev/commands/web/install-v11
+diff --git a/.ddev/commands/install-v12 b/.ddev/commands/web/install-v12
+old mode 100644
+new mode 100755
+similarity index 100%
+rename from .ddev/commands/install-v12
+rename to .ddev/commands/web/install-v12
+diff --git a/.ddev/commands/install-v13 b/.ddev/commands/web/install-v13
+old mode 100644
+new mode 100755
+similarity index 100%
+rename from .ddev/commands/install-v13
+rename to .ddev/commands/web/install-v13
+diff --git a/.ddev/commands/install-v14 b/.ddev/commands/web/install-v14
+old mode 100644
+new mode 100755
+similarity index 85%
+rename from .ddev/commands/install-v14
+rename to .ddev/commands/web/install-v14
+index 8ed8489..077f69e
+--- a/.ddev/commands/install-v14
++++ b/.ddev/commands/web/install-v14
+@@ -5,6 +5,7 @@
+ ## Example: ddev install-v14
+ 
+ VERSION=v14
++set -euo pipefail   # film run: stop at the first failing step instead of reporting success
+ 
+ rm -rf /var/www/html/$VERSION/*
+ mkdir -p /var/www/html/$VERSION/
+@@ -13,10 +14,10 @@ composer config extra.typo3/cms.web-dir public -d /var/www/html/$VERSION
+ composer config repositories.$EXTENSION_KEY path ../../$EXTENSION_KEY -d /var/www/html/$VERSION
+ composer config --no-plugins allow-plugins.typo3/cms-composer-installers true -d /var/www/html/$VERSION
+ composer config --no-plugins allow-plugins.typo3/class-alias-loader true -d /var/www/html/$VERSION
+-composer req t3/cms:'^14' $PACKAGE_NAME:'*@dev' --no-progress -n -d /var/www/html/$VERSION
++composer req typo3/minimal:'^14.3' typo3/cms-install:'^14.3' typo3/cms-lowlevel:'^14.3' typo3/cms-tstemplate:'^14.3' typo3/cms-impexp:'^14.3' typo3/cms-fluid-styled-content:'^14.3' typo3/theme-camino:'^14.3' $PACKAGE_NAME:'*@dev' --no-progress -n -d /var/www/html/$VERSION
+ composer req typo3/cms-extensionmanager --no-progress -n -d /var/www/html/$VERSION
+ composer req --dev typo3/cms-styleguide --no-progress -n -d /var/www/html/$VERSION
+-composer req typo3/cms-introduction --no-progress -n -d /var/www/html/$VERSION
++# film run: typo3/cms-introduction has no TYPO3 14 release (4.7.0 supports 12.4 and 13.4)
+ 
+ cd /var/www/html/$VERSION
+ 
+@@ -51,13 +52,13 @@ if [ -f config/sites/main/config.yaml ]; then
+     if ! grep -q "^dependencies:" config/sites/main/config.yaml; then
+         echo "" >> config/sites/main/config.yaml
+         echo "dependencies:" >> config/sites/main/config.yaml
+-        echo "  - bootstrap-package/full" >> config/sites/main/config.yaml
+-        echo "🎨 Site sets configured with Bootstrap Package"
++        echo "  - typo3/theme-camino" >> config/sites/main/config.yaml
++        echo "🎨 Site set: Camino"
+     fi
+ fi
+ 
+ # Generate styleguide demo content for UI pattern reference
+-vendor/bin/typo3 styleguide:generate
++vendor/bin/typo3 styleguide:generate --create
+ echo "📐 Styleguide demo content generated"
+ 
+ vendor/bin/typo3 cache:flush
+@@ -66,7 +67,6 @@ echo ""
+ echo "✅ TYPO3 $VERSION (v14.3 LTS) installation complete!"
+ echo "📦 Your extension is activated and ready to use"
+ echo "📐 TYPO3 Styleguide is available for UI pattern reference"
+-echo "📦 Introduction Package installed with demo content"
+ echo "🆕 v14 highlights: Camino theme (site-set opt-in), Context Panel, redesigned DocHeader, Fluid 5, Extbase #[Authorize]/#[RateLimit]"
+ 
+ # Auto-configure extension if configure script exists
+diff --git a/.ddev/web-build/Dockerfile b/.ddev/web-build/Dockerfile
+index 4c42ca7..089aedd 100644
+--- a/.ddev/web-build/Dockerfile
++++ b/.ddev/web-build/Dockerfile
+@@ -135,6 +135,9 @@ RUN echo "<h1>Perform this first</h1> <code>ddev install-v12</code>" > /var/www/
+ RUN mkdir -p /var/www/html/v13/public/typo3
+ RUN echo "<h1>Perform this first</h1> <code>ddev install-v13</code>" > /var/www/html/v13/public/index.html
+ RUN echo "<h1>Perform this first</h1> <code>ddev install-v13</code>" > /var/www/html/v13/public/typo3/index.html
++RUN mkdir -p /var/www/html/v14/public/typo3
++RUN echo "<h1>Perform this first</h1> <code>ddev install-v14</code>" > /var/www/html/v14/public/index.html
++RUN echo "<h1>Perform this first</h1> <code>ddev install-v14</code>" > /var/www/html/v14/public/typo3/index.html
+ 
+ ARG uid
+ ARG gid

@@ -1,0 +1,4 @@
+$ php extension-scanner.php --root=tools-v14 --path=powermail_cond
+Extension scanner (TYPO3 14.3.12, 23 Core matchers): 19 file(s) in 1 package(s); 1 strong, 0 weak, 0 parse error(s), 0 ignored file(s)
+  STRONG powermail_cond/ext_localconf.php:18 Method "configurePlugin()" needs at least 5 arguments.
+exit=1

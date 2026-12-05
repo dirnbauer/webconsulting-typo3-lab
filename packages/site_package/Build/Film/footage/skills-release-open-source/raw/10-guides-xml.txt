@@ -1,0 +1,3 @@
+$ cat > Documentation/guides.xml <<XML ... XML   # step 0 of typo3-docs, then title and versions set
+$ grep -Fc 'xmlns="https://www.phpdoc.org/guides"' Documentation/guides.xml
+1

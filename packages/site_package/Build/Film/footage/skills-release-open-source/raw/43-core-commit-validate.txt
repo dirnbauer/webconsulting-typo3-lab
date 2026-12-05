@@ -1,0 +1,11 @@
+$ scripts/validate-commit-message.py --message "$(git log -1 --format=%B)"
+============================================================
+TYPO3 Commit Message Validation
+============================================================
+
+❌ ERRORS:
+  • Line 13: Resolves must reference issue number: 'Resolves: #12345'
+
+❌ Validation failed. Please fix errors above.
+============================================================
+exit=1

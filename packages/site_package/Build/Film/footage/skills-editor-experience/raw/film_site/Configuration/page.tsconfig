@@ -1,0 +1,22 @@
+mod.web_list.viewMode {
+    default = grid
+    allowed = list,grid,compact,teaser,timeline
+
+    types.timeline {
+        label = Timeline
+        icon = actions-calendar
+        template = TimelineView
+        templateRootPath = EXT:film_site/Resources/Private/Backend/Templates/
+        css = EXT:film_site/Resources/Public/Css/timeline.css
+        displayColumns = label,datetime,teaser
+        columnsFromTCA = 0
+    }
+}
+
+mod.web_list.gridView.cols = 3
+mod.web_list.gridView.table.tx_news_domain_model_news {
+    titleField = title
+    descriptionField = teaser
+    imageField = fal_media
+    preview = 1
+}

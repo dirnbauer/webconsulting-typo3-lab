@@ -1,0 +1,84 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Update this project to 14.3 in DDEV</title><style>
+:root { --bg:#f6f7f9; --panel:#ffffff; --ink:#14171c; --muted:#5b6472; --line:#d9dde3;
+  --ok:#0f7b3f; --bad:#b4231b; --warn:#9a5b00; --add:#e7f6ec; --del:#fbe9e8; --accent:#2c5cc5; }
+* { box-sizing:border-box; }
+html,body { margin:0; width:1536px; height:864px; overflow:hidden; background:var(--bg); color:var(--ink);
+  font-family:"Inter","Helvetica Neue",Arial,sans-serif; }
+.frame { position:absolute; inset:24px 28px; display:flex; flex-direction:column; gap:14px; }
+.bar { display:flex; align-items:baseline; gap:16px; }
+.bar h1 { margin:0; font-size:30px; font-weight:650; letter-spacing:-0.01em; }
+.bar .where { font-size:19px; color:var(--muted); font-family:"JetBrains Mono","SF Mono",Menlo,monospace; }
+.panel { background:var(--panel); border:1px solid var(--line); border-radius:12px; overflow:hidden; flex:1; display:flex; flex-direction:column; }
+.panel .head { padding:10px 16px; border-bottom:1px solid var(--line); font-size:17px; color:var(--muted);
+  font-family:"JetBrains Mono","SF Mono",Menlo,monospace; display:flex; gap:10px; align-items:center; }
+.dots { display:inline-flex; gap:6px; } .dots i { width:12px; height:12px; border-radius:50%; background:#d0d4da; display:block; }
+pre { margin:0; padding:14px 18px; font-family:"JetBrains Mono","SF Mono",Menlo,monospace; font-size:21px; line-height:1.38;
+  white-space:pre; overflow:hidden; }
+pre .cmd { color:var(--accent); font-weight:600; }
+pre .ok { color:var(--ok); } pre .bad { color:var(--bad); font-weight:600; } pre .warn { color:var(--warn); }
+pre .add { background:var(--add); display:inline-block; width:100%; } pre .del { background:var(--del); display:inline-block; width:100%; }
+pre .hunk { color:var(--muted); }
+.gap { display:block; margin:4px 0; padding:2px 10px; font-family:"Inter",Arial,sans-serif; font-size:15px; color:var(--muted);
+  background:repeating-linear-gradient(135deg,#eef0f3 0 8px,#f6f7f9 8px 16px); border-radius:6px; width:max-content; }
+table { border-collapse:collapse; width:100%; font-size:22px; }
+th, td { text-align:left; padding:9px 16px; border-bottom:1px solid var(--line); vertical-align:top; }
+th { font-size:16px; text-transform:uppercase; letter-spacing:.06em; color:var(--muted); font-weight:600; }
+td.num { text-align:right; font-variant-numeric:tabular-nums; font-weight:650; }
+td.mono, span.mono { font-family:"JetBrains Mono","SF Mono",Menlo,monospace; font-size:19px; }
+.pill { display:inline-block; padding:2px 10px; border-radius:999px; font-size:16px; font-weight:650; }
+.pill.bad { background:var(--del); color:var(--bad); } .pill.ok { background:var(--add); color:var(--ok); } .pill.warn { background:#fdf1dc; color:var(--warn); }
+.cols { display:flex; gap:14px; flex:1; min-height:0; } .cols > .panel { flex:1; }
+.big { font-size:64px; font-weight:700; letter-spacing:-0.02em; }
+.note { font-size:15px; color:var(--muted); }
+#focus { outline:0; }
+</style></head><body><div class="frame"><div class="bar"><h1>Update this project to 14.3 in DDEV</h1><span class="where">behind the harness&#x27;s snapshot; four iterations</span></div><style>pre{font-size:14.5px}</style><div class="cols"><div class="panel"><div class="head"><span class="dots"><i></i><i></i><i></i></span>film-upgrade-proof · loop 140, rung-14 · iterations 1 and 2</div><pre><span class="cmd">$ t3u snapshot-create --loop 140 --name loop140-rung14-pre</span>
+✓ DDEV snapshot loop140-rung14-pre created and recorded.
+✓ snapshot loop140-rung14-pre created
+<span class="cmd">$ t3u loop-open --loop 140 --snapshot loop140-rung14-pre --rollback-ref git:7a8aad9467124f5be4b60af22047db814f5f9597 --stateful</span>
+✓ Loop 140-invariance-rung-14 opened against live-verified sealed inputs.
+✓ 140-invariance-rung-14 open
+## iteration 1, a: the contact form&#x27;s stored definition out of EXT:introduction (data before registration)
+cp: public/fileadmin/form_definitions: No such file or directory
+exit=1  [0 s]
+## iteration 1, b: Composer to ^14.3 in two passes, Bootstrap Package 16, without the Introduction Package
+TYPO3 CMS 14.3.12 (Application Context: Production) - PHP 8.3.32
+exit=0  [12 s]
+## iteration 1 failed (step a: no form_definitions folder, step b ran anyway): back to the loop&#x27;s rollback point
+exit=0  [25 s]
+## iteration 2, a: the contact form&#x27;s stored definition out of EXT:introduction (data before registration)
+exit=0  [3 s]
+## iteration 2, b: Composer to ^14.3 in two passes, Bootstrap Package 16, without the Introduction Package
+TYPO3 CMS 14.3.12 (Application Context: Production) - PHP 8.3.32
+exit=0  [12 s]
+## iteration 2, c: extension:setup, the Core command that performs the schema migrations
+Unknown column &#x27;user_settings&#x27; in &#x27;SET&#x27;
+Unknown column &#x27;user_settings&#x27; in &#x27;SET&#x27;
+exit=255  [0 s]
+## iteration 2, d: recovery: extension:setup logs in the CLI user before it migrates; schema first with typo3-console
+| Add fields    | 17      |
+| Add tables    | 2       |
+| Change fields | 329     |
+exit=0  [13 s]
+## iteration 2, e: extension setup, upgrade wizards to a fixed point, reference index
+[OK] No wizards available.
+exit=0  [5 s]
+</pre></div><div class="panel"><div class="head"><span class="dots"><i></i><i></i><i></i></span>iterations 2 to 4: the 500, the site set, the checks, the cache lifetime</div><pre>## iteration 2, f: checks
+TYPO3 CMS 14.3.12 (Application Context: Production)
+/ 500
+/de/ 500
+/content-examples/form-elements/forms 500
+/typo3/ 200
+exit=0  [1 s]
+## iteration 3: the site set bootstrap-package/full instead of the root template&#x27;s static include (constants stay, one is conditional)
+exit=0  [2 s]
+<span id="focus" style="display:inline-block;width:100%">## iteration 3: checks
+TYPO3 CMS 14.3.12 (Application Context: Production)
+/ 200
+/de/ 200
+/content-examples/form-elements/forms 200
+/typo3/ 200
+&lt;form&gt; on the form page: 1
+exit=0  [7 s]
+## iteration 4: restore 13.4&#x27;s page cache lifetime (Core 14 defaults to one year without config.cache_period)
+exit=0  [4 s]
+</span></pre></div></div><div class="note">1 failed on a folder Git does not keep, rolled back; 2 met Core 14.3.12&#x27;s extension:setup and the frontend 500; 3 passed; 4 restored the one-day cache lifetime. raw/proof/20-loop140.txt.</div></div></body></html>

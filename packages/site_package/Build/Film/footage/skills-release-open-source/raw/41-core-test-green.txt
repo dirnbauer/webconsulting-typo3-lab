@@ -1,0 +1,13 @@
+$ Build/Scripts/runTests.sh -s unit typo3/sysext/install/Tests/Unit/ExtensionScanner/Php/Matcher/MethodArgumentRequiredStaticMatcherTest.php   # with the fix
+Configuration: ~/projects/film-runs/skills-release-open-source/core/typo3-core/Build/phpunit/UnitTests.xml
+...........                                                       11 / 11 (100%)
+Time: 00:00.012, Memory: 26.00 MB
+OK (11 tests, 22 assertions)
+Remove container for network "typo3-core-32148"
+###########################################################################
+Result of unit
+Container runtime: docker
+Container suffix: 32148
+PHP: 8.5
+SUCCESS
+###########################################################################

@@ -1,0 +1,634 @@
+$ composer test:php:lint   # find *.php Classes Configuration -name "*.php" | xargs php -l
+19 files, 0 with syntax errors
+exit=0
+
+$ composer test:php:cs   # php-cs-fixer fix --dry-run --config=.project/tests/.php-cs-fixer.php --diff
+Setting PHP_CS_FIXER_IGNORE_ENV environment variable is deprecated and will be removed in 4.0, use unsupportedPhpVersionAllowed config instead.
+You are running PHP CS Fixer on PHP 8.6.0, but the minimum PHP version supported by your project in composer.json is PHP 8.1. Executing PHP CS Fixer on newer PHP versions may introduce syntax or features not yet available in PHP 8.1, which could cause issues under that version. It is recommended to run PHP CS Fixer on PHP 8.1, to fit your project specifics.
+If you need help while solving warnings, ask at https://github.com/PHP-CS-Fixer/PHP-CS-Fixer/discussions/, we will help you!
+
+PHP CS Fixer 3.95.33 Adalbertus by Fabien Potencier, Dariusz Ruminski and contributors.
+PHP runtime: 8.6.0
+PHP CS Fixer currently supports PHP syntax only up to PHP 8.5, current PHP version: 8.6.0. Execution may be unstable. You may experience code modified in a wrong way. Please report such cases at https://github.com/PHP-CS-Fixer/PHP-CS-Fixer. Remove Config::setUnsupportedPhpVersionAllowed(true) to allow executions only on supported PHP versions.
+Loaded config TYPO3 from ".project/tests/.php-cs-fixer.php".
+Running analysis on 9 cores with 10 files per process.
+   1) .project/tests/../../Classes/Domain/Validator/ConditionAwareValidator.php
+      ---------- begin diff ----------
+--- ~/projects/film-runs/skills-code-migration/powermail_cond/Classes/Domain/Validator/ConditionAwareValidator.php
++++ ~/projects/film-runs/skills-code-migration/powermail_cond/Classes/Domain/Validator/ConditionAwareValidator.php
+@@ -9,7 +9,6 @@
+ use In2code\Powermail\Domain\Validator\InputValidator;
+ use In2code\Powermail\Utility\ConfigurationUtility;
+ use In2code\PowermailCond\Domain\Model\Condition;
+-use Throwable;
+ 
+ class ConditionAwareValidator extends InputValidator
+ {
+@@ -17,7 +16,7 @@
+      * Validate a single field
+      *
+      * @param mixed $value
+-     * @throws Throwable
++     * @throws \Throwable
+      */
+     protected function isValidFieldInMandatoryValidation(Field $field, $value): void
+     {
+@@ -37,8 +36,8 @@
+                 /** @var Field $field */
+                 foreach ($page->getFields() as $field) {
+                     if (!empty($arguments[$formUid][$pageUid][$marker][Condition::INDEX_ACTION])) {
+-                        if ($arguments[$formUid][$pageUid][$marker][Condition::INDEX_ACTION] ===
+-                            Condition::ACTION_HIDE_STRING) {
++                        if ($arguments[$formUid][$pageUid][$marker][Condition::INDEX_ACTION]
++                            === Condition::ACTION_HIDE_STRING) {
+                             return;
+                         }
+                     }
+@@ -46,8 +45,8 @@
+             }
+         } else {
+             if (!empty($arguments[Condition::INDEX_TODO][$formUid][$pageUid][$marker][Condition::INDEX_ACTION])) {
+-                if ($arguments[Condition::INDEX_TODO][$formUid][$pageUid][$marker][Condition::INDEX_ACTION] ===
+-                    Condition::ACTION_HIDE_STRING) {
++                if ($arguments[Condition::INDEX_TODO][$formUid][$pageUid][$marker][Condition::INDEX_ACTION]
++                    === Condition::ACTION_HIDE_STRING) {
+                     return;
+                 }
+             }
+
+      ----------- end diff -----------
+
+   2) .project/tests/../../Classes/Domain/Model/ConditionContainer.php
+      ---------- begin diff ----------
+--- ~/projects/film-runs/skills-code-migration/powermail_cond/Classes/Domain/Model/ConditionContainer.php
++++ ~/projects/film-runs/skills-code-migration/powermail_cond/Classes/Domain/Model/ConditionContainer.php
+@@ -5,7 +5,6 @@
+ namespace In2code\PowermailCond\Domain\Model;
+ 
+ use In2code\Powermail\Domain\Model\Form;
+-use Throwable;
+ use TYPO3\CMS\Extbase\DomainObject\AbstractEntity;
+ use TYPO3\CMS\Extbase\Persistence\ObjectStorage;
+ 
+@@ -21,7 +20,7 @@
+     protected bool $somethingChanged = true;
+ 
+     /**
+-     * @throws Throwable
++     * @throws \Throwable
+      */
+     public function applyConditions(Form $form, array $arguments): array
+     {
+
+      ----------- end diff -----------
+
+   3) .project/tests/../../Classes/Domain/Model/Rule.php
+      ---------- begin diff ----------
+--- ~/projects/film-runs/skills-code-migration/powermail_cond/Classes/Domain/Model/Rule.php
++++ ~/projects/film-runs/skills-code-migration/powermail_cond/Classes/Domain/Model/Rule.php
+@@ -8,7 +8,6 @@
+ use In2code\Powermail\Domain\Model\Form;
+ use In2code\Powermail\Domain\Model\Page;
+ use In2code\PowermailCond\Domain\Comparator\Comparison;
+-use Throwable;
+ use TYPO3\CMS\Extbase\DomainObject\AbstractEntity;
+ 
+ class Rule extends AbstractEntity
+@@ -85,7 +84,7 @@
+     }
+ 
+     /**
+-     * @throws Throwable
++     * @throws \Throwable
+      */
+     public function applies(Form $form): bool
+     {
+
+      ----------- end diff -----------
+
+   4) .project/tests/../../Classes/Domain/Model/Condition.php
+      ---------- begin diff ----------
+--- ~/projects/film-runs/skills-code-migration/powermail_cond/Classes/Domain/Model/Condition.php
++++ ~/projects/film-runs/skills-code-migration/powermail_cond/Classes/Domain/Model/Condition.php
+@@ -9,14 +9,9 @@
+ use In2code\Powermail\Domain\Model\Page;
+ use In2code\Powermail\Domain\Repository\FieldRepository;
+ use In2code\Powermail\Domain\Repository\PageRepository;
+-use Throwable;
+ use TYPO3\CMS\Core\Utility\GeneralUtility;
+ use TYPO3\CMS\Extbase\DomainObject\AbstractEntity;
+ use TYPO3\CMS\Extbase\Persistence\ObjectStorage;
+-
+-use function is_numeric;
+-use function stripos;
+-use function substr;
+ 
+ class Condition extends AbstractEntity
+ {
+@@ -103,15 +98,15 @@
+     public function getTargetField()
+     {
+         $targetField = $this->targetField;
+-        if (is_numeric($targetField)) {
++        if (\is_numeric($targetField)) {
+             $fieldRepository = GeneralUtility::makeInstance(FieldRepository::class);
+             /** @var Field|null $field */
+             $field = $fieldRepository->findByUid((int)$targetField);
+             return $field;
+         }
+-        if (stripos($targetField, 'fieldset:') !== false) {
++        if (\stripos($targetField, 'fieldset:') !== false) {
+             $pageRepository = GeneralUtility::makeInstance(PageRepository::class);
+-            $uid = substr($targetField, 9);
++            $uid = \substr($targetField, 9);
+             /** @var Page|null $page */
+             $page = $pageRepository->findByUid((int)$uid);
+             return $page;
+@@ -165,7 +160,7 @@
+     }
+ 
+     /**
+-     * @throws Throwable
++     * @throws \Throwable
+      */
+     public function apply(Form $form, array $arguments): array
+     {
+@@ -180,7 +175,7 @@
+     }
+ 
+     /**
+-     * @throws Throwable
++     * @throws \Throwable
+      */
+     public function negate(Form $form, array $arguments): array
+     {
+@@ -195,7 +190,7 @@
+     }
+ 
+     /**
+-     * @throws Throwable
++     * @throws \Throwable
+      */
+     protected function process(Form $form, array $arguments, string $action): array
+     {
+@@ -207,11 +202,11 @@
+     }
+ 
+     /**
+-     * @throws Throwable
++     * @throws \Throwable
+      */
+     protected function processPage(Form $form, array $arguments, string $action): array
+     {
+-        $targetPageUid = (int)substr($this->targetField, 9);
++        $targetPageUid = (int)\substr($this->targetField, 9);
+ 
+         $formUid = $form->getUid();
+         /** @var Page $page */
+@@ -224,7 +219,7 @@
+     }
+ 
+     /**
+-     * @throws Throwable
++     * @throws \Throwable
+      */
+     protected function processField(Form $form, array $arguments, string $action): array
+     {
+@@ -248,7 +243,7 @@
+      *
+      * @param bool $weakRule A weak rule can not overrule a strong rule (e.g. a page gets shown [=weak] but another rule
+      *  hides the field [=strong])
+-     * @throws Throwable
++     * @throws \Throwable
+      */
+     protected function applyOnField(
+         int $formUid,
+@@ -268,8 +263,8 @@
+             return $arguments;
+         }
+         $arguments[self::INDEX_TODO][$formUid][$pageUid][$fieldMarker][self::INDEX_ACTION] = $action;
+-        $arguments[self::INDEX_TODO][$formUid][$pageUid][$fieldMarker][self::INDEX_MATCHING_CONDITION][$conditionUid] =
+-            $conditionUid;
++        $arguments[self::INDEX_TODO][$formUid][$pageUid][$fieldMarker][self::INDEX_MATCHING_CONDITION][$conditionUid]
++            = $conditionUid;
+ 
+         // Backup field value if field gets hidden
+         if ($action === self::ACTION_HIDE_STRING) {
+@@ -288,7 +283,7 @@
+     }
+ 
+     /**
+-     * @throws Throwable
++     * @throws \Throwable
+      */
+     protected function applyOnPage(int $formUid, Page $page, array $arguments, string $action): array
+     {
+@@ -310,7 +305,7 @@
+     }
+ 
+     /**
+-     * @throws Throwable
++     * @throws \Throwable
+      */
+     public function applies(Form $form): bool
+     {
+
+      ----------- end diff -----------
+
+   5) .project/tests/../../Classes/Exception/MissingPowermailParameterException.php
+      ---------- begin diff ----------
+--- ~/projects/film-runs/skills-code-migration/powermail_cond/Classes/Exception/MissingPowermailParameterException.php
++++ ~/projects/film-runs/skills-code-migration/powermail_cond/Classes/Exception/MissingPowermailParameterException.php
+@@ -4,15 +4,12 @@
+ 
+ namespace In2code\PowermailCond\Exception;
+ 
+-use Exception;
+-use Throwable;
+-
+-class MissingPowermailParameterException extends Exception
++class MissingPowermailParameterException extends \Exception
+ {
+     private const MESSAGE = 'No powermail parameters are given - e.g. &tx_powermail_pi1[mail][form]=123';
+     public const CODE = 1643809128416;
+ 
+-    public function __construct(?Throwable $previous = null)
++    public function __construct(?\Throwable $previous = null)
+     {
+         parent::__construct(self::MESSAGE, self::CODE, $previous);
+     }
+
+      ----------- end diff -----------
+
+   6) .project/tests/../../Classes/Exception/UnsupportedVariableTypeException.php
+      ---------- begin diff ----------
+--- ~/projects/film-runs/skills-code-migration/powermail_cond/Classes/Exception/UnsupportedVariableTypeException.php
++++ ~/projects/film-runs/skills-code-migration/powermail_cond/Classes/Exception/UnsupportedVariableTypeException.php
+@@ -4,15 +4,12 @@
+ 
+ namespace In2code\PowermailCond\Exception;
+ 
+-use Exception;
+-use Throwable;
+-
+-class UnsupportedVariableTypeException extends Exception
++class UnsupportedVariableTypeException extends \Exception
+ {
+     private const MESSAGE = 'A value for a field can only be array or string';
+     public const CODE = 1588236757;
+ 
+-    public function __construct(?Throwable $previous = null)
++    public function __construct(?\Throwable $previous = null)
+     {
+         parent::__construct(self::MESSAGE, self::CODE, $previous);
+     }
+
+      ----------- end diff -----------
+
+   7) .project/tests/../../ext_localconf.php
+      ---------- begin diff ----------
+--- ~/projects/film-runs/skills-code-migration/powermail_cond/ext_localconf.php
++++ ~/projects/film-runs/skills-code-migration/powermail_cond/ext_localconf.php
+@@ -1,10 +1,10 @@
+ <?php
+ 
+-use TYPO3\CMS\Extbase\Utility\ExtensionUtility;
+-use In2code\PowermailCond\Controller\ConditionController;
+-use In2code\PowermailCond\Backend\Form\Element\Note;
+ use In2code\Powermail\Domain\Validator\InputValidator;
++use In2code\PowermailCond\Backend\Form\Element\Note;
++use In2code\PowermailCond\Controller\ConditionController;
+ use In2code\PowermailCond\Domain\Validator\ConditionAwareValidator;
++use TYPO3\CMS\Extbase\Utility\ExtensionUtility;
+ 
+ /** @noinspection PhpFullyQualifiedNameUsageInspection */
+ if (!defined('TYPO3')) {
+
+      ----------- end diff -----------
+
+   8) .project/tests/../../Configuration/TCA/tx_powermailcond_domain_model_rule.php
+      ---------- begin diff ----------
+--- ~/projects/film-runs/skills-code-migration/powermail_cond/Configuration/TCA/tx_powermailcond_domain_model_rule.php
++++ ~/projects/film-runs/skills-code-migration/powermail_cond/Configuration/TCA/tx_powermailcond_domain_model_rule.php
+@@ -234,7 +234,7 @@
+                 'items' => [
+                     [
+                         'label' => '',
+-                        'value' => 0
++                        'value' => 0,
+                     ],
+                 ],
+                 'foreign_table' => 'tx_powermailcond_domain_model_condition',
+
+      ----------- end diff -----------
+
+   9) .project/tests/../../Configuration/TCA/tx_powermailcond_domain_model_condition.php
+      ---------- begin diff ----------
+--- ~/projects/film-runs/skills-code-migration/powermail_cond/Configuration/TCA/tx_powermailcond_domain_model_condition.php
++++ ~/projects/film-runs/skills-code-migration/powermail_cond/Configuration/TCA/tx_powermailcond_domain_model_condition.php
+@@ -221,7 +221,7 @@
+                 'items' => [
+                     [
+                         'label' => '',
+-                        'value' => 0
++                        'value' => 0,
+                     ],
+                 ],
+                 'foreign_table' => 'tx_powermailcond_domain_model_conditioncontainer',
+
+      ----------- end diff -----------
+
+  10) .project/tests/../../Classes/Backend/Form/Element/Note.php
+      ---------- begin diff ----------
+--- ~/projects/film-runs/skills-code-migration/powermail_cond/Classes/Backend/Form/Element/Note.php
++++ ~/projects/film-runs/skills-code-migration/powermail_cond/Classes/Backend/Form/Element/Note.php
+@@ -6,7 +6,6 @@
+ 
+ use In2code\Powermail\Domain\Model\Field;
+ use In2code\Powermail\Domain\Model\Page;
+-use Throwable;
+ use TYPO3\CMS\Backend\Form\Element\AbstractFormElement;
+ use TYPO3\CMS\Core\Database\ConnectionPool;
+ use TYPO3\CMS\Core\Localization\LanguageService;
+@@ -31,7 +30,7 @@
+     }
+ 
+     /**
+-     * @throws Throwable
++     * @throws \Throwable
+      */
+     public function render(): array
+     {
+@@ -49,7 +48,7 @@
+     }
+ 
+     /**
+-     * @throws Throwable
++     * @throws \Throwable
+      */
+     protected function formHasTooManyFields(): bool
+     {
+@@ -58,7 +57,7 @@
+     }
+ 
+     /**
+-     * @throws Throwable
++     * @throws \Throwable
+      */
+     protected function getNumberOfFormFields(int $formUid): int
+     {
+
+      ----------- end diff -----------
+
+  11) .project/tests/../../Classes/Controller/ConditionController.php
+      ---------- begin diff ----------
+--- ~/projects/film-runs/skills-code-migration/powermail_cond/Classes/Controller/ConditionController.php
++++ ~/projects/film-runs/skills-code-migration/powermail_cond/Classes/Controller/ConditionController.php
+@@ -12,15 +12,7 @@
+ use In2code\PowermailCond\Exception\MissingPowermailParameterException;
+ use In2code\PowermailCond\Exception\UnsupportedVariableTypeException;
+ use Psr\Http\Message\ResponseInterface;
+-use Throwable;
+ use TYPO3\CMS\Extbase\Mvc\Controller\ActionController;
+-
+-use function array_key_exists;
+-use function is_array;
+-use function is_string;
+-use function json_encode;
+-
+-use const JSON_THROW_ON_ERROR;
+ 
+ class ConditionController extends ActionController
+ {
+@@ -41,7 +33,7 @@
+     /**
+      * Build Condition for AJAX call
+      *
+-     * @throws Throwable
++     * @throws \Throwable
+      */
+     public function buildConditionAction(): ResponseInterface
+     {
+@@ -67,13 +59,13 @@
+         }
+ 
+         foreach ($powermailArguments['field'] as $fieldName => $fieldValue) {
+-            if (!array_key_exists($fieldName, $fields)) {
++            if (!\array_key_exists($fieldName, $fields)) {
+                 continue;
+             }
+-            if (is_array($fieldValue)) {
+-                $fieldValue = json_encode($fieldValue, JSON_THROW_ON_ERROR);
++            if (\is_array($fieldValue)) {
++                $fieldValue = \json_encode($fieldValue, \JSON_THROW_ON_ERROR);
+             }
+-            if (!is_string($fieldValue)) {
++            if (!\is_string($fieldValue)) {
+                 throw new UnsupportedVariableTypeException();
+             }
+             $fields[$fieldName]->setText($fieldValue);
+@@ -88,6 +80,6 @@
+             unset($arguments['backup'], $arguments['field']);
+         }
+ 
+-        return $this->jsonResponse(json_encode($arguments, JSON_THROW_ON_ERROR));
++        return $this->jsonResponse(\json_encode($arguments, \JSON_THROW_ON_ERROR));
+     }
+ }
+
+      ----------- end diff -----------
+
+  12) .project/tests/../../Classes/UserFunc/GetPowermailFormsWithoutConditionRelation.php
+      ---------- begin diff ----------
+--- ~/projects/film-runs/skills-code-migration/powermail_cond/Classes/UserFunc/GetPowermailFormsWithoutConditionRelation.php
++++ ~/projects/film-runs/skills-code-migration/powermail_cond/Classes/UserFunc/GetPowermailFormsWithoutConditionRelation.php
+@@ -4,12 +4,8 @@
+ 
+ namespace In2code\PowermailCond\UserFunc;
+ 
+-use Throwable;
+ use TYPO3\CMS\Core\Database\ConnectionPool;
+ use TYPO3\CMS\Core\Database\Query\Restriction\DeletedRestriction;
+-
+-use function array_keys;
+-use function in_array;
+ 
+ /**
+  * Remove all forms from the selectable items that are already selected in another condition container.
+@@ -16,12 +12,10 @@
+  */
+ class GetPowermailFormsWithoutConditionRelation
+ {
+-    public function __construct(protected ConnectionPool $connectionPool)
+-    {
+-    }
++    public function __construct(protected ConnectionPool $connectionPool) {}
+ 
+     /**
+-     * @throws Throwable
++     * @throws \Throwable
+      */
+     public function filterForms(array &$params): void
+     {
+@@ -32,7 +26,7 @@
+         $items = (array)$params['items'];
+         foreach ($items as $key => $form) {
+             $formUid = (int)$form[1];
+-            if (!in_array($formUid, $formsToSkip)) {
++            if (!\in_array($formUid, $formsToSkip)) {
+                 $availableForms[$formUid] = $key;
+             }
+         }
+@@ -45,7 +39,7 @@
+         $query->select('form')
+               ->distinct()
+               ->from('tx_powermailcond_domain_model_conditioncontainer')
+-              ->where($query->expr()->in('form', array_keys($availableForms)));
++              ->where($query->expr()->in('form', \array_keys($availableForms)));
+         $existingForms = $query->executeQuery()->fetchFirstColumn();
+ 
+         foreach ($existingForms as $uid) {
+
+      ----------- end diff -----------
+
+  13) .project/tests/../../Classes/UserFunc/GetPowermailFields.php
+      ---------- begin diff ----------
+--- ~/projects/film-runs/skills-code-migration/powermail_cond/Classes/UserFunc/GetPowermailFields.php
++++ ~/projects/film-runs/skills-code-migration/powermail_cond/Classes/UserFunc/GetPowermailFields.php
+@@ -2,11 +2,10 @@
+ 
+ namespace In2code\PowermailCond\UserFunc;
+ 
+-use TYPO3\CMS\Core\Database\Connection;
+ use In2code\Powermail\Domain\Model\Field;
+ use In2code\Powermail\Domain\Model\Form;
+ use In2code\Powermail\Domain\Model\Page;
+-use Throwable;
++use TYPO3\CMS\Core\Database\Connection;
+ use TYPO3\CMS\Core\Database\ConnectionPool;
+ use TYPO3\CMS\Core\Database\Query\Restriction\HiddenRestriction;
+ use TYPO3\CMS\Core\Utility\GeneralUtility;
+@@ -22,12 +21,10 @@
+         'check',
+     ];
+ 
+-    public function __construct(protected ConnectionPool $connectionPool)
+-    {
+-    }
++    public function __construct(protected ConnectionPool $connectionPool) {}
+ 
+     /**
+-     * @throws Throwable
++     * @throws \Throwable
+      */
+     public function getFormFieldsForCondition(array &$params): void
+     {
+@@ -48,7 +45,7 @@
+     }
+ 
+     /**
+-     * @throws Throwable
++     * @throws \Throwable
+      */
+     public function getFormFieldsForRule(array &$params): void
+     {
+@@ -72,7 +69,7 @@
+     }
+ 
+     /**
+-     * @throws Throwable
++     * @throws \Throwable
+      */
+     private function getParamsForForm(array $params, int $formUid): array
+     {
+
+      ----------- end diff -----------
+
+  14) .project/tests/../../Classes/Domain/Comparator/Comparison.php
+      ---------- begin diff ----------
+--- ~/projects/film-runs/skills-code-migration/powermail_cond/Classes/Domain/Comparator/Comparison.php
++++ ~/projects/film-runs/skills-code-migration/powermail_cond/Classes/Domain/Comparator/Comparison.php
+@@ -6,22 +6,11 @@
+ 
+ use In2code\Powermail\Domain\Model\Field;
+ use In2code\PowermailCond\Domain\Model\Rule;
+-use JsonException;
+ use TYPO3\CMS\Core\Utility\GeneralUtility;
+-
+-use function in_array;
+-use function is_array;
+-use function json_decode;
+-use function strpos;
+-
+-use const JSON_THROW_ON_ERROR;
+-use const PHP_EOL;
+ 
+ class Comparison
+ {
+-    public function __construct(protected int $operation)
+-    {
+-    }
++    public function __construct(protected int $operation) {}
+ 
+     public function evaluate(Field $leftField, string $valueToMatch, ?Field $rightField): bool
+     {
+@@ -73,8 +62,8 @@
+         $value = $field->getText();
+         if (($value[0] ?? '') === '{') {
+             try {
+-                return json_decode($value, true, 512, JSON_THROW_ON_ERROR);
+-            } catch (JsonException) {
++                return \json_decode($value, true, 512, \JSON_THROW_ON_ERROR);
++            } catch (\JsonException) {
+                 // No JSON, no problem.
+             }
+         }
+@@ -90,10 +79,10 @@
+         if (empty($needle) || empty($haystack)) {
+             return false;
+         }
+-        if (strpos((string)$needle, PHP_EOL)) {
+-            $needle = GeneralUtility::trimExplode(PHP_EOL, $needle);
++        if (\strpos((string)$needle, \PHP_EOL)) {
++            $needle = GeneralUtility::trimExplode(\PHP_EOL, $needle);
+         }
+-        if (is_array($needle)) {
++        if (\is_array($needle)) {
+             foreach ($needle as $needleString) {
+                 if (!empty($needleString) && str_contains($haystack, $needleString)) {
+                     return true;
+@@ -101,8 +90,8 @@
+             }
+             return false;
+         }
+-        if (is_array($haystack)) {
+-            return in_array($needle, $haystack, false);
++        if (\is_array($haystack)) {
++            return \in_array($needle, $haystack, false);
+         }
+         return str_contains($haystack, $needle);
+     }
+
+      ----------- end diff -----------
+
+
+Found 14 of 19 files that can be fixed in 0.288 seconds, 52.00 MB memory used
+exit=0
+
+$ php-cs-fixer fix --config=.project/tests/.php-cs-fixer.php   # the repository's own fixer (the 197bead tree already fails 13 of 18 files under typo3/coding-standards 0.9)
+Running analysis on 9 cores with 10 files per process.
+Fixed 14 of 19 files in 0.352 seconds, 52.00 MB memory used
+
+$ composer test:php:cs
+Running analysis on 9 cores with 10 files per process.
+Found 0 of 19 files that can be fixed in 0.144 seconds, 16.00 MB memory used
+exit=0
+
+$ composer test:ts:lint   # typoscript-lint -c .project/tests/typoscript-lint.yml --fail-on-warnings  (host PHP 8.6 deprecation notices of the linter itself suppressed)
+...                                                  [3 / 3, 100%]
+
+Complete without warnings
+exit=0
+
+$ vendor/bin/phpstan analyse -c phpstan.neon   # again, after the fixer
+ [OK] No errors                                                                 

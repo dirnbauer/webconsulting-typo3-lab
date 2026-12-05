@@ -66,3 +66,8 @@ dump.sql.gz
 # copy one into the web container from inside the repository.
 auth.json
 /.ddev/homeadditions/.composer/
+
+# Film pipeline: stills, contact sheets and silent cuts are made again by render-films.mjs --review;
+# the notes reviews/<id>.md are kept. Scratch dumps of backend pages are not footage.
+/packages/site_package/Build/Film/reviews/*/
+/packages/site_package/Build/Film/footage/**/look/

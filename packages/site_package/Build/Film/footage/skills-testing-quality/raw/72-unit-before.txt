@@ -1,0 +1,13 @@
+$ vendor/bin/phpunit --bootstrap vendor/autoload.php Tests/Unit   # Build/phpunit/UnitTests.xml points into the lab's vendor/
+PHPUnit 13.5.1 by Sebastian Bergmann and contributors.
+
+Runtime:       PHP 8.6.0
+
+...............................................................  63 / 131 ( 48%)
+............................................................... 126 / 131 ( 96%)
+.....                                                           131 / 131 (100%)
+
+Time: 00:00.028, Memory: 24.00 MB
+
+OK (131 tests, 459 assertions)
+exit=0

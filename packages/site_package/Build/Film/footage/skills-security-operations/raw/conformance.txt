@@ -1,0 +1,83 @@
+
+  TYPO3 14 Gold — conformance report (the lab)
+
+  PASS     STRUCT-001  error   config/ at composer-project root, no build/config
+  FAIL     STRUCT-002  error   no secret values in settings.php
+  FAIL     STRUCT-003  error   additional.php sources $_SERVER
+  PASS     STRUCT-004  warning type:project + committed composer.lock
+  PASS     STRUCT-005  warning config/sites/*/config.yaml present
+  PASS     STRUCT-006  error   no committed live-env files
+  FAIL     STRUCT-007  warning .gitignore excludes vendor/var/public + live-env
+  PASS     STRUCT-008  info    no legacy build/config
+  ADVISORY DRO-019     info    template is intentionally a single repo; production sites split app/deploy/infra
+  PASS     CI-IMG-001  error   no alpine:edge
+  FAIL     CI-IMG-002  error   cache image = none
+  FAIL     CI-IMG-003  error   app=- db pinned=False
+  FAIL     CI-IMG-004  error   no secret values in settings.php
+  FAIL     CI-IMG-005  error   no debug/wildcard defaults; no dev-mode flags in additional.php
+  PASS     CI-IMG-006  warning ofelia not :latest
+  PASS     CI-IMG-007  warning resource limits on all long-running services
+  FAIL     CI-IMG-008  warning db missing healthcheck
+  PASS     CI-IMG-009  warning docker.sock only via socket-proxy
+  PASS     CI-IMG-010  warning dev images pinned
+  FAIL     CI-IMG-011  warning canonical compose.yaml
+  PASS     CI-IMG-012  warning no COMPOSE_FILE overlay chain
+  FAIL     CI-IMG-013  info    SGID (g+s) on writable dirs
+  PASS     CI-IMG-014  info    no PHP 8.2 runtime
+  FAIL     CI-IMG-015  info    OCI labels (version/source/vendor)
+  PASS     DRO-001     error   all persistent services healthchecked
+  PASS     DRO-002     error   depends_on conditions correct
+  PASS     DRO-003     error   restart policy on persistent services
+  FAIL     DRO-015     warning ofelia failure webhook configured
+  ADVISORY DRO-017     info    php-fpm status endpoint is configured in the shared t3re image, not this repo
+  FAIL     DRO-020     info    compose.yaml canonical
+  PASS     CI-001      warning ofelia not :latest
+  FAIL     CI-002      warning COMPOSER_AUTH via BuildKit secret
+  FAIL     DRO-013     error   restore-verify job present
+  FAIL     SC-001      error   composer audit wired into a build job
+  FAIL     SC-002      error   trivy gate --exit-code 1 wired into a build job
+  FAIL     SC-003      error   no SBOM generation in pipeline
+  PASS     SC-007      error   all task image_resources pinned
+  FAIL     SC-008      error   fly download checksum-verified
+  PASS     SC-009      error   dependency updates via MR / Renovate
+  FAIL     SC-010      warning GitLab secret detection enabled
+  FAIL     SC-011      warning test gate: missing 'test' or 'build-and-sign' job
+  PASS     SC-012      warning composer.lock committed
+  PASS     SC-013      warning runtime images pinned (first-party :latest allowed)
+  FAIL     SC-014      error   stack-level SBOM produced per release
+  PASS     SC-015      error   pecl installs pinned (or no pecl usage)
+  PASS     SC-016      error   no undeclared vendoring
+  ADVISORY DEPLOY-001  warning template colocates ci/ to demonstrate; production sites use a deploy repo
+  PASS     DEPLOY-002  warning no colocated ansible/
+  FAIL     DRO-004     error   cache requires auth
+  FAIL     DRO-005     error   cache persistence disabled
+  FAIL     DRO-006     error   cache eviction bounded
+  FAIL     DRO-008     error   cache image = none
+  PASS     DRO-009     error   persistent images pinned
+  FAIL     DRO-010     error   no FROM line
+  FAIL     DRO-012     warning no dev-mode flags; no dev-mode flags in additional.php
+  FAIL     DRO-014     error   ofelia scheduler, no in-image dcron
+  FAIL     DRO-016     warning FileWriter not pointed at php:// stream
+  ADVISORY DRO-018     warning uptime monitoring is registered per deployed site, not in the template
+  PASS     DEP-001     error   php require + platform set
+  PASS     DEP-002     error   no dev-branch constraints
+  PASS     DEP-003     warning minimum-stability stable
+  PASS     DEP-004     warning composer.lock present
+  FAIL     DRO-007     error   ofelia via socket-proxy, no direct sock
+  FAIL     DRO-011     error   no committed creds; .env ignored; .env.dist schema
+  FAIL     SC-004      error   no cosign signing in pipeline
+  FAIL     SC-005      error   COMPOSER_AUTH via BuildKit secret
+  FAIL     SC-006      error   no secret values in settings.php
+  PASS     SEC-001     error   no bare/latest redis image
+  FAIL     SEC-002     error   no hardcoded installToolPassword
+  FAIL     SEC-003     error   encryptionKey env-driven
+  PASS     SEC-004     error   no committed live-env files
+  FAIL     SEC-005     warning devIPmask not wildcard (settings + additional)
+  PASS     SEC-006     warning trustedHostsPattern not wildcard
+  FAIL     DOC-001     error   AGENTS.md present
+  FAIL     DOC-002     error   CLAUDE.md -> AGENTS.md symlink
+  FAIL     DOC-003     warning README documents setup/env/make
+
+  repo-scope score: 40%  (222/550 pts, 41 failing)
+  FAILING: STRUCT-002, STRUCT-003, STRUCT-007, CI-IMG-002, CI-IMG-003, CI-IMG-004, CI-IMG-005, CI-IMG-008, CI-IMG-011, CI-IMG-013, CI-IMG-015, DRO-015, DRO-020, CI-002, DRO-013, SC-001, SC-002, SC-003, SC-008, SC-010, SC-011, SC-014, DRO-004, DRO-005, DRO-006, DRO-008, DRO-010, DRO-012, DRO-014, DRO-016, DRO-007, DRO-011, SC-004, SC-005, SC-006, SEC-002, SEC-003, SEC-005, DOC-001, DOC-002, DOC-003
+

@@ -1,0 +1,36 @@
+# 2026-12-05T18:08:42+01:00 film assembly worker F3: the lab after its reseed (marker 18:04), read-only GETs; the checks of typo3-seo (14:44) run again without the sed that rewrote the host
+$ curl -sk https://webconsulting-typo3-lab.ddev.site/blog/en/ | grep -o -E '<link rel="(canonical|alternate)"[^>]*>'
+<link rel="canonical" href="https://webconsulting-typo3-lab.ddev.site/blog/en/">
+<link rel="alternate" hreflang="de-DE" href="https://webconsulting-typo3-lab.ddev.site/blog/">
+<link rel="alternate" hreflang="en-US" href="https://webconsulting-typo3-lab.ddev.site/blog/en/">
+<link rel="alternate" hreflang="zh-CN" href="https://webconsulting-typo3-lab.ddev.site/blog/zh/">
+<link rel="alternate" hreflang="x-default" href="https://webconsulting-typo3-lab.ddev.site/blog/">
+$ curl -sk https://webconsulting-typo3-lab.ddev.site/blog/ | grep -o -E '<link rel="(canonical|alternate)"[^>]*>|<html[^>]*lang="[^"]*"'
+<html lang="de-DE"
+<link rel="canonical" href="https://webconsulting-typo3-lab.ddev.site/blog/">
+<link rel="alternate" hreflang="de-DE" href="https://webconsulting-typo3-lab.ddev.site/blog/">
+<link rel="alternate" hreflang="en-US" href="https://webconsulting-typo3-lab.ddev.site/blog/en/">
+<link rel="alternate" hreflang="zh-CN" href="https://webconsulting-typo3-lab.ddev.site/blog/zh/">
+<link rel="alternate" hreflang="x-default" href="https://webconsulting-typo3-lab.ddev.site/blog/">
+$ curl -sk -o /dev/null -w '%{http_code} %{content_type}\n' https://webconsulting-typo3-lab.ddev.site/blog/sitemap.xml
+200 application/xml;charset=utf-8
+# 2026-12-05T18:10:10+01:00 the lab's Solr queue and index workers after the reseed, read-only SQL (typo3-solr's diagnosis of 14:45 run again)
+$ ddev mysql -e "SELECT item_type, COUNT(*) AS items, SUM(indexed=0) AS never_indexed, SUM(errors<>'') AS with_errors FROM tx_solr_indexqueue_item GROUP BY item_type"
+item_type	items	never_indexed	with_errors
+pages	294	13	1
+tx_news_domain_model_news	43	0	0
+tx_nrllm_skill	122	0	0
+$ ddev mysql -e "SELECT q.root, COUNT(*) AS never_indexed, SUM(q.errors<>'') AS with_errors FROM tx_solr_indexqueue_item q WHERE q.item_type='pages' AND q.indexed=0 GROUP BY q.root"
+root	never_indexed	with_errors
+15	1	1
+1400	12	0
+$ grep -n 'solr_enabled_read' config/sites/agent-nexus/config.yaml
+30:solr_enabled_read: false
+$ ddev mysql -e "SELECT uid, FROM_UNIXTIME(lastexecution_time) AS last_run FROM tx_scheduler_task WHERE serialized_task_object LIKE '%IndexQueueWorker%' OR tasktype LIKE '%IndexQueueWorker%'"
+uid	last_run
+2	2026-09-13 02:29:53
+3	2026-09-13 02:30:14
+4	2026-09-13 02:30:40
+7	2026-09-20 21:29:45
+8	2026-09-13 02:31:26
+10	2026-09-13 02:32:56

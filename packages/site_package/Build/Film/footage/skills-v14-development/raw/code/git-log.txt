@@ -1,0 +1,11 @@
+5684bbc Module labels in v14 domain syntax (title, description, short_description)
+cb5ab5f Content > Recent pages: v14 backend controller, Fluid module template, Lit filter element; composer.json carries the metadata, no ext_emconf.php
+aef9996 install-v14: typo3/cms-impexp for Camino's site import; styleguide:generate --create
+20b181f install-v14: typo3/cms-lowlevel (configuration:set) and tstemplate
+7c22042 install-v14: typo3/cms-install (typo3/minimal 14.3.0 does not require it; setup needs it)
+af9944e install-v14: typo3/minimal + Camino instead of t3/cms ^14 and the Introduction Package (neither exists for 14); set -e
+6c50690 DDEV: create the v14 folder in the image, as for v11 to v13 (otherwise the v14 volume is root-owned)
+657794d DDEV: install-* commands into commands/web (DDEV ignores commands/ itself)
+8ae35ae DDEV: performance_mode none (the template's no_project_mount fails under Mutagen)
+c55ef6b DDEV from the typo3-ddev skill templates
+2827b48 Empty v14 demo extension

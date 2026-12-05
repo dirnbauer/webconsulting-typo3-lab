@@ -1,0 +1,46 @@
+$ git checkout master -- Resources/Public/JavaScript/page-filter.js   # before the fix
+$ npx playwright test Tests/Playwright/recent-pages.spec.mjs --reporter=list,html
+
+Running 1 test using 1 worker
+
+  ✘  1 Tests/Playwright/recent-pages.spec.mjs:21:1 › the filter keeps its value when the editor comes back to the module (10.5s)
+
+
+  1) Tests/Playwright/recent-pages.spec.mjs:21:1 › the filter keeps its value when the editor comes back to the module 
+
+    Error: expect(locator).toHaveValue(expected) failed
+
+    Locator:  locator('#typo3-contentIframe').contentFrame().getByLabel('Filter by title')
+    Expected: "elements"
+    Received: ""
+    Timeout:  5000ms
+
+    Call log:
+      - Expect "toHaveValue" locator('#typo3-contentIframe').contentFrame().getByLabel('Filter by title') with timeout 5000ms
+      - waiting for locator('#typo3-contentIframe').contentFrame().getByLabel('Filter by title')
+        14 × locator resolved to <input type="search" id="film-page-filter" class="form-control mb-3"/>
+           - unexpected value ""
+
+
+      29 |   await page.goto('/typo3/module/content/records');
+      30 |   await page.goto('/typo3/module/content/recent-pages');
+    > 31 |   await expect(frame.getByLabel('Filter by title')).toHaveValue('elements');
+         |                                                     ^
+      32 |   await expect(frame.locator('tbody tr:visible')).toHaveCount(6);
+      33 | });
+      34 |
+        at ~/projects/film-runs/skills-v14-development/clean/film_v14_demo/Tests/Playwright/recent-pages.spec.mjs:31:53
+
+    Error Context: test-results/recent-pages-the-filter-ke-1f8c7-or-comes-back-to-the-module/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/recent-pages-the-filter-ke-1f8c7-or-comes-back-to-the-module/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/recent-pages-the-filter-ke-1f8c7-or-comes-back-to-the-module/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  1 failed
+    Tests/Playwright/recent-pages.spec.mjs:21:1 › the filter keeps its value when the editor comes back to the module 
+exit=1

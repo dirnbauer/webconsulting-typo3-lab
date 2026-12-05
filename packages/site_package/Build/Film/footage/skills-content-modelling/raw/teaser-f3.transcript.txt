@@ -1,0 +1,58 @@
+# 2026-12-05T16:56:34+01:00 film assembly worker F3: the first block of a new extension (film_blocks), with the fixed typo3-content-blocks (typo3-skills fixes-2026-12, 8d8b471; clone at 6095a84); scratch project film-skills-content-modelling built again (film_site's teaser moved aside)
+$ ddev exec vendor/bin/typo3 make:content-block --content-type=content-element --vendor=film --name=teaser --title=Teaser --extension=film_blocks -n
+A Content Block with the name "film/teaser" already exists. Please run the command again and specify a different combination of vendor name and content block name.
+Failed to execute command `vendor/bin/typo3 make:content-block --content-type=content-element --vendor=film --name=teaser --title=Teaser --extension=film_blocks -n`: exit status 2
+# config.yaml replaced by the run's one config file (raw/teaser-content-block/config.yaml)
+$ ddev exec vendor/bin/typo3 cache:flush -g system
+$ ddev exec vendor/bin/typo3 extension:setup --extension=film_blocks
+
+ [OK] Extension(s) "film_blocks" successfully set up.                           
+
+$ ddev composer dump-autoload
+Publishing assets from extensions…
+done.
+Generating autoload files
+Generating class alias map file
+Generated autoload files
+$ ddev mysql -N -e "SHOW COLUMNS FROM tt_content LIKE 'film_teaser%'"
+film_teaser_image	int(10) unsigned	NO		0	
+film_teaser_link	text	NO		''	
+film_teaser_link_text	varchar(255)	NO			
+# 2026-12-05T16:57:02+01:00 the attempt above met the system cache of the rebuilt site, which still listed film_site's teaser (moved aside before); the columns above are that old block's. Cache flushed, film_blocks' attempt run again
+$ ddev exec vendor/bin/typo3 cache:flush
+$ ddev exec vendor/bin/typo3 make:content-block --content-type=content-element --vendor=film --name=teaser --title=Teaser --extension=film_blocks -n
+Successfully created new Content Block "film/teaser" inside film_blocks.
+Please run the following commands every time you change the config.yaml file.
+Alternatively, flush the system cache in the backend and run the Database Analyzer.
+vendor/bin/typo3 cache:flush -g system
+vendor/bin/typo3 extension:setup --extension=film_blocks
+$ ddev exec vendor/bin/typo3 cache:flush -g system
+$ ddev exec vendor/bin/typo3 extension:setup --extension=film_blocks
+
+ [OK] Extension(s) "film_blocks" successfully set up.                           
+
+$ ddev composer dump-autoload
+Publishing assets from extensions…
+done.
+Generating autoload files
+Generating class alias map file
+Generated autoload files
+$ ddev mysql -N -e "SHOW COLUMNS FROM tt_content LIKE 'film_teaser%'"
+film_teaser_image	int(10) unsigned	NO		0	
+film_teaser_link	text	NO		''	
+film_teaser_link_text	varchar(255)	NO			
+# 16:57:19 config.yaml of the kickstart replaced by the run's one config file (raw/teaser-content-block/config.yaml); the columns above are left in the database from the first build
+$ ddev exec vendor/bin/typo3 cache:flush -g system
+$ ddev exec vendor/bin/typo3 extension:setup --extension=film_blocks
+
+ [OK] Extension(s) "film_blocks" successfully set up.                           
+
+# 16:57:57 backend: wizard, Teaser filled in and saved, page module (capture/scratch-f3.mjs wizard, DSF 3)
+$ ddev mysql -e "SELECT uid, pid, CType, header, film_teaser_image, film_teaser_link, film_teaser_link_text FROM tt_content WHERE CType='film_teaser'"
+uid	pid	CType	header	film_teaser_image	film_teaser_link	film_teaser_link_text
+1	1	film_teaser	Film teaser: a headline, an image and a link	1	https://typo3.org/	Read the story
+# 16:58:12 the kickstart's backend preview shows the header twice and no image (the run of 14:04 met the same and regenerated it with the Content Blocks command)
+$ ddev exec vendor/bin/typo3 content-blocks:generate:backend-preview film/teaser --force
+$ ddev exec vendor/bin/typo3 cache:flush
+# 16:58:41 the generated preview still repeats the header (the page module adds its own) and shows the link as "Link": replaced by the run's edited preview (raw/teaser-content-block/templates/backend-preview.fluid.html: header line removed, image 240 px, link text as the link). The run of 14:04 had made the same edit; its transcript did not record it
+$ ddev exec vendor/bin/typo3 cache:flush

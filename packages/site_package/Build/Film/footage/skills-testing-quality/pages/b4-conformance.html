@@ -1,0 +1,58 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Is this extension ready for TER?</title><style>
+:root { --bg:#f6f7f9; --panel:#ffffff; --ink:#14171c; --muted:#5b6472; --line:#d9dde3;
+  --ok:#0f7b3f; --bad:#b4231b; --warn:#9a5b00; --add:#e7f6ec; --del:#fbe9e8; --accent:#2c5cc5; }
+* { box-sizing:border-box; }
+html,body { margin:0; width:1536px; height:864px; overflow:hidden; background:var(--bg); color:var(--ink);
+  font-family:"Inter","Helvetica Neue",Arial,sans-serif; }
+.frame { position:absolute; inset:24px 28px; display:flex; flex-direction:column; gap:14px; }
+.bar { display:flex; align-items:baseline; gap:16px; }
+.bar h1 { margin:0; font-size:30px; font-weight:650; letter-spacing:-0.01em; }
+.bar .where { font-size:19px; color:var(--muted); font-family:"JetBrains Mono","SF Mono",Menlo,monospace; }
+.panel { background:var(--panel); border:1px solid var(--line); border-radius:12px; overflow:hidden; flex:1; display:flex; flex-direction:column; }
+.panel .head { padding:10px 16px; border-bottom:1px solid var(--line); font-size:17px; color:var(--muted);
+  font-family:"JetBrains Mono","SF Mono",Menlo,monospace; display:flex; gap:10px; align-items:center; }
+.dots { display:inline-flex; gap:6px; } .dots i { width:12px; height:12px; border-radius:50%; background:#d0d4da; display:block; }
+pre { margin:0; padding:14px 18px; font-family:"JetBrains Mono","SF Mono",Menlo,monospace; font-size:21px; line-height:1.38;
+  white-space:pre; overflow:hidden; }
+pre .cmd { color:var(--accent); font-weight:600; }
+pre .ok { color:var(--ok); } pre .bad { color:var(--bad); font-weight:600; } pre .warn { color:var(--warn); }
+pre .add { background:var(--add); display:inline-block; width:100%; } pre .del { background:var(--del); display:inline-block; width:100%; }
+pre .hunk { color:var(--muted); }
+.gap { display:block; margin:4px 0; padding:2px 10px; font-family:"Inter",Arial,sans-serif; font-size:15px; color:var(--muted);
+  background:repeating-linear-gradient(135deg,#eef0f3 0 8px,#f6f7f9 8px 16px); border-radius:6px; width:max-content; }
+table { border-collapse:collapse; width:100%; font-size:22px; }
+th, td { text-align:left; padding:9px 16px; border-bottom:1px solid var(--line); vertical-align:top; }
+th { font-size:16px; text-transform:uppercase; letter-spacing:.06em; color:var(--muted); font-weight:600; }
+td.num { text-align:right; font-variant-numeric:tabular-nums; font-weight:650; }
+td.mono, span.mono { font-family:"JetBrains Mono","SF Mono",Menlo,monospace; font-size:19px; }
+.pill { display:inline-block; padding:2px 10px; border-radius:999px; font-size:16px; font-weight:650; }
+.pill.bad { background:var(--del); color:var(--bad); } .pill.ok { background:var(--add); color:var(--ok); } .pill.warn { background:#fdf1dc; color:var(--warn); }
+.cols { display:flex; gap:14px; flex:1; min-height:0; } .cols > .panel { flex:1; }
+.big { font-size:64px; font-weight:700; letter-spacing:-0.02em; }
+.note { font-size:15px; color:var(--muted); }
+#focus { outline:0; }
+</style></head><body><div class="frame"><div class="bar"><h1>Is this extension ready for TER?</h1><span class="where">typo3-conformance · scored against TYPO3&#x27;s standards</span></div><div class="panel"><div class="head"><span class="dots"><i></i><i></i><i></i></span>powermail_studio · typo3-conformance 2.19.6</div><pre><span class="cmd">$ scripts/check-conformance.sh .   # Powermail Studio 0.1.0 (unreleased), the patched skill on macOS</span>
+File Structure:       18/18
+Documentation:        10/10
+Coding Standards:     18/18
+PHP Architecture:     10/18
+Testing Standards:    8/16
+Baseline Hygiene:     10/10
+Best Practices:       10/10
+<span id="focus" style="display:inline-block;width:100%">Total Score:          74/100
+</span>
+
+# from the report
+❌ No documentation config (need guides.xml)
+⚠️ 11 classes missing PHPDoc comments
+⚠️ 35 duplicate use statements found
+❌ CRITICAL: 16 instances of $GLOBALS access found
+❌ CRITICAL: 3 prohibited instances of GeneralUtility::makeInstance() found
+⚠️ No Classes/Event/ directory found
+⚠️ No Classes/EventListener/ directory found
+❌ Low test coverage (&lt;50%)
+LICENSE: ❌ Missing
+.editorconfig: ⚠️ Missing
+php-cs-fixer: ⚠️ Not configured
+GitHub Actions: ⚠️ Not found
+</pre></div><div class="note">With the skill as it will be released (skill-patches/typo3-conformance.patch); the same 74 in a Linux container (raw/77). Unpatched it scored 68, on 37 false array() hits, and broke on macOS (raw/69-70).</div></div></body></html>

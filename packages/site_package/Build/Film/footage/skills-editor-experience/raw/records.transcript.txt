@@ -1,0 +1,53 @@
+# 2026-12-05T14:26:44+01:00 24 news (TYPO3 Core changelog 14.3 + nine of 14.2) as records to look at
+$ ddev exec php scripts/import-news.php news-24.json
+storage folder uid 2
+created 23 news, DataHandler errors: 0
+# 2026-12-05T14:32:09+01:00 TSconfig of the records folder (uid 2) as TYPO3 resolves it on the CLI
+$ ddev exec php scripts/tsconfig.php 2 | python3 -c "import json,sys; d=json.load(sys.stdin); print(json.dumps({k: d[k] for k in (\"viewMode.\", \"gridView.\")}, indent=1))"
+{
+ "viewMode.": {
+  "default": "grid",
+  "allowed": "list,grid,compact,teaser,timeline",
+  "types.": {
+   "timeline.": {
+    "label": "Timeline",
+    "icon": "actions-calendar",
+    "template": "TimelineView",
+    "templateRootPath": "EXT:film_site/Resources/Private/Backend/Templates/",
+    "css": "EXT:film_site/Resources/Public/Css/timeline.css",
+    "displayColumns": "label,datetime,teaser",
+    "columnsFromTCA": "0"
+   }
+  }
+ },
+ "gridView.": {
+  "cols": "3",
+  "table.": {
+   "tx_news_domain_model_news.": {
+    "titleField": "title",
+    "descriptionField": "teaser",
+    "imageField": "fal_media",
+    "preview": "1"
+   },
+   "pages.": {
+    "titleField": "title",
+    "descriptionField": "abstract",
+    "imageField": "media",
+    "preview": "1"
+   },
+   "tt_content.": {
+    "titleField": "header",
+    "descriptionField": "bodytext",
+    "imageField": "image",
+    "preview": "1"
+   },
+   "fe_users.": {
+    "titleField": "name",
+    "descriptionField": "email",
+    "imageField": "image",
+    "preview": "1"
+   }
+  }
+ }
+}
+# the Records module (admin, LIVE) offers: List view, Grid view, Compact view, Teaser view; the TSconfig type 'timeline' is not offered and displayMode=timeline falls back (records-list-types 2.0.3, TYPO3 14.3.12); cause not found

@@ -1,0 +1,17 @@
+$ grep -n "class AsController" cms-backend/Classes/Attribute/AsController.php
+24:class AsController
+exit=0
+$ grep -n "public function create" cms-backend/Classes/Template/ModuleTemplateFactory.php
+48:    public function create(ServerRequestInterface $request): ModuleTemplate
+exit=0
+$ grep -nE "public function (assignMultiple|renderResponse|setTitle)" cms-backend/Classes/Template/ModuleTemplate.php
+113:    public function assignMultiple(array $values): self
+132:    public function renderResponse(string $templateFileName = ''): ResponseInterface
+203:    public function setTitle(string $title, string $context = ''): self
+exit=0
+$ grep -n "public function loadJavaScriptModule" cms-core/Classes/Page/PageRenderer.php
+783:    public function loadJavaScriptModule(string $specifier): void
+exit=0
+$ grep -n "public function createNamedParameter" cms-core/Classes/Database/Query/QueryBuilder.php
+994:    public function createNamedParameter(
+exit=0

@@ -1,0 +1,102 @@
+{
+  "id": "inkling-small",
+  "page": 10679,
+  "slug": "/developer-tools/local-models/inkling-small",
+  "placements": [
+    {
+      "slug": "/developer-tools/local-models/inkling-small"
+    }
+  ],
+  "title": "Inkling Small: overview film",
+  "header": "Inkling Small",
+  "description": "<p>What it takes to run it: a Mac Studio with 256 GB, or two DGX Sparks. Narrated, with selectable captions.</p>",
+  "mp4": "inkling-small-797684b8.mp4",
+  "poster": "inkling-small-poster-797684b8.webp",
+  "vtt": "inkling-small-797684b8.en.vtt",
+  "duration": 61.889,
+  "width": 1920,
+  "height": 1080,
+  "fps": 30,
+  "sound": true,
+  "alt": "Overview film, 62 seconds: Inkling Small. What it takes to run it: a Mac Studio with 256 GB, or two DGX Sparks. Narrated, with selectable captions.",
+  "transcript": [
+    {
+      "at": "0:00",
+      "text": "Inkling Small, the open model of Thinking Machines: 276 billion parameters, 12 billion of them active."
+    },
+    {
+      "at": "0:09",
+      "text": "At four bits it needs 132 to 170 gigabytes: a Mac Studio with 256 gigabytes, or two DGX Sparks that share it over their cable."
+    },
+    {
+      "at": "0:21",
+      "text": "The page does the sum for each machine. One Spark or a laptop with 128 gigabytes is not enough."
+    },
+    {
+      "at": "0:30",
+      "text": "On the Mac Studio it is one mlx-vlm command, the one on the model card."
+    },
+    {
+      "at": "0:36",
+      "text": "On two Sparks, the recipe of Mia's AI Lab splits every layer across both, built on the runtime of keys."
+    },
+    {
+      "at": "0:45",
+      "text": "keys measured about 24 tokens a second for open-ended work; Mia's AI Lab 34 for a single request."
+    },
+    {
+      "at": "0:54",
+      "text": "It does not run in llama.cpp or Ollama yet."
+    },
+    {
+      "at": "0:59",
+      "text": "Every source is linked on the page."
+    }
+  ],
+  "captions": {
+    "language": "en",
+    "label": "English",
+    "burnedIn": false,
+    "cueLines": [
+      0,
+      0,
+      1,
+      1,
+      1,
+      2,
+      2,
+      3,
+      3,
+      4,
+      4,
+      5,
+      5,
+      6,
+      7
+    ],
+    "languages": [
+      "en",
+      "de",
+      "zh",
+      "hu"
+    ]
+  },
+  "bytes": {
+    "mp4": 4510958,
+    "poster": 23516,
+    "vtt": 1224,
+    "captionTracks": {
+      "en": 1224,
+      "de": 1273,
+      "zh": 1264,
+      "hu": 1273
+    }
+  },
+  "generator": "packages/site_package/Build/Film/render-films.mjs",
+  "captionTracks": {
+    "en": "inkling-small-797684b8.en.vtt",
+    "de": "inkling-small-797684b8.de.vtt",
+    "zh": "inkling-small-797684b8.zh.vtt",
+    "hu": "inkling-small-797684b8.hu.vtt"
+  }
+}

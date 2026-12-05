@@ -1,0 +1,28 @@
+{
+  "schema": "typo3-upgrade-run/content-transition@1",
+  "source_fingerprint": "sha256:0adcd358a4883655340bc112df37cc69bbb818929b19260bdb4e245a02489f17",
+  "snapshot_ref": "rung14-attempt6-pre",
+  "commands": [
+    { "argv": ["ddev", "mysql", "-e", "UPDATE tt_content SET pi_flexform = REPLACE(pi_flexform, 'EXT:introduction/Resources/Private/Forms/', '1:/form_definitions/') WHERE uid = 146"], "exit_code": 0 },
+    { "argv": ["ddev", "mysql", "-e", "UPDATE sys_template SET include_static_file = '', clear = 0 WHERE uid = 3"], "exit_code": 0 },
+    { "argv": ["ddev", "exec", "vendor/bin/typo3", "database:updateschema", "*.add,*.change"], "exit_code": 0 },
+    { "argv": ["ddev", "exec", "vendor/bin/typo3", "extension:setup"], "exit_code": 0 },
+    { "argv": ["ddev", "exec", "vendor/bin/typo3", "upgrade:run", "--no-interaction"], "exit_code": 0 },
+    { "argv": ["ddev", "exec", "vendor/bin/typo3", "referenceindex:update"], "exit_code": 0 }
+  ],
+  "checks": {
+    "upgrade_fixed_point": true,
+    "schema_reviewed": true,
+    "reference_index_clean": true,
+    "row_counts_reconciled": true
+  },
+  "declared_transitions": [
+    { "table": "tt_content", "uids": [146], "change": "form persistenceIdentifier EXT:introduction/... -> 1:/form_definitions/...", "reason": "the Introduction Package has no TYPO3 14 release" },
+    { "table": "sys_template", "uids": [3], "change": "include_static_file and clear emptied; site set bootstrap-package/full", "reason": "Bootstrap Package 16 no longer registers the static include" },
+    { "table": "tt_content", "change": "mediaFieldsZeroToNullUpdateWizard: imagewidth/imageheight 0 -> NULL on 227 rows", "reason": "Core 14 upgrade wizard" },
+    { "table": "be_users", "change": "language default -> en (2 rows)", "reason": "Core 14 upgrade wizard" },
+    { "table": "tx_bootstrappackage_*", "change": "schema change fields (database:updateschema *.change)", "reason": "Bootstrap Package 16 schema" },
+    { "table": "tx_extensionmanager_domain_model_extension", "change": "extension list cache", "reason": "extension:setup" },
+    { "path": "fileadmin", "change": "form_definitions/introduction-contact-form.form.yaml added", "reason": "see tt_content 146" }
+  ]
+}

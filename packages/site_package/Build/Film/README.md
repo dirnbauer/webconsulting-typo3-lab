@@ -16,7 +16,9 @@ There are two designs:
 | start card / end hold | 1.5 s / 0.8 s | none |
 | sound | `score()` in `render-films.mjs` | `lib/sound.mjs` (R7) |
 
-Old films render exactly as before. A remake uses the same id and lives beside the old specification until it is
+Old films render exactly as before. A film that is new in this design and replaces nothing (the films of the
+section "Developer tools") passes `newFilm: true` to `hubFilm()`; its id must not exist in `films/index.mjs`.
+A remake uses the same id and lives beside the old specification until it is
 approved; then the old one is removed from `films/index.mjs` and the remake moves into it (and `audio` stays
 `remake/<id>` or the takes are moved with it).
 

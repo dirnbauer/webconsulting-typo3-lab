@@ -1,0 +1,14 @@
+$ t3u node-close --node intake --outcome pass --evidence nodes/intake/evidence.md
+[t3u] ✓ Node intake closed as pass; 1 route(s) activated.
+[t3u] ✓ intake: pass
+exit=0
+
+$ t3u graph-next
+[t3u] · project-identity -> typo3-upgrade-intake [machine-load]
+[t3u] · dataset-freshness -> typo3-upgrade-intake [ddev-stateful, machine-load]
+[t3u] · extension-inventory -> typo3-upgrade-intake [machine-load]
+[t3u] · url-discovery -> typo3-upgrade-intake [browser-proof, machine-load]
+[t3u] · backend-group-model-decision -> typo3-backend-rights [machine-load]
+[t3u] · structured-data-inventory -> typo3-structured-data [browser-proof, machine-load]
+[t3u] · webmcp-inventory -> typo3-webmcp [browser-proof, machine-load]
+[t3u] ✓ 7 node(s) ready

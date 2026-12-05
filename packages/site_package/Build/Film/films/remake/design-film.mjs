@@ -60,10 +60,12 @@ export function skillFilm({ slug, name, title = name, audience, opening, beats, 
  * A hub film (lab-overview, ai): pictures and voice, no asks. A beat's answer is a list of pictures, each
  * held at least 1.2 s, each with its own label ({ eyebrow, head }) and the word (`cue`) that brings it up.
  */
-export function hubFilm({ id, name, title = name, audience, page, slug, url, placements, opening, beats, close, maxSeconds = 60, music = 'calm', accent, palette, alt, description }) {
+export function hubFilm({ id, name, title = name, audience, page, slug, url, placements, opening, beats, close, maxSeconds = 60, music = 'calm', accent, palette, alt, description, newFilm = false }) {
     return [id, {
         format: 2,
         kind: 'hub',
+        // A film made in this design from the start (no old film with its id in films/index.mjs to replace).
+        ...(newFilm ? { newFilm: true } : {}),
         name,
         page,
         slug,

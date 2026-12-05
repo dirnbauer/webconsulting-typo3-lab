@@ -1,0 +1,141 @@
+{
+    "project": {
+        "title": "Powermail Studio",
+        "version": "0.1",
+        "permalink": "https://docs.typo3.org/permalink/webconsulting/powermail-studio:{anchor}@0.1"
+    },
+    "confvals": {
+        "confval-powermailstudio-storagepid": {
+            "name": "powermailStudio.storagePid",
+            "searchFacet": "Option",
+            "context": [
+                "Site settings"
+            ],
+            "type": "int",
+            "default": "0",
+            "summary": "Folder for new forms. Forms elsewhere in the site are still listed.",
+            "path": "Configuration"
+        },
+        "confval-powermailstudio-mailstoragepid": {
+            "name": "powermailStudio.mailStoragePid",
+            "searchFacet": "Option",
+            "context": [
+                "Site settings"
+            ],
+            "type": "int",
+            "default": "0",
+            "summary": "Where Powermail stores submissions unless the plugin names a folder.",
+            "path": "Configuration"
+        },
+        "confval-powermailstudio-sender-name": {
+            "name": "powermailStudio.sender.name",
+            "searchFacet": "Option",
+            "context": [
+                "Site settings"
+            ],
+            "type": "string",
+            "default": "''",
+            "summary": "Default sender name. Administrators edit it in the \"Mail defaults\" band of the overview and the Delivery tab.",
+            "path": "Configuration"
+        },
+        "confval-powermailstudio-sender-email": {
+            "name": "powermailStudio.sender.email",
+            "searchFacet": "Option",
+            "context": [
+                "Site settings"
+            ],
+            "type": "string",
+            "default": "''",
+            "summary": "Default sender address (same band).",
+            "path": "Configuration"
+        },
+        "confval-powermailstudio-receiver-email": {
+            "name": "powermailStudio.receiver.email",
+            "searchFacet": "Option",
+            "context": [
+                "Site settings"
+            ],
+            "type": "string",
+            "default": "''",
+            "summary": "Default receiver address (same band).",
+            "path": "Configuration"
+        },
+        "confval-powermailstudio-receiver-subject": {
+            "name": "powermailStudio.receiver.subject",
+            "searchFacet": "Option",
+            "context": [
+                "Site settings"
+            ],
+            "type": "string",
+            "default": "''",
+            "summary": "Default subject (same band).",
+            "path": "Configuration"
+        },
+        "confval-powermailstudio-confirmationpage": {
+            "name": "powermailStudio.confirmationPage",
+            "searchFacet": "Option",
+            "context": [
+                "Site settings"
+            ],
+            "type": "int",
+            "default": "0",
+            "summary": "Page shown after sending.",
+            "path": "Configuration"
+        },
+        "confval-powermailstudio-newform-spamprotection": {
+            "name": "powermailStudio.newForm.spamProtection",
+            "searchFacet": "Option",
+            "context": [
+                "Site settings"
+            ],
+            "type": "bool",
+            "default": "true",
+            "summary": "Whether new forms start with spam protection.",
+            "path": "Configuration"
+        },
+        "confval-powermailstudio-newform-privacycheckbox": {
+            "name": "powermailStudio.newForm.privacyCheckbox",
+            "searchFacet": "Option",
+            "context": [
+                "Site settings"
+            ],
+            "type": "bool",
+            "default": "false",
+            "summary": "Whether new forms start with a privacy checkbox.",
+            "path": "Configuration"
+        },
+        "confval-powermailstudio-newform-privacypage": {
+            "name": "powermailStudio.newForm.privacyPage",
+            "searchFacet": "Option",
+            "context": [
+                "Site settings"
+            ],
+            "type": "int",
+            "default": "0",
+            "summary": "The privacy page the checkbox links to.",
+            "path": "Configuration"
+        },
+        "confval-powermailstudio-preview-typenum": {
+            "name": "powermailStudio.preview.typeNum",
+            "searchFacet": "Option",
+            "context": [
+                "Site settings"
+            ],
+            "type": "int",
+            "default": "1764901",
+            "summary": "Page type of the preview.",
+            "path": "Configuration"
+        },
+        "confval-powermailstudio-preview-template": {
+            "name": "powermailStudio.preview.template",
+            "searchFacet": "Option",
+            "context": [
+                "Site settings"
+            ],
+            "type": "string",
+            "default": "EXT:powermail_studio/Resources/Private/Templates/Preview/Form.fluid.html",
+            "summary": "Fluid template of the preview.",
+            "path": "Configuration"
+        }
+    }
+}

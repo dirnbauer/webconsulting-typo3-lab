@@ -1,0 +1,34 @@
+89cb566 [TASK] solr: plugins as content elements (CType), list_type upgrade wizard
+
+ .../ApacheSolrForTypo3SolrCTypeMigration.php       | 41 ++++++++++++++++++++++
+ packages/solr/ext_localconf.php                    | 13 ++++---
+ 2 files changed, 50 insertions(+), 4 deletions(-)
+ed2c0d0 [TASK] powermail_cond: plugins as content elements (CType), list_type upgrade wizard
+
+ .../Updates/In2codePowermailCondCTypeMigration.php | 41 ++++++++++++++++++++++
+ packages/powermail_cond/ext_localconf.php          |  3 +-
+ 2 files changed, 43 insertions(+), 1 deletion(-)
+7ba37bb [TASK] powermail: plugins as content elements (CType), list_type upgrade wizard
+
+ .../Updates/In2codePowermailCTypeMigration.php     | 41 ++++++++++++++++++++++
+ packages/powermail/ext_localconf.php               |  1 +
+ 2 files changed, 42 insertions(+)
+da968ee [TASK] femanager: plugins as content elements (CType), list_type upgrade wizard
+
+ .../Updates/In2codeFemanagerCTypeMigration.php     | 41 ++++++++++++++++++++++
+ packages/femanager/ext_localconf.php               |  3 +-
+ 2 files changed, 43 insertions(+), 1 deletion(-)
+bc94b3c [TASK] femanager: Fractor UP_TO_TYPO3_14 (TypoScript, FlexForm, XLIFF)
+
+ .../Configuration/FlexForms/FlexFormPi1.xml        | 1281 +++++++++----------
+ .../Configuration/TypoScript/Main/setup.typoscript |    3 +-
+ .../UserTsConfig/BackendModule.typoscript          |    1 -
+ .../Resources/Private/Language/locallang.xlf       | 1348 ++++++++++----------
+ .../Private/Language/locallang_csh_fe_users.xlf    |   21 +-
+ .../Resources/Private/Language/locallang_db.xlf    |  692 +++++-----
+ .../Resources/Private/Language/locallang_mod.xlf   |   32 +-
+ 7 files changed, 1661 insertions(+), 1717 deletions(-)
+036c038 [TASK] femanager: Fractor second pass (FlexForm items, eval int to type number)
+
+ .../Configuration/FlexForms/FlexFormPi1.xml        | 306 ++++++++++-----------
+ 1 file changed, 152 insertions(+), 154 deletions(-)

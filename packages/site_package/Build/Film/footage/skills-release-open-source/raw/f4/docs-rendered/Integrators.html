@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html class="no-js" lang="en">
+<head>
+    <title>For integrators — Powermail Studio 0.1
+        documentation</title>
+
+    
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<meta content="phpdocumentor/guides" name="generator">
+<meta content="Powermail Studio" name="docsearch:name">
+<meta content="" name="docsearch:package_type">
+<meta content="0.1" name="docsearch:release">
+<meta content="0.1" name="docsearch:version">
+<meta content="2026-12-05T13:36:33+00:00" name="docsearch:modified">
+<meta content="2026-12-05T13:36:33+00:00" name="dc.modified">
+<meta content="2026-12-05T13:36:33+00:00" property="article:modified_time">
+    <link href="http://purl.org/dc/elements/1.1/" rel="schema.dc">
+<link href="_resources/css/theme.css" rel="stylesheet">
+<link href="https://docs.typo3.org/search/" rel="search" title="Search">
+<link href="https://docs.typo3.org/permalink/webconsulting/powermail-studio:integrators@0.1" rel="canonical">
+<link href="Integrators.md" rel="alternate" title="Markdown" type="text/markdown">
+<script src="https://cdn.typo3.com/typo3infrastructure/universe/dist/webcomponents-loader.js"></script>
+<script src="https://cdn.typo3.com/typo3infrastructure/universe/dist/typo3-universe.js" type="module"></script>
+                        <link href="Configuration.html" rel="prev" title="Site settings"/>
+            <link href="Index.html" rel="top" title="Powermail Studio"/>
+    </head>
+<body>
+<div class="page">
+    <header>
+    <div class="page-topbar">
+        <div class="page-topbar-inner">
+            <typo3-universe active="documentation">
+                <div style="display: block; height: 44px; background-color: #313131;"></div>
+            </typo3-universe>
+        </div>
+    </div>
+    <div class="page-header">
+        <div class="page-header-inner">
+            <a class="navbar-brand" href="https://docs.typo3.org/" title="TYPO3 Documentation">
+                <span class="navbar-brand-text">
+                    <img src="_resources/img/typo3-soul.svg" alt="TYPO3" class="navbar-brand-logo" width="29" height="29">
+                    <span class="navbar-brand-name">Documentation</span>
+                </span>
+            </a>
+            <div class="header-nav">
+                
+<div class="toc-header">
+    <div class="toc-title">
+                            <a class="toc-title-project" href="Index.html">Powermail Studio</a>
+            </div>
+    <label for="languageSelect" class="visually-hidden">Select language</label>
+        <select id="languageSelect" class="form-select d-none">
+        </select>
+
+                                  
+        <label for="versionSelect" class="visually-hidden">Select version</label>
+        <select id="versionSelect" class="form-select"
+                data-current-version="0.1"
+            data-override-url-proxy="_resources/js/versions-proxy.php?url=" data-override-url-self="https://docs.typo3.org/m/typo3/tutorial-getting-started/12.4/en-us/Concepts/Index.html"
+        >
+            <option disabled selected>Loading versions...</option>
+        </select>
+    </div>            </div>
+            <div class="header-actions">
+                <button id="search-toggle" class="btn btn-light d-lg-none" type="button"
+                        aria-label="Search" aria-keyshortcuts="Control+K Meta+K">
+                    <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+                </button>
+                <button id="toc-toggle" class="btn btn-light d-lg-none" type="button"
+                        aria-label="Menu" aria-expanded="false" aria-controls="toc-collapse">
+                    <i class="fa-solid fa-bars" aria-hidden="true"></i>
+                </button>
+                <all-documentations-menu data-override-url="_resources/js/menu-proxy.php"></all-documentations-menu>
+                                <search role="search" aria-label="Site search">
+                                        <select id="searchscope" hidden aria-hidden="true">
+                        <option value="">Search all</option>
+                    </select>
+                    <div id="global-search-root"></div>
+                </search>
+                                                <button id="options-toggle" class="btn btn-light" type="button"
+                        aria-controls="options-panel" aria-expanded="false" popovertarget="options-panel">
+                    <i class="fa-solid fa-gear" aria-hidden="true"></i>
+                    <span class="visually-hidden">Options</span>
+                </button>
+                <div id="options-panel" class="shadow p-3" popover>
+                    <h6 class="dropdown-header text-muted text-uppercase small mb-2">Options</h6>
+                        <a class="dropdown-item d-flex align-items-center gap-2" href="_sources/Integrators.rst.txt" id="btnViewSource" rel="nofollow noopener" target="_blank">
+        <i class="fa-solid fa-code"></i>
+        View source
+    </a>
+    <a class="dropdown-item d-flex align-items-center gap-2" href="Integrators.md" id="btnViewMarkdown" rel="nofollow noopener" target="_blank">
+        <i class="fa-solid fa-file-lines"></i>
+        View as Markdown
+    </a>
+    <a class="dropdown-item d-flex align-items-center gap-2" href="https://docs.typo3.org/m/typo3/docs-how-to-document/main/en-us/WritingDocsOfficial/GithubMethod.html" id="btnHowToEdit" rel="nofollow noopener" target="_blank">
+        <i class="fa-solid fa-circle-info"></i>
+        How to edit
+    </a>
+                </div>
+                            </div>
+        </div>
+    </div>
+</header>    <main class="page-main">
+        <div class="page-main-inner">
+            <div class="page-main-navigation">
+                <nav>
+
+                    <div id="toc-collapse">
+                                                <div aria-label="main navigation" class="toc"
+                             role="navigation">
+                                <all-documentations-menu-mobile
+        data-override-url="_resources/js/menu-proxy.php"></all-documentations-menu-mobile>
+    <div aria-label="Main navigation" class="main_menu" role="navigation">
+                <p class="caption">Powermail Studio</p>
+            <ul class="menu-level-1" role="menubar">
+    <li class="" role="menuitem">
+    <a href="Installation.html">
+        Installation
+    </a></li>    <li class="" role="menuitem">
+    <a href="Configuration.html">
+        Site settings
+    </a></li>    <li class=" current active" role="menuitem">
+    <a href="#" aria-current="page">
+        For integrators
+    </a></li>    </ul>
+    </div>
+                        </div>
+                                                <div class="toc-options d-lg-none">
+                            <p class="caption">Options</p>
+                                <a class="dropdown-item d-flex align-items-center gap-2" href="_sources/Integrators.rst.txt" id="btnViewSource" rel="nofollow noopener" target="_blank">
+        <i class="fa-solid fa-code"></i>
+        View source
+    </a>
+    <a class="dropdown-item d-flex align-items-center gap-2" href="Integrators.md" id="btnViewMarkdown" rel="nofollow noopener" target="_blank">
+        <i class="fa-solid fa-file-lines"></i>
+        View as Markdown
+    </a>
+    <a class="dropdown-item d-flex align-items-center gap-2" href="https://docs.typo3.org/m/typo3/docs-how-to-document/main/en-us/WritingDocsOfficial/GithubMethod.html" id="btnHowToEdit" rel="nofollow noopener" target="_blank">
+        <i class="fa-solid fa-circle-info"></i>
+        How to edit
+    </a>
+                        </div>
+                                            </div>
+                </nav>
+            </div>
+            <div class="page-main-content">
+                <div class="rst-content">                        <nav aria-label="breadcrumbs navigation" class="breadcrumb-bar" role="navigation">
+        
+<ol class="breadcrumb">
+    <li class="breadcrumb-item"><a href="Index.html">Powermail Studio</a></li>
+                    <li aria-current="page"  class="breadcrumb-item  active">For integrators</li>
+        </ol>
+
+        <div class="breadcrumb-additions">                <a class="btn btn-sm btn-light" href="Integrators.md" id="btnDownloadMarkdown" rel="nofollow noopener" download="webconsulting-powermail-studio-integrators.md">
+                    <span class="btn-icon"><i class="fa-solid fa-download"></i></span>
+                    <span class="btn-text">Markdown</span>
+                </a>
+            </div>
+    </nav>
+                    
+<article class="document" itemscope="itemscope" itemtype="http://schema.org/Article" role="main">
+    <div itemprop="articleBody">
+        <!-- content start -->
+                <section class="section" id="integrators" data-rst-anchor="integrators"><a id="for-integrators"></a>
+            
+            <h1>For integrators<a class="headerlink" href="#integrators" data-bs-toggle="modal" data-bs-target="#linkReferenceModal"  title="Reference this headline">&nbsp;<i class="fa-solid fa-link"></i></a></h1>
+            <section class="section" id="integrators-permissions" data-rst-anchor="integrators-permissions"><a id="permissions"></a>
+            
+            <h2>Permissions<a class="headerlink" href="#integrators-permissions" data-bs-toggle="modal" data-bs-target="#linkReferenceModal"  title="Reference this headline">&nbsp;<i class="fa-solid fa-link"></i></a></h2>
+            
+    <p>Editors need module access to <strong>Content → Powermail Studio</strong>, write access (<code class="code-inline" translate="no">tables_<wbr>modify</code>) to
+<code class="code-inline" translate="no">tx_<wbr>powermail_<wbr>domain_<wbr>model_<wbr>form</code>, <code class="code-inline" translate="no">_page</code> and <code class="code-inline" translate="no">_field</code>, and the page permission &quot;edit content&quot; on the
+folder the forms are in. For rules they also need <code class="code-inline" translate="no">tables_<wbr>modify</code> on the three powermail_cond tables.
+What a user may not do the module does not offer; every endpoint checks again, and DataHandler
+checks a third time. Site settings can only be saved by administrators (they are written into
+<code class="code-inline" translate="no">config/<wbr>sites/&lt;site&gt;/<wbr>settings.<wbr>yaml</code>).</p>
+
+    </section>
+            <section class="section" id="integrators-mail-defaults" data-rst-anchor="integrators-mail-defaults"><a id="mail-defaults"></a>
+            
+            <h2>Mail defaults<a class="headerlink" href="#integrators-mail-defaults" data-bs-toggle="modal" data-bs-target="#linkReferenceModal"  title="Reference this headline">&nbsp;<i class="fa-solid fa-link"></i></a></h2>
+            
+    <p>The overview and the editor&#039;s Delivery tab show the site&#039;s sender and receiver
+(<code class="code-inline" translate="no">powermail<wbr>Studio.<wbr>sender.*</code>, <code class="code-inline" translate="no">powermail<wbr>Studio.<wbr>receiver.*</code>) in one band; where an address is missing,
+the band is a warning callout. Administrators edit the four values in place (sender name and address,
+receiver address, subject); editors read them. The server checks what is sent as the interface does
+(<code class="code-inline" translate="no">Settings<wbr>Validator</code>: addresses, one line and at most 255 characters for name and subject, pages that
+exist, a writable forms folder) and answers 400 with the field named. The values are written into the
+site&#039;s <code class="code-inline" translate="no">settings.<wbr>yaml</code> line by line (<code class="code-inline" translate="no">Settings<wbr>File</code>): comments and every other key stay; a value equal
+to the set&#039;s default removes its line. A file that holds the keys as a YAML tree is written by TYPO3&#039;s
+own writer instead, which drops comments, as Site Management → Settings does.</p>
+
+            
+    <p>Powermail Studio works in the live workspace only.</p>
+
+    </section>
+            <section class="section" id="integrators-record-locks" data-rst-anchor="integrators-record-locks"><a id="record-locks"></a>
+            
+            <h2>Record locks<a class="headerlink" href="#integrators-record-locks" data-bs-toggle="modal" data-bs-target="#linkReferenceModal"  title="Reference this headline">&nbsp;<i class="fa-solid fa-link"></i></a></h2>
+            
+    <p>Opening a form in the editor locks its record for other users, as FormEngine does. A save, rename,
+hide or delete of a form someone else has locked is refused (HTTP 423, the interface names the
+user). Locks older than two hours are ignored, as in the core.</p>
+
+    </section>
+            <section class="section" id="integrators-where-rule-records-are-stored" data-rst-anchor="integrators-where-rule-records-are-stored"><a id="where-rule-records-are-stored"></a>
+            
+            <h2>Where rule records are stored<a class="headerlink" href="#integrators-where-rule-records-are-stored" data-bs-toggle="modal" data-bs-target="#linkReferenceModal"  title="Reference this headline">&nbsp;<i class="fa-solid fa-link"></i></a></h2>
+            
+    <p>powermail_cond&#039;s tables may only be stored in folders (they do not set
+<code class="code-inline" translate="no">ignore<wbr>Page<wbr>Type<wbr>Restriction</code>, Powermail&#039;s do). For a form stored on a standard page, Powermail Studio keeps
+the condition container, conditions and rules in the site&#039;s folder for forms (<code class="code-inline" translate="no">powermail<wbr>Studio.<wbr>storage<wbr>Pid</code>)
+and moves an existing container there when rules are added. Without such a folder, rules for that
+form are refused with a message instead of being half-written.</p>
+
+    </section>
+            <section class="section" id="integrators-translations" data-rst-anchor="integrators-translations"><a id="translations"></a>
+            
+            <h2>Translations<a class="headerlink" href="#integrators-translations" data-bs-toggle="modal" data-bs-target="#linkReferenceModal"  title="Reference this headline">&nbsp;<i class="fa-solid fa-link"></i></a></h2>
+            
+    <p>Structure is edited in the default language. On every save of a form with translations, Powermail Studio
+runs the list module&#039;s inline &quot;synchronize&quot; per language: new pages and fields are localized
+(with the core&#039;s &quot;[Translate to …]&quot; prefix), translations of removed ones are deleted, and the
+translations follow the new order. A field moved to another page keeps its translation, which moves
+to the translated page. Texts of translations are edited in the list module.</p>
+
+    </section>
+            <section class="section" id="integrators-preview" data-rst-anchor="integrators-preview"><a id="preview"></a>
+            
+            <h2>Preview<a class="headerlink" href="#integrators-preview" data-bs-toggle="modal" data-bs-target="#linkReferenceModal"  title="Reference this headline">&nbsp;<i class="fa-solid fa-link"></i></a></h2>
+            
+    <p><code class="code-inline" translate="no">meta.<wbr>preview.<wbr>url</code> opens the form with the site&#039;s own Powermail templates on the page type
+<code class="code-inline" translate="no">powermail<wbr>Studio.<wbr>preview.<wbr>type<wbr>Num</code>. The URL carries a token signed with the encryption key, valid 30
+minutes, bound to the form and the backend user who opened the editor. Without a valid token the
+page type answers 403. Responses are <code class="code-inline" translate="no">X-<wbr>Robots-<wbr>Tag: noindex, nofollow</code> and <code class="code-inline" translate="no">Cache-<wbr>Control: no-<wbr>store</code>,
+and the page cache is off. Point <code class="code-inline" translate="no">powermail<wbr>Studio.<wbr>preview.<wbr>template</code> at the site&#039;s single-element template
+to get its CSS (the lab uses Desiderio&#039;s <code class="code-inline" translate="no">Element<wbr>Preview.<wbr>fluid.<wbr>html</code>). The preview is for looking:
+submitting it posts to the normal page type.</p>
+
+    </section>
+    </section>
+        <!-- content end -->
+    </div>
+</article>
+                        
+            <nav aria-label="Page navigation">
+            <ul class="pagination justify-content-center"><li class="page-item">
+                            <a class="page-link" href="Configuration.html"
+                               title="Accesskey Alt(+Shift)+p">
+                                <i class="fa-solid fa-chevron-left"></i> Previous
+                            </a>
+                        </li>
+                    </ul>
+        </nav>
+                    </div>
+            </div>
+        </div>
+    </main>
+
+    <div class="modal fade" id="linkReferenceModal" tabindex="-1" aria-labelledby="linkReferenceModalLabel"
+    aria-hidden="true" data-current-filename="Integrators" data-interlink-shortcode="webconsulting/powermail-studio">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="linkReferenceModalLabel">Reference to the headline</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <div class="alert alert-success d-none" id="permalink-alert-success" role="alert"></div>
+                <div class="mb-3">
+                    <div class="permalink-short-wrapper">
+                        <label for="permalink-short" class="col-form-label">Permalink (Shortlink)</label>
+                        <div class="input-group">
+                            <input class="form-control code" id="permalink-short" readonly>
+                            <button type="button" class="btn btn-outline-secondary copy-button" data-target="permalink-short"><i class="fa-regular fa-clone"></i></button>
+                        </div>
+                        <p><em>Copy and freely share the link</em></p>
+                    </div>
+                    <label for="permalink-uri" class="col-form-label">URL</label>
+                    <div class="input-group">
+                        <input class="form-control code" id="permalink-uri" readonly>
+                        <button type="button" class="btn btn-outline-secondary copy-button" data-target="permalink-uri"><i class="fa-regular fa-clone"></i></button>
+                    </div>
+                </div>
+                <div class="mb-3">
+                    <div class="alert alert-warning alert-permalink-rst" role="alert">This link target has no permanent anchor assigned.The link below can be used, but is prone to change if the page gets moved.
+                    </div>
+                    <label for="permalink-rst" class="col-form-label">Link in reStructuredText (reST)</label>
+                    <div class="input-group">
+                        <textarea class="form-control code" id="permalink-rst" readonly></textarea>
+                        <button type="button" class="btn btn-outline-secondary copy-button" data-target="permalink-rst"><i class="fa-regular fa-clone"></i></button>
+                    </div>
+                    <p><em>Copy this link into your TYPO3 manual.</em></p>
+                </div>
+                <div class="mb-3">
+                    <label for="permalink-md" class="col-form-label">Link in Markdown</label>
+                    <div class="input-group">
+                        <textarea class="form-control code" id="permalink-md" readonly></textarea>
+                        <button type="button" class="btn btn-outline-secondary copy-button" data-target="permalink-md"><i class="fa-regular fa-clone"></i></button>
+                    </div>
+                </div>
+                <div class="mb-3">
+                    <label for="permalink-html" class="col-form-label">Link in HTML</label>
+                                        <div class="input-group">
+                        <textarea class="form-control code" id="permalink-html" readonly></textarea>
+                        <button type="button" class="btn btn-outline-secondary copy-button" data-target="permalink-html"><i class="fa-regular fa-clone"></i></button>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+            </div>
+        </div>
+    </div>
+</div>    <div class="modal fade" id="generalModal" tabindex="-1" aria-labelledby="linkReferenceModalLabel"
+    aria-hidden="true" data-current-filename="Integrators"
+>
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="generalModalLabel"></h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <div class="alert alert-success d-none" id="general-alert-success" role="alert"></div>
+                <div id="generalModalContent">
+                </div>
+            </div>
+            <div class="modal-footer justify-content-between">
+                <div id="generalModalCustomButtons"></div>
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal"><i class="fa-regular fa-circle-xmark"></i>&nbsp;Close</button>
+            </div>
+        </div>
+    </div>
+</div>    
+<footer class="page-footer">
+    <div class="frame frame-ruler-before frame-background-dark">
+        <div class="frame-container">
+            <div class="frame-inner">
+                                <div class="footer-additional">
+                    <p class="text-center">Last rendered: Dec 05, 2026 13:36</p>
+                </div>
+                <div class="footer-meta">
+                    <ul class="footer-meta-navigation">
+                        <li><a href="https://typo3.org/legal-notice" rel="nofollow" target="_blank" title="Legal Notice">Legal Notice</a></li>
+                        <li><a href="https://typo3.org/privacy-policy" rel="nofollow" target="_blank" title="Privacy Policy">Privacy Policy</a></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</footer></div>
+
+
+<script src="_resources/js/bootstrap.min.js"></script>
+<script src="_resources/js/theme.min.js"></script>
+
+<!--
+ Locally rendered. No tracking embedded.
+-->
+</body>
+</html>

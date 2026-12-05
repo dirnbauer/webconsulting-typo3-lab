@@ -1,0 +1,25 @@
+name: film/teaser
+typeName: film_teaser
+group: default
+description: "A teaser with a headline, an image and a link"
+prefixFields: true
+prefixType: full
+basics:
+  - TYPO3/Appearance
+fields:
+  -
+    identifier: header
+    useExistingField: true
+  -
+    identifier: image
+    type: File
+    minitems: 1
+    maxitems: 1
+    allowed: common-image-types
+  -
+    identifier: link
+    type: Link
+    required: true
+  -
+    identifier: link_text
+    type: Text

@@ -201,7 +201,12 @@ test('the remade films are valid format-2 specifications with real answers or a 
         validateDesignSpec(cut, id);
         for (const beat of skipped) assert.ok(beat.pending, `${id}: a missing answer is named, not invented`);
         assert.ok(film.audio.startsWith('remake/'), `${id}: its narration does not replace the old film's`);
-        assert.ok(films[id], `${id}: the old film stays registered until the remake replaces it`);
-        assert.notEqual(films[id].format, 2);
+        if (film.newFilm) {
+            // A new film has no predecessor: it must not share its id with an old film it would silently replace.
+            assert.equal(films[id], undefined, `${id}: marked as a new film, but an old film has this id`);
+        } else {
+            assert.ok(films[id], `${id}: the old film stays registered until the remake replaces it (or mark it newFilm)`);
+            assert.notEqual(films[id].format, 2);
+        }
     }
 });

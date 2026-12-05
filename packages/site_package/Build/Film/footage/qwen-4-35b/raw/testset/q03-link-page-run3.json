@@ -1,0 +1,33 @@
+{
+  "started": "2026-12-05T19:27:15.909Z",
+  "ollama": "0.40.21",
+  "model": "qwen4",
+  "think": true,
+  "options": {
+    "temperature": 1,
+    "top_p": 0.95,
+    "top_k": 20,
+    "min_p": 0,
+    "num_ctx": 16384,
+    "num_predict": 12000
+  },
+  "prompt": "TYPO3 14 Fluid: write a link to page uid 42 that adds the query parameter filter=open and jumps to the anchor 'results'. Use f:link.page. Only the Fluid tag.",
+  "response": {
+    "model": "qwen4",
+    "created_at": "2026-12-05T19:27:34.89268Z",
+    "message": {
+      "role": "assistant",
+      "content": "```html\n<f:link.page pageUid=\"42\" additionalParams=\"{filter: 'open'}\" section=\"results\">Results</f:link.page>\n```",
+      "thinking": "The user wants a Fluid `<f:link.page>` tag in TYPO3 14 that links to page uid 42 with a query parameter `filter=open` and an anchor `results`.\n\nIn TYPO3 v13+/v14 Fluid, `f:link.page` has arguments: pageUid, additionalParams, configuration, section, additionalParamsAll, addQueryString, argumentsToExpose, noCacheHash...\n\nThe `section` attribute handles the anchor. `additionalParams` for query parameters.\n\nSo:\n\n```html\n<f:link.page pageUid=\"42\" additionalParams=\"{filter: 'open'}\" section=\"results\">Title</f:link.page>\n```\n\nNote: `additionalParams` is a string in some versions... Actually in Fluid's LinkPageViewHelper, `additionalParams` is `mixed` — it accepts array or string. In older versions it's documented as mixed: \"Alternative/additional parameters. Either a string or an array.\" So an array works.\n\nAlso note: for non-caching, TYPO3 might add cHash. Since it's a GET parameter on a page,TYPO3 requires cHash for extbase routes... but for a plain page link with additionalParams, TYPO3's link builder will add cHash automatically if `addQueryString`... Actually LinkViewHelper handles cHash generation? In TYPO3, `LinkVariableProvision` — for page links, the cHash is not automatically added by Fluid. Hmm. Actually TYPO3 v13 removed cHash entirely? Let me think: TYPO3 v13 introduced \"routing\" improvements... In TYPO3 v13, there was a change: \"cHash: The cHash parameter...\" Hmm, I recall TYPO3 v13 deprecates/removes the `no_cache`... Actually I recall in TYPO3 v14 or 13 the cHash requirement was removed for... I'm not certain. I'll keep it simple and just give the tag, maybe with a brief note.\n\nThe user asked: \"Only the Fluid tag.\" So just output the tag. Keep answer minimal — just the tag.\n\n```html\n<f:link.page pageUid=\"42\" additionalParams=\"{filter: 'open'}\" section=\"results\">Results</f:link.page>\n```\n\nI'll give just that."
+    },
+    "done": true,
+    "done_reason": "stop",
+    "total_duration": 18981147500,
+    "load_duration": 57927500,
+    "prompt_eval_count": 64,
+    "prompt_eval_cached_count": 59,
+    "prompt_eval_duration": 93269417,
+    "eval_count": 521,
+    "eval_duration": 18822179209
+  }
+}

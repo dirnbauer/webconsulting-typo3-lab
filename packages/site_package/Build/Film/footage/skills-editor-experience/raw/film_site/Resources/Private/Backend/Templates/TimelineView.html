@@ -1,0 +1,48 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers"
+      xmlns:core="http://typo3.org/ns/TYPO3/CMS/Core/ViewHelpers"
+      data-namespace-typo3-fluid="true">
+
+<div class="timeline-container">
+    <f:for each="{tableData}" as="table">
+        <div class="recordlist" id="t3-table-{table.tableName}">
+            <div class="recordlist-heading">
+                <div class="recordlist-heading-row">
+                    <div class="recordlist-heading-title">
+                        <a href="{table.singleTableUrl}">
+                            <span class="fw-bold">{table.tableLabel}</span>
+                            <span>({table.recordCount})</span>
+                        </a>
+                    </div>
+                    <div class="recordlist-heading-actions">
+                        <f:if condition="{table.actionButtons.newRecordButton}">
+                            <f:format.raw>{table.actionButtons.newRecordButton}</f:format.raw>
+                        </f:if>
+                    </div>
+                </div>
+            </div>
+
+            <f:render partial="Pagination" arguments="{paginator: table.paginator, pagination: table.pagination, paginationUrl: table.paginationUrl, tableName: table.tableName, position: 'top'}" />
+
+            <div class="timeline-list">
+                <f:for each="{table.records}" as="record">
+                    <div class="timeline-item">
+                        <div class="timeline-marker"></div>
+                        <div class="timeline-content">
+                            <strong>{record.title}</strong>
+                            <f:for each="{record.displayValues}" as="field"><f:if condition="{field.type} != 'datetime'"><div class="text-muted small">{field.formatted -> f:format.crop(maxCharacters: 140)}</div></f:if></f:for>
+                            <f:for each="{record.displayValues}" as="field">
+                                <f:if condition="{field.type} == 'datetime'">
+                                    <span class="text-muted small ms-2">{field.formatted}</span>
+                                </f:if>
+                            </f:for>
+                        </div>
+                    </div>
+                </f:for>
+            </div>
+
+            <f:render partial="Pagination" arguments="{paginator: table.paginator, pagination: table.pagination, paginationUrl: table.paginationUrl, tableName: table.tableName, position: 'bottom'}" />
+        </div>
+    </f:for>
+</div>
+
+</html>

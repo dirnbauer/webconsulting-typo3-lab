@@ -1,0 +1,36 @@
+# 2026-12-05T14:05:39+01:00 scratch project film-skills-content-modelling: the Teaser form shows the field name 'image', the wizard the placeholder 'Description for Content Element film/teaser'
+$ ddev exec vendor/bin/typo3 content-blocks:language:generate film/teaser --print
+<?xml version="1.0"?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:1.2" version="1.2">
+  <file datatype="plaintext" original="labels.xlf" source-language="en" date="2026-12-05T13:05:40+00:00" product-name="film/teaser">
+    <header/>
+    <body>
+      <trans-unit id="title">
+        <source>Teaser</source>
+      </trans-unit>
+      <trans-unit id="description">
+        <source>Description for Content Element film/teaser</source>
+      </trans-unit>
+      <trans-unit id="image.label">
+        <source>image</source>
+      </trans-unit>
+      <trans-unit id="link.label">
+        <source>link</source>
+      </trans-unit>
+      <trans-unit id="link_text.label">
+        <source>link_text</source>
+      </trans-unit>
+    </body>
+  </file>
+</xliff>
+
+$ ddev exec "find packages/film_site/ContentBlocks -name \"*.xlf\" -print0 | xargs -0 -n1 xmllint --noout && echo well-formed: \$(find packages/film_site/ContentBlocks -name \"*.xlf\" | wc -l) files"
+xargs: xmllint: No such file or directory
+Failed to execute command `find packages/film_site/ContentBlocks -name "*.xlf" -print0 | xargs -0 -n1 xmllint --noout && echo well-formed: $(find packages/film_site/ContentBlocks -name "*.xlf" | wc -l) files`: exit status 127
+$ for f in packages/film_site/ContentBlocks/ContentElements/teaser/language/*.xlf; do echo "$f duplicate ids: $(grep -o "unit id=\"[^\"]*\"" $f | sort | uniq -d | wc -l | tr -d " ")"; done
+packages/film_site/ContentBlocks/ContentElements/teaser/language/de.labels.xlf duplicate ids: 0
+packages/film_site/ContentBlocks/ContentElements/teaser/language/labels.xlf duplicate ids: 0
+$ ddev exec vendor/bin/typo3 cache:flush
+$ ddev exec 'for f in packages/film_site/ContentBlocks/ContentElements/teaser/language/*.xlf; do php -r "\$d=new DOMDocument(); echo \$argv[1], (\$d->load(\$argv[1]) ? \" parses\" : \" BROKEN\"), PHP_EOL;" $f; done'
+packages/film_site/ContentBlocks/ContentElements/teaser/language/de.labels.xlf parses
+packages/film_site/ContentBlocks/ContentElements/teaser/language/labels.xlf parses

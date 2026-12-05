@@ -1,0 +1,8 @@
+$ php extension-scanner.php --root=tools-v14 --path=powermail_cond
+Extension scanner (TYPO3 14.3.12, 23 Core matchers): 19 file(s) in 1 package(s); 5 strong, 0 weak, 0 parse error(s), 0 ignored file(s)
+  STRONG powermail_cond/Classes/Controller/ConditionController.php:32 Usage of class "TYPO3\CMS\Frontend\Controller\TypoScriptFrontendController"
+  STRONG powermail_cond/Classes/Controller/ConditionController.php:36 Access to array global array "TSFE"
+  STRONG powermail_cond/Classes/Domain/Validator/ConditionAwareValidator.php:17 Usage of class "TYPO3\CMS\Frontend\Controller\TypoScriptFrontendController"
+  STRONG powermail_cond/Classes/Domain/Validator/ConditionAwareValidator.php:21 Access to array global array "TSFE"
+  STRONG powermail_cond/ext_localconf.php:18 Method "configurePlugin()" needs at least 5 arguments.
+exit=1

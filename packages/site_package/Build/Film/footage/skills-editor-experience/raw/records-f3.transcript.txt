@@ -1,0 +1,50 @@
+# 2026-12-05T16:54:41+01:00 film assembly worker F3: scratch project film-skills-editor-experience built again for the fixed typo3-records-list-types (typo3-skills fixes-2026-12, 42ec71e) and Records List Types 2.0.4 (lab packages/records_list_types, branch fixes-2026-12, 882f1c1, copied into packages/); the site package requires the extension and appends the view with addToList, as the fixed SKILL-CUSTOM-VIEWS.md says
+$ cat packages/film_site/composer.json
+{
+    "name": "film/film-site",
+    "type": "typo3-cms-extension",
+    "description": "Site package of a scratch project for the skill films",
+    "license": "GPL-2.0-or-later",
+    "require": {
+        "typo3/cms-core": "^14.3",
+        "webconsulting/records-list-types": "^2.0"
+    },
+    "extra": {
+        "typo3/cms": {
+            "extension-key": "film_site"
+        }
+    }
+}
+$ cat packages/film_site/Configuration/page.tsconfig
+mod.web_list.viewMode {
+    default = grid
+    allowed := addToList(timeline)
+
+    types.timeline {
+        label = Timeline
+        icon = actions-calendar
+        template = TimelineView
+        templateRootPath = EXT:film_site/Resources/Private/Backend/Templates/
+        css = EXT:film_site/Resources/Public/Css/timeline.css
+        displayColumns = label,datetime,teaser
+        columnsFromTCA = 0
+    }
+}
+
+mod.web_list.gridView.cols = 3
+mod.web_list.gridView.table.tx_news_domain_model_news {
+    titleField = title
+    descriptionField = teaser
+    imageField = fal_media
+    preview = 1
+}
+$ ddev composer show webconsulting/records-list-types | grep -E '^(name|versions)'
+name     : webconsulting/records-list-types
+versions : * 2.0.4
+names    : webconsulting/records-list-types
+$ ddev exec php scripts/import-news.php news-24.json
+storage folder uid 2
+created 23 news, DataHandler errors: 0
+$ ddev exec vendor/bin/typo3 cache:flush
+$ ddev exec php scripts/tsconfig.php 2 | python3 -c "import json,sys; d=json.load(sys.stdin); print(json.dumps({k: d['viewMode.'][k] for k in ('default', 'allowed')}))"
+{"default": "grid", "allowed": "list,grid,compact,teaser,timeline"}

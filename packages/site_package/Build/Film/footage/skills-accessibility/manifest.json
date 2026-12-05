@@ -1,0 +1,183 @@
+{
+  "film": "skills-accessibility",
+  "skills": "github.com/dirnbauer/typo3-skills @ c158583",
+  "client": "Claude Code (Opus 5.5), run by the film worker F1",
+  "beats": [
+    {
+      "beat": 1,
+      "ask": null,
+      "pictures": [
+        {
+          "png": "png/after-textmedia-focused.png",
+          "focus": [
+            0.51,
+            0.16,
+            0.39,
+            0.44
+          ]
+        }
+      ],
+      "opening": "strongest real picture: png/after-textmedia-focused.png (the visible focus ring after the fix)"
+    },
+    {
+      "beat": 2,
+      "ask": "Which template causes each finding?",
+      "skill": "typo3-wcag22-aa-agentic",
+      "where": "the lab frontend, read-only; tooling scaffolded into a scratch folder",
+      "commands": [
+        "./Skills.sh scaffold --project <scratch>",
+        "npm install",
+        "bash scripts/run-a11y.sh",
+        "npm run a11y:report",
+        "npm run a11y:statement"
+      ],
+      "date": "2026-12-05T14:41+01:00",
+      "numbers": {
+        "pages": 5,
+        "pages_with_results": 4,
+        "states": 38,
+        "axe_violations": 0,
+        "template_findings": 127,
+        "outline_none": 123,
+        "placeholder_only_inputs": 4
+      },
+      "pictures": [
+        {
+          "html": "pages/b2-report.html",
+          "png": "png/b2-report.png",
+          "focus": [
+            0.031,
+            0.376,
+            0.452,
+            0.034
+          ]
+        }
+      ],
+      "files": [
+        "raw/report.md",
+        "raw/report.json.gz",
+        "raw/template-lint.md",
+        "raw/open-issues.yml.gz",
+        "raw/url-inventory.json",
+        "raw/a11y.config.yml",
+        "raw/scan.log",
+        "raw/run-notes.txt"
+      ]
+    },
+    {
+      "beat": 3,
+      "ask": "Fix the missing focus styles.",
+      "skill": "typo3-accessibility",
+      "where": "scratch DDEV film-skills-design-system with a Desiderio clone; 99 element pages from desiderio:styleguide:seed",
+      "commands": [
+        "desiderio:styleguide:seed --parent=3 --allow-production",
+        "focus-measure.mjs (Tab through 7 pages, pixel change and contrast per target)",
+        "look.mjs on the candidates",
+        "edit 16-lightbox.css; node Build/Scripts/build-desiderio-css.mjs; npx vite build; cache:flush",
+        "measure again"
+      ],
+      "date": "2026-12-05T15:00+01:00",
+      "numbers": {
+        "focus_targets_checked": 223,
+        "invisible_before": 2,
+        "contrast_after": 5.21,
+        "outline_none_without_replacement": 0
+      },
+      "pictures": [
+        {
+          "html": "pages/b3-focus.html",
+          "png": "png/b3-focus.png",
+          "focus": [
+            0.292,
+            0.149,
+            0.257,
+            0.323
+          ]
+        },
+        {
+          "png": "png/before-textmedia-focused.png",
+          "focus": [
+            0.51,
+            0.16,
+            0.39,
+            0.44
+          ]
+        },
+        {
+          "png": "png/after-textmedia-focused.png",
+          "focus": [
+            0.51,
+            0.16,
+            0.39,
+            0.44
+          ]
+        }
+      ],
+      "files": [
+        "raw/desiderio-lightbox-focus.patch",
+        "raw/focus-fix.transcript.txt",
+        "raw/focus-seed.transcript.txt",
+        "raw/focus/"
+      ],
+      "patch_for_planning_thread": "raw/desiderio-lightbox-focus.patch (git apply in packages/desiderio, then build-desiderio-css.mjs)"
+    },
+    {
+      "beat": 4,
+      "ask": "What can only a person check?",
+      "skill": "typo3-wcag22-aa-agentic / typo3-a11y",
+      "pictures": [
+        {
+          "html": "pages/b4-checklist.html",
+          "png": "png/b4-checklist.png",
+          "focus": [
+            0.031,
+            0.175,
+            0.452,
+            0.168
+          ]
+        }
+      ],
+      "status": "checklist real; the accessible patterns of typo3-a11y were not applied"
+    },
+    {
+      "beat": 5,
+      "ask": "Draft the accessibility statement.",
+      "skill": "typo3-wcag22-aa-agentic",
+      "pictures": [
+        {
+          "html": "pages/b5-statement.html",
+          "png": "png/b5-statement.png",
+          "focus": [
+            0.031,
+            0.152,
+            0.939,
+            0.067
+          ]
+        }
+      ],
+      "files": [
+        "raw/accessibility-statement-draft.de.md"
+      ]
+    }
+  ],
+  "f3_round2": {
+    "date": "2026-12-05",
+    "by": "film assembly worker F3",
+    "pictures": [
+      "png-hd/f3-report.png",
+      "png-hd/f3-checklist.png",
+      "png-hd/f3-statement.png"
+    ],
+    "pages": [
+      "pages/f3-report.html",
+      "pages/f3-checklist.html",
+      "pages/f3-statement.html"
+    ],
+    "rebuild": [
+      "python3 -I _tools/render-markdown.py raw/report.md pages/f3-report.html \"report.md · typo3-wcag22-aa-agentic · 2026-12-05 14:43\" \"1-11,26-28\"",
+      "python3 -I _tools/render-markdown.py raw/report.md pages/f3-checklist.html \"report.md · typo3-wcag22-aa-agentic · Required human review\" \"129-135\"",
+      "python3 -I _tools/render-markdown.py raw/accessibility-statement-draft.de.md pages/f3-statement.html \"accessibility-statement-draft.de.md · drafted for a scratch page\" \"1-3,7-12\"",
+      "node _tools/capture-hd.mjs --film=skills-accessibility"
+    ]
+  }
+}

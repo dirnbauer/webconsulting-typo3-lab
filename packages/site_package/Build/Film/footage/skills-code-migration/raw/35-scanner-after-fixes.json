@@ -1,0 +1,37 @@
+{
+    "schema": "typo3-upgrade-run/extension-scanner@1",
+    "generatedAt": "2026-12-05T13:02:32Z",
+    "typo3": "14.3.12",
+    "phpParser": "v5.10.0",
+    "matchers": 23,
+    "summary": {
+        "packages": 1,
+        "files": 19,
+        "ignoredFiles": 0,
+        "parseErrors": 0,
+        "strong": 1,
+        "weak": 0
+    },
+    "packages": [
+        {
+            "path": "~/projects/film-runs/skills-code-migration/powermail_cond",
+            "findings": [
+                {
+                    "file": "ext_localconf.php",
+                    "matches": [
+                        {
+                            "line": 18,
+                            "indicator": "strong",
+                            "message": "Method \"configurePlugin()\" needs at least 5 arguments.",
+                            "restFiles": [
+                                "Deprecation-105076-PluginContentElementAndPluginSubTypes.rst",
+                                "Important-105538-ListTypeAndSubTypes.rst"
+                            ],
+                            "code": "ExtensionUtility::configurePlugin("
+                        }
+                    ]
+                }
+            ]
+        }
+    ]
+}

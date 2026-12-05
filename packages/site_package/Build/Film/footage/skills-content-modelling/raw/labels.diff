@@ -1,0 +1,27 @@
+diff --git a/packages/film_site/ContentBlocks/ContentElements/teaser/language/labels.xlf b/packages/film_site/ContentBlocks/ContentElements/teaser/language/labels.xlf
+index 281498a..e3210c8 100644
+--- a/packages/film_site/ContentBlocks/ContentElements/teaser/language/labels.xlf
++++ b/packages/film_site/ContentBlocks/ContentElements/teaser/language/labels.xlf
+@@ -1,14 +1,10 @@
+-<?xml version="1.0"?>
+-<xliff xmlns="urn:oasis:names:tc:xliff:document:1.2" version="1.2">
+-  <file datatype="plaintext" original="labels.xlf" source-language="en" date="2026-12-05T13:02:26+00:00" product-name="film/teaser">
+-    <header/>
+-    <body>
+-      <trans-unit id="title">
+-        <source>Teaser</source>
+-      </trans-unit>
+-      <trans-unit id="description">
+-        <source>Description for Content Element film/teaser</source>
+-      </trans-unit>
+-    </body>
++<?xml version="1.0" encoding="UTF-8"?>
++<xliff xmlns="urn:oasis:names:tc:xliff:document:2.0" version="2.0" srcLang="en">
++  <file id="film-teaser">
++    <unit id="title"><segment><source>Teaser</source></segment></unit>
++    <unit id="description"><segment><source>A headline, one image and a link to read more</source></segment></unit>
++    <unit id="image.label"><segment><source>Image</source></segment></unit>
++    <unit id="link.label"><segment><source>Link</source></segment></unit>
++    <unit id="link_text.label"><segment><source>Link text</source></segment></unit>
+   </file>
+ </xliff>

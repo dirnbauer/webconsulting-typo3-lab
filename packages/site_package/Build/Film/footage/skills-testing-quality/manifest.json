@@ -1,0 +1,176 @@
+{
+  "film": "skills-testing-quality",
+  "skills": "github.com/dirnbauer/typo3-skills @ c158583",
+  "client": "Claude Code (Opus 5.5), run by the film worker F2",
+  "date": "2026-12-05",
+  "opening": {
+    "png": "png/b2-red-green.png",
+    "why": "red test, fix, green test on one picture: the film's promise in one frame"
+  },
+  "beats": [
+    {
+      "beat": 1,
+      "ask": null,
+      "pictures": [
+        {
+          "html": "pages/b2-red-green.html",
+          "png": "png/b2-red-green.png",
+          "note": "title over red then green (same picture as beat 2)",
+          "focus": [
+            0.517,
+            0.688,
+            0.452,
+            0.067
+          ]
+        }
+      ]
+    },
+    {
+      "beat": 2,
+      "ask": "The filter forgets its value when I come back.",
+      "skill": "typo3-testing",
+      "where": "film_v14_demo in the scratch DDEV project film-skills-v14-development",
+      "commands": [
+        "npm run test:e2e (red)",
+        "edit page-filter.js",
+        "npm run test:e2e (green)"
+      ],
+      "numbers": {
+        "red_expected": "elements",
+        "red_received": "",
+        "green_passed": 1,
+        "fix_lines_added": 12
+      },
+      "pictures": [
+        {
+          "html": "pages/b2-red-green.html",
+          "png": "png/b2-red-green.png",
+          "focus": [
+            0.517,
+            0.688,
+            0.452,
+            0.067
+          ]
+        }
+      ]
+    },
+    {
+      "beat": 3,
+      "ask": "Test the editor's journey.",
+      "skill": "typo3-playwright",
+      "where": "same project",
+      "commands": [
+        "npm run test:e2e"
+      ],
+      "numbers": {
+        "tests": 4,
+        "passed": 4,
+        "seconds": 8.8,
+        "first_run_failed": 1
+      },
+      "pictures": [
+        {
+          "html": "pages/b3-journeys.html",
+          "png": "png/b3-journeys.png",
+          "focus": [
+            0.031,
+            0.185,
+            0.939,
+            0.134
+          ]
+        }
+      ]
+    },
+    {
+      "beat": 4,
+      "ask": "Is this extension ready for TER?",
+      "skill": "typo3-conformance",
+      "where": "scratch clone of Powermail Studio at 7ca31e0",
+      "commands": [
+        "check-conformance.sh . (patched skill, macOS and Linux)"
+      ],
+      "numbers": {
+        "score": 74,
+        "max": 100,
+        "globals_reported": 16,
+        "makeinstance_reported": 3,
+        "unpatched_score": 68
+      },
+      "pictures": [
+        {
+          "html": "pages/b4-conformance.html",
+          "png": "png/b4-conformance.png",
+          "focus": [
+            0.031,
+            0.42,
+            0.939,
+            0.034
+          ]
+        }
+      ]
+    },
+    {
+      "beat": 5,
+      "ask": "Simplify this class.",
+      "skill": "typo3-simplify",
+      "where": "same clone, Classes/Domain/MetaProvider.php",
+      "commands": [
+        "phpunit (before)",
+        "edit",
+        "phpunit (after)",
+        "phpstan (before, after)"
+      ],
+      "numbers": {
+        "tests": 131,
+        "assertions": 459,
+        "nested_chains_replaced": 4,
+        "phpstan_errors_before": 1,
+        "phpstan_errors_after": 1
+      },
+      "pictures": [
+        {
+          "html": "pages/b5-simplify.html",
+          "png": "png/b5-simplify.png",
+          "focus": [
+            0.517,
+            0.252,
+            0.452,
+            0.034
+          ]
+        }
+      ]
+    }
+  ],
+  "f4": {
+    "note": "Assembly worker F4, 2026-12-05, on the rebuilt scratch TYPO3 14.3.12 (see skills-v14-development f4): the extension files of branch film/testing-quality checked out into the clean scratch folder (restored afterwards), the four Playwright tests run again with the HTML reporter; then page-filter.js at master (before the fix) for the red run of the bug test, and the fix again for the green run.",
+    "raw": {
+      "raw/f4/e2e-html-report-f4.txt": "4 passed (7.5s)",
+      "raw/f4/e2e-red-f4.txt": "1 failed: Expected \"elements\", Received \"\"",
+      "raw/f4/e2e-green-f4.txt": "1 passed (3.1s)",
+      "raw/f4/report-*": "the HTML reports"
+    },
+    "derived": {
+      "raw/72-74-unit-before-after.txt": "cat raw/72-unit-before.txt raw/74-unit-after.txt"
+    },
+    "pictures": {
+      "shots-hd/report-*.png": "capture/reports-hd.mjs (offline, 1440 x 810 CSS px, 3 device px)",
+      "shots-hd/module-kept.png": "capture/site-shots-hd.mjs capture/jobs-kept.json: filter typed, Records module, back: the filter kept"
+    },
+    "measured": {
+      "report-red-test.png Expected line": 36,
+      "report-green.png row": 46,
+      "report-journeys.png row": 46,
+      "module-kept.png heading": 67
+    },
+    "reruns": {
+      "raw/f4/76-conformance-rerun.txt": "check-conformance.sh by its real path in the clone (73226b8): 74/100 as raw/76",
+      "raw/f4/72-74-unit-rerun.txt": "phpunit in powermail_studio-7ca31e0 (git archive 7ca31e0 with a copy of vendor/), then in the clone at 73226b8: 131 tests, 459 assertions both",
+      "recorder": "footage/skills-code-migration/capture/rec-f4.sh (prints the exact command string it runs)"
+    },
+    "round3": {
+      "skills": "github.com/dirnbauer/typo3-skills, branch fixes-2026-12 at 6095a84 (release 1.1.0 prepared in 785f276), cloned read-only from ~/projects/skill-fixes/typo3-skills to ~/projects/film-runs/_skills-f4: typo3-conformance (5d3ddb0)",
+      "run": "raw/f4/76-conformance-released.txt: webconsulting-check-conformance.sh . in the clone at 73226b8: 74/100 (given the folder name from the parent it fails to write its report: first command of the file)",
+      "pictures": "report-*.png and module-kept.png: F4's reruns of F2's tests on the rebuilt scratch site (round 1), see \"f4\""
+    }
+  }
+}

@@ -1,0 +1,2075 @@
+{
+  "$schema": "typo3-upgrade-run/http/v1",
+  "schemaVersion": "1.0.0",
+  "kind": "http",
+  "harness": {
+    "name": "t3u",
+    "version": "2.1.0"
+  },
+  "run": {
+    "runId": "2026-12-05-film-upgrade-proof",
+    "loopId": "140",
+    "track": "invariance",
+    "createdAt": "2026-12-05T14:41:24.830Z"
+  },
+  "inputs": {
+    "manifestHash": "sha256:b0ce773fae96c654bbb87e426c878eb8f38233f4cf61d0ec561c244edb9a92ea",
+    "environmentFingerprintHash": "sha256:0736ab516bbab7d35014b4279394b8e9f04c3c7aae8799f2ad93d45ff1362733",
+    "contentFingerprintHash": "sha256:caa2880d8a36800aa1b9fc80b7111c4955f1fd1a249ad1765f78da355e968af9",
+    "baselineContentFingerprintHash": "sha256:fae80b5c738a1d8da4534b6013e2992ad83fc52d0a3acc1b8ddc51c8a6e45dca",
+    "targetContentFingerprintHash": "sha256:caa2880d8a36800aa1b9fc80b7111c4955f1fd1a249ad1765f78da355e968af9",
+    "contentTransitionHash": "sha256:b4df6dbd32ec0ede96665751187231f52d4fb3c4f9148bdbd157dfd8e74c001c",
+    "selftestLockHash": "332fec3586d2471c28b8243cca450df4c9e9d7c01b6e5956dbd41d2bae7557a2",
+    "declaredChangesHash": "sha256:2eba3c6d229f50ed8f5452af4d1eb99685161c89a669750931634bc038fd1aa4"
+  },
+  "verdict": "pass",
+  "counts": {
+    "urls": 80,
+    "identical": 1,
+    "different": 79,
+    "declared": 79,
+    "missing": 0,
+    "notCaptured": 0
+  },
+  "findings": [
+    {
+      "id": "F-140-001",
+      "target": "https://film-upgrade-proof.ddev.site/content-examples/menus/thumbnails",
+      "class": "declared-change",
+      "severity": "info",
+      "status": "open",
+      "stage": "http",
+      "approval_ref": "APR-006",
+      "declared_changes": [
+        {
+          "id": "DC-999",
+          "approval_ref": "APR-006"
+        }
+      ],
+      "differences": [
+        {
+          "field": "header:cache-control",
+          "before": "max-age=85850",
+          "after": "max-age=86257",
+          "declared_change": "DC-999",
+          "approval_ref": "APR-006"
+        }
+      ]
+    },
+    {
+      "id": "F-140-002",
+      "target": "https://film-upgrade-proof.ddev.site/pages/2-columns-offset-right",
+      "class": "declared-change",
+      "severity": "info",
+      "status": "open",
+      "stage": "http",
+      "approval_ref": "APR-006",
+      "declared_changes": [
+        {
+          "id": "DC-999",
+          "approval_ref": "APR-006"
+        }
+      ],
+      "differences": [
+        {
+          "field": "header:cache-control",
+          "before": "max-age=85855",
+          "after": "max-age=86273",
+          "declared_change": "DC-999",
+          "approval_ref": "APR-006"
+        }
+      ]
+    },
+    {
+      "id": "F-140-003",
+      "target": "https://film-upgrade-proof.ddev.site/pages/subnavigation-right-and-2-columns",
+      "class": "declared-change",
+      "severity": "info",
+      "status": "open",
+      "stage": "http",
+      "approval_ref": "APR-006",
+      "declared_changes": [
+        {
+          "id": "DC-999",
+          "approval_ref": "APR-006"
+        }
+      ],
+      "differences": [
+        {
+          "field": "header:cache-control",
+          "before": "max-age=85856",
+          "after": "max-age=86281",
+          "declared_change": "DC-999",
+          "approval_ref": "APR-006"
+        }
+      ]
+    },
+    {
+      "id": "F-140-004",
+      "target": "https://film-upgrade-proof.ddev.site/content-examples/interactive/tab",
+      "class": "declared-change",
+      "severity": "info",
+      "status": "open",
+      "stage": "http",
+      "approval_ref": "APR-006",
+      "declared_changes": [
+        {
+          "id": "DC-999",
+          "approval_ref": "APR-006"
+        }
+      ],
+      "differences": [
+        {
+          "field": "header:cache-control",
+          "before": "max-age=85843",
+          "after": "max-age=86246",
+          "declared_change": "DC-999",
+          "approval_ref": "APR-006"
+        }
+      ]
+    },
+    {
+      "id": "F-140-005",
+      "target": "https://film-upgrade-proof.ddev.site/pages/simple",
+      "class": "declared-change",
+      "severity": "info",
+      "status": "open",
+      "stage": "http",
+      "approval_ref": "APR-006",
+      "declared_changes": [
+        {
+          "id": "DC-999",
+          "approval_ref": "APR-006"
+        }
+      ],
+      "differences": [
+        {
+          "field": "header:cache-control",
+          "before": "max-age=85855",
+          "after": "max-age=86277",
+          "declared_change": "DC-999",
+          "approval_ref": "APR-006"
+        }
+      ]
+    },
+    {
+      "id": "F-140-006",
+      "target": "https://film-upgrade-proof.ddev.site/content-examples/menus/thumbnails",
+      "class": "declared-change",
+      "severity": "info",
+      "status": "open",
+      "stage": "http",
+      "approval_ref": "APR-006",
+      "declared_changes": [
+        {
+          "id": "DC-999",
+          "approval_ref": "APR-006"
+        }
+      ],
+      "differences": [
+        {
+          "field": "header:cache-control",
+          "before": "max-age=85850",
+          "after": "max-age=86257",
+          "declared_change": "DC-999",
+          "approval_ref": "APR-006"
+        }
+      ]
+    },
+    {
+      "id": "F-140-007",
+      "target": "https://film-upgrade-proof.ddev.site/content-examples/menus/thumbnails",
+      "class": "declared-change",
+      "severity": "info",
+      "status": "open",
+      "stage": "http",
+      "approval_ref": "APR-006",
+      "declared_changes": [
+        {
+          "id": "DC-999",
+          "approval_ref": "APR-006"
+        }
+      ],
+      "differences": [
+        {
+          "field": "header:cache-control",
+          "before": "max-age=85850",
+          "after": "max-age=86257",
+          "declared_change": "DC-999",
+          "approval_ref": "APR-006"
+        }
+      ]
+    },
+    {
+      "id": "F-140-008",
+      "target": "https://film-upgrade-proof.ddev.site/content-examples/media/card-group",
+      "class": "declared-change",
+      "severity": "info",
+      "status": "open",
+      "stage": "http",
+      "approval_ref": "APR-006",
+      "declared_changes": [
+        {
+          "id": "DC-999",
+          "approval_ref": "APR-006"
+        }
+      ],
+      "differences": [
+        {
+          "field": "header:cache-control",
+          "before": "max-age=85844",
+          "after": "max-age=86248",
+          "declared_change": "DC-999",
+          "approval_ref": "APR-006"
+        }
+      ]
+    },
+    {
+      "id": "F-140-009",
+      "target": "https://film-upgrade-proof.ddev.site/content-examples/media/images",
+      "class": "declared-change",
+      "severity": "info",
+      "status": "open",
+      "stage": "http",
+      "approval_ref": "APR-006",
+      "declared_changes": [
+        {
+          "id": "DC-999",
+          "approval_ref": "APR-006"
+        }
+      ],
+      "differences": [
+        {
+          "field": "header:cache-control",
+          "before": "max-age=85845",
+          "after": "max-age=86252",
+          "declared_change": "DC-999",
+          "approval_ref": "APR-006"
+        }
+      ]
+    },
+    {
+      "id": "F-140-010",
+      "target": "https://film-upgrade-proof.ddev.site/content-examples/form-elements/forms/thank-you",
+      "class": "declared-change",
+      "severity": "info",
+      "status": "open",
+      "stage": "http",
+      "approval_ref": "APR-006",
+      "declared_changes": [
+        {
+          "id": "DC-999",
+          "approval_ref": "APR-006"
+        }
+      ],
+      "differences": [
+        {
+          "field": "header:cache-control",
+          "before": "max-age=85843",
+          "after": "max-age=86242",
+          "declared_change": "DC-999",
+          "approval_ref": "APR-006"
+        }
+      ]
+    },
+    {
+      "id": "F-140-011",
+      "target": "https://film-upgrade-proof.ddev.site/content-examples/menus/cards",
+      "class": "declared-change",
+      "severity": "info",
+      "status": "open",
+      "stage": "http",
+      "approval_ref": "APR-006",
+      "declared_changes": [
+        {
+          "id": "DC-999",
+          "approval_ref": "APR-006"
+        }
+      ],
+      "differences": [
+        {
+          "field": "header:cache-control",
+          "before": "max-age=85846",
+          "after": "max-age=86255",
+          "declared_change": "DC-999",
+          "approval_ref": "APR-006"
+        }
+      ]
+    },
+    {
+      "id": "F-140-012",
+      "target": "https://film-upgrade-proof.ddev.site/content-examples/form-elements/search",
+      "class": "declared-change",
+      "severity": "info",
+      "status": "open",
+      "stage": "http",
+      "approval_ref": "APR-006",
+      "declared_changes": [
+        {
+          "id": "DC-999",
+          "approval_ref": "APR-006"
+        }
+      ],
+      "differences": [
+        {
+          "field": "header:cache-control",
+          "before": "max-age=85843",
+          "after": "max-age=86244",
+          "declared_change": "DC-999",
+          "approval_ref": "APR-006"
+        }
+      ]
+    },
+    {
+      "id": "F-140-013",
+      "target": "https://film-upgrade-proof.ddev.site/content-examples/text/panel",
+      "class": "declared-change",
+      "severity": "info",
+      "status": "open",
+      "stage": "http",
+      "approval_ref": "APR-006",
+      "declared_changes": [
+        {
+          "id": "DC-999",
+          "approval_ref": "APR-006"
+        }
+      ],
+      "differences": [
+        {
+          "field": "header:cache-control",
+          "before": "max-age=85854",
+          "after": "max-age=86260",
+          "declared_change": "DC-999",
+          "approval_ref": "APR-006"
+        }
+      ]
+    },
+    {
+      "id": "F-140-014",
+      "target": "https://film-upgrade-proof.ddev.site/content-examples/text/text-in-columns",
+      "class": "declared-change",
+      "severity": "info",
+      "status": "open",
+      "stage": "http",
+      "approval_ref": "APR-006",
+      "declared_changes": [
+        {
+          "id": "DC-999",
+          "approval_ref": "APR-006"
+        }
+      ],
+      "differences": [
+        {
+          "field": "header:cache-control",
+          "before": "max-age=85855",
+          "after": "max-age=86263",
+          "declared_change": "DC-999",
+          "approval_ref": "APR-006"
+        }
+      ]
+    },
+    {
+      "id": "F-140-015",
+      "target": "https://film-upgrade-proof.ddev.site/content-examples/menus/thumbnails",
+      "class": "declared-change",
+      "severity": "info",
+      "status": "open",
+      "stage": "http",
+      "approval_ref": "APR-006",
+      "declared_changes": [
+        {
+          "id": "DC-999",
+          "approval_ref": "APR-006"
+        }
+      ],
+      "differences": [
+        {
+          "field": "header:cache-control",
+          "before": "max-age=85850",
+          "after": "max-age=86257",
+          "declared_change": "DC-999",
+          "approval_ref": "APR-006"
+        }
+      ]
+    },
+    {
+      "id": "F-140-016",
+      "target": "https://film-upgrade-proof.ddev.site/content-examples/menus/cards",
+      "class": "declared-change",
+      "severity": "info",
+      "status": "open",
+      "stage": "http",
+      "approval_ref": "APR-006",
+      "declared_changes": [
+        {
+          "id": "DC-999",
+          "approval_ref": "APR-006"
+        }
+      ],
+      "differences": [
+        {
+          "field": "header:cache-control",
+          "before": "max-age=85845",
+          "after": "max-age=86255",
+          "declared_change": "DC-999",
+          "approval_ref": "APR-006"
+        }
+      ]
+    },
+    {
+      "id": "F-140-017",
+      "target": "https://film-upgrade-proof.ddev.site/content-examples/special-elements/html",
+      "class": "declared-change",
+      "severity": "info",
+      "status": "open",
+      "stage": "http",
+      "approval_ref": "APR-006",
+      "declared_changes": [
+        {
+          "id": "DC-999",
+          "approval_ref": "APR-006"
+        }
+      ],
+      "differences": [
+        {
+          "field": "header:cache-control",
+          "before": "max-age=85854",
+          "after": "max-age=86257",
+          "declared_change": "DC-999",
+          "approval_ref": "APR-006"
+        }
+      ]
+    },
+    {
+      "id": "F-140-018",
+      "target": "https://film-upgrade-proof.ddev.site/content-examples/menus/abstract",
+      "class": "declared-change",
+      "severity": "info",
+      "status": "open",
+      "stage": "http",
+      "approval_ref": "APR-006",
+      "declared_changes": [
+        {
+          "id": "DC-999",
+          "approval_ref": "APR-006"
+        }
+      ],
+      "differences": [
+        {
+          "field": "header:cache-control",
+          "before": "max-age=85845",
+          "after": "max-age=86254",
+          "declared_change": "DC-999",
+          "approval_ref": "APR-006"
+        }
+      ]
+    },
+    {
+      "id": "F-140-019",
+      "target": "https://film-upgrade-proof.ddev.site/content-examples/interactive/accordion",
+      "class": "declared-change",
+      "severity": "info",
+      "status": "open",
+      "stage": "http",
+      "approval_ref": "APR-006",
+      "declared_changes": [
+        {
+          "id": "DC-999",
+          "approval_ref": "APR-006"
+        }
+      ],
+      "differences": [
+        {
+          "field": "header:cache-control",
+          "before": "max-age=85843",
+          "after": "max-age=86245",
+          "declared_change": "DC-999",
+          "approval_ref": "APR-006"
+        }
+      ]
+    },
+    {
+      "id": "F-140-020",
+      "target": "https://film-upgrade-proof.ddev.site/content-examples/text/rich-text",
+      "class": "declared-change",
+      "severity": "info",
+      "status": "open",
+      "stage": "http",
+      "approval_ref": "APR-006",
+      "declared_changes": [
+        {
+          "id": "DC-999",
+          "approval_ref": "APR-006"
+        }
+      ],
+      "differences": [
+        {
+          "field": "header:cache-control",
+          "before": "max-age=85854",
+          "after": "max-age=86261",
+          "declared_change": "DC-999",
+          "approval_ref": "APR-006"
+        }
+      ]
+    },
+    {
+      "id": "F-140-021",
+      "target": "https://film-upgrade-proof.ddev.site/content-examples/menus/cards",
+      "class": "declared-change",
+      "severity": "info",
+      "status": "open",
+      "stage": "http",
+      "approval_ref": "APR-006",
+      "declared_changes": [
+        {
+          "id": "DC-999",
+          "approval_ref": "APR-006"
+        }
+      ],
+      "differences": [
+        {
+          "field": "header:cache-control",
+          "before": "max-age=85846",
+          "after": "max-age=86255",
+          "declared_change": "DC-999",
+          "approval_ref": "APR-006"
+        }
+      ]
+    },
+    {
+      "id": "F-140-022",
+      "target": "https://film-upgrade-proof.ddev.site/pages/default",
+      "class": "declared-change",
+      "severity": "info",
+      "status": "open",
+      "stage": "http",
+      "approval_ref": "APR-006",
+      "declared_changes": [
+        {
+          "id": "DC-999",
+          "approval_ref": "APR-006"
+        }
+      ],
+      "differences": [
+        {
+          "field": "header:cache-control",
+          "before": "max-age=85855",
+          "after": "max-age=86276",
+          "declared_change": "DC-999",
+          "approval_ref": "APR-006"
+        }
+      ]
+    },
+    {
+      "id": "F-140-023",
+      "target": "https://film-upgrade-proof.ddev.site/pages/subnavigation-left-and-2-columns",
+      "class": "declared-change",
+      "severity": "info",
+      "status": "open",
+      "stage": "http",
+      "approval_ref": "APR-006",
+      "declared_changes": [
+        {
+          "id": "DC-999",
+          "approval_ref": "APR-006"
+        }
+      ],
+      "differences": [
+        {
+          "field": "header:cache-control",
+          "before": "max-age=85856",
+          "after": "max-age=86280",
+          "declared_change": "DC-999",
+          "approval_ref": "APR-006"
+        }
+      ]
+    },
+    {
+      "id": "F-140-024",
+      "target": "https://film-upgrade-proof.ddev.site/content-examples/menus/cards",
+      "class": "declared-change",
+      "severity": "info",
+      "status": "open",
+      "stage": "http",
+      "approval_ref": "APR-006",
+      "declared_changes": [
+        {
+          "id": "DC-999",
+          "approval_ref": "APR-006"
+        }
+      ],
+      "differences": [
+        {
+          "field": "header:cache-control",
+          "before": "max-age=85845",
+          "after": "max-age=86255",
+          "declared_change": "DC-999",
+          "approval_ref": "APR-006"
+        }
+      ]
+    },
+    {
+      "id": "F-140-025",
+      "target": "https://film-upgrade-proof.ddev.site/content-examples/special-elements/insert-records",
+      "class": "declared-change",
+      "severity": "info",
+      "status": "open",
+      "stage": "http",
+      "approval_ref": "APR-006",
+      "declared_changes": [
+        {
+          "id": "DC-999",
+          "approval_ref": "APR-006"
+        }
+      ],
+      "differences": [
+        {
+          "field": "header:cache-control",
+          "before": "max-age=85854",
+          "after": "max-age=86258",
+          "declared_change": "DC-999",
+          "approval_ref": "APR-006"
+        }
+      ]
+    },
+    {
+      "id": "F-140-026",
+      "target": "https://film-upgrade-proof.ddev.site/content-examples/text/headers",
+      "class": "declared-change",
+      "severity": "info",
+      "status": "open",
+      "stage": "http",
+      "approval_ref": "APR-006",
+      "declared_changes": [
+        {
+          "id": "DC-999",
+          "approval_ref": "APR-006"
+        }
+      ],
+      "differences": [
+        {
+          "field": "header:cache-control",
+          "before": "max-age=85854",
+          "after": "max-age=86259",
+          "declared_change": "DC-999",
+          "approval_ref": "APR-006"
+        }
+      ]
+    },
+    {
+      "id": "F-140-027",
+      "target": "https://film-upgrade-proof.ddev.site/customize",
+      "class": "declared-change",
+      "severity": "info",
+      "status": "open",
+      "stage": "http",
+      "approval_ref": "APR-006",
+      "declared_changes": [
+        {
+          "id": "DC-999",
+          "approval_ref": "APR-006"
+        }
+      ],
+      "differences": [
+        {
+          "field": "header:cache-control",
+          "before": "max-age=85855",
+          "after": "max-age=86266",
+          "declared_change": "DC-999",
+          "approval_ref": "APR-006"
+        }
+      ]
+    },
+    {
+      "id": "F-140-028",
+      "target": "https://film-upgrade-proof.ddev.site/content-examples/media/audio",
+      "class": "declared-change",
+      "severity": "info",
+      "status": "open",
+      "stage": "http",
+      "approval_ref": "APR-006",
+      "declared_changes": [
+        {
+          "id": "DC-999",
+          "approval_ref": "APR-006"
+        }
+      ],
+      "differences": [
+        {
+          "field": "header:cache-control",
+          "before": "max-age=85844",
+          "after": "max-age=86247",
+          "declared_change": "DC-999",
+          "approval_ref": "APR-006"
+        }
+      ]
+    },
+    {
+      "id": "F-140-029",
+      "target": "https://film-upgrade-proof.ddev.site/pages/2-columns-25/75",
+      "class": "declared-change",
+      "severity": "info",
+      "status": "open",
+      "stage": "http",
+      "approval_ref": "APR-006",
+      "declared_changes": [
+        {
+          "id": "DC-999",
+          "approval_ref": "APR-006"
+        }
+      ],
+      "differences": [
+        {
+          "field": "header:cache-control",
+          "before": "max-age=85855",
+          "after": "max-age=86271",
+          "declared_change": "DC-999",
+          "approval_ref": "APR-006"
+        }
+      ]
+    },
+    {
+      "id": "F-140-030",
+      "target": "https://film-upgrade-proof.ddev.site/404",
+      "class": "declared-change",
+      "severity": "info",
+      "status": "open",
+      "stage": "http",
+      "approval_ref": "APR-006",
+      "declared_changes": [
+        {
+          "id": "DC-999",
+          "approval_ref": "APR-006"
+        }
+      ],
+      "differences": [
+        {
+          "field": "header:cache-control",
+          "before": "max-age=85842",
+          "after": "max-age=86239",
+          "declared_change": "DC-999",
+          "approval_ref": "APR-006"
+        }
+      ]
+    },
+    {
+      "id": "F-140-031",
+      "target": "https://film-upgrade-proof.ddev.site/content-examples/and-more/frames",
+      "class": "declared-change",
+      "severity": "info",
+      "status": "open",
+      "stage": "http",
+      "approval_ref": "APR-006",
+      "declared_changes": [
+        {
+          "id": "DC-999",
+          "approval_ref": "APR-006"
+        }
+      ],
+      "differences": [
+        {
+          "field": "header:cache-control",
+          "before": "max-age=85842",
+          "after": "max-age=86240",
+          "declared_change": "DC-999",
+          "approval_ref": "APR-006"
+        }
+      ]
+    },
+    {
+      "id": "F-140-032",
+      "target": "https://film-upgrade-proof.ddev.site/pages/subnavigation-left",
+      "class": "declared-change",
+      "severity": "info",
+      "status": "open",
+      "stage": "http",
+      "approval_ref": "APR-006",
+      "declared_changes": [
+        {
+          "id": "DC-999",
+          "approval_ref": "APR-006"
+        }
+      ],
+      "differences": [
+        {
+          "field": "header:cache-control",
+          "before": "max-age=85856",
+          "after": "max-age=86279",
+          "declared_change": "DC-999",
+          "approval_ref": "APR-006"
+        }
+      ]
+    },
+    {
+      "id": "F-140-033",
+      "target": "https://film-upgrade-proof.ddev.site/content-examples/media/audio",
+      "class": "declared-change",
+      "severity": "info",
+      "status": "open",
+      "stage": "http",
+      "approval_ref": "APR-006",
+      "declared_changes": [
+        {
+          "id": "DC-999",
+          "approval_ref": "APR-006"
+        }
+      ],
+      "differences": [
+        {
+          "field": "header:cache-control",
+          "before": "max-age=85844",
+          "after": "max-age=86247",
+          "declared_change": "DC-999",
+          "approval_ref": "APR-006"
+        }
+      ]
+    },
+    {
+      "id": "F-140-034",
+      "target": "https://film-upgrade-proof.ddev.site/",
+      "class": "declared-change",
+      "severity": "info",
+      "status": "open",
+      "stage": "http",
+      "approval_ref": "APR-006",
+      "declared_changes": [
+        {
+          "id": "DC-999",
+          "approval_ref": "APR-006"
+        }
+      ],
+      "differences": [
+        {
+          "field": "header:cache-control",
+          "before": "max-age=85763",
+          "after": "max-age=86232",
+          "declared_change": "DC-999",
+          "approval_ref": "APR-006"
+        }
+      ]
+    },
+    {
+      "id": "F-140-035",
+      "target": "https://film-upgrade-proof.ddev.site/content-examples/media/text-and-media",
+      "class": "declared-change",
+      "severity": "info",
+      "status": "open",
+      "stage": "http",
+      "approval_ref": "APR-006",
+      "declared_changes": [
+        {
+          "id": "DC-999",
+          "approval_ref": "APR-006"
+        }
+      ],
+      "differences": [
+        {
+          "field": "header:cache-control",
+          "before": "max-age=85845",
+          "after": "max-age=86254",
+          "declared_change": "DC-999",
+          "approval_ref": "APR-006"
+        }
+      ]
+    },
+    {
+      "id": "F-140-036",
+      "target": "https://film-upgrade-proof.ddev.site/pages/subnavigation-right",
+      "class": "declared-change",
+      "severity": "info",
+      "status": "open",
+      "stage": "http",
+      "approval_ref": "APR-006",
+      "declared_changes": [
+        {
+          "id": "DC-999",
+          "approval_ref": "APR-006"
+        }
+      ],
+      "differences": [
+        {
+          "field": "header:cache-control",
+          "before": "max-age=85856",
+          "after": "max-age=86280",
+          "declared_change": "DC-999",
+          "approval_ref": "APR-006"
+        }
+      ]
+    },
+    {
+      "id": "F-140-037",
+      "target": "https://film-upgrade-proof.ddev.site/content-examples/media/text-and-images",
+      "class": "declared-change",
+      "severity": "info",
+      "status": "open",
+      "stage": "http",
+      "approval_ref": "APR-006",
+      "declared_changes": [
+        {
+          "id": "DC-999",
+          "approval_ref": "APR-006"
+        }
+      ],
+      "differences": [
+        {
+          "field": "header:cache-control",
+          "before": "max-age=85845",
+          "after": "max-age=86253",
+          "declared_change": "DC-999",
+          "approval_ref": "APR-006"
+        }
+      ]
+    },
+    {
+      "id": "F-140-038",
+      "target": "https://film-upgrade-proof.ddev.site/content-examples/menus/sitemap",
+      "class": "declared-change",
+      "severity": "info",
+      "status": "open",
+      "stage": "http",
+      "approval_ref": "APR-006",
+      "declared_changes": [
+        {
+          "id": "DC-999",
+          "approval_ref": "APR-006"
+        }
+      ],
+      "differences": [
+        {
+          "field": "header:cache-control",
+          "before": "max-age=85850",
+          "after": "max-age=86257",
+          "declared_change": "DC-999",
+          "approval_ref": "APR-006"
+        }
+      ]
+    },
+    {
+      "id": "F-140-039",
+      "target": "https://film-upgrade-proof.ddev.site/content-examples/menus/thumbnails",
+      "class": "declared-change",
+      "severity": "info",
+      "status": "open",
+      "stage": "http",
+      "approval_ref": "APR-006",
+      "declared_changes": [
+        {
+          "id": "DC-999",
+          "approval_ref": "APR-006"
+        }
+      ],
+      "differences": [
+        {
+          "field": "header:cache-control",
+          "before": "max-age=85850",
+          "after": "max-age=86257",
+          "declared_change": "DC-999",
+          "approval_ref": "APR-006"
+        }
+      ]
+    },
+    {
+      "id": "F-140-040",
+      "target": "https://film-upgrade-proof.ddev.site/pages/feature",
+      "class": "declared-change",
+      "severity": "info",
+      "status": "open",
+      "stage": "http",
+      "approval_ref": "APR-006",
+      "declared_changes": [
+        {
+          "id": "DC-999",
+          "approval_ref": "APR-006"
+        }
+      ],
+      "differences": [
+        {
+          "field": "header:cache-control",
+          "before": "max-age=85855",
+          "after": "max-age=86277",
+          "declared_change": "DC-999",
+          "approval_ref": "APR-006"
+        }
+      ]
+    },
+    {
+      "id": "F-140-041",
+      "target": "https://film-upgrade-proof.ddev.site/de/content-examples/and-more/jede-sprache-jedes-zeichen",
+      "class": "declared-change",
+      "severity": "info",
+      "status": "open",
+      "stage": "http",
+      "approval_ref": "APR-006",
+      "declared_changes": [
+        {
+          "id": "DC-999",
+          "approval_ref": "APR-006"
+        }
+      ],
+      "differences": [
+        {
+          "field": "header:cache-control",
+          "before": "max-age=85855",
+          "after": "max-age=86267",
+          "declared_change": "DC-999",
+          "approval_ref": "APR-006"
+        }
+      ]
+    },
+    {
+      "id": "F-140-042",
+      "target": "https://film-upgrade-proof.ddev.site/content-examples/text/bullet-list",
+      "class": "declared-change",
+      "severity": "info",
+      "status": "open",
+      "stage": "http",
+      "approval_ref": "APR-006",
+      "declared_changes": [
+        {
+          "id": "DC-999",
+          "approval_ref": "APR-006"
+        }
+      ],
+      "differences": [
+        {
+          "field": "header:cache-control",
+          "before": "max-age=85854",
+          "after": "max-age=86258",
+          "declared_change": "DC-999",
+          "approval_ref": "APR-006"
+        }
+      ]
+    },
+    {
+      "id": "F-140-043",
+      "target": "https://film-upgrade-proof.ddev.site/content-examples/interactive/carousel",
+      "class": "declared-change",
+      "severity": "info",
+      "status": "open",
+      "stage": "http",
+      "approval_ref": "APR-006",
+      "declared_changes": [
+        {
+          "id": "DC-999",
+          "approval_ref": "APR-006"
+        }
+      ],
+      "differences": [
+        {
+          "field": "header:cache-control",
+          "before": "max-age=85843",
+          "after": "max-age=86245",
+          "declared_change": "DC-999",
+          "approval_ref": "APR-006"
+        }
+      ]
+    },
+    {
+      "id": "F-140-044",
+      "target": "https://film-upgrade-proof.ddev.site/content-examples/special-elements/insert-records",
+      "class": "declared-change",
+      "severity": "info",
+      "status": "open",
+      "stage": "http",
+      "approval_ref": "APR-006",
+      "declared_changes": [
+        {
+          "id": "DC-999",
+          "approval_ref": "APR-006"
+        }
+      ],
+      "differences": [
+        {
+          "field": "header:cache-control",
+          "before": "max-age=85854",
+          "after": "max-age=86258",
+          "declared_change": "DC-999",
+          "approval_ref": "APR-006"
+        }
+      ]
+    },
+    {
+      "id": "F-140-045",
+      "target": "https://film-upgrade-proof.ddev.site/content-examples/text/quote",
+      "class": "declared-change",
+      "severity": "info",
+      "status": "open",
+      "stage": "http",
+      "approval_ref": "APR-006",
+      "declared_changes": [
+        {
+          "id": "DC-999",
+          "approval_ref": "APR-006"
+        }
+      ],
+      "differences": [
+        {
+          "field": "header:cache-control",
+          "before": "max-age=85855",
+          "after": "max-age=86261",
+          "declared_change": "DC-999",
+          "approval_ref": "APR-006"
+        }
+      ]
+    },
+    {
+      "id": "F-140-046",
+      "target": "https://film-upgrade-proof.ddev.site/content-examples/media/file-downloads",
+      "class": "declared-change",
+      "severity": "info",
+      "status": "open",
+      "stage": "http",
+      "approval_ref": "APR-006",
+      "declared_changes": [
+        {
+          "id": "DC-999",
+          "approval_ref": "APR-006"
+        }
+      ],
+      "differences": [
+        {
+          "field": "header:cache-control",
+          "before": "max-age=85844",
+          "after": "max-age=86250",
+          "declared_change": "DC-999",
+          "approval_ref": "APR-006"
+        }
+      ]
+    },
+    {
+      "id": "F-140-047",
+      "target": "https://film-upgrade-proof.ddev.site/content-examples/interactive/timeline",
+      "class": "declared-change",
+      "severity": "info",
+      "status": "open",
+      "stage": "http",
+      "approval_ref": "APR-006",
+      "declared_changes": [
+        {
+          "id": "DC-999",
+          "approval_ref": "APR-006"
+        }
+      ],
+      "differences": [
+        {
+          "field": "header:cache-control",
+          "before": "max-age=85843",
+          "after": "max-age=86247",
+          "declared_change": "DC-999",
+          "approval_ref": "APR-006"
+        }
+      ]
+    },
+    {
+      "id": "F-140-048",
+      "target": "https://film-upgrade-proof.ddev.site/pages",
+      "class": "declared-change",
+      "severity": "info",
+      "status": "open",
+      "stage": "http",
+      "approval_ref": "APR-006",
+      "declared_changes": [
+        {
+          "id": "DC-999",
+          "approval_ref": "APR-006"
+        }
+      ],
+      "differences": [
+        {
+          "field": "header:cache-control",
+          "before": "max-age=85855",
+          "after": "max-age=86269",
+          "declared_change": "DC-999",
+          "approval_ref": "APR-006"
+        }
+      ]
+    },
+    {
+      "id": "F-140-049",
+      "target": "https://film-upgrade-proof.ddev.site/content-examples/text/text-and-icon",
+      "class": "declared-change",
+      "severity": "info",
+      "status": "open",
+      "stage": "http",
+      "approval_ref": "APR-006",
+      "declared_changes": [
+        {
+          "id": "DC-999",
+          "approval_ref": "APR-006"
+        }
+      ],
+      "differences": [
+        {
+          "field": "header:cache-control",
+          "before": "max-age=85855",
+          "after": "max-age=86262",
+          "declared_change": "DC-999",
+          "approval_ref": "APR-006"
+        }
+      ]
+    },
+    {
+      "id": "F-140-050",
+      "target": "https://film-upgrade-proof.ddev.site/content-examples",
+      "class": "declared-change",
+      "severity": "info",
+      "status": "open",
+      "stage": "http",
+      "approval_ref": "APR-006",
+      "declared_changes": [
+        {
+          "id": "DC-999",
+          "approval_ref": "APR-006"
+        }
+      ],
+      "differences": [
+        {
+          "field": "header:cache-control",
+          "before": "max-age=85842",
+          "after": "max-age=86240",
+          "declared_change": "DC-999",
+          "approval_ref": "APR-006"
+        }
+      ]
+    },
+    {
+      "id": "F-140-051",
+      "target": "https://film-upgrade-proof.ddev.site/content-examples/menus/categorized",
+      "class": "declared-change",
+      "severity": "info",
+      "status": "open",
+      "stage": "http",
+      "approval_ref": "APR-006",
+      "declared_changes": [
+        {
+          "id": "DC-999",
+          "approval_ref": "APR-006"
+        }
+      ],
+      "differences": [
+        {
+          "field": "header:cache-control",
+          "before": "max-age=85851",
+          "after": "max-age=86256",
+          "declared_change": "DC-999",
+          "approval_ref": "APR-006"
+        }
+      ]
+    },
+    {
+      "id": "F-140-052",
+      "target": "https://film-upgrade-proof.ddev.site/pages/2-columns",
+      "class": "declared-change",
+      "severity": "info",
+      "status": "open",
+      "stage": "http",
+      "approval_ref": "APR-006",
+      "declared_changes": [
+        {
+          "id": "DC-999",
+          "approval_ref": "APR-006"
+        }
+      ],
+      "differences": [
+        {
+          "field": "header:cache-control",
+          "before": "max-age=85855",
+          "after": "max-age=86270",
+          "declared_change": "DC-999",
+          "approval_ref": "APR-006"
+        }
+      ]
+    },
+    {
+      "id": "F-140-053",
+      "target": "https://film-upgrade-proof.ddev.site/content-examples/menus/sections",
+      "class": "declared-change",
+      "severity": "info",
+      "status": "open",
+      "stage": "http",
+      "approval_ref": "APR-006",
+      "declared_changes": [
+        {
+          "id": "DC-999",
+          "approval_ref": "APR-006"
+        }
+      ],
+      "differences": [
+        {
+          "field": "header:cache-control",
+          "before": "max-age=85850",
+          "after": "max-age=86256",
+          "declared_change": "DC-999",
+          "approval_ref": "APR-006"
+        }
+      ]
+    },
+    {
+      "id": "F-140-054",
+      "target": "https://film-upgrade-proof.ddev.site/content-examples/menus/abstract",
+      "class": "declared-change",
+      "severity": "info",
+      "status": "open",
+      "stage": "http",
+      "approval_ref": "APR-006",
+      "declared_changes": [
+        {
+          "id": "DC-999",
+          "approval_ref": "APR-006"
+        }
+      ],
+      "differences": [
+        {
+          "field": "header:cache-control",
+          "before": "max-age=85845",
+          "after": "max-age=86254",
+          "declared_change": "DC-999",
+          "approval_ref": "APR-006"
+        }
+      ]
+    },
+    {
+      "id": "F-140-055",
+      "target": "https://film-upgrade-proof.ddev.site/content-examples/menus/thumbnails",
+      "class": "declared-change",
+      "severity": "info",
+      "status": "open",
+      "stage": "http",
+      "approval_ref": "APR-006",
+      "declared_changes": [
+        {
+          "id": "DC-999",
+          "approval_ref": "APR-006"
+        }
+      ],
+      "differences": [
+        {
+          "field": "header:cache-control",
+          "before": "max-age=85850",
+          "after": "max-age=86257",
+          "declared_change": "DC-999",
+          "approval_ref": "APR-006"
+        }
+      ]
+    },
+    {
+      "id": "F-140-056",
+      "target": "https://film-upgrade-proof.ddev.site/",
+      "class": "declared-change",
+      "severity": "info",
+      "status": "open",
+      "stage": "http",
+      "approval_ref": "APR-006",
+      "declared_changes": [
+        {
+          "id": "DC-999",
+          "approval_ref": "APR-006"
+        }
+      ],
+      "differences": [
+        {
+          "field": "header:cache-control",
+          "before": "max-age=85762",
+          "after": "max-age=86230",
+          "declared_change": "DC-999",
+          "approval_ref": "APR-006"
+        }
+      ]
+    },
+    {
+      "id": "F-140-057",
+      "target": "https://film-upgrade-proof.ddev.site/content-examples/interactive/accordion",
+      "class": "declared-change",
+      "severity": "info",
+      "status": "open",
+      "stage": "http",
+      "approval_ref": "APR-006",
+      "declared_changes": [
+        {
+          "id": "DC-999",
+          "approval_ref": "APR-006"
+        }
+      ],
+      "differences": [
+        {
+          "field": "header:cache-control",
+          "before": "max-age=85843",
+          "after": "max-age=86245",
+          "declared_change": "DC-999",
+          "approval_ref": "APR-006"
+        }
+      ]
+    },
+    {
+      "id": "F-140-058",
+      "target": "https://film-upgrade-proof.ddev.site/pages/2-columns-50/50",
+      "class": "declared-change",
+      "severity": "info",
+      "status": "open",
+      "stage": "http",
+      "approval_ref": "APR-006",
+      "declared_changes": [
+        {
+          "id": "DC-999",
+          "approval_ref": "APR-006"
+        }
+      ],
+      "differences": [
+        {
+          "field": "header:cache-control",
+          "before": "max-age=85855",
+          "after": "max-age=86272",
+          "declared_change": "DC-999",
+          "approval_ref": "APR-006"
+        }
+      ]
+    },
+    {
+      "id": "F-140-059",
+      "target": "https://film-upgrade-proof.ddev.site/content-examples/text/list-group",
+      "class": "declared-change",
+      "severity": "info",
+      "status": "open",
+      "stage": "http",
+      "approval_ref": "APR-006",
+      "declared_changes": [
+        {
+          "id": "DC-999",
+          "approval_ref": "APR-006"
+        }
+      ],
+      "differences": [
+        {
+          "field": "header:cache-control",
+          "before": "max-age=85854",
+          "after": "max-age=86259",
+          "declared_change": "DC-999",
+          "approval_ref": "APR-006"
+        }
+      ]
+    },
+    {
+      "id": "F-140-060",
+      "target": "https://film-upgrade-proof.ddev.site/content-examples/and-more/images-with-links",
+      "class": "declared-change",
+      "severity": "info",
+      "status": "open",
+      "stage": "http",
+      "approval_ref": "APR-006",
+      "declared_changes": [
+        {
+          "id": "DC-999",
+          "approval_ref": "APR-006"
+        }
+      ],
+      "differences": [
+        {
+          "field": "header:cache-control",
+          "before": "max-age=85842",
+          "after": "max-age=86240",
+          "declared_change": "DC-999",
+          "approval_ref": "APR-006"
+        }
+      ]
+    },
+    {
+      "id": "F-140-061",
+      "target": "https://film-upgrade-proof.ddev.site/content-examples/media/gallery",
+      "class": "declared-change",
+      "severity": "info",
+      "status": "open",
+      "stage": "http",
+      "approval_ref": "APR-006",
+      "declared_changes": [
+        {
+          "id": "DC-999",
+          "approval_ref": "APR-006"
+        }
+      ],
+      "differences": [
+        {
+          "field": "header:cache-control",
+          "before": "max-age=85845",
+          "after": "max-age=86251",
+          "declared_change": "DC-999",
+          "approval_ref": "APR-006"
+        }
+      ]
+    },
+    {
+      "id": "F-140-062",
+      "target": "https://film-upgrade-proof.ddev.site/content-examples/media/external-media",
+      "class": "declared-change",
+      "severity": "info",
+      "status": "open",
+      "stage": "http",
+      "approval_ref": "APR-006",
+      "declared_changes": [
+        {
+          "id": "DC-999",
+          "approval_ref": "APR-006"
+        }
+      ],
+      "differences": [
+        {
+          "field": "header:cache-control",
+          "before": "max-age=85844",
+          "after": "max-age=86249",
+          "declared_change": "DC-999",
+          "approval_ref": "APR-006"
+        }
+      ]
+    },
+    {
+      "id": "F-140-063",
+      "target": "https://film-upgrade-proof.ddev.site/content-examples/menus/cards",
+      "class": "declared-change",
+      "severity": "info",
+      "status": "open",
+      "stage": "http",
+      "approval_ref": "APR-006",
+      "declared_changes": [
+        {
+          "id": "DC-999",
+          "approval_ref": "APR-006"
+        }
+      ],
+      "differences": [
+        {
+          "field": "header:cache-control",
+          "before": "max-age=85846",
+          "after": "max-age=86255",
+          "declared_change": "DC-999",
+          "approval_ref": "APR-006"
+        }
+      ]
+    },
+    {
+      "id": "F-140-064",
+      "target": "https://film-upgrade-proof.ddev.site/content-examples/and-more/any-language-any-character",
+      "class": "declared-change",
+      "severity": "info",
+      "status": "open",
+      "stage": "http",
+      "approval_ref": "APR-006",
+      "declared_changes": [
+        {
+          "id": "DC-999",
+          "approval_ref": "APR-006"
+        }
+      ],
+      "differences": [
+        {
+          "field": "header:cache-control",
+          "before": "max-age=85842",
+          "after": "max-age=86240",
+          "declared_change": "DC-999",
+          "approval_ref": "APR-006"
+        }
+      ]
+    },
+    {
+      "id": "F-140-065",
+      "target": "https://film-upgrade-proof.ddev.site/content-examples/form-elements/forms",
+      "class": "declared-change",
+      "severity": "info",
+      "status": "open",
+      "stage": "http",
+      "approval_ref": "APR-006",
+      "declared_changes": [
+        {
+          "id": "DC-999",
+          "approval_ref": "APR-006"
+        }
+      ],
+      "differences": [
+        {
+          "field": "header:cache-control",
+          "before": "max-age=85842",
+          "after": "max-age=86241",
+          "declared_change": "DC-999",
+          "approval_ref": "APR-006"
+        }
+      ]
+    },
+    {
+      "id": "F-140-066",
+      "target": "https://film-upgrade-proof.ddev.site/content-examples/and-more/frames",
+      "class": "declared-change",
+      "severity": "info",
+      "status": "open",
+      "stage": "http",
+      "approval_ref": "APR-006",
+      "declared_changes": [
+        {
+          "id": "DC-999",
+          "approval_ref": "APR-006"
+        }
+      ],
+      "differences": [
+        {
+          "field": "header:cache-control",
+          "before": "max-age=85842",
+          "after": "max-age=86241",
+          "declared_change": "DC-999",
+          "approval_ref": "APR-006"
+        }
+      ]
+    },
+    {
+      "id": "F-140-067",
+      "target": "https://film-upgrade-proof.ddev.site/content-examples/media/icon-group",
+      "class": "declared-change",
+      "severity": "info",
+      "status": "open",
+      "stage": "http",
+      "approval_ref": "APR-006",
+      "declared_changes": [
+        {
+          "id": "DC-999",
+          "approval_ref": "APR-006"
+        }
+      ],
+      "differences": [
+        {
+          "field": "header:cache-control",
+          "before": "max-age=85845",
+          "after": "max-age=86251",
+          "declared_change": "DC-999",
+          "approval_ref": "APR-006"
+        }
+      ]
+    },
+    {
+      "id": "F-140-068",
+      "target": "https://film-upgrade-proof.ddev.site/content-examples/text/table",
+      "class": "declared-change",
+      "severity": "info",
+      "status": "open",
+      "stage": "http",
+      "approval_ref": "APR-006",
+      "declared_changes": [
+        {
+          "id": "DC-999",
+          "approval_ref": "APR-006"
+        }
+      ],
+      "differences": [
+        {
+          "field": "header:cache-control",
+          "before": "max-age=85855",
+          "after": "max-age=86262",
+          "declared_change": "DC-999",
+          "approval_ref": "APR-006"
+        }
+      ]
+    },
+    {
+      "id": "F-140-069",
+      "target": "https://film-upgrade-proof.ddev.site/content-examples/text/text-with-teaser",
+      "class": "declared-change",
+      "severity": "info",
+      "status": "open",
+      "stage": "http",
+      "approval_ref": "APR-006",
+      "declared_changes": [
+        {
+          "id": "DC-999",
+          "approval_ref": "APR-006"
+        }
+      ],
+      "differences": [
+        {
+          "field": "header:cache-control",
+          "before": "max-age=85855",
+          "after": "max-age=86264",
+          "declared_change": "DC-999",
+          "approval_ref": "APR-006"
+        }
+      ]
+    },
+    {
+      "id": "F-140-070",
+      "target": "https://film-upgrade-proof.ddev.site/content-examples/menus/pages",
+      "class": "declared-change",
+      "severity": "info",
+      "status": "open",
+      "stage": "http",
+      "approval_ref": "APR-006",
+      "declared_changes": [
+        {
+          "id": "DC-999",
+          "approval_ref": "APR-006"
+        }
+      ],
+      "differences": [
+        {
+          "field": "header:cache-control",
+          "before": "max-age=85851",
+          "after": "max-age=86256",
+          "declared_change": "DC-999",
+          "approval_ref": "APR-006"
+        }
+      ]
+    },
+    {
+      "id": "F-140-071",
+      "target": "https://film-upgrade-proof.ddev.site/pages/3-columns",
+      "class": "declared-change",
+      "severity": "info",
+      "status": "open",
+      "stage": "http",
+      "approval_ref": "APR-006",
+      "declared_changes": [
+        {
+          "id": "DC-999",
+          "approval_ref": "APR-006"
+        }
+      ],
+      "differences": [
+        {
+          "field": "header:cache-control",
+          "before": "max-age=85855",
+          "after": "max-age=86274",
+          "declared_change": "DC-999",
+          "approval_ref": "APR-006"
+        }
+      ]
+    },
+    {
+      "id": "F-140-072",
+      "target": "https://film-upgrade-proof.ddev.site/content-examples/form-elements/forms",
+      "class": "declared-change",
+      "severity": "info",
+      "status": "open",
+      "stage": "http",
+      "approval_ref": "APR-006",
+      "declared_changes": [
+        {
+          "id": "DC-999",
+          "approval_ref": "APR-006"
+        }
+      ],
+      "differences": [
+        {
+          "field": "header:cache-control",
+          "before": "max-age=85842",
+          "after": "max-age=86241",
+          "declared_change": "DC-999",
+          "approval_ref": "APR-006"
+        }
+      ]
+    },
+    {
+      "id": "F-140-073",
+      "target": "https://film-upgrade-proof.ddev.site/pages/startpage",
+      "class": "declared-change",
+      "severity": "info",
+      "status": "open",
+      "stage": "http",
+      "approval_ref": "APR-006",
+      "declared_changes": [
+        {
+          "id": "DC-999",
+          "approval_ref": "APR-006"
+        }
+      ],
+      "differences": [
+        {
+          "field": "header:cache-control",
+          "before": "max-age=85856",
+          "after": "max-age=86278",
+          "declared_change": "DC-999",
+          "approval_ref": "APR-006"
+        }
+      ]
+    },
+    {
+      "id": "F-140-074",
+      "target": "https://film-upgrade-proof.ddev.site/content-examples/menus/cards",
+      "class": "declared-change",
+      "severity": "info",
+      "status": "open",
+      "stage": "http",
+      "approval_ref": "APR-006",
+      "declared_changes": [
+        {
+          "id": "DC-999",
+          "approval_ref": "APR-006"
+        }
+      ],
+      "differences": [
+        {
+          "field": "header:cache-control",
+          "before": "max-age=85846",
+          "after": "max-age=86255",
+          "declared_change": "DC-999",
+          "approval_ref": "APR-006"
+        }
+      ]
+    },
+    {
+      "id": "F-140-075",
+      "target": "https://film-upgrade-proof.ddev.site/features",
+      "class": "declared-change",
+      "severity": "info",
+      "status": "open",
+      "stage": "http",
+      "approval_ref": "APR-006",
+      "declared_changes": [
+        {
+          "id": "DC-999",
+          "approval_ref": "APR-006"
+        }
+      ],
+      "differences": [
+        {
+          "field": "header:cache-control",
+          "before": "max-age=85855",
+          "after": "max-age=86268",
+          "declared_change": "DC-999",
+          "approval_ref": "APR-006"
+        }
+      ]
+    },
+    {
+      "id": "F-140-076",
+      "target": "https://film-upgrade-proof.ddev.site/content-examples/menus/cards",
+      "class": "declared-change",
+      "severity": "info",
+      "status": "open",
+      "stage": "http",
+      "approval_ref": "APR-006",
+      "declared_changes": [
+        {
+          "id": "DC-999",
+          "approval_ref": "APR-006"
+        }
+      ],
+      "differences": [
+        {
+          "field": "header:cache-control",
+          "before": "max-age=85846",
+          "after": "max-age=86255",
+          "declared_change": "DC-999",
+          "approval_ref": "APR-006"
+        }
+      ]
+    },
+    {
+      "id": "F-140-077",
+      "target": "https://film-upgrade-proof.ddev.site/content-examples/media/media",
+      "class": "declared-change",
+      "severity": "info",
+      "status": "open",
+      "stage": "http",
+      "approval_ref": "APR-006",
+      "declared_changes": [
+        {
+          "id": "DC-999",
+          "approval_ref": "APR-006"
+        }
+      ],
+      "differences": [
+        {
+          "field": "header:cache-control",
+          "before": "max-age=85845",
+          "after": "max-age=86252",
+          "declared_change": "DC-999",
+          "approval_ref": "APR-006"
+        }
+      ]
+    },
+    {
+      "id": "F-140-078",
+      "target": "https://film-upgrade-proof.ddev.site/content-examples/menus/thumbnails",
+      "class": "declared-change",
+      "severity": "info",
+      "status": "open",
+      "stage": "http",
+      "approval_ref": "APR-006",
+      "declared_changes": [
+        {
+          "id": "DC-999",
+          "approval_ref": "APR-006"
+        }
+      ],
+      "differences": [
+        {
+          "field": "header:cache-control",
+          "before": "max-age=85850",
+          "after": "max-age=86257",
+          "declared_change": "DC-999",
+          "approval_ref": "APR-006"
+        }
+      ]
+    },
+    {
+      "id": "F-140-079",
+      "target": "https://film-upgrade-proof.ddev.site/content-examples/text/rich-text",
+      "class": "declared-change",
+      "severity": "info",
+      "status": "open",
+      "stage": "http",
+      "approval_ref": "APR-006",
+      "declared_changes": [
+        {
+          "id": "DC-999",
+          "approval_ref": "APR-006"
+        }
+      ],
+      "differences": [
+        {
+          "field": "header:cache-control",
+          "before": "max-age=85854",
+          "after": "max-age=86261",
+          "declared_change": "DC-999",
+          "approval_ref": "APR-006"
+        }
+      ]
+    }
+  ],
+  "comparedFields": "see lib/compare/http-meta.mjs COMPARED_FIELDS",
+  "missing": [],
+  "notCaptured": [],
+  "metaImageRenames": {
+    "count": 0,
+    "examples": []
+  },
+  "declaredChanges": {
+    "hash": "sha256:2eba3c6d229f50ed8f5452af4d1eb99685161c89a669750931634bc038fd1aa4",
+    "rules": [
+      "DC-001",
+      "DC-002",
+      "DC-003",
+      "DC-009",
+      "DC-010",
+      "DC-004",
+      "DC-005",
+      "DC-006",
+      "DC-007",
+      "DC-008",
+      "DC-011",
+      "DC-012",
+      "DC-013",
+      "DC-021",
+      "DC-014",
+      "DC-015",
+      "DC-016",
+      "DC-017",
+      "DC-018",
+      "DC-019",
+      "DC-020",
+      "DC-022",
+      "DC-023",
+      "DC-024",
+      "DC-025",
+      "DC-026",
+      "DC-027",
+      "DC-028",
+      "DC-029",
+      "DC-030",
+      "DC-031",
+      "DC-032",
+      "DC-033",
+      "DC-034",
+      "DC-035",
+      "DC-036",
+      "DC-037",
+      "DC-038",
+      "DC-039",
+      "DC-040",
+      "DC-041",
+      "DC-042",
+      "DC-043",
+      "DC-044",
+      "DC-045",
+      "DC-046",
+      "DC-047",
+      "DC-048",
+      "DC-049",
+      "DC-050",
+      "DC-051",
+      "DC-052",
+      "DC-053",
+      "DC-054",
+      "DC-055",
+      "DC-056",
+      "DC-057",
+      "DC-058",
+      "DC-059",
+      "DC-060",
+      "DC-061",
+      "DC-062",
+      "DC-063",
+      "DC-064",
+      "DC-065",
+      "DC-066",
+      "DC-067",
+      "DC-068",
+      "DC-069",
+      "DC-070",
+      "DC-071",
+      "DC-072",
+      "DC-073",
+      "DC-074",
+      "DC-075",
+      "DC-076",
+      "DC-077",
+      "DC-078",
+      "DC-079",
+      "DC-080",
+      "DC-081",
+      "DC-082",
+      "DC-083",
+      "DC-084",
+      "DC-085",
+      "DC-086",
+      "DC-087",
+      "DC-088",
+      "DC-089",
+      "DC-090",
+      "DC-091",
+      "DC-092",
+      "DC-093",
+      "DC-094",
+      "DC-095",
+      "DC-096",
+      "DC-097",
+      "DC-098",
+      "DC-099",
+      "DC-100",
+      "DC-101",
+      "DC-102",
+      "DC-103",
+      "DC-104",
+      "DC-105",
+      "DC-106",
+      "DC-107",
+      "DC-108",
+      "DC-109",
+      "DC-110",
+      "DC-111",
+      "DC-112",
+      "DC-113",
+      "DC-114",
+      "DC-115",
+      "DC-116",
+      "DC-117",
+      "DC-118",
+      "DC-119",
+      "DC-120",
+      "DC-121",
+      "DC-122",
+      "DC-999"
+    ],
+    "issues": []
+  },
+  "redaction": {
+    "applied": true,
+    "profile": "local",
+    "rules": [
+      "query-values"
+    ]
+  }
+}

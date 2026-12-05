@@ -1,0 +1,184 @@
+# 2026-12-05 21:45:34 MacBook Pro M1 Max 64 GB, Ollama 0.40.21; 21:45  up 22:20, 2 users, load averages: 12.70 14.80 14.67
+$ ollama run qwen4 --verbose --hidethinking "Write a TCA column of type select with renderType selectSingle for TYPO3 14."
+^D]11;?\## Minimal, current example (v13/v14 style TCA)
+
+A TCA file for an extension `my_extension`, table `tx_myext_domain_model_ev
+`tx_myext_domain_model_event`, with two single-select fields: one referenci
+referencing records of another table, one with static items.
+
+```php
+<?php
+
+return [
+    'ctrl' => [
+        'title' => 'LLL:EXT:my_extension/Resources/Private/Language/localla
+'LLL:EXT:my_extension/Resources/Private/Language/locallang_db.xlf:tx_myext_'LLL:EXT:my_extension/Resources/Private/Language/locallag_db.xlf:tx_myext_domain_model_event',
+        'label' => 'title',
+        'tstamp' => 'tstamp',
+        'crdate' => 'crdate',
+        'cruser_id' => 'cruser_id',
+        'default_sortby' => 'ORDER BY title',
+        'delete' => 'deleted',
+        'versioningWS' => true,
+        'enablecolumns' => [
+            'disabled' => 'hidden',
+        ],
+        'iconfile' => 'EXT:my_extension/Resources/Public/Icons/tx_myext_dom
+'EXT:my_extension/Resources/Public/Icons/tx_myext_domain_model_event.svg',
+    ],
+
+    'columns' => [
+        // Select records from another table
+        'category' => [
+            'exclude' => true,
+            'label' => 'LLL:EXT:my_extension/Resources/Private/Language/loc
+'LLL:EXT:my_extension/Resources/Private/Language/locallang_db.xlf:tx_myext_'LLL:EXT:my_extension/Resources/Private/Language/locllang_db.xlf:tx_myext_domain_model_event.category',
+            'description' => 'LLL:EXT:my_extension/Resources/Private/Langua
+'LLL:EXT:my_extension/Resources/Private/Language/locallang_db.xlf:tx_myext_'LLL:EXT:my_extension/Resources/Private/Languae/locallang_db.xlf:tx_myext_domain_model_event.category.desc',
+            'config' => [
+                'type' => 'select',
+                'renderType' => 'selectSingle',
+                'foreign_table' => 'tx_myext_domain_model_category',
+                'size' => 1,
+                'maxitems' => 1,
+                'default' => 0,
+                'fieldControl' => [
+                    'addRecord' => [
+                        'disabled' => false,
+                    ],
+                    'editRecord' => [
+                        'disabled' => false,
+                    ],
+                ],
+            ],
+        ],
+
+        // Static items
+        'priority' => [
+            'exclude' => true,
+            'label' => 'LLL:EXT:my_extension/Resources/Private/Language/loc
+'LLL:EXT:my_extension/Resources/Private/Language/locallang_db.xlf:tx_myext_'LLL:EXT:my_extension/Resources/Private/Language/locllang_db.xlf:tx_myext_domain_model_event.priority',
+            'config' => [
+                'type' => 'select',
+                'renderType' => 'selectSingle',
+                'items' => [
+                    ['', ''],
+                    ['LLL:EXT:my_extension/Resources/Private/Language/local
+['LLL:EXT:my_extension/Resources/Private/Language/locallang_db.xlf:priority['LLL:EXT:my_extension/Resources/Private/Language/localang_db.xlf:priority.low', 'low'],
+                    ['LLL:EXT:my_extension/Resources/Private/Language/local
+['LLL:EXT:my_extension/Resources/Private/Language/locallang_db.xlf:priority['LLL:EXT:my_extension/Resources/Private/Language/localang_db.xlf:priority.medium', 'medium'],
+                    ['LLL:EXT:my_extension/Resources/Private/Language/local
+['LLL:EXT:my_extension/Resources/Private/Language/locallang_db.xlf:priority['LLL:EXT:my_extension/Resources/Private/Language/localang_db.xlf:priority.high', 'high'],
+                ],
+                'default' => 'medium',
+                'size' => 1,
+                'maxitems' => 1,
+            ],
+        ],
+
+        // Dynamically filtered record select
+        'responsible' => [
+            'exclude' => true,
+            'label' => 'LLL:EXT:my_extension/Resources/Private/Language/loc
+'LLL:EXT:my_extension/Resources/Private/Language/locallang_db.xlf:tx_myext_'LLL:EXT:my_extension/Resources/Private/Language/locllang_db.xlf:tx_myext_domain_model_event.responsible',
+            'config' => [
+                'type' => 'select',
+                'renderType' => 'selectSingle',
+                'foreign_table' => 'tx_myext_domain_model_author',
+                'size' => 1,
+                'maxitems' => 1,
+                'itemsProcFunc' => \My\Vendor\MyExtension\Form\ItemsProc\Au
+\My\Vendor\MyExtension\Form\ItemsProc\AuthorItemsProc::class,
+            ],
+        ],
+    ],
+
+    'types' => [
+        '0' => [
+            'showitem' => '
+                hidden, title, --div--;References, category, responsible, p
+priority
+            ',
+        ],
+    ],
+];
+```
+
+Matching `itemsProcFunc` class:
+
+```php
+<?php
+
+namespace My\Vendor\MyExtension\Form\ItemsProc;
+
+class AuthorItemsProc
+{
+    public function __invoke(array &$parameters): void
+    {
+        // $parameters['items'], $parameters['row'], $parameters['TSconfig'
+$parameters['TSconfig'], ...
+        $parameters['items'][] = ['— please select —', ''];
+    }
+}
+```
+
+## What matters for `select` / `selectSingle`
+
+* **`renderType` must be combined with `type => 'select'`.** `selectSingle`
+`selectSingle` renders a single-value select (list/dropdown); for multi-val
+multi-value selects use `selectMultipleSideBySide` or `selectCheckBox` and 
+allow `maxitems > 1`.
+* **`size` and `maxitems` are effectively `1`** for `selectSingle`, but dec
+declaring them explicitly is harmless and makes the intent clear.
+* **`foreign_table`** is what makes the field a record select; the labels o
+of the options come from the referenced table's own TCA (`ctrl.label` / `la
+`labelAltLabelField`). `allowed` is only needed when you select from the gl
+global `$TCA` table list without `foreign_table`.
+* **Values are stored as-is**: with `foreign_table` the DB column should be
+be an `int` (uid); with static items use a `varchar`/`tinyint` depending on
+on your items.
+* **MM relations:** if the relation runs through an MM table, add `'wires' 
+=> 'tx_myext_mm_event_category'` (the localizer/MM table) — that works with
+with `maxitems => 1` too, but is only needed if you really have an MM relat
+relation instead of a foreign field.
+* **Dynamic filtering:** `foreign_table_where` exists as a raw-SQL escape h
+hatch, but prefer an `itemsProcFunc` (or an `items` ProcArray) — it is back
+backend-locale/permission aware and survives SQL-layer changes better.
+* **Field controls** `addRecord` and `editRecord` are the relevant ones for
+for a single select (requires the user to have the corresponding table perm
+permissions).
+
+## Version notes for v12 → v14
+
+* `'exclude'` is a **boolean** (`true`), not `1` (v11 style) — v11-style va
+values are migrated but you should write it as a boolean.
+* TCA is registered automatically from `Configuration/TCA/*.php`; there is 
+no TCA registration in `ext_tables.php` anymore.
+* Since v12 TCA is compiled into a **TCA schema** and validated; an invalid
+invalid key combination will throw an exception rather than silently misbeh
+misbehave, so test the form/engine page right after changing TCA and flush 
+caches (`vendor/bin/typo3 cache:flush`).
+* Label/description should be `LLL:` references with the `locallang_db.xlf`
+`locallang_db.xlf` file registered in `ext_localconf.php`/`locallang_db.xlf
+`ext_localconf.php`/`locallang_db.xlf` via the XLF file added to the extens
+extension (TCA labels resolve through the extension's locallang files autom
+automatically).
+
+One caveat: I can't fully verify the v14 changelog/deprecations from here, 
+so before shipping double-check the exact options against the TCA reference
+reference of the version you target (`docs.typo3.org` → TCA reference → `se
+`select`), especially around any `appearance`/TCA restructuring that v14 in
+introduces.
+
+total duration:       3m25.011591917s
+load duration:        9.1141745s
+prompt eval count:    42 token(s)
+prompt eval duration: 3.547518125s
+prompt eval rate:     11.84 tokens/s
+eval count:           7925 token(s)
+eval duration:        3m12.345962542s
+eval rate:            41.20 tokens/s
+$ ollama ps
+NAME            ID              SIZE     PROCESSOR    CONTEXT    RUNNER    UNTIL              
+qwen4:latest    8669a5d169d3    24 GB    100% GPU     16384      mlx       4 minutes from now    
+# 2026-12-05 21:49:05 21:49  up 22:24, 2 users, load averages: 12.18 13.41 14.05

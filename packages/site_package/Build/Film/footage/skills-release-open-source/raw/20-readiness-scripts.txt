@@ -1,0 +1,17 @@
+$ scripts/verify-spdx-headers.sh .
+./Documentation-GENERATED-temp/_resources/js/theme.min.js
+./Build/e2e.sh
+
+To add headers automatically, run:
+  ./add-spdx-headers.sh [license] [copyright]
+
+Or run this script with --fix flag:
+  ./verify-spdx-headers.sh --fix
+
+$ scripts/verify-signed-tags.sh --check-all
+=== Summary ===
+Total tags: 0
+Signed: 0
+Unsigned/Invalid: 0
+
+No tags found in repository.

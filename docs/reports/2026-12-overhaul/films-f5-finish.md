@@ -3832,3 +3832,303 @@ No page with one of the sixteen films offers the lab as a download.
 | skills-testing-quality | /ai/agentic-skills/testing-quality/ (8535) | `skills-testing-quality-5757ab05.mp4` | 46.54 s | en, de, zh, hu | 16/16 views, played to the end in 4 languages | 0 / 0 |
 | skills-upgrade-planning | /ai/agentic-skills/upgrade-planning/ (8526) | `skills-upgrade-planning-408a0891.mp4` | 50.84 s | en, de, zh, hu | 16/16 views, played to the end in 4 languages | 0 / 0 |
 | skills-v14-development | /ai/agentic-skills/v14-development/ (8531) | `skills-v14-development-76cb12d5.mp4` | 49.23 s | en, de, zh, hu | 16/16 views, played to the end in 4 languages | 0 / 0 |
+
+# Round 7 (2026-12-05, 22:40 to 23:30): the developer-tools films
+
+Five films: `developer-tools`, `local-models`, `qwen-4-35b`, `inkling-small`, and `hardware` (added during the round).
+Not seeded. The load was between 3.9 and 11.2 before every render.
+
+**Shared pipeline file changed:** `lib/captions.mjs`. A caption split without punctuation never falls between two
+capitalised words ("Mia's AI | Lab"); its test is in `Tests/JavaScript/FilmCaptions.test.mjs`. Over all twenty voiced
+films only `local-models` line 5 changes (it was rendered after the change). All 41 tests pass, and
+`verify-film-lines.mjs` checks 632 terminal lines with 0 problems.
+
+## Pronunciations
+
+The three new entries (`Gaumond`, `Ollama`, `llama.cpp`) changed no recorded line of the sixteen finished films:
+`--list` shows every line of each recorded.
+
+## Bed
+
+All five use `focus`. They are developer films, so they share the bed with the skill films, `ai` and
+`agentic-skills`; `calm` stays with the client and editor films (`lab-overview`, `redaktion`). `hardware` was on
+`calm` and was changed. Each film was also mixed with the other take of the bed: within 0.1 LU, no other change.
+
+## The films
+
+| Film | Length | Loudness / true peak | Blind test with captions | Pictures only | Fixed | Needs |
+|---|---|---|---|---|---|---|
+| developer-tools | 50.7 s of 60 | −16.1 / −1.8 | "Three developer tools for TYPO3 (OpenIDEA with t3-idea, T3 Code, local models) for developers who use AI coding agents." | 10 of 10 frames, every beat | Packages table: crop 0.874, push-in centred, no text cut | Diagram replacement (planned) |
+| local-models | 44.8 s of 60 | −16.0 / −1.8 | "A guide to running a model on your own machine (Ollama, Qwen 4 35B) and connecting it to TYPO3, for developers who keep client code local." | every beat | Form crop no longer cuts "Identifier"; "Mia's AI Lab" in one cue | A narrower form capture, if the cut hint "…for this prov" matters |
+| qwen-4-35b | 74.95 s of 75 (not finished) | −16.1 / −1.8, but the end check fails: 576 ms of silence | "Qwen 4 35B run locally for TYPO3 work, for TYPO3 developers; it runs, but its TYPO3 14 knowledge must be checked." | every beat | — | Two shorter voice lines (below) |
+| inkling-small | 61.9 s of 75 | −16.0 / −1.9 | "A page about running Inkling Small at home, for developers with a 256 GB Mac Studio or two DGX Sparks." | every beat | Both "Two routes" crops: no half-cut heading, source line whole | — |
+| hardware | 54.1 s of 75 | −16.1 / −1.8 | "Which of four machines holds which local model and which TYPO3 job each suits, for TYPO3 developers and agencies." | all four highlights and the job table | Bed to `focus`; one German cue shortened | Clearer figures in the diagram for phones (below) |
+
+All four finished films:
+- captions in en, de, zh and hu, each cue at most 2 × 42 columns and at least 1.67 s;
+- in the review loop, no decode errors, no dead beat and no silent tail;
+- no text cut at an edge at the end of any push-in, except `local-models`' form hint "…for this prov", which the crop
+  itself cuts.
+
+The terminal numbers match the voice: 35 GB listed and 24 GB in memory (`local-models` and `qwen-4-35b`),
+41.20 tokens/s (`developer-tools`, `qwen-4-35b`), and "4 of 10" (`qwen-4-35b`).
+
+Translation memories:
+- `hardware`'s 12 cues and the four finished films' title, description and alt text were added in de, zh and hu, with
+  no conflict with the `.d` fragments;
+- `qwen-4-35b`'s alt text waits for its final length.
+
+## qwen-4-35b: 2.3 s too long for its bed
+
+The recorded film is 74.95 s, not the generator's 72.5 s. The `focus` bed is audible only to 73.55 s (`focus-2` to
+71.7 s, `calm` to 73.0 s). So the last 1.4 s have no music, and the close take's own 286 ms of quiet adds to the
+300 ms hold. Every beat ends 400 ms after its voice, so no picture time can be taken out.
+
+Proposed voice changes; together about 2.3 s, to about 72.7 s:
+- line 3: "With Ollama it is one command. It lists 35 gigabytes; on this 64-gigabyte MacBook Pro it took 24 in memory."
+- line 7: "As your coding agent's model, asked about TYPO3 14, it said FLUIDTEMPLATE; the answer is PAGEVIEW."
+
+`focus-2` would still end short at that length; `focus-1` (= `focus.mp3`) fits.
+
+The tests ran on the scored file of 22:51. The opening and the speeds table have been replaced since by another worker
+(spec and shots changed at 23:06–23:07). What the testers found:
+- `ollama show` says "56.8B" against 35B in the name;
+- the card's "37.0 GB" against 35 GB listed (GB vs GiB, not said on screen);
+- the old speeds table's date column was cut;
+- the R/w grid has no legend.
+
+## hardware at phone size (390 px wide)
+
+How well the label, caption and large text identify each beat:
+
+| Beat | Machine | Bar | Figure |
+|---|---|---|---|
+| Memory first | none outlined; label and caption explain the bars | yes | the legend "Green: the build's download size" is too small |
+| MacBook Pro | yes | yes | "37 GB" just readable; that it is Qwen 4 comes from the caption |
+| Mac Studio | yes | yes | yes ("Inkling Small, NVFP4: 170.8 GB" is in the bar) |
+| Two DGX Sparks | yes | yes ("≈ 85 GB" on each) | the model split (Inkling Small) is only in the grey line |
+| Mac Pro | yes | no: an empty outlined box | "card 24 GB" readable; what fits only in the grey line |
+| Job table | yes | — | readable |
+
+At 390 px, the grey line under each row can't be read. After 2.2 s the label leaves, and only the outline and the
+small bold name carry the machine.
+
+Suggestion for the diagram's owner:
+- write what fits into the bar for every row, as the Mac Studio row does;
+- give the Mac Pro's card a fill and its figure.
+
+## Consistency: the developer block
+
+| Film | Length | Opening | Close | Labels | Terminal type | Captions | LUFS / dBTP / LRA | Bed |
+|---|---|---|---|---|---|---|---|---|
+| developer-tools | 50.7 s of 60 | 96 px, 1 line; audience; no clients line | 2.06 s; ends 300 ms after the last word | per picture, 36 px | 24–52 | 15 cues, widest 40, shortest 1.86 s | -16.1 / -1.8 / 2.4 | focus |
+| local-models | 44.8 s of 60 | 96 px, 1 line; audience; no clients line | 1.92 s; ends 300 ms after the last word | per picture, 36 px | 24–52 | 13 cues, widest 40, shortest 1.72 s | -16 / -1.8 / 2.7 | focus |
+| inkling-small | 61.9 s of 75 | 96 px, 1 line; audience; no clients line | 2.47 s; ends 300 ms after the last word | per picture, 36 px | close only | 15 cues, widest 39, shortest 2.13 s | -16 / -1.9 / 2.9 | focus |
+| hardware | 54.1 s of 75 | 96 px, 1 line; audience; no clients line | 2.57 s; ends 300 ms after the last word | per picture, 36 px | close only | 12 cues, widest 42, shortest 1.67 s | -16.1 / -1.8 / 2.7 | focus |
+| qwen-4-35b | 74.95 s of 75 | — | fails the 300 ms end | — | — | 18 cues (computed), no problems | -16.1 / -1.8 / — | focus |
+
+These match the skill and hub blocks in:
+- loudness: −16.0 to −16.1 LUFS;
+- title size and audience line;
+- label style;
+- caption form;
+- terminal type;
+- the close: 300 ms after the last word.
+
+Like the hub films, they have no clients line; the hub factory gives them none.
+
+# Round 8 (2026-12-05, 23:20 to 23:45): the five developer-tools films finished and on their pages
+
+No shared pipeline file was changed this round. The load was between 4.7 and 10.4 at every render and at seeding.
+
+## qwen-4-35b
+
+The three shorter lines (3, 5, 7) are recorded.
+
+- **Render:** `qwen-4-35b-afba4c95.mp4`, 71.74 s (limit 75; the bed is audible to 73.55 s). −16.0 LUFS, −1.9 dBTP,
+  LRA 2.5. The film ends 89 ms after the last sound (limit 300).
+- **Captions:** 18 cues in en, de, zh and hu. Widest 42/40/42/42 columns, shortest 1.97 s. Four new cue texts and the
+  title, description and alt text were added to the memories.
+- **Review loop:** clean.
+- **Terminal numbers:** 35 GB listed and 24 GB in memory; 41.20 tokens/s; "4 of 10". The speeds table shows the
+  lab's 40.1–45.2 tok/s, as the new line 5 says.
+- **Speeds table:** at the end of its push-in, the outermost text is 9 px inside the panel's left edge and 14 px inside
+  its right edge, with the 96 px frame margin outside that. This is enough. More room would take the rows under 24 px.
+- **Blind test with captions:** "Qwen 4 35B, an open model you can run on your own computer, for TYPO3 developers; it
+  runs at 40–45 tokens/s but gets only 4 of 10 TYPO3 questions right, so check what it says."
+- **Pictures only:** every beat read, including the lab's rows in the speeds table and "4 of 10".
+
+## Picture refreshes: local-models and hardware
+
+Each refresh was compared with its round-7 render:
+
+| Film | Before → after | AAC stream (md5 of the copied stream) | Frames | Duration | Captions en, de, zh, hu |
+|---|---|---|---|---|---|
+| local-models | `36da7535` → `c0fee851` | identical | 1344 = 1344 | 44.814 s = 44.814 s | byte-identical |
+| hardware | `702cf96b` → `9b7899bc` | identical | 1623 = 1623 | 54.105 s = 54.105 s | byte-identical |
+
+I looked at the last frame of every changed beat.
+- **local-models:** the new opening, "Memory first" (close to the panel's top and bottom, but whole), the whole
+  provider form and the corrected Mia card. Nothing is cut.
+- **hardware:**
+  - **Rendered twice.** The page worker changed three texts of `hardware-four-machines.svg` (key line, MacBook line,
+    Mac Pro line) at 23:23, after the capture worker's render at 23:16.
+  - **New render.** I re-rendered that SVG alone, the way `capture/svg-png.mjs` does, and rebuilt the band and 16:9
+    canvases. The rebuild reproduces the old canvases pixel for pixel from the old render.
+  - **What changed.** Only three text bands, each inside its own row, so the outlines and text sizes hold.
+  - **Film and page agree.** The film's diagram and the page's file show the same texts, including:
+    - "Green: the build, with the size the page gives."
+    - "… Inkling Small does not fit at 4 bits"
+    - "llama.cpp; 20.5 GB in memory, the n-gram table stays outside the card"
+
+**hardware at 390 px.** Every bar now carries what fits:
+
+| Beat | Understood from label, caption and large text? |
+|---|---|
+| Memory first | Partly: the key line is still too small |
+| MacBook Pro | Yes |
+| Mac Studio | Yes |
+| Two DGX Sparks | Yes |
+| Mac Pro | Yes (the build name is small) |
+| Job table | Yes |
+
+## Seeding
+
+1. **DDEV snapshot:** `f5-devtools-before-seed-20261205-2327`.
+2. **Seeder:** the dry run planned 10 creations (video and transcript on each of the five pages). The run created 10
+   elements and filled 15 file fields with 30 imported files. The second dry run reported 0 changes.
+3. **hardware, after the diagram correction:** the seeder replaced the MP4 and the poster. The caption tracks are
+   byte-identical, so it kept them under their `4db6a3c0` names. The first seed's unused MP4 and poster (no
+   reference, no index entry) were deleted through TYPO3's file API; the temporary script is removed again.
+4. **Translations:** `sitepackage:content:translate --pages=10675,10678,10679,10680,10681`:
+   - 10 new records and 25 updated rows per language (the five video elements, their transcripts and the file
+     references), 0 missing texts;
+   - then 2 synchronised references per language after the `hardware` re-seed;
+   - a final dry run reported 0.
+5. **Caches:** `cache:flushtags` for the five pages only.
+6. **Solr:** the five pages were indexed with no errors. The desiderio worker also indexed the site's two other
+   pending items.
+
+Not mine: text element 230859 on the `hardware` page changed at 23:25, before my seed. Another worker changed it.
+
+## On the pages
+
+The checks are those of round 5: four languages, light and dark, 390 and 1280 px, played to the end once per
+language, and axe in English and German.
+
+| Film | Page (uid) | File | Length shown | Views | Played to the end | axe en / de |
+|---|---|---|---|---|---|---|
+| developer-tools | /developer-tools/ (10675) | `developer-tools-8c45279f.mp4` | 50.70 s | 16/16 | en, de, zh, hu | 0 / 0 |
+| local-models | /developer-tools/local-models/ (10678) | `local-models-c0fee851.mp4` | 44.81 s | 16/16 | en, de, zh, hu | 0 / 0 |
+| qwen-4-35b | …/local-models/qwen-4-35b/ (10680) | `qwen-4-35b-afba4c95.mp4` | 71.74 s | 16/16 | en, de, zh, hu | 0 / 0 |
+| inkling-small | …/local-models/inkling-small/ (10679) | `inkling-small-797684b8.mp4` | 61.90 s | 16/16 | en, de, zh, hu | 0 / 0 |
+| hardware | …/local-models/hardware/ (10681) | `hardware-9b7899bc.mp4` | 54.11 s | 16/16 | en, de, zh, hu | 0 / 0 |
+
+Notes on the table:
+- `developer-tools` and `inkling-small` show 50.70 s and 61.90 s: the browser reports the video stream's length,
+  which is 4 and 11 ms longer than `film.json`'s 50.696 s and 61.889 s (audio).
+- `hardware`'s tracks carry the older hash; their contents are identical.
+- On all five pages the existing order is kept in all four languages, and exactly one video and one transcript were
+  added per page and language. No element moved or appears twice.
+
+## The film's place on these pages
+
+- **Wrong on three pages.** On `developer-tools`, `local-models` and `hardware`, the default place puts the film at
+  the top of the page, above the page header. The seeder counts only `desiderio_hero…` and
+  `desiderio_headersection` as a page's intro; these pages begin with a `desiderio_headerpage`.
+  - It should follow the page header: 220906 "Developer tools", 220949 "Local models for TYPO3 work",
+    221006 "Four machines for local models".
+  - This can be set per film with `"after": {"header": "<page header>"}` in its placement. Alternatively, the
+    seeder's intro rule could also accept `desiderio_headerpage`.
+  - Not moved.
+- **Right on two pages.** On `qwen-4-35b` and `inkling-small`, the film follows the hero with its diagram, at 390
+  and 1280 px.
+- **Alignment at 1280 px.** On the four reading pages the film's intro (heading and lead) is start-aligned in a left
+  column, with the heading's box off-centre above a left-aligned lead. On the hub pages (`developer-tools`, `ai`) the
+  same element is centred. This comes from the pages' styling, not the film. At 390 px it looks right.
+
+## All twenty-one films on their pages
+
+The first sixteen rows are as checked in round 6. Their files are still the ones on the pages.
+
+| Film | Page (uid) | File | Length shown | Tracks | Page checks | axe en / de |
+|---|---|---|---|---|---|---|
+| lab-overview | /resources/ (2232) | `lab-overview-f09d8e1b.mp4` | 55.92 s | en, de, zh, hu | 16/16 views, played to the end in 4 languages | 0 / 0 |
+| ai | /ai/ (2229) | `ai-0261c772.mp4` | 54.15 s | en, de, zh, hu | 16/16 views, played to the end in 4 languages | 0 / 0 |
+| agentic-skills | /ai/agentic-skills/ (8243) | `agentic-skills-ff12a9a8.mp4` | 54.28 s | en, de, zh, hu | 16/16 views, played to the end in 4 languages | 0 / 0 |
+| redaktion | /software/typewright/ (8447) | `redaktion-85140250.mp4` | 56.44 s | en, de, zh, hu | 16/16 views, played to the end in 4 languages | 0 / 0 |
+| skills-accessibility | /ai/agentic-skills/accessibility/ (8532) | `skills-accessibility-ddf4b72e.mp4` | 50.06 s | en, de, zh, hu | 16/16 views, played to the end in 4 languages | 0 / 0 |
+| skills-code-migration | /ai/agentic-skills/code-migration/ (8527) | `skills-code-migration-5dbf773f.mp4` | 57.41 s | en, de, zh, hu | 16/16 views, played to the end in 4 languages | 0 / 0 |
+| skills-content-modelling | /ai/agentic-skills/content-modelling/ (8528) | `skills-content-modelling-917e9bcb.mp4` | 56.59 s | en, de, zh, hu | 16/16 views, played to the end in 4 languages | 0 / 0 |
+| skills-design-system | /ai/agentic-skills/design-system/ (8530) | `skills-design-system-79c66abe.mp4` | 55.19 s | en, de, zh, hu | 16/16 views, played to the end in 4 languages | 0 / 0 |
+| skills-editor-experience | /ai/agentic-skills/editor-experience/ (8529) | `skills-editor-experience-bb11f22e.mp4` | 49.40 s | en, de, zh, hu | 16/16 views, played to the end in 4 languages | 0 / 0 |
+| skills-proven-site-upgrade | /ai/agentic-skills/proven-site-upgrade/ (8525) | `skills-proven-site-upgrade-7ade33ff.mp4` | 52.17 s | en, de, zh, hu | 16/16 views, played to the end in 4 languages | 0 / 0 |
+| skills-release-open-source | /ai/agentic-skills/release-open-source/ (8536) | `skills-release-open-source-c028e3e6.mp4` | 49.13 s | en, de, zh, hu | 16/16 views, played to the end in 4 languages | 0 / 0 |
+| skills-search-seo-agents | /ai/agentic-skills/search-seo-agents/ (8533) | `skills-search-seo-agents-39b19945.mp4` | 56.30 s | en, de, zh, hu | 16/16 views, played to the end in 4 languages | 0 / 0 |
+| skills-security-operations | /ai/agentic-skills/security-operations/ (8534) | `skills-security-operations-7f3980a5.mp4` | 57.31 s | en, de, zh, hu | 16/16 views, played to the end in 4 languages | 0 / 0 |
+| skills-testing-quality | /ai/agentic-skills/testing-quality/ (8535) | `skills-testing-quality-5757ab05.mp4` | 46.54 s | en, de, zh, hu | 16/16 views, played to the end in 4 languages | 0 / 0 |
+| skills-upgrade-planning | /ai/agentic-skills/upgrade-planning/ (8526) | `skills-upgrade-planning-408a0891.mp4` | 50.84 s | en, de, zh, hu | 16/16 views, played to the end in 4 languages | 0 / 0 |
+| skills-v14-development | /ai/agentic-skills/v14-development/ (8531) | `skills-v14-development-76cb12d5.mp4` | 49.23 s | en, de, zh, hu | 16/16 views, played to the end in 4 languages | 0 / 0 |
+| developer-tools | /developer-tools/ (10675) | `developer-tools-8c45279f.mp4` | 50.70 s | en, de, zh, hu | 16/16 views, played to the end in 4 languages | 0 / 0 |
+| local-models | /developer-tools/local-models/ (10678) | `local-models-c0fee851.mp4` | 44.81 s | en, de, zh, hu | 16/16 views, played to the end in 4 languages | 0 / 0 |
+| qwen-4-35b | /developer-tools/local-models/qwen-4-35b/ (10680) | `qwen-4-35b-afba4c95.mp4` | 71.74 s | en, de, zh, hu | 16/16 views, played to the end in 4 languages | 0 / 0 |
+| inkling-small | /developer-tools/local-models/inkling-small/ (10679) | `inkling-small-797684b8.mp4` | 61.90 s | en, de, zh, hu | 16/16 views, played to the end in 4 languages | 0 / 0 |
+| hardware | /developer-tools/local-models/hardware/ (10681) | `hardware-9b7899bc.mp4` | 54.11 s | en, de, zh, hu | 16/16 views, played to the end in 4 languages | 0 / 0 |
+
+# Round 9 (2026-12-05, 23:40 to 23:50): the seeder's intro rule, and the three films moved
+
+## The rule
+
+**Rule:** a film without a place of its own follows the page's intro:
+- a page header (`desiderio_headerpage`) at the top of the page, or the hero (`desiderio_hero*`) that directly
+  follows such a header, so the film never stands between a header and its hero;
+- otherwise, a hero or header section at the top;
+- on a page that starts with anything else, the film goes to the top.
+
+The rule goes by element type only. A film that states its own place (`after.header`, `after.film`) is resolved
+before it and wins.
+
+**Code** (`Classes/Command/SeedFilmsCommand.php`):
+- The decision moved out of the database code into two pure static functions, `anchorOf()` (own place or intro) and
+  `introOf()` (the intro rule).
+- `elementsOf()` reads the page's elements, in order, with their type and header, in one query.
+- The old `intro()` and the header lookup are gone, and the class comment states the rule.
+- PHPStan reports no errors on the class and its test.
+
+**Tests** (`Tests/Unit/Command/SeedFilmsPlacementsTest.php`, no database):
+- only a hero → after the hero;
+- only a page header → after the header;
+- page header then hero → after the hero;
+- neither (also an empty page) → at the top;
+- a header section at the top stays the intro;
+- a film's own `after.header` wins over the intro, and an unknown header is reported.
+
+All 51 seeder tests and the lab's unit suite (533 tests) pass.
+
+## Dry run over every film
+
+`sitepackage:films:seed --dry-run`, both for the twenty-one films and for every film the seeder knows, planned
+exactly three moves and nothing else:
+- `developer-tools` below 220906;
+- `local-models` below 220949;
+- `hardware` below 221006.
+
+Each moves below its page header; none of the three pages has a hero after its header.
+
+## Seeding the three
+
+- DDEV snapshot `f5-film-place-before-20261205-2344`.
+- The seed made 3 moves; the second dry run over all films reported 0.
+- Translations: dry run 0. Caches flushed for the three pages only.
+- Solr: nothing pending (the moves change no indexed text). The pages stay indexed from round 8, without errors.
+
+## On the pages
+
+| Film | Page | Order | Views | Played to the end | axe en / de |
+|---|---|---|---|---|---|
+| developer-tools | /developer-tools/ (10675) | page header 220906, film, transcript, then the page as before | 16/16 | en, de, zh, hu (50.70 s) | 0 / 0 |
+| local-models | /developer-tools/local-models/ (10678) | page header 220949, film, transcript, then the page as before | 16/16 | en, de, zh, hu (44.81 s) | 0 / 0 |
+| hardware | …/local-models/hardware/ (10681) | page header 221006, film, transcript, then the page as before | 16/16 | en, de, zh, hu (54.11 s) | 0 / 0 |
+
+In every view the rendered order equals the database order, with the film second. No other element moved, and
+none appears twice; this was compared row by row in all four languages.

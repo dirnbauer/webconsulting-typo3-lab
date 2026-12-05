@@ -1,0 +1,24 @@
+$ vendor/bin/fractor process --config fractor.php
+
+2 files with changes
+====================
+
+1) ../powermail_cond/Resources/Private/Language/de.locallang_db.xlf
+
+    ~ reformatted / normalized
+
+Applied rules:
+ * CodeFormatRule
+
+
+2) ../powermail_cond/Resources/Private/Language/locallang_db.xlf
+
+    ~ reformatted / normalized
+
+Applied rules:
+ * CodeFormatRule
+
+
+ [OK] 2 files have been changed by Fractor                                      
+
+exit=0

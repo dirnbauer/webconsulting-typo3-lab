@@ -1,0 +1,23 @@
+# 2026-12-05T15:48:49+01:00 film assembly worker F3: the skill's icon check, run again on the stored icons (the run's transcript shows its commands with placeholders); read-only
+$ bash ~/projects/film-runs/_skills-f1/skills/typo3-icon14/scripts/verify-icon.sh site_package-Extension.before.svg module
+verify-icon: site_package-Extension.before.svg  (type: module)
+  ✓ pure vector (no embedded raster)
+  ✓ viewBox 0 0 64 64
+  ✓ no scheme-breaking hardcoded black/white/gray
+  ✗ no currentColor — the primary silhouette must use currentColor so it flips light/dark
+  ✓ no obvious solid background rect
+  ! fixed accent hex present — fine for a brand-color family accent IF it reads on both light+dark; otherwise use var(--icon-color-accent,#ff8700)
+  ✓ no prefers-color-scheme dependency
+
+RESULT: FAIL — fix the ✗ items before registering
+$ bash ~/projects/film-runs/_skills-f1/skills/typo3-icon14/scripts/verify-icon.sh site_package-Extension.after.svg module
+verify-icon: site_package-Extension.after.svg  (type: module)
+  ✓ pure vector (no embedded raster)
+  ✓ viewBox 0 0 64 64
+  ✓ no scheme-breaking hardcoded black/white/gray
+  ✓ uses currentColor
+  ✓ no obvious solid background rect
+  ✓ accent uses var(--icon-color-accent, …) (Core idiom)
+  ✓ no prefers-color-scheme dependency
+
+RESULT: PASS

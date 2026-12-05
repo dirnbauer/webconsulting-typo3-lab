@@ -1,0 +1,25 @@
+$ t3u graph-status
+# Upgrade graph: active
+Ready: project-identity, dataset-freshness, extension-inventory, url-discovery, backend-group-model-decision, structured-data-inventory, webmcp-inventory
+- passed: 1
+- pending: 64
+- ready: 7
+✓ graph active
+$ ls .typo3-update/baseline .typo3-update/captures
+.typo3-update/baseline: A-original  .typo3-update/captures: after selftest-a selftest-b 
+$ git log --oneline
+072e6ea rung-14: TYPO3 14.3, Bootstrap Package 16, without the Introduction Package
+5da04ee Site set bootstrap-package/full instead of the root template's static include (on 13.4)
+3568390 Contact form definition moved from EXT:introduction to fileadmin/form_definitions (before the package is removed)
+a16615e TYPO3 13.4.40 with the Introduction Package 4.7.0 (scratch site of the upgrade films)
+$ ddev exec vendor/bin/typo3 --version | grep "TYPO3 CMS"
+TYPO3 CMS 14.3.12 (Application Context: Production)
+$ t3u content-fingerprint --assert | tail -1; t3u env-fingerprint --assert | tail -1
+✗ INVALID: Content changed during the run. Every comparison against this baseline is void until resolved — this is content-drift, not a regression.
+✗ drift harness.sourceHash: "sha256:e2148fc7cb9f3405f552191f
+
+# stopped at: graph node intake (1 of 72 passed); 7 P00 nodes ready, never opened
+# done, but outside the graph: Baseline A sealed (360 shots), rung-14 on 14.3.12 after 6 attempts, wizards at a fixed point
+# open: P00 branches, db health, runtime seal, closure; compare-all refuses (content and harness drift)
+# wrong: harness patched after the environment seal; DDEV snapshots taken outside snapshot-create
+# next: owner approves the harness re-seal; snapshots through the graph; then closure on 14.3.12

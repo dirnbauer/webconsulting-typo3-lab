@@ -1,0 +1,20 @@
+$ ddev start
+Container ddev-film-skills-v14-development-db Created 
+ddev-router already running, pushing new config...
+📋 Git info updated: Branch=master, Commit=8ae35ae, PR=unknown
+Restarted film-skills-v14-development
+Your project can be reached at https://film-skills-v14-development.ddev.site
+See 'ddev describe' for alternate URLs.
+[ddev start: 9 s]
+$ ddev install-v14
+Error: unknown command "install-v14" for "ddev"
+Run 'ddev --help' for usage.
+exit=255
+[install-v14: 0 s]
+$ curl -s -o /dev/null -w "%{http_code}" https://v14.film-skills-v14-development.ddev.site/typo3/login
+404
+$ curl -s -o /dev/null -w "%{http_code}" https://v14.film-skills-v14-development.ddev.site/
+404
+$ ddev exec -d /var/www/html/v14 vendor/bin/typo3 --version
+bash: line 1: vendor/bin/typo3: No such file or directory
+Failed to execute command `vendor/bin/typo3 --version`: exit status 127

@@ -1,0 +1,14 @@
+ Classes/Backend/Form/Element/Note.php              |  4 +--
+ Classes/Controller/ConditionController.php         |  2 +-
+ Classes/Domain/Comparator/Comparison.php           | 11 +++---
+ Classes/Domain/Model/Condition.php                 |  3 +-
+ .../Domain/Validator/ConditionAwareValidator.php   |  5 ++-
+ .../Updates/In2codePowermailCondCTypeMigration.php | 41 ++++++++++++++++++++++
+ Classes/UserFunc/GetPowermailFields.php            | 13 +++----
+ .../GetPowermailFormsWithoutConditionRelation.php  |  5 +--
+ .../tx_powermailcond_domain_model_condition.php    |  4 +--
+ ...wermailcond_domain_model_conditioncontainer.php |  4 +--
+ .../TCA/tx_powermailcond_domain_model_rule.php     |  4 +--
+ Configuration/page.tsconfig                        |  1 +
+ ext_localconf.php                                  | 25 +++++++------
+ 13 files changed, 76 insertions(+), 46 deletions(-)

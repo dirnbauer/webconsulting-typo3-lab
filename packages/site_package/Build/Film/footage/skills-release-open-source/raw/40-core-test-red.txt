@@ -1,0 +1,26 @@
+$ Build/Scripts/runTests.sh -s unit typo3/sysext/install/Tests/Unit/ExtensionScanner/Php/Matcher/MethodArgumentRequiredStaticMatcherTest.php   # the test, without the fix
+@@ @@
+-Array &0 []
++Array &0 [
++    0 => Array &1 [
++        'restFiles' => Array &2 [
++            0 => 'Deprecation-105076-PluginContentElementAndPluginSubTypes.rst',
++            1 => 'Important-105538-ListTypeAndSubTypes.rst',
++        ],
++        'line' => 2,
++        'message' => 'Method "configurePlugin()" needs at least 5 arguments.',
++        'indicator' => 'strong',
++    ],
++]
+~/projects/film-runs/skills-release-open-source/core/typo3-core/typo3/sysext/install/Tests/Unit/ExtensionScanner/Php/Matcher/MethodArgumentRequiredStaticMatcherTest.php:100
+~/projects/film-runs/skills-release-open-source/core/typo3-core/bin/phpunit:122
+FAILURES!
+Tests: 11, Assertions: 22, Failures: 2.
+Remove container for network "typo3-core-26812"
+###########################################################################
+Result of unit
+Container runtime: docker
+Container suffix: 26812
+PHP: 8.5
+FAILURE
+###########################################################################

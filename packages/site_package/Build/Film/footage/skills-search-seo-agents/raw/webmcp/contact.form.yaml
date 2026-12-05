@@ -1,0 +1,62 @@
+renderingOptions:
+  submitButtonLabel: 'Send message'
+type: Form
+identifier: contact
+label: Contact
+prototypeName: standard
+finishers:
+  -
+    identifier: Confirmation
+    options:
+      message: 'Thank you. We have received your message.'
+renderables:
+  -
+    renderingOptions:
+      previousButtonLabel: 'Previous step'
+      nextButtonLabel: 'Next step'
+    type: Page
+    identifier: page-1
+    label: Contact
+    renderables:
+      -
+        defaultValue: ''
+        type: Text
+        identifier: name
+        label: Name
+        properties:
+          fluidAdditionalAttributes:
+            autocomplete: name
+            required: required
+        validators:
+          - identifier: NotEmpty
+      -
+        defaultValue: ''
+        type: Email
+        identifier: email
+        label: 'Email address'
+        properties:
+          fluidAdditionalAttributes:
+            autocomplete: email
+            required: required
+        validators:
+          - identifier: NotEmpty
+          - identifier: EmailAddress
+      -
+        defaultValue: ''
+        type: Textarea
+        identifier: message
+        label: Message
+        properties:
+          fluidAdditionalAttributes:
+            required: required
+        validators:
+          - identifier: NotEmpty
+      -
+        type: Checkbox
+        identifier: consent
+        label: 'I agree that my data is used to answer my message.'
+        properties:
+          fluidAdditionalAttributes:
+            required: required
+        validators:
+          - identifier: NotEmpty

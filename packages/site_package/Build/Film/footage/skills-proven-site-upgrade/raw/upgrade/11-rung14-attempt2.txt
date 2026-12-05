@@ -1,0 +1,56 @@
+## rollback point
+$ git rev-parse --short HEAD
+a16615e
+$ ddev snapshot --name rung14-attempt2-pre
+Creating database snapshot rung14-attempt2-pre
+Created database snapshot rung14-attempt2-pre
+Restore this snapshot with 'ddev snapshot restore rung14-attempt2-pre'
+exit=0
+## step 1: Composer to TYPO3 ^14.3 (latest stable), Bootstrap Package 16, without the Introduction Package
+$ jq '.require: typo3/cms-* to ^14.3, bk2k/bootstrap-package ^16.0, without typo3/cms-introduction' composer.json
+ 1 file changed, 48 insertions(+), 48 deletions(-)
+$ ddev composer update -W --no-interaction
+ Symfony\Component\Console\Command\Command->run() at phar:///usr/local/bin/composer/vendor/symfony/console/Application.php:1040
+ Symfony\Component\Console\Application->doRunCommand() at phar:///usr/local/bin/composer/vendor/symfony/console/Application.php:301
+ Symfony\Component\Console\Application->doRun() at phar:///usr/local/bin/composer/src/Composer/Console/Application.php:504
+ Composer\Console\Application->doRunComposer() at phar:///usr/local/bin/composer/src/Composer/Console/Application.php:169
+ Composer\Console\Application->doRun() at phar:///usr/local/bin/composer/vendor/symfony/console/Application.php:171
+ Symfony\Component\Console\Application->run() at phar:///usr/local/bin/composer/src/Composer/Console/Application.php:142
+ Composer\Console\Application->run() at phar:///usr/local/bin/composer/bin/composer:112
+ require() at /usr/local/bin/composer:29
+update [--with WITH] [--prefer-source] [--prefer-dist] [--prefer-install PREFER-INSTALL] [--dry-run] [--dev] [--no-dev] [--lock] [--no-install] [--no-audit] [--audit-format AUDIT-FORMAT] [--no-security-blocking] [--no-blocking] [--no-cooldown] [--no-autoloader] [--no-suggest] [--no-progress] [-w|--with-dependencies] [-W|--with-all-dependencies] [-v|vv|vvv|--verbose] [-o|--optimize-autoloader] [-a|--classmap-authoritative] [--strict-psr-autoloader] [--apcu-autoloader] [--apcu-autoloader-prefix APCU-AUTOLOADER-PREFIX] [--ignore-platform-req IGNORE-PLATFORM-REQ] [--ignore-platform-reqs] [--prefer-stable] [--prefer-lowest] [-m|--minimal-changes] [--patch-only] [-i|--interactive] [--root-reqs] [--bump-after-update [BUMP-AFTER-UPDATE]] [--] [<packages>...]
+
+exit=1
+## checks
+$ ddev exec vendor/bin/typo3 --version
+Failed to execute command `vendor/bin/typo3 --version`: exit status 255
+$ curl -s -o /dev/null -w '%{http_code}' https://film-upgrade-demo.ddev.site/
+200
+$ curl -s -o /dev/null -w '%{http_code}' https://film-upgrade-demo.ddev.site/de/
+200
+$ curl -s -o /dev/null -w '%{http_code}' https://film-upgrade-demo.ddev.site/content-examples/form-elements/forms
+200
+$ curl -s …/content-examples/form-elements/forms | grep -c '<form'
+0
+$ curl -s -o /dev/null -w '%{http_code}' https://film-upgrade-demo.ddev.site/typo3/
+200
+## a check failed: roll back to a16615e and rung14-attempt2-pre
+$ git reset --hard a16615e
+HEAD is now at a16615e TYPO3 13.4.40 with the Introduction Package 4.7.0 (scratch site of the upgrade films)
+exit=0
+$ ddev composer install --no-interaction
+Publishing assets from extensions…
+done.
+Generating class alias map file
+exit=0
+$ ddev snapshot restore rung14-attempt2-pre
+
+Database snapshot rung14-attempt2-pre was restored in 11s
+exit=0
+$ ddev exec vendor/bin/typo3 cache:flush
+exit=0
+$ ddev exec vendor/bin/typo3 --version
+TYPO3 CMS 14.3.12 (Application Context: Production) - PHP 8.3.32
+$ curl -s -o /dev/null -w '%{http_code}' https://film-upgrade-demo.ddev.site/
+500
+[attempt attempt2: rolled back after 31 s]

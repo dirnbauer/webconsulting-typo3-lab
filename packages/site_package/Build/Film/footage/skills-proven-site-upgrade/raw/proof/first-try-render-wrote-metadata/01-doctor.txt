@@ -1,0 +1,15 @@
+$ t3u doctor
+[t3u] ✓ node >= 22.19: v26.14.0
+[t3u] ✓ dependency playwright: resolved
+[t3u] ✓ dependency pixelmatch: resolved
+[t3u] ✓ dependency pngjs: resolved
+[t3u] ✓ chromium launch: 151.0.7922.34
+[t3u] ✓ sandbox: enabled
+[t3u] ✓ TYPO3 project layout: Composer root . (option), web dir public (.ddev/config.yaml docroot), sites config/sites, CLI vendor/bin/typo3
+[t3u] ✓ site configuration: 1 site(s) in config/sites
+[t3u] ✓ ddev CLI: ITEM              VALUE                                   
+[t3u] ✓ application PHP via DDEV: 8.3.32
+[t3u] ✓ application Composer via DDEV: {
+[t3u] ✓ TYPO3 CLI via DDEV: TYPO3 CMS 13.4.40 (Application Context: Production) - PHP 8.3.32
+[t3u] ✓ environment ready
+exit=0

@@ -1,0 +1,23 @@
+# 2026-12-05T15:08:12+01:00 shared sparse clone of the lab repository at 66d174f0; site_package Extension.svg redrawn by hand (v14 line style, house metaphor kept)
+$ bash <skills>/typo3-icon14/scripts/verify-icon.sh Extension.svg (before) module
+verify-icon: Extension.svg (before)  (type: module)
+  ✓ pure vector (no embedded raster)
+  ✓ viewBox 0 0 64 64
+  ✓ no scheme-breaking hardcoded black/white/gray
+  ✗ no currentColor — the primary silhouette must use currentColor so it flips light/dark
+  ✓ no obvious solid background rect
+  ! fixed accent hex present — fine for a brand-color family accent IF it reads on both light+dark; otherwise use var(--icon-color-accent,#ff8700)
+  ✓ no prefers-color-scheme dependency
+
+RESULT: FAIL — fix the ✗ items before registering
+$ bash <skills>/typo3-icon14/scripts/verify-icon.sh packages/site_package/Resources/Public/Icons/Extension.svg module
+verify-icon: packages/site_package/Resources/Public/Icons/Extension.svg  (type: module)
+  ✓ pure vector (no embedded raster)
+  ✓ viewBox 0 0 64 64
+  ✓ no scheme-breaking hardcoded black/white/gray
+  ✓ uses currentColor
+  ✓ no obvious solid background rect
+  ✓ accent uses var(--icon-color-accent, …) (Core idiom)
+  ✓ no prefers-color-scheme dependency
+
+RESULT: PASS

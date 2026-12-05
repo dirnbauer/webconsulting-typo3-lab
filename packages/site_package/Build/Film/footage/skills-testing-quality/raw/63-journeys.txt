@@ -1,0 +1,12 @@
+$ npm run test:e2e
+
+Running 4 tests using 1 worker
+
+  ✓  1 Tests/Playwright/recent-pages-journey.spec.mjs:35:1 › the module is in the Content menu and opens (2.5s)
+  ✓  2 Tests/Playwright/recent-pages-journey.spec.mjs:42:1 › typing narrows the list; clearing shows every page (1.8s)
+  ✓  3 Tests/Playwright/recent-pages-journey.spec.mjs:51:1 › the filter works from the keyboard alone (1.5s)
+  ✓  4 Tests/Playwright/recent-pages.spec.mjs:21:1 › the filter keeps its value when the editor comes back to the module (2.4s)
+
+  4 passed (8.8s)
+exit=0
+Version 1.64.1

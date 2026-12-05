@@ -1,0 +1,48 @@
+browser: 158.0.8127.108
+probe: {"documentModelContext":"object","registerTool":"function","getTools":"function","executeTool":"function","navigatorModelContext":"undefined","navigatorModelContextTesting":"undefined","secure":true}
+getTools(): [
+ {
+  "name": "prepare_contact_message",
+  "description": "Fill the contact form on this page with a name, an email address and a message. Does not tick the consent box and does not send: the visitor reviews and sends.",
+  "title": "",
+  "window": "ref: <Window>",
+  "origin": "https://<scratch>",
+  "inputSchema": {
+   "type": "object",
+   "properties": {
+    "name": {
+     "type": "string",
+     "minLength": 1,
+     "maxLength": 120,
+     "description": "Full name of the sender"
+    },
+    "email": {
+     "type": "string",
+     "format": "email",
+     "maxLength": 200,
+     "description": "Reply address"
+    },
+    "message": {
+     "type": "string",
+     "minLength": 1,
+     "maxLength": 2000,
+     "description": "The message text"
+    }
+   },
+   "required": [
+    "name",
+    "email",
+    "message"
+   ],
+   "additionalProperties": false
+  },
+  "annotations": {
+   "consequentialHint": false,
+   "debugging": false,
+   "readOnlyHint": false,
+   "untrustedContentHint": false
+  }
+ }
+]
+executeTool: "{\"content\":[{\"type\":\"text\",\"text\":\"{\\\"filled\\\":[\\\"name\\\",\\\"email\\\",\\\"message\\\"],\\\"consent\\\":\\\"left for the visitor\\\",\\\"submitted\\\":false}\"}]}"
+form state: {"name":"Alex Example","email":"alex@example.org","message":"Please send me the price list for Desiderio support.","consentChecked":false}

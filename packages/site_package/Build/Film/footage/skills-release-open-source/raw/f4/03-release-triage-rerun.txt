@@ -1,0 +1,10 @@
+$ grep -rn "0\.1\.0\|version" composer.json CHANGELOG.md README.md Documentation/ | grep -iv "xml version"
+composer.json:59:            "version": "0.1.0",
+CHANGELOG.md:3:## 0.1.0 — unreleased
+CHANGELOG.md:5:First version. A backend module for editors, **Content → Powermail Studio**, that creates and manages
+exit=0
+$ for f in $(find . -name "de.*.xlf"); do echo "$f: $(diff <(grep -o "id=\"[^\"]*\"" ${f/de./} | sort) <(grep -o "id=\"[^\"]*\"" $f | sort) | grep -c "^<") English unit ids without German"; done
+./Configuration/Sets/PowermailStudio/de.labels.xlf: 0 English unit ids without German
+./Resources/Private/Language/de.messages.xlf: 12 English unit ids without German
+./Resources/Private/Language/Modules/de.studio.xlf: 0 English unit ids without German
+exit=0

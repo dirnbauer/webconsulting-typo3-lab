@@ -1,0 +1,13 @@
+$ grep -rhn "uses:" .github/workflows | sort | uniq -c
+   1 uses: actions/attest-build-provenance@4d101475d8b20a2381f78447822ac1eab6504dd8 # v4.2.2
+   4 uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+   1 uses: actions/dependency-review-action@bbc44d14a204704ccc493733616cd1e93a0321ec # v5.0.1
+   1 uses: anchore/sbom-action@dfcb83b97731532d72be422cbc51ee64adb6fd56 # v0.24.4
+   1 uses: ossf/scorecard-action@23f22cd43608bae7a1f1fa2603d7314dee9538a5 # v2.6.0
+   1 uses: shivammathur/setup-php@eb7c497e18156a6bbabfef1d3a82760b9eda3962 # 2.40.0
+   4 uses: step-security/harden-runner@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab # v2.24.0
+
+$ grep -rhE "uses: [^@]+@[0-9a-f]{40} #" .github/workflows | wc -l   # pinned to a full commit SHA
+13
+$ grep -rhE "uses:" .github/workflows | wc -l
+13

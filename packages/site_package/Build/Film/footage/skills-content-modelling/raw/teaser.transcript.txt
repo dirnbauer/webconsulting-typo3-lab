@@ -1,0 +1,32 @@
+# 2026-12-05T14:02:26+01:00 scratch project film-skills-content-modelling
+$ ddev exec vendor/bin/typo3 make:content-block --content-type=content-element --vendor=film --name=teaser --title=Teaser --extension=film_site -n
+Successfully created new Content Block "film/teaser" inside film_site.
+Please run the following commands every time you change the config.yaml file.
+Alternatively, flush the system cache in the backend and run the Database Analyzer.
+vendor/bin/typo3 cache:flush -g system
+vendor/bin/typo3 extension:setup --extension=film_site
+$ find packages/film_site/ContentBlocks -type f | sort
+$ ddev exec vendor/bin/typo3 cache:flush -g system
+$ ddev exec vendor/bin/typo3 extension:setup --extension=film_site
+
+ [OK] Extension(s) "film_site" successfully set up.                             
+
+$ ddev mysql -N -e "SHOW COLUMNS FROM tt_content LIKE 'film_teaser%'"
+film_teaser_image	int(10) unsigned	NO		0	
+film_teaser_link	text	NO		''	
+film_teaser_link_text	varchar(255)	NO			
+# 2026-12-05T14:04:21+01:00 the page module threw CanNotResolvePublicResourceException #1758098512 for EXT:film_site/Resources/Public/ContentBlocks/film/teaser/icon.svg: the new extension had no public assets link yet
+$ ddev composer dump-autoload
+Publishing assets from extensions…
+done.
+Generating autoload files
+Generating class alias map file
+Generated autoload files
+$ ddev exec vendor/bin/typo3 asset:publish
+Publishing assets from extensions…
+done.
+# 2026-12-05T14:04:57+01:00 the hand-written backend preview showed the record three times; regenerated with the Content Blocks command
+$ ddev exec vendor/bin/typo3 content-blocks:generate:backend-preview film/teaser --force
+$ ddev mysql -e "SELECT uid, pid, CType, header, film_teaser_image, film_teaser_link, film_teaser_link_text FROM tt_content WHERE CType='film_teaser'"
+uid	pid	CType	header	film_teaser_image	film_teaser_link	film_teaser_link_text
+2	1	film_teaser	Film teaser: a headline, an image and a link	1	https://typo3.org/	Read the story

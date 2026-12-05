@@ -94,65 +94,90 @@ pronunciation spellings the voice needs ("typo three", "M C P") are added in the
 
 ### 4.1 `lab-overview` (page /resources), at most 60 s
 
-Purpose: one downloadable TYPO3 v14 installation lets agencies and their clients see and try everything
-webconsulting builds. For: agencies and their clients.
+Purpose: one TYPO3 v14 installation lets agencies and their clients see and try everything webconsulting builds.
+For: agencies and their clients.
+
+**Final after the films F6 of 2026-12-05** (`films/remake/lab-overview.mjs`, report `films-f6-hub-films.md`; voice
+recorded by the planning thread). Audience line: "One installation for agencies and their clients to click through."
 
 | # | Picture | Voice |
 |---|---|---|
-| 1 | The start page of the lab, the title over it | Everything webconsulting builds for TYPO3 version 14 runs in one installation. Agencies and their clients can click through it, or download it. |
-| 2 | Four website tools, each held at least 1.2 s: Desiderio's elements and themes, the Visual Editor, Solr search, Powermail forms | Website tools: [244] content elements in [15] themes, editing on the page, search and forms. |
-| 3 | The AI chat's approval dialog, the skills hub, the MCP server's tool list | AI tools, with a person approving every change: a chat for editors, skills for coding agents, and safe access for agents from outside. |
-| 4 | T3 Ops, Ledger, MedAtlas, CapexOne Plus, each with its label, English screens | Four products we build and run: T3 Ops for the fleet, Ledger for the books, MedAtlas for medicine shortages, CapexOne Plus for capital projects. |
+| 1 | The live start page, the title over it | Everything webconsulting builds for TYPO3 version 14 runs in one installation. Agencies and their clients can click through all of it. |
+| 2 | Desiderio's themes; the Visual Editor with the start page's headline selected; Solr's suggestions; Powermail Studio's form list ("Powermail forms") | Website tools: 244 content elements in 15 themes, editing on the page, search and forms. |
+| 3 | The AI chat's "Approval required" card, the skills hub's twelve groups, the MCP server's tools | AI tools, with a person approving every change: a chat for editors, skills for coding agents, and safe access for agents from outside. |
+| 4 | T3 Ops; the English product pages of Ledger and MedAtlas; CapexOne Plus | Four products we build and run: T3 Ops for the fleet, Ledger for the books, MedAtlas for medicine shortages, CapexOne Plus for capital projects. |
 | 5 | The template gallery, three templates opened | Ten website templates, each one a live site you can open. |
 | 6 | The strategy page, with its headline | And our strategy for a web where agents are visitors too. |
-| 7 | The close: `ddev start` typing | Download the lab and try it on your laptop. |
+| 7 | The close: the lab's address typing, no prompt sign | Click through the lab, or ask us for a demonstration. |
+
+Changed against the plan: no download is offered any more (installer and database download removed from
+production on 2026-12-05), so lines 1 and 7 and the audience line drop it; Ledger and MedAtlas have no English
+interface, so their English product pages stand in.
 
 ### 4.2 `ai` (page /ai), at most 60 s
 
 Purpose: with the lab's AI tools a TYPO3 team lets AI write, review and act on the site, and a person approves
 every change. For: TYPO3 teams (editors, developers, operators).
 
+**Final after the films F6 of 2026-12-05** (`films/remake/ai.mjs`, report `films-f6-hub-films.md`).
+
 | # | Picture | Voice |
 |---|---|---|
-| 1 | The AI chat's "Approval required" dialog, the title over it | AI can write for your TYPO3 site, review it and act on it. In this lab a person approves every change. |
-| 2 | The chat proposes a page as a draft and waits; the approve button | For editors: the AI chat proposes a page and waits. Nothing is saved until someone approves it. |
-| 3 | Skillflow on a workspace stage; Skillspector's report on one skill | Skillflow runs review skills on a draft before it is published, and Skillspector checks each skill before it may run. |
-| 4 | The skills hub; one skill's result in a terminal | For developers: [61] agentic skills teach coding agents how TYPO3 work is done. |
-| 5 | The MCP server's tools, the Abilities registry, llms.txt | For agents from outside: the MCP server and the Abilities registry open TYPO3 within rules you set, and llms.txt tells them what the site holds. |
-| 6 | The close: the 11 tools as a row of labels, the download line typing | Eleven tools, one rule: people stay in charge. Try them on your own copy. |
+| 1 | The AI chat's "Approval required" card (a real request), the title over it | AI can write for your TYPO3 site, review it and act on it. In this lab a person approves every change. |
+| 2 | The chat's restatement of the page it proposes; the "Create new page as draft" button | For editors: the AI chat proposes a page and waits. Nothing is saved until someone approves it. |
+| 3 | Skillflow's report of a review on a workspace draft; Skillspector's findings on one skill | Skillflow runs review skills on a draft before it is published, and Skillspector checks each skill before it may run. |
+| 4 | The skills hub's twelve groups; one skill's result in a terminal (the Extension Scanner) | For developers: 61 agentic skills teach coding agents how TYPO3 work is done. |
+| 5 | The MCP server's tools (69), the Abilities registry, llms.txt | For agents from outside: the MCP server and the Abilities registry open TYPO3 within rules you set, and llms.txt tells them what the site holds. |
+| 6 | The /ai/ hub with its badge "11 AI tools" | Eleven tools, one rule: people stay in charge. |
+| 7 | The close: the lab's /ai/ address typing, no prompt sign | Try them in the lab, or ask us for a demonstration. |
+
+Changed against the plan: line 6 split into its own beat over the real "11 AI tools" page (a row of labels would
+be a made picture) and a close without download, since the download left production on 2026-12-05.
 
 ### 4.3 `agentic-skills` (page /ai/agentic-skills), at most 65 s
 
 Purpose: typo3-skills lets developers who work with a coding agent have it do whole TYPO3 v14 jobs the way
 experienced TYPO3 developers do them. For: TYPO3 developers who use a coding agent.
 
+**Final after the films F6 of 2026-12-05** (`films/remake/agentic-skills.mjs`, report `films-f6-hub-films.md`).
+
 | # | Picture | Voice |
 |---|---|---|
-| 1 | A terminal: a prompt and the result of a real skill run, the title over it | Your coding agent knows TYPO3 in general. typo3-skills teaches it how experienced TYPO3 developers do the work. |
-| 2 | The install script running (without the "project root" warning); the four clients named | [61] open-source skills in twelve groups, for Claude Code, Codex, Cursor and Gemini. One clone, one install script. |
-| 3 | Three results, one each: the upgrade summary, an accessibility finding with its template, a release checklist | Each skill is a whole job: an upgrade that proves visitors see no difference, an accessibility scan that names the template, a release that is ready for TER. |
-| 4 | The hub page's groups; the community section | They build on the TYPO3 Dev Companion's version-aware knowledge, and on what the community teaches at MTUG and TYPO3camp München. |
-| 5 | The finder: typing a search, filtering by group, copying the install line | Find a skill in seconds: search, filter by group, copy the install line. |
-| 6 | The close: the clone line typing | Open source. Clone the skills, and tell us what to improve. |
+| 1 | The hub page's first screen ("Skills that teach your coding agent TYPO3 v14"), the title over it | Your coding agent knows TYPO3 in general. typo3-skills teaches it how experienced TYPO3 developers do the work. |
+| 2 | The install script's real run into a scratch project, no "project root" warning; the four clients | 61 open-source skills in twelve groups, for Claude Code, Codex, Cursor and Gemini. One clone, one install script. |
+| 3 | Three results: the upgrade's final comparison, an accessibility finding with its template, a release's checks before the tag | Each skill is a whole job: an upgrade checked screen by screen against the old site, an accessibility scan that names the template, a release checked before the tag. |
+| 4 | The Dev Companion diagram on the hub; the community section | They build on the TYPO3 Dev Companion's version-aware knowledge, and on what the community teaches at MTUG and TYPO3camp München. |
+| 5 | The finder: "upgrade" typed, a group chosen, the install line copied | Find a skill in seconds: search, filter by group, copy the install line. |
+| 6 | The close: the clone line typing | Open source. Clone the skills, and help us improve them. |
+
+Changed against the plan: line 3, because the real runs show 360 accepted differences (not "no difference") and a
+release with what still blocks it (not "ready for TER"); the close is the skill films' shared sentence.
 
 ### 4.4 `redaktion` (Typewright, page /redaktion), at most 90 s
 
 Purpose: Typewright lets TYPO3 editors write, translate and prepare pages, news and media in a Mac app while TYPO3
-keeps publishing under review. For: editors and content teams on TYPO3 sites. Ten lines instead of eighteen; the
-header changes from "in fifteen features" to "in 90 seconds".
+keeps publishing under review. For: editors and content teams on TYPO3 sites. The header changes from "in fifteen
+features" to "in 90 seconds".
+
+**Final after the films F6 of 2026-12-05, round 2** (`films/remake/redaktion.mjs`, report `films-f6-hub-films.md`).
+The app's pictures are the existing captures of version 2.4.0 with its German interface (`typewright-fNN`); our
+labels carry the English meaning, and the film says the interface is German.
 
 | # | Picture | Voice |
 |---|---|---|
-| 1 | The app with a page open, the title over it | Typewright is a Mac app for TYPO3 editors. Write, translate and prepare whole pages, and TYPO3 still decides what goes live. |
-| 2 | A page in the app next to the same page in TYPO3; the language tabs with their counts | Your pages look the way TYPO3 shows them. Language tabs count what is translated and what is missing. |
-| 3 | The element wizard, a Content Blocks element chosen and filled in | Add an element from TYPO3's own wizard, Content Blocks included, and fill it in on the spot. |
-| 4 | A form with tabs; the rich-text editor; the link dialog after Command K | Every field TYPO3 defines is there. Rich text keeps its markup, and Command K links a page, a file or a record. |
-| 5 | The translate command; the original under a field | Translate with TYPO3's own command. The original stays right under each field. |
-| 6 | The media library; an image used twice with two alternative texts | The media library browses TYPO3's folders. Each use of an image gets its own alternative text. |
-| 7 | A news article with image, video, categories and tags | News get their images, videos, categories and tags in the same window. |
-| 8 | A local draft; Command S; the save bar with its time | Drafts stay on your Mac until Command S sends them. The save bar confirms what TYPO3 stored. |
-| 9 | The workspace review in TYPO3; publish | Then review every change in a workspace, and publish when you are ready. |
-| 10 | The close | Typewright, by webconsulting. Ask us for a demonstration. |
+| 1 | The lab's English product page, the title over it | Typewright is a Mac app for TYPO3 editors. Write, translate and prepare whole pages, and TYPO3 still decides what goes live. |
+| 2 | f01: the page tree and a page with its elements as cards ("Typewright 2.4.0, German interface") | It shows your pages the way TYPO3 builds them: the page tree, and each element as a card. |
+| 3 | f03: TYPO3's element wizard with the site's groups | New elements come from TYPO3's own wizard, in the groups your site defines. |
+| 4 | f07: an element's form, a heading being typed, the rich-text field | Every field TYPO3 defines is there, and you type straight into it. |
+| 5 | f14: a heading translated into German in the same form | Translations are written in the same form, field by field. |
+| 6 | f11: the media library, folders and files | The media library shows the folders and files TYPO3 already has. |
+| 7 | f10: a news article; f09: its images and its video | News articles get their text, images and videos in one window. |
+| 8 | f15: the app's review page, 33 changes waiting; TYPO3's workspace module with changes waiting | Before anything goes live, every change waits for review, and TYPO3 publishes it. |
+| 9 | The close: the product page's address typing, no prompt sign | Typewright, by webconsulting. Ask us for a demonstration. |
+
+Changed against the plan: no English interface exists, and the 1920 px captures' interface text (tab counts, save
+bar, link dialog, alternative-text fields: 12 to 22 px) does not reach 24 px at any crop, so the lines about those
+were changed to what the pictures show, and the line about drafts and the save bar was dropped.
 
 ### 4.5 `skills-accessibility`, at most 75 s
 
@@ -170,7 +195,7 @@ Beat 5's ask is the assembly's (the runs' table had none; R2 needs one; the mani
 | 3 | Fix the missing focus styles. | Focus before and after on the image button; the CSS diff; 0 → 5.2:1 | The fix happens at the source: a clipped focus ring on image buttons now shows at five to one. |
 | 4 | What can only a person check? | The report's human-review checklist | And it lists what only a person can verify: alt texts, the keyboard, a screen reader. |
 | 5 | Draft the accessibility statement. | The drafted statement (German) | WCAG 2.2 AA, traced to the source, with a statement drafted in German for this site. |
-| 6 | | The clone line typing | Open source: clone the skills. |
+| 6 | | The clone line typing | Open source. Clone the skills, and help us improve them. |
 
 ### 4.6 `skills-code-migration`, at most 75 s
 
@@ -280,10 +305,10 @@ Solr search and by browser agents. For: developers.
 
 | # | Ask (typed) | Answer (real result) | Voice |
 |---|---|---|---|
-| 1 | | The JSON-LD next to its record, the title over it | A site has to be found three ways now: by search engines, by its own search and by AI agents. Four skills cover all three. |
-| 2 | Check our language versions for Google. | canonical and hreflang of both versions; the sitemap | For search engines: sitemaps, canonical URLs, hreflang and meta tags, starting where the symptom shows. |
+| 1 | | A lab blog article, the title over it | A site has to be found three ways now: by search engines, by its own search and by AI agents. Four skills cover all three. |
+| 2 | Check our language versions for Google. | The lab blog in English and German; canonical and hreflang with the real address; the sitemap | For search engines: sitemaps, canonical URLs, hreflang and meta tags, starting where the symptom shows. |
 | 3 | Add structured data to the news pages. | The record, its JSON-LD, the schema check: 1 error, fixed, 0 | Structured data is built from the records that render the page. The schema check found one error; now none. |
-| 4 | Why does the search miss new pages? | The queue: 115 pages never indexed; the workers' last runs | For your own search: Apache Solr, from indexing and facets to finding why a queue is stuck. |
+| 4 | Why does the search miss new pages? | The queue after the reseed: 13 pages never indexed (12 of a site with Solr off); the workers' last runs | For your own search: Apache Solr, from indexing and facets to finding why a queue is stuck. |
 | 5 | Let agents use our contact form. | The tool definition in Chrome; the form filled, consent empty, nothing sent | For agents: forms become typed WebMCP tools. Chrome runs the tool and fills the form; a person sends it. |
 | 6 | | The clone line typing | Open source. Clone the skills, and help us improve them. |
 
@@ -300,7 +325,7 @@ Scheduler jobs and score the project against a standard. For: administrators and
 | 2 | Harden this installation before go-live. | The check before (6 of 13 fail), after (0 of 13); a query with bound values | The agent hardens TYPO3 version 14: trusted hosts, two-factor sign-in, a content security policy, queries with bound values. |
 | 3 | Audit our editor groups. | The audit of the lab: 3 groups, 0 leaves, 56 findings | It audits editor groups and rights. Our own lab fails: three groups, no leaves, 56 findings. |
 | 4 | Which Scheduler jobs are we missing? | The task list: 8 late, 7 ungrouped, 3 baseline tasks missing | It finds Scheduler jobs that are missing, late or ungrouped: in our lab, eight late and seven without a group. |
-| 5 | Score this project. | The fixed skill: the DDEV lab not applicable; a Compose scratch site 85 % | And it scores a project against a gold standard: our DDEV lab is out of scope, a Compose site reaches 85 percent. |
+| 5 | Score this project. | The fixed skill: the DDEV lab not applicable; a Compose scratch site 85 % | And it scores a project against a gold standard: our DDEV lab is out of scope, a Docker Compose site reaches 85 percent. |
 | 6 | | The clone line typing | Open source. Clone the skills, and help us improve them. |
 
 Capture note: the film's current still of the Users module (49–57 s) shows "Landing Pages" and "Content

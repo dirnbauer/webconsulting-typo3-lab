@@ -1,0 +1,144 @@
+$ php tools-v14/extension-scanner.php --root=tools-v14 --path=powermail_cond-197bead
+Extension scanner (TYPO3 14.3.12, 23 Core matchers): 18 file(s) in 1 package(s); 6 strong, 2 weak, 0 parse error(s), 0 ignored file(s)
+  STRONG ~/projects/film-runs/skills-code-migration/powermail_cond-197bead/Classes/Controller/ConditionController.php:32 Usage of class "TYPO3\CMS\Frontend\Controller\TypoScriptFrontendController"
+  STRONG ~/projects/film-runs/skills-code-migration/powermail_cond-197bead/Classes/Controller/ConditionController.php:36 Access to array global array "TSFE"
+  WEAK   ~/projects/film-runs/skills-code-migration/powermail_cond-197bead/Classes/Controller/ConditionController.php:95 Fetch of property "fe_user"
+  STRONG ~/projects/film-runs/skills-code-migration/powermail_cond-197bead/Classes/Domain/Validator/ConditionAwareValidator.php:17 Usage of class "TYPO3\CMS\Frontend\Controller\TypoScriptFrontendController"
+  STRONG ~/projects/film-runs/skills-code-migration/powermail_cond-197bead/Classes/Domain/Validator/ConditionAwareValidator.php:22 Access to array global array "TSFE"
+  WEAK   ~/projects/film-runs/skills-code-migration/powermail_cond-197bead/Classes/Domain/Validator/ConditionAwareValidator.php:33 Fetch of property "fe_user"
+  STRONG ~/projects/film-runs/skills-code-migration/powermail_cond-197bead/ext_localconf.php:12 Use of static class method call "TYPO3\CMS\Core\Utility\ExtensionManagementUtility::addPageTSConfig()"
+  STRONG ~/projects/film-runs/skills-code-migration/powermail_cond-197bead/ext_localconf.php:19 Method "configurePlugin()" needs at least 5 arguments.
+exit=1
+$ php tools-v14/extension-scanner.php --root=tools-v14 --path=powermail_cond
+Extension scanner (TYPO3 14.3.12, 23 Core matchers): 19 file(s) in 1 package(s); 1 strong, 0 weak, 0 parse error(s), 0 ignored file(s)
+  STRONG ~/projects/film-runs/skills-code-migration/powermail_cond/ext_localconf.php:18 Method "configurePlugin()" needs at least 5 arguments.
+exit=1
+$ vendor/bin/phpstan analyse -c phpstan.neon --no-progress ../powermail_cond-f20e356/Classes
+Instructions for interpreting errors
+---------
+
+Each error has an associated identifier, like `argument.type`
+or `return.missing`.
+
+Each error identifier has documentation at URL https://phpstan.org/error-identifiers/<identifier>
+This page contains code example, explanation why is this an error
+and instruction how to fix it.
+Before fixing the error, fetch the documentation page for its identifier.
+
+The error usually indicates a real bug or incorrect type in the code. Fix the underlying cause, do not just make the error go away.
+Do not add `@phpstan-ignore` comments, `@phpstan-ignore-next-line` comments, or baseline entries to suppress the error.
+Do not use assert() or inline @var PHPDoc tag to override PHPStan's inferred type.
+Do not add type casts just to silence errors.
+Do not widen parameter or return types just to make the error go away.
+ ------ -------------------------------------------------------------------- 
+  Line   powermail_cond-f20e356/Classes/Backend/Form/Element/Note.php        
+ ------ -------------------------------------------------------------------- 
+  29     Call to an undefined static method                                  
+         TYPO3\CMS\Backend\Form\Element\AbstractFormElement::__construct().  
+         🪪  staticMethod.notFound                                           
+ ------ -------------------------------------------------------------------- 
+
+ ------ ----------------------------------------------------------------------- 
+  Line   powermail_cond-f20e356/Classes/Controller/ConditionController.php      
+ ------ ----------------------------------------------------------------------- 
+  32     Property                                                               
+         In2code\PowermailCond\Controller\ConditionController::$typoscriptFron  
+         tendController has unknown class                                       
+         TYPO3\CMS\Frontend\Controller\TypoScriptFrontendController as its      
+         type.                                                                  
+         🪪  class.notFound                                                     
+         💡  Learn more at https://phpstan.org/user-guide/discovering-symbols   
+ ------ ----------------------------------------------------------------------- 
+
+ ------ ----------------------------------------------------------------------- 
+  Line   powermail_cond-f20e356/Classes/Domain/Model/Condition.php              
+ ------ ----------------------------------------------------------------------- 
+  109    Method In2code\PowermailCond\Domain\Model\Condition::getTargetField()  
+         should return                                                          
+         In2code\Powermail\Domain\Model\Field|In2code\Powermail\Domain\Model\P  
+         age|null but returns                                                   
+         TYPO3\CMS\Extbase\DomainObject\DomainObjectInterface|null.             
+         🪪  return.type                                                        
+  109    Variable $field in PHPDoc tag @var does not exist.                     
+         🪪  varTag.variableNotFound                                            
+  114    Variable $page in PHPDoc tag @var does not match assigned variable     
+         $uid.                                                                  
+         🪪  varTag.differentVariable                                           
+  115    Method In2code\PowermailCond\Domain\Model\Condition::getTargetField()  
+         should return                                                          
+         In2code\Powermail\Domain\Model\Field|In2code\Powermail\Domain\Model\P  
+         age|null but returns                                                   
+         TYPO3\CMS\Extbase\DomainObject\DomainObjectInterface|null.             
+         🪪  return.type                                                        
+ ------ ----------------------------------------------------------------------- 
+
+ ------ --------------------------------------------------------------- 
+  Line   powermail_cond-f20e356/Classes/Domain/Model/Rule.php           
+ ------ --------------------------------------------------------------- 
+  97     Variable $field in isset() always exists and is not nullable.  
+         🪪  isset.variable                                             
+ ------ --------------------------------------------------------------- 
+
+ ------ ----------------------------------------------------------------------- 
+  Line   powermail_cond-f20e356/Classes/Domain/Repository/ConditionContainerRe  
+         pository.php                                                           
+ ------ ----------------------------------------------------------------------- 
+  20     PHPDoc tag @var for variable $querySettings contains unknown class     
+         In2code\PowermailCond\Domain\Repository\QuerySettingsInterface.        
+         🪪  class.notFound                                                     
+         💡  Learn more at https://phpstan.org/user-guide/discovering-symbols   
+  21     Call to method setRespectStoragePage() on an unknown class             
+         In2code\PowermailCond\Domain\Repository\QuerySettingsInterface.        
+         🪪  class.notFound                                                     
+         💡  Learn more at https://phpstan.org/user-guide/discovering-symbols   
+  22     Call to method setRespectSysLanguage() on an unknown class             
+         In2code\PowermailCond\Domain\Repository\QuerySettingsInterface.        
+         🪪  class.notFound                                                     
+         💡  Learn more at https://phpstan.org/user-guide/discovering-symbols   
+  23     Parameter #1 $defaultQuerySettings of method                           
+         TYPO3\CMS\Extbase\Persistence\Repository<TYPO3\CMS\Extbase\DomainObj   
+         ect\DomainObjectInterface>::setDefaultQuerySettings() expects          
+         TYPO3\CMS\Extbase\Persistence\Generic\QuerySettingsInterface,          
+         In2code\PowermailCond\Domain\Repository\QuerySettingsInterface given.  
+         🪪  argument.type                                                      
+ ------ ----------------------------------------------------------------------- 
+
+ ------ ----------------------------------------------------------------------- 
+  Line   powermail_cond-f20e356/Classes/Domain/Validator/ConditionAwareValidat  
+         or.php                                                                 
+ ------ ----------------------------------------------------------------------- 
+  17     Property                                                               
+         In2code\PowermailCond\Domain\Validator\ConditionAwareValidator::$typo  
+         scriptFrontendController has unknown class                             
+         TYPO3\CMS\Frontend\Controller\TypoScriptFrontendController as its      
+         type.                                                                  
+         🪪  class.notFound                                                     
+         💡  Learn more at https://phpstan.org/user-guide/discovering-symbols   
+ ------ ----------------------------------------------------------------------- 
+
+ ------ ----------------------------------------------------------------------- 
+  Line   powermail_cond-f20e356/Classes/Exception/MissingPowermailParameterExc  
+         eption.php                                                             
+ ------ ----------------------------------------------------------------------- 
+  15     Deprecated in PHP 8.4: Parameter #1 $previous (Throwable) is           
+         implicitly nullable via default value null.                            
+         🪪  parameter.implicitlyNullable                                       
+ ------ ----------------------------------------------------------------------- 
+
+ ------ ----------------------------------------------------------------------- 
+  Line   powermail_cond-f20e356/Classes/Exception/UnsupportedVariableTypeExcep  
+         tion.php                                                               
+ ------ ----------------------------------------------------------------------- 
+  15     Deprecated in PHP 8.4: Parameter #1 $previous (Throwable) is           
+         implicitly nullable via default value null.                            
+         🪪  parameter.implicitlyNullable                                       
+ ------ ----------------------------------------------------------------------- 
+
+ [ERROR] Found 14 errors                                                        
+
+exit=1
+$ vendor/bin/phpstan analyse -c phpstan.neon --no-progress
+
+ [OK] No errors                                                                 
+
+exit=0

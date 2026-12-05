@@ -1,0 +1,33 @@
+{
+  "started": "2026-12-05T18:16:10.909Z",
+  "ollama": "0.40.21",
+  "model": "qwen4",
+  "think": true,
+  "options": {
+    "temperature": 1,
+    "top_p": 0.95,
+    "top_k": 20,
+    "min_p": 0,
+    "num_ctx": 16384,
+    "num_predict": 12000
+  },
+  "prompt": "For TYPO3 14, write the TCA 'columns' entry for a field 'layout' of type select with renderType selectSingle and two options: 'Default' (value 0) and 'Wide' (value 1). Only the PHP array, no explanation.",
+  "response": {
+    "model": "qwen4",
+    "created_at": "2026-12-05T18:16:26.957995Z",
+    "message": {
+      "role": "assistant",
+      "content": "```php\n'columns' => [\n    'layout' => [\n        'exclude' => true,\n        'label' => 'LLL:EXT:my_extension/Resources/Private/Language/locallang_db.xlf:tx_my_extension_domain_model_example.layout',\n        'config' => [\n            'type' => 'select',\n            'renderType' => 'selectSingle',\n            'items' => [\n                [\n                    'label' => 'Default',\n                    'value' => 0,\n                ],\n                [\n                    'label' => 'Wide',\n                    'value' => 1,\n                ],\n            ],\n            'default' => 0,\n        ],\n    ],\n],\n```",
+      "thinking": "We need TCA columns entry for TYPO3 14 (well, current TCA conventions). Field 'layout', type select, renderType selectSingle, two options.\n\nIn TYPO3 v14, some TCA changes: 'config' => 'type' => 'select' with 'renderType' => 'selectSingle'. Also TYPO3 13/14 deprecated/removed certain things. Notably, in TYPO3 v13+, `items` typeProc... Also 'exec_autowire...' Hmm.\n\nRelevant TYPO3 14 changes: TCA 'select' fields — `renderType` selectSingle. Also there's the new \"appearance\" for size etc. Also note in v13, `ctrl` requires 'allowed', 'enablefields', 'type' etc. But the question asks only for columns entry.\n\nLet me write:\n\n```php\n'columns' => [\n    'layout' => [\n        'exclude' => true,\n        'label' => 'LLL:EXT:my_ext/Resources/Private/Language/locallang_db.xlf:tx_my_ext_domain_model_foo.layout',\n        'config' => [\n            'type' => 'select',\n            'renderType' => 'selectSingle',\n            'items' => [\n                ['Default', 0],\n                ['Wide', 1],\n            ],\n            'default' => 0,\n        ],\n    ],\n],\n```\n\nNote: In TYPO3 v13+, label usage via LLL is still typical, but there's also new 'label' => 'LLL:...' fine. Actually TYPO3 14 introduced new TCA label syntax? There's the \"TCA: lang labels\" ... I think LLL: still works. Also note the items in select must have value as string? Values are cast. Fine.\n\nOnly PHP array, no explanation. I'll keep it minimal but include a comment? \"Only the PHP array, no explanation\" — so just code.\n\nI might use placeholder for label; maybe include it since label is required in TCA. Actually for select in backend, 'label' is required (ctrl label needed for field display). Let's include it with a placeholder label. Keep it simple.\n\nMaybe also 'size' => 1 not needed for selectSingle.\n\nI'll output the array."
+    },
+    "done": true,
+    "done_reason": "stop",
+    "total_duration": 16046792042,
+    "load_duration": 14413875,
+    "prompt_eval_count": 80,
+    "prompt_eval_cached_count": 75,
+    "prompt_eval_duration": 75505291,
+    "eval_count": 662,
+    "eval_duration": 15956025125
+  }
+}

@@ -1,0 +1,55 @@
+## rollback point
+$ git rev-parse --short HEAD
+a16615e
+$ ddev snapshot --name rung14-attempt1-pre
+Creating database snapshot rung14-attempt1-pre
+Created database snapshot rung14-attempt1-pre
+Restore this snapshot with 'ddev snapshot restore rung14-attempt1-pre'
+exit=0
+## step 1: Composer to TYPO3 ^14.3 (latest stable), Bootstrap Package 16, without the Introduction Package
+$ ddev composer remove --no-update typo3/cms-introduction
+./composer.json has been updated
+exit=0
+$ ddev composer require -W typo3/cms-backend:^14.3 typo3/cms-belog:^14.3 typo3/cms-beuser:^14.3 typo3/cms-core:^14.3 typo3/cms-dashboard:^14.3 typo3/cms-extbase:^14.3 typo3/cms-extensionmanager:^14.3 typo3/cms-felogin:^14.3 typo3/cms-filelist:^14.3 typo3/cms-fluid:^14.3 typo3/cms-fluid-styled-content:^14.3 typo3/cms-form:^14.3 typo3/cms-frontend:^14.3 typo3/cms-impexp:^14.3 typo3/cms-info:^14.3 typo3/cms-install:^14.3 typo3/cms-reactions:^14.3 typo3/cms-recycler:^14.3 typo3/cms-rte-ckeditor:^14.3 typo3/cms-seo:^14.3 typo3/cms-setup:^14.3 typo3/cms-sys-note:^14.3 typo3/cms-tstemplate:^14.3 typo3/cms-viewpage:^14.3 typo3/cms-webhooks:^14.3 bk2k/bootstrap-package:^16.0
+    - Root composer.json requires typo3/cms-install ^14.3 -> satisfiable by typo3/cms-install[v14.3.12].
+    - typo3/cms-install v14.3.12 requires typo3/cms-core 14.3.12 -> found typo3/cms-core[v14.3.12] but these were not loaded, likely because it conflicts with another require.
+  Problem 12
+    - Root composer.json requires bk2k/bootstrap-package ^16.0 -> satisfiable by bk2k/bootstrap-package[16.0.0, 16.0.1].
+    - bk2k/bootstrap-package 16.0.0 requires typo3/cms-backend ^13.4 || ^14.0 || 14.*.*@dev -> found typo3/cms-backend[v13.4.0, ..., v13.4.40, v14.0.0, ..., v14.3.12] but these were not loaded, because they are affected by security advisories ("PKSA-cq99-bswg-h27z", "PKSA-745m-816f-bzfy", "PKSA-4mhm-w6hx-yhcy", "PKSA-gksc-phy8-f181"). Go to https://packagist.org/security-advisories/ to find advisory details. To ignore the advisories, add their IDs to the "policy.advisories.ignore-id" config or add the package to "policy.advisories.ignore". To turn the feature off entirely, you can set "policy.advisories.block" to false.
+    - bk2k/bootstrap-package 16.0.1 requires typo3/cms-backend ^13.4 || ^14.3 -> found typo3/cms-backend[v13.4.0, ..., v13.4.40, v14.3.0, ..., v14.3.12] but these were not loaded, because they are affected by security advisories ("PKSA-cq99-bswg-h27z", "PKSA-745m-816f-bzfy", "PKSA-4mhm-w6hx-yhcy", "PKSA-gksc-phy8-f181"). Go to https://packagist.org/security-advisories/ to find advisory details. To ignore the advisories, add their IDs to the "policy.advisories.ignore-id" config or add the package to "policy.advisories.ignore". To turn the feature off entirely, you can set "policy.advisories.block" to false.
+Installation failed, reverting ./composer.json and ./composer.lock to their original content.
+
+exit=1
+## checks
+$ ddev exec vendor/bin/typo3 --version
+TYPO3 CMS 13.4.40 (Application Context: Production) - PHP 8.3.32
+$ curl -s -o /dev/null -w '%{http_code}' https://film-upgrade-demo.ddev.site/
+200
+$ curl -s -o /dev/null -w '%{http_code}' https://film-upgrade-demo.ddev.site/de/
+200
+$ curl -s -o /dev/null -w '%{http_code}' https://film-upgrade-demo.ddev.site/content-examples/form-elements/forms
+200
+$ curl -s …/content-examples/form-elements/forms | grep -c '<form'
+1
+$ curl -s -o /dev/null -w '%{http_code}' https://film-upgrade-demo.ddev.site/typo3/
+200
+## a check failed: roll back to a16615e and rung14-attempt1-pre
+$ git reset --hard a16615e
+HEAD is now at a16615e TYPO3 13.4.40 with the Introduction Package 4.7.0 (scratch site of the upgrade films)
+exit=0
+$ ddev composer install --no-interaction
+Publishing public assets of TYPO3 extensions
+Published public assets
+Generating class alias map file
+exit=0
+$ ddev snapshot restore rung14-attempt1-pre
+
+Database snapshot rung14-attempt1-pre was restored in 17s
+exit=0
+$ ddev exec vendor/bin/typo3 cache:flush
+exit=0
+$ ddev exec vendor/bin/typo3 --version
+TYPO3 CMS 13.4.40 (Application Context: Production) - PHP 8.3.32
+$ curl -s -o /dev/null -w '%{http_code}' https://film-upgrade-demo.ddev.site/
+200
+[attempt attempt1: rolled back after 32 s]

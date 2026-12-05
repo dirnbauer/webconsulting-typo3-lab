@@ -1,0 +1,111 @@
+{
+    "schema": "typo3-upgrade-run/extension-scanner@1",
+    "generatedAt": "2026-12-05T13:01:10Z",
+    "typo3": "14.3.12",
+    "phpParser": "v5.10.0",
+    "matchers": 23,
+    "summary": {
+        "packages": 1,
+        "files": 18,
+        "ignoredFiles": 0,
+        "parseErrors": 0,
+        "strong": 6,
+        "weak": 2
+    },
+    "packages": [
+        {
+            "path": "powermail_cond-197bead",
+            "findings": [
+                {
+                    "file": "Classes/Controller/ConditionController.php",
+                    "matches": [
+                        {
+                            "line": 32,
+                            "indicator": "strong",
+                            "message": "Usage of class \"TYPO3\\CMS\\Frontend\\Controller\\TypoScriptFrontendController\"",
+                            "restFiles": [
+                                "Deprecation-105230-TypoScriptFrontendControllerAndGLOBALSTSFE.rst"
+                            ],
+                            "code": "protected TypoScriptFrontendController $typoscriptFrontendController;"
+                        },
+                        {
+                            "line": 36,
+                            "indicator": "strong",
+                            "message": "Access to array global array \"TSFE\"",
+                            "restFiles": [
+                                "Deprecation-105230-TypoScriptFrontendControllerAndGLOBALSTSFE.rst"
+                            ],
+                            "code": "$this->typoscriptFrontendController = $GLOBALS['TSFE'];"
+                        },
+                        {
+                            "line": 95,
+                            "indicator": "weak",
+                            "message": "Fetch of property \"fe_user\"",
+                            "restFiles": [
+                                "Breaking-102605-TSFE-fe_userRemoved.rst"
+                            ],
+                            "code": "$this->typoscriptFrontendController->fe_user->setAndSaveSessionData('tx_powermail_cond', $arguments);"
+                        }
+                    ]
+                },
+                {
+                    "file": "Classes/Domain/Validator/ConditionAwareValidator.php",
+                    "matches": [
+                        {
+                            "line": 17,
+                            "indicator": "strong",
+                            "message": "Usage of class \"TYPO3\\CMS\\Frontend\\Controller\\TypoScriptFrontendController\"",
+                            "restFiles": [
+                                "Deprecation-105230-TypoScriptFrontendControllerAndGLOBALSTSFE.rst"
+                            ],
+                            "code": "protected TypoScriptFrontendController $typoscriptFrontendController;"
+                        },
+                        {
+                            "line": 22,
+                            "indicator": "strong",
+                            "message": "Access to array global array \"TSFE\"",
+                            "restFiles": [
+                                "Deprecation-105230-TypoScriptFrontendControllerAndGLOBALSTSFE.rst"
+                            ],
+                            "code": "$this->typoscriptFrontendController = $GLOBALS['TSFE'];"
+                        },
+                        {
+                            "line": 33,
+                            "indicator": "weak",
+                            "message": "Fetch of property \"fe_user\"",
+                            "restFiles": [
+                                "Breaking-102605-TSFE-fe_userRemoved.rst"
+                            ],
+                            "code": "$arguments = $this->typoscriptFrontendController->fe_user->getSessionData('tx_powermail_cond');"
+                        }
+                    ]
+                },
+                {
+                    "file": "ext_localconf.php",
+                    "matches": [
+                        {
+                            "line": 12,
+                            "indicator": "strong",
+                            "message": "Use of static class method call \"TYPO3\\CMS\\Core\\Utility\\ExtensionManagementUtility::addPageTSConfig()\"",
+                            "restFiles": [
+                                "Deprecation-101799-ExtensionManagementUtilityaddPageTSConfig.rst",
+                                "Breaking-105377-DeprecatedFunctionalityRemoved.rst"
+                            ],
+                            "code": "\\TYPO3\\CMS\\Core\\Utility\\ExtensionManagementUtility::addPageTSConfig("
+                        },
+                        {
+                            "line": 19,
+                            "indicator": "strong",
+                            "message": "Method \"configurePlugin()\" needs at least 5 arguments.",
+                            "restFiles": [
+                                "Deprecation-105076-PluginContentElementAndPluginSubTypes.rst",
+                                "Important-105538-ListTypeAndSubTypes.rst"
+                            ],
+                            "code": "\\TYPO3\\CMS\\Extbase\\Utility\\ExtensionUtility::configurePlugin("
+                        }
+                    ]
+                }
+            ]
+        }
+    ]
+}

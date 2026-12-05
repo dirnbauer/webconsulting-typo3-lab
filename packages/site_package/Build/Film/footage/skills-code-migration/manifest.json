@@ -1,0 +1,197 @@
+{
+  "film": "skills-code-migration",
+  "skills": "github.com/dirnbauer/typo3-skills @ c158583",
+  "client": "Claude Code (Opus 5.5), run by the film worker F2",
+  "date": "2026-12-05",
+  "opening": {
+    "png": "png/b2-rector.png",
+    "why": "'[OK] Rector is done!' after two passes, next to the first pass's diff: the result itself, readable at a glance"
+  },
+  "beats": [
+    {
+      "beat": 1,
+      "ask": null,
+      "pictures": [
+        {
+          "html": "pages/b2-rector.html",
+          "png": "png/b2-rector.png",
+          "note": "title over the Rector run (same picture as beat 2)",
+          "focus": [
+            0.031,
+            0.453,
+            0.452,
+            0.034
+          ]
+        }
+      ]
+    },
+    {
+      "beat": 2,
+      "ask": "Fix the deprecated PHP calls in Classes.",
+      "skill": "typo3-rector",
+      "where": "scratch clone of powermail_cond at 197bead; tools in a separate Composer project (TYPO3 12.4.45, the extension's own line)",
+      "commands": [
+        "rector process --dry-run",
+        "rector process",
+        "rector process --dry-run",
+        "rector process",
+        "rector process --dry-run"
+      ],
+      "numbers": {
+        "files_pass_1": 11,
+        "files_pass_2": 1,
+        "rules_pass_1": 12,
+        "passes": 2,
+        "files_changed_total": 13
+      },
+      "pictures": [
+        {
+          "html": "pages/b2-rector.html",
+          "png": "png/b2-rector.png",
+          "focus": [
+            0.031,
+            0.453,
+            0.452,
+            0.034
+          ]
+        }
+      ]
+    },
+    {
+      "beat": 3,
+      "ask": "Rector left every YAML and TypoScript file alone.",
+      "skill": "typo3-fractor",
+      "where": "femanager 7.4.1 in the scratch monorepo (powermail_cond: 2 XLIFF files only)",
+      "commands": [
+        "fractor process --dry-run",
+        "fractor process",
+        "fractor process --dry-run",
+        "fractor process",
+        "fractor process --dry-run"
+      ],
+      "numbers": {
+        "files_pass_1": 7,
+        "files_pass_2": 1,
+        "typoscript_files": 2,
+        "flexforms": 1,
+        "powermail_cond_files": 2
+      },
+      "pictures": [
+        {
+          "html": "pages/b3-fractor.html",
+          "png": "png/b3-fractor.png",
+          "focus": [
+            0.031,
+            0.185,
+            0.452,
+            0.268
+          ]
+        }
+      ]
+    },
+    {
+      "beat": 4,
+      "ask": "Make this extension work with TYPO3 14.",
+      "skill": "typo3-extension-upgrade",
+      "where": "scratch clone of powermail_cond; TYPO3 14.3.12 tool project for scanner and PHPStan",
+      "commands": [
+        "php extension-scanner.php (patched copy, raw/32)",
+        "phpstan analyse level 5",
+        "composer test:php:lint / test:php:cs / test:ts:lint",
+        "composer update --with typo3/cms-core:^14.3 -W"
+      ],
+      "numbers": {
+        "scanner_strong_before": 6,
+        "scanner_weak_before": 2,
+        "scanner_strong_after": 1,
+        "phpstan_errors_before": 12,
+        "phpstan_errors_after": 0,
+        "v14_installable": false
+      },
+      "pictures": [
+        {
+          "html": "pages/b4-one-extension.html",
+          "png": "png/b4-one-extension.png",
+          "focus": [
+            0.031,
+            0.185,
+            0.939,
+            0.369
+          ]
+        }
+      ]
+    },
+    {
+      "beat": 5,
+      "ask": "Apply this change to all our extensions.",
+      "skill": "typo3-batch",
+      "where": "scratch monorepo of seven public extensions (raw/23-batch-sources.txt)",
+      "commands": [
+        "grep inventory",
+        "rector process <ext> --config rector-batch.php (twice)",
+        "php -l",
+        "git commit"
+      ],
+      "numbers": {
+        "extensions": 7,
+        "with_plugins": 5,
+        "changed": 4,
+        "commits": 4,
+        "files_per_commit": 2
+      },
+      "pictures": [
+        {
+          "html": "pages/b5-batch.html",
+          "png": "png/b5-batch.png",
+          "focus": [
+            0.031,
+            0.453,
+            0.939,
+            0.134
+          ]
+        }
+      ]
+    }
+  ],
+  "f4": {
+    "note": "Assembly worker F4, 2026-12-05. No new capture: the run had no page or application; see films-f4-assembly.md for what a capture would need.",
+    "derived": {
+      "raw/02-06-rector-passes.txt": "cat raw/02 03 04 05 06",
+      "raw/10-12c-fractor-passes.txt": "cat raw/10 11 12 12b 12c",
+      "raw/31-35-33-34-scanner-phpstan.txt": "cat raw/31 35 33 34"
+    },
+    "pictures": {
+      "png-hd/*.png": "footage/_tools/capture-hd.mjs --film=skills-code-migration (pages/ at 2.5 device px)"
+    },
+    "reruns": {
+      "raw/f4/31-35-33-34-rerun.txt": "cat raw/f4/31-35-scanner-rerun.txt raw/f4/33-34-phpstan-rerun.txt; scanner from ~/projects/film-runs/skills-code-migration on powermail_cond-197bead and powermail_cond (2600d43); PHPStan in tools-v14 on powermail_cond-f20e356 (git archive f20e356, after Rector and Fractor: 14 errors; F2 had 12) and on powermail_cond (No errors)",
+      "raw/f4/20-batch-inventory-rerun.txt": "in batch-fe94513 (git archive fe94513 of the monorepo, before the batch)",
+      "raw/f4/23-batch-log-rerun.txt": "git log in the monorepo",
+      "recorder": "footage/skills-code-migration/capture/rec-f4.sh (prints the exact command string it runs)"
+    },
+    "round3": {
+      "subject": "in2code/instagram 13.0.1 (github.com/in2code-de/instagram at 10d5fe3, GPL-2.0-or-later, TYPO3 ^12.4 || ^13.4), scratch clone ~/projects/film-runs/skills-code-migration-2/instagram, branch film/v14 (commits 2f3da3d Rector, d5a205e Fractor, f29a91f and 216e7c4 by hand); origin removed, nothing pushed",
+      "considered": {
+        "jweiland/glossary2 7.1.0": "probed (raw/r3/probe-glossary2/): scanner 12 strong, Rector 16 files, but Fractor changed formatting only; rejected",
+        "in2code/in2faq 13.0.0, o-ba/custom_dashboard_widgets 1.3.0, t3/scroll 2.1.0, kitzberger/rte-ckeditor-dl 2.1.0": "Fractor probe: formatting only",
+        "in2code/instagram 13.0.1": "chosen: Fractor rules MigrateRequiredFlagFlexForm and MigrateEvalIntAndDouble2ToTypeNumberFlexForm, Rector 21 files, scanner 10 strong, a removed PageLayoutView hook neither tool migrates"
+      },
+      "skills": "github.com/dirnbauer/typo3-skills, branch fixes-2026-12 at 6095a84 (release 1.1.0 prepared in 785f276), cloned read-only from ~/projects/skill-fixes/typo3-skills to ~/projects/film-runs/_skills-f4: typo3-upgrade-run (scanner, 3da433d), typo3-rector (47658a0), typo3-fractor (71be102)",
+      "raw": {
+        "raw/r3/01-scanner-before.txt": "10 strong, 4 weak, 1 FALSE+",
+        "raw/r3/02-rector.txt, 02b-rector.diff": "21 files, 1 file, Rector is done",
+        "raw/r3/03-fractor.txt, 03b-fractor.diff": "FlexForm; two format-only files skipped as the skill says",
+        "raw/r3/04-scanner-after-tools.txt": "6 strong",
+        "raw/r3/09-hand-fix.diff": "preview renderer, registerPlugin() with the FlexForm, view factory, constraints",
+        "raw/r3/07-scanner-after-hand-fix.txt": "0 strong, 1 weak, 1 FALSE+",
+        "raw/r3/05-site14.txt, 06-content.txt, 08-installed.txt": "scratch TYPO3 14.3.12 (DDEV film-code-migration, removed), the extension installed, one plugin element, frontend 200"
+      },
+      "pictures": {
+        "shots-hd/r3-page-module-tall.png": "page module, 1100 x 1100 CSS px at 3 device px (capture/jobs-r3-tall.json)",
+        "shots-hd/r3-edit-plugin-tall.png": "the element form, Plugin tab, same job",
+        "shots-hd/r3-page-module-first-try-error.png": "first look: the preview renderer crashed (getRecord() is a Record object in 14.3); fixed in 216e7c4; not in the film"
+      },
+      "notes": "Rector withPhpSets() without arguments read the tool project, not the extension: first attempt (php84 rules) kept in raw/r3/probe-glossary2/02a; set php82: true"
+    }
+  }
+}

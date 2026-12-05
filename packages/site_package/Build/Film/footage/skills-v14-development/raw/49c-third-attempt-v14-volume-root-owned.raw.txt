@@ -1,0 +1,112 @@
+$ ddev start
+Container ddev-film-skills-v14-development-db Created 
+ddev-router already running, pushing new config...
+📋 Git info updated: Branch=master, Commit=657794d, PR=unknown
+Restarted film-skills-v14-development
+Your project can be reached at https://film-skills-v14-development.ddev.site
+See 'ddev describe' for alternate URLs.
+[ddev start: 8 s]
+$ ddev install-v14
+/mnt/ddev_config/commands/web/install-v14: line 11: /var/www/html/v14/composer.json: Permission denied
+
+In BaseConfigCommand.php line 79:
+                                                                   
+  File "./composer.json" cannot be found in the current directory  
+                                                                   
+
+config [-g|--global] [-e|--editor] [-a|--auth] [--unset] [-l|--list] [-f|--file FILE] [--absolute] [-j|--json] [-m|--merge] [--append] [--source] [--] [<setting-key> [<setting-value>...]]
+
+
+In BaseConfigCommand.php line 79:
+                                                                   
+  File "./composer.json" cannot be found in the current directory  
+                                                                   
+
+config [-g|--global] [-e|--editor] [-a|--auth] [--unset] [-l|--list] [-f|--file FILE] [--absolute] [-j|--json] [-m|--merge] [--append] [--source] [--] [<setting-key> [<setting-value>...]]
+
+
+In BaseConfigCommand.php line 79:
+                                                                   
+  File "./composer.json" cannot be found in the current directory  
+                                                                   
+
+config [-g|--global] [-e|--editor] [-a|--auth] [--unset] [-l|--list] [-f|--file FILE] [--absolute] [-j|--json] [-m|--merge] [--append] [--source] [--] [<setting-key> [<setting-value>...]]
+
+
+In BaseConfigCommand.php line 79:
+                                                                   
+  File "./composer.json" cannot be found in the current directory  
+                                                                   
+
+config [-g|--global] [-e|--editor] [-a|--auth] [--unset] [-l|--list] [-f|--file FILE] [--absolute] [-j|--json] [-m|--merge] [--append] [--source] [--] [<setting-key> [<setting-value>...]]
+
+
+In RequireCommand.php line 144:
+                                                                               
+  file_put_contents(./composer.json): Failed to open stream: Permission denie  
+  d                                                                            
+                                                                               
+
+require [--dev] [--dry-run] [--prefer-source] [--prefer-dist] [--prefer-install PREFER-INSTALL] [--fixed] [--no-suggest] [--no-progress] [--no-update] [--no-install] [--no-audit] [--audit-format AUDIT-FORMAT] [--no-security-blocking] [--no-blocking] [--no-cooldown] [--update-no-dev] [-w|--update-with-dependencies] [-W|--update-with-all-dependencies] [--with-dependencies] [--with-all-dependencies] [--ignore-platform-req IGNORE-PLATFORM-REQ] [--ignore-platform-reqs] [--prefer-stable] [--prefer-lowest] [-m|--minimal-changes] [--sort-packages] [-o|--optimize-autoloader] [-a|--classmap-authoritative] [--apcu-autoloader] [--apcu-autoloader-prefix APCU-AUTOLOADER-PREFIX] [--] [<packages>...]
+
+
+In RequireCommand.php line 144:
+                                                                               
+  file_put_contents(./composer.json): Failed to open stream: Permission denie  
+  d                                                                            
+                                                                               
+
+require [--dev] [--dry-run] [--prefer-source] [--prefer-dist] [--prefer-install PREFER-INSTALL] [--fixed] [--no-suggest] [--no-progress] [--no-update] [--no-install] [--no-audit] [--audit-format AUDIT-FORMAT] [--no-security-blocking] [--no-blocking] [--no-cooldown] [--update-no-dev] [-w|--update-with-dependencies] [-W|--update-with-all-dependencies] [--with-dependencies] [--with-all-dependencies] [--ignore-platform-req IGNORE-PLATFORM-REQ] [--ignore-platform-reqs] [--prefer-stable] [--prefer-lowest] [-m|--minimal-changes] [--sort-packages] [-o|--optimize-autoloader] [-a|--classmap-authoritative] [--apcu-autoloader] [--apcu-autoloader-prefix APCU-AUTOLOADER-PREFIX] [--] [<packages>...]
+
+
+In RequireCommand.php line 144:
+                                                                               
+  file_put_contents(./composer.json): Failed to open stream: Permission denie  
+  d                                                                            
+                                                                               
+
+require [--dev] [--dry-run] [--prefer-source] [--prefer-dist] [--prefer-install PREFER-INSTALL] [--fixed] [--no-suggest] [--no-progress] [--no-update] [--no-install] [--no-audit] [--audit-format AUDIT-FORMAT] [--no-security-blocking] [--no-blocking] [--no-cooldown] [--update-no-dev] [-w|--update-with-dependencies] [-W|--update-with-all-dependencies] [--with-dependencies] [--with-all-dependencies] [--ignore-platform-req IGNORE-PLATFORM-REQ] [--ignore-platform-reqs] [--prefer-stable] [--prefer-lowest] [-m|--minimal-changes] [--sort-packages] [-o|--optimize-autoloader] [-a|--classmap-authoritative] [--apcu-autoloader] [--apcu-autoloader-prefix APCU-AUTOLOADER-PREFIX] [--] [<packages>...]
+
+
+In RequireCommand.php line 144:
+                                                                               
+  file_put_contents(./composer.json): Failed to open stream: Permission denie  
+  d                                                                            
+                                                                               
+
+require [--dev] [--dry-run] [--prefer-source] [--prefer-dist] [--prefer-install PREFER-INSTALL] [--fixed] [--no-suggest] [--no-progress] [--no-update] [--no-install] [--no-audit] [--audit-format AUDIT-FORMAT] [--no-security-blocking] [--no-blocking] [--no-cooldown] [--update-no-dev] [-w|--update-with-dependencies] [-W|--update-with-all-dependencies] [--with-dependencies] [--with-all-dependencies] [--ignore-platform-req IGNORE-PLATFORM-REQ] [--ignore-platform-reqs] [--prefer-stable] [--prefer-lowest] [-m|--minimal-changes] [--sort-packages] [-o|--optimize-autoloader] [-a|--classmap-authoritative] [--apcu-autoloader] [--apcu-autoloader-prefix APCU-AUTOLOADER-PREFIX] [--] [<packages>...]
+
+/mnt/ddev_config/commands/web/install-v14: line 26: vendor/bin/typo3: No such file or directory
+/mnt/ddev_config/commands/web/install-v14: line 28: vendor/bin/typo3: No such file or directory
+/mnt/ddev_config/commands/web/install-v14: line 29: vendor/bin/typo3: No such file or directory
+/mnt/ddev_config/commands/web/install-v14: line 30: vendor/bin/typo3: No such file or directory
+/mnt/ddev_config/commands/web/install-v14: line 31: vendor/bin/typo3: No such file or directory
+mkdir: cannot create directory ‘/var/www/html/v14/config’: Permission denied
+/mnt/ddev_config/commands/web/install-v14: line 34: /var/www/html/v14/config/system/additional.php: No such file or directory
+/mnt/ddev_config/commands/web/install-v14: line 35: /var/www/html/v14/config/system/additional.php: No such file or directory
+/mnt/ddev_config/commands/web/install-v14: line 36: /var/www/html/v14/config/system/additional.php: No such file or directory
+/mnt/ddev_config/commands/web/install-v14: line 37: vendor/bin/typo3: No such file or directory
+/mnt/ddev_config/commands/web/install-v14: line 38: vendor/bin/typo3: No such file or directory
+/mnt/ddev_config/commands/web/install-v14: line 39: vendor/bin/typo3: No such file or directory
+/mnt/ddev_config/commands/web/install-v14: line 40: vendor/bin/typo3: No such file or directory
+/mnt/ddev_config/commands/web/install-v14: line 41: vendor/bin/typo3: No such file or directory
+sed: can't read /var/www/html/v14/config/system/settings.php: No such file or directory
+/mnt/ddev_config/commands/web/install-v14: line 45: vendor/bin/typo3: No such file or directory
+/mnt/ddev_config/commands/web/install-v14: line 60: vendor/bin/typo3: No such file or directory
+📐 Styleguide demo content generated
+/mnt/ddev_config/commands/web/install-v14: line 63: vendor/bin/typo3: No such file or directory
+
+✅ TYPO3 v14 (v14.3 LTS) installation complete!
+📦 Your extension is activated and ready to use
+📐 TYPO3 Styleguide is available for UI pattern reference
+📦 Introduction Package installed with demo content
+🆕 v14 highlights: Camino theme (site-set opt-in), Context Panel, redesigned DocHeader, Fluid 5, Extbase #[Authorize]/#[RateLimit]
+exit=0
+[install-v14: 1 s]
+$ curl -s -o /dev/null -w "%{http_code}" https://v14.film-skills-v14-development.ddev.site/typo3/login
+404
+$ curl -s -o /dev/null -w "%{http_code}" https://v14.film-skills-v14-development.ddev.site/
+404
+$ ddev exec -d /var/www/html/v14 vendor/bin/typo3 --version
+bash: line 1: vendor/bin/typo3: No such file or directory
+Failed to execute command `vendor/bin/typo3 --version`: exit status 127

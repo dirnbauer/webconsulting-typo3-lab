@@ -1,0 +1,14 @@
+$ git show --format="%h %s" 5da04ee -- config/sites/introduction/config.yaml
+5da04ee Site set bootstrap-package/full instead of the root template's static include (on 13.4)
+
+diff --git a/config/sites/introduction/config.yaml b/config/sites/introduction/config.yaml
+index f1959bc..0f61c1d 100644
+--- a/config/sites/introduction/config.yaml
++++ b/config/sites/introduction/config.yaml
+@@ -42,3 +42,5 @@ languages:
+     flag: de
+ rootPageId: 4
+ websiteTitle: 'TYPO3 Introduction Package'
++dependencies:
++  - bootstrap-package/full
+exit=0

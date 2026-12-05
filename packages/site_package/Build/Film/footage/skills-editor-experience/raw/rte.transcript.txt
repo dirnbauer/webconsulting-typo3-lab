@@ -1,0 +1,56 @@
+# 2026-12-05T14:36:10+01:00 the record form threw CanNotResolvePublicResourceException #1758098512 for EXT:film_site/Resources/Public/JavaScript/ (the importmap entry): the package's public folder was not published
+$ ddev composer dump-autoload
+Publishing assets from extensions…
+done.
+Generating autoload files
+Generating class alias map file
+Generated autoload files
+$ ddev exec vendor/bin/typo3 asset:publish
+Publishing assets from extensions…
+done.
+# first save inserted '2026-12-05 13:36' at 14:36 local time: the plugin used toISOString() (UTC). Fixed to local time; the editor was used again
+$ ddev mysql -e "SELECT uid, bodytext FROM tt_content WHERE uid=1"
+uid	bodytext
+1	<p>This website is made with <a href="https://typo3.org" target="_blank">TYPO3</a>. Updated: 2026-12-05 13:36 Updated: 2026-12-05 14:37</p>
+$ bash ~/projects/film-runs/_skills-f1/skills/typo3-ckeditor5/scripts/verify-ckeditor5.sh packages/film_site
+=== CKEditor 5 TYPO3 Integration Verification ===
+Extension: packages/film_site
+
+=== Checking RTE Configuration ===
+✅ Found        1 RTE YAML configuration file(s)
+   Checking: Film.yaml
+   ✅ Has 'editor' configuration
+   ⚠️  Missing 'processing' section (HTML sanitization)
+   ✅ Has toolbar configuration
+   ✅ Has module imports configured
+
+=== Checking CKEditor 5 Plugins ===
+✅ Found CKEditor JavaScript directory: packages/film_site/Resources/Public/JavaScript/Ckeditor
+✅ Found        1 JavaScript file(s)
+   Checking: timestamp.js
+   ✅ Uses ES module imports
+   ✅ Uses CKEditor 5 Plugin class
+   ✅ Has exports
+
+=== Checking CKEditor 5 Stylesheets ===
+ℹ️  No CKEditor CSS directory found (optional)
+
+=== Checking Plugin Registration ===
+✅ RTE preset registration found
+ℹ️  No CKEditor 5 plugin registration in ext_localconf.php
+
+=== Checking TCA RTE Configuration ===
+ℹ️  No TCA directory found
+
+=== Migration Check (CKEditor 4 Remnants) ===
+✅ No CKEditor 4 patterns detected
+
+=== Processing Configuration Check ===
+
+=== Documentation Check ===
+⚠️  No README.md or Documentation/Index.rst found
+
+=== Summary ===
+Errors: 0
+Warnings: 2
+✅ Verification PASSED

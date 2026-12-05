@@ -1,0 +1,11 @@
+$ ddev composer show typo3/cms-core | grep versions; ddev exec php --version | head -1
+versions : * v13.4.40
+PHP 8.3.32 (cli) (built: Jul  8 2026 19:10:51) (NTS)
+
+$ jq -r '(.packages[]?, .["packages-dev"][]?) | select(.type == "typo3-cms-extension") | .name' composer.lock | sort
+bk2k/bootstrap-package 15.0.4
+typo3/cms-introduction 4.7.0
+
+$ ls package.json vite.config.* webpack.config.* 2>/dev/null; find config/sites -name config.yaml
+(eval):1: no matches found: vite.config.*
+config/sites/introduction/config.yaml

@@ -1,0 +1,39 @@
+> typo3-wcag22-aa-a11y-tooling@1.0.0 a11y:discover
+> node scripts/discover-urls.mjs --config .a11y/a11y.config.yml
+Discovered 5 URLs -> .a11y/url-inventory.json
+> typo3-wcag22-aa-a11y-tooling@1.0.0 a11y:templates
+> node scripts/check-templates.mjs --config .a11y/a11y.config.yml
+Template/static findings: 127 -> .a11y/template-lint.md
+> typo3-wcag22-aa-a11y-tooling@1.0.0 a11y:test
+> playwright test tests/accessibility.spec.js
+Running 5 tests using 1 worker
+  ✘  1 [chromium-desktop] › tests/accessibility.spec.js:42:3 › WCAG 2.2 AA automated scan: / (1.0m)
+  ✓  2 [chromium-desktop] › tests/accessibility.spec.js:42:3 › WCAG 2.2 AA automated scan: /resources/ (11.4s)
+  ✓  3 [chromium-desktop] › tests/accessibility.spec.js:42:3 › WCAG 2.2 AA automated scan: /ai/agentic-skills/ (13.2s)
+  ✓  4 [chromium-desktop] › tests/accessibility.spec.js:42:3 › WCAG 2.2 AA automated scan: /content-types/content-editorial/ (14.9s)
+  ✓  5 [chromium-desktop] › tests/accessibility.spec.js:42:3 › WCAG 2.2 AA automated scan: /content-types/navigation-wayfinding/ (15.4s)
+    Test timeout of 60000ms exceeded.
+    Error: keyboard.press: Target page, context or browser has been closed
+       at helpers/browser-checks.js:62
+      60 |   const seen = new Set();
+      61 |   for (let i = 0; i < 35; i++) {
+    > 62 |     await page.keyboard.press('Tab');
+         |                         ^
+      63 |     const active = await page.evaluate(() => {
+      64 |       const el = document.activeElement;
+      65 |       if (!el) return null;
+        at keyboardSmoke (~/projects/film-runs/skills-accessibility/scan/tests/helpers/browser-checks.js:62:25)
+        at ~/projects/film-runs/skills-accessibility/scan/tests/accessibility.spec.js:54:28
+    test-results/accessibility-WCAG-2-2-AA-automated-scan--chromium-desktop/test-failed-1.png
+    Error Context: test-results/accessibility-WCAG-2-2-AA-automated-scan--chromium-desktop/error-context.md
+    Usage:
+  1 failed
+  4 passed (2.0m)
+exit=1
+> typo3-wcag22-aa-a11y-tooling@1.0.0 a11y:report
+> node scripts/generate-report.mjs --config .a11y/a11y.config.yml
+Report written: .a11y/report.md (0 axe issue types)
+> typo3-wcag22-aa-a11y-tooling@1.0.0 a11y:statement
+> node scripts/generate-statement.mjs --config .a11y/a11y.config.yml
+Statement draft written: .a11y/accessibility-statement-draft.de.md
+exit=0

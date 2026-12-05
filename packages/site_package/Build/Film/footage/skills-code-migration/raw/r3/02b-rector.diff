@@ -1,0 +1,581 @@
+diff --git a/Classes/Command/ImportFeedCommand.php b/Classes/Command/ImportFeedCommand.php
+index d2f6712..6e2c41b 100644
+--- a/Classes/Command/ImportFeedCommand.php
++++ b/Classes/Command/ImportFeedCommand.php
+@@ -2,6 +2,7 @@
+ declare(strict_types=1);
+ namespace In2code\Instagram\Command;
+ 
++use Exception;
+ use In2code\Instagram\Domain\Repository\FeedRepository;
+ use In2code\Instagram\Domain\Service\PrepareFeed;
+ use In2code\Instagram\Domain\Service\NotificationMail;
+@@ -72,7 +73,7 @@ class ImportFeedCommand extends Command
+                 count($feed['data']) . ' stories from ' . $input->getArgument('username') . ' stored into database'
+             );
+             return 0;
+-        } catch (\Exception $exception) {
++        } catch (Exception $exception) {
+             $output->writeln('Feed could not be fetched from Instagram');
+             $output->writeln('Reason: ' . $exception->getMessage());
+             if ($input->getArgument('receivers') !== '') {
+diff --git a/Classes/Domain/Repository/TokenRepository.php b/Classes/Domain/Repository/TokenRepository.php
+index 105cb1e..0e9fbaa 100644
+--- a/Classes/Domain/Repository/TokenRepository.php
++++ b/Classes/Domain/Repository/TokenRepository.php
+@@ -2,6 +2,7 @@
+ declare(strict_types=1);
+ namespace In2code\Instagram\Domain\Repository;
+ 
++use Exception;
+ use In2code\Instagram\Exception\ConfigurationException;
+ use In2code\Instagram\Utility\DatabaseUtility;
+ use In2code\Instagram\Utility\DateUtility;
+@@ -53,7 +54,7 @@ class TokenRepository
+      * @param string $userId Must be string because of it's size
+      * @return void
+      * @throws ConfigurationException
+-     * @throws \Exception
++     * @throws Exception
+      */
+     public function updateToken(string $username, string $token, int $expires, $userId = '0'): void
+     {
+diff --git a/Classes/Domain/Service/NotificationMail.php b/Classes/Domain/Service/NotificationMail.php
+index b06e9a8..b9ee634 100644
+--- a/Classes/Domain/Service/NotificationMail.php
++++ b/Classes/Domain/Service/NotificationMail.php
+@@ -2,6 +2,7 @@
+ declare(strict_types=1);
+ namespace In2code\Instagram\Domain\Service;
+ 
++use Exception;
+ use TYPO3\CMS\Core\Mail\FluidEmail;
+ use TYPO3\CMS\Core\Mail\Mailer;
+ use TYPO3\CMS\Core\Utility\GeneralUtility;
+@@ -14,10 +15,10 @@ class NotificationMail
+     /**
+      * @param string $receiverEmails
+      * @param array $arguments
+-     * @param \Exception $exception
++     * @param Exception $exception
+      * @return void
+      */
+-    public function send(string $receiverEmails, array $arguments, \Exception $exception): void
++    public function send(string $receiverEmails, array $arguments, Exception $exception): void
+     {
+         foreach (GeneralUtility::trimExplode(',', $receiverEmails, true) as $email) {
+             if (GeneralUtility::validEmail($email)) {
+@@ -29,10 +30,10 @@ class NotificationMail
+     /**
+      * @param string $email
+      * @param array $arguments
+-     * @param \Exception $exception
++     * @param Exception $exception
+      * @return void
+      */
+-    protected function sendEmail(string $email, array $arguments, \Exception $exception): void
++    protected function sendEmail(string $email, array $arguments, Exception $exception): void
+     {
+         $message = 'Message: ' . $exception->getMessage() . ' (' . $exception->getCode() . ') / ';
+         $message .= 'Arguments: ' . print_r($arguments, true);
+diff --git a/Classes/Domain/Service/PrepareFeed.php b/Classes/Domain/Service/PrepareFeed.php
+index c474946..87ef246 100644
+--- a/Classes/Domain/Service/PrepareFeed.php
++++ b/Classes/Domain/Service/PrepareFeed.php
+@@ -2,6 +2,7 @@
+ declare(strict_types=1);
+ namespace In2code\Instagram\Domain\Service;
+ 
++use Exception;
+ use In2code\Instagram\Domain\Repository\InstagramRepository;
+ use In2code\Instagram\Exception\ApiConnectionException;
+ use In2code\Instagram\Utility\FileUtility;
+@@ -88,7 +89,7 @@ class PrepareFeed
+             } else {
+                 throw new ApiConnectionException('Image could not be fetched from ' . $url, 1615759345);
+             }
+-        } catch (\Exception $exception) {
++        } catch (Exception $exception) {
+             throw new ApiConnectionException($exception->getMessage(), 1615759354);
+         }
+         return $content;
+diff --git a/Classes/Exception/ApiConnectionException.php b/Classes/Exception/ApiConnectionException.php
+index 0a4a66c..0322be5 100644
+--- a/Classes/Exception/ApiConnectionException.php
++++ b/Classes/Exception/ApiConnectionException.php
+@@ -2,9 +2,11 @@
+ declare(strict_types=1);
+ namespace In2code\Instagram\Exception;
+ 
++use Exception;
++
+ /**
+  * Class ApiConnectionException
+  */
+-class ApiConnectionException extends \Exception
++class ApiConnectionException extends Exception
+ {
+ }
+diff --git a/Classes/Exception/ConfigurationException.php b/Classes/Exception/ConfigurationException.php
+index 67771e9..87a9dfd 100644
+--- a/Classes/Exception/ConfigurationException.php
++++ b/Classes/Exception/ConfigurationException.php
+@@ -2,9 +2,11 @@
+ declare(strict_types=1);
+ namespace In2code\Instagram\Exception;
+ 
++use Exception;
++
+ /**
+  * Class ConfigurationException
+  */
+-class ConfigurationException extends \Exception
++class ConfigurationException extends Exception
+ {
+ }
+diff --git a/Classes/Hooks/PageLayoutView/AbstractPreviewRenderer.php b/Classes/Hooks/PageLayoutView/AbstractPreviewRenderer.php
+index d6a91f6..7c4f007 100644
+--- a/Classes/Hooks/PageLayoutView/AbstractPreviewRenderer.php
++++ b/Classes/Hooks/PageLayoutView/AbstractPreviewRenderer.php
+@@ -94,7 +94,7 @@ abstract class AbstractPreviewRenderer implements PageLayoutViewDrawItemHookInte
+     protected function getBodytext(): string
+     {
+         $standaloneView = GeneralUtility::makeInstance(StandaloneView::class);
+-        $standaloneView->setTemplatePathAndFilename($this->getTemplateFile());
++        $standaloneView->getRenderingContext()->getTemplatePaths()->setTemplatePathAndFilename($this->getTemplateFile());
+         $standaloneView->assignMultiple($this->getAssignmentsForTemplate() + [
+             'data' => $this->data,
+             'flexForm' => $this->getFlexForm()
+diff --git a/Classes/Tca/GetToken.php b/Classes/Tca/GetToken.php
+index 4ced00f..82d6482 100644
+--- a/Classes/Tca/GetToken.php
++++ b/Classes/Tca/GetToken.php
+@@ -2,6 +2,7 @@
+ declare(strict_types=1);
+ namespace In2code\Instagram\Tca;
+ 
++use DateTime;
+ use In2code\Instagram\Domain\Repository\TokenRepository;
+ use In2code\Instagram\Utility\ArrayUtility;
+ use TYPO3\CMS\Backend\Form\Element\AbstractFormElement;
+@@ -68,7 +69,7 @@ class GetToken extends AbstractFormElement
+     {
+         /** @var StandaloneView $standaloneView */
+         $standaloneView = GeneralUtility::makeInstance(StandaloneView::class);
+-        $standaloneView->setTemplatePathAndFilename(GeneralUtility::getFileAbsFileName($this->template));
++        $standaloneView->getRenderingContext()->getTemplatePaths()->setTemplatePathAndFilename(GeneralUtility::getFileAbsFileName($this->template));
+         $standaloneView->assignMultiple([
+             'fields' => ArrayUtility::cleanFlexFormArray($this->data['flexFormRowData']),
+             'isReadyToGetToken' => $this->isReadyToGetToken(),
+@@ -86,7 +87,7 @@ class GetToken extends AbstractFormElement
+      */
+     protected function getDaysUntilExpiration(): int
+     {
+-        return (int)$this->getTokenExpireDate()->diff(new \DateTime())->format('%a');
++        return (int)$this->getTokenExpireDate()->diff(new DateTime())->format('%a');
+     }
+ 
+     /**
+@@ -110,16 +111,16 @@ class GetToken extends AbstractFormElement
+     }
+ 
+     /**
+-     * @return \DateTime
++     * @return DateTime
+      */
+-    protected function getTokenExpireDate(): \DateTime
++    protected function getTokenExpireDate(): DateTime
+     {
+         $token = $this->getToken();
+         $expireDate = 0;
+         if (array_key_exists('expire_date', $token)) {
+             $expireDate = $token['expire_date'];
+         }
+-        return \DateTime::createFromFormat('U', (string)$expireDate);
++        return DateTime::createFromFormat('U', (string)$expireDate);
+     }
+ 
+     /**
+diff --git a/Classes/Updates/In2codeInstagramCTypeMigration.php b/Classes/Updates/In2codeInstagramCTypeMigration.php
+new file mode 100644
+index 0000000..df4e5c4
+--- /dev/null
++++ b/Classes/Updates/In2codeInstagramCTypeMigration.php
+@@ -0,0 +1,41 @@
++<?php
++
++declare(strict_types=1);
++
++namespace In2code\Instagram\Updates;
++
++use TYPO3\CMS\Core\Attribute\UpgradeWizard;
++use TYPO3\CMS\Core\Upgrades\AbstractListTypeToCTypeUpdate;
++
++#[UpgradeWizard('in2codeInstagramCTypeMigration')]
++final class In2codeInstagramCTypeMigration extends AbstractListTypeToCTypeUpdate
++{
++    public function getTitle(): string
++    {
++        return 'Migrate "In2code Instagram" plugins to content elements.';
++    }
++
++    public function getDescription(): string
++    {
++        return 'The "In2code Instagram" plugins are now registered as content element. Update migrates existing records and backend user permissions.';
++    }
++
++    /**
++     * This must return an array containing the "list_type" to "CType" mapping
++     *
++     *  Example:
++     *
++     *  [
++     *      'pi_plugin1' => 'pi_plugin1',
++     *      'pi_plugin2' => 'new_content_element',
++     *  ]
++     *
++     * @return array<string, string>
++     */
++    protected function getListTypeToCTypeMapping(): array
++    {
++        return [
++            // TODO: Add this mapping yourself!
++        ];
++    }
++}
+diff --git a/Classes/Utility/BackendUtility.php b/Classes/Utility/BackendUtility.php
+index ca4c3af..b427e23 100644
+--- a/Classes/Utility/BackendUtility.php
++++ b/Classes/Utility/BackendUtility.php
+@@ -62,8 +62,8 @@ class BackendUtility
+     protected static function getModuleName(): string
+     {
+         $moduleName = 'record_edit';
+-        if (GeneralUtility::_GET('route') !== null) {
+-            $routePath = (string)GeneralUtility::_GET('route');
++        if (($GLOBALS['TYPO3_REQUEST']->getQueryParams()['route'] ?? null) !== null) {
++            $routePath = (string)($GLOBALS['TYPO3_REQUEST']->getQueryParams()['route'] ?? null);
+             $router = GeneralUtility::makeInstance(Router::class);
+             try {
+                 $route = $router->match($routePath);
+@@ -84,7 +84,7 @@ class BackendUtility
+     public static function getCurrentParameters(array $getParameters = []): array
+     {
+         if (empty($getParameters)) {
+-            $getParameters = GeneralUtility::_GET();
++            $getParameters = $GLOBALS['TYPO3_REQUEST']->getQueryParams();
+         }
+         $parameters = [];
+         $ignoreKeys = [
+diff --git a/Classes/Utility/DateUtility.php b/Classes/Utility/DateUtility.php
+index 8edcdeb..519bd90 100644
+--- a/Classes/Utility/DateUtility.php
++++ b/Classes/Utility/DateUtility.php
+@@ -2,6 +2,10 @@
+ declare(strict_types=1);
+ namespace In2code\Instagram\Utility;
+ 
++use DateTime;
++use DateInterval;
++use Exception;
++
+ /**
+  * Class DateUtility
+  */
+@@ -9,13 +13,13 @@ class DateUtility
+ {
+     /**
+      * @param int $expire
+-     * @return \DateTime
+-     * @throws \Exception
++     * @return DateTime
++     * @throws Exception
+      */
+-    public static function getExpireDateByExpireSeconds(int $expire): \DateTime
++    public static function getExpireDateByExpireSeconds(int $expire): DateTime
+     {
+-        $date = new \DateTime();
+-        $date->add(new \DateInterval('PT' . $expire . 'S'));
++        $date = new DateTime();
++        $date->add(new DateInterval('PT' . $expire . 'S'));
+         return $date;
+     }
+ }
+diff --git a/Classes/Utility/FileUtility.php b/Classes/Utility/FileUtility.php
+index 75cb80f..cac3773 100644
+--- a/Classes/Utility/FileUtility.php
++++ b/Classes/Utility/FileUtility.php
+@@ -2,6 +2,8 @@
+ declare(strict_types=1);
+ namespace In2code\Instagram\Utility;
+ 
++use Exception;
++use UnexpectedValueException;
+ use TYPO3\CMS\Core\Utility\GeneralUtility;
+ 
+ /**
+@@ -18,8 +20,8 @@ class FileUtility
+         if (!is_dir($path)) {
+             try {
+                 GeneralUtility::mkdir_deep($path);
+-            } catch (\Exception $exception) {
+-                throw new \UnexpectedValueException('Folder ' . $path . ' could not be created', 1549533300);
++            } catch (Exception) {
++                throw new UnexpectedValueException('Folder ' . $path . ' could not be created', 1549533300);
+             }
+         }
+     }
+diff --git a/Classes/ViewHelpers/Backend/CatchViewHelper.php b/Classes/ViewHelpers/Backend/CatchViewHelper.php
+index 74c819c..d6d01da 100644
+--- a/Classes/ViewHelpers/Backend/CatchViewHelper.php
++++ b/Classes/ViewHelpers/Backend/CatchViewHelper.php
+@@ -2,6 +2,7 @@
+ declare(strict_types=1);
+ namespace In2code\Instagram\ViewHelpers\Backend;
+ 
++use Exception;
+ use TYPO3Fluid\Fluid\Core\ViewHelper\AbstractViewHelper;
+ 
+ /**
+@@ -22,7 +23,7 @@ class CatchViewHelper extends AbstractViewHelper
+     {
+         try {
+             return $this->renderChildren();
+-        } catch (\Exception $exception) {
++        } catch (Exception $exception) {
+             $string = '<div class="alert alert-danger" role="alert">';
+             $string .= $exception->getMessage();
+             $string .= ' (' . $exception->getCode() . ')';
+diff --git a/Classes/ViewHelpers/Backend/EditLinkViewHelper.php b/Classes/ViewHelpers/Backend/EditLinkViewHelper.php
+index 8a89277..9712290 100644
+--- a/Classes/ViewHelpers/Backend/EditLinkViewHelper.php
++++ b/Classes/ViewHelpers/Backend/EditLinkViewHelper.php
+@@ -20,7 +20,7 @@ class EditLinkViewHelper extends AbstractViewHelper
+     /**
+      * @return void
+      */
+-    public function initializeArguments()
++    public function initializeArguments(): void
+     {
+         parent::initializeArguments();
+         $this->registerArgument('identifier', 'int', 'Identifier', true);
+diff --git a/Classes/ViewHelpers/Backend/GetFeedViewHelper.php b/Classes/ViewHelpers/Backend/GetFeedViewHelper.php
+index 5a6598f..859d0cd 100644
+--- a/Classes/ViewHelpers/Backend/GetFeedViewHelper.php
++++ b/Classes/ViewHelpers/Backend/GetFeedViewHelper.php
+@@ -15,7 +15,7 @@ class GetFeedViewHelper extends AbstractViewHelper
+     /**
+      * @return void
+      */
+-    public function initializeArguments()
++    public function initializeArguments(): void
+     {
+         parent::initializeArguments();
+         $this->registerArgument('flexForm', 'array', 'tt_content.pi_flexform as array', true);
+diff --git a/Classes/ViewHelpers/IsLocalImageExistingViewHelper.php b/Classes/ViewHelpers/IsLocalImageExistingViewHelper.php
+index 2743c65..e7904b4 100644
+--- a/Classes/ViewHelpers/IsLocalImageExistingViewHelper.php
++++ b/Classes/ViewHelpers/IsLocalImageExistingViewHelper.php
+@@ -2,6 +2,8 @@
+ declare(strict_types=1);
+ namespace In2code\Instagram\ViewHelpers;
+ 
++use TYPO3Fluid\Fluid\Core\Rendering\RenderingContextInterface;
++use Exception;
+ use TYPO3\CMS\Core\Utility\GeneralUtility;
+ use TYPO3Fluid\Fluid\Core\ViewHelper\AbstractConditionViewHelper;
+ 
+@@ -19,7 +21,7 @@ class IsLocalImageExistingViewHelper extends AbstractConditionViewHelper
+     /**
+      * Initializes the arguments
+      */
+-    public function initializeArguments()
++    public function initializeArguments(): void
+     {
+         parent::initializeArguments();
+         $this->registerArgument('id', 'int', 'post identifier', true);
+@@ -28,9 +30,9 @@ class IsLocalImageExistingViewHelper extends AbstractConditionViewHelper
+     /**
+      * @param null $arguments
+      * @return bool
+-     * @throws \Exception
++     * @throws Exception
+      */
+-    protected static function evaluateCondition(?array $arguments = null): bool
++    public static function verdict(array $arguments, RenderingContextInterface $renderingContext): bool
+     {
+         $file = GeneralUtility::getFileAbsFileName(self::$imageFolder) . $arguments['id'] . '.jpg';
+         return is_file($file);
+diff --git a/Configuration/Commands.php b/Configuration/Commands.php
+index cc8d45f..e36f349 100644
+--- a/Configuration/Commands.php
++++ b/Configuration/Commands.php
+@@ -1,17 +1,21 @@
+ <?php
+ declare(strict_types=1);
+ 
++use In2code\Instagram\Command\ImportFeedCommand;
++use In2code\Instagram\Command\RefreshTokenCommand;
++use In2code\Instagram\Command\RemoveTokensCommand;
++
+ return [
+     'instagram:importfeed' => [
+-        'class' => \In2code\Instagram\Command\ImportFeedCommand::class,
++        'class' => ImportFeedCommand::class,
+         'schedulable' => true
+     ],
+     'instagram:refreshtoken' => [
+-        'class' => \In2code\Instagram\Command\RefreshTokenCommand::class,
++        'class' => RefreshTokenCommand::class,
+         'schedulable' => true
+     ],
+     'instagram:removetokens' => [
+-        'class' => \In2code\Instagram\Command\RemoveTokensCommand::class,
++        'class' => RemoveTokensCommand::class,
+         'schedulable' => true
+     ],
+ ];
+diff --git a/Configuration/Icons.php b/Configuration/Icons.php
+index 0024dbc..f766ea6 100644
+--- a/Configuration/Icons.php
++++ b/Configuration/Icons.php
+@@ -1,8 +1,10 @@
+ <?php
+ 
++use TYPO3\CMS\Core\Imaging\IconProvider\BitmapIconProvider;
++
+ return [
+     'extension-instagram' => [
+-        'provider' => \TYPO3\CMS\Core\Imaging\IconProvider\BitmapIconProvider::class,
++        'provider' => BitmapIconProvider::class,
+         'source' => 'EXT:instagram/Resources/Public/Icons/Extension.svg',
+     ]
+ ];
+diff --git a/Configuration/RequestMiddlewares.php b/Configuration/RequestMiddlewares.php
+index 0523730..c13330f 100644
+--- a/Configuration/RequestMiddlewares.php
++++ b/Configuration/RequestMiddlewares.php
+@@ -1,8 +1,11 @@
+ <?php
++
++use In2code\Instagram\Middleware\GetAuthenticationCode;
++
+ return [
+     'frontend' => [
+         'instagram-getauthenticationcode' => [
+-            'target' => \In2code\Instagram\Middleware\GetAuthenticationCode::class,
++            'target' => GetAuthenticationCode::class,
+             'before' => [
+                 'typo3/cms-frontend/timetracker'
+             ]
+diff --git a/Configuration/TCA/Overrides/sys_template.php b/Configuration/TCA/Overrides/sys_template.php
+index 60175f9..024461b 100644
+--- a/Configuration/TCA/Overrides/sys_template.php
++++ b/Configuration/TCA/Overrides/sys_template.php
+@@ -1,12 +1,14 @@
+ <?php
++use TYPO3\CMS\Core\Utility\ExtensionManagementUtility;
++
+ defined('TYPO3') || die();
+ 
+ /**
+  * Register Static Template
+  */
+ 
+-\TYPO3\CMS\Core\Utility\ExtensionManagementUtility::addStaticFile(
++ExtensionManagementUtility::addStaticFile(
+     'instagram',
+     'Configuration/TypoScript',
+     'Instagram'
+-);
+\ No newline at end of file
++);
+diff --git a/Configuration/TCA/Overrides/tt_content.php b/Configuration/TCA/Overrides/tt_content.php
+index 04ecfbb..c761bea 100644
+--- a/Configuration/TCA/Overrides/tt_content.php
++++ b/Configuration/TCA/Overrides/tt_content.php
+@@ -1,21 +1,20 @@
+ <?php
++use TYPO3\CMS\Extbase\Utility\ExtensionUtility;
++use TYPO3\CMS\Core\Utility\ExtensionManagementUtility;
++
+ defined('TYPO3') || die();
+ 
+ /**
+  * Register Plugins
+  */
+-\TYPO3\CMS\Extbase\Utility\ExtensionUtility::registerPlugin('instagram', 'Pi1', 'Instagram');
+-
+-/**
+- * Disable not needed fields in tt_content
+- */
+-$GLOBALS['TCA']['tt_content']['types']['list']['subtypes_excludelist']['instagram_pi1'] = 'select_key,pages,recursive';
++ExtensionUtility::registerPlugin('instagram', 'Pi1', 'Instagram');
+ 
+ /**
+  * Include Flexform
+  */
+-$GLOBALS['TCA']['tt_content']['types']['list']['subtypes_addlist']['instagram_pi1'] = 'pi_flexform';
+-\TYPO3\CMS\Core\Utility\ExtensionManagementUtility::addPiFlexFormValue(
+-    'instagram_pi1',
+-    'FILE:EXT:instagram/Configuration/FlexForms/FlexFormPi1.xml'
++ExtensionManagementUtility::addToAllTCAtypes('tt_content', '--div--;Configuration,pi_flexform,', 'instagram_pi1', 'after:subheader');
++ExtensionManagementUtility::addPiFlexFormValue(
++    '*',
++    'FILE:EXT:instagram/Configuration/FlexForms/FlexFormPi1.xml',
++    'instagram_pi1'
+ );
+diff --git a/Configuration/page.tsconfig b/Configuration/page.tsconfig
+new file mode 100644
+index 0000000..68b6028
+--- /dev/null
++++ b/Configuration/page.tsconfig
+@@ -0,0 +1 @@
++@import "EXT:instagram/Configuration/TSConfig/ContentElementWizard.typoscript"
+diff --git a/ext_localconf.php b/ext_localconf.php
+index 4c345cd..26b2ec2 100644
+--- a/ext_localconf.php
++++ b/ext_localconf.php
+@@ -1,5 +1,9 @@
+ <?php
+ 
++use TYPO3\CMS\Extbase\Utility\ExtensionUtility;
++use In2code\Instagram\Controller\ProfileController;
++use In2code\Instagram\Tca\GetToken;
++
+ if (!defined('TYPO3')) {
+     die('Access denied.');
+ }
+@@ -9,12 +13,13 @@ call_user_func(
+         /**
+          * Include Frontend Plugins
+          */
+-        \TYPO3\CMS\Extbase\Utility\ExtensionUtility::configurePlugin(
++        ExtensionUtility::configurePlugin(
+             'Instagram',
+             'Pi1',
+             [
+-                \In2code\Instagram\Controller\ProfileController::class => 'show'
+-            ]
++                ProfileController::class => 'show'
++            ],
++            []
+         );
+ 
+         /**
+@@ -30,14 +35,7 @@ call_user_func(
+         $GLOBALS['TYPO3_CONF_VARS']['SYS']['formEngine']['nodeRegistry'][1615740358] = [
+             'nodeName' => 'instagramGetToken',
+             'priority' => 50,
+-            'class' => \In2code\Instagram\Tca\GetToken::class,
++            'class' => GetToken::class,
+         ];
+-
+-        /**
+-         * ContentElementWizard
+-         */
+-        \TYPO3\CMS\Core\Utility\ExtensionManagementUtility::addPageTSConfig(
+-            '@import "EXT:instagram/Configuration/TSConfig/ContentElementWizard.typoscript"'
+-        );
+     }
+ );

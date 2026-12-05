@@ -1,0 +1,265 @@
+{
+  "film": "skills-content-modelling",
+  "skills": "github.com/dirnbauer/typo3-skills @ c158583",
+  "client": "Claude Code (Opus 5.5), run by the film worker F1",
+  "scratch": "DDEV project film-skills-content-modelling, TYPO3 14.3.12, friendsoftypo3/content-blocks 2.4, georgringer/news 14.1; created and removed 2026-12-05",
+  "beats": [
+    {
+      "beat": 1,
+      "ask": null,
+      "pictures": [
+        {
+          "png": "png/page-module.png",
+          "focus": [
+            0.39,
+            0.47,
+            0.57,
+            0.35
+          ],
+          "note": "the saved Teaser in the page module, title over it"
+        }
+      ],
+      "opening": "strongest real picture: png/page-module.png (the new Teaser, saved, in the page module); second: png/pagetree.png. No lab frontend picture needed"
+    },
+    {
+      "beat": 2,
+      "ask": "A teaser: headline, image and link.",
+      "skill": "typo3-content-blocks",
+      "where": "scratch project",
+      "commands": [
+        "make:content-block --content-type=content-element --vendor=film --name=teaser --title=Teaser --extension=film_site -n",
+        "edit config.yaml",
+        "cache:flush -g system",
+        "extension:setup --extension=film_site",
+        "asset:publish",
+        "content-blocks:generate:backend-preview film/teaser --force",
+        "backend: wizard, fill, upload, Save (Playwright)"
+      ],
+      "date": "2026-12-05T14:02+01:00",
+      "numbers": {
+        "config_files": 1,
+        "new_columns": 3
+      },
+      "pictures": [
+        {
+          "html": "pages/b2-config.html",
+          "png": "png/b2-config.png",
+          "focus": [
+            0.031,
+            0.443,
+            0.452,
+            0.57
+          ]
+        },
+        {
+          "png": "png/wizard-open.png",
+          "focus": [
+            0.34,
+            0.28,
+            0.24,
+            0.07
+          ]
+        },
+        {
+          "png": "png/form-filled.png",
+          "focus": [
+            0.36,
+            0.48,
+            0.62,
+            0.3
+          ]
+        },
+        {
+          "png": "png/page-module.png",
+          "focus": [
+            0.39,
+            0.47,
+            0.57,
+            0.35
+          ]
+        }
+      ],
+      "files": [
+        "raw/teaser.transcript.txt",
+        "raw/teaser-content-block/"
+      ]
+    },
+    {
+      "beat": 3,
+      "ask": "Build a page tree from this spreadsheet.",
+      "skill": "typo3-datahandler",
+      "where": "scratch project",
+      "commands": [
+        "ddev exec php scripts/import-pages.php cities.csv 1",
+        "referenceindex:update --check"
+      ],
+      "date": "2026-12-05T14:07+01:00",
+      "numbers": {
+        "rows": 490,
+        "pages": 576,
+        "datahandler_errors": 0,
+        "stale_page_references": 0,
+        "stale_other_references": 3
+      },
+      "pictures": [
+        {
+          "html": "pages/b3-import.html",
+          "png": "png/b3-import.png",
+          "focus": [
+            0.517,
+            0.42,
+            0.452,
+            0.034
+          ]
+        },
+        {
+          "png": "png/pagetree.png",
+          "focus": [
+            0.16,
+            0.19,
+            0.19,
+            0.6
+          ]
+        }
+      ],
+      "files": [
+        "raw/import.transcript.txt",
+        "raw/import-pages.php",
+        "raw/cities.csv",
+        "raw/SOURCES.txt"
+      ]
+    },
+    {
+      "beat": 4,
+      "ask": "Editors see raw field names.",
+      "skill": "typo3-translations",
+      "where": "scratch project",
+      "commands": [
+        "content-blocks:language:generate film/teaser --print",
+        "write labels.xlf (XLIFF 2.0) and de.labels.xlf",
+        "duplicate-id check",
+        "DOMDocument parse",
+        "cache:flush"
+      ],
+      "date": "2026-12-05T14:06+01:00",
+      "numbers": {
+        "raw_names_before": 3,
+        "labels_added": 4,
+        "languages": 2,
+        "duplicate_ids": 0
+      },
+      "pictures": [
+        {
+          "png": "png/labels-before.png",
+          "focus": [
+            0.17,
+            0.54,
+            0.33,
+            0.4
+          ]
+        },
+        {
+          "png": "png/labels-after.png",
+          "focus": [
+            0.17,
+            0.54,
+            0.33,
+            0.4
+          ]
+        },
+        {
+          "html": "pages/b4-labels.html",
+          "png": "png/b4-labels.png",
+          "focus": [
+            0.517,
+            0.152,
+            0.452,
+            0.168
+          ]
+        }
+      ],
+      "files": [
+        "raw/labels.transcript.txt",
+        "raw/labels.diff"
+      ]
+    },
+    {
+      "beat": 5,
+      "ask": "Tag our news archive.",
+      "skill": "typo3-news-tags",
+      "where": "scratch project (corpus: TYPO3 Core changelog as news)",
+      "commands": [
+        "ddev exec php scripts/import-news.php changelog-news.json",
+        "frequency analysis",
+        "filmsite:news:assign-tags --dry-run --limit=300 (twice)",
+        "filmsite:news:assign-tags --reset --force",
+        "referenceindex:update",
+        "cache:flush"
+      ],
+      "date": "2026-12-05T14:10+01:00",
+      "numbers": {
+        "news": 1255,
+        "tagged": 1251,
+        "tags": 55,
+        "tag_links": 6422,
+        "median": 5,
+        "p25": 3,
+        "unmatched": 4
+      },
+      "pictures": [
+        {
+          "html": "pages/b5-tags.html",
+          "png": "png/b5-tags.png",
+          "focus": [
+            0.031,
+            0.51,
+            0.452,
+            0.034
+          ]
+        },
+        {
+          "png": "png/news-tags.png",
+          "focus": [
+            0.17,
+            0.52,
+            0.37,
+            0.4
+          ]
+        }
+      ],
+      "files": [
+        "raw/news.transcript.txt",
+        "raw/news-tags-real-run.txt",
+        "raw/NewsThematicTags.php",
+        "raw/AssignNewsTagsCommand.from-example.diff",
+        "raw/import-news.php"
+      ]
+    },
+    {
+      "beat": 6,
+      "ask": null,
+      "pictures": [],
+      "note": "clone line typing; no run"
+    }
+  ],
+  "f3_round2": {
+    "date": "2026-12-05",
+    "by": "film assembly worker F3",
+    "pictures": [
+      "png/f3-wizard.png",
+      "png/f3-page-module.png",
+      "png/f3-labels-before.png",
+      "png/f3-labels-after.png",
+      "png/f3-pagetree.png",
+      "png/f3-news-tags.png",
+      "png/f3-form-filled.png"
+    ],
+    "transcripts": [
+      "raw/rebuild-f3.transcript.txt"
+    ],
+    "rebuild": [
+      "scratch DDEV project film-skills-content-modelling built again from ~/projects/film-runs/skills-content-modelling/site (composer.lock, empty database; teaser created through the wizard, labels.xlf of the kickstart and then the run's, cities.csv, changelog-news.json, filmsite:news:assign-tags); removed afterwards",
+      "PW=… node capture/scratch-f3.mjs wizard|wizardonly|labels before|labels after|tree|news 1241|pagemodule (DSF 3)"
+    ]
+  }
+}

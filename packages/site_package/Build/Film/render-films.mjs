@@ -59,6 +59,7 @@ import { remakes } from './films/remake/index.mjs';
 import { header } from './lib/timeline.mjs';
 import { CLOSE, soundProblems, verdict } from './lib/design.mjs';
 import { mixDesign } from './lib/sound.mjs';
+import { captionCues, cueProblems, wrapCaption } from './lib/captions.mjs';
 import { pictureRefreshSource } from './lib/picture-refresh.mjs';
 import { audioArgs, audioBitrate, intermediateArgs, webArgs } from './lib/encode.mjs';
 
@@ -143,6 +144,11 @@ const vttTime = (ms) => {
 const clock = (ms) => `${Math.floor(ms / 60000)}:${String(Math.floor(ms / 1000) % 60).padStart(2, '0')}`;
 
 function captions(spec, lines, duration) {
+    // The design of 2026-12-05: cues of at most two lines of 42 characters, timed by the takes' words (lib/captions.mjs).
+    if (spec.format === 2) {
+        const cues = captionCues(lines, duration).map((cue, i) => `${i + 1}\n${vttTime(cue.start)} --> ${vttTime(cue.end)}\n${wrapCaption(cue.text).join('\n')}\n`);
+        return `WEBVTT - ${spec.name} (narration, English)\n\n${cues.join('\n')}`;
+    }
     const cues = lines.map((line, i) => {
         const start = Math.max(0, line.at - 60);
         const end = Math.min(duration, line.at + line.duration + 240);
@@ -229,6 +235,9 @@ function designScore(id, spec, mp4, timeline) {
 
 async function finish(id, spec, mp4, posterPng, timeline) {
     if (REFRESH_PICTURE) return refreshPicture(id, spec, mp4, posterPng, timeline);
+    // Format 2: several cues per line; `cueLines` names each cue's line, for translate-film-captions.mjs.
+    const cues = spec.format === 2 ? captionCues(timeline.lines, timeline.duration) : null;
+    if (cues && cueProblems(cues).length) throw new Error(`${id}: captions: ${cueProblems(cues).join('; ')}`);
     const sound = spec.format === 2 ? designScore(id, spec, mp4, timeline) : await score(id, spec, mp4, timeline);
     const target = join(TARGET, id);
     mkdirSync(target, { recursive: true });
@@ -262,7 +271,7 @@ async function finish(id, spec, mp4, posterPng, timeline) {
         sound,
         alt: spec.alt.replace('{duration}', String(seconds)),
         transcript: timeline.lines.map((line) => ({ at: clock(line.at), text: line.show })),
-        captions: { language: 'en', label: 'English', burnedIn: spec.burnedInCaptions === true },
+        captions: { language: 'en', label: 'English', burnedIn: spec.burnedInCaptions === true, ...(cues ? { cueLines: cues.map((cue) => cue.line) } : {}) },
         bytes: { mp4: size(names.mp4), poster: size(names.poster), vtt: size(names.vtt) },
         generator: 'packages/site_package/Build/Film/render-films.mjs',
     };
@@ -373,7 +382,8 @@ async function frames(pages, from, to, file, crf = 8, preset = 'veryfast') {
         const first = k * per;
         const last = Math.min(total, first + per);
         if (first >= last) return null;
-        const part = join(OUT, `part-${k}.mp4`);
+        // Named after the output: two renders at once (another film, another worker) never share a part.
+        const part = `${file}.part-${k}.mp4`;
         parts[k] = part;
         // JPEG at 95: several times faster to grab than PNG, and invisible after the CRF 30 web encode.
         // The JPEGs are full-range BT.601: converted to limited-range BT.709 and tagged (lib/encode.mjs).
@@ -386,7 +396,7 @@ async function frames(pages, from, to, file, crf = 8, preset = 'veryfast') {
             stdin.end();
         });
     }));
-    const list = join(OUT, 'parts.txt');
+    const list = `${file}.parts.txt`;
     writeFileSync(list, parts.filter(Boolean).map((part) => `file '${part}'\n`).join(''));
     await ffmpeg(['-f', 'concat', '-safe', '0', '-i', list, '-c', 'copy', file]);
     parts.filter(Boolean).forEach((part) => unlinkSync(part));

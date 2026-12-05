@@ -1,0 +1,6 @@
+$ php ~/projects/film-runs/_skills-f4/typo3-skills/skills/typo3-upgrade-run/scripts/extension-scanner.php --root=../skills-code-migration/tools-v14 --path=instagram
+Extension scanner (TYPO3 14.3.12, 23 Core matchers): 31 file(s) in 1 package(s); 0 strong, 1 weak, 1 known false positive(s), 0 parse error(s), 0 ignored file(s)
+  WEAK   ~/projects/film-runs/skills-code-migration-2/instagram/Classes/Controller/ProfileController.php:41 Fetch of property "data"
+  FALSE+ ~/projects/film-runs/skills-code-migration-2/instagram/ext_localconf.php:16 Method "configurePlugin()" needs at least 5 arguments.
+         configurePlugin() without $pluginType is valid since #105538 (fifth parameter optional in the installed Extbase); Core scanner false positive
+exit=0

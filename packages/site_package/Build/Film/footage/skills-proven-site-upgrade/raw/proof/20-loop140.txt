@@ -1,0 +1,245 @@
+## iteration 1, a: the contact form's stored definition out of EXT:introduction (data before registration)
+$ cp vendor/typo3/cms-introduction/Resources/Private/Forms/introduction-contact-form.form.yaml public/fileadmin/form_definitions/ && ddev mysql -N -e "UPDATE tt_content SET pi_flexform = REPLACE(pi_flexform, 'EXT:introduction/Resources/Private/Forms/', '1:/form_definitions/') WHERE uid = 146; SELECT ROW_COUNT();" && ddev exec vendor/bin/typo3 cache:flush && curl -sk https://film-upgrade-proof.ddev.site/content-examples/form-elements/forms | grep -c '<form'
+cp: public/fileadmin/form_definitions: No such file or directory
+exit=1  [0 s]
+## iteration 1, b: Composer to ^14.3 in two passes, Bootstrap Package 16, without the Introduction Package
+$ jq '.require |= (with_entries(if (.key|startswith("typo3/cms-")) then .value="^14.3" else . end) | del(."typo3/cms-introduction") | . + {"bk2k/bootstrap-package":"^16.0"})' composer.json > composer.json.new && mv composer.json.new composer.json && ddev mutagen sync && ddev composer update -W --no-install --no-interaction && ddev exec rm -rf vendor && ddev composer install --no-interaction && ddev mutagen sync && ddev exec vendor/bin/typo3 --version
+Loading composer repositories with package information
+Updating dependencies
+Lock file operations: 6 installs, 29 updates, 7 removals
+  - Removing doctrine/annotations (2.0.2)
+  - Removing doctrine/event-manager (2.1.1)
+  - Removing typo3/cms-introduction (4.7.0)
+  - Upgrading bk2k/bootstrap-package (15.0.4 => 16.0.1)
+  - Upgrading phpdocumentor/reflection-docblock (5.6.7 => 6.0.3)
+  - Upgrading phpdocumentor/type-resolver (1.12.0 => 2.1.0)
+  - Upgrading typo3fluid/fluid (4.6.2 => 5.3.2)
+Writing lock file
+No security vulnerability advisories found.
+Installing dependencies from lock file (including require-dev)
+Verifying lock file contents can be installed on current platform.
+Package operations: 108 installs, 0 updates, 0 removals
+    0 [>---------------------------]    0 [->--------------------------]
+Generating autoload files
+Publishing assets from extensions…
+done.
+Generating class alias map file
+TYPO3 CMS 14.3.12 (Application Context: Production) - PHP 8.3.32
+exit=0  [12 s]
+## iteration 1 failed (step a: no form_definitions folder, step b ran anyway): back to the loop's rollback point
+$ git reset --hard 7a8aad9467124f5be4b60af22047db814f5f9597 && ddev mutagen sync && ddev exec rm -rf vendor && ddev composer install --no-interaction && ddev mutagen sync && ddev snapshot restore loop140-rung14-pre && ddev exec vendor/bin/typo3 cache:flush && ddev exec vendor/bin/typo3 --version && curl -sk -o /dev/null -w '%{http_code}\n' https://film-upgrade-proof.ddev.site/
+HEAD is now at 7a8aad9 Proof run: project film-upgrade-proof (same site, its own DDEV project)
+Installing dependencies from lock file (including require-dev)
+Verifying lock file contents can be installed on current platform.
+Package operations: 109 installs, 0 updates, 0 removals
+    0 [>---------------------------]    0 [->--------------------------]
+Package doctrine/annotations is abandoned, you should avoid using it. No replacement was suggested.
+Generating autoload files
+Publishing public assets of TYPO3 extensions
+Published public assets
+Generating class alias map file
+Stopping db container for snapshot restore of 'loop140-rung14-pre-mariadb_10.11.zst'...
+With large snapshots this may take a long time.
+This may time out after 600 seconds 
+but you can increase it by changing default_container_timeout.
+Generating additional.php file for database connection.
+Building project images....Image ddev/ddev-dbserver-mariadb-10.11:v1.25.4-film-upgrade-proof-built Built 
+Image ddev/ddev-webserver:v1.25.4-film-upgrade-proof-built Built 
+Project images built in 1s.
+Container ddev-film-upgrade-proof-web Running 
+Container ddev-film-upgrade-proof-db Created 
+Starting Mutagen sync process...
+Mutagen sync flush completed in 0s.
+For details on sync status 'ddev mutagen st film-upgrade-proof -l'
+Waiting for containers to become ready: [web db]... ready in 0.5s
+ddev-router already running, pushing new config...
+Generating additional.php file for database connection.
+Waiting up to 600s for snapshot restore to complete...
+You can also follow the restore progress in another terminal window with `ddev logs -s db -f film-upgrade-proof`
+
+Database snapshot loop140-rung14-pre was restored in 8s
+TYPO3 CMS 13.4.40 (Application Context: Production) - PHP 8.3.32
+200
+exit=0  [25 s]
+## iteration 2, a: the contact form's stored definition out of EXT:introduction (data before registration)
+$ mkdir -p public/fileadmin/form_definitions && cp vendor/typo3/cms-introduction/Resources/Private/Forms/introduction-contact-form.form.yaml public/fileadmin/form_definitions/ && ddev mutagen sync && ddev mysql -N -e "UPDATE tt_content SET pi_flexform = REPLACE(pi_flexform, 'EXT:introduction/Resources/Private/Forms/', '1:/form_definitions/') WHERE uid = 146; SELECT ROW_COUNT();" && ddev exec vendor/bin/typo3 cache:flush && curl -sk https://film-upgrade-proof.ddev.site/content-examples/form-elements/forms | grep -c '<form'
+1
+1
+exit=0  [3 s]
+## iteration 2, b: Composer to ^14.3 in two passes, Bootstrap Package 16, without the Introduction Package
+$ jq '.require |= (with_entries(if (.key|startswith("typo3/cms-")) then .value="^14.3" else . end) | del(."typo3/cms-introduction") | . + {"bk2k/bootstrap-package":"^16.0"})' composer.json > composer.json.new && mv composer.json.new composer.json && ddev mutagen sync && ddev composer update -W --no-install --no-interaction && ddev exec rm -rf vendor && ddev composer install --no-interaction && ddev mutagen sync && ddev exec vendor/bin/typo3 --version
+Loading composer repositories with package information
+Updating dependencies
+Lock file operations: 6 installs, 29 updates, 7 removals
+  - Removing doctrine/annotations (2.0.2)
+  - Removing doctrine/event-manager (2.1.1)
+  - Removing typo3/cms-introduction (4.7.0)
+  - Upgrading bk2k/bootstrap-package (15.0.4 => 16.0.1)
+  - Upgrading phpdocumentor/reflection-docblock (5.6.7 => 6.0.3)
+  - Upgrading phpdocumentor/type-resolver (1.12.0 => 2.1.0)
+  - Upgrading typo3fluid/fluid (4.6.2 => 5.3.2)
+Writing lock file
+No security vulnerability advisories found.
+Installing dependencies from lock file (including require-dev)
+Verifying lock file contents can be installed on current platform.
+Package operations: 108 installs, 0 updates, 0 removals
+    0 [>---------------------------]    0 [->--------------------------]
+Generating autoload files
+Publishing assets from extensions…
+done.
+Generating class alias map file
+TYPO3 CMS 14.3.12 (Application Context: Production) - PHP 8.3.32
+exit=0  [12 s]
+## iteration 2, c: extension:setup, the Core command that performs the schema migrations
+$ ddev exec vendor/bin/typo3 extension:setup
+In ExceptionConverter.php line 63:
+  An exception occurred while executing a query: Unknown column 'user_setting  
+  s' in 'SET'                                                                  
+In ConnectionError.php line 24:
+  Unknown column 'user_settings' in 'SET'  
+In Connection.php line 33:
+  Unknown column 'user_settings' in 'SET'  
+extension:setup [-e|--extension EXTENSION]
+Failed to execute command `vendor/bin/typo3 extension:setup`: exit status 255
+exit=255  [0 s]
+## iteration 2, d: recovery: extension:setup logs in the CLI user before it migrates; schema first with typo3-console
+$ ddev composer require -W --no-interaction helhum/typo3-console:^9 && ddev mutagen sync && ddev exec vendor/bin/typo3 database:updateschema '*.add,*.change'
+./composer.json has been updated
+Running composer update helhum/typo3-console --with-all-dependencies
+Loading composer repositories with package information
+Updating dependencies
+Lock file operations: 2 installs, 0 updates, 0 removals
+Writing lock file
+Installing dependencies from lock file (including require-dev)
+Package operations: 2 installs, 0 updates, 0 removals
+    0 [>---------------------------]    0 [->--------------------------]
+Generating autoload files
+Publishing assets from extensions…
+done.
+Generating class alias map file
+No security vulnerability advisories found.
+The following database schema updates were performed:
++---------------+---------+
+| Type          | Updates |
++---------------+---------+
+| Add fields    | 17      |
+| Add tables    | 2       |
+| Change fields | 329     |
++---------------+---------+
+exit=0  [13 s]
+## iteration 2, e: extension setup, upgrade wizards to a fixed point, reference index
+$ ddev exec vendor/bin/typo3 extension:setup && ddev exec vendor/bin/typo3 upgrade:run --no-interaction && ddev exec vendor/bin/typo3 upgrade:list && ddev exec vendor/bin/typo3 referenceindex:update && ddev exec vendor/bin/typo3 cache:flush
+ [OK] Extension(s) "core, extbase, fluid, install, backend, frontend, dashboard,
+      fluid_styled_content, filelist, impexp, form, seo, sys_note, belog,       
+      beuser, extensionmanager, felogin, info, reactions, recycler,             
+      rte_ckeditor, tstemplate, viewpage, webhooks, bootstrap_package,          
+      typo3_console" successfully set up.                                       
+Prerequisite "Database Up-to-Date" fulfilled.
+Found 4 wizard(s) to run.
+=========================
+Running Wizard "Migrate backend user language from "default" to "en""
+=====================================================================
+ [OK] Successfully ran wizard Migrate backend user language from "default" to   
+      "en"                                                                      
+Running Wizard "Migrate extension data import registry keys"
+============================================================
+ [OK] Successfully ran wizard Migrate extension data import registry keys       
+Running Wizard "Migrate module permissions"
+===========================================
+ [OK] Successfully ran wizard Migrate module permissions                        
+Running Wizard "Migrate default value of fields imagewidth & imageheight to NULL"
+=================================================================================
+ [OK] Successfully ran wizard Migrate default value of fields imagewidth &      
+      imageheight to NULL                                                       
+ [OK] No wizards available.                                                     
+Reference Index is now being updated
+------------------------------------
+ [WARNING] Remember to create missing tables and columns before running this.   
+Nothing to update for empty table backend_layout
+------------------------------------------------
+Nothing to update for empty table be_dashboards
+-----------------------------------------------
+Update index of table be_groups
+-------------------------------
+Update index of table be_users
+------------------------------
+Update index of table fe_groups
+-------------------------------
+Update index of table fe_users
+------------------------------
+Nothing to update for empty table form_definition
+-------------------------------------------------
+Update index of table pages
+---------------------------
+Update index of table sys_category
+----------------------------------
+Update index of table sys_file
+------------------------------
+ [WARNING] Record sys_file:2 had 0 added indexes and 1 deleted indexes          
+ [WARNING] Record sys_file:45 had 0 added indexes and 1 deleted indexes         
+ [WARNING] Record sys_file:64 had 0 added indexes and 1 deleted indexes         
+Update index of table sys_file_collection
+-----------------------------------------
+Update index of table sys_file_metadata
+---------------------------------------
+Update index of table sys_file_reference
+----------------------------------------
+Update index of table sys_file_storage
+--------------------------------------
+Nothing to update for empty table sys_filemounts
+------------------------------------------------
+Nothing to update for empty table sys_news
+------------------------------------------
+Nothing to update for empty table sys_note
+------------------------------------------
+Nothing to update for empty table sys_reaction
+----------------------------------------------
+Update index of table sys_template
+----------------------------------
+Nothing to update for empty table sys_webhook
+---------------------------------------------
+Update index of table tt_content
+--------------------------------
+Update index of table tx_bootstrappackage_accordion_item
+--------------------------------------------------------
+Update index of table tx_bootstrappackage_card_group_item
+---------------------------------------------------------
+Update index of table tx_bootstrappackage_carousel_item
+-------------------------------------------------------
+Update index of table tx_bootstrappackage_icon_group_item
+---------------------------------------------------------
+Update index of table tx_bootstrappackage_tab_item
+--------------------------------------------------
+Update index of table tx_bootstrappackage_timeline_item
+-------------------------------------------------------
+Update index of table tx_impexp_presets
+---------------------------------------
+ [WARNING] 725 records from 28 tables were checked/updated. Updates: 87         
+exit=0  [5 s]
+## iteration 2, f: checks
+$ ddev exec vendor/bin/typo3 --version | grep 'TYPO3 CMS'; for u in / /de/ /content-examples/form-elements/forms /typo3/; do echo "$u $(curl -sk -o /dev/null -w '%{http_code}' https://film-upgrade-proof.ddev.site$u)"; done; ddev exec 'grep -h CRITICAL var/log/typo3_*.log 2>/dev/null | tail -1 | cut -c1-330'
+TYPO3 CMS 14.3.12 (Application Context: Production)
+/ 500
+/de/ 500
+/content-examples/form-elements/forms 500
+/typo3/ 200
+Sat, 05 Dec 2026 15:17:37 +0100 [CRITICAL] request="498724bed2ffb" component="TYPO3.CMS.Core.Error.DebugExceptionHandler": Core: Exception handler (WEB: BE): TYPO3\CMS\Core\Error\Http\InternalServerErrorException, code #1607585445, file /var/www/html/vendor/typo3/cms-frontend/Classes/Controller/ErrorController.php, line 56: No p
+exit=0  [1 s]
+## iteration 3: the site set bootstrap-package/full instead of the root template's static include (constants stay, one is conditional)
+$ printf 'dependencies:\n  - bootstrap-package/full\n' >> config/sites/introduction/config.yaml && ddev mutagen sync && ddev mysql -N -e "UPDATE sys_template SET include_static_file = '', clear = 0 WHERE uid = 3; SELECT ROW_COUNT();" && ddev exec vendor/bin/typo3 cache:flush
+1
+exit=0  [2 s]
+## iteration 3: checks
+$ ddev exec vendor/bin/typo3 --version | grep 'TYPO3 CMS'; for u in / /de/ /content-examples/form-elements/forms /typo3/; do echo "$u $(curl -sk -o /dev/null -w '%{http_code}' https://film-upgrade-proof.ddev.site$u)"; done; echo "<form> on the form page: $(curl -sk https://film-upgrade-proof.ddev.site/content-examples/form-elements/forms | grep -c '<form')"; ddev exec vendor/bin/typo3 upgrade:list | tail -1
+TYPO3 CMS 14.3.12 (Application Context: Production)
+/ 200
+/de/ 200
+/content-examples/form-elements/forms 200
+/typo3/ 200
+<form> on the form page: 1
+exit=0  [7 s]
+## iteration 4: restore 13.4's page cache lifetime (Core 14 defaults to one year without config.cache_period)
+$ ddev mysql -N -e "UPDATE sys_template SET config = CONCAT(IFNULL(config, ''), '\nconfig.cache_period = 86400\n') WHERE uid = 3; SELECT ROW_COUNT();" && ddev exec vendor/bin/typo3 cache:flush && curl -skI https://film-upgrade-proof.ddev.site/ | grep -i '^cache-control'
+1
+cache-control: max-age=86400
+exit=0  [4 s]

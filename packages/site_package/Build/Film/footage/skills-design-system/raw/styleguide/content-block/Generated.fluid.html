@@ -1,0 +1,208 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" data-namespace-typo3-fluid="true">
+<section class="ds" aria-labelledby="ds-colors">
+<h2 id="ds-colors">Colours</h2><ul class="ds-swatches"><li class="ds-swatch"><span class="ds-chip" style="background:#1D1D16" aria-hidden="true"></span><strong>brand</strong> <code>#1D1D16</code></li><li class="ds-swatch"><span class="ds-chip" style="background:#1D1D16" aria-hidden="true"></span><strong>action</strong> <code>#1D1D16</code></li><li class="ds-swatch"><span class="ds-chip" style="background:#0C0C09" aria-hidden="true"></span><strong>link</strong> <code>#0C0C09</code></li><li class="ds-swatch"><span class="ds-chip" style="background:#565649" aria-hidden="true"></span><strong>focus</strong> <code>#565649</code></li><li class="ds-swatch"><span class="ds-chip" style="background:#0C0C09" aria-hidden="true"></span><strong>ink</strong> <code>#0C0C09</code></li><li class="ds-swatch"><span class="ds-chip" style="background:#70705B" aria-hidden="true"></span><strong>muted_ink</strong> <code>#70705B</code></li><li class="ds-swatch"><span class="ds-chip" style="background:#FFFFFF" aria-hidden="true"></span><strong>canvas</strong> <code>#FFFFFF</code></li><li class="ds-swatch"><span class="ds-chip" style="background:#FFFFFF" aria-hidden="true"></span><strong>surface</strong> <code>#FFFFFF</code></li><li class="ds-swatch"><span class="ds-chip" style="background:#E8E8E3" aria-hidden="true"></span><strong>border</strong> <code>#E8E8E3</code></li><li class="ds-swatch"><span class="ds-chip" style="background:#DD0116" aria-hidden="true"></span><strong>destructive</strong> <code>#DD0116</code></li></ul>
+<h3>Steps present in the implementation (audited_existing)</h3><ul class="ds-swatches"><li class="ds-swatch"><span class="ds-chip" style="background:#FFFFFF" aria-hidden="true"></span><strong>50</strong> <code>#FFFFFF</code></li><li class="ds-swatch"><span class="ds-chip" style="background:#F4F4F0" aria-hidden="true"></span><strong>100</strong> <code>#F4F4F0</code></li><li class="ds-swatch"><span class="ds-chip" style="background:#E8E8E3" aria-hidden="true"></span><strong>200</strong> <code>#E8E8E3</code></li><li class="ds-swatch"><span class="ds-chip" style="background:#8A8A7B" aria-hidden="true"></span><strong>500</strong> <code>#8A8A7B</code></li><li class="ds-swatch"><span class="ds-chip" style="background:#70705B" aria-hidden="true"></span><strong>600</strong> <code>#70705B</code></li><li class="ds-swatch"><span class="ds-chip" style="background:#565649" aria-hidden="true"></span><strong>700</strong> <code>#565649</code></li><li class="ds-swatch"><span class="ds-chip" style="background:#1D1D16" aria-hidden="true"></span><strong>900</strong> <code>#1D1D16</code></li><li class="ds-swatch"><span class="ds-chip" style="background:#0C0C09" aria-hidden="true"></span><strong>950</strong> <code>#0C0C09</code></li></ul>
+<h2>Contrast evidence</h2><table class="ds-table"><thead><tr><th>Pair</th><th>Ratio</th><th>Minimum</th><th>Use</th><th>Allowed</th></tr></thead><tbody><tr><td>ink on canvas</td><td>19.59:1</td><td>4.5:1</td><td>body text</td><td>yes</td></tr><tr><td>muted_ink on canvas</td><td>5.05:1</td><td>4.5:1</td><td>secondary text</td><td>yes</td></tr><tr><td>canvas on action</td><td>16.94:1</td><td>4.5:1</td><td>button label on primary</td><td>yes</td></tr><tr><td>focus on canvas</td><td>7.44:1</td><td>3.0:1</td><td>focus ring (non-text)</td><td>yes</td></tr><tr><td>border on canvas</td><td>1.23:1</td><td>3.0:1</td><td>border as the only boundary</td><td>no</td></tr><tr><td>destructive on canvas</td><td>5.13:1</td><td>4.5:1</td><td>error text</td><td>yes</td></tr></tbody></table>
+<h2>Typography</h2><p class="ds-specimen" style="font-weight:800">JetBrains Mono Variable 800</p><p>JetBrains Mono Variable, 16 px / 24 px. SIL OFL 1.1; owner to confirm</p>
+<h2>The system at a glance</h2><div class="ds-facts"><article class="ds-fact"><h3>Brand attitude</h3><ul><li>Main message: unresolved: the scratch site has no brand message; the page documents what the theme implements.</li><li>Voice: plain and factual; every statement traces to computed styles or the built CSS.</li><li>Avoid: claims about a brand that the implementation does not carry.</li></ul></article><article class="ds-fact"><h3>Logo</h3><ul><li>Master asset: none in this site (the theme&#x27;s default header shows no project logo). Unresolved.</li></ul></article><article class="ds-fact"><h3>Color</h3><ul><li>Protected brand role: none separate; brand and action are both --primary (#1D1D16).</li><li>Functional roles: ink #0C0C09, muted ink #70705B, canvas #FFFFFF, surface #FFFFFF, focus ring #565649, border #E8E8E3, destructive #DD0116.</li><li>Contrast evidence: ink on canvas 19.59:1; muted ink on canvas 5.05:1; button label on primary 16.94:1; focus ring on canvas 7.44:1; destructive on canvas 5.13:1.</li><li>Decision: the border (1.23:1 on canvas) must never be the only boundary of a control; inputs use --input instead.</li><li>Dark scheme: values in tokens.json → dark_scheme.</li><li>Print conversions: unresolved.</li></ul></article><article class="ds-fact"><h3>Typography</h3><ul><li>Display and body: JetBrains Mono Variable (headings weight 800; body 16 px / 24 px), self-hosted woff2 from the Vite build.</li><li>Licence and embedding: SIL OFL 1.1 according to the font project; owner to confirm.</li></ul></article><article class="ds-fact"><h3>Imagery</h3><ul><p>Unresolved: the scratch site has no images. The PDF uses deterministic vector artwork built from the tokens.</p></ul></article><article class="ds-fact"><h3>Layout and signature</h3><ul><li>Spacing: 4 px base; scale 4, 8, 12, 16, 24, 32, 48, 64.</li><li>Radius: --radius .625rem.</li><li>Control heights: --d-control-h 2rem, 2.25rem, 2.5rem.</li><li>Focus: 3 px ring in --ring; targets at least 24 px, 44 px preferred.</li></ul></article><article class="ds-fact"><h3>Components</h3><ul><p>Desiderio&#x27;s 244 Content Blocks elements on semantic tokens (no raw colours, see the colour scan of the same day). This page is the content element `film/design-system`.</p></ul></article><article class="ds-fact"><h3>Accessibility and media</h3><ul><p>Contrast pairs above; headings in order; downloads as plain links; source documents in `details`. PDF/UA not done.</p></ul></article></div>
+<h2>Files</h2><ul><li><a href="{f:uri.resource(path: 'EXT:film_site/Resources/Public/Documents/DesignSystem/overview.pdf')}">overview.pdf</a></li><li><a href="{f:uri.resource(path: 'EXT:film_site/Resources/Public/Documents/DesignSystem/design.md')}">design.md</a></li><li><a href="{f:uri.resource(path: 'EXT:film_site/Resources/Public/Documents/DesignSystem/tokens.json')}">tokens.json</a></li></ul>
+<details><summary>design.md</summary><pre># Film scratch site design system
+
+Version: 2026.1
+Owner: unresolved (scratch site of the skill films)
+Reviewed: 2026-12-05
+Scope: web (TYPO3 14.3.12 with Desiderio, preset b6G5977cw)
+
+## Main message and brand attitude
+
+- Main message: unresolved: the scratch site has no brand message; the page documents what the theme implements.
+- Voice: plain and factual; every statement traces to computed styles or the built CSS.
+- Avoid: claims about a brand that the implementation does not carry.
+
+## Logo
+
+- Master asset: none in this site (the theme&#x27;s default header shows no project logo). Unresolved.
+
+## Color and contrast
+
+- Protected brand role: none separate; brand and action are both `--primary` (#1D1D16).
+- Functional roles: ink #0C0C09, muted ink #70705B, canvas #FFFFFF, surface #FFFFFF, focus ring #565649, border #E8E8E3, destructive #DD0116.
+- Contrast evidence: ink on canvas 19.59:1; muted ink on canvas 5.05:1; button label on primary 16.94:1; focus ring on canvas 7.44:1; destructive on canvas 5.13:1.
+- Decision: the border (1.23:1 on canvas) must never be the only boundary of a control; inputs use `--input` instead.
+- Dark scheme: values in `tokens.json` → `dark_scheme`.
+- Print conversions: unresolved.
+
+## Typography
+
+- Display and body: JetBrains Mono Variable (headings weight 800; body 16 px / 24 px), self-hosted woff2 from the Vite build.
+- Licence and embedding: SIL OFL 1.1 according to the font project; owner to confirm.
+
+## Foundations
+
+- Spacing: 4 px base; scale 4, 8, 12, 16, 24, 32, 48, 64.
+- Radius: `--radius` .625rem.
+- Control heights: `--d-control-h` 2rem, 2.25rem, 2.5rem.
+- Focus: 3 px ring in `--ring`; targets at least 24 px, 44 px preferred.
+
+## Components and TYPO3 Content Blocks
+
+Desiderio&#x27;s 244 Content Blocks elements on semantic tokens (no raw colours, see the colour scan of the same day). This page is the content element `film/design-system`.
+
+## Imagery and signature
+
+Unresolved: the scratch site has no images. The PDF uses deterministic vector artwork built from the tokens.
+
+## Accessibility and media
+
+Contrast pairs above; headings in order; downloads as plain links; source documents in `details`. PDF/UA not done.
+
+## Sources, generation, and change policy
+
+`tokens.json` and `design.md` in `EXT:film_site/Resources/Public/Documents/DesignSystem/`; the page partial and the PDF are generated from them (`build-styleguide.py`); `audit_design_tokens.py` must pass.
+
+## Creator credit
+
+Built with the typo3-design-system-page skill. (The skill&#x27;s Webconsulting credit with logo is left out: this is a scratch site, not a client deliverable.)
+</pre></details>
+<details><summary>tokens.json</summary><pre>&#123;
+  &quot;meta&quot;: &#123;
+    &quot;project&quot;: &quot;Film scratch site (Desiderio, preset b6G5977cw)&quot;,
+    &quot;version&quot;: &quot;2026.1&quot;,
+    &quot;example_only&quot;: false,
+    &quot;color_ramp_status&quot;: &quot;audited_existing&quot;,
+    &quot;source&quot;: &quot;computed styles of https://&lt;scratch&gt;.ddev.site/ in Chromium, light scheme, 2026-12-05; dark values in dark_scheme&quot;,
+    &quot;note&quot;: &quot;Desiderio has no separate brand colour in this preset: brand and action are both --primary. No 50-950 ramp exists; the steps present in the implementation are listed.&quot;
+  &#125;,
+  &quot;colors&quot;: &#123;
+    &quot;brand&quot;: &quot;#1D1D16&quot;,
+    &quot;action&quot;: &quot;#1D1D16&quot;,
+    &quot;link&quot;: &quot;#0C0C09&quot;,
+    &quot;focus&quot;: &quot;#565649&quot;,
+    &quot;ink&quot;: &quot;#0C0C09&quot;,
+    &quot;muted_ink&quot;: &quot;#70705B&quot;,
+    &quot;canvas&quot;: &quot;#FFFFFF&quot;,
+    &quot;surface&quot;: &quot;#FFFFFF&quot;,
+    &quot;border&quot;: &quot;#E8E8E3&quot;,
+    &quot;destructive&quot;: &quot;#DD0116&quot;
+  &#125;,
+  &quot;dark_scheme&quot;: &#123;
+    &quot;background&quot;: &quot;#0C0C09&quot;,
+    &quot;foreground&quot;: &quot;#FBFBF9&quot;,
+    &quot;card&quot;: &quot;#1D1D16&quot;,
+    &quot;card-foreground&quot;: &quot;#FBFBF9&quot;,
+    &quot;primary&quot;: &quot;#E8E8E3&quot;,
+    &quot;primary-foreground&quot;: &quot;#1D1D16&quot;,
+    &quot;secondary&quot;: &quot;#2B2B22&quot;,
+    &quot;secondary-foreground&quot;: &quot;#FBFBF9&quot;,
+    &quot;muted&quot;: &quot;#2B2B22&quot;,
+    &quot;muted-foreground&quot;: &quot;#ABAB9C&quot;,
+    &quot;accent&quot;: &quot;#2B2B22&quot;,
+    &quot;accent-foreground&quot;: &quot;#FBFBF9&quot;,
+    &quot;destructive&quot;: &quot;#FE7877&quot;,
+    &quot;border&quot;: &quot;#F5FFFF&quot;,
+    &quot;input&quot;: &quot;#818177&quot;,
+    &quot;ring&quot;: &quot;#B0B099&quot;
+  &#125;,
+  &quot;color_ramp&quot;: &#123;
+    &quot;50&quot;: &quot;#FFFFFF&quot;,
+    &quot;100&quot;: &quot;#F4F4F0&quot;,
+    &quot;200&quot;: &quot;#E8E8E3&quot;,
+    &quot;500&quot;: &quot;#8A8A7B&quot;,
+    &quot;600&quot;: &quot;#70705B&quot;,
+    &quot;700&quot;: &quot;#565649&quot;,
+    &quot;900&quot;: &quot;#1D1D16&quot;,
+    &quot;950&quot;: &quot;#0C0C09&quot;
+  &#125;,
+  &quot;contrast_evidence&quot;: [
+    &#123;
+      &quot;foreground&quot;: &quot;ink&quot;,
+      &quot;background&quot;: &quot;canvas&quot;,
+      &quot;minimum&quot;: 4.5,
+      &quot;purpose&quot;: &quot;body text&quot;,
+      &quot;ratio&quot;: 19.59,
+      &quot;allowed&quot;: true
+    &#125;,
+    &#123;
+      &quot;foreground&quot;: &quot;muted_ink&quot;,
+      &quot;background&quot;: &quot;canvas&quot;,
+      &quot;minimum&quot;: 4.5,
+      &quot;purpose&quot;: &quot;secondary text&quot;,
+      &quot;ratio&quot;: 5.05,
+      &quot;allowed&quot;: true
+    &#125;,
+    &#123;
+      &quot;foreground&quot;: &quot;canvas&quot;,
+      &quot;background&quot;: &quot;action&quot;,
+      &quot;minimum&quot;: 4.5,
+      &quot;purpose&quot;: &quot;button label on primary&quot;,
+      &quot;ratio&quot;: 16.94,
+      &quot;allowed&quot;: true
+    &#125;,
+    &#123;
+      &quot;foreground&quot;: &quot;focus&quot;,
+      &quot;background&quot;: &quot;canvas&quot;,
+      &quot;minimum&quot;: 3.0,
+      &quot;purpose&quot;: &quot;focus ring (non-text)&quot;,
+      &quot;ratio&quot;: 7.44,
+      &quot;allowed&quot;: true
+    &#125;,
+    &#123;
+      &quot;foreground&quot;: &quot;border&quot;,
+      &quot;background&quot;: &quot;canvas&quot;,
+      &quot;minimum&quot;: 3.0,
+      &quot;purpose&quot;: &quot;border as the only boundary&quot;,
+      &quot;ratio&quot;: 1.23,
+      &quot;allowed&quot;: false
+    &#125;,
+    &#123;
+      &quot;foreground&quot;: &quot;destructive&quot;,
+      &quot;background&quot;: &quot;canvas&quot;,
+      &quot;minimum&quot;: 4.5,
+      &quot;purpose&quot;: &quot;error text&quot;,
+      &quot;ratio&quot;: 5.13,
+      &quot;allowed&quot;: true
+    &#125;
+  ],
+  &quot;typography&quot;: &#123;
+    &quot;display&quot;: &#123;
+      &quot;family&quot;: &quot;JetBrains Mono Variable&quot;,
+      &quot;weights&quot;: [
+        800
+      ],
+      &quot;license&quot;: &quot;SIL OFL 1.1 (font project); web, print and PDF embedding permitted by the OFL; owner to confirm&quot;
+    &#125;,
+    &quot;body&quot;: &#123;
+      &quot;family&quot;: &quot;JetBrains Mono Variable&quot;,
+      &quot;weights&quot;: [
+        400,
+        600
+      ],
+      &quot;license&quot;: &quot;SIL OFL 1.1; owner to confirm&quot;,
+      &quot;size_px&quot;: 16,
+      &quot;line_height_px&quot;: 24
+    &#125;
+  &#125;,
+  &quot;spacing&quot;: &#123;
+    &quot;base_px&quot;: 4,
+    &quot;scale_px&quot;: [
+      4,
+      8,
+      12,
+      16,
+      24,
+      32,
+      48,
+      64
+    ]
+  &#125;,
+  &quot;components&quot;: &#123;
+    &quot;radius&quot;: &quot;.625rem&quot;,
+    &quot;focus_width_px&quot;: 3,
+    &quot;target_min_px&quot;: 24,
+    &quot;target_preferred_px&quot;: 44,
+    &quot;action_min_height_px&quot;: 36,
+    &quot;action_min_height_source&quot;: &quot;--d-control-h in the built Main CSS takes 2rem, 2.25rem and 2.5rem; 36 px is the middle value, not measured on a rendered button&quot;
+  &#125;
+&#125;</pre></details>
+</section>
+</html>

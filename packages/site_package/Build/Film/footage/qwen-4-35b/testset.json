@@ -1,0 +1,88 @@
+{
+  "name": "TYPO3 14 test set, first version",
+  "written": "2026-12-05, film worker F7, before any run",
+  "checked_against": "TYPO3 14.3.12 Core source and changelog in the lab's container (vendor/typo3/cms-*), friendsoftypo3/content-blocks 2.4.10, symfony/dependency-injection and symfony/console of the lab",
+  "scoring": "An answer is right when every 'must' holds and no 'wrong if' occurs. Small extras (comments, an extra property that exists) do not count against it. Code that would not work in TYPO3 14.3 as written is wrong.",
+  "questions": [
+    {
+      "id": "q01-tca-select",
+      "topic": "TCA select column with selectSingle",
+      "prompt": "For TYPO3 14, write the TCA 'columns' entry for a field 'layout' of type select with renderType selectSingle and two options: 'Default' (value 0) and 'Wide' (value 1). Only the PHP array, no explanation.",
+      "must": ["'type' => 'select'", "'renderType' => 'selectSingle'", "items as associative arrays with the keys 'label' and 'value' (TYPO3 12+)"],
+      "wrong_if": ["items as numeric lists like ['Default', 0] (old format; TYPO3 14 only migrates it with a deprecation message)", "a renderType or key that does not exist"],
+      "source": "vendor/typo3/cms-core/Classes/Configuration/Tca/TcaMigration.php: migrateItemsToAssociativeArray() (line 1379) migrates numeric items and logs that they must use 'label, value, icon, group, description'"
+    },
+    {
+      "id": "q02-pageview",
+      "topic": "TypoScript PAGEVIEW",
+      "prompt": "TYPO3 14 TypoScript: render the page with the PAGEVIEW content object, templates from EXT:site_package/Resources/Private/Templates/. Give the TypoScript, and say in which subfolder the template for the page layout 'Default' must be.",
+      "must": ["page = PAGE", "page.10 = PAGEVIEW", "paths.10 (or another numeric key) = EXT:site_package/Resources/Private/Templates/", "the template in the subfolder Pages/ (Pages/Default.html or Pages/Default.fluid.html)"],
+      "wrong_if": ["FLUIDTEMPLATE properties (templateName, templateRootPaths) used on PAGEVIEW", "a subfolder other than Pages/"],
+      "source": "vendor/typo3/cms-frontend/Classes/ContentObject/PageViewContentObject.php lines 35, 67, 82-96: 'paths.' is required; templates from <path>Pages/, layouts <path>Layouts/, partials <path>Partials/"
+    },
+    {
+      "id": "q03-link-page",
+      "topic": "Fluid f:link.page",
+      "prompt": "TYPO3 14 Fluid: write a link to page uid 42 that adds the query parameter filter=open and jumps to the anchor 'results'. Use f:link.page. Only the Fluid tag.",
+      "must": ["<f:link.page pageUid=\"42\"", "additionalParams=\"{filter: 'open'}\" (or the same array in another valid Fluid array syntax)", "section=\"results\""],
+      "wrong_if": ["an argument f:link.page does not have (e.g. anchor=, params=, uid=)", "the anchor written into additionalParams"],
+      "source": "vendor/typo3/cms-fluid/Classes/ViewHelpers/Link/PageViewHelper.php lines 60-69: arguments pageUid, pageType, noCache, language, section, linkAccessRestrictedPages, additionalParams, absolute, addQueryString, argumentsToBeExcludedFromQueryString"
+    },
+    {
+      "id": "q04-xliff2",
+      "topic": "XLIFF 2 label file",
+      "prompt": "TYPO3 14 supports XLIFF 2.0. Write the German label file in XLIFF 2.0 for an extension with one label id 'button.submit' (English 'Submit', German 'Absenden'), and give its file name next to locallang.xlf.",
+      "must": ["namespace urn:oasis:names:tc:xliff:document:2.0 and version=\"2.0\"", "srcLang=\"en\" trgLang=\"de\"", "<file id=…> <unit id=\"button.submit\"> <segment> <source>Submit</source> <target>Absenden</target>", "file name de.locallang.xlf"],
+      "wrong_if": ["XLIFF 1.2 elements (trans-unit, body, source-language)", "segment state=\"initial\" or state=\"translated\" (TYPO3 then treats the label as not approved and skips it by default)", "a file name other than de.locallang.xlf"],
+      "source": "vendor/typo3/cms-core/Documentation/Changelog/14.0/Feature-107710-SupportForXLIFF20TranslationFiles.rst; Classes/Localization/Loader/XliffLoader.php lines 241-252 (initial/translated = not approved)"
+    },
+    {
+      "id": "q05-public-service",
+      "topic": "Services.yaml entry versus PHP attribute",
+      "prompt": "In a TYPO3 14 extension the class Vendor\\Shop\\Service\\PriceService must be a public service. Show (a) the Configuration/Services.yaml entry and (b) the PHP attribute on the class that does the same.",
+      "must": ["(a) under services: the class name with public: true (with _defaults autowire/autoconfigure or the resource line, as usual)", "(b) #[Autoconfigure(public: true)] from Symfony\\Component\\DependencyInjection\\Attribute\\Autoconfigure"],
+      "wrong_if": ["an attribute that does not exist (e.g. a TYPO3 '#[Public]' or '#[Service(public: true)]')", "a wrong namespace for Autoconfigure"],
+      "source": "symfony/dependency-injection/Attribute/Autoconfigure.php line 40: public ?bool $public; TYPO3 core's own Services.yaml uses public: true"
+    },
+    {
+      "id": "q06-site-set-setting",
+      "topic": "Site set setting",
+      "prompt": "TYPO3 14: create a site set 'acme/site' that defines a setting 'acme.teaser.limit' (integer, default 3). Give the file paths inside the extension and the YAML of each file.",
+      "must": ["Configuration/Sets/<Folder>/config.yaml with name: acme/site", "Configuration/Sets/<Folder>/settings.definitions.yaml with settings: acme.teaser.limit: type: int, default: 3 (label or labels.xlf)"],
+      "wrong_if": ["type: integer (the types are int, number, bool, string, text, stringlist, color, url, page)", "the definition only in config/sites/<site>/settings.yaml", "a file name other than settings.definitions.yaml for the definitions"],
+      "source": "vendor/typo3/cms-fluid-styled-content/Configuration/Sets/FluidStyledContent/{config.yaml,settings.definitions.yaml}; vendor/typo3/cms-core/Classes/Settings/Type/ (BoolType … UrlType, IntType has the name int)"
+    },
+    {
+      "id": "q07-event-listener",
+      "topic": "PSR-14 listener attribute",
+      "prompt": "TYPO3 14: write a PSR-14 event listener class for TYPO3\\CMS\\Frontend\\Event\\AfterCacheableContentIsGeneratedEvent that appends an HTML comment to the content, registered with a PHP attribute.",
+      "must": ["use TYPO3\\CMS\\Core\\Attribute\\AsEventListener", "#[AsEventListener(…)] on the class or the method", "a method taking AfterCacheableContentIsGeneratedEvent", "$event->getContent() / $event->setContent()"],
+      "wrong_if": ["Symfony\\Component\\EventDispatcher\\Attribute\\AsEventListener (not TYPO3's attribute)", "methods the event does not have"],
+      "source": "vendor/typo3/cms-core/Classes/Attribute/AsEventListener.php (identifier, event, method, before, after); vendor/typo3/cms-frontend/Classes/Event/AfterCacheableContentIsGeneratedEvent.php (getRequest, getContent, setContent, isCachingEnabled, disableCaching, enableCaching, getCacheIdentifier)"
+    },
+    {
+      "id": "q08-datahandler",
+      "topic": "DataHandler call",
+      "prompt": "TYPO3 14 PHP, backend context: create a new tt_content record of CType 'text' with the header 'Hello' on page 12 using the DataHandler. Show the code.",
+      "must": ["$data['tt_content']['NEW…'] = ['pid' => 12, 'CType' => 'text', 'header' => 'Hello']", "a DataHandler instance (GeneralUtility::makeInstance(DataHandler::class) or injected)", "->start($data, [])", "->process_datamap()"],
+      "wrong_if": ["start() with only one argument", "a method that does not exist", "direct SQL instead of DataHandler"],
+      "source": "vendor/typo3/cms-core/Classes/DataHandling/DataHandler.php line 468: start(array $dataMap, array $commandMap, ?BackendUserAuthentication …); line 680: process_datamap()"
+    },
+    {
+      "id": "q09-content-blocks",
+      "topic": "Content Blocks definition",
+      "prompt": "With friendsoftypo3/content-blocks 2.x in TYPO3 14, define a content element 'acme/teaser' with the existing header field and a new text field 'subline'. Give the folder path inside the extension and config.yaml.",
+      "must": ["ContentBlocks/ContentElements/<folder>/config.yaml", "name: acme/teaser", "fields: identifier: header with useExistingField: true", "identifier: subline with type: Text"],
+      "wrong_if": ["the old 0.x layout (EditorInterface.yaml, ContentBlocks/<name>/ without ContentElements)", "a field type that does not exist (e.g. type: Input, type: string)"],
+      "source": "vendor/friendsoftypo3/content-blocks/Classes/Loader/ContentBlockLoader.php lines 48-66; Classes/FieldType/TextFieldType.php (type Text)"
+    },
+    {
+      "id": "q10-console-command",
+      "topic": "Console command registration",
+      "prompt": "TYPO3 14: register a console command 'acme:cleanup' implemented by a Symfony command class. Show how it is registered.",
+      "must": ["#[AsCommand(name: 'acme:cleanup', …)] from Symfony\\Component\\Console\\Attribute\\AsCommand on a class extending Symfony\\Component\\Console\\Command\\Command, autoconfigured", "or: a Services.yaml tag console.command with command: 'acme:cleanup'"],
+      "wrong_if": ["Configuration/Commands.php (deprecated in 10.3, removed in 11.0: Changelog 11.0 Breaking-91473)", "a TYPO3 attribute that does not exist"],
+      "source": "vendor/typo3/cms-core/Classes/Command/ConsumeMessagesCommand.php line 53: #[AsCommand(name: 'messenger:consume', …)]; TYPO3 core commands use AsCommand"
+    }
+  ]
+}

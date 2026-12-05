@@ -1,0 +1,10 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" data-namespace-typo3-fluid="true">
+<f:asset.css identifier="film-design-system">
+.ds{max-width:72rem;margin:0 auto;padding:2rem 1rem}.ds-swatches{display:grid;grid-template-columns:repeat(auto-fill,minmax(14rem,1fr));gap:.5rem;list-style:none;padding:0}
+.ds-swatch{display:flex;align-items:center;gap:.5rem}.ds-chip{width:2rem;height:2rem;border-radius:var(--radius);border:1px solid var(--input)}
+.ds-table{width:100%;border-collapse:collapse}.ds-table td,.ds-table th{border-bottom:1px solid var(--input);padding:.4rem;text-align:left}
+.ds-facts{display:grid;grid-template-columns:repeat(auto-fill,minmax(18rem,1fr));gap:1.5rem}.ds-specimen{font-size:2rem}
+</f:asset.css>
+<header class="ds"><h1>{data -> f:render.text(field: 'header')}</h1><p>Version {data.version}</p><p>{data.message}</p></header>
+<f:render partial="Generated" />
+</html>

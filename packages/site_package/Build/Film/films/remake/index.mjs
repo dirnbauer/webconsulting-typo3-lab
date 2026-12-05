@@ -2,7 +2,29 @@
  * Films remade in the design of 2026-12-05 (`format: 2`), rendered with `render-films.mjs --remake`.
  * Same ids as the old films in films/index.mjs, which keep rendering as before until a remake replaces them.
  */
+import accessibility from './skills-accessibility.mjs';
+import contentModelling from './skills-content-modelling.mjs';
 import designSystem from './skills-design-system.mjs';
+import editorExperience from './skills-editor-experience.mjs';
 import labOverview from './lab-overview.mjs';
+import ai from './ai.mjs';
+import agenticSkills from './agentic-skills.mjs';
+import redaktion from './redaktion.mjs';
+import searchSeoAgents from './skills-search-seo-agents.mjs';
+import securityOperations from './skills-security-operations.mjs';
+import codeMigration from './skills-code-migration.mjs';
+import v14Development from './skills-v14-development.mjs';
+import testingQuality from './skills-testing-quality.mjs';
+import releaseOpenSource from './skills-release-open-source.mjs';
+import upgradePlanning from './skills-upgrade-planning.mjs';
+import provenSiteUpgrade from './skills-proven-site-upgrade.mjs';
+// Developer tools section (film worker F7)
+import developerTools from './developer-tools.mjs';
+import localModels from './local-models.mjs';
+import hardware from './hardware.mjs';
+import inklingSmall from './inkling-small.mjs';
+import openideaT3Idea from './openidea-t3-idea.mjs';
+import t3Code from './t3-code.mjs';
+import qwen4 from './qwen-4-35b.mjs';
 
-export const remakes = { ...labOverview, ...designSystem };
+export const remakes = { ...labOverview, ...ai, ...agenticSkills, ...redaktion, ...accessibility, ...contentModelling, ...designSystem, ...editorExperience, ...searchSeoAgents, ...securityOperations, ...codeMigration, ...v14Development, ...testingQuality, ...releaseOpenSource, ...upgradePlanning, ...provenSiteUpgrade, ...developerTools, ...localModels, ...hardware, ...inklingSmall, ...openideaT3Idea, ...t3Code, ...qwen4 };

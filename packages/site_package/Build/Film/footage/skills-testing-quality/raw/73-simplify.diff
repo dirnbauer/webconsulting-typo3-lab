@@ -1,0 +1,65 @@
+diff --git a/Classes/Domain/MetaProvider.php b/Classes/Domain/MetaProvider.php
+index 8b6004f..c055042 100644
+--- a/Classes/Domain/MetaProvider.php
++++ b/Classes/Domain/MetaProvider.php
+@@ -142,7 +142,7 @@ class MetaProvider
+      */
+     public function validations(int $formPid): array
+     {
+-        $items = Cast::listOfMaps(Cast::map(Cast::map(Cast::map(Cast::map($GLOBALS['TCA'][FormRepository::FIELD] ?? [])['columns'] ?? [])['validation'] ?? [])['config'] ?? [])['items'] ?? []);
++        $items = Cast::listOfMaps(self::columnConfig(FormRepository::FIELD, 'validation')['items'] ?? []);
+         $validations = [];
+         foreach ($items as $item) {
+             $value = Cast::string($item['value'] ?? '');
+@@ -168,7 +168,7 @@ class MetaProvider
+         if (!$this->forms->conditionsAvailable()) {
+             return [];
+         }
+-        $items = Cast::listOfMaps(Cast::map(Cast::map(Cast::map(Cast::map($GLOBALS['TCA'][FormRepository::RULE] ?? [])['columns'] ?? [])['ops'] ?? [])['config'] ?? [])['items'] ?? []);
++        $items = Cast::listOfMaps(self::columnConfig(FormRepository::RULE, 'ops')['items'] ?? []);
+         $offered = [];
+         foreach ($items as $item) {
+             $value = Cast::string($item['value'] ?? '');
+@@ -207,7 +207,7 @@ class MetaProvider
+     public function jevAvailable(): bool
+     {
+         // webcon_jev adds these columns exactly when it is loaded.
+-        return isset(Cast::map(Cast::map($GLOBALS['TCA'][FormRepository::RULE] ?? [])['columns'] ?? [])['tx_webconjev_decision']);
++        return isset(self::columns(FormRepository::RULE)['tx_webconjev_decision']);
+     }
+ 
+     /**
+@@ -276,12 +276,32 @@ class MetaProvider
+         return $words === '' ? $identifier : ucfirst($words);
+     }
+ 
++    /**
++     * The TCA columns of a table, or none.
++     *
++     * @return array<string, mixed>
++     */
++    private static function columns(string $table): array
++    {
++        return Cast::map(Cast::map($GLOBALS['TCA'][$table] ?? [])['columns'] ?? []);
++    }
++
++    /**
++     * The TCA `config` of one column, or none.
++     *
++     * @return array<string, mixed>
++     */
++    private static function columnConfig(string $table, string $column): array
++    {
++        return Cast::map(Cast::map(self::columns($table)[$column] ?? [])['config'] ?? []);
++    }
++
+     /**
+      * @return list<string>
+      */
+     private function allowedTypes(string $table, string $column, string $default): array
+     {
+-        $config = Cast::map(Cast::map(Cast::map(Cast::map($GLOBALS['TCA'][$table] ?? [])['columns'] ?? [])[$column] ?? [])['config'] ?? []);
++        $config = self::columnConfig($table, $column);
+         $list = Cast::string($config['itemsProcFuncValue'] ?? $default);
+ 
+         return array_values(array_filter(array_map(trim(...), explode(',', $list))));

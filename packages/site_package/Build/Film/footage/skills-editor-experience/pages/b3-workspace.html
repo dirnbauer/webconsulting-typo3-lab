@@ -1,0 +1,52 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Prepare content for a launch date.</title><style>
+:root { --bg:#f6f7f9; --panel:#ffffff; --ink:#14171c; --muted:#5b6472; --line:#d9dde3;
+  --ok:#0f7b3f; --bad:#b4231b; --warn:#9a5b00; --add:#e7f6ec; --del:#fbe9e8; --accent:#2c5cc5; }
+* { box-sizing:border-box; }
+html,body { margin:0; width:1536px; height:864px; overflow:hidden; background:var(--bg); color:var(--ink);
+  font-family:"Inter","Helvetica Neue",Arial,sans-serif; }
+.frame { position:absolute; inset:24px 28px; display:flex; flex-direction:column; gap:14px; }
+.bar { display:flex; align-items:baseline; gap:16px; }
+.bar h1 { margin:0; font-size:30px; font-weight:650; letter-spacing:-0.01em; }
+.bar .where { font-size:19px; color:var(--muted); font-family:"JetBrains Mono","SF Mono",Menlo,monospace; }
+.panel { background:var(--panel); border:1px solid var(--line); border-radius:12px; overflow:hidden; flex:1; display:flex; flex-direction:column; }
+.panel .head { padding:10px 16px; border-bottom:1px solid var(--line); font-size:17px; color:var(--muted);
+  font-family:"JetBrains Mono","SF Mono",Menlo,monospace; display:flex; gap:10px; align-items:center; }
+.dots { display:inline-flex; gap:6px; } .dots i { width:12px; height:12px; border-radius:50%; background:#d0d4da; display:block; }
+pre { margin:0; padding:14px 18px; font-family:"JetBrains Mono","SF Mono",Menlo,monospace; font-size:21px; line-height:1.38;
+  white-space:pre; overflow:hidden; }
+pre .cmd { color:var(--accent); font-weight:600; }
+pre .ok { color:var(--ok); } pre .bad { color:var(--bad); font-weight:600; } pre .warn { color:var(--warn); }
+pre .add { background:var(--add); display:inline-block; width:100%; } pre .del { background:var(--del); display:inline-block; width:100%; }
+pre .hunk { color:var(--muted); }
+.gap { display:block; margin:4px 0; padding:2px 10px; font-family:"Inter",Arial,sans-serif; font-size:15px; color:var(--muted);
+  background:repeating-linear-gradient(135deg,#eef0f3 0 8px,#f6f7f9 8px 16px); border-radius:6px; width:max-content; }
+table { border-collapse:collapse; width:100%; font-size:22px; }
+th, td { text-align:left; padding:9px 16px; border-bottom:1px solid var(--line); vertical-align:top; }
+th { font-size:16px; text-transform:uppercase; letter-spacing:.06em; color:var(--muted); font-weight:600; }
+td.num { text-align:right; font-variant-numeric:tabular-nums; font-weight:650; }
+td.mono, span.mono { font-family:"JetBrains Mono","SF Mono",Menlo,monospace; font-size:19px; }
+.pill { display:inline-block; padding:2px 10px; border-radius:999px; font-size:16px; font-weight:650; }
+.pill.bad { background:var(--del); color:var(--bad); } .pill.ok { background:var(--add); color:var(--ok); } .pill.warn { background:#fdf1dc; color:var(--warn); }
+.cols { display:flex; gap:14px; flex:1; min-height:0; } .cols > .panel { flex:1; }
+.big { font-size:64px; font-weight:700; letter-spacing:-0.02em; }
+.note { font-size:15px; color:var(--muted); }
+#focus { outline:0; }
+</style></head><body><div class="frame"><div class="bar"><h1>Prepare content for a launch date.</h1><span class="where">typo3-workspaces · scratch TYPO3 14.3.12</span></div><div class="panel"><div class="head"><span class="dots"><i></i><i></i><i></i></span>workspace Launch · edited by the editor, set to &#x27;Ready to publish&#x27;, published at the launch date</div><pre># 2026-12-05T14:21:50+01:00 scratch project film-skills-editor-experience; launch date = 2026-12-05T14:25:50+01:00
+uid  title  adminusers  members  publish_access  publish_at
+1  Launch  be_users_2  be_groups_1  2  2026-12-05 14:25:50
+# 2026-12-05T14:24:25+01:00 the editor (be_users 3) changed the headline in the Visual Editor inside workspace Launch (autosave)
+uid  header  workspace  live_uid  stage
+1  Editors type right on the page  0  0  0
+2  Launch day: the new website is live  1  1  0
+uid  header  workspace  stage
+2  Launch day: the new website is live  1  -10
+Editors type right on the page
+# 2026-12-05T14:25:56+01:00 after the launch date: the autopublish command a Scheduler task would run
+<span class="cmd">$ ddev exec vendor/bin/typo3 workspace:autopublish</span>
+<span id="focus" style="display:inline-block;width:100%"> [OK] Published 1 workspaces.                                                   
+uid  header  workspace  stage
+1  Launch day: the new website is live  0  0
+uid  title  publish_at
+1  Launch  1970-01-01 01:00:00
+Launch day: the new website is live
+</span></pre></div><div class="note">The command is the one a Scheduler task runs; no cron was set up. Traps the skill names (files are not versioned, preview links expire) were not hit in this run.</div></div></body></html>

@@ -1,0 +1,118 @@
+$ ddev exec vendor/bin/typo3 filmsite:news:assign-tags --reset --force
+
+EXT:news thematic tag assignment
+================================
+
+Storage PID: 578   Limit: 1500   Tags catalogue: 55   Per-news: 5..10   Mode: WRITE
+Reset done.
+Created 55 new tag(s) via DataHandler.
+Loaded 1255 news rows.
+Harvested tt_content for 0 news (0 distinct content rows).
+    0/1255 [░░░░░░░░░░░░░░░░░░░░░░░░░░░░]   0%  < 1 ms/< 1 ms  
+  126/1255 [▓▓░░░░░░░░░░░░░░░░░░░░░░░░░░]  10%  < 1 ms/< 1 ms  news=1226 tags=3
+  251/1255 [▓▓▓▓▓░░░░░░░░░░░░░░░░░░░░░░░]  20%  < 1 ms/< 1 ms  news=832 tags=2
+  377/1255 [▓▓▓▓▓▓▓▓░░░░░░░░░░░░░░░░░░░░]  30%  < 1 ms/< 1 ms  news=945 tags=3
+  502/1255 [▓▓▓▓▓▓▓▓▓▓▓░░░░░░░░░░░░░░░░░]  40%  < 1 ms/< 1 ms  news=614 tags=4
+  628/1255 [▓▓▓▓▓▓▓▓▓▓▓▓▓▓░░░░░░░░░░░░░░]  50%     1 s/2 s     news=740 tags=8
+  753/1255 [▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓░░░░░░░░░░░░]  60%     1 s/2 s     news=327 tags=10
+  879/1255 [▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓░░░░░░░░░]  70%     1 s/1 s     news=435 tags=7
+ 1004/1255 [▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓░░░░░░]  80%     1 s/1 s     news=104 tags=5
+ 1130/1255 [▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓░░░]  90%     1 s/1 s     news=230 tags=7
+ 1255/1255 [▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓] 100%     1 s/1 s     news=100 tags=7
+
+Distribution (tags per news)
+----------------------------
+
+ -------------------- ------ 
+  total news           1255  
+  min                  0     
+  p25                  3     
+  median               5     
+  p75                  7     
+  max                  10    
+  avg                  5.12  
+  unmatched (0 tags)   4     
+  MM rows inserted     6422  
+ -------------------- ------ 
+
+ --------------- ------ 
+  tags per news   news  
+ --------------- ------ 
+  0               4     
+  1               54    
+  2               127   
+  3               200   
+  4               185   
+  5               174   
+  6               159   
+  7               119   
+  8               80    
+  9               53    
+  10              100   
+ --------------- ------ 
+
+Per-tag popularity
+------------------
+
+ ------------------------- ---------------------- ----- ------ 
+  Tag                       Slug                   UID   News  
+ ------------------------- ---------------------- ----- ------ 
+  PHP                       php                    55    698   
+  Configuration             configuration          48    539   
+  Backend                   backend                1     473   
+  Composer                  composer               46    457   
+  TCA                       tca                    5     294   
+  Frontend                  frontend               2     255   
+  Database                  database               10    244   
+  Fluid                     fluid                  4     239   
+  Records                   records                53    197   
+  Events                    events                 8     189   
+  Extbase                   extbase                3     182   
+  Upgrades                  upgrades               33    175   
+  TypoScript                typoscript             6     172   
+  Hooks                     hooks                  9     150   
+  Requests                  requests               42    134   
+  Files                     files                  23    127   
+  Localization              localization           21    121   
+  Forms                     forms                  15    111   
+  Authentication            authentication         13    101   
+  Routing                   routing                20    100   
+  TSconfig                  tsconfig               7     95    
+  Caching                   caching                11    86    
+  Dependency injection      dependency-injection   32    78    
+  Content elements          content-elements       18    76    
+  JavaScript                javascript             26    69    
+  Images                    images                 24    66    
+  Security                  security               12    62    
+  Search                    search                 40    58    
+  Logging                   logging                34    55    
+  Console                   console                31    50    
+  Icons                     icons                  28    49    
+  Page tree                 page-tree              17    46    
+  Links                     links                  50    46    
+  Accessibility             accessibility          45    44    
+  Mail                      mail                   35    43    
+  Redirects                 redirects              38    41    
+  Validation                validation             43    41    
+  Sites                     sites                  19    40    
+  Menus                     menus                  51    40    
+  Permissions               permissions            36    39    
+  Workspaces                workspaces             22    38    
+  Frontend users            frontend-users         37    38    
+  Styles                    styles                 27    36    
+  Page module               page-module            16    33    
+  Rich text                 rich-text              25    31    
+  Schema                    schema                 49    28    
+  DataHandler               datahandler            44    26    
+  Scheduler                 scheduler              30    24    
+  Dashboard                 dashboard              29    21    
+  Middleware                middleware             41    21    
+  SEO                       seo                    39    14    
+  Data processors           data-processors        52    14    
+  Content Security Policy   csp                    14    7     
+  Webhooks                  webhooks               54    5     
+  Testing                   testing                47    4     
+ ------------------------- ---------------------- ----- ------ 
+
+ [OK] Tagged 1255 news with 6422 MM rows.                                       
+

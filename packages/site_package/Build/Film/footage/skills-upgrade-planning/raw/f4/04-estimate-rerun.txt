@@ -1,0 +1,8 @@
+$ python3 scripts/estimate.py
+Extension                                        Installed  Target                                 Category                     Risk       Hours
+27 TYPO3 system extensions                       13.4.40    14.3.12                                TYPO3 Core                   low       0–0 h
+bk2k/bootstrap-package                           15.0.4     16.0.1 (^13.4 || ^14.3)                Public third-party (active)  low       0–4 h
+typo3/cms-introduction                           4.7.0      none stable; 5.0.x-dev (^13.4 || ^14.3) Public third-party (stale)   medium    2–4 h
+Project (site config, 3 sys_template records)    -          -                                      Project ops                  low     0.5–1 h
+Total (calibration 1.0; Phase 4 found no trigger, so no multiplier applies)                                                            2.5–9 h
+exit=0

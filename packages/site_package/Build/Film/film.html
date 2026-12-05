@@ -230,6 +230,10 @@ html.style-home :is(.headline, .serif, .wordmark, .end-head, .copy h2, .points-h
 .d-term .term-line { min-height: 1.4em; }
 .d-term .t-success { color: #86efac; } .d-term .t-warning { color: #fcd34d; } .d-term .t-error { color: #fca5a5; } .d-term .t-muted { color: #8f8a84; }
 .d-term .ps { color: var(--accent); margin-right: 0.6em; }
+/* A command is the quiet part of a terminal (24 px, dimmed); the result is the loud part. */
+.d-term .term-line.d-cmd { font-size: 24px; color: #8f8a84; }
+.d-term .term-line.d-cmd .ps { color: #8f8a84; }
+.d-term .term-line.d-cmd span[class^="t-"] { color: inherit; }
 .d-scrim { position: absolute; inset: 0; z-index: 7; background: linear-gradient(15deg, rgb(7 7 9 / 0.94) 0%, rgb(7 7 9 / 0.82) 30%, rgb(7 7 9 / 0.35) 52%, rgb(7 7 9 / 0) 70%); }
 .d-title { position: absolute; left: 96px; bottom: 151px; z-index: 8; max-width: 1320px; display: flex; flex-direction: column; gap: 18px; }
 .d-title h1 { font-family: var(--sans); font-size: 96px; line-height: 1.05; font-weight: 650; letter-spacing: -0.035em; color: var(--ink); text-wrap: balance; }
@@ -263,7 +267,7 @@ import { HOST } from './films/feature-film.mjs';
 import { createBackground } from './lib/backgrounds.mjs';
 import { LEAD, TAIL, cue, header, leadOf, tailOf, timeline } from './lib/timeline.mjs';
 import { remakes } from './films/remake/index.mjs';
-import { ANSWER, AREA, ASK, BAND, CLIENTS, CLOSE, DISSOLVE, FRAME, LABEL, OPENING, SAFE, TEXT, answerHeightProblem, answersOf, askMs, coverGeometry, labelProblems, overlaps, placeChip, placeLabel, readabilityProblems, validateDesignSpec, withoutUnanswered } from './lib/design.mjs';
+import { ANSWER, AREA, ASK, BAND, CLIENTS, CLOSE, COMMAND, DISSOLVE, FRAME, LABEL, OPENING, SAFE, TEXT, isCommandLine, shownCommand, windowTitles, answerHeightProblem, answersOf, askMs, coverGeometry, labelProblems, overlaps, placeChip, placeLabel, readabilityProblems, validateDesignSpec, withoutUnanswered } from './lib/design.mjs';
 
 const params = new URLSearchParams(location.search);
 // ?spec=/cache/specs/draft.mjs adds the films of an unregistered spec module
@@ -1149,7 +1153,7 @@ function playClip(clip, part, a, b) {
   }
 }
 
-const titleOf = (part) => part.title ?? part.terminal?.title ?? part.url ?? '';
+const titleOf = (part) => part?.title ?? part?.terminal?.title ?? part?.url ?? '';
 
 /**
  * One answer in the answer band, for film time [a, b] (a = complete, b = covered or gone). Returns the box,
@@ -1165,8 +1169,26 @@ function answerPart(layer, part, a, b, { full = false, focus = null, name = 'ans
   if (part.terminal) {
     const term = part.terminal;
     const body = node('div', 'd-term', push);
-    if (term.prompt) node('div', 'term-line', body, `<span class="ps">${escape(term.ps ?? '$')}</span>${escape(term.prompt)}`);
-    lines = term.lines.map((line, i) => node('div', 'term-line', body, terminalLine(line, i, [])));
+    // Commands (the prompt and every "$ " line) are the quiet part: 24 px, dimmed, at most two lines.
+    const command = (text, ps) => {
+      const el = node('div', 'term-line d-cmd', body, `${ps ? `<span class="ps">${escape(ps)}</span>` : ''}${escape(text)}`);
+      const lineHeight = parseFloat(getComputedStyle(el).lineHeight) || COMMAND.px * 1.4;
+      const rendered = Math.round(el.offsetHeight / lineHeight);
+      if (rendered > COMMAND.maxLines) {
+        const probe = node('span', '', el, 'M'.repeat(40));
+        probe.style.whiteSpace = 'pre';
+        const perLine = Math.floor((el.clientWidth / (probe.offsetWidth / 40))) - (ps ? ps.length + 1 : 0);
+        probe.remove();
+        const [first] = shownCommand(text, perLine, rendered);
+        el.innerHTML = `${ps ? `<span class="ps">${escape(ps)}</span>` : ''}${escape(first)}`;
+        node('div', 'term-line d-cmd', body, '…');
+      }
+      return el;
+    };
+    if (term.prompt) command(term.prompt, term.ps ?? '$');
+    lines = term.lines.map((line, i) => (isCommandLine(line)
+      ? command(String(Array.isArray(line) ? line[1] : line?.text ?? line).replace(/^\$ /, ''), '$')
+      : node('div', 'term-line', body, terminalLine(line, i, []))));
     // Set in the film's own type, as large as the area allows: from 52 px down, never under 30 px.
     let px = term.px ?? TEXT.terminalMaxPx;
     body.style.fontSize = `${px}px`;
@@ -1234,14 +1256,17 @@ function bandLabel(layer, spec, part, at, until, chip, name) {
     opacity(el, at, at + 200, out - 200, out);
   }
   const title = titleOf(part);
-  if (title && until - out > 600) {
-    const el = node('div', 'd-window', layer, escape(title));
-    const size = { w: el.offsetWidth, h: el.offsetHeight };
-    const spot = placeLabel(size);
-    place(el, spot.x, spot.y);
-    if (chip && overlaps({ ...spot, ...size }, chip)) flag('label', `${name}: the window title "${title}" overlaps the ask chip`);
-    opacity(el, out, out + 300, until - 200, until);
-  }
+  if (part && title && until - out > 600) windowTitle(layer, title, out, until, chip, name);
+}
+
+/** A picture's window title in the top band (22 px mono), right-aligned, from `from` to `to`. */
+function windowTitle(layer, title, from, to, chip, name) {
+  const el = node('div', 'd-window', layer, escape(title));
+  const size = { w: el.offsetWidth, h: el.offsetHeight };
+  const spot = placeLabel(size);
+  place(el, spot.x, spot.y);
+  if (chip && overlaps({ ...spot, ...size }, chip)) flag('label', `${name}: the window title "${title}" overlaps the ask chip`);
+  opacity(el, from, from + 300, to - 200, to);
 }
 
 /** Whether the scene after this one opens on a picture (it covers this one) or on the stage (ask, close). */
@@ -1342,7 +1367,10 @@ builders.askAnswer = (scene) => {
   if (parts.some((part) => part.label)) {
     parts.forEach((part, i) => bandLabel(layer, part.label, part, scene.parts[i].at, scene.parts[i].end, chip, `label "${part.label?.head ?? ''}"`));
   } else {
-    bandLabel(layer, scene.label ?? { head: scene.chapter }, parts[0], scene.answerAt, end, chip, `label of beat ${scene.index}`);
+    // The beat's label, then each picture's own window title once the label has left.
+    bandLabel(layer, scene.label ?? { head: scene.chapter }, null, scene.answerAt, end, chip, `label of beat ${scene.index}`);
+    const titled = parts.map((part, i) => ({ title: titleOf(part), at: i ? scene.parts[i].at : scene.answerAt, end: i < parts.length - 1 ? scene.parts[i].end : end }));
+    windowTitles(titled, scene.answerAt).forEach((w, i) => windowTitle(layer, w.title, w.from, w.to, chip, `window title ${i + 1} of beat ${scene.index}`));
   }
   STILLS.push({ name: `${n}-${slug(scene.chapter ?? 'beat')}`, at: Math.round((start + end) / 2) });
   // Beyond the plan's list: the beat with its label and the ask chip, to review the top band.
@@ -1352,7 +1380,8 @@ builders.askAnswer = (scene) => {
 
 builders.close = (scene) => {
   const layer = node('section', 'd-layer');
-  const box = node('div', 'd-close', layer, `<div class="d-close-line"><span class="ps">$ </span><span></span><i></i></div><div class="d-close-address">${escape(scene.address)}</div>`);
+  // A command is typed after a prompt sign; an address (`promptSign: false`) is typed without one.
+  const box = node('div', 'd-close', layer, `<div class="d-close-line"><span class="ps">${scene.promptSign === false ? '' : '$ '}</span><span></span><i></i></div><div class="d-close-address">${escape(scene.address)}</div>`);
   const line = box.children[0];
   const typed = line.children[1];
   const caret = line.children[2];
@@ -1517,7 +1546,8 @@ window.ready = (async () => {
     duration: DURATION,
     lead: FILM_LEAD,
     content: TL.duration,
-    lines: TL.lines.map(({ at, duration, end, file, show, say, measured }) => ({ at: at + FILM_LEAD, duration, end, file, show, say, measured })),
+    // A design film's captions are timed by the takes' words (lib/captions.mjs); older films do not carry them.
+    lines: TL.lines.map(({ at, duration, end, file, show, say, measured, words }) => ({ at: at + FILM_LEAD, duration, end, file, show, say, measured, ...(DESIGN ? { words } : {}) })),
     scenes: TL.scenes.map(({ type, start, end, chapter }) => ({ type, start: start + FILM_LEAD, end: end + FILM_LEAD, chapter })),
     // The design of 2026-12-05: its checks (render-films.mjs fails on those not resting on estimates),
     // the review stills and the beats left out of a review cut.

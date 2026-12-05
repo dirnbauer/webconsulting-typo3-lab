@@ -1,0 +1,13 @@
+# Phase 4: the project has no extension of its own (packages/ is empty); its code is the site configuration and the TypoScript in the database
+$ ls packages; find . -name ext_tables.php -path "./packages/*"
+
+$ ddev mysql -e "select uid,pid,title from sys_template where deleted=0"
+1	1	Main TypoScript Rendering
+2	69	Grid Example (overrides content selection for subpages)
+3	4	Introduction Package
+
+$ ddev mysql -e "select count(*) from sys_template where deleted=0 and (config like '%concatenate%' or config like '%compress%' or config like '%TSFE%' or include_static_file like '%INCLUDE_TYPOSCRIPT%')"
+0
+
+$ grep -c . config/sites/introduction/config.yaml; grep -n "dependencies\|imports" config/sites/introduction/config.yaml
+44

@@ -1,0 +1,14 @@
+[BUGFIX] Allow configurePlugin() without pluginType
+
+Since #105538 the fifth argument $pluginType of
+ExtensionUtility::configurePlugin() may be omitted: it defaults
+to "CType" and is kept for backwards compatibility only. The
+Extension Scanner still required five arguments and reported
+every call with four or fewer as a strong match, so extensions
+that followed the migration were flagged as broken.
+
+Passing "list_type" is still reported by the
+MethodCallArgumentValueMatcher configuration.
+
+Resolves: #<forge issue, not filed>
+Releases: main, 14.3

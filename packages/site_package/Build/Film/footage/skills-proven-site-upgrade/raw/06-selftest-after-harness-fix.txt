@@ -1,0 +1,11 @@
+$ t3u selftest-determinism --fresh-browser
+[t3u] · self-test visual workers: 8 (machine default from 10 logical CPUs; pass --visual-workers to prove another count)
+[t3u] → self-test pass A
+[t3u] → stage 1/2 complete: 80 http, 80 dom, 0 error(s)
+[t3u] → stage 3 complete: 360 screenshot(s)
+[t3u] → self-test pass B (fresh browser)
+[t3u] → stage 1/2 complete: 80 http, 80 dom, 0 error(s)
+[t3u] → stage 3 complete: 360 screenshot(s)
+[t3u] ✓ Determinism proven over 360 captures. Comparisons are now permitted. Pass B was promoted to the unsealed Baseline A capture.
+[t3u] ✓ determinism proven
+exit=0

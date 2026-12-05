@@ -31,6 +31,13 @@ export const BAND = { top: 0, height: 86 };
 export const AREA = { x: 96, y: 86, w: 1728, h: 843 };
 /** Readable text (plan section 6, "Pictures are read"): the text the voice points at, in the frame. */
 export const TEXT = { minPx: 24, terminalMinPx: 30, terminalMaxPx: 52 };
+/**
+ * In a terminal the command is the quiet part and the result the loud part (plan section 6, "What a person
+ * would look at"): a command (the prompt, and every line that starts with "$ ") is set at 24 px, dimmed; a
+ * command longer than two lines shows its first line and an ellipsis line (the whole command stays in the
+ * transcript). The result is set from 52 px down to 30 px as before.
+ */
+export const COMMAND = { px: 24, maxLines: 2 };
 /** The montage's dissolve: the next picture starts 360 ms before its time and is complete 160 ms after. */
 export const DISSOLVE = { lead: 360, tail: 160 };
 export const OPENING = { voiceAt: 300, titleIn: 300, titleGone: 2800, veil: 0.55, blur: 8, sharpen: 400, minFirstBeat: 2500, titlePx: 96, audiencePx: 36, clientsPx: 28 };
@@ -376,4 +383,41 @@ export function soundProblems({ integrated, truePeak }) {
 /** Splits problems into those that fail the render and those that rest on estimated line lengths. */
 export function verdict(problems) {
     return { failing: problems.filter((p) => !p.estimated), estimated: problems.filter((p) => p.estimated) };
+}
+
+/** Whether a terminal line is a command ("$ …"): set quietly at COMMAND.px. */
+export function isCommandLine(line) {
+    const text = typeof line === 'string' ? line : Array.isArray(line) ? line[1] : line?.text;
+    return /^\$ /.test(String(text ?? ''));
+}
+
+/**
+ * A command as shown: whole when it takes at most two lines (`lines`, measured in the frame; by default
+ * estimated from `perLine` characters a line), else its first `perLine` characters and an ellipsis line.
+ */
+export function shownCommand(text, perLine, lines = Math.ceil([...String(text)].length / Math.max(1, perLine))) {
+    if (lines <= COMMAND.maxLines) return [String(text)];
+    return [[...String(text)].slice(0, Math.max(1, perLine)).join(''), '…'];
+}
+
+/**
+ * The window titles in the top band for the pictures of a beat. `parts` are { title, at, end } in film time;
+ * the beat's label holds the band for LABEL.leavesAfter from `labelAt`. Each picture shows its own title once
+ * the label has left (a picture without a title keeps the title before it); a title shorter than 600 ms on
+ * screen is left out. Returns [{ title, from, to }].
+ */
+export function windowTitles(parts, labelAt, { labelled = true } = {}) {
+    const free = labelled ? labelAt + LABEL.leavesAfter : -Infinity;
+    const out = [];
+    let last = '';
+    parts.forEach((part) => {
+        const title = part.title || last;
+        last = title;
+        const from = Math.max(part.at, free);
+        if (!title || part.end - from <= 600) return;
+        const before = out.at(-1);
+        if (before && before.title === title && before.to >= from) before.to = part.end;
+        else out.push({ title, from, to: part.end });
+    });
+    return out;
 }

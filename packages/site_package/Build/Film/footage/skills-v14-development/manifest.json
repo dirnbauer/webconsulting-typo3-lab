@@ -1,0 +1,198 @@
+{
+  "film": "skills-v14-development",
+  "skills": "github.com/dirnbauer/typo3-skills @ c158583",
+  "client": "Claude Code (Opus 5.5), run by the film worker F2",
+  "date": "2026-12-05",
+  "opening": {
+    "png": "png/b4-module-filtered.png",
+    "why": "the running TYPO3 14.3.12 backend with the new module and its Lit filter: the only full product screenshot of the six"
+  },
+  "beats": [
+    {
+      "beat": 1,
+      "ask": null,
+      "pictures": [
+        {
+          "png": "png/b4-module-filtered.png",
+          "focus": [
+            0.368,
+            0.3,
+            0.617,
+            0.433
+          ],
+          "note": "the opening picture: the module in the running backend (same as beat 4)"
+        }
+      ]
+    },
+    {
+      "beat": 2,
+      "ask": "Write a backend controller.",
+      "skill": "typo3-v14-reference",
+      "where": "scratch extension film_v14_demo; lookups in the scratch DDEV project's /var/www/html/v14/vendor/typo3",
+      "commands": [
+        "ddev exec grep … (raw/51-api-lookup.txt)",
+        "php -l"
+      ],
+      "numbers": {
+        "apis_checked": 9,
+        "core_version": "14.3.12"
+      },
+      "pictures": [
+        {
+          "html": "pages/b2-controller.html",
+          "png": "png/b2-controller.png",
+          "focus": [
+            0.517,
+            0.152,
+            0.452,
+            0.503
+          ]
+        }
+      ]
+    },
+    {
+      "beat": 3,
+      "ask": "Which TypoScript key sets the page title?",
+      "skill": "typo3-typoscript-ref",
+      "where": "film_v14_demo, version detected 14 / docs 14.3",
+      "commands": [
+        "scripts/lookup.sh --update (anonymous fallback)",
+        "scripts/lookup.sh \"page title\"",
+        "scripts/lookup.sh \"pageTitle\""
+      ],
+      "numbers": {
+        "files_matched": 9,
+        "pages_cached": 443,
+        "fetched_anonymously": true,
+        "first_run_results": 0
+      },
+      "pictures": [
+        {
+          "html": "pages/b3-typoscript.html",
+          "png": "png/b3-typoscript.png",
+          "focus": [
+            0.031,
+            0.559,
+            0.939,
+            0.217
+          ]
+        }
+      ]
+    },
+    {
+      "beat": 4,
+      "ask": "Build this module's list as a Web Component.",
+      "skill": "typo3-webcomponents",
+      "where": "scratch DDEV project, backend module Content > Recent pages",
+      "commands": [
+        "Configuration/JavaScriptModules.php",
+        "PageRenderer::loadJavaScriptModule",
+        "Lit element <film-page-filter>"
+      ],
+      "numbers": {
+        "rows": 10,
+        "rows_after_filter_elements": 6
+      },
+      "pictures": [
+        {
+          "png": "png/b4-module-filtered.png",
+          "focus": [
+            0.368,
+            0.3,
+            0.617,
+            0.433
+          ],
+          "note": "screenshot of the running backend, filter 'elements'"
+        },
+        {
+          "png": "png/b4-module.png",
+          "focus": [
+            0.368,
+            0.3,
+            0.617,
+            0.632
+          ],
+          "note": "unfiltered"
+        }
+      ]
+    },
+    {
+      "beat": 5,
+      "ask": "Start a TYPO3 14 for this.",
+      "skill": "typo3-ddev",
+      "where": "scratch DDEV project film-skills-v14-development",
+      "commands": [
+        "ddev start",
+        "ddev install-v14",
+        "curl /typo3/login",
+        "curl /camino/"
+      ],
+      "numbers": {
+        "ddev_start_seconds": 14,
+        "install_seconds": 37,
+        "login_status": 200,
+        "camino_status": 200,
+        "failed_attempts_before": 7,
+        "template_fixes": 6
+      },
+      "pictures": [
+        {
+          "html": "pages/b5-ddev.html",
+          "png": "png/b5-ddev.png",
+          "focus": [
+            0.031,
+            0.353,
+            0.939,
+            0.067
+          ]
+        },
+        {
+          "png": "png/b5-camino-fixed-skill.png",
+          "focus": [
+            0.095,
+            0.29,
+            0.31,
+            0.15
+          ],
+          "note": "the Camino site of the same instance; focus read off the picture (the headline)"
+        },
+        {
+          "png": "png/b5-login-fixed-skill.png",
+          "focus": [
+            0.416,
+            0.354,
+            0.168,
+            0.232
+          ],
+          "note": "the backend login of the same instance"
+        }
+      ]
+    }
+  ],
+  "f4": {
+    "note": "Assembly worker F4, 2026-12-05: the scratch project rebuilt from ~/projects/film-runs/skills-v14-development/clean (run.sh, the fixed .ddev; transcript clean/rebuild-f4.txt: start, install-v14 50 s, login and Camino 200, TYPO3 14.3.12), captured, then removed with ddev delete -Oy.",
+    "pictures": {
+      "shots-hd/narrow-module.png": "capture/site-shots-hd.mjs capture/jobs-v14-narrow.json, VIEW_W=1100 VIEW_H=619 DPR=4: Content > Recent pages, filter empty (the mounted extension carried the fix of film/testing-quality; the picture equals master: empty filter, ten rows)",
+      "shots-hd/narrow-module-filtered.png": "same job: \"elements\" typed, six rows",
+      "shots-hd/module.png, module-filtered.png, camino.png, login.png": "capture/site-shots-hd.mjs capture/jobs-v14.json (1440 x 810 CSS px, 3 device px; module pictures taken with master)",
+      "shots-hd/narrow-camino.png, narrow-login.png": "same narrow job, unused"
+    },
+    "measured": {
+      "narrow-module-filtered.png heading": 85,
+      "narrow-module-filtered.png row": 38,
+      "camino.png headline": 91
+    },
+    "reruns": {
+      "raw/f4/51-api-lookup-rerun.txt": "the five greps in ~/projects/film-runs/skills-code-migration/tools-v14/vendor/typo3 (TYPO3 14.3.12): output identical to raw/51",
+      "raw/f4/57-lookup-page-title-rerun.txt": "lookup.sh by its real path from ~/projects/film-runs/skills-v14-development/film_v14_demo: output identical to raw/57 (whose command was shown as scripts/lookup.sh)",
+      "raw/f4/60-ddev-rerun.txt": "ddev start -y, ddev install-v14, two curls, --version in clean/film_v14_demo (project deleted afterwards); replaces raw/60, whose run.sh echoed other commands than it ran",
+      "recorder": "footage/skills-code-migration/capture/rec-f4.sh (prints the exact command string it runs)"
+    },
+    "round3": {
+      "skills": "github.com/dirnbauer/typo3-skills, branch fixes-2026-12 at 6095a84 (release 1.1.0 prepared in 785f276), cloned read-only from ~/projects/skill-fixes/typo3-skills to ~/projects/film-runs/_skills-f4: typo3-ddev (0a703bb)",
+      "run": "new scratch folder ~/projects/film-runs/skills-v14-development/released/film_v14_demo (extension at 14d5724), the templates of the released skill copied (raw/f4/60-released-setup.txt), webconsulting-fix-ddev-v14.sh --check and repair, ddev start, ddev install-v14, removed afterwards: raw/f4/60-released-ddev.txt",
+      "pictures": "shots-hd/released-module.png, released-module-filtered.png, released-camino-wide.png from that instance (capture/jobs-v14-released*.json)",
+      "unchanged": "beat 3: lookup.sh is byte-identical in the release; beat 2 and 4: typo3-v14-reference changed module-label text only, the module already uses the domain form"
+    }
+  }
+}

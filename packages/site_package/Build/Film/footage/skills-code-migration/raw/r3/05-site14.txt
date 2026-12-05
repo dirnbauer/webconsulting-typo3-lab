@@ -1,0 +1,316 @@
+$ ddev config --project-name=film-code-migration --project-type=typo3 --docroot=public --php-version=8.4 --database=mariadb:10.11 --omit-containers=ddev-ssh-agent
+[32mCreating a new DDEV project config in the current directory (~/projects/film-runs/skills-code-migration-2/site14)[0m
+[32mOnce completed, your configuration will be written to ~/projects/film-runs/skills-code-migration-2/site14/.ddev/config.yaml
+[0m
+[32mCreated docroot at ~/projects/film-runs/skills-code-migration-2/site14/public[0m
+[32mConfiguring a 'typo3' project named 'film-code-migration' with docroot 'public' at '~/projects/film-runs/skills-code-migration-2/site14/public'.
+For full details use 'ddev describe'.[0m
+[32mConfiguration complete. You may now run 'ddev start'.[0m
+exit=0
+$ ddev start -y
+Starting film-code-migration...
+Building project images....Image ddev/ddev-dbserver-mariadb-10.11:v1.25.4-film-code-migration-built Built 
+Image ddev/ddev-webserver:v1.25.4-film-code-migration-built Built 
+
+[32mProject images built in 2s.[0m
+Network ddev-film-code-migration_default Created 
+Container ddev-film-code-migration-db Created 
+Container ddev-film-code-migration-web Created 
+Starting Mutagen sync process...
+[32mMutagen sync flush completed in 1s.
+For details on sync status 'ddev mutagen st film-code-migration -l'[0m
+Waiting for containers to become ready: [web db]... ready in 1.5s
+ddev-router already running, pushing new config...
+[32mSuccessfully started film-code-migration[0m
+[32mYour project can be reached at https://film-code-migration.ddev.site
+See 'ddev describe' for alternate URLs.[0m
+exit=0
+$ ddev composer create-project "typo3/cms-base-distribution:^14.3" --no-interaction
+Executing Composer command: [composer create-project --no-interaction --no-plugins --no-scripts --no-install typo3/cms-base-distribution:^14.3 /tmp/jUXKrg]
+
+Creating a "typo3/cms-base-distribution:^14.3" project at "/tmp/jUXKrg"
+Ignoring the "home" config set in the root package, use the COMPOSER_HOME env var to change it.
+Installing typo3/cms-base-distribution (v14.3.0)
+Plugins have been disabled.
+  - Installing typo3/cms-base-distribution (v14.3.0): Extracting archive
+Created project in /tmp/jUXKrg
+
+Moving install to Composer root
+Executing Composer command: [composer install --no-interaction]
+
+Generating class alias map file
+
+No composer.lock file present. Updating dependencies to latest instead of installing from lock file. See https://getcomposer.org/install for more information.
+Loading composer repositories with package information
+Updating dependencies
+Lock file operations: 105 installs, 0 updates, 0 removals
+  - Locking bacon/bacon-qr-code (v3.1.1)
+  - Locking christian-riesen/base32 (2.0.1)
+  - Locking composer/class-map-generator (1.9.0)
+  - Locking composer/pcre (3.4.0)
+  - Locking composer/semver (3.6.0)
+  - Locking dasprid/enum (1.0.7)
+  - Locking doctrine/dbal (4.4.5)
+  - Locking doctrine/deprecations (1.2.0)
+  - Locking doctrine/instantiator (2.0.0)
+  - Locking doctrine/lexer (3.0.3)
+  - Locking egulias/email-validator (4.0.5)
+  - Locking enshrined/svg-sanitize (1.1.1)
+  - Locking firebase/php-jwt (v7.2.2)
+  - Locking guzzlehttp/guzzle (8.6.2)
+  - Locking guzzlehttp/promises (3.2.0)
+  - Locking guzzlehttp/psr7 (3.6.0)
+  - Locking lolli42/finediff (1.1.2)
+  - Locking masterminds/html5 (2.12.0)
+  - Locking nikic/php-parser (v5.10.0)
+  - Locking phpdocumentor/reflection-common (2.2.1)
+  - Locking phpdocumentor/reflection-docblock (6.0.3)
+  - Locking phpdocumentor/type-resolver (2.1.0)
+  - Locking phpstan/phpdoc-parser (2.6.1)
+  - Locking psr/cache (3.0.0)
+  - Locking psr/clock (1.0.0)
+  - Locking psr/container (2.0.2)
+  - Locking psr/event-dispatcher (1.0.0)
+  - Locking psr/http-client (1.0.3)
+  - Locking psr/http-factory (1.1.0)
+  - Locking psr/http-message (2.0)
+  - Locking psr/http-server-handler (1.0.2)
+  - Locking psr/http-server-middleware (1.0.2)
+  - Locking psr/log (3.0.2)
+  - Locking symfony/cache (v7.4.25)
+  - Locking symfony/cache-contracts (v3.8.1)
+  - Locking symfony/clock (v7.4.21)
+  - Locking symfony/config (v7.4.24)
+  - Locking symfony/console (v7.4.24)
+  - Locking symfony/dependency-injection (v7.4.25)
+  - Locking symfony/deprecation-contracts (v3.8.1)
+  - Locking symfony/doctrine-messenger (v7.4.24)
+  - Locking symfony/event-dispatcher (v7.4.17)
+  - Locking symfony/event-dispatcher-contracts (v3.8.1)
+  - Locking symfony/expression-language (v7.4.25)
+  - Locking symfony/filesystem (v7.4.25)
+  - Locking symfony/finder (v7.4.25)
+  - Locking symfony/http-foundation (v7.4.25)
+  - Locking symfony/mailer (v7.4.24)
+  - Locking symfony/messenger (v7.4.24)
+  - Locking symfony/mime (v7.4.24)
+  - Locking symfony/options-resolver (v7.4.22)
+  - Locking symfony/polyfill-ctype (v1.37.0)
+  - Locking symfony/polyfill-intl-grapheme (v1.44.1)
+  - Locking symfony/polyfill-intl-idn (v1.43.0)
+  - Locking symfony/polyfill-intl-normalizer (v1.43.0)
+  - Locking symfony/polyfill-mbstring (v1.44.1)
+  - Locking symfony/polyfill-php80 (v1.43.0)
+  - Locking symfony/polyfill-php82 (v1.43.0)
+  - Locking symfony/polyfill-php83 (v1.44.1)
+  - Locking symfony/polyfill-php84 (v1.43.0)
+  - Locking symfony/polyfill-php85 (v1.44.0)
+  - Locking symfony/polyfill-uuid (v1.43.0)
+  - Locking symfony/process (v7.4.24)
+  - Locking symfony/property-access (v7.4.25)
+  - Locking symfony/property-info (v7.4.24)
+  - Locking symfony/rate-limiter (v7.4.24)
+  - Locking symfony/routing (v7.4.24)
+  - Locking symfony/service-contracts (v3.8.1)
+  - Locking symfony/string (v7.4.25)
+  - Locking symfony/translation (v7.4.24)
+  - Locking symfony/translation-contracts (v3.8.1)
+  - Locking symfony/type-info (v7.4.24)
+  - Locking symfony/uid (v7.4.21)
+  - Locking symfony/validator (v7.4.25)
+  - Locking symfony/var-exporter (v7.4.22)
+  - Locking symfony/yaml (v7.4.25)
+  - Locking typo3/class-alias-loader (v2.0.1)
+  - Locking typo3/cms-backend (v14.3.12)
+  - Locking typo3/cms-belog (v14.3.12)
+  - Locking typo3/cms-beuser (v14.3.12)
+  - Locking typo3/cms-cli (v3.1.3)
+  - Locking typo3/cms-composer-installers (v5.0.2)
+  - Locking typo3/cms-core (v14.3.12)
+  - Locking typo3/cms-dashboard (v14.3.12)
+  - Locking typo3/cms-extbase (v14.3.12)
+  - Locking typo3/cms-felogin (v14.3.12)
+  - Locking typo3/cms-filelist (v14.3.12)
+  - Locking typo3/cms-fluid (v14.3.12)
+  - Locking typo3/cms-fluid-styled-content (v14.3.12)
+  - Locking typo3/cms-form (v14.3.12)
+  - Locking typo3/cms-frontend (v14.3.12)
+  - Locking typo3/cms-impexp (v14.3.12)
+  - Locking typo3/cms-info (v14.3.12)
+  - Locking typo3/cms-install (v14.3.12)
+  - Locking typo3/cms-reactions (v14.3.12)
+  - Locking typo3/cms-recycler (v14.3.12)
+  - Locking typo3/cms-rte-ckeditor (v14.3.12)
+  - Locking typo3/cms-seo (v14.3.12)
+  - Locking typo3/cms-sys-note (v14.3.12)
+  - Locking typo3/cms-tstemplate (v14.3.12)
+  - Locking typo3/cms-viewpage (v14.3.12)
+  - Locking typo3/cms-webhooks (v14.3.12)
+  - Locking typo3/html-sanitizer (v2.4.0)
+  - Locking typo3fluid/fluid (5.3.2)
+  - Locking webmozart/assert (2.5.1)
+Writing lock file
+Installing dependencies from lock file (including require-dev)
+Package operations: 105 installs, 0 updates, 0 removals
+    0 [>---------------------------]    0 [->--------------------------]
+  - Installing typo3/class-alias-loader (v2.0.1): Extracting archive
+  - Installing typo3/cms-composer-installers (v5.0.2): Extracting archive
+  - Installing dasprid/enum (1.0.7): Extracting archive
+  - Installing bacon/bacon-qr-code (v3.1.1): Extracting archive
+  - Installing christian-riesen/base32 (2.0.1): Extracting archive
+  - Installing symfony/finder (v7.4.25): Extracting archive
+  - Installing composer/pcre (3.4.0): Extracting archive
+  - Installing composer/class-map-generator (1.9.0): Extracting archive
+  - Installing composer/semver (3.6.0): Extracting archive
+  - Installing doctrine/instantiator (2.0.0): Extracting archive
+  - Installing doctrine/lexer (3.0.3): Extracting archive
+  - Installing enshrined/svg-sanitize (1.1.1): Extracting archive
+  - Installing firebase/php-jwt (v7.2.2): Extracting archive
+  - Installing symfony/polyfill-php82 (v1.43.0): Extracting archive
+  - Installing symfony/polyfill-php80 (v1.43.0): Extracting archive
+  - Installing symfony/deprecation-contracts (v3.8.1): Extracting archive
+  - Installing psr/http-message (2.0): Extracting archive
+  - Installing psr/http-factory (1.1.0): Extracting archive
+  - Installing psr/http-client (1.0.3): Extracting archive
+  - Installing guzzlehttp/psr7 (3.6.0): Extracting archive
+  - Installing guzzlehttp/promises (3.2.0): Extracting archive
+  - Installing guzzlehttp/guzzle (8.6.2): Extracting archive
+  - Installing symfony/polyfill-mbstring (v1.44.1): Extracting archive
+  - Installing lolli42/finediff (1.1.2): Extracting archive
+  - Installing symfony/polyfill-ctype (v1.37.0): Extracting archive
+  - Installing webmozart/assert (2.5.1): Extracting archive
+  - Installing phpstan/phpdoc-parser (2.6.1): Extracting archive
+  - Installing phpdocumentor/reflection-common (2.2.1): Extracting archive
+  - Installing doctrine/deprecations (1.2.0): Extracting archive
+  - Installing phpdocumentor/type-resolver (2.1.0): Extracting archive
+  - Installing phpdocumentor/reflection-docblock (6.0.3): Extracting archive
+  - Installing psr/clock (1.0.0): Extracting archive
+  - Installing psr/http-server-handler (1.0.2): Extracting archive
+  - Installing psr/http-server-middleware (1.0.2): Extracting archive
+  - Installing symfony/var-exporter (v7.4.22): Extracting archive
+  - Installing psr/container (2.0.2): Extracting archive
+  - Installing symfony/service-contracts (v3.8.1): Extracting archive
+  - Installing psr/cache (3.0.0): Extracting archive
+  - Installing symfony/cache-contracts (v3.8.1): Extracting archive
+  - Installing psr/log (3.0.2): Extracting archive
+  - Installing symfony/cache (v7.4.25): Extracting archive
+  - Installing symfony/filesystem (v7.4.25): Extracting archive
+  - Installing symfony/config (v7.4.24): Extracting archive
+  - Installing symfony/polyfill-intl-normalizer (v1.43.0): Extracting archive
+  - Installing symfony/polyfill-intl-grapheme (v1.44.1): Extracting archive
+  - Installing symfony/string (v7.4.25): Extracting archive
+  - Installing symfony/console (v7.4.24): Extracting archive
+  - Installing symfony/dependency-injection (v7.4.25): Extracting archive
+  - Installing symfony/polyfill-php83 (v1.44.1): Extracting archive
+  - Installing symfony/clock (v7.4.21): Extracting archive
+  - Installing symfony/messenger (v7.4.24): Extracting archive
+  - Installing doctrine/dbal (4.4.5): Extracting archive
+  - Installing symfony/doctrine-messenger (v7.4.24): Extracting archive
+  - Installing psr/event-dispatcher (1.0.0): Extracting archive
+  - Installing symfony/event-dispatcher-contracts (v3.8.1): Extracting archive
+  - Installing symfony/polyfill-intl-idn (v1.43.0): Extracting archive
+  - Installing symfony/mime (v7.4.24): Extracting archive
+  - Installing symfony/event-dispatcher (v7.4.17): Extracting archive
+  - Installing egulias/email-validator (4.0.5): Extracting archive
+  - Installing symfony/mailer (v7.4.24): Extracting archive
+  - Installing symfony/polyfill-php84 (v1.43.0): Extracting archive
+  - Installing symfony/polyfill-php85 (v1.44.0): Extracting archive
+  - Installing symfony/polyfill-uuid (v1.43.0): Extracting archive
+  - Installing symfony/process (v7.4.24): Extracting archive
+  - Installing symfony/type-info (v7.4.24): Extracting archive
+  - Installing symfony/property-info (v7.4.24): Extracting archive
+  - Installing symfony/property-access (v7.4.25): Extracting archive
+  - Installing symfony/options-resolver (v7.4.22): Extracting archive
+  - Installing symfony/rate-limiter (v7.4.24): Extracting archive
+  - Installing symfony/routing (v7.4.24): Extracting archive
+  - Installing symfony/translation-contracts (v3.8.1): Extracting archive
+  - Installing symfony/translation (v7.4.24): Extracting archive
+  - Installing symfony/validator (v7.4.25): Extracting archive
+  - Installing symfony/yaml (v7.4.25): Extracting archive
+  - Installing typo3fluid/fluid (5.3.2): Extracting archive
+  - Installing masterminds/html5 (2.12.0): Extracting archive
+  - Installing typo3/html-sanitizer (v2.4.0): Extracting archive
+  - Installing typo3/cms-cli (v3.1.3): Extracting archive
+  - Installing symfony/uid (v7.4.21): Extracting archive
+  - Installing symfony/http-foundation (v7.4.25): Extracting archive
+  - Installing symfony/expression-language (v7.4.25): Extracting archive
+  - Installing typo3/cms-core (v14.3.12): Extracting archive
+  - Installing typo3/cms-belog (v14.3.12): Extracting archive
+  - Installing typo3/cms-beuser (v14.3.12): Extracting archive
+  - Installing typo3/cms-frontend (v14.3.12): Extracting archive
+  - Installing typo3/cms-extbase (v14.3.12): Extracting archive
+  - Installing typo3/cms-fluid (v14.3.12): Extracting archive
+  - Installing typo3/cms-backend (v14.3.12): Extracting archive
+  - Installing typo3/cms-dashboard (v14.3.12): Extracting archive
+  - Installing typo3/cms-felogin (v14.3.12): Extracting archive
+  - Installing typo3/cms-filelist (v14.3.12): Extracting archive
+  - Installing typo3/cms-fluid-styled-content (v14.3.12): Extracting archive
+  - Installing typo3/cms-form (v14.3.12): Extracting archive
+  - Installing typo3/cms-impexp (v14.3.12): Extracting archive
+  - Installing typo3/cms-info (v14.3.12): Extracting archive
+  - Installing nikic/php-parser (v5.10.0): Extracting archive
+  - Installing typo3/cms-install (v14.3.12): Extracting archive
+  - Installing typo3/cms-reactions (v14.3.12): Extracting archive
+  - Installing typo3/cms-recycler (v14.3.12): Extracting archive
+  - Installing typo3/cms-rte-ckeditor (v14.3.12): Extracting archive
+  - Installing typo3/cms-seo (v14.3.12): Extracting archive
+  - Installing typo3/cms-sys-note (v14.3.12): Extracting archive
+  - Installing typo3/cms-tstemplate (v14.3.12): Extracting archive
+  - Installing typo3/cms-viewpage (v14.3.12): Extracting archive
+  - Installing typo3/cms-webhooks (v14.3.12): Extracting archive
+   0/103 [>---------------------------]   0%
+  40/103 [==========>-----------------]  38%
+  66/103 [=================>----------]  64%
+  86/103 [=======================>----]  83%
+  99/103 [==========================>-]  96%
+ 103/103 [============================] 100%
+10 package suggestions were added by new dependencies, use `composer suggest` to see details.
+Generating autoload files
+Publishing assets from extensions…
+done.
+76 packages you are using are looking for funding.
+Use the `composer fund` command to find out more!
+
+[33mTYPO3 does not seem to have been set up yet, missing settings.php (~/projects/film-runs/skills-code-migration-2/site14/config/system/settings.php)[0m
+Generating additional.php file for database connection.
+[32m
+ddev composer create-project was successful.[0m
+exit=0
+$ ddev exec vendor/bin/typo3 setup --no-interaction --driver=mysqli --host=db --port=3306 --dbname=db --username=db --password=db --admin-username=admin --admin-user-password='Film-Demo-2026!' --admin-email=admin@example.org --project-name='Film code migration' --create-site='https://film-code-migration.ddev.site/' --server-type=other --force
+✓ Congratulations - TYPO3 Setup is done.
+exit=0
+$ git clone -q ../instagram packages/instagram && git -C packages/instagram log --oneline -1
+f29a91f TYPO3 14.3 by hand: preview renderer instead of the drawItem hook, FlexForm via registerPlugin(), view factory, constraints ^14.3
+exit=0
+$ ddev composer config repositories.local path 'packages/*'
+exit=0
+$ ddev composer require "in2code/instagram:@dev" --no-interaction
+./composer.json has been updated
+Running composer update in2code/instagram
+Loading composer repositories with package information
+Updating dependencies
+Lock file operations: 1 install, 0 updates, 0 removals
+  - Locking in2code/instagram (dev-film/v14 f29a91f)
+Writing lock file
+Installing dependencies from lock file (including require-dev)
+Package operations: 1 install, 0 updates, 0 removals
+  - Installing in2code/instagram (dev-film/v14 f29a91f): Symlinking from packages/instagram
+Generating autoload files
+Publishing assets from extensions…
+done.
+76 packages you are using are looking for funding.
+Use the `composer fund` command to find out more!
+Generating class alias map file
+No security vulnerability advisories found.
+exit=0
+$ ddev exec vendor/bin/typo3 extension:setup
+
+ [OK] Extension(s) "core, extbase, fluid, install, backend, frontend, dashboard,
+      fluid_styled_content, filelist, impexp, form, seo, sys_note, belog,       
+      beuser, felogin, info, reactions, recycler, rte_ckeditor, tstemplate,     
+      viewpage, webhooks, instagram" successfully set up.                       
+
+exit=0
+$ ddev exec vendor/bin/typo3 --version
+TYPO3 CMS 14.3.12 (Application Context: Production) - PHP 8.4.24
+exit=0

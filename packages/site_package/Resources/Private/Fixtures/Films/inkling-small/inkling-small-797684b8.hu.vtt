@@ -1,0 +1,67 @@
+WEBVTT - Inkling Small: overview film (hu)
+
+1
+00:00:00.275 --> 00:00:03.920
+Inkling Small, a Thinking
+Machines nyílt modellje:
+
+2
+00:00:03.920 --> 00:00:09.134
+276 milliárd paraméter,
+ebből 12 milliárd aktív.
+
+3
+00:00:09.246 --> 00:00:13.913
+Négy biten 132–170 gigabájtot igényel:
+
+4
+00:00:13.913 --> 00:00:17.082
+egy 256 gigabájtos Mac Studio,
+
+5
+00:00:17.082 --> 00:00:21.838
+vagy két DGX Spark, amelyek
+a kábelükön osztoznak rajta.
+
+6
+00:00:21.950 --> 00:00:24.957
+Az oldal minden gépre kiszámolja.
+
+7
+00:00:24.957 --> 00:00:30.545
+Egy Spark vagy egy 128
+gigabájtos laptop nem elég.
+
+8
+00:00:30.668 --> 00:00:34.558
+A Mac Studión ez egyetlen mlx-vlm-parancs,
+
+9
+00:00:34.558 --> 00:00:36.692
+az, amelyik a modellkártyán áll.
+
+10
+00:00:36.815 --> 00:00:42.330
+Két Sparkon a Mia's AI Lab receptje
+minden réteget megoszt a kettő között,
+
+11
+00:00:42.330 --> 00:00:45.347
+a keys futtatókörnyezetére építve.
+
+12
+00:00:45.459 --> 00:00:49.789
+a keys nyílt végű munkára nagyjából
+24 token/másodpercet mért;
+
+13
+00:00:49.789 --> 00:00:54.237
+a Mia's AI Lab 34-et egyetlen kérésre.
+
+14
+00:00:54.372 --> 00:00:59.261
+llama.cpp-ben és Ollamában még nem fut.
+
+15
+00:00:59.384 --> 00:01:01.829
+Minden forrás hivatkozva van az oldalon.

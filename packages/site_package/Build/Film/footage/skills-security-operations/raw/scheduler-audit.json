@@ -1,0 +1,2852 @@
+{
+    "schema_version": 1,
+    "generated_at": "2026-12-05T13:53:56+01:00",
+    "supported": true,
+    "project_root": "/var/www/html",
+    "typo3_version": "14.3.12",
+    "database_platform": "TYPO3\\CMS\\Core\\Database\\Platform\\MariaDB1010Platform",
+    "findings": [
+        {
+            "severity": "warning",
+            "code": "task-late",
+            "message": "An enabled task is overdue.",
+            "context": {
+                "uid": 2,
+                "task_type": "ApacheSolrForTypo3\\Solr\\Task\\IndexQueueWorkerTask",
+                "overdue_seconds": 7210435
+            }
+        },
+        {
+            "severity": "warning",
+            "code": "task-ungrouped",
+            "message": "An enabled task has no task group.",
+            "context": {
+                "uid": 2,
+                "task_type": "ApacheSolrForTypo3\\Solr\\Task\\IndexQueueWorkerTask"
+            }
+        },
+        {
+            "severity": "warning",
+            "code": "task-late",
+            "message": "An enabled task is overdue.",
+            "context": {
+                "uid": 3,
+                "task_type": "ApacheSolrForTypo3\\Solr\\Task\\IndexQueueWorkerTask",
+                "overdue_seconds": 7210435
+            }
+        },
+        {
+            "severity": "warning",
+            "code": "task-ungrouped",
+            "message": "An enabled task has no task group.",
+            "context": {
+                "uid": 3,
+                "task_type": "ApacheSolrForTypo3\\Solr\\Task\\IndexQueueWorkerTask"
+            }
+        },
+        {
+            "severity": "warning",
+            "code": "task-late",
+            "message": "An enabled task is overdue.",
+            "context": {
+                "uid": 4,
+                "task_type": "ApacheSolrForTypo3\\Solr\\Task\\IndexQueueWorkerTask",
+                "overdue_seconds": 7210435
+            }
+        },
+        {
+            "severity": "warning",
+            "code": "task-ungrouped",
+            "message": "An enabled task has no task group.",
+            "context": {
+                "uid": 4,
+                "task_type": "ApacheSolrForTypo3\\Solr\\Task\\IndexQueueWorkerTask"
+            }
+        },
+        {
+            "severity": "warning",
+            "code": "task-late",
+            "message": "An enabled task is overdue.",
+            "context": {
+                "uid": 7,
+                "task_type": "ApacheSolrForTypo3\\Solr\\Task\\IndexQueueWorkerTask",
+                "overdue_seconds": 6540835
+            }
+        },
+        {
+            "severity": "warning",
+            "code": "task-ungrouped",
+            "message": "An enabled task has no task group.",
+            "context": {
+                "uid": 7,
+                "task_type": "ApacheSolrForTypo3\\Solr\\Task\\IndexQueueWorkerTask"
+            }
+        },
+        {
+            "severity": "warning",
+            "code": "task-late",
+            "message": "An enabled task is overdue.",
+            "context": {
+                "uid": 8,
+                "task_type": "ApacheSolrForTypo3\\Solr\\Task\\IndexQueueWorkerTask",
+                "overdue_seconds": 7210435
+            }
+        },
+        {
+            "severity": "warning",
+            "code": "task-ungrouped",
+            "message": "An enabled task has no task group.",
+            "context": {
+                "uid": 8,
+                "task_type": "ApacheSolrForTypo3\\Solr\\Task\\IndexQueueWorkerTask"
+            }
+        },
+        {
+            "severity": "warning",
+            "code": "task-late",
+            "message": "An enabled task is overdue.",
+            "context": {
+                "uid": 9,
+                "task_type": "ApacheSolrForTypo3\\Solr\\Task\\ReIndexTask",
+                "overdue_seconds": 7206835
+            }
+        },
+        {
+            "severity": "warning",
+            "code": "task-ungrouped",
+            "message": "An enabled task has no task group.",
+            "context": {
+                "uid": 9,
+                "task_type": "ApacheSolrForTypo3\\Solr\\Task\\ReIndexTask"
+            }
+        },
+        {
+            "severity": "warning",
+            "code": "task-late",
+            "message": "An enabled task is overdue.",
+            "context": {
+                "uid": 10,
+                "task_type": "ApacheSolrForTypo3\\Solr\\Task\\IndexQueueWorkerTask",
+                "overdue_seconds": 7210435
+            }
+        },
+        {
+            "severity": "warning",
+            "code": "task-ungrouped",
+            "message": "An enabled task has no task group.",
+            "context": {
+                "uid": 10,
+                "task_type": "ApacheSolrForTypo3\\Solr\\Task\\IndexQueueWorkerTask"
+            }
+        },
+        {
+            "severity": "warning",
+            "code": "task-late",
+            "message": "An enabled task is overdue.",
+            "context": {
+                "uid": 11,
+                "task_type": "Webconsulting\\WebconTemplates\\Task\\DeleteOldFormSubmissionsTask",
+                "overdue_seconds": 3493435
+            }
+        },
+        {
+            "severity": "review",
+            "code": "solr-site-worker-missing",
+            "message": "Review whether this Site needs a Solr Index Queue Worker.",
+            "context": {
+                "site": "14lts",
+                "root_page_id": 69
+            }
+        },
+        {
+            "severity": "review",
+            "code": "solr-site-worker-missing",
+            "message": "Review whether this Site needs a Solr Index Queue Worker.",
+            "context": {
+                "site": "agent-nexus",
+                "root_page_id": 1400
+            }
+        },
+        {
+            "severity": "review",
+            "code": "solr-site-worker-missing",
+            "message": "Review whether this Site needs a Solr Index Queue Worker.",
+            "context": {
+                "site": "template-atelier-ko",
+                "root_page_id": 7040
+            }
+        },
+        {
+            "severity": "review",
+            "code": "solr-site-worker-missing",
+            "message": "Review whether this Site needs a Solr Index Queue Worker.",
+            "context": {
+                "site": "template-fernlow",
+                "root_page_id": 7030
+            }
+        },
+        {
+            "severity": "review",
+            "code": "solr-site-worker-missing",
+            "message": "Review whether this Site needs a Solr Index Queue Worker.",
+            "context": {
+                "site": "template-halftone",
+                "root_page_id": 7070
+            }
+        },
+        {
+            "severity": "review",
+            "code": "solr-site-worker-missing",
+            "message": "Review whether this Site needs a Solr Index Queue Worker.",
+            "context": {
+                "site": "template-ocra",
+                "root_page_id": 7060
+            }
+        },
+        {
+            "severity": "review",
+            "code": "solr-site-worker-missing",
+            "message": "Review whether this Site needs a Solr Index Queue Worker.",
+            "context": {
+                "site": "template-odera",
+                "root_page_id": 7000
+            }
+        },
+        {
+            "severity": "review",
+            "code": "solr-site-worker-missing",
+            "message": "Review whether this Site needs a Solr Index Queue Worker.",
+            "context": {
+                "site": "template-ombra",
+                "root_page_id": 7010
+            }
+        },
+        {
+            "severity": "review",
+            "code": "solr-site-worker-missing",
+            "message": "Review whether this Site needs a Solr Index Queue Worker.",
+            "context": {
+                "site": "template-parley",
+                "root_page_id": 7050
+            }
+        },
+        {
+            "severity": "review",
+            "code": "solr-site-worker-missing",
+            "message": "Review whether this Site needs a Solr Index Queue Worker.",
+            "context": {
+                "site": "template-quell",
+                "root_page_id": 7020
+            }
+        },
+        {
+            "severity": "review",
+            "code": "solr-site-worker-missing",
+            "message": "Review whether this Site needs a Solr Index Queue Worker.",
+            "context": {
+                "site": "template-quiet-pages",
+                "root_page_id": 7080
+            }
+        },
+        {
+            "severity": "review",
+            "code": "solr-site-worker-missing",
+            "message": "Review whether this Site needs a Solr Index Queue Worker.",
+            "context": {
+                "site": "template-yoga-fitness",
+                "root_page_id": 7090
+            }
+        },
+        {
+            "severity": "review",
+            "code": "solr-site-worker-missing",
+            "message": "Review whether this Site needs a Solr Index Queue Worker.",
+            "context": {
+                "site": "typo3-blog",
+                "root_page_id": 390
+            }
+        }
+    ],
+    "application_context": "Development/DDEV",
+    "scheduler": {
+        "groups": [
+            {
+                "uid": 1,
+                "name": "Privacy & retention",
+                "color": "",
+                "sorting": 256,
+                "disabled": false
+            }
+        ],
+        "tasks": [
+            {
+                "uid": 2,
+                "task_type": "ApacheSolrForTypo3\\Solr\\Task\\IndexQueueWorkerTask",
+                "registered": true,
+                "disabled": false,
+                "group_uid": 0,
+                "priority": 100,
+                "schedule": {
+                    "start": 1780694460,
+                    "end": 0,
+                    "interval": 0,
+                    "multiple": false,
+                    "cronCmd": "0 */2 * * *",
+                    "isNewSingleExecution": false
+                },
+                "next_execution": {
+                    "timestamp": 1789264800,
+                    "iso8601": "2026-09-13T04:00:00+02:00"
+                },
+                "last_execution": {
+                    "timestamp": 1789259393,
+                    "iso8601": "2026-09-13T02:29:53+02:00"
+                },
+                "last_execution_context": "CLI",
+                "has_last_execution_failure": false,
+                "safe_parameters": {
+                    "documentsToIndexLimit": 50,
+                    "rootPageId": 505
+                },
+                "redacted_parameter_keys": [
+                    "site"
+                ]
+            },
+            {
+                "uid": 3,
+                "task_type": "ApacheSolrForTypo3\\Solr\\Task\\IndexQueueWorkerTask",
+                "registered": true,
+                "disabled": false,
+                "group_uid": 0,
+                "priority": 100,
+                "schedule": {
+                    "start": 1780694460,
+                    "end": 0,
+                    "interval": 0,
+                    "multiple": false,
+                    "cronCmd": "0 */2 * * *",
+                    "isNewSingleExecution": false
+                },
+                "next_execution": {
+                    "timestamp": 1789264800,
+                    "iso8601": "2026-09-13T04:00:00+02:00"
+                },
+                "last_execution": {
+                    "timestamp": 1789259414,
+                    "iso8601": "2026-09-13T02:30:14+02:00"
+                },
+                "last_execution_context": "CLI",
+                "has_last_execution_failure": false,
+                "safe_parameters": {
+                    "documentsToIndexLimit": 50,
+                    "rootPageId": 15
+                },
+                "redacted_parameter_keys": [
+                    "site"
+                ]
+            },
+            {
+                "uid": 4,
+                "task_type": "ApacheSolrForTypo3\\Solr\\Task\\IndexQueueWorkerTask",
+                "registered": true,
+                "disabled": false,
+                "group_uid": 0,
+                "priority": 100,
+                "schedule": {
+                    "start": 1780694460,
+                    "end": 0,
+                    "interval": 0,
+                    "multiple": false,
+                    "cronCmd": "0 */2 * * *",
+                    "isNewSingleExecution": false
+                },
+                "next_execution": {
+                    "timestamp": 1789264800,
+                    "iso8601": "2026-09-13T04:00:00+02:00"
+                },
+                "last_execution": {
+                    "timestamp": 1789259440,
+                    "iso8601": "2026-09-13T02:30:40+02:00"
+                },
+                "last_execution_context": "CLI",
+                "has_last_execution_failure": false,
+                "safe_parameters": {
+                    "documentsToIndexLimit": 50,
+                    "rootPageId": 99
+                },
+                "redacted_parameter_keys": [
+                    "site"
+                ]
+            },
+            {
+                "uid": 7,
+                "task_type": "ApacheSolrForTypo3\\Solr\\Task\\IndexQueueWorkerTask",
+                "registered": true,
+                "disabled": false,
+                "group_uid": 0,
+                "priority": 100,
+                "schedule": {
+                    "start": 1780694460,
+                    "end": 0,
+                    "interval": 0,
+                    "multiple": false,
+                    "cronCmd": "0 */2 * * *",
+                    "isNewSingleExecution": false
+                },
+                "next_execution": {
+                    "timestamp": 1789934400,
+                    "iso8601": "2026-09-20T22:00:00+02:00"
+                },
+                "last_execution": {
+                    "timestamp": 1789932585,
+                    "iso8601": "2026-09-20T21:29:45+02:00"
+                },
+                "last_execution_context": "CLI",
+                "has_last_execution_failure": false,
+                "safe_parameters": {
+                    "documentsToIndexLimit": 50,
+                    "rootPageId": 933
+                },
+                "redacted_parameter_keys": [
+                    "site"
+                ]
+            },
+            {
+                "uid": 8,
+                "task_type": "ApacheSolrForTypo3\\Solr\\Task\\IndexQueueWorkerTask",
+                "registered": true,
+                "disabled": false,
+                "group_uid": 0,
+                "priority": 100,
+                "schedule": {
+                    "start": 1780694460,
+                    "end": 0,
+                    "interval": 0,
+                    "multiple": false,
+                    "cronCmd": "0 */2 * * *",
+                    "isNewSingleExecution": false
+                },
+                "next_execution": {
+                    "timestamp": 1789264800,
+                    "iso8601": "2026-09-13T04:00:00+02:00"
+                },
+                "last_execution": {
+                    "timestamp": 1789259486,
+                    "iso8601": "2026-09-13T02:31:26+02:00"
+                },
+                "last_execution_context": "CLI",
+                "has_last_execution_failure": false,
+                "safe_parameters": {
+                    "documentsToIndexLimit": 50,
+                    "rootPageId": 740
+                },
+                "redacted_parameter_keys": [
+                    "site"
+                ]
+            },
+            {
+                "uid": 9,
+                "task_type": "ApacheSolrForTypo3\\Solr\\Task\\ReIndexTask",
+                "registered": true,
+                "disabled": false,
+                "group_uid": 0,
+                "priority": 100,
+                "schedule": {
+                    "start": 0,
+                    "end": 0,
+                    "interval": 0,
+                    "multiple": false,
+                    "cronCmd": "0 5 * * *",
+                    "isNewSingleExecution": false
+                },
+                "next_execution": {
+                    "timestamp": 1789268400,
+                    "iso8601": "2026-09-13T05:00:00+02:00"
+                },
+                "last_execution": {
+                    "timestamp": 1789259354,
+                    "iso8601": "2026-09-13T02:29:14+02:00"
+                },
+                "last_execution_context": "CLI",
+                "has_last_execution_failure": false,
+                "safe_parameters": {
+                    "rootPageId": 1290
+                },
+                "redacted_parameter_keys": [
+                    "indexingConfigurationsToReIndex",
+                    "site"
+                ]
+            },
+            {
+                "uid": 10,
+                "task_type": "ApacheSolrForTypo3\\Solr\\Task\\IndexQueueWorkerTask",
+                "registered": true,
+                "disabled": false,
+                "group_uid": 0,
+                "priority": 100,
+                "schedule": {
+                    "start": 0,
+                    "end": 0,
+                    "interval": 0,
+                    "multiple": false,
+                    "cronCmd": "0 */2 * * *",
+                    "isNewSingleExecution": false
+                },
+                "next_execution": {
+                    "timestamp": 1789264800,
+                    "iso8601": "2026-09-13T04:00:00+02:00"
+                },
+                "last_execution": {
+                    "timestamp": 1789259576,
+                    "iso8601": "2026-09-13T02:32:56+02:00"
+                },
+                "last_execution_context": "CLI",
+                "has_last_execution_failure": false,
+                "safe_parameters": {
+                    "documentsToIndexLimit": 50,
+                    "rootPageId": 1290
+                },
+                "redacted_parameter_keys": [
+                    "site"
+                ]
+            },
+            {
+                "uid": 11,
+                "task_type": "Webconsulting\\WebconTemplates\\Task\\DeleteOldFormSubmissionsTask",
+                "registered": true,
+                "disabled": false,
+                "group_uid": 1,
+                "priority": 100,
+                "schedule": {
+                    "start": 1792923245,
+                    "end": 0,
+                    "interval": 0,
+                    "multiple": false,
+                    "cronCmd": "30 3 * * *",
+                    "isNewSingleExecution": false
+                },
+                "next_execution": {
+                    "timestamp": 1792981800,
+                    "iso8601": "2026-10-26T03:30:00+01:00"
+                },
+                "last_execution": {
+                    "timestamp": 1792928568,
+                    "iso8601": "2026-10-25T12:42:48+01:00"
+                },
+                "last_execution_context": "CLI",
+                "has_last_execution_failure": false,
+                "safe_parameters": [],
+                "redacted_parameter_keys": []
+            }
+        ],
+        "available_task_types": [
+            {
+                "task_type": "ApacheSolrForTypo3\\Solr\\Task\\EventQueueWorkerTask",
+                "class_name": "ApacheSolrForTypo3\\Solr\\Task\\EventQueueWorkerTask",
+                "category": "solr",
+                "title": "LLL:EXT:solr/Resources/Private/Language/locallang_be.xlf:task.eventQueueWorkerTask.title",
+                "native": false,
+                "additional_fields": []
+            },
+            {
+                "task_type": "ApacheSolrForTypo3\\Solr\\Task\\IndexQueueWorkerTask",
+                "class_name": "ApacheSolrForTypo3\\Solr\\Task\\IndexQueueWorkerTask",
+                "category": "solr",
+                "title": "LLL:EXT:solr/Resources/Private/Language/locallang.xlf:indexqueueworker_title",
+                "native": false,
+                "additional_fields": []
+            },
+            {
+                "task_type": "ApacheSolrForTypo3\\Solr\\Task\\OptimizeIndexTask",
+                "class_name": "ApacheSolrForTypo3\\Solr\\Task\\OptimizeIndexTask",
+                "category": "solr",
+                "title": "LLL:EXT:solr/Resources/Private/Language/locallang.xlf:optimizeindex_title",
+                "native": false,
+                "additional_fields": []
+            },
+            {
+                "task_type": "ApacheSolrForTypo3\\Solr\\Task\\ReIndexTask",
+                "class_name": "ApacheSolrForTypo3\\Solr\\Task\\ReIndexTask",
+                "category": "solr",
+                "title": "LLL:EXT:solr/Resources/Private/Language/locallang.xlf:reindex_title",
+                "native": false,
+                "additional_fields": []
+            },
+            {
+                "task_type": "Netresearch\\NrVault\\Task\\AuditAnchorTask",
+                "class_name": "Netresearch\\NrVault\\Task\\AuditAnchorTask",
+                "category": "nr_vault",
+                "title": "LLL:EXT:nr_vault/Resources/Private/Language/locallang.xlf:task.auditAnchor.title",
+                "native": true,
+                "additional_fields": []
+            },
+            {
+                "task_type": "Netresearch\\NrVault\\Task\\AuditVerifyTask",
+                "class_name": "Netresearch\\NrVault\\Task\\AuditVerifyTask",
+                "category": "nr_vault",
+                "title": "LLL:EXT:nr_vault/Resources/Private/Language/locallang.xlf:task.auditVerify.title",
+                "native": true,
+                "additional_fields": [
+                    "nr_vault_tamper_only"
+                ]
+            },
+            {
+                "task_type": "Netresearch\\NrVault\\Task\\OrphanCleanupTask",
+                "class_name": "Netresearch\\NrVault\\Task\\OrphanCleanupTask",
+                "category": "nr_vault",
+                "title": "LLL:EXT:nr_vault/Resources/Private/Language/locallang.xlf:task.orphanCleanup.title",
+                "native": true,
+                "additional_fields": [
+                    "nr_vault_retention_days",
+                    "nr_vault_table_filter"
+                ]
+            },
+            {
+                "task_type": "TYPO3\\CMS\\Extensionmanager\\Task\\UpdateExtensionListTask",
+                "class_name": "TYPO3\\CMS\\Extensionmanager\\Task\\UpdateExtensionListTask",
+                "category": "extensionmanager",
+                "title": "LLL:EXT:extensionmanager/Resources/Private/Language/locallang.xlf:task.updateExtensionListTask.name",
+                "native": true,
+                "additional_fields": []
+            },
+            {
+                "task_type": "TYPO3\\CMS\\Recycler\\Task\\CleanerTask",
+                "class_name": "TYPO3\\CMS\\Recycler\\Task\\CleanerTask",
+                "category": "recycler",
+                "title": "LLL:EXT:recycler/Resources/Private/Language/locallang_tasks.xlf:cleanerTaskTitle",
+                "native": true,
+                "additional_fields": [
+                    "selected_tables",
+                    "number_of_days"
+                ]
+            },
+            {
+                "task_type": "TYPO3\\CMS\\Reports\\Task\\SystemStatusUpdateTask",
+                "class_name": "TYPO3\\CMS\\Reports\\Task\\SystemStatusUpdateTask",
+                "category": "reports",
+                "title": "LLL:EXT:reports/Resources/Private/Language/locallang_reports.xlf:status_updateTaskTitle",
+                "native": true,
+                "additional_fields": [
+                    "tx_reports_notification_email",
+                    "tx_reports_notification_all"
+                ]
+            },
+            {
+                "task_type": "TYPO3\\CMS\\Scheduler\\Task\\CachingFrameworkGarbageCollectionTask",
+                "class_name": "TYPO3\\CMS\\Scheduler\\Task\\CachingFrameworkGarbageCollectionTask",
+                "category": "scheduler",
+                "title": "LLL:EXT:scheduler/Resources/Private/Language/locallang.xlf:cachingFrameworkGarbageCollection.name",
+                "native": true,
+                "additional_fields": [
+                    "cache_backends"
+                ]
+            },
+            {
+                "task_type": "TYPO3\\CMS\\Scheduler\\Task\\FileStorageExtractionTask",
+                "class_name": "TYPO3\\CMS\\Scheduler\\Task\\FileStorageExtractionTask",
+                "category": "scheduler",
+                "title": "LLL:EXT:scheduler/Resources/Private/Language/locallang.xlf:fileStorageExtraction.name",
+                "native": true,
+                "additional_fields": [
+                    "file_storage",
+                    "max_file_count"
+                ]
+            },
+            {
+                "task_type": "TYPO3\\CMS\\Scheduler\\Task\\FileStorageIndexingTask",
+                "class_name": "TYPO3\\CMS\\Scheduler\\Task\\FileStorageIndexingTask",
+                "category": "scheduler",
+                "title": "LLL:EXT:scheduler/Resources/Private/Language/locallang.xlf:fileStorageIndexing.name",
+                "native": true,
+                "additional_fields": [
+                    "file_storage"
+                ]
+            },
+            {
+                "task_type": "TYPO3\\CMS\\Scheduler\\Task\\IpAnonymizationTask",
+                "class_name": "TYPO3\\CMS\\Scheduler\\Task\\IpAnonymizationTask",
+                "category": "scheduler",
+                "title": "LLL:EXT:scheduler/Resources/Private/Language/locallang.xlf:ipAnonymization.name",
+                "native": true,
+                "additional_fields": [
+                    "ip_mask",
+                    "selected_tables",
+                    "number_of_days"
+                ]
+            },
+            {
+                "task_type": "TYPO3\\CMS\\Scheduler\\Task\\OptimizeDatabaseTableTask",
+                "class_name": "TYPO3\\CMS\\Scheduler\\Task\\OptimizeDatabaseTableTask",
+                "category": "scheduler",
+                "title": "LLL:EXT:scheduler/Resources/Private/Language/locallang.xlf:optimizeDatabaseTable.name",
+                "native": true,
+                "additional_fields": [
+                    "selected_tables"
+                ]
+            },
+            {
+                "task_type": "TYPO3\\CMS\\Scheduler\\Task\\RecyclerGarbageCollectionTask",
+                "class_name": "TYPO3\\CMS\\Scheduler\\Task\\RecyclerGarbageCollectionTask",
+                "category": "scheduler",
+                "title": "LLL:EXT:scheduler/Resources/Private/Language/locallang.xlf:recyclerGarbageCollection.name",
+                "native": true,
+                "additional_fields": [
+                    "number_of_days"
+                ]
+            },
+            {
+                "task_type": "TYPO3\\CMS\\Scheduler\\Task\\TableGarbageCollectionTask",
+                "class_name": "TYPO3\\CMS\\Scheduler\\Task\\TableGarbageCollectionTask",
+                "category": "scheduler",
+                "title": "LLL:EXT:scheduler/Resources/Private/Language/locallang.xlf:tableGarbageCollection.name",
+                "native": true,
+                "additional_fields": [
+                    "all_tables",
+                    "selected_tables",
+                    "number_of_days"
+                ]
+            },
+            {
+                "task_type": "Webconsulting\\WebconTemplates\\Task\\DeleteOldFormSubmissionsTask",
+                "class_name": "Webconsulting\\WebconTemplates\\Task\\DeleteOldFormSubmissionsTask",
+                "category": "webcon_templates",
+                "title": "LLL:EXT:webcon_templates/Resources/Private/Language/forms.xlf:task.title",
+                "native": true,
+                "additional_fields": [
+                    "webcon_templates_storage_pids",
+                    "webcon_templates_retention_amount",
+                    "webcon_templates_retention_unit",
+                    "webcon_templates_dry_run"
+                ]
+            },
+            {
+                "task_type": "a2ui:generate",
+                "class_name": "TYPO3\\CMS\\Scheduler\\Task\\ExecuteSchedulableCommandTask",
+                "category": "a2ui",
+                "title": "a2ui:generate",
+                "native": true,
+                "additional_fields": []
+            },
+            {
+                "task_type": "abilities:catalog",
+                "class_name": "TYPO3\\CMS\\Scheduler\\Task\\ExecuteSchedulableCommandTask",
+                "category": "abilities",
+                "title": "abilities:catalog",
+                "native": true,
+                "additional_fields": []
+            },
+            {
+                "task_type": "abilities:describe",
+                "class_name": "TYPO3\\CMS\\Scheduler\\Task\\ExecuteSchedulableCommandTask",
+                "category": "abilities",
+                "title": "abilities:describe",
+                "native": true,
+                "additional_fields": []
+            },
+            {
+                "task_type": "abilities:list",
+                "class_name": "TYPO3\\CMS\\Scheduler\\Task\\ExecuteSchedulableCommandTask",
+                "category": "abilities",
+                "title": "abilities:list",
+                "native": true,
+                "additional_fields": []
+            },
+            {
+                "task_type": "abilities:run",
+                "class_name": "TYPO3\\CMS\\Scheduler\\Task\\ExecuteSchedulableCommandTask",
+                "category": "abilities",
+                "title": "abilities:run",
+                "native": true,
+                "additional_fields": []
+            },
+            {
+                "task_type": "abilities:token:create",
+                "class_name": "TYPO3\\CMS\\Scheduler\\Task\\ExecuteSchedulableCommandTask",
+                "category": "abilities",
+                "title": "abilities:token:create",
+                "native": true,
+                "additional_fields": []
+            },
+            {
+                "task_type": "abilities:token:list",
+                "class_name": "TYPO3\\CMS\\Scheduler\\Task\\ExecuteSchedulableCommandTask",
+                "category": "abilities",
+                "title": "abilities:token:list",
+                "native": true,
+                "additional_fields": []
+            },
+            {
+                "task_type": "abilities:token:revoke",
+                "class_name": "TYPO3\\CMS\\Scheduler\\Task\\ExecuteSchedulableCommandTask",
+                "category": "abilities",
+                "title": "abilities:token:revoke",
+                "native": true,
+                "additional_fields": []
+            },
+            {
+                "task_type": "agentnexus:cleanup",
+                "class_name": "TYPO3\\CMS\\Scheduler\\Task\\ExecuteSchedulableCommandTask",
+                "category": "agentnexus",
+                "title": "agentnexus:cleanup",
+                "native": true,
+                "additional_fields": []
+            },
+            {
+                "task_type": "agentnexus:seed-site",
+                "class_name": "TYPO3\\CMS\\Scheduler\\Task\\ExecuteSchedulableCommandTask",
+                "category": "agentnexus",
+                "title": "agentnexus:seed-site",
+                "native": true,
+                "additional_fields": []
+            },
+            {
+                "task_type": "ai-chat:cleanup",
+                "class_name": "TYPO3\\CMS\\Scheduler\\Task\\ExecuteSchedulableCommandTask",
+                "category": "ai-chat",
+                "title": "ai-chat:cleanup",
+                "native": true,
+                "additional_fields": []
+            },
+            {
+                "task_type": "ai-chat:process",
+                "class_name": "TYPO3\\CMS\\Scheduler\\Task\\ExecuteSchedulableCommandTask",
+                "category": "ai-chat",
+                "title": "ai-chat:process",
+                "native": true,
+                "additional_fields": []
+            },
+            {
+                "task_type": "ai-chat:worker",
+                "class_name": "TYPO3\\CMS\\Scheduler\\Task\\ExecuteSchedulableCommandTask",
+                "category": "ai-chat",
+                "title": "ai-chat:worker",
+                "native": true,
+                "additional_fields": []
+            },
+            {
+                "task_type": "api:mcp:list",
+                "class_name": "TYPO3\\CMS\\Scheduler\\Task\\ExecuteSchedulableCommandTask",
+                "category": "api",
+                "title": "api:mcp:list",
+                "native": true,
+                "additional_fields": []
+            },
+            {
+                "task_type": "api:openapi:generate",
+                "class_name": "TYPO3\\CMS\\Scheduler\\Task\\ExecuteSchedulableCommandTask",
+                "category": "api",
+                "title": "api:openapi:generate",
+                "native": true,
+                "additional_fields": []
+            },
+            {
+                "task_type": "astryx-typo3:site:seed",
+                "class_name": "TYPO3\\CMS\\Scheduler\\Task\\ExecuteSchedulableCommandTask",
+                "category": "astryx-typo3",
+                "title": "astryx-typo3:site:seed",
+                "native": true,
+                "additional_fields": []
+            },
+            {
+                "task_type": "backend:lock",
+                "class_name": "TYPO3\\CMS\\Scheduler\\Task\\ExecuteSchedulableCommandTask",
+                "category": "backend",
+                "title": "backend:lock",
+                "native": true,
+                "additional_fields": []
+            },
+            {
+                "task_type": "backend:unlock",
+                "class_name": "TYPO3\\CMS\\Scheduler\\Task\\ExecuteSchedulableCommandTask",
+                "category": "backend",
+                "title": "backend:unlock",
+                "native": true,
+                "additional_fields": []
+            },
+            {
+                "task_type": "cleanup:deletedrecords",
+                "class_name": "TYPO3\\CMS\\Scheduler\\Task\\ExecuteSchedulableCommandTask",
+                "category": "cleanup",
+                "title": "cleanup:deletedrecords",
+                "native": true,
+                "additional_fields": []
+            },
+            {
+                "task_type": "cleanup:flexforms",
+                "class_name": "TYPO3\\CMS\\Scheduler\\Task\\ExecuteSchedulableCommandTask",
+                "category": "cleanup",
+                "title": "cleanup:flexforms",
+                "native": true,
+                "additional_fields": []
+            },
+            {
+                "task_type": "cleanup:localprocessedfiles",
+                "class_name": "TYPO3\\CMS\\Scheduler\\Task\\ExecuteSchedulableCommandTask",
+                "category": "cleanup",
+                "title": "cleanup:localprocessedfiles",
+                "native": true,
+                "additional_fields": []
+            },
+            {
+                "task_type": "cleanup:missingrelations",
+                "class_name": "TYPO3\\CMS\\Scheduler\\Task\\ExecuteSchedulableCommandTask",
+                "category": "cleanup",
+                "title": "cleanup:missingrelations",
+                "native": true,
+                "additional_fields": []
+            },
+            {
+                "task_type": "cleanup:orphanrecords",
+                "class_name": "TYPO3\\CMS\\Scheduler\\Task\\ExecuteSchedulableCommandTask",
+                "category": "cleanup",
+                "title": "cleanup:orphanrecords",
+                "native": true,
+                "additional_fields": []
+            },
+            {
+                "task_type": "cleanup:previewlinks",
+                "class_name": "TYPO3\\CMS\\Scheduler\\Task\\ExecuteSchedulableCommandTask",
+                "category": "cleanup",
+                "title": "cleanup:previewlinks",
+                "native": true,
+                "additional_fields": []
+            },
+            {
+                "task_type": "cleanup:versions",
+                "class_name": "TYPO3\\CMS\\Scheduler\\Task\\ExecuteSchedulableCommandTask",
+                "category": "cleanup",
+                "title": "cleanup:versions",
+                "native": true,
+                "additional_fields": []
+            },
+            {
+                "task_type": "desiderio:blog:seed-pages",
+                "class_name": "TYPO3\\CMS\\Scheduler\\Task\\ExecuteSchedulableCommandTask",
+                "category": "desiderio",
+                "title": "desiderio:blog:seed-pages",
+                "native": true,
+                "additional_fields": []
+            },
+            {
+                "task_type": "desiderio:library:seed",
+                "class_name": "TYPO3\\CMS\\Scheduler\\Task\\ExecuteSchedulableCommandTask",
+                "category": "desiderio",
+                "title": "desiderio:library:seed",
+                "native": true,
+                "additional_fields": []
+            },
+            {
+                "task_type": "desiderio:library:urls",
+                "class_name": "TYPO3\\CMS\\Scheduler\\Task\\ExecuteSchedulableCommandTask",
+                "category": "desiderio",
+                "title": "desiderio:library:urls",
+                "native": true,
+                "additional_fields": []
+            },
+            {
+                "task_type": "desiderio:library:warm",
+                "class_name": "TYPO3\\CMS\\Scheduler\\Task\\ExecuteSchedulableCommandTask",
+                "category": "desiderio",
+                "title": "desiderio:library:warm",
+                "native": true,
+                "additional_fields": []
+            },
+            {
+                "task_type": "desiderio:migrate-rte-content",
+                "class_name": "TYPO3\\CMS\\Scheduler\\Task\\ExecuteSchedulableCommandTask",
+                "category": "desiderio",
+                "title": "desiderio:migrate-rte-content",
+                "native": true,
+                "additional_fields": []
+            },
+            {
+                "task_type": "desiderio:news:seed-taxonomy",
+                "class_name": "TYPO3\\CMS\\Scheduler\\Task\\ExecuteSchedulableCommandTask",
+                "category": "desiderio",
+                "title": "desiderio:news:seed-taxonomy",
+                "native": true,
+                "additional_fields": []
+            },
+            {
+                "task_type": "desiderio:rte:strip-list-item-ids",
+                "class_name": "TYPO3\\CMS\\Scheduler\\Task\\ExecuteSchedulableCommandTask",
+                "category": "desiderio",
+                "title": "desiderio:rte:strip-list-item-ids",
+                "native": true,
+                "additional_fields": []
+            },
+            {
+                "task_type": "desiderio:starter:seed",
+                "class_name": "TYPO3\\CMS\\Scheduler\\Task\\ExecuteSchedulableCommandTask",
+                "category": "desiderio",
+                "title": "desiderio:starter:seed",
+                "native": true,
+                "additional_fields": []
+            },
+            {
+                "task_type": "desiderio:styleguide:seed",
+                "class_name": "TYPO3\\CMS\\Scheduler\\Task\\ExecuteSchedulableCommandTask",
+                "category": "desiderio",
+                "title": "desiderio:styleguide:seed",
+                "native": true,
+                "additional_fields": []
+            },
+            {
+                "task_type": "desiderio:templates:lint",
+                "class_name": "TYPO3\\CMS\\Scheduler\\Task\\ExecuteSchedulableCommandTask",
+                "category": "desiderio",
+                "title": "desiderio:templates:lint",
+                "native": true,
+                "additional_fields": []
+            },
+            {
+                "task_type": "desiderio:theme:sync-translations",
+                "class_name": "TYPO3\\CMS\\Scheduler\\Task\\ExecuteSchedulableCommandTask",
+                "category": "desiderio",
+                "title": "desiderio:theme:sync-translations",
+                "native": true,
+                "additional_fields": []
+            },
+            {
+                "task_type": "docx-editor:page:export",
+                "class_name": "TYPO3\\CMS\\Scheduler\\Task\\ExecuteSchedulableCommandTask",
+                "category": "docx-editor",
+                "title": "docx-editor:page:export",
+                "native": true,
+                "additional_fields": []
+            },
+            {
+                "task_type": "docx-editor:page:import",
+                "class_name": "TYPO3\\CMS\\Scheduler\\Task\\ExecuteSchedulableCommandTask",
+                "category": "docx-editor",
+                "title": "docx-editor:page:import",
+                "native": true,
+                "additional_fields": []
+            },
+            {
+                "task_type": "fluid:analyze",
+                "class_name": "TYPO3\\CMS\\Scheduler\\Task\\ExecuteSchedulableCommandTask",
+                "category": "fluid",
+                "title": "fluid:analyze",
+                "native": true,
+                "additional_fields": []
+            },
+            {
+                "task_type": "fluid:cache:warmup",
+                "class_name": "TYPO3\\CMS\\Scheduler\\Task\\ExecuteSchedulableCommandTask",
+                "category": "fluid",
+                "title": "fluid:cache:warmup",
+                "native": true,
+                "additional_fields": []
+            },
+            {
+                "task_type": "fluid:namespaces",
+                "class_name": "TYPO3\\CMS\\Scheduler\\Task\\ExecuteSchedulableCommandTask",
+                "category": "fluid",
+                "title": "fluid:namespaces",
+                "native": true,
+                "additional_fields": []
+            },
+            {
+                "task_type": "fluid:schema:generate",
+                "class_name": "TYPO3\\CMS\\Scheduler\\Task\\ExecuteSchedulableCommandTask",
+                "category": "fluid",
+                "title": "fluid:schema:generate",
+                "native": true,
+                "additional_fields": []
+            },
+            {
+                "task_type": "form:cleanup:uploads",
+                "class_name": "TYPO3\\CMS\\Scheduler\\Task\\ExecuteSchedulableCommandTask",
+                "category": "form",
+                "title": "form:cleanup:uploads",
+                "native": true,
+                "additional_fields": []
+            },
+            {
+                "task_type": "form:definition:transfer",
+                "class_name": "TYPO3\\CMS\\Scheduler\\Task\\ExecuteSchedulableCommandTask",
+                "category": "form",
+                "title": "form:definition:transfer",
+                "native": true,
+                "additional_fields": []
+            },
+            {
+                "task_type": "impexp:export",
+                "class_name": "TYPO3\\CMS\\Scheduler\\Task\\ExecuteSchedulableCommandTask",
+                "category": "impexp",
+                "title": "impexp:export",
+                "native": true,
+                "additional_fields": []
+            },
+            {
+                "task_type": "impexp:import",
+                "class_name": "TYPO3\\CMS\\Scheduler\\Task\\ExecuteSchedulableCommandTask",
+                "category": "impexp",
+                "title": "impexp:import",
+                "native": true,
+                "additional_fields": []
+            },
+            {
+                "task_type": "innesto:add",
+                "class_name": "TYPO3\\CMS\\Scheduler\\Task\\ExecuteSchedulableCommandTask",
+                "category": "innesto",
+                "title": "innesto:add",
+                "native": true,
+                "additional_fields": []
+            },
+            {
+                "task_type": "innesto:seed",
+                "class_name": "TYPO3\\CMS\\Scheduler\\Task\\ExecuteSchedulableCommandTask",
+                "category": "innesto",
+                "title": "innesto:seed",
+                "native": true,
+                "additional_fields": []
+            },
+            {
+                "task_type": "language:update",
+                "class_name": "TYPO3\\CMS\\Scheduler\\Task\\ExecuteSchedulableCommandTask",
+                "category": "language",
+                "title": "language:update",
+                "native": true,
+                "additional_fields": []
+            },
+            {
+                "task_type": "llmstxt:dump",
+                "class_name": "TYPO3\\CMS\\Scheduler\\Task\\ExecuteSchedulableCommandTask",
+                "category": "llmstxt",
+                "title": "llmstxt:dump",
+                "native": true,
+                "additional_fields": []
+            },
+            {
+                "task_type": "mailer:spool:send",
+                "class_name": "TYPO3\\CMS\\Scheduler\\Task\\ExecuteSchedulableCommandTask",
+                "category": "mailer",
+                "title": "mailer:spool:send",
+                "native": true,
+                "additional_fields": []
+            },
+            {
+                "task_type": "mcp:application-info",
+                "class_name": "TYPO3\\CMS\\Scheduler\\Task\\ExecuteSchedulableCommandTask",
+                "category": "mcp",
+                "title": "mcp:application-info",
+                "native": true,
+                "additional_fields": []
+            },
+            {
+                "task_type": "mcp:apply-shadcn-preset",
+                "class_name": "TYPO3\\CMS\\Scheduler\\Task\\ExecuteSchedulableCommandTask",
+                "category": "mcp",
+                "title": "mcp:apply-shadcn-preset",
+                "native": true,
+                "additional_fields": []
+            },
+            {
+                "task_type": "mcp:attach-image",
+                "class_name": "TYPO3\\CMS\\Scheduler\\Task\\ExecuteSchedulableCommandTask",
+                "category": "mcp",
+                "title": "mcp:attach-image",
+                "native": true,
+                "additional_fields": []
+            },
+            {
+                "task_type": "mcp:benchmark-tools",
+                "class_name": "TYPO3\\CMS\\Scheduler\\Task\\ExecuteSchedulableCommandTask",
+                "category": "mcp",
+                "title": "mcp:benchmark-tools",
+                "native": true,
+                "additional_fields": []
+            },
+            {
+                "task_type": "mcp:browse-files",
+                "class_name": "TYPO3\\CMS\\Scheduler\\Task\\ExecuteSchedulableCommandTask",
+                "category": "mcp",
+                "title": "mcp:browse-files",
+                "native": true,
+                "additional_fields": []
+            },
+            {
+                "task_type": "mcp:browse-folder",
+                "class_name": "TYPO3\\CMS\\Scheduler\\Task\\ExecuteSchedulableCommandTask",
+                "category": "mcp",
+                "title": "mcp:browse-folder",
+                "native": true,
+                "additional_fields": []
+            },
+            {
+                "task_type": "mcp:bulk-write",
+                "class_name": "TYPO3\\CMS\\Scheduler\\Task\\ExecuteSchedulableCommandTask",
+                "category": "mcp",
+                "title": "mcp:bulk-write",
+                "native": true,
+                "additional_fields": []
+            },
+            {
+                "task_type": "mcp:content-audit",
+                "class_name": "TYPO3\\CMS\\Scheduler\\Task\\ExecuteSchedulableCommandTask",
+                "category": "mcp",
+                "title": "mcp:content-audit",
+                "native": true,
+                "additional_fields": []
+            },
+            {
+                "task_type": "mcp:content-blocks",
+                "class_name": "TYPO3\\CMS\\Scheduler\\Task\\ExecuteSchedulableCommandTask",
+                "category": "mcp",
+                "title": "mcp:content-blocks",
+                "native": true,
+                "additional_fields": []
+            },
+            {
+                "task_type": "mcp:copy-content",
+                "class_name": "TYPO3\\CMS\\Scheduler\\Task\\ExecuteSchedulableCommandTask",
+                "category": "mcp",
+                "title": "mcp:copy-content",
+                "native": true,
+                "additional_fields": []
+            },
+            {
+                "task_type": "mcp:create-locallang",
+                "class_name": "TYPO3\\CMS\\Scheduler\\Task\\ExecuteSchedulableCommandTask",
+                "category": "mcp",
+                "title": "mcp:create-locallang",
+                "native": true,
+                "additional_fields": []
+            },
+            {
+                "task_type": "mcp:create-site",
+                "class_name": "TYPO3\\CMS\\Scheduler\\Task\\ExecuteSchedulableCommandTask",
+                "category": "mcp",
+                "title": "mcp:create-site",
+                "native": true,
+                "additional_fields": []
+            },
+            {
+                "task_type": "mcp:get-capabilities",
+                "class_name": "TYPO3\\CMS\\Scheduler\\Task\\ExecuteSchedulableCommandTask",
+                "category": "mcp",
+                "title": "mcp:get-capabilities",
+                "native": true,
+                "additional_fields": []
+            },
+            {
+                "task_type": "mcp:get-flex-form-schema",
+                "class_name": "TYPO3\\CMS\\Scheduler\\Task\\ExecuteSchedulableCommandTask",
+                "category": "mcp",
+                "title": "mcp:get-flex-form-schema",
+                "native": true,
+                "additional_fields": []
+            },
+            {
+                "task_type": "mcp:get-page",
+                "class_name": "TYPO3\\CMS\\Scheduler\\Task\\ExecuteSchedulableCommandTask",
+                "category": "mcp",
+                "title": "mcp:get-page",
+                "native": true,
+                "additional_fields": []
+            },
+            {
+                "task_type": "mcp:get-page-tree",
+                "class_name": "TYPO3\\CMS\\Scheduler\\Task\\ExecuteSchedulableCommandTask",
+                "category": "mcp",
+                "title": "mcp:get-page-tree",
+                "native": true,
+                "additional_fields": []
+            },
+            {
+                "task_type": "mcp:get-paid-content",
+                "class_name": "TYPO3\\CMS\\Scheduler\\Task\\ExecuteSchedulableCommandTask",
+                "category": "mcp",
+                "title": "mcp:get-paid-content",
+                "native": true,
+                "additional_fields": []
+            },
+            {
+                "task_type": "mcp:get-payment-stats",
+                "class_name": "TYPO3\\CMS\\Scheduler\\Task\\ExecuteSchedulableCommandTask",
+                "category": "mcp",
+                "title": "mcp:get-payment-stats",
+                "native": true,
+                "additional_fields": []
+            },
+            {
+                "task_type": "mcp:get-preview-url",
+                "class_name": "TYPO3\\CMS\\Scheduler\\Task\\ExecuteSchedulableCommandTask",
+                "category": "mcp",
+                "title": "mcp:get-preview-url",
+                "native": true,
+                "additional_fields": []
+            },
+            {
+                "task_type": "mcp:get-system-log",
+                "class_name": "TYPO3\\CMS\\Scheduler\\Task\\ExecuteSchedulableCommandTask",
+                "category": "mcp",
+                "title": "mcp:get-system-log",
+                "native": true,
+                "additional_fields": []
+            },
+            {
+                "task_type": "mcp:get-table-schema",
+                "class_name": "TYPO3\\CMS\\Scheduler\\Task\\ExecuteSchedulableCommandTask",
+                "category": "mcp",
+                "title": "mcp:get-table-schema",
+                "native": true,
+                "additional_fields": []
+            },
+            {
+                "task_type": "mcp:get-viewhelper-documentation",
+                "class_name": "TYPO3\\CMS\\Scheduler\\Task\\ExecuteSchedulableCommandTask",
+                "category": "mcp",
+                "title": "mcp:get-viewhelper-documentation",
+                "native": true,
+                "additional_fields": []
+            },
+            {
+                "task_type": "mcp:import-content",
+                "class_name": "TYPO3\\CMS\\Scheduler\\Task\\ExecuteSchedulableCommandTask",
+                "category": "mcp",
+                "title": "mcp:import-content",
+                "native": true,
+                "additional_fields": []
+            },
+            {
+                "task_type": "mcp:import-from-url",
+                "class_name": "TYPO3\\CMS\\Scheduler\\Task\\ExecuteSchedulableCommandTask",
+                "category": "mcp",
+                "title": "mcp:import-from-url",
+                "native": true,
+                "additional_fields": []
+            },
+            {
+                "task_type": "mcp:install-editor-skills",
+                "class_name": "TYPO3\\CMS\\Scheduler\\Task\\ExecuteSchedulableCommandTask",
+                "category": "mcp",
+                "title": "mcp:install-editor-skills",
+                "native": true,
+                "additional_fields": []
+            },
+            {
+                "task_type": "mcp:install-extension",
+                "class_name": "TYPO3\\CMS\\Scheduler\\Task\\ExecuteSchedulableCommandTask",
+                "category": "mcp",
+                "title": "mcp:install-extension",
+                "native": true,
+                "additional_fields": []
+            },
+            {
+                "task_type": "mcp:last-error",
+                "class_name": "TYPO3\\CMS\\Scheduler\\Task\\ExecuteSchedulableCommandTask",
+                "category": "mcp",
+                "title": "mcp:last-error",
+                "native": true,
+                "additional_fields": []
+            },
+            {
+                "task_type": "mcp:list-events",
+                "class_name": "TYPO3\\CMS\\Scheduler\\Task\\ExecuteSchedulableCommandTask",
+                "category": "mcp",
+                "title": "mcp:list-events",
+                "native": true,
+                "additional_fields": []
+            },
+            {
+                "task_type": "mcp:list-paid-content",
+                "class_name": "TYPO3\\CMS\\Scheduler\\Task\\ExecuteSchedulableCommandTask",
+                "category": "mcp",
+                "title": "mcp:list-paid-content",
+                "native": true,
+                "additional_fields": []
+            },
+            {
+                "task_type": "mcp:list-storages",
+                "class_name": "TYPO3\\CMS\\Scheduler\\Task\\ExecuteSchedulableCommandTask",
+                "category": "mcp",
+                "title": "mcp:list-storages",
+                "native": true,
+                "additional_fields": []
+            },
+            {
+                "task_type": "mcp:list-tables",
+                "class_name": "TYPO3\\CMS\\Scheduler\\Task\\ExecuteSchedulableCommandTask",
+                "category": "mcp",
+                "title": "mcp:list-tables",
+                "native": true,
+                "additional_fields": []
+            },
+            {
+                "task_type": "mcp:list-viewhelpers",
+                "class_name": "TYPO3\\CMS\\Scheduler\\Task\\ExecuteSchedulableCommandTask",
+                "category": "mcp",
+                "title": "mcp:list-viewhelpers",
+                "native": true,
+                "additional_fields": []
+            },
+            {
+                "task_type": "mcp:list-workspaces",
+                "class_name": "TYPO3\\CMS\\Scheduler\\Task\\ExecuteSchedulableCommandTask",
+                "category": "mcp",
+                "title": "mcp:list-workspaces",
+                "native": true,
+                "additional_fields": []
+            },
+            {
+                "task_type": "mcp:manage-redirects",
+                "class_name": "TYPO3\\CMS\\Scheduler\\Task\\ExecuteSchedulableCommandTask",
+                "category": "mcp",
+                "title": "mcp:manage-redirects",
+                "native": true,
+                "additional_fields": []
+            },
+            {
+                "task_type": "mcp:middleware-stack",
+                "class_name": "TYPO3\\CMS\\Scheduler\\Task\\ExecuteSchedulableCommandTask",
+                "category": "mcp",
+                "title": "mcp:middleware-stack",
+                "native": true,
+                "additional_fields": []
+            },
+            {
+                "task_type": "mcp:oauth",
+                "class_name": "TYPO3\\CMS\\Scheduler\\Task\\ExecuteSchedulableCommandTask",
+                "category": "mcp",
+                "title": "mcp:oauth",
+                "native": true,
+                "additional_fields": []
+            },
+            {
+                "task_type": "mcp:page-tsconfig",
+                "class_name": "TYPO3\\CMS\\Scheduler\\Task\\ExecuteSchedulableCommandTask",
+                "category": "mcp",
+                "title": "mcp:page-tsconfig",
+                "native": true,
+                "additional_fields": []
+            },
+            {
+                "task_type": "mcp:prompt:get",
+                "class_name": "TYPO3\\CMS\\Scheduler\\Task\\ExecuteSchedulableCommandTask",
+                "category": "mcp",
+                "title": "mcp:prompt:get",
+                "native": true,
+                "additional_fields": []
+            },
+            {
+                "task_type": "mcp:prompt:list",
+                "class_name": "TYPO3\\CMS\\Scheduler\\Task\\ExecuteSchedulableCommandTask",
+                "category": "mcp",
+                "title": "mcp:prompt:list",
+                "native": true,
+                "additional_fields": []
+            },
+            {
+                "task_type": "mcp:publish-workspace",
+                "class_name": "TYPO3\\CMS\\Scheduler\\Task\\ExecuteSchedulableCommandTask",
+                "category": "mcp",
+                "title": "mcp:publish-workspace",
+                "native": true,
+                "additional_fields": []
+            },
+            {
+                "task_type": "mcp:read-file-metadata",
+                "class_name": "TYPO3\\CMS\\Scheduler\\Task\\ExecuteSchedulableCommandTask",
+                "category": "mcp",
+                "title": "mcp:read-file-metadata",
+                "native": true,
+                "additional_fields": []
+            },
+            {
+                "task_type": "mcp:read-table",
+                "class_name": "TYPO3\\CMS\\Scheduler\\Task\\ExecuteSchedulableCommandTask",
+                "category": "mcp",
+                "title": "mcp:read-table",
+                "native": true,
+                "additional_fields": []
+            },
+            {
+                "task_type": "mcp:render-record",
+                "class_name": "TYPO3\\CMS\\Scheduler\\Task\\ExecuteSchedulableCommandTask",
+                "category": "mcp",
+                "title": "mcp:render-record",
+                "native": true,
+                "additional_fields": []
+            },
+            {
+                "task_type": "mcp:rollback-workspace",
+                "class_name": "TYPO3\\CMS\\Scheduler\\Task\\ExecuteSchedulableCommandTask",
+                "category": "mcp",
+                "title": "mcp:rollback-workspace",
+                "native": true,
+                "additional_fields": []
+            },
+            {
+                "task_type": "mcp:safe-cli",
+                "class_name": "TYPO3\\CMS\\Scheduler\\Task\\ExecuteSchedulableCommandTask",
+                "category": "mcp",
+                "title": "mcp:safe-cli",
+                "native": true,
+                "additional_fields": []
+            },
+            {
+                "task_type": "mcp:search",
+                "class_name": "TYPO3\\CMS\\Scheduler\\Task\\ExecuteSchedulableCommandTask",
+                "category": "mcp",
+                "title": "mcp:search",
+                "native": true,
+                "additional_fields": []
+            },
+            {
+                "task_type": "mcp:search-file",
+                "class_name": "TYPO3\\CMS\\Scheduler\\Task\\ExecuteSchedulableCommandTask",
+                "category": "mcp",
+                "title": "mcp:search-file",
+                "native": true,
+                "additional_fields": []
+            },
+            {
+                "task_type": "mcp:search-media",
+                "class_name": "TYPO3\\CMS\\Scheduler\\Task\\ExecuteSchedulableCommandTask",
+                "category": "mcp",
+                "title": "mcp:search-media",
+                "native": true,
+                "additional_fields": []
+            },
+            {
+                "task_type": "mcp:server",
+                "class_name": "TYPO3\\CMS\\Scheduler\\Task\\ExecuteSchedulableCommandTask",
+                "category": "mcp",
+                "title": "mcp:server",
+                "native": true,
+                "additional_fields": []
+            },
+            {
+                "task_type": "mcp:site-set",
+                "class_name": "TYPO3\\CMS\\Scheduler\\Task\\ExecuteSchedulableCommandTask",
+                "category": "mcp",
+                "title": "mcp:site-set",
+                "native": true,
+                "additional_fields": []
+            },
+            {
+                "task_type": "mcp:site-settings",
+                "class_name": "TYPO3\\CMS\\Scheduler\\Task\\ExecuteSchedulableCommandTask",
+                "category": "mcp",
+                "title": "mcp:site-settings",
+                "native": true,
+                "additional_fields": []
+            },
+            {
+                "task_type": "mcp:solr-index-queue",
+                "class_name": "TYPO3\\CMS\\Scheduler\\Task\\ExecuteSchedulableCommandTask",
+                "category": "mcp",
+                "title": "mcp:solr-index-queue",
+                "native": true,
+                "additional_fields": []
+            },
+            {
+                "task_type": "mcp:tca-resource",
+                "class_name": "TYPO3\\CMS\\Scheduler\\Task\\ExecuteSchedulableCommandTask",
+                "category": "mcp",
+                "title": "mcp:tca-resource",
+                "native": true,
+                "additional_fields": []
+            },
+            {
+                "task_type": "mcp:tool",
+                "class_name": "TYPO3\\CMS\\Scheduler\\Task\\ExecuteSchedulableCommandTask",
+                "category": "mcp",
+                "title": "mcp:tool",
+                "native": true,
+                "additional_fields": []
+            },
+            {
+                "task_type": "mcp:tool:list",
+                "class_name": "TYPO3\\CMS\\Scheduler\\Task\\ExecuteSchedulableCommandTask",
+                "category": "mcp",
+                "title": "mcp:tool:list",
+                "native": true,
+                "additional_fields": []
+            },
+            {
+                "task_type": "mcp:typoscript",
+                "class_name": "TYPO3\\CMS\\Scheduler\\Task\\ExecuteSchedulableCommandTask",
+                "category": "mcp",
+                "title": "mcp:typoscript",
+                "native": true,
+                "additional_fields": []
+            },
+            {
+                "task_type": "mcp:upload-file",
+                "class_name": "TYPO3\\CMS\\Scheduler\\Task\\ExecuteSchedulableCommandTask",
+                "category": "mcp",
+                "title": "mcp:upload-file",
+                "native": true,
+                "additional_fields": []
+            },
+            {
+                "task_type": "mcp:upload-file-from-url",
+                "class_name": "TYPO3\\CMS\\Scheduler\\Task\\ExecuteSchedulableCommandTask",
+                "category": "mcp",
+                "title": "mcp:upload-file-from-url",
+                "native": true,
+                "additional_fields": []
+            },
+            {
+                "task_type": "mcp:workspace-review",
+                "class_name": "TYPO3\\CMS\\Scheduler\\Task\\ExecuteSchedulableCommandTask",
+                "category": "mcp",
+                "title": "mcp:workspace-review",
+                "native": true,
+                "additional_fields": []
+            },
+            {
+                "task_type": "mcp:write-file",
+                "class_name": "TYPO3\\CMS\\Scheduler\\Task\\ExecuteSchedulableCommandTask",
+                "category": "mcp",
+                "title": "mcp:write-file",
+                "native": true,
+                "additional_fields": []
+            },
+            {
+                "task_type": "mcp:write-table",
+                "class_name": "TYPO3\\CMS\\Scheduler\\Task\\ExecuteSchedulableCommandTask",
+                "category": "mcp",
+                "title": "mcp:write-table",
+                "native": true,
+                "additional_fields": []
+            },
+            {
+                "task_type": "messenger:consume",
+                "class_name": "TYPO3\\CMS\\Scheduler\\Task\\ExecuteSchedulableCommandTask",
+                "category": "messenger",
+                "title": "messenger:consume",
+                "native": true,
+                "additional_fields": []
+            },
+            {
+                "task_type": "nrllm:a2a:client:token",
+                "class_name": "TYPO3\\CMS\\Scheduler\\Task\\ExecuteSchedulableCommandTask",
+                "category": "nrllm",
+                "title": "nrllm:a2a:client:token",
+                "native": true,
+                "additional_fields": []
+            },
+            {
+                "task_type": "nrllm:a2a:get",
+                "class_name": "TYPO3\\CMS\\Scheduler\\Task\\ExecuteSchedulableCommandTask",
+                "category": "nrllm",
+                "title": "nrllm:a2a:get",
+                "native": true,
+                "additional_fields": []
+            },
+            {
+                "task_type": "nrllm:a2a:import",
+                "class_name": "TYPO3\\CMS\\Scheduler\\Task\\ExecuteSchedulableCommandTask",
+                "category": "nrllm",
+                "title": "nrllm:a2a:import",
+                "native": true,
+                "additional_fields": []
+            },
+            {
+                "task_type": "nrllm:a2a:poll",
+                "class_name": "TYPO3\\CMS\\Scheduler\\Task\\ExecuteSchedulableCommandTask",
+                "category": "nrllm",
+                "title": "nrllm:a2a:poll",
+                "native": true,
+                "additional_fields": []
+            },
+            {
+                "task_type": "nrllm:a2a:send",
+                "class_name": "TYPO3\\CMS\\Scheduler\\Task\\ExecuteSchedulableCommandTask",
+                "category": "nrllm",
+                "title": "nrllm:a2a:send",
+                "native": true,
+                "additional_fields": []
+            },
+            {
+                "task_type": "nrllm:agent:cancel",
+                "class_name": "TYPO3\\CMS\\Scheduler\\Task\\ExecuteSchedulableCommandTask",
+                "category": "nrllm",
+                "title": "nrllm:agent:cancel",
+                "native": true,
+                "additional_fields": []
+            },
+            {
+                "task_type": "nrllm:agent:reap",
+                "class_name": "TYPO3\\CMS\\Scheduler\\Task\\ExecuteSchedulableCommandTask",
+                "category": "nrllm",
+                "title": "nrllm:agent:reap",
+                "native": true,
+                "additional_fields": []
+            },
+            {
+                "task_type": "nrllm:agent:status",
+                "class_name": "TYPO3\\CMS\\Scheduler\\Task\\ExecuteSchedulableCommandTask",
+                "category": "nrllm",
+                "title": "nrllm:agent:status",
+                "native": true,
+                "additional_fields": []
+            },
+            {
+                "task_type": "nrllm:agent:work",
+                "class_name": "TYPO3\\CMS\\Scheduler\\Task\\ExecuteSchedulableCommandTask",
+                "category": "nrllm",
+                "title": "nrllm:agent:work",
+                "native": true,
+                "additional_fields": []
+            },
+            {
+                "task_type": "nrllm:editor-action:batch",
+                "class_name": "TYPO3\\CMS\\Scheduler\\Task\\ExecuteSchedulableCommandTask",
+                "category": "nrllm",
+                "title": "nrllm:editor-action:batch",
+                "native": true,
+                "additional_fields": []
+            },
+            {
+                "task_type": "nrllm:governance:purge",
+                "class_name": "TYPO3\\CMS\\Scheduler\\Task\\ExecuteSchedulableCommandTask",
+                "category": "nrllm",
+                "title": "nrllm:governance:purge",
+                "native": true,
+                "additional_fields": []
+            },
+            {
+                "task_type": "nrllm:outcome:derive",
+                "class_name": "TYPO3\\CMS\\Scheduler\\Task\\ExecuteSchedulableCommandTask",
+                "category": "nrllm",
+                "title": "nrllm:outcome:derive",
+                "native": true,
+                "additional_fields": []
+            },
+            {
+                "task_type": "nrllm:privacy:purge",
+                "class_name": "TYPO3\\CMS\\Scheduler\\Task\\ExecuteSchedulableCommandTask",
+                "category": "nrllm",
+                "title": "nrllm:privacy:purge",
+                "native": true,
+                "additional_fields": []
+            },
+            {
+                "task_type": "nrllm:session:purge",
+                "class_name": "TYPO3\\CMS\\Scheduler\\Task\\ExecuteSchedulableCommandTask",
+                "category": "nrllm",
+                "title": "nrllm:session:purge",
+                "native": true,
+                "additional_fields": []
+            },
+            {
+                "task_type": "nrllm:task:enqueue",
+                "class_name": "TYPO3\\CMS\\Scheduler\\Task\\ExecuteSchedulableCommandTask",
+                "category": "nrllm",
+                "title": "nrllm:task:enqueue",
+                "native": true,
+                "additional_fields": []
+            },
+            {
+                "task_type": "nrllm:telemetry:purge",
+                "class_name": "TYPO3\\CMS\\Scheduler\\Task\\ExecuteSchedulableCommandTask",
+                "category": "nrllm",
+                "title": "nrllm:telemetry:purge",
+                "native": true,
+                "additional_fields": []
+            },
+            {
+                "task_type": "powermail-studio:e2e-user",
+                "class_name": "TYPO3\\CMS\\Scheduler\\Task\\ExecuteSchedulableCommandTask",
+                "category": "powermail-studio",
+                "title": "powermail-studio:e2e-user",
+                "native": true,
+                "additional_fields": []
+            },
+            {
+                "task_type": "powermail-studio:setup-storage",
+                "class_name": "TYPO3\\CMS\\Scheduler\\Task\\ExecuteSchedulableCommandTask",
+                "category": "powermail-studio",
+                "title": "powermail-studio:setup-storage",
+                "native": true,
+                "additional_fields": []
+            },
+            {
+                "task_type": "powermail:cleanupExports",
+                "class_name": "TYPO3\\CMS\\Scheduler\\Task\\ExecuteSchedulableCommandTask",
+                "category": "powermail",
+                "title": "powermail:cleanupExports",
+                "native": true,
+                "additional_fields": []
+            },
+            {
+                "task_type": "powermail:cleanupUnusedUploads",
+                "class_name": "TYPO3\\CMS\\Scheduler\\Task\\ExecuteSchedulableCommandTask",
+                "category": "powermail",
+                "title": "powermail:cleanupUnusedUploads",
+                "native": true,
+                "additional_fields": []
+            },
+            {
+                "task_type": "powermail:cleanupUploads",
+                "class_name": "TYPO3\\CMS\\Scheduler\\Task\\ExecuteSchedulableCommandTask",
+                "category": "powermail",
+                "title": "powermail:cleanupUploads",
+                "native": true,
+                "additional_fields": []
+            },
+            {
+                "task_type": "powermail:export",
+                "class_name": "TYPO3\\CMS\\Scheduler\\Task\\ExecuteSchedulableCommandTask",
+                "category": "powermail",
+                "title": "powermail:export",
+                "native": true,
+                "additional_fields": []
+            },
+            {
+                "task_type": "powermail:resetMarkers",
+                "class_name": "TYPO3\\CMS\\Scheduler\\Task\\ExecuteSchedulableCommandTask",
+                "category": "powermail",
+                "title": "powermail:resetMarkers",
+                "native": true,
+                "additional_fields": []
+            },
+            {
+                "task_type": "redirects:checkintegrity",
+                "class_name": "TYPO3\\CMS\\Scheduler\\Task\\ExecuteSchedulableCommandTask",
+                "category": "redirects",
+                "title": "redirects:checkintegrity",
+                "native": true,
+                "additional_fields": []
+            },
+            {
+                "task_type": "redirects:cleanup",
+                "class_name": "TYPO3\\CMS\\Scheduler\\Task\\ExecuteSchedulableCommandTask",
+                "category": "redirects",
+                "title": "redirects:cleanup",
+                "native": true,
+                "additional_fields": []
+            },
+            {
+                "task_type": "referenceindex:update",
+                "class_name": "TYPO3\\CMS\\Scheduler\\Task\\ExecuteSchedulableCommandTask",
+                "category": "referenceindex",
+                "title": "referenceindex:update",
+                "native": true,
+                "additional_fields": []
+            },
+            {
+                "task_type": "sitepackage:ai-chat:release-interrupted",
+                "class_name": "TYPO3\\CMS\\Scheduler\\Task\\ExecuteSchedulableCommandTask",
+                "category": "sitepackage",
+                "title": "sitepackage:ai-chat:release-interrupted",
+                "native": true,
+                "additional_fields": []
+            },
+            {
+                "task_type": "sitepackage:apply-camp-translations",
+                "class_name": "TYPO3\\CMS\\Scheduler\\Task\\ExecuteSchedulableCommandTask",
+                "category": "sitepackage",
+                "title": "sitepackage:apply-camp-translations",
+                "native": true,
+                "additional_fields": []
+            },
+            {
+                "task_type": "sitepackage:apply-downloads-page",
+                "class_name": "TYPO3\\CMS\\Scheduler\\Task\\ExecuteSchedulableCommandTask",
+                "category": "sitepackage",
+                "title": "sitepackage:apply-downloads-page",
+                "native": true,
+                "additional_fields": []
+            },
+            {
+                "task_type": "sitepackage:classic-text:convert",
+                "class_name": "TYPO3\\CMS\\Scheduler\\Task\\ExecuteSchedulableCommandTask",
+                "category": "sitepackage",
+                "title": "sitepackage:classic-text:convert",
+                "native": true,
+                "additional_fields": []
+            },
+            {
+                "task_type": "sitepackage:configure-ai-examples",
+                "class_name": "TYPO3\\CMS\\Scheduler\\Task\\ExecuteSchedulableCommandTask",
+                "category": "sitepackage",
+                "title": "sitepackage:configure-ai-examples",
+                "native": true,
+                "additional_fields": []
+            },
+            {
+                "task_type": "sitepackage:content:apply",
+                "class_name": "TYPO3\\CMS\\Scheduler\\Task\\ExecuteSchedulableCommandTask",
+                "category": "sitepackage",
+                "title": "sitepackage:content:apply",
+                "native": true,
+                "additional_fields": []
+            },
+            {
+                "task_type": "sitepackage:content:audit",
+                "class_name": "TYPO3\\CMS\\Scheduler\\Task\\ExecuteSchedulableCommandTask",
+                "category": "sitepackage",
+                "title": "sitepackage:content:audit",
+                "native": true,
+                "additional_fields": []
+            },
+            {
+                "task_type": "sitepackage:content:export",
+                "class_name": "TYPO3\\CMS\\Scheduler\\Task\\ExecuteSchedulableCommandTask",
+                "category": "sitepackage",
+                "title": "sitepackage:content:export",
+                "native": true,
+                "additional_fields": []
+            },
+            {
+                "task_type": "sitepackage:content:translate",
+                "class_name": "TYPO3\\CMS\\Scheduler\\Task\\ExecuteSchedulableCommandTask",
+                "category": "sitepackage",
+                "title": "sitepackage:content:translate",
+                "native": true,
+                "additional_fields": []
+            },
+            {
+                "task_type": "sitepackage:db:cleanup",
+                "class_name": "TYPO3\\CMS\\Scheduler\\Task\\ExecuteSchedulableCommandTask",
+                "category": "sitepackage",
+                "title": "sitepackage:db:cleanup",
+                "native": true,
+                "additional_fields": []
+            },
+            {
+                "task_type": "sitepackage:films:seed",
+                "class_name": "TYPO3\\CMS\\Scheduler\\Task\\ExecuteSchedulableCommandTask",
+                "category": "sitepackage",
+                "title": "sitepackage:films:seed",
+                "native": true,
+                "additional_fields": []
+            },
+            {
+                "task_type": "sitepackage:home:stage-wall",
+                "class_name": "TYPO3\\CMS\\Scheduler\\Task\\ExecuteSchedulableCommandTask",
+                "category": "sitepackage",
+                "title": "sitepackage:home:stage-wall",
+                "native": true,
+                "additional_fields": []
+            },
+            {
+                "task_type": "sitepackage:llm:generate-image",
+                "class_name": "TYPO3\\CMS\\Scheduler\\Task\\ExecuteSchedulableCommandTask",
+                "category": "sitepackage",
+                "title": "sitepackage:llm:generate-image",
+                "native": true,
+                "additional_fields": []
+            },
+            {
+                "task_type": "sitepackage:restore-feature-headings",
+                "class_name": "TYPO3\\CMS\\Scheduler\\Task\\ExecuteSchedulableCommandTask",
+                "category": "sitepackage",
+                "title": "sitepackage:restore-feature-headings",
+                "native": true,
+                "additional_fields": []
+            },
+            {
+                "task_type": "sitepackage:seed-ai-stack",
+                "class_name": "TYPO3\\CMS\\Scheduler\\Task\\ExecuteSchedulableCommandTask",
+                "category": "sitepackage",
+                "title": "sitepackage:seed-ai-stack",
+                "native": true,
+                "additional_fields": []
+            },
+            {
+                "task_type": "sitepackage:seed-developer-tools",
+                "class_name": "TYPO3\\CMS\\Scheduler\\Task\\ExecuteSchedulableCommandTask",
+                "category": "sitepackage",
+                "title": "sitepackage:seed-developer-tools",
+                "native": true,
+                "additional_fields": []
+            },
+            {
+                "task_type": "sitepackage:seed-netresearch-talk",
+                "class_name": "TYPO3\\CMS\\Scheduler\\Task\\ExecuteSchedulableCommandTask",
+                "category": "sitepackage",
+                "title": "sitepackage:seed-netresearch-talk",
+                "native": true,
+                "additional_fields": []
+            },
+            {
+                "task_type": "sitepackage:seed-poppy",
+                "class_name": "TYPO3\\CMS\\Scheduler\\Task\\ExecuteSchedulableCommandTask",
+                "category": "sitepackage",
+                "title": "sitepackage:seed-poppy",
+                "native": true,
+                "additional_fields": []
+            },
+            {
+                "task_type": "sitepackage:seed-redaktion",
+                "class_name": "TYPO3\\CMS\\Scheduler\\Task\\ExecuteSchedulableCommandTask",
+                "category": "sitepackage",
+                "title": "sitepackage:seed-redaktion",
+                "native": true,
+                "additional_fields": []
+            },
+            {
+                "task_type": "sitepackage:seed-typewright-connector",
+                "class_name": "TYPO3\\CMS\\Scheduler\\Task\\ExecuteSchedulableCommandTask",
+                "category": "sitepackage",
+                "title": "sitepackage:seed-typewright-connector",
+                "native": true,
+                "additional_fields": []
+            },
+            {
+                "task_type": "sitepackage:seed-utility-translations",
+                "class_name": "TYPO3\\CMS\\Scheduler\\Task\\ExecuteSchedulableCommandTask",
+                "category": "sitepackage",
+                "title": "sitepackage:seed-utility-translations",
+                "native": true,
+                "additional_fields": []
+            },
+            {
+                "task_type": "sitepackage:seed-workos-frontend",
+                "class_name": "TYPO3\\CMS\\Scheduler\\Task\\ExecuteSchedulableCommandTask",
+                "category": "sitepackage",
+                "title": "sitepackage:seed-workos-frontend",
+                "native": true,
+                "additional_fields": []
+            },
+            {
+                "task_type": "sitepackage:solr:reindex",
+                "class_name": "TYPO3\\CMS\\Scheduler\\Task\\ExecuteSchedulableCommandTask",
+                "category": "sitepackage",
+                "title": "sitepackage:solr:reindex",
+                "native": true,
+                "additional_fields": []
+            },
+            {
+                "task_type": "sitepackage:upgrade:mark-done",
+                "class_name": "TYPO3\\CMS\\Scheduler\\Task\\ExecuteSchedulableCommandTask",
+                "category": "sitepackage",
+                "title": "sitepackage:upgrade:mark-done",
+                "native": true,
+                "additional_fields": []
+            },
+            {
+                "task_type": "skillflow:run",
+                "class_name": "TYPO3\\CMS\\Scheduler\\Task\\ExecuteSchedulableCommandTask",
+                "category": "skillflow",
+                "title": "skillflow:run",
+                "native": true,
+                "additional_fields": []
+            },
+            {
+                "task_type": "skillflow:skills:check",
+                "class_name": "TYPO3\\CMS\\Scheduler\\Task\\ExecuteSchedulableCommandTask",
+                "category": "skillflow",
+                "title": "skillflow:skills:check",
+                "native": true,
+                "additional_fields": []
+            },
+            {
+                "task_type": "skillflow:skills:enable",
+                "class_name": "TYPO3\\CMS\\Scheduler\\Task\\ExecuteSchedulableCommandTask",
+                "category": "skillflow",
+                "title": "skillflow:skills:enable",
+                "native": true,
+                "additional_fields": []
+            },
+            {
+                "task_type": "skillflow:skills:list",
+                "class_name": "TYPO3\\CMS\\Scheduler\\Task\\ExecuteSchedulableCommandTask",
+                "category": "skillflow",
+                "title": "skillflow:skills:list",
+                "native": true,
+                "additional_fields": []
+            },
+            {
+                "task_type": "skillflow:skills:sync",
+                "class_name": "TYPO3\\CMS\\Scheduler\\Task\\ExecuteSchedulableCommandTask",
+                "category": "skillflow",
+                "title": "skillflow:skills:sync",
+                "native": true,
+                "additional_fields": []
+            },
+            {
+                "task_type": "skillflow:solr:index",
+                "class_name": "TYPO3\\CMS\\Scheduler\\Task\\ExecuteSchedulableCommandTask",
+                "category": "skillflow",
+                "title": "skillflow:solr:index",
+                "native": true,
+                "additional_fields": []
+            },
+            {
+                "task_type": "skillspector:check",
+                "class_name": "TYPO3\\CMS\\Scheduler\\Task\\ExecuteSchedulableCommandTask",
+                "category": "skillspector",
+                "title": "skillspector:check",
+                "native": true,
+                "additional_fields": []
+            },
+            {
+                "task_type": "staticfilecache:boostQueue",
+                "class_name": "TYPO3\\CMS\\Scheduler\\Task\\ExecuteSchedulableCommandTask",
+                "category": "staticfilecache",
+                "title": "staticfilecache:boostQueue",
+                "native": true,
+                "additional_fields": []
+            },
+            {
+                "task_type": "staticfilecache:flushCache",
+                "class_name": "TYPO3\\CMS\\Scheduler\\Task\\ExecuteSchedulableCommandTask",
+                "category": "staticfilecache",
+                "title": "staticfilecache:flushCache",
+                "native": true,
+                "additional_fields": []
+            },
+            {
+                "task_type": "styleguide:example:var-dump",
+                "class_name": "TYPO3\\CMS\\Scheduler\\Task\\ExecuteSchedulableCommandTask",
+                "category": "styleguide",
+                "title": "styleguide:example:var-dump",
+                "native": true,
+                "additional_fields": []
+            },
+            {
+                "task_type": "styleguide:generate",
+                "class_name": "TYPO3\\CMS\\Scheduler\\Task\\ExecuteSchedulableCommandTask",
+                "category": "styleguide",
+                "title": "styleguide:generate",
+                "native": true,
+                "additional_fields": []
+            },
+            {
+                "task_type": "ttaddress:geocode",
+                "class_name": "TYPO3\\CMS\\Scheduler\\Task\\ExecuteSchedulableCommandTask",
+                "category": "ttaddress",
+                "title": "ttaddress:geocode",
+                "native": true,
+                "additional_fields": []
+            },
+            {
+                "task_type": "vault:audit",
+                "class_name": "TYPO3\\CMS\\Scheduler\\Task\\ExecuteSchedulableCommandTask",
+                "category": "vault",
+                "title": "vault:audit",
+                "native": true,
+                "additional_fields": []
+            },
+            {
+                "task_type": "vault:audit-anchor",
+                "class_name": "TYPO3\\CMS\\Scheduler\\Task\\ExecuteSchedulableCommandTask",
+                "category": "vault",
+                "title": "vault:audit-anchor",
+                "native": true,
+                "additional_fields": []
+            },
+            {
+                "task_type": "vault:audit-migrate-hmac",
+                "class_name": "TYPO3\\CMS\\Scheduler\\Task\\ExecuteSchedulableCommandTask",
+                "category": "vault",
+                "title": "vault:audit-migrate-hmac",
+                "native": true,
+                "additional_fields": []
+            },
+            {
+                "task_type": "vault:audit-verify",
+                "class_name": "TYPO3\\CMS\\Scheduler\\Task\\ExecuteSchedulableCommandTask",
+                "category": "vault",
+                "title": "vault:audit-verify",
+                "native": true,
+                "additional_fields": []
+            },
+            {
+                "task_type": "vault:break-glass",
+                "class_name": "TYPO3\\CMS\\Scheduler\\Task\\ExecuteSchedulableCommandTask",
+                "category": "vault",
+                "title": "vault:break-glass",
+                "native": true,
+                "additional_fields": []
+            },
+            {
+                "task_type": "vault:cleanup-orphans",
+                "class_name": "TYPO3\\CMS\\Scheduler\\Task\\ExecuteSchedulableCommandTask",
+                "category": "vault",
+                "title": "vault:cleanup-orphans",
+                "native": true,
+                "additional_fields": []
+            },
+            {
+                "task_type": "vault:delete",
+                "class_name": "TYPO3\\CMS\\Scheduler\\Task\\ExecuteSchedulableCommandTask",
+                "category": "vault",
+                "title": "vault:delete",
+                "native": true,
+                "additional_fields": []
+            },
+            {
+                "task_type": "vault:doctor",
+                "class_name": "TYPO3\\CMS\\Scheduler\\Task\\ExecuteSchedulableCommandTask",
+                "category": "vault",
+                "title": "vault:doctor",
+                "native": true,
+                "additional_fields": []
+            },
+            {
+                "task_type": "vault:init",
+                "class_name": "TYPO3\\CMS\\Scheduler\\Task\\ExecuteSchedulableCommandTask",
+                "category": "vault",
+                "title": "vault:init",
+                "native": true,
+                "additional_fields": []
+            },
+            {
+                "task_type": "vault:list",
+                "class_name": "TYPO3\\CMS\\Scheduler\\Task\\ExecuteSchedulableCommandTask",
+                "category": "vault",
+                "title": "vault:list",
+                "native": true,
+                "additional_fields": []
+            },
+            {
+                "task_type": "vault:migrate-field",
+                "class_name": "TYPO3\\CMS\\Scheduler\\Task\\ExecuteSchedulableCommandTask",
+                "category": "vault",
+                "title": "vault:migrate-field",
+                "native": true,
+                "additional_fields": []
+            },
+            {
+                "task_type": "vault:retrieve",
+                "class_name": "TYPO3\\CMS\\Scheduler\\Task\\ExecuteSchedulableCommandTask",
+                "category": "vault",
+                "title": "vault:retrieve",
+                "native": true,
+                "additional_fields": []
+            },
+            {
+                "task_type": "vault:rotate",
+                "class_name": "TYPO3\\CMS\\Scheduler\\Task\\ExecuteSchedulableCommandTask",
+                "category": "vault",
+                "title": "vault:rotate",
+                "native": true,
+                "additional_fields": []
+            },
+            {
+                "task_type": "vault:rotate-master-key",
+                "class_name": "TYPO3\\CMS\\Scheduler\\Task\\ExecuteSchedulableCommandTask",
+                "category": "vault",
+                "title": "vault:rotate-master-key",
+                "native": true,
+                "additional_fields": []
+            },
+            {
+                "task_type": "vault:rotation-gap-repair",
+                "class_name": "TYPO3\\CMS\\Scheduler\\Task\\ExecuteSchedulableCommandTask",
+                "category": "vault",
+                "title": "vault:rotation-gap-repair",
+                "native": true,
+                "additional_fields": []
+            },
+            {
+                "task_type": "vault:scan",
+                "class_name": "TYPO3\\CMS\\Scheduler\\Task\\ExecuteSchedulableCommandTask",
+                "category": "vault",
+                "title": "vault:scan",
+                "native": true,
+                "additional_fields": []
+            },
+            {
+                "task_type": "vault:seed-demo",
+                "class_name": "TYPO3\\CMS\\Scheduler\\Task\\ExecuteSchedulableCommandTask",
+                "category": "vault",
+                "title": "vault:seed-demo",
+                "native": true,
+                "additional_fields": []
+            },
+            {
+                "task_type": "vault:store",
+                "class_name": "TYPO3\\CMS\\Scheduler\\Task\\ExecuteSchedulableCommandTask",
+                "category": "vault",
+                "title": "vault:store",
+                "native": true,
+                "additional_fields": []
+            },
+            {
+                "task_type": "webcon-easy-workspace:seed-diagnostics",
+                "class_name": "TYPO3\\CMS\\Scheduler\\Task\\ExecuteSchedulableCommandTask",
+                "category": "webcon-easy-workspace",
+                "title": "webcon-easy-workspace:seed-diagnostics",
+                "native": true,
+                "additional_fields": []
+            },
+            {
+                "task_type": "webcon-jev:examples:seed",
+                "class_name": "TYPO3\\CMS\\Scheduler\\Task\\ExecuteSchedulableCommandTask",
+                "category": "webcon-jev",
+                "title": "webcon-jev:examples:seed",
+                "native": true,
+                "additional_fields": []
+            },
+            {
+                "task_type": "webcon-jev:log:prune",
+                "class_name": "TYPO3\\CMS\\Scheduler\\Task\\ExecuteSchedulableCommandTask",
+                "category": "webcon-jev",
+                "title": "webcon-jev:log:prune",
+                "native": true,
+                "additional_fields": []
+            },
+            {
+                "task_type": "webcon-jev:ping",
+                "class_name": "TYPO3\\CMS\\Scheduler\\Task\\ExecuteSchedulableCommandTask",
+                "category": "webcon-jev",
+                "title": "webcon-jev:ping",
+                "native": true,
+                "additional_fields": []
+            },
+            {
+                "task_type": "webcon-jev:token:import",
+                "class_name": "TYPO3\\CMS\\Scheduler\\Task\\ExecuteSchedulableCommandTask",
+                "category": "webcon-jev",
+                "title": "webcon-jev:token:import",
+                "native": true,
+                "additional_fields": []
+            },
+            {
+                "task_type": "webcon-jev:vault:setup-provisioner",
+                "class_name": "TYPO3\\CMS\\Scheduler\\Task\\ExecuteSchedulableCommandTask",
+                "category": "webcon-jev",
+                "title": "webcon-jev:vault:setup-provisioner",
+                "native": true,
+                "additional_fields": []
+            },
+            {
+                "task_type": "webcon-templates:files:purge",
+                "class_name": "TYPO3\\CMS\\Scheduler\\Task\\ExecuteSchedulableCommandTask",
+                "category": "webcon-templates",
+                "title": "webcon-templates:files:purge",
+                "native": true,
+                "additional_fields": []
+            },
+            {
+                "task_type": "webcon-templates:forms:cleanup",
+                "class_name": "TYPO3\\CMS\\Scheduler\\Task\\ExecuteSchedulableCommandTask",
+                "category": "webcon-templates",
+                "title": "webcon-templates:forms:cleanup",
+                "native": true,
+                "additional_fields": []
+            },
+            {
+                "task_type": "webcon-templates:forms:schedule-cleanup",
+                "class_name": "TYPO3\\CMS\\Scheduler\\Task\\ExecuteSchedulableCommandTask",
+                "category": "webcon-templates",
+                "title": "webcon-templates:forms:schedule-cleanup",
+                "native": true,
+                "additional_fields": []
+            },
+            {
+                "task_type": "webcon-templates:import",
+                "class_name": "TYPO3\\CMS\\Scheduler\\Task\\ExecuteSchedulableCommandTask",
+                "category": "webcon-templates",
+                "title": "webcon-templates:import",
+                "native": true,
+                "additional_fields": []
+            },
+            {
+                "task_type": "webcon-templates:library:refresh",
+                "class_name": "TYPO3\\CMS\\Scheduler\\Task\\ExecuteSchedulableCommandTask",
+                "category": "webcon-templates",
+                "title": "webcon-templates:library:refresh",
+                "native": true,
+                "additional_fields": []
+            },
+            {
+                "task_type": "webcon-templates:library:warm-internal",
+                "class_name": "TYPO3\\CMS\\Scheduler\\Task\\ExecuteSchedulableCommandTask",
+                "category": "webcon-templates",
+                "title": "webcon-templates:library:warm-internal",
+                "native": true,
+                "additional_fields": []
+            },
+            {
+                "task_type": "webcon-templates:overview:seed",
+                "class_name": "TYPO3\\CMS\\Scheduler\\Task\\ExecuteSchedulableCommandTask",
+                "category": "webcon-templates",
+                "title": "webcon-templates:overview:seed",
+                "native": true,
+                "additional_fields": []
+            },
+            {
+                "task_type": "webcon-templates:site:seed",
+                "class_name": "TYPO3\\CMS\\Scheduler\\Task\\ExecuteSchedulableCommandTask",
+                "category": "webcon-templates",
+                "title": "webcon-templates:site:seed",
+                "native": true,
+                "additional_fields": []
+            },
+            {
+                "task_type": "workspace:autopublish",
+                "class_name": "TYPO3\\CMS\\Scheduler\\Task\\ExecuteSchedulableCommandTask",
+                "category": "workspace",
+                "title": "workspace:autopublish",
+                "native": true,
+                "additional_fields": []
+            }
+        ]
+    },
+    "runtime": {
+        "sites": [
+            {
+                "identifier": "14lts",
+                "root_page_id": 69,
+                "language_ids": [
+                    0
+                ]
+            },
+            {
+                "identifier": "agent-nexus",
+                "root_page_id": 1400,
+                "language_ids": [
+                    0
+                ]
+            },
+            {
+                "identifier": "astryx-typo3",
+                "root_page_id": 1290,
+                "language_ids": [
+                    0,
+                    1
+                ]
+            },
+            {
+                "identifier": "blog",
+                "root_page_id": 15,
+                "language_ids": [
+                    0,
+                    1,
+                    2
+                ]
+            },
+            {
+                "identifier": "camino",
+                "root_page_id": 99,
+                "language_ids": [
+                    0
+                ]
+            },
+            {
+                "identifier": "desiderio",
+                "root_page_id": 505,
+                "language_ids": [
+                    0,
+                    1,
+                    2,
+                    3
+                ]
+            },
+            {
+                "identifier": "desiderio-corporate-starter",
+                "root_page_id": 740,
+                "language_ids": [
+                    0
+                ]
+            },
+            {
+                "identifier": "mtug-camp-munich-2026",
+                "root_page_id": 933,
+                "language_ids": [
+                    0,
+                    1,
+                    2,
+                    3
+                ]
+            },
+            {
+                "identifier": "template-atelier-ko",
+                "root_page_id": 7040,
+                "language_ids": [
+                    0
+                ]
+            },
+            {
+                "identifier": "template-fernlow",
+                "root_page_id": 7030,
+                "language_ids": [
+                    0
+                ]
+            },
+            {
+                "identifier": "template-halftone",
+                "root_page_id": 7070,
+                "language_ids": [
+                    0
+                ]
+            },
+            {
+                "identifier": "template-ocra",
+                "root_page_id": 7060,
+                "language_ids": [
+                    0
+                ]
+            },
+            {
+                "identifier": "template-odera",
+                "root_page_id": 7000,
+                "language_ids": [
+                    0
+                ]
+            },
+            {
+                "identifier": "template-ombra",
+                "root_page_id": 7010,
+                "language_ids": [
+                    0
+                ]
+            },
+            {
+                "identifier": "template-parley",
+                "root_page_id": 7050,
+                "language_ids": [
+                    0
+                ]
+            },
+            {
+                "identifier": "template-quell",
+                "root_page_id": 7020,
+                "language_ids": [
+                    0
+                ]
+            },
+            {
+                "identifier": "template-quiet-pages",
+                "root_page_id": 7080,
+                "language_ids": [
+                    0
+                ]
+            },
+            {
+                "identifier": "template-yoga-fitness",
+                "root_page_id": 7090,
+                "language_ids": [
+                    0
+                ]
+            },
+            {
+                "identifier": "typo3-blog",
+                "root_page_id": 390,
+                "language_ids": [
+                    0
+                ]
+            }
+        ],
+        "pages_marked_site_root": [
+            {
+                "uid": 15,
+                "title": "Blog classico"
+            },
+            {
+                "uid": 69,
+                "title": "TYPO3 v14 blog"
+            },
+            {
+                "uid": 99,
+                "title": "Camino"
+            },
+            {
+                "uid": 283,
+                "title": "Blog classico"
+            },
+            {
+                "uid": 314,
+                "title": "Blog classico"
+            },
+            {
+                "uid": 390,
+                "title": "The TYPO3 blog"
+            },
+            {
+                "uid": 505,
+                "title": "Desiderio"
+            },
+            {
+                "uid": 510,
+                "title": "Desiderio"
+            },
+            {
+                "uid": 511,
+                "title": "Desiderio"
+            },
+            {
+                "uid": 512,
+                "title": "Desiderio"
+            },
+            {
+                "uid": 740,
+                "title": "Northstar Advisory Group"
+            },
+            {
+                "uid": 933,
+                "title": "TYPO3 Camp München 2026"
+            },
+            {
+                "uid": 948,
+                "title": "TYPO3 Camp Munich 2026"
+            },
+            {
+                "uid": 950,
+                "title": "TYPO3 Camp 慕尼黑 2026"
+            },
+            {
+                "uid": 951,
+                "title": "TYPO3 Camp München 2026"
+            },
+            {
+                "uid": 1290,
+                "title": "Astryx"
+            },
+            {
+                "uid": 1400,
+                "title": "Agent Nexus"
+            },
+            {
+                "uid": 1472,
+                "title": "Astryx"
+            },
+            {
+                "uid": 7000,
+                "title": "Template: Odera (dental studio)"
+            },
+            {
+                "uid": 7010,
+                "title": "Template: Ombra (restaurant)"
+            },
+            {
+                "uid": 7020,
+                "title": "Template: Quell (architect)"
+            },
+            {
+                "uid": 7030,
+                "title": "Template: Fernlow (therapy)"
+            },
+            {
+                "uid": 7040,
+                "title": "Template: Atelier Kō (furniture)"
+            },
+            {
+                "uid": 7050,
+                "title": "Template: Parley (SaaS)"
+            },
+            {
+                "uid": 7060,
+                "title": "Template: Ocra (ceramics)"
+            },
+            {
+                "uid": 7070,
+                "title": "Template: Halftone (magazine)"
+            },
+            {
+                "uid": 7080,
+                "title": "Template: Quiet Pages (journal)"
+            },
+            {
+                "uid": 7090,
+                "title": "Template: Yoga Fitness (yoga studio)"
+            }
+        ],
+        "file_storages": [
+            {
+                "uid": 1,
+                "name": "fileadmin",
+                "driver": "Local",
+                "online": true,
+                "browsable": true,
+                "writable": true
+            }
+        ],
+        "cache_backend_classes": [
+            "SFC\\Staticfilecache\\Cache\\RemoteFileBackend",
+            "SFC\\Staticfilecache\\Cache\\StaticFileBackend",
+            "TYPO3\\CMS\\Core\\Cache\\Backend\\FileBackend",
+            "TYPO3\\CMS\\Core\\Cache\\Backend\\SimpleFileBackend",
+            "TYPO3\\CMS\\Core\\Cache\\Backend\\TransientMemoryBackend",
+            "TYPO3\\CMS\\Core\\Cache\\Backend\\Typo3DatabaseBackend"
+        ],
+        "registered_table_gc": {
+            "sys_history": {
+                "dateField": "tstamp",
+                "expirePeriod": 30
+            },
+            "sys_http_report": {
+                "dateField": "changed",
+                "expirePeriod": 30
+            },
+            "sys_log": {
+                "dateField": "tstamp",
+                "expirePeriod": 180
+            },
+            "tx_apicore_rate_limit": {
+                "dateField": "expires_at",
+                "expirePeriod": 30
+            },
+            "tx_solr_statistics": {
+                "dateField": "tstamp",
+                "expirePeriod": 180
+            }
+        },
+        "registered_ip_anonymization_tables": {
+            "sys_log": {
+                "dateField": "tstamp",
+                "ipField": "IP"
+            }
+        },
+        "solr": {
+            "scheduler_tasks_registered": true,
+            "monitoring_type": 0,
+            "worker_root_page_ids": [
+                505,
+                15,
+                99,
+                933,
+                740,
+                1290
+            ]
+        }
+    },
+    "candidates": [
+        {
+            "task_type": "TYPO3\\CMS\\Scheduler\\Task\\CachingFrameworkGarbageCollectionTask",
+            "registered": true,
+            "existing_count": 0,
+            "group": "Core maintenance",
+            "baseline": "daily 02:17",
+            "applicability": "baseline when an explicit-GC backend is configured"
+        },
+        {
+            "task_type": "TYPO3\\CMS\\Scheduler\\Task\\FileStorageExtractionTask",
+            "registered": true,
+            "existing_count": 0,
+            "group": "Files & metadata",
+            "baseline": "every 15 minutes",
+            "applicability": "conditional per storage with extractors or backlog"
+        },
+        {
+            "task_type": "TYPO3\\CMS\\Scheduler\\Task\\FileStorageIndexingTask",
+            "registered": true,
+            "existing_count": 0,
+            "group": "Files & metadata",
+            "baseline": "every 30 minutes",
+            "applicability": "conditional per externally changed storage"
+        },
+        {
+            "task_type": "TYPO3\\CMS\\Scheduler\\Task\\IpAnonymizationTask",
+            "registered": true,
+            "existing_count": 0,
+            "group": "Privacy & retention",
+            "baseline": "daily 03:07",
+            "applicability": "baseline per registered IP table with approved retention"
+        },
+        {
+            "task_type": "TYPO3\\CMS\\Scheduler\\Task\\OptimizeDatabaseTableTask",
+            "registered": true,
+            "existing_count": 0,
+            "group": "Core maintenance",
+            "baseline": "monthly 04:27",
+            "applicability": "conditional on measured MySQL/MariaDB fragmentation"
+        },
+        {
+            "task_type": "TYPO3\\CMS\\Scheduler\\Task\\RecyclerGarbageCollectionTask",
+            "registered": true,
+            "existing_count": 0,
+            "group": "Privacy & retention",
+            "baseline": "weekly Sunday 04:07",
+            "applicability": "conditional on recycler use, retention, and backups"
+        },
+        {
+            "task_type": "TYPO3\\CMS\\Scheduler\\Task\\TableGarbageCollectionTask",
+            "registered": true,
+            "existing_count": 0,
+            "group": "Privacy & retention",
+            "baseline": "weekly Sunday 03:37",
+            "applicability": "baseline for all runtime-registered tables"
+        },
+        {
+            "task_type": "TYPO3\\CMS\\Reports\\Task\\SystemStatusUpdateTask",
+            "registered": true,
+            "existing_count": 0,
+            "group": "Core maintenance",
+            "baseline": "daily 06:12",
+            "applicability": "conditional on an owned notification channel"
+        },
+        {
+            "task_type": "TYPO3\\CMS\\Linkvalidator\\Task\\ValidatorTask",
+            "registered": false,
+            "existing_count": 0,
+            "group": "Search & content quality",
+            "baseline": "weekly Monday 05:17",
+            "applicability": "conditional on configured start page and targets"
+        },
+        {
+            "task_type": "form:cleanup:uploads",
+            "registered": true,
+            "existing_count": 0,
+            "group": "Privacy & retention",
+            "baseline": "daily 04:42",
+            "applicability": "conditional on Core Form file uploads"
+        },
+        {
+            "task_type": "cleanup:previewlinks",
+            "registered": true,
+            "existing_count": 0,
+            "group": "Project workflows",
+            "baseline": "daily 04:52",
+            "applicability": "conditional on shared workspace previews"
+        },
+        {
+            "task_type": "workspace:autopublish",
+            "registered": true,
+            "existing_count": 0,
+            "group": "Project workflows",
+            "baseline": "every 5 minutes",
+            "applicability": "conditional on scheduled workspace publishing"
+        },
+        {
+            "task_type": "redirects:checkintegrity",
+            "registered": true,
+            "existing_count": 0,
+            "group": "Search & content quality",
+            "baseline": "daily 06:02",
+            "applicability": "conditional non-destructive check when redirects contain records"
+        },
+        {
+            "task_type": "redirects:cleanup",
+            "registered": true,
+            "existing_count": 0,
+            "group": "Privacy & retention",
+            "baseline": "monthly or manual",
+            "applicability": "conditional on approved redirect constraints"
+        },
+        {
+            "task_type": "ApacheSolrForTypo3\\Solr\\Task\\IndexQueueWorkerTask",
+            "registered": true,
+            "existing_count": 6,
+            "group": "Search & content quality",
+            "baseline": "every 5 minutes",
+            "applicability": "conditional one-per-indexed-Site root"
+        },
+        {
+            "task_type": "ApacheSolrForTypo3\\Solr\\Task\\EventQueueWorkerTask",
+            "registered": true,
+            "existing_count": 0,
+            "group": "Search & content quality",
+            "baseline": "every 5 minutes",
+            "applicability": "required only when Solr monitoringType is 1"
+        },
+        {
+            "task_type": "ApacheSolrForTypo3\\Solr\\Task\\ReIndexTask",
+            "registered": true,
+            "existing_count": 1,
+            "group": "Search & content quality",
+            "baseline": "disabled or manual",
+            "applicability": "recovery only"
+        },
+        {
+            "task_type": "ApacheSolrForTypo3\\Solr\\Task\\OptimizeIndexTask",
+            "registered": true,
+            "existing_count": 0,
+            "group": "Search & content quality",
+            "baseline": "disabled or manual",
+            "applicability": "operator-evidenced maintenance only"
+        }
+    ]
+}

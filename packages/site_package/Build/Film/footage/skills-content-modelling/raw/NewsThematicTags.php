@@ -1,0 +1,76 @@
+<?php
+
+declare(strict_types=1);
+
+/**
+ * Single-concept English tags for the news archive of this scratch project (the TYPO3 Core
+ * changelog 12.0-14.3 imported as 1255 news). Derived from a word and bigram frequency analysis
+ * of title + teaser + bodytext (typo3-news-tags, tag-workflow.md steps 1-2). Orthogonal to the
+ * changelog's own kinds (Feature, Breaking, Deprecation, Important), which are not tags.
+ */
+return [
+    'tags' => [
+        ['name' => 'Backend', 'slug' => 'backend', 'keywords' => ['backend', 'backend module', 'backend modules', 'backend user', 'backend form']],
+        ['name' => 'Frontend', 'slug' => 'frontend', 'keywords' => ['frontend', 'frontend rendering', 'contentobjectrenderer', 'frontend controller', 'tsfe']],
+        ['name' => 'Extbase', 'slug' => 'extbase', 'keywords' => ['extbase', 'controller', 'controllers', 'actioncontroller', 'domain repository', 'domain model', 'persistencemanager']],
+        ['name' => 'Fluid', 'slug' => 'fluid', 'keywords' => ['fluid', 'template', 'templates', 'view', 'viewhelper', 'viewhelpers', 'f:render', 'fluid template', 'standaloneview']],
+        ['name' => 'TCA', 'slug' => 'tca', 'keywords' => ['tca', "['tca']", 'columns', 'field', 'fields', 'table', 'tca type', 'tca field', 'ctrl']],
+        ['name' => 'TypoScript', 'slug' => 'typoscript', 'keywords' => ['typoscript', 'setup.typoscript', 'constants', 'stdwrap', 'cobject', 'page.10', 'lib.']],
+        ['name' => 'TSconfig', 'slug' => 'tsconfig', 'keywords' => ['tsconfig', 'page tsconfig', 'user tsconfig', 'options.', 'mod.']],
+        ['name' => 'Events', 'slug' => 'events', 'keywords' => ['psr-14', 'event listener', 'event listeners', 'eventdispatcher', 'asEventListener', 'event is dispatched']],
+        ['name' => 'Hooks', 'slug' => 'hooks', 'keywords' => ['hook', 'hooks', 'sc_options', 't3lib', 'signal', 'slot']],
+        ['name' => 'Database', 'slug' => 'database', 'keywords' => ['database', 'table', 'tables', 'doctrine', 'dbal', 'querybuilder', 'connectionpool', 'sql', 'mysql', 'postgresql', 'sqlite']],
+        ['name' => 'Caching', 'slug' => 'caching', 'keywords' => ['cache', 'caches', 'performance', 'faster', 'caching', 'cachemanager', 'cache tags', 'cache:flush']],
+        ['name' => 'Security', 'slug' => 'security', 'keywords' => ['security', 'xss', 'csrf', 'hmac', 'cipher', 'encryption', 'vulnerab', 'hash', 'nonce']],
+        ['name' => 'Authentication', 'slug' => 'authentication', 'keywords' => ['login', 'logout', 'session', 'authentication', 'mfa', 'multi-factor', 'password', 'jwt']],
+        ['name' => 'Content Security Policy', 'slug' => 'csp', 'keywords' => ['content security policy', 'content-security-policy', 'csp']],
+        ['name' => 'Forms', 'slug' => 'forms', 'keywords' => ['ext:form', 'form framework', 'form element', 'form definition', 'formengine', 'form engine']],
+        ['name' => 'Page module', 'slug' => 'page-module', 'keywords' => ['page module', 'page layout', 'pagelayoutview', 'web_layout', 'backend layout']],
+        ['name' => 'Page tree', 'slug' => 'page-tree', 'keywords' => ['page tree', 'pagetree', 'tree']],
+        ['name' => 'Content elements', 'slug' => 'content-elements', 'keywords' => ['content element', 'content elements', 'ctype', 'tt_content', 'new content element wizard']],
+        ['name' => 'Sites', 'slug' => 'sites', 'keywords' => ['site configuration', 'site settings', 'site set', 'site sets', 'sitefinder', 'config/sites']],
+        ['name' => 'Routing', 'slug' => 'routing', 'keywords' => ['routing', 'route', 'routes', 'slug', 'url', 'urls', 'route enhancer']],
+        ['name' => 'Localization', 'slug' => 'localization', 'keywords' => ['language', 'languages', 'translation', 'translations', 'localization', 'xliff', 'locallang', 'locale']],
+        ['name' => 'Workspaces', 'slug' => 'workspaces', 'keywords' => ['workspace', 'workspaces', 'versioning', 't3ver']],
+        ['name' => 'Files', 'slug' => 'files', 'keywords' => ['fal', 'sys_file', 'file reference', 'filereference', 'storage', 'filelist', 'file list', 'folder']],
+        ['name' => 'Images', 'slug' => 'images', 'keywords' => ['image', 'images', 'imagemagick', 'graphicsmagick', 'crop', 'thumbnail', 'svg', 'webp']],
+        ['name' => 'Rich text', 'slug' => 'rich-text', 'keywords' => ['ckeditor', 'rte', 'rich text', 'richtext', 'htmlparser', 'parsefunc']],
+        ['name' => 'JavaScript', 'slug' => 'javascript', 'keywords' => ['javascript', 'es6', 'importmap', 'requirejs', 'lit', 'web component', 'typescript']],
+        ['name' => 'Styles', 'slug' => 'styles', 'keywords' => ['css', 'scss', 'stylesheet', 'stylesheets', 'color scheme', 'dark mode']],
+        ['name' => 'Icons', 'slug' => 'icons', 'keywords' => ['icon', 'icons', 'iconfactory', 'iconregistry']],
+        ['name' => 'Dashboard', 'slug' => 'dashboard', 'keywords' => ['dashboard', 'widget', 'widgets']],
+        ['name' => 'Scheduler', 'slug' => 'scheduler', 'keywords' => ['scheduler', 'scheduler task', 'tx_scheduler']],
+        ['name' => 'Console', 'slug' => 'console', 'keywords' => ['cli', 'command line', 'console command', 'symfony console', 'vendor/bin/typo3']],
+        ['name' => 'Dependency injection', 'slug' => 'dependency-injection', 'keywords' => ['dependency injection', 'services.yaml', 'autowir', 'autoconfigure', 'container', 'makeinstance']],
+        ['name' => 'Upgrades', 'slug' => 'upgrades', 'keywords' => ['upgrade wizard', 'upgrade wizards', 'install tool', 'migration', 'migrate', 'extension scanner']],
+        ['name' => 'Logging', 'slug' => 'logging', 'keywords' => ['logger', 'logging', 'log entry', 'logwriter', 'sys_log']],
+        ['name' => 'Mail', 'slug' => 'mail', 'keywords' => ['mail', 'mailer', 'email', 'e-mail', 'fluidemail']],
+        ['name' => 'Permissions', 'slug' => 'permissions', 'keywords' => ['permission', 'permissions', 'access rights', 'be_groups', 'user group', 'usergroup']],
+        ['name' => 'Frontend users', 'slug' => 'frontend-users', 'keywords' => ['fe_users', 'frontend user', 'frontend users', 'felogin', 'fe_groups']],
+        ['name' => 'Redirects', 'slug' => 'redirects', 'keywords' => ['redirect', 'redirects', 'sys_redirect']],
+        ['name' => 'SEO', 'slug' => 'seo', 'keywords' => ['seo', 'sitemap', 'canonical', 'hreflang', 'meta tag', 'metatag', 'robots']],
+        ['name' => 'Search', 'slug' => 'search', 'keywords' => ['search', 'indexed_search', 'live search', 'livesearch']],
+        ['name' => 'Middleware', 'slug' => 'middleware', 'keywords' => ['middleware', 'middlewares', 'psr-15', 'requesthandler']],
+        ['name' => 'Requests', 'slug' => 'requests', 'keywords' => ['psr-7', 'serverrequest', 'request', 'response', 'request attribute']],
+        ['name' => 'Validation', 'slug' => 'validation', 'keywords' => ['validator', 'validators', 'validation']],
+        ['name' => 'DataHandler', 'slug' => 'datahandler', 'keywords' => ['datahandler', 'process_datamap', 'process_cmdmap', 'datamap', 'cmdmap']],
+        ['name' => 'Accessibility', 'slug' => 'accessibility', 'keywords' => ['accessibility', 'accessible', 'aria', 'screen reader', 'a11y', 'keyboard']],
+        ['name' => 'Composer', 'slug' => 'composer', 'keywords' => ['composer', 'composer.json', 'package', 'packages', 'extension', 'extensions', 'ext_localconf', 'ext_tables']],
+        ['name' => 'Testing', 'slug' => 'testing', 'keywords' => ['testing framework', 'tests', 'unit test', 'functional test', 'acceptance test', 'phpunit']],
+        ['name' => 'Configuration', 'slug' => 'configuration', 'keywords' => ['typo3_conf_vars', 'configuration', 'configured', 'settings.php', 'additional.php', 'localconfiguration', 'feature toggle']],
+        ['name' => 'Schema', 'slug' => 'schema', 'keywords' => ['tcaschema', 'schema api', 'tca schema', 'schema']],
+        ['name' => 'Links', 'slug' => 'links', 'keywords' => ['typolink', 'link browser', 'linkhandler', 'link handler', 'linkservice']],
+        ['name' => 'Menus', 'slug' => 'menus', 'keywords' => ['menu', 'menus', 'menuprocessor', 'hmenu']],
+        ['name' => 'Data processors', 'slug' => 'data-processors', 'keywords' => ['dataprocessor', 'dataprocessors', 'data processor', 'processor', 'dataprocessing', 'data processing']],
+        ['name' => 'Records', 'slug' => 'records', 'keywords' => ['record', 'records', 'recordfactory', 'record api', 'list module']],
+        ['name' => 'Webhooks', 'slug' => 'webhooks', 'keywords' => ['webhook', 'webhooks', 'reaction', 'reactions', 'http client', 'requestfactory']],
+        ['name' => 'PHP', 'slug' => 'php', 'keywords' => ['php 8', 'php version', 'class', 'classes', 'interface', 'method', 'methods', 'property', 'strict types', 'readonly', 'enum', 'attribute']],
+    ],
+    'config' => [
+        'min_per_news' => 5,
+        'max_per_news' => 10,
+        'storage_pid' => 578,
+        'news_limit' => 1500,
+        'score_threshold' => 1,
+    ],
+];

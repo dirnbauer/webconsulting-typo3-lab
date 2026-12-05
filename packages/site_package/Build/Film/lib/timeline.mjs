@@ -17,6 +17,11 @@ import { designTimeline } from './design.mjs';
 /** How the voice should read what the captions print. */
 const SPOKEN = [
     [/TYPO3 v14/g, 'typo three version fourteen'],
+    [/TYPO3camp/g, 'typo three camp'],
+    [/\bMTUG\b/g, 'em tug'],
+    [/\bGaumond\b/g, 'Go-mond'],
+    [/\bOllama\b/g, 'O-lah-ma'],
+    [/llama\.cpp/g, 'llama dot C P P'],
     [/TYPO3/g, 'typo three'],
     [/\bv14\b/g, 'version fourteen'],
     [/\bT3 Ops\b/g, 'T three ops'],
@@ -28,6 +33,8 @@ const SPOKEN = [
     [/\bROCE\b/g, 'R O C E'],
     [/\bt3u\b/g, 't three u'],
     [/\bWebMCP\b/g, 'Web M C P'],
+    [/\bids\b/g, 'I Ds'],
+    [/\bDDEV\b/g, 'dee dev'],
     [/\bWCAG\b/g, 'W C A G'],
     [/\bJSON-LD\b/g, 'Jason L D'],
     [/\.docx\b/g, 'dot doc x'],

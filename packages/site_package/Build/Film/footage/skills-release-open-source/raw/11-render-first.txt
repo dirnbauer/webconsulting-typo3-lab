@@ -1,0 +1,21 @@
+$ scripts/render_docs.sh .
+🚀 Rendering TYPO3 documentation...
+   Project: .
+Parsing: 0/1 [>---------------------------]   0% Parsing file: Index.md
+Parsing: 1/1 [============================] 100% Parsing file: Index.md[2026-12-05T13:20:58.831252+00:00] app.WARNING: The interlink shortcode "powermail_studio" is not the Composer name of the extension, so its permalinks do not resolve on docs.typo3.org. Use interlink-shortcode="webconsulting/powermail-studio". See https://docs.typo3.org/permalink/h2document:guides-extension-interlink-shortcode {"rst-file":"Index.rst"} []
+Rendering: 0/1 [>-------------]   0% Output format html: Rendering: //Index.html
+Rendering: 1/1 [==============] 100% Output format html: Rendering: //Index.htmlRendering: 1/1 [=] 100% Output format interlink: Rendered 1 documents in 0.00 seconds
+Rendering: 1/1 [==============] 100% Output format html: Rendering: //Index.md
+Rendering: 1/1 [=] 100% Output format interlink: Rendering: //Index.mdRendering: 0/1 [>-----------------]   0% Output format md: Rendering: //Index.md
+Rendering: 2/2 [==============] 100% Output format html: Rendering: //Index.md
+Rendering: 2/2 [=] 100% Output format interlink: Rendering: //Index.md
+Rendering: 1/1 [==================] 100% Output format md: Rendering: //Index.mdRendering: 1/1 [=] 100% Output format tocjson: Rendered 1 documents in 0.00 secondsRendering: 1/1 [=] 100% Output format sitemapxml: Rendered 1 documents in 0.00 secondsRendering: 1/1 [=] 100% Output format classindex: Rendered 1 documents in 0.00 secondsRendering: 1/1 [=] 100% Output format confvalindex: Rendered 1 documents in 0.00 secondsRendering: 1/1 [=] 100% Output format viewhelpersjson: Rendered 1 documents in 0.00 secondsRendering: 1/1 [=] 100% Output format filesjson: Rendered 1 documents in 0.00 secondsRendering: 1/1 [=] 100% Output format llmstxt: Rendered 1 documents in 0.00 secondsSuccessfully placed 1 rendered HTML, INTERLINK, MD, TOCJSON, SITEMAPXML, CLASSINDEX, CONFVALINDEX, VIEWHELPERSJSON, FILESJSON, and LLMSTXT files into /project/Documentation-GENERATED-temp
+
+✅ Documentation rendered successfully!
+   Output: ./Documentation-GENERATED-temp/Index.html
+
+To view:
+   open ./Documentation-GENERATED-temp/Index.html
+   # or
+   xdg-open ./Documentation-GENERATED-temp/Index.html
+exit=0

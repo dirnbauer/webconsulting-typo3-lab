@@ -1,0 +1,44 @@
+# 2026-12-05T13:58:29+01:00 scratch project film-skills-security-operations (TYPO3 14.3.12), before
+$ ddev exec php /dev/stdin < ../scripts/assess.php
+FIX  SYS.trustedHostsPattern                                  .*.*
+FIX  SYS.displayErrors                                        1
+FIX  SYS.devIPmask                                            *
+ok   BE.debug                                                 false
+ok   FE.debug                                                 false
+FIX  BE.lockSSL                                               false
+FIX  BE.requireMfa                                            0
+ok   BE.installToolPassword set                               yes
+ok   var/transient/ENABLE_INSTALL_TOOL                        absent
+FIX  feature security.frontend.enforceContentSecurityPolicy   false
+ok   feature security.system.enforceAllowedFileExtensions     true
+ok   feature security.backend.enforceReferrer                 true
+ok   BE.passwordPolicy                                        default
+
+6 of 13 checks need a fix
+$ ddev exec "curl -s -o /tmp/l.html -w 'HTTP %{http_code}\n' -H 'Host: evil.example' http://localhost/typo3/ && grep -c 'evil.example' /tmp/l.html"
+HTTP 200
+1
+$ curl -skI https://film-skills-security-operations.ddev.site/ | grep -i -c '^content-security-policy'
+0
+# 2026-12-05T13:58:55+01:00 after the hardening (diff: hardening.diff)
+$ ddev exec php /dev/stdin < ../scripts/assess.php
+ok   SYS.trustedHostsPattern                                  film-skills-security-operations\.ddev\.site
+ok   SYS.displayErrors                                        0
+ok   SYS.devIPmask                                            
+ok   BE.debug                                                 false
+ok   FE.debug                                                 false
+ok   BE.lockSSL                                               true
+ok   BE.requireMfa                                            1
+ok   BE.installToolPassword set                               yes
+ok   var/transient/ENABLE_INSTALL_TOOL                        absent
+ok   feature security.frontend.enforceContentSecurityPolicy   true
+ok   feature security.system.enforceAllowedFileExtensions     true
+ok   feature security.backend.enforceReferrer                 true
+ok   BE.passwordPolicy                                        default
+
+0 of 13 checks need a fix
+$ ddev exec "curl -s -o /tmp/l.html -w 'HTTP %{http_code}\n' -H 'Host: evil.example' http://localhost/typo3/ && grep -o 'trusted hosts pattern' /tmp/l.html | head -1"
+HTTP 500
+trusted hosts pattern
+$ curl -skI https://film-skills-security-operations.ddev.site/ | grep -i '^content-security-policy' | cut -c1-96
+content-security-policy: default-src 'self'; script-src 'self' 'report-sample'; style-src-attr '

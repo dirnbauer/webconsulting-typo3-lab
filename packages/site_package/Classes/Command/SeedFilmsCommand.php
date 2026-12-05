@@ -26,9 +26,11 @@ use TYPO3\CMS\Core\Utility\GeneralUtility;
 
 /**
  * Puts the overview films (Build/Film, render-films.mjs) on their pages of
- * the Desiderio site: a Video Feature Section right after the page's hero
- * (or at the top of a page without one) and, below it, an accordion with the
- * transcript. On the Themes page, the site package's DesiderioThemes template
+ * the Desiderio site: a Video Feature Section right after the page's intro
+ * and, below it, an accordion with the transcript. The intro is a page header
+ * at the top (with a hero that directly follows it, so the film never stands
+ * between the two), or else a hero or header section at the top; on a page
+ * without one the film goes to the top (introOf). On the Themes page, the site package's DesiderioThemes template
  * renders the two above the preset overview.
  *
  * Every film is a folder in Resources/Private/Fixtures/Films/ whose film.json
@@ -558,25 +560,62 @@ final class SeedFilmsCommand extends Command
 
             return $transcript;
         }
+        $anchor = self::anchorOf($placement, $this->elementsOf($page, $without));
+        if ($anchor === false) {
+            throw new \RuntimeException(sprintf('Page %d has no element with the header "%s".', $page, $placement['afterHeader']));
+        }
+
+        return $anchor;
+    }
+
+    /**
+     * The element a placement's video follows on a page, from the page's
+     * elements in their order (default language, colPos 0, the film's own
+     * elements left out): the first element whose header is `afterHeader`
+     * (false when there is none), or without one the page's intro (introOf).
+     * A placement after another film (`afterFilm`) is resolved before this.
+     *
+     * @param array{slug: string, afterHeader: ?string, afterFilm: ?string} $placement
+     * @param list<array{uid: int, CType: string, header: string}> $elements
+     */
+    public static function anchorOf(array $placement, array $elements): int|false|null
+    {
         $afterHeader = $placement['afterHeader'];
         if ($afterHeader === null) {
-            return $this->intro($page, $without);
+            return self::introOf($elements);
         }
-        $all = $this->contentOf($page, $without);
-        if ($all !== []) {
-            $queryBuilder = $this->queryBuilder('tt_content');
-            $match = $queryBuilder->select('uid')->from('tt_content')->where(
-                $queryBuilder->expr()->in('uid', $queryBuilder->createNamedParameter($all, Connection::PARAM_INT_ARRAY)),
-                $queryBuilder->expr()->eq('header', $queryBuilder->createNamedParameter($afterHeader)),
-            )->executeQuery()->fetchFirstColumn();
-            $matching = array_map('intval', $match);
-            foreach ($all as $uid) {
-                if (in_array($uid, $matching, true)) {
-                    return $uid;
-                }
+        foreach ($elements as $element) {
+            if ($element['header'] === $afterHeader) {
+                return $element['uid'];
             }
         }
-        throw new \RuntimeException(sprintf('Page %d has no element with the header "%s".', $page, $afterHeader));
+
+        return false;
+    }
+
+    /**
+     * The page's intro, which a film without a place of its own follows: a
+     * page header (`desiderio_headerpage`) at the top, together with a hero
+     * that directly follows it (the film then follows the hero, never stands
+     * between the two); otherwise a hero or a header section at the top; null
+     * when the page starts with anything else (the film goes to the top).
+     *
+     * @param list<array{uid: int, CType: string, header?: string}> $elements
+     */
+    public static function introOf(array $elements): ?int
+    {
+        $first = $elements[0] ?? null;
+        if ($first === null) {
+            return null;
+        }
+        $hero = static fn(array $element): bool => str_starts_with($element['CType'], 'desiderio_hero');
+        if ($first['CType'] === 'desiderio_headerpage') {
+            $next = $elements[1] ?? null;
+
+            return $next !== null && $hero($next) ? $next['uid'] : $first['uid'];
+        }
+
+        return $hero($first) || $first['CType'] === 'desiderio_headersection' ? $first['uid'] : null;
     }
 
     /**
@@ -771,22 +810,29 @@ final class SeedFilmsCommand extends Command
     }
 
     /**
-     * The page's first element when it is a hero or a header section.
+     * The page's default-language elements in colPos 0, in order, with their
+     * type and header (for anchorOf).
      *
      * @param list<int> $without
+     * @return list<array{uid: int, CType: string, header: string}>
      */
-    private function intro(int $page, array $without = []): ?int
+    private function elementsOf(int $page, array $without = []): array
     {
-        $first = $this->contentOf($page, $without)[0] ?? null;
-        if ($first === null) {
-            return null;
-        }
         $queryBuilder = $this->queryBuilder('tt_content');
-        $type = (string)$queryBuilder->select('CType')->from('tt_content')
-            ->where($queryBuilder->expr()->eq('uid', $queryBuilder->createNamedParameter($first, Connection::PARAM_INT)))
-            ->executeQuery()->fetchOne();
+        $rows = $queryBuilder->select('uid', 'CType', 'header')->from('tt_content')->where(
+            $queryBuilder->expr()->eq('pid', $queryBuilder->createNamedParameter($page, Connection::PARAM_INT)),
+            $queryBuilder->expr()->eq('sys_language_uid', $queryBuilder->createNamedParameter(0, Connection::PARAM_INT)),
+            $queryBuilder->expr()->eq('colPos', $queryBuilder->createNamedParameter(0, Connection::PARAM_INT)),
+            ...$this->live($queryBuilder),
+        )->orderBy('sorting')->addOrderBy('uid')->executeQuery()->fetchAllAssociative();
+        $elements = [];
+        foreach ($rows as $row) {
+            if (!in_array((int)$row['uid'], $without, true)) {
+                $elements[] = ['uid' => (int)$row['uid'], 'CType' => (string)$row['CType'], 'header' => (string)$row['header']];
+            }
+        }
 
-        return preg_match('/^desiderio_(hero|headersection)/', $type) === 1 ? $first : null;
+        return $elements;
     }
 
     /**
