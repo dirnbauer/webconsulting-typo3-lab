@@ -4,6 +4,208 @@ Implementation of `docs/plans/2026-12-05-powermail-studio.md` by the implementat
 Nothing is committed; `packages/webcon_forms` (its own repository, branch `main`) and the lab
 (`overhaul/2026-12`) carry the changes as working-tree changes for the planning thread to review.
 
+## F. Form pages, places of use, module icon (2026-12-05, fourth round)
+
+From the owner, using the module in German: what a page is should be clearer; "Verwendet auf" should
+list the places as links; the module's menu icon is larger and whiter than its neighbours.
+
+### F.1 What Powermail does with pages (read in Powermail 14.3's source)
+
+- `Resources/Private/Templates/Form/Form.html` renders every page of a form through
+  `Partials/Form/Page.html`: a `<fieldset class="powermail_fieldset">` with the page title as `<legend>`
+  (unless the page's CSS class is `nolabel`), one below the other.
+- The content element's FlexForm option `settings.flexform.main.moresteps` (sheet "Main Settings",
+  label "Do you want to split each page (step by step)?"; in the German language pack "Einstellungen" /
+  "Mehrschrittformular aktivieren (Schritt für Schritt)"; also the TypoScript constant
+  `plugin.tx_powermail.settings.main.moresteps`) switches to steps: a button group with one button per
+  page title above the form, and under each page "<" (not on the first) and ">" (not on the last), with
+  the page validated before going on.
+
+The sentence under the tabs, from that (English / German):
+
+> A form consists of form pages. Visitors see each form page as a section with its heading, one below the
+> other. When the content element that shows the form has "Do you want to split each page (step by
+> step)?" switched on (tab "Main Settings"), they see one form page at a time, with a button for each form
+> page at the top and buttons to go back and forward below it.
+
+> Ein Formular besteht aus Formularseiten. Besucherinnen und Besucher sehen jede Formularseite als
+> Abschnitt mit ihrer Überschrift, eine unter der anderen. Ist im Inhaltselement, das das Formular zeigt,
+> „Mehrschrittformular aktivieren (Schritt für Schritt)“ eingeschaltet (Reiter „Einstellungen“), sehen sie
+> eine Formularseite nach der anderen, oben eine Schaltfläche je Formularseite und darunter Schaltflächen
+> zum Zurück- und Weitergehen.
+
+For this form it adds what the module can tell: the reader now reads `moresteps` from every plugin's
+FlexForm (`FormRepository::stepsFromFlexForm()`), so the sentence ends with "This form is shown as steps
+everywhere it is used." / "… on 2 of the 4 content elements that show it, elsewhere one form page below the
+other." / "Wherever this form is used, its form pages are shown one below the other." The TypoScript
+constant is not looked at (a site-wide default the plugin's FlexForm normally sets).
+
+### F.2 Form pages
+
+- **Two words everywhere**: "form page" / "Formularseite" for the part of a form; "page of the site" /
+  "Seite der Website" for the place (or the place simply stands under "Used on"). Changed: 26 interface
+  words, 6 server messages (English and German), the manual. A test reads every English and German label
+  (interface and server) and fails on a bare "page"/"Seite" outside a short, named list of words that can
+  only mean the website ("Open … in the page module", "Privacy page", "Page id", the quoted Powermail
+  option).
+- **The box says what it is**: the header reads "Form page 1" with TYPO3's `form-page` icon as a small
+  label, the title below, the number of fields on the right; the number in a circle is gone; fields indent
+  under it. A form page moves by dragging its header, or with its handle and Space/arrows/Space (Escape
+  puts it back; one undo step), announced as "Form page 1 of 2".
+- **The sketch** shows each form page as a block "Form page 1 of 2" with a larger gap, and, where at least
+  one content element shows the form as steps, Powermail's "<" / ">" (named Back / Next for screen readers)
+  under each form page but the first/last, with one line saying so. The preview still shows Powermail's
+  own rendering.
+- **Adding and removing**: "Add form page" with "A new section of the form with its own heading."; an empty
+  form page says "This form page has no fields yet." with "Add field" in the sketch; the remove button
+  reads "Remove form page and its 3 fields". The inspector heading is "Form page".
+
+### F.3 Where the form is used, as links
+
+- The reader adds to every place: the path of the page's ancestors up to the site root (`path`), the
+  language's title, the page's frontend address in that language (`Site::getRouter()->generateUri()`), and
+  `access` (`Access::canShowPage()`: admin, or in a web mount with "show page" permission).
+- **Form panel** ("Used on"): one row per page of the site: the title as a link to the page module
+  (`web_layout`, only with `access` and module rights; otherwise plain text), the path ("Desiderio ›
+  Content types"), "Languages: English, Deutsch", and TYPO3's `actions-view` icon opening the frontend in a
+  new tab. No "(4 pages)" grouping there.
+- **Overview**: still compact; a title several pages share is a `<details>` disclosure, "Element Library
+  (4 pages)", that opens those pages with the same links and paths.
+- **"12 mails received"** links to Powermail's mail list (`powermail_list`, `id` = the folder that holds
+  most of the form's mails) when there are mails, the user may open that module and that folder; otherwise
+  plain text. Not built: Powermail's own form filter inside that list (its Extbase argument namespace could
+  not be confirmed without mails in the lab; the folder is the reliable part).
+
+### F.4 The module's icon
+
+`module-*` icons of TYPO3 14.3.12 (`T3Icons/svgs/module/`, 57): about, aboutmodules, adminpanel, assist,
+belog, config, contentelements, dashboard, dbal, dbint, debug, documentation, extensionmanager, file,
+**form**, func, generic, help, indexed_search, info, install(-*), integrations, lang, linkvalidator, list,
+page, permission, qrcode, reactions, recycler, redirects, reports, rte-ckeditor, scheduler, security, seo,
+setup, site(-settings), sites, styleguide, system, **taskcenter**, template, tools, tsconfig, upgrade, urls,
+user, viewpage, web, webhooks, workspaces.
+
+Weighed: `module-form` (a form; taken by EXT:form's "Forms" in the same menu group), `module-list` and
+`module-page` (Records and Layout, neighbours), `module-contentelements` (a picture over lines: content,
+not forms), `module-template` (TypoScript), `module-generic`, `module-integrations`, `module-webhooks`.
+Chosen: **`module-taskcenter`**: three stacked field bars, one in the accent colour — it reads as a form
+with fields, and nothing in this lab uses it (the Task Center left the core in v13). It is drawn with
+`currentColor` and the accent variable, so the menu gives it the size and tone of its neighbours in light
+and dark. `Extension.svg` is the same SVG. The overview's rows keep `content-form` (they are form
+records), the document header's title shows the module icon.
+
+## R. Release preparation (2026-12-05, third round)
+
+Round 2 was committed as package `7ca31e0`. This round takes over the film worker's release preparation
+(`~/projects/film-runs/skills-release-open-source/patches/`, three patches against `7ca31e0`, described in
+`films-f2-skill-runs.md` section 4) into `packages/webcon_forms`, critically, and finishes what it left
+open. Uncommitted again; no Composer run in the lab.
+
+### R.1 The patches: taken, adapted, left out
+
+All three were read in full and applied together with `git apply` (0002 only applies after 0001's
+`.gitignore` change), then adapted.
+
+| Patch / part | Decision | Why |
+|---|---|---|
+| 0001 `de.messages.xlf`, 12 German labels | **adapted** | The labels were right (two wordings smoothed), but every segment carried `state="translated"`. TYPO3 14.3.12's `XliffLoader::parseXliff2()` takes a German target only from a segment whose state is not `initial`/`translated` while `requireApprovedLocalizations` is on (the default), so all 12 would have stayed English. Now `state="final"`, and the file is back in the English file's order (the patch appended them). |
+| 0001 manual (`guides.xml`, four flat RST pages, `.editorconfig`) | **adapted** | Content partly reused (the site settings as `confval`, the integrators' text), but rebuilt in the form of `webcon_jev`/`desiderio`: `Includes.rst.txt`, one folder per topic with `Index.rst`, a card grid on the start page, `guides.xml` with the project links. The patch described the module as it was in the morning (no lock release, no narrow layout, no German) and had no screenshots. `.editorconfig` in `Documentation/` left out (none of the owner's manuals has one). |
+| 0001 `.gitignore` (`/Documentation-GENERATED-temp/`) | **taken** | |
+| 0002 `LICENSE` | **taken** | Byte-identical to `packages/agent_nexus/LICENSE` and to TYPO3 core's `LICENSE.txt` (md5 `b234ee4d…`). |
+| 0002 `SECURITY.md` | **rewritten** | It promised answers within 7 days and fixes within 7/30 days (nobody decided that) and pointed to GitHub's private vulnerability reporting, which a **private** repository does not offer. None of the owner's repositories has a `SECURITY.md` (webcon_jev, skillflow, desiderio, agent_nexus checked); the new one says: no public issue, report to the owner privately while the repository is private, GitHub's reporting once it is public. No contact address invented. |
+| 0002 `ci.yml` | **replaced** | It ran `composer install` on the real `composer.json`, which fails without in2code's token (the patch's own run found that blocker). Rebuilt like `webcon_jev`'s workflow, see R.3. |
+| 0002 `dependency-review.yml`, `scorecard.yml`, `release.yml`, `dependabot.yml`, Harden-Runner | **left out** | Dependency review and Scorecard's SARIF upload need GitHub Advanced Security on a private repository, Scorecard publishing a public one, and build-provenance attestations for private repositories GitHub Enterprise Cloud: they would fail in `dirnbauer/typo3-powermail-studio` as it is. Dependabot's Composer updates cannot resolve in2code's repository. None of the owner's extensions uses any of them. Worth adding when the repository goes public. |
+| 0002 `Build/phpstan.standalone.neon` | **adapted** | Now `Build/phpstan/standalone.neon` (vendor in `.Build/`, PHP 8.4 level as the minimum, the In2code-class ignore of webcon_jev). `Build/phpstan.neon` stays the lab's. |
+| 0002 `.gitignore` reorder | **taken** | |
+| 0003 `composer.json` normalized, description `Powermail Studio - …` | **taken** | Checked in the core: `Package::__construct()` splits the description at `" - "` into title and description when there is no `ext_emconf.php`; before, the whole sentence was the title. |
+| SPDX headers (open point of the film run) | **not added** | The owner's released extensions (webcon_jev, skillflow, desiderio, agent_nexus) carry no file headers at all. |
+
+### R.2 German
+
+**Coverage: everything the module shows.** Before, German existed only for the server's messages (minus
+12), the module title and the site set; the interface (about 250 words in the Lit elements) was English
+only.
+
+| File | Units | German, loaded by the core |
+|---|---|---|
+| `Resources/Private/Language/interface.xlf` (new; the interface) | 257 | 257 (`de.interface.xlf`, new) |
+| `Resources/Private/Language/messages.xlf` (server: DocHeader, errors, problems, templates) | 54 | 54 |
+| `Resources/Private/Language/Modules/studio.xlf` (module menu) | 3 | 3 |
+| `Configuration/Sets/PowermailStudio/labels.xlf` (Site Management) | 31 | 31 |
+
+How the interface gets them: TYPO3 14.3's own mechanism, `import labels from '~labels/powermail_studio.interface'`
+(the virtual import-map entry of `cms-backend`, answered by `JavaScriptLanguageDomainController` in the
+backend user's language). `app.js` imports it before the first render; a new `i18n.js` gives each element
+its words through `localize(LABELS, 'overview')` etc. The English words stay in the code as defaults, so the
+design harness and `node --test` work without TYPO3. Words with values in them are ICU messages
+(`{count, plural, one {1 Regel} other {# Regeln}}`), formatted by TYPO3's `LabelProvider` (intl-messageformat)
+in the backend, and by a small formatter in `i18n.js` for the defaults. Four labels that hid a choice in
+code (`shown`, `noMatch`, the settings heading, `jevUse`) were split into plain messages.
+`Build/Scripts/interface-labels.mjs` writes `interface.xlf` from the code. German is in the "Sie" form,
+uses TYPO3's own terms (Speichern, Rückgängig, Seitenmodul, Site) and writes "Powermail Studio" without a
+hyphen (the rename had produced "Powermail-Studio" from "Formular-Studio"). The rule words are chosen so the
+fixed sentence order reads ("Zeige *Telefon*, wenn *Rückruf* gleich *Ja*", "… ausgefüllt ist").
+
+Also German now: Desiderio's six templates in the new-form panel (title, description, page and field texts,
+options) for a German backend user — Desiderio's definitions always had German, the module read only English.
+
+Not translated: the field type names come from Powermail's TCA (its own German), Jev question names are
+derived from their identifiers, and a rule's stored title (the sentence written into powermail_cond's record
+for the list module) stays English.
+
+**Tests for it.** `Tests/Unit/Localization/LabelFilesTest.php` (10 tests) loads every label file with the core's
+`XliffLoader` and `requireApprovedLocalizations = true`: every English unit has a German one the loader keeps,
+nothing extra, no empty target, the German `<source>` equals today's English, no `state` on `<target>`, and the
+rule itself shown on the loader (a `translated` segment is dropped). `Tests/JavaScript/labels.test.mjs` (6 tests):
+`interface.xlf` equals the code's words, every German message keeps the English one's values, the built-in
+formatter renders all 257 English messages exactly as TYPO3's `intl-messageformat` (taken from
+`typo3/cms-core`) for counts 0, 1, 2, 5, 12, every German message is valid ICU, and `localize()` uses the
+provider with named values.
+
+### R.3 CI
+
+`.github/workflows/ci.yml`, built like `webcon_jev`'s (same pinned action SHAs: checkout v7.0.1, setup-php 2.40.0):
+four jobs — *Lint* (`composer validate --strict`, `composer audit --abandoned=fail`, PHP, ES modules,
+XLIFF), *Static analysis*, *Unit tests* (PHP 8.4 and 8.5), *Interface unit tests*. Each job first runs
+`Build/Scripts/ci-drop-private-packages.sh` (refuses to run outside GitHub Actions without `--force`): it removes
+`in2code/powermail` and the in2code repository from the throw-away checkout, then `composer install` resolves
+from Packagist only. No secret is used; the job token only lifts the GitHub API rate limit. There is no
+functional job: every functional test boots Powermail's and powermail_cond's TCA. The README's table says which
+checks need Powermail and run locally (functional tests, the interface's browser test, `Build/e2e.sh`).
+
+To make a standalone clone testable at all: `composer.json` installs into `.Build/` (vendor, bin, web dir),
+gains `ci`, `ci:lint`, `ci:phpstan`, `ci:tests:unit`, `ci:tests:functional`, `ci:tests:javascript`; the
+PHPUnit bootstraps take the lab's autoloader or `.Build/vendor`; caches go to the package's `var/`.
+
+**Simulated** in a throw-away copy in the container (`/tmp/ps-ci`, outside the lab's Composer project, no
+token, `CI=true GITHUB_ACTIONS=true`), step by step as the workflow runs them: validate valid, drop script ok,
+install from Packagist ok, audit "No security vulnerability advisories found", PHP/JS/XLIFF lint ok, PHPStan
+0 errors, unit 141/141 (then 142), JS 54/54 (TYPO3's formatter found in `.Build/vendor`). It found one real
+problem: `TemplateProvider` called Desiderio's definitions as a string callable that PHPStan only accepts with
+Desiderio installed; it now uses reflection (both configurations: 0 errors). Not run: GitHub itself (nothing
+pushed) and `actionlint`.
+
+### R.4 composer.json, README, CHANGELOG, manual
+
+- `composer.json`: version 0.1.0 (in `extra.typo3/cms`, as before; no root `version`), `homepage` and `support`
+  for `github.com/dirnbauer/typo3-powermail-studio`, the in2code repository (as webcon_jev), `.Build/`
+  directories, `ci:*` scripts. `composer validate --strict` valid (no `--no-check-all` needed). No
+  `ext_emconf.php`: dropped on purpose in WP4 (deprecated in 14.3, deprecation #108345).
+- README: install through a VCS repository entry plus in2code's repository (both tokens outside the project),
+  German, the tests/CI table, licence and security links.
+- CHANGELOG 0.1.0: the lock release, the narrow layout (both missing since round 2), German, settings checks,
+  manual, licence, CI.
+- Manual (`Documentation/`): Introduction (incl. limits), Installation, Configuration (12 site settings,
+  permissions), Editors (overview, icon buttons with their identifiers, narrow layout, new form, mail defaults,
+  editor tabs, who is editing, settings), Administrators (mail defaults, record locks with release, rule records,
+  translations, preview, workspaces), Developers (structure, words of the interface, tests and what runs where,
+  the one-run admin), Changelog; 9 screenshots in `Documentation/Images/`. Rendered with the local
+  `render-guides` image: 8 pages, **0 warnings**, every `:ref:` resolves.
+- Copyright holder in `guides.xml` and the manual's author: "webconsulting GmbH", as `webcon_jev` (Desiderio says
+  "webconsulting studio"; the owner may want one of the two everywhere).
+- One-run admin: `powermail-studio:e2e-user create --language=de` (two lowercase letters, default `en`);
+  `Build/e2e.sh` makes its second admin German.
+
 ## 0. Follow-up after the design review (2026-12-05, second round)
 
 The rename and overview were accepted and committed (lab `9d3b55ab`, package `a39e41f`). Four points

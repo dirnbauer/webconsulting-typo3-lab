@@ -25,6 +25,17 @@ export function storedHtml(table, field, uid) {
   return Buffer.from(out, 'hex').toString('utf8');
 }
 
+/**
+ * The Split Text & Media element of page 1253 (RTE combinations). Looked up, not hard-coded: a reseed gives the
+ * element a new uid (216114 until the reseed of 2026-12-05).
+ */
+export function rteCombinationsElement() {
+  const uid = Number(sql(`SELECT uid FROM tt_content WHERE pid = 1253 AND CType = 'desiderio_textmedia' AND sys_language_uid = 0
+    AND deleted = 0 AND t3ver_wsid = 0 ORDER BY sorting LIMIT 1`).trim());
+  if (!uid) throw new Error('page 1253 has no Split Text & Media element: reseed the styleguide first');
+  return uid;
+}
+
 function maxUid(table) {
   return Number(sql(`SELECT COALESCE(MAX(uid), 0) FROM ${table}`).trim());
 }
@@ -43,7 +54,7 @@ export function createScratch({ desiderioHtml, defaultHtml }) {
       nav_hide = 1, hidden = 0, sorting = sorting + 1, tstamp = UNIX_TIMESTAMP(), crdate = UNIX_TIMESTAMP();
     INSERT INTO pages SELECT * FROM rte_scratch_page;
     SET @page = LAST_INSERT_ID();
-    CREATE TEMPORARY TABLE rte_scratch_d AS SELECT * FROM tt_content WHERE uid = 216114;
+    CREATE TEMPORARY TABLE rte_scratch_d AS SELECT * FROM tt_content WHERE uid = ${rteCombinationsElement()};
     UPDATE rte_scratch_d SET uid = 0, pid = @page, sorting = 256, header = 'RTE parity scratch: desiderio preset',
       content = ${hex(desiderioHtml)}, tstamp = UNIX_TIMESTAMP(), crdate = UNIX_TIMESTAMP();
     INSERT INTO tt_content SELECT * FROM rte_scratch_d;

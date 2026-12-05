@@ -397,3 +397,12 @@ templates through the accessibility scan's symlink) and, after the reseed, read-
 - New pictures from this run: the wizard (`png/f3-wizard.png`, same text) and the saved Teaser in the page module
   (`png/f3-page-module.png`, the opening). On screen nothing else changed. **Line unchanged.**
 
+### The skills' later commits (`a78913a`)
+
+READY.md now names `a78913a` as the commit to re-run against. Between `6095a84` (the clone used above) and
+`a78913a`, the only change in the five skills these films use is one sentence in `typo3-records-list-types`'
+SKILL-CUSTOM-VIEWS.md (Records List Examples must match the Types release exactly). It changes no step of the
+editor-experience run; nothing was re-run for it. Records List Examples 2.0.4 (paired, with a Catalog view) exists now
+on its own fix branch; it was not installed: the skill's own custom view is the Timeline, and the line names only what
+the skill set up.
+

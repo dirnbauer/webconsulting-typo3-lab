@@ -12,7 +12,7 @@
 import { expect, test } from '@playwright/test';
 import { readFileSync } from 'node:fs';
 import { PROPS, SELECTORS, compare, formFrame, measure, sharedLookCss, visualEditorFrame } from './support/rte-parity-measure.mjs';
-import { createScratch, removeScratch } from './support/rte-scratch.mjs';
+import { createScratch, removeScratch, rteCombinationsElement } from './support/rte-scratch.mjs';
 import { roundTrip, roundTripTexts, unacceptedChanges } from './support/rte-roundtrip.mjs';
 
 const user = process.env.RTE_PARITY_E2E_USER;
@@ -22,6 +22,9 @@ const wrapper = '.d-richtext, .ce-fsc__richtext, .ce-bodytext';
 // What CKEditor's editing view writes differently from the saved HTML, so the same CSS cannot give the same values:
 // it nests <strong><em> as <i><strong> and <cite><a> as <a><cite>, and it merges two adjacent lists of one type.
 const CKEDITOR_DOM = new Set(['em fontWeight', 'em color', 'a fontStyle', 'a fontSize', 'a lineHeight', 'li marginTop']);
+// CKEditor's editing affordance in the Visual Editor: the 1px frame of a table caption, which is a nested editable
+// (measured in docs/reports/2026-12-overhaul/wp9-rte-parity.md, "Tables"; page 1253 has the seed table since the reseed).
+const EDITOR_AFFORDANCE = new Set(['figcaption borderLeftWidth', 'figcaption borderLeftColor', 'figcaption borderRightWidth', 'figcaption borderRightColor', 'figcaption borderTopWidth', 'figcaption borderTopColor', 'figcaption borderBottomWidth', 'figcaption borderBottomColor']);
 // Deliberate in the backend form only: a dotted underline marks text-part language spans (the page has none).
 const FORM_ONLY = new Set(['span textDecorationLine']);
 
@@ -76,7 +79,7 @@ test.describe('rich text while it is edited', () => {
       }
       const diff = compare(reference, editor);
       expect(diff.elementsCompared).toBeGreaterThan(20);
-      expect(unexpected(diff, CKEDITOR_DOM), 'values that differ between page and Visual Editor').toEqual([]);
+      expect(unexpected(diff, new Set([...CKEDITOR_DOM, ...EDITOR_AFFORDANCE])), 'values that differ between page and Visual Editor').toEqual([]);
     });
   }
 
@@ -96,7 +99,7 @@ test.describe('rich text while it is edited', () => {
   });
 
   test('Split Text & Media: the backend form shows the content blocks\' shared rich-text look, light and dark', async ({ browser }, testInfo) => {
-    const frame = await formFrame(backend, 216114);
+    const frame = await formFrame(backend, rteCombinationsElement());
     // The reference: the element's saved HTML in a box on the published page, styled by the desiderio preset's
     // content stylesheet (the rich-text look most content blocks share), in this browser only. The form cannot know
     // which element a field belongs to; it shows that shared look, and nothing of the backend may leak into it.

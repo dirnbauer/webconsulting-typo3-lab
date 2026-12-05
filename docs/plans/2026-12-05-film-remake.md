@@ -174,16 +174,20 @@ Beat 5's ask is the assembly's (the runs' table had none; R2 needs one; the mani
 
 ### 4.6 `skills-code-migration`, at most 75 s
 
-Purpose: four skills let TYPO3 developers have a coding agent migrate extension code to v14 in steps they can
-review. For: extension developers and agencies.
+**Final after the runs of 2026-12-05, round 3** (new subject; `films/remake/skills-code-migration.mjs`,
+`docs/reports/2026-12-overhaul/films-f4-assembly.md`, round 3). The run: `in2code/instagram` 13.0.1 (newest release
+TYPO3 ^12.4 || ^13.4) migrated with the skills as they will be released and installed on TYPO3 14.3.12.
+
+Purpose: four skills let TYPO3 developers have a coding agent migrate an extension to v14 in steps they can
+review, until it runs. For: extension developers and agencies.
 
 | # | Ask (typed) | Answer (real result) | Voice |
 |---|---|---|---|
-| 1 | | Rector's diff and "[OK] Rector is done!", the title over it | Forty extensions and one deprecated API: your coding agent migrates them to TYPO3 version 14 in steps you can review. |
-| 2 | Fix the deprecated PHP calls in Classes. | Dry run, the diff, apply, the second dry run | Rector fixes deprecated PHP: dry run, read the diff, apply, and run again until it reports nothing left. |
-| 3 | Rector skipped YAML and TypoScript. | Fractor's diff of TypoScript and a FlexForm | Fractor does the same for what Rector does not read: TypoScript, FlexForms, Fluid and YAML. |
-| 4 | Make this extension work with TYPO3 14. | Extension Scanner, PHPStan, the commit hook passing | For one extension the agent runs the Extension Scanner, Rector, Fractor and PHPStan, and treats a failing commit hook as a check to fix. |
-| 5 | Apply this change to all our extensions. | The batches as a list of small commits | For many extensions it applies one change in small batches, so no commit is too large to review. |
+| 1 | | The migrated plugin in the page module of TYPO3 14.3.12, the title over it | An extension written for TYPO3 13 runs on 14.3: your coding agent migrates it in steps you can review. |
+| 2 | What breaks if we move this to TYPO3 14? | The Extension Scanner of 14.3.12: 10 strong, 4 weak, 1 marked false positive | First the Extension Scanner of version 14: ten breaking changes, and one false alarm it marks as such. |
+| 3 | Fix the deprecated PHP calls in Classes. | Rector's diff (`GeneralUtility::_GET()` → the request); 21 files, then 1, then "Rector is done!" | Rector fixes deprecated PHP: dry run, read the diff, apply, and run again until it reports nothing left. |
+| 4 | Rector left the FlexForm alone. | Fractor's FlexForm diff (`required`, `type number`); the plugin's form in 14.3 with required fields and a number slider | Fractor does the same for what Rector does not read: here the FlexForm, with required fields and a number field. |
+| 5 | Make this extension work with TYPO3 14. | The hand fix (preview renderer, FlexForm via `registerPlugin()`); the scanner: 0 strong; the plugin's preview in the page module | What no tool does, the agent fixes by hand: the page-module preview. Nothing strong is left, and the plugin runs on 14.3. |
 | 6 | | The clone line typing | Open source. Clone the skills, and help us improve them. |
 
 ### 4.7 `skills-content-modelling`, at most 75 s
@@ -212,7 +216,7 @@ elements, a style-guide page, a Vite build and v14-style icons. For: frontend de
 | # | Ask (typed) | Answer (real result) | Voice |
 |---|---|---|---|
 | 1 | | The generated style guide, the title over it | A design system only helps when it reaches the content elements. These four skills take it there. |
-| 2 | Do our elements use hard-coded colours? | The colour scan: 244 elements, 0 raw colours; the preset clip after the reseed | All 244 elements run on semantic tokens, not one raw colour. Switch the preset or go dark: every element follows. |
+| 2 | Do our elements use hard-coded colours? | The fixed audit: 244 elements, 0 colour literals; the page going dark | All 244 elements run on semantic tokens, not one raw colour. Switch the preset or go dark: every element follows. |
 | 3 | Build a style guide for this site. | The page; design.md, tokens.json, the one-page PDF; the token audit | The agent builds a living style-guide page in your site, with design.md, tokens.json and a one-page PDF. |
 | 4 | Set up the frontend build. | The Vite build's output; the page loading the built files | It sets up Vite for the sitepackage, because TYPO3 version 14 no longer bundles frontend assets itself. |
 | 5 | Our extension icon ignores dark mode. | The site package icon before and after, light and dark; the check FAIL → PASS | And it redraws extension icons in the version 14 line style, visible in light and in dark mode. |
@@ -230,36 +234,41 @@ CKEditor 5, so editors work on the page instead of in forms. For: integrators.
 | 1 | | The headline typed on the page in the Visual Editor, the title over it | Editors want to click into the page and type. Four skills let your coding agent set that up in TYPO3 version 14. |
 | 2 | Editors want to type on the page. | The template's change; click, type, save; the record updated | Templates are prepared for the Visual Editor: click the headline, type, save. The record is updated. |
 | 3 | Prepare content for a launch date. | A workspace: changed, ready to publish, published at the launch date | Content is prepared in a workspace, reviewed, and published on its launch date. |
-| 4 | The Records module is a plain table. | Grid, compact and teaser views | Records appear as cards, compact rows or teasers, set in TSconfig, with nothing in the core patched. |
+| 4 | The Records module is a plain table. | Grid (with teaser text), Timeline and Teaser views; the TSconfig (Records List Types 2.0.4, fixed skill) | Records appear as cards, a timeline or teasers, set in TSconfig, with nothing in the core patched. |
 | 5 | Add a timestamp button to the editor. | The preset; the button in the editor; saved | And the rich-text editor gets its own preset and plugins: here a button that inserts the time. |
 | 6 | | The clone line typing | Open source. Clone the skills, and help us improve them. |
 
 ### 4.10 `skills-proven-site-upgrade`, at most 75 s
 
+**Final after the runs of 2026-12-05** (`docs/reports/2026-12-overhaul/films-f2-skill-runs.md`, 9.7; assembled in `films/remake/skills-proven-site-upgrade.mjs`, `docs/reports/2026-12-overhaul/films-f4-assembly.md`).
+
 Purpose: four skills let agencies have a coding agent upgrade a v12 or v13 site to 14.3 in DDEV and prove, against
-a sealed baseline, that visitors see no difference. For: agencies that run upgrades.
+a sealed baseline, that visitors see no difference that nobody accepted. For: agencies that run upgrades.
 
 | # | Ask (typed) | Answer (real result) | Voice |
 |---|---|---|---|
-| 1 | | The run's summary: screenshots compared, differences declared, the title over it | An upgrade is done when visitors see no difference. These four skills let your coding agent prove it. |
-| 2 | Start the discovery for our site update. | The preflight report | First a read-only preflight: repository, runtime, database, files, extensions and risks. |
-| 3 | Capture the site before we touch it. | Responses, HTML and screenshots; the seal | Then the untouched site is captured, responses, HTML and screenshots, and sealed as the baseline. |
-| 4 | Update this project to 14.3 in DDEV. | The steps of the run, each with its check | The agent upgrades the site from version 12 or 13 to 14.3 in DDEV, step by step. |
-| 5 | Is it done? | The comparison's summary | At the end it compares every page with the baseline: [360] screenshots, and no difference that nobody declared. |
+| 1 | | The upgraded home page on 14.3.12, the title over it | An upgrade is done when nothing changed that nobody accepted. Four skills let your coding agent prove it. |
+| 2 | Start the discovery for our site update. | The preflight (runtime, database, files, URLs); node intake closed, the graph offering seven nodes | First a read-only preflight: repository, runtime, database, files, extensions and risks. |
+| 3 | Capture the site before we touch it. | The home page on 13.4.40 in Baseline A; determinism proven over 360 captures; sealed, 961 files | Then the untouched site is shot twice until both match, then sealed as the baseline. |
+| 4 | Update this project to 14.3 in DDEV. | Loop 140: iteration 1 rolled back, extension:setup failing on a 13.4 database, the frontend 500, iteration 3 every check 200 | The agent upgrades the site from version 12 or 13 to 14.3 in DDEV, step by step. |
+| 5 | Is it done? | The footer before and after (accepted as Bootstrap Package 16); compare-all: 360 declared, loop gate green | At the end it compares every page with the baseline: three hundred and sixty screenshots, nothing unexplained. |
 | 6 | | The clone line typing | It never refreshes the baseline to make a difference disappear. Open source: clone the skills. |
 
 ### 4.11 `skills-release-open-source`, at most 75 s
 
-Purpose: four skills let extension authors have a coding agent prepare a 1.0 release, docs.typo3.org
-documentation, Core patches and a supply-chain check. For: extension authors.
+**Final after the runs of 2026-12-05** (`docs/reports/2026-12-overhaul/films-f2-skill-runs.md`, 9.7; assembled in `films/remake/skills-release-open-source.mjs`, `docs/reports/2026-12-overhaul/films-f4-assembly.md`).
+
+Purpose: four skills let extension authors have a coding agent prepare a first release, docs.typo3.org
+documentation, Core patches and a supply-chain check. For: extension authors. Material: Powermail Studio 0.1.0 as
+the run prepared it in its scratch clone.
 
 | # | Ask (typed) | Answer (real result) | Voice |
 |---|---|---|---|
-| 1 | | The release checklist, all green, the title over it | Shipping an extension takes more than code. Four skills let your coding agent prepare the release, the documentation and the supply chain. |
-| 2 | Prepare the first public release. | Version strings, changelog, the checks before the tag | It prepares the first 1.0.0 for TER and Packagist: every version string, the changelog, the checks before the tag. |
-| 3 | Write the documentation. | The rendered manual; guides.xml | It writes documentation that renders on docs.typo3.org, and generates guides.xml instead of typing it. |
-| 4 | I found a bug in the Core. | The Forge issue's text, the patch with its Change-Id, the CI log read | It knows the way into the TYPO3 Core: Forge issue, Gerrit patch, Change-Id, CI logs. |
-| 5 | Is our build safe? | The report: pinned actions, signed artefacts, gates | And it checks the supply chain: pinned actions, signed artefacts, quality gates. |
+| 1 | | The rendered manual (Site settings), the title over it | Shipping an extension takes more than code. Four skills let your coding agent prepare the release, the documentation and the supply chain. |
+| 2 | Prepare the first public release. | Version 0.1.0 in composer.json and CHANGELOG, 12 German labels missing; Composer: powermail ^14.3 not on Packagist | It prepares the first release: version strings, labels, the checks before the tag, and what still blocks it. |
+| 3 | Write the documentation. | The manual's start page; guides.xml; validation 0 warnings, rendered | It writes documentation that renders on docs.typo3.org, and generates guides.xml instead of typing it. |
+| 4 | I found a bug in the Core. | The test failing without the fix, passing with it; the patch with its Change-Id | It knows the way into the TYPO3 Core: failing test, patch, Change-Id. |
+| 5 | Is our build safe? | The checklist, 0 before and 11 after; 13 of 13 actions pinned to a SHA | And it checks the supply chain: pinned actions, build provenance, quality gates. |
 | 6 | | The clone line typing | Open source. Clone the skills, and help us improve them. |
 
 ### 4.12 `skills-search-seo-agents`, at most 75 s
@@ -288,10 +297,10 @@ Scheduler jobs and score the project against a standard. For: administrators and
 | # | Ask (typed) | Answer (real result) | Voice |
 |---|---|---|---|
 | 1 | | The rights audit's findings, the title over it | Editors with exactly the rights they need, on an installation that is hardened and runs the right jobs: four skills for operators. |
-| 2 | Harden this installation before go-live. | The checks 6 of 13 → 0; trusted hosts, two-factor, CSP; 5 queries with bound values | The agent hardens TYPO3 version 14: trusted hosts, two-factor sign-in, a content security policy, queries with bound values. |
+| 2 | Harden this installation before go-live. | The check before (6 of 13 fail), after (0 of 13); a query with bound values | The agent hardens TYPO3 version 14: trusted hosts, two-factor sign-in, a content security policy, queries with bound values. |
 | 3 | Audit our editor groups. | The audit of the lab: 3 groups, 0 leaves, 56 findings | It audits editor groups and rights. Our own lab fails: three groups, no leaves, 56 findings. |
 | 4 | Which Scheduler jobs are we missing? | The task list: 8 late, 7 ungrouped, 3 baseline tasks missing | It finds Scheduler jobs that are missing, late or ungrouped: in our lab, eight late and seven without a group. |
-| 5 | Score this project. | 40 %, 41 rules failing, per section | And it scores the project against a gold standard: our DDEV lab reaches forty percent. |
+| 5 | Score this project. | The fixed skill: the DDEV lab not applicable; a Compose scratch site 85 % | And it scores a project against a gold standard: our DDEV lab is out of scope, a Compose site reaches 85 percent. |
 | 6 | | The clone line typing | Open source. Clone the skills, and help us improve them. |
 
 Capture note: the film's current still of the Users module (49–57 s) shows "Landing Pages" and "Content
@@ -300,44 +309,50 @@ picture of the remake, is captured anew.
 
 ### 4.14 `skills-testing-quality`, at most 75 s
 
+**Final after the runs of 2026-12-05** (`docs/reports/2026-12-overhaul/films-f2-skill-runs.md`, 9.7; assembled in `films/remake/skills-testing-quality.mjs`, `docs/reports/2026-12-overhaul/films-f4-assembly.md`). Ask 2 shortened by F4 to fit the 43-character limit; to be approved.
+
 Purpose: four skills let extension developers have a coding agent turn each bug into a failing test, build
 Playwright journeys, check conformance and simplify code without changing behaviour. For: extension developers.
 
 | # | Ask (typed) | Answer (real result) | Voice |
 |---|---|---|---|
-| 1 | | A test going from red to green, the title over it | A bug that comes back should have been a test the first time. Four skills make your coding agent work that way. |
-| 2 | Users say the filter loses its value. | The failing test, the fix, the test passing | A reported bug becomes a failing test first. Then comes the fix, and the test turns green. |
-| 3 | Test the editor's journey. | The Playwright run with its steps | Playwright journeys cover what a unit test cannot: clicking a filter, saving a link dialog, as visitor and as editor. |
-| 4 | Is this extension ready for TER? | The conformance score with its findings | The extension is scored against TYPO3's standards, down to a version bump that left half the files behind. |
-| 5 | Simplify this class. | The diff; the tests still passing | And the code is simplified to what TYPO3 already provides, with proof that it behaves the same. |
+| 1 | | The fixed module: the filter kept after coming back, the title over it | A bug that comes back should have been a test the first time. Four skills make your coding agent work that way. |
+| 2 | The filter forgets its value on return. | Playwright's report: Expected "elements", Received ""; the fix; the report green | A reported bug becomes a failing test first. Then comes the fix, and the test turns green. |
+| 3 | Test the editor's journey. | Playwright's report: four journeys passed | Playwright journeys cover what a unit test cannot: the menu, the filter by mouse and by keyboard. |
+| 4 | Is this extension ready for TER? | 74/100 with the seven scores | The extension is scored against TYPO3's standards: seventy-four of a hundred, every finding listed. |
+| 5 | Simplify this class. | The diff; 131 tests and 459 assertions before and after | And the code is simplified, with proof: the same hundred and thirty-one tests pass. |
 | 6 | | The clone line typing | Open source. Clone the skills, and help us improve them. |
 
 ### 4.15 `skills-upgrade-planning`, at most 75 s
+
+**Final after the runs of 2026-12-05** (`docs/reports/2026-12-overhaul/films-f2-skill-runs.md`, 9.7; assembled in `films/remake/skills-upgrade-planning.mjs`, `docs/reports/2026-12-overhaul/films-f4-assembly.md`).
 
 Purpose: four skills let agencies have a coding agent estimate an LTS upgrade per extension, migrate the project
 in reversible steps and review past upgrade runs. For: agencies.
 
 | # | Ask (typed) | Answer (real result) | Voice |
 |---|---|---|---|
-| 1 | | The estimate: one row per extension, the title over it | How long will the upgrade take, and what if a step goes wrong? Four skills give your coding agent a plan before it touches the code. |
-| 2 | How long will the upgrade to 14 take? | The table: extension, effort, risk | It estimates the upgrade per extension, with a risk factor for each version 14 breaking change: a number per extension, not a gut feeling. |
-| 3 | Move the project to the new LTS. | Site configuration, TypoScript, templates, Docker, database: each step's result | It moves the project itself to the new LTS: site configuration, TypoScript, templates, Docker and database. |
-| 4 | Run the next migration step. | The rollback point; a step failing and rolled back; the retry passing | Every step runs behind a rollback point, so a failed attempt costs minutes. |
-| 5 | Where did last week's run stop? | The review: done, open, wrong | And it reviews a run that stopped halfway: what was done, what is open, what went wrong. |
+| 1 | | The site to upgrade, its home page on 13.4.40, the title over it | How long will the upgrade take, and what if a step goes wrong? Four skills give your coding agent a plan before it touches the code. |
+| 2 | How long will the upgrade to 14 take? | One row per extension: versions, then category, risk, hours; total 2.5 to 9 h | It estimates the upgrade per extension, from the lock file and each package's constraints: here two and a half to nine hours. |
+| 3 | Move the project to the new LTS. | The home page on 14.3.12; the site set commit; Composer, the schema, "No wizards available" | It moves the project itself to the new LTS: site configuration, TypoScript, stored content and database. |
+| 4 | Run the next migration step. | The six attempts (five rolled back in 31 to 42 s, the sixth passing); attempt 4's rollback | Every step runs behind a rollback point, so a failed attempt costs minutes. |
+| 5 | Where did this run stop? | The harness's state (1 passed, 64 pending, 7 ready) and the project's history | And it reviews a run that stopped halfway: what was done, what is open, what went wrong. |
 | 6 | | The clone line typing | Open source. Clone the skills, and help us improve them. |
 
 ### 4.16 `skills-v14-development`, at most 75 s
+
+**Final after the runs of 2026-12-05** (`docs/reports/2026-12-overhaul/films-f2-skill-runs.md`, 9.7; assembled in `films/remake/skills-v14-development.mjs`, `docs/reports/2026-12-overhaul/films-f4-assembly.md`). Ask 4 shortened by F4 to fit the 43-character limit; to be approved.
 
 Purpose: four skills let developers have a coding agent write current v14 code and run it in DDEV instead of
 guessing from older versions. For: TYPO3 developers.
 
 | # | Ask (typed) | Answer (real result) | Voice |
 |---|---|---|---|
-| 1 | | Generated code next to the v14 source it was checked against, the title over it | Coding agents still write TYPO3 code from old memory. These four skills make them write version 14. |
-| 2 | Write a backend controller. | The controller; the API looked up in the installed source | They check an API against the installed version 14 source before they use it: controllers, events, TCA, QueryBuilder. |
-| 3 | Which TypoScript key sets the page title? | The local lookup's answer for this version | TypoScript, TSconfig and Fluid are looked up locally, for the version you run. |
-| 4 | Rebuild this module without jQuery. | The Web Component in the backend | Backend modules are built as Web Components with Lit, instead of jQuery-era scripts. |
-| 5 | Start a TYPO3 14 for this. | DDEV starting; the site answering | And the agent starts TYPO3 in DDEV, so every other skill can check its work on a running site. |
+| 1 | | The new module in the TYPO3 14.3.12 backend, the title over it | Coding agents still write TYPO3 code from old memory. These four skills make them write version 14. |
+| 2 | Write a backend controller. | The controller; the grep of the installed 14.3.12 source | They check every API against the installed version 14 source before they use it: a controller, its template, a query. |
+| 3 | Which TypoScript key sets the page title? | The local lookup: config.pageTitle from the 14.3 reference | TypoScript, TSconfig and Fluid are looked up locally, for the version you run. |
+| 4 | Make this module's list a Web Component. | The Lit filter in the running backend: ten rows, then six | Backend modules are built as Web Components with Lit, instead of jQuery-era scripts. |
+| 5 | Start a TYPO3 14 for this. | Camino answering; ddev start 14 s, install-v14 37 s, login and Camino 200 | And the agent starts TYPO3 in DDEV, so every other skill can check its work on a running site. |
 | 6 | | The clone line typing | Open source. Clone the skills, and help us improve them. |
 
 ## 5. What Kurt decides here

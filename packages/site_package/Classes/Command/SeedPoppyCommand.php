@@ -203,13 +203,24 @@ final class SeedPoppyCommand extends Command
         $connection = $this->pool->getConnectionForTable('sys_redirect');
         foreach ($targets as $path => $page) {
             foreach ([$path, $path . '/'] as $source) {
-                $uid = (int)$connection->select(['uid'], 'sys_redirect', ['source_host' => '*', 'source_path' => $source, 'deleted' => 0])->fetchOne();
+                $existing = $connection->select(['uid', 'pid', 'target', 'target_statuscode', 'disabled'], 'sys_redirect', ['source_host' => '*', 'source_path' => $source, 'deleted' => 0])->fetchAssociative();
+                $uid = (int)($existing['uid'] ?? 0);
                 $target = 't3://page?uid=' . $page;
+                // Rows that already hold these values are left alone: rewriting them made
+                // EXT:redirects report the slash variants as shadowed, through a session
+                // flash message the command-line user has no session for.
+                if (is_array($existing) && $uid > 0 && (int)$existing['pid'] === 0 && $existing['target'] === $target
+                    && (int)$existing['target_statuscode'] === 301 && (int)$existing['disabled'] === 0) {
+                    continue;
+                }
                 $data['sys_redirect'][$uid > 0 ? $uid : 'NEW_redirect_' . count($data['sys_redirect'] ?? [])] = [
                     'pid' => 0, 'source_host' => '*', 'source_path' => $source,
                     'target' => $target, 'target_statuscode' => 301, 'disabled' => 0,
                 ];
             }
+        }
+        if ($data === []) {
+            return;
         }
         $handler = GeneralUtility::makeInstance(DataHandler::class);
         $handler->start($data, []);

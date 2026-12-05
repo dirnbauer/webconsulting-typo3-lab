@@ -3,7 +3,7 @@
 //   Tests/E2E/support/with-rte-parity-admin.sh node Tests/E2E/support/rte-roundtrip.mjs <out.json> [--keep]
 //
 // Creates the scratch page of rte-scratch.mjs with
-//   - the desiderio preset: the stored text of page 1253 (tt_content 216114) plus a table with caption and header row,
+//   - the desiderio preset: the stored text of page 1253 (its Split Text & Media element) plus a table with caption and header row,
 //   - the default preset: the stored texts of the classic records that together use every tag and attribute that core
 //     text elements and news in the lab use (found by query), plus the same table,
 // and for each record: opens the form, reads what CKEditor holds (getData()), saves without a change (A), then opens it
@@ -13,7 +13,7 @@ import { readFileSync, writeFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { createScratch, removeScratch, sql, storedHtml } from './rte-scratch.mjs';
+import { createScratch, removeScratch, rteCombinationsElement, sql, storedHtml } from './rte-scratch.mjs';
 import { formFrame } from './rte-parity-measure.mjs';
 
 const lab = join(dirname(fileURLToPath(import.meta.url)), '../../..');
@@ -161,7 +161,7 @@ export function roundTripTexts() {
   const sample = classicSample();
   return {
     sample,
-    desiderio: `${storedHtml('tt_content', 'content', 216114)}\n${TABLE_HTML}`,
+    desiderio: `${storedHtml('tt_content', 'content', rteCombinationsElement())}\n${TABLE_HTML}`,
     default: `${sample.html}\n${TABLE_HTML}`,
   };
 }
