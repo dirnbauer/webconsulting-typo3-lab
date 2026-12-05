@@ -4,6 +4,14 @@ All notable changes to Webconsulting TYPO3 Lab are documented in this file.
 
 ## Unreleased
 
+### Start page after a reseed — 2026-12-05
+
+- `ddev lab-update` runs `sitepackage:home:stage-wall` after the seeders. A
+  reseed creates the start page's elements anew as full-width tiles, so the
+  "Stage and Wall" start page (2026-11-22) lost its tile widths with every
+  update, and a database that never ran the command showed Desiderio's plain
+  start page.
+
 ### Film pipeline: colour range, calmer cuts, footage that can be rebuilt — 2026-12-04
 
 - Frames are encoded as limited-range BT.709 and tagged so (`lib/encode.mjs`;

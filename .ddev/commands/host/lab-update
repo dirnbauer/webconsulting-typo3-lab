@@ -81,6 +81,12 @@ ddev exec vendor/bin/typo3 sitepackage:classic-text:convert --no-interaction
 # the English text, so they survive the new uids of a reseed.
 echo "==> Translating the Desiderio site (de, zh, hu)"
 ddev exec vendor/bin/typo3 sitepackage:content:translate --site=desiderio --no-interaction
+# The reseed creates the start page's elements anew, as full-width tiles. The
+# start page is "Stage and Wall": its backend layout and the tile widths of
+# the design are put back (idempotent; translations follow the default
+# language when the page renders).
+echo "==> Start page: Stage and Wall"
+ddev exec vendor/bin/typo3 sitepackage:home:stage-wall --no-interaction
 
 # Legacy URLs from when Desiderio lived below /desiderio/ keep working: each
 # points at the page that holds that content now, resolved by slug at run time
