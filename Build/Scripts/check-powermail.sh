@@ -241,6 +241,8 @@ step_reinstall() {
   # absent can have cached a configuration without Powermail ("The default
   # controller for extension Powermail and plugin Pi1 can not be determined").
   in_web ${lock_prefix[@]+"${lock_prefix[@]}"} vendor/bin/typo3 cache:flush || return 1
+  # Rebuild the TCA schema and DI container here, not in the next web request (wp24).
+  in_web ${lock_prefix[@]+"${lock_prefix[@]}"} vendor/bin/typo3 cache:warmup --group system >/dev/null || return 1
 }
 
 step_patches() {

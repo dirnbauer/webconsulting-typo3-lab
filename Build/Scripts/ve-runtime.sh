@@ -42,6 +42,7 @@ refresh_vendor() {
   in_root ddev exec bash -c 'grep -q "visual_editor_enhancements" vendor/typo3/PackageArtifact.php' \
     || { echo "PackageArtifact lost visual_editor_enhancements" >&2; exit 1; }
   in_root ddev exec vendor/bin/typo3 cache:flush
+  in_root ddev exec vendor/bin/typo3 cache:warmup --group system >/dev/null # rebuild TCA schema/DI now, not in a web request (wp24)
 }
 
 archive_into_vendor() {
@@ -84,6 +85,7 @@ case "${1:-}" in
       helper $mode
     done
     in_root ddev exec vendor/bin/typo3 cache:flush
+    in_root ddev exec vendor/bin/typo3 cache:warmup --group system >/dev/null # rebuild TCA schema/DI now, not in a web request (wp24)
     mkdir -p "$STATE" && chmod 700 "$STATE"
     for file in fixture.json state-admin.json state-editor.json state-veEditor.json; do
       (umask 077 && in_root ddev exec cat "var/ve-integration/$file" > "$STATE/$file")
@@ -113,6 +115,7 @@ case "${1:-}" in
     in_root ddev exec bash -c 'rm -rf var/ve-integration /tmp/ve-runtime.php'
     rm -rf "$STATE"
     in_root ddev exec vendor/bin/typo3 cache:flush
+    in_root ddev exec vendor/bin/typo3 cache:warmup --group system >/dev/null # rebuild TCA schema/DI now, not in a web request (wp24)
     health
     ;;
   *)

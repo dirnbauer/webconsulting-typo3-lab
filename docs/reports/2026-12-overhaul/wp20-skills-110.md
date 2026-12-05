@@ -262,3 +262,32 @@ codex, gemini, windsurf exit 0 with 61 skills each; `./install.sh --generate-onl
 Skill Doctor 0 `inspect-owned` (the old one was thermo-nuclear).
 
 Commits this round: `fe58fc4`, `f898095`, `54da8fa`.
+
+## Round 4: the Netresearch upstreams moved to github.com/lufox-digital
+
+Branch at **`744abb6`**, 40 commits ahead of `origin/main`, fast-forward possible. Nothing posted.
+
+- **Where they live.** All 16 repositories and the marketplace answer `301` at `github.com/netresearch/<name>` and
+  point to **`github.com/lufox-digital/<same name>`** (organisation "Lufox Digital GmbH (former Netresearch DTT
+  GmbH)", created 2009, website www.lufox.de). Identity: every pinned commit fetched from the new address, and all
+  **523** pinned files compared by SHA-256: all match; the marketplace's pinned commit `def063e` is there too.
+  Pins unchanged.
+- **Records changed** (`1b9477f`): `vendor-lock.json`, `.sync-config.json`, `scripts/audit_skills.py`,
+  `scripts/sync_netresearch.py`, `VENDORED.md`, README, AGENTS.md, `LICENSE`, the catalogue, the 16 overlays, one
+  owned reference. Left as they are: 29 pinned upstream files whose own text names the old address (byte-identical
+  by rule), the "formerly github.com/netresearch" note in `LICENSE`, and test fixtures that use the old address as
+  the negative example.
+- **Credits**: "Netresearch DTT GmbH (now Lufox Digital GmbH)" in README, AGENTS.md, `VENDORED.md`, `LICENSE` and
+  the overlays' credit blocks; the README/AGENTS link goes to www.lufox.de (the organisation's declared site;
+  www.netresearch.de answers, but whose site it is now was not established). `netresearch` stays as a vendor or
+  package name and as the owner label "Netresearch".
+- **Sync** (`1b9477f`): `UPSTREAM_ORG = "lufox-digital"`; `verify_upstream()` for the marketplace and every
+  repository: the checkout's `origin` must be the canonical address, the address must answer 200 (a redirect is
+  reported with its target, never followed), the pinned commit must be in the checkout's history. Tests: accepted,
+  redirect, foreign origin, missing pinned commit, `netresearch/<name>` out of scope. Live probe: old address 301
+  to lufox-digital, new address 200.
+- **Offline check** (`744abb6`): `catalog/upstream-moves.json` lists moved organisations; `check_ownership.py`
+  (in `./scripts/check.sh`) fails on any record pointing there (pinned upstream files exempt). It named 32 lines
+  before the catalogue was regenerated; regression test added.
+- **Checks at `744abb6`:** `./scripts/check.sh` **9/9 passed**; ownership 61 = 20 + 41; generate-only leaves the
+  tree clean. Changelog line added.

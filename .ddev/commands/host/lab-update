@@ -168,7 +168,9 @@ done
 # old generation is removed here, so a reseed leaves no deleted rows, orphaned
 # children or stale reference-index entries behind (decision D5 of
 # docs/plans/2026-12-04-installation-overhaul-concept.md). Only the steps that
-# follow a reseed run: deleted records, orphans, reference index and OPTIMIZE.
+# follow a reseed run: deleted records, orphans, transient rows (record locks
+# whose user has no live session, which otherwise say "<name> is editing" for
+# two hours, expired sessions and preview links), reference index and OPTIMIZE.
 # The schema step, which drops tables and columns, stays a manual decision
 # (ddev lab-db-cleanup). The translation diff source the translation step
 # wrote is emptied in the local lab (decision 2b of 2026-12-05; leave out
@@ -182,7 +184,7 @@ done
 echo "==> Removing the records the reseed replaced"
 cleanup_report="var/db-cleanup/$(date +%Y%m%d-%H%M%S)-lab-update.md"
 cleanup_status=0
-ddev exec vendor/bin/typo3 sitepackage:db:cleanup --execute --step=deleted --step=orphans --step=diffsource --step=rebuild --quick-refindex \
+ddev exec vendor/bin/typo3 sitepackage:db:cleanup --execute --step=deleted --step=orphans --step=transient --step=diffsource --step=rebuild --quick-refindex \
   --report="${cleanup_report}" --no-interaction \
   || cleanup_status=$?
 if [ "${cleanup_status}" -ne 0 ]; then
@@ -191,6 +193,11 @@ fi
 
 echo "==> Flushing TYPO3 caches"
 ddev exec vendor/bin/typo3 cache:flush --no-interaction
+# Build the system caches (TCA schema, DI container, ext_localconf) on the
+# command line, before the first web request needs them: a web request that
+# rebuilds them cold can fail with a TypeError in this lab (docs/reports/
+# 2026-12-overhaul/wp21-lab-corrections.md, item 6).
+ddev exec vendor/bin/typo3 cache:warmup --group system --no-interaction
 
 # Neither the seeders (SQL) nor the translation (Solr's record monitor is off
 # while it runs) update the search index, so it is rebuilt from the pages.

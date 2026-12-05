@@ -103,6 +103,7 @@ relink() {
     if [ -d /tmp/opcache ]; then rm -rf /tmp/opcache/*; fi
     composer dump-autoload --no-interaction
     vendor/bin/typo3 cache:flush >/dev/null 2>&1 || true
+    vendor/bin/typo3 cache:warmup --group system >/dev/null 2>&1 || true # rebuild TCA schema/DI now, not in a web request (wp24)
   fi
 }
 
@@ -146,6 +147,7 @@ case "${1:-}" in
     fi
     composer dump-autoload --no-interaction
     vendor/bin/typo3 cache:flush >/dev/null 2>&1 || true
+    vendor/bin/typo3 cache:warmup --group system >/dev/null 2>&1 || true # rebuild TCA schema/DI now, not in a web request (wp24)
     echo "restored $name from dist"
     ;;
   "") sed -n '2,9p' "$0"; exit 2 ;;
@@ -161,6 +163,7 @@ case "${1:-}" in
     record "$name"
     composer dump-autoload --no-interaction
     vendor/bin/typo3 cache:flush >/dev/null 2>&1 || true
+    vendor/bin/typo3 cache:warmup --group system >/dev/null 2>&1 || true # rebuild TCA schema/DI now, not in a web request (wp24)
     echo "linked $name -> packages/$clone (restore with: $0 --restore $name)"
     ;;
 esac

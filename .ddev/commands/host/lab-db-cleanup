@@ -50,9 +50,27 @@ fi
 status=0
 ddev exec vendor/bin/typo3 sitepackage:db:cleanup --no-interaction "${args[@]}" || status=$?
 
-if [ "${execute}" -eq 1 ]; then
-  echo "==> Flushing TYPO3 caches"
+schema_step=0
+for arg in "$@"; do
+  case "${arg}" in --step=schema) schema_step=1 ;; esac
+done
+
+if [ "${execute}" -eq 1 ] && [ "${schema_step}" -eq 0 ]; then
+  # Only rows changed: TCA, DI container and ext_localconf are untouched, so
+  # only the page caches go. A full flush would make the lab rebuild its
+  # ~300 MB TCA schema cache, and every rebuild leaves the old compiled copy
+  # (~180 MB) as waste in OPcache until OPcache restarts for lack of memory
+  # (docs/reports/2026-12-overhaul/wp24-schema-cache-performance.md).
+  echo "==> Flushing the page caches"
+  ddev exec vendor/bin/typo3 cache:flush --group pages --no-interaction
+elif [ "${execute}" -eq 1 ]; then
+  echo "==> Flushing TYPO3 caches (the schema step changed tables)"
   ddev exec vendor/bin/typo3 cache:flush --no-interaction
+  # Build the system caches (TCA schema, DI container, ext_localconf) on the
+  # command line, before the first web request needs them: a web request that
+  # rebuilds them cold can fail with a TypeError in this lab (docs/reports/
+  # 2026-12-overhaul/wp21-lab-corrections.md, item 6).
+  ddev exec vendor/bin/typo3 cache:warmup --group system --no-interaction
 fi
 
 exit "${status}"

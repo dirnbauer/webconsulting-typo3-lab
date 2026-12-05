@@ -15,6 +15,7 @@ cleanup() {
   cp "$TEST_DIR/config.yaml" config/sites/desiderio/config.yaml
   rm -rf "$POPPY_TEST_PUBLIC" "$TEST_DIR"
   ddev exec vendor/bin/typo3 cache:flush >/dev/null
+  ddev exec vendor/bin/typo3 cache:warmup --group system >/dev/null # rebuild TCA schema/DI now, not in a web request (wp24)
 }
 trap cleanup EXIT
 python3 - <<'PY'
@@ -28,4 +29,5 @@ PY
 export NODE_EXTRA_CA_CERTS="$(mkcert -CAROOT)/rootCA.pem"
 node Build/Scripts/test-poppy.mjs prepare
 ddev exec vendor/bin/typo3 cache:flush
+ddev exec vendor/bin/typo3 cache:warmup --group system >/dev/null # rebuild TCA schema/DI now, not in a web request (wp24)
 node Build/Scripts/test-poppy.mjs test
