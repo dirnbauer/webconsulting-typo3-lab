@@ -224,7 +224,7 @@
                 },
                 {
                     "header": "What it needs and what it costs",
-                    "body": "<p>You need TYPO3 v14.3.7 or newer, PHP 8.4 or newer and Visual Editor 1.10.2 or newer. Each release is checked against a named Visual Editor version, currently 1.10.3. The element library also needs a catalogue provider that lists your elements and renders their previews. <a href=\"/14/desiderio-finished-typo3-pages-from-244-elements\">Desiderio</a> is one, and the other features work on any Visual Editor site.</p><p>The extension is free under GPL-2.0-or-later and ships through Composer and Git. Its endpoints need a backend login and a request token.</p>"
+                    "body": "<p>You need TYPO3 v14.3.7 or newer, PHP 8.4 or newer and Visual Editor 1.10.2 or newer. Each release is checked against a named Visual Editor version; this lab runs it with Visual Editor {{installed:friendsoftypo3/visual-editor}}. The element library also needs a catalogue provider that lists your elements and renders their previews. <a href=\"/14/desiderio-finished-typo3-pages-from-244-elements\">Desiderio</a> is one, and the other features work on any Visual Editor site.</p><p>The extension is free under GPL-2.0-or-later and ships through Composer and Git. Its endpoints need a backend login and a request token.</p>"
                 },
                 {
                     "header": "Install Visual Editor Enhancements",
@@ -1192,8 +1192,8 @@
                 "Maps"
             ],
             "featuredImage": {
-                "source": "EXT:site_package/Resources/Private/ContentImages/blog/v14/atlas-at-unemployment-map-019dbcc6.webp",
-                "alternative": "Hex map of Austria coloured from dark purple to pale pink by the unemployment rate of each municipality, with the banners of its cities."
+                "source": "EXT:site_package/Resources/Private/ContentImages/blog/v14/atlas-at-dossier-45133928.webp",
+                "alternative": "The head of the Austrian atlas's data dossier: the title, the note that every figure names its source, year and vintage, and the table Country and build."
             },
             "content": [
                 {
@@ -1204,18 +1204,18 @@
                     "header": "How to read a lens",
                     "body": "<p>The Austrian atlas projects the country in MGI / Austria Lambert and cuts it into 2,635 hexes, each 7 km from corner to corner. A hex belongs to the municipality that covers most of it. Of the 2,114 municipalities and Vienna districts, 133 appear as cities.</p><p>A <strong>lens</strong> colours every hex by one measure; Austria has 19. The unemployment lens shows unemployed people as a share of the labour force (employed plus unemployed) on 31 October 2024, from Statistik Austria's register-based Abgestimmte Erwerbsstatistik. A hex that covers several municipalities shows their population-weighted mean. The colours span the 2nd to the 98th percentile of the hexes. The legend is a histogram, and dragging over it keeps only that range on the map.</p>",
                     "image": {
-                        "source": "EXT:site_package/Resources/Private/ContentImages/blog/v14/atlas-at-unemployment-lens-c930636d.webp",
+                        "source": "EXT:site_package/Resources/Private/ContentImages/blog/v14/atlas-at-unemployment-lens-8f6e3c7d.webp",
                         "alternative": "Hex map of Austria coloured from dark purple to pale pink by unemployment rate, with city labels and a legend that shows a histogram from 1.7 % to 11 %.",
-                        "caption": "The unemployment lens of the Austrian atlas, 31 October 2024. Source: atlas.webconsulting.at/at, screenshot of 5 December 2026."
+                        "caption": "The unemployment lens of the Austrian atlas, 31 October 2024, with roads, railways, resources and landmarks switched off. Data: Statistik Austria (municipal boundaries CC BY 4.0; Abgestimmte Erwerbsstatistik 2024, free reuse with acknowledgement), BMLUK river network (CC BY 4.0), Natural Earth (public domain); relief produced using Copernicus WorldDEM™-90 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved. The organisations in charge of the Copernicus programme by law or by delegation do not incur any liability for any use of the Copernicus WorldDEM™-90. Map artwork: usaciv © 2026 Andrej Karpathy (MIT). Screenshot of atlas.webconsulting.at/at, 5 December 2026."
                     }
                 },
                 {
                     "header": "Where the numbers come from",
-                    "body": "<p>The Austrian dossier lists 46 sources with 156 files, most from Statistik Austria: population on 1 January 2026, Abgestimmte Erwerbsstatistik 2024, regional accounts 2023, wage-tax statistics 2024, property prices 2025. For 149 of the files it gives the address, retrieval time, size and SHA-256 checksum.</p><p>Employed people by industry (ÖNACE sections) are counted where they live. GDP is counted where the work is done, and Austria publishes it for 35 NUTS 3 regions, not for municipalities. Only Vienna, a NUTS 3 region itself (AT130), has a GDP of its own. Graz shows that of the NUTS 3 region Graz (AT221).</p>",
+                    "body": "<p>The Austrian dossier lists 46 sources with 156 files, most from Statistik Austria: population on 1 January 2026, Abgestimmte Erwerbsstatistik 2024, regional accounts 2023, wage-tax statistics 2024, property prices 2025. For 149 of the files it gives the address, retrieval time, size and SHA-256 checksum. The Austrian map is drawn from Statistik Austria's municipal boundaries of 1 January 2026 (CC BY 4.0) and Natural Earth (public domain); the EU map uses Eurostat's GISCO boundaries, © EuroGeographics, free of charge for non-commercial use only.</p><p>Employed people by industry (ÖNACE sections) are counted where they live. GDP is counted where the work is done, and Austria publishes it for 35 NUTS 3 regions, not for municipalities. Only Vienna, a NUTS 3 region itself (AT130), has a GDP of its own. Graz shows that of the NUTS 3 region Graz (AT221).</p>",
                     "image": {
-                        "source": "EXT:site_package/Resources/Private/ContentImages/blog/v14/atlas-at-graz-panel-9d0be77d.webp",
-                        "alternative": "Map of Styria next to the Graz city panel: 306,971 people, unemployment 8.2 % against 6.6 % for Austria, average gross pay €42,620, and the GDP of the NUTS 3 region Graz, €27.7 billion in 2023.",
-                        "caption": "The city panel of Graz: unemployment 8.2 % against 6.6 % for Austria, and the GDP of its NUTS 3 region. Source: atlas.webconsulting.at/at, screenshot of 5 December 2026."
+                        "source": "EXT:site_package/Resources/Private/ContentImages/blog/v14/atlas-at-graz-panel-f103c2da.webp",
+                        "alternative": "The Graz city panel of the Austrian atlas: 306,971 people, unemployment 8.2 % against 6.6 % for Austria, average gross pay €42,620, and the GDP of the NUTS 3 region Graz, €27.7 billion in 2023.",
+                        "caption": "The city panel of Graz: unemployment 8.2 % against 6.6 % for Austria, and the GDP of its NUTS 3 region. Data: Statistik Austria and Eurostat, free reuse with acknowledgement. The panel alone, from atlas.webconsulting.at/at, screenshot of 5 December 2026."
                     }
                 },
                 {
@@ -1224,7 +1224,7 @@
                     "image": {
                         "source": "EXT:site_package/Resources/Private/ContentImages/blog/v14/atlas-at-reconciliation-5a577eba.webp",
                         "alternative": "Table Reconciliation and source quality: 34 checks, with the status pass for the GDP of cities, the GDP of Vienna against Eurostat's AT130 and the GDP of the NUTS 3 regions.",
-                        "caption": "The reconciliation in the dossier: 34 checks, 24 passed, 3 warnings, 0 failed, 7 notes. Source: atlas.webconsulting.at/at/data.html, screenshot of 5 December 2026."
+                        "caption": "The reconciliation in the dossier: 34 checks, 24 passed, 3 warnings, 0 failed, 7 notes. Figures from Statistik Austria and Eurostat, free reuse with acknowledgement. Source: atlas.webconsulting.at/at/data.html, screenshot of 5 December 2026."
                     }
                 },
                 {
@@ -1233,7 +1233,7 @@
                 },
                 {
                     "header": "Limits the dossier names",
-                    "body": "<p>The Atlas gives no error margins. Its dossier names these limits:</p><ul><li>A rule applied on 27 November 2026 removed every estimated GDP. Before, each city carried a share of its region's GDP, split by the jobs of its municipality.</li><li>For Peuerbach and Vorderweißenbach, Statistik Austria delivered tables that repeat their neighbours' figures. Their employed residents are in no sum.</li><li>Religion comes from the 2001 census, the last that asked. Jobs by industry in Vienna's districts date from 2011.</li><li>Unemployment is measured on 31 October, between the seasons, so ski resorts top the list.</li></ul><p>“No value was adjusted to pass a check,” the dossier says. It was written on 3 December 2026.</p>"
+                    "body": "<p>The Atlas gives no error margins. Its dossier names these limits:</p><ul><li>A rule applied on 27 November 2026 removed every estimated GDP. Before, each city carried a share of its region's GDP, split by the jobs of its municipality.</li><li>For Peuerbach and Vorderweißenbach, Statistik Austria delivered tables that repeat their neighbours' figures. Their employed residents are in no sum.</li><li>Religion comes from the 2001 census, the last that asked. Jobs by industry in Vienna's districts date from 2011.</li><li>Unemployment is measured on 31 October, between the seasons, so ski resorts top the list.</li><li>The EU map's boundaries come from EuroGeographics through Eurostat (GISCO) and are licensed for non-commercial use only; the Austrian atlas lists none of them among its sources.</li></ul><p>“No value was adjusted to pass a check,” the dossier says. It was written on 3 December 2026.</p>"
                 },
                 {
                     "header": "Links",

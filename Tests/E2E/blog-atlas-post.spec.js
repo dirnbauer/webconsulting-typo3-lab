@@ -87,6 +87,37 @@ test("the Atlas post renders with its pictures and passes the accessibility chec
   expect(browserErrors).toEqual([]);
 });
 
+// Pictures and their rights: only openly licensed map data is shown, and each caption names what it shows.
+// The EU map's boundaries (EuroGeographics via GISCO, non-commercial only) are named but not pictured.
+test("the Atlas post's pictures carry their sources and licences", async ({ page }) => {
+  const response = await page.goto(POST.path, { waitUntil: "domcontentloaded" });
+  expect(response?.status()).toBe(200);
+  await scrollThrough(page);
+
+  const sources = await page.locator('main img[src*="atlas-"]').evaluateAll(
+    (images) => images.map((image) => (image.currentSrc || image.src).split("/").pop()),
+  );
+  for (const name of ["atlas-at-dossier-", "atlas-at-unemployment-lens-", "atlas-at-graz-panel-", "atlas-at-reconciliation-"]) {
+    expect(sources.some((source) => source.includes(name)), `picture ${name}`).toBe(true);
+  }
+  // No picture of the first versions (EU map, start page, full-map views) is left.
+  expect(sources.filter((source) => /atlas-(eu-|start-page|austria-|graz-city-view|almanac-|at-unemployment-map)/.test(source))).toEqual([]);
+
+  const captions = await page.locator("main figcaption").allTextContents();
+  expect(captions).toHaveLength(3);
+  for (const caption of captions) {
+    expect(caption, "each caption names a data source and the screenshot's date").toMatch(/Statistik Austria[\s\S]*5 December 2026/);
+  }
+  const lens = captions.find((caption) => caption.includes("unemployment lens")) ?? "";
+  for (const notice of ["CC BY 4.0", "Natural Earth (public domain)", "Copernicus WorldDEM™-90 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018", "do not incur any liability", "usaciv © 2026 Andrej Karpathy (MIT)"]) {
+    expect(lens, `lens caption: ${notice}`).toContain(notice);
+  }
+
+  const text = await page.locator("main").innerText();
+  expect(text).toContain("© EuroGeographics, free of charge for non-commercial use only");
+  expect(text).toContain("licensed for non-commercial use only; the Austrian atlas lists none of them among its sources");
+});
+
 test("the Atlas post has no horizontal overflow at 390 px", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   const response = await page.goto(POST.path, { waitUntil: "domcontentloaded" });
