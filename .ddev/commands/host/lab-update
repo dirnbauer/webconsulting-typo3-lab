@@ -141,6 +141,21 @@ for redirect in "${redirects[@]}"; do
   "
 done
 
+# Every seeder above soft-deletes its old records and creates new ones. The
+# old generation is removed here, so a reseed leaves no deleted rows, orphaned
+# children or stale reference-index entries behind (decision D5 of
+# docs/plans/2026-12-04-installation-overhaul-concept.md). Only the steps that
+# follow a reseed run: deleted records, orphans, reference index and OPTIMIZE.
+# The schema step, which drops tables and columns, stays a manual decision
+# (ddev lab-db-cleanup). --quick-refindex removes the index rows of the
+# records that went by SQL; DataHandler keeps the rest of the index current
+# while it deletes. The full rebuild (referenceindex:update) takes some 18
+# minutes on this lab and runs with a plain `ddev lab-db-cleanup --execute`.
+echo "==> Removing the records the reseed replaced"
+ddev exec vendor/bin/typo3 sitepackage:db:cleanup --execute --step=deleted --step=orphans --step=rebuild --quick-refindex \
+  --report="var/db-cleanup/$(date +%Y%m%d-%H%M%S)-lab-update.md" --no-interaction \
+  || echo "    The cleanup reported a problem (see the report under var/db-cleanup/); the update goes on." >&2
+
 echo "==> Flushing TYPO3 caches"
 ddev exec vendor/bin/typo3 cache:flush --no-interaction
 

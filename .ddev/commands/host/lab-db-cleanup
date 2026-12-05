@@ -1,0 +1,51 @@
+#!/usr/bin/env bash
+
+## Description: Clean up the lab database: deleted records, orphans, dead workspaces, ownerless tables/columns, stale transient rows (dry run unless --execute)
+## Usage: lab-db-cleanup [--execute] [--step=<name>]... [--report=<file>] [--no-snapshot]
+## Example: "ddev lab-db-cleanup" | "ddev lab-db-cleanup --execute" | "ddev lab-db-cleanup --execute --step=deleted --step=orphans --step=rebuild"
+
+# Everything happens in `sitepackage:db:cleanup` (site_package). This wrapper
+# adds what only the host can do: a DDEV snapshot before --execute, a report
+# file under var/db-cleanup/ unless --report names one, and a cache flush
+# after the database changed. --no-snapshot skips the snapshot (lab-update
+# uses it: the reseed before it is the state the cleanup works on).
+
+set -euo pipefail
+
+cd "${DDEV_APPROOT}"
+
+execute=0
+snapshot=1
+has_report=0
+args=()
+for arg in "$@"; do
+  case "${arg}" in
+    --execute) execute=1; args+=("${arg}") ;;
+    --no-snapshot) snapshot=0 ;;
+    --report|--report=*) has_report=1; args+=("${arg}") ;;
+    *) args+=("${arg}") ;;
+  esac
+done
+
+stamp="$(date +%Y%m%d-%H%M%S)"
+if [ "${has_report}" -eq 0 ]; then
+  mode="dry-run"
+  [ "${execute}" -eq 1 ] && mode="execute"
+  args+=("--report=var/db-cleanup/${stamp}-${mode}.md")
+fi
+
+if [ "${execute}" -eq 1 ] && [ "${snapshot}" -eq 1 ]; then
+  echo "==> Database snapshot before the cleanup: db-cleanup-${stamp}"
+  ddev snapshot --name "db-cleanup-${stamp}"
+  echo "    Restore with: ddev snapshot restore db-cleanup-${stamp}"
+fi
+
+status=0
+ddev exec vendor/bin/typo3 sitepackage:db:cleanup --no-interaction "${args[@]}" || status=$?
+
+if [ "${execute}" -eq 1 ]; then
+  echo "==> Flushing TYPO3 caches"
+  ddev exec vendor/bin/typo3 cache:flush --no-interaction
+fi
+
+exit "${status}"

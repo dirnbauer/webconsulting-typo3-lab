@@ -4,6 +4,19 @@ All notable changes to Webconsulting TYPO3 Lab are documented in this file.
 
 ## Unreleased
 
+### Database cleanup — 2026-12-04
+
+- `sitepackage:db:cleanup` (`ddev lab-db-cleanup`, a dry run unless
+  `--execute`): records flagged deleted, orphans, versions of deleted
+  workspaces, tables and columns no installed extension declares, stale
+  transient rows, then the reference index and `OPTIMIZE TABLE`. Deletes go
+  through the DataHandler without history and log rows; protected tables
+  (nr-vault, received mails, `sys_history`, TypoScript of the sites) are
+  reported and left. A workspace version is discarded in its own workspace,
+  which is the only place the core removes it. `ddev lab-update` runs the
+  steps that follow a reseed. First run on the lab: 532 → 471 tables,
+  397 → 318 MB (`docs/reports/2026-12-overhaul/wp1-database-cleanup.md`).
+
 ### Form Studio — 2026-12-04
 
 - New extension `webconsulting/webcon-forms` (`packages/webcon_forms`, a path
