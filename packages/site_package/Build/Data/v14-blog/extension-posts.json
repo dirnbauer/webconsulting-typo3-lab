@@ -283,7 +283,7 @@
                 },
                 {
                     "header": "What it needs and what it costs",
-                    "body": "<p>Both packages need TYPO3 v14.3.7 or newer on the v14 line, PHP 8.4 or 8.5 and a Composer installation. Install them in the same release, because they ship together.</p><p>Both are open source under GPL-2.0-or-later. Records List Types ships English and German labels, plus French, Spanish and Italian drafts.</p>"
+                    "body": "<p>Both packages need TYPO3 v14.3.11 or newer on the v14 line, PHP 8.4 or 8.5 and a Composer installation. Install them in the same release, because they ship together.</p><p>Both are open source under GPL-2.0-or-later. Records List Types ships English and German labels, plus French, Spanish and Italian drafts.</p>"
                 },
                 {
                     "header": "Install both packages with Composer",
@@ -611,7 +611,7 @@
             "content": [
                 {
                     "header": "Answers hide behind too many clicks",
-                    "body": "<p><strong>Update, November 2026:</strong> this lab no longer runs AI Assistant. Its backend chat is now <a href=\"https://github.com/netresearch/t3x-nr-mcp-agent\">nr-mcp-agent</a> by Netresearch, the original that AI Assistant grew out of, in our shadcn/ui skin. Read about it on <a href=\"/ai/ai-assistant\">AI chat by Netresearch</a>. Its last release, 2.0, needs nr-llm 0.35 or 0.41 and cannot be installed next to nr-llm 0.55, which the lab runs. The post below describes AI Assistant as it was.</p><p>Say you want to know which pages sit below Features, or what the log recorded last night. Finding out means clicking through page trees, lists and logs. Most AI tools that could help want broad access to your site.</p><p>AI Assistant is a chat inside the TYPO3 v14 backend. It reads pages and records with the permissions of the signed-in user. When it wants to change something, it stops and asks.</p>"
+                    "body": "<p><strong>Update, November 2026:</strong> this lab no longer runs AI Assistant. Its backend chat is now <a href=\"https://github.com/lufox-digital/t3x-nr-mcp-agent\">nr-mcp-agent</a> by Netresearch, the original that AI Assistant grew out of, in our shadcn/ui skin. Read about it on <a href=\"/ai/ai-assistant\">AI chat by Netresearch</a>. Its last release, 2.0, needs nr-llm 0.35 or 0.41 and cannot be installed next to nr-llm 0.55, which the lab runs. The post below describes AI Assistant as it was.</p><p>Say you want to know which pages sit below Features, or what the log recorded last night. Finding out means clicking through page trees, lists and logs. Most AI tools that could help want broad access to your site.</p><p>AI Assistant is a chat inside the TYPO3 v14 backend. It reads pages and records with the permissions of the signed-in user. When it wants to change something, it stops and asks.</p>"
                 },
                 {
                     "header": "Answers come from the site's own tools",
@@ -1178,11 +1178,11 @@
         {
             "key": "european-civilization-atlas",
             "website": "https://atlas.webconsulting.at/",
-            "slug": "/european-civilization-atlas-europes-public-data-on-a-hex-map",
-            "title": "European Civilization Atlas: Europe's public data on a hex map",
-            "subtitle": "The EU and Switzerland, drawn like a strategy game, with a source behind every figure",
-            "abstract": "The European Civilization Atlas draws the EU and its member states as hex maps from public data. Click a city or a region and read its people, jobs and economy, each figure with its source.",
-            "description": "Explore the EU and its member states as interactive hex maps built from Eurostat and national statistics, with a source and a year for every figure.",
+            "slug": "/european-civilization-atlas-official-statistics-on-the-map-of-karpathys-usaciv",
+            "title": "European Civilization Atlas: official statistics on the map of Karpathy's usaciv",
+            "subtitle": "What each colour counts, where the figures come from, and what the Austrian edition takes from usaciv",
+            "abstract": "The European Civilization Atlas puts official statistics on a hex map built on Andrej Karpathy's usaciv. Here is what it counts, from which sources, and how to check a figure.",
+            "description": "How to read the European Civilization Atlas: units, reference dates and sources of its figures, how it reconciles them, and what it takes from Karpathy's usaciv.",
             "date": "2026-12-05 09:00:00",
             "categories": [
                 "Open data"
@@ -1192,71 +1192,52 @@
                 "Maps"
             ],
             "featuredImage": {
-                "source": "EXT:site_package/Resources/Private/ContentImages/blog/v14/atlas-eu-map-38adb63e.webp",
-                "alternative": "The European Union as a hex map in greens and yellows with labelled cities, a minimap in the corner and lens buttons along the bottom."
+                "source": "EXT:site_package/Resources/Private/ContentImages/blog/v14/atlas-at-unemployment-map-019dbcc6.webp",
+                "alternative": "Hex map of Austria coloured from dark purple to pale pink by the unemployment rate of each municipality, with the banners of its cities."
             },
             "content": [
                 {
-                    "header": "A map of Europe you can ask questions",
-                    "body": "<p>The <a href=\"https://atlas.webconsulting.at/\">European Civilization Atlas</a> shows the 27 member states of the European Union and Switzerland as interactive hex maps built from public data. Open the map of the whole Union or of one country, click a city or a region, and read its population, jobs, income and economy. Every figure names its source and its year.</p><p>The Atlas is in English and German, and some country atlases add their own languages. Its idea, its map artwork and its interface come from Andrej Karpathy's usaciv, which drew the United States the same way. The Atlas replaces the American figures with European open data. Webconsulting publishes it.</p>"
+                    "header": "For two kinds of readers",
+                    "body": "<p>The <a href=\"https://atlas.webconsulting.at/\">European Civilization Atlas</a> draws the 27 EU member states and Switzerland as hex maps from public data. Each figure names its source and year.</p><p>If you work with statistics, you will want to know what a colour counts, for which date and in which classification. If you follow Andrej Karpathy's work, you may know <a href=\"https://karpathy.ai/usaciv/\">usaciv</a>, his map of the United States drawn like a strategy game. The Atlas is built on it. Our example is the Austrian atlas, ATCIV.</p>"
                 },
                 {
-                    "header": "Start with the Union or with one country",
-                    "body": "<p>The start page sums up the member states: population, GDP and the number of NUTS 3 regions, with the year of each figure. Below it, a table lists every country atlas with its group, its languages, its population, GDP and GDP per head. You can search it, sort it by any figure and filter it to the EU-27 or to the countries outside the EU.</p><p>Each row has two links. <strong>Open atlas</strong> opens the country's map, and <strong>Dossier</strong> opens the tables behind it.</p>",
+                    "header": "How to read a lens",
+                    "body": "<p>The Austrian atlas projects the country in MGI / Austria Lambert and cuts it into 2,635 hexes, each 7 km from corner to corner. A hex belongs to the municipality that covers most of it. Of the 2,114 municipalities and Vienna districts, 133 appear as cities.</p><p>A <strong>lens</strong> colours every hex by one measure; Austria has 19. The unemployment lens shows unemployed people as a share of the labour force (employed plus unemployed) on 31 October 2024, from Statistik Austria's register-based Abgestimmte Erwerbsstatistik. A hex that covers several municipalities shows their population-weighted mean. The colours span the 2nd to the 98th percentile of the hexes. The legend is a histogram, and dragging over it keeps only that range on the map.</p>",
                     "image": {
-                        "source": "EXT:site_package/Resources/Private/ContentImages/blog/v14/atlas-start-page-2a8fc021.webp",
-                        "alternative": "Start page of the European Civilization Atlas: the headline The EU-27 atlas with four summed figures, a hex map of northern Europe, and the country table with Austria and Belgium.",
-                        "caption": "The start page: the Union's figures, then a table of every country atlas."
+                        "source": "EXT:site_package/Resources/Private/ContentImages/blog/v14/atlas-at-unemployment-lens-c930636d.webp",
+                        "alternative": "Hex map of Austria coloured from dark purple to pale pink by unemployment rate, with city labels and a legend that shows a histogram from 1.7 % to 11 %.",
+                        "caption": "The unemployment lens of the Austrian atlas, 31 October 2024. Source: atlas.webconsulting.at/at, screenshot of 5 December 2026."
                     }
                 },
                 {
-                    "header": "The Union, hex by hex",
-                    "body": "<p>The EU map is drawn in an equal-area projection and cut into hexes 48 km from corner to corner. Each hex belongs to the member state that holds at least half of its land and to the NUTS 3 region that covers most of it. Elevation from Copernicus and land cover from ESA decide whether a hex shows forest, cropland, hills or a town. Land outside the Union stays under a light fog.</p><p>Click a city, and a panel shows its population, the jobs by branch and the GDP of its region. Where a figure is not published, the panel shows a dash instead of an estimate. The bar at the top carries the totals; hover a figure to read what it counts.</p>",
+                    "header": "Where the numbers come from",
+                    "body": "<p>The Austrian dossier lists 46 sources with 156 files, most from Statistik Austria: population on 1 January 2026, Abgestimmte Erwerbsstatistik 2024, regional accounts 2023, wage-tax statistics 2024, property prices 2025. For 149 of the files it gives the address, retrieval time, size and SHA-256 checksum.</p><p>Employed people by industry (ÖNACE sections) are counted where they live. GDP is counted where the work is done, and Austria publishes it for 35 NUTS 3 regions, not for municipalities. Only Vienna, a NUTS 3 region itself (AT130), has a GDP of its own. Graz shows that of the NUTS 3 region Graz (AT221).</p>",
                     "image": {
-                        "source": "EXT:site_package/Resources/Private/ContentImages/blog/v14/atlas-eu-vienna-1818a1a2.webp",
-                        "alternative": "The EU map zoomed in on central Europe with Vienna selected: a side panel with its population, jobs by branch, unemployment and income, and a dash for a branch without published figures.",
-                        "caption": "Vienna on the EU map. A dash marks a figure that is not published."
+                        "source": "EXT:site_package/Resources/Private/ContentImages/blog/v14/atlas-at-graz-panel-9d0be77d.webp",
+                        "alternative": "Map of Styria next to the Graz city panel: 306,971 people, unemployment 8.2 % against 6.6 % for Austria, average gross pay €42,620, and the GDP of the NUTS 3 region Graz, €27.7 billion in 2023.",
+                        "caption": "The city panel of Graz: unemployment 8.2 % against 6.6 % for Austria, and the GDP of its NUTS 3 region. Source: atlas.webconsulting.at/at, screenshot of 5 December 2026."
                     }
                 },
                 {
-                    "header": "Lenses colour the map by one measure",
-                    "body": "<p>A lens recolours every hex by one figure: population density, median age, GDP per resident, unemployment, university degrees, tourism, tree cover and more. Press <kbd>L</kbd> to step through them. The legend shows how many hexes fall at each value, and dragging over it leaves only that range on the map.</p><p>The address bar always holds the current view, with its lens, selection and zoom. <strong>Share</strong> copies that link or downloads the view as a 1600×900 PNG.</p>",
+                    "header": "Four figures you can check",
+                    "body": "<p>Open the <a href=\"https://atlas.webconsulting.at/at/data.html\">data dossier of the Austrian atlas</a> and compare these with the publisher:</p><ul><li><strong>Population of Austria:</strong> 9,215,956 on 1 January 2026 (dossier, “Headline figures”).</li><li><strong>Unemployment rate of Austria:</strong> 6.6 %, Abgestimmte Erwerbsstatistik 2024 (top bar and every city panel; Graz: 8.2 %).</li><li><strong>GDP of Vienna, 2023:</strong> €119,962,999,999 in the Atlas, the sum of seven industry groups; €119,963,000,000 from Statistik Austria; €119,962,600,000 from Eurostat for AT130. The dossier puts the difference down to rounding (“Reconciliation and source quality”).</li><li><strong>GDP of the NUTS 3 region Graz, 2023:</strong> €27,719,270,000, or €59,800 per inhabitant, Eurostat nama_10r_3gdp (Graz city panel).</li></ul><p>Check the year before you compare: the start page shows Austria's GDP for 2024 from Eurostat, €494.1 billion; the Austrian atlas uses 2023, €477.8 billion.</p>",
                     "image": {
-                        "source": "EXT:site_package/Resources/Private/ContentImages/blog/v14/atlas-eu-density-lens-c346dc3d.webp",
-                        "alternative": "The EU map in the population density lens, from dark purple in northern Sweden to bright yellow in cities, with a legend that shows a histogram from 2 to 4,300 people per square kilometre.",
-                        "caption": "The population density lens, with its legend as a histogram."
+                        "source": "EXT:site_package/Resources/Private/ContentImages/blog/v14/atlas-at-reconciliation-5a577eba.webp",
+                        "alternative": "Table Reconciliation and source quality: 34 checks, with the status pass for the GDP of cities, the GDP of Vienna against Eurostat's AT130 and the GDP of the NUTS 3 regions.",
+                        "caption": "The reconciliation in the dossier: 34 checks, 24 passed, 3 warnings, 0 failed, 7 notes. Source: atlas.webconsulting.at/at/data.html, screenshot of 5 December 2026."
                     }
                 },
                 {
-                    "header": "Country atlases go further down",
-                    "body": "<p>Each country has its own atlas. Austria's uses Statistik Austria: its hexes are 7 km from corner to corner, each belongs to a municipality, and 133 towns appear as cities.</p><p>The <strong>Advisors</strong> open dashboards, among them the economy, prosperity and housing, commerce, energy, people, knowledge and culture. Hover a bar to find it on the map, or hover the map to find it in the charts. The Economy advisor splits Austria's GDP into seven industry groups and marks each state's output with a circle on the map.</p>",
-                    "image": {
-                        "source": "EXT:site_package/Resources/Private/ContentImages/blog/v14/atlas-austria-economy-advisor-51d5f0ed.webp",
-                        "alternative": "The Austria atlas with the Economy advisor open: GDP 2023 of 478 billion euros, GDP per person and a bar chart of GDP by industry group, next to the map of Austria with its cities.",
-                        "caption": "The Economy advisor on the Austria atlas."
-                    }
+                    "header": "What comes from usaciv, and what is new",
+                    "body": "<p>Karpathy's README calls usaciv “a visualizer (not a game) that draws the real United States like a turn-based strategy map”: a static site in JavaScript and Canvas, with a Python pipeline that puts 31 public sources on a 25 km hex grid and checks the result. Its <a href=\"https://karpathy.ai/usaciv/usaciv-source.zip\">source code</a> is under the MIT licence.</p><p>The Atlas says: “The map, the artwork and the way it all works come from usaciv; the data, the wording and the German translation are new.” It ships Karpathy's licence and credits him on each map. For Austria, register-based full counts replace the American Community Survey, a national projection and a 7 km grid replace the American ones, and cities get no GDP, because none is published.</p><p>Reports of Karpathy's announcement say that the coding agent Claude Code wrote usaciv in about seven hours and 45,000 lines and skipped a few states (<a href=\"https://thenewstack.io/karpathy-claude-code-map/\">The New Stack</a>). The map covers the lower 48; the README lists Alaska and Hawaii as ideas. The Atlas does not say which tools built its own code.</p>"
                 },
                 {
-                    "header": "A city view for every city",
-                    "body": "<p><strong>Open city view</strong> zooms in on the city's hexes and opens a report with tabs such as citizens, districts, economy and workforce. For Graz it shows the median age, the share with a degree, where residents were born and where they commute, each next to the figure for Austria. Arrows mark a share at least one and a half times, or at most two thirds of, the national one.</p><p>Plaques on the map name what a city specialises in, such as <em>Campus ×1.5</em> for information and communication jobs. The Atlas says plainly that their positions are schematic: they show what the city does, not where the jobs are.</p>",
-                    "image": {
-                        "source": "EXT:site_package/Resources/Private/ContentImages/blog/v14/atlas-graz-city-view-259bc6c6.webp",
-                        "alternative": "City view of Graz: four hexes of the city with plaques for Campus and Government plaza, and a report with population, median age, degrees, people born abroad and the workforce by industry.",
-                        "caption": "The city view of Graz, compared with Austria figure by figure."
-                    }
+                    "header": "Limits the dossier names",
+                    "body": "<p>The Atlas gives no error margins. Its dossier names these limits:</p><ul><li>A rule applied on 27 November 2026 removed every estimated GDP. Before, each city carried a share of its region's GDP, split by the jobs of its municipality.</li><li>For Peuerbach and Vorderweißenbach, Statistik Austria delivered tables that repeat their neighbours' figures. Their employed residents are in no sum.</li><li>Religion comes from the 2001 census, the last that asked. Jobs by industry in Vienna's districts date from 2011.</li><li>Unemployment is measured on 31 October, between the seasons, so ski resorts top the list.</li></ul><p>“No value was adjusted to pass a check,” the dossier says. It was written on 3 December 2026.</p>"
                 },
                 {
-                    "header": "Every number says where it comes from",
-                    "body": "<p>The <strong>Almanac</strong> explains each yield, lens, terrain type and resource and lists the sources: Eurostat, Copernicus, ESA, Natural Earth, Open Power System Data and others. Each source names its publisher, its licence and what the Atlas uses it for. Each downloaded file is listed with its address, its date, its size and a SHA-256 checksum.</p><p>Under <strong>Notes on the source data</strong>, the Atlas lists what its checks found in the delivered tables and what it does about each. It states its rule: “The atlas estimates nothing.” A city shows its region's figures only as the region's, and a growth rate is left out where a series breaks. The data dossier of each atlas prints every figure, region and city as a table.</p>",
-                    "image": {
-                        "source": "EXT:site_package/Resources/Private/ContentImages/blog/v14/atlas-almanac-sources-f7531160.webp",
-                        "alternative": "The Almanac's Sources page: the Copernicus elevation model and ESA WorldCover, each with publisher, licence, what it is used for and the downloaded file with date, size and SHA-256 checksum.",
-                        "caption": "Each source with its licence, its use and a checksum of the downloaded file."
-                    }
-                },
-                {
-                    "header": "Open the Atlas",
-                    "body": "<p>The Atlas needs no account. Start on the overview, pick the Union or a country, and press <kbd>?</kbd> for the keyboard and mouse controls: <kbd>/</kbd> searches cities and regions, <kbd>L</kbd> changes the lens and <kbd>R</kbd> shows or hides power plants and other resources.</p><p>For anyone who builds websites with data, three choices are worth a look: a dash where nothing is published, a year beside every figure, and an address that reopens the exact view. The usaciv code and artwork are © 2026 Andrej Karpathy under the MIT licence, and the boundaries are © EuroGeographics.</p><p>Open the European Civilization Atlas: <a href=\"https://atlas.webconsulting.at/\">atlas.webconsulting.at</a>.</p>"
+                    "header": "Links",
+                    "body": "<ul><li><a href=\"https://atlas.webconsulting.at/\">European Civilization Atlas</a>, start page</li><li><a href=\"https://atlas.webconsulting.at/at/\">Austrian atlas (ATCIV)</a> and its <a href=\"https://atlas.webconsulting.at/at/data.html\">data dossier</a></li><li><a href=\"https://karpathy.ai/usaciv/\">usaciv</a> by Andrej Karpathy, and its <a href=\"https://karpathy.ai/usaciv/usaciv-source.zip\">source code</a> (MIT licence)</li><li><a href=\"https://data.statistik.gv.at/\">Open data of Statistik Austria</a></li><li><a href=\"https://ec.europa.eu/eurostat/databrowser/view/nama_10r_3gdp/default/table\">Eurostat: GDP by NUTS 3 region (nama_10r_3gdp)</a></li></ul>"
                 }
             ]
         }

@@ -6,9 +6,9 @@ import { expect, test } from "@playwright/test";
 // entry of packages/site_package/Build/Data/v14-blog/extension-posts.json,
 // applied by sitepackage:content:apply (docs/content/seeding.md, step 11).
 const POST = {
-  path: "/14/european-civilization-atlas-europes-public-data-on-a-hex-map",
-  title: "European Civilization Atlas: Europe's public data on a hex map",
-  images: 7, // the featured image and six section screenshots
+  path: "/14/european-civilization-atlas-official-statistics-on-the-map-of-karpathys-usaciv",
+  title: "European Civilization Atlas: official statistics on the map of Karpathy's usaciv",
+  images: 4, // the featured image and three section screenshots
 };
 const ATLAS = "https://atlas.webconsulting.at/";
 
