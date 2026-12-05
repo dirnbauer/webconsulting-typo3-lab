@@ -1,0 +1,392 @@
+# Film remake: plan and narration texts
+
+Written 2026-12-05 by the planning thread (Fable 5.2). **Nothing is generated yet.** Kurt approved new narration
+through fal.ai for the 16 audited films on the condition that he sees the texts first
+(`2026-12-04-installation-overhaul-concept.md`, section 14, points 1 and 6). This document is that step: what
+changes in every film, how the films are produced, what it costs in paid calls, and the text of every film.
+
+Basis: the audit of 2026-12-04 (`docs/reports/2026-12-overhaul/wp7-film-audit.md`), its blind test after
+knowledge-base article 6547 and its review loop after 6721.
+
+## 1. What the audit found, in six lines
+
+1. The benefit comes late. Every film opens with 1.5 s of silent start card and a hook card that states a problem;
+   the product's benefit is first said at 7 to 10 s.
+2. The skill films show the question and never the answer. Every tester's first complaint: "the prompt is typed,
+   the answer never appears." Five of twelve never leave a dark stage.
+3. The two hub films (`ai`, `lab-overview`) list instead of promising. Both were graded vague: no single outcome,
+   no audience.
+4. Films are long. `redaktion` runs 139 s, seven skill films run 92 to 100 s. The plan of 2026-11-08 said "about a
+   minute".
+5. Small text is unreadable, and the label box covers the evidence the voice points at in eight films.
+6. Every film ends on 3 to 4.7 s of still, silent end card. Three films peak above −1 dBTP.
+
+The hard cuts from a dark stage to a white page (27 of them) are already gone: the veil of 2026-12-04.
+
+## 2. What changes in every film
+
+| # | Rule | In practice |
+|---|---|---|
+| R1 | **The promise first.** | The voice starts at 0.3 s. The first sentence says what the viewer gets and who it is for. No silent start card. The title stands over the film's strongest real picture, not on an empty stage. |
+| R2 | **Every beat shows a result.** | A beat is: what you ask (typed, short), then what you get, large enough to read. The result is real output of a real run. A beat without a result is cut. |
+| R3 | **One job per film.** | A skill film tells one job its group does from start to finish; the skills are its steps. It is no longer four separate descriptions. |
+| R4 | **Shorter.** | Skill films at most 75 s, the hub films at most 60 s, `redaktion` at most 90 s. The cap is written into each film's spec, and the render fails above it. |
+| R5 | **Readable.** | Chapter label and window titles 1.5 times their size, at 4.5:1 or better. Labels keep away from the evidence. Screens are in English, like the voice. Captions stay selectable tracks (en, de, zh, hu), not burned in. |
+| R6 | **A close that moves.** | At most 4 s. The voice says where to get it while the install line types. No silent hold. |
+| R7 | **Sound.** | The same voice as before (ElevenLabs "George" through fal.ai). −16 LUFS, true peak at most −1.5 dBTP, measured after AAC encoding. |
+| R8 | **The agent, not one client.** | The voice says "your coding agent". The title card names Claude Code, Codex, Cursor and Gemini. A terminal shows the client the run really used. |
+
+**Real-demo rule, unchanged and now enforced for every beat:** nothing on screen is invented. A terminal shows what
+a real run printed; a number in the narration is the number of that run. In the texts below a number in square
+brackets, like [56], is today's value from the existing footage and is replaced by the value of the new run before
+the voice is generated. If a run does not produce what a line says, the line changes, and Kurt sees the change
+before any take is made.
+
+## 3. How the films are produced
+
+1. **Texts** (this document). Kurt approves or edits.
+2. **Runs and footage** (Opus workers, one film at a time, the planning thread reviews each). Every beat's real run
+   is recorded; stills and clips are captured with the pipeline's capture scripts so a lost cache can never blank a
+   film again. Where a run's result differs from a line, the line is corrected (step 1 again for that line only).
+3. **Design in `film.html`** (planning thread): the new opening (R1), the ask-and-answer beat (R2), the larger
+   labels (R5), the close (R6). One change for all films, checked on stills before anything is voiced.
+4. **Voice and music** (paid, with Kurt's key through the secure input). One take per line, checked by Whisper
+   against its text. See the volume below.
+5. **Captions.** English from the narration; German, Chinese and Hungarian from the translation memories in
+   `site_package`, which get the new lines.
+6. **Render, check, seed.** Per film: the blind test of 6547 again (a fresh model sees frames and transcript only
+   and must name product, audience and benefit), the review loop of 6721 (brightness, dead beats, peaks, length),
+   then `sitepackage:films:seed`. A film that is graded vague or fails is not seeded.
+7. **Record.** Each film's `Build/Film/reviews/<id>.md` gets the entry; the films are committed as their own
+   commits.
+
+Order: the four films with the most viewers first (`lab-overview`, `ai`, `agentic-skills`, `redaktion`), then the
+twelve skill films, the cheapest runs first.
+
+### Paid calls (fal.ai)
+
+| What | Volume | Note |
+|---|---|---|
+| Narration takes | 100 lines, about 1,700 words (about 9,800 characters) | Today's 16 films have 171 lines and about 14,000 characters. Plus retakes; from experience one line in ten. |
+| Transcription check | one Whisper call per take | as in the existing pipeline |
+| Music beds | 2 beds ("focus", "calm"), 2 takes each | **Not part of the approval so far.** The music cache was lost with the narration cache; without new beds the films have no music. |
+
+No price is stated here: fal.ai's prices were not looked up. Kurt gives the key through the secure input when
+step 4 starts; it is used for these calls only and is not stored in a repository.
+
+### What the runs need, beyond the lab
+
+| Need | For | Open |
+|---|---|---|
+| Typewright 3 on this Mac, set to English, connected to the lab | `redaktion` (the screens are German under an English voice) | Is the app installed here, and may it be used for captures? Otherwise: the existing German screens, new framing. |
+| A small TYPO3 v13 site in its own DDEV project (the Introduction Package), outside the lab | `skills-proven-site-upgrade`, `skills-upgrade-planning` | The earlier footage came from "fakeshop", which is not on this machine. A new scratch project `~/projects/film-upgrade-demo` would be created and deleted afterwards. |
+| An extension with deprecated code | `skills-code-migration` | powermail_cond at an old public commit, as in the earlier footage. |
+| A real release to prepare | `skills-release-open-source` | Form Studio 0.1.0 (`webcon_forms`): its release preparation, its documentation and its supply-chain check become the film's material. Nothing is published by the run. |
+| Chrome with WebMCP | `skills-search-seo-agents`, last beat | If the browser on this machine cannot do it, the beat shows the generated tool definitions and the form instead of a live agent, and the line changes. |
+
+Nothing is pushed, published or sent to TYPO3's Gerrit by any run. The Core-contribution beat shows the prepared
+patch and the checks, not a submission.
+
+## 4. The texts
+
+Each table is one film: the picture of a beat and what the voice says. Spelling is as on the caption; the
+pronunciation spellings the voice needs ("typo three", "M C P") are added in the spec, as today.
+
+### 4.1 `lab-overview` (page /resources), at most 60 s
+
+Purpose: one downloadable TYPO3 v14 installation lets agencies and their clients see and try everything
+webconsulting builds. For: agencies and their clients.
+
+| # | Picture | Voice |
+|---|---|---|
+| 1 | The start page of the lab, the title over it | Everything webconsulting builds for TYPO3 version 14 runs in one installation. Agencies and their clients can click through it, or download it. |
+| 2 | Four website tools, each held at least 1.2 s: Desiderio's elements and themes, the Visual Editor, Solr search, Powermail forms | Website tools: [244] content elements in [15] themes, editing on the page, search and forms. |
+| 3 | The AI chat's approval dialog, the skills hub, the MCP server's tool list | AI tools, with a person approving every change: a chat for editors, skills for coding agents, and safe access for agents from outside. |
+| 4 | T3 Ops, Ledger, MedAtlas, CapexOne Plus, each with its label, English screens | Four products we build and run: T3 Ops for the fleet, Ledger for the books, MedAtlas for medicine shortages, CapexOne Plus for capital projects. |
+| 5 | The template gallery, three templates opened | Ten website templates, each one a live site you can open. |
+| 6 | The strategy page, with its headline | And our strategy for a web where agents are visitors too. |
+| 7 | The close: `ddev start` typing | Download the lab, start it with DDEV, and try it on your laptop. |
+
+### 4.2 `ai` (page /ai), at most 60 s
+
+Purpose: with the lab's AI tools a TYPO3 team lets AI write, review and act on the site, and a person approves
+every change. For: TYPO3 teams (editors, developers, operators).
+
+| # | Picture | Voice |
+|---|---|---|
+| 1 | The AI chat's "Approval required" dialog, the title over it | AI can write for your TYPO3 site, review it and act on it. In this lab a person approves every change. |
+| 2 | The chat proposes a page as a draft and waits; the approve button | For editors: the AI chat proposes a page and waits. Nothing is saved until someone approves it. |
+| 3 | Skillflow on a workspace stage; Skillspector's report on one skill | Skillflow runs review skills on a draft before it is published, and Skillspector checks each skill before it may run. |
+| 4 | The skills hub; one skill's result in a terminal | For developers: [61] agentic skills teach coding agents how TYPO3 work is done. |
+| 5 | The MCP server's tools, the Abilities registry, llms.txt | For agents from outside: the MCP server and the Abilities registry open TYPO3 within rules you set, and llms.txt tells them what the site holds. |
+| 6 | The close: the 11 tools as a row of labels, the download line typing | Eleven tools, one rule: people stay in charge. Try them on your own copy. |
+
+### 4.3 `agentic-skills` (page /ai/agentic-skills), at most 65 s
+
+Purpose: typo3-skills lets developers who work with a coding agent have it do whole TYPO3 v14 jobs the way
+experienced TYPO3 developers do them. For: TYPO3 developers who use a coding agent.
+
+| # | Picture | Voice |
+|---|---|---|
+| 1 | A terminal: a prompt and the result of a real skill run, the title over it | Your coding agent knows TYPO3 in general. typo3-skills teaches it how experienced TYPO3 developers do the work. |
+| 2 | The install script running (without the "project root" warning); the four clients named | [61] open-source skills in twelve groups, for Claude Code, Codex, Cursor and Gemini. One clone, one install script. |
+| 3 | Three results, one each: the upgrade summary, an accessibility finding with its template, a release checklist | Each skill is a whole job: an upgrade that proves visitors see no difference, an accessibility scan that names the template, a release that is ready for TER. |
+| 4 | The hub page's groups; the community section | They build on the TYPO3 Dev Companion's version-aware knowledge, and on what the community teaches at MTUG and TYPO3camp München. |
+| 5 | The finder: typing a search, filtering by group, copying the install line | Find a skill in seconds: search, filter by group, copy the install line. |
+| 6 | The close: the clone line typing | Open source. Clone the skills, and tell us what to improve. |
+
+### 4.4 `redaktion` (Typewright, page /redaktion), at most 90 s
+
+Purpose: Typewright lets TYPO3 editors write, translate and prepare pages, news and media in a Mac app while TYPO3
+keeps publishing under review. For: editors and content teams on TYPO3 sites. Ten lines instead of eighteen; the
+header changes from "in fifteen features" to "in 90 seconds".
+
+| # | Picture | Voice |
+|---|---|---|
+| 1 | The app with a page open, the title over it | Typewright is a Mac app for TYPO3 editors. Write, translate and prepare whole pages, and TYPO3 still decides what goes live. |
+| 2 | A page in the app next to the same page in TYPO3; the language tabs with their counts | Your pages look the way TYPO3 shows them. Language tabs count what is translated and what is missing. |
+| 3 | The element wizard, a Content Blocks element chosen and filled in | Add an element from TYPO3's own wizard, Content Blocks included, and fill it in on the spot. |
+| 4 | A form with tabs; the rich-text editor; the link dialog after Command K | Every field TYPO3 defines is there. Rich text keeps its markup, and Command K links a page, a file or a record. |
+| 5 | The translate command; the original under a field | Translate with TYPO3's own command. The original stays right under each field. |
+| 6 | The media library; an image used twice with two alternative texts | The media library browses TYPO3's folders. Each use of an image gets its own alternative text. |
+| 7 | A news article with image, video, categories and tags | News get their images, videos, categories and tags in the same window. |
+| 8 | A local draft; Command S; the save bar with its time | Drafts stay on your Mac until Command S sends them. The save bar confirms what TYPO3 stored. |
+| 9 | The workspace review in TYPO3; publish | Then review every change in a workspace, and publish when you are ready. |
+| 10 | The close | Typewright, by webconsulting. Ask us for a demonstration. |
+
+### 4.5 `skills-accessibility`, at most 75 s
+
+Purpose: three skills let TYPO3 developers find WCAG 2.2 AA barriers, trace each one to its Fluid template and fix
+the markup at the source. For: developers who build sitepackage frontends.
+
+| # | Ask (typed) | Answer (real result) | Voice |
+|---|---|---|---|
+| 1 | | The scan report, a finding with its template, the title over it | An accessibility report is useful when every finding names the template that causes it. Three skills get your coding agent there. |
+| 2 | Scan our site and tell me which template causes each finding. | The report: page, rule, Fluid template | The scan runs Playwright and axe-core on real pages and names the Fluid template behind every violation. |
+| 3 | Our accordion is nested divs. Fix it. | The template's diff; the accordion in the accessibility tree | The fix happens in that template: an accordion a screen reader announces as expandable, not a patch in the browser. |
+| 4 | Make the navigation and the filters accessible. | The patterns applied; the manual checklist | Navigation, filters, tables and language switchers come as accessible patterns, with a checklist for what only a person can verify. |
+| 5 | | The drafted accessibility statement; the clone line typing | WCAG 2.2 AA, traced to the source, with a drafted accessibility statement. Open source: clone the skills. |
+
+### 4.6 `skills-code-migration`, at most 75 s
+
+Purpose: four skills let TYPO3 developers have a coding agent migrate extension code to v14 in steps they can
+review. For: extension developers and agencies.
+
+| # | Ask (typed) | Answer (real result) | Voice |
+|---|---|---|---|
+| 1 | | Rector's diff and "[OK] Rector is done!", the title over it | Forty extensions and one deprecated API: your coding agent migrates them to TYPO3 version 14 in steps you can review. |
+| 2 | Fix the deprecated PHP calls in Classes. | Dry run, the diff, apply, the second dry run | Rector fixes deprecated PHP: dry run, read the diff, apply, and run again until it reports nothing left. |
+| 3 | Rector left every YAML and TypoScript file alone. | Fractor's diff of TypoScript and a FlexForm | Fractor does the same for what Rector does not read: TypoScript, FlexForms, Fluid and YAML. |
+| 4 | Make this extension work with TYPO3 14. | Extension Scanner, PHPStan, the commit hook passing | For one extension the agent runs the Extension Scanner, Rector, Fractor and PHPStan, and treats a failing commit hook as a check to fix. |
+| 5 | Apply this change to all our extensions. | The batches as a list of small commits | For many extensions it applies one change in small batches, so no commit is too large to review. |
+| 6 | | The clone line typing | Open source. Clone the skills, and help us improve them. |
+
+### 4.7 `skills-content-modelling`, at most 75 s
+
+Purpose: four skills let TYPO3 developers have a coding agent define content types, write records through the
+DataHandler, fix translations and tag news without breaking a relation. For: developers and integrators.
+
+| # | Ask (typed) | Answer (real result) | Voice |
+|---|---|---|---|
+| 1 | | The new teaser element in the editor's wizard, the title over it | New content types, imported records and translations, and not one broken relation: four skills for the data side of TYPO3 version 14. |
+| 2 | I need a teaser with a headline, an image and a link. | The config file; the element in the wizard; filled in and saved | Ask for a teaser element. The agent defines it in one config file, and it is in the editor's wizard at once. |
+| 3 | Create [500] pages from this spreadsheet. | The page tree; the reference index check with no errors | [500] pages from a spreadsheet go through the DataHandler, so the reference index and the page tree stay right. |
+| 4 | Editors see raw label keys. | The XLIFF diff; the label on screen | It fixes labels and XLIFF files: no raw label key on screen, no duplicate ids after a merge. |
+| 5 | Tag our news archive. | The tags and the number of articles tagged | And it tags a news archive too large to tag by hand, article by article. |
+| 6 | | The clone line typing | Open source. Clone the skills, and help us improve them. |
+
+### 4.8 `skills-design-system`, at most 75 s
+
+Purpose: four skills let frontend developers have a coding agent turn a shadcn/ui design system into TYPO3 content
+elements, a style-guide page, a Vite build and v14-style icons. For: frontend developers.
+
+| # | Ask (typed) | Answer (real result) | Voice |
+|---|---|---|---|
+| 1 | | A page switching preset and going dark, the title over it | A design system only helps when it reaches the content elements. These four skills take it there. |
+| 2 | These elements have hard-coded colours. | The elements on tokens; the preset switched; dark mode | shadcn/ui presets become Fluid content elements on semantic tokens. Switch the preset or go dark: every element follows. |
+| 3 | Build a style guide for this site. | The page; design.md, tokens.json, the PDF | The agent builds a living style-guide page in your site, with design.md, tokens.json and a one-page PDF. |
+| 4 | Set up the frontend build. | The Vite build's output, one entry per element | It sets up Vite for the sitepackage, because TYPO3 version 14 no longer bundles frontend assets itself. |
+| 5 | Our module icon vanishes in dark mode. | The icons before and after, light and dark | And it redraws extension icons in the version 14 line style, visible in light and in dark mode. |
+| 6 | | The clone line typing | Open source. Clone the skills, and help us improve them. |
+
+### 4.9 `skills-editor-experience`, at most 75 s
+
+Purpose: four skills let integrators have a coding agent set up on-page editing, workspaces, record views and
+CKEditor 5, so editors work on the page instead of in forms. For: integrators.
+
+| # | Ask (typed) | Answer (real result) | Voice |
+|---|---|---|---|
+| 1 | | A headline typed on the page in the Visual Editor, the title over it | Editors want to click into the page and type. Four skills let your coding agent set that up in TYPO3 version 14. |
+| 2 | Editors want to type on the page. | The template's change; click, type, save; the record updated | Templates are prepared for the Visual Editor: click the headline, type, save. The record is updated. |
+| 3 | Prepare content for a launch date. | A workspace: changed, reviewed, published | Content is prepared in a workspace, reviewed and published, with the traps named: previews, and images that lose their references. |
+| 4 | The Records module is a plain table. | Grid, timeline, catalogue | Records appear as a grid, a timeline or a catalogue, set in TSconfig, with nothing in the core patched. |
+| 5 | Migrate our CKEditor 4 plugin. | The preset; the plugin in the editor | And the rich-text editor gets its presets and plugins, including a plan for plugins written for CKEditor 4. |
+| 6 | | The clone line typing | Open source. Clone the skills, and help us improve them. |
+
+### 4.10 `skills-proven-site-upgrade`, at most 75 s
+
+Purpose: four skills let agencies have a coding agent upgrade a v12 or v13 site to 14.3 in DDEV and prove, against
+a sealed baseline, that visitors see no difference. For: agencies that run upgrades.
+
+| # | Ask (typed) | Answer (real result) | Voice |
+|---|---|---|---|
+| 1 | | The run's summary: screenshots compared, differences declared, the title over it | An upgrade is done when visitors see no difference. These four skills let your coding agent prove it. |
+| 2 | Start the discovery for our site update. | The preflight report | First a read-only preflight: repository, runtime, database, files, extensions and risks. |
+| 3 | Capture the site before we touch it. | Responses, HTML and screenshots; the seal | Then the untouched site is captured, responses, HTML and screenshots, and sealed as the baseline. |
+| 4 | Update this project to 14.3 in DDEV. | The steps of the run, each with its check | The agent upgrades the site from version 12 or 13 to 14.3 in DDEV, step by step. |
+| 5 | Is it done? | The comparison's summary | At the end it compares every page with the baseline: [360] screenshots, and no difference that nobody declared. |
+| 6 | | The clone line typing | It never refreshes the baseline to make a difference disappear. Open source: clone the skills. |
+
+### 4.11 `skills-release-open-source`, at most 75 s
+
+Purpose: four skills let extension authors have a coding agent prepare a 1.0 release, docs.typo3.org
+documentation, Core patches and a supply-chain check. For: extension authors.
+
+| # | Ask (typed) | Answer (real result) | Voice |
+|---|---|---|---|
+| 1 | | The release checklist, all green, the title over it | Shipping an extension takes more than code. Four skills let your coding agent prepare the release, the documentation and the supply chain. |
+| 2 | Prepare the first public release. | Version strings, changelog, the checks before the tag | It prepares the first 1.0.0 for TER and Packagist: every version string, the changelog, the checks before the tag. |
+| 3 | Write the documentation. | The rendered manual; guides.xml | It writes documentation that renders on docs.typo3.org, and generates guides.xml instead of typing it. |
+| 4 | I found a bug in the Core. | The Forge issue's text, the patch with its Change-Id, the CI log read | It knows the way into the TYPO3 Core: Forge issue, Gerrit patch, Change-Id, CI logs. |
+| 5 | Is our build safe? | The report: pinned actions, signed artefacts, gates | And it checks the supply chain: pinned actions, signed artefacts, quality gates. |
+| 6 | | The clone line typing | Open source. Clone the skills, and help us improve them. |
+
+### 4.12 `skills-search-seo-agents`, at most 75 s
+
+Purpose: four skills let developers have a coding agent make a TYPO3 site findable by search engines, by its own
+Solr search and by browser agents. For: developers.
+
+| # | Ask (typed) | Answer (real result) | Voice |
+|---|---|---|---|
+| 1 | | A page, its structured data, its search result, the title over it | A site has to be found three ways now: by search engines, by its own search and by AI agents. Four skills cover all three. |
+| 2 | Google mixes up our language versions. | hreflang and canonical tags before and after; the sitemap | For search engines: sitemaps, canonical URLs, hreflang and meta tags, starting where the symptom shows. |
+| 3 | Add structured data to the product pages. | The JSON-LD built from the record; the validation without errors | Structured data is built from the records that render the page. The validator finds no errors. |
+| 4 | The search finds nothing since yesterday. | The index queue, the fix, the result list | For your own search: Apache Solr, from indexing and facets to a queue that is stuck. |
+| 5 | Let agents use our contact form. | The tool definitions; the form filled, the consent box empty | For agents: search, navigation and forms become typed WebMCP tools. An agent fills the form; a person sends it. |
+| 6 | | The clone line typing | Open source. Clone the skills, and help us improve them. |
+
+### 4.13 `skills-security-operations`, at most 75 s
+
+Purpose: four skills let administrators have a coding agent harden an installation, set editor rights, plan
+Scheduler jobs and score the project against a standard. For: administrators and operators.
+
+| # | Ask (typed) | Answer (real result) | Voice |
+|---|---|---|---|
+| 1 | | The rights audit's findings in the backend, the title over it | Editors with exactly the rights they need, on an installation that is hardened and runs the right jobs: four skills for operators. |
+| 2 | Harden this installation before go-live. | The findings fixed: trusted hosts, CSP, a query with bound values | The agent hardens TYPO3 version 14: trusted hosts, the Install Tool, two-factor sign-in, a content security policy, queries with bound values. |
+| 3 | Audit our editor groups. | The audit of the lab: its groups and findings | It audits editor groups and rights. Our own lab fails: [three] groups, no leaves, [56] findings. |
+| 4 | Which Scheduler jobs are we missing? | The task list: missing, late, repaired | It finds Scheduler jobs that are missing, late or ungrouped, and repairs task rows a version 14 update left without a type. |
+| 5 | Score this project. | The score against the standard, per section | And it scores the whole project, Docker and Compose included, against a gold standard. |
+| 6 | | The clone line typing | Open source. Clone the skills, and help us improve them. |
+
+Capture note: the film's current still of the Users module (49–57 s) shows "Landing Pages" and "Content
+Workspace" in the module menu. nr-landingpage left the lab on 2026-12-05, so this picture, like every backend
+picture of the remake, is captured anew.
+
+### 4.14 `skills-testing-quality`, at most 75 s
+
+Purpose: four skills let extension developers have a coding agent turn each bug into a failing test, build
+Playwright journeys, check conformance and simplify code without changing behaviour. For: extension developers.
+
+| # | Ask (typed) | Answer (real result) | Voice |
+|---|---|---|---|
+| 1 | | A test going from red to green, the title over it | A bug that comes back should have been a test the first time. Four skills make your coding agent work that way. |
+| 2 | Users report that the filter loses its value. | The failing test, the fix, the test passing | A reported bug becomes a failing test first. Then comes the fix, and the test turns green. |
+| 3 | Test the editor's journey. | The Playwright run with its steps | Playwright journeys cover what a unit test cannot: clicking a filter, saving a link dialog, as visitor and as editor. |
+| 4 | Is this extension ready for TER? | The conformance score with its findings | The extension is scored against TYPO3's standards, down to a version bump that left half the files behind. |
+| 5 | Simplify this class. | The diff; the tests still passing | And the code is simplified to what TYPO3 already provides, with proof that it behaves the same. |
+| 6 | | The clone line typing | Open source. Clone the skills, and help us improve them. |
+
+### 4.15 `skills-upgrade-planning`, at most 75 s
+
+Purpose: four skills let agencies have a coding agent estimate an LTS upgrade per extension, migrate the project
+in reversible steps and review past upgrade runs. For: agencies.
+
+| # | Ask (typed) | Answer (real result) | Voice |
+|---|---|---|---|
+| 1 | | The estimate: one row per extension, the title over it | How long will the upgrade take, and what if a step goes wrong? Four skills give your coding agent a plan before it touches the code. |
+| 2 | How long will the upgrade to 14 take? | The table: extension, effort, risk | It estimates the upgrade per extension, with a risk factor for each version 14 breaking change: a number per extension, not a gut feeling. |
+| 3 | Move the project to the new LTS. | Site configuration, TypoScript, templates, Docker, database: each step's result | It moves the project itself to the new LTS: site configuration, TypoScript, templates, Docker and database. |
+| 4 | Run the next migration step. | The rollback point; a step failing and rolled back; the retry passing | Every step runs behind a rollback point, so a failed attempt costs minutes. |
+| 5 | Where did last week's run stop? | The review: done, open, wrong | And it reviews a run that stopped halfway: what was done, what is open, what went wrong. |
+| 6 | | The clone line typing | Open source. Clone the skills, and help us improve them. |
+
+### 4.16 `skills-v14-development`, at most 75 s
+
+Purpose: four skills let developers have a coding agent write current v14 code and run it in DDEV instead of
+guessing from older versions. For: TYPO3 developers.
+
+| # | Ask (typed) | Answer (real result) | Voice |
+|---|---|---|---|
+| 1 | | Generated code next to the v14 source it was checked against, the title over it | Coding agents still write TYPO3 code from old memory. These four skills make them write version 14. |
+| 2 | Write a backend controller. | The controller; the API looked up in the installed source | They check an API against the installed version 14 source before they use it: controllers, events, TCA, QueryBuilder. |
+| 3 | Which TypoScript key sets the page title? | The local lookup's answer for this version | TypoScript, TSconfig and Fluid are looked up locally, for the version you run. |
+| 4 | Rebuild this module without jQuery. | The Web Component in the backend | Backend modules are built as Web Components with Lit, instead of jQuery-era scripts. |
+| 5 | Start a TYPO3 14 for this. | DDEV starting; the site answering | And the agent starts TYPO3 in DDEV, so every other skill can check its work on a running site. |
+| 6 | | The clone line typing | Open source. Clone the skills, and help us improve them. |
+
+## 5. What Kurt decides here
+
+1. **The texts.** Approve, or mark the lines to change.
+2. **Music.** Two new beds through fal.ai, or films without music.
+3. **Typewright.** Is version 3 on this Mac, and may it be used for the captures in English?
+4. **The upgrade demo site.** A scratch DDEV project outside the lab for the two upgrade films, deleted afterwards.
+5. **The key.** Through the secure input, when step 4 starts.
+
+Until then nothing is generated and no paid call is made.
+
+**Decided 2026-12-05.** Kurt: "arbeite alle Punkte ab. inkl videos und publish und blogbeitrag." The planning
+thread told him how it reads that, and he did not object: the texts below are approved (a line that a real run
+contradicts is corrected and listed for him); a scratch DDEV project outside the lab is made for the two upgrade
+films and deleted afterwards; Typewright is captured in English if version 3 is installed on this Mac, otherwise
+the German screens get a new framing; two music beds are generated with the voices. The paid calls start only
+when he has entered the fal.ai key in the secure input, which names the volume.
+
+## 6. Design in `film.html`: the specification
+
+One change for all films. Canvas and frame rate stay (1920×1080, 30 fps), colour stays BT.709 limited range, and
+the caption tracks stay selectable. Safe area: 5 % on every side; the bottom 14 % is the caption area and carries
+no label and no evidence.
+
+**Opening (R1).** No start card. Frame 0 is the film's strongest real picture, full frame, under a veil in the
+stage colour at 55 %. Title bottom left on a gradient scrim: at most two lines, 96 px, line height 1.05, weight
+650; below it one audience line, 36 px. Skill films add one quiet line with the clients (R8), 28 px at 70 %:
+"Claude Code · Codex · Cursor · Gemini". The voice starts at 0.3 s. The title fades in 300 ms and is gone by 2.8 s,
+when the first beat starts.
+
+**Ask and answer (R2).** A beat is two parts. The ask: the prompt types into a one-line bar at the top (monospace
+34 px, 28 characters a second, at most 1.6 s; longer asks are shortened in the text, never sped up), holds 0.5 s,
+then shrinks to a chip in the top left corner (24 px) that stays for the beat. The answer: the real result takes
+at least 78 % of the frame height, arrives with the montage's dissolve (360 ms lead, 160 ms tail) and is pushed
+in slowly (scale 1.00 to 1.03 over the beat). It holds at least 2.5 s and at least as long as its voice line
+plus 0.4 s. One highlight per beat at most: a 3 px outline in the accent colour around the evidence, the rest of
+the picture at 85 %. A beat without a real answer cannot be built: the builder throws.
+
+**Labels (R5).** Chapter label and window titles at 1.5 times today's size, text never below 36 px, on their own
+surface (stage colour at 88 % with a 1 px line) so that contrast is at least 4.5:1 on any picture. Every beat
+declares where its evidence is (`focus`: left, right, top, bottom or a rectangle); the label takes the opposite
+corner and never overlaps the highlight. It leaves after 2.2 s or with the beat, whichever is first.
+
+**Close (R6).** At most 4 s. The install or clone line types in the centre of the stage (monospace 40 px), the
+address appears under it, the voice says where to get it. The film ends 0.3 s after the last word; the audio
+fades over 200 ms. No silent hold.
+
+**Length (R4).** Every film specification carries `maxSeconds`; the render fails above it.
+
+**Sound (R7).** Voice at −16 LUFS integrated, true peak at most −1.5 dBTP, both measured after AAC encoding.
+A music bed alone sits at −22 LUFS and ducks by 12 dB under the voice (250 ms attack, 400 ms release).
+
+**Motion.** Cuts fall on sentence boundaries of the voice. Nothing crosses the frame faster than one frame width
+a second. No parallax, no decoration that is not evidence.
+
+**Review material.** For every film the render writes one still per beat (at the beat's midpoint) and one for
+the opening and the close into `Build/Film/reviews/<id>/stills/`, and a contact sheet; the planning thread
+reviews these before any voice is generated.
+
+## 7. Films added on 2026-12-05
+
+The seven pages of the new section "Developer tools" get a film each; their tables are in
+`docs/reports/2026-12-overhaul/wp10-developer-tools.md` and follow the rules above (at most 75 s). They are
+produced with the others. Their pictures depend on screenshots the owner supplies for OpenIDEA and T3 Code;
+until then those two films are built from the pages themselves and the diagrams. `skills-release-open-source`
+uses Powermail Studio 0.1.0 (the former Form Studio) as its release material.
