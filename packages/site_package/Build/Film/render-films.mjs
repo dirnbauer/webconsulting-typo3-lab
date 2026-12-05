@@ -9,6 +9,7 @@
  *   node render-films.mjs --film=docx-editor --remix         # new soundtrack on the current picture
  *   node render-films.mjs --film=solr --refresh-picture    # redraw only (new screenshots); preserve audio, captions and copy
  *   node render-films.mjs --film=all --check-picture       # check unchanged timing/copy before redrawing
+ *   node render-films.mjs --film=solr --remix --audio-bitrate=80k   # soundtrack at another AAC bitrate (default 112k)
  *   node render-films.mjs --list                             # ids, pages and lengths (warns over a film's `cap`)
  *   node render-films.mjs --spec=~/.cache/lab-films/specs/draft.mjs --film=draft --stills=3000
  *                                                            # a spec module not in films/index.mjs
@@ -44,6 +45,7 @@ import { CACHE, FILM, LAB, argument, chromium } from './lib/capture.mjs';
 import { films } from './films/index.mjs';
 import { header } from './lib/timeline.mjs';
 import { pictureRefreshSource } from './lib/picture-refresh.mjs';
+import { audioArgs, audioBitrate, intermediateArgs, webArgs } from './lib/encode.mjs';
 
 const REFRESH_PICTURE = process.argv.includes('--refresh-picture') || process.argv.includes('--check-picture');
 // Independent renders must never share intermediate frame parts.
@@ -61,6 +63,8 @@ const FPS = 30;
 const SIZE = { width: 1920, height: 1080 };
 /** x264 veryslow; mostly stills and slow camera moves, so 30 keeps UI text clean at a small size. */
 const CRF = Number(argument('crf') ?? 30);
+/** AAC bitrate of new soundtracks (--audio-bitrate=80k); lib/encode.mjs holds the default (112k, as committed). */
+const AUDIO_BITRATE = audioBitrate(argument('audio-bitrate'));
 
 const TYPES = { '.html': 'text/html', '.mjs': 'text/javascript', '.js': 'text/javascript', '.json': 'application/json', '.png': 'image/png', '.jpg': 'image/jpeg', '.webp': 'image/webp', '.woff2': 'font/woff2', '.css': 'text/css' };
 // The lab at /, the film cache at /cache/.
@@ -165,7 +169,7 @@ async function score(id, spec, mp4, timeline) {
     const gain = (-16 - lufs(raw)).toFixed(2);
     if (lines.some((line) => line.end)) await ffmpeg([...inputs, '-filter_complex', graph(true), '-map', '[mix]', '-ar', '44100', raw]);
     const scored = join(OUT, `${id}-scored.mp4`);
-    await ffmpeg(['-i', mp4, '-i', raw, '-map', '0:v', '-map', '1:a', '-c:v', 'copy', '-af', `volume=${gain}dB,alimiter=limit=0.84:level=false`, '-c:a', 'aac', '-b:a', '112k', '-ar', '44100', '-movflags', '+faststart', '-t', String(end), scored]);
+    await ffmpeg(['-i', mp4, '-i', raw, '-map', '0:v', '-map', '1:a', '-c:v', 'copy', '-af', `volume=${gain}dB,alimiter=limit=0.84:level=false`, ...audioArgs(AUDIO_BITRATE), '-movflags', '+faststart', '-t', String(end), scored]);
     unlinkSync(raw);
     renameSync(scored, mp4);
     console.log(`${id}: ${lines.length} lines + ${existsSync(music) ? spec.music : 'no music'}, ${gain} dB to -16 LUFS`);
@@ -264,7 +268,8 @@ async function frames(pages, from, to, file, crf = 8, preset = 'veryfast') {
         const part = join(OUT, `part-${k}.mp4`);
         parts[k] = part;
         // JPEG at 95: several times faster to grab than PNG, and invisible after the CRF 30 web encode.
-        return ffmpeg(['-f', 'image2pipe', '-framerate', String(FPS), '-c:v', 'mjpeg', '-i', '-', '-c:v', 'libx264', '-preset', preset, '-crf', String(crf), '-pix_fmt', 'yuv420p', part], async (stdin) => {
+        // The JPEGs are full-range BT.601: converted to limited-range BT.709 and tagged (lib/encode.mjs).
+        return ffmpeg(intermediateArgs({ fps: FPS, crf, preset, output: part }), async (stdin) => {
             for (let frame = first; frame < last; frame++) {
                 await worker.evaluate((time) => window.seek(time), from + (frame * 1000) / FPS);
                 const image = await worker.screenshot({ type: 'jpeg', quality: 95 });
@@ -371,7 +376,7 @@ try {
             await page.screenshot({ path: poster });
             await finishEncoding();
             encoding = (async () => {
-                await ffmpeg(['-i', master, '-c:v', 'libx264', '-preset', 'veryslow', '-crf', String(CRF), '-profile:v', 'high', '-level', '4.1', '-refs', '4', '-bf', '5', '-pix_fmt', 'yuv420p', '-movflags', '+faststart', '-an', mp4]);
+                await ffmpeg(webArgs({ input: master, crf: CRF, output: mp4 }));
                 await finish(id, spec, mp4, poster, timeline);
                 if (REFRESH_PICTURE) unlinkSync(master);
             })().then(() => null, (error) => error);

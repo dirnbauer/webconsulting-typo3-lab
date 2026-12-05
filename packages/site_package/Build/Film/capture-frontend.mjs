@@ -5,16 +5,18 @@
  * presets (light and dark), and the first screen of every page the hub films
  * show. A visitor's browser, without backend cookie, so no admin panel.
  *
- *   node capture-frontend.mjs [--only=elements|themes|pages] [--slug=plans-pricing]
+ *   node capture-frontend.mjs [--only=elements|themes|pages|skills|clips] [--slug=plans-pricing]
  *
  * Writes JPEG stills to <cache>/footage/stills/<group>/ and their list to
- * footage.json under "stills-<group>".
+ * footage.json under "stills-<group>"; `skills` writes the agentic-skills
+ * film's three PNGs to <cache>/footage/stills/ (no manifest entry: the film
+ * names them).
  */
 
 import { spawnSync } from 'node:child_process';
 import { mkdirSync, readFileSync, readdirSync, rmSync } from 'node:fs';
 import { join } from 'node:path';
-import { BASE, DSF, FOOTAGE, LAB, VIEW, argument, chromium, remember, sleep } from './lib/capture.mjs';
+import { BASE, DSF, FOOTAGE, LAB, VIEW, argument, chromium, remember, screencast, sleep, textBoxes } from './lib/capture.mjs';
 
 const only = argument('only');
 const HEADER = 77;
@@ -175,11 +177,114 @@ async function pages(browser) {
     console.log(`pages: ${stills.length} stills`);
 }
 
+/**
+ * The three PNG stills of the agentic-skills film (films/skills.mjs), at the
+ * names it uses (stills/skills-*.png). Made by hand on 2026-11-08, captured
+ * by script since 2026-12-04 (WP7 film batch), so a lost cache cannot blank them.
+ * Refuses an answer other than 200 and a broken image in view.
+ */
+async function skills(browser) {
+    const dir = join(FOOTAGE, 'stills');
+    mkdirSync(dir, { recursive: true });
+    const context = await visitor(browser);
+    const page = await context.newPage();
+    const section = (text) => page.evaluate((needle) => {
+        const heading = [...document.querySelectorAll('h1, h2, h3')].find((h) => h.textContent.trim().startsWith(needle));
+        const box = heading?.closest('section, .frame, [class*="section"]') ?? heading;
+        return box ? box.getBoundingClientRect().top + window.scrollY : null;
+    }, text);
+    const still = async (name, top) => {
+        await page.evaluate((y) => window.scrollTo(0, y), Math.max(0, Math.round(top)));
+        await sleep(900);
+        const broken = await page.evaluate(() => [...document.images]
+            .filter((img) => img.getBoundingClientRect().bottom > 0 && img.getBoundingClientRect().top < window.innerHeight && img.complete && !img.naturalWidth)
+            .map((img) => img.src));
+        if (broken.length) throw new Error(`${name}: broken images ${broken.join(' ')}`);
+        await page.screenshot({ path: join(dir, `${name}.png`) });
+        console.log(`stills/${name}.png`);
+    };
+    const visit = async (path) => {
+        const response = await page.goto(BASE + path, { waitUntil: 'load', timeout: 120000 });
+        if (response?.status() !== 200) throw new Error(`${path}: HTTP ${response?.status()}`);
+        await open(page, path);
+    };
+    await visit('/ai/agentic-skills/');
+    const groups = await section('12 groups');
+    if (groups === null) throw new Error('/ai/agentic-skills/: no "12 groups" section');
+    // The eyebrow just under the header: three full rows of group cards.
+    await still('skills-hub-groups', groups - HEADER - 24 + 100);
+    const talks = await section('Built on talks');
+    if (talks === null) throw new Error('/ai/agentic-skills/: no "Built on talks" section');
+    await still('skills-hub-mtug', talks - HEADER - 24);
+    await visit('/ai/agentic-skills/find/');
+    await still('skills-find', 0);
+    await context.close();
+}
+
+/**
+ * wp6e-shadcn-presets (films/skill-footage.mjs, typo3-shadcn-content-elements; shown in
+ * skills-design-system): the pricing examples page as a visitor, the theme preset switched
+ * midnight → marine → ember → bloom on body[data-shadcn-preset], then dark mode through the
+ * header's own colour-scheme menu. First recorded by hand on 2026-11-04; scripted on
+ * 2026-12-04 (WP7 film batch) to the event times of that recording, which the spec's
+ * `segments` ([900, 6900] and [8200, 12600] ms) are cut to: marine 1.75 s, ember 3.45 s,
+ * bloom 5.35 s, pointer on the toggle 8.2 s, menu open 8.4 s, Dark 10.0 s, end 12.9 s.
+ */
+async function clips(browser) {
+    const context = await visitor(browser);
+    const page = await context.newPage();
+    const response = await page.goto(BASE + '/content-types/plans-pricing/', { waitUntil: 'load', timeout: 120000 });
+    if (response?.status() !== 200) throw new Error(`/content-types/plans-pricing/: HTTP ${response?.status()}`);
+    await open(page, '/content-types/plans-pricing/');
+    // The pricing table's heading 242 CSS px below the window top, as in the 2026-11-04 recording
+    // (the page has gained a film element above it since, so no element index).
+    const top = await page.evaluate(() => {
+        const heading = [...document.querySelectorAll('h2, h3')].find((h) => h.textContent.includes('From the free core to unlimited sites'));
+        return heading ? heading.getBoundingClientRect().top + window.scrollY - 242 : null;
+    });
+    if (top === null) throw new Error('/content-types/plans-pricing/: no pricing table ("From the free core to unlimited sites")');
+    await page.evaluate((y) => window.scrollTo(0, y), Math.round(top));
+    await page.evaluate(() => { document.body.dataset.shadcnPreset = 'midnight'; });
+    await sleep(1200);
+    const price = (await textBoxes(page, '€1,990/year')).find((box) => box.y > 0 && box.y < VIEW.height);
+    if (!price) throw new Error('/content-types/plans-pricing/: no Agency price');
+    const toggle = await page.locator('[data-d-theme-summary]').first().boundingBox();
+    if (!toggle) throw new Error('/content-types/plans-pricing/: no colour-scheme toggle in the header');
+    const cursor = [Math.round(price.x - 4), Math.round(price.y + price.height / 2)];
+    await screencast(page, 'wp6e-shadcn-presets', async (rec) => {
+        const began = Date.now();
+        const until = async (ms) => { const wait = ms - (Date.now() - began); if (wait > 0) await sleep(wait); };
+        for (const [ms, preset] of [[1750, 'marine'], [3450, 'ember'], [5350, 'bloom']]) {
+            await until(ms);
+            await page.evaluate((value) => { document.body.dataset.shadcnPreset = value; }, preset);
+            rec.mark(preset);
+        }
+        // Each glide runs about a third over its nominal length (mouse moves are slow), so it starts early.
+        await until(6850);
+        await rec.glide(toggle.x + toggle.width / 2, toggle.y + toggle.height / 2, 950);
+        rec.mark('toggle');
+        await until(8150);
+        await rec.click(toggle.x + toggle.width / 2, toggle.y + toggle.height / 2, 80);
+        rec.mark('menu');
+        const dark = await page.locator('[data-d-theme-option="dark"]').first().boundingBox();
+        if (!dark) throw new Error('colour-scheme menu: no "Dark" item');
+        await until(8650);
+        await rec.glide(dark.x + 24, dark.y + dark.height / 2, 650);
+        await until(9620);
+        await rec.click(dark.x + 24, dark.y + dark.height / 2, 80);
+        rec.mark('dark');
+        await until(12900);
+    }, { cursor });
+    await context.close();
+}
+
 const browser = await chromium.launch();
 try {
+    if (only === 'clips') await clips(browser);
     if (!only || only === 'elements') await elements(browser);
     if (!only || only === 'themes') await themes(browser);
     if (!only || only === 'pages') await pages(browser);
+    if (!only || only === 'skills') await skills(browser);
 } finally {
     await browser.close();
 }

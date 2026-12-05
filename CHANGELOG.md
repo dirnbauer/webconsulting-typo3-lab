@@ -4,6 +4,23 @@ All notable changes to Webconsulting TYPO3 Lab are documented in this file.
 
 ## Unreleased
 
+### Film pipeline: colour range, calmer cuts, footage that can be rebuilt — 2026-12-04
+
+- Frames are encoded as limited-range BT.709 and tagged so (`lib/encode.mjs`;
+  the films were full-range `yuvj420p` without colour tags). Films and
+  posters, which are named after the MP4's content hash, are served with
+  `Cache-Control: immutable` for a year (`public/.htaccess`).
+- `film.html`: a veil in the stage colour covers a screenshot while its frame
+  arrives and leaves (`veilOver`, in shots and montages), so a white page no
+  longer flashes on the dark stage; the pictures of a montage dissolve in half
+  a second; in the wide layout the label keeps away from what the shot looks
+  at and leaves once it has been read.
+- `capture-frontend.mjs --only=skills|clips` and `capture-backend.mjs
+  --only=stills|screens` rebuild the footage that existed only in the film
+  cache. The audit of the 16 newest films, what was repaired and what a
+  picture refresh cannot fix: `docs/reports/2026-12-overhaul/wp7-film-*.md`
+  and `Build/Film/reviews/`.
+
 ### Database cleanup — 2026-12-04
 
 - `sitepackage:db:cleanup` (`ddev lab-db-cleanup`, a dry run unless

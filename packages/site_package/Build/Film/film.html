@@ -77,6 +77,10 @@ body { font-family: var(--sans); color: var(--ink); -webkit-font-smoothing: anti
 .frame-tag { margin-left: auto; font-family: var(--mono); font-size: 13px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--soft); }
 .frame-view { position: absolute; left: 0; top: 40px; right: 0; bottom: 0; overflow: hidden; background: #fff; }
 .frame.bare .frame-view { top: 0; }
+/* A screenshot develops out of the stage colour and sinks back into it (veilOver, in shots and montages): a white page
+   that simply appears on the near-black stage is a flash. Above the camera and the cursor, below the
+   finish of the closing shot. */
+.veil { position: absolute; inset: 0; z-index: 7; background: var(--stage); opacity: 0; pointer-events: none; }
 .cam { position: absolute; left: 0; top: 0; transform-origin: 0 0; will-change: transform; }
 .cam img { position: absolute; left: 0; top: 0; width: 100%; height: 100%; object-fit: cover; object-position: top left; }
 .cursor { position: absolute; left: 0; top: 0; width: 26px; height: 32px; z-index: 3; filter: drop-shadow(0 4px 8px rgb(0 0 0 / 0.45)); opacity: 0; transform-origin: 2px 2px; }
@@ -607,6 +611,19 @@ builders.title = (scene) => {
   if (scene.key) life(node('div', 'key glass', layer, scene.key), start + 1600, end, { from: { y: 12 }, blur: 6 });
 };
 
+/**
+ * Most screenshots are white pages, and a frame is on in about 0.3 s: the picture's brightness
+ * jumps, twice per scene. The veil holds the page at the stage's colour while the frame arrives,
+ * lifts over a second, and comes back before the frame leaves. A dark screenshot hardly changes.
+ * In a short scene the two fades share the time instead of overlapping.
+ */
+function veilOver(view, start, end) {
+  const veil = node('div', 'veil', view);
+  const lit = Math.min(start + 1160, start + (end - start) * 0.45);
+  const dims = Math.max(lit + 1, end - 760);
+  track(veil, [[start, { opacity: 0.94 }], [Math.min(start + 120, lit - 1), { opacity: 0.94 }, SOFT], [lit, { opacity: 0 }], [dims, { opacity: 0 }, SOFT], [Math.max(dims + 1, end - 80), { opacity: 0.72 }]]);
+}
+
 let shotCount = 0;
 builders.shot = (scene) => {
   const { start, end } = scene;
@@ -628,12 +645,23 @@ builders.shot = (scene) => {
   film(v, scene, start, end);
   focusOn(v.box, start, end);
   life(v.box, start, end, { from: { y: 50, z: -180, rx: 8 }, exit: { y: -20, z: -60 }, blur: 12, inDur: 900, outDur: 480 });
+  veilOver(v.view, start, end);
   const step = scene.step ?? '';
   if (wide) {
     if (scene.head) {
       const label = node('div', 'label', layer, `${scene.eyebrow ? `<span class="step">${caps(scene.eyebrow)}</span>` : ''}<b>${scene.head}</b>${scene.text ? `<small>${scene.text}</small>` : ''}`);
-      place(label, parseFloat(v.box.style.left) - 40, parseFloat(v.box.style.top) + parseFloat(v.box.style.height) - 150);
-      life(label, start + 500, end, { from: { x: -24 }, exit: { x: -12 }, blur: 6 });
+      // The label lies on the screenshot's lower edge, which is where the narration often points.
+      // It takes the corner away from what the shot looks at (the focus box of a still; a clip's
+      // camera moves, so it keeps the left), and it leaves once it has been read: the chapter
+      // stays in the HUD, and the rest of the shot belongs to the page.
+      const rect = scene.clip ? null : (scene.focus ?? FOCUS[scene.image]);
+      const onRight = Array.isArray(rect) && rect[0] + rect[2] / 2 < 0.42;
+      const frameLeft = parseFloat(v.box.style.left);
+      place(label, frameLeft - 40, parseFloat(v.box.style.top) + parseFloat(v.box.style.height) - 150);
+      if (onRight) Object.assign(label.style, { left: 'auto', right: `${1920 - frameLeft - parseFloat(v.box.style.width) - 40}px` });
+      const read = Math.min(4200, Math.max(2400, (end - start) * 0.4));
+      const leaves = end - start < 3600 ? end : Math.min(end, start + 500 + 700 + read);
+      life(label, start + 500, leaves, { from: { x: onRight ? 24 : -24 }, exit: { x: onRight ? 12 : -12 }, blur: 6 });
     }
   } else {
     const copy = node('div', 'copy', layer);
@@ -723,6 +751,7 @@ builders.montage = (scene) => {
   const v = viewer(layer, scene, { x: (1920 - w) / 2, y: scene.head ? 190 : 100, w, aspect, url: scene.url ?? SPEC.url, tag: scene.tag });
   focusOn(v.box, start, end);
   life(v.box, start, end, { from: { y: 50, z: -180, rx: 8 }, exit: { y: -20, z: -60 }, blur: 12, inDur: 900, outDur: 480 });
+  veilOver(v.view, start, end);
   if (scene.head) words('h2', 'grid-head', layer, scene.head, start + 150, 60, [end - 420, end - 40], { y: 0.3, blur: 8 }).style.top = '70px';
   const n = scene.items.length;
   const first = start + 200;
@@ -744,11 +773,16 @@ builders.montage = (scene) => {
     const holder = node('div', 'cam', v.cam);
     place(holder, 0, 0, v.W, v.H);
     const img = picture(item.image, holder);
-    const fade = i === 0 ? 0 : 260;
-    track(holder, [[a - fade, { opacity: i === 0 ? 1 : 0 }, OUT], [a, { opacity: 1 }], [b + 300, { opacity: 1 }]]);
+    // One picture dissolves into the next: a dark page followed by a white one was a flash inside
+    // the frame when the change took a quarter of a second. Half a second at an even rate keeps
+    // the brightness moving slowly; the change is two thirds done when the narration reaches the
+    // item, which is when the label changes.
+    const lead = i === 0 ? 0 : 360;
+    const tail = i === 0 ? 0 : 160;
+    track(holder, [[a - lead, { opacity: i === 0 ? 1 : 0 }], [a + tail, { opacity: 1 }], [b + 300, { opacity: 1 }]]);
     const camera = item.focus ? cameraFor(item.focus, 1.35) : cameraFor(FOCUS[item.image], 1.35, 1, 1, 0.8);
-    const keys = [[a - fade, { ...camera, s: camera.s * 1.04 }], [b + 300, camera]];
-    custom.push((t) => { if (t >= a - fade - 50 && t <= b + 350) applyCamera(holder, v.W, v.H, cameraAt(keys, t)); });
+    const keys = [[a - lead, { ...camera, s: camera.s * 1.04 }], [b + 300, camera]];
+    custom.push((t) => { if (t >= a - lead - 50 && t <= b + 350) applyCamera(holder, v.W, v.H, cameraAt(keys, t)); });
   });
   custom.push((t) => {
     let i = 0;
