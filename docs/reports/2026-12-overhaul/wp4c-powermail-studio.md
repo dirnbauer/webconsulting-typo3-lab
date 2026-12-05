@@ -4,6 +4,42 @@ Implementation of `docs/plans/2026-12-05-powermail-studio.md` by the implementat
 Nothing is committed; `packages/webcon_forms` (its own repository, branch `main`) and the lab
 (`overhaul/2026-12`) carry the changes as working-tree changes for the planning thread to review.
 
+## 0. Follow-up after the design review (2026-12-05, second round)
+
+The rename and overview were accepted and committed (lab `9d3b55ab`, package `a39e41f`). Four points
+were finished afterwards; uncommitted again.
+
+| Point | What changed |
+|---|---|
+| 1. Row actions cut off in a narrow module | `table-fit` no longer overflows. Container queries on the module body fold columns under the name in this order: "Pages and fields" + "Logic" (≤ 1240 px), "Used on" (≤ 1020 px, as one muted line "Used on: …"; before that it wraps, its minimum width went from 14 to 10 rem), "Changed" (≤ 820 px, "Changed Dec 5, 2026"), and at ≤ 700 px the two button groups stack. The name cell wraps now: the core keeps every `th` on one line (`.table > :not(caption) > * > :is(th)`), so the folded lines overran the Mails column; the rule `.ps-table > tbody > tr > th.ps-cell-name` lets it wrap. |
+| 2. Logic badges stacked | `.ps-badges` keeps "2 rules" and "Jev" on one line with a 0.25 rem gap (`col-nowrap` column). The remaining height difference came from the Mails cell (count, date below): the date now stands before the right-aligned count on the same line. A row with badges and mails is as high as one without (±1 px rounding). |
+| 3. Close releases the lock | New AJAX routes `powermail_studio_renew` and `powermail_studio_release` (`ApiController::renewAction/releaseAction`). `release` deletes only the current user's own lock rows (`Access::unlock()` returns the count) and always answers 200 `{ released }`. `renew` refreshes the user's lock, or takes it again; 423 with `lockedBy` when someone else holds it. The editor (`app.js keepLock()`) renews every 5 minutes while it is open, releases on `pagehide` (Close, back, another module, tab closed) with `navigator.sendBeacon` (fallback `fetch(…, { keepalive: true })`), and renews on `pageshow` from the back/forward cache. A form someone else holds is neither renewed nor released. A missed release still expires after two hours. |
+| 4. Callout wording | Administrators read "No sender address is set. Forms cannot send mail to visitors." (and the receiver sentence) followed by "Set it here." / "Set them here." next to the button; editors keep "…until an administrator sets one." and "Ask an administrator.". `hyphens: manual` in the band (the backend hyphenates callouts). |
+
+**Journey for point 3:** `Build/e2e.sh` now creates a second one-run admin, `powermail-studio-e2e-2` (same
+command, same marker, own 0600 password file, removed in the same `EXIT` trap). While the first user has
+the new form open in the editor, the second user's overview shows "powermail-studio-e2e is editing" on that
+row; after the first user's DocHeader Close it shows no note (polled up to ten reloads; in practice the first).
+
+**Widths checked** (module body, i.e. the overview's own width): 1360, 1100, 860 and 640 px — in the harness
+(an overview element of exactly that width, with a long name and eight places added to one row) and in the
+journey against the lab's 12 forms (window sized until the body has that width). At each width: every row
+has its five buttons, each button's box lies inside `.table-fit`, `.table-fit` has no horizontal overflow,
+no name cell overflows; in the harness also which columns are shown at which width, the folded texts, a
+working Delete dialog and axe without findings.
+
+**Lock notes in the lab:** the overview still shows "Kurt Dirnbauer is editing" on forms 07 and 10 — locks
+taken before the release existed (`sys_lockedrecords` uids for forms 2171 and 2177, user 1). They expire on
+their own; nothing of another user's was touched.
+
+**Run observations.** Of eight journey runs in this round, five passed. One failed at the preview's
+`X-Robots-Tag` header (code unchanged; passed in the next run), one at a request timeout after the journey's
+own work, one at the overflow check this round added (fixed: name cell), and one run answered 200 instead of
+400 to the server-side refusal of `forms@` — not reproducible in three further runs; the functional test
+`wrongMailDefaultsAreNamedAndNothingIsWritten` covers that refusal and passes. Other workers were crawling the
+frontend and changing site settings at the time. The failed run at 10:29 left form 2213 live; it was deleted
+through the module's delete endpoint (`deleted=1` now) and joins the rows for the planning thread's cleanup.
+
 ## 1. What was renamed
 
 Done first, as one step, and brought back to green before any behaviour changed (unit 110, functional 29,
@@ -160,13 +196,13 @@ preview frame's `#fff` fallback). Light and dark were checked on screenshots and
 
 | Gate | Before | Now |
 |---|---|---|
-| Unit, `packages/webcon_forms/Build/phpunit/UnitTests.xml` | 110 | **131 OK** (459 assertions): + `SettingsValidatorTest` (15: the address cases shared with the JS test, empty passes, header injection, length, pages only when changed, writable folder, privacy page), + `SettingsFileTest` (6: comments and order kept, line replaced, default removes the line and restores the file byte for byte, quoting reads back, tree → core writer, broken YAML untouched) |
-| Functional (SQLite, real Powermail TCA) | 29 | **33 OK** (251 assertions, 5 deprecations — Powermail's, as before): admin sets the four values, file keeps its comments and other keys, list and document `meta.defaults` show them, clearing restores the file; an editor (new fixture user 3, non-admin) reads them, gets 403, file unchanged; wrong address and CR/LF subject → 400 with both fields named, nothing written; a forms folder that does not exist → 400. Fixture: `pages.perms_everybody` 1 so the editor sees the site. |
+| Unit, `packages/webcon_forms/Build/phpunit/UnitTests.xml` | 110 | **131 OK** (unchanged in the second round) (459 assertions): + `SettingsValidatorTest` (15: the address cases shared with the JS test, empty passes, header injection, length, pages only when changed, writable folder, privacy page), + `SettingsFileTest` (6: comments and order kept, line replaced, default removes the line and restores the file byte for byte, quoting reads back, tree → core writer, broken YAML untouched) |
+| Functional (SQLite, real Powermail TCA) | 29 | **34 OK** (269 assertions, 5 deprecations — Powermail's, as before): + `onlyTheOwnerReleasesTheLockAndAnOpenEditorRenewsIt` (another user's release changes nothing and is no error; their renew gets 423 with the holder; the overview names the holder; renew refreshes an old lock; the owner's release removes it and the overview names nobody; releasing again or an unknown form: 200, nothing released); admin sets the four values, file keeps its comments and other keys, list and document `meta.defaults` show them, clearing restores the file; an editor (new fixture user 3, non-admin) reads them, gets 403, file unchanged; wrong address and CR/LF subject → 400 with both fields named, nothing written; a forms folder that does not exist → 400. Fixture: `pages.perms_everybody` 1 so the editor sees the site. |
 | PHPStan (level of `Build/phpstan.neon`) | 0 | **0 errors** |
 | `node --test Tests/JavaScript/` | 40 | **48 pass**: + `overview-state.test.mjs` (7: URL read/write round trip with `site`/`token` kept, counts and offered filters, search × filter, sorting and its directions, usual folder, mail defaults from both shapes), + address check in `settings.test.mjs` |
-| `Tests/Browser/interface.browser.mjs` (harness, axe WCAG 2.2 A/AA) | 6 | **8 pass**: overview rewritten (every row action by its accessible name and title, icon identifiers, hidden overlay, Show/Duplicate events, rename focus back to the button, New form from a stand-in DocHeader button with focus return, delete dialog); new "filter, search and sorting … live in the address" (counts, `aria-pressed`, `aria-sort`, reload keeps the state, no-match callout, narrow fold without sideways scroll); new "mail defaults, set and missing, for administrators and editors" (check while typing, server field error, Escape, save, callout, editor view, dark scheme); editor test: Undo by name, `actions-drag`, Delivery band (missing → set in place → Saved; editor without button); app test: Save/Undo/Redo through DocHeader buttons, no second Save in the body |
-| Backend journey `Build/e2e.sh` | 1 | **1 pass** (37.8 s without screenshots, 86.7 s with): mail defaults set as admin on the overview (invalid address marked while typing, saved, "Saved" announced, still on the overview, server refuses `forms@` with the field named) → New form from the DocHeader → field and rule → DocHeader Save → Delivery shows the new defaults → preview: rule works → Close → Rename, Hide (overlay), Show, Duplicate, Delete ×2 via `getByRole(…, { name: 'Delete “…”' })` → mail defaults restored, `config/sites/desiderio/settings.yaml` byte-identical to before (asserted) |
-| Lab unit suite `Build/UnitTests.xml` | 444 | **444 OK** |
+| `Tests/Browser/interface.browser.mjs` (harness, axe WCAG 2.2 A/AA) | 6 | **10 pass** (second round: + "at every module width the five row actions are whole and nothing scrolls sideways" (1360/1100/860/640), + "rules and Jev stand on one line, and rows … are equally high", the app test checks release on `pagehide` and renew on `pageshow`, the mail-defaults tests check the administrator and editor wording and `hyphens: manual`). First round: overview rewritten (every row action by its accessible name and title, icon identifiers, hidden overlay, Show/Duplicate events, rename focus back to the button, New form from a stand-in DocHeader button with focus return, delete dialog); new "filter, search and sorting … live in the address" (counts, `aria-pressed`, `aria-sort`, reload keeps the state, no-match callout, narrow fold without sideways scroll); new "mail defaults, set and missing, for administrators and editors" (check while typing, server field error, Escape, save, callout, editor view, dark scheme); editor test: Undo by name, `actions-drag`, Delivery band (missing → set in place → Saved; editor without button); app test: Save/Undo/Redo through DocHeader buttons, no second Save in the body |
+| Backend journey `Build/e2e.sh` | 1 | **1 pass** (31.6–49.7 s without screenshots, 103.5 s with; second round adds the two-session lock check around Close and the four body widths with lab data): mail defaults set as admin on the overview (invalid address marked while typing, saved, "Saved" announced, still on the overview, server refuses `forms@` with the field named) → New form from the DocHeader → field and rule → DocHeader Save → Delivery shows the new defaults → preview: rule works → Close → Rename, Hide (overlay), Show, Duplicate, Delete ×2 via `getByRole(…, { name: 'Delete “…”' })` → mail defaults restored, `config/sites/desiderio/settings.yaml` byte-identical to before (asserted) |
+| Lab unit suite `Build/UnitTests.xml` | 444 | **475 OK** (other workers added 31 tests meanwhile) |
 | `composer validate --strict …` | valid | lab valid, package valid |
 
 The one-run admin `powermail-studio-e2e` was created and removed by `e2e.sh` in every run (uids 88, 89, 101,
@@ -179,8 +215,9 @@ Taken by the journey (`SCREENSHOTS=…`), window 1600 or 1100 wide, the module b
 
 | File | What |
 |---|---|
-| `overview-set-1600-light.png`, `-dark`, `overview-set-1100-light.png`, `-dark` | mail defaults set; 1100: Pages and fields and Logic folded under the name |
-| `overview-missing-1600-light.png`, `-dark`, `overview-missing-1100-light.png`, `-dark` | warning callout with "Set mail defaults" |
+| `overview-set-1600-light.png`, `-dark`, `overview-set-1100-light.png`, `-dark` | mail defaults set (window widths; 1100 window ≈ 812 px body: Pages and fields, Used on and Changed folded) |
+| `overview-set-860-light.png`, `overview-set-640-light.png` | **module body** 860 and 640 px wide (the backend's sidebar collapses at the 640 case's window); at 640 the button groups stack |
+| `overview-missing-1600-light.png`, `-dark`, `overview-missing-1100-light.png`, `-dark` | warning callout, administrator wording ("… Set them here.") with "Set mail defaults" |
 | `overview-start.png` | the overview as the lab has it (defaults missing) |
 | `new-form.png` | the new-form panel under the heading, above the band |
 | `editor-build.png`, `logic.png`, `editor-delivery.png` | editor with DocHeader Close/Save/Undo/Redo; Delivery with the band |
@@ -206,6 +243,12 @@ Taken by the journey (`SCREENSHOTS=…`), window 1600 or 1100 wide, the module b
 8. **"Hide/Show" sits in the second group** with Delete, as designed; the Edit button of a row is a link
    (`<a class="btn">`), so screen readers announce it as a link ("Edit “…”, link").
 9. **Labels for the module stay English** (German was out of scope); the new strings have no German target.
+10. **Mails column**: the date of the last mail stands before the count on the same line (design: "the
+    number … and the date of the last one, muted"), so rows keep one height.
+11. **Lock renewal** uses two small endpoints (`renew`, `release`) rather than the record-locking API of
+    FormEngine, because the editor holds one refreshed row (deviation 12 of WP4).
+12. **Fold thresholds** are measured on the module body (container queries), not on the window: 1240, 1020,
+    820 and 700 px.
 
 ## 8. Proposed changelog text (lab `CHANGELOG.md`, not edited)
 
@@ -223,6 +266,10 @@ Taken by the journey (`SCREENSHOTS=…`), window 1600 or 1100 wide, the module b
   editor's Delivery tab and can be set there by administrators; the server now checks addresses, header
   lines and pages, and writes `settings.yaml` without losing its comments.
 - The editor's Close, Save, Undo and Redo moved to the DocHeader.
+- Leaving the editor (Close, back, another module, closing the tab) releases the form's lock, and an
+  open editor keeps it fresh, so the overview's "… is editing" means someone has the form open now.
+- In a narrow module the overview folds columns under the form's name instead of hiding its row
+  actions.
 ```
 
 ## 9. Open points for the owner
@@ -230,9 +277,8 @@ Taken by the journey (`SCREENSHOTS=…`), window 1600 or 1100 wide, the module b
 1. **`ReseedHistorySwitch.php:26`** in `site_package` still says "Form Studio" in a comment — another
    worker's area; change it with their next commit, or leave it as history.
 2. **German labels** for the new strings (band, tools, DocHeader buttons, server messages) are missing.
-3. **Locks shown in the overview**: forms 07 and 10 show "Kurt Dirnbauer is editing" — locks from opening them
-   in the editor (spec: locks live two hours, there is no "close" moment). The DocHeader's Close could release
-   the lock; not built (out of scope here).
+3. **Locks shown in the overview**: done in the second round (section 0). The two old locks on forms 07 and
+   10 expire on their own.
 4. **`SettingsFile` vs. Site Management**: once someone saves the site in Site Management → Settings, TYPO3
    rewrites the file as a tree without comments; the module then falls back to the core writer too. Worth a
    line in the lab docs.
