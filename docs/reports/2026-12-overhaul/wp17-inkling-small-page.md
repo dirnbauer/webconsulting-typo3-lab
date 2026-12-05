@@ -528,3 +528,38 @@ de/zh/hu; Qwen, overview and hardware: 16 views each, no overflow, axe 0 in en/d
 keyboard on the Qwen step list/accordion/copy buttons; lab tests for Developer tools, translation memory and the new
 translate rule: OK (79 tests); Desiderio `ReadingLayoutAndCodeTest` OK. The list for the film worker:
 `~/lab-backups/2026-12-05/wp17-pages-final.txt`.
+
+## Round 5 (2026-12-05, evening; not committed)
+
+**Hardware diagram.** The film worker's new `hardware-four-machines.svg` checked figure by figure against the pages
+(170.8 / 140.3 GB, BF16 114 GB, ≈ 85 GB per Spark, 37 GB download and ≈ 25 GB in memory, ≥ 90 GB left, card 24 GB
+with UD-IQ4_XS 20.5 GB, system up to 64 GB): all match. Three texts in the SVG corrected: the legend ("The model's
+build plus room for the context must fit. Green: the build, with the size the page gives."), the MacBook subline
+(the 25 GB were measured on an M1 Max; Inkling Small does not fit at 4 bits) and the Mac Pro subline (llama.cpp,
+20.5 GB in memory, the n-gram table outside the card). Alternative text brought in line in four languages; the Mac
+Pro sentence names the UD-IQ4_XS build and its 20.5 GB.
+
+**Seeder fix.** The seeder reused an existing file of the same name and never replaced its contents, so an edited
+diagram did not reach fileadmin (sha1 of the stored file differed from the source). `ContentApplyCommand` now
+compares the stored file's SHA-1 with the source: planning lists the reference as changed (also in the dry run), and
+the import replaces the contents in place (`File::setContents`), so the sys_file uid and every reference stay.
+Result: stored file equal to the source (`cmp`), sys_file 3653 with the new SHA-1, the next dry run 0 updated.
+PHPStan clean on the file.
+
+**Screenshot promises** on OpenIDEA and T3 Code removed in four languages; both callouts now end with "The picture on
+this page is our diagram, not a screenshot." (de "Das Bild auf dieser Seite ist unser Diagramm, kein Screenshot.",
+zh "本页的图片是我们绘制的示意图，不是截图。", hu "Az oldalon látható kép saját ábránk, nem képernyőkép.").
+
+**Rendered search**, seven pages × four languages (English "will follow", "soon", "coming", "planned", "upcoming",
+"in future"; German "folgen", "bald", "demnächst", "geplant", "künftig"; Chinese 即将, 稍后, 将会, 计划, 后续, 未来;
+Hungarian "hamarosan", "később", "tervez", "jövőben"): no sentence about the future of this lab or its pages. The
+remaining hits describe software ("files opened later are checked as soon as the project is indexed"; "The Windows
+packages are not code-signed yet"). Every "download" names a model, a package or a download page; none is used for
+the lab itself. Noted, not changed: the Qwen source entry "Ollama download measured in this lab (films report F7,
+2026-12-05)" keeps its English title on the de/zh/hu pages, as all source titles do.
+
+**Checks**: diagram in 16 views (4 languages × light/dark × 1280/390): loads, 1,216 px at 1280, 720 px scrolling
+inside its frame at 390, page overflow 0; screenshots `img-wp17/round5-hardware-diagram-{1280,390}-{light,dark}.png`.
+Hardware page check: all views 200, no overflow, no console errors, axe 0 in en/de, 26 links 200. Memory in sync,
+translate 0 missing for all seven pages, lab tests (Developer tools, translation memory, translate rule, content
+apply) OK, 89 tests. Change list: `~/lab-backups/2026-12-05/wp17-pages-final.txt`. Script: `var/wp17-diagram.mjs`.
