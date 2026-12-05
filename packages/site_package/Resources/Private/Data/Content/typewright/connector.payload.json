@@ -1,0 +1,80 @@
+{
+  "version": 1,
+  "site": "desiderio",
+  "language": 0,
+  "languageCode": "en",
+  "records": [
+    {
+      "table": "pages",
+      "action": "create",
+      "key": "NEW_typewright_connector_page",
+      "pid": 0,
+      "match": {"pid": 0, "slug": "/ai/typewright-connector", "sys_language_uid": 0},
+      "set": {
+        "slug": "/ai/typewright-connector",
+        "hidden": 0,
+        "nav_hide": 0,
+        "sys_language_uid": 0,
+        "title": "Typewright Connector",
+        "nav_title": "Typewright Connector",
+        "tx_desiderio_h1_sronly": 1,
+        "description": "Follow how Typewright reads the content wizard, sends a request to TYPO3 and creates a draft element through DataHandler.",
+        "abstract": "An interactive diagram of how Typewright creates a TYPO3 content element."
+      }
+    },
+    {
+      "table": "tt_content",
+      "action": "create",
+      "key": "NEW_typewright_connector_intro",
+      "pid": "@NEW_typewright_connector_page",
+      "match": {"pid": "@NEW_typewright_connector_page", "rowDescription": "typewright:connector:intro", "sys_language_uid": 0},
+      "set": {
+        "CType": "desiderio_headerpage",
+        "colPos": 0,
+        "hidden": 0,
+        "sys_language_uid": 0,
+        "rowDescription": "typewright:connector:intro",
+        "header": "How Typewright creates content",
+        "subheadline": "Typewright reads the options from your TYPO3 site. The Connector applies the editor’s permissions and passes the creation request to TYPO3 DataHandler.",
+        "variant": "left"
+      }
+    },
+    {
+      "table": "tt_content",
+      "action": "create",
+      "key": "NEW_typewright_connector_diagram",
+      "pid": "@NEW_typewright_connector_page",
+      "match": {"pid": "@NEW_typewright_connector_page", "rowDescription": "typewright:connector:diagram", "sys_language_uid": 0},
+      "set": {
+        "CType": "sitepackage_typewrightdiagram",
+        "colPos": 0,
+        "hidden": 0,
+        "sys_language_uid": 0,
+        "rowDescription": "typewright:connector:diagram",
+        "header": "Create a content element",
+        "bodytext": "The example uses a draft workspace. The element appears in Typewright after saving and reaches the live site only when published.",
+        "subheader": "Open the Typewright diagram"
+      }
+    },
+    {
+      "table": "tt_content",
+      "action": "create",
+      "key": "NEW_typewright_connector_ai_link",
+      "pid": 0,
+      "match": {"pid": 0, "rowDescription": "typewright:connector:ai-link", "sys_language_uid": 0},
+      "set": {
+        "CType": "desiderio_contenthighlight",
+        "colPos": 0,
+        "hidden": 0,
+        "sys_language_uid": 0,
+        "rowDescription": "typewright:connector:ai-link",
+        "header": "Typewright Connector",
+        "content": "<p>Follow a content element from the Typewright editor through the Connector to a saved TYPO3 draft.</p>",
+        "variant": "bordered",
+        "alignment": "left",
+        "link": "@NEW_typewright_connector_page",
+        "link_text": "See the Typewright Connector flow"
+      }
+    }
+  ]
+}
