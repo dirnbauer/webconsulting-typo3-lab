@@ -24,7 +24,7 @@ declare(strict_types=1);
  * private repository must be decided on, not silently kept or dropped).
  *
  * Never run it on a developer checkout (it rewrites the lock) and never in the
- * Docker build: the image must carry Powermail with its five patches.
+ * Docker build: the image must carry Powermail with its four patches.
  * .dockerignore keeps this file out of the build context.
  *
  * Usage: php Build/Scripts/ci-drop-private-packages.php [--force] [--root=<dir>]

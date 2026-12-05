@@ -17,15 +17,15 @@ content editing, search, forms, APIs and governed agent workflows.
 | PHP | `8.5` minimum |
 | DDEV | `>=1.25.3`, Apache FPM, Mutagen |
 | Database | MariaDB `10.11` |
-| Node.js | `24` inside DDEV |
+| Node.js | `26.12.1` inside DDEV (`.ddev/config.yaml`) |
 | npm | `12.2.1`, pinned for DDEV, CI and production builds |
 | Frontend | Vite `8`, official TYPO3 plugin and asset collector |
 | Search | EXT:solr `14.0.2` against Apache Solr `10.0.0` through `ddev/ddev-typo3-solr` |
-| AI stack (Netresearch) | nr-llm `0.51`, nr-vault `1.10`, AI Chat (nr-mcp-agent `0.39`), Cowriter `3.28`, landing pages, browser AI; see [AI Chat](docs/ai-chat.md) |
-| Forms | Powermail `14.2` and Powermail Conditions `14.0` from in2code's Early Access Packagist (token needed, see below) |
+| AI stack (Netresearch) | nr-llm `0.51`, nr-vault `1.13`, AI Chat (nr-mcp-agent `0.40`), Cowriter `3.28`, landing pages, browser AI; see [AI Chat](docs/ai-chat.md) |
+| Forms | Powermail `14.3` and Powermail Conditions `14.0` from in2code's Early Access Packagist (token needed, see below) |
 | Browser regression | Playwright + axe-core, desktop and mobile Chromium |
 
-The Composer platform is PHP 8.5.12. Run Composer, npm and Vite inside DDEV so
+The Composer platform is PHP 8.5.13, the release production runs. Run Composer, npm and Vite inside DDEV so
 native Node packages are installed for Linux rather than the host platform.
 
 ## Quick start
@@ -223,7 +223,7 @@ ddev check-powermail
 | Patch declarations | the static guard above, as in CI |
 | `composer validate` | composer.json and composer.lock agree |
 | Installed = lock | the installed version and dist reference of both in2code packages equal composer.lock; the lock's URLs carry no credentials |
-| Reinstall | `composer reinstall` from in2code's repository applies all five patches to the pristine archive (cweagans/composer-patches 2 aborts with "No available patcher was able to apply patch", exactly as in the Coolify build), then `dump-autoload` (reinstall drops TYPO3's `autoload-include.php` otherwise), opcache clear and `cache:flush` |
+| Reinstall | `composer reinstall` from in2code's repository applies all four patches to the pristine archive (cweagans/composer-patches 2 aborts with "No available patcher was able to apply patch", exactly as in the Coolify build), then `dump-autoload` (reinstall drops TYPO3's `autoload-include.php` otherwise), opcache clear and `cache:flush` |
 | Patches applied | a scratch copy of each installed package is un-patched in reverse order without fuzz, so the running code contains every patch |
 | Unit tests | the lab's unit tests that touch Powermail, and webcon_jev's unit tests at the commit composer.lock pins, against this `vendor/` |
 | E2E | `Tests/E2E/powermail.spec.js` (Powermail validation, Conditions with Jev routing) and the Powermail page of `frontend.spec.js`, desktop and mobile, against the instance |

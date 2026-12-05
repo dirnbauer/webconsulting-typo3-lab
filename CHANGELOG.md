@@ -4,6 +4,64 @@ All notable changes to Webconsulting TYPO3 Lab are documented in this file.
 
 ## Unreleased
 
+### Form Studio — 2026-12-04
+
+- New extension `webconsulting/webcon-forms` (`packages/webcon_forms`, a path
+  package until its own repository exists): the backend module Content → Form
+  Studio builds Powermail forms with pages, fields, show-and-hide rules as
+  sentences (powermail_cond, with Jev's questions when webcon_jev is
+  installed), a preview with the site's templates and settings per site. The
+  Desiderio site uses its set; forms are created in the folder "Forms"
+  (`webconForms.storagePid`). Specification:
+  `docs/plans/2026-12-04-form-studio-spec.md`.
+
+### Powermail 14.3.0 — 2026-12-04
+
+- `in2code/powermail` 14.3.0 from in2code's Early Access Packagist (was
+  14.2.0; constraint `^14.3`). `in2code/powermail_cond` stays at 14.0.1, still
+  in2code's newest release. 14.3.0 brings opt-in request tokens (off by
+  default), nullable TEXT columns plus `optin_needed`/`optin_completed` on
+  mails (applied by `extension:setup`, no upgrade wizard pending), keeps
+  submitted checkbox and radio values when a form is shown again, and
+  `aria-describedby` only for fields with a description.
+- Patches decided by test on 14.3.0
+  (`docs/reports/2026-12-overhaul/wp3-powermail-14-3.md`): the
+  translated-plugin-form patch is still needed (unpatched, the German,
+  Chinese and Hungarian contact form answer 200 and save nothing) and is
+  rebased; the adwords-constant patch is gone, because 14.3.0 defines the
+  marketing settings in its Main set; the three Conditions patches apply
+  unchanged. Four in2code patches remain; `check-powermail`, the README and
+  the comments that counted five say four.
+
+- TYPO3 stays at 14.3.12, still the newest 14.3 release (security release of
+  2026-11-17). `composer update -W` moved 48 packages and added
+  `sebastian/version-requirement`; among the direct dependencies
+  `netresearch/nr-vault` 1.13.0 (was 1.10.0), `netresearch/nr-mcp-agent`
+  ^0.40 (was ^0.39.3, constraint raised), `friendsoftypo3/visual-editor`
+  1.12.0, `georgringer/news` 14.1.3, `lochmueller/staticfilecache` 16.3.0,
+  `netresearch/t3-cowriter` 3.28.11, `sgalinski/sg-apicore` 3.2.0, PHPStan
+  2.4.0 and PHPUnit 13.5.1; the lower bounds in `composer.json` follow
+  (`composer bump`). Held back: `netresearch/nr-llm` 0.55 and
+  `netresearch/nr-landingpage` 0.10 until skillflow, skillspector,
+  image-workbench and site_package allow nr-llm above 0.51; Symfony 8.2 and
+  Doctrine DBAL 4.6, which TYPO3 14.3 and Content Blocks do not allow yet.
+- Composer platform PHP 8.5.13, the release `Dockerfile.coolify` runs (was
+  8.5.12).
+- npm: Vite 8.4.1, Playwright 1.65.2, axe-core/playwright 4.14.1.
+- Patches decided by test (`docs/reports/2026-12-overhaul/wp2-updates-and-patches.md`):
+  the EXT:solr backend-styles patch is gone (14.0.2 renders the same without
+  it); the nr-vault inventory-lifecycle patch applies to 1.13.0 unchanged and
+  stays; the t3g/blog icons stay; the five in2code patches stay until a newer
+  Early Access release can be installed. The never-applied
+  `patches/tests/netresearch-nr-vault-diagnostics-tests.patch` is removed.
+  The two forks stay: friendlycaptcha upstream has not moved since 2.3.0, and
+  upstream solr_numbered_pagination 1.0.5 lacks the partials the Search set
+  reads.
+- Fork era: `Build/Scripts/mirror-to-gitlab.sh` no longer mirrors the
+  Powermail forks (their GitLab mirrors stay for old builds); the Powermail
+  film's install commands in `Build/Film/data/features.json` name in2code's
+  Early Access repository (the film is not re-rendered yet).
+
 ### Start page "Stage and Wall" — 2026-11-22
 
 - The Desiderio start page (root page, every language) is proposal A "Stage

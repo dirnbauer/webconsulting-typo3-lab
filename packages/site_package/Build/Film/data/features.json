@@ -1826,7 +1826,7 @@
                             "subheadline": "Editors set up fields, steps and receivers in the TYPO3 backend. Every field follows your theme, and Friendly Captcha keeps bots out.",
                             "primaryButton": {
                                 "text": "Get the code",
-                                "link": "https://github.com/dirnbauer/powermail"
+                                "link": "https://github.com/in2code-de/powermail"
                             },
                             "secondaryButton": {
                                 "text": "Try the forms",
@@ -1952,7 +1952,7 @@
                         },
                         "install": {
                             "header": "Install Powermail",
-                            "code": "composer config repositories.powermail vcs https://github.com/dirnbauer/powermail.git\ncomposer config repositories.friendlycaptcha vcs https://github.com/dirnbauer/friendlycaptcha-typo3.git\ncomposer require \"in2code/powermail:~14.0.3.3\" \"studiomitte/friendlycaptcha:~2.3.0.1\"\nvendor/bin/typo3 extension:setup\n# Then add webconsulting/desiderio-powermail to dependencies in config/sites/<site>/config.yaml"
+                            "code": "# Powermail 14 for TYPO3 v14 comes from in2code's Early Access Packagist (token from in2code)\ncomposer config repositories.in2code '{\"type\": \"composer\", \"url\": \"https://in2code.repo.packagist.com/<organisation>/\", \"only\": [\"in2code/powermail\", \"in2code/powermail_cond\"]}'\ncomposer config --global --auth http-basic.in2code.repo.packagist.com token \"$IN2CODE_TOKEN\"\ncomposer config repositories.friendlycaptcha vcs https://github.com/dirnbauer/friendlycaptcha-typo3.git\ncomposer require \"in2code/powermail:^14.2\" \"studiomitte/friendlycaptcha:~2.3.0.4\"\nvendor/bin/typo3 extension:setup\n# Then add webconsulting/desiderio-powermail to dependencies in config/sites/<site>/config.yaml"
                         },
                         "credits": {
                             "names": [

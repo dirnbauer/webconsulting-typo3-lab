@@ -59,7 +59,7 @@ jobs:
           printf '%s\n' "$GITLAB_EXTENSIONS_READ_KEY" > ~/.ssh/id_ed25519
           chmod 600 ~/.ssh/id_ed25519
 
-      # The one check of the five Powermail patches GitHub can make without
+      # The one check of the four Powermail patches GitHub can make without
       # the in2code code: each declared patch exists, is locked with its sha256
       # in patches.lock.json, and is a well-formed diff. It must run before the
       # drop below removes their declarations.
@@ -71,7 +71,7 @@ jobs:
       # IN2CODE_PACKAGIST_TOKEN) and on the developer's machine; GitHub has no
       # copy. This job therefore drops the two packages, their repository and
       # their patches from the runner's throw-away checkout and checks
-      # everything else. Whether the five patches still apply, the in2code
+      # everything else. Whether the four patches still apply, the in2code
       # audit and the Powermail tests are checked by `ddev check-powermail`
       # before each merge and by the Coolify image build
       # (docs/coolify-deployment.md).

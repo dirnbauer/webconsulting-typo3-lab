@@ -25,9 +25,10 @@ digest in `Dockerfile.coolify`. Keep any Coolify `PHP_BASE_IMAGE` override
 aligned with that tested reference. Coolify itself uses its official vendor
 image.
 
-The project's PHP minimum is 8.5 and its Composer platform is 8.5.12;
-the production dependencies are also checked against the real 8.5.12 runtime.
-CI runs on PHP 8.5.12. The MariaDB pin matches the 11.8.9 image already running
+The project's PHP minimum is 8.5 and its Composer platform is 8.5.13, the
+release production runs (raised from 8.5.12 on 2026-12-04; never set it above
+the `PHP_BASE_IMAGE` of `Dockerfile.coolify`). CI still runs on PHP 8.5.12
+(`.github/workflows/quality.yml`). The MariaDB pin matches the 11.8.9 image already running
 on the server, preserving that update during future deployments.
 
 ### Powermail 14 from in2code's Early Access Packagist
@@ -71,7 +72,7 @@ cweagans/composer-patches computes), no patch file in `patches/` is undeclared,
 and every patch is a well-formed unified diff (relative paths inside the
 package, hunk line counts that match their headers).
 
-So CI does not cover: that the two packages install, that the five Powermail
+So CI does not cover: that the two packages install, that the four Powermail
 patches still apply to their code, `composer audit` for those two, and the
 Powermail unit and E2E tests against the real packages. Two places do:
 
@@ -359,16 +360,16 @@ history is unproven, and epoch-1 signatures do not authenticate every field.
 
 The patches are locked by SHA256 in `patches.lock.json` and applied by the
 existing Composer Patches plugin during a fresh image build. They write no
-audit rows, secrets, keys, permissions or schema. The companion regression
-patch is `patches/tests/netresearch-nr-vault-diagnostics-tests.patch`; reproduce
-it in a clean nr-vault 1.1.0 test checkout after applying both runtime patches.
-(Since nr-vault 1.10.0, 2026-11-20, the bounded-audit fix is upstream and only
-the inventory-lifecycle patch remains; the test patch documents the 1.1.0
-state.)
-The four test files cover bounded links and epoch transitions, successful and
-failed deletions, re-created credentials, and a synthetic mixed-epoch migration
-that preserves secret rows. Remove a runtime patch only after an upstream
-release contains the same fix and a fresh install passes the checks.
+audit rows, secrets, keys, permissions or schema. Since nr-vault 1.10.0
+(2026-11-20) the bounded-audit fix is upstream and only the inventory-lifecycle
+patch remains; on 2026-12-04 it was rebased onto 1.13.0 unchanged (upstream did
+not touch `InventoryConsistencyCheck.php` between 1.10.0 and 1.13.0) and
+checked with `vendor/bin/typo3 vault:doctor`. The former companion regression
+patch `patches/tests/netresearch-nr-vault-diagnostics-tests.patch` documented
+the 1.1.0 state, no longer applied to 1.13.0 and was removed
+(`docs/reports/2026-12-overhaul/wp2-updates-and-patches.md`). Remove the runtime
+patch only after an upstream release contains the same fix and a fresh install
+passes the check.
 
 Full audit-history verification requires an existing authorized reviewer with
 `audit.view`; the configured technical provisioner has no such grant. The

@@ -1,34 +1,12 @@
 {
-    "_hash": "668954f0111507f6d4da64a6d82932c93f97110fde4942cdfec1438774e33530",
+    "_hash": "2026d1f2296e7746d08658a96efc36804266c7caba8c023ff35c83aa17927e24",
     "patches": {
-        "apache-solr-for-typo3/solr": [
-            {
-                "package": "apache-solr-for-typo3/solr",
-                "description": "Align legacy backend styles with TYPO3 v14 design tokens",
-                "url": "patches/apache-solr-for-typo3-solr-typo3-v14-backend-styles.patch",
-                "sha256": "f8aea3239d52ef46163739c0997acf3cbec936cae3ef5b2f12fe37311bed5490",
-                "depth": 1,
-                "extra": {
-                    "provenance": "root"
-                }
-            }
-        ],
         "in2code/powermail": [
             {
                 "package": "in2code/powermail",
                 "description": "Accept the default-language form of a translated plugin",
                 "url": "patches/in2code-powermail-translated-plugin-form.patch",
-                "sha256": "f59abf173bfaff9f67a138441efb973a9def666d71140f059234811d8c6dda19",
-                "depth": 1,
-                "extra": {
-                    "provenance": "root"
-                }
-            },
-            {
-                "package": "in2code/powermail",
-                "description": "Render the Google Ads snippet only when the Marketing set enables it",
-                "url": "patches/in2code-powermail-adwords-constant.patch",
-                "sha256": "52f9981737f8963ae3f5ed8da3d741492f4e66739ffcae7d8f66afdae01fbd23",
+                "sha256": "d930c6a932881d7c24ff6c1ff7147d158b918b8a6e288ca2f233af3f42e151c9",
                 "depth": 1,
                 "extra": {
                     "provenance": "root"

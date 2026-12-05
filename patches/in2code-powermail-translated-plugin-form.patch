@@ -1,16 +1,16 @@
 diff --git a/Classes/Controller/FormController.php b/Classes/Controller/FormController.php
 --- a/Classes/Controller/FormController.php
 +++ b/Classes/Controller/FormController.php
-@@ -52,6 +52,8 @@
+@@ -54,6 +54,8 @@
  use Throwable;
  use TYPO3\CMS\Core\Configuration\Exception\ExtensionConfigurationExtensionNotConfiguredException;
  use TYPO3\CMS\Core\Configuration\Exception\ExtensionConfigurationPathDoesNotExistException;
 +use TYPO3\CMS\Core\Database\Connection;
 +use TYPO3\CMS\Core\Database\ConnectionPool;
  use TYPO3\CMS\Core\Mail\MailerInterface;
+ use TYPO3\CMS\Core\Security\RequestToken;
  use TYPO3\CMS\Core\Type\ContextualFeedbackSeverity;
- use TYPO3\CMS\Core\Utility\ArrayUtility;
-@@ -518,7 +520,10 @@
+@@ -581,7 +583,10 @@
              }
  
              $formsToContent = GeneralUtility::intExplode(',', ($this->settings['main']['form'] ?? ''));
@@ -22,10 +22,11 @@ diff --git a/Classes/Controller/FormController.php b/Classes/Controller/FormCont
                  return true;
              }
          }
-@@ -526,6 +531,45 @@
+@@ -615,6 +620,45 @@
+         return false;
      }
  
-     /**
++    /**
 +     * The default-language forms that the given form records translate.
 +     *
 +     * A translated plugin names its form by the uid of the translation, but the form it renders -
@@ -64,11 +65,10 @@ diff --git a/Classes/Controller/FormController.php b/Classes/Controller/FormCont
 +        return $uids;
 +    }
 +
-+    /**
+     /**
       * Forward to formAction if no mail param given
       */
-     protected function isMailParamEmpty(): bool
-@@ -547,7 +591,10 @@
+@@ -637,7 +681,10 @@
              return true;
          }
          $formsToContent = GeneralUtility::intExplode(',', $this->settings['main']['form']);

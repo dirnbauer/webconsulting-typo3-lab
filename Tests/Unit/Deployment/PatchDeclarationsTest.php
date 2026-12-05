@@ -11,7 +11,7 @@ use Webconsulting\Lab\Build\PatchDeclarations;
 /**
  * The static patch guard (Build/Scripts/check-patch-declarations.php) runs in
  * GitHub CI before the Powermail packages are dropped, so it is the only CI
- * check that sees the five in2code patches at all. It needs no package code.
+ * check that sees the four in2code patches at all. It needs no package code.
  */
 final class PatchDeclarationsTest extends TestCase
 {

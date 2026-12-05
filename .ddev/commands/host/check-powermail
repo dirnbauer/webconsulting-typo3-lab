@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 
-## Description: Prove Powermail before a merge: lock, reinstall with the five patches, audit, unit + E2E tests, no token left (CI cannot: no in2code token there)
+## Description: Prove Powermail before a merge: lock, reinstall with the four patches, audit, unit + E2E tests, no token left (CI cannot: no in2code token there)
 ## Usage: check-powermail [--no-reinstall] [--no-e2e] [--full-token-scan]
 ## Example: "ddev check-powermail" | "ddev check-powermail --no-e2e"
 

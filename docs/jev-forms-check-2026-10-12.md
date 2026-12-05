@@ -2,6 +2,8 @@
 
 Target: <https://typo3-lab.webconsulting.at/desiderio-powermail-lab/>
 
+> Note of 2026-12-04: since 2026-11-20 Powermail and Powermail Conditions come from in2code's Early Access Packagist (Powermail 14.2.0, Conditions 14.0.1), no longer from our forks named below. This record is left as it was written.
+
 ## Result
 
 All five Jev examples completed synthetic browser submissions. Their conditional branches also matched the configured rules. Production uses `MAIL/transport = mbox`: messages and acknowledgements are retained on the server, not delivered externally. The recipient displayed by the demo is the selected route, not evidence of external delivery.
