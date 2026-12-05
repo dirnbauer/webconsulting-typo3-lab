@@ -41,9 +41,11 @@ requires written consent from Netresearch before public rollout.
 
 ## Screenshots
 
-`image-slots.json` lists the seven screenshots used by the page. They were
-captured in the Lab and show Cowriter, the backend agent, a landing-page
-draft, nr-llm configurations and usage, an approval card and a tool trace.
+`image-slots.json` lists the six screenshots used by the page. They were
+captured in the Lab and show Cowriter, the backend agent, nr-llm
+configurations and usage, an approval card and a tool trace. The section
+"From briefing to page draft" (slide 8, nr-landingpage) was removed with the
+extension on 2026-12-05; its module stays in the talk's text and sources.
 Source images live at
 `packages/site_package/Resources/Public/Images/NetresearchTalk/`. Keep the
 file name when replacing a screenshot. The seeder compares the file with its

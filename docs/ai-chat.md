@@ -66,7 +66,7 @@ fields that differ.
 | Reading tools | As nr-llm ships them (nearly all on), plus `ask_choice`, `highlight_record` and `check_page_metadata`. The `*_raw` readers and `send_fal_file` stay off |
 | Writing tools | Only the editorial writers typo3-demo enables (drafts, metadata, alternative texts, file references, translations, moves, publish, delete, copy, redirects, cache, `fetch_external_url`), and each only while nr-llm still makes every call wait for approval. Any other writer is switched off. List: `packages/site_package/Classes/AiStack/ToolPolicy.php` |
 | Tool groups | The group of every tool that should be on is switched on |
-| Backend group `main` | Modules `netresearch_ai`, `nr_mcp_agent_chat`, `cowriter_status`, `nr_landingpage`, `nr_landingpage_workspace` and the option `tx_nrmcpagent:approve_own_changes` (approve the chat's changes in your own conversation), added to what the group has |
+| Backend group `main` | Modules `netresearch_ai`, `nr_mcp_agent_chat`, `cowriter_status` and the option `tx_nrmcpagent:approve_own_changes` (approve the chat's changes in your own conversation), added to what the group has |
 | `settings.php` | `EXTENSIONS/nr_mcp_agent/llmTaskUid` = uid of the task `backend-ai-chat` |
 
 Groups are not managed in code in this lab, and the seed never creates one.
@@ -95,8 +95,8 @@ container start.
 
 ## German wording: "Sie"
 
-The lab's German copy addresses the reader with "Sie". nr-mcp-agent, nr-llm
-and nr-landingpage ship German labels with "du" ("Wartet auf deine Freigabe",
+The lab's German copy addresses the reader with "Sie". nr-mcp-agent and nr-llm
+ship German labels with "du" ("Wartet auf deine Freigabe",
 "Wähle eine Seite …"). `site_package` overrides exactly those units with
 TYPO3's label overrides (`$GLOBALS['TYPO3_CONF_VARS']['LANG']['resourceOverrides']`,
 the v14 name of `locallangXMLOverride`), by file and by translation domain:

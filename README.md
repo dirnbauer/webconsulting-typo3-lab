@@ -21,7 +21,7 @@ content editing, search, forms, APIs and governed agent workflows.
 | npm | `12.2.1`, pinned for DDEV, CI and production builds |
 | Frontend | Vite `8`, official TYPO3 plugin and asset collector |
 | Search | EXT:solr `14.0.2` against Apache Solr `10.0.0` through `ddev/ddev-typo3-solr` |
-| AI stack (Netresearch) | nr-llm `0.51`, nr-vault `1.13`, AI Chat (nr-mcp-agent `0.40`), Cowriter `3.28`, landing pages, browser AI; see [AI Chat](docs/ai-chat.md) |
+| AI stack (Netresearch) | nr-llm `0.55`, nr-vault `1.13`, AI Chat (nr-mcp-agent `0.40`), Cowriter `3.28`, browser AI; see [AI Chat](docs/ai-chat.md) |
 | Forms | Powermail `14.3` and Powermail Conditions `14.0` from in2code's Early Access Packagist (token needed, see below) |
 | Browser regression | Playwright + axe-core, desktop and mobile Chromium |
 

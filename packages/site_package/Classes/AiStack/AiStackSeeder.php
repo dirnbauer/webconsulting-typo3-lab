@@ -57,8 +57,6 @@ final readonly class AiStackSeeder
         'netresearch_ai',
         'nr_mcp_agent_chat',
         'cowriter_status',
-        'nr_landingpage',
-        'nr_landingpage_workspace',
     ];
 
     /**

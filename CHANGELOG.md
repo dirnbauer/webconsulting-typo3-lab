@@ -4,6 +4,25 @@ All notable changes to Webconsulting TYPO3 Lab are documented in this file.
 
 ## Unreleased
 
+### nr-llm 0.55, nr-landingpage removed — 2026-12-05
+
+- `netresearch/nr-llm` 0.55.2 (was 0.51.1), with `open-telemetry/api` 1.13.0
+  and `open-telemetry/context` 1.7.0, which it now requires (nothing is emitted
+  without an OpenTelemetry SDK). The lab and site_package require
+  `>=0.51.1 <2.0`, so later nr-llm releases come with a plain update.
+  Skillflow 1.10.2, Skillspector 1.2.5 and Image Workbench 0.3.5, released for
+  it, are installed. No schema change, no new upgrade wizard; every nr-llm
+  class the lab uses is unchanged.
+- `netresearch/nr-landingpage` is removed with its content: the backend
+  modules "Landing Pages" and "Content Workspace", the four shipped templates,
+  the group `main`'s access to both modules, its site set and settings, the
+  German label override, and the talk section "From briefing to page draft"
+  with its screenshot on /ai/netresearch-talk (en, de, zh, hu). Its six empty
+  tables and six columns on `pages` were dropped locally with
+  `ddev lab-db-cleanup --execute --step=schema`; production still has the
+  content and the schema
+  (`docs/reports/2026-12-overhaul/wp2c-landingpage-removal-nr-llm-055.md`).
+
 ### A reseed writes no history, translation diff sources emptied locally — 2026-12-05
 
 - `ddev lab-update` runs its seeders with

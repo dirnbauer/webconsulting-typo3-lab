@@ -495,39 +495,6 @@
     {
       "table": "tt_content",
       "action": "create",
-      "key": "NEW_nrtalk_possibilities_s08_backend",
-      "pid": "@NEW_nrtalk_page",
-      "match": {
-        "pid": "@NEW_nrtalk_page",
-        "rowDescription": "nrtalk:possibilities:s08_backend",
-        "sys_language_uid": 0
-      },
-      "set": {
-        "CType": "desiderio_textmedia",
-        "colPos": 0,
-        "hidden": 0,
-        "sys_language_uid": 0,
-        "rowDescription": "nrtalk:possibilities:s08_backend",
-        "header": "From briefing to page draft",
-        "content": "<h3>In the backend</h3><p>The generated page fields remain editable in the backend.</p>",
-        "shadcn_layout": "media-right",
-        "media_rounded": 1
-      },
-      "files": {
-        "media": [
-          {
-            "source": "EXT:site_package/Resources/Public/Images/NetresearchTalk/landingpage-backend.png",
-            "folder": "1:/user_upload/netresearch-talk/",
-            "alternative": "Page fields of a draft that Landingpage generated in this lab",
-            "title": "",
-            "description": "Our screenshot from this lab’s installation of the same extension."
-          }
-        ]
-      }
-    },
-    {
-      "table": "tt_content",
-      "action": "create",
       "key": "NEW_nrtalk_article_questions_before_you_start",
       "pid": "@NEW_nrtalk_page",
       "match": {

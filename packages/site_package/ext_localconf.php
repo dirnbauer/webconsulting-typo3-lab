@@ -111,9 +111,9 @@ $GLOBALS['TYPO3_CONF_VARS']['LANG']['resourceOverrides']['de']['EXT:backend/Reso
 $GLOBALS['TYPO3_CONF_VARS']['LANG']['resourceOverrides']['de']['EXT:seo/Resources/Private/Language/db.xlf'][]
     = 'EXT:site_package/Resources/Private/Language/Overrides/de.seo_db.xlf';
 
-// German labels of the Netresearch AI stack (chat, dashboard widgets, nr-llm,
-// Landingpage) in the "Sie" form: the shipped ones say "du". The list and
-// the reasons are in Translation\FormalGermanLabels.
+// German labels of the Netresearch AI stack (chat, dashboard widgets, nr-llm)
+// in the "Sie" form: the shipped ones say "du". The list and the reasons are
+// in Translation\FormalGermanLabels.
 foreach (\Webconsulting\SitePackage\Translation\FormalGermanLabels::registrations() as $formalLabelKey => $formalLabelFiles) {
     foreach ($formalLabelFiles as $formalLabelFile) {
         $GLOBALS['TYPO3_CONF_VARS']['LANG']['resourceOverrides']['de'][$formalLabelKey][] = $formalLabelFile;
