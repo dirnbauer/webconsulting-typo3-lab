@@ -83,7 +83,8 @@ final class RestoreFeatureHeadingsCommand extends Command
             $io->error('No CLI backend user is available. No records changed.');
             return Command::FAILURE;
         }
-        $backendUser->setWorkspace(0);
+        // In this process only: setWorkspace() would also store it on the shared command-line user, which every other command-line process starts in.
+        $backendUser->setTemporaryWorkspace(0);
         $handler = GeneralUtility::makeInstance(DataHandler::class);
         $handler->start(['pages' => $data], [], $backendUser);
         $handler->process_datamap();

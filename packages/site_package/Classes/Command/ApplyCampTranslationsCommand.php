@@ -92,7 +92,8 @@ final class ApplyCampTranslationsCommand extends Command
             return Command::FAILURE;
         }
         // Explicitly live; DataHandler would otherwise inherit the CLI user's workspace.
-        $backendUser->setWorkspace(0);
+        // In this process only: setWorkspace() would also store it on the shared command-line user, which every other command-line process starts in.
+        $backendUser->setTemporaryWorkspace(0);
 
         foreach ($this->items($payload['elements'] ?? null) as $item) {
             $element = $this->fields($item);

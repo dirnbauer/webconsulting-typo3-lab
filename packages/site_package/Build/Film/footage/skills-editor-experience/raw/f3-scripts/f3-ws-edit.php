@@ -12,7 +12,8 @@ SystemEnvironmentBuilder::run(0, SystemEnvironmentBuilder::REQUESTTYPE_CLI);
 Bootstrap::init($loader);
 Bootstrap::initializeBackendUser(CommandLineUserAuthentication::class);
 Bootstrap::initializeBackendAuthentication();
-$GLOBALS['BE_USER']->setWorkspace(1);
+// In this process only; setWorkspace() would store it on the shared command-line user.
+$GLOBALS['BE_USER']->setTemporaryWorkspace(1);
 $dh = GeneralUtility::makeInstance(DataHandler::class);
 $dh->start(['tt_content' => [1 => ['header' => 'Launch day: the new website is live']]], []);
 $dh->process_datamap();

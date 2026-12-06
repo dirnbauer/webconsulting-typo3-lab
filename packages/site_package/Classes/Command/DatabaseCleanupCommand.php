@@ -14,6 +14,7 @@ use Symfony\Component\Console\Output\OutputInterface;
 use Symfony\Component\Console\Style\SymfonyStyle;
 use TYPO3\CMS\Core\Cache\CacheManager;
 use TYPO3\CMS\Core\Core\ApplicationContext;
+use TYPO3\CMS\Core\Authentication\BackendUserAuthentication;
 use TYPO3\CMS\Core\Core\Bootstrap;
 use TYPO3\CMS\Core\Core\Environment;
 use TYPO3\CMS\Core\Database\ConnectionPool;
@@ -254,8 +255,10 @@ final class DatabaseCleanupCommand extends Command
 
         $this->report = new CleanupReport($this->io);
         $this->planner = new CleanupPlanner($this->connectionPool);
+        $storedWorkspace = $this->storedCliWorkspace();
         if ($this->execute) {
             Bootstrap::initializeBackendAuthentication();
+            $this->workInLive();
         }
 
         $report = $this->report;
@@ -272,6 +275,15 @@ final class DatabaseCleanupCommand extends Command
         ));
         if (!in_array('schema', $steps, true)) {
             $report->text('Step d schema is not part of this run (it runs only when named: --step=schema).');
+        }
+        if ($storedWorkspace !== 0) {
+            $report->warning(sprintf(
+                'The command-line user (_cli_) is stored in workspace %d (be_users.workspace_id), left there by another process. '
+                . 'This run works in live regardless and does not change the user; but every other command-line process started now writes drafts into workspace %d. '
+                . 'Find the process that switched it; reset it once nothing else runs: UPDATE be_users SET workspace_id = 0 WHERE username = \'_cli_\'.',
+                $storedWorkspace,
+                $storedWorkspace,
+            ));
         }
 
         $current = null;
@@ -314,6 +326,42 @@ final class DatabaseCleanupCommand extends Command
         }
 
         return $this->problems > 0 ? Command::FAILURE : Command::SUCCESS;
+    }
+
+    /**
+     * The workspace the shared command-line user is stored in (be_users.workspace_id
+     * of _cli_), read without touching it: what every command-line process
+     * that logs in now starts in.
+     */
+    private function storedCliWorkspace(): int
+    {
+        try {
+            $value = $this->connectionPool->getConnectionForTable('be_users')
+                ->select(['workspace_id'], 'be_users', ['username' => '_cli_', 'deleted' => 0])->fetchOne();
+        } catch (\Throwable) {
+            return 0;
+        }
+
+        return is_numeric($value) ? (int)$value : 0;
+    }
+
+    /**
+     * The cleanup works in live, in this process only. TYPO3's login puts the
+     * command-line user into the workspace its record names (workspaceInit()
+     * -> setWorkspace(), which also writes the record when it changes it);
+     * when another process left _cli_ in a workspace, DataHandler would turn
+     * every removal into nothing (lab, 2026-12-06 05:41: 12,517 rows "left in
+     * place"). setTemporaryWorkspace() changes only this process's user
+     * object; nothing about the shared user is written, so neither a crash nor
+     * a kill can leave it anywhere. Versions are discarded in their own
+     * workspace the same way (QuietDataHandler::discardVersion()).
+     */
+    private function workInLive(): void
+    {
+        $backendUser = $GLOBALS['BE_USER'] ?? null;
+        if ($backendUser instanceof BackendUserAuthentication && (int)$backendUser->workspace !== 0 && !$backendUser->setTemporaryWorkspace(0)) {
+            throw new \RuntimeException('The command-line user cannot work in live; nothing was changed.', 1765000001);
+        }
     }
 
     /**

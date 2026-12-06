@@ -12,9 +12,10 @@ SystemEnvironmentBuilder::run(0, SystemEnvironmentBuilder::REQUESTTYPE_CLI);
 Bootstrap::init($loader);
 Bootstrap::initializeBackendUser(CommandLineUserAuthentication::class);
 Bootstrap::initializeBackendAuthentication();
-$GLOBALS['BE_USER']->setWorkspace(1);
+// In this process only; setWorkspace() would store it on the shared command-line user.
+$GLOBALS['BE_USER']->setTemporaryWorkspace(1);
 $dh = GeneralUtility::makeInstance(DataHandler::class);
 $dh->start([], ['pages' => [2 => ['version' => ['action' => 'clearWSID']]], 'tt_content' => [2 => ['version' => ['action' => 'setStage', 'stageId' => -10, 'comment' => 'Reviewed, ready for the launch']]]]);
 $dh->process_cmdmap();
-$GLOBALS['BE_USER']->setWorkspace(0);
+$GLOBALS['BE_USER']->setTemporaryWorkspace(0);
 echo json_encode(['errors' => $dh->errorLog]), PHP_EOL;

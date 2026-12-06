@@ -31,6 +31,7 @@ What stays switched off on production until the owner says otherwise:
 | 6 | **A rehearsal on a copy of the production dump** before the go (review finding 4, recommended): the go is then given on the numbers of a real `--execute`. It copies production data (Powermail mails: personal data) to the machine that runs it. | Recommended; needs the owner's approval (section 3). |
 | 4a | (rehearsal) **Deleted blog posts with a category stay.** The blog's `sys_category.posts` lists pages through `sys_category_record_mm` without declaring itself a mirror (`MM_opposite_field`), so the cleanup treats it as an owning relation: every deleted blog post page that still has a live category is kept, forever. On production: 20 deleted post pages (the content on them goes). | They stay; a fix in `RelationMap::references()` (treat a `group`/`select` MM field with `MM_match_fields.fieldname` naming the other side's field as a mirror) is needed before they can go. |
 | 4b | (rehearsal) **Visitor-written rows that go:** deleted blog comments (12 on production), deleted backend users and groups (2 and 1), deleted redirects (5). | Expected; say so in the go. |
+| 4c | (WP23 round 3) **Nothing else runs on the command line during the cleanup** — no deploy, seeder, data script or scheduler run — until the code of 2026-12-06 (round 3) is deployed. Every command-line process logs in as the shared `_cli_` user and starts in the workspace stored on it (`be_users.workspace_id`); code that switches with `setWorkspace()` stores its workspace there. In the lab on 2026-12-06 a process left `_cli_` in workspace 4 from 05:41 to 06:00: a film seeder wrote 64 drafts there instead of live, and the cleanup that started at 05:41 removed nothing (all 12,517 rows "left in place"). Since round 3 the cleanup works in live in its own process whatever is stored, never writes the user, and warns when `_cli_` is stored in a workspace; the lab's commands switch with `setTemporaryWorkspace()`. | Check before and after (section 0 baseline, `check`): `_cli_` stored in workspace 0, no "User changed workspace" log row during the run. |
 | 7 | **The first `--execute` logs in as `_cli_`** and TYPO3 writes that user's `uc` and `user_settings` on its first login. If `_cli_` does not exist yet, TYPO3 creates it (one `be_users` row). A full reference-index rebuild writes one `sys_registry` row (`core:sys_refindex_lastUpdate`). Nothing else outside the cleanup's own removals changes. | Expected. |
 
 ## 0. Before you start
@@ -42,6 +43,7 @@ WEB=$(docker ps --filter label=at.webconsulting.stack=typo3-lab --filter label=c
 DB=$(docker ps --filter label=at.webconsulting.stack=typo3-lab --filter label=com.docker.compose.service=database --format '{{.Names}}')
 echo "web=$WEB database=$DB"            # exactly one name each, otherwise stop
 STAMP=$(date +%Y%m%d-%H%M%S)
+START=$(date +%s)                        # (round 3) for the workspace check in check()
 BK=/var/backups/typo3-lab/db-cleanup-$STAMP
 install -d -m 0700 "$BK"
 t3() { docker exec -u www-data "$WEB" vendor/bin/typo3 "$@"; }
@@ -74,6 +76,9 @@ Baselines (keep the output, it is compared at the end):
   sql "SELECT 'live pages', COUNT(*) FROM pages WHERE deleted = 0; SELECT 'live tt_content', COUNT(*) FROM tt_content WHERE deleted = 0"
   sql "SELECT 'mails', COUNT(*) FROM tx_powermail_domain_model_mail WHERE deleted = 0; SELECT 'answers', COUNT(*) FROM tx_powermail_domain_model_answer WHERE deleted = 0"
   sql "SELECT 'workspaces', uid, title, deleted FROM sys_workspace"
+  # (round 3) the shared command-line user must sit in live: 0; and no backend user stored in a workspace unexpectedly
+  sql "SELECT 'stored workspace of _cli_', workspace_id FROM be_users WHERE username = '_cli_'"
+  sql "SELECT 'backend users stored in a workspace', COUNT(*) FROM be_users WHERE workspace_id <> 0 AND deleted = 0"
 } | tee "$BK/baseline.txt"
 ```
 
@@ -180,7 +185,7 @@ step b and named in step a's report ("Left to step b").
 
 Every step runs **detached** from the SSH session (`docker exec -d`): a dropped connection does not stop it.
 `run` waits for the step's exit file; if the SSH session drops while it waits, reconnect, define the functions
-again with the same `STAMP` and call `wait_for <step>`.
+again with the same `STAMP` and `START` and call `wait_for <step>`.
 
 ```bash
 run() {   # run <step> [option]: one step, detached, its own report, log and exit file
@@ -197,6 +202,9 @@ check() {
   sql "SELECT 'mails without form', COUNT(*) FROM tx_powermail_domain_model_mail m LEFT JOIN tx_powermail_domain_model_form f ON f.uid = m.form WHERE m.form > 0 AND f.uid IS NULL"
   sql "SELECT 'sys_history', COUNT(*) FROM sys_history; SELECT 'sys_log', COUNT(*) FROM sys_log"
   sql "SELECT 'mails', COUNT(*) FROM tx_powermail_domain_model_mail WHERE deleted = 0; SELECT 'answers', COUNT(*) FROM tx_powermail_domain_model_answer WHERE deleted = 0"
+  # (round 3) must print 0, and no row after it: nobody moved the shared command-line user into a workspace
+  sql "SELECT 'stored workspace of _cli_', workspace_id FROM be_users WHERE username = '_cli_'"
+  sql "SELECT 'workspace switches since the start', FROM_UNIXTIME(tstamp), userid, log_data FROM sys_log WHERE details LIKE 'User changed workspace%' AND tstamp >= $START"
 }
 
 run deleted;    check     # a: DataHandler, row by row; the long one (see the durations below)

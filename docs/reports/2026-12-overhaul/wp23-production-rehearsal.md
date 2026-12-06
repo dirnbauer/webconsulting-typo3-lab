@@ -449,3 +449,74 @@ detached, about 1 h 10 min in all, every step exit 0 on production's data.
 and `--check` (queue against documents per core, exit 1 on failed or pending items or empty cores). Measured on
 the lab's Solr: **1,386 s (23 min)** for 445 items, nothing failed or pending; site 505 alone 1,126 s. The
 push step's three paths were tested with a stand-in for `ssh`.
+
+---
+
+# Round 3 (2026-12-06): the shared command-line user's workspace
+
+## What happened, from the lab's own log
+
+`setWorkspace()` writes a `sys_log` row "User changed workspace" whenever it stores a workspace on a user.
+For `_cli_` (user 2): **05:41:05 → workspace 4**, **06:00:30 → 0**. At 05:41:05 the same second shows 4 logged
+hard deletes in workspace 4 (a discard by a DataHandler **with** logging). The cleanup's own DataHandler logs
+nothing (`enableLogging = false`), and its report (`var/db-cleanup/20261206-054110-execute.md`) was started for
+05:41:10 and says "Started 05:41:14". So the switch came from another command-line process that discarded drafts
+in workspace 4 with the persisting `setWorkspace()` and did not switch back; which one, the log does not name
+(no request id on command-line rows). The cleanup that logged in right after **inherited** workspace 4 from the
+stored record (TYPO3's login: `workspaceInit()` → `setWorkspace(stored)`) and removed nothing: its report lists
+"DataHandler left 11,224 of 11,224 tt_content row(s) in place" and the same for every table (12,517 rows); it
+created no delete placeholder either (checked: no `t3ver_state = 2` row in any workspace). The film seeder at
+05:48 inherited it the same way (64 drafts, removed by the worker). The reset at 06:00:30 fits a command that calls
+`setWorkspace(0)` (the seeder's second run). An earlier episode: 2026-12-05 21:08:55 → workspace 1, 21:16:34 → 0,
+by a process that made the WP22 draft page `/ai/skillflow-review-draft-wp22` in workspace 1.
+
+The rehearsals did not show it because nothing else ran beside them, and because the cleanup itself never
+stored a workspace: it discards with `setTemporaryWorkspace()` (in memory). Its weakness was the other way round:
+it took whatever workspace the shared user was stored in.
+
+## The correction
+
+- `DatabaseCleanupCommand`: right after logging in, `setTemporaryWorkspace(0)` for its own process when the login
+  put it anywhere else; the cleanup always works in live and discards versions inside their workspace in memory
+  only. It reads the stored workspace of `_cli_` and, when it is not 0, warns in the report (who must look,
+  how to reset) — it never writes the user, not even to repair it.
+- Every persisting switch in the lab's own code now switches in memory (`setTemporaryWorkspace()`):
+  `ApplyDownloadsPageCommand` (the only one that stored a **draft** workspace: `discardDrafts()` entered each
+  draft's workspace with `setWorkspace($workspaceId)` and returned early on a failed read-back, leaving `_cli_`
+  there), `ContentApplyCommand`, `ContentTranslateCommand`, `ApplyCampTranslationsCommand`,
+  `ApplyStageWallCommand`, `RestoreFeatureHeadingsCommand` (all `setWorkspace(0)`, which stored 0 and so reset
+  whatever another process had chosen), `Build/Scripts/localize-jev-forms.php`, and the film scripts
+  `Build/Film/footage/skills-editor-experience/raw/f3-scripts/f3-ws-edit.php` (stored workspace 1 and never
+  switched back) and `f3-ws-tidy.php`.
+- Owner's package Desiderio (`packages/desiderio`, own repository): `SyncThemeTranslationsCommand`
+  `setWorkspace(0)` → `setTemporaryWorkspace(0)`, with `Tests/Unit/NoStoredWorkspaceSwitchTest.php`.
+- Left as it is, listed: `Build/Film/footage/redaktion/workspace-change.php` stores workspace 20 for a **named film
+  editor** on purpose (the filmed backend opens there); it never touches `_cli_`. Third-party packages
+  (`hn/typo3-mcp-server`, `netresearch/nr-mcp-agent`, `netresearch/nr-llm`, `webconsulting/typo3-abilities`,
+  `docx-editor`) only switch in memory; the core's own `WorkspacesAjaxController` and `multisite-belogin` store
+  it for web logins, as intended.
+
+Tests:
+
+| Test | What it proves | On the committed code |
+|---|---|---|
+| `CliWorkspaceTest::…WhileTheCleanupDiscardsInAWorkspaceASecondProcessStartsInLive` | a hook inside the core's discard sees the cleanup's own user in workspace 1, the stored `_cli_` in 0, and a second command-line login (`CommandLineUserAuthentication::authenticate()`) in 0 | passes (the cleanup never stored it) |
+| `…AKillInTheMiddleOfTheDiscardLeavesTheUserInLive` | the hook throws during the discard: stored 0, a new login 0 | passes |
+| `…AUserLeftInAWorkspaceByAnotherProcessDoesNotStopTheCleanup` | `_cli_` stored in workspace 1: the cleanup still removes in live (no delete placeholder), warns, leaves the stored value alone | **fails** (exit 1, row left) |
+| `Tests/Unit/Command/NoStoredWorkspaceSwitchTest` (site package: `Classes`, `Build/Scripts`, the f3 film scripts) | no `setWorkspace()` call | **fails** (7 calls in `Classes`, 1 in `Build/Scripts`, 3 in the f3 scripts) |
+| Desiderio `Tests/Unit/NoStoredWorkspaceSwitchTest` | no `setWorkspace()` call in `Classes` | **fails** (1 call) |
+
+Suites: site package functional 43 green, unit 590 green; Desiderio unit 1,598 green; PHPStan clean on the
+changed files. The cleanup itself was not run in the lab (functional test databases only).
+
+## The lab now (read only, 2026-12-06 ~07:00)
+
+- Backend users: 6, **none stored in a workspace**; `_cli_` in 0.
+- Drafts (rows with `t3ver_wsid <> 0`), all tables: workspace 1 — `stats_stats` 12 (2026-07-12),
+  `feature_checklist_items` 1 (07-19), `desiderio_icon_card_link` 1 (08-06), and from 2026-12-05 21:08 one page
+  and one element (the WP22 draft `/ai/skillflow-review-draft-wp22`, new in workspace 1, made while `_cli_` was
+  stored there; probably a deliberate review test); workspace 4 — `sys_file_reference` 6, `tt_content` 1,
+  `webcon_templates_fact` 3 (2026-09-25 to 10-25), `accordion_items` 3, `content_grid_items` 6 (11-07).
+  No delete placeholder anywhere; none of them is a seeder's since yesterday (the film seeder's 64 are gone).
+  Nothing deleted; the list is for the owner.
+- The three backend users created during the 21:08 workspace-1 episode (uids 340–342) no longer exist.
