@@ -748,9 +748,14 @@ No new snapshot was needed: `wp18-round3-before` covers the database state befor
     `packages/site_package/Build/SampleUploads/`. The server keeps no copy of the originals:
     its backups hold the database only, and `fileadmin-public.zip` never contained them.
     Production's web log, which starts on 2026-11-30, shows no request to these files other
-    than our own checks. Six chat conversations of the owner still quote from the old
-    documents (168 messages, in the backend only); what happens to them is the owner's
-    decision.
+    than our own checks.
+
+    Six chat conversations of the owner quoted from the old documents (168 messages, in the
+    backend only). At the owner's word they were removed the same day, in the lab and on
+    production, the way the chat's own cleanup removes a conversation: its row and its
+    messages. Nothing else pointed at them (no open points, no run records). 108
+    conversations remain on each side, and no message names or points at the replaced files
+    any more.
 
 ### 2. German alt texts on the translated blog pages
 
