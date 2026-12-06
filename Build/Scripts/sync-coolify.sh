@@ -4,6 +4,8 @@ set -euo pipefail
 
 # The SSH target of the production host is not kept in the repository: set
 # TYPO3_LAB_REMOTE_HOST (user@host, or a Host alias from ~/.ssh/config).
+# Neither are Coolify's address and resource ids: 'deploy' reads COOLIFY_URL,
+# COOLIFY_APP_UUID and COOLIFY_SERVER_UUID from the environment.
 REMOTE_HOST="${TYPO3_LAB_REMOTE_HOST:-}"
 STACK_LABEL="at.webconsulting.stack=typo3-lab"
 BACKUP_ROOT="${TYPO3_LAB_BACKUP_ROOT:-${PWD}/.tarballs/coolify-sync}"
@@ -63,8 +65,9 @@ Environment:
   TYPO3_LAB_REMOTE_HOST     SSH target of the production host (required; user@host
                             or a Host alias from ~/.ssh/config)
   TYPO3_LAB_BACKUP_ROOT     Local backup directory
-  COOLIFY_URL               Coolify base URL (default: https://coolify.example.com)
-  COOLIFY_APP_UUID          Application UUID (default: COOLIFY_APP_UUID)
+  COOLIFY_URL               Coolify base URL, e.g. https://coolify.example.com (deploy; required)
+  COOLIFY_APP_UUID          UUID of the lab application in Coolify (deploy; required)
+  COOLIFY_SERVER_UUID       UUID of the server it runs on, for the image cleanup (deploy; required)
   COOLIFY_TOKEN_FILE        File holding the API token (default: ~/.config/coolify-token)
   COOLIFY_TOKEN             The API token itself, if you prefer not to use a file
   SKIP_SOLR_REINDEX         1: push without rebuilding the search index (run it by hand later)
@@ -268,7 +271,7 @@ coolify_token() {
         cat >&2 <<HINT
 No Coolify API token found.
 
-Create one at ${COOLIFY_URL:-https://coolify.example.com}/security/api-tokens
+Create one at ${COOLIFY_URL:-<your Coolify>}/security/api-tokens
 with a permission that allows deployments, then store it readable only by you:
 
     install -m 600 /dev/null "${token_file}"
@@ -283,9 +286,26 @@ HINT
     tr -d '\r\n' < "${token_file}"
 }
 
+# Coolify's address and ids are not kept in the repository.
+require_coolify_env() {
+    local name description
+    for name in COOLIFY_URL COOLIFY_APP_UUID COOLIFY_SERVER_UUID; do
+        if [[ -z "${!name:-}" ]]; then
+            case "${name}" in
+                COOLIFY_URL) description="the base URL of the Coolify instance (https://…)" ;;
+                COOLIFY_APP_UUID) description="the UUID of the lab application in Coolify (the last part of its URL there)" ;;
+                COOLIFY_SERVER_UUID) description="the UUID of the Coolify server the lab runs on (Servers, the server's URL)" ;;
+            esac
+            echo "Set ${name} to ${description}; it is not kept in the repository." >&2
+            exit 2
+        fi
+    done
+}
+
 deploy() {
-    local base_url="${COOLIFY_URL:-https://coolify.example.com}"
-    local app_uuid="${COOLIFY_APP_UUID:-COOLIFY_APP_UUID}"
+    require_coolify_env
+    local base_url="${COOLIFY_URL%/}"
+    local app_uuid="${COOLIFY_APP_UUID}"
     local token status body
 
     token="$(coolify_token)" || exit 2
@@ -397,7 +417,7 @@ deploy() {
 # nightly cleanup, so start that cleanup now. CI's deploy job does the same.
 keep_three_versions() {
     local base_url="$1" token="$2"
-    local server_uuid="${COOLIFY_SERVER_UUID:-COOLIFY_SERVER_UUID}"
+    local server_uuid="${COOLIFY_SERVER_UUID}"
     local body status
 
     body="$(curl -sS -w $'\n%{http_code}' --max-time 60 \
@@ -454,8 +474,8 @@ publish_snapshot() {
     database_container="$(remote_container database)"
     web_container="$(remote_container web)"
     # remote_image_tag returns "<compose-project>_web:<sha>". Slicing the front
-    # of that yields the project id, not the commit - the first published
-    # snapshot was stamped "kj8tirx", which is the Coolify project.
+    # of that yields the project id, not the commit (the first published
+    # snapshot was stamped with the start of the Coolify project id).
     revision="$(remote_image_tag || true)"
     revision="${revision##*:}"
     revision="${revision:0:7}"

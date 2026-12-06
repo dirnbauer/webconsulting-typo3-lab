@@ -8,10 +8,13 @@
 #
 # COOLIFY_DEPLOY_TOKEN_B64 is base64 of the Coolify API token (protected and
 # masked GitLab variable). Never add `set -x`: the token is in a header.
+# COOLIFY_URL and COOLIFY_APP_UUID are GitLab CI variables too: Coolify's
+# address and ids are not kept in the repository.
 set -eu
 
-base_url="${COOLIFY_URL:-https://coolify.example.com}"
-app_uuid="${COOLIFY_APP_UUID:-COOLIFY_APP_UUID}"
+base_url="${COOLIFY_URL:?Set the GitLab CI variable COOLIFY_URL to the base URL of the Coolify instance; it is not kept in the repository.}"
+base_url="${base_url%/}"
+app_uuid="${COOLIFY_APP_UUID:?Set the GitLab CI variable COOLIFY_APP_UUID to the UUID of the lab application in Coolify; it is not kept in the repository.}"
 site_url="${SITE_URL:-https://typo3-lab.webconsulting.at/}"
 tag="${CI_COMMIT_SHA:?CI_COMMIT_SHA is not set}"
 

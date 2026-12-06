@@ -362,6 +362,10 @@ Access the pipeline needs:
 
 - `COOLIFY_DEPLOY_TOKEN_B64`: protected, masked GitLab variable, base64 of a
   Coolify API token with read, write and deploy.
+- `COOLIFY_URL` and `COOLIFY_APP_UUID`: GitLab variables (protected, scoped to
+  the production environment) with the Coolify base URL and the lab
+  application's UUID; `Build/Scripts/gitlab-deploy.sh` stops when one is
+  missing.
 - Coolify reads `docker-compose.coolify.yml` from GitLab with the deploy key
   `typo3-lab-gitlab-deploy-key`, and coolify-01 pulls the images as the GitLab
   user `coolify-registry-pull` (Reporter).
@@ -381,8 +385,12 @@ already runs:
 Build/Scripts/sync-coolify.sh deploy
 ```
 
-It needs
-an API token created at <https://coolify.example.com/security/api-tokens>
+It needs `COOLIFY_URL` (the Coolify instance's base URL), `COOLIFY_APP_UUID`
+(the lab application) and `COOLIFY_SERVER_UUID` (its server, for the image
+cleanup) in the environment: like `TYPO3_LAB_REMOTE_HOST` they are not kept in
+the repository, and the script stops with one sentence naming the one that is
+missing. It also needs
+an API token created in Coolify under Keys & Tokens (`$COOLIFY_URL/security/api-tokens`)
 with the **deploy** permission — Coolify's permissions are granular and a token
 made without it authenticates fine, then answers 403 on the deploy call —
 read from `~/.config/coolify-token` (override with `COOLIFY_TOKEN_FILE`, or pass
