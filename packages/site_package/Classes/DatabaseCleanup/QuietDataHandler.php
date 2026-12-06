@@ -10,6 +10,7 @@ use TYPO3\CMS\Core\Database\Connection;
 use TYPO3\CMS\Core\Database\ConnectionPool;
 use TYPO3\CMS\Core\DataHandling\DataHandler;
 use TYPO3\CMS\Core\DataHandling\History\RecordHistoryStore;
+use TYPO3\CMS\Core\Schema\TcaSchemaFactory;
 use TYPO3\CMS\Core\Utility\GeneralUtility;
 
 /**
@@ -22,6 +23,121 @@ use TYPO3\CMS\Core\Utility\GeneralUtility;
 #[Autoconfigure(public: true, shared: false)]
 class QuietDataHandler extends DataHandler
 {
+    /**
+     * Leave out inline and file fields that no child row points to before the
+     * core walks a record's fields (deleteRecord_procFields()). Off only to
+     * compare with the core's own walk.
+     */
+    public bool $skipChildlessRelationFields = true;
+
+    /**
+     * "child|pointer field|table field|parent table" => parent uids that have
+     * at least one child row (deleted or not, in any workspace).
+     *
+     * @var array<string, array<int, true>|null>
+     */
+    private array $parentsWithChildren = [];
+
+    /**
+     * The core deletes a record's inline children and file references by
+     * walking every field of the row and starting a RelationHandler for each
+     * inline or file field: two queries per field, whether the record has
+     * children there or not. tt_content on production has 373 such fields
+     * (348 inline, 25 file, mostly Content Blocks types), so a single element
+     * cost some 750 queries and 0.12 s (rehearsal on production's data,
+     * finding 4: 3 h 40 min for 103,577 elements).
+     *
+     * A field whose child table has no row pointing to this record cannot
+     * delete anything there, so it is left out of the row the core walks.
+     * Whether a child exists is read once per child table and parent table
+     * (with every row, deleted ones and versions included); the field's
+     * configuration is resolved as the core resolves it (columnsOverrides of
+     * the record's type). Everything else (reference fields, MM rows, FlexForm
+     * fields, inline fields without a pointer field) is left to the core as is.
+     *
+     * @param array<string, mixed> $recordToDelete
+     */
+    protected function deleteRecord_procFields(string $table, array $recordToDelete, bool $forceHardDelete = false): void
+    {
+        if ($this->skipChildlessRelationFields) {
+            $recordToDelete = $this->withoutChildlessRelationFields($table, $recordToDelete);
+        }
+        parent::deleteRecord_procFields($table, $recordToDelete, $forceHardDelete);
+    }
+
+    /**
+     * @param array<string, mixed> $record
+     * @return array<string, mixed>
+     */
+    public function withoutChildlessRelationFields(string $table, array $record): array
+    {
+        $uid = (int)($record['uid'] ?? 0);
+        $schemaFactory = GeneralUtility::makeInstance(TcaSchemaFactory::class);
+        if ($uid <= 0 || !$schemaFactory->has($table)) {
+            return $record;
+        }
+        $schema = $schemaFactory->get($table);
+        $type = BackendUtility::getTCAtypeValue($table, $record, true);
+        $typeSchema = $type !== null && $schema->hasSubSchema($type) ? $schema->getSubSchema($type) : null;
+        foreach ($record as $field => $value) {
+            $field = (string)$field;
+            $fieldType = $typeSchema !== null && $typeSchema->hasField($field) ? $typeSchema->getField($field)
+                : ($schema->hasField($field) ? $schema->getField($field) : null);
+            $config = $fieldType?->getConfiguration() ?? [];
+            if (!in_array($config['type'] ?? '', ['inline', 'file'], true) || !empty($config['MM'])) {
+                continue;
+            }
+            $child = is_string($config['foreign_table'] ?? null) ? $config['foreign_table'] : '';
+            $pointer = is_string($config['foreign_field'] ?? null) ? $config['foreign_field'] : '';
+            if ($child === '' || $pointer === '') {
+                // Children named in the field itself ("list"): nothing to look up when it is empty.
+                if ($child !== '' && $pointer === '' && ($value === null || $value === '' || $value === '0' || $value === 0)) {
+                    unset($record[$field]);
+                }
+                continue;
+            }
+            $tableField = is_string($config['foreign_table_field'] ?? null) ? $config['foreign_table_field'] : '';
+            $key = $child . '|' . $pointer . '|' . $tableField . '|' . $table;
+            if (!array_key_exists($key, $this->parentsWithChildren)) {
+                $this->parentsWithChildren[$key] = $this->parentsHavingChildren($child, $pointer, $tableField, $table);
+            }
+            // null: the child table could not be read; the core decides, as before.
+            if ($this->parentsWithChildren[$key] !== null && !isset($this->parentsWithChildren[$key][$uid])) {
+                unset($record[$field]);
+            }
+        }
+
+        return $record;
+    }
+
+    /**
+     * @return array<int, true>|null null when the child table cannot be read
+     */
+    private function parentsHavingChildren(string $child, string $pointer, string $tableField, string $parentTable): ?array
+    {
+        $connection = GeneralUtility::makeInstance(ConnectionPool::class)->getConnectionForTable($child);
+        $sql = 'SELECT DISTINCT ' . $connection->quoteIdentifier($pointer) . ' FROM ' . $connection->quoteIdentifier($child);
+        $parameters = [];
+        if ($tableField !== '') {
+            // Rows whose table field is empty may belong to any parent table.
+            $sql .= ' WHERE ' . $connection->quoteIdentifier($tableField) . ' IN (?, \'\')';
+            $parameters[] = $parentTable;
+        }
+        try {
+            $uids = $connection->executeQuery($sql, $parameters)->fetchFirstColumn();
+        } catch (\Throwable) {
+            return null;
+        }
+        $set = [];
+        foreach ($uids as $uid) {
+            if (is_numeric($uid) && (int)$uid > 0) {
+                $set[(int)$uid] = true;
+            }
+        }
+
+        return $set;
+    }
+
     protected function getRecordHistoryStore(): RecordHistoryStore
     {
         return new NullRecordHistoryStore();

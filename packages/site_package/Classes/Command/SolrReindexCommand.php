@@ -30,6 +30,12 @@ use TYPO3\CMS\Core\Utility\GeneralUtility;
  *
  *     vendor/bin/typo3 sitepackage:solr:reindex --index
  *
+ * --verify then compares, per site, the queue (indexed, failed, pending)
+ * with the documents each of the site's cores holds, and exits 1 when an
+ * item failed, items are still pending, or the site's cores hold no
+ * document although the queue indexed some. --check does only that, without
+ * clearing or queueing anything (after a push, or to look at a live site).
+ *
  * EXT:solr ships no console command for this.
  */
 #[AsCommand(
@@ -42,6 +48,8 @@ final class SolrReindexCommand extends Command
     {
         $this->addOption('site', null, InputOption::VALUE_REQUIRED, 'Only these site root page uids, comma-separated');
         $this->addOption('index', null, InputOption::VALUE_NONE, 'Index the queued items right away, in batches of 50');
+        $this->addOption('verify', null, InputOption::VALUE_NONE, 'Afterwards compare queue and documents per core; exit 1 on failed or pending items or an empty index');
+        $this->addOption('check', null, InputOption::VALUE_NONE, 'Only compare queue and documents per core (no clearing, no queueing)');
     }
 
     protected function execute(InputInterface $input, OutputInterface $output): int
@@ -55,8 +63,17 @@ final class SolrReindexCommand extends Command
         $initialization = GeneralUtility::makeInstance(QueueInitializationService::class);
         $failed = false;
 
+        $check = (bool)$input->getOption('check');
+        $verify = $check || (bool)$input->getOption('verify');
+        $verified = [];
         foreach ($sites as $site) {
             if ($only !== [] && !in_array($site->getRootPageId(), $only, true)) {
+                continue;
+            }
+            if ($check) {
+                if ($site->getSolrConfiguration()->getEnabledIndexQueueConfigurationNames() !== []) {
+                    $verified[] = $this->verifySite($site, $connectionManager);
+                }
                 continue;
             }
             $configuration = $site->getSolrConfiguration();
@@ -112,6 +129,31 @@ final class SolrReindexCommand extends Command
                     $statistic->getPendingCount()
                 ));
             }
+            if ($ok && $verify) {
+                $verified[] = $this->verifySite($site, $connectionManager);
+            }
+        }
+        if ($verify) {
+            $io->table(
+                ['Site', 'Queue: indexed', 'failed', 'pending', 'Documents per core', 'Result'],
+                array_map(static fn (array $row): array => [
+                    $row['site'],
+                    $row['indexed'],
+                    $row['failed'],
+                    $row['pending'],
+                    implode(', ', array_map(static fn (string $core, int $documents): string => $core . ' ' . $documents, array_keys($row['cores']), $row['cores'])),
+                    $row['problem'] === '' ? 'ok' : 'FAILED: ' . $row['problem'],
+                ], $verified)
+            );
+            $problems = array_filter($verified, static fn (array $row): bool => $row['problem'] !== '');
+            if ($problems !== []) {
+                $io->error(sprintf('%d site(s) are not completely indexed (see the table): the live search is incomplete.', count($problems)));
+                return Command::FAILURE;
+            }
+            if ($check) {
+                $io->success('Every Solr site is indexed: nothing failed, nothing pending, documents in its cores.');
+                return Command::SUCCESS;
+            }
         }
 
         if ($failed) {
@@ -121,5 +163,50 @@ final class SolrReindexCommand extends Command
         $io->success($input->getOption('index') ? 'Re-indexed.' : 'Queued. Run each site\'s IndexQueueWorkerTask, or this command with --index.');
 
         return Command::SUCCESS;
+    }
+
+    /**
+     * Queue numbers of one site and the documents of that site in each of its
+     * cores (one per language), with what is wrong, if anything.
+     *
+     * @return array{site: string, indexed: int, failed: int, pending: int, cores: array<string, int>, problem: string}
+     */
+    private function verifySite(\ApacheSolrForTypo3\Solr\Domain\Site\Site $site, ConnectionManager $connectionManager): array
+    {
+        $statistic = GeneralUtility::makeInstance(Queue::class)->getStatisticsBySite($site);
+        $cores = [];
+        $problem = [];
+        foreach ($connectionManager->getConnectionsBySite($site) as $connection) {
+            $core = $connection->getEndpoint('read')->getCore() ?? '?';
+            try {
+                $client = $connection->getReadService()->getClient();
+                $select = $client->createSelect();
+                $select->setQuery('*:*');
+                $select->setRows(0);
+                $select->createFilterQuery('site')->setQuery('siteHash:' . $site->getSiteHash());
+                $cores[(string)$core] = (int)$client->select($select)->getNumFound();
+            } catch (\Throwable $exception) {
+                $cores[(string)$core] = -1;
+                $problem[] = 'core ' . $core . ' not readable (' . $exception->getMessage() . ')';
+            }
+        }
+        if ($statistic->getFailedCount() > 0) {
+            $problem[] = $statistic->getFailedCount() . ' item(s) failed';
+        }
+        if ($statistic->getPendingCount() > 0) {
+            $problem[] = $statistic->getPendingCount() . ' item(s) pending';
+        }
+        if ($statistic->getSuccessCount() > 0 && array_sum(array_filter($cores, static fn (int $documents): bool => $documents > 0)) === 0) {
+            $problem[] = 'no document in any core';
+        }
+
+        return [
+            'site' => (string)$site->getRootPageId(),
+            'indexed' => $statistic->getSuccessCount(),
+            'failed' => $statistic->getFailedCount(),
+            'pending' => $statistic->getPendingCount(),
+            'cores' => $cores,
+            'problem' => implode('; ', $problem),
+        ];
     }
 }

@@ -47,7 +47,9 @@ Usage: Build/Scripts/sync-coolify.sh <status|deploy|publish-snapshot|publish-dow
                     Pi Durable example, help and their native images through
                     the deployed TYPO3 DataHandler seeder.
   push --confirm    Back up Coolify, then replace its database and fileadmin
-                    with exports from this DDEV project.
+                    with exports from this DDEV project; last, rebuild and
+                    verify the search index (SKIP_SOLR_REINDEX=1 skips it).
+                    Exits 1 when the index is incomplete.
   pull --confirm    Back up DDEV, then replace its database and fileadmin
                     with exports from Coolify.
 
@@ -62,6 +64,7 @@ Environment:
   COOLIFY_APP_UUID          Application UUID (default: COOLIFY_APP_UUID)
   COOLIFY_TOKEN_FILE        File holding the API token (default: ~/.config/coolify-token)
   COOLIFY_TOKEN             The API token itself, if you prefer not to use a file
+  SKIP_SOLR_REINDEX         1: push without rebuilding the search index (run it by hand later)
 USAGE
 }
 
@@ -179,6 +182,42 @@ push_to_coolify() {
 
     ssh "${SSH_OPTIONS[@]}" "${REMOTE_HOST}" "rm -rf '${remote_stage}'"
     echo "Push completed. Coolify now contains the DDEV database and fileadmin."
+
+    push_search_index "${web_container}"
+}
+
+# LAST STEP OF A PUSH: the search index (WP23, 2026-12-06).
+# Neither the push nor the image's start rebuilds the Solr index, and the live
+# image runs no scheduler (production's Solr tasks last ran in September 2026),
+# so after a push the live search showed the old index: documents of pages and
+# news the pushed database no longer has, none of the new ones.
+# For every Solr site: delete its documents, queue every enabled indexing
+# configuration again, index in batches of 50, then compare per site the queue
+# (indexed, failed, pending) with the documents in each of its cores. Fails
+# loudly (the push exits 1 and says so) when an item failed, items are pending
+# or a site's cores are empty. Same memory limit as the entrypoint's CLI steps.
+# The search is incomplete while it runs (measured on the lab: see
+# docs/reports/2026-12-overhaul/wp23-search-index-after-push.md).
+# Skip with SKIP_SOLR_REINDEX=1; then run it by hand later (same command).
+push_search_index() {
+    local web_container="$1"
+
+    if [[ "${SKIP_SOLR_REINDEX:-0}" == "1" ]]; then
+        echo "Search index: SKIPPED (SKIP_SOLR_REINDEX=1). The live search shows the OLD index until this runs on the host:" >&2
+        echo "  docker exec -u www-data ${web_container} php -d memory_limit=1536M vendor/bin/typo3 sitepackage:solr:reindex --index --verify" >&2
+        return 0
+    fi
+    echo "Rebuilding the search index (last step; SKIP_SOLR_REINDEX=1 skips it)..."
+    # Keepalives: a large site indexes for minutes without printing a line.
+    if ! ssh "${SSH_OPTIONS[@]}" -o ServerAliveInterval=30 -o ServerAliveCountMax=10 "${REMOTE_HOST}" \
+        "docker exec -u www-data '${web_container}' php -d memory_limit=1536M vendor/bin/typo3 sitepackage:solr:reindex --index --verify --no-interaction"; then
+        echo >&2
+        echo "PUSH DONE, SEARCH INDEX NOT: the database and fileadmin are replaced, but the search index is incomplete (table above)." >&2
+        echo "Look at it:   ssh ${REMOTE_HOST} docker exec -u www-data ${web_container} php -d memory_limit=1536M vendor/bin/typo3 sitepackage:solr:reindex --check" >&2
+        echo "Run it again: ssh ${REMOTE_HOST} docker exec -u www-data ${web_container} php -d memory_limit=1536M vendor/bin/typo3 sitepackage:solr:reindex --index --verify" >&2
+        exit 1
+    fi
+    echo "Search index rebuilt and verified."
 }
 
 pull_from_coolify() {

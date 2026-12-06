@@ -21,7 +21,9 @@ namespace Webconsulting\SitePackage\Tests\Functional\DatabaseCleanup;
  *   element 23 (deleted) relates to 22 (deleted): both go
  *   element 24 (live) has category 301 (deleted, MM): 301 goes; tt_content.categories is the mirror
  *     (MM_opposite_field) of sys_category.items, and mirrors are not followed
- *   element 25 (deleted) has category 300 (live): 25 goes (a category's item list, allowed '*', keeps nothing)
+ *   element 25 (deleted) has category 300 (live): 25 goes (a category's item list, allowed '*', keeps nothing,
+ *     and sys_category.tx_cleanupfixture_elements, a mirror shaped like the blog's sys_category.posts that
+ *     does not declare MM_opposite_field, keeps nothing either: rehearsal finding 1)
  */
 final class KeptReferencesTest extends CleanupTestCase
 {
@@ -62,7 +64,7 @@ final class KeptReferencesTest extends CleanupTestCase
         $content(23, 1, ['tx_cleanupfixture_related' => '22']);
         $content(24, 0, ['categories' => 1]);
         $content(25, 1, ['categories' => 1]);
-        $this->insert('sys_category', ['uid' => 300, 'pid' => 0, 'title' => 'Live category', 'items' => 1]);
+        $this->insert('sys_category', ['uid' => 300, 'pid' => 0, 'title' => 'Live category', 'items' => 1, 'tx_cleanupfixture_elements' => 1]);
         $this->insert('sys_category', ['uid' => 301, 'pid' => 0, 'title' => 'Deleted category', 'deleted' => 1, 'items' => 1]);
         $this->insert('sys_category_record_mm', ['uid_local' => 301, 'uid_foreign' => 24, 'tablenames' => 'tt_content', 'fieldname' => 'categories']);
         $this->insert('sys_category_record_mm', ['uid_local' => 300, 'uid_foreign' => 25, 'tablenames' => 'tt_content', 'fieldname' => 'categories']);
@@ -78,6 +80,7 @@ final class KeptReferencesTest extends CleanupTestCase
         self::assertSame(2, $plan['keptByReference']['tx_powermail_domain_model_field']['reasons']['tx_powermail_domain_model_answer.field'] ?? null);
         self::assertSame([21], $plan['keptByReference']['tt_content']['uids'] ?? null);
         self::assertArrayNotHasKey('sys_category', $plan['keptByReference'], 'a mirror field keeps nothing');
+        self::assertArrayNotHasKey(25, array_flip($plan['keptByReference']['tt_content']['uids'] ?? []), 'an undeclared mirror (sys_category.tx_cleanupfixture_elements) keeps nothing');
         self::assertArrayHasKey(3, $plan['keptPages'], 'the deleted folder with a kept form stays');
         self::assertSame([1003, 1040], $plan['records']['tx_powermail_domain_model_field'] + $plan['records']['tx_powermail_domain_model_form'] === [] ? [] : [
             ...$plan['records']['tx_powermail_domain_model_field'], ...$plan['records']['tx_powermail_domain_model_form'],
@@ -110,5 +113,16 @@ final class KeptReferencesTest extends CleanupTestCase
     public function testTheDryRunTotalsEqualWhatExecuteRemoves(): void
     {
         $this->assertDryRunTotalsMatchExecute();
+    }
+
+    public function testAnUndeclaredMirrorIsNotAReference(): void
+    {
+        $references = \Webconsulting\SitePackage\DatabaseCleanup\RelationMap::references($GLOBALS['TCA']);
+        $fields = array_map(static fn(array $reference): string => $reference['table'] . '.' . $reference['field'], $references);
+
+        self::assertNotContains('sys_category.tx_cleanupfixture_elements', $fields, 'reads what tt_content.categories writes');
+        self::assertNotContains('tt_content.categories', $fields, 'declared mirror (MM_opposite_field)');
+        self::assertContains('tt_content.tx_cleanupfixture_related', $fields, 'an owning relation is still followed');
+        self::assertContains('tt_content.tx_cleanupfixture_links', $fields, 'an owning MM relation is still followed');
     }
 }

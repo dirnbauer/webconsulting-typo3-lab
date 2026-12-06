@@ -202,8 +202,9 @@ final class CleanupPlannerTest extends TestCase
 
     public function testStepSelection(): void
     {
-        // Every step except schema, which runs only when named (review finding 3).
-        self::assertSame(['deleted', 'orphans', 'workspaces', 'transient', 'diffsource', 'rebuild'], DatabaseCleanupCommand::selectSteps([]));
+        // Every step except schema, which runs only when named (review finding 3); reclaim (h) last.
+        self::assertSame(['deleted', 'orphans', 'workspaces', 'transient', 'diffsource', 'rebuild', 'reclaim'], DatabaseCleanupCommand::selectSteps([]));
+        self::assertSame(['rebuild', 'reclaim'], DatabaseCleanupCommand::selectSteps(['h', 'f']));
         self::assertSame(['schema'], DatabaseCleanupCommand::selectSteps(['schema']));
         self::assertSame(['schema'], DatabaseCleanupCommand::selectSteps(['d']));
         self::assertSame(['deleted', 'orphans', 'rebuild'], DatabaseCleanupCommand::selectSteps(['f', 'deleted', 'b']));

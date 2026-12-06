@@ -7,3 +7,7 @@ CREATE TABLE tx_cleanupfixture_own_mm (
     KEY uid_local (uid_local),
     KEY uid_foreign (uid_foreign)
 );
+
+CREATE TABLE sys_category (
+    tx_cleanupfixture_elements int(11) unsigned DEFAULT '0' NOT NULL
+);

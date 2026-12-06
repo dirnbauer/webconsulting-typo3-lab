@@ -254,7 +254,11 @@ and without the variable (the line appears only with it, never on stdout). It ne
    `process_cmdmap()`, so DataHandler's collected index changes were never applied (old test result: "Index table
    hosted 1 ignored or outdated indexed", "Table tt_content hosted 1 indexes from soft-deleted records"). Harmless
    when step f follows, wrong for `--step=deleted` alone. Fixed: `QuietDataHandler::updateReferenceIndex()` after
-   every batch.
+   every `deleteWithDataHandler()` call, i.e. once at the end of the step's removals. *Corrected 2026-12-06
+   (rehearsal on production's data, finding 5): this said "after every batch", which the code did not do; a killed
+   step a left the index rows of all 65,031 rows it had removed. Since then the index changes are applied every
+   500 records (`DatabaseCleanupCommand::REFERENCE_INDEX_BATCH`) and at the end: the same work split, and a killed
+   run leaves at most 500 records' index rows (`InterruptedIndexTest`).*
 3. **Step c deleted a workspace row whose versions it could not discard** (part of finding 2, now: row stays, exit 1).
 4. **My first version of finding 1 followed MM mirror fields** and kept every deleted blog post of a live author
    (rehearsal). Fixed: relations count from their owning side only (`RelationMap::references()`).

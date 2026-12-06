@@ -130,7 +130,14 @@ final class RelationMap
      * - the mirror side of an MM relation (MM_opposite_field, such as a blog
      *   author's posts or a record's categories): it shows the owning side's
      *   rows backwards; followed, a live author would keep every deleted post
-     *   forever. The owning side (pages.authors) is followed.
+     *   forever. The owning side (pages.authors) is followed;
+     * - a mirror that does not say so (isUndeclaredMirror()): an MM field whose
+     *   MM_match_fields name, as "fieldname", a field of one of its target
+     *   tables that uses the same MM table. The rows are written by that
+     *   field; this one only reads them back. The blog's sys_category.posts
+     *   (fieldname "categories" of pages) is one: followed, a live category
+     *   kept every deleted blog post that had it (rehearsal on production's
+     *   data, 2026-12-05: 20 pages).
      *
      * @param array<mixed> $tca
      * @return list<array{table: string, field: string, type: string, targets: list<string>, mm: string, own: string, other: string, match: array<string, string>}>
@@ -138,6 +145,7 @@ final class RelationMap
     public static function references(array $tca): array
     {
         $references = [];
+        $mmColumns = self::mmColumns($tca);
         foreach ($tca as $table => $definition) {
             if (!is_string($table) || !is_array($definition) || !is_array($definition['columns'] ?? null)) {
                 continue;
@@ -173,7 +181,7 @@ final class RelationMap
                     }
                 }
                 $opposite = is_string($config['MM_opposite_field'] ?? null) && $config['MM_opposite_field'] !== '';
-                if ($mm !== '' && $opposite) {
+                if ($mm !== '' && ($opposite || self::isUndeclaredMirror($table, $field, $mm, $targets, $match, $mmColumns))) {
                     continue;
                 }
                 $references[] = [
@@ -190,6 +198,60 @@ final class RelationMap
         }
 
         return $references;
+    }
+
+    /**
+     * Whether an MM field without MM_opposite_field only reads rows another
+     * field writes: its MM_match_fields name a "fieldname" that is a field of
+     * one of its target tables, other than itself, using the same MM table.
+     * Decided from TCA alone, for any extension.
+     *
+     * @param list<string> $targets
+     * @param array<string, string> $match
+     * @param array<string, array<string, array<string, true>>> $mmColumns MM table => table => field => true
+     */
+    public static function isUndeclaredMirror(string $table, string $field, string $mm, array $targets, array $match, array $mmColumns): bool
+    {
+        $writer = $match['fieldname'] ?? '';
+        if ($writer === '') {
+            return false;
+        }
+        foreach ($targets as $target) {
+            if (isset($mmColumns[$mm][$target][$writer]) && !($target === $table && $writer === $field)) {
+                return true;
+            }
+        }
+
+        return false;
+    }
+
+    /**
+     * Every field that uses an MM table, by MM table and table.
+     *
+     * @param array<mixed> $tca
+     * @return array<string, array<string, array<string, true>>>
+     */
+    public static function mmColumns(array $tca): array
+    {
+        $columns = [];
+        foreach ($tca as $table => $definition) {
+            if (!is_string($table) || !is_array($definition) || !is_array($definition['columns'] ?? null)) {
+                continue;
+            }
+            foreach ($definition['columns'] as $field => $column) {
+                $config = is_array($column) && is_array($column['config'] ?? null) ? $column['config'] : [];
+                $mm = $config['MM'] ?? null;
+                if (($config['type'] ?? '') === 'category' && !is_string($mm)) {
+                    // type category brings its MM table along (TCA preparation fills it in later).
+                    $mm = 'sys_category_record_mm';
+                }
+                if (is_string($mm) && $mm !== '') {
+                    $columns[$mm][$table][(string)$field] = true;
+                }
+            }
+        }
+
+        return $columns;
     }
 
     /**

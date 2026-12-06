@@ -81,7 +81,8 @@ class CleanupPlanner
      *     keptRecords: array<string, string>,
      *     keptTables: array<string, array{rows: int, reason: string}>,
      *     keptByReference: array<string, array{uids: list<int>, reasons: array<string, int>}>,
-     *     cascade: array{rows: array<string, list<int>>, mm: array<string, int>}
+     *     cascade: array{rows: array<string, list<int>>, mm: array<string, int>},
+     *     leftToOrphans: array<string, int>
      * }
      */
     public function deletedRecords(): array
@@ -104,6 +105,22 @@ class CleanupPlanner
             $records[$table] = $uids;
         }
 
+        // A flagged translation whose original no longer exists is left to step b
+        // (translationsWithoutOriginal() removes it by SQL): DataHandler does not
+        // delete a translation without its original and reports nothing
+        // (rehearsal on production's data: 30 page translations, step a exit 1).
+        $leftToOrphans = [];
+        foreach ($records as $table => $uids) {
+            $orphaned = $this->translationsOfMissingOriginals($table, $uids);
+            if ($orphaned !== []) {
+                $records[$table] = array_values(array_diff($uids, $orphaned));
+                $leftToOrphans[$table] = count($orphaned);
+                if ($records[$table] === []) {
+                    unset($records[$table]);
+                }
+            }
+        }
+
         // A deleted parent takes its inline children along. Children in a
         // protected table that are still live keep their parent.
         foreach ($this->protectedChildrenOf($records) as $key => $reason) {
@@ -121,6 +138,11 @@ class CleanupPlanner
         if ($this->tableExists('pages')) {
             $deletedField = $this->softDeleteTables()['pages'] ?? 'deleted';
             $deletedPages = $this->uids('pages', $this->quote('pages', $deletedField) . ' <> 0');
+            $orphaned = $this->translationsOfMissingOriginals('pages', $deletedPages);
+            if ($orphaned !== []) {
+                $deletedPages = array_values(array_diff($deletedPages, $orphaned));
+                $leftToOrphans['pages'] = count($orphaned);
+            }
             if ($deletedPages !== []) {
                 $tree = $this->pageTree();
                 $blocked = $this->blockedPages();
@@ -205,7 +227,36 @@ class CleanupPlanner
             'keptTables' => $keptTables,
             'keptByReference' => $keptByReference,
             'cascade' => $cascade,
+            'leftToOrphans' => $leftToOrphans,
         ];
+    }
+
+    /**
+     * Those of $uids that are translations (transOrigPointerField > 0) whose
+     * original row does not exist, workspace versions excluded, as step b's
+     * translationsWithoutOriginal() finds them.
+     *
+     * @param list<int> $uids
+     * @return list<int>
+     */
+    public function translationsOfMissingOriginals(string $table, array $uids): array
+    {
+        $ctrl = is_array($this->tca[$table]['ctrl'] ?? null) ? $this->tca[$table]['ctrl'] : [];
+        $pointer = $ctrl['transOrigPointerField'] ?? null;
+        if ($uids === [] || !is_string($pointer) || $pointer === '' || !$this->tableExists($table) || !$this->hasColumn($table, $pointer)) {
+            return [];
+        }
+        $condition = $this->quote($table, $pointer) . ' > 0 AND ' . $this->quote($table, $pointer)
+            . ' NOT IN (SELECT ' . $this->quote($table, 'uid') . ' FROM ' . $this->quote($table, $table) . ')';
+        if ($this->hasColumn($table, 't3ver_wsid')) {
+            $condition .= ' AND ' . $this->quote($table, 't3ver_wsid') . ' = 0';
+        }
+        $found = [];
+        foreach (array_chunk($uids, 1000) as $chunk) {
+            $found = array_merge($found, $this->uids($table, $this->quote($table, 'uid') . ' IN (' . implode(',', $chunk) . ') AND ' . $condition));
+        }
+
+        return $found;
     }
 
     /**
@@ -255,6 +306,14 @@ class CleanupPlanner
             $table = array_key_first($queue);
             $uids = array_keys($queue[$table]);
             unset($queue[$table]);
+            // DataHandler deletes a live record's live children only; children
+            // that are versions stay with their workspace (rehearsal on
+            // production's data, finding 6: 7 such rows were counted, then kept).
+            // A version's children go with its discard.
+            $versionParents = $this->tableExists($table) && $this->hasColumn($table, 't3ver_wsid')
+                ? $this->uidsIn($table, 'uid', $uids, $this->quote($table, 't3ver_wsid') . ' <> 0')
+                : [];
+            $liveParents = array_values(array_diff($uids, $versionParents));
             foreach ($inline as $relation) {
                 $child = $relation['child'];
                 if (!in_array($table, $relation['parents'], true) || !$this->tableExists($child) || !$this->hasColumn($child, $relation['foreignField'])) {
@@ -264,7 +323,13 @@ class CleanupPlanner
                 if ($relation['tableField'] !== '' && $this->hasColumn($child, $relation['tableField'])) {
                     $extra = $this->quote($child, $relation['tableField']) . ' = ' . $this->literal($child, $table);
                 }
-                $add($child, $this->uidsIn($child, $relation['foreignField'], $uids, $extra));
+                if ($this->hasColumn($child, 't3ver_wsid')) {
+                    $liveOnly = $this->quote($child, 't3ver_wsid') . ' = 0';
+                    $add($child, $this->uidsIn($child, $relation['foreignField'], $liveParents, $extra !== '' ? $extra . ' AND ' . $liveOnly : $liveOnly));
+                    $add($child, $this->uidsIn($child, $relation['foreignField'], $versionParents, $extra));
+                } else {
+                    $add($child, $this->uidsIn($child, $relation['foreignField'], $uids, $extra));
+                }
             }
             $ctrl = is_array($this->tca[$table]['ctrl'] ?? null) ? $this->tca[$table]['ctrl'] : [];
             $pointer = $ctrl['transOrigPointerField'] ?? null;

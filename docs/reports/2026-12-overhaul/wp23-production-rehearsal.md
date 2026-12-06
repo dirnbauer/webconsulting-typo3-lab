@@ -298,3 +298,154 @@ different creation time, i.e. a different record). Dates are creation dates unle
 - The lab's database `db` was only read. The lab's CLI: `SELECT DATABASE() = db`, context `Development/DDEV`.
 - Still on this machine with production data: the dump (`~/lab-backups/2026-12-05/production/`, delete after the
   decision) and the 12 DDEV snapshots listed above.
+
+---
+
+# Round 2 (2026-12-06): the command corrected, a second rehearsal, carry-over facts, the search index
+
+Same rules as round 1: counts only, nothing printed or sent, nothing on production, no commit. The copy lived only
+on a **private MariaDB 11.8.9 server** (`prodcopy-db`, production's version and settings from
+`docker-compose.coolify.yml`: 384 MB buffer pool, 1 GB memory limit, `innodb-strict-mode=OFF`,
+`character-set-collations=utf8mb4=utf8mb4_general_ci`), its own Docker network (`prodcopy-net`, no route to the
+lab's database server or Solr) and volume; no DDEV snapshot can reach it. Its scripts, logs and reports are in
+`~/lab-backups/2026-12-05/production/rehearsal2/` (0700).
+
+## 1. The command corrected
+
+| Finding | Correction | Test (fails on the committed code, passes now) |
+|---|---|---|
+| 1 blog posts kept forever | `RelationMap::isUndeclaredMirror()`: an MM field whose `MM_match_fields.fieldname` names a field of one of its target tables that uses the same MM table only reads rows that field writes; it is not a reference. Decided from TCA alone (the blog's `sys_category.posts` → `pages.categories`). | `KeptReferencesTest`: a fixture mirror shaped like the blog's (`sys_category.tx_cleanupfixture_elements`); the deleted element with a live category goes; `testAnUndeclaredMirrorIsNotAReference` (owning relations still followed) |
+| 2 exit 1 on page translations | Not an ordering problem: the 30 translations' **originals were already missing** in production's data, and DataHandler silently does not delete a translation without its original (shown on the copy: `deleteAction` on one leaves it, no error entry). Step a now leaves flagged translations whose original no longer exists to step b (`CleanupPlanner::translationsOfMissingOriginals()`, all tables with a translation pointer) and names them ("Left to step b"); step b's `translationsWithoutOriginal()` removes them. | `PageTranslationsTest`: deleted translations with and without their original, a live one of a missing original; step a exit 0, step b removes the rest, dry-run totals equal |
+| 3 space not given back | New **step h `reclaim`** (default, last, `--skip=reclaim`): rebuilds every table its own run shrank, lost columns in or rewrote (from the run's counts; a dry run from its plan), and every table with ≥ 10 MB and ≥ 25 % of its size free (what earlier calls freed when steps run one per call). Per table: why, MB, MB free, lock, expected seconds (150 MB/s, measured: `tt_content` 267 MB in 1.6 s), and after the run the measured seconds and free space before/after. `ALTER TABLE … FORCE, ALGORITHM=INPLACE, LOCK=NONE` (reads and writes go on; short metadata locks at start and end); `LOCK=SHARED` for tables with a FULLTEXT or SPATIAL index. Step f no longer optimises. `lab-update` names `--step=reclaim`. | `ReclaimTest`: the dry run names exactly the tables the execute rebuilds, with lock and times; skip and alone-in-a-call; the FULLTEXT case gets `LOCK=SHARED` |
+| 4 3 h 40 min | Profile below. `QuietDataHandler` (only the cleanup uses it) overrides `deleteRecord_procFields()`: an inline or file field whose child table has no row pointing to the record (deleted or not, any workspace; field config resolved with the record type's `columnsOverrides`) is left out of the row the core walks. Such a field cannot delete anything; everything else stays the core's. Still DataHandler for every deletion. | `ChildlessFieldsTest`; on production's data: two identical clones, the same sample deleted with and without (1,500 elements, 300 Powermail fields, 200 news, 15 pages with 735 elements: 4,165 elements, 217 news, 42 pages, 30 file references removed): **all 529 tables identical** (rows and `CHECKSUM TABLE`) |
+| 5 index of a killed run | The sentence in the WP1c report was wrong (index updated once at the end of a step, not per batch); corrected there. Now the index changes are applied every 500 records (`REFERENCE_INDEX_BATCH`) and at the end: the same work, split; a killed run leaves at most 500 records' index rows. | `InterruptedIndexTest`: 520 elements, stopped after 510: 20 index rows left (was 520); the next run and step f complete it |
+| 6 counts | Cascade: a live record's inline children are counted only when live; workspace-new children stay with their workspace (DataHandler keeps them); a version of a deleted live child is still counted (DataHandler removes it). Orphaned children: the dry run now counts what goes along with them through the same cascade, so their tables are exact, not "at least". | `ExactCountsTest` |
+
+Suites: functional **40 tests, 351 assertions, green** (29 at WP1c); unit **569 green** (2 changed on purpose:
+the default step list now ends with `reclaim`); PHPStan clean on the changed files. 12 of the 14 new functional
+tests fail on the committed classes (the two that pass there assert the core's own behaviour). Runner:
+`FUNCTIONAL_FILTER=<pattern> Build/Scripts/runTests.sh -s functional` runs a subset.
+
+### Profile of step a (finding 4)
+
+300 random flagged-deleted content elements of production's data (165 CTypes), deleted as step a does:
+
+| | Before | After |
+|---|---:|---:|
+| per record | 0.117 s (8.6/s) | 0.027 s (37/s; median 0.019) |
+| statements per record | ~760 (each Prepare, Execute, Close) | ~14 |
+| inline/file child lookups (`SELECT uid FROM <child> WHERE foreign_table_parent_uid = ?`) | 373 per record | only where a child exists |
+| parent lookups (`SELECT pid, t3ver_oid, t3ver_state FROM tt_content WHERE uid = ?`) | 373 per record | gone |
+
+`tt_content` on production has 715 columns, **348 inline and 25 file** (Content Blocks); the core starts a
+RelationHandler for each of them for every record, whatever its type. What is left per record is mostly
+`SELECT *` of the 715-column row (about 8 per record) and PHP time. On the sample with news and pages: core
+505 s, corrected 122 s (4.1×). Removing children first or in sets would leave DataHandler for those rows; not done.
+
+## 3. What the data push would have to carry over (facts for the owner)
+
+Untouched copy against the lab's `db` (read at 02:30 on 2026-12-06; the comparison tables copied to the
+private server, lab data only). Pages are matched by slug within the same site (root page).
+
+### (a) Redirects made by hand
+
+| | Count |
+|---|---:|
+| Hand-made live redirects on production | 852 |
+| identical in the lab (same source, target and status) | 502 |
+| same source in the lab, only the target or status differs | **9** |
+| source not in the lab | **341** (all created 2026-09-26 to 11-08 by the same backend user, one host; 335 with status 307, 6 with 301; all `t3://page?uid=…` links; none disabled) |
+| of the 341: target page **gone on production already** (no row) | **140**: they redirect to nothing today |
+| of the 341: target page live, the lab has a page with the **same uid, slug and site** | **16**: carry over as they are |
+| of the 341: target page live, the lab has a page with the **same slug and site under another uid** | **185**: carry over with the target uid rewritten |
+| of the 341: target live but no lab page with that slug in that site | 0 |
+| sources of the 341 that a lab page would answer itself (same slug) | 0 |
+
+A carry-over step would: insert 201 redirects (16 unchanged, 185 with the target rewritten from the target
+page's slug and site to the lab's uid), leave out the 140 that point to nowhere (or list them for a decision),
+and for the 9 with a different target decide per row whether production's or the lab's target wins. The 307
+status of 335 of them (temporary) is worth a look before they are carried over.
+
+### (b) The 20 form mails and their 142 answers
+
+| | Mails | Answers |
+|---|---:|---:|
+| Only on production (all live, 2026-09-26 to 10-27, all on storage page 712, which the lab has) | 20 (18 forms) | 142 (130 fields) |
+| form / field exists on production (flagged deleted), the lab has one with the **same title / marker under another uid** | 6 mails (6 forms) | 53 answers (marker unique in the lab form of the same title) |
+| form / field row **already missing on production** (label, type and form lost before any cleanup) | 14 mails (12 forms) | 89 answers |
+| same uid and identifier in the lab | 0 | 0 |
+
+A carry-over step would: insert the 20 mails and 142 answers with new uids on page 712; map the form of 6
+mails by title and the field of 53 answers by marker within that form; keep the other 14 mails and 89 answers
+with their values, but without form or field (as on production today).
+
+### (c) The 16 blog comments
+
+| | Count |
+|---|---:|
+| Only on production | 16 (15 posts) |
+| flagged deleted (step a of the cleanup removes them anyway) | 12 |
+| live, all from 2026-10-04 | **4**, on 4 posts the lab has under the **same slug and another uid**; their storage page does not exist in the lab |
+
+A carry-over step would: insert the 4 live comments with the post uid rewritten by slug and the storage page
+set to the lab's comment folder of that blog; drop the 12 deleted ones.
+
+## 2. Rehearsal 2 with the corrected command
+
+Private MariaDB 11.8.9 with production's settings; the code frozen in a volume of its own for the run; context
+Production; every command printed `SELECT DATABASE() = production_rehearsal` on the private server. Run detached
+(`bin/rehearsal2.sh`), exactly by the corrected runbook: fresh copy, deploy steps, baseline with `vault:doctor`,
+dump, dry runs, the six steps one per call and detached, end checks, independent checks. 02:47–04:03.
+
+| Step | Seconds | Exit | Notes |
+|---|---:|---:|---|
+| load the copy | 125 | 0 | 4,998 MB |
+| deploy steps (extension:setup, 6 wizards, mark, page cache, AI chat and Agent Nexus retention, upgrade:list) | 52 | 0 | deletes 104 AI-chat conversations, 13 traffic rows; no wizard open |
+| baseline, `vault:doctor` | 3 | 0 / 2 | as in round 1; `inventory.missing_secrets` already there |
+| dump (section 1) | 109 | 0 | 721 MB, complete |
+| dry run, all steps | 87 | 0 | 502,248 items: a 117,240, b 1,363, c 0, e 4,413, f ≥ 379,173 index rows, h 59 tables |
+| information run (schema, diffsource) | 16 | 0 | as in round 1 |
+| a deleted | **3,074** | **0** | was 13,166 s and exit 1; "Left to step b: pages 30"; the 20 blog posts went |
+| b orphans | 10 | 0 | the 30 translations and 15 live translations of missing pages, MM rows |
+| c workspaces | 8 | 0 | workspaces 1 and 4 kept |
+| e transient | 3 | 0 | |
+| f rebuild (full index) | 1,011 | 0 | |
+| h reclaim (own call) | 5 | 0 | `tt_content`, 1,920 MB free, rebuilt in 1.6 s, `LOCK=NONE` |
+| cache flush, after dry run, `vault:doctor`, `extension:setup` | 33 | 0 / 0 / 2 / 0 | see below |
+
+Size: 4,987 MB (5,229 MB on disk) before → **2,983 MB (3,219 MB on disk)**; rows 1,630,755 → 1,141,541.
+Locks: the longest statement in the process-list samples was the rebuild of `tt_content` (1.2 s; reads and
+writes allowed); DataHandler's statements stayed below 0.21 s.
+
+Checks:
+
+- `check` after every step: answers without field 115, mails without form 19, `sys_history` 446,834, `sys_log`
+  512,831, mails 34, answers 258 — unchanged from the baseline throughout.
+- Dry run against execute per table: **equal in every table**; only the reference index differs as described
+  (the dry run's "at least 379,173" counts stale rows; the rebuild removed 384,534 and added 18,297).
+- Dangling references the cleanup created: **0** (224 target tables; the 137 that exist were there before).
+- Live rows gone, all with a reason: 8 elements (workspace versions of removed originals), 770 file references
+  (324 of removed content, 446 of the ownerless `desiderio_grande_*` tables), 15 page translations whose
+  original was missing before, 104 AI-chat conversations (the deploy's retention, not the cleanup).
+- `sys_history`, `sys_log`, `sys_template`, `fe_users`, the vault tables: identical (`CHECKSUM TABLE`); mails and
+  answers identical on every original column.
+- Still flagged deleted: the Powermail forms, pages and fields that mails and answers name (7, 15, 70), 2 blog
+  authors and 4 skills that live rows refer to, 1 MCP token (a table the cleanup protects), and rows in tables
+  no extension declares (`desiderio_grande_*`, `tx_skillflow_*`: the schema step's territory). No deleted page,
+  element or news is left.
+- After dry run: 15 items, all **artefacts of the rehearsal**: 14 processed-file records whose file vanished from
+  the lab's `fileadmin` (mounted read-only, changed by other threads) between step e and the check, and the
+  rebuild of that table. On production's own files this list is empty or real.
+- `vault:doctor`: exit 2, the CRITICAL that was there before; `extension:setup`: exit 0.
+
+**Verdict: the corrected command can run on production as the corrected runbook says:** one step per call,
+detached, about 1 h 10 min in all, every step exit 0 on production's data.
+
+## 4. The search index after a push
+
+`docs/reports/2026-12-overhaul/wp23-search-index-after-push.md` (runbook style); the step is
+`push_search_index()`, the last step of `Build/Scripts/sync-coolify.sh push` (skippable with
+`SKIP_SOLR_REINDEX=1`, exits 1 with "PUSH DONE, SEARCH INDEX NOT"). `sitepackage:solr:reindex` got `--verify`
+and `--check` (queue against documents per core, exit 1 on failed or pending items or empty cores). Measured on
+the lab's Solr: **1,386 s (23 min)** for 445 items, nothing failed or pending; site 505 alone 1,126 s. The
+push step's three paths were tested with a stand-in for `ssh`.

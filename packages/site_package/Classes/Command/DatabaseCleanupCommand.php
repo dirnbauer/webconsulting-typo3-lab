@@ -61,9 +61,13 @@ use Webconsulting\SitePackage\DatabaseCleanup\TableMetrics;
  *  g diffsource  empties the translation diff source (l10n_diffsource,
  *                l18n_diffsource) by SQL; changes the database only in the
  *                Development context (decision 2b/8 of 2026-12-05), reports
- *                everywhere. Runs before f so that f rebuilds those tables.
- *  f rebuild     reference index, OPTIMIZE TABLE for every table that shrank
- *                or whose diff source was emptied
+ *                everywhere. Runs before h so that h rebuilds those tables.
+ *  f rebuild     the reference index
+ *  h reclaim     gives the space back: rebuilds (ALTER TABLE … FORCE) every
+ *                table this run shrank, lost columns in or rewrote, and every
+ *                table with at least 10 MB and a quarter of its size free
+ *                (what earlier runs freed, e.g. one step per call); says per
+ *                table what it locks and for how long it is expected to take
  *
  * --step selects steps, --skip leaves steps out (e.g. --skip=diffsource).
  * Without --step every step except d schema runs.
@@ -91,8 +95,8 @@ final class DatabaseCleanupCommand extends Command
 {
     /**
      * Step name => letter, in the order they run. "diffsource" came later
-     * and got the next letter; it runs before "rebuild", which optimises the
-     * tables it rewrote.
+     * and got the next letter; "reclaim" (h) came last and runs last: it
+     * rebuilds the tables the steps before shrank or rewrote.
      */
     public const STEPS = [
         'deleted' => 'a',
@@ -102,12 +106,36 @@ final class DatabaseCleanupCommand extends Command
         'transient' => 'e',
         'diffsource' => 'g',
         'rebuild' => 'f',
+        'reclaim' => 'h',
     ];
+
+    /** Step h: a table is rebuilt for its free space alone from this much on, and only if it is this share of its size. */
+    private const RECLAIM_MIN_FREE_BYTES = 10485760;
+
+    private const RECLAIM_MIN_FREE_SHARE = 0.25;
+
+    /**
+     * Step h's estimate: MB of data and indexes rebuilt per second. Measured on
+     * the rehearsal with production's data (2026-12-06, MariaDB 11.8.9 with
+     * production's 384 MB buffer pool): tt_content, 267 MB after the cleanup,
+     * in 1.6 s; 58 tables in 4 s. Production's disk may be slower.
+     */
+    private const RECLAIM_MB_PER_SECOND = 150.0;
 
     /** Steps that run only when named with --step. */
     public const OPT_IN = ['schema'];
 
     private const ORPHAN_PASSES = 5;
+
+    /**
+     * Records per reference-index update while DataHandler deletes: the index
+     * changes DataHandler collects are applied after every batch, so a run that
+     * is killed leaves at most one batch of index rows stale (rehearsal
+     * finding 5: applied once at the end of the step, a killed step a left the
+     * index of 65,031 removed rows behind). The same work as one update at the
+     * end, split.
+     */
+    public const REFERENCE_INDEX_BATCH = 500;
 
     /** Rows per UPDATE of step diffsource. */
     private const DIFF_SOURCE_CHUNK = 500;
@@ -208,7 +236,7 @@ final class DatabaseCleanupCommand extends Command
         $this->quickReferenceIndex = (bool)$input->getOption('quick-refindex');
         $steps = self::selectSteps($input->getOption('step'), $input->getOption('skip'));
         if ($steps === null) {
-            $this->io->error('Unknown --step or --skip. Use: ' . implode(', ', array_keys(self::STEPS)) . ' (or the letters a-g).');
+            $this->io->error('Unknown --step or --skip. Use: ' . implode(', ', array_keys(self::STEPS)) . ' (or the letters a-h).');
             return Command::INVALID;
         }
         $refusal = self::executeRefusal(
@@ -261,6 +289,7 @@ final class DatabaseCleanupCommand extends Command
                     'transient' => $this->stepTransient(),
                     'diffsource' => $this->stepDiffSource(),
                     'rebuild' => $this->stepRebuild(),
+                    'reclaim' => $this->stepReclaim(),
                     default => null,
                 };
                 $report->text(sprintf('_Step %s took %.1f s, peak memory %s MB._', $step, microtime(true) - $started, TableMetrics::megabytes(memory_get_peak_usage(true))));
@@ -391,6 +420,10 @@ final class DatabaseCleanupCommand extends Command
         }
         $this->kept($plan['keptTables'], $plan['keptPages'], $plan['keptRecords']);
         $this->keptByReference($plan['keptByReference']);
+        if ($plan['leftToOrphans'] !== []) {
+            $report->text('Left to step b (flagged deleted, but translations whose original no longer exists; DataHandler does not delete those, step b removes them by SQL): '
+                . implode(', ', array_map(static fn(string $table, int $count): string => $table . ' ' . $count, array_keys($plan['leftToOrphans']), $plan['leftToOrphans'])) . '.');
+        }
 
         // What goes in total: the flagged rows and everything DataHandler
         // (and the passes after it) takes along.
@@ -554,9 +587,18 @@ final class DatabaseCleanupCommand extends Command
             if (!$this->execute) {
                 $this->countRows($records);
                 if ($records !== []) {
-                    $report->text('Their own children, translations and MM rows are not counted here (lower bound).');
-                    foreach (array_keys($records) as $table) {
-                        $this->lowerBound[$table] = 'children of orphaned children are not counted in the dry run';
+                    // What DataHandler takes along with them, counted the way
+                    // step a counts it (rehearsal finding 6: this used to be a
+                    // lower bound, and was not even that).
+                    $closure = $planner->cascade($records, []);
+                    $along = $this->notCounted($closure['rows']);
+                    if ($along !== [] || $closure['mm'] !== []) {
+                        $report->text('Going along with them (their own inline children and file references, translations, versions, MM rows): '
+                            . implode(', ', array_merge(
+                                array_map(static fn(string $table, array $uids): string => $table . ' ' . count($uids), array_keys($along), $along),
+                                array_map(static fn(string $table, int $count): string => $table . ' (MM rows) ' . $count, array_keys($closure['mm']), $closure['mm']),
+                            )) . '.');
+                        $this->countPlanned($letter === 'a' ? 'deleted' : 'orphans', $along, $closure['mm']);
                     }
                 }
                 return;
@@ -828,7 +870,7 @@ final class DatabaseCleanupCommand extends Command
     /**
      * Empties the translation diff source by SQL, in chunks: no DataHandler,
      * no history, no tstamp change, nothing else in the row moves. Rows stay,
-     * so the space comes back with OPTIMIZE TABLE in step f.
+     * so the space comes back with the table rebuild of step h.
      */
     private function stepDiffSource(): void
     {
@@ -894,7 +936,7 @@ final class DatabaseCleanupCommand extends Command
             $left += $planner->count($table, $info['condition']);
         }
         $report->text(sprintf(
-            'Emptied the diff source of %d row(s) in %d table(s); %s MB of field content. The tables shrink with OPTIMIZE TABLE in step f.%s',
+            'Emptied the diff source of %d row(s) in %d table(s); %s MB of field content. The tables shrink with the rebuild of step h (reclaim).%s',
             array_sum($emptied),
             count(array_filter($emptied)),
             TableMetrics::megabytes(array_sum(array_column($tables, 'bytes'))),
@@ -954,37 +996,113 @@ final class DatabaseCleanupCommand extends Command
             $report->text('--execute rebuilds the whole index (referenceindex:update); a dry run only counts the stale rows above.');
         }
 
-        $shrunk = [];
+        $this->missingRelations();
+    }
+
+    // ---------------------------------------------------------------- h
+
+    /**
+     * Gives back the space the removals left inside the tables' files: InnoDB
+     * keeps freed pages until the table is rebuilt (rehearsal on production's
+     * data: 2.0 GB stayed allocated when every step ran in its own call).
+     *
+     * Which tables: those this run shrank, lost columns in (d) or rewrote (g),
+     * from the run's own counts (a dry run: from what it plans); and those
+     * with at least 10 MB and a quarter of their size free, which is what an
+     * earlier call freed when the steps run one per call. Protected "never"
+     * tables are not rebuilt.
+     *
+     * How: ALTER TABLE … FORCE, ALGORITHM=INPLACE, LOCK=NONE: reads and writes
+     * go on while the table is copied; at the start and at the end the
+     * rebuild takes a short exclusive metadata lock, which waits for running
+     * transactions on that table, and queries on it queue behind it meanwhile.
+     * A table with a FULLTEXT or SPATIAL index can only be rebuilt with
+     * LOCK=SHARED: reads go on, writes wait for the whole rebuild.
+     */
+    private function stepReclaim(): void
+    {
+        $report = $this->report();
+        $report->section('h) Reclaim space (table rebuild)');
+        $own = [];
         if ($this->execute) {
             $now = $this->metrics->measure(array_keys($this->start));
             foreach ($this->start as $table => $before) {
                 if (isset($now[$table]) && $now[$table]['rows'] < $before['rows']) {
-                    $shrunk[] = $table;
+                    $own[$table] = 'this run removed ' . ($before['rows'] - $now[$table]['rows']) . ' row(s)';
                 }
             }
         } else {
-            $shrunk = array_keys(array_filter($this->planned, static fn(int $rows): bool => $rows > 0));
-        }
-        if ($this->execute) {
-            $shrunk = array_merge($shrunk, $this->altered);
-        }
-        $shrunk = array_values(array_unique(array_merge($shrunk, $this->rewritten)));
-        sort($shrunk);
-        $shrunk = array_values(array_filter($shrunk, static fn(string $table): bool => !ProtectedTables::isNeverTouched($table)));
-        $report->text(sprintf('OPTIMIZE TABLE for %d table(s) that lost rows or columns or whose diff source was emptied%s', count($shrunk), $shrunk === [] ? '.' : ':'));
-        $report->listing($shrunk, 30);
-        if ($this->execute && $shrunk !== []) {
-            foreach ($shrunk as $table) {
-                $connection = $this->connectionPool->getConnectionForTable($table);
-                try {
-                    $connection->executeQuery('OPTIMIZE TABLE ' . $connection->quoteIdentifier($table))->fetchAllAssociative();
-                } catch (\Throwable $exception) {
-                    $report->warning(sprintf('OPTIMIZE TABLE %s failed: %s', $table, $exception->getMessage()));
+            foreach ($this->planned as $table => $rows) {
+                if ($rows > 0) {
+                    $own[$table] = 'this run removes ' . (isset($this->lowerBound[$table]) ? 'at least ' : '') . $rows . ' row(s)';
                 }
             }
         }
-
-        $this->missingRelations();
+        foreach (array_merge($this->altered, $this->rewritten) as $table) {
+            $own[$table] = isset($own[$table]) ? $own[$table] . ', rewritten' : 'columns dropped or diff source emptied';
+        }
+        $sizes = $this->metrics->all();
+        $free = $this->metrics->freeBytes();
+        $candidates = $own;
+        foreach ($free as $table => $bytes) {
+            $size = $sizes[$table]['bytes'] ?? 0;
+            if (!isset($candidates[$table]) && $bytes >= self::RECLAIM_MIN_FREE_BYTES && $bytes >= self::RECLAIM_MIN_FREE_SHARE * max(1, $size)) {
+                $candidates[$table] = TableMetrics::megabytes($bytes) . ' MB free (freed earlier)';
+            }
+        }
+        $candidates = array_filter(
+            $candidates,
+            static fn(string $why, string $table): bool => isset($sizes[$table]) && !ProtectedTables::isNeverTouched($table),
+            ARRAY_FILTER_USE_BOTH,
+        );
+        ksort($candidates);
+        if ($candidates === []) {
+            $report->text('Nothing to do.');
+            return;
+        }
+        $shared = $this->metrics->tablesWithoutOnlineRebuild();
+        $report->text('Each table is rebuilt with ALTER TABLE … FORCE, ALGORITHM=INPLACE. LOCK=NONE: reads and writes go on; a short exclusive metadata lock at the start and the end waits for running transactions on that table, and queries on it wait behind it meanwhile. LOCK=SHARED (tables with a FULLTEXT or SPATIAL index): reads go on, writes wait for the whole rebuild. '
+            . sprintf('Expected time from the rehearsal on production\'s data: %.0f MB per second (tt_content, 267 MB: 1.6 s).', self::RECLAIM_MB_PER_SECOND));
+        $rows = [];
+        $total = 0.0;
+        foreach ($candidates as $table => $why) {
+            $bytes = $sizes[$table]['bytes'];
+            if (!$this->execute && ($this->start[$table]['rows'] ?? 0) > 0 && isset($this->planned[$table])) {
+                // What stays after the planned removal.
+                $bytes = (int)($bytes * max(0, $this->start[$table]['rows'] - $this->planned[$table]) / $this->start[$table]['rows']);
+            }
+            $estimate = max(0.1, $bytes / 1048576 / self::RECLAIM_MB_PER_SECOND);
+            $total += $estimate;
+            $lock = isset($shared[$table]) ? 'SHARED' : 'NONE';
+            $row = [$table, $why, TableMetrics::megabytes($sizes[$table]['bytes']), TableMetrics::megabytes($free[$table] ?? 0), $lock === 'NONE' ? 'NONE (reads and writes go on)' : 'SHARED (writes wait)', sprintf('%.1f', $estimate)];
+            if ($this->execute) {
+                $connection = $this->connectionPool->getConnectionForTable($table);
+                $started = microtime(true);
+                try {
+                    $connection->executeStatement('ALTER TABLE ' . $connection->quoteIdentifier($table) . ' FORCE, ALGORITHM=INPLACE, LOCK=' . $lock);
+                    $row[] = sprintf('%.1f', microtime(true) - $started);
+                } catch (\Throwable $exception) {
+                    $this->problems++;
+                    $row[] = 'failed';
+                    $report->error(sprintf('Rebuilding %s failed: %s. Nothing was removed by this; the space stays allocated.', $table, $exception->getMessage()));
+                }
+            }
+            $rows[] = $row;
+        }
+        $this->todo['reclaim'] += count($candidates);
+        $report->table(
+            array_merge(['Table', 'Why', 'MB (data and indexes)', 'MB free', 'Lock while rebuilding', 'Expected s'], $this->execute ? ['Took s'] : []),
+            $rows,
+        );
+        $report->text(sprintf('%d table(s), expected %.0f s in total; one table at a time.', count($candidates), $total));
+        if ($this->execute) {
+            $after = $this->metrics->freeBytes();
+            $report->text(sprintf(
+                'Free space in these tables: %s MB before, %s MB after.',
+                TableMetrics::megabytes(array_sum(array_intersect_key($free, $candidates))),
+                TableMetrics::megabytes(array_sum(array_intersect_key($after, $candidates))),
+            ));
+        }
     }
 
     /**
@@ -1032,6 +1150,7 @@ final class DatabaseCleanupCommand extends Command
         $io = $this->io();
         $io->progressStart(array_sum(array_map('count', $records)));
         $planner = $this->planner();
+        $done = 0;
         foreach ($records as $table => $uids) {
             // A workspace version (one flagged deleted in a workspace that still exists, or one of a
             // deleted workspace) cannot be deleted from live: it is discarded in its workspace.
@@ -1053,6 +1172,9 @@ final class DatabaseCleanupCommand extends Command
                     $dataHandler->deleteAction($table, $uid, true, true);
                 }
                 $io->progressAdvance();
+                if (++$done % self::REFERENCE_INDEX_BATCH === 0) {
+                    $dataHandler->updateReferenceIndex();
+                }
             }
         }
         $io->progressFinish();
@@ -1102,7 +1224,7 @@ final class DatabaseCleanupCommand extends Command
 
     /**
      * Runs a change and prints rows and MB before and after for every table
-     * it changed. MB only drop after OPTIMIZE TABLE (step f).
+     * it changed. MB only drop after the table rebuild of step h.
      */
     private function measured(callable $change): void
     {

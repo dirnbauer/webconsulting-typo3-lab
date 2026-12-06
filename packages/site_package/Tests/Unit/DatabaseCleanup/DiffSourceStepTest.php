@@ -132,9 +132,9 @@ final class DiffSourceStepTest extends TestCase
         $all = DatabaseCleanupCommand::selectSteps([]);
         self::assertNotNull($all);
         self::assertContains('diffsource', $all);
-        self::assertSame(['diffsource', 'rebuild'], array_slice($all, -2));
+        self::assertSame(['diffsource', 'rebuild', 'reclaim'], array_slice($all, -3), 'g before f; h (reclaim) rebuilds the tables g rewrote');
         self::assertSame(['diffsource', 'rebuild'], DatabaseCleanupCommand::selectSteps(['f,g']));
-        self::assertSame(['deleted', 'orphans', 'workspaces', 'transient', 'rebuild'], DatabaseCleanupCommand::selectSteps([], ['diffsource']));
+        self::assertSame(['deleted', 'orphans', 'workspaces', 'transient', 'rebuild', 'reclaim'], DatabaseCleanupCommand::selectSteps([], ['diffsource']));
         self::assertSame(['deleted', 'rebuild'], DatabaseCleanupCommand::selectSteps(['a', 'g', 'f'], ['g']));
         self::assertNull(DatabaseCleanupCommand::selectSteps([], ['nothing']));
     }

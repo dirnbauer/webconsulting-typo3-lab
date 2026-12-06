@@ -92,7 +92,7 @@ so no table or column is dropped; still, only this dump brings removed rows back
 ## 2. Dry run, and what to read in it
 
 ```bash
-t3 sitepackage:db:cleanup --step=deleted --step=orphans --step=workspaces --step=transient --step=rebuild \
+t3 sitepackage:db:cleanup --step=deleted --step=orphans --step=workspaces --step=transient --step=rebuild --step=reclaim \
   --report=var/db-cleanup/$STAMP-prod-dry-run.md
 t3 sitepackage:db:cleanup --step=schema --step=diffsource --report=var/db-cleanup/$STAMP-prod-dry-run-info.md   # information only
 docker cp "$WEB":/var/www/html/var/db-cleanup/$STAMP-prod-dry-run.md "$BK/"
@@ -101,8 +101,10 @@ docker cp "$WEB":/var/www/html/var/db-cleanup/$STAMP-prod-dry-run-info.md "$BK/"
 
 A dry run changes nothing (proven in the functional tests: every table's `CHECKSUM TABLE` is the same before and
 after). (rehearsal) On production's data the first dry run takes about **100 s** (step a plans 60 s, step f 37 s)
-and peaks at about **1 GB** of PHP memory; the information run 18 s. Expected totals on the copy: 502,033 items
-(step a 116,666 plus 448 orphaned children, b 1,333, c 0, e 4,413, f at least 379,173 index rows).
+and peaks at about **1 GB** of PHP memory; the information run 18 s. Expected totals on the copy with the
+corrected command (round 2): 502,248 items: a 117,240 (rows, incl. orphaned children and what goes along with
+them), b 1,363 (incl. 30 page translations step a leaves to it), c 0, e 4,413, f at least 379,173 index rows,
+h 59 tables to rebuild. Every table's number equalled what the execute removed (the index aside, see f).
 Ignore the line "Processed file records whose file is missing on disk" when the dry run does **not** run on
 production itself: off production the files are missing, so every record counts (4,204 on the copy). The second command lists what the schema step would drop and how much the diff sources hold; neither is
 executed in this runbook.
@@ -143,9 +145,9 @@ git checkout <the commit production runs>
 ddev config --project-name=typo3-lab-rehearsal && ddev start && ddev composer install   # needs the in2code token
 ddev import-db --file=~/prod-cleanup-rehearsal.sql.gz
 ddev exec env TYPO3_CONTEXT=Production vendor/bin/typo3 sitepackage:db:cleanup \
-  --step=deleted --step=orphans --step=workspaces --step=transient --step=rebuild --report=var/db-cleanup/rehearsal-dry-run.md
+  --step=deleted --step=orphans --step=workspaces --step=transient --step=rebuild --step=reclaim --report=var/db-cleanup/rehearsal-dry-run.md
 ddev exec env TYPO3_CONTEXT=Production vendor/bin/typo3 sitepackage:db:cleanup --execute --backup-confirmed \
-  --step=deleted --step=orphans --step=workspaces --step=transient --step=rebuild --report=var/db-cleanup/rehearsal-execute.md
+  --step=deleted --step=orphans --step=workspaces --step=transient --step=rebuild --step=reclaim --report=var/db-cleanup/rehearsal-execute.md
 ddev exec env TYPO3_CONTEXT=Production vendor/bin/typo3 sitepackage:db:cleanup --report=var/db-cleanup/rehearsal-after.md   # must say "Nothing left to do."
 ```
 
@@ -172,12 +174,22 @@ sections 1 and 2.
 ## 5. Execute, step by step, with a check after each
 
 One step per call. After each: read the step's section in its report, compare with the dry run, run the checks.
-If a step exits non-zero, stop (section 6).
+If a step exits non-zero, stop (section 6). Since the corrections of 2026-12-06 (WP23 round 2) an exit 1 means a
+real problem: the page translations without original that made step a exit 1 on production's data are left to
+step b and named in step a's report ("Left to step b").
+
+Every step runs **detached** from the SSH session (`docker exec -d`): a dropped connection does not stop it.
+`run` waits for the step's exit file; if the SSH session drops while it waits, reconnect, define the functions
+again with the same `STAMP` and call `wait_for <step>`.
 
 ```bash
-run() {   # run <step>: execute one step with its own report
-  t3 sitepackage:db:cleanup --execute --backup-confirmed --step="$1" --report=var/db-cleanup/$STAMP-prod-execute-$1.md
-  echo "exit $? for step $1"
+run() {   # run <step> [option]: one step, detached, its own report, log and exit file
+  docker exec -d -u www-data "$WEB" sh -c "vendor/bin/typo3 sitepackage:db:cleanup --execute --backup-confirmed --step=$1 ${2:-} --report=var/db-cleanup/$STAMP-prod-execute-$1.md > var/log/db-cleanup-$STAMP-$1.log 2>&1; echo \$? > var/log/db-cleanup-$STAMP-$1.exit"
+  wait_for "$1"
+}
+wait_for() {
+  until docker exec "$WEB" test -f "var/log/db-cleanup-$STAMP-$1.exit"; do sleep 30; done
+  echo "exit $(docker exec "$WEB" cat "var/log/db-cleanup-$STAMP-$1.exit") for step $1"
   docker cp "$WEB":/var/www/html/var/db-cleanup/$STAMP-prod-execute-$1.md "$BK/"
 }
 check() {
@@ -187,60 +199,53 @@ check() {
   sql "SELECT 'mails', COUNT(*) FROM tx_powermail_domain_model_mail WHERE deleted = 0; SELECT 'answers', COUNT(*) FROM tx_powermail_domain_model_answer WHERE deleted = 0"
 }
 
-run deleted;    check     # a: the big one; DataHandler, a few hundred rows per second
-run orphans;    check     # b
+run deleted;    check     # a: DataHandler, row by row; the long one (see the durations below)
+run orphans;    check     # b: also the translations step a left to it
 run workspaces; check     # c
 run transient;  check     # e (leave out if point 2 says so)
-run rebuild;    check     # f: full reference index and OPTIMIZE TABLE; tables are locked for seconds each
+run rebuild;    check     # f: the whole reference index (or: run rebuild --quick-refindex)
+run reclaim;    check     # h: rebuilds the shrunk tables, one at a time; the report lists each with its lock
 t3 cache:flush
 ```
 
 After every step, `check` must print the same values as the baseline for: answers without field, mails without
 form (both must not grow), `sys_history`, `sys_log`, live mails, live answers. The deleted counts may only fall.
 
-(rehearsal) Corrections to the block above, from the run on production's data:
+**Step h (reclaim)** gives the space back that the removals left inside the tables' files. It rebuilds every
+table that its own call shrank, and every table with at least 10 MB and a quarter of its size free, which is
+what steps a–e freed when they ran in calls of their own. Per table the dry run and the report say why, how
+large it is, the lock and the expected time: `ALTER TABLE … FORCE, ALGORITHM=INPLACE, LOCK=NONE`, so reads and
+writes go on, with a short exclusive metadata lock at the start and the end that waits for running
+transactions on that table. A table with a FULLTEXT or SPATIAL index gets `LOCK=SHARED` (writes wait for the
+whole rebuild); production has none among the tables the cleanup shrinks. `--skip=reclaim` leaves it out.
 
-- **Run step a detached.** It took **3 h 40 min** on the copy (two runs: 2 h until the rehearsal's own time limit
-  killed it, then 99 min for the rest) for 103,577 content elements, about 8–15 records per second. DataHandler
-  queries every inline child table `tt_content`'s TCA declares (hundreds of Content Blocks tables) for every
-  record. A closed SSH session kills a foreground `docker exec`; use
-  `docker exec -d -u www-data "$WEB" sh -c 'vendor/bin/typo3 sitepackage:db:cleanup --execute --backup-confirmed --step=deleted --report=var/db-cleanup/'$STAMP'-prod-execute-deleted.md > var/log/db-cleanup-deleted.log 2>&1'`
-  (or `tmux`), then wait for the report's "Step deleted took …" line. An interrupted step a is completed by
-  running it again (proven on the copy), but the reference-index rows of what the killed run removed stay
-  until step f.
-- **Step a exits 1 with "DataHandler left 30 of 130 pages row(s) in place".** These are deleted page
-  *translations* whose default-language page was removed earlier in the same step; DataHandler no longer deletes
-  them then. Check that every listed uid has `sys_language_uid > 0` and an `l10n_parent` that is gone
-  (`sql "SELECT COUNT(*) FROM pages p LEFT JOIN pages o ON o.uid = p.l10n_parent WHERE p.deleted = 1 AND p.sys_language_uid > 0 AND o.uid IS NULL"`
-  must equal the number in the message), then **continue with step b**, which removes them (it did on the
-  copy). Any other "DataHandler left" message: stop.
-- **Step f on its own optimises only `sys_refindex`.** It optimises the tables that lost rows *in its own run*;
-  run one step per call and the space of steps a–e is never given back (the copy kept 2.0 GB of free space in
-  its files). After step f run, by hand:
-  `sql "SELECT GROUP_CONCAT(CONCAT('\`', table_name, '\`')) FROM information_schema.tables WHERE table_schema = DATABASE() AND data_free > 10485760"`
-  and `OPTIMIZE TABLE` those tables (on the copy: 58 tables in 4 s, `tt_content` 1.6 s, 5.0 GB → 2.9 GB on disk).
-- **Durations on production's data** (instead of the synthetic figures above): dry run 100 s; a 13,170 s;
-  b 11 s; c 7 s; e 4 s; f 1,339 s with the full rebuild (`--quick-refindex` was not tried); OPTIMIZE by hand 4 s.
-  Peak PHP memory 950 MB in a, 1,030 MB in f. The longest single statement seen was 1.2 s (`DELETE FROM
-  sys_refindex`); DataHandler deletes are single-row statements, so no table is locked for longer than that.
-- **Do not run a dump or backup during step a**: the copy's run waited on another process's backup lock several
-  times (each wait under 1 s there, longer with a long dump).
+**Durations on production's data** (rehearsal of 2026-12-05/06 on a copy, MariaDB 11.8.9 with production's
+384 MB buffer pool and 1 GB memory limit; see `wp23-production-rehearsal.md`):
 
-(rehearsal) The figures in this paragraph come from the synthetic rehearsal and are far too low for production,
-which holds 1.63 million rows and 5.0 GB (not 320 MB); use the durations in the list below the block above.
-Synthetic figures (1.28 million rows, 660 MB): dry run 10 s;
-step a 110 s for some 15,000 removed records (DataHandler, row by row); b 2 s; c 4 s; e 1 s; f 11 s with
-`--quick-refindex`. Step f as written above rebuilds the whole reference index; WP1 measured 18 minutes for that on
-the lab. To keep it short, run `run rebuild` with `--quick-refindex` added to the command in `run()` (it deletes the
-index rows of removed records by SQL; DataHandler keeps the rest current) and schedule a full
-`t3 referenceindex:update` for a quiet hour. Peak memory per step stayed below 270 MB; the first command after a
-cache flush compiles the TCA and can reach about 900 MB, within the 2 GB `memory_limit`. The site stays online;
-`OPTIMIZE TABLE` locks one table at a time.
+| Step | Before the corrections (round 1) | With them (round 2) |
+|---|---:|---:|
+| dry run, all steps | 102 s | 87 s |
+| a deleted | 13,166 s (3 h 40 min), exit 1 | **3,074 s (51 min)**, exit 0 (while a Solr reindex loaded the same machine for 23 of them) |
+| b orphans | 11 s | 10 s |
+| c workspaces | 7 s | 8 s |
+| e transient | 4 s | 3 s |
+| f rebuild (full index) | 1,339 s | 1,011 s |
+| h reclaim | — (by hand: 58 tables in 4 s) | 5 s: `tt_content` (1,920 MB free) rebuilt in 1.6 s, 5,235 → 3,219 MB on disk |
+
+Peak PHP memory: 950 MB in a, 1,030 MB in f (2 GB `memory_limit`). The longest single statement seen in round 2
+was the rebuild of `tt_content` in step h (1.2 s in the process list, 1.6 s in all; reads and writes go on);
+DataHandler's statements stayed below 0.21 s. The site stays online.
+**Do not run a dump or backup during step a**: the copy's run waited on another process's backup lock several
+times.
+
+The reference index: DataHandler's index changes are applied every 500 records and at the end of the step
+(`DatabaseCleanupCommand::REFERENCE_INDEX_BATCH`), so a killed step leaves at most the index rows of the last
+500 records it removed; running the step again completes the removal, step f the index.
 
 At the end:
 
 ```bash
-t3 sitepackage:db:cleanup --step=deleted --step=orphans --step=workspaces --step=transient --step=rebuild \
+t3 sitepackage:db:cleanup --step=deleted --step=orphans --step=workspaces --step=transient --step=rebuild --step=reclaim \
   --report=var/db-cleanup/$STAMP-prod-after.md      # must report "Nothing left to do."
 docker cp "$WEB":/var/www/html/var/db-cleanup/$STAMP-prod-after.md "$BK/"
 t3 vault:doctor          # (rehearsal) compare with the baseline run: exit 2 with inventory.missing_secrets is production's state before the cleanup
