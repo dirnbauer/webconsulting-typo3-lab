@@ -55,7 +55,7 @@ export default Object.fromEntries([hubFilm({
         {
             chapter: 'MacBook Pro, 128 GB',
             answer: [machine(388, 'MacBook Pro with M5 Max, 128 GB', 'macbook-pro')],
-            say: 'The MacBook Pro with 128 gigabytes carries Qwen 4 as your coding agent\'s model. Unsloth published 75 to 91 tokens a second on it, depending on the build.',
+            say: 'The MacBook Pro with 128 gigabytes carries Qwen 4 as your coding agent\'s model. Unsloth published 69 to 91 tokens a second on it, depending on the build and the prompt.',
         },
         {
             chapter: 'Mac Studio, 256 GB',

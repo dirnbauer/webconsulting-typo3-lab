@@ -220,6 +220,7 @@ function designScore(id, spec, mp4, timeline) {
     const result = mixDesign({
         lines: timeline.lines.map((line) => ({ ...line, file: join(voices, line.file) })),
         music: existsSync(music) ? music : null,
+        musicAt: spec.musicAt ?? 0,
         duration: timeline.duration,
         picture: mp4,
         out: scored,

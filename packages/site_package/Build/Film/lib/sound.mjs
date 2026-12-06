@@ -91,7 +91,7 @@ function lufs(file) {
  * `out`: the output file; `work`: a scratch file prefix. Returns { integrated, truePeak, passes, gain,
  * ceiling, tail }. Throws when three passes do not reach the target.
  */
-export function mixDesign({ lines, music = null, duration, picture = null, out, work, bitrate }) {
+export function mixDesign({ lines, music = null, musicAt = 0, duration, picture = null, out, work, bitrate }) {
     const seconds = duration / 1000;
     const voiceWav = `${work}-voice.wav`;
     const mixWav = `${work}-mix.wav`;
@@ -107,8 +107,12 @@ export function mixDesign({ lines, music = null, duration, picture = null, out, 
         const musicGain = SOUND.music - lufs(music);
         const spans = lines.map((line) => [line.at, line.at + (line.end ?? line.duration)]);
         parts.push('-i', music);
-        graph += `;[1:a]aformat=sample_rates=44100:channel_layouts=stereo,atrim=0:${seconds},volume=${musicGain.toFixed(2)}dB,`
-            + `volume='${duckExpression(spans)}':eval=frame,afade=t=in:st=0:d=0.3,apad=whole_dur=${seconds}[music]`
+        // musicAt (ms, a film's own option, default 0): the bed enters that far into the film, so a film longer than the
+        // bed's audible part does not end in its fade-out. With 0 the filter is the same as before.
+        const bedIn = musicAt > 0 ? `atrim=0:${seconds - musicAt / 1000},adelay=${musicAt}|${musicAt}` : `atrim=0:${seconds}`;
+        const fadeIn = musicAt > 0 ? musicAt / 1000 : 0;
+        graph += `;[1:a]aformat=sample_rates=44100:channel_layouts=stereo,${bedIn},volume=${musicGain.toFixed(2)}dB,`
+            + `volume='${duckExpression(spans)}':eval=frame,afade=t=in:st=${fadeIn}:d=0.3,apad=whole_dur=${seconds}[music]`
             + ';[voice][music]amix=inputs=2:normalize=0:duration=first[mixed]';
     } else {
         graph += ';[voice]anull[mixed]';

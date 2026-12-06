@@ -7,4 +7,4 @@ for (const [id, runs] of Object.entries(d.runs)) {
     console.log(`${runs.map((r) => (r.right ? 'R' : 'w')).join(' ')}   ${topic[id]}`);
 }
 console.log(`runs right: ${d.summary.runs_right}`);
-console.log(`questions right in 2 of 3 runs: ${d.summary.questions_right_in_2_of_3_runs.split(':')[0]}`);
+console.log(`questions right in at least 2 of 3 runs: ${d.summary.questions_right_in_at_least_2_of_3_runs.split(':')[0]}`);

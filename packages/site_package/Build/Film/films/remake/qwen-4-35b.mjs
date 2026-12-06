@@ -39,24 +39,32 @@ export default Object.fromEntries([hubFilm({
     url: `https://${URL}`,
     accent: '#a3e635',
     music: 'focus',   // F5 round 7: a developer film; it shares 'focus' with the skill films, ai and agentic-skills ('calm' is for the client and editor films)
+    // The fact check of 2026-12-06 made two lines 2.2 s longer (73.9 s). The 'focus' bed is 75.05 s and falls below the
+    // tail check's -50 dB from about 71.6 s, so the bed enters 2.3 s into the film (while the title leaves) and ends
+    // where it ended under the old cut.
+    musicAt: 2300,
     maxSeconds: 75,
     newFilm: true,
     opening: {
         // "The numbers at a glance" at 1280 CSS px (qwen-stats-1280.png), the section on a white 16:9 canvas so the opening
-        // frame shows it whole (qwen-stats-16x9.png). The figure "37.0 GB": 70 px.
-        // The push-in goes to the two cards the voice names (parameters, context), not to the download card: its 37.0 GB
-        // (bytes counted in decimal) read against the terminal's "35 GB" (binary) confused testers (F5 round 7).
-        picture: { image: `${FOOT}shots/qwen-stats-16x9.png`, crop: [0, 0, 1, 1], textPx: 70, focus: [0.025, 0.285, 0.63, 0.26], url: URL },
+        // frame shows it whole (qwen-stats-16x9.png; re-captured 2026-12-06 after the fact check, capture script
+        // footage/developer-tools/capture/qwen-shots-20261206.mjs). The figure "35 billion": 55 px.
+        // The push-in goes to the two cards the voice names (parameters, context). Corrected 2026-12-06: Ollama's "35 GB"
+        // is decimal gigabytes with the decimals cut off (format/bytes.go), not binary; the Mac's download is 35.9 GB
+        // (the MLX build); the 37.0 GB the card showed until then belong to the GGUF build, which this Mac never ran.
+        picture: { image: `${FOOT}shots/qwen-stats-16x9.png`, crop: [0, 0, 1, 1], textPx: 55, focus: [0.025, 0.275, 0.63, 0.33], url: URL },
         say: 'Qwen 4 35B: three billion active parameters per token, a million tokens of context, Apache 2.0.',
     },
     beats: [
         {
             chapter: 'Can my machine run it?',
             answer: [
-                // The table "Can my machine run it?". Rows 41 px (tools/lines.py 0.25,0.35,0.3,0.4).
-                { image: `${FOOT}shots/qwen-machines-band.png`, crop: [0, 0.02, 1, 0.96], textPx: 41, focus: [0.25, 0.25, 0.5, 0.5], url: `${URL}#machines`, label: label('Can my machine run it?') },
+                // The table "Can my machine run it?" at 960 CSS px with its cells wrapped (same text; on the page at 960 px
+                // the table scrolls sideways), re-captured 2026-12-06. The crop is the table; the rule above it shows around it.
+                // Rows 41 px (measure-text.mjs 0.03,0.475,0.4,0.045).
+                { image: `${FOOT}shots/qwen-machines-band.png`, crop: [0, 0.385, 1, 0.585], textPx: 41, focus: [0.25, 0.42, 0.5, 0.5], url: `${URL}#machines`, label: label('Can my machine run it?') },
             ],
-            say: 'Download plus context must fit into memory; the page does the sum for five machines.',
+            say: 'What stays in memory, plus the context, must fit; the page does the sum for five machines.',
         },
         {
             chapter: 'One command',
@@ -133,10 +141,11 @@ export default Object.fromEntries([hubFilm({
         {
             chapter: 'Speed',
             answer: [
-                // The speeds table at 1280 CSS px (qwen-speeds-1280.png), columns Hardware, Build and Result with all rows, Unsloth's
-                // and the lab's own, on a white canvas of the band's aspect (qwen-speeds-table.png; nothing changed in the table).
-                // The Who-measured and Date columns are left out: the whole table cannot reach 24 px. Rows 40 px (measure-text.mjs).
-                { image: `${FOOT}shots/qwen-speeds-table.png`, crop: [0, 0, 1, 1], textPx: 40, focus: 'left', url: `${URL}#speeds`, label: label('Speeds, published and measured') },
+                // The speeds table, columns Hardware, Build and Result, cells wrapped at 958 CSS px (same text), re-captured
+                // 2026-12-06 with the corrected lab rows. The Who-measured and Date columns are left out: the whole table cannot
+                // reach 24 px. The crop starts at the row the voice names first (Mac M5 Max, llama.cpp) and holds the lab's
+                // three rows. Rows 40 px (measure-text.mjs).
+                { image: `${FOOT}shots/qwen-speeds-table.png`, crop: [0, 0.34, 1, 0.635], textPx: 40, focus: 'left', url: `${URL}#speeds`, label: label('Speeds, published and measured') },
             ],
             say: 'Unsloth published 91 tokens a second with llama.cpp on an M5 Max; our M1 Max wrote 40 to 45.',
         },
@@ -159,7 +168,7 @@ export default Object.fromEntries([hubFilm({
                         'w w w   Content Blocks definition',
                         'R w R   Console command registration',
                         'runs right: 11 of 30',
-                        ok('questions right in 2 of 3 runs: 4 of 10'),
+                        ok('questions right in at least 2 of 3 runs: 4 of 10'),
                     ],
                 },
                 highlight: { lines: [11, 11] },
@@ -180,7 +189,7 @@ export default Object.fromEntries([hubFilm({
                 },
                 focus: 'top',
             },
-            say: 'As your coding agent\'s model, asked about TYPO3 14, it said FLUIDTEMPLATE; the answer is PAGEVIEW.',
+            say: 'As your coding agent\'s model, asked about TYPO3 14, it called FLUIDTEMPLATE the standard; the object made for pages is PAGEVIEW.',
         },
     ],
     close: {
