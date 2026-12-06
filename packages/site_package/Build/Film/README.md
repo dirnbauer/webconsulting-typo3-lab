@@ -191,7 +191,7 @@ export default Object.fromEntries([hubFilm({
     page: 2232, slug: '/resources', url: `${HOST}/`,
     music: 'bright',                             // maxSeconds: 60 by default
     opening: {
-        picture: { image: shot('Frontend/frontend-feature-desiderio-home-hero-b85b6c67.webp'), url: 'webconsulting-typo3-lab.ddev.site/', textPx: 94 },
+        picture: { image: shot('Frontend/frontend-feature-desiderio-home-hero-76303610.webp'), url: 'webconsulting-typo3-lab.ddev.site/', textPx: 94 },
         say: 'Everything webconsulting builds for TYPO3 version 14 runs in one installation. Agencies and their clients can click through it, or download it.',
     },
     beats: [

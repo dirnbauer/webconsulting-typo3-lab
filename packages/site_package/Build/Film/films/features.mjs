@@ -70,7 +70,7 @@ export default Object.fromEntries([
         title: { sub: 'Articles and releases in your theme', key: 'georgringer/news', say: 'Desiderio’s templates give News your theme, from the list to the article.' },
         shots: [
             { image: 'Frontend/frontend-feature-news-list-0bd7324f.webp', eyebrow: 'List', head: 'Cards with page numbers', say: 'The list shows each article as a card, with its date, a teaser and page numbers below.' },
-            { image: 'Frontend/frontend-feature-news-article-cbd5d351.webp', eyebrow: 'Article', head: 'Date, teaser and content', say: 'Articles open with the date, the title and the teaser, followed by content elements.' },
+            { image: 'Frontend/frontend-feature-news-article-8d8836f7.webp', eyebrow: 'Article', head: 'Date, teaser and content', say: 'Articles open with the date, the title and the teaser, followed by content elements.' },
             { image: 'Backend/feature-news-record-3d1d82cc.webp', eyebrow: 'Backend', head: 'A familiar form for editors', say: 'Editors write in a record form, with tabs for media, categories and related articles.' },
             { image: 'Frontend/frontend-feature-news-dark-a3315d18.webp', eyebrow: 'Dark mode', head: 'The same list in dark mode', say: 'Switch to dark mode, and cards, badges and page numbers follow.' },
         ],
@@ -89,7 +89,7 @@ export default Object.fromEntries([
             { image: 'Backend/feature-visual-editor-entry-form-6ed8efcf.webp', eyebrow: 'Edit an entry', head: 'Rename in place. The form is one click away.', say: 'Rename an entry right in the list. For text and media, Edit in form opens the TYPO3 form.' },
             { image: 'Backend/feature-visual-editor-entries-tray-98e58e8d.webp', eyebrow: 'Add and remove', head: 'Add an entry. Keep control.', say: 'Add an entry below the list. New entries start hidden. Adding and removing save immediately.' },
             { image: 'Backend/feature-visual-editor-collection-settings-02c1b2d6.webp', eyebrow: 'Field settings', head: 'Layout choices beside the content', say: 'Field settings stay in their own panel. These changes wait for the next Save.' },
-            { image: 'Backend/feature-visual-editor-search-cf0a8d71.webp', eyebrow: 'Element library', head: 'Choose from live previews', say: 'Find new elements in the library, with live previews and search that forgives typos.' },
+            { image: 'Backend/feature-visual-editor-search-23103be8.webp', eyebrow: 'Element library', head: 'Choose from live previews', say: 'Find new elements in the library, with live previews and search that forgives typos.' },
             { image: 'Backend/feature-visual-editor-rte-toolbar-3a2e263b.webp', eyebrow: 'Rich text', head: 'A toolbar that stays on screen', say: 'The rich-text toolbar sits in one row above the text.' },
             { image: 'Backend/feature-visual-editor-link-helper-0579b9b7.webp', eyebrow: 'Links', head: 'Edit a link where it sits', say: 'Hover a button, and a chain icon opens the link browser.' },
         ],
@@ -153,7 +153,7 @@ export default Object.fromEntries([
         shots: [
             { image: 'Frontend/frontend-feature-solr-suggest-85633349.webp', eyebrow: 'Suggestions', head: 'Top results while you type', say: 'After three letters, suggestions and top results appear, usable with the keyboard.' },
             { image: 'Frontend/frontend-feature-solr-active-filter-4d0c9899.webp', eyebrow: 'Filters', head: 'One click narrows the results', say: 'Active filters show as chips, and every option keeps its own count.' },
-            { image: 'Frontend/frontend-feature-solr-dark-mode-bfe145bf.webp', eyebrow: 'Dark mode', head: 'The same page in dark mode', say: 'Switch the preset or dark mode, and search follows, with no CSS of its own.' },
+            { image: 'Frontend/frontend-feature-solr-dark-mode-31146e1f.webp', eyebrow: 'Dark mode', head: 'The same page in dark mode', say: 'Switch the preset or dark mode, and search follows, with no CSS of its own.' },
         ],
         end: { head: 'Search that <em>looks like your site.</em>', cta: 'Read the docs', url: 'typo3-lab.webconsulting.at/features/solr/', install: 'composer require apache-solr-for-typo3/solr', note: 'Labelled page numbers and filters, ready for screen readers', say: 'Apache Solr, styled by Desiderio.' },
     }),

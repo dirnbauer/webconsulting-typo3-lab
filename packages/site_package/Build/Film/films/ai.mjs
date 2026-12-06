@@ -124,9 +124,9 @@ export default Object.fromEntries([
         hook: { head: 'AI agents read your site <em>without a map.</em>', say: 'AI agents read your site without a map, and a hand-written llms.txt goes stale with the next new page.' },
         title: { sub: 'Your site, explained to AI agents', key: 'webconsulting/typo3-llms-txt', say: 'Every TYPO3 site and language serves an llms.txt and an agents.md, built from the page tree.' },
         shots: [
-            { image: 'Frontend/frontend-feature-llms-txt-agents-md-5e603f90.webp', eyebrow: 'agents.md', head: 'An operating guide for agents', say: 'agents.md lists the machine interfaces your site really has.' },
-            { image: 'Frontend/frontend-feature-llms-txt-per-language-052280a8.webp', eyebrow: 'Per language', head: 'One file per language', say: 'Each language gets its own file, with translated titles and URLs.' },
-            { image: 'Backend/feature-llms-txt-source-fields-d15e6c67.webp', eyebrow: 'Page fields', head: 'No extra fields to fill', say: 'Page titles and descriptions become the links, so there is nothing extra to maintain.' },
+            { image: 'Frontend/frontend-feature-llms-txt-agents-md-2696d5f5.webp', eyebrow: 'agents.md', head: 'An operating guide for agents', say: 'agents.md lists the machine interfaces your site really has.' },
+            { image: 'Frontend/frontend-feature-llms-txt-per-language-7af67176.webp', eyebrow: 'Per language', head: 'One file per language', say: 'Each language gets its own file, with translated titles and URLs.' },
+            { image: 'Backend/feature-llms-txt-source-fields-69a4cef4.webp', eyebrow: 'Page fields', head: 'No extra fields to fill', say: 'Page titles and descriptions become the links, so there is nothing extra to maintain.' },
         ],
         end: { head: 'A map <em>for AI agents.</em>', cta: 'View on GitHub', url: 'github.com/dirnbauer/typo3-llms-txt', install: 'composer require webconsulting/typo3-llms-txt', note: 'Every page sends a Link header to its llms.txt', say: 'llms.txt for TYPO3. Always up to date.' },
     }),

@@ -4234,7 +4234,7 @@ page's content corrected.
 | Film | Page | Length | Design | Last rendered | Still untrue on screen or spoken |
 |---|---|---|---|---|---|
 | agentic-skills | /ai/agentic-skills (8243) | 54.3 s | new (5 Dec) | 2026-12-05 | none found |
-| ai | /ai (2229) | 54.1 s | new (5 Dec) | 2026-12-06 | llms.txt picture said "62 Fluid components"; corrected (render of 6 Dec, seeded 06:00) |
+| ai | /ai (2229) | 54.1 s | new (5 Dec) | 2026-12-06 | none found (corrected 6 Dec, round 12) |
 | developer-tools | /developer-tools (10675) | 50.7 s | new (5 Dec) | 2026-12-05 | none found |
 | hardware | /developer-tools/local-models/hardware (10681) | 54.1 s | new (5 Dec) | 2026-12-05 | none found |
 | inkling-small | /developer-tools/local-models/inkling-small (10679) | 61.9 s | new (5 Dec) | 2026-12-05 | none found |
@@ -4260,20 +4260,20 @@ page's content corrected.
 | blog | /features/blog (1072) | 54.8 s | old | 2026-12-04 | none found |
 | capex-one | /software/capex-one (8232) | 71.7 s | old | 2026-12-04 | none found |
 | content-types | /content-types (1093) | 53.3 s | old | 2026-12-04 | none found |
-| content-types-content-editorial | /content-types/content-editorial (664) | 33.5 s | old | 2026-12-06 | captured page said "62 (Fluid) components" / "37 molecules"; corrected (render of 6 Dec, seeded 06:00) |
-| content-types-data-dashboards | /content-types/data-dashboards (666) | 35.8 s | old | 2026-12-06 | captured page said "62 (Fluid) components" / "37 molecules"; corrected (render of 6 Dec, seeded 06:00) |
-| content-types-features-benefits | /content-types/features-benefits (667) | 32.0 s | old | 2026-12-06 | captured page said "62 (Fluid) components" / "37 molecules"; corrected (render of 6 Dec, seeded 06:00) |
-| content-types-footers-utility-areas | /content-types/footers-utility-areas (668) | 33.6 s | old | 2026-12-06 | captured page said "62 (Fluid) components" / "37 molecules"; corrected (render of 6 Dec, seeded 06:00) |
-| content-types-hero-landing-intros | /content-types/hero-landing-intros (669) | 30.9 s | old | 2026-12-06 | captured page said "62 (Fluid) components" / "37 molecules"; corrected (render of 6 Dec, seeded 06:00) |
+| content-types-content-editorial | /content-types/content-editorial (664) | 33.5 s | old | 2026-12-06 | none found (corrected 6 Dec, round 12) |
+| content-types-data-dashboards | /content-types/data-dashboards (666) | 35.8 s | old | 2026-12-06 | none found (corrected 6 Dec, round 12) |
+| content-types-features-benefits | /content-types/features-benefits (667) | 32.0 s | old | 2026-12-06 | none found (corrected 6 Dec, round 12) |
+| content-types-footers-utility-areas | /content-types/footers-utility-areas (668) | 33.6 s | old | 2026-12-06 | none found (corrected 6 Dec, round 12) |
+| content-types-hero-landing-intros | /content-types/hero-landing-intros (669) | 30.9 s | old | 2026-12-06 | none found (corrected 6 Dec, round 12) |
 | content-types-leads-conversion | /content-types/leads-conversion (665) | 36.5 s | old | 2026-12-04 | none found |
-| content-types-navigation-wayfinding | /content-types/navigation-wayfinding (670) | 33.6 s | old | 2026-12-06 | captured page said "62 (Fluid) components" / "37 molecules"; corrected (render of 6 Dec, seeded 06:00) |
+| content-types-navigation-wayfinding | /content-types/navigation-wayfinding (670) | 33.6 s | old | 2026-12-06 | none found (corrected 6 Dec, round 12) |
 | content-types-people-team | /content-types/people-team (673) | 30.8 s | old | 2026-12-04 | none found |
 | content-types-plans-pricing | /content-types/plans-pricing (671) | 33.2 s | old | 2026-12-04 | none found |
-| content-types-trust-social-proof | /content-types/trust-social-proof (672) | 32.8 s | old | 2026-12-06 | captured page said "62 (Fluid) components" / "37 molecules"; corrected (render of 6 Dec, seeded 06:00) |
+| content-types-trust-social-proof | /content-types/trust-social-proof (672) | 32.8 s | old | 2026-12-06 | none found (corrected 6 Dec, round 12) |
 | context-edit-records | /features/context-edit-records (8182) | 44.3 s | old | 2026-12-04 | none found |
-| desiderio | /features/desiderio (1073) | 58.7 s | old | 2026-12-06 | fixed and seeded: page module now English with 63 components and 38 molecules (was 62 / 37) |
-| desiderio-product | / (505) | 91.2 s | own (Desiderio package) | 2026-12-06 | editing scene: committed screenshots `feature-visual-editor-element-library-17a5d6ac` and `-field-chooser-a068f1c8` show a cut "Download the demo" button: need new screenshots |
-| docx-editor | /features/docx-editor (2081) | 125.3 s | old | 2026-12-04 | backend header shows TYPO3 14.3.10 (the lab runs 14.3.12); a dated screenshot, minor |
+| desiderio | /features/desiderio (1073) | 58.7 s | old | 2026-12-06 | none found (corrected 6 Dec, round 12) |
+| desiderio-product | / (505) | 91.2 s | own (Desiderio package) | 2026-12-06 | none found (editing-scene screenshots re-made, film rendered 6 Dec, round 13) |
+| docx-editor | /features/docx-editor (2081) | 125.3 s | old | 2026-12-04 | backend header in the recorded clips shows TYPO3 14.3.10 (the lab runs 14.3.12). **Not corrected:** the ten recorded clips are no longer on this machine (neither in the cache nor in the repository); re-making them needs Microsoft Word driven on the owner's desktop (`capture-docx.mjs`) and the ten clips' segments re-timed. The label is about 8 px tall in the film |
 | easy-workspace | /features/easy-workspace (1071) | 49.6 s | old | 2026-12-04 | none found |
 | features | /features (1068) | 75.5 s | old | 2026-12-04 | none found |
 | how-we-earn | /pricing/how-we-earn (8341) | 58.4 s | old | 2026-12-04 | none found |
@@ -4281,10 +4281,10 @@ page's content corrected.
 | innesto | /features/innesto (8180) | 61.4 s | old | 2026-12-04 | none found |
 | jev | /ai/jev (2083) | 52.2 s | old | 2026-12-04 | none found |
 | ledger | /software/ledger (8230) | 57.0 s | old | 2026-12-04 | none found |
-| llms-txt | /ai/llms-txt (2087) | 55.3 s | old | 2026-12-04 | three showcase screenshots say "62 Fluid components" (`frontend-feature-llms-txt-agents-md-5e603f90`, `-per-language-052280a8` "62 Fluid-Komponenten", `feature-llms-txt-source-fields-d15e6c67`): need new screenshots |
+| llms-txt | /ai/llms-txt (2087) | 55.3 s | old | 2026-12-06 | none found (screenshots re-made 6 Dec, round 13) |
 | mcp-server | /ai/mcp-server (1070) | 49.0 s | old | 2026-12-04 | none found |
 | medatlas | /software/medatlas (8231) | 63.6 s | old | 2026-12-04 | none found |
-| news | /features/news (8181) | 56.6 s | old | 2026-12-04 | showcase screenshot `frontend-feature-news-article-cbd5d351` shows a "Download the demo" button: needs a new screenshot |
+| news | /features/news (8181) | 56.6 s | old | 2026-12-06 | none found (screenshot re-made 6 Dec, round 13) |
 | nr-llm-manual | /ai/nr-llm-manual (1309) | 58.3 s | old | 2026-12-04 | none found |
 | nr-vault | /features/nr-vault (8183) | 50.8 s | old | 2026-12-04 | none found |
 | powermail | /features/powermail (1076) | 51.4 s | old | 2026-12-04 | none found |
@@ -4292,13 +4292,139 @@ page's content corrected.
 | sg-apicore | /features/sg-apicore (1080) | 56.2 s | old | 2026-12-04 | none found |
 | skillflow | /ai/skillflow (1081) | 46.8 s | old | 2026-12-04 | none found |
 | skillspector | /ai/skillspector (2085) | 47.9 s | old | 2026-12-04 | none found |
-| solr | /features/solr (1074) | 43.9 s | old | 2026-12-04 | showcase screenshot `frontend-feature-solr-dark-mode-bfe145bf` shows "17 atoms 37 molecules": needs a new screenshot |
+| solr | /features/solr (1074) | 43.9 s | old | 2026-12-06 | none found (screenshot re-made 6 Dec, round 13) |
 | t3-ops | /software/t3-ops (8229) | 63.5 s | old | 2026-12-04 | none found |
 | templates | /templates (7930) | 91.2 s | own (webcon_templates) | 2026-12-04 | none found |
-| themes | /themes (1311) | 53.1 s | old | 2026-12-06 | home page showed "Download the demo"; corrected (render of 6 Dec, seeded 06:00) |
+| themes | /themes (1311) | 53.1 s | old | 2026-12-06 | none found (corrected 6 Dec, round 12) |
 | typo3-abilities | /ai/typo3-abilities (1240) | 47.4 s | old | 2026-12-04 | none found |
 | typo3-v14-strategy | /typo3-v14-strategy (1121) | 65.0 s | old | 2026-12-04 | none found |
 | usability-slogans | /usability-slogans (8342) | 305.3 s | old | 2026-12-04 | none found |
-| visual-editor | /features/visual-editor (2080) | 73.5 s | old | 2026-12-04 | showcase screenshot `feature-visual-editor-search-cf0a8d71` shows "Download the demo": needs a new screenshot |
+| visual-editor | /features/visual-editor (2080) | 73.5 s | old | 2026-12-06 | none found (screenshot re-made 6 Dec, round 13) |
 | workos | /features/workos (1075) | 49.4 s | old | 2026-12-04 | none found |
 | x402 | /features/x402-paywall (1077) | 54.7 s | old | 2026-12-04 | none found |
+
+# Round 13 (2026-12-06, 06:40 to 07:50): the untrue screenshots re-made, the films that show them refreshed
+
+## Pages corrected at their source first
+
+- **`/content-types/data-dashboards/` pie chart** ("The components behind every element"): the fixture
+  `desiderio/ContentBlocks/ContentElements/chart-pie/fixture.json` said Molecules 37, so the chart showed "Total 62". It
+  now says 38 in both forms (the segments text and `chart_data`); the chart shows 38 and a total of 63, in all four
+  languages (memories: the segments string in de, zh and hu). The page was seeded with
+  `desiderio:styleguide:seed --pages=/content-types/data-dashboards`; its film stayed.
+- **The counts test** (`site_package/Tests/Unit/ContentAudit/DesiderioCountsTest.php`) now reads series:
+  - "Label | value" lines in a string, and JSON lists of `{"label", "value"}` with numeric values;
+  - each part is compared with the canon, and a series of the four component layers is summed and compared with the
+    components count, which is the total the chart states;
+  - a new test case covers the old chart (found: 37 molecules and 62 twice each) and the corrected one (clean).
+  The suite passes (591), PHPStan clean.
+- **The v14 blog post about Desiderio** (`/14/desiderio-finished-typo3-pages-from-244-elements/`, page 2248) said
+  "62 Fluid components: 17 atoms, 37 molecules" in its body and description. Corrected in its source
+  (`Build/Data/v14-blog/extension-posts.json`) and in the payload, which I edited by hand rather than regenerated: the
+  generator would drop the `author_email` lines someone added since. Applied with `content:apply`; second dry run 0.
+
+## The screenshots
+
+Re-made with the showcase's own scripts, from today's lab, at their old sizes:
+- `capture-feature-screenshots.mjs --rewrite`, with a one-run English administrator's session, password generated and
+  never printed;
+- `capture-showcase-screenshots.mjs --rewrite` for the gallery and hero pictures.
+
+The administrator and its session were deleted afterwards, with every row the user left.
+
+| Screenshot | Old → new | Said | Says now |
+|---|---|---|---|
+| `frontend-feature-llms-txt-agents-md` | 5e603f90 → 2696d5f5 | 62 Fluid components | 63 |
+| `frontend-feature-llms-txt-per-language` | 052280a8 → 7af67176 | 62 Fluid-Komponenten | 63 |
+| `feature-llms-txt-source-fields` | d15e6c67 → 69a4cef4 | 62 | 63 |
+| `frontend-feature-llms-txt-llms` | c6dcc0ac → 81d3438c | 62 | 63 |
+| `frontend-feature-solr-dark-mode` | bfe145bf → 31146e1f | 37 molecules | (no count in today's results) |
+| `frontend-feature-news-article` | cbd5d351 → 8d8836f7 | Download the demo | today's header |
+| `feature-visual-editor-search` | cf0a8d71 → 23103be8 | Download the demo | today's page |
+| `feature-visual-editor-element-library` | 17a5d6ac → e630cce5 | Download the demo | today's page |
+| `feature-visual-editor-field-chooser` | a068f1c8 → a8716d4f | Download the demo | Request a demo |
+| `frontend-feature-agentation-frontend-note` | 2687acec → 70e2f466 | Download the demo | Request a demo |
+| `frontend-feature-blog-list` | 5ee060ab → d69aaec1 | Download the demo | today's page |
+| `frontend-feature-desiderio-home-hero` | b85b6c67 → 76303610 | Download the demo | Request a demo |
+| `feature-ai-assistant-toolbar` | 7addd12f → 733f6769 | Download the demo | 14.3.12, Request a demo |
+| `frontend-feature-pricing-dark` | dcf6dbfd → e982b218 | 62 components | 63 |
+| `frontend-gallery-toggle-pricing` | 8cab963a → f8b6922b | 62 components | 63 |
+| `frontend-hero-lagoon` | e69362e6 → 3c95b392 | 62 Fluid components | Request a demo |
+
+**Beyond the brief's list.** Six screenshots there were also untrue and in use on pages: llms-txt-llms,
+agentation-note, blog-list, home-hero, ai-assistant-toolbar and pricing-dark. Two more are named in the showcase code
+(gallery-toggle-pricing, hero-lagoon). I re-made them too.
+
+**Details:**
+- `frontend-feature-pricing-dark` had no capture definition, so I added one to
+  `Build/Data/feature-screenshots.frontend-sites.json` (dark, 1440 × 900, the plans section). Today's page has no
+  sticky header, so the new picture starts lower than the old one.
+- The Agentation shot needs the user's `agentation_frontend_enabled`, which TYPO3 14 keeps in `be_users.user_settings`
+  (not `uc`); it was set for the one-run user only.
+
+**References** brought to the new names:
+- the showcase data, fixtures, TypoScript and the product film's `film.html` (`--rewrite`);
+- by hand: the lab's film data (`features.json`, `focus.json`, each focus point carried over to the new file, stale
+  entries dropped), the film specs, the v14 blog's source and payload, Desiderio's `RetiredScreenshotTest` and the old
+  `lab-overview.mjs`.
+
+The dated manifest `feature-screenshots.refresh-20261012.manifest.json` keeps its record. Desiderio's unit suite
+passes (1598).
+
+## Pages seeded
+
+- The styleguide seed for the 17 Desiderio pages that showed a replaced picture, translations (0 missing), the three
+  Element Library folders (`desiderio:library:seed`), the blog payload, the pages' caches and Solr (21 pages indexed,
+  0 errors).
+- The seed removed three elements other seeders own, because their markers are not the "Seeded by" form the cleaner
+  keeps: Poppy on `/features`, the Netresearch talk and Typewright Connector cards on `/ai`.
+  `seed-netresearch-talk`, `seed-typewright-connector` and `seed-poppy` put them back. The 17 pages then had exactly
+  the elements, order and languages they had before.
+- `seed-poppy` also put its field guide between the hero and the film on `/ai/agent-nexus`. `films:seed` moved the film
+  back below the hero; both seeders' dry runs then report 0.
+- 45 old screenshot files and the replaced product-film pair were removed from `fileadmin` through TYPO3's file API
+  (no live reference; the reference index held only deleted references).
+
+## An incident, and its cause: the container's Desiderio was a stale copy for 24 minutes
+
+- **What happened:** at 06:47:44 the container's `vendor/webconsulting/desiderio` changed from a link to the clone (as
+  every other clone is linked) into a real directory holding the released 4.39.0 files. Most likely my copying of
+  screenshots into the host's `vendor/webconsulting/desiderio` caused it. On the host that path is a stale copy from
+  4 December (not a link), which the film server reads, and Mutagen synced it over the container's link.
+- **What ran on the old code:** one command, my styleguide seed of four feature pages at 06:50. Its old cleaner deleted
+  their films, and it wrote 14.1.2 and the old screenshots.
+- **The fix:** the stale host copy moved aside (scratchpad `vendor-desiderio-stale-host-copy`) and replaced by
+  `vendor/webconsulting/desiderio -> ../../packages/desiderio`, like the others. The container follows; the pages were
+  seeded again with the right code and the films re-created. All four pages now match their state before 06:50
+  exactly.
+- **Avoiding it:** never write into the host's `vendor/`; with the link, the film server reads the clone directly.
+
+## The films refreshed
+
+| Film | Old → new | Length | Frames | Audio stream | Captions | New frames |
+|---|---|---|---|---|---|---|
+| llms-txt | 0917654e → 49f5246f | 55.30 s = | 1659 = | identical | identical | 63 (13 frames), no 62 |
+| solr | f7dd1e7f → cfa513be | 43.93 s = | 1318 = | identical | identical | no 37 molecules |
+| news | b3d48e1c → 06e8bbab | 56.58 s = | 1697 = | identical | identical | no download button |
+| visual-editor | da5d0874 → e5d7bb79 | 73.47 s = | 2204 = | identical | 4 tracks identical | no download button |
+| Desiderio product film | 3305dff3 → fa4a3732 | 91.2 s = | 2736 = | identical, −16.1 LUFS, −1.3 dBFS | burned in, as before | changes 41.7–49.8 s (editing scene, "Request a demo"); encoder settling ≤ mse 7 to 58 s; elsewhere ≤ 2 |
+
+- The four older films used `--check-picture` and `--refresh-picture`. Their focus points fit the new pictures
+  (checked on frames).
+- The product film was rendered with its own script from its assets in the repository; the root page was seeded again
+  and the old pair removed.
+- All five on their pages: 16 of 16 views, played to the end in four languages, axe 0 / 0, each film directly after
+  the hero.
+- **Not needed:** the data-dashboards group film does not show the pie chart (its items are other charts). No film
+  shows the second batch of screenshots.
+
+**Not done: `docx-editor`.** Its backend header shows TYPO3 14.3.10 inside the ten recorded clips. Those clips are on
+neither this machine nor in the repository. Re-making them means running `capture-docx.mjs` again, which drives
+Microsoft Word on the owner's desktop for the round trip, and re-timing the ten clips' segments to the voice.
+
+**Seen, not caused:** on the `14lts` site the Element Library previews of `herosearch` and `searchheader` answer 500
+(2 of 284). They are search elements that use none of these pictures.
+
+## The table's last column
+
+68 of the 69 films: none found. `docx-editor`: the 14.3.10 header, for the reason above.
