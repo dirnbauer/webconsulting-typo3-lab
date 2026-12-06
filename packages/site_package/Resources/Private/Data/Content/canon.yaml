@@ -139,16 +139,11 @@ forbidden:
   - { pattern: '\b(406|1,?500|1,?200|1,?600)\s+(colou?r\s+)?pairs\b', message: 'the contrast audit checks 9,256 colour pairs' }
   - { pattern: '\b(8|eight)\s+(ready(-made)?\s+|Form\s+Framework\s+)forms\b', message: 'Desiderio has 9 ready Form Framework forms (Estimate joined)', sites: [desiderio, corporate-starter, element-library-de] }
   - { pattern: '\b(Mariahilfer\s+Stra(ss|ß)e\s+(1|42|103)|1060\s+(Vienna|Wien))\b', message: 'a real Vienna address; Desiderio shows the made-up addresses of facts.desiderio.demo_contact', sites: [desiderio] }
-  # Retired demo contact data: real streets and numbers that earlier seeds gave
-  # made-up companies. Desiderio uses facts.desiderio.demo_contact, every other
-  # site facts.webconsulting.
-  - { pattern: 'REMOVED-CANON-PATTERN-1', message: 'retired demo address, a real street: Desiderio shows facts.desiderio.demo_contact, every other site facts.webconsulting' }
-  - { pattern: 'REMOVED-CANON-PATTERN-2', message: 'retired demo phone number, possibly someone real: Desiderio uses the drama numbers of facts.desiderio.demo_contact, every other site +43 2626 20156 (facts.webconsulting.phone)' }
-  - { pattern: 'REMOVED-CANON-PATTERN-3', message: 'not a public webconsulting number: sites give +43 2626 20156 (facts.webconsulting.phone), Desiderio its drama numbers (facts.desiderio.demo_contact)' }
+  # Patterns that would name real streets, telephone numbers or register entries
+  # live in canon.local.yaml beside this file (git-ignored, merged when present).
   - { pattern: '@(webconsulting\.example|desiderio\.example|desiderio\.studio|meridiangroup\.at|helio-systems\.eu|atlasstudio\.example|northstarlabs\.example|falkensteg\.at|aichbrunn-kasse\.at|typo3camp-muenchen\.example)\b|\bteam@webconsulting\.at\b|\bdirnbauer@webconsulting\.at\b', message: 'retired or personal email address; contact email is office@webconsulting.at (careers@, press@ where they fit; facts.webconsulting.email)' }
   - { pattern: '\b(legal|privacy|accessibility|office|abrechnung)@example\.(com|org)\b', message: 'this site gives webconsulting''s contact email, office@webconsulting.at (facts.webconsulting.email)', sites: [astryx, agent-nexus, camp, blog-classico, v14-blog, typo3-blog, camino] }
   - { pattern: 'Mattersburg|Ungargasse|Berger-Stra(ß|ss)e|\+43\s?2626\s?20156|\+43262620156|@webconsulting\.at\b|\bFN\s?401904\s?k\b|\bATU68140807\b|Landesgericht\s+Eisenstadt|\bRennweg\b', message: 'Desiderio''s demo content gives no real address, phone number or email, webconsulting''s included: use facts.desiderio.demo_contact', sites: [desiderio, corporate-starter, element-library-de] }
-  - { pattern: 'REMOVED-CANON-PATTERN-4', message: 'retired demo register data; the imprint gives FN 401904 k, Landesgericht Eisenstadt, ATU68140807, DI(FH) Kurt Dirnbauer (facts.webconsulting.legal)' }
   - { pattern: '\b9\s?am\s?[–-]\s?5\s?pm\b|\bMo(n)?[–-]Fr(i)?,?\s+9[–-]17\b|\bSaturday\s+10:00\s*[–-]\s*14:00\b', message: 'retired demo office hours; webconsulting is open Mon–Thu 8:00–18:00, Fri 8:00–16:00 (facts.webconsulting.office_hours)', sites: [desiderio] }
   # Retired offers of the price scheme before 2026-09-27 (facts.desiderio.pricing and .services).
   - { pattern: '€\s?(49|149)\s*(\/|per|a)\s*(month|mo\b)|€\s?1,490\s*(\/|per|a)\s*year', message: 'retired plan prices: Studio €590, Agency €1,990, Partner €4,900 a year (facts.desiderio.pricing)', sites: [desiderio, astryx, corporate-starter, element-library-de] }

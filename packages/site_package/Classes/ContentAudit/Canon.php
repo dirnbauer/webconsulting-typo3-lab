@@ -10,6 +10,11 @@ use Symfony\Component\Yaml\Yaml;
  * The content canon: limits, facts, forbidden phrases, spelling and address
  * rules, read from Resources/Private/Data/Content/canon.yaml.
  *
+ * A second file beside it, canon.local.yaml (git-ignored, same format), is
+ * merged in when it exists: rules that must not be published themselves,
+ * such as patterns that name real streets or telephone numbers, live there.
+ * Lists are appended, maps merged key by key, a scalar of the local file wins.
+ *
  * Only reads and normalises. CanonChecker applies it.
  */
 final readonly class Canon
@@ -48,14 +53,58 @@ final readonly class Canon
         public array $quotedCopy = [],
     ) {}
 
-    public static function fromFile(string $path = self::DEFAULT_PATH): self
+    /**
+     * @param string|null $localPath the local addition; null: `<name>.local.yaml` beside $path, '' for none
+     */
+    public static function fromFile(string $path = self::DEFAULT_PATH, ?string $localPath = null): self
     {
         $data = Yaml::parseFile($path);
         if (!is_array($data)) {
             throw new \InvalidArgumentException(sprintf('Canon %s is not a YAML map.', $path), 1790000001);
         }
 
+        $localPath ??= self::localPathFor($path);
+        if ($localPath !== '' && is_file($localPath)) {
+            $local = Yaml::parseFile($localPath);
+            if ($local !== null && !is_array($local)) {
+                throw new \InvalidArgumentException(sprintf('Canon %s is not a YAML map.', $localPath), 1790000004);
+            }
+            $data = self::merge($data, $local ?? []);
+        }
+
         return self::fromArray($data, dirname($path));
+    }
+
+    public static function localPathFor(string $path): string
+    {
+        return (string)preg_replace('/\.ya?ml$/', '', $path) . '.local.yaml';
+    }
+
+    /**
+     * Lists are appended, maps merged key by key, anything else of $local wins;
+     * an empty list or map in $local changes nothing.
+     *
+     * @param array<mixed> $base
+     * @param array<mixed> $local
+     * @return array<mixed>
+     */
+    public static function merge(array $base, array $local): array
+    {
+        foreach ($local as $key => $value) {
+            if (!array_key_exists($key, $base)) {
+                $base[$key] = $value;
+            } elseif ($value === [] && is_array($base[$key])) {
+                continue;
+            } elseif (is_array($value) && is_array($base[$key]) && array_is_list($value) && array_is_list($base[$key])) {
+                $base[$key] = [...$base[$key], ...$value];
+            } elseif (is_array($value) && is_array($base[$key]) && !array_is_list($value) && !array_is_list($base[$key])) {
+                $base[$key] = self::merge($base[$key], $value);
+            } else {
+                $base[$key] = $value;
+            }
+        }
+
+        return $base;
     }
 
     /**
