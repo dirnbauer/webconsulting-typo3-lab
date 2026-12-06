@@ -1,0 +1,96 @@
+{
+    "version": 1,
+    "site": "camp",
+    "root": 933,
+    "language": 0,
+    "languageCode": "de",
+    "generated": "2026-12-06T04:10:00+01:00",
+    "_note": "QA4 2026-12-06: the six pages without a description showed the site's one German fallback in every language (QA crawl 2026-12-05). German here; en/zh/hu in mtug-camp-translations.json (sitepackage:apply-camp-translations). The thank-you page is not for search engines (no_index; the translations follow it, l10n_mode exclude).",
+    "records": [
+        {
+            "table": "pages",
+            "uid": 935,
+            "expect": {},
+            "set": {
+                "description": "Impressum der Website zum TYPO3 Camp München 2026: Anbieter ist die webconsulting business services gmbh in Mattersburg, mit Kontakt und Firmenbuchdaten."
+            },
+            "_context": {
+                "page": 935,
+                "roles": {
+                    "description": "meta"
+                }
+            }
+        },
+        {
+            "table": "pages",
+            "uid": 936,
+            "expect": {},
+            "set": {
+                "description": "Datenschutzerklärung zum TYPO3 Camp München 2026: welche Daten die Website und die Anmeldung verarbeitet haben, wozu und auf welcher Rechtsgrundlage."
+            },
+            "_context": {
+                "page": 936,
+                "roles": {
+                    "description": "meta"
+                }
+            }
+        },
+        {
+            "table": "pages",
+            "uid": 937,
+            "expect": {},
+            "set": {
+                "description": "Erklärung zur Barrierefreiheit der Website zum TYPO3 Camp München 2026: Maßstab sind WCAG 2.1 Stufe AA und EN 301 549, dazu der Stand der Vereinbarkeit."
+            },
+            "_context": {
+                "page": 937,
+                "roles": {
+                    "description": "meta"
+                }
+            }
+        },
+        {
+            "table": "pages",
+            "uid": 938,
+            "expect": {},
+            "set": {
+                "description": "Diese Seite gibt es auf der Website zum TYPO3 Camp München 2026 nicht. Über die Startseite und die Suche findet ihr den Rückblick und alle anderen Seiten."
+            },
+            "_context": {
+                "page": 938,
+                "roles": {
+                    "description": "meta"
+                }
+            }
+        },
+        {
+            "table": "pages",
+            "uid": 939,
+            "expect": {},
+            "set": {
+                "description": "Durchsucht alle Seiten zum TYPO3 Camp München 2026, vom Rückblick auf das Barcamp der Münchner TYPO3 User Group bis zu Tickets, Datenschutz und Impressum."
+            },
+            "_context": {
+                "page": 939,
+                "roles": {
+                    "description": "meta"
+                }
+            }
+        },
+        {
+            "table": "pages",
+            "uid": 941,
+            "expect": {},
+            "set": {
+                "description": "Danke für eure Anmeldung zum TYPO3 Camp München 2026. Das Camp fand vom 11. bis 13. September im Puchheimer Kulturzentrum statt.",
+                "no_index": 1
+            },
+            "_context": {
+                "page": 941,
+                "roles": {
+                    "description": "meta"
+                }
+            }
+        }
+    ]
+}

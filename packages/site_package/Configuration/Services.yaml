@@ -7,6 +7,11 @@ services:
   Webconsulting\SitePackage\:
     resource: '../Classes/*'
 
+  # A TypoScript userFunc (the host's robots.txt) is made with makeInstance,
+  # which reaches public services only.
+  Webconsulting\SitePackage\Seo\HostSitemaps:
+    public: true
+
   # sitepackage:seed-ai-stack: DataHandler, nr-llm's tool repositories and
   # TYPO3's settings file in production; tests pass their own.
   Webconsulting\SitePackage\AiStack\RecordWriter:

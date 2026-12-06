@@ -46,3 +46,14 @@ tt_content.blog_demandedposts.templateName = BlogPlugin
 tt_content.blog_relatedposts.templateName = BlogPlugin
 tt_content.blog_header.templateName = BlogPlugin
 tt_content.blog_footer.templateName = BlogPlugin
+
+# robots.txt at the host root names the sitemap of every site on the host
+# (crawlers read /robots.txt only; the other sites live below paths of the
+# same host). Classes/Seo/HostSitemaps.php. QA4, 2026-12-06.
+[site("identifier") == "desiderio"]
+desiderioRobotsTxt.20 = USER
+desiderioRobotsTxt.20 {
+  if.isTrue = {$desiderio.seo.robotsTxtEnabled}
+  userFunc = Webconsulting\SitePackage\Seo\HostSitemaps->render
+}
+[END]
