@@ -107,6 +107,22 @@ relink() {
   fi
 }
 
+# A link made in the container does not always reach the host. The sync leaves
+# Finder's .DS_Store files alone, so a host directory that holds one is not
+# removed, and the sync reports a conflict: a copy on the host, a link in the
+# container. The next write to that copy puts it back over the link, and the lab
+# runs the release again without saying so (desiderio, twice on 2026-12-06).
+# Only the host can see this, so only the host reports it.
+sync_conflicts() {
+  command -v ddev >/dev/null 2>&1 || return 0
+  local conflicts
+  conflicts=$(ddev mutagen status -l 2>/dev/null | sed -n '/^Conflicts:/,/^Status:/p' | grep -E '\((alpha|beta)\)[[:space:]]+vendor/' || true)
+  [ -n "$conflicts" ] || return 0
+  echo "file sync conflicts under vendor/: a copy on the host can replace a link in the container"
+  printf '%s\n' "$conflicts"
+  echo "fix on the host: move the copy away, then ln -s ../../packages/<clone> vendor/<vendor>/<package>"
+}
+
 status() {
   local linked=0
   for name in $(clone_names); do
@@ -129,6 +145,7 @@ status() {
       fi
     done < "$STATE"
   fi
+  sync_conflicts
   return "$linked"
 }
 
