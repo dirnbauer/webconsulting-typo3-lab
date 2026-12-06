@@ -2,7 +2,9 @@
 
 set -euo pipefail
 
-REMOTE_HOST="${TYPO3_LAB_REMOTE_HOST:-root@PRODUCTION_HOST}"
+# The SSH target of the production host is not kept in the repository: set
+# TYPO3_LAB_REMOTE_HOST (user@host, or a Host alias from ~/.ssh/config).
+REMOTE_HOST="${TYPO3_LAB_REMOTE_HOST:-}"
 STACK_LABEL="at.webconsulting.stack=typo3-lab"
 BACKUP_ROOT="${TYPO3_LAB_BACKUP_ROOT:-${PWD}/.tarballs/coolify-sync}"
 SSH_OPTIONS=(-o BatchMode=yes -o ConnectTimeout=15)
@@ -58,7 +60,8 @@ Pushes to main on GitLab build the images and deploy them (.gitlab-ci.yml).
 deploying. "status" shows the running image tag.
 
 Environment:
-  TYPO3_LAB_REMOTE_HOST     SSH target (default: root@PRODUCTION_HOST)
+  TYPO3_LAB_REMOTE_HOST     SSH target of the production host (required; user@host
+                            or a Host alias from ~/.ssh/config)
   TYPO3_LAB_BACKUP_ROOT     Local backup directory
   COOLIFY_URL               Coolify base URL (default: https://coolify.example.com)
   COOLIFY_APP_UUID          Application UUID (default: COOLIFY_APP_UUID)
@@ -557,6 +560,15 @@ publish_downloads_page() {
 }
 
 command="${1:-}"
+
+case "${command}" in
+    status|deploy|publish-snapshot|publish-downloads-page|publish-poppy|push|pull)
+        if [ -z "${REMOTE_HOST}" ]; then
+            echo "Set TYPO3_LAB_REMOTE_HOST to the SSH target of the production host (user@host or a ~/.ssh/config alias)." >&2
+            exit 2
+        fi
+        ;;
+esac
 
 case "${command}" in
     status)

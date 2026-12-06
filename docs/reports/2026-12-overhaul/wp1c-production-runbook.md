@@ -36,7 +36,7 @@ What stays switched off on production until the owner says otherwise:
 
 ## 0. Before you start
 
-On the production host (`ssh root@PRODUCTION_HOST`), in one shell:
+On the production host (`ssh "$TYPO3_LAB_REMOTE_HOST"`), in one shell:
 
 ```bash
 WEB=$(docker ps --filter label=at.webconsulting.stack=typo3-lab --filter label=com.docker.compose.service=web --format '{{.Names}}')
@@ -144,7 +144,7 @@ on a developer machine, never the shared lab and never the production database:
 
 ```bash
 # on the developer machine, with the owner's approval to copy production data there
-scp root@PRODUCTION_HOST:/var/backups/typo3-lab/db-cleanup-<STAMP>/database.sql.gz ~/prod-cleanup-rehearsal.sql.gz
+scp "$TYPO3_LAB_REMOTE_HOST":/var/backups/typo3-lab/db-cleanup-<STAMP>/database.sql.gz ~/prod-cleanup-rehearsal.sql.gz
 git clone <lab repository> ~/typo3-lab-rehearsal && cd ~/typo3-lab-rehearsal
 git checkout <the commit production runs>
 ddev config --project-name=typo3-lab-rehearsal && ddev start && ddev composer install   # needs the in2code token

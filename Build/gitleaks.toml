@@ -1,0 +1,46 @@
+# gitleaks configuration for Build/Scripts/check-secrets.sh.
+#
+# The default gitleaks rules plus an allowlist for the hits that were checked
+# by hand and are harmless. Keep every entry narrow (one file, or one fixed
+# phrase) and say why it is harmless; never allowlist a whole directory.
+
+# Paths start with (^|/): check-secrets.sh scans through symbolic links, and
+# gitleaks then reports the resolved, absolute path.
+
+[extend]
+useDefault = true
+
+# Unit tests that feed made-up secrets to the snapshot and Powermail scanners
+# to prove those scanners find them.
+[[allowlists]]
+description = "Synthetic secrets in scanner tests"
+paths = [
+    '''(^|/)Tests/Unit/Deployment/PowermailCheckTest\.php$''',
+    '''(^|/)Tests/Unit/Deployment/SnapshotSecretPatternsTest\.php$''',
+]
+
+# Placeholders in documentation and demo content, matched on the whole line.
+[[allowlists]]
+description = "Documented placeholders and fictional demo values"
+regexTarget = "line"
+regexes = [
+    # curl examples for the basic-auth login: the password is a placeholder
+    '''-u lab:PASSWORD\b''',
+    '''-u "lab:<basic auth password>"''',
+    # Terminal demo of the fictional "Signal Bureau" service (Desiderio content)
+    '''export SIGNAL_BUREAU_KEY=''',
+    # Prose about C2PA credentials in the Desiderio translations
+    '''C2PA crede''',
+]
+
+# Film script: "key" is a still's file name, not a credential.
+[[allowlists]]
+description = "Film title keys"
+targetRules = ["generic-api-key"]
+paths = ['''(^|/)packages/site_package/Build/Film/films/[^/]+\.mjs$''']
+
+# QA link table: documentation URLs whose query strings look like tokens.
+[[allowlists]]
+description = "Public documentation URLs in the QA link table"
+targetRules = ["generic-api-key"]
+paths = ['''(^|/)docs/reports/2026-12-overhaul/qa-references-table\.md$''']

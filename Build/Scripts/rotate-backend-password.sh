@@ -4,6 +4,7 @@
 #   Build/Scripts/rotate-backend-password.sh [--live] [--user NAME] [--out FILE]
 #
 #   --live       rotate on the Coolify site instead of this DDEV project
+#                (needs TYPO3_LAB_REMOTE_HOST: the SSH target of the production host)
 #   --user NAME  backend user to rotate (default: admin)
 #   --out FILE   where to write the new password (default: a 0600 file under
 #                .tarballs/, which is git-ignored)
@@ -72,7 +73,9 @@ case "$TARGET" in
         [ "${CHANGED:-0}" != "0" ] || { echo "no backend user named '${BE_USER}' was updated" >&2; exit 1; }
         ;;
     live)
-        REMOTE_HOST="${TYPO3_LAB_REMOTE_HOST:-root@PRODUCTION_HOST}"
+        # The production SSH target is not kept in the repository.
+        REMOTE_HOST="${TYPO3_LAB_REMOTE_HOST:-}"
+        [ -n "$REMOTE_HOST" ] || { echo "Set TYPO3_LAB_REMOTE_HOST to the SSH target of the production host (user@host or a ~/.ssh/config alias)." >&2; exit 2; }
         SSH_OPTIONS=(-o BatchMode=yes -o ConnectTimeout=15)
         STACK_LABEL="at.webconsulting.stack=typo3-lab"
         find_container() {

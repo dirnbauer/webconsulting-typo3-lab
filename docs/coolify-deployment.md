@@ -5,6 +5,11 @@ The TYPO3 lab is deployed from `docker-compose.coolify.yml` to
 volumes for MariaDB, `public/fileadmin`, TYPO3 runtime data, the TYPO3
 encryption key, and Solr data.
 
+The SSH target of the production host is not kept in this repository. The
+commands below, `Build/Scripts/sync-coolify.sh` and
+`Build/Scripts/rotate-backend-password.sh --live` read it from
+`TYPO3_LAB_REMOTE_HOST` (`user@host`, or a `Host` alias from `~/.ssh/config`).
+
 Powermail attachments keep their `uploads/tx_powermail/` paths. At startup,
 `typo3-provision-powermail-uploads` links that directory to
 `var/powermail-uploads` on the persistent runtime volume and makes only that
@@ -200,7 +205,7 @@ account must be allowed to send for `webconsulting.at`. Check what was queued
 instead of sent:
 
 ```bash
-ssh root@PRODUCTION_HOST 'docker exec $(docker ps --format "{{.Names}}" | grep "^web-kj8tir") grep -E "^(Date|To|Subject):" /var/www/html/var/log/mail.mbox | tail'
+ssh "$TYPO3_LAB_REMOTE_HOST" 'docker exec $(docker ps -qf label=at.webconsulting.stack=typo3-lab -f label=com.docker.compose.service=web) grep -E "^(Date|To|Subject):" /var/www/html/var/log/mail.mbox | tail'
 ```
 
 ## Deploy
@@ -479,7 +484,7 @@ If the site turns slow and `status` shows the containers healthy, check the
 host before deploying again:
 
 ```bash
-ssh root@PRODUCTION_HOST 'uptime; free -m; ps -C apache2 -o rss= | awk "{s+=\$1} END {print s/1024 \" MB in apache2\"}"'
+ssh "$TYPO3_LAB_REMOTE_HOST" 'uptime; free -m; ps -C apache2 -o rss= | awk "{s+=\$1} END {print s/1024 \" MB in apache2\"}"'
 ```
 
 `apache2ctl graceful` inside the web container reaps bloated workers without a
@@ -561,7 +566,7 @@ server, so commands that touch the secret run `--as-provisioner`.
 Check it:
 
 ```bash
-ssh root@PRODUCTION_HOST 'docker exec -u www-data $(docker ps -qf name=^web-COOLIFY_APP_UUID) vendor/bin/typo3 webcon-jev:ping --as-provisioner'
+ssh "$TYPO3_LAB_REMOTE_HOST" 'docker exec -u www-data $(docker ps -qf label=at.webconsulting.stack=typo3-lab -f label=com.docker.compose.service=web) vendor/bin/typo3 webcon-jev:ping --as-provisioner'
 ```
 
 Replace it by handing the new key to the one import command, never to the
@@ -570,7 +575,7 @@ history, and the remote side passes it to `docker exec` through the client's
 environment, so it never appears in a process list either:
 
 ```bash
-read -rs KEY && printf %s "$KEY" | ssh root@PRODUCTION_HOST 'TYPESAFE_API_KEY=$(cat) docker exec -u www-data -e TYPESAFE_API_KEY $(docker ps -qf name=^web-COOLIFY_APP_UUID) vendor/bin/typo3 webcon-jev:token:import --as-provisioner --force'; unset KEY
+read -rs KEY && printf %s "$KEY" | ssh "$TYPO3_LAB_REMOTE_HOST" 'TYPESAFE_API_KEY=$(cat) docker exec -u www-data -e TYPESAFE_API_KEY $(docker ps -qf label=at.webconsulting.stack=typo3-lab -f label=com.docker.compose.service=web) vendor/bin/typo3 webcon-jev:token:import --as-provisioner --force'; unset KEY
 ```
 
 `webcon-jev:vault:setup-provisioner` creates the provisioner if a database
