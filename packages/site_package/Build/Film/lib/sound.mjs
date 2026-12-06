@@ -51,9 +51,13 @@ export function measure(file) {
     return loud;
 }
 
-/** Trailing silence of a file's audio (ms): from the last silence that runs into the end. */
-export function trailingSilence(file, durationMs) {
-    const report = spawnSync('ffmpeg', ['-hide_banner', '-nostats', '-i', file, '-map', '0:a:0', '-af', 'silencedetect=n=-50dB:d=0.05', '-f', 'null', '-'], { encoding: 'utf8' }).stderr;
+/**
+ * Trailing silence of a file's audio (ms): from the last silence that runs into the end. The floor is -70 dBFS:
+ * the lab's bed (lib/music.mjs) rings out to silence by design (its last 0.5 s under -50 dBFS on its own), so
+ * only sound that has really stopped counts as silence.
+ */
+export function trailingSilence(file, durationMs, floor = -70) {
+    const report = spawnSync('ffmpeg', ['-hide_banner', '-nostats', '-i', file, '-map', '0:a:0', '-af', `silencedetect=n=${floor}dB:d=0.05`, '-f', 'null', '-'], { encoding: 'utf8' }).stderr;
     const starts = [...report.matchAll(/silence_start: (-?[0-9.]+)/g)].map((m) => Number(m[1]) * 1000);
     const ends = [...report.matchAll(/silence_end: (-?[0-9.]+)/g)].map((m) => Number(m[1]) * 1000);
     const last = starts.at(-1);

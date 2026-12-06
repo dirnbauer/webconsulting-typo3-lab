@@ -59,7 +59,7 @@ import { films as registry } from './films/index.mjs';
 import { remakes } from './films/remake/index.mjs';
 import { header } from './lib/timeline.mjs';
 import { CLOSE, soundProblems, verdict } from './lib/design.mjs';
-import { mixDesign } from './lib/sound.mjs';
+import { mixDesign, trailingSilence } from './lib/sound.mjs';
 import { bedFile } from './lib/music.mjs';
 import { captionCues, cueProblems, wrapCaption } from './lib/captions.mjs';
 import { pictureRefreshSource } from './lib/picture-refresh.mjs';
@@ -124,6 +124,21 @@ function lufs(file) {
     const match = [...report.matchAll(/I:\s+(-?[0-9.]+) LUFS/g)].pop();
     if (!match) throw new Error(`No loudness for ${file}`);
     return Number(match[1]);
+}
+
+/** RMS level (dBFS) of a file's audio over spans [startMs, endMs]. */
+function levelOver(file, spans) {
+    const raw = spawnSync('ffmpeg', ['-v', 'error', '-i', file, '-f', 'f32le', '-ac', '1', '-ar', '16000', '-'], { maxBuffer: 1 << 30 }).stdout;
+    const mono = new Float32Array(raw.buffer.slice(raw.byteOffset, raw.byteOffset + raw.byteLength));
+    let sum = 0;
+    let n = 0;
+    for (const [a, b] of spans) {
+        for (let i = Math.floor(a * 16); i < Math.min(mono.length, Math.ceil(b * 16)); i++) {
+            sum += mono[i] * mono[i];
+            n++;
+        }
+    }
+    return 10 * Math.log10(sum / Math.max(1, n) + 1e-20);
 }
 
 function ffmpeg(args, input) {
@@ -229,8 +244,19 @@ function designScore(id, spec, mp4, timeline) {
         out: scored,
         work: join(OUT, id),
         bitrate: AUDIO_BITRATE,
+        stems: true,
     });
-    const problems = [...soundProblems(result), ...(result.tail > CLOSE.tail + 50 ? [`${result.tail} ms of silence at the end; at most ${CLOSE.tail} ms`] : [])];
+    // The bed under the voice while it speaks (both rendered alone through the same mix), measured, not assumed.
+    const spans = timeline.lines.map((line) => [line.at, line.at + (line.end ?? line.duration)]);
+    const under = levelOver(result.stems.voice, spans) - levelOver(result.stems.music, spans);
+    // The end: the timeline ends the film 0.3 s after the last word (designTimeline `tail`). Measured on the sound,
+    // the soundtrack may not fall silent before the voice does: the bed rings out to silence by design, and the
+    // last word fades before its timestamp ends, so the voice's own trailing silence is the limit.
+    const voiceTail = trailingSilence(result.stems.voice, timeline.duration, -50);
+    for (const file of Object.values(result.stems)) unlinkSync(file);
+    console.log(`${id}: the bed is ${under.toFixed(1)} dB under the voice during speech`);
+    if (under < 12) throw new Error(`${id}: the bed is only ${under.toFixed(1)} dB under the voice during speech; at least 12`);
+    const problems = [...soundProblems(result), ...(result.tail > Math.max(CLOSE.tail, voiceTail) + 50 ? [`${result.tail} ms of silence at the end; at most ${Math.max(CLOSE.tail, voiceTail)} ms (the voice's own end)`] : [])];
     console.log(`${id}: ${result.integrated} LUFS, true peak ${result.truePeak} dBTP after AAC, ${result.passes} pass(es), gain ${result.gain.toFixed(2)} dB, ceiling ${result.ceiling.toFixed(2)} dBFS`);
     if (problems.length) throw new Error(`${id}: sound check failed: ${problems.join('; ')}`);
     renameSync(scored, mp4);
