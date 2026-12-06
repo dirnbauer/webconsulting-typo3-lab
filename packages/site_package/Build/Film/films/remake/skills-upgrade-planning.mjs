@@ -26,7 +26,7 @@ const RUN = 'Claude Code · film-upgrade-demo';
 
 export default Object.fromEntries([skillFilm({
     slug: 'upgrade-planning',
-    name: 'Upgrade planning',
+    name: 'Upgrade planning and migration',
     audience: 'For agencies who plan and run LTS upgrades of client sites.',
     opening: {
         // The site to upgrade, on TYPO3 13.4.40, as the run sealed it in Baseline A. textPx: the hero headline,

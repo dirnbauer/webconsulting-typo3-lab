@@ -29,7 +29,7 @@ const SCANNER = 'php ~/projects/film-runs/_skills-f4/typo3-skills/skills/typo3-u
 
 export default Object.fromEntries([skillFilm({
     slug: 'code-migration',
-    name: 'Code migration',
+    name: 'Automated code migration',
     audience: 'For extension developers and agencies who move extensions to TYPO3 v14.',
     opening: {
         // The migrated plugin in the page module of TYPO3 14.3.12: its preview, the hand fix of beat 5.

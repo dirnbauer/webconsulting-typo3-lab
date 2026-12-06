@@ -28,7 +28,7 @@ const STUDIO = 'Claude Code · Powermail Studio @ 7ca31e0';
 
 export default Object.fromEntries([skillFilm({
     slug: 'testing-quality',
-    name: 'Testing and quality',
+    name: 'Testing and code quality',
     audience: 'For extension developers who want each bug to come back as a test, not as a bug.',
     opening: {
         // The fixed module: the editor came back and the filter still says "elements". textPx: the heading
