@@ -1,3 +1,5 @@
+> Source: <https://github.com/gaumondp/t3-idea> (`README.md`), by Patrick Gaumond, licensed under the Apache License 2.0; copied unchanged on 2026-12-05, apart from this line. See `THIRD_PARTY_NOTICES.md` of `webconsulting/site-package`.
+
 # T3-Idea
 
 <img src="plugin/icon.svg" width="48" height="48" alt="T3-Idea icon: a white T3 and a wrench on TYPO3 orange">
