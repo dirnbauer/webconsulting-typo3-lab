@@ -290,6 +290,15 @@ Build/Scripts/check-published-secrets.sh --local
 It prints, per name, where the value in use comes from and "not published" or
 "PUBLISHED - replace it", and exits 1 while any secret in use is published.
 
+Before a push, `Build/Scripts/check-secrets.sh` scans the files Git would
+commit for secret values with gitleaks (`Build/Scripts/runTests.sh -s secrets`).
+`Build/Scripts/check-publishable.sh` fails on what is no secret but must not be
+public either (Playwright traces, HAR files, dumps, archives, `.DS_Store`, home
+folders, backup folder names, public IPv4 addresses, `root@` targets, backend
+`token=` values, paths of the internal reports); it runs first in
+`runTests.sh -s quality`, so the GitHub Quality job fails on it, and its
+exceptions, each with a reason, are in `Build/publishable-allowlist.tsv`.
+
 ### Rotating
 
 **WorkOS API key.**

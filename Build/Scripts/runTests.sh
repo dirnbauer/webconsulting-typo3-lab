@@ -103,6 +103,15 @@ case "${SUITE}" in
     deployPins)
         php Build/Scripts/check-deploy-pins.php
         ;;
+    publishable)
+        # Files and text that must not be published (traces, dumps, home
+        # folders, public IPv4 addresses, ...): Build/Scripts/check-publishable.sh.
+        Build/Scripts/check-publishable.sh
+        ;;
+    secrets)
+        # Secret values, with gitleaks (not installed in CI; run it locally).
+        Build/Scripts/check-secrets.sh
+        ;;
     databaseSchema)
         php Build/Scripts/check-database-schema.php
         ;;
@@ -118,6 +127,7 @@ case "${SUITE}" in
         npm run test:e2e
         ;;
     quality)
+        "${BASH_SOURCE[0]}" -s publishable
         "${BASH_SOURCE[0]}" -s composerValidate
         "${BASH_SOURCE[0]}" -s composerAudit
         "${BASH_SOURCE[0]}" -s phpLint

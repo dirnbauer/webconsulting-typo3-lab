@@ -1,0 +1,18 @@
+# Exceptions for Build/Scripts/check-publishable.sh, one per line, tab-separated:
+#
+#   RULE	PATH	MATCH	REASON
+#
+# RULE   a rule of the script (archive, ds-store, python-bytecode, database-dump,
+#        har, playwright-trace, home-path, backup-folder, root-at,
+#        backend-token, reports-path, ipv4) or * for all of them
+# PATH   extended regular expression over the whole repository path
+# MATCH  extended regular expression over the whole matched text, or *
+# REASON why this is fine to publish; an entry without one is an error
+#
+# Keep entries narrow: a path, not a folder, wherever one file is meant.
+
+*	Build/Scripts/check-publishable\.sh|Build/publishable-allowlist\.tsv|Tests/Unit/Deployment/CheckPublishableTest\.php	*	the guard's own patterns, this list and the made-up samples of its test
+reports-path	\.gitignore	*	the entry that keeps internal reports out of the repository
+database-dump	Build/Scripts/sql/webconsulting-contact-blog\.sql	*	a hand-written UPDATE migration of demo author addresses, not a dump
+ipv4	composer\.lock	*	Composer writes four-part normalised versions (1.54.0.1, 14.3.0.0), not addresses
+ipv4	.*	2\.3\.0\.[0-9]+|14\.0\.3\.[0-9]+	four-part versions of the lab's forks (friendlycaptcha 2.3.0.x, powermail_cond 14.0.3.x)

@@ -4,6 +4,22 @@ All notable changes to Webconsulting TYPO3 Lab are documented in this file.
 
 ## Unreleased
 
+### Before publication: what the public repository no longer carries — 2026-12-06
+
+- `Build/Scripts/check-publishable.sh` fails on files and text that do not
+  belong in a public repository (traces, dumps, archives, home folders,
+  public IPv4 addresses, backend tokens, internal report paths); exceptions
+  with their reasons are in `Build/publishable-allowlist.tsv`. It runs first in
+  `Build/Scripts/runTests.sh -s quality`.
+- The content canon merges a git-ignored `canon.local.yaml` beside
+  `canon.yaml`; the patterns that name real streets and numbers live there.
+- Snapshots refuse to build while `sitepackage:addresses:anonymise --dry-run`
+  reports real address records. The vhost serves nothing from
+  `fileadmin/_downloads` (allow-listed addresses had skipped the lab login there).
+- Blog comments wait for approval on all four blog sites.
+- `sync-coolify.sh deploy` and the GitLab deploy job read `COOLIFY_URL`,
+  `COOLIFY_APP_UUID` (and `COOLIFY_SERVER_UUID`) from the environment.
+
 ### Secrets live in Coolify; the local lab reads them from there — 2026-12-06
 
 - `config/system/secrets-from-environment.php`, required by production's
