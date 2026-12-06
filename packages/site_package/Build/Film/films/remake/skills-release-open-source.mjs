@@ -1,6 +1,6 @@
 /**
  * skills-release-open-source in the design of 2026-12-05: the final lines of the runs of 2026-12-05
- * (docs/reports/2026-12-overhaul/films-f2-skill-runs.md, 9.7), assembled by F4 (films-f4-assembly.md).
+ * (film worker F2), assembled by film worker F4.
  *
  * The release preparation of Powermail Studio 0.1.0 as the run produced it in its scratch clone
  * (~/projects/film-runs/skills-release-open-source/webcon_forms at fb41540; origin removed, nothing pushed,

@@ -1,7 +1,6 @@
 /**
  * inkling-small: film of the page /developer-tools/local-models/inkling-small (rewritten by WP17), design of
- * 2026-12-05. Film table: wp10-developer-tools.md section 6, rewritten as listed in
- * films-f7-developer-tools-films.md (film worker F7) after the owner's decision of 2026-12-05: no measurement on
+ * 2026-12-05. Film table of work package 10, rewritten by film worker F7 after the owner's decision of 2026-12-05: no measurement on
  * his machines. Every picture is the page, our diagram, or the recipe's public repository page; every number is
  * the documentation's or a named person's published measurement, never ours.
  *

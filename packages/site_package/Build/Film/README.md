@@ -4,7 +4,8 @@
 encodes with ffmpeg (BT.709, limited range: `lib/encode.mjs`). A film is a specification in `films/`; its
 narration timings are in `audio/<id>/narration.json`, the takes in `~/.cache/lab-films/audio/`; footage
 (stills, clips) in `~/.cache/lab-films/footage/`, made by `capture-frontend.mjs`, `capture-backend.mjs`,
-`capture-docx.mjs`. Reviews go to `reviews/`.
+`capture-docx.mjs`. Review output goes to the review notes outside the public repository (see
+[Raw records and review notes](#raw-records-and-review-notes)).
 
 There are two designs:
 
@@ -24,6 +25,17 @@ approved; then the old one is removed from `films/index.mjs` and the remake move
 
 The rules behind the new design are in `docs/plans/2026-12-05-film-remake.md` (sections 2 and 6). Every number
 is in `lib/design.mjs`; this file is all you need to write a film.
+
+## Raw records and review notes
+
+The raw records of the runs the films show (transcripts, logs, diffs: the run output each `footage/<film>/build.py`
+reads) and the review notes (stills, contact sheets, checks, silent cuts and the notes on them) are kept outside
+the public repository, in a private folder beside it: `LAB_INTERNAL_DIR`, by default the sibling folder
+`../webconsulting-typo3-lab-internal` of the lab root, as `film/footage/<film>/raw/` and `film/reviews/<id>/`.
+They hold run logs, local paths and review notes that are not for publication. The scripts find the folder
+through `internal()` in `lib/capture.mjs`, `footage/_tools/internal.py` and `${LAB_INTERNAL_DIR:-…}` in the
+shell scripts, and stop with one sentence when it is missing. What a film shows of a run is public: the answer
+pages in `footage/<film>/pages/`, their pictures and `manifest.json`.
 
 ## Writing a film in the new design
 
@@ -227,7 +239,7 @@ node packages/site_package/Build/Film/render-films.mjs --remake --film=<id>
 node packages/site_package/Build/Film/render-films.mjs --remake --list
 ```
 
-Output of `--review` and `--silent`, never in `Fixtures`:
+Output of `--review` and `--silent`, never in `Fixtures`, with the review notes (`$LAB_INTERNAL_DIR/film/`):
 
 - `reviews/<id>/stills/NN-<chapter>-<ms>ms.png`: `00-opening` (title over the picture, 1.5 s), `01-first-beat`
   (the opening picture after the title), per beat its midpoint, `NN-…-label` (label and ask chip in place),

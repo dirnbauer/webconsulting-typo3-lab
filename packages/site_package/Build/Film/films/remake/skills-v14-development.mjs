@@ -1,6 +1,6 @@
 /**
  * skills-v14-development in the design of 2026-12-05: the final lines of the runs of 2026-12-05
- * (docs/reports/2026-12-overhaul/films-f2-skill-runs.md, 9.7), assembled by F4 (films-f4-assembly.md).
+ * (film worker F2), assembled by film worker F4.
  *
  * Evidence: footage/skills-v14-development/ (manifest.json, "f4").
  *   raw/code/RecentPagesController.php, raw/51-api-lookup.txt   beat 2: the controller and the grep of the installed source

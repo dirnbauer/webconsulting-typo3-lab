@@ -3,13 +3,12 @@
  * planning thread, 2026-12-05): built from what needs nobody's screen, the page (which follows T3 Code's README
  * and user documentation), our diagram, and Homebrew's record of the cask on this Mac. Lines that only a
  * screen could prove (two threads running, a diff view, an approval on the phone) are rewritten to what the
- * documentation states. Film table: wp10-developer-tools.md section 6, rewritten as listed in
- * films-f7-developer-tools-films.md.
+ * documentation states. Film table of work package 10, rewritten by film worker F7.
  *
  * Evidence: footage/t3-code-f7/
  *   shots/t3code-960.png      the page at 960 CSS px, 3 device px (developer-tools/capture/page-shots.mjs)
  *   raw/01-brew-info.txt      `brew info --cask t3-code` on this Mac
- * `screenshot:` names the T3 Code screenshot (shot list B, films-f7-shot-list.md, on the demo project
+ * `screenshot:` names the T3 Code screenshot (shot list B of film worker F7, on the demo project
  * ~/projects/film-runs/dev-tools-demo) that replaces or joins the picture later; the line stays true.
  */
 

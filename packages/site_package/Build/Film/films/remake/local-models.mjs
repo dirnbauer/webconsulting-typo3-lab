@@ -1,7 +1,6 @@
 /**
- * local-models: film of the page /developer-tools/local-models, design of 2026-12-05. Film table:
- * docs/reports/2026-12-overhaul/wp10-developer-tools.md section 6, changed as listed in
- * films-f7-developer-tools-films.md (film worker F7).
+ * local-models: film of the page /developer-tools/local-models, design of 2026-12-05. Film table of
+ * work package 10, changed by film worker F7.
  *
  * Evidence: footage/local-models/ (manifest.json)
  *   shots/local-models-top-1280.png, local-models-needs-1280.png  the page at 1280 CSS px (regions), 3 device px: the

@@ -1,6 +1,6 @@
 /**
  * skills-content-modelling in the design of 2026-12-05: the final lines of the runs of 2026-12-05
- * (docs/reports/2026-12-overhaul/films-f1-skill-runs.md, round 2, "Final lines per film").
+ * (round 2 of the skill runs, film worker F1).
  *
  * Evidence: footage/skills-content-modelling/ (scratch DDEV project film-skills-content-modelling, TYPO3
  * 14.3.12, Content Blocks 2.4, news 14.1; removed after the run). Terminals are lines copied verbatim from

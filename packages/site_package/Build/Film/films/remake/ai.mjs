@@ -1,6 +1,5 @@
 /**
- * ai in the design of 2026-12-05: texts of plan 2026-12-05-film-remake.md, section 4.2 (films F6,
- * docs/reports/2026-12-overhaul/films-f6-hub-films.md).
+ * ai in the design of 2026-12-05: texts of plan 2026-12-05-film-remake.md, section 4.2 (film worker F6).
  *
  * Every picture is a capture of this lab on 2026-12-05 (TYPO3 14.3.12; nr-mcp-agent 0.40.0 on nr-llm 0.55.2,
  * skillflow 1.10.3, skillspector 1.2.6, mcp_server 0.9.8, abilities 1.3.2), made by

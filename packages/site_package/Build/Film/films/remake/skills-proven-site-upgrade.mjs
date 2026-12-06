@@ -1,6 +1,6 @@
 /**
  * skills-proven-site-upgrade in the design of 2026-12-05: the final lines of the proof run of 2026-12-05
- * (docs/reports/2026-12-overhaul/films-f2-skill-runs.md, 9.4 and 9.7), assembled by F4 (films-f4-assembly.md).
+ * (film worker F2), assembled by film worker F4.
  *
  * The run: scratch DDEV project film-upgrade-proof (~/projects/film-upgrade-proof, removed after the run; folder
  * kept, read-only here), TYPO3 13.4.40 → 14.3.12, harness t3u 2.1.0 with typo3-upgrade-run.patch applied before

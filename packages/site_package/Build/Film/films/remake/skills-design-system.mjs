@@ -1,7 +1,6 @@
 /**
  * skills-design-system in the design of 2026-12-05: the final lines of the runs of 2026-12-05
- * (docs/reports/2026-12-overhaul/films-f1-skill-runs.md, round 2, "Final lines per film"). Replaces the proof
- * film of films-f0-design.md.
+ * (round 2 of the skill runs, film worker F1). Replaces the proof film of the design (film worker F0).
  *
  * Evidence:
  *   clip wp6e-shadcn-presets   the lab's pricing page switching shadcn presets and going dark, recorded in this

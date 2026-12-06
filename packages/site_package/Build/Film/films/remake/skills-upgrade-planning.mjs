@@ -1,6 +1,6 @@
 /**
  * skills-upgrade-planning in the design of 2026-12-05: the final lines of the runs of 2026-12-05
- * (docs/reports/2026-12-overhaul/films-f2-skill-runs.md, 9.7), assembled by F4 (films-f4-assembly.md).
+ * (film worker F2), assembled by film worker F4.
  *
  * The run: scratch DDEV project film-upgrade-demo (~/projects/film-upgrade-demo, removed after the run; folder
  * kept), TYPO3 13.4.40 with the Introduction Package → 14.3.12.

@@ -1,7 +1,6 @@
 /**
  * developer-tools: the overview film of the section "Developer tools" (page /developer-tools), design of
- * 2026-12-05. Film table: docs/reports/2026-12-overhaul/wp10-developer-tools.md section 6, with the changes
- * listed in films-f7-developer-tools-films.md (film worker F7).
+ * 2026-12-05. Film table of work package 10, with the changes of film worker F7.
  *
  * Evidence: footage/developer-tools/ (manifest.json)
  *   shots/overview-960.png        the section page at 960 x 3275 CSS px, 3 device px (capture/page-shots.mjs)

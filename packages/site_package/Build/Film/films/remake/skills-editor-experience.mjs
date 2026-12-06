@@ -1,6 +1,6 @@
 /**
  * skills-editor-experience in the design of 2026-12-05: the final lines of the runs of 2026-12-05
- * (docs/reports/2026-12-overhaul/films-f1-skill-runs.md, round 2, "Final lines per film").
+ * (round 2 of the skill runs, film worker F1).
  *
  * Evidence: footage/skills-editor-experience/ (scratch DDEV project film-skills-editor-experience, TYPO3
  * 14.3.12, visual-editor 1.12.0, workspaces, records-list-types 2.0.3, news 14.1.3; removed after the run).

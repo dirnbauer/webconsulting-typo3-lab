@@ -1,7 +1,6 @@
 /**
  * qwen-4-35b: film of the page /developer-tools/local-models/qwen-4-35b (rewritten by WP17), design of
- * 2026-12-05. Film table: wp10-developer-tools.md section 6, rewritten as listed in
- * films-f7-developer-tools-films.md (film worker F7).
+ * 2026-12-05. Film table of work package 10, rewritten by film worker F7.
  *
  * Every number is the page's (with its source) or measured on this MacBook Pro, Apple M1 Max, 64 GB, on
  * 5 December 2026 (Ollama 0.40.21, qwen4; llama.cpp 1.1.1, unsloth UD-Q4_K_XL), under load from other work on

@@ -1,7 +1,6 @@
 /**
- * hardware: film of the page /developer-tools/local-models/hardware, design of 2026-12-05. Film table:
- * docs/reports/2026-12-overhaul/wp10-developer-tools.md section 6, changed as listed in
- * films-f7-developer-tools-films.md (film worker F7).
+ * hardware: film of the page /developer-tools/local-models/hardware, design of 2026-12-05. Film table of
+ * work package 10, changed by film worker F7.
  *
  * The owner decided on 2026-12-05 that no measurement is taken on his machines. Round 2 (planning thread): the
  * machine beats show our diagram of the four machines, one row outlined per beat; the opening and the job table are

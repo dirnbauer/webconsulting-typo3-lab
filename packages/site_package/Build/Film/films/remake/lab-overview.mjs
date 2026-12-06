@@ -1,7 +1,7 @@
 /**
  * lab-overview in the design of 2026-12-05: texts of plan 2026-12-05-film-remake.md, section 4.1.
  *
- * Proof film of the design (report films-f0-design.md). Every picture is a screenshot that exists in the
+ * Proof film of the design (film worker F0). Every picture is a screenshot that exists in the
  * lab today (Desiderio's Styleguide, the webcon-templates overview fixtures, the hub still of
  * capture-frontend.mjs --only=skills). Numbers in the voice are today's values ([244], [15] in the plan).
  *
@@ -34,7 +34,7 @@ export default Object.fromEntries([hubFilm({
     url: `${HOST}/`,
     accent: '#9fb4ff',
     palette: ['#4a57ff', '#7c5cff', '#2c5a52', '#c7863f'],
-    music: 'calm',   // F5 round 4: no 'bright' take was chosen; the hub films' default bed (calm-1), see films-f5-finish.md round 4
+    music: 'calm',   // F5 round 4: no 'bright' take was chosen; the hub films' default bed (calm-1)
     opening: {
         // The live start page (footage/lab-overview/capture.mjs --only=home; the Styleguide screenshot showed an older
         // line under the headline). The line "244 finished content elements and 15 theme presets …": 39 px

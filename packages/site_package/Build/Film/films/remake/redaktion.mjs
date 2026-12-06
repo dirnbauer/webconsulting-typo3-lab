@@ -1,6 +1,6 @@
 /**
  * redaktion (Typewright) in the design of 2026-12-05 (films F6, round 2; plan 2026-12-05-film-remake.md, section 4.4;
- * report docs/reports/2026-12-overhaul/films-f6-hub-films.md). The film id, the fixture folder and the audio folder
+ * film worker F6). The film id, the fixture folder and the audio folder
  * keep the old name, like the seed command's markers.
  *
  * The app's screens are German. Typewright has no English interface (2.5.1: `<html lang="de">`, every interface

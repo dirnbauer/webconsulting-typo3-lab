@@ -1,5 +1,5 @@
 /**
- * skills-code-migration in the design of 2026-12-05, round 3 of the assembly (F4, films-f4-assembly.md): a new
+ * skills-code-migration in the design of 2026-12-05, round 3 of the assembly (film worker F4): a new
  * run on a new subject, with the skills as they will be released (github.com/dirnbauer/typo3-skills, branch
  * fixes-2026-12 at 6095a84, cloned read-only to ~/projects/film-runs/_skills-f4).
  *

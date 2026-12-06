@@ -1,6 +1,6 @@
 /**
  * skills-accessibility in the design of 2026-12-05: the final lines of the runs of 2026-12-05
- * (docs/reports/2026-12-overhaul/films-f1-skill-runs.md, round 2, "Final lines per film").
+ * (round 2 of the skill runs, film worker F1).
  *
  * Evidence: footage/skills-accessibility/
  *   raw/scan-f3.log, raw/report-f3.md, raw/accessibility-statement-draft-f3.de.md  the fixed typo3-wcag22-aa-agentic tooling (re-run 18:05 after the reseed; the first run: raw/scan.log, raw/report.md)

@@ -1,6 +1,6 @@
 /**
  * skills-security-operations in the design of 2026-12-05: the final lines of the runs of 2026-12-05
- * (docs/reports/2026-12-overhaul/films-f1-skill-runs.md, round 2, "Final lines per film").
+ * (round 2 of the skill runs, film worker F1).
  *
  * Every answer is evidence of a real run, stored in footage/skills-security-operations/ (manifest.json):
  *   terminals  lines copied verbatim from raw/*.txt and raw/*.diff (the file is named in `source`); a gap
@@ -8,7 +8,7 @@
  *   pictures   the answer pages of build.py, re-rendered from pages/*.html at 2.5 device px per CSS px
  *              (footage/_tools/capture-hd.mjs → png-hd/), so a crop can show its text at 24 px or more
  * textPx is measured with measure-text.mjs on one line of the text the voice points at (rectangle in the
- * comment); docs/reports/2026-12-overhaul/films-f3-assembly.md lists every measurement.
+ * comment next to each picture).
  */
 
 import { skillFilm } from './design-film.mjs';

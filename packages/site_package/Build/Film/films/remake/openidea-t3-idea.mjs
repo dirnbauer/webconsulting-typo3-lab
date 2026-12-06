@@ -2,7 +2,7 @@
  * openidea-t3-idea: film of the page /developer-tools/openidea-t3-idea, design of 2026-12-05. Interim form
  * (film plan section 7; planning thread, 2026-12-05): built from what needs nobody's screen, the page, the
  * README Patrick Gaumond publishes, the plugin's manifest as installed on this Mac, and Homebrew's record of
- * the cask. Film table: wp10-developer-tools.md section 6, rewritten as listed in films-f7-developer-tools-films.md.
+ * the cask. Film table of work package 10, rewritten by film worker F7.
  *
  * Evidence: footage/openidea-t3-idea-f7/
  *   shots/openidea-960.png        the page at 960 CSS px, 3 device px (developer-tools/capture/page-shots.mjs)
@@ -11,7 +11,7 @@
  *   raw/02-brew-info.txt          `brew info --cask l0ng-ai/tap/openidea` on this Mac
  *   t3-idea-README.md             the README as fetched on 2026-12-05
  *
- * `screenshot:` on a beat names the OpenIDEA screenshot (shot list A, films-f7-shot-list.md) that replaces or
+ * `screenshot:` on a beat names the OpenIDEA screenshot (shot list A of film worker F7) that replaces or
  * joins its picture when the owner's screenshots exist; the voice line stays true with either picture.
  */
 

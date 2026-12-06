@@ -1,6 +1,6 @@
 /**
  * skills-search-seo-agents in the design of 2026-12-05: the final lines of the runs of 2026-12-05
- * (docs/reports/2026-12-overhaul/films-f1-skill-runs.md, round 2, "Final lines per film").
+ * (round 2 of the skill runs, film worker F1).
  *
  * Evidence: footage/skills-search-seo-agents/
  *   raw/seo.transcript.txt            the lab, read-only (GET and SQL), 2026-12-05 14:44–14:45; its curl lines were
