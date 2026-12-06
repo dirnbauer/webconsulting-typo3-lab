@@ -134,9 +134,11 @@ def write(path: Path, content: str) -> None:
 
 
 def save_manifest(path: Path, manifest: dict) -> None:
-    """Keeps the focus rectangles capture.mjs measured on an earlier run."""
+    """Keeps the focus rectangles capture.mjs measured on an earlier run, and the top-level sections that later
+    rounds added by hand (f3_round2, f4, …), which the build does not write."""
     if path.exists():
         old = json.loads(path.read_text())
+        manifest.update({key: value for key, value in old.items() if key not in manifest})
         old_beats = {beat["beat"]: beat for beat in old.get("beats", [])}
         for beat in manifest["beats"]:
             for shot in beat.get("pictures", []):

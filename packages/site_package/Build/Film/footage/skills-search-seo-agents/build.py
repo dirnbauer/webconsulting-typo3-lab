@@ -45,8 +45,10 @@ jl = json.loads((RAW / "structured-data" / "article-after.jsonld.json").read_tex
 art = jl["mainEntity"]
 shown = {k: art[k] for k in ("@type", "headline", "description", "datePublished", "author", "inLanguage") if k in art}
 jlines = json.dumps(shown, indent=1, ensure_ascii=False).splitlines()
-chk_b = [l for l in sd[:sd.index(next(l for l in sd if l.startswith("# template fixed")))] if l.startswith(("ERROR", "NOTE", "1 error", "0 error"))]
-chk_a = [l for l in sd[sd.index(next(l for l in sd if l.startswith("# template fixed"))):] if l.startswith(("ERROR", "NOTE", "1 error", "0 error"))]
+# The run's marker comment carries its time: "# 2026-12-05T15:11:55+01:00 template fixed: …".
+fixed = next(i for i, l in enumerate(sd) if l.startswith("#") and "template fixed" in l)
+chk_b = [l for l in sd[:fixed] if l.startswith(("ERROR", "NOTE", "1 error", "0 error"))]
+chk_a = [l for l in sd[fixed:] if l.startswith(("ERROR", "NOTE", "1 error", "0 error"))]
 body = '<div class="cols">' + ev.terminal("the record (tx_news_domain_model_news 1)", [r[:60] for r in rec]) \
     + ev.terminal("JSON-LD on its detail page (brotkrueml/schema, from the record)", [l[:64] for l in jlines]) \
     + ev.terminal("offline check (schema.org 30.1 vocabulary)", ["before:"] + [l[:60] for l in chk_b] + ["", "after the template fix:"] + chk_a, focus=(len(chk_b) + 2, len(chk_b) + 4)) + "</div>"
