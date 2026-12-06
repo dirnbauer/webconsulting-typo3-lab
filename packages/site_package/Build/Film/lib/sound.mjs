@@ -86,12 +86,13 @@ function lufs(file) {
 }
 
 /**
- * Mixes and encodes the soundtrack. `lines`: [{ file, at, duration, end? }] (ms, film time); `music`: a bed
- * file or null; `duration`: the film (ms); `picture`: the picture-only MP4 to mux with, or null for an M4A;
+ * Mixes and encodes the soundtrack. `lines`: [{ file, at, duration, end? }] (ms, film time); `spans`: [[startMs,
+ * endMs]] of speech for the ducking (default: the lines); `music`: a bed file (lib/music.mjs) or null; `duration`: the film (ms); `picture`: the picture-only MP4 to mux with, or null for an M4A;
  * `out`: the output file; `work`: a scratch file prefix. Returns { integrated, truePeak, passes, gain,
- * ceiling, tail }. Throws when three passes do not reach the target.
+ * ceiling, tail } and, with `stems`, the voice and the bed alone (`stems.voice`, `stems.music`, WAV, before the final
+ * gain). Throws when three passes do not reach the target.
  */
-export function mixDesign({ lines, music = null, musicAt = 0, duration, picture = null, out, work, bitrate }) {
+export function mixDesign({ lines, spans: speech = null, music = null, musicAt = 0, duration, picture = null, out, work, bitrate, stems = false }) {
     const seconds = duration / 1000;
     const voiceWav = `${work}-voice.wav`;
     const mixWav = `${work}-mix.wav`;
@@ -105,7 +106,8 @@ export function mixDesign({ lines, music = null, musicAt = 0, duration, picture 
     let graph = `[0:a]volume=${voiceGain.toFixed(2)}dB[voice]`;
     if (music && existsSync(music)) {
         const musicGain = SOUND.music - lufs(music);
-        const spans = lines.map((line) => [line.at, line.at + (line.end ?? line.duration)]);
+        // `spans` (ms): where the voice speaks, when the lines do not say it (one separated voice track for a whole film).
+        const spans = speech ?? lines.map((line) => [line.at, line.at + (line.end ?? line.duration)]);
         parts.push('-i', music);
         // musicAt (ms, a film's own option, default 0): the bed enters that far into the film, so a film longer than the
         // bed's audible part does not end in its fade-out. With 0 the filter is the same as before.
@@ -119,6 +121,12 @@ export function mixDesign({ lines, music = null, musicAt = 0, duration, picture 
     }
     graph += `;[mixed]atrim=0:${seconds},afade=t=out:st=${Math.max(0, seconds - CLOSE.fade / 1000)}:d=${CLOSE.fade / 1000}[out]`;
     run([...parts, '-filter_complex', graph, '-map', '[out]', '-ar', '44100', mixWav]);
+    // stems: the voice and the bed alone, through the same graph (the other one silenced), for measurements.
+    const stemFiles = stems ? { voice: `${work}-stem-voice.wav`, music: `${work}-stem-music.wav` } : null;
+    if (stemFiles) {
+        run([...parts, '-filter_complex', graph.replace('[voice][music]amix', '[voice]volume=0[silent];[silent][music]amix'), '-map', '[out]', '-ar', '44100', stemFiles.music]);
+        run([...parts, '-filter_complex', graph.replace('[voice][music]amix', '[music]volume=0[quiet];[voice][quiet]amix'), '-map', '[out]', '-ar', '44100', stemFiles.voice]);
+    }
     let settings = { gain: SOUND.integrated - lufs(mixWav), ceiling: -2 };
     let measured = null;
     let used = settings;
@@ -136,5 +144,5 @@ export function mixDesign({ lines, music = null, musicAt = 0, duration, picture 
         settings = next;
     }
     for (const file of [voiceWav, mixWav]) if (existsSync(file)) unlinkSync(file);
-    return { ...measured, passes: Math.min(passes + 1, 3), ...used, tail: trailingSilence(out, duration) };
+    return { ...measured, passes: Math.min(passes + 1, 3), ...used, tail: trailingSilence(out, duration), ...(stemFiles ? { stems: stemFiles } : {}) };
 }

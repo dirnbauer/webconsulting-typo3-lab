@@ -41,8 +41,9 @@
  *
  * The soundtrack: each narration line (<cache>/audio/<id>/, from
  * generate-film-audio.mjs) at the time film.html gives it, the music bed
- * (<cache>/music/<bed>.mp3) 15 LU under the voice and 10 % louder in the
- * pauses, faded in and out, then one measured gain to -16 LUFS and a limiter.
+ * (the film's `music`, synthesised by lib/music.mjs to the length it plays)
+ * 15 LU under the voice and 10 % louder in the pauses, faded in and out, then
+ * one measured gain to -16 LUFS and a limiter.
  * The start card is silent: the music starts with the scenes and fades out
  * where they end, while the closing card holds (lib/timeline.mjs LEAD, TAIL).
  */
@@ -53,12 +54,13 @@ import { createReadStream, existsSync, mkdirSync, readFileSync, readdirSync, ren
 import { createServer } from 'node:http';
 import { dirname, extname, join, normalize, relative, resolve } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
-import { CACHE, FILM, LAB, argument, chromium } from './lib/capture.mjs';
+import { CACHE, FILM, LAB, argument, chromium, internal } from './lib/capture.mjs';
 import { films as registry } from './films/index.mjs';
 import { remakes } from './films/remake/index.mjs';
 import { header } from './lib/timeline.mjs';
 import { CLOSE, soundProblems, verdict } from './lib/design.mjs';
 import { mixDesign } from './lib/sound.mjs';
+import { bedFile } from './lib/music.mjs';
 import { captionCues, cueProblems, wrapCaption } from './lib/captions.mjs';
 import { pictureRefreshSource } from './lib/picture-refresh.mjs';
 import { audioArgs, audioBitrate, intermediateArgs, webArgs } from './lib/encode.mjs';
@@ -72,7 +74,8 @@ const SKIP_UNANSWERED = process.argv.includes('--skip-unanswered');
 const films = REMAKE ? remakes : registry;
 if (REMAKE && REFRESH_PICTURE) throw new Error('--refresh-picture/--check-picture are for films already rendered; a remake renders whole');
 if (SKIP_UNANSWERED && !(SILENT || REVIEW_ONLY || process.argv.includes('--list'))) throw new Error('--skip-unanswered is for silent review cuts only (--silent or --review): a film that ships has an answer in every beat');
-const REVIEWS = join(dirname(fileURLToPath(import.meta.url)), 'reviews');
+/** Review stills, contact sheets and silent cuts: with the review notes, outside the public lab (lib/capture.mjs internal()). */
+const REVIEWS = (REMAKE ? internal('film/reviews') : null);
 // Independent renders must never share intermediate frame parts.
 const OUT = REFRESH_PICTURE ? join(CACHE, 'out', `refresh-${process.pid}`) : join(CACHE, 'out');
 if (REFRESH_PICTURE && ['remix', 'range', 'stills', 'spec', 'query'].some((name) => argument(name) !== undefined)) {
@@ -80,7 +83,6 @@ if (REFRESH_PICTURE && ['remix', 'range', 'stills', 'spec', 'query'].some((name)
 }
 const STILLS = join(CACHE, 'stills');
 const VOICE = join(CACHE, 'audio');
-const MUSIC = join(CACHE, 'music');
 const TARGET = join(FILM, '../../Resources/Private/Fixtures/Films');
 const MUSIC_DB = 15;
 const BREAK_LIFT = 1.1;
@@ -170,7 +172,8 @@ async function score(id, spec, mp4, timeline) {
         console.warn(`${id}: ${missing.length} narration lines missing, rendering without sound`);
         return false;
     }
-    const music = join(MUSIC, `${spec.music ?? 'calm'}.mp3`);
+    // The lab's own bed (lib/music.mjs), exactly as long as the scenes: its last chord rings out where they end.
+    const music = bedFile(OUT, spec.music ?? 'calm', until * 1000 - from * 1000);
     const voiceLufs = lines.reduce((sum, line) => sum + lufs(join(VOICE, id, line.file)), 0) / lines.length;
     const inputs = lines.flatMap((line) => ['-i', join(VOICE, id, line.file)]);
     // A take that ends on a stray fragment (narration.json `end`) is used up
@@ -214,12 +217,12 @@ function designScore(id, spec, mp4, timeline) {
     const voices = join(VOICE, spec.audio ?? id);
     const missing = timeline.lines.filter((line) => !line.measured || !existsSync(join(voices, line.file)));
     if (missing.length) throw new Error(`${id}: ${missing.length} of ${timeline.lines.length} narration lines have no take; render a silent picture cut with --silent`);
-    const music = join(MUSIC, `${spec.music ?? 'calm'}.mp3`);
-    if (!existsSync(music)) console.warn(`${id}: no music bed ${music}, voice only`);
+    // The lab's own bed (lib/music.mjs), from musicAt to the film's end: its last chord rings out with the film.
+    const music = bedFile(OUT, spec.music ?? 'calm', timeline.duration - (spec.musicAt ?? 0));
     const scored = join(OUT, `${id}-scored.mp4`);
     const result = mixDesign({
         lines: timeline.lines.map((line) => ({ ...line, file: join(voices, line.file) })),
-        music: existsSync(music) ? music : null,
+        music,
         musicAt: spec.musicAt ?? 0,
         duration: timeline.duration,
         picture: mp4,
