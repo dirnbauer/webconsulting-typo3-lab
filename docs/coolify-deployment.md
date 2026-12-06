@@ -411,8 +411,7 @@ system caches (`cache:warmup --group system`: DI container, `ext_localconf`, TCA
 and the ~300 MB TCA schema; 13 s, 828 MB peak). Without it the first visitors'
 requests rebuild the schema themselves, several at once, each 8–9 s and up to the
 2 GB `memory_limit`. If the warmup fails the container does not start
-(`TYPO3_CACHE_WARMUP=0` skips the step in an emergency). Added 2026-12-05; see
-[wp24-schema-cache-performance.md](reports/2026-12-overhaul/wp24-schema-cache-performance.md).
+(`TYPO3_CACHE_WARMUP=0` skips the step in an emergency). Added 2026-12-05.
 
 On start the container also rotates any log in `var/log` over 50 MB
 (`TYPO3_LOG_MAX_BYTES`), keeping one previous generation as `.log.1`. TYPO3's
@@ -508,8 +507,8 @@ patch remains; on 2026-12-04 it was rebased onto 1.13.0 unchanged (upstream did
 not touch `InventoryConsistencyCheck.php` between 1.10.0 and 1.13.0) and
 checked with `vendor/bin/typo3 vault:doctor`. The former companion regression
 patch `patches/tests/netresearch-nr-vault-diagnostics-tests.patch` documented
-the 1.1.0 state, no longer applied to 1.13.0 and was removed
-(`docs/reports/2026-12-overhaul/wp2-updates-and-patches.md`). Remove the runtime
+the 1.1.0 state, no longer applied to 1.13.0 and was removed (2026-12-04).
+Remove the runtime
 patch only after an upstream release contains the same fix and a fresh install
 passes the check.
 

@@ -37,8 +37,7 @@ All notable changes to Webconsulting TYPO3 Lab are documented in this file.
 - Published pages change only where intended: the Style class "Muted" is
   readable, headings and tables inside content-block rich text have a shared
   look, CTA Banner and CTA Gradient meet 4.5:1 in every preset
-  (`docs/reports/2026-12-overhaul/wp9-rte-parity.md`,
-  `Tests/E2E/rte-editing-parity.spec.js`).
+  (`Tests/E2E/rte-editing-parity.spec.js`).
 
 ### Whole-site check: crawl, references, fixes — 2026-12-05
 
@@ -46,9 +45,7 @@ All notable changes to Webconsulting TYPO3 Lab are documented in this file.
   (1,060 pages), and every external link, download, package name and install
   block was checked (852 URLs, 185 files, 52 packages, 32 install blocks).
   After the fixes, pages without any finding went from 133 to 568, and from
-  549 to 1,021 when the report-only CSP notes are left out
-  (`docs/reports/2026-12-overhaul/qa-crawl.md`, `qa-references.md`,
-  `wp14-crawl-fixes.md`).
+  549 to 1,021 when the report-only CSP notes are left out.
 - Search: MTUG and the TYPO3 blog search a real results page; sites without
   one no longer show a search field; the corporate starter's search page has
   its results plugin; blog posts are indexed again.
@@ -65,7 +62,7 @@ All notable changes to Webconsulting TYPO3 Lab are documented in this file.
   instead of inlining them, which ends the `font-src data:` reports.
 - Fixes that live in other extensions are prepared in their clones under
   `packages/` (Innesto 2.3.5, Agent Nexus 4.1.4, Astryx 2.7.1, x402 paywall
-  1.4.3; `docs/reports/2026-12-overhaul/wp15-other-extensions.md`); the
+  1.4.3); the
   Astryx translation memory has the German texts of its corrected seed, and
   the Typewright connector diagram is a named group, so its controls are
   reachable by keyboard and screen reader.
@@ -75,8 +72,7 @@ All notable changes to Webconsulting TYPO3 Lab are documented in this file.
 - `sitepackage:db:cleanup` has a functional test suite on MariaDB
   (`Build/Scripts/runTests.sh -s functional`, 29 tests) and a rehearsal on a
   synthetic database of 1.28 million rows (`-s functionalRehearsal`).
-- Following the review of 2026-12-05
-  (`docs/reports/2026-12-overhaul/review-overhaul-branches.md`): a deleted
+- Following the review of 2026-12-05: a deleted
   record that a remaining record refers to stays, with its parents (Powermail
   forms, pages and fields of kept mails and answers, and the same for every
   TCA relation); versions of deleted or missing workspaces are really
@@ -88,8 +84,8 @@ All notable changes to Webconsulting TYPO3 Lab are documented in this file.
   after every step and when a step fails.
 - `lab-update` exits non-zero when the cleanup failed; a reseed with the
   history switch says so on stderr; a unit test keeps every Composer
-  requirement except nr-llm bounded. The steps for production are in
-  `docs/reports/2026-12-overhaul/wp1c-production-runbook.md`.
+  requirement except nr-llm bounded. On production the command runs only
+  with named steps and `--backup-confirmed`.
 
 ### Developer tools section — 2026-12-05
 
@@ -104,8 +100,7 @@ All notable changes to Webconsulting TYPO3 Lab are documented in this file.
 - The pages come from one YAML file per page, seeded by
   `sitepackage:seed-developer-tools`, which `ddev lab-update` runs before the
   translation step. With the new entry, "Packages" moves into "More" in
-  English, German and Hungarian
-  (`docs/reports/2026-12-overhaul/wp10-developer-tools.md`).
+  English, German and Hungarian.
 
 ### Blog post about the European Civilization Atlas — 2026-12-05
 
@@ -113,8 +108,7 @@ All notable changes to Webconsulting TYPO3 Lab are documented in this file.
   map", a walk through atlas.webconsulting.at with seven screenshots taken
   from the live application, a new category "Open data" and the tags "Open
   data" and "Maps". It says only what the Atlas itself shows or states. A unit
-  test keeps the blog post definitions and their payload in step
-  (`docs/reports/2026-12-overhaul/wp13-atlas-blog-post.md`).
+  test keeps the blog post definitions and their payload in step.
 
 ### Powermail Studio — 2026-12-05
 
@@ -129,7 +123,7 @@ All notable changes to Webconsulting TYPO3 Lab are documented in this file.
   editor's Delivery tab and can be set there by administrators; the server now checks addresses, header
   lines and pages, and writes `settings.yaml` without losing its comments.
 - The editor's Close, Save, Undo and Redo moved to the DocHeader
-  (`docs/plans/2026-12-05-powermail-studio.md`, `docs/reports/2026-12-overhaul/wp4c-powermail-studio.md`).
+  (`docs/plans/2026-12-05-powermail-studio.md`).
 
 ### nr-llm 0.55, nr-landingpage removed — 2026-12-05
 
@@ -150,8 +144,7 @@ All notable changes to Webconsulting TYPO3 Lab are documented in this file.
   with its screenshot on /ai/netresearch-talk (en, de, zh, hu). Its six empty
   tables and six columns on `pages` were dropped locally with
   `ddev lab-db-cleanup --execute --step=schema`; production still has the
-  content and the schema
-  (`docs/reports/2026-12-overhaul/wp2c-landingpage-removal-nr-llm-055.md`).
+  content and the schema.
 
 ### A reseed writes no history, translation diff sources emptied locally — 2026-12-05
 
@@ -171,8 +164,7 @@ All notable changes to Webconsulting TYPO3 Lab are documented in this file.
   box "Changed in original translation" for existing translations; the field
   fills again with the next translation or save.
 - The history rows of the reseeds of 2026-12-04 and 2026-12-05 were removed
-  once (56,260 rows). Local database: 478 MB → 200 MB
-  (`docs/reports/2026-12-overhaul/wp1b-history-and-diffsource.md`).
+  once (56,260 rows). Local database: 478 MB → 200 MB.
 
 ### Start page after a reseed — 2026-12-05
 
@@ -195,9 +187,7 @@ All notable changes to Webconsulting TYPO3 Lab are documented in this file.
   at and leaves once it has been read.
 - `capture-frontend.mjs --only=skills|clips` and `capture-backend.mjs
   --only=stills|screens` rebuild the footage that existed only in the film
-  cache. The audit of the 16 newest films, what was repaired and what a
-  picture refresh cannot fix: `docs/reports/2026-12-overhaul/wp7-film-*.md`
-  and `Build/Film/reviews/`.
+  cache.
 
 ### Database cleanup — 2026-12-04
 
@@ -210,7 +200,7 @@ All notable changes to Webconsulting TYPO3 Lab are documented in this file.
   reported and left. A workspace version is discarded in its own workspace,
   which is the only place the core removes it. `ddev lab-update` runs the
   steps that follow a reseed. First run on the lab: 532 → 471 tables,
-  397 → 318 MB (`docs/reports/2026-12-overhaul/wp1-database-cleanup.md`).
+  397 → 318 MB.
 
 ### Form Studio — 2026-12-04
 
@@ -232,8 +222,7 @@ All notable changes to Webconsulting TYPO3 Lab are documented in this file.
   mails (applied by `extension:setup`, no upgrade wizard pending), keeps
   submitted checkbox and radio values when a form is shown again, and
   `aria-describedby` only for fields with a description.
-- Patches decided by test on 14.3.0
-  (`docs/reports/2026-12-overhaul/wp3-powermail-14-3.md`): the
+- Patches decided by test on 14.3.0: the
   translated-plugin-form patch is still needed (unpatched, the German,
   Chinese and Hungarian contact form answer 200 and save nothing) and is
   rebased; the adwords-constant patch is gone, because 14.3.0 defines the
@@ -256,7 +245,7 @@ All notable changes to Webconsulting TYPO3 Lab are documented in this file.
 - Composer platform PHP 8.5.13, the release `Dockerfile.coolify` runs (was
   8.5.12).
 - npm: Vite 8.4.1, Playwright 1.65.2, axe-core/playwright 4.14.1.
-- Patches decided by test (`docs/reports/2026-12-overhaul/wp2-updates-and-patches.md`):
+- Patches decided by test (`patches/README.md`):
   the EXT:solr backend-styles patch is gone (14.0.2 renders the same without
   it); the nr-vault inventory-lifecycle patch applies to 1.13.0 unchanged and
   stays; the t3g/blog icons stay; the five in2code patches stay until a newer
@@ -1144,8 +1133,7 @@ reproducible DDEV bootstrap with database and fileadmin exports.
 
 ### Removed
 
-- Removed the time-stamped Site Set memory exhaustion report
-  (`docs/reports/typo3-site-set-memory-exhaustion-20260601.md`).
+- Removed the time-stamped Site Set memory exhaustion report.
 - Removed orphaned site configurations (`desiderio-corporate`,
   `desiderio-websites`, `eurovision2026`, `mattersburg-sights`, `main`) whose
   root pages no longer exist.

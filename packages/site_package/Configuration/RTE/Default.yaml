@@ -15,7 +15,7 @@ editor:
 
     # What core text elements and news in the lab hold and TYPO3's default
     # preset dropped on load, so the next save removed it (found by querying
-    # the stored HTML, see docs/reports/2026-12-overhaul/wp9-rte-parity.md):
+    # the stored HTML of every rich-text field, December 2026):
     # inline <code> (CKEditor's Code plugin, as in Desiderio's preset), <kbd>,
     # the token classes of highlighted code (span.tok-*), and the class and id
     # of article headings.

@@ -5,7 +5,7 @@ through fal.ai for the 16 audited films on the condition that he sees the texts 
 (`2026-12-04-installation-overhaul-concept.md`, section 14, points 1 and 6). This document is that step: what
 changes in every film, how the films are produced, what it costs in paid calls, and the text of every film.
 
-Basis: the audit of 2026-12-04 (`docs/reports/2026-12-overhaul/wp7-film-audit.md`), its blind test after
+Basis: the audit of 2026-12-04, its blind test after
 knowledge-base article 6547 and its review loop after 6721.
 
 ## 1. What the audit found, in six lines
@@ -199,8 +199,7 @@ Beat 5's ask is the assembly's (the runs' table had none; R2 needs one; the mani
 
 ### 4.6 `skills-code-migration`, at most 75 s
 
-**Final after the runs of 2026-12-05, round 3** (new subject; `films/remake/skills-code-migration.mjs`,
-`docs/reports/2026-12-overhaul/films-f4-assembly.md`, round 3). The run: `in2code/instagram` 13.0.1 (newest release
+**Final after the runs of 2026-12-05, round 3** (new subject; `films/remake/skills-code-migration.mjs`, round 3 of the assembly). The run: `in2code/instagram` 13.0.1 (newest release
 TYPO3 ^12.4 || ^13.4) migrated with the skills as they will be released and installed on TYPO3 14.3.12.
 
 Purpose: four skills let TYPO3 developers have a coding agent migrate an extension to v14 in steps they can
@@ -265,7 +264,7 @@ CKEditor 5, so editors work on the page instead of in forms. For: integrators.
 
 ### 4.10 `skills-proven-site-upgrade`, at most 75 s
 
-**Final after the runs of 2026-12-05** (`docs/reports/2026-12-overhaul/films-f2-skill-runs.md`, 9.7; assembled in `films/remake/skills-proven-site-upgrade.mjs`, `docs/reports/2026-12-overhaul/films-f4-assembly.md`).
+**Final after the runs of 2026-12-05** (assembled in `films/remake/skills-proven-site-upgrade.mjs`).
 
 Purpose: four skills let agencies have a coding agent upgrade a v12 or v13 site to 14.3 in DDEV and prove, against
 a sealed baseline, that visitors see no difference that nobody accepted. For: agencies that run upgrades.
@@ -281,7 +280,7 @@ a sealed baseline, that visitors see no difference that nobody accepted. For: ag
 
 ### 4.11 `skills-release-open-source`, at most 75 s
 
-**Final after the runs of 2026-12-05** (`docs/reports/2026-12-overhaul/films-f2-skill-runs.md`, 9.7; assembled in `films/remake/skills-release-open-source.mjs`, `docs/reports/2026-12-overhaul/films-f4-assembly.md`).
+**Final after the runs of 2026-12-05** (assembled in `films/remake/skills-release-open-source.mjs`).
 
 Purpose: four skills let extension authors have a coding agent prepare a first release, docs.typo3.org
 documentation, Core patches and a supply-chain check. For: extension authors. Material: Powermail Studio 0.1.0 as
@@ -334,7 +333,7 @@ picture of the remake, is captured anew.
 
 ### 4.14 `skills-testing-quality`, at most 75 s
 
-**Final after the runs of 2026-12-05** (`docs/reports/2026-12-overhaul/films-f2-skill-runs.md`, 9.7; assembled in `films/remake/skills-testing-quality.mjs`, `docs/reports/2026-12-overhaul/films-f4-assembly.md`). Ask 2 shortened by F4 to fit the 43-character limit; to be approved.
+**Final after the runs of 2026-12-05** (assembled in `films/remake/skills-testing-quality.mjs`). Ask 2 shortened by F4 to fit the 43-character limit; to be approved.
 
 Purpose: four skills let extension developers have a coding agent turn each bug into a failing test, build
 Playwright journeys, check conformance and simplify code without changing behaviour. For: extension developers.
@@ -350,7 +349,7 @@ Playwright journeys, check conformance and simplify code without changing behavi
 
 ### 4.15 `skills-upgrade-planning`, at most 75 s
 
-**Final after the runs of 2026-12-05** (`docs/reports/2026-12-overhaul/films-f2-skill-runs.md`, 9.7; assembled in `films/remake/skills-upgrade-planning.mjs`, `docs/reports/2026-12-overhaul/films-f4-assembly.md`).
+**Final after the runs of 2026-12-05** (assembled in `films/remake/skills-upgrade-planning.mjs`).
 
 Purpose: four skills let agencies have a coding agent estimate an LTS upgrade per extension, migrate the project
 in reversible steps and review past upgrade runs. For: agencies.
@@ -366,7 +365,7 @@ in reversible steps and review past upgrade runs. For: agencies.
 
 ### 4.16 `skills-v14-development`, at most 75 s
 
-**Final after the runs of 2026-12-05** (`docs/reports/2026-12-overhaul/films-f2-skill-runs.md`, 9.7; assembled in `films/remake/skills-v14-development.mjs`, `docs/reports/2026-12-overhaul/films-f4-assembly.md`). Ask 4 shortened by F4 to fit the 43-character limit; to be approved.
+**Final after the runs of 2026-12-05** (assembled in `films/remake/skills-v14-development.mjs`). Ask 4 shortened by F4 to fit the 43-character limit; to be approved.
 
 Purpose: four skills let developers have a coding agent write current v14 code and run it in DDEV instead of
 guessing from older versions. For: TYPO3 developers.
@@ -465,8 +464,8 @@ reviews these before any voice is generated.
 
 ## 7. Films added on 2026-12-05
 
-The seven pages of the new section "Developer tools" get a film each; their tables are in
-`docs/reports/2026-12-overhaul/wp10-developer-tools.md` and follow the rules above (at most 75 s). They are
+The seven pages of the new section "Developer tools" get a film each; they follow the rules above (at most
+75 s). They are
 produced with the others. Their pictures depend on screenshots the owner supplies for OpenIDEA and T3 Code;
 until then those two films are built from the pages themselves and the diagrams. `skills-release-open-source`
 uses Powermail Studio 0.1.0 (the former Form Studio) as its release material.

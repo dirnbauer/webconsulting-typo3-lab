@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
 #
 # Runs one command with a backend admin that exists only for this run, for the
-# rich-text parity check (Tests/E2E/rte-editing-parity.spec.js) and the
-# measuring script in docs/reports/2026-12-overhaul/wp9-rte-parity.md.
+# rich-text parity check (Tests/E2E/rte-editing-parity.spec.js) and any
+# other measuring script that needs a backend login.
 #
 #   Tests/E2E/support/with-rte-parity-admin.sh npx playwright test Tests/E2E/rte-editing-parity.spec.js --project=chromium-desktop
 #

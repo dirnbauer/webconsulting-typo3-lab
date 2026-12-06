@@ -206,8 +206,8 @@ push_to_coolify() {
 # (indexed, failed, pending) with the documents in each of its cores. Fails
 # loudly (the push exits 1 and says so) when an item failed, items are pending
 # or a site's cores are empty. Same memory limit as the entrypoint's CLI steps.
-# The search is incomplete while it runs (measured on the lab: see
-# docs/reports/2026-12-overhaul/wp23-search-index-after-push.md).
+# The search is incomplete while it runs (measured on the lab: a site's
+# cores are empty or partial until its queue is through).
 # Skip with SKIP_SOLR_REINDEX=1; then run it by hand later (same command).
 push_search_index() {
     local web_container="$1"

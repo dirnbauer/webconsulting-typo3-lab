@@ -23,7 +23,7 @@ const wrapper = '.d-richtext, .ce-fsc__richtext, .ce-bodytext';
 // it nests <strong><em> as <i><strong> and <cite><a> as <a><cite>, and it merges two adjacent lists of one type.
 const CKEDITOR_DOM = new Set(['em fontWeight', 'em color', 'a fontStyle', 'a fontSize', 'a lineHeight', 'li marginTop']);
 // CKEditor's editing affordance in the Visual Editor: the 1px frame of a table caption, which is a nested editable
-// (measured in docs/reports/2026-12-overhaul/wp9-rte-parity.md, "Tables"; page 1253 has the seed table since the reseed).
+// (measured on the regression page 1253, which has the seed table since the reseed).
 const EDITOR_AFFORDANCE = new Set(['figcaption borderLeftWidth', 'figcaption borderLeftColor', 'figcaption borderRightWidth', 'figcaption borderRightColor', 'figcaption borderTopWidth', 'figcaption borderTopColor', 'figcaption borderBottomWidth', 'figcaption borderBottomColor']);
 // Deliberate in the backend form only: a dotted underline marks text-part language spans (the page has none).
 const FORM_ONLY = new Set(['span textDecorationLine']);

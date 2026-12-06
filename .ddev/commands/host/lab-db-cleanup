@@ -8,8 +8,7 @@
 # and runs only when named: --step=schema). The lab is a Development context,
 # so --execute needs no --backup-confirmed here; the snapshot below is the
 # backup. On production the command itself refuses --execute unless the steps
-# are named and --backup-confirmed is given (docs/reports/2026-12-overhaul/
-# wp1c-production-runbook.md).
+# are named and --backup-confirmed is given.
 #
 # Everything happens in `sitepackage:db:cleanup` (site_package). This wrapper
 # adds what only the host can do: a DDEV snapshot before --execute, a report
@@ -59,8 +58,7 @@ if [ "${execute}" -eq 1 ] && [ "${schema_step}" -eq 0 ]; then
   # Only rows changed: TCA, DI container and ext_localconf are untouched, so
   # only the page caches go. A full flush would make the lab rebuild its
   # ~300 MB TCA schema cache, and every rebuild leaves the old compiled copy
-  # (~180 MB) as waste in OPcache until OPcache restarts for lack of memory
-  # (docs/reports/2026-12-overhaul/wp24-schema-cache-performance.md).
+  # (~180 MB) as waste in OPcache until OPcache restarts for lack of memory.
   echo "==> Flushing the page caches"
   ddev exec vendor/bin/typo3 cache:flush --group pages --no-interaction
 elif [ "${execute}" -eq 1 ]; then
@@ -68,8 +66,8 @@ elif [ "${execute}" -eq 1 ]; then
   ddev exec vendor/bin/typo3 cache:flush --no-interaction
   # Build the system caches (TCA schema, DI container, ext_localconf) on the
   # command line, before the first web request needs them: a web request that
-  # rebuilds them cold can fail with a TypeError in this lab (docs/reports/
-  # 2026-12-overhaul/wp21-lab-corrections.md, item 6).
+  # rebuilds them cold can fail with a TypeError in this lab (seen in
+  # December 2026 after full flushes).
   ddev exec vendor/bin/typo3 cache:warmup --group system --no-interaction
 fi
 

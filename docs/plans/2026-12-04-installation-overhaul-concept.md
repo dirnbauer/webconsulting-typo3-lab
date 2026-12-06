@@ -234,8 +234,7 @@ The switch itself is done (1.4). What remains:
 ## 7. WP4 — Form Studio (design: Fable; domain, API, tests: Opus)
 
 **Status 2026-12-04: built, uncommitted in `packages/webcon_forms` (a new repository without a commit yet).**
-Specified in `docs/plans/2026-12-04-form-studio-spec.md`; the server is reported in
-`docs/reports/2026-12-overhaul/wp4-form-studio-server.md`, with an addendum on what was checked in the lab's real
+Specified in `docs/plans/2026-12-04-form-studio-spec.md`; the server was built and then checked in the lab's real
 backend. The module is called **Form Studio** (Content → Form Studio), because TYPO3 has a "Forms" module
 already. It lists the lab's 11 forms, creates forms from templates, edits pages, fields and rules, shows the
 preview with the site's templates, and saves through DataHandler. Rules ask Jev in the same sentence as fields,
@@ -335,9 +334,8 @@ site set, so the values in the plugin FlexForm become optional.
 
 **Closed 2026-12-04: Kurt decided to keep the current version. No UI SDK in Desiderio.** Pilot done, gate not passed for the SDK's components; its single helpers pass. Five
 behaviours as SDK components cost 90.5 KB gzip against 13.4 KB for all of today's `desiderio.js`, and need
-wrapper tags in every template. Numbers, verdict and the decision that is now Kurt's are in
-`docs/reports/2026-12-overhaul/wp5-ui-sdk-pilot.md`. The roll-out table below is the plan as first written; it
-does not happen unless option B of that report is chosen.
+wrapper tags in every template. Decided on 2026-12-04: no UI SDK, the hand-written behaviours stay. The
+roll-out table below is the plan as first written; it does not happen.
 
 **Pilot (gate, D10).** Install `@ui-sdk/core` and `@ui-sdk/web` pinned to the exact beta, read the docs shipped in
 the packages, and move five behaviours: accordion, tabs, dialog, the header navigation menu, scroll controls
@@ -395,9 +393,9 @@ Not included unless asked: a menu override per page.
 
 ## 10. WP7 — Films (Opus; motion and scene design: Fable)
 
-**Status 2026-12-04:** audit of the 16 newest films done (`docs/reports/2026-12-overhaul/wp7-film-audit.md`);
+**Status 2026-12-04:** audit of the 16 newest films done;
 the real films are back in `fileadmin` and `agentic-skills` is re-rendered without its blank windows and
-with the new shot transitions (`wp7-film-repair.md`). Pipeline fixes in place for every future render: colour
+with the new shot transitions. Pipeline fixes in place for every future render: colour
 range, no flash to white, the wide label. **Evening:** the batch (`wp7-film-batch.md`) re-rendered and seeded
 nine more films, picture only (audio streams byte-identical): `redaktion`, `ai`, `lab-overview` and six `skills-*`
 films. The veil reached montage scenes afterwards (`veilOver` in `film.html`, and a slower dissolve between a
@@ -443,7 +441,7 @@ dry run reports no change, the page plays with and without captions.
 | 5 | WP4e–f, WP5 roll-out, WP7 | both | pilot result, film list approved |
 
 Packages in the same row run in parallel; they do not share files. Each package ends with its checks and a short
-report in `docs/reports/2026-12-overhaul/`. Nothing is merged, pushed or deployed until Kurt says so.
+report, kept outside this repository. Nothing is merged, pushed or deployed until Kurt says so.
 
 ## 12. Open questions
 

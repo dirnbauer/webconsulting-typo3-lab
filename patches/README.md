@@ -10,10 +10,9 @@ and reinstall the affected dependency instead.
 
 ## Active patches
 
-Six patches, each decided by test on 2026-12-04
-(`docs/reports/2026-12-overhaul/wp2-updates-and-patches.md`; the in2code
-ones again after the Powermail 14.3.0 update,
-`docs/reports/2026-12-overhaul/wp3-powermail-14-3.md`).
+Six patches, each decided by test on 2026-12-04 (the in2code ones again
+after the Powermail 14.3.0 update): each still applies, and the behaviour it
+fixes still fails without it.
 
 | Package | Purpose |
 | --- | --- |

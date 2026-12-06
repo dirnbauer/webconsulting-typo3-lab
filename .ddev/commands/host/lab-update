@@ -196,8 +196,8 @@ echo "==> Flushing TYPO3 caches"
 ddev exec vendor/bin/typo3 cache:flush --no-interaction
 # Build the system caches (TCA schema, DI container, ext_localconf) on the
 # command line, before the first web request needs them: a web request that
-# rebuilds them cold can fail with a TypeError in this lab (docs/reports/
-# 2026-12-overhaul/wp21-lab-corrections.md, item 6).
+# rebuilds them cold can fail with a TypeError in this lab (seen in
+# December 2026 after full flushes).
 ddev exec vendor/bin/typo3 cache:warmup --group system --no-interaction
 
 # Neither the seeders (SQL) nor the translation (Solr's record monitor is off

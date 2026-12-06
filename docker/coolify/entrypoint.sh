@@ -257,7 +257,7 @@ fi
 # start emptied var/cache/code above; without this step the first visitors'
 # requests rebuild the schema themselves, several at once, each 8-9 s and up
 # to 2 GB (the memory_limit), which is when cold-start errors and OOM kills
-# happen (docs/reports/2026-12-overhaul/wp24-schema-cache-performance.md).
+# happen.
 # It runs last among the CLI steps, so nothing after it changes these caches,
 # and the chat workers below boot from them. Measured with this image's CLI
 # settings on the lab's code (2026-12-05): 13 s, 828 MB peak.

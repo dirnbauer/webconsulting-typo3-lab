@@ -38,9 +38,3 @@ regexes = [
 description = "Film title keys"
 targetRules = ["generic-api-key"]
 paths = ['''(^|/)packages/site_package/Build/Film/films/[^/]+\.mjs$''']
-
-# QA link table: documentation URLs whose query strings look like tokens.
-[[allowlists]]
-description = "Public documentation URLs in the QA link table"
-targetRules = ["generic-api-key"]
-paths = ['''(^|/)docs/reports/2026-12-overhaul/qa-references-table\.md$''']
