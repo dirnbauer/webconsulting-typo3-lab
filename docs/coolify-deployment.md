@@ -275,16 +275,12 @@ literals out of it, or a machine without access to production). It refuses a
 value with a quote, backslash, `$` or backtick, which DDEV's Compose file
 cannot carry unchanged.
 
-### Published values
+### Values that must not be used again
 
-Old copies of the lab's configuration were published in public Git history:
-the Git LFS archive `backup-20260604-103343/lab-site-files.tar.gz` in
-Desiderio's commit `02eea9d3`, and `config/system/settings.php` in this
-repository before commit `dfeac98f`. Their SHA-256 fingerprints (never the
-values) are in `Build/Scripts/lib/published-secret-fingerprints.tsv`:
-the WorkOS API key, client ID and cookie password, a TYPO3 encryption key, an
-install tool hash, and a Firecrawl API key (`BAD_SHOP_WATCH_FIRECRAWL_API_KEY`)
-that nothing uses any more.
+`Build/Scripts/check-published-secrets.sh` compares the secrets in use with
+SHA-256 fingerprints of values that must never be used again
+(`Build/Scripts/lib/published-secret-fingerprints.tsv`; fingerprints only,
+never a value).
 
 ```bash
 Build/Scripts/check-published-secrets.sh          # local lab, and production with TYPO3_LAB_REMOTE_HOST
@@ -332,11 +328,6 @@ sessions and the vault depend on them. A replacement is a planned migration
 at its issuer (Slack app settings, fal.ai dashboard, in2code, Coolify Keys &
 Tokens), put it where the table says (never in Coolify for the local-only ones),
 `ddev restart` for the `.ddev/config.local.yaml` ones, then revoke the old one.
-
-**Firecrawl.** The published `BAD_SHOP_WATCH_FIRECRAWL_API_KEY` is used by
-nothing in the lab; revoke it in the Firecrawl dashboard and remove the variable
-from Coolify if it is still there (`check-published-secrets.sh` reports it when
-production's environment has it).
 
 ## Deploy
 

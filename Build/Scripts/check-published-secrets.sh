@@ -3,10 +3,12 @@
 #
 #   Build/Scripts/check-published-secrets.sh            local lab, and production if reachable
 #   Build/Scripts/check-published-secrets.sh --local    local lab only
+#   Build/Scripts/check-published-secrets.sh --stdin    judge NAME<TAB>SOURCE<TAB>LENGTH<TAB>SHA256
+#                                                       lines from stdin (tests, other hosts)
 #
 # Compares the SHA-256 of each value the lab uses now with the fingerprints in
-# Build/Scripts/lib/published-secret-fingerprints.tsv: values that were
-# published in public Git history and are known to everyone. Run it after
+# Build/Scripts/lib/published-secret-fingerprints.tsv (NAME, LENGTH, SHA256):
+# values that must never be used again. Run it after
 # replacing a key at its provider and in Coolify (and pulling it locally with
 # pull-secrets-from-production.sh): every line should then say "not published".
 #
@@ -27,11 +29,13 @@ INFORMATIONAL="TYPO3_WORKOS_CLIENT_ID"
 . "$(dirname "$0")/lib/production-web.sh"
 
 ONLY_LOCAL=0
+FROM_STDIN=0
 case "${1:-}" in
     "") ;;
     --local) ONLY_LOCAL=1 ;;
-    -h|--help) sed -n '2,19p' "$0"; exit 0 ;;
-    *) sed -n '2,19p' "$0" >&2; exit 2 ;;
+    --stdin) FROM_STDIN=1 ;;
+    -h|--help) sed -n '2,20p' "$0"; exit 0 ;;
+    *) sed -n '2,20p' "$0" >&2; exit 2 ;;
 esac
 
 found=0
@@ -44,7 +48,7 @@ report() {
         [ -n "${name}" ] || continue
         if [ "${source}" = "unset" ]; then
             verdict="not set"
-        elif awk -F'\t' -v h="${fp}" '!/^#/ && $3 == h { hit = 1 } END { exit !hit }' "${PUBLISHED}"; then
+        elif [ -n "${fp}" ] && awk -F'\t' -v h="${fp}" '!/^#/ && NF >= 3 && $3 == h { hit = 1 } END { exit !hit }' "${PUBLISHED}"; then
             case " ${INFORMATIONAL} " in
                 *" ${name} "*) verdict="published (an identifier, not a secret)" ;;
                 *) verdict="PUBLISHED - replace it"; found=1 ;;
@@ -55,6 +59,11 @@ report() {
         if [ "${source}" = "unset" ]; then printf '  %-34s %s\n' "${name}" "${verdict}"; else printf '  %-34s %-42s from %s\n' "${name}" "${verdict}" "${source}"; fi
     done
 }
+
+if [ "${FROM_STDIN}" -eq 1 ]; then
+    report "Input" < /dev/stdin
+    exit "${found}"
+fi
 
 if command -v ddev >/dev/null && ddev exec true >/dev/null 2>&1; then
     local_fp="$(ddev exec php "${FINGERPRINTS}" | tr -d '\r')"

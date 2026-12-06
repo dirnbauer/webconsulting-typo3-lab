@@ -15,7 +15,7 @@ All notable changes to Webconsulting TYPO3 Lab are documented in this file.
   `.ddev/config.secrets.local.yaml` (0600, git-ignored); `--check` compares
   both sides by SHA-256. It never prints a value.
 - `Build/Scripts/check-published-secrets.sh` tells whether production or the
-  local lab still uses a value that was published in Git history, against
+  local lab still uses a value that must not be used again, against SHA-256
   fingerprints in `Build/Scripts/lib/published-secret-fingerprints.tsv`.
 - `Build/Scripts/rotate-install-tool-password.sh` sets a new local install
   tool password without showing it.
