@@ -31,13 +31,10 @@ native Node packages are installed for Linux rather than the host platform.
 ## Quick start
 
 Requirements: Docker or OrbStack, DDEV `>=1.25.4`, Git and the two demo-data
-artifacts described in [DDEV bootstrap](docs/ddev-bootstrap.md). Powermail 14
-comes from in2code's Early Access Packagist: `composer install` needs the in2code
-token. It lives only in Coolify (build-only variable) and in
-`~/.config/in2code/eap-packagist-token` on the developer's machine, never in a
-file of this repository, an `auth.json` or GitHub; Composer gets it through
-`COMPOSER_AUTH` for the one command (see
-[Coolify deployment](docs/coolify-deployment.md)).
+artifacts described in [DDEV bootstrap](docs/ddev-bootstrap.md). A full install
+needs the in2code Early Access token for Powermail and Powermail Conditions.
+Composer installs Powermail Studio at the GitHub commit in `composer.lock`.
+See [Coolify deployment](docs/coolify-deployment.md) for the token settings.
 
 ```bash
 git clone https://github.com/dirnbauer/webconsulting-typo3-lab.git
@@ -201,10 +198,9 @@ builds the frontend, and audits Composer/npm dependencies.
 
 ### Powermail: the local check before each merge
 
-GitHub Actions runs the same quality suite without Powermail and Powermail
-Conditions: GitHub has no copy of the in2code token (owner decision), so
-`Build/Scripts/ci-drop-private-packages.php` removes the two packages, their
-repository and their patches from the runner's throw-away checkout first (it
+GitHub Actions runs the quality suite with the public subset of the lock.
+`Build/Scripts/ci-drop-private-packages.php` removes Powermail, Powermail Conditions,
+Powermail Studio, their repositories and the in2code patches from the runner's throw-away checkout (it
 refuses to run anywhere else without `--force`). Before the drop, CI runs the
 one check that needs no in2code code, `Build/Scripts/check-patch-declarations.php`:
 every patch `composer.json` declares exists, is locked in `patches.lock.json`

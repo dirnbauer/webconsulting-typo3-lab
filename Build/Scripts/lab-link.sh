@@ -34,6 +34,7 @@ webconsulting/visual-editor-enhancements visual_editor_enhancements
 webconsulting/desiderio desiderio
 webconsulting/innesto innesto
 webconsulting/astryx-typo3 astryx_typo3
+webconsulting/powermail-studio webcon_forms
 webconsulting/records-list-types records_list_types
 webconsulting/records-list-examples records_list_examples
 webconsulting/webcon-easy-workspace webcon_easy_workspace

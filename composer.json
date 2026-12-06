@@ -54,14 +54,10 @@
 			}
 		},
 		{
-			"type": "path",
-			"url": "packages/webcon_forms",
-			"options": {
-				"symlink": true,
-				"versions": {
-					"webconsulting/powermail-studio": "0.1.0"
-				}
-			}
+			"name": "powermail-studio",
+			"type": "vcs",
+			"url": "https://github.com/dirnbauer/typo3-powermail-studio.git",
+			"only": ["webconsulting/powermail-studio"]
 		},
 		{
 			"name": "astryx-typo3",

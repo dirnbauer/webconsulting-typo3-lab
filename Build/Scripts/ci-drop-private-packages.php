@@ -3,28 +3,26 @@
 declare(strict_types=1);
 
 /*
- * Removes the two licensed in2code packages (Powermail 14 and Powermail
- * Conditions 14 from in2code's Early Access Packagist) from a THROW-AWAY CI
- * checkout, so GitHub Actions can install and check everything else without
- * the in2code token. The token lives only in Coolify (build-only variable
- * IN2CODE_PACKAGIST_TOKEN) and on the developer's machine; GitHub has no copy.
+ * Removes the Early Access Powermail packages and their dependent
+ * Powermail Studio extension from a throw-away GitHub Actions checkout.
+ * The production image build uses the full lock and the in2code credentials.
  *
  * It changes, in the checkout it runs in:
- * - composer.json: the two packages leave "require"/"require-dev", the
- *   "in2code" repository and their extra.patches entries go;
- * - composer.lock: the two packages, their stability flags and aliases go,
+ * - composer.json: the private packages leave "require"/"require-dev", their
+ *   repositories and extra.patches entries go;
+ * - composer.lock: the packages, their stability flags and aliases go,
  *   and "content-hash" is recomputed exactly as Composer does
  *   (Composer\Package\Locker::getContentHash());
  * - patches.lock.json: their blocks go and "_hash" is recomputed exactly as
  *   cweagans/composer-patches 2 does (cweagans\Composer\Locker::getCollectionHash()).
  *
  * It refuses to run outside GitHub Actions unless --force is given, and it
- * fails loudly when another locked package requires one of the two, or when
+ * fails when a retained package requires a dropped package, or when
  * composer.json lists a "composer"-type repository it does not know (a new
  * private repository must be decided on, not silently kept or dropped).
  *
  * Never run it on a developer checkout (it rewrites the lock) and never in the
- * Docker build: the image must carry Powermail with its four patches.
+ * Docker build: the image must carry Powermail, its patches and Studio.
  * .dockerignore keeps this file out of the build context.
  *
  * Usage: php Build/Scripts/ci-drop-private-packages.php [--force] [--root=<dir>]
@@ -35,11 +33,13 @@ namespace Webconsulting\Lab\Build;
 
 final class CiDropPrivatePackages
 {
-    /** The packages only in2code's Early Access Packagist serves. */
-    public const PRIVATE_PACKAGES = ['in2code/powermail', 'in2code/powermail_cond'];
+    public const PRIVATE_PACKAGES = ['in2code/powermail', 'in2code/powermail_cond', 'webconsulting/powermail-studio'];
 
-    /** Private "composer" repositories this script knows how to drop. */
-    public const DROPPED_REPOSITORY_URLS = ['https://in2code.repo.packagist.com/webconsulting/'];
+    /** Repositories for packages excluded from public CI. */
+    public const DROPPED_REPOSITORY_URLS = [
+        'https://in2code.repo.packagist.com/webconsulting/',
+        'https://github.com/dirnbauer/typo3-powermail-studio.git',
+    ];
 
     /** Public "composer" repositories that may stay. */
     public const PUBLIC_REPOSITORY_URLS = ['https://repo.packagist.org', 'https://packagist.org'];
@@ -112,21 +112,21 @@ final class CiDropPrivatePackages
             $kept = [];
             $isList = is_array($repositories);
             foreach ((array)$repositories as $key => $repository) {
-                if (!$repository instanceof \stdClass || ($repository->type ?? '') !== 'composer') {
+                if (!$repository instanceof \stdClass) {
                     $kept[$key] = $repository;
                     continue;
                 }
                 $url = is_string($repository->url ?? null) ? $repository->url : '';
-                if (in_array(rtrim($url, '/'), self::PUBLIC_REPOSITORY_URLS, true)) {
+                if (!in_array($url, self::DROPPED_REPOSITORY_URLS, true)) {
+                    if (($repository->type ?? '') === 'composer' && !in_array(rtrim($url, '/'), self::PUBLIC_REPOSITORY_URLS, true)) {
+                        throw new \RuntimeException(sprintf(
+                            'composer.json lists the composer repository "%s" this script does not know. Decide whether CI can reach it, then add it to %s::PUBLIC_REPOSITORY_URLS or DROPPED_REPOSITORY_URLS.',
+                            $url,
+                            self::class,
+                        ), 1790200004);
+                    }
                     $kept[$key] = $repository;
                     continue;
-                }
-                if (!in_array($url, self::DROPPED_REPOSITORY_URLS, true)) {
-                    throw new \RuntimeException(sprintf(
-                        'composer.json lists the composer repository "%s" this script does not know. Decide whether CI can reach it, then add it to %s::PUBLIC_REPOSITORY_URLS or DROPPED_REPOSITORY_URLS.',
-                        $url,
-                        self::class,
-                    ), 1790200004);
                 }
                 $only = is_array($repository->only ?? null) ? $repository->only : null;
                 if ($only === null || array_diff($only, $private) !== []) {
@@ -292,7 +292,7 @@ final class CiDropPrivatePackages
             }
         }
         if (!$force && !self::isCi($environment)) {
-            fwrite(\STDERR, "Refusing to run: this rewrites composer.json, composer.lock and patches.lock.json without Powermail.\n"
+            fwrite(\STDERR, "Refusing to run: this rewrites composer.json, composer.lock and patches.lock.json without the private packages.\n"
                 . "It is meant for the throw-away GitHub Actions checkout only (CI=true, GITHUB_ACTIONS=true).\n"
                 . "Pass --force only on a scratch copy you will delete.\n");
 

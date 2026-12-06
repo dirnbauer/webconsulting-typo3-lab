@@ -53,20 +53,24 @@ places (owner decision of 2026-11-21):
 | GitLab CI variable `IN2CODE_PACKAGIST_TOKEN` of `extensions/webconsulting-typo3-lab` (since 2026-11-27; before that a Coolify build variable) | Protected and masked, like `GITLAB_EXTENSIONS_READ_KEY` (a protected file variable). Only the web image job reads it. Never listed in `docker-compose.coolify.yml`: a service `environment:` entry copies the value into the running container |
 | The developer's own machine | `~/.config/in2code/eap-packagist-token` (0600), outside every repository. `ddev lab-update` reads it; any other Composer command gets it as `COMPOSER_AUTH` for that one command (below). Not in an `auth.json`, not in `~/.ddev/homeadditions` |
 
+Composer installs Powermail Studio from GitHub at the commit in `composer.lock`.
+Publish the matching `0.1.0` tag before the first image build.
+
 **GitHub has no copy.** The repository is public and in2code's Early Access
 packages are licensed: a GitHub secret would be one more place the token can
 leak from (workflow logs, a changed workflow on a branch, the Composer cache
 that `actions/cache` shares between branches), for a check the image build makes
 anyway. The Quality job therefore runs `Build/Scripts/ci-drop-private-packages.php`
-before `composer install`. In the runner's throw-away checkout only, it removes
-`in2code/powermail` and `in2code/powermail_cond` from `composer.json`, drops the
-`in2code` repository and their `extra.patches` entries, removes both packages
+before `composer install`. In the runner's throw-away checkout, it removes
+`in2code/powermail`, `in2code/powermail_cond` and `webconsulting/powermail-studio`
+from `composer.json`, drops their repositories and the in2code `extra.patches`
+entries, removes the three packages
 from `composer.lock` and recomputes its `content-hash` exactly as Composer does,
 and removes their blocks from `patches.lock.json` with the `_hash`
 cweagans/composer-patches computes. It refuses to run outside GitHub Actions
 (`CI=true` and `GITHUB_ACTIONS=true`) unless `--force` is given, it is
 docker-ignored so the image build never sees it, and it fails when another
-locked package requires one of the two or when `composer.json` lists a private
+locked package requires one of the three or when `composer.json` lists a private
 `composer` repository it does not know. Nothing in the lab's own code needs
 Powermail for PHP lint, PHPStan, PHPUnit or the frontend build.
 
@@ -77,9 +81,10 @@ cweagans/composer-patches computes), no patch file in `patches/` is undeclared,
 and every patch is a well-formed unified diff (relative paths inside the
 package, hunk line counts that match their headers).
 
-So CI does not cover: that the two packages install, that the four Powermail
-patches still apply to their code, `composer audit` for those two, and the
-Powermail unit and E2E tests against the real packages. Two places do:
+The full build checks installation of the three packages. For the Powermail
+checks that require in2code access, including whether the four Powermail
+patches still apply, `composer audit` and the Powermail unit and E2E tests,
+use the local check and the image build:
 
 - **Before each merge, locally:** `ddev check-powermail`
   (`Build/Scripts/check-powermail.sh`; README, "Powermail: the local check
@@ -111,8 +116,8 @@ docker exec -e COMPOSER_AUTH -u "$(id -u):$(id -g)" -w /var/www/html "$web" Buil
 unset COMPOSER_AUTH
 ```
 
-`Dockerfile.coolify` mounts the token as a BuildKit secret in the one step that runs
-`composer install`, turns it into `COMPOSER_AUTH` in that step's environment
+`Dockerfile.coolify` mounts the in2code token as a BuildKit secret in the step that
+runs `composer install`, turns it into `COMPOSER_AUTH` in that step's environment
 and unsets it afterwards; no file, layer, build argument or log line holds it,
 and `composer.lock` records only credential-free dist URLs. Coolify's "Use
 Docker Build Secrets" delivers it as an environment variable; a local build
@@ -124,13 +129,12 @@ docker buildx build -f Dockerfile.coolify --ssh default \
   -t typo3-lab-web:local .
 ```
 
-Without the token the image build stops before Composer runs with "Missing
-build secret IN2CODE_PACKAGIST_TOKEN" (the previous image keeps serving). A project `auth.json` is
+If the token is missing, the image build names the missing secret before running
+Composer. The previous image keeps serving. A project `auth.json` is
 git-ignored and docker-ignored, and `Build/Scripts/lib/scan-snapshot.php`
 fails a public snapshot that contains a 60-hex token or a Composer auth block.
-Set the Coolify variable before the change that needs it reaches `main`.
-If the token leaks: in2code revokes it, then replace the file and the Coolify
-variable, and deploy.
+Set the GitLab variable before the change reaches `main`. If the token leaks,
+revoke it at in2code, replace its local and GitLab copies and build again.
 
 `GITLAB_EXTENSIONS_READ_KEY` stays for the private GitLab repositories
 (`typo3-poppy`, `typo3-webcon-templates`).

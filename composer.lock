@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "b056415bfd756f931251b53ce13d6f28",
+    "content-hash": "8c763567f039fd93f6ecbc8346f0dc40",
     "packages": [
         {
             "name": "apache-solr-for-typo3/solr",
@@ -13427,10 +13427,16 @@
         {
             "name": "webconsulting/powermail-studio",
             "version": "0.1.0",
+            "source": {
+                "type": "git",
+                "url": "https://github.com/dirnbauer/typo3-powermail-studio.git",
+                "reference": "41f002e3397628e8666e62325bb0a6c12806cd00"
+            },
             "dist": {
-                "type": "path",
-                "url": "packages/webcon_forms",
-                "reference": "06a705cecb57e35b87547f42dde37d501ce7c7db"
+                "type": "zip",
+                "url": "https://api.github.com/repos/dirnbauer/typo3-powermail-studio/zipball/41f002e3397628e8666e62325bb0a6c12806cd00",
+                "reference": "41f002e3397628e8666e62325bb0a6c12806cd00",
+                "shasum": ""
             },
             "require": {
                 "in2code/powermail": "^14.3",
@@ -13489,10 +13495,7 @@
                 "forms",
                 "powermail"
             ],
-            "transport-options": {
-                "symlink": true,
-                "relative": true
-            }
+            "time": "2026-12-05T20:56:32+00:00"
         },
         {
             "name": "webconsulting/records-list-examples",
