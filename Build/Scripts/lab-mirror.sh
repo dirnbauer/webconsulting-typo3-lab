@@ -30,8 +30,8 @@
 # Compatible with macOS bash 3.2 and /usr/bin/rsync (openrsync).
 set -euo pipefail
 
-WT=~/.t3/worktrees/webconsulting-typo3-lab/t3-0ef0c98b
-MAIN=~/projects/webconsulting-typo3-lab
+WT=${HOME}/.t3/worktrees/webconsulting-typo3-lab/t3-0ef0c98b
+MAIN=${HOME}/projects/webconsulting-typo3-lab
 
 FORWARD_PATHS=(
     packages/site_package/

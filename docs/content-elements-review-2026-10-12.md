@@ -2,9 +2,9 @@
 
 Alle **244 Desiderio-Content-Elemente** wurden anhand ihrer Konfiguration, Templates und Fixtures geprüft und auf Desktop sowie Mobil gerendert. 241 Typen wurden auf den vorhandenen TYPO3-Seiten geprüft; Hero Video, Testimonial Video und Video Embed wurden mit ihren Fixtures durch TYPO3/Fluid im Speicher gerendert, ohne Datenbankinhalte anzulegen. Die Renderprüfung umfasst 526 Elementdarstellungen; für jeden Typ gibt es Desktop- und Mobilbilder. Geprüft wurden die vorhandenen Beispielzustände, nicht jede mögliche Kombination aus Inhalt, Variante und Theme.
 
-- [Vollständige Bildübersicht mit Filter](~/projects/webconsulting-typo3-lab/var/qa/content-elements-20261012/review.html)
-- [Nachweis je Content-Typ, URL und Screenshot](~/projects/webconsulting-typo3-lab/var/qa/content-elements-20261012/coverage.json)
-- [Strukturprüfung aller 244 Typen](~/projects/webconsulting-typo3-lab/var/qa/content-elements-20261012/schema-audit.json)
+- [Vollständige Bildübersicht mit Filter](../var/qa/content-elements-20261012/review.html)
+- [Nachweis je Content-Typ, URL und Screenshot](../var/qa/content-elements-20261012/coverage.json)
+- [Strukturprüfung aller 244 Typen](../var/qa/content-elements-20261012/schema-audit.json)
 
 ## Umgesetzt
 
@@ -25,9 +25,9 @@ Beim **Accordion** wurde der Befund nach dem konkreten Seitenhinweis und Screens
 
 Diese Abstände wurden gemäß Auftrag **nicht verändert**.
 
-![Feature Minimal: großer Abstand vor dem ersten Eintrag](~/projects/webconsulting-typo3-lab/var/qa/content-elements-20261012/screenshots/mobile-featureminimal-157863.jpg)
+![Feature Minimal: großer Abstand vor dem ersten Eintrag](../var/qa/content-elements-20261012/screenshots/mobile-featureminimal-157863.jpg)
 
-![Footer Mega: leere Fläche unter den Navigationsspalten](~/projects/webconsulting-typo3-lab/var/qa/content-elements-20261012/screenshots/desktop-footermega-158020.jpg)
+![Footer Mega: leere Fläche unter den Navigationsspalten](../var/qa/content-elements-20261012/screenshots/desktop-footermega-158020.jpg)
 
 ## Weitere beobachtete Punkte
 
@@ -42,7 +42,7 @@ Diese Abstände wurden gemäß Auftrag **nicht verändert**.
 - Responsive Interaktion: 15 Seitenzustände, 33 Rasterprüfungen und 12 Scrolltrack-Prüfungen erfolgreich; zusätzlich RTL und Fokus bei Größenwechsel geprüft.
 - Keine JavaScript-Fehler im abschließenden Katalogdurchlauf; keine unbeabsichtigte horizontale Seitenverbreiterung. Die vier automatischen Überlaufkandidaten sind absichtlich außerhalb des Bildschirms liegende Newsletter-Spamfallen.
 - CSS, Tailwind, Vite und Registry wurden gebaut; JavaScript-/PHP-Syntax und Git-Whitespace geprüft.
-- [Barrierefreiheitsbericht zum Seitentemplate](~/projects/webconsulting-typo3-lab/var/transient/page-shell-a11y-summary.md): fünf Seiten in zwei Viewports, keine automatischen axe-A/AA-Verstöße; 848 Textkontrastprüfungen ausgewertet. Das ist keine vollständige WCAG-Konformitätsbestätigung für sämtliche Inhalte/Themes. Video-Untertitelqualität und echte Screenreader-/Gerätekombinationen bleiben außerhalb dieser automatisierten Prüfung.
+- [Barrierefreiheitsbericht zum Seitentemplate](../var/transient/page-shell-a11y-summary.md): fünf Seiten in zwei Viewports, keine automatischen axe-A/AA-Verstöße; 848 Textkontrastprüfungen ausgewertet. Das ist keine vollständige WCAG-Konformitätsbestätigung für sämtliche Inhalte/Themes. Video-Untertitelqualität und echte Screenreader-/Gerätekombinationen bleiben außerhalb dieser automatisierten Prüfung.
 
 Die Gestaltung verwendet die vorhandenen shadcn-Tokens und -Komponenten. Als Referenz wurden die offiziellen [Accordion](https://ui.shadcn.com/docs/components/base/accordion)- und [Typography/Typeset](https://ui.shadcn.com/docs/typeset)-Dokumentationen geprüft.
 
@@ -54,6 +54,6 @@ Die Änderungen sind am 12. Oktober 2026 als **Desiderio 4.23.2** auf [typo3-lab
 - [Website-CI und Deployment: erfolgreich](https://github.com/dirnbauer/webconsulting-typo3-lab/actions/runs/38182955158).
 - Live-Prüfung: **14/14** Desktop-/Mobil-Prüfgruppen bestanden, außerdem **15 Browser-Regressionstests** bestanden und ein nicht anwendbarer Desktop-Test für das mobile Menü übersprungen.
 - Verifiziert wurden die Homepage, die DOCX-FAQ und vier Katalogseiten bei 1440 und 390 px; enthalten sind mobile Karten, drei Slider-Steuerungen, Listen in LTR/RTL, FAQ-Hover/Fokus und Seitennavigation. Die gesamte vorherige 244-Typen-Prüfung erfolgte lokal.
-- [Live-Prüfnachweis](~/projects/webconsulting-typo3-lab/var/qa/frontend-deploy-20261012/production-smoke-results.json), [mobile Architektur-Karten](~/projects/webconsulting-typo3-lab/var/qa/frontend-deploy-20261012/architecture-390.png), [FAQ auf Desktop](~/projects/webconsulting-typo3-lab/var/qa/frontend-deploy-20261012/faq-1440.png).
+- [Live-Prüfnachweis](../var/qa/frontend-deploy-20261012/production-smoke-results.json), [mobile Architektur-Karten](../var/qa/frontend-deploy-20261012/architecture-390.png), [FAQ auf Desktop](../var/qa/frontend-deploy-20261012/faq-1440.png).
 
 Der zusätzliche [CI-Katalogdurchlauf](https://github.com/dirnbauer/desiderio/actions/runs/38182899413) läuft separat; Strukturprüfung abgeschlossen, Abstands-/Renderprüfung beim Abschluss der Live-Prüfung noch in Arbeit.

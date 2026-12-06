@@ -31,7 +31,7 @@ Nothing in this concept has been implemented. No record was deleted, no package 
 | – **Typewright connector, work in progress** (30 Nov 04:39–04:45): `SeedTypewrightConnectorCommand.php`, `TypewrightDiagram.fluid.html`, `Data/Content/typewright/`, three translation files, `typewright-diagram.css`, `Resources/Public/Diagrams/`, small additions in `setup.typoscript` and `TCA/Overrides/tt_content.php` | not in `origin/main` | **must be preserved**; it is not part of this overhaul |
 | – **every MP4 in the repository is a placeholder** | 260 files, all the same 1,810-byte clip (160×90, 1 s, no sound), written 2 Dec 18:06–18:10; 64 of them tracked here, 1 in `packages/desiderio`, 1 in `packages/webcon_templates`, 76 under `public/fileadmin` | the real films are intact in Git; nothing in the repository produces these stubs, so who made them and why is unknown |
 | `vendor/` does not exist (host and container) | Mutagen volume was created anew at 13:41 today | TYPO3 cannot run; no CLI, no backend |
-| The in2code token is not on this machine | `~/.config/in2code/eap-packagist-token` missing, no `auth.json`, no `COMPOSER_AUTH` | `composer install` works from the Composer cache (both locked zips are cached), `composer update` of the two packages does not |
+| The in2code token is not on this machine | no token file, no `auth.json`, no `COMPOSER_AUTH` | `composer install` works from the Composer cache (both locked zips are cached), `composer update` of the two packages does not |
 | DDEV's SSH agent has no key for `gitlab.webconsulting.at` | `composer install` stops at `webconsulting/typo3-poppy` | the host can reach GitLab (keychain); the container cannot until `ddev auth ssh` |
 | `gh` is not logged in | `gh repo clone` refused | public GitHub repositories still clone over HTTPS |
 | No other thread works in this checkout | T3 thread list; four stale worktrees are marked prunable | safe to reorganise |
@@ -65,7 +65,7 @@ Production (Coolify) was not inspected. Nothing here touches it.
 ### 1.4 Powermail and powermail_cond
 
 - **Already installed from in2code's Early Access Packagist since 20 Nov**: `in2code/powermail` 14.2.0 and
-  `in2code/powermail_cond` 14.0.1, dist URLs on `in2code.repo.packagist.com/webconsulting`, repository limited to
+  `in2code/powermail_cond` 14.0.1, dist URLs on in2code's Early Access Packagist, repository limited to
   the two packages. Public Packagist still ends at 13.4.0 and 13.1.3.
 - What is left of the fork era: `Build/Scripts/mirror-to-gitlab.sh:42-48` (fork clones), the four-part fork tag
   section in `patches/README.md`, fork install commands in `Build/Film/data/features.json:1829,1955` (shown in the
@@ -157,8 +157,8 @@ Production (Coolify) was not inspected. Nothing here touches it.
 
 ## 3. WP0 — Make the checkout workable (Opus)
 
-1. Save the local state to `~/lab-backups/2026-12-04/`: `git diff HEAD --binary` without MP4s, plus an archive of
-   the untracked files. Record the file list.
+1. Save the local state to a backup folder outside the repository: `git diff HEAD --binary` without MP4s, plus an
+   archive of the untracked files. Record the file list.
 2. Restore the tracked MP4s from Git here and in the two nested repositories.
 3. Stash the remaining changes including untracked files, fast-forward `main` to `origin/main`, create
    `overhaul/2026-12`, apply the stash. The talk files must merge without conflict (identical content); anything
@@ -223,7 +223,7 @@ Checks: `Build/Scripts/runTests.sh`, PHPStan, E2E, `Build/Scripts/check-database
 
 The switch itself is done (1.4). What remains:
 
-1. Token back on this machine at `~/.config/in2code/eap-packagist-token` (mode 600), as the README describes.
+1. Token back on this machine, in the token file the README describes (mode 600).
 2. Update both packages to the newest Early Access release and repeat the five patch checks of WP2.
 3. Remove what is left of the forks: the fork clones in `mirror-to-gitlab.sh`, the tag section of
    `patches/README.md`, the install commands in `features.json` (the Powermail film shows them),
