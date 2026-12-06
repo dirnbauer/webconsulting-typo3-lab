@@ -36,14 +36,47 @@ the owner's four machines. Date: 5 December 2026. The 1-minute load of this shar
 carries the load at its start; the ones taken from a start below 8 are marked "quiet start".** A number taken under
 load is a lower bound.
 
+> **Correction of 6 December 2026** (fact check QA5, `qa5-qwen-fact-check.md`; the text below is left as written,
+> superseded figures are marked **[superseded 6 Dec]**).
+>
+> - **Which build this Mac ran.** `ollama run qwen4` on Apple silicon fetched Ollama's **MLX build (`nvfp4`, runner
+>   `mlx`, digest `8669a5d169d3`)**: the local manifest `~/.ollama/models/manifests/registry.ollama.ai/library/qwen4/latest`
+>   sums to **35,892,108,534 bytes = 35.9 GB** (33.4 GiB), which is what is on disk. The **36,981,025,185 bytes = 37.0 GB**
+>   below are the registry manifest of the GGUF build `q4_K_M` (`raw/02-ollama-qwen4-manifest.json`), which this Mac
+>   never ran. Ollama prints decimal gigabytes with the decimals cut off (`format/bytes.go`): `ollama list` shows
+>   "35 GB" for 35.9 GB, `ollama ps` "24 GB"/"25 GB" for 24.8 to 25.8 GB.
+> - **Footprint unit.** The sampler's "27699 MB" are mebibytes (macOS `footprint` counts in 1,024s; `mem-sample.sh`
+>   multiplies GB by 1,024) and include a 36 MiB Node driver: **about 29 GB (27,699 MiB)**, not 27.7 GB. The 25.6 GB
+>   of the run under load are likewise 25,652 MiB, about 26.9 GB.
+> - **Download time.** The server log (`raw/03-ollama-serve-pull.log`, copied from
+>   `~/projects/film-runs/dev-tools-local-models/logs/ollama-serve-1.log`) shows `13m10s` for `POST /api/pull`
+>   (18:14:37 to 18:27:47): 35.9 GB in 790 s is **45 MB/s on average**. The progress display (summary in
+>   `raw/03-ollama-pull-summary.txt`; the 7,981-line log stays outside the repository) shows median 48 MB/s, 5th to
+>   95th percentile 38 to 51, maximum 54, minimum 18. Ollama was installed with Homebrew (`raw/01-install.txt`).
+> - **Speed, repeated on 6 December** (`raw/60-repeat-20261206/`, same script, MLX build, context 16,384, thinking off,
+>   temperature 0, at most 128 tokens; load 3.5 to 6.0): 507-token prompt 40.76, 43.45, 41.10 tokens/s; 3,943-token
+>   prompt 41.15, 45.18 and **23.53** (118 tokens; the load rose from 4.49 to 5.99 during that run). Prompt processing
+>   243.0, 562.0, 572.0 and 277.4, 473.9, 465.8; load time 12.11 s; `ollama ps` 24 or 25 GB, "100% GPU"; final API
+>   reading 24,795,378,156 bytes. Over both days eleven of twelve runs wrote 40.1 to 45.2 tokens/s. The 5 December
+>   figures in full: 41.51, 43.86, 44.31 (generated 120, 101, 111 tokens) and 41.16, 45.22, 40.13 tokens/s; the
+>   "43.9, 44.3" below are repetitions 2 and 3 only. **"A number taken under load is a lower bound" does not hold**:
+>   the repeat ran at a lower load and was not faster.
+> - **Multi-token prediction.** Ollama's MLX runner drafts tokens with the model's MTP head ("drafting=shared-verification",
+>   "speculative decode stats" in `raw/60-repeat-20261206/repeat-serve.log`); Unsloth reports its MTP figures separately.
+> - **Default context.** Ollama 0.40.21 chooses it by VRAM (4k below 24 GiB, 32k from 24 to 48 GiB, 256k from 48 GiB;
+>   docs.ollama.com/context-length); this server log shows `total_vram="51.8 GiB" default_num_ctx=262144`. The
+>   "4,096" below is the FAQ's older figure.
+> - **llama.cpp.** `pp512` 633.89 and `pp4096` 634.58 round to 634 and 635; the n-gram table is 10,986.57 MiB = 11.5 GB,
+>   not "11 GB"; the llama-server run used the page's command plus `-c 16384 --port 8091`.
+
 ### Downloads (measured)
 
 | What | Command | Size | Source of the number |
 |---|---|---|---|
-| Ollama `qwen4` (= `qwen4:latest` = `qwen4:35b-a3b` = `qwen4:35b-a3b-q4_K_M`, the same blob `sha256:daea797ee6a0…`) | `ollama pull qwen4` | **36,981,025,185 bytes = 37.0 GB (34.4 GiB)**: model 36,078,191,648, vision projector 902,822,112, licence and parameters 11,425 | registry manifest (`footage/qwen-4-35b/raw/02-ollama-qwen4-manifest.json`, `02-ollama-tags.txt`); `ollama list` prints "35 GB" |
+| Ollama `qwen4` (= `qwen4:latest` = `qwen4:35b-a3b` = `qwen4:35b-a3b-q4_K_M`, the same blob `sha256:daea797ee6a0…`) | `ollama pull qwen4` | **36,981,025,185 bytes = 37.0 GB (34.4 GiB)** **[superseded 6 Dec: the GGUF build; this Mac ran the MLX build, 35.9 GB]**: model 36,078,191,648, vision projector 902,822,112, licence and parameters 11,425 | registry manifest (`footage/qwen-4-35b/raw/02-ollama-qwen4-manifest.json`, `02-ollama-tags.txt`); `ollama list` prints "35 GB" |
 | Unsloth `UD-Q4_K_XL` GGUF | `llama-server -hf unsloth/Qwen4-35B-A3B-GGUF:UD-Q4_K_XL` | **36,239,364,384 bytes = 36.2 GB** in two parts (24,719,106,144 + 11,520,258,240), **plus the vision projector `mmproj-BF16.gguf`, 902,822,144 bytes, which `-hf` downloads by default** | Hugging Face API and the files in `~/.cache/huggingface/hub` |
 
-Download speed on this connection: 40–54 MB/s (Ollama, about 12 minutes; the GGUF about 15 minutes).
+Download speed on this connection: 40–54 MB/s (Ollama, about 12 minutes; the GGUF about 15 minutes). **[superseded 6 Dec: Ollama 13 min 10 s, 45 MB/s on average]**
 
 `ollama show qwen4` (0.40.21) prints architecture `qwen4_moe`, parameters **56.8B** (35B plus the 20B n-gram
 embedding and the 2B multi-token-prediction head), context length 1,048,576, quantization `nvfp4` (although the tag
@@ -58,7 +91,7 @@ off, temperature 0, 128 tokens to generate; `footage/qwen-4-35b/speed-ollama.mjs
 
 | Run | Prompt | Prompt processing | Generation | Load (1 min) at start → end |
 |---|---|---|---|---|
-| **quiet start**, 22:27 (`raw/21-speed-ollama-quiet.log`) | 507 tokens, reps 2 and 3 (rep 1 includes warm-up) | **568, 572 tok/s** (rep 1: 250) | **43.9, 44.3 tok/s** (rep 1: 41.5) | 5.9 → 8.3 |
+| **quiet start**, 22:27 (`raw/21-speed-ollama-quiet.log`) | 507 tokens, reps 2 and 3 (rep 1 includes warm-up) | **568, 572 tok/s** (rep 1: 250) | **43.9, 44.3 tok/s** **[6 Dec: rep 1 was 41.5; the full range is 41.5–44.3]** (rep 1: 41.5) | 5.9 → 8.3 |
 | quiet start, 22:27 | 3,943 tokens, reps 1–3 | 289, **485, 481 tok/s** | **41.2, 45.2, 40.1 tok/s** | 8.3 → 11.1 |
 | under load, 19:11 (`raw/20-speed-ollama-try1-under-load.log`) | 476 tokens | 178, 496, 551 tok/s | 26.0, 35.9, 28.6 tok/s | 10.3 → 12.5 |
 | under load, 19:11 | 3,323 tokens | 201, 473, 457 tok/s | 31.1, 33.5, 21.7 tok/s | 12.5 → 17.7 |
@@ -67,7 +100,7 @@ off, temperature 0, 128 tokens to generate; `footage/qwen-4-35b/speed-ollama.mjs
 - **Load time** (`load_duration`, cold): **8.3 s** (quiet start), 10.8 s and 9.1 s under load.
 - **Memory**: `ollama ps` **24.9 GB** (19:13) and **25.8 GB** (22:28), both "100% GPU", context 16,384, runner
   **mlx**; the largest summed footprint of the Ollama processes (Activity Monitor's "Memory", sampled every 2 s by
-  `mem-sample.sh`) **25.6 GB** and **27.7 GB**. The server log shows that Ollama runs this model on this Mac with its
+  `mem-sample.sh`) **25.6 GB** and **27.7 GB** **[superseded 6 Dec: MiB, about 26.9 GB and 29 GB]**. The server log shows that Ollama runs this model on this Mac with its
   MLX runner and uses the multi-token-prediction head (`speculative decode stats … acceptance=0.79`).
 
 **llama.cpp 1.1.1** (build 12977, Homebrew):
@@ -86,9 +119,9 @@ off, temperature 0, 128 tokens to generate; `footage/qwen-4-35b/speed-ollama.mjs
   memory-mapped on the CPU side with lazy reads. The process footprint (1.9 GB) does not count memory-mapped weights,
   so it is not a memory figure here.
 
-**For the Qwen page's 32 GB sentence:** observed on this machine at a 16,384-token context, Ollama's 37 GB build
+**For the Qwen page's 32 GB sentence:** observed on this machine at a 16,384-token context, Ollama's 37 GB **[superseded 6 Dec: 35.9 GB MLX]** build
 occupied 24.9–25.8 GB (`ollama ps`), and llama.cpp's UD-Q4_K_XL build with the page's command projected 23.0 GiB
-(23,565 MiB) of device memory with the 11 GB n-gram table left on disk. Both are below 32 GB; whether a 32 GB
+(23,565 MiB) of device memory with the 11 GB **[superseded 6 Dec: 11.5 GB]** n-gram table left on disk. Both are below 32 GB; whether a 32 GB
 laptop also holds the IDE, the browser and a larger context was not tested.
 
 ### The TYPO3 test set (final)
@@ -133,7 +166,7 @@ answers took 18 s to 6 min, median about 5,900 generated tokens including the th
 
 | Step as the pages document it | Result on this Mac | What the page should say |
 |---|---|---|
-| Ollama: `brew install ollama` (formula, not as a service), `ollama run qwen4` | **Works.** 0.40.21; the model runs with Ollama's MLX runner. Ollama's own default context is 4,096 tokens (docs, as WP17's page says); for the test set and the agent it was started with `OLLAMA_CONTEXT_LENGTH=16384`. | nothing new |
+| Ollama: `brew install ollama` (formula, not as a service), `ollama run qwen4` | **Works.** 0.40.21; the model runs with Ollama's MLX runner. Ollama's own default context is 4,096 tokens **[superseded 6 Dec: by VRAM, 262,144 on this Mac]** (docs, as WP17's page says); for the test set and the agent it was started with `OLLAMA_CONTEXT_LENGTH=16384`. | nothing new |
 | llama.cpp: `brew upgrade llama.cpp` to 1.1.1, then the page's `llama-server -hf … UD-Q4_K_XL --load-mode mmap --lazy-mode on -ot per_layer_token_embd=CPU …` | **Works as written.** `-hf` also downloads the 0.9 GB vision projector. | "`-hf` also downloads the 0.9 GB vision projector (`mmproj`)." |
 | `ollama launch claude --model qwen4` | **Works**: Claude Code started on the local model and answered a question in print mode (`-- -p "…"`, `raw/51-ollama-launch-claude.txt`). Claude Code warned: *"Claude Code doesn't recognize the model "qwen4", so it assumes a context window of 1m tokens."* With Ollama at 16,384 tokens the two disagree. The launch **writes configuration into the user's home**: `~/.ollama/config.json` (`integrations.claude.models: ["qwen4"]`) and Claude Code's `~/.claude.json` and `~/.claude/` (run here with a scratch `HOME`, so this Mac's own configuration was not touched). Its answer was wrong ("FLUIDTEMPLATE" for TYPO3 14's page object; right: PAGEVIEW). | "It writes its settings to `~/.ollama/config.json`. Start Ollama with a context the agent can work with (`OLLAMA_CONTEXT_LENGTH`), and set Claude Code's context window for the model, because it does not know `qwen4`." |
 | nr-llm in TYPO3 with the adapter `ollama` at `http://host.docker.internal:11434` | **Reachable** from the DDEV web container **with Ollama on 127.0.0.1** (OrbStack forwards; `OLLAMA_HOST` was not needed; `raw/01-host-docker-internal.txt` under `footage/local-models/`). **But nr-llm refuses the host**: "Provider endpoint host "host.docker.internal" is not allowed by the SSRF host filter" (nr-vault's filter for private addresses). After adding `host.docker.internal` to `$GLOBALS['TYPO3_CONF_VARS']['HTTP']['allowed_hosts']` (a file setting by design), the connection test found the model and **the lab's "Backend AI Chat" configuration answered through `qwen4`** (configuration test, 462 tokens). | see the patch below |

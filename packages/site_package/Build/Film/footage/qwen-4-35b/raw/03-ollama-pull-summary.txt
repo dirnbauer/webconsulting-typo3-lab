@@ -1,0 +1,9 @@
+Summary of ~/projects/film-runs/dev-tools-local-models/logs/03-ollama-pull.txt (7,981 lines, not copied: terminal progress output of `ollama pull qwen4`, 5 December 2026)
+computed 2026-12-06 from the file; the progress log has no per-line clock
+readings with unit MB/s: 7964
+min 18  p5 38  median 48.0  p95 51  max 54
+size shown by the progress bar: '35 GB' (Ollama prints decimal GB, cut off)
+file times: created 18:14:28, last written 18:27:47 (799 s)
+server log 03-ollama-serve-pull.log: POST /api/pull took 13m10s (790 s), 18:14:37 to 18:27:47
+bytes of the pulled manifest (~/.ollama/models/manifests/registry.ollama.ai/library/qwen4/latest, layers + config): 35,892,108,534
+average over 790 s: 45.4 MB/s

@@ -1,6 +1,6 @@
 {
   "scored_by": "film worker F7 (Opus 5.5), 2026-12-05, against testset.json (TYPO3 14.3.12 source in the lab's container)",
-  "model": "qwen4 (Ollama 0.40.21, tag latest = 35b-a3b-q4_K_M), thinking on, temperature 1.0, top_p 0.95, top_k 20, min_p 0, num_ctx 16384",
+  "model": "qwen4 (Ollama 0.40.21, tag latest; on this Mac Ollama served its MLX build nvfp4, digest 8669a5d169d3, 35,892,108,534 bytes, run by the MLX runner; corrected 2026-12-06: not the GGUF build q4_K_M of 36,981,025,185 bytes, which this Mac never ran), thinking on, temperature 1.0, top_p 0.95, top_k 20, min_p 0, num_ctx 16384",
   "machine": "MacBook Pro, Apple M1 Max, 64 GB",
   "runs": {
     "q01-tca-select": [
@@ -176,7 +176,7 @@
   },
   "summary": {
     "runs_right": "11 of 30",
-    "questions_right_in_2_of_3_runs": "4 of 10: q01-tca-select, q03-link-page, q04-xliff2, q10-console-command",
+    "questions_right_in_at_least_2_of_3_runs": "4 of 10: q01-tca-select, q03-link-page, q04-xliff2, q10-console-command",
     "first_run_score": "4 of 10: q03-link-page, q04-xliff2, q07-event-listener, q10-console-command",
     "questions_right_at_least_once": "6 of 10",
     "runs_without_an_answer_at_12000_tokens": 5

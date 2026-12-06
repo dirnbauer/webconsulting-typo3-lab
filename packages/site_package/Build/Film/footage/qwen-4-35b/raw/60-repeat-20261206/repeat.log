@@ -1,0 +1,24 @@
+curl: (7) Failed to connect to 127.0.0.1 port 11434 after 0 ms: Couldn't connect to server
+Start:  8:00  up 1 day,  8:36, 2 users, load averages: 3.07 4.49 5.87
+{"version":"0.40.21"}
+{"load_1min_before":3.71,"load_1min_after":3.49,"prompt_file":"prompt-512.txt","rep":1,"prompt_tokens":507,"prompt_tps":242.98598628934175,"gen_tokens":120,"gen_tps":40.75512280218979,"total_s":5.036439958}
+NAME            ID              SIZE     PROCESSOR    CONTEXT    RUNNER    UNTIL              
+qwen4:latest    8669a5d169d3    24 GB    100% GPU     16384      mlx       9 minutes from now
+{"load_1min_before":3.49,"load_1min_after":3.69,"prompt_file":"prompt-512.txt","rep":2,"prompt_tokens":507,"prompt_tps":561.9761085800092,"gen_tokens":101,"gen_tps":43.45300290908131,"total_s":3.228043208}
+NAME            ID              SIZE     PROCESSOR    CONTEXT    RUNNER    UNTIL              
+qwen4:latest    8669a5d169d3    24 GB    100% GPU     16384      mlx       9 minutes from now
+/private/tmp/qwen-audit.N7RuYlGH/mem-sample.sh:17: bad base syntax
+{"load_1min_before":3.69,"load_1min_after":4.04,"prompt_file":"prompt-512.txt","rep":3,"prompt_tokens":507,"prompt_tps":572.0214112601088,"gen_tokens":111,"gen_tps":41.1036953194139,"total_s":3.58841875}
+NAME            ID              SIZE     PROCESSOR    CONTEXT    RUNNER    UNTIL              
+qwen4:latest    8669a5d169d3    25 GB    100% GPU     16384      mlx       9 minutes from now
+{"load_1min_before":4.04,"load_1min_after":4.01,"prompt_file":"prompt-4096.txt","rep":1,"prompt_tokens":3943,"prompt_tps":277.42473215448774,"gen_tokens":128,"gen_tps":41.15242599166277,"total_s":17.3272895}
+NAME            ID              SIZE     PROCESSOR    CONTEXT    RUNNER    UNTIL              
+qwen4:latest    8669a5d169d3    25 GB    100% GPU     16384      mlx       9 minutes from now
+{"load_1min_before":4.01,"load_1min_after":4.49,"prompt_file":"prompt-4096.txt","rep":2,"prompt_tokens":3943,"prompt_tps":473.93832998075175,"gen_tokens":128,"gen_tps":45.182923767561284,"total_s":11.156225166}
+NAME            ID              SIZE     PROCESSOR    CONTEXT    RUNNER    UNTIL              
+qwen4:latest    8669a5d169d3    25 GB    100% GPU     16384      mlx       9 minutes from now
+{"load_1min_before":4.49,"load_1min_after":5.99,"prompt_file":"prompt-4096.txt","rep":3,"prompt_tokens":3943,"prompt_tps":465.8150492281821,"gen_tokens":118,"gen_tps":23.52946141820343,"total_s":13.483686208}
+NAME            ID              SIZE     PROCESSOR    CONTEXT    RUNNER    UNTIL              
+qwen4:latest    8669a5d169d3    24 GB    100% GPU     16384      mlx       9 minutes from now
+load_duration_s 12.114036167 ps [{"name":"qwen4:latest","size":24795378156,"size_vram":24795378156,"context_length":16384}]
+ 8:02  up 1 day,  8:37, 2 users, load averages: 5.99 4.92 5.91
