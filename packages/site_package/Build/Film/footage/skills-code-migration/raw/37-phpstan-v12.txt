@@ -1,5 +1,0 @@
-$ vendor/bin/phpstan analyse -c phpstan.neon   # the same code against TYPO3 12.4.45, the other line the constraint names
----------
-powermail_cond/Classes/Updates/In2codePowermailCondCTypeMigration.php:10:Attribute class TYPO3\CMS\Core\Attribute\UpgradeWizard does not exist. [identifier=attribute.notFound]
-powermail_cond/Classes/Updates/In2codePowermailCondCTypeMigration.php:10:Class In2code\PowermailCond\Updates\In2codePowermailCondCTypeMigration extends unknown class TYPO3\CMS\Core\Upgrades\AbstractListTypeToCTypeUpdate. [identifier=class.notFound]
-exit=1

@@ -70,10 +70,20 @@ dump.sql.gz
 auth.json
 /.ddev/homeadditions/.composer/
 
-# Film pipeline: stills, contact sheets and silent cuts are made again by render-films.mjs --review;
-# the notes reviews/<id>.md are kept. Scratch dumps of backend pages are not footage.
-/packages/site_package/Build/Film/reviews/*/
+# Film pipeline: stills, contact sheets and silent cuts are made again by render-films.mjs --review.
+# Scratch dumps of backend pages are not footage.
 /packages/site_package/Build/Film/footage/**/look/
+
+# Internal records are kept in a private repository, not here: this repository is public.
+# - work reports written for the owner (they name production details, local paths, open points);
+# - the raw records behind the films (terminal and agent transcripts, logs, test reports, traces);
+# - the film review notes.
+# The public repository keeps the film scripts, the pictures the films are rendered from and the films.
+/docs/reports/
+/packages/site_package/Build/Film/reviews/
+/packages/site_package/Build/Film/footage/*/raw/
+__pycache__/
+*.pyc
 
 # Local state of the OpenIdea tool
 /.openidea/

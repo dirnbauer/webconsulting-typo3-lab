@@ -1,9 +1,0 @@
-# 2026-12-05 21:50:40 TYPO3 14.3.12 in the lab's DDEV container
-$ grep -n "migrateItemsToAssociativeArray\|label, value, icon" vendor/typo3/cms-core/Classes/Configuration/Tca/TcaMigration.php
-86:        $tcaProcessingResult = $this->migrateItemsToAssociativeArray($tcaProcessingResult);
-1379:    protected function migrateItemsToAssociativeArray(TcaProcessingResult $tcaProcessingResult): TcaProcessingResult
-1432:                            . 'label, value, icon, group, description.');
-$ sed -n 1430,1432p vendor/typo3/cms-core/Classes/Configuration/Tca/TcaMigration.php
-                        $tcaProcessingResult = $tcaProcessingResult->withAdditionalMessages('The TCA field \'' . $fieldName . '\' of table \'' . $table . '\' uses '
-                            . 'the legacy way of defining \'items\'. Please switch to associated array keys: '
-                            . 'label, value, icon, group, description.');

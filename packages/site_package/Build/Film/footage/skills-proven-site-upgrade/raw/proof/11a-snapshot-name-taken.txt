@@ -1,4 +1,0 @@
-$ t3u snapshot-create --loop 140 --name rung14-pre
-[t3u] ✗ PRECONDITION: DDEV snapshot rung14-pre already exists (rung14-pre-mariadb_10.11.zst). DDEV would keep the old file and still exit 0. Pass --name with an unused name, or move the stale snapshot out of .ddev/db_snapshots.
-[t3u] exit 4 (PRECONDITION): A precondition is unmet. Satisfy it, then re-run.
-exit=4

@@ -1,9 +1,0 @@
-# 2026-12-05T15:25:04+01:00 film assembly worker F3: jq over the stored output of the Scheduler audit of the lab (raw/scheduler-audit.json, run 2026-12-05T13:53:55+01:00, read-only); nothing re-run against the lab
-$ jq -r '.scheduler.tasks[] | select(.task_type|test("Solr")) | "uid \(.uid)  \(.task_type|split("\\")|last)  last run \(.last_execution.iso8601)"' scheduler-audit.json
-uid 2  IndexQueueWorkerTask  last run 2026-09-13T02:29:53+02:00
-uid 3  IndexQueueWorkerTask  last run 2026-09-13T02:30:14+02:00
-uid 4  IndexQueueWorkerTask  last run 2026-09-13T02:30:40+02:00
-uid 7  IndexQueueWorkerTask  last run 2026-09-20T21:29:45+02:00
-uid 8  IndexQueueWorkerTask  last run 2026-09-13T02:31:26+02:00
-uid 9  ReIndexTask  last run 2026-09-13T02:29:14+02:00
-uid 10  IndexQueueWorkerTask  last run 2026-09-13T02:32:56+02:00

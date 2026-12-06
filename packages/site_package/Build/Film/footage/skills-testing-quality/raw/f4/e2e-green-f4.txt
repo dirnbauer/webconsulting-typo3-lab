@@ -1,9 +1,0 @@
-$ git checkout film/testing-quality -- Resources/Public/JavaScript/page-filter.js   # the fix
-$ npx playwright test Tests/Playwright/recent-pages.spec.mjs --reporter=list,html
-
-Running 1 test using 1 worker
-
-  ✓  1 Tests/Playwright/recent-pages.spec.mjs:21:1 › the filter keeps its value when the editor comes back to the module (2.7s)
-
-  1 passed (3.1s)
-exit=0
