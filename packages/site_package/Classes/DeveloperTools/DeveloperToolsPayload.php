@@ -48,6 +48,15 @@ final class DeveloperToolsPayload
         'zh' => '2026 年 12 月 5 日查阅',
         'hu' => 'olvasva: 2026. december 5.',
     ];
+    /** A source read on another day names it on the item: `read: '2026-12-06'`. `read: none` is our own record, which has no reading date. */
+    public const SOURCES_DATES = [
+        '2026-12-06' => [
+            'en' => 'read on 6 December 2026',
+            'de' => 'gelesen am 6. Dezember 2026',
+            'zh' => '2026 年 12 月 6 日查阅',
+            'hu' => 'olvasva: 2026. december 6.',
+        ],
+    ];
     public const SOURCES_HEADER = ['en' => 'Sources', 'de' => 'Quellen', 'zh' => '来源', 'hu' => 'Források'];
 
     /** Collection field of each parent type: [parent table, field, child table, tablenames/fieldname needed]. */
@@ -731,7 +740,12 @@ final class DeveloperToolsPayload
             $title = htmlspecialchars(self::text($item['title'], $language), ENT_QUOTES | ENT_HTML5);
             $url = (string)($item['url'] ?? '');
             $label = $url === '' ? $title : sprintf('<a href="%s">%s</a>', htmlspecialchars($url, ENT_QUOTES | ENT_HTML5), $title);
-            $list .= sprintf('<li>%s, %s</li>', $label, self::SOURCES_DATE[$language]);
+            $read = (string)($item['read'] ?? '');
+            if ($read === 'none') {
+                $list .= sprintf('<li>%s</li>', $label);
+                continue;
+            }
+            $list .= sprintf('<li>%s, %s</li>', $label, self::SOURCES_DATES[$read][$language] ?? self::SOURCES_DATE[$language]);
         }
 
         return '<ul>' . $list . '</ul>';

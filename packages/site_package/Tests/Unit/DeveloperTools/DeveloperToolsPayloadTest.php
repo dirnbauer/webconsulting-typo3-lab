@@ -128,7 +128,16 @@ final class DeveloperToolsPayloadTest extends TestCase
                 $html = implode('', array_map(static fn (array $item): string => (string)$item['set']['content'], $items));
             }
             self::assertSame('Sources', $record['set']['header']);
-            self::assertSame(substr_count($html, '<li>'), substr_count($html, 'read on 5 December 2026'), $record['key']);
+            // Every linked source names the day it was read, once, at its end. A record of our own
+            // (no link) may go without a date (`read: none`), and never names two.
+            preg_match_all('#<li>(.*?)</li>#s', $html, $entries);
+            self::assertNotEmpty($entries[1], $record['key']);
+            foreach ($entries[1] as $entry) {
+                self::assertLessThanOrEqual(1, substr_count($entry, 'read on'), $record['key'] . ': ' . $entry);
+                if (str_contains($entry, 'href=') || str_contains($entry, 'read on')) {
+                    self::assertMatchesRegularExpression('#, read on [56] December 2026$#', $entry, $record['key']);
+                }
+            }
             preg_match_all('/href="([^"]+)"/', $html, $links);
             foreach ($links[1] as $url) {
                 self::assertMatchesRegularExpression('#^https://[a-z0-9.-]+\.[a-z]{2,}(/|$)#', html_entity_decode($url), $record['key']);
