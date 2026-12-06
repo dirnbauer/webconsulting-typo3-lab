@@ -31,7 +31,10 @@ export function duckExpression(spans, { duck = SOUND.duck, attack = SOUND.attack
         const e = b / 1000;
         return `min(clip((t-${(s - attack / 1000).toFixed(3)})/${(attack / 1000).toFixed(3)},0,1),clip((${(e + release / 1000).toFixed(3)}-t)/${(release / 1000).toFixed(3)},0,1))`;
     };
-    const envelope = spans.map(one).reduce((acc, term) => (acc ? `max(${acc},${term})` : term), '');
+    // A balanced tree of max(): ffmpeg's expression parser recurses per nesting level, and a five-minute film has
+    // over a hundred lines.
+    const tree = (terms) => (terms.length === 1 ? terms[0] : `max(${tree(terms.slice(0, Math.ceil(terms.length / 2)))},${tree(terms.slice(Math.ceil(terms.length / 2)))})`);
+    const envelope = tree(spans.map(one));
     return `1-${depth}*${envelope}`;
 }
 
