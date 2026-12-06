@@ -5,6 +5,12 @@ dump and the owner's explicit go. This runbook is for the command as it is after
 (`wp1c-cleanup-functional-tests.md`). **Nothing here has been run on production.** The commands are written
 the way they would be typed on the production host (`docs/coolify-deployment.md`); they were not executed.
 
+**Rehearsed on a copy of production's database (dump of 2026-12-05 20:21, 529 tables, 1.63 million rows,
+5.0 GB; MariaDB 11.8.9 on production) on 2026-12-05/06: `wp23-production-rehearsal.md`.** The corrections it
+made to this runbook are marked "(rehearsal)". The short version: the commands work and remove what the dry run
+says, but step a takes **hours, not minutes**, exits 1 on an expected case, and step f run on its own does not
+give the space back.
+
 What stays switched off on production until the owner says otherwise:
 
 - **Step g `diffsource`** (translation diff sources). The command refuses to change it outside a Development
@@ -23,6 +29,8 @@ What stays switched off on production until the owner says otherwise:
 | 4 | **Rows that a kept row refers to stay** (finding 1): Powermail forms, pages and fields that mails and answers name, deleted news tags of live news, deleted news that a live news names as related, deleted blog tags and authors of live posts, and their parents. Relations are followed from their owning side only: a deleted category goes even if live records still carry it (they lose that assignment). They are listed in the dry run ("Kept because a row that stays refers to them"). | They stay. Removing them is a decision per table, by hand, after the run. |
 | 5 | **Live records on deleted pages go with the page** (as in the core recycler). A *live page* below a deleted page stays with its content, and the deleted page above it stays too (review S1). Live records on pages that exist but do not reach a root stay and are listed (finding 10). | As built. The dry run lists both; decide about them separately. |
 | 6 | **A rehearsal on a copy of the production dump** before the go (review finding 4, recommended): the go is then given on the numbers of a real `--execute`. It copies production data (Powermail mails: personal data) to the machine that runs it. | Recommended; needs the owner's approval (section 3). |
+| 4a | (rehearsal) **Deleted blog posts with a category stay.** The blog's `sys_category.posts` lists pages through `sys_category_record_mm` without declaring itself a mirror (`MM_opposite_field`), so the cleanup treats it as an owning relation: every deleted blog post page that still has a live category is kept, forever. On production: 20 deleted post pages (the content on them goes). | They stay; a fix in `RelationMap::references()` (treat a `group`/`select` MM field with `MM_match_fields.fieldname` naming the other side's field as a mirror) is needed before they can go. |
+| 4b | (rehearsal) **Visitor-written rows that go:** deleted blog comments (12 on production), deleted backend users and groups (2 and 1), deleted redirects (5). | Expected; say so in the go. |
 | 7 | **The first `--execute` logs in as `_cli_`** and TYPO3 writes that user's `uc` and `user_settings` on its first login. If `_cli_` does not exist yet, TYPO3 creates it (one `be_users` row). A full reference-index rebuild writes one `sys_registry` row (`core:sys_refindex_lastUpdate`). Nothing else outside the cleanup's own removals changes. | Expected. |
 
 ## 0. Before you start
@@ -47,6 +55,14 @@ t3 help sitepackage:db:cleanup | grep -q -- '--backup-confirmed' && echo "cleanu
 df -h / /var/backups                     # room for the dump (about 2x the database) and OPTIMIZE (the largest table again)
 free -m                                  # the database container has 1 GB; do not run this during a deploy
 ```
+
+(rehearsal) **Order: deploy first, dump, then dry run.** The copy of production runs `main`'s code; today's code
+needs `extension:setup` first (15 Powermail column changes, 2 new mail columns `optin_needed`, `optin_completed`).
+The deploy's entrypoint runs that, and it also deletes data on its own: `ai-chat:cleanup --delete-after-days=90`
+removed 104 archived AI-chat conversations and `agentnexus:cleanup` 13 traffic rows on the copy. So: take a dump
+**before the deploy** as well if those must be recoverable, deploy, then sections 1 and 2. Also record
+`t3 vault:doctor` in the baseline: on production's data it already reports a CRITICAL
+`inventory.missing_secrets` (one audited secret without row) **before** any cleanup.
 
 Baselines (keep the output, it is compared at the end):
 
@@ -84,7 +100,11 @@ docker cp "$WEB":/var/www/html/var/db-cleanup/$STAMP-prod-dry-run-info.md "$BK/"
 ```
 
 A dry run changes nothing (proven in the functional tests: every table's `CHECKSUM TABLE` is the same before and
-after). The second command lists what the schema step would drop and how much the diff sources hold; neither is
+after). (rehearsal) On production's data the first dry run takes about **100 s** (step a plans 60 s, step f 37 s)
+and peaks at about **1 GB** of PHP memory; the information run 18 s. Expected totals on the copy: 502,033 items
+(step a 116,666 plus 448 orphaned children, b 1,333, c 0, e 4,413, f at least 379,173 index rows).
+Ignore the line "Processed file records whose file is missing on disk" when the dry run does **not** run on
+production itself: off production the files are missing, so every record counts (4,204 on the copy). The second command lists what the schema step would drop and how much the diff sources hold; neither is
 executed in this runbook.
 
 Read the report from top to bottom. Every number in this table is either zero or explained in writing before the go:
@@ -137,6 +157,12 @@ Do **not** run the rehearsal inside the production web container against a secon
 through DataHandler, and Solr's garbage collector there would remove documents from the live Solr core for
 records that only the copy lost.
 
+(rehearsal) Do **not** put the copy on the shared lab's database server either, not even in a database of its
+own: every `ddev snapshot` another thread takes copies the whole server, so production's data ends up in the lab's
+snapshot files (it did on 2026-12-05: 12 snapshots, see `wp23-production-rehearsal.md`). A separate DDEV project
+(as above) has its own database server; stop it and `ddev delete -O` it afterwards. The copy needs about 5.3 GB
+on disk while it exists; the import took 3 minutes.
+
 ## 4. The go
 
 The owner gives the go in writing, naming the dry-run report (`$BK/$STAMP-prod-dry-run.md`) and the steps.
@@ -172,7 +198,37 @@ t3 cache:flush
 After every step, `check` must print the same values as the baseline for: answers without field, mails without
 form (both must not grow), `sys_history`, `sys_log`, live mails, live answers. The deleted counts may only fall.
 
-Expected durations, from the rehearsal (1.28 million rows, 660 MB, about twice production's 320 MB): dry run 10 s;
+(rehearsal) Corrections to the block above, from the run on production's data:
+
+- **Run step a detached.** It took **3 h 40 min** on the copy (two runs: 2 h until the rehearsal's own time limit
+  killed it, then 99 min for the rest) for 103,577 content elements, about 8–15 records per second. DataHandler
+  queries every inline child table `tt_content`'s TCA declares (hundreds of Content Blocks tables) for every
+  record. A closed SSH session kills a foreground `docker exec`; use
+  `docker exec -d -u www-data "$WEB" sh -c 'vendor/bin/typo3 sitepackage:db:cleanup --execute --backup-confirmed --step=deleted --report=var/db-cleanup/'$STAMP'-prod-execute-deleted.md > var/log/db-cleanup-deleted.log 2>&1'`
+  (or `tmux`), then wait for the report's "Step deleted took …" line. An interrupted step a is completed by
+  running it again (proven on the copy), but the reference-index rows of what the killed run removed stay
+  until step f.
+- **Step a exits 1 with "DataHandler left 30 of 130 pages row(s) in place".** These are deleted page
+  *translations* whose default-language page was removed earlier in the same step; DataHandler no longer deletes
+  them then. Check that every listed uid has `sys_language_uid > 0` and an `l10n_parent` that is gone
+  (`sql "SELECT COUNT(*) FROM pages p LEFT JOIN pages o ON o.uid = p.l10n_parent WHERE p.deleted = 1 AND p.sys_language_uid > 0 AND o.uid IS NULL"`
+  must equal the number in the message), then **continue with step b**, which removes them (it did on the
+  copy). Any other "DataHandler left" message: stop.
+- **Step f on its own optimises only `sys_refindex`.** It optimises the tables that lost rows *in its own run*;
+  run one step per call and the space of steps a–e is never given back (the copy kept 2.0 GB of free space in
+  its files). After step f run, by hand:
+  `sql "SELECT GROUP_CONCAT(CONCAT('\`', table_name, '\`')) FROM information_schema.tables WHERE table_schema = DATABASE() AND data_free > 10485760"`
+  and `OPTIMIZE TABLE` those tables (on the copy: 58 tables in 4 s, `tt_content` 1.6 s, 5.0 GB → 2.9 GB on disk).
+- **Durations on production's data** (instead of the synthetic figures above): dry run 100 s; a 13,170 s;
+  b 11 s; c 7 s; e 4 s; f 1,339 s with the full rebuild (`--quick-refindex` was not tried); OPTIMIZE by hand 4 s.
+  Peak PHP memory 950 MB in a, 1,030 MB in f. The longest single statement seen was 1.2 s (`DELETE FROM
+  sys_refindex`); DataHandler deletes are single-row statements, so no table is locked for longer than that.
+- **Do not run a dump or backup during step a**: the copy's run waited on another process's backup lock several
+  times (each wait under 1 s there, longer with a long dump).
+
+(rehearsal) The figures in this paragraph come from the synthetic rehearsal and are far too low for production,
+which holds 1.63 million rows and 5.0 GB (not 320 MB); use the durations in the list below the block above.
+Synthetic figures (1.28 million rows, 660 MB): dry run 10 s;
 step a 110 s for some 15,000 removed records (DataHandler, row by row); b 2 s; c 4 s; e 1 s; f 11 s with
 `--quick-refindex`. Step f as written above rebuilds the whole reference index; WP1 measured 18 minutes for that on
 the lab. To keep it short, run `run rebuild` with `--quick-refindex` added to the command in `run()` (it deletes the
@@ -187,7 +243,7 @@ At the end:
 t3 sitepackage:db:cleanup --step=deleted --step=orphans --step=workspaces --step=transient --step=rebuild \
   --report=var/db-cleanup/$STAMP-prod-after.md      # must report "Nothing left to do."
 docker cp "$WEB":/var/www/html/var/db-cleanup/$STAMP-prod-after.md "$BK/"
-t3 vault:doctor
+t3 vault:doctor          # (rehearsal) compare with the baseline run: exit 2 with inventory.missing_secrets is production's state before the cleanup
 curl -s -o /dev/null -w '%{http_code}\n' -u "lab:<basic auth password>" https://typo3-lab.webconsulting.at/   # 200
 ```
 
