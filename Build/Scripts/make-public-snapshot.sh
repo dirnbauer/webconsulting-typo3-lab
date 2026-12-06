@@ -40,6 +40,9 @@ DEMO_PASSWORD="$SNAPSHOT_DEMO_PASSWORD"
 command -v ddev >/dev/null || { echo "ddev is not on PATH" >&2; exit 1; }
 ddev describe >/dev/null 2>&1 || { echo "the DDEV project is not running - 'ddev start' first" >&2; exit 1; }
 
+# No snapshot from a database whose address records are still real.
+snapshot_require_anonymised_addresses ddev exec || exit 1
+
 # Any table whose NAME matches one of these is emptied. Matching on the name
 # rather than a fixed list means a credential table added by a future
 # extension is stripped by default instead of silently shipping.

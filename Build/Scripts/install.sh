@@ -18,8 +18,10 @@
 # The script checks both before it downloads anything and stops if one is
 # missing: without them `composer install` cannot finish.
 #
-# The lab sits behind HTTP basic auth, so the downloads need the same
-# credentials you used to reach this script. Either export them:
+# The public download is withdrawn: the live site serves nothing under
+# fileadmin/_downloads (docker/coolify/apache-vhost.conf). If the offer comes
+# back, the downloads need the lab login, never an allow-listed address alone.
+# Either export it:
 #
 #   export LAB_USER=... LAB_PASSWORD=...
 #

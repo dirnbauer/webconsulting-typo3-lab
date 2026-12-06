@@ -232,8 +232,14 @@ tar -xzOf public/fileadmin/_downloads/db-public.tar.gz db-public.sql \
 One INSERT is expected: the demo administrator.
 
 The deployed lab is behind HTTP basic auth (`<Location />` in
-`docker/coolify/apache-vhost.conf`), so these downloads are reachable only with
-those credentials, and the installer prompts for them. `public/.htaccess` is
+`docker/coolify/apache-vhost.conf`), but that block lets the addresses in
+`TYPO3_LAB_ALLOWED_IPS` and the Poppy protocol paths through without a login.
+Until 2026-12-06 that exception covered `/fileadmin/_downloads/` too, so an
+allow-listed address fetched old snapshot files without credentials while the
+page said the downloads asked for them. The vhost now denies
+`/fileadmin/_downloads/` to everyone (`Require all denied`, a `<LocationMatch>`
+after the `<Location />` block); if the offer comes back, that line becomes
+`Require valid-user`, without the allow-list. `public/.htaccess` is
 untouched: an earlier version of this carried an exemption for the download
 path, which worked but only stayed safe as long as that `<Location />` block
 existed, and it is the `.htaccess` that ships with a clone, not the vhost.
@@ -260,12 +266,20 @@ using the same pattern as the local script, because both source
 `Build/Scripts/lib/public-snapshot.sh`; the rule that decides what is safe to
 publish is defined once, in that file.
 
+Both scripts refuse to build while
+`vendor/bin/typo3 sitepackage:addresses:anonymise --dry-run` reports selected
+address records, or while that command is missing: until 2026-12-06 the row
+filter kept the address records of every page but one, real people's among
+them, so a snapshot is built only from a database whose addresses are
+fictional. Run the command without `--dry-run` first.
+
 Sanitisation is checked against the *local* database, whose demo content is
 known to be synthetic. Before announcing the links, confirm the published dump
 from the live site carries exactly one `INSERT` — the demo administrator — and
 satisfy yourself that the remaining live content is meant to be public:
 
 ```bash
+# only once the vhost serves the folder again (Require valid-user)
 curl -u lab:PASSWORD -fsSLO \
   https://typo3-lab.webconsulting.at/fileadmin/_downloads/db-public.zip
 unzip -p db-public.zip db-public.sql | grep -c "INSERT INTO .be_users."

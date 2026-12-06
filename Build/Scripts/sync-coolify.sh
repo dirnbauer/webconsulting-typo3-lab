@@ -40,6 +40,10 @@ Usage: Build/Scripts/sync-coolify.sh <status|deploy|publish-snapshot|publish-dow
                     database and fileadmin and place it in the site's
                     fileadmin/_downloads. Reads production and writes only
                     inside that directory; it changes no existing content.
+                    Refuses while sitepackage:addresses:anonymise --dry-run
+                    reports real address records there, or is missing.
+                    The vhost serves nothing from that folder while the
+                    download offer is withdrawn.
   publish-downloads-page --confirm
                     Create or update the /downloads/ page on the live site from
                     Build/Scripts/lib/downloads-page.json. The page is a
@@ -473,6 +477,11 @@ publish_snapshot() {
     stage="/var/tmp/typo3-lab-snapshot-${timestamp}"
     database_container="$(remote_container database)"
     web_container="$(remote_container web)"
+
+    # No snapshot from a database whose address records are still real.
+    snapshot_require_anonymised_addresses \
+        ssh "${SSH_OPTIONS[@]}" "${REMOTE_HOST}" docker exec -u www-data "${web_container}" || exit 1
+
     # remote_image_tag returns "<compose-project>_web:<sha>". Slicing the front
     # of that yields the project id, not the commit (the first published
     # snapshot was stamped with the start of the Coolify project id).
