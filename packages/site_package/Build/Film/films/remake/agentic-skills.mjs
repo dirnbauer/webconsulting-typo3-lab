@@ -1,6 +1,6 @@
 /**
- * agentic-skills in the design of 2026-12-05: texts of plan 2026-12-05-film-remake.md, section 4.3 (films F6,
- * docs/reports/2026-12-overhaul/films-f6-hub-films.md).
+ * agentic-skills in the design of 2026-12-05: texts of plan 2026-12-05-film-remake.md, section 4.3 (the hub films
+ * of film worker F6).
  *
  * Pictures:
  *   the hub page and the finder          node footage/agentic-skills/capture.mjs (visitor, 2 device px, 2026-12-05)
