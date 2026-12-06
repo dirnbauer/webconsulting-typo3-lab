@@ -16,11 +16,11 @@
  *
  * Films in the design of 2026-12-05 (films/remake/, `format: 2`; README.md):
  *   node render-films.mjs --remake --film=lab-overview --review        # checks, review stills, contact sheet
- *   node render-films.mjs --remake --film=lab-overview --silent        # + a silent picture cut, into reviews/<id>/
+ *   node render-films.mjs --remake --film=lab-overview --silent        # + a silent picture cut, into the review folder
  *   node render-films.mjs --remake --film=skills-design-system --silent --skip-unanswered
  *                                                            # leaves out beats whose answer is still missing
  *   node render-films.mjs --remake --film=lab-overview                 # the film with its sound (R7), into Fixtures
- * Every render of such a film first writes Build/Film/reviews/<id>/stills/ (one still per beat at its
+ * Every render of such a film first writes $LAB_INTERNAL_DIR/film/reviews/<id>/stills/ (outside the public lab) (one still per beat at its
  * midpoint, the opening, the close), contact-sheet.png and checks.json, and fails on a check that does not
  * rest on an estimated line length: a beat without an answer, an answer under 78 % of the frame height, a
  * label on the highlight or in the caption area, label text under 36 px, a film over `maxSeconds`, a silent
@@ -337,7 +337,7 @@ async function refreshPicture(id, spec, mp4, posterPng, timeline) {
 
 /**
  * Review material of a film in the design of 2026-12-05: one still per beat at its midpoint, the opening and
- * the close (reviews/<id>/stills/), a contact sheet with the still names and times as labels (the host's
+ * the close (film/reviews/<id>/stills/ under LAB_INTERNAL_DIR), a contact sheet with the still names and times as labels (the host's
  * ffmpeg has no drawtext, so the sheet is laid out in the browser), checks.json. Throws on a failing check.
  */
 async function review(browser, page, id, timeline) {
@@ -481,7 +481,7 @@ try {
                 continue;
             }
             if (SILENT) {
-                // The silent picture cut for the planning thread: into reviews/<id>/, never into Fixtures.
+                // The silent picture cut for the planning thread: into the review folder, never into Fixtures.
                 console.log(`${id}: ${(duration / 1000).toFixed(1)} s, silent picture cut`);
                 const pages = [page, ...(await Promise.all(Array.from({ length: workers - 1 }, () => open(browser, id).then((o) => o.page))))];
                 const master = join(OUT, `${id}-master.mp4`);

@@ -264,8 +264,9 @@ The render fails on each of these:
 | `title-lines`, `title-caption` | `film.html` | title at most two lines, above the captions |
 | `close-width`, `close-length` | `film.html`, `designTimeline` | the line fits the safe area; close ≤ 4 s |
 | `max-seconds` | `designTimeline` | R4 |
-| `tail` | `designTimeline`, and measured on the sound | ≤ 0.3 s after the last word |
+| `tail` | `designTimeline`; on the sound: no silence (−70 dBFS) at the end longer than the voice's own | ≤ 0.3 s after the last word |
 | loudness, true peak | `lib/sound.mjs`, measured after AAC encoding | −16 ± 0.5 LUFS, ≤ −1.5 dBTP |
+| bed under the voice | `render-films.mjs`, the voice and the bed rendered alone through the same mix | ≥ 12 dB during speech |
 
 `max-seconds`, `close-length` and `tail` rest on line lengths. While a line has no take its length is an
 estimate (2.3 words a second): the problem is then printed and written to `checks.json` as an estimate and does
@@ -277,6 +278,28 @@ not stop a review cut. With the takes recorded it fails the render.
 −22 LUFS, ducked by 12 dB under each line (250 ms attack, starting just before the line; 400 ms release); a
 200 ms fade at the end; encoded to AAC, measured (`ebur128`, true peak), and when it misses, gain and limiter
 ceiling are corrected and it is encoded again (at most three passes). A film still off target fails.
+
+### Music
+
+The music is the lab's own: `lib/music.mjs` synthesises every bed from the repository alone (plain JavaScript,
+no dependency, no network, no sample; the same bed, length and seed give the same bytes). A film names its bed
+with `music`: `calm` (90 bpm, D major), `focus` (84 bpm, A minor), `bright` (100 bpm, G major); `docx` is
+`calm`. The render asks for a bed exactly as long as it plays (from `musicAt` to the film's end; old films: the
+scenes), so its last chord, the tonic, rings out with the film. `check-music.mjs` measures the beds
+(determinism, clicks, spectrum, pitches, loudness −20 LUFS, peak ≤ −3 dBFS, stereo, the ending) and exits
+non-zero when one check fails:
+
+```sh
+node packages/site_package/Build/Film/check-music.mjs                    # every bed at 33, 60, 75 and 125 s
+node packages/site_package/Build/Film/check-music.mjs --bed=calm --seconds=58.2
+```
+
+A finished film whose takes are no longer kept gets a new bed with `resound-film.mjs`: the voice is separated
+from the film's soundtrack on this machine (Demucs in a Python environment of your own, `DEMUCS_PYTHON`),
+silenced between the caption cues and mixed with the bed; the picture stream is copied. It replaces the film
+only when the loudness stays within 1 LU of the old one and the bed is at least 12 dB under the voice. A film
+with its takes is re-mixed with `render-films.mjs --remix` (old films) or `--remake --remix`; that writes the
+English captions again, so run `translate-film-captions.mjs --film=<id>` after it.
 
 ### Narration of a remake
 
