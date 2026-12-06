@@ -34,7 +34,7 @@ try {
             await noBrokenImages(page, name);
             await shoot(page, join(DIR, `${name}.png`));
         }
-        // The Dev Companion diagram as the page shows it (Benjamin Kott's original, redrawn; the credit is on it).
+        // The Dev Companion diagram as the page shows it (Benjamin Kott / TYPO3, MIT licence, adapted; the credit is on it).
         const diagram = page.locator('img[src*="dev-companion-skills"]').first();
         await diagram.scrollIntoViewIfNeeded();
         await page.evaluate(() => window.scrollBy(0, -120));

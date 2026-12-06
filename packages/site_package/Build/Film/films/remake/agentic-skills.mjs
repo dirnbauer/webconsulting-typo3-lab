@@ -74,6 +74,7 @@ export default Object.fromEntries([hubFilm({
                     prompt: '../typo3-skills/install.sh --project-only',
                     lines: [
                         GAP,
+                        // The run printed the absolute path; the film shows it from the home folder (no local user name in a public picture).
                         '→ Project root (from cwd): ~/projects/film-runs/agentic-skills/my-site',
                         GAP,
                         'Refreshed README/AGENTS/VENDORED inventories: 61 skills, 16 pinned Netresearch skills.',
@@ -114,10 +115,10 @@ export default Object.fromEntries([hubFilm({
         {
             chapter: 'Built on',
             answer: [
-                // The Dev Companion diagram as the hub shows it (Benjamin Kott's original, redrawn; the credit is in the
-                // picture). Round 3: from the two boxes down to the diagram's last line, the title above out of the window (the
+                // The Dev Companion diagram as the hub shows it (Benjamin Kott / TYPO3, MIT licence per his news.typo3.com
+                // article, adapted; the credit is in the picture and in the source line). Round 3: from the two boxes down to the diagram's last line, the title above out of the window (the
                 // window had cut the bottom boxes). "61 open agent skills for TYPO3 14": 43 px (hub-diagram.png 0.67,0.4,0.27,0.035) × 0.711 = 30.6 px.
-                { image: `${FOOT}shots/hub-diagram.png`, crop: [0, 0.2, 1, 0.778], textPx: 43, focus: 'top', url: `${LAB}/ai/agentic-skills/ · diagram © Benjamin Kott`, label: { eyebrow: 'Built on', head: 'TYPO3 Dev Companion' } },
+                { image: `${FOOT}shots/hub-diagram.png`, crop: [0, 0.2, 1, 0.778], textPx: 43, focus: 'top', url: `${LAB}/ai/agentic-skills/ · diagram: Benjamin Kott / TYPO3, MIT, adapted`, label: { eyebrow: 'Built on', head: 'TYPO3 Dev Companion' } },
                 // "Built on talks from the TYPO3 community", the first talk card: 32 px (hub-community.png
                 // 0.56,0.515,0.25,0.035) × 0.794 = 25.4 px.
                 { image: `${FOOT}shots/hub-community.png`, crop: [0.1, 0.12, 0.85, 0.68], textPx: 32, focus: 'top', cue: 'community', url: `${LAB}/ai/agentic-skills/`, label: { eyebrow: 'Built on', head: 'MTUG and TYPO3camp München' } },

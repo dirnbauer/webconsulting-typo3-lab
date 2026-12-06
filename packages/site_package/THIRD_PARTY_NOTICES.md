@@ -10,6 +10,7 @@ licence. Each notice travels with the package.
 | [Inter](#inter) | [rsms/inter](https://github.com/rsms/inter) | not recorded | OFL-1.1 | `Resources/Public/Css/Backend/fonts/` |
 | [Archify viewer](#archify) | [tt-a1i/archify](https://github.com/tt-a1i/archify) | 3.2.0 (`208acba`) | MIT | `Resources/Public/Diagrams/typewright-create-content.html` |
 | [JetBrains Mono](#jetbrains-mono) | [JetBrains/JetBrainsMono](https://github.com/JetBrains/JetBrainsMono) | Google Fonts revision v24 | OFL-1.1 | embedded in `Resources/Public/Diagrams/typewright-create-content.html` |
+| [TYPO3 Dev Companion diagram](#dev-companion-diagram) (adapted) | [news.typo3.com article](https://news.typo3.com/article/meet-the-typo3-dev-companion-typo3-knowledge-for-your-coding-agent), Benjamin Kott / TYPO3 | 5 October 2026 | MIT | `Build/Film/footage/agentic-skills/shots/hub-diagram.png`, `hub-companion.png`; shown in the film `Resources/Private/Fixtures/Films/agentic-skills/` |
 | [T3-Idea README](#t3-idea-readme) | [gaumondp/t3-idea](https://github.com/gaumondp/t3-idea), Patrick Gaumond | as fetched on 2026-12-05 | Apache-2.0 | `Build/Film/footage/openidea-t3-idea-f7/t3-idea-README.md`, `shots/readme-*.png` beside it |
 
 ## Generated material
@@ -158,6 +159,48 @@ SOFTWARE.
 - Used in: embedded as `data:` URLs in `Resources/Public/Diagrams/typewright-create-content.html`;
   the complete OFL text and the copyright line are in the comment at the top of its
   `archify-fonts` style block
+
+<a id="dev-companion-diagram"></a>
+
+## TYPO3 Dev Companion diagram (adapted)
+
+- Source: the diagram "One line leaves the machine" in Benjamin Kott's article "Meet the TYPO3
+  Dev Companion" on news.typo3.com, 5 October 2026,
+  <https://news.typo3.com/article/meet-the-typo3-dev-companion-typo3-knowledge-for-your-coding-agent>
+- Author and licence: the article's "Media Licenses" list names it "Benjamin Kott / TYPO3 (MIT)",
+  linking <https://opensource.org/license/mit>. The Dev Companion's repository
+  <https://github.com/TYPO3/dev-companion> carries the MIT licence text below with the
+  copyright line of the TYPO3 Project
+- Adapted: redrawn in TYPO3 colours with AI by webconsulting, wording shortened, one card for
+  typo3-skills added; the credit stands in the picture, in its caption and in the text beside it
+- Used in: the screenshots `Build/Film/footage/agentic-skills/shots/hub-diagram.png` and
+  `hub-companion.png` of the page /ai/agentic-skills/, and the film made from them
+  (`Resources/Private/Fixtures/Films/agentic-skills/`); the picture itself ships with
+  `webconsulting/desiderio`
+
+```text
+MIT License
+
+Copyright (c) 2026 The TYPO3 Project (http://www.typo3.org/)
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+```
 
 <a id="t3-idea-readme"></a>
 
