@@ -26,7 +26,7 @@ final class AddressAnonymiserTest extends TestCase
             'description' => 'An invented description for a unit test.',
             'company' => 'Invented Company GmbH',
             'email' => 'office@webconsulting.at',
-            'phone' => '+43 1 2345 6780',
+            'phone' => '+43 1 0000 6781',
         ]);
     }
 
@@ -77,7 +77,7 @@ final class AddressAnonymiserTest extends TestCase
     public function aDemoRecordWithARealPhoneNumberIsSelected(): void
     {
         $row = self::demo();
-        $row['phone'] = '+43 1 2345 6780';
+        $row['phone'] = '+43 1 0000 6781';
         self::assertFalse(AddressAnonymiser::isFictional($row));
     }
 
@@ -225,7 +225,7 @@ final class AddressAnonymiserTest extends TestCase
         $needles = AddressAnonymiser::needles([self::shop(), self::demo()]);
         self::assertSame(['shop-under-test.webconsulting.at'], array_keys($needles['hosts']));
         self::assertSame(['office@webconsulting.at'], array_keys($needles['emails']));
-        self::assertSame(['123456780'], array_map('strval', array_keys($needles['phones'])));
+        self::assertSame(['100006781'], array_map('strval', array_keys($needles['phones'])));
         self::assertArrayHasKey('invented test shop', $needles['texts']);
         self::assertArrayHasKey('ada demo', $needles['texts'], 'texts are not filtered by domain');
     }
@@ -235,8 +235,15 @@ final class AddressAnonymiserTest extends TestCase
     {
         $needles = AddressAnonymiser::needles([array_replace(self::shop(), ['phone' => '+49 123456789'])]);
         self::assertSame([], $needles['phones']);
+        // The example number of many templates: seven digits in a row inside a longer number.
+        $needles = AddressAnonymiser::needles([array_replace(self::shop(), ['phone' => '+1-555-123-4567'])]);
+        self::assertSame([], $needles['phones']);
         self::assertTrue(AddressAnonymiser::isPlaceholderDigits('000000000'));
-        self::assertFalse(AddressAnonymiser::isPlaceholderDigits('123456780'));
+        self::assertTrue(AddressAnonymiser::isPlaceholderDigits('551234567'));
+        self::assertTrue(AddressAnonymiser::isPlaceholderDigits('987654311'));
+        self::assertTrue(AddressAnonymiser::isPlaceholderDigits('678901234'), 'a run goes on from 9 to 0');
+        self::assertFalse(AddressAnonymiser::isPlaceholderDigits('100006781'));
+        self::assertFalse(AddressAnonymiser::isPlaceholderDigits('123456012'), 'six in a row are not enough');
     }
 
     #[Test]
@@ -247,7 +254,7 @@ final class AddressAnonymiserTest extends TestCase
         self::assertSame(['hosts' => 1], AddressAnonymiser::find('mail.shop-under-test.webconsulting.at', $needles));
         self::assertSame([], AddressAnonymiser::find('othershop-under-test.webconsulting.at.example', $needles));
         self::assertSame(['emails' => 1], AddressAnonymiser::find('write to OFFICE@webconsulting.at', $needles));
-        self::assertSame(['phones' => 1], AddressAnonymiser::find('Tel. 01/2345-6780', $needles));
+        self::assertSame(['phones' => 1], AddressAnonymiser::find('Tel. 01/0000-6781', $needles));
         $json = json_encode(['url' => 'https://shop-under-test.webconsulting.at/', 'name' => 'Invented Test Shop']);
         self::assertSame(['hosts' => 1, 'texts' => 1], AddressAnonymiser::find((string)$json, $needles));
         self::assertSame(['texts' => 1], AddressAnonymiser::find((string)gzcompress('<p>invented test shop</p>'), $needles));

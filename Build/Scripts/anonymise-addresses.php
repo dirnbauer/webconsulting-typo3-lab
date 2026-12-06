@@ -114,6 +114,9 @@ final class AddressAnonymiser
     /** Number of trailing digits that identify a telephone number in the search. */
     public const PHONE_DIGITS = 9;
 
+    /** Digits in a row (1234567, 7654321) that make a telephone number a placeholder. */
+    public const PLACEHOLDER_RUN = 7;
+
     // ------------------------------------------------------------------
     // Selection rule and generator
     // ------------------------------------------------------------------
@@ -339,12 +342,23 @@ final class AddressAnonymiser
         return $needles;
     }
 
-    /** Runs like 123456789 or 000000000 are placeholders that also occur in templates. */
+    /**
+     * Placeholders that also occur in templates and examples: one digit
+     * repeated (000000000), or seven or more digits in a row, up or down
+     * (123456789, and 555-123-4567 with its 1234567).
+     */
     public static function isPlaceholderDigits(string $digits): bool
     {
-        return str_contains('01234567890', $digits)
-            || str_contains('98765432109', $digits)
-            || count(array_unique(str_split($digits))) === 1;
+        if (count(array_unique(str_split($digits))) === 1) {
+            return true;
+        }
+        for ($start = 0; $start + self::PLACEHOLDER_RUN <= strlen($digits); $start++) {
+            $run = substr($digits, $start, self::PLACEHOLDER_RUN);
+            if (str_contains('0123456789012345', $run) || str_contains('9876543210987654', $run)) {
+                return true;
+            }
+        }
+        return false;
     }
 
     private static function stripWww(string $host): string
