@@ -5,7 +5,11 @@
 #   2. ollama launch claude --model qwen4 in a scratch folder, with a scratch HOME so nothing of this Mac's own
 #      Claude Code configuration is read or changed; one question in print mode (-p)
 # Raw terminal output: raw/5x-*.typescript (script(1)); readable text without escape codes: raw/5x-*.txt
-here=${0:A:h}; raw=$here/raw
+here=${0:A:h}
+# The raw records are kept outside the public lab (LAB_INTERNAL_DIR, default the lab's sibling folder).
+internal=${LAB_INTERNAL_DIR:-${here:h:h:h:h:h:h:h}/webconsulting-typo3-lab-internal}
+[[ -d $internal ]] || { print -u2 "The film's raw records and review notes are kept outside the public lab; set LAB_INTERNAL_DIR to that folder (looked for $internal)."; exit 1; }
+raw=$internal/film/footage/${here:t}/raw; mkdir -p $raw
 strip() { perl -pe 's/\e\[[0-9;?]*[ -\/]*[@-~]//g; s/\e\][^\a]*\a//g; s/\r(?!\n)/\n/g; s/\r//g' "$1" | perl -ne 'print unless /^\s*$/ && $p++ > 0; $p = 0 unless /^\s*$/' > "$2"; }
 OLLAMA_CONTEXT_LENGTH=16384 ollama serve >> $raw/50-serve.log 2>&1 & serve=$!
 until curl -s 127.0.0.1:11434/api/version >/dev/null; do sleep 1; done

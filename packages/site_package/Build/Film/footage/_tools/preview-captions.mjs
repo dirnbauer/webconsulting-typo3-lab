@@ -3,7 +3,7 @@
  * The English caption track of a remade film's silent review cut, before any voice exists: the film's
  * `say` lines at the times the timeline gives them (estimated lengths while no take exists), with the cue
  * rule of render-films.mjs captions() (60 ms before a line, 240 ms after). Written next to the silent cut:
- * reviews/<id>/<id>-silent.en.vtt. The final track is written by render-films.mjs with the takes.
+ * film/reviews/<id>/<id>-silent.en.vtt in the private records (LAB_INTERNAL_DIR, see lib/capture.mjs). The final track is written by render-films.mjs with the takes.
  *
  *   node packages/site_package/Build/Film/footage/_tools/preview-captions.mjs --film=skills-accessibility [--skip-unanswered]
  */
@@ -14,6 +14,7 @@ import { createRequire } from 'node:module';
 import { dirname, extname, join, normalize, resolve } from 'node:path';
 import { homedir } from 'node:os';
 import { fileURLToPath } from 'node:url';
+import { internal } from '../../lib/capture.mjs';
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const LAB = resolve(HERE, '../../../../../..');
@@ -41,9 +42,9 @@ try {
     const { lines, duration } = await page.evaluate(() => window.TIMELINE);
     const time = (ms) => new Date(Math.max(0, Math.round(ms))).toISOString().slice(11, 23);
     const cues = lines.map((line, i) => `${i + 1}\n${time(Math.max(0, line.at - 60))} --> ${time(Math.min(duration, line.at + line.duration + 240))}\n${line.show}\n`);
-    const out = join(LAB, 'packages/site_package/Build/Film/reviews', id, `${id}-silent.en.vtt`);
+    const out = internal('film/reviews', id, `${id}-silent.en.vtt`);
     writeFileSync(out, `WEBVTT - ${id} (narration, English; times estimated, no take yet)\n\n${cues.join('\n')}`);
-    console.log(`${id}: ${lines.length} cues → ${out.slice(LAB.length + 1)}`);
+    console.log(`${id}: ${lines.length} cues → ${out}`);
 } finally {
     await browser.close();
     server.close();

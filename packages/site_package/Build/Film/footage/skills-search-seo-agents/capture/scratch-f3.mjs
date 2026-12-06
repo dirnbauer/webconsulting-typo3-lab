@@ -14,6 +14,7 @@ import { createRequire } from 'node:module';
 import { writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { internal } from '../../../lib/capture.mjs';
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const FOOT = join(HERE, '..');
@@ -56,7 +57,7 @@ if (!process.env.ONLY || process.env.ONLY === 'webmcp') {
     log.push('form state: ' + JSON.stringify(state));
     await page.locator('form[id^="contact-"]').scrollIntoViewIfNeeded();
     await page.screenshot({ path: join(FOOT, 'png/f3-webmcp-filled.png') });
-    writeFileSync(join(FOOT, 'raw/webmcp/chrome158-f3.log'), log.join('\n') + '\n');
+    writeFileSync(internal('film/footage/skills-search-seo-agents/raw/webmcp/chrome158-f3.log'), log.join('\n') + '\n');
     console.log(log.join('\n'));
     await browser.close();
 }

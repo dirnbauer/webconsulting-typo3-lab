@@ -15,8 +15,9 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent / "_tools"))
 import evidence as ev  # noqa: E402
+import internal  # noqa: E402
 
-RAW = HERE / "raw"
+RAW = internal.raw(HERE.name)
 PAGES = HERE / "pages"
 ws = (RAW / "ws.transcript.txt").read_text().splitlines()
 keep = [l for l in ws if l.startswith("$ ddev exec vendor/bin/typo3 workspace:autopublish") or "Published" in l

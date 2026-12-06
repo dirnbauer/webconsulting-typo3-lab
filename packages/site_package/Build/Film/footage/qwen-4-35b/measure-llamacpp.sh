@@ -2,7 +2,12 @@
 # llama.cpp v1.1.1 on this machine, each step only at a 1-minute load below 8, with `uptime` logged around it:
 #  1. llama-bench -hf unsloth/Qwen4-35B-A3B-GGUF:UD-Q4_K_XL -p 512,4096 -n 128 -r 3 (the command of WP10 section 7, plus 4,096)
 #  2. llama-server with the Qwen page's command, -c 16384: time to "model loaded", footprint, then one request; stopped.
-here=${0:A:h}; out=$here/raw; HF=unsloth/Qwen4-35B-A3B-GGUF:UD-Q4_K_XL
+here=${0:A:h}
+# The raw records are kept outside the public lab (LAB_INTERNAL_DIR, default the lab's sibling folder).
+internal=${LAB_INTERNAL_DIR:-${here:h:h:h:h:h:h:h}/webconsulting-typo3-lab-internal}
+[[ -d $internal ]] || { print -u2 "The film's raw records and review notes are kept outside the public lab; set LAB_INTERNAL_DIR to that folder (looked for $internal)."; exit 1; }
+raw=$internal/film/footage/${here:t}/raw; mkdir -p $raw
+out=$raw; HF=unsloth/Qwen4-35B-A3B-GGUF:UD-Q4_K_XL
 # Waits up to ten minutes for a 1-minute load below 8, then measures anyway (planning thread, 2026-12-05: a
 # number labelled "under load" is better than none); the load is logged around every step.
 waitload() { local n=0; until awk "BEGIN{exit !($(sysctl -n vm.loadavg | awk '{print $2}')<8)}" || (( n >= 20 )); do sleep 30; n=$((n+1)); done; }

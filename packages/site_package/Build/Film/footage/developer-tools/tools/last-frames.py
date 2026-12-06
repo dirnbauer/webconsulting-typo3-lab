@@ -2,8 +2,10 @@
 # reaches the frame's edge at the end of a push-in.  python3 -I last-frames.py <film-id>
 import subprocess, sys, os, glob
 from PIL import Image, ImageChops, ImageStat
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '../../_tools'))
+import internal  # noqa: E402  the silent cuts are in the review notes, outside the public lab (LAB_INTERNAL_DIR)
 fid = sys.argv[1]
-film = os.path.join(os.path.dirname(os.path.abspath(__file__)), '../../../reviews', fid)
+film = str(internal.internal('film', 'reviews', fid))
 mp4 = os.path.join(film, f'{fid}-silent.mp4'); tmp = os.path.join(film, 'lf-tmp'); os.makedirs(tmp, exist_ok=True)
 for f in glob.glob(tmp + '/*.png'): os.remove(f)
 subprocess.run(['ffmpeg', '-v', 'error', '-i', mp4, '-vf', 'fps=10,scale=480:270', tmp + '/%05d.png'], check=True)

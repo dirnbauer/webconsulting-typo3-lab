@@ -2,13 +2,14 @@
 /**
  * Prompt and generation speed of Qwen 4 in Ollama for a ~512-token and a ~4,096-token prompt (TYPO3 source as
  * the text), 128 tokens generated, thinking off, temperature 0, context 16,384; three repetitions each, after
- * one cold load whose load_duration is the load time. Writes raw/speed-ollama.json and prints a table.
+ * one cold load whose load_duration is the load time. Writes raw/speed-ollama.json (in the film's raw records, LAB_INTERNAL_DIR) and prints a table.
  *   node speed-ollama.mjs <prompt512.txt> <prompt4096.txt>
  */
 import { readFileSync, writeFileSync } from 'node:fs';
 import { loadavg } from 'node:os';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { internal } from '../../lib/capture.mjs';
 const HERE = dirname(fileURLToPath(import.meta.url));
 const host = 'http://127.0.0.1:11434';
 const model = process.env.MODEL ?? 'qwen4';
@@ -37,5 +38,5 @@ for (const p of prompts) {
 const ps = await (await fetch(`${host}/api/ps`)).json();
 const out = { date: new Date().toISOString(), machine: 'MacBook Pro, Apple M1 Max, 64 GB', ollama: version, model, options, think: false,
     cold_load: { load_duration_s: cold.load_duration / 1e9, wall_s: coldWall, load_1min_before: +coldLoadBefore.toFixed(2), load_1min_after: +loadavg()[0].toFixed(2) }, ps, rows };
-writeFileSync(join(HERE, 'raw/speed-ollama.json'), JSON.stringify(out, null, 2));
+writeFileSync(internal('film/footage/qwen-4-35b/raw/speed-ollama.json'), JSON.stringify(out, null, 2));
 console.log('load_duration_s', out.cold_load.load_duration_s, 'ps', JSON.stringify(ps.models?.map((m) => ({ name: m.name, size: m.size, size_vram: m.size_vram, context_length: m.context_length }))));

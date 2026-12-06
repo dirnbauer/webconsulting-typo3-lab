@@ -12,14 +12,16 @@ site, TYPO3 13.4.40 with the Introduction Package:
   run1-*.html (the builder of that run: raw/build-first-run.py.txt).
 """
 
+import shutil
 import sys
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent / "_tools"))
 import evidence as ev  # noqa: E402
+import internal  # noqa: E402
 
-RAW = HERE / "raw"
+RAW = internal.raw(HERE.name)
 PROOF = RAW / "proof"
 PAGES = HERE / "pages"
 SKILLS = "github.com/dirnbauer/typo3-skills @ c158583 with skill-patches/typo3-upgrade-run.patch"
@@ -80,10 +82,13 @@ ev.write(PAGES / "b4-upgrade.html", ev.page("Update this project to 14.3 in DDEV
 # ---------------------------------------------------------------- beat 5: the review and the verdict (proof run)
 first_cmp = [l.replace("[t3u] ", "") for l in lines("23-compare-all.txt") if l.startswith("[t3u]") and "is open" not in l]
 dom = [l.replace("[t3u] ", "") for l in lines("28-compare-dom-class-rules.txt") if "DOM:" in l]
+# The two footer screenshots are copied next to the pictures (png/), so the page does not reach into raw/.
+for version in ("13.4.40", "14.3.12"):
+    shutil.copyfile(PROOF / "evidence" / f"home-footer-{version}.png", HERE / "png" / f"b5-home-footer-{version}.png")
 pair = ('<div class="panel" style="flex:0 0 900px"><div class="head">home page, desktop, the footer: 13.4.40 above, 14.3.12 below</div>'
         '<div style="padding:10px;display:flex;flex-direction:column;gap:8px">'
-        '<img src="../raw/proof/evidence/home-footer-13.4.40.png" style="width:876px;height:auto">'
-        '<img id="focus" src="../raw/proof/evidence/home-footer-14.3.12.png" style="width:876px;height:auto"></div></div>')
+        '<img src="../png/b5-home-footer-13.4.40.png" style="width:876px;height:auto">'
+        '<img id="focus" src="../png/b5-home-footer-14.3.12.png" style="width:876px;height:auto"></div></div>')
 rows = ["$ t3u compare-all   # first, without declarations"] + first_cmp[:3] + [""] + [
     "# HTTP: max-age one day -> one year (Core 14 default):", "#   restored, config.cache_period = 86400",
     "# DOM: one cause per class, 25 class rules + 4 pages", "$ t3u compare-dom   # with the class rules"] + dom + [

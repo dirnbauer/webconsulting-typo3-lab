@@ -7,12 +7,13 @@
  * Settings: the model card's thinking-mode values that the Qwen page recommends (temperature 1.0, top_p 0.95,
  * top_k 20, min_p 0), context 16,384 tokens. Writes raw/testset/<id>-run<n>.json (the whole API response,
  * with thinking) and raw/testset/<id>-run<n>.md (prompt, answer, token counts), and appends a line per run to
- * raw/testset/runs.jsonl. Scoring is done by a person against testset.json, not by this script.
+ * raw/testset/runs.jsonl, in the film's raw records (LAB_INTERNAL_DIR, see lib/capture.mjs). Scoring is done by a person against testset.json, not by this script.
  */
 import { mkdirSync, readFileSync, writeFileSync, appendFileSync, existsSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { loadavg } from 'node:os';
 import { fileURLToPath } from 'node:url';
+import { internal } from '../../lib/capture.mjs';
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const arg = (name, fallback) => process.argv.find((a) => a.startsWith(`--${name}=`))?.split('=')[1] ?? fallback;
@@ -25,7 +26,7 @@ const first = Number(arg('first-run', '1'));
 // timings are not used as speed figures). Agreed with the planning thread on 2026-12-05.
 const gate = arg('gate', 'true') === 'true';
 const host = process.env.OLLAMA_HOST_URL ?? 'http://127.0.0.1:11434';
-const OUT = join(HERE, 'raw/testset');
+const OUT = internal('film/footage/qwen-4-35b/raw/testset');
 mkdirSync(OUT, { recursive: true });
 
 const options = { temperature: 1.0, top_p: 0.95, top_k: 20, min_p: 0, num_ctx: 16384, num_predict: 12000 };
