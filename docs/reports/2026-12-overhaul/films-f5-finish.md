@@ -4422,8 +4422,20 @@ passes (1598).
 neither this machine nor in the repository. Re-making them means running `capture-docx.mjs` again, which drives
 Microsoft Word on the owner's desktop for the round trip, and re-timing the ten clips' segments to the voice.
 
-**Seen, not caused:** on the `14lts` site the Element Library previews of `herosearch` and `searchheader` answer 500
+**Seen during the round:** on the `14lts` site the Element Library previews of `herosearch` and `searchheader` answered 500
 (2 of 284). They are search elements that use none of these pictures.
+
+**Cause and repair, found in the review afterwards.** It was a leftover of the first incident above. While the
+container ran the released Desiderio copy, the `14lts` site built and cached its TypoScript from that copy, which has no
+`lib.desiderioSearchUrl`; the two templates from the clone ask for it. Reseeding flushed page caches only, so the old
+TypoScript stayed. A full `cache:flush` followed by `cache:warmup --group system` repaired it: both previews answer 200
+and send their form to `/14/search`. After a link under `vendor/` has flipped, flush all caches, not only the pages
+that were reseeded.
+
+The flip itself had a second cause besides the write to the host copy: the file sync reported conflicts for
+`vendor/webconsulting/astryx-typo3` and `vendor/webconsulting/webcon-templates` too, a stale copy on the host against a
+link in the container. Both host copies are now links, the sync reports no conflict, and
+`Build/Scripts/lab-link.sh --status` names such conflicts on the host from now on.
 
 ## The table's last column
 
