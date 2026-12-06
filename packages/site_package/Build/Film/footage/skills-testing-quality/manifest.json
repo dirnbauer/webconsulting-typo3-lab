@@ -154,7 +154,8 @@
     },
     "pictures": {
       "shots-hd/report-*.png": "capture/reports-hd.mjs (offline, 1440 x 810 CSS px, 3 device px)",
-      "shots-hd/module-kept.png": "capture/site-shots-hd.mjs capture/jobs-kept.json: filter typed, Records module, back: the filter kept"
+      "shots-hd/module-kept.png": "capture/site-shots-hd.mjs capture/jobs-kept.json: filter typed, Records module, back: the filter kept",
+      "shots-hd/report-red-test.png edited": "2026-12-06: the stack trace's last line (\"at …/Tests/Playwright/recent-pages.spec.mjs\") began with the absolute home path of the recording machine; \"/Users/<name>\" was replaced by \"~\" in the picture (ImageMagick, Courier 42 px in the line's grey, the rest of the line moved left by the 15 freed characters and its clipped end redrawn). The film's crop (0.16–0.66 × 0.17–0.60) stops above that line, so the film never showed it."
     },
     "measured": {
       "report-red-test.png Expected line": 36,
