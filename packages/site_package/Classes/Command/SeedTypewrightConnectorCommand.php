@@ -125,10 +125,10 @@ final class SeedTypewrightConnectorCommand extends Command
         }
     }
 
-    /** @return list<array{uid: int, rowDescription: string}> */
+    /** @return list<array{uid: int, rowDescription: string, CType: string}> */
     private function contentOn(int $page): array
     {
-        $rows = $this->pool->getConnectionForTable('tt_content')->select(['uid', 'rowDescription'], 'tt_content', [
+        $rows = $this->pool->getConnectionForTable('tt_content')->select(['uid', 'rowDescription', 'CType'], 'tt_content', [
             'pid' => $page,
             'colPos' => 0,
             'sys_language_uid' => 0,
@@ -138,6 +138,7 @@ final class SeedTypewrightConnectorCommand extends Command
         return array_map(static fn (array $row): array => [
             'uid' => (int)$row['uid'],
             'rowDescription' => (string)$row['rowDescription'],
+            'CType' => (string)$row['CType'],
         ], $rows);
     }
 }

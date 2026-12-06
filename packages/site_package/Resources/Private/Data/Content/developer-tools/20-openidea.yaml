@@ -13,15 +13,15 @@ nav_title:
   zh: OpenIDEA 与 t3-idea
   hu: OpenIDEA a t3-ideával
 description:
-  en: What OpenIDEA and Patrick Gaumond’s t3-idea plugin are, and how to set both up for a TYPO3 14 project on macOS, Windows and Linux.
+  en: What OpenIDEA and Patrick Gaumond’s t3-idea plugin are, and how to set both up for a TYPO3 v14 project on macOS, Windows and Linux.
   de: Was OpenIDEA und das t3-idea-Plugin von Patrick Gaumond sind und wie Sie beide für ein TYPO3-14-Projekt unter macOS, Windows und Linux einrichten.
-  zh: 介绍 OpenIDEA 和 Patrick Gaumond 的 t3-idea 插件，以及如何在 macOS、Windows 和 Linux 上为 TYPO3 14 项目配置它们。
-  hu: Mi az OpenIDEA és Patrick Gaumond t3-idea bővítménye, és hogyan állíthatja be mindkettőt egy TYPO3 14-projekthez macOS-en, Windowson és Linuxon.
+  zh: 介绍 OpenIDEA 和 Patrick Gaumond 的 t3-idea 插件，以及如何在 macOS、Windows 和 Linux 上为 TYPO3 v14 项目配置它们。
+  hu: Mi az OpenIDEA és Patrick Gaumond t3-idea bővítménye, és hogyan állíthatja be mindkettőt egy TYPO3 v14-projekthez macOS-en, Windowson és Linuxon.
 abstract:
   en: An open-source IDE and the TYPO3 plugin for it, set up for a project like this lab.
-  de: Eine quelloffene IDE und das TYPO3-Plugin dafür, eingerichtet für ein Projekt wie dieses Lab.
-  zh: 一款开源 IDE 及其 TYPO3 插件，按本 Lab 这样的项目进行配置。
-  hu: Nyílt forráskódú IDE és a hozzá készült TYPO3-bővítmény, egy ilyen Labhoz hasonló projektre beállítva.
+  de: Eine quelloffene IDE und das TYPO3-Plugin dafür, eingerichtet für ein Projekt wie dieses Labor.
+  zh: 一款开源 IDE 及其 TYPO3 插件，按本实验室这样的项目进行配置。
+  hu: Nyílt forráskódú IDE és a hozzá készült TYPO3-bővítmény, egy ilyen laborhoz hasonló projektre beállítva.
 blocks:
   - id: hero
     type: hero
@@ -32,10 +32,10 @@ blocks:
       zh: OpenIDEA 与 t3-idea
       hu: OpenIDEA a t3-ideával
     text:
-      en: An open-source IDE and a plugin that teaches it TYPO3. What both are, how to install them for a TYPO3 14 project and what works today.
+      en: An open-source IDE and a plugin that teaches it TYPO3. What both are, how to install them for a TYPO3 v14 project and what works today.
       de: Eine quelloffene IDE und ein Plugin, das ihr TYPO3 beibringt. Was beide sind, wie Sie sie für ein TYPO3-14-Projekt installieren und was heute funktioniert.
-      zh: 一款开源 IDE，以及让它理解 TYPO3 的插件。介绍两者是什么、如何为 TYPO3 14 项目安装，以及目前能做到什么。
-      hu: Nyílt forráskódú IDE és egy bővítmény, amely megtanítja neki a TYPO3-at. Mi mindkettő, hogyan telepítheti őket egy TYPO3 14-projekthez, és mi működik ma.
+      zh: 一款开源 IDE，以及让它理解 TYPO3 的插件。介绍两者是什么、如何为 TYPO3 v14 项目安装，以及目前能做到什么。
+      hu: Nyílt forráskódú IDE és egy bővítmény, amely megtanítja neki a TYPO3-at. Mi mindkettő, hogyan telepítheti őket egy TYPO3 v14-projekthez, és mi működik ma.
   - id: thanks
     type: highlight
     alignment: center
@@ -91,10 +91,10 @@ blocks:
       zh: t3-idea 增加了什么
       hu: Mit ad hozzá a t3-idea
     text:
-      en: Version 0.1.1 of 3 December 2026 supports TYPO3 13 and 14 and needs OpenIDEA 0.1.56 or later. The list follows the t3-idea README.
-      de: Version 0.1.1 vom 3. Dezember 2026 unterstützt TYPO3 13 und 14 und braucht OpenIDEA 0.1.56 oder neuer. Die Liste folgt der README von t3-idea.
-      zh: 2026 年 12 月 3 日发布的 0.1.1 版支持 TYPO3 13 和 14，需要 OpenIDEA 0.1.56 或更高版本。以下内容依据 t3-idea 的 README。
-      hu: A 2026. december 3-i 0.1.1-es verzió a TYPO3 13-at és 14-et támogatja, és OpenIDEA 0.1.56-ot vagy újabbat igényel. A lista a t3-idea README-jét követi.
+      en: Version 0.1.1 of 3 December 2026 supports TYPO3 v13 and v14 and needs OpenIDEA 0.1.56 or later. The list follows the t3-idea README.
+      de: Version 0.1.1 vom 3. Dezember 2026 unterstützt TYPO3 v13 und v14 und braucht OpenIDEA 0.1.56 oder neuer. Die Liste folgt der README von t3-idea.
+      zh: 2026 年 12 月 3 日发布的 0.1.1 版支持 TYPO3 v13 和 v14，需要 OpenIDEA 0.1.56 或更高版本。以下内容依据 t3-idea 的 README。
+      hu: A 2026. december 3-i 0.1.1-es verzió a TYPO3 v13-at és v14-et támogatja, és OpenIDEA 0.1.56-ot vagy újabbat igényel. A lista a t3-idea README-jét követi.
   - id: features
     type: cards
     columns: '2'
@@ -145,7 +145,7 @@ blocks:
     html:
       en: '<p><strong>Known limits, from the README.</strong> TypoScript stored in the database (sys_template) cannot be read, because the plugin API has no database access. There are no type hints for GeneralUtility::makeInstance(). Renaming a label key is not available yet. The plugin asks for two capabilities only, project.read and events: no network and no program execution, and files change only through quick fixes you apply.</p>'
       de: '<p><strong>Bekannte Grenzen laut README.</strong> TypoScript in der Datenbank (sys_template) kann es nicht lesen, weil die Plugin-API keinen Datenbankzugriff hat. Für GeneralUtility::makeInstance() gibt es keine Typhinweise. Ein Label-Schlüssel lässt sich noch nicht umbenennen. Das Plugin verlangt nur zwei Berechtigungen, project.read und events: kein Netzwerk und keine Programmausführung, und Dateien ändern sich nur durch Schnellkorrekturen, die Sie anwenden.</p>'
-      zh: '<p><strong>已知限制（据 README）。</strong>无法读取存放在数据库中的 TypoScript（sys_template），因为插件 API 没有数据库访问权限。GeneralUtility::makeInstance() 没有类型提示。暂不支持重命名标签键。插件只申请两项权限：project.read 和 events；不访问网络，也不执行程序，文件只会通过你应用的快速修复而改变。</p>'
+      zh: '<p><strong>已知限制（据 README）。</strong>无法读取存放在数据库中的 TypoScript（sys_template），因为插件 API 没有数据库访问权限。GeneralUtility::makeInstance() 没有类型提示。暂不支持重命名标签键。插件只申请两项权限：project.read 和 events；不访问网络，也不执行程序，文件只会通过您应用的快速修复而改变。</p>'
       hu: '<p><strong>Ismert korlátok a README szerint.</strong> Az adatbázisban (sys_template) tárolt TypoScriptet nem tudja olvasni, mert a bővítmény-API-nak nincs adatbázis-hozzáférése. A GeneralUtility::makeInstance() hívásokhoz nincs típusjavaslat. Címkekulcs átnevezése még nem érhető el. A bővítmény csak két jogosultságot kér, project.read és events: nincs hálózat és nincs programfuttatás, a fájlok csak az Ön által alkalmazott gyorsjavításokkal változnak.</p>'
   - id: install-intro
     type: section
@@ -215,7 +215,7 @@ blocks:
     text:
       en: <p>The same on every operating system. The plugin reads the TYPO3 extensions of the folder you open.</p>
       de: <p>Auf jedem Betriebssystem gleich. Das Plugin liest die TYPO3-Extensions des Ordners, den Sie öffnen.</p>
-      zh: <p>各操作系统步骤相同。插件会读取你打开的目录中的 TYPO3 扩展。</p>
+      zh: <p>各操作系统步骤相同。插件会读取您打开的目录中的 TYPO3 扩展。</p>
       hu: <p>Minden operációs rendszeren azonos. A bővítmény a megnyitott mappa TYPO3-bővítményeit olvassa.</p>
     items:
       - title:
@@ -251,7 +251,7 @@ blocks:
       - title:
           en: 'Optional: connect your coding agent'
           de: 'Optional: Ihren Coding-Agenten verbinden'
-          zh: 可选：连接你的编程智能体
+          zh: 可选：连接您的编程智能体
           hu: 'Opcionális: kösse be a kódoló ágensét'
         text:
           en: <p>Open Settings › Agents › MCP › IDE Server, turn on Enable MCP server and choose Copy Stdio Config. The server listens on 127.0.0.1 only and needs a token; the stdio bridge reads it for you. With Claude Code, the command below adds it for the current project.</p>
@@ -272,9 +272,9 @@ blocks:
     variant: success
     html:
       en: '<p><strong>What we checked in this lab.</strong> On 5 December 2026, on one of our Macs, OpenIDEA 0.1.57 is installed with T3-Idea 0.1.1 listed as active, and this TYPO3 lab is the open project. We have not yet tested each feature above against this project: the list follows the t3-idea README of 3 December 2026. The picture on this page is our diagram, not a screenshot.</p>'
-      de: '<p><strong>Was wir in diesem Lab geprüft haben.</strong> Am 5. Dezember 2026 ist auf einem unserer Macs OpenIDEA 0.1.57 mit T3-Idea 0.1.1 als aktivem Plugin installiert, und dieses TYPO3 Lab ist das geöffnete Projekt. Jede Funktion oben haben wir noch nicht an diesem Projekt getestet: Die Liste folgt der README von t3-idea vom 3. Dezember 2026. Das Bild auf dieser Seite ist unser Diagramm, kein Screenshot.</p>'
-      zh: '<p><strong>我们在本 Lab 中核实的内容。</strong>2026 年 12 月 5 日，在我们的一台 Mac 上安装了 OpenIDEA 0.1.57，T3-Idea 0.1.1 显示为已启用，打开的项目正是这个 TYPO3 Lab。上面的各项功能我们尚未逐一在本项目中测试：列表依据 2026 年 12 月 3 日的 t3-idea README。本页的图片是我们绘制的示意图，不是截图。</p>'
-      hu: '<p><strong>Amit ebben a Labban ellenőriztünk.</strong> 2026. december 5-én egyik Macünkön telepítve van az OpenIDEA 0.1.57, a T3-Idea 0.1.1 aktív bővítményként szerepel, és ez a TYPO3 Lab a megnyitott projekt. A fenti funkciókat még nem teszteltük egyenként ezen a projekten: a lista a t3-idea 2026. december 3-i README-jét követi. Az oldalon látható kép saját ábránk, nem képernyőkép.</p>'
+      de: '<p><strong>Was wir in diesem Labor geprüft haben.</strong> Am 5. Dezember 2026 ist auf einem unserer Macs OpenIDEA 0.1.57 mit T3-Idea 0.1.1 als aktivem Plugin installiert, und dieses TYPO3-Labor ist das geöffnete Projekt. Jede Funktion oben haben wir noch nicht an diesem Projekt getestet: Die Liste folgt der README von t3-idea vom 3. Dezember 2026. Das Bild auf dieser Seite ist unser Diagramm, kein Screenshot.</p>'
+      zh: '<p><strong>我们在本实验室中核实的内容。</strong>2026 年 12 月 5 日，在我们的一台 Mac 上安装了 OpenIDEA 0.1.57，T3-Idea 0.1.1 显示为已启用，打开的项目正是这个 TYPO3 实验室。上面的各项功能我们尚未逐一在本项目中测试：列表依据 2026 年 12 月 3 日的 t3-idea README。本页的图片是我们绘制的示意图，不是截图。</p>'
+      hu: '<p><strong>Amit ebben a laborban ellenőriztünk.</strong> 2026. december 5-én egyik Macünkön telepítve van az OpenIDEA 0.1.57, a T3-Idea 0.1.1 aktív bővítményként szerepel, és ez a TYPO3-labor a megnyitott projekt. A fenti funkciókat még nem teszteltük egyenként ezen a projekten: a lista a t3-idea 2026. december 3-i README-jét követi. Az oldalon látható kép saját ábránk, nem képernyőkép.</p>'
   - id: sources
     type: sources
     items:

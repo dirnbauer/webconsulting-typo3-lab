@@ -14,6 +14,7 @@ use TYPO3\CMS\Core\Core\Environment;
 use TYPO3\CMS\Core\Database\ConnectionPool;
 use TYPO3\CMS\Core\DataHandling\DataHandler;
 use TYPO3\CMS\Core\Utility\GeneralUtility;
+use Webconsulting\SitePackage\NetresearchTalk\TalkOrdering;
 use TYPO3\CMS\Core\Site\SiteFinder;
 
 #[AsCommand(name: 'sitepackage:seed-poppy', description: 'Apply the native Poppy feature/help content and order it with DataHandler.')]
@@ -112,14 +113,20 @@ final class SeedPoppyCommand extends Command
         }
         foreach ($groups as $pid => $uids) {
             $previous = null;
-            // Hub links belong after the existing editorial content.
+            // A hub link joins the hub's groups: before the page's closing call to action (TalkOrdering::cardAnchor).
             if (count($uids) === 1) {
-                $rows = $this->pool->getConnectionForTable('tt_content')->select(
-                    ['uid'], 'tt_content', ['pid' => $pid, 'deleted' => 0, 'sys_language_uid' => 0], [], ['sorting' => 'DESC'],
-                )->fetchFirstColumn();
-                foreach ($rows as $row) {
-                    if ((int)$row !== $uids[0]) { $previous = (int)$row; break; }
+                $rows = array_map(static fn (array $row): array => [
+                    'uid' => (int)$row['uid'],
+                    'rowDescription' => (string)$row['rowDescription'],
+                    'CType' => (string)$row['CType'],
+                ], $this->pool->getConnectionForTable('tt_content')->select(
+                    ['uid', 'rowDescription', 'CType'], 'tt_content', ['pid' => $pid, 'colPos' => 0, 'deleted' => 0, 'sys_language_uid' => 0, 't3ver_wsid' => 0], [], ['sorting' => 'ASC', 'uid' => 'ASC'],
+                )->fetchAllAssociative());
+                $anchor = TalkOrdering::cardAnchor($rows, $uids[0]);
+                if ($anchor > 0 && TalkOrdering::cardInPlace($rows, $uids[0], $anchor)) {
+                    continue;
                 }
+                $previous = $anchor > 0 ? $anchor : null;
             }
             foreach ($uids as $uid) {
                 $handler = GeneralUtility::makeInstance(DataHandler::class);

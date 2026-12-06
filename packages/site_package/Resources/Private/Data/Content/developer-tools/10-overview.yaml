@@ -23,9 +23,9 @@ description:
   hu: IDE TYPO3-bővítménnyel, munkafelület kódoló ágensekhez és helyi modellek a TYPO3-munkához, telepítési lépésekkel macOS-re, Windowsra és Linuxra.
 abstract:
   en: The tools we use around this TYPO3 lab, what they are and how they connect to a TYPO3 project.
-  de: Die Werkzeuge, die wir rund um dieses TYPO3 Lab verwenden, was sie sind und wie sie sich mit einem TYPO3-Projekt verbinden.
-  zh: 我们在这个 TYPO3 Lab 周围使用的工具：它们是什么，以及如何与 TYPO3 项目连接。
-  hu: 'Az eszközök, amelyeket e TYPO3 Lab körül használunk: mik ezek, és hogyan kapcsolódnak egy TYPO3-projekthez.'
+  de: Die Werkzeuge, die wir rund um dieses TYPO3-Labor verwenden, was sie sind und wie sie sich mit einem TYPO3-Projekt verbinden.
+  zh: 我们在这个 TYPO3 实验室周围使用的工具：它们是什么，以及如何与 TYPO3 项目连接。
+  hu: 'Az eszközök, amelyeket e TYPO3-labor körül használunk: mik ezek, és hogyan kapcsolódnak egy TYPO3-projekthez.'
 blocks:
   - id: hero
     type: hero
@@ -41,9 +41,9 @@ blocks:
       hu: Fejlesztői eszközök
     text:
       en: The editor, the desk for coding agents and the local models we use around this TYPO3 lab. Each page says what a tool is, how to install it and how it connects to a TYPO3 project.
-      de: Der Editor, der Arbeitsplatz für Coding-Agenten und die lokalen Modelle, die wir rund um dieses TYPO3 Lab verwenden. Jede Seite erklärt, was ein Werkzeug ist, wie Sie es installieren und wie es sich mit einem TYPO3-Projekt verbindet.
-      zh: 我们在这个 TYPO3 Lab 周围使用的编辑器、编程智能体工作台和本地模型。每一页都说明工具是什么、如何安装，以及如何与 TYPO3 项目连接。
-      hu: A szerkesztő, a kódoló ágensek munkafelülete és a helyi modellek, amelyeket e TYPO3 Lab körül használunk. Minden oldal leírja, mi az eszköz, hogyan telepítheti, és hogyan kapcsolódik egy TYPO3-projekthez.
+      de: Der Editor, der Arbeitsplatz für Coding-Agenten und die lokalen Modelle, die wir rund um dieses TYPO3-Labor verwenden. Jede Seite erklärt, was ein Werkzeug ist, wie Sie es installieren und wie es sich mit einem TYPO3-Projekt verbindet.
+      zh: 我们在这个 TYPO3 实验室周围使用的编辑器、编程智能体工作台和本地模型。每一页都说明工具是什么、如何安装，以及如何与 TYPO3 项目连接。
+      hu: A szerkesztő, a kódoló ágensek munkafelülete és a helyi modellek, amelyeket e TYPO3-labor körül használunk. Minden oldal leírja, mi az eszköz, hogyan telepítheti, és hogyan kapcsolódik egy TYPO3-projekthez.
   - id: tools-intro
     type: section
     anchor: tools
@@ -74,7 +74,7 @@ blocks:
         text:
           en: <p>One interface for the coding agents installed on your computer, with a worktree per task, a diff to review and approvals from your phone.</p>
           de: <p>Eine Oberfläche für die Coding-Agenten auf Ihrem Rechner, mit einem Worktree pro Aufgabe, einem Diff zur Prüfung und Freigaben vom Handy.</p>
-          zh: <p>为你电脑上已安装的编程智能体提供统一界面：每个任务一个 worktree，可审阅的 diff，并可在手机上批准操作。</p>
+          zh: <p>为您电脑上已安装的编程智能体提供统一界面：每个任务一个 worktree，可审阅的 diff，并可在手机上批准操作。</p>
           hu: '<p>Egyetlen felület a számítógépén telepített kódoló ágensekhez: feladatonként saját worktree, ellenőrizhető diff és jóváhagyás a telefonról.</p>'
       - icon: server
         link: '@page:localmodels'
@@ -93,14 +93,14 @@ blocks:
     anchor: in-this-lab
     header:
       en: What in this lab matters to a developer
-      de: Was in diesem Lab für Entwickler wichtig ist
-      zh: 本 Lab 中与开发者相关的部分
-      hu: Mi fontos ebben a Labban egy fejlesztőnek
+      de: Was in diesem Labor für Entwickler wichtig ist
+      zh: 本实验室中与开发者相关的部分
+      hu: Mi fontos ebben a laborban egy fejlesztőnek
     text:
       en: Extensions and packages installed in this lab, with the versions of 5 December 2026, that you meet when you work on it with the tools of this section.
-      de: Extensions und Pakete dieses Labs, mit den Versionen vom 5. Dezember 2026, denen Sie begegnen, wenn Sie mit den Werkzeugen dieses Bereichs daran arbeiten.
-      zh: 本 Lab 中安装的扩展和软件包（版本截至 2026 年 12 月 5 日），使用本栏目工具开发时会接触到它们。
-      hu: A Labban telepített bővítmények és csomagok a 2026. december 5-i verziókkal, amelyekkel e szakasz eszközeivel dolgozva találkozik.
+      de: Extensions und Pakete dieses Labors, mit den Versionen vom 5. Dezember 2026, denen Sie begegnen, wenn Sie mit den Werkzeugen dieses Bereichs daran arbeiten.
+      zh: 本实验室中安装的扩展和软件包（版本截至 2026 年 12 月 5 日），使用本栏目工具开发时会接触到它们。
+      hu: A laborban telepített bővítmények és csomagok a 2026. december 5-i verziókkal, amelyekkel e szakasz eszközeivel dolgozva találkozik.
   - id: lab-table
     type: table
     columns:
@@ -119,9 +119,9 @@ blocks:
     rows:
       - - typo3/cms-core 14.3.12
         - en: The TYPO3 core the lab runs on, in DDEV.
-          de: Der TYPO3-Core, auf dem das Lab in DDEV läuft.
-          zh: Lab 在 DDEV 中运行所用的 TYPO3 核心。
-          hu: A TYPO3-mag, amelyen a Lab DDEV-ben fut.
+          de: Der TYPO3-Core, auf dem das Labor in DDEV läuft.
+          zh: 实验室在 DDEV 中运行所用的 TYPO3 核心。
+          hu: A TYPO3-mag, amelyen a labor DDEV-ben fut.
         - en: t3-idea checks code against the TYPO3 version each extension declares.
           de: t3-idea prüft den Code gegen die TYPO3-Version, die jede Extension angibt.
           zh: t3-idea 会按每个扩展声明的 TYPO3 版本检查代码。
@@ -137,9 +137,9 @@ blocks:
           hu: Fluid-sablonok, partialok és XLIFF-címkék, amelyeket a t3-idea indexel.
       - - netresearch/nr-llm 0.55.2
         - en: Named LLM configurations for every AI extension of the lab.
-          de: Benannte LLM-Konfigurationen für alle KI-Extensions des Labs.
-          zh: 为 Lab 中所有 AI 扩展提供命名的 LLM 配置。
-          hu: Elnevezett LLM-konfigurációk a Lab minden MI-bővítményéhez.
+          de: Benannte LLM-Konfigurationen für alle KI-Extensions des Labors.
+          zh: 为实验室中所有 AI 扩展提供命名的 LLM 配置。
+          hu: Elnevezett LLM-konfigurációk a labor minden AI-bővítményéhez.
         - en: Its Ollama adapter and its adapter for OpenAI-compatible endpoints can use a local model.
           de: Sein Ollama-Adapter und sein Adapter für OpenAI-kompatible Endpunkte können ein lokales Modell nutzen.
           zh: 它的 Ollama 适配器和 OpenAI 兼容端点适配器可以使用本地模型。
@@ -148,7 +148,7 @@ blocks:
         - en: The AI chat in the TYPO3 backend; it works through an MCP server.
           de: Der KI-Chat im TYPO3-Backend; er arbeitet über einen MCP-Server.
           zh: TYPO3 后台中的 AI 聊天，通过 MCP 服务器工作。
-          hu: Az MI-csevegés a TYPO3 backendben; MCP-szerveren keresztül dolgozik.
+          hu: Az AI-csevegés a TYPO3 backendben; MCP-szerveren keresztül dolgozik.
         - en: Uses an nr-llm configuration, so it can run on a local model too.
           de: Nutzt eine nr-llm-Konfiguration und kann daher auch mit einem lokalen Modell laufen.
           zh: 使用 nr-llm 配置，因此也可以运行在本地模型上。
@@ -157,16 +157,16 @@ blocks:
         - en: Lets AI assistants read and edit TYPO3 content through MCP.
           de: Lässt KI-Assistenten TYPO3-Inhalte über MCP lesen und bearbeiten.
           zh: 让 AI 助手通过 MCP 读取和编辑 TYPO3 内容。
-          hu: MCP-n keresztül olvashatják és szerkeszthetik a TYPO3-tartalmat az MI-asszisztensek.
+          hu: MCP-n keresztül olvashatják és szerkeszthetik a TYPO3-tartalmat az AI-asszisztensek.
         - en: A coding agent in T3 Code can use it next to OpenIDEA’s own MCP server.
           de: Ein Coding-Agent in T3 Code kann ihn neben dem MCP-Server von OpenIDEA nutzen.
           zh: T3 Code 中的编程智能体可以在 OpenIDEA 自带的 MCP 服务器之外同时使用它。
           hu: A T3 Code kódoló ágense az OpenIDEA saját MCP-szervere mellett ezt is használhatja.
       - - webconsulting/site-package 14.3.6
         - en: The lab’s seeders, content payloads and translation memories.
-          de: Die Seeder, Content-Payloads und Übersetzungsspeicher des Labs.
-          zh: Lab 的 seeder、内容 payload 和翻译记忆库。
-          hu: A Lab seederei, tartalmi payloadjai és fordítási memóriái.
+          de: Die Seeder, Content-Payloads und Übersetzungsspeicher des Labors.
+          zh: 实验室的 seeder、内容 payload 和翻译记忆库。
+          hu: A labor seederei, tartalmi payloadjai és fordítási memóriái.
         - en: These pages come from it; agents change content there, not in the backend.
           de: Diese Seiten stammen daraus; Agenten ändern Inhalte dort, nicht im Backend.
           zh: 这些页面就来自这里；智能体在这里修改内容，而不是在后台。
@@ -189,10 +189,10 @@ blocks:
       - title: T3 Code repository and README
         url: https://github.com/pingdotgg/t3code
       - title: nr-llm 0.55.2, Documentation/Configuration/Adapters.rst
-        url: https://github.com/netresearch/t3x-nr-llm
+        url: https://github.com/lufox-digital/t3x-nr-llm
       - title:
           en: Installed versions in this lab’s composer.lock
-          de: Installierte Versionen in der composer.lock dieses Labs
-          zh: 本 Lab 的 composer.lock 中记录的已安装版本
-          hu: A Lab composer.lock fájljában rögzített telepített verziók
+          de: Installierte Versionen in der composer.lock dieses Labors
+          zh: 本实验室的 composer.lock 中记录的已安装版本
+          hu: A labor composer.lock fájljában rögzített telepített verziók
         url: ''

@@ -273,6 +273,7 @@ final class SiteTranslator
             // left /de|zh|hu/features/blog with a visible second title.
             $columns = $GLOBALS['TCA']['pages']['columns'] ?? [];
             $changes = [...$changes, ...self::excludedScalarChanges(is_array($columns) ? $columns : [], $source, $translation)];
+            $changes = [...$changes, ...self::linkChanges(is_array($columns) ? $columns : [], $source, $translation, fn(string $link): ?string => $this->memory->entry($link))];
             // A new translation gets the address of its source under the
             // language prefix (/de/features/…); existing addresses stay.
             if ($isNew) {
@@ -326,6 +327,17 @@ final class SiteTranslator
                 }
                 $this->addChange($changes, $translation, $name, $wanted);
             }
+            foreach ($this->scope->flexFormFields[$table] ?? [] as $flexField => $keys) {
+                $flexForm = self::translateFlexFormValues(
+                    $this->string($source[$flexField] ?? ''),
+                    $this->string($translation[$flexField] ?? ''),
+                    $keys,
+                    fn(string $text): string => $this->translatedValue($table, $flexField, $text, FieldRole::Other, $where),
+                );
+                if ($flexForm !== null) {
+                    $changes[$flexField] = $flexForm;
+                }
+            }
             $hiddenField = $this->hiddenField($table);
             if ($hiddenField !== null) {
                 $this->addChange($changes, $translation, $hiddenField, $this->int($source[$hiddenField] ?? 0));
@@ -339,6 +351,7 @@ final class SiteTranslator
             // source's value for such a field whatever is sent.
             $columns = $GLOBALS['TCA'][$table]['columns'] ?? [];
             $changes = [...$changes, ...self::excludedScalarChanges(is_array($columns) ? $columns : [], $source, $translation)];
+            $changes = [...$changes, ...self::linkChanges(is_array($columns) ? $columns : [], $source, $translation, fn(string $link): ?string => $this->memory->entry($link))];
             // Record slugs (news, tags, categories) of a new translation are
             // the source's, not one built from the "[Translate to …]" title
             // that localize starts from, so detail URLs match across languages.
@@ -427,6 +440,8 @@ final class SiteTranslator
                 foreach (['title' => FieldRole::Headline, 'description' => FieldRole::Other] as $column => $role) {
                     $this->addChange($changes, $translated, $column, $this->translatedValue('sys_file_reference', $column, $this->string($reference[$column] ?? ''), $role, $where));
                 }
+                $referenceColumns = $GLOBALS['TCA']['sys_file_reference']['columns'] ?? [];
+                $changes = [...$changes, ...self::linkChanges(is_array($referenceColumns) ? $referenceColumns : [], $reference, $translated, fn(string $link): ?string => $this->memory->entry($link))];
                 if ($changes !== [] && $translatedUid !== null) {
                     $this->dataMap['sys_file_reference'][$translatedUid] = $changes;
                 }
@@ -534,6 +549,54 @@ final class SiteTranslator
     }
 
     /**
+     * A plugin's FlexForm with the copy among its settings translated: the
+     * translation is the source's FlexForm (localize copies it) with each
+     * listed key (`settings.flexform.sender.subject` …) run through the
+     * memory, in every sheet that has it. Returns the FlexForm as DataHandler
+     * takes it, or null when the stored translation already says the same.
+     * Without this, every translated Powermail plugin mailed its sender the
+     * English subject and text (QA crawl of 2026-12-05).
+     *
+     * @param list<string> $keys
+     * @param callable(string): string $translate
+     * @return array{data: array<mixed>}|null
+     */
+    public static function translateFlexFormValues(string $sourceXml, string $currentXml, array $keys, callable $translate): ?array
+    {
+        if ($keys === [] || trim($sourceXml) === '') {
+            return null;
+        }
+        $source = GeneralUtility::xml2arrayProcess($sourceXml);
+        if (!is_array($source) || !is_array($source['data'] ?? null)) {
+            return null;
+        }
+        $data = $source['data'];
+        $changed = false;
+        foreach ($data as $sheet => $sheetData) {
+            foreach ($keys as $key) {
+                $value = $sheetData['lDEF'][$key]['vDEF'] ?? null;
+                if (!is_string($value) || trim($value) === '') {
+                    continue;
+                }
+                $translated = $translate($value);
+                if ($translated !== $value) {
+                    $data[$sheet]['lDEF'][$key]['vDEF'] = $translated;
+                    $changed = true;
+                }
+            }
+        }
+        if (!$changed) {
+            return null;
+        }
+        $current = trim($currentXml) !== '' ? GeneralUtility::xml2arrayProcess($currentXml) : null;
+        if (is_array($current) && ($current['data'] ?? null) == $data) {
+            return null;
+        }
+
+        return ['data' => $data];
+    }
+
+    /**
      * @param array<string, mixed> $changes
      * @param array<string, mixed>|null $current
      */
@@ -546,6 +609,46 @@ final class SiteTranslator
         if (is_int($wanted) ? $this->int($now) !== $wanted : TranslationMemory::normalise($this->string($now)) !== TranslationMemory::normalise($wanted)) {
             $changes[$field] = $wanted;
         }
+    }
+
+    /**
+     * Link targets (`link` fields that DataHandler does not synchronise
+     * itself) of a translation: the original's target, unless the memory has
+     * an entry for exactly that target, which is a deliberate target for this
+     * language. Localize copies a link once; without this a link changed on
+     * the original later stayed old in every translation (QA of 2026-12-05:
+     * 21 links on /de|zh|hu/ai/netresearch-talk/ still pointed to the renamed
+     * organisation). An emptied link empties the translation's, a new one
+     * reaches it. Only fields whose stored value differs are returned.
+     *
+     * @param array<array-key, mixed> $columns $GLOBALS['TCA'][<table>]['columns']
+     * @param array<string, mixed> $source the original
+     * @param array<string, mixed>|null $translation the translation as stored
+     * @param callable(string): ?string $entry the memory's own entry for a target, or null
+     * @return array<string, string>
+     */
+    public static function linkChanges(array $columns, array $source, ?array $translation, callable $entry): array
+    {
+        if ($translation === null) {
+            return [];
+        }
+        $changes = [];
+        foreach ($columns as $name => $column) {
+            if (!is_string($name) || !is_array($column) || ($column['config']['type'] ?? '') !== 'link'
+                || ($column['l10n_mode'] ?? null) === 'exclude'
+                || !array_key_exists($name, $source) || !array_key_exists($name, $translation)
+            ) {
+                continue;
+            }
+            $original = trim(is_scalar($source[$name]) ? (string)$source[$name] : '');
+            $wanted = $original === '' ? '' : ($entry($original) ?? $original);
+            $now = trim(is_scalar($translation[$name]) ? (string)$translation[$name] : '');
+            if ($now !== $wanted) {
+                $changes[$name] = $wanted;
+            }
+        }
+
+        return $changes;
     }
 
     /**
@@ -677,7 +780,7 @@ final class SiteTranslator
     {
         $queryBuilder = $this->queryBuilder('sys_file_reference');
         $rows = $queryBuilder
-            ->select('r.uid', 'r.alternative', 'r.title', 'r.description', 'm.alternative AS file_alternative')
+            ->select('r.uid', 'r.alternative', 'r.title', 'r.description', 'r.link', 'm.alternative AS file_alternative')
             ->from('sys_file_reference', 'r')
             ->leftJoin('r', 'sys_file_metadata', 'm', 'm.file = r.uid_local AND m.sys_language_uid = 0')
             ->where(

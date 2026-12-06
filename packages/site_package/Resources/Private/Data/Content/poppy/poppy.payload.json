@@ -941,7 +941,7 @@
         "bodytext": "",
         "variant": "muted",
         "alignment": "left",
-        "content": "<p>In its <a href=\"https://sierra.ai/blog/poppy\">9 October 2026 announcement</a>, Sierra described plans for design workshops and a reference implementation over the following month, and invited companies to contribute. These were announced plans, not released features.</p><p>TYPO3 Lab follows draft 0.1 and tracks changes to the specification and reference work. The lab’s implementation is the <a href=\"https://gitlab.webconsulting.at/extensions/typo3-poppy\">typo3-poppy extension</a>. Its repository is on a private GitLab; access is on request.</p>",
+        "content": "<p>In its <a href=\"https://sierra.ai/blog/poppy\">9 October 2026 announcement</a>, Sierra described plans for design workshops and a reference implementation over the following month, and invited companies to contribute. These were announced plans, not released features.</p><p>TYPO3 Lab follows draft 0.1 and tracks changes to the specification and reference work. The lab’s implementation is the <a href=\"https://github.com/dirnbauer/typo3-poppy\">typo3-poppy extension</a>. Its repository is public on GitHub.</p>",
         "link": "https://personalagentprotocol.org/",
         "link_text": "Read the Personal Agent Protocol draft"
       }
@@ -1167,8 +1167,8 @@
       "set": {
         "title": "typo3-poppy extension",
         "type_label": "Source code",
-        "description": "<p>The independent TYPO3 extension and its examples. The repository is on a private GitLab; access is on request.</p>",
-        "link": "https://gitlab.webconsulting.at/extensions/typo3-poppy",
+        "description": "<p>The independent TYPO3 extension and its examples. The repository is public on GitHub.</p>",
+        "link": "https://github.com/dirnbauer/typo3-poppy",
         "foreign_table_parent_uid": "@NEW_poppy_links",
         "sys_language_uid": 0,
         "hidden": 0
@@ -1283,7 +1283,7 @@
       },
       "set": {
         "title": "Pi Durable",
-        "description": "<p>The personal agent keeps its conversation, tool work and private protocol state in durable storage. It can resume after an interruption and renew its guest session when necessary.</p><p>Signing keys, DPoP keys and tokens stay private. <a href=\"https://gitlab.webconsulting.at/extensions/typo3-poppy/-/tree/main/Examples/pi-durable\">Explore the Pi Durable source example</a> (on a private GitLab; access is on request).</p>",
+        "description": "<p>The personal agent keeps its conversation, tool work and private protocol state in durable storage. It can resume after an interruption and renew its guest session when necessary.</p><p>Signing keys, DPoP keys and tokens stay private. <a href=\"https://github.com/dirnbauer/typo3-poppy/tree/main/Examples/pi-durable\">Explore the Pi Durable source example</a> on GitHub.</p>",
         "foreign_table_parent_uid": "@NEW_poppy_pi_image",
         "sys_language_uid": 0,
         "hidden": 0
@@ -1526,7 +1526,7 @@
         "colPos": 0,
         "hidden": 0,
         "sys_language_uid": 0,
-        "bodytext": "<p><a href=\"/poppy/demo\">Test Poppy in your browser</a>: choose a topic, ask the lab, renew the session and test replay protection. Expand “See the requests” to inspect HTTP outcomes. The playground uses the same published CMS content as external personal agents.</p><p>The extension’s <code>Build/Scripts/runTests.sh</code> runs the PHP unit suite and syntax checks. The Pi Durable example has transport tests, TypeScript checks and a Worker dry build. The lab’s <code>Build/Scripts/test-poppy.sh</code> runs authenticated requests against DDEV, verifies renewal and replay rejection, then removes its temporary test identity.</p><p><a href=\"/agent-nexus/poppy/\">Back to the feature</a> · <a href=\"/agent-nexus/poppy/pi-durable/\">Pi Durable example</a> · <a href=\"https://gitlab.webconsulting.at/extensions/typo3-poppy\">Source and README</a> (private GitLab, access on request)</p>"
+        "bodytext": "<p><a href=\"/poppy/demo\">Test Poppy in your browser</a>: choose a topic, ask the lab, renew the session and test replay protection. Expand “See the requests” to inspect HTTP outcomes. The playground uses the same published CMS content as external personal agents.</p><p>The extension’s <code>Build/Scripts/runTests.sh</code> runs the PHP unit suite and syntax checks. The Pi Durable example has transport tests, TypeScript checks and a Worker dry build. The lab’s <code>Build/Scripts/test-poppy.sh</code> runs authenticated requests against DDEV, verifies renewal and replay rejection, then removes its temporary test identity.</p><p><a href=\"/agent-nexus/poppy/\">Back to the feature</a> · <a href=\"/agent-nexus/poppy/pi-durable/\">Pi Durable example</a> · <a href=\"https://github.com/dirnbauer/typo3-poppy\">Source and README</a> on GitHub</p>"
       }
     },
     {

@@ -142,6 +142,23 @@ final class TranslationMemory
      * The translation of a source text, the text itself when it has nothing
      * to translate (a number, a percentage), or null when it is missing.
      */
+    /**
+     * The memory's own entry for exactly this source, nothing derived: no
+     * paragraph variant and no "language neutral, so the same" answer. A
+     * link target (a `link` field) uses it: the original's target is the
+     * translation's unless the memory names a different one for this language.
+     */
+    public function entry(string $source): ?string
+    {
+        $key = self::key($source);
+        if ($key === '' || !isset($this->strings[$key])) {
+            return null;
+        }
+        $this->used[$key] = true;
+
+        return self::retarget($this->strings[$key], $this->sources[$key], $source);
+    }
+
     public function translate(string $source): ?string
     {
         $key = self::key($source);

@@ -768,3 +768,68 @@ No new snapshot was needed: `wp18-round3-before` covers the database state befor
 - The plan confirmation (generated material), the atlas captions' CC BY 4.0 lines (with the
   post's owner), and the templates history (with the owner), as before.
 - The three Camino images of unknown origin, listed above.
+
+## Round 5
+
+### Install instructions
+
+None of the twenty packages is on Packagist (`repo.packagist.org/p2/<name>.json` answers 404 for
+each). Every README now registers the GitHub repository as a VCS repository before
+`composer require`, plus the repositories of required packages of the owner's, because Composer
+reads repositories only from the root `composer.json`. The constraint is that of the latest tag.
+
+| Package | GitHub `dirnbauer/…` | Latest tag | Constraint | Changed in this round |
+|---|---|---|---|---|
+| agent-nexus | typo3-agent-nexus | v4.1.3 | ^4.1 | was already correct |
+| astryx-typo3 | astryx-typo3 | v2.7.0 | ^2.7 (+ desiderio, VEE entries) | was already correct |
+| desiderio | desiderio | v4.39.0 | ^4.39 (+ VEE entry) | README, Installation chapter |
+| image-workbench | typo3-image-workbench | v0.3.6 | ^0.3 | README, Installation chapter |
+| innesto | innesto | v2.3.4 | ^2.3 (+ desiderio, VEE entries) | was already correct |
+| records-list-examples | typo3-records-list-examples | v2.0.3 | ^2.0 (+ records-list-types entry) | was already correct |
+| records-list-types | typo3-records-list-types | v2.0.3 | ^2.0 | README (entry no longer "for development only") |
+| skillflow | skillflow | v1.10.3 | ^1.10 | README, Installation chapter |
+| skillspector | typo3-skillspector | v1.2.6 | ^1.2 | was already correct |
+| visual-editor-enhancements | typo3-visual-editor-enhancements | v1.7.0 | ^1.7 | README, Installation chapter |
+| webcon-easy-workspace | typo3-webcon-easy-workspace | v1.11.2 | ^1.11 (README said ^1.12) | README |
+| powermail-studio | typo3-powermail-studio | none | dev-main; "first release (0.1.0) is being prepared"; in2code Early Access repository and token for powermail ^14.3 | README, Installation chapter |
+| webcon-jev | typo3-webcon-jev | v0.3.2 | ^0.3 | README, Installation chapter |
+| webcon-templates | typo3-webcon-templates | v1.0.4 | ^1.0 | README (new Install section) |
+| typo3-x402-paywall | typo3-x402-paywall | v1.4.2 | ^1.4 | was already correct |
+| typo3-poppy | typo3-poppy | v0.2.3 | ^0.2 | README (public GitHub instead of a private GitLab address over SSH) |
+| agentation | typo3-agentation | v1.5.2 | ^1.5 | README, Installation chapter |
+| typo3-ai-assistant | typo3-ai-assistant | v2.0.6 | ^2.0 (+ typo3-mcp-server fork, typo3-abilities entries) | was already correct |
+| docx-editor | typo3-docx | v2.5.4 | ^2.5 | README, Installation chapter |
+| workos-auth | workos | v2.4.0 | ^2.4 | README, Installation chapter |
+
+Links to `github.com/netresearch/…` now point to `github.com/lufox-digital/…`: skillflow README
+(nr_llm), typo3-ai-assistant README (3), the lab's `docs/ai-chat.md` (5) and
+`docs/eu-sovereign-reference-architecture.md` (2), and the typo3-skills catalogue
+(`netresearch.github.io` marketplace). Left as they are: the vendored skills in typo3-skills,
+which must stay byte-identical to their upstream, and tests that assert the old address.
+
+### The four repositories without a licence file
+
+Cloned read-only to `~/projects/publish-audit/`, branch `licence-2026-12`. None is a fork; all
+four are the owner's own work.
+
+- typo3-agentation (`webconsulting/agentation`): LICENSE, README licence section and badge,
+  THIRD_PARTY_NOTICES.md (the bundled `agentation` 3.1.2 under PolyForm Shield 1.0.0, React
+  MIT), docs CC BY 4.0, guides.xml, package.json licence.
+- typo3-ai-assistant: LICENSE, README licence section, badge to LICENSE, guides.xml; no
+  third-party material.
+- typo3-docx (`webconsulting/docx-editor`): LICENSE, README licence section pointing to the
+  bundle's own `Resources/Public/Vite/licenses/`, docs CC BY 4.0 (was Open Publication
+  License), guides.xml, package.json licence.
+- workos (`webconsulting/workos-auth`): LICENSE, README licence section, THIRD_PARTY_NOTICES.md
+  for the 92 packages of the user management widget bundle (MIT, 0BSD; `react-remove-scroll-bar`
+  ships no licence file, its package.json says MIT, so the MIT text names its author), docs
+  CC BY 4.0, guides.xml, the widget's package.json licence.
+
+### Still not clearly allowed after round 5
+
+- New: typo3-agentation bundles `agentation` under PolyForm Shield 1.0.0. Its non-compete
+  condition is a further restriction that GPL-2.0 does not allow on a combined work, and it is
+  not an open-source licence. The owner decides: a written permission from its author, loading
+  the toolbar as a separate, optional download, or replacing it.
+- As before: the plan confirmation, the atlas captions' CC BY 4.0 lines, the templates history,
+  the three Camino images of unknown origin, the owner's private documents in fileadmin.

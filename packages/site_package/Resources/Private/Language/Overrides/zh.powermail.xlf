@@ -68,5 +68,29 @@
         <target>请勿填写此字段。</target>
       </segment>
     </unit>
+    <unit id="disclaimer_mailmessage">
+      <segment state="final">
+        <source>Was this email a mistake and you want to delete your request?</source>
+        <target>这封邮件是误发的吗？如需删除您的请求，请点击下面的链接。</target>
+      </segment>
+    </unit>
+    <unit id="disclaimer_mailmessage_link">
+      <segment state="final">
+        <source>Delete all email data.</source>
+        <target>删除所有邮件数据。</target>
+      </segment>
+    </unit>
+    <unit id="disclaimer_mail_deleted">
+      <segment state="final">
+        <source>Mail was successfully deleted</source>
+        <target>邮件数据已删除</target>
+      </segment>
+    </unit>
+    <unit id="disclaimed_subject">
+      <segment state="final">
+        <source>Email was just disclaimed</source>
+        <target>一封邮件刚刚被撤回</target>
+      </segment>
+    </unit>
   </file>
 </xliff>

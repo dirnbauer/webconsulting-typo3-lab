@@ -1,0 +1,174 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Overrides EXT:form/Resources/Private/Language/locallang.xlf for the lab sites (site_package ext_localconf.php): the validation messages a visitor sees in a form built on the Form Framework (the blog comment form, the Desiderio form elements). TYPO3 has no zh/hu language pack here (QA crawl of 2026-12-05: English messages on Chinese and Hungarian pages). Developer-facing messages (instance of …) are left out. -->
+<xliff version="2.0" xmlns="urn:oasis:names:tc:xliff:document:2.0" srcLang="en" trgLang="hu">
+  <file id="form-overrides">
+    <unit id="validation.error.1221560910">
+      <segment state="final">
+        <source>This field is mandatory.</source>
+        <target>Ez a mező kötelező.</target>
+      </segment>
+    </unit>
+    <unit id="validation.error.1221560718">
+      <segment state="final">
+        <source>This field is mandatory.</source>
+        <target>Ez a mező kötelező.</target>
+      </segment>
+    </unit>
+    <unit id="validation.error.1347992400">
+      <segment state="final">
+        <source>This field is mandatory.</source>
+        <target>Ez a mező kötelező.</target>
+      </segment>
+    </unit>
+    <unit id="validation.error.1347992453">
+      <segment state="final">
+        <source>This field is mandatory.</source>
+        <target>Ez a mező kötelező.</target>
+      </segment>
+    </unit>
+    <unit id="validation.error.1238087674">
+      <segment state="final">
+        <source>You must enter a valid date.</source>
+        <target>Adjon meg érvényes dátumot.</target>
+      </segment>
+    </unit>
+    <unit id="validation.error.1221551320">
+      <segment state="final">
+        <source>You can only enter letters or digits.</source>
+        <target>Csak betűket és számjegyeket adhat meg.</target>
+      </segment>
+    </unit>
+    <unit id="validation.error.1221565786">
+      <segment state="final">
+        <source>You can only enter non formatted text without any markup (e.g without XML tags).</source>
+        <target>Csak formázatlan szöveget adhat meg, jelölések (például XML-címkék) nélkül.</target>
+      </segment>
+    </unit>
+    <unit id="validation.error.1238110957">
+      <segment state="final">
+        <source>You can only enter non formatted text without any markup (e.g without XML tags).</source>
+        <target>Csak formázatlan szöveget adhat meg, jelölések (például XML-címkék) nélkül.</target>
+      </segment>
+    </unit>
+    <unit id="validation.error.1269883975">
+      <segment state="final">
+        <source>You can only enter non formatted text without any markup (e.g without XML tags).</source>
+        <target>Csak formázatlan szöveget adhat meg, jelölések (például XML-címkék) nélkül.</target>
+      </segment>
+    </unit>
+    <unit id="validation.error.1428504122">
+      <segment state="final">
+        <source>Your text must be a minimum of %s characters in length and no longer than %s.</source>
+        <target>A szövegnek legalább %s, legfeljebb %s karakter hosszúnak kell lennie.</target>
+      </segment>
+    </unit>
+    <unit id="validation.error.1238108068">
+      <segment state="final">
+        <source>You must enter text which is longer than %s characters.</source>
+        <target>%s karakternél hosszabb szöveget adjon meg.</target>
+      </segment>
+    </unit>
+    <unit id="validation.error.1238108069">
+      <segment state="final">
+        <source>You must enter text which is no longer than %s characters.</source>
+        <target>Legfeljebb %s karakter hosszú szöveget adjon meg.</target>
+      </segment>
+    </unit>
+    <unit id="validation.error.1221559976">
+      <segment state="final">
+        <source>You must enter a valid email address.</source>
+        <target>Adjon meg érvényes e-mail-címet.</target>
+      </segment>
+    </unit>
+    <unit id="validation.error.1221560494">
+      <segment state="final">
+        <source>You must enter a valid number.</source>
+        <target>Adjon meg érvényes számot.</target>
+      </segment>
+    </unit>
+    <unit id="validation.error.1221560288">
+      <segment state="final">
+        <source>You must enter a valid floating point number.</source>
+        <target>Adjon meg érvényes tizedes számot.</target>
+      </segment>
+    </unit>
+    <unit id="validation.error.1221563685">
+      <segment state="final">
+        <source>You must enter a valid number.</source>
+        <target>Adjon meg érvényes számot.</target>
+      </segment>
+    </unit>
+    <unit id="validation.error.1221561046">
+      <segment state="final">
+        <source>You must enter a valid number between %s and %s.</source>
+        <target>Adjon meg érvényes számot %s és %s között.</target>
+      </segment>
+    </unit>
+    <unit id="validation.error.1221565130">
+      <segment state="final">
+        <source>You must enter a valid value. Please refer to the description of this field.</source>
+        <target>Adjon meg érvényes értéket. Ehhez nézze meg a mező leírását.</target>
+      </segment>
+    </unit>
+    <unit id="validation.error.1475002994">
+      <segment state="final">
+        <source>You must select between %s to %s elements.</source>
+        <target>Válasszon ki legalább %s, legfeljebb %s elemet.</target>
+      </segment>
+    </unit>
+    <unit id="validation.error.1471708998">
+      <segment state="final">
+        <source>You entered an incorrect media type, "%s" is not allowed for this file. Please refer to the description of this field.</source>
+        <target>Helytelen médiatípus: a(z) „%s” ennél a fájlnál nem engedélyezett. Ehhez nézze meg a mező leírását.</target>
+      </segment>
+    </unit>
+    <unit id="validation.error.1613126216">
+      <segment state="final">
+        <source>The file extension provided "%s" does not match to expected media types. Please refer to the description of this field.</source>
+        <target>A(z) „%s” fájlkiterjesztés nem felel meg a várt médiatípusoknak. Ehhez nézze meg a mező leírását.</target>
+      </segment>
+    </unit>
+    <unit id="validation.error.1476396435">
+      <segment state="final">
+        <source>You must NOT fill this field.</source>
+        <target>Ezt a mezőt ne töltse ki.</target>
+      </segment>
+    </unit>
+    <unit id="validation.error.1505305752">
+      <segment state="final">
+        <source>You must select a file that is larger than %s in size.</source>
+        <target>Válasszon egy fájlt, amely nagyobb, mint %s.</target>
+      </segment>
+    </unit>
+    <unit id="validation.error.1505305753">
+      <segment state="final">
+        <source>You must select a file that is no larger than %s.</source>
+        <target>Válasszon egy fájlt, amely legfeljebb %s méretű.</target>
+      </segment>
+    </unit>
+    <unit id="validation.error.1521293686">
+      <segment state="final">
+        <source>You must select a date before %s.</source>
+        <target>Válasszon %s előtti dátumot.</target>
+      </segment>
+    </unit>
+    <unit id="validation.error.1521293687">
+      <segment state="final">
+        <source>You must select a date after %s.</source>
+        <target>Válasszon %s utáni dátumot.</target>
+      </segment>
+    </unit>
+    <unit id="validation.error.1748345955">
+      <segment state="final">
+        <source>This field cannot be validated due to a configuration error. Please contact the website owner.</source>
+        <target>Ezt a mezőt konfigurációs hiba miatt nem lehet ellenőrizni. Forduljon a webhely tulajdonosához.</target>
+      </segment>
+    </unit>
+    <unit id="validation.error.1556283177">
+      <segment state="final">
+        <source>Password does not match confirmation</source>
+        <target>A jelszó nem egyezik a megerősítéssel</target>
+      </segment>
+    </unit>
+  </file>
+</xliff>

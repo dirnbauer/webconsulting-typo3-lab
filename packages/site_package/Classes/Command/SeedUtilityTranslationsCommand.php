@@ -54,18 +54,21 @@ final class SeedUtilityTranslationsCommand extends Command
         1 => [
             'slugSearch' => '/suche',
             'pageTitleSearch' => 'Suche',
+            'pageDescriptionSearch' => 'Durchsuchen Sie alle Seiten, Meldungen und Skills dieser Website. Die Treffer sind nach Relevanz sortiert und lassen sich nach Inhaltstyp filtern.',
             'pageTitle404' => 'Seite nicht gefunden',
             'pageDescription404' => 'Die angeforderte Seite wurde nicht gefunden. Prüfen Sie die Webadresse oder nutzen Sie einen der Links unten, um fortzufahren.',
         ],
         2 => [
             'slugSearch' => '/search',
             'pageTitleSearch' => '搜索',
+            'pageDescriptionSearch' => '搜索本网站的所有页面、新闻和技能。结果按相关性排序，并可按内容类型筛选。',
             'pageTitle404' => '页面未找到',
             'pageDescription404' => '找不到您请求的页面。请检查网址，或使用下方的链接继续浏览。',
         ],
         3 => [
             'slugSearch' => '/kereses',
             'pageTitleSearch' => 'Keresés',
+            'pageDescriptionSearch' => 'Keressen a webhely összes oldala, híre és skillje között. A találatok relevancia szerint rendezettek, és tartalomtípus szerint szűrhetők.',
             'pageTitle404' => 'Az oldal nem található',
             'pageDescription404' => 'A kért oldal nem található. Ellenőrizze a webcímet, vagy folytassa az alábbi hivatkozások egyikével.',
         ],
@@ -443,7 +446,9 @@ HTML,
     private function seedPageRows(int $lang): void
     {
         $meta = self::LANG_META[$lang];
-        $this->upsertPageTranslation(self::SEARCH_PAGE, $lang, $meta['pageTitleSearch'], $meta['slugSearch']);
+        // The page's own description, not the English one copied from the
+        // source row (the search results and link previews show it).
+        $this->upsertPageTranslation(self::SEARCH_PAGE, $lang, $meta['pageTitleSearch'], $meta['slugSearch'], ['description' => $meta['pageDescriptionSearch']]);
         $this->upsertPageTranslation(
             self::NOTFOUND_PAGE,
             $lang,

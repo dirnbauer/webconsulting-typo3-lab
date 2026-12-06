@@ -1,0 +1,51 @@
+{
+    "version": 1,
+    "site": "desiderio",
+    "root": 505,
+    "language": 0,
+    "languageCode": "en",
+    "generated": "2026-12-06T01:00:00+01:00",
+    "records": [
+        {
+            "table": "pages",
+            "uid": 738,
+            "expect": {
+                "title": "Search",
+                "description": "Search TYPO3Camp Vienna 2026."
+            },
+            "set": {
+                "description": "Search every page, news item and skill on this site. Results are sorted by relevance and can be filtered by content type."
+            },
+            "_context": {
+                "page": 738,
+                "pageTitle": "Search",
+                "element": 738,
+                "type": "pages",
+                "roles": {
+                    "description": "meta"
+                }
+            }
+        },
+        {
+            "table": "pages",
+            "uid": 1030,
+            "expect": {
+                "title": "Find a skill",
+                "description": ""
+            },
+            "set": {
+                "description": "Find an agent skill for TYPO3 by name, task or topic, with its publisher, licence and maintenance and the command that installs it."
+            },
+            "_context": {
+                "page": 1030,
+                "pageTitle": "Find a skill",
+                "element": 1030,
+                "type": "pages",
+                "roles": {
+                    "description": "meta"
+                }
+            }
+        }
+    ],
+    "_note": "QA1 crawl 2026-12-05: meta descriptions of the search page and the skill finder, which had none (the skill finder) or a leftover (\"Search TYPO3Camp Vienna 2026.\") and showed it, or the site's English fallback, on every language. They exist only in the database, not in a seed; the translations come from sitepackage:seed-utility-translations (search) and the memory (qa1-page-meta.json). The Jev example pages got theirs in webcon_jev's JevExampleDefinitions."
+}

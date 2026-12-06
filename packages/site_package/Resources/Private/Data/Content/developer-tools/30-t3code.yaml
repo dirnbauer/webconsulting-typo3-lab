@@ -8,12 +8,12 @@ nav_title: T3 Code
 description:
   en: T3 Code runs the coding agents on your computer in one interface, with worktrees, diffs and approvals from your phone. Install, use with TYPO3, connect a phone.
   de: T3 Code steuert die Coding-Agenten auf Ihrem Rechner in einer Oberfläche, mit Worktrees, Diffs und Freigaben vom Handy. Installation, Einsatz mit TYPO3, Handy verbinden.
-  zh: T3 Code 在一个界面中运行你电脑上的编程智能体，支持 worktree、diff 和手机审批。介绍安装、在 TYPO3 中使用以及连接手机。
+  zh: T3 Code 在一个界面中运行您电脑上的编程智能体，支持 worktree、diff 和手机审批。介绍安装、在 TYPO3 中使用以及连接手机。
   hu: A T3 Code egyetlen felületen futtatja a számítógépén lévő kódoló ágenseket, worktree-kkel, diffekkel és telefonos jóváhagyással. Telepítés, használat TYPO3-mal, telefon csatlakoztatása.
 abstract:
   en: A desktop, web and phone front end for the coding agents you already use.
   de: Eine Desktop-, Web- und Handy-Oberfläche für die Coding-Agenten, die Sie schon nutzen.
-  zh: 为你已经在用的编程智能体提供桌面、网页和手机前端。
+  zh: 为您已经在用的编程智能体提供桌面、网页和手机前端。
   hu: Asztali, webes és telefonos felület a már használt kódoló ágensekhez.
 blocks:
   - id: hero
@@ -27,7 +27,7 @@ blocks:
     text:
       en: One interface for the coding agents installed on your computer. Each task gets its own thread and worktree, you review the diff before anything is committed, and you can approve the next step from your phone.
       de: Eine Oberfläche für die Coding-Agenten auf Ihrem Rechner. Jede Aufgabe bekommt einen eigenen Thread und Worktree, Sie prüfen den Diff, bevor etwas committet wird, und den nächsten Schritt können Sie vom Handy aus freigeben.
-      zh: 为你电脑上已安装的编程智能体提供统一界面。每个任务都有自己的会话和 worktree，提交前先审阅 diff，下一步操作也可以在手机上批准。
+      zh: 为您电脑上已安装的编程智能体提供统一界面。每个任务都有自己的会话和 worktree，提交前先审阅 diff，下一步操作也可以在手机上批准。
       hu: Egyetlen felület a számítógépén telepített kódoló ágensekhez. Minden feladat saját szálat és worktree-t kap, a diffet a commit előtt ellenőrzi, a következő lépést pedig a telefonjáról is jóváhagyhatja.
   - id: thanks
     type: highlight
@@ -40,7 +40,7 @@ blocks:
     html:
       en: '<p>Theo (t3.gg) and the team at T3 Tools build T3 Code and publish its source under the MIT licence. It drives the agent subscriptions you already have and adds what working with several agents needs every day: threads you can follow from any device, a worktree per task and a diff you review before anything is committed. The README says they measure performance and treat a dropped frame as a bug. Thank you, Theo, for building it in the open and keeping it forkable.</p>'
       de: '<p>Theo (t3.gg) und das Team von T3 Tools entwickeln T3 Code und veröffentlichen den Quellcode unter der MIT-Lizenz. Es steuert die Agenten-Abos, die Sie schon haben, und ergänzt, was die tägliche Arbeit mit mehreren Agenten braucht: Threads, denen Sie von jedem Gerät aus folgen, einen Worktree pro Aufgabe und einen Diff, den Sie prüfen, bevor etwas committet wird. Laut README messen sie die Leistung und behandeln einen ausgelassenen Frame als Fehler. Danke, Theo, dass Sie es offen entwickeln und forkbar halten.</p>'
-      zh: <p>Theo（t3.gg）和 T3 Tools 团队开发了 T3 Code，并以 MIT 许可证公开源代码。它使用你已有的智能体订阅，并补上同时使用多个智能体时每天都需要的东西：可在任何设备上跟进的会话、每个任务一个 worktree，以及提交前可审阅的 diff。README 中说他们会测量性能，并把掉帧视为 bug。感谢 Theo 以开放的方式开发它，并让它始终可以被 fork。</p>
+      zh: <p>Theo（t3.gg）和 T3 Tools 团队开发了 T3 Code，并以 MIT 许可证公开源代码。它使用您已有的智能体订阅，并补上同时使用多个智能体时每天都需要的东西：可在任何设备上跟进的会话、每个任务一个 worktree，以及提交前可审阅的 diff。README 中说他们会测量性能，并把掉帧视为 bug。感谢 Theo 以开放的方式开发它，并让它始终可以被 fork。</p>
       hu: '<p>Theo (t3.gg) és a T3 Tools csapata fejleszti a T3 Code-ot, és MIT licenccel teszi közzé a forráskódját. A már meglévő ágens-előfizetéseit használja, és hozzáadja, amire több ágenssel napi munkához szükség van: bármely eszközről követhető szálakat, feladatonként saját worktree-t és egy commit előtt ellenőrzött diffet. A README szerint mérik a teljesítményt, és egy kiesett képkockát is hibának tekintenek. Köszönjük, Theo, hogy nyíltan fejleszti, és forkolhatóan tartja.</p>'
     link: https://github.com/pingdotgg/t3code
     link_text:
@@ -71,10 +71,10 @@ blocks:
         zh: 我们根据 T3 Code 文档绘制的示意图。
         hu: Saját ábránk a T3 Code dokumentációja alapján.
     html:
-      en: '<p>T3 Code is an open-source control plane for coding agents by T3 Tools, Inc., licensed under MIT. It runs the agents installed on your computer and gives them one interface. Its README lists Claude Code, Codex, OpenCode, Grok Build, Antigravity, Kiro, Pi, Muse Code, fx and any ACP agent. It does not resell tokens: it uses the agents you are already signed in to.</p><p>One server on the host computer serves every client: the desktop app, the web app at app.t3.codes and apps for iOS and Android all show the same threads. The current release is 0.1.13 of 26 November 2026; nightly builds of 0.1.14 appear several times a day.</p>'
-      de: '<p>T3 Code ist eine quelloffene Steuerzentrale für Coding-Agenten von T3 Tools, Inc., lizenziert unter MIT. Es führt die auf Ihrem Rechner installierten Agenten aus und gibt ihnen eine gemeinsame Oberfläche. Die README nennt Claude Code, Codex, OpenCode, Grok Build, Antigravity, Kiro, Pi, Muse Code, fx und jeden ACP-Agenten. Es verkauft keine Tokens weiter, sondern nutzt die Agenten, bei denen Sie schon angemeldet sind.</p><p>Ein Server auf dem Host-Rechner bedient alle Clients: Desktop-App, Web-App unter app.t3.codes und Apps für iOS und Android zeigen dieselben Threads. Aktuell ist Version 0.1.13 vom 26. November 2026; Nightly-Builds von 0.1.14 erscheinen mehrmals am Tag.</p>'
-      zh: <p>T3 Code 是 T3 Tools, Inc. 开发的开源编程智能体控制台，采用 MIT 许可证。它运行你电脑上已安装的智能体，并为它们提供统一界面。README 列出了 Claude Code、Codex、OpenCode、Grok Build、Antigravity、Kiro、Pi、Muse Code、fx 以及任何 ACP 智能体。它不转售 token，而是使用你已经登录的智能体。</p><p>主机上的一个服务器为所有客户端服务：桌面应用、app.t3.codes 上的网页应用以及 iOS 和 Android 应用显示的是同一批会话。当前版本是 2026 年 11 月 26 日的 0.1.13；0.1.14 的 nightly 版本每天发布多次。</p>
-      hu: '<p>A T3 Code a T3 Tools, Inc. nyílt forráskódú vezérlőfelülete kódoló ágensekhez, MIT licenccel. A számítógépén telepített ágenseket futtatja, és közös felületet ad nekik. A README a Claude Code-ot, a Codexet, az OpenCode-ot, a Grok Buildet, az Antigravityt, a Kirót, a Pit, a Muse Code-ot, az fx-et és bármely ACP-ágenst sorolja fel. Nem árul tokeneket, hanem azokat az ágenseket használja, amelyekbe már bejelentkezett.</p><p>A gazdagépen futó egyetlen szerver minden klienst kiszolgál: az asztali alkalmazás, az app.t3.codes webes alkalmazás és az iOS- és Android-alkalmazások ugyanazokat a szálakat mutatják. Az aktuális kiadás a 2026. november 26-i 0.1.13; a 0.1.14 nightly buildjei naponta többször megjelennek.</p>'
+      en: '<p>T3 Code is an open-source control plane for coding agents by T3 Tools, Inc., licensed under MIT. It runs the agents installed on your computer and gives them one interface. Its README lists Claude Code, Codex, OpenCode, Grok Build, Antigravity, Kiro, Pi, Muse Code, fx and any ACP agent. It does not resell tokens: it uses the agents you are already signed in to.</p><p>One server on the host computer serves every client: the desktop app, the web app at app.t3.codes and apps for iOS and Android all show the same threads. The current release is 0.1.14 of 5 December 2026; nightly builds of 0.1.15 appear several times a day.</p>'
+      de: '<p>T3 Code ist eine quelloffene Steuerzentrale für Coding-Agenten von T3 Tools, Inc., lizenziert unter MIT. Es führt die auf Ihrem Rechner installierten Agenten aus und gibt ihnen eine gemeinsame Oberfläche. Die README nennt Claude Code, Codex, OpenCode, Grok Build, Antigravity, Kiro, Pi, Muse Code, fx und jeden ACP-Agenten. Es verkauft keine Tokens weiter, sondern nutzt die Agenten, bei denen Sie schon angemeldet sind.</p><p>Ein Server auf dem Host-Rechner bedient alle Clients: Desktop-App, Web-App unter app.t3.codes und Apps für iOS und Android zeigen dieselben Threads. Aktuell ist Version 0.1.14 vom 5. Dezember 2026; Nightly-Builds von 0.1.15 erscheinen mehrmals am Tag.</p>'
+      zh: <p>T3 Code 是 T3 Tools, Inc. 开发的开源编程智能体控制台，采用 MIT 许可证。它运行您电脑上已安装的智能体，并为它们提供统一界面。README 列出了 Claude Code、Codex、OpenCode、Grok Build、Antigravity、Kiro、Pi、Muse Code、fx 以及任何 ACP 智能体。它不转售 token，而是使用您已经登录的智能体。</p><p>主机上的一个服务器为所有客户端服务：桌面应用、app.t3.codes 上的网页应用以及 iOS 和 Android 应用显示的是同一批会话。当前版本是 2026 年 12 月 5 日的 0.1.14；0.1.15 的 nightly 版本每天发布多次。</p>
+      hu: '<p>A T3 Code a T3 Tools, Inc. nyílt forráskódú vezérlőfelülete kódoló ágensekhez, MIT licenccel. A számítógépén telepített ágenseket futtatja, és közös felületet ad nekik. A README a Claude Code-ot, a Codexet, az OpenCode-ot, a Grok Buildet, az Antigravityt, a Kirót, a Pit, a Muse Code-ot, az fx-et és bármely ACP-ágenst sorolja fel. Nem árul tokeneket, hanem azokat az ágenseket használja, amelyekbe már bejelentkezett.</p><p>A gazdagépen futó egyetlen szerver minden klienst kiszolgál: az asztali alkalmazás, az app.t3.codes webes alkalmazás és az iOS- és Android-alkalmazások ugyanazokat a szálakat mutatják. Az aktuális kiadás a 2026. december 5-i 0.1.14; a 0.1.15 nightly buildjei naponta többször megjelennek.</p>'
   - id: install-intro
     type: section
     anchor: install
@@ -140,9 +140,9 @@ blocks:
       hu: TYPO3-projekten dolgozni vele
     text:
       en: '<p>An example from this lab: a change to an extension’s TCA and a fix in a Fluid template, done by two agents at the same time.</p>'
-      de: '<p>Ein Beispiel aus diesem Lab: eine Änderung am TCA einer Extension und eine Korrektur in einem Fluid-Template, von zwei Agenten gleichzeitig erledigt.</p>'
-      zh: <p>本 Lab 中的一个例子：两个智能体同时处理一个扩展的 TCA 修改和一个 Fluid 模板修复。</p>
-      hu: '<p>Egy példa ebből a Labból: egy bővítmény TCA-jának módosítása és egy Fluid-sablon javítása, két ágens egyszerre végzi.</p>'
+      de: '<p>Ein Beispiel aus diesem Labor: eine Änderung am TCA einer Extension und eine Korrektur in einem Fluid-Template, von zwei Agenten gleichzeitig erledigt.</p>'
+      zh: <p>本实验室中的一个例子：两个智能体同时处理一个扩展的 TCA 修改和一个 Fluid 模板修复。</p>
+      hu: '<p>Egy példa ebből a laborból: egy bővítmény TCA-jának módosítása és egy Fluid-sablon javítása, két ágens egyszerre végzi.</p>'
     items:
       - title:
           en: Add the project
@@ -200,12 +200,12 @@ blocks:
         title:
           en: Your own subscriptions
           de: Ihre eigenen Abos
-          zh: 使用你自己的订阅
+          zh: 使用您自己的订阅
           hu: A saját előfizetései
         text:
           en: <p>T3 Code drives the agents you are signed in to and sells no tokens. An agency keeps its existing Claude or Codex plan and its cost control; T3 Code adds no second bill per request.</p>
           de: <p>T3 Code steuert die Agenten, bei denen Sie angemeldet sind, und verkauft keine Tokens. Eine Agentur behält ihren bestehenden Claude- oder Codex-Plan und ihre Kostenkontrolle; T3 Code bringt keine zweite Rechnung pro Anfrage.</p>
-          zh: <p>T3 Code 使用你已登录的智能体，不出售 token。代理公司可以继续使用现有的 Claude 或 Codex 套餐并保持成本控制，T3 Code 不会按请求另外收费。</p>
+          zh: <p>T3 Code 使用您已登录的智能体，不出售 token。代理公司可以继续使用现有的 Claude 或 Codex 套餐并保持成本控制，T3 Code 不会按请求另外收费。</p>
           hu: <p>A T3 Code azokat az ágenseket vezérli, amelyekbe bejelentkezett, és nem árul tokeneket. Egy ügynökség megtartja meglévő Claude- vagy Codex-csomagját és költségkontrollját; a T3 Code nem hoz második számlát kérésenként.</p>
       - icon: users
         title:
@@ -214,10 +214,10 @@ blocks:
           zh: 多个智能体协作同一任务
           hu: Több ágens egy feladaton
         text:
-          en: '<p>Change models in the middle of a thread, or let Claude hand a task to Codex. Example: one agent writes an upgrade wizard for TYPO3 14, a second one reviews it before you do.</p>'
-          de: '<p>Wechseln Sie das Modell mitten im Thread oder lassen Sie Claude eine Aufgabe an Codex übergeben. Beispiel: Ein Agent schreibt einen Upgrade-Wizard für TYPO3 14, ein zweiter prüft ihn, bevor Sie es tun.</p>'
-          zh: <p>会话进行中可切换模型，也可以让 Claude 把任务交给 Codex。例如：一个智能体为 TYPO3 14 编写升级向导，另一个在你之前先审查它。</p>
-          hu: '<p>Cseréljen modellt a szál közben, vagy hagyja, hogy a Claude átadjon egy feladatot a Codexnek. Példa: az egyik ágens TYPO3 14-hez ír frissítési varázslót, a másik átnézi, mielőtt Ön tenné.</p>'
+          en: '<p>Change models in the middle of a thread, or let Claude hand a task to Codex. Example: one agent writes an upgrade wizard for TYPO3 v14, a second one reviews it before you do.</p>'
+          de: '<p>Wechseln Sie das Modell mitten im Thread oder lassen Sie Claude eine Aufgabe an Codex übergeben. Beispiel: Ein Agent schreibt einen Upgrade-Wizard für TYPO3 v14, ein zweiter prüft ihn, bevor Sie es tun.</p>'
+          zh: <p>会话进行中可切换模型，也可以让 Claude 把任务交给 Codex。例如：一个智能体为 TYPO3 v14 编写升级向导，另一个在您之前先审查它。</p>
+          hu: '<p>Cseréljen modellt a szál közben, vagy hagyja, hogy a Claude átadjon egy feladatot a Codexnek. Példa: az egyik ágens TYPO3 v14-hez ír frissítési varázslót, a másik átnézi, mielőtt Ön tenné.</p>'
       - icon: git-branch
         title:
           en: A worktree per thread
@@ -249,7 +249,7 @@ blocks:
         text:
           en: <p>The desktop app can add an SSH host as an environment, install its runtime there and forward ports. Agents then run next to a staging server’s TYPO3 instead of on your laptop.</p>
           de: <p>Die Desktop-App kann einen SSH-Host als Umgebung hinzufügen, dort ihre Laufzeit installieren und Ports weiterleiten. Agenten laufen dann neben dem TYPO3 eines Staging-Servers statt auf Ihrem Laptop.</p>
-          zh: <p>桌面应用可以把 SSH 主机添加为环境，在那里安装运行时并转发端口。这样智能体就运行在预发布服务器的 TYPO3 旁边，而不是你的笔记本上。</p>
+          zh: <p>桌面应用可以把 SSH 主机添加为环境，在那里安装运行时并转发端口。这样智能体就运行在预发布服务器的 TYPO3 旁边，而不是您的笔记本上。</p>
           hu: <p>Az asztali alkalmazás SSH-gazdagépet is felvehet környezetként, telepítheti ott a futtatókörnyezetét, és portokat továbbíthat. Az ágensek így egy tesztszerver TYPO3-ja mellett futnak, nem a laptopján.</p>
       - icon: shield-check
         title:
@@ -260,7 +260,7 @@ blocks:
         text:
           en: <p>The source is MIT licensed. If the project ever goes a direction you do not want, you can keep your own build; the name and logos stay with T3 Tools.</p>
           de: <p>Der Quellcode steht unter der MIT-Lizenz. Geht das Projekt einmal in eine Richtung, die Sie nicht wollen, können Sie Ihren eigenen Build behalten; Name und Logos bleiben bei T3 Tools.</p>
-          zh: <p>源代码采用 MIT 许可证。如果项目将来走向你不希望的方向，你可以维护自己的构建；名称和标志仍归 T3 Tools 所有。</p>
+          zh: <p>源代码采用 MIT 许可证。如果项目将来走向您不希望的方向，您可以维护自己的构建；名称和标志仍归 T3 Tools 所有。</p>
           hu: <p>A forráskód MIT licencű. Ha a projekt egyszer olyan irányba menne, amelyet nem szeretne, megtarthatja saját buildjét; a név és a logók a T3 Toolsnál maradnak.</p>
   - id: phone-intro
     type: section
@@ -301,7 +301,7 @@ blocks:
         text:
           en: <p>Sign in to the same T3 Connect account in the phone app and pick the host’s environment. Your threads appear as on the desktop.</p>
           de: <p>Melden Sie sich in der Handy-App mit demselben T3-Connect-Konto an und wählen Sie die Umgebung des Hosts. Ihre Threads erscheinen wie am Desktop.</p>
-          zh: <p>在手机应用中登录同一个 T3 Connect 账户，并选择主机的环境。你的会话会像在桌面上一样显示。</p>
+          zh: <p>在手机应用中登录同一个 T3 Connect 账户，并选择主机的环境。您的会话会像在桌面上一样显示。</p>
           hu: <p>Jelentkezzen be a telefonos alkalmazásban ugyanazzal a T3 Connect-fiókkal, és válassza ki a gazdagép környezetét. A szálai ugyanúgy megjelennek, mint az asztali gépen.</p>
       - title:
           en: Require approval for new devices
@@ -311,7 +311,7 @@ blocks:
         text:
           en: <p>By default every device signed in to the account can connect. Turn on Require approval for new devices on the host; a new device then shows a short code, valid for 10 minutes, that you approve from a device you already trust.</p>
           de: <p>Standardmäßig kann sich jedes am Konto angemeldete Gerät verbinden. Schalten Sie auf dem Host Require approval for new devices ein; ein neues Gerät zeigt dann einen kurzen Code, 10 Minuten gültig, den Sie von einem bereits vertrauten Gerät freigeben.</p>
-          zh: <p>默认情况下，所有登录该账户的设备都能连接。请在主机上开启 Require approval for new devices；之后新设备会显示一个有效期 10 分钟的短代码，需要你在已信任的设备上批准。</p>
+          zh: <p>默认情况下，所有登录该账户的设备都能连接。请在主机上开启 Require approval for new devices；之后新设备会显示一个有效期 10 分钟的短代码，需要您在已信任的设备上批准。</p>
           hu: <p>Alapértelmezés szerint a fiókba bejelentkezett minden eszköz csatlakozhat. Kapcsolja be a gazdagépen a Require approval for new devices opciót; ekkor az új eszköz egy 10 percig érvényes rövid kódot mutat, amelyet egy már megbízható eszközről hagy jóvá.</p>
   - id: phone-lan
     type: code
@@ -345,7 +345,7 @@ blocks:
     items:
       - title: T3 Code README (pingdotgg/t3code)
         url: https://github.com/pingdotgg/t3code
-      - title: T3 Code releases (0.1.13, 2026-11-26; 0.1.14 nightly, 2026-12-05)
+      - title: T3 Code releases (0.1.14, 2026-12-05; 0.1.15 nightly, 2026-12-05)
         url: https://github.com/pingdotgg/t3code/releases
       - title: 'T3 Code docs: Install T3 Code'
         url: https://github.com/pingdotgg/t3code/blob/main/docs/user/install.md

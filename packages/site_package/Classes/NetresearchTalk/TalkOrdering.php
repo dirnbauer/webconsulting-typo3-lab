@@ -69,12 +69,20 @@ final class TalkOrdering
         return array_values(array_diff(array_column($rows, 'uid'), $wanted));
     }
 
+    /** rowDescription prefixes of the cards seeders add to hub pages. */
+    public const HUB_CARD_MARKERS = ['nrtalk:hub-', 'typewright:connector:ai-link', 'redaktion:hub', 'poppy:hub'];
+
     /**
-     * The element a hub card follows: the last element the films seeder put
-     * on the page (the film's transcript), otherwise the page's first
-     * element. 0 when the card is the only element.
+     * The element a hub card follows. A hub page reads: hero, film, the
+     * page's own groups, then its closing call to action. A card a seeder
+     * adds joins the groups: it follows the last element before the closing
+     * call to action (the last desiderio_cta* element), skipping other added
+     * cards, so two cards keep their own order and a second run moves
+     * nothing. Without a call to action it follows the last element that is
+     * not an added card; without a film or groups, the page's first element.
+     * 0 when the card is the only element.
      *
-     * @param list<array{uid: int, rowDescription: string}> $rows the page's elements in their stored order
+     * @param list<array{uid: int, rowDescription: string, CType?: string}> $rows the page's elements in their stored order
      */
     public static function cardAnchor(array $rows, int $card): int
     {
@@ -82,14 +90,32 @@ final class TalkOrdering
         if ($others === []) {
             return 0;
         }
-        $anchor = $others[0]['uid'];
-        foreach ($others as $row) {
-            if (str_starts_with($row['rowDescription'], 'Seeded by sitepackage:films:seed')) {
-                $anchor = $row['uid'];
+        $end = count($others);
+        for ($index = count($others) - 1; $index >= 0; $index--) {
+            if (str_starts_with((string)($others[$index]['CType'] ?? ''), 'desiderio_cta')) {
+                $end = $index;
+                break;
+            }
+        }
+        for ($index = $end - 1; $index >= 0; $index--) {
+            if (!self::isHubCard($others[$index])) {
+                return $others[$index]['uid'];
             }
         }
 
-        return $anchor;
+        return $others[0]['uid'];
+    }
+
+    /** @param array{uid: int, rowDescription: string, CType?: string} $row */
+    public static function isHubCard(array $row): bool
+    {
+        foreach (self::HUB_CARD_MARKERS as $marker) {
+            if (str_starts_with($row['rowDescription'], $marker)) {
+                return true;
+            }
+        }
+
+        return false;
     }
 
     /**

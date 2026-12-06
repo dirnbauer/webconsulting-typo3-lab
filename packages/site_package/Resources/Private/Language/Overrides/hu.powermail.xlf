@@ -68,5 +68,29 @@
         <target>Ezt a mezőt ne töltse ki.</target>
       </segment>
     </unit>
+    <unit id="disclaimer_mailmessage">
+      <segment state="final">
+        <source>Was this email a mistake and you want to delete your request?</source>
+        <target>Tévedésből kapta ezt az e-mailt, és törölni szeretné a kérését?</target>
+      </segment>
+    </unit>
+    <unit id="disclaimer_mailmessage_link">
+      <segment state="final">
+        <source>Delete all email data.</source>
+        <target>Az összes e-mail-adat törlése.</target>
+      </segment>
+    </unit>
+    <unit id="disclaimer_mail_deleted">
+      <segment state="final">
+        <source>Mail was successfully deleted</source>
+        <target>Az e-mail-adatok törölve</target>
+      </segment>
+    </unit>
+    <unit id="disclaimed_subject">
+      <segment state="final">
+        <source>Email was just disclaimed</source>
+        <target>Egy e-mailt az imént visszavontak</target>
+      </segment>
+    </unit>
   </file>
 </xliff>

@@ -279,9 +279,9 @@ blocks:
   variant: note
   html:
     en: "<p><strong>How these steps came about.</strong> They follow the documentation as it stood on 5 December 2026: the model cards, mlx-vlm, NVIDIA’s DGX Spark guide and the recipe by Mia’s AI Lab. The lab has not run them. Where the sources disagree, the step says so.</p>"
-    de: "<p><strong>Wie diese Schritte entstanden sind.</strong> Sie folgen der Dokumentation mit Stand 5. Dezember 2026: den Model Cards, mlx-vlm, NVIDIAs DGX-Spark-Handbuch und dem Rezept von Mia’s AI Lab. Das Lab hat sie nicht ausgeführt. Wo die Quellen sich widersprechen, sagt der Schritt es.</p>"
-    zh: "<p><strong>这些步骤的来历。</strong>它们依据 2026 年 12 月 5 日的文档：模型卡、mlx-vlm、NVIDIA 的 DGX Spark 指南以及 Mia’s AI Lab 的方案。本 Lab 没有执行过这些步骤。来源之间有出入的地方，步骤中会注明。</p>"
-    hu: "<p><strong>Honnan származnak ezek a lépések.</strong> A 2026. december 5-i dokumentációt követik: a modellkártyákat, az mlx-vlm-et, az NVIDIA DGX Spark-útmutatóját és a Mia’s AI Lab receptjét. A Lab nem futtatta őket. Ahol a források ellentmondanak egymásnak, a lépés jelzi.</p>"
+    de: "<p><strong>Wie diese Schritte entstanden sind.</strong> Sie folgen der Dokumentation mit Stand 5. Dezember 2026: den Model Cards, mlx-vlm, NVIDIAs DGX-Spark-Handbuch und dem Rezept von Mia’s AI Lab. Das Labor hat sie nicht ausgeführt. Wo die Quellen sich widersprechen, sagt der Schritt es.</p>"
+    zh: "<p><strong>这些步骤的来历。</strong>它们依据 2026 年 12 月 5 日的文档：模型卡、mlx-vlm、NVIDIA 的 DGX Spark 指南以及 Mia’s AI Lab 的方案。本实验室没有执行过这些步骤。来源之间有出入的地方，步骤中会注明。</p>"
+    hu: "<p><strong>Honnan származnak ezek a lépések.</strong> A 2026. december 5-i dokumentációt követik: a modellkártyákat, az mlx-vlm-et, az NVIDIA DGX Spark-útmutatóját és a Mia’s AI Lab receptjét. A labor nem futtatta őket. Ahol a források ellentmondanak egymásnak, a lépés jelzi.</p>"
 - id: mac-intro
   type: section
   anchor: install-mac
@@ -319,7 +319,7 @@ blocks:
         python3 --version
         df -h ~</code></pre>
       zh: |-
-        <p>需要 Apple 芯片、macOS 14 或更新版本以及 Python 3.10 或更新版本（MLX 的要求），并为所选版本留出磁盘空间：MXFP4 需 140.3 GB，NVFP4 需 170.8 GB。文件会存入你主目录中的 Hugging Face 缓存。如果 <code>python3 --version</code> 显示的版本较旧，请先安装新版 Python，例如从 python.org 下载。</p><pre><code>sw_vers -productVersion
+        <p>需要 Apple 芯片、macOS 14 或更新版本以及 Python 3.10 或更新版本（MLX 的要求），并为所选版本留出磁盘空间：MXFP4 需 140.3 GB，NVFP4 需 170.8 GB。文件会存入您主目录中的 Hugging Face 缓存。如果 <code>python3 --version</code> 显示的版本较旧，请先安装新版 Python，例如从 python.org 下载。</p><pre><code>sw_vers -productVersion
         python3 --version
         df -h ~</code></pre>
       hu: |-
@@ -379,7 +379,7 @@ blocks:
           -H "Content-Type: application/json" \
           -d '{"model": "mlx-community/Inkling-Small-mxfp4", "messages": [{"role": "user", "content": "Which TYPO3 14 TypoScript object renders a page with Fluid?"}], "max_tokens": 512}'</code></pre><p>Die Zustandsprüfung antwortet mit einem Status und dem geladenen Modell, wie im README. Der zweite Befehl ist das Beispiel aus dem README mit unserer Frage.</p>
       zh: |-
-        <p>mlx-vlm 的服务器只加载一次模型，默认在 8080 端口应答。它默认监听所有网络接口（host 0.0.0.0），因此你网络中的其他机器也能访问。启动它：</p><pre><code>mlx_vlm.server --port 8080 --model mlx-community/Inkling-Small-mxfp4</code></pre><p>在第二个终端中检查状态，然后提一个问题：</p><pre><code>curl http://localhost:8080/health
+        <p>mlx-vlm 的服务器只加载一次模型，默认在 8080 端口应答。它默认监听所有网络接口（host 0.0.0.0），因此您网络中的其他机器也能访问。启动它：</p><pre><code>mlx_vlm.server --port 8080 --model mlx-community/Inkling-Small-mxfp4</code></pre><p>在第二个终端中检查状态，然后提一个问题：</p><pre><code>curl http://localhost:8080/health
         curl -X POST "http://localhost:8080/v1/chat/completions" \
           -H "Content-Type: application/json" \
           -d '{"model": "mlx-community/Inkling-Small-mxfp4", "messages": [{"role": "user", "content": "Which TYPO3 14 TypoScript object renders a page with Fluid?"}], "max_tokens": 512}'</code></pre><p>状态检查会返回状态和已加载的模型，与 README 一致。第二条命令以 README 的示例为基础，换成了我们的问题。</p>
@@ -398,13 +398,13 @@ blocks:
         <p>Tools that speak the OpenAI API use the first address below. For nr-llm in TYPO3, use its adapter custom; from the lab’s DDEV container the Mac answers as host.docker.internal, so nr-llm uses the second address. How to set up both is on the overview page, in “Connect a local model to your tools”.</p><pre><code>http://localhost:8080/v1
         http://host.docker.internal:8080/v1</code></pre>
       de: |-
-        <p>Werkzeuge, die die OpenAI-API sprechen, nutzen die erste Adresse unten. Für nr-llm in TYPO3 nehmen Sie den Adapter custom; aus dem DDEV-Container des Labs antwortet der Mac als host.docker.internal, nr-llm nutzt also die zweite Adresse. Wie Sie beides einrichten, steht auf der Übersichtsseite unter „Ein lokales Modell an Ihre Werkzeuge anbinden“.</p><pre><code>http://localhost:8080/v1
+        <p>Werkzeuge, die die OpenAI-API sprechen, nutzen die erste Adresse unten. Für nr-llm in TYPO3 nehmen Sie den Adapter custom; aus dem DDEV-Container des Labors antwortet der Mac als host.docker.internal, nr-llm nutzt also die zweite Adresse. Wie Sie beides einrichten, steht auf der Übersichtsseite unter „Ein lokales Modell an Ihre Werkzeuge anbinden“.</p><pre><code>http://localhost:8080/v1
         http://host.docker.internal:8080/v1</code></pre>
       zh: |-
-        <p>支持 OpenAI API 的工具使用下方第一个地址。TYPO3 中的 nr-llm 请使用 custom 适配器；在本 Lab 的 DDEV 容器中，Mac 的地址是 host.docker.internal，因此 nr-llm 使用第二个地址。两者的设置方法见概览页的“将本地模型连接到你的工具”。</p><pre><code>http://localhost:8080/v1
+        <p>支持 OpenAI API 的工具使用下方第一个地址。TYPO3 中的 nr-llm 请使用 custom 适配器；在本实验室的 DDEV 容器中，Mac 的地址是 host.docker.internal，因此 nr-llm 使用第二个地址。两者的设置方法见概览页的“将本地模型连接到您的工具”。</p><pre><code>http://localhost:8080/v1
         http://host.docker.internal:8080/v1</code></pre>
       hu: |-
-        <p>Az OpenAI API-t beszélő eszközök az alábbi első címet használják. A TYPO3-beli nr-llm-hez a custom adaptert válassza; a Lab DDEV-konténeréből a Mac host.docker.internal néven érhető el, így az nr-llm a második címet használja. Mindkettő beállítását az áttekintő oldal „Helyi modell csatlakoztatása az eszközeihez” része írja le.</p><pre><code>http://localhost:8080/v1
+        <p>Az OpenAI API-t beszélő eszközök az alábbi első címet használják. A TYPO3-beli nr-llm-hez a custom adaptert válassza; a labor DDEV-konténeréből a Mac host.docker.internal néven érhető el, így az nr-llm a második címet használja. Mindkettő beállítását az áttekintő oldal „Helyi modell csatlakoztatása az eszközeihez” része írja le.</p><pre><code>http://localhost:8080/v1
         http://host.docker.internal:8080/v1</code></pre>
   - title:
       en: Check the memory
@@ -454,7 +454,7 @@ blocks:
   link_text:
     en: 'Local models: connect your tools'
     de: 'Lokale Modelle: Werkzeuge anbinden'
-    zh: 本地模型：连接你的工具
+    zh: 本地模型：连接您的工具
     hu: 'Helyi modellek: eszközök csatlakoztatása'
 - id: mac-help
   type: accordion
@@ -537,7 +537,7 @@ blocks:
   header:
     en: What you need
     de: Was Sie brauchen
-    zh: 你需要准备什么
+    zh: 您需要准备什么
     hu: Amire szüksége van
   html:
     en: "<ul><li><strong>Two DGX Sparks with 128 GB each.</strong> Two 64 GB units have 128 GB together, less than the 170.8 GB build. keys’s README says 128 GB; Mia’s README lists 64 GB, which cannot hold the build.</li><li><strong>One QSFP cable for at least 200 Gb/s.</strong> NVIDIA approves Amphenol NJAAKK-N911 (400 mm) and NJAAKK0006 (0.5 m), and Luxshare LMTQF022-SD-R (400 mm).</li><li><strong>Software versions.</strong> DGX OS 7.6.0 with CUDA 13.0.3 and driver 580.178.04 (NVIDIA’s current release notes); Docker with the NVIDIA runtime; sshfs on both Sparks. keys’s README names DGX OS and CUDA 13. Mia’s README names JetPack 6.2 and L4T instead, which is software for NVIDIA Jetson, not DGX OS.</li><li><strong>Two networks.</strong> The normal Ethernet for SSH and the API (recipe default 10.0.0.1 and 10.0.0.2), and the cable with RoCE (recipe default 10.0.22.1 and 10.0.22.2).</li><li><strong>Disk on the first Spark.</strong> 170.8 GB of weights + 1.8 GB draft model + about 43 GB Docker image ≈ 216 GB. Mia gives 200 GB as the minimum and 500 GB as recommended.</li><li><strong>User names.</strong> NVIDIA’s playbook expects the same user name on both Sparks; the recipe’s script reads the second Spark’s user from WORKER_USER (default mia).</li></ul>"
@@ -552,7 +552,7 @@ blocks:
   text:
     en: <p>The steps of this route:</p><ol><li><a href="t3://page?uid=current#spark-step-1">Connect the cable and check the link</a></li><li><a href="t3://page?uid=current#spark-step-2">Give the cable its own network</a></li><li><a href="t3://page?uid=current#spark-step-3">Set up SSH and SSHFS</a></li><li><a href="t3://page?uid=current#spark-step-4">Download the weights on the first Spark</a></li><li><a href="t3://page?uid=current#spark-step-5">Get the recipe and match its settings</a></li><li><a href="t3://page?uid=current#spark-step-6">Start both Sparks from the first one</a></li><li><a href="t3://page?uid=current#spark-step-7">Check that it answers</a></li><li><a href="t3://page?uid=current#spark-step-8">Connect your tools</a></li><li><a href="t3://page?uid=current#spark-step-9">Stop it</a></li></ol>
     de: <p>Die Schritte dieses Wegs:</p><ol><li><a href="t3://page?uid=current#spark-step-1">Kabel stecken und Verbindung prüfen</a></li><li><a href="t3://page?uid=current#spark-step-2">Dem Kabel ein eigenes Netz geben</a></li><li><a href="t3://page?uid=current#spark-step-3">SSH und SSHFS einrichten</a></li><li><a href="t3://page?uid=current#spark-step-4">Die Gewichte auf den ersten Spark laden</a></li><li><a href="t3://page?uid=current#spark-step-5">Das Rezept holen und seine Einstellungen anpassen</a></li><li><a href="t3://page?uid=current#spark-step-6">Beide Spark vom ersten aus starten</a></li><li><a href="t3://page?uid=current#spark-step-7">Prüfen, dass es antwortet</a></li><li><a href="t3://page?uid=current#spark-step-8">Ihre Werkzeuge anbinden</a></li><li><a href="t3://page?uid=current#spark-step-9">Beenden</a></li></ol>
-    zh: <p>此方式的步骤：</p><ol><li><a href="t3://page?uid=current#spark-step-1">连接线缆并检查链路</a></li><li><a href="t3://page?uid=current#spark-step-2">为线缆配置独立网络</a></li><li><a href="t3://page?uid=current#spark-step-3">配置 SSH 和 SSHFS</a></li><li><a href="t3://page?uid=current#spark-step-4">在第一台 Spark 上下载权重</a></li><li><a href="t3://page?uid=current#spark-step-5">获取方案并调整设置</a></li><li><a href="t3://page?uid=current#spark-step-6">从第一台启动两台 Spark</a></li><li><a href="t3://page?uid=current#spark-step-7">检查是否应答</a></li><li><a href="t3://page?uid=current#spark-step-8">连接你的工具</a></li><li><a href="t3://page?uid=current#spark-step-9">停止</a></li></ol>
+    zh: <p>此方式的步骤：</p><ol><li><a href="t3://page?uid=current#spark-step-1">连接线缆并检查链路</a></li><li><a href="t3://page?uid=current#spark-step-2">为线缆配置独立网络</a></li><li><a href="t3://page?uid=current#spark-step-3">配置 SSH 和 SSHFS</a></li><li><a href="t3://page?uid=current#spark-step-4">在第一台 Spark 上下载权重</a></li><li><a href="t3://page?uid=current#spark-step-5">获取方案并调整设置</a></li><li><a href="t3://page?uid=current#spark-step-6">从第一台启动两台 Spark</a></li><li><a href="t3://page?uid=current#spark-step-7">检查是否应答</a></li><li><a href="t3://page?uid=current#spark-step-8">连接您的工具</a></li><li><a href="t3://page?uid=current#spark-step-9">停止</a></li></ol>
     hu: <p>Az út lépései:</p><ol><li><a href="t3://page?uid=current#spark-step-1">A kábel csatlakoztatása és a kapcsolat ellenőrzése</a></li><li><a href="t3://page?uid=current#spark-step-2">Saját hálózat a kábelnek</a></li><li><a href="t3://page?uid=current#spark-step-3">Az SSH és az SSHFS beállítása</a></li><li><a href="t3://page?uid=current#spark-step-4">A súlyok letöltése az első Sparkra</a></li><li><a href="t3://page?uid=current#spark-step-5">A recept letöltése és beállításainak igazítása</a></li><li><a href="t3://page?uid=current#spark-step-6">Mindkét Spark indítása az elsőről</a></li><li><a href="t3://page?uid=current#spark-step-7">A válasz ellenőrzése</a></li><li><a href="t3://page?uid=current#spark-step-8">Az eszközei csatlakoztatása</a></li><li><a href="t3://page?uid=current#spark-step-9">Leállítás</a></li></ol>
   items:
   - title:
@@ -650,7 +650,7 @@ blocks:
         ssh-copy-id -i ~/.ssh/id_ed25519_shared.pub mia@10.0.0.2
         ssh mia@10.0.0.2 "cat ~/.ssh/id_ed25519_shared.pub &gt;&gt; ~/.ssh/authorized_keys"</code></pre><p>Installieren Sie sshfs auf beiden Spark (<code>apt install sshfs</code>, als root) und erlauben Sie auf dem zweiten anderen Benutzern FUSE-Mounts; das Startskript erledigt das auch selbst:</p><pre><code>sudo sh -c 'grep -q user_allow_other /etc/fuse.conf || echo user_allow_other &gt;&gt; /etc/fuse.conf'</code></pre>
       zh: |-
-        <p>第一台 Spark 通过共享密钥用 SSH 控制第二台。以下是方案中的命令；请把 mia@10.0.0.2 换成你的用户名和第二台 Spark 的地址：</p><pre><code>ssh-keygen -t ed25519 -f ~/.ssh/id_ed25519_shared -N ""
+        <p>第一台 Spark 通过共享密钥用 SSH 控制第二台。以下是方案中的命令；请把 mia@10.0.0.2 换成您的用户名和第二台 Spark 的地址：</p><pre><code>ssh-keygen -t ed25519 -f ~/.ssh/id_ed25519_shared -N ""
         ssh-copy-id -i ~/.ssh/id_ed25519_shared.pub mia@10.0.0.2
         ssh mia@10.0.0.2 "cat ~/.ssh/id_ed25519_shared.pub &gt;&gt; ~/.ssh/authorized_keys"</code></pre><p>在两台 Spark 上安装 sshfs（以 root 身份运行 <code>apt install sshfs</code>），并在第二台上允许其他用户使用 FUSE 挂载；启动脚本也会自动完成这一步：</p><pre><code>sudo sh -c 'grep -q user_allow_other /etc/fuse.conf || echo user_allow_other &gt;&gt; /etc/fuse.conf'</code></pre>
       hu: |-
@@ -736,12 +736,12 @@ blocks:
   - title:
       en: Connect your tools
       de: Ihre Werkzeuge anbinden
-      zh: 连接你的工具
+      zh: 连接您的工具
       hu: Az eszközei csatlakoztatása
     text:
       en: "<p>The endpoint is the address below, the model name inkling-small. For nr-llm in TYPO3 use the adapter custom with this address. More on the overview page, in “Connect a local model to your tools”.</p><pre><code>http://10.0.0.1:8888/v1</code></pre>"
       de: "<p>Der Endpunkt ist die Adresse unten, der Modellname inkling-small. Für nr-llm in TYPO3 nehmen Sie den Adapter custom mit dieser Adresse. Mehr auf der Übersichtsseite unter „Ein lokales Modell an Ihre Werkzeuge anbinden“.</p><pre><code>http://10.0.0.1:8888/v1</code></pre>"
-      zh: "<p>端点为下方地址，模型名称为 inkling-small。TYPO3 中的 nr-llm 请用 custom 适配器并填入此地址。更多内容见概览页的“将本地模型连接到你的工具”。</p><pre><code>http://10.0.0.1:8888/v1</code></pre>"
+      zh: "<p>端点为下方地址，模型名称为 inkling-small。TYPO3 中的 nr-llm 请用 custom 适配器并填入此地址。更多内容见概览页的“将本地模型连接到您的工具”。</p><pre><code>http://10.0.0.1:8888/v1</code></pre>"
       hu: "<p>A végpont az alábbi cím, a modell neve inkling-small. A TYPO3-beli nr-llm-hez a custom adaptert használja ezzel a címmel. Bővebben az áttekintő oldal „Helyi modell csatlakoztatása az eszközeihez” részében.</p><pre><code>http://10.0.0.1:8888/v1</code></pre>"
   - title:
       en: Stop it
@@ -773,7 +773,7 @@ blocks:
   link_text:
     en: 'Local models: connect your tools'
     de: 'Lokale Modelle: Werkzeuge anbinden'
-    zh: 本地模型：连接你的工具
+    zh: 本地模型：连接您的工具
     hu: 'Helyi modellek: eszközök csatlakoztatása'
 - id: spark-help
   type: accordion
@@ -845,9 +845,9 @@ blocks:
     hu: Mások által közzétett sebességek
   text:
     en: These are their measurements. The lab has not run Inkling Small.
-    de: Das sind deren Messungen. Das Lab hat Inkling Small nicht betrieben.
-    zh: 以下是他人的测量结果。本 Lab 没有运行过 Inkling Small。
-    hu: Ezek az ő méréseik. A Lab nem futtatta az Inkling Smallt.
+    de: Das sind deren Messungen. Das Labor hat Inkling Small nicht betrieben.
+    zh: 以下是他人的测量结果。本实验室没有运行过 Inkling Small。
+    hu: Ezek az ő méréseik. A labor nem futtatta az Inkling Smallt.
 - id: speeds
   type: table
   columns:
@@ -979,9 +979,9 @@ blocks:
   variant: note
   html:
     en: "<p><strong>Not measured.</strong> The lab has not run Inkling Small, so there is no result on TYPO3 work. Thinking Machines reports 80.2% on SWE-bench Verified with a bash-only harness; that is the vendor’s own figure on general code, not TYPO3.</p>"
-    de: "<p><strong>Nicht gemessen.</strong> Das Lab hat Inkling Small nicht betrieben, daher gibt es kein Ergebnis zu TYPO3-Arbeit. Thinking Machines nennt 80,2 % bei SWE-bench Verified mit einer reinen Bash-Umgebung; das ist die eigene Angabe des Herstellers zu allgemeinem Code, nicht zu TYPO3.</p>"
-    zh: "<p><strong>未测量。</strong>本 Lab 没有运行过 Inkling Small，因此没有 TYPO3 工作的结果。Thinking Machines 报告其在仅用 bash 的测试框架下 SWE-bench Verified 得分 80.2%；这是厂商自己针对通用代码的数据，并非 TYPO3。</p>"
-    hu: "<p><strong>Nem mértük.</strong> A Lab nem futtatta az Inkling Smallt, így TYPO3-munkára nincs eredmény. A Thinking Machines 80,2%-ot közöl a SWE-bench Verifieden, csak bash-t használó környezettel; ez a gyártó saját adata általános kódra, nem TYPO3-ra.</p>"
+    de: "<p><strong>Nicht gemessen.</strong> Das Labor hat Inkling Small nicht betrieben, daher gibt es kein Ergebnis zu TYPO3-Arbeit. Thinking Machines nennt 80,2 % bei SWE-bench Verified mit einer reinen Bash-Umgebung; das ist die eigene Angabe des Herstellers zu allgemeinem Code, nicht zu TYPO3.</p>"
+    zh: "<p><strong>未测量。</strong>本实验室没有运行过 Inkling Small，因此没有 TYPO3 工作的结果。Thinking Machines 报告其在仅用 bash 的测试框架下 SWE-bench Verified 得分 80.2%；这是厂商自己针对通用代码的数据，并非 TYPO3。</p>"
+    hu: "<p><strong>Nem mértük.</strong> A labor nem futtatta az Inkling Smallt, így TYPO3-munkára nincs eredmény. A Thinking Machines 80,2%-ot közöl a SWE-bench Verifieden, csak bash-t használó környezettel; ez a gyártó saját adata általános kódra, nem TYPO3-ra.</p>"
 - id: limits-intro
   type: section
   anchor: limits

@@ -397,13 +397,13 @@ final class SeedNetresearchTalkCommand extends Command
     /**
      * Default-language elements of the main column, in their stored order.
      *
-     * @return list<array{uid: int, rowDescription: string}>
+     * @return list<array{uid: int, rowDescription: string, CType: string}>
      */
     private function elementRows(int $page): array
     {
         $queryBuilder = $this->pool->getQueryBuilderForTable('tt_content');
         $queryBuilder->getRestrictions()->removeAll();
-        $result = $queryBuilder->select('uid', 'rowDescription')->from('tt_content')->where(
+        $result = $queryBuilder->select('uid', 'rowDescription', 'CType')->from('tt_content')->where(
             $queryBuilder->expr()->eq('pid', $queryBuilder->createNamedParameter($page, Connection::PARAM_INT)),
             $queryBuilder->expr()->eq('colPos', 0),
             $queryBuilder->expr()->eq('sys_language_uid', 0),
@@ -412,7 +412,7 @@ final class SeedNetresearchTalkCommand extends Command
         )->orderBy('sorting')->executeQuery();
         $rows = [];
         foreach ($result->fetchAllAssociative() as $row) {
-            $rows[] = ['uid' => (int)self::text($row['uid'] ?? 0), 'rowDescription' => self::text($row['rowDescription'] ?? '')];
+            $rows[] = ['uid' => (int)self::text($row['uid'] ?? 0), 'rowDescription' => self::text($row['rowDescription'] ?? ''), 'CType' => self::text($row['CType'] ?? '')];
         }
 
         return $rows;

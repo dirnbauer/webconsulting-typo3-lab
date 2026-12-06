@@ -629,7 +629,10 @@ final class SeedFilmsCommand extends Command
         $paths = is_array($path) ? $path : [$path];
         $hashes = array_map(static fn(string $file): string => (string)sha1_file($file), $paths);
         $existing = $this->references($uid, $field);
+        // Names count too: the caption track's language is read from its name
+        // (film.en.vtt), and a renamed copy (film.de_01.vtt) played as English.
         if (array_column($existing, 'sha1') === $hashes
+            && array_column($existing, 'name') === array_map('basename', $paths)
             && array_all($existing, static fn(array $reference): bool =>
                 $reference['alternative'] === ($texts['alternative'] ?? '')
                 && $reference['title'] === ($texts['title'] ?? '')
@@ -708,16 +711,25 @@ final class SeedFilmsCommand extends Command
         }
         $folderPath = '/' . self::FOLDER . '/' . $film . '/';
         $folder = $storage->hasFolder($folderPath) ? $storage->getFolder($folderPath) : $storage->createFolder(self::FOLDER . '/' . $film);
-        foreach ($folder->getFiles() as $candidate) {
-            if ($candidate->getSha1() === $sha1) {
-                return $candidate;
-            }
+        $name = basename($path);
+        // The file of the fixture's own name first. Changed (a corrected caption
+        // track keeps its name), it is replaced in place: added with RENAME it
+        // became film.de_01.vtt, and the player reads the language from the
+        // name (QA crawl of 2026-12-05: four "English" tracks on 21 films).
+        $named = $folder->hasFile($name) ? $storage->getFileInFolder($name, $folder) : null;
+        if ($named instanceof File && $named->getSha1() === $sha1) {
+            return $named;
         }
         // A copy, so the fixture in the package is never moved.
         $temporary = GeneralUtility::tempnam('site-film-');
         try {
             copy($path, $temporary);
-            $file = $storage->addFile($temporary, $folder, basename($path), DuplicationBehavior::RENAME, false);
+            if ($named instanceof File) {
+                $storage->replaceFile($named, $temporary);
+                $file = $named;
+            } else {
+                $file = $storage->addFile($temporary, $folder, $name, DuplicationBehavior::RENAME, false);
+            }
         } finally {
             GeneralUtility::unlink_tempfile($temporary);
         }
@@ -851,13 +863,13 @@ final class SeedFilmsCommand extends Command
     }
 
     /**
-     * @return list<array{uid: int, sha1: string, alternative: string, title: string, autoplay: int}>
+     * @return list<array{uid: int, sha1: string, name: string, alternative: string, title: string, autoplay: int}>
      */
     private function references(int $uid, string $field): array
     {
         $queryBuilder = $this->queryBuilder('sys_file_reference');
         $rows = $queryBuilder
-            ->select('r.uid', 'r.alternative', 'r.title', 'r.autoplay', 'f.sha1')
+            ->select('r.uid', 'r.alternative', 'r.title', 'r.autoplay', 'f.sha1', 'f.name')
             ->from('sys_file_reference', 'r')
             ->leftJoin('r', 'sys_file', 'f', $queryBuilder->expr()->eq('f.uid', $queryBuilder->quoteIdentifier('r.uid_local')))
             ->where(
@@ -875,6 +887,7 @@ final class SeedFilmsCommand extends Command
         return array_map(static fn(array $row): array => [
             'uid' => (int)$row['uid'],
             'sha1' => (string)$row['sha1'],
+            'name' => (string)$row['name'],
             'alternative' => (string)$row['alternative'],
             'title' => (string)$row['title'],
             'autoplay' => (int)$row['autoplay'],

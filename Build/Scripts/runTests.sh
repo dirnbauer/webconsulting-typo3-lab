@@ -73,7 +73,8 @@ case "${SUITE}" in
         if [[ "${SUITE}" == "functionalRehearsal" ]]; then
             vendor/bin/phpunit --configuration=Build/FunctionalTests.xml --group=rehearsal || status=$?
         else
-            vendor/bin/phpunit --configuration=Build/FunctionalTests.xml || status=$?
+            # FUNCTIONAL_FILTER=<pattern> runs only the matching tests (phpunit --filter).
+            vendor/bin/phpunit --configuration=Build/FunctionalTests.xml ${FUNCTIONAL_FILTER:+--filter="${FUNCTIONAL_FILTER}"} || status=$?
         fi
         # The framework keeps one database per test class; drop this run's.
         if command -v mysql >/dev/null 2>&1; then
