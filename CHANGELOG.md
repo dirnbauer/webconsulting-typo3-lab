@@ -4,6 +4,24 @@ All notable changes to Webconsulting TYPO3 Lab are documented in this file.
 
 ## Unreleased
 
+### Secrets live in Coolify; the local lab reads them from there — 2026-12-06
+
+- `config/system/secrets-from-environment.php`, required by production's
+  `additional.coolify.php` and by the local `additional.php` (now copied from
+  the tracked `additional.php.example`), sets the WorkOS keys from the
+  environment and leaves `settings.php` in charge when a variable is unset.
+- `Build/Scripts/pull-secrets-from-production.sh` copies the allow-listed
+  WorkOS variables from production's web container into
+  `.ddev/config.secrets.local.yaml` (0600, git-ignored); `--check` compares
+  both sides by SHA-256. It never prints a value.
+- `Build/Scripts/check-published-secrets.sh` tells whether production or the
+  local lab still uses a value that was published in Git history, against
+  fingerprints in `Build/Scripts/lib/published-secret-fingerprints.tsv`.
+- `Build/Scripts/rotate-install-tool-password.sh` sets a new local install
+  tool password without showing it.
+- Inventory and rotation steps: `docs/coolify-deployment.md`, "Secrets: where
+  they live".
+
 ### Rich text looks the same in the editors as on the page — 2026-12-05
 
 - Visual Editor and backend form show rich text as the published page does

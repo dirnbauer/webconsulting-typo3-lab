@@ -53,6 +53,9 @@ git clone --depth 1 "$REPO" "$target"
 cd "$target"
 
 cp config/system/settings.php.example config/system/settings.php
+# Before the first `ddev start`, or DDEV writes its own additional.php without
+# the line that reads the WorkOS keys from the environment.
+cp config/system/additional.php.example config/system/additional.php
 
 echo "==> downloading the snapshot pair"
 if [ -z "${LAB_USER:-}" ]; then

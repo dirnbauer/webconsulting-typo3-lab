@@ -43,6 +43,7 @@ file of this repository, an `auth.json` or GitHub; Composer gets it through
 git clone https://github.com/dirnbauer/webconsulting-typo3-lab.git
 cd webconsulting-typo3-lab
 cp config/system/settings.php.example config/system/settings.php
+cp config/system/additional.php.example config/system/additional.php
 
 ddev start
 export COMPOSER_AUTH="{\"http-basic\":{\"in2code.repo.packagist.com\":{\"username\":\"token\",\"password\":\"$(tr -d '\r\n' < ~/.config/in2code/eap-packagist-token)\"}}}"
@@ -56,7 +57,7 @@ ddev import-db --file=dump.sql.gz
 ddev import-files --source=.tarballs/fileadmin.tar.gz
 
 ddev typo3 extension:setup
-ddev typo3 install:password:set --no-interaction   # prints this install's Install Tool password once
+Build/Scripts/rotate-install-tool-password.sh   # this install's Install Tool password, into a 0600 file under .tarballs/
 ddev vite build
 ddev typo3 cache:flush
 ddev typo3 sitepackage:configure-ai-examples   # nr-llm models (needs an OpenAI key in nr-vault)

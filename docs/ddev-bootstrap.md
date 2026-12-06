@@ -20,17 +20,31 @@ After cloning the repository and obtaining both artifacts:
 
 ```bash
 cp config/system/settings.php.example config/system/settings.php
+cp config/system/additional.php.example config/system/additional.php
 ddev start
 ddev composer install
 ddev npm ci
 ddev import-db --file=dump.sql.gz
 ddev import-files --source=.tarballs/fileadmin.tar.gz
 ddev typo3 extension:setup
-ddev typo3 install:password:set --no-interaction   # prints this install's Install Tool password once
+Build/Scripts/rotate-install-tool-password.sh   # this install's Install Tool password, into a 0600 file under .tarballs/
 ddev vite build
 ddev typo3 cache:flush
 ddev exec Build/Scripts/runTests.sh -s ci -p 8.5
 ```
+
+`additional.php` is copied before the first `ddev start`: DDEV would otherwise
+write its own, and that one lacks the last line, which reads the WorkOS keys
+from the environment the way production does. With access to production
+(`TYPO3_LAB_REMOTE_HOST`), give the lab the same WorkOS keys:
+
+```bash
+Build/Scripts/pull-secrets-from-production.sh   # writes .ddev/config.secrets.local.yaml (0600, git-ignored)
+ddev restart
+```
+
+Without it the lab boots all the same; only the WorkOS sign-in stays inactive.
+Where every secret lives: [Coolify deployment](coolify-deployment.md#secrets-where-they-live).
 
 Open `https://webconsulting-typo3-lab.ddev.site/typo3/`. The supplied local demo
 account is `admin` / `Demo123*`. PHP 8.5, Node.js 26.12.1 and the DDEV services are
@@ -99,7 +113,8 @@ ddev exec php --ri session
 
 ## Credentials and encrypted data
 
-`config/system/settings.php` and `.ddev/config.local.yaml` remain local. A
+`config/system/settings.php`, `config/system/additional.php`,
+`.ddev/config.local.yaml` and `.ddev/config.secrets.local.yaml` remain local. A
 clone used with new credentials must receive its own TYPO3 encryption key:
 
 ```bash

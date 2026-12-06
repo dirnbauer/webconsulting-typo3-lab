@@ -1,6 +1,9 @@
 .DS_Store
 ._*
 .ddev/config.local.yaml
+# Secrets the local lab gets from production (Build/Scripts/pull-secrets-from-production.sh),
+# and any other local DDEV override in DDEV's config.*.local.yaml naming.
+/.ddev/config.*.local.yaml
 .idea
 nbproject
 /var/*

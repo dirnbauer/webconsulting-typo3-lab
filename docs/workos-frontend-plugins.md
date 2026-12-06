@@ -43,14 +43,22 @@ The committed defaults in `config/system/settings.php.example` use:
 | `frontendLoginPath` | `/workos-auth/frontend/login` |
 | `frontendLogoutPath` | `/workos-auth/frontend/logout` |
 
-Put secrets in ignored local configuration. One DDEV option is
-`.ddev/config.local.yaml`:
+The three secrets live in Coolify. `config/system/secrets-from-environment.php`
+reads them from the environment on production and in DDEV, and the local lab
+gets them from production:
+
+```bash
+Build/Scripts/pull-secrets-from-production.sh   # writes .ddev/config.secrets.local.yaml (0600, git-ignored)
+ddev restart
+Build/Scripts/pull-secrets-from-production.sh --check
+```
+
+See [Coolify deployment](coolify-deployment.md#secrets-where-they-live) for the
+inventory and how to rotate them. The two seeder values are not secret; put them
+in the ignored `.ddev/config.local.yaml`:
 
 ```yaml
 web_environment:
-  - TYPO3_WORKOS_API_KEY=sk_test_replace_me
-  - TYPO3_WORKOS_CLIENT_ID=client_replace_me
-  - TYPO3_WORKOS_COOKIE_PASSWORD=replace_with_a_long_random_secret
   - TYPO3_WORKOS_FRONTEND_STORAGE_PID=replace_with_the_seeded_storage_uid
   - TYPO3_WORKOS_FRONTEND_DEFAULT_GROUP_UIDS=replace_with_the_seeded_group_uid
 ```
