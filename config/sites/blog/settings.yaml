@@ -13,6 +13,9 @@ plugin:
       # by default).
       comments:
         respectPostLanguageId: 1
+        # Comments wait for approval (EXT:blog's default, 0, published them at
+        # once). Approve or delete them in the backend list of the blog folder.
+        moderation: 1
 desiderio:
   shadcn:
     preset: b6G5977cw

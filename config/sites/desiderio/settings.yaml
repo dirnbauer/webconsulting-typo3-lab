@@ -24,6 +24,8 @@ plugin.tx_blog.settings.storagePid: 987
 plugin.tx_blog.settings.categoryUid: 994
 plugin.tx_blog.settings.tagUid: 995
 plugin.tx_blog.settings.lists.pagination.itemsPerPage: 6
+# Comments wait for approval (EXT:blog's default, 0, published them at once).
+plugin.tx_blog.settings.comments.moderation: 1
 
 # AI transparency notice above the footer (EU AI Act, Art. 50): the hero photos,
 # the portraits of the demo cast and the translations are made with AI.
