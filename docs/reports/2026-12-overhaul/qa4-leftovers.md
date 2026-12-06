@@ -324,6 +324,94 @@ news item in en, de, zh, hu.
 - Nothing committed; the owner decides what goes into which branch of the four repositories (lab, Desiderio
   `overhaul/2026-12`, Astryx `fixes-2026-12`, templates `licence-2026-12`).
 
+## Round 2 (2026-12-06)
+
+Uncommitted, in the same four repositories. Logs are in `~/lab-backups/2026-12-06/qa4/round2/`.
+
+1. **The styleguide seed keeps film elements.** `DesiderioContentCleaner` leaves alone elements whose description
+   says "Seeded by <another seeder>:" (`isOwnedByAnotherSeeder`). It also leaves their collection rows. It records
+   where those elements stood among the seeded ones and, after the reseed, puts them back in that place
+   (`restoreForeignElementPositions`). Tests: `DesiderioContentCleanerTest` (3).
+   Proof: a one-page seed of `/content-types/navigation-wayfinding` (page 670). The film (242135) and its transcript
+   (242136) stay between the header (128) and the announcement bar (256), at 170 and 212. The film seeder's dry
+   run afterwards: 0 changes.
+2. **Nothing is drawn noticeably larger than its file.** The `tpl:image.drawLimit` ViewHelper builds on
+   `CoverGeometry::drawLimitStyle`. Every Picture atom (all 10 themes) gets `max-inline-size`/`max-block-size` at the
+   file size and is centred. A full-bleed slot (`bleed`, or a viewport box) may be drawn up to 1.3× and is offered the
+   original as its largest candidate. This exception and its reason (upstream ships no larger sources) are in
+   `Documentation/Developer/AddingATemplate.md`. Quell's page photo is now limited to its 1,200 px file; its hero
+   keeps the 1.06 zoom inside the limit.
+   Probe at 390@2x / 1,280 / 1,920 / 2,560 px:
+   - pages over the limit (more than 1.3×, or more than 1.15× outside a bleed): 21 → 0 at 1,920 px, 87 → 0 at 2,560 px;
+   - distorted images: 0;
+   - bleed slots between 1.15× and 1.3× (the allowed exception): 55 pages at 1,920 px, 69 at 2,560 px.
+3. **Element library previews link to the site.** `LibraryElementUpserter` runs `DemoLinkMap::resolve`: a
+   placeholder link becomes `t3://page?uid=` of the matching page in that site, or plain text if the site has no
+   such page. Library seeds for sites 505, 740, 933 and 1290: 0 failed. Result: 2,077 previews, 0 placeholder links.
+4. **Small ones.**
+   - Stacked-bar legend: the heading is no longer clipped at 390 px.
+   - Company-culture picture: cropped 520×390 with a density srcset, now 0.92× on a 2× screen.
+   - Blog card: `sizes` now ×1.2, the Atlas card draws at 0.62×.
+   - `desiderioSeoDefaultDescription` per language entry (en/de/zh/hu, Desiderio and MTUG sites), read first by
+     `SeoMeta`.
+   - The PHPStan finding in `FormRendererRecordTest` is fixed.
+   - Fernlow's badge and Quell's banner link take their names from visible or screen-reader text instead of an
+     `aria-label` (`LinkNamesMatchVisibleTextTest`). axe: 0 label mismatches.
+5. **The lab's database cleanup** (`ddev lab-db-cleanup`, default steps; snapshots `qa4-cleanup-before-20261206`
+   plus the wrapper's own):
+   - Start: 537,896 rows, 657.25 MB.
+   - Run 1:
+     - diffsource emptied 21,367 rows (142.66 MB);
+     - rebuild and reclaim ran: 396.03 MB;
+     - step a removed nothing (see below).
+   - Run 2: step a removed 12,505 rows:
+
+     | Table | Rows removed |
+     | --- | ---: |
+     | tt_content | 11,224 |
+     | sys_file_reference | 312 |
+     | news | 111 |
+     | Powermail answer | 352 |
+     | Powermail field | 354 |
+     | Powermail form | 36 |
+     | Powermail mail | 48 |
+     | Powermail page | 66 |
+     | blog comment | 1 |
+     | be_sessions | 1 |
+
+     Database at 367.64 MB.
+   - Run 3: rebuild and reclaim only, 61 stale index rows.
+   - Run 4: 2 expired frontend sessions.
+   - End: 462,419 rows, 354.14 MB. The last dry run reports "Nothing left to do".
+   - The orphaned "62": feature_stats_items 26416–26419 were versions in workspace 4 whose originals and parent no
+     longer exist. They were discarded through DataHandler; 0 rows remain.
+   - Fifty pages across all sites, compared before and after: 10 differ. All of them are in random tag clouds and the
+     countdown, and a control run of two passes without a cleanup differs on 9 pages in the same places. Nothing
+     visible changed.
+   - Three incidents:
+     - **Run 1 left the deleted rows in place.** My discard script called `BE_USER->setWorkspace(4)`, which is stored
+       on `_cli_`. The cleanup's DataHandler then worked in workspace 4 and left all 12,517 rows in place (9
+       problems, exit 1). No workspace rows were left behind. I reset `_cli_` to workspace 0 and ran it again.
+     - **Files removed by another process.** During run 2, 56 `sys_file` rows (and their metadata) under
+       `fileadmin/films/` were removed by another process (the cleanup never removes `sys_file`). That is why run 3
+       was needed.
+     - **The Desiderio vendor link had been replaced.** Before the round, `vendor/webconsulting/desiderio` had been
+       replaced at 05:17 by a v4.39.0 release copy (not by me), so the lab ran old Desiderio code. The copy is now in
+       `var/qa4/desiderio-vendor-copy-0517`, and the symlink to `packages/desiderio` is restored.
+6. **Suites and checks.**
+
+   | Suite | Result |
+   | --- | --- |
+   | lab | 590 OK |
+   | Desiderio | 1,598 OK |
+   | Astryx | 61 OK |
+   | templates | 268 OK |
+   | JS | 106/106 |
+   | contrast audit | 0 failures |
+   | PHPStan (Desiderio and templates) | clean |
+   | gap check (Desiderio de/zh/hu, Astryx de) | 0 missing |
+   | `films:seed --dry-run` | 0 changes |
+
 ## Method
 
 - Image probe `probe2.mjs` (scratch, Playwright from the lab's `node_modules`, lab host only): every visible image at
