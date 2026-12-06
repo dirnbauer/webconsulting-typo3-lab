@@ -198,5 +198,39 @@ changed three things:
 - Reseeded, translated (0 missing), page caches flushed; the Qwen page in four languages shows eight sources read on
   6 December, no title with a second date, and the same two mentions of the 23.5 run in each language.
 
-Still to do after this review: the film's picture of the speed table shows the two combined rows, as captured before
-the split (same figures, other layout), and the two replaced film files may still lie unreferenced in `fileadmin`.
+**Done after this review (2026-12-06, 09:40 to 10:10, after the whole-lab Solr reindex had finished):**
+
+- **The speed-table picture captured again** with the same script (`qwen-shots-20261206.mjs`: columns Hardware, Build
+  and Result, cells wrapped at 958 CSS px, 3 device px). It now holds ten rows (2874 × 2061 instead of 1671 px). The
+  Result column no longer carries the dates: they are in the Date column, which the picture leaves out, so the two
+  507-token rows and the two 3,943-token rows read alike except for their figures. The other two pictures captured
+  today (numbers band and machine table) came out byte-identical and stayed.
+- **Crop changed** (`films/remake/qwen-4-35b.mjs`, beat "Speed"). From rule to rule, the M5 Max llama.cpp row through
+  the lab's five rows is 1440 source px tall and would reach 23.4 px. The crop now runs from the ink of the M5 Max row to
+  the ink of the llama-bench row, 20 px around it (`[0, 0.2916, 1, 0.6676]`), at the table's full width. Scale 0.601:
+  the 40 px text becomes 24.05 px, as in the cut before. A crop narrowed to the text would reach 24.5 px, but the
+  push-in (to 1.03) then cuts the RTX 5090 cell at the right edge. Focus stays `left`. Review checks: none failing.
+- **Rendered with the sound unchanged:** no voice call, no paid call. `qwen-4-35b-7f427e7c.mp4` → `qwen-4-35b-7cd62790.mp4`:
+  73.879 s and 2216 frames as before; the audio stream is byte-identical (same SHA-256 of the AAC packets, −16.1 LUFS,
+  −1.9 dBTP); the four caption tracks are byte-identical, from `translate-film-captions.mjs` (memories). `film.json`
+  differs only in the file names and sizes. The picture differs from 39.0 to 50.5 s (the speed beat), with encoder
+  settling to 58.3 s (mse ≤ 5), and is identical from 59 s on.
+- **Seeded:** `sitepackage:films:seed --film=qwen-4-35b` (3 file fields). The seeder replaces only the default
+  language's file references. It deleted the de/zh/hu references and created none, so the translated pages showed the
+  film's heading without a player. `sitepackage:content:translate --site=505 --pages=10680 --fail-on-missing` put them
+  back (3 records synchronised per language, 0 missing), and page caches were flushed. Afterwards: films seeder dry
+  run 0 changes, `seed-developer-tools --dry-run` 0 updated / 534 unchanged, translation dry run 0.
+- **On the page:** en, de, zh and hu answer 200, play `qwen-4-35b-7cd62790.mp4` (200) to the end at 73.88 s, four
+  tracks of 18 cues each, no cue over the next. The hardware film was checked the same way after the clean-up:
+  `hardware-c476f364.mp4`, 4 × 4 tracks, 12 cues, played to the end.
+- **Unreferenced film files removed: 256** from `fileadmin/films/` (488 MB → 252 MB), through TYPO3's file API
+  (`File::delete()`) by a temporary script in the container's `var/`. For each file, checked: no live
+  `sys_file_reference` (any workspace), no `sys_refindex` entry outside `sys_file_metadata`, no row in the database
+  dump that names it other than its `sys_file` row, no mention in the repositories outside the reports and reviews,
+  and none in `llms.txt` or the sitemap. Among them: Qwen's `afba4c95` and `7f427e7c` sets (12 files), hardware's
+  `4db6a3c0` tracks and `9b7899bc` set (10). The other 234 are leftovers of earlier rounds in 59 other folders: replaced
+  MP4s, posters and tracks, `_01` duplicates, and the unused copy `films/usability-slogans-long/`. The seeder reads
+  `films/usability-slogans/`; its dry run reports 0 afterwards. Every one of the 267 remaining files has live
+  references. Left in place: 12 folders that are now empty, and `films/.DS_Store`, which is not indexed.
+- **Tests:** `node --test Tests/JavaScript/` 41 of 41, `verify-film-lines.mjs` 627 lines with 0 problems, and
+  `phpunit -c Build/UnitTests.xml` OK (591).

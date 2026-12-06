@@ -4071,9 +4071,9 @@ The first sixteen rows are as checked in round 6. Their files are still the ones
 | skills-v14-development | /ai/agentic-skills/v14-development/ (8531) | `skills-v14-development-76cb12d5.mp4` | 49.23 s | en, de, zh, hu | 16/16 views, played to the end in 4 languages | 0 / 0 |
 | developer-tools | /developer-tools/ (10675) | `developer-tools-8c45279f.mp4` | 50.70 s | en, de, zh, hu | 16/16 views, played to the end in 4 languages | 0 / 0 |
 | local-models | /developer-tools/local-models/ (10678) | `local-models-c0fee851.mp4` | 44.81 s | en, de, zh, hu | 16/16 views, played to the end in 4 languages | 0 / 0 |
-| qwen-4-35b | /developer-tools/local-models/qwen-4-35b/ (10680) | `qwen-4-35b-afba4c95.mp4` | 71.74 s | en, de, zh, hu | 16/16 views, played to the end in 4 languages | 0 / 0 |
+| qwen-4-35b | /developer-tools/local-models/qwen-4-35b/ (10680) | `qwen-4-35b-afba4c95.mp4`; since 6 Dec `qwen-4-35b-7cd62790.mp4` (fact check, `qa5-qwen-fact-check.md`) | 71.74 s; now 73.88 s | en, de, zh, hu | 16/16 views, played to the end in 4 languages; the new file played to the end in 4 languages on 6 Dec | 0 / 0 |
 | inkling-small | /developer-tools/local-models/inkling-small/ (10679) | `inkling-small-797684b8.mp4` | 61.90 s | en, de, zh, hu | 16/16 views, played to the end in 4 languages | 0 / 0 |
-| hardware | /developer-tools/local-models/hardware/ (10681) | `hardware-9b7899bc.mp4` | 54.11 s | en, de, zh, hu | 16/16 views, played to the end in 4 languages | 0 / 0 |
+| hardware | /developer-tools/local-models/hardware/ (10681) | `hardware-9b7899bc.mp4`; since 6 Dec `hardware-c476f364.mp4` (fact check, `qa5-qwen-fact-check.md`) | 54.11 s; now 54.05 s | en, de, zh, hu | 16/16 views, played to the end in 4 languages; the new file played to the end in 4 languages on 6 Dec | 0 / 0 |
 
 # Round 9 (2026-12-05, 23:40 to 23:50): the seeder's intro rule, and the three films moved
 
@@ -4236,11 +4236,11 @@ page's content corrected.
 | agentic-skills | /ai/agentic-skills (8243) | 54.3 s | new (5 Dec) | 2026-12-05 | none found |
 | ai | /ai (2229) | 54.1 s | new (5 Dec) | 2026-12-06 | none found (corrected 6 Dec, round 12) |
 | developer-tools | /developer-tools (10675) | 50.7 s | new (5 Dec) | 2026-12-05 | none found |
-| hardware | /developer-tools/local-models/hardware (10681) | 54.1 s | new (5 Dec) | 2026-12-05 | none found |
+| hardware | /developer-tools/local-models/hardware (10681) | 54.1 s | new (5 Dec) | 2026-12-06 | none found (line 3 voiced again after the fact check, `qa5-qwen-fact-check.md`) |
 | inkling-small | /developer-tools/local-models/inkling-small (10679) | 61.9 s | new (5 Dec) | 2026-12-05 | none found |
 | lab-overview | /resources (2232) | 55.9 s | new (5 Dec) | 2026-12-05 | none found |
 | local-models | /developer-tools/local-models (10678) | 44.8 s | new (5 Dec) | 2026-12-05 | none found |
-| qwen-4-35b | /developer-tools/local-models/qwen-4-35b (10680) | 71.7 s | new (5 Dec) | 2026-12-05 | none found |
+| qwen-4-35b | /developer-tools/local-models/qwen-4-35b (10680) | 73.9 s | new (5 Dec) | 2026-12-06 | none found (corrected after the fact check; speed-table picture re-captured after the split rows, `qa5-qwen-fact-check.md`) |
 | redaktion | /software/typewright (8447) | 56.4 s | new (5 Dec) | 2026-12-05 | none found |
 | skills-accessibility | /ai/agentic-skills/accessibility (8532) | 50.1 s | new (5 Dec) | 2026-12-05 | none found |
 | skills-code-migration | /ai/agentic-skills/code-migration (8527) | 57.4 s | new (5 Dec) | 2026-12-05 | none found |

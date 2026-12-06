@@ -142,10 +142,14 @@ export default Object.fromEntries([hubFilm({
             chapter: 'Speed',
             answer: [
                 // The speeds table, columns Hardware, Build and Result, cells wrapped at 958 CSS px (same text), re-captured
-                // 2026-12-06 with the corrected lab rows. The Who-measured and Date columns are left out: the whole table cannot
-                // reach 24 px. The crop starts at the row the voice names first (Mac M5 Max, llama.cpp) and holds the lab's
-                // three rows. Rows 40 px (measure-text.mjs).
-                { image: `${FOOT}shots/qwen-speeds-table.png`, crop: [0, 0.34, 1, 0.635], textPx: 40, focus: 'left', url: `${URL}#speeds`, label: label('Speeds, published and measured') },
+                // 2026-12-06 with the corrected lab rows, and again the same day after the lab's rows were split into one row
+                // per prompt and day (ten rows, 2874 × 2061). The Who-measured and Date columns are left out: the whole table
+                // cannot reach 24 px. The crop runs from the ink of the row the voice names first (Mac M5 Max, llama.cpp) to
+                // the ink of the lab's last row (llama-bench), 20 px around it, not from rule to rule: with the rules the five
+                // lab rows would be 1440 px tall and reach 23.4 px only. The table's full width sets the scale (0.601): 40 px
+                // (measure-text.mjs 0.6,0.293,0.35,0.034, the M5 Max row's Result) become 24.05 px, as in the cut before.
+                // A crop narrowed to the text would reach 24.5 px but leaves no margin for the push-in.
+                { image: `${FOOT}shots/qwen-speeds-table.png`, crop: [0, 0.2916, 1, 0.6676], textPx: 40, focus: 'left', url: `${URL}#speeds`, label: label('Speeds, published and measured') },
             ],
             say: 'Unsloth published 91 tokens a second with llama.cpp on an M5 Max; our M1 Max wrote 40 to 45.',
         },

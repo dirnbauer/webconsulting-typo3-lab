@@ -77,6 +77,12 @@ use TYPO3\CMS\Core\Utility\GeneralUtility;
  * goes through DataHandler in the live workspace; sitepackage:content:translate
  * then adds the de/zh/hu versions from the translation memories.
  *
+ * Run that translate step right after every seed that brings a new film file
+ * (`sitepackage:content:translate --site=505 --pages=<uid> --fail-on-missing`):
+ * the seed removes the translated elements' references to the old file and
+ * creates none, so until the step has run the German, Chinese and Hungarian
+ * page shows the film's heading without a player (seen on 2026-12-06).
+ *
  *     ddev exec vendor/bin/typo3 sitepackage:films:seed --dry-run
  *     ddev exec vendor/bin/typo3 sitepackage:films:seed --film=solr --pictures-only
  *     ddev exec vendor/bin/typo3 sitepackage:films:seed --film=docx-editor
