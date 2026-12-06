@@ -48,4 +48,4 @@ site_package/Classes/Command/ConvertClassicTextCommand.php (1 of 5 queries)
 <span class="add">+        return (int)$queryBuilder-&gt;select(&#x27;pid&#x27;)-&gt;from(&#x27;pages&#x27;)</span>
 <span class="add">+            -&gt;where($queryBuilder-&gt;expr()-&gt;eq(&#x27;uid&#x27;, $queryBuilder-&gt;createNamedParameter($uid, Connection::PARAM_INT)))</span>
 <span class="add">+            -&gt;executeQuery()-&gt;fetchOne();</span>
-</span></pre></div><div class="note">One context line with the Install Tool password hash is left out. Query fix: 5 queries in 2 commands, raw/query.diff; php -l clean.</div></div></body></html>
+</span></pre></div><div class="note">The context line of the Install Tool password is left out; the stored diff holds a placeholder there, not a hash. Query fix: 5 queries in 2 commands, raw/query.diff; php -l clean.</div></div></body></html>

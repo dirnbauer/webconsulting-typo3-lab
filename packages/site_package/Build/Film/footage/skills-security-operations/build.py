@@ -73,7 +73,7 @@ diff_lines = [l for l in diff_lines if not (isinstance(l, tuple))]
 body = ev.terminal("git diff, changed lines only · settings on the scratch project; the query in a clone of the lab's site package", diff_lines,
                    focus=(0, len(diff_lines) - 1))
 ev.write(PAGES / "b2-diff.html", ev.page("The findings, fixed", "trusted hosts · two-factor · CSP · a query with bound values", body,
-         note="One context line with the Install Tool password hash is left out. Query fix: 5 queries in 2 commands, raw/query.diff; php -l clean."))
+         note="The context line of the Install Tool password is left out; the stored diff holds a placeholder there, not a hash. Query fix: 5 queries in 2 commands, raw/query.diff; php -l clean."))
 
 # ---------------------------------------------------------------- beat 3: rights audit of the lab
 audit = json.loads(gzip.decompress((RAW / "rights-audit.json.gz").read_bytes()))
