@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Sample annual gas bill 2025</title>
+<link rel="stylesheet" href="sample.css">
+</head>
+<body>
+<header>
+  <div class="brand">Example Energy<small>Gas and electricity · energy.example.com</small></div>
+  <div class="sample">Sample document</div>
+</header>
+<h1>Annual gas bill 2025</h1>
+<p class="lead">Billing period 1 January 2025 to 31 December 2025.</p>
+<div class="cols">
+  <div>
+    <div class="label">Customer</div>
+    Alex Example<br>1 Sample Street<br>1010 Example City
+  </div>
+  <div>
+    <div class="label">Contract</div>
+    <dl>
+      <dt>Customer number</dt><dd>100 200 300</dd>
+      <dt>Bill number</dt><dd>GB-2025-004711</dd>
+      <dt>Bill date</dt><dd>15 January 2026</dd>
+      <dt>Meter number</dt><dd>M-0000123</dd>
+    </dl>
+  </div>
+</div>
+<h2>Your bill</h2>
+<table>
+  <thead>
+    <tr><th>Position</th><th class="n">Quantity</th><th class="n">Price</th><th class="n">Amount</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>Gas consumed</td><td class="n">12,100 kWh</td><td class="n">8.50 ct/kWh</td><td class="n">€ 1,028.50</td></tr>
+    <tr><td>Base fee</td><td class="n">12 months</td><td class="n">€ 6.00</td><td class="n">€ 72.00</td></tr>
+    <tr class="sum"><td colspan="3">Net amount</td><td class="n">€ 1,100.50</td></tr>
+    <tr class="sum"><td colspan="3">VAT 20 %</td><td class="n">€ 220.10</td></tr>
+    <tr class="total"><td colspan="3">Gross amount</td><td class="n">€ 1,320.60</td></tr>
+    <tr class="sum"><td colspan="3">Advance payments, 12 × € 105.00</td><td class="n">− € 1,260.00</td></tr>
+    <tr class="total"><td colspan="3">Balance due by 30 January 2026</td><td class="n">€ 60.60</td></tr>
+  </tbody>
+</table>
+<p>The consumption of each month is on page 2.</p>
+<h2 class="new-page">Consumption by month</h2>
+<p>Meter M-0000123, read on the last day of each month.</p>
+<table class="narrow">
+  <thead>
+    <tr><th>Month</th><th class="n">kWh</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>January</td><td class="n">2,150</td></tr>
+    <tr><td>February</td><td class="n">1,820</td></tr>
+    <tr><td>March</td><td class="n">1,430</td></tr>
+    <tr><td>April</td><td class="n">870</td></tr>
+    <tr><td>May</td><td class="n">410</td></tr>
+    <tr><td>June</td><td class="n">190</td></tr>
+    <tr><td>July</td><td class="n">150</td></tr>
+    <tr><td>August</td><td class="n">160</td></tr>
+    <tr><td>September</td><td class="n">380</td></tr>
+    <tr><td>October</td><td class="n">940</td></tr>
+    <tr><td>November</td><td class="n">1,560</td></tr>
+    <tr><td>December</td><td class="n">2,040</td></tr>
+    <tr class="total"><td>Year 2025</td><td class="n">12,100</td></tr>
+  </tbody>
+</table>
+<p class="note">Your new advance payment from February 2026 is € 110.00 per month. It follows from the gross amount of this bill, divided by twelve and rounded to the nearest five euros.</p>
+<footer>Sample document with fictional data, made for testing file uploads. Example Energy does not exist.</footer>
+</body>
+</html>

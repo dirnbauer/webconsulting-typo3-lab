@@ -1,0 +1,31 @@
+/* Shared look of the sample upload documents. Everything in them is fictional. */
+@page { size: A4; margin: 22mm 20mm 24mm; }
+* { box-sizing: border-box; }
+html { font-family: "Helvetica Neue", Helvetica, Arial, sans-serif; font-size: 10.5pt; line-height: 1.45; color: #1c2430; }
+body { margin: 0; }
+header { display: flex; justify-content: space-between; align-items: flex-start; border-bottom: 2px solid #1c2430; padding-bottom: 10pt; margin-bottom: 22pt; }
+.brand { font-size: 16pt; font-weight: 700; letter-spacing: 0.02em; }
+.brand small { display: block; font-size: 8.5pt; font-weight: 400; letter-spacing: 0; color: #5a6675; margin-top: 2pt; }
+.sample { font-size: 8.5pt; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: #8a4b00; border: 1px solid #8a4b00; padding: 3pt 7pt; }
+h1 { font-size: 17pt; margin: 0 0 4pt; }
+h2 { font-size: 11.5pt; margin: 20pt 0 6pt; }
+p { margin: 0 0 8pt; }
+.lead { color: #5a6675; margin-bottom: 16pt; }
+.cols { display: flex; gap: 28pt; margin-bottom: 18pt; }
+.cols > div { flex: 1; }
+.label { font-size: 8pt; text-transform: uppercase; letter-spacing: 0.09em; color: #5a6675; margin-bottom: 2pt; }
+table { width: 100%; border-collapse: collapse; margin: 6pt 0 12pt; }
+th { text-align: left; font-size: 8pt; text-transform: uppercase; letter-spacing: 0.09em; color: #5a6675; border-bottom: 1px solid #1c2430; padding: 5pt 6pt 5pt 0; }
+td { border-bottom: 1px solid #d5dae1; padding: 6pt 6pt 6pt 0; vertical-align: top; }
+th.n, td.n { text-align: right; padding-left: 14pt; padding-right: 0; font-variant-numeric: tabular-nums; white-space: nowrap; }
+tr.sum td { border-bottom: 0; }
+tr.total td { border-top: 2px solid #1c2430; border-bottom: 0; font-weight: 700; }
+dl { display: grid; grid-template-columns: 34mm 1fr; gap: 3pt 10pt; margin: 0 0 12pt; }
+dt { color: #5a6675; }
+dd { margin: 0; }
+ul, ol { margin: 0 0 10pt; padding-left: 15pt; }
+li { margin-bottom: 3pt; }
+.note { background: #f3f5f8; padding: 9pt 11pt; margin-top: 16pt; }
+.new-page { break-before: page; margin-top: 0; }
+table.narrow { width: 60%; }
+footer { margin-top: 26pt; padding-top: 8pt; border-top: 1px solid #d5dae1; font-size: 8.5pt; color: #5a6675; }

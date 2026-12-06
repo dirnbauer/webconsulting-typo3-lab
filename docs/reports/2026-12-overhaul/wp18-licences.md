@@ -739,6 +739,19 @@ No new snapshot was needed: `wp18-round3-before` covers the database state befor
 
     Either delete them or exclude the folders from the push.
 
+    **Done on 2026-12-06, at the owner's word.** The twelve documents were replaced by neutral
+    sample documents with neutral names, in the lab and on production, through TYPO3's file
+    API, so the file records kept their uids. The two chat test files stayed; their content is
+    one neutral sentence. The old addresses answer 404 on production, the new ones deliver the
+    samples, and no thumbnail of the old files is left. The samples and their sources are in
+    `packages/site_package/Resources/Private/Fixtures/SampleUploads/` and
+    `packages/site_package/Build/SampleUploads/`. The server keeps no copy of the originals:
+    its backups hold the database only, and `fileadmin-public.zip` never contained them.
+    Production's web log, which starts on 2026-11-30, shows no request to these files other
+    than our own checks. Six chat conversations of the owner still quote from the old
+    documents (168 messages, in the backend only); what happens to them is the owner's
+    decision.
+
 ### 2. German alt texts on the translated blog pages
 
 - **Cause.** `pages.featured_image` allows language synchronisation, and all translated blog
