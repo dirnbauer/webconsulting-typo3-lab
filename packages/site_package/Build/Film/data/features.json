@@ -159,7 +159,7 @@
                             "items": [
                                 {
                                     "question": "What makes Desiderio a design system?",
-                                    "answer": "Every part reads the same design tokens for colour, type, corners, spacing and icons: 244 elements, 62 Fluid components, 15 presets and 5 icon libraries. So content, forms, blog and search follow one look. Innesto adds elements that read the same tokens."
+                                    "answer": "Every part reads the same design tokens for colour, type, corners, spacing and icons: 244 elements, 63 Fluid components, 15 presets and 5 icon libraries. So content, forms, blog and search follow one look. Innesto adds elements that read the same tokens."
                                 },
                                 {
                                     "question": "How much work is the setup?",
@@ -185,11 +185,11 @@
                         },
                         "credits": {
                             "names": [
-                                "Netresearch DTT GmbH"
+                                "Netresearch DTT GmbH (now Lufox Digital GmbH)"
                             ],
                             "project": "nr-llm",
                             "link": "https://github.com/lufox-digital/t3x-nr-llm",
-                            "text": "<p>The agentic features in the Desiderio styleguide run on <a href=\"https://github.com/lufox-digital/t3x-nr-llm\">nr-llm</a>, the shared AI foundation for TYPO3 by Netresearch DTT GmbH. Thank you very much for building and sharing it.</p>"
+                            "text": "<p>The agentic features in the Desiderio styleguide run on <a href=\"https://github.com/lufox-digital/t3x-nr-llm\">nr-llm</a>, the shared AI foundation for TYPO3 by Netresearch DTT GmbH (now Lufox Digital GmbH). Thank you very much for building and sharing it.</p>"
                         },
                         "cta": {
                             "header": "Start your next TYPO3 site on Desiderio",
@@ -439,12 +439,12 @@
                                 {
                                     "icon": "zap",
                                     "title": "No React, no build step",
-                                    "description": "189 Fluid components render every element on the server. Native HTML handles menus, dialogs and carousels, and one small script covers the rest."
+                                    "description": "205 Fluid components render every element on the server. Native HTML handles menus, dialogs and carousels, and one small script covers the rest."
                                 },
                                 {
                                     "icon": "shield-check",
                                     "title": "Contrast checked in every theme",
-                                    "description": "A build gate measures 1,600 colour pairs against WCAG 2.2 AA, in light and dark. A palette change that fails it breaks the build."
+                                    "description": "A build gate measures 9,256 colour pairs against WCAG 2.2 AA, in light and dark. A palette change that fails it breaks the build."
                                 }
                             ]
                         },
@@ -1004,7 +1004,7 @@
                                 },
                                 {
                                     "question": "Which versions does it support?",
-                                    "answer": "TYPO3 v14.3.7 or newer and PHP 8.4 or newer, with Visual Editor 1.10.2 or newer. Version 1.6 was checked on TYPO3 14.3.10 with Visual Editor 1.10.4."
+                                    "answer": "TYPO3 v14.3.7 or newer and PHP 8.4 or newer, with Visual Editor 1.10.2 or newer. In this lab it runs with Visual Editor {{installed:friendsoftypo3/visual-editor}}."
                                 },
                                 {
                                     "question": "What does it cost to run?",
@@ -1734,11 +1734,11 @@
                         },
                         "credits": {
                             "names": [
-                                "Netresearch DTT GmbH"
+                                "Netresearch DTT GmbH (now Lufox Digital GmbH)"
                             ],
                             "project": "nr-llm",
                             "link": "https://github.com/lufox-digital/t3x-nr-llm",
-                            "text": "<p>Image generation in Image Workbench runs through <a href=\"https://github.com/lufox-digital/t3x-nr-llm\">nr-llm</a> by Netresearch DTT GmbH, which keeps models, budgets and costs in one place. Thank you very much for building and maintaining it.</p>"
+                            "text": "<p>Image generation in Image Workbench runs through <a href=\"https://github.com/lufox-digital/t3x-nr-llm\">nr-llm</a> by Netresearch DTT GmbH (now Lufox Digital GmbH), which keeps models, budgets and costs in one place. Thank you very much for building and maintaining it.</p>"
                         },
                         "cta": {
                             "header": "Let editors fix images where they find them",
@@ -1866,7 +1866,7 @@
                                 },
                                 {
                                     "question": "Which TYPO3 and PHP versions?",
-                                    "answer": "The lab runs TYPO3 v14.3 on PHP 8.4 with version 14.0.2 of Apache Solr for TYPO3. Numbered page links come from a fork of solr_numbered_pagination with a branch for TYPO3 v14."
+                                    "answer": "The lab runs TYPO3 v14.3 on PHP 8.5 with version 14.0.2 of Apache Solr for TYPO3. Numbered page links come from a fork of solr_numbered_pagination with a branch for TYPO3 v14."
                                 },
                                 {
                                     "question": "What does it cost?",
@@ -2587,7 +2587,7 @@
                         },
                         "credits": {
                             "names": [
-                                "Netresearch DTT GmbH"
+                                "Netresearch DTT GmbH (now Lufox Digital GmbH)"
                             ],
                             "project": "nr-vault",
                             "link": "https://github.com/lufox-digital/t3x-nr-vault"
@@ -2678,7 +2678,7 @@
                         "abstract": "This lab’s backend chat is nr-mcp-agent by Netresearch, on their nr-llm. It answers with TYPO3’s own tools and waits for your approval before any change.",
                         "hero": {
                             "header": "Ask TYPO3. Approve every change.",
-                            "subheadline": "The AI chat in this lab is nr-mcp-agent by Netresearch DTT GmbH. Ask in plain language: it looks things up with your permissions and stops before every write.",
+                            "subheadline": "The AI chat in this lab is nr-mcp-agent by Netresearch DTT GmbH (now Lufox Digital GmbH). Ask in plain language: it looks things up with your permissions and stops before every write.",
                             "primaryButton": {
                                 "text": "Get nr-mcp-agent",
                                 "link": "https://github.com/lufox-digital/t3x-nr-mcp-agent"
@@ -2859,11 +2859,11 @@
                         },
                         "credits": {
                             "names": [
-                                "Netresearch DTT GmbH"
+                                "Netresearch DTT GmbH (now Lufox Digital GmbH)"
                             ],
                             "project": "nr-mcp-agent, the AI chat",
                             "link": "https://github.com/lufox-digital/t3x-nr-mcp-agent",
-                            "text": "<p>The chat on this page is <a href=\"https://github.com/lufox-digital/t3x-nr-mcp-agent\">nr-mcp-agent</a> by Netresearch DTT GmbH, published as open source. It runs on their <a href=\"https://github.com/lufox-digital/t3x-nr-llm\">nr-llm</a> and nr-vault; our part is the skin, the configuration and the hosting. Thank you very much for building it and for sharing it.</p>"
+                            "text": "<p>The chat on this page is <a href=\"https://github.com/lufox-digital/t3x-nr-mcp-agent\">nr-mcp-agent</a> by Netresearch DTT GmbH (now Lufox Digital GmbH), published as open source. It runs on their <a href=\"https://github.com/lufox-digital/t3x-nr-llm\">nr-llm</a> and nr-vault; our part is the skin, the configuration and the hosting. Thank you very much for building it and for sharing it.</p>"
                         },
                         "cta": {
                             "header": "Put Netresearch’s AI chat into your backend",
@@ -3015,7 +3015,7 @@
                         },
                         "credits": {
                             "names": [
-                                "Netresearch DTT GmbH"
+                                "Netresearch DTT GmbH (now Lufox Digital GmbH)"
                             ],
                             "project": "nr-llm",
                             "link": "https://github.com/lufox-digital/t3x-nr-llm"
@@ -3170,11 +3170,11 @@
                         },
                         "credits": {
                             "names": [
-                                "Netresearch DTT GmbH"
+                                "Netresearch DTT GmbH (now Lufox Digital GmbH)"
                             ],
                             "project": "nr-vault",
                             "link": "https://github.com/lufox-digital/t3x-nr-vault",
-                            "text": "<p>Jev keeps its TypeSafe API token in <a href=\"https://github.com/lufox-digital/t3x-nr-vault\">nr-vault</a> by Netresearch DTT GmbH, so the secret never sits in a configuration file. Thank you very much for building and maintaining it.</p>"
+                            "text": "<p>Jev keeps its TypeSafe API token in <a href=\"https://github.com/lufox-digital/t3x-nr-vault\">nr-vault</a> by Netresearch DTT GmbH (now Lufox Digital GmbH), so the secret never sits in a configuration file. Thank you very much for building and maintaining it.</p>"
                         },
                         "cta": {
                             "header": "Let your forms read before they route",
@@ -3384,12 +3384,12 @@
                                     "header": "The TYPO3 Dev Companion and our skills",
                                     "shadcn_layout": "media-above",
                                     "subheadline": "A local, read-only MCP server from the TYPO3 project, introduced by Benjamin Kott on 5 October 2026.",
-                                    "content": "<p><strong>Diagram © Benjamin Kott.</strong> The original is part of his article <a href=\"https://news.typo3.com/article/meet-the-typo3-dev-companion-typo3-knowledge-for-your-coding-agent\">“Meet the TYPO3 Dev Companion”</a> on news.typo3.com (5 October 2026). We redrew it in TYPO3 colours and added one card for typo3-skills. The drawing, the idea and the Dev Companion itself are the work of Benjamin Kott and the TYPO3 project.</p><p>As <a href=\"https://news.typo3.com/article/meet-the-typo3-dev-companion-typo3-knowledge-for-your-coding-agent\">Benjamin Kott’s article on news.typo3.com</a> puts it, coding agents read a TYPO3 project well but know TYPO3 badly. The TYPO3 Dev Companion gives Claude Code, Cursor, GitHub Copilot, Codex and other MCP clients that knowledge. It covers TYPO3 12.4, 13.4, 14.3 and main, answers from your own installation and guides tasks step by step. Every answer names its source.</p><p>It runs on your machine and writes nothing into your installation. Its only outside connection is a read-only lookup in docs.typo3.org and the official TYPO3 services: Forge, Gerrit and the TER. It is experimental, MIT-licensed and well worth trying. Thank you to Benjamin Kott and everyone in the TYPO3 project who built it.</p><p>Our skills work next to it. The Dev Companion knows the facts: what your TYPO3 version offers and what your installation contains. A skill knows the procedure for a whole job, such as a proven upgrade or an accessibility scan with a CI gate. Your agent can use both: the Dev Companion to look things up, a skill to finish the job.</p>",
+                                    "content": "<p><strong>Diagram: Benjamin Kott / TYPO3, MIT licence, adapted.</strong> The original is part of his article <a href=\"https://news.typo3.com/article/meet-the-typo3-dev-companion-typo3-knowledge-for-your-coding-agent\">“Meet the TYPO3 Dev Companion”</a> on news.typo3.com (5 October 2026). The article publishes it under the <a href=\"https://opensource.org/license/mit\">MIT licence</a>. We redrew it in TYPO3 colours and added one card for typo3-skills. The drawing, the idea and the Dev Companion itself are the work of Benjamin Kott and the TYPO3 project.</p><p>As <a href=\"https://news.typo3.com/article/meet-the-typo3-dev-companion-typo3-knowledge-for-your-coding-agent\">Benjamin Kott’s article on news.typo3.com</a> puts it, coding agents read a TYPO3 project well but know TYPO3 badly. The TYPO3 Dev Companion gives Claude Code, Cursor, GitHub Copilot, Codex and other MCP clients that knowledge. It covers TYPO3 12.4, 13.4, 14.3 and main, answers from your own installation and guides tasks step by step. Every answer names its source.</p><p>It runs on your machine and writes nothing into your installation. Its only outside connection is a read-only lookup in docs.typo3.org and the official TYPO3 services: Forge, Gerrit and the TER. It is experimental, MIT-licensed and well worth trying. Thank you to Benjamin Kott and everyone in the TYPO3 project who built it.</p><p>Our skills work next to it. The Dev Companion knows the facts: what your TYPO3 version offers and what your installation contains. A skill knows the procedure for a whole job, such as a proven upgrade or an accessibility scan with a CI gate. Your agent can use both: the Dev Companion to look things up, a skill to finish the job.</p>",
                                     "media": {
                                         "file": "Resources/Public/Styleguide/Frontend/frontend-dev-companion-skills-34483469.webp",
-                                        "title": "TYPO3 Dev Companion with typo3-skills. Original diagram © Benjamin Kott",
-                                        "alternative": "Diagram of the TYPO3 Dev Companion. On your machine, your coding agent asks the TYPO3 Dev Companion, which reads bundled knowledge and your installation and writes nothing. Outside, docs.typo3.org and TYPO3 services are read-only, and the new typo3-skills collection gives the agent 61 open TYPO3 skills. Original diagram © Benjamin Kott, redrawn by webconsulting.",
-                                        "description": "Original diagram © Benjamin Kott, from his article on news.typo3.com (5 October 2026). Redrawn in TYPO3 colours with AI by webconsulting, with the typo3-skills card added.",
+                                        "title": "TYPO3 Dev Companion with typo3-skills. Adapted from a diagram by Benjamin Kott / TYPO3 (MIT licence)",
+                                        "alternative": "Diagram of the TYPO3 Dev Companion. On your machine, your coding agent asks the TYPO3 Dev Companion, which reads bundled knowledge and your installation and writes nothing. Outside, docs.typo3.org and TYPO3 services are read-only, and the new typo3-skills collection gives the agent 61 open TYPO3 skills. Adapted by webconsulting from a diagram by Benjamin Kott / TYPO3 (MIT licence).",
+                                        "description": "Adapted from the diagram “One line leaves the machine” by Benjamin Kott / TYPO3, in his article on news.typo3.com (5 October 2026), MIT licence. Redrawn in TYPO3 colours with AI by webconsulting, with the typo3-skills card added.",
                                         "source": "https://news.typo3.com/article/meet-the-typo3-dev-companion-typo3-knowledge-for-your-coding-agent",
                                         "path": "vendor/webconsulting/desiderio/Resources/Public/Styleguide/Frontend/frontend-dev-companion-skills-34483469.webp"
                                     },
@@ -3592,8 +3592,8 @@
                                 "the TYPO3 community"
                             ],
                             "project": "the vendored skills",
-                            "link": "https://github.com/netresearch",
-                            "text": "<p>20 of the 61 skills are vendored unchanged and pinned: 16 from <a href=\"https://github.com/netresearch\">Netresearch DTT GmbH</a>, the others from Anthropic, Supabase, Vercel and ehmo. Cursor shared the code-quality review. Matt Pocock, Philipp Schmid, Lev Selector and Alex Sprogis shaped how the skills are written, tested and drawn.</p><p>The talks above are the work of Nikita Hovratov, Marcus Schwemer, Garvin Hicking, Lukas Fritze and Chris Müller. Stefan Busemann and Peter Kraume organise <a href=\"https://www.mtug.de/\">MTUG</a>, which you can also follow on <a href=\"https://www.meetup.com/munich-typo3-user-group\">Meetup</a>. Like <a href=\"https://www.typo3camp-muenchen.de/\">TYPO3camp München</a>, it is backed by the non-profit TYPO3 User Group München e.V. Thank you very much.</p>"
+                            "link": "https://github.com/lufox-digital",
+                            "text": "<p>20 of the 61 skills are vendored unchanged and pinned. 16 come from <a href=\"https://github.com/lufox-digital\">Netresearch DTT GmbH (now Lufox Digital GmbH)</a>, the others from Anthropic, Supabase, Vercel and ehmo. Cursor shared the code-quality review. Matt Pocock, Philipp Schmid, Lev Selector and Alex Sprogis shaped how the skills are written, tested and drawn.</p><p>The talks above are the work of Nikita Hovratov, Marcus Schwemer, Garvin Hicking, Lukas Fritze and Chris Müller. Stefan Busemann and Peter Kraume organise <a href=\"https://www.mtug.de/\">MTUG</a>, which you can also follow on <a href=\"https://www.meetup.com/munich-typo3-user-group\">Meetup</a>. Like <a href=\"https://www.typo3camp-muenchen.de/\">TYPO3camp München</a>, it is backed by the non-profit TYPO3 User Group München e.V. Thank you very much.</p>"
                         },
                         "cta": {
                             "header": "Give your coding agent our TYPO3 rules",
@@ -3732,11 +3732,11 @@
                         },
                         "credits": {
                             "names": [
-                                "Netresearch DTT GmbH"
+                                "Netresearch DTT GmbH (now Lufox Digital GmbH)"
                             ],
                             "project": "nr-llm",
                             "link": "https://github.com/lufox-digital/t3x-nr-llm",
-                            "text": "<p>Skillflow builds on <a href=\"https://github.com/lufox-digital/t3x-nr-llm\">nr-llm</a> by Netresearch DTT GmbH: the skills it runs, the providers and the models all live there. Thank you very much for this solid foundation.</p>"
+                            "text": "<p>Skillflow builds on <a href=\"https://github.com/lufox-digital/t3x-nr-llm\">nr-llm</a> by Netresearch DTT GmbH (now Lufox Digital GmbH): the skills it runs, the providers and the models all live there. Thank you very much for this solid foundation.</p>"
                         },
                         "cta": {
                             "header": "Give every draft the same review",
@@ -3862,11 +3862,11 @@
                         },
                         "credits": {
                             "names": [
-                                "Netresearch DTT GmbH"
+                                "Netresearch DTT GmbH (now Lufox Digital GmbH)"
                             ],
                             "project": "nr-llm",
                             "link": "https://github.com/lufox-digital/t3x-nr-llm",
-                            "text": "<p>Skillspector checks the agent skills that <a href=\"https://github.com/lufox-digital/t3x-nr-llm\">nr-llm</a> by Netresearch DTT GmbH manages, and reviews them with the models configured there. Thank you very much for building and maintaining it.</p>"
+                            "text": "<p>Skillspector checks the agent skills that <a href=\"https://github.com/lufox-digital/t3x-nr-llm\">nr-llm</a> by Netresearch DTT GmbH (now Lufox Digital GmbH) manages, and reviews them with the models configured there. Thank you very much for building and maintaining it.</p>"
                         },
                         "cta": {
                             "header": "Check your skills before you trust them",
@@ -4155,11 +4155,11 @@
                         },
                         "credits": {
                             "names": [
-                                "Netresearch DTT GmbH"
+                                "Netresearch DTT GmbH (now Lufox Digital GmbH)"
                             ],
                             "project": "nr-llm",
                             "link": "https://github.com/lufox-digital/t3x-nr-llm",
-                            "text": "<p>The ability catalogue also lists the agent skills of <a href=\"https://github.com/lufox-digital/t3x-nr-llm\">nr-llm</a> by Netresearch DTT GmbH. Thank you very much for this shared AI foundation for TYPO3.</p>"
+                            "text": "<p>The ability catalogue also lists the agent skills of <a href=\"https://github.com/lufox-digital/t3x-nr-llm\">nr-llm</a> by Netresearch DTT GmbH (now Lufox Digital GmbH). Thank you very much for this shared AI foundation for TYPO3.</p>"
                         },
                         "cta": {
                             "header": "Give agents rules before you give them access",
@@ -4311,11 +4311,11 @@
                         },
                         "credits": {
                             "names": [
-                                "Netresearch DTT GmbH"
+                                "Netresearch DTT GmbH (now Lufox Digital GmbH)"
                             ],
                             "project": "nr-llm",
                             "link": "https://github.com/lufox-digital/t3x-nr-llm",
-                            "text": "<p>When <a href=\"https://github.com/lufox-digital/t3x-nr-llm\">nr-llm</a> by Netresearch DTT GmbH is installed, the Agent Nexus widgets answer with a real language model. Thank you very much for this shared AI foundation for TYPO3.</p>"
+                            "text": "<p>When <a href=\"https://github.com/lufox-digital/t3x-nr-llm\">nr-llm</a> by Netresearch DTT GmbH (now Lufox Digital GmbH) is installed, the Agent Nexus widgets answer with a real language model. Thank you very much for this shared AI foundation for TYPO3.</p>"
                         },
                         "cta": {
                             "header": "Show your next client a working agent",
