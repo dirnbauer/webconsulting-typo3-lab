@@ -237,7 +237,65 @@ final class DesiderioCountsTest extends TestCase
                 $report($fact, $stated, $offset, $label . ' = ' . $value);
             }
         }
+
+        // Series: chart data as "Label | value" lines in one string, or as a JSON
+        // list of {"label", "value"} objects with numeric values. Each part is a
+        // stated count, and a series of the four component layers states the
+        // total the chart shows next to it ("Total 62 components").
+        foreach (self::series($text) as [$items, $offset]) {
+            $layers = [];
+            foreach ($items as [$label, $stated]) {
+                $fact = self::factOfLabel($label) ?? (strtolower(trim($label)) === 'layouts' ? 'layouts' : null);
+                if ($fact === null || self::excepted($file, $label)) {
+                    continue;
+                }
+                if ($stated !== $facts[$fact]) {
+                    $report($fact, $stated, $offset, $label . ' = ' . $stated);
+                }
+                if (in_array($fact, ['atoms', 'molecules', 'layouts', 'organisms'], true)) {
+                    $layers[$fact] = $stated;
+                }
+            }
+            if (count($layers) === 4 && array_sum($layers) !== $facts['components']) {
+                $report('components', array_sum($layers), $offset, 'series total of ' . implode(' + ', $layers));
+            }
+        }
         return $out;
+    }
+
+    /**
+     * The label/value series in a text, each with its offset.
+     *
+     * @return list<array{list<array{string, int}>, int}>
+     */
+    private static function series(string $text): array
+    {
+        $found = [];
+        // "Atoms | 17\nMolecules | 38\n…" inside a JSON or PHP string (escaped or real line breaks).
+        preg_match_all('/"((?:[^"\\\\]|\\\\.)*\|(?:[^"\\\\]|\\\\.)*)"|\'((?:[^\'\\\\]|\\\\.)*\|(?:[^\'\\\\]|\\\\.)*)\'/', $text, $strings, PREG_OFFSET_CAPTURE);
+        foreach ($strings[0] as $i => [, $offset]) {
+            $string = $strings[1][$i][0] !== '' ? $strings[1][$i][0] : ($strings[2][$i][0] ?? '');
+            $items = [];
+            foreach (preg_split('/\\\\n|\n/', $string) ?: [] as $line) {
+                if (preg_match('/^\s*([^|]+?)\s*\|\s*(\d{1,3}(?:,\d{3})?)\s*$/', $line, $m)) {
+                    $items[] = [$m[1], (int)str_replace(',', '', $m[2])];
+                }
+            }
+            if ($items !== []) {
+                $found[] = [$items, $offset];
+            }
+        }
+        // [{"label":"Atoms","value":17}, …], also as an escaped JSON string inside JSON.
+        $unescaped = str_replace('\\"', '"', $text);
+        preg_match_all('/\[\s*\{[^\[\]]*\}\s*\]/', $unescaped, $lists, PREG_OFFSET_CAPTURE);
+        foreach ($lists[0] as [$list, $offset]) {
+            preg_match_all('/\{[^{}]*"label"\s*:\s*"([^"]*)"[^{}]*"value"\s*:\s*(\d{1,3}(?:,\d{3})?)\s*[,}]/', $list, $objects, PREG_SET_ORDER);
+            $items = array_map(static fn(array $m): array => [$m[1], (int)str_replace(',', '', $m[2])], $objects);
+            if ($items !== []) {
+                $found[] = [$items, $offset];
+            }
+        }
+        return $found;
     }
 
     #[Test]
@@ -280,5 +338,26 @@ final class DesiderioCountsTest extends TestCase
         foreach (['states 62 components', 'states 94 elements', 'states 8 forms', 'states 6 presets', 'states 37 molecules'] as $expected) {
             self::assertStringContainsString($expected, $all);
         }
+    }
+
+    #[Test]
+    public function aSeriesWithAWrongPartOrTotalIsFound(): void
+    {
+        // The pie chart of /content-types/data-dashboards/ until 2026-12-06: "Molecules 37 … Total 62 components".
+        $found = self::mismatches('chart-pie/fixture.json', implode("\n", [
+            '"segments": "Atoms | 17\nMolecules | 37\nLayouts | 4\nOrganisms | 4",',
+            '"chart_data": "[{\"label\":\"Atoms\",\"value\":17},{\"label\":\"Molecules\",\"value\":37},{\"label\":\"Layouts\",\"value\":4},{\"label\":\"Organisms\",\"value\":4}]",',
+        ]));
+        $all = implode("\n", $found);
+        self::assertCount(4, $found, $all);
+        self::assertSame(2, substr_count($all, 'states 37 molecules'), $all);
+        self::assertSame(2, substr_count($all, 'states 62 components'), $all);
+
+        $right = self::mismatches('chart-pie/fixture.json', implode("\n", [
+            '"segments": "Atoms | 17\nMolecules | 38\nLayouts | 4\nOrganisms | 4",',
+            '"chart_data": "[{\"label\":\"Atoms\",\"value\":17},{\"label\":\"Molecules\",\"value\":38},{\"label\":\"Layouts\",\"value\":4},{\"label\":\"Organisms\",\"value\":4}]",',
+            '"segments": "Hero | 21\nNavigation | 24",',
+        ]));
+        self::assertSame([], $right, implode("\n", $right));
     }
 }

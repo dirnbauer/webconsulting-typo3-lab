@@ -17,7 +17,7 @@
             "title": "Desiderio: finished TYPO3 pages from 244 elements",
             "subtitle": "A shadcn/ui design system for TYPO3 v14, themed from the site settings",
             "abstract": "Desiderio gives editors 244 ready-made content elements in 10 groups. One site setting changes colours, fonts and corners on every page.",
-            "description": "Desiderio brings 244 content elements, 62 Fluid components and 15 theme presets to TYPO3 v14. Change the look in the site settings, without a rebuild.",
+            "description": "Desiderio brings 244 content elements, 63 Fluid components and 15 theme presets to TYPO3 v14. Change the look in the site settings, without a rebuild.",
             "date": "2026-04-20 09:00:00",
             "categories": [
                 "Design"
@@ -29,7 +29,7 @@
                 "Fluid"
             ],
             "featuredImage": {
-                "file": "frontend-feature-desiderio-home-hero-b85b6c67.webp",
+                "file": "frontend-feature-desiderio-home-hero-76303610.webp",
                 "alternative": "Desiderio home page with the headline “Ship TYPO3 client sites in days, not weeks”, download and pricing buttons, and a photo of an agency team working together."
             },
             "content": [
@@ -52,7 +52,7 @@
                 },
                 {
                     "header": "What you get in one Composer package",
-                    "body": "<ul><li><strong>244 content elements</strong> in 10 groups, each with English and German demo content.</li><li><strong>62 Fluid components</strong>: 17 atoms, 37 molecules, 4 layouts and 4 organisms.</li><li><strong>15 theme presets</strong> and five icon libraries, chosen in the site settings.</li><li><strong>Site sets</strong> that restyle the Blog extension, News, Apache Solr and Powermail with the same components.</li><li><strong>8 Form Framework forms</strong>, ready to place and wired to the elements.</li><li><strong>A seed command</strong> that builds a demo page tree with every element.</li></ul><p>For new elements from shadcn registries, read <a href=\"/14/innesto-new-content-elements-in-one-command\">our post on Innesto</a>.</p>"
+                    "body": "<ul><li><strong>244 content elements</strong> in 10 groups, each with English and German demo content.</li><li><strong>63 Fluid components</strong>: 17 atoms, 38 molecules, 4 layouts and 4 organisms.</li><li><strong>15 theme presets</strong> and five icon libraries, chosen in the site settings.</li><li><strong>Site sets</strong> that restyle the Blog extension, News, Apache Solr and Powermail with the same components.</li><li><strong>8 Form Framework forms</strong>, ready to place and wired to the elements.</li><li><strong>A seed command</strong> that builds a demo page tree with every element.</li></ul><p>For new elements from shadcn registries, read <a href=\"/14/innesto-new-content-elements-in-one-command\">our post on Innesto</a>.</p>"
                 },
                 {
                     "header": "What it needs and what it costs",
@@ -192,7 +192,7 @@
                 "Accessibility"
             ],
             "featuredImage": {
-                "file": "feature-visual-editor-element-library-17a5d6ac.webp",
+                "file": "feature-visual-editor-element-library-e630cce5.webp",
                 "alternative": "TYPO3 Visual Editor with the Add content panel open, showing element cards with rendered previews and keyword chips."
             },
             "content": [
@@ -204,7 +204,7 @@
                     "header": "An element library with live previews",
                     "body": "<p>A round button opens a side panel of content element types. Each card is a rendered preview with keyword chips. Drag a card onto a drop zone, and the element arrives pre-filled from its demo record. So a new section never starts empty.</p><p>The search forgives typos. Type <em>testimonal</em>, and the library still finds the testimonial elements, with a 'Did you mean' link. Elements you used recently stay at the top.</p>",
                     "image": {
-                        "file": "feature-visual-editor-search-cf0a8d71.webp",
+                        "file": "feature-visual-editor-search-23103be8.webp",
                         "alternative": "Element library search for the misspelt word testimonal, listing testimonial elements and a Did you mean suggestion.",
                         "caption": "A typo still finds the testimonial elements."
                     }
@@ -213,7 +213,7 @@
                     "header": "Layout options and links on the page",
                     "body": "<p>The field chooser is a popover with the record's choice fields: selects, category trees, links, checkboxes and colours. It groups them like the backend form. Open it from the element's action bar or from a button on an editable text. Changes wait in the Visual Editor's pending list until you save.</p><p>Hover a button, and a chain icon opens the TYPO3 link browser for its link field. The rich-text toolbar sits in one row above the text. Bold, italic, link and bulleted list stay visible, and the other buttons sit behind 'Show more items'.</p>",
                     "image": {
-                        "file": "feature-visual-editor-field-chooser-a068f1c8.webp",
+                        "file": "feature-visual-editor-field-chooser-a8716d4f.webp",
                         "alternative": "Visual Editor with the Field settings popover open on the homepage hero, showing the Background setting in the Appearance tab.",
                         "caption": "The Field settings popover groups the options in the tabs of the backend form."
                     }
@@ -959,7 +959,7 @@
                 "Backend"
             ],
             "featuredImage": {
-                "file": "frontend-feature-agentation-frontend-note-2687acec.webp",
+                "file": "frontend-feature-agentation-frontend-note-70e2f466.webp",
                 "alternative": "Agentation feedback draft attached to the current Desiderio homepage headline beside an agency team photo."
             },
             "content": [
@@ -1018,7 +1018,7 @@
                 "MCP"
             ],
             "featuredImage": {
-                "file": "frontend-feature-llms-txt-llms-c6dcc0ac.webp",
+                "file": "frontend-feature-llms-txt-llms-81d3438c.webp",
                 "alternative": "The llms.txt of the lab site: site title, summary, a pointer to agents.md and link lists with descriptions per section."
             },
             "content": [
@@ -1030,7 +1030,7 @@
                     "header": "llms.txt maps your content",
                     "body": "<p>The llms.txt follows version 2 of the llms.txt proposal. It starts with the site title and a summary, then points agents to agents.md. Each visible first-level page becomes a section, with its visible children as links, up to 25 per section. Hidden, timed-out, noindex and nav-hidden pages never appear.</p><p>Editors steer it through page properties. The root page's description becomes the summary, and each page's title and description become its link. Every language gets its own file, with translated titles and URLs.</p>",
                     "image": {
-                        "file": "frontend-feature-llms-txt-per-language-052280a8.webp",
+                        "file": "frontend-feature-llms-txt-per-language-7af67176.webp",
                         "alternative": "German llms.txt of the lab site with a German summary, German section titles and links to /de/ pages.",
                         "caption": "Each language base serves its own llms.txt."
                     }
@@ -1039,7 +1039,7 @@
                     "header": "agents.md explains your machine interfaces",
                     "body": "<p>The agents.md file is an operating guide for agents. It lists only the interfaces your installation really has. It names the MCP server and the <a href=\"/14/abilities-registry-one-rulebook-for-ai-agents\">Abilities Registry</a>, with each ability's risk tier. It also names the sitemap and, with the <a href=\"/14/x402-paywall-sell-pages-to-people-and-agents\">x402 Paywall</a>, the lane for paid content. Each entry appears only when that extension is installed.</p>",
                     "image": {
-                        "file": "frontend-feature-llms-txt-agents-md-5e603f90.webp",
+                        "file": "frontend-feature-llms-txt-agents-md-2696d5f5.webp",
                         "alternative": "The agents.md of the lab site: MCP endpoint, abilities registry with REST and CLI access, and abilities with risk tiers.",
                         "caption": "The agents.md lists the MCP endpoint and each ability with its risk tier."
                     }
@@ -1076,7 +1076,7 @@
                 "Open source"
             ],
             "featuredImage": {
-                "file": "frontend-feature-desiderio-home-hero-b85b6c67.webp",
+                "file": "frontend-feature-desiderio-home-hero-76303610.webp",
                 "alternative": "Desiderio home page with the headline “Ship TYPO3 client sites in days, not weeks”, download and pricing buttons, and a photo of an agency team working together."
             },
             "content": [
