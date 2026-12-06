@@ -4132,3 +4132,173 @@ Each moves below its page header; none of the three pages has a hero after its h
 
 In every view the rendered order equals the database order, with the film second. No other element moved, and
 none appears twice; this was compared row by row in all four languages.
+
+# Round 12 (2026-12-06, 05:10 to 06:00): the page-module screenshot, and every film on the site checked
+
+## Which films showed the page-module screenshot
+
+I searched the specs and data of both pipelines for `feature-desiderio-page-module`:
+- **The 21 new-design films:** none uses it.
+- **The older films:** only the Desiderio feature film (`/features/desiderio/`, page 1073). It did not show the
+  German screenshot. It showed an English still of its own (`stills/backend/desiderio-page-module.jpg`, no longer in the
+  cache), with "62 Fluid components" and "17 atoms, 37 molecules", and its right column cut at the frame.
+
+Fixed with a picture refresh:
+- **Spec:** `films/features.mjs` now names the new showcase screenshot `feature-desiderio-page-module-903906e4.webp`.
+- **Focus point:** its entry in `data/focus.json` was the old file's crop, which would have cut the right column again.
+  It is now the whole card, `[0.065, 0.016, 0.869, 0.968]`, which the voice describes ("every element shows a preview
+  card"). Both columns read in full: "63 Fluid components", "17 atoms, 38 molecules, 4 layouts and 4 organisms".
+- **Host copy:** the host's `vendor/webconsulting/desiderio` is a copy from 4 December, not a link, and the film server
+  reads Desiderio's images from it. I copied the one new screenshot in.
+- **Proof** (`ea8d1590` → `237ac828`): 58.7 s, 1761 frames, the audio stream bit-identical, the English caption track
+  identical, `--check-picture` clean. Frames differ only in the shots: the page-module shot, and at shot changes the
+  current pipeline's dark veil where the old render blurred bright (as in the wp7 batch).
+- **Seeded** with `--pictures-only` (a second dry run reported 0) and checked on the page: 16 of 16 views, played to the
+  end in four languages, axe 0 / 0.
+- **Old files:** seven unused files of this film were removed through TYPO3's file API.
+
+## Every film on the site checked
+
+**Method:**
+- every older film on a page (47, including the templates film), the 21 new films and the Desiderio product film;
+- frames every 1.5 s, read with macOS Vision OCR (1829 frames for the older films);
+- the spoken text from each film's English caption track;
+- both checked against the canon's own forbidden-fact patterns (the ones `content:audit` uses), the brief's names
+  (Form Studio, Netresearch / Lufox Digital, no download), the fact checker's table and the canon's values (counts,
+  prices, MedAtlas, CapexOne, T3 Ops, Astryx), and versions.
+
+**Spoken errors:** none.
+- Every number the voices say holds today: 244, the ten group counts, 15 presets, 17 website tools, 250 elements and
+  25 themes, prices, MedAtlas 622 / 287 / 133 / 272, CapexOne 40 h / 3 % / 173, T3 Ops 22 / four times a day / 64,
+  fifteen Innesto stats elements, fifteen Skillspector rules, the templates' ten and 237, 299 addresses.
+- "by Netresearch" (nr-llm, nr-vault) stays, as the owner wants. `netresearch/nr-llm` and `netresearch/nr-vault` on
+  screen are still the packages' Composer names.
+- No film speaks of a download of the lab. DOCX Editor's "download the page" is the feature.
+
+**On-screen errors corrected** (all in pictures the pipelines capture themselves):
+- **Seven content-types group films** (`-content-editorial`, `-data-dashboards`, `-features-benefits`,
+  `-footers-utility-areas`, `-hero-landing-intros`, `-navigation-wayfinding`, `-trust-social-proof`): their element
+  stills, captured earlier from the group pages, said "62 (Fluid) components" or "37 molecules".
+  - The stills were captured again (`capture-frontend.mjs --only=elements`); the pages are correct now.
+  - Each page now has its own film near the top, so the still numbers moved by two. `films/content-types.mjs` names
+    the same element types under their new numbers: 70 references, each matched to exactly one still.
+- **`themes`:** its home-page stills showed a "Download the demo" button. Captured again (`--only=themes`).
+- **`ai`** (new design): its llms.txt picture said "62 Fluid components". Captured again
+  (`footage/ai/capture.mjs --only=llms`) and rendered whole with the same takes.
+
+| Film | Old → new | Length | Frames | Audio stream | Captions | OCR of the new film |
+|---|---|---|---|---|---|---|
+| content-types-content-editorial | 7af1edd2 → 6e493b4a | 33.50 s = | 1005 = | identical | identical | no 62 / 37 / download |
+| content-types-data-dashboards | feeec800 → 010279a7 | 35.80 s = | 1074 = | identical | identical | 63 ×3, 38 ×1 |
+| content-types-features-benefits | 4d56b461 → aa0d0645 | 31.98 s = | 959 = | identical | identical | 63 ×1 |
+| content-types-footers-utility-areas | a78dea21 → baf3aea5 | 33.60 s = | 1008 = | identical | identical | 63 ×2, 38 ×1 |
+| content-types-hero-landing-intros | d06212e3 → d25d8d69 | 30.91 s = | 927 = | identical | identical | 63, 38 |
+| content-types-navigation-wayfinding | 4323de5a → 4f3b5683 | 33.60 s = | 1008 = | identical | identical | 63 |
+| content-types-trust-social-proof | 820b9c0a → e917bcc8 | 32.84 s = | 985 = | identical | identical | 63, 38 |
+| themes | 24d5042d → 83f77372 | 53.13 s = | 1594 = | identical | identical | no download button |
+| ai | 0261c772 → 820f3275 | 54.15 s = | 1624 = | identical | en, de, zh, hu identical | 63; only 41.1–49.6 s differ |
+
+**Seeding, and a workspace incident.**
+- **What happened:** at 05:41:05 the `_cli_` backend user was switched to workspace 4 ("AI Review Test"). It was not me;
+  the database cleanup was running then. My `--pictures-only` seed at 05:48 therefore wrote its 64 new references into
+  workspace 4 as drafts, and the live pages kept the old films.
+- **What I did:** I removed exactly those 64 drafts (workspace 4 again holds only its 6 earlier references) and did not
+  touch the user's workspace.
+- **After 06:00,** with `_cli_` back in the live workspace, I seeded:
+  - the eight films with `--pictures-only`: 16 file fields, second dry run 0, every reference in workspace 0;
+  - `ai` with a normal seed (3 file fields), then `content:translate --pages=2229`, which synchronised the references in
+    de, zh and hu (0 missing, second dry run 0);
+  - caches flushed for the nine pages only.
+- **Page checks:** all nine pass 16 of 16 views, play to the end in four languages, axe 0 / 0. The older films keep their
+  one English track; `ai` has four.
+- **Old files:** 61 unused files of the nine films removed through TYPO3's file API.
+
+**On-screen errors that need new showcase screenshots** (committed in the Desiderio package; their owner re-captures them):
+
+| Screenshot | Film | Shows |
+|---|---|---|
+| `frontend-feature-llms-txt-agents-md-5e603f90.webp` | llms-txt | "62 Fluid components" |
+| `frontend-feature-llms-txt-per-language-052280a8.webp` | llms-txt | "62 Fluid-Komponenten" |
+| `feature-llms-txt-source-fields-d15e6c67.webp` | llms-txt | "62 Fluid components" |
+| `frontend-feature-solr-dark-mode-bfe145bf.webp` | solr | "17 atoms 37 molecules" |
+| `frontend-feature-news-article-cbd5d351.webp` | news | "Download the demo" |
+| `feature-visual-editor-search-cf0a8d71.webp` | visual-editor | "Download the demo" |
+| `feature-visual-editor-element-library-17a5d6ac.webp`, `-field-chooser-a068f1c8.webp` | Desiderio product film (editing scene) | "Download the demo" (cut) |
+
+**On a page, not in a film:** `/content-types/data-dashboards/` still has the pie chart "The components behind every
+element" with "Molecules 37 … Total 62 components" (`desiderio_chartpie`). It needs the Desiderio fixture or the
+page's content corrected.
+
+## Every film on the site
+
+| Film | Page | Length | Design | Last rendered | Still untrue on screen or spoken |
+|---|---|---|---|---|---|
+| agentic-skills | /ai/agentic-skills (8243) | 54.3 s | new (5 Dec) | 2026-12-05 | none found |
+| ai | /ai (2229) | 54.1 s | new (5 Dec) | 2026-12-06 | llms.txt picture said "62 Fluid components"; corrected (render of 6 Dec, seeded 06:00) |
+| developer-tools | /developer-tools (10675) | 50.7 s | new (5 Dec) | 2026-12-05 | none found |
+| hardware | /developer-tools/local-models/hardware (10681) | 54.1 s | new (5 Dec) | 2026-12-05 | none found |
+| inkling-small | /developer-tools/local-models/inkling-small (10679) | 61.9 s | new (5 Dec) | 2026-12-05 | none found |
+| lab-overview | /resources (2232) | 55.9 s | new (5 Dec) | 2026-12-05 | none found |
+| local-models | /developer-tools/local-models (10678) | 44.8 s | new (5 Dec) | 2026-12-05 | none found |
+| qwen-4-35b | /developer-tools/local-models/qwen-4-35b (10680) | 71.7 s | new (5 Dec) | 2026-12-05 | none found |
+| redaktion | /software/typewright (8447) | 56.4 s | new (5 Dec) | 2026-12-05 | none found |
+| skills-accessibility | /ai/agentic-skills/accessibility (8532) | 50.1 s | new (5 Dec) | 2026-12-05 | none found |
+| skills-code-migration | /ai/agentic-skills/code-migration (8527) | 57.4 s | new (5 Dec) | 2026-12-05 | none found |
+| skills-content-modelling | /ai/agentic-skills/content-modelling (8528) | 56.6 s | new (5 Dec) | 2026-12-05 | none found |
+| skills-design-system | /ai/agentic-skills/design-system (8530) | 55.2 s | new (5 Dec) | 2026-12-05 | none found |
+| skills-editor-experience | /ai/agentic-skills/editor-experience (8529) | 49.4 s | new (5 Dec) | 2026-12-05 | none found |
+| skills-proven-site-upgrade | /ai/agentic-skills/proven-site-upgrade (8525) | 52.2 s | new (5 Dec) | 2026-12-05 | none found |
+| skills-release-open-source | /ai/agentic-skills/release-open-source (8536) | 49.1 s | new (5 Dec) | 2026-12-05 | none found |
+| skills-search-seo-agents | /ai/agentic-skills/search-seo-agents (8533) | 56.3 s | new (5 Dec) | 2026-12-05 | none found |
+| skills-security-operations | /ai/agentic-skills/security-operations (8534) | 57.3 s | new (5 Dec) | 2026-12-05 | none found |
+| skills-testing-quality | /ai/agentic-skills/testing-quality (8535) | 46.5 s | new (5 Dec) | 2026-12-05 | none found |
+| skills-upgrade-planning | /ai/agentic-skills/upgrade-planning (8526) | 50.8 s | new (5 Dec) | 2026-12-05 | none found |
+| skills-v14-development | /ai/agentic-skills/v14-development (8531) | 49.2 s | new (5 Dec) | 2026-12-05 | none found |
+| agent-nexus | /ai/agent-nexus (2086) | 60.1 s | old | 2026-12-04 | none found |
+| agentation | /ai/agentation (1079) | 49.8 s | old | 2026-12-04 | none found |
+| astryx | /features/astryx (2079) | 58.2 s | old | 2026-12-04 | none found |
+| blog | /features/blog (1072) | 54.8 s | old | 2026-12-04 | none found |
+| capex-one | /software/capex-one (8232) | 71.7 s | old | 2026-12-04 | none found |
+| content-types | /content-types (1093) | 53.3 s | old | 2026-12-04 | none found |
+| content-types-content-editorial | /content-types/content-editorial (664) | 33.5 s | old | 2026-12-06 | captured page said "62 (Fluid) components" / "37 molecules"; corrected (render of 6 Dec, seeded 06:00) |
+| content-types-data-dashboards | /content-types/data-dashboards (666) | 35.8 s | old | 2026-12-06 | captured page said "62 (Fluid) components" / "37 molecules"; corrected (render of 6 Dec, seeded 06:00) |
+| content-types-features-benefits | /content-types/features-benefits (667) | 32.0 s | old | 2026-12-06 | captured page said "62 (Fluid) components" / "37 molecules"; corrected (render of 6 Dec, seeded 06:00) |
+| content-types-footers-utility-areas | /content-types/footers-utility-areas (668) | 33.6 s | old | 2026-12-06 | captured page said "62 (Fluid) components" / "37 molecules"; corrected (render of 6 Dec, seeded 06:00) |
+| content-types-hero-landing-intros | /content-types/hero-landing-intros (669) | 30.9 s | old | 2026-12-06 | captured page said "62 (Fluid) components" / "37 molecules"; corrected (render of 6 Dec, seeded 06:00) |
+| content-types-leads-conversion | /content-types/leads-conversion (665) | 36.5 s | old | 2026-12-04 | none found |
+| content-types-navigation-wayfinding | /content-types/navigation-wayfinding (670) | 33.6 s | old | 2026-12-06 | captured page said "62 (Fluid) components" / "37 molecules"; corrected (render of 6 Dec, seeded 06:00) |
+| content-types-people-team | /content-types/people-team (673) | 30.8 s | old | 2026-12-04 | none found |
+| content-types-plans-pricing | /content-types/plans-pricing (671) | 33.2 s | old | 2026-12-04 | none found |
+| content-types-trust-social-proof | /content-types/trust-social-proof (672) | 32.8 s | old | 2026-12-06 | captured page said "62 (Fluid) components" / "37 molecules"; corrected (render of 6 Dec, seeded 06:00) |
+| context-edit-records | /features/context-edit-records (8182) | 44.3 s | old | 2026-12-04 | none found |
+| desiderio | /features/desiderio (1073) | 58.7 s | old | 2026-12-06 | fixed and seeded: page module now English with 63 components and 38 molecules (was 62 / 37) |
+| desiderio-product | / (505) | 91.2 s | own (Desiderio package) | 2026-12-06 | editing scene: committed screenshots `feature-visual-editor-element-library-17a5d6ac` and `-field-chooser-a068f1c8` show a cut "Download the demo" button: need new screenshots |
+| docx-editor | /features/docx-editor (2081) | 125.3 s | old | 2026-12-04 | backend header shows TYPO3 14.3.10 (the lab runs 14.3.12); a dated screenshot, minor |
+| easy-workspace | /features/easy-workspace (1071) | 49.6 s | old | 2026-12-04 | none found |
+| features | /features (1068) | 75.5 s | old | 2026-12-04 | none found |
+| how-we-earn | /pricing/how-we-earn (8341) | 58.4 s | old | 2026-12-04 | none found |
+| image-workbench | /features/image-workbench (2082) | 44.1 s | old | 2026-12-04 | none found |
+| innesto | /features/innesto (8180) | 61.4 s | old | 2026-12-04 | none found |
+| jev | /ai/jev (2083) | 52.2 s | old | 2026-12-04 | none found |
+| ledger | /software/ledger (8230) | 57.0 s | old | 2026-12-04 | none found |
+| llms-txt | /ai/llms-txt (2087) | 55.3 s | old | 2026-12-04 | three showcase screenshots say "62 Fluid components" (`frontend-feature-llms-txt-agents-md-5e603f90`, `-per-language-052280a8` "62 Fluid-Komponenten", `feature-llms-txt-source-fields-d15e6c67`): need new screenshots |
+| mcp-server | /ai/mcp-server (1070) | 49.0 s | old | 2026-12-04 | none found |
+| medatlas | /software/medatlas (8231) | 63.6 s | old | 2026-12-04 | none found |
+| news | /features/news (8181) | 56.6 s | old | 2026-12-04 | showcase screenshot `frontend-feature-news-article-cbd5d351` shows a "Download the demo" button: needs a new screenshot |
+| nr-llm-manual | /ai/nr-llm-manual (1309) | 58.3 s | old | 2026-12-04 | none found |
+| nr-vault | /features/nr-vault (8183) | 50.8 s | old | 2026-12-04 | none found |
+| powermail | /features/powermail (1076) | 51.4 s | old | 2026-12-04 | none found |
+| records-list | /features/records-list (1069) | 53.3 s | old | 2026-12-04 | none found |
+| sg-apicore | /features/sg-apicore (1080) | 56.2 s | old | 2026-12-04 | none found |
+| skillflow | /ai/skillflow (1081) | 46.8 s | old | 2026-12-04 | none found |
+| skillspector | /ai/skillspector (2085) | 47.9 s | old | 2026-12-04 | none found |
+| solr | /features/solr (1074) | 43.9 s | old | 2026-12-04 | showcase screenshot `frontend-feature-solr-dark-mode-bfe145bf` shows "17 atoms 37 molecules": needs a new screenshot |
+| t3-ops | /software/t3-ops (8229) | 63.5 s | old | 2026-12-04 | none found |
+| templates | /templates (7930) | 91.2 s | own (webcon_templates) | 2026-12-04 | none found |
+| themes | /themes (1311) | 53.1 s | old | 2026-12-06 | home page showed "Download the demo"; corrected (render of 6 Dec, seeded 06:00) |
+| typo3-abilities | /ai/typo3-abilities (1240) | 47.4 s | old | 2026-12-04 | none found |
+| typo3-v14-strategy | /typo3-v14-strategy (1121) | 65.0 s | old | 2026-12-04 | none found |
+| usability-slogans | /usability-slogans (8342) | 305.3 s | old | 2026-12-04 | none found |
+| visual-editor | /features/visual-editor (2080) | 73.5 s | old | 2026-12-04 | showcase screenshot `feature-visual-editor-search-cf0a8d71` shows "Download the demo": needs a new screenshot |
+| workos | /features/workos (1075) | 49.4 s | old | 2026-12-04 | none found |
+| x402 | /features/x402-paywall (1077) | 54.7 s | old | 2026-12-04 | none found |

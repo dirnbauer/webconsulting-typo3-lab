@@ -17,8 +17,8 @@ export default Object.fromEntries([
         title: { sub: '244 finished content elements for TYPO3', key: 'webconsulting/desiderio', say: 'Desiderio gives editors 244 finished content elements, in ten groups.' },
         shots: [
             { image: 'Backend/feature-desiderio-content-wizard-f80cbefc.webp', eyebrow: 'Content wizard', head: 'Ten groups, one wizard', say: 'Editors pick heroes, pricing tables, charts and forms from the content wizard.' },
-            // The tour screenshot shows the German translation; this still is the English element.
-            { image: 'stills/backend/desiderio-page-module.jpg', eyebrow: 'Page module', head: 'A preview card for every element', say: 'In the page module, every element shows a preview card, so nobody opens forms to find content.' },
+            // The tour screenshot of the page module, English since 2026-12-06 (63 components, 38 molecules).
+            { image: 'Backend/feature-desiderio-page-module-903906e4.webp', eyebrow: 'Page module', head: 'A preview card for every element', say: 'In the page module, every element shows a preview card, so nobody opens forms to find content.' },
             { image: 'Frontend/frontend-feature-desiderio-theme-presets-f63d31b0.webp', eyebrow: 'Theme presets', head: 'One setting changes the look', say: 'Pick one of 15 theme presets in the site settings, and every page follows without a rebuild.' },
             { image: 'Frontend/frontend-feature-desiderio-chapter-pricing-c1cd90b1.webp', eyebrow: 'Per page tree', head: 'A preset for each page tree', say: 'Each page tree can have its own preset. This pricing chapter runs in Midnight.' },
         ],
