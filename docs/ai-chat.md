@@ -2,14 +2,14 @@
 
 The backend chat of this lab is the **AI Chat by
 [Netresearch DTT GmbH](https://www.netresearch.de/)**:
-[`netresearch/nr-mcp-agent`](https://github.com/netresearch/t3x-nr-mcp-agent)
+[`netresearch/nr-mcp-agent`](https://github.com/lufox-digital/t3x-nr-mcp-agent)
 (extension key `nr_mcp_agent`), on Netresearch's
-[`nr-llm`](https://github.com/netresearch/t3x-nr-llm) agent runtime and
-[`nr-vault`](https://github.com/netresearch/t3x-nr-vault) for the provider key.
+[`nr-llm`](https://github.com/lufox-digital/t3x-nr-llm) agent runtime and
+[`nr-vault`](https://github.com/lufox-digital/t3x-nr-vault) for the provider key.
 It replaced our own `webconsulting/typo3-ai-assistant` on 2026-11-20. That
 extension had grown out of nr-mcp-agent in the first place; the original is
 now maintained far beyond it, so the lab runs the original. Cowriter
-([`netresearch/t3-cowriter`](https://github.com/netresearch/t3x-cowriter)) adds
+([`netresearch/t3-cowriter`](https://github.com/lufox-digital/t3x-cowriter)) adds
 the same stack to the rich text editor.
 
 ## Where it appears
@@ -60,7 +60,7 @@ fields that differ.
 
 | What | Value |
 |---|---|
-| nr-llm configuration `backend-ai-chat` | The lab's tool model `gpt-5-mini` (found by identifier; without it the default model if it can call tools, else the first active tool-capable one). The default GPT-5.6 Terra cannot: OpenAI refuses function tools with `reasoning_effort` on Chat Completions for it; temperature 0.3 (dropped by nr-llm for reasoning models); 4096 tokens; an identity and tool-use system prompt adapted from [netresearch/typo3-demo](https://github.com/netresearch/typo3-demo) that names this lab |
+| nr-llm configuration `backend-ai-chat` | The lab's tool model `gpt-5-mini` (found by identifier; without it the default model if it can call tools, else the first active tool-capable one). The default GPT-5.6 Terra cannot: OpenAI refuses function tools with `reasoning_effort` on Chat Completions for it; temperature 0.3 (dropped by nr-llm for reasoning models); 4096 tokens; an identity and tool-use system prompt adapted from [netresearch/typo3-demo](https://github.com/lufox-digital/typo3-demo) that names this lab |
 | nr-llm task `backend-ai-chat` | Category system, points at that configuration; the chat runs on it. Its prompt also says: when you answer in German, address the user with "Sie" (the task prompt reaches every conversation, also on a site with its own `nrllm.configuration`) |
 | Cowriter tasks | `improve-text`, `summarize`, `extend`, `fix-grammar`, `translate-en`, `translate-de` (category content, on the existing `content-assistant` configuration, in this order), as in typo3-demo; t3-cowriter ships none. `translate-de` renders "you" as "Sie"; the others keep the address of the text they get |
 | Reading tools | As nr-llm ships them (nearly all on), plus `ask_choice`, `highlight_record` and `check_page_metadata`. The `*_raw` readers and `send_fal_file` stay off |
