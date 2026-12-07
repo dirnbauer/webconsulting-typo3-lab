@@ -307,6 +307,17 @@
     margin-block-end: 16px;
 }
 
+/* When WorkOS moves its form out of #typo3-login-form, keep WorkOS first
+   and the injected Passkey option (with its "or" divider) below it. */
+.webcon-login .typo3-login-form:has(> .workos-login) {
+    display: flex;
+    flex-direction: column;
+}
+
+.webcon-login .typo3-login-form:has(> .workos-login) > #typo3-login-form {
+    order: 1;
+}
+
 .webcon-login .form-group {
     margin-block-end: 18px;
 }

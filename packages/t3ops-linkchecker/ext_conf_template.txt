@@ -1,0 +1,12 @@
+# cat=basic; type=string; label=Dedicated installation key: At least 32 characters. Configure the same key in T3 Ops.
+secret =
+# cat=basic; type=int+; label=Backend service user: Dedicated non-administrator user ID.
+backendUser = 0
+# cat=basic; type=string; label=Sites: Comma-separated TYPO3 site identifiers included in link checks.
+sites =
+# cat=basic; type=string; label=Backend URL: Actual HTTPS backend entry point for record edit links.
+backendUrl =
+# cat=basic; type=string; label=HTTP authentication username: Optional, only used for requests to this backend URL's origin.
+selfAuthUsername =
+# cat=basic; type=string; label=HTTP authentication password: Optional, only used for requests to this backend URL's origin.
+selfAuthPassword =

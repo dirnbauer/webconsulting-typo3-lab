@@ -1,0 +1,10 @@
+services:
+  Webconsulting\T3opsMonitoring\Controller\SecurityReportController:
+    autowire: true
+    autoconfigure: true
+
+  Webconsulting\T3opsMonitoring\EventListener\ReleaseInformation:
+    tags:
+      - name: event.listener
+        identifier: 't3ops-monitoring/release-information'
+        event: TYPO3\CMS\Backend\Backend\Event\SystemInformationToolbarCollectorEvent

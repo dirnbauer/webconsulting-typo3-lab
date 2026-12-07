@@ -45,6 +45,34 @@ if (getenv('IS_DDEV_PROJECT') !== 'true') {
         $mail['defaultMailFromName'] = trim((string)getenv('TYPO3_MAIL_FROM_NAME')) ?: 'webconsulting';
     }
 
+    $t3monitoringClient = [
+        'secret' => trim((string)getenv('TYPO3_T3MONITORING_SECRET')),
+        'allowedIps' => trim((string)getenv('TYPO3_T3MONITORING_ALLOWED_IPS')),
+        'enableDebugForErrors' => filter_var(getenv('TYPO3_T3MONITORING_ENABLE_DEBUG'), FILTER_VALIDATE_BOOL) ? '1' : '0',
+    ];
+
+    $t3opsLinkchecker = [
+        'secret' => trim((string)getenv('T3OPS_LINKS_SECRET')),
+        'backendUser' => max(0, (int)getenv('T3OPS_LINKS_BACKEND_USER')),
+        'sites' => trim((string)getenv('T3OPS_LINKS_SITES')),
+        'backendUrl' => trim((string)getenv('T3OPS_LINKS_BACKEND_URL')),
+    ];
+    $t3opsLinksSelfAuthUsername = trim((string)getenv('T3OPS_LINKS_SELF_AUTH_USERNAME'));
+    $t3opsLinksSelfAuthPassword = (string)getenv('T3OPS_LINKS_SELF_AUTH_PASSWORD');
+    if ($t3opsLinksSelfAuthUsername !== '' && $t3opsLinksSelfAuthPassword !== '') {
+        $t3opsLinkchecker['selfAuthUsername'] = $t3opsLinksSelfAuthUsername;
+        $t3opsLinkchecker['selfAuthPassword'] = $t3opsLinksSelfAuthPassword;
+    }
+
+    $trustedHostsPattern = '^typo3-lab\\.webconsulting\\.at$';
+    $applicationContext = trim((string)getenv('TYPO3_CONTEXT'));
+    if ($applicationContext === 'Production/Staging' || str_starts_with($applicationContext, 'Production/Staging/')) {
+        $stagingHost = strtolower((string)parse_url(trim((string)getenv('TYPO3_STAGING_BASE_URL')), PHP_URL_HOST));
+        if ($stagingHost !== '' && preg_match('/\A[a-z0-9](?:[a-z0-9-]*[a-z0-9])?(?:\.[a-z0-9](?:[a-z0-9-]*[a-z0-9])?)+\z/', $stagingHost) === 1) {
+            $trustedHostsPattern = '^' . str_replace('.', '\\.', $stagingHost) . '$';
+        }
+    }
+
     $GLOBALS['TYPO3_CONF_VARS'] = array_replace_recursive(
         $GLOBALS['TYPO3_CONF_VARS'],
         [
@@ -85,6 +113,8 @@ if (getenv('IS_DDEV_PROJECT') !== 'true') {
                 ],
             ],
             'EXTENSIONS' => [
+                't3monitoring_client' => $t3monitoringClient,
+                't3ops_linkchecker' => $t3opsLinkchecker,
                 'workos_auth' => [
                     // WorkOS owns authentication for its sessions, including
                     // email-code sign-in. Classic administrator logins keep
@@ -112,7 +142,7 @@ if (getenv('IS_DDEV_PROJECT') !== 'true') {
                 'reverseProxySSL' => '10.0.0.0/8,172.16.0.0/12,192.168.0.0/16',
                 // SYS.sitename ("webconsulting TYPO3 Lab · Live") comes from
                 // packages/site_package/ext_localconf.php, the same on DDEV and here.
-                'trustedHostsPattern' => '^typo3-lab\\.webconsulting\\.at$',
+                'trustedHostsPattern' => $trustedHostsPattern,
             ],
         ]
     );

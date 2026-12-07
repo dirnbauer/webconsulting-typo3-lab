@@ -42,6 +42,18 @@ services:
       TYPO3_CHAT_SETTINGS: ${TYPO3_CHAT_SETTINGS:-1}
       TYPO3_CHAT_WORKERS: ${TYPO3_CHAT_WORKERS:-2}
       TYPO3_AGENTNEXUS_CLEANUP: '0'
+      # T3 Ops monitoring (t3monitor/t3monitoring_client + webconsulting/t3ops-monitoring).
+      TYPO3_T3MONITORING_SECRET: ${TYPO3_T3MONITORING_SECRET:-}
+      TYPO3_T3MONITORING_ALLOWED_IPS: ${TYPO3_T3MONITORING_ALLOWED_IPS:-}
+      TYPO3_T3MONITORING_ENABLE_DEBUG: ${TYPO3_T3MONITORING_ENABLE_DEBUG:-0}
+      # T3 Ops link checker (webconsulting/t3ops-linkchecker); opt-in worker stays off by default.
+      TYPO3_LINKS_WORKER: ${TYPO3_LINKS_WORKER:-0}
+      T3OPS_LINKS_SECRET: ${T3OPS_LINKS_SECRET:-}
+      T3OPS_LINKS_BACKEND_USER: ${T3OPS_LINKS_BACKEND_USER:-0}
+      T3OPS_LINKS_SITES: ${T3OPS_LINKS_SITES:-}
+      T3OPS_LINKS_BACKEND_URL: ${T3OPS_LINKS_BACKEND_URL:-}
+      T3OPS_LINKS_SELF_AUTH_USERNAME: ${T3OPS_LINKS_SELF_AUTH_USERNAME:-}
+      T3OPS_LINKS_SELF_AUTH_PASSWORD: ${T3OPS_LINKS_SELF_AUTH_PASSWORD:-}
       # Only the data wizards the entrypoint names (nr-llm's trust zone, API
       # timeout and embedding sizes; nr-mcp-agent's approval notice, message
       # move and last-message time) and the "done" mark for nr-llm's skill

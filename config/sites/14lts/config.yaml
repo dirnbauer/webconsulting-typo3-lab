@@ -3,6 +3,9 @@ baseVariants:
   -
     base: 'https://typo3-lab.webconsulting.at/14/'
     condition: 'applicationContext == "Production"'
+  -
+    base: '%env(TYPO3_STAGING_BASE_URL)%/14/'
+    condition: 'applicationContext == "Production/Staging"'
 dependencies:
   - webconsulting/site-package-blog
   - webconsulting/lab-statistics

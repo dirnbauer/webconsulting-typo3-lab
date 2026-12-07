@@ -36,7 +36,7 @@ namespace Webconsulting\Lab\Build;
 final class CiDropPrivatePackages
 {
     /** The packages only in2code's Early Access Packagist serves. */
-    public const PRIVATE_PACKAGES = ['in2code/powermail', 'in2code/powermail_cond'];
+    public const PRIVATE_PACKAGES = ['in2code/powermail', 'in2code/powermail_cleaner', 'in2code/powermail_cond'];
 
     /** Private "composer" repositories this script knows how to drop. */
     public const DROPPED_REPOSITORY_URLS = ['https://in2code.repo.packagist.com/webconsulting/'];

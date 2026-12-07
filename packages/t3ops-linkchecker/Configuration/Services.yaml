@@ -1,0 +1,23 @@
+services:
+  _defaults:
+    autowire: true
+    autoconfigure: true
+    public: false
+  Webconsulting\T3opsLinkchecker\:
+    resource: '../Classes/*'
+  Webconsulting\T3opsLinkchecker\Endpoint:
+    public: true
+  Webconsulting\T3opsLinkchecker\ResolveContent:
+    public: true
+  Webconsulting\T3opsLinkchecker\WorkCommand:
+    tags:
+      - name: console.command
+        command: 't3ops:links:work'
+        description: 'Process queued T3 Ops link checks and reviewed repairs'
+        schedulable: true
+  Webconsulting\T3opsLinkchecker\ConfigureCommand:
+    tags:
+      - name: console.command
+        command: 't3ops:links:configure'
+        description: 'Connect this installation using a dedicated non-admin service account'
+        schedulable: false

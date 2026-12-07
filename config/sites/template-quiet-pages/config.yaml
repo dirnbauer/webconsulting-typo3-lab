@@ -3,6 +3,9 @@ baseVariants:
   -
     base: 'https://typo3-lab.webconsulting.at/templates/quiet-pages/'
     condition: 'applicationContext == "Production"'
+  -
+    base: '%env(TYPO3_STAGING_BASE_URL)%/templates/quiet-pages/'
+    condition: 'applicationContext == "Production/Staging"'
 rootPageId: 7080
 websiteTitle: 'Quiet Pages'
 dependencies:

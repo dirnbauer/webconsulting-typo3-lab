@@ -3,6 +3,9 @@ baseVariants:
   -
     base: 'https://typo3-lab.webconsulting.at/templates/atelier-ko/'
     condition: 'applicationContext == "Production"'
+  -
+    base: '%env(TYPO3_STAGING_BASE_URL)%/templates/atelier-ko/'
+    condition: 'applicationContext == "Production/Staging"'
 rootPageId: 7040
 websiteTitle: 'Atelier Kō'
 dependencies:

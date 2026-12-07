@@ -1,0 +1,22 @@
+<f:layout name="Module" />
+
+<f:section name="Content">
+    <h1>T3 Ops Security Review</h1>
+    <p>This report shows what TYPO3 can inspect locally. Use the T3 Ops Hardening tab and the project’s review records for external evidence.</p>
+    <f:if condition="{collectionFailed}">
+        <p class="alert alert-warning" role="status">TYPO3 could not collect the local configuration. The affected checks are unverified.</p>
+    </f:if>
+    <f:for each="{sections}" as="checks" key="heading">
+        <h2>{heading}</h2>
+        <table class="table table-striped">
+            <thead>
+                <tr><th scope="col">Check</th><th scope="col">Result</th></tr>
+            </thead>
+            <tbody>
+                <f:for each="{checks}" as="check">
+                    <tr><th scope="row">{check.label}</th><td>{check.status}</td></tr>
+                </f:for>
+            </tbody>
+        </table>
+    </f:for>
+</f:section>

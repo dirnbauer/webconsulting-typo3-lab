@@ -3,6 +3,9 @@ baseVariants:
   -
     base: 'https://typo3-lab.webconsulting.at/templates/fernlow/'
     condition: 'applicationContext == "Production"'
+  -
+    base: '%env(TYPO3_STAGING_BASE_URL)%/templates/fernlow/'
+    condition: 'applicationContext == "Production/Staging"'
 rootPageId: 7030
 websiteTitle: 'Fernlow Therapy'
 dependencies:

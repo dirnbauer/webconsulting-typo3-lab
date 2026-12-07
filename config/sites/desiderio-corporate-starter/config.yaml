@@ -3,6 +3,9 @@ baseVariants:
   -
     base: 'https://typo3-lab.webconsulting.at/desiderio-corporate-starter/'
     condition: 'applicationContext == "Production"'
+  -
+    base: '%env(TYPO3_STAGING_BASE_URL)%/desiderio-corporate-starter/'
+    condition: 'applicationContext == "Production/Staging"'
 dependencies:
   - webconsulting/site-package-search
   - webconsulting/desiderio-preset-corporate

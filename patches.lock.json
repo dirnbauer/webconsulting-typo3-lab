@@ -1,5 +1,5 @@
 {
-    "_hash": "668954f0111507f6d4da64a6d82932c93f97110fde4942cdfec1438774e33530",
+    "_hash": "1e62b56e7935c8fef6c19925307eabd23c34193f6df2b9924ee837697e0e4b36",
     "patches": {
         "apache-solr-for-typo3/solr": [
             {
@@ -29,6 +29,18 @@
                 "description": "Render the Google Ads snippet only when the Marketing set enables it",
                 "url": "patches/in2code-powermail-adwords-constant.patch",
                 "sha256": "52f9981737f8963ae3f5ed8da3d741492f4e66739ffcae7d8f66afdae01fbd23",
+                "depth": 1,
+                "extra": {
+                    "provenance": "root"
+                }
+            }
+        ],
+        "in2code/powermail_cleaner": [
+            {
+                "package": "in2code/powermail_cleaner",
+                "description": "Fix forceCleanup file identifier, sys_file_reference query, and null storage handling",
+                "url": "patches/in2code-powermail-cleaner-force-cleanup.patch",
+                "sha256": "e3e9eee0a4c7a4949765a814d4d5fcc346e8cea7b3422663ba7421e18d7821b7",
                 "depth": 1,
                 "extra": {
                     "provenance": "root"

@@ -3,6 +3,9 @@ baseVariants:
   -
     base: 'https://typo3-lab.webconsulting.at/templates/quell/'
     condition: 'applicationContext == "Production"'
+  -
+    base: '%env(TYPO3_STAGING_BASE_URL)%/templates/quell/'
+    condition: 'applicationContext == "Production/Staging"'
 rootPageId: 7020
 websiteTitle: 'Mara Quell'
 dependencies:

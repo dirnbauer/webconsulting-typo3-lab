@@ -1,0 +1,123 @@
+# Isolated, right-sized Coolify Compose stack for Production/Staging on
+# coolify.webconsulting.at (total cgroup ceiling: 3072m = 1536m web + 512m
+# database + 1024m typo3-solr). Keeps outgoing mail forced to mbox, AI chat
+# workers disabled (TYPO3_CHAT_WORKERS=0), Powermail Cleaner scheduler disabled,
+# and completely separate persistent volumes from production.
+services:
+  web:
+    image: gitlab.webconsulting.at:5050/extensions/webconsulting-typo3-lab/web:${LAB_IMAGE_TAG:-main}
+    environment:
+      BASIC_AUTH_PASSWORD: ${SERVICE_PASSWORD_BASIC}
+      BASIC_AUTH_USER: ${BASIC_AUTH_USER:-lab}
+      TYPO3_LAB_ALLOWED_IPS: ${TYPO3_LAB_ALLOWED_IPS:-}
+      TYPO3_CONTEXT: Production/Staging
+      # Staging base URL without trailing slash, used by config/sites/*/config.yaml
+      # Production/Staging baseVariants and strict SYS.trustedHostsPattern.
+      TYPO3_STAGING_BASE_URL: ${TYPO3_STAGING_BASE_URL:-https://staging.typo3-lab.webconsulting.at}
+      TYPO3_HEALTHCHECK_HOST: ${TYPO3_HEALTHCHECK_HOST:-staging.typo3-lab.webconsulting.at}
+      TYPO3_INSTALL_TOOL_PASSWORD_HASH: ${TYPO3_INSTALL_TOOL_PASSWORD_HASH:-}
+      TYPO3_VAULT_MASTER_KEY_FILE: ${TYPO3_VAULT_MASTER_KEY_FILE:-}
+      TYPO3_RUN_SETUP: ${TYPO3_RUN_SETUP:-1}
+      TYPO3_FLUSH_PAGE_CACHE: ${TYPO3_FLUSH_PAGE_CACHE:-1}
+      TYPO3_CHAT_CLEANUP: '0'
+      TYPO3_CHAT_RELEASE: ${TYPO3_CHAT_RELEASE:-1}
+      TYPO3_CHAT_SETTINGS: ${TYPO3_CHAT_SETTINGS:-1}
+      TYPO3_CHAT_WORKERS: ${TYPO3_CHAT_WORKERS:-0}
+      TYPO3_AGENTNEXUS_CLEANUP: '0'
+      # T3 Ops monitoring (t3monitor/t3monitoring_client + webconsulting/t3ops-monitoring).
+      TYPO3_T3MONITORING_SECRET: ${TYPO3_T3MONITORING_SECRET:-}
+      TYPO3_T3MONITORING_ALLOWED_IPS: ${TYPO3_T3MONITORING_ALLOWED_IPS:-}
+      TYPO3_T3MONITORING_ENABLE_DEBUG: ${TYPO3_T3MONITORING_ENABLE_DEBUG:-0}
+      # T3 Ops link checker (webconsulting/t3ops-linkchecker); opt-in worker stays off by default.
+      TYPO3_LINKS_WORKER: ${TYPO3_LINKS_WORKER:-0}
+      T3OPS_LINKS_SECRET: ${T3OPS_LINKS_SECRET:-}
+      T3OPS_LINKS_BACKEND_USER: ${T3OPS_LINKS_BACKEND_USER:-0}
+      T3OPS_LINKS_SITES: ${T3OPS_LINKS_SITES:-}
+      T3OPS_LINKS_BACKEND_URL: ${T3OPS_LINKS_BACKEND_URL:-}
+      T3OPS_LINKS_SELF_AUTH_USERNAME: ${T3OPS_LINKS_SELF_AUTH_USERNAME:-}
+      T3OPS_LINKS_SELF_AUTH_PASSWORD: ${T3OPS_LINKS_SELF_AUTH_PASSWORD:-}
+      TYPO3_RUN_WIZARDS: ${TYPO3_RUN_WIZARDS:-1}
+      TYPO3_LANGUAGE_UPDATE: ${TYPO3_LANGUAGE_UPDATE:-1}
+      TYPO3_LANGUAGE_PACKS: ${TYPO3_LANGUAGE_PACKS:-de}
+      TYPO3_LOG_MAX_BYTES: ${TYPO3_LOG_MAX_BYTES:-52428800}
+      # Sized for the 1536m staging cgroup ceiling with TYPO3_CHAT_WORKERS=0.
+      APACHE_MAX_REQUEST_WORKERS: ${APACHE_MAX_REQUEST_WORKERS:-2}
+      APACHE_MAX_CONNECTIONS_PER_CHILD: ${APACHE_MAX_CONNECTIONS_PER_CHILD:-500}
+      FRIENDLYCAPTCHA_SITE_KEY: ${FRIENDLYCAPTCHA_SITE_KEY:-}
+      FRIENDLYCAPTCHA_API_KEY: ${FRIENDLYCAPTCHA_API_KEY:-}
+      TYPO3_DB_DATABASE: typo3
+      TYPO3_DB_HOST: database
+      TYPO3_DB_PASSWORD: ${SERVICE_PASSWORD_DB}
+      TYPO3_DB_PORT: 3306
+      TYPO3_DB_USER: ${SERVICE_USER_DB}
+      # Staging always captures outgoing mail in var/log/mail.mbox.
+      TYPO3_MAIL_TRANSPORT: mbox
+      TYPO3_WORKOS_API_KEY: ${TYPO3_WORKOS_API_KEY:-}
+      TYPO3_WORKOS_CLIENT_ID: ${TYPO3_WORKOS_CLIENT_ID:-}
+      TYPO3_WORKOS_COOKIE_PASSWORD: ${TYPO3_WORKOS_COOKIE_PASSWORD:-}
+      TYPO3_WORKOS_FRONTEND_DEFAULT_GROUP_UIDS: ${TYPO3_WORKOS_FRONTEND_DEFAULT_GROUP_UIDS:-}
+      TYPO3_WORKOS_FRONTEND_STORAGE_PID: ${TYPO3_WORKOS_FRONTEND_STORAGE_PID:-0}
+    depends_on:
+      database:
+        condition: service_healthy
+      typo3-solr:
+        condition: service_healthy
+    volumes:
+      - typo3_staging_fileadmin:/var/www/html/public/fileadmin
+      - typo3_staging_runtime:/var/www/html/var
+      - typo3_staging_secrets:/run/typo3-secrets
+      - typo3_staging_vault_keys:/run/typo3-vault-secrets:ro
+    mem_limit: 1536m
+    memswap_limit: 1536m
+    labels:
+      - at.webconsulting.stack=typo3-lab-staging
+    restart: unless-stopped
+
+  database:
+    image: 127.0.0.1:5000/webconsulting/security/mariadb-critical@sha256:684422f4031b7938c882c516a639a3513d565b4cd3a4a34146dcac9b7f0b6add
+    command:
+      - --character-set-server=utf8mb4
+      - --collation-server=utf8mb4_unicode_ci
+      - --character-set-collations=utf8mb4=utf8mb4_general_ci
+      - --innodb-file-per-table=1
+      - --innodb-strict-mode=OFF
+      - --innodb-buffer-pool-size=192M
+    environment:
+      MARIADB_DATABASE: typo3
+      MARIADB_PASSWORD: ${SERVICE_PASSWORD_DB}
+      MARIADB_ROOT_PASSWORD: ${SERVICE_PASSWORD_ROOT}
+      MARIADB_USER: ${SERVICE_USER_DB}
+    volumes:
+      - typo3_staging_database_maria118:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+      start_period: 30s
+    mem_limit: 512m
+    memswap_limit: 512m
+    labels:
+      - at.webconsulting.stack=typo3-lab-staging
+    restart: unless-stopped
+
+  typo3-solr:
+    image: gitlab.webconsulting.at:5050/extensions/webconsulting-typo3-lab/solr:${LAB_IMAGE_TAG:-main}
+    environment:
+      SOLR_HEAP: 512m
+      TYPO3_SOLR_ENABLED_CORES: english german hungarian chinese
+    volumes:
+      - typo3_staging_solr:/var/solr/data
+    mem_limit: 1024m
+    memswap_limit: 1024m
+    labels:
+      - at.webconsulting.stack=typo3-lab-staging
+    restart: unless-stopped
+
+volumes:
+  typo3_staging_database_maria118:
+  typo3_staging_fileadmin:
+  typo3_staging_runtime:
+  typo3_staging_secrets:
+  typo3_staging_vault_keys:
+  typo3_staging_solr:

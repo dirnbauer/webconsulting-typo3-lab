@@ -196,7 +196,7 @@ vendor_digest() {
 step_reinstall() {
   local before after
   before="$(vendor_digest)" || return 1
-  if ! composer_with_token reinstall in2code/powermail in2code/powermail_cond --no-progress; then
+  if ! composer_with_token reinstall in2code/powermail in2code/powermail_cleaner in2code/powermail_cond --no-progress; then
     echo "Composer could not reinstall the in2code packages with their patches: a patch that no longer applies aborts here, as it aborts the Coolify build." >&2
     blocked="the reinstall failed"
     return 1

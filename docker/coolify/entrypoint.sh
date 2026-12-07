@@ -64,14 +64,21 @@ fi
 
 chown -R www-data:www-data \
     /run/typo3-secrets \
-    /var/www/html/config/system \
     /var/www/html/public/fileadmin \
     /var/www/html/public/typo3temp \
     /var/www/html/var
 chmod 0700 /run/typo3-secrets
 chmod 0600 /run/typo3-secrets/encryption-key
+# Keep config/system and additional.php root-owned and read-only for www-data so
+# HardeningProvider's files.codeWritable check passes; only settings.php stays
+# writable for TYPO3's ConfigurationManager (extension:setup, seed-ai-stack).
+chown root:www-data /var/www/html/config/system
 chmod 0750 /var/www/html/config/system
-find /var/www/html/config/system -type f -exec chmod 0640 {} +
+find /var/www/html/config/system -type f -exec chown root:www-data {} + -exec chmod 0644 {} +
+if [ -f /var/www/html/config/system/settings.php ]; then
+    chown www-data:www-data /var/www/html/config/system/settings.php
+    chmod 0640 /var/www/html/config/system/settings.php
+fi
 chmod 0755 \
     /var/www/html/public/fileadmin \
     /var/www/html/public/typo3temp \
@@ -270,5 +277,12 @@ while [ "$worker" -lt "$chat_workers" ]; do
     echo "entrypoint: starting AI chat worker loop ${worker} of ${chat_workers}"
     su -s /bin/sh -c 'exec sh /var/www/html/docker/coolify/ai-chat-worker.sh' www-data </dev/null &
 done
+
+# Opt-in T3 Ops link checker worker (EXT:t3ops_linkchecker). Default 0 so it
+# never runs unexpectedly until T3OPS_LINKS_SECRET and the service user are set.
+if [ "${TYPO3_LINKS_WORKER:-0}" = "1" ]; then
+    echo "entrypoint: starting T3 Ops link checker worker loop"
+    su -s /bin/sh -c 'exec sh /var/www/html/docker/coolify/t3ops-links-worker.sh' www-data </dev/null &
+fi
 
 exec docker-php-entrypoint "$@"

@@ -38,6 +38,8 @@ default:
   script:
     - BRANCH_DESTINATION=""
     - 'if [ "$CI_COMMIT_BRANCH" = "$CI_DEFAULT_BRANCH" ] || [ "$CI_COMMIT_BRANCH" = "develop" ]; then BRANCH_DESTINATION="--destination $CI_REGISTRY_IMAGE/$IMAGE:$CI_COMMIT_BRANCH"; fi'
+    - EXTRA_BUILD_ARGS=""
+    - 'if [ "$IMAGE" = "web" ]; then RELEASE_ENV="${T3OPS_RELEASE_ENV:-}"; if [ -z "$RELEASE_ENV" ]; then if [ "$CI_COMMIT_BRANCH" = "$CI_DEFAULT_BRANCH" ]; then RELEASE_ENV="production"; else RELEASE_ENV="staging"; fi; fi; EXTRA_BUILD_ARGS="--build-arg BUILD_COMMIT_SHA=$CI_COMMIT_SHA --build-arg T3OPS_RELEASE_ENV=$RELEASE_ENV"; fi'
     - >-
       /kaniko/executor
       --context "$CI_PROJECT_DIR"
@@ -48,6 +50,7 @@ default:
       --compressed-caching=false
       --snapshot-mode=redo
       --use-new-run
+      $EXTRA_BUILD_ARGS
       --label "org.opencontainers.image.revision=$CI_COMMIT_SHA"
       --destination "$CI_REGISTRY_IMAGE/$IMAGE:$CI_COMMIT_SHA"
       $BRANCH_DESTINATION

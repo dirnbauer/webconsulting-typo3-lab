@@ -1,0 +1,62 @@
+diff --git a/Classes/Domain/Repository/MailRepository.php b/Classes/Domain/Repository/MailRepository.php
+index ff5f922..aa2d575 100644
+--- a/Classes/Domain/Repository/MailRepository.php
++++ b/Classes/Domain/Repository/MailRepository.php
+@@ -94,18 +94,18 @@ class MailRepository extends \In2code\Powermail\Domain\Repository\MailRepository
+     public function removeMail(int $mailIdentifier, string $uploadFolder): void
+     {
+         $answersWithFiles = $this->getAnswersWithFiles($mailIdentifier);
+-        $deleteReferencedFiles = ConfigurationUtility::getExtensionConfiguration()['deleteReferencedFiles'];
++        $deleteReferencedFiles = (bool)(ConfigurationUtility::getExtensionConfiguration()['deleteReferencedFiles'] ?? false);
+ 
+-        if (count($answersWithFiles) > 0) {
++        if (count($answersWithFiles) > 0 && trim($uploadFolder) !== '') {
+             $storage = FileUtility::getStorage($uploadFolder);
+ 
+             foreach ($answersWithFiles as $answer) {
+                 $filesInformation = FileUtility::getFilesInformation($answer['value'], $uploadFolder, $storage);
+                 foreach ($filesInformation as $file) {
+-                    if ($deleteReferencedFiles === '0' && FileUtility::hasSysfileReference($file['uid']) === true) {
+-                        break;
++                    if (!$deleteReferencedFiles && is_int($file['uid']) && FileUtility::hasSysfileReference($file['uid']) === true) {
++                        continue;
+                     }
+-                    if ($file['uid'] !== false) {
++                    if (is_int($file['uid']) && $storage !== null) {
+                         FileUtility::deleteSysFileProcessedfile($file['uid'], $storage);
+                         FileUtility::deleteSysFileReference($file['uid']);
+                         FileUtility::deleteSysFile($file, $storage);
+diff --git a/Classes/Utility/FileUtility.php b/Classes/Utility/FileUtility.php
+index 7dcdb18..1d205c0 100644
+--- a/Classes/Utility/FileUtility.php
++++ b/Classes/Utility/FileUtility.php
+@@ -41,9 +41,10 @@ class FileUtility
+     {
+         $uploadFolderWithoutResourcePath = trim($uploadFolder, '/');
+         if ($storage !== null) {
+-            $uploadFolderWithoutResourcePath = self::stripResourcePath($storage, $uploadFolder);
++            $uploadFolderWithoutResourcePath = trim(self::stripResourcePath($storage, $uploadFolder), '/');
++            return ($uploadFolderWithoutResourcePath !== '' ? '/' . $uploadFolderWithoutResourcePath : '') . '/' . ltrim($filename, '/');
+         }
+-        $identifier = $uploadFolderWithoutResourcePath . '/' . $filename;
++        $identifier = $uploadFolderWithoutResourcePath . '/' . ltrim($filename, '/');
+         return $identifier;
+ 
+     }
+@@ -72,12 +73,14 @@ class FileUtility
+                     $queryBuilder->createNamedParameter($sysFileUid, Connection::PARAM_INT)
+                 )
+             )
+-            ->executeStatement();
+-        return $result > 0 ? true : false;
++            ->executeQuery()
++            ->fetchOne();
++        return (int)$result > 0;
+     }
+ 
+     public static function deleteFromFilesystem(string $identifier, ?ResourceStorage $storage): void
+     {
++        $resourceBasePath = '';
+         if ($storage instanceof ResourceStorage) {
+             $resourceBasePath = $storage->getConfiguration()['basePath'];
+         }

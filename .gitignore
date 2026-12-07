@@ -27,6 +27,8 @@ scripts/*
 # them from GitHub; link a clone into vendor/ with Build/Scripts/lab-link.sh while developing.
 /packages/*/
 !/packages/site_package/
+!/packages/t3ops-monitoring/
+!/packages/t3ops-linkchecker/
 /.ddev/traefik/
 /backup-*/
 /.tarballs/*

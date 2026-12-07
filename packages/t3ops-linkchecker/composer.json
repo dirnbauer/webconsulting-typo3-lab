@@ -1,0 +1,9 @@
+{
+  "name": "webconsulting/t3ops-linkchecker",
+  "description": "Connects TYPO3 Link Validator to T3 Ops for scoped link checks and reviewed content repairs.",
+  "type": "typo3-cms-extension",
+  "license": "MIT",
+  "require": { "php": "^8.3", "typo3/cms-core": "^12.4 || ^13.4 || ^14.3", "typo3/cms-backend": "^12.4 || ^13.4 || ^14.3", "typo3/cms-frontend": "^12.4 || ^13.4 || ^14.3", "typo3/cms-linkvalidator": "^12.4 || ^13.4 || ^14.3" },
+  "autoload": { "psr-4": { "Webconsulting\\T3opsLinkchecker\\": "Classes/" } },
+  "extra": { "typo3/cms": { "extension-key": "t3ops_linkchecker" } }
+}

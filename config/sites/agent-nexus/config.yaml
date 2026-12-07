@@ -3,6 +3,9 @@ baseVariants:
   -
     base: 'https://typo3-lab.webconsulting.at/agent-nexus/'
     condition: 'applicationContext == "Production"'
+  -
+    base: '%env(TYPO3_STAGING_BASE_URL)%/agent-nexus/'
+    condition: 'applicationContext == "Production/Staging"'
 dependencies:
   # The plain agent-nexus set only wraps the plugins; Desiderio supplies
   # page = PAGE and the shadcn/ui page layouts. (agent-nexus 4 deprecated the

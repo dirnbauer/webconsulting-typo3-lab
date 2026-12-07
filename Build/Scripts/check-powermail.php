@@ -34,7 +34,7 @@ namespace Webconsulting\Lab\Build;
 final class PowermailCheck
 {
     /** The packages only in2code's Early Access Packagist serves (CiDropPrivatePackages::PRIVATE_PACKAGES). */
-    public const PACKAGES = ['in2code/powermail', 'in2code/powermail_cond'];
+    public const PACKAGES = ['in2code/powermail', 'in2code/powermail_cleaner', 'in2code/powermail_cond'];
 
     /** Directories the token scan never descends into: large, binary, or not ours to judge. */
     public const SCAN_SKIP_DIRECTORIES = ['.git', 'node_modules', 'browsers', 'db_snapshots'];

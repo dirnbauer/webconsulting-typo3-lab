@@ -163,6 +163,27 @@ RUN --mount=type=ssh \
         public/typo3temp/assets/images \
         var
 
+# Release provenance receipt read by T3 Ops (/.well-known/t3ops-release.json)
+# and by EXT:t3ops_monitoring's SystemInformation toolbar item. Placed after
+# the Composer/npm layer so commit changes do not bust the dependency cache.
+ARG BUILD_COMMIT_SHA=""
+ARG T3OPS_RELEASE_ENV="production"
+RUN mkdir -p public/.well-known \
+    && BUILD_COMMIT_SHA="${BUILD_COMMIT_SHA}" T3OPS_RELEASE_ENV="${T3OPS_RELEASE_ENV}" php -r '
+        $receipt = [
+            "commit" => trim((string)getenv("BUILD_COMMIT_SHA")),
+            "project" => "extensions/webconsulting-typo3-lab",
+            "environment" => trim((string)getenv("T3OPS_RELEASE_ENV")) ?: "production",
+            "deployedAt" => gmdate(DATE_ATOM),
+        ];
+        file_put_contents(
+            "/var/www/html/public/.well-known/t3ops-release.json",
+            json_encode($receipt, JSON_UNESCAPED_SLASHES | JSON_THROW_ON_ERROR) . "\n"
+        );
+    ' \
+    && chmod 0755 public/.well-known \
+    && chmod 0644 public/.well-known/t3ops-release.json
+
 COPY docker/coolify/apache-vhost.conf /etc/apache2/sites-available/000-default.conf
 # Worker and recycling bounds; see the file for the outage that made them
 # necessary. Override either value in Coolify's environment to retune.

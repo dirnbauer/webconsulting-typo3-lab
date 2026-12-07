@@ -3,6 +3,9 @@ baseVariants:
   -
     base: 'https://typo3-lab.webconsulting.at/astryx-typo3/'
     condition: 'applicationContext == "Production"'
+  -
+    base: '%env(TYPO3_STAGING_BASE_URL)%/astryx-typo3/'
+    condition: 'applicationContext == "Production/Staging"'
 rootPageId: 1290
 websiteTitle: 'Astryx'
 dependencies:

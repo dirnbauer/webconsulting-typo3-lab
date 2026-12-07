@@ -57,9 +57,10 @@ final class PowermailCheckTest extends TestCase
 
     public function testMatchingInstallHasNoProblems(): void
     {
-        $lock = self::lock(self::package('in2code/powermail'), self::package('in2code/powermail_cond'));
+        $lock = self::lock(self::package('in2code/powermail'), self::package('in2code/powermail_cleaner'), self::package('in2code/powermail_cond'));
         $installed = (string)json_encode(['packages' => [
             self::package('in2code/powermail', ['installation-source' => 'dist']),
+            self::package('in2code/powermail_cleaner', ['installation-source' => 'dist']),
             self::package('in2code/powermail_cond', ['installation-source' => 'dist']),
         ]]);
 
@@ -68,9 +69,10 @@ final class PowermailCheckTest extends TestCase
 
     public function testAnotherVersionOrReferenceIsReported(): void
     {
-        $lock = self::lock(self::package('in2code/powermail'), self::package('in2code/powermail_cond'));
+        $lock = self::lock(self::package('in2code/powermail'), self::package('in2code/powermail_cleaner'), self::package('in2code/powermail_cond'));
         $installed = (string)json_encode(['packages' => [
             self::package('in2code/powermail', ['version' => '14.1.0']),
+            self::package('in2code/powermail_cleaner', ['installation-source' => 'dist']),
             self::package('in2code/powermail_cond', ['dist' => ['type' => 'zip', 'url' => 'x', 'reference' => 'def']]),
         ]]);
 
@@ -81,9 +83,10 @@ final class PowermailCheckTest extends TestCase
 
     public function testAMissingPackageAndASourceInstallAreReported(): void
     {
-        $lock = self::lock(self::package('in2code/powermail'), self::package('in2code/powermail_cond'));
+        $lock = self::lock(self::package('in2code/powermail'), self::package('in2code/powermail_cleaner'), self::package('in2code/powermail_cond'));
         $installed = (string)json_encode(['packages' => [
             self::package('in2code/powermail', ['installation-source' => 'source']),
+            self::package('in2code/powermail_cleaner', ['installation-source' => 'dist']),
         ]]);
 
         $problems = implode("\n", PowermailCheck::installedProblems($lock, $installed));
@@ -95,9 +98,10 @@ final class PowermailCheckTest extends TestCase
     {
         $lock = self::lock(
             self::package('in2code/powermail', ['dist' => ['type' => 'zip', 'url' => 'https://token:secret@in2code.repo.packagist.com/x.zip', 'reference' => 'abc']]),
+            self::package('in2code/powermail_cleaner'),
             self::package('in2code/powermail_cond'),
         );
-        $installed = (string)json_encode(['packages' => [self::package('in2code/powermail'), self::package('in2code/powermail_cond')]]);
+        $installed = (string)json_encode(['packages' => [self::package('in2code/powermail'), self::package('in2code/powermail_cleaner'), self::package('in2code/powermail_cond')]]);
 
         self::assertStringContainsString('carries credentials', implode("\n", PowermailCheck::installedProblems($lock, $installed)));
         self::assertTrue(PowermailCheck::urlHasCredentials('https://example.org/x.zip?access_token=1'));
