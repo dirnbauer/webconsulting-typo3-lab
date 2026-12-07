@@ -1,8 +1,31 @@
-diff --git a/Classes/Domain/Repository/MailRepository.php b/Classes/Domain/Repository/MailRepository.php
-index ff5f922..aa2d575 100644
---- a/Classes/Domain/Repository/MailRepository.php
-+++ b/Classes/Domain/Repository/MailRepository.php
-@@ -94,18 +94,18 @@ class MailRepository extends \In2code\Powermail\Domain\Repository\MailRepository
+diff -ruN a/Classes/Controller/FormController.php b/Classes/Controller/FormController.php
+--- a/Classes/Controller/FormController.php	2026-12-07 20:06:33
++++ b/Classes/Controller/FormController.php	2026-12-07 20:06:33
+@@ -28,7 +28,7 @@
+             );
+         }
+ 
+-       if ((empty($this->settings['powermailCleaner']) || $this->settings['powermailCleaner']['deletionBehavior']==='') && ((int)$this->settings['powermail_cleaner_enabled'] === 1)) {
++       if ((empty($this->settings['powermailCleaner']) || ($this->settings['powermailCleaner']['deletionBehavior'] ?? '') === '') && ((int)($this->settings['powermail_cleaner_enabled'] ?? 0) === 1)) {
+             $message = GeneralUtility::makeInstance(FlashMessage::class,
+                 LocalizationUtility::translate('LLL:EXT:powermail_cleaner/Resources/Private/Language/locallang_db.xlf:pluginInfo.noCleanerConfiguration.message'),
+                 LocalizationUtility::translate('LLL:EXT:powermail_cleaner/Resources/Private/Language/locallang_db.xlf:pluginInfo.noCleanerConfiguration.title'),
+diff -ruN a/Classes/Domain/Model/Mail.php b/Classes/Domain/Model/Mail.php
+--- a/Classes/Domain/Model/Mail.php	2026-12-07 20:06:33
++++ b/Classes/Domain/Model/Mail.php	2026-12-07 20:06:33
+@@ -6,7 +6,7 @@
+ 
+ class Mail extends \In2code\Powermail\Domain\Model\Mail
+ {
+-    protected int $plugin;
++    protected int $plugin = 0;
+ 
+     protected int $deletionTimestamp = 0;
+ 
+diff -ruN a/Classes/Domain/Repository/MailRepository.php b/Classes/Domain/Repository/MailRepository.php
+--- a/Classes/Domain/Repository/MailRepository.php	2026-12-07 20:06:33
++++ b/Classes/Domain/Repository/MailRepository.php	2026-12-07 20:06:33
+@@ -94,18 +94,18 @@
      public function removeMail(int $mailIdentifier, string $uploadFolder): void
      {
          $answersWithFiles = $this->getAnswersWithFiles($mailIdentifier);
@@ -26,11 +49,80 @@ index ff5f922..aa2d575 100644
                          FileUtility::deleteSysFileProcessedfile($file['uid'], $storage);
                          FileUtility::deleteSysFileReference($file['uid']);
                          FileUtility::deleteSysFile($file, $storage);
-diff --git a/Classes/Utility/FileUtility.php b/Classes/Utility/FileUtility.php
-index 7dcdb18..1d205c0 100644
---- a/Classes/Utility/FileUtility.php
-+++ b/Classes/Utility/FileUtility.php
-@@ -41,9 +41,10 @@ class FileUtility
+diff -ruN a/Classes/EventListener/BackendPageModulePreviewContentEventListener.php b/Classes/EventListener/BackendPageModulePreviewContentEventListener.php
+--- a/Classes/EventListener/BackendPageModulePreviewContentEventListener.php	2026-12-07 20:06:33
++++ b/Classes/EventListener/BackendPageModulePreviewContentEventListener.php	2026-12-07 20:06:33
+@@ -49,7 +49,7 @@
+         $view = $this->viewFactory->create($viewFactoryData);
+         $view->assignMultiple(
+             [
+-                'deletionBehavior' => $cleanerConfiguration['deletionBehavior'],
++                'deletionBehavior' => $cleanerConfiguration['deletionBehavior'] ?? '',
+                 'deletionDate' => $cleanerConfiguration['deletionDate'] ?? '',
+                 'deletionPeriod' => $cleanerConfiguration['deletionPeriod'] ?? '',
+                 'informReceiversBeforeDeletion' => $cleanerConfiguration['informReceiversBeforeDeletion'] ?? '',
+@@ -57,10 +57,10 @@
+             ]
+         );
+ 
+-        if ('dbDisable' === $cleanerConfiguration['deletionBehavior'] && $cleanerConfiguration['optin'] ?? '0' === '1') {
++        if ('dbDisable' === ($cleanerConfiguration['deletionBehavior'] ?? '') && ($cleanerConfiguration['optin'] ?? '0') === '1') {
+             $view->assign('optinVsDbDelete', true);
+-        } elseif ('dbDisable' === $cleanerConfiguration['deletionBehavior']) {
+-            if ($typoScript['plugin.']['tx_powermail.']['settings.']['setup.']['main.']['optin'] === '1') {
++        } elseif ('dbDisable' === ($cleanerConfiguration['deletionBehavior'] ?? '')) {
++            if (($typoScript['plugin.']['tx_powermail.']['settings.']['setup.']['main.']['optin'] ?? '0') === '1') {
+                 $view->assign('optinVsDbDelete', true);
+             }
+         }
+diff -ruN a/Classes/EventListener/CheckIfMailIsAllowedToSaveEventListener.php b/Classes/EventListener/CheckIfMailIsAllowedToSaveEventListener.php
+--- a/Classes/EventListener/CheckIfMailIsAllowedToSaveEventListener.php	2026-12-07 20:06:33
++++ b/Classes/EventListener/CheckIfMailIsAllowedToSaveEventListener.php	2026-12-07 20:06:33
+@@ -33,7 +33,10 @@
+             ->setMaxResults(1);
+ 
+         $result = $queryBuilder->executeQuery()->fetchAssociative();
+-        $flexFormArray = $this->flexFormTools->convertFlexFormContentToArray($result['pi_flexform']);
++        if (!is_array($result) || empty($result['pi_flexform'])) {
++            return;
++        }
++        $flexFormArray = $this->flexFormTools->convertFlexFormContentToArray((string)$result['pi_flexform']);
+         if (!empty($flexFormArray['settings']['flexform']['powermailCleaner']['deletionBehavior']) && $flexFormArray['settings']['flexform']['powermailCleaner']['deletionBehavior'] === 'dbDisable') {
+             $event->setSavingOfMailAllowed(false);
+         }
+diff -ruN a/Classes/EventListener/FormControllerCreateActionBeforeRenderViewEventListener.php b/Classes/EventListener/FormControllerCreateActionBeforeRenderViewEventListener.php
+--- a/Classes/EventListener/FormControllerCreateActionBeforeRenderViewEventListener.php	2026-12-07 20:06:33
++++ b/Classes/EventListener/FormControllerCreateActionBeforeRenderViewEventListener.php	2026-12-07 20:06:33
+@@ -20,7 +20,7 @@
+         $mail = $event->getMail();
+         $hash = $event->getHash();
+ 
+-        $mail->setPlugin($controller->getContentObject()->data['uid']);
++        $mail->setPlugin((int)($controller->getContentObject()->data['uid'] ?? 0));
+         $mail->setDeletionTimestamp($this->calculateDeletionTimeStamp($controller));
+ 
+         $event->setMail($mail);
+@@ -34,13 +34,13 @@
+     {
+         $settings = $controller->getSettings();
+         if (ArrayUtility::isValidPath($settings, 'powermailCleaner')) {
+-            switch ($settings['powermailCleaner']['deletionBehavior']) {
++            switch ($settings['powermailCleaner']['deletionBehavior'] ?? '') {
+                 case 'deletionPeriod':
+                     return $this->calculateDeletionTimeStampForPeriod(
+-                        (int)$settings['powermailCleaner']['deletionPeriod']
++                        (int)($settings['powermailCleaner']['deletionPeriod'] ?? 0)
+                     );
+                 case 'deletionDate':
+-                    return (int)$settings['powermailCleaner']['deletionDate'];
++                    return (int)($settings['powermailCleaner']['deletionDate'] ?? 0);
+                 case 'dbDisable':
+                     return -1;
+                 default:
+diff -ruN a/Classes/Utility/FileUtility.php b/Classes/Utility/FileUtility.php
+--- a/Classes/Utility/FileUtility.php	2026-12-07 20:06:33
++++ b/Classes/Utility/FileUtility.php	2026-12-07 20:06:33
+@@ -41,9 +41,10 @@
      {
          $uploadFolderWithoutResourcePath = trim($uploadFolder, '/');
          if ($storage !== null) {
@@ -43,7 +135,7 @@ index 7dcdb18..1d205c0 100644
          return $identifier;
  
      }
-@@ -72,12 +73,14 @@ class FileUtility
+@@ -72,12 +73,14 @@
                      $queryBuilder->createNamedParameter($sysFileUid, Connection::PARAM_INT)
                  )
              )
