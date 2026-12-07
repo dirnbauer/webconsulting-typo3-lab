@@ -1,0 +1,3 @@
+services:
+  typo3-solr:
+    image: ${SOLR_BASE_IMAGE:-solr:10.0.0}
