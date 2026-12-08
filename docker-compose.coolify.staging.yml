@@ -1,5 +1,5 @@
 # Isolated, right-sized Coolify Compose stack for Production/Staging on
-# coolify.webconsulting.at (total cgroup ceiling: 3072m = 1536m web + 512m
+# coolify.webconsulting.at (total cgroup ceiling: 3584m = 2048m web + 512m
 # database + 1024m typo3-solr). Keeps outgoing mail forced to mbox, AI chat
 # workers disabled (TYPO3_CHAT_WORKERS=0), Powermail Cleaner scheduler disabled,
 # and completely separate persistent volumes from production.
@@ -40,7 +40,7 @@ services:
       TYPO3_LANGUAGE_UPDATE: ${TYPO3_LANGUAGE_UPDATE:-1}
       TYPO3_LANGUAGE_PACKS: ${TYPO3_LANGUAGE_PACKS:-de}
       TYPO3_LOG_MAX_BYTES: ${TYPO3_LOG_MAX_BYTES:-52428800}
-      # Sized for the 1536m staging cgroup ceiling with TYPO3_CHAT_WORKERS=0.
+      # Sized for the 2048m staging cgroup ceiling with TYPO3_CHAT_WORKERS=0.
       APACHE_MAX_REQUEST_WORKERS: ${APACHE_MAX_REQUEST_WORKERS:-2}
       APACHE_MAX_CONNECTIONS_PER_CHILD: ${APACHE_MAX_CONNECTIONS_PER_CHILD:-500}
       FRIENDLYCAPTCHA_SITE_KEY: ${FRIENDLYCAPTCHA_SITE_KEY:-}
@@ -67,8 +67,8 @@ services:
       - typo3_staging_runtime:/var/www/html/var
       - typo3_staging_secrets:/run/typo3-secrets
       - typo3_staging_vault_keys:/run/typo3-vault-secrets:ro
-    mem_limit: 1536m
-    memswap_limit: 1536m
+    mem_limit: 2048m
+    memswap_limit: 2048m
     labels:
       - at.webconsulting.stack=typo3-lab-staging
     restart: unless-stopped
