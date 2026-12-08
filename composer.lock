@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "1c1a5cb8797e71a256c5b1c8a230a9c1",
+    "content-hash": "a0522b571423ebcd36b5aa3b5c168440",
     "packages": [
         {
             "name": "apache-solr-for-typo3/solr",
@@ -1753,6 +1753,80 @@
             ],
             "time": "2025-12-22T10:58:29+00:00",
             "published-time": "2025-12-22T10:58:56+00:00"
+        },
+        {
+            "name": "georgringer/recordlist-filter",
+            "version": "0.1.0",
+            "source": {
+                "type": "git",
+                "url": "https://github.com/georgringer/recordlist_filter.git",
+                "reference": "5e780fdf4007ba78530e040f2d6d15e1ea39e26a"
+            },
+            "dist": {
+                "type": "zip",
+                "url": "https://api.github.com/repos/georgringer/recordlist_filter/zipball/5e780fdf4007ba78530e040f2d6d15e1ea39e26a",
+                "reference": "5e780fdf4007ba78530e040f2d6d15e1ea39e26a",
+                "shasum": ""
+            },
+            "require": {
+                "php": ">= 8.3 < 8.7",
+                "typo3/cms-backend": "^14.3 || 15.0.*@dev",
+                "typo3/cms-core": "^14.3 || 15.0.*@dev"
+            },
+            "require-dev": {
+                "typo3/testing-framework": "dev-main"
+            },
+            "type": "typo3-cms-extension",
+            "extra": {
+                "typo3/cms": {
+                    "Package": {
+                        "providesPackages": []
+                    },
+                    "version": "0.1.0",
+                    "web-dir": ".Build/Web",
+                    "extension-key": "recordlist_filter"
+                }
+            },
+            "autoload": {
+                "psr-4": {
+                    "GeorgRinger\\RecordlistFilter\\": "Classes"
+                }
+            },
+            "notification-url": "https://packagist.org/downloads/",
+            "license": [
+                "GPL-2.0-or-later"
+            ],
+            "authors": [
+                {
+                    "name": "Georg Ringer",
+                    "role": "Developer"
+                }
+            ],
+            "description": "Record list filter - Nested AND/OR filter for the record list",
+            "support": {
+                "issues": "https://github.com/georgringer/recordlist_filter/issues",
+                "source": "https://github.com/georgringer/recordlist_filter/tree/0.1.0"
+            },
+            "funding": [
+                {
+                    "url": "https://paypal.me/GeorgRinger/10",
+                    "type": "custom"
+                },
+                {
+                    "url": "https://www.amazon.de/hz/wishlist/ls/8F573K08TSDG",
+                    "type": "custom"
+                },
+                {
+                    "url": "https://github.com/georgringer",
+                    "type": "github"
+                },
+                {
+                    "url": "https://www.patreon.com/georgringer",
+                    "type": "patreon"
+                }
+            ],
+            "time": "2026-11-30T14:54:18+00:00",
+            "published-time": "2026-11-30T15:12:31+00:00"
         },
         {
             "name": "guzzlehttp/guzzle",
@@ -14382,16 +14456,16 @@
         },
         {
             "name": "webconsulting/records-list-examples",
-            "version": "v2.0.3",
+            "version": "v2.1.1",
             "source": {
                 "type": "git",
                 "url": "https://github.com/dirnbauer/typo3-records-list-examples.git",
-                "reference": "988c1996d7e79889c28f866a6cf35af2d99c764d"
+                "reference": "4fc9cdbfb99f811f3ca784fc69acc3a21fba6ff2"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/dirnbauer/typo3-records-list-examples/zipball/988c1996d7e79889c28f866a6cf35af2d99c764d",
-                "reference": "988c1996d7e79889c28f866a6cf35af2d99c764d",
+                "url": "https://api.github.com/repos/dirnbauer/typo3-records-list-examples/zipball/4fc9cdbfb99f811f3ca784fc69acc3a21fba6ff2",
+                "reference": "4fc9cdbfb99f811f3ca784fc69acc3a21fba6ff2",
                 "shasum": ""
             },
             "require": {
@@ -14399,7 +14473,7 @@
                 "typo3/cms-backend": "^14.3.11",
                 "typo3/cms-core": "^14.3.11",
                 "typo3/cms-fluid": "^14.3.11",
-                "webconsulting/records-list-types": "2.0.3"
+                "webconsulting/records-list-types": "2.1.1"
             },
             "require-dev": {
                 "friendsofphp/php-cs-fixer": "^3.95.27",
@@ -14415,7 +14489,7 @@
             "extra": {
                 "typo3/cms": {
                     "extension-key": "records_list_examples",
-                    "version": "2.0.3"
+                    "version": "2.1.1"
                 }
             },
             "autoload": {
@@ -14467,23 +14541,24 @@
                 "issues": "https://github.com/dirnbauer/typo3-records-list-examples/issues",
                 "source": "https://github.com/dirnbauer/typo3-records-list-examples"
             },
-            "time": "2026-11-20T00:02:48+00:00"
+            "time": "2026-12-08T11:39:58+00:00"
         },
         {
             "name": "webconsulting/records-list-types",
-            "version": "v2.0.3",
+            "version": "v2.1.1",
             "source": {
                 "type": "git",
                 "url": "https://github.com/dirnbauer/typo3-records-list-types.git",
-                "reference": "a4d45ae0382041658a5611081f1b46269f43c71e"
+                "reference": "6ebaa34c339f6263e242ae1dfd58bedd540530a3"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/dirnbauer/typo3-records-list-types/zipball/a4d45ae0382041658a5611081f1b46269f43c71e",
-                "reference": "a4d45ae0382041658a5611081f1b46269f43c71e",
+                "url": "https://api.github.com/repos/dirnbauer/typo3-records-list-types/zipball/6ebaa34c339f6263e242ae1dfd58bedd540530a3",
+                "reference": "6ebaa34c339f6263e242ae1dfd58bedd540530a3",
                 "shasum": ""
             },
             "require": {
+                "georgringer/recordlist-filter": "^0.1",
                 "php": "^8.4",
                 "typo3/cms-backend": "^14.3.11",
                 "typo3/cms-core": "^14.3.11",
@@ -14498,6 +14573,7 @@
                 "phpunit/phpunit": "^12.4 || ^13.4.3",
                 "saschaegerer/phpstan-typo3": "^3.1",
                 "ssch/typo3-rector": "^3.0",
+                "typo3/cms-workspaces": "^14.3.11",
                 "typo3/coding-standards": "^0.9",
                 "typo3/testing-framework": "^9.7"
             },
@@ -14505,7 +14581,7 @@
             "extra": {
                 "typo3/cms": {
                     "extension-key": "records_list_types",
-                    "version": "2.0.3",
+                    "version": "2.1.1",
                     "web-dir": "public"
                 }
             },
@@ -14558,7 +14634,7 @@
                 "issues": "https://github.com/dirnbauer/typo3-records-list-types/issues",
                 "source": "https://github.com/dirnbauer/typo3-records-list-types"
             },
-            "time": "2026-11-19T23:20:22+00:00"
+            "time": "2026-12-08T11:37:39+00:00"
         },
         {
             "name": "webconsulting/site-package",

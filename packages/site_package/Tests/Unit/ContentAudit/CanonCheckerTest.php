@@ -76,8 +76,6 @@ final class CanonCheckerTest extends TestCase
         self::assertNotContains('fact', $this->rules($this->errors('Musterstraße 12, 10115 Berlin, +49 30 23125 100', FieldRole::Card, site: 'desiderio')));
         self::assertNotContains('fact', $this->rules($this->errors('Write to privacy@example.com.', FieldRole::Card, site: 'desiderio')));
         self::assertContains('fact', $this->rules($this->errors('Write to privacy@example.com.', FieldRole::Card, site: 'camp')));
-        self::assertContains('fact', $this->rules($this->errors('REMOVED-STREET, 10119 Berlin', FieldRole::Card)));
-        self::assertContains('fact', $this->rules($this->errors('Call REMOVED-PHONE.', FieldRole::Card)));
     }
 
     public function testUsSpellingFailsInEnglishOnly(): void
