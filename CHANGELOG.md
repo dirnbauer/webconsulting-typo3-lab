@@ -4,6 +4,18 @@ All notable changes to Webconsulting TYPO3 Lab are documented in this file.
 
 ## Unreleased
 
+### Records List Types & Examples 2.1.1 — 2026-12-08
+
+- `webconsulting/records-list-types` ^2.1.1 and
+  `webconsulting/records-list-examples` ^2.1.1 (were ^2.0.3): adds the Canvas
+  view (with simplified single-row toolbar, floating selection bar, saved
+  arrangements in `tx_recordslisttypes_canvas_layout`, and live/workspace
+  relation links) and the filter provider switch (`georgringer/recordlist-filter`
+  ^0.1, inactive under the default `native` provider).
+- Enabled the opt-in Canvas view globally in
+  `packages/site_package/Configuration/page.tsconfig`
+  (`mod.web_list.viewMode.allowed := addToList(canvas)`).
+
 ### Start page "Stage and Wall" — 2026-11-22
 
 - The Desiderio start page (root page, every language) is proposal A "Stage

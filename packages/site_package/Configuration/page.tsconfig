@@ -16,3 +16,6 @@ tx_visualeditorenhancements.toolbar {
 # Classes/EventListener/UseLabBackendLoginLayout.php. Only Layouts/Login.fluid.html
 # lives in that folder; all other backend templates stay Core's.
 templates.typo3/cms-backend.1761480000 = webconsulting/site-package:Resources/Private/TemplateOverrides/typo3/cms-backend
+
+# Records module: enable the opt-in Canvas view (webconsulting/records-list-types >= 2.1).
+mod.web_list.viewMode.allowed := addToList(canvas)
