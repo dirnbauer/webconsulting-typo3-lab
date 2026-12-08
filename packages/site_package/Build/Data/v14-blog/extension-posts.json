@@ -238,9 +238,9 @@
             "repository": "https://github.com/dirnbauer/typo3-records-list-types",
             "slug": "/records-list-types-the-right-view-per-table",
             "title": "Records List Types: the right view per table",
-            "subtitle": "Grid, compact, teaser and custom views for the Records module of TYPO3 v14",
-            "abstract": "Records List Types shows TYPO3 records as photo cards, dense tables, teasers or your own layouts. Records List Examples adds six ready views.",
-            "description": "Grid, compact, teaser and custom views for the TYPO3 v14 Records module, with filters and drafts in view. Six example views show how to build your own.",
+            "subtitle": "Grid, compact, teaser, canvas and custom views for the Records module of TYPO3 v14",
+            "abstract": "Records List Types shows TYPO3 records as photo cards, dense tables, teasers, a canvas or custom layouts. Records List Examples adds six ready views.",
+            "description": "Grid, compact, teaser, canvas and custom views for the TYPO3 v14 Records module, with filters, relations and drafts in view.",
             "date": "2026-05-24 09:00:00",
             "categories": [
                 "Editing"
@@ -261,11 +261,20 @@
                 },
                 {
                     "header": "Grid, compact and teaser beside the list",
-                    "body": "<p>The List view stays the core table, with your chosen columns and every record action. <strong>Grid</strong> shows records as photo cards. <strong>Compact</strong> keeps icon, ID and title fixed while the other columns scroll, with sortable headers. <strong>Teaser</strong> reads like a news list, with title, date and a two-line excerpt.</p><p>Filters cover title, date range, visibility, category and any select field. Views of a single table paginate, and views with several tables show a preview with an <em>Expand table</em> link. Editors can also reorder records by drag and drop, with the mouse or the keyboard.</p>",
+                    "body": "<p>The List view stays the core table, with your chosen columns and every record action. <strong>Grid</strong> shows records as photo cards. <strong>Compact</strong> keeps icon, ID and title fixed while the other columns scroll, with sortable headers. <strong>Teaser</strong> reads like a news list, with title, date and a two-line excerpt.</p><p>Built-in filters cover title, date range, visibility, category and select fields. Sites that prefer <code>georgringer/recordlist-filter</code> can switch the filter provider in Extension Configuration. Views of a single table paginate, and editors can reorder records by drag and drop, with mouse or keyboard.</p>",
                     "image": {
                         "file": "feature-records-list-compact-9beea1fe.webp",
                         "alternative": "Records module compact view: a dense table of news with fixed title column and sortable headers.",
                         "caption": "Compact view keeps long lists on one screen."
+                    }
+                },
+                {
+                    "header": "Canvas view: tables and relations together",
+                    "body": "<p><strong>Canvas view</strong> is opt-in through Page TSconfig (<code>mod.web_list.viewMode.allowed := addToList(canvas)</code>). It places every table on the page into a zone on a zoomable board, with quick search and state filters.</p><p>Select a card to trace its TCA relations across tables and use its floating action bar. Switch to Arrange mode to drag zones and cards into a layout saved per page and user.</p>",
+                    "image": {
+                        "file": "feature-records-list-canvas-60f3efc5.webp",
+                        "alternative": "Records module canvas view: Category, News and News Tag zones with relation arrows and a floating action bar.",
+                        "caption": "Canvas view shows tables, cards and live relations on one zoomable board."
                     }
                 },
                 {
@@ -279,7 +288,7 @@
                 },
                 {
                     "header": "Drafts and permissions work as before",
-                    "body": "<p>Every view reads through the same record pipeline as the core list. Permissions, translations, workspaces and record actions behave as before. In a workspace, each view shows draft rows with state markers. Search and filters also find text that only exists in a draft. The extension only stores each editor's view and filter settings.</p>"
+                    "body": "<p>Every view reads through the same record pipeline as the core list. Permissions, translations, workspaces and record actions behave as before. In a workspace, each view shows draft rows with state markers. Search and filters also find text that only exists in a draft. The extension only stores each editor's view settings, filter state and saved canvas arrangements.</p>"
                 },
                 {
                     "header": "What it needs and what it costs",
@@ -287,7 +296,7 @@
                 },
                 {
                     "header": "Install both packages with Composer",
-                    "body": "<pre><code>composer config repositories.records-list-types vcs https://github.com/dirnbauer/typo3-records-list-types.git\ncomposer config repositories.records-list-examples vcs https://github.com/dirnbauer/typo3-records-list-examples.git\ncomposer require webconsulting/records-list-types:^2.0 webconsulting/records-list-examples:^2.0\nvendor/bin/typo3 extension:setup -e records_list_types\nvendor/bin/typo3 extension:setup -e records_list_examples\nvendor/bin/typo3 cache:flush</code></pre><p>Then open the Records module and pick a view from the View menu. The code is on GitHub: <a href=\"https://github.com/dirnbauer/typo3-records-list-types\">Records List Types</a> and <a href=\"https://github.com/dirnbauer/typo3-records-list-examples\">Records List Examples</a>. The <a href=\"/features/records-list\">feature page</a> shows the views in live screenshots.</p>"
+                    "body": "<pre><code>composer config repositories.records-list-types vcs https://github.com/dirnbauer/typo3-records-list-types.git\ncomposer config repositories.records-list-examples vcs https://github.com/dirnbauer/typo3-records-list-examples.git\ncomposer require webconsulting/records-list-types:^2.1 webconsulting/records-list-examples:^2.1\nvendor/bin/typo3 extension:setup -e records_list_types\nvendor/bin/typo3 extension:setup -e records_list_examples\nvendor/bin/typo3 cache:flush</code></pre><p>Then open the Records module and pick a view from the View menu. The code is on GitHub: <a href=\"https://github.com/dirnbauer/typo3-records-list-types\">Records List Types</a> and <a href=\"https://github.com/dirnbauer/typo3-records-list-examples\">Records List Examples</a>. The <a href=\"/features/records-list\">feature page</a> shows the views in live screenshots.</p>"
                 }
             ]
         },
@@ -1091,7 +1100,7 @@
                 },
                 {
                     "header": "Editing tools that save editors clicks",
-                    "body": "<ul><li><a href=\"/14/visual-editor-enhancements-more-editing-in-place\"><strong>Visual Editor Enhancements</strong></a>: an element library with live previews, a field chooser and link editing on the page.</li><li><a href=\"/14/records-list-types-the-right-view-per-table\"><strong>Records List Types</strong></a>: grid, compact and teaser views for the Records module, plus six example views in Records List Examples.</li><li><a href=\"/14/easy-workspace-publish-a-page-in-one-click\"><strong>Easy Workspace</strong></a>: reviews and publishes the pending changes of a page from the toolbar.</li><li><a href=\"/14/docx-editor-edit-word-files-in-the-backend\"><strong>DOCX Editor</strong></a>: edits Word files from the file list and sends pages to Word and back.</li><li><a href=\"/14/image-workbench-edit-images-in-the-file-list\"><strong>Image Workbench</strong></a>: crops and adjusts images in the file list and creates new ones through nr-llm.</li></ul>"
+                    "body": "<ul><li><a href=\"/14/visual-editor-enhancements-more-editing-in-place\"><strong>Visual Editor Enhancements</strong></a>: an element library with live previews, a field chooser and link editing on the page.</li><li><a href=\"/14/records-list-types-the-right-view-per-table\"><strong>Records List Types</strong></a>: grid, compact, teaser and canvas views for the Records module, plus six example views in Records List Examples.</li><li><a href=\"/14/easy-workspace-publish-a-page-in-one-click\"><strong>Easy Workspace</strong></a>: reviews and publishes the pending changes of a page from the toolbar.</li><li><a href=\"/14/docx-editor-edit-word-files-in-the-backend\"><strong>DOCX Editor</strong></a>: edits Word files from the file list and sends pages to Word and back.</li><li><a href=\"/14/image-workbench-edit-images-in-the-file-list\"><strong>Image Workbench</strong></a>: crops and adjusts images in the file list and creates new ones through nr-llm.</li></ul>"
                 },
                 {
                     "header": "AI your editors can control",
