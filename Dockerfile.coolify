@@ -169,18 +169,7 @@ RUN --mount=type=ssh \
 ARG BUILD_COMMIT_SHA=""
 ARG T3OPS_RELEASE_ENV="production"
 RUN mkdir -p public/.well-known \
-    && BUILD_COMMIT_SHA="${BUILD_COMMIT_SHA}" T3OPS_RELEASE_ENV="${T3OPS_RELEASE_ENV}" php -r '
-        $receipt = [
-            "commit" => trim((string)getenv("BUILD_COMMIT_SHA")),
-            "project" => "extensions/webconsulting-typo3-lab",
-            "environment" => trim((string)getenv("T3OPS_RELEASE_ENV")) ?: "production",
-            "deployedAt" => gmdate(DATE_ATOM),
-        ];
-        file_put_contents(
-            "/var/www/html/public/.well-known/t3ops-release.json",
-            json_encode($receipt, JSON_UNESCAPED_SLASHES | JSON_THROW_ON_ERROR) . "\n"
-        );
-    ' \
+    && BUILD_COMMIT_SHA="${BUILD_COMMIT_SHA}" T3OPS_RELEASE_ENV="${T3OPS_RELEASE_ENV}" php -r 'file_put_contents("/var/www/html/public/.well-known/t3ops-release.json", json_encode(["commit" => trim((string)getenv("BUILD_COMMIT_SHA")), "project" => "extensions/webconsulting-typo3-lab", "environment" => trim((string)getenv("T3OPS_RELEASE_ENV")) ?: "production", "deployedAt" => gmdate(DATE_ATOM)], JSON_UNESCAPED_SLASHES | JSON_THROW_ON_ERROR) . "\n");' \
     && chmod 0755 public/.well-known \
     && chmod 0644 public/.well-known/t3ops-release.json
 
