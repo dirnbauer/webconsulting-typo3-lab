@@ -79,8 +79,8 @@ final class ReseedHistorySwitchWiringTest extends TestCase
     {
         $root = dirname(__DIR__, 5);
         $binary = $root . '/vendor/bin/typo3';
-        if (!is_file($binary) || getenv('TYPO3_CONTEXT') === false && !is_dir($root . '/config/system')) {
-            self::markTestSkipped('needs the lab installation (run inside the DDEV web container)');
+        if (!is_file($binary) || !is_file($root . '/config/system/settings.php')) {
+            self::markTestSkipped('needs a configured TYPO3 installation with config/system/settings.php (run inside the DDEV web container)');
         }
         foreach (['1' => true, '' => false] as $value => $expected) {
             $environment = getenv();
