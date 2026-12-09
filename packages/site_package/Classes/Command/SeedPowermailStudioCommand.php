@@ -11,6 +11,8 @@ use Symfony\Component\Console\Input\InputInterface;
 use Symfony\Component\Console\Input\InputOption;
 use Symfony\Component\Console\Output\OutputInterface;
 use Symfony\Component\Console\Style\SymfonyStyle;
+use TYPO3\CMS\Core\Authentication\CommandLineUserAuthentication;
+use TYPO3\CMS\Core\Core\Bootstrap;
 use TYPO3\CMS\Core\Core\Environment;
 use TYPO3\CMS\Core\Database\Connection;
 use TYPO3\CMS\Core\Database\ConnectionPool;
@@ -22,11 +24,14 @@ use Webconsulting\SitePackage\NetresearchTalk\TalkPayload;
 
 #[AsCommand(
     name: 'sitepackage:seed-powermail-studio',
-    description: 'Publish the Powermail Studio feature page below /features/powermail and link it from the parent page.',
+    description: 'Publish the Powermail Studio feature page at /features/powermail-studio (beside /features/powermail) and link it from /features and /features/powermail.',
 )]
 final class SeedPowermailStudioCommand extends Command
 {
     private const PAYLOAD_PATH = 'EXT:site_package/Resources/Private/Data/Content/powermail/powermail-studio.payload.json';
+    private const OLD_SLUG = '/features/powermail/studio';
+    private const NEW_SLUG = '/features/powermail-studio';
+    private const FEATURES_TEASER_HEADER = 'Search and forms that fit your site';
 
     public function __construct(
         private readonly ConnectionPool $pool,
@@ -51,7 +56,17 @@ final class SeedPowermailStudioCommand extends Command
         }
 
         $root = $this->sites->getSiteByIdentifier('desiderio')->getRootPageId();
-        $parent = $this->findPowermailParentPage($root);
+        [$featuresUid, $powermailUid] = $this->findFeatureParents($root);
+        $teaserUid = $this->findFeaturesTeaserUid($featuresUid);
+
+        if (!$dryRun) {
+            $this->initializeLiveBackendUser();
+            $migrated = $this->migrateFormerSubpage($featuresUid, $powermailUid, $io);
+            if ($migrated > 0) {
+                $io->writeln(sprintf('Migrated page uid=%d from %s to %s under /features.', $migrated, self::OLD_SLUG, self::NEW_SLUG));
+            }
+        }
+
         $source = GeneralUtility::getFileAbsFileName(self::PAYLOAD_PATH);
         $payload = json_decode((string)file_get_contents($source), true, 512, JSON_THROW_ON_ERROR);
         if (!is_array($payload) || !is_array($payload['records'] ?? null)) {
@@ -65,11 +80,26 @@ final class SeedPowermailStudioCommand extends Command
             if (!is_array($record)) {
                 continue;
             }
-            if (($record['pid'] ?? null) === 0) {
-                $record['pid'] = $parent;
+            if (($record['key'] ?? '') === 'NEW_ps_features_teaser' && $teaserUid <= 0) {
+                continue;
+            }
+            $pid = $record['pid'] ?? null;
+            if ($pid === 0) {
+                $record['pid'] = $featuresUid;
                 if (is_array($record['match'] ?? null)) {
-                    $record['match']['pid'] = $parent;
+                    $record['match']['pid'] = $featuresUid;
                 }
+            } elseif ($pid === -1) {
+                $record['pid'] = $powermailUid;
+                if (is_array($record['match'] ?? null)) {
+                    $record['match']['pid'] = $powermailUid;
+                }
+            }
+            if (is_array($record['match'] ?? null) && ($record['match']['foreign_table_parent_uid'] ?? null) === -2) {
+                $record['match']['foreign_table_parent_uid'] = $teaserUid;
+            }
+            if (is_array($record['set'] ?? null) && ($record['set']['foreign_table_parent_uid'] ?? null) === -2) {
+                $record['set']['foreign_table_parent_uid'] = $teaserUid;
             }
             $records[] = $record;
         }
@@ -109,9 +139,13 @@ final class SeedPowermailStudioCommand extends Command
             }
 
             $linked = $this->linkCollections($records, $uids);
-            $moved = $this->orderContent($parent, $records, $uids);
+            if ($teaserUid > 0 && ($uids['NEW_ps_features_teaser'] ?? 0) > 0) {
+                $linked += $this->appendFeaturesTeaser($teaserUid, $uids['NEW_ps_features_teaser']);
+            }
+            $moved = $this->orderPageAndContent($featuresUid, $powermailUid, $records, $uids);
             $io->success(sprintf(
-                'Powermail Studio page ready (page uid=%d, %d collection(s) linked, %d move(s)).',
+                'Powermail Studio page ready at %s (page uid=%d, %d collection(s) linked, %d move(s)).',
+                self::NEW_SLUG,
                 $uids['NEW_ps_page'] ?? 0,
                 $linked,
                 $moved,
@@ -124,7 +158,72 @@ final class SeedPowermailStudioCommand extends Command
         }
     }
 
-    private function findPowermailParentPage(int $root): int
+    private function initializeLiveBackendUser(): void
+    {
+        Bootstrap::initializeBackendAuthentication();
+        $backendUser = $GLOBALS['BE_USER'] ?? null;
+        if (!$backendUser instanceof CommandLineUserAuthentication) {
+            throw new \RuntimeException('No CLI backend user available.');
+        }
+        $backendUser->setTemporaryWorkspace(0);
+    }
+
+    /**
+     * Moves an existing /features/powermail/studio page up one level to /features/powermail-studio
+     * (right after /features/powermail), preserving all content elements, FAL files and translations.
+     */
+    private function migrateFormerSubpage(int $featuresUid, int $powermailUid, SymfonyStyle $io): int
+    {
+        $conn = $this->pool->getConnectionForTable('pages');
+        $alreadyAtTarget = $conn->select(['uid'], 'pages', [
+            'pid' => $featuresUid,
+            'slug' => self::NEW_SLUG,
+            'sys_language_uid' => 0,
+            'deleted' => 0,
+            't3ver_wsid' => 0,
+        ])->fetchFirstColumn();
+        if ($alreadyAtTarget !== []) {
+            return 0;
+        }
+
+        $former = $conn->select(['uid'], 'pages', [
+            'pid' => $powermailUid,
+            'slug' => self::OLD_SLUG,
+            'sys_language_uid' => 0,
+            'deleted' => 0,
+            't3ver_wsid' => 0,
+        ])->fetchFirstColumn();
+        if (count($former) !== 1) {
+            return 0;
+        }
+
+        $pageUid = (int)$former[0];
+        $overlayUids = array_map(
+            'intval',
+            $conn->select(['uid'], 'pages', [
+                'l10n_parent' => $pageUid,
+                'deleted' => 0,
+                't3ver_wsid' => 0,
+            ])->fetchFirstColumn(),
+        );
+
+        // Move default page (and DataHandler automatically moves its language overlays) right after /features/powermail
+        $this->runDataHandler([], ['pages' => [$pageUid => ['move' => -$powermailUid]]]);
+
+        // Update slug on default page + every localized overlay through DataHandler
+        $slugUpdates = [$pageUid => ['slug' => self::NEW_SLUG]];
+        foreach ($overlayUids as $overlayUid) {
+            $slugUpdates[$overlayUid] = ['slug' => self::NEW_SLUG];
+        }
+        $this->runDataHandler(['pages' => $slugUpdates], []);
+
+        $io->writeln(sprintf('Updated slug to %s on page %d and %d translation(s).', self::NEW_SLUG, $pageUid, count($overlayUids)));
+
+        return $pageUid;
+    }
+
+    /** @return array{0: int, 1: int} */
+    private function findFeatureParents(int $root): array
     {
         $conn = $this->pool->getConnectionForTable('pages');
         $features = $conn->select(['uid'], 'pages', [
@@ -137,9 +236,10 @@ final class SeedPowermailStudioCommand extends Command
         if (count($features) !== 1) {
             throw new \RuntimeException('Expected one /features overview below the Desiderio site root.');
         }
+        $featuresUid = (int)$features[0];
 
         $powermail = $conn->select(['uid'], 'pages', [
-            'pid' => (int)$features[0],
+            'pid' => $featuresUid,
             'slug' => '/features/powermail',
             'sys_language_uid' => 0,
             'deleted' => 0,
@@ -149,7 +249,21 @@ final class SeedPowermailStudioCommand extends Command
             throw new \RuntimeException('Expected one /features/powermail page below /features.');
         }
 
-        return (int)$powermail[0];
+        return [$featuresUid, (int)$powermail[0]];
+    }
+
+    private function findFeaturesTeaserUid(int $featuresUid): int
+    {
+        $rows = $this->pool->getConnectionForTable('tt_content')->select(['uid'], 'tt_content', [
+            'pid' => $featuresUid,
+            'CType' => 'desiderio_blogteasers',
+            'header' => self::FEATURES_TEASER_HEADER,
+            'sys_language_uid' => 0,
+            'deleted' => 0,
+            't3ver_wsid' => 0,
+        ])->fetchFirstColumn();
+
+        return count($rows) === 1 ? (int)$rows[0] : 0;
     }
 
     /**
@@ -193,14 +307,49 @@ final class SeedPowermailStudioCommand extends Command
         return $linked;
     }
 
+    private function appendFeaturesTeaser(int $teaserUid, int $itemUid): int
+    {
+        $rows = $this->collectionChildren('blog_teasers_posts', $teaserUid, '', '');
+        $existingUids = array_column($rows, 'uid');
+        $otherUids = array_values(array_filter($existingUids, static fn (int $u): bool => $u !== $itemUid));
+        $wanted = [...$otherUids, $itemUid];
+        if (TalkOrdering::collectionLinked($rows, $wanted, $this->storedCount('tt_content', $teaserUid, 'desiderio_blogteasers_posts'))) {
+            return 0;
+        }
+        $this->runDataHandler(['tt_content' => [$teaserUid => ['desiderio_blogteasers_posts' => implode(',', $wanted)]]], []);
+
+        return 1;
+    }
+
     /**
      * @param list<array<string, mixed>> $records
      * @param array<string, int> $uids
      */
-    private function orderContent(int $parent, array $records, array $uids): int
+    private function orderPageAndContent(int $featuresUid, int $powermailUid, array $records, array $uids): int
     {
-        $moves = [];
+        $moved = 0;
         $pageUid = $uids['NEW_ps_page'] ?? 0;
+
+        // Keep /features/powermail-studio immediately after /features/powermail under /features
+        if ($pageUid > 0) {
+            $siblings = array_map(
+                'intval',
+                $this->pool->getConnectionForTable('pages')->select(['uid'], 'pages', [
+                    'pid' => $featuresUid,
+                    'sys_language_uid' => 0,
+                    'deleted' => 0,
+                    't3ver_wsid' => 0,
+                ], [], ['sorting' => 'ASC', 'uid' => 'ASC'])->fetchFirstColumn(),
+            );
+            $pmPos = array_search($powermailUid, $siblings, true);
+            $psPos = array_search($pageUid, $siblings, true);
+            if ($pmPos !== false && $psPos !== $pmPos + 1) {
+                $this->runDataHandler([], ['pages' => [$pageUid => ['move' => -$powermailUid]]]);
+                $moved++;
+            }
+        }
+
+        $moves = [];
         if ($pageUid > 0) {
             $ordered = [];
             foreach ($records as $record) {
@@ -221,10 +370,10 @@ final class SeedPowermailStudioCommand extends Command
             }
         }
 
-        // Place the parent-page link card right after desiderio_benefitcards (or before desiderio_ctabanner) on /features/powermail
+        // Place the /features/powermail link card right after desiderio_benefitcards
         $cardUid = $uids['NEW_ps_parent_link'] ?? 0;
         if ($cardUid > 0) {
-            $parentContent = $this->contentOn($parent);
+            $parentContent = $this->contentOn($powermailUid);
             $anchor = 0;
             foreach ($parentContent as $row) {
                 if ($row['CType'] === 'desiderio_benefitcards') {
@@ -240,12 +389,12 @@ final class SeedPowermailStudioCommand extends Command
             }
         }
 
-        if ($moves === []) {
-            return 0;
+        if ($moves !== []) {
+            $this->runDataHandler([], ['tt_content' => $moves]);
+            $moved += count($moves);
         }
-        $this->runDataHandler([], ['tt_content' => $moves]);
 
-        return count($moves);
+        return $moved;
     }
 
     /** @return list<array{uid: int, sorting: int}> */

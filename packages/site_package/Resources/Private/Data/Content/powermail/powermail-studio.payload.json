@@ -3,7 +3,7 @@
   "site": "desiderio",
   "language": 0,
   "languageCode": "en",
-  "_note": "Powermail Studio subpage below /features/powermail and its parent-page link card. Applied by sitepackage:seed-powermail-studio.",
+  "_note": "Powermail Studio feature page at /features/powermail-studio (sibling of /features/powermail), its /features teaser card and its /features/powermail link card. Applied by sitepackage:seed-powermail-studio.",
   "records": [
     {
       "table": "pages",
@@ -12,11 +12,11 @@
       "pid": 0,
       "match": {
         "pid": 0,
-        "slug": "/features/powermail/studio",
+        "slug": "/features/powermail-studio",
         "sys_language_uid": 0
       },
       "set": {
-        "slug": "/features/powermail/studio",
+        "slug": "/features/powermail-studio",
         "hidden": 0,
         "nav_hide": 0,
         "sys_language_uid": 0,
@@ -971,9 +971,9 @@
       "table": "tt_content",
       "action": "create",
       "key": "NEW_ps_parent_link",
-      "pid": 0,
+      "pid": -1,
       "match": {
-        "pid": 0,
+        "pid": -1,
         "rowDescription": "powermail-studio:parent-link",
         "sys_language_uid": 0
       },
@@ -990,6 +990,39 @@
         "alignment": "left",
         "link": "@NEW_ps_page",
         "link_text": "Explore Powermail Studio"
+      }
+    },
+    {
+      "table": "blog_teasers_posts",
+      "action": "create",
+      "key": "NEW_ps_features_teaser",
+      "pid": 0,
+      "match": {
+        "pid": 0,
+        "foreign_table_parent_uid": -2,
+        "meta": "Powermail Studio",
+        "sys_language_uid": 0
+      },
+      "set": {
+        "category": "Search and forms",
+        "meta": "Powermail Studio",
+        "title": "Visual form editor with Powermail Studio",
+        "excerpt": "<p>Build form pages, fields, plain-sentence rules, mail defaults and live previews in one TYPO3 backend module instead of nested records.</p>",
+        "link": "@NEW_ps_page",
+        "foreign_table_parent_uid": -2,
+        "sys_language_uid": 0,
+        "hidden": 0
+      },
+      "files": {
+        "image": [
+          {
+            "source": "EXT:site_package/Resources/Public/Images/PowermailStudio/powermail-studio-editor-build.webp",
+            "folder": "1:/user_upload/powermail-studio/",
+            "title": "Form pages, sketch and inspector side by side",
+            "alternative": "Powermail Studio Build tab with form pages on the left, live sketch in the centre and the Email field inspector on the right.",
+            "description": "Live screenshot from the TYPO3 v14 lab."
+          }
+        ]
       }
     }
   ]
