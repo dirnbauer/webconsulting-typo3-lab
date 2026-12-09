@@ -1,0 +1,996 @@
+{
+  "version": 1,
+  "site": "desiderio",
+  "language": 0,
+  "languageCode": "en",
+  "_note": "Powermail Studio subpage below /features/powermail and its parent-page link card. Applied by sitepackage:seed-powermail-studio.",
+  "records": [
+    {
+      "table": "pages",
+      "action": "create",
+      "key": "NEW_ps_page",
+      "pid": 0,
+      "match": {
+        "pid": 0,
+        "slug": "/features/powermail/studio",
+        "sys_language_uid": 0
+      },
+      "set": {
+        "slug": "/features/powermail/studio",
+        "hidden": 0,
+        "nav_hide": 0,
+        "sys_language_uid": 0,
+        "title": "Powermail Studio: form editor for TYPO3",
+        "nav_title": "Powermail Studio",
+        "tx_desiderio_h1_sronly": 1,
+        "description": "Build Powermail forms in one TYPO3 backend view: drag-and-drop fields, live preview, plain-sentence rules and usage tracking.",
+        "abstract": "Powermail Studio replaces nested TYPO3 records with one editor for form pages, fields, conditional rules, mail defaults and live previews."
+      }
+    },
+    {
+      "table": "tt_content",
+      "action": "create",
+      "key": "NEW_ps_hero",
+      "pid": "@NEW_ps_page",
+      "match": {
+        "pid": "@NEW_ps_page",
+        "rowDescription": "powermail-studio:hero",
+        "sys_language_uid": 0
+      },
+      "set": {
+        "CType": "desiderio_herosaas",
+        "colPos": 0,
+        "hidden": 0,
+        "sys_language_uid": 0,
+        "rowDescription": "powermail-studio:hero",
+        "frame_class": "default",
+        "badge_text": "Powermail Studio",
+        "header": "Build Powermail forms in one clear view",
+        "subheadline": "Edit form pages, fields, rules and delivery in one TYPO3 module. No nested records, no custom tables and no template code.",
+        "primary_button_text": "Get the extension",
+        "primary_button_link": "https://github.com/dirnbauer/typo3-powermail-studio",
+        "secondary_button_text": "Try demo forms",
+        "secondary_button_link": "t3://page?uid=712"
+      },
+      "files": {
+        "dashboard_image": [
+          {
+            "source": "EXT:site_package/Resources/Public/Images/PowermailStudio/powermail-studio-editor-build.webp",
+            "folder": "1:/user_upload/powermail-studio/",
+            "title": "Form pages, sketch and inspector side by side",
+            "alternative": "Powermail Studio Build tab with form pages on the left, live sketch in the centre and the Email field inspector on the right.",
+            "description": "Live screenshot from the TYPO3 v14 lab."
+          }
+        ]
+      }
+    },
+    {
+      "table": "tt_content",
+      "action": "create",
+      "key": "NEW_ps_problem",
+      "pid": "@NEW_ps_page",
+      "match": {
+        "pid": "@NEW_ps_page",
+        "rowDescription": "powermail-studio:problem",
+        "sys_language_uid": 0
+      },
+      "set": {
+        "CType": "desiderio_contenthighlight",
+        "colPos": 0,
+        "hidden": 0,
+        "sys_language_uid": 0,
+        "rowDescription": "powermail-studio:problem",
+        "frame_class": "default",
+        "header": "Why editors struggle in the Records module",
+        "content": "<p>Powermail splits one form across three database tables, and rules add three more. Editing nested records in the list hides field order and usage.</p>",
+        "variant": "muted",
+        "alignment": "center"
+      }
+    },
+    {
+      "table": "tt_content",
+      "action": "create",
+      "key": "NEW_ps_compare",
+      "pid": "@NEW_ps_page",
+      "match": {
+        "pid": "@NEW_ps_page",
+        "rowDescription": "powermail-studio:compare",
+        "sys_language_uid": 0
+      },
+      "set": {
+        "CType": "desiderio_compare",
+        "colPos": 0,
+        "hidden": 0,
+        "sys_language_uid": 0,
+        "rowDescription": "powermail-studio:compare",
+        "frame_class": "default",
+        "eyebrow": "Before and after",
+        "header": "Records module versus Powermail Studio",
+        "subheadline": "Both edit the exact same Powermail records in TYPO3. One shows database tables; the other shows the form.",
+        "left_title": "Standard Records module",
+        "left_description": "<p>Routine form changes require opening separate records for every form page, field and condition.</p>",
+        "right_badge": "Powermail Studio",
+        "right_title": "One visual workspace",
+        "right_description": "<p>Every form opens as one coherent document with live preview, plain-sentence rules and built-in usage tracking.</p>"
+      },
+      "_collections": [
+        {
+          "field": "desiderio_compare_left_points",
+          "keys": [
+            "NEW_ps_cmp_l0",
+            "NEW_ps_cmp_l1",
+            "NEW_ps_cmp_l2",
+            "NEW_ps_cmp_l3",
+            "NEW_ps_cmp_l4",
+            "NEW_ps_cmp_l5"
+          ]
+        },
+        {
+          "field": "desiderio_compare_right_points",
+          "keys": [
+            "NEW_ps_cmp_r0",
+            "NEW_ps_cmp_r1",
+            "NEW_ps_cmp_r2",
+            "NEW_ps_cmp_r3",
+            "NEW_ps_cmp_r4",
+            "NEW_ps_cmp_r5"
+          ]
+        }
+      ]
+    },
+    {
+      "table": "compare_left_points",
+      "action": "create",
+      "key": "NEW_ps_cmp_l0",
+      "pid": "@NEW_ps_page",
+      "match": {
+        "pid": "@NEW_ps_page",
+        "foreign_table_parent_uid": "@NEW_ps_compare",
+        "_position": 1,
+        "sys_language_uid": 0
+      },
+      "set": {
+        "text": "Open separate records for forms, form pages and each field",
+        "foreign_table_parent_uid": "@NEW_ps_compare",
+        "sys_language_uid": 0,
+        "hidden": 0
+      }
+    },
+    {
+      "table": "compare_left_points",
+      "action": "create",
+      "key": "NEW_ps_cmp_l1",
+      "pid": "@NEW_ps_page",
+      "match": {
+        "pid": "@NEW_ps_page",
+        "foreign_table_parent_uid": "@NEW_ps_compare",
+        "_position": 2,
+        "sys_language_uid": 0
+      },
+      "set": {
+        "text": "Save and reload the frontend to check field order or labels",
+        "foreign_table_parent_uid": "@NEW_ps_compare",
+        "sys_language_uid": 0,
+        "hidden": 0
+      }
+    },
+    {
+      "table": "compare_left_points",
+      "action": "create",
+      "key": "NEW_ps_cmp_l2",
+      "pid": "@NEW_ps_page",
+      "match": {
+        "pid": "@NEW_ps_page",
+        "foreign_table_parent_uid": "@NEW_ps_compare",
+        "_position": 3,
+        "sys_language_uid": 0
+      },
+      "set": {
+        "text": "Configure conditional logic across three linked rule tables",
+        "foreign_table_parent_uid": "@NEW_ps_compare",
+        "sys_language_uid": 0,
+        "hidden": 0
+      }
+    },
+    {
+      "table": "compare_left_points",
+      "action": "create",
+      "key": "NEW_ps_cmp_l3",
+      "pid": "@NEW_ps_page",
+      "match": {
+        "pid": "@NEW_ps_page",
+        "foreign_table_parent_uid": "@NEW_ps_compare",
+        "_position": 4,
+        "sys_language_uid": 0
+      },
+      "set": {
+        "text": "Search manually to see which website pages embed a form",
+        "foreign_table_parent_uid": "@NEW_ps_compare",
+        "sys_language_uid": 0,
+        "hidden": 0
+      }
+    },
+    {
+      "table": "compare_left_points",
+      "action": "create",
+      "key": "NEW_ps_cmp_l4",
+      "pid": "@NEW_ps_page",
+      "match": {
+        "pid": "@NEW_ps_page",
+        "foreign_table_parent_uid": "@NEW_ps_compare",
+        "_position": 5,
+        "sys_language_uid": 0
+      },
+      "set": {
+        "text": "Set sender and receiver defaults inside TypoScript or FlexForms",
+        "foreign_table_parent_uid": "@NEW_ps_compare",
+        "sys_language_uid": 0,
+        "hidden": 0
+      }
+    },
+    {
+      "table": "compare_left_points",
+      "action": "create",
+      "key": "NEW_ps_cmp_l5",
+      "pid": "@NEW_ps_page",
+      "match": {
+        "pid": "@NEW_ps_page",
+        "foreign_table_parent_uid": "@NEW_ps_compare",
+        "_position": 6,
+        "sys_language_uid": 0
+      },
+      "set": {
+        "text": "Start every new form from an empty record",
+        "foreign_table_parent_uid": "@NEW_ps_compare",
+        "sys_language_uid": 0,
+        "hidden": 0
+      }
+    },
+    {
+      "table": "compare_right_points",
+      "action": "create",
+      "key": "NEW_ps_cmp_r0",
+      "pid": "@NEW_ps_page",
+      "match": {
+        "pid": "@NEW_ps_page",
+        "foreign_table_parent_uid": "@NEW_ps_compare",
+        "_position": 1,
+        "sys_language_uid": 0
+      },
+      "set": {
+        "text": "See form pages, fields and settings side by side in one screen",
+        "foreign_table_parent_uid": "@NEW_ps_compare",
+        "sys_language_uid": 0,
+        "hidden": 0
+      }
+    },
+    {
+      "table": "compare_right_points",
+      "action": "create",
+      "key": "NEW_ps_cmp_r1",
+      "pid": "@NEW_ps_page",
+      "match": {
+        "pid": "@NEW_ps_page",
+        "foreign_table_parent_uid": "@NEW_ps_compare",
+        "_position": 2,
+        "sys_language_uid": 0
+      },
+      "set": {
+        "text": "Reorder pages and fields by pointer or keyboard, with undo",
+        "foreign_table_parent_uid": "@NEW_ps_compare",
+        "sys_language_uid": 0,
+        "hidden": 0
+      }
+    },
+    {
+      "table": "compare_right_points",
+      "action": "create",
+      "key": "NEW_ps_cmp_r2",
+      "pid": "@NEW_ps_page",
+      "match": {
+        "pid": "@NEW_ps_page",
+        "foreign_table_parent_uid": "@NEW_ps_compare",
+        "_position": 3,
+        "sys_language_uid": 0
+      },
+      "set": {
+        "text": "Write visibility rules as readable sentences with instant checks",
+        "foreign_table_parent_uid": "@NEW_ps_compare",
+        "sys_language_uid": 0,
+        "hidden": 0
+      }
+    },
+    {
+      "table": "compare_right_points",
+      "action": "create",
+      "key": "NEW_ps_cmp_r3",
+      "pid": "@NEW_ps_page",
+      "match": {
+        "pid": "@NEW_ps_page",
+        "foreign_table_parent_uid": "@NEW_ps_compare",
+        "_position": 4,
+        "sys_language_uid": 0
+      },
+      "set": {
+        "text": "Check every page, language and mail count under Used on",
+        "foreign_table_parent_uid": "@NEW_ps_compare",
+        "sys_language_uid": 0,
+        "hidden": 0
+      }
+    },
+    {
+      "table": "compare_right_points",
+      "action": "create",
+      "key": "NEW_ps_cmp_r4",
+      "pid": "@NEW_ps_page",
+      "match": {
+        "pid": "@NEW_ps_page",
+        "foreign_table_parent_uid": "@NEW_ps_compare",
+        "_position": 5,
+        "sys_language_uid": 0
+      },
+      "set": {
+        "text": "Edit site mail defaults in place and route submissions with Jev",
+        "foreign_table_parent_uid": "@NEW_ps_compare",
+        "sys_language_uid": 0,
+        "hidden": 0
+      }
+    },
+    {
+      "table": "compare_right_points",
+      "action": "create",
+      "key": "NEW_ps_cmp_r5",
+      "pid": "@NEW_ps_page",
+      "match": {
+        "pid": "@NEW_ps_page",
+        "foreign_table_parent_uid": "@NEW_ps_compare",
+        "_position": 6,
+        "sys_language_uid": 0
+      },
+      "set": {
+        "text": "Create new forms in seconds from ready-made templates",
+        "foreign_table_parent_uid": "@NEW_ps_compare",
+        "sys_language_uid": 0,
+        "hidden": 0
+      }
+    },
+    {
+      "table": "tt_content",
+      "action": "create",
+      "key": "NEW_ps_gallery",
+      "pid": "@NEW_ps_page",
+      "match": {
+        "pid": "@NEW_ps_page",
+        "rowDescription": "powermail-studio:gallery",
+        "sys_language_uid": 0
+      },
+      "set": {
+        "CType": "desiderio_gallery",
+        "colPos": 0,
+        "hidden": 0,
+        "sys_language_uid": 0,
+        "rowDescription": "powermail-studio:gallery",
+        "frame_class": "default",
+        "header": "Inside Powermail Studio",
+        "subheadline": "Six live screenshots from this TYPO3 v14 lab.",
+        "columns": "3"
+      },
+      "_collections": [
+        {
+          "field": "desiderio_gallery_items",
+          "keys": [
+            "NEW_ps_gal_0",
+            "NEW_ps_gal_1",
+            "NEW_ps_gal_2",
+            "NEW_ps_gal_3",
+            "NEW_ps_gal_4",
+            "NEW_ps_gal_5"
+          ]
+        }
+      ]
+    },
+    {
+      "table": "gallery_items",
+      "action": "create",
+      "key": "NEW_ps_gal_0",
+      "pid": "@NEW_ps_page",
+      "match": {
+        "pid": "@NEW_ps_page",
+        "foreign_table_parent_uid": "@NEW_ps_gallery",
+        "_position": 1,
+        "sys_language_uid": 0
+      },
+      "set": {
+        "title": "Every form of a site in one overview",
+        "description": "Search, filter by status, check pages, rules and languages, or rename, duplicate, hide and delete from one row.",
+        "foreign_table_parent_uid": "@NEW_ps_gallery",
+        "sys_language_uid": 0,
+        "hidden": 0
+      },
+      "files": {
+        "image": [
+          {
+            "source": "EXT:site_package/Resources/Public/Images/PowermailStudio/powermail-studio-overview.webp",
+            "folder": "1:/user_upload/powermail-studio/",
+            "title": "Every form of a site in one overview",
+            "alternative": "Powermail Studio overview table listing forms with mail defaults, search, filter, logic badges, usage and row actions.",
+            "description": "Live screenshot from the TYPO3 v14 lab."
+          }
+        ]
+      }
+    },
+    {
+      "table": "gallery_items",
+      "action": "create",
+      "key": "NEW_ps_gal_1",
+      "pid": "@NEW_ps_page",
+      "match": {
+        "pid": "@NEW_ps_page",
+        "foreign_table_parent_uid": "@NEW_ps_gallery",
+        "_position": 2,
+        "sys_language_uid": 0
+      },
+      "set": {
+        "title": "Start from ready-made templates",
+        "description": "Pick an empty form or a pre-built template for contact, newsletter, callback, appointment, support or project requests.",
+        "foreign_table_parent_uid": "@NEW_ps_gallery",
+        "sys_language_uid": 0,
+        "hidden": 0
+      },
+      "files": {
+        "image": [
+          {
+            "source": "EXT:site_package/Resources/Public/Images/PowermailStudio/powermail-studio-new-form.webp",
+            "folder": "1:/user_upload/powermail-studio/",
+            "title": "Start from ready-made templates",
+            "alternative": "New form panel with a title field and template cards for Contact, Newsletter, Callback, Appointment and Project forms.",
+            "description": "Live screenshot from the TYPO3 v14 lab."
+          }
+        ]
+      }
+    },
+    {
+      "table": "gallery_items",
+      "action": "create",
+      "key": "NEW_ps_gal_2",
+      "pid": "@NEW_ps_page",
+      "match": {
+        "pid": "@NEW_ps_page",
+        "foreign_table_parent_uid": "@NEW_ps_gallery",
+        "_position": 3,
+        "sys_language_uid": 0
+      },
+      "set": {
+        "title": "Switch between sketch and live preview",
+        "description": "Check the rendered form in your site’s design inside the editor, or open the signed preview in a new tab.",
+        "foreign_table_parent_uid": "@NEW_ps_gallery",
+        "sys_language_uid": 0,
+        "hidden": 0
+      },
+      "files": {
+        "image": [
+          {
+            "source": "EXT:site_package/Resources/Public/Images/PowermailStudio/powermail-studio-editor-preview.webp",
+            "folder": "1:/user_upload/powermail-studio/",
+            "title": "Switch between sketch and live preview",
+            "alternative": "Powermail Studio Preview tab rendering the styled Appointment request form right beside the form outline and settings.",
+            "description": "Live screenshot from the TYPO3 v14 lab."
+          }
+        ]
+      }
+    },
+    {
+      "table": "gallery_items",
+      "action": "create",
+      "key": "NEW_ps_gal_3",
+      "pid": "@NEW_ps_page",
+      "match": {
+        "pid": "@NEW_ps_page",
+        "foreign_table_parent_uid": "@NEW_ps_gallery",
+        "_position": 4,
+        "sys_language_uid": 0
+      },
+      "set": {
+        "title": "Conditional rules as plain sentences",
+        "description": "Show or hide fields and form pages with readable sentences. Broken references or circular rules are flagged before saving.",
+        "foreign_table_parent_uid": "@NEW_ps_gallery",
+        "sys_language_uid": 0,
+        "hidden": 0
+      },
+      "files": {
+        "image": [
+          {
+            "source": "EXT:site_package/Resources/Public/Images/PowermailStudio/powermail-studio-editor-logic.webp",
+            "folder": "1:/user_upload/powermail-studio/",
+            "title": "Conditional rules as plain sentences",
+            "alternative": "Powermail Studio Logic tab showing three plain-sentence visibility rules and linked Jev decisions for a branching form.",
+            "description": "Live screenshot from the TYPO3 v14 lab."
+          }
+        ]
+      }
+    },
+    {
+      "table": "gallery_items",
+      "action": "create",
+      "key": "NEW_ps_gal_4",
+      "pid": "@NEW_ps_page",
+      "match": {
+        "pid": "@NEW_ps_page",
+        "foreign_table_parent_uid": "@NEW_ps_gallery",
+        "_position": 5,
+        "sys_language_uid": 0
+      },
+      "set": {
+        "title": "Site mail defaults and Jev routing",
+        "description": "Review sender and receiver defaults in place, and let an optional Jev decision choose the right receiver from visitor messages.",
+        "foreign_table_parent_uid": "@NEW_ps_gallery",
+        "sys_language_uid": 0,
+        "hidden": 0
+      },
+      "files": {
+        "image": [
+          {
+            "source": "EXT:site_package/Resources/Public/Images/PowermailStudio/powermail-studio-editor-delivery.webp",
+            "folder": "1:/user_upload/powermail-studio/",
+            "title": "Site mail defaults and Jev routing",
+            "alternative": "Powermail Studio Delivery tab showing site mail defaults and Jev receiver routing based on visitor application text.",
+            "description": "Live screenshot from the TYPO3 v14 lab."
+          }
+        ]
+      }
+    },
+    {
+      "table": "gallery_items",
+      "action": "create",
+      "key": "NEW_ps_gal_5",
+      "pid": "@NEW_ps_page",
+      "match": {
+        "pid": "@NEW_ps_page",
+        "foreign_table_parent_uid": "@NEW_ps_gallery",
+        "_position": 6,
+        "sys_language_uid": 0
+      },
+      "set": {
+        "title": "Know every page that uses a form",
+        "description": "The form panel lists every site page, path and language embedding the form, with links to Page module and frontend.",
+        "foreign_table_parent_uid": "@NEW_ps_gallery",
+        "sys_language_uid": 0,
+        "hidden": 0
+      },
+      "files": {
+        "image": [
+          {
+            "source": "EXT:site_package/Resources/Public/Images/PowermailStudio/powermail-studio-editor-used-on.webp",
+            "folder": "1:/user_upload/powermail-studio/",
+            "title": "Know every page that uses a form",
+            "alternative": "Powermail Studio form panel listing every page and language using Appointment request, with links to edit or view.",
+            "description": "Live screenshot from the TYPO3 v14 lab."
+          }
+        ]
+      }
+    },
+    {
+      "table": "tt_content",
+      "action": "create",
+      "key": "NEW_ps_benefits",
+      "pid": "@NEW_ps_page",
+      "match": {
+        "pid": "@NEW_ps_page",
+        "rowDescription": "powermail-studio:benefits",
+        "sys_language_uid": 0
+      },
+      "set": {
+        "CType": "desiderio_benefitcards",
+        "colPos": 0,
+        "hidden": 0,
+        "sys_language_uid": 0,
+        "rowDescription": "powermail-studio:benefits",
+        "frame_class": "default",
+        "eyebrow": "Advantages",
+        "header": "What editors and teams gain",
+        "subheadline": "Faster form work for editors, zero extra tables or lock-in for integrators.",
+        "columns": "3"
+      },
+      "_collections": [
+        {
+          "field": "desiderio_benefitcards_items",
+          "keys": [
+            "NEW_ps_ben_0",
+            "NEW_ps_ben_1",
+            "NEW_ps_ben_2",
+            "NEW_ps_ben_3",
+            "NEW_ps_ben_4",
+            "NEW_ps_ben_5"
+          ]
+        }
+      ]
+    },
+    {
+      "table": "desiderio_icon_card_link",
+      "action": "create",
+      "key": "NEW_ps_ben_0",
+      "pid": "@NEW_ps_page",
+      "match": {
+        "pid": "@NEW_ps_page",
+        "foreign_table_parent_uid": "@NEW_ps_benefits",
+        "tablenames": "tt_content",
+        "fieldname": "desiderio_benefitcards_items",
+        "_position": 1,
+        "sys_language_uid": 0
+      },
+      "set": {
+        "icon": "layout-grid",
+        "title": "One place for every form",
+        "description": "<p>Find forms by name, filter unused or hidden forms, and see active editor locks before opening a form.</p>",
+        "foreign_table_parent_uid": "@NEW_ps_benefits",
+        "tablenames": "tt_content",
+        "fieldname": "desiderio_benefitcards_items",
+        "sys_language_uid": 0,
+        "hidden": 0
+      }
+    },
+    {
+      "table": "desiderio_icon_card_link",
+      "action": "create",
+      "key": "NEW_ps_ben_1",
+      "pid": "@NEW_ps_page",
+      "match": {
+        "pid": "@NEW_ps_page",
+        "foreign_table_parent_uid": "@NEW_ps_benefits",
+        "tablenames": "tt_content",
+        "fieldname": "desiderio_benefitcards_items",
+        "_position": 2,
+        "sys_language_uid": 0
+      },
+      "set": {
+        "icon": "sliders-horizontal",
+        "title": "Drag, drop and keyboard reorder",
+        "description": "<p>Move fields and form pages with a pointer or keyboard shortcuts. Undo and redo protect every step until you save.</p>",
+        "foreign_table_parent_uid": "@NEW_ps_benefits",
+        "tablenames": "tt_content",
+        "fieldname": "desiderio_benefitcards_items",
+        "sys_language_uid": 0,
+        "hidden": 0
+      }
+    },
+    {
+      "table": "desiderio_icon_card_link",
+      "action": "create",
+      "key": "NEW_ps_ben_2",
+      "pid": "@NEW_ps_page",
+      "match": {
+        "pid": "@NEW_ps_page",
+        "foreign_table_parent_uid": "@NEW_ps_benefits",
+        "tablenames": "tt_content",
+        "fieldname": "desiderio_benefitcards_items",
+        "_position": 3,
+        "sys_language_uid": 0
+      },
+      "set": {
+        "icon": "git-branch",
+        "title": "Rules anyone can read",
+        "description": "<p>Build powermail_cond logic as sentences like “Show Company when Topic is Sales”. Impossible rules are caught before saving.</p>",
+        "foreign_table_parent_uid": "@NEW_ps_benefits",
+        "tablenames": "tt_content",
+        "fieldname": "desiderio_benefitcards_items",
+        "sys_language_uid": 0,
+        "hidden": 0
+      }
+    },
+    {
+      "table": "desiderio_icon_card_link",
+      "action": "create",
+      "key": "NEW_ps_ben_3",
+      "pid": "@NEW_ps_page",
+      "match": {
+        "pid": "@NEW_ps_page",
+        "foreign_table_parent_uid": "@NEW_ps_benefits",
+        "tablenames": "tt_content",
+        "fieldname": "desiderio_benefitcards_items",
+        "_position": 4,
+        "sys_language_uid": 0
+      },
+      "set": {
+        "icon": "shield-check",
+        "title": "Safe edits and usage checks",
+        "description": "<p>Deleting a form names every page that embeds it first. Record locks show when a colleague is already editing.</p>",
+        "foreign_table_parent_uid": "@NEW_ps_benefits",
+        "tablenames": "tt_content",
+        "fieldname": "desiderio_benefitcards_items",
+        "sys_language_uid": 0,
+        "hidden": 0
+      }
+    },
+    {
+      "table": "desiderio_icon_card_link",
+      "action": "create",
+      "key": "NEW_ps_ben_4",
+      "pid": "@NEW_ps_page",
+      "match": {
+        "pid": "@NEW_ps_page",
+        "foreign_table_parent_uid": "@NEW_ps_benefits",
+        "tablenames": "tt_content",
+        "fieldname": "desiderio_benefitcards_items",
+        "_position": 5,
+        "sys_language_uid": 0
+      },
+      "set": {
+        "icon": "mail",
+        "title": "Central mail defaults and Jev",
+        "description": "<p>Administrators maintain default sender and receiver addresses once per site. Optional Jev decisions route enquiries by content.</p>",
+        "foreign_table_parent_uid": "@NEW_ps_benefits",
+        "tablenames": "tt_content",
+        "fieldname": "desiderio_benefitcards_items",
+        "sys_language_uid": 0,
+        "hidden": 0
+      }
+    },
+    {
+      "table": "desiderio_icon_card_link",
+      "action": "create",
+      "key": "NEW_ps_ben_5",
+      "pid": "@NEW_ps_page",
+      "match": {
+        "pid": "@NEW_ps_page",
+        "foreign_table_parent_uid": "@NEW_ps_benefits",
+        "tablenames": "tt_content",
+        "fieldname": "desiderio_benefitcards_items",
+        "_position": 6,
+        "sys_language_uid": 0
+      },
+      "set": {
+        "icon": "database",
+        "title": "Standard Powermail records",
+        "description": "<p>No extra tables and no lock-in. Every save runs through TYPO3 DataHandler, so permissions, history and the Records module keep working.</p>",
+        "foreign_table_parent_uid": "@NEW_ps_benefits",
+        "tablenames": "tt_content",
+        "fieldname": "desiderio_benefitcards_items",
+        "sys_language_uid": 0,
+        "hidden": 0
+      }
+    },
+    {
+      "table": "tt_content",
+      "action": "create",
+      "key": "NEW_ps_faq",
+      "pid": "@NEW_ps_page",
+      "match": {
+        "pid": "@NEW_ps_page",
+        "rowDescription": "powermail-studio:faq",
+        "sys_language_uid": 0
+      },
+      "set": {
+        "CType": "desiderio_faq",
+        "colPos": 0,
+        "hidden": 0,
+        "sys_language_uid": 0,
+        "rowDescription": "powermail-studio:faq",
+        "frame_class": "default",
+        "header": "Questions before you install",
+        "subheadline": "Requirements, compatibility, permissions and translations."
+      },
+      "_collections": [
+        {
+          "field": "desiderio_faq_items",
+          "keys": [
+            "NEW_ps_faq_0",
+            "NEW_ps_faq_1",
+            "NEW_ps_faq_2",
+            "NEW_ps_faq_3",
+            "NEW_ps_faq_4"
+          ]
+        }
+      ]
+    },
+    {
+      "table": "desiderio_qa_item",
+      "action": "create",
+      "key": "NEW_ps_faq_0",
+      "pid": "@NEW_ps_page",
+      "match": {
+        "pid": "@NEW_ps_page",
+        "foreign_table_parent_uid": "@NEW_ps_faq",
+        "tablenames": "tt_content",
+        "fieldname": "desiderio_faq_items",
+        "_position": 1,
+        "sys_language_uid": 0
+      },
+      "set": {
+        "question": "Does it change my existing Powermail forms?",
+        "answer": "<p>No. Powermail Studio adds no database tables and no custom columns. Existing Powermail forms open immediately, and every save writes standard records through TYPO3 DataHandler.</p>",
+        "foreign_table_parent_uid": "@NEW_ps_faq",
+        "tablenames": "tt_content",
+        "fieldname": "desiderio_faq_items",
+        "sys_language_uid": 0,
+        "hidden": 0
+      }
+    },
+    {
+      "table": "desiderio_qa_item",
+      "action": "create",
+      "key": "NEW_ps_faq_1",
+      "pid": "@NEW_ps_page",
+      "match": {
+        "pid": "@NEW_ps_page",
+        "foreign_table_parent_uid": "@NEW_ps_faq",
+        "tablenames": "tt_content",
+        "fieldname": "desiderio_faq_items",
+        "_position": 2,
+        "sys_language_uid": 0
+      },
+      "set": {
+        "question": "Do we need powermail_cond or webcon_jev?",
+        "answer": "<p>Both extensions are optional. Without them, editors build form pages, fields, previews and mail defaults. Installing powermail_cond enables the Logic tab; webcon_jev adds AI-assisted conditions and receiver routing.</p>",
+        "foreign_table_parent_uid": "@NEW_ps_faq",
+        "tablenames": "tt_content",
+        "fieldname": "desiderio_faq_items",
+        "sys_language_uid": 0,
+        "hidden": 0
+      }
+    },
+    {
+      "table": "desiderio_qa_item",
+      "action": "create",
+      "key": "NEW_ps_faq_2",
+      "pid": "@NEW_ps_page",
+      "match": {
+        "pid": "@NEW_ps_page",
+        "foreign_table_parent_uid": "@NEW_ps_faq",
+        "tablenames": "tt_content",
+        "fieldname": "desiderio_faq_items",
+        "_position": 3,
+        "sys_language_uid": 0
+      },
+      "set": {
+        "question": "What are the system requirements?",
+        "answer": "<p>Powermail Studio requires TYPO3 v14.3 or newer, PHP 8.4 or newer and Powermail 14.3 or newer. The backend interface supports English and German in light and dark mode.</p>",
+        "foreign_table_parent_uid": "@NEW_ps_faq",
+        "tablenames": "tt_content",
+        "fieldname": "desiderio_faq_items",
+        "sys_language_uid": 0,
+        "hidden": 0
+      }
+    },
+    {
+      "table": "desiderio_qa_item",
+      "action": "create",
+      "key": "NEW_ps_faq_3",
+      "pid": "@NEW_ps_page",
+      "match": {
+        "pid": "@NEW_ps_page",
+        "foreign_table_parent_uid": "@NEW_ps_faq",
+        "tablenames": "tt_content",
+        "fieldname": "desiderio_faq_items",
+        "_position": 4,
+        "sys_language_uid": 0
+      },
+      "set": {
+        "question": "How do permissions and editor locks work?",
+        "answer": "<p>Every action respects TYPO3 backend permissions on the forms folder and Powermail tables. Opening a form places a standard record lock so the overview shows who is editing it.</p>",
+        "foreign_table_parent_uid": "@NEW_ps_faq",
+        "tablenames": "tt_content",
+        "fieldname": "desiderio_faq_items",
+        "sys_language_uid": 0,
+        "hidden": 0
+      }
+    },
+    {
+      "table": "desiderio_qa_item",
+      "action": "create",
+      "key": "NEW_ps_faq_4",
+      "pid": "@NEW_ps_page",
+      "match": {
+        "pid": "@NEW_ps_page",
+        "foreign_table_parent_uid": "@NEW_ps_faq",
+        "tablenames": "tt_content",
+        "fieldname": "desiderio_faq_items",
+        "_position": 5,
+        "sys_language_uid": 0
+      },
+      "set": {
+        "question": "How are translations and workspaces handled?",
+        "answer": "<p>Powermail Studio runs in the live workspace and keeps form structure in sync across languages when fields change. Translated field wording remains editable in the Records module.</p>",
+        "foreign_table_parent_uid": "@NEW_ps_faq",
+        "tablenames": "tt_content",
+        "fieldname": "desiderio_faq_items",
+        "sys_language_uid": 0,
+        "hidden": 0
+      }
+    },
+    {
+      "table": "tt_content",
+      "action": "create",
+      "key": "NEW_ps_install",
+      "pid": "@NEW_ps_page",
+      "match": {
+        "pid": "@NEW_ps_page",
+        "rowDescription": "powermail-studio:install",
+        "sys_language_uid": 0
+      },
+      "set": {
+        "CType": "desiderio_codeblock",
+        "colPos": 0,
+        "hidden": 0,
+        "sys_language_uid": 0,
+        "rowDescription": "powermail-studio:install",
+        "frame_class": "default",
+        "header": "Install Powermail Studio",
+        "code": "# Add the public repository (Powermail 14 comes from in2code's Packagist)\ncomposer config repositories.powermail-studio vcs https://github.com/dirnbauer/typo3-powermail-studio.git\ncomposer require webconsulting/powermail-studio:^0.1\nvendor/bin/typo3 extension:setup -e powermail_studio\nvendor/bin/typo3 powermail-studio:setup-storage --site=<site> --write-setting",
+        "language": "bash",
+        "filename": "terminal"
+      }
+    },
+    {
+      "table": "tt_content",
+      "action": "create",
+      "key": "NEW_ps_credit",
+      "pid": "@NEW_ps_page",
+      "match": {
+        "pid": "@NEW_ps_page",
+        "rowDescription": "powermail-studio:credit",
+        "sys_language_uid": 0
+      },
+      "set": {
+        "CType": "desiderio_contenthighlight",
+        "colPos": 0,
+        "hidden": 0,
+        "sys_language_uid": 0,
+        "rowDescription": "powermail-studio:credit",
+        "frame_class": "default",
+        "header": "Standard Powermail underneath",
+        "content": "<p>Powermail Studio builds on <a href=\"https://github.com/in2code-de/powermail\">Powermail</a> by in2code and is free under GPL-2.0-or-later. Uninstall it at any time and every form keeps working as before.</p>",
+        "variant": "bordered",
+        "alignment": "center"
+      }
+    },
+    {
+      "table": "tt_content",
+      "action": "create",
+      "key": "NEW_ps_cta",
+      "pid": "@NEW_ps_page",
+      "match": {
+        "pid": "@NEW_ps_page",
+        "rowDescription": "powermail-studio:cta",
+        "sys_language_uid": 0
+      },
+      "set": {
+        "CType": "desiderio_ctabanner",
+        "colPos": 0,
+        "hidden": 0,
+        "sys_language_uid": 0,
+        "rowDescription": "powermail-studio:cta",
+        "frame_class": "default",
+        "header": "Give editors a form workspace they enjoy",
+        "description": "<p>Install Powermail Studio alongside Powermail 14, set your forms folder and edit forms, rules and previews in one TYPO3 backend module.</p>",
+        "cta_text": "Get the extension",
+        "cta_link": "https://github.com/dirnbauer/typo3-powermail-studio",
+        "bg_style": "primary"
+      }
+    },
+    {
+      "table": "tt_content",
+      "action": "create",
+      "key": "NEW_ps_parent_link",
+      "pid": 0,
+      "match": {
+        "pid": 0,
+        "rowDescription": "powermail-studio:parent-link",
+        "sys_language_uid": 0
+      },
+      "set": {
+        "CType": "desiderio_contenthighlight",
+        "colPos": 0,
+        "hidden": 0,
+        "sys_language_uid": 0,
+        "rowDescription": "powermail-studio:parent-link",
+        "frame_class": "default",
+        "header": "Powermail Studio: visual editor for editors",
+        "content": "<p>Manage form pages, fields, plain-sentence rules, live previews and site mail defaults in one TYPO3 backend module instead of nested records.</p>",
+        "variant": "bordered",
+        "alignment": "left",
+        "link": "@NEW_ps_page",
+        "link_text": "Explore Powermail Studio"
+      }
+    }
+  ]
+}
