@@ -108,6 +108,15 @@ final class CiDropPrivatePackagesTest extends TestCase
             json_decode($composerLock, true, 512, JSON_THROW_ON_ERROR)['packages'],
             static fn (array $package): bool => $package['name'] === 'webconsulting/powermail-studio',
         ));
+        if (!str_contains($composerJson, 'in2code/powermail')) {
+            // GitHub CI after ci-drop-private-packages.php has already removed
+            // the private Powermail stack from the throw-away checkout.
+            self::assertSame([], $studio);
+            self::assertStringNotContainsString('powermail-studio', $composerJson);
+            self::assertStringNotContainsString('powermail-studio', $composerLock);
+
+            return;
+        }
         self::assertCount(1, $studio);
         self::assertSame('git', $studio[0]['source']['type']);
         self::assertSame('https://github.com/dirnbauer/typo3-powermail-studio.git', $studio[0]['source']['url']);
