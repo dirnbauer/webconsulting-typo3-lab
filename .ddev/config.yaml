@@ -27,6 +27,7 @@ hooks:
         if [ "$(npm --version)" != "12.2.1" ]; then
           npm install --global npm@12.2.1;
         fi
+    - exec: php Build/Scripts/make-starter-package.php --output=public/starter/typo3-lab-starter.zip
     - exec-host: ddev solrctl apply
     - exec: >-
         mkdir -p var/log var/lock;

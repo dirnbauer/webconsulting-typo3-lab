@@ -30,8 +30,8 @@
 		},
 		{
 			"name": "poppy",
-			"type": "git",
-			"url": "git@gitlab.webconsulting.at:extensions/typo3-poppy.git"
+			"type": "vcs",
+			"url": "https://github.com/dirnbauer/typo3-poppy.git"
 		},
 		{
 			"name": "innesto",
@@ -148,9 +148,9 @@
 			"url": "https://github.com/dirnbauer/typo3-webcon-jev.git"
 		},
 		{
-			"type": "git",
-			"url": "git@gitlab.webconsulting.at:extensions/typo3-webcon-templates.git",
-			"name": "webcon-templates"
+			"name": "webcon-templates",
+			"type": "vcs",
+			"url": "https://github.com/dirnbauer/typo3-webcon-templates.git"
 		}
 	],
 	"require": {

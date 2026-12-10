@@ -12,6 +12,7 @@ parameters:
         - ../../Build/Scripts/ci-drop-private-packages.php
         - ../../Build/Scripts/check-patch-declarations.php
         - ../../Build/Scripts/check-powermail.php
+        - ../../Build/Scripts/make-starter-package.php
     excludePaths:
         analyseAndScan:
             - ../../vendor

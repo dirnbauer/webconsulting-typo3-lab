@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "a95dc9a335dff7d04aa146a762f1643d",
+    "content-hash": "bd92c2448c51b47f7f0f412387388060",
     "packages": [
         {
             "name": "apache-solr-for-typo3/solr",
@@ -14279,8 +14279,14 @@
             "version": "v0.2.3",
             "source": {
                 "type": "git",
-                "url": "git@gitlab.webconsulting.at:extensions/typo3-poppy.git",
+                "url": "https://github.com/dirnbauer/typo3-poppy.git",
                 "reference": "49f6a02236ec2405ec0e4b91cd8cb52b52f1f4e5"
+            },
+            "dist": {
+                "type": "zip",
+                "url": "https://api.github.com/repos/dirnbauer/typo3-poppy/zipball/49f6a02236ec2405ec0e4b91cd8cb52b52f1f4e5",
+                "reference": "49f6a02236ec2405ec0e4b91cd8cb52b52f1f4e5",
+                "shasum": ""
             },
             "require": {
                 "ext-openssl": "*",
@@ -14768,8 +14774,14 @@
             "version": "v1.0.5",
             "source": {
                 "type": "git",
-                "url": "git@gitlab.webconsulting.at:extensions/typo3-webcon-templates.git",
+                "url": "https://github.com/dirnbauer/typo3-webcon-templates.git",
                 "reference": "1ff739b9183db7a3973db31a2bcea29a36b7381d"
+            },
+            "dist": {
+                "type": "zip",
+                "url": "https://api.github.com/repos/dirnbauer/typo3-webcon-templates/zipball/1ff739b9183db7a3973db31a2bcea29a36b7381d",
+                "reference": "1ff739b9183db7a3973db31a2bcea29a36b7381d",
+                "shasum": ""
             },
             "require": {
                 "friendsoftypo3/content-blocks": "^2.4",

@@ -124,6 +124,9 @@ RUN --mount=type=ssh \
     && unset COMPOSER_AUTH \
     && npm ci --ignore-scripts \
     && npm run build \
+    && php Build/Scripts/make-starter-package.php --output=public/starter/typo3-lab-starter.zip \
+    && chmod 0755 public/starter \
+    && chmod 0644 public/starter/typo3-lab-starter.zip \
     && apt-get purge -y --auto-remove $PHPIZE_DEPS linux-libc-dev \
         git \
         openssh-client \
