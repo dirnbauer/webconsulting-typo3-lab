@@ -138,19 +138,17 @@ final class SeedPowermailStudioCommand extends Command
                 $uids[(string)$key] = is_numeric($uid) ? (int)$uid : 0;
             }
 
-            $removed = $this->removeRetiredElements($uids['NEW_ps_page'] ?? 0);
             $linked = $this->linkCollections($records, $uids);
             if ($teaserUid > 0 && ($uids['NEW_ps_features_teaser'] ?? 0) > 0) {
                 $linked += $this->appendFeaturesTeaser($teaserUid, $uids['NEW_ps_features_teaser']);
             }
             $moved = $this->orderPageAndContent($featuresUid, $powermailUid, $records, $uids);
             $io->success(sprintf(
-                'Powermail Studio page ready at %s (page uid=%d, %d collection(s) linked, %d move(s), %d retired removed).',
+                'Powermail Studio page ready at %s (page uid=%d, %d collection(s) linked, %d move(s)).',
                 self::NEW_SLUG,
                 $uids['NEW_ps_page'] ?? 0,
                 $linked,
                 $moved,
-                $removed,
             ));
 
             return Command::SUCCESS;
@@ -397,30 +395,6 @@ final class SeedPowermailStudioCommand extends Command
         }
 
         return $moved;
-    }
-
-    private function removeRetiredElements(int $pageUid): int
-    {
-        if ($pageUid <= 0) {
-            return 0;
-        }
-        $rows = $this->pool->getConnectionForTable('tt_content')->select(['uid'], 'tt_content', [
-            'pid' => $pageUid,
-            'rowDescription' => 'powermail-studio:install',
-            'sys_language_uid' => 0,
-            'deleted' => 0,
-            't3ver_wsid' => 0,
-        ])->fetchFirstColumn();
-        if ($rows === []) {
-            return 0;
-        }
-        $cmdMap = [];
-        foreach ($rows as $uid) {
-            $cmdMap['tt_content'][(int)$uid] = ['delete' => 1];
-        }
-        $this->runDataHandler([], $cmdMap);
-
-        return count($rows);
     }
 
     /** @return list<array{uid: int, sorting: int}> */

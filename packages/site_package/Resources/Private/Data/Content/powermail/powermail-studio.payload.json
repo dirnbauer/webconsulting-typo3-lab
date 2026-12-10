@@ -47,8 +47,8 @@
         "badge_text": "Powermail Studio",
         "header": "Build Powermail forms in one clear view",
         "subheadline": "Edit form pages, fields, rules and delivery in one TYPO3 module. No nested records, no custom tables and no template code.",
-        "primary_button_text": "Request the package",
-        "primary_button_link": "https://www.webconsulting.at/kontakt",
+        "primary_button_text": "Get the extension",
+        "primary_button_link": "https://github.com/dirnbauer/typo3-powermail-studio",
         "secondary_button_text": "Try demo forms",
         "secondary_button_link": "t3://page?uid=712"
       },
@@ -766,8 +766,8 @@
         "sys_language_uid": 0,
         "rowDescription": "powermail-studio:faq",
         "frame_class": "default",
-        "header": "Common questions",
-        "subheadline": "Compatibility, permissions, translations and availability."
+        "header": "Questions before you install",
+        "subheadline": "Requirements, compatibility, permissions and translations."
       },
       "_collections": [
         {
@@ -900,6 +900,29 @@
     {
       "table": "tt_content",
       "action": "create",
+      "key": "NEW_ps_install",
+      "pid": "@NEW_ps_page",
+      "match": {
+        "pid": "@NEW_ps_page",
+        "rowDescription": "powermail-studio:install",
+        "sys_language_uid": 0
+      },
+      "set": {
+        "CType": "desiderio_codeblock",
+        "colPos": 0,
+        "hidden": 0,
+        "sys_language_uid": 0,
+        "rowDescription": "powermail-studio:install",
+        "frame_class": "default",
+        "header": "Install Powermail Studio",
+        "code": "# Add the public repository (Powermail 14 comes from in2code's Packagist)\ncomposer config repositories.powermail-studio vcs https://github.com/dirnbauer/typo3-powermail-studio.git\ncomposer require webconsulting/powermail-studio:^0.1\nvendor/bin/typo3 extension:setup -e powermail_studio\nvendor/bin/typo3 powermail-studio:setup-storage --site=<site> --write-setting",
+        "language": "bash",
+        "filename": "terminal"
+      }
+    },
+    {
+      "table": "tt_content",
+      "action": "create",
       "key": "NEW_ps_credit",
       "pid": "@NEW_ps_page",
       "match": {
@@ -914,12 +937,12 @@
         "sys_language_uid": 0,
         "rowDescription": "powermail-studio:credit",
         "frame_class": "default",
-        "header": "Download package on request",
-        "content": "<p>Built on <a href=\"https://github.com/in2code-de/powermail\">Powermail</a> by in2code. Write to us for the download package — we are happy to share it and help you start.</p>",
+        "header": "Standard Powermail underneath",
+        "content": "<p>Powermail Studio builds on <a href=\"https://github.com/in2code-de/powermail\">Powermail</a> by in2code and is free under GPL-2.0-or-later. Uninstall it at any time and every form keeps working as before.</p>",
         "variant": "bordered",
         "alignment": "center",
-        "link": "https://www.webconsulting.at/kontakt",
-        "link_text": "Get in touch"
+        "link": "",
+        "link_text": ""
       }
     },
     {
@@ -939,10 +962,10 @@
         "sys_language_uid": 0,
         "rowDescription": "powermail-studio:cta",
         "frame_class": "default",
-        "header": "Interested in Powermail Studio?",
-        "description": "<p>The package is available on request. Send us a short message and we will gladly provide it for your TYPO3 v14 project.</p>",
-        "cta_text": "Request the package",
-        "cta_link": "https://www.webconsulting.at/kontakt",
+        "header": "Give editors a form workspace they enjoy",
+        "description": "<p>Install Powermail Studio alongside Powermail 14, set your forms folder and edit forms, rules and previews in one TYPO3 backend module.</p>",
+        "cta_text": "Get the extension",
+        "cta_link": "https://github.com/dirnbauer/typo3-powermail-studio",
         "bg_style": "primary"
       }
     },
