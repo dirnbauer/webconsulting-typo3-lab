@@ -73,6 +73,9 @@
     "One place for every form": "一站式管理所有表单",
     "<p>Find forms by name, filter unused or hidden forms, and see active editor locks before opening a form.</p>": "<p>按名称快速查找表单、筛选未使用或已隐藏表单，并在打开前查看当前编辑锁定状态。</p>",
     "Requirements, compatibility, permissions and translations.": "系统要求、兼容性、权限与多语言说明。",
+    "Request the package": "申请获取扩展包",
+    "Common questions": "常见问题",
+    "Compatibility, permissions, translations and availability.": "兼容性、权限、多语言与获取方式。",
     "How are translations and workspaces handled?": "如何处理多语言翻译和工作区？",
     "<p>Powermail Studio runs in the live workspace and keeps form structure in sync across languages when fields change. Translated field wording remains editable in the Records module.</p>": "<p>Powermail Studio 在实时工作区运行，当字段增删或移动时自动保持各语言结构同步。翻译文案仍可在记录模块中编辑。</p>",
     "How do permissions and editor locks work?": "权限控制和编辑锁如何运作？",
@@ -83,10 +86,10 @@
     "<p>Both extensions are optional. Without them, editors build form pages, fields, previews and mail defaults. Installing powermail_cond enables the Logic tab; webcon_jev adds AI-assisted conditions and receiver routing.</p>": "<p>两个扩展均为可选项。未安装时仍可管理表单页、字段、预览和邮件默认值；安装 powermail_cond 后启用“逻辑”标签页，安装 webcon_jev 后增加 AI 条件与智能收件人路由。</p>",
     "Does it change my existing Powermail forms?": "会修改我现有的 Powermail 表单吗？",
     "<p>No. Powermail Studio adds no database tables and no custom columns. Existing Powermail forms open immediately, and every save writes standard records through TYPO3 DataHandler.</p>": "<p>不会。Powermail Studio 不新增任何数据表或自定义列。现有 Powermail 表单可直接打开，每次保存都通过 TYPO3 DataHandler 写入标准记录。</p>",
-    "Install Powermail Studio": "安装 Powermail Studio",
-    "Standard Powermail underneath": "底层始终是标准 Powermail",
-    "<p>Powermail Studio builds on <a href=\"https://github.com/in2code-de/powermail\">Powermail</a> by in2code and is free under GPL-2.0-or-later. Uninstall it at any time and every form keeps working as before.</p>": "<p>Powermail Studio 基于 in2code 开发的 <a href=\"https://github.com/in2code-de/powermail\">Powermail</a>，按 GPL-2.0-or-later 免费开源。随时卸载后，所有表单仍照常运行。</p>",
-    "Give editors a form workspace they enjoy": "为编辑团队提供顺手的表单工作区",
-    "<p>Install Powermail Studio alongside Powermail 14, set your forms folder and edit forms, rules and previews in one TYPO3 backend module.</p>": "<p>在 Powermail 14 旁安装 Powermail Studio，指定表单存储文件夹，即可在一个 TYPO3 后台模块中管理表单、规则和预览。</p>"
+    "Download package on request": "按需提供下载包",
+    "<p>Built on <a href=\"https://github.com/in2code-de/powermail\">Powermail</a> by in2code. Write to us for the download package — we are happy to share it and help you start.</p>": "<p>基于 in2code 的 <a href=\"https://github.com/in2code-de/powermail\">Powermail</a> 构建。欢迎联系我们获取下载包，我们很乐意为您提供并协助上手。</p>",
+    "Get in touch": "联系我们",
+    "Interested in Powermail Studio?": "对 Powermail Studio 感兴趣？",
+    "<p>The package is available on request. Send us a short message and we will gladly provide it for your TYPO3 v14 project.</p>": "<p>该扩展包按需提供。给我们发一条简短消息，我们很乐意为您的 TYPO3 v14 项目提供支持。</p>"
   }
 }
