@@ -7,52 +7,40 @@
     }
   ],
   "title": "Accessibility: agent skills for TYPO3",
-  "header": "Accessibility in 74 seconds",
-  "description": "<p>Scan against WCAG 2.2 AA with findings traced to their templates, fix markup at the source, and draft a statement for review. For each skill: the prompt you would type and what it does. Narrated, with selectable captions.</p>",
-  "mp4": "skills-accessibility-c67f50af.mp4",
-  "poster": "skills-accessibility-poster-c67f50af.webp",
-  "vtt": "skills-accessibility-c67f50af.en.vtt",
-  "duration": 74.231,
+  "header": "Accessibility",
+  "description": "<p>For developers who build sitepackage frontends for TYPO3 v14. Narrated, with selectable captions.</p>",
+  "mp4": "skills-accessibility-11b5d5a1.mp4",
+  "poster": "skills-accessibility-poster-11b5d5a1.webp",
+  "vtt": "skills-accessibility-11b5d5a1.en.vtt",
+  "duration": 50.061,
   "width": 1920,
   "height": 1080,
   "fps": 30,
   "sound": true,
-  "alt": "Film, 74 seconds: Accessibility, 3 agent skills for TYPO3 v14 (typo3-wcag22-aa-agentic, typo3-accessibility, typo3-a11y). Each skill with its own prompt and what it delivers. Narrated, with selectable captions.",
+  "alt": "Film, 50 seconds: Accessibility. For developers who build sitepackage frontends for TYPO3 v14. Each step shows what you ask your coding agent and the real result. Narrated, with selectable captions.",
   "transcript": [
     {
-      "at": "0:02",
-      "text": "An accessibility report helps when every finding points to the template that causes it."
+      "at": "0:00",
+      "text": "An accessibility report is useful when every finding names the template that causes it. Three skills get your coding agent there."
     },
     {
-      "at": "0:09",
-      "text": "Accessibility: three skills for TYPO3 v14."
+      "at": "0:10",
+      "text": "The scan runs Playwright and axe-core on real pages and checks every template by file and line."
     },
     {
-      "at": "0:15",
-      "text": "Scans with Playwright and axe-core and names the Fluid template behind each finding."
+      "at": "0:19",
+      "text": "The fix happens at the source: a clipped focus ring on image buttons now shows at five to one."
     },
     {
-      "at": "0:23",
-      "text": "The report lists each violation by page and drafts the accessibility statement."
+      "at": "0:27",
+      "text": "And it lists what only a person can verify: alt texts, the keyboard, a screen reader."
     },
     {
-      "at": "0:30",
-      "text": "Accessible patterns for Fluid, PHP and JavaScript, with a checklist to verify by hand."
+      "at": "0:37",
+      "text": "WCAG 2.2 AA, traced to the source, with a statement drafted in German for this site."
     },
     {
-      "at": "0:39",
-      "text": "When a screen reader does not announce an accordion as expandable, this skill gives you the markup that fixes it."
-    },
-    {
-      "at": "0:48",
-      "text": "Accessible patterns for navigation, filters, tables, sticky headers and language switchers."
-    },
-    {
-      "at": "0:56",
-      "text": "It works to WCAG 2.2 AA for sitepackage frontends, with a checklist for every content element."
-    },
-    {
-      "at": "1:07",
+      "at": "0:45",
       "text": "Open source. Clone the skills, and help us improve them."
     }
   ],
@@ -60,6 +48,20 @@
     "language": "en",
     "label": "English",
     "burnedIn": false,
+    "cueLines": [
+      0,
+      0,
+      0,
+      1,
+      1,
+      2,
+      2,
+      3,
+      3,
+      4,
+      4,
+      5
+    ],
     "languages": [
       "en",
       "de",
@@ -68,21 +70,21 @@
     ]
   },
   "bytes": {
-    "mp4": 3786727,
-    "poster": 42464,
-    "vtt": 1090,
+    "mp4": 3890400,
+    "poster": 21278,
+    "vtt": 1000,
     "captionTracks": {
-      "en": 1090,
-      "de": 1147,
+      "en": 1000,
+      "de": 1104,
       "zh": 1018,
-      "hu": 1221
+      "hu": 1132
     }
   },
   "generator": "packages/site_package/Build/Film/render-films.mjs",
   "captionTracks": {
-    "en": "skills-accessibility-c67f50af.en.vtt",
-    "de": "skills-accessibility-c67f50af.de.vtt",
-    "zh": "skills-accessibility-c67f50af.zh.vtt",
-    "hu": "skills-accessibility-c67f50af.hu.vtt"
+    "en": "skills-accessibility-11b5d5a1.en.vtt",
+    "de": "skills-accessibility-11b5d5a1.de.vtt",
+    "zh": "skills-accessibility-11b5d5a1.zh.vtt",
+    "hu": "skills-accessibility-11b5d5a1.hu.vtt"
   }
 }

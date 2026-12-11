@@ -2,6 +2,8 @@
 
 declare(strict_types=1);
 
+use TYPO3\CMS\Core\Utility\ExtensionManagementUtility;
+
 defined('TYPO3') or die();
 
 // tt_address is a Composer dependency, so its CType is registered first.
@@ -11,3 +13,13 @@ foreach ($GLOBALS['TCA']['tt_content']['columns']['CType']['config']['items'] as
         $GLOBALS['TCA']['tt_content']['ctrl']['typeicon_classes']['ttaddress_listview'] = 'site-ce-address';
     }
 }
+
+ExtensionManagementUtility::addTcaSelectItem('tt_content', 'CType', [
+    'label' => 'Typewright Connector diagram',
+    'value' => 'sitepackage_typewrightdiagram',
+    'icon' => 'content-special-html',
+    'group' => 'special',
+]);
+$GLOBALS['TCA']['tt_content']['types']['sitepackage_typewrightdiagram'] = [
+    'showitem' => '--palette--;;general,header,bodytext,subheader,--div--;LLL:EXT:core/Resources/Private/Language/Form/locallang_tabs.xlf:access,--palette--;;hidden',
+];

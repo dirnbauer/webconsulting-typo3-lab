@@ -1,0 +1,187 @@
+{
+  "film": "skills-security-operations",
+  "skills": "github.com/dirnbauer/typo3-skills @ c158583",
+  "client": "Claude Code (Opus 5.5), run by the film worker F1",
+  "beats": [
+    {
+      "beat": 1,
+      "ask": null,
+      "pictures": [
+        {
+          "html": "pages/b3-rights.html",
+          "png": "png/b3-rights.png",
+          "note": "title over the rights audit (same picture as beat 3)",
+          "focus": [
+            0.019,
+            0.423,
+            0.571,
+            0.053
+          ]
+        }
+      ],
+      "opening": "strongest real picture: png/b3-rights.png (3 groups, 56 findings). Optional after the reseed: the lab backend Users module, groups view (capture-backend.mjs SCREENS backend-rights-groups), region the group list"
+    },
+    {
+      "beat": 2,
+      "ask": "Harden this installation before go-live.",
+      "skill": "typo3-security",
+      "where": "scratch DDEV project film-skills-security-operations (TYPO3 14.3.12); query fix in a shared clone of the lab repository at 197f0cf1",
+      "commands": [
+        "ddev exec php /dev/stdin < raw/assess.php",
+        "ddev exec php /dev/stdin < raw/harden.php",
+        "edit config/system/additional.php",
+        "edit 5 queries (raw/query.diff)",
+        "php -l on both files"
+      ],
+      "date": "2026-12-05T13:58+01:00",
+      "numbers": {
+        "checks": 13,
+        "failing_before": 6,
+        "failing_after": 0,
+        "queries_bound": 5
+      },
+      "pictures": [
+        {
+          "html": "pages/b2-check.html",
+          "png": "png/b2-check.png",
+          "focus": [
+            0.517,
+            0.621,
+            0.452,
+            0.034
+          ]
+        },
+        {
+          "html": "pages/b2-diff.html",
+          "png": "png/b2-diff.png",
+          "focus": [
+            0.031,
+            0.152,
+            0.939,
+            0.57
+          ]
+        }
+      ],
+      "files": [
+        "raw/hardening.transcript.txt",
+        "raw/hardening.diff",
+        "raw/query.diff",
+        "raw/assess.php",
+        "raw/harden.php"
+      ]
+    },
+    {
+      "beat": 3,
+      "ask": "Audit our editor groups.",
+      "skill": "typo3-backend-rights",
+      "where": "the lab, read-only",
+      "commands": [
+        "ddev exec php /dev/stdin --pretty < skills/typo3-backend-rights/scripts/audit-backend-rights.php"
+      ],
+      "date": "2026-12-05T13:53:33+01:00",
+      "numbers": {
+        "groups": 3,
+        "findings": 56,
+        "errors": 48,
+        "warnings": 8,
+        "leaves": 0
+      },
+      "pictures": [
+        {
+          "html": "pages/b3-rights.html",
+          "png": "png/b3-rights.png",
+          "focus": [
+            0.019,
+            0.423,
+            0.571,
+            0.053
+          ]
+        }
+      ],
+      "files": [
+        "raw/rights-audit.json.gz"
+      ]
+    },
+    {
+      "beat": 4,
+      "ask": "Which Scheduler jobs are we missing?",
+      "skill": "typo3-scheduler-jobs",
+      "where": "the lab, read-only",
+      "commands": [
+        "ddev exec php /dev/stdin --pretty < skills/typo3-scheduler-jobs/scripts/audit-scheduler.php"
+      ],
+      "date": "2026-12-05T13:53:55+01:00",
+      "numbers": {
+        "tasks": 8,
+        "late": 8,
+        "ungrouped": 7,
+        "baseline_missing": 3,
+        "solr_sites_without_worker": 13,
+        "repaired": 0
+      },
+      "pictures": [
+        {
+          "html": "pages/b4-scheduler.html",
+          "png": "png/b4-scheduler.png",
+          "focus": [
+            0.557,
+            0.087,
+            0.424,
+            0.85
+          ]
+        }
+      ],
+      "files": [
+        "raw/scheduler-audit.json"
+      ]
+    },
+    {
+      "beat": 5,
+      "ask": "Score this project.",
+      "skill": "typo3-site-conformance",
+      "where": "the lab repository, read-only",
+      "commands": [
+        "python3 skills/typo3-site-conformance/checker/check.py <lab>"
+      ],
+      "date": "2026-12-05T13:54:12+01:00",
+      "numbers": {
+        "score_percent": 40,
+        "failing_rules": 41,
+        "sections": 7
+      },
+      "pictures": [
+        {
+          "html": "pages/b5-conformance.html",
+          "png": "png/b5-conformance.png",
+          "focus": [
+            0.031,
+            0.447,
+            0.395,
+            0.034
+          ]
+        }
+      ],
+      "files": [
+        "raw/conformance.txt",
+        "raw/conformance-rules.json"
+      ]
+    },
+    {
+      "beat": 6,
+      "ask": null,
+      "pictures": [],
+      "note": "clone line typing; no run"
+    }
+  ],
+  "f3_round2": {
+    "date": "2026-12-05",
+    "by": "film assembly worker F3",
+    "transcripts": [
+      "raw/conformance-check.transcript.txt",
+      "raw/scheduler-jq.transcript.txt"
+    ],
+    "restored": [
+      "raw/hardening.transcript.txt from the run's raw capture"
+    ]
+  }
+}

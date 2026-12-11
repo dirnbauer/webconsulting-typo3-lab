@@ -1,0 +1,171 @@
+{
+  "film": "skills-upgrade-planning",
+  "skills": "github.com/dirnbauer/typo3-skills @ c158583",
+  "client": "Claude Code (Opus 5.5), run by the film worker F2",
+  "date": "2026-12-05",
+  "opening": {
+    "png": "png/b4-rollback.png",
+    "why": "six attempts, five rolled back in under a minute, the sixth passing: the plan surviving reality"
+  },
+  "beats": [
+    {
+      "beat": 1,
+      "ask": null,
+      "pictures": [
+        {
+          "html": "pages/b4-rollback.html",
+          "png": "png/b4-rollback.png",
+          "note": "the opening picture: the six attempts (same as beat 4)",
+          "focus": [
+            0.019,
+            0.491,
+            0.962,
+            0.084
+          ]
+        }
+      ]
+    },
+    {
+      "beat": 2,
+      "ask": "How long will the upgrade to 14 take?",
+      "skill": "typo3-upgrade-effort-model",
+      "where": "scratch DDEV project film-upgrade-demo (TYPO3 13.4.40)",
+      "commands": [
+        "composer show / jq composer.lock",
+        "composer show -a",
+        "composer why-not typo3/cms-core 14.3.12",
+        "python3 scripts/estimate.py"
+      ],
+      "numbers": {
+        "extensions": 2,
+        "system_extensions": 27,
+        "hours_low": 2.5,
+        "hours_high": 9,
+        "multipliers_applied": 0
+      },
+      "pictures": [
+        {
+          "html": "pages/b2-estimate.html",
+          "png": "png/b2-estimate.png",
+          "focus": [
+            0.031,
+            0.185,
+            0.939,
+            0.201
+          ]
+        }
+      ]
+    },
+    {
+      "beat": 3,
+      "ask": "Move the project to the new LTS.",
+      "skill": "typo3-project-upgrade",
+      "where": "same project",
+      "commands": [
+        "site set dependency",
+        "sys_template static include removed",
+        "form definition moved",
+        "composer update -W",
+        "database:updateschema",
+        "extension:setup",
+        "upgrade:run"
+      ],
+      "numbers": {
+        "fields_added": 17,
+        "tables_added": 2,
+        "fields_changed": 329,
+        "wizards_run": 4
+      },
+      "pictures": [
+        {
+          "html": "pages/b3-project.html",
+          "png": "png/b3-project.png",
+          "focus": [
+            0.031,
+            0.487,
+            0.939,
+            0.335
+          ]
+        }
+      ]
+    },
+    {
+      "beat": 4,
+      "ask": "Run the next migration step.",
+      "skill": "typo3-upgrade-migration",
+      "where": "same project, node rung-14",
+      "commands": [
+        "scripts/rung14.sh attempt1 … attempt6"
+      ],
+      "numbers": {
+        "attempts": 6,
+        "rolled_back": 5,
+        "rollback_seconds_min": 31,
+        "rollback_seconds_max": 42,
+        "passing_attempt_seconds": 29
+      },
+      "pictures": [
+        {
+          "html": "pages/b4-rollback.html",
+          "png": "png/b4-rollback.png",
+          "focus": [
+            0.019,
+            0.491,
+            0.962,
+            0.084
+          ]
+        }
+      ]
+    },
+    {
+      "beat": 5,
+      "ask": "Where did this run stop?",
+      "skill": "typo3-upgrade-retrospective",
+      "where": "film-upgrade-demo/.typo3-update (read-only)",
+      "commands": [
+        "t3u graph-status",
+        "t3u status",
+        "git log"
+      ],
+      "numbers": {},
+      "pictures": [
+        {
+          "html": "pages/b5-retrospective.html",
+          "png": "png/b5-retrospective.png",
+          "focus": [
+            0.031,
+            0.822,
+            0.939,
+            0.134
+          ]
+        }
+      ]
+    }
+  ],
+  "f4": {
+    "note": "Assembly worker F4, 2026-12-05.",
+    "pictures": {
+      "shots/home-desktop-13.4.40.png": "~/projects/film-upgrade-demo/.typo3-update/baseline/A-original/shots/11866a0cc854c1d9.png (desktop, default state)",
+      "shots/home-desktop-14.3.12.png": "~/projects/film-upgrade-demo/.typo3-update/captures/after/shots/11866a0cc854c1d9.png",
+      "png-hd/b4-rollback-1000.png": "capture/page-narrow.mjs skills-upgrade-planning b4-rollback 1000 860 3",
+      "png-hd/b2-estimate-2300.png": "capture/page-narrow.mjs skills-upgrade-planning b2-estimate 2300 900 2 (the page shows \"ex\" at its right edge: F2 notes the terminal() helper pulls exit=0 onto the Total row; outside the film's crops)"
+    },
+    "measured": {
+      "home 13.4 headline": 38,
+      "home 14.3 headline": 41,
+      "b4-rollback-1000 row": 49,
+      "b2-estimate-2300 row": 42
+    },
+    "reruns": {
+      "raw/f4/04-estimate-rerun.txt": "python3 scripts/estimate.py: identical to raw/04",
+      "raw/f4/16-site-set-git.txt": "git show of 5da04ee in ~/projects/film-upgrade-demo (read-only)",
+      "raw/f4/20-graph-status-rerun.txt": "t3u graph-status and git log in ~/projects/film-upgrade-demo (read-only)",
+      "note": "raw/14 and raw/17 are logs of scripts/rung14.sh: its \"$ …\" lines are its own notes (curl actually wrote to a file with -k, quotes dropped) and its output is filtered; the film shows only their result lines",
+      "recorder": "footage/skills-code-migration/capture/rec-f4.sh (prints the exact command string it runs)"
+    },
+    "round3": {
+      "unchanged": "typo3-upgrade-migration and typo3-project-upgrade changed text only; the film shows the runner's results and a rollback, which the released rollback reference describes the same way",
+      "pictures": "beat 3 now crops the middle of shots/home-desktop-14.3.12.png"
+    }
+  }
+}

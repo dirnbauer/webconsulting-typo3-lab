@@ -12,7 +12,8 @@
  *   node render-talk.mjs --cut=short --audio           # sound only, muxed onto the current picture
  *
  * Needs <cache>/<cut>.words.json (fal.mjs --transcribe), <cache>/<cut>.face.json
- * (face.py), <cache>/music-<cut>-1.mp3 (fal.mjs --music). Paths: paths.mjs.
+ * (face.py). The music bed is the lab's own (../lib/music.mjs, the calm bed, exactly as long as the film);
+ * --music=<file in the cache> mixes another bed instead. Paths: paths.mjs.
  */
 
 import { spawn, spawnSync } from 'node:child_process';
@@ -21,6 +22,7 @@ import { createServer } from 'node:http';
 import { extname, join, normalize } from 'node:path';
 import { CACHE, FPS, LAB, OUT, RENDER, SIZE, TALK, argument, playwright } from './paths.mjs';
 import { resolve, segments, words } from './timeline.mjs';
+import { bedFile } from '../lib/music.mjs';
 
 const cut = argument('cut') ?? 'short';
 const spec = (await import(`./cuts/${cut}.mjs`)).default;
@@ -352,7 +354,9 @@ async function sound(file) {
     run('ffmpeg', ['-v', 'error', '-y', '-i', presenter, '-vn', '-ac', '2', '-ar', String(rate), '-af', `apad=whole_dur=${duration}`, '-t', duration.toFixed(3), voiceRaw]);
     const voice = loudness(voiceRaw);
     const voiceGain = -16 - voice.I;
-    const musicFile = join(CACHE, argument('music') ?? `music-${cut}-1.mp3`);
+    // The lab's own bed (lib/music.mjs) is made to the film's length: it needs no placing; its last chord rings out with the film.
+    const synthesised = !argument('music');
+    const musicFile = synthesised ? bedFile(CACHE, 'calm', duration * 1000) : join(CACHE, argument('music'));
     const musicLevel = loudness(musicFile);
     const UNDER = Number(argument('under') ?? 20);
     // Where the bed sits: its resolved ending (the last moment within 6 LU of its median, + 1.5 s) lands on the film's
@@ -367,7 +371,7 @@ async function sound(file) {
     let tempo = 1;
     let musicStart = 0;
     let delay = 0;
-    if (musicEnd >= aim) musicStart = musicEnd - aim;
+    if (synthesised) { /* starts at 0, ends with the film */ } else if (musicEnd >= aim) musicStart = musicEnd - aim;
     else {
         tempo = Math.max(0.965, musicEnd / aim);
         delay = Math.max(0, aim - musicEnd / tempo);

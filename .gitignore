@@ -1,6 +1,9 @@
 .DS_Store
 ._*
 .ddev/config.local.yaml
+# Secrets the local lab gets from production (Build/Scripts/pull-secrets-from-production.sh),
+# and any other local DDEV override in DDEV's config.*.local.yaml naming.
+/.ddev/config.*.local.yaml
 .idea
 nbproject
 /var/*
@@ -54,6 +57,10 @@ dump.sql.gz
 /public/fileadmin/user_upload/redaktion/
 # Imported by sitepackage:seed-netresearch-talk from Resources/Public/Images/NetresearchTalk
 /public/fileadmin/user_upload/netresearch-talk/
+# Copies the Developer tools seeder makes of the images in
+# packages/site_package/Resources/Public/Images/DeveloperTools/.
+/public/fileadmin/user_upload/developer-tools/
+/public/fileadmin/user_upload/powermail-studio/
 
 # Optional private Redaktion connector: local Composer profile only
 /.composer-redaktion-dev.json
@@ -65,4 +72,25 @@ dump.sql.gz
 # copy one into the web container from inside the repository.
 auth.json
 /.ddev/homeadditions/.composer/
+
+# Film pipeline: stills, contact sheets and silent cuts are made again by render-films.mjs --review.
+# Scratch dumps of backend pages are not footage.
+/packages/site_package/Build/Film/footage/**/look/
+
+# Internal records are kept in a private repository, not here: this repository is public.
+# - work reports written for the owner (they name production details, local paths, open points);
+# - the raw records behind the films (terminal and agent transcripts, logs, test reports, traces);
+# - the film review notes.
+# The public repository keeps the film scripts, the pictures the films are rendered from and the films.
+/docs/reports/
+/packages/site_package/Build/Film/reviews/
+/packages/site_package/Build/Film/footage/*/raw/
+__pycache__/
+*.pyc
+
+# Local state of the OpenIdea tool
+/.openidea/
+
+# Content canon patterns that name real streets and numbers (see Canon.php).
+/packages/site_package/Resources/Private/Data/Content/canon.local.yaml
 /.ddev/.env.solr

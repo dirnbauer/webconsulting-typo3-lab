@@ -2,7 +2,11 @@
 
 set -euo pipefail
 
-REMOTE_HOST="${TYPO3_LAB_REMOTE_HOST:-root@PRODUCTION_HOST}"
+# The SSH target of the production host is not kept in the repository: set
+# TYPO3_LAB_REMOTE_HOST (user@host, or a Host alias from ~/.ssh/config).
+# Neither are Coolify's address and resource ids: 'deploy' reads COOLIFY_URL,
+# COOLIFY_APP_UUID and COOLIFY_SERVER_UUID from the environment.
+REMOTE_HOST="${TYPO3_LAB_REMOTE_HOST:-}"
 STACK_LABEL="at.webconsulting.stack=typo3-lab"
 BACKUP_ROOT="${TYPO3_LAB_BACKUP_ROOT:-${PWD}/.tarballs/coolify-sync}"
 SSH_OPTIONS=(-o BatchMode=yes -o ConnectTimeout=15)
@@ -36,6 +40,10 @@ Usage: Build/Scripts/sync-coolify.sh <status|deploy|publish-snapshot|publish-dow
                     database and fileadmin and place it in the site's
                     fileadmin/_downloads. Reads production and writes only
                     inside that directory; it changes no existing content.
+                    Refuses while sitepackage:addresses:anonymise --dry-run
+                    reports real address records there, or is missing.
+                    The vhost serves nothing from that folder while the
+                    download offer is withdrawn.
   publish-downloads-page --confirm
                     Create or update the /downloads/ page on the live site from
                     Build/Scripts/lib/downloads-page.json. The page is a
@@ -47,7 +55,9 @@ Usage: Build/Scripts/sync-coolify.sh <status|deploy|publish-snapshot|publish-dow
                     Pi Durable example, help and their native images through
                     the deployed TYPO3 DataHandler seeder.
   push --confirm    Back up Coolify, then replace its database and fileadmin
-                    with exports from this DDEV project.
+                    with exports from this DDEV project; last, rebuild and
+                    verify the search index (SKIP_SOLR_REINDEX=1 skips it).
+                    Exits 1 when the index is incomplete.
   pull --confirm    Back up DDEV, then replace its database and fileadmin
                     with exports from Coolify.
 
@@ -56,12 +66,15 @@ Pushes to main on GitLab build the images and deploy them (.gitlab-ci.yml).
 deploying. "status" shows the running image tag.
 
 Environment:
-  TYPO3_LAB_REMOTE_HOST     SSH target (default: root@PRODUCTION_HOST)
+  TYPO3_LAB_REMOTE_HOST     SSH target of the production host (required; user@host
+                            or a Host alias from ~/.ssh/config)
   TYPO3_LAB_BACKUP_ROOT     Local backup directory
-  COOLIFY_URL               Coolify base URL (default: https://coolify.example.com)
-  COOLIFY_APP_UUID          Application UUID (default: COOLIFY_APP_UUID)
+  COOLIFY_URL               Coolify base URL, e.g. https://coolify.example.com (deploy; required)
+  COOLIFY_APP_UUID          UUID of the lab application in Coolify (deploy; required)
+  COOLIFY_SERVER_UUID       UUID of the server it runs on, for the image cleanup (deploy; required)
   COOLIFY_TOKEN_FILE        File holding the API token (default: ~/.config/coolify-token)
   COOLIFY_TOKEN             The API token itself, if you prefer not to use a file
+  SKIP_SOLR_REINDEX         1: push without rebuilding the search index (run it by hand later)
 USAGE
 }
 
@@ -179,6 +192,42 @@ push_to_coolify() {
 
     ssh "${SSH_OPTIONS[@]}" "${REMOTE_HOST}" "rm -rf '${remote_stage}'"
     echo "Push completed. Coolify now contains the DDEV database and fileadmin."
+
+    push_search_index "${web_container}"
+}
+
+# LAST STEP OF A PUSH: the search index (WP23, 2026-12-06).
+# Neither the push nor the image's start rebuilds the Solr index, and the live
+# image runs no scheduler (production's Solr tasks last ran in September 2026),
+# so after a push the live search showed the old index: documents of pages and
+# news the pushed database no longer has, none of the new ones.
+# For every Solr site: delete its documents, queue every enabled indexing
+# configuration again, index in batches of 50, then compare per site the queue
+# (indexed, failed, pending) with the documents in each of its cores. Fails
+# loudly (the push exits 1 and says so) when an item failed, items are pending
+# or a site's cores are empty. Same memory limit as the entrypoint's CLI steps.
+# The search is incomplete while it runs (measured on the lab: a site's
+# cores are empty or partial until its queue is through).
+# Skip with SKIP_SOLR_REINDEX=1; then run it by hand later (same command).
+push_search_index() {
+    local web_container="$1"
+
+    if [[ "${SKIP_SOLR_REINDEX:-0}" == "1" ]]; then
+        echo "Search index: SKIPPED (SKIP_SOLR_REINDEX=1). The live search shows the OLD index until this runs on the host:" >&2
+        echo "  docker exec -u www-data ${web_container} php -d memory_limit=1536M vendor/bin/typo3 sitepackage:solr:reindex --index --verify" >&2
+        return 0
+    fi
+    echo "Rebuilding the search index (last step; SKIP_SOLR_REINDEX=1 skips it)..."
+    # Keepalives: a large site indexes for minutes without printing a line.
+    if ! ssh "${SSH_OPTIONS[@]}" -o ServerAliveInterval=30 -o ServerAliveCountMax=10 "${REMOTE_HOST}" \
+        "docker exec -u www-data '${web_container}' php -d memory_limit=1536M vendor/bin/typo3 sitepackage:solr:reindex --index --verify --no-interaction"; then
+        echo >&2
+        echo "PUSH DONE, SEARCH INDEX NOT: the database and fileadmin are replaced, but the search index is incomplete (table above)." >&2
+        echo "Look at it:   ssh ${REMOTE_HOST} docker exec -u www-data ${web_container} php -d memory_limit=1536M vendor/bin/typo3 sitepackage:solr:reindex --check" >&2
+        echo "Run it again: ssh ${REMOTE_HOST} docker exec -u www-data ${web_container} php -d memory_limit=1536M vendor/bin/typo3 sitepackage:solr:reindex --index --verify" >&2
+        exit 1
+    fi
+    echo "Search index rebuilt and verified."
 }
 
 pull_from_coolify() {
@@ -226,7 +275,7 @@ coolify_token() {
         cat >&2 <<HINT
 No Coolify API token found.
 
-Create one at ${COOLIFY_URL:-https://coolify.example.com}/security/api-tokens
+Create one at ${COOLIFY_URL:-<your Coolify>}/security/api-tokens
 with a permission that allows deployments, then store it readable only by you:
 
     install -m 600 /dev/null "${token_file}"
@@ -241,9 +290,26 @@ HINT
     tr -d '\r\n' < "${token_file}"
 }
 
+# Coolify's address and ids are not kept in the repository.
+require_coolify_env() {
+    local name description
+    for name in COOLIFY_URL COOLIFY_APP_UUID COOLIFY_SERVER_UUID; do
+        if [[ -z "${!name:-}" ]]; then
+            case "${name}" in
+                COOLIFY_URL) description="the base URL of the Coolify instance (https://…)" ;;
+                COOLIFY_APP_UUID) description="the UUID of the lab application in Coolify (the last part of its URL there)" ;;
+                COOLIFY_SERVER_UUID) description="the UUID of the Coolify server the lab runs on (Servers, the server's URL)" ;;
+            esac
+            echo "Set ${name} to ${description}; it is not kept in the repository." >&2
+            exit 2
+        fi
+    done
+}
+
 deploy() {
-    local base_url="${COOLIFY_URL:-https://coolify.example.com}"
-    local app_uuid="${COOLIFY_APP_UUID:-COOLIFY_APP_UUID}"
+    require_coolify_env
+    local base_url="${COOLIFY_URL%/}"
+    local app_uuid="${COOLIFY_APP_UUID}"
     local token status body
 
     token="$(coolify_token)" || exit 2
@@ -355,7 +421,7 @@ deploy() {
 # nightly cleanup, so start that cleanup now. CI's deploy job does the same.
 keep_three_versions() {
     local base_url="$1" token="$2"
-    local server_uuid="${COOLIFY_SERVER_UUID:-COOLIFY_SERVER_UUID}"
+    local server_uuid="${COOLIFY_SERVER_UUID}"
     local body status
 
     body="$(curl -sS -w $'\n%{http_code}' --max-time 60 \
@@ -411,9 +477,14 @@ publish_snapshot() {
     stage="/var/tmp/typo3-lab-snapshot-${timestamp}"
     database_container="$(remote_container database)"
     web_container="$(remote_container web)"
+
+    # No snapshot from a database whose address records are still real.
+    snapshot_require_anonymised_addresses \
+        ssh "${SSH_OPTIONS[@]}" "${REMOTE_HOST}" docker exec -u www-data "${web_container}" || exit 1
+
     # remote_image_tag returns "<compose-project>_web:<sha>". Slicing the front
-    # of that yields the project id, not the commit - the first published
-    # snapshot was stamped "kj8tirx", which is the Coolify project.
+    # of that yields the project id, not the commit (the first published
+    # snapshot was stamped with the start of the Coolify project id).
     revision="$(remote_image_tag || true)"
     revision="${revision##*:}"
     revision="${revision:0:7}"
@@ -512,10 +583,21 @@ publish_downloads_page() {
 
     ssh "${SSH_OPTIONS[@]}" "${REMOTE_HOST}" "rm -rf '${stage}'"
     echo
-    echo "The page links to files published by 'publish-snapshot'; run that too if you have not."
+    # Since 2026-12-05 the page offers a copy on request and links to no file;
+    # publish-snapshot would put a public download back, which is withdrawn.
+    echo "The page offers a copy on request; it links to no files. Do not run 'publish-snapshot' unless the download offer is back."
 }
 
 command="${1:-}"
+
+case "${command}" in
+    status|deploy|publish-snapshot|publish-downloads-page|publish-poppy|push|pull)
+        if [ -z "${REMOTE_HOST}" ]; then
+            echo "Set TYPO3_LAB_REMOTE_HOST to the SSH target of the production host (user@host or a ~/.ssh/config alias)." >&2
+            exit 2
+        fi
+        ;;
+esac
 
 case "${command}" in
     status)

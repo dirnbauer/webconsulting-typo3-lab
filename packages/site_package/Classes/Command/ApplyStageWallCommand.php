@@ -153,7 +153,8 @@ final class ApplyStageWallCommand extends Command
         }
         // Live records; nothing here is indexed content, so EXT:solr's record
         // monitor (it builds the page's frontend TypoScript per write) is off.
-        $backendUser->setWorkspace(0);
+        // In this process only: setWorkspace() would also store it on the shared command-line user, which every other command-line process starts in.
+        $backendUser->setTemporaryWorkspace(0);
         $GLOBALS['TYPO3_CONF_VARS']['EXTENSIONS']['solr']['monitoringType'] = 2;
         $dataHandler = GeneralUtility::makeInstance(DataHandler::class);
         $dataHandler->start($dataMap, []);

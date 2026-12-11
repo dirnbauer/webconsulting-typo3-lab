@@ -235,4 +235,54 @@ final class SeedFilmsPlacementsTest extends TestCase
 
         self::assertSame($markers, array_unique($markers));
     }
+
+    /**
+     * @param list<string> $types
+     * @return list<array{uid: int, CType: string, header: string}>
+     */
+    private static function page(array $types): array
+    {
+        return array_map(
+            static fn(int $index, string $type): array => ['uid' => 100 + $index, 'CType' => $type, 'header' => 'Element ' . $index],
+            array_keys($types),
+            $types,
+        );
+    }
+
+    private const INTRO = ['slug' => '/x', 'afterHeader' => null, 'afterFilm' => null];
+
+    public function testAPageWithOnlyAHeroGetsTheFilmAfterTheHero(): void
+    {
+        self::assertSame(100, SeedFilmsCommand::anchorOf(self::INTRO, self::page(['desiderio_heroillustration', 'desiderio_callout'])));
+    }
+
+    public function testAPageWithOnlyAPageHeaderGetsTheFilmAfterTheHeader(): void
+    {
+        self::assertSame(100, SeedFilmsCommand::anchorOf(self::INTRO, self::page(['desiderio_headerpage', 'desiderio_headersection', 'desiderio_benefitcards'])));
+    }
+
+    public function testAPageHeaderFollowedByAHeroGetsTheFilmAfterTheHero(): void
+    {
+        self::assertSame(101, SeedFilmsCommand::anchorOf(self::INTRO, self::page(['desiderio_headerpage', 'desiderio_hero', 'desiderio_callout'])));
+    }
+
+    public function testAPageWithNeitherGetsTheFilmAtTheTop(): void
+    {
+        self::assertNull(SeedFilmsCommand::anchorOf(self::INTRO, self::page(['desiderio_callout', 'desiderio_headerpage', 'desiderio_hero'])));
+        self::assertNull(SeedFilmsCommand::anchorOf(self::INTRO, []));
+    }
+
+    public function testAHeaderSectionAtTheTopStaysTheIntro(): void
+    {
+        self::assertSame(100, SeedFilmsCommand::anchorOf(self::INTRO, self::page(['desiderio_headersection', 'desiderio_hero'])));
+    }
+
+    public function testAFilmThatStatesItsOwnPlaceWins(): void
+    {
+        $elements = self::page(['desiderio_headerpage', 'desiderio_hero', 'desiderio_headersection', 'desiderio_callout']);
+        $placement = ['slug' => '/x', 'afterHeader' => 'Element 2', 'afterFilm' => null];
+
+        self::assertSame(102, SeedFilmsCommand::anchorOf($placement, $elements));
+        self::assertFalse(SeedFilmsCommand::anchorOf(['slug' => '/x', 'afterHeader' => 'No such header', 'afterFilm' => null], $elements));
+    }
 }

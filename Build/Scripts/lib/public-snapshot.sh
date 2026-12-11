@@ -48,9 +48,10 @@ for name in accel.svg alphabet.svg amazon.svg anthropic.svg apple.svg berkshire-
 done
 
 # Tables whose rows are filtered, as table|condition pairs separated by ';'.
-# - tt_address: page 15 holds the "Bad Shop Watch" candidates another
-#   project collected (scraped shop imprints with names and e-mail
-#   addresses); they are not demo content.
+# - tt_address: page 15 held the candidates another project collected
+#   (scraped shop imprints with names and e-mail addresses). The filter alone
+#   is not enough: the other pages held real records too, so no snapshot is
+#   built before snapshot_require_anonymised_addresses (below) passes.
 # - sys_file, sys_file_metadata: the index rows of the private documents and
 #   of the unreferenced press photos left from the replaced ORF posts, whose
 #   files the archive leaves out too (their names alone say too much).
@@ -83,6 +84,29 @@ SNAPSHOT_FILES_ARCHIVE="fileadmin-public.zip"
 SNAPSHOT_INSTALLER="install.txt"
 SNAPSHOT_README="snapshot-readme.txt"
 SNAPSHOT_DIR_NAME="_downloads"
+
+# Refuses (return 1, one sentence on stderr) unless the address records are
+# fictional: `sitepackage:addresses:anonymise --dry-run` must run and report
+# "0 selected". Until 2026-12-06 the row filter above exported the address
+# records of every page except one, real people's included.
+# "$@": how to run a command where TYPO3 runs, e.g. `ddev exec` or
+# `ssh <host> docker exec -u www-data <web container>`. The command prints
+# counts only; nothing of its output is shown here except the count.
+snapshot_require_anonymised_addresses() {
+    local output line selected
+    output="$("$@" vendor/bin/typo3 sitepackage:addresses:anonymise --dry-run 2>&1)" || true
+    line="$(printf '%s\n' "${output}" | grep -m1 '^\[dry run\] tt_address: ' || true)"
+    selected="$(printf '%s' "${line}" | sed -n 's/.*, \([0-9][0-9]*\) selected,.*/\1/p')"
+    if [ -z "${selected}" ]; then
+        echo "Refusing to build the snapshot: 'vendor/bin/typo3 sitepackage:addresses:anonymise --dry-run' is missing or did not report its count there, so nobody can tell whether the address records are still real." >&2
+        return 1
+    fi
+    if [ "${selected}" -ne 0 ]; then
+        echo "Refusing to build the snapshot: ${selected} address records are real (sitepackage:addresses:anonymise --dry-run); run 'vendor/bin/typo3 sitepackage:addresses:anonymise' there first." >&2
+        return 1
+    fi
+    echo "Address records: all fictional (sitepackage:addresses:anonymise --dry-run reports 0 selected)."
+}
 
 snapshot_readme() {
     # $1 origin label, $2 revision, $3 timestamp

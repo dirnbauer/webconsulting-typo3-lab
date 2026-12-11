@@ -121,7 +121,8 @@ if ($apply) {
     if (!$user instanceof CommandLineUserAuthentication) {
         throw new RuntimeException('A CLI backend user is required.');
     }
-    $user->setWorkspace(0);
+    // In this process only: setWorkspace() would also store it on the shared command-line user, which every other command-line process starts in.
+    $user->setTemporaryWorkspace(0);
 }
 
 foreach ($plans as $language => $tables) {

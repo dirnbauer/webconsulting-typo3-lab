@@ -14,6 +14,9 @@ elementLibrary.hosts: 'desiderio,innesto,core'
 
 news.pages.detail: 992
 news.pages.list: 992
+# The news list on /news sits below the section heading "Desiderio news (demo)" (h2),
+# so its item titles are h3 (the set's default, 2, fits a list right after the h1).
+desiderio.news.listHeadingLevel: 3
 
 # Success stories double as the blog section (posts live below page 987).
 plugin.tx_blog.settings.blogUid: 987
@@ -21,6 +24,8 @@ plugin.tx_blog.settings.storagePid: 987
 plugin.tx_blog.settings.categoryUid: 994
 plugin.tx_blog.settings.tagUid: 995
 plugin.tx_blog.settings.lists.pagination.itemsPerPage: 6
+# Comments wait for approval (EXT:blog's default, 0, published them at once).
+plugin.tx_blog.settings.comments.moderation: 1
 
 # AI transparency notice above the footer (EU AI Act, Art. 50): the hero photos,
 # the portraits of the demo cast and the translations are made with AI.
@@ -44,3 +49,9 @@ skillflow.search.groupPages: '/ai/agentic-skills'
 
 # TYPO3 trademark notice in the footer (Desiderio 4.35.0).
 desiderio.footer.trademarkNotice: true
+
+# Powermail Studio (powermail_studio): new forms go to the folder "Forms" (created by
+# powermail-studio:setup-storage --site=desiderio); existing forms stay in 712. The
+# preview renders a form with Desiderio's single-element template and its CSS.
+powermailStudio.storagePid: 10608
+powermailStudio.preview.template: 'EXT:desiderio/Resources/Private/Templates/Pages/ElementPreview.fluid.html'

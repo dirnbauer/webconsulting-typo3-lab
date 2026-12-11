@@ -20,7 +20,7 @@ use Webconsulting\SitePackage\NetresearchTalk\TalkPayload;
  */
 final class TalkPayloadTest extends TestCase
 {
-    private const SLIDES = 'https://netresearch.github.io/modularer-ki-stack-page/vortraege/mtug-2026-11-09/';
+    private const SLIDES = 'https://lufox-digital.github.io/modularer-ki-stack-page/vortraege/mtug-2026-11-09/';
 
     private static ?TalkPayload $talk = null;
 
@@ -79,8 +79,8 @@ final class TalkPayloadTest extends TestCase
             self::assertSame([
                 self::SLIDES,
                 self::SLIDES . 'MTUG-KI-in-TYPO3.pdf',
-                'https://github.com/netresearch/modularer-ki-stack-page',
-                'https://netresearch.github.io/modularer-ki-stack-page/',
+                'https://github.com/lufox-digital/modularer-ki-stack-page',
+                'https://lufox-digital.github.io/modularer-ki-stack-page/',
             ], array_map(static fn (array $card): string => (string)$card['set']['link'], $cards));
         }
         self::assertStringContainsString('Adapted for this page by webconsulting.', (string)$credits[0]['set']['subheadline']);

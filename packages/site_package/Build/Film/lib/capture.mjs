@@ -18,6 +18,19 @@ export const FILM = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 export const LAB = resolve(FILM, '../../../..');
 export const CACHE = process.env.FILM_CACHE ?? join(homedir(), '.cache/lab-films');
 export const FOOTAGE = join(CACHE, 'footage');
+/**
+ * The raw records behind the films and the film review notes are not part of the public lab: they live in a
+ * private repository beside it (LAB_INTERNAL_DIR, default ../webconsulting-typo3-lab-internal next to the lab
+ * root), as film/footage/<film>/raw/ and film/reviews/<film>/. `internal('film/reviews')` returns such a path
+ * and stops with one sentence when the private repository is not there.
+ */
+export const INTERNAL = resolve(process.env.LAB_INTERNAL_DIR ?? join(LAB, '../webconsulting-typo3-lab-internal'));
+export function internal(...parts) {
+    if (!existsSync(INTERNAL)) {
+        throw new Error(`The film's raw records and review notes are kept outside the public lab; set LAB_INTERNAL_DIR to that folder (looked for ${INTERNAL}).`);
+    }
+    return join(INTERNAL, ...parts);
+}
 export const BASE = process.env.LAB_BASE ?? 'https://webconsulting-typo3-lab.ddev.site';
 export const FPS = 30;
 /** 1536 × 864 CSS px at 1.25 device pixels: 1920 × 1080 frames. */

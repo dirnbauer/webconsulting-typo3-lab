@@ -20,17 +20,31 @@ After cloning the repository and obtaining both artifacts:
 
 ```bash
 cp config/system/settings.php.example config/system/settings.php
+cp config/system/additional.php.example config/system/additional.php
 ddev start
 ddev composer install
 ddev npm ci
 ddev import-db --file=dump.sql.gz
 ddev import-files --source=.tarballs/fileadmin.tar.gz
 ddev typo3 extension:setup
-ddev typo3 install:password:set --no-interaction   # prints this install's Install Tool password once
+Build/Scripts/rotate-install-tool-password.sh   # this install's Install Tool password, into a 0600 file under .tarballs/
 ddev vite build
 ddev typo3 cache:flush
 ddev exec Build/Scripts/runTests.sh -s ci -p 8.5
 ```
+
+`additional.php` is copied before the first `ddev start`: DDEV would otherwise
+write its own, and that one lacks the last line, which reads the WorkOS keys
+from the environment the way production does. With access to production
+(`TYPO3_LAB_REMOTE_HOST`), give the lab the same WorkOS keys:
+
+```bash
+Build/Scripts/pull-secrets-from-production.sh   # writes .ddev/config.secrets.local.yaml (0600, git-ignored)
+ddev restart
+```
+
+Without it the lab boots all the same; only the WorkOS sign-in stays inactive.
+Where every secret lives: [Coolify deployment](coolify-deployment.md#secrets-where-they-live).
 
 Open `https://webconsulting-typo3-lab.ddev.site/typo3/`. The supplied local demo
 account is `admin` / `Demo123*`. PHP 8.5, Node.js 26.12.1 and the DDEV services are
@@ -99,7 +113,8 @@ ddev exec php --ri session
 
 ## Credentials and encrypted data
 
-`config/system/settings.php` and `.ddev/config.local.yaml` remain local. A
+`config/system/settings.php`, `config/system/additional.php`,
+`.ddev/config.local.yaml` and `.ddev/config.secrets.local.yaml` remain local. A
 clone used with new credentials must receive its own TYPO3 encryption key:
 
 ```bash
@@ -161,7 +176,17 @@ restore does not require reseeding or purging records.
 `dump.sql.gz` and `.tarballs/fileadmin.tar.gz` stay private, and
 `Build/Scripts/make-bootstrap-pair.sh` exports that pair in one run.
 
-What may be handed out is a different artifact, built by
+> **The public download is withdrawn (2026-12-05).** `install.txt` and
+> `db-public.zip` were removed from `fileadmin/_downloads` on the live site and
+> locally; the lab is clicked through online, and a copy or a demonstration is
+> available on request. `/downloads/` now says exactly that
+> (`Build/Scripts/lib/downloads-page.json`) and links to the callback form, as
+> the product pages' "Book a call" buttons do. The scripts below stay so the
+> offer can come back in a protected form; do **not** run
+> `make-public-snapshot.sh` followed by `sync-coolify.sh push`, or
+> `sync-coolify.sh publish-snapshot`, unless that offer is back.
+
+What could be handed out is a different artifact, built by
 `Build/Scripts/make-public-snapshot.sh`:
 
 ```bash
@@ -171,7 +196,7 @@ Build/Scripts/make-public-snapshot.sh
 It writes `db-public.zip`, `fileadmin-public.zip`, `snapshot-readme.txt`
 and a copy of `Build/Scripts/install.sh` (published as `install.txt`) into
 `public/fileadmin/_downloads/`, which the *Downloads* page (`/downloads/`)
-links to. `public/fileadmin` is a bind mount rather than part of the Mutagen
+linked to until 2026-12-05. `public/fileadmin` is a bind mount rather than part of the Mutagen
 sync, so serving 350 MB from there costs the file watcher nothing.
 
 Those extensions are deliberate, and they dodge two separate Apache rules.
@@ -207,8 +232,14 @@ tar -xzOf public/fileadmin/_downloads/db-public.tar.gz db-public.sql \
 One INSERT is expected: the demo administrator.
 
 The deployed lab is behind HTTP basic auth (`<Location />` in
-`docker/coolify/apache-vhost.conf`), so these downloads are reachable only with
-those credentials, and the installer prompts for them. `public/.htaccess` is
+`docker/coolify/apache-vhost.conf`), but that block lets the addresses in
+`TYPO3_LAB_ALLOWED_IPS` and the Poppy protocol paths through without a login.
+Until 2026-12-06 that exception covered `/fileadmin/_downloads/` too, so an
+allow-listed address fetched old snapshot files without credentials while the
+page said the downloads asked for them. The vhost now denies
+`/fileadmin/_downloads/` to everyone (`Require all denied`, a `<LocationMatch>`
+after the `<Location />` block); if the offer comes back, that line becomes
+`Require valid-user`, without the allow-list. `public/.htaccess` is
 untouched: an earlier version of this carried an exemption for the download
 path, which worked but only stayed safe as long as that `<Location />` block
 existed, and it is the `.htaccess` that ships with a clone, not the vhost.
@@ -235,12 +266,20 @@ using the same pattern as the local script, because both source
 `Build/Scripts/lib/public-snapshot.sh`; the rule that decides what is safe to
 publish is defined once, in that file.
 
+Both scripts refuse to build while
+`vendor/bin/typo3 sitepackage:addresses:anonymise --dry-run` reports selected
+address records, or while that command is missing: until 2026-12-06 the row
+filter kept the address records of every page but one, real people's among
+them, so a snapshot is built only from a database whose addresses are
+fictional. Run the command without `--dry-run` first.
+
 Sanitisation is checked against the *local* database, whose demo content is
 known to be synthetic. Before announcing the links, confirm the published dump
 from the live site carries exactly one `INSERT` — the demo administrator — and
 satisfy yourself that the remaining live content is meant to be public:
 
 ```bash
+# only once the vhost serves the folder again (Require valid-user)
 curl -u lab:PASSWORD -fsSLO \
   https://typo3-lab.webconsulting.at/fileadmin/_downloads/db-public.zip
 unzip -p db-public.zip db-public.sql | grep -c "INSERT INTO .be_users."

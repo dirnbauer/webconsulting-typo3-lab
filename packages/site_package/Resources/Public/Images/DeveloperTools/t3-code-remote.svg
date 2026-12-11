@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="660" viewBox="0 0 1440 660" role="img" aria-labelledby="title desc">
+  <title id="title">T3 Code with remote clients</title>
+  <desc id="desc">A host computer runs coding agents in T3 Code; the desktop app, the web app and a phone app connect to it and show the same threads.</desc>
+  <rect width="1440" height="660" fill="#111827"></rect>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+      <path d="M0 0L10 5L0 10z" fill="#a3e635"></path>
+    </marker>
+  </defs>
+  <text x="64" y="86" fill="#fff" font-family="Inter,Arial,sans-serif" font-weight="700" font-size="40">T3 Code</text>
+  <text x="64" y="128" fill="#cbd5e1" font-family="Inter,Arial,sans-serif" font-size="22">One host runs the agents; desktop, web and phone show the same threads.</text>
+  <rect x="64" y="190" width="520" height="330" rx="14" fill="#1f2937" stroke="#a3e635" stroke-width="2"></rect>
+  <text x="88" y="230" fill="#a3e635" font-family="Inter,Arial,sans-serif" font-size="22">01</text>
+  <text x="88" y="268" fill="#fff" font-family="Inter,Arial,sans-serif" font-weight="700" font-size="24">Host computer</text>
+  <text x="88" y="302" fill="#cbd5e1" font-family="Inter,Arial,sans-serif" font-size="19">T3 Code server</text>
+  <text x="88" y="330" fill="#cbd5e1" font-family="Inter,Arial,sans-serif" font-size="19">Claude Code, Codex, OpenCode …</text>
+  <text x="88" y="358" fill="#cbd5e1" font-family="Inter,Arial,sans-serif" font-size="19">one thread per task,</text>
+  <text x="88" y="386" fill="#cbd5e1" font-family="Inter,Arial,sans-serif" font-size="19">  each in its own Git worktree</text>
+  <text x="88" y="414" fill="#cbd5e1" font-family="Inter,Arial,sans-serif" font-size="19">diff, commit, pull request</text>
+  <rect x="860" y="170" width="516" height="100" rx="14" fill="#1e293b" stroke="#334155" stroke-width="2"></rect>
+  <text x="884" y="214" fill="#fff" font-family="Inter,Arial,sans-serif" font-weight="700" font-size="24">Desktop app</text>
+  <text x="884" y="248" fill="#cbd5e1" font-family="Inter,Arial,sans-serif" font-size="19">macOS, Windows, Linux</text>
+  <rect x="860" y="290" width="516" height="100" rx="14" fill="#1e293b" stroke="#334155" stroke-width="2"></rect>
+  <text x="884" y="334" fill="#fff" font-family="Inter,Arial,sans-serif" font-weight="700" font-size="24">Web app</text>
+  <text x="884" y="368" fill="#cbd5e1" font-family="Inter,Arial,sans-serif" font-size="19">app.t3.codes, needs HTTPS route</text>
+  <rect x="860" y="410" width="516" height="100" rx="14" fill="#1e293b" stroke="#334155" stroke-width="2"></rect>
+  <text x="884" y="454" fill="#fff" font-family="Inter,Arial,sans-serif" font-weight="700" font-size="24">Phone app</text>
+  <text x="884" y="488" fill="#cbd5e1" font-family="Inter,Arial,sans-serif" font-size="19">iOS, Android: follow and approve</text>
+  <path d="M588 220L856 220" stroke="#a3e635" stroke-width="3" fill="none" marker-end="url(#a)"></path>
+  <text x="722.0" y="210.0" text-anchor="middle" fill="#a3e635" font-family="Inter,Arial,sans-serif" font-size="17">local</text>
+  <path d="M588 340L856 340" stroke="#a3e635" stroke-width="3" fill="none" marker-end="url(#a)"></path>
+  <text x="722.0" y="330.0" text-anchor="middle" fill="#a3e635" font-family="Inter,Arial,sans-serif" font-size="17">T3 Connect / Tailscale</text>
+  <path d="M588 460L856 460" stroke="#a3e635" stroke-width="3" fill="none" marker-end="url(#a)"></path>
+  <text x="722.0" y="450.0" text-anchor="middle" fill="#a3e635" font-family="Inter,Arial,sans-serif" font-size="17">T3 Connect / LAN pairing</text>
+  <text x="64" y="580" fill="#e2e8f0" font-family="Inter,Arial,sans-serif" font-size="20">The host must stay awake. Pairing links and codes are secrets: treat them like passwords.</text>
+  <text x="1376" y="632" text-anchor="end" fill="#64748b" font-family="Inter,Arial,sans-serif" font-size="16">Diagram: webconsulting, from the projects’ documentation (5 Dec 2026)</text>
+</svg>

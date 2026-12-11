@@ -72,7 +72,7 @@ $GLOBALS['TYPO3_CONF_VARS']['EXTENSIONS']['staticfilecache']['useFallbackMiddlew
 // German keeps the official language pack for every standard key.
 // The WorkOS templates address their labels by domain (workos_auth.messages),
 // so the override is registered under the file and the domain name.
-foreach (['de' => ['blog', 'news'], 'zh' => ['blog', 'news', 'powermail', 'workos_auth', 'friendlycaptcha_official'], 'hu' => ['blog', 'news', 'powermail', 'workos_auth', 'friendlycaptcha_official']] as $siteLabelLanguage => $siteLabelExtensions) {
+foreach (['de' => ['blog', 'news'], 'zh' => ['blog', 'news', 'powermail', 'workos_auth', 'friendlycaptcha_official', 'form'], 'hu' => ['blog', 'news', 'powermail', 'workos_auth', 'friendlycaptcha_official', 'form']] as $siteLabelLanguage => $siteLabelExtensions) {
     foreach ($siteLabelExtensions as $siteLabelExtension) {
         $siteLabelOverride = 'EXT:site_package/Resources/Private/Language/Overrides/' . $siteLabelLanguage . '.' . $siteLabelExtension . '.xlf';
         $GLOBALS['TYPO3_CONF_VARS']['LANG']['resourceOverrides'][$siteLabelLanguage]['EXT:' . $siteLabelExtension . '/Resources/Private/Language/locallang.xlf'][] = $siteLabelOverride;
@@ -111,9 +111,9 @@ $GLOBALS['TYPO3_CONF_VARS']['LANG']['resourceOverrides']['de']['EXT:backend/Reso
 $GLOBALS['TYPO3_CONF_VARS']['LANG']['resourceOverrides']['de']['EXT:seo/Resources/Private/Language/db.xlf'][]
     = 'EXT:site_package/Resources/Private/Language/Overrides/de.seo_db.xlf';
 
-// German labels of the Netresearch AI stack (chat, dashboard widgets, nr-llm,
-// Landingpage) in the "Sie" form: the shipped ones say "du". The list and
-// the reasons are in Translation\FormalGermanLabels.
+// German labels of the Netresearch AI stack (chat, dashboard widgets, nr-llm)
+// in the "Sie" form: the shipped ones say "du". The list and the reasons are
+// in Translation\FormalGermanLabels.
 foreach (\Webconsulting\SitePackage\Translation\FormalGermanLabels::registrations() as $formalLabelKey => $formalLabelFiles) {
     foreach ($formalLabelFiles as $formalLabelFile) {
         $GLOBALS['TYPO3_CONF_VARS']['LANG']['resourceOverrides']['de'][$formalLabelKey][] = $formalLabelFile;
@@ -149,3 +149,12 @@ $GLOBALS['TYPO3_CONF_VARS']['BE']['stylesheets']['site_package_nr_chat_shadcn']
 // Cowriter module and buttons; the Visual Editor resolves the same preset names.
 $GLOBALS['TYPO3_CONF_VARS']['RTE']['Presets']['desiderio'] = 'EXT:site_package/Configuration/RTE/Desiderio.yaml';
 $GLOBALS['TYPO3_CONF_VARS']['RTE']['Presets']['default'] = 'EXT:site_package/Configuration/RTE/Default.yaml';
+
+// A reseed writes no sys_history (decision 2a of 2026-12-05, docs/plans/
+// 2026-12-04-installation-overhaul-concept.md section 14). `ddev lab-update`
+// runs its seeders with SITEPACKAGE_RESEED_WITHOUT_HISTORY=1; only then, and
+// only on the command line, DataHandler gets a history store that writes
+// nothing. Without the variable, and in every web request, history is written
+// as always. When it is on, the run says so on stderr. See
+// Classes/DatabaseCleanup/ReseedHistorySwitch.php.
+\Webconsulting\SitePackage\DatabaseCleanup\ReseedHistorySwitch::applyFromEnvironment($GLOBALS['TYPO3_CONF_VARS']);

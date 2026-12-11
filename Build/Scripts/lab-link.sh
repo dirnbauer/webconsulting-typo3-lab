@@ -34,6 +34,7 @@ webconsulting/visual-editor-enhancements visual_editor_enhancements
 webconsulting/desiderio desiderio
 webconsulting/innesto innesto
 webconsulting/astryx-typo3 astryx_typo3
+webconsulting/powermail-studio webcon_forms
 webconsulting/records-list-types records_list_types
 webconsulting/records-list-examples records_list_examples
 webconsulting/webcon-easy-workspace webcon_easy_workspace
@@ -103,7 +104,24 @@ relink() {
     if [ -d /tmp/opcache ]; then rm -rf /tmp/opcache/*; fi
     composer dump-autoload --no-interaction
     vendor/bin/typo3 cache:flush >/dev/null 2>&1 || true
+    vendor/bin/typo3 cache:warmup --group system >/dev/null 2>&1 || true # rebuild TCA schema/DI now, not in a web request (wp24)
   fi
+}
+
+# A link made in the container does not always reach the host. The sync leaves
+# Finder's .DS_Store files alone, so a host directory that holds one is not
+# removed, and the sync reports a conflict: a copy on the host, a link in the
+# container. The next write to that copy puts it back over the link, and the lab
+# runs the release again without saying so (desiderio, twice on 2026-12-06).
+# Only the host can see this, so only the host reports it.
+sync_conflicts() {
+  command -v ddev >/dev/null 2>&1 || return 0
+  local conflicts
+  conflicts=$(ddev mutagen status -l 2>/dev/null | sed -n '/^Conflicts:/,/^Status:/p' | grep -E '\((alpha|beta)\)[[:space:]]+vendor/' || true)
+  [ -n "$conflicts" ] || return 0
+  echo "file sync conflicts under vendor/: a copy on the host can replace a link in the container"
+  printf '%s\n' "$conflicts"
+  echo "fix on the host: move the copy away, then ln -s ../../packages/<clone> vendor/<vendor>/<package>"
 }
 
 status() {
@@ -128,6 +146,7 @@ status() {
       fi
     done < "$STATE"
   fi
+  sync_conflicts
   return "$linked"
 }
 
@@ -146,6 +165,7 @@ case "${1:-}" in
     fi
     composer dump-autoload --no-interaction
     vendor/bin/typo3 cache:flush >/dev/null 2>&1 || true
+    vendor/bin/typo3 cache:warmup --group system >/dev/null 2>&1 || true # rebuild TCA schema/DI now, not in a web request (wp24)
     echo "restored $name from dist"
     ;;
   "") sed -n '2,9p' "$0"; exit 2 ;;
@@ -161,6 +181,7 @@ case "${1:-}" in
     record "$name"
     composer dump-autoload --no-interaction
     vendor/bin/typo3 cache:flush >/dev/null 2>&1 || true
+    vendor/bin/typo3 cache:warmup --group system >/dev/null 2>&1 || true # rebuild TCA schema/DI now, not in a web request (wp24)
     echo "linked $name -> packages/$clone (restore with: $0 --restore $name)"
     ;;
 esac

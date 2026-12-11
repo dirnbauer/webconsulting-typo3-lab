@@ -7,8 +7,16 @@ plugin:
       authorUid: 73
       archiveUid: 74
       storagePid: 70
+      # Comments wait for approval (EXT:blog's default, 0, published them at
+      # once). Approve or delete them in the backend list of the blog folder.
+      comments:
+        moderation: 1
 
 # Visual Editor element library: no desiderio frontend on this site, so it shares
 # the corporate library (folder 1026); previews resolve via the corporate site.
 elementLibrary.storagePid: 1026
 elementLibrary.hosts: 'desiderio,innesto,core'
+
+# Header search: the search page with the Solr results plugin (WP22, seeded by
+# v14-blog/search-page.payload.json; until then the header had no search, as there was no results page).
+desiderio.search.targetPageId: '10784'

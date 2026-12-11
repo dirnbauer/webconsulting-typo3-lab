@@ -112,8 +112,9 @@ final class ApplyDownloadsPageCommand extends Command
         }
 
         // Explicitly live. DataHandler would otherwise inherit whatever
-        // workspace the CLI user happens to sit in.
-        $backendUser->setWorkspace(0);
+        // workspace the CLI user happens to sit in. In this process only:
+        // setWorkspace() would also store it on the shared command-line user.
+        $backendUser->setTemporaryWorkspace(0);
 
         if ($pageUid === null) {
             $placeholder = 'NEW_downloads_page';
@@ -194,7 +195,14 @@ final class ApplyDownloadsPageCommand extends Command
         }
 
         foreach ($byWorkspace as $workspaceId => $pageUids) {
-            $backendUser->setWorkspace($workspaceId);
+            // In this process only. setWorkspace() stored the workspace on the
+            // shared command-line user, and a run that stopped before switching
+            // back (a failed read-back below returns early) left every other
+            // command-line process writing drafts there.
+            if (!$backendUser->setTemporaryWorkspace($workspaceId)) {
+                $io->error(sprintf('Workspace %d cannot be entered; its drafts stay.', $workspaceId));
+                return false;
+            }
             $commandMap = [];
             foreach ($pageUids as $pageUid) {
                 $commandMap['pages'][$pageUid]['discard'] = true;

@@ -26,9 +26,11 @@ use TYPO3\CMS\Core\Utility\GeneralUtility;
 
 /**
  * Puts the overview films (Build/Film, render-films.mjs) on their pages of
- * the Desiderio site: a Video Feature Section right after the page's hero
- * (or at the top of a page without one) and, below it, an accordion with the
- * transcript. On the Themes page, the site package's DesiderioThemes template
+ * the Desiderio site: a Video Feature Section right after the page's intro
+ * and, below it, an accordion with the transcript. The intro is a page header
+ * at the top (with a hero that directly follows it, so the film never stands
+ * between the two), or else a hero or header section at the top; on a page
+ * without one the film goes to the top (introOf). On the Themes page, the site package's DesiderioThemes template
  * renders the two above the preset overview.
  *
  * Every film is a folder in Resources/Private/Fixtures/Films/ whose film.json
@@ -74,6 +76,12 @@ use TYPO3\CMS\Core\Utility\GeneralUtility;
  * reports 0 changes. A value edited in the backend is set back. Everything
  * goes through DataHandler in the live workspace; sitepackage:content:translate
  * then adds the de/zh/hu versions from the translation memories.
+ *
+ * Run that translate step right after every seed that brings a new film file
+ * (`sitepackage:content:translate --site=505 --pages=<uid> --fail-on-missing`):
+ * the seed removes the translated elements' references to the old file and
+ * creates none, so until the step has run the German, Chinese and Hungarian
+ * page shows the film's heading without a player (seen on 2026-12-06).
  *
  *     ddev exec vendor/bin/typo3 sitepackage:films:seed --dry-run
  *     ddev exec vendor/bin/typo3 sitepackage:films:seed --film=solr --pictures-only
@@ -558,25 +566,62 @@ final class SeedFilmsCommand extends Command
 
             return $transcript;
         }
+        $anchor = self::anchorOf($placement, $this->elementsOf($page, $without));
+        if ($anchor === false) {
+            throw new \RuntimeException(sprintf('Page %d has no element with the header "%s".', $page, $placement['afterHeader']));
+        }
+
+        return $anchor;
+    }
+
+    /**
+     * The element a placement's video follows on a page, from the page's
+     * elements in their order (default language, colPos 0, the film's own
+     * elements left out): the first element whose header is `afterHeader`
+     * (false when there is none), or without one the page's intro (introOf).
+     * A placement after another film (`afterFilm`) is resolved before this.
+     *
+     * @param array{slug: string, afterHeader: ?string, afterFilm: ?string} $placement
+     * @param list<array{uid: int, CType: string, header: string}> $elements
+     */
+    public static function anchorOf(array $placement, array $elements): int|false|null
+    {
         $afterHeader = $placement['afterHeader'];
         if ($afterHeader === null) {
-            return $this->intro($page, $without);
+            return self::introOf($elements);
         }
-        $all = $this->contentOf($page, $without);
-        if ($all !== []) {
-            $queryBuilder = $this->queryBuilder('tt_content');
-            $match = $queryBuilder->select('uid')->from('tt_content')->where(
-                $queryBuilder->expr()->in('uid', $queryBuilder->createNamedParameter($all, Connection::PARAM_INT_ARRAY)),
-                $queryBuilder->expr()->eq('header', $queryBuilder->createNamedParameter($afterHeader)),
-            )->executeQuery()->fetchFirstColumn();
-            $matching = array_map('intval', $match);
-            foreach ($all as $uid) {
-                if (in_array($uid, $matching, true)) {
-                    return $uid;
-                }
+        foreach ($elements as $element) {
+            if ($element['header'] === $afterHeader) {
+                return $element['uid'];
             }
         }
-        throw new \RuntimeException(sprintf('Page %d has no element with the header "%s".', $page, $afterHeader));
+
+        return false;
+    }
+
+    /**
+     * The page's intro, which a film without a place of its own follows: a
+     * page header (`desiderio_headerpage`) at the top, together with a hero
+     * that directly follows it (the film then follows the hero, never stands
+     * between the two); otherwise a hero or a header section at the top; null
+     * when the page starts with anything else (the film goes to the top).
+     *
+     * @param list<array{uid: int, CType: string, header?: string}> $elements
+     */
+    public static function introOf(array $elements): ?int
+    {
+        $first = $elements[0] ?? null;
+        if ($first === null) {
+            return null;
+        }
+        $hero = static fn(array $element): bool => str_starts_with($element['CType'], 'desiderio_hero');
+        if ($first['CType'] === 'desiderio_headerpage') {
+            $next = $elements[1] ?? null;
+
+            return $next !== null && $hero($next) ? $next['uid'] : $first['uid'];
+        }
+
+        return $hero($first) || $first['CType'] === 'desiderio_headersection' ? $first['uid'] : null;
     }
 
     /**
@@ -590,7 +635,10 @@ final class SeedFilmsCommand extends Command
         $paths = is_array($path) ? $path : [$path];
         $hashes = array_map(static fn(string $file): string => (string)sha1_file($file), $paths);
         $existing = $this->references($uid, $field);
+        // Names count too: the caption track's language is read from its name
+        // (film.en.vtt), and a renamed copy (film.de_01.vtt) played as English.
         if (array_column($existing, 'sha1') === $hashes
+            && array_column($existing, 'name') === array_map('basename', $paths)
             && array_all($existing, static fn(array $reference): bool =>
                 $reference['alternative'] === ($texts['alternative'] ?? '')
                 && $reference['title'] === ($texts['title'] ?? '')
@@ -669,16 +717,25 @@ final class SeedFilmsCommand extends Command
         }
         $folderPath = '/' . self::FOLDER . '/' . $film . '/';
         $folder = $storage->hasFolder($folderPath) ? $storage->getFolder($folderPath) : $storage->createFolder(self::FOLDER . '/' . $film);
-        foreach ($folder->getFiles() as $candidate) {
-            if ($candidate->getSha1() === $sha1) {
-                return $candidate;
-            }
+        $name = basename($path);
+        // The file of the fixture's own name first. Changed (a corrected caption
+        // track keeps its name), it is replaced in place: added with RENAME it
+        // became film.de_01.vtt, and the player reads the language from the
+        // name (QA crawl of 2026-12-05: four "English" tracks on 21 films).
+        $named = $folder->hasFile($name) ? $storage->getFileInFolder($name, $folder) : null;
+        if ($named instanceof File && $named->getSha1() === $sha1) {
+            return $named;
         }
         // A copy, so the fixture in the package is never moved.
         $temporary = GeneralUtility::tempnam('site-film-');
         try {
             copy($path, $temporary);
-            $file = $storage->addFile($temporary, $folder, basename($path), DuplicationBehavior::RENAME, false);
+            if ($named instanceof File) {
+                $storage->replaceFile($named, $temporary);
+                $file = $named;
+            } else {
+                $file = $storage->addFile($temporary, $folder, $name, DuplicationBehavior::RENAME, false);
+            }
         } finally {
             GeneralUtility::unlink_tempfile($temporary);
         }
@@ -710,7 +767,10 @@ final class SeedFilmsCommand extends Command
      */
     private function update(string $table, int $uid, array $fields, string $label): void
     {
-        $row = $this->queryBuilder($table)->select('*')->from($table)->where('uid = ' . $uid)->executeQuery()->fetchAssociative() ?: [];
+        $queryBuilder = $this->queryBuilder($table);
+        $row = $queryBuilder->select('*')->from($table)
+            ->where($queryBuilder->expr()->eq('uid', $queryBuilder->createNamedParameter($uid, Connection::PARAM_INT)))
+            ->executeQuery()->fetchAssociative() ?: [];
         $changed = [];
         foreach ($fields as $name => $value) {
             if (!array_key_exists($name, $row)) {
@@ -768,19 +828,29 @@ final class SeedFilmsCommand extends Command
     }
 
     /**
-     * The page's first element when it is a hero or a header section.
+     * The page's default-language elements in colPos 0, in order, with their
+     * type and header (for anchorOf).
      *
      * @param list<int> $without
+     * @return list<array{uid: int, CType: string, header: string}>
      */
-    private function intro(int $page, array $without = []): ?int
+    private function elementsOf(int $page, array $without = []): array
     {
-        $first = $this->contentOf($page, $without)[0] ?? null;
-        if ($first === null) {
-            return null;
+        $queryBuilder = $this->queryBuilder('tt_content');
+        $rows = $queryBuilder->select('uid', 'CType', 'header')->from('tt_content')->where(
+            $queryBuilder->expr()->eq('pid', $queryBuilder->createNamedParameter($page, Connection::PARAM_INT)),
+            $queryBuilder->expr()->eq('sys_language_uid', $queryBuilder->createNamedParameter(0, Connection::PARAM_INT)),
+            $queryBuilder->expr()->eq('colPos', $queryBuilder->createNamedParameter(0, Connection::PARAM_INT)),
+            ...$this->live($queryBuilder),
+        )->orderBy('sorting')->addOrderBy('uid')->executeQuery()->fetchAllAssociative();
+        $elements = [];
+        foreach ($rows as $row) {
+            if (!in_array((int)$row['uid'], $without, true)) {
+                $elements[] = ['uid' => (int)$row['uid'], 'CType' => (string)$row['CType'], 'header' => (string)$row['header']];
+            }
         }
-        $type = (string)$this->queryBuilder('tt_content')->select('CType')->from('tt_content')->where('uid = ' . $first)->executeQuery()->fetchOne();
 
-        return preg_match('/^desiderio_(hero|headersection)/', $type) === 1 ? $first : null;
+        return $elements;
     }
 
     /**
@@ -799,13 +869,13 @@ final class SeedFilmsCommand extends Command
     }
 
     /**
-     * @return list<array{uid: int, sha1: string, alternative: string, title: string, autoplay: int}>
+     * @return list<array{uid: int, sha1: string, name: string, alternative: string, title: string, autoplay: int}>
      */
     private function references(int $uid, string $field): array
     {
         $queryBuilder = $this->queryBuilder('sys_file_reference');
         $rows = $queryBuilder
-            ->select('r.uid', 'r.alternative', 'r.title', 'r.autoplay', 'f.sha1')
+            ->select('r.uid', 'r.alternative', 'r.title', 'r.autoplay', 'f.sha1', 'f.name')
             ->from('sys_file_reference', 'r')
             ->leftJoin('r', 'sys_file', 'f', $queryBuilder->expr()->eq('f.uid', $queryBuilder->quoteIdentifier('r.uid_local')))
             ->where(
@@ -823,6 +893,7 @@ final class SeedFilmsCommand extends Command
         return array_map(static fn(array $row): array => [
             'uid' => (int)$row['uid'],
             'sha1' => (string)$row['sha1'],
+            'name' => (string)$row['name'],
             'alternative' => (string)$row['alternative'],
             'title' => (string)$row['title'],
             'autoplay' => (int)$row['autoplay'],
@@ -853,12 +924,18 @@ final class SeedFilmsCommand extends Command
 
     private function pagePid(int $uid): int
     {
-        return (int)$this->queryBuilder('pages')->select('pid')->from('pages')->where('uid = ' . $uid)->executeQuery()->fetchOne();
+        $queryBuilder = $this->queryBuilder('pages');
+        return (int)$queryBuilder->select('pid')->from('pages')
+            ->where($queryBuilder->expr()->eq('uid', $queryBuilder->createNamedParameter($uid, Connection::PARAM_INT)))
+            ->executeQuery()->fetchOne();
     }
 
     private function pid(int $uid): int
     {
-        return (int)$this->queryBuilder('tt_content')->select('pid')->from('tt_content')->where('uid = ' . $uid)->executeQuery()->fetchOne();
+        $queryBuilder = $this->queryBuilder('tt_content');
+        return (int)$queryBuilder->select('pid')->from('tt_content')
+            ->where($queryBuilder->expr()->eq('uid', $queryBuilder->createNamedParameter($uid, Connection::PARAM_INT)))
+            ->executeQuery()->fetchOne();
     }
 
     private function foreignTable(string $field): string

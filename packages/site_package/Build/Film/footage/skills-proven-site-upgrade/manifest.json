@@ -1,0 +1,183 @@
+{
+  "film": "skills-proven-site-upgrade",
+  "skills": "github.com/dirnbauer/typo3-skills @ c158583 with skill-patches/typo3-upgrade-run.patch",
+  "client": "Claude Code (Opus 5.5), run by the film worker F2",
+  "date": "2026-12-05",
+  "opening": {
+    "png": "png/b5-verdict.png",
+    "why": "the harness's own verdict after the upgrade: the proof the film is named after"
+  },
+  "beats": [
+    {
+      "beat": 1,
+      "ask": null,
+      "pictures": [
+        {
+          "html": "pages/b5-verdict.html",
+          "png": "png/b5-verdict.png",
+          "note": "title over the verdict (same picture as beat 5)",
+          "focus": [
+            0.031,
+            0.182,
+            0.939,
+            0.182
+          ]
+        }
+      ]
+    },
+    {
+      "beat": 2,
+      "ask": "Start the discovery for our site update.",
+      "skill": "typo3-upgrade-intake",
+      "where": "scratch DDEV project film-upgrade-proof",
+      "commands": [
+        "t3u init",
+        "t3u doctor",
+        "t3u graph-init",
+        "t3u node-open/close intake"
+      ],
+      "numbers": {
+        "graph_nodes": 72,
+        "graph_edges": 206,
+        "pages": 85,
+        "content_elements": 227,
+        "files": 89,
+        "ready_after_intake": 7
+      },
+      "pictures": [
+        {
+          "html": "pages/b2-preflight.html",
+          "png": "png/b2-preflight.png",
+          "focus": [
+            0.031,
+            0.319,
+            0.565,
+            0.168
+          ]
+        }
+      ]
+    },
+    {
+      "beat": 3,
+      "ask": "Capture the site before we touch it.",
+      "skill": "typo3-upgrade-baseline",
+      "where": "same project",
+      "commands": [
+        "t3u env-fingerprint/content-fingerprint --write-baseline",
+        "t3u discover-urls --from-pages",
+        "t3u selftest-determinism --fresh-browser",
+        "t3u seal-baseline --id A-original",
+        "t3u content-fingerprint --assert"
+      ],
+      "numbers": {
+        "urls": 80,
+        "pixel_urls": 40,
+        "screenshots": 360,
+        "sealed_files": 961,
+        "first_try_drift_table": "sys_file_metadata"
+      },
+      "pictures": [
+        {
+          "html": "pages/b3-baseline.html",
+          "png": "png/b3-baseline.png",
+          "focus": [
+            0.031,
+            0.42,
+            0.939,
+            0.101
+          ]
+        }
+      ]
+    },
+    {
+      "beat": 4,
+      "ask": "Update this project to 14.3 in DDEV.",
+      "skill": "typo3-upgrade-migration",
+      "where": "same project, loop 140",
+      "commands": [
+        "t3u loop-start/snapshot-create/loop-open",
+        "step commands in raw/proof/20-loop140.txt",
+        "t3u content-fingerprint --write-target"
+      ],
+      "numbers": {
+        "iterations": 4,
+        "from": "13.4.40",
+        "to": "14.3.12",
+        "fields_added": 17,
+        "tables_added": 2,
+        "fields_changed": 329
+      },
+      "pictures": [
+        {
+          "html": "pages/b4-upgrade.html",
+          "png": "png/b4-upgrade.png",
+          "focus": [
+            0.517,
+            0.383,
+            0.452,
+            0.231
+          ]
+        }
+      ]
+    },
+    {
+      "beat": 5,
+      "ask": "Is it done?",
+      "skill": "typo3-upgrade-closure",
+      "where": "same project",
+      "commands": [
+        "t3u capture --label after",
+        "t3u compare-all",
+        "t3u approval (per difference class)",
+        "decisions/declared-changes.json",
+        "t3u compare-all"
+      ],
+      "numbers": {},
+      "pictures": [
+        {
+          "html": "pages/b5-verdict.html",
+          "png": "png/b5-verdict.png",
+          "focus": [
+            0.031,
+            0.182,
+            0.939,
+            0.182
+          ]
+        },
+        {
+          "html": "pages/b5-review.html",
+          "png": "png/b5-review.png",
+          "note": "the review: first comparison, the restored cache header, the DOM class rules, the footer pair",
+          "focus": [
+            0.403,
+            0.378,
+            0.57,
+            0.222
+          ]
+        }
+      ]
+    }
+  ],
+  "f4": {
+    "note": "Assembly worker F4, 2026-12-05. ~/projects/film-upgrade-proof read only.",
+    "derived": {
+      "raw/proof/06-07-selftest-seal.txt": "cat raw/proof/06-selftest.txt raw/proof/07-seal.txt"
+    },
+    "pictures": {
+      "shots/home-desktop-13.4.40.png": "~/projects/film-upgrade-proof/.typo3-update/decisions/evidence/home-desktop-13.4.40.png (byte-identical to the planning run's Baseline A capture 11866a0cc854c1d9)",
+      "shots/home-desktop-14.3.12.png": "~/projects/film-upgrade-proof/.typo3-update/decisions/evidence/home-desktop-14.3.12.png"
+    },
+    "measured": {
+      "home 14.3 \"Deliver business value, upgraded with proof\"": 28,
+      "home 13.4 headline": 38
+    },
+    "reruns": {
+      "note": "raw/proof/06, 07, 09, 30 were written by recp.sh and raw/proof/20 by step.sh (both print the exact command they run; step.sh drops blank lines and download noise). raw/proof/09a is the node evidence the agent wrote by hand: its ddev mysql line cannot have run as written; left out of the film. The site is removed: nothing re-run."
+    },
+    "round3": {
+      "skills": "github.com/dirnbauer/typo3-skills, branch fixes-2026-12 at 6095a84 (release 1.1.0 prepared in 785f276), cloned read-only from ~/projects/skill-fixes/typo3-skills to ~/projects/film-runs/_skills-f4: typo3-upgrade-run/-migration (daf10fe), typo3-project-upgrade (ec88b71)",
+      "change": "beat 4 shows the steps the released skills prescribe (schema first, then extension:setup and wizards; the site set) as loop 140 performed them; the failed extension:setup and the 500, which the released skills avoid, are no longer shown",
+      "pictures": "shots/footer-before-after.png: capture/footer-pair.sh, both captures side by side at 1:1, bottom-aligned"
+    }
+  }
+}

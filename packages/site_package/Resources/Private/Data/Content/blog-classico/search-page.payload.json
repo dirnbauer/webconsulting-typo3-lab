@@ -1,0 +1,137 @@
+{
+    "version": 1,
+    "site": "blog-classico",
+    "root": 15,
+    "language": 0,
+    "languageCode": "de",
+    "generated": "2026-12-05T21:00:00+01:00",
+    "_note": "WP22: the blog's search page, as the other sites have theirs (a page with the Solr results plugin). The header search goes there (config/sites/blog/settings.yaml, desiderio.search.targetPageId). The page is left out of the navigation and of the index (no_search), so it never finds itself. The element header names the plugin in the backend; header_layout 100 because the page title is the heading.",
+    "records": [
+        {
+            "action": "create",
+            "table": "pages",
+            "key": "NEW_blog_search_page",
+            "pid": 15,
+            "match": {
+                "pid": 15,
+                "slug": "/suche",
+                "sys_language_uid": 0
+            },
+            "set": {
+                "title": "Suche",
+                "slug": "/suche",
+                "doktype": 1,
+                "nav_hide": 1,
+                "no_search": 1,
+                "hidden": 0,
+                "description": "Durchsuchen Sie alle Beiträge und Meldungen von Blog classico: Frühling, Ostern, Garten und Küche.",
+                "sys_language_uid": 0
+            }
+        },
+        {
+            "action": "create",
+            "table": "tt_content",
+            "key": "NEW_blog_search_results",
+            "pid": "@NEW_blog_search_page",
+            "match": {
+                "pid": "@NEW_blog_search_page",
+                "CType": "solr_pi_results",
+                "sys_language_uid": 0
+            },
+            "set": {
+                "CType": "solr_pi_results",
+                "colPos": 0,
+                "header": "Blog durchsuchen",
+                "header_layout": 100,
+                "sys_language_uid": 0,
+                "hidden": 0
+            }
+        },
+        {
+            "action": "create",
+            "table": "pages",
+            "key": "NEW_blog_search_page_en",
+            "pid": 15,
+            "match": {
+                "l10n_parent": "@NEW_blog_search_page",
+                "sys_language_uid": 1
+            },
+            "set": {
+                "title": "Search",
+                "slug": "/search",
+                "doktype": 1,
+                "nav_hide": 1,
+                "no_search": 1,
+                "hidden": 0,
+                "description": "Search every post and news item of Blog classico: spring, Easter, the garden and the kitchen.",
+                "sys_language_uid": 1,
+                "l10n_parent": "@NEW_blog_search_page",
+                "l10n_source": "@NEW_blog_search_page"
+            }
+        },
+        {
+            "action": "create",
+            "table": "tt_content",
+            "key": "NEW_blog_search_results_en",
+            "pid": "@NEW_blog_search_page",
+            "match": {
+                "pid": "@NEW_blog_search_page",
+                "l18n_parent": "@NEW_blog_search_results",
+                "sys_language_uid": 1
+            },
+            "set": {
+                "CType": "solr_pi_results",
+                "colPos": 0,
+                "header": "Search the blog",
+                "header_layout": 100,
+                "sys_language_uid": 1,
+                "hidden": 0,
+                "l18n_parent": "@NEW_blog_search_results",
+                "l10n_source": "@NEW_blog_search_results"
+            }
+        },
+        {
+            "action": "create",
+            "table": "pages",
+            "key": "NEW_blog_search_page_zh",
+            "pid": 15,
+            "match": {
+                "l10n_parent": "@NEW_blog_search_page",
+                "sys_language_uid": 2
+            },
+            "set": {
+                "title": "搜索",
+                "slug": "/search",
+                "doktype": 1,
+                "nav_hide": 1,
+                "no_search": 1,
+                "hidden": 0,
+                "description": "搜索 Blog classico 的全部文章和新闻：春天、复活节、花园与厨房。",
+                "sys_language_uid": 2,
+                "l10n_parent": "@NEW_blog_search_page",
+                "l10n_source": "@NEW_blog_search_page"
+            }
+        },
+        {
+            "action": "create",
+            "table": "tt_content",
+            "key": "NEW_blog_search_results_zh",
+            "pid": "@NEW_blog_search_page",
+            "match": {
+                "pid": "@NEW_blog_search_page",
+                "l18n_parent": "@NEW_blog_search_results",
+                "sys_language_uid": 2
+            },
+            "set": {
+                "CType": "solr_pi_results",
+                "colPos": 0,
+                "header": "搜索博客",
+                "header_layout": 100,
+                "sys_language_uid": 2,
+                "hidden": 0,
+                "l18n_parent": "@NEW_blog_search_results",
+                "l10n_source": "@NEW_blog_search_results"
+            }
+        }
+    ]
+}

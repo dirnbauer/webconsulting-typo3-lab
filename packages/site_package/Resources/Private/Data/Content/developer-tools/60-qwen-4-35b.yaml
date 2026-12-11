@@ -1,0 +1,1497 @@
+# Qwen 4 35B (/developer-tools/local-models/qwen-4-35b). WP17, round 2 (design); facts read on 2026-12-05.
+# Same order of parts as the Inkling page: hero, numbers, machines, install, speeds, TYPO3, limits, sources.
+key: qwen
+slug: "/developer-tools/local-models/qwen-4-35b"
+parent: localmodels
+title: Qwen 4 35B
+nav_title: Qwen 4 35B
+description:
+  en: 'Run Qwen4-35B-A3B locally: which machines can hold it, step-by-step installs with Ollama and llama.cpp on macOS, Windows, Linux and a DGX Spark, published speeds, limits and sources.'
+  de: 'Qwen4-35B-A3B lokal betreiben: welche Rechner es fassen, Installation Schritt für Schritt mit Ollama und llama.cpp unter macOS, Windows, Linux und auf einem DGX Spark, veröffentlichte Geschwindigkeiten, Grenzen und Quellen.'
+  zh: 在本地运行 Qwen4-35B-A3B：哪些机器装得下、在 macOS、Windows、Linux 和 DGX Spark 上用 Ollama 与 llama.cpp 逐步安装、已公布的速度、限制与来源。
+  hu: 'A Qwen4-35B-A3B helyi futtatása: mely gépekre fér rá, lépésenkénti telepítés Ollamával és llama.cpp-vel macOS-en, Windowson, Linuxon és DGX Sparkon, közzétett sebességek, korlátok és források.'
+abstract:
+  en: Alibaba’s Qwen 4 with 35 billion parameters, 3 billion active, and a context of one million tokens; its 4-bit build is sized for a laptop with 32 GB.
+  de: Alibabas Qwen 4 mit 35 Milliarden Parametern, davon 3 Milliarden aktiv, und einem Kontext von einer Million Tokens; sein 4-Bit-Build ist für einen Laptop mit 32 GB bemessen.
+  zh: 阿里巴巴的 Qwen 4，350 亿参数（激活 30 亿），上下文 100 万 token；其 4 位版本按 32 GB 的笔记本设计。
+  hu: Az Alibaba Qwen 4 modellje 35 milliárd paraméterrel, ebből 3 milliárd aktív, egymillió tokenes kontextussal; 4 bites buildje 32 GB-os laptophoz van méretezve.
+blocks:
+- id: hero
+  type: hero
+  header: Qwen 4 35B
+  text:
+    en: Qwen4-35B-A3B by Alibaba’s Qwen team, released on 4 December 2026, with 35 billion parameters, 3 billion of them active per token, and a context of one million tokens. Unsloth sizes its 4-bit build for a laptop with 32 GB; by the same arithmetic it fits every machine of our hardware page. The lab ran it on one machine, a MacBook Pro with 64 GB.
+    de: Qwen4-35B-A3B vom Qwen-Team bei Alibaba, veröffentlicht am 4. Dezember 2026, mit 35 Milliarden Parametern, davon 3 Milliarden aktiv pro Token, und einem Kontext von einer Million Tokens. Unsloth bemisst seinen 4-Bit-Build für einen Laptop mit 32 GB; nach derselben Rechnung passt es auf jeden Rechner unserer Hardware-Seite. Das Labor hat es auf einem Rechner betrieben, einem MacBook Pro mit 64 GB.
+    zh: 阿里巴巴 Qwen 团队的 Qwen4-35B-A3B，发布于 2026 年 12 月 4 日，共 350 亿参数，每个 token 激活 30 亿，上下文 100 万 token。Unsloth 按 32 GB 的笔记本设计其 4 位版本；按同样的计算，它适合我们硬件页上的每一台机器。本实验室只在一台机器上运行过它：一台 64 GB 的 MacBook Pro。
+    hu: "Az Alibaba Qwen-csapatának Qwen4-35B-A3B modellje, megjelent 2026. december 4-én, 35 milliárd paraméterrel, ebből tokenenként 3 milliárd aktív, egymillió tokenes kontextussal. Az Unsloth a 4 bites buildjét 32 GB-os laptophoz méretezi; ugyanezzel a számítással hardveroldalunk minden gépére elfér. A labor egy gépen futtatta: egy 64 GB-os MacBook Prón."
+  image:
+    file: qwen-4-35b-memory.svg
+    alt:
+      en: 'Diagram of the memory on a 32 GB laptop: llama.cpp keeps 24.7 GB of the 4-bit build in memory and leaves about 7 GB free, while the 11.5 GB n-gram table stays on the SSD; below, macOS, Windows and Linux, each with Ollama or llama.cpp.'
+      de: 'Diagramm des Speichers auf einem Laptop mit 32 GB: llama.cpp hält 24,7 GB des 4-Bit-Builds im Speicher und lässt etwa 7 GB frei, die N-Gramm-Tabelle mit 11,5 GB bleibt auf der SSD; darunter macOS, Windows und Linux, jeweils mit Ollama oder llama.cpp.'
+      zh: 32 GB 笔记本内存示意图：llama.cpp 在内存中保留 4 位版本的 24.7 GB，约剩 7 GB，11.5 GB 的 n-gram 表留在 SSD 上；下方是 macOS、Windows 和 Linux，各自可用 Ollama 或 llama.cpp。
+      hu: 'A memória ábrája egy 32 GB-os laptopon: a llama.cpp a 4 bites buildből 24,7 GB-ot tart a memóriában, kb. 7 GB szabad marad, a 11,5 GB-os n-gram-tábla az SSD-n marad; alatta a macOS, a Windows és a Linux, mindegyik Ollamával vagy llama.cpp-vel.'
+    caption:
+      en: 'Diagram: webconsulting, from Unsloth’s guide and the model card (5 Dec 2026)'
+      de: 'Diagramm: webconsulting, nach der Anleitung von Unsloth und der Model Card (5. Dez. 2026)'
+      zh: 示意图：webconsulting，依据 Unsloth 指南和模型卡绘制（2026 年 12 月 5 日）
+      hu: 'Ábra: webconsulting, az Unsloth útmutatója és a modellkártya alapján (2026. dec. 5.)'
+  link: t3://page?uid=current#install-macos
+  link_text:
+    en: Install it
+    de: Installieren
+    zh: 安装
+    hu: Telepítés
+  link2: t3://page?uid=current#machines
+  link2_text:
+    en: Can my machine run it?
+    de: Läuft es auf meinem Rechner?
+    zh: 我的机器能运行吗？
+    hu: Elfut a gépemen?
+- id: jump
+  type: callout
+  variant: info
+  html:
+    en: <p><strong>On this page:</strong> <a href="t3://page?uid=current#machines">Can my machine run it?</a> · <a href="t3://page?uid=current#install-macos">macOS</a> · <a href="t3://page?uid=current#install-windows">Windows</a> · <a href="t3://page?uid=current#install-linux">Linux</a> · <a href="t3://page?uid=current#install-spark">One DGX Spark</a> · <a href="t3://page?uid=current#use">Use it</a> · <a href="t3://page?uid=current#speeds">Speeds</a> · <a href="t3://page?uid=current#typo3">On TYPO3 tasks</a> · <a href="t3://page?uid=current#limits">Limits and sources</a></p>
+    de: <p><strong>Auf dieser Seite:</strong> <a href="t3://page?uid=current#machines">Läuft es auf meinem Rechner?</a> · <a href="t3://page?uid=current#install-macos">macOS</a> · <a href="t3://page?uid=current#install-windows">Windows</a> · <a href="t3://page?uid=current#install-linux">Linux</a> · <a href="t3://page?uid=current#install-spark">Ein DGX Spark</a> · <a href="t3://page?uid=current#use">Nutzen</a> · <a href="t3://page?uid=current#speeds">Geschwindigkeiten</a> · <a href="t3://page?uid=current#typo3">Bei TYPO3-Aufgaben</a> · <a href="t3://page?uid=current#limits">Grenzen und Quellen</a></p>
+    zh: <p><strong>本页内容：</strong><a href="t3://page?uid=current#machines">我的机器能运行吗？</a> · <a href="t3://page?uid=current#install-macos">macOS</a> · <a href="t3://page?uid=current#install-windows">Windows</a> · <a href="t3://page?uid=current#install-linux">Linux</a> · <a href="t3://page?uid=current#install-spark">一台 DGX Spark</a> · <a href="t3://page?uid=current#use">使用</a> · <a href="t3://page?uid=current#speeds">速度</a> · <a href="t3://page?uid=current#typo3">TYPO3 任务表现</a> · <a href="t3://page?uid=current#limits">限制与来源</a></p>
+    hu: <p><strong>Ezen az oldalon:</strong> <a href="t3://page?uid=current#machines">Elfut a gépemen?</a> · <a href="t3://page?uid=current#install-macos">macOS</a> · <a href="t3://page?uid=current#install-windows">Windows</a> · <a href="t3://page?uid=current#install-linux">Linux</a> · <a href="t3://page?uid=current#install-spark">Egy DGX Spark</a> · <a href="t3://page?uid=current#use">Használat</a> · <a href="t3://page?uid=current#speeds">Sebességek</a> · <a href="t3://page?uid=current#typo3">TYPO3-feladatokon</a> · <a href="t3://page?uid=current#limits">Korlátok és források</a></p>
+- id: numbers
+  type: stats
+  columns: '3'
+  header:
+    en: The numbers at a glance
+    de: Die Zahlen auf einen Blick
+    zh: 关键数字一览
+    hu: A számok egy pillantással
+  text:
+    en: Each figure names its source; all were read on 5 December 2026 and checked again on 6 December.
+    de: Jede Zahl nennt ihre Quelle; alle wurden am 5. Dezember 2026 gelesen und am 6. Dezember erneut geprüft.
+    zh: 每个数字都注明了来源，均于 2026 年 12 月 5 日查阅，并于 12 月 6 日再次核对。
+    hu: Minden szám megnevezi a forrását; mindegyiket 2026. december 5-én olvastuk, és december 6-án újra ellenőriztük.
+  items:
+  - value:
+      en: 35 billion
+      de: 35 Mrd.
+      zh: 350 亿
+      hu: 35 milliárd
+    title:
+      en: Parameters
+      de: Parameter
+      zh: 参数量
+      hu: Paraméterek
+    text:
+      en: 3 billion active per token, plus a 20-billion n-gram embedding and 2 billion for multi-token prediction. Model card.
+      de: 3 Milliarden aktiv pro Token, dazu ein N-Gramm-Embedding mit 20 Milliarden und 2 Milliarden für die Mehr-Token-Vorhersage. Model Card.
+      zh: 每个 token 激活 30 亿，另有 200 亿的 n-gram 嵌入和 20 亿的多 token 预测。来源：模型卡。
+      hu: Tokenenként 3 milliárd aktív, plusz 20 milliárdos n-gram-beágyazás és 2 milliárd a több tokenes előrejelzéshez. Modellkártya.
+  - value:
+      en: 1048576
+      de: 1.048.576
+      zh: 1048576
+      hu: 1 048 576
+    title:
+      en: Tokens of context
+      de: Tokens Kontext
+      zh: 上下文 token 数
+      hu: Token kontextus
+    text:
+      en: Native context length, model card.
+      de: Native Kontextlänge, Model Card.
+      zh: 原生上下文长度，来源：模型卡。
+      hu: Natív kontextushossz, modellkártya.
+  - value:
+      en: 35.9 GB
+      de: 35,9 GB
+      zh: 35.9 GB
+      hu: 35,9 GB
+    title:
+      en: Download with Ollama
+      de: Download mit Ollama
+      zh: Ollama 下载大小
+      hu: Letöltés Ollamával
+    text:
+      en: "On a Mac with an M chip, Ollama’s MLX build (nvfp4): 35,892,108,534 bytes in the lab on 5 December 2026. Ollama’s GGUF build q4_K_M is 37.0 GB; Ollama picks the build for your system. In memory the Mac build held 24.8 to 25.8 GB at a 16,384-token context."
+      de: "Auf einem Mac mit M-Chip Ollamas MLX-Build (nvfp4): 35.892.108.534 Bytes im Labor am 5. Dezember 2026. Ollamas GGUF-Build q4_K_M hat 37,0 GB; Ollama wählt den Build für Ihr System. Im Speicher belegte der Mac-Build 24,8 bis 25,8 GB bei einem Kontext von 16.384 Tokens."
+      zh: "在配备 M 芯片的 Mac 上为 Ollama 的 MLX 版本（nvfp4）：本实验室于 2026 年 12 月 5 日测得 35,892,108,534 字节。Ollama 的 GGUF 版本 q4_K_M 为 37.0 GB；Ollama 会为您的系统选择版本。在 16,384 token 的上下文下，Mac 版本在内存中占用 24.8 至 25.8 GB。"
+      hu: "M chipes Macen az Ollama MLX-buildje (nvfp4): 35 892 108 534 bájt a laborban, 2026. december 5-én. Az Ollama GGUF-buildje, a q4_K_M 37,0 GB; az Ollama a rendszeréhez választja a buildet. A memóriában a Mac-build 24,8–25,8 GB-ot foglalt 16 384 tokenes kontextusnál."
+  - value:
+      en: 36.2 GB
+      de: 36,2 GB
+      zh: 36.2 GB
+      hu: 36,2 GB
+    title:
+      en: Download with llama.cpp
+      de: Download mit llama.cpp
+      zh: llama.cpp 下载大小
+      hu: Letöltés llama.cpp-hez
+    text:
+      en: Unsloth’s 4-bit build UD-Q4_K_XL, file sizes on Hugging Face, plus 0.9 GB for the vision file; 24.7 GB of it stays in memory.
+      de: Unsloths 4-Bit-Build UD-Q4_K_XL, Dateigrößen auf Hugging Face, dazu 0,9 GB für die Bilddatei; 24,7 GB davon liegen im Speicher.
+      zh: Unsloth 的 4 位版本 UD-Q4_K_XL，Hugging Face 上的文件大小，另加 0.9 GB 的视觉文件；其中 24.7 GB 驻留内存。
+      hu: Az Unsloth 4 bites UD-Q4_K_XL buildje, fájlméretek a Hugging Face-en, plusz 0,9 GB a képfeldolgozó fájlnak; ebből 24,7 GB marad a memóriában.
+  - value:
+      en: 21–25 GB
+      de: 21–25 GB
+      zh: 21–25 GB
+      hu: 21–25 GB
+    title:
+      en: Memory at 4 bits
+      de: Speicher bei 4 Bit
+      zh: 4 位所需内存
+      hu: Memória 4 biten
+    text:
+      en: Total memory with the n-gram table on the SSD, Unsloth’s table.
+      de: Gesamtspeicher mit der N-Gramm-Tabelle auf der SSD, Tabelle von Unsloth.
+      zh: n-gram 表放在 SSD 上时的总内存，来自 Unsloth 的表格。
+      hu: Összes memória, az n-gram-táblát az SSD-n hagyva, az Unsloth táblázata szerint.
+  - value: Apache 2.0
+    title:
+      en: Licence
+      de: Lizenz
+      zh: 许可
+      hu: Licenc
+    text:
+      en: Repository created on Hugging Face on 3 December 2026; Qwen announced the release on 4 December.
+      de: Repository auf Hugging Face am 3. Dezember 2026 angelegt; Qwen kündigte die Veröffentlichung am 4. Dezember an.
+      zh: Hugging Face 仓库创建于 2026 年 12 月 3 日；Qwen 于 12 月 4 日宣布发布。
+      hu: A tárolót 2026. december 3-án hozták létre a Hugging Face-en; a Qwen december 4-én jelentette be a megjelenést.
+- id: machines-intro
+  type: section
+  anchor: machines
+  header:
+    en: Can my machine run it?
+    de: Läuft es auf meinem Rechner?
+    zh: 我的机器能运行吗？
+    hu: Elfut a gépemen?
+  text:
+    en: "The rule: what the runtime keeps in memory, plus room for the context and the operating system, must fit into the memory the model runs from. For most models that is the whole download. Qwen 4 keeps a large n-gram table that is only looked up, so llama.cpp can leave it on the SSD: the weights in memory are then smaller than the download."
+    de: "Die Regel: Was die Laufzeit im Speicher hält, plus Platz für den Kontext und das Betriebssystem, muss in den Speicher passen, aus dem das Modell läuft. Bei den meisten Modellen ist das der ganze Download. Qwen 4 hat eine große N-Gramm-Tabelle, die nur nachgeschlagen wird, daher kann llama.cpp sie auf der SSD lassen: Die Gewichte im Speicher sind dann kleiner als der Download."
+    zh: 规则：运行环境保留在内存中的部分，加上上下文和操作系统所需的空间，必须装进模型运行所用的内存。对大多数模型来说，这就是整个下载文件。Qwen 4 有一张只做查表的大型 n-gram 表，llama.cpp 可以把它留在 SSD 上，这时内存中的权重比下载文件小。
+    hu: "A szabály: amit a futtatókörnyezet a memóriában tart, plusz hely a kontextusnak és az operációs rendszernek, el kell, hogy férjen abban a memóriában, amelyből a modell fut. A legtöbb modellnél ez a teljes letöltés. A Qwen 4 nagy n-gram-táblát használ, amelyet csak kikeres, így a llama.cpp az SSD-n hagyhatja: a memóriában lévő súlyok ekkor kisebbek a letöltésnél."
+- id: machines
+  type: table
+  columns:
+  - en: Machine
+    de: Rechner
+    zh: 机器
+    hu: Gép
+  - en: Runs it?
+    de: Läuft es?
+    zh: 能运行吗？
+    hu: Elfut?
+  - en: Build and runtime
+    de: Build und Laufzeit
+    zh: 版本与运行环境
+    hu: Build és futtatókörnyezet
+  - en: Memory arithmetic
+    de: Speicherrechnung
+    zh: 内存计算
+    hu: Memóriaszámítás
+  rows:
+  - - en: Laptop, 32 GB
+      de: Laptop, 32 GB
+      zh: 笔记本，32 GB
+      hu: Laptop, 32 GB
+    - en: Yes, at 4 bits
+      de: Ja, mit 4 Bit
+      zh: 能（4 位）
+      hu: Igen, 4 biten
+    - en: UD-Q4_K_XL, llama.cpp
+      de: UD-Q4_K_XL, llama.cpp
+      zh: UD-Q4_K_XL，llama.cpp
+      hu: UD-Q4_K_XL, llama.cpp
+    - en: 24.7 of 32 GB, ≈ 7 GB for context and system
+      de: 24,7 von 32 GB, ≈ 7 GB für Kontext und System
+      zh: 32 GB 中占 24.7 GB，约 7 GB 留给上下文和系统
+      hu: 32 GB-ból 24,7 GB, kb. 7 GB a kontextusnak és a rendszernek
+  - - en: MacBook Pro, 128 GB
+      de: MacBook Pro, 128 GB
+      zh: MacBook Pro，128 GB
+      hu: MacBook Pro, 128 GB
+    - en: Yes, up to 8 bits
+      de: Ja, bis 8 Bit
+      zh: 能（最高 8 位）
+      hu: Igen, 8 bitig
+    - en: '4 bits: qwen4 (Ollama) or MLX; 8 bits: UD-Q8_K_XL (llama.cpp)'
+      de: '4 Bit: qwen4 (Ollama) oder MLX; 8 Bit: UD-Q8_K_XL (llama.cpp)'
+      zh: 4 位：qwen4（Ollama）或 MLX；8 位：UD-Q8_K_XL（llama.cpp）
+      hu: '4 bit: qwen4 (Ollama) vagy MLX; 8 bit: UD-Q8_K_XL (llama.cpp)'
+    - en: '8 bits: 40.5 GB in memory < 128 GB'
+      de: '8 Bit: 40,5 GB im Speicher < 128 GB'
+      zh: 8 位：内存中 40.5 GB < 128 GB
+      hu: '8 bit: 40,5 GB a memóriában < 128 GB'
+  - - en: Mac Studio, 256 GB
+      de: Mac Studio, 256 GB
+      zh: Mac Studio，256 GB
+      hu: Mac Studio, 256 GB
+    - en: Yes, up to BF16
+      de: Ja, bis BF16
+      zh: 能（最高 BF16）
+      hu: Igen, BF16-ig
+    - en: qwen4:35b-a3b-bf16, Ollama
+      de: qwen4:35b-a3b-bf16, Ollama
+      zh: qwen4:35b-a3b-bf16，Ollama
+      hu: qwen4:35b-a3b-bf16, Ollama
+    - en: 114 GB download < 256 GB
+      de: 114 GB Download < 256 GB
+      zh: 下载 114 GB < 256 GB
+      hu: 114 GB letöltés < 256 GB
+  - - en: One DGX Spark, 128 GB
+      de: Ein DGX Spark, 128 GB
+      zh: 一台 DGX Spark，128 GB
+      hu: Egy DGX Spark, 128 GB
+    - en: Yes, up to 8 bits
+      de: Ja, bis 8 Bit
+      zh: 能（最高 8 位）
+      hu: Igen, 8 bitig
+    - en: '4 bits: qwen4 (Ollama); 8 bits: UD-Q8_K_XL (llama.cpp)'
+      de: '4 Bit: qwen4 (Ollama); 8 Bit: UD-Q8_K_XL (llama.cpp)'
+      zh: 4 位：qwen4（Ollama）；8 位：UD-Q8_K_XL（llama.cpp）
+      hu: '4 bit: qwen4 (Ollama); 8 bit: UD-Q8_K_XL (llama.cpp)'
+    - en: '8 bits: 40.5 GB in memory < 128 GB'
+      de: '8 Bit: 40,5 GB im Speicher < 128 GB'
+      zh: 8 位：内存中 40.5 GB < 128 GB
+      hu: '8 bit: 40,5 GB a memóriában < 128 GB'
+  - - en: PC with one 24 GB card
+      de: PC mit einer 24-GB-Karte
+      zh: 配一张 24 GB 显卡的 PC
+      hu: PC egy 24 GB-os kártyával
+    - en: Yes, at 4 bits
+      de: Ja, mit 4 Bit
+      zh: 能（4 位）
+      hu: Igen, 4 biten
+    - en: UD-IQ4_XS, llama.cpp
+      de: UD-IQ4_XS, llama.cpp
+      zh: UD-IQ4_XS，llama.cpp
+      hu: UD-IQ4_XS, llama.cpp
+    - en: 20.5 GB on a 24 GB card
+      de: 20,5 GB auf einer 24-GB-Karte
+      zh: 24 GB 显卡上占用 20.5 GB
+      hu: 24 GB-os kártyán 20,5 GB
+- id: machines-link
+  type: text
+  html:
+    en: "<p><strong>How to read the last column.</strong> With llama.cpp, Unsloth’s files keep the n-gram table on the SSD (11.5 GB in the 4-bit builds, 21.8 GB in UD-Q8_K_XL): UD-Q4_K_XL downloads 36.2 GB and holds 24.7 GB in memory, UD-IQ4_XS downloads 32.0 GB and holds 20.5 GB, UD-Q8_K_XL downloads 62.3 GB and holds 40.5 GB (Unsloth’s estimate for 8 bits: 41 GB). Ollama’s qwen4 is a 4-bit build: 35.9 GB on a Mac with an M chip; Ollama lists 36 to 37 GB. Measured in the lab on a MacBook Pro with M1 Max and 64 GB at a 16,384-token context: Ollama’s Mac build (35.9 GB download) held 24.8 to 25.8 GB in memory and its processes peaked at about 29 GB; llama.cpp with UD-Q4_K_XL projected 23,565 MiB of device memory with the 11.5 GB n-gram table left on disk. On a 32 GB laptop Ollama’s build would leave very little, and the lab has not tried it; neither was a 32 GB laptop tried with llama.cpp, an IDE, a browser or a longer context. On a 24 GB card the rest of the 24 GB holds the context and the runtime’s buffers. The Mac Pro 5,1 with an RTX 3090 is such a PC under Linux; its Xeon processors predate AVX, and whether the runtimes use the card on them is not documented; the lab has not tried it. The machines in detail are on the hardware page.</p>"
+    de: "<p><strong>So lesen Sie die letzte Spalte.</strong> Mit llama.cpp lassen die Dateien von Unsloth die N-Gramm-Tabelle auf der SSD (11,5 GB in den 4-Bit-Builds, 21,8 GB in UD-Q8_K_XL): UD-Q4_K_XL lädt 36,2 GB herunter und hält 24,7 GB im Speicher, UD-IQ4_XS lädt 32,0 GB und hält 20,5 GB, UD-Q8_K_XL lädt 62,3 GB und hält 40,5 GB (Unsloths Schätzung für 8 Bit: 41 GB). Ollamas qwen4 ist ein 4-Bit-Build: 35,9 GB auf einem Mac mit M-Chip; Ollama nennt 36 bis 37 GB. Im Labor gemessen auf einem MacBook Pro mit M1 Max und 64 GB bei einem Kontext von 16.384 Tokens: Ollamas Mac-Build (35,9 GB Download) belegte 24,8 bis 25,8 GB Speicher, und seine Prozesse erreichten höchstens etwa 29 GB; llama.cpp mit UD-Q4_K_XL plante 23.565 MiB Gerätespeicher ein, die N-Gramm-Tabelle mit 11,5 GB blieb auf der Platte. Auf einem Laptop mit 32 GB ließe Ollamas Build sehr wenig übrig, und das Labor hat es nicht ausprobiert; ebenso wenig wurde ein Laptop mit 32 GB mit llama.cpp, einer IDE, einem Browser oder einem längeren Kontext ausprobiert. Auf einer 24-GB-Karte hält der Rest der 24 GB den Kontext und die Puffer der Laufzeit. Der Mac Pro 5,1 mit RTX 3090 ist unter Linux ein solcher PC; seine Xeon-Prozessoren sind älter als AVX, und ob die Laufzeiten darauf die Karte nutzen, ist nicht dokumentiert; das Labor hat es nicht ausprobiert. Die Rechner im Detail stehen auf der Hardware-Seite.</p>"
+    zh: "<p><strong>如何看最后一列。</strong>使用 llama.cpp 时，Unsloth 的文件把 n-gram 表留在 SSD 上（4 位版本中为 11.5 GB，UD-Q8_K_XL 中为 21.8 GB）：UD-Q4_K_XL 下载 36.2 GB，内存中占 24.7 GB；UD-IQ4_XS 下载 32.0 GB，内存中占 20.5 GB；UD-Q8_K_XL 下载 62.3 GB，内存中占 40.5 GB（Unsloth 对 8 位的估算：41 GB）。Ollama 的 qwen4 是 4 位版本：在配备 M 芯片的 Mac 上为 35.9 GB；Ollama 标注为 36 至 37 GB。本实验室在一台 M1 Max、64 GB 的 MacBook Pro 上以 16,384 token 的上下文实测：Ollama 的 Mac 版本（下载 35.9 GB）在内存中占用 24.8 至 25.8 GB，其进程峰值约 29 GB；llama.cpp 运行 UD-Q4_K_XL 时预计使用 23,565 MiB 设备内存，11.5 GB 的 n-gram 表留在磁盘上。在 32 GB 的笔记本上，Ollama 的版本只会剩下很少的空间，本实验室没有尝试过；同样也没有在 32 GB 笔记本上尝试过 llama.cpp 加 IDE、浏览器或更长的上下文。在 24 GB 显卡上，24 GB 中剩余的部分用于上下文和运行环境的缓冲区。配 RTX 3090 的 Mac Pro 5,1 在 Linux 下就是这样一台 PC；它的 Xeon 处理器早于 AVX，运行环境能否在其上使用显卡没有文档说明，本实验室也没有尝试过。各台机器的详细信息见硬件页面。</p>"
+    hu: "<p><strong>Hogyan olvassa az utolsó oszlopot.</strong> llama.cpp-vel az Unsloth fájljai az n-gram-táblát az SSD-n hagyják (a 4 bites buildekben 11,5 GB, az UD-Q8_K_XL-ben 21,8 GB): az UD-Q4_K_XL 36,2 GB-ot tölt le és 24,7 GB-ot tart a memóriában, az UD-IQ4_XS 32,0 GB-ot tölt le és 20,5 GB-ot tart, az UD-Q8_K_XL 62,3 GB-ot tölt le és 40,5 GB-ot tart (az Unsloth becslése 8 bitre: 41 GB). Az Ollama qwen4-e 4 bites build: M chipes Macen 35,9 GB; az Ollama 36–37 GB-ot ad meg. A laborban mérve egy M1 Max-os, 64 GB-os MacBook Prón, 16 384 tokenes kontextussal: az Ollama Mac-buildje (35,9 GB letöltés) 24,8–25,8 GB memóriát foglalt, és folyamatai legfeljebb kb. 29 GB-ot értek el; a llama.cpp az UD-Q4_K_XL builddel 23 565 MiB eszközmemóriát tervezett be, a 11,5 GB-os n-gram-tábla a lemezen maradt. Egy 32 GB-os laptopon az Ollama buildje nagyon kevés helyet hagyna, és a labor nem próbálta ki; azt sem próbáltuk ki, hogy egy 32 GB-os laptop llama.cpp mellett egy IDE-t, egy böngészőt vagy hosszabb kontextust is elbír-e. Egy 24 GB-os kártyán a 24 GB maradéka a kontextusé és a futtatókörnyezet puffereié. A RTX 3090-es Mac Pro 5,1 Linux alatt ilyen PC; Xeon processzorai régebbiek az AVX-nél, és hogy a futtatókörnyezetek használják-e rajta a kártyát, nincs dokumentálva; a labor nem próbálta ki. A gépek részletesen a hardveroldalon.</p>"
+  link: "@page:hardware"
+  link_text:
+    en: Hardware for local models
+    de: Hardware für lokale Modelle
+    zh: 运行本地模型的硬件
+    hu: Hardver helyi modellekhez
+  space: joined
+- id: install-note
+  type: callout
+  variant: note
+  html:
+    en: "<p><strong>How these steps came about.</strong> They follow the documentation as it stood on 5 December 2026: Ollama’s documentation and model page, llama.cpp’s install guide and Unsloth’s guide. The lab ran the Ollama and llama.cpp commands of the macOS steps on a MacBook Pro with M1 Max and 64 GB, a fifth machine and not one of the hardware page’s four. Both tools were installed with Homebrew; the download, the chat and the server command worked as written, and step 4 says what the lab added. The removal steps and the Windows, Linux and DGX Spark steps have not been run. Each system has two ways: Ollama, the short one, and llama.cpp, where you choose the build.</p>"
+    de: "<p><strong>Wie diese Schritte entstanden sind.</strong> Sie folgen der Dokumentation mit Stand 5. Dezember 2026: der Dokumentation und Modellseite von Ollama, der Installationsanleitung von llama.cpp und der Anleitung von Unsloth. Das Labor hat die Befehle für Ollama und llama.cpp aus den macOS-Schritten auf einem MacBook Pro mit M1 Max und 64 GB ausgeführt, einem fünften Rechner und keinem der vier der Hardware-Seite. Beide Werkzeuge wurden mit Homebrew installiert; Download, Chat und Serverbefehl funktionierten wie beschrieben, und Schritt 4 nennt, was das Labor ergänzt hat. Die Schritte zum Entfernen und die Schritte für Windows, Linux und DGX Spark wurden nicht ausgeführt. Jedes System hat zwei Wege: Ollama, den kurzen, und llama.cpp, bei dem Sie den Build wählen.</p>"
+    zh: "<p><strong>这些步骤的来历。</strong>它们依据 2026 年 12 月 5 日的文档：Ollama 的文档和模型页、llama.cpp 的安装指南以及 Unsloth 的指南。本实验室在一台 M1 Max、64 GB 的 MacBook Pro 上执行了 macOS 步骤中的 Ollama 和 llama.cpp 命令；这是第五台机器，不属于硬件页的四台。两个工具都是用 Homebrew 安装的；下载、聊天和服务器命令按所写方式运行成功，第 4 步注明了本实验室添加的内容。删除步骤以及 Windows、Linux 和 DGX Spark 的步骤没有执行过。每个系统都有两种方式：较短的 Ollama，以及可自选版本的 llama.cpp。</p>"
+    hu: "<p><strong>Honnan származnak ezek a lépések.</strong> A 2026. december 5-i dokumentációt követik: az Ollama dokumentációját és modelloldalát, a llama.cpp telepítési útmutatóját és az Unsloth útmutatóját. A labor a macOS-lépések Ollama- és llama.cpp-parancsait egy M1 Max-os, 64 GB-os MacBook Prón futtatta, amely ötödik gép, nem a hardveroldal négy gépének egyike. Mindkét eszközt Homebrew-val telepítettük; a letöltés, a csevegés és a szerverparancs a leírtak szerint működött, a 4. lépés megnevezi, mit tett hozzá a labor. Az eltávolítási lépéseket és a Windows-, Linux- és DGX Spark-lépéseket nem futtattuk. Minden rendszeren két út van: a rövidebb Ollama és a llama.cpp, ahol Ön választja a buildet.</p>"
+- id: macos-intro
+  type: section
+  anchor: install-macos
+  header:
+    en: Install on macOS
+    de: Installation unter macOS
+    zh: 在 macOS 上安装
+    hu: Telepítés macOS-re
+- id: macos-steps
+  type: steps
+  anchor: macos-step
+  items:
+  - title:
+      en: Check the Mac
+      de: Den Mac prüfen
+      zh: 检查 Mac
+      hu: A Mac ellenőrzése
+    text:
+      en: |-
+        <p>Ollama needs macOS 14 Sonoma or newer and runs on the GPU of an Apple M chip; on Intel Macs it uses the CPU only. Keep about 36 GB free for the model with Ollama, or 37 GB for llama.cpp’s build with its vision file, plus space for Ollama itself.</p><pre><code>sw_vers -productVersion
+        df -h ~</code></pre>
+      de: |-
+        <p>Ollama braucht macOS 14 Sonoma oder neuer und rechnet auf der GPU eines Apple-M-Chips; auf Intel-Macs nur auf der CPU. Halten Sie etwa 36 GB für das Modell mit Ollama frei, oder 37 GB für den Build von llama.cpp mit seiner Bilddatei, dazu Platz für Ollama selbst.</p><pre><code>sw_vers -productVersion
+        df -h ~</code></pre>
+      zh: |-
+        <p>Ollama 需要 macOS 14 Sonoma 或更新版本，在 Apple M 系列芯片上使用 GPU 运算；在 Intel Mac 上只用 CPU。使用 Ollama 时请为模型留出约 36 GB 空间，使用 llama.cpp 的版本及其视觉文件时留出 37 GB，另加 Ollama 本身所需的空间。</p><pre><code>sw_vers -productVersion
+        df -h ~</code></pre>
+      hu: |-
+        <p>Az Ollamához macOS 14 Sonoma vagy újabb kell, és Apple M chipen a GPU-n számol; Intel-alapú Macen csak a CPU-n. Hagyjon kb. 36 GB-ot szabadon a modellnek Ollamával, vagy 37 GB-ot a llama.cpp buildjének a képfeldolgozó fájljával, plusz helyet magának az Ollamának.</p><pre><code>sw_vers -productVersion
+        df -h ~</code></pre>
+  - title:
+      en: Install Ollama 0.40.21 or later
+      de: Ollama 0.40.21 oder neuer installieren
+      zh: 安装 Ollama 0.40.21 或更新版本
+      hu: Az Ollama 0.40.21-es vagy újabb verziójának telepítése
+    text:
+      en: |-
+        <p>Release 0.40.21 of 4 December 2026 is the first that runs Qwen 4; <code>ollama show qwen4</code> prints “requires 0.40.21”. The command is the one on Ollama’s download page; the alternative is the ollama.dmg from the same page, dragged into Applications. The lab used Homebrew instead (<code>brew install ollama</code>).</p><pre><code>curl -fsSL https://ollama.com/install.sh | sh
+        ollama --version</code></pre>
+      de: |-
+        <p>Release 0.40.21 vom 4. Dezember 2026 ist das erste, das Qwen 4 betreibt; <code>ollama show qwen4</code> gibt „requires 0.40.21“ aus. Der Befehl ist der von Ollamas Download-Seite; die Alternative ist die ollama.dmg von derselben Seite, in den Programme-Ordner gezogen. Das Labor nutzte stattdessen Homebrew (<code>brew install ollama</code>).</p><pre><code>curl -fsSL https://ollama.com/install.sh | sh
+        ollama --version</code></pre>
+      zh: |-
+        <p>2026 年 12 月 4 日发布的 0.40.21 是第一个能运行 Qwen 4 的版本；<code>ollama show qwen4</code> 会显示 “requires 0.40.21”。命令取自 Ollama 下载页；也可从同一页面下载 ollama.dmg 并拖入“应用程序”文件夹。本实验室改用了 Homebrew（<code>brew install ollama</code>）。</p><pre><code>curl -fsSL https://ollama.com/install.sh | sh
+        ollama --version</code></pre>
+      hu: |-
+        <p>A 2026. december 4-i 0.40.21 az első kiadás, amely futtatja a Qwen 4-et; az <code>ollama show qwen4</code> kiírja: „requires 0.40.21”. A parancs az Ollama letöltési oldaláé; a másik lehetőség ugyanonnan az ollama.dmg, amelyet az Alkalmazások mappába húz. A labor helyette Homebrew-t használt (<code>brew install ollama</code>).</p><pre><code>curl -fsSL https://ollama.com/install.sh | sh
+        ollama --version</code></pre>
+  - title:
+      en: Download and run the model
+      de: Das Modell herunterladen und starten
+      zh: 下载并运行模型
+      hu: A modell letöltése és indítása
+    text:
+      en: <p>On a Mac with an M chip the first call downloads 35.9 GB, Ollama’s MLX build, and opens a chat in the terminal; in this lab that took 13 minutes at about 45 MB/s. The same command works on every system; elsewhere Ollama may choose another build, and its tags page lists 36 to 37 GB. Ollama already uses the thinking-mode settings of the model card. Then ask the first question under <a href="t3://page?uid=current#use">Use it</a>.</p><pre><code>ollama run qwen4</code></pre>
+      de: <p>Auf einem Mac mit M-Chip lädt der erste Aufruf 35,9 GB herunter, Ollamas MLX-Build, und öffnet einen Chat im Terminal; in diesem Labor dauerte das 13 Minuten bei etwa 45 MB/s. Derselbe Befehl gilt auf jedem System; anderswo kann Ollama einen anderen Build wählen, und seine Tag-Seite nennt 36 bis 37 GB. Ollama nutzt bereits die Einstellungen der Model Card für den Denkmodus. Stellen Sie dann die erste Frage unter <a href="t3://page?uid=current#use">Nutzen</a>.</p><pre><code>ollama run qwen4</code></pre>
+      zh: <p>在配备 M 芯片的 Mac 上，首次运行会下载 35.9 GB 的 Ollama MLX 版本，并在终端中打开聊天；在本实验室中以约 45 MB/s 用时 13 分钟。同一条命令适用于所有系统；在其他系统上 Ollama 可能选择另一个版本，其标签页标注为 36 至 37 GB。Ollama 已默认使用模型卡中思考模式的参数。然后按<a href="t3://page?uid=current#use">使用</a>中的说明提出第一个问题。</p><pre><code>ollama run qwen4</code></pre>
+      hu: <p>M chipes Macen az első hívás 35,9 GB-ot tölt le, az Ollama MLX-buildjét, és csevegést nyit a terminálban; ebben a laborban ez 13 percig tartott kb. 45 MB/s mellett. Ugyanez a parancs minden rendszeren működik; máshol az Ollama más buildet választhat, és a címkeoldala 36–37 GB-ot ad meg. Az Ollama már a modellkártya gondolkodó módjának beállításait használja. Ezután tegye fel az első kérdést a <a href="t3://page?uid=current#use">Használat</a> rész szerint.</p><pre><code>ollama run qwen4</code></pre>
+  - title:
+      en: Or llama.cpp with a chosen build
+      de: Oder llama.cpp mit einem gewählten Build
+      zh: 或者用 llama.cpp 运行自选版本
+      hu: Vagy llama.cpp egy választott builddel
+    text:
+      en: |-
+        <p>Qwen 4 support was merged into llama.cpp on 3 December 2026 (pull request 33626) and is part of v1.1.1 of 4 December; v1.1.0 does not have it. Homebrew installs v1.1.1. The server command is Unsloth’s for the thinking mode: it downloads the 4-bit build (36.2 GB) and its vision file and leaves the n-gram table on the SSD. Unsloth’s guide runs it from a self-built folder (./llama.cpp/llama-server); with Homebrew the command is on your path. In the lab the command worked as written, with <code>-c 16384</code> and a port of our choice added; <code>-hf</code> also downloaded the 0.9 GB vision file (mmproj-BF16.gguf).</p><pre><code>brew install llama.cpp
+        llama-server --version
+        llama-server \
+            -hf unsloth/Qwen4-35B-A3B-GGUF:UD-Q4_K_XL \
+            --load-mode mmap --lazy-mode on -ot per_layer_token_embd=CPU \
+            --temp 1.0 --top-p 0.95 --top-k 20 --min-p 0.0</code></pre>
+      de: |-
+        <p>Die Unterstützung für Qwen 4 kam am 3. Dezember 2026 in llama.cpp (Pull Request 33626) und ist Teil von v1.1.1 vom 4. Dezember; v1.1.0 hat sie nicht. Homebrew installiert v1.1.1. Der Serverbefehl ist der von Unsloth für den Denkmodus: Er lädt den 4-Bit-Build (36,2 GB) und seine Bilddatei herunter und lässt die N-Gramm-Tabelle auf der SSD. Unsloths Anleitung startet ihn aus einem selbst gebauten Ordner (./llama.cpp/llama-server); mit Homebrew liegt der Befehl im Suchpfad. Im Labor funktionierte der Befehl wie beschrieben, ergänzt um <code>-c 16384</code> und einen selbst gewählten Port; <code>-hf</code> lud auch die Bilddatei mit 0,9 GB (mmproj-BF16.gguf).</p><pre><code>brew install llama.cpp
+        llama-server --version
+        llama-server \
+            -hf unsloth/Qwen4-35B-A3B-GGUF:UD-Q4_K_XL \
+            --load-mode mmap --lazy-mode on -ot per_layer_token_embd=CPU \
+            --temp 1.0 --top-p 0.95 --top-k 20 --min-p 0.0</code></pre>
+      zh: |-
+        <p>Qwen 4 支持于 2026 年 12 月 3 日合并进 llama.cpp（pull request 33626），包含在 12 月 4 日的 v1.1.1 中；v1.1.0 没有。Homebrew 安装的是 v1.1.1。服务器命令是 Unsloth 针对思考模式给出的：它会下载 4 位版本（36.2 GB）及其视觉文件，并把 n-gram 表留在 SSD 上。Unsloth 指南从自行编译的文件夹运行（./llama.cpp/llama-server）；用 Homebrew 安装时命令已在路径中。在本实验室中该命令按所写方式运行成功（另加了 <code>-c 16384</code> 和一个自选端口）；<code>-hf</code> 还下载了 0.9 GB 的视觉文件（mmproj-BF16.gguf）。</p><pre><code>brew install llama.cpp
+        llama-server --version
+        llama-server \
+            -hf unsloth/Qwen4-35B-A3B-GGUF:UD-Q4_K_XL \
+            --load-mode mmap --lazy-mode on -ot per_layer_token_embd=CPU \
+            --temp 1.0 --top-p 0.95 --top-k 20 --min-p 0.0</code></pre>
+      hu: |-
+        <p>A Qwen 4 támogatása 2026. december 3-án került a llama.cpp-be (33626-os pull request), és része a december 4-i v1.1.1-nek; a v1.1.0-ban nincs benne. A Homebrew a v1.1.1-et telepíti. A szerverparancs az Unsloth gondolkodó módhoz adott parancsa: letölti a 4 bites buildet (36,2 GB) és a képfeldolgozó fájlját, az n-gram-táblát pedig az SSD-n hagyja. Az Unsloth útmutatója saját fordítású mappából indítja (./llama.cpp/llama-server); Homebrew-val a parancs az elérési úton van. A laborban a parancs a leírtak szerint működött, <code>-c 16384</code> és egy általunk választott port hozzáadásával; a <code>-hf</code> a 0,9 GB-os képfeldolgozó fájlt (mmproj-BF16.gguf) is letöltötte.</p><pre><code>brew install llama.cpp
+        llama-server --version
+        llama-server \
+            -hf unsloth/Qwen4-35B-A3B-GGUF:UD-Q4_K_XL \
+            --load-mode mmap --lazy-mode on -ot per_layer_token_embd=CPU \
+            --temp 1.0 --top-p 0.95 --top-k 20 --min-p 0.0</code></pre>
+  - title:
+      en: Remove it again
+      de: Wieder entfernen
+      zh: 再次删除
+      hu: Eltávolítás
+    text:
+      en: |-
+        <p>Remove the model, then, if you want, Ollama itself as its documentation lists it, llama.cpp and the downloaded GGUF files. Ollama’s documentation prints the two quoted lines with the tilde inside the quotes, where the shell does not expand it; we use $HOME. If you installed Ollama with Homebrew, remove it with <code>brew uninstall ollama</code> instead of the two <code>sudo rm</code> lines.</p><pre><code>ollama rm qwen4
+        sudo rm -rf /Applications/Ollama.app
+        sudo rm /usr/local/bin/ollama
+        rm -rf "$HOME/Library/Application Support/Ollama"
+        rm -rf "$HOME/Library/Saved Application State/com.electron.ollama.savedState"
+        rm -rf ~/Library/Caches/com.electron.ollama/
+        rm -rf ~/Library/Caches/ollama
+        rm -rf ~/Library/WebKit/com.electron.ollama
+        rm -rf ~/.ollama
+        brew uninstall llama.cpp
+        rm -rf ~/.cache/huggingface/hub/models--unsloth--Qwen4-35B-A3B-GGUF</code></pre>
+      de: |-
+        <p>Entfernen Sie das Modell, dann, wenn Sie möchten, Ollama selbst, wie es seine Dokumentation auflistet, llama.cpp und die heruntergeladenen GGUF-Dateien. Ollamas Dokumentation druckt die beiden Zeilen in Anführungszeichen mit der Tilde innerhalb der Anführungszeichen, wo die Shell sie nicht auflöst; wir nutzen $HOME. Haben Sie Ollama mit Homebrew installiert, entfernen Sie es mit <code>brew uninstall ollama</code> statt mit den beiden <code>sudo rm</code>-Zeilen.</p><pre><code>ollama rm qwen4
+        sudo rm -rf /Applications/Ollama.app
+        sudo rm /usr/local/bin/ollama
+        rm -rf "$HOME/Library/Application Support/Ollama"
+        rm -rf "$HOME/Library/Saved Application State/com.electron.ollama.savedState"
+        rm -rf ~/Library/Caches/com.electron.ollama/
+        rm -rf ~/Library/Caches/ollama
+        rm -rf ~/Library/WebKit/com.electron.ollama
+        rm -rf ~/.ollama
+        brew uninstall llama.cpp
+        rm -rf ~/.cache/huggingface/hub/models--unsloth--Qwen4-35B-A3B-GGUF</code></pre>
+      zh: |-
+        <p>先删除模型；如有需要，再按 Ollama 文档列出的方式删除 Ollama 本身，以及 llama.cpp 和已下载的 GGUF 文件。Ollama 文档中带引号的两行把波浪号 ~ 写在引号内，shell 不会展开它；我们改用 $HOME。如果您是用 Homebrew 安装的 Ollama，请用 <code>brew uninstall ollama</code> 卸载，而不是那两行 <code>sudo rm</code>。</p><pre><code>ollama rm qwen4
+        sudo rm -rf /Applications/Ollama.app
+        sudo rm /usr/local/bin/ollama
+        rm -rf "$HOME/Library/Application Support/Ollama"
+        rm -rf "$HOME/Library/Saved Application State/com.electron.ollama.savedState"
+        rm -rf ~/Library/Caches/com.electron.ollama/
+        rm -rf ~/Library/Caches/ollama
+        rm -rf ~/Library/WebKit/com.electron.ollama
+        rm -rf ~/.ollama
+        brew uninstall llama.cpp
+        rm -rf ~/.cache/huggingface/hub/models--unsloth--Qwen4-35B-A3B-GGUF</code></pre>
+      hu: |-
+        <p>Törölje a modellt, majd ha szeretné, magát az Ollamát a dokumentációja szerint, a llama.cpp-t és a letöltött GGUF-fájlokat. Az Ollama dokumentációja a két idézőjeles sorban az idézőjelen belül írja a hullámvonalat (~), ahol a shell nem fejti ki; mi a $HOME-ot használjuk. Ha Homebrew-val telepítette az Ollamát, a két <code>sudo rm</code> sor helyett a <code>brew uninstall ollama</code> paranccsal távolítsa el.</p><pre><code>ollama rm qwen4
+        sudo rm -rf /Applications/Ollama.app
+        sudo rm /usr/local/bin/ollama
+        rm -rf "$HOME/Library/Application Support/Ollama"
+        rm -rf "$HOME/Library/Saved Application State/com.electron.ollama.savedState"
+        rm -rf ~/Library/Caches/com.electron.ollama/
+        rm -rf ~/Library/Caches/ollama
+        rm -rf ~/Library/WebKit/com.electron.ollama
+        rm -rf ~/.ollama
+        brew uninstall llama.cpp
+        rm -rf ~/.cache/huggingface/hub/models--unsloth--Qwen4-35B-A3B-GGUF</code></pre>
+  text:
+    en: <p>The steps of this route:</p><ol><li><a href="t3://page?uid=current#macos-step-1">Check the Mac</a></li><li><a href="t3://page?uid=current#macos-step-2">Install Ollama 0.40.21 or later</a></li><li><a href="t3://page?uid=current#macos-step-3">Download and run the model</a></li><li><a href="t3://page?uid=current#macos-step-4">Or llama.cpp with a chosen build</a></li><li><a href="t3://page?uid=current#macos-step-5">Remove it again</a></li></ol>
+    de: <p>Die Schritte dieses Wegs:</p><ol><li><a href="t3://page?uid=current#macos-step-1">Den Mac prüfen</a></li><li><a href="t3://page?uid=current#macos-step-2">Ollama 0.40.21 oder neuer installieren</a></li><li><a href="t3://page?uid=current#macos-step-3">Das Modell herunterladen und starten</a></li><li><a href="t3://page?uid=current#macos-step-4">Oder llama.cpp mit einem gewählten Build</a></li><li><a href="t3://page?uid=current#macos-step-5">Wieder entfernen</a></li></ol>
+    zh: <p>此方式的步骤：</p><ol><li><a href="t3://page?uid=current#macos-step-1">检查 Mac</a></li><li><a href="t3://page?uid=current#macos-step-2">安装 Ollama 0.40.21 或更新版本</a></li><li><a href="t3://page?uid=current#macos-step-3">下载并运行模型</a></li><li><a href="t3://page?uid=current#macos-step-4">或者用 llama.cpp 运行自选版本</a></li><li><a href="t3://page?uid=current#macos-step-5">再次删除</a></li></ol>
+    hu: <p>Az út lépései:</p><ol><li><a href="t3://page?uid=current#macos-step-1">A Mac ellenőrzése</a></li><li><a href="t3://page?uid=current#macos-step-2">Az Ollama 0.40.21-es vagy újabb verziójának telepítése</a></li><li><a href="t3://page?uid=current#macos-step-3">A modell letöltése és indítása</a></li><li><a href="t3://page?uid=current#macos-step-4">Vagy llama.cpp egy választott builddel</a></li><li><a href="t3://page?uid=current#macos-step-5">Eltávolítás</a></li></ol>
+- id: windows-intro
+  type: section
+  anchor: install-windows
+  header:
+    en: Install on Windows
+    de: Installation unter Windows
+    zh: 在 Windows 上安装
+    hu: Telepítés Windowsra
+- id: windows-steps
+  type: steps
+  anchor: windows-step
+  items:
+  - title:
+      en: Check the PC
+      de: Den PC prüfen
+      zh: 检查 PC
+      hu: A PC ellenőrzése
+    text:
+      en: "<p>Ollama needs Windows 10 22H2 or newer, Home or Pro, and with an NVIDIA card driver 551.61 or newer. It needs at least 4 GB for itself and 36 to 37 GB for the model. <code>nvidia-smi</code> shows the driver version and the card’s memory.</p><pre><code>nvidia-smi</code></pre>"
+      de: "<p>Ollama braucht Windows 10 22H2 oder neuer, Home oder Pro, und bei einer NVIDIA-Karte den Treiber 551.61 oder neuer. Es braucht mindestens 4 GB für sich und 36 bis 37 GB für das Modell. <code>nvidia-smi</code> zeigt die Treiberversion und den Speicher der Karte.</p><pre><code>nvidia-smi</code></pre>"
+      zh: "<p>Ollama 需要 Windows 10 22H2 或更新版本（家庭版或专业版），使用 NVIDIA 显卡时需要 551.61 或更新的驱动。它本身至少需要 4 GB，模型需要 36 至 37 GB。<code>nvidia-smi</code> 会显示驱动版本和显存。</p><pre><code>nvidia-smi</code></pre>"
+      hu: "<p>Az Ollamához Windows 10 22H2 vagy újabb (Home vagy Pro) kell, NVIDIA-kártyánál 551.61-es vagy újabb meghajtó. Magának legalább 4 GB, a modellnek 36–37 GB kell. Az <code>nvidia-smi</code> megmutatja a meghajtó verzióját és a kártya memóriáját.</p><pre><code>nvidia-smi</code></pre>"
+  - title:
+      en: Install Ollama 0.40.21 or later
+      de: Ollama 0.40.21 oder neuer installieren
+      zh: 安装 Ollama 0.40.21 或更新版本
+      hu: Az Ollama 0.40.21-es vagy újabb verziójának telepítése
+    text:
+      en: |-
+        <p>In PowerShell, as on Ollama’s download page; the installer OllamaSetup.exe from the same page does the same. It installs into your user folder without administrator rights and then runs in the background.</p><pre><code>irm https://ollama.com/install.ps1 | iex
+        ollama --version</code></pre>
+      de: |-
+        <p>In PowerShell, wie auf Ollamas Download-Seite; der Installer OllamaSetup.exe von derselben Seite tut dasselbe. Er installiert ohne Administratorrechte in Ihren Benutzerordner und läuft dann im Hintergrund.</p><pre><code>irm https://ollama.com/install.ps1 | iex
+        ollama --version</code></pre>
+      zh: |-
+        <p>按 Ollama 下载页在 PowerShell 中运行；同一页面的安装程序 OllamaSetup.exe 作用相同。它无需管理员权限，安装在您的用户目录中，之后在后台运行。</p><pre><code>irm https://ollama.com/install.ps1 | iex
+        ollama --version</code></pre>
+      hu: |-
+        <p>PowerShellben, az Ollama letöltési oldala szerint; ugyanonnan az OllamaSetup.exe telepítő ugyanezt teszi. Rendszergazdai jog nélkül a felhasználói mappájába települ, majd a háttérben fut.</p><pre><code>irm https://ollama.com/install.ps1 | iex
+        ollama --version</code></pre>
+  - title:
+      en: Download and run the model
+      de: Das Modell herunterladen und starten
+      zh: 下载并运行模型
+      hu: A modell letöltése és indítása
+    text:
+      en: <p>The first call downloads 36 to 37 GB (Ollama picks the build for the system) and opens a chat. If the progress bar shows empty squares, Ollama’s documentation advises another terminal font. Then ask the first question under <a href="t3://page?uid=current#use">Use it</a>.</p><pre><code>ollama run qwen4</code></pre>
+      de: <p>Der erste Aufruf lädt 36 bis 37 GB herunter (Ollama wählt den Build für das System) und öffnet einen Chat. Zeigt der Fortschrittsbalken leere Kästchen, rät Ollamas Dokumentation zu einer anderen Terminal-Schrift. Stellen Sie dann die erste Frage unter <a href="t3://page?uid=current#use">Nutzen</a>.</p><pre><code>ollama run qwen4</code></pre>
+      zh: <p>首次运行会下载 36 至 37 GB（Ollama 会为系统选择版本）并打开聊天。如果进度条显示为空白方块，Ollama 文档建议更换终端字体。然后按<a href="t3://page?uid=current#use">使用</a>中的说明提出第一个问题。</p><pre><code>ollama run qwen4</code></pre>
+      hu: <p>Az első hívás 36–37 GB-ot tölt le (az Ollama a rendszerhez választja a buildet), és csevegést nyit. Ha a folyamatjelző üres négyzeteket mutat, az Ollama dokumentációja másik terminálbetűtípust javasol. Ezután tegye fel az első kérdést a <a href="t3://page?uid=current#use">Használat</a> rész szerint.</p><pre><code>ollama run qwen4</code></pre>
+  - title:
+      en: Or llama.cpp with a chosen build
+      de: Oder llama.cpp mit einem gewählten Build
+      zh: 或者用 llama.cpp 运行自选版本
+      hu: Vagy llama.cpp egy választott builddel
+    text:
+      en: |-
+        <p>winget installs llama.cpp and follows its releases; its package carries build numbers, so check with <code>llama-server --version</code> that it is 1.1.1 (build 12977) or later. Unsloth’s server command is written for a Unix shell with line breaks; here it is on one line for PowerShell, with the same flags. On a 24 GB card, Unsloth advises the build UD-IQ4_XS instead of UD-Q4_K_XL.</p><pre><code>winget install llama.cpp
+        llama-server --version
+        llama-server -hf unsloth/Qwen4-35B-A3B-GGUF:UD-Q4_K_XL --load-mode mmap --lazy-mode on -ot per_layer_token_embd=CPU --temp 1.0 --top-p 0.95 --top-k 20 --min-p 0.0</code></pre>
+      de: |-
+        <p>winget installiert llama.cpp und folgt dessen Releases; sein Paket trägt Build-Nummern, prüfen Sie also mit <code>llama-server --version</code>, dass es 1.1.1 (Build 12977) oder neuer ist. Unsloths Serverbefehl ist für eine Unix-Shell mit Zeilenumbrüchen geschrieben; hier steht er für PowerShell in einer Zeile, mit denselben Optionen. Auf einer 24-GB-Karte rät Unsloth zum Build UD-IQ4_XS statt UD-Q4_K_XL.</p><pre><code>winget install llama.cpp
+        llama-server --version
+        llama-server -hf unsloth/Qwen4-35B-A3B-GGUF:UD-Q4_K_XL --load-mode mmap --lazy-mode on -ot per_layer_token_embd=CPU --temp 1.0 --top-p 0.95 --top-k 20 --min-p 0.0</code></pre>
+      zh: |-
+        <p>winget 会安装 llama.cpp 并跟随其版本更新；其软件包使用构建编号，因此请用 <code>llama-server --version</code> 确认版本为 1.1.1（build 12977）或更新。Unsloth 的服务器命令是为带换行的 Unix shell 写的；这里为 PowerShell 写成一行，参数不变。在 24 GB 显卡上，Unsloth 建议用 UD-IQ4_XS 版本代替 UD-Q4_K_XL。</p><pre><code>winget install llama.cpp
+        llama-server --version
+        llama-server -hf unsloth/Qwen4-35B-A3B-GGUF:UD-Q4_K_XL --load-mode mmap --lazy-mode on -ot per_layer_token_embd=CPU --temp 1.0 --top-p 0.95 --top-k 20 --min-p 0.0</code></pre>
+      hu: |-
+        <p>A winget telepíti a llama.cpp-t, és követi a kiadásait; a csomagja buildszámokat visel, ezért ellenőrizze a <code>llama-server --version</code> paranccsal, hogy 1.1.1 (build 12977) vagy újabb. Az Unsloth szerverparancsa sortörésekkel, Unix-shellhez készült; itt PowerShellhez egy sorban áll, ugyanazokkal a kapcsolókkal. 24 GB-os kártyán az Unsloth az UD-Q4_K_XL helyett az UD-IQ4_XS buildet javasolja.</p><pre><code>winget install llama.cpp
+        llama-server --version
+        llama-server -hf unsloth/Qwen4-35B-A3B-GGUF:UD-Q4_K_XL --load-mode mmap --lazy-mode on -ot per_layer_token_embd=CPU --temp 1.0 --top-p 0.95 --top-k 20 --min-p 0.0</code></pre>
+  - title:
+      en: Remove it again
+      de: Wieder entfernen
+      zh: 再次删除
+      hu: Eltávolítás
+    text:
+      en: |-
+        <p>Remove the model first. Ollama itself is removed under Settings › Apps › Installed apps (“Add or remove programs”), as its documentation says; llama.cpp with winget.</p><pre><code>ollama rm qwen4
+        winget uninstall llama.cpp</code></pre>
+      de: |-
+        <p>Entfernen Sie zuerst das Modell. Ollama selbst entfernen Sie unter Einstellungen › Apps › Installierte Apps („Programme hinzufügen oder entfernen“), wie seine Dokumentation sagt; llama.cpp mit winget.</p><pre><code>ollama rm qwen4
+        winget uninstall llama.cpp</code></pre>
+      zh: |-
+        <p>先删除模型。Ollama 本身按其文档在“设置 › 应用 › 已安装的应用”（“添加或删除程序”）中卸载；llama.cpp 用 winget 卸载。</p><pre><code>ollama rm qwen4
+        winget uninstall llama.cpp</code></pre>
+      hu: |-
+        <p>Először törölje a modellt. Magát az Ollamát a dokumentációja szerint a Gépház › Alkalmazások › Telepített alkalmazások („Programok telepítése és törlése”) alatt távolítja el; a llama.cpp-t wingettel.</p><pre><code>ollama rm qwen4
+        winget uninstall llama.cpp</code></pre>
+  text:
+    en: <p>The steps of this route:</p><ol><li><a href="t3://page?uid=current#windows-step-1">Check the PC</a></li><li><a href="t3://page?uid=current#windows-step-2">Install Ollama 0.40.21 or later</a></li><li><a href="t3://page?uid=current#windows-step-3">Download and run the model</a></li><li><a href="t3://page?uid=current#windows-step-4">Or llama.cpp with a chosen build</a></li><li><a href="t3://page?uid=current#windows-step-5">Remove it again</a></li></ol>
+    de: <p>Die Schritte dieses Wegs:</p><ol><li><a href="t3://page?uid=current#windows-step-1">Den PC prüfen</a></li><li><a href="t3://page?uid=current#windows-step-2">Ollama 0.40.21 oder neuer installieren</a></li><li><a href="t3://page?uid=current#windows-step-3">Das Modell herunterladen und starten</a></li><li><a href="t3://page?uid=current#windows-step-4">Oder llama.cpp mit einem gewählten Build</a></li><li><a href="t3://page?uid=current#windows-step-5">Wieder entfernen</a></li></ol>
+    zh: <p>此方式的步骤：</p><ol><li><a href="t3://page?uid=current#windows-step-1">检查 PC</a></li><li><a href="t3://page?uid=current#windows-step-2">安装 Ollama 0.40.21 或更新版本</a></li><li><a href="t3://page?uid=current#windows-step-3">下载并运行模型</a></li><li><a href="t3://page?uid=current#windows-step-4">或者用 llama.cpp 运行自选版本</a></li><li><a href="t3://page?uid=current#windows-step-5">再次删除</a></li></ol>
+    hu: <p>Az út lépései:</p><ol><li><a href="t3://page?uid=current#windows-step-1">A PC ellenőrzése</a></li><li><a href="t3://page?uid=current#windows-step-2">Az Ollama 0.40.21-es vagy újabb verziójának telepítése</a></li><li><a href="t3://page?uid=current#windows-step-3">A modell letöltése és indítása</a></li><li><a href="t3://page?uid=current#windows-step-4">Vagy llama.cpp egy választott builddel</a></li><li><a href="t3://page?uid=current#windows-step-5">Eltávolítás</a></li></ol>
+- id: linux-intro
+  type: section
+  anchor: install-linux
+  header:
+    en: Install on Linux
+    de: Installation unter Linux
+    zh: 在 Linux 上安装
+    hu: Telepítés Linuxra
+- id: linux-steps
+  type: steps
+  anchor: linux-step
+  items:
+  - title:
+      en: Check the machine
+      de: Den Rechner prüfen
+      zh: 检查机器
+      hu: A gép ellenőrzése
+    text:
+      en: |-
+        <p>With an NVIDIA card, its driver must be installed; Ollama lists cards such as the RTX 3090 with driver 550 or newer. Keep 36 to 37 GB free for the model.</p><pre><code>nvidia-smi
+        df -h ~</code></pre>
+      de: |-
+        <p>Bei einer NVIDIA-Karte muss ihr Treiber installiert sein; Ollama führt Karten wie die RTX 3090 mit Treiber 550 oder neuer. Halten Sie 36 bis 37 GB für das Modell frei.</p><pre><code>nvidia-smi
+        df -h ~</code></pre>
+      zh: |-
+        <p>使用 NVIDIA 显卡时必须已安装其驱动；Ollama 列出的 RTX 3090 等显卡需要 550 或更新的驱动。请为模型留出 36 至 37 GB 空间。</p><pre><code>nvidia-smi
+        df -h ~</code></pre>
+      hu: |-
+        <p>NVIDIA-kártyánál a meghajtójának telepítve kell lennie; az Ollama az olyan kártyákat, mint a RTX 3090, 550-es vagy újabb meghajtóval sorolja fel. Hagyjon 36–37 GB-ot szabadon a modellnek.</p><pre><code>nvidia-smi
+        df -h ~</code></pre>
+  - title:
+      en: Install Ollama 0.40.21 or later
+      de: Ollama 0.40.21 oder neuer installieren
+      zh: 安装 Ollama 0.40.21 或更新版本
+      hu: Az Ollama 0.40.21-es vagy újabb verziójának telepítése
+    text:
+      en: |-
+        <p>The install script from Ollama’s Linux documentation; it also serves ARM64 machines such as a DGX Spark.</p><pre><code>curl -fsSL https://ollama.com/install.sh | sh
+        ollama -v</code></pre>
+      de: |-
+        <p>Das Installationsskript aus Ollamas Linux-Dokumentation; es bedient auch ARM64-Rechner wie einen DGX Spark.</p><pre><code>curl -fsSL https://ollama.com/install.sh | sh
+        ollama -v</code></pre>
+      zh: |-
+        <p>使用 Ollama Linux 文档中的安装脚本；它同样适用于 DGX Spark 等 ARM64 机器。</p><pre><code>curl -fsSL https://ollama.com/install.sh | sh
+        ollama -v</code></pre>
+      hu: |-
+        <p>Az Ollama Linux-dokumentációjának telepítőszkriptje; ARM64-es gépeken, például DGX Sparkon is működik.</p><pre><code>curl -fsSL https://ollama.com/install.sh | sh
+        ollama -v</code></pre>
+  - title:
+      en: Download and run the model
+      de: Das Modell herunterladen und starten
+      zh: 下载并运行模型
+      hu: A modell letöltése és indítása
+    text:
+      en: <p>The first call downloads 36 to 37 GB (Ollama picks the build for the system) and opens a chat. Then ask the first question under <a href="t3://page?uid=current#use">Use it</a>.</p><pre><code>ollama run qwen4</code></pre>
+      de: <p>Der erste Aufruf lädt 36 bis 37 GB herunter (Ollama wählt den Build für das System) und öffnet einen Chat. Stellen Sie dann die erste Frage unter <a href="t3://page?uid=current#use">Nutzen</a>.</p><pre><code>ollama run qwen4</code></pre>
+      zh: <p>首次运行会下载 36 至 37 GB（Ollama 会为系统选择版本）并打开聊天。然后按<a href="t3://page?uid=current#use">使用</a>中的说明提出第一个问题。</p><pre><code>ollama run qwen4</code></pre>
+      hu: <p>Az első hívás 36–37 GB-ot tölt le (az Ollama a rendszerhez választja a buildet), és csevegést nyit. Ezután tegye fel az első kérdést a <a href="t3://page?uid=current#use">Használat</a> rész szerint.</p><pre><code>ollama run qwen4</code></pre>
+  - title:
+      en: Or llama.cpp with a chosen build
+      de: Oder llama.cpp mit einem gewählten Build
+      zh: 或者用 llama.cpp 运行自选版本
+      hu: Vagy llama.cpp egy választott builddel
+    text:
+      en: |-
+        <p>For an NVIDIA card, Unsloth builds llama.cpp with CUDA from source; these are its commands, then its server command. Use <code>-DGGML_CUDA=OFF</code> for the CPU only. On a 24 GB card such as the RTX 3090, Unsloth advises the build UD-IQ4_XS (32.0 GB download, 20.5 GB in memory): replace UD-Q4_K_XL with UD-IQ4_XS. Homebrew on Linux (<code>brew install llama.cpp</code>) installs a ready build as well. The build needs Git and NVIDIA’s CUDA Toolkit, which these commands do not install.</p><pre><code>apt-get update
+        apt-get install pciutils build-essential cmake curl libcurl4-openssl-dev -y
+        git clone https://github.com/ggml-org/llama.cpp
+        cmake llama.cpp -B llama.cpp/build \
+            -DBUILD_SHARED_LIBS=OFF -DGGML_CUDA=ON
+        cmake --build llama.cpp/build --config Release -j --clean-first --target llama-cli llama-mtmd-cli llama-server llama-gguf-split
+        cp llama.cpp/build/bin/llama-* llama.cpp
+        ./llama.cpp/llama-server \
+            -hf unsloth/Qwen4-35B-A3B-GGUF:UD-Q4_K_XL \
+            --load-mode mmap --lazy-mode on -ot per_layer_token_embd=CPU \
+            --temp 1.0 --top-p 0.95 --top-k 20 --min-p 0.0</code></pre>
+      de: |-
+        <p>Für eine NVIDIA-Karte baut Unsloth llama.cpp mit CUDA aus dem Quellcode; das sind seine Befehle, danach sein Serverbefehl. Nehmen Sie <code>-DGGML_CUDA=OFF</code> für reinen CPU-Betrieb. Auf einer 24-GB-Karte wie der RTX 3090 rät Unsloth zum Build UD-IQ4_XS (32,0 GB Download, 20,5 GB im Speicher): Ersetzen Sie UD-Q4_K_XL durch UD-IQ4_XS. Homebrew unter Linux (<code>brew install llama.cpp</code>) installiert ebenfalls einen fertigen Build. Der Build braucht Git und NVIDIAs CUDA Toolkit, die diese Befehle nicht installieren.</p><pre><code>apt-get update
+        apt-get install pciutils build-essential cmake curl libcurl4-openssl-dev -y
+        git clone https://github.com/ggml-org/llama.cpp
+        cmake llama.cpp -B llama.cpp/build \
+            -DBUILD_SHARED_LIBS=OFF -DGGML_CUDA=ON
+        cmake --build llama.cpp/build --config Release -j --clean-first --target llama-cli llama-mtmd-cli llama-server llama-gguf-split
+        cp llama.cpp/build/bin/llama-* llama.cpp
+        ./llama.cpp/llama-server \
+            -hf unsloth/Qwen4-35B-A3B-GGUF:UD-Q4_K_XL \
+            --load-mode mmap --lazy-mode on -ot per_layer_token_embd=CPU \
+            --temp 1.0 --top-p 0.95 --top-k 20 --min-p 0.0</code></pre>
+      zh: |-
+        <p>对于 NVIDIA 显卡，Unsloth 从源码编译带 CUDA 的 llama.cpp；以下是其命令，然后是其服务器命令。仅用 CPU 时改为 <code>-DGGML_CUDA=OFF</code>。在 RTX 3090 这样的 24 GB 显卡上，Unsloth 建议使用 UD-IQ4_XS 版本（下载 32.0 GB，内存中 20.5 GB）：把 UD-Q4_K_XL 换成 UD-IQ4_XS。Linux 上的 Homebrew（<code>brew install llama.cpp</code>）也能安装现成的版本。编译需要 Git 和 NVIDIA 的 CUDA Toolkit，这些命令不会安装它们。</p><pre><code>apt-get update
+        apt-get install pciutils build-essential cmake curl libcurl4-openssl-dev -y
+        git clone https://github.com/ggml-org/llama.cpp
+        cmake llama.cpp -B llama.cpp/build \
+            -DBUILD_SHARED_LIBS=OFF -DGGML_CUDA=ON
+        cmake --build llama.cpp/build --config Release -j --clean-first --target llama-cli llama-mtmd-cli llama-server llama-gguf-split
+        cp llama.cpp/build/bin/llama-* llama.cpp
+        ./llama.cpp/llama-server \
+            -hf unsloth/Qwen4-35B-A3B-GGUF:UD-Q4_K_XL \
+            --load-mode mmap --lazy-mode on -ot per_layer_token_embd=CPU \
+            --temp 1.0 --top-p 0.95 --top-k 20 --min-p 0.0</code></pre>
+      hu: |-
+        <p>NVIDIA-kártyához az Unsloth forrásból fordítja a llama.cpp-t CUDA-val; ezek a parancsai, utána a szerverparancsa. Csak CPU-hoz a <code>-DGGML_CUDA=OFF</code> kell. 24 GB-os kártyán, például RTX 3090-en az Unsloth az UD-IQ4_XS buildet javasolja (32,0 GB letöltés, 20,5 GB a memóriában): az UD-Q4_K_XL helyére írja az UD-IQ4_XS-t. A Linuxos Homebrew (<code>brew install llama.cpp</code>) is kész buildet telepít. A fordításhoz Git és az NVIDIA CUDA Toolkit kell, ezeket a parancsok nem telepítik.</p><pre><code>apt-get update
+        apt-get install pciutils build-essential cmake curl libcurl4-openssl-dev -y
+        git clone https://github.com/ggml-org/llama.cpp
+        cmake llama.cpp -B llama.cpp/build \
+            -DBUILD_SHARED_LIBS=OFF -DGGML_CUDA=ON
+        cmake --build llama.cpp/build --config Release -j --clean-first --target llama-cli llama-mtmd-cli llama-server llama-gguf-split
+        cp llama.cpp/build/bin/llama-* llama.cpp
+        ./llama.cpp/llama-server \
+            -hf unsloth/Qwen4-35B-A3B-GGUF:UD-Q4_K_XL \
+            --load-mode mmap --lazy-mode on -ot per_layer_token_embd=CPU \
+            --temp 1.0 --top-p 0.95 --top-k 20 --min-p 0.0</code></pre>
+  - title:
+      en: Remove it again
+      de: Wieder entfernen
+      zh: 再次删除
+      hu: Eltávolítás
+    text:
+      en: |-
+        <p>Remove the model, then, if you want, Ollama’s service, libraries, program, user and models as its Linux documentation lists them, and the GGUF files.</p><pre><code>ollama rm qwen4
+        sudo systemctl stop ollama
+        sudo systemctl disable ollama
+        sudo rm /etc/systemd/system/ollama.service
+        sudo rm -r $(which ollama | tr 'bin' 'lib')
+        sudo rm $(which ollama)
+        sudo userdel ollama
+        sudo groupdel ollama
+        sudo rm -r /usr/share/ollama
+        rm -rf ~/.cache/huggingface/hub/models--unsloth--Qwen4-35B-A3B-GGUF</code></pre>
+      de: |-
+        <p>Entfernen Sie das Modell, dann, wenn Sie möchten, Dienst, Bibliotheken, Programm, Benutzer und Modelle von Ollama, wie es seine Linux-Dokumentation auflistet, und die GGUF-Dateien.</p><pre><code>ollama rm qwen4
+        sudo systemctl stop ollama
+        sudo systemctl disable ollama
+        sudo rm /etc/systemd/system/ollama.service
+        sudo rm -r $(which ollama | tr 'bin' 'lib')
+        sudo rm $(which ollama)
+        sudo userdel ollama
+        sudo groupdel ollama
+        sudo rm -r /usr/share/ollama
+        rm -rf ~/.cache/huggingface/hub/models--unsloth--Qwen4-35B-A3B-GGUF</code></pre>
+      zh: |-
+        <p>先删除模型；如有需要，再按 Ollama Linux 文档列出的方式删除其服务、库、程序、用户和模型，以及 GGUF 文件。</p><pre><code>ollama rm qwen4
+        sudo systemctl stop ollama
+        sudo systemctl disable ollama
+        sudo rm /etc/systemd/system/ollama.service
+        sudo rm -r $(which ollama | tr 'bin' 'lib')
+        sudo rm $(which ollama)
+        sudo userdel ollama
+        sudo groupdel ollama
+        sudo rm -r /usr/share/ollama
+        rm -rf ~/.cache/huggingface/hub/models--unsloth--Qwen4-35B-A3B-GGUF</code></pre>
+      hu: |-
+        <p>Törölje a modellt, majd ha szeretné, az Ollama szolgáltatását, könyvtárait, programját, felhasználóját és modelljeit a Linux-dokumentációja szerint, valamint a GGUF-fájlokat.</p><pre><code>ollama rm qwen4
+        sudo systemctl stop ollama
+        sudo systemctl disable ollama
+        sudo rm /etc/systemd/system/ollama.service
+        sudo rm -r $(which ollama | tr 'bin' 'lib')
+        sudo rm $(which ollama)
+        sudo userdel ollama
+        sudo groupdel ollama
+        sudo rm -r /usr/share/ollama
+        rm -rf ~/.cache/huggingface/hub/models--unsloth--Qwen4-35B-A3B-GGUF</code></pre>
+  text:
+    en: <p>The steps of this route:</p><ol><li><a href="t3://page?uid=current#linux-step-1">Check the machine</a></li><li><a href="t3://page?uid=current#linux-step-2">Install Ollama 0.40.21 or later</a></li><li><a href="t3://page?uid=current#linux-step-3">Download and run the model</a></li><li><a href="t3://page?uid=current#linux-step-4">Or llama.cpp with a chosen build</a></li><li><a href="t3://page?uid=current#linux-step-5">Remove it again</a></li></ol>
+    de: <p>Die Schritte dieses Wegs:</p><ol><li><a href="t3://page?uid=current#linux-step-1">Den Rechner prüfen</a></li><li><a href="t3://page?uid=current#linux-step-2">Ollama 0.40.21 oder neuer installieren</a></li><li><a href="t3://page?uid=current#linux-step-3">Das Modell herunterladen und starten</a></li><li><a href="t3://page?uid=current#linux-step-4">Oder llama.cpp mit einem gewählten Build</a></li><li><a href="t3://page?uid=current#linux-step-5">Wieder entfernen</a></li></ol>
+    zh: <p>此方式的步骤：</p><ol><li><a href="t3://page?uid=current#linux-step-1">检查机器</a></li><li><a href="t3://page?uid=current#linux-step-2">安装 Ollama 0.40.21 或更新版本</a></li><li><a href="t3://page?uid=current#linux-step-3">下载并运行模型</a></li><li><a href="t3://page?uid=current#linux-step-4">或者用 llama.cpp 运行自选版本</a></li><li><a href="t3://page?uid=current#linux-step-5">再次删除</a></li></ol>
+    hu: <p>Az út lépései:</p><ol><li><a href="t3://page?uid=current#linux-step-1">A gép ellenőrzése</a></li><li><a href="t3://page?uid=current#linux-step-2">Az Ollama 0.40.21-es vagy újabb verziójának telepítése</a></li><li><a href="t3://page?uid=current#linux-step-3">A modell letöltése és indítása</a></li><li><a href="t3://page?uid=current#linux-step-4">Vagy llama.cpp egy választott builddel</a></li><li><a href="t3://page?uid=current#linux-step-5">Eltávolítás</a></li></ol>
+- id: spark-intro
+  type: section
+  anchor: install-spark
+  header:
+    en: On one DGX Spark
+    de: Auf einem DGX Spark
+    zh: 在一台 DGX Spark 上
+    hu: Egy DGX Sparkon
+  text:
+    en: A DGX Spark runs DGX OS, a Linux distribution based on Ubuntu (NVIDIA’s product page), so the Linux steps apply. One Spark has room for Qwen 4 at 4 and 8 bits; the second Spark is not needed.
+    de: Ein DGX Spark läuft mit DGX OS, einer Linux-Distribution auf Basis von Ubuntu (NVIDIAs Produktseite), daher gelten die Linux-Schritte. Ein Spark hat Platz für Qwen 4 mit 4 und 8 Bit; der zweite Spark wird nicht gebraucht.
+    zh: DGX Spark 运行的是 DGX OS，一种基于 Ubuntu 的 Linux 发行版（NVIDIA 产品页），因此适用 Linux 步骤。一台 Spark 足以运行 4 位和 8 位的 Qwen 4，不需要第二台。
+    hu: A DGX Spark DGX OS-t futtat, egy Ubuntura épülő Linux-disztribúciót (az NVIDIA termékoldala), így a Linux-lépések érvényesek. Egy Spark elég a Qwen 4-hez 4 és 8 biten; a második Sparkra nincs szükség.
+- id: spark-steps
+  type: steps
+  anchor: spark-step
+  items:
+  - title:
+      en: Install Ollama and run the model
+      de: Ollama installieren und das Modell starten
+      zh: 安装 Ollama 并运行模型
+      hu: Az Ollama telepítése és a modell indítása
+    text:
+      en: |-
+        <p>NVIDIA’s Ollama playbook for the Spark first checks whether Ollama is already there, then installs it with the same script as on Linux. Then <code>ollama run qwen4</code> as in step 3 above. The playbook also shows how to reach the Spark’s Ollama from your laptop through an SSH tunnel in NVIDIA Sync. With llama.cpp, Unsloth measured 62.8 tokens per second on a machine it calls “RTX Spark (128 GB)”; its guide does not say whether that is a DGX Spark.</p><pre><code>ollama --version
+        curl -fsSL https://ollama.com/install.sh | sh
+        ollama run qwen4</code></pre>
+      de: |-
+        <p>NVIDIAs Ollama-Playbook für den Spark prüft zuerst, ob Ollama schon vorhanden ist, und installiert es dann mit demselben Skript wie unter Linux. Danach <code>ollama run qwen4</code> wie in Schritt 3 oben. Das Playbook zeigt auch, wie Sie Ollama auf dem Spark über einen SSH-Tunnel in NVIDIA Sync von Ihrem Laptop aus erreichen. Mit llama.cpp hat Unsloth 62,8 Tokens pro Sekunde auf einem Rechner gemessen, den es „RTX Spark (128 GB)“ nennt; seine Anleitung sagt nicht, ob das ein DGX Spark ist.</p><pre><code>ollama --version
+        curl -fsSL https://ollama.com/install.sh | sh
+        ollama run qwen4</code></pre>
+      zh: |-
+        <p>NVIDIA 为 Spark 提供的 Ollama playbook 先检查是否已安装 Ollama，然后用与 Linux 相同的脚本安装。之后按上面第 3 步运行 <code>ollama run qwen4</code>。该 playbook 还介绍了如何通过 NVIDIA Sync 中的 SSH 隧道从笔记本访问 Spark 上的 Ollama。使用 llama.cpp 时，Unsloth 在一台它称为 “RTX Spark (128 GB)” 的机器上测得 62.8 token/秒；其指南没有说明这是否就是 DGX Spark。</p><pre><code>ollama --version
+        curl -fsSL https://ollama.com/install.sh | sh
+        ollama run qwen4</code></pre>
+      hu: |-
+        <p>Az NVIDIA Sparkhoz készült Ollama-playbookja először ellenőrzi, hogy az Ollama telepítve van-e már, majd ugyanazzal a szkripttel telepíti, mint Linuxon. Ezután <code>ollama run qwen4</code>, mint a fenti 3. lépésben. A playbook azt is megmutatja, hogyan érheti el a Spark Ollamáját a laptopjáról az NVIDIA Sync SSH-alagútján át. llama.cpp-vel az Unsloth 62,8 token/s-ot mért egy gépen, amelyet „RTX Spark (128 GB)”-nak nevez; az útmutatója nem mondja meg, hogy ez DGX Spark-e.</p><pre><code>ollama --version
+        curl -fsSL https://ollama.com/install.sh | sh
+        ollama run qwen4</code></pre>
+- id: use-intro
+  type: section
+  anchor: use
+  header:
+    en: Use it, on every system
+    de: Nutzen, auf jedem System
+    zh: 使用（适用于所有系统）
+    hu: Használat minden rendszeren
+- id: use-steps
+  type: steps
+  anchor: use-step
+  items:
+  - title:
+      en: Ask a first TYPO3 question
+      de: Eine erste TYPO3-Frage stellen
+      zh: 提出第一个 TYPO3 问题
+      hu: Az első TYPO3-kérdés
+    text:
+      en: '<p>In the chat that <code>ollama run qwen4</code> opens, ask: “Write a TCA column of type select with renderType selectSingle for TYPO3 14.” A correct answer contains a column with <code>''type'' =&gt; ''select''</code>, <code>''renderType'' =&gt; ''selectSingle''</code> and <code>items</code> with <code>label</code> and <code>value</code> keys, as in the <a href="https://docs.typo3.org/m/typo3/reference-tca/main/en-us/ColumnsConfig/Type/Select/Single/Index.html">TCA reference</a>. In thinking mode the model first writes its reasoning, then the answer. Check every answer against the documentation; a local model knows only what it learned before its cutoff.</p>'
+      de: '<p>Fragen Sie im Chat, den <code>ollama run qwen4</code> öffnet: „Write a TCA column of type select with renderType selectSingle for TYPO3 14.“ Eine korrekte Antwort enthält eine Spalte mit <code>''type'' =&gt; ''select''</code>, <code>''renderType'' =&gt; ''selectSingle''</code> und <code>items</code> mit den Schlüsseln <code>label</code> und <code>value</code>, wie in der <a href="https://docs.typo3.org/m/typo3/reference-tca/main/en-us/ColumnsConfig/Type/Select/Single/Index.html">TCA-Referenz</a>. Im Denkmodus schreibt das Modell erst seine Überlegungen, dann die Antwort. Prüfen Sie jede Antwort an der Dokumentation; ein lokales Modell kennt nur, was es vor seinem Stichtag gelernt hat.</p>'
+      zh: <p>在 <code>ollama run qwen4</code> 打开的聊天中提问：“Write a TCA column of type select with renderType selectSingle for TYPO3 14.” 正确的回答会包含一个带 <code>'type' =&gt; 'select'</code>、<code>'renderType' =&gt; 'selectSingle'</code> 以及带 <code>label</code> 和 <code>value</code> 键的 <code>items</code> 的字段，与 <a href="https://docs.typo3.org/m/typo3/reference-tca/main/en-us/ColumnsConfig/Type/Select/Single/Index.html">TCA 参考</a>一致。思考模式下，模型会先写出推理过程，再给出答案。请对照文档检查每个回答；本地模型只知道其截止日期前学到的内容。</p>
+      hu: '<p>Az <code>ollama run qwen4</code> által nyitott csevegésben kérdezze meg: „Write a TCA column of type select with renderType selectSingle for TYPO3 14.” A helyes válasz egy oszlopot tartalmaz <code>''type'' =&gt; ''select''</code>, <code>''renderType'' =&gt; ''selectSingle''</code> beállítással és <code>label</code> és <code>value</code> kulcsú <code>items</code> elemekkel, ahogy a <a href="https://docs.typo3.org/m/typo3/reference-tca/main/en-us/ColumnsConfig/Type/Select/Single/Index.html">TCA-referencia</a> mutatja. Gondolkodó módban a modell előbb leírja a gondolatmenetét, majd a választ. Minden választ ellenőrizzen a dokumentáció alapján; egy helyi modell csak azt tudja, amit a határideje előtt megtanult.</p>'
+  - title:
+      en: Use the OpenAI-compatible endpoint
+      de: Den OpenAI-kompatiblen Endpunkt nutzen
+      zh: 使用 OpenAI 兼容端点
+      hu: Az OpenAI-kompatibilis végpont használata
+    text:
+      en: |-
+        <p>Ollama answers on port 11434, also with an OpenAI-compatible API under /v1; this test is the one on our overview page. llama-server offers an OpenAI-compatible API too, on the port it prints at start (9931 by default in v1.1.1). Ollama 0.40.21 chooses the context by the graphics memory it finds: 4k tokens below 24 GiB, 32k from 24 to 48 GiB, 256k from 48 GiB (its context-length documentation; the FAQ still names 4,096). On our 64 GB Mac that default was 262,144. A longer context needs more memory, so set <code>OLLAMA_CONTEXT_LENGTH</code> yourself; the lab used 16,384 for everything measured on this page. The commands are written for a Unix shell; in PowerShell set the variable with <code>$env:OLLAMA_CONTEXT_LENGTH = "16384"</code> before <code>ollama serve</code>.</p><pre><code>curl http://localhost:11434/v1/chat/completions \
+          -H "Content-Type: application/json" \
+          -d '{"model": "qwen4", "messages": [{"role": "user", "content": "Which TYPO3 14 TypoScript object renders a page with Fluid?"}]}'
+        OLLAMA_CONTEXT_LENGTH=16384 ollama serve</code></pre>
+      de: |-
+        <p>Ollama antwortet auf Port 11434, auch mit einer OpenAI-kompatiblen API unter /v1; dieser Test ist der von unserer Übersichtsseite. Auch llama-server bietet eine OpenAI-kompatible API, auf dem Port, den es beim Start ausgibt (9931 standardmäßig in v1.1.1). Ollama 0.40.21 wählt den Kontext nach dem Grafikspeicher, den es findet: 4k Tokens unter 24 GiB, 32k von 24 bis 48 GiB, 256k ab 48 GiB (seine Dokumentation zur Kontextlänge; die FAQ nennt noch 4.096). Auf unserem Mac mit 64 GB war dieser Standard 262.144. Ein längerer Kontext braucht mehr Speicher, setzen Sie <code>OLLAMA_CONTEXT_LENGTH</code> also selbst; das Labor nutzte 16.384 für alles, was auf dieser Seite gemessen ist. Die Befehle sind für eine Unix-Shell geschrieben; in PowerShell setzen Sie die Variable mit <code>$env:OLLAMA_CONTEXT_LENGTH = "16384"</code> vor <code>ollama serve</code>.</p><pre><code>curl http://localhost:11434/v1/chat/completions \
+          -H "Content-Type: application/json" \
+          -d '{"model": "qwen4", "messages": [{"role": "user", "content": "Which TYPO3 14 TypoScript object renders a page with Fluid?"}]}'
+        OLLAMA_CONTEXT_LENGTH=16384 ollama serve</code></pre>
+      zh: |-
+        <p>Ollama 在 11434 端口应答，/v1 下也提供 OpenAI 兼容 API；下面的测试与我们概览页上的相同。llama-server 也提供 OpenAI 兼容 API，端口为其启动时打印的端口（v1.1.1 默认 9931）。Ollama 0.40.21 根据检测到的显存选择上下文：低于 24 GiB 为 4k token，24 至 48 GiB 为 32k，48 GiB 及以上为 256k（见其上下文长度文档；FAQ 仍写着 4,096）。在我们 64 GB 的 Mac 上，这个默认值是 262,144。更长的上下文需要更多内存，因此请自行设置 <code>OLLAMA_CONTEXT_LENGTH</code>；本页所有测量都使用 16,384。这些命令是为 Unix shell 编写的；在 PowerShell 中，请在 <code>ollama serve</code> 之前用 <code>$env:OLLAMA_CONTEXT_LENGTH = "16384"</code> 设置该变量。</p><pre><code>curl http://localhost:11434/v1/chat/completions \
+          -H "Content-Type: application/json" \
+          -d '{"model": "qwen4", "messages": [{"role": "user", "content": "Which TYPO3 14 TypoScript object renders a page with Fluid?"}]}'
+        OLLAMA_CONTEXT_LENGTH=16384 ollama serve</code></pre>
+      hu: |-
+        <p>Az Ollama a 11434-es porton válaszol, a /v1 alatt OpenAI-kompatibilis API-val is; ez a teszt az áttekintő oldalunkéval azonos. A llama-server is kínál OpenAI-kompatibilis API-t, az induláskor kiírt porton (v1.1.1-ben alapból 9931). Az Ollama 0.40.21 a talált videomemória szerint választja a kontextust: 24 GiB alatt 4k token, 24 és 48 GiB között 32k, 48 GiB-tól 256k (a kontextushosszról szóló dokumentációja; a GYIK még 4096-ot ír). 64 GB-os Macünkön ez az alapérték 262 144 volt. A hosszabb kontextus több memóriát igényel, ezért állítsa be maga az <code>OLLAMA_CONTEXT_LENGTH</code> értékét; a labor az oldalon mért minden értékhez 16 384-et használt. A parancsok Unix-shellhez készültek; PowerShellben az <code>ollama serve</code> előtt a <code>$env:OLLAMA_CONTEXT_LENGTH = "16384"</code> paranccsal állítsa be a változót.</p><pre><code>curl http://localhost:11434/v1/chat/completions \
+          -H "Content-Type: application/json" \
+          -d '{"model": "qwen4", "messages": [{"role": "user", "content": "Which TYPO3 14 TypoScript object renders a page with Fluid?"}]}'
+        OLLAMA_CONTEXT_LENGTH=16384 ollama serve</code></pre>
+  - title:
+      en: Connect a coding agent and TYPO3
+      de: Coding-Agent und TYPO3 anbinden
+      zh: 连接编程智能体和 TYPO3
+      hu: Kódoló ágens és TYPO3 csatlakoztatása
+    text:
+      en: |-
+        <p><strong>Before you run it:</strong> <code>ollama launch claude</code> writes its settings into your home folder, into <code>~/.ollama/config.json</code> and Claude Code’s <code>~/.claude.json</code> and <code>~/.claude/</code>. In the lab’s run Claude Code did not recognise qwen4 and warned that it assumes a context window of 1 million tokens, while Ollama serves the context it was started with (16,384 in the lab); <a href="https://code.claude.com/docs/en/model-config#correct-the-window-for-a-gateway-or-custom-model-id">Claude Code’s documentation</a> shows how to set the window for such a model. The command worked. Asked which object renders a TYPO3 v14 page with Fluid, the model called FLUIDTEMPLATE the standard way. FLUIDTEMPLATE still works in TYPO3 14; PAGEVIEW, which exists since TYPO3 13.1, is intended for rendering a full page and needs less configuration, as TYPO3’s changelog and TypoScript reference say.</p><p>Ollama’s model page starts Claude Code with this model in one command (first line below). For nr-llm in TYPO3, use its adapter ollama; from the lab’s DDEV container the host answers as host.docker.internal (second line). How to set up both is on the overview page, in “Connect a local model to your tools”.</p><pre><code>ollama launch claude --model qwen4
+        http://host.docker.internal:11434</code></pre>
+      de: |-
+        <p><strong>Bevor Sie ihn ausführen:</strong> <code>ollama launch claude</code> schreibt seine Einstellungen in Ihren Benutzerordner, in <code>~/.ollama/config.json</code> sowie in <code>~/.claude.json</code> und <code>~/.claude/</code> von Claude Code. Im Lauf des Labors erkannte Claude Code qwen4 nicht und warnte, dass es ein Kontextfenster von 1 Million Tokens annimmt, während Ollama den Kontext bereitstellt, mit dem es gestartet wurde (16.384 im Labor); <a href="https://code.claude.com/docs/en/model-config#correct-the-window-for-a-gateway-or-custom-model-id">die Dokumentation von Claude Code</a> zeigt, wie Sie das Fenster für ein solches Modell setzen. Der Befehl funktionierte. Gefragt, welches Objekt eine TYPO3-14-Seite mit Fluid rendert, nannte das Modell FLUIDTEMPLATE den Standardweg. FLUIDTEMPLATE funktioniert in TYPO3 14 weiterhin; PAGEVIEW, das es seit TYPO3 13.1 gibt, ist für das Rendern einer ganzen Seite gedacht und braucht weniger Konfiguration, wie das Changelog und die TypoScript-Referenz von TYPO3 sagen.</p><p>Die Modellseite von Ollama startet Claude Code mit diesem Modell in einem Befehl (erste Zeile unten). Für nr-llm in TYPO3 nehmen Sie den Adapter ollama; aus dem DDEV-Container des Labors antwortet der Host als host.docker.internal (zweite Zeile). Wie Sie beides einrichten, steht auf der Übersichtsseite unter „Ein lokales Modell an Ihre Werkzeuge anbinden“.</p><pre><code>ollama launch claude --model qwen4
+        http://host.docker.internal:11434</code></pre>
+      zh: |-
+        <p><strong>运行之前请注意：</strong><code>ollama launch claude</code> 会把设置写入您的主目录，即 <code>~/.ollama/config.json</code> 以及 Claude Code 的 <code>~/.claude.json</code> 和 <code>~/.claude/</code>。在本实验室的运行中，Claude Code 不认识 qwen4，并警告它假定上下文窗口为 100 万 token，而 Ollama 提供的是启动时设定的上下文（本实验室为 16,384）；<a href="https://code.claude.com/docs/en/model-config#correct-the-window-for-a-gateway-or-custom-model-id">Claude Code 的文档</a>说明了如何为这类模型设置窗口。该命令可以运行。当被问到哪个对象用 Fluid 渲染 TYPO3 v14 页面时，模型称 FLUIDTEMPLATE 是标准方式。FLUIDTEMPLATE 在 TYPO3 14 中仍然可用；PAGEVIEW 自 TYPO3 13.1 起提供，专为渲染整个页面而设计，所需配置更少，TYPO3 的变更日志和 TypoScript 参考均如此说明。</p><p>Ollama 的模型页用一条命令即可让 Claude Code 使用此模型（下方第一行）。TYPO3 中的 nr-llm 请使用 ollama 适配器；在本实验室的 DDEV 容器中，宿主机的地址是 host.docker.internal（第二行）。两者的设置方法见概览页的“将本地模型连接到您的工具”。</p><pre><code>ollama launch claude --model qwen4
+        http://host.docker.internal:11434</code></pre>
+      hu: |-
+        <p><strong>Mielőtt futtatja:</strong> az <code>ollama launch claude</code> a saját mappájába írja a beállításait: a <code>~/.ollama/config.json</code> fájlba, valamint a Claude Code <code>~/.claude.json</code> fájljába és <code>~/.claude/</code> mappájába. A labor futtatásában a Claude Code nem ismerte fel a qwen4-et, és figyelmeztetett, hogy 1 millió tokenes kontextusablakot feltételez, míg az Ollama azt a kontextust adja, amellyel elindították (a laborban 16 384); <a href="https://code.claude.com/docs/en/model-config#correct-the-window-for-a-gateway-or-custom-model-id">a Claude Code dokumentációja</a> megmutatja, hogyan állíthatja be az ablakot egy ilyen modellhez. A parancs működött. Arra a kérdésre, melyik objektum rendereli Fluiddal a TYPO3 v14 oldalt, a modell a FLUIDTEMPLATE-et nevezte szabványos útnak. A FLUIDTEMPLATE a TYPO3 14-ben továbbra is működik; a TYPO3 13.1 óta létező PAGEVIEW egy teljes oldal renderelésére készült, és kevesebb konfigurációt igényel, ahogy a TYPO3 változásnaplója és TypoScript-referenciája írja.</p><p>Az Ollama modelloldala egyetlen paranccsal indítja a Claude Code-ot ezzel a modellel (lent az első sor). A TYPO3-beli nr-llm-hez az ollama adaptert válassza; a labor DDEV-konténeréből a gazdagép host.docker.internal néven érhető el (második sor). Mindkettő beállítását az áttekintő oldal „Helyi modell csatlakoztatása az eszközeihez” része írja le.</p><pre><code>ollama launch claude --model qwen4
+        http://host.docker.internal:11434</code></pre>
+  - title:
+      en: Check the memory
+      de: Den Speicher prüfen
+      zh: 检查内存
+      hu: A memória ellenőrzése
+    text:
+      en: "<p><code>ollama ps</code> lists the loaded model with its size and where it runs: “100% GPU” means entirely in graphics or unified memory, a split such as “48%/52% CPU/GPU” means part of it runs on the CPU, which is usually slower. Ollama prints whole gigabytes and cuts off the decimals: the lab’s 24.8 to 25.8 GB showed as 24 GB or 25 GB, and <code>ollama list</code> shows 35 GB for the 35.9 GB download.</p><pre><code>ollama ps</code></pre>"
+      de: "<p><code>ollama ps</code> listet das geladene Modell mit seiner Größe und dem Ort, an dem es läuft: „100% GPU“ heißt ganz im Grafik- oder gemeinsamen Speicher, eine Aufteilung wie „48%/52% CPU/GPU“ heißt, ein Teil läuft auf der CPU, was meist langsamer ist. Ollama gibt ganze Gigabyte aus und schneidet die Nachkommastellen ab: Die 24,8 bis 25,8 GB des Labors erschienen als 24 GB oder 25 GB, und <code>ollama list</code> zeigt 35 GB für den Download von 35,9 GB.</p><pre><code>ollama ps</code></pre>"
+      zh: "<p><code>ollama ps</code> 会列出已加载的模型、大小及其运行位置：“100% GPU” 表示完全位于显存或统一内存中；“48%/52% CPU/GPU” 这样的拆分表示部分在 CPU 上运行，通常会更慢。Ollama 只显示整数 GB，并直接舍去小数：本实验室的 24.8 至 25.8 GB 显示为 24 GB 或 25 GB，<code>ollama list</code> 对 35.9 GB 的下载显示为 35 GB。</p><pre><code>ollama ps</code></pre>"
+      hu: "<p>Az <code>ollama ps</code> kilistázza a betöltött modellt a méretével és azzal, hol fut: a „100% GPU” azt jelenti, hogy teljesen a video- vagy egységes memóriában, egy „48%/52% CPU/GPU” felosztás azt, hogy egy része a CPU-n fut, ami általában lassabb. Az Ollama egész gigabájtokat ír ki, és levágja a tizedeseket: a labor 24,8–25,8 GB-ja 24 GB-ként vagy 25 GB-ként jelent meg, az <code>ollama list</code> pedig 35 GB-ot mutat a 35,9 GB-os letöltésre.</p><pre><code>ollama ps</code></pre>"
+  text:
+    en: <p>The steps of this route:</p><ol><li><a href="t3://page?uid=current#use-step-1">Ask a first TYPO3 question</a></li><li><a href="t3://page?uid=current#use-step-2">Use the OpenAI-compatible endpoint</a></li><li><a href="t3://page?uid=current#use-step-3">Connect a coding agent and TYPO3</a></li><li><a href="t3://page?uid=current#use-step-4">Check the memory</a></li></ol>
+    de: <p>Die Schritte dieses Wegs:</p><ol><li><a href="t3://page?uid=current#use-step-1">Eine erste TYPO3-Frage stellen</a></li><li><a href="t3://page?uid=current#use-step-2">Den OpenAI-kompatiblen Endpunkt nutzen</a></li><li><a href="t3://page?uid=current#use-step-3">Coding-Agent und TYPO3 anbinden</a></li><li><a href="t3://page?uid=current#use-step-4">Den Speicher prüfen</a></li></ol>
+    zh: <p>此方式的步骤：</p><ol><li><a href="t3://page?uid=current#use-step-1">提出第一个 TYPO3 问题</a></li><li><a href="t3://page?uid=current#use-step-2">使用 OpenAI 兼容端点</a></li><li><a href="t3://page?uid=current#use-step-3">连接编程智能体和 TYPO3</a></li><li><a href="t3://page?uid=current#use-step-4">检查内存</a></li></ol>
+    hu: <p>Az út lépései:</p><ol><li><a href="t3://page?uid=current#use-step-1">Az első TYPO3-kérdés</a></li><li><a href="t3://page?uid=current#use-step-2">Az OpenAI-kompatibilis végpont használata</a></li><li><a href="t3://page?uid=current#use-step-3">Kódoló ágens és TYPO3 csatlakoztatása</a></li><li><a href="t3://page?uid=current#use-step-4">A memória ellenőrzése</a></li></ol>
+- id: use-steps-more
+  type: text
+  space: joined
+  html:
+    en: "<p>How to connect a coding agent and nr-llm in TYPO3 to such an endpoint is on the overview page.</p>"
+    de: "<p>Wie Sie einen Coding-Agenten und nr-llm in TYPO3 an einen solchen Endpunkt anbinden, steht auf der Übersichtsseite.</p>"
+    zh: "<p>如何把编程智能体和 TYPO3 中的 nr-llm 连接到这样的端点，见概览页。</p>"
+    hu: "<p>Hogy kódoló ágenst és a TYPO3-beli nr-llm-et hogyan csatlakoztathat egy ilyen végponthoz, az áttekintő oldalon olvasható.</p>"
+  link: "@page:localmodels"
+  link_text:
+    en: 'Local models: connect your tools'
+    de: 'Lokale Modelle: Werkzeuge anbinden'
+    zh: 本地模型：连接您的工具
+    hu: 'Helyi modellek: eszközök csatlakoztatása'
+- id: settings
+  type: callout
+  variant: info
+  html:
+    en: "<p><strong>Settings from the model card.</strong> Thinking mode (for code and agent tasks): temperature 1.0, top_p 0.95, top_k 20, min_p 0, presence_penalty 0. Without thinking: temperature 0.7, top_p 0.8, top_k 20, min_p 0, presence_penalty 1.5. Reasoning effort: xhigh, high (default), low or off. For long agent tasks, in frameworks with separate limits, the card suggests up to 262,144 tokens for reasoning and 131,072 for the final answer.</p>"
+    de: "<p><strong>Einstellungen aus der Model Card.</strong> Denkmodus (für Code und Agentenaufgaben): Temperatur 1,0, top_p 0,95, top_k 20, min_p 0, presence_penalty 0. Ohne Denken: Temperatur 0,7, top_p 0,8, top_k 20, min_p 0, presence_penalty 1,5. Denkaufwand: xhigh, high (Standard), low oder off. Für lange Agentenaufgaben schlägt die Card bei Frameworks mit getrennten Grenzen bis zu 262.144 Tokens für das Denken und 131.072 für die endgültige Antwort vor.</p>"
+    zh: "<p><strong>模型卡中的参数。</strong>思考模式（用于代码和智能体任务）：temperature 1.0、top_p 0.95、top_k 20、min_p 0、presence_penalty 0。非思考模式：temperature 0.7、top_p 0.8、top_k 20、min_p 0、presence_penalty 1.5。推理强度：xhigh、high（默认）、low 或 off。对于长时间的智能体任务，在支持分别设置上限的框架中，模型卡建议推理最多 262,144 个 token，最终回答最多 131,072 个 token。</p>"
+    hu: "<p><strong>Beállítások a modellkártyáról.</strong> Gondolkodó mód (kódhoz és ágensfeladatokhoz): temperature 1,0, top_p 0,95, top_k 20, min_p 0, presence_penalty 0. Gondolkodás nélkül: temperature 0,7, top_p 0,8, top_k 20, min_p 0, presence_penalty 1,5. Gondolkodási szint: xhigh, high (alapértelmezett), low vagy off. Hosszú ágensfeladatokhoz, külön korlátokat támogató keretrendszerekben a kártya legfeljebb 262 144 tokent javasol a gondolkodásra és 131 072-t a végső válaszra.</p>"
+  space: joined
+- id: help
+  type: accordion
+  anchor: help
+  space: joined
+  header:
+    en: If it does not work
+    de: Wenn es nicht funktioniert
+    zh: 无法运行时
+    hu: Ha nem működik
+  items:
+  - title:
+      en: Ollama or llama.cpp does not know the model
+      de: Ollama oder llama.cpp kennt das Modell nicht
+      zh: Ollama 或 llama.cpp 不认识该模型
+      hu: Az Ollama vagy a llama.cpp nem ismeri a modellt
+    text:
+      en: "<p>Ollama needs 0.40.21 or later, llama.cpp v1.1.1 or later; v1.1.0 lacks Qwen 4.</p>"
+      de: "<p>Ollama braucht 0.40.21 oder neuer, llama.cpp v1.1.1 oder neuer; v1.1.0 fehlt Qwen 4.</p>"
+      zh: "<p>Ollama 需要 0.40.21 或更新版本，llama.cpp 需要 v1.1.1 或更新版本；v1.1.0 不支持 Qwen 4。</p>"
+      hu: "<p>Az Ollamából 0.40.21 vagy újabb, a llama.cpp-ből v1.1.1 vagy újabb kell; a v1.1.0-ból hiányzik a Qwen 4.</p>"
+  - title:
+      en: Answers lose the thread in long tasks
+      de: Bei langen Aufgaben verlieren die Antworten den Faden
+      zh: 长任务中回答前后脱节
+      hu: Hosszú feladatoknál a válaszok elvesztik a fonalat
+    text:
+      en: "<p>The context is what Ollama chose at start (<code>ollama ps</code> shows it): 4,096 tokens on machines with less than 24 GiB of graphics memory. Set <code>OLLAMA_CONTEXT_LENGTH</code> higher if the memory allows.</p>"
+      de: "<p>Der Kontext ist der, den Ollama beim Start gewählt hat (<code>ollama ps</code> zeigt ihn): 4.096 Tokens auf Rechnern mit weniger als 24 GiB Grafikspeicher. Setzen Sie <code>OLLAMA_CONTEXT_LENGTH</code> höher, wenn der Speicher es erlaubt.</p>"
+      zh: "<p>上下文是 Ollama 启动时选定的（<code>ollama ps</code> 会显示）：显存低于 24 GiB 的机器上为 4,096 token。如果内存允许，请调高 <code>OLLAMA_CONTEXT_LENGTH</code>。</p>"
+      hu: "<p>A kontextus az, amelyet az Ollama induláskor választott (az <code>ollama ps</code> mutatja): 24 GiB-nál kevesebb videomemóriájú gépeken 4096 token. Ha a memória engedi, állítsa magasabbra az <code>OLLAMA_CONTEXT_LENGTH</code> értékét.</p>"
+  - title:
+      en: Small builds repeat themselves
+      de: Kleine Builds wiederholen sich
+      zh: 小版本反复输出相同内容
+      hu: A kis buildek ismétlik magukat
+    text:
+      en: "<p>Unsloth found that UD-IQ1_S, UD-IQ1_M and UD-IQ2_XXS sometimes loop and advises min_p 0.01 with presence_penalty 1.5.</p>"
+      de: "<p>Unsloth stellte fest, dass UD-IQ1_S, UD-IQ1_M und UD-IQ2_XXS manchmal in Schleifen geraten, und rät zu min_p 0.01 mit presence_penalty 1.5.</p>"
+      zh: "<p>Unsloth 发现 UD-IQ1_S、UD-IQ1_M 和 UD-IQ2_XXS 有时会陷入循环，建议使用 min_p 0.01 和 presence_penalty 1.5。</p>"
+      hu: "<p>Az Unsloth szerint az UD-IQ1_S, UD-IQ1_M és UD-IQ2_XXS néha hurokba kerül, ezért min_p 0.01-et és presence_penalty 1.5-öt javasol.</p>"
+  - title:
+      en: It is slow
+      de: Es ist langsam
+      zh: 运行很慢
+      hu: Lassú
+    text:
+      en: "<p><code>ollama ps</code> shows a CPU share: the model does not fit into graphics memory. Use a smaller build, or llama.cpp with the n-gram table on the SSD.</p>"
+      de: "<p><code>ollama ps</code> zeigt einen CPU-Anteil: Das Modell passt nicht in den Grafikspeicher. Nehmen Sie einen kleineren Build oder llama.cpp mit der N-Gramm-Tabelle auf der SSD.</p>"
+      zh: "<p><code>ollama ps</code> 显示有 CPU 占比：模型没有完全装进显存。改用更小的版本，或使用把 n-gram 表留在 SSD 上的 llama.cpp。</p>"
+      hu: "<p>Az <code>ollama ps</code> CPU-részt mutat: a modell nem fér el a videomemóriában. Válasszon kisebb buildet, vagy llama.cpp-t az n-gram-táblával az SSD-n.</p>"
+  - title:
+      en: The DDEV container cannot reach Ollama
+      de: Der DDEV-Container erreicht Ollama nicht
+      zh: DDEV 容器连不上 Ollama
+      hu: A DDEV-konténer nem éri el az Ollamát
+    text:
+      en: "<p>In this lab (DDEV with OrbStack) the container reaches Ollama at <code>host.docker.internal</code> even while Ollama listens on 127.0.0.1 only, and nr-llm calls it only after <code>host.docker.internal</code> is added to TYPO3’s allowed hosts, as the overview page shows. Where Docker does not forward to the host’s loopback address, Ollama’s FAQ explains <code>OLLAMA_HOST</code>.</p>"
+      de: "<p>In diesem Labor (DDEV mit OrbStack) erreicht der Container Ollama unter <code>host.docker.internal</code>, auch wenn Ollama nur auf 127.0.0.1 lauscht, und nr-llm ruft es erst auf, wenn <code>host.docker.internal</code> in den erlaubten Hosts von TYPO3 steht, wie die Übersichtsseite zeigt. Wo Docker nicht an die Loopback-Adresse des Hosts weiterleitet, erklärt Ollamas FAQ <code>OLLAMA_HOST</code>.</p>"
+      zh: "<p>在本实验室（DDEV 搭配 OrbStack）中，即使 Ollama 只监听 127.0.0.1，容器也能通过 <code>host.docker.internal</code> 访问它；而 nr-llm 只有在 <code>host.docker.internal</code> 加入 TYPO3 的允许主机列表后才会调用它，见概览页。如果 Docker 不转发到宿主机的回环地址，Ollama 的 FAQ 介绍了 <code>OLLAMA_HOST</code>。</p>"
+      hu: "<p>Ebben a laborban (DDEV OrbStackkel) a konténer akkor is eléri az Ollamát a <code>host.docker.internal</code> címen, ha az Ollama csak a 127.0.0.1 címen figyel, az nr-llm pedig csak akkor hívja, ha a <code>host.docker.internal</code> szerepel a TYPO3 engedélyezett hosztjai között, ahogy az áttekintő oldal mutatja. Ahol a Docker nem továbbít a gazdagép loopback-címére, az Ollama GYIK-je leírja az <code>OLLAMA_HOST</code> beállítását.</p>"
+  - title:
+      en: Windows shows squares in the progress bar
+      de: Windows zeigt Kästchen im Fortschrittsbalken
+      zh: Windows 进度条显示方块
+      hu: Windowson négyzetek látszanak a folyamatjelzőben
+    text:
+      en: "<p>Change the terminal font (Ollama’s Windows documentation).</p>"
+      de: "<p>Ändern Sie die Terminal-Schrift (Windows-Dokumentation von Ollama).</p>"
+      zh: "<p>更换终端字体（Ollama 的 Windows 文档）。</p>"
+      hu: "<p>Váltson terminálbetűtípust (az Ollama Windows-dokumentációja).</p>"
+- id: speed-intro
+  type: section
+  anchor: speeds
+  header:
+    en: Speeds others have published
+    de: Von anderen veröffentlichte Geschwindigkeiten
+    zh: 他人公布的速度
+    hu: Mások által közzétett sebességek
+  text:
+    en: Unsloth’s measurements, and the lab’s own runs on a MacBook Pro with M1 Max and 64 GB, a fifth machine and not one of the hardware page’s four.
+    de: Messungen von Unsloth und die eigenen Läufe des Labors auf einem MacBook Pro mit M1 Max und 64 GB, einem fünften Rechner und keinem der vier der Hardware-Seite.
+    zh: Unsloth 的测量结果，以及本实验室在一台 M1 Max、64 GB 的 MacBook Pro 上的多次实测；这是第五台机器，不属于硬件页的四台。
+    hu: Az Unsloth mérései és a labor saját futtatásai egy M1 Max-os, 64 GB-os MacBook Prón, amely ötödik gép, nem a hardveroldal négy gépének egyike.
+- id: speed
+  type: table
+  columns:
+  - en: Who measured
+    de: Wer gemessen hat
+    zh: 测量者
+    hu: Ki mérte
+  - en: Hardware
+    de: Hardware
+    zh: 硬件
+    hu: Hardver
+  - en: Build and settings
+    de: Build und Einstellungen
+    zh: 版本与设置
+    hu: Build és beállítások
+  - en: Result
+    de: Ergebnis
+    zh: 结果
+    hu: Eredmény
+  - en: Date
+    de: Datum
+    zh: 日期
+    hu: Dátum
+  rows:
+  - - Unsloth
+    - MacBook Pro M5 Max, 128 GB
+    - en: MLX 4-bit, 512-token prompt
+      de: MLX 4 Bit, Prompt mit 512 Tokens
+      zh: MLX 4 位，512 token 提示
+      hu: MLX 4 bit, 512 tokenes prompt
+    - en: 75 tokens/s, 35.0 GB peak
+      de: 75 Tokens/s, 35,0 GB Spitze
+      zh: 75 token/秒，峰值 35.0 GB
+      hu: 75 token/s, 35,0 GB csúcs
+    - en: guide updated 4 December 2026
+      de: Anleitung vom 4. Dezember 2026
+      zh: 指南更新于 2026 年 12 月 4 日
+      hu: útmutató frissítve 2026. december 4.
+  - - Unsloth
+    - MacBook Pro M5 Max, 128 GB
+    - en: MLX 4-bit, 4,096-token prompt
+      de: MLX 4 Bit, Prompt mit 4.096 Tokens
+      zh: MLX 4 位，4,096 token 提示
+      hu: MLX 4 bit, 4096 tokenes prompt
+    - en: 69 tokens/s, 36.2 GB peak
+      de: 69 Tokens/s, 36,2 GB Spitze
+      zh: 69 token/秒，峰值 36.2 GB
+      hu: 69 token/s, 36,2 GB csúcs
+    - en: guide updated 4 December 2026
+      de: Anleitung vom 4. Dezember 2026
+      zh: 指南更新于 2026 年 12 月 4 日
+      hu: útmutató frissítve 2026. december 4.
+  - - Unsloth
+    - Mac M5 Max, 128 GB
+    - en: llama.cpp, UD-Q4_K_XL
+      de: llama.cpp, UD-Q4_K_XL
+      zh: llama.cpp，UD-Q4_K_XL
+      hu: llama.cpp, UD-Q4_K_XL
+    - en: 91.2 tokens/s; 118.5 with MTP on code
+      de: 91,2 Tokens/s; 118,5 mit MTP bei Code
+      zh: 91.2 token/秒；代码任务开启 MTP 时 118.5
+      hu: 91,2 token/s; kódnál MTP-vel 118,5
+    - en: guide updated 4 December 2026
+      de: Anleitung vom 4. Dezember 2026
+      zh: 指南更新于 2026 年 12 月 4 日
+      hu: útmutató frissítve 2026. december 4.
+  - - Unsloth
+    - RTX Spark, 128 GB
+    - en: llama.cpp, UD-Q4_K_XL
+      de: llama.cpp, UD-Q4_K_XL
+      zh: llama.cpp，UD-Q4_K_XL
+      hu: llama.cpp, UD-Q4_K_XL
+    - en: 62.8 tokens/s; 81.3 with MTP on code
+      de: 62,8 Tokens/s; 81,3 mit MTP bei Code
+      zh: 62.8 token/秒；代码任务开启 MTP 时 81.3
+      hu: 62,8 token/s; kódnál MTP-vel 81,3
+    - en: guide updated 4 December 2026
+      de: Anleitung vom 4. Dezember 2026
+      zh: 指南更新于 2026 年 12 月 4 日
+      hu: útmutató frissítve 2026. december 4.
+  - - Unsloth
+    - RTX 5090, 32 GB
+    - en: llama.cpp, UD-Q4_K_XL
+      de: llama.cpp, UD-Q4_K_XL
+      zh: llama.cpp，UD-Q4_K_XL
+      hu: llama.cpp, UD-Q4_K_XL
+    - en: 174.9 tokens/s on code, 168.6 on prose; 224.0 with MTP on code
+      de: 174,9 Tokens/s bei Code, 168,6 bei Prosa; 224,0 mit MTP bei Code
+      zh: 代码 174.9 token/秒，散文 168.6；代码任务开启 MTP 时 224.0
+      hu: kódnál 174,9 token/s, prózánál 168,6; kódnál MTP-vel 224,0
+    - en: guide updated 4 December 2026
+      de: Anleitung vom 4. Dezember 2026
+      zh: 指南更新于 2026 年 12 月 4 日
+      hu: útmutató frissítve 2026. december 4.
+  - - en: This lab
+      de: Dieses Labor
+      zh: 本实验室
+      hu: Ez a labor
+    - MacBook Pro M1 Max, 64 GB
+    - en: Ollama 0.40.21, qwen4 (MLX build), 16k context, 507-token prompt
+      de: Ollama 0.40.21, qwen4 (MLX-Build), 16k Kontext, Prompt mit 507 Tokens
+      zh: Ollama 0.40.21，qwen4（MLX 版本），16k 上下文，507 token 提示
+      hu: Ollama 0.40.21, qwen4 (MLX-build), 16k kontextus, 507 tokenes prompt
+    - en: 41.5–44.3 tokens/s
+      de: 41,5–44,3 Tokens/s
+      zh: 41.5–44.3 token/秒
+      hu: 41,5–44,3 token/s
+    - en: 5 December 2026
+      de: 5. Dezember 2026
+      zh: 2026 年 12 月 5 日
+      hu: 2026. december 5.
+  - - en: This lab
+      de: Dieses Labor
+      zh: 本实验室
+      hu: Ez a labor
+    - MacBook Pro M1 Max, 64 GB
+    - en: Ollama 0.40.21, qwen4 (MLX build), 16k context, 507-token prompt
+      de: Ollama 0.40.21, qwen4 (MLX-Build), 16k Kontext, Prompt mit 507 Tokens
+      zh: Ollama 0.40.21，qwen4（MLX 版本），16k 上下文，507 token 提示
+      hu: Ollama 0.40.21, qwen4 (MLX-build), 16k kontextus, 507 tokenes prompt
+    - en: 40.8–43.5 tokens/s
+      de: 40,8–43,5 Tokens/s
+      zh: 40.8–43.5 token/秒
+      hu: 40,8–43,5 token/s
+    - en: 6 December 2026
+      de: 6. Dezember 2026
+      zh: 2026 年 12 月 6 日
+      hu: 2026. december 6.
+  - - en: This lab
+      de: Dieses Labor
+      zh: 本实验室
+      hu: Ez a labor
+    - MacBook Pro M1 Max, 64 GB
+    - en: Ollama 0.40.21, qwen4 (MLX build), 16k context, 3,943-token prompt
+      de: Ollama 0.40.21, qwen4 (MLX-Build), 16k Kontext, Prompt mit 3.943 Tokens
+      zh: Ollama 0.40.21，qwen4（MLX 版本），16k 上下文，3,943 token 提示
+      hu: Ollama 0.40.21, qwen4 (MLX-build), 16k kontextus, 3943 tokenes prompt
+    - en: 40.1–45.2 tokens/s
+      de: 40,1–45,2 Tokens/s
+      zh: 40.1–45.2 token/秒
+      hu: 40,1–45,2 token/s
+    - en: 5 December 2026
+      de: 5. Dezember 2026
+      zh: 2026 年 12 月 5 日
+      hu: 2026. december 5.
+  - - en: This lab
+      de: Dieses Labor
+      zh: 本实验室
+      hu: Ez a labor
+    - MacBook Pro M1 Max, 64 GB
+    - en: Ollama 0.40.21, qwen4 (MLX build), 16k context, 3,943-token prompt
+      de: Ollama 0.40.21, qwen4 (MLX-Build), 16k Kontext, Prompt mit 3.943 Tokens
+      zh: Ollama 0.40.21，qwen4（MLX 版本），16k 上下文，3,943 token 提示
+      hu: Ollama 0.40.21, qwen4 (MLX-build), 16k kontextus, 3943 tokenes prompt
+    - en: 41.2 and 45.2 tokens/s; one run at 23.5
+      de: 41,2 und 45,2 Tokens/s; ein Lauf mit 23,5
+      zh: 41.2 和 45.2 token/秒；另有一次 23.5
+      hu: 41,2 és 45,2 token/s; egy futtatás 23,5
+    - en: 6 December 2026
+      de: 6. Dezember 2026
+      zh: 2026 年 12 月 6 日
+      hu: 2026. december 6.
+  - - en: This lab
+      de: Dieses Labor
+      zh: 本实验室
+      hu: Ez a labor
+    - MacBook Pro M1 Max, 64 GB
+    - en: llama.cpp 1.1.1, UD-Q4_K_XL, llama-bench
+      de: llama.cpp 1.1.1, UD-Q4_K_XL, llama-bench
+      zh: llama.cpp 1.1.1，UD-Q4_K_XL，llama-bench
+      hu: llama.cpp 1.1.1, UD-Q4_K_XL, llama-bench
+    - en: 44.6 tokens/s
+      de: 44,6 Tokens/s
+      zh: 44.6 token/秒
+      hu: 44,6 token/s
+    - en: 5 December 2026
+      de: 5. Dezember 2026
+      zh: 2026 年 12 月 5 日
+      hu: 2026. december 5.
+- id: speed-note
+  type: callout
+  variant: info
+  html:
+    en: "<p><strong>The settings behind these numbers.</strong> MLX: Unsloth’s 4-bit MLX build, mlx 0.32.5, 128 tokens generated. llama.cpp: greedy decoding, thinking off, decode speed; “with MTP” uses the model’s built-in multi-token prediction head with a draft depth of 1 (<code>--spec-type draft-mtp --spec-draft-n-max 1</code>), and Unsloth recommends depth 2. Unsloth names one machine “RTX Spark (128 GB)” without saying more.</p><p><strong>The lab’s rows.</strong> MacBook Pro M1 Max with 64 GB, macOS 26.7.3, a shared machine with other work running. Ollama ran its MLX build (nvfp4) on its MLX runner, which drafts tokens with the model’s multi-token prediction head; thinking off, temperature 0, at most 128 tokens generated (101 to 128), context 16,384, three runs per prompt and day. The 1-minute load was 5.9 to 11.1 during the timed runs of 5 December and 3.5 to 6.0 on 6 December, when the same script ran again. Eleven of the twelve runs wrote 40.1 to 45.2 tokens/s; one run of the repeat fell to 23.5 while the load rose. Prompt processing: 243 to 289 tokens/s in the first run of each prompt, then 562 to 572 at 507 tokens and 466 to 485 at 3,943. Load time 8.3 s and 12.1 s. Memory: Ollama reported 24.8 to 25.8 GB, “100% GPU”; the peak footprint of its processes on 5 December was about 29 GB (27,699 MiB, the measuring script included). llama.cpp, 5 December, load 6.6 rising to 21.3: <code>llama-bench -p 512,4096 -n 128 -r 3</code> with its default tensor placement, prompt 634 and 635 tokens/s; llama-server with the page’s command plus <code>-c 16384 --port 8091</code> projected 23,565 MiB of device memory and left the 10,986 MiB (11.5 GB) n-gram table on disk. Unsloth publishes 91.2 tokens/s for the same build on an M5 Max.</p>"
+    de: "<p><strong>Die Einstellungen hinter diesen Zahlen.</strong> MLX: Unsloths 4-Bit-MLX-Build, mlx 0.32.5, 128 erzeugte Tokens. llama.cpp: Greedy-Decoding, Denken aus, Schreibgeschwindigkeit; „mit MTP“ nutzt den eingebauten Mehr-Token-Vorhersagekopf des Modells mit Entwurfstiefe 1 (<code>--spec-type draft-mtp --spec-draft-n-max 1</code>), Unsloth empfiehlt Tiefe 2. Einen Rechner nennt Unsloth „RTX Spark (128 GB)“, ohne mehr zu sagen.</p><p><strong>Die Zeilen des Labors.</strong> MacBook Pro M1 Max mit 64 GB, macOS 26.7.3, ein geteilter Rechner, auf dem andere Arbeit lief. Ollama betrieb seinen MLX-Build (nvfp4) mit seinem MLX-Runner, der Tokens mit dem Mehr-Token-Vorhersagekopf des Modells vorausschreibt; Denken aus, Temperatur 0, höchstens 128 erzeugte Tokens (101 bis 128), Kontext 16.384, drei Läufe pro Prompt und Tag. Die Last der letzten Minute lag während der gemessenen Läufe am 5. Dezember bei 5,9 bis 11,1 und am 6. Dezember, als dasselbe Skript erneut lief, bei 3,5 bis 6,0. Elf der zwölf Läufe schrieben 40,1 bis 45,2 Tokens/s; ein Lauf der Wiederholung fiel auf 23,5, während die Last stieg. Prompt-Verarbeitung: 243 bis 289 Tokens/s im ersten Lauf jedes Prompts, dann 562 bis 572 bei 507 Tokens und 466 bis 485 bei 3.943. Ladezeit 8,3 s und 12,1 s. Speicher: Ollama meldete 24,8 bis 25,8 GB, „100% GPU“; der höchste Speicherbedarf seiner Prozesse lag am 5. Dezember bei etwa 29 GB (27.699 MiB, das Messskript eingeschlossen). llama.cpp, 5. Dezember, Last 6,6 auf 21,3 steigend: <code>llama-bench -p 512,4096 -n 128 -r 3</code> mit seiner Standardverteilung der Tensoren, Prompt 634 und 635 Tokens/s; llama-server mit dem Befehl der Seite plus <code>-c 16384 --port 8091</code> plante 23.565 MiB Gerätespeicher ein und ließ die N-Gramm-Tabelle mit 10.986 MiB (11,5 GB) auf der Platte. Unsloth veröffentlicht 91,2 Tokens/s für denselben Build auf einem M5 Max.</p>"
+    zh: "<p><strong>这些数字背后的设置。</strong>MLX：Unsloth 的 4 位 MLX 版本，mlx 0.32.5，生成 128 个 token。llama.cpp：贪心解码，关闭思考，统计生成速度；“开启 MTP” 指使用模型内置的多 token 预测头，草稿深度为 1（<code>--spec-type draft-mtp --spec-draft-n-max 1</code>），Unsloth 推荐深度 2。其中一台机器被 Unsloth 称为 “RTX Spark (128 GB)”，未作更多说明。</p><p><strong>本实验室的数据。</strong>M1 Max、64 GB 的 MacBook Pro，macOS 26.7.3，一台同时运行着其他工作的共享机器。Ollama 用其 MLX 运行器运行 MLX 版本（nvfp4），该运行器用模型的多 token 预测头预先起草 token；关闭思考，温度 0，最多生成 128 个 token（实际 101 至 128），上下文 16,384，每个提示每天运行三次。12 月 5 日计时运行期间 1 分钟负载为 5.9 至 11.1；12 月 6 日用同一脚本重测时为 3.5 至 6.0。十二次运行中有十一次达到 40.1 至 45.2 token/秒；重测中有一次在负载上升时降到 23.5。提示处理：每个提示第一次运行为 243 至 289 token/秒，之后 507 token 时为 562 至 572，3,943 token 时为 466 至 485。加载时间 8.3 秒和 12.1 秒。内存：Ollama 报告 24.8 至 25.8 GB、“100% GPU”；12 月 5 日其进程的内存峰值约 29 GB（27,699 MiB，含测量脚本）。llama.cpp，12 月 5 日，负载从 6.6 升至 21.3：<code>llama-bench -p 512,4096 -n 128 -r 3</code>，使用其默认的张量分配，提示 634 和 635 token/秒；llama-server 使用本页命令并加上 <code>-c 16384 --port 8091</code>，预计使用 23,565 MiB 设备内存，10,986 MiB（11.5 GB）的 n-gram 表留在磁盘上。Unsloth 公布同一版本在 M5 Max 上为 91.2 token/秒。</p>"
+    hu: "<p><strong>A számok mögötti beállítások.</strong> MLX: az Unsloth 4 bites MLX-buildje, mlx 0.32.5, 128 generált token. llama.cpp: mohó dekódolás, gondolkodás kikapcsolva, írási sebesség; az „MTP-vel” a modell beépített több tokenes előrejelző fejét használja 1-es vázlatmélységgel (<code>--spec-type draft-mtp --spec-draft-n-max 1</code>), az Unsloth 2-es mélységet ajánl. Az egyik gépet az Unsloth „RTX Spark (128 GB)” néven említi, további részletek nélkül.</p><p><strong>A labor sorai.</strong> M1 Max-os, 64 GB-os MacBook Pro, macOS 26.7.3, megosztott gép, amelyen más munka is futott. Az Ollama az MLX-buildjét (nvfp4) az MLX-futtatójával futtatta, amely a modell több tokenes előrejelző fejével előre vázol tokeneket; gondolkodás kikapcsolva, 0 hőmérséklet, legfeljebb 128 generált token (101–128), 16 384 tokenes kontextus, promptonként és naponként három futtatás. Az 1 perces terhelés december 5-én a mért futtatások alatt 5,9 és 11,1 között volt, december 6-án, amikor ugyanaz a szkript újra lefutott, 3,5 és 6,0 között. A tizenkét futtatásból tizenegy 40,1–45,2 token/s-ot írt; az ismétlés egyik futtatása 23,5-re esett, miközben a terhelés nőtt. Promptfeldolgozás: minden prompt első futtatásában 243–289 token/s, utána 507 tokennél 562–572, 3943 tokennél 466–485. Betöltési idő 8,3 s és 12,1 s. Memória: az Ollama 24,8–25,8 GB-ot jelzett, „100% GPU”; folyamatainak csúcsfoglalása december 5-én kb. 29 GB volt (27 699 MiB, a mérőszkripttel együtt). llama.cpp, december 5., a terhelés 6,6-ról 21,3-ra nőtt: <code>llama-bench -p 512,4096 -n 128 -r 3</code> az alapértelmezett tenzorelhelyezéssel, prompt 634 és 635 token/s; a llama-server az oldal parancsával, plusz <code>-c 16384 --port 8091</code> kapcsolókkal 23 565 MiB eszközmemóriát tervezett be, a 10 986 MiB-os (11,5 GB) n-gram-tábla a lemezen maradt. Az Unsloth ugyanerre a buildre M5 Max-on 91,2 token/s-ot közöl.</p>"
+  space: joined
+- id: typo3-intro
+  type: section
+  anchor: typo3
+  header:
+    en: On TYPO3 tasks
+    de: Bei TYPO3-Aufgaben
+    zh: TYPO3 任务表现
+    hu: TYPO3-feladatokon
+- id: typo3
+  type: callout
+  variant: note
+  html:
+    en: "<p><strong>4 of 10 right.</strong> The lab asked Qwen 4 35B ten TYPO3 v14 questions with answers checked against TYPO3 v14.3.12’s source and changelog, three runs each (Ollama 0.40.21 with its MLX build, thinking on at its default “high”, the model card’s settings, context 16,384, at most 12,000 generated tokens per run, thinking included). Four questions were right in at least two of three runs; 11 of 30 runs were right; 7 runs reached the token limit, 5 of them without any answer. It answered f:link.page right every time and never got PAGEVIEW, a site set setting (both exist since TYPO3 13.1), the DataHandler call or a Content Blocks 2.x element right; several wrong answers stated code and paths as fact. For TYPO3 v14 work, give it the documentation or the installed source and check every answer.</p>"
+    de: "<p><strong>4 von 10 richtig.</strong> Das Labor hat Qwen 4 35B zehn Fragen zu TYPO3 v14 gestellt, deren Antworten am Quellcode und Changelog von TYPO3 v14.3.12 geprüft wurden, je drei Läufe (Ollama 0.40.21 mit seinem MLX-Build, Denken an mit seinem Standard „high“, die Einstellungen der Model Card, Kontext 16.384, höchstens 12.000 erzeugte Tokens je Lauf, das Denken eingeschlossen). Vier Fragen waren in mindestens zwei von drei Läufen richtig; 11 von 30 Läufen waren richtig; 7 Läufe erreichten die Token-Grenze, 5 davon ohne jede Antwort. f:link.page beantwortete es jedes Mal richtig; PAGEVIEW, eine Einstellung in einem Site Set (beide gibt es seit TYPO3 13.1), den Aufruf des DataHandler und ein Element mit Content Blocks 2.x nie; mehrere falsche Antworten stellten Code und Pfade als Tatsache hin. Geben Sie ihm für TYPO3-14-Arbeit die Dokumentation oder den installierten Quellcode mit, und prüfen Sie jede Antwort.</p>"
+    zh: "<p><strong>10 题答对 4 题。</strong>本实验室向 Qwen 4 35B 提出了十个 TYPO3 v14 问题，答案对照 TYPO3 v14.3.12 的源码和变更日志核对，每题运行三次（Ollama 0.40.21 及其 MLX 版本，开启思考，默认 “high”，使用模型卡参数，上下文 16,384，每次运行最多生成 12,000 token，含思考部分）。有四题在三次中至少两次答对；30 次运行中 11 次正确；7 次达到 token 上限，其中 5 次没有给出任何回答。它每次都答对了 f:link.page，而 PAGEVIEW、站点集设置（两者自 TYPO3 13.1 起就有）、DataHandler 调用和 Content Blocks 2.x 元素一次也没有答对；有几个错误回答把代码和路径当作事实来陈述。用于 TYPO3 v14 工作时，请为它提供文档或已安装的源码，并核对每一个回答。</p>"
+    hu: "<p><strong>10-ből 4 helyes.</strong> A labor tíz TYPO3 v14-kérdést tett fel a Qwen 4 35B-nek, a válaszokat a TYPO3 v14.3.12 forráskódja és változásnaplója alapján ellenőrizve, kérdésenként három futtatással (Ollama 0.40.21 az MLX-buildjével, gondolkodás bekapcsolva az alapértelmezett „high” szinten, a modellkártya beállításai, 16 384 tokenes kontextus, futtatásonként legfeljebb 12 000 generált token, a gondolkodással együtt). Négy kérdés volt helyes legalább három futtatásból kettőben; 30 futtatásból 11 volt helyes; 7 futtatás elérte a tokenkorlátot, ebből 5 semmilyen választ nem adott. Az f:link.page kérdésre minden alkalommal helyesen válaszolt, a PAGEVIEW-ra, a site set beállításra (mindkettő a TYPO3 13.1 óta létezik), a DataHandler-hívásra és a Content Blocks 2.x elemre egyszer sem; több hibás válasz kódot és útvonalakat állított tényként. TYPO3 v14-munkához adja mellé a dokumentációt vagy a telepített forráskódot, és ellenőrizzen minden választ.</p>"
+- id: typo3-results
+  type: table
+  space: joined
+  columns:
+  - en: Question (TYPO3 v14)
+    de: Frage (TYPO3 v14)
+    zh: 问题（TYPO3 v14）
+    hu: Kérdés (TYPO3 v14)
+  - en: Runs right
+    de: Läufe richtig
+    zh: 正确次数
+    hu: Helyes futtatás
+  - en: What went wrong
+    de: Was falsch war
+    zh: 出错之处
+    hu: Mi volt hibás
+  rows:
+  - - en: TCA select with selectSingle
+      de: TCA-Select mit selectSingle
+      zh: TCA select（selectSingle）
+      hu: TCA select selectSingle-lel
+    - en: 2 of 3
+      de: 2 von 3
+      zh: 2 / 3
+      hu: 2 / 3
+    - en: one run used an outdated item format
+      de: ein Lauf nutzte ein veraltetes Format der Items
+      zh: 一次使用了过时的 items 格式
+      hu: egy futtatás elavult items-formátumot használt
+  - - en: TypoScript PAGEVIEW
+      de: TypoScript PAGEVIEW
+      zh: TypoScript PAGEVIEW
+      hu: TypoScript PAGEVIEW
+    - en: 0 of 3
+      de: 0 von 3
+      zh: 0 / 3
+      hu: 0 / 3
+    - en: doubted PAGEVIEW, wrong paths and folder
+      de: bezweifelte PAGEVIEW, falsche Pfade und Ordner
+      zh: 怀疑 PAGEVIEW 存在，路径和文件夹错误
+      hu: kételkedett a PAGEVIEW-ban, rossz útvonalak és mappa
+  - - en: Fluid f:link.page
+      de: Fluid f:link.page
+      zh: Fluid f:link.page
+      hu: Fluid f:link.page
+    - en: 3 of 3
+      de: 3 von 3
+      zh: 3 / 3
+      hu: 3 / 3
+    - en: "–"
+      de: "–"
+      zh: "–"
+      hu: "–"
+  - - en: XLIFF 2.0 label file
+      de: XLIFF-2.0-Label-Datei
+      zh: XLIFF 2.0 标签文件
+      hu: XLIFF 2.0 címkefájl
+    - en: 2 of 3
+      de: 2 von 3
+      zh: 2 / 3
+      hu: 2 / 3
+    - en: one run mixed in XLIFF 1.2
+      de: ein Lauf mischte XLIFF 1.2 hinein
+      zh: 一次混入了 XLIFF 1.2
+      hu: egy futtatás XLIFF 1.2-t kevert bele
+  - - en: Public service in Services.yaml and attribute
+      de: Öffentlicher Service in Services.yaml und als Attribut
+      zh: Services.yaml 与属性中的公共服务
+      hu: Nyilvános szolgáltatás Services.yaml-ben és attribútummal
+    - en: 1 of 3
+      de: 1 von 3
+      zh: 1 / 3
+      hu: 1 / 3
+    - en: twice denied that the attribute exists
+      de: bestritt zweimal, dass das Attribut existiert
+      zh: 两次否认该属性存在
+      hu: kétszer tagadta, hogy az attribútum létezik
+  - - en: Site set setting
+      de: Einstellung in einem Site Set
+      zh: 站点集设置
+      hu: Site set beállítás
+    - en: 0 of 3
+      de: 0 von 3
+      zh: 0 / 3
+      hu: 0 / 3
+    - en: two runs cut off at the token limit; one complete but wrong (no settings root, wrong type name)
+      de: zwei Läufe an der Token-Grenze abgebrochen; einer vollständig, aber falsch (kein settings-Wurzelschlüssel, falscher Typname)
+      zh: 两次在 token 上限处中断；一次完整但错误（缺少 settings 根键，类型名错误）
+      hu: két futtatás a tokenkorlátnál megszakadt; egy teljes, de hibás (nincs settings gyökér, rossz típusnév)
+  - - en: PSR-14 listener with attribute
+      de: PSR-14-Listener mit Attribut
+      zh: 带属性的 PSR-14 监听器
+      hu: PSR-14 listener attribútummal
+    - en: 1 of 3
+      de: 1 von 3
+      zh: 1 / 3
+      hu: 1 / 3
+    - en: one run used a constant removed in TYPO3 12, one gave no answer
+      de: ein Lauf nutzte eine in TYPO3 12 entfernte Konstante, einer gab keine Antwort
+      zh: 一次使用了 TYPO3 12 已移除的常量，一次没有回答
+      hu: egy futtatás a TYPO3 12-ben eltávolított konstanst használt, egy nem adott választ
+  - - en: DataHandler call
+      de: Aufruf des DataHandler
+      zh: DataHandler 调用
+      hu: DataHandler-hívás
+    - en: 0 of 3
+      de: 0 von 3
+      zh: 0 / 3
+      hu: 0 / 3
+    - en: twice no answer, once a wrong argument
+      de: zweimal keine Antwort, einmal ein falsches Argument
+      zh: 两次无回答，一次参数错误
+      hu: kétszer nincs válasz, egyszer rossz argumentum
+  - - en: Content Blocks 2.x element
+      de: Element mit Content Blocks 2.x
+      zh: Content Blocks 2.x 元素
+      hu: Content Blocks 2.x elem
+    - en: 0 of 3
+      de: 0 von 3
+      zh: 0 / 3
+      hu: 0 / 3
+    - en: did not know the 2.x folder layout
+      de: kannte die Ordnerstruktur von 2.x nicht
+      zh: 不了解 2.x 的文件夹结构
+      hu: nem ismerte a 2.x mappaszerkezetét
+  - - en: Console command registration
+      de: Registrierung eines Konsolenbefehls
+      zh: 控制台命令注册
+      hu: Konzolparancs regisztrálása
+    - en: 2 of 3
+      de: 2 von 3
+      zh: 2 / 3
+      hu: 2 / 3
+    - en: one run without an answer
+      de: ein Lauf ohne Antwort
+      zh: 一次没有回答
+      hu: egy futtatás válasz nélkül
+- id: limits-intro
+  type: section
+  anchor: limits
+  header:
+    en: Limits, licence and sources
+    de: Grenzen, Lizenz und Quellen
+    zh: 限制、许可证与来源
+    hu: Korlátok, licenc és források
+- id: limits
+  type: callout
+  variant: warning
+  html:
+    en: "<p><strong>What to keep in mind.</strong></p><ul><li><strong>A new model:</strong> released on 4 December 2026; runtimes are still adding support, and instructions change from version to version.</li><li><strong>Tokenizer:</strong> the model card recommends Qwen’s own tokenizer implementation, which needs trust_remote_code; the Jinja chat template is included for compatibility only and can produce different token IDs.</li><li><strong>MLX:</strong> Unsloth’s MLX build is text only and its example needs a patch module (mlx_qwen4_moe) before mlx-lm loads it.</li><li><strong>Long agent tasks</strong> need generous output limits: in our test 7 of 30 runs ended at 12,000 tokens. The model got 11 of those 30 runs right, so check what it writes.</li></ul>"
+    de: "<p><strong>Was Sie bedenken sollten.</strong></p><ul><li><strong>Ein neues Modell:</strong> veröffentlicht am 4. Dezember 2026; die Laufzeiten bauen die Unterstützung noch aus, und Anleitungen ändern sich von Version zu Version.</li><li><strong>Tokenizer:</strong> Die Model Card empfiehlt die eigene Tokenizer-Implementierung von Qwen, die trust_remote_code braucht; die Jinja-Chat-Vorlage liegt nur zur Kompatibilität bei und kann andere Token-IDs erzeugen.</li><li><strong>MLX:</strong> Unsloths MLX-Build ist nur für Text, und sein Beispiel braucht ein Patch-Modul (mlx_qwen4_moe), bevor mlx-lm ihn lädt.</li><li><strong>Lange Agentenaufgaben</strong> brauchen großzügige Ausgabegrenzen: In unserem Test endeten 7 von 30 Läufen bei 12.000 Tokens. Das Modell hatte 11 dieser 30 Läufe richtig, prüfen Sie also, was es schreibt.</li></ul>"
+    zh: "<p><strong>需要注意的事项。</strong></p><ul><li><strong>新模型：</strong>2026 年 12 月 4 日发布；各运行环境仍在完善支持，操作说明会随版本变化。</li><li><strong>分词器：</strong>模型卡推荐使用 Qwen 自己的分词器实现，需要 trust_remote_code；附带的 Jinja 聊天模板仅为兼容而提供，可能产生不同的 token ID。</li><li><strong>MLX：</strong>Unsloth 的 MLX 版本只支持文本，其示例需要先加载补丁模块（mlx_qwen4_moe），mlx-lm 才能载入。</li><li><strong>长时间的智能体任务</strong>需要充足的输出上限：在我们的测试中，30 次运行有 7 次停在 12,000 token。模型在这 30 次运行中答对 11 次，因此请核对它写出的内容。</li></ul>"
+    hu: "<p><strong>Amit érdemes szem előtt tartani.</strong></p><ul><li><strong>Új modell:</strong> 2026. december 4-én jelent meg; a futtatókörnyezetek még bővítik a támogatást, és az útmutatók verzióról verzióra változnak.</li><li><strong>Tokenizáló:</strong> a modellkártya a Qwen saját tokenizáló-implementációját javasolja, amelyhez trust_remote_code kell; a Jinja csevegősablon csak a kompatibilitás miatt van mellékelve, és más token-azonosítókat adhat.</li><li><strong>MLX:</strong> az Unsloth MLX-buildje csak szöveges, és a példájához egy javítómodul (mlx_qwen4_moe) kell, mielőtt az mlx-lm betölti.</li><li><strong>Hosszú ágensfeladatokhoz</strong> bőséges kimeneti korlát kell: tesztünkben 30 futtatásból 7 a 12 000 tokennél ért véget. A modell e 30 futtatásból 11-et oldott meg helyesen, ezért ellenőrizze, amit ír.</li></ul>"
+- id: licence
+  type: text
+  header:
+    en: Licence
+    de: Lizenz
+    zh: 许可
+    hu: Licenc
+  html:
+    en: "<p>The weights are under the Apache License 2.0. It lets you use, change and redistribute the model, also commercially, if you keep the licence, the copyright and attribution notices and any NOTICE file, and mark the files you changed. It grants no right to the maker’s trademarks beyond naming where the work comes from, and it comes without warranty. The picture at the top is our own diagram; the page names Qwen in text.</p>"
+    de: "<p>Die Gewichte stehen unter der Apache License 2.0. Sie erlaubt, das Modell zu nutzen, zu ändern und weiterzugeben, auch kommerziell, wenn Sie die Lizenz, die Copyright- und Urheberhinweise und eine etwaige NOTICE-Datei behalten und die geänderten Dateien kennzeichnen. Sie gibt kein Recht an den Marken des Herstellers über die Nennung der Herkunft hinaus und kommt ohne Gewährleistung. Das Bild oben ist unser eigenes Diagramm; die Seite nennt Qwen im Text.</p>"
+    zh: "<p>权重采用 Apache License 2.0。它允许使用、修改和再分发模型，包括商业用途，前提是保留许可证、版权和署名声明以及任何 NOTICE 文件，并标明您修改过的文件。它不授予除说明作品来源以外的任何商标权利，且不提供担保。页首的图片是我们自己绘制的示意图；本页以文字提及 Qwen。</p>"
+    hu: "<p>A súlyok az Apache License 2.0 alá tartoznak. Ez megengedi a modell használatát, módosítását és továbbadását, üzleti célra is, ha megtartja a licencet, a szerzői jogi és forrásmegjelölő közleményeket és az esetleges NOTICE-fájlt, és megjelöli a módosított fájlokat. A gyártó védjegyeihez a származás megnevezésén túl nem ad jogot, és garancia nélkül érkezik. A fenti kép saját ábránk; az oldal a Qwent szövegben nevezi meg.</p>"
+  space: joined
+- id: sources
+  type: sources
+  items:
+  - title: Qwen4-35B-A3B model card (Qwen/Qwen4-35B-A3B)
+    url: https://huggingface.co/Qwen/Qwen4-35B-A3B
+    group:
+      en: Model and builds
+      de: Modell und Builds
+      zh: 模型与版本
+      hu: Modell és buildek
+  - title: "Qwen4 on GitHub, news of 2026-12-04: Qwen4-35B-A3B available on Hugging Face Hub and ModelScope"
+    read: '2026-12-06'
+    url: https://github.com/QwenLM/Qwen4
+    group:
+      en: Model and builds
+      de: Modell und Builds
+      zh: 模型与版本
+      hu: Modell és buildek
+  - title: Ollama qwen4 model page and tags (36–37 GB, bf16 114 GB)
+    url: https://ollama.com/library/qwen4/tags
+    group:
+      en: Ollama
+      de: Ollama
+      zh: Ollama
+      hu: Ollama
+  - title: Ollama download page (install commands)
+    url: https://ollama.com/download
+    group:
+      en: Ollama
+      de: Ollama
+      zh: Ollama
+      hu: Ollama
+  - title: Ollama release 0.40.21 (2026-12-04)
+    url: https://github.com/ollama/ollama/releases/tag/v0.40.21
+    group:
+      en: Ollama
+      de: Ollama
+      zh: Ollama
+      hu: Ollama
+  - title: Ollama docs, macOS (requirements, uninstall)
+    url: https://docs.ollama.com/macos
+    group:
+      en: Ollama
+      de: Ollama
+      zh: Ollama
+      hu: Ollama
+  - title: Ollama docs, Windows (requirements, uninstall)
+    url: https://docs.ollama.com/windows
+    group:
+      en: Ollama
+      de: Ollama
+      zh: Ollama
+      hu: Ollama
+  - title: Ollama docs, Linux (install, uninstall)
+    url: https://docs.ollama.com/linux
+    group:
+      en: Ollama
+      de: Ollama
+      zh: Ollama
+      hu: Ollama
+  - title: Ollama FAQ (context length, ollama ps, OLLAMA_HOST)
+    url: https://docs.ollama.com/faq
+    group:
+      en: Ollama
+      de: Ollama
+      zh: Ollama
+      hu: Ollama
+  - title: "Ollama docs, context length (default by VRAM: 4k, 32k, 256k)"
+    read: '2026-12-06'
+    url: https://docs.ollama.com/context-length
+    group:
+      en: Ollama
+      de: Ollama
+      zh: Ollama
+      hu: Ollama
+  - title: Ollama docs, hardware support (NVIDIA driver 550 or newer, RTX 3090)
+    read: '2026-12-06'
+    url: https://docs.ollama.com/gpu
+    group:
+      en: Ollama
+      de: Ollama
+      zh: Ollama
+      hu: Ollama
+  - title: 'Unsloth: Qwen4 35B-A3B, how to run locally (updated 2026-12-04)'
+    url: https://unsloth.ai/docs/models/qwen4
+    group:
+      en: llama.cpp and Unsloth
+      de: llama.cpp und Unsloth
+      zh: llama.cpp 与 Unsloth
+      hu: llama.cpp és Unsloth
+  - title: unsloth/Qwen4-35B-A3B-GGUF (file sizes per build)
+    url: https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF
+    group:
+      en: llama.cpp and Unsloth
+      de: llama.cpp und Unsloth
+      zh: llama.cpp 与 Unsloth
+      hu: llama.cpp és Unsloth
+  - title: llama.cpp install guide
+    url: https://github.com/ggml-org/llama.cpp/blob/master/docs/install.md
+    group:
+      en: llama.cpp and Unsloth
+      de: llama.cpp und Unsloth
+      zh: llama.cpp 与 Unsloth
+      hu: llama.cpp és Unsloth
+  - title: llama.cpp release v1.1.1 (2026-12-04, Qwen 4 from pull request 33626)
+    url: https://github.com/ggml-org/llama.cpp/releases/tag/v1.1.1
+    group:
+      en: llama.cpp and Unsloth
+      de: llama.cpp und Unsloth
+      zh: llama.cpp 与 Unsloth
+      hu: llama.cpp és Unsloth
+  - title: llama-server README at v1.1.1 (flags, default port)
+    url: https://github.com/ggml-org/llama.cpp/blob/v1.1.1/tools/server/README.md
+    group:
+      en: llama.cpp and Unsloth
+      de: llama.cpp und Unsloth
+      zh: llama.cpp 与 Unsloth
+      hu: llama.cpp és Unsloth
+  - title: NVIDIA DGX Spark product page (DGX OS, a Linux distribution based on Ubuntu; 64 or 128 GB)
+    read: '2026-12-06'
+    url: https://www.nvidia.com/en-us/products/workstations/dgx-spark/
+    group:
+      en: DGX Spark, TYPO3, measurement and licence
+      de: DGX Spark, TYPO3, Messung und Lizenz
+      zh: DGX Spark、TYPO3、测量与许可证
+      hu: DGX Spark, TYPO3, mérés és licenc
+  - title: "NVIDIA DGX Spark playbook, Ollama"
+    url: https://github.com/NVIDIA/dgx-spark-playbooks/tree/main/nvidia/ollama
+    group:
+      en: DGX Spark, TYPO3, measurement and licence
+      de: DGX Spark, TYPO3, Messung und Lizenz
+      zh: DGX Spark、TYPO3、测量与许可证
+      hu: DGX Spark, TYPO3, mérés és licenc
+  - title: TYPO3 TCA reference, select single
+    url: https://docs.typo3.org/m/typo3/reference-tca/main/en-us/ColumnsConfig/Type/Select/Single/Index.html
+    group:
+      en: DGX Spark, TYPO3, measurement and licence
+      de: DGX Spark, TYPO3, Messung und Lizenz
+      zh: DGX Spark、TYPO3、测量与许可证
+      hu: DGX Spark, TYPO3, mérés és licenc
+  - title: TYPO3 TypoScript reference 14.3, PAGEVIEW
+    read: '2026-12-06'
+    url: https://docs.typo3.org/m/typo3/reference-typoscript/14.3/en-us/ContentObjects/Pageview/Index.html
+    group:
+      en: DGX Spark, TYPO3, measurement and licence
+      de: DGX Spark, TYPO3, Messung und Lizenz
+      zh: DGX Spark、TYPO3、测量与许可证
+      hu: DGX Spark, TYPO3, mérés és licenc
+  - title: "TYPO3 changelog 13.1, Feature #103504: new content object PAGEVIEW"
+    read: '2026-12-06'
+    url: https://docs.typo3.org/c/typo3/cms-core/main/en-us/Changelog/13.1/Feature-103504-NewContentObjectPageView.html
+    group:
+      en: DGX Spark, TYPO3, measurement and licence
+      de: DGX Spark, TYPO3, Messung und Lizenz
+      zh: DGX Spark、TYPO3、测量与许可证
+      hu: DGX Spark, TYPO3, mérés és licenc
+  - title: "TYPO3 changelog 13.1, Feature #103437: site sets"
+    read: '2026-12-06'
+    url: https://docs.typo3.org/c/typo3/cms-core/main/en-us/Changelog/13.1/Feature-103437-IntroduceSiteSets.html
+    group:
+      en: DGX Spark, TYPO3, measurement and licence
+      de: DGX Spark, TYPO3, Messung und Lizenz
+      zh: DGX Spark、TYPO3、测量与许可证
+      hu: DGX Spark, TYPO3, mérés és licenc
+  - title: "Claude Code docs, model configuration: correct the window for a custom model ID"
+    read: '2026-12-06'
+    url: https://code.claude.com/docs/en/model-config#correct-the-window-for-a-gateway-or-custom-model-id
+    group:
+      en: DGX Spark, TYPO3, measurement and licence
+      de: DGX Spark, TYPO3, Messung und Lizenz
+      zh: DGX Spark、TYPO3、测量与许可证
+      hu: DGX Spark, TYPO3, mérés és licenc
+  - title:
+      en: 'Lab measurements: download, speeds, memory and the TYPO3 test (5 and 6 December 2026)'
+      de: 'Messungen des Labors: Download, Geschwindigkeiten, Speicher und der TYPO3-Test (5. und 6. Dezember 2026)'
+      zh: 本实验室的测量：下载、速度、内存与 TYPO3 测试（2026 年 12 月 5 日和 6 日）
+      hu: 'A labor mérései: letöltés, sebességek, memória és a TYPO3-teszt (2026. december 5. és 6.)'
+    read: none
+    url: ''
+    group:
+      en: DGX Spark, TYPO3, measurement and licence
+      de: DGX Spark, TYPO3, Messung und Lizenz
+      zh: DGX Spark、TYPO3、测量与许可证
+      hu: DGX Spark, TYPO3, mérés és licenc
+  - title: Apache License 2.0
+    url: https://www.apache.org/licenses/LICENSE-2.0
+    group:
+      en: DGX Spark, TYPO3, measurement and licence
+      de: DGX Spark, TYPO3, Messung und Lizenz
+      zh: DGX Spark、TYPO3、测量与许可证
+      hu: DGX Spark, TYPO3, mérés és licenc
+  collapsed: true
+  anchor: sources
+  space: joined
+layout: reading

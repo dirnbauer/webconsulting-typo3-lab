@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="660" viewBox="0 0 1440 660" role="img" aria-labelledby="title desc">
+  <title id="title">Local model stack</title>
+  <desc id="desc">Model weights are loaded by a runtime with an OpenAI-compatible API, which a coding agent, the IDE and nr-llm in TYPO3 call.</desc>
+  <rect width="1440" height="660" fill="#111827"></rect>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+      <path d="M0 0L10 5L0 10z" fill="#a3e635"></path>
+    </marker>
+  </defs>
+  <text x="64" y="86" fill="#fff" font-family="Inter,Arial,sans-serif" font-weight="700" font-size="40">A local model in TYPO3 work</text>
+  <text x="64" y="128" fill="#cbd5e1" font-family="Inter,Arial,sans-serif" font-size="22">Weights, a runtime with an OpenAI-compatible API, and the tools that call it.</text>
+  <rect x="64" y="190" width="330" height="300" rx="14" fill="#1e293b" stroke="#334155" stroke-width="2"></rect>
+  <text x="88" y="230" fill="#a3e635" font-family="Inter,Arial,sans-serif" font-size="22">01</text>
+  <text x="88" y="268" fill="#fff" font-family="Inter,Arial,sans-serif" font-weight="700" font-size="24">Model weights</text>
+  <text x="88" y="302" fill="#cbd5e1" font-family="Inter,Arial,sans-serif" font-size="19">Qwen4-35B-A3B</text>
+  <text x="88" y="330" fill="#cbd5e1" font-family="Inter,Arial,sans-serif" font-size="19">Inkling Small</text>
+  <text x="88" y="358" fill="#cbd5e1" font-family="Inter,Arial,sans-serif" font-size="19">GGUF, MLX, NVFP4</text>
+  <text x="88" y="386" fill="#cbd5e1" font-family="Inter,Arial,sans-serif" font-size="19">2 to 16 bits per weight</text>
+  <rect x="470" y="190" width="400" height="300" rx="14" fill="#1f2937" stroke="#a3e635" stroke-width="2"></rect>
+  <text x="494" y="230" fill="#a3e635" font-family="Inter,Arial,sans-serif" font-size="22">02</text>
+  <text x="494" y="268" fill="#fff" font-family="Inter,Arial,sans-serif" font-weight="700" font-size="24">Runtime</text>
+  <text x="494" y="302" fill="#cbd5e1" font-family="Inter,Arial,sans-serif" font-size="19">Ollama, llama.cpp,</text>
+  <text x="494" y="330" fill="#cbd5e1" font-family="Inter,Arial,sans-serif" font-size="19">MLX, vLLM, SGLang,</text>
+  <text x="494" y="358" fill="#cbd5e1" font-family="Inter,Arial,sans-serif" font-size="19">TensorFold</text>
+  <text x="494" y="386" fill="#cbd5e1" font-family="Inter,Arial,sans-serif" font-size="19">http://localhost:11434/v1</text>
+  <rect x="946" y="150" width="430" height="110" rx="14" fill="#1e293b" stroke="#334155" stroke-width="2"></rect>
+  <text x="970" y="194" fill="#fff" font-family="Inter,Arial,sans-serif" font-weight="700" font-size="24">Coding agent</text>
+  <text x="970" y="228" fill="#cbd5e1" font-family="Inter,Arial,sans-serif" font-size="19">e.g. ollama launch claude</text>
+  <rect x="946" y="280" width="430" height="110" rx="14" fill="#1e293b" stroke="#334155" stroke-width="2"></rect>
+  <text x="970" y="324" fill="#fff" font-family="Inter,Arial,sans-serif" font-weight="700" font-size="24">IDE</text>
+  <text x="970" y="358" fill="#cbd5e1" font-family="Inter,Arial,sans-serif" font-size="19">agent via OpenIDEA’s MCP server</text>
+  <rect x="946" y="410" width="430" height="110" rx="14" fill="#1e293b" stroke="#334155" stroke-width="2"></rect>
+  <text x="970" y="454" fill="#fff" font-family="Inter,Arial,sans-serif" font-weight="700" font-size="24">nr-llm in TYPO3 (DDEV)</text>
+  <text x="970" y="488" fill="#cbd5e1" font-family="Inter,Arial,sans-serif" font-size="19">host.docker.internal:11434</text>
+  <path d="M398 340L466 340" stroke="#a3e635" stroke-width="3" fill="none" marker-end="url(#a)"></path>
+  <text x="432.0" y="330.0" text-anchor="middle" fill="#a3e635" font-family="Inter,Arial,sans-serif" font-size="17">load</text>
+  <path d="M874 340L942 205" stroke="#a3e635" stroke-width="3" fill="none" marker-end="url(#a)"></path>
+  <path d="M874 340L942 335" stroke="#a3e635" stroke-width="3" fill="none" marker-end="url(#a)"></path>
+  <path d="M874 340L942 465" stroke="#a3e635" stroke-width="3" fill="none" marker-end="url(#a)"></path>
+  <text x="64" y="580" fill="#e2e8f0" font-family="Inter,Arial,sans-serif" font-size="20">Memory first: weights + context (KV cache) + runtime and system must fit into the memory the model runs from.</text>
+  <text x="1376" y="632" text-anchor="end" fill="#64748b" font-family="Inter,Arial,sans-serif" font-size="16">Diagram: webconsulting, from the projects’ documentation (5 Dec 2026)</text>
+</svg>

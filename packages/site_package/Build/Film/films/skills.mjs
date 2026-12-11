@@ -5,7 +5,7 @@
  * Plan 2026-11-08: the hub around twelve skill groups (Desiderio 4.35.0). Shots:
  * the install terminal (the page's hero), the TYPO3 Dev Companion diagram with
  * the typo3-skills card (frontend-dev-companion-skills: Benjamin Kott's original,
- * redrawn in TYPO3 CI; the credit is in the image and on screen),
+ * MIT licence, adapted in TYPO3 CI; the credit is in the image and on screen),
  * the twelve groups, the community talks the skills build on (MTUG, TYPO3camp
  * München), the upgrade graph and the skill search (/ai/agentic-skills/find).
  * Hub sections and the search are stills from the lab (~/.cache/lab-films/stills).
@@ -53,7 +53,7 @@ export default Object.fromEntries([
         },
         shots: [
             { image: SHOT('frontend-feature-skills-install-64d548d2'), eyebrow: 'Install', head: 'One script, <em>every client</em>', focus: [0.02, 0.04, 0.62, 0.7], say: 'One clone, one install script: Claude Code, Codex, Cursor and Gemini.' },
-            { image: SHOT('frontend-dev-companion-skills-34483469'), eyebrow: 'TYPO3 Dev Companion', head: 'TYPO3 knowledge, <em>plus our skills</em>', text: 'Original diagram © Benjamin Kott · news.typo3.com', focus: [0.0, 0.0, 1.0, 1.0], say: 'The TYPO3 Dev Companion gives your agent version-aware TYPO3 knowledge. Our skills add whole jobs on top.' },
+            { image: SHOT('frontend-dev-companion-skills-34483469'), eyebrow: 'TYPO3 Dev Companion', head: 'TYPO3 knowledge, <em>plus our skills</em>', text: 'Diagram: Benjamin Kott / TYPO3 · news.typo3.com · MIT, adapted', focus: [0.0, 0.0, 1.0, 1.0], say: 'The TYPO3 Dev Companion gives your agent version-aware TYPO3 knowledge. Our skills add whole jobs on top.' },
             { image: 'stills/skills-hub-groups.png', eyebrow: 'Twelve groups', head: 'Three or four skills <em>per group</em>', focus: [0.03, 0.03, 0.94, 0.94], say: 'Twelve groups: upgrades, content, editing, design, accessibility, search and security.' },
             { image: 'stills/skills-hub-mtug.png', eyebrow: 'Community', head: 'Built on <em>community talks</em>', focus: [0.3, 0.03, 0.66, 0.94], say: 'They build on what the community teaches, at MTUG and TYPO3camp München.' },
             { image: SHOT('frontend-feature-skills-upgrade-graph-8578eafb'), eyebrow: 'Superfeature', head: 'An upgrade <em>you can prove</em>', focus: [0.14, 0.08, 0.7, 0.46], say: 'The upgrade run follows a sealed graph of 72 nodes and 206 edges.' },

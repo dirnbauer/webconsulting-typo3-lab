@@ -27,7 +27,6 @@ final class FormalGermanLabelsTest extends TestCase
     private const PACKAGES = [
         'netresearch/nr-mcp-agent' => 'nr_mcp_agent',
         'netresearch/t3-cowriter' => 't3_cowriter',
-        'netresearch/nr-landingpage' => 'nr_landingpage',
         'netresearch/nr-browser-ai' => 'nr_browser_ai',
         'netresearch/nr-llm' => 'nr_llm',
         'netresearch/nr-vault' => 'nr_vault',
@@ -225,7 +224,7 @@ final class FormalGermanLabelsTest extends TestCase
         self::assertSame([$file], $registrations['EXT:nr_mcp_agent/Resources/Private/Language/locallang_chat.xlf']);
         self::assertSame([$file], $registrations['nr_mcp_agent.chat']);
         self::assertSame(['EXT:site_package/Resources/Private/Language/Overrides/de.nr_llm.xlf'], $registrations['nr_llm.messages']);
-        self::assertSame('nr_landingpage.db', FormalGermanLabels::domain('EXT:nr_landingpage/Resources/Private/Language/locallang_db.xlf'));
+        self::assertSame('nr_mcp_agent.dashboard', FormalGermanLabels::domain('EXT:nr_mcp_agent/Resources/Private/Language/locallang_dashboard.xlf'));
 
         $localconf = (string)file_get_contents(dirname(__DIR__, 3) . '/ext_localconf.php');
         self::assertStringContainsString("['LANG']['resourceOverrides']['de'][\$formalLabelKey][] = \$formalLabelFile", $localconf);

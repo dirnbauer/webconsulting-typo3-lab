@@ -1,0 +1,294 @@
+# OpenIDEA with t3-idea (/developer-tools/openidea-t3-idea). Facts read on 2026-12-05.
+key: openidea
+slug: /developer-tools/openidea-t3-idea
+parent: overview
+title:
+  en: OpenIDEA with t3-idea
+  de: OpenIDEA mit t3-idea
+  zh: OpenIDEA 与 t3-idea
+  hu: OpenIDEA a t3-ideával
+nav_title:
+  en: OpenIDEA with t3-idea
+  de: OpenIDEA mit t3-idea
+  zh: OpenIDEA 与 t3-idea
+  hu: OpenIDEA a t3-ideával
+description:
+  en: What OpenIDEA and Patrick Gaumond’s t3-idea plugin are, and how to set both up for a TYPO3 v14 project on macOS, Windows and Linux.
+  de: Was OpenIDEA und das t3-idea-Plugin von Patrick Gaumond sind und wie Sie beide für ein TYPO3-14-Projekt unter macOS, Windows und Linux einrichten.
+  zh: 介绍 OpenIDEA 和 Patrick Gaumond 的 t3-idea 插件，以及如何在 macOS、Windows 和 Linux 上为 TYPO3 v14 项目配置它们。
+  hu: Mi az OpenIDEA és Patrick Gaumond t3-idea bővítménye, és hogyan állíthatja be mindkettőt egy TYPO3 v14-projekthez macOS-en, Windowson és Linuxon.
+abstract:
+  en: An open-source IDE and the TYPO3 plugin for it, set up for a project like this lab.
+  de: Eine quelloffene IDE und das TYPO3-Plugin dafür, eingerichtet für ein Projekt wie dieses Labor.
+  zh: 一款开源 IDE 及其 TYPO3 插件，按本实验室这样的项目进行配置。
+  hu: Nyílt forráskódú IDE és a hozzá készült TYPO3-bővítmény, egy ilyen laborhoz hasonló projektre beállítva.
+blocks:
+  - id: hero
+    type: hero
+    eyebrow: IDE
+    header:
+      en: OpenIDEA with t3-idea
+      de: OpenIDEA mit t3-idea
+      zh: OpenIDEA 与 t3-idea
+      hu: OpenIDEA a t3-ideával
+    text:
+      en: An open-source IDE and a plugin that teaches it TYPO3. What both are, how to install them for a TYPO3 v14 project and what works today.
+      de: Eine quelloffene IDE und ein Plugin, das ihr TYPO3 beibringt. Was beide sind, wie Sie sie für ein TYPO3-14-Projekt installieren und was heute funktioniert.
+      zh: 一款开源 IDE，以及让它理解 TYPO3 的插件。介绍两者是什么、如何为 TYPO3 v14 项目安装，以及目前能做到什么。
+      hu: Nyílt forráskódú IDE és egy bővítmény, amely megtanítja neki a TYPO3-at. Mi mindkettő, hogyan telepítheti őket egy TYPO3 v14-projekthez, és mi működik ma.
+  - id: thanks
+    type: highlight
+    alignment: center
+    header:
+      en: Thank you, Patrick Gaumond
+      de: Danke, Patrick Gaumond
+      zh: 感谢 Patrick Gaumond
+      hu: Köszönjük, Patrick Gaumond
+    html:
+      en: <p>Patrick Gaumond built t3-idea and shared it with the TYPO3 community under the Apache 2.0 licence. Patrick studied what several existing TYPO3 tools for IDEs and editors offer and brought that scope into one plugin for OpenIDEA, with its own tests and a careful list of what it does not do yet. Thanks to this work, TypoScript, Fluid, XLIFF labels and TCA get completion, navigation and checks in a new IDE within days of its plugin API. Thank you, Patrick, for building it and for inviting others to try it.</p>
+      de: <p>Patrick Gaumond hat t3-idea gebaut und der TYPO3-Community unter der Lizenz Apache 2.0 zur Verfügung gestellt. Patrick hat untersucht, was mehrere bestehende TYPO3-Werkzeuge für IDEs und Editoren bieten, und diesen Umfang in ein Plugin für OpenIDEA gebracht, mit eigenen Tests und einer sorgfältigen Liste dessen, was es noch nicht kann. Dank dieser Arbeit bekommen TypoScript, Fluid, XLIFF-Labels und TCA in einer neuen IDE Vervollständigung, Navigation und Prüfungen, wenige Tage nach deren Plugin-API. Danke, Patrick, dass Sie es gebaut haben und andere einladen, es auszuprobieren.</p>
+      zh: <p>Patrick Gaumond 开发了 t3-idea，并以 Apache 2.0 许可证分享给 TYPO3 社区。Patrick 研究了多个现有的 TYPO3 IDE 与编辑器工具所提供的功能，把这些范围整合进一个 OpenIDEA 插件，配有自己的测试，并仔细列出了尚未支持的内容。得益于这项工作，在 OpenIDEA 插件 API 推出几天之内，TypoScript、Fluid、XLIFF 标签和 TCA 就在这款新 IDE 中获得了补全、跳转和检查功能。感谢 Patrick 的开发，也感谢 Patrick 邀请大家一起试用。</p>
+      hu: <p>Patrick Gaumond készítette a t3-ideát, és Apache 2.0 licenccel megosztotta a TYPO3-közösséggel. Megvizsgálta, mit kínál több meglévő TYPO3-eszköz IDE-khez és szerkesztőkhöz, és ezt a kört egyetlen OpenIDEA-bővítménybe hozta, saját tesztekkel és gondos listával arról, mit nem tud még. Munkájának köszönhetően a TypoScript, a Fluid, az XLIFF-címkék és a TCA kiegészítést, navigációt és ellenőrzéseket kap egy új IDE-ben, néhány nappal annak bővítmény-API-ja után. Köszönjük, Patrick, hogy elkészítette, és hogy másokat is kipróbálásra hív.</p>
+    link: https://github.com/gaumondp/t3-idea
+    link_text:
+      en: t3-idea on GitHub
+      de: t3-idea auf GitHub
+      zh: GitHub 上的 t3-idea
+      hu: A t3-idea a GitHubon
+  - id: openidea-intro
+    type: section
+    anchor: openidea
+    header:
+      en: What OpenIDEA is
+      de: Was OpenIDEA ist
+      zh: OpenIDEA 是什么
+      hu: Mi az OpenIDEA
+  - id: openidea-text
+    type: text
+    image:
+      file: openidea-t3-idea.svg
+      alt:
+        en: Diagram of how t3-idea works inside OpenIDEA and how a coding agent reaches the IDE through its MCP server
+        de: Diagramm, wie t3-idea in OpenIDEA arbeitet und wie ein Coding-Agent die IDE über ihren MCP-Server erreicht
+        zh: 示意图：t3-idea 如何在 OpenIDEA 内工作，以及编程智能体如何通过 MCP 服务器访问 IDE
+        hu: Ábra arról, hogyan működik a t3-idea az OpenIDEA-ban, és hogyan éri el egy kódoló ágens az IDE-t az MCP-szerverén keresztül
+      caption:
+        en: Our diagram, drawn from the OpenIDEA and t3-idea documentation.
+        de: Unser Diagramm, gezeichnet nach der Dokumentation von OpenIDEA und t3-idea.
+        zh: 我们根据 OpenIDEA 和 t3-idea 文档绘制的示意图。
+        hu: Saját ábránk az OpenIDEA és a t3-idea dokumentációja alapján.
+    html:
+      en: '<p>OpenIDEA is a desktop IDE published by l0ng-ai under the Apache 2.0 licence. Its README describes a native app with a Rust core that follows the IntelliJ IDEA way of working: the keymap, the tool windows and search everywhere. It brings an editor, code insight, a debugger, Git, a terminal, and database and HTTP clients, for more than 60 languages; it installs the language servers a project needs with one click. There are builds for macOS, Windows and Linux.</p><p>The project is young and moves fast. The repository was created on 21 October 2026, version 0.1.57 was released on 3 December 2026 and nightly builds follow almost every day. On 5 December 2026 the repository had 12,757 stars. Plugins run as sandboxed WebAssembly components; the plugin API is still a preview.</p><p>OpenIDEA also has a built-in MCP server, off by default. When you turn it on, a coding agent outside the IDE, such as Claude Code or Codex, can use the IDE’s project search, symbol lookup, Problems view, refactorings and run configurations.</p>'
+      de: '<p>OpenIDEA ist eine Desktop-IDE, die l0ng-ai unter der Lizenz Apache 2.0 veröffentlicht. Die README beschreibt eine native App mit Rust-Kern, die der Arbeitsweise von IntelliJ IDEA folgt: Tastenbelegung, Werkzeugfenster und die Suche überall. Sie bringt Editor, Code-Analyse, Debugger, Git, Terminal sowie Datenbank- und HTTP-Client mit, für mehr als 60 Sprachen; die Language Server, die ein Projekt braucht, installiert sie mit einem Klick. Es gibt Builds für macOS, Windows und Linux.</p><p>Das Projekt ist jung und entwickelt sich schnell. Das Repository entstand am 21. Oktober 2026, Version 0.1.57 erschien am 3. Dezember 2026, Nightly-Builds folgen fast täglich. Am 5. Dezember 2026 hatte das Repository 12.757 Sterne. Plugins laufen als abgeschottete WebAssembly-Komponenten; die Plugin-API ist noch eine Vorschau.</p><p>OpenIDEA hat außerdem einen eingebauten MCP-Server, der standardmäßig aus ist. Schalten Sie ihn ein, kann ein Coding-Agent außerhalb der IDE, etwa Claude Code oder Codex, die Projektsuche, die Symbolsuche, die Problemansicht, die Refactorings und die Run-Konfigurationen der IDE nutzen.</p>'
+      zh: <p>OpenIDEA 是 l0ng-ai 以 Apache 2.0 许可证发布的桌面 IDE。其 README 将它描述为以 Rust 为核心的原生应用，沿用 IntelliJ IDEA 的工作方式：快捷键、工具窗口和全局搜索。它包含编辑器、代码洞察、调试器、Git、终端以及数据库和 HTTP 客户端，支持 60 多种语言，并可一键安装项目所需的语言服务器。提供 macOS、Windows 和 Linux 版本。</p><p>这个项目很年轻，发展很快。仓库创建于 2026 年 10 月 21 日，0.1.57 版于 2026 年 12 月 3 日发布，nightly 版本几乎每天更新。截至 2026 年 12 月 5 日，仓库有 12,757 颗星。插件以沙箱化的 WebAssembly 组件运行；插件 API 仍处于预览阶段。</p><p>OpenIDEA 还内置了 MCP 服务器，默认关闭。开启后，IDE 之外的编程智能体（例如 Claude Code 或 Codex）就可以使用 IDE 的项目搜索、符号查询、问题视图、重构和运行配置。</p>
+      hu: '<p>Az OpenIDEA egy asztali IDE, amelyet az l0ng-ai Apache 2.0 licenccel ad ki. A README Rust magú natív alkalmazásként írja le, amely az IntelliJ IDEA munkamódját követi: billentyűkiosztás, eszközablakok és mindenre kiterjedő keresés. Szerkesztőt, kódelemzést, hibakeresőt, Gitet, terminált, valamint adatbázis- és HTTP-klienst kínál több mint 60 nyelvhez; a projekthez szükséges nyelvi szervereket egy kattintással telepíti. macOS-, Windows- és Linux-változat is van.</p><p>A projekt fiatal és gyorsan fejlődik. A tároló 2026. október 21-én jött létre, a 0.1.57-es verzió 2026. december 3-án jelent meg, nightly buildek szinte naponta követik. 2026. december 5-én a tárolónak 12 757 csillaga volt. A bővítmények elszigetelt WebAssembly-komponensként futnak; a bővítmény-API még előzetes változat.</p><p>Az OpenIDEA beépített MCP-szervert is tartalmaz, amely alapból ki van kapcsolva. Ha bekapcsolja, egy IDE-n kívüli kódoló ágens, például a Claude Code vagy a Codex, használhatja az IDE projektkeresését, szimbólumkeresését, Problémák nézetét, refaktorálásait és futtatási konfigurációit.</p>'
+  - id: t3idea-intro
+    type: section
+    anchor: t3-idea
+    header:
+      en: What t3-idea adds
+      de: Was t3-idea ergänzt
+      zh: t3-idea 增加了什么
+      hu: Mit ad hozzá a t3-idea
+    text:
+      en: Version 0.1.1 of 3 December 2026 supports TYPO3 v13 and v14 and needs OpenIDEA 0.1.56 or later. The list follows the t3-idea README.
+      de: Version 0.1.1 vom 3. Dezember 2026 unterstützt TYPO3 v13 und v14 und braucht OpenIDEA 0.1.56 oder neuer. Die Liste folgt der README von t3-idea.
+      zh: 2026 年 12 月 3 日发布的 0.1.1 版支持 TYPO3 v13 和 v14，需要 OpenIDEA 0.1.56 或更高版本。以下内容依据 t3-idea 的 README。
+      hu: A 2026. december 3-i 0.1.1-es verzió a TYPO3 v13-at és v14-et támogatja, és OpenIDEA 0.1.56-ot vagy újabbat igényel. A lista a t3-idea README-jét követi.
+  - id: features
+    type: cards
+    columns: '2'
+    items:
+      - icon: file-code
+        title:
+          en: TypoScript and TSconfig
+          de: TypoScript und TSconfig
+          zh: TypoScript 和 TSconfig
+          hu: TypoScript és TSconfig
+        text:
+          en: <p>Highlighting, structure view, folding and a formatter with two spaces like the core. Completion of object types and properties, of keys set anywhere in the project and of constants. Go to definition for object paths, constants, @import and PHP methods. Problems such as an unclosed block, a missing @import target or an undefined constant, and a quick fix from INCLUDE_TYPOSCRIPT to @import.</p>
+          de: <p>Hervorhebung, Strukturansicht, Faltung und ein Formatierer mit zwei Leerzeichen wie im Core. Vervollständigung von Objekttypen und Eigenschaften, von überall im Projekt gesetzten Schlüsseln und von Konstanten. Sprung zur Definition für Objektpfade, Konstanten, @import und PHP-Methoden. Hinweise wie ein nicht geschlossener Block, ein fehlendes @import-Ziel oder eine undefinierte Konstante, und eine Schnellkorrektur von INCLUDE_TYPOSCRIPT zu @import.</p>
+          zh: <p>语法高亮、结构视图、折叠，以及与核心一致使用两个空格缩进的格式化工具。可补全对象类型和属性、项目中任意位置定义的键以及常量。可从对象路径、常量、@import 和 PHP 方法跳转到定义。能发现未闭合的块、缺失的 @import 目标或未定义的常量等问题，并提供从 INCLUDE_TYPOSCRIPT 改为 @import 的快速修复。</p>
+          hu: <p>Kiemelés, szerkezeti nézet, összecsukás és a maghoz hasonlóan két szóközzel dolgozó formázó. Objektumtípusok és tulajdonságok, a projektben bárhol beállított kulcsok és a konstansok kiegészítése. Ugrás a definícióra objektumútvonalaknál, konstansoknál, @importnál és PHP-metódusoknál. Hibajelzések, például lezáratlan blokk, hiányzó @import-cél vagy nem definiált konstans, valamint gyorsjavítás INCLUDE_TYPOSCRIPT-ről @importra.</p>
+      - icon: layout-grid
+        title: Fluid
+        text:
+          en: <p>ViewHelper completion with required arguments, namespaces resolved like TYPO3, and go to definition for ViewHelpers, partials, layouts and sections. It reports unknown ViewHelpers and missing partials or required arguments, supports Fluid 4 components and converts between inline and tag syntax.</p>
+          de: <p>Vervollständigung von ViewHelpern mit Pflichtargumenten, Namespaces wie in TYPO3 aufgelöst und Sprung zur Definition für ViewHelper, Partials, Layouts und Sections. Es meldet unbekannte ViewHelper und fehlende Partials oder Pflichtargumente, unterstützt Fluid-4-Komponenten und wandelt zwischen Inline- und Tag-Syntax um.</p>
+          zh: <p>ViewHelper 补全（含必填参数），按 TYPO3 方式解析命名空间，并可跳转到 ViewHelper、partial、layout 和 section 的定义。它会报告未知的 ViewHelper、缺失的 partial 或必填参数，支持 Fluid 4 组件，并可在内联语法和标签语法之间转换。</p>
+          hu: <p>ViewHelper-kiegészítés kötelező argumentumokkal, a TYPO3-hoz hasonlóan feloldott névterek, és ugrás a definícióra ViewHelpereknél, partialoknál, layoutoknál és sectionöknél. Jelzi az ismeretlen ViewHelpereket és a hiányzó partialokat vagy kötelező argumentumokat, támogatja a Fluid 4 komponenseket, és átalakít inline és tag szintaxis között.</p>
+      - icon: messages
+        title:
+          en: XLIFF labels
+          de: XLIFF-Labels
+          zh: XLIFF 标签
+          hu: XLIFF-címkék
+        text:
+          en: <p>Go to definition from LLL:EXT references and from short keys in f:translate to the trans-unit, completion of files and keys, a hover with every translation, and reports of missing keys or labels missing from a translation, with a quick fix that creates the trans-unit.</p>
+          de: <p>Sprung von LLL:EXT-Verweisen und Kurzschlüsseln in f:translate zur trans-unit, Vervollständigung von Dateien und Schlüsseln, eine Vorschau mit allen Übersetzungen und Hinweise auf fehlende Schlüssel oder in einer Übersetzung fehlende Labels, mit einer Schnellkorrektur, die die trans-unit anlegt.</p>
+          zh: <p>可从 LLL:EXT 引用以及 f:translate 中的短键跳转到 trans-unit，补全文件和键，悬停显示所有翻译，并报告缺失的键或某个翻译中缺失的标签，还提供创建 trans-unit 的快速修复。</p>
+          hu: <p>Ugrás LLL:EXT-hivatkozásokból és az f:translate rövid kulcsaiból a trans-unitra, fájlok és kulcsok kiegészítése, minden fordítást mutató előnézet, valamint hiányzó kulcsok és egy fordításból hiányzó címkék jelzése, gyorsjavítással, amely létrehozza a trans-unitot.</p>
+      - icon: database
+        title:
+          en: TCA, Services.yaml and PHP
+          de: TCA, Services.yaml und PHP
+          zh: TCA、Services.yaml 和 PHP
+          hu: TCA, Services.yaml és PHP
+        text:
+          en: <p>Completion of TCA keys and values with navigation from foreign_table and showitem, navigation in Services.yaml with quick fixes that move tags to PHP attributes, and checks against the TYPO3 version an extension declares, for example $GLOBALS['TSFE'], @inject or a missing declare(strict_types=1).</p>
+          de: <p>Vervollständigung von TCA-Schlüsseln und -Werten mit Navigation aus foreign_table und showitem, Navigation in Services.yaml mit Schnellkorrekturen, die Tags in PHP-Attribute verschieben, und Prüfungen gegen die TYPO3-Version, die eine Extension angibt, zum Beispiel $GLOBALS['TSFE'], @inject oder ein fehlendes declare(strict_types=1).</p>
+          zh: <p>补全 TCA 的键和值，可从 foreign_table 和 showitem 跳转；在 Services.yaml 中导航，并提供将标签移为 PHP 属性的快速修复；还会按扩展声明的 TYPO3 版本进行检查，例如 $GLOBALS['TSFE']、@inject 或缺少 declare(strict_types=1)。</p>
+          hu: <p>TCA-kulcsok és -értékek kiegészítése navigációval a foreign_table és a showitem mezőkből, navigáció a Services.yaml-ben olyan gyorsjavításokkal, amelyek a tageket PHP-attribútumokká alakítják, és ellenőrzések a bővítmény által megadott TYPO3-verzió szerint, például $GLOBALS['TSFE'], @inject vagy hiányzó declare(strict_types=1).</p>
+  - id: limits
+    type: callout
+    variant: info
+    html:
+      en: '<p><strong>Known limits, from the README.</strong> TypoScript stored in the database (sys_template) cannot be read, because the plugin API has no database access. There are no type hints for GeneralUtility::makeInstance(). Renaming a label key is not available yet. The plugin asks for two capabilities only, project.read and events: no network and no program execution, and files change only through quick fixes you apply.</p>'
+      de: '<p><strong>Bekannte Grenzen laut README.</strong> TypoScript in der Datenbank (sys_template) kann es nicht lesen, weil die Plugin-API keinen Datenbankzugriff hat. Für GeneralUtility::makeInstance() gibt es keine Typhinweise. Ein Label-Schlüssel lässt sich noch nicht umbenennen. Das Plugin verlangt nur zwei Berechtigungen, project.read und events: kein Netzwerk und keine Programmausführung, und Dateien ändern sich nur durch Schnellkorrekturen, die Sie anwenden.</p>'
+      zh: '<p><strong>已知限制（据 README）。</strong>无法读取存放在数据库中的 TypoScript（sys_template），因为插件 API 没有数据库访问权限。GeneralUtility::makeInstance() 没有类型提示。暂不支持重命名标签键。插件只申请两项权限：project.read 和 events；不访问网络，也不执行程序，文件只会通过您应用的快速修复而改变。</p>'
+      hu: '<p><strong>Ismert korlátok a README szerint.</strong> Az adatbázisban (sys_template) tárolt TypoScriptet nem tudja olvasni, mert a bővítmény-API-nak nincs adatbázis-hozzáférése. A GeneralUtility::makeInstance() hívásokhoz nincs típusjavaslat. Címkekulcs átnevezése még nem érhető el. A bővítmény csak két jogosultságot kér, project.read és events: nincs hálózat és nincs programfuttatás, a fájlok csak az Ön által alkalmazott gyorsjavításokkal változnak.</p>'
+  - id: install-intro
+    type: section
+    anchor: install
+    header:
+      en: Install OpenIDEA
+      de: OpenIDEA installieren
+      zh: 安装 OpenIDEA
+      hu: Az OpenIDEA telepítése
+    text:
+      en: Every release on GitHub has builds for macOS, Windows and Linux, each for x64 and arm64. The steps follow the OpenIDEA install guide of 5 December 2026; the file names use version 0.1.57.
+      de: Jedes Release auf GitHub hat Builds für macOS, Windows und Linux, jeweils für x64 und arm64. Die Schritte folgen der Installationsanleitung von OpenIDEA vom 5. Dezember 2026; die Dateinamen nennen Version 0.1.57.
+      zh: GitHub 上的每个版本都提供 macOS、Windows 和 Linux 的 x64 与 arm64 构建。步骤依据 2026 年 12 月 5 日的 OpenIDEA 安装指南，文件名以 0.1.57 版为例。
+      hu: A GitHubon minden kiadásnak van macOS-, Windows- és Linux-buildje, x64-re és arm64-re is. A lépések az OpenIDEA 2026. december 5-i telepítési útmutatóját követik; a fájlnevek a 0.1.57-es verziót mutatják.
+  - id: install-mac
+    type: code
+    header:
+      en: 'macOS 12 or later: install with Homebrew'
+      de: 'macOS 12 oder neuer: mit Homebrew installieren'
+      zh: macOS 12 或更高版本：用 Homebrew 安装
+      hu: 'macOS 12 vagy újabb: telepítés Homebrew-val'
+    language: Bash
+    code: brew install --cask l0ng-ai/tap/openidea
+  - id: install-mac-dmg
+    type: text
+    html:
+      en: <p>Without Homebrew, download OpenIDEA_0.1.57_aarch64.dmg (Apple silicon) or OpenIDEA_0.1.57_x64.dmg (Intel) from the releases page, open it and drag OpenIDEA into Applications. Release builds are signed and notarised.</p><p><strong>Windows:</strong> download OpenIDEA_0.1.57_x64-setup.exe (or the arm64 build), the MSI or the portable zip and run it. The Windows packages are not code-signed yet, so SmartScreen may warn about an unknown publisher; choose More info, then Run anyway. OpenIDEA uses the WebView2 runtime that Windows 10 and 11 include.</p><p><strong>Linux:</strong> the app needs glibc 2.35 or later and WebKitGTK 4.1, as in Ubuntu 22.04 and Debian 12 or later. Use one of the three commands below in the folder you downloaded the package to.</p>
+      de: <p>Ohne Homebrew laden Sie OpenIDEA_0.1.57_aarch64.dmg (Apple Silicon) oder OpenIDEA_0.1.57_x64.dmg (Intel) von der Release-Seite, öffnen die Datei und ziehen OpenIDEA in den Ordner Programme. Die Release-Builds sind signiert und notarisiert.</p><p><strong>Windows:</strong> Laden Sie OpenIDEA_0.1.57_x64-setup.exe (oder den arm64-Build), das MSI oder das portable ZIP und starten Sie es. Die Windows-Pakete sind noch nicht codesigniert, daher kann SmartScreen vor einem unbekannten Herausgeber warnen; wählen Sie Weitere Informationen und dann Trotzdem ausführen. OpenIDEA nutzt die WebView2-Laufzeit, die Windows 10 und 11 mitbringen.</p><p><strong>Linux:</strong> Die App braucht glibc 2.35 oder neuer und WebKitGTK 4.1, wie in Ubuntu 22.04 und Debian 12 oder neuer. Führen Sie einen der drei folgenden Befehle in dem Ordner aus, in den Sie das Paket geladen haben.</p>
+      zh: <p>不使用 Homebrew 时，从发布页下载 OpenIDEA_0.1.57_aarch64.dmg（Apple 芯片）或 OpenIDEA_0.1.57_x64.dmg（Intel），打开后将 OpenIDEA 拖入“应用程序”。发布版已签名并经过公证。</p><p><strong>Windows：</strong>下载 OpenIDEA_0.1.57_x64-setup.exe（或 arm64 版）、MSI 或便携 zip 并运行。Windows 安装包尚未进行代码签名，因此 SmartScreen 可能提示发布者未知；请选择“更多信息”，再选择“仍要运行”。OpenIDEA 使用 Windows 10 和 11 自带的 WebView2 运行时。</p><p><strong>Linux：</strong>应用需要 glibc 2.35 或更高版本以及 WebKitGTK 4.1，Ubuntu 22.04 和 Debian 12 及以上版本均满足。请在下载安装包的目录中执行下面三条命令之一。</p>
+      hu: <p>Homebrew nélkül töltse le a kiadási oldalról az OpenIDEA_0.1.57_aarch64.dmg (Apple silicon) vagy az OpenIDEA_0.1.57_x64.dmg (Intel) fájlt, nyissa meg, és húzza az OpenIDEA-t az Alkalmazások mappába. A kiadási buildek aláírtak és hitelesítettek.</p><p><strong>Windows:</strong> töltse le az OpenIDEA_0.1.57_x64-setup.exe fájlt (vagy az arm64-buildet), az MSI-t vagy a hordozható zipet, és futtassa. A Windows-csomagok még nincsenek kódaláírva, ezért a SmartScreen ismeretlen kiadóra figyelmeztethet; válassza a További információ, majd a Futtatás mindenképp lehetőséget. Az OpenIDEA a Windows 10 és 11 részét képező WebView2 futtatókörnyezetet használja.</p><p><strong>Linux:</strong> az alkalmazáshoz glibc 2.35 vagy újabb és WebKitGTK 4.1 kell, mint az Ubuntu 22.04-ben és a Debian 12-ben vagy újabbakban. Futtassa az alábbi három parancs egyikét abban a mappában, ahová a csomagot letöltötte.</p>
+  - id: install-deb
+    type: code
+    header:
+      en: 'Linux: Debian or Ubuntu'
+      de: 'Linux: Debian oder Ubuntu'
+      zh: Linux：Debian 或 Ubuntu
+      hu: 'Linux: Debian vagy Ubuntu'
+    language: Bash
+    code: sudo apt install ./OpenIDEA_0.1.57_amd64.deb
+  - id: install-rpm
+    type: code
+    header:
+      en: 'Linux: Fedora or RHEL'
+      de: 'Linux: Fedora oder RHEL'
+      zh: Linux：Fedora 或 RHEL
+      hu: 'Linux: Fedora vagy RHEL'
+    language: Bash
+    code: sudo dnf install ./OpenIDEA-0.1.57-1.x86_64.rpm
+  - id: install-appimage
+    type: code
+    header:
+      en: 'Linux: AppImage'
+      de: 'Linux: AppImage'
+      zh: Linux：AppImage
+      hu: 'Linux: AppImage'
+    language: Bash
+    code: |-
+      chmod +x OpenIDEA_0.1.57_amd64.AppImage
+      ./OpenIDEA_0.1.57_amd64.AppImage
+  - id: setup-steps
+    type: steps
+    header:
+      en: Set up t3-idea for a TYPO3 project
+      de: t3-idea für ein TYPO3-Projekt einrichten
+      zh: 为 TYPO3 项目配置 t3-idea
+      hu: A t3-idea beállítása egy TYPO3-projekthez
+    text:
+      en: <p>The same on every operating system. The plugin reads the TYPO3 extensions of the folder you open.</p>
+      de: <p>Auf jedem Betriebssystem gleich. Das Plugin liest die TYPO3-Extensions des Ordners, den Sie öffnen.</p>
+      zh: <p>各操作系统步骤相同。插件会读取您打开的目录中的 TYPO3 扩展。</p>
+      hu: <p>Minden operációs rendszeren azonos. A bővítmény a megnyitott mappa TYPO3-bővítményeit olvassa.</p>
+    items:
+      - title:
+          en: Open the project folder
+          de: Projektordner öffnen
+          zh: 打开项目目录
+          hu: Nyissa meg a projektmappát
+        text:
+          en: <p>Open the root of the TYPO3 project, the folder with composer.json, as a project in OpenIDEA.</p>
+          de: <p>Öffnen Sie das Wurzelverzeichnis des TYPO3-Projekts, den Ordner mit der composer.json, als Projekt in OpenIDEA.</p>
+          zh: <p>在 OpenIDEA 中把 TYPO3 项目的根目录（包含 composer.json 的目录）作为项目打开。</p>
+          hu: <p>Nyissa meg az OpenIDEA-ban projektként a TYPO3-projekt gyökerét, a composer.json fájlt tartalmazó mappát.</p>
+      - title:
+          en: Install T3-Idea from the plugin list
+          de: T3-Idea aus der Plugin-Liste installieren
+          zh: 从插件列表安装 T3-Idea
+          hu: Telepítse a T3-Ideát a bővítménylistából
+        text:
+          en: <p>Open Settings › Plugins and search for T3-Idea. On 5 December 2026 the OpenIDEA plugin index listed version 0.1.1 by Patrick Gaumond. Approve the two capabilities it asks for, project.read and events.</p>
+          de: <p>Öffnen Sie Einstellungen › Plugins und suchen Sie nach T3-Idea. Am 5. Dezember 2026 führte der Plugin-Index von OpenIDEA Version 0.1.1 von Patrick Gaumond. Bestätigen Sie die zwei Berechtigungen, die es verlangt, project.read und events.</p>
+          zh: <p>打开“设置 › 插件”，搜索 T3-Idea。截至 2026 年 12 月 5 日，OpenIDEA 插件索引中收录的是 Patrick Gaumond 的 0.1.1 版。批准它申请的两项权限：project.read 和 events。</p>
+          hu: '<p>Nyissa meg a Beállítások › Bővítmények pontot, és keressen rá a T3-Ideára. 2026. december 5-én az OpenIDEA bővítményindexe Patrick Gaumond 0.1.1-es verzióját tartalmazta. Hagyja jóvá a kért két jogosultságot: project.read és events.</p>'
+      - title:
+          en: Let it index the project
+          de: Das Projekt indexieren lassen
+          zh: 等待项目索引完成
+          hu: Hagyja indexelni a projektet
+        text:
+          en: <p>The plugin builds its indexes in the background when files open or change. According to the README, files opened later are checked as soon as the project is indexed, which takes a few seconds.</p>
+          de: <p>Das Plugin baut seine Indizes im Hintergrund auf, wenn Dateien geöffnet oder geändert werden. Laut README werden später geöffnete Dateien geprüft, sobald das Projekt indexiert ist, was einige Sekunden dauert.</p>
+          zh: <p>插件会在文件打开或变更时于后台构建索引。据 README，项目索引完成后（需要几秒钟），之后打开的文件会立即被检查。</p>
+          hu: <p>A bővítmény a háttérben építi fel indexeit, amikor fájlok nyílnak meg vagy változnak. A README szerint a később megnyitott fájlokat a projekt indexelése után azonnal ellenőrzi, ami néhány másodperc.</p>
+      - title:
+          en: 'Optional: connect your coding agent'
+          de: 'Optional: Ihren Coding-Agenten verbinden'
+          zh: 可选：连接您的编程智能体
+          hu: 'Opcionális: kösse be a kódoló ágensét'
+        text:
+          en: <p>Open Settings › Agents › MCP › IDE Server, turn on Enable MCP server and choose Copy Stdio Config. The server listens on 127.0.0.1 only and needs a token; the stdio bridge reads it for you. With Claude Code, the command below adds it for the current project.</p>
+          de: <p>Öffnen Sie Einstellungen › Agents › MCP › IDE Server, schalten Sie Enable MCP server ein und wählen Sie Copy Stdio Config. Der Server lauscht nur auf 127.0.0.1 und verlangt ein Token; die stdio-Brücke liest es für Sie. Mit Claude Code fügt der folgende Befehl ihn für das aktuelle Projekt hinzu.</p>
+          zh: <p>打开“设置 › Agents › MCP › IDE Server”，开启 Enable MCP server，并选择 Copy Stdio Config。服务器只监听 127.0.0.1 并需要令牌，stdio 桥接会自动读取它。使用 Claude Code 时，下面的命令会为当前项目添加该服务器。</p>
+          hu: <p>Nyissa meg a Beállítások › Agents › MCP › IDE Server pontot, kapcsolja be az Enable MCP server opciót, és válassza a Copy Stdio Config lehetőséget. A szerver csak a 127.0.0.1 címen figyel, és tokent kér; a stdio-híd ezt beolvassa Ön helyett. Claude Code esetén az alábbi parancs hozzáadja az aktuális projekthez.</p>
+  - id: mcp-code
+    type: code
+    header:
+      en: 'Claude Code: add OpenIDEA’s MCP server (macOS path)'
+      de: 'Claude Code: den MCP-Server von OpenIDEA hinzufügen (macOS-Pfad)'
+      zh: Claude Code：添加 OpenIDEA 的 MCP 服务器（macOS 路径）
+      hu: 'Claude Code: az OpenIDEA MCP-szerverének hozzáadása (macOS-útvonal)'
+    language: Bash
+    code: claude mcp add openidea -- /Applications/OpenIDEA.app/Contents/MacOS/openidea --mcp-stdio
+  - id: checked
+    type: callout
+    variant: success
+    html:
+      en: '<p><strong>What we checked in this lab.</strong> On 5 December 2026, on one of our Macs, OpenIDEA 0.1.57 is installed with T3-Idea 0.1.1 listed as active, and this TYPO3 lab is the open project. We have not yet tested each feature above against this project: the list follows the t3-idea README of 3 December 2026. The picture on this page is our diagram, not a screenshot.</p>'
+      de: '<p><strong>Was wir in diesem Labor geprüft haben.</strong> Am 5. Dezember 2026 ist auf einem unserer Macs OpenIDEA 0.1.57 mit T3-Idea 0.1.1 als aktivem Plugin installiert, und dieses TYPO3-Labor ist das geöffnete Projekt. Jede Funktion oben haben wir noch nicht an diesem Projekt getestet: Die Liste folgt der README von t3-idea vom 3. Dezember 2026. Das Bild auf dieser Seite ist unser Diagramm, kein Screenshot.</p>'
+      zh: '<p><strong>我们在本实验室中核实的内容。</strong>2026 年 12 月 5 日，在我们的一台 Mac 上安装了 OpenIDEA 0.1.57，T3-Idea 0.1.1 显示为已启用，打开的项目正是这个 TYPO3 实验室。上面的各项功能我们尚未逐一在本项目中测试：列表依据 2026 年 12 月 3 日的 t3-idea README。本页的图片是我们绘制的示意图，不是截图。</p>'
+      hu: '<p><strong>Amit ebben a laborban ellenőriztünk.</strong> 2026. december 5-én egyik Macünkön telepítve van az OpenIDEA 0.1.57, a T3-Idea 0.1.1 aktív bővítményként szerepel, és ez a TYPO3-labor a megnyitott projekt. A fenti funkciókat még nem teszteltük egyenként ezen a projekten: a lista a t3-idea 2026. december 3-i README-jét követi. Az oldalon látható kép saját ábránk, nem képernyőkép.</p>'
+  - id: sources
+    type: sources
+    items:
+      - title: OpenIDEA README (l0ng-ai/openidea)
+        url: https://github.com/l0ng-ai/openidea
+      - title: OpenIDEA releases (0.1.57, 2026-12-03; 0.1.58 nightly, 2026-12-05)
+        url: https://github.com/l0ng-ai/openidea/releases
+      - title: OpenIDEA install guide
+        url: https://openidea.sh/en/guide/install
+      - title: OpenIDEA MCP server guide
+        url: https://openidea.sh/en/guide/mcp
+      - title: t3-idea README (gaumondp/t3-idea)
+        url: https://github.com/gaumondp/t3-idea
+      - title: t3-idea plugin.toml, 0.1.1
+        url: https://github.com/gaumondp/t3-idea/blob/main/plugin/plugin.toml
+      - title: OpenIDEA plugin index (t3idea.t3-idea 0.1.1)
+        url: https://github.com/l0ng-ai/openidea-plugins

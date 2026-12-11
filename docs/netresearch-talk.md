@@ -5,10 +5,10 @@ Anforderungen** at the **MTUG – TYPO3 User Group München** on 9 November 2026
 Lab adapts the talk as one page at `/ai/netresearch-talk/` in English, German,
 Chinese and Hungarian.
 
-- [Original slides](https://netresearch.github.io/modularer-ki-stack-page/vortraege/mtug-2026-11-09/)
-- [Slides as PDF](https://netresearch.github.io/modularer-ki-stack-page/vortraege/mtug-2026-11-09/MTUG-KI-in-TYPO3.pdf)
-- [Source repository](https://github.com/netresearch/modularer-ki-stack-page)
-- [Modular AI stack](https://netresearch.github.io/modularer-ki-stack-page/)
+- [Original slides](https://lufox-digital.github.io/modularer-ki-stack-page/vortraege/mtug-2026-11-09/)
+- [Slides as PDF](https://lufox-digital.github.io/modularer-ki-stack-page/vortraege/mtug-2026-11-09/MTUG-KI-in-TYPO3.pdf)
+- [Source repository](https://github.com/lufox-digital/modularer-ki-stack-page)
+- [Modular AI stack](https://lufox-digital.github.io/modularer-ki-stack-page/)
 
 ## Page and former URLs
 
@@ -41,9 +41,11 @@ requires written consent from Netresearch before public rollout.
 
 ## Screenshots
 
-`image-slots.json` lists the seven screenshots used by the page. They were
-captured in the Lab and show Cowriter, the backend agent, a landing-page
-draft, nr-llm configurations and usage, an approval card and a tool trace.
+`image-slots.json` lists the six screenshots used by the page. They were
+captured in the Lab and show Cowriter, the backend agent, nr-llm
+configurations and usage, an approval card and a tool trace. The section
+"From briefing to page draft" (slide 8, nr-landingpage) was removed with the
+extension on 2026-12-05; its module stays in the talk's text and sources.
 Source images live at
 `packages/site_package/Resources/Public/Images/NetresearchTalk/`. Keep the
 file name when replacing a screenshot. The seeder compares the file with its

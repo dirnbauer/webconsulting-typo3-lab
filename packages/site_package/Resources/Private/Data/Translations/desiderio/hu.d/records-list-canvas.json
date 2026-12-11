@@ -1,0 +1,19 @@
+{
+ "language": "hu",
+ "source": "en",
+ "site": "desiderio",
+ "_note": "2026-12-08: Records List Types 2.1.1 Canvas view and filter provider additions on /features/records-list (ShowcaseFeatureDefinitions::recordsList()).",
+ "strings": {
+  "Records List Types shows TYPO3 records as photo cards, dense tables, teasers, a canvas or custom layouts. Editors pick the view that suits each table.": "A Records List Types a TYPO3-rekordokat fotókártyákként, sűrű táblázatokként, teaserekként, vásznon vagy egyéni elrendezésekben mutatja. A szerkesztők minden táblához a hozzá illő nézetet választják.",
+  "Grid, compact, teaser, canvas and custom views for the TYPO3 v14 Records module. Editors find records, relations and drafts faster.": "Rács-, kompakt, teaser-, vászon- és egyéni nézetek a TYPO3 v14 Records moduljához. A szerkesztők gyorsabban megtalálják a rekordokat, kapcsolatokat és piszkozatokat.",
+  "Show news as photo cards, map relations on a canvas and keep dense tables compact. Editors switch views in the Records module, and you add new ones in TSconfig.": "Mutassa a híreket fotókártyákként, tekintse át a kapcsolatokat vásznon, a hosszú táblázatokat pedig tartsa tömören. A szerkesztők a Records modulban váltanak nézetet, Ön pedig TSconfigban adhat hozzá újakat.",
+  "Six views of the same records": "Hat nézet ugyanazokra a rekordokra",
+  "Canvas view: tables and relations together": "Canvas nézet: táblák és kapcsolatok együtt",
+  "Canvas view puts every table on a zoomable board, links related records with lines and saves each editor’s arrangement.": "A Canvas nézet minden táblát egy nagyítható táblára helyez, vonalakkal köti össze a kapcsolódó rekordokat, és elmenti az egyes szerkesztők elrendezését.",
+  "Records module canvas view: Category, News and News Tag zones with relation arrows and a floating action bar.": "A Records modul Canvas nézete: Category, News és News Tag zónák kapcsolati nyilakkal és lebegő műveletsávval.",
+  "Photo cards for news, dense rows for lists, teasers for articles and a canvas for relations. Each editor’s choice stays saved.": "Fotókártyák a hírekhez, sűrű sorok a listákhoz, teaserek a cikkekhez és vászon a kapcsolatokhoz. Minden szerkesztő választása elmentve marad.",
+  "Filter by title, date, visibility, category or select fields. Switch between built-in filters and recordlist_filter in Extension Configuration.": "Szűrjön cím, dátum, láthatóság, kategória vagy választómezők szerint. A bővítmény beállításaiban válthat a beépített szűrők és a recordlist_filter között.",
+  "<p>Two Composer packages and an extension:setup run. The views appear in the View menu straight away; Canvas view is enabled in Page TSconfig.</p>": "<p>Két Composer-csomag és egy extension:setup futtatás. A nézetek azonnal megjelennek a „View” menüben; a Canvas nézetet Page TSconfigban engedélyezheti.</p>",
+  "<p>No. Every view reads through the same record pipeline as the core list, so permissions, translations and workspaces work as before. Canvas arrangements live in their own table.</p>": "<p>Nem. Minden nézet ugyanazon a rekordfeldolgozási láncon keresztül olvas, mint a core lista, így a jogosultságok, a fordítások és a munkaterületek változatlanul működnek. A vászon elrendezései külön táblában tárolódnak.</p>"
+ }
+}

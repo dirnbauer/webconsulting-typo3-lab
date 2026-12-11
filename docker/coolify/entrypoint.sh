@@ -259,6 +259,34 @@ if [ "${TYPO3_AGENTNEXUS_CLEANUP:-1}" = "1" ]; then
         || echo "entrypoint: WARNING Agent Nexus cleanup failed; old traffic stays until the next start" >&2
 fi
 
+# Build the system caches (DI container, ext_localconf, TCA and the ~300 MB
+# TCA schema) here, on the command line, before Apache serves anything. The
+# start emptied var/cache/code above; without this step the first visitors'
+# requests rebuild the schema themselves, several at once, each 8-9 s and up
+# to 2 GB (the memory_limit), which is when cold-start errors and OOM kills
+# happen.
+# It runs last among the CLI steps, so nothing after it changes these caches,
+# and the chat workers below boot from them. Measured with this image's CLI
+# settings on the lab's code (2026-12-05): 13 s, 828 MB peak.
+#
+# A failure stops the start: serving from cold caches is the state this step
+# exists to prevent, and a boot that ends here is visible in the deployment
+# log. TYPO3_CACHE_WARMUP=0 skips it in an emergency.
+#
+# Added 2026-12-05 (WP24); it takes effect with the next deploy of the image.
+if [ "${TYPO3_CACHE_WARMUP:-1}" = "1" ]; then
+    echo "entrypoint: building the system caches (DI container, TCA schema) before Apache starts"
+    if ! su -s /bin/sh -c 'cd /var/www/html && php -d memory_limit=1536M vendor/bin/typo3 cache:warmup --group system --no-interaction' www-data; then
+        echo "entrypoint: ERROR cache:warmup --group system failed; refusing to serve from cold caches (TYPO3_CACHE_WARMUP=0 skips this step)" >&2
+        exit 1
+    fi
+    if ! ls /var/www/html/var/cache/code/core/TcaSchema_*.php >/dev/null 2>&1; then
+        echo "entrypoint: ERROR cache:warmup reported success but wrote no TCA schema cache; refusing to serve from cold caches" >&2
+        exit 1
+    fi
+    echo "entrypoint: system caches built"
+fi
+
 # Chat workers (processingStrategy=worker, packages/site_package/
 # ext_localconf.php). Each loop keeps one `ai-chat:worker` alive and restarts it
 # whenever it ends (docker/coolify/ai-chat-worker.sh); one worker runs one turn

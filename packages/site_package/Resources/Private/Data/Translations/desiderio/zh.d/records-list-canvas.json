@@ -1,0 +1,19 @@
+{
+ "language": "zh",
+ "source": "en",
+ "site": "desiderio",
+ "_note": "2026-12-08: Records List Types 2.1.1 Canvas view and filter provider additions on /features/records-list (ShowcaseFeatureDefinitions::recordsList()).",
+ "strings": {
+  "Records List Types shows TYPO3 records as photo cards, dense tables, teasers, a canvas or custom layouts. Editors pick the view that suits each table.": "Records List Types 以照片卡片、紧凑表格、摘要、画布或自定义布局展示 TYPO3 记录。编辑人员可为每张数据表选择合适的视图。",
+  "Grid, compact, teaser, canvas and custom views for the TYPO3 v14 Records module. Editors find records, relations and drafts faster.": "为 TYPO3 v14 Records module 提供网格、紧凑、摘要、画布和自定义视图。编辑人员能更快找到记录、关联和草稿。",
+  "Show news as photo cards, map relations on a canvas and keep dense tables compact. Editors switch views in the Records module, and you add new ones in TSconfig.": "以照片卡片展示新闻，在画布上梳理关联，让长表格保持紧凑。编辑人员在 Records module 中切换视图，您可以在 TSconfig 中添加新视图。",
+  "Six views of the same records": "同一批记录的六种视图",
+  "Canvas view: tables and relations together": "画布视图：数据表与关联同屏呈现",
+  "Canvas view puts every table on a zoomable board, links related records with lines and saves each editor’s arrangement.": "画布视图将每张数据表放在可缩放的画板上，用连线标出相关记录，并保存每位编辑人员的排列方式。",
+  "Records module canvas view: Category, News and News Tag zones with relation arrows and a floating action bar.": "Records module 画布视图：Category、News 和 News Tag 区域，带关联箭头和悬浮操作栏。",
+  "Photo cards for news, dense rows for lists, teasers for articles and a canvas for relations. Each editor’s choice stays saved.": "新闻用照片卡片，列表用紧凑行，文章用摘要，关联关系用画布。每位编辑人员的选择都会保存下来。",
+  "Filter by title, date, visibility, category or select fields. Switch between built-in filters and recordlist_filter in Extension Configuration.": "可按标题、日期、可见性、类别或选择字段筛选。在扩展配置中即可在内置筛选器和 recordlist_filter 之间切换。",
+  "<p>Two Composer packages and an extension:setup run. The views appear in the View menu straight away; Canvas view is enabled in Page TSconfig.</p>": "<p>两个 Composer 包，外加运行一次 extension:setup。视图会立即出现在“视图”菜单中；画布视图可通过 Page TSconfig 启用。</p>",
+  "<p>No. Every view reads through the same record pipeline as the core list, so permissions, translations and workspaces work as before. Canvas arrangements live in their own table.</p>": "<p>不会。每种视图都通过与核心列表相同的记录管线读取数据，因此权限、翻译和工作区均与以往一致。画布排列保存在独立的数据表中。</p>"
+ }
+}

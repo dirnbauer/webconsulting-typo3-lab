@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="640" viewBox="0 0 720 640" role="img" aria-labelledby="title desc">
+  <title id="title">Qwen 4 35B on a 32 GB laptop</title>
+  <desc id="desc">With llama.cpp the 4-bit build keeps 24.7 GB in memory and leaves about 7 GB of 32 GB free; its 11.5 GB n-gram table stays on the SSD, so the download is 36.2 GB. It runs on macOS, Windows and Linux, with Ollama or llama.cpp.</desc>
+  <rect width="720" height="640" rx="20" fill="#111827"></rect>
+  <text x="36" y="62" fill="#fff" font-family="Inter,Arial,sans-serif" font-weight="700" font-size="30">Qwen 4 35B on a 32 GB laptop</text>
+  <rect x="36" y="94" width="648" height="196" rx="14" fill="#1f2937" stroke="#a3e635" stroke-width="2"></rect>
+  <text x="60" y="134" fill="#a3e635" font-family="Inter,Arial,sans-serif" font-size="22">01</text>
+  <text x="104" y="134" fill="#fff" font-family="Inter,Arial,sans-serif" font-weight="700" font-size="24">Memory, 32 GB</text>
+  <text x="60" y="170" fill="#cbd5e1" font-family="Inter,Arial,sans-serif" font-size="19">llama.cpp with the 4-bit build UD-Q4_K_XL</text>
+  <rect x="60" y="192" width="600" height="40" rx="8" fill="#334155"></rect>
+  <rect x="60" y="192" width="463" height="40" rx="8" fill="#a3e635"></rect>
+  <text x="76" y="219" fill="#111827" font-family="Inter,Arial,sans-serif" font-weight="700" font-size="19">24.7 GB of weights</text>
+  <text x="644" y="219" text-anchor="end" fill="#e2e8f0" font-family="Inter,Arial,sans-serif" font-size="19">≈ 7 GB free</text>
+  <text x="60" y="266" fill="#94a3b8" font-family="Inter,Arial,sans-serif" font-size="17">the free part holds the context and the system</text>
+  <rect x="36" y="310" width="648" height="120" rx="14" fill="#1e293b" stroke="#334155" stroke-width="2"></rect>
+  <text x="60" y="350" fill="#a3e635" font-family="Inter,Arial,sans-serif" font-size="22">02</text>
+  <text x="104" y="350" fill="#fff" font-family="Inter,Arial,sans-serif" font-weight="700" font-size="24">SSD</text>
+  <rect x="60" y="370" width="230" height="36" rx="8" fill="none" stroke="#a3e635" stroke-width="2" stroke-dasharray="6 5"></rect>
+  <text x="76" y="395" fill="#e2e8f0" font-family="Inter,Arial,sans-serif" font-size="18">n-gram table 11.5 GB</text>
+  <text x="310" y="395" fill="#cbd5e1" font-family="Inter,Arial,sans-serif" font-size="18">read on demand; download 36.2 GB</text>
+  <text x="60" y="476" fill="#fff" font-family="Inter,Arial,sans-serif" font-weight="700" font-size="22">Three systems, two runtimes each</text>
+  <rect x="36" y="496" width="200" height="86" rx="12" fill="#1e293b" stroke="#334155" stroke-width="2"></rect>
+  <text x="56" y="532" fill="#fff" font-family="Inter,Arial,sans-serif" font-weight="700" font-size="20">macOS</text>
+  <text x="56" y="560" fill="#cbd5e1" font-family="Inter,Arial,sans-serif" font-size="16">Ollama or llama.cpp</text>
+  <rect x="260" y="496" width="200" height="86" rx="12" fill="#1e293b" stroke="#334155" stroke-width="2"></rect>
+  <text x="280" y="532" fill="#fff" font-family="Inter,Arial,sans-serif" font-weight="700" font-size="20">Windows</text>
+  <text x="280" y="560" fill="#cbd5e1" font-family="Inter,Arial,sans-serif" font-size="16">Ollama or llama.cpp</text>
+  <rect x="484" y="496" width="200" height="86" rx="12" fill="#1e293b" stroke="#334155" stroke-width="2"></rect>
+  <text x="504" y="532" fill="#fff" font-family="Inter,Arial,sans-serif" font-weight="700" font-size="20">Linux</text>
+  <text x="504" y="560" fill="#cbd5e1" font-family="Inter,Arial,sans-serif" font-size="16">Ollama or llama.cpp</text>
+  <text x="684" y="618" text-anchor="end" fill="#64748b" font-family="Inter,Arial,sans-serif" font-size="15">Diagram: webconsulting, from Unsloth’s guide and the model card (5 Dec 2026)</text>
+</svg>

@@ -1,0 +1,83 @@
+{
+    "version": 1,
+    "site": "camino",
+    "root": 99,
+    "language": 0,
+    "languageCode": "en",
+    "generated": "2026-12-06T04:00:00+01:00",
+    "_note": "QA4 2026-12-06: the three Camino images with no recorded source (WP18 licence review, round 4: two route maps of unknown origin and a landscape photo) are replaced by images of the lab's and Desiderio's own generated libraries (blog-image-prompts.json, library-image-prompts.json). The old files are deleted through TYPO3's file handling once nothing refers to them.",
+    "records": [
+        {
+            "table": "tt_content",
+            "uid": 1363,
+            "expect": {
+                "header": "Camino Portugués – the Portuguese Way"
+            },
+            "set": {},
+            "_context": {
+                "page": 105,
+                "pageTitle": "Camino Route Comparison",
+                "replaces": "/camino/camino-portugues.webp"
+            },
+            "files": {
+                "image": [
+                    {
+                        "source": "EXT:desiderio/Resources/Public/Styleguide/Library/lib-hero-coastline-7dc8c70a.webp",
+                        "folder": "1:/camino/",
+                        "alternative": "A calm Atlantic coastline at first light: a long flat horizon, muted teal water and pale sand.",
+                        "title": "",
+                        "description": ""
+                    }
+                ]
+            }
+        },
+        {
+            "table": "tt_content",
+            "uid": 1364,
+            "expect": {
+                "header": "Camino Francés – the French Way"
+            },
+            "set": {},
+            "_context": {
+                "page": 105,
+                "pageTitle": "Camino Route Comparison",
+                "replaces": "/camino/camino-frances.webp"
+            },
+            "files": {
+                "image": [
+                    {
+                        "source": "EXT:site_package/Resources/Private/ContentImages/blog/lib-blog-classico-31-fruehlingsregen-f6f26152.webp",
+                        "folder": "1:/camino/",
+                        "alternative": "Two walkers seen from behind, hand in hand under one umbrella, on a wet path in spring.",
+                        "title": "",
+                        "description": ""
+                    }
+                ]
+            }
+        },
+        {
+            "table": "tt_content",
+            "uid": 1366,
+            "expect": {
+                "header": "The landscape is part of the walk"
+            },
+            "set": {},
+            "_context": {
+                "page": 105,
+                "pageTitle": "Camino Route Comparison",
+                "replaces": "/camino/fef4453b2185eb0e31f704b6224c66087807f19d.webp"
+            },
+            "files": {
+                "image": [
+                    {
+                        "source": "EXT:site_package/Resources/Private/ContentImages/blog/lib-blog-classico-91-radtour-5c3e5553.webp",
+                        "folder": "1:/camino/",
+                        "alternative": "A bicycle leaning against a wooden fence on a quiet country lane in early spring.",
+                        "title": "",
+                        "description": ""
+                    }
+                ]
+            }
+        }
+    ]
+}

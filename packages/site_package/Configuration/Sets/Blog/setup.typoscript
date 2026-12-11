@@ -1,0 +1,6 @@
+# Pages behind the x402 paywall stay out of the site search. The paywall
+# answers every request without payment with 402, the Solr page indexer's too,
+# so such a page could never be indexed ("Indexing returned false", page 82 of
+# Blog classico), and paid text in a public full-text index would give it away.
+# Appended to the clause of the Solr defaults this set depends on.
+plugin.tx_solr.index.queue.pages.additionalWhereClause := appendString( AND tx_x402_paywall_enabled = 0)

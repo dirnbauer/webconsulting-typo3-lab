@@ -1,2 +1,6 @@
 agentNexus:
   storagePid: 1401
+
+# No header search: Agent Nexus has no Solr search (solr_enabled_read: false)
+# and no results page, so the form would only return the home page.
+desiderio.search.enabled: false

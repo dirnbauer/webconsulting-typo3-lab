@@ -17,3 +17,6 @@ elementLibrary.hosts: 'desiderio,innesto,core'
 
 # TYPO3 trademark notice in the footer (Desiderio 4.35.0).
 desiderio.footer.trademarkNotice: true
+
+# Header search posts to the Solr results page /suche (uid 939, all four languages).
+desiderio.search.targetPageId: '939'

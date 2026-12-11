@@ -1,0 +1,13 @@
+# Only the classes of the database cleanup, not the whole site_package: the
+# site package autowires classes of extensions (nr-llm, Solr, Desiderio) that
+# the test instance does not load. The classes come from the lab's autoloader.
+services:
+  _defaults:
+    autowire: true
+    autoconfigure: true
+    public: true
+
+  Webconsulting\SitePackage\Command\DatabaseCleanupCommand: ~
+  Webconsulting\SitePackage\DatabaseCleanup\TableMetrics: ~
+  Webconsulting\SitePackage\DatabaseCleanup\QuietDataHandler:
+    shared: false

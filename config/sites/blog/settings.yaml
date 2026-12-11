@@ -13,6 +13,9 @@ plugin:
       # by default).
       comments:
         respectPostLanguageId: 1
+        # Comments wait for approval (EXT:blog's default, 0, published them at
+        # once). Approve or delete them in the backend list of the blog folder.
+        moderation: 1
 desiderio:
   shadcn:
     preset: b6G5977cw
@@ -32,3 +35,11 @@ elementLibrary.hosts: 'desiderio,innesto,core'
 # new slugs), so the redirects TYPO3 creates for them say so.
 redirects:
   httpStatusCode: 301
+
+# Header search: the search page with the Solr results plugin (WP22, seeded by
+# blog-classico/search-page.payload.json; until then the header had no search, as there was no results page).
+desiderio.search.targetPageId: '10781'
+
+# Footer tagline without words, so it reads the same in German, English and
+# Chinese (the set's default sentence is English on every language, QA crawl 2026-12-05).
+desiderio.brand.tagline: 'shadcn/ui · Fluid · TYPO3 v14'

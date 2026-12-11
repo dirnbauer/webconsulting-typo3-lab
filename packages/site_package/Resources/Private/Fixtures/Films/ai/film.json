@@ -2,48 +2,71 @@
   "id": "ai",
   "page": 2229,
   "slug": "/ai",
+  "placements": [
+    {
+      "slug": "/ai"
+    }
+  ],
   "title": "AI tools: overview film",
-  "header": "AI tools in 64 seconds",
-  "description": "<p>11 tools, with people in charge. A narrated tour, recorded in this TYPO3 v14 lab, with English captions.</p>",
-  "mp4": "ai-d058bfa8.mp4",
-  "poster": "ai-poster-d058bfa8.webp",
-  "vtt": "ai-d058bfa8.en.vtt",
-  "duration": 64.186,
+  "header": "AI tools",
+  "description": "<p>For TYPO3 teams: editors, developers and the agents they let in. Narrated, with selectable captions.</p>",
+  "mp4": "ai-54b781b6.mp4",
+  "poster": "ai-poster-54b781b6.webp",
+  "vtt": "ai-54b781b6.en.vtt",
+  "duration": 54.148,
   "width": 1920,
   "height": 1080,
   "fps": 30,
   "sound": true,
-  "alt": "Overview film, 64 seconds: 11 AI tools for TYPO3 v14, in three groups: AI editors control, checked skills, and agents within limits. Narrated, with English captions.",
+  "alt": "Overview film, 54 seconds: AI tools. For TYPO3 teams: editors, developers and the agents they let in. Narrated, with selectable captions.",
   "transcript": [
     {
-      "at": "0:02",
-      "text": "An AI tool that writes straight to live pages leaves nobody to approve the change."
+      "at": "0:00",
+      "text": "AI can write for your TYPO3 site, review it and act on it. In this lab a person approves every change."
     },
     {
       "at": "0:09",
-      "text": "This lab runs 11 AI tools for TYPO3 v14, and people approve what they change."
+      "text": "For editors: the AI chat proposes a page and waits. Nothing is saved until someone approves it."
     },
     {
-      "at": "0:18",
-      "text": "The AI chat asks before it writes, nr-llm keeps one model setup, and Jev sorts form messages."
+      "at": "0:16",
+      "text": "Skillflow runs review skills on a draft before it is published, and Skillspector checks each skill before it may run."
     },
     {
-      "at": "0:28",
-      "text": "Agentic skills teach coding agents TYPO3, Skillflow runs review skills on drafts, and Skillspector checks each skill first."
+      "at": "0:25",
+      "text": "For developers: 61 agentic skills teach coding agents how TYPO3 work is done."
     },
     {
-      "at": "0:39",
-      "text": "The MCP Server and the Abilities Registry let agents work within your rules. Agent Nexus shows five protocols, Agentation points at elements, and llms.txt maps the site."
+      "at": "0:32",
+      "text": "For agents from outside: the MCP server and the Abilities registry open TYPO3 within rules you set, and llms.txt tells them what the site holds."
     },
     {
-      "at": "0:55",
-      "text": "Try the AI tools on your own copy, with people in charge."
+      "at": "0:46",
+      "text": "Eleven tools, one rule: people stay in charge."
+    },
+    {
+      "at": "0:50",
+      "text": "Try them in the lab, or ask us for a demonstration."
     }
   ],
   "captions": {
     "language": "en",
     "label": "English",
     "burnedIn": false,
+    "cueLines": [
+      0,
+      0,
+      1,
+      1,
+      2,
+      2,
+      3,
+      4,
+      4,
+      4,
+      5,
+      6
+    ],
     "languages": [
       "en",
       "de",
@@ -52,21 +75,21 @@
     ]
   },
   "bytes": {
-    "mp4": 5161906,
-    "poster": 25434,
-    "vtt": 843,
+    "mp4": 4708581,
+    "poster": 23086,
+    "vtt": 1076,
     "captionTracks": {
-      "en": 843,
-      "de": 960,
-      "zh": 884,
-      "hu": 1042
+      "en": 1076,
+      "de": 1177,
+      "zh": 1132,
+      "hu": 1192
     }
   },
   "generator": "packages/site_package/Build/Film/render-films.mjs",
   "captionTracks": {
-    "en": "ai-d058bfa8.en.vtt",
-    "de": "ai-d058bfa8.de.vtt",
-    "zh": "ai-d058bfa8.zh.vtt",
-    "hu": "ai-d058bfa8.hu.vtt"
+    "en": "ai-54b781b6.en.vtt",
+    "de": "ai-54b781b6.de.vtt",
+    "zh": "ai-54b781b6.zh.vtt",
+    "hu": "ai-54b781b6.hu.vtt"
   }
 }

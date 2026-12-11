@@ -7,11 +7,21 @@
  * A scene lasts from its first line to the end of its last line plus a hold,
  * never shorter than its `min`. Before the voice exists, a line's length is
  * estimated from its words (George at speed 0.9: about 2.3 words a second).
+ *
+ * Films in the design of 2026-12-05 (`format: 2`, lib/design.mjs) are timed by
+ * designTimeline(); they have no start card and no end hold (leadOf, tailOf).
  */
+
+import { designTimeline } from './design.mjs';
 
 /** How the voice should read what the captions print. */
 const SPOKEN = [
     [/TYPO3 v14/g, 'typo three version fourteen'],
+    [/TYPO3camp/g, 'typo three camp'],
+    [/\bMTUG\b/g, 'em tug'],
+    [/\bGaumond\b/g, 'Go-mond'],
+    [/\bOllama\b/g, 'O-lah-ma'],
+    [/llama\.cpp/g, 'llama dot C P P'],
     [/TYPO3/g, 'typo three'],
     [/\bv14\b/g, 'version fourteen'],
     [/\bT3 Ops\b/g, 'T three ops'],
@@ -23,6 +33,8 @@ const SPOKEN = [
     [/\bROCE\b/g, 'R O C E'],
     [/\bt3u\b/g, 't three u'],
     [/\bWebMCP\b/g, 'Web M C P'],
+    [/\bids\b/g, 'I Ds'],
+    [/\bDDEV\b/g, 'dee dev'],
     [/\bWCAG\b/g, 'W C A G'],
     [/\bJSON-LD\b/g, 'Jason L D'],
     [/\.docx\b/g, 'dot doc x'],
@@ -138,6 +150,10 @@ export function timeline(spec, narration) {
             words: measured && take.words?.length ? take.words : guessWords(line.say, duration),
         };
     });
+    if (spec.format === 2) {
+        const design = designTimeline(spec, lines);
+        return { duration: design.duration, scenes: design.scenes, lines, problems: design.problems };
+    }
     let t = 0;
     const scenes = spec.scenes.map((scene, index) => {
         const base = scene.type === 'terminal'
@@ -169,6 +185,10 @@ export function timeline(spec, narration) {
  */
 export const LEAD = 1500;
 export const TAIL = 800;
+
+/** Start card and end hold of a film: none in the design of 2026-12-05 (the opening is frame 0, the close ends the film). */
+export const leadOf = (spec) => (spec.format === 2 ? 0 : LEAD);
+export const tailOf = (spec) => (spec.format === 2 ? 0 : TAIL);
 
 /** The film's header, as the page and the start card show it. */
 export function header(spec, duration) {

@@ -7,11 +7,42 @@ imports:
 
 editor:
   config:
+    # The lab renders the core content types through Desiderio's classic
+    # content templates (.ce-fsc__richtext), so Desiderio's content stylesheet
+    # fits this preset too. Appended to TYPO3's contents.css (Base.yaml).
+    contentsCss:
+      - 'EXT:desiderio/Resources/Public/Css/rte-contents-classic.css'
+
+    # What core text elements and news in the lab hold and TYPO3's default
+    # preset dropped on load, so the next save removed it (found by querying
+    # the stored HTML of every rich-text field, December 2026):
+    # inline <code> (CKEditor's Code plugin, as in Desiderio's preset), <kbd>,
+    # the token classes of highlighted code (span.tok-*), and the class and id
+    # of article headings.
     importModules:
+      - { module: '@ckeditor/ckeditor5-basic-styles', exports: ['Code'] }
+      # Stored HTML keeps <em> and gets no data-list-item-id (Desiderio's
+      # Resources/Public/JavaScript/Rte/stored-markup-plugin.js, as in its preset).
+      # Accepted: CKEditor still rewrites four things on the first save of a
+      # record, none of which a reader sees: adjacent lists of one type are
+      # merged, nested inline elements may change order (<strong><em> as
+      # <em><strong>, <cite><a> as <a><cite>), a text-part language span gets
+      # dir="ltr", and <li><p>text</p></li> becomes <li>text</li>. See
+      # EXT:desiderio Documentation/Configuration/RichTextEditor.rst.
+      - { module: '@webconsulting/desiderio/Rte/stored-markup-plugin.js', exports: ['ItalicAsEm', 'NoListItemIds'] }
       - { module: '@netresearch/t3_cowriter/cowriter', exports: ['Cowriter'] }
+
+    htmlSupport:
+      allow:
+        - { name: 'kbd' }
+        - { name: 'code' }
+        - { name: 'span', classes: [{ pattern: '^tok-[a-z]+$' }] }
+        - { name: { pattern: '^h[2-6]$' }, classes: ['article__minor'], attributes: [{ key: 'id', value: true }] }
 
     toolbar:
       items:
+        - '|'
+        - code
         - '|'
         - cowriter
         - cowriterVision

@@ -1,0 +1,24 @@
+[
+ {
+  "base": "https://film-code-migration.ddev.site",
+  "login": {
+   "user": "admin",
+   "passwordEnv": "FILM_PW"
+  },
+  "steps": [
+   {
+    "goto": "/typo3/module/web/layout?id=1",
+    "frame": true,
+    "wait": 2500,
+    "out": "../shots-hd/r3-page-module-tall.png"
+   },
+   {
+    "goto": "/typo3/record/edit?edit%5Btt_content%5D%5B2%5D=edit",
+    "frame": true,
+    "click": "[role=\"tab\"]:has-text(\"Plugin\")",
+    "wait": 2000,
+    "out": "../shots-hd/r3-edit-plugin-tall.png"
+   }
+  ]
+ }
+]

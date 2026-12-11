@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+    Functional tests of the lab's site_package (the database cleanup) against MariaDB. Each test class gets
+    its own database <typo3DatabaseName>_ft<hash> on the server named by the environment; never the lab's
+    database `db`. Run inside the web container:
+        Build/Scripts/runTests.sh -s functional
+    The rehearsal with a large synthetic database is a group of its own:
+        Build/Scripts/runTests.sh -s functionalRehearsal
+-->
+<phpunit xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:noNamespaceSchemaLocation="../vendor/phpunit/phpunit/phpunit.xsd"
+         bootstrap="../packages/site_package/Tests/Functional/Bootstrap.php"
+         backupGlobals="true"
+         cacheDirectory="../var/phpunit-functional"
+         colors="true"
+         failOnWarning="true"
+         failOnRisky="true">
+    <testsuites>
+        <testsuite name="site_package functional">
+            <directory>../packages/site_package/Tests/Functional</directory>
+        </testsuite>
+    </testsuites>
+    <groups>
+        <exclude>
+            <group>rehearsal</group>
+        </exclude>
+    </groups>
+    <php>
+        <env name="TYPO3_CONTEXT" value="Testing"/>
+    </php>
+</phpunit>

@@ -57,7 +57,7 @@
   "<p>The talk pages walk through Netresearch’s modular AI stack: nr-llm, nr-vault, this chat, Cowriter and more, with what this lab installs and why.</p>": "<p>演讲页面介绍 Netresearch 的模块化 AI 技术栈：nr-llm、nr-vault、这个聊天、Cowriter 等，并说明本实验室安装了哪些以及原因。</p>",
   "Read the talk pages": "阅读演讲页面",
   "Requirements, limits, licence and data.": "要求、限制、许可证和数据。",
-  "<p>TYPO3 v13.4 or v14.3 on PHP 8.2 or newer, Netresearch’s nr-llm 0.45 or newer with a model that can call tools, and an nr-llm task for the chat. This lab runs nr-mcp-agent 0.39 on nr-llm 0.51, TYPO3 v14.3 and PHP 8.5.</p>": "<p>PHP 8.2 或更高版本上的 TYPO3 v13.4 或 v14.3，Netresearch 的 nr-llm 0.45 或更高版本并配备能调用工具的模型，以及一个供聊天使用的 nr-llm 任务。本实验室在 nr-llm 0.51、TYPO3 v14.3 和 PHP 8.5 上运行 nr-mcp-agent 0.39。</p>",
+  "<p>TYPO3 v13.4 or v14.3 on PHP 8.2 or newer, Netresearch’s nr-llm 0.45 or newer with a model that can call tools, and an nr-llm task for the chat. This lab runs nr-mcp-agent 0.40 on nr-llm 0.55, TYPO3 v14.3 and PHP 8.5.</p>": "<p>PHP 8.2 或更高版本上的 TYPO3 v13.4 或 v14.3，Netresearch 的 nr-llm 0.45 或更高版本并配备能调用工具的模型，以及一个供聊天使用的 nr-llm 任务。本实验室在 nr-llm 0.55、TYPO3 v14.3 和 PHP 8.5 上运行 nr-mcp-agent 0.40。</p>",
   "<p>No. Every call of a writing tool waits for an approval card, and this lab switches on only the editorial writing tools. A page it creates starts hidden.</p>": "<p>不会。每一次写入类工具的调用都要等待批准卡片，而且本实验室只开启编辑类的写入工具。它创建的页面一开始是隐藏的。</p>",
   "What are the limits here?": "这里有哪些限制？",
   "<p>Our skin changes colours, fonts and shadows only: radii, spacing and icons stay Netresearch’s, and a chat popped out into its own window shows TYPO3’s colours. The chat uses nr-llm’s built-in tools, not the tools of our MCP Server. Answers appear when a turn ends, and on a phone the chat list keeps its full width.</p>": "<p>我们的外观只改变颜色、字体和阴影：圆角、间距和图标仍是 Netresearch 的，弹出到独立窗口的聊天显示 TYPO3 的颜色。聊天使用 nr-llm 的内置工具，而不是我们 MCP Server 的工具。回答在一轮结束时出现，在手机上聊天列表保持完整宽度。</p>",
@@ -66,11 +66,11 @@
   "What happened to our own AI Assistant?": "我们自己的 AI Assistant 怎么样了？",
   "<p>webconsulting/typo3-ai-assistant grew out of nr-mcp-agent. Netresearch has since taken the original much further, so this lab runs the original and our extension is no longer installed here.</p>": "<p>webconsulting/typo3-ai-assistant 源自 nr-mcp-agent。此后 Netresearch 把原版发展得远远更进一步，因此本实验室运行原版，我们的扩展已不再安装于此。</p>",
   "Install the AI chat": "安装 AI 聊天",
-  "<p>The chat on this page is <a href=\"https://github.com/netresearch/t3x-nr-mcp-agent\">nr-mcp-agent</a> by Netresearch DTT GmbH, published as open source. It runs on their <a href=\"https://github.com/netresearch/t3x-nr-llm\">nr-llm</a> and nr-vault; our part is the skin, the configuration and the hosting. Thank you very much for building it and for sharing it.</p>": "<p>本页介绍的聊天是 Netresearch DTT GmbH 以开源形式发布的 <a href=\"https://github.com/netresearch/t3x-nr-mcp-agent\">nr-mcp-agent</a>。它运行在他们的 <a href=\"https://github.com/netresearch/t3x-nr-llm\">nr-llm</a> 和 nr-vault 之上；我们负责外观、配置和托管。衷心感谢他们的开发与慷慨分享。</p>",
+  "<p>The chat on this page is <a href=\"https://github.com/lufox-digital/t3x-nr-mcp-agent\">nr-mcp-agent</a> by Netresearch DTT GmbH, published as open source. It runs on their <a href=\"https://github.com/lufox-digital/t3x-nr-llm\">nr-llm</a> and nr-vault; our part is the skin, the configuration and the hosting. Thank you very much for building it and for sharing it.</p>": "<p>本页介绍的聊天是 Netresearch DTT GmbH 以开源形式发布的 <a href=\"https://github.com/lufox-digital/t3x-nr-mcp-agent\">nr-mcp-agent</a>。它运行在他们的 <a href=\"https://github.com/lufox-digital/t3x-nr-llm\">nr-llm</a> 和 nr-vault 之上；我们负责外观、配置和托管。衷心感谢他们的开发与慷慨分享。</p>",
   "Put Netresearch’s AI chat into your backend": "把 Netresearch 的 AI 聊天带进您的后台",
   "Install nr-mcp-agent, set up nr-llm and start asking. Every change still waits for your approval.": "安装 nr-mcp-agent，设置 nr-llm，然后开始提问。每项更改仍会等待您的批准。",
   "See the AI chat": "查看 AI 聊天",
-  "<p>nr-llm supports TYPO3 13.4 and 14.3 on PHP 8.2 or newer, and this lab runs version 0.51 on TYPO3 v14.3 with PHP 8.5. Netresearch publishes it under GPL-2.0-or-later.</p>": "<p>nr-llm 支持 PHP 8.2 或更高版本上的 TYPO3 13.4 和 14.3，本实验室在 TYPO3 v14.3 和 PHP 8.5 上运行 0.51 版本。Netresearch 以 GPL-2.0-or-later 许可发布它。</p>",
+  "<p>nr-llm supports TYPO3 13.4 and 14.3 on PHP 8.2 or newer, and this lab runs version 0.55 on TYPO3 v14.3 with PHP 8.5. Netresearch publishes it under GPL-2.0-or-later.</p>": "<p>nr-llm 支持 PHP 8.2 或更高版本上的 TYPO3 13.4 和 14.3，本实验室在 TYPO3 v14.3 和 PHP 8.5 上运行 0.55 版本。Netresearch 以 GPL-2.0-or-later 许可发布它。</p>",
   "Compare agent paths": "比较智能体路径"
  }
 }

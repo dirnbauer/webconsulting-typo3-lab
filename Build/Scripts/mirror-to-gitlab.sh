@@ -40,12 +40,14 @@ REPOS=(
   "$LAB"/packages/workos_auth
   "$LAB"/packages/x402_paywall
   # No longer installed (2026-11-20): the Netresearch chat (nr-mcp-agent)
-  # replaced the AI assistant, and Powermail 14 comes from in2code's Early
-  # Access Packagist instead of our forks. Their clones stay, and so do their
-  # GitLab mirrors: an image of an older lab commit is rebuilt from them.
+  # replaced the AI assistant. Its clone stays, and so does its GitLab mirror:
+  # an image of an older lab commit is rebuilt from it.
   "$LAB"/packages/ai_assistant
-  "$LAB"/packages/powermail
-  "$LAB"/packages/powermail_cond
+  # Not mirrored any more (2026-12-04): our Powermail and Powermail Conditions
+  # forks. Powermail 14 comes from in2code's Early Access Packagist since
+  # 2026-11-20 and the forks get no new commits. Their GitLab mirrors
+  # (extensions/powermail, extensions/powermail_cond) stay as they are, which is
+  # all a rebuild of a lab commit from before 2026-11-20 needs; do not delete them.
 )
 
 # Private and archived repositories are mirrored from bare clones instead:

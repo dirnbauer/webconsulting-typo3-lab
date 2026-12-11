@@ -175,7 +175,8 @@ final class ContentTranslateCommand extends Command
                 return Command::FAILURE;
             }
             // Explicitly live; DataHandler would otherwise inherit the CLI user's workspace.
-            $backendUser->setWorkspace(0);
+            // In this process only: setWorkspace() would also store it on the shared command-line user, which every other command-line process starts in.
+            $backendUser->setTemporaryWorkspace(0);
             // A translation of a visible record is visible, as in the source.
             $backendUser->uc['neverHideAtCopy'] = true;
             // EXT:solr's record monitor builds the page's frontend TypoScript for

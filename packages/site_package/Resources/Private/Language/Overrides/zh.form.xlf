@@ -1,0 +1,174 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Overrides EXT:form/Resources/Private/Language/locallang.xlf for the lab sites (site_package ext_localconf.php): the validation messages a visitor sees in a form built on the Form Framework (the blog comment form, the Desiderio form elements). TYPO3 has no zh/hu language pack here (QA crawl of 2026-12-05: English messages on Chinese and Hungarian pages). Developer-facing messages (instance of …) are left out. -->
+<xliff version="2.0" xmlns="urn:oasis:names:tc:xliff:document:2.0" srcLang="en" trgLang="zh">
+  <file id="form-overrides">
+    <unit id="validation.error.1221560910">
+      <segment state="final">
+        <source>This field is mandatory.</source>
+        <target>此字段为必填项。</target>
+      </segment>
+    </unit>
+    <unit id="validation.error.1221560718">
+      <segment state="final">
+        <source>This field is mandatory.</source>
+        <target>此字段为必填项。</target>
+      </segment>
+    </unit>
+    <unit id="validation.error.1347992400">
+      <segment state="final">
+        <source>This field is mandatory.</source>
+        <target>此字段为必填项。</target>
+      </segment>
+    </unit>
+    <unit id="validation.error.1347992453">
+      <segment state="final">
+        <source>This field is mandatory.</source>
+        <target>此字段为必填项。</target>
+      </segment>
+    </unit>
+    <unit id="validation.error.1238087674">
+      <segment state="final">
+        <source>You must enter a valid date.</source>
+        <target>请输入有效的日期。</target>
+      </segment>
+    </unit>
+    <unit id="validation.error.1221551320">
+      <segment state="final">
+        <source>You can only enter letters or digits.</source>
+        <target>只能输入字母或数字。</target>
+      </segment>
+    </unit>
+    <unit id="validation.error.1221565786">
+      <segment state="final">
+        <source>You can only enter non formatted text without any markup (e.g without XML tags).</source>
+        <target>只能输入不含任何标记（例如 XML 标签）的纯文本。</target>
+      </segment>
+    </unit>
+    <unit id="validation.error.1238110957">
+      <segment state="final">
+        <source>You can only enter non formatted text without any markup (e.g without XML tags).</source>
+        <target>只能输入不含任何标记（例如 XML 标签）的纯文本。</target>
+      </segment>
+    </unit>
+    <unit id="validation.error.1269883975">
+      <segment state="final">
+        <source>You can only enter non formatted text without any markup (e.g without XML tags).</source>
+        <target>只能输入不含任何标记（例如 XML 标签）的纯文本。</target>
+      </segment>
+    </unit>
+    <unit id="validation.error.1428504122">
+      <segment state="final">
+        <source>Your text must be a minimum of %s characters in length and no longer than %s.</source>
+        <target>文本长度须至少为 %s 个字符，且不超过 %s 个字符。</target>
+      </segment>
+    </unit>
+    <unit id="validation.error.1238108068">
+      <segment state="final">
+        <source>You must enter text which is longer than %s characters.</source>
+        <target>请输入多于 %s 个字符的文本。</target>
+      </segment>
+    </unit>
+    <unit id="validation.error.1238108069">
+      <segment state="final">
+        <source>You must enter text which is no longer than %s characters.</source>
+        <target>请输入不超过 %s 个字符的文本。</target>
+      </segment>
+    </unit>
+    <unit id="validation.error.1221559976">
+      <segment state="final">
+        <source>You must enter a valid email address.</source>
+        <target>请输入有效的电子邮箱地址。</target>
+      </segment>
+    </unit>
+    <unit id="validation.error.1221560494">
+      <segment state="final">
+        <source>You must enter a valid number.</source>
+        <target>请输入有效的数字。</target>
+      </segment>
+    </unit>
+    <unit id="validation.error.1221560288">
+      <segment state="final">
+        <source>You must enter a valid floating point number.</source>
+        <target>请输入有效的小数。</target>
+      </segment>
+    </unit>
+    <unit id="validation.error.1221563685">
+      <segment state="final">
+        <source>You must enter a valid number.</source>
+        <target>请输入有效的数字。</target>
+      </segment>
+    </unit>
+    <unit id="validation.error.1221561046">
+      <segment state="final">
+        <source>You must enter a valid number between %s and %s.</source>
+        <target>请输入介于 %s 和 %s 之间的有效数字。</target>
+      </segment>
+    </unit>
+    <unit id="validation.error.1221565130">
+      <segment state="final">
+        <source>You must enter a valid value. Please refer to the description of this field.</source>
+        <target>请输入有效的值。请参阅此字段的说明。</target>
+      </segment>
+    </unit>
+    <unit id="validation.error.1475002994">
+      <segment state="final">
+        <source>You must select between %s to %s elements.</source>
+        <target>请选择 %s 到 %s 项。</target>
+      </segment>
+    </unit>
+    <unit id="validation.error.1471708998">
+      <segment state="final">
+        <source>You entered an incorrect media type, "%s" is not allowed for this file. Please refer to the description of this field.</source>
+        <target>文件类型不正确：此处不允许使用“%s”。请参阅此字段的说明。</target>
+      </segment>
+    </unit>
+    <unit id="validation.error.1613126216">
+      <segment state="final">
+        <source>The file extension provided "%s" does not match to expected media types. Please refer to the description of this field.</source>
+        <target>文件扩展名“%s”与预期的媒体类型不符。请参阅此字段的说明。</target>
+      </segment>
+    </unit>
+    <unit id="validation.error.1476396435">
+      <segment state="final">
+        <source>You must NOT fill this field.</source>
+        <target>请勿填写此字段。</target>
+      </segment>
+    </unit>
+    <unit id="validation.error.1505305752">
+      <segment state="final">
+        <source>You must select a file that is larger than %s in size.</source>
+        <target>请选择大于 %s 的文件。</target>
+      </segment>
+    </unit>
+    <unit id="validation.error.1505305753">
+      <segment state="final">
+        <source>You must select a file that is no larger than %s.</source>
+        <target>请选择不超过 %s 的文件。</target>
+      </segment>
+    </unit>
+    <unit id="validation.error.1521293686">
+      <segment state="final">
+        <source>You must select a date before %s.</source>
+        <target>请选择 %s 之前的日期。</target>
+      </segment>
+    </unit>
+    <unit id="validation.error.1521293687">
+      <segment state="final">
+        <source>You must select a date after %s.</source>
+        <target>请选择 %s 之后的日期。</target>
+      </segment>
+    </unit>
+    <unit id="validation.error.1748345955">
+      <segment state="final">
+        <source>This field cannot be validated due to a configuration error. Please contact the website owner.</source>
+        <target>由于配置错误，无法验证此字段。请联系网站所有者。</target>
+      </segment>
+    </unit>
+    <unit id="validation.error.1556283177">
+      <segment state="final">
+        <source>Password does not match confirmation</source>
+        <target>密码与确认密码不一致</target>
+      </segment>
+    </unit>
+  </file>
+</xliff>

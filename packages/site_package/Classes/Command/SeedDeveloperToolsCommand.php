@@ -1,0 +1,299 @@
+<?php
+
+declare(strict_types=1);
+
+namespace Webconsulting\SitePackage\Command;
+
+use Symfony\Component\Console\Attribute\AsCommand;
+use Symfony\Component\Console\Command\Command;
+use Symfony\Component\Console\Input\ArrayInput;
+use Symfony\Component\Console\Input\InputInterface;
+use Symfony\Component\Console\Input\InputOption;
+use Symfony\Component\Console\Output\OutputInterface;
+use Symfony\Component\Console\Style\SymfonyStyle;
+use TYPO3\CMS\Core\Core\Environment;
+use TYPO3\CMS\Core\Database\ConnectionPool;
+use TYPO3\CMS\Core\DataHandling\DataHandler;
+use TYPO3\CMS\Core\Site\SiteFinder;
+use TYPO3\CMS\Core\Utility\GeneralUtility;
+use Webconsulting\SitePackage\DeveloperTools\DeveloperToolsPayload;
+use Webconsulting\SitePackage\NetresearchTalk\TalkOrdering;
+
+/**
+ * The Developer tools section of the Desiderio site: /developer-tools in the
+ * main menu, right after /software, with OpenIDEA and t3-idea, T3 Code and the
+ * local models pages below it.
+ *
+ * The pages come from the YAML files in
+ * Resources/Private/Data/Content/developer-tools/ (see DeveloperToolsPayload).
+ * Everything is written through sitepackage:content:apply (DataHandler, live
+ * workspace): first the pages, elements, collection items and images, then
+ * the collections are linked to their items by uid, then the elements and
+ * pages are put in order. A second run reports no changes.
+ *
+ *     ddev exec vendor/bin/typo3 sitepackage:seed-developer-tools --dry-run
+ *     ddev exec env SITEPACKAGE_RESEED_WITHOUT_HISTORY=1 vendor/bin/typo3 sitepackage:seed-developer-tools
+ *
+ * Run it after desiderio:styleguide:seed and before the translation step; to
+ * translate only these pages, pass the uids it prints to
+ * `sitepackage:content:translate --site=desiderio --pages=<uids>`.
+ */
+#[AsCommand(name: 'sitepackage:seed-developer-tools', description: 'Publish the Developer tools section of the Desiderio site (/developer-tools and its pages).')]
+final class SeedDeveloperToolsCommand extends Command
+{
+    public function __construct(
+        private readonly ConnectionPool $pool,
+        private readonly SiteFinder $sites,
+    ) {
+        parent::__construct();
+    }
+
+    protected function configure(): void
+    {
+        $this->addOption('dry-run', null, InputOption::VALUE_NONE, 'Show what content:apply would change; write nothing.')
+            ->addOption('allow-production', null, InputOption::VALUE_NONE, 'Publish in the Production context.');
+    }
+
+    protected function execute(InputInterface $input, OutputInterface $output): int
+    {
+        $io = new SymfonyStyle($input, $output);
+        $dryRun = (bool)$input->getOption('dry-run');
+        if (Environment::getContext()->isProduction() && !$input->getOption('allow-production')) {
+            $io->error('Production publishing requires --allow-production.');
+            return Command::FAILURE;
+        }
+        $section = DeveloperToolsPayload::fromDirectory();
+        $problems = $section->problems(GeneralUtility::getFileAbsFileName(DeveloperToolsPayload::IMAGE_DIRECTORY));
+        if ($problems !== []) {
+            $io->error(array_merge(['The Developer tools source is inconsistent:'], $problems));
+            return Command::FAILURE;
+        }
+        $root = $this->sites->getSiteByIdentifier('desiderio')->getRootPageId();
+        $after = $this->pageUid(DeveloperToolsPayload::AFTER_SLUG, $root);
+        if ($after === null) {
+            $io->error(sprintf('No page %s below the Desiderio root; run desiderio:styleguide:seed first.', DeveloperToolsPayload::AFTER_SLUG));
+            return Command::FAILURE;
+        }
+
+        $keys = $this->apply($section->payload($root), $dryRun, $output, true);
+        if ($dryRun) {
+            $stale = $this->staleElements($section, $this->existingPages($section));
+            $this->listStale($io, $stale, 'would be deleted');
+            $io->note('Dry run: collections and order are checked after a real run only.');
+            return Command::SUCCESS;
+        }
+        $this->apply($section->linkPayload($keys), false, $output, false);
+        $pages = [];
+        foreach ($section->pages() as $page) {
+            $pages[(string)$page['key']] = (int)$keys[DeveloperToolsPayload::pageKey((string)$page['key'])];
+        }
+        $stale = $this->staleElements($section, $pages);
+        $this->listStale($io, $stale, 'deleted');
+        $this->deleteElements($stale);
+        $moves = $this->orderContent($section, $pages) + $this->orderPages($section, $pages, $after, $root);
+        $io->writeln(sprintf('Order: %d move(s).', $moves));
+        $io->success(sprintf('Developer tools pages: %s', implode(',', $pages)));
+
+        return Command::SUCCESS;
+    }
+
+    /**
+     * @param array<string, mixed> $payload
+     * @return array<string, int|string> created or matched key => uid
+     */
+    private function apply(array $payload, bool $dryRun, OutputInterface $output, bool $withKeys): array
+    {
+        $apply = $this->getApplication()?->find('sitepackage:content:apply');
+        if ($apply === null) {
+            throw new \RuntimeException('sitepackage:content:apply is unavailable.');
+        }
+        $file = tempnam(Environment::getVarPath(), 'devtools-content-');
+        if ($file === false) {
+            throw new \RuntimeException('Cannot prepare the Developer tools payload.');
+        }
+        $keysFile = $file . '.keys';
+        try {
+            file_put_contents($file, json_encode($payload, JSON_THROW_ON_ERROR | JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES));
+            $arguments = ['payload' => $file, '--dry-run' => $dryRun];
+            if ($withKeys && !$dryRun) {
+                $arguments['--keys-file'] = $keysFile;
+            }
+            if ($apply->run(new ArrayInput($arguments), $output) !== Command::SUCCESS) {
+                throw new \RuntimeException('sitepackage:content:apply failed for the Developer tools payload.');
+            }
+            if (!$withKeys || $dryRun) {
+                return [];
+            }
+            $keys = json_decode((string)file_get_contents($keysFile), true, 512, JSON_THROW_ON_ERROR);
+            return is_array($keys) ? $keys : [];
+        } finally {
+            @unlink($file);
+            if (is_file($keysFile)) {
+                @unlink($keysFile);
+            }
+        }
+    }
+
+    /** @param array<string, int> $pages */
+    private function orderContent(DeveloperToolsPayload $section, array $pages): int
+    {
+        $moves = 0;
+        foreach ($section->contentOrder() as $pageKey => $markers) {
+            $page = $pages[$pageKey];
+            $rows = $this->pool->getConnectionForTable('tt_content')->select(['uid', 'rowDescription'], 'tt_content', [
+                'pid' => $page, 'colPos' => 0, 'sys_language_uid' => 0, 'deleted' => 0, 't3ver_wsid' => 0,
+            ], [], ['sorting' => 'ASC', 'uid' => 'ASC'])->fetchAllAssociative();
+            $byMarker = [];
+            foreach ($rows as $row) {
+                $byMarker[(string)$row['rowDescription']] ??= (int)$row['uid'];
+            }
+            $wanted = [];
+            foreach ($markers as $marker) {
+                if (!isset($byMarker[$marker])) {
+                    throw new \RuntimeException(sprintf('Element %s is missing after content:apply.', $marker));
+                }
+                $wanted[] = $byMarker[$marker];
+            }
+            $current = array_map(static fn (array $row): int => (int)$row['uid'], $rows);
+            foreach (TalkOrdering::moves($current, $wanted) as $move) {
+                $this->move('tt_content', $move['uid'], $move['after'] === null ? $page : -$move['after']);
+                $moves++;
+            }
+        }
+
+        return $moves;
+    }
+
+    /** @param array<string, int> $pages */
+    private function orderPages(DeveloperToolsPayload $section, array $pages, int $after, int $root): int
+    {
+        $moves = 0;
+        $siblings = $this->childPages($root);
+        $overview = $pages['overview'];
+        $position = array_search($after, $siblings, true);
+        if ($position === false || ($siblings[$position + 1] ?? null) !== $overview) {
+            $this->move('pages', $overview, -$after);
+            $moves++;
+        }
+        foreach ($section->pageOrder() as $parentKey => $children) {
+            if ($parentKey === 'root') {
+                continue;
+            }
+            $parent = $pages[$parentKey];
+            $wanted = array_map(static fn (string $key): int => $pages[$key], $children);
+            foreach (TalkOrdering::moves($this->childPages($parent), $wanted) as $move) {
+                $this->move('pages', $move['uid'], $move['after'] === null ? $parent : -$move['after']);
+                $moves++;
+            }
+        }
+
+        return $moves;
+    }
+
+    /**
+     * Elements this seeder created whose block left the YAML, per page.
+     *
+     * @param array<string, int> $pages page key => uid
+     * @return array<int, string> uid => marker
+     */
+    private function staleElements(DeveloperToolsPayload $section, array $pages): array
+    {
+        $stale = [];
+        foreach ($pages as $key => $uid) {
+            $rows = $this->pool->getConnectionForTable('tt_content')->select(['uid', 'rowDescription'], 'tt_content', [
+                'pid' => $uid, 'sys_language_uid' => 0, 'deleted' => 0, 't3ver_wsid' => 0,
+            ])->fetchAllAssociative();
+            $markers = array_column($rows, 'rowDescription', 'uid');
+            foreach ($section->staleElements($key, $rows) as $staleUid) {
+                $stale[$staleUid] = (string)$markers[$staleUid];
+            }
+        }
+
+        return $stale;
+    }
+
+    /** @param array<int, string> $stale */
+    private function listStale(SymfonyStyle $io, array $stale, string $what): void
+    {
+        if ($stale === []) {
+            return;
+        }
+        $io->writeln(sprintf('Blocks that left the YAML, %s:', $what));
+        foreach ($stale as $uid => $marker) {
+            $io->writeln(sprintf('  tt_content:%d %s', $uid, $marker));
+        }
+    }
+
+    /**
+     * Deletes through DataHandler: history, reference index and the element's
+     * translations and collection items go with it.
+     *
+     * @param array<int, string> $stale
+     */
+    private function deleteElements(array $stale): void
+    {
+        if ($stale === []) {
+            return;
+        }
+        $commands = [];
+        foreach (array_keys($stale) as $uid) {
+            $commands['tt_content'][$uid]['delete'] = 1;
+        }
+        $handler = GeneralUtility::makeInstance(DataHandler::class);
+        $handler->start([], $commands);
+        $handler->process_cmdmap();
+        if ($handler->errorLog !== []) {
+            throw new \RuntimeException('DataHandler could not delete stale elements: ' . implode('; ', $handler->errorLog));
+        }
+    }
+
+    /**
+     * The section's pages that exist already, found by their slugs (for the
+     * dry run, before content:apply reported their uids).
+     *
+     * @return array<string, int> page key => uid
+     */
+    private function existingPages(DeveloperToolsPayload $section): array
+    {
+        $pages = [];
+        foreach ($section->pages() as $page) {
+            $uids = $this->pool->getConnectionForTable('pages')->select(['uid'], 'pages', [
+                'slug' => (string)$page['slug'], 'sys_language_uid' => 0, 'deleted' => 0, 't3ver_wsid' => 0,
+            ])->fetchFirstColumn();
+            if (count($uids) === 1) {
+                $pages[(string)$page['key']] = (int)$uids[0];
+            }
+        }
+
+        return $pages;
+    }
+
+    /** @return list<int> */
+    private function childPages(int $parent): array
+    {
+        $uids = $this->pool->getConnectionForTable('pages')->select(['uid'], 'pages', [
+            'pid' => $parent, 'sys_language_uid' => 0, 'deleted' => 0, 't3ver_wsid' => 0,
+        ], [], ['sorting' => 'ASC', 'uid' => 'ASC'])->fetchFirstColumn();
+
+        return array_map('intval', $uids);
+    }
+
+    private function pageUid(string $slug, int $root): ?int
+    {
+        $uids = $this->pool->getConnectionForTable('pages')->select(['uid'], 'pages', [
+            'pid' => $root, 'slug' => $slug, 'sys_language_uid' => 0, 'deleted' => 0, 't3ver_wsid' => 0,
+        ])->fetchFirstColumn();
+
+        return count($uids) === 1 ? (int)$uids[0] : null;
+    }
+
+    private function move(string $table, int $uid, int $target): void
+    {
+        $handler = GeneralUtility::makeInstance(DataHandler::class);
+        $handler->start([], [$table => [$uid => ['move' => $target]]]);
+        $handler->process_cmdmap();
+        if ($handler->errorLog !== []) {
+            throw new \RuntimeException(sprintf('DataHandler could not move %s:%d: %s', $table, $uid, implode('; ', $handler->errorLog)));
+        }
+    }
+}

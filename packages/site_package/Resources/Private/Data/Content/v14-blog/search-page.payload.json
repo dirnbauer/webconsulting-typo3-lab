@@ -1,0 +1,51 @@
+{
+    "version": 1,
+    "site": "v14-blog",
+    "root": 69,
+    "language": 0,
+    "languageCode": "en",
+    "generated": "2026-12-05T21:00:00+01:00",
+    "_note": "WP22: the blog's search page, as the other sites have theirs (a page with the Solr results plugin). The header search goes there (config/sites/14lts/settings.yaml, desiderio.search.targetPageId). Left out of the navigation and of the index (no_search). header_layout 100: the page title is the heading.",
+    "records": [
+        {
+            "action": "create",
+            "table": "pages",
+            "key": "NEW_v14_search_page",
+            "pid": 69,
+            "match": {
+                "pid": 69,
+                "slug": "/search",
+                "sys_language_uid": 0
+            },
+            "set": {
+                "title": "Search",
+                "slug": "/search",
+                "doktype": 1,
+                "nav_hide": 1,
+                "no_search": 1,
+                "hidden": 0,
+                "description": "Search the posts of the TYPO3 v14 blog: the extensions from the lab, design, editing, AI and agents.",
+                "sys_language_uid": 0
+            }
+        },
+        {
+            "action": "create",
+            "table": "tt_content",
+            "key": "NEW_v14_search_results",
+            "pid": "@NEW_v14_search_page",
+            "match": {
+                "pid": "@NEW_v14_search_page",
+                "CType": "solr_pi_results",
+                "sys_language_uid": 0
+            },
+            "set": {
+                "CType": "solr_pi_results",
+                "colPos": 0,
+                "header": "Search the blog",
+                "header_layout": 100,
+                "sys_language_uid": 0,
+                "hidden": 0
+            }
+        }
+    ]
+}

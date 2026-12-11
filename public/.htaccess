@@ -173,6 +173,23 @@
 
 </IfModule>
 
+# Films and their posters are named after the MP4's content hash
+# (Build/Film/render-films.mjs: <id>-<hash>.mp4, <id>-poster-<hash>.webp; Desiderio's
+# style guide film and webcon-templates' overview film the same way): a new render is a
+# new URL, so these never change and may be cached for a year without revalidation.
+# Caption tracks (.vtt) are left out on purpose: translated tracks are rewritten under
+# the MP4's hash, so their names are not content hashes. Other files keep the lifetimes above.
+<If "%{REQUEST_URI} =~ m#^/(fileadmin/films/[^/]+|fileadmin/webcon-templates/overview|_assets/[0-9a-f]+/Styleguide/Video)/[^/]+-[0-9a-f]{8}\.(mp4|webp)$#">
+	<IfModule mod_expires.c>
+		ExpiresActive On
+		ExpiresByType video/mp4 "access plus 1 year"
+		ExpiresByType image/webp "access plus 1 year"
+	</IfModule>
+	<IfModule mod_headers.c>
+		Header set Cache-Control "public, max-age=31536000, immutable"
+	</IfModule>
+</If>
+
 ### End: Browser caching of resource files ###
 
 

@@ -37,7 +37,8 @@ fi
 
 case "${SUITE}" in
     composerValidate)
-        composer validate --strict --no-check-publish
+        # --no-check-all: nr-llm is required without an upper bound on purpose.
+        composer validate --strict --no-check-publish --no-check-all
         ;;
     composerAudit)
         composer audit
@@ -51,6 +52,38 @@ case "${SUITE}" in
         ;;
     unit)
         vendor/bin/phpunit --configuration=Build/UnitTests.xml
+        ;;
+    functional|functionalRehearsal)
+        # site_package functional tests (the database cleanup) on MariaDB. The
+        # testing framework creates one database per test class,
+        # <typo3DatabaseName>_ft<hash>, never the lab's `db`. The defaults are
+        # the DDEV database server's root account, given to this run only;
+        # set typo3Database* to use another server. The rehearsal (a large
+        # synthetic database) is a group of its own and takes minutes.
+        export typo3DatabaseDriver="${typo3DatabaseDriver:-mysqli}"
+        export typo3DatabaseHost="${typo3DatabaseHost:-db}"
+        export typo3DatabaseUsername="${typo3DatabaseUsername:-root}"
+        export typo3DatabasePassword="${typo3DatabasePassword:-root}"
+        export typo3DatabaseName="${typo3DatabaseName:-sitepackage_ft}"
+        if [[ "${typo3DatabaseName}" == "db" ]]; then
+            echo "typo3DatabaseName must not be the lab's database name (db)." >&2
+            exit 2
+        fi
+        status=0
+        if [[ "${SUITE}" == "functionalRehearsal" ]]; then
+            vendor/bin/phpunit --configuration=Build/FunctionalTests.xml --group=rehearsal || status=$?
+        else
+            # FUNCTIONAL_FILTER=<pattern> runs only the matching tests (phpunit --filter).
+            vendor/bin/phpunit --configuration=Build/FunctionalTests.xml ${FUNCTIONAL_FILTER:+--filter="${FUNCTIONAL_FILTER}"} || status=$?
+        fi
+        # The framework keeps one database per test class; drop this run's.
+        if command -v mysql >/dev/null 2>&1; then
+            for database in $(MYSQL_PWD="${typo3DatabasePassword}" mysql -h "${typo3DatabaseHost}" -u "${typo3DatabaseUsername}" -N \
+                -e "SHOW DATABASES LIKE '${typo3DatabaseName//_/\\_}\\_ft%'"); do
+                MYSQL_PWD="${typo3DatabasePassword}" mysql -h "${typo3DatabaseHost}" -u "${typo3DatabaseUsername}" -e "DROP DATABASE \`${database}\`"
+            done
+        fi
+        exit "${status}"
         ;;
     yaml)
         YAML_FILE_COUNT=0
@@ -70,6 +103,15 @@ case "${SUITE}" in
     deployPins)
         php Build/Scripts/check-deploy-pins.php
         ;;
+    publishable)
+        # Files and text that must not be published (traces, dumps, home
+        # folders, public IPv4 addresses, ...): Build/Scripts/check-publishable.sh.
+        Build/Scripts/check-publishable.sh
+        ;;
+    secrets)
+        # Secret values, with gitleaks (not installed in CI; run it locally).
+        Build/Scripts/check-secrets.sh
+        ;;
     databaseSchema)
         php Build/Scripts/check-database-schema.php
         ;;
@@ -85,6 +127,7 @@ case "${SUITE}" in
         npm run test:e2e
         ;;
     quality)
+        "${BASH_SOURCE[0]}" -s publishable
         "${BASH_SOURCE[0]}" -s composerValidate
         "${BASH_SOURCE[0]}" -s composerAudit
         "${BASH_SOURCE[0]}" -s phpLint

@@ -5,6 +5,11 @@ The TYPO3 lab is deployed from `docker-compose.coolify.yml` to
 volumes for MariaDB, `public/fileadmin`, TYPO3 runtime data, the TYPO3
 encryption key, and Solr data.
 
+The SSH target of the production host is not kept in this repository. The
+commands below, `Build/Scripts/sync-coolify.sh` and
+`Build/Scripts/rotate-backend-password.sh --live` read it from
+`TYPO3_LAB_REMOTE_HOST` (`user@host`, or a `Host` alias from `~/.ssh/config`).
+
 Powermail attachments keep their `uploads/tx_powermail/` paths. At startup,
 `typo3-provision-powermail-uploads` links that directory to
 `var/powermail-uploads` on the persistent runtime volume and makes only that
@@ -25,9 +30,10 @@ digest in `Dockerfile.coolify`. Keep any Coolify `PHP_BASE_IMAGE` override
 aligned with that tested reference. Coolify itself uses its official vendor
 image.
 
-The project's PHP minimum is 8.5 and its Composer platform is 8.5.12;
-the production dependencies are also checked against the real 8.5.12 runtime.
-CI runs on PHP 8.5.12. The MariaDB pin matches the 11.8.9 image already running
+The project's PHP minimum is 8.5 and its Composer platform is 8.5.13, the
+release production runs (raised from 8.5.12 on 2026-12-04; never set it above
+the `PHP_BASE_IMAGE` of `Dockerfile.coolify`). CI still runs on PHP 8.5.12
+(`.github/workflows/quality.yml`). The MariaDB pin matches the 11.8.9 image already running
 on the server, preserving that update during future deployments.
 
 ### Powermail 14 from in2code's Early Access Packagist
@@ -47,20 +53,24 @@ places (owner decision of 2026-11-21):
 | GitLab CI variable `IN2CODE_PACKAGIST_TOKEN` of `extensions/webconsulting-typo3-lab` (since 2026-11-27; before that a Coolify build variable) | Protected and masked, like `GITLAB_EXTENSIONS_READ_KEY` (a protected file variable). Only the web image job reads it. Never listed in `docker-compose.coolify.yml`: a service `environment:` entry copies the value into the running container |
 | The developer's own machine | `~/.config/in2code/eap-packagist-token` (0600), outside every repository. `ddev lab-update` reads it; any other Composer command gets it as `COMPOSER_AUTH` for that one command (below). Not in an `auth.json`, not in `~/.ddev/homeadditions` |
 
+Composer installs Powermail Studio from GitHub at the commit in `composer.lock`.
+Publish the matching `0.1.0` tag before the first image build.
+
 **GitHub has no copy.** The repository is public and in2code's Early Access
 packages are licensed: a GitHub secret would be one more place the token can
 leak from (workflow logs, a changed workflow on a branch, the Composer cache
 that `actions/cache` shares between branches), for a check the image build makes
 anyway. The Quality job therefore runs `Build/Scripts/ci-drop-private-packages.php`
-before `composer install`. In the runner's throw-away checkout only, it removes
-`in2code/powermail` and `in2code/powermail_cond` from `composer.json`, drops the
-`in2code` repository and their `extra.patches` entries, removes both packages
+before `composer install`. In the runner's throw-away checkout, it removes
+`in2code/powermail`, `in2code/powermail_cond` and `webconsulting/powermail-studio`
+from `composer.json`, drops their repositories and the in2code `extra.patches`
+entries, removes the three packages
 from `composer.lock` and recomputes its `content-hash` exactly as Composer does,
 and removes their blocks from `patches.lock.json` with the `_hash`
 cweagans/composer-patches computes. It refuses to run outside GitHub Actions
 (`CI=true` and `GITHUB_ACTIONS=true`) unless `--force` is given, it is
 docker-ignored so the image build never sees it, and it fails when another
-locked package requires one of the two or when `composer.json` lists a private
+locked package requires one of the three or when `composer.json` lists a private
 `composer` repository it does not know. Nothing in the lab's own code needs
 Powermail for PHP lint, PHPStan, PHPUnit or the frontend build.
 
@@ -71,9 +81,10 @@ cweagans/composer-patches computes), no patch file in `patches/` is undeclared,
 and every patch is a well-formed unified diff (relative paths inside the
 package, hunk line counts that match their headers).
 
-So CI does not cover: that the two packages install, that the five Powermail
-patches still apply to their code, `composer audit` for those two, and the
-Powermail unit and E2E tests against the real packages. Two places do:
+The full build checks installation of the three packages. For the Powermail
+checks that require in2code access, including whether the four Powermail
+patches still apply, `composer audit` and the Powermail unit and E2E tests,
+use the local check and the image build:
 
 - **Before each merge, locally:** `ddev check-powermail`
   (`Build/Scripts/check-powermail.sh`; README, "Powermail: the local check
@@ -105,8 +116,8 @@ docker exec -e COMPOSER_AUTH -u "$(id -u):$(id -g)" -w /var/www/html "$web" Buil
 unset COMPOSER_AUTH
 ```
 
-`Dockerfile.coolify` mounts the token as a BuildKit secret in the one step that runs
-`composer install`, turns it into `COMPOSER_AUTH` in that step's environment
+`Dockerfile.coolify` mounts the in2code token as a BuildKit secret in the step that
+runs `composer install`, turns it into `COMPOSER_AUTH` in that step's environment
 and unsets it afterwards; no file, layer, build argument or log line holds it,
 and `composer.lock` records only credential-free dist URLs. Coolify's "Use
 Docker Build Secrets" delivers it as an environment variable; a local build
@@ -118,13 +129,12 @@ docker buildx build -f Dockerfile.coolify --ssh default \
   -t typo3-lab-web:local .
 ```
 
-Without the token the image build stops before Composer runs with "Missing
-build secret IN2CODE_PACKAGIST_TOKEN" (the previous image keeps serving). A project `auth.json` is
+If the token is missing, the image build names the missing secret before running
+Composer. The previous image keeps serving. A project `auth.json` is
 git-ignored and docker-ignored, and `Build/Scripts/lib/scan-snapshot.php`
 fails a public snapshot that contains a 60-hex token or a Composer auth block.
-Set the Coolify variable before the change that needs it reaches `main`.
-If the token leaks: in2code revokes it, then replace the file and the Coolify
-variable, and deploy.
+Set the GitLab variable before the change reaches `main`. If the token leaks,
+revoke it at in2code, replace its local and GitLab copies and build again.
 
 `GITLAB_EXTENSIONS_READ_KEY` stays for the private GitLab repositories
 (`typo3-poppy`, `typo3-webcon-templates`).
@@ -199,8 +209,138 @@ account must be allowed to send for `webconsulting.at`. Check what was queued
 instead of sent:
 
 ```bash
-ssh root@PRODUCTION_HOST 'docker exec $(docker ps --format "{{.Names}}" | grep "^web-kj8tir") grep -E "^(Date|To|Subject):" /var/www/html/var/log/mail.mbox | tail'
+ssh "$TYPO3_LAB_REMOTE_HOST" 'docker exec $(docker ps -qf label=at.webconsulting.stack=typo3-lab -f label=com.docker.compose.service=web) grep -E "^(Date|To|Subject):" /var/www/html/var/log/mail.mbox | tail'
 ```
+
+## Secrets: where they live
+
+Coolify is the one place the lab's runtime secrets are kept (owner decision of
+2026-12-06). Production's web container gets them as environment variables
+(Coolify loads every variable of the application into every service); the local
+DDEV lab gets the few it needs from production with
+`Build/Scripts/pull-secrets-from-production.sh`. No secret is written into a
+tracked file, and none belongs in `config/system/settings.php`: TYPO3 rewrites
+that file and would bake whatever it holds into it.
+
+### Inventory
+
+Names only. "Pulled" means on the allow-list of `pull-secrets-from-production.sh`.
+
+| Secret | Production | Local DDEV lab | Issued by | Pulled |
+|---|---|---|---|---|
+| WorkOS API key | `TYPO3_WORKOS_API_KEY` | `.ddev/config.secrets.local.yaml` | WorkOS dashboard, API keys | yes |
+| WorkOS client ID (an identifier, not secret) | `TYPO3_WORKOS_CLIENT_ID` | `.ddev/config.secrets.local.yaml`; settings.php as fallback | WorkOS dashboard | yes |
+| WorkOS cookie password (seals the session cookie) | `TYPO3_WORKOS_COOKIE_PASSWORD` | `.ddev/config.secrets.local.yaml` | generated by us | yes |
+| TYPO3 encryption key | file `/run/typo3-secrets/encryption-key` (volume `typo3_secrets`), else `TYPO3_ENCRYPTION_KEY` | `settings.php`, a key of its own | generated by us | **no** |
+| Install tool password hash | file `/run/typo3-secrets/install-tool-password`, else `TYPO3_INSTALL_TOOL_PASSWORD_HASH` | `settings.php`, a password of its own (`Build/Scripts/rotate-install-tool-password.sh`) | generated by us | **no** |
+| Database login | `SERVICE_USER_DB`, `SERVICE_PASSWORD_DB`, `SERVICE_PASSWORD_ROOT` (as `TYPO3_DB_*`, `MARIADB_*`) | DDEV's fixed `db`/`db` | Coolify generates them | **no** |
+| Lab login (HTTP basic auth) | `SERVICE_PASSWORD_BASIC` (as `BASIC_AUTH_PASSWORD`), `BASIC_AUTH_USER` | none | Coolify generates it | **no** |
+| SMTP login | `TYPO3_MAIL_SMTP_USERNAME`, `TYPO3_MAIL_SMTP_PASSWORD` (with `TYPO3_MAIL_SMTP_SERVER`) | none: Mailpit catches all mail | the mail provider | no |
+| Friendly Captcha | `FRIENDLYCAPTCHA_SITE_KEY`, `FRIENDLYCAPTCHA_API_KEY` | none: the Development context shows a placeholder | Friendly Captcha dashboard | no |
+| nr-vault master key | file `/run/typo3-vault-secrets/master-key` (volume `typo3_vault_keys`), named by `TYPO3_VAULT_MASTER_KEY_FILE` | nr-vault's own local key | generated by nr-vault | **no** |
+| Jev (TypeSafe) token, LLM provider keys of the backend chat | inside nr-vault (`typesafe_api_key`, nr-llm's providers); a `TYPESAFE_API_KEY` in Coolify is unused ([Jev API token](#jev-api-token)) | the local vault | TypeSafe, the LLM providers | no |
+| in2code Packagist token | GitLab CI variable `IN2CODE_PACKAGIST_TOKEN` (build only, never in Coolify) | `~/.config/in2code/eap-packagist-token`, outside the repository | in2code | no |
+| GitLab read key for the private extensions | GitLab CI file variable `GITLAB_EXTENSIONS_READ_KEY` (build only) | your own SSH key | GitLab deploy key | no |
+| Coolify API token | GitLab CI variable `COOLIFY_DEPLOY_TOKEN_B64` | `~/.config/coolify-token` (`COOLIFY_TOKEN_FILE`) | Coolify, Keys & Tokens | no |
+| Chat bridge and Slack | not in Coolify | `.ddev/config.local.yaml`: `WEBCON_MCP_CHAT_BRIDGE_API_TOKEN`, `…_SLACK_WEBHOOK`, `…_SLACK_SIGNING_SECRET`, `…_SLACK_BOT_TOKEN` | the Slack app; the bridge token is generated by us | no |
+| fal.ai key (film narration) | not in Coolify | a file outside the repository, given to the film scripts as `FAL_KEY` for one run | fal.ai | no |
+
+Why only the WorkOS three are pulled: the local lab needs them to show the
+WorkOS sign-in with the same WorkOS application. Everything else is either not
+needed locally (SMTP would send real mail from a development machine; Friendly
+Captcha is not checked in Development), or must stay different on each
+installation: a copied **encryption key** would make the local database a key
+to production's hashes, sessions and vault; the **database password** and the
+**basic-auth pair** guard production only and are useless locally; production's
+**install tool hash** would open production's standalone install tool with the
+local password. The chat bridge, Slack and fal.ai keys were never in Coolify
+and are not looked for there. Never change an encryption key in place: stored
+hashes and the vault depend on it.
+
+### How the local lab reads them
+
+`config/system/secrets-from-environment.php` (tracked) sets the WorkOS
+`apiKey`, `clientId` and `cookiePassword` from the environment when the
+variable is set and not empty, and leaves `settings.php` in charge when it is
+not, so a checkout without access to production still boots. Production's
+`additional.coolify.php` and the local `config/system/additional.php` (a copy of
+the tracked `additional.php.example`; `docs/ddev-bootstrap.md`) both require it.
+
+`pull-secrets-from-production.sh` reads the allow-listed variables from
+production's web container over SSH (`TYPO3_LAB_REMOTE_HOST`; read-only) and
+writes `.ddev/config.secrets.local.yaml`, mode 600, git-ignored. DDEV merges every
+`.ddev/config.*.yaml` into its configuration; `config.*.local.yaml` is DDEV's
+naming for files that stay out of Git, and the lab's `.gitignore` says so too.
+The script owns that file and leaves `.ddev/config.local.yaml` alone. It prints
+names and lengths, never a value. `--check` compares production and local by
+SHA-256 and prints "same" or "different" per name; `--from-local-settings`
+writes the file from the local `settings.php` instead (the one-off move of the
+literals out of it, or a machine without access to production). It refuses a
+value with a quote, backslash, `$` or backtick, which DDEV's Compose file
+cannot carry unchanged.
+
+### Values that must not be used again
+
+`Build/Scripts/check-published-secrets.sh` compares the secrets in use with
+SHA-256 fingerprints of values that must never be used again
+(`Build/Scripts/lib/published-secret-fingerprints.tsv`; fingerprints only,
+never a value).
+
+```bash
+Build/Scripts/check-published-secrets.sh          # local lab, and production with TYPO3_LAB_REMOTE_HOST
+Build/Scripts/check-published-secrets.sh --local
+```
+
+It prints, per name, where the value in use comes from and "not published" or
+"PUBLISHED - replace it", and exits 1 while any secret in use is published.
+
+Before a push, `Build/Scripts/check-secrets.sh` scans the files Git would
+commit for secret values with gitleaks (`Build/Scripts/runTests.sh -s secrets`).
+`Build/Scripts/check-publishable.sh` fails on what is no secret but must not be
+public either (Playwright traces, HAR files, dumps, archives, `.DS_Store`, home
+folders, backup folder names, public IPv4 addresses, `root@` targets, backend
+`token=` values, paths of the internal reports); it runs first in
+`runTests.sh -s quality`, so the GitHub Quality job fails on it, and its
+exceptions, each with a reason, are in `Build/publishable-allowlist.tsv`.
+
+### Rotating
+
+**WorkOS API key.**
+1. WorkOS dashboard, the environment the lab uses, API Keys: create a new key; keep the old one for now.
+2. Coolify, the lab application, Environment Variables: set `TYPO3_WORKOS_API_KEY` to the new key, save, redeploy (`Build/Scripts/sync-coolify.sh deploy`, or Redeploy in Coolify).
+3. Locally: `Build/Scripts/pull-secrets-from-production.sh`, `ddev restart`, then `pull-secrets-from-production.sh --check` and `check-published-secrets.sh`.
+4. Sign in with WorkOS on production and locally; then revoke the old key in the WorkOS dashboard.
+
+**WorkOS cookie password.**
+1. Generate one: `openssl rand -base64 33 | tr -d '/+=\n' | cut -c1-40 | pbcopy` (at least 32 characters; it lands on the clipboard, not the screen).
+2. Paste it into Coolify as `TYPO3_WORKOS_COOKIE_PASSWORD`, redeploy.
+3. Pull, `ddev restart`, `--check`, as above. Every WorkOS session is signed out once; nothing else changes.
+
+**Install tool password.**
+1. Locally: `Build/Scripts/rotate-install-tool-password.sh` (new password in a 0600 file under `.tarballs/`).
+2. Production: generate a hash where TYPO3 runs (`ddev typo3 install:password:set --dry-run` prints a password and its hash; nothing is saved), keep the password in your password manager.
+3. Store the hash in Coolify as `TYPO3_INSTALL_TOOL_PASSWORD_HASH`, marked literal (it is full of `$`), or in `/run/typo3-secrets/install-tool-password`, which wins; redeploy.
+4. `check-published-secrets.sh`.
+
+**SMTP login, Friendly Captcha.**
+1. Create the new password or key at the mail provider or in the Friendly Captcha dashboard.
+2. Set it in Coolify, redeploy.
+3. Send a test form (mail) or submit a captcha-protected form; then revoke the old one at the provider.
+
+**Database and basic-auth passwords** are Coolify's own `SERVICE_PASSWORD_*`
+values. Changing the database password also means changing it inside MariaDB
+(`ALTER USER`) before the redeploy; plan that as its own change. The basic-auth
+password changes in Coolify and takes effect with the redeploy; tell everyone
+who uses the lab login.
+
+**Encryption key, vault master key.** Not rotated in place: stored hashes,
+sessions and the vault depend on them. A replacement is a planned migration
+(decrypt, re-encrypt), not a variable change.
+
+**Chat bridge, Slack, fal.ai, in2code, Coolify API token.** Create the new one
+at its issuer (Slack app settings, fal.ai dashboard, in2code, Coolify Keys &
+Tokens), put it where the table says (never in Coolify for the local-only ones),
+`ddev restart` for the `.ddev/config.local.yaml` ones, then revoke the old one.
 
 ## Deploy
 
@@ -235,6 +375,10 @@ Access the pipeline needs:
 
 - `COOLIFY_DEPLOY_TOKEN_B64`: protected, masked GitLab variable, base64 of a
   Coolify API token with read, write and deploy.
+- `COOLIFY_URL` and `COOLIFY_APP_UUID`: GitLab variables (protected, scoped to
+  the production environment) with the Coolify base URL and the lab
+  application's UUID; `Build/Scripts/gitlab-deploy.sh` stops when one is
+  missing.
 - Coolify reads `docker-compose.coolify.yml` from GitLab with the deploy key
   `typo3-lab-gitlab-deploy-key`, and coolify-01 pulls the images as the GitLab
   user `coolify-registry-pull` (Reporter).
@@ -254,8 +398,12 @@ already runs:
 Build/Scripts/sync-coolify.sh deploy
 ```
 
-It needs
-an API token created at <https://coolify.example.com/security/api-tokens>
+It needs `COOLIFY_URL` (the Coolify instance's base URL), `COOLIFY_APP_UUID`
+(the lab application) and `COOLIFY_SERVER_UUID` (its server, for the image
+cleanup) in the environment: like `TYPO3_LAB_REMOTE_HOST` they are not kept in
+the repository, and the script stops with one sentence naming the one that is
+missing. It also needs
+an API token created in Coolify under Keys & Tokens (`$COOLIFY_URL/security/api-tokens`)
 with the **deploy** permission — Coolify's permissions are granular and a token
 made without it authenticates fine, then answers 403 on the deploy call —
 read from `~/.config/coolify-token` (override with `COOLIFY_TOKEN_FILE`, or pass
@@ -270,6 +418,13 @@ previous one's HTML and a template fix deploys successfully while changing
 nothing visible. Only that group is dropped: the system caches stay warm, so a
 deployment does not send every worker off to rebuild TCA and the DI container
 at once.
+
+As the last command-line step before Apache serves, the container builds the
+system caches (`cache:warmup --group system`: DI container, `ext_localconf`, TCA
+and the ~300 MB TCA schema; 13 s, 828 MB peak). Without it the first visitors'
+requests rebuild the schema themselves, several at once, each 8–9 s and up to the
+2 GB `memory_limit`. If the warmup fails the container does not start
+(`TYPO3_CACHE_WARMUP=0` skips the step in an emergency). Added 2026-12-05.
 
 On start the container also rotates any log in `var/log` over 50 MB
 (`TYPO3_LOG_MAX_BYTES`), keeping one previous generation as `.log.1`. TYPO3's
@@ -359,16 +514,16 @@ history is unproven, and epoch-1 signatures do not authenticate every field.
 
 The patches are locked by SHA256 in `patches.lock.json` and applied by the
 existing Composer Patches plugin during a fresh image build. They write no
-audit rows, secrets, keys, permissions or schema. The companion regression
-patch is `patches/tests/netresearch-nr-vault-diagnostics-tests.patch`; reproduce
-it in a clean nr-vault 1.1.0 test checkout after applying both runtime patches.
-(Since nr-vault 1.10.0, 2026-11-20, the bounded-audit fix is upstream and only
-the inventory-lifecycle patch remains; the test patch documents the 1.1.0
-state.)
-The four test files cover bounded links and epoch transitions, successful and
-failed deletions, re-created credentials, and a synthetic mixed-epoch migration
-that preserves secret rows. Remove a runtime patch only after an upstream
-release contains the same fix and a fresh install passes the checks.
+audit rows, secrets, keys, permissions or schema. Since nr-vault 1.10.0
+(2026-11-20) the bounded-audit fix is upstream and only the inventory-lifecycle
+patch remains; on 2026-12-04 it was rebased onto 1.13.0 unchanged (upstream did
+not touch `InventoryConsistencyCheck.php` between 1.10.0 and 1.13.0) and
+checked with `vendor/bin/typo3 vault:doctor`. The former companion regression
+patch `patches/tests/netresearch-nr-vault-diagnostics-tests.patch` documented
+the 1.1.0 state, no longer applied to 1.13.0 and was removed (2026-12-04).
+Remove the runtime
+patch only after an upstream release contains the same fix and a fresh install
+passes the check.
 
 Full audit-history verification requires an existing authorized reviewer with
 `audit.view`; the configured technical provisioner has no such grant. The
@@ -470,7 +625,7 @@ If the site turns slow and `status` shows the containers healthy, check the
 host before deploying again:
 
 ```bash
-ssh root@PRODUCTION_HOST 'uptime; free -m; ps -C apache2 -o rss= | awk "{s+=\$1} END {print s/1024 \" MB in apache2\"}"'
+ssh "$TYPO3_LAB_REMOTE_HOST" 'uptime; free -m; ps -C apache2 -o rss= | awk "{s+=\$1} END {print s/1024 \" MB in apache2\"}"'
 ```
 
 `apache2ctl graceful` inside the web container reaps bloated workers without a
@@ -552,7 +707,7 @@ server, so commands that touch the secret run `--as-provisioner`.
 Check it:
 
 ```bash
-ssh root@PRODUCTION_HOST 'docker exec -u www-data $(docker ps -qf name=^web-COOLIFY_APP_UUID) vendor/bin/typo3 webcon-jev:ping --as-provisioner'
+ssh "$TYPO3_LAB_REMOTE_HOST" 'docker exec -u www-data $(docker ps -qf label=at.webconsulting.stack=typo3-lab -f label=com.docker.compose.service=web) vendor/bin/typo3 webcon-jev:ping --as-provisioner'
 ```
 
 Replace it by handing the new key to the one import command, never to the
@@ -561,7 +716,7 @@ history, and the remote side passes it to `docker exec` through the client's
 environment, so it never appears in a process list either:
 
 ```bash
-read -rs KEY && printf %s "$KEY" | ssh root@PRODUCTION_HOST 'TYPESAFE_API_KEY=$(cat) docker exec -u www-data -e TYPESAFE_API_KEY $(docker ps -qf name=^web-COOLIFY_APP_UUID) vendor/bin/typo3 webcon-jev:token:import --as-provisioner --force'; unset KEY
+read -rs KEY && printf %s "$KEY" | ssh "$TYPO3_LAB_REMOTE_HOST" 'TYPESAFE_API_KEY=$(cat) docker exec -u www-data -e TYPESAFE_API_KEY $(docker ps -qf label=at.webconsulting.stack=typo3-lab -f label=com.docker.compose.service=web) vendor/bin/typo3 webcon-jev:token:import --as-provisioner --force'; unset KEY
 ```
 
 `webcon-jev:vault:setup-provisioner` creates the provisioner if a database

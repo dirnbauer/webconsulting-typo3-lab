@@ -110,3 +110,11 @@ SVG in `Resources/Public/Images/Poppy`; Pi Durable uses the existing Numbered
 Feature Steps Content Block with four editable repeatable items. Writes and ordering use DataHandler;
 images use FAL. Reapply after Desiderio reseeding. The API implementation is the
 separate `webconsulting/typo3-poppy` extension. See `docs/poppy.md` at lab root.
+
+## Licence
+
+[GNU General Public License, version 2 or later](LICENSE) (SPDX: `GPL-2.0-or-later`).
+
+Copyright (C) 2026 webconsulting GmbH
+
+Third-party material in this package keeps its own licence; each item, its source and its licence text are listed in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).

@@ -1,0 +1,66 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Our extension icon ignores dark mode.</title><style>
+:root { --bg:#f6f7f9; --panel:#ffffff; --ink:#14171c; --muted:#5b6472; --line:#d9dde3;
+  --ok:#0f7b3f; --bad:#b4231b; --warn:#9a5b00; --add:#e7f6ec; --del:#fbe9e8; --accent:#2c5cc5; }
+* { box-sizing:border-box; }
+html,body { margin:0; width:1536px; height:864px; overflow:hidden; background:var(--bg); color:var(--ink);
+  font-family:"Inter","Helvetica Neue",Arial,sans-serif; }
+.frame { position:absolute; inset:24px 28px; display:flex; flex-direction:column; gap:14px; }
+.bar { display:flex; align-items:baseline; gap:16px; }
+.bar h1 { margin:0; font-size:30px; font-weight:650; letter-spacing:-0.01em; }
+.bar .where { font-size:19px; color:var(--muted); font-family:"JetBrains Mono","SF Mono",Menlo,monospace; }
+.panel { background:var(--panel); border:1px solid var(--line); border-radius:12px; overflow:hidden; flex:1; display:flex; flex-direction:column; }
+.panel .head { padding:10px 16px; border-bottom:1px solid var(--line); font-size:17px; color:var(--muted);
+  font-family:"JetBrains Mono","SF Mono",Menlo,monospace; display:flex; gap:10px; align-items:center; }
+.dots { display:inline-flex; gap:6px; } .dots i { width:12px; height:12px; border-radius:50%; background:#d0d4da; display:block; }
+pre { margin:0; padding:14px 18px; font-family:"JetBrains Mono","SF Mono",Menlo,monospace; font-size:21px; line-height:1.38;
+  white-space:pre; overflow:hidden; }
+pre .cmd { color:var(--accent); font-weight:600; }
+pre .ok { color:var(--ok); } pre .bad { color:var(--bad); font-weight:600; } pre .warn { color:var(--warn); }
+pre .add { background:var(--add); display:inline-block; width:100%; } pre .del { background:var(--del); display:inline-block; width:100%; }
+pre .hunk { color:var(--muted); }
+.gap { display:block; margin:4px 0; padding:2px 10px; font-family:"Inter",Arial,sans-serif; font-size:15px; color:var(--muted);
+  background:repeating-linear-gradient(135deg,#eef0f3 0 8px,#f6f7f9 8px 16px); border-radius:6px; width:max-content; }
+table { border-collapse:collapse; width:100%; font-size:22px; }
+th, td { text-align:left; padding:9px 16px; border-bottom:1px solid var(--line); vertical-align:top; }
+th { font-size:16px; text-transform:uppercase; letter-spacing:.06em; color:var(--muted); font-weight:600; }
+td.num { text-align:right; font-variant-numeric:tabular-nums; font-weight:650; }
+td.mono, span.mono { font-family:"JetBrains Mono","SF Mono",Menlo,monospace; font-size:19px; }
+.pill { display:inline-block; padding:2px 10px; border-radius:999px; font-size:16px; font-weight:650; }
+.pill.bad { background:var(--del); color:var(--bad); } .pill.ok { background:var(--add); color:var(--ok); } .pill.warn { background:#fdf1dc; color:var(--warn); }
+.cols { display:flex; gap:14px; flex:1; min-height:0; } .cols > .panel { flex:1; }
+.big { font-size:64px; font-weight:700; letter-spacing:-0.02em; }
+.note { font-size:15px; color:var(--muted); }
+#focus { outline:0; }
+</style></head><body><div class="frame"><div class="bar"><h1>Our extension icon ignores dark mode.</h1><span class="where">typo3-icon14 · site_package, in a clone of the lab repository</span></div><div class="cols"><div class="panel" style="flex:1.2"><div class="head">Extension.svg of the lab's site package · light and dark backend surfaces</div><div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;padding:16px"><div style="background:#f5f5f5;color:#1a1a1a;border-radius:12px;padding:22px;display:flex;flex-direction:column;align-items:center;gap:12px;flex:1"><div style="width:192px;height:192px"><svg width="192" height="192" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <rect x="6" y="6" width="52" height="52" rx="10" fill="#f8fafc"/>
+  <rect x="6.75" y="6.75" width="50.5" height="50.5" rx="9.25" fill="none" stroke="#d0d7de" stroke-width="1.5"/>
+  <path d="M12 31 32 15l20 16v18a5 5 0 0 1-5 5H17a5 5 0 0 1-5-5Z" fill="#1f2937"/>
+  <rect x="25" y="37" width="14" height="17" rx="2" fill="#f8fafc"/>
+  <rect x="30" y="17" width="4" height="12" rx="2" fill="#ff8700"/>
+</svg>
+</div><div style="font-size:18px">before · light</div></div><div style="background:#1c1c1f;color:#e6e6e6;border-radius:12px;padding:22px;display:flex;flex-direction:column;align-items:center;gap:12px;flex:1"><div style="width:192px;height:192px"><svg width="192" height="192" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <rect x="6" y="6" width="52" height="52" rx="10" fill="#f8fafc"/>
+  <rect x="6.75" y="6.75" width="50.5" height="50.5" rx="9.25" fill="none" stroke="#d0d7de" stroke-width="1.5"/>
+  <path d="M12 31 32 15l20 16v18a5 5 0 0 1-5 5H17a5 5 0 0 1-5-5Z" fill="#1f2937"/>
+  <rect x="25" y="37" width="14" height="17" rx="2" fill="#f8fafc"/>
+  <rect x="30" y="17" width="4" height="12" rx="2" fill="#ff8700"/>
+</svg>
+</div><div style="font-size:18px">before · dark</div></div><div id="focus" style="grid-column:1/3;display:grid;grid-template-columns:1fr 1fr;gap:14px"><div style="background:#f5f5f5;color:#1a1a1a;border-radius:12px;padding:22px;display:flex;flex-direction:column;align-items:center;gap:12px;flex:1"><div style="width:192px;height:192px"><svg width="192" height="192" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <path d="M10 30 32 12l22 18" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M16 26v24a4 4 0 0 0 4 4h24a4 4 0 0 0 4-4V26" fill="none" stroke="currentColor" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M27 54V40a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v14" fill="none" stroke="currentColor" stroke-width="4" stroke-linejoin="round"/>
+  <rect x="40" y="10" width="6" height="12" rx="2" fill="var(--icon-color-accent,#ff8700)"/>
+</svg>
+</div><div style="font-size:18px">after · light</div></div><div style="background:#1c1c1f;color:#e6e6e6;border-radius:12px;padding:22px;display:flex;flex-direction:column;align-items:center;gap:12px;flex:1"><div style="width:192px;height:192px"><svg width="192" height="192" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <path d="M10 30 32 12l22 18" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M16 26v24a4 4 0 0 0 4 4h24a4 4 0 0 0 4-4V26" fill="none" stroke="currentColor" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M27 54V40a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v14" fill="none" stroke="currentColor" stroke-width="4" stroke-linejoin="round"/>
+  <rect x="40" y="10" width="6" height="12" rx="2" fill="var(--icon-color-accent,#ff8700)"/>
+</svg>
+</div><div style="font-size:18px">after · dark</div></div></div></div></div><div class="panel"><div class="head"><span class="dots"><i></i><i></i><i></i></span>$ verify-icon.sh Extension.svg module</div><pre>before:
+  ✗ no currentColor — the primary silhouette must use currentColor so it flips light/dark
+RESULT: FAIL — fix the ✗ items before registering
+
+after:
+RESULT: PASS
+</pre></div></div><div class="note">Before: a fixed light tile with a fixed dark house, the same in both schemes. After: currentColor and the accent token. Patch: raw/site_package-icon.patch.</div></div></body></html>

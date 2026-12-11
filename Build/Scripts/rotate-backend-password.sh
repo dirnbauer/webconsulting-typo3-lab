@@ -4,26 +4,25 @@
 #   Build/Scripts/rotate-backend-password.sh [--live] [--user NAME] [--out FILE]
 #
 #   --live       rotate on the Coolify site instead of this DDEV project
+#                (needs TYPO3_LAB_REMOTE_HOST: the SSH target of the production host)
 #   --user NAME  backend user to rotate (default: admin)
 #   --out FILE   where to write the new password (default: a 0600 file under
 #                .tarballs/, which is git-ignored)
 #
-# The live backend has been running with the published demo password since the
-# lab went up, behind nothing but HTTP basic auth, and the operations wiki
-# flags it for rotation. This is that rotation, made repeatable.
+# A site set up from the snapshot starts with the documented demo password:
+# rotate it right after setup, and again whenever it may have been seen.
 #
 # The new password is generated on the target and written to a file readable
 # only by you. It is never printed, so it does not end up in a terminal
 # transcript, a CI log, or an assistant's context - which is also why nothing
 # here echoes it back for confirmation.
 #
-# Rotating the secret is the whole job: editing the wiki page alone leaves the
-# old value live, and the old value stays in that page's revision history
-# either way.
+# Rotating the secret is the whole job: changing where it is written down
+# leaves the old value in use.
 set -euo pipefail
 # Two levels up: this lives in Build/Scripts. One level up lands in Build/,
-# where the default .tarballs/ is NOT covered by .gitignore - the first live
-# rotation wrote the new admin password there, one `git add -A` from GitHub.
+# where a .tarballs/ folder is NOT covered by .gitignore and a password file
+# there would be one `git add -A` away from the repository.
 cd "$(dirname "$0")/../.."
 
 TARGET="local"
@@ -72,7 +71,9 @@ case "$TARGET" in
         [ "${CHANGED:-0}" != "0" ] || { echo "no backend user named '${BE_USER}' was updated" >&2; exit 1; }
         ;;
     live)
-        REMOTE_HOST="${TYPO3_LAB_REMOTE_HOST:-root@PRODUCTION_HOST}"
+        # The production SSH target is not kept in the repository.
+        REMOTE_HOST="${TYPO3_LAB_REMOTE_HOST:-}"
+        [ -n "$REMOTE_HOST" ] || { echo "Set TYPO3_LAB_REMOTE_HOST to the SSH target of the production host (user@host or a ~/.ssh/config alias)." >&2; exit 2; }
         SSH_OPTIONS=(-o BatchMode=yes -o ConnectTimeout=15)
         STACK_LABEL="at.webconsulting.stack=typo3-lab"
         find_container() {

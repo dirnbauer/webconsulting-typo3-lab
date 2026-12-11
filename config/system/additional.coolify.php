@@ -170,4 +170,10 @@ if (getenv('IS_DDEV_PROJECT') !== 'true') {
         (string)getenv('TYPO3_VAULT_MASTER_KEY_FILE'),
         dirname(__DIR__, 2) . '/public'
     );
+
+    // WorkOS keys from Coolify's variables, shared with the DDEV checkout
+    // (additional.php.example). settings.php.example reads them too, but
+    // TYPO3 bakes literals into settings.php whenever it saves configuration;
+    // this keeps the environment in charge after such a save.
+    require __DIR__ . '/secrets-from-environment.php';
 }

@@ -7,8 +7,8 @@ namespace Webconsulting\SitePackage\Translation;
 /**
  * German labels of the Netresearch AI stack in the "Sie" form.
  *
- * nr-mcp-agent, nr-llm and nr-landingpage ship German labels that address the
- * reader with "du" ("Wartet auf deine Freigabe", "Wähle eine Seite …"). The
+ * nr-mcp-agent and nr-llm ship German labels that address the reader with
+ * "du" ("Wartet auf deine Freigabe", "Wähle eine Seite …"). The
  * lab's German copy uses "Sie", so site_package overrides exactly those units
  * through TYPO3's label overrides ($GLOBALS['TYPO3_CONF_VARS']['LANG']
  * ['resourceOverrides'], the v14 name of locallangXMLOverride), registered in
@@ -34,7 +34,6 @@ final class FormalGermanLabels
         'EXT:nr_mcp_agent/Resources/Private/Language/locallang_dashboard.xlf' => 'de.nr_mcp_agent_dashboard.xlf',
         'EXT:nr_mcp_agent/Resources/Private/Language/locallang_alttext.xlf' => 'de.nr_mcp_agent_alttext.xlf',
         'EXT:nr_llm/Resources/Private/Language/locallang.xlf' => 'de.nr_llm.xlf',
-        'EXT:nr_landingpage/Resources/Private/Language/locallang_db.xlf' => 'de.nr_landingpage_db.xlf',
     ];
 
     /**

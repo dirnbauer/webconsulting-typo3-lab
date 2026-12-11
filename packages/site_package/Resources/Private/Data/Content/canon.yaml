@@ -36,11 +36,12 @@ facts:
   desiderio:
     elements: { value: 244, source: 'ls packages/desiderio/ContentBlocks/ContentElements | wc -l' }
     element_groups: { value: 10, detail: 'hero 21, navigation 24, content 24, features 25, pricing 25, social proof 25, team 24, data 29, conversion 24, footer 23', source: 'packages/desiderio/Resources/Private/Data/styleguide-content-groups.json' }
-    components: { value: 62, detail: '17 atoms, 37 molecules, 4 layouts, 4 organisms', source: 'find packages/desiderio/Resources/Private/Components/{Atom,Molecule,Layout,Organism} -name "*.html"' }
+    components: { value: 63, detail: '17 atoms, 38 molecules, 4 layouts, 4 organisms (ScrollControls joined the molecules on 2026-10-12; re-counted 2026-12-06)', source: 'find packages/desiderio/Resources/Private/Components/{Atom,Molecule,Layout,Organism} -name "*.html"' }
     presets: { value: 15, detail: '5 shadcn create presets + 10 house presets', source: 'desiderio.shadcn.preset enum in Configuration/Sets/Desiderio/settings.definitions.yaml (without custom)' }
     icon_libraries: { value: 5, detail: 'Lucide, Tabler, HugeIcons, Phosphor, Remix', source: 'desiderio.shadcn.iconLibrary enum' }
     pricing: { detail: 'Community €0 forever (GPL-2.0) · Studio €590/year or €59/month, up to 5 live sites · Agency €1,990/year or €199/month, up to 25 live sites, 10 more for €490/year · Partner €4,900/year, unlimited sites, five places. Staging and local installs are free; one plan covers Desiderio and Astryx · Care (we run the site) €390 a month per live site, €3,900 a year (two months free), every further live site of the same customer €290 a month: hosting on the customer''s own Coolify instance in the EU, T3 Ops updates within the maintenance promise, monitoring, daily backups, next-business-day answers', source: 'ShowcasePricing::plans() and care(), the sales plan of 2026-09-27, Care decided by the user 2026-11-05' }
-    forms: { value: 8, detail: '8 ready Form Framework forms wired to elements, plus 2 reference definitions (AllFields, SimpleForm)', source: 'packages/desiderio/Resources/Private/Forms/*.form.yaml' }
+    forms: { value: 9, detail: '9 ready Form Framework forms wired to elements (Booking, Callback, Contact, DataRequest, Download, Estimate, Feedback, Lead, Newsletter), plus 2 reference definitions (AllFields, SimpleForm); re-counted 2026-12-06', source: 'packages/desiderio/Resources/Private/Forms/*.form.yaml' }
+    languages: { value: 4, detail: 'English, German (formal), Chinese, Hungarian on the demo site', source: 'config/sites/desiderio/config.yaml languages' }
     static_analysis: { detail: 'PHPStan level 8; CI on PHP 8.4 and 8.5', source: 'packages/desiderio/phpstan.neon, .github/workflows/ci.yml' }
     services: { detail: 'Kickstart workshop €1,490 · Brand Theme €2,490 · custom element S €890, M €1,690, L by quote · upgrade audit €690, credited to the upgrade · editor training €790 · support hours €690 for 5 · Supporter €190 a year (recognition only: name or logo on the How we earn page, thank-you in the release notes, no support) · sponsored feature from €1,290 (built by a date, released free for everyone, sponsor named) · Launch Pack €5,970 (Agency for a year, Kickstart and a Brand Theme, editor training included) · founding offer: the first 20 agencies keep their price, until 31 March 2027. No discount code, no Creator Care; Care is the only hosting-related offer and is never called managed hosting', source: 'ShowcasePricing::services(), supporter(), sponsoredFeature(), launchPack(), foundingOffer(); support hours, Supporter and sponsored feature decided by the user 2026-11-05' }
     model: { detail: 'Free software, paid care. Use it: install it and sell client sites, every release and fix free under GPL-2.0, no licence key. Support it: stars, bug reports, articles, or Supporter for €190 a year. Ask for features: issues feed the public roadmap; a sponsored feature from €1,290 is built by a date and released for everyone. Let us take care: plans from €590 a year add answers and the maintenance promise; Care runs the site for €390 a month per live site. The model sentence on every page: "Desiderio is free with every release. Paid plans add our time." No paid early access, no private repository, no licence keys, no feature gating', source: 'ShowcasePricing::ways(), modelSentence(); decided by the user 2026-11-05' }
@@ -56,7 +57,8 @@ facts:
   astryx:
     elements: { value: 250, source: 'ls packages/astryx_typo3/ContentBlocks/ContentElements | wc -l' }
     themes: { value: 25, detail: '7 upstream Astryx themes + 18 webconsulting themes', source: 'packages/astryx_typo3/Build/Data/theme-registry.json (family)' }
-    contrast_pairs: { value: 1600, detail: '25 themes × 2 colour schemes, 0 failures against WCAG 2.2 AA', source: 'node packages/astryx_typo3/Build/Scripts/audit-contrast.mjs' }
+    components: { value: 205, detail: '47 atoms, 127 molecules, 16 layouts, 15 organisms (re-counted 2026-12-06)', source: 'find packages/astryx_typo3/Resources/Private/Components -name "*.fluid.html"' }
+    contrast_pairs: { value: 9256, detail: '25 themes × 2 colour schemes: the hand-listed token pairs plus every badge, button and toast rule of the shipped stylesheets, 0 failures against WCAG 2.2 AA (re-counted 2026-12-06)', source: 'node packages/astryx_typo3/Build/Scripts/audit-contrast.mjs' }
     pricing: { detail: 'same plans as Desiderio (one plan covers both): Community €0 · Studio €590/year · Agency €1,990/year · Partner €4,900/year', source: 'AstryxSiteDefinitions::homeContent()' }
   # Contact data on every other site is webconsulting's own: no demo studio,
   # no fictional companies, email only @webconsulting.at. Every element there
@@ -125,25 +127,23 @@ facts:
 
 # Numbers and phrases that used to be in the copy and are wrong.
 forbidden:
-  - { pattern: '\b(53|49)\s+(typed\s+|Fluid\s+)?components\b', message: 'Desiderio has 62 components (17 atoms, 37 molecules, 4 layouts, 4 organisms)' }
-  - { pattern: '\b17\s*\+\s*28\s*\+\s*4\b', message: 'component split is 17 + 37 + 4 + 4' }
-  - { pattern: '\b28\s+molecules\b', message: 'Desiderio has 37 molecules' }
+  - { pattern: '\b(53|49)\s+(typed\s+|Fluid\s+)?components\b', message: 'Desiderio has 63 components (17 atoms, 38 molecules, 4 layouts, 4 organisms)' }
+  # 62 was right from September to 12 October 2026; dated posts on other sites keep it.
+  - { pattern: '\b62\s+(typed\s+|Fluid\s+)*(Fluid\s+5\s+)?components\b', message: 'Desiderio has 63 components since 2026-10-12 (17 atoms, 38 molecules, 4 layouts, 4 organisms)', sites: [desiderio, corporate-starter, element-library-de] }
+  - { pattern: '\b17\s*\+\s*28\s*\+\s*4\b', message: 'component split is 17 + 38 + 4 + 4' }
+  - { pattern: '\b(28|37)\s+molecules\b', message: 'Desiderio has 38 molecules' }
   - { pattern: '\bPHPStan\s+(at\s+)?(level\s+max|max\s+level|its\s+strictest\s+level)\b', message: 'Desiderio and Astryx run PHPStan at level 8' }
   - { pattern: '\b(255|288|300)(th)?\s+([a-z-]+\s+)?(content\s+)?elements?\b', message: 'Desiderio has 244 content elements' }
   - { pattern: '\b(fourteen|14)\s+(theme\s+)?(presets|palettes)\b', message: 'Desiderio has 15 presets' }
   - { pattern: '\b(seven|7)\s+(Astryx\s+)?themes\b', message: 'Astryx ships 25 themes (7 upstream + 18 ours); say "7 upstream themes" if that is meant', sites: [astryx] }
-  - { pattern: '\b(406|1,?500|1,?200)\s+(colou?r\s+)?pairs\b', message: 'the contrast audit checks 1,600 colour pairs' }
+  - { pattern: '\b(406|1,?500|1,?200|1,?600)\s+(colou?r\s+)?pairs\b', message: 'the contrast audit checks 9,256 colour pairs' }
+  - { pattern: '\b(8|eight)\s+(ready(-made)?\s+|Form\s+Framework\s+)forms\b', message: 'Desiderio has 9 ready Form Framework forms (Estimate joined)', sites: [desiderio, corporate-starter, element-library-de] }
   - { pattern: '\b(Mariahilfer\s+Stra(ss|ß)e\s+(1|42|103)|1060\s+(Vienna|Wien))\b', message: 'a real Vienna address; Desiderio shows the made-up addresses of facts.desiderio.demo_contact', sites: [desiderio] }
-  # Retired demo contact data: real streets and numbers that earlier seeds gave
-  # made-up companies. Desiderio uses facts.desiderio.demo_contact, every other
-  # site facts.webconsulting.
-  - { pattern: 'REMOVED-CANON-PATTERN-1', message: 'retired demo address, a real street: Desiderio shows facts.desiderio.demo_contact, every other site facts.webconsulting' }
-  - { pattern: 'REMOVED-CANON-PATTERN-2', message: 'retired demo phone number, possibly someone real: Desiderio uses the drama numbers of facts.desiderio.demo_contact, every other site +43 2626 20156 (facts.webconsulting.phone)' }
-  - { pattern: 'REMOVED-CANON-PATTERN-3', message: 'not a public webconsulting number: sites give +43 2626 20156 (facts.webconsulting.phone), Desiderio its drama numbers (facts.desiderio.demo_contact)' }
+  # Patterns that would name real streets, telephone numbers or register entries
+  # live in canon.local.yaml beside this file (git-ignored, merged when present).
   - { pattern: '@(webconsulting\.example|desiderio\.example|desiderio\.studio|meridiangroup\.at|helio-systems\.eu|atlasstudio\.example|northstarlabs\.example|falkensteg\.at|aichbrunn-kasse\.at|typo3camp-muenchen\.example)\b|\bteam@webconsulting\.at\b|\bdirnbauer@webconsulting\.at\b', message: 'retired or personal email address; contact email is office@webconsulting.at (careers@, press@ where they fit; facts.webconsulting.email)' }
   - { pattern: '\b(legal|privacy|accessibility|office|abrechnung)@example\.(com|org)\b', message: 'this site gives webconsulting''s contact email, office@webconsulting.at (facts.webconsulting.email)', sites: [astryx, agent-nexus, camp, blog-classico, v14-blog, typo3-blog, camino] }
   - { pattern: 'Mattersburg|Ungargasse|Berger-Stra(ß|ss)e|\+43\s?2626\s?20156|\+43262620156|@webconsulting\.at\b|\bFN\s?401904\s?k\b|\bATU68140807\b|Landesgericht\s+Eisenstadt|\bRennweg\b', message: 'Desiderio''s demo content gives no real address, phone number or email, webconsulting''s included: use facts.desiderio.demo_contact', sites: [desiderio, corporate-starter, element-library-de] }
-  - { pattern: 'REMOVED-CANON-PATTERN-4', message: 'retired demo register data; the imprint gives FN 401904 k, Landesgericht Eisenstadt, ATU68140807, DI(FH) Kurt Dirnbauer (facts.webconsulting.legal)' }
   - { pattern: '\b9\s?am\s?[–-]\s?5\s?pm\b|\bMo(n)?[–-]Fr(i)?,?\s+9[–-]17\b|\bSaturday\s+10:00\s*[–-]\s*14:00\b', message: 'retired demo office hours; webconsulting is open Mon–Thu 8:00–18:00, Fri 8:00–16:00 (facts.webconsulting.office_hours)', sites: [desiderio] }
   # Retired offers of the price scheme before 2026-09-27 (facts.desiderio.pricing and .services).
   - { pattern: '€\s?(49|149)\s*(\/|per|a)\s*(month|mo\b)|€\s?1,490\s*(\/|per|a)\s*year', message: 'retired plan prices: Studio €590, Agency €1,990, Partner €4,900 a year (facts.desiderio.pricing)', sites: [desiderio, astryx, corporate-starter, element-library-de] }

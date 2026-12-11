@@ -11,7 +11,7 @@
 #      well-formed diff (the static guard CI runs too)
 #   2. composer validate
 #   3. the installed in2code packages are exactly the ones composer.lock names
-#   4. a fresh reinstall from in2code applies all five lab patches (Composer
+#   4. a fresh reinstall from in2code applies all four lab patches (Composer
 #      aborts on a patch that does not apply), then dump-autoload
 #   5. the installed code contains every patch (un-patched in a scratch copy)
 #   6. the lab's unit tests and webcon_jev's unit tests (at the locked commit)
@@ -121,6 +121,16 @@ in_web() {
   docker exec -u "${uid_gid}" -w /var/www/html "${web}" "$@"
 }
 
+# Hands files of the work directory to the container. DDEV's Mutagen sync
+# leaves var/ out here (.ddev/mutagen/mutagen.yml), so what this script writes
+# there on the host never arrives by itself, and PHPUnit in the container
+# cannot open its configuration. Where var/ is shared, this writes the same
+# bytes again.
+to_web() {
+  COPYFILE_DISABLE=1 tar --no-xattrs -C "${ROOT}" -cf - "$@" \
+    | docker exec -i -u "${uid_gid}" -w /var/www/html "${web}" tar -xf -
+}
+
 # Composer with the token, and only Composer. The subshell keeps the variable
 # away from everything after it; docker exec -e copies the value from this
 # environment, so it is never on a command line.
@@ -179,7 +189,9 @@ step_declarations() {
 }
 
 step_validate() {
-  in_web composer validate --strict --no-check-publish --no-interaction
+  # --no-check-all: nr-llm is required without an upper bound on purpose
+  # (>=0.51.1, "always the newest"); --strict still fails on every other warning.
+  in_web composer validate --strict --no-check-publish --no-check-all --no-interaction
 }
 
 step_installed() {
@@ -203,11 +215,21 @@ step_reinstall() {
   fi
   # reinstall rewrites vendor/composer/autoload_files.php without TYPO3's
   # autoload-include.php (TYPO3 then looks for vendor/typo3/sysext/*/).
+  # dump-autoload puts it back, and publishes the assets by booting TYPO3 from
+  # those very files. The CLI's OPcache keeps compiled files in /tmp/opcache
+  # and trusts a file's modification time: the autoloader written a moment ago
+  # without the include and the one written now can carry the same second, and
+  # TYPO3 then boots from the stale one ("…/sysext/*/ directory does not
+  # exist"). So the compiled copies go before the dump, and again after it.
+  in_web bash -c 'rm -rf /tmp/opcache/* 2>/dev/null' || true
   in_web ${lock_prefix[@]+"${lock_prefix[@]}"} composer dump-autoload --no-interaction || return 1
-  if ! in_web grep -q 'autoload-include.php' vendor/composer/autoload_files.php; then
-    echo "vendor/composer/autoload_files.php lacks TYPO3's autoload-include.php after dump-autoload." >&2
-    return 1
-  fi
+  local autoload_file
+  for autoload_file in vendor/composer/autoload_files.php vendor/composer/autoload_static.php; do
+    if ! in_web grep -q 'autoload-include.php' "${autoload_file}"; then
+      echo "${autoload_file} lacks TYPO3's autoload-include.php after dump-autoload." >&2
+      return 1
+    fi
+  done
   in_web bash -c 'rm -rf /tmp/opcache/* 2>/dev/null' || true
   after="$(vendor_digest)" || return 1
   if [[ "${before}" != "${after}" ]]; then
@@ -219,6 +241,8 @@ step_reinstall() {
   # absent can have cached a configuration without Powermail ("The default
   # controller for extension Powermail and plugin Pi1 can not be determined").
   in_web ${lock_prefix[@]+"${lock_prefix[@]}"} vendor/bin/typo3 cache:flush || return 1
+  # Rebuild the TCA schema and DI container here, not in the next web request (wp24).
+  in_web ${lock_prefix[@]+"${lock_prefix[@]}"} vendor/bin/typo3 cache:warmup --group system >/dev/null || return 1
 }
 
 step_patches() {
@@ -251,6 +275,7 @@ step_unit_lab() {
     echo '</phpunit>'
   } > "${work_dir}/lab-phpunit.xml"
   printf '  %s\n' "${files[@]}"
+  to_web "${work_dir}/lab-phpunit.xml" || return 1
   in_web vendor/bin/phpunit --configuration="${work_dir}/lab-phpunit.xml" --no-progress
 }
 
@@ -301,6 +326,7 @@ PHP
 </phpunit>
 XML
   echo "webcon_jev ${reference:0:10} (${clone})"
+  to_web "${work_dir}/jev" "${work_dir}/jev-bootstrap.php" "${work_dir}/jev-phpunit.xml" || return 1
   in_web vendor/bin/phpunit --configuration="${work_dir}/jev-phpunit.xml" --no-progress
 }
 
@@ -373,6 +399,8 @@ run_step "composer audit (with the in2code packages)" step_audit
 run_step "No file contains the token" step_token_scan
 
 rm -rf "${work_dir}/jev" "${work_dir}/phpunit-cache" "${work_dir}/jev-bootstrap.php" "${work_dir}/jev-phpunit.xml" "${work_dir}/lab-phpunit.xml"
+# The copies to_web made in the container, where var/ is not shared.
+in_web rm -rf "${work_dir}/jev" "${work_dir}/phpunit-cache" "${work_dir}/jev-bootstrap.php" "${work_dir}/jev-phpunit.xml" "${work_dir}/lab-phpunit.xml" || true
 
 # --- Summary -----------------------------------------------------------------
 

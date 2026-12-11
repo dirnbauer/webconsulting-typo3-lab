@@ -100,6 +100,35 @@ final class CiDropPrivatePackagesTest extends TestCase
         self::assertSame($lock, CiDropPrivatePackages::encode($decoded, '    '));
     }
 
+    public function testStudioIsLockedToItsRepositoryAndRemovedFromPublicCi(): void
+    {
+        $composerJson = self::read(self::root() . '/composer.json');
+        $composerLock = self::read(self::root() . '/composer.lock');
+        $studio = array_values(array_filter(
+            json_decode($composerLock, true, 512, JSON_THROW_ON_ERROR)['packages'],
+            static fn (array $package): bool => $package['name'] === 'webconsulting/powermail-studio',
+        ));
+        if (!str_contains($composerJson, 'in2code/powermail')) {
+            // GitHub CI after ci-drop-private-packages.php has already removed
+            // the private Powermail stack from the throw-away checkout.
+            self::assertSame([], $studio);
+            self::assertStringNotContainsString('powermail-studio', $composerJson);
+            self::assertStringNotContainsString('powermail-studio', $composerLock);
+
+            return;
+        }
+        self::assertCount(1, $studio);
+        self::assertSame('git', $studio[0]['source']['type']);
+        self::assertSame('https://github.com/dirnbauer/typo3-powermail-studio.git', $studio[0]['source']['url']);
+        self::assertMatchesRegularExpression('/^[a-f0-9]{40}$/', $studio[0]['source']['reference']);
+        self::assertSame($studio[0]['source']['reference'], $studio[0]['dist']['reference']);
+        self::assertSame('zip', $studio[0]['dist']['type']);
+
+        $public = CiDropPrivatePackages::drop($composerJson, $composerLock, null);
+        self::assertStringNotContainsString('powermail-studio', $public['composerJson']);
+        self::assertStringNotContainsString('powermail-studio', $public['composerLock']);
+    }
+
     public function testAnotherPackageRequiringPowermailStopsTheDrop(): void
     {
         $lock = json_decode(self::read(self::FIXTURES . '/input/composer.lock'), true, 512, JSON_THROW_ON_ERROR);

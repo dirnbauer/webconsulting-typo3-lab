@@ -1,0 +1,58 @@
+WEBVTT - Local models for TYPO3 work: overview film (en)
+
+1
+00:00:00.286 --> 00:00:04.071
+A model on your own machine
+keeps client code where it is,
+
+2
+00:00:04.071 --> 00:00:06.235
+and no meter is running.
+
+3
+00:00:06.358 --> 00:00:08.076
+First check the memory:
+
+4
+00:00:08.076 --> 00:00:10.584
+parameters times bits per weight,
+
+5
+00:00:10.584 --> 00:00:14.759
+divided by eight, plus
+room for the context.
+
+6
+00:00:14.871 --> 00:00:17.645
+Install a runtime and pull a model.
+
+7
+00:00:17.645 --> 00:00:22.963
+Ollama lists Qwen 4 35B at 35 gigabytes;
+
+8
+00:00:22.963 --> 00:00:25.686
+here it took 24 in memory.
+
+9
+00:00:25.798 --> 00:00:29.931
+Point nr-llm in TYPO3 at it,
+
+10
+00:00:29.931 --> 00:00:34.576
+and the AI chat's configuration
+answers through the local model.
+
+11
+00:00:34.711 --> 00:00:38.356
+Recipes and measurements
+by people like Mia's AI Lab
+
+12
+00:00:38.356 --> 00:00:42.734
+make the bigger models
+runnable. Thank you, Mia.
+
+13
+00:00:42.857 --> 00:00:44.754
+The steps are on the page.

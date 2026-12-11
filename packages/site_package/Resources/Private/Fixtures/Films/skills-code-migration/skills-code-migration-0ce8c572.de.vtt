@@ -1,0 +1,63 @@
+WEBVTT - Automated code migration: agent skills for TYPO3 (de)
+
+1
+00:00:00.286 --> 00:00:05.418
+Eine für TYPO3 13 geschriebene
+Extension läuft auf 14.3:
+
+2
+00:00:05.418 --> 00:00:09.578
+Ihr Coding-Agent migriert sie in
+Schritten, die Sie prüfen können.
+
+3
+00:00:11.312 --> 00:00:14.609
+Zuerst der Extension
+Scanner von Version 14:
+
+4
+00:00:14.609 --> 00:00:19.765
+zehn Breaking Changes und ein
+Fehlalarm, den er als solchen markiert.
+
+5
+00:00:21.499 --> 00:00:24.251
+Rector korrigiert veraltetes PHP:
+
+6
+00:00:24.251 --> 00:00:26.819
+Probelauf, Diff lesen, anwenden,
+
+7
+00:00:26.819 --> 00:00:30.449
+und erneut laufen lassen,
+bis nichts mehr übrig ist.
+
+8
+00:00:31.945 --> 00:00:35.590
+Fractor tut dasselbe für
+das, was Rector nicht liest:
+
+9
+00:00:35.590 --> 00:00:40.151
+hier die FlexForm, mit
+Pflichtfeldern und einem Zahlenfeld.
+
+10
+00:00:41.857 --> 00:00:45.480
+Was kein Tool erledigt,
+korrigiert der Agent von Hand:
+
+11
+00:00:45.480 --> 00:00:47.790
+die Vorschau im Seitenmodul.
+
+12
+00:00:47.790 --> 00:00:53.027
+Nichts Starkes bleibt übrig,
+und das Plugin läuft auf 14.3.
+
+13
+00:00:53.119 --> 00:00:57.351
+Open Source. Klonen Sie die Skills und
+helfen Sie uns, sie zu verbessern.

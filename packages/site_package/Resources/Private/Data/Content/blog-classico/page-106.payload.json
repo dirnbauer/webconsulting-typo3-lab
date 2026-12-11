@@ -259,7 +259,7 @@
             "set": {
                 "header": "Danke, dass Sie dabei waren",
                 "subheader": "TUGA 102 · TYPO3 v14 LTS · Gleis//Garten, Wien",
-                "bodytext": "<p>Danke an alle, die mit uns TYPO3 v14 LTS gefeiert haben: mit Vorträgen, Gesprächen und einem Abend im <strong>Gleis//Garten</strong>. Danke auch an die Hosts <strong>Georg Ringer</strong> und <strong>Sabina Leitner</strong> und an <strong>plan2net</strong> für Location und erste Getränke.</p>\r\n<p><em>Symbolbild: jubelndes Publikum bei einer Veranstaltung. Foto: <a href=\"https://unsplash.com/license\" rel=\"noopener noreferrer\">Unsplash</a> (Unsplash-Lizenz).</em></p>"
+                "bodytext": "<p>Danke an alle, die mit uns TYPO3 v14 LTS gefeiert haben: mit Vorträgen, Gesprächen und einem Abend im <strong>Gleis//Garten</strong>. Danke auch an die Hosts <strong>Georg Ringer</strong> und <strong>Sabina Leitner</strong> und an <strong>plan2net</strong> für Location und erste Getränke.</p>"
             },
             "_context": {
                 "page": 106,
@@ -276,12 +276,8 @@
         {
             "table": "sys_file_reference",
             "uid": 3758,
-            "expect": {
-                "alternative": "Jubelndes Publikum bei einem Event (Symbolbild)"
-            },
-            "set": {
-                "alternative": "Symbolbild: Ein Publikum jubelt bei einer Veranstaltung."
-            },
+            "action": "delete",
+            "_note": "The photo (fileadmin/user_upload/tuga102/tuga102-thanks-crowd-unsplash.jpg, an Unsplash image without a recorded photo id) was never committed and is not in the lab; the reference and its caption are removed (QA crawl 2026-12-05).",
             "_context": {
                 "page": 106,
                 "pageTitle": "TUGA 102: TYPO3 v14 LTS Release Party in Wien",

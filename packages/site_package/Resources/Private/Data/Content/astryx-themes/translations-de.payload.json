@@ -3,7 +3,7 @@
     "site": "astryx-typo3",
     "root": 1290,
     "language": 1,
-    "_note": "Repair the German theme overview and its 25 theme page layout/theme settings through DataHandler; preserve editorial content and record IDs.",
+    "_note": "Repair the German theme overview and its 25 theme page layout/theme settings through DataHandler; preserve editorial content and record IDs. The German description of the overview comes from the translation memory (Translations/astryx), not from here.",
     "records": [
         {
             "table": "pages",
@@ -16,8 +16,7 @@
             "set": {
                 "backend_layout": "pagets__AstryxThemes",
                 "backend_layout_next_level": "pagets__AstryxContentpage",
-                "tx_desiderioastryx_theme": "",
-                "description": "Alle 25 Themes im direkten Vergleich – jede Karte zeigt ihr eigenes Theme."
+                "tx_desiderioastryx_theme": ""
             }
         },
         {

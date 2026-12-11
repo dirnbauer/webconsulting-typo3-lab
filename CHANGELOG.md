@@ -16,6 +16,277 @@ All notable changes to Webconsulting TYPO3 Lab are documented in this file.
   `packages/site_package/Configuration/page.tsconfig`
   (`mod.web_list.viewMode.allowed := addToList(canvas)`).
 
+### Before publication: what the public repository no longer carries — 2026-12-06
+
+- `Build/Scripts/check-publishable.sh` fails on files and text that do not
+  belong in a public repository (traces, dumps, archives, home folders,
+  public IPv4 addresses, backend tokens, internal report paths); exceptions
+  with their reasons are in `Build/publishable-allowlist.tsv`. It runs first in
+  `Build/Scripts/runTests.sh -s quality`.
+- The content canon merges a git-ignored `canon.local.yaml` beside
+  `canon.yaml`; the patterns that name real streets and numbers live there.
+- Snapshots refuse to build while `sitepackage:addresses:anonymise --dry-run`
+  reports real address records. The vhost serves nothing from
+  `fileadmin/_downloads` (allow-listed addresses had skipped the lab login there).
+- Blog comments wait for approval on all four blog sites.
+- `sync-coolify.sh deploy` and the GitLab deploy job read `COOLIFY_URL`,
+  `COOLIFY_APP_UUID` (and `COOLIFY_SERVER_UUID`) from the environment.
+
+### Secrets live in Coolify; the local lab reads them from there — 2026-12-06
+
+- `config/system/secrets-from-environment.php`, required by production's
+  `additional.coolify.php` and by the local `additional.php` (now copied from
+  the tracked `additional.php.example`), sets the WorkOS keys from the
+  environment and leaves `settings.php` in charge when a variable is unset.
+- `Build/Scripts/pull-secrets-from-production.sh` copies the allow-listed
+  WorkOS variables from production's web container into
+  `.ddev/config.secrets.local.yaml` (0600, git-ignored); `--check` compares
+  both sides by SHA-256. It never prints a value.
+- `Build/Scripts/check-published-secrets.sh` tells whether production or the
+  local lab still uses a value that must not be used again, against SHA-256
+  fingerprints in `Build/Scripts/lib/published-secret-fingerprints.tsv`.
+- `Build/Scripts/rotate-install-tool-password.sh` sets a new local install
+  tool password without showing it.
+- Inventory and rotation steps: `docs/coolify-deployment.md`, "Secrets: where
+  they live".
+
+### Rich text looks the same in the editors as on the page — 2026-12-05
+
+- Visual Editor and backend form show rich text as the published page does
+  (Desiderio: generated editor copies of every rich-text rule, content
+  stylesheets for the `desiderio` and the classic presets). On the regression
+  page 1253 the Visual Editor went from 809 differing values to 12, all of
+  them CKEditor's own HTML rewrites.
+- The lab's `default` RTE preset keeps inline `code` and the other elements
+  that classic, news and blog content uses; italics are stored as `<em>` and
+  list items without editing ids in both presets, so a save without an edit
+  changes nothing beyond four documented rewrites. Twelve classic records
+  that already carried the ids were cleaned through DataHandler.
+- Published pages change only where intended: the Style class "Muted" is
+  readable, headings and tables inside content-block rich text have a shared
+  look, CTA Banner and CTA Gradient meet 4.5:1 in every preset
+  (`Tests/E2E/rte-editing-parity.spec.js`).
+
+### Whole-site check: crawl, references, fixes — 2026-12-05
+
+- Every page of all 19 sites in every language was crawled at 390 and 1440 px
+  (1,060 pages), and every external link, download, package name and install
+  block was checked (852 URLs, 185 files, 52 packages, 32 install blocks).
+  After the fixes, pages without any finding went from 133 to 568, and from
+  549 to 1,021 when the report-only CSP notes are left out.
+- Search: MTUG and the TYPO3 blog search a real results page; sites without
+  one no longer show a search field; the corporate starter's search page has
+  its results plugin; blog posts are indexed again.
+- Languages: the German language packs are installed by `lab-update`; missing
+  entries of the translation memories are added, a text finds its translation
+  with or without a wrapping paragraph, and `lab-update` ends with a check
+  that fails when a seeded English text has no translation.
+- Links and versions: the Netresearch repositories that moved to
+  `lufox-digital`, version statements that contradicted the lock file, the
+  Powermail install block (in2code's Early Access release, a token is needed),
+  the downloads page (what an outsider needs; DDEV 1.25.4), old `/features/*`
+  links, the Poppy pages (private repository, access on request).
+- No request to an outside host for an avatar; Vite ships fonts as files
+  instead of inlining them, which ends the `font-src data:` reports.
+- Fixes that live in other extensions are prepared in their clones under
+  `packages/` (Innesto 2.3.5, Agent Nexus 4.1.4, Astryx 2.7.1, x402 paywall
+  1.4.3); the
+  Astryx translation memory has the German texts of its corrected seed, and
+  the Typewright connector diagram is a named group, so its controls are
+  reachable by keyboard and screen reader.
+
+### Database cleanup: proven against real databases, safer on production — 2026-12-05
+
+- `sitepackage:db:cleanup` has a functional test suite on MariaDB
+  (`Build/Scripts/runTests.sh -s functional`, 29 tests) and a rehearsal on a
+  synthetic database of 1.28 million rows (`-s functionalRehearsal`).
+- Following the review of 2026-12-05: a deleted
+  record that a remaining record refers to stays, with its parents (Powermail
+  forms, pages and fields of kept mails and answers, and the same for every
+  TCA relation); versions of deleted or missing workspaces are really
+  discarded; the schema step runs only when named (`--step=schema`) and never
+  drops unknown indexes; outside Development `--execute` needs `--step` and
+  `--backup-confirmed`; the dry run lists per table what `--execute` removes,
+  including what goes along; live pages below a deleted page and live records
+  on pages that do not reach a root stay and are listed; the report is written
+  after every step and when a step fails.
+- `lab-update` exits non-zero when the cleanup failed; a reseed with the
+  history switch says so on stderr; a unit test keeps every Composer
+  requirement except nr-llm bounded. On production the command runs only
+  with named steps and `--backup-confirmed`.
+
+### Developer tools section — 2026-12-05
+
+- A new first-level section "Developer tools" on the Desiderio site, after
+  "Software", in en, de, zh and hu: an overview, OpenIDEA with t3-idea (with
+  thanks to Patrick Gaumond), T3 Code (with thanks to Theo), local models
+  (runtimes, install steps per operating system, how to connect a model to the
+  coding agent, the IDE and nr-llm), Inkling Small, Qwen 4 35B, and the
+  hardware page with four machines as worked examples. Every page lists its
+  sources with the date they were read; speeds are published measurements of
+  others, with their conditions.
+- The pages come from one YAML file per page, seeded by
+  `sitepackage:seed-developer-tools`, which `ddev lab-update` runs before the
+  translation step. With the new entry, "Packages" moves into "More" in
+  English, German and Hungarian.
+
+### Blog post about the European Civilization Atlas — 2026-12-05
+
+- TYPO3 v14 blog: "European Civilization Atlas: Europe's public data on a hex
+  map", a walk through atlas.webconsulting.at with seven screenshots taken
+  from the live application, a new category "Open data" and the tags "Open
+  data" and "Maps". It says only what the Atlas itself shows or states. A unit
+  test keeps the blog post definitions and their payload in step.
+
+### Powermail Studio — 2026-12-05
+
+- Form Studio is now **Powermail Studio**: package `webconsulting/powermail-studio`, extension
+  `powermail_studio`, module Content → Powermail Studio (`/typo3/module/content/powermail-studio`),
+  site settings `powermailStudio.*`, set `webconsulting/powermail-studio`. Nothing keeps the old names;
+  the lab's site settings, Composer files and the remembered site in `be_users.uc` were moved by hand.
+- The overview uses TYPO3's own frame: New form, Settings, reload and shortcut in the DocHeader; one
+  heading; search, a filter with counts and sorting kept in the address; a compact table whose row actions
+  are TYPO3 icon buttons with names (Edit, Rename, Duplicate, Hide/Show, Delete). Only core icons.
+- Mail defaults (sender and receiver of every form that sets none) are shown on the overview and the
+  editor's Delivery tab and can be set there by administrators; the server now checks addresses, header
+  lines and pages, and writes `settings.yaml` without losing its comments.
+- The editor's Close, Save, Undo and Redo moved to the DocHeader
+  (`docs/plans/2026-12-05-powermail-studio.md`).
+
+### nr-llm 0.55, nr-landingpage removed — 2026-12-05
+
+- `netresearch/nr-llm` 0.55.2 (was 0.51.1), with `open-telemetry/api` 1.13.0
+  and `open-telemetry/context` 1.7.0, which it now requires (nothing is emitted
+  without an OpenTelemetry SDK). The lab and site_package require
+  `>=0.51.1`, with no upper limit ("always the newest"), so later nr-llm
+  releases come with a plain update. Skillflow 1.10.3, Skillspector 1.2.6 and
+  Image Workbench 0.3.6, released without a limit on nr-llm, are installed.
+  `composer validate` runs with `--strict --no-check-all`: the check for
+  loose constraints is off because the open constraint is intended, every
+  other warning still fails. No schema change, no new upgrade wizard; every
+  nr-llm class the lab uses is unchanged.
+- `netresearch/nr-landingpage` is removed with its content: the backend
+  modules "Landing Pages" and "Content Workspace", the four shipped templates,
+  the group `main`'s access to both modules, its site set and settings, the
+  German label override, and the talk section "From briefing to page draft"
+  with its screenshot on /ai/netresearch-talk (en, de, zh, hu). Its six empty
+  tables and six columns on `pages` were dropped locally with
+  `ddev lab-db-cleanup --execute --step=schema`; production still has the
+  content and the schema.
+
+### A reseed writes no history, translation diff sources emptied locally — 2026-12-05
+
+- `ddev lab-update` runs its seeders with
+  `SITEPACKAGE_RESEED_WITHOUT_HISTORY=1`. On the command line, site_package
+  then gives DataHandler a history store that writes nothing
+  (`ReseedHistorySwitch`), so a reseed adds no rows to `sys_history`; it used
+  to add about 28,000 rows and 127 MB, nearly all from the translation step.
+  Backend editing, Form Studio, the Visual Editor and every command run
+  without the variable write history as before.
+- `sitepackage:db:cleanup` has a new step `g diffsource`. It empties the
+  translation diff source (`l10n_diffsource`, `l18n_diffsource`) by SQL, so
+  no history and no `tstamp` change, leaves workspace versions and protected
+  tables alone, and changes the database only in a Development context;
+  elsewhere it only reports. It is part of the default set and of the cleanup
+  after `lab-update`; `--skip=diffsource` leaves it out. An editor loses the
+  box "Changed in original translation" for existing translations; the field
+  fills again with the next translation or save.
+- The history rows of the reseeds of 2026-12-04 and 2026-12-05 were removed
+  once (56,260 rows). Local database: 478 MB → 200 MB.
+
+### Start page after a reseed — 2026-12-05
+
+- `ddev lab-update` runs `sitepackage:home:stage-wall` after the seeders. A
+  reseed creates the start page's elements anew as full-width tiles, so the
+  "Stage and Wall" start page (2026-11-22) lost its tile widths with every
+  update, and a database that never ran the command showed Desiderio's plain
+  start page.
+
+### Film pipeline: colour range, calmer cuts, footage that can be rebuilt — 2026-12-04
+
+- Frames are encoded as limited-range BT.709 and tagged so (`lib/encode.mjs`;
+  the films were full-range `yuvj420p` without colour tags). Films and
+  posters, which are named after the MP4's content hash, are served with
+  `Cache-Control: immutable` for a year (`public/.htaccess`).
+- `film.html`: a veil in the stage colour covers a screenshot while its frame
+  arrives and leaves (`veilOver`, in shots and montages), so a white page no
+  longer flashes on the dark stage; the pictures of a montage dissolve in half
+  a second; in the wide layout the label keeps away from what the shot looks
+  at and leaves once it has been read.
+- `capture-frontend.mjs --only=skills|clips` and `capture-backend.mjs
+  --only=stills|screens` rebuild the footage that existed only in the film
+  cache.
+
+### Database cleanup — 2026-12-04
+
+- `sitepackage:db:cleanup` (`ddev lab-db-cleanup`, a dry run unless
+  `--execute`): records flagged deleted, orphans, versions of deleted
+  workspaces, tables and columns no installed extension declares, stale
+  transient rows, then the reference index and `OPTIMIZE TABLE`. Deletes go
+  through the DataHandler without history and log rows; protected tables
+  (nr-vault, received mails, `sys_history`, TypoScript of the sites) are
+  reported and left. A workspace version is discarded in its own workspace,
+  which is the only place the core removes it. `ddev lab-update` runs the
+  steps that follow a reseed. First run on the lab: 532 → 471 tables,
+  397 → 318 MB.
+
+### Form Studio — 2026-12-04
+
+- New extension `webconsulting/webcon-forms` (`packages/webcon_forms`, a path
+  package until its own repository exists): the backend module Content → Form
+  Studio builds Powermail forms with pages, fields, show-and-hide rules as
+  sentences (powermail_cond, with Jev's questions when webcon_jev is
+  installed), a preview with the site's templates and settings per site. The
+  Desiderio site uses its set; forms are created in the folder "Forms"
+  (`webconForms.storagePid`). Specification:
+  `docs/plans/2026-12-04-form-studio-spec.md`.
+
+### Powermail 14.3.0 — 2026-12-04
+
+- `in2code/powermail` 14.3.0 from in2code's Early Access Packagist (was
+  14.2.0; constraint `^14.3`). `in2code/powermail_cond` stays at 14.0.1, still
+  in2code's newest release. 14.3.0 brings opt-in request tokens (off by
+  default), nullable TEXT columns plus `optin_needed`/`optin_completed` on
+  mails (applied by `extension:setup`, no upgrade wizard pending), keeps
+  submitted checkbox and radio values when a form is shown again, and
+  `aria-describedby` only for fields with a description.
+- Patches decided by test on 14.3.0: the
+  translated-plugin-form patch is still needed (unpatched, the German,
+  Chinese and Hungarian contact form answer 200 and save nothing) and is
+  rebased; the adwords-constant patch is gone, because 14.3.0 defines the
+  marketing settings in its Main set; the three Conditions patches apply
+  unchanged. Four in2code patches remain; `check-powermail`, the README and
+  the comments that counted five say four.
+
+- TYPO3 stays at 14.3.12, still the newest 14.3 release (security release of
+  2026-11-17). `composer update -W` moved 48 packages and added
+  `sebastian/version-requirement`; among the direct dependencies
+  `netresearch/nr-vault` 1.13.0 (was 1.10.0), `netresearch/nr-mcp-agent`
+  ^0.40 (was ^0.39.3, constraint raised), `friendsoftypo3/visual-editor`
+  1.12.0, `georgringer/news` 14.1.3, `lochmueller/staticfilecache` 16.3.0,
+  `netresearch/t3-cowriter` 3.28.11, `sgalinski/sg-apicore` 3.2.0, PHPStan
+  2.4.0 and PHPUnit 13.5.1; the lower bounds in `composer.json` follow
+  (`composer bump`). Held back: `netresearch/nr-llm` 0.55 and
+  `netresearch/nr-landingpage` 0.10 until skillflow, skillspector,
+  image-workbench and site_package allow nr-llm above 0.51; Symfony 8.2 and
+  Doctrine DBAL 4.6, which TYPO3 14.3 and Content Blocks do not allow yet.
+- Composer platform PHP 8.5.13, the release `Dockerfile.coolify` runs (was
+  8.5.12).
+- npm: Vite 8.4.1, Playwright 1.65.2, axe-core/playwright 4.14.1.
+- Patches decided by test (`patches/README.md`):
+  the EXT:solr backend-styles patch is gone (14.0.2 renders the same without
+  it); the nr-vault inventory-lifecycle patch applies to 1.13.0 unchanged and
+  stays; the t3g/blog icons stay; the five in2code patches stay until a newer
+  Early Access release can be installed. The never-applied
+  `patches/tests/netresearch-nr-vault-diagnostics-tests.patch` is removed.
+  The two forks stay: friendlycaptcha upstream has not moved since 2.3.0, and
+  upstream solr_numbered_pagination 1.0.5 lacks the partials the Search set
+  reads.
+- Fork era: `Build/Scripts/mirror-to-gitlab.sh` no longer mirrors the
+  Powermail forks (their GitLab mirrors stay for old builds); the Powermail
+  film's install commands in `Build/Film/data/features.json` name in2code's
+  Early Access repository (the film is not re-rendered yet).
+
 ### Start page "Stage and Wall" — 2026-11-22
 
 - The Desiderio start page (root page, every language) is proposal A "Stage
@@ -890,8 +1161,7 @@ reproducible DDEV bootstrap with database and fileadmin exports.
 
 ### Removed
 
-- Removed the time-stamped Site Set memory exhaustion report
-  (`docs/reports/typo3-site-set-memory-exhaustion-20260601.md`).
+- Removed the time-stamped Site Set memory exhaustion report.
 - Removed orphaned site configurations (`desiderio-corporate`,
   `desiderio-websites`, `eurovision2026`, `mattersburg-sights`, `main`) whose
   root pages no longer exist.

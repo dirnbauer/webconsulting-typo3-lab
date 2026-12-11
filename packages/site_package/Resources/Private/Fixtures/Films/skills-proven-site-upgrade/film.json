@@ -7,67 +7,60 @@
     }
   ],
   "title": "Proven site upgrade: agent skills for TYPO3",
-  "header": "Proven site upgrade in 85 seconds",
-  "description": "<p>Upgrade a whole site from TYPO3 v12 or v13 to 14.3 LTS in a local DDEV copy, and prove that visitors see no difference. For each skill: the prompt you would type and what it does. Narrated, with selectable captions.</p>",
-  "mp4": "skills-proven-site-upgrade-87e43567.mp4",
-  "poster": "skills-proven-site-upgrade-poster-87e43567.webp",
-  "vtt": "skills-proven-site-upgrade-87e43567.en.vtt",
-  "duration": 85.163,
+  "header": "Proven site upgrade",
+  "description": "<p>For agencies who upgrade client sites and have to show nothing broke. Narrated, with selectable captions.</p>",
+  "mp4": "skills-proven-site-upgrade-1de755e0.mp4",
+  "poster": "skills-proven-site-upgrade-poster-1de755e0.webp",
+  "vtt": "skills-proven-site-upgrade-1de755e0.en.vtt",
+  "duration": 52.17,
   "width": 1920,
   "height": 1080,
   "fps": 30,
   "sound": true,
-  "alt": "Film, 85 seconds: Proven site upgrade, 4 agent skills for TYPO3 v14 (typo3-upgrade-run, typo3-upgrade-intake, typo3-upgrade-baseline, typo3-upgrade-closure). Each skill with its own prompt and what it delivers. Narrated, with selectable captions.",
+  "alt": "Film, 52 seconds: Proven site upgrade. For agencies who upgrade client sites and have to show nothing broke. Each step shows what you ask your coding agent and the real result. Narrated, with selectable captions.",
   "transcript": [
     {
-      "at": "0:02",
-      "text": "An upgrade is done when visitors see no difference. Can you prove it?"
+      "at": "0:00",
+      "text": "An upgrade is done when nothing changed that nobody accepted. Four skills let your coding agent prove it."
     },
     {
-      "at": "0:08",
-      "text": "Proven site upgrade: four skills for TYPO3 v14."
+      "at": "0:10",
+      "text": "First a read-only preflight: repository, runtime, database, files, extensions and risks."
     },
     {
-      "at": "0:14",
-      "text": "Upgrades a site from v12 or v13 to 14.3 LTS and proves that visitors see no difference."
+      "at": "0:20",
+      "text": "Then the untouched site is shot twice until both match, then sealed as the baseline."
     },
     {
-      "at": "0:24",
-      "text": "The final proof of a real run: 360 screenshots, no undeclared difference."
+      "at": "0:28",
+      "text": "The agent upgrades the site from version 12 or 13 to 14.3 in DDEV, step by step."
     },
     {
-      "at": "0:33",
-      "text": "A read-only preflight of repository, runtime, database, files, extensions and risks."
+      "at": "0:37",
+      "text": "At the end it compares every page with the baseline: three hundred and sixty screenshots, nothing unexplained."
     },
     {
-      "at": "0:41",
-      "text": "An upgrade that starts from the wrong database proves nothing."
-    },
-    {
-      "at": "0:47",
-      "text": "Captures responses, HTML and screenshots of the untouched site and seals them as Baseline A."
-    },
-    {
-      "at": "0:56",
-      "text": "A comparison is only as good as its reference."
-    },
-    {
-      "at": "1:01",
-      "text": "Compares the upgraded site with the baseline and closes only when nothing unexplained changed."
-    },
-    {
-      "at": "1:10",
-      "text": "It never accepts an unexplained difference and never refreshes the baseline to make one disappear."
-    },
-    {
-      "at": "1:18",
-      "text": "Open source. Clone the skills, and help us improve them."
+      "at": "0:45",
+      "text": "It never refreshes the baseline to make a difference disappear. Open source: clone the skills."
     }
   ],
   "captions": {
     "language": "en",
     "label": "English",
     "burnedIn": false,
+    "cueLines": [
+      0,
+      0,
+      1,
+      1,
+      2,
+      2,
+      3,
+      4,
+      4,
+      5,
+      5
+    ],
     "languages": [
       "en",
       "de",
@@ -76,21 +69,21 @@
     ]
   },
   "bytes": {
-    "mp4": 4226260,
-    "poster": 42230,
-    "vtt": 1242,
+    "mp4": 4018795,
+    "poster": 22500,
+    "vtt": 990,
     "captionTracks": {
-      "en": 1242,
-      "de": 1371,
-      "zh": 1181,
-      "hu": 1455
+      "en": 990,
+      "de": 1066,
+      "zh": 985,
+      "hu": 1133
     }
   },
   "generator": "packages/site_package/Build/Film/render-films.mjs",
   "captionTracks": {
-    "en": "skills-proven-site-upgrade-87e43567.en.vtt",
-    "de": "skills-proven-site-upgrade-87e43567.de.vtt",
-    "zh": "skills-proven-site-upgrade-87e43567.zh.vtt",
-    "hu": "skills-proven-site-upgrade-87e43567.hu.vtt"
+    "en": "skills-proven-site-upgrade-1de755e0.en.vtt",
+    "de": "skills-proven-site-upgrade-1de755e0.de.vtt",
+    "zh": "skills-proven-site-upgrade-1de755e0.zh.vtt",
+    "hu": "skills-proven-site-upgrade-1de755e0.hu.vtt"
   }
 }

@@ -1,0 +1,99 @@
+{
+  "id": "hardware",
+  "page": 10681,
+  "slug": "/developer-tools/local-models/hardware",
+  "placements": [
+    {
+      "slug": "/developer-tools/local-models/hardware"
+    }
+  ],
+  "title": "Hardware for local models: overview film",
+  "header": "Hardware for local models",
+  "description": "<p>Which machine runs which model, and which job each one suits. Narrated, with selectable captions.</p>",
+  "mp4": "hardware-fd8483dd.mp4",
+  "poster": "hardware-poster-fd8483dd.webp",
+  "vtt": "hardware-fd8483dd.en.vtt",
+  "duration": 54.053,
+  "width": 1920,
+  "height": 1080,
+  "fps": 30,
+  "sound": true,
+  "alt": "Overview film, 54 seconds: Hardware for local models. Which machine runs which model, and which job each one suits. Narrated, with selectable captions.",
+  "transcript": [
+    {
+      "at": "0:00",
+      "text": "Four machines, four jobs for local models."
+    },
+    {
+      "at": "0:05",
+      "text": "It starts with memory: the model file plus room for the context must fit."
+    },
+    {
+      "at": "0:11",
+      "text": "The MacBook Pro with 128 gigabytes carries Qwen 4 as your coding agent's model. Unsloth published 69 to 91 tokens a second on it, depending on the build and the prompt."
+    },
+    {
+      "at": "0:24",
+      "text": "The Mac Studio with 256 gigabytes holds the largest model alone, with room for long contexts."
+    },
+    {
+      "at": "0:33",
+      "text": "Two DGX Sparks joined by their cable are the always-on model server for a team."
+    },
+    {
+      "at": "0:39",
+      "text": "And an old Mac Pro with an RTX 3090 becomes a CUDA test bench under Linux."
+    },
+    {
+      "at": "0:46",
+      "text": "The page sets each job beside the machine that suits it."
+    },
+    {
+      "at": "0:51",
+      "text": "Measure your own machine the same way."
+    }
+  ],
+  "captions": {
+    "language": "en",
+    "label": "English",
+    "burnedIn": false,
+    "cueLines": [
+      0,
+      1,
+      1,
+      2,
+      2,
+      2,
+      3,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "languages": [
+      "en",
+      "de",
+      "zh",
+      "hu"
+    ]
+  },
+  "bytes": {
+    "mp4": 5052270,
+    "poster": 24128,
+    "vtt": 1085,
+    "captionTracks": {
+      "en": 1085,
+      "de": 1138,
+      "zh": 1128,
+      "hu": 1142
+    }
+  },
+  "generator": "packages/site_package/Build/Film/render-films.mjs",
+  "captionTracks": {
+    "en": "hardware-fd8483dd.en.vtt",
+    "de": "hardware-fd8483dd.de.vtt",
+    "zh": "hardware-fd8483dd.zh.vtt",
+    "hu": "hardware-fd8483dd.hu.vtt"
+  }
+}

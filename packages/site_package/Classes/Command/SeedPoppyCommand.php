@@ -14,6 +14,7 @@ use TYPO3\CMS\Core\Core\Environment;
 use TYPO3\CMS\Core\Database\ConnectionPool;
 use TYPO3\CMS\Core\DataHandling\DataHandler;
 use TYPO3\CMS\Core\Utility\GeneralUtility;
+use Webconsulting\SitePackage\NetresearchTalk\TalkOrdering;
 use TYPO3\CMS\Core\Site\SiteFinder;
 
 #[AsCommand(name: 'sitepackage:seed-poppy', description: 'Apply the native Poppy feature/help content and order it with DataHandler.')]
@@ -112,14 +113,20 @@ final class SeedPoppyCommand extends Command
         }
         foreach ($groups as $pid => $uids) {
             $previous = null;
-            // Hub links belong after the existing editorial content.
+            // A hub link joins the hub's groups: before the page's closing call to action (TalkOrdering::cardAnchor).
             if (count($uids) === 1) {
-                $rows = $this->pool->getConnectionForTable('tt_content')->select(
-                    ['uid'], 'tt_content', ['pid' => $pid, 'deleted' => 0, 'sys_language_uid' => 0], [], ['sorting' => 'DESC'],
-                )->fetchFirstColumn();
-                foreach ($rows as $row) {
-                    if ((int)$row !== $uids[0]) { $previous = (int)$row; break; }
+                $rows = array_map(static fn (array $row): array => [
+                    'uid' => (int)$row['uid'],
+                    'rowDescription' => (string)$row['rowDescription'],
+                    'CType' => (string)$row['CType'],
+                ], $this->pool->getConnectionForTable('tt_content')->select(
+                    ['uid', 'rowDescription', 'CType'], 'tt_content', ['pid' => $pid, 'colPos' => 0, 'deleted' => 0, 'sys_language_uid' => 0, 't3ver_wsid' => 0], [], ['sorting' => 'ASC', 'uid' => 'ASC'],
+                )->fetchAllAssociative());
+                $anchor = TalkOrdering::cardAnchor($rows, $uids[0]);
+                if ($anchor > 0 && TalkOrdering::cardInPlace($rows, $uids[0], $anchor)) {
+                    continue;
                 }
+                $previous = $anchor > 0 ? $anchor : null;
             }
             foreach ($uids as $uid) {
                 $handler = GeneralUtility::makeInstance(DataHandler::class);
@@ -203,13 +210,24 @@ final class SeedPoppyCommand extends Command
         $connection = $this->pool->getConnectionForTable('sys_redirect');
         foreach ($targets as $path => $page) {
             foreach ([$path, $path . '/'] as $source) {
-                $uid = (int)$connection->select(['uid'], 'sys_redirect', ['source_host' => '*', 'source_path' => $source, 'deleted' => 0])->fetchOne();
+                $existing = $connection->select(['uid', 'pid', 'target', 'target_statuscode', 'disabled'], 'sys_redirect', ['source_host' => '*', 'source_path' => $source, 'deleted' => 0])->fetchAssociative();
+                $uid = (int)($existing['uid'] ?? 0);
                 $target = 't3://page?uid=' . $page;
+                // Rows that already hold these values are left alone: rewriting them made
+                // EXT:redirects report the slash variants as shadowed, through a session
+                // flash message the command-line user has no session for.
+                if (is_array($existing) && $uid > 0 && (int)$existing['pid'] === 0 && $existing['target'] === $target
+                    && (int)$existing['target_statuscode'] === 301 && (int)$existing['disabled'] === 0) {
+                    continue;
+                }
                 $data['sys_redirect'][$uid > 0 ? $uid : 'NEW_redirect_' . count($data['sys_redirect'] ?? [])] = [
                     'pid' => 0, 'source_host' => '*', 'source_path' => $source,
                     'target' => $target, 'target_statuscode' => 301, 'disabled' => 0,
                 ];
             }
+        }
+        if ($data === []) {
+            return;
         }
         $handler = GeneralUtility::makeInstance(DataHandler::class);
         $handler->start($data, []);

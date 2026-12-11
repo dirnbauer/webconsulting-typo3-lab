@@ -15,8 +15,10 @@
                 "bio": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nam viverra euismod odio, gravida pellentesque urna varius vitae. Sed dui lorem, adipiscing in adipiscing et, interdum nec metus. Mauris ultricies, justo eu convallis placerat, felis enim ornare nisi vitae."
             },
             "set": {
-                "bio": "The team at TYPO3 GmbH, which develops the Blog extension for TYPO3. The extension's setup wizard creates this author as an example."
+                "bio": "The team at TYPO3 GmbH, which develops the Blog extension for TYPO3. The extension's setup wizard creates this author as an example.",
+                "avatar_provider": "T3G\\AgencyPack\\Blog\\AvatarProvider\\ImageProvider"
             }
         }
-    ]
+    ],
+    "_note_avatar": "avatar_provider: EXT:blog's ImageProvider, so the author's picture comes from the record (or the templates show the initial) and no request goes to gravatar.com (QA crawl 2026-12-05)."
 }

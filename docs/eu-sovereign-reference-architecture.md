@@ -45,7 +45,7 @@ Six layers. Every component is open source or self-hostable; every layer is exch
 
 ### L2 — LLM abstraction: nr-llm (Netresearch DTT GmbH)
 
-[`netresearch/nr-llm`](https://github.com/netresearch/t3x-nr-llm) (v0.12.0 in the lab) centralizes provider management behind one interface: models are configuration, not architecture. This is the pivotal sovereignty property — the model becomes a *procurement decision revisable per task*, verified against the mid-2026 landscape:
+[`netresearch/nr-llm`](https://github.com/lufox-digital/t3x-nr-llm) (v0.12.0 in the lab) centralizes provider management behind one interface: models are configuration, not architecture. This is the pivotal sovereignty property — the model becomes a *procurement decision revisable per task*, verified against the mid-2026 landscape:
 
 | Tier (see §3) | Option | Notes (verified 2026-07) |
 |---|---|---|
@@ -61,7 +61,7 @@ Honesty note: nr-llm ships provider management and encrypted key handling today 
 
 ### L3 — Credential custody: nr-vault (Netresearch DTT GmbH)
 
-[`netresearch/nr-vault`](https://github.com/netresearch/t3x-nr-vault) (v0.10.1): envelope encryption, access control and audit logging for every secret the agentic layer touches — model API keys, bridge tokens, payment credentials. Keys live encrypted in the institution's own database, never in a third-party secret manager; every access is logged in the same jurisdiction as the data (§3).
+[`netresearch/nr-vault`](https://github.com/lufox-digital/t3x-nr-vault) (v0.10.1): envelope encryption, access control and audit logging for every secret the agentic layer touches — model API keys, bridge tokens, payment credentials. Keys live encrypted in the institution's own database, never in a third-party secret manager; every access is logged in the same jurisdiction as the data (§3).
 
 ### L4 — MCP tool surface: typo3-mcp-server ✅
 

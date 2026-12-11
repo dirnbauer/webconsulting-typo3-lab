@@ -69,10 +69,11 @@ use TYPO3\CMS\Core\Utility\GeneralUtility;
 final class ContentApplyCommand extends Command
 {
     /**
-     * Columns a payload may set although they are not text: visibility and,
-     * for fixing mislabelled records, the language.
+     * Columns a payload may set although they are not text: visibility (in
+     * menus and, with no_index, for search engines: a form's thank-you page)
+     * and, for fixing mislabelled records, the language.
      */
-    private const EXTRA_COLUMNS = ['hidden', 'sys_language_uid', 'slug', 'nav_hide', 'CType', 'colPos', 'sorting', 'pid'];
+    private const EXTRA_COLUMNS = ['hidden', 'sys_language_uid', 'slug', 'nav_hide', 'no_index', 'CType', 'colPos', 'sorting', 'pid'];
 
     /**
      * uid (existing row) or NEW placeholder (created in this run) per `key`
@@ -152,7 +153,8 @@ final class ContentApplyCommand extends Command
             return Command::FAILURE;
         }
         // Explicitly live; DataHandler would otherwise inherit the CLI user's workspace.
-        $backendUser->setWorkspace(0);
+        // In this process only: setWorkspace() would also store it on the shared command-line user, which every other command-line process starts in.
+        $backendUser->setTemporaryWorkspace(0);
 
         $dataMap = [];
         $commandMap = [];
@@ -421,6 +423,11 @@ final class ContentApplyCommand extends Command
                 if ($ref === null || $ref['name'] !== $file['name'] || $ref['alternative'] !== $file['alternative'] || $ref['title'] !== $file['title'] || $ref['description'] !== $file['description']) {
                     $same = false;
                 }
+                // The same name with other contents (an edited diagram without a
+                // hashed name) is a change too: the import replaces the contents.
+                if ($ref !== null && !$this->storedFileMatches($file['source'], $file['folder'])) {
+                    $same = false;
+                }
             }
             if ($same) {
                 continue;
@@ -484,13 +491,37 @@ final class ContentApplyCommand extends Command
         }
         $folder = $storage->getFolder($folderPath);
         $name = basename($absolute);
-        // Hashed file names make an existing file with the same name the same image.
+        // An existing file with the same name is the same image; when its
+        // contents differ from the source (a diagram edited under its name),
+        // the contents are replaced in place, so every reference keeps it.
         $file = $folder->hasFile($name) ? $storage->getFileInFolder($name, $folder) : null;
         if ($file === null) {
             $file = $storage->addFile($absolute, $folder, $name, DuplicationBehavior::CANCEL, false);
+        } elseif ($file->getSha1() !== sha1_file($absolute)) {
+            $file->setContents((string)file_get_contents($absolute));
         }
 
         return $file->getUid();
+    }
+
+    /** Whether the file of that name in the folder has the source's contents (true when there is none yet). */
+    private function storedFileMatches(string $source, string $folderIdentifier): bool
+    {
+        $absolute = GeneralUtility::getFileAbsFileName($source);
+        [$storageUid, $folderPath] = array_pad(explode(':', $folderIdentifier, 2), 2, '/');
+        $storage = $this->storageRepository->findByUid((int)$storageUid);
+        $folderPath = '/' . trim($folderPath, '/') . '/';
+        if ($absolute === '' || !is_file($absolute) || $storage === null || !$storage->hasFolder($folderPath)) {
+            return true;
+        }
+        $folder = $storage->getFolder($folderPath);
+        $name = basename($absolute);
+        if (!$folder->hasFile($name)) {
+            return true;
+        }
+        $file = $storage->getFileInFolder($name, $folder);
+
+        return $file === null || $file->getSha1() === sha1_file($absolute);
     }
 
     /**

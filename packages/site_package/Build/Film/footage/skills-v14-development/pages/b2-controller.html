@@ -1,0 +1,81 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Write a backend controller</title><style>
+:root { --bg:#f6f7f9; --panel:#ffffff; --ink:#14171c; --muted:#5b6472; --line:#d9dde3;
+  --ok:#0f7b3f; --bad:#b4231b; --warn:#9a5b00; --add:#e7f6ec; --del:#fbe9e8; --accent:#2c5cc5; }
+* { box-sizing:border-box; }
+html,body { margin:0; width:1536px; height:864px; overflow:hidden; background:var(--bg); color:var(--ink);
+  font-family:"Inter","Helvetica Neue",Arial,sans-serif; }
+.frame { position:absolute; inset:24px 28px; display:flex; flex-direction:column; gap:14px; }
+.bar { display:flex; align-items:baseline; gap:16px; }
+.bar h1 { margin:0; font-size:30px; font-weight:650; letter-spacing:-0.01em; }
+.bar .where { font-size:19px; color:var(--muted); font-family:"JetBrains Mono","SF Mono",Menlo,monospace; }
+.panel { background:var(--panel); border:1px solid var(--line); border-radius:12px; overflow:hidden; flex:1; display:flex; flex-direction:column; }
+.panel .head { padding:10px 16px; border-bottom:1px solid var(--line); font-size:17px; color:var(--muted);
+  font-family:"JetBrains Mono","SF Mono",Menlo,monospace; display:flex; gap:10px; align-items:center; }
+.dots { display:inline-flex; gap:6px; } .dots i { width:12px; height:12px; border-radius:50%; background:#d0d4da; display:block; }
+pre { margin:0; padding:14px 18px; font-family:"JetBrains Mono","SF Mono",Menlo,monospace; font-size:21px; line-height:1.38;
+  white-space:pre; overflow:hidden; }
+pre .cmd { color:var(--accent); font-weight:600; }
+pre .ok { color:var(--ok); } pre .bad { color:var(--bad); font-weight:600; } pre .warn { color:var(--warn); }
+pre .add { background:var(--add); display:inline-block; width:100%; } pre .del { background:var(--del); display:inline-block; width:100%; }
+pre .hunk { color:var(--muted); }
+.gap { display:block; margin:4px 0; padding:2px 10px; font-family:"Inter",Arial,sans-serif; font-size:15px; color:var(--muted);
+  background:repeating-linear-gradient(135deg,#eef0f3 0 8px,#f6f7f9 8px 16px); border-radius:6px; width:max-content; }
+table { border-collapse:collapse; width:100%; font-size:22px; }
+th, td { text-align:left; padding:9px 16px; border-bottom:1px solid var(--line); vertical-align:top; }
+th { font-size:16px; text-transform:uppercase; letter-spacing:.06em; color:var(--muted); font-weight:600; }
+td.num { text-align:right; font-variant-numeric:tabular-nums; font-weight:650; }
+td.mono, span.mono { font-family:"JetBrains Mono","SF Mono",Menlo,monospace; font-size:19px; }
+.pill { display:inline-block; padding:2px 10px; border-radius:999px; font-size:16px; font-weight:650; }
+.pill.bad { background:var(--del); color:var(--bad); } .pill.ok { background:var(--add); color:var(--ok); } .pill.warn { background:#fdf1dc; color:var(--warn); }
+.cols { display:flex; gap:14px; flex:1; min-height:0; } .cols > .panel { flex:1; }
+.big { font-size:64px; font-weight:700; letter-spacing:-0.02em; }
+.note { font-size:15px; color:var(--muted); }
+#focus { outline:0; }
+</style></head><body><div class="frame"><div class="bar"><h1>Write a backend controller</h1><span class="where">typo3-v14-reference · every API checked in the installed source first</span></div><div class="cols"><div class="panel"><div class="head"><span class="dots"><i></i><i></i><i></i></span>Classes/Controller/RecentPagesController.php</div><pre>#[AsController]
+final readonly class RecentPagesController
+{
+    public function __construct(
+        private ModuleTemplateFactory $moduleTemplateFactory,
+        private ConnectionPool $connectionPool,
+        private PageRenderer $pageRenderer,
+    ) {}
+
+    public function indexAction(ServerRequestInterface $request): ResponseInterface
+    {
+        $queryBuilder = $this-&gt;connectionPool-&gt;getQueryBuilderForTable(&#x27;pages&#x27;);
+        $pages = $queryBuilder
+            -&gt;select(&#x27;uid&#x27;, &#x27;title&#x27;, &#x27;tstamp&#x27;)
+            -&gt;from(&#x27;pages&#x27;)
+            -&gt;where($queryBuilder-&gt;expr()-&gt;eq(
+                &#x27;sys_language_uid&#x27;,
+                $queryBuilder-&gt;createNamedParameter(0, Connection::PARAM_INT)
+            ))
+            -&gt;orderBy(&#x27;tstamp&#x27;, &#x27;DESC&#x27;)
+            -&gt;setMaxResults(10)
+            -&gt;executeQuery()
+            -&gt;fetchAllAssociative();
+
+        $this-&gt;pageRenderer-&gt;loadJavaScriptModule(&#x27;@film/film-v14-demo/page-filter.js&#x27;);
+
+        $view = $this-&gt;moduleTemplateFactory-&gt;create($request);
+        $view-&gt;setTitle(&#x27;Recent pages&#x27;);
+        $view-&gt;assignMultiple([&#x27;pages&#x27; =&gt; $pages]);
+        return $view-&gt;renderResponse(&#x27;RecentPages/Index&#x27;);
+    }
+}
+</pre></div><div class="panel"><div class="head"><span class="dots"><i></i><i></i><i></i></span>ddev exec grep … vendor/typo3   # the installed 14.3.12 source</div><pre><span id="focus" style="display:inline-block;width:100%"><span class="cmd">$ grep -n &quot;class AsController&quot; cms-backend/Classes/Attribute/AsController.php</span>
+24:class AsController
+<span class="cmd">$ grep -n &quot;public function create&quot; cms-backend/Classes/Template/ModuleTemplateFactory.php</span>
+48:    public function create(ServerRequestInterface $request): ModuleTemplate
+<span class="cmd">$ grep -nE &quot;public function (assignMultiple|renderResponse|setTitle)&quot; cms-backend/Classes/Template/ModuleTemplate.php</span>
+113:    public function assignMultiple(array $values): self
+132:    public function renderResponse(string $templateFileName = &#x27;&#x27;): ResponseInterface
+203:    public function setTitle(string $title, string $context = &#x27;&#x27;): self
+<span class="cmd">$ grep -n &quot;public function loadJavaScriptModule&quot; cms-core/Classes/Page/PageRenderer.php</span>
+783:    public function loadJavaScriptModule(string $specifier): void
+<span class="cmd">$ grep -n &quot;public function createNamedParameter&quot; cms-core/Classes/Database/Query/QueryBuilder.php</span>
+994:    public function createNamedParameter(
+<span class="cmd">$ grep -n &quot;PARAM_INT&quot; cms-core/Classes/Database/Connection.php</span>
+56:    public const PARAM_INT = ParameterType::INTEGER;
+76:    public const PARAM_INT_ARRAY = ArrayParameterType::INTEGER;
+</span></pre></div></div><div class="note">Module registration, Fluid template and Lit element: raw/code/. Lookups: raw/51-api-lookup.txt.</div></div></body></html>

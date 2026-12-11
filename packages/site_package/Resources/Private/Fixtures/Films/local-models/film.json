@@ -1,0 +1,92 @@
+{
+  "id": "local-models",
+  "page": 10678,
+  "slug": "/developer-tools/local-models",
+  "placements": [
+    {
+      "slug": "/developer-tools/local-models"
+    }
+  ],
+  "title": "Local models for TYPO3 work: overview film",
+  "header": "Local models for TYPO3 work",
+  "description": "<p>When a model on your own machine is worth it, and how TYPO3 uses it. Narrated, with selectable captions.</p>",
+  "mp4": "local-models-5703660f.mp4",
+  "poster": "local-models-poster-5703660f.webp",
+  "vtt": "local-models-5703660f.en.vtt",
+  "duration": 44.814,
+  "width": 1920,
+  "height": 1080,
+  "fps": 30,
+  "sound": true,
+  "alt": "Overview film, 45 seconds: Local models for TYPO3 work. When a model on your own machine is worth it, and how TYPO3 uses it. Narrated, with selectable captions.",
+  "transcript": [
+    {
+      "at": "0:00",
+      "text": "A model on your own machine keeps client code where it is, and no meter is running."
+    },
+    {
+      "at": "0:06",
+      "text": "First check the memory: parameters times bits per weight, divided by eight, plus room for the context."
+    },
+    {
+      "at": "0:14",
+      "text": "Install a runtime and pull a model. Ollama lists Qwen 4 35B at 35 gigabytes; here it took 24 in memory."
+    },
+    {
+      "at": "0:25",
+      "text": "Point nr-llm in TYPO3 at it, and the AI chat's configuration answers through the local model."
+    },
+    {
+      "at": "0:34",
+      "text": "Recipes and measurements by people like Mia's AI Lab make the bigger models runnable. Thank you, Mia."
+    },
+    {
+      "at": "0:42",
+      "text": "The steps are on the page."
+    }
+  ],
+  "captions": {
+    "language": "en",
+    "label": "English",
+    "burnedIn": false,
+    "cueLines": [
+      0,
+      0,
+      1,
+      1,
+      1,
+      2,
+      2,
+      2,
+      3,
+      3,
+      4,
+      4,
+      5
+    ],
+    "languages": [
+      "en",
+      "de",
+      "zh",
+      "hu"
+    ]
+  },
+  "bytes": {
+    "mp4": 3419366,
+    "poster": 21068,
+    "vtt": 1004,
+    "captionTracks": {
+      "en": 1004,
+      "de": 1072,
+      "zh": 1045,
+      "hu": 1136
+    }
+  },
+  "generator": "packages/site_package/Build/Film/render-films.mjs",
+  "captionTracks": {
+    "en": "local-models-5703660f.en.vtt",
+    "de": "local-models-5703660f.de.vtt",
+    "zh": "local-models-5703660f.zh.vtt",
+    "hu": "local-models-5703660f.hu.vtt"
+  }
+}

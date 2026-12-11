@@ -1,0 +1,2681 @@
+{
+    "version": 1,
+    "site": "blog-classico",
+    "root": 15,
+    "language": 0,
+    "languageCode": "de",
+    "generated": "2026-12-05T21:30:00+01:00",
+    "_note": "Second step of stock-photos.payload.json, applied after it: the English and Chinese translations of the same records. They are a file of their own because TYPO3 synchronises some file fields of translations (news images, page Open Graph images) from the German record; set in the same run, the synchronisation adds a second reference.",
+    "records": [
+        {
+            "table": "pages",
+            "uid": 311,
+            "set": {},
+            "files": {
+                "featured_image": [
+                    {
+                        "source": "fileadmin/mcp/workspaces/ws-1/photo-1516550893923-42d28e5677af-559491cb72103459.jpg",
+                        "folder": "1:/mcp/workspaces/ws-1/",
+                        "alternative": "View over the rooftops of Vienna at dusk, with St Stephen’s Cathedral in the middle.",
+                        "title": "Vienna at dusk",
+                        "description": "Photo by Jacek Dylag on Unsplash (https://unsplash.com/photos/st-stephens-cathedral-skyline-in-vienna-5SjAaqqCCmY), Unsplash License."
+                    }
+                ]
+            },
+            "_context": {
+                "language": 1,
+                "replaces": [
+                    "photo-1516550893923-42d28e5677af-559491cb72103459.jpg"
+                ]
+            }
+        },
+        {
+            "table": "pages",
+            "uid": 311,
+            "set": {},
+            "files": {
+                "og_image": [
+                    {
+                        "source": "fileadmin/mcp/workspaces/ws-1/photo-1516550893923-42d28e5677af-559491cb72103459.jpg",
+                        "folder": "1:/mcp/workspaces/ws-1/",
+                        "alternative": "View over the rooftops of Vienna at dusk, with St Stephen’s Cathedral in the middle.",
+                        "title": "Vienna at dusk",
+                        "description": "Photo by Jacek Dylag on Unsplash (https://unsplash.com/photos/st-stephens-cathedral-skyline-in-vienna-5SjAaqqCCmY), Unsplash License."
+                    }
+                ]
+            },
+            "_context": {
+                "language": 1,
+                "replaces": [
+                    "photo-1516550893923-42d28e5677af-559491cb72103459.jpg"
+                ]
+            }
+        },
+        {
+            "table": "pages",
+            "uid": 344,
+            "set": {},
+            "files": {
+                "featured_image": [
+                    {
+                        "source": "fileadmin/mcp/workspaces/ws-1/photo-1516550893923-42d28e5677af-559491cb72103459.jpg",
+                        "folder": "1:/mcp/workspaces/ws-1/",
+                        "alternative": "黄昏时俯瞰维也纳的屋顶，中间是圣斯德望主教座堂。",
+                        "title": "黄昏中的维也纳",
+                        "description": "照片：Jacek Dylag，Unsplash（https://unsplash.com/photos/st-stephens-cathedral-skyline-in-vienna-5SjAaqqCCmY），Unsplash 许可。"
+                    }
+                ]
+            },
+            "_context": {
+                "language": 2,
+                "replaces": [
+                    "photo-1516550893923-42d28e5677af-559491cb72103459.jpg"
+                ]
+            }
+        },
+        {
+            "table": "pages",
+            "uid": 344,
+            "set": {},
+            "files": {
+                "og_image": [
+                    {
+                        "source": "fileadmin/mcp/workspaces/ws-1/photo-1516550893923-42d28e5677af-559491cb72103459.jpg",
+                        "folder": "1:/mcp/workspaces/ws-1/",
+                        "alternative": "黄昏时俯瞰维也纳的屋顶，中间是圣斯德望主教座堂。",
+                        "title": "黄昏中的维也纳",
+                        "description": "照片：Jacek Dylag，Unsplash（https://unsplash.com/photos/st-stephens-cathedral-skyline-in-vienna-5SjAaqqCCmY），Unsplash 许可。"
+                    }
+                ]
+            },
+            "_context": {
+                "language": 2,
+                "replaces": [
+                    "photo-1516550893923-42d28e5677af-559491cb72103459.jpg"
+                ]
+            }
+        },
+        {
+            "table": "tt_content",
+            "uid": 1659,
+            "set": {},
+            "files": {
+                "assets": [
+                    {
+                        "source": "EXT:site_package/Resources/Private/ContentImages/blog/lib-blog-classico-22-regen-terrasse-4eab9a21.webp",
+                        "folder": "1:/blog-classico/featured/",
+                        "alternative": "一家人带着孩子在露台上的雨中玩耍。",
+                        "title": "",
+                        "description": ""
+                    },
+                    {
+                        "source": "EXT:site_package/Resources/Private/ContentImages/blog/lib-blog-classico-22-regen-terrasse-4eab9a21.webp",
+                        "folder": "1:/blog-classico/featured/",
+                        "alternative": "一家人带着孩子在露台上的雨中玩耍。",
+                        "title": "",
+                        "description": ""
+                    }
+                ]
+            },
+            "_context": {
+                "language": 2,
+                "replaces": [
+                    "rain-child-yunus-tug-79849194f4a506ef.jpg"
+                ]
+            }
+        },
+        {
+            "table": "tt_content",
+            "uid": 1660,
+            "set": {},
+            "files": {
+                "image": [
+                    {
+                        "source": "fileadmin/mcp/workspaces/ws-1/images/easter-egg-unsplash-c0604bae7fd185a2.jpg",
+                        "folder": "1:/mcp/workspaces/ws-1/images/",
+                        "alternative": "一枚画着笑脸的手绘复活节彩蛋放在铁丝架上。",
+                        "title": "铁丝架上的复活节彩蛋（Unsplash）",
+                        "description": "照片：Eric Heininger，Unsplash（https://unsplash.com/photos/easter-egg-on-rack-zHe9LUVH1aY），Unsplash 许可。"
+                    }
+                ]
+            },
+            "_context": {
+                "language": 2,
+                "replaces": [
+                    "easter-egg-unsplash-c0604bae7fd185a2.jpg"
+                ]
+            }
+        },
+        {
+            "table": "tt_content",
+            "uid": 1662,
+            "set": {},
+            "files": {
+                "assets": [
+                    {
+                        "source": "EXT:site_package/Resources/Private/ContentImages/blog/lib-blog-classico-24-schlichte-ostereier-842c3c5e.webp",
+                        "folder": "1:/blog-classico/featured/",
+                        "alternative": "铺着亚麻桌布的浅色桌子上放着一碗朴素的复活节彩蛋。",
+                        "title": "",
+                        "description": ""
+                    },
+                    {
+                        "source": "EXT:site_package/Resources/Private/ContentImages/blog/lib-blog-classico-24-schlichte-ostereier-842c3c5e.webp",
+                        "folder": "1:/blog-classico/featured/",
+                        "alternative": "铺着亚麻桌布的浅色桌子上放着一碗朴素的复活节彩蛋。",
+                        "title": "",
+                        "description": ""
+                    }
+                ]
+            },
+            "_context": {
+                "language": 2,
+                "replaces": [
+                    "easter-eggs-white-jonathan-castaneda-98770cadb8351d17.jpg"
+                ]
+            }
+        },
+        {
+            "table": "tt_content",
+            "uid": 1663,
+            "set": {},
+            "files": {
+                "assets": [
+                    {
+                        "source": "EXT:site_package/Resources/Private/ContentImages/blog/lib-blog-classico-24-schlichte-ostereier-842c3c5e.webp",
+                        "folder": "1:/blog-classico/featured/",
+                        "alternative": "铺着亚麻桌布的浅色桌子上放着一碗朴素的复活节彩蛋。",
+                        "title": "",
+                        "description": ""
+                    },
+                    {
+                        "source": "EXT:site_package/Resources/Private/ContentImages/blog/lib-blog-classico-25-osternester-cfb3495d.webp",
+                        "folder": "1:/blog-classico/featured/",
+                        "alternative": "长满苔藓的花园长椅上放着一个装着彩蛋的编织复活节巢。",
+                        "title": "",
+                        "description": ""
+                    }
+                ]
+            },
+            "_context": {
+                "language": 2,
+                "replaces": [
+                    "easter-eggs-white-jonathan-castaneda-98770cadb8351d17.jpg",
+                    "floral-easter-egg-antonio-verdin-8de1f5dd895ce354.jpg"
+                ]
+            }
+        },
+        {
+            "table": "tt_content",
+            "uid": 1664,
+            "set": {},
+            "files": {
+                "assets": [
+                    {
+                        "source": "EXT:site_package/Resources/Private/ContentImages/blog/lib-blog-classico-27-weisse-kaninchen-0905ef75.webp",
+                        "folder": "1:/blog-classico/featured/",
+                        "alternative": "两只白兔在柔和的日光下卧在稻草上休息。",
+                        "title": "",
+                        "description": ""
+                    },
+                    {
+                        "source": "EXT:site_package/Resources/Private/ContentImages/blog/lib-blog-classico-28-schokohasen-c4be8627.webp",
+                        "folder": "1:/blog-classico/featured/",
+                        "alternative": "浅色桌面上摆着巧克力兔和小巧的彩绘木偶。",
+                        "title": "",
+                        "description": ""
+                    }
+                ]
+            },
+            "_context": {
+                "language": 2,
+                "replaces": [
+                    "easter-bunny-glen-carrie-67ff238e7273b69d.jpg",
+                    "easter-display-tanya-barrow-a88fbe7abc93e5ab.jpg"
+                ]
+            }
+        },
+        {
+            "table": "tt_content",
+            "uid": 1665,
+            "set": {},
+            "files": {
+                "assets": [
+                    {
+                        "source": "EXT:site_package/Resources/Private/ContentImages/blog/lib-blog-classico-27-weisse-kaninchen-0905ef75.webp",
+                        "folder": "1:/blog-classico/featured/",
+                        "alternative": "两只白兔在柔和的日光下卧在稻草上休息。",
+                        "title": "",
+                        "description": ""
+                    },
+                    {
+                        "source": "EXT:site_package/Resources/Private/ContentImages/blog/lib-blog-classico-26-osterhase-8ccf4b3b.webp",
+                        "folder": "1:/blog-classico/featured/",
+                        "alternative": "一只野兔坐在田边的春日草地上。",
+                        "title": "",
+                        "description": ""
+                    }
+                ]
+            },
+            "_context": {
+                "language": 2,
+                "replaces": [
+                    "children-bunny-ears-ahmet-kurt-bdcfcf5bcf203a32.jpg",
+                    "easter-bunny-glen-carrie-67ff238e7273b69d.jpg"
+                ]
+            }
+        },
+        {
+            "table": "tt_content",
+            "uid": 1667,
+            "set": {},
+            "files": {
+                "assets": [
+                    {
+                        "source": "EXT:site_package/Resources/Private/ContentImages/blog/lib-blog-classico-23-eier-im-gras-de919c45.webp",
+                        "folder": "1:/blog-classico/featured/",
+                        "alternative": "鲜嫩草地上的粉彩复活节彩蛋。",
+                        "title": "",
+                        "description": ""
+                    },
+                    {
+                        "source": "EXT:site_package/Resources/Private/ContentImages/blog/lib-blog-classico-23-eier-im-gras-de919c45.webp",
+                        "folder": "1:/blog-classico/featured/",
+                        "alternative": "鲜嫩草地上的粉彩复活节彩蛋。",
+                        "title": "",
+                        "description": ""
+                    }
+                ]
+            },
+            "_context": {
+                "language": 2,
+                "replaces": [
+                    "easter-eggs-grass-jessica-fadel-b627e75a533722ec.jpg"
+                ]
+            }
+        },
+        {
+            "table": "tt_content",
+            "uid": 1668,
+            "set": {},
+            "files": {
+                "assets": [
+                    {
+                        "source": "EXT:site_package/Resources/Private/ContentImages/blog/lib-blog-classico-23-eier-im-gras-de919c45.webp",
+                        "folder": "1:/blog-classico/featured/",
+                        "alternative": "鲜嫩草地上的粉彩复活节彩蛋。",
+                        "title": "",
+                        "description": ""
+                    },
+                    {
+                        "source": "EXT:site_package/Resources/Private/ContentImages/blog/lib-blog-classico-23-eier-im-gras-de919c45.webp",
+                        "folder": "1:/blog-classico/featured/",
+                        "alternative": "鲜嫩草地上的粉彩复活节彩蛋。",
+                        "title": "",
+                        "description": ""
+                    },
+                    {
+                        "source": "fileadmin/mcp/workspaces/ws-1/images/easter-eggs-grass-purple-jessica-fadel-2850e07e9e32685b.jpg",
+                        "folder": "1:/mcp/workspaces/ws-1/images/",
+                        "alternative": "复活节彩蛋躺在绿草中，旁边是紫色的花。",
+                        "title": "",
+                        "description": "照片：Jessica Fadel，Unsplash（https://unsplash.com/photos/easter-eggs-nestled-in-grass-with-purple-flowers-WdkW5UKuQ1Y），Unsplash 许可。"
+                    }
+                ]
+            },
+            "_context": {
+                "language": 2,
+                "replaces": [
+                    "easter-eggs-grass-jessica-fadel-b627e75a533722ec.jpg",
+                    "easter-eggs-grass-purple-jessica-fadel-2850e07e9e32685b.jpg"
+                ]
+            }
+        },
+        {
+            "table": "tt_content",
+            "uid": 1669,
+            "set": {},
+            "files": {
+                "assets": [
+                    {
+                        "source": "EXT:site_package/Resources/Private/ContentImages/blog/lib-blog-classico-23-eier-im-gras-de919c45.webp",
+                        "folder": "1:/blog-classico/featured/",
+                        "alternative": "鲜嫩草地上的粉彩复活节彩蛋。",
+                        "title": "",
+                        "description": ""
+                    },
+                    {
+                        "source": "EXT:site_package/Resources/Private/ContentImages/blog/lib-blog-classico-23-eier-im-gras-de919c45.webp",
+                        "folder": "1:/blog-classico/featured/",
+                        "alternative": "鲜嫩草地上的粉彩复活节彩蛋。",
+                        "title": "",
+                        "description": ""
+                    },
+                    {
+                        "source": "EXT:site_package/Resources/Private/ContentImages/blog/lib-blog-classico-25-osternester-cfb3495d.webp",
+                        "folder": "1:/blog-classico/featured/",
+                        "alternative": "长满苔藓的花园长椅上放着一个装着彩蛋的编织复活节巢。",
+                        "title": "",
+                        "description": ""
+                    }
+                ]
+            },
+            "_context": {
+                "language": 2,
+                "replaces": [
+                    "easter-eggs-grass-jessica-fadel-b627e75a533722ec.jpg",
+                    "easter-nest-heather-newsom-1e60ceec0a7aeaca.jpg"
+                ]
+            }
+        },
+        {
+            "table": "tt_content",
+            "uid": 1670,
+            "set": {},
+            "files": {
+                "assets": [
+                    {
+                        "source": "fileadmin/mcp/workspaces/ws-1/images/easter-eggs-grass-olena-somak-cfc38eb8b1399488.jpg",
+                        "folder": "1:/mcp/workspaces/ws-1/images/",
+                        "alternative": "复活节彩蛋躺在绿色的草地上。",
+                        "title": "",
+                        "description": "照片：Olena Somak_ua，Unsplash（https://unsplash.com/photos/a-bunch-of-eggs-that-are-in-the-grass-YpepqwvnEZY），Unsplash 许可。"
+                    },
+                    {
+                        "source": "EXT:site_package/Resources/Private/ContentImages/blog/lib-blog-classico-24-schlichte-ostereier-842c3c5e.webp",
+                        "folder": "1:/blog-classico/featured/",
+                        "alternative": "铺着亚麻桌布的浅色桌子上放着一碗朴素的复活节彩蛋。",
+                        "title": "",
+                        "description": ""
+                    }
+                ]
+            },
+            "_context": {
+                "language": 2,
+                "replaces": [
+                    "basket-colored-eggs-bermix-5f9e4d7e2b4940e0.jpg",
+                    "easter-eggs-grass-olena-somak-cfc38eb8b1399488.jpg"
+                ]
+            }
+        },
+        {
+            "table": "tt_content",
+            "uid": 1671,
+            "set": {},
+            "files": {
+                "assets": [
+                    {
+                        "source": "fileadmin/mcp/workspaces/ws-1/images/easter-eggs-grass-olena-somak-cfc38eb8b1399488.jpg",
+                        "folder": "1:/mcp/workspaces/ws-1/images/",
+                        "alternative": "复活节彩蛋躺在绿色的草地上。",
+                        "title": "",
+                        "description": "照片：Olena Somak_ua，Unsplash（https://unsplash.com/photos/a-bunch-of-eggs-that-are-in-the-grass-YpepqwvnEZY），Unsplash 许可。"
+                    },
+                    {
+                        "source": "fileadmin/mcp/workspaces/ws-1/images/easter-eggs-grass-olena-somak-cfc38eb8b1399488.jpg",
+                        "folder": "1:/mcp/workspaces/ws-1/images/",
+                        "alternative": "复活节彩蛋躺在绿色的草地上。",
+                        "title": "",
+                        "description": "照片：Olena Somak_ua，Unsplash（https://unsplash.com/photos/a-bunch-of-eggs-that-are-in-the-grass-YpepqwvnEZY），Unsplash 许可。"
+                    }
+                ]
+            },
+            "_context": {
+                "language": 2,
+                "replaces": [
+                    "easter-eggs-grass-olena-somak-cfc38eb8b1399488.jpg"
+                ]
+            }
+        },
+        {
+            "table": "tt_content",
+            "uid": 1672,
+            "set": {},
+            "files": {
+                "assets": [
+                    {
+                        "source": "EXT:site_package/Resources/Private/ContentImages/blog/lib-blog-classico-27-weisse-kaninchen-0905ef75.webp",
+                        "folder": "1:/blog-classico/featured/",
+                        "alternative": "两只白兔在柔和的日光下卧在稻草上休息。",
+                        "title": "",
+                        "description": ""
+                    }
+                ]
+            },
+            "_context": {
+                "language": 2,
+                "replaces": [
+                    "white-rabbits-dmitry-rodionov-a3bc20d46744c375.jpg"
+                ]
+            }
+        },
+        {
+            "table": "tt_content",
+            "uid": 1673,
+            "set": {},
+            "files": {
+                "assets": [
+                    {
+                        "source": "EXT:site_package/Resources/Private/ContentImages/blog/lib-blog-classico-27-weisse-kaninchen-0905ef75.webp",
+                        "folder": "1:/blog-classico/featured/",
+                        "alternative": "两只白兔在柔和的日光下卧在稻草上休息。",
+                        "title": "",
+                        "description": ""
+                    }
+                ]
+            },
+            "_context": {
+                "language": 2,
+                "replaces": [
+                    "easter-bunny-glen-carrie-67ff238e7273b69d.jpg"
+                ]
+            }
+        },
+        {
+            "table": "tt_content",
+            "uid": 1674,
+            "set": {},
+            "files": {
+                "assets": [
+                    {
+                        "source": "EXT:site_package/Resources/Private/ContentImages/blog/lib-blog-classico-24-schlichte-ostereier-842c3c5e.webp",
+                        "folder": "1:/blog-classico/featured/",
+                        "alternative": "铺着亚麻桌布的浅色桌子上放着一碗朴素的复活节彩蛋。",
+                        "title": "",
+                        "description": ""
+                    },
+                    {
+                        "source": "EXT:site_package/Resources/Private/ContentImages/blog/lib-blog-classico-24-schlichte-ostereier-842c3c5e.webp",
+                        "folder": "1:/blog-classico/featured/",
+                        "alternative": "铺着亚麻桌布的浅色桌子上放着一碗朴素的复活节彩蛋。",
+                        "title": "",
+                        "description": ""
+                    },
+                    {
+                        "source": "EXT:site_package/Resources/Private/ContentImages/blog/lib-blog-classico-93-osterbrunch-eabb4ff1.webp",
+                        "folder": "1:/blog-classico/featured/",
+                        "alternative": "俯瞰复活节早午餐餐桌，上面有面包、鸡蛋、果酱和咖啡。",
+                        "title": "",
+                        "description": ""
+                    }
+                ]
+            },
+            "_context": {
+                "language": 2,
+                "replaces": [
+                    "easter-eggs-white-jonathan-castaneda-98770cadb8351d17.jpg",
+                    "eggs-with-flowers-anita-austvika-95d8f026bd34cb53.jpg"
+                ]
+            }
+        },
+        {
+            "table": "tt_content",
+            "uid": 1676,
+            "set": {},
+            "files": {
+                "assets": [
+                    {
+                        "source": "fileadmin/mcp/workspaces/ws-1/images/easter-eggs-grass-olena-somak-cfc38eb8b1399488.jpg",
+                        "folder": "1:/mcp/workspaces/ws-1/images/",
+                        "alternative": "复活节彩蛋躺在绿色的草地上。",
+                        "title": "",
+                        "description": "照片：Olena Somak_ua，Unsplash（https://unsplash.com/photos/a-bunch-of-eggs-that-are-in-the-grass-YpepqwvnEZY），Unsplash 许可。"
+                    },
+                    {
+                        "source": "fileadmin/mcp/workspaces/ws-1/images/easter-eggs-grass-olena-somak-cfc38eb8b1399488.jpg",
+                        "folder": "1:/mcp/workspaces/ws-1/images/",
+                        "alternative": "复活节彩蛋躺在绿色的草地上。",
+                        "title": "",
+                        "description": "照片：Olena Somak_ua，Unsplash（https://unsplash.com/photos/a-bunch-of-eggs-that-are-in-the-grass-YpepqwvnEZY），Unsplash 许可。"
+                    },
+                    {
+                        "source": "fileadmin/mcp/workspaces/ws-1/images/blue-basket-easter-eggs-aj-4b839ba124cc2dc6.jpg",
+                        "folder": "1:/mcp/workspaces/ws-1/images/",
+                        "alternative": "一个蓝色篮子里装满了彩色复活节彩蛋。",
+                        "title": "",
+                        "description": "照片：AJ，Unsplash（https://unsplash.com/photos/a-blue-basket-filled-with-colorful-easter-eggs-m__Inszmols），Unsplash 许可。"
+                    }
+                ]
+            },
+            "_context": {
+                "language": 2,
+                "replaces": [
+                    "blue-basket-easter-eggs-aj-4b839ba124cc2dc6.jpg",
+                    "easter-eggs-grass-olena-somak-cfc38eb8b1399488.jpg"
+                ]
+            }
+        },
+        {
+            "table": "tt_content",
+            "uid": 1677,
+            "set": {},
+            "files": {
+                "assets": [
+                    {
+                        "source": "EXT:site_package/Resources/Private/ContentImages/blog/lib-blog-classico-25-osternester-cfb3495d.webp",
+                        "folder": "1:/blog-classico/featured/",
+                        "alternative": "长满苔藓的花园长椅上放着一个装着彩蛋的编织复活节巢。",
+                        "title": "",
+                        "description": ""
+                    }
+                ]
+            },
+            "_context": {
+                "language": 2,
+                "replaces": [
+                    "easter-bunny-eggs-snapmaker-220e2d2e5ed3d566.jpg"
+                ]
+            }
+        },
+        {
+            "table": "tt_content",
+            "uid": 1678,
+            "set": {},
+            "files": {
+                "assets": [
+                    {
+                        "source": "EXT:site_package/Resources/Private/ContentImages/blog/lib-blog-classico-25-osternester-cfb3495d.webp",
+                        "folder": "1:/blog-classico/featured/",
+                        "alternative": "长满苔藓的花园长椅上放着一个装着彩蛋的编织复活节巢。",
+                        "title": "",
+                        "description": ""
+                    },
+                    {
+                        "source": "EXT:site_package/Resources/Private/ContentImages/blog/lib-blog-classico-28-schokohasen-c4be8627.webp",
+                        "folder": "1:/blog-classico/featured/",
+                        "alternative": "浅色桌面上摆着巧克力兔和小巧的彩绘木偶。",
+                        "title": "",
+                        "description": ""
+                    }
+                ]
+            },
+            "_context": {
+                "language": 2,
+                "replaces": [
+                    "chocolate-bunny-kirsten-frank-bab89a7809a95910.jpg",
+                    "easter-bunny-eggs-snapmaker-220e2d2e5ed3d566.jpg"
+                ]
+            }
+        },
+        {
+            "table": "tt_content",
+            "uid": 1679,
+            "set": {},
+            "files": {
+                "assets": [
+                    {
+                        "source": "EXT:site_package/Resources/Private/ContentImages/blog/lib-blog-classico-27-weisse-kaninchen-0905ef75.webp",
+                        "folder": "1:/blog-classico/featured/",
+                        "alternative": "两只白兔在柔和的日光下卧在稻草上休息。",
+                        "title": "",
+                        "description": ""
+                    },
+                    {
+                        "source": "EXT:site_package/Resources/Private/ContentImages/blog/lib-blog-classico-26-osterhase-8ccf4b3b.webp",
+                        "folder": "1:/blog-classico/featured/",
+                        "alternative": "一只野兔坐在田边的春日草地上。",
+                        "title": "",
+                        "description": ""
+                    }
+                ]
+            },
+            "_context": {
+                "language": 2,
+                "replaces": [
+                    "white-rabbit-dmitry-rodionov-2-404562e662085754.jpg",
+                    "white-rabbits-dmitry-rodionov-a3bc20d46744c375.jpg"
+                ]
+            }
+        },
+        {
+            "table": "tt_content",
+            "uid": 1680,
+            "set": {},
+            "files": {
+                "assets": [
+                    {
+                        "source": "EXT:site_package/Resources/Private/ContentImages/blog/lib-blog-classico-29-laemmer-wiesen-b0248aec.webp",
+                        "folder": "1:/blog-classico/featured/",
+                        "alternative": "绿色草地上的小羊，背景是盛开的果树。",
+                        "title": "",
+                        "description": ""
+                    },
+                    {
+                        "source": "EXT:site_package/Resources/Private/ContentImages/blog/lib-blog-classico-30-osternachmittag-b3471027.webp",
+                        "folder": "1:/blog-classico/featured/",
+                        "alternative": "午后，一只小羊躺在春日牧场的草地上。",
+                        "title": "",
+                        "description": ""
+                    }
+                ]
+            },
+            "_context": {
+                "language": 2,
+                "replaces": [
+                    "lamb-water-colin-white-03017f9b0b5be8f2.jpg",
+                    "lambs-field-erwin-bosman-8367202c3ea9ecbb.jpg"
+                ]
+            }
+        },
+        {
+            "table": "tt_content",
+            "uid": 1681,
+            "set": {},
+            "files": {
+                "assets": [
+                    {
+                        "source": "EXT:site_package/Resources/Private/ContentImages/blog/lib-blog-classico-27-weisse-kaninchen-0905ef75.webp",
+                        "folder": "1:/blog-classico/featured/",
+                        "alternative": "两只白兔在柔和的日光下卧在稻草上休息。",
+                        "title": "",
+                        "description": ""
+                    },
+                    {
+                        "source": "fileadmin/mcp/workspaces/ws-1/images/white-rabbit-grass-shahriar-b3dabbf30676ca40.jpg",
+                        "folder": "1:/mcp/workspaces/ws-1/images/",
+                        "alternative": "一只白兔坐在绿草中。",
+                        "title": "",
+                        "description": "照片：Md Hasnat Shahriar Shanto，Unsplash（https://unsplash.com/photos/white-rabbit-on-green-grass-during-daytime-wpudNq2i5ts），Unsplash 许可。"
+                    }
+                ]
+            },
+            "_context": {
+                "language": 2,
+                "replaces": [
+                    "white-rabbit-grass-shahriar-b3dabbf30676ca40.jpg",
+                    "white-rabbits-dmitry-rodionov-a3bc20d46744c375.jpg"
+                ]
+            }
+        },
+        {
+            "table": "tt_content",
+            "uid": 1682,
+            "set": {},
+            "files": {
+                "assets": [
+                    {
+                        "source": "EXT:site_package/Resources/Private/ContentImages/blog/lib-blog-classico-31-fruehlingsregen-f6f26152.webp",
+                        "folder": "1:/blog-classico/featured/",
+                        "alternative": "两个人的背影，在春雨中撑着一把伞手牵手前行。",
+                        "title": "",
+                        "description": ""
+                    }
+                ]
+            },
+            "_context": {
+                "language": 2,
+                "replaces": [
+                    "holding-hands-yunus-tug-fb9a21fe7cf0a521.jpg"
+                ]
+            }
+        },
+        {
+            "table": "tt_content",
+            "uid": 1686,
+            "set": {},
+            "files": {
+                "assets": [
+                    {
+                        "source": "EXT:site_package/Resources/Private/ContentImages/blog/lib-blog-classico-29-laemmer-wiesen-b0248aec.webp",
+                        "folder": "1:/blog-classico/featured/",
+                        "alternative": "绿色草地上的小羊，背景是盛开的果树。",
+                        "title": "",
+                        "description": ""
+                    }
+                ]
+            },
+            "_context": {
+                "language": 2,
+                "replaces": [
+                    "lambs-field-erwin-bosman-8367202c3ea9ecbb.jpg"
+                ]
+            }
+        },
+        {
+            "table": "tt_content",
+            "uid": 1687,
+            "set": {},
+            "files": {
+                "assets": [
+                    {
+                        "source": "EXT:site_package/Resources/Private/ContentImages/blog/lib-blog-classico-30-osternachmittag-b3471027.webp",
+                        "folder": "1:/blog-classico/featured/",
+                        "alternative": "午后，一只小羊躺在春日牧场的草地上。",
+                        "title": "",
+                        "description": ""
+                    },
+                    {
+                        "source": "EXT:site_package/Resources/Private/ContentImages/blog/lib-blog-classico-29-laemmer-wiesen-b0248aec.webp",
+                        "folder": "1:/blog-classico/featured/",
+                        "alternative": "绿色草地上的小羊，背景是盛开的果树。",
+                        "title": "",
+                        "description": ""
+                    }
+                ]
+            },
+            "_context": {
+                "language": 2,
+                "replaces": [
+                    "sheep-green-field-jim-0526a89625c739b6.jpg",
+                    "sheep-lamb-veronica-white-6823d4a1a94c92dd.jpg"
+                ]
+            }
+        },
+        {
+            "table": "tt_content",
+            "uid": 1688,
+            "set": {},
+            "files": {
+                "assets": [
+                    {
+                        "source": "EXT:site_package/Resources/Private/ContentImages/blog/lib-blog-classico-25-osternester-cfb3495d.webp",
+                        "folder": "1:/blog-classico/featured/",
+                        "alternative": "长满苔藓的花园长椅上放着一个装着彩蛋的编织复活节巢。",
+                        "title": "",
+                        "description": ""
+                    },
+                    {
+                        "source": "EXT:site_package/Resources/Private/ContentImages/blog/lib-blog-classico-93-osterbrunch-eabb4ff1.webp",
+                        "folder": "1:/blog-classico/featured/",
+                        "alternative": "俯瞰复活节早午餐餐桌，上面有面包、鸡蛋、果酱和咖啡。",
+                        "title": "",
+                        "description": ""
+                    }
+                ]
+            },
+            "_context": {
+                "language": 2,
+                "replaces": [
+                    "chocolate-bunny-daisies-joanna-0fc47c5fbd48f413.jpg",
+                    "easter-bunny-eggs-snapmaker-220e2d2e5ed3d566.jpg"
+                ]
+            }
+        },
+        {
+            "table": "tt_content",
+            "uid": 1689,
+            "set": {},
+            "files": {
+                "assets": [
+                    {
+                        "source": "EXT:site_package/Resources/Private/ContentImages/blog/lib-blog-classico-31-fruehlingsregen-f6f26152.webp",
+                        "folder": "1:/blog-classico/featured/",
+                        "alternative": "两个人的背影，在春雨中撑着一把伞手牵手前行。",
+                        "title": "",
+                        "description": ""
+                    },
+                    {
+                        "source": "EXT:site_package/Resources/Private/ContentImages/blog/lib-blog-classico-22-regen-spaziergang-1e787ad6.webp",
+                        "folder": "1:/blog-classico/featured/",
+                        "alternative": "一家人一起在雨中散步。",
+                        "title": "",
+                        "description": ""
+                    }
+                ]
+            },
+            "_context": {
+                "language": 2,
+                "replaces": [
+                    "holding-hands-yunus-tug-fb9a21fe7cf0a521.jpg",
+                    "holding-small-child-yunus-tug-2-b006d06382e649b4.jpg"
+                ]
+            }
+        },
+        {
+            "table": "tt_content",
+            "uid": 1690,
+            "set": {},
+            "files": {
+                "assets": [
+                    {
+                        "source": "EXT:site_package/Resources/Private/ContentImages/blog/lib-blog-classico-31-fruehlingsregen-f6f26152.webp",
+                        "folder": "1:/blog-classico/featured/",
+                        "alternative": "两个人的背影，在春雨中撑着一把伞手牵手前行。",
+                        "title": "",
+                        "description": ""
+                    },
+                    {
+                        "source": "EXT:site_package/Resources/Private/ContentImages/blog/lib-blog-classico-31-fruehlingsregen-f6f26152.webp",
+                        "folder": "1:/blog-classico/featured/",
+                        "alternative": "两个人的背影，在春雨中撑着一把伞手牵手前行。",
+                        "title": "",
+                        "description": ""
+                    }
+                ]
+            },
+            "_context": {
+                "language": 2,
+                "replaces": [
+                    "holding-hands-yunus-tug-fb9a21fe7cf0a521.jpg"
+                ]
+            }
+        },
+        {
+            "table": "tt_content",
+            "uid": 1691,
+            "set": {},
+            "files": {
+                "assets": [
+                    {
+                        "source": "EXT:site_package/Resources/Private/ContentImages/blog/lib-blog-classico-30-osternachmittag-b3471027.webp",
+                        "folder": "1:/blog-classico/featured/",
+                        "alternative": "午后，一只小羊躺在春日牧场的草地上。",
+                        "title": "",
+                        "description": ""
+                    }
+                ]
+            },
+            "_context": {
+                "language": 2,
+                "replaces": [
+                    "sheep-lamb-veronica-white-6823d4a1a94c92dd.jpg"
+                ]
+            }
+        },
+        {
+            "table": "tt_content",
+            "uid": 1692,
+            "set": {},
+            "files": {
+                "assets": [
+                    {
+                        "source": "EXT:site_package/Resources/Private/ContentImages/blog/lib-blog-classico-29-laemmer-wiesen-b0248aec.webp",
+                        "folder": "1:/blog-classico/featured/",
+                        "alternative": "绿色草地上的小羊，背景是盛开的果树。",
+                        "title": "",
+                        "description": ""
+                    },
+                    {
+                        "source": "EXT:site_package/Resources/Private/ContentImages/blog/lib-blog-classico-29-laemmer-wiesen-b0248aec.webp",
+                        "folder": "1:/blog-classico/featured/",
+                        "alternative": "绿色草地上的小羊，背景是盛开的果树。",
+                        "title": "",
+                        "description": ""
+                    }
+                ]
+            },
+            "_context": {
+                "language": 2,
+                "replaces": [
+                    "lambs-field-erwin-bosman-8367202c3ea9ecbb.jpg",
+                    "two-lambs-sjoukje-bos-980c096fa049861a.jpg"
+                ]
+            }
+        },
+        {
+            "table": "tt_content",
+            "uid": 1693,
+            "set": {},
+            "files": {
+                "assets": [
+                    {
+                        "source": "EXT:site_package/Resources/Private/ContentImages/blog/lib-blog-classico-30-osternachmittag-b3471027.webp",
+                        "folder": "1:/blog-classico/featured/",
+                        "alternative": "午后，一只小羊躺在春日牧场的草地上。",
+                        "title": "",
+                        "description": ""
+                    }
+                ]
+            },
+            "_context": {
+                "language": 2,
+                "replaces": [
+                    "sheep-lamb-veronica-white-6823d4a1a94c92dd.jpg"
+                ]
+            }
+        },
+        {
+            "table": "tt_content",
+            "uid": 1733,
+            "set": {},
+            "files": {
+                "assets": [
+                    {
+                        "source": "EXT:site_package/Resources/Private/ContentImages/blog/lib-blog-classico-23-eier-im-gras-de919c45.webp",
+                        "folder": "1:/blog-classico/featured/",
+                        "alternative": "Pastel Easter eggs in fresh grass.",
+                        "title": "",
+                        "description": ""
+                    },
+                    {
+                        "source": "EXT:site_package/Resources/Private/ContentImages/blog/lib-blog-classico-23-eier-im-gras-de919c45.webp",
+                        "folder": "1:/blog-classico/featured/",
+                        "alternative": "Pastel Easter eggs in fresh grass.",
+                        "title": "",
+                        "description": ""
+                    },
+                    {
+                        "source": "fileadmin/mcp/workspaces/ws-1/images/easter-eggs-grass-purple-jessica-fadel-2850e07e9e32685b.jpg",
+                        "folder": "1:/mcp/workspaces/ws-1/images/",
+                        "alternative": "Easter eggs lie in green grass next to purple blossoms.",
+                        "title": "",
+                        "description": "Photo by Jessica Fadel on Unsplash (https://unsplash.com/photos/easter-eggs-nestled-in-grass-with-purple-flowers-WdkW5UKuQ1Y), Unsplash License."
+                    }
+                ]
+            },
+            "_context": {
+                "language": 1,
+                "replaces": [
+                    "easter-eggs-grass-jessica-fadel-b627e75a533722ec.jpg",
+                    "easter-eggs-grass-purple-jessica-fadel-2850e07e9e32685b.jpg"
+                ]
+            }
+        },
+        {
+            "table": "tt_content",
+            "uid": 1737,
+            "set": {},
+            "files": {
+                "assets": [
+                    {
+                        "source": "EXT:site_package/Resources/Private/ContentImages/blog/lib-blog-classico-22-regen-terrasse-4eab9a21.webp",
+                        "folder": "1:/blog-classico/featured/",
+                        "alternative": "A family with children plays in the rain on a terrace.",
+                        "title": "",
+                        "description": ""
+                    },
+                    {
+                        "source": "EXT:site_package/Resources/Private/ContentImages/blog/lib-blog-classico-22-regen-terrasse-4eab9a21.webp",
+                        "folder": "1:/blog-classico/featured/",
+                        "alternative": "A family with children plays in the rain on a terrace.",
+                        "title": "",
+                        "description": ""
+                    }
+                ]
+            },
+            "_context": {
+                "language": 1,
+                "replaces": [
+                    "rain-child-yunus-tug-79849194f4a506ef.jpg"
+                ]
+            }
+        },
+        {
+            "table": "tt_content",
+            "uid": 1738,
+            "set": {},
+            "files": {
+                "assets": [
+                    {
+                        "source": "EXT:site_package/Resources/Private/ContentImages/blog/lib-blog-classico-23-eier-im-gras-de919c45.webp",
+                        "folder": "1:/blog-classico/featured/",
+                        "alternative": "Pastel Easter eggs in fresh grass.",
+                        "title": "",
+                        "description": ""
+                    },
+                    {
+                        "source": "EXT:site_package/Resources/Private/ContentImages/blog/lib-blog-classico-23-eier-im-gras-de919c45.webp",
+                        "folder": "1:/blog-classico/featured/",
+                        "alternative": "Pastel Easter eggs in fresh grass.",
+                        "title": "",
+                        "description": ""
+                    },
+                    {
+                        "source": "EXT:site_package/Resources/Private/ContentImages/blog/lib-blog-classico-25-osternester-cfb3495d.webp",
+                        "folder": "1:/blog-classico/featured/",
+                        "alternative": "A woven Easter nest with eggs on a mossy garden bench.",
+                        "title": "",
+                        "description": ""
+                    }
+                ]
+            },
+            "_context": {
+                "language": 1,
+                "replaces": [
+                    "easter-eggs-grass-jessica-fadel-b627e75a533722ec.jpg",
+                    "easter-nest-heather-newsom-1e60ceec0a7aeaca.jpg"
+                ]
+            }
+        },
+        {
+            "table": "tt_content",
+            "uid": 1739,
+            "set": {},
+            "files": {
+                "assets": [
+                    {
+                        "source": "EXT:site_package/Resources/Private/ContentImages/blog/lib-blog-classico-23-eier-im-gras-de919c45.webp",
+                        "folder": "1:/blog-classico/featured/",
+                        "alternative": "Pastel Easter eggs in fresh grass.",
+                        "title": "",
+                        "description": ""
+                    },
+                    {
+                        "source": "EXT:site_package/Resources/Private/ContentImages/blog/lib-blog-classico-23-eier-im-gras-de919c45.webp",
+                        "folder": "1:/blog-classico/featured/",
+                        "alternative": "Pastel Easter eggs in fresh grass.",
+                        "title": "",
+                        "description": ""
+                    }
+                ]
+            },
+            "_context": {
+                "language": 1,
+                "replaces": [
+                    "easter-eggs-grass-jessica-fadel-b627e75a533722ec.jpg"
+                ]
+            }
+        },
+        {
+            "table": "tt_content",
+            "uid": 1741,
+            "set": {},
+            "files": {
+                "assets": [
+                    {
+                        "source": "EXT:site_package/Resources/Private/ContentImages/blog/lib-blog-classico-24-schlichte-ostereier-842c3c5e.webp",
+                        "folder": "1:/blog-classico/featured/",
+                        "alternative": "A light table with a linen cloth and a bowl of simple Easter eggs.",
+                        "title": "",
+                        "description": ""
+                    },
+                    {
+                        "source": "EXT:site_package/Resources/Private/ContentImages/blog/lib-blog-classico-24-schlichte-ostereier-842c3c5e.webp",
+                        "folder": "1:/blog-classico/featured/",
+                        "alternative": "A light table with a linen cloth and a bowl of simple Easter eggs.",
+                        "title": "",
+                        "description": ""
+                    }
+                ]
+            },
+            "_context": {
+                "language": 1,
+                "replaces": [
+                    "easter-eggs-white-jonathan-castaneda-98770cadb8351d17.jpg"
+                ]
+            }
+        },
+        {
+            "table": "tt_content",
+            "uid": 1742,
+            "set": {},
+            "files": {
+                "assets": [
+                    {
+                        "source": "EXT:site_package/Resources/Private/ContentImages/blog/lib-blog-classico-24-schlichte-ostereier-842c3c5e.webp",
+                        "folder": "1:/blog-classico/featured/",
+                        "alternative": "A light table with a linen cloth and a bowl of simple Easter eggs.",
+                        "title": "",
+                        "description": ""
+                    },
+                    {
+                        "source": "EXT:site_package/Resources/Private/ContentImages/blog/lib-blog-classico-24-schlichte-ostereier-842c3c5e.webp",
+                        "folder": "1:/blog-classico/featured/",
+                        "alternative": "A light table with a linen cloth and a bowl of simple Easter eggs.",
+                        "title": "",
+                        "description": ""
+                    },
+                    {
+                        "source": "EXT:site_package/Resources/Private/ContentImages/blog/lib-blog-classico-93-osterbrunch-eabb4ff1.webp",
+                        "folder": "1:/blog-classico/featured/",
+                        "alternative": "An Easter brunch table with bread, eggs, jam and coffee, seen from above.",
+                        "title": "",
+                        "description": ""
+                    }
+                ]
+            },
+            "_context": {
+                "language": 1,
+                "replaces": [
+                    "easter-eggs-white-jonathan-castaneda-98770cadb8351d17.jpg",
+                    "eggs-with-flowers-anita-austvika-95d8f026bd34cb53.jpg"
+                ]
+            }
+        },
+        {
+            "table": "tt_content",
+            "uid": 1743,
+            "set": {},
+            "files": {
+                "assets": [
+                    {
+                        "source": "EXT:site_package/Resources/Private/ContentImages/blog/lib-blog-classico-27-weisse-kaninchen-0905ef75.webp",
+                        "folder": "1:/blog-classico/featured/",
+                        "alternative": "Two white rabbits rest on straw in soft daylight.",
+                        "title": "",
+                        "description": ""
+                    }
+                ]
+            },
+            "_context": {
+                "language": 1,
+                "replaces": [
+                    "white-rabbits-dmitry-rodionov-a3bc20d46744c375.jpg"
+                ]
+            }
+        },
+        {
+            "table": "tt_content",
+            "uid": 1744,
+            "set": {},
+            "files": {
+                "assets": [
+                    {
+                        "source": "EXT:site_package/Resources/Private/ContentImages/blog/lib-blog-classico-27-weisse-kaninchen-0905ef75.webp",
+                        "folder": "1:/blog-classico/featured/",
+                        "alternative": "Two white rabbits rest on straw in soft daylight.",
+                        "title": "",
+                        "description": ""
+                    },
+                    {
+                        "source": "EXT:site_package/Resources/Private/ContentImages/blog/lib-blog-classico-26-osterhase-8ccf4b3b.webp",
+                        "folder": "1:/blog-classico/featured/",
+                        "alternative": "A hare sits in a spring meadow at the edge of a field.",
+                        "title": "",
+                        "description": ""
+                    }
+                ]
+            },
+            "_context": {
+                "language": 1,
+                "replaces": [
+                    "children-bunny-ears-ahmet-kurt-bdcfcf5bcf203a32.jpg",
+                    "easter-bunny-glen-carrie-67ff238e7273b69d.jpg"
+                ]
+            }
+        },
+        {
+            "table": "tt_content",
+            "uid": 1745,
+            "set": {},
+            "files": {
+                "assets": [
+                    {
+                        "source": "fileadmin/mcp/workspaces/ws-1/images/easter-eggs-grass-olena-somak-cfc38eb8b1399488.jpg",
+                        "folder": "1:/mcp/workspaces/ws-1/images/",
+                        "alternative": "Easter eggs lie in green grass.",
+                        "title": "",
+                        "description": "Photo by Olena Somak_ua on Unsplash (https://unsplash.com/photos/a-bunch-of-eggs-that-are-in-the-grass-YpepqwvnEZY), Unsplash License."
+                    },
+                    {
+                        "source": "EXT:site_package/Resources/Private/ContentImages/blog/lib-blog-classico-24-schlichte-ostereier-842c3c5e.webp",
+                        "folder": "1:/blog-classico/featured/",
+                        "alternative": "A light table with a linen cloth and a bowl of simple Easter eggs.",
+                        "title": "",
+                        "description": ""
+                    }
+                ]
+            },
+            "_context": {
+                "language": 1,
+                "replaces": [
+                    "basket-colored-eggs-bermix-5f9e4d7e2b4940e0.jpg",
+                    "easter-eggs-grass-olena-somak-cfc38eb8b1399488.jpg"
+                ]
+            }
+        },
+        {
+            "table": "tt_content",
+            "uid": 1746,
+            "set": {},
+            "files": {
+                "assets": [
+                    {
+                        "source": "EXT:site_package/Resources/Private/ContentImages/blog/lib-blog-classico-27-weisse-kaninchen-0905ef75.webp",
+                        "folder": "1:/blog-classico/featured/",
+                        "alternative": "Two white rabbits rest on straw in soft daylight.",
+                        "title": "",
+                        "description": ""
+                    },
+                    {
+                        "source": "fileadmin/mcp/workspaces/ws-1/images/white-rabbit-grass-shahriar-b3dabbf30676ca40.jpg",
+                        "folder": "1:/mcp/workspaces/ws-1/images/",
+                        "alternative": "A white rabbit sits in green grass.",
+                        "title": "",
+                        "description": "Photo by Md Hasnat Shahriar Shanto on Unsplash (https://unsplash.com/photos/white-rabbit-on-green-grass-during-daytime-wpudNq2i5ts), Unsplash License."
+                    }
+                ]
+            },
+            "_context": {
+                "language": 1,
+                "replaces": [
+                    "white-rabbit-grass-shahriar-b3dabbf30676ca40.jpg",
+                    "white-rabbits-dmitry-rodionov-a3bc20d46744c375.jpg"
+                ]
+            }
+        },
+        {
+            "table": "tt_content",
+            "uid": 1747,
+            "set": {},
+            "files": {
+                "assets": [
+                    {
+                        "source": "EXT:site_package/Resources/Private/ContentImages/blog/lib-blog-classico-27-weisse-kaninchen-0905ef75.webp",
+                        "folder": "1:/blog-classico/featured/",
+                        "alternative": "Two white rabbits rest on straw in soft daylight.",
+                        "title": "",
+                        "description": ""
+                    },
+                    {
+                        "source": "EXT:site_package/Resources/Private/ContentImages/blog/lib-blog-classico-28-schokohasen-c4be8627.webp",
+                        "folder": "1:/blog-classico/featured/",
+                        "alternative": "Chocolate bunnies and small painted wooden figures on a light table.",
+                        "title": "",
+                        "description": ""
+                    }
+                ]
+            },
+            "_context": {
+                "language": 1,
+                "replaces": [
+                    "easter-bunny-glen-carrie-67ff238e7273b69d.jpg",
+                    "easter-display-tanya-barrow-a88fbe7abc93e5ab.jpg"
+                ]
+            }
+        },
+        {
+            "table": "tt_content",
+            "uid": 1748,
+            "set": {},
+            "files": {
+                "assets": [
+                    {
+                        "source": "EXT:site_package/Resources/Private/ContentImages/blog/lib-blog-classico-24-schlichte-ostereier-842c3c5e.webp",
+                        "folder": "1:/blog-classico/featured/",
+                        "alternative": "A light table with a linen cloth and a bowl of simple Easter eggs.",
+                        "title": "",
+                        "description": ""
+                    },
+                    {
+                        "source": "EXT:site_package/Resources/Private/ContentImages/blog/lib-blog-classico-25-osternester-cfb3495d.webp",
+                        "folder": "1:/blog-classico/featured/",
+                        "alternative": "A woven Easter nest with eggs on a mossy garden bench.",
+                        "title": "",
+                        "description": ""
+                    }
+                ]
+            },
+            "_context": {
+                "language": 1,
+                "replaces": [
+                    "easter-eggs-white-jonathan-castaneda-98770cadb8351d17.jpg",
+                    "floral-easter-egg-antonio-verdin-8de1f5dd895ce354.jpg"
+                ]
+            }
+        },
+        {
+            "table": "tt_content",
+            "uid": 1749,
+            "set": {},
+            "files": {
+                "assets": [
+                    {
+                        "source": "EXT:site_package/Resources/Private/ContentImages/blog/lib-blog-classico-27-weisse-kaninchen-0905ef75.webp",
+                        "folder": "1:/blog-classico/featured/",
+                        "alternative": "Two white rabbits rest on straw in soft daylight.",
+                        "title": "",
+                        "description": ""
+                    }
+                ]
+            },
+            "_context": {
+                "language": 1,
+                "replaces": [
+                    "easter-bunny-glen-carrie-67ff238e7273b69d.jpg"
+                ]
+            }
+        },
+        {
+            "table": "tt_content",
+            "uid": 1750,
+            "set": {},
+            "files": {
+                "assets": [
+                    {
+                        "source": "fileadmin/mcp/workspaces/ws-1/images/easter-eggs-grass-olena-somak-cfc38eb8b1399488.jpg",
+                        "folder": "1:/mcp/workspaces/ws-1/images/",
+                        "alternative": "Easter eggs lie in green grass.",
+                        "title": "",
+                        "description": "Photo by Olena Somak_ua on Unsplash (https://unsplash.com/photos/a-bunch-of-eggs-that-are-in-the-grass-YpepqwvnEZY), Unsplash License."
+                    },
+                    {
+                        "source": "fileadmin/mcp/workspaces/ws-1/images/easter-eggs-grass-olena-somak-cfc38eb8b1399488.jpg",
+                        "folder": "1:/mcp/workspaces/ws-1/images/",
+                        "alternative": "Easter eggs lie in green grass.",
+                        "title": "",
+                        "description": "Photo by Olena Somak_ua on Unsplash (https://unsplash.com/photos/a-bunch-of-eggs-that-are-in-the-grass-YpepqwvnEZY), Unsplash License."
+                    },
+                    {
+                        "source": "fileadmin/mcp/workspaces/ws-1/images/blue-basket-easter-eggs-aj-4b839ba124cc2dc6.jpg",
+                        "folder": "1:/mcp/workspaces/ws-1/images/",
+                        "alternative": "A blue basket is filled with colourful Easter eggs.",
+                        "title": "",
+                        "description": "Photo by AJ on Unsplash (https://unsplash.com/photos/a-blue-basket-filled-with-colorful-easter-eggs-m__Inszmols), Unsplash License."
+                    }
+                ]
+            },
+            "_context": {
+                "language": 1,
+                "replaces": [
+                    "blue-basket-easter-eggs-aj-4b839ba124cc2dc6.jpg",
+                    "easter-eggs-grass-olena-somak-cfc38eb8b1399488.jpg"
+                ]
+            }
+        },
+        {
+            "table": "tt_content",
+            "uid": 1751,
+            "set": {},
+            "files": {
+                "assets": [
+                    {
+                        "source": "EXT:site_package/Resources/Private/ContentImages/blog/lib-blog-classico-27-weisse-kaninchen-0905ef75.webp",
+                        "folder": "1:/blog-classico/featured/",
+                        "alternative": "Two white rabbits rest on straw in soft daylight.",
+                        "title": "",
+                        "description": ""
+                    },
+                    {
+                        "source": "EXT:site_package/Resources/Private/ContentImages/blog/lib-blog-classico-26-osterhase-8ccf4b3b.webp",
+                        "folder": "1:/blog-classico/featured/",
+                        "alternative": "A hare sits in a spring meadow at the edge of a field.",
+                        "title": "",
+                        "description": ""
+                    }
+                ]
+            },
+            "_context": {
+                "language": 1,
+                "replaces": [
+                    "white-rabbit-dmitry-rodionov-2-404562e662085754.jpg",
+                    "white-rabbits-dmitry-rodionov-a3bc20d46744c375.jpg"
+                ]
+            }
+        },
+        {
+            "table": "tt_content",
+            "uid": 1752,
+            "set": {},
+            "files": {
+                "assets": [
+                    {
+                        "source": "fileadmin/mcp/workspaces/ws-1/images/easter-eggs-grass-olena-somak-cfc38eb8b1399488.jpg",
+                        "folder": "1:/mcp/workspaces/ws-1/images/",
+                        "alternative": "Easter eggs lie in green grass.",
+                        "title": "",
+                        "description": "Photo by Olena Somak_ua on Unsplash (https://unsplash.com/photos/a-bunch-of-eggs-that-are-in-the-grass-YpepqwvnEZY), Unsplash License."
+                    },
+                    {
+                        "source": "fileadmin/mcp/workspaces/ws-1/images/easter-eggs-grass-olena-somak-cfc38eb8b1399488.jpg",
+                        "folder": "1:/mcp/workspaces/ws-1/images/",
+                        "alternative": "Easter eggs lie in green grass.",
+                        "title": "",
+                        "description": "Photo by Olena Somak_ua on Unsplash (https://unsplash.com/photos/a-bunch-of-eggs-that-are-in-the-grass-YpepqwvnEZY), Unsplash License."
+                    }
+                ]
+            },
+            "_context": {
+                "language": 1,
+                "replaces": [
+                    "easter-eggs-grass-olena-somak-cfc38eb8b1399488.jpg"
+                ]
+            }
+        },
+        {
+            "table": "tt_content",
+            "uid": 1753,
+            "set": {},
+            "files": {
+                "assets": [
+                    {
+                        "source": "EXT:site_package/Resources/Private/ContentImages/blog/lib-blog-classico-29-laemmer-wiesen-b0248aec.webp",
+                        "folder": "1:/blog-classico/featured/",
+                        "alternative": "Lambs in a green meadow, with blossoming fruit trees behind.",
+                        "title": "",
+                        "description": ""
+                    }
+                ]
+            },
+            "_context": {
+                "language": 1,
+                "replaces": [
+                    "lambs-field-erwin-bosman-8367202c3ea9ecbb.jpg"
+                ]
+            }
+        },
+        {
+            "table": "tt_content",
+            "uid": 1754,
+            "set": {},
+            "files": {
+                "assets": [
+                    {
+                        "source": "EXT:site_package/Resources/Private/ContentImages/blog/lib-blog-classico-31-fruehlingsregen-f6f26152.webp",
+                        "folder": "1:/blog-classico/featured/",
+                        "alternative": "Two people, seen from behind, walk hand in hand under an umbrella through the spring rain.",
+                        "title": "",
+                        "description": ""
+                    },
+                    {
+                        "source": "EXT:site_package/Resources/Private/ContentImages/blog/lib-blog-classico-22-regen-spaziergang-1e787ad6.webp",
+                        "folder": "1:/blog-classico/featured/",
+                        "alternative": "A family goes for a walk together in the rain.",
+                        "title": "",
+                        "description": ""
+                    }
+                ]
+            },
+            "_context": {
+                "language": 1,
+                "replaces": [
+                    "holding-hands-yunus-tug-fb9a21fe7cf0a521.jpg",
+                    "holding-small-child-yunus-tug-2-b006d06382e649b4.jpg"
+                ]
+            }
+        },
+        {
+            "table": "tt_content",
+            "uid": 1755,
+            "set": {},
+            "files": {
+                "assets": [
+                    {
+                        "source": "EXT:site_package/Resources/Private/ContentImages/blog/lib-blog-classico-30-osternachmittag-b3471027.webp",
+                        "folder": "1:/blog-classico/featured/",
+                        "alternative": "A young lamb lies in the grass of a spring pasture in the afternoon.",
+                        "title": "",
+                        "description": ""
+                    }
+                ]
+            },
+            "_context": {
+                "language": 1,
+                "replaces": [
+                    "sheep-lamb-veronica-white-6823d4a1a94c92dd.jpg"
+                ]
+            }
+        },
+        {
+            "table": "tt_content",
+            "uid": 1756,
+            "set": {},
+            "files": {
+                "assets": [
+                    {
+                        "source": "EXT:site_package/Resources/Private/ContentImages/blog/lib-blog-classico-29-laemmer-wiesen-b0248aec.webp",
+                        "folder": "1:/blog-classico/featured/",
+                        "alternative": "Lambs in a green meadow, with blossoming fruit trees behind.",
+                        "title": "",
+                        "description": ""
+                    },
+                    {
+                        "source": "EXT:site_package/Resources/Private/ContentImages/blog/lib-blog-classico-30-osternachmittag-b3471027.webp",
+                        "folder": "1:/blog-classico/featured/",
+                        "alternative": "A young lamb lies in the grass of a spring pasture in the afternoon.",
+                        "title": "",
+                        "description": ""
+                    }
+                ]
+            },
+            "_context": {
+                "language": 1,
+                "replaces": [
+                    "lamb-water-colin-white-03017f9b0b5be8f2.jpg",
+                    "lambs-field-erwin-bosman-8367202c3ea9ecbb.jpg"
+                ]
+            }
+        },
+        {
+            "table": "tt_content",
+            "uid": 1757,
+            "set": {},
+            "files": {
+                "assets": [
+                    {
+                        "source": "EXT:site_package/Resources/Private/ContentImages/blog/lib-blog-classico-25-osternester-cfb3495d.webp",
+                        "folder": "1:/blog-classico/featured/",
+                        "alternative": "A woven Easter nest with eggs on a mossy garden bench.",
+                        "title": "",
+                        "description": ""
+                    },
+                    {
+                        "source": "EXT:site_package/Resources/Private/ContentImages/blog/lib-blog-classico-28-schokohasen-c4be8627.webp",
+                        "folder": "1:/blog-classico/featured/",
+                        "alternative": "Chocolate bunnies and small painted wooden figures on a light table.",
+                        "title": "",
+                        "description": ""
+                    }
+                ]
+            },
+            "_context": {
+                "language": 1,
+                "replaces": [
+                    "chocolate-bunny-kirsten-frank-bab89a7809a95910.jpg",
+                    "easter-bunny-eggs-snapmaker-220e2d2e5ed3d566.jpg"
+                ]
+            }
+        },
+        {
+            "table": "tt_content",
+            "uid": 1758,
+            "set": {},
+            "files": {
+                "assets": [
+                    {
+                        "source": "EXT:site_package/Resources/Private/ContentImages/blog/lib-blog-classico-31-fruehlingsregen-f6f26152.webp",
+                        "folder": "1:/blog-classico/featured/",
+                        "alternative": "Two people, seen from behind, walk hand in hand under an umbrella through the spring rain.",
+                        "title": "",
+                        "description": ""
+                    }
+                ]
+            },
+            "_context": {
+                "language": 1,
+                "replaces": [
+                    "holding-hands-yunus-tug-fb9a21fe7cf0a521.jpg"
+                ]
+            }
+        },
+        {
+            "table": "tt_content",
+            "uid": 1759,
+            "set": {},
+            "files": {
+                "assets": [
+                    {
+                        "source": "EXT:site_package/Resources/Private/ContentImages/blog/lib-blog-classico-25-osternester-cfb3495d.webp",
+                        "folder": "1:/blog-classico/featured/",
+                        "alternative": "A woven Easter nest with eggs on a mossy garden bench.",
+                        "title": "",
+                        "description": ""
+                    }
+                ]
+            },
+            "_context": {
+                "language": 1,
+                "replaces": [
+                    "easter-bunny-eggs-snapmaker-220e2d2e5ed3d566.jpg"
+                ]
+            }
+        },
+        {
+            "table": "tt_content",
+            "uid": 1760,
+            "set": {},
+            "files": {
+                "assets": [
+                    {
+                        "source": "EXT:site_package/Resources/Private/ContentImages/blog/lib-blog-classico-30-osternachmittag-b3471027.webp",
+                        "folder": "1:/blog-classico/featured/",
+                        "alternative": "A young lamb lies in the grass of a spring pasture in the afternoon.",
+                        "title": "",
+                        "description": ""
+                    }
+                ]
+            },
+            "_context": {
+                "language": 1,
+                "replaces": [
+                    "sheep-lamb-veronica-white-6823d4a1a94c92dd.jpg"
+                ]
+            }
+        },
+        {
+            "table": "tt_content",
+            "uid": 1761,
+            "set": {},
+            "files": {
+                "assets": [
+                    {
+                        "source": "EXT:site_package/Resources/Private/ContentImages/blog/lib-blog-classico-30-osternachmittag-b3471027.webp",
+                        "folder": "1:/blog-classico/featured/",
+                        "alternative": "A young lamb lies in the grass of a spring pasture in the afternoon.",
+                        "title": "",
+                        "description": ""
+                    },
+                    {
+                        "source": "EXT:site_package/Resources/Private/ContentImages/blog/lib-blog-classico-29-laemmer-wiesen-b0248aec.webp",
+                        "folder": "1:/blog-classico/featured/",
+                        "alternative": "Lambs in a green meadow, with blossoming fruit trees behind.",
+                        "title": "",
+                        "description": ""
+                    }
+                ]
+            },
+            "_context": {
+                "language": 1,
+                "replaces": [
+                    "sheep-green-field-jim-0526a89625c739b6.jpg",
+                    "sheep-lamb-veronica-white-6823d4a1a94c92dd.jpg"
+                ]
+            }
+        },
+        {
+            "table": "tt_content",
+            "uid": 1762,
+            "set": {},
+            "files": {
+                "assets": [
+                    {
+                        "source": "EXT:site_package/Resources/Private/ContentImages/blog/lib-blog-classico-25-osternester-cfb3495d.webp",
+                        "folder": "1:/blog-classico/featured/",
+                        "alternative": "A woven Easter nest with eggs on a mossy garden bench.",
+                        "title": "",
+                        "description": ""
+                    },
+                    {
+                        "source": "EXT:site_package/Resources/Private/ContentImages/blog/lib-blog-classico-93-osterbrunch-eabb4ff1.webp",
+                        "folder": "1:/blog-classico/featured/",
+                        "alternative": "An Easter brunch table with bread, eggs, jam and coffee, seen from above.",
+                        "title": "",
+                        "description": ""
+                    }
+                ]
+            },
+            "_context": {
+                "language": 1,
+                "replaces": [
+                    "chocolate-bunny-daisies-joanna-0fc47c5fbd48f413.jpg",
+                    "easter-bunny-eggs-snapmaker-220e2d2e5ed3d566.jpg"
+                ]
+            }
+        },
+        {
+            "table": "tt_content",
+            "uid": 1763,
+            "set": {},
+            "files": {
+                "assets": [
+                    {
+                        "source": "EXT:site_package/Resources/Private/ContentImages/blog/lib-blog-classico-31-fruehlingsregen-f6f26152.webp",
+                        "folder": "1:/blog-classico/featured/",
+                        "alternative": "Two people, seen from behind, walk hand in hand under an umbrella through the spring rain.",
+                        "title": "",
+                        "description": ""
+                    },
+                    {
+                        "source": "EXT:site_package/Resources/Private/ContentImages/blog/lib-blog-classico-31-fruehlingsregen-f6f26152.webp",
+                        "folder": "1:/blog-classico/featured/",
+                        "alternative": "Two people, seen from behind, walk hand in hand under an umbrella through the spring rain.",
+                        "title": "",
+                        "description": ""
+                    }
+                ]
+            },
+            "_context": {
+                "language": 1,
+                "replaces": [
+                    "holding-hands-yunus-tug-fb9a21fe7cf0a521.jpg"
+                ]
+            }
+        },
+        {
+            "table": "tt_content",
+            "uid": 1764,
+            "set": {},
+            "files": {
+                "assets": [
+                    {
+                        "source": "EXT:site_package/Resources/Private/ContentImages/blog/lib-blog-classico-29-laemmer-wiesen-b0248aec.webp",
+                        "folder": "1:/blog-classico/featured/",
+                        "alternative": "Lambs in a green meadow, with blossoming fruit trees behind.",
+                        "title": "",
+                        "description": ""
+                    },
+                    {
+                        "source": "EXT:site_package/Resources/Private/ContentImages/blog/lib-blog-classico-29-laemmer-wiesen-b0248aec.webp",
+                        "folder": "1:/blog-classico/featured/",
+                        "alternative": "Lambs in a green meadow, with blossoming fruit trees behind.",
+                        "title": "",
+                        "description": ""
+                    }
+                ]
+            },
+            "_context": {
+                "language": 1,
+                "replaces": [
+                    "lambs-field-erwin-bosman-8367202c3ea9ecbb.jpg",
+                    "two-lambs-sjoukje-bos-980c096fa049861a.jpg"
+                ]
+            }
+        },
+        {
+            "table": "tt_content",
+            "uid": 1776,
+            "set": {},
+            "files": {
+                "image": [
+                    {
+                        "source": "fileadmin/mcp/workspaces/ws-1/images/easter-egg-unsplash-c0604bae7fd185a2.jpg",
+                        "folder": "1:/mcp/workspaces/ws-1/images/",
+                        "alternative": "A hand-painted Easter egg with a smiling face lies on a wire rack.",
+                        "title": "Easter egg on a rack (Unsplash)",
+                        "description": "Photo by Eric Heininger on Unsplash (https://unsplash.com/photos/easter-egg-on-rack-zHe9LUVH1aY), Unsplash License."
+                    }
+                ]
+            },
+            "_context": {
+                "language": 1,
+                "replaces": [
+                    "easter-egg-unsplash-c0604bae7fd185a2.jpg"
+                ]
+            }
+        },
+        {
+            "table": "tt_content",
+            "uid": 1820,
+            "set": {},
+            "files": {
+                "assets": [
+                    {
+                        "source": "fileadmin/mcp/workspaces/ws-1/photo-1436076863939-06870fe779c2-d1c357db007d6d0e.jpg",
+                        "folder": "1:/mcp/workspaces/ws-1/",
+                        "alternative": "Two hands clink beer bottles over a meadow at sunset.",
+                        "title": "Cheers in the beer garden",
+                        "description": "Photo by Wil Stewart on Unsplash (https://unsplash.com/photos/photography-of-person-holding-glass-bottles-during-sunset-UErWoQEoMrc), Unsplash License."
+                    }
+                ]
+            },
+            "_context": {
+                "language": 1,
+                "replaces": [
+                    "photo-1436076863939-06870fe779c2-d1c357db007d6d0e.jpg"
+                ]
+            }
+        },
+        {
+            "table": "tt_content",
+            "uid": 1821,
+            "set": {},
+            "files": {
+                "assets": [
+                    {
+                        "source": "EXT:desiderio/Resources/Public/Styleguide/Library/lib-editorial-notes-79c619d6.webp",
+                        "folder": "1:/desiderio-element-library/",
+                        "alternative": "Hands writing in a notebook beside a laptop and a coffee cup.",
+                        "title": "",
+                        "description": ""
+                    }
+                ]
+            },
+            "_context": {
+                "language": 1,
+                "replaces": [
+                    "photo-1517694712202-14dd9538aa97-fe6f82706217d41f.jpg"
+                ]
+            }
+        },
+        {
+            "table": "tx_news_domain_model_news",
+            "uid": 549,
+            "set": {},
+            "files": {
+                "fal_media": [
+                    {
+                        "source": "EXT:site_package/Resources/Private/ContentImages/blog/lib-blog-classico-23-eier-im-gras-de919c45.webp",
+                        "folder": "1:/blog-classico/featured/",
+                        "alternative": "鲜嫩草地上的粉彩复活节彩蛋。",
+                        "title": "",
+                        "description": ""
+                    }
+                ]
+            },
+            "_context": {
+                "language": 2,
+                "replaces": [
+                    "easter-eggs-01-8f3a1ada35cb1ae3.jpg"
+                ]
+            }
+        },
+        {
+            "table": "tx_news_domain_model_news",
+            "uid": 550,
+            "set": {},
+            "files": {
+                "fal_media": [
+                    {
+                        "source": "fileadmin/mcp/workspaces/ws-1/news/easter-eggs-02-1fbbf68da7af8a4e.jpg",
+                        "folder": "1:/mcp/workspaces/ws-1/news/",
+                        "alternative": "粉彩色的复活节彩蛋散落在绿草中。",
+                        "title": "",
+                        "description": "照片：Olena Somak_ua，Unsplash（https://unsplash.com/photos/a-bunch-of-eggs-that-are-in-the-grass-YpepqwvnEZY），Unsplash 许可。"
+                    }
+                ]
+            },
+            "_context": {
+                "language": 2,
+                "replaces": [
+                    "easter-eggs-02-1fbbf68da7af8a4e.jpg"
+                ]
+            }
+        },
+        {
+            "table": "tx_news_domain_model_news",
+            "uid": 551,
+            "set": {},
+            "files": {
+                "fal_media": [
+                    {
+                        "source": "EXT:site_package/Resources/Private/ContentImages/blog/lib-blog-classico-24-schlichte-ostereier-842c3c5e.webp",
+                        "folder": "1:/blog-classico/featured/",
+                        "alternative": "铺着亚麻桌布的浅色桌子上放着一碗朴素的复活节彩蛋。",
+                        "title": "",
+                        "description": ""
+                    }
+                ]
+            },
+            "_context": {
+                "language": 2,
+                "replaces": [
+                    "easter-eggs-03-4a82f87cc9e2d1d8.jpg"
+                ]
+            }
+        },
+        {
+            "table": "tx_news_domain_model_news",
+            "uid": 552,
+            "set": {},
+            "files": {
+                "fal_media": [
+                    {
+                        "source": "EXT:site_package/Resources/Private/ContentImages/blog/lib-blog-classico-25-osternester-cfb3495d.webp",
+                        "folder": "1:/blog-classico/featured/",
+                        "alternative": "长满苔藓的花园长椅上放着一个装着彩蛋的编织复活节巢。",
+                        "title": "",
+                        "description": ""
+                    }
+                ]
+            },
+            "_context": {
+                "language": 2,
+                "replaces": [
+                    "easter-eggs-04-29165839580c154f.jpg"
+                ]
+            }
+        },
+        {
+            "table": "tx_news_domain_model_news",
+            "uid": 553,
+            "set": {},
+            "files": {
+                "fal_media": [
+                    {
+                        "source": "EXT:site_package/Resources/Private/ContentImages/blog/lib-blog-classico-93-osterbrunch-eabb4ff1.webp",
+                        "folder": "1:/blog-classico/featured/",
+                        "alternative": "俯瞰复活节早午餐餐桌，上面有面包、鸡蛋、果酱和咖啡。",
+                        "title": "",
+                        "description": ""
+                    }
+                ]
+            },
+            "_context": {
+                "language": 2,
+                "replaces": [
+                    "easter-eggs-05-beb9819afc221945.jpg"
+                ]
+            }
+        },
+        {
+            "table": "tx_news_domain_model_news",
+            "uid": 554,
+            "set": {},
+            "files": {
+                "fal_media": [
+                    {
+                        "source": "EXT:site_package/Resources/Private/ContentImages/blog/lib-blog-classico-22-osterwetter-af5e461d.webp",
+                        "folder": "1:/blog-classico/featured/",
+                        "alternative": "清晨的阳光洒在宁静的春日花园里，石阶上放着几枚复活节彩蛋。",
+                        "title": "",
+                        "description": ""
+                    }
+                ]
+            },
+            "_context": {
+                "language": 2,
+                "replaces": [
+                    "easter-eggs-06-5e43922e615fb44f.jpg"
+                ]
+            }
+        },
+        {
+            "table": "tx_news_domain_model_news",
+            "uid": 555,
+            "set": {},
+            "files": {
+                "fal_media": [
+                    {
+                        "source": "EXT:site_package/Resources/Private/ContentImages/blog/lib-blog-classico-23-eier-im-gras-de919c45.webp",
+                        "folder": "1:/blog-classico/featured/",
+                        "alternative": "鲜嫩草地上的粉彩复活节彩蛋。",
+                        "title": "",
+                        "description": ""
+                    }
+                ]
+            },
+            "_context": {
+                "language": 2,
+                "replaces": [
+                    "easter-eggs-07-61ca7bb63c0b5275.jpg"
+                ]
+            }
+        },
+        {
+            "table": "tx_news_domain_model_news",
+            "uid": 556,
+            "set": {},
+            "files": {
+                "fal_media": [
+                    {
+                        "source": "EXT:site_package/Resources/Private/ContentImages/blog/lib-blog-classico-28-schokohasen-c4be8627.webp",
+                        "folder": "1:/blog-classico/featured/",
+                        "alternative": "浅色桌面上摆着巧克力兔和小巧的彩绘木偶。",
+                        "title": "",
+                        "description": ""
+                    }
+                ]
+            },
+            "_context": {
+                "language": 2,
+                "replaces": [
+                    "easter-eggs-08-83f0f5d2455d54d7.jpg"
+                ]
+            }
+        },
+        {
+            "table": "tx_news_domain_model_news",
+            "uid": 557,
+            "set": {},
+            "files": {
+                "fal_media": [
+                    {
+                        "source": "EXT:site_package/Resources/Private/ContentImages/blog/lib-blog-classico-24-schlichte-ostereier-842c3c5e.webp",
+                        "folder": "1:/blog-classico/featured/",
+                        "alternative": "铺着亚麻桌布的浅色桌子上放着一碗朴素的复活节彩蛋。",
+                        "title": "",
+                        "description": ""
+                    }
+                ]
+            },
+            "_context": {
+                "language": 2,
+                "replaces": [
+                    "easter-eggs-09-c4903308e990a5d8.jpg"
+                ]
+            }
+        },
+        {
+            "table": "tx_news_domain_model_news",
+            "uid": 558,
+            "set": {},
+            "files": {
+                "fal_media": [
+                    {
+                        "source": "EXT:site_package/Resources/Private/ContentImages/blog/lib-blog-classico-25-osternester-cfb3495d.webp",
+                        "folder": "1:/blog-classico/featured/",
+                        "alternative": "长满苔藓的花园长椅上放着一个装着彩蛋的编织复活节巢。",
+                        "title": "",
+                        "description": ""
+                    }
+                ]
+            },
+            "_context": {
+                "language": 2,
+                "replaces": [
+                    "easter-eggs-10-b8b40f96bd70edce.jpg"
+                ]
+            }
+        },
+        {
+            "table": "tx_news_domain_model_news",
+            "uid": 559,
+            "set": {},
+            "files": {
+                "fal_media": [
+                    {
+                        "source": "EXT:site_package/Resources/Private/ContentImages/blog/lib-blog-classico-23-eier-im-gras-de919c45.webp",
+                        "folder": "1:/blog-classico/featured/",
+                        "alternative": "鲜嫩草地上的粉彩复活节彩蛋。",
+                        "title": "",
+                        "description": ""
+                    }
+                ]
+            },
+            "_context": {
+                "language": 2,
+                "replaces": [
+                    "easter-eggs-01-8f3a1ada35cb1ae3.jpg"
+                ]
+            }
+        },
+        {
+            "table": "tx_news_domain_model_news",
+            "uid": 560,
+            "set": {},
+            "files": {
+                "fal_media": [
+                    {
+                        "source": "fileadmin/mcp/workspaces/ws-1/news/easter-eggs-02-1fbbf68da7af8a4e.jpg",
+                        "folder": "1:/mcp/workspaces/ws-1/news/",
+                        "alternative": "粉彩色的复活节彩蛋散落在绿草中。",
+                        "title": "",
+                        "description": "照片：Olena Somak_ua，Unsplash（https://unsplash.com/photos/a-bunch-of-eggs-that-are-in-the-grass-YpepqwvnEZY），Unsplash 许可。"
+                    }
+                ]
+            },
+            "_context": {
+                "language": 2,
+                "replaces": [
+                    "easter-eggs-02-1fbbf68da7af8a4e.jpg"
+                ]
+            }
+        },
+        {
+            "table": "tx_news_domain_model_news",
+            "uid": 561,
+            "set": {},
+            "files": {
+                "fal_media": [
+                    {
+                        "source": "EXT:site_package/Resources/Private/ContentImages/blog/lib-blog-classico-24-schlichte-ostereier-842c3c5e.webp",
+                        "folder": "1:/blog-classico/featured/",
+                        "alternative": "铺着亚麻桌布的浅色桌子上放着一碗朴素的复活节彩蛋。",
+                        "title": "",
+                        "description": ""
+                    }
+                ]
+            },
+            "_context": {
+                "language": 2,
+                "replaces": [
+                    "easter-eggs-03-4a82f87cc9e2d1d8.jpg"
+                ]
+            }
+        },
+        {
+            "table": "tx_news_domain_model_news",
+            "uid": 562,
+            "set": {},
+            "files": {
+                "fal_media": [
+                    {
+                        "source": "EXT:site_package/Resources/Private/ContentImages/blog/lib-blog-classico-25-osternester-cfb3495d.webp",
+                        "folder": "1:/blog-classico/featured/",
+                        "alternative": "长满苔藓的花园长椅上放着一个装着彩蛋的编织复活节巢。",
+                        "title": "",
+                        "description": ""
+                    }
+                ]
+            },
+            "_context": {
+                "language": 2,
+                "replaces": [
+                    "easter-eggs-04-29165839580c154f.jpg"
+                ]
+            }
+        },
+        {
+            "table": "tx_news_domain_model_news",
+            "uid": 563,
+            "set": {},
+            "files": {
+                "fal_media": [
+                    {
+                        "source": "EXT:site_package/Resources/Private/ContentImages/blog/lib-blog-classico-93-osterbrunch-eabb4ff1.webp",
+                        "folder": "1:/blog-classico/featured/",
+                        "alternative": "俯瞰复活节早午餐餐桌，上面有面包、鸡蛋、果酱和咖啡。",
+                        "title": "",
+                        "description": ""
+                    }
+                ]
+            },
+            "_context": {
+                "language": 2,
+                "replaces": [
+                    "easter-eggs-05-beb9819afc221945.jpg"
+                ]
+            }
+        },
+        {
+            "table": "tx_news_domain_model_news",
+            "uid": 564,
+            "set": {},
+            "files": {
+                "fal_media": [
+                    {
+                        "source": "EXT:site_package/Resources/Private/ContentImages/blog/lib-blog-classico-22-osterwetter-af5e461d.webp",
+                        "folder": "1:/blog-classico/featured/",
+                        "alternative": "清晨的阳光洒在宁静的春日花园里，石阶上放着几枚复活节彩蛋。",
+                        "title": "",
+                        "description": ""
+                    }
+                ]
+            },
+            "_context": {
+                "language": 2,
+                "replaces": [
+                    "easter-eggs-06-5e43922e615fb44f.jpg"
+                ]
+            }
+        },
+        {
+            "table": "tx_news_domain_model_news",
+            "uid": 565,
+            "set": {},
+            "files": {
+                "fal_media": [
+                    {
+                        "source": "EXT:site_package/Resources/Private/ContentImages/blog/lib-blog-classico-23-eier-im-gras-de919c45.webp",
+                        "folder": "1:/blog-classico/featured/",
+                        "alternative": "鲜嫩草地上的粉彩复活节彩蛋。",
+                        "title": "",
+                        "description": ""
+                    }
+                ]
+            },
+            "_context": {
+                "language": 2,
+                "replaces": [
+                    "easter-eggs-07-61ca7bb63c0b5275.jpg"
+                ]
+            }
+        },
+        {
+            "table": "tx_news_domain_model_news",
+            "uid": 566,
+            "set": {},
+            "files": {
+                "fal_media": [
+                    {
+                        "source": "EXT:site_package/Resources/Private/ContentImages/blog/lib-blog-classico-28-schokohasen-c4be8627.webp",
+                        "folder": "1:/blog-classico/featured/",
+                        "alternative": "浅色桌面上摆着巧克力兔和小巧的彩绘木偶。",
+                        "title": "",
+                        "description": ""
+                    }
+                ]
+            },
+            "_context": {
+                "language": 2,
+                "replaces": [
+                    "easter-eggs-08-83f0f5d2455d54d7.jpg"
+                ]
+            }
+        },
+        {
+            "table": "tx_news_domain_model_news",
+            "uid": 567,
+            "set": {},
+            "files": {
+                "fal_media": [
+                    {
+                        "source": "EXT:site_package/Resources/Private/ContentImages/blog/lib-blog-classico-24-schlichte-ostereier-842c3c5e.webp",
+                        "folder": "1:/blog-classico/featured/",
+                        "alternative": "铺着亚麻桌布的浅色桌子上放着一碗朴素的复活节彩蛋。",
+                        "title": "",
+                        "description": ""
+                    }
+                ]
+            },
+            "_context": {
+                "language": 2,
+                "replaces": [
+                    "easter-eggs-09-c4903308e990a5d8.jpg"
+                ]
+            }
+        },
+        {
+            "table": "tx_news_domain_model_news",
+            "uid": 568,
+            "set": {},
+            "files": {
+                "fal_media": [
+                    {
+                        "source": "EXT:site_package/Resources/Private/ContentImages/blog/lib-blog-classico-25-osternester-cfb3495d.webp",
+                        "folder": "1:/blog-classico/featured/",
+                        "alternative": "长满苔藓的花园长椅上放着一个装着彩蛋的编织复活节巢。",
+                        "title": "",
+                        "description": ""
+                    }
+                ]
+            },
+            "_context": {
+                "language": 2,
+                "replaces": [
+                    "easter-eggs-10-b8b40f96bd70edce.jpg"
+                ]
+            }
+        },
+        {
+            "table": "tx_news_domain_model_news",
+            "uid": 1430,
+            "set": {},
+            "files": {
+                "fal_media": [
+                    {
+                        "source": "EXT:site_package/Resources/Private/ContentImages/blog/lib-blog-classico-23-eier-im-gras-de919c45.webp",
+                        "folder": "1:/blog-classico/featured/",
+                        "alternative": "Pastel Easter eggs in fresh grass.",
+                        "title": "",
+                        "description": ""
+                    }
+                ]
+            },
+            "_context": {
+                "language": 1,
+                "replaces": [
+                    "easter-eggs-01-8f3a1ada35cb1ae3.jpg"
+                ]
+            }
+        },
+        {
+            "table": "tx_news_domain_model_news",
+            "uid": 1431,
+            "set": {},
+            "files": {
+                "fal_media": [
+                    {
+                        "source": "fileadmin/mcp/workspaces/ws-1/news/easter-eggs-02-1fbbf68da7af8a4e.jpg",
+                        "folder": "1:/mcp/workspaces/ws-1/news/",
+                        "alternative": "Pastel Easter eggs are scattered in green grass.",
+                        "title": "",
+                        "description": "Photo by Olena Somak_ua on Unsplash (https://unsplash.com/photos/a-bunch-of-eggs-that-are-in-the-grass-YpepqwvnEZY), Unsplash License."
+                    }
+                ]
+            },
+            "_context": {
+                "language": 1,
+                "replaces": [
+                    "easter-eggs-02-1fbbf68da7af8a4e.jpg"
+                ]
+            }
+        },
+        {
+            "table": "tx_news_domain_model_news",
+            "uid": 1432,
+            "set": {},
+            "files": {
+                "fal_media": [
+                    {
+                        "source": "EXT:site_package/Resources/Private/ContentImages/blog/lib-blog-classico-24-schlichte-ostereier-842c3c5e.webp",
+                        "folder": "1:/blog-classico/featured/",
+                        "alternative": "A light table with a linen cloth and a bowl of simple Easter eggs.",
+                        "title": "",
+                        "description": ""
+                    }
+                ]
+            },
+            "_context": {
+                "language": 1,
+                "replaces": [
+                    "easter-eggs-03-4a82f87cc9e2d1d8.jpg"
+                ]
+            }
+        },
+        {
+            "table": "tx_news_domain_model_news",
+            "uid": 1433,
+            "set": {},
+            "files": {
+                "fal_media": [
+                    {
+                        "source": "EXT:site_package/Resources/Private/ContentImages/blog/lib-blog-classico-25-osternester-cfb3495d.webp",
+                        "folder": "1:/blog-classico/featured/",
+                        "alternative": "A woven Easter nest with eggs on a mossy garden bench.",
+                        "title": "",
+                        "description": ""
+                    }
+                ]
+            },
+            "_context": {
+                "language": 1,
+                "replaces": [
+                    "easter-eggs-04-29165839580c154f.jpg"
+                ]
+            }
+        },
+        {
+            "table": "tx_news_domain_model_news",
+            "uid": 1434,
+            "set": {},
+            "files": {
+                "fal_media": [
+                    {
+                        "source": "EXT:site_package/Resources/Private/ContentImages/blog/lib-blog-classico-93-osterbrunch-eabb4ff1.webp",
+                        "folder": "1:/blog-classico/featured/",
+                        "alternative": "An Easter brunch table with bread, eggs, jam and coffee, seen from above.",
+                        "title": "",
+                        "description": ""
+                    }
+                ]
+            },
+            "_context": {
+                "language": 1,
+                "replaces": [
+                    "easter-eggs-05-beb9819afc221945.jpg"
+                ]
+            }
+        },
+        {
+            "table": "tx_news_domain_model_news",
+            "uid": 1435,
+            "set": {},
+            "files": {
+                "fal_media": [
+                    {
+                        "source": "EXT:site_package/Resources/Private/ContentImages/blog/lib-blog-classico-22-osterwetter-af5e461d.webp",
+                        "folder": "1:/blog-classico/featured/",
+                        "alternative": "Morning light over a quiet spring garden, with a few Easter eggs on a stone step.",
+                        "title": "",
+                        "description": ""
+                    }
+                ]
+            },
+            "_context": {
+                "language": 1,
+                "replaces": [
+                    "easter-eggs-06-5e43922e615fb44f.jpg"
+                ]
+            }
+        },
+        {
+            "table": "tx_news_domain_model_news",
+            "uid": 1436,
+            "set": {},
+            "files": {
+                "fal_media": [
+                    {
+                        "source": "EXT:site_package/Resources/Private/ContentImages/blog/lib-blog-classico-23-eier-im-gras-de919c45.webp",
+                        "folder": "1:/blog-classico/featured/",
+                        "alternative": "Pastel Easter eggs in fresh grass.",
+                        "title": "",
+                        "description": ""
+                    }
+                ]
+            },
+            "_context": {
+                "language": 1,
+                "replaces": [
+                    "easter-eggs-07-61ca7bb63c0b5275.jpg"
+                ]
+            }
+        },
+        {
+            "table": "tx_news_domain_model_news",
+            "uid": 1437,
+            "set": {},
+            "files": {
+                "fal_media": [
+                    {
+                        "source": "EXT:site_package/Resources/Private/ContentImages/blog/lib-blog-classico-28-schokohasen-c4be8627.webp",
+                        "folder": "1:/blog-classico/featured/",
+                        "alternative": "Chocolate bunnies and small painted wooden figures on a light table.",
+                        "title": "",
+                        "description": ""
+                    }
+                ]
+            },
+            "_context": {
+                "language": 1,
+                "replaces": [
+                    "easter-eggs-08-83f0f5d2455d54d7.jpg"
+                ]
+            }
+        },
+        {
+            "table": "tx_news_domain_model_news",
+            "uid": 1438,
+            "set": {},
+            "files": {
+                "fal_media": [
+                    {
+                        "source": "EXT:site_package/Resources/Private/ContentImages/blog/lib-blog-classico-24-schlichte-ostereier-842c3c5e.webp",
+                        "folder": "1:/blog-classico/featured/",
+                        "alternative": "A light table with a linen cloth and a bowl of simple Easter eggs.",
+                        "title": "",
+                        "description": ""
+                    }
+                ]
+            },
+            "_context": {
+                "language": 1,
+                "replaces": [
+                    "easter-eggs-09-c4903308e990a5d8.jpg"
+                ]
+            }
+        },
+        {
+            "table": "tx_news_domain_model_news",
+            "uid": 1439,
+            "set": {},
+            "files": {
+                "fal_media": [
+                    {
+                        "source": "EXT:site_package/Resources/Private/ContentImages/blog/lib-blog-classico-25-osternester-cfb3495d.webp",
+                        "folder": "1:/blog-classico/featured/",
+                        "alternative": "A woven Easter nest with eggs on a mossy garden bench.",
+                        "title": "",
+                        "description": ""
+                    }
+                ]
+            },
+            "_context": {
+                "language": 1,
+                "replaces": [
+                    "easter-eggs-10-b8b40f96bd70edce.jpg"
+                ]
+            }
+        },
+        {
+            "table": "tx_news_domain_model_news",
+            "uid": 1440,
+            "set": {},
+            "files": {
+                "fal_media": [
+                    {
+                        "source": "EXT:site_package/Resources/Private/ContentImages/blog/lib-blog-classico-23-eier-im-gras-de919c45.webp",
+                        "folder": "1:/blog-classico/featured/",
+                        "alternative": "Pastel Easter eggs in fresh grass.",
+                        "title": "",
+                        "description": ""
+                    }
+                ]
+            },
+            "_context": {
+                "language": 1,
+                "replaces": [
+                    "easter-eggs-01-8f3a1ada35cb1ae3.jpg"
+                ]
+            }
+        },
+        {
+            "table": "tx_news_domain_model_news",
+            "uid": 1441,
+            "set": {},
+            "files": {
+                "fal_media": [
+                    {
+                        "source": "fileadmin/mcp/workspaces/ws-1/news/easter-eggs-02-1fbbf68da7af8a4e.jpg",
+                        "folder": "1:/mcp/workspaces/ws-1/news/",
+                        "alternative": "Pastel Easter eggs are scattered in green grass.",
+                        "title": "",
+                        "description": "Photo by Olena Somak_ua on Unsplash (https://unsplash.com/photos/a-bunch-of-eggs-that-are-in-the-grass-YpepqwvnEZY), Unsplash License."
+                    }
+                ]
+            },
+            "_context": {
+                "language": 1,
+                "replaces": [
+                    "easter-eggs-02-1fbbf68da7af8a4e.jpg"
+                ]
+            }
+        },
+        {
+            "table": "tx_news_domain_model_news",
+            "uid": 1442,
+            "set": {},
+            "files": {
+                "fal_media": [
+                    {
+                        "source": "EXT:site_package/Resources/Private/ContentImages/blog/lib-blog-classico-24-schlichte-ostereier-842c3c5e.webp",
+                        "folder": "1:/blog-classico/featured/",
+                        "alternative": "A light table with a linen cloth and a bowl of simple Easter eggs.",
+                        "title": "",
+                        "description": ""
+                    }
+                ]
+            },
+            "_context": {
+                "language": 1,
+                "replaces": [
+                    "easter-eggs-03-4a82f87cc9e2d1d8.jpg"
+                ]
+            }
+        },
+        {
+            "table": "tx_news_domain_model_news",
+            "uid": 1443,
+            "set": {},
+            "files": {
+                "fal_media": [
+                    {
+                        "source": "EXT:site_package/Resources/Private/ContentImages/blog/lib-blog-classico-25-osternester-cfb3495d.webp",
+                        "folder": "1:/blog-classico/featured/",
+                        "alternative": "A woven Easter nest with eggs on a mossy garden bench.",
+                        "title": "",
+                        "description": ""
+                    }
+                ]
+            },
+            "_context": {
+                "language": 1,
+                "replaces": [
+                    "easter-eggs-04-29165839580c154f.jpg"
+                ]
+            }
+        },
+        {
+            "table": "tx_news_domain_model_news",
+            "uid": 1444,
+            "set": {},
+            "files": {
+                "fal_media": [
+                    {
+                        "source": "EXT:site_package/Resources/Private/ContentImages/blog/lib-blog-classico-93-osterbrunch-eabb4ff1.webp",
+                        "folder": "1:/blog-classico/featured/",
+                        "alternative": "An Easter brunch table with bread, eggs, jam and coffee, seen from above.",
+                        "title": "",
+                        "description": ""
+                    }
+                ]
+            },
+            "_context": {
+                "language": 1,
+                "replaces": [
+                    "easter-eggs-05-beb9819afc221945.jpg"
+                ]
+            }
+        },
+        {
+            "table": "tx_news_domain_model_news",
+            "uid": 1445,
+            "set": {},
+            "files": {
+                "fal_media": [
+                    {
+                        "source": "EXT:site_package/Resources/Private/ContentImages/blog/lib-blog-classico-22-osterwetter-af5e461d.webp",
+                        "folder": "1:/blog-classico/featured/",
+                        "alternative": "Morning light over a quiet spring garden, with a few Easter eggs on a stone step.",
+                        "title": "",
+                        "description": ""
+                    }
+                ]
+            },
+            "_context": {
+                "language": 1,
+                "replaces": [
+                    "easter-eggs-06-5e43922e615fb44f.jpg"
+                ]
+            }
+        },
+        {
+            "table": "tx_news_domain_model_news",
+            "uid": 1446,
+            "set": {},
+            "files": {
+                "fal_media": [
+                    {
+                        "source": "EXT:site_package/Resources/Private/ContentImages/blog/lib-blog-classico-23-eier-im-gras-de919c45.webp",
+                        "folder": "1:/blog-classico/featured/",
+                        "alternative": "Pastel Easter eggs in fresh grass.",
+                        "title": "",
+                        "description": ""
+                    }
+                ]
+            },
+            "_context": {
+                "language": 1,
+                "replaces": [
+                    "easter-eggs-07-61ca7bb63c0b5275.jpg"
+                ]
+            }
+        },
+        {
+            "table": "tx_news_domain_model_news",
+            "uid": 1447,
+            "set": {},
+            "files": {
+                "fal_media": [
+                    {
+                        "source": "EXT:site_package/Resources/Private/ContentImages/blog/lib-blog-classico-28-schokohasen-c4be8627.webp",
+                        "folder": "1:/blog-classico/featured/",
+                        "alternative": "Chocolate bunnies and small painted wooden figures on a light table.",
+                        "title": "",
+                        "description": ""
+                    }
+                ]
+            },
+            "_context": {
+                "language": 1,
+                "replaces": [
+                    "easter-eggs-08-83f0f5d2455d54d7.jpg"
+                ]
+            }
+        },
+        {
+            "table": "tx_news_domain_model_news",
+            "uid": 1448,
+            "set": {},
+            "files": {
+                "fal_media": [
+                    {
+                        "source": "EXT:site_package/Resources/Private/ContentImages/blog/lib-blog-classico-24-schlichte-ostereier-842c3c5e.webp",
+                        "folder": "1:/blog-classico/featured/",
+                        "alternative": "A light table with a linen cloth and a bowl of simple Easter eggs.",
+                        "title": "",
+                        "description": ""
+                    }
+                ]
+            },
+            "_context": {
+                "language": 1,
+                "replaces": [
+                    "easter-eggs-09-c4903308e990a5d8.jpg"
+                ]
+            }
+        },
+        {
+            "table": "tx_news_domain_model_news",
+            "uid": 1449,
+            "set": {},
+            "files": {
+                "fal_media": [
+                    {
+                        "source": "EXT:site_package/Resources/Private/ContentImages/blog/lib-blog-classico-25-osternester-cfb3495d.webp",
+                        "folder": "1:/blog-classico/featured/",
+                        "alternative": "A woven Easter nest with eggs on a mossy garden bench.",
+                        "title": "",
+                        "description": ""
+                    }
+                ]
+            },
+            "_context": {
+                "language": 1,
+                "replaces": [
+                    "easter-eggs-10-b8b40f96bd70edce.jpg"
+                ]
+            }
+        }
+    ]
+}

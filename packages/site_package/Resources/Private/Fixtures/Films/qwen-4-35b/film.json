@@ -1,0 +1,105 @@
+{
+  "id": "qwen-4-35b",
+  "page": 10680,
+  "slug": "/developer-tools/local-models/qwen-4-35b",
+  "placements": [
+    {
+      "slug": "/developer-tools/local-models/qwen-4-35b"
+    }
+  ],
+  "title": "Qwen 4 35B: overview film",
+  "header": "Qwen 4 35B",
+  "description": "<p>Run it locally for coding and TYPO3 questions, and check what it says. Narrated, with selectable captions.</p>",
+  "mp4": "qwen-4-35b-0f0b154f.mp4",
+  "poster": "qwen-4-35b-poster-0f0b154f.webp",
+  "vtt": "qwen-4-35b-0f0b154f.en.vtt",
+  "duration": 73.879,
+  "width": 1920,
+  "height": 1080,
+  "fps": 30,
+  "sound": true,
+  "alt": "Overview film, 74 seconds: Qwen 4 35B. Run it locally for coding and TYPO3 questions, and check what it says. Narrated, with selectable captions.",
+  "transcript": [
+    {
+      "at": "0:00",
+      "text": "Qwen 4 35B: three billion active parameters per token, a million tokens of context, Apache 2.0."
+    },
+    {
+      "at": "0:10",
+      "text": "What stays in memory, plus the context, must fit; the page does the sum for five machines."
+    },
+    {
+      "at": "0:18",
+      "text": "With Ollama it is one command. It lists 35 gigabytes; on this 64-gigabyte MacBook Pro it took 24 in memory."
+    },
+    {
+      "at": "0:29",
+      "text": "Ask a TYPO3 question, then check: here it wrote the old item format, which TYPO3 14 only migrates."
+    },
+    {
+      "at": "0:39",
+      "text": "Unsloth published 91 tokens a second with llama.cpp on an M5 Max; our M1 Max wrote 40 to 45."
+    },
+    {
+      "at": "0:50",
+      "text": "Ten TYPO3 questions, three runs each: four right in most runs. PAGEVIEW, site sets and Content Blocks were not."
+    },
+    {
+      "at": "1:00",
+      "text": "As your coding agent's model, asked about TYPO3 14, it called FLUIDTEMPLATE the standard; the object made for pages is PAGEVIEW."
+    },
+    {
+      "at": "1:11",
+      "text": "The steps are on the page."
+    }
+  ],
+  "captions": {
+    "language": "en",
+    "label": "English",
+    "burnedIn": false,
+    "cueLines": [
+      0,
+      0,
+      0,
+      1,
+      1,
+      2,
+      2,
+      2,
+      3,
+      3,
+      4,
+      4,
+      5,
+      5,
+      6,
+      6,
+      6,
+      7
+    ],
+    "languages": [
+      "en",
+      "de",
+      "zh",
+      "hu"
+    ]
+  },
+  "bytes": {
+    "mp4": 5407307,
+    "poster": 21732,
+    "vtt": 1398,
+    "captionTracks": {
+      "en": 1398,
+      "de": 1477,
+      "zh": 1508,
+      "hu": 1503
+    }
+  },
+  "generator": "packages/site_package/Build/Film/render-films.mjs",
+  "captionTracks": {
+    "en": "qwen-4-35b-0f0b154f.en.vtt",
+    "de": "qwen-4-35b-0f0b154f.de.vtt",
+    "zh": "qwen-4-35b-0f0b154f.zh.vtt",
+    "hu": "qwen-4-35b-0f0b154f.hu.vtt"
+  }
+}

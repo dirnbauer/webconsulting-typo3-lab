@@ -1,0 +1,217 @@
+{
+  "film": "skills-design-system",
+  "skills": "github.com/dirnbauer/typo3-skills @ c158583",
+  "client": "Claude Code (Opus 5.5), run by the film worker F1",
+  "beats": [
+    {
+      "beat": 1,
+      "ask": null,
+      "pictures": [
+        {
+          "png": "png/styleguide-colours.png",
+          "focus": [
+            0.13,
+            0.53,
+            0.75,
+            0.28
+          ]
+        }
+      ],
+      "opening": "strongest real picture: png/styleguide-colours.png (the generated style guide, colours and contrast). Alternative after the reseed: the lab's /content-types/plans-pricing/ pricing cards switching preset and going dark (clip wp6e-shadcn-presets, capture-frontend.mjs --only=clips), region: the three pricing cards, upper middle of the frame"
+    },
+    {
+      "beat": 2,
+      "ask": "Do our elements use hard-coded colours?",
+      "skill": "typo3-shadcn-content-elements",
+      "where": "Desiderio clone and the lab container, read-only",
+      "commands": [
+        "rg literal-colour scan (styling-token-contract.md)",
+        "php scripts/audit-content-elements.php packages/desiderio (in the lab container)"
+      ],
+      "date": "2026-12-05T14:45+01:00",
+      "numbers": {
+        "elements": 244,
+        "raw_colours": 0,
+        "scan_matches_all_entities": 12
+      },
+      "pictures": [
+        {
+          "html": "pages/b2-scan.html",
+          "png": "png/b2-scan.png",
+          "focus": [
+            0.517,
+            0.587,
+            0.452,
+            0.067
+          ]
+        },
+        {
+          "clip": "wp6e-shadcn-presets",
+          "note": "existing rebuildable clip; recapture after the reseed"
+        }
+      ],
+      "files": [
+        "raw/scan.transcript.txt",
+        "raw/audit.transcript.txt.gz",
+        "raw/content-elements-audit.summary.json"
+      ]
+    },
+    {
+      "beat": 3,
+      "ask": "Build a style guide for this site.",
+      "skill": "typo3-design-system-page",
+      "where": "scratch DDEV film-skills-design-system (TYPO3 14.3.12, Desiderio clone e0537cd9); page 'Style guide' created on the owner's behalf",
+      "commands": [
+        "computed styles in Chromium (raw/styleguide/tokens-probe.mjs)",
+        "tokens.json + design.md",
+        "audit_design_tokens.py tokens.json",
+        "make:content-block film/design-system; generated partial (build-styleguide.py)",
+        "PDF via Chromium, pdfinfo",
+        "page + record via DataHandler"
+      ],
+      "date": "2026-12-05T15:00+01:00",
+      "numbers": {
+        "contrast_pairs": 6,
+        "pairs_failing": 1,
+        "ramp_steps_present": 8,
+        "pdf_pages": 1,
+        "downloads_ok": 3,
+        "audit_errors": 0
+      },
+      "pictures": [
+        {
+          "png": "png/styleguide-colours.png",
+          "focus": [
+            0.13,
+            0.53,
+            0.75,
+            0.28
+          ]
+        },
+        {
+          "png": "png/styleguide-facts.png"
+        },
+        {
+          "png": "png/overview-pdf.png"
+        },
+        {
+          "html": "pages/b3-styleguide.html",
+          "png": "png/b3-styleguide.png",
+          "focus": [
+            0.031,
+            0.443,
+            0.452,
+            0.101
+          ]
+        }
+      ],
+      "files": [
+        "raw/styleguide.transcript.txt",
+        "raw/styleguide/tokens.json",
+        "raw/styleguide/design.md",
+        "raw/styleguide/overview.pdf",
+        "raw/styleguide/content-block/",
+        "raw/styleguide/build-styleguide.py"
+      ]
+    },
+    {
+      "beat": 4,
+      "ask": "Set up the frontend build.",
+      "skill": "typo3-vite",
+      "where": "scratch project, package.json + vite.config.js at the Composer root, own node_modules",
+      "commands": [
+        "ddev npm install (vite 8.4.1, vite-plugin-typo3 3.x)",
+        "vite_asset_collector manifest mode (raw/vite/vite-settings.php)",
+        "ddev exec npx vite build",
+        "cache:flush",
+        "curl the referenced assets"
+      ],
+      "date": "2026-12-05T14:56+01:00",
+      "numbers": {
+        "entry_points": 2,
+        "modules": 10,
+        "main_css_kb": 339.86,
+        "components_js_kb": 141.67,
+        "build_ms": 212,
+        "assets_served_200": 2
+      },
+      "pictures": [
+        {
+          "html": "pages/b4-vite.html",
+          "png": "png/b4-vite.png",
+          "focus": [
+            0.031,
+            0.219,
+            0.452,
+            0.201
+          ]
+        },
+        {
+          "png": "png/home-built-assets.png"
+        }
+      ],
+      "files": [
+        "raw/vite.transcript.txt",
+        "raw/vite/package.json",
+        "raw/vite/vite.config.js",
+        "raw/vite/vite-settings.php"
+      ]
+    },
+    {
+      "beat": 5,
+      "ask": "Our extension icon ignores dark mode.",
+      "skill": "typo3-icon14",
+      "where": "read-only check of packages/*; redraw in a sparse clone of the lab repository at 66d174f0",
+      "commands": [
+        "verify-icon.sh on 18 Extension/module icons",
+        "redraw site_package Extension.svg",
+        "verify-icon.sh before/after"
+      ],
+      "date": "2026-12-05T15:05+01:00",
+      "numbers": {
+        "icons_checked": 18,
+        "icons_failing": 5,
+        "failures_before": 1,
+        "result_after": "PASS"
+      },
+      "pictures": [
+        {
+          "html": "pages/b5-icon.html",
+          "png": "png/b5-icon.png",
+          "focus": [
+            0.029,
+            0.483,
+            0.498,
+            0.313
+          ]
+        }
+      ],
+      "files": [
+        "raw/icons.transcript.txt",
+        "raw/icon-redraw.transcript.txt",
+        "raw/site_package-icon.patch",
+        "raw/site_package-Extension.before.svg",
+        "raw/site_package-Extension.after.svg"
+      ],
+      "patch_for_planning_thread": "raw/site_package-icon.patch (git apply in the lab repository root)"
+    },
+    {
+      "beat": 6,
+      "ask": null,
+      "pictures": [],
+      "note": "clone line typing; no run"
+    }
+  ],
+  "f3_round2": {
+    "date": "2026-12-05",
+    "by": "film assembly worker F3",
+    "transcripts": [
+      "raw/scan-entities.transcript.txt",
+      "raw/icon-check.transcript.txt",
+      "raw/styleguide-check.transcript.txt"
+    ],
+    "restored": [
+      "raw/styleguide.transcript.txt and raw/vite.transcript.txt from the run's raw capture (real host; the audit command shown before did not run as written)"
+    ]
+  }
+}

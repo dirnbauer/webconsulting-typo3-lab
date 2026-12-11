@@ -142,6 +142,23 @@ final class TranslationMemory
      * The translation of a source text, the text itself when it has nothing
      * to translate (a number, a percentage), or null when it is missing.
      */
+    /**
+     * The memory's own entry for exactly this source, nothing derived: no
+     * paragraph variant and no "language neutral, so the same" answer. A
+     * link target (a `link` field) uses it: the original's target is the
+     * translation's unless the memory names a different one for this language.
+     */
+    public function entry(string $source): ?string
+    {
+        $key = self::key($source);
+        if ($key === '' || !isset($this->strings[$key])) {
+            return null;
+        }
+        $this->used[$key] = true;
+
+        return self::retarget($this->strings[$key], $this->sources[$key], $source);
+    }
+
     public function translate(string $source): ?string
     {
         $key = self::key($source);
@@ -153,8 +170,45 @@ final class TranslationMemory
 
             return self::retarget($this->strings[$key], $this->sources[$key], $source);
         }
+        $paragraph = $this->translateParagraphVariant($key, $source);
+        if ($paragraph !== null) {
+            return $paragraph;
+        }
 
         return self::isLanguageNeutral($key) ? $source : null;
+    }
+
+    /**
+     * The same text with or without one paragraph around it: a teaser field
+     * stores "<p>…</p>" where the memory recorded the plain text (or the other
+     * way round), depending on whether the field is a rich-text field. Without
+     * this the English text stayed on the German, Chinese and Hungarian
+     * features page (QA crawl 2026-12-05).
+     */
+    private function translateParagraphVariant(string $key, string $source): ?string
+    {
+        if (preg_match('#^<p>((?:(?!<p[\s>]|</p>).)*)</p>$#su', $key, $match) === 1) {
+            $inner = $match[1];
+            if (isset($this->strings[$inner])) {
+                $this->used[$inner] = true;
+                $innerSource = preg_replace('#^\s*<p>|</p>\s*$#u', '', $source) ?? $source;
+
+                return '<p>' . self::retarget($this->strings[$inner], $this->sources[$inner], $innerSource) . '</p>';
+            }
+
+            return null;
+        }
+        $wrapped = '<p>' . $key . '</p>';
+        if (isset($this->strings[$wrapped])) {
+            $translation = $this->strings[$wrapped];
+            if (preg_match('#^\s*<p>((?:(?!<p[\s>]|</p>).)*)</p>\s*$#su', $translation, $match) === 1) {
+                $this->used[$wrapped] = true;
+
+                return self::retarget($match[1], $this->sources[$wrapped], $source);
+            }
+        }
+
+        return null;
     }
 
     /**

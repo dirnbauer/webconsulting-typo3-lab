@@ -16,6 +16,7 @@ use TYPO3\CMS\Core\DataHandling\DataHandler;
 use TYPO3\CMS\Core\Database\ConnectionPool;
 use TYPO3\CMS\Core\Site\SiteFinder;
 use TYPO3\CMS\Core\Utility\GeneralUtility;
+use Webconsulting\SitePackage\NetresearchTalk\TalkOrdering;
 
 /**
  * Lab-owned, idempotent native Desiderio content. All writes use ContentApply/DataHandler.
@@ -179,16 +180,21 @@ final class SeedRedaktionCommand extends Command
                 $previous = $uid;
             }
         }
-        $hub = $connection->select(['uid', 'rowDescription'], 'tt_content', ['pid' => $software, 'sys_language_uid' => 0, 'deleted' => 0], [], ['sorting' => 'ASC'])->fetchAllAssociative();
+        $hub = array_map(static fn (array $row): array => [
+            'uid' => (int)$row['uid'],
+            'rowDescription' => (string)$row['rowDescription'],
+            'CType' => (string)$row['CType'],
+        ], $connection->select(['uid', 'rowDescription', 'CType'], 'tt_content', ['pid' => $software, 'colPos' => 0, 'sys_language_uid' => 0, 'deleted' => 0, 't3ver_wsid' => 0], [], ['sorting' => 'ASC', 'uid' => 'ASC'])->fetchAllAssociative());
         $hubUid = 0;
         foreach ($hub as $row) {
             if ($row['rowDescription'] === 'redaktion:hub') {
-                $hubUid = (int)$row['uid'];
+                $hubUid = $row['uid'];
             }
         }
-        $last = $hub === [] ? 0 : (int)$hub[array_key_last($hub)]['uid'];
-        if ($hubUid > 0 && $last > 0 && $hubUid !== $last) {
-            $this->move('tt_content', $hubUid, -$last);
+        // The card joins the hub's groups: before the closing call to action (TalkOrdering::cardAnchor).
+        $anchor = $hubUid > 0 ? TalkOrdering::cardAnchor($hub, $hubUid) : 0;
+        if ($anchor > 0 && !TalkOrdering::cardInPlace($hub, $hubUid, $anchor)) {
+            $this->move('tt_content', $hubUid, -$anchor);
         }
         $pages = $this->pool->getConnectionForTable('pages')->select(['uid'], 'pages', ['pid' => $software, 'sys_language_uid' => 0, 'deleted' => 0], [], ['sorting' => 'ASC'])->fetchFirstColumn();
         $lastPage = $pages === [] ? 0 : (int)$pages[array_key_last($pages)];

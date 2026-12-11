@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="660" viewBox="0 0 1440 660" role="img" aria-labelledby="title desc">
+  <title id="title">OpenIDEA with t3-idea</title>
+  <desc id="desc">A TYPO3 project is read by the t3-idea plugin inside OpenIDEA; a coding agent reaches the IDE through its MCP server.</desc>
+  <rect width="1440" height="660" fill="#111827"></rect>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+      <path d="M0 0L10 5L0 10z" fill="#a3e635"></path>
+    </marker>
+  </defs>
+  <text x="64" y="86" fill="#fff" font-family="Inter,Arial,sans-serif" font-weight="700" font-size="40">OpenIDEA with t3-idea</text>
+  <text x="64" y="128" fill="#cbd5e1" font-family="Inter,Arial,sans-serif" font-size="22">A TYPO3 plugin inside the IDE, and the IDE’s MCP server for a coding agent.</text>
+  <rect x="64" y="190" width="380" height="300" rx="14" fill="#1e293b" stroke="#334155" stroke-width="2"></rect>
+  <text x="88" y="230" fill="#a3e635" font-family="Inter,Arial,sans-serif" font-size="22">01</text>
+  <text x="88" y="268" fill="#fff" font-family="Inter,Arial,sans-serif" font-weight="700" font-size="24">TYPO3 project</text>
+  <text x="88" y="302" fill="#cbd5e1" font-family="Inter,Arial,sans-serif" font-size="19">composer.json, extensions</text>
+  <text x="88" y="330" fill="#cbd5e1" font-family="Inter,Arial,sans-serif" font-size="19">TypoScript, TSconfig</text>
+  <text x="88" y="358" fill="#cbd5e1" font-family="Inter,Arial,sans-serif" font-size="19">Fluid templates, XLIFF</text>
+  <text x="88" y="386" fill="#cbd5e1" font-family="Inter,Arial,sans-serif" font-size="19">TCA, Services.yaml</text>
+  <rect x="530" y="190" width="420" height="300" rx="14" fill="#1f2937" stroke="#a3e635" stroke-width="2"></rect>
+  <text x="554" y="230" fill="#a3e635" font-family="Inter,Arial,sans-serif" font-size="22">02</text>
+  <text x="554" y="268" fill="#fff" font-family="Inter,Arial,sans-serif" font-weight="700" font-size="24">OpenIDEA</text>
+  <text x="554" y="302" fill="#cbd5e1" font-family="Inter,Arial,sans-serif" font-size="19">Rust core, editor, Git, terminal</text>
+  <text x="554" y="330" fill="#cbd5e1" font-family="Inter,Arial,sans-serif" font-size="19">t3-idea 0.1.1 (WebAssembly):</text>
+  <text x="554" y="358" fill="#cbd5e1" font-family="Inter,Arial,sans-serif" font-size="19">  indexes, completion, navigation</text>
+  <text x="554" y="386" fill="#cbd5e1" font-family="Inter,Arial,sans-serif" font-size="19">  problems and quick fixes</text>
+  <rect x="1036" y="190" width="340" height="300" rx="14" fill="#1e293b" stroke="#334155" stroke-width="2"></rect>
+  <text x="1060" y="230" fill="#a3e635" font-family="Inter,Arial,sans-serif" font-size="22">03</text>
+  <text x="1060" y="268" fill="#fff" font-family="Inter,Arial,sans-serif" font-weight="700" font-size="24">Coding agent</text>
+  <text x="1060" y="302" fill="#cbd5e1" font-family="Inter,Arial,sans-serif" font-size="19">Claude Code, Codex …</text>
+  <text x="1060" y="330" fill="#cbd5e1" font-family="Inter,Arial,sans-serif" font-size="19">uses search, symbols,</text>
+  <text x="1060" y="358" fill="#cbd5e1" font-family="Inter,Arial,sans-serif" font-size="19">Problems view, refactorings</text>
+  <path d="M446 300L526 300" stroke="#a3e635" stroke-width="3" fill="none" marker-end="url(#a)"></path>
+  <text x="486.0" y="290.0" text-anchor="middle" fill="#a3e635" font-family="Inter,Arial,sans-serif" font-size="17">project.read</text>
+  <path d="M1032 380L954 380" stroke="#a3e635" stroke-width="3" fill="none" marker-end="url(#a)"></path>
+  <text x="993.0" y="370.0" text-anchor="middle" fill="#a3e635" font-family="Inter,Arial,sans-serif" font-size="17">MCP (stdio)</text>
+  <text x="64" y="560" fill="#e2e8f0" font-family="Inter,Arial,sans-serif" font-size="20">t3-idea asks for two capabilities only: project.read and events. No network, no program execution.</text>
+  <text x="1376" y="632" text-anchor="end" fill="#64748b" font-family="Inter,Arial,sans-serif" font-size="16">Diagram: webconsulting, from the projects’ documentation (5 Dec 2026)</text>
+</svg>

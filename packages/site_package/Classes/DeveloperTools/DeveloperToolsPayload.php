@@ -1,0 +1,770 @@
+<?php
+
+declare(strict_types=1);
+
+namespace Webconsulting\SitePackage\DeveloperTools;
+
+use Symfony\Component\Yaml\Yaml;
+use Webconsulting\SitePackage\Translation\TranslationMemory;
+
+/**
+ * The Developer tools section of the Desiderio site: one YAML file per page in
+ * Resources/Private/Data/Content/developer-tools/, each text given in English,
+ * German, Chinese and Hungarian (or once, when it reads the same in every
+ * language).
+ *
+ * From that single source this class builds
+ * - the sitepackage:content:apply payload (English, pages and Desiderio
+ *   elements with their collection items and images),
+ * - the update payload that links each collection to its items once their
+ *   uids are known (content:apply compares a collection field by its related
+ *   uids, so a second run changes nothing),
+ * - the order of the elements on each page and of the pages below the section,
+ * - the translation memory fragments `<lang>.d/developer-tools.json`.
+ *
+ * Block types: hero, section, text, code, table, cards, steps, stats,
+ * accordion, callout, highlight, sources. See the YAML files for their fields.
+ *
+ * How a block sits: a block directly after a section heading is joined to it
+ * (space_before_class "joined": no seam, the reading gap), so a heading sits
+ * on its content; `space: joined` joins any other block to the one above,
+ * `space: default` keeps the section rhythm. `anchor` names a block (and its
+ * steps or accordion items, "#anchor-2"). A page with `layout: reading` is a
+ * Desiderio reading page (one text measure, tighter rhythm). A hero with an
+ * `image` is a hero with an illustration; sources with `collapsed: true` are
+ * an accordion, one item per `group`.
+ */
+final class DeveloperToolsPayload
+{
+    public const LANGUAGES = ['de', 'zh', 'hu'];
+    public const SECTION_SLUG = '/developer-tools';
+    public const AFTER_SLUG = '/software';
+    public const IMAGE_DIRECTORY = 'EXT:site_package/Resources/Public/Images/DeveloperTools/';
+    public const IMAGE_FOLDER = '1:/user_upload/developer-tools/';
+    public const MARKER_PREFIX = 'devtools:';
+    public const SOURCES_DATE = [
+        'en' => 'read on 5 December 2026',
+        'de' => 'gelesen am 5. Dezember 2026',
+        'zh' => '2026 年 12 月 5 日查阅',
+        'hu' => 'olvasva: 2026. december 5.',
+    ];
+    /** A source read on another day names it on the item: `read: '2026-12-06'`. `read: none` is our own record, which has no reading date. */
+    public const SOURCES_DATES = [
+        '2026-12-06' => [
+            'en' => 'read on 6 December 2026',
+            'de' => 'gelesen am 6. Dezember 2026',
+            'zh' => '2026 年 12 月 6 日查阅',
+            'hu' => 'olvasva: 2026. december 6.',
+        ],
+    ];
+    public const SOURCES_HEADER = ['en' => 'Sources', 'de' => 'Quellen', 'zh' => '来源', 'hu' => 'Források'];
+
+    /** Collection field of each parent type: [parent table, field, child table, tablenames/fieldname needed]. */
+    private const COLLECTIONS = [
+        'cards' => ['tt_content', 'desiderio_benefitcards_items', 'desiderio_icon_card_link', true],
+        'steps' => ['tt_content', 'desiderio_howtosteps_items', 'how_to_steps_items', false],
+        'stats' => ['tt_content', 'desiderio_stats_stats', 'stats_stats', false],
+        'accordion' => ['tt_content', 'desiderio_accordion_items', 'accordion_items', false],
+        'columns' => ['tt_content', 'desiderio_datatable_column_definitions', 'data_table_columns', false],
+        'rows' => ['tt_content', 'desiderio_datatable_rows', 'data_table_rows', false],
+        'cells' => ['data_table_rows', 'cells', 'data_table_cells', false],
+    ];
+
+    /** @var list<array<string, mixed>> */
+    private array $pages;
+
+    /** @param list<array<string, mixed>> $pages */
+    public function __construct(array $pages)
+    {
+        $this->pages = $pages;
+    }
+
+    public static function directory(): string
+    {
+        return dirname(__DIR__, 2) . '/Resources/Private/Data/Content/developer-tools';
+    }
+
+    public static function fromDirectory(?string $directory = null): self
+    {
+        $files = glob(($directory ?? self::directory()) . '/*.yaml') ?: [];
+        sort($files);
+        $pages = [];
+        foreach ($files as $file) {
+            $page = Yaml::parseFile($file);
+            if (!is_array($page)) {
+                throw new \RuntimeException(sprintf('%s is not a page definition.', basename($file)));
+            }
+            $pages[] = $page;
+        }
+
+        return new self($pages);
+    }
+
+    /** @return list<array<string, mixed>> */
+    public function pages(): array
+    {
+        return $this->pages;
+    }
+
+    public static function pageKey(string $page): string
+    {
+        return 'NEW_devtools_page_' . $page;
+    }
+
+    public static function elementKey(string $page, string $block): string
+    {
+        return 'NEW_devtools_' . $page . '_' . str_replace('-', '_', $block);
+    }
+
+    public static function marker(string $page, string $block): string
+    {
+        return self::MARKER_PREFIX . $page . ':' . $block;
+    }
+
+    /**
+     * A text in one language: the value itself when it is the same everywhere,
+     * otherwise its entry for that language.
+     */
+    public static function text(mixed $value, string $language = 'en'): string
+    {
+        if (is_array($value)) {
+            $text = $value[$language] ?? null;
+            return is_scalar($text) ? (string)$text : '';
+        }
+
+        return is_scalar($value) ? (string)$value : '';
+    }
+
+    /**
+     * Inconsistencies that would break the seeder or leave a text untranslated.
+     *
+     * @return list<string>
+     */
+    public function problems(?string $imageDirectory = null): array
+    {
+        $problems = [];
+        $keys = [];
+        $slugs = [];
+        foreach ($this->pages as $page) {
+            $key = (string)($page['key'] ?? '');
+            $keys[$key] = true;
+            $slugs[] = (string)($page['slug'] ?? '');
+        }
+        if (count($slugs) !== count(array_unique($slugs))) {
+            $problems[] = 'Two pages share a slug.';
+        }
+        foreach ($this->pages as $page) {
+            $key = (string)($page['key'] ?? '');
+            $parent = (string)($page['parent'] ?? '');
+            if ($key === '' || !preg_match('/^[a-z0-9]+$/', $key)) {
+                $problems[] = sprintf('Page key "%s" must be lower-case letters and digits.', $key);
+            }
+            if ($parent !== 'root' && !isset($keys[$parent])) {
+                $problems[] = sprintf('%s: unknown parent "%s".', $key, $parent);
+            }
+            if ($parent === 'root' && ($page['slug'] ?? '') !== self::SECTION_SLUG) {
+                $problems[] = sprintf('%s: only %s sits below the site root.', $key, self::SECTION_SLUG);
+            }
+            if ($parent !== 'root' && !str_starts_with((string)($page['slug'] ?? ''), self::SECTION_SLUG . '/')) {
+                $problems[] = sprintf('%s: its slug must start with %s/.', $key, self::SECTION_SLUG);
+            }
+            $ids = [];
+            $hero = 0;
+            foreach ($page['blocks'] ?? [] as $block) {
+                $id = (string)($block['id'] ?? '');
+                if ($id === '' || isset($ids[$id])) {
+                    $problems[] = sprintf('%s: block id "%s" is empty or repeated.', $key, $id);
+                }
+                $ids[$id] = true;
+                $hero += ($block['type'] ?? '') === 'hero' ? 1 : 0;
+                if (!in_array($block['type'] ?? '', ['hero', 'section', 'text', 'code', 'table', 'cards', 'steps', 'stats', 'accordion', 'callout', 'highlight', 'sources'], true)) {
+                    $problems[] = sprintf('%s:%s: unknown block type "%s".', $key, $id, (string)($block['type'] ?? ''));
+                }
+                if (isset($block['image'])) {
+                    $file = (string)($block['image']['file'] ?? '');
+                    if ($imageDirectory !== null && !is_file(rtrim($imageDirectory, '/') . '/' . $file)) {
+                        $problems[] = sprintf('%s:%s: image %s is missing.', $key, $id, $file);
+                    }
+                }
+                foreach ($this->links($block) as $link) {
+                    if (str_starts_with($link, '@page:') && !isset($keys[substr($link, 6)])) {
+                        $problems[] = sprintf('%s:%s: link to unknown page %s.', $key, $id, $link);
+                    }
+                }
+            }
+            if ($hero !== 1 || ($page['blocks'][0]['type'] ?? '') !== 'hero') {
+                $problems[] = sprintf('%s: the first block, and only that one, must be the hero.', $key);
+            }
+            foreach ($this->translatable($page) as $value) {
+                if (is_array($value)) {
+                    foreach (['en', ...self::LANGUAGES] as $language) {
+                        if (trim(self::text($value, $language)) === '') {
+                            $problems[] = sprintf('%s: a text has no %s version: %s', $key, $language, mb_strimwidth(self::text($value), 0, 60, '…'));
+                        }
+                    }
+                }
+            }
+        }
+
+        return $problems;
+    }
+
+    /**
+     * The sitepackage:content:apply payload, in English.
+     *
+     * @return array{version: int, site: string, root: int, language: int, languageCode: string, records: list<array<string, mixed>>}
+     */
+    public function payload(int $root): array
+    {
+        $records = [];
+        foreach ($this->pages as $page) {
+            $key = (string)$page['key'];
+            $parent = (string)$page['parent'];
+            $pid = $parent === 'root' ? $root : '@' . self::pageKey($parent);
+            $records[] = [
+                'table' => 'pages',
+                'action' => 'create',
+                'key' => self::pageKey($key),
+                'pid' => $pid,
+                'match' => ['pid' => $pid, 'slug' => $page['slug'], 'sys_language_uid' => 0],
+                'set' => [
+                    'slug' => $page['slug'],
+                    'hidden' => 0,
+                    'nav_hide' => 0,
+                    'sys_language_uid' => 0,
+                    'title' => self::text($page['title']),
+                    'nav_title' => self::text($page['nav_title'] ?? $page['title']),
+                    'description' => self::text($page['description'] ?? ''),
+                    'abstract' => self::text($page['abstract'] ?? ''),
+                    'tx_desiderio_h1_sronly' => 1,
+                    'layout' => ($page['layout'] ?? '') === 'reading' ? 1 : 0,
+                ],
+            ];
+        }
+        // Content after every page, so a card can link a page that comes later.
+        foreach ($this->pages as $page) {
+            $key = (string)$page['key'];
+            $previous = null;
+            foreach ($page['blocks'] as $block) {
+                $block['_after'] = $previous;
+                $previous = (string)($block['type'] ?? '');
+                foreach ($this->blockRecords($key, $block) as $record) {
+                    $records[] = $record;
+                }
+            }
+        }
+
+        return ['version' => 1, 'site' => 'desiderio', 'root' => $root, 'language' => 0, 'languageCode' => 'en', 'records' => $records];
+    }
+
+    /**
+     * Each collection field with its item keys in order:
+     * list of [parent table, parent key, field, child keys].
+     *
+     * @return list<array{0: string, 1: string, 2: string, 3: list<string>}>
+     */
+    public function collections(): array
+    {
+        $links = [];
+        foreach ($this->pages as $page) {
+            $pageKey = (string)$page['key'];
+            foreach ($page['blocks'] as $block) {
+                $parent = self::elementKey($pageKey, (string)$block['id']);
+                $type = (string)$block['type'];
+                if (in_array($type, ['cards', 'steps', 'stats', 'accordion'], true) || self::isCollapsedSources($block)) {
+                    $type = self::isCollapsedSources($block) ? 'accordion' : $type;
+                    $children = [];
+                    foreach (array_values(self::collapsedItems($block)) as $index => $item) {
+                        $children[] = $parent . '_' . ($index + 1);
+                    }
+                    $links[] = [self::COLLECTIONS[$type][0], $parent, self::COLLECTIONS[$type][1], $children];
+                }
+                if ($type === 'table') {
+                    $columns = [];
+                    foreach (array_keys(array_values($block['columns'])) as $index) {
+                        $columns[] = $parent . '_col' . ($index + 1);
+                    }
+                    $links[] = ['tt_content', $parent, self::COLLECTIONS['columns'][1], $columns];
+                    $rows = [];
+                    foreach (array_values($block['rows']) as $rowIndex => $row) {
+                        $rowKey = $parent . '_row' . ($rowIndex + 1);
+                        $rows[] = $rowKey;
+                        $cells = [];
+                        foreach (array_keys(array_slice($row, 1)) as $cellIndex) {
+                            $cells[] = $rowKey . '_cell' . ($cellIndex + 1);
+                        }
+                        if ($cells !== []) {
+                            $links[] = ['data_table_rows', $rowKey, 'cells', $cells];
+                        }
+                    }
+                    $links[] = ['tt_content', $parent, self::COLLECTIONS['rows'][1], $rows];
+                }
+            }
+        }
+
+        return $links;
+    }
+
+    /**
+     * The update payload that links every collection, from the keys content:apply
+     * reported. A field already holding these uids in this order is unchanged.
+     *
+     * @param array<string, int|string> $keys
+     * @return array{version: int, site: string, language: int, records: list<array<string, mixed>>}
+     */
+    public function linkPayload(array $keys): array
+    {
+        $records = [];
+        foreach ($this->collections() as [$table, $parent, $field, $children]) {
+            if (!isset($keys[$parent])) {
+                throw new \RuntimeException(sprintf('content:apply reported no uid for %s.', $parent));
+            }
+            $uids = [];
+            foreach ($children as $child) {
+                if (!isset($keys[$child]) || !is_numeric($keys[$child])) {
+                    throw new \RuntimeException(sprintf('content:apply reported no uid for %s.', $child));
+                }
+                $uids[] = (int)$keys[$child];
+            }
+            $records[] = ['table' => $table, 'uid' => (int)$keys[$parent], 'action' => 'update', 'set' => [$field => implode(',', $uids)]];
+        }
+
+        return ['version' => 1, 'site' => 'desiderio', 'language' => 0, 'records' => $records];
+    }
+
+    /**
+     * The markers of each page's elements in payload order.
+     *
+     * @return array<string, list<string>> page key => markers
+     */
+    public function contentOrder(): array
+    {
+        $order = [];
+        foreach ($this->pages as $page) {
+            foreach ($page['blocks'] as $block) {
+                $order[(string)$page['key']][] = self::marker((string)$page['key'], (string)$block['id']);
+            }
+        }
+
+        return $order;
+    }
+
+    /**
+     * Elements of a page that this seeder created and whose block left the
+     * YAML: rows whose rowDescription carries this page's marker
+     * (devtools:<page>:<block>) for a block id the page no longer has. An
+     * element without such a marker (added by an editor) is never returned,
+     * whatever its position or title.
+     *
+     * @param list<array<string, mixed>> $rows default-language elements of the page (uid, rowDescription)
+     * @return list<int> uids to delete
+     */
+    public function staleElements(string $pageKey, array $rows): array
+    {
+        $wanted = array_flip($this->contentOrder()[$pageKey] ?? []);
+        $prefix = self::MARKER_PREFIX . $pageKey . ':';
+        $stale = [];
+        foreach ($rows as $row) {
+            $marker = is_scalar($row['rowDescription'] ?? null) ? (string)$row['rowDescription'] : '';
+            if (str_starts_with($marker, $prefix) && strlen($marker) > strlen($prefix) && !isset($wanted[$marker])) {
+                $stale[] = is_numeric($row['uid'] ?? null) ? (int)$row['uid'] : 0;
+            }
+        }
+
+        return $stale;
+    }
+
+    /**
+     * The child pages of each page, in file order.
+     *
+     * @return array<string, list<string>> parent key => child keys
+     */
+    public function pageOrder(): array
+    {
+        $order = [];
+        foreach ($this->pages as $page) {
+            $order[(string)$page['parent']][] = (string)$page['key'];
+        }
+
+        return $order;
+    }
+
+    /**
+     * English source => translation for one language, as the translator looks
+     * the stored texts up. Language-neutral texts (numbers, versions) need no
+     * entry. A text that reads the same in every language becomes an identity
+     * entry, unless $existing already translates it (then that translation is
+     * used and nothing is written). $conflicts receives the texts $existing
+     * translates differently than the YAML does.
+     *
+     * @param list<string> $conflicts
+     * @return array<string, string>
+     */
+    public function memory(string $language, ?TranslationMemory $existing = null, array &$conflicts = []): array
+    {
+        $strings = [];
+        foreach ($this->pages as $page) {
+            foreach ($this->translatable($page) as $value) {
+                $source = self::text($value);
+                if (trim($source) === '' || TranslationMemory::isLanguageNeutral(TranslationMemory::key($source))) {
+                    continue;
+                }
+                $translation = is_array($value) ? self::text($value, $language) : $source;
+                $known = $existing?->translate($source);
+                if ($known !== null) {
+                    if ($known !== $translation && is_array($value)) {
+                        $conflicts[] = sprintf('%s: "%s" is "%s" in the memory, "%s" in the YAML.', $language, mb_strimwidth($source, 0, 60, '…'), mb_strimwidth($known, 0, 60, '…'), mb_strimwidth($translation, 0, 60, '…'));
+                    }
+                    continue;
+                }
+                if (isset($strings[$source]) && $strings[$source] !== $translation) {
+                    $conflicts[] = sprintf('%s: "%s" has two translations in the YAML.', $language, mb_strimwidth($source, 0, 60, '…'));
+                }
+                $strings[$source] = $translation;
+            }
+        }
+
+        return $strings;
+    }
+
+    /**
+     * Every text of a page the translator reads, as its YAML value
+     * (string or language map). Sources lists are composed per language.
+     *
+     * @param array<string, mixed> $page
+     * @return list<mixed>
+     */
+    private function translatable(array $page): array
+    {
+        $values = [$page['title'], $page['nav_title'] ?? $page['title'], $page['description'] ?? '', $page['abstract'] ?? ''];
+        foreach ($page['blocks'] as $block) {
+            foreach (['eyebrow', 'header', 'text', 'html', 'link_text', 'link2_text'] as $field) {
+                if (isset($block[$field])) {
+                    $values[] = $block[$field];
+                }
+            }
+            if (isset($block['image'])) {
+                $values[] = $block['image']['alt'] ?? '';
+                $values[] = $block['image']['caption'] ?? '';
+            }
+            foreach ($block['items'] ?? [] as $item) {
+                if (($block['type'] ?? '') === 'sources') {
+                    if (isset($item['group'])) {
+                        $values[] = $item['group'];
+                    }
+                    continue;
+                }
+                $values[] = $item['title'] ?? '';
+                $values[] = $item['text'] ?? '';
+                if (($block['type'] ?? '') === 'stats') {
+                    $values[] = $item['value'] ?? '';
+                }
+            }
+            if (($block['type'] ?? '') === 'sources') {
+                $values[] = self::SOURCES_HEADER;
+                if (self::isCollapsedSources($block)) {
+                    foreach (self::collapsedItems($block) as $item) {
+                        $values[] = $item['text'];
+                    }
+                } else {
+                    $values[] = $this->sourcesHtmlByLanguage($block);
+                }
+            }
+            if (($block['type'] ?? '') === 'table') {
+                foreach ($block['columns'] as $column) {
+                    $values[] = $column;
+                }
+                foreach ($block['rows'] as $row) {
+                    foreach ($row as $cell) {
+                        $values[] = $cell;
+                    }
+                }
+            }
+        }
+
+        return $values;
+    }
+
+    /**
+     * @param array<string, mixed> $block
+     * @return list<string>
+     */
+    private function links(array $block): array
+    {
+        $links = [];
+        if (is_string($block['link'] ?? null)) {
+            $links[] = $block['link'];
+        }
+        foreach ($block['items'] ?? [] as $item) {
+            if (is_string($item['link'] ?? null) && ($block['type'] ?? '') !== 'sources') {
+                $links[] = $item['link'];
+            }
+        }
+
+        return $links;
+    }
+
+    private static function link(string $link): string
+    {
+        return str_starts_with($link, '@page:') ? '@' . self::pageKey(substr($link, 6)) : $link;
+    }
+
+    /**
+     * @param array<string, mixed> $block
+     * @return array<string, string>
+     */
+    private function sourcesHtmlByLanguage(array $block): array
+    {
+        $html = [];
+        foreach (['en', ...self::LANGUAGES] as $language) {
+            $html[$language] = self::sourcesList(array_values($block['items']), $language);
+        }
+
+        return $html;
+    }
+
+    /**
+     * @param array<string, mixed> $block
+     * @return list<array<string, mixed>>
+     */
+    private function blockRecords(string $pageKey, array $block): array
+    {
+        $type = (string)$block['type'];
+        $id = (string)$block['id'];
+        $key = self::elementKey($pageKey, $id);
+        $pid = '@' . self::pageKey($pageKey);
+        $marker = self::marker($pageKey, $id);
+        $set = ['colPos' => 0, 'hidden' => 0, 'sys_language_uid' => 0, 'rowDescription' => $marker, 'space_before_class' => self::spaceBefore($block)];
+        if (isset($block['anchor']) && $type !== 'section') {
+            $set['tx_desiderio_anchor'] = (string)$block['anchor'];
+        }
+        $text = static fn (string $field): string => self::text($block[$field] ?? '');
+        $files = null;
+        $children = [];
+
+        switch ($type) {
+            case 'hero':
+                if (!isset($block['image'])) {
+                    $set += ['CType' => 'desiderio_headerpage', 'eyebrow' => $text('eyebrow'), 'header' => $text('header'), 'subheadline' => $text('text'), 'variant' => 'left'];
+                    break;
+                }
+                // A hero with a picture of our own: text left, picture right from 768 px.
+                $set += ['CType' => 'desiderio_heroillustration', 'header' => $text('header'), 'subheadline' => $text('text'), 'image_position' => 'right'];
+                if (isset($block['link'])) {
+                    $set += ['primary_button_link' => self::link((string)$block['link']), 'primary_button_text' => $text('link_text')];
+                }
+                if (isset($block['link2'])) {
+                    $set += ['secondary_button_link' => self::link((string)$block['link2']), 'secondary_button_text' => $text('link2_text')];
+                }
+                $files = ['illustration' => [[
+                    'source' => self::IMAGE_DIRECTORY . $block['image']['file'],
+                    'folder' => self::IMAGE_FOLDER,
+                    'alternative' => self::text($block['image']['alt'] ?? ''),
+                    'title' => '',
+                    'description' => self::text($block['image']['caption'] ?? ''),
+                ]]];
+                break;
+            case 'section':
+                $set += ['CType' => 'desiderio_headersection', 'header' => $text('header'), 'subheadline' => $text('text'), 'tx_desiderio_anchor' => (string)($block['anchor'] ?? ''), 'variant' => 'left'];
+                break;
+            case 'text':
+                $set += ['CType' => 'desiderio_textmedia', 'header' => $text('header'), 'content' => $text('html'), 'shadcn_layout' => (string)($block['layout'] ?? 'media-right'), 'media_rounded' => 1];
+                if (isset($block['link'])) {
+                    $set += ['button_link' => self::link((string)$block['link']), 'button_text' => $text('link_text')];
+                }
+                $files = ['media' => []];
+                if (isset($block['image'])) {
+                    $files['media'][] = [
+                        'source' => self::IMAGE_DIRECTORY . $block['image']['file'],
+                        'folder' => self::IMAGE_FOLDER,
+                        'alternative' => self::text($block['image']['alt'] ?? ''),
+                        'title' => '',
+                        'description' => self::text($block['image']['caption'] ?? ''),
+                    ];
+                }
+                break;
+            case 'code':
+                $set += ['CType' => 'desiderio_codeblock', 'header' => $text('header'), 'language' => (string)($block['language'] ?? ''), 'code' => (string)$block['code'], 'filename' => (string)($block['filename'] ?? '')];
+                if (isset($block['frame'])) {
+                    // A muted band: no section seam between a step's text and its commands.
+                    $set['frame_class'] = (string)$block['frame'];
+                }
+                break;
+            case 'callout':
+                $set += ['CType' => 'desiderio_callout', 'header' => $text('header'), 'content' => $text('html'), 'variant' => (string)($block['variant'] ?? 'info')];
+                break;
+            case 'highlight':
+                $set += ['CType' => 'desiderio_contenthighlight', 'header' => $text('header'), 'content' => $text('html'), 'variant' => 'bordered', 'alignment' => (string)($block['alignment'] ?? 'left')];
+                if (isset($block['link'])) {
+                    $set += ['link' => self::link((string)$block['link']), 'link_text' => $text('link_text')];
+                }
+                break;
+            case 'sources':
+                if (self::isCollapsedSources($block)) {
+                    $set += ['CType' => 'desiderio_accordion', 'header' => self::SOURCES_HEADER['en'], 'allow_multiple' => 1];
+                    foreach (array_values(self::collapsedItems($block)) as $index => $item) {
+                        $children[] = $this->child('accordion_items', $key . '_' . ($index + 1), $pid, $key, $index + 1, ['title' => self::text($item['title']), 'content' => self::text($item['text']), 'open_by_default' => 0]);
+                    }
+                    break;
+                }
+                $set += ['CType' => 'desiderio_textmedia', 'header' => self::SOURCES_HEADER['en'], 'content' => $this->sourcesHtmlByLanguage($block)['en'], 'shadcn_layout' => 'media-right', 'media_rounded' => 1];
+                $files = ['media' => []];
+                break;
+            case 'accordion':
+                $set += ['CType' => 'desiderio_accordion', 'header' => $text('header'), 'allow_multiple' => 1];
+                foreach (array_values($block['items']) as $index => $item) {
+                    $children[] = $this->child('accordion_items', $key . '_' . ($index + 1), $pid, $key, $index + 1, ['title' => self::text($item['title']), 'content' => self::text($item['text'] ?? ''), 'open_by_default' => !empty($item['open']) ? 1 : 0]);
+                }
+                break;
+            case 'cards':
+                $set += ['CType' => 'desiderio_benefitcards', 'eyebrow' => $text('eyebrow'), 'header' => $text('header'), 'subheadline' => $text('text'), 'columns' => (string)($block['columns'] ?? '3')];
+                foreach (array_values($block['items']) as $index => $item) {
+                    $item += ['icon' => 'sparkles'];
+                    $childSet = [
+                        'icon' => (string)$item['icon'],
+                        'title' => self::text($item['title']),
+                        'description' => self::text($item['text'] ?? ''),
+                        'link' => isset($item['link']) ? self::link((string)$item['link']) : '',
+                        'tablenames' => 'tt_content',
+                        'fieldname' => 'desiderio_benefitcards_items',
+                    ];
+                    $children[] = $this->child('desiderio_icon_card_link', $key . '_' . ($index + 1), $pid, $key, $index + 1, $childSet, ['tablenames' => 'tt_content', 'fieldname' => 'desiderio_benefitcards_items']);
+                }
+                break;
+            case 'steps':
+                $set += ['CType' => 'desiderio_howtosteps', 'header' => $text('header'), 'description' => $text('text')];
+                foreach (array_values($block['items']) as $index => $item) {
+                    $children[] = $this->child('how_to_steps_items', $key . '_' . ($index + 1), $pid, $key, $index + 1, ['title' => self::text($item['title']), 'content' => self::text($item['text'] ?? '')]);
+                }
+                break;
+            case 'stats':
+                $set += ['CType' => 'desiderio_stats', 'eyebrow' => $text('eyebrow'), 'header' => $text('header'), 'subheadline' => $text('text'), 'columns' => (string)($block['columns'] ?? '3')];
+                foreach (array_values($block['items']) as $index => $item) {
+                    $children[] = $this->child('stats_stats', $key . '_' . ($index + 1), $pid, $key, $index + 1, ['value' => self::text($item['value']), 'label' => self::text($item['title']), 'description' => self::text($item['text'] ?? '')]);
+                }
+                break;
+            case 'table':
+                $set += ['CType' => 'desiderio_datatable', 'header' => $text('header'), 'show_header_row' => 1, 'show_caption' => 0];
+                foreach (array_values($block['columns']) as $index => $column) {
+                    $children[] = $this->child('data_table_columns', $key . '_col' . ($index + 1), $pid, $key, $index + 1, ['column_label' => self::text($column), 'column_align' => 'left']);
+                }
+                foreach (array_values($block['rows']) as $rowIndex => $row) {
+                    $row = array_values($row);
+                    $rowKey = $key . '_row' . ($rowIndex + 1);
+                    $children[] = $this->child('data_table_rows', $rowKey, $pid, $key, $rowIndex + 1, ['row_label' => self::text($row[0])]);
+                    foreach (array_slice($row, 1) as $cellIndex => $cell) {
+                        $children[] = $this->child('data_table_cells', $rowKey . '_cell' . ($cellIndex + 1), $pid, $rowKey, $cellIndex + 1, ['value' => self::text($cell)]);
+                    }
+                }
+                break;
+        }
+
+        $record = [
+            'table' => 'tt_content',
+            'action' => 'create',
+            'key' => $key,
+            'pid' => $pid,
+            'match' => ['pid' => $pid, 'rowDescription' => $marker, 'sys_language_uid' => 0],
+            'set' => $set,
+        ];
+        if ($files !== null) {
+            $record['files'] = $files;
+        }
+
+        return [$record, ...$children];
+    }
+
+    /**
+     * How a block sits under the one above: joined directly after a section
+     * heading or when it says `space: joined`, otherwise the section rhythm.
+     *
+     * @param array<string, mixed> $block
+     */
+    private static function spaceBefore(array $block): string
+    {
+        $space = (string)($block['space'] ?? '');
+        $type = (string)($block['type'] ?? '');
+        if ($space === 'joined') {
+            return 'joined';
+        }
+        if ($space === '' && ($block['_after'] ?? null) === 'section' && !in_array($type, ['hero', 'section'], true)) {
+            return 'joined';
+        }
+
+        return '';
+    }
+
+    /** @param array<string, mixed> $block */
+    private static function isCollapsedSources(array $block): bool
+    {
+        return ($block['type'] ?? '') === 'sources' && !empty($block['collapsed']);
+    }
+
+    /**
+     * The items of a collection block. Collapsed sources become one accordion
+     * item per group: the group's title, and its sources as a dated list in
+     * every language.
+     *
+     * @param array<string, mixed> $block
+     * @return list<array<string, mixed>>
+     */
+    private static function collapsedItems(array $block): array
+    {
+        if (!self::isCollapsedSources($block)) {
+            return array_values($block['items'] ?? []);
+        }
+        $groups = [];
+        foreach ($block['items'] as $item) {
+            $group = $item['group'] ?? self::SOURCES_HEADER;
+            $name = self::text($group);
+            $groups[$name] ??= ['title' => $group, 'sources' => []];
+            $groups[$name]['sources'][] = $item;
+        }
+        $items = [];
+        foreach ($groups as $group) {
+            $html = [];
+            foreach (['en', ...self::LANGUAGES] as $language) {
+                $html[$language] = self::sourcesList($group['sources'], $language);
+            }
+            $items[] = ['title' => $group['title'], 'text' => $html];
+        }
+
+        return $items;
+    }
+
+    /** @param list<array<string, mixed>> $items */
+    private static function sourcesList(array $items, string $language): string
+    {
+        $list = '';
+        foreach ($items as $item) {
+            $title = htmlspecialchars(self::text($item['title'], $language), ENT_QUOTES | ENT_HTML5);
+            $url = (string)($item['url'] ?? '');
+            $label = $url === '' ? $title : sprintf('<a href="%s">%s</a>', htmlspecialchars($url, ENT_QUOTES | ENT_HTML5), $title);
+            $read = (string)($item['read'] ?? '');
+            if ($read === 'none') {
+                $list .= sprintf('<li>%s</li>', $label);
+                continue;
+            }
+            $list .= sprintf('<li>%s, %s</li>', $label, self::SOURCES_DATES[$read][$language] ?? self::SOURCES_DATE[$language]);
+        }
+
+        return '<ul>' . $list . '</ul>';
+    }
+
+    /**
+     * @param array<string, mixed> $set
+     * @param array<string, string> $extraMatch
+     * @return array<string, mixed>
+     */
+    private function child(string $table, string $key, string $pid, string $parent, int $position, array $set, array $extraMatch = []): array
+    {
+        return [
+            'table' => $table,
+            'action' => 'create',
+            'key' => $key,
+            'pid' => $pid,
+            'match' => ['pid' => $pid, 'foreign_table_parent_uid' => '@' . $parent] + $extraMatch + ['_position' => $position, 'sys_language_uid' => 0],
+            'set' => $set + ['foreign_table_parent_uid' => '@' . $parent, 'sys_language_uid' => 0, 'hidden' => 0],
+        ];
+    }
+}

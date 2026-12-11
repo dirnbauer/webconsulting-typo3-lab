@@ -1,0 +1,63 @@
+WEBVTT - Automated code migration: agent skills for TYPO3 (hu)
+
+1
+00:00:00.286 --> 00:00:05.418
+Egy TYPO3 13-ra írt
+bővítmény fut a 14.3-on:
+
+2
+00:00:05.418 --> 00:00:09.578
+a kódoló ágense átellenőrizhető
+lépésekben migrálja.
+
+3
+00:00:11.312 --> 00:00:14.609
+Először a 14-es verzió Extension Scannere:
+
+4
+00:00:14.609 --> 00:00:19.765
+tíz törő változás, és egy téves
+riasztás, amelyet annak is jelöl.
+
+5
+00:00:21.499 --> 00:00:24.251
+A Rector kijavítja az elavult PHP-t:
+
+6
+00:00:24.251 --> 00:00:26.819
+próbafuttatás, a diff
+elolvasása, alkalmazás,
+
+7
+00:00:26.819 --> 00:00:30.449
+és újra futtatás, amíg
+már semmit sem jelez.
+
+8
+00:00:31.945 --> 00:00:35.590
+A Fractor ugyanezt teszi
+azzal, amit a Rector nem olvas:
+
+9
+00:00:35.590 --> 00:00:40.151
+itt a FlexForm, kötelező
+mezőkkel és egy számmezővel.
+
+10
+00:00:41.857 --> 00:00:45.480
+Amit egyik eszköz sem végez el,
+azt az ágens kézzel javítja:
+
+11
+00:00:45.480 --> 00:00:47.790
+az oldalmodul előnézetét.
+
+12
+00:00:47.790 --> 00:00:53.027
+Erős találat nem marad,
+és a plugin fut a 14.3-on.
+
+13
+00:00:53.119 --> 00:00:57.351
+Nyílt forráskód. Klónozza a skilleket,
+és segítsen jobbá tenni őket.

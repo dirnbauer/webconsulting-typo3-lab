@@ -1,0 +1,51 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Capture the site before we touch it</title><style>
+:root { --bg:#f6f7f9; --panel:#ffffff; --ink:#14171c; --muted:#5b6472; --line:#d9dde3;
+  --ok:#0f7b3f; --bad:#b4231b; --warn:#9a5b00; --add:#e7f6ec; --del:#fbe9e8; --accent:#2c5cc5; }
+* { box-sizing:border-box; }
+html,body { margin:0; width:1536px; height:864px; overflow:hidden; background:var(--bg); color:var(--ink);
+  font-family:"Inter","Helvetica Neue",Arial,sans-serif; }
+.frame { position:absolute; inset:24px 28px; display:flex; flex-direction:column; gap:14px; }
+.bar { display:flex; align-items:baseline; gap:16px; }
+.bar h1 { margin:0; font-size:30px; font-weight:650; letter-spacing:-0.01em; }
+.bar .where { font-size:19px; color:var(--muted); font-family:"JetBrains Mono","SF Mono",Menlo,monospace; }
+.panel { background:var(--panel); border:1px solid var(--line); border-radius:12px; overflow:hidden; flex:1; display:flex; flex-direction:column; }
+.panel .head { padding:10px 16px; border-bottom:1px solid var(--line); font-size:17px; color:var(--muted);
+  font-family:"JetBrains Mono","SF Mono",Menlo,monospace; display:flex; gap:10px; align-items:center; }
+.dots { display:inline-flex; gap:6px; } .dots i { width:12px; height:12px; border-radius:50%; background:#d0d4da; display:block; }
+pre { margin:0; padding:14px 18px; font-family:"JetBrains Mono","SF Mono",Menlo,monospace; font-size:21px; line-height:1.38;
+  white-space:pre; overflow:hidden; }
+pre .cmd { color:var(--accent); font-weight:600; }
+pre .ok { color:var(--ok); } pre .bad { color:var(--bad); font-weight:600; } pre .warn { color:var(--warn); }
+pre .add { background:var(--add); display:inline-block; width:100%; } pre .del { background:var(--del); display:inline-block; width:100%; }
+pre .hunk { color:var(--muted); }
+.gap { display:block; margin:4px 0; padding:2px 10px; font-family:"Inter",Arial,sans-serif; font-size:15px; color:var(--muted);
+  background:repeating-linear-gradient(135deg,#eef0f3 0 8px,#f6f7f9 8px 16px); border-radius:6px; width:max-content; }
+table { border-collapse:collapse; width:100%; font-size:22px; }
+th, td { text-align:left; padding:9px 16px; border-bottom:1px solid var(--line); vertical-align:top; }
+th { font-size:16px; text-transform:uppercase; letter-spacing:.06em; color:var(--muted); font-weight:600; }
+td.num { text-align:right; font-variant-numeric:tabular-nums; font-weight:650; }
+td.mono, span.mono { font-family:"JetBrains Mono","SF Mono",Menlo,monospace; font-size:19px; }
+.pill { display:inline-block; padding:2px 10px; border-radius:999px; font-size:16px; font-weight:650; }
+.pill.bad { background:var(--del); color:var(--bad); } .pill.ok { background:var(--add); color:var(--ok); } .pill.warn { background:#fdf1dc; color:var(--warn); }
+.cols { display:flex; gap:14px; flex:1; min-height:0; } .cols > .panel { flex:1; }
+.big { font-size:64px; font-weight:700; letter-spacing:-0.02em; }
+.note { font-size:15px; color:var(--muted); }
+#focus { outline:0; }
+</style></head><body><div class="frame"><div class="bar"><h1>Capture the site before we touch it</h1><span class="where">responses, HTML, screenshots; proven deterministic, then sealed</span></div><div class="panel"><div class="head"><span class="dots"><i></i><i></i><i></i></span>film-upgrade-demo · typo3-upgrade-baseline</div><pre><span class="cmd">$ t3u discover-urls --from-pages --allow-missing-sitemap --languages en,de</span>
+✓ 80 URLs · HTTP+DOM 100% · pixels 40 URLs (360 captures) · Lighthouse 3
+! COVERAGE DEGRADED: 40 URLs not pixel-compared.
+!   dynamic-routes-not-discoverable: The pages table cannot enumerate route-enhancer or plugin detail URLs. Repair the sitemap and reconcile it against this manifest before closure.
+exit 1 (FINDINGS): Ran correctly; real differences found. Fix the site, then re-run.
+
+<span class="cmd">$ t3u selftest-determinism --fresh-browser   # two clean shots must be identical</span>
+→ stage 3 complete: 360 screenshot(s)
+→ stage 3 complete: 360 screenshot(s)
+● 7 unstable capture(s). This is a HARNESS defect, never a site defect.
+# all 7 on /content-examples/media/audio: native &lt;audio&gt; controls; harness fixed (raw/05)
+<span class="cmd">$ t3u selftest-determinism --fresh-browser</span>
+✓ Determinism proven over 360 captures. Comparisons are now permitted. Pass B was promoted to the unsealed Baseline A capture.
+
+<span class="cmd">$ t3u seal-baseline --id A-original</span>
+<span id="focus" style="display:inline-block;width:100%">✓ Baseline A-original sealed: 961 files, SHA256SUMS f08afbc5ed996714…
+✓ Baseline A-original verified: 961 files unchanged since 2026-12-05T13:40:42.367Z
+</span></pre></div><div class="note">80 URLs from the page tree (no sitemap), 40 of them in pixels: 360 screenshots per capture (3 viewports × 3 states). raw/03-07.</div></div></body></html>

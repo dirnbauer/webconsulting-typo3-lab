@@ -17,6 +17,8 @@ namespace Webconsulting\SitePackage\Translation;
  *   (`mode`, `author`, `position` …) but which hold copy the reader sees.
  * - `lineFields`: text columns with one `label|value` pair per line, where
  *   only the label is translated.
+ * - `flexFormFields`: FlexForm columns and the setting keys in them that hold
+ *   copy (a plugin's mail subject and text); every other setting is copied.
  */
 final readonly class TranslationScope
 {
@@ -26,6 +28,7 @@ final readonly class TranslationScope
      * @param array<string, list<string>> $ignoreFields
      * @param array<string, array<string, non-empty-string>> $lineFields table => field => separator
      * @param array<string, list<string>> $translateFields
+     * @param array<string, array<string, list<string>>> $flexFormFields table => field => setting keys
      */
     public function __construct(
         public array $skip = [],
@@ -33,6 +36,7 @@ final readonly class TranslationScope
         public array $ignoreFields = [],
         public array $lineFields = [],
         public array $translateFields = [],
+        public array $flexFormFields = [],
     ) {}
 
     public static function fromFile(string $path): self
@@ -86,12 +90,20 @@ final readonly class TranslationScope
             }
         }
 
+        $flexFormFields = [];
+        foreach (self::map($data['flexFormFields'] ?? []) as $table => $fields) {
+            foreach (self::map($fields) as $field => $keys) {
+                $flexFormFields[$table][$field] = array_values(array_map(self::string(...), self::list($keys)));
+            }
+        }
+
         return new self(
             $skip,
             array_values(array_map(self::string(...), self::list($data['recordTables'] ?? []))),
             $ignoreFields,
             $lineFields,
             $translateFields,
+            $flexFormFields,
         );
     }
 
@@ -116,6 +128,16 @@ final readonly class TranslationScope
     public function ignores(string $table, string $field): bool
     {
         return in_array($field, $this->ignoreFields[$table] ?? [], true);
+    }
+
+    /**
+     * The FlexForm setting keys of a column that hold copy.
+     *
+     * @return list<string>
+     */
+    public function flexFormKeys(string $table, string $field): array
+    {
+        return $this->flexFormFields[$table][$field] ?? [];
     }
 
     public function translates(string $table, string $field): bool

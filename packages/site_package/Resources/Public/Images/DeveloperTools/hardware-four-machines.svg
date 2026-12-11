@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="700" viewBox="0 0 1440 700" role="img" aria-labelledby="title desc">
+  <title id="title">Four machines and what fits into their memory</title>
+  <desc id="desc">Bars of memory, one row per machine, with the model builds the hardware page names. Mac Studio, 256 GB: Inkling Small NVFP4 170.8 GB, the rest for the context and macOS. Two DGX Sparks, 128 GB each, joined by a ConnectX-7 cable: about 85 GB of Inkling Small on each. MacBook Pro M5 Max, 128 GB: Qwen 4 35B with Ollama, a 35.9 GB download that held about 25 GB in memory when measured on an M1 Max with 64 GB, so about 100 GB stay free by this arithmetic. Mac Pro 5,1: an RTX 3090 with 24 GB on the card, where Qwen 4 fits as the UD-IQ4_XS build with 20.5 GB and llama.cpp, its n-gram table outside the card, and up to 64 GB of system memory.</desc>
+  <rect width="1440" height="700" rx="20" fill="#111827"></rect>
+  <text x="36" y="52" fill="#fff" font-family="Inter,Arial,sans-serif" font-weight="700" font-size="32">Four machines, and what fits into their memory</text>
+  <text x="36" y="86" fill="#cbd5e1" font-family="Inter,Arial,sans-serif" font-size="22">The model’s build plus room for the context must fit. Green: the build, with the size the page gives.</text>
+  <rect x="24" y="104" width="1392" height="130" rx="14" fill="#1e293b" stroke="#334155" stroke-width="2"></rect>
+  <text x="48" y="146" fill="#a3e635" font-family="Inter,Arial,sans-serif" font-size="22">01</text>
+  <text x="88" y="146" fill="#fff" font-family="Inter,Arial,sans-serif" font-weight="700" font-size="30">Mac Studio</text>
+  <text x="48" y="180" fill="#cbd5e1" font-family="Inter,Arial,sans-serif" font-size="22">256 GB unified</text>
+  <rect x="400" y="124" width="922" height="46" rx="8" fill="#334155"></rect>
+  <rect x="400" y="124" width="615" height="46" rx="8" fill="#a3e635"></rect>
+  <text x="416" y="155" fill="#111827" font-family="Inter,Arial,sans-serif" font-weight="700" font-size="24">Inkling Small, NVFP4: 170.8 GB</text>
+  <text x="1306" y="155" text-anchor="end" fill="#e2e8f0" font-family="Inter,Arial,sans-serif" font-size="24">rest: context, macOS</text>
+  <text x="400" y="212" fill="#cbd5e1" font-family="Inter,Arial,sans-serif" font-size="24">or Inkling Small MXFP4: 140.3 GB · Qwen 4 in any build, BF16 114 GB</text>
+  <rect x="24" y="246" width="1392" height="130" rx="14" fill="#1e293b" stroke="#334155" stroke-width="2"></rect>
+  <text x="48" y="288" fill="#a3e635" font-family="Inter,Arial,sans-serif" font-size="22">02</text>
+  <text x="88" y="288" fill="#fff" font-family="Inter,Arial,sans-serif" font-weight="700" font-size="30">Two DGX Sparks</text>
+  <text x="48" y="322" fill="#cbd5e1" font-family="Inter,Arial,sans-serif" font-size="22">128 GB each</text>
+  <rect x="400" y="266" width="461" height="46" rx="8" fill="#334155"></rect>
+  <rect x="400" y="266" width="306" height="46" rx="8" fill="#a3e635"></rect>
+  <text x="416" y="297" fill="#111827" font-family="Inter,Arial,sans-serif" font-weight="700" font-size="24">Inkling Small ≈ 85 GB</text>
+  <text x="845" y="297" text-anchor="end" fill="#e2e8f0" font-family="Inter,Arial,sans-serif" font-size="24">Spark 1</text>
+  <line x1="861" y1="289" x2="925" y2="289" stroke="#a3e635" stroke-width="4"></line>
+  <circle cx="861" cy="289" r="6" fill="#a3e635"></circle>
+  <circle cx="925" cy="289" r="6" fill="#a3e635"></circle>
+  <rect x="925" y="266" width="461" height="46" rx="8" fill="#334155"></rect>
+  <rect x="925" y="266" width="306" height="46" rx="8" fill="#a3e635"></rect>
+  <text x="941" y="297" fill="#111827" font-family="Inter,Arial,sans-serif" font-weight="700" font-size="24">Inkling Small ≈ 85 GB</text>
+  <text x="1370" y="297" text-anchor="end" fill="#e2e8f0" font-family="Inter,Arial,sans-serif" font-size="24">Spark 2</text>
+  <text x="400" y="354" fill="#cbd5e1" font-family="Inter,Arial,sans-serif" font-size="24">NVFP4, split in two over the ConnectX-7 cable</text>
+  <rect x="24" y="388" width="1392" height="130" rx="14" fill="#1e293b" stroke="#334155" stroke-width="2"></rect>
+  <text x="48" y="430" fill="#a3e635" font-family="Inter,Arial,sans-serif" font-size="22">03</text>
+  <text x="88" y="430" fill="#fff" font-family="Inter,Arial,sans-serif" font-weight="700" font-size="30">MacBook Pro</text>
+  <text x="48" y="464" fill="#cbd5e1" font-family="Inter,Arial,sans-serif" font-size="22">M5 Max, 128 GB</text>
+  <rect x="400" y="408" width="461" height="46" rx="8" fill="#334155"></rect>
+  <rect x="400" y="408" width="129" height="46" rx="8" fill="#a3e635"></rect>
+  <text x="416" y="439" fill="#111827" font-family="Inter,Arial,sans-serif" font-weight="700" font-size="24">Qwen 4</text>
+  <text x="845" y="439" text-anchor="end" fill="#e2e8f0" font-family="Inter,Arial,sans-serif" font-size="24">≈ 100 GB left</text>
+  <text x="885" y="439" fill="#fff" font-family="Inter,Arial,sans-serif" font-size="24">35.9 GB download, ≈ 25 GB in memory</text>
+  <text x="400" y="496" fill="#cbd5e1" font-family="Inter,Arial,sans-serif" font-size="24">Ollama; the 25 GB measured on an M1 Max · Inkling Small does not fit at 4 bits</text>
+  <rect x="24" y="530" width="1392" height="130" rx="14" fill="#1e293b" stroke="#334155" stroke-width="2"></rect>
+  <text x="48" y="572" fill="#a3e635" font-family="Inter,Arial,sans-serif" font-size="22">04</text>
+  <text x="88" y="572" fill="#fff" font-family="Inter,Arial,sans-serif" font-weight="700" font-size="30">Mac Pro 5,1</text>
+  <text x="48" y="606" fill="#cbd5e1" font-family="Inter,Arial,sans-serif" font-size="22">RTX 3090 and DDR3</text>
+  <rect x="400" y="550" width="86" height="46" rx="8" fill="#334155"></rect>
+  <rect x="400" y="550" width="74" height="46" rx="8" fill="#a3e635"></rect>
+  <text x="502" y="581" fill="#fff" font-family="Inter,Arial,sans-serif" font-size="24">card 24 GB: Qwen 4 UD-IQ4_XS, 20.5 GB</text>
+  <rect x="980" y="550" width="270" height="46" rx="8" fill="#334155"></rect>
+  <text x="996" y="581" fill="#e2e8f0" font-family="Inter,Arial,sans-serif" font-size="24">system, up to 64 GB</text>
+  <text x="400" y="638" fill="#cbd5e1" font-family="Inter,Arial,sans-serif" font-size="24">llama.cpp; 20.5 GB in memory, the n-gram table stays outside the card</text>
+  <text x="1404" y="688" text-anchor="end" fill="#64748b" font-family="Inter,Arial,sans-serif" font-size="15">Diagram: webconsulting, from Apple’s and NVIDIA’s specifications and the model builds named on this page and the Qwen 4 page (5 Dec 2026)</text>
+</svg>
