@@ -2,57 +2,84 @@
   "id": "jev",
   "page": 2083,
   "slug": "/ai/jev",
+  "placements": [
+    {
+      "slug": "/ai/jev"
+    }
+  ],
   "title": "Jev: overview film",
-  "header": "Jev in 52 seconds",
-  "description": "<p>Forms that understand what people write. A narrated tour, recorded in this TYPO3 v14 lab, with English captions.</p>",
-  "mp4": "jev-492385ba.mp4",
-  "poster": "jev-poster-492385ba.webp",
-  "vtt": "jev-cff37187.en.vtt",
-  "duration": 52.195,
+  "header": "Jev",
+  "description": "<p>When a customer describes a problem, Jev can send the message straight to support. The customer need not choose a department.</p>",
+  "mp4": "jev-040304e0.mp4",
+  "poster": "jev-poster-040304e0.webp",
+  "vtt": "jev-040304e0.en.vtt",
+  "duration": 35.773,
   "width": 1920,
   "height": 1080,
   "fps": 30,
   "sound": true,
-  "alt": "Overview film, 52 seconds: Jev for TYPO3 v14. Empty messages stay unsent; Mail finds its team; Try a decision first; Every call on record. Narrated, with English captions.",
+  "alt": "Overview film, 36 seconds: Jev. Jev for teams sharing a TYPO3 contact form. Narrated, with selectable captions.",
   "transcript": [
     {
-      "at": "0:02",
-      "text": "Every form message lands in one inbox, and a person forwards it to sales, support or accounting."
+      "at": "0:00",
+      "text": "When a customer describes a problem, Jev can send the message straight to support. The customer need not choose a department."
     },
     {
-      "at": "0:10",
-      "text": "Jev brings TypeSafe AI’s typed decisions into TYPO3 forms."
+      "at": "0:09",
+      "text": "An empty message gives the team nothing to work with. The form asks the visitor for more detail."
     },
     {
       "at": "0:17",
-      "text": "Messages with nothing to answer cannot be sent. Borderline ones go through."
+      "text": "Enter a sample support request in the playground. Check the suggested team and confidence before using the rule."
     },
     {
-      "at": "0:24",
-      "text": "A decision picks the receiver, so each message reaches the right team."
+      "at": "0:27",
+      "text": "Look up the call in the run log. You can check the answer, how long it took and the cost."
     },
     {
-      "at": "0:30",
-      "text": "Try a decision on sample text, and see each answer with its confidence."
-    },
-    {
-      "at": "0:36",
-      "text": "The run log records every call, with its latency and its cost."
-    },
-    {
-      "at": "0:43",
-      "text": "Jev. When the AI is unsure, the form still works."
+      "at": "0:33",
+      "text": "Try the forms in the lab."
     }
   ],
   "captions": {
     "language": "en",
     "label": "English",
-    "burnedIn": false
+    "burnedIn": false,
+    "cueLines": [
+      0,
+      0,
+      0,
+      1,
+      1,
+      2,
+      2,
+      3,
+      3,
+      4
+    ],
+    "languages": [
+      "en",
+      "de",
+      "hu",
+      "zh"
+    ]
   },
   "bytes": {
-    "mp4": 4099970,
-    "poster": 24078,
-    "vtt": 755
+    "mp4": 2308578,
+    "poster": 20598,
+    "vtt": 817,
+    "captionTracks": {
+      "en": 817,
+      "de": 761,
+      "hu": 829,
+      "zh": 568
+    }
   },
-  "generator": "packages/site_package/Build/Film/render-films.mjs"
+  "generator": "packages/site_package/Build/Film/render-films.mjs",
+  "captionTracks": {
+    "en": "jev-040304e0.en.vtt",
+    "de": "jev-040304e0.de.vtt",
+    "hu": "jev-040304e0.hu.vtt",
+    "zh": "jev-040304e0.zh.vtt"
+  }
 }

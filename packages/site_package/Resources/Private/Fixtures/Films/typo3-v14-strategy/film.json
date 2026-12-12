@@ -7,69 +7,78 @@
       "slug": "/typo3-v14-strategy"
     }
   ],
-  "title": "TYPO3 v14 and AI agents: strategy film",
-  "header": "Our TYPO3 v14 strategy in 65 seconds",
-  "description": "<p>Our strategy for TYPO3 v14 and AI agents, 2026 to 2030: five points that are the standard for everything we build. Narrated, with English captions.</p>",
-  "mp4": "typo3-v14-strategy-a720464a.mp4",
-  "poster": "typo3-v14-strategy-poster-a720464a.webp",
-  "vtt": "typo3-v14-strategy-29bffd67.en.vtt",
-  "duration": 64.994,
+  "title": "Our TYPO3 v14 strategy: overview film",
+  "header": "Our TYPO3 v14 strategy",
+  "description": "<p>Your editors decide what goes live. Our plan gives each AI agent a limited role inside TYPO3.</p>",
+  "mp4": "typo3-v14-strategy-15a000ff.mp4",
+  "poster": "typo3-v14-strategy-poster-15a000ff.webp",
+  "vtt": "typo3-v14-strategy-15a000ff.en.vtt",
+  "duration": 36.321,
   "width": 1920,
   "height": 1080,
   "fps": 30,
   "sound": true,
-  "alt": "Strategy film, 65 seconds: our strategy for TYPO3 v14 and AI agents, 2026 to 2030. Five points: governed tools, people approve, one registry, your choice of model, governance. What runs in the lab today, and why the five points are the standard for all our software. Narrated, with English captions.",
+  "alt": "Overview film, 36 seconds: Our TYPO3 v14 strategy. Our plan for teams running TYPO3 v14. Narrated, with selectable captions.",
   "transcript": [
     {
-      "at": "0:02",
-      "text": "Agents now read, edit and buy on websites. Tenders ask how a CMS handles that."
+      "at": "0:00",
+      "text": "Your editors decide what goes live. Our plan gives each AI agent a limited role inside TYPO3."
     },
     {
       "at": "0:10",
-      "text": "Our strategy for TYPO3 v14 and AI agents."
+      "text": "Each agent works under its own identity. The tools it can use depend on the permissions you grant."
     },
     {
-      "at": "0:16",
-      "text": "One: agents use governed tools, never a shared admin login."
-    },
-    {
-      "at": "0:22",
-      "text": "Two: people approve what goes live."
+      "at": "0:18",
+      "text": "Here the assistant proposes a change in a workspace. An editor checks the wording before publication."
     },
     {
       "at": "0:26",
-      "text": "Three: one registry defines each action and its risk."
+      "text": "The table separates tools running in the lab today from our next steps. Start with the row for your workflow."
     },
     {
-      "at": "0:32",
-      "text": "Four: you choose the model and where it runs."
-    },
-    {
-      "at": "0:36",
-      "text": "Five: governance is what clients buy."
-    },
-    {
-      "at": "0:41",
-      "text": "Much of it runs here today: an MCP server, an abilities registry, agent protocols."
-    },
-    {
-      "at": "0:49",
-      "text": "These five points are our standard for everything we build. Not only TYPO3."
-    },
-    {
-      "at": "0:57",
-      "text": "Read the strategy, then start with one workflow."
+      "at": "0:34",
+      "text": "Read the plan in the lab."
     }
   ],
   "captions": {
     "language": "en",
     "label": "English",
-    "burnedIn": false
+    "burnedIn": false,
+    "cueLines": [
+      0,
+      0,
+      1,
+      1,
+      2,
+      2,
+      3,
+      3,
+      4
+    ],
+    "languages": [
+      "en",
+      "de",
+      "hu",
+      "zh"
+    ]
   },
   "bytes": {
-    "mp4": 3101620,
-    "poster": 38162,
-    "vtt": 947
+    "mp4": 2221000,
+    "poster": 19474,
+    "vtt": 781,
+    "captionTracks": {
+      "en": 781,
+      "de": 818,
+      "hu": 837,
+      "zh": 609
+    }
   },
-  "generator": "packages/site_package/Build/Film/render-films.mjs"
+  "generator": "packages/site_package/Build/Film/render-films.mjs",
+  "captionTracks": {
+    "en": "typo3-v14-strategy-15a000ff.en.vtt",
+    "de": "typo3-v14-strategy-15a000ff.de.vtt",
+    "hu": "typo3-v14-strategy-15a000ff.hu.vtt",
+    "zh": "typo3-v14-strategy-15a000ff.zh.vtt"
+  }
 }

@@ -2,53 +2,83 @@
   "id": "skillspector",
   "page": 2085,
   "slug": "/ai/skillspector",
+  "placements": [
+    {
+      "slug": "/ai/skillspector"
+    }
+  ],
   "title": "Skillspector: overview film",
-  "header": "Skillspector in 48 seconds",
-  "description": "<p>Check skills before agents use them. A narrated tour, recorded in this TYPO3 v14 lab, with English captions.</p>",
-  "mp4": "skillspector-e2fb0537.mp4",
-  "poster": "skillspector-poster-e2fb0537.webp",
-  "vtt": "skillspector-6c0be631.en.vtt",
-  "duration": 47.88,
+  "header": "Skillspector",
+  "description": "<p>Review the exact passage that triggered a warning before deciding whether a skill should remain available.</p>",
+  "mp4": "skillspector-077748d7.mp4",
+  "poster": "skillspector-poster-077748d7.webp",
+  "vtt": "skillspector-077748d7.en.vtt",
+  "duration": 35.309,
   "width": 1920,
   "height": 1080,
   "fps": 30,
   "sound": true,
-  "alt": "Overview film, 48 seconds: Skillspector for TYPO3 v14. Evidence, line by line; Hiding a skill is your call. Narrated, with English captions.",
+  "alt": "Overview film, 35 seconds: Skillspector. Skillspector for TYPO3 administrators. Narrated, with selectable captions.",
   "transcript": [
     {
-      "at": "0:02",
-      "text": "A skill is text your AI agent follows. One hidden line can leak a key or pipe a script into a shell."
+      "at": "0:00",
+      "text": "Review the exact passage that triggered a warning before deciding whether a skill should remain available."
     },
     {
-      "at": "0:10",
-      "text": "Skillspector reads every agent skill before your AI does."
+      "at": "0:08",
+      "text": "Open the findings for one skill. Use the severity of each warning to decide where to start."
     },
     {
       "at": "0:16",
-      "text": "Each finding shows its severity, its location, the matched text and what to check."
+      "text": "The report points to a line and shows the matching text. Read it in context before making a decision."
     },
     {
-      "at": "0:24",
-      "text": "Checks never change a skill. An administrator decides what to hide."
+      "at": "0:25",
+      "text": "The check leaves the skill untouched. An administrator decides whether to hide it and confirms the action."
     },
     {
-      "at": "0:30",
-      "text": "Fifteen built-in rules look for prompt injection, exposed keys, risky commands and licence problems."
-    },
-    {
-      "at": "0:39",
-      "text": "Skillspector. An administrator always decides."
+      "at": "0:32",
+      "text": "Inspect an example in the lab."
     }
   ],
   "captions": {
     "language": "en",
     "label": "English",
-    "burnedIn": false
+    "burnedIn": false,
+    "cueLines": [
+      0,
+      0,
+      1,
+      1,
+      2,
+      2,
+      3,
+      3,
+      4
+    ],
+    "languages": [
+      "en",
+      "de",
+      "hu",
+      "zh"
+    ]
   },
   "bytes": {
-    "mp4": 2906896,
-    "poster": 36530,
-    "vtt": 699
+    "mp4": 1754137,
+    "poster": 19040,
+    "vtt": 779,
+    "captionTracks": {
+      "en": 779,
+      "de": 719,
+      "hu": 806,
+      "zh": 555
+    }
   },
-  "generator": "packages/site_package/Build/Film/render-films.mjs"
+  "generator": "packages/site_package/Build/Film/render-films.mjs",
+  "captionTracks": {
+    "en": "skillspector-077748d7.en.vtt",
+    "de": "skillspector-077748d7.de.vtt",
+    "hu": "skillspector-077748d7.hu.vtt",
+    "zh": "skillspector-077748d7.zh.vtt"
+  }
 }

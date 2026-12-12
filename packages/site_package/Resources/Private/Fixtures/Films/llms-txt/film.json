@@ -2,53 +2,84 @@
   "id": "llms-txt",
   "page": 2087,
   "slug": "/ai/llms-txt",
+  "placements": [
+    {
+      "slug": "/ai/llms-txt"
+    }
+  ],
   "title": "llms.txt: overview film",
-  "header": "llms.txt in 55 seconds",
-  "description": "<p>Your site, explained to AI agents. A narrated tour, recorded in this TYPO3 v14 lab, with English captions.</p>",
-  "mp4": "llms-txt-4cd0c498.mp4",
-  "poster": "llms-txt-poster-4cd0c498.webp",
-  "vtt": "llms-txt-6806a26e.en.vtt",
-  "duration": 55.285,
+  "header": "llms.txt",
+  "description": "<p>Turn the titles and descriptions your editors already write into a guide that AI tools can read.</p>",
+  "mp4": "llms-txt-7621a2ad.mp4",
+  "poster": "llms-txt-poster-7621a2ad.webp",
+  "vtt": "llms-txt-7621a2ad.en.vtt",
+  "duration": 37.433,
   "width": 1920,
   "height": 1080,
   "fps": 30,
   "sound": true,
-  "alt": "Overview film, 55 seconds: llms.txt for TYPO3 v14. An operating guide for agents; One file per language; No extra fields to fill. Narrated, with English captions.",
+  "alt": "Overview film, 37 seconds: llms.txt. llms.txt for multilingual TYPO3 sites. Narrated, with selectable captions.",
   "transcript": [
     {
-      "at": "0:02",
-      "text": "AI agents read your site without a map, and a hand-written llms.txt goes stale with the next new page."
+      "at": "0:00",
+      "text": "Turn the titles and descriptions your editors already write into a guide that AI tools can read."
     },
     {
-      "at": "0:12",
-      "text": "Every TYPO3 site and language serves an llms.txt and an agents.md, built from the page tree."
+      "at": "0:08",
+      "text": "Editors keep working in page properties. The title names the link and the description explains what readers will find."
     },
     {
-      "at": "0:24",
-      "text": "agents.md lists the machine interfaces your site really has."
+      "at": "0:18",
+      "text": "Open the translated file. Its titles and addresses point to the matching language version of each page."
     },
     {
-      "at": "0:31",
-      "text": "Each language gets its own file, with translated titles and URLs."
+      "at": "0:26",
+      "text": "The companion file, agents dot M D, tells an agent which interfaces the site actually provides."
     },
     {
-      "at": "0:37",
-      "text": "Page titles and descriptions become the links, so there is nothing extra to maintain."
-    },
-    {
-      "at": "0:45",
-      "text": "llms.txt for TYPO3. Always up to date."
+      "at": "0:34",
+      "text": "Inspect the files in the lab."
     }
   ],
   "captions": {
     "language": "en",
     "label": "English",
-    "burnedIn": false
+    "burnedIn": false,
+    "cueLines": [
+      0,
+      0,
+      1,
+      1,
+      1,
+      2,
+      2,
+      3,
+      3,
+      4
+    ],
+    "languages": [
+      "en",
+      "de",
+      "hu",
+      "zh"
+    ]
   },
   "bytes": {
-    "mp4": 4543168,
-    "poster": 86080,
-    "vtt": 685
+    "mp4": 3142282,
+    "poster": 23308,
+    "vtt": 816,
+    "captionTracks": {
+      "en": 816,
+      "de": 728,
+      "hu": 778,
+      "zh": 545
+    }
   },
-  "generator": "packages/site_package/Build/Film/render-films.mjs"
+  "generator": "packages/site_package/Build/Film/render-films.mjs",
+  "captionTracks": {
+    "en": "llms-txt-7621a2ad.en.vtt",
+    "de": "llms-txt-7621a2ad.de.vtt",
+    "hu": "llms-txt-7621a2ad.hu.vtt",
+    "zh": "llms-txt-7621a2ad.zh.vtt"
+  }
 }

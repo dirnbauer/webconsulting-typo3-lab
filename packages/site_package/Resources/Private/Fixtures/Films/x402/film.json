@@ -2,53 +2,84 @@
   "id": "x402",
   "page": 1077,
   "slug": "/features/x402-paywall",
+  "placements": [
+    {
+      "slug": "/features/x402-paywall"
+    }
+  ],
   "title": "x402 Paywall: overview film",
-  "header": "x402 Paywall in 55 seconds",
-  "description": "<p>Paid content for people and AI agents. A narrated tour, recorded in this TYPO3 v14 lab, with English captions.</p>",
-  "mp4": "x402-0a5f1fad.mp4",
-  "poster": "x402-poster-0a5f1fad.webp",
-  "vtt": "x402-6f10786a.en.vtt",
-  "duration": 54.735,
+  "header": "x402 Paywall",
+  "description": "<p>Set a price on one TYPO3 page and check what a client receives before any money changes hands.</p>",
+  "mp4": "x402-34175774.mp4",
+  "poster": "x402-poster-34175774.webp",
+  "vtt": "x402-34175774.en.vtt",
+  "duration": 33.185,
   "width": 1920,
   "height": 1080,
   "fps": 30,
   "sound": true,
-  "alt": "Overview film, 55 seconds: x402 Paywall for TYPO3 v14. A price in the page properties; Test without spending money; Revenue and a setup check. Narrated, with English captions.",
+  "alt": "Overview film, 33 seconds: x402 Paywall. x402 Paywall for TYPO3 site owners. Narrated, with selectable captions.",
   "transcript": [
     {
-      "at": "0:02",
-      "text": "Selling one article or one API call means accounts, card forms and fees. AI agents cannot fill in a checkout at all."
+      "at": "0:00",
+      "text": "Set a price on one TYPO3 page and check what a client receives before any money changes hands."
     },
     {
-      "at": "0:13",
-      "text": "x402 Paywall sells TYPO3 pages and API routes for small USDC amounts."
+      "at": "0:08",
+      "text": "Open the page properties, switch on the paywall and enter the price for this page."
     },
     {
-      "at": "0:23",
-      "text": "Switch the paywall on in the page properties, and set a price."
+      "at": "0:15",
+      "text": "The simulator requests the page and explains the payment details in the response. The test spends nothing."
     },
     {
-      "at": "0:28",
-      "text": "The simulator requests a paid page and decodes the HTTP 402 answer."
+      "at": "0:24",
+      "text": "Open the dashboard to check the site configuration and review revenue from settled payments."
     },
     {
-      "at": "0:37",
-      "text": "The dashboard shows settled revenue and checks the setup of each site."
-    },
-    {
-      "at": "0:44",
-      "text": "x402 Paywall. People pay from their wallet, agents through HTTP headers."
+      "at": "0:30",
+      "text": "Explore the simulator in the lab."
     }
   ],
   "captions": {
     "language": "en",
     "label": "English",
-    "burnedIn": false
+    "burnedIn": false,
+    "cueLines": [
+      0,
+      0,
+      1,
+      1,
+      2,
+      2,
+      2,
+      3,
+      3,
+      4
+    ],
+    "languages": [
+      "en",
+      "de",
+      "hu",
+      "zh"
+    ]
   },
   "bytes": {
-    "mp4": 3977496,
-    "poster": 37948,
-    "vtt": 703
+    "mp4": 1979880,
+    "poster": 19612,
+    "vtt": 786,
+    "captionTracks": {
+      "en": 786,
+      "de": 767,
+      "hu": 692,
+      "zh": 534
+    }
   },
-  "generator": "packages/site_package/Build/Film/render-films.mjs"
+  "generator": "packages/site_package/Build/Film/render-films.mjs",
+  "captionTracks": {
+    "en": "x402-34175774.en.vtt",
+    "de": "x402-34175774.de.vtt",
+    "hu": "x402-34175774.hu.vtt",
+    "zh": "x402-34175774.zh.vtt"
+  }
 }

@@ -2,57 +2,84 @@
   "id": "features",
   "page": 1068,
   "slug": "/features",
+  "placements": [
+    {
+      "slug": "/features"
+    }
+  ],
   "title": "Website tools: overview film",
-  "header": "Website tools in 75 seconds",
-  "description": "<p>17 tools, each one running in this lab. A narrated tour, recorded in this TYPO3 v14 lab, with English captions.</p>",
-  "mp4": "features-b8b3fddf.mp4",
-  "poster": "features-poster-b8b3fddf.webp",
-  "vtt": "features-7f3aa68b.en.vtt",
-  "duration": 75.47,
+  "header": "Website tools",
+  "description": "<p>Explore 17 tools for building and editing TYPO3 sites. You can try each one in this lab.</p>",
+  "mp4": "features-199dc4d9.mp4",
+  "poster": "features-poster-199dc4d9.webp",
+  "vtt": "features-199dc4d9.en.vtt",
+  "duration": 39.358,
   "width": 1920,
   "height": 1080,
   "fps": 30,
   "sound": true,
-  "alt": "Overview film, 75 seconds: 17 website tools for TYPO3 v14, in four groups: design systems, editing, search and forms, sign-in, payments and APIs. Narrated, with English captions.",
+  "alt": "Overview film, 39 seconds: Website tools. For TYPO3 agencies and editors. Narrated, with selectable captions.",
   "transcript": [
     {
-      "at": "0:02",
-      "text": "Every client site needs pages, editing, search, forms and sign-in, and each project builds them again."
+      "at": "0:00",
+      "text": "Explore 17 tools for building and editing TYPO3 sites. You can try each one in this lab."
     },
     {
-      "at": "0:11",
-      "text": "This lab runs 17 website tools for TYPO3 v14, each with live screenshots."
+      "at": "0:08",
+      "text": "Desiderio, the design system, brings 244 finished elements. One theme preset sets colours and fonts for all of them."
     },
     {
       "at": "0:20",
-      "text": "Desiderio and Astryx bring complete design systems, and Innesto adds new elements. The Blog and News publish articles."
+      "text": "Editors work on the page, in the Records module and in Word files. Then they publish in one click."
     },
     {
-      "at": "0:30",
-      "text": "Editors type on the page itself, see records as cards and edit them in a side panel. They publish in one click, edit pages in Word and crop images in the browser."
+      "at": "0:29",
+      "text": "The Solr search finds your content fast. With Powermail, editors build the forms themselves."
     },
     {
-      "at": "0:44",
-      "text": "Solr finds the right page, and Powermail builds the forms."
-    },
-    {
-      "at": "0:49",
-      "text": "WorkOS adds sign-in, x402 charges per page, sg_apicore opens a documented REST API, and nr-vault keeps API keys encrypted."
-    },
-    {
-      "at": "1:04",
-      "text": "Every tool runs on TYPO3 v14. Start with the free design system."
+      "at": "0:36",
+      "text": "Explore all 17 tools in the lab."
     }
   ],
   "captions": {
     "language": "en",
     "label": "English",
-    "burnedIn": false
+    "burnedIn": false,
+    "cueLines": [
+      0,
+      0,
+      1,
+      1,
+      2,
+      2,
+      2,
+      3,
+      3,
+      4
+    ],
+    "languages": [
+      "en",
+      "de",
+      "hu",
+      "zh"
+    ]
   },
   "bytes": {
-    "mp4": 5798136,
-    "poster": 48238,
-    "vtt": 981
+    "mp4": 2247338,
+    "poster": 22172,
+    "vtt": 806,
+    "captionTracks": {
+      "en": 806,
+      "de": 752,
+      "hu": 817,
+      "zh": 623
+    }
   },
-  "generator": "packages/site_package/Build/Film/render-films.mjs"
+  "generator": "packages/site_package/Build/Film/render-films.mjs",
+  "captionTracks": {
+    "en": "features-199dc4d9.en.vtt",
+    "de": "features-199dc4d9.de.vtt",
+    "hu": "features-199dc4d9.hu.vtt",
+    "zh": "features-199dc4d9.zh.vtt"
+  }
 }

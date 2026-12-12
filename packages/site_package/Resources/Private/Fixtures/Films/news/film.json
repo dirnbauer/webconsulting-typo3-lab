@@ -2,57 +2,89 @@
   "id": "news",
   "page": 8181,
   "slug": "/features/news",
+  "placements": [
+    {
+      "slug": "/features/news"
+    }
+  ],
   "title": "News: overview film",
-  "header": "News in 57 seconds",
-  "description": "<p>Articles and releases in your theme. A narrated tour, recorded in this TYPO3 v14 lab, with English captions.</p>",
-  "mp4": "news-1d292125.mp4",
-  "poster": "news-poster-1d292125.webp",
-  "vtt": "news-b87524e4.en.vtt",
-  "duration": 56.582,
+  "header": "News",
+  "description": "<p>Write a story in the familiar news form. The list and the article already match your site.</p>",
+  "mp4": "news-ec802179.mp4",
+  "poster": "news-poster-ec802179.webp",
+  "vtt": "news-ec802179.en.vtt",
+  "duration": 40.551,
   "width": 1920,
   "height": 1080,
   "fps": 30,
   "sound": true,
-  "alt": "Overview film, 57 seconds: News for TYPO3 v14. Cards with page numbers; Date, teaser and content; A familiar form for editors; The same list in dark mode. Narrated, with English captions.",
+  "alt": "Overview film, 41 seconds: News. Desiderio templates for TYPO3 news editors. Narrated, with selectable captions.",
   "transcript": [
     {
-      "at": "0:02",
-      "text": "The News extension is the standard for articles in TYPO3, but every project restyles its list and its articles."
+      "at": "0:00",
+      "text": "Write a story in the familiar news form. The list and the article already match your site."
     },
     {
-      "at": "0:11",
-      "text": "Desiderio’s templates give News your theme, from the list to the article."
+      "at": "0:08",
+      "text": "Add a title, teaser and text. The other tabs hold media, categories and related stories."
     },
     {
-      "at": "0:18",
-      "text": "The list shows each article as a card, with its date, a teaser and page numbers below."
+      "at": "0:17",
+      "text": "The list shows a date and a short introduction on each card. Readers choose the story they want."
     },
     {
-      "at": "0:26",
-      "text": "Articles open with the date, the title and the teaser, followed by content elements."
+      "at": "0:25",
+      "text": "The article opens with the headline and teaser. The content elements follow underneath."
     },
     {
-      "at": "0:33",
-      "text": "Editors write in a record form, with tabs for media, categories and related articles."
+      "at": "0:32",
+      "text": "Change the colour scheme. The cards and badges follow the rest of your site."
     },
     {
-      "at": "0:42",
-      "text": "Switch to dark mode, and cards, badges and page numbers follow."
-    },
-    {
-      "at": "0:48",
-      "text": "News by Georg Ringer, styled by Desiderio."
+      "at": "0:37",
+      "text": "See the news examples in the lab."
     }
   ],
   "captions": {
     "language": "en",
     "label": "English",
-    "burnedIn": false
+    "burnedIn": false,
+    "cueLines": [
+      0,
+      0,
+      1,
+      1,
+      2,
+      2,
+      3,
+      3,
+      4,
+      4,
+      5
+    ],
+    "languages": [
+      "en",
+      "de",
+      "hu",
+      "zh"
+    ]
   },
   "bytes": {
-    "mp4": 3928607,
-    "poster": 40916,
-    "vtt": 819
+    "mp4": 1988210,
+    "poster": 20652,
+    "vtt": 876,
+    "captionTracks": {
+      "en": 876,
+      "de": 820,
+      "hu": 847,
+      "zh": 640
+    }
   },
-  "generator": "packages/site_package/Build/Film/render-films.mjs"
+  "generator": "packages/site_package/Build/Film/render-films.mjs",
+  "captionTracks": {
+    "en": "news-ec802179.en.vtt",
+    "de": "news-ec802179.de.vtt",
+    "hu": "news-ec802179.hu.vtt",
+    "zh": "news-ec802179.zh.vtt"
+  }
 }

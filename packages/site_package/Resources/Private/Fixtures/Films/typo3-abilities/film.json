@@ -2,53 +2,83 @@
   "id": "typo3-abilities",
   "page": 1240,
   "slug": "/ai/typo3-abilities",
+  "placements": [
+    {
+      "slug": "/ai/typo3-abilities"
+    }
+  ],
   "title": "Abilities Registry: overview film",
-  "header": "Abilities Registry in 47 seconds",
-  "description": "<p>Decide what AI agents may do in TYPO3. A narrated tour, recorded in this TYPO3 v14 lab, with English captions.</p>",
-  "mp4": "typo3-abilities-ee5a5c2b.mp4",
-  "poster": "typo3-abilities-poster-ee5a5c2b.webp",
-  "vtt": "typo3-abilities-655f9a40.en.vtt",
-  "duration": 47.38,
+  "header": "Abilities Registry",
+  "description": "<p>Check which actions are available to an agent, which need a person and what happened on each attempt.</p>",
+  "mp4": "typo3-abilities-183abe77.mp4",
+  "poster": "typo3-abilities-poster-183abe77.webp",
+  "vtt": "typo3-abilities-183abe77.en.vtt",
+  "duration": 33.663,
   "width": 1920,
   "height": 1080,
   "fps": 30,
   "sound": true,
-  "alt": "Overview film, 47 seconds: Abilities Registry for TYPO3 v14. Everything the site can do; People approve risky actions; Every attempt on record. Narrated, with English captions.",
+  "alt": "Overview film, 34 seconds: Abilities Registry. Abilities Registry for TYPO3 administrators. Narrated, with selectable captions.",
   "transcript": [
     {
-      "at": "0:02",
-      "text": "MCP, REST, webhooks and the CLI each get their own checks, and nobody can say which agent did what."
+      "at": "0:00",
+      "text": "Check which actions are available to an agent, which need a person and what happened on each attempt."
     },
     {
-      "at": "0:12",
-      "text": "The Abilities Registry describes each action once, with its scopes and its risk."
+      "at": "0:08",
+      "text": "The catalogue lists the actions the site provides and the interfaces that can call each one."
     },
     {
-      "at": "0:19",
-      "text": "One catalogue lists everything the site can do, and how to call it on every surface."
+      "at": "0:16",
+      "text": "For a high-risk action, a person must review the request. The agent cannot approve its own work."
     },
     {
-      "at": "0:26",
-      "text": "High-risk abilities need a person’s approval. Tokens and agents can never approve."
+      "at": "0:24",
+      "text": "Find the action in the log. It records denied attempts as well as successful calls."
     },
     {
-      "at": "0:34",
-      "text": "Every attempt is traced, denials included."
-    },
-    {
-      "at": "0:39",
-      "text": "Abilities Registry. A trace for every attempt."
+      "at": "0:31",
+      "text": "Browse the examples in the lab."
     }
   ],
   "captions": {
     "language": "en",
     "label": "English",
-    "burnedIn": false
+    "burnedIn": false,
+    "cueLines": [
+      0,
+      0,
+      1,
+      1,
+      2,
+      2,
+      3,
+      3,
+      4
+    ],
+    "languages": [
+      "en",
+      "de",
+      "hu",
+      "zh"
+    ]
   },
   "bytes": {
-    "mp4": 3062946,
-    "poster": 46246,
-    "vtt": 688
+    "mp4": 1927183,
+    "poster": 19788,
+    "vtt": 754,
+    "captionTracks": {
+      "en": 754,
+      "de": 795,
+      "hu": 804,
+      "zh": 570
+    }
   },
-  "generator": "packages/site_package/Build/Film/render-films.mjs"
+  "generator": "packages/site_package/Build/Film/render-films.mjs",
+  "captionTracks": {
+    "en": "typo3-abilities-183abe77.en.vtt",
+    "de": "typo3-abilities-183abe77.de.vtt",
+    "hu": "typo3-abilities-183abe77.hu.vtt",
+    "zh": "typo3-abilities-183abe77.zh.vtt"
+  }
 }

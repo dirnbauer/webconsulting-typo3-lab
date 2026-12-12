@@ -2,57 +2,87 @@
   "id": "easy-workspace",
   "page": 1071,
   "slug": "/features/easy-workspace",
+  "placements": [
+    {
+      "slug": "/features/easy-workspace"
+    }
+  ],
   "title": "Easy Workspace: overview film",
-  "header": "Easy Workspace in 50 seconds",
-  "description": "<p>Review and publish a page in one click. A narrated tour, recorded in this TYPO3 v14 lab, with English captions.</p>",
-  "mp4": "easy-workspace-d6677b1b.mp4",
-  "poster": "easy-workspace-poster-d6677b1b.webp",
-  "vtt": "easy-workspace-2d0dde10.en.vtt",
-  "duration": 49.581,
+  "header": "Easy Workspace",
+  "description": "<p>For TYPO3 editors: review and publish the page you are on, without opening the Workspaces module.</p>",
+  "mp4": "easy-workspace-5bdbf78e.mp4",
+  "poster": "easy-workspace-poster-5bdbf78e.webp",
+  "vtt": "easy-workspace-5bdbf78e.en.vtt",
+  "duration": 39.801,
   "width": 1920,
   "height": 1080,
   "fps": 30,
   "sound": true,
-  "alt": "Overview film, 50 seconds: Easy Workspace for TYPO3 v14. Pending changes, per page; Publish what is ready; No translation left behind; The rest waits for later. Narrated, with English captions.",
+  "alt": "Overview film, 40 seconds: Easy Workspace. For TYPO3 editors who work in a workspace. Narrated, with selectable captions.",
   "transcript": [
     {
-      "at": "0:02",
-      "text": "The Workspaces module lists changes for whole page trees, so editors leave publishing to an admin."
+      "at": "0:00",
+      "text": "For TYPO3 editors: review and publish the page you are on, without opening the Workspaces module."
     },
     {
-      "at": "0:10",
-      "text": "Easy Workspace adds a publishing dropdown to the TYPO3 toolbar."
+      "at": "0:09",
+      "text": "A dropdown in the top bar lists every change that waits on this page."
     },
     {
       "at": "0:16",
-      "text": "The toolbar counts the pending changes of the page you are on."
+      "text": "Every change starts ticked. Untick what is not ready yet."
     },
     {
       "at": "0:22",
-      "text": "Every change starts selected. Untick what is not ready yet."
+      "text": "Yes. Changes in other languages get their own section, and they publish with the rest."
     },
     {
-      "at": "0:28",
-      "text": "Changes in other languages get their own section, and publish with the rest."
+      "at": "0:30",
+      "text": "Press Publish. What you left unticked stays in the workspace for later."
     },
     {
-      "at": "0:34",
-      "text": "Publish, and the unselected changes stay in the workspace."
-    },
-    {
-      "at": "0:40",
-      "text": "Easy Workspace, built on TYPO3’s own workspaces."
+      "at": "0:36",
+      "text": "Free and open source. Get it on GitHub."
     }
   ],
   "captions": {
     "language": "en",
     "label": "English",
-    "burnedIn": false
+    "burnedIn": false,
+    "cueLines": [
+      0,
+      0,
+      0,
+      1,
+      2,
+      3,
+      3,
+      4,
+      5
+    ],
+    "languages": [
+      "en",
+      "de",
+      "hu",
+      "zh"
+    ]
   },
   "bytes": {
-    "mp4": 3968594,
-    "poster": 34032,
-    "vtt": 749
+    "mp4": 2511264,
+    "poster": 27516,
+    "vtt": 767,
+    "captionTracks": {
+      "en": 767,
+      "de": 811,
+      "hu": 883,
+      "zh": 663
+    }
   },
-  "generator": "packages/site_package/Build/Film/render-films.mjs"
+  "generator": "packages/site_package/Build/Film/render-films.mjs",
+  "captionTracks": {
+    "en": "easy-workspace-5bdbf78e.en.vtt",
+    "de": "easy-workspace-5bdbf78e.de.vtt",
+    "hu": "easy-workspace-5bdbf78e.hu.vtt",
+    "zh": "easy-workspace-5bdbf78e.zh.vtt"
+  }
 }

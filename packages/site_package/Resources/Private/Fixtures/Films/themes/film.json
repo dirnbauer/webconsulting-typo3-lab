@@ -2,57 +2,90 @@
   "id": "themes",
   "page": 1311,
   "slug": "/themes",
+  "placements": [
+    {
+      "slug": "/themes"
+    }
+  ],
   "title": "Themes: overview film",
-  "header": "Themes in 53 seconds",
-  "description": "<p>15 presets, switched in the site settings. A narrated tour, recorded in this TYPO3 v14 lab, with English captions.</p>",
-  "mp4": "themes-7ee43147.mp4",
-  "poster": "themes-poster-7ee43147.webp",
-  "vtt": "themes-d4b76b30.en.vtt",
-  "duration": 53.124,
+  "header": "Themes",
+  "description": "<p>For teams who want a new look for their TYPO3 site: one theme preset changes every page, and no content changes.</p>",
+  "mp4": "themes-bea399f7.mp4",
+  "poster": "themes-poster-bea399f7.webp",
+  "vtt": "themes-bea399f7.en.vtt",
+  "duration": 41.758,
   "width": 1920,
   "height": 1080,
   "fps": 30,
   "sound": true,
-  "alt": "Overview film, 53 seconds: the 15 theme presets of Desiderio for TYPO3 v14 on the same pages, in light and dark mode. Narrated, with English captions.",
+  "alt": "Overview film, 42 seconds: Themes. For teams who want to change the look of their TYPO3 site. Narrated, with selectable captions.",
   "transcript": [
     {
-      "at": "0:02",
-      "text": "On most sites, a new brand colour means new templates, new CSS and a round of testing."
+      "at": "0:00",
+      "text": "For teams who want a new look for their TYPO3 site: one theme preset changes every page, and no content changes."
     },
     {
-      "at": "0:10",
-      "text": "Desiderio ships 15 theme presets. One setting changes the look of every page."
+      "at": "0:09",
+      "text": "Colours, fonts and corners, all together. Here is the start page in Marine, and now in Bloom."
     },
     {
       "at": "0:17",
-      "text": "Aurora, Marine, Forest, Ember, Bloom."
+      "text": "No. This is one pricing table in Marine, then Forest, then Bloom. The words and the layout stay the same."
     },
     {
-      "at": "0:22",
-      "text": "Each preset sets colours, fonts and corner radius together, on the same content."
+      "at": "0:25",
+      "text": "Every preset brings its own dark colours. Switch the page to dark, and each preset follows."
     },
     {
-      "at": "0:30",
-      "text": "Every preset has a dark mode, and visitors switch it from the header."
+      "at": "0:33",
+      "text": "Set Theme preset in the page properties, and all pages below follow."
     },
     {
-      "at": "0:35",
-      "text": "Pricing tables, dashboards and forms follow the same design tokens, with no template change."
-    },
-    {
-      "at": "0:44",
-      "text": "Start with one of the 15 presets, or design your own."
+      "at": "0:38",
+      "text": "Try all 15 presets in the lab."
     }
   ],
   "captions": {
     "language": "en",
     "label": "English",
-    "burnedIn": false
+    "burnedIn": false,
+    "cueLines": [
+      0,
+      0,
+      1,
+      1,
+      2,
+      2,
+      2,
+      3,
+      3,
+      4,
+      4,
+      5
+    ],
+    "languages": [
+      "en",
+      "de",
+      "hu",
+      "zh"
+    ]
   },
   "bytes": {
-    "mp4": 4302998,
-    "poster": 40464,
-    "vtt": 769
+    "mp4": 3241488,
+    "poster": 23734,
+    "vtt": 941,
+    "captionTracks": {
+      "en": 941,
+      "de": 910,
+      "hu": 899,
+      "zh": 760
+    }
   },
-  "generator": "packages/site_package/Build/Film/render-films.mjs"
+  "generator": "packages/site_package/Build/Film/render-films.mjs",
+  "captionTracks": {
+    "en": "themes-bea399f7.en.vtt",
+    "de": "themes-bea399f7.de.vtt",
+    "hu": "themes-bea399f7.hu.vtt",
+    "zh": "themes-bea399f7.zh.vtt"
+  }
 }

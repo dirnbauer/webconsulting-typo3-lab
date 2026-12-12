@@ -2,53 +2,91 @@
   "id": "content-types",
   "page": 1093,
   "slug": "/content-types",
+  "placements": [
+    {
+      "slug": "/content-types"
+    }
+  ],
   "title": "Content types: overview film",
-  "header": "Content types in 53 seconds",
-  "description": "<p>All 244 elements, sorted into 10 groups. A narrated tour, recorded in this TYPO3 v14 lab, with English captions.</p>",
-  "mp4": "content-types-86ae69ee.mp4",
-  "poster": "content-types-poster-86ae69ee.webp",
-  "vtt": "content-types-572c28f6.en.vtt",
-  "duration": 53.34,
+  "header": "Content types",
+  "description": "<p>For TYPO3 editors and agencies: 244 finished content elements to build your pages from.</p>",
+  "mp4": "content-types-b01dda08.mp4",
+  "poster": "content-types-poster-b01dda08.webp",
+  "vtt": "content-types-b01dda08.en.vtt",
+  "duration": 46.976,
   "width": 1920,
   "height": 1080,
   "fps": 30,
   "sound": true,
-  "alt": "Overview film, 53 seconds: the 244 content elements of Desiderio for TYPO3 v14 in 10 groups, from heroes and navigation to dashboards, forms and footers. Narrated, with English captions.",
+  "alt": "Overview film, 47 seconds: Content types. For TYPO3 editors and the agencies who build their sites. Narrated, with selectable captions.",
   "transcript": [
     {
-      "at": "0:02",
-      "text": "A new client page often starts as a design file, and someone rebuilds it as templates."
+      "at": "0:00",
+      "text": "For TYPO3 editors and agencies: 244 finished content elements to build your pages from."
     },
     {
       "at": "0:09",
-      "text": "Desiderio ships 244 content elements for TYPO3 v14, sorted into 10 groups by what a page needs."
+      "text": "Whole pages. There are heroes, pricing tables and dashboards, each with a backend preview and demo content."
     },
     {
-      "at": "0:21",
-      "text": "Heroes, navigation, editorial layouts, features, pricing, trust, people, dashboards, leads and footers."
+      "at": "0:19",
+      "text": "The elements are sorted into ten groups. You choose a group by what you need to build."
     },
     {
-      "at": "0:32",
-      "text": "Each group page shows its elements live, in its own theme preset."
+      "at": "0:26",
+      "text": "Each group page shows its elements live, in its own theme preset. There are 15 presets."
     },
     {
-      "at": "0:37",
-      "text": "Every element has a backend preview, a dark mode and the colours of the chosen preset."
+      "at": "0:35",
+      "text": "Nothing. All 244 elements are in the free package, and paid plans add support, not features."
     },
     {
-      "at": "0:45",
-      "text": "All 244 elements are in the free package."
+      "at": "0:44",
+      "text": "Open the lab and pick a group."
     }
   ],
   "captions": {
     "language": "en",
     "label": "English",
-    "burnedIn": false
+    "burnedIn": false,
+    "cueLines": [
+      0,
+      0,
+      1,
+      1,
+      1,
+      2,
+      2,
+      3,
+      3,
+      3,
+      4,
+      4,
+      5
+    ],
+    "languages": [
+      "en",
+      "de",
+      "hu",
+      "zh"
+    ]
   },
   "bytes": {
-    "mp4": 3603367,
-    "poster": 52312,
-    "vtt": 724
+    "mp4": 2446069,
+    "poster": 22026,
+    "vtt": 972,
+    "captionTracks": {
+      "en": 972,
+      "de": 850,
+      "hu": 831,
+      "zh": 703
+    }
   },
-  "generator": "packages/site_package/Build/Film/render-films.mjs"
+  "generator": "packages/site_package/Build/Film/render-films.mjs",
+  "captionTracks": {
+    "en": "content-types-b01dda08.en.vtt",
+    "de": "content-types-b01dda08.de.vtt",
+    "hu": "content-types-b01dda08.hu.vtt",
+    "zh": "content-types-b01dda08.zh.vtt"
+  }
 }

@@ -2,57 +2,83 @@
   "id": "agent-nexus",
   "page": 2086,
   "slug": "/ai/agent-nexus",
+  "placements": [
+    {
+      "slug": "/ai/agent-nexus"
+    }
+  ],
   "title": "Agent Nexus: overview film",
-  "header": "Agent Nexus in 60 seconds",
-  "description": "<p>Five agent protocols on your own TYPO3. A narrated tour, recorded in this TYPO3 v14 lab, with English captions.</p>",
-  "mp4": "agent-nexus-dec95478.mp4",
-  "poster": "agent-nexus-poster-dec95478.webp",
-  "vtt": "agent-nexus-1eee0814.en.vtt",
-  "duration": 60.082,
+  "header": "Agent Nexus",
+  "description": "<p>A shopping agent can prepare a priced cart. The customer still decides whether to place the order.</p>",
+  "mp4": "agent-nexus-f0492ce8.mp4",
+  "poster": "agent-nexus-poster-f0492ce8.webp",
+  "vtt": "agent-nexus-f0492ce8.en.vtt",
+  "duration": 34.324,
   "width": 1920,
   "height": 1080,
   "fps": 30,
   "sound": true,
-  "alt": "Overview film, 60 seconds: Agent Nexus for TYPO3 v14. One sentence, a working form; Watch the run, then approve; A cart that waits for your OK; Every request on record. Narrated, with English captions.",
+  "alt": "Overview film, 34 seconds: Agent Nexus. Agent Nexus for TYPO3 teams testing checkout. Narrated, with selectable captions.",
   "transcript": [
     {
-      "at": "0:02",
-      "text": "Clients ask what A2A, AG-UI or UCP would mean for their site, and a slide cannot show a real request."
+      "at": "0:00",
+      "text": "A shopping agent can prepare a priced cart. The customer still decides whether to place the order."
     },
     {
-      "at": "0:13",
-      "text": "Agent Nexus runs five agent protocols on TYPO3, with endpoints, widgets and a traffic log."
+      "at": "0:08",
+      "text": "Check the products, quantities and total. Nothing is ordered while the cart is waiting for approval."
     },
     {
-      "at": "0:22",
-      "text": "With A2UI, one sentence becomes a form, drawn from TYPO3’s trusted components."
+      "at": "0:16",
+      "text": "See the steps as they happen. When a step needs approval, a person can accept or decline."
     },
     {
-      "at": "0:30",
-      "text": "With AG-UI, the run streams as typed events and stops for your approval."
+      "at": "0:25",
+      "text": "Open the traffic log to follow the requests and events. Personal details are masked in the log."
     },
     {
-      "at": "0:37",
-      "text": "A shopping agent builds a priced cart. Nothing is ordered until a person approves."
-    },
-    {
-      "at": "0:44",
-      "text": "The traffic log keeps every request and event, with personal data masked."
-    },
-    {
-      "at": "0:52",
-      "text": "Agent Nexus. Every write waits for a person."
+      "at": "0:31",
+      "text": "Explore the demos in the lab."
     }
   ],
   "captions": {
     "language": "en",
     "label": "English",
-    "burnedIn": false
+    "burnedIn": false,
+    "cueLines": [
+      0,
+      0,
+      1,
+      1,
+      2,
+      2,
+      3,
+      3,
+      4
+    ],
+    "languages": [
+      "en",
+      "de",
+      "hu",
+      "zh"
+    ]
   },
   "bytes": {
-    "mp4": 4404039,
-    "poster": 26418,
-    "vtt": 822
+    "mp4": 1828700,
+    "poster": 20174,
+    "vtt": 755,
+    "captionTracks": {
+      "en": 755,
+      "de": 767,
+      "hu": 798,
+      "zh": 557
+    }
   },
-  "generator": "packages/site_package/Build/Film/render-films.mjs"
+  "generator": "packages/site_package/Build/Film/render-films.mjs",
+  "captionTracks": {
+    "en": "agent-nexus-f0492ce8.en.vtt",
+    "de": "agent-nexus-f0492ce8.de.vtt",
+    "hu": "agent-nexus-f0492ce8.hu.vtt",
+    "zh": "agent-nexus-f0492ce8.zh.vtt"
+  }
 }

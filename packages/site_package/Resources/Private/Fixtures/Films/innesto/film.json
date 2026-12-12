@@ -2,57 +2,89 @@
   "id": "innesto",
   "page": 8180,
   "slug": "/features/innesto",
+  "placements": [
+    {
+      "slug": "/features/innesto"
+    }
+  ],
   "title": "Innesto: overview film",
-  "header": "Innesto in 61 seconds",
-  "description": "<p>19 registry components as content elements. A narrated tour, recorded in this TYPO3 v14 lab, with English captions.</p>",
-  "mp4": "innesto-e7b622b7.mp4",
-  "poster": "innesto-poster-e7b622b7.webp",
-  "vtt": "innesto-4dee6880.en.vtt",
-  "duration": 61.388,
+  "header": "Innesto",
+  "description": "<p>With Innesto, a developer brings a shadcn component into TYPO3. Editors can then change its content themselves.</p>",
+  "mp4": "innesto-765a27c0.mp4",
+  "poster": "innesto-poster-765a27c0.webp",
+  "vtt": "innesto-765a27c0.en.vtt",
+  "duration": 41.696,
   "width": 1920,
   "height": 1080,
   "fps": 30,
   "sound": true,
-  "alt": "Overview film, 61 seconds: Innesto for TYPO3 v14. A marquee and live stats; Fifteen stats elements; Picked from the wizard; Every preset, light and dark. Narrated, with English captions.",
+  "alt": "Overview film, 42 seconds: Innesto. Innesto for TYPO3 developers and editors. Narrated, with selectable captions.",
   "transcript": [
     {
-      "at": "0:02",
-      "text": "The shadcn and Magic UI registries publish hundreds of polished components, all written for React."
+      "at": "0:00",
+      "text": "With Innesto, a developer brings a shadcn component into TYPO3. Editors can then change its content themselves."
     },
     {
-      "at": "0:11",
-      "text": "Innesto turns them into TYPO3 content elements, in your Desiderio theme."
+      "at": "0:10",
+      "text": "Choose a block from the wizard. Each preview shows the layout before you add it to the page."
     },
     {
-      "at": "0:18",
-      "text": "The demo page shows a logo marquee and stats cards with sparklines, filled in by editors."
+      "at": "0:17",
+      "text": "Here the editor supplies the logos and figures. The component takes care of the layout."
     },
     {
-      "at": "0:27",
-      "text": "Fifteen stats elements ship as well: progress bars, status cards, usage breakdowns and charts."
+      "at": "0:25",
+      "text": "Use a small chart to show how a figure changed, right alongside the current value."
     },
     {
-      "at": "0:36",
-      "text": "Editors pick each element from the content wizard, with an icon and a backend preview."
+      "at": "0:32",
+      "text": "Switch the page to dark mode. The colours change and the figures stay in place."
     },
     {
-      "at": "0:44",
-      "text": "The elements paint only with theme tokens, so every preset and dark mode just works."
-    },
-    {
-      "at": "0:51",
-      "text": "With Innesto, one command turns a registry component into a content element."
+      "at": "0:38",
+      "text": "Explore the examples in the lab."
     }
   ],
   "captions": {
     "language": "en",
     "label": "English",
-    "burnedIn": false
+    "burnedIn": false,
+    "cueLines": [
+      0,
+      0,
+      1,
+      1,
+      2,
+      2,
+      3,
+      3,
+      4,
+      4,
+      5
+    ],
+    "languages": [
+      "en",
+      "de",
+      "hu",
+      "zh"
+    ]
   },
   "bytes": {
-    "mp4": 4847815,
-    "poster": 26372,
-    "vtt": 875
+    "mp4": 2179242,
+    "poster": 21454,
+    "vtt": 892,
+    "captionTracks": {
+      "en": 892,
+      "de": 864,
+      "hu": 844,
+      "zh": 621
+    }
   },
-  "generator": "packages/site_package/Build/Film/render-films.mjs"
+  "generator": "packages/site_package/Build/Film/render-films.mjs",
+  "captionTracks": {
+    "en": "innesto-765a27c0.en.vtt",
+    "de": "innesto-765a27c0.de.vtt",
+    "hu": "innesto-765a27c0.hu.vtt",
+    "zh": "innesto-765a27c0.zh.vtt"
+  }
 }

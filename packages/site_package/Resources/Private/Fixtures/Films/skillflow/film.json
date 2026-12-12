@@ -2,53 +2,83 @@
   "id": "skillflow",
   "page": 1081,
   "slug": "/ai/skillflow",
+  "placements": [
+    {
+      "slug": "/ai/skillflow"
+    }
+  ],
   "title": "Skillflow: overview film",
-  "header": "Skillflow in 47 seconds",
-  "description": "<p>Agent skills that review your pages. A narrated tour, recorded in this TYPO3 v14 lab, with English captions.</p>",
-  "mp4": "skillflow-a883a105.mp4",
-  "poster": "skillflow-poster-a883a105.webp",
-  "vtt": "skillflow-9b944b64.en.vtt",
-  "duration": 46.846,
+  "header": "Skillflow",
+  "description": "<p>Run the same checks whenever a draft reaches review. The editor gets a report attached to that run.</p>",
+  "mp4": "skillflow-6f7420a0.mp4",
+  "poster": "skillflow-poster-6f7420a0.webp",
+  "vtt": "skillflow-6f7420a0.en.vtt",
+  "duration": 33.312,
   "width": 1920,
   "height": 1080,
   "fps": 30,
   "sound": true,
-  "alt": "Overview film, 47 seconds: Skillflow for TYPO3 v14. Reviews in your workflow; A report for every run; A page for every skill. Narrated, with English captions.",
+  "alt": "Overview film, 33 seconds: Skillflow. Skillflow for TYPO3 editorial teams. Narrated, with selectable captions.",
   "transcript": [
     {
-      "at": "0:02",
-      "text": "SEO, accessibility and tone rules live in one person’s head, so every draft gets a different check."
+      "at": "0:00",
+      "text": "Run the same checks whenever a draft reaches review. The editor gets a report attached to that run."
     },
     {
-      "at": "0:11",
-      "text": "Skillflow runs agent skills on pages and workspace stages, and keeps every report."
+      "at": "0:08",
+      "text": "Browse the active skills. Open a skill to see what it checks before adding it to a workflow."
     },
     {
-      "at": "0:19",
-      "text": "Assign skills to a workspace stage, and every record sent there gets reviewed."
+      "at": "0:17",
+      "text": "Choose the stage in the workspace. Sending a record to that stage starts the review."
     },
     {
-      "at": "0:26",
-      "text": "Each run keeps its status, its engine and a Markdown report."
+      "at": "0:24",
+      "text": "Check the run status and read the report. The findings tell the editor where to look next."
     },
     {
-      "at": "0:32",
-      "text": "Active skills become a searchable catalogue, with a page for each skill."
-    },
-    {
-      "at": "0:39",
-      "text": "Skillflow. Reports your team can check."
+      "at": "0:31",
+      "text": "See the workflow in the lab."
     }
   ],
   "captions": {
     "language": "en",
     "label": "English",
-    "burnedIn": false
+    "burnedIn": false,
+    "cueLines": [
+      0,
+      0,
+      1,
+      1,
+      2,
+      2,
+      3,
+      3,
+      4
+    ],
+    "languages": [
+      "en",
+      "de",
+      "hu",
+      "zh"
+    ]
   },
   "bytes": {
-    "mp4": 2930795,
-    "poster": 33282,
-    "vtt": 676
+    "mp4": 1922602,
+    "poster": 19686,
+    "vtt": 735,
+    "captionTracks": {
+      "en": 735,
+      "de": 808,
+      "hu": 834,
+      "zh": 582
+    }
   },
-  "generator": "packages/site_package/Build/Film/render-films.mjs"
+  "generator": "packages/site_package/Build/Film/render-films.mjs",
+  "captionTracks": {
+    "en": "skillflow-6f7420a0.en.vtt",
+    "de": "skillflow-6f7420a0.de.vtt",
+    "hu": "skillflow-6f7420a0.hu.vtt",
+    "zh": "skillflow-6f7420a0.zh.vtt"
+  }
 }

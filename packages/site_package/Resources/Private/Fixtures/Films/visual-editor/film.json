@@ -2,87 +2,90 @@
   "id": "visual-editor",
   "page": 2080,
   "slug": "/features/visual-editor",
+  "placements": [
+    {
+      "slug": "/features/visual-editor"
+    }
+  ],
   "title": "Visual Editor Enhancements: overview film",
-  "header": "Visual Editor Enhancements in 73 seconds",
-  "description": "<p>See the Entries panel, the editing form and field settings in action. English narration with captions in English, German, Chinese and Hungarian.</p>",
-  "mp4": "visual-editor-40027b81.mp4",
-  "poster": "visual-editor-poster-40027b81.webp",
-  "vtt": "visual-editor-da5d0874.en.vtt",
-  "duration": 73.46,
+  "header": "Visual Editor Enhancements",
+  "description": "<p>Change a question while looking at the page your visitors see. The accordion stays in view.</p>",
+  "mp4": "visual-editor-68dbbba0.mp4",
+  "poster": "visual-editor-poster-68dbbba0.webp",
+  "vtt": "visual-editor-68dbbba0.en.vtt",
+  "duration": 41.033,
   "width": 1920,
   "height": 1080,
   "fps": 30,
   "sound": true,
-  "alt": "Visual Editor Enhancements overview, 73 seconds. The Entries panel, entry editing, field settings, element library, rich text and links. English narration with captions in four languages.",
+  "alt": "Overview film, 41 seconds: Visual Editor Enhancements. Visual Editor Enhancements for TYPO3 editors. Narrated, with selectable captions.",
   "transcript": [
     {
-      "at": "0:02",
-      "text": "Editing an element means managing its entries, too."
+      "at": "0:00",
+      "text": "Change a question while looking at the page your visitors see. The accordion stays in view."
     },
     {
       "at": "0:07",
-      "text": "Visual Editor Enhancements keeps both close to the page."
+      "text": "The Entries panel lists the questions in page order. Pick the one you want to change."
     },
     {
-      "at": "0:13",
-      "text": "Choose Entries beside settings. A compact panel lists the questions, cards or list items."
+      "at": "0:15",
+      "text": "Edit the title in the list. For longer text or media, open the full form from the same entry."
     },
     {
-      "at": "0:21",
-      "text": "Rename an entry right in the list. For text and media, Edit in form opens the TYPO3 form."
+      "at": "0:23",
+      "text": "Choose Add entry under the existing questions. The panel stays open while you work."
     },
     {
-      "at": "0:30",
-      "text": "Add an entry below the list. New entries start hidden. Adding and removing save immediately."
+      "at": "0:31",
+      "text": "Open the settings beside the element to change the layout for all its questions together."
     },
     {
-      "at": "0:38",
-      "text": "Field settings stay in their own panel. These changes wait for the next Save."
-    },
-    {
-      "at": "0:45",
-      "text": "Find new elements in the library, with live previews and search that forgives typos."
-    },
-    {
-      "at": "0:52",
-      "text": "The rich-text toolbar sits in one row above the text."
-    },
-    {
-      "at": "0:57",
-      "text": "Hover a button, and a chain icon opens the link browser."
-    },
-    {
-      "at": "1:03",
-      "text": "Enable collection editing in your user settings. Then open a page and try Entries."
+      "at": "0:37",
+      "text": "Explore on-page editing in the lab."
     }
   ],
   "captions": {
     "language": "en",
     "label": "English",
     "burnedIn": false,
+    "cueLines": [
+      0,
+      0,
+      1,
+      1,
+      2,
+      2,
+      2,
+      3,
+      3,
+      4,
+      4,
+      5
+    ],
     "languages": [
       "en",
       "de",
-      "zh",
-      "hu"
+      "hu",
+      "zh"
     ]
   },
   "bytes": {
-    "mp4": 4308828,
-    "poster": 38318,
-    "vtt": 1126,
+    "mp4": 1999018,
+    "poster": 20756,
+    "vtt": 938,
     "captionTracks": {
-      "en": 1126,
-      "de": 1399,
-      "zh": 1207,
-      "hu": 1454
+      "en": 938,
+      "de": 822,
+      "hu": 923,
+      "zh": 669
     }
   },
   "generator": "packages/site_package/Build/Film/render-films.mjs",
   "captionTracks": {
-    "en": "visual-editor-da5d0874.en.vtt",
-    "de": "visual-editor-da5d0874.de.vtt",
-    "zh": "visual-editor-da5d0874.zh.vtt",
-    "hu": "visual-editor-da5d0874.hu.vtt"
+    "en": "visual-editor-68dbbba0.en.vtt",
+    "de": "visual-editor-68dbbba0.de.vtt",
+    "hu": "visual-editor-68dbbba0.hu.vtt",
+    "zh": "visual-editor-68dbbba0.zh.vtt"
   }
 }

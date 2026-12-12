@@ -2,53 +2,83 @@
   "id": "mcp-server",
   "page": 1070,
   "slug": "/ai/mcp-server",
+  "placements": [
+    {
+      "slug": "/ai/mcp-server"
+    }
+  ],
   "title": "MCP Server: overview film",
-  "header": "MCP Server in 49 seconds",
-  "description": "<p>Connect your AI assistant to TYPO3. A narrated tour, recorded in this TYPO3 v14 lab, with English captions.</p>",
-  "mp4": "mcp-server-e258b78a.mp4",
-  "poster": "mcp-server-poster-e258b78a.webp",
-  "vtt": "mcp-server-6f6d1e21.en.vtt",
-  "duration": 49.015,
+  "header": "MCP Server",
+  "description": "<p>Give an assistant access to specific TYPO3 tools. Editors can review proposed changes before visitors see them.</p>",
+  "mp4": "mcp-server-9f1cd1f3.mp4",
+  "poster": "mcp-server-poster-9f1cd1f3.webp",
+  "vtt": "mcp-server-9f1cd1f3.en.vtt",
+  "duration": 39.25,
   "width": 1920,
   "height": 1080,
   "fps": 30,
   "sound": true,
-  "alt": "Overview film, 49 seconds: MCP Server for TYPO3 v14. Every tool, with its rights; Checks that say what to fix; Agent edits wait in a workspace. Narrated, with English captions.",
+  "alt": "Overview film, 39 seconds: MCP Server. MCP Server for TYPO3 teams. Narrated, with selectable captions.",
   "transcript": [
     {
-      "at": "0:02",
-      "text": "Your team works in Claude or Cursor, but TYPO3 content reaches them by copy and paste."
+      "at": "0:00",
+      "text": "Give an assistant access to specific TYPO3 tools. Editors can review proposed changes before visitors see them."
     },
     {
-      "at": "0:09",
-      "text": "The MCP Server gives Claude, Cursor and Codex structured tools for TYPO3."
+      "at": "0:10",
+      "text": "The catalogue distinguishes tools that read data from tools that change it. Some are reserved for administrators."
     },
     {
-      "at": "0:17",
-      "text": "Every tool is listed, with badges for reading, writing and administrator-only."
+      "at": "0:19",
+      "text": "Check the endpoint, sign-in and workspaces. When a check fails, the module explains what needs attention."
     },
     {
-      "at": "0:24",
-      "text": "Connection checks test the endpoint, OAuth and workspaces, and say what to do next."
+      "at": "0:29",
+      "text": "The assistant prepares a draft in a workspace. An editor compares the wording and decides what to publish."
     },
     {
-      "at": "0:32",
-      "text": "On production, every write lands in a workspace, until an editor publishes it."
-    },
-    {
-      "at": "0:39",
-      "text": "MCP Server for TYPO3. Drafts before live content."
+      "at": "0:37",
+      "text": "See the workflow in the lab."
     }
   ],
   "captions": {
     "language": "en",
     "label": "English",
-    "burnedIn": false
+    "burnedIn": false,
+    "cueLines": [
+      0,
+      0,
+      1,
+      1,
+      2,
+      2,
+      3,
+      3,
+      4
+    ],
+    "languages": [
+      "en",
+      "de",
+      "hu",
+      "zh"
+    ]
   },
   "bytes": {
-    "mp4": 3077167,
-    "poster": 41428,
-    "vtt": 692
+    "mp4": 2754944,
+    "poster": 19598,
+    "vtt": 806,
+    "captionTracks": {
+      "en": 806,
+      "de": 803,
+      "hu": 864,
+      "zh": 581
+    }
   },
-  "generator": "packages/site_package/Build/Film/render-films.mjs"
+  "generator": "packages/site_package/Build/Film/render-films.mjs",
+  "captionTracks": {
+    "en": "mcp-server-9f1cd1f3.en.vtt",
+    "de": "mcp-server-9f1cd1f3.de.vtt",
+    "hu": "mcp-server-9f1cd1f3.hu.vtt",
+    "zh": "mcp-server-9f1cd1f3.zh.vtt"
+  }
 }

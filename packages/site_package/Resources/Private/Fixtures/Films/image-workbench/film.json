@@ -2,53 +2,83 @@
   "id": "image-workbench",
   "page": 2082,
   "slug": "/features/image-workbench",
+  "placements": [
+    {
+      "slug": "/features/image-workbench"
+    }
+  ],
   "title": "Image Workbench: overview film",
-  "header": "Image Workbench in 44 seconds",
-  "description": "<p>Crop, adjust and generate images inside TYPO3. A narrated tour, recorded in this TYPO3 v14 lab, with English captions.</p>",
-  "mp4": "image-workbench-fc0153ab.mp4",
-  "poster": "image-workbench-poster-fc0153ab.webp",
-  "vtt": "image-workbench-87e4964f.en.vtt",
-  "duration": 44.087,
+  "header": "Image Workbench",
+  "description": "<p>Make a new version of a photo in TYPO3 while keeping the original file for other pages.</p>",
+  "mp4": "image-workbench-fb7b6f64.mp4",
+  "poster": "image-workbench-poster-fb7b6f64.webp",
+  "vtt": "image-workbench-fb7b6f64.en.vtt",
+  "duration": 32.695,
   "width": 1920,
   "height": 1080,
   "fps": 30,
   "sound": true,
-  "alt": "Overview film, 44 seconds: Image Workbench for TYPO3 v14. Filters, crop and resize; Describe an image, get a PNG; The original stays safe. Narrated, with English captions.",
+  "alt": "Overview film, 33 seconds: Image Workbench. Image Workbench for TYPO3 editors. Narrated, with selectable captions.",
   "transcript": [
     {
-      "at": "0:02",
-      "text": "Editors download an image, crop it in a desktop tool and upload it again."
+      "at": "0:00",
+      "text": "Make a new version of a photo in TYPO3 while keeping the original file for other pages."
     },
     {
       "at": "0:08",
-      "text": "Image Workbench opens images from the file list in a full-page editor."
+      "text": "Open the image editor and crop the photo. The preview shows the new framing as you work."
     },
     {
-      "at": "0:15",
-      "text": "Adjust, filter, annotate, crop and resize, right next to the photo."
+      "at": "0:16",
+      "text": "For a new image, describe what you need in the side panel. The result goes into the same folder."
     },
     {
-      "at": "0:22",
-      "text": "Describe a new image, and a PNG arrives in the same folder, through nr-llm."
+      "at": "0:24",
+      "text": "Choose a name for the copy. Existing pages can keep using the original photo."
     },
     {
       "at": "0:30",
-      "text": "Save as copy is the default, so the original is never replaced."
-    },
-    {
-      "at": "0:36",
-      "text": "Image Workbench for TYPO3."
+      "text": "See Image Workbench in the lab."
     }
   ],
   "captions": {
     "language": "en",
     "label": "English",
-    "burnedIn": false
+    "burnedIn": false,
+    "cueLines": [
+      0,
+      0,
+      1,
+      1,
+      2,
+      2,
+      3,
+      3,
+      4
+    ],
+    "languages": [
+      "en",
+      "de",
+      "hu",
+      "zh"
+    ]
   },
   "bytes": {
-    "mp4": 3478338,
-    "poster": 50956,
-    "vtt": 624
+    "mp4": 1978785,
+    "poster": 22822,
+    "vtt": 727,
+    "captionTracks": {
+      "en": 727,
+      "de": 770,
+      "hu": 787,
+      "zh": 559
+    }
   },
-  "generator": "packages/site_package/Build/Film/render-films.mjs"
+  "generator": "packages/site_package/Build/Film/render-films.mjs",
+  "captionTracks": {
+    "en": "image-workbench-fb7b6f64.en.vtt",
+    "de": "image-workbench-fb7b6f64.de.vtt",
+    "hu": "image-workbench-fb7b6f64.hu.vtt",
+    "zh": "image-workbench-fb7b6f64.zh.vtt"
+  }
 }

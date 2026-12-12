@@ -6,58 +6,78 @@
       "slug": "/pricing/how-we-earn"
     }
   ],
-  "title": "Free software, paid care: how we earn",
-  "eyebrow": "Film",
-  "header": "How we earn, in 58 seconds",
-  "description": "<p>Desiderio is free with every release; we earn when you want our time. The four ways to work with us, what stays free, what the plans and Care cost, and what we never do. Narrated, with English captions.</p>",
-  "mp4": "how-we-earn-b65d004a.mp4",
-  "poster": "how-we-earn-poster-b65d004a.webp",
-  "vtt": "how-we-earn-3231bab9.en.vtt",
-  "duration": 58.391,
+  "title": "How we earn with free software: overview film",
+  "header": "How we earn with free software",
+  "description": "<p>You can use Desiderio on client sites for free. Here is what you pay for if you need our help.</p>",
+  "mp4": "how-we-earn-d43dcebe.mp4",
+  "poster": "how-we-earn-poster-d43dcebe.webp",
+  "vtt": "how-we-earn-d43dcebe.en.vtt",
+  "duration": 33.543,
   "width": 1920,
   "height": 1080,
   "fps": 30,
   "sound": true,
-  "alt": "Film, 58 seconds: how webconsulting earns with free software. Four ways to work with us: use it, support it, ask for features, let us take care. Always free: every release, every fix, the demo and commercial use. Support plans: Studio €590, Agency €1,990, Partner €4,900 a year. Care over the T3 Ops overview: we run your site for €390 a month per live site. What we never do: paid early access, licence keys, discount codes, countdown timers. Narrated, with English captions.",
+  "alt": "Overview film, 34 seconds: How we earn with free software. For agencies building sites with Desiderio. Narrated, with selectable captions.",
   "transcript": [
     {
-      "at": "0:02",
-      "text": "Everything here is free. Here is how we pay the rent."
+      "at": "0:00",
+      "text": "You can use Desiderio on client sites for free. Here is what you pay for if you need our help."
     },
     {
-      "at": "0:07",
-      "text": "Use it. Support it. Ask for features. Or let us take care of it."
+      "at": "0:08",
+      "text": "Use every release on as many sites as you like. Bug fixes and security updates are included."
     },
     {
-      "at": "0:14",
-      "text": "Every release, every fix, the demo and commercial use stay free."
+      "at": "0:16",
+      "text": "When your first client site goes live, you can choose Studio for answers and a maintenance commitment."
     },
     {
-      "at": "0:20",
-      "text": "Plans pay for our time. Studio €590 a year, Agency €1,990, Partner €4,900."
+      "at": "0:24",
+      "text": "With Care, our team handles hosting, updates, monitoring and backups for the live site."
     },
     {
-      "at": "0:33",
-      "text": "Or Care: we run your site, with updates and backups. €390 a month per live site."
-    },
-    {
-      "at": "0:42",
-      "text": "What we never do: paid early access, licence keys, discount codes or countdown timers."
-    },
-    {
-      "at": "0:51",
-      "text": "Use it today. Call us when you want help."
+      "at": "0:31",
+      "text": "Compare the plans in the lab."
     }
   ],
   "captions": {
     "language": "en",
     "label": "English",
-    "burnedIn": false
+    "burnedIn": false,
+    "cueLines": [
+      0,
+      0,
+      1,
+      1,
+      2,
+      2,
+      3,
+      3,
+      4
+    ],
+    "languages": [
+      "en",
+      "de",
+      "hu",
+      "zh"
+    ]
   },
   "bytes": {
-    "mp4": 2862273,
-    "poster": 28622,
-    "vtt": 769
+    "mp4": 1832884,
+    "poster": 21976,
+    "vtt": 767,
+    "captionTracks": {
+      "en": 767,
+      "de": 753,
+      "hu": 867,
+      "zh": 616
+    }
   },
-  "generator": "packages/site_package/Build/Film/render-films.mjs"
+  "generator": "packages/site_package/Build/Film/render-films.mjs",
+  "captionTracks": {
+    "en": "how-we-earn-d43dcebe.en.vtt",
+    "de": "how-we-earn-d43dcebe.de.vtt",
+    "hu": "how-we-earn-d43dcebe.hu.vtt",
+    "zh": "how-we-earn-d43dcebe.zh.vtt"
+  }
 }

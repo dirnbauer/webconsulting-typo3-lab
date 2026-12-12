@@ -2,53 +2,83 @@
   "id": "nr-vault",
   "page": 8183,
   "slug": "/features/nr-vault",
+  "placements": [
+    {
+      "slug": "/features/nr-vault"
+    }
+  ],
   "title": "nr-vault: overview film",
-  "header": "nr-vault in 51 seconds",
-  "description": "<p>Encrypted secrets with an audit log. A narrated tour, recorded in this TYPO3 v14 lab, with English captions.</p>",
-  "mp4": "nr-vault-bd212f75.mp4",
-  "poster": "nr-vault-poster-bd212f75.webp",
-  "vtt": "nr-vault-74d2768b.en.vtt",
-  "duration": 50.844,
+  "header": "nr-vault",
+  "description": "<p>Check who used a key and when, while the key itself stays hidden from the list.</p>",
+  "mp4": "nr-vault-a0a7cb11.mp4",
+  "poster": "nr-vault-poster-a0a7cb11.webp",
+  "vtt": "nr-vault-a0a7cb11.en.vtt",
+  "duration": 33.274,
   "width": 1920,
   "height": 1080,
   "fps": 30,
   "sound": true,
-  "alt": "Overview film, 51 seconds: nr-vault for TYPO3 v14. Listed, never shown; A check that names fixes; Every access on record. Narrated, with English captions.",
+  "alt": "Overview film, 33 seconds: nr-vault. nr-vault for TYPO3 administrators. Narrated, with selectable captions.",
   "transcript": [
     {
-      "at": "0:02",
-      "text": "Sites connect to AI providers and payment services, and their API keys often sit in plain text."
+      "at": "0:00",
+      "text": "Check who used a key and when, while the key itself stays hidden from the list."
     },
     {
-      "at": "0:11",
-      "text": "nr-vault keeps them encrypted inside TYPO3, each secret with its own key."
+      "at": "0:07",
+      "text": "Find the entry by its name and owner. You can check the read count without displaying the value."
     },
     {
-      "at": "0:19",
-      "text": "The Secrets module lists each key with its owner and read count, never its value."
+      "at": "0:15",
+      "text": "The readiness screen flags unfinished setup and explains what an administrator needs to do next."
     },
     {
-      "at": "0:26",
-      "text": "A readiness check confirms the encryption and names the fix for each open control."
+      "at": "0:23",
+      "text": "Look up the application and time in the audit log. You can see denied attempts alongside successful reads."
     },
     {
-      "at": "0:33",
-      "text": "Every read, API call and denied attempt goes into a hash-chained audit log."
-    },
-    {
-      "at": "0:41",
-      "text": "nr-vault by Netresearch. Encrypted keys, and a record of every read."
+      "at": "0:31",
+      "text": "Explore the vault in the lab."
     }
   ],
   "captions": {
     "language": "en",
     "label": "English",
-    "burnedIn": false
+    "burnedIn": false,
+    "cueLines": [
+      0,
+      0,
+      1,
+      1,
+      2,
+      2,
+      3,
+      3,
+      4
+    ],
+    "languages": [
+      "en",
+      "de",
+      "hu",
+      "zh"
+    ]
   },
   "bytes": {
-    "mp4": 3906504,
-    "poster": 26500,
-    "vtt": 717
+    "mp4": 2026661,
+    "poster": 18090,
+    "vtt": 747,
+    "captionTracks": {
+      "en": 747,
+      "de": 764,
+      "hu": 821,
+      "zh": 569
+    }
   },
-  "generator": "packages/site_package/Build/Film/render-films.mjs"
+  "generator": "packages/site_package/Build/Film/render-films.mjs",
+  "captionTracks": {
+    "en": "nr-vault-a0a7cb11.en.vtt",
+    "de": "nr-vault-a0a7cb11.de.vtt",
+    "hu": "nr-vault-a0a7cb11.hu.vtt",
+    "zh": "nr-vault-a0a7cb11.zh.vtt"
+  }
 }

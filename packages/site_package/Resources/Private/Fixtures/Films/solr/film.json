@@ -2,53 +2,83 @@
   "id": "solr",
   "page": 1074,
   "slug": "/features/solr",
+  "placements": [
+    {
+      "slug": "/features/solr"
+    }
+  ],
   "title": "Apache Solr: overview film",
-  "header": "Apache Solr in 44 seconds",
-  "description": "<p>Search results in your design, with Desiderio. A narrated tour, recorded in this TYPO3 v14 lab, with English captions.</p>",
-  "mp4": "solr-b6bd1844.mp4",
-  "poster": "solr-poster-b6bd1844.webp",
-  "vtt": "solr-db1e393b.en.vtt",
-  "duration": 43.921,
+  "header": "Apache Solr",
+  "description": "<p>Visitors can narrow a search to news articles and spot a match before they finish typing.</p>",
+  "mp4": "solr-5625bb88.mp4",
+  "poster": "solr-poster-5625bb88.webp",
+  "vtt": "solr-5625bb88.en.vtt",
+  "duration": 31.971,
   "width": 1920,
   "height": 1080,
   "fps": 30,
   "sound": true,
-  "alt": "Overview film, 44 seconds: Apache Solr for TYPO3 v14. Top results while you type; One click narrows the results; The same page in dark mode. Narrated, with English captions.",
+  "alt": "Overview film, 32 seconds: Apache Solr. Apache Solr search for TYPO3 visitors. Narrated, with selectable captions.",
   "transcript": [
     {
-      "at": "0:02",
-      "text": "Solr finds your content, but its default templates look like another site."
+      "at": "0:00",
+      "text": "Visitors can narrow a search to news articles and spot a match before they finish typing."
     },
     {
-      "at": "0:08",
-      "text": "Desiderio’s templates give Solr’s results, filters and page numbers your theme."
+      "at": "0:07",
+      "text": "Type the first few letters. Suggestions and matching pages appear under the search box."
     },
     {
       "at": "0:15",
-      "text": "After three letters, suggestions and top results appear, usable with the keyboard."
+      "text": "Choose News. The filter appears above the results. Remove it to see the other pages again."
     },
     {
-      "at": "0:22",
-      "text": "Active filters show as chips, and every option keeps its own count."
+      "at": "0:23",
+      "text": "Switch to dark mode. The search box, filters and results follow the rest of the site."
     },
     {
       "at": "0:29",
-      "text": "Switch the preset or dark mode, and search follows, with no CSS of its own."
-    },
-    {
-      "at": "0:36",
-      "text": "Apache Solr, styled by Desiderio."
+      "text": "Try a search in the lab."
     }
   ],
   "captions": {
     "language": "en",
     "label": "English",
-    "burnedIn": false
+    "burnedIn": false,
+    "cueLines": [
+      0,
+      0,
+      1,
+      1,
+      2,
+      2,
+      3,
+      3,
+      4
+    ],
+    "languages": [
+      "en",
+      "de",
+      "hu",
+      "zh"
+    ]
   },
   "bytes": {
-    "mp4": 2533429,
-    "poster": 33416,
-    "vtt": 660
+    "mp4": 1766591,
+    "poster": 20470,
+    "vtt": 719,
+    "captionTracks": {
+      "en": 719,
+      "de": 710,
+      "hu": 792,
+      "zh": 557
+    }
   },
-  "generator": "packages/site_package/Build/Film/render-films.mjs"
+  "generator": "packages/site_package/Build/Film/render-films.mjs",
+  "captionTracks": {
+    "en": "solr-5625bb88.en.vtt",
+    "de": "solr-5625bb88.de.vtt",
+    "hu": "solr-5625bb88.hu.vtt",
+    "zh": "solr-5625bb88.zh.vtt"
+  }
 }

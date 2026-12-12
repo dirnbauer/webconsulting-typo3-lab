@@ -2,53 +2,82 @@
   "id": "sg-apicore",
   "page": 1080,
   "slug": "/features/sg-apicore",
+  "placements": [
+    {
+      "slug": "/features/sg-apicore"
+    }
+  ],
   "title": "sg_apicore: overview film",
-  "header": "sg_apicore in 56 seconds",
-  "description": "<p>A documented REST API for TYPO3. A narrated tour, recorded in this TYPO3 v14 lab, with English captions.</p>",
-  "mp4": "sg-apicore-c6d2d49e.mp4",
-  "poster": "sg-apicore-poster-c6d2d49e.webp",
-  "vtt": "sg-apicore-c2b519eb.en.vtt",
-  "duration": 56.226,
+  "header": "sg_apicore",
+  "description": "<p>See the data your app will receive from TYPO3 before you write the integration.</p>",
+  "mp4": "sg-apicore-d113454d.mp4",
+  "poster": "sg-apicore-poster-d113454d.webp",
+  "vtt": "sg-apicore-d113454d.en.vtt",
+  "duration": 35.059,
   "width": 1920,
   "height": 1080,
   "fps": 30,
   "sound": true,
-  "alt": "Overview film, 56 seconds: sg_apicore for TYPO3 v14. A request in the browser; A table, behind a token; Every endpoint, also as an MCP tool. Narrated, with English captions.",
+  "alt": "Overview film, 35 seconds: sg_apicore. sg_apicore for developers connecting apps to TYPO3. Narrated, with selectable captions.",
   "transcript": [
     {
-      "at": "0:02",
-      "text": "A mobile app, a partner portal or an AI agent needs clean JSON. Every hand-built endpoint needs login, limits and docs."
+      "at": "0:00",
+      "text": "See the data your app will receive from TYPO3 before you write the integration."
     },
     {
-      "at": "0:13",
-      "text": "sg_apicore turns TYPO3 content into a REST API, with live Swagger docs."
+      "at": "0:07",
+      "text": "Open the group for your data. The documentation lists the available operations and their request paths."
     },
     {
-      "at": "0:22",
-      "text": "Try a request in the browser, and get JSON with pagination and rate-limit headers."
+      "at": "0:15",
+      "text": "Run a request in the browser. The response shows the returned fields and how the results are divided into pages."
     },
     {
-      "at": "0:28",
-      "text": "One registration exposes a table for list, read, create, update and delete, behind a token."
+      "at": "0:24",
+      "text": "The backend lists each endpoint and its permissions. Check the intended access before connecting a client."
     },
     {
-      "at": "0:37",
-      "text": "The backend lists each endpoint with its login mode, its scopes and its MCP tool."
-    },
-    {
-      "at": "0:46",
-      "text": "sg_apicore by sgalinski. Docs that stay in sync with the code."
+      "at": "0:32",
+      "text": "See the API in the lab."
     }
   ],
   "captions": {
     "language": "en",
     "label": "English",
-    "burnedIn": false
+    "burnedIn": false,
+    "cueLines": [
+      0,
+      1,
+      1,
+      2,
+      2,
+      3,
+      3,
+      4
+    ],
+    "languages": [
+      "en",
+      "de",
+      "hu",
+      "zh"
+    ]
   },
   "bytes": {
-    "mp4": 3522452,
-    "poster": 35644,
-    "vtt": 751
+    "mp4": 1711403,
+    "poster": 20872,
+    "vtt": 733,
+    "captionTracks": {
+      "en": 733,
+      "de": 710,
+      "hu": 806,
+      "zh": 540
+    }
   },
-  "generator": "packages/site_package/Build/Film/render-films.mjs"
+  "generator": "packages/site_package/Build/Film/render-films.mjs",
+  "captionTracks": {
+    "en": "sg-apicore-d113454d.en.vtt",
+    "de": "sg-apicore-d113454d.de.vtt",
+    "hu": "sg-apicore-d113454d.hu.vtt",
+    "zh": "sg-apicore-d113454d.zh.vtt"
+  }
 }

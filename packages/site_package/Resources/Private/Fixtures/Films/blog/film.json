@@ -2,57 +2,89 @@
   "id": "blog",
   "page": 1072,
   "slug": "/features/blog",
+  "placements": [
+    {
+      "slug": "/features/blog"
+    }
+  ],
   "title": "TYPO3 Blog: overview film",
-  "header": "TYPO3 Blog in 55 seconds",
-  "description": "<p>Posts are pages, styled by Desiderio. A narrated tour, recorded in this TYPO3 v14 lab, with English captions.</p>",
-  "mp4": "blog-e2ff5be2.mp4",
-  "poster": "blog-poster-e2ff5be2.webp",
-  "vtt": "blog-0e746159.en.vtt",
-  "duration": 54.779,
+  "header": "TYPO3 Blog",
+  "description": "<p>Build a blog post from the same content elements you use on the rest of your TYPO3 site.</p>",
+  "mp4": "blog-2409715c.mp4",
+  "poster": "blog-poster-2409715c.webp",
+  "vtt": "blog-2409715c.en.vtt",
+  "duration": 39.253,
   "width": 1920,
   "height": 1080,
   "fps": 30,
   "sound": true,
-  "alt": "Overview film, 55 seconds: TYPO3 Blog for TYPO3 v14. Posts are pages; All posts in one list; Metadata and a featured image; Comments you approve. Narrated, with English captions.",
+  "alt": "Overview film, 39 seconds: TYPO3 Blog. TYPO3 Blog for editorial teams. Narrated, with selectable captions.",
   "transcript": [
     {
-      "at": "0:02",
-      "text": "Many blog add-ons keep posts in their own tables, with their own editor and their own rules."
+      "at": "0:00",
+      "text": "Build a blog post from the same content elements you use on the rest of your TYPO3 site."
     },
     {
-      "at": "0:10",
-      "text": "The TYPO3 Blog extension turns pages into posts, and Desiderio gives them your theme."
+      "at": "0:07",
+      "text": "Write the introduction, add a picture and arrange the remaining content as you would on any page."
     },
     {
-      "at": "0:19",
-      "text": "Editors write posts in the page module, with the content elements they know."
+      "at": "0:15",
+      "text": "The Posts module lists each article alongside its author, publication date, categories and tags."
     },
     {
-      "at": "0:25",
-      "text": "The Posts module lists every post with author, categories, tags and date."
+      "at": "0:23",
+      "text": "Readers can see the subject and the reading time before they start the article."
     },
     {
-      "at": "0:33",
-      "text": "Posts open with the date, the title, a teaser and the reading time."
+      "at": "0:30",
+      "text": "Readers can reply below the article. Your team can check each comment before it appears."
     },
     {
-      "at": "0:39",
-      "text": "Readers comment under the post, and editors can approve each comment first."
-    },
-    {
-      "at": "0:46",
-      "text": "TYPO3 Blog, styled by Desiderio."
+      "at": "0:37",
+      "text": "See the blog in the lab."
     }
   ],
   "captions": {
     "language": "en",
     "label": "English",
-    "burnedIn": false
+    "burnedIn": false,
+    "cueLines": [
+      0,
+      0,
+      1,
+      1,
+      2,
+      2,
+      3,
+      3,
+      4,
+      4,
+      5
+    ],
+    "languages": [
+      "en",
+      "de",
+      "hu",
+      "zh"
+    ]
   },
   "bytes": {
-    "mp4": 3763626,
-    "poster": 33762,
-    "vtt": 779
+    "mp4": 1995178,
+    "poster": 23040,
+    "vtt": 884,
+    "captionTracks": {
+      "en": 884,
+      "de": 855,
+      "hu": 890,
+      "zh": 646
+    }
   },
-  "generator": "packages/site_package/Build/Film/render-films.mjs"
+  "generator": "packages/site_package/Build/Film/render-films.mjs",
+  "captionTracks": {
+    "en": "blog-2409715c.en.vtt",
+    "de": "blog-2409715c.de.vtt",
+    "hu": "blog-2409715c.hu.vtt",
+    "zh": "blog-2409715c.zh.vtt"
+  }
 }

@@ -2,109 +2,85 @@
   "id": "docx-editor",
   "page": 2081,
   "slug": "/features/docx-editor",
-  "title": "DOCX Editor: edit Word files inside TYPO3",
-  "header": "DOCX Editor in two minutes",
-  "description": "<p>Edit a Word file where it is stored, or open any page as a Word document. Or keep your word processor: download the page, change it in Word or LibreOffice, upload it and review each change before the import. Recorded in this TYPO3 v14 lab, with English captions.</p>",
-  "mp4": "docx-editor-817aee3b.mp4",
-  "poster": "docx-editor-poster-817aee3b.webp",
-  "vtt": "docx-editor-ff00a0f2.en.vtt",
-  "duration": 125.306,
+  "placements": [
+    {
+      "slug": "/features/docx-editor"
+    }
+  ],
+  "title": "DOCX Editor: overview film",
+  "header": "DOCX Editor",
+  "description": "<p>For editors: you edit Word documents inside TYPO3, and nothing reaches a page before you have reviewed it.</p>",
+  "mp4": "docx-editor-9fdefd7c.mp4",
+  "poster": "docx-editor-poster-9fdefd7c.webp",
+  "vtt": "docx-editor-9fdefd7c.en.vtt",
+  "duration": 36.557,
   "width": 1920,
   "height": 1080,
   "fps": 30,
   "sound": true,
-  "alt": "Product film, 125 seconds: DOCX Editor for TYPO3 v14. A Word file is edited from the file list and saved back, and a second editor gets a warning instead of an overwrite. A page opens as a Word document and is reviewed before import. A page edited in Microsoft Word is uploaded and reviewed, and a long document becomes new pages. Narrated, with English captions.",
+  "alt": "Film, 37 seconds: DOCX Editor for TYPO3 v14. A Word file opens from the file list and is saved back. A page opens as a Word document, and a review lists what changed before the import. Narrated, with selectable captions.",
   "transcript": [
     {
-      "at": "0:02",
-      "text": "One fix in a Word file means download, edit, upload, and hoping nobody changed it."
+      "at": "0:00",
+      "text": "For editors: you edit Word documents inside TYPO3, and nothing reaches a page before you have reviewed it."
     },
     {
-      "at": "0:09",
-      "text": "Between Word and TYPO3, copy and paste breaks the formatting."
+      "at": "0:08",
+      "text": "Open a Word file from the file list. It keeps the layout it has in Word, and Save writes it back to the same file."
     },
     {
-      "at": "0:16",
-      "text": "DOCX Editor brings Word into TYPO3, in both directions."
+      "at": "0:17",
+      "text": "Every page has a Word menu. The page opens as a Word document, and each content element is a framed block you can edit."
     },
     {
-      "at": "0:23",
-      "text": "Click Edit DOCX next to any Word file in the file list."
+      "at": "0:26",
+      "text": "Before anything is imported, a review lists every element and what changed in Word."
     },
     {
-      "at": "0:29",
-      "text": "It opens full page, in Word’s own layout."
-    },
-    {
-      "at": "0:33",
-      "text": "Type, save, and the change lands in the same file."
-    },
-    {
-      "at": "0:38",
-      "text": "Tracked changes and comments survive the save."
-    },
-    {
-      "at": "0:43",
-      "text": "A badge shows how many editors have the file open."
-    },
-    {
-      "at": "0:50",
-      "text": "If someone saved first, your save stops and offers a reload."
-    },
-    {
-      "at": "0:56",
-      "text": "Any page opens as a Word document."
-    },
-    {
-      "at": "1:01",
-      "text": "Each element becomes a framed block you can edit."
-    },
-    {
-      "at": "1:06",
-      "text": "Edit the text in the browser."
-    },
-    {
-      "at": "1:10",
-      "text": "A review lists every change before anything reaches the page."
-    },
-    {
-      "at": "1:15",
-      "text": "Or download the page, and keep your own word processor."
-    },
-    {
-      "at": "1:21",
-      "text": "Edit it in Word, LibreOffice or any other editor. Here, two sentences changed in Microsoft Word."
-    },
-    {
-      "at": "1:31",
-      "text": "Upload it again, and the review shows what changed in Word."
-    },
-    {
-      "at": "1:38",
-      "text": "Import, and the page is up to date."
-    },
-    {
-      "at": "1:42",
-      "text": "A long document can become new pages, one per Heading 1."
-    },
-    {
-      "at": "1:48",
-      "text": "Each part gets a suggested content type, and new pages start hidden."
-    },
-    {
-      "at": "1:56",
-      "text": "DOCX Editor. Open source, for TYPO3 v14."
+      "at": "0:32",
+      "text": "Open source. Get DOCX Editor on GitHub."
     }
   ],
   "captions": {
     "language": "en",
     "label": "English",
-    "burnedIn": false
+    "burnedIn": false,
+    "cueLines": [
+      0,
+      0,
+      1,
+      1,
+      1,
+      2,
+      2,
+      2,
+      3,
+      3,
+      4
+    ],
+    "languages": [
+      "en",
+      "de",
+      "hu",
+      "zh"
+    ]
   },
   "bytes": {
-    "mp4": 8380987,
-    "poster": 35056,
-    "vtt": 1817
+    "mp4": 2241331,
+    "poster": 23182,
+    "vtt": 873,
+    "captionTracks": {
+      "en": 873,
+      "de": 808,
+      "hu": 788,
+      "zh": 629
+    }
   },
-  "generator": "packages/site_package/Build/Film/render-films.mjs"
+  "generator": "packages/site_package/Build/Film/render-films.mjs",
+  "captionTracks": {
+    "en": "docx-editor-9fdefd7c.en.vtt",
+    "de": "docx-editor-9fdefd7c.de.vtt",
+    "hu": "docx-editor-9fdefd7c.hu.vtt",
+    "zh": "docx-editor-9fdefd7c.zh.vtt"
+  }
 }

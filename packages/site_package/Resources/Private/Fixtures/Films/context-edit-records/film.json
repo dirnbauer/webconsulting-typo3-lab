@@ -2,53 +2,85 @@
   "id": "context-edit-records",
   "page": 8182,
   "slug": "/features/context-edit-records",
+  "placements": [
+    {
+      "slug": "/features/context-edit-records"
+    }
+  ],
   "title": "Context Edit Records: overview film",
-  "header": "Context Edit Records in 44 seconds",
-  "description": "<p>Edit records in a side panel. A narrated tour, recorded in this TYPO3 v14 lab, with English captions.</p>",
-  "mp4": "context-edit-records-fee5ab56.mp4",
-  "poster": "context-edit-records-poster-fee5ab56.webp",
-  "vtt": "context-edit-records-0d5a3076.en.vtt",
-  "duration": 44.262,
+  "header": "Context Edit Records",
+  "description": "<p>Open a record beside its list. When you finish editing, the neighbouring records are still in view.</p>",
+  "mp4": "context-edit-records-9d00a421.mp4",
+  "poster": "context-edit-records-poster-9d00a421.webp",
+  "vtt": "context-edit-records-9d00a421.en.vtt",
+  "duration": 34.153,
   "width": 1920,
   "height": 1080,
   "fps": 30,
   "sound": true,
-  "alt": "Overview film, 44 seconds: Context Edit Records for TYPO3 v14. The list stays open; Page properties too; Every table, no setup. Narrated, with English captions.",
+  "alt": "Overview film, 34 seconds: Context Edit Records. Context Edit Records for TYPO3 editors. Narrated, with selectable captions.",
   "transcript": [
     {
-      "at": "0:02",
-      "text": "In the Records module, every edit opens the full form, and the list is gone."
+      "at": "0:00",
+      "text": "Open a record beside its list. When you finish editing, the neighbouring records are still in view."
     },
     {
-      "at": "0:09",
-      "text": "Context Edit Records opens the form in a side panel, right next to the list."
+      "at": "0:08",
+      "text": "Click the pencil beside a news item. Its form opens on the right, with the original list still on the left."
     },
     {
-      "at": "0:16",
-      "text": "Click edit on a news article, and the form slides in beside the list."
+      "at": "0:17",
+      "text": "Open a page instead. The panel now shows the tabs you know from page properties."
     },
     {
-      "at": "0:22",
-      "text": "Pages open their properties in the same panel, with every tab."
+      "at": "0:24",
+      "text": "This time the record is an address. Change its details, close the panel and continue down the list."
     },
     {
-      "at": "0:28",
-      "text": "It works for every table, here an address from a folder with 299 entries."
-    },
-    {
-      "at": "0:35",
-      "text": "Context Edit Records by Georg Ringer. Nothing to configure."
+      "at": "0:31",
+      "text": "Try the side panel in the lab."
     }
   ],
   "captions": {
     "language": "en",
     "label": "English",
-    "burnedIn": false
+    "burnedIn": false,
+    "cueLines": [
+      0,
+      0,
+      0,
+      1,
+      1,
+      1,
+      2,
+      2,
+      3,
+      3,
+      4
+    ],
+    "languages": [
+      "en",
+      "de",
+      "hu",
+      "zh"
+    ]
   },
   "bytes": {
-    "mp4": 2610885,
-    "poster": 37922,
-    "vtt": 670
+    "mp4": 1697605,
+    "poster": 21538,
+    "vtt": 836,
+    "captionTracks": {
+      "en": 836,
+      "de": 795,
+      "hu": 770,
+      "zh": 554
+    }
   },
-  "generator": "packages/site_package/Build/Film/render-films.mjs"
+  "generator": "packages/site_package/Build/Film/render-films.mjs",
+  "captionTracks": {
+    "en": "context-edit-records-9d00a421.en.vtt",
+    "de": "context-edit-records-9d00a421.de.vtt",
+    "hu": "context-edit-records-9d00a421.hu.vtt",
+    "zh": "context-edit-records-9d00a421.zh.vtt"
+  }
 }

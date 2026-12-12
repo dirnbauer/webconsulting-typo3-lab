@@ -2,57 +2,89 @@
   "id": "nr-llm-manual",
   "page": 1309,
   "slug": "/ai/nr-llm-manual",
+  "placements": [
+    {
+      "slug": "/ai/nr-llm-manual"
+    }
+  ],
   "title": "nr-llm: overview film",
-  "header": "nr-llm in 58 seconds",
-  "description": "<p>One AI setup for every TYPO3 extension. A narrated tour, recorded in this TYPO3 v14 lab, with English captions.</p>",
-  "mp4": "nr-llm-manual-dd4f13c3.mp4",
-  "poster": "nr-llm-manual-poster-dd4f13c3.webp",
-  "vtt": "nr-llm-manual-9f3176c9.en.vtt",
-  "duration": 58.332,
+  "header": "nr-llm",
+  "description": "<p>Set up an AI task once. Later you can change its model in TYPO3 and test the result before using it.</p>",
+  "mp4": "nr-llm-manual-99467858.mp4",
+  "poster": "nr-llm-manual-poster-99467858.webp",
+  "vtt": "nr-llm-manual-99467858.en.vtt",
+  "duration": 42.48,
   "width": 1920,
   "height": 1080,
   "fps": 30,
   "sound": true,
-  "alt": "Overview film, 58 seconds: nr-llm for TYPO3 v14. Keys stay in the vault; Capabilities and usage; Named configurations; Test before you assign. Narrated, with English captions.",
+  "alt": "Overview film, 42 seconds: nr-llm. nr-llm for TYPO3 administrators. Narrated, with selectable captions.",
   "transcript": [
     {
-      "at": "0:02",
-      "text": "Each AI extension wants its own provider settings, its own API key and its own bill."
+      "at": "0:00",
+      "text": "Set up an AI task once. Later you can change its model in TYPO3 and test the result before using it."
     },
     {
       "at": "0:10",
-      "text": "nr-llm keeps AI providers, models and configurations in one place."
+      "text": "The vault stores the key. An administrator can see that the connection is configured without displaying the key."
     },
     {
-      "at": "0:19",
-      "text": "Keys sit encrypted in nr-vault. The backend shows Configured, never the key."
+      "at": "0:18",
+      "text": "Compare what the models can do and how much text they accept. Choose one that fits your task."
     },
     {
       "at": "0:26",
-      "text": "Each model lists its capabilities, its context size and its usage over 30 days."
+      "text": "The feature uses a named configuration. Change the model there to update the tasks that use it."
     },
     {
       "at": "0:34",
-      "text": "Features ask for a named configuration. Change its model, and every feature follows."
+      "text": "Run a test and check the response before the configuration handles real requests."
     },
     {
-      "at": "0:42",
-      "text": "One click tests a configuration before any task uses it."
-    },
-    {
-      "at": "0:48",
-      "text": "nr-llm by Netresearch. Usage and cost in one view."
+      "at": "0:40",
+      "text": "Follow the guide in the lab."
     }
   ],
   "captions": {
     "language": "en",
     "label": "English",
-    "burnedIn": false
+    "burnedIn": false,
+    "cueLines": [
+      0,
+      0,
+      1,
+      1,
+      1,
+      2,
+      2,
+      3,
+      3,
+      4,
+      5
+    ],
+    "languages": [
+      "en",
+      "de",
+      "hu",
+      "zh"
+    ]
   },
   "bytes": {
-    "mp4": 3663189,
-    "poster": 21730,
-    "vtt": 770
+    "mp4": 2789173,
+    "poster": 19470,
+    "vtt": 917,
+    "captionTracks": {
+      "en": 917,
+      "de": 927,
+      "hu": 1017,
+      "zh": 669
+    }
   },
-  "generator": "packages/site_package/Build/Film/render-films.mjs"
+  "generator": "packages/site_package/Build/Film/render-films.mjs",
+  "captionTracks": {
+    "en": "nr-llm-manual-99467858.en.vtt",
+    "de": "nr-llm-manual-99467858.de.vtt",
+    "hu": "nr-llm-manual-99467858.hu.vtt",
+    "zh": "nr-llm-manual-99467858.zh.vtt"
+  }
 }

@@ -2,57 +2,89 @@
   "id": "powermail",
   "page": 1076,
   "slug": "/features/powermail",
+  "placements": [
+    {
+      "slug": "/features/powermail"
+    }
+  ],
   "title": "Powermail: overview film",
-  "header": "Powermail in 51 seconds",
-  "description": "<p>Forms your editors build, in your theme. A narrated tour, recorded in this TYPO3 v14 lab, with English captions.</p>",
-  "mp4": "powermail-529d2e29.mp4",
-  "poster": "powermail-poster-529d2e29.webp",
-  "vtt": "powermail-e33fe765.en.vtt",
-  "duration": 51.419,
+  "header": "Powermail",
+  "description": "<p>For editors: forms you build yourself in TYPO3, without a developer.</p>",
+  "mp4": "powermail-393c4d92.mp4",
+  "poster": "powermail-poster-393c4d92.webp",
+  "vtt": "powermail-393c4d92.en.vtt",
+  "duration": 39.172,
   "width": 1920,
   "height": 1080,
   "fps": 30,
   "sound": true,
-  "alt": "Overview film, 51 seconds: Powermail for TYPO3 v14. Every form in one overview; Each error at its field; Consent and spam protection; Every field in your theme. Narrated, with English captions.",
+  "alt": "Overview film, 39 seconds: Powermail. For editors and site owners on TYPO3 v14. Narrated, with selectable captions.",
   "transcript": [
     {
-      "at": "0:02",
-      "text": "Long forms put people off, spam fills the inbox, and many captchas make visitors solve puzzles."
+      "at": "0:00",
+      "text": "For editors: forms you build yourself in TYPO3, without a developer."
     },
     {
-      "at": "0:10",
-      "text": "Powermail lets editors build forms in the backend, and Desiderio styles every field."
+      "at": "0:06",
+      "text": "You build every form in the TYPO3 backend. Each form shows its pages, its fields and where it is used."
     },
     {
-      "at": "0:19",
-      "text": "Editors manage every form, and see the pages that use it."
+      "at": "0:14",
+      "text": "Each error shows at its field. The server checks everything again when the form is sent."
     },
     {
-      "at": "0:24",
-      "text": "Each error shows at its field, and the server checks everything again."
+      "at": "0:21",
+      "text": "A long form comes in short steps, and Friendly Captcha guards the last one. On a test site like this one, the check is switched off."
     },
     {
       "at": "0:31",
-      "text": "Long forms split into steps, and Friendly Captcha guards the last one."
+      "text": "Every field follows your theme, in light and dark mode."
     },
     {
-      "at": "0:37",
-      "text": "Every field follows the theme preset, in light and dark mode."
-    },
-    {
-      "at": "0:44",
-      "text": "Powermail, styled by Desiderio."
+      "at": "0:36",
+      "text": "Try the six demo forms yourself."
     }
   ],
   "captions": {
     "language": "en",
     "label": "English",
-    "burnedIn": false
+    "burnedIn": false,
+    "cueLines": [
+      0,
+      0,
+      1,
+      1,
+      2,
+      2,
+      3,
+      3,
+      3,
+      4,
+      5
+    ],
+    "languages": [
+      "en",
+      "de",
+      "hu",
+      "zh"
+    ]
   },
   "bytes": {
-    "mp4": 3363516,
-    "poster": 33958,
-    "vtt": 746
+    "mp4": 1973777,
+    "poster": 19978,
+    "vtt": 888,
+    "captionTracks": {
+      "en": 888,
+      "de": 809,
+      "hu": 861,
+      "zh": 696
+    }
   },
-  "generator": "packages/site_package/Build/Film/render-films.mjs"
+  "generator": "packages/site_package/Build/Film/render-films.mjs",
+  "captionTracks": {
+    "en": "powermail-393c4d92.en.vtt",
+    "de": "powermail-393c4d92.de.vtt",
+    "hu": "powermail-393c4d92.hu.vtt",
+    "zh": "powermail-393c4d92.zh.vtt"
+  }
 }

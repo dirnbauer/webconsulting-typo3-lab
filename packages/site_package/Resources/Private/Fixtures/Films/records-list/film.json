@@ -2,57 +2,83 @@
   "id": "records-list",
   "page": 1069,
   "slug": "/features/records-list",
+  "placements": [
+    {
+      "slug": "/features/records-list"
+    }
+  ],
   "title": "Records List Types: overview film",
-  "header": "Records List Types in 53 seconds",
-  "description": "<p>Cards, tables and teasers in the Records module. A narrated tour, recorded in this TYPO3 v14 lab, with English captions.</p>",
-  "mp4": "records-list-bb8041fc.mp4",
-  "poster": "records-list-poster-bb8041fc.webp",
-  "vtt": "records-list-18780114.en.vtt",
-  "duration": 53.344,
+  "header": "Records List Types",
+  "description": "<p>Records List Types lets TYPO3 editors choose how to see each table. Here are the news stories as photo cards.</p>",
+  "mp4": "records-list-ce66a4f2.mp4",
+  "poster": "records-list-poster-ce66a4f2.webp",
+  "vtt": "records-list-ce66a4f2.en.vtt",
+  "duration": 38.985,
   "width": 1920,
   "height": 1080,
   "fps": 30,
   "sound": true,
-  "alt": "Overview film, 53 seconds: Records List Types for TYPO3 v14. The core list, one click away; Long lists on one screen; Title, date and summary; Your own layout from TSconfig. Narrated, with English captions.",
+  "alt": "Overview film, 39 seconds: Records List Types. Records List Types, an extension for the TYPO3 Records module. For editors. Narrated, with selectable captions.",
   "transcript": [
     {
-      "at": "0:02",
-      "text": "The Records module shows news, contacts and products as the same rows of text."
+      "at": "0:00",
+      "text": "Records List Types lets TYPO3 editors choose how to see each table. Here are the news stories as photo cards."
     },
     {
-      "at": "0:09",
-      "text": "Records List Types lets editors pick the view that suits each table."
+      "at": "0:11",
+      "text": "Compact view puts many rows on one screen. Each record takes one line, with its ID and its title."
     },
     {
-      "at": "0:16",
-      "text": "The standard list stays one click away, with the columns you choose."
+      "at": "0:20",
+      "text": "Canvas view lays out each table as a board. Lines link related records."
     },
     {
-      "at": "0:22",
-      "text": "Compact view keeps long lists on one screen, with sortable columns."
+      "at": "0:28",
+      "text": "Yes. Catalog is a custom view: each record is a card with photo, title and teaser."
     },
     {
-      "at": "0:29",
-      "text": "Teaser view reads like a news list, with title, date and a short excerpt."
-    },
-    {
-      "at": "0:36",
-      "text": "Catalogue is a custom view, built from TSconfig, a Fluid template and a stylesheet."
-    },
-    {
-      "at": "0:45",
-      "text": "Records List Types. New views without PHP."
+      "at": "0:35",
+      "text": "Open source. The install steps are in the lab."
     }
   ],
   "captions": {
     "language": "en",
     "label": "English",
-    "burnedIn": false
+    "burnedIn": false,
+    "cueLines": [
+      0,
+      0,
+      1,
+      1,
+      2,
+      2,
+      3,
+      3,
+      4
+    ],
+    "languages": [
+      "en",
+      "de",
+      "hu",
+      "zh"
+    ]
   },
   "bytes": {
-    "mp4": 4616446,
-    "poster": 36080,
-    "vtt": 766
+    "mp4": 2722403,
+    "poster": 27250,
+    "vtt": 756,
+    "captionTracks": {
+      "en": 756,
+      "de": 752,
+      "hu": 839,
+      "zh": 627
+    }
   },
-  "generator": "packages/site_package/Build/Film/render-films.mjs"
+  "generator": "packages/site_package/Build/Film/render-films.mjs",
+  "captionTracks": {
+    "en": "records-list-ce66a4f2.en.vtt",
+    "de": "records-list-ce66a4f2.de.vtt",
+    "hu": "records-list-ce66a4f2.hu.vtt",
+    "zh": "records-list-ce66a4f2.zh.vtt"
+  }
 }
