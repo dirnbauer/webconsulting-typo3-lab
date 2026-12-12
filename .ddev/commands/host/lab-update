@@ -93,6 +93,12 @@ ddev exec "${reseed[@]}" vendor/bin/typo3 sitepackage:classic-text:convert --no-
 # runs before the translation step, which translates it with the rest.
 echo "==> Developer tools section"
 ddev exec "${reseed[@]}" vendor/bin/typo3 sitepackage:seed-developer-tools --no-interaction
+# The lab home links to both pages by slug. Restore them before applying
+# the lab copy to the freshly seeded Desiderio elements.
+echo "==> Powermail Studio, hosting guide and lab highlights"
+ddev exec "${reseed[@]}" vendor/bin/typo3 sitepackage:seed-powermail-studio --no-interaction
+ddev exec "${reseed[@]}" vendor/bin/typo3 sitepackage:seed-developer-tools --hosting --no-interaction
+ddev exec "${reseed[@]}" vendor/bin/typo3 sitepackage:apply-lab-highlights --no-interaction
 # The seeders above create the site in English. Its German, Chinese and
 # Hungarian pages come from the translation memories in site_package, keyed by
 # the English text, so they survive the new uids of a reseed.
