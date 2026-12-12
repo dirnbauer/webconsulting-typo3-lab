@@ -309,7 +309,7 @@ film) stays intact. `generate-film-audio.mjs --remake --film=<id> --voice` write
 
 ## Local screening of the 33 December cuts
 
-The review registry is separate from the published films. Run these commands from this directory
+The review registry selects the 33 films from the remake series. Run these commands from this directory
 with the capture cache available and LAB_INTERNAL_DIR pointing to a fresh private workspace.
 Outputs go to its film/reviews directory. Use a fresh directory to preserve older cuts.
 
@@ -324,3 +324,21 @@ Open film/reviews/index.html locally. Keep the subdirectories alongside it. The 
 MP4s and inline captions for file URLs. Each downloadable review MP4 also contains German and
 English subtitle tracks. SPRECHERTEXTE.md pairs the English script with the German translation.
 Timing is estimated until narration is recorded. Do not publish these review files.
+
+## Narrated December series
+
+Keep the same list of ids as above. With the recorded takes in the private audio cache,
+run the following from this directory. The renderer writes the English manifests and films.
+The localization pass uses the actual English speech intervals for German, Hungarian and Chinese.
+It also builds the translation fragments used by the TYPO3 content translator.
+
+```sh
+node localize-series.mjs --check
+node render-films.mjs --remake --film="$ids"
+node localize-series.mjs
+```
+
+Run the full localization pass after any individual re-render. A partial pass with
+`--film=<id>` only updates the selected tracks and manifests. After deployment, seed the films
+by id, then translate the affected pages and flush page caches. The home film replaces the
+previous showcase video on the lab root. The old records remain hidden for rollback.

@@ -28,7 +28,7 @@
  */
 
 import { execFileSync } from 'node:child_process';
-import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, readFileSync, renameSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { CACHE, FILM, argument } from './lib/capture.mjs';
 import { linesOf, timeline } from './lib/timeline.mjs';
@@ -158,6 +158,13 @@ async function voice(id) {
         .map((take) => [take.file, readFileSync(join(dir, take.file))]));
     mkdirSync(join(FILM, 'audio', audioKey(id)), { recursive: true });
     const out = [];
+    // Checkpoint each paid take so an interrupted batch can resume without buying it twice.
+    function save() {
+        const path = narrationFile(id);
+        const pending = before.filter(take => !out.some(t => t.file === take.file));
+        writeFileSync(path + '.tmp', JSON.stringify({ voice: VOICE, delivery: DELIVERY, lines: [...out, ...pending] }, null, 2) + '\n');
+        renameSync(path + '.tmp', path);
+    }
     let made = 0;
     for (const [index, line] of lines.entries()) {
         const file = `voice-${String(index + 1).padStart(2, '0')}.mp3`;
@@ -191,6 +198,7 @@ async function voice(id) {
             heard = `(no transcript: ${error.message.slice(0, 80)})`;
         }
         out.push({ say: line.say, show: line.show, file, duration, ...(end ? { end } : {}), words: words(result.timestamps), heard });
+        save();
         made++;
         console.log(`${id} ${file} ${duration} ms  ${line.say}\n${' '.repeat(id.length)}   heard: ${heard}`);
     }

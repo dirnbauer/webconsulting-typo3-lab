@@ -1,4 +1,4 @@
-// Review cuts only. Production keeps the current films until the new narration is ready.
+// The editorial films shared by the silent cuts and the narrated series.
 import film0 from './features.mjs';
 import film1 from './themes.mjs';
 import film2 from './records-list.mjs';

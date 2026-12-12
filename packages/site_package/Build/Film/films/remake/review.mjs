@@ -1,4 +1,4 @@
-/** All December editorial cuts. Use --spec with --remake and --silent, never the live registry. */
+/** All December editorial cuts. Shared by the screening room and the remake renderer. */
 import editorial from './editorial.mjs';
 import walkthroughs from './walkthroughs.mjs';
 import tasks from './tasks.mjs';

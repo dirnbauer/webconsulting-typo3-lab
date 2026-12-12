@@ -1,10 +1,10 @@
 /**
  * Build a local screening room for the unvoiced December cuts. This reads the
- * same estimated timeline as --silent. Never seed this output as a finished film.
+ * same timeline as --silent. Never seed this output as a finished film.
  */
 import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
-import { readFileSync, writeFileSync } from 'node:fs';
+import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { internal } from './lib/capture.mjs';
 import { captionCues, cueProblems, wrapCaption } from './lib/captions.mjs';
@@ -17,13 +17,14 @@ const checkOnly = process.argv.includes('--check');
 const root = checkOnly ? null : internal('film/reviews');
 const clock = ms => new Date(Math.round(ms)).toISOString().slice(11, 23);
 const playlist = [];
-const script = ['# Sprechertexte und deutsche Untertitel', '', 'Entwürfe mit geschätzten Zeiten. Die englischen Texte sind für die Sprachaufnahme vorgesehen.', ''];
+const script = ['# Sprechertexte und deutsche Untertitel', '', 'Stumme Schnittfassung. Zeiten ohne vorliegende Sprachaufnahme sind geschätzt.', ''];
 assert.deepEqual(Object.keys(films).sort(), Object.keys(translations).sort());
 
 for (const id of Object.keys(translations)) {
     const spec = films[id];
     validateDesignSpec(spec, id);
-    const { lines, problems, duration } = timeline(spec);
+    const audio = new URL('./audio/' + spec.audio + '/narration.json', import.meta.url);
+    const { lines, problems, duration } = timeline(spec, existsSync(audio) ? JSON.parse(readFileSync(audio)) : null);
     assert.deepEqual(problems, [], id);
     assert.equal(lines.length, translations[id].length, id);
     const title = spec.scenes[0].title;

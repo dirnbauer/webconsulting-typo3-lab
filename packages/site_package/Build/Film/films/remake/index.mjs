@@ -2,6 +2,7 @@
  * Films remade in the design of 2026-12-05 (`format: 2`), rendered with `render-films.mjs --remake`.
  * Same ids as the old films in films/index.mjs, which keep rendering as before until a remake replaces them.
  */
+import approved from './review.mjs';
 import accessibility from './skills-accessibility.mjs';
 import contentModelling from './skills-content-modelling.mjs';
 import designSystem from './skills-design-system.mjs';
@@ -27,4 +28,4 @@ import openideaT3Idea from './openidea-t3-idea.mjs';
 import t3Code from './t3-code.mjs';
 import qwen4 from './qwen-4-35b.mjs';
 
-export const remakes = { ...labOverview, ...ai, ...agenticSkills, ...redaktion, ...accessibility, ...contentModelling, ...designSystem, ...editorExperience, ...searchSeoAgents, ...securityOperations, ...codeMigration, ...v14Development, ...testingQuality, ...releaseOpenSource, ...upgradePlanning, ...provenSiteUpgrade, ...developerTools, ...localModels, ...hardware, ...inklingSmall, ...openideaT3Idea, ...t3Code, ...qwen4 };
+export const remakes = { ...labOverview, ...ai, ...agenticSkills, ...redaktion, ...accessibility, ...contentModelling, ...designSystem, ...editorExperience, ...searchSeoAgents, ...securityOperations, ...codeMigration, ...v14Development, ...testingQuality, ...releaseOpenSource, ...upgradePlanning, ...provenSiteUpgrade, ...developerTools, ...localModels, ...hardware, ...inklingSmall, ...openideaT3Idea, ...t3Code, ...qwen4, ...approved };

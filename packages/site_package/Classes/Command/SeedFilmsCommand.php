@@ -440,6 +440,24 @@ final class SeedFilmsCommand extends Command
         $this->files($video, 'captions_file', $captionPaths, $id, []);
         $this->collection($transcript, 'desiderio_accordion_items', $item, $keys['video']);
         $this->order($page, $video, $transcript, $keys['video'], $placement);
+        if ($id === 'home' && $page === $this->rootUid) {
+            // Keep the upstream showcase film recoverable. Only retire it after the replacement is in place.
+            foreach ($this->elementsOf($page, [$video]) as $element) {
+                if ($element['CType'] !== 'desiderio_featurevideo' || $element['header'] !== 'Desiderio in 90 seconds') {
+                    continue;
+                }
+                $this->update('tt_content', $element['uid'], ['hidden' => '1'], 'previous home film');
+                $query = $this->queryBuilder('tt_content');
+                $translations = $query->select('uid')->from('tt_content')->where(
+                    $query->expr()->eq('pid', $query->createNamedParameter($page, Connection::PARAM_INT)),
+                    $query->expr()->eq('l18n_parent', $query->createNamedParameter($element['uid'], Connection::PARAM_INT)),
+                    ...$this->live($query),
+                )->executeQuery()->fetchFirstColumn();
+                foreach ($translations as $translation) {
+                    $this->update('tt_content', (int)$translation, ['hidden' => '1'], 'previous home film translation');
+                }
+            }
+        }
     }
 
     /**

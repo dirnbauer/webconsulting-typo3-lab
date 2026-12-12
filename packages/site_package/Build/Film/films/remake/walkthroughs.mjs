@@ -1,5 +1,5 @@
 /**
- * Short, silent-review versions of the existing tours. Keep the original media and
+ * Short versions of the existing tours. Keep the original media and
  * placement metadata, but put the result in the title and walk through a single job.
  * A shot index counts only the real screenshots, starting at zero.
  */
@@ -22,7 +22,7 @@ export function tour(id, title, audience, promise, first, steps, close) {
     const name = source?.name ?? 'TYPO3 Lab';
     const picture = key => typeof key === 'number' ? shots(id)[key].image : capture(key);
     return hubFilm({
-        id, name, page: source?.page ?? 505, slug: source?.slug ?? '/', url: page,
+        id, name, newFilm: !source, page: source ? source.page : 505, slug: source?.slug ?? '/', url: page,
         placements: source?.placements, accent: source?.accent ?? '#66c4e1',
         palette: source?.palette ?? ['#155d73', '#1b7a95', '#0f4555'], music: 'calm',
         title, audience, opening: { picture: { image: picture(first), evidence: 'visual', url: page }, say: promise },
@@ -38,7 +38,7 @@ const answer = (id, index) => editorial[id].scenes[index].answer;
 export default Object.fromEntries([
     tour('home', 'TYPO3 the way we always wanted it', 'For editors and the agencies they work with.',
         'Desiderio means wish in Italian. We kept extensions we trust, like Powermail, and built the tools we missed in TYPO3.', 'home', [
-            [{ image: capture('create'), crop: [0, 0.235, 1, 0.595], focus: 'right', evidence: 'visual' }, 'Where do I start?', 'Choose colours and type in shadcn/ui Create', 'Start with shadcn/ui Create. Choose colours and fonts for all 244 content elements in one place.', 0.5, 0.53],
+            [{ image: capture('create'), crop: [0, 0.235, 1, 0.595], focus: 'right', evidence: 'visual' }, 'Where do I start?', 'Choose colours and type in shadcn/ui Create', { show: 'Start with shadcn/ui Create. Choose colours and fonts for all 244 content elements in one place.', say: 'Start with Shad C N, U I Create. Choose colours and fonts for all 244 content elements in one place.' }, 0.5, 0.53],
             [answer('docx-editor', 3), 'What changed in Word?', 'Compare the two versions', 'A colleague rewrites a paragraph in Word. Import the file and check exactly which content element changed.'],
             [answer('easy-workspace', 2), 'Can a draft stay private?', 'Publish only the changes you select', 'In Easy Workspace, untick anything that needs another review. Visitors still see the previous version.'],
             [{...answer('powermail', 1), focus: 'top'}, 'Who builds the form?', 'Editors build it in Powermail Studio', 'Editors choose the fields in Powermail Studio. Jev can help sort incoming requests by team.'],

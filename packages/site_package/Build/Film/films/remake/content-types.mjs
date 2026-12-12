@@ -54,7 +54,7 @@ export default Object.fromEntries([hubFilm({
         // section divider. "Every element is finished and
         // checked, …": 52 px (hub-top.png 0.02,0.61,0.76,0.04) x 0.711 = 37 px; the headline far larger.
         picture: { image: `${SHOTS}hub-top.png`, crop: [0, 0.13, 1, 0.666], textPx: 52, focus: 'left', url: PAGE },
-        say: 'For TYPO3 editors and agencies: 244 finished content elements to build your pages from.',
+        say: { show: 'For TYPO3 editors and agencies: 244 finished content elements to build your pages from.', say: 'For typo three editors and agencies: two hundred and forty-four finished content elements to build your pages from.' },
     },
     beats: [
         {

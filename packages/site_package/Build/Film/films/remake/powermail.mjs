@@ -71,7 +71,7 @@ export default Object.fromEntries([hubFilm({
             answer: { image: shot('Frontend/frontend-feature-powermail-final-step-9ef1ac9c.webp'), crop: [0.2, 0.293, 0.6, 0.462], textPx: 26, url: FORMS },
             focus: 'top',
             label: question('What about long forms and spam?'),
-            say: 'A long form comes in short steps, and Friendly Captcha guards the last one. On a test site like this one, the check is switched off.',
+            say: { show: 'A long form comes in short steps, and Friendly Captcha guards the last one. On a test site like this one, the check is switched off.', say: 'A long form comes in short steps, and Friendly Cap-chuh guards the last one. On a test site like this one, the check is switched off.' },
         },
         {
             chapter: 'Will it look like my site?',
