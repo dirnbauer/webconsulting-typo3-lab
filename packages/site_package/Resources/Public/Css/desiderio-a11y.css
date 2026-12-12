@@ -80,3 +80,14 @@ a[href^="/success-stories/"] {
 .technical-features-page .content-grid .content-grid__link {
     min-block-size: 2.75rem;
 }
+
+/* Keep Coolify diagrams compact and let the lightbox show the original SVG. */
+.textmedia--media-above .d-lightbox[data-d-lightbox-src*="/developer-tools/coolify-"] {
+    max-width: 36rem;
+}
+
+/* Override the article layout's fixed diagram width on narrow screens. */
+body[data-page-layout="1"] .textmedia--media-above .d-lightbox[data-d-lightbox-src*="/developer-tools/coolify-"] .textmedia__media {
+    width: 100%;
+    max-width: 100%;
+}
