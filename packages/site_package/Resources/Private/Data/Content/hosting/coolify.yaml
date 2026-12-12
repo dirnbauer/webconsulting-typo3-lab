@@ -56,7 +56,7 @@ blocks:
       hu: '<p>Nürnbergben fut a Coolify és a nyilvános webhelyek. Egy másik Hetzner-szerver Helsinkiből figyeli, hogy válaszolnak-e az oldalak. Itt fut a Hermes is.</p><p>A falkensteini GitLab készíti és tárolja a Docker-képeket. A T3 Ops külön másolatokon teszteli a TYPO3 frissítéseit a Hostinger KVM 8 gépén. A másolatokat a látogatók nem érik el.</p>'
     layout: media-above
     image:
-      file: coolify-servers.svg
+      file: coolify-servers-wc.svg
       alt:
         en: 'Coolify connects the TYPO3 host, external monitoring, GitLab and an upgrade worker.'
         de: 'Coolify verbindet TYPO3, externe Überwachung, GitLab und den Server für Testläufe.'
@@ -81,7 +81,7 @@ blocks:
       hu: '<p>Kisebb rendszerhez válassza az új Hostinger VPS-en a Coolifyjal előtelepített Ubuntut. Hozzon létre rendszergazdai fiókot, majd válassza a localhost célt.</p><p>Webhelyenként hozzon létre külön Coolify-projektet saját Compose-fájllal, domainnel, hozzáférési adatokkal és tartós kötetekkel. Mindkét domain mutasson a VPS-re. A Traefik a hosztnév alapján irányítja a HTTPS-kéréseket.</p><p>A példában a labor MariaDB-t és Solrt használ. A másik webhelynek saját adatbázisa van. Külön frissíthetők, de osztoznak a processzoron és a memórián. A gép leállása mindkettőt érinti.</p>'
     layout: media-above
     image:
-      file: coolify-sites.svg
+      file: coolify-sites-wc.svg
       alt:
         en: 'Traefik sends two domains to separate Docker projects with their own databases.'
         de: 'Traefik leitet zwei Domains an getrennte Docker-Projekte mit eigenen Datenbanken weiter.'
@@ -106,7 +106,7 @@ blocks:
       hu: '<p>A main ágra küldött módosítás elindítja a GitLab CI-t. A webes és a Solr-kép a commit azonosítóját kapja meg. A kiadás megvárja az adott commit GitHub Quality ellenőrzését.</p><p>A Coolify letölti a két képet, majd elindítja a konténereket. Az állapotellenőrzés után a folyamat lekéri a nyilvános oldalt. Az adatbázis és a feltöltött fájlok tartós tárhelyen maradnak.</p><p>Frissítés előtt teszteljen egy másolatot, és ellenőrizze a mentést. A kód visszaállításához indítsa újra a korábbi telepítést. Sémaváltozás esetén vizsgálja meg, szükséges-e az adatbázis visszaállítása is.</p>'
     layout: media-above
     image:
-      file: coolify-release.svg
+      file: coolify-release-wc.svg
       alt:
         en: 'GitLab builds the images. After GitHub checks, Coolify deploys them and the pipeline tests HTTPS.'
         de: 'GitLab baut die Images. Nach den GitHub-Tests spielt Coolify sie aus. Die Pipeline prüft HTTPS.'

@@ -125,12 +125,13 @@ final class ApplyLabHighlightsCommand extends Command
         $this->plan('pages', $root, $copy['page']);
         $db = $this->pool->getConnectionForTable('tt_content');
         foreach ([
-            'hero' => ['desiderio_hero', 'Ship TYPO3 client sites in days, not weeks'],
-            'grid' => ['desiderio_featurecards', 'Six problems Desiderio solves'],
-            'closing' => ['desiderio_ctabanner', 'Build your next TYPO3 site with Desiderio'],
-        ] as $key => [$type, $original]) {
+            'hero' => ['desiderio_hero', ['Ship TYPO3 client sites in days, not weeks', 'Your TYPO3 site starts with shadcn/ui Create']],
+            'grid' => ['desiderio_featurecards', ['Six problems Desiderio solves', 'Six ways to work with content']],
+            'closing' => ['desiderio_ctabanner', ['Build your next TYPO3 site with Desiderio']],
+        ] as $key => [$type, $headers]) {
+            $headers[] = $copy[$key]['header'];
             $rows = $db->select(['uid', 'header'], 'tt_content', ['pid' => $root, 'CType' => $type] + self::LIVE)->fetchAllAssociative();
-            $matches = array_values(array_filter($rows, static fn (array $row): bool => in_array($row['header'], [$original, $copy[$key]['header']], true)));
+            $matches = array_values(array_filter($rows, static fn (array $row): bool => in_array($row['header'], $headers, true)));
             if (count($matches) !== 1) {
                 throw new \RuntimeException('Expected one lab home block: ' . $key);
             }
