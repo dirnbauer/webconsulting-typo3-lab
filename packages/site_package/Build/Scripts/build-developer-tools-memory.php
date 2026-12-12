@@ -26,8 +26,10 @@ $root = dirname(__DIR__, 4);
 require $root . '/vendor/autoload.php';
 
 $check = in_array('--check', $_SERVER['argv'] ?? [], true);
-$section = DeveloperToolsPayload::fromDirectory();
-$problems = $section->problems(dirname(__DIR__, 2) . '/Resources/Public/Images/DeveloperTools');
+$hosting = in_array('--hosting', $_SERVER['argv'] ?? [], true);
+$section = $hosting ? DeveloperToolsPayload::hosting() : DeveloperToolsPayload::fromDirectory();
+$name = $hosting ? 'hosting' : 'developer-tools';
+$problems = $section->problems(dirname(__DIR__, 2) . '/Resources/Public/Images/DeveloperTools', $hosting ? DeveloperToolsPayload::HOSTING_SLUG : DeveloperToolsPayload::SECTION_SLUG);
 if ($problems !== []) {
     fwrite(STDERR, implode(PHP_EOL, $problems) . PHP_EOL);
     exit(1);
@@ -36,7 +38,7 @@ if ($problems !== []) {
 $directory = dirname(__DIR__, 2) . '/Resources/Private/Data/Translations/desiderio';
 $status = 0;
 foreach (DeveloperToolsPayload::LANGUAGES as $language) {
-    $target = $directory . '/' . $language . '.d/developer-tools.json';
+    $target = $directory . '/' . $language . '.d/' . $name . '.json';
     $conflicts = [];
     $strings = $section->memory($language, existingMemory($directory, $language, $target), $conflicts);
     if ($conflicts !== []) {
@@ -57,7 +59,7 @@ foreach (DeveloperToolsPayload::LANGUAGES as $language) {
         continue;
     }
     file_put_contents($target, $json);
-    printf("%s: %d entries\n", $language . '.d/developer-tools.json', count($strings));
+    printf("%s: %d entries\n", $language . '.d/' . $name . '.json', count($strings));
 }
 exit($status);
 

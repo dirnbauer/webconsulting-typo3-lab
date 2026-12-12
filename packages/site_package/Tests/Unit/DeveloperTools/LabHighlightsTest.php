@@ -1,0 +1,62 @@
+<?php
+
+declare(strict_types=1);
+
+namespace Webconsulting\SitePackage\Tests\Unit\DeveloperTools;
+
+use PHPUnit\Framework\Attributes\DataProvider;
+use PHPUnit\Framework\TestCase;
+use Webconsulting\SitePackage\Command\ApplyLabHighlightsCommand;
+use Webconsulting\SitePackage\DeveloperTools\DeveloperToolsPayload;
+use Webconsulting\SitePackage\Translation\TranslationMemory;
+
+final class LabHighlightsTest extends TestCase
+{
+    private const RESOURCES = __DIR__ . '/../../../Resources/';
+
+    public function testHostingIsASingleIndependentPageWithThreeDiagrams(): void
+    {
+        $section = DeveloperToolsPayload::hosting();
+        self::assertSame([], $section->problems(self::RESOURCES . 'Public/Images/DeveloperTools', DeveloperToolsPayload::HOSTING_SLUG));
+        self::assertCount(1, $section->pages());
+        $records = $section->payload(123)['records'];
+        self::assertSame(123, $records[0]['pid']);
+        self::assertSame('/resources/hosting-with-coolify', $records[0]['set']['slug']);
+        self::assertCount(3, array_filter($records, static fn (array $record): bool => isset($record['files']['media'][0])));
+    }
+
+    public static function languages(): iterable
+    {
+        foreach (DeveloperToolsPayload::LANGUAGES as $language) {
+            yield $language => [$language];
+        }
+    }
+
+    #[DataProvider('languages')]
+    public function testTranslationsPreserveTheThreeDifferentFormLinks(string $language): void
+    {
+        $memory = TranslationMemory::fromFiles(self::RESOURCES . 'Private/Data/Translations/desiderio/' . $language . '.json', $language);
+        foreach (DeveloperToolsPayload::hosting()->memory($language) as $source => $translation) {
+            self::assertSame($translation, $memory->translate($source), $source);
+        }
+        $home = json_decode((string)file_get_contents(self::RESOURCES . 'Private/Data/Content/desiderio/lab-home.json'), true, 512, JSON_THROW_ON_ERROR);
+        self::assertCount(6, $home['cards']);
+        $text = str_replace(['@/features/powermail-studio', '@/features/powermail', '@/ai/jev'], ['t3://page?uid=41', 't3://page?uid=42', 't3://page?uid=43'], $home['cards'][3]['description']);
+        $translated = $memory->translate($text);
+        self::assertNotNull($translated);
+        preg_match_all('/uid=(\d+)/', $translated, $matches);
+        self::assertSame(['41', '42', '43'], $matches[1]);
+    }
+
+    public function testBothGenerationsOfCreditsLinkToLufoxAndMendel(): void
+    {
+        foreach (['Netresearch DTT GmbH', 'Netresearch DTT GmbH (now Lufox Digital GmbH)'] as $name) {
+            $copy = ApplyLabHighlightsCommand::credit('<p><a href="https://github.com/netresearch/t3x-nr-llm">nr-llm</a> by ' . $name . '. Thank you.</p>');
+            foreach (['github.com/CybotTM', 'www.lufox.de/', 'github.com/lufox-digital/t3x-nr-llm'] as $url) {
+                self::assertStringContainsString($url, $copy);
+            }
+            self::assertSame($copy, ApplyLabHighlightsCommand::credit($copy));
+        }
+        self::assertSame('composer require netresearch/nr-llm', ApplyLabHighlightsCommand::credit('composer require netresearch/nr-llm'));
+    }
+}

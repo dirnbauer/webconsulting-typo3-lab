@@ -21,11 +21,11 @@
         "hidden": 0,
         "nav_hide": 0,
         "sys_language_uid": 0,
-        "title": "AI in TYPO3: the Netresearch talk",
-        "nav_title": "Netresearch talk",
+        "title": "AI in TYPO3: the Lufox talk",
+        "nav_title": "Lufox talk",
         "description": "Sebastian Mendel on AI in TYPO3 at MTUG Munich: five applications, the open questions, the answers nr-llm gives and two ways for agents.",
-        "abstract": "Sebastian Mendel’s MTUG talk on AI in TYPO3, in English, with the original slides and Netresearch’s modular AI stack.",
-        "seo_title": "AI in TYPO3: Sebastian Mendel’s Netresearch talk",
+        "abstract": "Sebastian Mendel’s MTUG talk on AI in TYPO3, in English, with the original slides and Lufox’s modular AI stack.",
+        "seo_title": "AI in TYPO3: Sebastian Mendel’s Lufox talk",
         "tx_desiderio_h1_sronly": 1
       }
     },
@@ -45,7 +45,7 @@
         "hidden": 0,
         "sys_language_uid": 0,
         "rowDescription": "nrtalk:hub:hero",
-        "eyebrow": "Netresearch talk",
+        "eyebrow": "Lufox talk",
         "header": "AI in TYPO3",
         "subheadline": "Problems, questions and requirements. Experience with nr-llm and the applications built on it.",
         "variant": "left"
@@ -70,7 +70,7 @@
         "frame_class": "muted",
         "eyebrow": "Original source",
         "header": "AI in TYPO3: problems, questions and requirements",
-        "subheadline": "A talk by Sebastian Mendel, Netresearch DTT GmbH (now Lufox Digital GmbH), at MTUG – TYPO3 User Group München on 9 November 2026. Adapted for this page by webconsulting.",
+        "subheadline": "A talk by Sebastian Mendel, Lufox Digital GmbH, at MTUG – TYPO3 User Group München on 9 November 2026. Adapted for this page by webconsulting.",
         "columns": "2"
       },
       "_collections": [
@@ -101,7 +101,7 @@
       "set": {
         "icon": "monitor",
         "title": "Original slides",
-        "description": "<p>The German slides as Netresearch published them, slide by slide.</p>",
+        "description": "<p>The German slides as Lufox published them, slide by slide.</p>",
         "link": "https://lufox-digital.github.io/modularer-ki-stack-page/vortraege/mtug-2026-11-09/",
         "foreign_table_parent_uid": "@NEW_nrtalk_hub_credit",
         "tablenames": "tt_content",
@@ -151,7 +151,7 @@
       "set": {
         "icon": "git-branch",
         "title": "Slide repository",
-        "description": "<p>Netresearch’s source of the slides and of the stack page, on GitHub.</p>",
+        "description": "<p>Lufox’s source of the slides and of the stack page, on GitHub.</p>",
         "link": "https://github.com/lufox-digital/modularer-ki-stack-page",
         "foreign_table_parent_uid": "@NEW_nrtalk_hub_credit",
         "tablenames": "tt_content",
@@ -176,7 +176,7 @@
       "set": {
         "icon": "layers",
         "title": "Modular AI stack",
-        "description": "<p>Netresearch’s overview of the ten modules, with current releases and requirements.</p>",
+        "description": "<p>Lufox’s overview of the ten modules, with current releases and requirements.</p>",
         "link": "https://lufox-digital.github.io/modularer-ki-stack-page/",
         "foreign_table_parent_uid": "@NEW_nrtalk_hub_credit",
         "tablenames": "tt_content",
@@ -201,8 +201,8 @@
         "hidden": 0,
         "sys_language_uid": 0,
         "rowDescription": "nrtalk:hub:thanks",
-        "header": "Thank you, Sebastian Mendel and Netresearch",
-        "content": "<p>Thanks to Sebastian Mendel and Netresearch DTT GmbH (now Lufox Digital GmbH) for the talk, slides and extensions. The examples come from the talk. The screenshots show our own TYPO3 Lab.</p>",
+        "header": "Thank you, Sebastian Mendel",
+        "content": "<p>Special thanks to <a href=\"https://github.com/CybotTM\">Sebastian Mendel</a> at <a href=\"https://www.lufox.de/\">Lufox</a> (formerly Netresearch DTT) for the talk and slides. We also thank everyone who built the extensions. The examples come from the talk. The screenshots show our own TYPO3 Lab.</p>",
         "variant": "bordered",
         "alignment": "center"
       }
@@ -439,7 +439,7 @@
         "sys_language_uid": 0,
         "rowDescription": "nrtalk:possibilities:s04_editor",
         "header": "Use AI right while editing",
-        "content": "<h3>In the editor</h3><p>The AI tools can be called directly in the text editor.</p><p>Link to Netresearch’s demo backend: login required.</p>",
+        "content": "<h3>In the editor</h3><p>The AI tools can be called directly in the text editor.</p><p>Link to Lufox’s demo backend: login required.</p>",
         "shadcn_layout": "media-right",
         "media_rounded": 1,
         "button_text": "Open the editor",
@@ -474,7 +474,7 @@
         "sys_language_uid": 0,
         "rowDescription": "nrtalk:possibilities:s07",
         "header": "Talk to TYPO3 and let it handle tasks",
-        "content": "<ol><li>Ask questions about content in TYPO3</li><li>Request changes in natural language</li><li>For example, have it create a page draft</li></ol><p>The chat shows the request and the reply about the page draft.</p><p>Link to Netresearch’s demo backend: login required.</p><p>Installed in this lab: <a href=\"{{page:/ai/ai-assistant|/ai}}\">the AI chat</a>.</p>",
+        "content": "<ol><li>Ask questions about content in TYPO3</li><li>Request changes in natural language</li><li>For example, have it create a page draft</li></ol><p>The chat shows the request and the reply about the page draft.</p><p>Link to Lufox’s demo backend: login required.</p><p>Installed in this lab: <a href=\"{{page:/ai/ai-assistant|/ai}}\">the AI chat</a>.</p>",
         "shadcn_layout": "media-left",
         "media_rounded": 1,
         "button_text": "Open AI chat",
@@ -733,7 +733,7 @@
         "sys_language_uid": 0,
         "rowDescription": "nrtalk:answers:s22",
         "header": "How do we track usage and costs?",
-        "content": "<ol><li>Break down calls and tokens</li><li>Estimate costs from stored prices</li><li>Check configured budgets before further calls</li></ol><p>The overview shows requests, token usage and estimated costs.</p><p>Link to Netresearch’s demo backend: login required.</p>",
+        "content": "<ol><li>Break down calls and tokens</li><li>Estimate costs from stored prices</li><li>Check configured budgets before further calls</li></ol><p>The overview shows requests, token usage and estimated costs.</p><p>Link to Lufox’s demo backend: login required.</p>",
         "shadcn_layout": "media-right",
         "media_rounded": 1,
         "button_text": "Open cost overview",
@@ -768,7 +768,7 @@
         "sys_language_uid": 0,
         "rowDescription": "nrtalk:answers:s26",
         "header": "Who may carry out changes?",
-        "content": "<ol><li>Distinguish reading and writing tools</li><li>Backend agent: approve the concrete change in advance</li><li>Standard writing tools check TYPO3 permissions</li></ol><p>The agent submits the planned page change for approval.</p><p>Link to Netresearch’s demo backend: login required.</p>",
+        "content": "<ol><li>Distinguish reading and writing tools</li><li>Backend agent: approve the concrete change in advance</li><li>Standard writing tools check TYPO3 permissions</li></ol><p>The agent submits the planned page change for approval.</p><p>Link to Lufox’s demo backend: login required.</p>",
         "shadcn_layout": "media-left",
         "media_rounded": 1,
         "button_text": "Open tools",
@@ -803,7 +803,7 @@
         "sys_language_uid": 0,
         "rowDescription": "nrtalk:answers:s27",
         "header": "What did the agent actually do?",
-        "content": "<ol><li>View tool, arguments and result</li><li>Trace approvals and executed steps</li><li>Investigate errors specifically from the logs</li></ol><p>Tool calls make the path to the answer traceable.</p><p>Link to Netresearch’s demo backend: login required.</p>",
+        "content": "<ol><li>View tool, arguments and result</li><li>Trace approvals and executed steps</li><li>Investigate errors specifically from the logs</li></ol><p>Tool calls make the path to the answer traceable.</p><p>Link to Lufox’s demo backend: login required.</p>",
         "shadcn_layout": "media-right",
         "media_rounded": 1,
         "button_text": "Open AI chat",
@@ -1095,7 +1095,7 @@
         "rowDescription": "nrtalk:hub:takeaway",
         "quote_text": "Choose one task, test it with examples and expand only once the benefit is measurable.",
         "author": "Sebastian Mendel",
-        "role": "Netresearch DTT GmbH (now Lufox Digital GmbH), at MTUG Munich",
+        "role": "Lufox Digital GmbH, at MTUG Munich",
         "desiderio_quote_variant": "large"
       }
     },
@@ -1185,7 +1185,7 @@
       "set": {
         "title": "Compare all ten modules",
         "type_label": "Stack page",
-        "description": "<p>Current releases, requirements and sources of all ten modules, kept up to date by Netresearch.</p>",
+        "description": "<p>Current releases, requirements and sources of all ten modules, kept up to date by Lufox.</p>",
         "link": "https://lufox-digital.github.io/modularer-ki-stack-page/en/#reifegrad",
         "foreign_table_parent_uid": "@NEW_nrtalk_stack_links",
         "sys_language_uid": 0,
@@ -1227,7 +1227,7 @@
       "set": {
         "title": "Explore the open source portfolio",
         "type_label": "Portfolio",
-        "description": "<p>All open-source projects of Netresearch DTT GmbH (now Lufox Digital GmbH), with their maintenance data.</p>",
+        "description": "<p>All open-source projects of Lufox Digital GmbH, with their maintenance data.</p>",
         "link": "https://lufox-digital.github.io/",
         "foreign_table_parent_uid": "@NEW_nrtalk_stack_links",
         "sys_language_uid": 0,

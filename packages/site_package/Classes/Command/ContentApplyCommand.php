@@ -134,6 +134,10 @@ final class ContentApplyCommand extends Command
             return Command::FAILURE;
         }
 
+        // Seeders call the same command twice in one process (create, then link).
+        // Deferred work and NEW ids belong to a single DataHandler pass.
+        $this->keys = $this->deferredFiles = $this->deferredRelations = [];
+        $this->counts = array_fill_keys(array_keys($this->counts), 0);
         $argument = $input->getArgument('payload');
         $path = GeneralUtility::getFileAbsFileName(is_string($argument) ? $argument : '');
         $payload = $path !== '' && is_file($path) ? json_decode((string)file_get_contents($path), true) : null;

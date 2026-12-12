@@ -73,7 +73,7 @@ final class TalkPayloadTest extends TestCase
         self::assertCount(1, $credits);
         foreach ($credits as $credit) {
             self::assertSame('muted', $credit['set']['frame_class']);
-            self::assertStringContainsString('Sebastian Mendel, Netresearch DTT GmbH', (string)$credit['set']['subheadline']);
+            self::assertStringContainsString('Sebastian Mendel, Lufox Digital GmbH', (string)$credit['set']['subheadline']);
             self::assertStringContainsString('MTUG – TYPO3 User Group München on 9 November 2026', (string)$credit['set']['subheadline']);
             $cards = $this->children((string)$credit['key']);
             self::assertSame([

@@ -37,6 +37,7 @@ use Webconsulting\SitePackage\Translation\TranslationMemory;
 final class DeveloperToolsPayload
 {
     public const LANGUAGES = ['de', 'zh', 'hu'];
+    public const HOSTING_SLUG = '/resources/hosting-with-coolify';
     public const SECTION_SLUG = '/developer-tools';
     public const AFTER_SLUG = '/software';
     public const IMAGE_DIRECTORY = 'EXT:site_package/Resources/Public/Images/DeveloperTools/';
@@ -50,6 +51,12 @@ final class DeveloperToolsPayload
     ];
     /** A source read on another day names it on the item: `read: '2026-12-06'`. `read: none` is our own record, which has no reading date. */
     public const SOURCES_DATES = [
+        '2026-12-12' => [
+            'en' => 'read on 12 December 2026',
+            'de' => 'gelesen am 12. Dezember 2026',
+            'zh' => '2026 年 12 月 12 日查阅',
+            'hu' => 'olvasva: 2026. december 12.',
+        ],
         '2026-12-06' => [
             'en' => 'read on 6 December 2026',
             'de' => 'gelesen am 6. Dezember 2026',
@@ -77,6 +84,11 @@ final class DeveloperToolsPayload
     public function __construct(array $pages)
     {
         $this->pages = $pages;
+    }
+
+    public static function hosting(): self
+    {
+        return self::fromDirectory(dirname(self::directory()) . '/hosting');
     }
 
     public static function directory(): string
@@ -140,7 +152,7 @@ final class DeveloperToolsPayload
      *
      * @return list<string>
      */
-    public function problems(?string $imageDirectory = null): array
+    public function problems(?string $imageDirectory = null, string $sectionSlug = self::SECTION_SLUG): array
     {
         $problems = [];
         $keys = [];
@@ -162,11 +174,11 @@ final class DeveloperToolsPayload
             if ($parent !== 'root' && !isset($keys[$parent])) {
                 $problems[] = sprintf('%s: unknown parent "%s".', $key, $parent);
             }
-            if ($parent === 'root' && ($page['slug'] ?? '') !== self::SECTION_SLUG) {
-                $problems[] = sprintf('%s: only %s sits below the site root.', $key, self::SECTION_SLUG);
+            if ($parent === 'root' && ($page['slug'] ?? '') !== $sectionSlug) {
+                $problems[] = sprintf('%s: only %s sits below the site root.', $key, $sectionSlug);
             }
-            if ($parent !== 'root' && !str_starts_with((string)($page['slug'] ?? ''), self::SECTION_SLUG . '/')) {
-                $problems[] = sprintf('%s: its slug must start with %s/.', $key, self::SECTION_SLUG);
+            if ($parent !== 'root' && !str_starts_with((string)($page['slug'] ?? ''), $sectionSlug . '/')) {
+                $problems[] = sprintf('%s: its slug must start with %s/.', $key, $sectionSlug);
             }
             $ids = [];
             $hero = 0;

@@ -50,7 +50,8 @@ final class SeedDeveloperToolsCommand extends Command
 
     protected function configure(): void
     {
-        $this->addOption('dry-run', null, InputOption::VALUE_NONE, 'Show what content:apply would change; write nothing.')
+        $this->addOption('hosting', null, InputOption::VALUE_NONE, 'Publish only the hosting guide below /resources.')
+            ->addOption('dry-run', null, InputOption::VALUE_NONE, 'Show what content:apply would change; write nothing.')
             ->addOption('allow-production', null, InputOption::VALUE_NONE, 'Publish in the Production context.');
     }
 
@@ -62,20 +63,25 @@ final class SeedDeveloperToolsCommand extends Command
             $io->error('Production publishing requires --allow-production.');
             return Command::FAILURE;
         }
-        $section = DeveloperToolsPayload::fromDirectory();
-        $problems = $section->problems(GeneralUtility::getFileAbsFileName(DeveloperToolsPayload::IMAGE_DIRECTORY));
+        $hosting = (bool)$input->getOption('hosting');
+        $section = $hosting ? DeveloperToolsPayload::hosting() : DeveloperToolsPayload::fromDirectory();
+        $problems = $section->problems(
+            GeneralUtility::getFileAbsFileName(DeveloperToolsPayload::IMAGE_DIRECTORY),
+            $hosting ? DeveloperToolsPayload::HOSTING_SLUG : DeveloperToolsPayload::SECTION_SLUG,
+        );
         if ($problems !== []) {
             $io->error(array_merge(['The Developer tools source is inconsistent:'], $problems));
             return Command::FAILURE;
         }
         $root = $this->sites->getSiteByIdentifier('desiderio')->getRootPageId();
-        $after = $this->pageUid(DeveloperToolsPayload::AFTER_SLUG, $root);
+        $anchor = $hosting ? '/resources' : DeveloperToolsPayload::AFTER_SLUG;
+        $after = $this->pageUid($anchor, $root);
         if ($after === null) {
-            $io->error(sprintf('No page %s below the Desiderio root; run desiderio:styleguide:seed first.', DeveloperToolsPayload::AFTER_SLUG));
+            $io->error(sprintf('No page %s below the Desiderio root; run desiderio:styleguide:seed first.', $anchor));
             return Command::FAILURE;
         }
 
-        $keys = $this->apply($section->payload($root), $dryRun, $output, true);
+        $keys = $this->apply($section->payload($hosting ? $after : $root), $dryRun, $output, true);
         if ($dryRun) {
             $stale = $this->staleElements($section, $this->existingPages($section));
             $this->listStale($io, $stale, 'would be deleted');
@@ -90,7 +96,7 @@ final class SeedDeveloperToolsCommand extends Command
         $stale = $this->staleElements($section, $pages);
         $this->listStale($io, $stale, 'deleted');
         $this->deleteElements($stale);
-        $moves = $this->orderContent($section, $pages) + $this->orderPages($section, $pages, $after, $root);
+        $moves = $this->orderContent($section, $pages) + ($hosting ? 0 : $this->orderPages($section, $pages, $after, $root));
         $io->writeln(sprintf('Order: %d move(s).', $moves));
         $io->success(sprintf('Developer tools pages: %s', implode(',', $pages)));
 
@@ -114,7 +120,7 @@ final class SeedDeveloperToolsCommand extends Command
         $keysFile = $file . '.keys';
         try {
             file_put_contents($file, json_encode($payload, JSON_THROW_ON_ERROR | JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES));
-            $arguments = ['payload' => $file, '--dry-run' => $dryRun];
+            $arguments = ['payload' => $file, '--dry-run' => $dryRun, '--allow-production' => Environment::getContext()->isProduction()];
             if ($withKeys && !$dryRun) {
                 $arguments['--keys-file'] = $keysFile;
             }

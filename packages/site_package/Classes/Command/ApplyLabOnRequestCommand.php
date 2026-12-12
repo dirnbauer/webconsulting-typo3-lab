@@ -38,7 +38,7 @@ final class ApplyLabOnRequestCommand extends Command
 
     private const DOWNLOADS_BODY = "<h2>Base installation with all public packages</h2>\n"
         . "<p>Download the <a href=\"/starter/typo3-lab-starter.zip\">TYPO3 v14 starter archive (typo3-lab-starter.zip)</a> to start a clean local DDEV installation with every public lab package preconfigured. It contains <strong>no demo database, no Fileadmin files and no secrets</strong>.</p>\n"
-        . "<p>The archive ships <code>composer.json</code>, the matching <code>composer.lock</code>, public Composer patches, a minimal Vite 8 setup (<code>package.json</code> and <code>vite.config.js</code>) and <code>.ddev/config.yaml</code> for TYPO3 v14.3, PHP 8.5 and MariaDB 10.11. Included public packages cover Desiderio, Astryx, Innesto, Visual Editor + Enhancements, Poppy, Webcon Templates, the Netresearch AI stack, Solr 14, News 14, Blog 14 and all public webconsulting extensions.</p>\n"
+        . "<p>The archive ships <code>composer.json</code>, the matching <code>composer.lock</code>, public Composer patches, a minimal Vite 8 setup (<code>package.json</code> and <code>vite.config.js</code>) and <code>.ddev/config.yaml</code> for TYPO3 v14.3, PHP 8.5 and MariaDB 10.11. Included public packages cover Desiderio, Astryx, Innesto, Visual Editor + Enhancements, Poppy, Webcon Templates, the Lufox AI stack, Solr 14, News 14, Blog 14 and all public webconsulting extensions.</p>\n"
         . "<pre><code>unzip typo3-lab-starter.zip &amp;&amp; cd typo3-lab-starter\n"
         . "ddev start\n"
         . "ddev composer install\n"
