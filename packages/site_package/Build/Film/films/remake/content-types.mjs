@@ -24,8 +24,7 @@ import { HOST, hubFilm } from './design-film.mjs';
 
 const SHOTS = 'packages/site_package/Build/Film/footage/content-types/shots/';
 const ELEMENTS = 'stills/elements/';
-const LAB = 'webconsulting-typo3-lab.ddev.site';
-const PAGE = `${LAB}/content-types/`;
+const PAGE = `${HOST}/content-types/`;
 
 /** One element of a group page, without the site's header: 1766 x 864 px of the 1920 x 1080 still. */
 const element = (group, file, head, extra = {}) => ({

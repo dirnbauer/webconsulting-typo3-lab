@@ -21,8 +21,7 @@
 
 import { HOST, hubFilm, shot } from './design-film.mjs';
 
-const LAB = 'webconsulting-typo3-lab.ddev.site';
-const BACKEND = `${LAB}/typo3`;
+const BACKEND = 'TYPO3 backend';
 const EYEBROW = 'DOCX Editor';
 
 const FILE_EDITOR = shot('Backend/feature-docx-editor-file-editor-d97eb528.webp');   // 2688 × 1680

@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="de">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TYPO3 Lab · Filmsichtung</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;color:#173844;background:#f4fafb;font:16px/1.45 system-ui,sans-serif}
+header{background:#0f4555;color:white;padding:16px 4%;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+header b{font-size:20px;letter-spacing:-.4px}
+header span{color:#c5e4ed}
+a{color:inherit;text-underline-offset:4px}
+main{width:94%;max-width:1480px;margin:24px auto;display:grid;grid-template-columns:minmax(0,1fr) minmax(270px,24%);gap:28px}
+h1{font-size:clamp(22px,2.4vw,36px);line-height:1.12;letter-spacing:-.03em;margin:8px 0 18px}
+#position{color:#155d73;font-weight:650}
+video{width:100%;aspect-ratio:16/9;display:block;background:#071f26}
+#caption{display:grid;place-items:center;min-height:4.5em;color:white;background:#0f4555;text-align:center;white-space:pre-line;font-size:clamp(15px,1.55vw,24px);padding:10px 12px}
+#player:fullscreen{background:#071f26;display:flex;flex-direction:column;justify-content:center}
+#player:fullscreen video{max-height:calc(100% - 112px)}
+button,input,select{font:inherit;color:inherit;background:white;border:1px solid #9dd2e2;padding:8px 12px}
+button,select{cursor:pointer}
+button:hover,a:hover{color:#1b7a95}
+button:focus-visible,select:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid #1b7a95;outline-offset:2px}
+nav,.controls{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:12px}
+.controls{justify-content:space-between}
+.controls div{display:flex;gap:8px;align-items:center}
+.controls a{font-size:14px}
+nav button{font-size:14px}
+nav button[aria-current=true]{border-color:#155d73;background:#e8f4f8}
+aside{min-width:0}
+input{width:100%;margin-bottom:10px}
+#films{display:grid;gap:5px;max-height:78vh;overflow:auto;padding:4px}
+#films button{display:flex;justify-content:space-between;gap:10px;align-items:center;text-align:left;border-color:transparent;min-height:46px;font-weight:600}
+#films button[aria-current=true]{background:#155d73;color:#fff}
+small{font-variant-numeric:tabular-nums;font-weight:400}
+@media(max-width:850px){main{grid-template-columns:1fr;margin:14px auto;gap:18px}#films{max-height:none}#caption{white-space:normal;min-height:5.8em}.controls div{flex-wrap:wrap}}
+</style>
+<header><b>webconsulting · TYPO3 Lab</b><span>Schnittfassungen ohne Ton</span><a href="SPRECHERTEXTE.md">Sprechertexte</a></header>
+<main>
+<section>
+<div id="position"></div><h1></h1>
+<div id="player"><video controls playsinline preload="metadata"></video><div id="caption"></div></div>
+<div class="controls"><div><label for="lang">Untertitel</label><select id="lang"><option value="de">Deutsch</option><option value="en">English</option><option value="">Aus</option></select>
+<button id="full">Vollbild</button></div><div><a id="sheet">Standbilder</a><a id="download" download>MP4 mit Untertiteln</a></div></div>
+<nav aria-label="Kapitel"></nav>
+</section>
+<aside><input type="search" aria-label="Filme durchsuchen" placeholder="Filme durchsuchen"><div id="films"></div></aside>
+</main>
+<script>
+const list = /*PLAYLIST*/[];
+const $ = selector => document.querySelector(selector);
+const video = $('video');
+let current;
+function sync() {
+    const time = video.currentTime * 1000;
+    const cue = current.tracks[$('#lang').value]?.find(([start,end]) => time >= start && time < end);
+    $('#caption').textContent = cue?.[2] ?? '';
+    const chapter = current.chapters.findLastIndex(([start]) => time >= start);
+    document.querySelectorAll('nav button').forEach((el,i) => el.setAttribute('aria-current', i === chapter));
+}
+function selectFilm(item) {
+    current = item;
+    video.pause();
+    const prefix = item.id + '/' + item.id;
+    video.poster = item.id + '/stills/00-opening-001500ms.png';
+    video.src = prefix + '-silent.mp4';
+    $('#sheet').href = item.id + '/contact-sheet.png';
+    $('#download').href = prefix + '-review.mp4';
+    $('h1').textContent = item.title;
+    $('#position').textContent = (list.indexOf(item)+1) + ' / ' + list.length + '  ·  ' + item.name;
+    document.querySelectorAll('#films button').forEach((b,i) => b.setAttribute('aria-current',list[i] === item));
+    $('nav').replaceChildren(...item.chapters.map(([start,title]) => {
+        const b = document.createElement('button');
+        b.textContent = title;
+        b.onclick = () => { video.currentTime = start / 1000; video.play(); };
+        return b;
+    }));
+    sync();
+}
+for (const item of list) {
+    const b = document.createElement('button');
+    b.textContent = item.name;
+    const length = document.createElement('small');
+    length.textContent = Math.round(item.duration/1000) + ' s';
+    b.append(length);
+    b.onclick = () => { selectFilm(item); location.hash = item.id; if (innerWidth <= 850) $('main').scrollIntoView(); };
+    $('#films').append(b);
+}
+$('input').oninput = e => document.querySelectorAll('#films button').forEach((b,i) => {
+    b.style.display = [list[i].name,list[i].title,list[i].id].join(' ').toLowerCase().includes(e.target.value.trim().toLowerCase()) ? '' : 'none';
+});
+$('#full').onclick = () => $('#player').requestFullscreen();
+$('#lang').onchange = sync;
+video.ontimeupdate = sync;
+video.onseeked = sync;
+function openHash() {
+    const chosen = list.find(f => f.id === location.hash.slice(1)) ?? list[0];
+    if (chosen !== current) selectFilm(chosen);
+}
+window.onhashchange = openHash;
+openHash();
+</script>
+</html>

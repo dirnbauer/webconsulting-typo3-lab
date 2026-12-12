@@ -306,3 +306,21 @@ English captions again, so run `translate-film-captions.mjs --film=<id>` after i
 `skillFilm`/`hubFilm` set `audio: 'remake/<id>'`: `audio/remake/<id>/narration.json` and the takes in
 `~/.cache/lab-films/audio/remake/<id>/`, so the old film's narration (and with it `--refresh-picture` of the old
 film) stays intact. `generate-film-audio.mjs --remake --film=<id> --voice` writes there (paid, fal.ai).
+
+## Local screening of the 33 December cuts
+
+The review registry is separate from the published films. Run these commands from this directory
+with the capture cache available and LAB_INTERNAL_DIR pointing to a fresh private workspace.
+Outputs go to its film/reviews directory. Use a fresh directory to preserve older cuts.
+
+```sh
+node build-review.mjs --check
+ids=$(node --input-type=module -e "import films from './films/remake/review.mjs'; console.log(Object.keys(films).join(','))")
+node render-films.mjs --remake --spec=films/remake/review.mjs --film="$ids" --silent
+node build-review.mjs
+```
+
+Open film/reviews/index.html locally. Keep the subdirectories alongside it. The player uses silent
+MP4s and inline captions for file URLs. Each downloadable review MP4 also contains German and
+English subtitle tracks. SPRECHERTEXTE.md pairs the English script with the German translation.
+Timing is estimated until narration is recorded. Do not publish these review files.

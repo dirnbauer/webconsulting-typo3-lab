@@ -19,8 +19,7 @@
 
 import { HOST, hubFilm, shot } from './design-film.mjs';
 
-const LAB = 'webconsulting-typo3-lab.ddev.site';
-const FORMS = `${LAB}/features/powermail/`;
+const FORMS = `${HOST}/features/powermail/`;
 const OVERVIEW = 'packages/site_package/Build/Film/footage/lab-overview/shots/';
 
 /** A beat's label: the viewer's question, at most eight words. */
@@ -49,7 +48,7 @@ export default Object.fromEntries([hubFilm({
             // Powermail Studio, the lab's backend module for Powermail forms: the rows from the second form on (the
             // first row carries a record lock with a person's name). Form names 35 px (powermail-studio.png
             // 0.235,0.548,0.1,0.016) × 0.833 = 29.2 px.
-            answer: { image: `${OVERVIEW}powermail-studio.png`, crop: [0.2, 0.54, 0.54, 0.268], textPx: 35, url: `${LAB}/typo3 · Powermail Studio` },
+            answer: { image: `${OVERVIEW}powermail-studio.png`, crop: [0.2, 0.54, 0.54, 0.268], textPx: 35, url: `${HOST}/typo3 · Powermail Studio` },
             focus: 'top',
             label: question('Where do I build a form?'),
             say: 'You build every form in the TYPO3 backend. Each form shows its pages, its fields and where it is used.',

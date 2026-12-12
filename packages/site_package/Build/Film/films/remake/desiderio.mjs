@@ -17,12 +17,12 @@
  * the comment), so that the text the voice points at is at least 24 px in the frame.
  */
 
-import { HOST, hubFilm, shot } from './design-film.mjs';
+import { HOST, hubFilm } from './design-film.mjs';
+import contentTypes from './content-types.mjs';
 
 const FOOT = 'packages/site_package/Build/Film/footage/desiderio/shots/';
 const THEMES = 'packages/site_package/Build/Film/footage/lab-overview/shots/themes-row.png';
-const LAB = 'webconsulting-typo3-lab.ddev.site';
-const PAGE = `${LAB}/features/desiderio/`;
+const PAGE = `${HOST}/features/desiderio/`;
 
 const ask = (head) => ({ eyebrow: 'Desiderio', head });
 
@@ -51,16 +51,9 @@ export default Object.fromEntries([hubFilm({
             answer: [
                 // /content-types/, "Find an element by what you need": the first row of the ten groups. Group names,
                 // "Heroes and page intros": 53 px (content-groups.png 0.04,0.75,0.25,0.05) × 0.543 = 28.8 px.
-                { image: `${FOOT}content-groups.png`, crop: [0, 0.18, 1, 0.82], textPx: 53, focus: 'bottom', url: `${LAB}/content-types/`, label: ask('What can editors choose from?') },
-                // The content wizard, where editors pick: the Styleguide's screenshot (2560 px wide) holds its group
-                // names at 20 px and its element titles at 24 px, and no window of it reaches 24 px in the frame
-                // without cutting a column.
-                {
-                    pending: 'a closer capture of the content wizard (capture-backend.mjs, English admin, 3 device px): the Desiderio groups and two columns of elements',
-                    was: shot('Backend/feature-desiderio-content-wizard-f80cbefc.webp'),
-                    label: ask('What can editors choose from?'),
-                    cue: 'pricing',
-                },
+                { image: `${FOOT}content-groups.png`, crop: [0, 0.18, 1, 0.82], textPx: 53, focus: 'bottom', url: `${HOST}/content-types/`, label: ask('What can editors choose from?') },
+                // Show the actual three-tier example when the voice names pricing tables.
+                { ...contentTypes['content-types'].scenes[1].answer[1], label: ask('A pricing table'), cue: 'pricing' },
             ],
             say: 'Editors choose from 244 finished elements in ten groups, from heroes to pricing tables, charts and forms.',
         },
@@ -70,7 +63,7 @@ export default Object.fromEntries([hubFilm({
             // One whole row of preset cards on /themes/ (footage/lab-overview/capture.mjs --only=themes, 2026-12-05;
             // the page still shows these cards today). Preset names, "Mist dashboard", "Aurora": 32 px
             // (themes-row.png 0.05,0.03,0.2,0.05) × 0.815 = 26.1 px.
-            answer: { image: THEMES, crop: [0, 0, 1, 1], textPx: 32, focus: 'top', url: `${LAB}/themes/`, label: ask('How do I change the look?') },
+            answer: { image: THEMES, crop: [0, 0, 1, 1], textPx: 32, focus: 'top', url: `${HOST}/themes/`, label: ask('How do I change the look?') },
             say: 'Pick one of 15 presets in the site settings. Colours, fonts, corners and icons change together, and every page follows without a rebuild.',
         },
         {

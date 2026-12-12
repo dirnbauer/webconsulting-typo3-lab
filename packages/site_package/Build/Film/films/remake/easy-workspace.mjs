@@ -18,7 +18,7 @@
 
 import { HOST, hubFilm, shot } from './design-film.mjs';
 
-const BACKEND = 'webconsulting-typo3-lab.ddev.site/typo3';
+const BACKEND = 'TYPO3 backend';
 const SELECTION = shot('Backend/feature-easy-workspace-selection-440f2fe1.webp');
 const LANGUAGES = shot('Backend/feature-easy-workspace-languages-23de7971.webp');
 const PUBLISHED = shot('Backend/feature-easy-workspace-published-f5f8a356.webp');

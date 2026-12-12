@@ -374,7 +374,8 @@ async function review(browser, page, id, timeline) {
 async function contactSheet(browser, shots, file, id, timeline) {
     const page = await browser.newPage({ viewport: { width: 1920, height: 800 }, deviceScaleFactor: 1 });
     const time = (ms) => `${(ms / 1000).toFixed(2)} s`;
-    const tiles = shots.map(({ file: still, name, at }) => `<figure><img src="${base}/${relative(LAB, still)}"><figcaption><b>${name}</b><span>${time(at)}</span></figcaption></figure>`).join('');
+    // Review frames live outside the lab's HTTP root. Keep the private directory off the server.
+    const tiles = shots.map(({ file: still, name, at }) => `<figure><img src="data:image/png;base64,${readFileSync(still).toString('base64')}"><figcaption><b>${name}</b><span>${time(at)}</span></figcaption></figure>`).join('');
     const notes = [
         `${(timeline.duration / 1000).toFixed(1)} s of at most ${timeline.maxSeconds} s`,
         `${timeline.lines.filter((line) => line.measured).length}/${timeline.lines.length} lines with takes`,
@@ -387,7 +388,7 @@ async function contactSheet(browser, shots, file, id, timeline) {
         figure { margin: 0; } img { width: 100%; display: block; border-radius: 6px; border: 1px solid #333; }
         figcaption { display: flex; justify-content: space-between; gap: 12px; margin-top: 6px; font-family: ui-monospace, Menlo, monospace; font-size: 16px; }
         figcaption span { color: #9a9a9a; }</style><h1>${id}</h1><p>${notes}</p><main>${tiles}</main>`, { waitUntil: 'load' });
-    await page.evaluate(() => Promise.all([...document.images].map((img) => img.decode().catch(() => {}))));
+    await page.evaluate(() => Promise.all([...document.images].map((img) => img.decode())));
     await page.screenshot({ path: file, fullPage: true });
     await page.close();
 }
