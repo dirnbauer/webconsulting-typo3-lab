@@ -497,7 +497,7 @@ blocks:
     en: Connect your tools
     de: Ihre Werkzeuge anbinden
     zh: 连接您的工具
-    hu: Az eszközei csatlakoztatása
+    hu: Eszközök kapcsolása
 - id: mac-help
   type: accordion
   anchor: mac-help
@@ -595,7 +595,7 @@ blocks:
     en: <p>The steps of this route:</p><ol><li><a href="t3://page?uid=current#spark-step-1">Connect the cable and check the link</a></li><li><a href="t3://page?uid=current#spark-step-2">Give the cable its own network</a></li><li><a href="t3://page?uid=current#spark-step-3">Set up SSH and SSHFS</a></li><li><a href="t3://page?uid=current#spark-step-4">Download the weights on the first Spark</a></li><li><a href="t3://page?uid=current#spark-step-5">Get the recipe and match its settings</a></li><li><a href="t3://page?uid=current#spark-step-6">Start both Sparks from the first one</a></li><li><a href="t3://page?uid=current#spark-step-7">Check that it answers</a></li><li><a href="t3://page?uid=current#spark-step-8">Connect your tools</a></li><li><a href="t3://page?uid=current#spark-step-9">Stop it</a></li></ol>
     de: <p>Die Schritte dieses Wegs:</p><ol><li><a href="t3://page?uid=current#spark-step-1">Kabel stecken und Verbindung prüfen</a></li><li><a href="t3://page?uid=current#spark-step-2">Dem Kabel ein eigenes Netz geben</a></li><li><a href="t3://page?uid=current#spark-step-3">SSH und SSHFS einrichten</a></li><li><a href="t3://page?uid=current#spark-step-4">Die Gewichte auf den ersten Spark laden</a></li><li><a href="t3://page?uid=current#spark-step-5">Das Rezept holen und seine Einstellungen anpassen</a></li><li><a href="t3://page?uid=current#spark-step-6">Beide Spark vom ersten aus starten</a></li><li><a href="t3://page?uid=current#spark-step-7">Prüfen, dass es antwortet</a></li><li><a href="t3://page?uid=current#spark-step-8">Ihre Werkzeuge anbinden</a></li><li><a href="t3://page?uid=current#spark-step-9">Beenden</a></li></ol>
     zh: <p>此方式的步骤：</p><ol><li><a href="t3://page?uid=current#spark-step-1">连接线缆并检查链路</a></li><li><a href="t3://page?uid=current#spark-step-2">为线缆配置独立网络</a></li><li><a href="t3://page?uid=current#spark-step-3">配置 SSH 和 SSHFS</a></li><li><a href="t3://page?uid=current#spark-step-4">在第一台 Spark 上下载权重</a></li><li><a href="t3://page?uid=current#spark-step-5">获取方案并调整设置</a></li><li><a href="t3://page?uid=current#spark-step-6">从第一台启动两台 Spark</a></li><li><a href="t3://page?uid=current#spark-step-7">检查是否应答</a></li><li><a href="t3://page?uid=current#spark-step-8">连接您的工具</a></li><li><a href="t3://page?uid=current#spark-step-9">停止</a></li></ol>
-    hu: <p>Az út lépései:</p><ol><li><a href="t3://page?uid=current#spark-step-1">A kábel csatlakoztatása és a kapcsolat ellenőrzése</a></li><li><a href="t3://page?uid=current#spark-step-2">Saját hálózat a kábelnek</a></li><li><a href="t3://page?uid=current#spark-step-3">Az SSH és az SSHFS beállítása</a></li><li><a href="t3://page?uid=current#spark-step-4">A súlyok letöltése az első Sparkra</a></li><li><a href="t3://page?uid=current#spark-step-5">A recept letöltése és beállításainak igazítása</a></li><li><a href="t3://page?uid=current#spark-step-6">Mindkét Spark indítása az elsőről</a></li><li><a href="t3://page?uid=current#spark-step-7">A válasz ellenőrzése</a></li><li><a href="t3://page?uid=current#spark-step-8">Az eszközei csatlakoztatása</a></li><li><a href="t3://page?uid=current#spark-step-9">Leállítás</a></li></ol>
+    hu: <p>Az út lépései:</p><ol><li><a href="t3://page?uid=current#spark-step-1">A kábel csatlakoztatása és a kapcsolat ellenőrzése</a></li><li><a href="t3://page?uid=current#spark-step-2">Saját hálózat a kábelnek</a></li><li><a href="t3://page?uid=current#spark-step-3">Az SSH és az SSHFS beállítása</a></li><li><a href="t3://page?uid=current#spark-step-4">A súlyok letöltése az első Sparkra</a></li><li><a href="t3://page?uid=current#spark-step-5">A recept letöltése és beállításainak igazítása</a></li><li><a href="t3://page?uid=current#spark-step-6">Mindkét Spark indítása az elsőről</a></li><li><a href="t3://page?uid=current#spark-step-7">A válasz ellenőrzése</a></li><li><a href="t3://page?uid=current#spark-step-8">Eszközök kapcsolása</a></li><li><a href="t3://page?uid=current#spark-step-9">Leállítás</a></li></ol>
   items:
   - title:
       en: Connect the cable and check the link
@@ -738,7 +738,7 @@ blocks:
         cd Inkling-Small-NVFP4-Dual-DGX-Sparks</code></pre><p>README 的快速入门克隆的是占位地址（&lt;your-org&gt;）；上面一行才是仓库的真实地址。然后打开 start_sglang.sh，编辑顶部的 Config 区块：HEAD_IP、WORKER_IP、HEAD_CX7_IP、WORKER_CX7_IP 和四个接口名称是直接写在脚本里的。README 把它们列为环境变量，但脚本并不从环境中读取。WORKER_USER、SGLANG_PORT 和 HF_CACHE 可以用环境变量设置。</p>
       hu: |-
         <pre><code>git clone https://github.com/MiaAI-Lab/Inkling-Small-NVFP4-Dual-DGX-Sparks.git
-        cd Inkling-Small-NVFP4-Dual-DGX-Sparks</code></pre><p>A README gyorsindítója helyőrző címet klónoz (&lt;your-org&gt;); a fenti sor a tároló valódi címe. Ezután nyissa meg a start_sglang.sh fájlt, és szerkessze a felső Config blokkot: a HEAD_IP, WORKER_IP, HEAD_CX7_IP, WORKER_CX7_IP és a négy interfésznév rögzítve van a szkriptben. A README környezeti változóként sorolja fel őket, de a szkript nem a környezetből olvassa őket. A WORKER_USER, a SGLANG_PORT és a HF_CACHE környezeti változóként is megadható.</p>
+        cd Inkling-Small-NVFP4-Dual-DGX-Sparks</code></pre><p>A README gyorsindítója helyőrző címet klónoz (&lt;your-org&gt;); a fenti sor a tároló valódi címe. Ezután nyissa meg a start_sglang.sh fájlt, és szerkessze a felső Config blokkot. A HEAD_IP, WORKER_IP, HEAD_CX7_IP, WORKER_CX7_IP és a négy interfésznév rögzítve van a szkriptben. A README környezeti változóként sorolja fel őket, de a szkript nem a környezetből olvassa őket. A WORKER_USER, a SGLANG_PORT és a HF_CACHE környezeti változóként is megadható.</p>
   - title:
       en: Start both Sparks from the first one
       de: Beide Spark vom ersten aus starten
@@ -779,7 +779,7 @@ blocks:
       en: Connect your tools
       de: Ihre Werkzeuge anbinden
       zh: 连接您的工具
-      hu: Az eszközei csatlakoztatása
+      hu: Eszközök kapcsolása
     text:
       en: "<p>The endpoint is the address below, the model name inkling-small. For nr-llm in TYPO3 use the adapter custom with this address. More on the overview page, in “Connect a local model to your tools”.</p><pre><code>http://10.0.0.1:8888/v1</code></pre>"
       de: "<p>Der Endpunkt ist die Adresse unten, der Modellname inkling-small. Für nr-llm in TYPO3 nehmen Sie den Adapter custom mit dieser Adresse. Mehr auf der Übersichtsseite unter „Ein lokales Modell mit Ihren Werkzeugen verbinden“.</p><pre><code>http://10.0.0.1:8888/v1</code></pre>"
@@ -816,7 +816,7 @@ blocks:
     en: Connect your tools
     de: Ihre Werkzeuge anbinden
     zh: 连接您的工具
-    hu: Az eszközei csatlakoztatása
+    hu: Eszközök kapcsolása
 - id: spark-help
   type: accordion
   anchor: spark-help
@@ -1059,7 +1059,7 @@ blocks:
   html:
     en: "<p><strong>The newer models of the family.</strong> Inkling 2 Small (November 2026) is larger: its NVFP4 checkpoint needs at least 500 GB of graphics memory, which is data-centre hardware. Inkling 2 Mini has 26 billion parameters (5.4 billion active, ~20 GB checkpoint). It runs on 32 GB+ Apple silicon and on one DGX Spark, with Ollama and llama.cpp support.</p>"
     de: "<p><strong>Die neueren Modelle der Familie.</strong> Inkling 2 Small (November 2026) ist größer: Sein NVFP4-Checkpoint braucht mindestens 500 GB Grafikspeicher, also Rechenzentrums-Hardware. Inkling 2 Mini hat 26 Milliarden Parameter (5,4 Milliarden aktiv, ~20 GB Checkpoint). Es läuft auf Apple Silicon ab 32 GB und einem DGX Spark mit Ollama und llama.cpp.</p>"
-    zh: "<p><strong>该系列的新模型。</strong>Inkling 2 Small（2026 年 11 月）更大：其 NVFP4 检查点至少需要 500 GB 显存，属于数据中心级硬件。Inkling 2 Mini 拥有 260 亿参数（激活 54 亿，检查点约 20 GB），可在 32 GB 及以上 Apple 芯片与单台 DGX Spark 上运行，支持 Ollama 和 llama.cpp。</p>"
+    zh: "<p><strong>该系列的新模型。</strong>Inkling 2 Small（2026 年 11 月）更大：其 NVFP4 检查点至少需要 500 GB 显存，属于数据中心级硬件。Inkling 2 Mini 拥有 260 亿参数（激活 54 亿，检查点约 20 GB）。模型可在 32 GB 及以上 Apple 芯片与单台 DGX Spark 上运行，支持 Ollama 和 llama.cpp。</p>"
     hu: "<p><strong>A család újabb modelljei.</strong> Az Inkling 2 Small (2026. november) nagyobb: NVFP4-checkpointja legalább 500 GB grafikus memóriát kér, ami adatközponti hardver. Az Inkling 2 Mini 26 milliárd paraméteres (5,4 milliárd aktív, ~20 GB checkpoint). 32 GB+ Apple siliconon és egy DGX Sparkon fut, Ollama és llama.cpp támogatással.</p>"
   space: joined
 - id: sources
