@@ -59,3 +59,17 @@ test("Markdown checklists have names as well as a checked state", async ({ page 
     await expect(task).toHaveAccessibleName(/\S/);
   }
 });
+
+test("links to Markdown headings reveal the target below the sticky header", async ({ page }) => {
+  const section = "sf-section-backend-fields";
+  await page.goto(`/ai/agentic-skills/find/skill/typo3-visual-editor/#${section}`);
+  const doc = page.locator("[data-skillflow-collapsible]");
+  await expect(doc.locator(`a[href="#${section}"]`).first()).toBeAttached();
+  await expect(doc).not.toHaveClass(/sf-doc--collapsed/);
+  const target = doc.locator(`#${section}`);
+  await expect(target).toBeInViewport({ ratio: 1 });
+  await expect.poll(() => target.evaluate((el) => {
+    const { left, top, height } = el.getBoundingClientRect();
+    return el.contains(document.elementFromPoint(left + 5, top + height / 2));
+  })).toBe(true);
+});
