@@ -1,0 +1,479 @@
+{
+  "version": 1,
+  "site": "mixed-db-only",
+  "language": 1,
+  "languageCode": "de",
+  "_note": "Editorial corrections for existing lab records. Apply the English changes before reseeding Poppy and Typewright. Each record requires its previous values.",
+  "records": [
+    {
+      "table": "pages",
+      "uid": 713,
+      "expect": {
+        "description": ""
+      },
+      "set": {
+        "description": "Powermail Labor auf TYPO3 v14: Testen Sie sechs klassische Formulare und fünf KI-gestützte Jev-Formulare mit Live-Regeln und Mail-Protokoll."
+      }
+    },
+    {
+      "table": "pages",
+      "uid": 721,
+      "expect": {
+        "description": ""
+      },
+      "set": {
+        "description": "Powermail 01 Kontaktformular auf TYPO3 v14: Desiderio-Styling, barrierefreie Validierung, Datenschutz-Checkbox und lokales Mail-Protokoll."
+      }
+    },
+    {
+      "table": "pages",
+      "uid": 717,
+      "expect": {
+        "description": ""
+      },
+      "set": {
+        "description": "Powermail 02 Newsletter-Anmeldung auf TYPO3 v14: kompaktes Formular im Desiderio-Design mit E-Mail-Prüfung ohne realen Versand."
+      }
+    },
+    {
+      "table": "pages",
+      "uid": 797,
+      "expect": {
+        "description": ""
+      },
+      "set": {
+        "description": "Powermail 03 Rückrufanfrage auf TYPO3 v14: Formular mit Zeitfenster-Auswahl, klarer Validierung und Desiderio-Templates im Live-Labor."
+      }
+    },
+    {
+      "table": "pages",
+      "uid": 801,
+      "expect": {
+        "description": ""
+      },
+      "set": {
+        "description": "Powermail 04 Terminanfrage auf TYPO3 v14: Datums- und Zeitfelder mit barrierefreien Fehlermeldungen im Desiderio-Designsystem."
+      }
+    },
+    {
+      "table": "pages",
+      "uid": 805,
+      "expect": {
+        "description": ""
+      },
+      "set": {
+        "description": "Powermail 05 Supportanfrage auf TYPO3 v14: strukturierte Anfrage mit Kategorie, Priorität und barrierefreier Validierung in Desiderio."
+      }
+    },
+    {
+      "table": "pages",
+      "uid": 1023,
+      "expect": {
+        "description": ""
+      },
+      "set": {
+        "description": "Powermail 06 mehrstufige Projektanfrage auf TYPO3 v14: Umfang, Zeitplan und Budget strukturiert erfassen mit Desiderio-Komponenten."
+      }
+    },
+    {
+      "table": "pages",
+      "uid": 10805,
+      "expect": {
+        "description": ""
+      },
+      "set": {
+        "description": "Powermail 07 intelligente Kontaktweiterleitung mit Jev: Ordnet Nachrichten fünf Abteilungen per Konfidenzschwelle zu, ohne Auswahlfeld."
+      }
+    },
+    {
+      "table": "pages",
+      "uid": 10807,
+      "expect": {
+        "description": ""
+      },
+      "set": {
+        "description": "Powermail 08 Support-Triage mit Jev auf TYPO3 v14: Blendet Reproduktionsschritte und Eskalation dynamisch nach Schweregrad ein."
+      }
+    },
+    {
+      "table": "pages",
+      "uid": 10809,
+      "expect": {
+        "description": ""
+      },
+      "set": {
+        "description": "Powermail 09 Spam- und Qualitätsfilter mit Jev: Prüft den Inhalt der Nachricht vor dem Absenden, ohne echte Anfragen zu blockieren."
+      }
+    },
+    {
+      "table": "pages",
+      "uid": 10811,
+      "expect": {
+        "description": ""
+      },
+      "set": {
+        "description": "Powermail 10 verzweigte Projektanfrage mit Jev: Fragt Vergabedaten und NDA nur ab, wenn die Projektbeschreibung darauf hinweist."
+      }
+    },
+    {
+      "table": "pages",
+      "uid": 10813,
+      "expect": {
+        "description": ""
+      },
+      "set": {
+        "description": "Powermail 11 Bewerbung mit Jev auf TYPO3 v14: Erkennt Rolle, Erfahrung und Remote-Wunsch; bei Unsicherheit prüft immer ein Mensch."
+      }
+    },
+    {
+      "table": "pages",
+      "uid": 1637,
+      "expect": {
+        "description": "Alle beispielhaften Erfolgsgeschichten zu Desiderio in einer Kategorie."
+      },
+      "set": {
+        "description": "Beispielhafte Desiderio-Erfolgsgeschichten nach Kategorie: Agenturprojekte, Multisite-Rollouts und barrierefreie TYPO3-v14-Websites."
+      }
+    },
+    {
+      "table": "pages",
+      "uid": 1638,
+      "expect": {
+        "description": "Alle beispielhaften Erfolgsgeschichten zu Desiderio mit einem Schlagwort."
+      },
+      "set": {
+        "description": "Beispielhafte Desiderio-Erfolgsgeschichten nach Schlagwort: Themes, Fluid-Komponenten, Workspaces und Praxisbeispiele auf TYPO3 v14."
+      }
+    },
+    {
+      "table": "pages",
+      "uid": 1605,
+      "expect": {
+        "description": "Visueller Regressionstest für Rich Text in Desiderio. 100 feste Blöcke kombinieren p, h2–h6, ul, ol und blockquote in jeder Reihenfolge, mit kurzem, langem, verlinktem, fettem und kursivem Text."
+      },
+      "set": {
+        "description": "Visueller Regressionstest für Rich Text in Desiderio: 100 feste Blöcke kombinieren p, h2–h6, Listen, Zitate, Links und Auszeichnungen."
+      }
+    },
+    {
+      "table": "tt_content",
+      "uid": 236634,
+      "expect": {
+        "bodytext": "<p>Ein Kontaktformular, fünf Abteilungen, kein Auswahlfeld, das den Besucher fragt, welche er braucht. Jev liest die Nachricht, und die Einsendung geht an die zuständige Stelle — und an die Standardadresse, sobald es zu unsicher ist.</p><h2>Probieren Sie es aus</h2><ul><li>Schreiben Sie wie ein Kunde, ohne eine Abteilung zu nennen – zum Beispiel „Auf unserer letzten Rechnung steht die Wartungspauschale doppelt. Können Sie eine korrigierte schicken?“ Das ist die Buchhaltung.</li><li>Oder: „Seit dem Update speichert der Editor keine Bilder mehr.“ (Support), „Haben Sie eine Stelle für einen Junior-Entwickler?“ (Jobs), „Ich schreibe einen Artikel über TYPO3-Agenturen und würde Sie gern interviewen.“ (Presse), „Was kostet ein Relaunch mit 40 Seiten?“ (Vertrieb).</li><li>Auf der Seite ändert sich nichts: Jev entscheidet beim Absenden. Unter 60 % Sicherheit bekommt die Standardadresse des Formulars die Nachricht. In diesem Lab verlässt keine Mail den Server. Der Datensatz der Einsendung im Backend zeigt, was Jev entschieden hat und wie sicher es war.</li></ul><h2>Die Herausforderung</h2><p>Besucher wissen selten, welche Abteilung sie brauchen, und Schlüsselwörter führen in die Irre: „Rechnung“ steht auch in Vertriebsfragen, „Fehler“ auch in Beschwerden über eine Abrechnung. Jev liest, worum es in der Nachricht geht, und nennt eine von fünf Abteilungen, samt Konfidenz. Genau darum geht es: Ist Jev nicht sicher genug, sortiert ein Mensch die Nachricht, statt dass sie beim falschen Team landet.</p>"
+      },
+      "set": {
+        "bodytext": "<p>Ein Kontaktformular, fünf Abteilungen, kein Auswahlfeld, das den Besucher fragt, welche er braucht. Jev liest die Nachricht, und die Einsendung geht an die zuständige Stelle — und an die Standardadresse, sobald es zu unsicher ist.</p><h2>Probieren Sie es aus</h2><ul><li>Schreiben Sie wie ein Kunde, ohne eine Abteilung zu nennen – zum Beispiel „Auf unserer letzten Rechnung steht die Wartungspauschale doppelt. Können Sie eine korrigierte schicken?“ Das ist die Buchhaltung.</li><li>Weitere Beispiele: „Seit dem Update speichert der Editor keine Bilder mehr.“ (Support) oder „Haben Sie eine Stelle für einen Junior-Entwickler?“ (Jobs). Ebenfalls möglich: „Ich schreibe einen Artikel über TYPO3-Agenturen und würde Sie gern interviewen.“ (Presse) oder „Was kostet ein Relaunch mit 40 Seiten?“ (Vertrieb).</li><li>Auf der Seite ändert sich nichts: Jev entscheidet beim Absenden. Unter 60 % Sicherheit bekommt die Standardadresse des Formulars die Nachricht. In diesem Lab verlässt keine Mail den Server. Der Datensatz der Einsendung im Backend zeigt, was Jev entschieden hat und wie sicher es war.</li></ul><h2>Die Herausforderung</h2><p>Besucher wissen selten, welche Abteilung sie brauchen, und Schlüsselwörter führen in die Irre: „Rechnung“ steht auch in Vertriebsfragen, „Fehler“ auch in Beschwerden über eine Abrechnung. Jev liest, worum es in der Nachricht geht, und nennt eine von fünf Abteilungen, samt Konfidenz. Genau darum geht es: Ist Jev nicht sicher genug, sortiert ein Mensch die Nachricht, statt dass sie beim falschen Team landet.</p>"
+      }
+    },
+    {
+      "table": "tt_content",
+      "uid": 236642,
+      "expect": {
+        "bodytext": "<p>Ein Captcha beweist, dass Sie ein Mensch sind; über die Nachricht sagt es nichts. Hier liest Jev die Nachricht selbst: offensichtlicher Spam und drei Wörter Aufwand blenden den Senden-Button aus, mit einem Hinweis, was fehlt. Alles Grenzwertige geht durch — der Filter ist bewusst großzügig, weil ein Fehlalarm eine echte Anfrage kostet.</p><h2>Probieren Sie es aus</h2><ul><li>Zuerst fehlt der Senden-Button: Eine leere Nachricht hat nichts zu beantworten. Tippen Sie in „Nachricht“ und klicken Sie danach neben das Feld.</li><li>Schreiben Sie etwas Echtes: „Können Sie unsere TYPO3-11-Website bis März auf Version 14 heben, samt unserer Buchungs-Extension?“ Der Senden-Button erscheint.</li><li>Versuchen Sie Rauschen: „asdf“ oder „hallo“. Der Button verschwindet wieder, und ein Hinweis sagt, was fehlt.</li><li>Grenzfälle gehen durch: Der Button verschwindet nur, wenn Jev zu mindestens 70 % sicher ist, dass es nichts zu beantworten gibt.</li></ul><h2>Die Herausforderung</h2><p>Ein Captcha beweist, dass Sie ein Mensch sind, nicht dass Ihre Nachricht etwas sagt. Längengrenzen weisen kurze echte Fragen ab und lassen langen Spam durch. Jev bewertet auf einer vierstufigen Skala – nichts, fast nichts, genug, reichlich –, wie viel es zu beantworten gibt, und der Filter schließt nur, wenn das mit Sicherheit fast nichts ist, denn ein Fehlalarm kostet eine echte Anfrage.</p>"
+      },
+      "set": {
+        "bodytext": "<p>Ein Captcha beweist, dass Sie ein Mensch sind; über die Nachricht sagt es nichts. Hier liest Jev die Nachricht selbst: offensichtlicher Spam und drei Wörter Aufwand blenden den Senden-Button aus, mit einem Hinweis, was fehlt. Alles Grenzwertige geht durch — der Filter ist bewusst großzügig, weil ein Fehlalarm eine echte Anfrage kostet.</p><h2>Probieren Sie es aus</h2><ul><li>Zuerst fehlt der Senden-Button: Eine leere Nachricht hat nichts zu beantworten. Tippen Sie in „Nachricht“ und klicken Sie danach neben das Feld.</li><li>Schreiben Sie etwas Echtes: „Können Sie unsere TYPO3-11-Website bis März auf Version 14 heben, samt unserer Buchungs-Extension?“ Der Senden-Button erscheint.</li><li>Versuchen Sie Rauschen: „asdf“ oder „hallo“. Der Button verschwindet wieder, und ein Hinweis sagt, was fehlt.</li><li>Grenzfälle gehen durch: Der Button verschwindet nur, wenn Jev zu mindestens 70 % sicher ist, dass es nichts zu beantworten gibt.</li></ul><h2>Die Herausforderung</h2><p>Ein Captcha beweist, dass Sie ein Mensch sind, nicht dass Ihre Nachricht etwas sagt. Längengrenzen weisen kurze echte Fragen ab und lassen langen Spam durch. Jev bewertet den Gehalt auf einer vierstufigen Skala: nichts, fast nichts, genug oder reichlich. Der Filter greift nur bei sicherem „fast nichts“, denn ein Fehlalarm kostet eine echte Anfrage.</p>"
+      }
+    },
+    {
+      "table": "tt_content",
+      "uid": 236646,
+      "expect": {
+        "bodytext": "<p>Beschreiben Sie das Projekt auf Schritt eins in eigenen Worten. Das Geschriebene entscheidet, was Schritt zwei fragt. Ein kleiner Auftrag sieht die Beschaffungsfragen nie, und der NDA-Block erscheint nur, wenn die Beschreibung darauf hindeutet. Niemand wählt eine Kategorie aus einer Liste.</p><h2>Probieren Sie es aus</h2><ul><li>Beschreiben Sie das Projekt auf Schritt eins unter „Was möchten Sie umsetzen lassen?“ und gehen Sie weiter. Schritt zwei hängt davon ab, was Sie geschrieben haben.</li><li>Eine große Ausschreibung: „Öffentliche Ausschreibung für den Relaunch eines Ministeriumsportals: 40 Unterseiten, Barrierefreiheits-Audit, EU-weite Vergabe. Die Strategiepapiere, die wir teilen, sind vertraulich.“ Schritt zwei fragt nach dem Aktenzeichen und den formalen Anforderungen und bietet eine Vertraulichkeitsvereinbarung an.</li><li>Ein kleiner Auftrag: „Eine einseitige Website für unsere Bäckerei mit Öffnungszeiten und Karte.“ Schritt zwei fragt nichts davon.</li></ul><h2>Die Herausforderung</h2><p>Ob eine Anfrage eine formale Vergabe ist und ob sie eine Vertraulichkeitsvereinbarung braucht, steckt in der Art, wie sie beschrieben wird: „Ausschreibung“, „Ministerium“ und „EU-weit“ gegen „Bäckerei“ und „eine Seite“. Statt einer Auswahlliste, die Besucher erst verstehen müssten, stuft Jev Größe und Vertraulichkeit ein, und Schritt zwei fragt nur, was zutrifft. Ist Jev unsicher, bleiben die Zusatzfragen verborgen.</p>"
+      },
+      "set": {
+        "bodytext": "<p>Beschreiben Sie das Projekt auf Schritt eins in eigenen Worten. Das Geschriebene entscheidet, was Schritt zwei fragt. Ein kleiner Auftrag sieht die Beschaffungsfragen nie, und der NDA-Block erscheint nur, wenn die Beschreibung darauf hindeutet. Niemand wählt eine Kategorie aus einer Liste.</p><h2>Probieren Sie es aus</h2><ul><li>Beschreiben Sie das Projekt auf Schritt eins unter „Was möchten Sie umsetzen lassen?“ und gehen Sie weiter. Schritt zwei hängt davon ab, was Sie geschrieben haben.</li><li>Eine große Ausschreibung: „Öffentliche Ausschreibung für den Relaunch eines Ministeriumsportals: 40 Unterseiten, Barrierefreiheits-Audit, EU-weite Vergabe. Die Strategiepapiere, die wir teilen, sind vertraulich.“ Schritt zwei fragt nach dem Aktenzeichen und den formalen Anforderungen und bietet eine Vertraulichkeitsvereinbarung an.</li><li>Ein kleiner Auftrag: „Eine einseitige Website für unsere Bäckerei mit Öffnungszeiten und Karte.“ Schritt zwei fragt nichts davon.</li></ul><h2>Die Herausforderung</h2><p>Ob eine Anfrage eine formale Vergabe oder ein NDA erfordert, steckt direkt in der Beschreibung. Wörter wie „Ausschreibung“, „Ministerium“ und „EU-weit“ stehen gegen „Bäckerei“ und „eine Seite“. Statt einer Auswahlliste, die Besucher erst verstehen müssten, stuft Jev Größe und Vertraulichkeit ein, und Schritt zwei fragt nur, was zutrifft. Ist Jev unsicher, bleiben die Zusatzfragen verborgen.</p>"
+      }
+    },
+    {
+      "table": "tt_content",
+      "uid": 236650,
+      "expect": {
+        "bodytext": "<p>Fügen Sie ein, was Sie in ein Anschreiben schreiben würden. Jev liest daraus die Rolle, die Erfahrungsstufe und ob Sie um Remote-Arbeit bitten. Schritt zwei fragt, wann Sie anfangen könnten, und stellt nur die Fragen, die sich daraus ergeben. Die Weiterleitung ist konfidenzgesteuert: Unterhalb der Schwelle sichtet ein Mensch die Bewerbung, und das Protokoll sagt das auch. Bei einer Entscheidung über jemandes Laufbahn ist das ehrlich.</p><h2>Probieren Sie es aus</h2><ul><li>Schreiben Sie auf Schritt eins unter „Erzählen Sie von sich“ ein kurzes Anschreiben und gehen Sie weiter. Schritt zwei fragt, was sich daraus ergibt.</li><li>Erfahren und remote: „Ich leite seit neun Jahren Backend-Teams, zuletzt für eine TYPO3-Plattform mit 30 Websites. Ich wohne in Graz und möchte vollständig remote arbeiten.“ Schritt zwei fragt nach einem Portfolio und nach einer Arbeit, die Sie geführt haben, und ergänzt einen Hinweis zur Remote-Arbeit.</li><li>Am Anfang: „Ich bin im zweiten Semester Mediendesign und habe noch in keinem Studio gearbeitet.“ Schritt zwei fragt, wo Sie studieren, und nach einem Portfolio.</li><li>Projektleitung: „Seit sechs Jahren koordiniere ich Webprojekte zwischen Kunden, Design und Entwicklung.“ Schritt zwei fragt nach einer Arbeit, die Sie geführt haben, ohne Portfolio.</li></ul><h2>Die Herausforderung</h2><p>Rolle, Erfahrung und der Wunsch nach Remote-Arbeit stecken verstreut im freien Text, und jedes davon ändert, was ein faires Bewerbungsformular fragen sollte. Für die Bewerberin oder den Bewerber steht etwas auf dem Spiel, darum liegt die Latte hoch: Jev muss sich bei Rolle und Erfahrungsstufe zu mindestens 75 % sicher sein. Darunter bleiben die Zusatzfragen verborgen, und ein Mensch sichtet die Bewerbung.</p>"
+      },
+      "set": {
+        "bodytext": "<p>Fügen Sie ein, was Sie in ein Anschreiben schreiben würden. Jev liest daraus die Rolle, die Erfahrungsstufe und ob Sie um Remote-Arbeit bitten. Schritt zwei fragt, wann Sie anfangen könnten, und stellt nur die Fragen, die sich daraus ergeben. Die Weiterleitung ist konfidenzgesteuert: Unterhalb der Schwelle sichtet ein Mensch die Bewerbung, und das Protokoll sagt das auch. Bei einer Entscheidung über jemandes Laufbahn ist das ehrlich.</p><h2>Probieren Sie es aus</h2><ul><li>Schreiben Sie auf Schritt eins unter „Erzählen Sie von sich“ ein kurzes Anschreiben und gehen Sie weiter. Schritt zwei fragt, was sich daraus ergibt.</li><li>Erfahren und remote: „Ich leite seit neun Jahren Backend-Teams, zuletzt für eine TYPO3-Plattform mit 30 Websites. Ich wohne in Graz und möchte vollständig remote arbeiten.“ Schritt zwei fragt nach einem Portfolio und nach einer Arbeit, die Sie geführt haben, und ergänzt einen Hinweis zur Remote-Arbeit.</li><li>Am Anfang: „Ich bin im zweiten Semester Mediendesign und habe noch in keinem Studio gearbeitet.“ Schritt zwei fragt, wo Sie studieren, und nach einem Portfolio.</li><li>Projektleitung: „Seit sechs Jahren koordiniere ich Webprojekte zwischen Kunden, Design und Entwicklung.“ Schritt zwei fragt nach einer Arbeit, die Sie geführt haben, ohne Portfolio.</li></ul><h2>Die Herausforderung</h2><p>Rolle, Erfahrung und der Wunsch nach Remote-Arbeit stecken verstreut im freien Text, und jedes davon ändert, was ein faires Bewerbungsformular fragen sollte. Für Bewerbende steht viel auf dem Spiel, deshalb liegt die Hürde hoch. Jev muss sich bei Rolle und Erfahrungsstufe zu mindestens 75 % sicher sein. Darunter bleiben die Zusatzfragen verborgen, und ein Mensch sichtet die Bewerbung.</p>"
+      }
+    },
+    {
+      "table": "pages",
+      "uid": 1333,
+      "expect": {
+        "description": "Alle Inhaltselemente dieses Themes, gruppiert wie im Assistenten für Inhaltselemente."
+      },
+      "set": {
+        "description": "Alle 250 Astryx-Inhaltselemente für TYPO3 v14 wie im Backend-Assistenten gruppiert: Heroes, Funktionen, Preise, Tabellen und Navigation."
+      }
+    },
+    {
+      "table": "pages",
+      "uid": 1336,
+      "expect": {
+        "description": "Wie dieses Theme Tastaturen, Screenreader und reduzierte Bewegung unterstützt."
+      },
+      "set": {
+        "description": "So erfüllt Astryx für TYPO3 WCAG 2.2 AA: Tastaturbedienung, native Dialoge, reduzierte Bewegung und 9.256 geprüfte Farbpaare in 25 Themes."
+      }
+    },
+    {
+      "table": "pages",
+      "uid": 1349,
+      "expect": {
+        "description": "Alle 25 Themes nebeneinander, jede Karte in ihrem eigenen Theme."
+      },
+      "set": {
+        "description": "Vergleichen Sie alle 25 Astryx-Themes für TYPO3 v14 im hellen und dunklen Modus – jede Vorschaukarte nutzt ihre eigenen Theme-Tokens."
+      }
+    },
+    {
+      "table": "pages",
+      "uid": 1350,
+      "expect": {
+        "description": "Volltextsuche über diese Website."
+      },
+      "set": {
+        "description": "Volltextsuche im Astryx-Showcase für TYPO3 v14: Finden Sie gezielt jedes der 250 Inhaltselemente, alle 25 Themes und Hinweise zur A11y."
+      }
+    },
+    {
+      "table": "pages",
+      "uid": 1345,
+      "expect": {
+        "description": "Handlungsaufforderungen, Formulare und Newsletter-Anmeldungen, damit Besucher Kontakt aufnehmen können."
+      },
+      "set": {
+        "description": "Astryx-Elemente für Leads und Conversion in TYPO3 v14: Handlungsaufforderungen, Test-Anmeldungen, Formulare und Newsletter im Theme-Design."
+      }
+    },
+    {
+      "table": "pages",
+      "uid": 1339,
+      "expect": {
+        "description": "Funktionsraster, Nutzenlisten und Vergleiche für die Mitte einer Landingpage, wo Aussagen konkret werden."
+      },
+      "set": {
+        "description": "Astryx-Funktionsraster, Nutzenlisten und Vergleiche für TYPO3-v14-Landingpages – serverseitig in Fluid mit semantischen Design-Tokens."
+      }
+    },
+    {
+      "table": "pages",
+      "uid": 1347,
+      "expect": {
+        "description": "Footer, rechtliche Links und Kontaktdaten für das Seitenende."
+      },
+      "set": {
+        "description": "Astryx-Footer und Servicebereiche für TYPO3 v14: mehrspaltige Fußzeilen, rechtliche Links und Kontaktdaten sauber strukturiert."
+      }
+    },
+    {
+      "table": "pages",
+      "uid": 1346,
+      "expect": {
+        "description": "Menüs, Tabs, Breadcrumbs und Inhaltsverzeichnisse zeigen Lesern, wo sie sind und was es sonst noch gibt."
+      },
+      "set": {
+        "description": "Astryx-Navigation und Orientierung für TYPO3 v14: Menüs, Tabs, Breadcrumbs und Inhaltsverzeichnisse auf Basis nativer Browser-Elemente."
+      }
+    },
+    {
+      "table": "pages",
+      "uid": 1341,
+      "expect": {
+        "description": "Tariftabellen, Stufenkarten und das Kleingedruckte, für die Seite, auf der Besucher Preise vergleichen."
+      },
+      "set": {
+        "description": "Astryx-Tarife und Preise für TYPO3 v14: Preistabellen, Stufenkarten, Abrechnungsschalter und Hinweise im Kleingedruckten rein in Fluid."
+      }
+    },
+    {
+      "table": "pages",
+      "uid": 1342,
+      "expect": {
+        "description": "Kundenstimmen, Logos, Bewertungen und Teaser zu Fallstudien, die eine Aussage belegen."
+      },
+      "set": {
+        "description": "Astryx-Elemente für Vertrauen und Referenzen in TYPO3 v14: Kundenstimmen, Logowände, Bewertungen und Fallstudien-Teaser sauber in Fluid."
+      }
+    },
+    {
+      "table": "pages",
+      "uid": 1343,
+      "expect": {
+        "description": "Porträts, Rollenkarten und Teamübersichten für Seiten, die die Menschen hinter der Arbeit vorstellen."
+      },
+      "set": {
+        "description": "Astryx-Team-Elemente für TYPO3 v14: Porträts, Rollenkarten, Briefe der Geschäftsleitung und Ansprechpartner mit semantischem HTML."
+      }
+    },
+    {
+      "table": "pages",
+      "uid": 1352,
+      "expect": {
+        "description": "Cremefarbenes Papier mit einem leuchtend blauen Akzent."
+      },
+      "set": {
+        "description": "Astryx-Theme Butter für TYPO3 v14: cremefarbene Papierflächen mit leuchtend blauem Akzent, lokalen Schriften und WCAG-2.2-AA-Kontrast."
+      }
+    },
+    {
+      "table": "pages",
+      "uid": 1353,
+      "expect": {
+        "description": "Warme Brauntöne, mit Serifen-Überschriften über serifenlosem Fließtext."
+      },
+      "set": {
+        "description": "Astryx-Theme Chocolate für TYPO3 v14: warme Brauntöne mit Serifen-Überschriften über serifenlosem Fließtext im hellen und dunklen Modus."
+      }
+    },
+    {
+      "table": "pages",
+      "uid": 1364,
+      "expect": {
+        "description": "Terrakotta und warmer Stein, mit den rundesten Ecken aller Themes."
+      },
+      "set": {
+        "description": "Astryx-Theme Clay für TYPO3 v14: Terrakotta-Akzente auf warmem Stein mit den weichsten abgerundeten Ecken aller 25 Astryx-Themes."
+      }
+    },
+    {
+      "table": "pages",
+      "uid": 1359,
+      "expect": {
+        "description": "Warmes Anthrazit mit einem glutorangen Akzent, reserviert für das Wichtigste auf der Seite."
+      },
+      "set": {
+        "description": "Astryx-Theme Ember für TYPO3 v14: warmes Anthrazit mit einem gezielten glutorangen Akzent für die wichtigste Handlung auf der Seite."
+      }
+    },
+    {
+      "table": "pages",
+      "uid": 1376,
+      "expect": {
+        "description": "Ruhiges, arktisches Blaugrau, abgeleitet von der Nord-Palette (MIT) und bei hellem Bürolicht gut lesbar."
+      },
+      "set": {
+        "description": "Astryx-Theme Frost für TYPO3 v14: ruhiges arktisches Blaugrau nach der Nord-Palette (MIT), optimiert für gute Lesbarkeit im Bürolicht."
+      }
+    },
+    {
+      "table": "pages",
+      "uid": 1356,
+      "expect": {
+        "description": "Fast weißer Text auf fast Schwarz. Das einzige Theme, das auch im hellen Modus dunkel bleibt."
+      },
+      "set": {
+        "description": "Astryx-Theme Gothic für TYPO3 v14: kontrastreicher fast weißer Text auf fast Schwarz – das einzige Theme, das stets dunkel bleibt."
+      }
+    },
+    {
+      "table": "pages",
+      "uid": 1358,
+      "expect": {
+        "description": "Tiefes Marineblau auf kühlgrauer Seite, für Websites, die institutionell wirken sollen."
+      },
+      "set": {
+        "description": "Astryx-Theme Harbour für TYPO3 v14: tiefes Marineblau auf kühlem Grau für institutionelle Websites, Behörden und Unternehmensportale."
+      }
+    },
+    {
+      "table": "pages",
+      "uid": 1367,
+      "expect": {
+        "description": "Fast Schwarz auf Weiß, für Websites, die den höchstmöglichen Kontrast brauchen."
+      },
+      "set": {
+        "description": "Astryx-Theme Ink für TYPO3 v14: klares Fast-Schwarz auf Weiß für Websites mit höchstem Kontrastanspruch und maximaler Lesbarkeit."
+      }
+    },
+    {
+      "table": "pages",
+      "uid": 1368,
+      "expect": {
+        "description": "Blaugrün auf heller Seite, frischer als Cobalt und wärmer als Harbour, aber nicht türkis."
+      },
+      "set": {
+        "description": "Astryx-Theme Lagoon für TYPO3 v14: ausgewogenes Blaugrün auf heller Fläche – frischer als Cobalt und wärmer als Harbour, ohne Türkis."
+      }
+    },
+    {
+      "table": "pages",
+      "uid": 1354,
+      "expect": {
+        "description": "Tiefes Grün auf Papier, mit Überschriften in einer Handschrift und weichen, abgerundeten Ecken."
+      },
+      "set": {
+        "description": "Astryx-Theme Matcha für TYPO3 v14: tiefes Grün auf warmem Papier mit ausdrucksstarken Überschriften und weich gerundeten Ecken."
+      }
+    },
+    {
+      "table": "pages",
+      "uid": 1363,
+      "expect": {
+        "description": "Tiefes Waldgrün, kühler und ruhiger als Matcha, für Organisationen, die Grün ohne Wellness-Optik wollen."
+      },
+      "set": {
+        "description": "Astryx-Theme Moss für TYPO3 v14: tiefes Waldgrün, kühler und ruhiger als Matcha – für Organisationen mit sachlichem Grün ohne Wellness-Look."
+      }
+    },
+    {
+      "table": "pages",
+      "uid": 1351,
+      "expect": {
+        "description": "Reine Graustufen mit einem fast schwarzen Akzent. So konkurriert nichts auf der Seite mit dem Inhalt."
+      },
+      "set": {
+        "description": "Astryx-Theme Neutral für TYPO3 v14: reine Graustufen mit fast schwarzem Akzent, damit das Layout nie mit Ihren Inhalten konkurriert."
+      }
+    },
+    {
+      "table": "pages",
+      "uid": 1361,
+      "expect": {
+        "description": "Gedämpftes Violett auf kühler Seite. Eigenständig, aber ruhig, und eher dekorativ als geschäftlich."
+      },
+      "set": {
+        "description": "Astryx-Theme Orchid für TYPO3 v14: gedämpftes Violett auf kühler Fläche – eigenständig, ruhig und ideal für redaktionelle Marken."
+      }
+    },
+    {
+      "table": "pages",
+      "uid": 1365,
+      "expect": {
+        "description": "Tiefe Aubergine auf leicht warmer Seite, eher für eine Publikation als für ein Produkt."
+      },
+      "set": {
+        "description": "Astryx-Theme Plum für TYPO3 v14: tiefe Aubergine auf leicht warmem Papier – gestaltet für Publikationen, Magazine und lange Texte."
+      }
+    },
+    {
+      "table": "pages",
+      "uid": 1369,
+      "expect": {
+        "description": "Gedämpftes Altrosa, das ruhig statt süßlich wirkt, mit Serifen-Überschriften über schlichtem Fließtext."
+      },
+      "set": {
+        "description": "Astryx-Theme Rose für TYPO3 v14: gedämpftes Altrosa mit ruhiger Wirkung, kombiniert mit Serifen-Überschriften und klarem Fließtext."
+      }
+    },
+    {
+      "table": "pages",
+      "uid": 1355,
+      "expect": {
+        "description": "Kühles Grau mit Überschriften in Montserrat über Fließtext in Figtree, ruhig und förmlich."
+      },
+      "set": {
+        "description": "Astryx-Theme Stone für TYPO3 v14: kühles Grau mit Montserrat-Überschriften über Figtree-Fließtext für ruhige, formelle Auftritte."
+      }
+    },
+    {
+      "table": "pages",
+      "uid": 1357,
+      "expect": {
+        "description": "Lavendelfarbener Hintergrund und eckige Kanten ganz ohne Rundung."
+      },
+      "set": {
+        "description": "Astryx-Theme Y2K für TYPO3 v14: klarer Lavendel-Hintergrund mit strikt eckigen Kanten ohne Rundung in allen 250 Inhaltselementen."
+      }
+    }
+  ]
+}

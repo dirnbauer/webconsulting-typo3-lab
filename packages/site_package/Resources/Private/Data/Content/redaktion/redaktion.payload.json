@@ -23,9 +23,9 @@
         "hidden": 0,
         "nav_hide": 0,
         "sys_language_uid": 0,
-        "seo_title": "Typewright: TYPO3 news, pages, translations and media on your Mac",
-        "description": "Write TYPO3 news, build pages, translate content and manage images in one calm Mac app. Fifteen features, local drafts, TYPO3’s own rules and deliberate publishing.",
-        "abstract": "Typewright is a calm Mac app and web editor for TYPO3: pages and content elements in every language, rich text that keeps TYPO3’s markup, links, media with alt texts, news with local drafts and workspace publishing."
+        "seo_title": "Typewright: calm Mac workspace for TYPO3",
+        "description": "Write TYPO3 news, build pages, translate content and manage media in one calm Mac app. Local drafts, TYPO3 rules and workspace publishing.",
+        "abstract": "Typewright is a calm Mac app and web editor for TYPO3. Edit pages, content, links, media and news across languages with local drafts and workspace publishing."
       }
     },
     {
@@ -50,7 +50,7 @@
         "badge_text": "Typewright · macOS beta",
         "primary_button_text": "Request beta access",
         "primary_button_link": "https://www.webconsulting.at/kontakt",
-        "secondary_button_text": "How the connector works",
+        "secondary_button_text": "See connector flow",
         "secondary_button_link": "/ai/typewright-connector/"
       },
       "files": {
@@ -319,7 +319,7 @@
       "set": {
         "tab_label": "Edit",
         "title": "Every field of an element",
-        "description": "<p>The editor shows the fields TYPO3 defines for each element type: headers, text, links, files and Content Blocks collections such as tabs or questions, each item in its own order.</p>",
+        "description": "<p>The editor shows the fields TYPO3 defines for each element: headers, text, links and files. Content Blocks collections such as tabs or questions keep their own order.</p>",
         "foreign_table_parent_uid": "@NEW_redaktion_tabs_write",
         "sys_language_uid": 0,
         "hidden": 0
@@ -412,7 +412,7 @@
       "set": {
         "tab_label": "News",
         "title": "Everything EXT:news offers",
-        "description": "<p>Images and videos with a preview choice, related links and files, categories, tags and related articles, SEO fields and every language of an article, around a calm writing surface.</p>",
+        "description": "<p>Edit images, videos, related links, files, categories, tags and SEO fields in every language. Everything sits around one calm writing surface.</p>",
         "foreign_table_parent_uid": "@NEW_redaktion_tabs_write",
         "sys_language_uid": 0,
         "hidden": 0
@@ -897,12 +897,12 @@
       "match": {
         "pid": "@NEW_redaktion_page",
         "foreign_table_parent_uid": "@NEW_redaktion_faq",
-        "title": "Does it follow TYPO3’s rules for links and files?",
+        "title": "Does it follow TYPO3 link and file rules?",
         "sys_language_uid": 0
       },
       "set": {
-        "title": "Does it follow TYPO3’s rules for links and files?",
-        "content": "<p>Yes. Links are stored the way TYPO3 stores them (t3:// links for pages, files, folders and records), so the website and the backend link browser understand them. Images stay in TYPO3’s file list; alt texts and other texts for one use are file references with the file’s metadata as fallback.</p>",
+        "title": "Does it follow TYPO3 link and file rules?",
+        "content": "<p>Yes. Links stay in TYPO3’s native <code>t3://</code> format for pages, files, folders and records, so the website and link browser understand them. Images stay in TYPO3’s file list. Per-use alt texts are stored on file references with file metadata as fallback.</p>",
         "foreign_table_parent_uid": "@NEW_redaktion_faq",
         "sys_language_uid": 0,
         "hidden": 0
@@ -954,11 +954,11 @@
       "match": {
         "pid": "@NEW_redaktion_page",
         "foreign_table_parent_uid": "@NEW_redaktion_faq",
-        "title": "Is a local draft already visible on the website?",
+        "title": "Are local drafts visible on the website?",
         "sys_language_uid": 0
       },
       "set": {
-        "title": "Is a local draft already visible on the website?",
+        "title": "Are local drafts visible on the website?",
         "content": "<p>No. Local drafts remain on the device. Saving sends them to TYPO3. In a draft workspace, a separate explicit publication step is required before those changes go live.</p>",
         "foreign_table_parent_uid": "@NEW_redaktion_faq",
         "sys_language_uid": 0,
@@ -1063,7 +1063,7 @@
         "variant": "primary",
         "alignment": "center",
         "link": "https://webconsulting.at/kontakt/",
-        "link_text": "Ask for a demonstration"
+        "link_text": "Request a demo"
       }
     },
     {

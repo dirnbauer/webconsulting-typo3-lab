@@ -77,11 +77,13 @@ final class V14BlogPostDefinitionsTest extends TestCase
     {
         $records = self::json(self::PAYLOAD)['records'] ?? null;
         self::assertIsArray($records);
+        $pages = [];
         $payloadSlugs = [];
         $payloadHeaders = [];
         foreach ($records as $record) {
             if ($record['table'] === 'pages') {
                 $payloadSlugs[] = $record['set']['slug'];
+                $pages[$record['set']['slug']] = $record['set'];
             }
             if ($record['table'] === 'tt_content') {
                 $payloadHeaders[] = $record['set']['header'];
@@ -90,6 +92,12 @@ final class V14BlogPostDefinitionsTest extends TestCase
         $posts = self::posts();
         $headers = [];
         foreach ($posts as $post) {
+            $page = $pages[$post['slug']];
+            self::assertSame($post['seoTitle'] ?? $post['title'], $page['og_title']);
+            self::assertSame($post['seoTitle'] ?? null, $page['seo_title'] ?? null);
+            self::assertSame($post['twitterDescription'] ?? null, $page['twitter_description'] ?? null);
+            self::assertSame($post['description'], $page['description']);
+            self::assertSame($post['description'], $page['og_description']);
             foreach ($post['content'] as $section) {
                 $headers[] = $section['header'];
             }

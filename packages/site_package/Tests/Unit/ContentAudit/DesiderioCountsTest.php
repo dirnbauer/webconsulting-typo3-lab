@@ -299,6 +299,18 @@ final class DesiderioCountsTest extends TestCase
     }
 
     #[Test]
+    public function blogAndFilmUseCurrentDesiderioCounts(): void
+    {
+        $build = dirname(__DIR__, 3) . '/Build/';
+        $posts = json_decode((string)file_get_contents($build . 'Data/v14-blog/extension-posts.json'), true, 512, JSON_THROW_ON_ERROR);
+        $desiderio = array_column($posts['posts'], null, 'key')['desiderio'];
+        $article = json_encode($desiderio, JSON_THROW_ON_ERROR | JSON_PRETTY_PRINT);
+        self::assertStringContainsString('Fluid components', $article);
+        self::assertSame([], self::mismatches('extension-posts.json', $article));
+        self::assertSame([], self::mismatches('features.json', (string)file_get_contents($build . 'Film/data/features.json')));
+    }
+
+    #[Test]
     public function everyCountInDesiderioDemoContentFollowsTheCanon(): void
     {
         $files = self::sources();
