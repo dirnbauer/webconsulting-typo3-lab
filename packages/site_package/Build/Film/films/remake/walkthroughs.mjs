@@ -52,7 +52,7 @@ const backend = (file, head) => screen('vendor/webconsulting/desiderio/Resources
 
 export default Object.fromEntries([
     tour('home', 'Desiderio in 100 seconds', 'For editors and developers.',
-        { show: 'Many sites, hundreds of pages, several languages? That’s why we use Desiderio.', say: 'Many sites, hundreds of pages, several languages? That’s why we use Desiderio.' }, backend('feature-easy-workspace-languages-23de7971'), [
+        { show: 'Many sites, hundreds of pages, several languages? That’s why we use TYPO3 with Desiderio.', say: 'Many sites, hundreds of pages, several languages? That’s why we use typo three with Desiderio.' }, backend('feature-easy-workspace-languages-23de7971'), [
             [[
                 screen(capture('home-aurora'), 'ui.shadcn.com/create · Aurora'),
                 screen(capture('home-ember'), 'ui.shadcn.com/create · Ember'),

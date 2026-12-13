@@ -1,0 +1,7 @@
+# The map content element embeds the OpenStreetMap export frame.
+inheritDefault: true
+mutations:
+  - mode: extend
+    directive: frame-src
+    sources:
+      - 'https://www.openstreetmap.org'
