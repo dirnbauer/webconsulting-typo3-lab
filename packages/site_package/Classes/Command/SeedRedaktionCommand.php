@@ -59,6 +59,13 @@ final class SeedRedaktionCommand extends Command
         $legacy = $this->pageWithinRootOrNull(self::LEGACY_SLUG, $root);
         $renaming = $legacy !== null && $this->pageWithinRootOrNull(self::SLUG, $root) === null;
         foreach ($payload['records'] as &$record) {
+            if (($record['key'] ?? '') === 'NEW_redaktion_hero') {
+                $connector = $this->pageWithinRootOrNull('/ai/typewright-connector', $root);
+                $record['set']['secondary_button_link'] = $connector === null ? '' : 't3://page?uid=' . $connector;
+                if ($connector === null) {
+                    $record['set']['secondary_button_text'] = '';
+                }
+            }
             if ($record['pid'] === 0) {
                 $record['pid'] = $parent;
             }

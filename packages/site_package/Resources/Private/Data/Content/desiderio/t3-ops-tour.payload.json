@@ -1,0 +1,73 @@
+{
+  "version": 1,
+  "site": "desiderio",
+  "root": 505,
+  "language": 0,
+  "languageCode": "en",
+  "records": [
+    {
+      "table": "pages",
+      "action": "create",
+      "key": "NEW_software",
+      "pid": 505,
+      "match": {
+        "pid": 505,
+        "sys_language_uid": 0,
+        "slug": "/software"
+      },
+      "set": {
+        "sys_language_uid": 0,
+        "slug": "/software"
+      }
+    },
+    {
+      "table": "pages",
+      "action": "create",
+      "key": "NEW_ops",
+      "pid": "@NEW_software",
+      "match": {
+        "pid": "@NEW_software",
+        "sys_language_uid": 0,
+        "slug": "/software/t3-ops"
+      },
+      "set": {
+        "sys_language_uid": 0,
+        "slug": "/software/t3-ops"
+      }
+    },
+    {
+      "table": "tt_content",
+      "action": "create",
+      "key": "NEW_contenthighlight",
+      "pid": "@NEW_ops",
+      "match": {
+        "pid": "@NEW_ops",
+        "sys_language_uid": 0,
+        "CType": "desiderio_contenthighlight"
+      },
+      "set": {
+        "sys_language_uid": 0,
+        "CType": "desiderio_contenthighlight",
+        "header": "Which sites need this update?",
+        "content": "<p>When TYPO3 publishes a security advisory, open the list of affected sites. Pick four, run the update on staging and compare the same pages on a phone, tablet and desktop. If a menu breaks on one site, hold that release and approve the other three.</p>"
+      }
+    },
+    {
+      "table": "tt_content",
+      "action": "create",
+      "key": "NEW_gallery",
+      "pid": "@NEW_ops",
+      "match": {
+        "pid": "@NEW_ops",
+        "sys_language_uid": 0,
+        "CType": "desiderio_gallery"
+      },
+      "set": {
+        "sys_language_uid": 0,
+        "CType": "desiderio_gallery",
+        "header": "From the first alert to release",
+        "subheadline": "Follow the demo sites through the security check, update assistant and run history. Select a screenshot to inspect it."
+      }
+    }
+  ]
+}

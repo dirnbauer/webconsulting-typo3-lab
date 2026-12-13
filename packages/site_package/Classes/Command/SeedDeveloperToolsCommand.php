@@ -185,6 +185,14 @@ final class SeedDeveloperToolsCommand extends Command
                 }
                 $wanted[] = $byMarker[$marker];
             }
+            // Films and their transcripts are managed separately, directly after the hero.
+            $films = [];
+            foreach ($rows as $row) {
+                if (str_starts_with((string)$row['rowDescription'], 'Seeded by sitepackage:films:seed (')) {
+                    $films[] = (int)$row['uid'];
+                }
+            }
+            array_splice($wanted, 1, 0, $films);
             $current = array_map(static fn (array $row): int => (int)$row['uid'], $rows);
             foreach (TalkOrdering::moves($current, $wanted) as $move) {
                 $this->move('tt_content', $move['uid'], $move['after'] === null ? $page : -$move['after']);

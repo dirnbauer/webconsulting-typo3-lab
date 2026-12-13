@@ -24,6 +24,7 @@ final class DeveloperToolsPayloadTest extends TestCase
         'desiderio_benefitcards' => ['eyebrow', 'header', 'subheadline', 'columns'],
         'desiderio_howtosteps' => ['header', 'description'],
         'desiderio_stats' => ['eyebrow', 'header', 'subheadline', 'columns'],
+        'desiderio_herosaas' => ['header', 'subheadline', 'primary_button_link', 'primary_button_text', 'secondary_button_link', 'secondary_button_text'],
         'desiderio_heroillustration' => ['header', 'subheadline', 'image_position', 'primary_button_link', 'primary_button_text', 'secondary_button_link', 'secondary_button_text'],
         'desiderio_accordion' => ['header', 'allow_multiple'],
         'desiderio_datatable' => ['header', 'show_header_row', 'show_caption'],
@@ -120,6 +121,26 @@ final class DeveloperToolsPayloadTest extends TestCase
             self::assertSame(DeveloperToolsPayload::marker($page, 'sources'), $markers[array_key_last($markers)]);
             self::assertSame($markers, array_values(array_unique($markers)));
         }
+    }
+
+    public function testDeveloperToolScreenshotsAndModelDiagramUseFullWidthLayouts(): void
+    {
+        $blocks = [];
+        foreach (self::records() as $record) {
+            if ($record['table'] === 'tt_content') {
+                $blocks[$record['set']['rowDescription']] = $record;
+            }
+        }
+        foreach (['openidea', 't3code'] as $tool) {
+            $hero = $blocks[DeveloperToolsPayload::marker($tool, 'hero')];
+            self::assertSame('desiderio_herosaas', $hero['set']['CType']);
+            self::assertNotEmpty($hero['files']['dashboard_image'][0]['alternative']);
+            self::assertSame('t3://page?uid=current#install', $hero['set']['primary_button_link']);
+        }
+        $diagram = $blocks[DeveloperToolsPayload::marker('localmodels', 'needs')];
+        self::assertSame('media-above', $diagram['set']['shadcn_layout']);
+        self::assertStringEndsWith('local-model-stack.svg', $diagram['files']['media'][0]['source']);
+        self::assertSame('desiderio_benefitcards', $blocks[DeveloperToolsPayload::marker('localmodels', 'needs-cards')]['set']['CType']);
     }
 
     public function testTheSourcesListLinksAndDatesEveryEntry(): void

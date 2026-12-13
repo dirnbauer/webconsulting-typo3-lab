@@ -25,36 +25,36 @@ abstract:
 blocks:
   - id: hero
     type: hero
-    eyebrow: IDE
+    layout: dashboard
     header:
       en: OpenIDEA with t3-idea
       de: OpenIDEA mit t3-idea
       zh: OpenIDEA 与 t3-idea
       hu: OpenIDEA a t3-ideával
     text:
-      en: An open-source IDE and a plugin that teaches it TYPO3. What both are, how to install them for a TYPO3 v14 project and what works today.
-      de: Eine quelloffene IDE und ein Plugin, das ihr TYPO3 beibringt. Was beide sind, wie Sie sie für ein TYPO3-14-Projekt installieren und was heute funktioniert.
-      zh: 一款开源 IDE，以及让它理解 TYPO3 的插件。介绍两者是什么、如何为 TYPO3 v14 项目安装，以及目前能做到什么。
-      hu: Nyílt forráskódú IDE és egy bővítmény, amely megtanítja neki a TYPO3-at. Mi mindkettő, hogyan telepítheti őket egy TYPO3 v14-projekthez, és mi működik ma.
-  - id: thanks
-    type: highlight
-    alignment: center
-    header:
-      en: Thank you, Patrick Gaumond
-      de: Danke, Patrick Gaumond
-      zh: 感谢 Patrick Gaumond
-      hu: Köszönjük, Patrick Gaumond
-    html:
-      en: <p>Patrick Gaumond built t3-idea and shared it with the TYPO3 community under the Apache 2.0 licence. Patrick studied what several existing TYPO3 tools for IDEs and editors offer and brought that scope into one plugin for OpenIDEA, with its own tests and a careful list of what it does not do yet. Thanks to this work, TypoScript, Fluid, XLIFF labels and TCA get completion, navigation and checks in a new IDE within days of its plugin API. Thank you, Patrick, for building it and for inviting others to try it.</p>
-      de: <p>Patrick Gaumond hat t3-idea gebaut und der TYPO3-Community unter der Lizenz Apache 2.0 zur Verfügung gestellt. Patrick hat untersucht, was mehrere bestehende TYPO3-Werkzeuge für IDEs und Editoren bieten, und diesen Umfang in ein Plugin für OpenIDEA gebracht, mit eigenen Tests und einer sorgfältigen Liste dessen, was es noch nicht kann. Dank dieser Arbeit bekommen TypoScript, Fluid, XLIFF-Labels und TCA in einer neuen IDE Vervollständigung, Navigation und Prüfungen, wenige Tage nach deren Plugin-API. Danke, Patrick, dass Sie es gebaut haben und andere einladen, es auszuprobieren.</p>
-      zh: <p>Patrick Gaumond 开发了 t3-idea，并以 Apache 2.0 许可证分享给 TYPO3 社区。Patrick 研究了多个现有的 TYPO3 IDE 与编辑器工具所提供的功能，把这些范围整合进一个 OpenIDEA 插件，配有自己的测试，并仔细列出了尚未支持的内容。得益于这项工作，在 OpenIDEA 插件 API 推出几天之内，TypoScript、Fluid、XLIFF 标签和 TCA 就在这款新 IDE 中获得了补全、跳转和检查功能。感谢 Patrick 的开发，也感谢 Patrick 邀请大家一起试用。</p>
-      hu: <p>Patrick Gaumond készítette a t3-ideát, és Apache 2.0 licenccel megosztotta a TYPO3-közösséggel. Megvizsgálta, mit kínál több meglévő TYPO3-eszköz IDE-khez és szerkesztőkhöz, és ezt a kört egyetlen OpenIDEA-bővítménybe hozta, saját tesztekkel és gondos listával arról, mit nem tud még. Munkájának köszönhetően a TypoScript, a Fluid, az XLIFF-címkék és a TCA kiegészítést, navigációt és ellenőrzéseket kap egy új IDE-ben, néhány nappal annak bővítmény-API-ja után. Köszönjük, Patrick, hogy elkészítette, és hogy másokat is kipróbálásra hív.</p>
-    link: https://github.com/gaumondp/t3-idea
+      en: "Why is a button missing its German label? With t3-idea, jump straight from the Fluid template to the XLIFF entry and compare the translations without leaving OpenIDEA."
+      de: "Warum fehlt die deutsche Beschriftung eines Buttons? Mit t3-idea springen Sie vom Fluid-Template direkt zum XLIFF-Eintrag und vergleichen die Übersetzungen in OpenIDEA."
+      zh: "为什么按钮缺少德语标签？使用 t3-idea，您可以直接从 Fluid 模板跳到 XLIFF 条目，在 OpenIDEA 中对照各语言的译文。"
+      hu: "Miért hiányzik egy gomb német felirata? A t3-idea segítségével a Fluid sablonból közvetlenül az XLIFF-bejegyzéshez ugorhat, és az OpenIDEA-ban összevetheti a fordításokat."
+    image:
+      file: openidea-editor-520ecddc.webp
+      alt:
+        en: "OpenIDEA project tree and Java editor showing the example OrderBook class."
+        de: "Projektbaum und Java-Editor in OpenIDEA mit der Beispielklasse OrderBook."
+        zh: "OpenIDEA 项目树和 Java 编辑器中的 OrderBook 示例类。"
+        hu: "Az OpenIDEA projektfája és Java-szerkesztője az OrderBook példaosztállyal."
+    link: t3://page?uid=current#install
     link_text:
-      en: t3-idea on GitHub
-      de: t3-idea auf GitHub
-      zh: GitHub 上的 t3-idea
-      hu: A t3-idea a GitHubon
+      en: "Install OpenIDEA"
+      de: "OpenIDEA installieren"
+      zh: "安装 OpenIDEA"
+      hu: "Az OpenIDEA telepítése"
+    link2: https://github.com/gaumondp/t3-idea
+    link2_text:
+      en: "t3-idea on GitHub"
+      de: "t3-idea auf GitHub"
+      zh: "GitHub 上的 t3-idea"
+      hu: "A t3-idea a GitHubon"
   - id: openidea-intro
     type: section
     anchor: openidea
@@ -267,6 +267,25 @@ blocks:
       hu: 'Claude Code: az OpenIDEA MCP-szerverének hozzáadása (macOS-útvonal)'
     language: Bash
     code: claude mcp add openidea -- /Applications/OpenIDEA.app/Contents/MacOS/openidea --mcp-stdio
+  - id: thanks
+    type: highlight
+    alignment: center
+    header:
+      en: Thank you, Patrick Gaumond
+      de: Danke, Patrick Gaumond
+      zh: 感谢 Patrick Gaumond
+      hu: Köszönjük, Patrick Gaumond
+    html:
+      en: <p>Patrick Gaumond built t3-idea and shared it with the TYPO3 community under the Apache 2.0 licence. Patrick studied what several existing TYPO3 tools for IDEs and editors offer and brought that scope into one plugin for OpenIDEA, with its own tests and a careful list of what it does not do yet. Thanks to this work, TypoScript, Fluid, XLIFF labels and TCA get completion, navigation and checks in a new IDE within days of its plugin API. Thank you, Patrick, for building it and for inviting others to try it.</p>
+      de: <p>Patrick Gaumond hat t3-idea gebaut und der TYPO3-Community unter der Lizenz Apache 2.0 zur Verfügung gestellt. Patrick hat untersucht, was mehrere bestehende TYPO3-Werkzeuge für IDEs und Editoren bieten, und diesen Umfang in ein Plugin für OpenIDEA gebracht, mit eigenen Tests und einer sorgfältigen Liste dessen, was es noch nicht kann. Dank dieser Arbeit bekommen TypoScript, Fluid, XLIFF-Labels und TCA in einer neuen IDE Vervollständigung, Navigation und Prüfungen, wenige Tage nach deren Plugin-API. Danke, Patrick, dass Sie es gebaut haben und andere einladen, es auszuprobieren.</p>
+      zh: <p>Patrick Gaumond 开发了 t3-idea，并以 Apache 2.0 许可证分享给 TYPO3 社区。Patrick 研究了多个现有的 TYPO3 IDE 与编辑器工具所提供的功能，把这些范围整合进一个 OpenIDEA 插件，配有自己的测试，并仔细列出了尚未支持的内容。得益于这项工作，在 OpenIDEA 插件 API 推出几天之内，TypoScript、Fluid、XLIFF 标签和 TCA 就在这款新 IDE 中获得了补全、跳转和检查功能。感谢 Patrick 的开发，也感谢 Patrick 邀请大家一起试用。</p>
+      hu: <p>Patrick Gaumond készítette a t3-ideát, és Apache 2.0 licenccel megosztotta a TYPO3-közösséggel. Megvizsgálta, mit kínál több meglévő TYPO3-eszköz IDE-khez és szerkesztőkhöz, és ezt a kört egyetlen OpenIDEA-bővítménybe hozta, saját tesztekkel és gondos listával arról, mit nem tud még. Munkájának köszönhetően a TypoScript, a Fluid, az XLIFF-címkék és a TCA kiegészítést, navigációt és ellenőrzéseket kap egy új IDE-ben, néhány nappal annak bővítmény-API-ja után. Köszönjük, Patrick, hogy elkészítette, és hogy másokat is kipróbálásra hív.</p>
+    link: https://github.com/gaumondp/t3-idea
+    link_text:
+      en: t3-idea on GitHub
+      de: t3-idea auf GitHub
+      zh: GitHub 上的 t3-idea
+      hu: A t3-idea a GitHubon
   - id: checked
     type: callout
     variant: success

@@ -18,63 +18,80 @@ abstract:
 blocks:
   - id: hero
     type: hero
-    eyebrow:
-      en: Agent desk
-      de: Agenten-Arbeitsplatz
-      zh: 智能体工作台
-      hu: Ágens-munkafelület
+    layout: dashboard
     header: T3 Code
     text:
-      en: One interface for the coding agents installed on your computer. Each task gets its own thread and worktree, you review the diff before anything is committed, and you can approve the next step from your phone.
-      de: Eine Oberfläche für die Coding-Agenten auf Ihrem Rechner. Jede Aufgabe bekommt einen eigenen Thread und Worktree, Sie prüfen den Diff, bevor etwas committet wird, und den nächsten Schritt können Sie vom Handy aus freigeben.
-      zh: 为您电脑上已安装的编程智能体提供统一界面。每个任务都有自己的会话和 worktree，提交前先审阅 diff，下一步操作也可以在手机上批准。
-      hu: Egyetlen felület a számítógépén telepített kódoló ágensekhez. Minden feladat saját szálat és worktree-t kap, a diffet a commit előtt ellenőrzi, a következő lépést pedig a telefonjáról is jóváhagyhatja.
-  - id: thanks
-    type: highlight
-    alignment: center
-    header:
-      en: Thank you, Theo
-      de: Danke, Theo
-      zh: 感谢 Theo
-      hu: Köszönjük, Theo
-    html:
-      en: '<p>Theo (t3.gg) and the team at T3 Tools build T3 Code and publish its source under the MIT licence. It drives the agent subscriptions you already have and adds what working with several agents needs every day: threads you can follow from any device, a worktree per task and a diff you review before anything is committed. The README says they measure performance and treat a dropped frame as a bug. Thank you, Theo, for building it in the open and keeping it forkable.</p>'
-      de: '<p>Theo (t3.gg) und das Team von T3 Tools entwickeln T3 Code und veröffentlichen den Quellcode unter der MIT-Lizenz. Es steuert die Agenten-Abos, die Sie schon haben, und ergänzt, was die tägliche Arbeit mit mehreren Agenten braucht: Threads, denen Sie von jedem Gerät aus folgen, einen Worktree pro Aufgabe und einen Diff, den Sie prüfen, bevor etwas committet wird. Laut README messen sie die Leistung und behandeln einen ausgelassenen Frame als Fehler. Danke, Theo, dass Sie es offen entwickeln und forkbar halten.</p>'
-      zh: <p>Theo（t3.gg）和 T3 Tools 团队开发了 T3 Code，并以 MIT 许可证公开源代码。它使用您已有的智能体订阅，并补上同时使用多个智能体时每天都需要的东西：可在任何设备上跟进的会话、每个任务一个 worktree，以及提交前可审阅的 diff。README 中说他们会测量性能，并把掉帧视为 bug。感谢 Theo 以开放的方式开发它，并让它始终可以被 fork。</p>
-      hu: '<p>Theo (t3.gg) és a T3 Tools csapata fejleszti a T3 Code-ot, és MIT licenccel teszi közzé a forráskódját. A már meglévő ágens-előfizetéseit használja, és hozzáadja, amire több ágenssel napi munkához szükség van: bármely eszközről követhető szálakat, feladatonként saját worktree-t és egy commit előtt ellenőrzött diffet. A README szerint mérik a teljesítményt, és egy kiesett képkockát is hibának tekintenek. Köszönjük, Theo, hogy nyíltan fejleszti, és forkolhatóan tartja.</p>'
-    link: https://github.com/pingdotgg/t3code
+      en: "Give one agent the Fluid template and another the tests. In T3 Code you can follow both, preview the TYPO3 page and review what changed."
+      de: "Lassen Sie einen Agenten das Fluid-Template anpassen und einen zweiten die Tests schreiben. In T3 Code verfolgen Sie beides, öffnen die TYPO3-Vorschau und prüfen die Änderungen."
+      zh: "让一个智能体修改 Fluid 模板，另一个编写测试。在 T3 Code 中，您可以跟踪两项任务、预览 TYPO3 页面并审查改动。"
+      hu: "Az egyik ágens módosítja a Fluid sablont, a másik teszteket ír. A T3 Code felületén mindkettőt követheti, megnézheti a TYPO3-oldal előnézetét és ellenőrizheti a változásokat."
+    image:
+      file: t3-code-desktop-55e626c5.webp
+      alt:
+        en: "T3 Code splits one request for expiring share links among four agents. The panel on the right shows who is working on each part."
+        de: "T3 Code verteilt die Arbeit an befristeten Freigabelinks auf vier Agenten. Rechts sehen Sie, wer welchen Teil übernimmt."
+        zh: "T3 Code 将限时分享链接的开发工作分给四个智能体，右侧列出各自的任务。"
+        hu: "A T3 Code négy ágensnek osztja ki a lejáró megosztási linkek fejlesztését. Jobbra látható, ki melyik részen dolgozik."
+    link: t3://page?uid=current#install
     link_text:
-      en: T3 Code on GitHub
-      de: T3 Code auf GitHub
-      zh: GitHub 上的 T3 Code
-      hu: A T3 Code a GitHubon
+      en: "Install T3 Code"
+      de: "T3 Code installieren"
+      zh: "安装 T3 Code"
+      hu: "A T3 Code telepítése"
+    link2: https://t3.codes/
+    link2_text:
+      en: "Visit t3.codes"
+      de: "Zu t3.codes"
+      zh: "访问 t3.codes"
+      hu: "A t3.codes megnyitása"
   - id: what-intro
     type: section
     anchor: what
     header:
-      en: What T3 Code is
-      de: Was T3 Code ist
-      zh: T3 Code 是什么
-      hu: Mi a T3 Code
-  - id: what
+      en: "A TYPO3 fix from report to review"
+      de: "Vom Fehlerbericht zur geprüften TYPO3-Seite"
+      zh: "从报告问题到核对 TYPO3 页面"
+      hu: "A hibajegytől az ellenőrzött TYPO3-oldalig"
+  - id: preview
     type: text
-    image:
-      file: t3-code-remote.svg
-      alt:
-        en: Diagram of a host computer running coding agents in T3 Code, with the desktop app, the web app and a phone connected to it
-        de: Diagramm eines Host-Rechners, der Coding-Agenten in T3 Code ausführt, mit Desktop-App, Web-App und Handy als verbundene Geräte
-        zh: 示意图：主机在 T3 Code 中运行编程智能体，桌面应用、网页应用和手机与其连接
-        hu: Ábra egy gazdagépről, amely a T3 Code-ban kódoló ágenseket futtat, és amelyhez az asztali alkalmazás, a webes alkalmazás és egy telefon kapcsolódik
-      caption:
-        en: Our diagram, drawn from the T3 Code documentation.
-        de: Unser Diagramm, gezeichnet nach der Dokumentation von T3 Code.
-        zh: 我们根据 T3 Code 文档绘制的示意图。
-        hu: Saját ábránk a T3 Code dokumentációja alapján.
+    layout: media-left
+    header:
+      en: "See the page beside the code"
+      de: "Seite und Code nebeneinander"
+      zh: "对照页面查看代码"
+      hu: "Az oldal és a kód egymás mellett"
     html:
-      en: '<p>T3 Code is an open-source control plane for coding agents by T3 Tools, Inc., licensed under MIT. It runs the agents installed on your computer and gives them one interface. Its README lists Claude Code, Codex, OpenCode, Grok Build, Antigravity, Kiro, Pi, Muse Code, fx and any ACP agent. It does not resell tokens: it uses the agents you are already signed in to.</p><p>One server on the host computer serves every client: the desktop app, the web app at app.t3.codes and apps for iOS and Android all show the same threads. The current release is 0.1.14 of 5 December 2026; nightly builds of 0.1.15 appear several times a day.</p>'
-      de: '<p>T3 Code ist eine quelloffene Steuerzentrale für Coding-Agenten von T3 Tools, Inc., lizenziert unter MIT. Es führt die auf Ihrem Rechner installierten Agenten aus und gibt ihnen eine gemeinsame Oberfläche. Die README nennt Claude Code, Codex, OpenCode, Grok Build, Antigravity, Kiro, Pi, Muse Code, fx und jeden ACP-Agenten. Es verkauft keine Tokens weiter, sondern nutzt die Agenten, bei denen Sie schon angemeldet sind.</p><p>Ein Server auf dem Host-Rechner bedient alle Clients: Desktop-App, Web-App unter app.t3.codes und Apps für iOS und Android zeigen dieselben Threads. Aktuell ist Version 0.1.14 vom 5. Dezember 2026; Nightly-Builds von 0.1.15 erscheinen mehrmals am Tag.</p>'
-      zh: <p>T3 Code 是 T3 Tools, Inc. 开发的开源编程智能体控制台，采用 MIT 许可证。它运行您电脑上已安装的智能体，并为它们提供统一界面。README 列出了 Claude Code、Codex、OpenCode、Grok Build、Antigravity、Kiro、Pi、Muse Code、fx 以及任何 ACP 智能体。它不转售 token，而是使用您已经登录的智能体。</p><p>主机上的一个服务器为所有客户端服务：桌面应用、app.t3.codes 上的网页应用以及 iOS 和 Android 应用显示的是同一批会话。当前版本是 2026 年 12 月 5 日的 0.1.14；0.1.15 的 nightly 版本每天发布多次。</p>
-      hu: '<p>A T3 Code a T3 Tools, Inc. nyílt forráskódú vezérlőfelülete kódoló ágensekhez, MIT licenccel. A számítógépén telepített ágenseket futtatja, és közös felületet ad nekik. A README a Claude Code-ot, a Codexet, az OpenCode-ot, a Grok Buildet, az Antigravityt, a Kirót, a Pit, a Muse Code-ot, az fx-et és bármely ACP-ágenst sorolja fel. Nem árul tokeneket, hanem azokat az ágenseket használja, amelyekbe már bejelentkezett.</p><p>A gazdagépen futó egyetlen szerver minden klienst kiszolgál: az asztali alkalmazás, az app.t3.codes webes alkalmazás és az iOS- és Android-alkalmazások ugyanazokat a szálakat mutatják. Az aktuális kiadás a 2026. december 5-i 0.1.14; a 0.1.15 nightly buildjei naponta többször megjelennek.</p>'
+      en: "<p>A long German headline pushes the menu off a phone screen. Open <strong>Browser</strong> in the right panel and show the agent the page at 375 pixels. After the fix, switch to <strong>Diff</strong>. Did it change just the header, or every heading on the site?</p>"
+      de: "<p>Eine lange deutsche Überschrift schiebt das Menü aus dem Handybildschirm. Öffnen Sie rechts <strong>Browser</strong> und zeigen Sie dem Agenten die Seite bei 375 Pixeln Breite. Wechseln Sie danach zu <strong>Diff</strong>. Betrifft die Änderung nur den Seitenkopf oder alle Überschriften der Website?</p>"
+      zh: "<p>一条很长的德语标题把菜单挤出了手机屏幕。打开右侧的 <strong>Browser</strong>，让智能体查看宽度为 375 像素的页面。修复后切换到 <strong>Diff</strong>，核对它只修改了页眉，还是改动了全站的标题。</p>"
+      hu: "<p>Egy hosszú német cím letolja a menüt a telefon képernyőjéről. A jobb oldali <strong>Browser</strong> panelen mutassa meg az ágensnek az oldalt 375 képpont szélességben. A javítás után váltson a <strong>Diff</strong> nézetre. Csak a fejléc változott, vagy az összes cím az oldalon?</p>"
+    image:
+      file: t3-code-right-panel-59379b47.webp
+      alt:
+        en: "The right panel offers Browser, Terminal, Files and Diff beside the conversation."
+        de: "Rechts neben dem Gespräch stehen Browser, Terminal, Dateien und Diff zur Auswahl."
+        zh: "对话右侧的面板可以打开浏览器、终端、文件和差异视图。"
+        hu: "A beszélgetés melletti panelen a böngésző, a terminál, a fájlok és a Diff közül választhat."
+  - id: review
+    type: text
+    layout: media-right
+    header:
+      en: "Give the second agent a specific test"
+      de: "Ein konkreter Test für den zweiten Agenten"
+      zh: "让第二个智能体执行具体测试"
+      hu: "Konkrét teszt a második ágensnek"
+    html:
+      en: "<p>Connect Codex and Claude Code under <strong>Settings → Providers</strong>. Ask one to fix the menu and the other to check the result in all four languages. A useful test is simple. Can you still reach the language switcher with the keyboard at 375 pixels?</p>"
+      de: "<p>Verbinden Sie Codex und Claude Code unter <strong>Settings → Providers</strong>. Der eine Agent repariert das Menü, der andere prüft das Ergebnis in allen vier Sprachen. Geben Sie ihm eine konkrete Frage mit. Lässt sich die Sprachwahl bei 375 Pixeln Breite noch mit der Tastatur erreichen?</p>"
+      zh: "<p>在 <strong>Settings → Providers</strong> 中连接 Codex 和 Claude Code。让一个智能体修复菜单，另一个检查四种语言的页面。给它一个具体问题就够了。在 375 像素宽的页面上，能否只用键盘操作语言切换器？</p>"
+      hu: "<p>A <strong>Settings → Providers</strong> alatt kapcsolja be a Codexet és a Claude Code-ot. Az egyik ágens javítsa meg a menüt, a másik ellenőrizze mind a négy nyelvi változatot. Tegyen fel konkrét kérdést. Elérhető még a nyelvválasztó billentyűzettel 375 képpont szélességnél?</p>"
+    image:
+      file: t3-code-provider-instance-card-3e718c00.webp
+      alt:
+        en: "T3 Code provider settings with Codex and Claude Code enabled and the Codex configuration open."
+        de: "In den Einstellungen sind Codex und Claude Code aktiviert. Die Konfiguration für Codex ist geöffnet."
+        zh: "T3 Code 的服务商设置中已启用 Codex 和 Claude Code，右侧显示 Codex 配置。"
+        hu: "A szolgáltatók között a Codex és a Claude Code is aktív. Jobbra a Codex beállításai láthatók."
   - id: install-intro
     type: section
     anchor: install
@@ -275,6 +292,25 @@ blocks:
       de: Installieren Sie die T3-Code-App aus dem App Store oder von Google Play. Das Handy verbindet sich mit dem Rechner, auf dem Ihre Agenten laufen, dem Host; er muss wach bleiben, solange Sie arbeiten.
       zh: 从 App Store 或 Google Play 安装 T3 Code 应用。手机连接的是运行智能体的电脑（主机），工作期间主机必须保持唤醒。
       hu: Telepítse a T3 Code alkalmazást az App Store-ból vagy a Google Playről. A telefon az ágenseit futtató számítógéphez, a gazdagéphez csatlakozik, amelynek ébren kell maradnia, amíg dolgozik.
+  - id: what
+    type: text
+    image:
+      file: t3-code-remote.svg
+      alt:
+        en: Diagram of a host computer running coding agents in T3 Code, with the desktop app, the web app and a phone connected to it
+        de: Diagramm eines Host-Rechners, der Coding-Agenten in T3 Code ausführt, mit Desktop-App, Web-App und Handy als verbundene Geräte
+        zh: 示意图：主机在 T3 Code 中运行编程智能体，桌面应用、网页应用和手机与其连接
+        hu: Ábra egy gazdagépről, amely a T3 Code-ban kódoló ágenseket futtat, és amelyhez az asztali alkalmazás, a webes alkalmazás és egy telefon kapcsolódik
+      caption:
+        en: Our diagram, drawn from the T3 Code documentation.
+        de: Unser Diagramm, gezeichnet nach der Dokumentation von T3 Code.
+        zh: 我们根据 T3 Code 文档绘制的示意图。
+        hu: Saját ábránk a T3 Code dokumentációja alapján.
+    html:
+      en: "<p>The project and agents run on your host computer. Pair your phone to follow the same conversation. If a command needs your permission, read it there and decide whether to let it run.</p>"
+      de: "<p>Projekt und Agenten laufen auf Ihrem Rechner. Koppeln Sie Ihr Handy, um dasselbe Gespräch unterwegs zu verfolgen. Braucht ein Befehl Ihre Freigabe, können Sie ihn dort lesen und entscheiden, ob er ausgeführt werden soll.</p>"
+      zh: "<p>项目和智能体在主机上运行。配对手机后，您可以继续查看同一个对话。如果某条命令需要授权，您可以在手机上阅读并决定是否执行。</p>"
+      hu: "<p>A projekt és az ágensek a számítógépén futnak. A párosított telefonon ugyanazt a beszélgetést követheti. Ha egy parancshoz engedély kell, ott elolvashatja, és dönthet a futtatásáról.</p>"
   - id: phone-steps
     type: steps
     header:
@@ -332,14 +368,33 @@ blocks:
       de: '<p><strong>Grenzen laut Dokumentation.</strong> Wenn Sie das letzte Fenster der Desktop-App schließen, stoppt ihr lokaler Server; für Zugriff, während Sie unterwegs sind, installieren Sie den Hintergrunddienst (t3 service install). Ein kostenloses T3-Connect-Konto verbindet bis zu drei Host-Rechner; Handys und Browser zählen nicht. Gekoppelte Geräte, die 30 Tage ungenutzt bleiben, müssen neu gekoppelt werden. Behandeln Sie Kopplungslinks und Codes wie Passwörter: Fügen Sie sie nie in Logs oder Screenshots ein. Die gehostete Web-App braucht eine HTTPS-Verbindung; im einfachen LAN koppeln Sie deshalb über die Desktop- oder Handy-App.</p>'
       zh: '<p><strong>文档中说明的限制。</strong>关闭桌面应用的最后一个窗口会停止其本地服务器；如需在外出时访问，请安装后台服务（t3 service install）。免费 T3 Connect 账户最多关联三台主机，手机和浏览器不计入。配对设备 30 天未使用后需要重新配对。请像对待密码一样对待配对链接和代码，不要把它们放进日志或截图。托管的网页应用需要 HTTPS 线路，因此在普通局域网中请改用桌面或手机应用进行配对。</p>'
       hu: '<p><strong>Korlátok a dokumentáció szerint.</strong> Az asztali alkalmazás utolsó ablakának bezárása leállítja a helyi szerverét; ha távollétében is hozzá szeretne férni, telepítse a háttérszolgáltatást (t3 service install). Egy ingyenes T3 Connect-fiók legfeljebb három gazdagépet kapcsol össze; a telefonok és a böngészők nem számítanak bele. A 30 napig nem használt párosított eszközöket újra párosítani kell. A párosító linkeket és kódokat kezelje jelszóként: soha ne tegye őket naplókba vagy képernyőképekre. A hosztolt webes alkalmazáshoz HTTPS-útvonal kell, ezért egyszerű helyi hálózaton az asztali vagy a telefonos alkalmazásból párosítson.</p>'
+  - id: thanks
+    type: highlight
+    alignment: center
+    header:
+      en: Thank you, Theo
+      de: Danke, Theo
+      zh: 感谢 Theo
+      hu: Köszönjük, Theo
+    html:
+      en: '<p>Theo (t3.gg) and the team at T3 Tools build T3 Code and publish its source under the MIT licence. It drives the agent subscriptions you already have and adds what working with several agents needs every day: threads you can follow from any device, a worktree per task and a diff you review before anything is committed. The README says they measure performance and treat a dropped frame as a bug. Thank you, Theo, for building it in the open and keeping it forkable.</p>'
+      de: '<p>Theo (t3.gg) und das Team von T3 Tools entwickeln T3 Code und veröffentlichen den Quellcode unter der MIT-Lizenz. Es steuert die Agenten-Abos, die Sie schon haben, und ergänzt, was die tägliche Arbeit mit mehreren Agenten braucht: Threads, denen Sie von jedem Gerät aus folgen, einen Worktree pro Aufgabe und einen Diff, den Sie prüfen, bevor etwas committet wird. Laut README messen sie die Leistung und behandeln einen ausgelassenen Frame als Fehler. Danke, Theo, dass Sie es offen entwickeln und forkbar halten.</p>'
+      zh: <p>Theo（t3.gg）和 T3 Tools 团队开发了 T3 Code，并以 MIT 许可证公开源代码。它使用您已有的智能体订阅，并补上同时使用多个智能体时每天都需要的东西：可在任何设备上跟进的会话、每个任务一个 worktree，以及提交前可审阅的 diff。README 中说他们会测量性能，并把掉帧视为 bug。感谢 Theo 以开放的方式开发它，并让它始终可以被 fork。</p>
+      hu: '<p>Theo (t3.gg) és a T3 Tools csapata fejleszti a T3 Code-ot, és MIT licenccel teszi közzé a forráskódját. A már meglévő ágens-előfizetéseit használja, és hozzáadja, amire több ágenssel napi munkához szükség van: bármely eszközről követhető szálakat, feladatonként saját worktree-t és egy commit előtt ellenőrzött diffet. A README szerint mérik a teljesítményt, és egy kiesett képkockát is hibának tekintenek. Köszönjük, Theo, hogy nyíltan fejleszti, és forkolhatóan tartja.</p>'
+    link: https://github.com/pingdotgg/t3code
+    link_text:
+      en: T3 Code on GitHub
+      de: T3 Code auf GitHub
+      zh: GitHub 上的 T3 Code
+      hu: A T3 Code a GitHubon
   - id: checked
     type: callout
-    variant: success
+    variant: info
     html:
-      en: '<p><strong>What this page is based on.</strong> The steps follow the T3 Code README and its documentation on install, remote access, permission modes and source control, read on 5 December 2026. The picture on this page is our diagram, not a screenshot.</p>'
-      de: '<p><strong>Worauf diese Seite beruht.</strong> Die Schritte folgen der README von T3 Code und seiner Dokumentation zu Installation, Fernzugriff, Berechtigungsmodi und Versionsverwaltung, gelesen am 5. Dezember 2026. Das Bild auf dieser Seite ist unser Diagramm, kein Screenshot.</p>'
-      zh: '<p><strong>本页依据。</strong>步骤依据 T3 Code 的 README 及其关于安装、远程访问、权限模式和源代码管理的文档，于 2026 年 12 月 5 日查阅。本页的图片是我们绘制的示意图，不是截图。</p>'
-      hu: '<p><strong>Mire épül ez az oldal.</strong> A lépések a T3 Code README-jét és a telepítésről, távoli elérésről, jogosultsági módokról és verziókezelésről szóló dokumentációját követik, 2026. december 5-én olvasva. Az oldalon látható kép saját ábránk, nem képernyőkép.</p>'
+      en: "<p>Screenshots © 2026 T3 Tools Inc. <a href=\"https://github.com/pingdotgg/t3code/blob/main/LICENSE\">MIT</a>. The menu example shows how we would use T3 Code in TYPO3. The screenshots show the T3 Code team’s demo projects.</p>"
+      de: "<p>Screenshots © 2026 T3 Tools Inc. <a href=\"https://github.com/pingdotgg/t3code/blob/main/LICENSE\">MIT</a>. Das Menü-Beispiel zeigt, wie wir T3 Code in TYPO3 einsetzen würden. Die Aufnahmen zeigen die Demoprojekte des T3-Code-Teams.</p>"
+      zh: "<p>截图 © 2026 T3 Tools Inc. <a href=\"https://github.com/pingdotgg/t3code/blob/main/LICENSE\">MIT</a>. 菜单示例说明我们会如何在 TYPO3 中使用 T3 Code。截图来自 T3 Code 团队的演示项目。</p>"
+      hu: "<p>Képernyőképek © 2026 T3 Tools Inc. <a href=\"https://github.com/pingdotgg/t3code/blob/main/LICENSE\">MIT</a>. A menüpélda bemutatja, hogyan használnánk a T3 Code-ot a TYPO3-ban. A képeken a T3 Code csapatának mintaprojektjei láthatók.</p>"
   - id: sources
     type: sources
     items:

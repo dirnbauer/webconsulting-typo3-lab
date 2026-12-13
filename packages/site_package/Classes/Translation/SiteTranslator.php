@@ -352,6 +352,13 @@ final class SiteTranslator
             $columns = $GLOBALS['TCA'][$table]['columns'] ?? [];
             $changes = [...$changes, ...self::excludedScalarChanges(is_array($columns) ? $columns : [], $source, $translation)];
             $changes = [...$changes, ...self::linkChanges(is_array($columns) ? $columns : [], $source, $translation, fn(string $link): ?string => $this->memory->entry($link))];
+            // Guide translations share the media position defined in the source YAML.
+            // Content Blocks makes this select editable in each language.
+            if ($table === 'tt_content' && ($source['CType'] ?? '') === 'desiderio_textmedia'
+                && str_starts_with($this->string($source['rowDescription'] ?? ''), 'devtools:')
+            ) {
+                $this->addChange($changes, $translation, 'shadcn_layout', $this->string($source['shadcn_layout'] ?? ''));
+            }
             // Record slugs (news, tags, categories) of a new translation are
             // the source's, not one built from the "[Translate to …]" title
             // that localize starts from, so detail URLs match across languages.

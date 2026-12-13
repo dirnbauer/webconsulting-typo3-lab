@@ -18,6 +18,7 @@
       "set": {
         "title": "Typewright: a calm Mac workspace for TYPO3 content",
         "nav_title": "Typewright",
+        "tx_desiderio_h1_sronly": 1,
         "slug": "/software/typewright",
         "hidden": 0,
         "nav_hide": 0,
@@ -38,15 +39,30 @@
         "sys_language_uid": 0
       },
       "set": {
-        "CType": "desiderio_headerpage",
+        "CType": "desiderio_herosaas",
         "header_layout": 2,
         "colPos": 0,
         "hidden": 0,
         "sys_language_uid": 0,
         "rowDescription": "redaktion:hero",
-        "eyebrow": "Software by webconsulting · macOS beta",
         "header": "Write now. Publish when you are ready.",
-        "subheadline": "A calm desktop workspace for TYPO3: write news, build pages, translate content and manage images. Keep drafts on your Mac and send changes to TYPO3 when you decide."
+        "subheadline": "A calm desktop workspace for TYPO3: write news, build pages, translate content and manage images. Keep drafts on your Mac and send changes to TYPO3 when you decide.",
+        "badge_text": "Typewright · macOS beta",
+        "primary_button_text": "Request beta access",
+        "primary_button_link": "https://www.webconsulting.at/kontakt",
+        "secondary_button_text": "How the connector works",
+        "secondary_button_link": "/ai/typewright-connector/"
+      },
+      "files": {
+        "dashboard_image": [
+          {
+            "source": "EXT:site_package/Resources/Public/Images/Redaktion/typewright-f01-400d1845.webp",
+            "folder": "1:/user_upload/redaktion/",
+            "alternative": "Every page, every language, one view — Typewright with demo content from the TYPO3 lab.",
+            "title": "Every page, every language, one view",
+            "description": "Actual macOS application with demo content from the TYPO3 lab."
+          }
+        ]
       }
     },
     {

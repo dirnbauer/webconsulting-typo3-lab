@@ -31,7 +31,8 @@ use Webconsulting\SitePackage\Translation\TranslationMemory;
  * `space: default` keeps the section rhythm. `anchor` names a block (and its
  * steps or accordion items, "#anchor-2"). A page with `layout: reading` is a
  * Desiderio reading page (one text measure, tighter rhythm). A hero with an
- * `image` is a hero with an illustration; sources with `collapsed: true` are
+ * `image` uses an illustration by default, or a product screenshot with
+ * `layout: dashboard`. Sources with `collapsed: true` are
  * an accordion, one item per `group`.
  */
 final class DeveloperToolsPayload
@@ -583,15 +584,18 @@ final class DeveloperToolsPayload
                     $set += ['CType' => 'desiderio_headerpage', 'eyebrow' => $text('eyebrow'), 'header' => $text('header'), 'subheadline' => $text('text'), 'variant' => 'left'];
                     break;
                 }
-                // A hero with a picture of our own: text left, picture right from 768 px.
-                $set += ['CType' => 'desiderio_heroillustration', 'header' => $text('header'), 'subheadline' => $text('text'), 'image_position' => 'right'];
+                $dashboard = ($block['layout'] ?? '') === 'dashboard';
+                $set += ['header' => $text('header'), 'subheadline' => $text('text')];
+                $set += $dashboard
+                    ? ['CType' => 'desiderio_herosaas']
+                    : ['CType' => 'desiderio_heroillustration', 'image_position' => 'right'];
                 if (isset($block['link'])) {
                     $set += ['primary_button_link' => self::link((string)$block['link']), 'primary_button_text' => $text('link_text')];
                 }
                 if (isset($block['link2'])) {
                     $set += ['secondary_button_link' => self::link((string)$block['link2']), 'secondary_button_text' => $text('link2_text')];
                 }
-                $files = ['illustration' => [[
+                $files = [($dashboard ? 'dashboard_image' : 'illustration') => [[
                     'source' => self::IMAGE_DIRECTORY . $block['image']['file'],
                     'folder' => self::IMAGE_FOLDER,
                     'alternative' => self::text($block['image']['alt'] ?? ''),

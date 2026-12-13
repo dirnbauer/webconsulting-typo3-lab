@@ -98,6 +98,7 @@ blocks:
     hu: Mire van szüksége egy modellnek
 - id: needs
   type: text
+  layout: media-above
   image:
     file: local-model-stack.svg
     alt:
@@ -110,11 +111,43 @@ blocks:
       de: Unser Diagramm, wie die Teile zusammenpassen.
       zh: 我们绘制的各部分关系示意图。
       hu: Saját ábránk arról, hogyan illeszkednek a részek.
-  html:
-    en: "<p><strong>Memory first.</strong> The weights must fit into the memory the model runs from: the graphics card’s memory, or the unified memory of an Apple silicon Mac or a DGX Spark. As a rule of thumb, weights need parameters × bits per weight ÷ 8 bytes, so 35 billion parameters at 4 bits are about 17.5 GB, plus what the quantisation keeps at higher precision. On top come the context (the KV cache, which grows with the length of the conversation), the runtime and the operating system. Unsloth’s advice is to have more total memory than the model file by a comfortable margin.</p><p><strong>Then speed.</strong> Both models on these pages are mixture-of-experts models: all expert weights must be in memory, but only the active ones are computed for each token. Qwen 4’s n-gram table is the exception: llama.cpp can read it from the SSD. That is why Qwen 4 35B with 3 billion active parameters answers quickly on a laptop, and why memory bandwidth decides how fast a model writes.</p><p><strong>Quantisation</strong> stores weights with fewer bits: 8, 6, 5, 4, 3, 2 or even about 1 bit per weight. Smaller files fit on smaller machines, at some loss of quality that grows as the bits go down.</p>"
-    de: "<p><strong>Zuerst der Speicher.</strong> Die Gewichte müssen in den Speicher passen, aus dem das Modell läuft: den Speicher der Grafikkarte oder den gemeinsamen Speicher eines Macs mit Apple Silicon oder eines DGX Spark. Als Faustregel brauchen Gewichte Parameter × Bits pro Gewicht ÷ 8 Byte, 35 Milliarden Parameter mit 4 Bit also etwa 17,5 GB, plus das, was die Quantisierung in höherer Genauigkeit behält. Dazu kommen der Kontext (der KV-Cache, der mit der Länge des Gesprächs wächst), die Laufzeit und das Betriebssystem. Unsloth rät, insgesamt deutlich mehr Speicher zu haben, als die Modelldatei groß ist.</p><p><strong>Dann die Geschwindigkeit.</strong> Beide Modelle auf diesen Seiten sind Mixture-of-Experts-Modelle: Alle Gewichte der Experten müssen im Speicher liegen, aber für jedes Token werden nur die aktiven berechnet. Die N-Gramm-Tabelle von Qwen 4 ist die Ausnahme: llama.cpp kann sie von der SSD lesen. Deshalb antwortet Qwen 4 35B mit 3 Milliarden aktiven Parametern auf einem Laptop schnell, und deshalb bestimmt die Speicherbandbreite, wie schnell ein Modell schreibt.</p><p><strong>Quantisierung</strong> speichert Gewichte mit weniger Bits: 8, 6, 5, 4, 3, 2 oder sogar etwa 1 Bit pro Gewicht. Kleinere Dateien passen auf kleinere Rechner, mit etwas Qualitätsverlust, der wächst, je weniger Bits es sind.</p>"
-    zh: "<p><strong>首先是内存。</strong>权重必须放进模型运行所用的内存：显卡显存，或 Apple 芯片 Mac 和 DGX Spark 的统一内存。经验公式是：权重所需字节数 = 参数量 × 每个权重的位数 ÷ 8，因此 350 亿参数按 4 位约为 17.5 GB，再加上量化时保留为更高精度的部分。此外还需要上下文（KV 缓存，随对话长度增长）、运行环境和操作系统所占的内存。Unsloth 建议总内存要比模型文件大出足够的余量。</p><p><strong>其次是速度。</strong>本栏目的两个模型都是混合专家（MoE）模型：所有专家权重都必须在内存中，但每个 token 只计算激活的参数。Qwen 4 的 n-gram 表是例外：llama.cpp 可以从 SSD 读取它。所以激活参数只有 30 亿的 Qwen 4 35B 在笔记本上也能很快回答，也正因为如此，内存带宽决定了模型的输出速度。</p><p><strong>量化</strong>用更少的位数存储权重：每个权重 8、6、5、4、3、2 位，甚至约 1 位。文件越小，越能放进小机器，但位数越低，质量损失越大。</p>"
-    hu: "<p><strong>Először a memória.</strong> A súlyoknak bele kell férniük abba a memóriába, amelyből a modell fut: a videokártya memóriájába, illetve egy Apple siliconos Mac vagy egy DGX Spark egyesített memóriájába. Ökölszabályként a súlyok paraméterszám × bit/súly ÷ 8 bájtot igényelnek, így 35 milliárd paraméter 4 biten nagyjából 17,5 GB, plusz amit a kvantálás nagyobb pontossággal megtart. Ehhez jön a kontextus (a KV-gyorsítótár, amely a beszélgetés hosszával nő), a futtatókörnyezet és az operációs rendszer. Az Unsloth azt tanácsolja, hogy az összes memória kényelmes ráhagyással haladja meg a modellfájl méretét.</p><p><strong>Aztán a sebesség.</strong> Az oldalakon szereplő mindkét modell mixture-of-experts modell: minden szakértő súlyainak a memóriában kell lenniük, de tokenenként csak az aktívakat számítja. A Qwen 4 n-gram-táblája a kivétel: a llama.cpp az SSD-ről is olvashatja. Ezért válaszol gyorsan egy laptopon a 3 milliárd aktív paraméterű Qwen 4 35B, és ezért a memória-sávszélesség dönti el, milyen gyorsan ír egy modell.</p><p><strong>A kvantálás</strong> kevesebb biten tárolja a súlyokat: 8, 6, 5, 4, 3, 2 vagy akár nagyjából 1 bit súlyonként. A kisebb fájlok kisebb gépekre is elférnek, némi minőségvesztéssel, amely a bitek csökkenésével nő.</p>"
+- id: needs-cards
+  type: cards
+  columns: "3"
+  items:
+  - icon: database
+    title:
+      en: "Memory"
+      de: "Speicher"
+      zh: "内存"
+      hu: "Memória"
+    text:
+      en: "<p>35 billion parameters at 4 bits need about 17.5 GB for the weights alone. Leave room for higher-precision layers, the conversation history (KV cache), the runtime and the operating system.</p>"
+      de: "<p>35 Milliarden Parameter mit je 4 Bit belegen rechnerisch 17,5 GB. Hinzu kommen präzisere Schichten, der Gesprächsverlauf im KV-Cache, die Laufzeitumgebung und das Betriebssystem.</p>"
+      zh: "<p>350 亿个参数按 4 位计算，仅权重就约需 17.5 GB。还要为更高精度的层、对话历史（KV 缓存）、运行环境和操作系统留出空间。</p>"
+      hu: "<p>35 milliárd paraméter 4 biten önmagában 17,5 GB. A nagyobb pontosságú rétegek, a beszélgetés előzményei (KV-gyorsítótár), a futtatókörnyezet és az operációs rendszer is helyet igényelnek.</p>"
+  - icon: zap
+    title:
+      en: "Speed"
+      de: "Geschwindigkeit"
+      zh: "速度"
+      hu: "Sebesség"
+    text:
+      en: "<p>Qwen 4 35B uses about 3 billion parameters per token. The other experts still need storage. Memory bandwidth limits how quickly the active weights reach the processor.</p>"
+      de: "<p>Qwen 4 35B nutzt pro Token rund 3 Milliarden Parameter. Die übrigen Experten brauchen trotzdem Speicherplatz. Die Speicherbandbreite bestimmt mit, wie schnell die aktiven Gewichte zum Prozessor gelangen.</p>"
+      zh: "<p>Qwen 4 35B 每生成一个词元只使用约 30 亿个参数，其余专家仍需存储空间。内存带宽影响处理器读取活跃权重的速度。</p>"
+      hu: "<p>A Qwen 4 35B tokenenként mintegy 3 milliárd paramétert használ. A többi szakértőnek is kell tárhely. A memória sávszélessége befolyásolja, milyen gyorsan jutnak el az aktív súlyok a processzorhoz.</p>"
+  - icon: layers
+    title:
+      en: "Quantisation"
+      de: "Quantisierung"
+      zh: "量化"
+      hu: "Kvantálás"
+    text:
+      en: "<p>Fewer bits per weight mean a smaller model file. Compare the 4-bit and 8-bit versions on the same TYPO3 task to see whether the smaller one still produces usable results.</p>"
+      de: "<p>Weniger Bit pro Gewicht machen die Modelldatei kleiner. Vergleichen Sie die 4- und die 8-Bit-Version an derselben TYPO3-Aufgabe. So sehen Sie, ob die kleinere Variante noch brauchbare Ergebnisse liefert.</p>"
+      zh: "<p>每个权重使用的位数越少，模型文件就越小。用同一个 TYPO3 任务对比 4 位和 8 位版本，看看较小的模型是否仍能给出可用的结果。</p>"
+      hu: "<p>Súlyonként kevesebb bittel kisebb a modellfájl. Próbálja ki a 4 és a 8 bites változatot ugyanazon a TYPO3-feladaton, hogy kiderüljön, megfelel-e a kisebb modell eredménye.</p>"
 - id: runtimes-intro
   type: section
   anchor: runtimes
