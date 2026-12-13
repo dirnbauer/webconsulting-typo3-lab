@@ -26,7 +26,10 @@ final class WalkthroughProcessor implements DataProcessorInterface
         if (!$page instanceof PageInformation) {
             return $processedData;
         }
-        $slug = rtrim((string)($page->getPageRecord()['slug'] ?? ''), '/');
+        // A translation may keep an older URL or use a localised path.
+        // Match the source page without changing any public URLs.
+        $record = $page->getPageRecord();
+        $slug = rtrim((string)($record['_TRANSLATION_SOURCE']['slug'] ?? $record['slug'] ?? ''), '/');
         $pages = json_decode((string)file_get_contents(__DIR__ . '/../../Resources/Private/Data/Walkthroughs.json'), true, flags: JSON_THROW_ON_ERROR);
         if (is_array($pages) && isset($pages[$slug]) && is_array($pages[$slug])) {
             $processedData['tour'] = $pages[$slug];
