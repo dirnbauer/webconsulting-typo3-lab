@@ -57,7 +57,7 @@ export default Object.fromEntries([
                 screen(capture('home-aurora'), 'ui.shadcn.com/create · Aurora'),
                 screen(capture('home-ember'), 'ui.shadcn.com/create · Ember'),
                 screen(capture('home-lagoon'), 'ui.shadcn.com/create · Lagoon'),
-            ], 'Where does the design start?', 'ui.shadcn.com/create', { show: 'Style all 244 content elements at ui.shadcn.com/create.', say: 'Style all two hundred and forty four content elements with Shad C N, U I Create.' }],
+            ], 'Where does the design start?', 'ui.shadcn.com/create', { show: 'We built this entire site with Desiderio content elements. Choose your theme here.', say: 'We built this entire site with Desiderio content elements. Choose your theme here.' }],
             [screen(capture('home-blocks')), 'Need another content element?', 'Innesto · ui.shadcn.com/blocks', {
                 show: 'Import a shadcn/ui component with Innesto to start a new content element.',
                 say: 'Import a Shad C N component with Innesto to start a new content element.',

@@ -9,36 +9,56 @@
   ],
   "title": "Image Workbench: overview film",
   "header": "Image Workbench",
-  "description": "<p>Make a new version of a photo in TYPO3 while keeping the original file for other pages.</p>",
-  "mp4": "image-workbench-fb7b6f64.mp4",
-  "poster": "image-workbench-poster-7d93da5d.webp",
-  "vtt": "image-workbench-fb7b6f64.en.vtt",
-  "duration": 32.695,
-  "width": 1920,
-  "height": 1080,
-  "fps": 30,
+  "description": "<p>Generate a workshop photo in TYPO3. Then try two backgrounds on a transparent wreath and save a separate copy.</p>",
+  "mp4": "image-workbench-a5e7bb34.mp4",
+  "poster": "image-workbench-poster-d49e4051.webp",
+  "vtt": "image-workbench-a5e7bb34.en.vtt",
+  "duration": 43,
+  "width": 2560,
+  "height": 1440,
+  "fps": 24,
   "sound": true,
-  "alt": "Overview film, 33 seconds: Image Workbench. Image Workbench for TYPO3 editors. Narrated, with selectable captions.",
+  "alt": "Image Workbench in 43 seconds. Generate a photo and change a transparent background.",
   "transcript": [
     {
       "at": "0:00",
-      "text": "Make a new version of a photo in TYPO3 while keeping the original file for other pages."
+      "text": "A winter wreath in TYPO3"
     },
     {
-      "at": "0:08",
-      "text": "Open the image editor and crop the photo. The preview shows the new framing as you work."
+      "at": "0:02",
+      "text": "Describe a workshop table with fir, dried orange slices and a willow ring."
     },
     {
-      "at": "0:16",
-      "text": "For a new image, describe what you need in the side panel. The result goes into the same folder."
+      "at": "0:09",
+      "text": "Choose Generate image. We’ve skipped the wait."
     },
     {
-      "at": "0:24",
-      "text": "Choose a name for the copy. Existing pages can keep using the original photo."
+      "at": "0:13",
+      "text": "TYPO3 saves the result as a new file."
+    },
+    {
+      "at": "0:17",
+      "text": "Open it to check the light and composition."
+    },
+    {
+      "at": "0:21",
+      "text": "For a different background, start with a transparent wreath."
+    },
+    {
+      "at": "0:25",
+      "text": "Choose Save as copy and name the new version."
     },
     {
       "at": "0:30",
-      "text": "See Image Workbench in the lab."
+      "text": "Try ivory, then petrol. Watch the space between the branches."
+    },
+    {
+      "at": "0:34",
+      "text": "Save the copy. The original stays transparent."
+    },
+    {
+      "at": "0:39",
+      "text": "Here is the finished wreath on its new background."
     }
   ],
   "captions": {
@@ -47,14 +67,15 @@
     "burnedIn": false,
     "cueLines": [
       0,
-      0,
-      1,
       1,
       2,
-      2,
       3,
-      3,
-      4
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
     ],
     "languages": [
       "en",
@@ -64,21 +85,22 @@
     ]
   },
   "bytes": {
-    "mp4": 1978785,
-    "poster": 66616,
-    "vtt": 727,
+    "mp4": 16052711,
+    "poster": 149448,
+    "vtt": 815,
     "captionTracks": {
-      "en": 727,
-      "de": 770,
-      "hu": 787,
-      "zh": 559
+      "en": 815,
+      "de": 941,
+      "hu": 938,
+      "zh": 829
     }
   },
-  "generator": "packages/site_package/Build/Film/render-films.mjs",
+  "generator": "TYPO3 editor recording, Winter edition",
   "captionTracks": {
-    "en": "image-workbench-fb7b6f64.en.vtt",
-    "de": "image-workbench-fb7b6f64.de.vtt",
-    "hu": "image-workbench-fb7b6f64.hu.vtt",
-    "zh": "image-workbench-fb7b6f64.zh.vtt"
-  }
+    "en": "image-workbench-a5e7bb34.en.vtt",
+    "de": "image-workbench-a5e7bb34.de.vtt",
+    "hu": "image-workbench-a5e7bb34.hu.vtt",
+    "zh": "image-workbench-a5e7bb34.zh.vtt"
+  },
+  "source": "recording"
 }

@@ -473,6 +473,13 @@ try {
     for (const id of process.argv.includes('--list') ? [] : ids) {
         const spec = films[id];
         if (!spec) throw new Error(`No film ${id}`);
+        // A bulk render can recreate scripted tours only. Keep real editor recordings intact.
+        const manifestPath = join(TARGET, id, 'film.json');
+        if (which === 'all' && existsSync(manifestPath)
+            && JSON.parse(readFileSync(manifestPath, 'utf8')).source === 'recording') {
+            console.log(`${id}: keeping the recorded walkthrough`);
+            continue;
+        }
         let { page, duration } = await open(browser, id);
         const timeline = await page.evaluate(() => window.TIMELINE);
         if (timeline.design && !argument('stills') && !argument('range')) {

@@ -2017,7 +2017,7 @@
                             "items": [
                                 {
                                     "question": "Does Powermail run on TYPO3 v14?",
-                                    "answer": "Yes. The lab runs in2code's TYPO3 v14 releases, Powermail 14.3 and Powermail Conditions 14.0, on TYPO3 14.3 and PHP 8.5. They come from in2code's Early Access Packagist, which needs a token from in2code. The lab applies four small patches, kept in its repository under <a href=\"https://github.com/dirnbauer/webconsulting-typo3-lab/tree/main/patches\">patches/</a>: one lets Powermail accept the default-language form of a translated plugin, three add to Powermail Conditions an event for rule operators of other extensions, a site set with the prerender flag, and a frontend that waits for the condition endpoint."
+                                    "answer": "Yes, through a maintained fork.</p><p>This lab uses in2code’s official TYPO3 v14 releases of Powermail and Powermail Conditions. Its <a href=\"https://www.in2code.de/agentur/typo3-extensions/early-access-programm/\">Early Access Programme</a> offers private GitHub access or a private Packagist repository with a token."
                                 },
                                 {
                                     "question": "Do we need Friendly Captcha keys for testing?",
@@ -2025,7 +2025,7 @@
                                 },
                                 {
                                     "question": "What does it cost?",
-                                    "answer": "Powermail, the forks and the Desiderio templates are free under GPL-2.0-or-later. Friendly Captcha is an external service with its own terms."
+                                    "answer": "Early Access costs €389 for sponsors or €189 for freelancers, paid once. Existing customers pay €349 or €179 respectively. Private Packagist access costs an extra €15 through 31 March 2027. All prices exclude VAT. The Desiderio templates are free. Friendly Captcha has its own pricing."
                                 },
                                 {
                                     "question": "Where do submissions go?",
