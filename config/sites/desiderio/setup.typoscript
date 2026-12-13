@@ -1,27 +1,6 @@
-# Keep Skillflow's index, query and keyboard navigation. Use Desiderio's Solr
-# controls and card layout only for the public skill finder.
+# Use Skillflow's own template, search behaviour and catalogue configuration.
 [traverse(page, "uid") == 1030]
-plugin.tx_solr.view.templateRootPaths.310 = EXT:site_package/Resources/Private/Solr/Templates/
-plugin.tx_solr.search {
-    results.resultsPerPage = 12
-    results.resultsPerPageSwitchOptions = 12, 24, 48, 100
-    frequentSearches = 1
-    frequentSearches.limit = 4
-    faceting.facets {
-        source {
-            label = TEXT
-            label.data = LLL:EXT:skillflow/Resources/Private/Language/search.xlf:detail.fact.source
-            field = sourceTitle_stringS
-            operator = OR
-            keepAllOptionsOnSelection = 1
-        }
-        tools {
-            label = TEXT
-            label.data = LLL:EXT:skillflow/Resources/Private/Language/search.xlf:detail.fact.tools
-            field = allowedTools_stringM
-            operator = OR
-            keepAllOptionsOnSelection = 1
-        }
-    }
-}
+page.includeCSS.skillFinder = EXT:site_package/Resources/Public/Css/skill-finder.css
+page.includeJSFooter.skillFinder = EXT:site_package/Resources/Public/JavaScript/skill-finder.js
+page.includeJSFooter.skillFinder.defer = 1
 [END]

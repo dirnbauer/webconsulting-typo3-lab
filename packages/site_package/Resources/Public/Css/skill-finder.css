@@ -1,57 +1,92 @@
-/* The form stays mounted as Skillflow swaps the filters, sort and results. */
-.lab-finder .lab-finder__region { display: contents; }
-.lab-finder .d-solr-create__grid {
-    grid-template-columns: minmax(0, 1fr) auto;
-    grid-template-rows: auto auto auto 1fr;
-    gap: 1rem .75rem;
-    align-items: center;
+/* The form spans the page. Only the replaceable results region splits. */
+.sf-site .sf-search__region {
+    align-items: start;
+    grid-template-columns: minmax(0, 1fr);
 }
-.lab-finder__form { grid-area: 1 / 1; min-width: 0; }
-.lab-finder .d-solr-search__sort { grid-area: 1 / 2; }
-.lab-finder .d-solr-create__sidebar { grid-area: 3 / 1 / auto / -1; align-self: start; }
-.lab-finder__results { grid-area: 4 / 1 / auto / -1; align-self: start; }
-.lab-finder .d-solr-result-card__title { overflow-wrap: anywhere; min-width: 0; }
-.lab-finder .d-solr-result-card__content { max-width: 82ch; overflow-wrap: anywhere; }
-.lab-finder .d-solr-create__sidebar summary { cursor: pointer; font-size: .875rem; font-weight: 600; }
-.lab-finder .d-solr-create__sidebar details[open] summary { margin-bottom: 1rem; }
-.lab-finder [aria-busy="true"] .d-solr-results-list { opacity: .6; }
-.lab-finder .d-solr-command__submit { white-space: nowrap; }
-@media (min-width: 900px) {
-    .lab-finder .d-solr-create__grid:not(.d-solr-create__grid--single) {
-        grid-template-rows: auto 1fr;
-        grid-template-columns: minmax(13rem, 15rem) minmax(0, 1fr) auto;
-        align-items: center;
+.sf-site .sf-search__main,
+.sf-site .sf-search__aside {
+    display: grid;
+    gap: .875rem;
+    grid-template-columns: minmax(0, 1fr);
+    min-width: 0;
+}
+.sf-site .sf-search__aside {
+    padding: .875rem;
+    border: 1px solid var(--sf-border);
+    border-radius: calc(var(--sf-radius) * 1.5);
+    background: var(--sf-card);
+}
+.sf-search__aside .sf-filters {
+    grid-row: 1;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: .375rem;
+}
+.sf-search__aside .sf-filter__button {
+    width: 100%;
+    min-height: 2.625rem;
+}
+.sf-search__aside .sf-filter__chevron { margin-inline-start: auto; }
+.sf-search__aside .sf-filter__panel {
+    position: static;
+    width: 100%;
+    min-width: 0;
+    max-width: none;
+    box-shadow: none;
+    border: 0;
+}
+.sf-search__aside .sf-option__label { overflow-wrap: anywhere; }
+.sf-search__aside .sf-topics .sf-topics__list {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: .25rem;
+    padding: .875rem 0 0;
+    margin: 0;
+    border-top: 1px solid var(--sf-border);
+    overflow: visible;
+}
+.sf-search__aside .sf-chip {
+    width: 100%;
+    justify-content: space-between;
+    white-space: normal;
+    overflow-wrap: anywhere;
+    border-radius: var(--sf-radius);
+    padding: .5rem .75rem;
+}
+.sf-site .sf-finder-toggle { display: none; }
+@media (min-width: 60rem) {
+    .sf-site .sf-search__region:has(.sf-search__aside > *) {
+        grid-template-columns: clamp(16rem, 24%, 20rem) minmax(0, 1fr);
+        gap: 1.5rem;
     }
-    .lab-finder__form { grid-column: 2; margin-inline-start: .5rem; }
-    .lab-finder .d-solr-search__sort { grid-column: 3; }
-    .lab-finder__results { grid-area: 2 / 2 / auto / -1; margin-inline-start: .5rem; }
-    .lab-finder .d-solr-create__sidebar {
-        grid-area: 1 / 1 / 3 / 2;
+    .sf-site .sf-search__aside {
+        position: sticky;
+        top: 5rem;
         max-height: calc(100dvh - 6rem);
         overflow: auto;
     }
 }
-.lab-finder__toggle { display: none; }
-@media (max-width: 899px) {
-    .lab-finder .d-solr-create__grid { row-gap: .75rem; }
-    .lab-finder__form { grid-column: 1 / -1; }
-    .lab-finder .d-solr-search__sort { grid-row: 2; }
-    .lab-finder__toggle:not([hidden]) {
-        grid-area: 2 / 1;
+@media (max-width: 59.999rem) {
+    .sf-site .sf-finder-toggle {
         display: inline-flex;
-        align-items: center;
         justify-self: start;
-        gap: .5rem;
-        padding: .5rem 1rem;
-        background: var(--secondary);
-        color: var(--secondary-foreground);
-        border-radius: var(--radius);
-        font-weight: 500;
-        font-size: .875rem;
-        min-height: 2.5rem;
+        min-height: 2.75rem;
     }
-    .lab-finder__toggle[aria-expanded="true"] svg { transform: rotate(180deg); }
-    .lab-finder__toggle:not([hidden])[aria-expanded="false"] ~ .lab-finder__region aside { display: none; }
+    .sf-finder-toggle::after { content: '+'; }
+    .sf-finder-toggle[aria-expanded="true"]::after { content: '−'; }
+    .sf-site .sf-finder-toggle[aria-expanded="false"] ~ .sf-search__region .sf-search__aside { display: none; }
+    .sf-search__aside .sf-chip, .sf-search__aside .sf-option, .sf-search__aside .sf-filter__button { min-height: 2.75rem; }
 }
-.lab-finder #tx-solr-sorting .d-menu-popover { left: auto; right: 0; }
-.lab-finder .d-solr-result-card__title a:focus-visible { outline: 2px solid var(--ring); outline-offset: 3px; }
+.sf-site .sf-search__aside:not(:has(> *)),
+.sf-site .sf-finder-toggle:not(:has(~ .sf-search__region .sf-search__aside > *)) { display: none; }
+/* Keep the end-aligned sort menu on screen when the client picker wraps. */
+.sf-site .sf-toolbar__end { min-width: 0; max-width: 100%; }
+.sf-site .sf-sort { margin-inline-start: auto; max-width: 100%; }
+.sf-site .sf-agent { flex-wrap: wrap; }
+@media (max-width: 59.999rem) {
+    .sf-site .sf-search__aside {
+        max-height: 55dvh;
+        overflow: auto;
+    }
+    .sf-site .sf-finder-toggle ~ .sf-search__region .sf-filters__label { display: none; }
+}
