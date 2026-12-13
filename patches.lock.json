@@ -1,6 +1,18 @@
 {
-    "_hash": "2026d1f2296e7746d08658a96efc36804266c7caba8c023ff35c83aa17927e24",
+    "_hash": "352b64aaab7dc482969a87c98015a4c77265a58345af333d52ea7d3b592079ac",
     "patches": {
+        "webconsulting/docx-editor": [
+            {
+                "package": "webconsulting/docx-editor",
+                "description": "Respect TYPO3 file mounts and the boolean FAL permission result for editors",
+                "url": "patches/webconsulting-docx-editor-file-permissions.patch",
+                "sha256": "025f8bfdbfc62aa966e569b32c144fdeef8a8990919abfa54e4784c2961a6989",
+                "depth": 1,
+                "extra": {
+                    "provenance": "root"
+                }
+            }
+        ],
         "in2code/powermail": [
             {
                 "package": "in2code/powermail",

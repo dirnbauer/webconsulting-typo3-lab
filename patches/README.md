@@ -10,12 +10,13 @@ and reinstall the affected dependency instead.
 
 ## Active patches
 
-Six patches, each decided by test on 2026-12-04 (the in2code ones again
-after the Powermail 14.3.0 update): each still applies, and the behaviour it
-fixes still fails without it.
+The six earlier fixes were checked on 2026-12-04 and again for the Powermail 14.3.0 update.
+The lab supplies the Powermail Conditions event patch at the root. Composer ignores the duplicate
+declaration from webcon-jev because its relative path only exists inside that extension.
 
 | Package | Purpose |
 | --- | --- |
+| `webconsulting/docx-editor` (2.5.4) | Check TYPO3 file permissions and mount boundaries for non-admin editors. Fail closed if FAL permission checks are inactive. Listen for folder selections on the Save As modal, which lives outside the module frame. Verified on 2026-12-13 with a restricted workspace editor. |
 | `in2code/powermail` (14.3.0) | A translated plugin accepts the translated form it names (`translated-plugin-form`, from our former fork). 14.3.0 still compares the submitted form uid with the plugin's form uids one to one (`FormController::formParamsDoNotMatch()`); without the patch every DE/ZH/HU submission of the contact form answers 200 and saves nothing (checked on a clean 14.3.0). Rebased onto 14.3.0: only the context of the `use` block moved. |
 | `in2code/powermail_cond` (14.0.1) | Three behaviours from our former fork: the `EvaluateRuleEvent` rule-operator seam that webcon_jev's six operators (100–105) use, the `in2code/powermail-cond` site set with the `prerender` flag Desiderio's form template reads, and the frontend that waits for a pending condition request and dispatches `powermailcond:processed`. |
 | `netresearch/nr-vault` (1.13.0) | Report a secret that is absent after a later successful delete as a warning, not as lost data (`inventory-lifecycle`). Upstream has not touched `InventoryConsistencyCheck.php` since 1.10.0; without the patch `vault:doctor` counts all six absent secrets of this lab as one critical finding, with it five are warnings and one stays critical. |

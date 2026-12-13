@@ -242,7 +242,13 @@
 	},
 	"extra": {
 		"composer-exit-on-patch-failure": true,
+		"composer-patches": {
+			"ignore-dependency-patches": ["webconsulting/webcon-jev"]
+		},
 		"patches": {
+			"webconsulting/docx-editor": {
+				"Respect TYPO3 file mounts and the boolean FAL permission result for editors": "patches/webconsulting-docx-editor-file-permissions.patch"
+			},
 			"in2code/powermail": {
 				"Accept the default-language form of a translated plugin": "patches/in2code-powermail-translated-plugin-form.patch"
 			},
