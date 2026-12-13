@@ -25,11 +25,11 @@ export function tour(id, title, audience, promise, first, steps, close) {
         id, name, newFilm: !source, page: source ? source.page : 505, slug: source?.slug ?? '/', url: page,
         placements: source?.placements, accent: source?.accent ?? '#66c4e1',
         palette: source?.palette ?? ['#155d73', '#1b7a95', '#0f4555'], music: 'calm',
-        ...(id === 'home' ? { maxSeconds: 75 } : {}),
+        ...(id === 'home' ? { maxSeconds: 90 } : {}),
         title, audience, opening: { picture: { image: picture(first), evidence: 'visual', url: page }, say: promise },
         beats: steps.map(([key, ask, head, say, x, y]) => ({
-            chapter: head, ask, say, ...(id === 'home' ? { voiceAt: 'ask' } : {}),
-            answer: { ...(typeof key === 'object' ? key : detail(picture(key), x, y)), label: { head }, title: head },
+            chapter: head, ask, say, ...(id === 'home' && !Array.isArray(key) ? { voiceAt: 'ask' } : {}),
+            answer: Array.isArray(key) ? key : { ...(typeof key === 'object' ? key : detail(picture(key), x, y)), label: { head }, title: head },
         })),
         close: { line: id === 'home' ? 'Thank you, TYPO3 community!' : page, address: id === 'home' ? page : 'webconsulting.at', promptSign: false, say: close },
     });
@@ -37,17 +37,29 @@ export function tour(id, title, audience, promise, first, steps, close) {
 const example = key => ({ image: capture('home-' + key), textPx: 32, focus: 'top', darkExample: true });
 const answer = (id, index) => editorial[id].scenes[index].answer;
 
+const screen = (image, head) => ({ image, focus: 'top', evidence: 'visual', ...(head ? { label: { head }, title: head } : {}) });
+const backend = (file, head) => screen('vendor/webconsulting/desiderio/Resources/Public/Styleguide/Backend/' + file + '.webp', head);
+
 export default Object.fromEntries([
     tour('home', 'TYPO3 the way we always wanted it - Desiderio', 'For editors and developers.',
         { show: 'Hundreds of pages, multiple sites, many languages? That’s when we choose TYPO3 with Desiderio.', say: 'Hundreds of pages, multiple sites, many languages? That’s when we choose typo three with Deh sideh rio.' }, 'home', [
-            [{ image: capture('create'), crop: [0, 0.235, 1, 0.595], focus: 'right', evidence: 'visual' }, 'Where do I start?', 'One theme for 244 content elements', { show: 'Start with shadcn/ui Create. Style all 244 elements.', say: 'Start with Shad C N, U I Create. Style all two hundred and forty four elements.' }],
-            [example('install'), 'Why a PHP CMS?', 'PHP and MySQL · No Node.js build', { show: 'Decades of work on one PHP CMS. Just install Desiderio with Composer.', say: 'Decades of work on one P H P C M S. Just install Deh sideh rio with Composer.' }],
-            [example('block'), 'Where does the text come from?', 'Content Blocks · config.yaml', { show: 'With Content Blocks, one YAML file defines the fields. Here an editor enters “Summer hours”. Thanks, Nikita Hovratov.', say: 'With Content Blocks, one yamul file defines the fields. Here an editor enters summer hours. Thanks, Nikita Hovratov.' }],
-            [example('fluid'), 'How do I style that text?', 'Fluid · One badge, two variants', 'Pass the message and a variant to a Fluid component. No JavaScript component needed. Thanks, Simon Praetorius.'],
-            [example('http'), 'Where does it render?', 'HTTP request → HTML response', 'The browser requests a page. PHP renders the components and returns finished HTML.'],
-            [answer('docx-editor', 3), 'What changed in Word?', 'Compare the two versions', 'Import Word edits and compare paragraphs.'],
-            [answer('easy-workspace', 2), 'Can a draft stay private?', 'Publish only the changes you select', 'Keep drafts private in Easy Workspace.'],
-            [{...answer('powermail', 1), focus: 'top'}, 'Which extensions do we use?', 'Editors build it in Powermail Studio', 'We use Powermail, Georg Ringer’s News and many Lufox extensions.'],
+            [screen(shots('innesto')[0].image), 'Need another content element?', 'Innesto · From component to content', 'Innesto turns a shadcn component into a content element editors can reuse.'],
+            [{ image: capture('create'), crop: [0, 0.235, 1, 0.595], focus: 'right', evidence: 'visual' }, 'Where does the design start?', 'One theme for 244 content elements', { show: 'Start in shadcn/ui Create. Style all 244 content elements.', say: 'Start in Shad C N, U I Create. Style all two hundred and forty four content elements.' }],
+            [[
+                screen('vendor/webconsulting/webcon-templates/Resources/Private/Fixtures/Overview/templates-contact-sheet-b7e184bb.webp', '10 website templates'),
+                screen(shots('astryx')[0].image, 'Astryx · Themes by section'),
+            ], 'Can a section look different?', 'Templates and Astryx', 'Choose from ten website templates. With Astryx, give one section its own theme.'],
+            [backend('feature-visual-editor-element-library-e630cce5'), 'How do I add content?', 'Visual Editor Enhancements · Element Library', 'In the Visual Editor, pick a layout from the Element Library.'],
+            [[
+                screen(shots('records-list')[3].image, 'Records List Types · Cards'),
+                screen(shots('records-list')[1].image, 'Records List Types · Compact'),
+                backend('feature-records-list-canvas-60f3efc5', 'Records List Types · Canvas'),
+            ], 'How do I browse records?', 'Records List Types', 'Records List Types gives you cards for pictures, a compact list for scanning, and a canvas for connections.'],
+            [screen(capture('home-skills')), 'What can my agent help with?', 'Skillflow · Browse TYPO3 skills', 'Browse the skills list to find a task for your agent.'],
+            [example('install'), 'Why a PHP CMS?', 'PHP and MySQL · No Node.js build', 'Decades of refinement. Install Desiderio with Composer.'],
+            [example('block'), 'Where does the text come from?', 'Content Blocks · config.yaml', { show: 'One YAML file defines the Content Block fields. Thanks, Nikita Hovratov.', say: 'One yamul file defines the Content Block fields. Thanks, Nikita Hovratov.' }],
+            [example('fluid'), 'How do I style that text?', 'Fluid · One badge, two variants', 'Pass text and a variant to a Fluid component. No JavaScript required. Thanks, Simon Praetorius.'],
+            [example('http'), 'Where does it render?', 'HTTP request → HTML response', 'The browser requests a page. PHP returns finished HTML.'],
             [example('cache'), 'What happens when visitors arrive together?', 'StaticFileCache · More pages per second', { show: 'StaticFileCache serves more pages per second under load. In a separate test, our homepage responded about 300 times faster. Thanks, Tim Lochmüller.', say: 'Static File Cache serves more pages per second under load. In a separate test, our home page responded about three hundred times faster. Thanks, Tim Loch Müller.' }],
         ], 'Thank you to everyone who makes TYPO3 possible.'),
     tour('how-we-earn', 'Free software, paid support', 'For agencies building sites with Desiderio.',

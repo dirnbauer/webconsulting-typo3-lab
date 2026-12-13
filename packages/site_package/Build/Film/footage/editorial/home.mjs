@@ -1,6 +1,6 @@
 /** Code examples and local ApacheBench results for the Desiderio overview. */
 import { join } from 'node:path';
-import { chromium, visitor, open, shoot, shotsDir, sleep } from '../_tools/hub-capture.mjs';
+import { chromium, visitor, open, scrollTo, shoot, shotsDir, sleep } from '../_tools/hub-capture.mjs';
 
 const dir = shotsDir('editorial');
 const browser = await chromium.launch();
@@ -10,6 +10,10 @@ try {
     await open(home, '/', { scroll: false });
     await sleep(1200);
     await shoot(home, join(dir, 'home.png'));
+    const skills = await context.newPage();
+    await open(skills, '/ai/agentic-skills/find/');
+    await scrollTo(skills, 'input[data-skillflow-search-input]', 78);
+    await shoot(skills, join(dir, 'home-skills.png'));
     const page = await browser.newPage({ viewport: { width: 1728, height: 843 } });
     // Keep the same field, parameter and response throughout the walkthrough.
     const badge = variant => `<span class="${variant}">Summer hours</span>`;

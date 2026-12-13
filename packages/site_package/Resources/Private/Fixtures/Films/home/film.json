@@ -10,15 +10,15 @@
   "title": "TYPO3 Lab: overview film",
   "header": "TYPO3 Lab",
   "description": "<p>Hundreds of pages across several sites and languages? That’s where we use Desiderio. TYPO3 has been refining the same idea for decades. The browser asks for a page and PHP sends back HTML.</p><p>Editors enter content in fields defined by <a href=\"https://github.com/dirnbauer/desiderio/tree/main/ContentBlocks/ContentElements\">Content Blocks</a>. Our <a href=\"https://github.com/dirnbauer/desiderio/tree/main/Resources/Private/Components\">Fluid components</a> render on the server. You never have to decide which part of a component runs in the browser.</p><p>When visitors arrive together, StaticFileCache serves the saved HTML without running PHP for each request. With ten parallel connections, our local test served 12,972 copies of the homepage per second, compared with 65 through uncached PHP. That’s about 200 times the throughput. The 300× figure in the film refers to response time in a separate test with one connection.</p><p>Theo makes a similar case for keeping internal tools simple with Rails in <a href=\"https://www.youtube.com/watch?v=oPZLPUtmROo&amp;t=2090s\" lang=\"en\">Did AI Kill React Native? (34:50)</a>.</p>",
-  "mp4": "home-41882ad2.mp4",
-  "poster": "home-poster-41882ad2.webp",
-  "vtt": "home-41882ad2.en.vtt",
-  "duration": 72.947,
+  "mp4": "home-7d0277a4.mp4",
+  "poster": "home-poster-0543bddd.webp",
+  "vtt": "home-7d0277a4.en.vtt",
+  "duration": 83.163,
   "width": 1920,
   "height": 1080,
   "fps": 30,
   "sound": true,
-  "alt": "Overview film, 73 seconds: TYPO3 Lab. For editors and developers. Narrated, with selectable captions.",
+  "alt": "Overview film, 83 seconds: TYPO3 Lab. For editors and developers. Narrated, with selectable captions.",
   "transcript": [
     {
       "at": "0:00",
@@ -26,42 +26,50 @@
     },
     {
       "at": "0:08",
-      "text": "Start with shadcn/ui Create. Style all 244 elements."
+      "text": "Innesto turns a shadcn component into a content element editors can reuse."
     },
     {
       "at": "0:14",
-      "text": "Decades of work on one PHP CMS. Just install Desiderio with Composer."
+      "text": "Start in shadcn/ui Create. Style all 244 content elements."
     },
     {
-      "at": "0:21",
-      "text": "With Content Blocks, one YAML file defines the fields. Here an editor enters “Summer hours”. Thanks, Nikita Hovratov."
+      "at": "0:22",
+      "text": "Choose from ten website templates. With Astryx, give one section its own theme."
     },
     {
-      "at": "0:30",
-      "text": "Pass the message and a variant to a Fluid component. No JavaScript component needed. Thanks, Simon Praetorius."
+      "at": "0:28",
+      "text": "In the Visual Editor, pick a layout from the Element Library."
     },
     {
-      "at": "0:38",
-      "text": "The browser requests a page. PHP renders the components and returns finished HTML."
+      "at": "0:33",
+      "text": "Records List Types gives you cards for pictures, a compact list for scanning, and a canvas for connections."
     },
     {
-      "at": "0:45",
-      "text": "Import Word edits and compare paragraphs."
+      "at": "0:40",
+      "text": "Browse the skills list to find a task for your agent."
+    },
+    {
+      "at": "0:44",
+      "text": "Decades of refinement. Install Desiderio with Composer."
     },
     {
       "at": "0:49",
-      "text": "Keep drafts private in Easy Workspace."
+      "text": "One YAML file defines the Content Block fields. Thanks, Nikita Hovratov."
     },
     {
-      "at": "0:53",
-      "text": "We use Powermail, Georg Ringer’s News and many Lufox extensions."
+      "at": "0:55",
+      "text": "Pass text and a variant to a Fluid component. No JavaScript required. Thanks, Simon Praetorius."
     },
     {
-      "at": "0:58",
+      "at": "1:03",
+      "text": "The browser requests a page. PHP returns finished HTML."
+    },
+    {
+      "at": "1:08",
       "text": "StaticFileCache serves more pages per second under load. In a separate test, our homepage responded about 300 times faster. Thanks, Tim Lochmüller."
     },
     {
-      "at": "1:09",
+      "at": "1:19",
       "text": "Thank you to everyone who makes TYPO3 possible."
     }
   ],
@@ -74,20 +82,22 @@
       0,
       1,
       2,
-      2,
       3,
       3,
-      4,
       4,
       5,
       5,
       6,
       7,
       8,
+      8,
       9,
       9,
-      9,
-      10
+      10,
+      11,
+      11,
+      11,
+      12
     ],
     "languages": [
       "en",
@@ -97,21 +107,21 @@
     ]
   },
   "bytes": {
-    "mp4": 3492461,
-    "poster": 26664,
-    "vtt": 1524,
+    "mp4": 5427633,
+    "poster": 20342,
+    "vtt": 1724,
     "captionTracks": {
-      "en": 1524,
-      "de": 1663,
-      "hu": 1716,
-      "zh": 1400
+      "en": 1724,
+      "de": 1898,
+      "hu": 1887,
+      "zh": 1571
     }
   },
   "generator": "packages/site_package/Build/Film/render-films.mjs",
   "captionTracks": {
-    "en": "home-41882ad2.en.vtt",
-    "de": "home-41882ad2.de.vtt",
-    "hu": "home-41882ad2.hu.vtt",
-    "zh": "home-41882ad2.zh.vtt"
+    "en": "home-7d0277a4.en.vtt",
+    "de": "home-7d0277a4.de.vtt",
+    "hu": "home-7d0277a4.hu.vtt",
+    "zh": "home-7d0277a4.zh.vtt"
   }
 }

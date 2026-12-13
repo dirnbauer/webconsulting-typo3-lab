@@ -57,6 +57,7 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 import { CACHE, FILM, LAB, argument, chromium, internal } from './lib/capture.mjs';
 import { films as registry } from './films/index.mjs';
 import { remakes } from './films/remake/index.mjs';
+import { poster as renderPoster } from './lib/poster.mjs';
 import { header } from './lib/timeline.mjs';
 import { CLOSE, soundProblems, verdict } from './lib/design.mjs';
 import { mixDesign, trailingSilence } from './lib/sound.mjs';
@@ -543,8 +544,7 @@ try {
             const mp4 = join(OUT, `${id}.mp4`);
             await ffmpeg(['-i', join(target, current), '-map', '0:v', '-c:v', 'copy', '-an', mp4]);
             const poster = join(OUT, `${id}-poster.png`);
-            await page.evaluate((time) => window.seek(time), await page.evaluate(() => window.POSTER_AT));
-            await page.screenshot({ path: poster });
+            writeFileSync(poster, await renderPoster(page, id, header(spec, duration)));
             await finish(id, spec, mp4, poster, timeline);
         } else {
             console.log(`${id}: ${(duration / 1000).toFixed(1)} s, ${timeline.lines.length} lines`);
@@ -554,8 +554,7 @@ try {
             await Promise.all(pages.slice(1).map((p) => p.close()));
             const mp4 = join(OUT, `${id}.mp4`);
             const poster = join(OUT, `${id}-poster.png`);
-            await page.evaluate((time) => window.seek(time), await page.evaluate(() => window.POSTER_AT));
-            await page.screenshot({ path: poster });
+            writeFileSync(poster, await renderPoster(page, id, header(spec, duration)));
             await finishEncoding();
             encoding = (async () => {
                 await ffmpeg(webArgs({ input: master, crf: CRF, output: mp4 }));

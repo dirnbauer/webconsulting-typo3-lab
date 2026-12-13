@@ -343,10 +343,21 @@ Run the full localization pass after any individual re-render. A partial pass wi
 by id, then translate the affected pages and flush page caches. The home film replaces the
 previous showcase video on the lab root. The old records remain hidden for rollback.
 
+### Film posters
+
+The renderer uses the webconsulting OG layout from `lib/poster.mjs` with
+the local wordmark and Hanken Grotesk. Run `node posters.mjs` to refresh
+all posters after localization, including nested and portrait films.
+This pass hashes the WebP independently of the MP4. It leaves sound,
+timing, subtitles and transcripts unchanged. Check the planned changes
+with `ddev typo3 sitepackage:films:seed --pictures-only --dry-run` before
+using `--pictures-only`. That option also replaces changed MP4 references,
+so seed any new cuts with their captions and transcript first.
+
 ### Desiderio home cut
 
 Run `node footage/editorial/home.mjs` with the updated lab homepage in DDEV to
-capture the opening and the five developer examples. The Badge is
+capture the opening, the skills list and the five developer examples. The Badge is
 `Resources/Private/Components/Atom/Badge` in Desiderio. The note is a minimal
 Content Blocks example. The variant and message values demonstrate how data
 passes into Fluid.
