@@ -31,7 +31,18 @@ export function tour(id, title, audience, promise, first, steps, close) {
             chapter: head, ask, say, ...(id === 'home' && !Array.isArray(key) ? { voiceAt: 'ask' } : {}),
             answer: Array.isArray(key) ? key : { ...(typeof key === 'object' ? key : detail(picture(key), x, y)), label: { head }, title: head },
         })),
-        close: { line: id === 'home' ? 'Thank you, TYPO3 community!' : page, address: id === 'home' ? page : 'webconsulting.at', promptSign: false, say: close },
+        close: {
+            line: id === 'home' ? 'Thank you, TYPO3 community!' : page,
+            address: id === 'home' ? page : 'webconsulting.at', promptSign: false, say: close,
+            ...(id === 'home' ? { mentions: [
+                ['News', 'Georg Ringer'],
+                ['Lufox', 'Sebastian Mendel'],
+                ['Visual Editor', 'Matthias “Kanti” Vogel'],
+                ['Content Blocks', 'Nikita Hovratov'],
+                ['Fluid components', 'Simon Praetorius'],
+                ['StaticFileCache', 'Tim Lochmüller'],
+            ] } : {}),
+        },
     });
 }
 const example = (key, head, cue) => ({ ...screen(capture('home-' + key), head), textPx: 32, darkExample: true, cue });
@@ -56,9 +67,9 @@ export default Object.fromEntries([
             ], 'How do I browse records?', 'Records List Types', 'Records List Types gives you cards for pictures, a compact list for scanning, and a canvas for connections.'],
             [screen(capture('home-skills')), 'What can my agent help with?', 'Skillflow · Browse TYPO3 skills', 'Browse the skills list to find a task for your agent.'],
             [[
-                example('block', 'Content Blocks · Nikita Hovratov'),
-                example('fluid', 'Fluid components · Simon Praetorius', 'Fluid'),
-                example('cache', 'StaticFileCache · Tim Lochmüller', 'Static'),
+                example('block', 'Content Blocks · config.yaml'),
+                example('fluid', 'Fluid components · Badge variants', 'Fluid'),
+                example('cache', 'StaticFileCache · Pages per second', 'Static'),
             ], 'How does a field become a page?', 'From field to cached HTML', {
                 show: 'Content Blocks defines the fields. Fluid components turn their values into HTML on the server. StaticFileCache served about 200 times as many pages per second in our local load test.',
                 say: 'Content Blocks defines the fields. Fluid components turn their values into H T M L on the server. Static File Cache served about two hundred times as many pages per second in our local load test.',
