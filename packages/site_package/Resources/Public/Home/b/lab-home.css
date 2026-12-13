@@ -45,7 +45,6 @@ html[data-lab-home="b"] {
 html[data-lab-home="b"] body {
     --lsb-r: calc(var(--radius, 0.625rem) * 2.4);
     --lsb-desk: color-mix(in oklch, var(--muted) 62%, var(--background));
-    --lsb-dot: color-mix(in oklch, var(--foreground) 9%, transparent);
     --lsb-edge: var(--border);
     --lsb-shadow: color-mix(in oklch, var(--foreground) 16%, transparent);
     --lsb-shadow-near: color-mix(in oklch, var(--foreground) 7%, transparent);
@@ -58,7 +57,6 @@ html[data-lab-home="b"] body {
 
 html.dark[data-lab-home="b"] body {
     --lsb-desk: color-mix(in oklch, var(--background) 62%, #000);
-    --lsb-dot: color-mix(in oklch, var(--foreground) 7%, transparent);
     --lsb-shadow: color-mix(in oklch, #000 70%, transparent);
     --lsb-shadow-near: color-mix(in oklch, #000 40%, transparent);
     --lsb-lit: color-mix(in oklch, var(--foreground) 7%, transparent);
@@ -76,19 +74,6 @@ html[data-lab-home="b"] .desiderio-main > .desiderio-corporate-start {
     position: relative;
     counter-reset: lsb;
     padding-block-end: clamp(1.5rem, 4vw, 3.5rem);
-}
-
-/* A faint dot grid, like a canvas; it fades out under the opening copy. */
-html[data-lab-home="b"] .desiderio-main > .desiderio-corporate-start::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    z-index: -1;
-    pointer-events: none;
-    background-image: radial-gradient(circle at 1px 1px, var(--lsb-dot) 1px, transparent 1.6px);
-    background-size: 22px 22px;
-    -webkit-mask-image: linear-gradient(90deg, #000, transparent 22%, transparent 78%, #000);
-    mask-image: linear-gradient(90deg, #000, transparent 22%, transparent 78%, #000);
 }
 
 /* ------------------------------------------------------------------ */

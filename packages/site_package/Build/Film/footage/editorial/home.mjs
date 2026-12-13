@@ -10,6 +10,20 @@ try {
     await open(home, '/', { scroll: false });
     await sleep(1200);
     await shoot(home, join(dir, 'home.png'));
+    for (const [preset, slug] of [
+        ['aurora', 'content-editorial'],
+        ['ember', 'features-benefits'],
+        ['lagoon', 'hero-landing-intros'],
+    ]) {
+        const sample = await context.newPage();
+        await open(sample, '/content-types/' + slug + '/', { scroll: false });
+        await sleep(800);
+        if (await sample.locator('body').getAttribute('data-shadcn-preset') !== preset) {
+            throw new Error('Unexpected Desiderio preset on ' + slug);
+        }
+        await shoot(sample, join(dir, 'home-' + preset + '.png'));
+        await sample.close();
+    }
     const skills = await context.newPage();
     await open(skills, '/ai/agentic-skills/find/');
     await scrollTo(skills, 'input[data-skillflow-search-input]', 78);

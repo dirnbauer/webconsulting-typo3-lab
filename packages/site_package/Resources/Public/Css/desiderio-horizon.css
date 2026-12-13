@@ -1,17 +1,17 @@
-/* One hue from the active preset. Keep the centre quiet behind the headline. */
+/* A narrow rim of light under the header, fading before the first section.
+   One preset hue, with the brightest part away from the page title. */
 body[data-shadcn-preset] .desiderio-main::before {
     --horizon-ink: var(--chart-1, var(--primary));
-    --horizon-light: color-mix(in oklch, var(--horizon-ink) 72%, white);
-    height: clamp(16rem, 38vw, 36rem);
+    height: clamp(10rem, 19vw, 18rem);
     background:
-        radial-gradient(ellipse 52% 72% at 12% -12%, var(--horizon-ink), transparent 92%),
-        radial-gradient(ellipse 45% 58% at 82% 4%, var(--horizon-light), transparent 96%),
-        radial-gradient(ellipse 78% 30% at 50% -6%, var(--horizon-light), transparent);
-    opacity: 0.16;
+        radial-gradient(ellipse 24% 3px at 73% 0, var(--horizon-ink), transparent),
+        radial-gradient(ellipse 32% 36% at 73% -5%, var(--horizon-ink), transparent),
+        radial-gradient(ellipse 58% 100% at 73% -24%, color-mix(in oklch, var(--horizon-ink) 55%, transparent), transparent);
+    opacity: 0.085;
 }
 
 .dark body[data-shadcn-preset] .desiderio-main::before {
-    opacity: 0.1;
+    opacity: 0.075;
 }
 
 /* Default neutral and Rhea modern neutral stay on the plain page surface. */

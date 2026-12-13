@@ -97,8 +97,7 @@
     /*  1. Backdrops: stage light (::after) and the wall ground (::before) */
     /* ---------------------------------------------------------------- */
     /* Absolutely positioned on grid lines, so they take no grid cell.
-       Stage: a fine dot floor that fades out behind the headline and at the
-       foot of the stage, and one glow of the preset's primary behind the
+       The preset’s primary colour adds a soft glow behind the
        film (alpha from chroma, so the neutral b0 preset gets none). In dark
        mode a soft light falls from above (and follows a fine pointer, see
        stage-wall.js); in light mode the page is already the light. */
@@ -111,8 +110,7 @@
         z-index: -1;
         pointer-events: none;
         background:
-            radial-gradient(42% 30% at 50% 72%, oklch(from var(--primary) l c h / clamp(0, c * 0.9, 0.14)), transparent 70%),
-            radial-gradient(circle at 1px 1px, color-mix(in oklch, var(--foreground) 13%, transparent) 1px, transparent 1.6px) 0 0 / 22px 22px;
+            radial-gradient(42% 30% at 50% 72%, oklch(from var(--primary) l c h / clamp(0, c * 0.9, 0.14)), transparent 70%);
         -webkit-mask-image:
             radial-gradient(ellipse 62% 48% at 50% 26%, transparent 55%, #000 100%),
             linear-gradient(to bottom, #000 70%, transparent);
@@ -126,8 +124,7 @@
     :root.dark &::after {
         background:
             radial-gradient(ellipse 55% 60% at var(--sw-mx, 50%) var(--sw-my, 0%), color-mix(in oklch, var(--foreground) 7%, transparent), transparent 72%),
-            radial-gradient(42% 30% at 50% 72%, oklch(from var(--primary) l c h / clamp(0, c * 0.9, 0.14)), transparent 70%),
-            radial-gradient(circle at 1px 1px, color-mix(in oklch, var(--foreground) 16%, transparent) 1px, transparent 1.6px) 0 0 / 22px 22px;
+            radial-gradient(42% 30% at 50% 72%, oklch(from var(--primary) l c h / clamp(0, c * 0.9, 0.14)), transparent 70%);
         -webkit-mask-image: linear-gradient(to bottom, #000 70%, transparent);
         mask-image: linear-gradient(to bottom, #000 70%, transparent);
     }
