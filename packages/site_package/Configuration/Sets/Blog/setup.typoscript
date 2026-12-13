@@ -4,3 +4,8 @@
 # Blog classico), and paid text in a public full-text index would give it away.
 # Appended to the clause of the Solr defaults this set depends on.
 plugin.tx_solr.index.queue.pages.additionalWhereClause := appendString( AND tx_x402_paywall_enabled = 0)
+
+# Both blog roots already use the full blog name as their page title.
+[page["uid"] in [15, 69]]
+config.showWebsiteTitle = 0
+[END]

@@ -18,6 +18,7 @@ async function open(page, path = "/") {
 for (const path of ["/", "/de/", "/zh/", "/hu/"]) {
   test(`${path} is Stage and Wall in the English look`, async ({ page }) => {
     await open(page, path);
+    await expect(page).toHaveTitle(/^Desiderio \| .+/);
     await expect(page.locator(wall)).toHaveAttribute("data-sw-stage", "film");
     expect(await page.evaluate(() => document.body.dataset.shadcnPreset)).toBe("b0");
     await expect(page.locator("h1")).toHaveCount(1);
@@ -49,9 +50,42 @@ for (const width of [390, 820, 1440, 1920]) {
   });
 }
 
-test("desktop: tiles share rows and connectors dock under their tile", async ({ page }) => {
+test("the published sections occupy consecutive full-width rows below the film", async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 });
   await open(page);
+  const tiles = page.locator(`${wall} > [data-sw="tile"]`);
+  const rows = await tiles.evaluateAll(nodes => nodes.map(node => {
+    const box = node.getBoundingClientRect();
+    return { span: node.dataset.swSpan, row: Number(node.dataset.swRow), top: box.top, bottom: box.bottom };
+  }));
+  expect(rows.length).toBeGreaterThan(2);
+  for (const [index, row] of rows.entries()) {
+    expect(row.span).toBe("12");
+    expect(row.row).toBe(index + 4);
+    if (index) expect(row.top).toBeGreaterThanOrEqual(rows[index - 1].bottom - 1);
+  }
+});
+
+test("desktop layout fixture: tiles share rows and connectors dock under their tile", async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await open(page);
+  // The live editorial layout uses only full rows. Exercise the two-column
+  // plan from StageWallPlanTest against the same CSS and real CTA markup.
+  await page.locator(wall).evaluate(root => {
+    const tiles = root.querySelectorAll(".feature-cards[data-sw]");
+    const connectors = root.querySelectorAll(".cta-inline[data-sw]");
+    for (const [index, col, span, size] of [[0, "1", "7", "medium"], [1, "8", "5", "narrow"]]) {
+      const tile = tiles[index].cloneNode(true);
+      const connector = connectors[index].cloneNode(true);
+      for (const el of [tile, connector]) {
+        Object.assign(el.dataset, { swCol: col, swSpan: span, swSize: size });
+        el.querySelectorAll("[id]").forEach(node => node.removeAttribute("id"));
+      }
+      Object.assign(tile.dataset, { swRow: "20", swDock: "" });
+      Object.assign(connector.dataset, { sw: "connector", swRow: "21" });
+      root.append(tile, connector);
+    }
+  });
   const boxes = await page.evaluate((selector) => [...document.querySelectorAll(`${selector} > [data-sw]`)].map((el) => {
     const r = el.getBoundingClientRect();
     return { sw: el.dataset.sw, row: el.dataset.swRow, col: el.dataset.swCol, x: Math.round(r.left), y: Math.round(r.top + scrollY), w: Math.round(r.width), bottom: Math.round(r.bottom + scrollY) };
@@ -102,16 +136,31 @@ test("the tab order follows the page order", async ({ page }) => {
   expect(order).toEqual([...order].sort((a, b) => a - b));
 });
 
-test("the film plays, the gallery switches and its lightbox opens and closes", async ({ page }, testInfo) => {
+test("the film starts from its cover with keyboard focus and captions", async ({ page }) => {
   await open(page);
   const film = page.locator(`${wall} [data-sw="film"] video`);
+  const cover = page.locator(`${wall} [data-sw="film"] .lab-film-cover`);
   await expect(film).toHaveCount(1);
-  await expect(film).toHaveAttribute("controls", "");
-  if (testInfo.project.name === "chromium-desktop") {
-    // It starts muted once it is in view (Desiderio's data-d-autoplay).
-    await film.scrollIntoViewIfNeeded();
-    await expect.poll(() => film.evaluate((video) => video.currentTime), { timeout: 15_000 }).toBeGreaterThan(0);
-  }
+  await expect(cover).toHaveAccessibleName(/Play video.*Desiderio/);
+  await expect(film).toHaveJSProperty("paused", true);
+  await cover.press("Enter");
+  await expect(film).toHaveJSProperty("controls", true);
+  await expect(film).toBeFocused();
+  await expect.poll(() => film.evaluate((video) => video.currentTime)).toBeGreaterThan(0);
+  await expect.poll(() => film.evaluate((video) =>
+    [...video.textTracks].some(track => track.language === "en" && track.cues?.length > 0),
+  )).toBe(true);
+  await film.evaluate(video => {
+    video.pause();
+    video.currentTime = video.duration - 0.3;
+    return video.play();
+  });
+  await expect(cover).toBeFocused();
+  await expect(cover).not.toHaveAttribute("inert");
+});
+
+test("the gallery switches and its lightbox opens and closes", async ({ page }) => {
+  await open(page);
   const thumbs = page.locator(".gallery__thumb");
   await thumbs.nth(2).scrollIntoViewIfNeeded();
   await thumbs.nth(2).click();
@@ -120,6 +169,16 @@ test("the film plays, the gallery switches and its lightbox opens and closes", a
   await expect(page.locator("dialog[open]")).toHaveCount(1);
   await page.keyboard.press("Escape");
   await expect(page.locator("dialog[open]")).toHaveCount(0);
+});
+
+test("feature screenshots offer smaller files and retain high density sources", async ({ page }) => {
+  await open(page);
+  const screenshots = page.locator(".feature-alternating__image");
+  await expect(screenshots.first()).toHaveAttribute("sizes", /^auto,/);
+  for (const image of await screenshots.all()) {
+    await expect(image).toHaveAttribute("srcset", /320w, .*640w, .*1280w/);
+    await expect(image).toHaveAttribute("loading", "lazy");
+  }
 });
 
 test("reduced motion: the film stands still on the stage", async ({ page }) => {

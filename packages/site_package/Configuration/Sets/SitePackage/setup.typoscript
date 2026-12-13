@@ -3,6 +3,11 @@
 #
 config.admPanel = 1
 
+# The translated home SEO titles already contain the Desiderio name.
+[site("identifier") == "desiderio" && page["uid"] == 505]
+config.showWebsiteTitle = 0
+[END]
+
 plugin.tx_news.view.partialRootPaths.100 = EXT:desiderio/Resources/Private/Partials/
 plugin.tx_blog.view.partialRootPaths.100 = EXT:desiderio/Resources/Private/Partials/
 

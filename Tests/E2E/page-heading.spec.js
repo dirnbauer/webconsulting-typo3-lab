@@ -6,8 +6,9 @@ import { expect, test } from "@playwright/test";
 // EXT:skillflow 1.8.1 for its detail plugin), plus the rich-text stress page
 // whose fixture used to contain nine h1.
 const pages = [
-  { name: "skill detail", path: "/desiderio-corporate-starter/skill/typo3-testing/" },
-  { name: "skill detail without a skill", path: "/desiderio-corporate-starter/skill/", status: 404 },
+  { name: "skill detail", path: "/ai/agentic-skills/find/skill/typo3-testing/" },
+  { name: "skill detail without a skill", path: "/ai/agentic-skills/find/skill/", status: 404 },
+  { name: "former skill entry redirects to the finder", path: "/desiderio-corporate-starter/skill/", destination: "/ai/agentic-skills/find/" },
   { name: "news detail in a blog tree", path: "/blog/news/detail/article/basket-makers-see-early-easter-demand-from-local-markets" },
   { name: "news detail in a blog tree (en)", path: "/blog/en/news/detail/article/basket-makers-see-early-easter-demand-from-local-markets" },
   { name: "news detail", path: "/news/article/inline-editing-for-every-element/" },
@@ -20,6 +21,7 @@ for (const target of pages) {
     const response = await page.goto(target.path, { waitUntil: "domcontentloaded" });
     expect(response, "navigation returned no response").not.toBeNull();
     expect(response.status()).toBe(target.status ?? 200);
+    if (target.destination) expect(new URL(page.url()).pathname).toBe(target.destination);
 
     await expect(page.locator("h1")).toHaveCount(1);
   });
@@ -72,3 +74,28 @@ for (const path of listPages) {
     expect(gaps, `headings that skip a level after ${levels.join(" | ")}`).toEqual([]);
   });
 }
+
+for (const [path, title] of [
+  ["/blog/", "Blog classico"],
+  ["/blog/en/", "Blog classico"],
+  ["/blog/zh/", "Blog classico"],
+  ["/14/", "TYPO3 v14 blog"],
+]) {
+  test(`${path} announces the blog name once`, async ({ page }) => {
+    await page.goto(path, { waitUntil: "domcontentloaded" });
+    await expect(page).toHaveTitle(title);
+  });
+}
+
+test("Yoga Fitness has one FAQ destination and a unique anchor for each group", async ({ page }) => {
+  await page.goto("/templates/yoga-fitness/faq/");
+  await expect(page.locator("#faq")).toHaveCount(1);
+  const groups = page.locator("section:has(.faq__list)");
+  await expect(groups).toHaveCount(4);
+  for (const section of await groups.all()) {
+    const label = await section.getAttribute("aria-labelledby");
+    expect(label).toMatch(/^c\d+-h$/);
+    await expect(page.locator(`#${label.slice(0, -2)}`)).toHaveCount(1);
+    await expect(section.locator(`#${label}`)).toHaveCount(1);
+  }
+});
