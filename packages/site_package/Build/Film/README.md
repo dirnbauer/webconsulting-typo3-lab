@@ -140,7 +140,7 @@ With no boundary that fits, the check `close-length` fails: shorten the line.
 close: { line: 'ddev start', address: 'typo3-lab.webconsulting.at/downloads/', say: '…' }
 ```
 
-**`maxSeconds`**: skill films 75 (the factory's default), hub films 60 by default, `home` 100, `redaktion` 90. The render fails above it.
+**`maxSeconds`**: skill films 75 (the factory's default), hub films 60 by default, `home` 105, `redaktion` 90. The render fails above it.
 
 ### Example: a skill film
 
@@ -353,6 +353,15 @@ timing, subtitles and transcripts unchanged. Check the planned changes
 with `ddev typo3 sitepackage:films:seed --posters-only --sync-playback --dry-run` before
 using `--posters-only --sync-playback`. Playback starts on request unless a film explicitly enables autoplay. This preserves the published MP4 even if a different
 cut exists locally. Seed new cuts separately with their captions and transcript.
+
+### Expandable transcripts
+
+Run `ddev typo3 sitepackage:films:seed --transcripts-only --dry-run` and then
+`ddev typo3 sitepackage:films:seed --transcripts-only` to migrate the lab's
+existing film records, including the translated templates overview. The dedicated
+transcript block retains the original item relation so that timestamps, translations
+and glossary entries stay editable. The first paragraph is always visible.
+The remaining paragraphs use native details and summary elements.
 
 ### Desiderio home cut
 

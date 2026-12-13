@@ -9,7 +9,7 @@
 <f:comment>
     Desiderio's theme-preset overview (EXT:desiderio Templates/Pages/
     DesiderioThemes.fluid.html), with one addition: when the page starts with a
-    Video Feature Section, it and the accordion directly after it (the film's
+    Video Feature Section, it and the expandable text directly after it (the film's
     transcript) render above the preset overview instead of below it.
 </f:comment>
 
@@ -21,7 +21,7 @@
     <f:if condition="{content.main.records.0.recordType} == 'desiderio_featurevideo'">
         <f:variable name="filmUid" value="{content.main.records.0.uid}"/>
         <f:render.record record="{content.main.records.0}"/>
-        <f:if condition="{content.main.records.1.recordType} == 'desiderio_accordion'">
+        <f:if condition="{content.main.records.1.recordType} == 'sitepackage_transcript' || {content.main.records.1.recordType} == 'desiderio_accordion'">
             <f:variable name="transcriptUid" value="{content.main.records.1.uid}"/>
             <f:render.record record="{content.main.records.1}"/>
         </f:if>

@@ -1180,3 +1180,15 @@
     from { transform: perspective(1600px) rotateX(13deg) scale(0.955); }
     to { transform: none; }
 }
+
+/* A text-only hero leaves the entire rail to the film description. */
+:root:not([data-lab-home]) .desiderio-stage-wall:not(:has([data-sw="hero"] .hero__media img)) {
+    & [data-sw="hero"] .hero__media { display: none; }
+    @media (min-width: 75rem) {
+        & > [data-sw="film"] .feature-video__intro {
+            grid-row: 2 / 4;
+            align-self: center;
+            padding-block-start: 0;
+        }
+    }
+}

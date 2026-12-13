@@ -10,7 +10,7 @@ const fixture = path => 'data:image/webp;base64,' + readFileSync(join(FILM, '../
 // Leave a clear band below the wordmark and title for the native transport controls.
 export async function poster(page, id, header, portrait = false, frame = '') {
     const title = ({
-        home: 'Inside TYPO3 with Desiderio',
+        home: 'Desiderio in 100 seconds',
         'usability-slogans': 'Ten usability slogans with Kurt Dirnbauer',
     })[id] ?? header.replace(/ in \d+ seconds$/, '');
     if (id === 'home') frame = fixture('desiderio/Resources/Public/Styleguide/Backend/feature-records-list-catalog-9c116153.webp');

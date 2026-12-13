@@ -27,7 +27,7 @@ use TYPO3\CMS\Core\Utility\GeneralUtility;
 /**
  * Puts the overview films (Build/Film, render-films.mjs) on their pages of
  * the Desiderio site: a Video Feature Section right after the page's intro
- * and, below it, an accordion with the transcript. The intro is a page header
+ * and, below it, an expandable transcript. The intro is a page header
  * at the top (with a hero that directly follows it, so the film never stands
  * between the two), or else a hero or header section at the top; on a page
  * without one the film goes to the top (introOf). On the Themes page, the site package's DesiderioThemes template
@@ -127,6 +127,7 @@ final class SeedFilmsCommand extends Command
     {
         $this
             ->addOption('film', null, InputOption::VALUE_REQUIRED, 'Only these films (ids, comma-separated)')
+            ->addOption('transcripts-only', null, InputOption::VALUE_NONE, 'Switch existing film transcripts and translations to the excerpt layout, retaining all collection records')
             ->addOption('sync-playback', null, InputOption::VALUE_NONE, 'Also sync autoplay when refreshing posters')
             ->addOption('posters-only', null, InputOption::VALUE_NONE, 'Refresh only poster references on existing pages, including the templates overview')
             ->addOption('pictures-only', null, InputOption::VALUE_NONE, 'Replace MP4/poster files in existing references, preserving translated copy and captions')
@@ -155,6 +156,16 @@ final class SeedFilmsCommand extends Command
 
         Bootstrap::initializeBackendAuthentication();
         $this->rootUid = $this->siteFinder->getSiteByIdentifier(self::SITE)->getRootPageId();
+
+        if ($input->getOption('transcripts-only')) {
+            if ($only !== []) {
+                $io->error('--transcripts-only applies to the whole film library.');
+                return Command::FAILURE;
+            }
+            $this->migrateTranscripts();
+            $io->success(sprintf('%s%d transcript(s) changed.', $this->dryRun ? 'Dry run, ' : '', $this->counts['updated']));
+            return Command::SUCCESS;
+        }
 
         $failed = false;
         foreach (self::manifests(self::FILMS) as $manifestFile) {
@@ -450,10 +461,9 @@ final class SeedFilmsCommand extends Command
             self::VARIANT_FIELD => $options['variant'],
         ];
         $transcriptFields = [
-            'CType' => 'desiderio_accordion',
+            'CType' => 'sitepackage_transcript',
             'colPos' => '0',
             'header' => self::TRANSCRIPT_HEADER,
-            'allow_multiple' => '1',
         ];
         $item = ['title' => self::TRANSCRIPT_TITLE, 'open_by_default' => '0', 'content' => $this->transcript($film)];
 
@@ -736,6 +746,33 @@ final class SeedFilmsCommand extends Command
             $updates[(int)$row['uid']] = ['uid_local' => $file->getUid()];
         }
         $this->process(['sys_file_reference' => $updates]);
+    }
+
+    private function migrateTranscripts(): void
+    {
+        $query = $this->queryBuilder('tt_content');
+        $rows = $query->select('uid', 'pid', 'rowDescription')->from('tt_content')
+            ->where(
+                $query->expr()->eq('CType', $query->createNamedParameter('desiderio_accordion')),
+                $query->expr()->gt('desiderio_accordion_items', 0),
+                ...$this->live($query),
+            )->executeQuery()->fetchAllAssociative();
+        $updates = [];
+        foreach ($rows as $row) {
+            $marker = (string)$row['rowDescription'];
+            if (preg_match('/^Seeded by sitepackage:films:seed \([a-z0-9#-]+-transcript\)\./', $marker) !== 1
+                && !str_starts_with($marker, 'Seeded by webcon-templates:overview:seed (film-transcript).')) {
+                continue;
+            }
+            if ($this->siteFinder->getSiteByPageId((int)$row['pid'])->getRootPageId() !== $this->rootUid) {
+                continue;
+            }
+            $updates[(int)$row['uid']] = ['CType' => 'sitepackage_transcript'];
+        }
+        $this->counts['updated'] = count($updates);
+        if (!$this->dryRun && $updates !== []) {
+            $this->process(['tt_content' => $updates]);
+        }
     }
 
     private function syncAutoplay(int $video, bool $enabled): void

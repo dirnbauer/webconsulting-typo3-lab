@@ -62,11 +62,12 @@ function track(en, localized, lang) {
 // The editorial introduction can change independently of the recorded narration.
 const components = 'https://github.com/dirnbauer/desiderio/tree/main/Resources/Private/Components';
 const blocks = 'https://github.com/dirnbauer/desiderio/tree/main/ContentBlocks/ContentElements';
+const theo = 'https://www.youtube.com/watch?v=oPZLPUtmROo&amp;t=2090s';
 const homeIntro = {
-    en: `Hundreds of pages across several sites and languages? That’s where we use Desiderio. TYPO3 has been refining the same idea for decades. The browser asks for a page and PHP sends back HTML.</p><p>Editors enter content in fields defined by <a href="${blocks}">Content Blocks</a>. Our <a href="${components}">Fluid components</a> render on the server. You never have to decide which part of a component runs in the browser.</p><p>In our local test, StaticFileCache served about 200× as many pages per second as uncached PHP with ten parallel connections. With one connection, it responded about 300× faster.`,
-    de: `Hunderte Seiten, mehrere Websites, viele Sprachen? Dann setzen wir auf Desiderio. TYPO3 entwickelt seit Jahrzehnten ein einfaches Prinzip weiter. Der Browser fragt eine Seite an, PHP liefert fertiges HTML.</p><p>Die Redaktion füllt die Felder aus, die wir mit <a href="${blocks}">Content Blocks</a> definieren. Unsere <a href="${components}">Fluid-Komponenten</a> laufen auf dem Server. Wir müssen den Code dafür also nicht zwischen Browser und Server aufteilen.</p><p>Mit zehn parallelen Verbindungen lieferte StaticFileCache im lokalen Test rund 200-mal so viele Seiten pro Sekunde wie PHP ohne Cache. Bei einer Verbindung antwortete es rund 300-mal schneller.`,
-    hu: `Több száz oldal, több webhely, sok nyelv? Ilyenkor a Desideriót választjuk. A TYPO3 évtizedek óta egy egyszerű elvet fejleszt tovább. A böngésző lekéri az oldalt, a PHP kész HTML-t küld vissza.</p><p>A szerkesztők a <a href="${blocks}">Content Blocks</a> segítségével meghatározott mezőket töltik ki. A <a href="${components}">Fluid-komponensek</a> a szerveren futnak, így a kódot nem kell megosztani a böngésző és a szerver között.</p><p>Helyi tesztünkben tíz párhuzamos kapcsolattal a StaticFileCache másodpercenként mintegy 200-szor annyi oldalt szolgált ki, mint a PHP gyorsítótár nélkül. Egy kapcsolattal körülbelül 300-szor gyorsabban válaszolt.`,
-    zh: `数百个页面、多个网站、多种语言？这正是我们选择 Desiderio 的时候。几十年来，TYPO3 一直在完善一个简单的流程。浏览器请求页面，PHP 返回完整的 HTML。</p><p>编辑填写由 <a href="${blocks}">Content Blocks</a> 定义的字段。<a href="${components}">Fluid 组件</a>在服务器上渲染，无需在浏览器与服务器之间拆分组件代码。</p><p>在本地测试中，与未启用缓存的 PHP 相比，StaticFileCache 在 10 个并发连接下每秒返回的页面数约为原来的 200 倍，单连接时响应速度约为原来的 300 倍。`,
+    en: `The browser asks for a page and PHP sends back HTML. Decades of refinement have made this simple exchange fast and reliable.</p><p><a href="${blocks}">Content Blocks</a> defines the fields. <a href="${components}">Fluid components</a> turn their contents into pages. The demo request even comes with a ready-made form.</p><p>In our local test, StaticFileCache served 200× as many pages per second with ten connections. With one connection, it responded 300× faster.</p><p><a href="${theo}">Theo on keeping internal tools simple with Rails (34:50)</a>`,
+    de: `Der Browser fragt eine Seite an, PHP liefert HTML zurück. Dieses einfache Prinzip hat sich über Jahrzehnte bewährt und wurde immer weiter optimiert.</p><p><a href="${blocks}">Content Blocks</a> definiert die Felder. <a href="${components}">Fluid-Komponenten</a> machen daraus Seiten. Die Demoanfrage bringt sogar ein fertiges Formular mit.</p><p>Im lokalen Test lieferte StaticFileCache bei zehn Verbindungen 200-mal so viele Seiten pro Sekunde. Bei einer Verbindung antwortete die Seite 300-mal schneller.</p><p><a href="${theo}">Theo über einfache interne Tools mit Rails (34:50)</a>`,
+    hu: `A böngésző lekéri az oldalt, a PHP HTML-t küld vissza. Ez az egyszerű megoldás évtizedek alatt gyors és megbízható lett.</p><p>A <a href="${blocks}">Content Blocks</a> adja a mezőket, a <a href="${components}">Fluid-komponensek</a> pedig az oldalt. A bemutatókéréshez kész űrlap jár.</p><p>Helyi mérésünkben a StaticFileCache tíz kapcsolattal 200-szor annyi oldalt szolgált ki másodpercenként. Egy kapcsolattal 300-szor gyorsabban válaszolt.</p><p><a href="${theo}">Theo az egyszerű belső Rails-eszközökről (34:50)</a>`,
+    zh: `浏览器请求页面，PHP 返回 HTML。经过数十年的优化，这个简单的过程既快速又稳定。</p><p><a href="${blocks}">Content Blocks</a> 定义字段，<a href="${components}">Fluid 组件</a> 负责生成页面。演示申请还自带现成的表单。</p><p>本地测试中，使用 10 个连接时，StaticFileCache 每秒提供的页面数达到原来的 200 倍。单连接时，响应速度达到原来的 300 倍。</p><p><a href="${theo}">Theo 谈如何用 Rails 简化内部工具（34:50）</a>`,
 };
 const description = (id, language, first) => id === 'home' ? '<p>' + homeIntro[language] + '</p>' : paragraph(first);
 
@@ -83,6 +84,7 @@ for (const id of selected) {
         assert.equal(manifest.duration, duration/1000, id);
         assert.deepEqual(manifest.transcript.map(l => l.text), english, id);
         manifest.captionTracks = { en: manifest.vtt };
+        if (id === 'home') manifest.header = 'Desiderio in 100 seconds';
         manifest.description = description(id, 'en', english[0]);
     }
     for (const language of languages) {
@@ -97,7 +99,7 @@ for (const id of selected) {
         manifest.captionTracks[language] = name;
         const memory = memories[language];
         if (id === 'home') {
-            memory[manifest.header] = language === 'zh' ? 'TYPO3 实验室' : 'TYPO3 Lab';
+            memory[manifest.header] = { de: 'Desiderio in 100 Sekunden', hu: 'Desiderio 100 másodpercben', zh: '100 秒了解 Desiderio' }[language];
         }
         if (titles[id]) memory[manifest.title] = titles[id][language];
         memory[transcript(english)] = transcript(local);

@@ -25,7 +25,7 @@ export function tour(id, title, audience, promise, first, steps, close) {
         id, name, newFilm: !source, page: source ? source.page : 505, slug: source?.slug ?? '/', url: page,
         placements: source?.placements, accent: source?.accent ?? '#66c4e1',
         palette: source?.palette ?? ['#155d73', '#1b7a95', '#0f4555'], music: 'calm',
-        ...(id === 'home' ? { maxSeconds: 100 } : {}),
+        ...(id === 'home' ? { maxSeconds: 105 } : {}),
         title, audience, opening: { picture: { image: picture(first), evidence: 'visual', url: page }, say: promise },
         beats: steps.map(([key, ask, head, say, x, y]) => ({
             chapter: head, ask, say, ...(id === 'home' && !Array.isArray(key) ? { voiceAt: 'ask' } : {}),
@@ -51,20 +51,20 @@ const screen = (image, head) => ({ image, focus: 'top', evidence: 'visual', ...(
 const backend = (file, head) => screen('vendor/webconsulting/desiderio/Resources/Public/Styleguide/Backend/' + file + '.webp', head);
 
 export default Object.fromEntries([
-    tour('home', 'Inside TYPO3 with Desiderio', 'For editors and developers.',
-        { show: 'Hundreds of pages, multiple sites, many languages? That’s when we choose TYPO3 with Desiderio.', say: 'Hundreds of pages, multiple sites, many languages? That’s when we choose typo three with Deh sideh rio.' }, backend('feature-visual-editor-element-library-e630cce5'), [
+    tour('home', 'Desiderio in 100 seconds', 'For editors and developers.',
+        { show: 'Many sites, hundreds of pages, several languages? That’s why we use Desiderio.', say: 'Many sites, hundreds of pages, several languages? That’s why we use Deh sideh rio.' }, backend('feature-visual-editor-element-library-e630cce5'), [
             [[
                 screen(capture('home-aurora'), 'ui.shadcn.com/create · Aurora'),
                 screen(capture('home-ember'), 'ui.shadcn.com/create · Ember'),
                 screen(capture('home-lagoon'), 'ui.shadcn.com/create · Lagoon'),
             ], 'Where does the design start?', 'ui.shadcn.com/create', { show: 'Style all 244 content elements at ui.shadcn.com/create.', say: 'Style all two hundred and forty four content elements with Shad C N, U I Create.' }],
             [screen(capture('home-blocks')), 'Need another content element?', 'Innesto · ui.shadcn.com/blocks', {
-                show: 'Pick a component from shadcn/ui. Innesto imports it as the starting point for a new content element.',
-                say: 'Pick a component from Shad C N. In nesto imports it as the starting point for a new content element.',
+                show: 'Import a shadcn/ui component with Innesto to start a new content element.',
+                say: 'Import a Shad C N component with In nesto to start a new content element.',
             }],
             [backend('feature-visual-editor-element-library-e630cce5'), 'How do I add content?', 'Visual Editor Enhancements · Element Library', {
-                show: 'Thanks to Kanti for the Visual Editor. We added the Element Library so you can preview layouts before you choose.',
-                say: 'Thanks to Kahn tee for the Visual Editor. We added the Element Library so you can preview layouts before you choose.',
+                show: 'Thanks to Kanti for the Visual Editor. We added the Element Library.',
+                say: 'Thanks to Kahn tee for the Visual Editor. We added the Element Library.',
             }],
             [[
                 screen(shots('easy-workspace')[0].image, 'Easy Workspace · Save a draft'),
@@ -74,14 +74,34 @@ export default Object.fromEntries([
                 screen(shots('records-list')[3].image, 'Records List Types · Cards'),
                 screen(shots('records-list')[1].image, 'Records List Types · Compact'),
                 backend('feature-records-list-canvas-60f3efc5', 'Records List Types · Canvas'),
-            ], 'How do I browse records?', 'Records List Types', 'Records List Types gives you cards for pictures, a compact list for scanning, and a canvas for connections.'],
+            ], 'How do I browse records?', 'Records List Types', 'Browse records as cards, a compact list or a canvas of connections.'],
+            [[
+                screen(shots('news')[0].image, 'News · List'),
+                screen(shots('news')[1].image, 'News · Article'),
+                { ...screen('vendor/webconsulting/desiderio/Resources/Public/Styleguide/Frontend/frontend-feature-blog-list-d69aaec1.webp', 'Blog · List'), cue: 'blog' },
+                screen(shots('blog')[2].image, 'Blog · Post'),
+            ], 'What do readers see?', 'News and blog', 'Open a news story or blog post straight from its list.'],
+            [[
+                screen(shots('solr')[0].image, 'Solr · Search suggestions'),
+                { ...screen(shots('solr')[1].image, 'Solr · Filter results'), cue: 'filter' },
+            ], 'How do I find it?', 'Apache Solr', { show: 'Solr suggests matches as you type. Then filter the results.', say: 'Solar suggests matches as you type. Then filter the results.' }],
+            [screen(shots('image-workbench')[0].image), 'Need a different crop?', 'Image Workbench', { show: 'Crop images right inside TYPO3.', say: 'Crop images right inside typo three.' }],
+            [[
+                screen('vendor/webconsulting/desiderio/Resources/Public/Styleguide/Frontend/frontend-gallery-demo-request-f2614531.png', 'Demo request · Built-in TYPO3 form'),
+                { ...screen(shots('powermail')[1].image, 'Powermail · Contact form'), cue: 'Power' },
+                { ...screen(shots('jev')[2].image, 'Jev · Test the routing rule'), cue: 'routes' },
+            ], 'Do I have to build every form?', 'Forms and routing', {
+                show: 'The demo request comes with its own form. For Powermail, Jev routes messages to the right team.',
+                say: 'The demo request comes with its own form. For Power mail, Jev routes messages to the right team.',
+            }],
+            [screen(shots('agentation')[0].image), 'Where should I leave feedback?', 'Agentation · Visual feedback', 'With Agentation, point to the exact spot and leave a note.'],
             [[
                 backend('feature-visual-editor-field-chooser-a8716d4f', 'Content Blocks · Fill in the fields'),
                 { ...screen(shots('desiderio')[3].image, 'Fluid components · Consistent layouts'), cue: 'Fluid' },
                 { ...screen(capture('home'), 'StaticFileCache · Ready for busy days'), cue: 'Static' },
             ], 'What happens when I publish?', 'From editing to the live page', {
-                show: 'Content Blocks gives you fields to fill in. Fluid components lay out the page. StaticFileCache helps more people open it at once.',
-                say: 'Content Blocks gives you fields to fill in. Fluid components lay out the page. Static File Cache helps more people open it at once.',
+                show: 'Content Blocks defines the fields. Fluid handles layouts. StaticFileCache serves more readers at once.',
+                say: 'Content Blocks defines the fields. Fluid handles layouts. Static File Cache serves more readers at once.',
             }],
             [[
                 screen(capture('home-skills'), 'Skillflow · Find a skill'),
@@ -92,14 +112,14 @@ export default Object.fromEntries([
                 show: 'We built skills for TYPO3. Find them in Skillflow to check keyboard navigation, improve search results or plan an upgrade.',
                 say: 'We built skills for typo three. Find them in Skill Flow to check keyboard navigation, improve search results or plan an upgrade.',
             }],
-            [screen(shots('astryx')[0].image), 'Can a section look different?', 'Astryx · Themes by section', 'With Astryx, give one section of your site its own look.'],
+            [screen(shots('astryx')[0].image), 'Can a section look different?', 'Astryx · Themes by section', 'Astryx gives each section its own look.'],
             [[
                 screen('vendor/webconsulting/webcon-templates/Resources/Private/Fixtures/Overview/templates-contact-sheet-b7e184bb.webp', '10 website templates · 237 demo pages'),
                 { ...screen('vendor/webconsulting/webcon-templates/Resources/Private/Fixtures/Overview/templates-home-ocra-a0b84ef6.webp', 'Ocra · A ceramics studio'), cue: 'Together' },
                 screen('vendor/webconsulting/webcon-templates/Resources/Private/Fixtures/Overview/templates-inner-ombra-menu-5feee3ba.webp', 'Ombra · A restaurant menu'),
             ], 'How do I import a whole site?', 'Import templates into TYPO3', {
-                show: 'We show you how to import ten website templates into TYPO3. Together they include 237 demo pages.',
-                say: 'We show you how to import ten website templates into typo three. Together they include two hundred and thirty seven demo pages.',
+                show: 'See how to import ten templates into TYPO3. Together they include 237 demo pages.',
+                say: 'See how to import ten templates into typo three. Together they include two hundred and thirty seven demo pages.',
             }],
         ], 'Thank you to everyone who makes TYPO3 possible.'),
     tour('how-we-earn', 'Free software, paid support', 'For agencies building sites with Desiderio.',

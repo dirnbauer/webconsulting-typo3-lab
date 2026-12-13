@@ -1,0 +1,146 @@
+/* One opening sequence for the lab. Only the leading section is a hero.
+   Keep the home stage, example content further down and independent sites intact. */
+body[data-lab-level] #main-content {
+    --lab-measure: 72rem;
+    --lab-title: clamp(2rem, 1.65rem + 1.4vw, 3rem);
+    --lab-space: var(--d-spacing-8);
+    --lab-gap: var(--d-spacing-6);
+    --lab-lead: var(--d-text-lg);
+}
+body[data-lab-level="section"] #main-content {
+    --lab-measure: 80rem;
+    --lab-title: clamp(2.25rem, 1.6rem + 2.5vw, 4rem);
+    --lab-space: clamp(var(--d-spacing-8), 5vw, var(--d-spacing-16));
+    --lab-gap: var(--d-spacing-8);
+    --lab-lead: var(--d-text-xl);
+}
+body[data-lab-level="overview"] #main-content {
+    --lab-measure: 76rem;
+    --lab-title: clamp(2.125rem, 1.6rem + 2vw, 3.5rem);
+    --lab-space: var(--d-spacing-10);
+    --lab-gap: var(--d-spacing-8);
+}
+
+body[data-lab-level] #main-content:is(:has(.feature-video), :has(.hero--split), :has(.hero-saas), :has(.category-cards)) {
+    & > .desiderio-container:has([data-slot="page-header"]) { max-width: var(--lab-measure); }
+    & [data-slot="page-header"] {
+        padding-block: var(--lab-space) 0;
+        max-width: var(--lab-measure);
+        margin-inline: auto;
+    }
+    & [data-slot="page-header"] h1 {
+        font-size: var(--lab-title);
+        text-align: start;
+        text-wrap: balance;
+    }
+    /* Pages with a separate h1 use the opening section as a deck. */
+    &:has([data-slot="page-header"]) .desiderio-section.header-section:first-of-type {
+        padding-block-start: var(--d-spacing-3);
+        & .header-section__title { font-size: var(--d-text-xl); line-height: 1.3; letter-spacing: normal; }
+        & .header-section__eyebrow { margin-bottom: var(--d-spacing-2); }
+    }
+    & .hero-saas__content > [data-slot="badge"], & .hero__content > [data-slot="badge"] {
+        margin-block-end: var(--d-spacing-3);
+    }
+    & .desiderio-corporate-template__content > :is(.hero--split, .hero-saas, .hero-illustration, .hero-stats, .header-section, .header-page):first-of-type {
+        padding-block: var(--lab-space);
+        text-align: start;
+        & > .desiderio-container {
+            max-width: var(--lab-measure);
+            margin-inline: auto;
+        }
+        & :is(.hero__grid, .hero-illustration__grid, .hero-stats__grid),
+        &.hero-saas > .desiderio-container {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr);
+            align-items: center;
+            gap: var(--lab-gap);
+        }
+        & :is(.hero__content, .hero-saas__content, .hero-illustration__content, .hero-stats__copy, .header-section__inner, .header-page__inner) {
+            min-width: 0;
+            text-align: start;
+            margin: 0;
+            max-width: 48rem;
+            order: 0;
+        }
+        & :is(.hero__headline, .hero-saas__headline, .hero-illustration__headline, .hero-stats__headline, .header-section__title, .header-page__title) {
+            font-size: var(--lab-title);
+            line-height: 1.08;
+            letter-spacing: -.035em;
+            font-weight: var(--d-weight-bold);
+            overflow-wrap: anywhere;
+            text-wrap: balance;
+            margin-block: 0;
+        }
+        & :is(.hero__subheadline, .hero-saas__subheadline, .hero-illustration__subheadline, .hero-stats__description, .header-section__subtitle, .header-page__description) {
+            margin-block: var(--d-spacing-4) 0;
+            max-width: 62ch;
+            font-size: var(--lab-lead);
+            line-height: 1.5;
+            text-wrap: pretty;
+        }
+        & [data-slot="action-group"] { justify-content: flex-start; margin-block-start: var(--d-spacing-6); }
+        & :is(.hero__media, .hero-saas__preview, .hero-illustration__media, .hero-stats__cards) {
+            margin: 0;
+            min-width: 0;
+            order: 1;
+        }
+        & :is(.hero__media:empty, .hero__media:not(:has(img, video))) { display: none; }
+        & :is(.hero__image, .hero-saas__dashboard, .hero-illustration__image) {
+            display: block;
+            width: 100%;
+            height: auto;
+            max-height: 24rem;
+            aspect-ratio: 16 / 10;
+            object-fit: contain;
+            border: 1px solid var(--border);
+            border-radius: var(--d-radius-xl);
+            background: var(--muted);
+            box-shadow: var(--d-shadow-sm);
+        }
+        & .hero__image { object-fit: cover; }
+        & .hero-saas__trust { grid-column: 1 / -1; order: 2; }
+        @media (min-width: 56rem) {
+            & .hero__grid:has(.hero__media :is(img, video)),
+            & .hero-illustration__grid:has(.hero-illustration__media img),
+            & .hero-stats__grid:has(.hero-stats__cards),
+            &.hero-saas > .desiderio-container:has(.hero-saas__preview) {
+                grid-template-columns: minmax(0, 1.08fr) minmax(0, 1fr);
+            }
+        }
+    }
+
+    & .feature-video--default {
+        padding-block: var(--lab-gap);
+        & > .desiderio-container {
+            max-width: var(--lab-measure);
+            display: grid;
+            align-items: center;
+            gap: var(--lab-gap);
+        }
+        & .feature-video__intro {
+            margin: 0;
+            max-width: 64ch;
+            text-align: start;
+            align-items: flex-start;
+        }
+        & .feature-video__intro :is(.d-section-intro__heading, .d-section-intro__lead, .feature-video__eyebrow) {
+            text-align: start;
+            margin-inline: 0;
+            overflow-wrap: anywhere;
+        }
+        & .feature-video__player { width: 100%; min-width: 0; margin: 0; }
+        @media (min-width: 56rem) {
+            & > .desiderio-container:has(.feature-video__intro) {
+                grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr);
+            }
+            & .feature-video__player { grid-row: 1; grid-column: 1; }
+            & .feature-video__intro { grid-row: 1; grid-column: 2; }
+            & .feature-video__note { grid-column: 1 / -1; }
+        }
+    }
+    & .lab-transcript {
+        padding-block: var(--d-spacing-3) var(--lab-space);
+        & > .desiderio-container { max-width: var(--lab-measure); }
+    }
+}

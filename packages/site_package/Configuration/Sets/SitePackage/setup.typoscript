@@ -15,6 +15,9 @@ tt_content.sitepackage_typewrightdiagram.templateName = TypewrightDiagram
 [site("identifier") == "desiderio"]
 page.includeCSS.sitePackageDesiderioA11y = EXT:site_package/Resources/Public/Css/desiderio-a11y.css
 page.includeCSS.sitePackageDesiderioHorizon = EXT:site_package/Resources/Public/Css/desiderio-horizon.css
+page.bodyTagCObject.47 = USER
+page.bodyTagCObject.47.userFunc = Webconsulting\SitePackage\StartPage\SectionLevel->bodyAttribute
+page.includeCSS.labSections = EXT:site_package/Resources/Public/Css/lab-sections.css
 page.includeCSS.labFilmPreview = EXT:site_package/Resources/Public/Css/film-preview.css
 page.includeJSFooter.labFilmPreview = EXT:site_package/Resources/Public/JavaScript/film-preview.js
 page.includeJSFooter.labFilmPreview.defer = 1

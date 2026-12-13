@@ -53,7 +53,7 @@ export default Object.fromEntries([hubFilm({
     slug: '/ai/agentic-skills',
     url: `${HOST}/ai/agentic-skills/`,
     // After the superfeature box, the hub's second element (as the film of 2026-11-08).
-    placements: [{ slug: '/ai/agentic-skills', after: { header: 'Start with the ten superfeature skills' } }],
+    placements: [{ slug: '/ai/agentic-skills' }],
     maxSeconds: 65,
     accent: '#c4b5fd',
     palette: ['#7c5cff', '#2c5a52', '#c7863f'],
