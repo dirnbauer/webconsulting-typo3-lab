@@ -135,3 +135,20 @@ test('Powermail scripts load once on form pages and stay off the homepage', asyn
     }
   }
 });
+
+for (const language of ['', 'de/', 'hu/', 'zh/']) {
+  test(`confirmation pages in ${language || 'en'} announce the heading once`, async ({ page }) => {
+    const path = language === 'de/' ? 'danke' : 'thank-you';
+    for (const form of ['contact', 'newsletter', 'callback', 'appointment', 'support', 'project']) {
+      const response = await page.goto(`/${language}desiderio-powermail/${form}/${path}/`);
+      expect(response.status()).toBe(200);
+      const main = page.locator('main');
+      const heading = (await main.locator('h1').innerText()).trim();
+      expect(heading).not.toBe('');
+      expect(await main.locator('h2').allInnerTexts()).not.toContain(heading);
+      await expect(main.locator('form')).toHaveCount(0);
+      await expect(main.locator('p').first()).toHaveText(/\S/);
+      await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', /noindex/);
+    }
+  });
+}
