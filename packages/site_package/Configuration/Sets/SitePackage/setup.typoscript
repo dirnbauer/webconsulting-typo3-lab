@@ -15,6 +15,9 @@ tt_content.sitepackage_typewrightdiagram.templateName = TypewrightDiagram
 [site("identifier") == "desiderio"]
 page.includeCSS.sitePackageDesiderioA11y = EXT:site_package/Resources/Public/Css/desiderio-a11y.css
 page.includeCSS.sitePackageDesiderioHorizon = EXT:site_package/Resources/Public/Css/desiderio-horizon.css
+page.includeCSS.labFilmPreview = EXT:site_package/Resources/Public/Css/film-preview.css
+page.includeJSFooter.labFilmPreview = EXT:site_package/Resources/Public/JavaScript/film-preview.js
+page.includeJSFooter.labFilmPreview.defer = 1
 page.includeCSS.sitePackageSystemPages = EXT:site_package/Resources/Public/Css/system-pages.css
 page.includeJSFooter.sitePackageDesiderioPowermailA11y = EXT:site_package/Resources/Public/JavaScript/desiderio-powermail-a11y.js
 page.includeJSFooter.sitePackageDesiderioPowermailA11y.defer = 1

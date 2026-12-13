@@ -99,10 +99,10 @@ final class SeedFilmsPlacementsTest extends TestCase
         self::assertCount(2, $placements);
     }
 
-    public function testTheVideoOptionsDefaultToAnAutoplayingWideFilm(): void
+    public function testTheVideoOptionsDefaultToClickToPlay(): void
     {
         self::assertSame(
-            ['variant' => 'default', 'autoplay' => true, 'eyebrow' => 'Film', 'caption' => ''],
+            ['variant' => 'default', 'autoplay' => false, 'eyebrow' => 'Film', 'caption' => ''],
             SeedFilmsCommand::videoOptionsOf(['id' => 'docx-editor', 'slug' => '/features/docx-editor']),
         );
     }

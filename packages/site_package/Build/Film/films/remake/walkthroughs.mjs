@@ -20,12 +20,12 @@ export function tour(id, title, audience, promise, first, steps, close) {
     const source = films[id];
     const page = source?.url ?? HOST + '/';
     const name = source?.name ?? 'TYPO3 Lab';
-    const picture = key => typeof key === 'number' ? shots(id)[key].image : capture(key);
+    const picture = key => typeof key === 'number' ? shots(id)[key].image : key.image ?? capture(key);
     return hubFilm({
         id, name, newFilm: !source, page: source ? source.page : 505, slug: source?.slug ?? '/', url: page,
         placements: source?.placements, accent: source?.accent ?? '#66c4e1',
         palette: source?.palette ?? ['#155d73', '#1b7a95', '#0f4555'], music: 'calm',
-        ...(id === 'home' ? { maxSeconds: 60 } : {}),
+        ...(id === 'home' ? { maxSeconds: 100 } : {}),
         title, audience, opening: { picture: { image: picture(first), evidence: 'visual', url: page }, say: promise },
         beats: steps.map(([key, ask, head, say, x, y]) => ({
             chapter: head, ask, say, ...(id === 'home' && !Array.isArray(key) ? { voiceAt: 'ask' } : {}),
@@ -45,38 +45,61 @@ export function tour(id, title, audience, promise, first, steps, close) {
         },
     });
 }
-const example = (key, head, cue) => ({ ...screen(capture('home-' + key), head), textPx: 32, darkExample: true, cue });
 const answer = (id, index) => editorial[id].scenes[index].answer;
 
 const screen = (image, head) => ({ image, focus: 'top', evidence: 'visual', ...(head ? { label: { head }, title: head } : {}) });
 const backend = (file, head) => screen('vendor/webconsulting/desiderio/Resources/Public/Styleguide/Backend/' + file + '.webp', head);
 
 export default Object.fromEntries([
-    tour('home', 'TYPO3 the way we always wanted it - Desiderio', 'For editors and developers.',
-        { show: 'Hundreds of pages, multiple sites, many languages? That’s when we choose TYPO3 with Desiderio.', say: 'Hundreds of pages, multiple sites, many languages? That’s when we choose typo three with Deh sideh rio.' }, 'home', [
+    tour('home', 'Inside TYPO3 with Desiderio', 'For editors and developers.',
+        { show: 'Hundreds of pages, multiple sites, many languages? That’s when we choose TYPO3 with Desiderio.', say: 'Hundreds of pages, multiple sites, many languages? That’s when we choose typo three with Deh sideh rio.' }, backend('feature-visual-editor-element-library-e630cce5'), [
             [[
                 screen(capture('home-aurora'), 'ui.shadcn.com/create · Aurora'),
                 screen(capture('home-ember'), 'ui.shadcn.com/create · Ember'),
                 screen(capture('home-lagoon'), 'ui.shadcn.com/create · Lagoon'),
             ], 'Where does the design start?', 'ui.shadcn.com/create', { show: 'Style all 244 content elements at ui.shadcn.com/create.', say: 'Style all two hundred and forty four content elements with Shad C N, U I Create.' }],
+            [screen(capture('home-blocks')), 'Need another content element?', 'Innesto · ui.shadcn.com/blocks', {
+                show: 'Pick a component from shadcn/ui. Innesto imports it as the starting point for a new content element.',
+                say: 'Pick a component from Shad C N. In nesto imports it as the starting point for a new content element.',
+            }],
+            [backend('feature-visual-editor-element-library-e630cce5'), 'How do I add content?', 'Visual Editor Enhancements · Element Library', {
+                show: 'Thanks to Kanti for the Visual Editor. We added the Element Library so you can preview layouts before you choose.',
+                say: 'Thanks to Kahn tee for the Visual Editor. We added the Element Library so you can preview layouts before you choose.',
+            }],
             [[
-                screen('vendor/webconsulting/webcon-templates/Resources/Private/Fixtures/Overview/templates-contact-sheet-b7e184bb.webp', '10 website templates'),
-                screen(shots('astryx')[0].image, 'Astryx · Themes by section'),
-            ], 'Can a section look different?', 'Templates and Astryx', 'Choose from ten website templates. With Astryx, give one section its own theme.'],
-            [backend('feature-visual-editor-element-library-e630cce5'), 'How do I add content?', 'Visual Editor Enhancements · Element Library', 'In the Visual Editor, pick a layout from the Element Library.'],
+                screen(shots('easy-workspace')[0].image, 'Easy Workspace · Save a draft'),
+                { ...screen(shots('easy-workspace')[1].image, 'Choose what to publish'), cue: 'Publish' },
+            ], 'Can I edit a live page safely?', 'Easy Workspace', 'Easy Workspace keeps your edits private. Publish just the changes you approve.'],
             [[
                 screen(shots('records-list')[3].image, 'Records List Types · Cards'),
                 screen(shots('records-list')[1].image, 'Records List Types · Compact'),
                 backend('feature-records-list-canvas-60f3efc5', 'Records List Types · Canvas'),
             ], 'How do I browse records?', 'Records List Types', 'Records List Types gives you cards for pictures, a compact list for scanning, and a canvas for connections.'],
-            [screen(capture('home-skills')), 'What can my agent help with?', 'Skillflow · Browse TYPO3 skills', 'Browse the skills list to find a task for your agent.'],
             [[
-                example('block', 'Content Blocks · config.yaml'),
-                example('fluid', 'Fluid components · Badge variants', 'Fluid'),
-                example('cache', 'StaticFileCache · Pages per second', 'Static'),
-            ], 'How does a field become a page?', 'From field to cached HTML', {
-                show: 'Content Blocks defines the fields. Fluid components turn their values into HTML on the server. StaticFileCache served about 200 times as many pages per second in our local load test.',
-                say: 'Content Blocks defines the fields. Fluid components turn their values into H T M L on the server. Static File Cache served about two hundred times as many pages per second in our local load test.',
+                backend('feature-visual-editor-field-chooser-a8716d4f', 'Content Blocks · Fill in the fields'),
+                { ...screen(shots('desiderio')[3].image, 'Fluid components · Consistent layouts'), cue: 'Fluid' },
+                { ...screen(capture('home'), 'StaticFileCache · Ready for busy days'), cue: 'Static' },
+            ], 'What happens when I publish?', 'From editing to the live page', {
+                show: 'Content Blocks gives you fields to fill in. Fluid components lay out the page. StaticFileCache helps more people open it at once.',
+                say: 'Content Blocks gives you fields to fill in. Fluid components lay out the page. Static File Cache helps more people open it at once.',
+            }],
+            [[
+                screen(capture('home-skills'), 'Skillflow · Find a skill'),
+                { ...screen(capture('home-typo3-accessibility'), 'typo3-accessibility · Keyboard navigation'), crop: [0.30, 0.235, 0.69, 0.47], cue: 'keyboard' },
+                { ...screen(capture('home-typo3-seo'), 'typo3-seo · Search results'), crop: [0.30, 0.235, 0.69, 0.47], cue: 'search' },
+                { ...screen(capture('home-typo3-upgrade-run'), 'typo3-upgrade-run · Plan an upgrade'), crop: [0.30, 0.235, 0.69, 0.47], cue: 'plan' },
+            ], 'What can our AI skills do?', 'Skills by webconsulting', {
+                show: 'We built skills for TYPO3. Find them in Skillflow to check keyboard navigation, improve search results or plan an upgrade.',
+                say: 'We built skills for typo three. Find them in Skill Flow to check keyboard navigation, improve search results or plan an upgrade.',
+            }],
+            [screen(shots('astryx')[0].image), 'Can a section look different?', 'Astryx · Themes by section', 'With Astryx, give one section of your site its own look.'],
+            [[
+                screen('vendor/webconsulting/webcon-templates/Resources/Private/Fixtures/Overview/templates-contact-sheet-b7e184bb.webp', '10 website templates · 237 demo pages'),
+                { ...screen('vendor/webconsulting/webcon-templates/Resources/Private/Fixtures/Overview/templates-home-ocra-a0b84ef6.webp', 'Ocra · A ceramics studio'), cue: 'Together' },
+                screen('vendor/webconsulting/webcon-templates/Resources/Private/Fixtures/Overview/templates-inner-ombra-menu-5feee3ba.webp', 'Ombra · A restaurant menu'),
+            ], 'How do I import a whole site?', 'Import templates into TYPO3', {
+                show: 'We show you how to import ten website templates into TYPO3. Together they include 237 demo pages.',
+                say: 'We show you how to import ten website templates into typo three. Together they include two hundred and thirty seven demo pages.',
             }],
         ], 'Thank you to everyone who makes TYPO3 possible.'),
     tour('how-we-earn', 'Free software, paid support', 'For agencies building sites with Desiderio.',

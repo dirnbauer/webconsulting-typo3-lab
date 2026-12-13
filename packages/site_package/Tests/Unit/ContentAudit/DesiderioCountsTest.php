@@ -313,7 +313,7 @@ final class DesiderioCountsTest extends TestCase
             // not copy: blank it out (keeping the line numbers).
             if (str_ends_with($file, '.payload.json')) {
                 $text = (string)preg_replace_callback(
-                    '/"expect"\s*:\s*\{[^{}]*\}/',
+                    '/"expect"\s*:\s*\{(?:[^"{}]|"(?:[^"\\\\]|\\\\.)*")*\}/',
                     static fn(array $m): string => (string)preg_replace('/[^\n]/', ' ', $m[0]),
                     $text,
                 );
@@ -349,13 +349,14 @@ final class DesiderioCountsTest extends TestCase
             '"chart_data": "[{\"label\":\"Atoms\",\"value\":17},{\"label\":\"Molecules\",\"value\":37},{\"label\":\"Layouts\",\"value\":4},{\"label\":\"Organisms\",\"value\":4}]",',
         ]));
         $all = implode("\n", $found);
-        self::assertCount(4, $found, $all);
+        self::assertCount(6, $found, $all);
+        self::assertSame(2, substr_count($all, 'states 17 atoms'), $all);
         self::assertSame(2, substr_count($all, 'states 37 molecules'), $all);
         self::assertSame(2, substr_count($all, 'states 62 components'), $all);
 
         $right = self::mismatches('chart-pie/fixture.json', implode("\n", [
-            '"segments": "Atoms | 17\nMolecules | 38\nLayouts | 4\nOrganisms | 4",',
-            '"chart_data": "[{\"label\":\"Atoms\",\"value\":17},{\"label\":\"Molecules\",\"value\":38},{\"label\":\"Layouts\",\"value\":4},{\"label\":\"Organisms\",\"value\":4}]",',
+            '"segments": "Atoms | 20\nMolecules | 39\nLayouts | 4\nOrganisms | 4",',
+            '"chart_data": "[{\"label\":\"Atoms\",\"value\":20},{\"label\":\"Molecules\",\"value\":39},{\"label\":\"Layouts\",\"value\":4},{\"label\":\"Organisms\",\"value\":4}]",',
             '"segments": "Hero | 21\nNavigation | 24",',
         ]));
         self::assertSame([], $right, implode("\n", $right));

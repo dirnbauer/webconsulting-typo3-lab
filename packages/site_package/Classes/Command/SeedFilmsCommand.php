@@ -61,8 +61,8 @@ use TYPO3\CMS\Core\Utility\GeneralUtility;
  * one in the same run finds it when its id sorts first.
  *
  * Optional film.json keys for the video element: `variant` ("default" or
- * "portrait", the Video Feature Section's layout), `autoplay` (true by default;
- * false starts the film on a click, with sound), `eyebrow` (default "Film")
+ * "portrait", the Video Feature Section's layout), `autoplay` (false by default;
+ * the poster stays visible until the visitor starts playback), `eyebrow` (default "Film")
  * and `caption` (the quiet note below the player, default empty).
  *
  * Links to pages of the Desiderio site in `description` and `caption` are
@@ -106,6 +106,7 @@ final class SeedFilmsCommand extends Command
     private bool $dryRun = false;
     private bool $picturesOnly = false;
     private bool $postersOnly = false;
+    private bool $syncPlayback = false;
     private int $rootUid = 0;
     private int $newCounter = 0;
     private OutputInterface $output;
@@ -126,6 +127,7 @@ final class SeedFilmsCommand extends Command
     {
         $this
             ->addOption('film', null, InputOption::VALUE_REQUIRED, 'Only these films (ids, comma-separated)')
+            ->addOption('sync-playback', null, InputOption::VALUE_NONE, 'Also sync autoplay when refreshing posters')
             ->addOption('posters-only', null, InputOption::VALUE_NONE, 'Refresh only poster references on existing pages, including the templates overview')
             ->addOption('pictures-only', null, InputOption::VALUE_NONE, 'Replace MP4/poster files in existing references, preserving translated copy and captions')
             ->addOption('dry-run', null, InputOption::VALUE_NONE, 'Report what would change, write nothing')
@@ -138,6 +140,11 @@ final class SeedFilmsCommand extends Command
         $this->output = $output;
         $this->dryRun = (bool)$input->getOption('dry-run');
         $this->postersOnly = (bool)$input->getOption('posters-only');
+        $this->syncPlayback = (bool)$input->getOption('sync-playback');
+        if ($this->syncPlayback && !$this->postersOnly) {
+            $io->error('--sync-playback requires --posters-only.');
+            return Command::FAILURE;
+        }
         $this->picturesOnly = $this->postersOnly || (bool)$input->getOption('pictures-only');
         if (!$this->dryRun && Environment::getContext()->isProduction() && !$input->getOption('allow-production')) {
             $io->error('Refusing to write content in the Production context. Pass --allow-production if you mean it.');
@@ -173,6 +180,9 @@ final class SeedFilmsCommand extends Command
             $page = $this->pageBySlug('/templates');
             $video = $page === null ? null : $this->byMarker($page, 'Seeded by webcon-templates:overview:seed (film). A reseed replaces it.');
             if ($video !== null) {
+                if ($this->syncPlayback) {
+                    $this->syncAutoplay($video, false);
+                }
                 $this->refreshPictureReference($video, 'poster', self::FILMS . '/../templates-film-poster.webp', 'templates');
             }
         }
@@ -218,7 +228,7 @@ final class SeedFilmsCommand extends Command
 
     /**
      * The video element's options from film.json, with their defaults:
-     * `variant` "default", `autoplay` true, `eyebrow` "Film", `caption` "".
+     * `variant` "default", `autoplay` false, `eyebrow` "Film", `caption` "".
      *
      * @param array<string, mixed> $film
      * @return array{variant: string, autoplay: bool, eyebrow: string, caption: string}
@@ -229,7 +239,7 @@ final class SeedFilmsCommand extends Command
         if (!is_string($variant) || !in_array($variant, self::VARIANTS, true)) {
             throw new \RuntimeException(sprintf('film.json "variant" must be one of %s.', implode(', ', self::VARIANTS)));
         }
-        $autoplay = $film['autoplay'] ?? true;
+        $autoplay = $film['autoplay'] ?? false;
         if (!is_bool($autoplay)) {
             throw new \RuntimeException('film.json "autoplay" must be true or false.');
         }
@@ -402,6 +412,9 @@ final class SeedFilmsCommand extends Command
                 if ($video === null) {
                     $this->output->writeln(sprintf('skip    %s: no published video to refresh.', $key));
                     continue;
+                }
+                if ($this->syncPlayback) {
+                    $this->syncAutoplay($video, $options['autoplay']);
                 }
                 if (!$this->postersOnly) {
                     $this->refreshPictureReference($video, 'video_file', $directory . '/' . $this->text($film, 'mp4'), $id);
@@ -706,27 +719,7 @@ final class SeedFilmsCommand extends Command
      */
     private function refreshPictureReference(int $video, string $field, string $path, string $film): void
     {
-        $source = $this->references($video, $field);
-        if (count($source) !== 1) {
-            throw new \RuntimeException(sprintf('Expected one existing reference for %d.%s.', $video, $field));
-        }
-        $query = $this->queryBuilder('sys_file_reference');
-        $rows = $query->select('r.uid', 'f.sha1')->from('sys_file_reference', 'r')
-            ->innerJoin('r', 'sys_file', 'f', 'f.uid = r.uid_local')
-            ->innerJoin('r', 'tt_content', 'c', 'c.uid = r.uid_foreign')
-            ->where(
-                $query->expr()->or(
-                    $query->expr()->eq('r.uid', $query->createNamedParameter($source[0]['uid'], Connection::PARAM_INT)),
-                    $query->expr()->eq('r.l10n_parent', $query->createNamedParameter($source[0]['uid'], Connection::PARAM_INT)),
-                ),
-                $query->expr()->or(
-                    $query->expr()->eq('c.uid', $query->createNamedParameter($video, Connection::PARAM_INT)),
-                    $query->expr()->eq('c.l18n_parent', $query->createNamedParameter($video, Connection::PARAM_INT)),
-                ),
-                $query->expr()->eq('r.tablenames', $query->createNamedParameter('tt_content')),
-                $query->expr()->eq('r.fieldname', $query->createNamedParameter($field)),
-                'r.deleted = 0', 'r.t3ver_wsid = 0', 'c.deleted = 0', 'c.t3ver_wsid = 0',
-            )->executeQuery()->fetchAllAssociative();
+        $rows = $this->pictureReferences($video, $field);
         $sha1 = (string)sha1_file($path);
         $changed = array_filter($rows, static fn(array $row): bool => $row['sha1'] !== $sha1);
         if ($changed === []) {
@@ -743,6 +736,49 @@ final class SeedFilmsCommand extends Command
             $updates[(int)$row['uid']] = ['uid_local' => $file->getUid()];
         }
         $this->process(['sys_file_reference' => $updates]);
+    }
+
+    private function syncAutoplay(int $video, bool $enabled): void
+    {
+        $updates = [];
+        foreach ($this->pictureReferences($video, 'video_file') as $row) {
+            if ((bool)$row['autoplay'] !== $enabled) {
+                $updates[(int)$row['uid']] = ['autoplay' => (int)$enabled];
+            }
+        }
+        if ($updates !== []) {
+            $this->counts['files']++;
+            $this->output->writeln(sprintf('autoplay %d: %d reference(s) -> %d', $video, count($updates), (int)$enabled));
+            if (!$this->dryRun) {
+                $this->process(['sys_file_reference' => $updates]);
+            }
+        }
+    }
+
+    /** @return list<array<string, mixed>> */
+    private function pictureReferences(int $video, string $field): array
+    {
+        $source = $this->references($video, $field);
+        if (count($source) !== 1) {
+            throw new \RuntimeException(sprintf('Expected one existing reference for %d.%s.', $video, $field));
+        }
+        $query = $this->queryBuilder('sys_file_reference');
+        return $query->select('r.uid', 'r.autoplay', 'f.sha1')->from('sys_file_reference', 'r')
+            ->innerJoin('r', 'sys_file', 'f', 'f.uid = r.uid_local')
+            ->innerJoin('r', 'tt_content', 'c', 'c.uid = r.uid_foreign')
+            ->where(
+                $query->expr()->or(
+                    $query->expr()->eq('r.uid', $query->createNamedParameter($source[0]['uid'], Connection::PARAM_INT)),
+                    $query->expr()->eq('r.l10n_parent', $query->createNamedParameter($source[0]['uid'], Connection::PARAM_INT)),
+                ),
+                $query->expr()->or(
+                    $query->expr()->eq('c.uid', $query->createNamedParameter($video, Connection::PARAM_INT)),
+                    $query->expr()->eq('c.l18n_parent', $query->createNamedParameter($video, Connection::PARAM_INT)),
+                ),
+                $query->expr()->eq('r.tablenames', $query->createNamedParameter('tt_content')),
+                $query->expr()->eq('r.fieldname', $query->createNamedParameter($field)),
+                'r.deleted = 0', 'r.t3ver_wsid = 0', 'c.deleted = 0', 'c.t3ver_wsid = 0',
+            )->executeQuery()->fetchAllAssociative();
     }
 
     private function import(string $path, string $film, string $sha1): File

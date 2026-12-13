@@ -28,6 +28,22 @@ try {
     await open(skills, '/ai/agentic-skills/find/');
     await scrollTo(skills, 'input[data-skillflow-search-input]', 78);
     await shoot(skills, join(dir, 'home-skills.png'));
+    for (const name of ['typo3-accessibility', 'typo3-seo', 'typo3-upgrade-run']) {
+        await open(skills, '/ai/agentic-skills/find/?tx_solr%5Bq%5D=' + name, { scroll: false });
+        await scrollTo(skills, 'input[data-skillflow-search-input]', 85);
+        if (!(await skills.locator('main').innerText()).includes(name + '\n\nby webconsulting')) {
+            throw new Error('Unexpected skill results for ' + name);
+        }
+        await shoot(skills, join(dir, 'home-' + name + '.png'));
+    }
+    const portal = await context.newPage();
+    await portal.goto('https://ui.shadcn.com/blocks', { waitUntil: 'domcontentloaded' });
+    await portal.evaluate(() => document.fonts.ready);
+    await sleep(1000);
+    await portal.evaluate(() => window.scrollTo(0, 365));
+    await sleep(1250);
+    await shoot(portal, join(dir, 'home-blocks.png'));
+    await portal.close();
     const page = await browser.newPage({ viewport: { width: 1728, height: 843 } });
     // Keep the same field, parameter and response throughout the walkthrough.
     const badge = variant => `<span class="${variant}">Summer hours</span>`;

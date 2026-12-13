@@ -140,7 +140,7 @@ With no boundary that fits, the check `close-length` fails: shorten the line.
 close: { line: 'ddev start', address: 'typo3-lab.webconsulting.at/downloads/', say: '…' }
 ```
 
-**`maxSeconds`**: skill films 75 (the factory's default), hub films 60, `redaktion` 90. The render fails above it.
+**`maxSeconds`**: skill films 75 (the factory's default), hub films 60 by default, `home` 100, `redaktion` 90. The render fails above it.
 
 ### Example: a skill film
 
@@ -346,21 +346,23 @@ previous showcase video on the lab root. The old records remain hidden for rollb
 ### Film posters
 
 The renderer uses the webconsulting OG layout from `lib/poster.mjs` with
-the local wordmark and Hanken Grotesk. Run `node posters.mjs` to refresh
+the local wordmark, Hanken Grotesk and a still from the demo. The home poster shows Records List cards, then the film opens in the Element Library. Adjust the frame fractions in `posters.mjs` after a recut to avoid capturing fades. Run `node posters.mjs` to refresh
 all posters after localization, including nested films, the portrait talk and the separate templates overview.
 This pass hashes the WebP independently of the MP4. It leaves sound,
 timing, subtitles and transcripts unchanged. Check the planned changes
-with `ddev typo3 sitepackage:films:seed --posters-only --dry-run` before
-using `--posters-only`. This preserves the published MP4 even if a different
+with `ddev typo3 sitepackage:films:seed --posters-only --sync-playback --dry-run` before
+using `--posters-only --sync-playback`. Playback starts on request unless a film explicitly enables autoplay. This preserves the published MP4 even if a different
 cut exists locally. Seed new cuts separately with their captions and transcript.
 
 ### Desiderio home cut
 
 Run `node footage/editorial/home.mjs` with the updated lab homepage in DDEV to
-capture the opening, the skills list and the five developer examples. The Badge is
-`Resources/Private/Components/Atom/Badge` in Desiderio. The note is a minimal
-Content Blocks example. The variant and message values demonstrate how data
-passes into Fluid.
+capture the homepage, three Desiderio presets, the skills list, three skill
+searches and the [shadcn/ui Blocks directory](https://ui.shadcn.com/blocks).
+The developer examples are retained for other cuts. The overview uses real
+editor and page views to explain fields, layout and caching. The 237 demo
+pages are the standard pages of the ten Webcon Templates sites, including
+their home and error pages and excluding redirects.
 
 The English home takes use local Kokoro v1.0, voice bm_george, en-gb,
 speed 1.08 (kokoro-onnx 0.4.9). The measured take lengths drive the captions,
