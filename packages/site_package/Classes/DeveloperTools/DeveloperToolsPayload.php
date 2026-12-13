@@ -37,6 +37,8 @@ use Webconsulting\SitePackage\Translation\TranslationMemory;
 final class DeveloperToolsPayload
 {
     public const LANGUAGES = ['de', 'zh', 'hu'];
+    public const STYLEGUIDE_SLUG = '/resources/desiderio-styleguide';
+
     public const PREDICTIONS_SLUG = '/resources/ai-predictions-2027';
 
     public const DEBUGGING_SLUG = '/resources/debugging-with-ai';
@@ -87,6 +89,11 @@ final class DeveloperToolsPayload
     public function __construct(array $pages)
     {
         $this->pages = $pages;
+    }
+
+    public static function styleguide(): self
+    {
+        return self::fromDirectory(dirname(self::directory()) . '/styleguide');
     }
 
     public static function predictions(): self

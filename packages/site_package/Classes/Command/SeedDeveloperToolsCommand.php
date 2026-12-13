@@ -51,6 +51,7 @@ final class SeedDeveloperToolsCommand extends Command
     protected function configure(): void
     {
         $this->addOption('hosting', null, InputOption::VALUE_NONE, 'Publish only the hosting guide below /resources.')
+            ->addOption('styleguide', null, InputOption::VALUE_NONE, 'Publish only the Desiderio style guide below /resources.')
             ->addOption('predictions', null, InputOption::VALUE_NONE, 'Publish only the AI predictions below /resources.')
             ->addOption('debugging', null, InputOption::VALUE_NONE, 'Publish only the debugging prompt below /resources.')
             ->addOption('dry-run', null, InputOption::VALUE_NONE, 'Show what content:apply would change; write nothing.')
@@ -67,13 +68,15 @@ final class SeedDeveloperToolsCommand extends Command
         }
         $hosting = (bool)$input->getOption('hosting');
         $debugging = (bool)$input->getOption('debugging');
+        $styleguide = (bool)$input->getOption('styleguide');
         $predictions = (bool)$input->getOption('predictions');
-        if ((int)$hosting + (int)$debugging + (int)$predictions > 1) {
+        if ((int)$hosting + (int)$debugging + (int)$predictions + (int)$styleguide > 1) {
             $io->error('Select one resource at a time.');
             return Command::INVALID;
         }
-        $resource = $hosting || $debugging || $predictions;
+        $resource = $hosting || $debugging || $predictions || $styleguide;
         [$section, $slug] = match (true) {
+            $styleguide => [DeveloperToolsPayload::styleguide(), DeveloperToolsPayload::STYLEGUIDE_SLUG],
             $predictions => [DeveloperToolsPayload::predictions(), DeveloperToolsPayload::PREDICTIONS_SLUG],
             $debugging => [DeveloperToolsPayload::debugging(), DeveloperToolsPayload::DEBUGGING_SLUG],
             $hosting => [DeveloperToolsPayload::hosting(), DeveloperToolsPayload::HOSTING_SLUG],

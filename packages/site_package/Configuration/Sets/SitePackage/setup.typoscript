@@ -57,3 +57,10 @@ desiderioRobotsTxt.20 {
   userFunc = Webconsulting\SitePackage\Seo\HostSitemaps->render
 }
 [END]
+
+[site("identifier") == "desiderio" && page["slug"] == "/resources/desiderio-styleguide"]
+page.includeCSS.desiderioSamples = EXT:desiderio/Resources/Public/Css/preset-samples.css
+page.includeCSS.desiderioGuide = EXT:site_package/Resources/Public/Css/desiderio-guide.css
+page.includeJSFooter.desiderioGuide = EXT:site_package/Resources/Public/JavaScript/desiderio-guide.js
+page.includeJSFooter.desiderioGuide.defer = 1
+[END]
