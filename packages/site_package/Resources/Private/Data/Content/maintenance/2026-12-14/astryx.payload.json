@@ -1,0 +1,2095 @@
+{
+  "_note": "Shorter labels and clearer technical copy on existing Astryx example pages. Keep the existing targets. Translate the German pages after this step.",
+  "records": [
+    {
+      "table": "tt_content",
+      "uid": 236816,
+      "expect": {
+        "eyebrow": "Us vs the Status Quo"
+      },
+      "set": {
+        "eyebrow": "Before and after"
+      }
+    },
+    {
+      "table": "tt_content",
+      "uid": 237036,
+      "expect": {
+        "eyebrow": "Free software, paid time"
+      },
+      "set": {
+        "eyebrow": "Paid services"
+      }
+    },
+    {
+      "table": "astryx_typo3_qa_item",
+      "uid": 2790,
+      "expect": {
+        "bodytext": "<p>The shared script shows one panel at a time. The arrow keys move between the tabs, Home and End jump to the first and the last, and the whole row is a single stop when you tab through the page.</p>"
+      },
+      "set": {
+        "bodytext": "<p>The script shows one panel at a time. Use the arrow keys to switch tabs. Home selects the first tab and End selects the last. The whole row takes one Tab stop.</p>"
+      }
+    },
+    {
+      "table": "astryx_typo3_qa_item",
+      "uid": 2796,
+      "expect": {
+        "bodytext": "<p>Yes. On every build, a script checks all 9,256 colour pairs in 25 themes, in light and dark mode: the token pairs and every badge, button and toast that paints text on a colour of its own. The build fails if one pair misses the threshold.</p><p>Some original Astryx colours fall short, for example secondary text in a few themes. A generated file darkens only the failing colour, by the smallest step that reaches 4.5:1, so each colour keeps its hue.</p>",
+        "title": "Does every theme meet WCAG 2.2 AA?"
+      },
+      "set": {
+        "bodytext": "<p>Each build checks 9,256 colour pairs across 25 themes in light and dark mode. The test covers design tokens and text on badges, buttons and notifications. A single failure stops the build.</p><p>Some original colours need adjusting, including secondary text in several themes. The generator keeps the hue and adjusts the colour until text contrast reaches 4.5:1. These checks cover colour contrast alone.</p>",
+        "title": "How do you check text contrast?"
+      }
+    },
+    {
+      "table": "tt_content",
+      "uid": 236790,
+      "expect": {
+        "cta_label": "See more logo walls"
+      },
+      "set": {
+        "cta_label": "More logo walls"
+      }
+    },
+    {
+      "table": "tt_content",
+      "uid": 236791,
+      "expect": {
+        "cta_label": "Browse conversion elements"
+      },
+      "set": {
+        "cta_label": "Conversion elements"
+      }
+    },
+    {
+      "table": "tt_content",
+      "uid": 236799,
+      "expect": {
+        "cta_label": "See the feature elements"
+      },
+      "set": {
+        "cta_label": "Feature elements"
+      }
+    },
+    {
+      "table": "tt_content",
+      "uid": 236800,
+      "expect": {
+        "cta_label": "See more social proof"
+      },
+      "set": {
+        "cta_label": "More social proof"
+      }
+    },
+    {
+      "table": "tt_content",
+      "uid": 236802,
+      "expect": {
+        "cta_label": "See the pricing elements"
+      },
+      "set": {
+        "cta_label": "Pricing elements"
+      }
+    },
+    {
+      "table": "tt_content",
+      "uid": 236805,
+      "expect": {
+        "cta_label": "See the team elements"
+      },
+      "set": {
+        "cta_label": "Team elements"
+      }
+    },
+    {
+      "table": "tt_content",
+      "uid": 236808,
+      "expect": {
+        "cta_label": "See the data elements"
+      },
+      "set": {
+        "cta_label": "Explore data elements"
+      }
+    },
+    {
+      "table": "tt_content",
+      "uid": 236817,
+      "expect": {
+        "cta_label": "See the logo elements"
+      },
+      "set": {
+        "cta_label": "Logo elements"
+      }
+    },
+    {
+      "table": "tt_content",
+      "uid": 236819,
+      "expect": {
+        "cta_label": "See before-and-after results"
+      },
+      "set": {
+        "cta_label": "Compare results"
+      }
+    },
+    {
+      "table": "tt_content",
+      "uid": 236829,
+      "expect": {
+        "cta_label": "See roadmap progress bars"
+      },
+      "set": {
+        "cta_label": "Roadmap progress"
+      }
+    },
+    {
+      "table": "tt_content",
+      "uid": 236830,
+      "expect": {
+        "cta_label": "Read the Content Blocks docs"
+      },
+      "set": {
+        "cta_label": "Content Blocks docs"
+      }
+    },
+    {
+      "table": "tt_content",
+      "uid": 236837,
+      "expect": {
+        "cta_label": "Browse all 25 themes"
+      },
+      "set": {
+        "cta_label": "Explore 25 themes"
+      }
+    },
+    {
+      "table": "tt_content",
+      "uid": 236858,
+      "expect": {
+        "cta_label": "Read the template on GitHub"
+      },
+      "set": {
+        "cta_label": "Template on GitHub"
+      }
+    },
+    {
+      "table": "tt_content",
+      "uid": 236859,
+      "expect": {
+        "cta_label": "Read the template on GitHub"
+      },
+      "set": {
+        "cta_label": "Template on GitHub"
+      }
+    },
+    {
+      "table": "tt_content",
+      "uid": 236860,
+      "expect": {
+        "cta_label": "Read the template on GitHub"
+      },
+      "set": {
+        "cta_label": "Template on GitHub"
+      }
+    },
+    {
+      "table": "tt_content",
+      "uid": 236862,
+      "expect": {
+        "cta_label": "Read the template on GitHub"
+      },
+      "set": {
+        "cta_label": "Template on GitHub"
+      }
+    },
+    {
+      "table": "tt_content",
+      "uid": 236863,
+      "expect": {
+        "cta_label": "Read the template on GitHub"
+      },
+      "set": {
+        "cta_label": "Template on GitHub"
+      }
+    },
+    {
+      "table": "tt_content",
+      "uid": 236864,
+      "expect": {
+        "cta_label": "See the data tables"
+      },
+      "set": {
+        "cta_label": "Data tables"
+      }
+    },
+    {
+      "table": "tt_content",
+      "uid": 236865,
+      "expect": {
+        "cta_label": "Read the licence notices on GitHub"
+      },
+      "set": {
+        "cta_label": "Licences on GitHub"
+      }
+    },
+    {
+      "table": "tt_content",
+      "uid": 236866,
+      "expect": {
+        "cta_label": "Read the template on GitHub"
+      },
+      "set": {
+        "cta_label": "Template on GitHub"
+      }
+    },
+    {
+      "table": "tt_content",
+      "uid": 236867,
+      "expect": {
+        "cta_label": "Read the template on GitHub"
+      },
+      "set": {
+        "cta_label": "Template on GitHub"
+      }
+    },
+    {
+      "table": "tt_content",
+      "uid": 236869,
+      "expect": {
+        "cta_label": "Read the template on GitHub",
+        "badge_text": "Save €178 a year"
+      },
+      "set": {
+        "cta_label": "Template on GitHub",
+        "badge_text": "Save €178 annually"
+      }
+    },
+    {
+      "table": "tt_content",
+      "uid": 236870,
+      "expect": {
+        "cta_label": "Read the template on GitHub"
+      },
+      "set": {
+        "cta_label": "Template on GitHub"
+      }
+    },
+    {
+      "table": "tt_content",
+      "uid": 236872,
+      "expect": {
+        "cta_label": "Read the template on GitHub"
+      },
+      "set": {
+        "cta_label": "Template on GitHub"
+      }
+    },
+    {
+      "table": "tt_content",
+      "uid": 236873,
+      "expect": {
+        "cta_label": "Read the template on GitHub"
+      },
+      "set": {
+        "cta_label": "Template on GitHub"
+      }
+    },
+    {
+      "table": "tt_content",
+      "uid": 236875,
+      "expect": {
+        "cta_label": "Ask on the issue tracker"
+      },
+      "set": {
+        "cta_label": "Ask on GitHub"
+      }
+    },
+    {
+      "table": "tt_content",
+      "uid": 236876,
+      "expect": {
+        "cta_label": "Read the template on GitHub"
+      },
+      "set": {
+        "cta_label": "Template on GitHub"
+      }
+    },
+    {
+      "table": "tt_content",
+      "uid": 236878,
+      "expect": {
+        "cta_label": "See the form elements"
+      },
+      "set": {
+        "cta_label": "Form elements"
+      }
+    },
+    {
+      "table": "tt_content",
+      "uid": 236881,
+      "expect": {
+        "cta_label": "Read the template on GitHub"
+      },
+      "set": {
+        "cta_label": "Template on GitHub"
+      }
+    },
+    {
+      "table": "tt_content",
+      "uid": 236886,
+      "expect": {
+        "cta_label": "See the article layouts"
+      },
+      "set": {
+        "cta_label": "Article layouts"
+      }
+    },
+    {
+      "table": "tt_content",
+      "uid": 236898,
+      "expect": {
+        "cta_label": "See it in the Matcha theme"
+      },
+      "set": {
+        "cta_label": "Preview Matcha"
+      }
+    },
+    {
+      "table": "tt_content",
+      "uid": 236901,
+      "expect": {
+        "cta_label": "See the article layouts"
+      },
+      "set": {
+        "cta_label": "Article layouts"
+      }
+    },
+    {
+      "table": "tt_content",
+      "uid": 236902,
+      "expect": {
+        "cta_label": "Open the data chapter"
+      },
+      "set": {
+        "cta_label": "Data elements"
+      }
+    },
+    {
+      "table": "tt_content",
+      "uid": 236905,
+      "expect": {
+        "cta_label": "See the community sign-up"
+      },
+      "set": {
+        "cta_label": "Community registration"
+      }
+    },
+    {
+      "table": "tt_content",
+      "uid": 236908,
+      "expect": {
+        "cta_label": "See the contact elements"
+      },
+      "set": {
+        "cta_label": "Contact elements"
+      }
+    },
+    {
+      "table": "tt_content",
+      "uid": 236909,
+      "expect": {
+        "cta_label": "Compare the testimonial elements"
+      },
+      "set": {
+        "cta_label": "Compare testimonials"
+      }
+    },
+    {
+      "table": "tt_content",
+      "uid": 236913,
+      "expect": {
+        "cta_label": "See the sign-up elements"
+      },
+      "set": {
+        "cta_label": "Registration elements"
+      }
+    },
+    {
+      "table": "tt_content",
+      "uid": 236914,
+      "expect": {
+        "cta_label": "See the sign-up elements"
+      },
+      "set": {
+        "cta_label": "Registration elements"
+      }
+    },
+    {
+      "table": "tt_content",
+      "uid": 236915,
+      "expect": {
+        "cta_label": "Browse the content elements"
+      },
+      "set": {
+        "cta_label": "Content elements"
+      }
+    },
+    {
+      "table": "tt_content",
+      "uid": 236916,
+      "expect": {
+        "cta_label": "See the form elements"
+      },
+      "set": {
+        "cta_label": "Form elements"
+      }
+    },
+    {
+      "table": "tt_content",
+      "uid": 236920,
+      "expect": {
+        "cta_label": "See the conversion elements"
+      },
+      "set": {
+        "cta_label": "Explore conversion"
+      }
+    },
+    {
+      "table": "tt_content",
+      "uid": 236922,
+      "expect": {
+        "cta_label": "See the booking elements"
+      },
+      "set": {
+        "cta_label": "Booking elements"
+      }
+    },
+    {
+      "table": "tt_content",
+      "uid": 236925,
+      "expect": {
+        "cta_label": "See the content elements"
+      },
+      "set": {
+        "cta_label": "Explore content elements"
+      }
+    },
+    {
+      "table": "tt_content",
+      "uid": 236932,
+      "expect": {
+        "cta_label": "Browse all 250 elements",
+        "header": "make up every element, and a test fails if one is missing"
+      },
+      "set": {
+        "cta_label": "All 250 elements",
+        "header": "make up each tested content element"
+      }
+    },
+    {
+      "table": "tt_content",
+      "uid": 236935,
+      "expect": {
+        "cta_label": "Read the accessibility statement"
+      },
+      "set": {
+        "cta_label": "Accessibility statement"
+      }
+    },
+    {
+      "table": "tt_content",
+      "uid": 236941,
+      "expect": {
+        "cta_label": "Browse all 250 elements"
+      },
+      "set": {
+        "cta_label": "All 250 elements"
+      }
+    },
+    {
+      "table": "tt_content",
+      "uid": 236943,
+      "expect": {
+        "cta_label": "See the tests on GitHub"
+      },
+      "set": {
+        "cta_label": "Tests on GitHub"
+      }
+    },
+    {
+      "table": "tt_content",
+      "uid": 236950,
+      "expect": {
+        "cta_label": "Browse all 250 elements",
+        "bodytext": "<p>Astryx for TYPO3 has moved fast and kept its shape. Fifteen releases in eight weeks, and what each release is checked against stayed small: four layers of components, four breakpoints that every element shares and two languages for every label.</p><p>A switch swaps the two halves. In the source order the text always comes first, because figures without context are just a list of numbers.</p>"
+      },
+      "set": {
+        "cta_label": "All 250 elements",
+        "bodytext": "<p>We shipped fifteen Astryx for TYPO3 releases in eight weeks. Each release passed the same checks across four component layers, four shared breakpoints and two languages.</p><p>You can switch the position of the figures and the text. In the source, the explanation always comes first so readers know what the numbers mean.</p>"
+      }
+    },
+    {
+      "table": "tt_content",
+      "uid": 236955,
+      "expect": {
+        "cta_label": "See the source on GitHub"
+      },
+      "set": {
+        "cta_label": "Source on GitHub"
+      }
+    },
+    {
+      "table": "tt_content",
+      "uid": 236958,
+      "expect": {
+        "cta_label": "See the pricing elements"
+      },
+      "set": {
+        "cta_label": "Pricing elements"
+      }
+    },
+    {
+      "table": "tt_content",
+      "uid": 236961,
+      "expect": {
+        "cta_label": "See the pricing elements"
+      },
+      "set": {
+        "cta_label": "Pricing elements"
+      }
+    },
+    {
+      "table": "tt_content",
+      "uid": 236962,
+      "expect": {
+        "cta_label": "See the pricing elements"
+      },
+      "set": {
+        "cta_label": "Pricing elements"
+      }
+    },
+    {
+      "table": "tt_content",
+      "uid": 236964,
+      "expect": {
+        "cta_label": "Read the TYPO3 news"
+      },
+      "set": {
+        "cta_label": "TYPO3 news"
+      }
+    },
+    {
+      "table": "tt_content",
+      "uid": 236965,
+      "expect": {
+        "cta_label": "Read about the form framework"
+      },
+      "set": {
+        "cta_label": "Form Framework guide"
+      }
+    },
+    {
+      "table": "tt_content",
+      "uid": 236966,
+      "expect": {
+        "cta_label": "Request a callback by email"
+      },
+      "set": {
+        "cta_label": "Request a callback"
+      }
+    },
+    {
+      "table": "tt_content",
+      "uid": 236967,
+      "expect": {
+        "cta_label": "Read the TYPO3 documentation"
+      },
+      "set": {
+        "cta_label": "TYPO3 documentation"
+      }
+    },
+    {
+      "table": "tt_content",
+      "uid": 236968,
+      "expect": {
+        "cta_label": "See the content elements"
+      },
+      "set": {
+        "cta_label": "Explore content elements"
+      }
+    },
+    {
+      "table": "tt_content",
+      "uid": 236973,
+      "expect": {
+        "cta_label": "Send feedback by email"
+      },
+      "set": {
+        "cta_label": "Email feedback"
+      }
+    },
+    {
+      "table": "tt_content",
+      "uid": 236974,
+      "expect": {
+        "cta_label": "See the social-proof elements"
+      },
+      "set": {
+        "cta_label": "Social proof"
+      }
+    },
+    {
+      "table": "tt_content",
+      "uid": 236978,
+      "expect": {
+        "cta_label": "Read about the form framework"
+      },
+      "set": {
+        "cta_label": "Form Framework guide"
+      }
+    },
+    {
+      "table": "tt_content",
+      "uid": 236979,
+      "expect": {
+        "cta_label": "See the TYPO3 partners"
+      },
+      "set": {
+        "cta_label": "TYPO3 partners"
+      }
+    },
+    {
+      "table": "tt_content",
+      "uid": 236984,
+      "expect": {
+        "cta_label": "See all 25 themes"
+      },
+      "set": {
+        "cta_label": "All 25 themes"
+      }
+    },
+    {
+      "table": "tt_content",
+      "uid": 236999,
+      "expect": {
+        "cta_label": "Open the footer chapter"
+      },
+      "set": {
+        "cta_label": "Footer elements"
+      }
+    },
+    {
+      "table": "tt_content",
+      "uid": 237004,
+      "expect": {
+        "cta_label": "Back to all components"
+      },
+      "set": {
+        "cta_label": "All components"
+      }
+    },
+    {
+      "table": "tt_content",
+      "uid": 237007,
+      "expect": {
+        "cta_label": "See the sign-up elements"
+      },
+      "set": {
+        "cta_label": "Registration elements"
+      }
+    },
+    {
+      "table": "tt_content",
+      "uid": 237018,
+      "expect": {
+        "cta_label": "Read the full imprint"
+      },
+      "set": {
+        "cta_label": "Full imprint"
+      }
+    },
+    {
+      "table": "tt_content",
+      "uid": 237021,
+      "expect": {
+        "cta_label": "See the sign-up elements"
+      },
+      "set": {
+        "cta_label": "Registration elements"
+      }
+    },
+    {
+      "table": "tt_content",
+      "uid": 237028,
+      "expect": {
+        "cta_label": "Read the accessibility statement"
+      },
+      "set": {
+        "cta_label": "Accessibility statement"
+      }
+    },
+    {
+      "table": "tt_content",
+      "uid": 237052,
+      "expect": {
+        "cta_label": "Browse all 250 elements",
+        "bodytext": "<p>Astryx for TYPO3 has moved fast and kept its shape. Fifteen releases in eight weeks, and what each release is checked against stayed small: four layers of components, four breakpoints that every element shares and two languages for every label.</p><p>A switch swaps the two halves. In the source order the text always comes first, because figures without context are just a list of numbers.</p>"
+      },
+      "set": {
+        "cta_label": "All 250 elements",
+        "bodytext": "<p>We shipped fifteen Astryx for TYPO3 releases in eight weeks. Each release passed the same checks across four component layers, four shared breakpoints and two languages.</p><p>You can switch the position of the figures and the text. In the source, the explanation always comes first so readers know what the numbers mean.</p>"
+      }
+    },
+    {
+      "table": "tt_content",
+      "uid": 237054,
+      "expect": {
+        "cta_label": "Read the licence notices on GitHub"
+      },
+      "set": {
+        "cta_label": "Licences on GitHub"
+      }
+    },
+    {
+      "table": "tt_content",
+      "uid": 237055,
+      "expect": {
+        "cta_label": "Read the template on GitHub"
+      },
+      "set": {
+        "cta_label": "Template on GitHub"
+      }
+    },
+    {
+      "table": "tt_content",
+      "uid": 237061,
+      "expect": {
+        "cta_label": "Read about the form framework"
+      },
+      "set": {
+        "cta_label": "Form Framework guide"
+      }
+    },
+    {
+      "table": "tt_content",
+      "uid": 237062,
+      "expect": {
+        "cta_label": "See the pricing elements"
+      },
+      "set": {
+        "cta_label": "Pricing elements"
+      }
+    },
+    {
+      "table": "tt_content",
+      "uid": 237073,
+      "expect": {
+        "cta_label": "Browse all 250 elements",
+        "bodytext": "<p>Astryx for TYPO3 has moved fast and kept its shape. Fifteen releases in eight weeks, and what each release is checked against stayed small: four layers of components, four breakpoints that every element shares and two languages for every label.</p><p>A switch swaps the two halves. In the source order the text always comes first, because figures without context are just a list of numbers.</p>"
+      },
+      "set": {
+        "cta_label": "All 250 elements",
+        "bodytext": "<p>We shipped fifteen Astryx for TYPO3 releases in eight weeks. Each release passed the same checks across four component layers, four shared breakpoints and two languages.</p><p>You can switch the position of the figures and the text. In the source, the explanation always comes first so readers know what the numbers mean.</p>"
+      }
+    },
+    {
+      "table": "tt_content",
+      "uid": 237075,
+      "expect": {
+        "cta_label": "Read the licence notices on GitHub"
+      },
+      "set": {
+        "cta_label": "Licences on GitHub"
+      }
+    },
+    {
+      "table": "tt_content",
+      "uid": 237076,
+      "expect": {
+        "cta_label": "Read the template on GitHub"
+      },
+      "set": {
+        "cta_label": "Template on GitHub"
+      }
+    },
+    {
+      "table": "tt_content",
+      "uid": 237082,
+      "expect": {
+        "cta_label": "Read about the form framework"
+      },
+      "set": {
+        "cta_label": "Form Framework guide"
+      }
+    },
+    {
+      "table": "tt_content",
+      "uid": 237083,
+      "expect": {
+        "cta_label": "See the pricing elements"
+      },
+      "set": {
+        "cta_label": "Pricing elements"
+      }
+    },
+    {
+      "table": "tt_content",
+      "uid": 237094,
+      "expect": {
+        "cta_label": "Browse all 250 elements",
+        "bodytext": "<p>Astryx for TYPO3 has moved fast and kept its shape. Fifteen releases in eight weeks, and what each release is checked against stayed small: four layers of components, four breakpoints that every element shares and two languages for every label.</p><p>A switch swaps the two halves. In the source order the text always comes first, because figures without context are just a list of numbers.</p>"
+      },
+      "set": {
+        "cta_label": "All 250 elements",
+        "bodytext": "<p>We shipped fifteen Astryx for TYPO3 releases in eight weeks. Each release passed the same checks across four component layers, four shared breakpoints and two languages.</p><p>You can switch the position of the figures and the text. In the source, the explanation always comes first so readers know what the numbers mean.</p>"
+      }
+    },
+    {
+      "table": "tt_content",
+      "uid": 237096,
+      "expect": {
+        "cta_label": "Read the licence notices on GitHub"
+      },
+      "set": {
+        "cta_label": "Licences on GitHub"
+      }
+    },
+    {
+      "table": "tt_content",
+      "uid": 237097,
+      "expect": {
+        "cta_label": "Read the template on GitHub"
+      },
+      "set": {
+        "cta_label": "Template on GitHub"
+      }
+    },
+    {
+      "table": "tt_content",
+      "uid": 237103,
+      "expect": {
+        "cta_label": "Read about the form framework"
+      },
+      "set": {
+        "cta_label": "Form Framework guide"
+      }
+    },
+    {
+      "table": "tt_content",
+      "uid": 237104,
+      "expect": {
+        "cta_label": "See the pricing elements"
+      },
+      "set": {
+        "cta_label": "Pricing elements"
+      }
+    },
+    {
+      "table": "tt_content",
+      "uid": 237115,
+      "expect": {
+        "cta_label": "Browse all 250 elements",
+        "bodytext": "<p>Astryx for TYPO3 has moved fast and kept its shape. Fifteen releases in eight weeks, and what each release is checked against stayed small: four layers of components, four breakpoints that every element shares and two languages for every label.</p><p>A switch swaps the two halves. In the source order the text always comes first, because figures without context are just a list of numbers.</p>"
+      },
+      "set": {
+        "cta_label": "All 250 elements",
+        "bodytext": "<p>We shipped fifteen Astryx for TYPO3 releases in eight weeks. Each release passed the same checks across four component layers, four shared breakpoints and two languages.</p><p>You can switch the position of the figures and the text. In the source, the explanation always comes first so readers know what the numbers mean.</p>"
+      }
+    },
+    {
+      "table": "tt_content",
+      "uid": 237117,
+      "expect": {
+        "cta_label": "Read the licence notices on GitHub"
+      },
+      "set": {
+        "cta_label": "Licences on GitHub"
+      }
+    },
+    {
+      "table": "tt_content",
+      "uid": 237118,
+      "expect": {
+        "cta_label": "Read the template on GitHub"
+      },
+      "set": {
+        "cta_label": "Template on GitHub"
+      }
+    },
+    {
+      "table": "tt_content",
+      "uid": 237124,
+      "expect": {
+        "cta_label": "Read about the form framework"
+      },
+      "set": {
+        "cta_label": "Form Framework guide"
+      }
+    },
+    {
+      "table": "tt_content",
+      "uid": 237125,
+      "expect": {
+        "cta_label": "See the pricing elements"
+      },
+      "set": {
+        "cta_label": "Pricing elements"
+      }
+    },
+    {
+      "table": "tt_content",
+      "uid": 237136,
+      "expect": {
+        "cta_label": "Browse all 250 elements",
+        "bodytext": "<p>Astryx for TYPO3 has moved fast and kept its shape. Fifteen releases in eight weeks, and what each release is checked against stayed small: four layers of components, four breakpoints that every element shares and two languages for every label.</p><p>A switch swaps the two halves. In the source order the text always comes first, because figures without context are just a list of numbers.</p>"
+      },
+      "set": {
+        "cta_label": "All 250 elements",
+        "bodytext": "<p>We shipped fifteen Astryx for TYPO3 releases in eight weeks. Each release passed the same checks across four component layers, four shared breakpoints and two languages.</p><p>You can switch the position of the figures and the text. In the source, the explanation always comes first so readers know what the numbers mean.</p>"
+      }
+    },
+    {
+      "table": "tt_content",
+      "uid": 237138,
+      "expect": {
+        "cta_label": "Read the licence notices on GitHub"
+      },
+      "set": {
+        "cta_label": "Licences on GitHub"
+      }
+    },
+    {
+      "table": "tt_content",
+      "uid": 237139,
+      "expect": {
+        "cta_label": "Read the template on GitHub"
+      },
+      "set": {
+        "cta_label": "Template on GitHub"
+      }
+    },
+    {
+      "table": "tt_content",
+      "uid": 237145,
+      "expect": {
+        "cta_label": "Read about the form framework"
+      },
+      "set": {
+        "cta_label": "Form Framework guide"
+      }
+    },
+    {
+      "table": "tt_content",
+      "uid": 237146,
+      "expect": {
+        "cta_label": "See the pricing elements"
+      },
+      "set": {
+        "cta_label": "Pricing elements"
+      }
+    },
+    {
+      "table": "tt_content",
+      "uid": 237157,
+      "expect": {
+        "cta_label": "Browse all 250 elements",
+        "bodytext": "<p>Astryx for TYPO3 has moved fast and kept its shape. Fifteen releases in eight weeks, and what each release is checked against stayed small: four layers of components, four breakpoints that every element shares and two languages for every label.</p><p>A switch swaps the two halves. In the source order the text always comes first, because figures without context are just a list of numbers.</p>"
+      },
+      "set": {
+        "cta_label": "All 250 elements",
+        "bodytext": "<p>We shipped fifteen Astryx for TYPO3 releases in eight weeks. Each release passed the same checks across four component layers, four shared breakpoints and two languages.</p><p>You can switch the position of the figures and the text. In the source, the explanation always comes first so readers know what the numbers mean.</p>"
+      }
+    },
+    {
+      "table": "tt_content",
+      "uid": 237159,
+      "expect": {
+        "cta_label": "Read the licence notices on GitHub"
+      },
+      "set": {
+        "cta_label": "Licences on GitHub"
+      }
+    },
+    {
+      "table": "tt_content",
+      "uid": 237160,
+      "expect": {
+        "cta_label": "Read the template on GitHub"
+      },
+      "set": {
+        "cta_label": "Template on GitHub"
+      }
+    },
+    {
+      "table": "tt_content",
+      "uid": 237166,
+      "expect": {
+        "cta_label": "Read about the form framework"
+      },
+      "set": {
+        "cta_label": "Form Framework guide"
+      }
+    },
+    {
+      "table": "tt_content",
+      "uid": 237167,
+      "expect": {
+        "cta_label": "See the pricing elements"
+      },
+      "set": {
+        "cta_label": "Pricing elements"
+      }
+    },
+    {
+      "table": "tt_content",
+      "uid": 237178,
+      "expect": {
+        "cta_label": "Browse all 250 elements",
+        "bodytext": "<p>Astryx for TYPO3 has moved fast and kept its shape. Fifteen releases in eight weeks, and what each release is checked against stayed small: four layers of components, four breakpoints that every element shares and two languages for every label.</p><p>A switch swaps the two halves. In the source order the text always comes first, because figures without context are just a list of numbers.</p>"
+      },
+      "set": {
+        "cta_label": "All 250 elements",
+        "bodytext": "<p>We shipped fifteen Astryx for TYPO3 releases in eight weeks. Each release passed the same checks across four component layers, four shared breakpoints and two languages.</p><p>You can switch the position of the figures and the text. In the source, the explanation always comes first so readers know what the numbers mean.</p>"
+      }
+    },
+    {
+      "table": "tt_content",
+      "uid": 237180,
+      "expect": {
+        "cta_label": "Read the licence notices on GitHub"
+      },
+      "set": {
+        "cta_label": "Licences on GitHub"
+      }
+    },
+    {
+      "table": "tt_content",
+      "uid": 237181,
+      "expect": {
+        "cta_label": "Read the template on GitHub"
+      },
+      "set": {
+        "cta_label": "Template on GitHub"
+      }
+    },
+    {
+      "table": "tt_content",
+      "uid": 237187,
+      "expect": {
+        "cta_label": "Read about the form framework"
+      },
+      "set": {
+        "cta_label": "Form Framework guide"
+      }
+    },
+    {
+      "table": "tt_content",
+      "uid": 237188,
+      "expect": {
+        "cta_label": "See the pricing elements"
+      },
+      "set": {
+        "cta_label": "Pricing elements"
+      }
+    },
+    {
+      "table": "tt_content",
+      "uid": 237199,
+      "expect": {
+        "cta_label": "Browse all 250 elements",
+        "bodytext": "<p>Astryx for TYPO3 has moved fast and kept its shape. Fifteen releases in eight weeks, and what each release is checked against stayed small: four layers of components, four breakpoints that every element shares and two languages for every label.</p><p>A switch swaps the two halves. In the source order the text always comes first, because figures without context are just a list of numbers.</p>"
+      },
+      "set": {
+        "cta_label": "All 250 elements",
+        "bodytext": "<p>We shipped fifteen Astryx for TYPO3 releases in eight weeks. Each release passed the same checks across four component layers, four shared breakpoints and two languages.</p><p>You can switch the position of the figures and the text. In the source, the explanation always comes first so readers know what the numbers mean.</p>"
+      }
+    },
+    {
+      "table": "tt_content",
+      "uid": 237201,
+      "expect": {
+        "cta_label": "Read the licence notices on GitHub"
+      },
+      "set": {
+        "cta_label": "Licences on GitHub"
+      }
+    },
+    {
+      "table": "tt_content",
+      "uid": 237202,
+      "expect": {
+        "cta_label": "Read the template on GitHub"
+      },
+      "set": {
+        "cta_label": "Template on GitHub"
+      }
+    },
+    {
+      "table": "tt_content",
+      "uid": 237208,
+      "expect": {
+        "cta_label": "Read about the form framework"
+      },
+      "set": {
+        "cta_label": "Form Framework guide"
+      }
+    },
+    {
+      "table": "tt_content",
+      "uid": 237209,
+      "expect": {
+        "cta_label": "See the pricing elements"
+      },
+      "set": {
+        "cta_label": "Pricing elements"
+      }
+    },
+    {
+      "table": "tt_content",
+      "uid": 237220,
+      "expect": {
+        "cta_label": "Browse all 250 elements",
+        "bodytext": "<p>Astryx for TYPO3 has moved fast and kept its shape. Fifteen releases in eight weeks, and what each release is checked against stayed small: four layers of components, four breakpoints that every element shares and two languages for every label.</p><p>A switch swaps the two halves. In the source order the text always comes first, because figures without context are just a list of numbers.</p>"
+      },
+      "set": {
+        "cta_label": "All 250 elements",
+        "bodytext": "<p>We shipped fifteen Astryx for TYPO3 releases in eight weeks. Each release passed the same checks across four component layers, four shared breakpoints and two languages.</p><p>You can switch the position of the figures and the text. In the source, the explanation always comes first so readers know what the numbers mean.</p>"
+      }
+    },
+    {
+      "table": "tt_content",
+      "uid": 237222,
+      "expect": {
+        "cta_label": "Read the licence notices on GitHub"
+      },
+      "set": {
+        "cta_label": "Licences on GitHub"
+      }
+    },
+    {
+      "table": "tt_content",
+      "uid": 237223,
+      "expect": {
+        "cta_label": "Read the template on GitHub"
+      },
+      "set": {
+        "cta_label": "Template on GitHub"
+      }
+    },
+    {
+      "table": "tt_content",
+      "uid": 237229,
+      "expect": {
+        "cta_label": "Read about the form framework"
+      },
+      "set": {
+        "cta_label": "Form Framework guide"
+      }
+    },
+    {
+      "table": "tt_content",
+      "uid": 237230,
+      "expect": {
+        "cta_label": "See the pricing elements"
+      },
+      "set": {
+        "cta_label": "Pricing elements"
+      }
+    },
+    {
+      "table": "tt_content",
+      "uid": 237241,
+      "expect": {
+        "cta_label": "Browse all 250 elements",
+        "bodytext": "<p>Astryx for TYPO3 has moved fast and kept its shape. Fifteen releases in eight weeks, and what each release is checked against stayed small: four layers of components, four breakpoints that every element shares and two languages for every label.</p><p>A switch swaps the two halves. In the source order the text always comes first, because figures without context are just a list of numbers.</p>"
+      },
+      "set": {
+        "cta_label": "All 250 elements",
+        "bodytext": "<p>We shipped fifteen Astryx for TYPO3 releases in eight weeks. Each release passed the same checks across four component layers, four shared breakpoints and two languages.</p><p>You can switch the position of the figures and the text. In the source, the explanation always comes first so readers know what the numbers mean.</p>"
+      }
+    },
+    {
+      "table": "tt_content",
+      "uid": 237243,
+      "expect": {
+        "cta_label": "Read the licence notices on GitHub"
+      },
+      "set": {
+        "cta_label": "Licences on GitHub"
+      }
+    },
+    {
+      "table": "tt_content",
+      "uid": 237244,
+      "expect": {
+        "cta_label": "Read the template on GitHub"
+      },
+      "set": {
+        "cta_label": "Template on GitHub"
+      }
+    },
+    {
+      "table": "tt_content",
+      "uid": 237250,
+      "expect": {
+        "cta_label": "Read about the form framework"
+      },
+      "set": {
+        "cta_label": "Form Framework guide"
+      }
+    },
+    {
+      "table": "tt_content",
+      "uid": 237251,
+      "expect": {
+        "cta_label": "See the pricing elements"
+      },
+      "set": {
+        "cta_label": "Pricing elements"
+      }
+    },
+    {
+      "table": "tt_content",
+      "uid": 237262,
+      "expect": {
+        "cta_label": "Browse all 250 elements",
+        "bodytext": "<p>Astryx for TYPO3 has moved fast and kept its shape. Fifteen releases in eight weeks, and what each release is checked against stayed small: four layers of components, four breakpoints that every element shares and two languages for every label.</p><p>A switch swaps the two halves. In the source order the text always comes first, because figures without context are just a list of numbers.</p>"
+      },
+      "set": {
+        "cta_label": "All 250 elements",
+        "bodytext": "<p>We shipped fifteen Astryx for TYPO3 releases in eight weeks. Each release passed the same checks across four component layers, four shared breakpoints and two languages.</p><p>You can switch the position of the figures and the text. In the source, the explanation always comes first so readers know what the numbers mean.</p>"
+      }
+    },
+    {
+      "table": "tt_content",
+      "uid": 237264,
+      "expect": {
+        "cta_label": "Read the licence notices on GitHub"
+      },
+      "set": {
+        "cta_label": "Licences on GitHub"
+      }
+    },
+    {
+      "table": "tt_content",
+      "uid": 237265,
+      "expect": {
+        "cta_label": "Read the template on GitHub"
+      },
+      "set": {
+        "cta_label": "Template on GitHub"
+      }
+    },
+    {
+      "table": "tt_content",
+      "uid": 237271,
+      "expect": {
+        "cta_label": "Read about the form framework"
+      },
+      "set": {
+        "cta_label": "Form Framework guide"
+      }
+    },
+    {
+      "table": "tt_content",
+      "uid": 237272,
+      "expect": {
+        "cta_label": "See the pricing elements"
+      },
+      "set": {
+        "cta_label": "Pricing elements"
+      }
+    },
+    {
+      "table": "tt_content",
+      "uid": 237283,
+      "expect": {
+        "cta_label": "Browse all 250 elements",
+        "bodytext": "<p>Astryx for TYPO3 has moved fast and kept its shape. Fifteen releases in eight weeks, and what each release is checked against stayed small: four layers of components, four breakpoints that every element shares and two languages for every label.</p><p>A switch swaps the two halves. In the source order the text always comes first, because figures without context are just a list of numbers.</p>"
+      },
+      "set": {
+        "cta_label": "All 250 elements",
+        "bodytext": "<p>We shipped fifteen Astryx for TYPO3 releases in eight weeks. Each release passed the same checks across four component layers, four shared breakpoints and two languages.</p><p>You can switch the position of the figures and the text. In the source, the explanation always comes first so readers know what the numbers mean.</p>"
+      }
+    },
+    {
+      "table": "tt_content",
+      "uid": 237285,
+      "expect": {
+        "cta_label": "Read the licence notices on GitHub"
+      },
+      "set": {
+        "cta_label": "Licences on GitHub"
+      }
+    },
+    {
+      "table": "tt_content",
+      "uid": 237286,
+      "expect": {
+        "cta_label": "Read the template on GitHub"
+      },
+      "set": {
+        "cta_label": "Template on GitHub"
+      }
+    },
+    {
+      "table": "tt_content",
+      "uid": 237292,
+      "expect": {
+        "cta_label": "Read about the form framework"
+      },
+      "set": {
+        "cta_label": "Form Framework guide"
+      }
+    },
+    {
+      "table": "tt_content",
+      "uid": 237293,
+      "expect": {
+        "cta_label": "See the pricing elements"
+      },
+      "set": {
+        "cta_label": "Pricing elements"
+      }
+    },
+    {
+      "table": "tt_content",
+      "uid": 237304,
+      "expect": {
+        "cta_label": "Browse all 250 elements",
+        "bodytext": "<p>Astryx for TYPO3 has moved fast and kept its shape. Fifteen releases in eight weeks, and what each release is checked against stayed small: four layers of components, four breakpoints that every element shares and two languages for every label.</p><p>A switch swaps the two halves. In the source order the text always comes first, because figures without context are just a list of numbers.</p>"
+      },
+      "set": {
+        "cta_label": "All 250 elements",
+        "bodytext": "<p>We shipped fifteen Astryx for TYPO3 releases in eight weeks. Each release passed the same checks across four component layers, four shared breakpoints and two languages.</p><p>You can switch the position of the figures and the text. In the source, the explanation always comes first so readers know what the numbers mean.</p>"
+      }
+    },
+    {
+      "table": "tt_content",
+      "uid": 237306,
+      "expect": {
+        "cta_label": "Read the licence notices on GitHub"
+      },
+      "set": {
+        "cta_label": "Licences on GitHub"
+      }
+    },
+    {
+      "table": "tt_content",
+      "uid": 237307,
+      "expect": {
+        "cta_label": "Read the template on GitHub"
+      },
+      "set": {
+        "cta_label": "Template on GitHub"
+      }
+    },
+    {
+      "table": "tt_content",
+      "uid": 237313,
+      "expect": {
+        "cta_label": "Read about the form framework"
+      },
+      "set": {
+        "cta_label": "Form Framework guide"
+      }
+    },
+    {
+      "table": "tt_content",
+      "uid": 237314,
+      "expect": {
+        "cta_label": "See the pricing elements"
+      },
+      "set": {
+        "cta_label": "Pricing elements"
+      }
+    },
+    {
+      "table": "tt_content",
+      "uid": 237325,
+      "expect": {
+        "cta_label": "Browse all 250 elements",
+        "bodytext": "<p>Astryx for TYPO3 has moved fast and kept its shape. Fifteen releases in eight weeks, and what each release is checked against stayed small: four layers of components, four breakpoints that every element shares and two languages for every label.</p><p>A switch swaps the two halves. In the source order the text always comes first, because figures without context are just a list of numbers.</p>"
+      },
+      "set": {
+        "cta_label": "All 250 elements",
+        "bodytext": "<p>We shipped fifteen Astryx for TYPO3 releases in eight weeks. Each release passed the same checks across four component layers, four shared breakpoints and two languages.</p><p>You can switch the position of the figures and the text. In the source, the explanation always comes first so readers know what the numbers mean.</p>"
+      }
+    },
+    {
+      "table": "tt_content",
+      "uid": 237327,
+      "expect": {
+        "cta_label": "Read the licence notices on GitHub"
+      },
+      "set": {
+        "cta_label": "Licences on GitHub"
+      }
+    },
+    {
+      "table": "tt_content",
+      "uid": 237328,
+      "expect": {
+        "cta_label": "Read the template on GitHub"
+      },
+      "set": {
+        "cta_label": "Template on GitHub"
+      }
+    },
+    {
+      "table": "tt_content",
+      "uid": 237334,
+      "expect": {
+        "cta_label": "Read about the form framework"
+      },
+      "set": {
+        "cta_label": "Form Framework guide"
+      }
+    },
+    {
+      "table": "tt_content",
+      "uid": 237335,
+      "expect": {
+        "cta_label": "See the pricing elements"
+      },
+      "set": {
+        "cta_label": "Pricing elements"
+      }
+    },
+    {
+      "table": "tt_content",
+      "uid": 237346,
+      "expect": {
+        "cta_label": "Browse all 250 elements",
+        "bodytext": "<p>Astryx for TYPO3 has moved fast and kept its shape. Fifteen releases in eight weeks, and what each release is checked against stayed small: four layers of components, four breakpoints that every element shares and two languages for every label.</p><p>A switch swaps the two halves. In the source order the text always comes first, because figures without context are just a list of numbers.</p>"
+      },
+      "set": {
+        "cta_label": "All 250 elements",
+        "bodytext": "<p>We shipped fifteen Astryx for TYPO3 releases in eight weeks. Each release passed the same checks across four component layers, four shared breakpoints and two languages.</p><p>You can switch the position of the figures and the text. In the source, the explanation always comes first so readers know what the numbers mean.</p>"
+      }
+    },
+    {
+      "table": "tt_content",
+      "uid": 237348,
+      "expect": {
+        "cta_label": "Read the licence notices on GitHub"
+      },
+      "set": {
+        "cta_label": "Licences on GitHub"
+      }
+    },
+    {
+      "table": "tt_content",
+      "uid": 237349,
+      "expect": {
+        "cta_label": "Read the template on GitHub"
+      },
+      "set": {
+        "cta_label": "Template on GitHub"
+      }
+    },
+    {
+      "table": "tt_content",
+      "uid": 237355,
+      "expect": {
+        "cta_label": "Read about the form framework"
+      },
+      "set": {
+        "cta_label": "Form Framework guide"
+      }
+    },
+    {
+      "table": "tt_content",
+      "uid": 237356,
+      "expect": {
+        "cta_label": "See the pricing elements"
+      },
+      "set": {
+        "cta_label": "Pricing elements"
+      }
+    },
+    {
+      "table": "tt_content",
+      "uid": 237367,
+      "expect": {
+        "cta_label": "Browse all 250 elements",
+        "bodytext": "<p>Astryx for TYPO3 has moved fast and kept its shape. Fifteen releases in eight weeks, and what each release is checked against stayed small: four layers of components, four breakpoints that every element shares and two languages for every label.</p><p>A switch swaps the two halves. In the source order the text always comes first, because figures without context are just a list of numbers.</p>"
+      },
+      "set": {
+        "cta_label": "All 250 elements",
+        "bodytext": "<p>We shipped fifteen Astryx for TYPO3 releases in eight weeks. Each release passed the same checks across four component layers, four shared breakpoints and two languages.</p><p>You can switch the position of the figures and the text. In the source, the explanation always comes first so readers know what the numbers mean.</p>"
+      }
+    },
+    {
+      "table": "tt_content",
+      "uid": 237369,
+      "expect": {
+        "cta_label": "Read the licence notices on GitHub"
+      },
+      "set": {
+        "cta_label": "Licences on GitHub"
+      }
+    },
+    {
+      "table": "tt_content",
+      "uid": 237370,
+      "expect": {
+        "cta_label": "Read the template on GitHub"
+      },
+      "set": {
+        "cta_label": "Template on GitHub"
+      }
+    },
+    {
+      "table": "tt_content",
+      "uid": 237376,
+      "expect": {
+        "cta_label": "Read about the form framework"
+      },
+      "set": {
+        "cta_label": "Form Framework guide"
+      }
+    },
+    {
+      "table": "tt_content",
+      "uid": 237377,
+      "expect": {
+        "cta_label": "See the pricing elements"
+      },
+      "set": {
+        "cta_label": "Pricing elements"
+      }
+    },
+    {
+      "table": "tt_content",
+      "uid": 237388,
+      "expect": {
+        "cta_label": "Browse all 250 elements",
+        "bodytext": "<p>Astryx for TYPO3 has moved fast and kept its shape. Fifteen releases in eight weeks, and what each release is checked against stayed small: four layers of components, four breakpoints that every element shares and two languages for every label.</p><p>A switch swaps the two halves. In the source order the text always comes first, because figures without context are just a list of numbers.</p>"
+      },
+      "set": {
+        "cta_label": "All 250 elements",
+        "bodytext": "<p>We shipped fifteen Astryx for TYPO3 releases in eight weeks. Each release passed the same checks across four component layers, four shared breakpoints and two languages.</p><p>You can switch the position of the figures and the text. In the source, the explanation always comes first so readers know what the numbers mean.</p>"
+      }
+    },
+    {
+      "table": "tt_content",
+      "uid": 237390,
+      "expect": {
+        "cta_label": "Read the licence notices on GitHub"
+      },
+      "set": {
+        "cta_label": "Licences on GitHub"
+      }
+    },
+    {
+      "table": "tt_content",
+      "uid": 237391,
+      "expect": {
+        "cta_label": "Read the template on GitHub"
+      },
+      "set": {
+        "cta_label": "Template on GitHub"
+      }
+    },
+    {
+      "table": "tt_content",
+      "uid": 237397,
+      "expect": {
+        "cta_label": "Read about the form framework"
+      },
+      "set": {
+        "cta_label": "Form Framework guide"
+      }
+    },
+    {
+      "table": "tt_content",
+      "uid": 237398,
+      "expect": {
+        "cta_label": "See the pricing elements"
+      },
+      "set": {
+        "cta_label": "Pricing elements"
+      }
+    },
+    {
+      "table": "tt_content",
+      "uid": 237409,
+      "expect": {
+        "cta_label": "Browse all 250 elements",
+        "bodytext": "<p>Astryx for TYPO3 has moved fast and kept its shape. Fifteen releases in eight weeks, and what each release is checked against stayed small: four layers of components, four breakpoints that every element shares and two languages for every label.</p><p>A switch swaps the two halves. In the source order the text always comes first, because figures without context are just a list of numbers.</p>"
+      },
+      "set": {
+        "cta_label": "All 250 elements",
+        "bodytext": "<p>We shipped fifteen Astryx for TYPO3 releases in eight weeks. Each release passed the same checks across four component layers, four shared breakpoints and two languages.</p><p>You can switch the position of the figures and the text. In the source, the explanation always comes first so readers know what the numbers mean.</p>"
+      }
+    },
+    {
+      "table": "tt_content",
+      "uid": 237411,
+      "expect": {
+        "cta_label": "Read the licence notices on GitHub"
+      },
+      "set": {
+        "cta_label": "Licences on GitHub"
+      }
+    },
+    {
+      "table": "tt_content",
+      "uid": 237412,
+      "expect": {
+        "cta_label": "Read the template on GitHub"
+      },
+      "set": {
+        "cta_label": "Template on GitHub"
+      }
+    },
+    {
+      "table": "tt_content",
+      "uid": 237418,
+      "expect": {
+        "cta_label": "Read about the form framework"
+      },
+      "set": {
+        "cta_label": "Form Framework guide"
+      }
+    },
+    {
+      "table": "tt_content",
+      "uid": 237419,
+      "expect": {
+        "cta_label": "See the pricing elements"
+      },
+      "set": {
+        "cta_label": "Pricing elements"
+      }
+    },
+    {
+      "table": "tt_content",
+      "uid": 237430,
+      "expect": {
+        "cta_label": "Browse all 250 elements",
+        "bodytext": "<p>Astryx for TYPO3 has moved fast and kept its shape. Fifteen releases in eight weeks, and what each release is checked against stayed small: four layers of components, four breakpoints that every element shares and two languages for every label.</p><p>A switch swaps the two halves. In the source order the text always comes first, because figures without context are just a list of numbers.</p>"
+      },
+      "set": {
+        "cta_label": "All 250 elements",
+        "bodytext": "<p>We shipped fifteen Astryx for TYPO3 releases in eight weeks. Each release passed the same checks across four component layers, four shared breakpoints and two languages.</p><p>You can switch the position of the figures and the text. In the source, the explanation always comes first so readers know what the numbers mean.</p>"
+      }
+    },
+    {
+      "table": "tt_content",
+      "uid": 237432,
+      "expect": {
+        "cta_label": "Read the licence notices on GitHub"
+      },
+      "set": {
+        "cta_label": "Licences on GitHub"
+      }
+    },
+    {
+      "table": "tt_content",
+      "uid": 237433,
+      "expect": {
+        "cta_label": "Read the template on GitHub"
+      },
+      "set": {
+        "cta_label": "Template on GitHub"
+      }
+    },
+    {
+      "table": "tt_content",
+      "uid": 237439,
+      "expect": {
+        "cta_label": "Read about the form framework"
+      },
+      "set": {
+        "cta_label": "Form Framework guide"
+      }
+    },
+    {
+      "table": "tt_content",
+      "uid": 237440,
+      "expect": {
+        "cta_label": "See the pricing elements"
+      },
+      "set": {
+        "cta_label": "Pricing elements"
+      }
+    },
+    {
+      "table": "tt_content",
+      "uid": 237451,
+      "expect": {
+        "cta_label": "Browse all 250 elements",
+        "bodytext": "<p>Astryx for TYPO3 has moved fast and kept its shape. Fifteen releases in eight weeks, and what each release is checked against stayed small: four layers of components, four breakpoints that every element shares and two languages for every label.</p><p>A switch swaps the two halves. In the source order the text always comes first, because figures without context are just a list of numbers.</p>"
+      },
+      "set": {
+        "cta_label": "All 250 elements",
+        "bodytext": "<p>We shipped fifteen Astryx for TYPO3 releases in eight weeks. Each release passed the same checks across four component layers, four shared breakpoints and two languages.</p><p>You can switch the position of the figures and the text. In the source, the explanation always comes first so readers know what the numbers mean.</p>"
+      }
+    },
+    {
+      "table": "tt_content",
+      "uid": 237453,
+      "expect": {
+        "cta_label": "Read the licence notices on GitHub"
+      },
+      "set": {
+        "cta_label": "Licences on GitHub"
+      }
+    },
+    {
+      "table": "tt_content",
+      "uid": 237454,
+      "expect": {
+        "cta_label": "Read the template on GitHub"
+      },
+      "set": {
+        "cta_label": "Template on GitHub"
+      }
+    },
+    {
+      "table": "tt_content",
+      "uid": 237460,
+      "expect": {
+        "cta_label": "Read about the form framework"
+      },
+      "set": {
+        "cta_label": "Form Framework guide"
+      }
+    },
+    {
+      "table": "tt_content",
+      "uid": 237461,
+      "expect": {
+        "cta_label": "See the pricing elements"
+      },
+      "set": {
+        "cta_label": "Pricing elements"
+      }
+    },
+    {
+      "table": "tt_content",
+      "uid": 237472,
+      "expect": {
+        "cta_label": "Browse all 250 elements",
+        "bodytext": "<p>Astryx for TYPO3 has moved fast and kept its shape. Fifteen releases in eight weeks, and what each release is checked against stayed small: four layers of components, four breakpoints that every element shares and two languages for every label.</p><p>A switch swaps the two halves. In the source order the text always comes first, because figures without context are just a list of numbers.</p>"
+      },
+      "set": {
+        "cta_label": "All 250 elements",
+        "bodytext": "<p>We shipped fifteen Astryx for TYPO3 releases in eight weeks. Each release passed the same checks across four component layers, four shared breakpoints and two languages.</p><p>You can switch the position of the figures and the text. In the source, the explanation always comes first so readers know what the numbers mean.</p>"
+      }
+    },
+    {
+      "table": "tt_content",
+      "uid": 237474,
+      "expect": {
+        "cta_label": "Read the licence notices on GitHub"
+      },
+      "set": {
+        "cta_label": "Licences on GitHub"
+      }
+    },
+    {
+      "table": "tt_content",
+      "uid": 237475,
+      "expect": {
+        "cta_label": "Read the template on GitHub"
+      },
+      "set": {
+        "cta_label": "Template on GitHub"
+      }
+    },
+    {
+      "table": "tt_content",
+      "uid": 237481,
+      "expect": {
+        "cta_label": "Read about the form framework"
+      },
+      "set": {
+        "cta_label": "Form Framework guide"
+      }
+    },
+    {
+      "table": "tt_content",
+      "uid": 237482,
+      "expect": {
+        "cta_label": "See the pricing elements"
+      },
+      "set": {
+        "cta_label": "Pricing elements"
+      }
+    },
+    {
+      "table": "tt_content",
+      "uid": 237493,
+      "expect": {
+        "cta_label": "Browse all 250 elements",
+        "bodytext": "<p>Astryx for TYPO3 has moved fast and kept its shape. Fifteen releases in eight weeks, and what each release is checked against stayed small: four layers of components, four breakpoints that every element shares and two languages for every label.</p><p>A switch swaps the two halves. In the source order the text always comes first, because figures without context are just a list of numbers.</p>"
+      },
+      "set": {
+        "cta_label": "All 250 elements",
+        "bodytext": "<p>We shipped fifteen Astryx for TYPO3 releases in eight weeks. Each release passed the same checks across four component layers, four shared breakpoints and two languages.</p><p>You can switch the position of the figures and the text. In the source, the explanation always comes first so readers know what the numbers mean.</p>"
+      }
+    },
+    {
+      "table": "tt_content",
+      "uid": 237495,
+      "expect": {
+        "cta_label": "Read the licence notices on GitHub"
+      },
+      "set": {
+        "cta_label": "Licences on GitHub"
+      }
+    },
+    {
+      "table": "tt_content",
+      "uid": 237496,
+      "expect": {
+        "cta_label": "Read the template on GitHub"
+      },
+      "set": {
+        "cta_label": "Template on GitHub"
+      }
+    },
+    {
+      "table": "tt_content",
+      "uid": 237502,
+      "expect": {
+        "cta_label": "Read about the form framework"
+      },
+      "set": {
+        "cta_label": "Form Framework guide"
+      }
+    },
+    {
+      "table": "tt_content",
+      "uid": 237503,
+      "expect": {
+        "cta_label": "See the pricing elements"
+      },
+      "set": {
+        "cta_label": "Pricing elements"
+      }
+    },
+    {
+      "table": "tt_content",
+      "uid": 237514,
+      "expect": {
+        "cta_label": "Browse all 250 elements",
+        "bodytext": "<p>Astryx for TYPO3 has moved fast and kept its shape. Fifteen releases in eight weeks, and what each release is checked against stayed small: four layers of components, four breakpoints that every element shares and two languages for every label.</p><p>A switch swaps the two halves. In the source order the text always comes first, because figures without context are just a list of numbers.</p>"
+      },
+      "set": {
+        "cta_label": "All 250 elements",
+        "bodytext": "<p>We shipped fifteen Astryx for TYPO3 releases in eight weeks. Each release passed the same checks across four component layers, four shared breakpoints and two languages.</p><p>You can switch the position of the figures and the text. In the source, the explanation always comes first so readers know what the numbers mean.</p>"
+      }
+    },
+    {
+      "table": "tt_content",
+      "uid": 237516,
+      "expect": {
+        "cta_label": "Read the licence notices on GitHub"
+      },
+      "set": {
+        "cta_label": "Licences on GitHub"
+      }
+    },
+    {
+      "table": "tt_content",
+      "uid": 237517,
+      "expect": {
+        "cta_label": "Read the template on GitHub"
+      },
+      "set": {
+        "cta_label": "Template on GitHub"
+      }
+    },
+    {
+      "table": "tt_content",
+      "uid": 237523,
+      "expect": {
+        "cta_label": "Read about the form framework"
+      },
+      "set": {
+        "cta_label": "Form Framework guide"
+      }
+    },
+    {
+      "table": "tt_content",
+      "uid": 237524,
+      "expect": {
+        "cta_label": "See the pricing elements"
+      },
+      "set": {
+        "cta_label": "Pricing elements"
+      }
+    },
+    {
+      "table": "tt_content",
+      "uid": 237535,
+      "expect": {
+        "cta_label": "Browse all 250 elements",
+        "bodytext": "<p>Astryx for TYPO3 has moved fast and kept its shape. Fifteen releases in eight weeks, and what each release is checked against stayed small: four layers of components, four breakpoints that every element shares and two languages for every label.</p><p>A switch swaps the two halves. In the source order the text always comes first, because figures without context are just a list of numbers.</p>"
+      },
+      "set": {
+        "cta_label": "All 250 elements",
+        "bodytext": "<p>We shipped fifteen Astryx for TYPO3 releases in eight weeks. Each release passed the same checks across four component layers, four shared breakpoints and two languages.</p><p>You can switch the position of the figures and the text. In the source, the explanation always comes first so readers know what the numbers mean.</p>"
+      }
+    },
+    {
+      "table": "tt_content",
+      "uid": 237537,
+      "expect": {
+        "cta_label": "Read the licence notices on GitHub"
+      },
+      "set": {
+        "cta_label": "Licences on GitHub"
+      }
+    },
+    {
+      "table": "tt_content",
+      "uid": 237538,
+      "expect": {
+        "cta_label": "Read the template on GitHub"
+      },
+      "set": {
+        "cta_label": "Template on GitHub"
+      }
+    },
+    {
+      "table": "tt_content",
+      "uid": 237544,
+      "expect": {
+        "cta_label": "Read about the form framework"
+      },
+      "set": {
+        "cta_label": "Form Framework guide"
+      }
+    },
+    {
+      "table": "tt_content",
+      "uid": 237545,
+      "expect": {
+        "cta_label": "See the pricing elements"
+      },
+      "set": {
+        "cta_label": "Pricing elements"
+      }
+    },
+    {
+      "table": "tt_content",
+      "uid": 237556,
+      "expect": {
+        "cta_label": "Browse all 250 elements",
+        "bodytext": "<p>Astryx for TYPO3 has moved fast and kept its shape. Fifteen releases in eight weeks, and what each release is checked against stayed small: four layers of components, four breakpoints that every element shares and two languages for every label.</p><p>A switch swaps the two halves. In the source order the text always comes first, because figures without context are just a list of numbers.</p>"
+      },
+      "set": {
+        "cta_label": "All 250 elements",
+        "bodytext": "<p>We shipped fifteen Astryx for TYPO3 releases in eight weeks. Each release passed the same checks across four component layers, four shared breakpoints and two languages.</p><p>You can switch the position of the figures and the text. In the source, the explanation always comes first so readers know what the numbers mean.</p>"
+      }
+    },
+    {
+      "table": "tt_content",
+      "uid": 237558,
+      "expect": {
+        "cta_label": "Read the licence notices on GitHub"
+      },
+      "set": {
+        "cta_label": "Licences on GitHub"
+      }
+    },
+    {
+      "table": "tt_content",
+      "uid": 237559,
+      "expect": {
+        "cta_label": "Read the template on GitHub"
+      },
+      "set": {
+        "cta_label": "Template on GitHub"
+      }
+    },
+    {
+      "table": "tt_content",
+      "uid": 237565,
+      "expect": {
+        "cta_label": "Read about the form framework"
+      },
+      "set": {
+        "cta_label": "Form Framework guide"
+      }
+    },
+    {
+      "table": "tt_content",
+      "uid": 237566,
+      "expect": {
+        "cta_label": "See the pricing elements"
+      },
+      "set": {
+        "cta_label": "Pricing elements"
+      }
+    },
+    {
+      "table": "astryx_typo3_nav_item",
+      "uid": 14528,
+      "expect": {
+        "title": "A link to a page of this site prints its full address."
+      },
+      "set": {
+        "title": "Printed links include the full internal address"
+      }
+    },
+    {
+      "table": "tt_content",
+      "uid": 236933,
+      "expect": {
+        "badge_text": "+100 since version 2.0"
+      },
+      "set": {
+        "badge_text": "+100 since v2"
+      }
+    },
+    {
+      "table": "tt_content",
+      "uid": 236938,
+      "expect": {
+        "badge_text": "+5 points on 2025"
+      },
+      "set": {
+        "badge_text": "+5 since 2025"
+      }
+    },
+    {
+      "table": "tt_content",
+      "uid": 236951,
+      "expect": {
+        "badge_text": "Median of 40 city libraries"
+      },
+      "set": {
+        "badge_text": "40 libraries · median"
+      }
+    },
+    {
+      "table": "tt_content",
+      "uid": 236939,
+      "expect": {
+        "header": "Astryx components have a Fluid component of their own",
+        "bodytext": "<p>Astryx, the design system from Meta that this catalogue is built on, publishes 164 components. 159 of them have a Fluid counterpart here, so a TYPO3 template can use them by name.</p><p>The other five are not missing pieces. Theme, MediaTheme, LinkProvider, InternationalizationProvider and AppShell are React context providers: they hold settings for the components inside them and render no markup of their own, so a server-rendered page has nothing to draw for them.</p>"
+      },
+      "set": {
+        "header": "Astryx components have Fluid equivalents",
+        "bodytext": "<p>Meta’s Astryx design system includes 164 components. You can use 159 of them by name in a Fluid template.</p><p>The other five provide settings to React components. Theme, MediaTheme, LinkProvider, InternationalizationProvider and AppShell produce no markup of their own, so they need no Fluid equivalent.</p>"
+      }
+    },
+    {
+      "table": "astryx_typo3_label_value",
+      "uid": 10512,
+      "expect": {
+        "title": "Any layout an editor can build in rich text"
+      },
+      "set": {
+        "title": "Layouts in the rich text editor"
+      }
+    }
+  ]
+}
