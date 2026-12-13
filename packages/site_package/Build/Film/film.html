@@ -1278,17 +1278,10 @@ function coveredByNext(scene) {
   return next && next.type === 'askAnswer' && next.ask == null;
 }
 
-/**
- * The answers of a scene: each dissolves in under the veil; a picture leaves under the next one, or fades to
- * the stage before an ask or the close. Every framed answer fills the same band, so one simply covers the
- * one before; the full-frame opening fades over 0.9 s while the next comes up.
- */
-const VEIL_LIFT = 1600;
-/** The second half of the veil: the picture sinks into the stage colour before it leaves for an ask or the close. */
-function dimBefore(view, end) {
-  const veil = node('div', 'veil', view);
-  track(veil, [[end - 1300, { opacity: 0 }], [end - 80, { opacity: 0.72 }]]);
-}
+// Show the first image as the question types in its own band. Clip.timeAt
+// holds the first captured frame until playback begins at its original cue.
+// Only dissolve the frame once. Layering a second dark veil over the same
+// transition used to leave a nearly empty stage for a second or more.
 function answerFrames(layer, scene, parts, { full = false } = {}) {
   const covered = coveredByNext(scene);
   return parts.map((part, i) => {
@@ -1296,20 +1289,18 @@ function answerFrames(layer, scene, parts, { full = false } = {}) {
     const last = i === parts.length - 1;
     const name = `${scene.type === 'opening' ? 'opening picture' : `beat ${scene.index}${scene.chapter ? ` (${scene.chapter})` : ''}`}${parts.length > 1 ? `, picture ${i + 1}` : ''}`;
     const built = answerPart(layer, part, at, end, { full, focus: scene.focus ?? part.focus ?? null, name });
-    const inAt = full && i === 0 ? -1 : at - DISSOLVE.lead;
-    const inEnd = full && i === 0 ? 0 : at + DISSOLVE.tail;
-    // The veil lifts only for a picture that comes onto the dark stage (after an ask) or after a dark
-    // terminal; a picture that replaces another one dissolves over it directly, or it would dip and rise.
-    const onStage = !full && ((i === 0 && scene.ask != null) || (i > 0 && parts[i - 1].terminal != null && !part.terminal));
+    const asking = i === 0 && !full && scene.ask != null;
+    const inAt = full ? -1 : asking ? scene.start - 110 : at - DISSOLVE.lead;
+    const inEnd = full ? 0 : asking ? scene.start + 170 : at + DISSOLVE.tail;
     if (last && !covered) {
-      // Dark code examples already match the stage. A second veil obscures the code.
-      if (onStage && !part.darkExample) veilOver(built.view, inAt, end, VEIL_LIFT);
-      else if (!full && !part.darkExample) dimBefore(built.view, end);
-      opacity(built.box, inAt, inEnd, end - DISSOLVE.lead, end);
+      // Let the incoming frame cover the outgoing image, with a short tail
+      // for the final cut to credits. Keep titles and highlights readable.
+      const close = TL.scenes[scene.index + 1]?.type === 'close';
+      opacity(built.box, inAt, inEnd, end - (close ? 240 : 90), end + (close ? 0 : 150));
+    } else if (full) {
+      opacity(built.box, inAt, inEnd, end - 200, end + 350);
     } else {
-      if (onStage && !part.darkExample) veilOver(built.view, inAt, end + 5000, VEIL_LIFT);
-      if (full) opacity(built.box, inAt, inEnd, end - 200, end + 700);
-      else opacity(built.box, inAt, inEnd, end + DISSOLVE.tail, end + DISSOLVE.tail + 1);
+      opacity(built.box, inAt, inEnd, end + DISSOLVE.tail, end + DISSOLVE.tail + 1);
     }
     return built;
   });
@@ -1324,8 +1315,6 @@ builders.opening = (scene) => {
   track(built.push.firstChild ?? built.push, [[0, { filter: `blur(${OPENING.blur}px)` }], [gone - 300, { filter: `blur(${OPENING.blur}px)` }, SOFT], [gone - 300 + OPENING.sharpen, { filter: 'blur(0px)' }]]);
   const veil = node('div', 'd-veil', built.view);
   const steps = [[0, { opacity: OPENING.veil }], [gone - 200, { opacity: OPENING.veil }, SOFT], [gone + 1400, { opacity: 0 }]];
-  // A full-frame page that leaves for the dark stage: an even rate, so its brightness never jumps.
-  if (!coveredByNext(scene)) steps.push([Math.max(gone + 1401, scene.end - 1600), { opacity: 0 }], [Math.max(gone + 1402, scene.end - 100), { opacity: 0.94 }], [Math.max(gone + 1403, scene.end), { opacity: 1 }]);
   track(veil, steps);
   const scrim = node('div', 'd-scrim', layer);
   const title = node('div', 'd-title', layer, `<h1>${scene.title}</h1><p>${scene.audience}</p>${scene.clients ? `<p class="d-clients">${escape(CLIENTS)}</p>` : ''}`);

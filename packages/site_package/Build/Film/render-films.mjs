@@ -7,6 +7,7 @@
  *   node render-films.mjs --film=docx-editor --stills=1500,9000   # PNG stills into <cache>/stills/
  *   node render-films.mjs --film=docx-editor --range=0,8000  # a quick test render into <cache>/out/
  *   node render-films.mjs --film=docx-editor --remix         # new soundtrack on the current picture
+ *   node render-films.mjs --remake --film=home --refresh-picture  # refresh motion and preserve the approved format-2 poster
  *   node render-films.mjs --film=solr --refresh-picture    # redraw only (new screenshots); preserve audio, captions and copy
  *   node render-films.mjs --film=all --check-picture       # check unchanged timing/copy before redrawing
  *   node render-films.mjs --film=solr --remix --audio-bitrate=80k   # soundtrack at another AAC bitrate (default 112k)
@@ -78,7 +79,9 @@ const SILENT = process.argv.includes('--silent');
 const REVIEW_ONLY = process.argv.includes('--review');
 const SKIP_UNANSWERED = process.argv.includes('--skip-unanswered');
 const films = REMAKE ? remakes : registry;
-if (REMAKE && REFRESH_PICTURE) throw new Error('--refresh-picture/--check-picture are for films already rendered; a remake renders whole');
+if (REMAKE && REFRESH_PICTURE && (SILENT || REVIEW_ONLY || !argument('film') || argument('film') === 'all')) {
+    throw new Error('Refresh published remakes by film id, without --silent or --review');
+}
 if (SKIP_UNANSWERED && !(SILENT || REVIEW_ONLY || process.argv.includes('--list'))) throw new Error('--skip-unanswered is for silent review cuts only (--silent or --review): a film that ships has an answer in every beat');
 /** Review stills, contact sheets and silent cuts: with the review notes, outside the public lab (lib/capture.mjs internal()). */
 const REVIEWS = (REMAKE && !REFRESH_AUDIO ? internal('film/reviews') : null);
@@ -322,9 +325,11 @@ async function refreshPicture(id, spec, mp4, posterPng, timeline) {
     const scored = join(OUT, `${id}-original-audio.mp4`);
     await ffmpeg(['-i', mp4, '-i', join(target, current.mp4), '-map', '0:v:0', '-map', '1:a:0', '-c', 'copy', '-movflags', '+faststart', scored]);
     const hash = createHash('sha256').update(readFileSync(scored)).digest('hex').slice(0, 8);
-    const names = { mp4: `${id}-${hash}.mp4`, poster: `${id}-poster-${hash}.webp` };
-    const webp = spawnSync('cwebp', ['-quiet', '-q', '82', '-m', '6', '-resize', '1600', '0', posterPng, '-o', join(target, names.poster)]);
-    if (webp.status !== 0) throw new Error(`cwebp failed: ${webp.stderr}`);
+    const names = { mp4: `${id}-${hash}.mp4`, poster: REMAKE ? current.poster : `${id}-poster-${hash}.webp` };
+    if (!REMAKE) {
+        const webp = spawnSync('cwebp', ['-quiet', '-q', '82', '-m', '6', '-resize', '1600', '0', posterPng, '-o', join(target, names.poster)]);
+        if (webp.status !== 0) throw new Error(`cwebp failed: ${webp.stderr}`);
+    }
     renameSync(scored, join(target, names.mp4));
     const manifest = {
         ...current,
@@ -600,7 +605,7 @@ try {
             await Promise.all(pages.slice(1).map((p) => p.close()));
             const mp4 = join(OUT, `${id}.mp4`);
             const poster = join(OUT, `${id}-poster.png`);
-            writeFileSync(poster, await renderPoster(page, id, header(spec, duration)));
+            if (!(REMAKE && REFRESH_PICTURE)) writeFileSync(poster, await renderPoster(page, id, header(spec, duration)));
             await finishEncoding();
             encoding = (async () => {
                 await ffmpeg(webArgs({ input: master, crf: CRF, output: mp4 }));
