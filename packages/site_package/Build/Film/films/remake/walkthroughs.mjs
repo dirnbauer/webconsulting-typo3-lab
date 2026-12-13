@@ -25,7 +25,7 @@ export function tour(id, title, audience, promise, first, steps, close) {
         id, name, newFilm: !source, page: source ? source.page : 505, slug: source?.slug ?? '/', url: page,
         placements: source?.placements, accent: source?.accent ?? '#66c4e1',
         palette: source?.palette ?? ['#155d73', '#1b7a95', '#0f4555'], music: 'calm',
-        ...(id === 'home' ? { maxSeconds: 90 } : {}),
+        ...(id === 'home' ? { maxSeconds: 60 } : {}),
         title, audience, opening: { picture: { image: picture(first), evidence: 'visual', url: page }, say: promise },
         beats: steps.map(([key, ask, head, say, x, y]) => ({
             chapter: head, ask, say, ...(id === 'home' && !Array.isArray(key) ? { voiceAt: 'ask' } : {}),
@@ -34,7 +34,7 @@ export function tour(id, title, audience, promise, first, steps, close) {
         close: { line: id === 'home' ? 'Thank you, TYPO3 community!' : page, address: id === 'home' ? page : 'webconsulting.at', promptSign: false, say: close },
     });
 }
-const example = key => ({ image: capture('home-' + key), textPx: 32, focus: 'top', darkExample: true });
+const example = (key, head, cue) => ({ ...screen(capture('home-' + key), head), textPx: 32, darkExample: true, cue });
 const answer = (id, index) => editorial[id].scenes[index].answer;
 
 const screen = (image, head) => ({ image, focus: 'top', evidence: 'visual', ...(head ? { label: { head }, title: head } : {}) });
@@ -43,7 +43,6 @@ const backend = (file, head) => screen('vendor/webconsulting/desiderio/Resources
 export default Object.fromEntries([
     tour('home', 'TYPO3 the way we always wanted it - Desiderio', 'For editors and developers.',
         { show: 'Hundreds of pages, multiple sites, many languages? That’s when we choose TYPO3 with Desiderio.', say: 'Hundreds of pages, multiple sites, many languages? That’s when we choose typo three with Deh sideh rio.' }, 'home', [
-            [screen(shots('innesto')[0].image), 'Need another content element?', 'Innesto · From component to content', 'Innesto turns a shadcn component into a content element editors can reuse.'],
             [{ image: capture('create'), crop: [0, 0.235, 1, 0.595], focus: 'right', evidence: 'visual' }, 'Where does the design start?', 'One theme for 244 content elements', { show: 'Start in shadcn/ui Create. Style all 244 content elements.', say: 'Start in Shad C N, U I Create. Style all two hundred and forty four content elements.' }],
             [[
                 screen('vendor/webconsulting/webcon-templates/Resources/Private/Fixtures/Overview/templates-contact-sheet-b7e184bb.webp', '10 website templates'),
@@ -56,11 +55,14 @@ export default Object.fromEntries([
                 backend('feature-records-list-canvas-60f3efc5', 'Records List Types · Canvas'),
             ], 'How do I browse records?', 'Records List Types', 'Records List Types gives you cards for pictures, a compact list for scanning, and a canvas for connections.'],
             [screen(capture('home-skills')), 'What can my agent help with?', 'Skillflow · Browse TYPO3 skills', 'Browse the skills list to find a task for your agent.'],
-            [example('install'), 'Why a PHP CMS?', 'PHP and MySQL · No Node.js build', 'Decades of refinement. Install Desiderio with Composer.'],
-            [example('block'), 'Where does the text come from?', 'Content Blocks · config.yaml', { show: 'One YAML file defines the Content Block fields. Thanks, Nikita Hovratov.', say: 'One yamul file defines the Content Block fields. Thanks, Nikita Hovratov.' }],
-            [example('fluid'), 'How do I style that text?', 'Fluid · One badge, two variants', 'Pass text and a variant to a Fluid component. No JavaScript required. Thanks, Simon Praetorius.'],
-            [example('http'), 'Where does it render?', 'HTTP request → HTML response', 'The browser requests a page. PHP returns finished HTML.'],
-            [example('cache'), 'What happens when visitors arrive together?', 'StaticFileCache · More pages per second', { show: 'StaticFileCache serves more pages per second under load. In a separate test, our homepage responded about 300 times faster. Thanks, Tim Lochmüller.', say: 'Static File Cache serves more pages per second under load. In a separate test, our home page responded about three hundred times faster. Thanks, Tim Loch Müller.' }],
+            [[
+                example('block', 'Content Blocks · Nikita Hovratov'),
+                example('fluid', 'Fluid components · Simon Praetorius', 'Fluid'),
+                example('cache', 'StaticFileCache · Tim Lochmüller', 'Static'),
+            ], 'How does a field become a page?', 'From field to cached HTML', {
+                show: 'Content Blocks defines the fields. Fluid components turn their values into HTML on the server. StaticFileCache served about 200 times as many pages per second in our local load test.',
+                say: 'Content Blocks defines the fields. Fluid components turn their values into H T M L on the server. Static File Cache served about two hundred times as many pages per second in our local load test.',
+            }],
         ], 'Thank you to everyone who makes TYPO3 possible.'),
     tour('how-we-earn', 'Free software, paid support', 'For agencies building sites with Desiderio.',
         'You can use Desiderio on client sites for free. Here is what you pay for if you need our help.', 'pricing', [

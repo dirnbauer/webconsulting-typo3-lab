@@ -1304,7 +1304,7 @@ function answerFrames(layer, scene, parts, { full = false } = {}) {
       else if (!full && !part.darkExample) dimBefore(built.view, end);
       opacity(built.box, inAt, inEnd, end - DISSOLVE.lead, end);
     } else {
-      if (onStage) veilOver(built.view, inAt, end + 5000, VEIL_LIFT);
+      if (onStage && !part.darkExample) veilOver(built.view, inAt, end + 5000, VEIL_LIFT);
       if (full) opacity(built.box, inAt, inEnd, end - 200, end + 700);
       else opacity(built.box, inAt, inEnd, end + DISSOLVE.tail, end + DISSOLVE.tail + 1);
     }
