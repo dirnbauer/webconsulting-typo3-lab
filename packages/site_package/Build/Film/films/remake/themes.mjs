@@ -32,6 +32,7 @@ const pic = (image, head, extra = {}) => ({ image: FOOT + image, label: { eyebro
 export default Object.fromEntries([hubFilm({
     id: 'themes',
     name: 'Themes',
+    header: 'One page, three colour schemes',
     title: 'One theme preset, a new look',
     audience: 'For teams who want to change the look of their TYPO3 site.',
     page: 1311,

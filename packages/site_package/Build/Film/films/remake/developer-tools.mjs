@@ -19,6 +19,7 @@ const PAGE = `${FOOT}shots/overview-960.png`;
 export default Object.fromEntries([hubFilm({
     id: 'developer-tools',
     name: 'Developer tools',
+    header: 'Three tools for TYPO3 developers',
     title: 'Developer tools for TYPO3',
     audience: 'An editor that knows TYPO3, one desk for coding agents, and local models.',
     page: 10675,

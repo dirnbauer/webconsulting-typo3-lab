@@ -21,6 +21,7 @@ const label = (head) => ({ eyebrow: 'Inkling Small', head });
 export default Object.fromEntries([hubFilm({
     id: 'inkling-small',
     name: 'Inkling Small',
+    header: 'How much memory does Inkling Small need?',
     title: 'Inkling Small on your desk',
     audience: 'What it takes to run it: a Mac Studio with 256 GB, or two DGX Sparks.',
     page: 10679,

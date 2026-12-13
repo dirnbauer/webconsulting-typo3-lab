@@ -31,6 +31,7 @@ const MAC = 'MacBook Pro M1 Max 64 GB';
 export default Object.fromEntries([hubFilm({
     id: 'qwen-4-35b',
     name: 'Qwen 4 35B',
+    header: 'Qwen 4 35B answers ten TYPO3 questions',
     title: 'Qwen 4 35B on a laptop',
     audience: 'Run it locally for coding and TYPO3 questions, and check what it says.',
     page: 10680,

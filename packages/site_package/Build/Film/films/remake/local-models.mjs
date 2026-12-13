@@ -22,6 +22,7 @@ const QWEN = 'packages/site_package/Build/Film/footage/qwen-4-35b/';
 export default Object.fromEntries([hubFilm({
     id: 'local-models',
     name: 'Local models for TYPO3 work',
+    header: 'Connect TYPO3 to a local model',
     title: 'Local models for TYPO3 work',
     audience: 'When a model on your own machine is worth it, and how TYPO3 uses it.',
     page: 10678,
