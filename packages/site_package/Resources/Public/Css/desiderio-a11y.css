@@ -129,10 +129,9 @@ body[data-page-layout="1"] .desiderio-section.textmedia--media-above .d-lightbox
     }
 }
 
-/* A readable overview, with the original vector available in the lightbox. */
+/* Keep the diagram on the same reading edge as its heading and cards. */
 .textmedia--media-above .d-lightbox:is([data-d-lightbox-src*="/developer-tools/"], [data-d-lightbox-src*="dev-companion-skills"])[data-d-lightbox-src*=".svg"]:not([data-d-lightbox-src*="/coolify-"]) {
     display: block;
-    margin-inline: auto;
     inline-size: min(100%, 52rem);
 }
 
