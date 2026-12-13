@@ -54,3 +54,54 @@ for (const [slug, tour] of Object.entries(tours)) {
     expect(errors).toEqual([]);
   });
 }
+
+for (const language of ['en', 'de', 'hu', 'zh']) {
+  const translations = language === 'en' ? {} : JSON.parse(readFileSync(
+    `packages/site_package/Resources/Private/Data/Walkthroughs.${language}.json`, 'utf8',
+  ));
+  const translate = value => language === 'en' ? value : translations[value];
+  for (const [slug, tour] of Object.entries(tours)) {
+    test(`${language} walkthrough and caption language on ${slug}`, async ({ page }) => {
+      const prefix = language === 'en' ? '' : '/' + language;
+      const response = await page.goto(prefix + slug + '/');
+      expect(response.status()).toBe(200);
+      const section = page.locator('[data-lab-tour]');
+      await expect(section).toHaveAttribute('lang', language);
+      await expect(section.getByRole('heading')).toHaveText(translate(tour.title));
+      await expect(section.locator('[data-caption]')).toHaveText(tour.images.map(shot => translate(shot.caption)));
+      await expect(section.locator('.lab-tour__intro')).toContainText(translate(tour.description));
+      if (tour.film) {
+        const video = section.locator('video');
+        const tracks = await video.evaluate(async element => {
+          element.preload = 'metadata';
+          return Promise.all([...element.querySelectorAll('track')].map(async track => {
+            const loaded = new Promise((resolve, reject) => {
+              track.addEventListener('load', resolve, { once: true });
+              track.addEventListener('error', () => reject(new Error(track.src)), { once: true });
+            });
+            track.track.mode = track.default ? 'showing' : 'hidden';
+            if (track.readyState !== 2) await loaded;
+            return { code: track.srclang, selected: track.default, cues: [...track.track.cues].map(cue => cue.text) };
+          }));
+        });
+        expect(tracks.map(track => track.code).sort()).toEqual(['de', 'en', 'hu', 'zh']);
+        expect(tracks.filter(track => track.selected).map(track => track.code)).toEqual([language]);
+        const captions = tracks.find(track => track.selected).cues;
+        expect(captions.length).toBeGreaterThan(1);
+        for (const track of tracks) expect(track.cues).toHaveLength(captions.length);
+        const transcript = section.locator('details');
+        await expect(transcript).toHaveJSProperty('open', false);
+        await transcript.locator('summary').press('Enter');
+        await expect(transcript).toHaveJSProperty('open', true);
+        await expect(transcript).toContainText(captions.at(-1));
+      }
+      await section.locator('[data-shot]').first().press('Enter');
+      const dialog = section.getByRole('dialog');
+      await expect(dialog).toHaveAccessibleName(translate('Screenshot viewer'));
+      await expect(dialog.locator('[data-next]')).toHaveAccessibleName(translate('Next screenshot'));
+      await expect(dialog.locator('[data-current]')).toHaveText(translate(tour.images[0].caption));
+      await page.keyboard.press('Escape');
+      expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(1);
+    });
+  }
+}

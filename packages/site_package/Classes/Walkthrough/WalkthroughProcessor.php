@@ -4,12 +4,26 @@ declare(strict_types=1);
 
 namespace Webconsulting\SitePackage\Walkthrough;
 
+use TYPO3\CMS\Core\Site\Entity\SiteLanguage;
 use TYPO3\CMS\Frontend\ContentObject\ContentObjectRenderer;
 use TYPO3\CMS\Frontend\ContentObject\DataProcessorInterface;
 use TYPO3\CMS\Frontend\Page\PageInformation;
 
 final class WalkthroughProcessor implements DataProcessorInterface
 {
+    private const LANGUAGES = ['en' => 'English', 'de' => 'Deutsch', 'hu' => 'Magyar', 'zh' => '中文'];
+    private const LABELS = [
+        'steps' => 'Step by step',
+        'demo' => 'Try the live demos',
+        'viewer' => 'Screenshot viewer',
+        'previous' => 'Previous screenshot',
+        'next' => 'Next screenshot',
+        'close' => 'Close',
+        'image' => 'Screenshot',
+        'zoom' => 'Zoom screenshot',
+        'transcript' => 'Read the transcript',
+    ];
+
     /**
      * @param array<string, mixed> $contentObjectConfiguration
      * @param array<string, mixed> $processorConfiguration
@@ -32,8 +46,47 @@ final class WalkthroughProcessor implements DataProcessorInterface
         $slug = rtrim((string)($record['_TRANSLATION_SOURCE']['slug'] ?? $record['slug'] ?? ''), '/');
         $pages = json_decode((string)file_get_contents(__DIR__ . '/../../Resources/Private/Data/Walkthroughs.json'), true, flags: JSON_THROW_ON_ERROR);
         if (is_array($pages) && isset($pages[$slug]) && is_array($pages[$slug])) {
-            $processedData['tour'] = $pages[$slug];
+            $language = $cObj->getRequest()->getAttribute('language');
+            $code = $language instanceof SiteLanguage ? $language->getLocale()->getLanguageCode() : 'en';
+            $processedData['tour'] = self::localise($pages[$slug], $code);
         }
         return $processedData;
+    }
+
+    /**
+     * @param array<string, mixed> $tour
+     * @return array<string, mixed>
+     */
+    private static function localise(array $tour, string $code): array
+    {
+        $code = isset(self::LANGUAGES[$code]) ? $code : 'en';
+        $translations = $code === 'en' ? [] : json_decode(
+            (string)file_get_contents(__DIR__ . '/../../Resources/Private/Data/Walkthroughs.' . $code . '.json'),
+            true,
+            flags: JSON_THROW_ON_ERROR,
+        );
+        $translate = static fn (string $text): string => $translations[$text] ?? $text;
+        $tour['language'] = $code;
+        $tour['labels'] = array_map($translate, self::LABELS);
+        $tour['title'] = $translate($tour['title']);
+        $tour['description'] = $translate($tour['description']);
+        foreach ($tour['images'] as $index => $shot) {
+            $tour['images'][$index]['caption'] = $translate($shot['caption']);
+        }
+        if (!empty($tour['film'])) {
+            $tour['tracks'] = self::LANGUAGES;
+            // Reuse the published cues so the transcript follows later caption edits.
+            $file = __DIR__ . '/../../Resources/Public/Walkthroughs/' . $tour['film'] . '.' . $code . '.vtt';
+            $blocks = explode("\n\n", trim(str_replace("\r", '', (string)file_get_contents($file))));
+            $tour['transcript'] = [];
+            foreach (array_chunk(array_slice($blocks, 1), 4) as $group) {
+                $text = [];
+                foreach ($group as $block) {
+                    $text[] = implode(' ', array_slice(explode("\n", $block), 1));
+                }
+                $tour['transcript'][] = ['time' => substr($group[0], 3, 5), 'text' => implode(' ', $text)];
+            }
+        }
+        return $tour;
     }
 }
