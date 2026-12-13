@@ -59,6 +59,14 @@ function track(en, localized, lang) {
     });
 }
 
+// The editorial introduction can change independently of the recorded narration.
+const homeIntro = {
+    en: 'Desiderio means “wish”. We use proven extensions like Powermail and news. We built the few things we still missed in TYPO3 ourselves.',
+    de: 'Desiderio heißt Wunsch. Wir nutzen bewährte Extensions wie Powermail und news. Das wenige, was uns in TYPO3 noch fehlte, haben wir selbst gebaut.',
+    hu: 'A Desiderio jelentése „kívánság”. Bevált bővítményeket használunk, például a Powermailt és a news-t. Azt a néhány dolgot, ami még hiányzott nekünk a TYPO3-ból, magunk készítettük el.',
+    zh: 'Desiderio 的意思是“愿望”。我们使用 Powermail 和 news 等经过实践检验的扩展。TYPO3 里我们还想要的那几项功能，就由我们自己动手实现了。',
+};
+
 for (const id of selected) {
     const spec = films[id];
     const folder = join(resources, 'Fixtures/Films', id);
@@ -72,7 +80,7 @@ for (const id of selected) {
         assert.equal(manifest.duration, duration/1000, id);
         assert.deepEqual(manifest.transcript.map(l => l.text), english, id);
         manifest.captionTracks = { en: manifest.vtt };
-        manifest.description = paragraph(english[0]);
+        manifest.description = paragraph(id === 'home' ? homeIntro.en : english[0]);
     }
     for (const language of languages) {
         const local = texts[language][id];
@@ -90,7 +98,7 @@ for (const id of selected) {
         }
         if (titles[id]) memory[manifest.title] = titles[id][language];
         memory[transcript(english)] = transcript(local);
-        memory[manifest.description] = paragraph(local[0]);
+        memory[manifest.description] = paragraph(id === 'home' ? homeIntro[language] : local[0]);
         memory[manifest.alt] = local[0];
     }
     if (check) continue;

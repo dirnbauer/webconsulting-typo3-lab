@@ -39,8 +39,7 @@ blocks:
         de: 'Eine Person macht sich neben dem Laptop handschriftliche Notizen.'
         zh: '有人在打开的笔记本电脑旁手写笔记。'
         hu: 'Valaki egy nyitott laptop mellett kézzel jegyzetel.'
-  - id: quote
-    type: text
-    html: >-
-      <blockquote lang="en" translate="no"><p>1. Instead of "fix this":</p><p>"You're debugging a production issue. Here's the error message, the file it comes from, and what I expected to happen instead.</p><p>Before touching any code:<br />- explain the root cause in 2-3 sentences<br />- tell me which other files could be affected<br />- tell me how confident you are</p><p>Then fix only the root cause. Don't refactor, rename or 'improve' anything else. After the fix, run the relevant tests and show me the output. If you're not sure, ask me instead of guessing."</p></blockquote>
-      <p><a href="https://x.com/LDT0545/status/2131534063345291743">Tobi (@LDT0545) · X</a> · 2026-12-11</p>
+  - id: thread
+    type: xpost
+    url: 'https://x.com/LDT0545/status/2131534063345291743'
+    thread: true

@@ -23,3 +23,8 @@ ExtensionManagementUtility::addTcaSelectItem('tt_content', 'CType', [
 $GLOBALS['TCA']['tt_content']['types']['sitepackage_typewrightdiagram'] = [
     'showitem' => '--palette--;;general,header,bodytext,subheader,--div--;LLL:EXT:core/Resources/Private/Language/Form/locallang_tabs.xlf:access,--palette--;;hidden',
 ];
+
+$GLOBALS['TCA']['tt_content']['columns']['tx_sitepackage_xsnapshot'] = [
+    'config' => ['type' => 'passthrough'],
+    'l10n_mode' => 'exclude',
+];

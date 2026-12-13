@@ -158,3 +158,6 @@ $GLOBALS['TYPO3_CONF_VARS']['RTE']['Presets']['default'] = 'EXT:site_package/Con
 // as always. When it is on, the run says so on stderr. See
 // Classes/DatabaseCleanup/ReseedHistorySwitch.php.
 \Webconsulting\SitePackage\DatabaseCleanup\ReseedHistorySwitch::applyFromEnvironment($GLOBALS['TYPO3_CONF_VARS']);
+
+$GLOBALS['TYPO3_CONF_VARS']['EXTENSIONS']['desiderio']['libraryHostExtensions'][] = 'site_package';
+$GLOBALS['TYPO3_CONF_VARS']['SC_OPTIONS']['t3lib/class.t3lib_tcemain.php']['processDatamapClass'][] = \Webconsulting\SitePackage\Social\XPostHook::class;

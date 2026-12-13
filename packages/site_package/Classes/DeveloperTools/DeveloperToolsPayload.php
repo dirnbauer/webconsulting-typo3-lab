@@ -37,6 +37,8 @@ use Webconsulting\SitePackage\Translation\TranslationMemory;
 final class DeveloperToolsPayload
 {
     public const LANGUAGES = ['de', 'zh', 'hu'];
+    public const PREDICTIONS_SLUG = '/resources/ai-predictions-2027';
+
     public const DEBUGGING_SLUG = '/resources/debugging-with-ai';
     public const HOSTING_SLUG = '/resources/hosting-with-coolify';
     public const SECTION_SLUG = '/developer-tools';
@@ -85,6 +87,11 @@ final class DeveloperToolsPayload
     public function __construct(array $pages)
     {
         $this->pages = $pages;
+    }
+
+    public static function predictions(): self
+    {
+        return self::fromDirectory(dirname(self::directory()) . '/predictions');
     }
 
     public static function debugging(): self
@@ -195,7 +202,7 @@ final class DeveloperToolsPayload
                 }
                 $ids[$id] = true;
                 $hero += ($block['type'] ?? '') === 'hero' ? 1 : 0;
-                if (!in_array($block['type'] ?? '', ['hero', 'section', 'text', 'code', 'table', 'cards', 'steps', 'stats', 'accordion', 'callout', 'highlight', 'sources'], true)) {
+                if (!in_array($block['type'] ?? '', ['hero', 'section', 'text', 'video', 'xpost', 'code', 'table', 'cards', 'steps', 'stats', 'accordion', 'callout', 'highlight', 'sources'], true)) {
                     $problems[] = sprintf('%s:%s: unknown block type "%s".', $key, $id, (string)($block['type'] ?? ''));
                 }
                 if (isset($block['image'])) {
@@ -584,6 +591,16 @@ final class DeveloperToolsPayload
                 break;
             case 'section':
                 $set += ['CType' => 'desiderio_headersection', 'header' => $text('header'), 'subheadline' => $text('text'), 'tx_desiderio_anchor' => (string)($block['anchor'] ?? ''), 'variant' => 'left'];
+                break;
+            case 'video':
+                $set += ['CType' => 'desiderio_featurevideo', 'header' => $text('header'), 'video_url' => $block['url']];
+                break;
+            case 'xpost':
+                $set += [
+                    'CType' => 'sitepackage_xpost',
+                    'tx_sitepackage_x_url' => $block['url'],
+                    'tx_sitepackage_xthread' => (int)($block['thread'] ?? false),
+                ];
                 break;
             case 'text':
                 $set += ['CType' => 'desiderio_textmedia', 'header' => $text('header'), 'content' => $text('html'), 'shadcn_layout' => (string)($block['layout'] ?? 'media-right'), 'media_rounded' => 1];

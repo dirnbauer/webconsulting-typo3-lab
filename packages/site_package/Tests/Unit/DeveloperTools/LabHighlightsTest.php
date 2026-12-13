@@ -35,11 +35,11 @@ final class LabHighlightsTest extends TestCase
         self::assertSame(123, $records[0]['pid']);
         self::assertSame(0, $records[0]['set']['nav_hide']);
         self::assertNotEmpty($records[1]['files']['illustration']);
-        $post = $records[2]['set']['content'];
-        self::assertStringContainsString('<blockquote lang="en" translate="no">', $post);
-        self::assertStringContainsString('https://x.com/LDT0545/status/2131534063345291743', $post);
+        $post = $records[2]['set'];
+        self::assertSame('sitepackage_xpost', $post['CType']);
+        self::assertSame('https://x.com/LDT0545/status/2131534063345291743', $post['tx_sitepackage_x_url']);
+        self::assertSame(1, $post['tx_sitepackage_xthread']);
         $memory = TranslationMemory::fromFiles(self::RESOURCES . 'Private/Data/Translations/desiderio/' . $language . '.json', $language);
-        self::assertSame($post, $memory->translate($post));
         $summary = $records[1]['set']['subheadline'];
         self::assertNotNull($memory->translate($summary));
         self::assertNotSame($summary, $memory->translate($summary));

@@ -7,8 +7,8 @@ namespace Webconsulting\SitePackage\Tests\Unit\Configuration;
 use PHPUnit\Framework\TestCase;
 
 /**
- * Configuration/TCA/Overrides/tt_content.php does two things: it gives the
- * tt_address plugin the site's icon, and it registers the Typewright Connector
+ * Configuration/TCA/Overrides/tt_content.php gives the
+ * tt_address plugin the site's icon, adds the X snapshot and registers the Typewright Connector
  * diagram as a content type. Everything else in tt_content stays as it was.
  */
 final class AddressIconTest extends TestCase
@@ -40,10 +40,14 @@ final class AddressIconTest extends TestCase
         $tca['tt_content']['ctrl']['typeicon_classes']['ttaddress_listview'] = 'site-ce-address';
         $tca['tt_content']['columns']['CType']['config']['items'][2] = self::DIAGRAM_ITEM;
         $tca['tt_content']['types']['sitepackage_typewrightdiagram'] = self::DIAGRAM_TYPE;
+        $tca['tt_content']['columns']['tx_sitepackage_xsnapshot'] = [
+            'config' => ['type' => 'passthrough'],
+            'l10n_mode' => 'exclude',
+        ];
         self::assertSame($tca, $result);
     }
 
-    public function testWithoutTheAddressPluginOnlyTheDiagramTypeIsAdded(): void
+    public function testWithoutTheAddressPluginTheDiagramAndSnapshotAreAdded(): void
     {
         $tca = ['tt_content' => [
             'columns' => ['CType' => ['config' => ['items' => [
@@ -56,6 +60,10 @@ final class AddressIconTest extends TestCase
 
         $tca['tt_content']['columns']['CType']['config']['items'][1] = self::DIAGRAM_ITEM;
         $tca['tt_content']['types']['sitepackage_typewrightdiagram'] = self::DIAGRAM_TYPE;
+        $tca['tt_content']['columns']['tx_sitepackage_xsnapshot'] = [
+            'config' => ['type' => 'passthrough'],
+            'l10n_mode' => 'exclude',
+        ];
         self::assertSame($tca, $result);
     }
 

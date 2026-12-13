@@ -51,6 +51,7 @@ final class SeedDeveloperToolsCommand extends Command
     protected function configure(): void
     {
         $this->addOption('hosting', null, InputOption::VALUE_NONE, 'Publish only the hosting guide below /resources.')
+            ->addOption('predictions', null, InputOption::VALUE_NONE, 'Publish only the AI predictions below /resources.')
             ->addOption('debugging', null, InputOption::VALUE_NONE, 'Publish only the debugging prompt below /resources.')
             ->addOption('dry-run', null, InputOption::VALUE_NONE, 'Show what content:apply would change; write nothing.')
             ->addOption('allow-production', null, InputOption::VALUE_NONE, 'Publish in the Production context.');
@@ -66,12 +67,14 @@ final class SeedDeveloperToolsCommand extends Command
         }
         $hosting = (bool)$input->getOption('hosting');
         $debugging = (bool)$input->getOption('debugging');
-        if ($hosting && $debugging) {
+        $predictions = (bool)$input->getOption('predictions');
+        if ((int)$hosting + (int)$debugging + (int)$predictions > 1) {
             $io->error('Select one resource at a time.');
             return Command::INVALID;
         }
-        $resource = $hosting || $debugging;
+        $resource = $hosting || $debugging || $predictions;
         [$section, $slug] = match (true) {
+            $predictions => [DeveloperToolsPayload::predictions(), DeveloperToolsPayload::PREDICTIONS_SLUG],
             $debugging => [DeveloperToolsPayload::debugging(), DeveloperToolsPayload::DEBUGGING_SLUG],
             $hosting => [DeveloperToolsPayload::hosting(), DeveloperToolsPayload::HOSTING_SLUG],
             default => [DeveloperToolsPayload::fromDirectory(), DeveloperToolsPayload::SECTION_SLUG],
@@ -92,6 +95,14 @@ final class SeedDeveloperToolsCommand extends Command
             return Command::FAILURE;
         }
 
+        if ($debugging && ($folder = $this->pageUid('/element-library', $root)) !== null) {
+            $example = json_decode((string)file_get_contents(dirname(__DIR__, 2) . '/ContentBlocks/ContentElements/x-post/library.json'), true, 16, JSON_THROW_ON_ERROR);
+            $this->apply(['version' => 1, 'site' => 'desiderio', 'language' => 0, 'records' => [[
+                'table' => 'tt_content', 'action' => 'create', 'key' => 'library_xpost', 'pid' => $folder,
+                'match' => ['pid' => $folder, 'CType' => 'sitepackage_xpost', 'sys_language_uid' => 0],
+                'set' => ['CType' => 'sitepackage_xpost', 'sys_language_uid' => 0] + $example,
+            ]]], $dryRun, $output, false);
+        }
         $keys = $this->apply($section->payload($resource ? $after : $root), $dryRun, $output, true);
         if ($dryRun) {
             $stale = $this->staleElements($section, $this->existingPages($section));

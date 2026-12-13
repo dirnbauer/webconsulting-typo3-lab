@@ -20,3 +20,6 @@ services:
     alias: Webconsulting\SitePackage\AiStack\NrLlmToolStates
   Webconsulting\SitePackage\AiStack\SettingStore:
     alias: Webconsulting\SitePackage\AiStack\SystemSettingStore
+
+  Webconsulting\SitePackage\Social\XPostHook:
+    public: true
