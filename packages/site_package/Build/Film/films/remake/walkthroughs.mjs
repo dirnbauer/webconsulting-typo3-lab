@@ -34,20 +34,21 @@ export function tour(id, title, audience, promise, first, steps, close) {
         close: { line: id === 'home' ? 'Thank you, TYPO3 community!' : page, address: id === 'home' ? page : 'webconsulting.at', promptSign: false, say: close },
     });
 }
-const example = key => ({ image: capture('home-' + key), textPx: 32, focus: 'top' });
+const example = key => ({ image: capture('home-' + key), textPx: 32, focus: 'top', darkExample: true });
 const answer = (id, index) => editorial[id].scenes[index].answer;
 
 export default Object.fromEntries([
     tour('home', 'TYPO3 the way we always wanted it - Desiderio', 'For editors and developers.',
-        { show: 'Desiderio means wish. We use Powermail, news and Lufox extensions. We built what we missed in TYPO3.', say: 'Deh sideh rio means wish. We use Power Mail, news, and Loo Fox extensions. We built what we missed in typo three.' }, 'home', [
-            [{ image: capture('create'), crop: [0, 0.235, 1, 0.595], focus: 'right', evidence: 'visual' }, 'Where do I start?', 'Start with shadcn/ui Create', { show: 'Choose colours and fonts in shadcn/ui Create. One theme styles all 244 elements.', say: 'Choose colours and fonts in Shad C N, U I Create. One theme styles all two hundred and forty four elements.' }],
-            [example('install'), 'What do I install?', 'Run the prebuilt theme without Node.js', { show: 'On a PHP and MySQL site, install Desiderio with Composer. No Node.js build needed.', say: 'On a P H P and My S Q L site, install Desiderio with Composer. No Node Jay Ess build needed.' }],
-            [example('fluid'), 'What makes a component?', 'Pass a parameter to a Fluid component', 'Simon Praetorius helped bring us Fluid components. Pass a different variant to the same badge. Fluid renders the HTML without JavaScript.'],
-            [example('block'), 'Where do editors enter text?', 'Define the fields in config.yaml', { show: 'Thanks to Nikita Hovratov and the Content Blocks team, one YAML file defines the fields. Fluid displays their values.', say: 'Thanks to Nikita Hovratov and the Content Blocks team, one yamul file defines the fields. Fluid displays their values.' }],
-            [answer('docx-editor', 3), 'What changed in Word?', 'Compare the two versions', 'Import a Word document and see which paragraph changed.'],
-            [answer('easy-workspace', 2), 'Can a draft stay private?', 'Publish only the changes you select', 'In Easy Workspace, keep drafts private until you approve them.'],
-            [{...answer('powermail', 1), focus: 'top'}, 'Who builds the form?', 'Editors build it in Powermail Studio', 'Editors build forms in Powermail Studio. Jev helps route requests.'],
-            [example('cache'), 'How fast can it be?', 'StaticFileCache serves the HTML directly', { show: 'Thanks to Tim Lochmüller and the StaticFileCache team, our local homepage test was about 300 times faster.', say: 'Thanks to Tim Loch Müller and the Static File Cache team, our local home page test was about three hundred times faster.' }],
+        { show: 'Hundreds of pages, multiple sites, many languages? That’s when we choose TYPO3 with Desiderio.', say: 'Hundreds of pages, multiple sites, many languages? That’s when we choose typo three with Deh sideh rio.' }, 'home', [
+            [{ image: capture('create'), crop: [0, 0.235, 1, 0.595], focus: 'right', evidence: 'visual' }, 'Where do I start?', 'One theme for 244 content elements', { show: 'Start with shadcn/ui Create. Style all 244 elements.', say: 'Start with Shad C N, U I Create. Style all two hundred and forty four elements.' }],
+            [example('install'), 'Why a PHP CMS?', 'PHP and MySQL · No Node.js build', { show: 'Decades of work on one PHP CMS. Just install Desiderio with Composer.', say: 'Decades of work on one P H P C M S. Just install Deh sideh rio with Composer.' }],
+            [example('block'), 'Where does the text come from?', 'Content Blocks · config.yaml', { show: 'With Content Blocks, one YAML file defines the fields. Here an editor enters “Summer hours”. Thanks, Nikita Hovratov.', say: 'With Content Blocks, one yamul file defines the fields. Here an editor enters summer hours. Thanks, Nikita Hovratov.' }],
+            [example('fluid'), 'How do I style that text?', 'Fluid · One badge, two variants', 'Pass the message and a variant to a Fluid component. No JavaScript component needed. Thanks, Simon Praetorius.'],
+            [example('http'), 'Where does it render?', 'HTTP request → HTML response', 'The browser requests a page. PHP renders the components and returns finished HTML.'],
+            [answer('docx-editor', 3), 'What changed in Word?', 'Compare the two versions', 'Import Word edits and compare paragraphs.'],
+            [answer('easy-workspace', 2), 'Can a draft stay private?', 'Publish only the changes you select', 'Keep drafts private in Easy Workspace.'],
+            [{...answer('powermail', 1), focus: 'top'}, 'Which extensions do we use?', 'Editors build it in Powermail Studio', 'We use Powermail, Georg Ringer’s News and many Lufox extensions.'],
+            [example('cache'), 'How fast can it be?', 'StaticFileCache serves the HTML directly', { show: 'StaticFileCache serves saved HTML. Our local homepage responded about 300 times faster. Thanks, Tim Lochmüller.', say: 'Static File Cache serves saved H T M L. Our local home page responded about three hundred times faster. Thanks, Tim Loch Müller.' }],
         ], 'Thank you to everyone who makes TYPO3 possible.'),
     tour('how-we-earn', 'Free software, paid support', 'For agencies building sites with Desiderio.',
         'You can use Desiderio on client sites for free. Here is what you pay for if you need our help.', 'pricing', [

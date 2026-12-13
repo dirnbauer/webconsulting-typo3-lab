@@ -11,36 +11,52 @@ try {
     await sleep(1200);
     await shoot(home, join(dir, 'home.png'));
     const page = await browser.newPage({ viewport: { width: 1728, height: 843 } });
+    // Keep the same field, parameter and response throughout the walkthrough.
+    const badge = variant => `<span class="${variant}">Summer hours</span>`;
+    const component = variant => `&lt;<i>d:atom.badge</i> variant=<b>"${variant}"</b>&gt;
+  {data.<em>message</em>}
+&lt;/<i>d:atom.badge</i>&gt;`;
     const examples = {
-        install: ['TYPO3 v14', 'Install the packaged theme', `
-            <div class="row"><strong>PHP</strong><em>+</em><strong>MySQL</strong><em>+</em><strong>Composer</strong></div>
-            <pre>composer require <b>webconsulting/desiderio</b></pre>
-            <p>Prebuilt styles and scripts · No local Node.js build</p>`, 'Downloads · typo3-lab.webconsulting.at/downloads/'],
-        fluid: ['Fluid · Badge', 'One component, two variants', `
-            <div class="row"><pre>&lt;d:atom.badge <b>variant="default"</b>&gt;New&lt;/d:atom.badge&gt;</pre><span>New</span></div>
-            <div class="row"><pre>&lt;d:atom.badge <b>variant="secondary"</b>&gt;New&lt;/d:atom.badge&gt;</pre><span class="soft">New</span></div>
-            <p>Desiderio · Resources/Private/Components/Atom/Badge</p>`, 'Fluid components · Thank you, Simon Praetorius'],
-        block: ['TYPO3 Content Blocks', 'From field to frontend', `
-            <div class="row"><div><p>config.yaml</p><pre>name: lab/note
-fields:
-  - identifier: <b>message</b>
-    type: Text</pre></div><em>→</em><div><p>templates/frontend.html</p><pre>&lt;p&gt;{data.<b>message</b>}&lt;/p&gt;</pre></div></div>`, 'Content Blocks · Thank you, Nikita Hovratov and team'],
-        cache: ['StaticFileCache', '≈ 300× faster in our local test', `
-            <div class="row"><div><p>TYPO3 via PHP</p><strong>100.315 ms</strong></div><em>→</em>
-            <div><p>Cached HTML</p><strong>0.341 ms</strong></div></div>
-            <p>Homepage · DDEV · 50 requests per path · Mean response time</p>`, 'StaticFileCache · Thank you, Tim Lochmüller and team'],
+        install: ['Terminal', 'TYPO3 v14', [
+            ['<i>$</i> composer require\n  <b>webconsulting/desiderio</b>', 'PHP  +  MySQL'],
+            ['<i>✓</i> Desiderio', 'Prebuilt CSS and JavaScript'],
+        ]],
+        block: ['config.yaml', 'TYPO3  /  Edit note', [
+            [`<i>name:</i> lab/note
+<i>fields:</i>
+  - <i>identifier:</i> <em>message</em>
+    <i>type:</i> Text`, '<label>Message</label><div class="field">Summer hours<span class="cursor"></span></div>'],
+        ]],
+        fluid: ['templates/frontend.html', 'Preview', ['default', 'secondary'].map(variant => [component(variant), badge(variant)])],
+        http: ['Network  /  Document', 'Browser', [
+            ['<i>GET</i> /visit/ HTTP/1.1', 'Request'],
+            ['HTTP/1.1 <i>200 OK</i>\nContent-Type: text/html\n\n&lt;span class=<b>"badge"</b>&gt;Summer hours&lt;/span&gt;', badge('default')],
+        ]],
+        cache: ['GET /  ·  DDEV  ·  50 requests per path', 'Mean response time', [
+            ['TYPO3  /  PHP', '100.315 ms'],
+            ['StaticFileCache  /  saved HTML', '<i>0.341 ms</i>  ≈ 300× faster'],
+        ]],
     };
-    for (const [key, [tag, title, body, credit]] of Object.entries(examples)) {
-        await page.setContent(`<style>
-            *{box-sizing:border-box}body{margin:0;padding:62px 86px;background:#f6faf9;color:#122d31;font:36px Helvetica,Arial}
-            header{font-weight:600;color:#07695f;letter-spacing:1px}h1{font-size:72px;margin:22px 0;letter-spacing:-2px}
-            main{height:448px;display:flex;flex-direction:column;justify-content:center;gap:26px}
-            .row{display:flex;align-items:center;gap:40px}pre{padding:26px 34px;background:#12353b;color:white;border-radius:20px;font:38px/1.36 Menlo,monospace;margin:0}
-            b{color:#8ff2d9;font-weight:500}span{font-size:40px;padding:12px 30px;background:#075e56;color:white;border-radius:999px}
-            .soft{color:#163338;background:#d9e7e5}p{margin:0 0 14px}strong{font-size:74px;color:#075e56;letter-spacing:-2px}
-            em{font-size:60px;font-style:normal;color:#69918a}footer{padding-top:27px;border-top:2px solid #bdd5d1;font-weight:600}
-        </style><header>${tag}</header><h1>${title}</h1><main>${body}</main><footer>${credit}</footer>`);
-        if (await page.evaluate(() => document.documentElement.scrollWidth > 1728 || document.documentElement.scrollHeight > 843)) throw new Error(key);
+    for (const [key, [left, right, rows]] of Object.entries(examples)) {
+        await page.setContent(`<!doctype html><style>
+            *{box-sizing:border-box}
+            body{margin:0;background:#101315;color:#e3e7ec;font:36px/1.5 Menlo,monospace}
+            main{display:grid;grid-template-columns:60% 40%;grid-template-rows:108px repeat(${rows.length},1fr);height:843px}
+            header,section{display:flex;align-items:center;padding:0 56px;border-bottom:2px solid #293237}
+            header{background:#181d20;font-size:32px;color:#b8c5cb}
+            header:first-child{box-shadow:inset 0 3px #68c4d5;color:white}
+            :is(header,section):nth-child(even){border-left:2px solid #293237}
+            pre{font:inherit;margin:0}i,b,em{font-style:normal;font-weight:400}
+            i{color:#7ed9e7}b{color:#eac18b}em{color:#c4acef}
+            label{display:block;color:#bbc4c9;font:32px Arial;margin-bottom:20px}
+            .field{font:42px Arial;border:2px solid #62afc1;padding:22px;border-radius:12px;width:555px}
+            .cursor{border-right:2px solid #91dfe4}
+            .default,.secondary{padding:14px 30px;border-radius:60px;font:600 38px Arial;background:#93deea;color:#0b2830}
+            .secondary{background:#293338;color:#e8eef0}
+        </style><main><header>${left}</header><header>${right}</header>
+        ${rows.map(([code, result]) => `<section><pre>${code}</pre></section><section><div>${result}</div></section>`).join('')}</main>`);
+        if (await page.evaluate(() => [...document.querySelectorAll('header,section')].some(el =>
+            el.scrollWidth > el.clientWidth || el.scrollHeight > el.clientHeight || el.getBoundingClientRect().right > 1728))) throw new Error(key);
         await page.screenshot({path:join(dir, 'home-' + key + '.png')});
     }
 } finally {

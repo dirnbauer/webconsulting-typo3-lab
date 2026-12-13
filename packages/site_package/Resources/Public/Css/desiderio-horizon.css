@@ -1,0 +1,21 @@
+/* One hue from the active preset. Keep the centre quiet behind the headline. */
+body[data-shadcn-preset] .desiderio-main::before {
+    --horizon-ink: var(--chart-1, var(--primary));
+    --horizon-light: color-mix(in oklch, var(--horizon-ink) 72%, white);
+    height: clamp(16rem, 38vw, 36rem);
+    background:
+        radial-gradient(ellipse 52% 72% at 12% -12%, var(--horizon-ink), transparent 92%),
+        radial-gradient(ellipse 45% 58% at 82% 4%, var(--horizon-light), transparent 96%),
+        radial-gradient(ellipse 78% 30% at 50% -6%, var(--horizon-light), transparent);
+    opacity: 0.16;
+}
+
+.dark body[data-shadcn-preset] .desiderio-main::before {
+    opacity: 0.1;
+}
+
+/* Default neutral and Rhea modern neutral stay on the plain page surface. */
+body:is([data-shadcn-preset="b0"], [data-shadcn-preset="b27GcrRo"]) .desiderio-main::before {
+    content: none;
+    background: none;
+}
