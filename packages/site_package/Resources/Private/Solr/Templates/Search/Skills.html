@@ -1,0 +1,144 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers"
+      xmlns:s="http://typo3.org/ns/ApacheSolrForTypo3/Solr/ViewHelpers"
+      xmlns:sf="http://typo3.org/ns/Webconsulting/Skillflow/ViewHelpers"
+      xmlns:d="http://typo3.org/ns/Webconsulting/Desiderio/ViewHelpers"
+      data-namespace-typo3-fluid="true">
+<f:asset.css identifier="skillflow-skills-search" href="EXT:skillflow/Resources/Public/Css/skills-search.css" />
+<f:asset.css identifier="lab-finder" href="EXT:site_package/Resources/Public/Css/skill-finder.css" />
+<f:asset.script identifier="lab-finder" src="EXT:site_package/Resources/Public/JavaScript/skill-finder.js" defer="1" />
+<f:asset.script identifier="skillflow-skills-search" src="EXT:skillflow/Resources/Public/JavaScript/skills-search.js" defer="1" />
+<f:variable name="ll" value="LLL:EXT:skillflow/Resources/Private/Language/search.xlf:" />
+<f:variable name="query" value="{resultSet.usedQuery.rawSearchTerm -> f:format.trim()}" />
+<f:if condition="{query} == '*'"><f:variable name="query" value="" /></f:if>
+<f:variable name="count" value="{resultSet.allResultCount}" />
+<f:variable name="searchPageUid" value="{contentObjectData.pid}" />
+
+<div class="tx_solr d-solr-create sf-site lab-finder" id="tx-solr-search" data-skillflow-search="">
+    <div class="d-solr-create__viewport">
+        <div class="d-solr-create__grid">
+            <div class="d-solr-command lab-finder__form">
+                <s:searchForm id="skill-search" pageUid="{searchPageUid}" addSuggestUrl="0" role="search" data-skillflow-search-form="1">
+                    <f:for each="{existingParameters}" key="name" as="value">
+                        <f:if condition="{name} != '[page]'"><input type="hidden" name="{pluginNamespace}{name}" value="{value}" /></f:if>
+                    </f:for>
+                    <div class="d-solr-command__bar">
+                        <span class="d-solr-command__icon" aria-hidden="true"><d:icon name="search" size="sm" /></span>
+                        <input type="search" class="d-solr-command__input" data-skillflow-search-input="" name="{pluginNamespace}[q]" value="{query}"
+                               aria-label="{f:translate(key: '{ll}form.label')}" placeholder="{f:translate(key: '{ll}form.placeholder')}" autocomplete="off" maxlength="100" />
+                        <button class="d-solr-command__submit" type="submit"><f:translate key="{ll}form.submit" /></button>
+                    </div>
+                </s:searchForm>
+            </div>
+            <p class="sr-only" role="status" aria-live="polite" aria-atomic="true" data-skillflow-search-live=""></p>
+            <button type="button" class="lab-finder__toggle" aria-expanded="false" aria-controls="skill-filters" hidden>
+                <f:translate key="{ll}filters.label" />
+                <d:icon name="chevron-down" size="sm" />
+            </button>
+            <div class="lab-finder__region" data-skillflow-search-results="" aria-busy="false">
+                <aside id="skill-filters" class="d-solr-create__sidebar" aria-label="{f:translate(key: '{ll}filters.label')}">
+                    <div id="tx-solr-search-functions">
+                        <div id="tx-solr-faceting">
+                            <f:if condition="{resultSet.facets.used -> f:count()}">
+                                <a class="d-facet-reset" href="{s:uri.facet.removeAllFacets()}"><f:translate key="solr.facet.reset" domain="desiderio.labels" /></a>
+                            </f:if>
+                            <f:for each="{0:'source',1:'tools',2:'license'}" as="key">
+                                <f:variable name="currentFacet" value="{resultSet.facets.{key}}" />
+                                <f:if condition="{currentFacet.options}">
+                                    <f:render partial="Facets/Options" arguments="{resultSet:resultSet, facet:currentFacet}" />
+                                </f:if>
+                            </f:for>
+                            <details>
+                                <summary><f:translate key="{ll}filters.label" /></summary>
+                                <f:for each="{resultSet.facets.available}" as="facet">
+                                    <f:if condition="{facet.name} != 'source' && {facet.name} != 'tools' && {facet.name} != 'license'">
+                                        <f:render partial="Facets/Options" arguments="{resultSet:resultSet, facet:facet, settings:{faceting:{limit:100}}}" />
+                                    </f:if>
+                                </f:for>
+                            </details>
+                        </div>
+                        <f:render partial="Search/FrequentlySearched" section="FrequentlySearched" arguments="{resultSet:resultSet}" />
+                    </div>
+                </aside>
+                <div class="d-solr-search__sort"><f:render partial="Result/Sorting" section="Sorting" arguments="{resultSet:resultSet}" /></div>
+                <div class="d-solr-search lab-finder__results">
+                    <f:if condition="{resultSet.facets.used -> f:count()}">
+                        <f:render partial="Result/FacetsActive" section="FacetsActive" arguments="{resultSet:resultSet}" />
+                    </f:if>
+                    <div class="d-solr-search__meta" data-skillflow-search-status="">
+                        <f:if condition="{query}">
+                            <p><f:if condition="{count} == 1">
+                                <f:then><f:translate key="{ll}status.query.one" arguments="{0: query}" /></f:then>
+                                <f:else><f:translate key="{ll}status.query.other" arguments="{0: count, 1: query}" /></f:else>
+                            </f:if></p>
+                        </f:if>
+                        <f:if condition="{count}">
+                            <f:then>
+                                <p><s:pageBrowserRange><f:translate key="solr.resultsRange" domain="desiderio.labels" arguments="{from: from, to: to, total: total}">Showing results {from} to {to} of {total}.</f:translate></s:pageBrowserRange></p>
+                            </f:then>
+                            <f:else><p><f:translate key="{ll}empty.hint" /> <f:link.page pageUid="{searchPageUid}"><f:translate key="{ll}empty.reset" /></f:link.page></p></f:else>
+                        </f:if>
+                    </div>
+                    <f:if condition="{resultSet.isAutoCorrected}">
+                        <p><f:translate key="{ll}status.corrected" arguments="{0: resultSet.initialQueryString, 1: resultSet.correctedQueryString}" /></p>
+                    </f:if>
+                    <h2 class="sr-only"><f:translate key="{ll}results.heading" /></h2>
+                    <f:if condition="{count}">
+                        <div class="d-solr-results-toolbar">
+                            <f:if condition="{pagination.lastPageNumber} > 1">
+                                <f:render partial="Result/Pagination" section="Pagination" arguments="{resultSet:resultSet, pagination:pagination, currentPage:currentPage}" />
+                            </f:if>
+                            <f:render partial="Result/PerPage" section="PerPage" arguments="{resultSet:resultSet}" />
+                        </div>
+                        <div class="d-solr-results-list">
+                            <f:for each="{resultSet.searchResults}" as="document">
+                                <article class="d-solr-result-card results-entry" lang="en" data-slot="card" data-skillflow-result="">
+                                    <header class="d-solr-result-card__header">
+                                        <h3 class="d-solr-result-card__title"><a href="{document.url}" data-skillflow-result-link="">{document.title}</a></h3>
+                                        <f:if condition="{document.sourceTitle_stringS}"><span class="d-solr-result-card__type" data-slot="badge">{document.sourceTitle_stringS}</span></f:if>
+                                    </header>
+                                    <div class="d-solr-result-card__body"><p class="d-solr-result-card__content">{document.description -> f:format.crop(maxCharacters: 270)}</p></div>
+                                </article>
+                            </f:for>
+                        </div>
+                        <f:if condition="{pagination.lastPageNumber} > 1">
+                            <f:render partial="Result/Pagination" section="Pagination" arguments="{resultSet:resultSet, pagination:pagination, currentPage:currentPage}" />
+                        </f:if>
+                    </f:if>
+                    <f:if condition="{resultSet.facets.group.allFacetItems.selected} || (!{query} && !{resultSet.facets.used -> f:count()} && {count})">
+                        <f:variable name="clients" value="{sf:catalog.clients()}" />
+                        <f:if condition="{clients -> f:count()} > 1">
+                            <label class="sf-agent" hidden="hidden" data-skillflow-agent="">
+                                <span class="sf-agent__label"><f:translate key="{ll}agent.label" /></span>
+                                <select class="sf-agent__select" data-skillflow-agent-select="" data-skillflow-agent-default="{clients.0.directory}">
+                                    <f:for each="{clients}" as="client"><option value="{client.directory}">{client.label}</option></f:for>
+                                </select>
+                            </label>
+                        </f:if>
+                    </f:if>
+                    <f:for each="{resultSet.facets.group.allFacetItems.selected}" as="item">
+                        <f:variable name="group" value="{sf:catalog.group(key: item.value)}" />
+                        <f:if condition="{group}"><f:render partial="Skills/Pack" arguments="{group: group}" /></f:if>
+                    </f:for>
+                    <f:if condition="!{query} && !{resultSet.facets.used -> f:count()} && {count}">
+                        <f:variable name="groups" value="{sf:catalog.groups()}" />
+                        <f:if condition="{groups}">
+                            <section class="sf-packs" aria-labelledby="sf-packs-{searchPageUid}">
+                                <div class="sf-packs__head">
+                                    <h2 class="sf-packs__title" id="sf-packs-{searchPageUid}"><f:translate key="{ll}packs.title" /></h2>
+                                    <p class="sf-packs__text"><f:translate key="{ll}packs.text" /></p>
+                                </div>
+                                <div class="sf-packs__grid">
+                                    <f:for each="{groups}" as="group">
+                                        <f:variable name="filterUrl"><f:uri.page pageUid="{searchPageUid}" additionalParams="{tx_solr: {filter: {0: 'group:{group.key}'}}}" /></f:variable>
+                                        <f:render partial="Skills/Pack" arguments="{group: group, compact: 1, filterUrl: filterUrl}" />
+                                    </f:for>
+                                </div>
+                            </section>
+                        </f:if>
+                    </f:if>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+</html>
