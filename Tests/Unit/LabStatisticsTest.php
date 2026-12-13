@@ -5,62 +5,46 @@ declare(strict_types=1);
 namespace Webconsulting\SitePackage\Tests\Unit;
 
 use PHPUnit\Framework\TestCase;
-use Psr\EventDispatcher\EventDispatcherInterface;
-use Symfony\Component\ExpressionLanguage\ExpressionLanguage;
 use Symfony\Component\Yaml\Yaml;
-use TYPO3\CMS\Core\ExpressionLanguage\FunctionsProvider\Typo3ConditionFunctionsProvider;
-use TYPO3\CMS\Core\Http\Uri;
-use TYPO3\CMS\Core\Site\Entity\Site;
-use TYPO3\CMS\Core\TypoScript\AST\AstBuilder;
-use TYPO3\CMS\Core\TypoScript\AST\Node\RootNode;
-use TYPO3\CMS\Core\TypoScript\Tokenizer\Line\InvalidLine;
-use TYPO3\CMS\Core\TypoScript\Tokenizer\LosslessTokenizer;
+
+require_once dirname(__DIR__, 2) . '/docker/coolify/statistics.php';
 
 final class LabStatisticsTest extends TestCase
 {
-    public function testNativeConditionExcludesEditorsMembersAndDevelopment(): void
+    public function testTheServerSendsOnlyApprovedPageNamesAndNoVisitorData(): void
     {
-        $root = dirname(__DIR__, 2);
-        $setup = file_get_contents($root . '/packages/site_package/Configuration/Sets/CookielessStatistics/setup.typoscript');
-        self::assertIsString($setup);
-        $condition = trim(explode("\n", $setup)[0], '[]');
-        $language = new ExpressionLanguage(null, [new Typo3ConditionFunctionsProvider()]);
-        foreach ([
-            ['typo3-lab.webconsulting.at', false, false, true],
-            ['typo3-lab.webconsulting.at', true, false, false],
-            ['typo3-lab.webconsulting.at', false, true, false],
-            ['typo3-lab.webconsulting.at', true, true, false],
-            ['webconsulting-typo3-lab.ddev.site', false, false, false],
-        ] as [$host, $backend, $frontend, $expected]) {
-            $site = $this->createStub(Site::class);
-            $site->method('getBase')->willReturn(new Uri('https://' . $host . '/'));
-            self::assertSame($expected, $language->evaluate($condition, [
-                'site' => $site,
-                'backend' => (object)['user' => (object)['isLoggedIn' => $backend]],
-                'frontend' => (object)['user' => (object)['isLoggedIn' => $frontend]],
-            ]));
+        $paths = ['/' => true, '/de/ai/' => true];
+        foreach (['/' => '/', '/index.php' => '/', '/de/ai/index.html' => '/de/ai/', '/de/ai/' => '/de/ai/'] as $input => $path) {
+            parse_str((string)\pageView($input, $paths), $fields);
+            self::assertSame([
+                'idsite' => '11', 'rec' => '1', 'url' => 'https://typo3-lab.webconsulting.at' . $path,
+                'action_name' => $path, 'send_image' => '0',
+            ], $fields);
         }
-        $tokenizer = new LosslessTokenizer();
-        foreach ($tokenizer->tokenize($setup)->getNextLine() as $line) {
-            self::assertNotInstanceOf(InvalidLine::class, $line);
+        foreach (['/de/ai/?q=private', '/#fragment', '/secret/', '/typo3/', '/me@example.org/', '/de/ai/../', '/de/ai/%0a'] as $unknown) {
+            self::assertNull(\pageView($unknown, $paths));
         }
-        $events = new class implements EventDispatcherInterface {
-            public function dispatch(object $event): object { return $event; }
-        };
-        $ast = (new AstBuilder($events))->build($tokenizer->tokenize($setup), new RootNode())->toArray();
-        self::assertSame('1', $ast['page.']['includeJSFooter.']['labStatistics.']['defer']);
-        self::assertSame('EXT:site_package/Resources/Public/JavaScript/lab-statistics.js', $ast['page.']['includeJSFooter.']['labStatistics']);
+        self::assertNull(\pageView('/', []));
     }
 
-    public function testEveryDemoExplicitlyLoadsStatisticsAfterItsTheme(): void
+    public function testApacheExcludesPrivacySignalsAndNonPageRequests(): void
     {
-        $files = glob(dirname(__DIR__, 2) . '/config/sites/*/config.yaml');
+        $vhost = (string)file_get_contents(dirname(__DIR__, 2) . '/docker/coolify/apache-vhost.conf');
+        foreach (["req_novary('DNT') != '1'", "req_novary('Sec-GPC') != '1'", "req_novary('Sec-Fetch-Dest') == 'document'", 'be_typo_user', 'fe_typo_user', '^GET /[a-z0-9_/-]* HTTP/', "%{REQUEST_STATUS} == '200'", '"%<U"'] as $guard) {
+            self::assertStringContainsString($guard, $vhost);
+        }
+    }
+
+    public function testEveryDemoOptsInWithoutAddingClientSideTracking(): void
+    {
+        $root = dirname(__DIR__, 2);
+        $files = glob($root . '/config/sites/*/config.yaml');
         self::assertNotEmpty($files);
         foreach ($files as $file) {
             $config = Yaml::parseFile($file);
-            $dependencies = $config['dependencies'];
-            self::assertSame('webconsulting/lab-statistics', end($dependencies), $file);
-            self::assertCount(1, array_keys($dependencies, 'webconsulting/lab-statistics', true), $file);
+            self::assertCount(1, array_keys($config['dependencies'], 'webconsulting/lab-statistics', true), $file);
         }
+        self::assertFileDoesNotExist($root . '/packages/site_package/Configuration/Sets/CookielessStatistics/setup.typoscript');
+        self::assertFileDoesNotExist($root . '/packages/site_package/Resources/Public/JavaScript/lab-statistics.js');
     }
 }

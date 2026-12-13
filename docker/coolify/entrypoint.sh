@@ -299,4 +299,11 @@ while [ "$worker" -lt "$chat_workers" ]; do
     su -s /bin/sh -c 'exec sh /var/www/html/docker/coolify/ai-chat-worker.sh' www-data </dev/null &
 done
 
+# Only server-side page counts. Failure must not stop Apache or allow unknown paths.
+if ! su -s /bin/sh -c 'cd /var/www/html && php -d memory_limit=1536M docker/coolify/statistics-pages.php' www-data > /run/lab-statistics.json; then
+    echo '{}' > /run/lab-statistics.json
+    echo "entrypoint: statistics disabled, could not read public paths" >&2
+fi
+chmod 0644 /run/lab-statistics.json
+
 exec docker-php-entrypoint "$@"

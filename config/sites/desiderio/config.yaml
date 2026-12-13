@@ -24,7 +24,7 @@ dependencies:
   # They show nothing until an editor adds one of their elements; the script
   # only starts on a page that has one.
   - netresearch/browser-ai
-  # Statistics load last, after the theme (Tests/Unit/LabStatisticsTest.php).
+  # Opt in to server-side counting of published page paths. No browser tracker.
   - webconsulting/lab-statistics
 errorHandling:
   -

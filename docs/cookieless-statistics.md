@@ -1,29 +1,34 @@
-# TYPO3 Lab statistics
+# TYPO3 Lab page counts
 
-All configured demo sites include `webconsulting/lab-statistics`. The tag runs
-only on `https://typo3-lab.webconsulting.at`, using site **11** of
-`https://statistics.webconsulting.at`. Webconsulting's main website uses site 10;
-the two reports stay separate. The existing Basic Auth protection is retained.
+The production Apache vhost sends public document paths to self-hosted Matomo
+site **11** at statistics.webconsulting.at. The company site uses **10**.
+The lab serves no Matomo browser script, beacon, analytics cookie, identifier,
+local storage or consent dialog. Apache counts responses served from
+StaticFileCache too. A server request carries the server address and a
+constant user agent. Matomo receives no visitor address or client headers.
 
-TYPO3 omits the tag for authenticated frontend and backend users. The JavaScript
-also excludes frames, preview parameters, searches, authentication routes and
-extension/form parameters. Do Not Track and Global Privacy Control stop loading
-Matomo entirely. No consent banner or new browser-storage entry is created.
+The site set `webconsulting/lab-statistics` is an opt-in marker. At container
+start, `docker/coolify/statistics-pages.php` builds an allowlist from public
+TYPO3 page slugs and language bases. New pages enter the list at the next
+container start. Record detail URLs and unknown paths are omitted. If export
+fails, no counts are sent.
 
-Before recording a page view, the tag disables cookies and browser feature
-detection. It sends only the page's origin/path, uses that path as the title and
-reduces the referrer to its origin. Query strings and fragments are discarded.
-No link/form tracking or user ID is configured. The tracker script uses
-`referrerpolicy="no-referrer"`; page views use POST.
+Apache passes only the original path of successful top-level GET requests
+without query strings to an unprivileged process. DNT, Sec-GPC, prefetches,
+frames and TYPO3 session cookies exclude a request. Browsers without Fetch
+Metadata are undercounted. No per-person or session statistics are possible.
+The sender has a bounded number of outstanding requests and drops counts
+on overload. It never uses the general access log. Hosting access logs are
+separate and require their own retention and access controls.
 
-The Matomo site additionally enforces cookieless tracking, masks two IP bytes,
-uses the masked address for enrichment, respects DNT, strips referrer paths,
-randomizes the browser configuration identifier, and deletes raw logs after
-90 days. Aggregate reports are retained. Counts are privacy-reduced page-view
-statistics; they are not reliable person or cross-session counts.
+The Matomo installation enforces cookieless tracking. For sites 10 and 11,
+verify two-byte IP masking before enrichment, random config IDs, DNT,
+referrer path removal and the 90-day raw log deletion setting. Summaries can
+outlive the raw records. Confirm retention, recipients, lawful basis and
+objections with the controller when changing the processing.
 
-These are technical privacy settings. The site's privacy information and legal
-basis must describe the actual analytics use; disabling cookies alone is not a
-blanket legal exemption.
-
-Validate the tag with `node --test Tests/JavaScript/LabStatistics.test.mjs`.
+Verify the count for a real navigation to an approved slug. A client with
+Sec-GPC or DNT must not contribute. A browser network trace must contain no
+Matomo requests. Run the LabStatisticsTest suite and check Apache syntax
+before deploying changes. The implementation uses the
+[Matomo HTTP Tracking API](https://developer.matomo.org/api-reference/tracking-api).
