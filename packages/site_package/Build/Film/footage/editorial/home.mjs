@@ -32,9 +32,9 @@ try {
             ['<i>GET</i> /visit/ HTTP/1.1', 'Request'],
             ['HTTP/1.1 <i>200 OK</i>\nContent-Type: text/html\n\n&lt;span class=<b>"badge"</b>&gt;Summer hours&lt;/span&gt;', badge('default')],
         ]],
-        cache: ['GET /  ·  DDEV  ·  50 requests per path', 'Mean response time', [
-            ['TYPO3  /  PHP', '100.315 ms'],
-            ['StaticFileCache  /  saved HTML', '<i>0.341 ms</i>  ≈ 300× faster'],
+        cache: ['DDEV  ·  10 parallel connections', 'HTML pages per second', [
+            ['TYPO3  /  PHP without cache', '65'],
+            ['StaticFileCache  /  saved HTML', '<i>12,972</i>  ≈ 200× as many'],
         ]],
     };
     for (const [key, [left, right, rows]] of Object.entries(examples)) {

@@ -9,16 +9,16 @@
   ],
   "title": "TYPO3 Lab: overview film",
   "header": "TYPO3 Lab",
-  "description": "<p>Hundreds of pages across several sites and languages? That’s where we use Desiderio. TYPO3 has been refining the same idea for decades. The browser asks for a page and PHP sends back HTML.</p><p>Editors enter content in fields defined by <a href=\"https://github.com/dirnbauer/desiderio/tree/main/ContentBlocks/ContentElements\">Content Blocks</a>. Our <a href=\"https://github.com/dirnbauer/desiderio/tree/main/Resources/Private/Components\">Fluid components</a> render on the server. You never have to decide which part of a component runs in the browser. StaticFileCache can serve the finished page directly.</p><p>Theo makes a similar case for keeping internal tools simple with Rails in <a href=\"https://www.youtube.com/watch?v=oPZLPUtmROo&amp;t=2090s\" lang=\"en\">Did AI Kill React Native? (34:50)</a>.</p>",
-  "mp4": "home-c5c06045.mp4",
-  "poster": "home-poster-c5c06045.webp",
-  "vtt": "home-c5c06045.en.vtt",
-  "duration": 71.198,
+  "description": "<p>Hundreds of pages across several sites and languages? That’s where we use Desiderio. TYPO3 has been refining the same idea for decades. The browser asks for a page and PHP sends back HTML.</p><p>Editors enter content in fields defined by <a href=\"https://github.com/dirnbauer/desiderio/tree/main/ContentBlocks/ContentElements\">Content Blocks</a>. Our <a href=\"https://github.com/dirnbauer/desiderio/tree/main/Resources/Private/Components\">Fluid components</a> render on the server. You never have to decide which part of a component runs in the browser.</p><p>When visitors arrive together, StaticFileCache serves the saved HTML without running PHP for each request. With ten parallel connections, our local test served 12,972 copies of the homepage per second, compared with 65 through uncached PHP. That’s about 200 times the throughput. The 300× figure in the film refers to response time in a separate test with one connection.</p><p>Theo makes a similar case for keeping internal tools simple with Rails in <a href=\"https://www.youtube.com/watch?v=oPZLPUtmROo&amp;t=2090s\" lang=\"en\">Did AI Kill React Native? (34:50)</a>.</p>",
+  "mp4": "home-41882ad2.mp4",
+  "poster": "home-poster-41882ad2.webp",
+  "vtt": "home-41882ad2.en.vtt",
+  "duration": 72.947,
   "width": 1920,
   "height": 1080,
   "fps": 30,
   "sound": true,
-  "alt": "Overview film, 71 seconds: TYPO3 Lab. For editors and developers. Narrated, with selectable captions.",
+  "alt": "Overview film, 73 seconds: TYPO3 Lab. For editors and developers. Narrated, with selectable captions.",
   "transcript": [
     {
       "at": "0:00",
@@ -58,10 +58,10 @@
     },
     {
       "at": "0:58",
-      "text": "StaticFileCache serves saved HTML. Our local homepage responded about 300 times faster. Thanks, Tim Lochmüller."
+      "text": "StaticFileCache serves more pages per second under load. In a separate test, our homepage responded about 300 times faster. Thanks, Tim Lochmüller."
     },
     {
-      "at": "1:07",
+      "at": "1:09",
       "text": "Thank you to everyone who makes TYPO3 possible."
     }
   ],
@@ -97,21 +97,21 @@
     ]
   },
   "bytes": {
-    "mp4": 3425335,
+    "mp4": 3492461,
     "poster": 26664,
-    "vtt": 1488,
+    "vtt": 1524,
     "captionTracks": {
-      "en": 1488,
-      "de": 1557,
-      "hu": 1644,
-      "zh": 1366
+      "en": 1524,
+      "de": 1663,
+      "hu": 1716,
+      "zh": 1400
     }
   },
   "generator": "packages/site_package/Build/Film/render-films.mjs",
   "captionTracks": {
-    "en": "home-c5c06045.en.vtt",
-    "de": "home-c5c06045.de.vtt",
-    "hu": "home-c5c06045.hu.vtt",
-    "zh": "home-c5c06045.zh.vtt"
+    "en": "home-41882ad2.en.vtt",
+    "de": "home-41882ad2.de.vtt",
+    "hu": "home-41882ad2.hu.vtt",
+    "zh": "home-41882ad2.zh.vtt"
   }
 }

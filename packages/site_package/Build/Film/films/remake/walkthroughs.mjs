@@ -48,7 +48,7 @@ export default Object.fromEntries([
             [answer('docx-editor', 3), 'What changed in Word?', 'Compare the two versions', 'Import Word edits and compare paragraphs.'],
             [answer('easy-workspace', 2), 'Can a draft stay private?', 'Publish only the changes you select', 'Keep drafts private in Easy Workspace.'],
             [{...answer('powermail', 1), focus: 'top'}, 'Which extensions do we use?', 'Editors build it in Powermail Studio', 'We use Powermail, Georg Ringer’s News and many Lufox extensions.'],
-            [example('cache'), 'How fast can it be?', 'StaticFileCache serves the HTML directly', { show: 'StaticFileCache serves saved HTML. Our local homepage responded about 300 times faster. Thanks, Tim Lochmüller.', say: 'Static File Cache serves saved H T M L. Our local home page responded about three hundred times faster. Thanks, Tim Loch Müller.' }],
+            [example('cache'), 'What happens when visitors arrive together?', 'StaticFileCache · More pages per second', { show: 'StaticFileCache serves more pages per second under load. In a separate test, our homepage responded about 300 times faster. Thanks, Tim Lochmüller.', say: 'Static File Cache serves more pages per second under load. In a separate test, our home page responded about three hundred times faster. Thanks, Tim Loch Müller.' }],
         ], 'Thank you to everyone who makes TYPO3 possible.'),
     tour('how-we-earn', 'Free software, paid support', 'For agencies building sites with Desiderio.',
         'You can use Desiderio on client sites for free. Here is what you pay for if you need our help.', 'pricing', [

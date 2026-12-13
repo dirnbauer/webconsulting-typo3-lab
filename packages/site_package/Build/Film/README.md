@@ -371,3 +371,21 @@ for route in / '/?no_cache=1'; do
     "http://127.0.0.1$route"
 done
 ```
+
+The throughput comparison uses the same local setup with ten concurrent
+connections, three six-second runs per path. Use the median requests per second
+for each path. On 13 December 2026 the warm file served 14,097.77, 10,306.33
+and 12,971.82 responses/s. Uncached PHP served 57.97, 65.84 and 65.12.
+The median ratio is 199.2×. All runs had zero failed requests and no non-2xx
+responses. These counts measure homepage HTML, excluding assets, network
+latency and browser rendering. They do not measure simultaneous users.
+
+```sh
+for run in 1 2 3; do
+  for route in / '/?no_cache=1'; do
+    ab -k -t 6 -n 200000 -c 10 -H 'Accept-Encoding: gzip' -H 'X-Forwarded-Port: 443' \
+      -H 'X-Forwarded-Proto: https' -H 'Host: webconsulting-typo3-lab.ddev.site' \
+      "http://127.0.0.1$route"
+  done
+done
+```
