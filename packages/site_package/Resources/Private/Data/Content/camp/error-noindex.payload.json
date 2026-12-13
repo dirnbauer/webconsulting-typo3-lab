@@ -1,0 +1,59 @@
+{
+    "version": 1,
+    "site": "camp",
+    "root": 933,
+    "records": [
+        {
+            "table": "pages",
+            "uid": 938,
+            "expect": {
+                "pid": 933,
+                "slug": "/404",
+                "title": "Seite nicht gefunden",
+                "no_index": 0
+            },
+            "set": {
+                "no_index": 1
+            }
+        },
+        {
+            "table": "pages",
+            "uid": 964,
+            "expect": {
+                "pid": 933,
+                "slug": "/404",
+                "title": "Page not found",
+                "no_index": 0
+            },
+            "set": {
+                "no_index": 1
+            }
+        },
+        {
+            "table": "pages",
+            "uid": 965,
+            "expect": {
+                "pid": 933,
+                "slug": "/404",
+                "title": "页面未找到",
+                "no_index": 0
+            },
+            "set": {
+                "no_index": 1
+            }
+        },
+        {
+            "table": "pages",
+            "uid": 966,
+            "expect": {
+                "pid": 933,
+                "slug": "/404",
+                "title": "Az oldal nem található",
+                "no_index": 0
+            },
+            "set": {
+                "no_index": 1
+            }
+        }
+    ]
+}
