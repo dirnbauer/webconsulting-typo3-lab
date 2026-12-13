@@ -88,3 +88,59 @@ test("the Desiderio wordmark fits with mobile search closed and open", async ({ 
     }
   }
 });
+
+test("wrapped feature tabs keep separate touch targets", async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 800 });
+  await page.goto("/de/software/typewright/");
+  await page.evaluate(() => document.fonts.ready);
+  const tabs = page.locator(".feature-tabs__trigger");
+  expect(await tabs.count()).toBeGreaterThan(1);
+  for (const tab of await tabs.all()) {
+    await tab.scrollIntoViewIfNeeded();
+    const box = await tab.boundingBox();
+    expect(box.height).toBeGreaterThanOrEqual(24);
+    expect(box.width).toBeGreaterThanOrEqual(24);
+    expect(await tab.evaluate((el) => {
+      const { left, top, bottom, width } = el.getBoundingClientRect();
+      return [top + 2, bottom - 2].every((y) => el.contains(document.elementFromPoint(left + width / 2, y)));
+    })).toBe(true);
+    await tab.click();
+    await expect(tab).toHaveAttribute("aria-selected", "true");
+  }
+});
+
+test("Astryx gives labelled search facets a group role", async ({ page }) => {
+  await page.goto("/astryx-typo3/search/");
+  const facets = page.locator("div.g-search__facet[aria-labelledby]");
+  for (const facet of await facets.all()) {
+    await expect(facet).toHaveRole("group");
+    await expect(facet).toHaveAccessibleName(/\S/);
+  }
+});
+
+test("the Parley price table announces the selected plan at phone widths", async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 800 });
+  await page.goto("/templates/parley/pricing/");
+  const table = page.locator(".ctable__table");
+  const picker = page.locator(".ctable__picker");
+  await picker.locator("summary").click();
+  const options = picker.locator(".ctable__option");
+  expect(await options.count()).toBeGreaterThan(1);
+  for (const option of await options.all()) {
+    await option.click();
+    const label = (await option.textContent()).trim();
+    await expect(table.getByRole("columnheader")).toHaveCount(2);
+    await expect(table.getByRole("columnheader", { name: label, exact: true })).toHaveCount(1);
+    await expect(table.locator("tbody tr:has(td)").first().getByRole("cell")).toHaveCount(1);
+  }
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await expect(table.getByRole("columnheader")).toHaveCount((await options.count()) + 1);
+});
+
+for (const article of ["chef", "growers"]) {
+  test(`Ombra ${article} identifies inline journal links without relying on colour`, async ({ page }) => {
+    await page.goto(`/templates/ombra/${article}/`);
+    const inline = page.locator('main p a[href*="/journal/"]').first();
+    await expect(inline).toHaveCSS("text-decoration-line", "underline");
+  });
+}
