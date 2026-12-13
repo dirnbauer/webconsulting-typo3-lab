@@ -2,3 +2,7 @@
 [page["uid"] == 1290]
 config.showWebsiteTitle = 0
 [END]
+
+@import 'EXT:site_package/Configuration/TypoScript/SiteMetadata.typoscript'
+page.meta.og:site_name = Astryx
+page.headerData.1729.variables.siteName.value = Astryx

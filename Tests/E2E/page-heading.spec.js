@@ -117,3 +117,23 @@ test("Camino shares the canonical article URL and its own description", async ({
   await expect(page.locator('meta[property="og:url"]')).toHaveAttribute("content", canonical);
   await expect(page).toHaveTitle("Camino: Packing list");
 });
+
+for (const [path, name, root] of [
+  ["/camino/packing-list/", "Camino", "/camino/"],
+  ["/astryx-typo3/", "Astryx", "/astryx-typo3/"],
+  ["/astryx-typo3/de/", "Astryx", "/astryx-typo3/de/"],
+]) {
+  test(`${path} shares the localised website identity`, async ({ page }) => {
+    await page.goto(path, { waitUntil: "domcontentloaded" });
+    const data = await page.locator('script[type="application/ld+json"]').textContent();
+    expect(JSON.parse(data)).toEqual({
+      "@context": "https://schema.org",
+      "@type": "WebSite",
+      name,
+      url: new URL(root, page.url()).href,
+    });
+    await expect(page.locator('meta[property="og:site_name"]')).toHaveAttribute("content", name);
+    await expect(page.locator('meta[property="og:title"]')).toHaveAttribute("content", /\S/);
+    await expect(page.locator('meta[property="og:description"]')).toHaveAttribute("content", /\S/);
+  });
+}

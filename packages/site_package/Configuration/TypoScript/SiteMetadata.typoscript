@@ -1,0 +1,31 @@
+# For sites whose theme leaves Open Graph text to optional editor fields.
+# Keep the editor's share copy when present and fall back to the localised page.
+page.meta {
+    og:title {
+        attribute = property
+        field = og_title // title
+    }
+    og:description {
+        attribute = property
+        field = og_description // description
+    }
+    og:type = website
+    og:type.attribute = property
+    og:site_name.attribute = property
+    og:url {
+        attribute = property
+        typolink.parameter.data = page:uid
+        typolink.forceAbsoluteUrl = 1
+        typolink.returnLast = url
+    }
+}
+
+page.headerData.1729 = FLUIDTEMPLATE
+page.headerData.1729 {
+    file = EXT:site_package/Resources/Private/Templates/Pages/SiteMetadata.html
+    variables {
+        siteName = TEXT
+        siteRoot = TEXT
+        siteRoot.data = site:rootPageId
+    }
+}
