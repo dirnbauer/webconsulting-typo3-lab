@@ -37,6 +37,7 @@ use Webconsulting\SitePackage\Translation\TranslationMemory;
 final class DeveloperToolsPayload
 {
     public const LANGUAGES = ['de', 'zh', 'hu'];
+    public const DEBUGGING_SLUG = '/resources/debugging-with-ai';
     public const HOSTING_SLUG = '/resources/hosting-with-coolify';
     public const SECTION_SLUG = '/developer-tools';
     public const AFTER_SLUG = '/software';
@@ -84,6 +85,11 @@ final class DeveloperToolsPayload
     public function __construct(array $pages)
     {
         $this->pages = $pages;
+    }
+
+    public static function debugging(): self
+    {
+        return self::fromDirectory(dirname(self::directory()) . '/debugging');
     }
 
     public static function hosting(): self

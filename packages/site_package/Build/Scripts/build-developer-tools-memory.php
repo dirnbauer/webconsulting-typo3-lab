@@ -27,9 +27,16 @@ require $root . '/vendor/autoload.php';
 
 $check = in_array('--check', $_SERVER['argv'] ?? [], true);
 $hosting = in_array('--hosting', $_SERVER['argv'] ?? [], true);
-$section = $hosting ? DeveloperToolsPayload::hosting() : DeveloperToolsPayload::fromDirectory();
-$name = $hosting ? 'hosting' : 'developer-tools';
-$problems = $section->problems(dirname(__DIR__, 2) . '/Resources/Public/Images/DeveloperTools', $hosting ? DeveloperToolsPayload::HOSTING_SLUG : DeveloperToolsPayload::SECTION_SLUG);
+$debugging = in_array('--debugging', $_SERVER['argv'] ?? [], true);
+if ($debugging && $hosting) {
+    throw new InvalidArgumentException('Select one resource at a time.');
+}
+[$section, $slug, $name] = match (true) {
+    $debugging => [DeveloperToolsPayload::debugging(), DeveloperToolsPayload::DEBUGGING_SLUG, 'debugging'],
+    $hosting => [DeveloperToolsPayload::hosting(), DeveloperToolsPayload::HOSTING_SLUG, 'hosting'],
+    default => [DeveloperToolsPayload::fromDirectory(), DeveloperToolsPayload::SECTION_SLUG, 'developer-tools'],
+};
+$problems = $section->problems(dirname(__DIR__, 2) . '/Resources/Public/Images/DeveloperTools', $slug);
 if ($problems !== []) {
     fwrite(STDERR, implode(PHP_EOL, $problems) . PHP_EOL);
     exit(1);

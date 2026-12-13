@@ -25,6 +25,26 @@ final class LabHighlightsTest extends TestCase
         self::assertCount(3, array_filter($records, static fn (array $record): bool => isset($record['files']['media'][0])));
     }
 
+    #[DataProvider('languages')]
+    public function testDebuggingResourceKeepsTheOriginalPost(string $language): void
+    {
+        $section = DeveloperToolsPayload::debugging();
+        self::assertSame([], $section->problems(self::RESOURCES . 'Public/Images/DeveloperTools', DeveloperToolsPayload::DEBUGGING_SLUG));
+        $records = $section->payload(123)['records'];
+        self::assertCount(3, $records);
+        self::assertSame(123, $records[0]['pid']);
+        self::assertSame(0, $records[0]['set']['nav_hide']);
+        self::assertNotEmpty($records[1]['files']['illustration']);
+        $post = $records[2]['set']['content'];
+        self::assertStringContainsString('<blockquote lang="en" translate="no">', $post);
+        self::assertStringContainsString('https://x.com/LDT0545/status/2131534063345291743', $post);
+        $memory = TranslationMemory::fromFiles(self::RESOURCES . 'Private/Data/Translations/desiderio/' . $language . '.json', $language);
+        self::assertSame($post, $memory->translate($post));
+        $summary = $records[1]['set']['subheadline'];
+        self::assertNotNull($memory->translate($summary));
+        self::assertNotSame($summary, $memory->translate($summary));
+    }
+
     public static function languages(): iterable
     {
         foreach (DeveloperToolsPayload::LANGUAGES as $language) {
