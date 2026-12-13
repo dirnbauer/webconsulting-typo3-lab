@@ -25,24 +25,30 @@ export function tour(id, title, audience, promise, first, steps, close) {
         id, name, newFilm: !source, page: source ? source.page : 505, slug: source?.slug ?? '/', url: page,
         placements: source?.placements, accent: source?.accent ?? '#66c4e1',
         palette: source?.palette ?? ['#155d73', '#1b7a95', '#0f4555'], music: 'calm',
+        ...(id === 'home' ? { maxSeconds: 75 } : {}),
         title, audience, opening: { picture: { image: picture(first), evidence: 'visual', url: page }, say: promise },
         beats: steps.map(([key, ask, head, say, x, y]) => ({
-            chapter: head, ask, say,
+            chapter: head, ask, say, ...(id === 'home' ? { voiceAt: 'ask' } : {}),
             answer: { ...(typeof key === 'object' ? key : detail(picture(key), x, y)), label: { head }, title: head },
         })),
-        close: { line: page, address: 'webconsulting.at', promptSign: false, say: close },
+        close: { line: id === 'home' ? 'Thank you, TYPO3 community!' : page, address: id === 'home' ? page : 'webconsulting.at', promptSign: false, say: close },
     });
 }
+const example = key => ({ image: capture('home-' + key), textPx: 32, focus: 'top' });
 const answer = (id, index) => editorial[id].scenes[index].answer;
 
 export default Object.fromEntries([
-    tour('home', 'TYPO3 the way we always wanted it', 'For editors and the agencies they work with.',
-        'Desiderio means wish in Italian. We kept extensions we trust, like Powermail, and built the tools we missed in TYPO3.', 'home', [
-            [{ image: capture('create'), crop: [0, 0.235, 1, 0.595], focus: 'right', evidence: 'visual' }, 'Where do I start?', 'Choose colours and type in shadcn/ui Create', { show: 'Start with shadcn/ui Create. Choose colours and fonts for all 244 content elements in one place.', say: 'Start with Shad C N, U I Create. Choose colours and fonts for all 244 content elements in one place.' }, 0.5, 0.53],
-            [answer('docx-editor', 3), 'What changed in Word?', 'Compare the two versions', 'A colleague rewrites a paragraph in Word. Import the file and check exactly which content element changed.'],
-            [answer('easy-workspace', 2), 'Can a draft stay private?', 'Publish only the changes you select', 'In Easy Workspace, untick anything that needs another review. Visitors still see the previous version.'],
-            [{...answer('powermail', 1), focus: 'top'}, 'Who builds the form?', 'Editors build it in Powermail Studio', 'Editors choose the fields in Powermail Studio. Jev can help sort incoming requests by team.'],
-        ], 'Try the tools in the lab.'),
+    tour('home', 'TYPO3 the way we always wanted it - Desiderio', 'For editors and developers.',
+        { show: 'Desiderio means wish. We use Powermail, news and Lufox extensions. We built what we missed in TYPO3.', say: 'Deh sideh rio means wish. We use Power Mail, news, and Loo Fox extensions. We built what we missed in typo three.' }, 'home', [
+            [{ image: capture('create'), crop: [0, 0.235, 1, 0.595], focus: 'right', evidence: 'visual' }, 'Where do I start?', 'Start with shadcn/ui Create', { show: 'Choose colours and fonts in shadcn/ui Create. One theme styles all 244 elements.', say: 'Choose colours and fonts in Shad C N, U I Create. One theme styles all two hundred and forty four elements.' }],
+            [example('install'), 'What do I install?', 'Run the prebuilt theme without Node.js', { show: 'On a PHP and MySQL site, install Desiderio with Composer. No Node.js build needed.', say: 'On a P H P and My S Q L site, install Desiderio with Composer. No Node Jay Ess build needed.' }],
+            [example('fluid'), 'What makes a component?', 'Pass a parameter to a Fluid component', 'Simon Praetorius helped bring us Fluid components. Pass a different variant to the same badge. Fluid renders the HTML without JavaScript.'],
+            [example('block'), 'Where do editors enter text?', 'Define the fields in config.yaml', { show: 'Thanks to Nikita Hovratov and the Content Blocks team, one YAML file defines the fields. Fluid displays their values.', say: 'Thanks to Nikita Hovratov and the Content Blocks team, one yamul file defines the fields. Fluid displays their values.' }],
+            [answer('docx-editor', 3), 'What changed in Word?', 'Compare the two versions', 'Import a Word document and see which paragraph changed.'],
+            [answer('easy-workspace', 2), 'Can a draft stay private?', 'Publish only the changes you select', 'In Easy Workspace, keep drafts private until you approve them.'],
+            [{...answer('powermail', 1), focus: 'top'}, 'Who builds the form?', 'Editors build it in Powermail Studio', 'Editors build forms in Powermail Studio. Jev helps route requests.'],
+            [example('cache'), 'How fast can it be?', 'StaticFileCache serves the HTML directly', { show: 'Thanks to Tim Lochmüller and the StaticFileCache team, our local homepage test was about 300 times faster.', say: 'Thanks to Tim Loch Müller and the Static File Cache team, our local home page test was about three hundred times faster.' }],
+        ], 'Thank you to everyone who makes TYPO3 possible.'),
     tour('how-we-earn', 'Free software, paid support', 'For agencies building sites with Desiderio.',
         'You can use Desiderio on client sites for free. Here is what you pay for if you need our help.', 'pricing', [
             ['free', 'What comes with the software?', 'Releases and fixes are free', 'Use every release on as many sites as you like. Bug fixes and security updates are included.', 0.36, 0.46],

@@ -342,3 +342,32 @@ Run the full localization pass after any individual re-render. A partial pass wi
 `--film=<id>` only updates the selected tracks and manifests. After deployment, seed the films
 by id, then translate the affected pages and flush page caches. The home film replaces the
 previous showcase video on the lab root. The old records remain hidden for rollback.
+
+### Desiderio home cut
+
+Run `node footage/editorial/home.mjs` with the updated lab homepage in DDEV to
+capture the opening and the four developer examples. The Badge is
+`Resources/Private/Components/Atom/Badge` in Desiderio. The note is a minimal
+Content Blocks example. The variant and message values demonstrate how data
+passes into Fluid.
+
+The English home takes use local Kokoro v1.0, voice bm_george, en-gb,
+speed 1.03 (kokoro-onnx 0.4.9). The measured take lengths drive the captions,
+with word positions estimated inside each take. Use the existing cached
+takes with the render and localization commands above.
+
+The cache slide reports a local DDEV measurement on 13 December 2026.
+ApacheBench used 50 sequential requests with keep-alive and gzip, directly
+against Apache inside the web container. A warm StaticFileCache hit averaged
+0.341 ms and the PHP path averaged 100.315 ms (294.2×, rounded to ≈300×).
+These are server response times for this test only. Remeasure when updating
+the figures. Warm the homepage and check that StaticFileCache wrote index.gz
+before running the following inside DDEV.
+
+```sh
+for route in / '/?no_cache=1'; do
+  ab -k -n 50 -c 1 -H 'Accept-Encoding: gzip' -H 'X-Forwarded-Port: 443' \
+    -H 'X-Forwarded-Proto: https' -H 'Host: webconsulting-typo3-lab.ddev.site' \
+    "http://127.0.0.1$route"
+done
+```

@@ -61,11 +61,12 @@ function track(en, localized, lang) {
 
 // The editorial introduction can change independently of the recorded narration.
 const homeIntro = {
-    en: 'Desiderio means “wish”. We use proven extensions like Powermail and news. We built the few things we still missed in TYPO3 ourselves.',
-    de: 'Desiderio heißt Wunsch. Wir nutzen bewährte Extensions wie Powermail und news. Das wenige, was uns in TYPO3 noch fehlte, haben wir selbst gebaut.',
-    hu: 'A Desiderio jelentése „kívánság”. Bevált bővítményeket használunk, például a Powermailt és a news-t. Azt a néhány dolgot, ami még hiányzott nekünk a TYPO3-ból, magunk készítettük el.',
-    zh: 'Desiderio 的意思是“愿望”。我们使用 Powermail 和 news 等经过实践检验的扩展。TYPO3 里我们还想要的那几项功能，就由我们自己动手实现了。',
+    en: 'Desiderio means “wish”. We use Powermail, news and many Lufox extensions. We built what we missed in TYPO3.</p><p>Explore the <a href="https://github.com/dirnbauer/desiderio/tree/main/Resources/Private/Components">Fluid components</a> and <a href="https://github.com/dirnbauer/desiderio/tree/main/ContentBlocks/ContentElements">Content Blocks</a> behind Desiderio.',
+    de: 'Desiderio heißt Wunsch. Wir nutzen Powermail, news und viele Extensions von Lufox. Das wenige, was uns in TYPO3 noch fehlte, haben wir selbst gebaut.</p><p>Entdecken Sie die <a href="https://github.com/dirnbauer/desiderio/tree/main/Resources/Private/Components">Fluid-Komponenten</a> und <a href="https://github.com/dirnbauer/desiderio/tree/main/ContentBlocks/ContentElements">Content Blocks</a> von Desiderio.',
+    hu: 'A Desiderio jelentése „kívánság”. A Powermail és a news mellett számos Lufox-bővítményt használunk. Ami hiányzott a TYPO3-ból, azt magunk építettük meg.</p><p>Fedezze fel a Desiderio <a href="https://github.com/dirnbauer/desiderio/tree/main/Resources/Private/Components">Fluid-komponenseit</a> és <a href="https://github.com/dirnbauer/desiderio/tree/main/ContentBlocks/ContentElements">tartalmi blokkjait</a>.',
+    zh: 'Desiderio 意为“愿望”。我们使用 Powermail、news 和 Lufox 的多款扩展，并亲手补齐了想要的功能。</p><p>查看 Desiderio 的 <a href="https://github.com/dirnbauer/desiderio/tree/main/Resources/Private/Components">Fluid 组件</a>和 <a href="https://github.com/dirnbauer/desiderio/tree/main/ContentBlocks/ContentElements">Content Blocks</a> 源码。',
 };
+const description = (id, language, first) => id === 'home' ? '<p>' + homeIntro[language] + '</p>' : paragraph(first);
 
 for (const id of selected) {
     const spec = films[id];
@@ -80,7 +81,7 @@ for (const id of selected) {
         assert.equal(manifest.duration, duration/1000, id);
         assert.deepEqual(manifest.transcript.map(l => l.text), english, id);
         manifest.captionTracks = { en: manifest.vtt };
-        manifest.description = paragraph(id === 'home' ? homeIntro.en : english[0]);
+        manifest.description = description(id, 'en', english[0]);
     }
     for (const language of languages) {
         const local = texts[language][id];
@@ -98,7 +99,7 @@ for (const id of selected) {
         }
         if (titles[id]) memory[manifest.title] = titles[id][language];
         memory[transcript(english)] = transcript(local);
-        memory[manifest.description] = paragraph(id === 'home' ? homeIntro[language] : local[0]);
+        memory[manifest.description] = description(id, language, local[0]);
         memory[manifest.alt] = local[0];
     }
     if (check) continue;

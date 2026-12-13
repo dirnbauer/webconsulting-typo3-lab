@@ -9,40 +9,56 @@
   ],
   "title": "TYPO3 Lab: overview film",
   "header": "TYPO3 Lab",
-  "description": "<p>Desiderio means “wish”. We use proven extensions like Powermail and news. We built the few things we still missed in TYPO3 ourselves.</p>",
-  "mp4": "home-1ae56014.mp4",
-  "poster": "home-poster-1ae56014.webp",
-  "vtt": "home-1ae56014.en.vtt",
-  "duration": 48.7,
+  "description": "<p>Desiderio means “wish”. We use Powermail, news and many Lufox extensions. We built what we missed in TYPO3.</p><p>Explore the <a href=\"https://github.com/dirnbauer/desiderio/tree/main/Resources/Private/Components\">Fluid components</a> and <a href=\"https://github.com/dirnbauer/desiderio/tree/main/ContentBlocks/ContentElements\">Content Blocks</a> behind Desiderio.</p>",
+  "mp4": "home-ca6692f6.mp4",
+  "poster": "home-poster-ca6692f6.webp",
+  "vtt": "home-ca6692f6.en.vtt",
+  "duration": 72.156,
   "width": 1920,
   "height": 1080,
   "fps": 30,
   "sound": true,
-  "alt": "Overview film, 49 seconds: TYPO3 Lab. For editors and the agencies they work with. Narrated, with selectable captions.",
+  "alt": "Overview film, 72 seconds: TYPO3 Lab. For editors and developers. Narrated, with selectable captions.",
   "transcript": [
     {
       "at": "0:00",
-      "text": "Desiderio means wish in Italian. We kept extensions we trust, like Powermail, and built the tools we missed in TYPO3."
+      "text": "Desiderio means wish. We use Powermail, news and Lufox extensions. We built what we missed in TYPO3."
     },
     {
-      "at": "0:11",
-      "text": "Start with shadcn/ui Create. Choose colours and fonts for all 244 content elements in one place."
+      "at": "0:09",
+      "text": "Choose colours and fonts in shadcn/ui Create. One theme styles all 244 elements."
     },
     {
-      "at": "0:21",
-      "text": "A colleague rewrites a paragraph in Word. Import the file and check exactly which content element changed."
+      "at": "0:17",
+      "text": "On a PHP and MySQL site, install Desiderio with Composer. No Node.js build needed."
     },
     {
-      "at": "0:30",
-      "text": "In Easy Workspace, untick anything that needs another review. Visitors still see the previous version."
+      "at": "0:26",
+      "text": "Simon Praetorius helped bring us Fluid components. Pass a different variant to the same badge. Fluid renders the HTML without JavaScript."
     },
     {
-      "at": "0:39",
-      "text": "Editors choose the fields in Powermail Studio. Jev can help sort incoming requests by team."
+      "at": "0:36",
+      "text": "Thanks to Nikita Hovratov and the Content Blocks team, one YAML file defines the fields. Fluid displays their values."
     },
     {
-      "at": "0:46",
-      "text": "Try the tools in the lab."
+      "at": "0:45",
+      "text": "Import a Word document and see which paragraph changed."
+    },
+    {
+      "at": "0:49",
+      "text": "In Easy Workspace, keep drafts private until you approve them."
+    },
+    {
+      "at": "0:54",
+      "text": "Editors build forms in Powermail Studio. Jev helps route requests."
+    },
+    {
+      "at": "1:00",
+      "text": "Thanks to Tim Lochmüller and the StaticFileCache team, our local homepage test was about 300 times faster."
+    },
+    {
+      "at": "1:08",
+      "text": "Thank you to everyone who makes TYPO3 possible."
     }
   ],
   "captions": {
@@ -59,9 +75,17 @@
       2,
       3,
       3,
+      3,
       4,
       4,
-      5
+      4,
+      5,
+      6,
+      7,
+      7,
+      8,
+      8,
+      9
     ],
     "languages": [
       "en",
@@ -71,21 +95,21 @@
     ]
   },
   "bytes": {
-    "mp4": 2908272,
-    "poster": 24726,
-    "vtt": 982,
+    "mp4": 4004150,
+    "poster": 26506,
+    "vtt": 1574,
     "captionTracks": {
-      "en": 982,
-      "de": 936,
-      "hu": 1091,
-      "zh": 828
+      "en": 1574,
+      "de": 1382,
+      "hu": 1464,
+      "zh": 1419
     }
   },
   "generator": "packages/site_package/Build/Film/render-films.mjs",
   "captionTracks": {
-    "en": "home-1ae56014.en.vtt",
-    "de": "home-1ae56014.de.vtt",
-    "hu": "home-1ae56014.hu.vtt",
-    "zh": "home-1ae56014.zh.vtt"
+    "en": "home-ca6692f6.en.vtt",
+    "de": "home-ca6692f6.de.vtt",
+    "hu": "home-ca6692f6.hu.vtt",
+    "zh": "home-ca6692f6.zh.vtt"
   }
 }
