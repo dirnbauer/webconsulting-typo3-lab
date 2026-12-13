@@ -161,19 +161,11 @@ body[data-page-layout="1"] .desiderio-section.textmedia--media-above .d-lightbox
     }
 }
 
-/* Keep the entrance movement without fading readable content. A scroll
-   timeline can pause halfway through a reveal for as long as a reader wants. */
+/* Start the opening text at full contrast while keeping its movement. */
 @media (prefers-reduced-motion: no-preference) {
     :is(.desiderio-main > .desiderio-section, .desiderio-main > * > .desiderio-section,
         .desiderio-corporate-template__content > .desiderio-section):first-of-type > .desiderio-container > * > *,
     .desiderio-main > .desiderio-page-title-container > * > * {
         animation-name: d-enter-media !important;
-    }
-
-    @supports (animation-timeline: view()) {
-        :where(.desiderio-main, .desiderio-corporate-template__content)
-            .desiderio-section:not(:first-of-type, :has([data-astro-reveal], [data-d-animate])) > .desiderio-container {
-            opacity: 1 !important;
-        }
     }
 }
