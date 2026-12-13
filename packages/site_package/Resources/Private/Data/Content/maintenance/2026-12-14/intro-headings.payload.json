@@ -1,0 +1,314 @@
+{
+  "version": 1,
+  "_note": "Keep the page heading accessible where the legal or overview block already shows it. Hide the redundant introductory text heading on classic content records. Existing titles and body copy stay unchanged.",
+  "records": [
+    {
+      "table": "pages",
+      "uid": 935,
+      "expect": {
+        "title": "Impressum",
+        "tx_desiderio_h1_sronly": 0
+      },
+      "set": {
+        "tx_desiderio_h1_sronly": 1
+      }
+    },
+    {
+      "table": "pages",
+      "uid": 936,
+      "expect": {
+        "title": "Datenschutz",
+        "tx_desiderio_h1_sronly": 0
+      },
+      "set": {
+        "tx_desiderio_h1_sronly": 1
+      }
+    },
+    {
+      "table": "pages",
+      "uid": 955,
+      "expect": {
+        "title": "Imprint",
+        "tx_desiderio_h1_sronly": 0
+      },
+      "set": {
+        "tx_desiderio_h1_sronly": 1
+      }
+    },
+    {
+      "table": "pages",
+      "uid": 956,
+      "expect": {
+        "title": "版权声明",
+        "tx_desiderio_h1_sronly": 0
+      },
+      "set": {
+        "tx_desiderio_h1_sronly": 1
+      }
+    },
+    {
+      "table": "pages",
+      "uid": 957,
+      "expect": {
+        "title": "Impresszum",
+        "tx_desiderio_h1_sronly": 0
+      },
+      "set": {
+        "tx_desiderio_h1_sronly": 1
+      }
+    },
+    {
+      "table": "pages",
+      "uid": 958,
+      "expect": {
+        "title": "Privacy Policy",
+        "tx_desiderio_h1_sronly": 0
+      },
+      "set": {
+        "tx_desiderio_h1_sronly": 1
+      }
+    },
+    {
+      "table": "pages",
+      "uid": 959,
+      "expect": {
+        "title": "隐私政策",
+        "tx_desiderio_h1_sronly": 0
+      },
+      "set": {
+        "tx_desiderio_h1_sronly": 1
+      }
+    },
+    {
+      "table": "pages",
+      "uid": 960,
+      "expect": {
+        "title": "Adatvédelem",
+        "tx_desiderio_h1_sronly": 0
+      },
+      "set": {
+        "tx_desiderio_h1_sronly": 1
+      }
+    },
+    {
+      "table": "pages",
+      "uid": 1249,
+      "expect": {
+        "title": "WorkOS frontend plugins",
+        "tx_desiderio_h1_sronly": 0
+      },
+      "set": {
+        "tx_desiderio_h1_sronly": 1
+      }
+    },
+    {
+      "table": "pages",
+      "uid": 1595,
+      "expect": {
+        "title": "WorkOS-Frontend-Plugins",
+        "tx_desiderio_h1_sronly": 0
+      },
+      "set": {
+        "tx_desiderio_h1_sronly": 1
+      }
+    },
+    {
+      "table": "pages",
+      "uid": 1656,
+      "expect": {
+        "title": "WorkOS frontend-pluginok",
+        "tx_desiderio_h1_sronly": 0
+      },
+      "set": {
+        "tx_desiderio_h1_sronly": 1
+      }
+    },
+    {
+      "table": "pages",
+      "uid": 1737,
+      "expect": {
+        "title": "WorkOS 前端插件",
+        "tx_desiderio_h1_sronly": 0
+      },
+      "set": {
+        "tx_desiderio_h1_sronly": 1
+      }
+    },
+    {
+      "table": "tt_content",
+      "uid": 242744,
+      "expect": {
+        "header": "Inline records in the Visual Editor",
+        "header_layout": 2
+      },
+      "set": {
+        "header_layout": 100
+      }
+    },
+    {
+      "table": "tt_content",
+      "uid": 242875,
+      "expect": {
+        "header": "Inline-Einträge im Visual Editor",
+        "header_layout": 2
+      },
+      "set": {
+        "header_layout": 100
+      }
+    },
+    {
+      "table": "tt_content",
+      "uid": 243114,
+      "expect": {
+        "header": "Visual Editor 中的内联记录",
+        "header_layout": 2
+      },
+      "set": {
+        "header_layout": 100
+      }
+    },
+    {
+      "table": "tt_content",
+      "uid": 243353,
+      "expect": {
+        "header": "Beágyazott rekordok a Visual Editorban",
+        "header_layout": 2
+      },
+      "set": {
+        "header_layout": 100
+      }
+    },
+    {
+      "table": "pages",
+      "uid": 1250,
+      "expect": {
+        "title": "Login and registration",
+        "tx_desiderio_h1_sronly": 0
+      },
+      "set": {
+        "tx_desiderio_h1_sronly": 1
+      }
+    },
+    {
+      "table": "pages",
+      "uid": 1251,
+      "expect": {
+        "title": "Account center",
+        "tx_desiderio_h1_sronly": 0
+      },
+      "set": {
+        "tx_desiderio_h1_sronly": 1
+      }
+    },
+    {
+      "table": "pages",
+      "uid": 1252,
+      "expect": {
+        "title": "Team administration",
+        "tx_desiderio_h1_sronly": 0
+      },
+      "set": {
+        "tx_desiderio_h1_sronly": 1
+      }
+    },
+    {
+      "table": "pages",
+      "uid": 1596,
+      "expect": {
+        "title": "Login und Registrierung",
+        "tx_desiderio_h1_sronly": 0
+      },
+      "set": {
+        "tx_desiderio_h1_sronly": 1
+      }
+    },
+    {
+      "table": "pages",
+      "uid": 1597,
+      "expect": {
+        "title": "Account Center",
+        "tx_desiderio_h1_sronly": 0
+      },
+      "set": {
+        "tx_desiderio_h1_sronly": 1
+      }
+    },
+    {
+      "table": "pages",
+      "uid": 1598,
+      "expect": {
+        "title": "Teamverwaltung",
+        "tx_desiderio_h1_sronly": 0
+      },
+      "set": {
+        "tx_desiderio_h1_sronly": 1
+      }
+    },
+    {
+      "table": "pages",
+      "uid": 1657,
+      "expect": {
+        "title": "Bejelentkezés és regisztráció",
+        "tx_desiderio_h1_sronly": 0
+      },
+      "set": {
+        "tx_desiderio_h1_sronly": 1
+      }
+    },
+    {
+      "table": "pages",
+      "uid": 1658,
+      "expect": {
+        "title": "Fiókközpont",
+        "tx_desiderio_h1_sronly": 0
+      },
+      "set": {
+        "tx_desiderio_h1_sronly": 1
+      }
+    },
+    {
+      "table": "pages",
+      "uid": 1659,
+      "expect": {
+        "title": "Csapatadminisztráció",
+        "tx_desiderio_h1_sronly": 0
+      },
+      "set": {
+        "tx_desiderio_h1_sronly": 1
+      }
+    },
+    {
+      "table": "pages",
+      "uid": 1738,
+      "expect": {
+        "title": "登录和注册",
+        "tx_desiderio_h1_sronly": 0
+      },
+      "set": {
+        "tx_desiderio_h1_sronly": 1
+      }
+    },
+    {
+      "table": "pages",
+      "uid": 1739,
+      "expect": {
+        "title": "账户中心",
+        "tx_desiderio_h1_sronly": 0
+      },
+      "set": {
+        "tx_desiderio_h1_sronly": 1
+      }
+    },
+    {
+      "table": "pages",
+      "uid": 1740,
+      "expect": {
+        "title": "团队管理",
+        "tx_desiderio_h1_sronly": 0
+      },
+      "set": {
+        "tx_desiderio_h1_sronly": 1
+      }
+    }
+  ]
+}

@@ -144,3 +144,30 @@ for (const article of ["chef", "growers"]) {
     await expect(inline).toHaveCSS("text-decoration-line", "underline");
   });
 }
+
+for (const path of [
+  "/features/workos/frontend-plugins/",
+  "/de/features/workos/frontend-plugins/login/",
+  "/hu/features/workos/frontend-plugins/team-administration/",
+  "/zh/features/workos/frontend-plugins/account-center/",
+  "/mtug-camp-munich-2026/impressum/",
+  "/mtug-camp-munich-2026/en/privacy/",
+  "/content-types/visual-editor-inline/",
+]) {
+  test(`one visible introductory title on ${path}`, async ({ page }) => {
+    const response = await page.goto(path, { waitUntil: "domcontentloaded" });
+    expect(response?.status()).toBe(200);
+    const title = page.getByRole("heading", { level: 1 });
+    await expect(title).toHaveCount(1);
+    const text = (await title.textContent()).trim();
+    expect(text).not.toBe("");
+    // A clipped heading is exposed to assistive technology and matches :visible.
+    // Count only headings with an actual text-sized box on the page.
+    const headings = page.getByRole("heading", { name: text, exact: true });
+    const painted = await headings.evaluateAll(nodes => nodes.filter(node => {
+      const box = node.getBoundingClientRect();
+      return box.width > 1 && box.height > 1;
+    }).length);
+    expect(painted).toBe(1);
+  });
+}
