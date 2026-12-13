@@ -1,0 +1,17 @@
+<html
+    xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers"
+    data-namespace-typo3-fluid="true"
+>
+<f:argument name="settings" type="array" optional="{true}" />
+
+<f:comment>Register each script once, including on pages with more than one form.</f:comment>
+<f:asset.script identifier="lab-powermail" src="EXT:powermail/Resources/Public/JavaScript/Powermail/Form.min.js" defer="true"/>
+<f:asset.script identifier="lab-powermail-accessibility" src="EXT:site_package/Resources/Public/JavaScript/desiderio-powermail-a11y.js" defer="true"/>
+<f:asset.script identifier="lab-powermail-conditions" src="EXT:powermail_cond/Resources/Public/JavaScript/PowermailCondition.js" defer="true"/>
+
+<f:spaceless>
+    <div class="tx-powermail d-powermail" data-condition-uri="{f:uri.page(pageType: 3132, absolute: 1)}">
+        <f:render section="main" />
+    </div>
+</f:spaceless>
+</html>

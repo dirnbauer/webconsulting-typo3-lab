@@ -121,3 +121,17 @@ test('Powermail Conditions shows outage follow-up fields and removes them again 
   // This existing demo intentionally makes the conditional follow-up optional.
   await expect(reproduction).not.toHaveAttribute('required');
 });
+
+test('Powermail scripts load once on form pages and stay off the homepage', async ({ page }) => {
+  const sources = ['Powermail/Form.min.js', 'desiderio-powermail-a11y.js', 'PowermailCondition.js'];
+  for (const [path, expected] of [['/', 0], ['/features/powermail/', 0], ['/desiderio-powermail/support/', 1]]) {
+    await page.goto(path, { waitUntil: 'load' });
+    for (const source of sources) {
+      await expect(page.locator(`script[src*="${source}"]`)).toHaveCount(expected);
+    }
+    await expect(page.locator('[data-condition-uri]')).toHaveCount(expected);
+    if (expected) {
+      await expect(page.locator('[data-condition-uri]')).toHaveAttribute('data-condition-uri', /\/support\/condition\.json$/);
+    }
+  }
+});
