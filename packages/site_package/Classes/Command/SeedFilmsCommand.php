@@ -105,6 +105,7 @@ final class SeedFilmsCommand extends Command
 
     private bool $dryRun = false;
     private bool $picturesOnly = false;
+    private bool $postersOnly = false;
     private int $rootUid = 0;
     private int $newCounter = 0;
     private OutputInterface $output;
@@ -125,6 +126,7 @@ final class SeedFilmsCommand extends Command
     {
         $this
             ->addOption('film', null, InputOption::VALUE_REQUIRED, 'Only these films (ids, comma-separated)')
+            ->addOption('posters-only', null, InputOption::VALUE_NONE, 'Refresh only poster references on existing pages, including the templates overview')
             ->addOption('pictures-only', null, InputOption::VALUE_NONE, 'Replace MP4/poster files in existing references, preserving translated copy and captions')
             ->addOption('dry-run', null, InputOption::VALUE_NONE, 'Report what would change, write nothing')
             ->addOption('allow-production', null, InputOption::VALUE_NONE, 'Allow running in the Production context');
@@ -135,7 +137,8 @@ final class SeedFilmsCommand extends Command
         $io = new SymfonyStyle($input, $output);
         $this->output = $output;
         $this->dryRun = (bool)$input->getOption('dry-run');
-        $this->picturesOnly = (bool)$input->getOption('pictures-only');
+        $this->postersOnly = (bool)$input->getOption('posters-only');
+        $this->picturesOnly = $this->postersOnly || (bool)$input->getOption('pictures-only');
         if (!$this->dryRun && Environment::getContext()->isProduction() && !$input->getOption('allow-production')) {
             $io->error('Refusing to write content in the Production context. Pass --allow-production if you mean it.');
             return Command::FAILURE;
@@ -162,6 +165,15 @@ final class SeedFilmsCommand extends Command
             } catch (\RuntimeException $exception) {
                 $io->error(sprintf('%s: %s', $film['id'], $exception->getMessage()));
                 $failed = true;
+            }
+        }
+
+        // The templates package owns this video and its translations independently.
+        if ($this->postersOnly && ($only === [] || in_array('templates', $only, true))) {
+            $page = $this->pageBySlug('/templates');
+            $video = $page === null ? null : $this->byMarker($page, 'Seeded by webcon-templates:overview:seed (film). A reseed replaces it.');
+            if ($video !== null) {
+                $this->refreshPictureReference($video, 'poster', self::FILMS . '/../templates-film-poster.webp', 'templates');
             }
         }
 
@@ -377,6 +389,10 @@ final class SeedFilmsCommand extends Command
         }
         foreach ($placements as $index => $placement) {
             $page = $this->pageBySlug($placement['slug']);
+            if ($page === null && $this->postersOnly) {
+                $this->output->writeln(sprintf('skip    %s: no page at %s.', $id, $placement['slug']));
+                continue;
+            }
             if ($page === null) {
                 throw new \RuntimeException(sprintf('No page %s below the Desiderio root %d.', $placement['slug'], $this->rootUid));
             }
@@ -387,7 +403,9 @@ final class SeedFilmsCommand extends Command
                     $this->output->writeln(sprintf('skip    %s: no published video to refresh.', $key));
                     continue;
                 }
-                $this->refreshPictureReference($video, 'video_file', $directory . '/' . $this->text($film, 'mp4'), $id);
+                if (!$this->postersOnly) {
+                    $this->refreshPictureReference($video, 'video_file', $directory . '/' . $this->text($film, 'mp4'), $id);
+                }
                 $this->refreshPictureReference($video, 'poster', $directory . '/' . $this->text($film, 'poster'), $id);
                 continue;
             }

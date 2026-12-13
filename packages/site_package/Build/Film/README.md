@@ -347,12 +347,12 @@ previous showcase video on the lab root. The old records remain hidden for rollb
 
 The renderer uses the webconsulting OG layout from `lib/poster.mjs` with
 the local wordmark and Hanken Grotesk. Run `node posters.mjs` to refresh
-all posters after localization, including nested and portrait films.
+all posters after localization, including nested films, the portrait talk and the separate templates overview.
 This pass hashes the WebP independently of the MP4. It leaves sound,
 timing, subtitles and transcripts unchanged. Check the planned changes
-with `ddev typo3 sitepackage:films:seed --pictures-only --dry-run` before
-using `--pictures-only`. That option also replaces changed MP4 references,
-so seed any new cuts with their captions and transcript first.
+with `ddev typo3 sitepackage:films:seed --posters-only --dry-run` before
+using `--posters-only`. This preserves the published MP4 even if a different
+cut exists locally. Seed new cuts separately with their captions and transcript.
 
 ### Desiderio home cut
 
