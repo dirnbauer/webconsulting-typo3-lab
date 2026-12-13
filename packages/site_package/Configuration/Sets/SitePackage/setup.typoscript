@@ -18,6 +18,8 @@ tt_content.sitepackage_typewrightdiagram =< lib.contentElement
 tt_content.sitepackage_typewrightdiagram.templateName = TypewrightDiagram
 
 [site("identifier") == "desiderio"]
+# The winter guide is a recording workspace with an empty public parent.
+plugin.tx_seo.config.xmlSitemap.sitemaps.pages.config.excludePagesRecursive := addToList(10844)
 page.includeCSS.sitePackageDesiderioA11y = EXT:site_package/Resources/Public/Css/desiderio-a11y.css
 page.includeCSS.sitePackageDesiderioHorizon = EXT:site_package/Resources/Public/Css/desiderio-horizon.css
 page.bodyTagCObject.47 = USER
