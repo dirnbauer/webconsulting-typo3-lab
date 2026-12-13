@@ -87,3 +87,26 @@ for (const prefix of LANGUAGES) {
     expect(header.rows).toBe(1);
   });
 }
+
+test("the T3 Code guide stays legible when scrolling stops mid-reveal", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "no-preference" });
+  const response = await page.goto("/developer-tools/t3-code/");
+  test.skip(response?.status() === 404, "The Developer tools section has not been seeded.");
+  const section = page.locator(".textmedia--media-left > .desiderio-container").first();
+  await expect(section).toBeAttached();
+  const opacity = await section.evaluate(async (container) => {
+    await document.fonts.ready;
+    // The animation runs for the first 28% of entry. The heading can be
+    // below the illustration on mobile, so measure their shared container.
+    const entry = Math.min(innerHeight, container.offsetHeight);
+    window.scrollBy({ top: container.getBoundingClientRect().top - innerHeight + entry * 0.14, behavior: "instant" });
+    await new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+    return getComputedStyle(container).opacity;
+  });
+  await expect(section).toBeInViewport();
+  expect(opacity).toBe("1");
+  const heading = section.getByRole("heading").first();
+  await heading.scrollIntoViewIfNeeded();
+  await expect(heading).toBeInViewport();
+  await expect(section).toHaveCSS("opacity", "1");
+});
