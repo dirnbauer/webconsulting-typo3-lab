@@ -69,6 +69,7 @@ final class ApplyLabHighlightsCommand extends Command
         }
         $pages = $this->sitePages($root);
         $this->home($root, $pages);
+        $this->createLabels($pages);
         $this->credits($pages);
 
         foreach ($this->changes as $table => $records) {
@@ -146,6 +147,34 @@ final class ApplyLabHighlightsCommand extends Command
                 }
                 foreach ($cards as $i => $card) {
                     $this->plan('feature_cards_items', (int)$card, $copy['cards'][$i]);
+                }
+            }
+        }
+    }
+
+    /** @param array<string, int> $pages */
+    private function createLabels(array $pages): void
+    {
+        $ids = implode(',', array_values($pages));
+        foreach ([
+            'tt_content' => ['subheadline', 'content', 'description'],
+            'feature_alternating_items' => ['description'],
+            'definition_list_items' => ['definition'],
+            'sys_file_reference' => ['alternative'],
+        ] as $table => $fields) {
+            $db = $this->pool->getConnectionForTable($table);
+            foreach ($fields as $field) {
+                $column = $db->quoteIdentifier($field);
+                $rows = $db->executeQuery(
+                    "SELECT uid,$column FROM $table WHERE pid IN ($ids) AND deleted=0 AND t3ver_wsid=0 AND sys_language_uid=0 AND $column LIKE ?",
+                    ['%shadcn/ui create%'],
+                );
+                foreach ($rows->iterateAssociative() as $row) {
+                    if ($table === 'tt_content' && $field === 'subheadline' && isset($this->changes[$table][(int)$row['uid']][$field])) {
+                        continue;
+                    }
+                    $value = preg_replace('~(?:the )?shadcn/ui create(?: page)?~i', 'ui.shadcn.com/create', (string)$row[$field]);
+                    $this->plan($table, (int)$row['uid'], [$field => (string)$value]);
                 }
             }
         }

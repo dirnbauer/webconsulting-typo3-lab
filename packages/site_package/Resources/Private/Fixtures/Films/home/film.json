@@ -10,15 +10,15 @@
   "title": "TYPO3 Lab: overview film",
   "header": "TYPO3 Lab",
   "description": "<p>Hundreds of pages across several sites and languages? That’s where we use Desiderio. TYPO3 has been refining the same idea for decades. The browser asks for a page and PHP sends back HTML.</p><p>Editors enter content in fields defined by <a href=\"https://github.com/dirnbauer/desiderio/tree/main/ContentBlocks/ContentElements\">Content Blocks</a>. Our <a href=\"https://github.com/dirnbauer/desiderio/tree/main/Resources/Private/Components\">Fluid components</a> render on the server. You never have to decide which part of a component runs in the browser.</p><p>When visitors arrive together, StaticFileCache serves the saved HTML without running PHP for each request. With ten parallel connections, our local test served 12,972 copies of the homepage per second, compared with 65 through uncached PHP. That’s about 200 times the throughput. In a separate test with one connection, the homepage responded about 300 times faster.</p><p>Theo makes a similar case for keeping internal tools simple with Rails in <a href=\"https://www.youtube.com/watch?v=oPZLPUtmROo&amp;t=2090s\" lang=\"en\">Did AI Kill React Native? (34:50)</a>.</p>",
-  "mp4": "home-c18b8abd.mp4",
+  "mp4": "home-3902e9e9.mp4",
   "poster": "home-poster-0543bddd.webp",
-  "vtt": "home-c18b8abd.en.vtt",
-  "duration": 56.898,
+  "vtt": "home-3902e9e9.en.vtt",
+  "duration": 57.88,
   "width": 1920,
   "height": 1080,
   "fps": 30,
   "sound": true,
-  "alt": "Overview film, 57 seconds: TYPO3 Lab. For editors and developers. Narrated, with selectable captions.",
+  "alt": "Overview film, 58 seconds: TYPO3 Lab. For editors and developers. Narrated, with selectable captions.",
   "transcript": [
     {
       "at": "0:00",
@@ -26,30 +26,30 @@
     },
     {
       "at": "0:08",
-      "text": "Start in shadcn/ui Create. Style all 244 content elements."
+      "text": "Style all 244 content elements at ui.shadcn.com/create."
     },
     {
-      "at": "0:15",
+      "at": "0:16",
       "text": "Choose from ten website templates. With Astryx, give one section its own theme."
     },
     {
-      "at": "0:21",
+      "at": "0:22",
       "text": "In the Visual Editor, pick a layout from the Element Library."
     },
     {
-      "at": "0:26",
+      "at": "0:27",
       "text": "Records List Types gives you cards for pictures, a compact list for scanning, and a canvas for connections."
     },
     {
-      "at": "0:33",
+      "at": "0:34",
       "text": "Browse the skills list to find a task for your agent."
     },
     {
-      "at": "0:39",
+      "at": "0:40",
       "text": "Content Blocks defines the fields. Fluid components turn their values into HTML on the server. StaticFileCache served about 200 times as many pages per second in our local load test."
     },
     {
-      "at": "0:53",
+      "at": "0:54",
       "text": "Thank you to everyone who makes TYPO3 possible."
     }
   ],
@@ -81,21 +81,21 @@
     ]
   },
   "bytes": {
-    "mp4": 4399131,
+    "mp4": 4411581,
     "poster": 20342,
-    "vtt": 1198,
+    "vtt": 1195,
     "captionTracks": {
-      "en": 1198,
-      "de": 1253,
+      "en": 1195,
+      "de": 1257,
       "hu": 1282,
-      "zh": 1050
+      "zh": 1045
     }
   },
   "generator": "packages/site_package/Build/Film/render-films.mjs",
   "captionTracks": {
-    "en": "home-c18b8abd.en.vtt",
-    "de": "home-c18b8abd.de.vtt",
-    "hu": "home-c18b8abd.hu.vtt",
-    "zh": "home-c18b8abd.zh.vtt"
+    "en": "home-3902e9e9.en.vtt",
+    "de": "home-3902e9e9.de.vtt",
+    "hu": "home-3902e9e9.hu.vtt",
+    "zh": "home-3902e9e9.zh.vtt"
   }
 }

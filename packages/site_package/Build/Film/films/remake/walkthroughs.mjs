@@ -54,7 +54,7 @@ const backend = (file, head) => screen('vendor/webconsulting/desiderio/Resources
 export default Object.fromEntries([
     tour('home', 'TYPO3 the way we always wanted it - Desiderio', 'For editors and developers.',
         { show: 'Hundreds of pages, multiple sites, many languages? That’s when we choose TYPO3 with Desiderio.', say: 'Hundreds of pages, multiple sites, many languages? That’s when we choose typo three with Deh sideh rio.' }, 'home', [
-            [{ image: capture('create'), crop: [0, 0.235, 1, 0.595], focus: 'right', evidence: 'visual' }, 'Where does the design start?', 'One theme for 244 content elements', { show: 'Start in shadcn/ui Create. Style all 244 content elements.', say: 'Start in Shad C N, U I Create. Style all two hundred and forty four content elements.' }],
+            [{ image: capture('create'), crop: [0, 0.235, 1, 0.595], focus: 'right', evidence: 'visual' }, 'Where does the design start?', 'ui.shadcn.com/create', { show: 'Style all 244 content elements at ui.shadcn.com/create.', say: 'Style all two hundred and forty four content elements at U I dot Shad C N dot com slash create.' }],
             [[
                 screen('vendor/webconsulting/webcon-templates/Resources/Private/Fixtures/Overview/templates-contact-sheet-b7e184bb.webp', '10 website templates'),
                 screen(shots('astryx')[0].image, 'Astryx · Themes by section'),
