@@ -30,3 +30,32 @@ test("Skillflow keeps its filters beside the list or behind the mobile toggle", 
   expect(panel.x + panel.width).toBeLessThanOrEqual(page.viewportSize().width);
   await expect(finder.locator(".sf-row__link").first()).toHaveAttribute("href", /\/find\/skill\//);
 });
+
+test("keyboard users can reveal and scroll wide tables in a skill", async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 900 });
+  await page.goto("/ai/agentic-skills/find/skill/typo3-upgrade-run/");
+  const doc = page.locator("[data-skillflow-collapsible]");
+  await expect(doc).toHaveClass(/sf-doc--collapsed/);
+  const table = doc.locator('table[tabindex="0"]').first();
+  await expect(table).toBeAttached();
+  await table.focus();
+  await expect(doc).not.toHaveClass(/sf-doc--collapsed/);
+  await expect(table).toBeInViewport();
+  await expect(page.locator(".sf-doc__toggle")).toHaveAttribute("aria-expanded", "true");
+  await page.keyboard.press("ArrowRight");
+  await expect.poll(() => table.evaluate((el) => el.scrollLeft)).toBeGreaterThan(0);
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await expect.poll(() => doc.locator("pre, table").evaluateAll((frames) =>
+    frames.every((el) => (el.tabIndex === 0) === (el.scrollWidth > el.clientWidth + 1)),
+  )).toBe(true);
+});
+
+test("Markdown checklists have names as well as a checked state", async ({ page }) => {
+  await page.goto("/ai/agentic-skills/find/skill/typo3-batch/");
+  const tasks = page.locator(".sf-doc").getByRole("checkbox");
+  await expect(tasks.first()).toBeAttached();
+  for (const task of await tasks.all()) {
+    await expect(task).toBeDisabled();
+    await expect(task).toHaveAccessibleName(/\S/);
+  }
+});
