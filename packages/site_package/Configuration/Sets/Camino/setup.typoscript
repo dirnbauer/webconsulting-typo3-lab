@@ -9,3 +9,17 @@ config.showWebsiteTitle = 0
 @import 'EXT:site_package/Configuration/TypoScript/SiteMetadata.typoscript'
 page.meta.og:site_name = Camino
 page.headerData.1729.variables.siteName.value = Camino
+
+page.includeCSS.caminoHero = EXT:site_package/Resources/Public/Css/camino-hero.css
+
+# The theme imports these faces through a nested stylesheet. Load the two
+# above-the-fold faces early enough to avoid wrapping the hero twice.
+page.headerData.1730 = COA
+page.headerData.1730 {
+    10 = TEXT
+    10.data = path:EXT:theme_camino/Resources/Public/Fonts/playfair-latin-500-normal.woff2
+    10.wrap = <link rel="preload" as="font" type="font/woff2" crossorigin href="|">
+    20 = TEXT
+    20.data = path:EXT:theme_camino/Resources/Public/Fonts/open-sans-latin-400-normal.woff2
+    20.wrap = <link rel="preload" as="font" type="font/woff2" crossorigin href="|">
+}

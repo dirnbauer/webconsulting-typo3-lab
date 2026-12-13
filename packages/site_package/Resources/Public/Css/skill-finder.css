@@ -67,6 +67,14 @@
     }
 }
 @media (max-width: 59.999rem) {
+    /* Reserve the toggle and grid gap before the deferred script inserts
+       the button. With scripts disabled the filters are visible as usual. */
+    html[data-d-booting] .sf-site .sf-search:not(:has(.sf-finder-toggle)) .sf-search__region:has(.sf-filters__label) {
+        margin-block-start: 3.75rem;
+    }
+    html[data-d-booting] .sf-site .sf-search:not(:has(.sf-finder-toggle)) .sf-search__aside:has(.sf-filters__label) {
+        display: none;
+    }
     .sf-site .sf-finder-toggle {
         display: inline-flex;
         justify-self: start;
@@ -89,4 +97,12 @@
         overflow: auto;
     }
     .sf-site .sf-finder-toggle ~ .sf-search__region .sf-filters__label { display: none; }
+}
+/* The command picker is enabled only by Skillflow. Reserve its footprint
+   on the first paint, including the second row on narrow screens. */
+@layer base {
+    html[data-d-booting] .sf-site .sf-toolbar .sf-agent[hidden] {
+        display: inline-flex !important;
+        visibility: hidden;
+    }
 }

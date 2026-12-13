@@ -10,7 +10,7 @@ use Webconsulting\SitePackage\Middleware\TrademarkNotice;
 
 /**
  * The TYPO3 trademark notice goes once before the page's body end, in the
- * page language, escaped, with the CSP nonce on its style.
+ * page language, escaped, with a same-site stylesheet.
  */
 final class TrademarkNoticeTest extends TestCase
 {
@@ -42,11 +42,12 @@ final class TrademarkNoticeTest extends TestCase
     }
 
     #[Test]
-    public function escapesTheTextAndCarriesTheNonce(): void
+    public function escapesTheTextAndLinksTheStylesheetInTheHead(): void
     {
-        $html = (string)TrademarkNotice::withNotice('<html><body></body></html>', 'A <b> & "C"', 'hu', 'n0nce"');
+        $html = (string)TrademarkNotice::withNotice('<html><head></head><body></body></html>', 'A <b> & "C"', 'hu', '/notice.css?a&b');
 
         self::assertStringContainsString('A &lt;b&gt; &amp; &quot;C&quot;', $html);
-        self::assertStringContainsString('<style nonce="n0nce&quot;">', $html);
+        self::assertStringContainsString('<link rel="stylesheet" href="/notice.css?a&amp;b"></head>', $html);
+        self::assertStringNotContainsString('<style', $html);
     }
 }

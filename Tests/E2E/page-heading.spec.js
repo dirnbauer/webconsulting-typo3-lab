@@ -125,6 +125,13 @@ for (const [path, name, root] of [
 ]) {
   test(`${path} shares the localised website identity`, async ({ page }) => {
     await page.goto(path, { waitUntil: "domcontentloaded" });
+    const icon = page.locator('link[rel="icon"]');
+    await expect(icon).toHaveAttribute("type", "image/svg+xml");
+    const iconUrl = new URL(await icon.getAttribute("href"), page.url());
+    expect(iconUrl.origin).toBe(new URL(page.url()).origin);
+    const response = await page.request.get(iconUrl.href);
+    expect(response.status()).toBe(200);
+    expect(response.headers()["content-type"]).toContain("image/svg+xml");
     const data = await page.locator('script[type="application/ld+json"]').textContent();
     expect(JSON.parse(data)).toEqual({
       "@context": "https://schema.org",
