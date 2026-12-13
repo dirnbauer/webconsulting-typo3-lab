@@ -40,7 +40,19 @@
   "bytes": {
     "mp4": 2116644,
     "poster": 40650,
-    "vtt": 459
+    "vtt": 459,
+    "captionTracks": {
+      "en": 459,
+      "de": 551,
+      "hu": 620,
+      "zh": 511
+    }
   },
-  "generator": "packages/site_package/Build/Film/render-films.mjs"
+  "generator": "packages/site_package/Build/Film/render-films.mjs",
+  "captionTracks": {
+    "en": "content-types-people-team-98abece6.en.vtt",
+    "de": "content-types-people-team-98abece6.de.vtt",
+    "hu": "content-types-people-team-98abece6.hu.vtt",
+    "zh": "content-types-people-team-98abece6.zh.vtt"
+  }
 }

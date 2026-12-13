@@ -40,7 +40,19 @@
   "bytes": {
     "mp4": 2257128,
     "poster": 60124,
-    "vtt": 491
+    "vtt": 491,
+    "captionTracks": {
+      "en": 491,
+      "de": 584,
+      "hu": 648,
+      "zh": 512
+    }
   },
-  "generator": "packages/site_package/Build/Film/render-films.mjs"
+  "generator": "packages/site_package/Build/Film/render-films.mjs",
+  "captionTracks": {
+    "en": "content-types-footers-utility-areas-f90c423b.en.vtt",
+    "de": "content-types-footers-utility-areas-f90c423b.de.vtt",
+    "hu": "content-types-footers-utility-areas-f90c423b.hu.vtt",
+    "zh": "content-types-footers-utility-areas-f90c423b.zh.vtt"
+  }
 }

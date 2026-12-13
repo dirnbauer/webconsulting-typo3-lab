@@ -65,7 +65,19 @@
   "bytes": {
     "mp4": 5713916,
     "poster": 59712,
-    "vtt": 830
+    "vtt": 830,
+    "captionTracks": {
+      "en": 830,
+      "de": 995,
+      "hu": 1061,
+      "zh": 917
+    }
   },
-  "generator": "packages/site_package/Build/Film/render-films.mjs"
+  "generator": "packages/site_package/Build/Film/render-films.mjs",
+  "captionTracks": {
+    "en": "medatlas-578ad487.en.vtt",
+    "de": "medatlas-578ad487.de.vtt",
+    "hu": "medatlas-578ad487.hu.vtt",
+    "zh": "medatlas-578ad487.zh.vtt"
+  }
 }

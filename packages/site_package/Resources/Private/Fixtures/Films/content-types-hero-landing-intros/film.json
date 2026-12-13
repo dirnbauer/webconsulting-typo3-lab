@@ -40,7 +40,19 @@
   "bytes": {
     "mp4": 2058968,
     "poster": 49382,
-    "vtt": 454
+    "vtt": 454,
+    "captionTracks": {
+      "en": 454,
+      "de": 554,
+      "hu": 569,
+      "zh": 445
+    }
   },
-  "generator": "packages/site_package/Build/Film/render-films.mjs"
+  "generator": "packages/site_package/Build/Film/render-films.mjs",
+  "captionTracks": {
+    "en": "content-types-hero-landing-intros-e2eb59a5.en.vtt",
+    "de": "content-types-hero-landing-intros-e2eb59a5.de.vtt",
+    "hu": "content-types-hero-landing-intros-e2eb59a5.hu.vtt",
+    "zh": "content-types-hero-landing-intros-e2eb59a5.zh.vtt"
+  }
 }

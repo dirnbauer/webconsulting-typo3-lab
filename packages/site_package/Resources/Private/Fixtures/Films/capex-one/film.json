@@ -69,7 +69,19 @@
   "bytes": {
     "mp4": 6582983,
     "poster": 50254,
-    "vtt": 996
+    "vtt": 996,
+    "captionTracks": {
+      "en": 996,
+      "de": 1276,
+      "hu": 1213,
+      "zh": 1088
+    }
   },
-  "generator": "packages/site_package/Build/Film/render-films.mjs"
+  "generator": "packages/site_package/Build/Film/render-films.mjs",
+  "captionTracks": {
+    "en": "capex-one-a2c681bf.en.vtt",
+    "de": "capex-one-a2c681bf.de.vtt",
+    "hu": "capex-one-a2c681bf.hu.vtt",
+    "zh": "capex-one-a2c681bf.zh.vtt"
+  }
 }

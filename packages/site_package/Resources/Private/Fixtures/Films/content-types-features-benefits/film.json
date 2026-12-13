@@ -40,7 +40,19 @@
   "bytes": {
     "mp4": 2045576,
     "poster": 49034,
-    "vtt": 466
+    "vtt": 466,
+    "captionTracks": {
+      "en": 466,
+      "de": 530,
+      "hu": 638,
+      "zh": 445
+    }
   },
-  "generator": "packages/site_package/Build/Film/render-films.mjs"
+  "generator": "packages/site_package/Build/Film/render-films.mjs",
+  "captionTracks": {
+    "en": "content-types-features-benefits-feece9d4.en.vtt",
+    "de": "content-types-features-benefits-feece9d4.de.vtt",
+    "hu": "content-types-features-benefits-feece9d4.hu.vtt",
+    "zh": "content-types-features-benefits-feece9d4.zh.vtt"
+  }
 }

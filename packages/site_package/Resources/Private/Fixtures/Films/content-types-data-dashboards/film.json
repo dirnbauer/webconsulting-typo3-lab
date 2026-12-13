@@ -40,7 +40,19 @@
   "bytes": {
     "mp4": 2166724,
     "poster": 40516,
-    "vtt": 510
+    "vtt": 510,
+    "captionTracks": {
+      "en": 510,
+      "de": 670,
+      "hu": 710,
+      "zh": 536
+    }
   },
-  "generator": "packages/site_package/Build/Film/render-films.mjs"
+  "generator": "packages/site_package/Build/Film/render-films.mjs",
+  "captionTracks": {
+    "en": "content-types-data-dashboards-ac19d117.en.vtt",
+    "de": "content-types-data-dashboards-ac19d117.de.vtt",
+    "hu": "content-types-data-dashboards-ac19d117.hu.vtt",
+    "zh": "content-types-data-dashboards-ac19d117.zh.vtt"
+  }
 }

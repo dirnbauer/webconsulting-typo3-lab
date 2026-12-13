@@ -57,7 +57,19 @@
   "bytes": {
     "mp4": 3304584,
     "poster": 52472,
-    "vtt": 833
+    "vtt": 833,
+    "captionTracks": {
+      "en": 833,
+      "de": 1080,
+      "hu": 1191,
+      "zh": 912
+    }
   },
-  "generator": "packages/site_package/Build/Film/render-films.mjs"
+  "generator": "packages/site_package/Build/Film/render-films.mjs",
+  "captionTracks": {
+    "en": "ledger-77fd3e4f.en.vtt",
+    "de": "ledger-77fd3e4f.de.vtt",
+    "hu": "ledger-77fd3e4f.hu.vtt",
+    "zh": "ledger-77fd3e4f.zh.vtt"
+  }
 }
