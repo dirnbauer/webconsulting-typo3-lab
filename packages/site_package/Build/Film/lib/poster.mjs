@@ -13,6 +13,11 @@ export async function poster(page, id, header, portrait = false, frame = '') {
         home: 'Desiderio in 100 seconds',
         'usability-slogans': 'Ten usability slogans with Kurt Dirnbauer',
     })[id] ?? header.replace(/ in \d+ seconds$/, '');
+    // Use the current diagrams, even when the recorded film still contains an older palette.
+    const diagram = { 'developer-tools': 'openidea-t3-idea', hardware: 'hardware-four-machines' }[id];
+    if (diagram) {
+        frame = 'data:image/svg+xml;base64,' + readFileSync(join(FILM, '../../Resources/Public/Images/DeveloperTools', diagram + '.svg')).toString('base64');
+    }
     if (id === 'home') frame = fixture('desiderio/Resources/Public/Styleguide/Backend/feature-records-list-catalog-9c116153.webp');
     if (id === 'templates') frame = fixture('webcon-templates/Resources/Private/Fixtures/Overview/templates-contact-sheet-b7e184bb.webp');
     await page.setContent(`<!doctype html><style>
@@ -27,6 +32,7 @@ export async function poster(page, id, header, portrait = false, frame = '') {
         .rail:before{content:"";display:block;width:24%;height:100%;background:#79d3d5;border-radius:inherit}
         .shot{position:absolute;left:46vw;top:14vh;height:72vh;width:72vw;object-fit:cover;object-position:left center;
             border-radius:1.5vw;box-shadow:0 2vw 5vw #0007,0 0 0 .4vw #ffffff2e}
+        .shot[src^="data:image/svg+xml"]{color-scheme:dark;background:#111618}
         @media(orientation:portrait){
             .brand{width:53vw;top:8vh}h1{font-size:7.8vw;top:26%;width:86vw}
             .shot{height:44vh;width:88vw;left:6vw;top:40vh;object-position:center}

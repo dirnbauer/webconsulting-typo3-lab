@@ -1,0 +1,104 @@
+import { expect, test } from "@playwright/test";
+
+// Keep the OS preference light. A dark diagram must follow the site's switch.
+test.use({ colorScheme: "light", reducedMotion: "reduce" });
+
+async function selectTheme(page, mode) {
+  const button = page.locator(`[data-d-theme-option="${mode}"]`).first();
+  await button.evaluate((element) => element.click());
+  await expect(page.locator("html")).toHaveCSS("color-scheme", mode);
+}
+
+// Read the painted image. Drawing an SVG directly into a canvas can lose
+// the embedding element's color scheme, so sample the screenshot instead.
+async function background(image) {
+  const bytes = await image.screenshot({ animations: "disabled" });
+  return image.page().evaluate(async (png) => {
+    const bitmap = new Image();
+    bitmap.src = "data:image/png;base64," + png;
+    await bitmap.decode();
+    const canvas = document.createElement("canvas");
+    canvas.width = bitmap.width;
+    canvas.height = bitmap.height;
+    const ctx = canvas.getContext("2d");
+    ctx.drawImage(bitmap, 0, 0);
+    const pixels = ctx.getImageData(0, 0, bitmap.width, bitmap.height).data;
+    const counts = new Map();
+    for (let i = 0; i < pixels.length; i += 16) {
+      const rgb = pixels[i] * 65536 + pixels[i + 1] * 256 + pixels[i + 2];
+      counts.set(rgb, (counts.get(rgb) ?? 0) + 1);
+    }
+    return [...counts].sort((a, b) => b[1] - a[1])[0][0].toString(16).padStart(6, "0");
+  }, bytes.toString("base64"));
+}
+
+const diagrams = {
+  "/developer-tools/t3-code/": ["t3-code-remote"],
+  "/developer-tools/openidea-t3-idea/": ["openidea-t3-idea"],
+  "/developer-tools/local-models/": ["local-model-stack"],
+  "/developer-tools/local-models/hardware/": ["hardware-four-machines"],
+  "/developer-tools/local-models/inkling-small/": ["inkling-small-routes"],
+  "/developer-tools/local-models/qwen-4-35b/": ["qwen-4-35b-memory"],
+  "/resources/hosting-with-coolify/": ["coolify-release-wc", "coolify-sites-wc", "coolify-servers-wc"],
+  "/agent-nexus/poppy/": ["poppy-flow-v1"],
+  "/ai/agentic-skills/": ["frontend-dev-companion-skills"],
+  "/software/t3-ops/": ["frontend-feature-t3ops-illustration-release-flow", "frontend-feature-t3ops-illustration-workspace"],
+};
+
+for (const [url, names] of Object.entries(diagrams)) {
+  test(`diagram colours on ${url}`, async ({ page }) => {
+    await page.goto(url, { waitUntil: "domcontentloaded" });
+    for (const mode of ["light", "dark"]) {
+      await selectTheme(page, mode);
+      for (const name of names) {
+        const image = page.locator(`img[src*="${name}"]`).first();
+        await image.scrollIntoViewIfNeeded();
+        await image.evaluate((img) => img.decode());
+        expect(await image.evaluate(img => img.clientWidth <= document.documentElement.clientWidth)).toBe(true);
+        await expect(image).toHaveAttribute("src", /\.svg(?:\?|$)/);
+        const palette = mode === "light" ? ["f2f8fa", "ffffff"] : ["111618", "192429"];
+        await expect.poll(() => background(image), { message: name + " " + mode }).toMatch(new RegExp(palette.join("|")));
+        if (name === "t3-code-remote") {
+          await image.click();
+          const enlarged = page.locator(".d-lightbox-dialog__img");
+          await expect(enlarged).toBeVisible();
+          expect(palette).toContain(await background(enlarged));
+          await page.keyboard.press("Escape");
+        }
+      }
+    }
+  });
+}
+
+for (const url of ["/ai/typewright-connector/", ...["a2a", "a2ui", "ag-ui", "ap2", "ucp"].map(id => "/agent-nexus/" + id + "/")]) {
+  test(`interactive diagram follows the page on ${url}`, async ({ page }) => {
+    await page.goto(url, { waitUntil: "domcontentloaded" });
+    const frame = page.locator("[data-anx-diagram-frame]").first();
+    await frame.scrollIntoViewIfNeeded();
+    for (const mode of ["light", "dark"]) {
+      await selectTheme(page, mode);
+      await expect(frame.contentFrame().locator("html")).toHaveAttribute("data-theme", mode);
+      await expect(page.locator("[data-anx-diagram-open]").first()).toHaveAttribute("href", new RegExp("theme=" + mode));
+      await expect.poll(() => frame.contentFrame().locator("html").evaluate(el =>
+        getComputedStyle(el).getPropertyValue("--arrow-emphasis").trim()
+      )).toBe(mode === "light" ? "#145e74" : "#74d4ef");
+    }
+  });
+}
+
+for (const [url, count] of [["/content-types/data-dashboards/", 11], ["/software/medatlas/", 3]]) {
+  test(`lab chart palette on ${url}`, async ({ page }) => {
+    await page.goto(url, { waitUntil: "domcontentloaded" });
+    const charts = page.locator('#main-content figure:is(.chart, [class^="chart-"])');
+    await expect(charts).toHaveCount(count);
+    for (const mode of ["light", "dark"]) {
+      await selectTheme(page, mode);
+      await expect(charts.locator(".chart-bar__canvas rect[fill]").first()).toHaveCSS(
+        "fill", mode === "light" ? "rgb(20, 94, 116)" : "rgb(116, 212, 239)"
+      );
+      for (const chart of await charts.all()) {
+        await expect(chart).toHaveCSS("--chart-1", /light-dark/);
+      }
+    }
+  });
+}

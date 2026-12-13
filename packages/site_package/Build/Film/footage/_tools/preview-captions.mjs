@@ -24,7 +24,7 @@ const id = process.argv.find((arg) => arg.startsWith('--film='))?.split('=')[1];
 const skip = process.argv.includes('--skip-unanswered');
 if (!id) throw new Error('--film=<id>');
 
-const TYPES = { '.html': 'text/html', '.mjs': 'text/javascript', '.js': 'text/javascript', '.json': 'application/json', '.png': 'image/png', '.webp': 'image/webp', '.jpg': 'image/jpeg', '.woff2': 'font/woff2', '.css': 'text/css' };
+const TYPES = { '.html': 'text/html', '.mjs': 'text/javascript', '.js': 'text/javascript', '.json': 'application/json', '.png': 'image/png', '.svg': 'image/svg+xml', '.webp': 'image/webp', '.jpg': 'image/jpeg', '.woff2': 'font/woff2', '.css': 'text/css' };
 const server = createServer((request, response) => {
     const path = normalize(decodeURIComponent(new URL(request.url, 'http://localhost').pathname));
     const [base, rest] = path.startsWith('/cache/') ? [CACHE, path.slice('/cache'.length)] : [LAB, path];

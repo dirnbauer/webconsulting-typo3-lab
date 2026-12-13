@@ -94,7 +94,7 @@ const CRF = Number(argument('crf') ?? 30);
 /** AAC bitrate of new soundtracks (--audio-bitrate=80k); lib/encode.mjs holds the default (112k, as committed). */
 const AUDIO_BITRATE = audioBitrate(argument('audio-bitrate'));
 
-const TYPES = { '.html': 'text/html', '.mjs': 'text/javascript', '.js': 'text/javascript', '.json': 'application/json', '.png': 'image/png', '.jpg': 'image/jpeg', '.webp': 'image/webp', '.woff2': 'font/woff2', '.css': 'text/css' };
+const TYPES = { '.html': 'text/html', '.mjs': 'text/javascript', '.js': 'text/javascript', '.json': 'application/json', '.png': 'image/png', '.svg': 'image/svg+xml', '.jpg': 'image/jpeg', '.webp': 'image/webp', '.woff2': 'font/woff2', '.css': 'text/css' };
 // The lab at /, the film cache at /cache/.
 const server = createServer((request, response) => {
     const path = normalize(decodeURIComponent(new URL(request.url, 'http://localhost').pathname));

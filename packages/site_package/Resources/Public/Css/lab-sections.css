@@ -114,6 +114,12 @@ body[data-lab-level] #main-content:is(:has(.feature-video), :has(.hero--split), 
             background: var(--muted);
             box-shadow: var(--d-shadow-sm);
         }
+        /* Keep the native proportions of the model diagrams, including on phones. */
+        & .hero-illustration__image[src*="/developer-tools/"][src*=".svg"] {
+            aspect-ratio: auto;
+            max-width: 27rem;
+            background: transparent;
+        }
         & .hero__image { object-fit: cover; }
         & .hero-saas__trust { grid-column: 1 / -1; order: 2; }
         @media (min-width: 56rem) {
@@ -181,5 +187,28 @@ body[data-lab-catalog] #main-content:has(.desiderio-corporate-template__content 
     & .header-section:first-of-type .header-section__subtitle { max-width: 62ch; }
     & .feature-video--default > .desiderio-container:has(.feature-video__intro) {
         grid-template-columns: minmax(0, 1fr);
+    }
+}
+
+/* Keep the lab's data series and legends in the same petrol palette as the
+   diagrams. Scope the tokens to figures so controls and other sites keep
+   their own theme. Heatmap levels need a sequential scale. */
+body[data-lab-level] #main-content figure:is(.chart, [class^="chart-"]) {
+    --chart-1: light-dark(#145e74, #74d4ef);
+    --chart-2: light-dark(#66c4e1, #1b7a95);
+    --chart-3: light-dark(#123340, #c4dce5);
+    --chart-4: #2ea1c2;
+    --chart-5: light-dark(#1b7a95, #66c4e1);
+
+    & svg {
+        --primary: var(--chart-1);
+    }
+
+    &.chart-heatmap {
+        --chart-1: light-dark(#cde8f0, #21323a);
+        --chart-2: light-dark(#66c4e1, #1d4959);
+        --chart-3: light-dark(#2ea1c2, #1b7a95);
+        --chart-4: light-dark(#1b7a95, #2ea1c2);
+        --chart-5: light-dark(#123340, #74d4ef);
     }
 }
