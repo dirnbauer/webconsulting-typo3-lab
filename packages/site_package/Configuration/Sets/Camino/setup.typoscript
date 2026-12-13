@@ -1,3 +1,28 @@
 # Partials of the site package come before Camino's own: Logo/Logo gives the
 # header's home link an accessible name (see the partial's comment).
 lib.fluidPage.paths.20 = EXT:site_package/Resources/Private/Extensions/Camino/
+
+[page["uid"] == 99]
+config.showWebsiteTitle = 0
+[END]
+
+page.meta {
+    og:title {
+        attribute = property
+        field = og_title // title
+    }
+    og:description {
+        attribute = property
+        field = og_description // description
+    }
+    og:type = website
+    og:type.attribute = property
+    og:site_name = Camino
+    og:site_name.attribute = property
+    og:url {
+        attribute = property
+        typolink.parameter.data = page:uid
+        typolink.forceAbsoluteUrl = 1
+        typolink.returnLast = url
+    }
+}

@@ -80,8 +80,16 @@ for (const [path, title] of [
   ["/blog/en/", "Blog classico"],
   ["/blog/zh/", "Blog classico"],
   ["/14/", "TYPO3 v14 blog"],
+  ["/camino/", "Camino"],
+  ["/astryx-typo3/", "Astryx"],
+  ["/astryx-typo3/de/", "Astryx"],
+  ["/desiderio-corporate-starter/", "Northstar Advisory Group"],
+  ["/mtug-camp-munich-2026/", "TYPO3 Camp München 2026"],
+  ["/mtug-camp-munich-2026/en/", "TYPO3 Camp Munich 2026"],
+  ["/mtug-camp-munich-2026/zh/", "TYPO3 Camp 慕尼黑 2026"],
+  ["/mtug-camp-munich-2026/hu/", "TYPO3 Camp München 2026"],
 ]) {
-  test(`${path} announces the blog name once`, async ({ page }) => {
+  test(`${path} announces the site name once`, async ({ page }) => {
     await page.goto(path, { waitUntil: "domcontentloaded" });
     await expect(page).toHaveTitle(title);
   });
@@ -98,4 +106,14 @@ test("Yoga Fitness has one FAQ destination and a unique anchor for each group", 
     await expect(page.locator(`#${label.slice(0, -2)}`)).toHaveCount(1);
     await expect(section.locator(`#${label}`)).toHaveCount(1);
   }
+});
+
+test("Camino shares the canonical article URL and its own description", async ({ page }) => {
+  await page.goto("/camino/packing-list/");
+  const canonical = await page.locator('link[rel="canonical"]').getAttribute("href");
+  const description = await page.locator('meta[name="description"]').getAttribute("content");
+  await expect(page.locator('meta[property="og:title"]')).toHaveAttribute("content", "Packing list");
+  await expect(page.locator('meta[property="og:description"]')).toHaveAttribute("content", description);
+  await expect(page.locator('meta[property="og:url"]')).toHaveAttribute("content", canonical);
+  await expect(page).toHaveTitle("Camino: Packing list");
 });
