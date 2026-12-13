@@ -294,6 +294,7 @@ blocks:
       hu: Telepítse a T3 Code alkalmazást az App Store-ból vagy a Google Playről. A telefon az ágenseit futtató számítógéphez, a gazdagéphez csatlakozik, amelynek ébren kell maradnia, amíg dolgozik.
   - id: what
     type: text
+    layout: media-above
     image:
       file: t3-code-remote.svg
       alt:
@@ -306,11 +307,44 @@ blocks:
         de: Unser Diagramm, gezeichnet nach der Dokumentation von T3 Code.
         zh: 我们根据 T3 Code 文档绘制的示意图。
         hu: Saját ábránk a T3 Code dokumentációja alapján.
-    html:
-      en: "<p>The project and agents run on your host computer. Pair your phone to follow the same conversation. If a command needs your permission, read it there and decide whether to let it run.</p>"
-      de: "<p>Projekt und Agenten laufen auf Ihrem Rechner. Koppeln Sie Ihr Handy, um dasselbe Gespräch unterwegs zu verfolgen. Braucht ein Befehl Ihre Freigabe, können Sie ihn dort lesen und entscheiden, ob er ausgeführt werden soll.</p>"
-      zh: "<p>项目和智能体在主机上运行。配对手机后，您可以继续查看同一个对话。如果某条命令需要授权，您可以在手机上阅读并决定是否执行。</p>"
-      hu: "<p>A projekt és az ágensek a számítógépén futnak. A párosított telefonon ugyanazt a beszélgetést követheti. Ha egy parancshoz engedély kell, ott elolvashatja, és dönthet a futtatásáról.</p>"
+  - id: "what-cards"
+    type: "cards"
+    space: "joined"
+    columns: "3"
+    items:
+      - icon: "monitor"
+        title:
+          en: "Leave the project open"
+          de: "Projekt geöffnet lassen"
+          zh: "保持项目运行"
+          hu: "Hagyja nyitva a projektet"
+        text:
+          en: "<p>The files and agents stay on your computer. Keep it awake while the agent works.</p>"
+          de: "<p>Dateien und Agenten bleiben auf Ihrem Rechner. Lassen Sie ihn während der Arbeit eingeschaltet und aktiv.</p>"
+          zh: "<p>文件和智能体留在电脑上。智能体工作时，请让电脑保持唤醒状态。</p>"
+          hu: "<p>A fájlok és az ágensek a számítógépén maradnak. Munka közben ne hagyja alvó állapotba lépni a gépet.</p>"
+      - icon: "messages"
+        title:
+          en: "Follow the same thread"
+          de: "Gespräch weiterverfolgen"
+          zh: "继续同一对话"
+          hu: "Kövesse a beszélgetést"
+        text:
+          en: "<p>Pair your phone and open the same thread. You can read the latest test result without copying the project.</p>"
+          de: "<p>Koppeln Sie Ihr Handy und öffnen Sie denselben Chat. So lesen Sie das letzte Testergebnis, ohne das Projekt zu kopieren.</p>"
+          zh: "<p>配对手机后打开同一对话，即可查看最近的测试结果，无需复制项目。</p>"
+          hu: "<p>Párosítsa a telefonját, majd nyissa meg ugyanazt a beszélgetést. A legutóbbi teszt eredményét a projekt másolása nélkül láthatja.</p>"
+      - icon: "shield-check"
+        title:
+          en: "Review the request"
+          de: "Anfrage prüfen"
+          zh: "检查请求"
+          hu: "Ellenőrizze a kérést"
+        text:
+          en: "<p>When a command needs permission, read it on your phone. Approve it or decline and ask the agent to change its approach.</p>"
+          de: "<p>Braucht ein Befehl eine Freigabe, lesen Sie ihn auf dem Handy. Sie können zustimmen oder ablehnen und dem Agenten einen anderen Weg vorgeben.</p>"
+          zh: "<p>当命令需要授权时，先在手机上阅读。您可以批准，也可以拒绝并请智能体换一种方式。</p>"
+          hu: "<p>Ha egy parancs engedélyt kér, olvassa el a telefonján. Jóváhagyhatja, vagy elutasíthatja és más megoldást kérhet az ágenstől.</p>"
   - id: phone-steps
     type: steps
     header:

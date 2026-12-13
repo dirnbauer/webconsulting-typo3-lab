@@ -18,24 +18,13 @@ abstract:
 blocks:
 - id: hero
   type: hero
+  layout: dashboard
   header: Inkling Small
   text:
     en: The open-weight model of Thinking Machines Lab, with 276 billion parameters, 12 billion of them active per token. It runs on a Mac Studio with 256 GB or on two DGX Sparks joined by their cable; a single machine with 128 GB cannot hold it at 4 bits.
     de: Das Modell mit offenen Gewichten von Thinking Machines Lab, mit 276 Milliarden Parametern, davon 12 Milliarden aktiv pro Token. Es läuft auf einem Mac Studio mit 256 GB oder auf zwei DGX Spark, die per Kabel verbunden sind; ein einzelner Rechner mit 128 GB fasst es mit 4 Bit nicht.
     zh: Thinking Machines Lab 的开放权重模型，共 2760 亿参数，每个 token 激活 120 亿。它可在 256 GB 的 Mac Studio 上运行，也可在用线缆连接的两台 DGX Spark 上运行；单台 128 GB 的机器装不下它的 4 位版本。
     hu: A Thinking Machines Lab nyílt súlyú modellje 276 milliárd paraméterrel, ebből tokenenként 12 milliárd aktív. 256 GB-os Mac Studión vagy két, kábellel összekötött DGX Sparkon fut; egyetlen 128 GB-os gépre 4 biten nem fér rá.
-  image:
-    file: inkling-small-routes.svg
-    alt:
-      en: 'Diagram of the two routes: a Mac Studio with 256 GB holds the 140.3 GB MXFP4 build with about 116 GB free; two DGX Sparks with 128 GB each, joined by their ConnectX-7 cable, hold about 85 GB each of the 170.8 GB NVFP4 build.'
-      de: 'Diagramm der zwei Wege: Ein Mac Studio mit 256 GB fasst den MXFP4-Build mit 140,3 GB und hat etwa 116 GB frei; zwei DGX Spark mit je 128 GB, verbunden durch ihr ConnectX-7-Kabel, halten je etwa 85 GB des NVFP4-Builds mit 170,8 GB.'
-      zh: 两种方式示意图：256 GB 的 Mac Studio 装下 140.3 GB 的 MXFP4 版本，约剩 116 GB；两台各 128 GB、用 ConnectX-7 线缆连接的 DGX Spark 各承载 170.8 GB NVFP4 版本中的约 85 GB。
-      hu: 'A két út ábrája: egy 256 GB-os Mac Studio elbírja a 140,3 GB-os MXFP4-buildet, kb. 116 GB marad szabadon; két, egyenként 128 GB-os, ConnectX-7 kábellel összekötött DGX Spark a 170,8 GB-os NVFP4-build kb. 85 GB-ját tartja egyenként.'
-    caption:
-      en: 'Diagram: webconsulting, from the model cards and the recipe (5 Dec 2026)'
-      de: 'Diagramm: webconsulting, nach den Model Cards und dem Rezept (5. Dez. 2026)'
-      zh: 示意图：webconsulting，依据模型卡和方案绘制（2026 年 12 月 5 日）
-      hu: 'Ábra: webconsulting, a modellkártyák és a recept alapján (2026. dec. 5.)'
   link: t3://page?uid=current#install-mac
   link_text:
     en: Install on a Mac
@@ -169,6 +158,59 @@ blocks:
     de: 'Die Regel: Der Download des Builds plus Platz für den Kontext und das Betriebssystem muss in den Speicher passen, aus dem das Modell läuft. Inkling Small braucht mit 4 Bit mehr als 128 GB, also einen Mac mit 256 GB oder zwei Rechner.'
     zh: 规则：所选版本的下载大小，加上上下文和操作系统所需的空间，必须装进模型运行所用的内存。Inkling Small 的 4 位版本需要超过 128 GB，因此需要 256 GB 的 Mac 或两台机器。
     hu: 'A szabály: a build letöltési mérete, plusz hely a kontextusnak és az operációs rendszernek, el kell, hogy férjen abban a memóriában, amelyből a modell fut. Az Inkling Small 4 biten több mint 128 GB-ot igényel, ezért 256 GB-os Mac vagy két gép kell hozzá.'
+- id: memory-diagram
+  type: text
+  layout: media-above
+  image:
+    file: inkling-small-routes.svg
+    alt:
+      en: 'Diagram of the two routes: a Mac Studio with 256 GB holds the 140.3 GB MXFP4 build with about 116 GB free; two DGX Sparks with 128 GB each, joined by their ConnectX-7 cable, hold about 85 GB each of the 170.8 GB NVFP4 build.'
+      de: 'Diagramm der zwei Wege: Ein Mac Studio mit 256 GB fasst den MXFP4-Build mit 140,3 GB und hat etwa 116 GB frei; zwei DGX Spark mit je 128 GB, verbunden durch ihr ConnectX-7-Kabel, halten je etwa 85 GB des NVFP4-Builds mit 170,8 GB.'
+      zh: 两种方式示意图：256 GB 的 Mac Studio 装下 140.3 GB 的 MXFP4 版本，约剩 116 GB；两台各 128 GB、用 ConnectX-7 线缆连接的 DGX Spark 各承载 170.8 GB NVFP4 版本中的约 85 GB。
+      hu: 'A két út ábrája: egy 256 GB-os Mac Studio elbírja a 140,3 GB-os MXFP4-buildet, kb. 116 GB marad szabadon; két, egyenként 128 GB-os, ConnectX-7 kábellel összekötött DGX Spark a 170,8 GB-os NVFP4-build kb. 85 GB-ját tartja egyenként.'
+    caption:
+      en: 'Diagram: webconsulting, from the model cards and the recipe (5 Dec 2026)'
+      de: 'Diagramm: webconsulting, nach den Model Cards und dem Rezept (5. Dez. 2026)'
+      zh: 示意图：webconsulting，依据模型卡和方案绘制（2026 年 12 月 5 日）
+      hu: 'Ábra: webconsulting, a modellkártyák és a recept alapján (2026. dec. 5.)'
+- id: "memory-cards"
+  type: "cards"
+  space: "joined"
+  columns: "3"
+  items:
+    - icon: "monitor"
+      title:
+        en: "One Mac Studio"
+        de: "Ein Mac Studio"
+        zh: "一台 Mac Studio"
+        hu: "Egy Mac Studio"
+      text:
+        en: "<p>The MXFP4 build takes 140.3 GB. On a 256 GB Mac Studio that leaves about 116 GB for the system, runtime and context.</p>"
+        de: "<p>Die MXFP4-Variante belegt 140,3 GB. Auf einem Mac Studio mit 256 GB bleiben rund 116 GB für System, Laufzeitumgebung und Kontext.</p>"
+        zh: "<p>MXFP4 版本占用 140.3 GB。在 256 GB 的 Mac Studio 上，约有 116 GB 可用于系统、运行环境和上下文。</p>"
+        hu: "<p>Az MXFP4 változat 140,3 GB-ot foglal. A 256 GB-os Mac Studión mintegy 116 GB marad a rendszernek, a futtatókörnyezetnek és a kontextusnak.</p>"
+    - icon: "server"
+      title:
+        en: "Two DGX Sparks"
+        de: "Zwei DGX Spark"
+        zh: "两台 DGX Spark"
+        hu: "Két DGX Spark"
+      text:
+        en: "<p>Connect the two machines with a ConnectX-7 cable. Each holds about half of the 170.8 GB NVFP4 build.</p>"
+        de: "<p>Verbinden Sie beide Rechner per ConnectX-7-Kabel. Jeder übernimmt etwa die Hälfte der 170,8 GB großen NVFP4-Variante.</p>"
+        zh: "<p>用 ConnectX-7 线缆连接两台设备。每台约承载 170.8 GB NVFP4 版本的一半。</p>"
+        hu: "<p>Kösse össze a két gépet ConnectX-7 kábellel. Mindkét gépre a 170,8 GB-os NVFP4 változat nagyjából fele jut.</p>"
+    - icon: "database"
+      title:
+        en: "The 128 GB limit"
+        de: "Die Grenze bei 128 GB"
+        zh: "128 GB 的限制"
+        hu: "A 128 GB-os határ"
+      text:
+        en: "<p>Neither of these files fits on one 128 GB machine. Even the smaller file exceeds that capacity before the first prompt.</p>"
+        de: "<p>Keine der beiden Dateien passt auf einen einzelnen Rechner mit 128 GB. Schon die kleinere ist vor der ersten Eingabe zu groß.</p>"
+        zh: "<p>一台 128 GB 的设备无法容纳这两个版本中的任何一个。即使还没输入提示词，较小的文件也已经超出容量。</p>"
+        hu: "<p>Egyetlen 128 GB-os gépre egyik fájl sem fér el. Már a kisebbik is túllépi a kapacitást az első kérdés előtt.</p>"
 - id: machines
   type: table
   columns:

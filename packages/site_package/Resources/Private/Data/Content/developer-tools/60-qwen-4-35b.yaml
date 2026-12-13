@@ -18,24 +18,13 @@ abstract:
 blocks:
 - id: hero
   type: hero
+  layout: dashboard
   header: Qwen 4 35B
   text:
     en: Qwen4-35B-A3B by Alibaba’s Qwen team, released on 4 December 2026, with 35 billion parameters, 3 billion of them active per token, and a context of one million tokens. Unsloth sizes its 4-bit build for a laptop with 32 GB; by the same arithmetic it fits every machine of our hardware page. The lab ran it on one machine, a MacBook Pro with 64 GB.
     de: Qwen4-35B-A3B vom Qwen-Team bei Alibaba, veröffentlicht am 4. Dezember 2026, mit 35 Milliarden Parametern, davon 3 Milliarden aktiv pro Token, und einem Kontext von einer Million Tokens. Unsloth bemisst seinen 4-Bit-Build für einen Laptop mit 32 GB; nach derselben Rechnung passt es auf jeden Rechner unserer Hardware-Seite. Das Labor hat es auf einem Rechner betrieben, einem MacBook Pro mit 64 GB.
     zh: 阿里巴巴 Qwen 团队的 Qwen4-35B-A3B，发布于 2026 年 12 月 4 日，共 350 亿参数，每个 token 激活 30 亿，上下文 100 万 token。Unsloth 按 32 GB 的笔记本设计其 4 位版本；按同样的计算，它适合我们硬件页上的每一台机器。本实验室只在一台机器上运行过它：一台 64 GB 的 MacBook Pro。
     hu: "Az Alibaba Qwen-csapatának Qwen4-35B-A3B modellje, megjelent 2026. december 4-én, 35 milliárd paraméterrel, ebből tokenenként 3 milliárd aktív, egymillió tokenes kontextussal. Az Unsloth a 4 bites buildjét 32 GB-os laptophoz méretezi; ugyanezzel a számítással hardveroldalunk minden gépére elfér. A labor egy gépen futtatta: egy 64 GB-os MacBook Prón."
-  image:
-    file: qwen-4-35b-memory.svg
-    alt:
-      en: 'Diagram of the memory on a 32 GB laptop: llama.cpp keeps 24.7 GB of the 4-bit build in memory and leaves about 7 GB free, while the 11.5 GB n-gram table stays on the SSD; below, macOS, Windows and Linux, each with Ollama or llama.cpp.'
-      de: 'Diagramm des Speichers auf einem Laptop mit 32 GB: llama.cpp hält 24,7 GB des 4-Bit-Builds im Speicher und lässt etwa 7 GB frei, die N-Gramm-Tabelle mit 11,5 GB bleibt auf der SSD; darunter macOS, Windows und Linux, jeweils mit Ollama oder llama.cpp.'
-      zh: 32 GB 笔记本内存示意图：llama.cpp 在内存中保留 4 位版本的 24.7 GB，约剩 7 GB，11.5 GB 的 n-gram 表留在 SSD 上；下方是 macOS、Windows 和 Linux，各自可用 Ollama 或 llama.cpp。
-      hu: 'A memória ábrája egy 32 GB-os laptopon: a llama.cpp a 4 bites buildből 24,7 GB-ot tart a memóriában, kb. 7 GB szabad marad, a 11,5 GB-os n-gram-tábla az SSD-n marad; alatta a macOS, a Windows és a Linux, mindegyik Ollamával vagy llama.cpp-vel.'
-    caption:
-      en: 'Diagram: webconsulting, from Unsloth’s guide and the model card (5 Dec 2026)'
-      de: 'Diagramm: webconsulting, nach der Anleitung von Unsloth und der Model Card (5. Dez. 2026)'
-      zh: 示意图：webconsulting，依据 Unsloth 指南和模型卡绘制（2026 年 12 月 5 日）
-      hu: 'Ábra: webconsulting, az Unsloth útmutatója és a modellkártya alapján (2026. dec. 5.)'
   link: t3://page?uid=current#install-macos
   link_text:
     en: Install it
@@ -169,6 +158,59 @@ blocks:
     de: "Die Regel: Was die Laufzeit im Speicher hält, plus Platz für den Kontext und das Betriebssystem, muss in den Speicher passen, aus dem das Modell läuft. Bei den meisten Modellen ist das der ganze Download. Qwen 4 hat eine große N-Gramm-Tabelle, die nur nachgeschlagen wird, daher kann llama.cpp sie auf der SSD lassen: Die Gewichte im Speicher sind dann kleiner als der Download."
     zh: 规则：运行环境保留在内存中的部分，加上上下文和操作系统所需的空间，必须装进模型运行所用的内存。对大多数模型来说，这就是整个下载文件。Qwen 4 有一张只做查表的大型 n-gram 表，llama.cpp 可以把它留在 SSD 上，这时内存中的权重比下载文件小。
     hu: "A szabály: amit a futtatókörnyezet a memóriában tart, plusz hely a kontextusnak és az operációs rendszernek, el kell, hogy férjen abban a memóriában, amelyből a modell fut. A legtöbb modellnél ez a teljes letöltés. A Qwen 4 nagy n-gram-táblát használ, amelyet csak kikeres, így a llama.cpp az SSD-n hagyhatja: a memóriában lévő súlyok ekkor kisebbek a letöltésnél."
+- id: memory-diagram
+  type: text
+  layout: media-above
+  image:
+    file: qwen-4-35b-memory.svg
+    alt:
+      en: 'Diagram of the memory on a 32 GB laptop: llama.cpp keeps 24.7 GB of the 4-bit build in memory and leaves about 7 GB free, while the 11.5 GB n-gram table stays on the SSD; below, macOS, Windows and Linux, each with Ollama or llama.cpp.'
+      de: 'Diagramm des Speichers auf einem Laptop mit 32 GB: llama.cpp hält 24,7 GB des 4-Bit-Builds im Speicher und lässt etwa 7 GB frei, die N-Gramm-Tabelle mit 11,5 GB bleibt auf der SSD; darunter macOS, Windows und Linux, jeweils mit Ollama oder llama.cpp.'
+      zh: 32 GB 笔记本内存示意图：llama.cpp 在内存中保留 4 位版本的 24.7 GB，约剩 7 GB，11.5 GB 的 n-gram 表留在 SSD 上；下方是 macOS、Windows 和 Linux，各自可用 Ollama 或 llama.cpp。
+      hu: 'A memória ábrája egy 32 GB-os laptopon: a llama.cpp a 4 bites buildből 24,7 GB-ot tart a memóriában, kb. 7 GB szabad marad, a 11,5 GB-os n-gram-tábla az SSD-n marad; alatta a macOS, a Windows és a Linux, mindegyik Ollamával vagy llama.cpp-vel.'
+    caption:
+      en: 'Diagram: webconsulting, from Unsloth’s guide and the model card (5 Dec 2026)'
+      de: 'Diagramm: webconsulting, nach der Anleitung von Unsloth und der Model Card (5. Dez. 2026)'
+      zh: 示意图：webconsulting，依据 Unsloth 指南和模型卡绘制（2026 年 12 月 5 日）
+      hu: 'Ábra: webconsulting, az Unsloth útmutatója és a modellkártya alapján (2026. dec. 5.)'
+- id: "memory-cards"
+  type: "cards"
+  space: "joined"
+  columns: "3"
+  items:
+    - icon: "database"
+      title:
+        en: "24.7 GB in memory"
+        de: "24,7 GB im Speicher"
+        zh: "内存占用 24.7 GB"
+        hu: "24,7 GB a memóriában"
+      text:
+        en: "<p>In this 4-bit example, llama.cpp keeps the model weights it needs for generation in memory.</p>"
+        de: "<p>In diesem 4-Bit-Beispiel hält llama.cpp die für die Ausgabe nötigen Modellgewichte im Arbeitsspeicher.</p>"
+        zh: "<p>在这个 4 位示例中，llama.cpp 将生成内容所需的权重保存在内存中。</p>"
+        hu: "<p>Ebben a 4 bites példában a llama.cpp a válasz előállításához szükséges súlyokat a memóriában tartja.</p>"
+    - icon: "layers"
+      title:
+        en: "11.5 GB on disk"
+        de: "11,5 GB auf der SSD"
+        zh: "硬盘占用 11.5 GB"
+        hu: "11,5 GB az SSD-n"
+      text:
+        en: "<p>The n-gram table stays on the SSD. This is why the download can be larger than the space the model takes in RAM.</p>"
+        de: "<p>Die N-Gramm-Tabelle bleibt auf der SSD. Deshalb kann der Download größer sein als der Platz, den das Modell im RAM belegt.</p>"
+        zh: "<p>n-gram 表保留在 SSD 上，因此下载文件可以大于模型实际占用的内存。</p>"
+        hu: "<p>Az n-gram tábla az SSD-n marad. Ezért lehet a letöltött fájl nagyobb, mint amennyi helyet a modell a memóriában foglal.</p>"
+    - icon: "messages"
+      title:
+        en: "About 7 GB left"
+        de: "Rund 7 GB Reserve"
+        zh: "剩余约 7 GB"
+        hu: "Nagyjából 7 GB tartalék"
+      text:
+        en: "<p>On a 32 GB laptop, the system and conversation share what remains. Start with a short context and check memory as you add files.</p>"
+        de: "<p>Auf einem Laptop mit 32 GB teilen sich System und Gespräch den Rest. Beginnen Sie mit wenig Kontext und prüfen Sie die Belegung, wenn Sie Dateien hinzufügen.</p>"
+        zh: "<p>在 32 GB 笔记本上，系统和对话共享剩余空间。先从短上下文开始，添加文件时检查内存占用。</p>"
+        hu: "<p>Egy 32 GB-os laptopon a rendszer és a beszélgetés osztozik a maradékon. Kezdjen rövid kontextussal, és fájlok hozzáadásakor ellenőrizze a memóriahasználatot.</p>"
 - id: machines
   type: table
   columns:

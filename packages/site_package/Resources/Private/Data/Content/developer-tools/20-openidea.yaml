@@ -65,6 +65,7 @@ blocks:
       hu: Mi az OpenIDEA
   - id: openidea-text
     type: text
+    layout: media-above
     image:
       file: openidea-t3-idea.svg
       alt:
@@ -77,11 +78,44 @@ blocks:
         de: Unser Diagramm, gezeichnet nach der Dokumentation von OpenIDEA und t3-idea.
         zh: 我们根据 OpenIDEA 和 t3-idea 文档绘制的示意图。
         hu: Saját ábránk az OpenIDEA és a t3-idea dokumentációja alapján.
-    html:
-      en: '<p>OpenIDEA is a desktop IDE published by l0ng-ai under the Apache 2.0 licence. Its README describes a native app with a Rust core that follows the IntelliJ IDEA way of working: the keymap, the tool windows and search everywhere. It brings an editor, code insight, a debugger, Git, a terminal, and database and HTTP clients, for more than 60 languages; it installs the language servers a project needs with one click. There are builds for macOS, Windows and Linux.</p><p>The project is young and moves fast. The repository was created on 21 October 2026, version 0.1.57 was released on 3 December 2026 and nightly builds follow almost every day. On 5 December 2026 the repository had 12,757 stars. Plugins run as sandboxed WebAssembly components; the plugin API is still a preview.</p><p>OpenIDEA also has a built-in MCP server, off by default. When you turn it on, a coding agent outside the IDE, such as Claude Code or Codex, can use the IDE’s project search, symbol lookup, Problems view, refactorings and run configurations.</p>'
-      de: '<p>OpenIDEA ist eine Desktop-IDE, die l0ng-ai unter der Lizenz Apache 2.0 veröffentlicht. Die README beschreibt eine native App mit Rust-Kern, die der Arbeitsweise von IntelliJ IDEA folgt: Tastenbelegung, Werkzeugfenster und die Suche überall. Sie bringt Editor, Code-Analyse, Debugger, Git, Terminal sowie Datenbank- und HTTP-Client mit, für mehr als 60 Sprachen; die Language Server, die ein Projekt braucht, installiert sie mit einem Klick. Es gibt Builds für macOS, Windows und Linux.</p><p>Das Projekt ist jung und entwickelt sich schnell. Das Repository entstand am 21. Oktober 2026, Version 0.1.57 erschien am 3. Dezember 2026, Nightly-Builds folgen fast täglich. Am 5. Dezember 2026 hatte das Repository 12.757 Sterne. Plugins laufen als abgeschottete WebAssembly-Komponenten; die Plugin-API ist noch eine Vorschau.</p><p>OpenIDEA hat außerdem einen eingebauten MCP-Server, der standardmäßig aus ist. Schalten Sie ihn ein, kann ein Coding-Agent außerhalb der IDE, etwa Claude Code oder Codex, die Projektsuche, die Symbolsuche, die Problemansicht, die Refactorings und die Run-Konfigurationen der IDE nutzen.</p>'
-      zh: <p>OpenIDEA 是 l0ng-ai 以 Apache 2.0 许可证发布的桌面 IDE。其 README 将它描述为以 Rust 为核心的原生应用，沿用 IntelliJ IDEA 的工作方式：快捷键、工具窗口和全局搜索。它包含编辑器、代码洞察、调试器、Git、终端以及数据库和 HTTP 客户端，支持 60 多种语言，并可一键安装项目所需的语言服务器。提供 macOS、Windows 和 Linux 版本。</p><p>这个项目很年轻，发展很快。仓库创建于 2026 年 10 月 21 日，0.1.57 版于 2026 年 12 月 3 日发布，nightly 版本几乎每天更新。截至 2026 年 12 月 5 日，仓库有 12,757 颗星。插件以沙箱化的 WebAssembly 组件运行；插件 API 仍处于预览阶段。</p><p>OpenIDEA 还内置了 MCP 服务器，默认关闭。开启后，IDE 之外的编程智能体（例如 Claude Code 或 Codex）就可以使用 IDE 的项目搜索、符号查询、问题视图、重构和运行配置。</p>
-      hu: '<p>Az OpenIDEA egy asztali IDE, amelyet az l0ng-ai Apache 2.0 licenccel ad ki. A README Rust magú natív alkalmazásként írja le, amely az IntelliJ IDEA munkamódját követi: billentyűkiosztás, eszközablakok és mindenre kiterjedő keresés. Szerkesztőt, kódelemzést, hibakeresőt, Gitet, terminált, valamint adatbázis- és HTTP-klienst kínál több mint 60 nyelvhez; a projekthez szükséges nyelvi szervereket egy kattintással telepíti. macOS-, Windows- és Linux-változat is van.</p><p>A projekt fiatal és gyorsan fejlődik. A tároló 2026. október 21-én jött létre, a 0.1.57-es verzió 2026. december 3-án jelent meg, nightly buildek szinte naponta követik. 2026. december 5-én a tárolónak 12 757 csillaga volt. A bővítmények elszigetelt WebAssembly-komponensként futnak; a bővítmény-API még előzetes változat.</p><p>Az OpenIDEA beépített MCP-szervert is tartalmaz, amely alapból ki van kapcsolva. Ha bekapcsolja, egy IDE-n kívüli kódoló ágens, például a Claude Code vagy a Codex, használhatja az IDE projektkeresését, szimbólumkeresését, Problémák nézetét, refaktorálásait és futtatási konfigurációit.</p>'
+  - id: "openidea-text-cards"
+    type: "cards"
+    space: "joined"
+    columns: "3"
+    items:
+      - icon: "code"
+        title:
+          en: "Edit in OpenIDEA"
+          de: "In OpenIDEA arbeiten"
+          zh: "在 OpenIDEA 中编辑"
+          hu: "Szerkesztés az OpenIDEA-ban"
+        text:
+          en: "<p>Open a project on macOS, Windows or Linux. The editor, debugger and Git share one window and use familiar IntelliJ shortcuts.</p>"
+          de: "<p>Öffnen Sie ein Projekt unter macOS, Windows oder Linux. Editor, Debugger und Git teilen sich ein Fenster mit vertrauten IntelliJ-Tastenkürzeln.</p>"
+          zh: "<p>在 macOS、Windows 或 Linux 上打开项目。编辑器、调试器和 Git 位于同一窗口，支持熟悉的 IntelliJ 快捷键。</p>"
+          hu: "<p>Nyissa meg a projektet macOS, Windows vagy Linux alatt. A szerkesztő, a hibakereső és a Git egy ablakban használható az IntelliJ megszokott gyorsbillentyűivel.</p>"
+      - icon: "file-code"
+        title:
+          en: "Find a TYPO3 label"
+          de: "TYPO3-Label finden"
+          zh: "定位 TYPO3 标签"
+          hu: "TYPO3-felirat keresése"
+        text:
+          en: "<p>The t3-idea plugin understands Fluid and XLIFF. Follow a translation key from the template to its entry and see which language is missing.</p>"
+          de: "<p>Das Plugin t3-idea versteht Fluid und XLIFF. Springen Sie vom Schlüssel im Template zum Eintrag und prüfen Sie, welche Übersetzung fehlt.</p>"
+          zh: "<p>t3-idea 插件能识别 Fluid 和 XLIFF。从模板中的翻译键跳转到对应条目，即可检查缺少哪种译文。</p>"
+          hu: "<p>A t3-idea bővítmény ismeri a Fluid és az XLIFF formátumot. A sablonban lévő kulcsról a bejegyzéshez ugorva kiderül, melyik fordítás hiányzik.</p>"
+      - icon: "bot"
+        title:
+          en: "Connect an agent"
+          de: "Agenten anbinden"
+          zh: "连接智能体"
+          hu: "Ágens csatlakoztatása"
+        text:
+          en: "<p>The built-in MCP server is off by default. Enable it to let an external agent search the project, find definitions and read the IDE’s problem list.</p>"
+          de: "<p>Der integrierte MCP-Server ist zunächst aus. Schalten Sie ihn ein, damit ein externer Agent das Projekt durchsuchen, Definitionen finden und die Fehlerliste lesen kann.</p>"
+          zh: "<p>内置 MCP 服务器默认关闭。启用后，外部智能体可以搜索项目、查找定义并读取 IDE 的问题列表。</p>"
+          hu: "<p>A beépített MCP-kiszolgáló alapból ki van kapcsolva. Ha engedélyezi, külső ágens is kereshet a projektben, megkeresheti a definíciókat és elolvashatja a hibalistát.</p>"
   - id: t3idea-intro
     type: section
     anchor: t3-idea

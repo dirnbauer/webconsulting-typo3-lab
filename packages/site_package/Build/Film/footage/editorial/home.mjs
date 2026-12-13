@@ -10,20 +10,24 @@ try {
     await open(home, '/', { scroll: false });
     await sleep(1200);
     await shoot(home, join(dir, 'home.png'));
-    for (const [preset, slug] of [
-        ['aurora', 'content-editorial'],
-        ['ember', 'features-benefits'],
-        ['lagoon', 'hero-landing-intros'],
-    ]) {
-        const sample = await context.newPage();
-        await open(sample, '/content-types/' + slug + '/', { scroll: false });
-        await sleep(800);
-        if (await sample.locator('body').getAttribute('data-shadcn-preset') !== preset) {
-            throw new Error('Unexpected Desiderio preset on ' + slug);
-        }
-        await shoot(sample, join(dir, 'home-' + preset + '.png'));
-        await sample.close();
+    // Keep the frame still while the actual style guide switches presets and modes.
+    const guide = await context.newPage();
+    await guide.setViewportSize({ width: 1120, height: 1080 });
+    await open(guide, '/resources/desiderio-styleguide/', { scroll: false });
+    const picker = guide.locator('.dg-bar select');
+    await picker.waitFor();
+    await guide.evaluate(() => window.scrollTo({ top: 0, behavior: 'instant' }));
+    await sleep(600);
+    const y = Math.floor((await picker.boundingBox()).y) - 16;
+    for (const [preset, mode] of [['aurora', 'light'], ['ember', 'light'], ['lagoon', 'dark']]) {
+        await picker.selectOption(preset);
+        await guide.locator(`.dg-switch [data-mode="${mode}"]`).click();
+        await guide.mouse.move(0, 0);
+        await guide.evaluate(() => document.fonts.ready);
+        await sleep(500);
+        await shoot(guide, join(dir, 'home-' + preset + '.png'), { x: 0, y, width: 1120, height: 546 });
     }
+    await guide.close();
     const skills = await context.newPage();
     await open(skills, '/ai/agentic-skills/find/');
     await scrollTo(skills, 'input[data-skillflow-search-input]', 78);

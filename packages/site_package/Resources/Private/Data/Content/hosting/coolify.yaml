@@ -49,11 +49,6 @@ blocks:
   -
     id: servers
     type: text
-    html:
-      en: '<p>We run Coolify and the public sites in Nuremberg. A second Hetzner server in Helsinki checks from outside whether the sites respond. Hermes runs there too.</p><p>GitLab in Falkenstein builds and stores the Docker images. On a Hostinger KVM 8, T3 Ops tests TYPO3 upgrades on separate copies. Visitors never reach those copies.</p>'
-      de: '<p>In Nürnberg laufen Coolify und die öffentlichen Websites. Ein zweiter Hetzner-Server in Helsinki prüft von außen, ob die Seiten antworten. Dort läuft auch Hermes.</p><p>GitLab in Falkenstein baut und speichert die Docker-Images. Auf einem KVM 8 von Hostinger testet T3 Ops TYPO3-Upgrades an getrennten Kopien. Die Kopien sind für Besucher nicht erreichbar.</p>'
-      zh: '<p>Coolify 和公开网站运行在纽伦堡。赫尔辛基的另一台 Hetzner 服务器从外部检查网站是否响应，Hermes 也在这里运行。</p><p>法尔肯施泰因的 GitLab 构建并存储 Docker 镜像。T3 Ops 在 Hostinger KVM 8 上用独立副本测试 TYPO3 升级。访客无法访问这些副本。</p>'
-      hu: '<p>Nürnbergben fut a Coolify és a nyilvános webhelyek. Egy másik Hetzner-szerver Helsinkiből figyeli, hogy válaszolnak-e az oldalak. Itt fut a Hermes is.</p><p>A falkensteini GitLab készíti és tárolja a Docker-képeket. A T3 Ops külön másolatokon teszteli a TYPO3 frissítéseit a Hostinger KVM 8 gépén. A másolatokat a látogatók nem érik el.</p>'
     layout: media-above
     image:
       file: coolify-servers-wc.svg
@@ -62,6 +57,45 @@ blocks:
         de: 'Coolify verbindet TYPO3, externe Überwachung, GitLab und den Server für Testläufe.'
         zh: 'Coolify 连接 TYPO3 主机、外部监控、GitLab 和升级测试服务器。'
         hu: 'A Coolify a TYPO3-at, a külső felügyeletet, a GitLabot és a tesztgépet köti össze.'
+  -
+    id: "servers-cards"
+    type: "cards"
+    space: "joined"
+    columns: "3"
+    items:
+      - icon: "server"
+        title:
+          en: "Serve the sites"
+          de: "Websites ausliefern"
+          zh: "提供网站服务"
+          hu: "Webhelyek kiszolgálása"
+        text:
+          en: "<p>Coolify runs the public websites on our server in Nuremberg. Each project has its own containers.</p>"
+          de: "<p>Coolify betreibt die öffentlichen Websites auf unserem Server in Nürnberg. Jedes Projekt hat eigene Container.</p>"
+          zh: "<p>Coolify 在纽伦堡的服务器上运行公开网站，每个项目使用独立的容器。</p>"
+          hu: "<p>A nyilvános webhelyeket a nürnbergi szerveren futtatja a Coolify. Minden projektnek saját konténerei vannak.</p>"
+      - icon: "git-branch"
+        title:
+          en: "Build and test"
+          de: "Bauen und testen"
+          zh: "构建与测试"
+          hu: "Összeállítás és tesztelés"
+        text:
+          en: "<p>GitLab builds and stores Docker images in Falkenstein. T3 Ops tests upgrades on private copies on a Hostinger KVM 8.</p>"
+          de: "<p>GitLab baut und speichert Docker-Images in Falkenstein. T3 Ops testet Updates auf abgeschirmten Kopien auf einem Hostinger KVM 8.</p>"
+          zh: "<p>GitLab 在法尔肯施泰因构建并保存 Docker 镜像。T3 Ops 在 Hostinger KVM 8 上用非公开副本测试升级。</p>"
+          hu: "<p>A GitLab Falkensteinben készíti és tárolja a Docker-képeket. A T3 Ops egy Hostinger KVM 8 gépen, elkülönített másolatokon teszteli a frissítéseket.</p>"
+      - icon: "monitor"
+        title:
+          en: "Check from outside"
+          de: "Von außen prüfen"
+          zh: "从外部检查"
+          hu: "Külső ellenőrzés"
+        text:
+          en: "<p>A second Hetzner server in Helsinki checks whether the sites respond. Hermes runs there too.</p>"
+          de: "<p>Ein zweiter Hetzner-Server in Helsinki prüft, ob die Websites erreichbar sind. Dort läuft auch Hermes.</p>"
+          zh: "<p>赫尔辛基的另一台 Hetzner 服务器检查网站是否响应，Hermes 也在这里运行。</p>"
+          hu: "<p>Egy második Hetzner-szerver Helsinkiből figyeli, hogy válaszolnak-e a webhelyek. A Hermes is ott fut.</p>"
   -
     id: sites
     type: section
@@ -74,11 +108,6 @@ blocks:
   -
     id: domains
     type: text
-    html:
-      en: '<p>For a smaller setup, choose Ubuntu with Coolify on a new Hostinger VPS. Create the administrator account and select localhost as the deployment target.</p><p>Create a Coolify project for each website. Add its Compose file, domain, credentials and persistent volumes. Point both domains at the VPS. Traefik routes each HTTPS request by hostname.</p><p>In this example, the lab uses MariaDB and Solr. The second site has its own database. You can update either project independently. Both share CPU, memory and downtime if the host fails.</p>'
-      de: '<p>Für den Einstieg wählen Sie auf einem neuen Hostinger-VPS Ubuntu mit Coolify. Legen Sie das Administratorkonto an und wählen Sie localhost als Ziel.</p><p>Legen Sie pro Website ein Coolify-Projekt mit eigener Compose-Datei, Domain, eigenen Zugangsdaten und dauerhaften Volumes an. Beide Domains zeigen auf den VPS. Traefik verteilt HTTPS-Anfragen nach Hostnamen.</p><p>Im Beispiel nutzt das Labor MariaDB und Solr. Die zweite Website hat eine eigene Datenbank. Beide Projekte lassen sich getrennt aktualisieren. Sie teilen sich Rechenleistung und Arbeitsspeicher. Fällt der Server aus, sind beide offline.</p>'
-      zh: '<p>小型部署可以在新的 Hostinger VPS 上选择预装 Coolify 的 Ubuntu。创建管理员账号，选择 localhost 作为部署目标。</p><p>为每个网站建立独立的 Coolify 项目，分别配置 Compose 文件、域名、凭据和持久卷。将两个域名指向该 VPS。Traefik 根据主机名分发 HTTPS 请求。</p><p>示例中，实验室使用 MariaDB 和 Solr，另一个网站有自己的数据库。两个项目可以分别更新，但共享计算和内存资源。主机故障会同时影响两个网站。</p>'
-      hu: '<p>Kisebb rendszerhez válassza az új Hostinger VPS-en a Coolifyjal előtelepített Ubuntut. Hozzon létre rendszergazdai fiókot, majd válassza a localhost célt.</p><p>Webhelyenként hozzon létre külön Coolify-projektet saját Compose-fájllal, domainnel, hozzáférési adatokkal és tartós kötetekkel. Mindkét domain mutasson a VPS-re. A Traefik a hosztnév alapján irányítja a HTTPS-kéréseket.</p><p>A példában a labor MariaDB-t és Solrt használ. A másik webhelynek saját adatbázisa van. Külön frissíthetők, de osztoznak a processzoron és a memórián. A gép leállása mindkettőt érinti.</p>'
     layout: media-above
     image:
       file: coolify-sites-wc.svg
@@ -87,6 +116,45 @@ blocks:
         de: 'Traefik leitet zwei Domains an getrennte Docker-Projekte mit eigenen Datenbanken weiter.'
         zh: 'Traefik 将两个域名分发到各自带有数据库的 Docker 项目。'
         hu: 'A Traefik két domaint külön Docker-projektekhez irányít, saját adatbázissal.'
+  -
+    id: "domains-cards"
+    type: "cards"
+    space: "joined"
+    columns: "3"
+    items:
+      - icon: "server"
+        title:
+          en: "Set up the VPS"
+          de: "VPS einrichten"
+          zh: "配置 VPS"
+          hu: "A VPS beállítása"
+        text:
+          en: "<p>Choose Ubuntu with Coolify on a Hostinger VPS. Create the administrator account and select localhost as the deployment target.</p>"
+          de: "<p>Wählen Sie Ubuntu mit Coolify für den Hostinger-VPS. Legen Sie das Administratorkonto an und wählen Sie localhost als Ziel.</p>"
+          zh: "<p>在 Hostinger VPS 上选择带 Coolify 的 Ubuntu。创建管理员账号并选择 localhost 作为部署目标。</p>"
+          hu: "<p>Válassza az Ubuntut a Coolifyjal a Hostinger VPS-en. Hozza létre a rendszergazdai fiókot, és válassza a localhost célt.</p>"
+      - icon: "layers"
+        title:
+          en: "Separate the projects"
+          de: "Projekte trennen"
+          zh: "分开管理项目"
+          hu: "Külön projektek"
+        text:
+          en: "<p>Give each site a Coolify project with its own Compose file, credentials, database and volumes. The lab also runs Solr.</p>"
+          de: "<p>Jede Website erhält ein Coolify-Projekt mit eigener Compose-Datei, eigenen Zugangsdaten, eigener Datenbank und eigenen Volumes. Im Lab läuft zusätzlich Solr.</p>"
+          zh: "<p>为每个网站创建独立的 Coolify 项目，分别配置 Compose 文件、凭据、数据库和持久卷。实验室还运行 Solr。</p>"
+          hu: "<p>Minden webhely külön Coolify-projektet kap saját Compose-fájllal, hozzáférési adatokkal, adatbázissal és kötetekkel. A laborban Solr is fut.</p>"
+      - icon: "git-branch"
+        title:
+          en: "Point both domains at the VPS"
+          de: "Beide Domains verbinden"
+          zh: "连接两个域名"
+          hu: "Két domain egy gépen"
+        text:
+          en: "<p>Traefik routes requests by hostname. You can update sites separately, but they share resources and both go offline if the host fails.</p>"
+          de: "<p>Traefik verteilt Anfragen nach Hostnamen. Sie können beide Websites getrennt aktualisieren. Sie teilen sich die Ressourcen und fallen bei einem Serverausfall gemeinsam aus.</p>"
+          zh: "<p>两个域名都指向同一台 VPS，Traefik 按主机名分发请求。两个网站可独立更新，但共享资源，主机故障会使两者同时下线。</p>"
+          hu: "<p>Mindkét domain a VPS-re mutat. A Traefik gépnév alapján irányítja a kéréseket. A webhelyek külön frissíthetők, de osztoznak az erőforrásokon, és a gép leállásakor mindkettő kiesik.</p>"
   -
     id: updates
     type: section
@@ -99,11 +167,6 @@ blocks:
   -
     id: release
     type: text
-    html:
-      en: '<p>A push to main starts GitLab CI. It tags the web and Solr images with the commit ID. The release waits for GitHub Quality on that same commit.</p><p>Coolify pulls both images, starts the containers and checks their health. The pipeline then requests the public page. Database records and uploaded files live on persistent storage.</p><p>Before an upgrade, test a copy and check the backup. To roll back the code, rerun the previous deployment. If the schema changed, check whether you also need to restore the database.</p>'
-      de: '<p>Ein Push auf main startet GitLab CI. Die Images für Web und Solr erhalten die Commit-ID. Die Veröffentlichung wartet auf GitHub Quality für genau diesen Commit.</p><p>Coolify lädt beide Images und startet die Container. Nach den Zustandsprüfungen ruft die Pipeline die öffentliche Seite ab. Datenbank und hochgeladene Dateien bleiben auf dauerhaftem Speicher.</p><p>Testen Sie Upgrades an einer Kopie und prüfen Sie die Sicherung. Für ein Code-Rollback starten Sie das vorige Deployment erneut. Bei Schemaänderungen prüfen Sie zusätzlich, ob Sie die Datenbank wiederherstellen müssen.</p>'
-      zh: '<p>向 main 推送会启动 GitLab CI。Web 和 Solr 镜像使用提交 ID 作为标签。发布前须等待同一提交通过 GitHub Quality 检查。</p><p>Coolify 拉取两个镜像并启动容器。健康检查后，流水线会请求公开页面。数据库和上传文件保存在持久存储中。</p><p>升级前用副本测试并检查备份。回退代码时重新运行上一次部署。如果数据库结构发生变化，还需检查是否应恢复数据库。</p>'
-      hu: '<p>A main ágra küldött módosítás elindítja a GitLab CI-t. A webes és a Solr-kép a commit azonosítóját kapja meg. A kiadás megvárja az adott commit GitHub Quality ellenőrzését.</p><p>A Coolify letölti a két képet, majd elindítja a konténereket. Az állapotellenőrzés után a folyamat lekéri a nyilvános oldalt. Az adatbázis és a feltöltött fájlok tartós tárhelyen maradnak.</p><p>Frissítés előtt teszteljen egy másolatot, és ellenőrizze a mentést. A kód visszaállításához indítsa újra a korábbi telepítést. Sémaváltozás esetén vizsgálja meg, szükséges-e az adatbázis visszaállítása is.</p>'
     layout: media-above
     image:
       file: coolify-release-wc.svg
@@ -112,6 +175,45 @@ blocks:
         de: 'GitLab baut die Images. Nach den GitHub-Tests spielt Coolify sie aus. Die Pipeline prüft HTTPS.'
         zh: 'GitLab 构建镜像，GitHub 检查后由 Coolify 部署，再由流水线测试 HTTPS。'
         hu: 'A GitLab elkészíti a képeket. A GitHub tesztjei után a Coolify telepít, a folyamat pedig ellenőrzi a HTTPS-t.'
+  -
+    id: "release-cards"
+    type: "cards"
+    space: "joined"
+    columns: "3"
+    items:
+      - icon: "git-branch"
+        title:
+          en: "Build one revision"
+          de: "Version bauen"
+          zh: "构建指定版本"
+          hu: "Egy verzió összeállítása"
+        text:
+          en: "<p>A push to main starts GitLab CI. It tags the web and Solr images with the commit ID and waits for GitHub Quality to pass for that commit.</p>"
+          de: "<p>Ein Push auf main startet GitLab CI. Web- und Solr-Image erhalten die Commit-ID. Erst wenn GitHub Quality genau diesen Commit bestätigt, geht es weiter.</p>"
+          zh: "<p>推送到 main 会触发 GitLab CI。它用提交 ID 标记 Web 和 Solr 镜像，等待该提交通过 GitHub Quality 检查。</p>"
+          hu: "<p>A main ágra küldött módosítás elindítja a GitLab CI-t. A webes és a Solr-kép megkapja a commit azonosítóját. A kiadás megvárja az adott commit GitHub Quality ellenőrzését.</p>"
+      - icon: "monitor"
+        title:
+          en: "Check the live page"
+          de: "Live-Seite prüfen"
+          zh: "检查线上页面"
+          hu: "Az éles oldal ellenőrzése"
+        text:
+          en: "<p>Coolify starts the containers and checks their health. The pipeline requests the public page. Database records and uploads stay on persistent storage.</p>"
+          de: "<p>Coolify startet die Container und prüft ihren Zustand. Die Pipeline ruft die öffentliche Seite ab. Datenbank und Uploads bleiben auf persistentem Speicher.</p>"
+          zh: "<p>Coolify 启动容器并检查运行状态，流水线随后请求公开页面。数据库和上传文件保留在持久存储中。</p>"
+          hu: "<p>A Coolify elindítja és ellenőrzi a konténereket. A folyamat ezután lekéri a nyilvános oldalt. Az adatbázis és a feltöltések tartós tárhelyen maradnak.</p>"
+      - icon: "database"
+        title:
+          en: "Plan the rollback"
+          de: "Rückweg planen"
+          zh: "准备回滚"
+          hu: "Visszaállítás tervezése"
+        text:
+          en: "<p>Test a copy and verify the backup before upgrading. Redeploying a previous version restores code. A schema change may also require a database restore.</p>"
+          de: "<p>Testen Sie vor dem Update eine Kopie und prüfen Sie das Backup. Ein älteres Deployment stellt den Code wieder her. Nach einer Schemaänderung kann auch eine Datenbankwiederherstellung nötig sein.</p>"
+          zh: "<p>升级前先测试副本并验证备份。重新部署旧版本可以恢复代码，数据库结构有变化时还可能需要恢复数据库。</p>"
+          hu: "<p>Frissítés előtt teszteljen egy másolatot, és ellenőrizze a mentést. Az előző kiadás visszahozza a kódot. Sémaváltozás után az adatbázist is vissza kellhet állítani.</p>"
   -
     id: backup
     type: callout

@@ -89,11 +89,44 @@ blocks:
       de: Unser Diagramm der vier Rechner und dessen, was in ihren Speicher passt, mit den Zahlen dieser Seite.
       zh: 我们绘制的四台机器及其内存可容纳内容的示意图，数据取自本页。
       hu: Saját ábránk a négy gépről és arról, mi fér a memóriájukba, ennek az oldalnak az adataival.
-  html:
-    en: "<p>The model’s build plus room for the context must fit into the memory it runs from. The table below gives the details.</p>"
-    de: "<p>Der Build des Modells und Platz für den Kontext müssen in den Speicher passen, aus dem es läuft. Die Tabelle darunter nennt die Einzelheiten.</p>"
-    zh: "<p>模型的构建版本加上上下文所需空间，必须能放进其运行所用的内存。详细数据见下表。</p>"
-    hu: "<p>A modell buildjének és a kontextus helyének bele kell férnie abba a memóriába, amelyből fut. A részleteket az alábbi táblázat adja.</p>"
+- id: "compare-diagram-cards"
+  type: "cards"
+  space: "joined"
+  columns: "3"
+  items:
+    - icon: "database"
+      title:
+        en: "Check available memory"
+        de: "Freien Speicher prüfen"
+        zh: "检查可用内存"
+        hu: "Szabad memória"
+      text:
+        en: "<p>On a Mac, the processor and graphics share memory. For a separate graphics card, check its own memory first.</p>"
+        de: "<p>Auf dem Mac teilen sich CPU und Grafik den Speicher. Bei einer separaten Grafikkarte zählt zuerst ihr eigener Speicher.</p>"
+        zh: "<p>Mac 上的处理器和图形芯片共享内存。使用独立显卡时，请先查看显存容量。</p>"
+        hu: "<p>A Macen a processzor és a grafikus egység közös memóriát használ. Külön videokártyánál először annak saját memóriáját ellenőrizze.</p>"
+    - icon: "layers"
+      title:
+        en: "Pick a model build"
+        de: "Modellvariante wählen"
+        zh: "选择模型版本"
+        hu: "Modellváltozat"
+      text:
+        en: "<p>Compare the size of the actual download with the available memory. Two builds of the same model can differ by many gigabytes.</p>"
+        de: "<p>Vergleichen Sie die Größe der konkreten Datei mit dem freien Speicher. Zwei Varianten desselben Modells können sich um viele Gigabyte unterscheiden.</p>"
+        zh: "<p>将实际下载文件的大小与可用内存对比。同一模型的两个版本可能相差数十 GB。</p>"
+        hu: "<p>Hasonlítsa össze a letöltendő fájl méretét a szabad memóriával. Ugyanazon modell két változata között több gigabájt eltérés is lehet.</p>"
+    - icon: "messages"
+      title:
+        en: "Allow for longer chats"
+        de: "Platz für längere Chats"
+        zh: "为长对话预留空间"
+        hu: "Tartalék hosszabb beszélgetésekre"
+      text:
+        en: "<p>Leave room for the runtime and the context cache. Test with a real project and the number of simultaneous requests you expect.</p>"
+        de: "<p>Planen Sie Platz für die Laufzeitumgebung und den Kontext-Cache ein. Testen Sie mit einem echten Projekt und so vielen gleichzeitigen Anfragen wie im Alltag.</p>"
+        zh: "<p>为运行环境和上下文缓存预留空间。用实际项目和预计的并发请求数进行测试。</p>"
+        hu: "<p>Hagyjon helyet a futtatókörnyezetnek és a kontextus gyorsítótárának. Valódi projekttel és a várható egyidejű kérésekkel teszteljen.</p>"
 - id: compare
   type: table
   columns:

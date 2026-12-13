@@ -51,6 +51,7 @@ final class SeedDeveloperToolsCommand extends Command
     protected function configure(): void
     {
         $this->addOption('hosting', null, InputOption::VALUE_NONE, 'Publish only the hosting guide below /resources.')
+            ->addOption('diagram-cards', null, InputOption::VALUE_NONE, 'Add explanations to the existing AI diagrams.')
             ->addOption('styleguide', null, InputOption::VALUE_NONE, 'Publish only the Desiderio style guide below /resources.')
             ->addOption('predictions', null, InputOption::VALUE_NONE, 'Publish only the AI predictions below /resources.')
             ->addOption('debugging', null, InputOption::VALUE_NONE, 'Publish only the debugging prompt below /resources.')
@@ -66,13 +67,17 @@ final class SeedDeveloperToolsCommand extends Command
             $io->error('Production publishing requires --allow-production.');
             return Command::FAILURE;
         }
+        $diagrams = (bool)$input->getOption('diagram-cards');
         $hosting = (bool)$input->getOption('hosting');
         $debugging = (bool)$input->getOption('debugging');
         $styleguide = (bool)$input->getOption('styleguide');
         $predictions = (bool)$input->getOption('predictions');
-        if ((int)$hosting + (int)$debugging + (int)$predictions + (int)$styleguide > 1) {
+        if ((int)$diagrams + (int)$hosting + (int)$debugging + (int)$predictions + (int)$styleguide > 1) {
             $io->error('Select one resource at a time.');
             return Command::INVALID;
+        }
+        if ($diagrams) {
+            return $this->diagramCards($dryRun, $output);
         }
         $resource = $hosting || $debugging || $predictions || $styleguide;
         [$section, $slug] = match (true) {
@@ -124,6 +129,46 @@ final class SeedDeveloperToolsCommand extends Command
         $moves = $this->orderContent($section, $pages) + ($resource ? 0 : $this->orderPages($section, $pages, $after, $root));
         $io->writeln(sprintf('Order: %d move(s).', $moves));
         $io->success(sprintf('Developer tools pages: %s', implode(',', $pages)));
+
+        return Command::SUCCESS;
+    }
+
+    private function diagramCards(bool $dryRun, OutputInterface $output): int
+    {
+        $source = dirname(__DIR__, 2) . '/Resources/Private/Data/Content/diagram-cards.json';
+        $definitions = json_decode((string)file_get_contents($source), true, 32, JSON_THROW_ON_ERROR);
+        $section = new DeveloperToolsPayload($definitions);
+        $root = $this->sites->getSiteByIdentifier('desiderio')->getRootPageId();
+        $parent = $this->pageUid('/ai', $root) ?? throw new \RuntimeException('Missing AI overview.');
+        $db = $this->pool->getConnectionForTable('tt_content');
+        $pages = $anchors = $updates = [];
+        $where = ['sys_language_uid' => 0, 'colPos' => 0, 'deleted' => 0, 't3ver_wsid' => 0];
+        foreach ($definitions as $page) {
+            $pid = $this->pageUid($page['slug'], $parent) ?? throw new \RuntimeException('Missing ' . $page['slug']);
+            $rows = $db->select(['uid'], 'tt_content', ['pid' => $pid] + $where + $page['match'])->fetchFirstColumn();
+            if (count($rows) !== 1) {
+                throw new \RuntimeException('Expected one diagram on ' . $page['slug']);
+            }
+            $pages[$page['key']] = $pid;
+            $anchors[$page['key']] = (int)$rows[0];
+            if (isset($page['intro'])) {
+                $updates[] = ['table' => 'tt_content', 'action' => 'update', 'uid' => (int)$rows[0], 'set' => ['content' => $page['intro']]];
+            }
+        }
+        $payload = $section->additionalContent($pages);
+        $payload['records'] = array_merge($payload['records'], $updates);
+        $keys = $this->apply($payload, $dryRun, $output, true);
+        if (!$dryRun) {
+            $this->apply($section->linkPayload($keys), false, $output, false);
+            foreach ($pages as $key => $pid) {
+                $card = (int)$keys[DeveloperToolsPayload::elementKey($key, 'summary-cards')];
+                $order = $db->select(['uid'], 'tt_content', ['pid' => $pid] + $where, [], ['sorting' => 'ASC', 'uid' => 'ASC'])->fetchFirstColumn();
+                $at = array_search($anchors[$key], array_map('intval', $order), true);
+                if ($at !== false && (int)($order[$at + 1] ?? 0) !== $card) {
+                    $this->move('tt_content', $card, -$anchors[$key]);
+                }
+            }
+        }
 
         return Command::SUCCESS;
     }

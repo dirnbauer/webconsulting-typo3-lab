@@ -143,6 +143,39 @@ final class DeveloperToolsPayloadTest extends TestCase
         self::assertSame('desiderio_benefitcards', $blocks[DeveloperToolsPayload::marker('localmodels', 'needs-cards')]['set']['CType']);
     }
 
+    public function testEveryGuideDiagramHasItsOwnRowAndThreeExplanationCards(): void
+    {
+        $count = 0;
+        foreach ([self::section(), DeveloperToolsPayload::hosting()] as $section) {
+            foreach ($section->pages() as $page) {
+                foreach ($page['blocks'] as $index => $block) {
+                    if (!str_ends_with($block['image']['file'] ?? '', '.svg')) {
+                        continue;
+                    }
+                    ++$count;
+                    self::assertSame('text', $block['type']);
+                    self::assertSame('media-above', $block['layout']);
+                    $cards = $page['blocks'][$index + 1];
+                    self::assertSame('cards', $cards['type']);
+                    self::assertCount(3, $cards['items']);
+                }
+            }
+        }
+        self::assertGreaterThanOrEqual(9, $count);
+    }
+
+    public function testDiagramCardsLeaveExistingAiPagesAlone(): void
+    {
+        $source = dirname(__DIR__, 3) . '/Resources/Private/Data/Content/diagram-cards.json';
+        $section = new DeveloperToolsPayload(json_decode((string)file_get_contents($source), true, 32, JSON_THROW_ON_ERROR));
+        $records = $section->additionalContent(['skills' => 101, 'connector' => 102])['records'];
+        self::assertSame([101, 101, 101, 101, 102, 102, 102, 102], array_column($records, 'pid'));
+        foreach ($records as $record) {
+            self::assertContains($record['table'], ['tt_content', 'desiderio_icon_card_link']);
+            self::assertSame($record['pid'], $record['match']['pid']);
+        }
+    }
+
     public function testTheSourcesListLinksAndDatesEveryEntry(): void
     {
         $records = self::records();

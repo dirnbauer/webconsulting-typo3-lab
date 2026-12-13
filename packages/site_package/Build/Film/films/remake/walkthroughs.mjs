@@ -56,8 +56,8 @@ export default Object.fromEntries([
             [[
                 screen(capture('home-aurora'), 'ui.shadcn.com/create · Aurora'),
                 screen(capture('home-ember'), 'ui.shadcn.com/create · Ember'),
-                screen(capture('home-lagoon'), 'ui.shadcn.com/create · Lagoon'),
-            ], 'Where does the design start?', 'ui.shadcn.com/create', { show: 'We built this entire site with Desiderio content elements. Choose your theme here.', say: 'We built this entire site with Desiderio content elements. Choose your theme here.' }],
+                screen(capture('home-lagoon'), 'ui.shadcn.com/create · Lagoon (dark)'),
+            ], 'What changes with a theme?', 'ui.shadcn.com/create', { show: 'We built this entire site with Desiderio content elements. Switch themes and the colours, fonts and buttons change together. The content stays the same.', say: 'We built this entire site with Desiderio content elements. Switch themes and the colours, fonts and buttons change together. The content stays the same.' }],
             [screen(capture('home-blocks')), 'Need another content element?', 'Innesto · ui.shadcn.com/blocks', {
                 show: 'Import a shadcn/ui component with Innesto to start a new content element.',
                 say: 'Import a Shad C N component with Innesto to start a new content element.',

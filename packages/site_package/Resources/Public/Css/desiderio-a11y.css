@@ -128,3 +128,36 @@ body[data-page-layout="1"] .desiderio-section.textmedia--media-above .d-lightbox
         transition: none;
     }
 }
+
+/* A readable overview, with the original vector available in the lightbox. */
+.textmedia--media-above .d-lightbox:is([data-d-lightbox-src*="/developer-tools/"], [data-d-lightbox-src*="dev-companion-skills"])[data-d-lightbox-src*=".svg"]:not([data-d-lightbox-src*="/coolify-"]) {
+    display: block;
+    margin-inline: auto;
+    inline-size: min(100%, 52rem);
+}
+
+/* Mini-Mi shares its editable list with the feature split. Put the workflow
+   before its steps and preserve the illustration's native aspect ratio. */
+.feature-split__grid:has(.feature-split__image[src*="t3ops-illustration-workspace"]) {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--d-spacing-md);
+
+    .feature-split__copy { display: contents; }
+    .feature-split__description { margin-block-start: 0; }
+    .feature-split__media { inline-size: min(100%, 52rem); margin-inline: auto; }
+    .feature-split__image { aspect-ratio: auto; object-fit: contain; }
+    .feature-split__list {
+        order: 1;
+        flex-flow: row wrap;
+        margin-block-start: 0;
+    }
+    .feature-split__item {
+        flex: 1 1 max(17rem, 30%);
+        min-inline-size: 0;
+        padding: var(--d-spacing-lg);
+        border: 1px solid var(--border);
+        border-radius: var(--d-radius-lg);
+        background: var(--card);
+        color: var(--card-foreground);
+    }
+}

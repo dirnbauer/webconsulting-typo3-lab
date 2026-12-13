@@ -10,15 +10,15 @@
   "title": "TYPO3 Lab: overview film",
   "header": "Desiderio in 100 seconds",
   "description": "<p>The browser asks for a page and PHP sends back HTML. Decades of refinement have made this simple exchange fast and reliable.</p><p><a href=\"https://github.com/dirnbauer/desiderio/tree/main/ContentBlocks/ContentElements\">Content Blocks</a> defines the fields. <a href=\"https://github.com/dirnbauer/desiderio/tree/main/Resources/Private/Components\">Fluid components</a> turn their contents into pages. The demo request even comes with a ready-made form.</p><p>In our local test, StaticFileCache served 200× as many pages per second with ten connections. With one connection, it responded 300× faster.</p><p><a href=\"https://www.youtube.com/watch?v=oPZLPUtmROo&amp;t=2090s\">Theo on keeping internal tools simple with Rails (34:50)</a></p>",
-  "mp4": "home-434d2143.mp4",
+  "mp4": "home-424052a6.mp4",
   "poster": "home-poster-6981f4a8.webp",
-  "vtt": "home-24125de6.en.vtt",
-  "duration": 100.128,
+  "vtt": "home-424052a6.en.vtt",
+  "duration": 103.545,
   "width": 1920,
   "height": 1080,
   "fps": 30,
   "sound": true,
-  "alt": "Overview film, 100 seconds: TYPO3 Lab. For editors and developers. Narrated, with selectable captions.",
+  "alt": "Overview film, 104 seconds: TYPO3 Lab. For editors and developers. Narrated, with selectable captions.",
   "transcript": [
     {
       "at": "0:00",
@@ -26,62 +26,62 @@
     },
     {
       "at": "0:07",
-      "text": "We built this entire site with Desiderio content elements. Choose your theme here."
+      "text": "We built this entire site with Desiderio content elements. Switch themes and the colours, fonts and buttons change together. The content stays the same."
     },
     {
-      "at": "0:14",
+      "at": "0:17",
       "text": "Import a shadcn/ui component with Innesto to start a new content element."
     },
     {
-      "at": "0:19",
+      "at": "0:23",
       "text": "Thanks to Kanti for the Visual Editor. We added the Element Library."
     },
     {
-      "at": "0:26",
+      "at": "0:29",
       "text": "Easy Workspace keeps your edits private. Publish just the changes you approve."
     },
     {
-      "at": "0:32",
+      "at": "0:35",
       "text": "Browse records as cards, a compact list or a canvas of connections."
     },
     {
-      "at": "0:38",
+      "at": "0:42",
       "text": "Open a news story or blog post straight from its list."
     },
     {
-      "at": "0:44",
+      "at": "0:47",
       "text": "Solr suggests matches as you type. Then filter the results."
     },
     {
-      "at": "0:49",
+      "at": "0:52",
       "text": "Crop images right inside TYPO3."
     },
     {
-      "at": "0:54",
+      "at": "0:57",
       "text": "The demo request comes with its own form. For Powermail, Jev routes messages to the right team."
     },
     {
-      "at": "1:00",
+      "at": "1:04",
       "text": "With Agentation, point to the exact spot and leave a note."
     },
     {
-      "at": "1:06",
+      "at": "1:09",
       "text": "Content Blocks defines the fields. Fluid handles layouts. StaticFileCache serves more readers at once."
     },
     {
-      "at": "1:14",
+      "at": "1:18",
       "text": "We built skills for TYPO3. Find them in Skillflow to check keyboard navigation, improve search results or plan an upgrade."
     },
     {
-      "at": "1:23",
+      "at": "1:27",
       "text": "Astryx gives each section its own look."
     },
     {
-      "at": "1:28",
+      "at": "1:32",
       "text": "See how to import ten templates into TYPO3. Together they include 237 demo pages."
     },
     {
-      "at": "1:36",
+      "at": "1:40",
       "text": "Thank you to everyone who makes TYPO3 possible."
     }
   ],
@@ -92,6 +92,8 @@
     "cueLines": [
       0,
       0,
+      1,
+      1,
       1,
       1,
       2,
@@ -125,21 +127,21 @@
     ]
   },
   "bytes": {
-    "mp4": 8908705,
+    "mp4": 9081922,
     "poster": 93194,
-    "vtt": 2078,
+    "vtt": 2216,
     "captionTracks": {
-      "en": 2078,
-      "de": 2004,
-      "hu": 2081,
-      "zh": 1787
+      "en": 2216,
+      "de": 2104,
+      "hu": 2194,
+      "zh": 1867
     }
   },
   "generator": "packages/site_package/Build/Film/render-films.mjs",
   "captionTracks": {
-    "en": "home-24125de6.en.vtt",
-    "de": "home-24125de6.de.vtt",
-    "hu": "home-24125de6.hu.vtt",
-    "zh": "home-24125de6.zh.vtt"
+    "en": "home-424052a6.en.vtt",
+    "de": "home-424052a6.de.vtt",
+    "hu": "home-424052a6.hu.vtt",
+    "zh": "home-424052a6.zh.vtt"
   }
 }

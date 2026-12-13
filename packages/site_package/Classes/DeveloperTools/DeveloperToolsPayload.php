@@ -294,6 +294,28 @@ final class DeveloperToolsPayload
     }
 
     /**
+     * Add blocks to existing pages without managing the pages themselves.
+     *
+     * @param array<string, int> $pages
+     * @return array<string, mixed>
+     */
+    public function additionalContent(array $pages): array
+    {
+        $records = [];
+        foreach ($this->pages as $page) {
+            $pid = $pages[$page['key']];
+            foreach ($page['blocks'] as $block) {
+                foreach ($this->blockRecords($page['key'], $block) as $record) {
+                    $record['pid'] = $record['match']['pid'] = $pid;
+                    $records[] = $record;
+                }
+            }
+        }
+
+        return ['version' => 1, 'site' => 'desiderio', 'language' => 0, 'records' => $records];
+    }
+
+    /**
      * Each collection field with its item keys in order:
      * list of [parent table, parent key, field, child keys].
      *
@@ -580,11 +602,11 @@ final class DeveloperToolsPayload
 
         switch ($type) {
             case 'hero':
-                if (!isset($block['image'])) {
+                $dashboard = ($block['layout'] ?? '') === 'dashboard';
+                if (!$dashboard && !isset($block['image'])) {
                     $set += ['CType' => 'desiderio_headerpage', 'eyebrow' => $text('eyebrow'), 'header' => $text('header'), 'subheadline' => $text('text'), 'variant' => 'left'];
                     break;
                 }
-                $dashboard = ($block['layout'] ?? '') === 'dashboard';
                 $set += ['header' => $text('header'), 'subheadline' => $text('text')];
                 $set += $dashboard
                     ? ['CType' => 'desiderio_herosaas']
@@ -594,6 +616,11 @@ final class DeveloperToolsPayload
                 }
                 if (isset($block['link2'])) {
                     $set += ['secondary_button_link' => self::link((string)$block['link2']), 'secondary_button_text' => $text('link2_text')];
+                }
+                if (!isset($block['image'])) {
+                    // The linked model guides present their diagram in the hardware section.
+                    $files = ['illustration' => [], 'dashboard_image' => []];
+                    break;
                 }
                 $files = [($dashboard ? 'dashboard_image' : 'illustration') => [[
                     'source' => self::IMAGE_DIRECTORY . $block['image']['file'],
