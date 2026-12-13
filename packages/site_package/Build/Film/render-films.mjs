@@ -437,7 +437,8 @@ async function frames(pages, from, to, file, crf = 8, preset = 'veryfast') {
 }
 
 mkdirSync(OUT, { recursive: true });
-const browser = await chromium.launch();
+// Capture a complete frame after every seek, including layers outside the last scene.
+const browser = await chromium.launch({ args: ['--disable-gpu', '--disable-threaded-animation', '--run-all-compositor-stages-before-draw'] });
 const which = argument('film') ?? 'docx-editor';
 const ids = which === 'all' ? Object.keys(films) : [...new Set(which.split(','))];
 const workers = Number(argument('workers') ?? 4);
@@ -472,7 +473,7 @@ try {
     for (const id of process.argv.includes('--list') ? [] : ids) {
         const spec = films[id];
         if (!spec) throw new Error(`No film ${id}`);
-        const { page, duration } = await open(browser, id);
+        let { page, duration } = await open(browser, id);
         const timeline = await page.evaluate(() => window.TIMELINE);
         if (timeline.design && !argument('stills') && !argument('range')) {
             await review(browser, page, id, timeline);
@@ -481,6 +482,12 @@ try {
             if (REVIEW_ONLY) {
                 await page.close();
                 continue;
+            }
+            // Review finishes at the credits. Seeking that page back to frame zero can
+            // leave stale compositor tiles over the opening title in the encoded film.
+            if (!argument('remix')) {
+                await page.close();
+                ({ page } = await open(browser, id));
             }
             if (SILENT) {
                 // The silent picture cut for the planning thread: into the review folder, never into Fixtures.

@@ -91,3 +91,40 @@ body[data-page-layout="1"] .textmedia--media-above .d-lightbox[data-d-lightbox-s
     width: 100%;
     max-width: 100%;
 }
+
+/* Keep the lab wordmark legible beside all four mobile controls. */
+@media (max-width: 26.25rem) {
+    .desiderio-header .desiderio-header__inner { column-gap: .375rem; }
+    .desiderio-header .desiderio-header__logo { gap: .375rem; }
+    .desiderio-header .desiderio-header__actions { gap: .25rem; }
+    .desiderio-header .desiderio-header__lang-summary {
+        min-width: 2.5rem;
+        padding-inline: .125rem;
+        gap: .125rem;
+    }
+    .desiderio-header .desiderio-header__wordmark { font-size: clamp(1rem, 5vw, 1.125rem); }
+}
+
+@media (max-width: 20rem) {
+    .desiderio-header > .desiderio-container { padding-inline: .5rem; }
+    .desiderio-header .desiderio-header__actions { gap: 0; }
+    .desiderio-header .desiderio-header__brand-mark { width: 1.375rem; height: 1.375rem; }
+}
+
+@media (max-width: 17.5rem) {
+    .desiderio-header .desiderio-header__inner { display: flex; flex-wrap: wrap; row-gap: .25rem; }
+    .desiderio-header .desiderio-header__actions { margin-inline-start: auto; }
+}
+
+/* A query can stay open across page loads. Give it its own line. */
+@media (max-width: 32rem) {
+    .desiderio-header__inner:has(.desiderio-header__search:not(.desiderio-header__search--collapsed)) {
+        padding-block-end: 3.75rem;
+    }
+    .desiderio-header .desiderio-header__search:not(.desiderio-header__search--collapsed) {
+        position: absolute;
+        inset: auto 0 .75rem;
+        width: 100%;
+        transition: none;
+    }
+}

@@ -21,6 +21,15 @@ body[data-lab-level="overview"] #main-content {
     --lab-gap: var(--d-spacing-8);
 }
 
+/* Keep opening text readable during motion, including guides without a film.
+   The player handles its own transition, independent of the scroll position. */
+body[data-lab-level] #main-content {
+    & :is(.header-page, .header-section):first-of-type :is(.header-page__inner, .header-section__inner) > * {
+        animation-name: d-enter-media;
+    }
+    & .feature-video--default > .desiderio-container { animation: none; }
+}
+
 body[data-lab-level] #main-content:is(:has(.feature-video), :has(.hero--split), :has(.hero-saas), :has(.category-cards)) {
     & > .desiderio-container:has([data-slot="page-header"]) { max-width: var(--lab-measure); }
     & [data-slot="page-header"] {
@@ -32,6 +41,13 @@ body[data-lab-level] #main-content:is(:has(.feature-video), :has(.hero--split), 
         font-size: var(--lab-title);
         text-align: start;
         text-wrap: balance;
+    }
+    /* One heading group, even when TYPO3 emits the page title separately. */
+    &:has(.desiderio-corporate-template__content > .header-section:first-of-type) {
+        & .desiderio-page-title-container [data-slot="separator"] { display: none; }
+        & .header-section:first-of-type { padding-block-end: 0; }
+        & .header-section:first-of-type + a[id] + .feature-video::before,
+        & .header-section:first-of-type + a[id] + .feature-video::after { content: none; }
     }
     /* Pages with a separate h1 use the opening section as a deck. */
     &:has([data-slot="page-header"]) .desiderio-section.header-section:first-of-type {
@@ -142,5 +158,28 @@ body[data-lab-level] #main-content:is(:has(.feature-video), :has(.hero--split), 
     & .lab-transcript {
         padding-block: var(--d-spacing-3) var(--lab-space);
         & > .desiderio-container { max-width: var(--lab-measure); }
+    }
+}
+
+/* The count and introduction already describe the catalogue film. */
+body[data-lab-catalog] #main-content:has(.desiderio-corporate-template__content > .header-section:first-of-type) {
+    --lab-measure: 64rem;
+    & [data-slot="page-header"] h1 {
+        font-size: var(--d-text-sm);
+        font-weight: var(--d-weight-medium);
+        letter-spacing: .02em;
+        color: var(--d-muted-foreground);
+    }
+    & .header-section:first-of-type .header-section__eyebrow,
+    & .feature-video--default .feature-video__intro { display: none; }
+    & .header-section:first-of-type .header-section__inner { max-width: none; }
+    & .header-section:first-of-type .header-section__title {
+        font-size: var(--lab-title);
+        line-height: 1.1;
+        letter-spacing: -.035em;
+    }
+    & .header-section:first-of-type .header-section__subtitle { max-width: 62ch; }
+    & .feature-video--default > .desiderio-container:has(.feature-video__intro) {
+        grid-template-columns: minmax(0, 1fr);
     }
 }

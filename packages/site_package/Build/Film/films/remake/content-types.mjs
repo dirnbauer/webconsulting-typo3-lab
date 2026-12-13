@@ -50,9 +50,7 @@ export default Object.fromEntries([hubFilm({
     music: 'calm',
     maxSeconds: 60,
     opening: {
-        // The hub's first screen from under the site's header to the line under the headline; the window ends above the
-        // section divider. "Every element is finished and
-        // checked, …": 52 px (hub-top.png 0.02,0.61,0.76,0.04) x 0.711 = 37 px; the headline far larger.
+        // The catalogue heading and description, clear of the site navigation.
         picture: { image: `${SHOTS}hub-top.png`, crop: [0, 0.13, 1, 0.666], textPx: 52, focus: 'left', url: PAGE },
         say: { show: 'For TYPO3 editors and agencies: 244 finished content elements to build your pages from.', say: 'For typo three editors and agencies: two hundred and forty-four finished content elements to build your pages from.' },
     },
@@ -93,9 +91,8 @@ export default Object.fromEntries([hubFilm({
         {
             chapter: 'Free package',
             ask: 'What does it cost?',
-            // The page's closing banner. "244 elements, 15 theme presets and all integrations, under GPL-2.0. Paid plans":
-            // 47 px (hub-free.png 0.02,0.325,0.68,0.035) x 0.64 = 30.1 px; the headline is outlined.
-            answer: { image: `${SHOTS}hub-free.png`, crop: [0, 0.015, 1, 0.575], textPx: 47, focus: 'left', highlight: [0.02, 0.255, 0.635, 0.06], url: PAGE, label: { eyebrow: 'Content types', head: 'Free package' } },
+            // Keep the entire CTA in view and clear of captions, without adjacent sections.
+            answer: { image: `${SHOTS}hub-free.png`, crop: [0, 0.27, 1, 0.575], textPx: 47, focus: 'left', url: PAGE, label: { eyebrow: 'Content types', head: 'Free package' } },
             say: 'Nothing. All 244 elements are in the free package, and paid plans add support, not features.',
         },
     ],

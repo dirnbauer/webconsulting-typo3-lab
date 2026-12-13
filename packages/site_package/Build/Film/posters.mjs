@@ -4,9 +4,10 @@ import { mkdtempSync, rmSync, readdirSync, readFileSync, writeFileSync, unlinkSy
 import { join, dirname } from 'node:path';
 import { execFileSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
-import { chromium, FILM } from './lib/capture.mjs';
+import { argument, chromium, FILM } from './lib/capture.mjs';
 import { poster } from './lib/poster.mjs';
 
+const filter = argument('film')?.split(',');
 const root = join(FILM, '../../Resources/Private/Fixtures/Films');
 const browser = await chromium.launch();
 const temp = mkdtempSync(join(tmpdir(), 'film-posters-'));
@@ -19,7 +20,7 @@ try {
         if (film && id !== 'home') {
             // Hold on a readable result, away from cuts, terminal pauses and category titles.
             const moment = {
-                blog: .28, 'capex-one': .55, 'easy-workspace': .28, features: .55, ledger: .44,
+                blog: .28, 'capex-one': .55, 'content-types': .46, 'easy-workspace': .28, features: .55, ledger: .44,
                 'records-list': .81, 'skills-accessibility': .64, 'skills-code-migration': .44,
                 'skills-content-modelling': .64, 'skills-design-system': .44, 'skills-editor-experience': .64,
                 'skills-proven-site-upgrade': .74, 'skills-release-open-source': .81, 'skills-search-seo-agents': .28,
@@ -36,10 +37,11 @@ try {
         writeFileSync(png, await poster(page, id, title, portrait, frame));
         return execFileSync('cwebp', ['-quiet', '-q', '90', '-m', '6', png, '-o', '-']);
     }
-    writeFileSync(join(root, '../templates-film-poster.webp'), await encode('templates', 'Ten website templates for TYPO3'));
+    if (!filter || filter.includes('templates')) writeFileSync(join(root, '../templates-film-poster.webp'), await encode('templates', 'Ten website templates for TYPO3'));
     for (const file of readdirSync(root, { recursive: true }).filter(f => f.endsWith('/film.json'))) {
         const path = join(root, file);
         const film = JSON.parse(readFileSync(path, 'utf8'));
+        if (filter && !filter.includes(film.id)) continue;
         const bytes = await encode(film.id, film.header, film.width < film.height, film, dirname(path));
         const hash = createHash('sha256').update(bytes).digest('hex').slice(0, 8);
         const old = film.poster;

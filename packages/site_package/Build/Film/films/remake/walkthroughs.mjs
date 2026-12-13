@@ -52,7 +52,7 @@ const backend = (file, head) => screen('vendor/webconsulting/desiderio/Resources
 
 export default Object.fromEntries([
     tour('home', 'Desiderio in 100 seconds', 'For editors and developers.',
-        { show: 'Many sites, hundreds of pages, several languages? That’s why we use Desiderio.', say: 'Many sites, hundreds of pages, several languages? That’s why we use Deh sideh rio.' }, backend('feature-visual-editor-element-library-e630cce5'), [
+        { show: 'Many sites, hundreds of pages, several languages? That’s why we use Desiderio.', say: 'Many sites, hundreds of pages, several languages? That’s why we use Desiderio.' }, backend('feature-easy-workspace-languages-23de7971'), [
             [[
                 screen(capture('home-aurora'), 'ui.shadcn.com/create · Aurora'),
                 screen(capture('home-ember'), 'ui.shadcn.com/create · Ember'),
@@ -60,11 +60,11 @@ export default Object.fromEntries([
             ], 'Where does the design start?', 'ui.shadcn.com/create', { show: 'Style all 244 content elements at ui.shadcn.com/create.', say: 'Style all two hundred and forty four content elements with Shad C N, U I Create.' }],
             [screen(capture('home-blocks')), 'Need another content element?', 'Innesto · ui.shadcn.com/blocks', {
                 show: 'Import a shadcn/ui component with Innesto to start a new content element.',
-                say: 'Import a Shad C N component with In nesto to start a new content element.',
+                say: 'Import a Shad C N component with Innesto to start a new content element.',
             }],
             [backend('feature-visual-editor-element-library-e630cce5'), 'How do I add content?', 'Visual Editor Enhancements · Element Library', {
                 show: 'Thanks to Kanti for the Visual Editor. We added the Element Library.',
-                say: 'Thanks to Kahn tee for the Visual Editor. We added the Element Library.',
+                say: 'Thanks to Kanti for the Visual Editor. We added the Element Library.',
             }],
             [[
                 screen(shots('easy-workspace')[0].image, 'Easy Workspace · Save a draft'),

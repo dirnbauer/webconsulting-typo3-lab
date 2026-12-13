@@ -22,6 +22,10 @@ final class SectionLevel
         if (!$page instanceof PageInformation || !$site instanceof Site || $page->getId() === $site->getRootPageId()) {
             return '';
         }
+        // The catalogue has its own count headline and a film with the same title as the page.
+        if (rtrim((string)$page->getPageRecord()['slug'], '/') === '/content-types') {
+            return ' data-lab-level="overview" data-lab-catalog';
+        }
         // Use the page tree, since slugs such as /content-types/ omit their parent.
         if ((int)$page->getPageRecord()['pid'] === $site->getRootPageId()) {
             return ' data-lab-level="section"';

@@ -722,27 +722,33 @@ blocks:
   anchor: spark-step
   items:
   - title:
-      en: Install Ollama and run the model
-      de: Ollama installieren und das Modell starten
-      zh: 安装 Ollama 并运行模型
-      hu: Az Ollama telepítése és a modell indítása
+      en: Check for Ollama
+      de: Ollama prüfen
+      zh: 检查 Ollama
+      hu: Az Ollama ellenőrzése
     text:
       en: |-
-        <p>NVIDIA’s Ollama playbook for the Spark first checks whether Ollama is already there, then installs it with the same script as on Linux. Then <code>ollama run qwen4</code> as in step 3 above. The playbook also shows how to reach the Spark’s Ollama from your laptop through an SSH tunnel in NVIDIA Sync. With llama.cpp, Unsloth measured 62.8 tokens per second on a machine it calls “RTX Spark (128 GB)”; its guide does not say whether that is a DGX Spark.</p><pre><code>ollama --version
-        curl -fsSL https://ollama.com/install.sh | sh
-        ollama run qwen4</code></pre>
+        <p>Check whether Ollama is already installed on the Spark. If the command prints a version number, skip the installation.</p><pre><code>ollama --version</code></pre>
       de: |-
-        <p>NVIDIAs Ollama-Playbook für den Spark prüft zuerst, ob Ollama schon vorhanden ist, und installiert es dann mit demselben Skript wie unter Linux. Danach <code>ollama run qwen4</code> wie in Schritt 3 oben. Das Playbook zeigt auch, wie Sie Ollama auf dem Spark über einen SSH-Tunnel in NVIDIA Sync von Ihrem Laptop aus erreichen. Mit llama.cpp hat Unsloth 62,8 Tokens pro Sekunde auf einem Rechner gemessen, den es „RTX Spark (128 GB)“ nennt; seine Anleitung sagt nicht, ob das ein DGX Spark ist.</p><pre><code>ollama --version
-        curl -fsSL https://ollama.com/install.sh | sh
-        ollama run qwen4</code></pre>
+        <p>Prüfen Sie, ob Ollama auf dem Spark bereits installiert ist. Gibt der Befehl eine Versionsnummer aus, können Sie die Installation überspringen.</p><pre><code>ollama --version</code></pre>
       zh: |-
-        <p>NVIDIA 为 Spark 提供的 Ollama playbook 先检查是否已安装 Ollama，然后用与 Linux 相同的脚本安装。之后按上面第 3 步运行 <code>ollama run qwen4</code>。该 playbook 还介绍了如何通过 NVIDIA Sync 中的 SSH 隧道从笔记本访问 Spark 上的 Ollama。使用 llama.cpp 时，Unsloth 在一台它称为 “RTX Spark (128 GB)” 的机器上测得 62.8 token/秒；其指南没有说明这是否就是 DGX Spark。</p><pre><code>ollama --version
-        curl -fsSL https://ollama.com/install.sh | sh
-        ollama run qwen4</code></pre>
+        <p>检查 Spark 上是否已安装 Ollama。如果命令显示版本号，可以跳过安装。</p><pre><code>ollama --version</code></pre>
       hu: |-
-        <p>Az NVIDIA Sparkhoz készült Ollama-playbookja először ellenőrzi, hogy az Ollama telepítve van-e már, majd ugyanazzal a szkripttel telepíti, mint Linuxon. Ezután <code>ollama run qwen4</code>, mint a fenti 3. lépésben. A playbook azt is megmutatja, hogyan érheti el a Spark Ollamáját a laptopjáról az NVIDIA Sync SSH-alagútján át. llama.cpp-vel az Unsloth 62,8 token/s-ot mért egy gépen, amelyet „RTX Spark (128 GB)”-nak nevez; az útmutatója nem mondja meg, hogy ez DGX Spark-e.</p><pre><code>ollama --version
-        curl -fsSL https://ollama.com/install.sh | sh
-        ollama run qwen4</code></pre>
+        <p>Ellenőrizze, hogy az Ollama már telepítve van-e a Sparkon. Ha a parancs verziószámot ír ki, kihagyhatja a telepítést.</p><pre><code>ollama --version</code></pre>
+  - title:
+      en: Start Qwen4
+      de: Qwen4 starten
+      zh: 启动 Qwen4
+      hu: A Qwen4 indítása
+    text:
+      en: |-
+        <p>If Ollama is missing, install it with the Linux script in NVIDIA’s playbook.</p><pre><code>curl -fsSL https://ollama.com/install.sh | sh</code></pre><p>Start the model on the Spark.</p><pre><code>ollama run qwen4</code></pre><p>The playbook also shows how to reach Ollama from a laptop through an SSH tunnel in NVIDIA Sync. Unsloth measured 62.8 tokens per second with llama.cpp on a machine it calls “RTX Spark (128 GB)”. The guide does not say whether that was a DGX Spark.</p>
+      de: |-
+        <p>Falls Ollama fehlt, installieren Sie es mit dem Linux-Skript aus NVIDIAs Anleitung.</p><pre><code>curl -fsSL https://ollama.com/install.sh | sh</code></pre><p>Starten Sie das Modell auf dem Spark.</p><pre><code>ollama run qwen4</code></pre><p>Die Anleitung zeigt auch, wie Sie Ollama vom Laptop aus über einen SSH-Tunnel in NVIDIA Sync erreichen. Unsloth hat mit llama.cpp auf einem „RTX Spark (128 GB)“ 62,8 Tokens pro Sekunde gemessen. Ob das ein DGX Spark war, geht aus der Anleitung nicht hervor.</p>
+      zh: |-
+        <p>如果还没有安装 Ollama，请按 NVIDIA 指南使用 Linux 安装脚本。</p><pre><code>curl -fsSL https://ollama.com/install.sh | sh</code></pre><p>在 Spark 上启动模型。</p><pre><code>ollama run qwen4</code></pre><p>指南还介绍了如何通过 NVIDIA Sync 的 SSH 隧道从笔记本访问 Ollama。Unsloth 使用 llama.cpp 在一台称为“RTX Spark (128 GB)”的机器上测得每秒 62.8 个 token。指南没有说明这是否是 DGX Spark。</p>
+      hu: |-
+        <p>Ha az Ollama még nincs telepítve, futtassa az NVIDIA útmutatójában szereplő Linux-telepítőszkriptet.</p><pre><code>curl -fsSL https://ollama.com/install.sh | sh</code></pre><p>Indítsa el a modellt a Sparkon.</p><pre><code>ollama run qwen4</code></pre><p>Az útmutató azt is bemutatja, hogyan érheti el az Ollamát laptopról az NVIDIA Sync SSH-alagútján keresztül. Az Unsloth a llama.cpp segítségével 62,8 token/s sebességet mért egy „RTX Spark (128 GB)” nevű gépen. Az útmutatóból nem derül ki, hogy ez DGX Spark volt-e.</p>
 - id: use-intro
   type: section
   anchor: use

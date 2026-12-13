@@ -67,3 +67,24 @@ test("selecting a colour scheme restores focus to its disclosure", async ({ page
   await expect(switcher).not.toHaveAttribute("open");
   await expect(summary).toBeFocused();
 });
+
+test("the Desiderio wordmark fits with mobile search closed and open", async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 800 });
+  await page.goto("/", { waitUntil: "domcontentloaded" });
+  await page.evaluate(() => document.fonts.ready);
+  const header = page.locator(".desiderio-header");
+  const wordmark = header.locator(".desiderio-header__wordmark");
+  await expect(wordmark).toHaveText("Desiderio");
+  for (const expanded of [false, true]) {
+    if (expanded) {
+      await header.locator("[data-d-header-search-toggle]").click();
+      await expect(header.locator(".desiderio-header__search-input")).toBeVisible();
+    }
+    for (const width of [240, 280, 320, 350, 390, 420]) {
+      await page.setViewportSize({ width, height: 800 });
+      await expect(wordmark).toBeVisible();
+      await expect.poll(() => wordmark.evaluate(node => node.scrollWidth - node.clientWidth)).toBeLessThanOrEqual(1);
+      await expect.poll(() => header.evaluate(node => node.scrollWidth - innerWidth)).toBeLessThanOrEqual(1);
+    }
+  }
+});

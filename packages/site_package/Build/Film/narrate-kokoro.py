@@ -1,0 +1,75 @@
+"""Re-record an existing film to its cut, keeping captions and scene timings."""
+import argparse
+import json
+import os
+from pathlib import Path
+import subprocess
+from tempfile import TemporaryDirectory
+
+from kokoro_onnx import Kokoro
+import numpy as np
+import soundfile as sf
+
+# Kokoro uses the eSpeak stress convention (mark the stressed vowel).
+NAMES = {"Desiderio": "dezidˈɛɾjo", "Innesto": "innˈɛsto", "Kanti": "kˈanti"}
+
+
+def phonemes(tokenizer, text):
+    def british(value):
+        return tokenizer.phonemize(value, lang="en-gb")
+
+    result = british(text)
+    for name, pronunciation in NAMES.items():
+        if name in text:
+            original = british(name)
+            if original not in result:
+                raise ValueError(f"Check pronunciation for {name} in {result}")
+            result = result.replace(original, pronunciation)
+    return result
+
+
+def record(model, film, work):
+    manifest = Path(__file__).parent / "audio" / "remake" / film / "narration.json"
+    data = json.loads(manifest.read_text())
+    cache = Path(os.environ.get("FILM_CACHE", Path.home() / ".cache/lab-films"))
+    output = cache / "audio/remake" / film
+    output.mkdir(parents=True, exist_ok=True)
+    for line in data["lines"]:
+        text = line["say"]
+        ipa = phonemes(model.tokenizer, text)
+        limit = line.get("end", line["duration"])
+        target = min(limit, line["words"][-1]["end"] + 85 if line.get("words") else limit)
+        speed = 1.08 if film == "home" else 1.0
+        for attempt in range(2):
+            samples, rate = model.create(ipa, voice="bm_george", speed=speed, is_phonemes=True)
+            active = np.where(abs(samples) > 0.007)[0]
+            clip = samples[max(0, active[0] - 1400):active[-1] + 2400]
+            ratio = len(clip) / rate * 1000 / target
+            if abs(ratio - 1) < 0.08 or attempt:
+                break
+            speed = min(1.25, max(0.85, speed * ratio))
+        if not 0.70 < ratio < 1.35:
+            raise ValueError(f"Review pacing of {film} / {text}: {ratio}")
+        sf.write(work / "take.wav", clip, rate)
+        print(film, line["file"], round(ratio, 3), ipa, flush=True)
+        subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", work / "take.wav",
+                        "-af", f"atempo={ratio},apad,atrim=0:{line['duration']/1000}",
+                        "-ar", "44100", "-b:a", "160k", work / line["file"]], check=True)
+    for line in data["lines"]:
+        (work / line["file"]).replace(output / line["file"])
+    data["voice"] = "Kokoro bm_george"
+    data["delivery"] = {"language": "en-gb", "timing": "fit to original cues"}
+    manifest.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n")
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("models", type=Path)
+    parser.add_argument("films", nargs="+")
+    args = parser.parse_args()
+    if any(Path(film).name != film or film in ("", "..") for film in args.films):
+        parser.error("Pass film IDs without paths")
+    model = Kokoro(str(args.models / "kokoro-v1.0.onnx"), str(args.models / "voices-v1.0.bin"))
+    with TemporaryDirectory() as folder:
+        for film in args.films:
+            record(model, film, Path(folder))

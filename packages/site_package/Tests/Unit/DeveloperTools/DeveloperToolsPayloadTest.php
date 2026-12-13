@@ -46,6 +46,16 @@ final class DeveloperToolsPayloadTest extends TestCase
         self::assertSame([], self::section()->problems(dirname(__DIR__, 3) . '/Resources/Public/Images/DeveloperTools'));
     }
 
+    public function testASingleStepCannotBePublishedAsAHowToSection(): void
+    {
+        $pages = self::section()->pages();
+        $pages[0]['blocks'][] = ['type' => 'steps', 'id' => 'one-step', 'items' => [['title' => 'Only item']]];
+        self::assertContains(
+            'overview:one-step: How-to Steps needs at least two items.',
+            (new DeveloperToolsPayload($pages))->problems(),
+        );
+    }
+
     public function testTheSectionHasItsSevenPagesBelowOneOverview(): void
     {
         $pages = array_values(array_filter(self::records(), static fn (array $record): bool => $record['table'] === 'pages'));

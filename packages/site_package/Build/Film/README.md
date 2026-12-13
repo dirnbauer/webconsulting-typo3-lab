@@ -373,10 +373,18 @@ editor and page views to explain fields, layout and caching. The 237 demo
 pages are the standard pages of the ten Webcon Templates sites, including
 their home and error pages and excluding redirects.
 
-The English home takes use local Kokoro v1.0, voice bm_george, en-gb,
-speed 1.08 (kokoro-onnx 0.4.9). The measured take lengths drive the captions,
-with word positions estimated inside each take. Use the existing cached
-takes with the render and localization commands above.
+The home, Desiderio, Innesto, website tools and pricing films share the
+English Kokoro v1.0 voice bm_george. For an existing cut, use a Python
+environment with kokoro-onnx 0.4.9, soundfile and numpy. Run
+`python narrate-kokoro.py /path/to/models home desiderio innesto features how-we-earn`
+from this directory with kokoro-v1.0.onnx and voices-v1.0.bin in the model
+directory. The script applies a single pronunciation dictionary before
+synthesis and fits each take to the original cue. Keep the names in their
+normal spelling in the spec and subtitles. The existing word times describe
+the cut, not a new forced alignment. Render home with `--workers=1` and
+inspect the opening of the encoded MP4, including the title at 1.5 seconds,
+the language panel at 3.7 seconds and the library at 22 seconds.
+Use `node posters.mjs --film=content-types` to refresh a single poster.
 
 The cache example reports a local DDEV measurement on 13 December 2026.
 ApacheBench used 50 sequential requests with keep-alive and gzip, directly

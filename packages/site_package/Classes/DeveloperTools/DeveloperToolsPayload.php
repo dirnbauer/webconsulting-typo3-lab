@@ -212,6 +212,9 @@ final class DeveloperToolsPayload
                 if (!in_array($block['type'] ?? '', ['hero', 'section', 'text', 'video', 'xpost', 'code', 'table', 'cards', 'steps', 'stats', 'accordion', 'callout', 'highlight', 'sources'], true)) {
                     $problems[] = sprintf('%s:%s: unknown block type "%s".', $key, $id, (string)($block['type'] ?? ''));
                 }
+                if (($block['type'] ?? '') === 'steps' && count($block['items'] ?? []) < 2) {
+                    $problems[] = sprintf('%s:%s: How-to Steps needs at least two items.', $key, $id);
+                }
                 if (isset($block['image'])) {
                     $file = (string)($block['image']['file'] ?? '');
                     if ($imageDirectory !== null && !is_file(rtrim($imageDirectory, '/') . '/' . $file)) {
