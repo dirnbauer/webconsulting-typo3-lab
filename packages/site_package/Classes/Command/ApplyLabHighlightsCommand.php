@@ -125,7 +125,7 @@ final class ApplyLabHighlightsCommand extends Command
         $this->plan('pages', $root, $copy['page']);
         $db = $this->pool->getConnectionForTable('tt_content');
         foreach ([
-            'hero' => ['desiderio_hero', ['Ship TYPO3 client sites in days, not weeks', 'Your TYPO3 site starts with shadcn/ui Create']],
+            'hero' => ['desiderio_hero', ['Ship TYPO3 client sites in days, not weeks', 'Your TYPO3 site starts with shadcn/ui Create', 'TYPO3 the way we always wanted it']],
             'grid' => ['desiderio_featurecards', ['Six problems Desiderio solves', 'Six ways to work with content']],
             'closing' => ['desiderio_ctabanner', ['Build your next TYPO3 site with Desiderio']],
         ] as $key => [$type, $headers]) {
