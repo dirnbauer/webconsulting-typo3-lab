@@ -86,3 +86,7 @@ tt_content.stdWrap.append {
   }
 }
 [END]
+
+[site("identifier") == "desiderio"]
+tt_content.stdWrap.postUserFunc = Webconsulting\SitePackage\Media\ExternalMedia->defer
+[END]
