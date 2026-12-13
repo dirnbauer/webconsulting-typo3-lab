@@ -187,12 +187,18 @@ final class SeedFilmsCommand extends Command
         }
 
         // The templates package owns this video and its translations independently.
-        if ($this->postersOnly && ($only === [] || in_array('templates', $only, true))) {
+        if ($this->picturesOnly && ($only === [] || in_array('templates', $only, true))) {
             $page = $this->pageBySlug('/templates');
             $video = $page === null ? null : $this->byMarker($page, 'Seeded by webcon-templates:overview:seed (film). A reseed replaces it.');
             if ($video !== null) {
                 if ($this->syncPlayback) {
                     $this->syncAutoplay($video, false);
+                }
+                if (!$this->postersOnly) {
+                    $manifest = GeneralUtility::getFileAbsFileName('EXT:webcon_templates/Resources/Private/Fixtures/Overview/film/film.json');
+                    $templateFilm = json_decode((string)file_get_contents($manifest), true, 512, JSON_THROW_ON_ERROR);
+                    $mp4 = basename($this->text($templateFilm, 'mp4'));
+                    $this->refreshPictureReference($video, 'video_file', dirname($manifest) . '/' . $mp4, 'templates');
                 }
                 $this->refreshPictureReference($video, 'poster', self::FILMS . '/../templates-film-poster.webp', 'templates');
             }

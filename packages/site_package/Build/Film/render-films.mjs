@@ -15,6 +15,7 @@
  *                                                            # a spec module not in films/index.mjs
  *
  * Films in the design of 2026-12-05 (films/remake/, `format: 2`; README.md):
+ *   node render-films.mjs --remake --film=home --refresh-audio  # same picture, poster and caption tracks
  *   node render-films.mjs --remake --film=lab-overview --review        # checks, review stills, contact sheet
  *   node render-films.mjs --remake --film=lab-overview --silent        # + a silent picture cut, into the review folder
  *   node render-films.mjs --remake --film=skills-design-system --silent --skip-unanswered
@@ -58,7 +59,7 @@ import { CACHE, FILM, LAB, argument, chromium, internal } from './lib/capture.mj
 import { films as registry } from './films/index.mjs';
 import { remakes } from './films/remake/index.mjs';
 import { poster as renderPoster } from './lib/poster.mjs';
-import { header } from './lib/timeline.mjs';
+import { header, leadOf, tailOf, timeline as filmTimeline } from './lib/timeline.mjs';
 import { CLOSE, soundProblems, verdict } from './lib/design.mjs';
 import { mixDesign, trailingSilence } from './lib/sound.mjs';
 import { bedFile } from './lib/music.mjs';
@@ -66,6 +67,10 @@ import { captionCues, cueProblems, wrapCaption } from './lib/captions.mjs';
 import { pictureRefreshSource } from './lib/picture-refresh.mjs';
 import { audioArgs, audioBitrate, intermediateArgs, webArgs } from './lib/encode.mjs';
 
+const REFRESH_AUDIO = process.argv.includes('--refresh-audio');
+if (REFRESH_AUDIO && ['refresh-picture', 'check-picture', 'silent', 'review', 'range', 'stills', 'spec', 'query', 'remix', 'list'].some(name => argument(name) !== undefined)) {
+    throw new Error('--refresh-audio requires the complete, unchanged registered film');
+}
 const REFRESH_PICTURE = process.argv.includes('--refresh-picture') || process.argv.includes('--check-picture');
 /** The design of 2026-12-05: films from films/remake/ (same ids as the old films, which stay in films/index.mjs). */
 const REMAKE = process.argv.includes('--remake');
@@ -76,9 +81,9 @@ const films = REMAKE ? remakes : registry;
 if (REMAKE && REFRESH_PICTURE) throw new Error('--refresh-picture/--check-picture are for films already rendered; a remake renders whole');
 if (SKIP_UNANSWERED && !(SILENT || REVIEW_ONLY || process.argv.includes('--list'))) throw new Error('--skip-unanswered is for silent review cuts only (--silent or --review): a film that ships has an answer in every beat');
 /** Review stills, contact sheets and silent cuts: with the review notes, outside the public lab (lib/capture.mjs internal()). */
-const REVIEWS = (REMAKE ? internal('film/reviews') : null);
+const REVIEWS = (REMAKE && !REFRESH_AUDIO ? internal('film/reviews') : null);
 // Independent renders must never share intermediate frame parts.
-const OUT = REFRESH_PICTURE ? join(CACHE, 'out', `refresh-${process.pid}`) : join(CACHE, 'out');
+const OUT = REFRESH_PICTURE || REFRESH_AUDIO ? join(CACHE, 'out', `refresh-${process.pid}`) : join(CACHE, 'out');
 if (REFRESH_PICTURE && ['remix', 'range', 'stills', 'spec', 'query'].some((name) => argument(name) !== undefined)) {
     throw new Error('--refresh-picture/--check-picture require the complete, unchanged registered film');
 }
@@ -480,6 +485,33 @@ try {
             console.log(`${id}: keeping the recorded walkthrough`);
             continue;
         }
+        if (REFRESH_AUDIO) {
+            const target = join(TARGET, id);
+            const takes = JSON.parse(readFileSync(join(FILM, 'audio', spec.audio ?? id, 'narration.json'), 'utf8'));
+            // Match film.html's scene-to-film clock, including legacy title cards.
+            const scenes = filmTimeline(spec, takes);
+            const lead = leadOf(spec);
+            const cut = {
+                lead, content: scenes.duration, duration: lead + scenes.duration + tailOf(spec),
+                lines: scenes.lines.map(line => ({ ...line, at: line.at + lead })),
+            };
+            const current = pictureRefreshSource(target, spec, cut, captions(spec, cut.lines, cut.duration));
+            if (cut.lines.some(line => !line.measured || !existsSync(join(VOICE, spec.audio ?? id, line.file)))) {
+                throw new Error(id + ': missing or stale takes');
+            }
+            const picture = join(OUT, id + '.mp4');
+            await ffmpeg(['-i', join(target, current.mp4), '-map', '0:v:0', '-c:v', 'copy', '-an', picture]);
+            const sound = spec.format === 2 ? designScore(id, spec, picture, cut) : await score(id, spec, picture, cut);
+            if (!sound) throw new Error(id + ': no soundtrack');
+            const hash = createHash('sha256').update(readFileSync(picture)).digest('hex').slice(0, 8);
+            const mp4 = id + '-' + hash + '.mp4';
+            const updated = { ...current, mp4, bytes: { ...current.bytes, mp4: statSync(picture).size } };
+            renameSync(picture, join(target, mp4));
+            writeFileSync(manifestPath, JSON.stringify(updated, null, 2) + '\n');
+            if (current.mp4 !== mp4) unlinkSync(join(target, current.mp4));
+            console.log(id + ': ' + mp4);
+            continue;
+        }
         let { page, duration } = await open(browser, id);
         const timeline = await page.evaluate(() => window.TIMELINE);
         if (timeline.design && !argument('stills') && !argument('range')) {
@@ -585,5 +617,6 @@ try {
     } finally {
         await browser.close();
         server.close();
+        if (REFRESH_AUDIO) rmSync(OUT, { recursive: true, force: true });
     }
 }

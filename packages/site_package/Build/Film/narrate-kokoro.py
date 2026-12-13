@@ -2,6 +2,7 @@
 import argparse
 import json
 import os
+import re
 from pathlib import Path
 import subprocess
 from tempfile import TemporaryDirectory
@@ -14,11 +15,22 @@ import soundfile as sf
 NAMES = {"Desiderio": "dezidˈɛɾjo", "Innesto": "innˈɛsto", "Kanti": "kˈanti"}
 
 
+# "Teipo thrie": the German long o, followed by English three. Keep the
+# spelling in captions, spoken overrides, package names and URLs intact.
+TYPO3 = re.compile(r"typo(?:3| three)", re.IGNORECASE)
+TYPO3_IPA = "tˈaɪpoː θɹˈiː"
+
+
 def phonemes(tokenizer, text):
     def british(value):
         return tokenizer.phonemize(value, lang="en-gb")
 
-    result = british(text)
+    def fragment(value):
+        if not value.strip():
+            return " " if value else ""
+        return (" " if value[0].isspace() else "") + british(value) + (" " if value[-1].isspace() else "")
+
+    result = TYPO3_IPA.join(fragment(part) for part in TYPO3.split(text))
     for name, pronunciation in NAMES.items():
         if name in text:
             original = british(name)
@@ -29,10 +41,13 @@ def phonemes(tokenizer, text):
 
 
 def record(model, film, work):
-    manifest = Path(__file__).parent / "audio" / "remake" / film / "narration.json"
+    key = Path("remake") / film
+    if not (Path(__file__).parent / "audio" / key).is_dir():
+        key = Path(film)
+    manifest = Path(__file__).parent / "audio" / key / "narration.json"
     data = json.loads(manifest.read_text())
     cache = Path(os.environ.get("FILM_CACHE", Path.home() / ".cache/lab-films"))
-    output = cache / "audio/remake" / film
+    output = cache / "audio" / key
     output.mkdir(parents=True, exist_ok=True)
     for line in data["lines"]:
         text = line["say"]
@@ -58,7 +73,7 @@ def record(model, film, work):
     for line in data["lines"]:
         (work / line["file"]).replace(output / line["file"])
     data["voice"] = "Kokoro bm_george"
-    data["delivery"] = {"language": "en-gb", "timing": "fit to original cues"}
+    data["delivery"] = {"language": "en-gb", "timing": "fit to original cues", "TYPO3": TYPO3_IPA}
     manifest.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n")
 
 

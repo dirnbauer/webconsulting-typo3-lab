@@ -373,8 +373,17 @@ editor and page views to explain fields, layout and caching. The 237 demo
 pages are the standard pages of the ten Webcon Templates sites, including
 their home and error pages and excluding redirects.
 
-The home, Desiderio, Innesto, website tools and pricing films share the
-English Kokoro v1.0 voice bm_george. For an existing cut, use a Python
+The home film and the tours that mention TYPO3 use the English Kokoro v1.0 voice
+bm_george. The phoneme override in `narrate-kokoro.py` reads both TYPO3 and the legacy
+spoken form “typo three” with a long German o and English three. The captions keep
+the product name. To refresh the voice of an unchanged cut, generate its takes and
+run `node render-films.mjs --remake --refresh-audio --film=home`. The command checks
+the timing, transcript and English cues before replacing the soundtrack. It preserves
+the poster, video stream and caption tracks. Omit `--remake` for the older films with
+opening and closing cards. Keep separately recorded walkthroughs on their own edit
+timeline.
+
+For an existing cut, use a Python
 environment with kokoro-onnx 0.4.9, soundfile and numpy. Run
 `python narrate-kokoro.py /path/to/models home desiderio innesto features how-we-earn`
 from this directory with kokoro-v1.0.onnx and voices-v1.0.bin in the model
