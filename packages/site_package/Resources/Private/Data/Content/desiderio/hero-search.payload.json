@@ -1,0 +1,64 @@
+{
+    "version": 1,
+    "site": "desiderio",
+    "root": 505,
+    "language": 0,
+    "languageCode": "en",
+    "records": [
+        {
+            "table": "hero_search_category_filters",
+            "uid": 1653,
+            "expect": {
+                "label": "Heroes",
+                "link": ""
+            },
+            "set": {
+                "link": "t3://page?uid=669#c242620"
+            }
+        },
+        {
+            "table": "hero_search_category_filters",
+            "uid": 1654,
+            "expect": {
+                "label": "Features",
+                "link": ""
+            },
+            "set": {
+                "link": "t3://page?uid=667"
+            }
+        },
+        {
+            "table": "hero_search_category_filters",
+            "uid": 1655,
+            "expect": {
+                "label": "Pricing",
+                "link": ""
+            },
+            "set": {
+                "link": "t3://page?uid=671"
+            }
+        },
+        {
+            "table": "hero_search_category_filters",
+            "uid": 1656,
+            "expect": {
+                "label": "Data & dashboards",
+                "link": ""
+            },
+            "set": {
+                "link": "t3://page?uid=666"
+            }
+        },
+        {
+            "table": "hero_search_category_filters",
+            "uid": 1657,
+            "expect": {
+                "label": "Footers",
+                "link": ""
+            },
+            "set": {
+                "link": "t3://page?uid=668"
+            }
+        }
+    ]
+}
