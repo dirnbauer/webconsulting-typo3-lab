@@ -126,40 +126,40 @@ blocks:
   - id: install-deb
     type: code
     header:
-      en: 'Linux: Debian or Ubuntu, after downloading the .deb from the releases page'
-      de: 'Linux: Debian oder Ubuntu, nach dem Download der .deb von der Release-Seite'
-      zh: Linux：Debian 或 Ubuntu，先从发布页下载 .deb
-      hu: 'Linux: Debian vagy Ubuntu, a .deb letöltése után a kiadási oldalról'
+      en: 'Linux: Debian or Ubuntu (.deb package)'
+      de: 'Linux: Debian oder Ubuntu (.deb-Paket)'
+      zh: Linux：Debian 或 Ubuntu（.deb 包）
+      hu: 'Linux: Debian vagy Ubuntu (.deb csomag)'
     language: Bash
     code: sudo apt install ./T3-Code-*.deb
   - id: install-cli
     type: code
     header:
-      en: 'Command line only, macOS or Linux: installs the t3 command, which starts the server and opens the web app'
-      de: 'Nur Kommandozeile, macOS oder Linux: installiert den Befehl t3, der den Server startet und die Web-App öffnet'
-      zh: 仅命令行（macOS 或 Linux）：安装 t3 命令，用它启动服务器并打开网页应用
-      hu: 'Csak parancssor, macOS vagy Linux: telepíti a t3 parancsot, amely elindítja a szervert és megnyitja a webes alkalmazást'
+      en: 'CLI install on macOS or Linux'
+      de: 'CLI-Installation auf macOS oder Linux'
+      zh: 命令行安装（macOS 或 Linux）
+      hu: 'Parancssori telepítés macOS-en vagy Linuxon'
     language: Bash
     code: curl -fsSL https://t3.codes/install.sh | sh
   - id: install-notes
     type: text
     html:
-      en: <p>On Windows the command-line install is irm https://t3.codes/install.ps1 | iex in PowerShell. Arch Linux users install t3code-bin from the AUR, and an AppImage is on the releases page. There is no standalone t3 command for Intel Macs; use the desktop app there. Under Windows, T3 Code can also run agents and projects inside a WSL distribution.</p>
-      de: <p>Unter Windows lautet die Kommandozeilen-Installation irm https://t3.codes/install.ps1 | iex in der PowerShell. Unter Arch Linux installieren Sie t3code-bin aus dem AUR, und ein AppImage liegt auf der Release-Seite. Für Intel-Macs gibt es keinen eigenständigen t3-Befehl; nutzen Sie dort die Desktop-App. Unter Windows kann T3 Code Agenten und Projekte auch in einer WSL-Distribution ausführen.</p>
-      zh: <p>在 Windows 上，命令行安装方式是在 PowerShell 中执行 irm https://t3.codes/install.ps1 | iex。Arch Linux 用户可从 AUR 安装 t3code-bin，发布页上也有 AppImage。Intel Mac 没有独立的 t3 命令，请使用桌面应用。在 Windows 上，T3 Code 也可以在 WSL 发行版中运行智能体和项目。</p>
-      hu: '<p>Windowson a parancssori telepítés a PowerShellben: irm https://t3.codes/install.ps1 | iex. Arch Linuxon a t3code-bin csomagot telepítheti az AUR-ból, AppImage pedig a kiadási oldalon található. Intel Macekre nincs önálló t3 parancs; ott az asztali alkalmazást használja. Windowson a T3 Code egy WSL-disztribúcióban is futtathat ágenseket és projekteket.</p>'
+      en: <p>The CLI installs the <code>t3</code> command, which starts the server and opens the web app. On Windows, run <code>irm https://t3.codes/install.ps1 | iex</code> in PowerShell. Arch Linux users install <code>t3code-bin</code> from the AUR, and an AppImage sits on the releases page. Intel Macs use the desktop app because there is no standalone <code>t3</code> command. On Windows, T3 Code also runs inside WSL.</p>
+      de: <p>Die CLI installiert den Befehl <code>t3</code>, der den Server startet und die Web-App öffnet. Unter Windows führen Sie <code>irm https://t3.codes/install.ps1 | iex</code> in der PowerShell aus. Arch-Linux-Nutzer installieren <code>t3code-bin</code> aus dem AUR; ein AppImage liegt auf der Release-Seite. Für Intel-Macs nutzen Sie die Desktop-App, da kein eigenständiger <code>t3</code>-Befehl existiert. Unter Windows läuft T3 Code auch in WSL.</p>
+      zh: <p>命令行方式会安装 <code>t3</code> 命令，用于启动服务器并打开网页应用。在 Windows 上，请在 PowerShell 中运行 <code>irm https://t3.codes/install.ps1 | iex</code>。Arch Linux 用户可从 AUR 安装 <code>t3code-bin</code>，发布页也提供 AppImage。Intel Mac 没有独立的 <code>t3</code> 命令，请使用桌面应用。在 Windows 上，T3 Code 也可在 WSL 中运行。</p>
+      hu: <p>A parancssori telepítő a <code>t3</code> parancsot adja hozzá, amely elindítja a szervert és megnyitja a webes alkalmazást. Windowson futtassa a <code>irm https://t3.codes/install.ps1 | iex</code> parancsot PowerShellben. Arch Linuxon a <code>t3code-bin</code> telepíthető az AUR-ból, a kiadási oldalon pedig AppImage is van. Intel Macen használja az asztali alkalmazást, mert nincs önálló <code>t3</code> parancs. Windowson a T3 Code WSL-ben is fut.</p>
   - id: use-steps
     type: steps
     header:
       en: Work on a TYPO3 project with it
       de: Damit an einem TYPO3-Projekt arbeiten
       zh: 用它开发 TYPO3 项目
-      hu: TYPO3-projekten dolgozni vele
+      hu: Munka egy TYPO3-projekten
     text:
-      en: '<p>An example from this lab: a change to an extension’s TCA and a fix in a Fluid template, done by two agents at the same time.</p>'
-      de: '<p>Ein Beispiel aus diesem Labor: eine Änderung am TCA einer Extension und eine Korrektur in einem Fluid-Template, von zwei Agenten gleichzeitig erledigt.</p>'
-      zh: <p>本实验室中的一个例子：两个智能体同时处理一个扩展的 TCA 修改和一个 Fluid 模板修复。</p>
-      hu: '<p>Egy példa ebből a laborból: egy bővítmény TCA-jának módosítása és egy Fluid-sablon javítása, két ágens egyszerre végzi.</p>'
+      en: '<p>Example from this lab: two agents work at once on one extension’s TCA and a Fluid template fix.</p>'
+      de: '<p>Beispiel aus diesem Labor: Zwei Agenten bearbeiten gleichzeitig das TCA einer Extension und ein Fluid-Template.</p>'
+      zh: <p>本实验室示例：两个智能体同时处理一个扩展的 TCA 修改和一个 Fluid 模板修复。</p>
+      hu: '<p>Példa ebből a laborból: két ágens egyszerre dolgozik egy bővítmény TCA-ján és egy Fluid-sablon javításán.</p>'
     items:
       - title:
           en: Add the project
@@ -172,25 +172,25 @@ blocks:
           zh: <p>把仓库目录拖到桌面应用的侧边栏，或在终端中运行 t3 app ../my-project。</p>
           hu: '<p>Húzza a tároló mappáját az asztali alkalmazás oldalsávjára, vagy futtassa a terminálban: t3 app ../my-project.</p>'
       - title:
-          en: One thread per task, each in its own worktree
-          de: Ein Thread pro Aufgabe, jeder in seinem eigenen Worktree
-          zh: 每个任务一个会话，各自使用独立的 worktree
-          hu: Feladatonként egy szál, mindegyik saját worktree-ben
+          en: One thread per task and worktree
+          de: Ein Thread und Worktree pro Aufgabe
+          zh: 每个任务一个会话和独立 worktree
+          hu: Feladatonként egy szál és worktree
         text:
-          en: <p>Start one thread for the TCA change and one for the template fix. With a worktree per thread, both agents edit their own copy of the repository and never overwrite each other’s files. You can change the model in the middle of a thread.</p>
-          de: <p>Starten Sie einen Thread für die TCA-Änderung und einen für die Template-Korrektur. Mit einem Worktree pro Thread bearbeitet jeder Agent seine eigene Kopie des Repositorys, und keiner überschreibt die Dateien des anderen. Das Modell können Sie mitten im Thread wechseln.</p>
-          zh: <p>为 TCA 修改开一个会话，为模板修复再开一个。每个会话一个 worktree，两个智能体各自编辑仓库的独立副本，不会互相覆盖文件。会话进行中也可以切换模型。</p>
-          hu: <p>Indítson egy szálat a TCA-módosításhoz és egyet a sablonjavításhoz. Szálanként saját worktree-vel mindkét ágens a tároló saját másolatát szerkeszti, és nem írják felül egymás fájljait. A modellt a szál közben is cserélheti.</p>
+          en: <p>Start one thread for the TCA change and one for the template fix. Each thread uses its own worktree, so agents never overwrite each other’s files. You can switch models mid-thread.</p>
+          de: <p>Starten Sie einen Thread für die TCA-Änderung und einen für das Template. Dank eigenem Worktree pro Thread überschreibt kein Agent fremde Dateien. Das Modell wechseln Sie mitten im Thread.</p>
+          zh: <p>为 TCA 修改开一个会话，为模板修复再开一个。每个会话使用独立 worktree，智能体不会互相覆盖文件。会话进行中也可以切换模型。</p>
+          hu: <p>Indítson egy szálat a TCA-módosításhoz és egyet a sablonjavításhoz. A szálankénti saját worktree megakadályozza, hogy az ágensek felülírják egymás fájljait. A modellt a szál közben is cserélheti.</p>
       - title:
           en: Choose how much the agent may do alone
           de: Festlegen, wie viel der Agent allein darf
           zh: 设定智能体可以自行执行多少操作
           hu: Döntse el, mennyit tehet az ágens egyedül
         text:
-          en: '<p>Each thread has a permission mode: Supervised asks before commands and file changes, Auto-accept edits approves edits only, Auto lets the provider’s own review decide, and Full access, the default for new threads, asks nothing. Use Supervised for threads that may run commands against the database, such as a reseed in DDEV.</p>'
-          de: '<p>Jeder Thread hat einen Berechtigungsmodus: Supervised fragt vor Befehlen und Dateiänderungen, Auto-accept edits gibt nur Bearbeitungen frei, Auto überlässt die Entscheidung der Prüfung des Anbieters, und Full access, die Voreinstellung für neue Threads, fragt nichts. Nutzen Sie Supervised für Threads, die Befehle gegen die Datenbank ausführen könnten, etwa einen Reseed in DDEV.</p>'
-          zh: <p>每个会话都有权限模式：Supervised 在执行命令和修改文件前都会询问；Auto-accept edits 只自动批准编辑；Auto 交由提供方自己的审查判断；Full access 是新会话的默认值，不做任何询问。可能对数据库执行命令的会话（例如在 DDEV 中重新填充数据）请使用 Supervised。</p>
-          hu: '<p>Minden szálnak van jogosultsági módja: a Supervised parancsok és fájlmódosítások előtt kérdez, az Auto-accept edits csak a szerkesztéseket hagyja jóvá, az Auto a szolgáltató saját ellenőrzésére bízza a döntést, a Full access pedig, az új szálak alapértéke, semmit sem kérdez. Használja a Supervised módot azoknál a szálaknál, amelyek az adatbázison futtathatnak parancsot, például egy újratöltést DDEV-ben.</p>'
+          en: '<p>Each thread sets a permission mode. Supervised asks before commands and file changes; Auto-accept edits approves edits only. Auto delegates to the provider’s review, while Full access (the default) asks nothing. Use Supervised for threads that may run database commands such as a DDEV reseed.</p>'
+          de: '<p>Jeder Thread nutzt einen Berechtigungsmodus. Supervised fragt vor Befehlen und Dateiänderungen, Auto-accept edits erlaubt nur Bearbeitungen. Auto überlässt die Entscheidung dem Anbieter, Full access (Standard) fragt nicht. Wählen Sie Supervised für Threads, die Datenbankbefehle wie einen DDEV-Reseed ausführen können.</p>'
+          zh: <p>每个会话都可设置权限模式。Supervised 在执行命令和修改文件前询问；Auto-accept edits 仅自动批准文件编辑。Auto 交由模型提供方判断，Full access（默认）则不询问。涉及数据库命令（如 DDEV 重新填充）的会话请使用 Supervised。</p>
+          hu: '<p>Minden szálhoz választható jogosultsági mód. A Supervised parancsok és fájlmódosítások előtt kérdez, az Auto-accept edits csak a szerkesztéseket hagyja jóvá. Az Auto a szolgáltató ellenőrzésére bízza a döntést, a Full access (alapértelmezés) nem kérdez. Adatbázis-parancsot (például DDEV-újratöltést) futtató szálakhoz válassza a Supervised módot.</p>'
       - title:
           en: Review the diff, then commit
           de: Diff prüfen, dann committen
@@ -222,7 +222,7 @@ blocks:
         text:
           en: <p>T3 Code drives the agents you are signed in to and sells no tokens. An agency keeps its existing Claude or Codex plan and its cost control; T3 Code adds no second bill per request.</p>
           de: <p>T3 Code steuert die Agenten, bei denen Sie angemeldet sind, und verkauft keine Tokens. Eine Agentur behält ihren bestehenden Claude- oder Codex-Plan und ihre Kostenkontrolle; T3 Code bringt keine zweite Rechnung pro Anfrage.</p>
-          zh: <p>T3 Code 使用您已登录的智能体，不出售 token。代理公司可以继续使用现有的 Claude 或 Codex 套餐并保持成本控制，T3 Code 不会按请求另外收费。</p>
+          zh: <p>T3 Code 使用您已登录的智能体，不出售 token。开发机构可以继续使用现有的 Claude 或 Codex 套餐并保持成本控制，T3 Code 不会按请求另外收费。</p>
           hu: <p>A T3 Code azokat az ágenseket vezérli, amelyekbe bejelentkezett, és nem árul tokeneket. Egy ügynökség megtartja meglévő Claude- vagy Codex-csomagját és költségkontrollját; a T3 Code nem hoz második számlát kérésenként.</p>
       - icon: users
         title:
@@ -242,10 +242,10 @@ blocks:
           zh: 每个会话一个 worktree
           hu: Szálanként egy worktree
         text:
-          en: '<p>Parallel work on one extension stays apart: the Extbase controller fix and the Fluid template change each come with their own diff, branch and pull request.</p>'
-          de: '<p>Parallele Arbeit an einer Extension bleibt getrennt: Die Korrektur im Extbase-Controller und die Änderung am Fluid-Template kommen jeweils mit eigenem Diff, Branch und Pull Request.</p>'
-          zh: <p>对同一扩展的并行工作互不干扰：Extbase 控制器的修复和 Fluid 模板的修改各有自己的 diff、分支和 pull request。</p>
-          hu: '<p>Az egy bővítményen végzett párhuzamos munka elkülönül: az Extbase-vezérlő javítása és a Fluid-sablon módosítása saját diffel, ágal és pull requesttel érkezik.</p>'
+          en: '<p>Parallel work on one extension stays isolated. The Extbase controller fix and the Fluid template change each get their own diff, branch and pull request.</p>'
+          de: '<p>Parallele Arbeit an einer Extension bleibt sauber getrennt. Die Korrektur im Extbase-Controller und die Änderung am Fluid-Template erhalten jeweils eigenen Diff, Branch und Pull Request.</p>'
+          zh: <p>对同一扩展的并行工作互不干扰。Extbase 控制器的修复和 Fluid 模板的修改各有自己的 diff、分支和 pull request。</p>
+          hu: '<p>Az egy bővítményen végzett párhuzamos munka elkülönül. Az Extbase-vezérlő javítása és a Fluid-sablon módosítása saját diff-fel, ággal és pull requesttel készül el.</p>'
       - icon: monitor
         title:
           en: Same threads on desktop, web and phone
@@ -253,10 +253,10 @@ blocks:
           zh: 桌面、网页和手机共享同一批会话
           hu: Ugyanazok a szálak asztalon, weben és telefonon
         text:
-          en: <p>Start a long task at your desk, such as a content check across all four languages of a site, and approve its next command from your phone when it asks.</p>
-          de: <p>Starten Sie eine lange Aufgabe am Schreibtisch, etwa eine Inhaltsprüfung über alle vier Sprachen einer Website, und geben Sie den nächsten Befehl vom Handy frei, wenn der Agent fragt.</p>
-          zh: <p>在办公桌前启动一个耗时任务，例如检查网站全部四种语言的内容，等智能体请求时再在手机上批准下一条命令。</p>
-          hu: <p>Indítson el egy hosszú feladatot az asztalánál, például egy webhely mind a négy nyelvére kiterjedő tartalomellenőrzést, és hagyja jóvá a következő parancsot a telefonjáról, amikor az ágens kérdez.</p>
+          en: <p>Start a long task at your desk, such as checking copy across all four languages. Approve the next command from your phone when the agent asks.</p>
+          de: <p>Starten Sie eine längere Aufgabe am Schreibtisch, etwa eine Inhaltsprüfung in allen vier Sprachen. Den nächsten Befehl geben Sie bei Bedarf vom Handy frei.</p>
+          zh: <p>在办公桌前启动耗时任务，例如检查网站全部四种语言的内容。智能体需要授权时，在手机上即可批准下一条命令。</p>
+          hu: <p>Indítson hosszabb feladatot az asztalánál, például négynyelvű tartalomellenőrzést. Amikor az ágens jóváhagyást kér, telefonról engedélyezheti a következő parancsot.</p>
       - icon: server
         title:
           en: Agents on another machine
@@ -379,17 +379,17 @@ blocks:
           zh: 要求新设备经过批准
           hu: Követeljen jóváhagyást az új eszközökhöz
         text:
-          en: <p>By default every device signed in to the account can connect. Turn on Require approval for new devices on the host; a new device then shows a short code, valid for 10 minutes, that you approve from a device you already trust.</p>
-          de: <p>Standardmäßig kann sich jedes am Konto angemeldete Gerät verbinden. Schalten Sie auf dem Host Require approval for new devices ein; ein neues Gerät zeigt dann einen kurzen Code, 10 Minuten gültig, den Sie von einem bereits vertrauten Gerät freigeben.</p>
-          zh: <p>默认情况下，所有登录该账户的设备都能连接。请在主机上开启 Require approval for new devices；之后新设备会显示一个有效期 10 分钟的短代码，需要您在已信任的设备上批准。</p>
-          hu: <p>Alapértelmezés szerint a fiókba bejelentkezett minden eszköz csatlakozhat. Kapcsolja be a gazdagépen a Require approval for new devices opciót; ekkor az új eszköz egy 10 percig érvényes rövid kódot mutat, amelyet egy már megbízható eszközről hagy jóvá.</p>
+          en: <p>By default, every device signed in to your account can connect. Turn on Require approval for new devices on the host. New devices then show a 10-minute code that you approve from a trusted device.</p>
+          de: <p>Standardmäßig darf sich jedes angemeldete Gerät verbinden. Aktivieren Sie auf dem Host Require approval for new devices. Neue Geräte zeigen dann einen zehn Minuten gültigen Code für die Freigabe auf einem vertrauten Gerät.</p>
+          zh: <p>默认情况下，所有登录该账户的设备都能连接。请在主机上开启 Require approval for new devices。之后新设备会显示一个有效期 10 分钟的短代码，需在已信任设备上批准。</p>
+          hu: <p>Alapértelmezés szerint a fiókba bejelentkezett minden eszköz csatlakozhat. Kapcsolja be a gazdagépen a Require approval for new devices opciót. Ekkor az új eszköz 10 percig érvényes kódot mutat, amelyet egy megbízható eszközről hagyhat jóvá.</p>
   - id: phone-lan
     type: code
     header:
-      en: 'Over your own network: pair from a command-line host (QR code or pairing link)'
-      de: 'Über das eigene Netz: von einem Kommandozeilen-Host koppeln (QR-Code oder Kopplungslink)'
-      zh: 通过自己的网络：从命令行主机配对（二维码或配对链接）
-      hu: 'A saját hálózaton: párosítás egy parancssoros gazdagépről (QR-kód vagy párosító link)'
+      en: 'Local network: pair via QR code or link'
+      de: 'Lokales Netz: per QR-Code oder Link koppeln'
+      zh: 局域网配对：二维码或配对链接
+      hu: 'Helyi hálózaton: párosítás QR-kóddal vagy linkkel'
     language: Bash
     code: |-
       t3 up --lan
@@ -398,10 +398,10 @@ blocks:
     type: callout
     variant: warning
     html:
-      en: '<p><strong>Limits, from the documentation.</strong> Closing the last window of the desktop app stops its local server; for access while you are away, install the background service (t3 service install). A free T3 Connect account links up to three host machines; phones and browsers do not count. Paired devices that stay unused for 30 days must pair again. Treat pairing links and codes like passwords: never paste them into logs or screenshots. The hosted web app needs an HTTPS route, so on a plain LAN pair from the desktop or phone app instead.</p>'
-      de: '<p><strong>Grenzen laut Dokumentation.</strong> Wenn Sie das letzte Fenster der Desktop-App schließen, stoppt ihr lokaler Server; für Zugriff, während Sie unterwegs sind, installieren Sie den Hintergrunddienst (t3 service install). Ein kostenloses T3-Connect-Konto verbindet bis zu drei Host-Rechner; Handys und Browser zählen nicht. Gekoppelte Geräte, die 30 Tage ungenutzt bleiben, müssen neu gekoppelt werden. Behandeln Sie Kopplungslinks und Codes wie Passwörter: Fügen Sie sie nie in Logs oder Screenshots ein. Die gehostete Web-App braucht eine HTTPS-Verbindung; im einfachen LAN koppeln Sie deshalb über die Desktop- oder Handy-App.</p>'
-      zh: '<p><strong>文档中说明的限制。</strong>关闭桌面应用的最后一个窗口会停止其本地服务器；如需在外出时访问，请安装后台服务（t3 service install）。免费 T3 Connect 账户最多关联三台主机，手机和浏览器不计入。配对设备 30 天未使用后需要重新配对。请像对待密码一样对待配对链接和代码，不要把它们放进日志或截图。托管的网页应用需要 HTTPS 线路，因此在普通局域网中请改用桌面或手机应用进行配对。</p>'
-      hu: '<p><strong>Korlátok a dokumentáció szerint.</strong> Az asztali alkalmazás utolsó ablakának bezárása leállítja a helyi szerverét; ha távollétében is hozzá szeretne férni, telepítse a háttérszolgáltatást (t3 service install). Egy ingyenes T3 Connect-fiók legfeljebb három gazdagépet kapcsol össze; a telefonok és a böngészők nem számítanak bele. A 30 napig nem használt párosított eszközöket újra párosítani kell. A párosító linkeket és kódokat kezelje jelszóként: soha ne tegye őket naplókba vagy képernyőképekre. A hosztolt webes alkalmazáshoz HTTPS-útvonal kell, ezért egyszerű helyi hálózaton az asztali vagy a telefonos alkalmazásból párosítson.</p>'
+      en: '<p><strong>Limits, from the documentation.</strong> Closing the last desktop window stops the local server. For remote access while away, install the background service (t3 service install). A free T3 Connect account links up to three hosts; phones and browsers do not count. Devices idle for 30 days must pair again. Treat pairing links and codes like passwords and keep them out of logs or screenshots. The hosted web app needs HTTPS, so on a plain LAN pair through the desktop or phone app.</p>'
+      de: '<p><strong>Grenzen laut Dokumentation.</strong> Das Schließen des letzten Desktop-Fensters stoppt den lokalen Server. Für mobilen Zugriff installieren Sie den Hintergrunddienst (t3 service install). Ein kostenloses T3-Connect-Konto verbindet bis zu drei Hosts; Handys und Browser zählen nicht. Geräte, die 30 Tage inaktiv sind, müssen neu gekoppelt werden. Behandeln Sie Kopplungslinks und Codes wie Passwörter und halten Sie sie aus Logs und Screenshots fern. Die gehostete Web-App braucht HTTPS; im reinen LAN koppeln Sie per Desktop- oder Handy-App.</p>'
+      zh: '<p><strong>文档说明的限制。</strong>关闭最后一个桌面窗口会停止本地服务器。如需外出时远程访问，请安装后台服务（t3 service install）。免费 T3 Connect 账户最多关联三台主机，手机和浏览器不计入。30 天未使用的配对设备需要重新配对。请像密码一样保管配对链接和代码，切勿写入日志或截图。托管网页应用需要 HTTPS，普通局域网请改用桌面或手机应用配对。</p>'
+      hu: '<p><strong>Korlátok a dokumentáció szerint.</strong> Az utolsó asztali ablak bezárása leállítja a helyi szervert. Távollét alatti eléréshez telepítse a háttérszolgáltatást (t3 service install). Egy ingyenes T3 Connect-fiók legfeljebb három gazdagépet köt össze; a telefonok és böngészők nem számítanak bele. A 30 napig tétlen eszközöket újra kell párosítani. A párosító linkeket és kódokat kezelje jelszóként, ne kerüljenek naplóba vagy képernyőképre. A hosztolt webes alkalmazáshoz HTTPS kell, helyi hálózaton használja az asztali vagy mobilalkalmazást.</p>'
   - id: thanks
     type: highlight
     alignment: center
@@ -411,16 +411,16 @@ blocks:
       zh: 感谢 Theo
       hu: Köszönjük, Theo
     html:
-      en: '<p>Theo (t3.gg) and the team at T3 Tools build T3 Code and publish its source under the MIT licence. It drives the agent subscriptions you already have and adds what working with several agents needs every day: threads you can follow from any device, a worktree per task and a diff you review before anything is committed. The README says they measure performance and treat a dropped frame as a bug. Thank you, Theo, for building it in the open and keeping it forkable.</p>'
-      de: '<p>Theo (t3.gg) und das Team von T3 Tools entwickeln T3 Code und veröffentlichen den Quellcode unter der MIT-Lizenz. Es steuert die Agenten-Abos, die Sie schon haben, und ergänzt, was die tägliche Arbeit mit mehreren Agenten braucht: Threads, denen Sie von jedem Gerät aus folgen, einen Worktree pro Aufgabe und einen Diff, den Sie prüfen, bevor etwas committet wird. Laut README messen sie die Leistung und behandeln einen ausgelassenen Frame als Fehler. Danke, Theo, dass Sie es offen entwickeln und forkbar halten.</p>'
-      zh: <p>Theo（t3.gg）和 T3 Tools 团队开发了 T3 Code，并以 MIT 许可证公开源代码。它使用您已有的智能体订阅，并补上同时使用多个智能体时每天都需要的东西：可在任何设备上跟进的会话、每个任务一个 worktree，以及提交前可审阅的 diff。README 中说他们会测量性能，并把掉帧视为 bug。感谢 Theo 以开放的方式开发它，并让它始终可以被 fork。</p>
-      hu: '<p>Theo (t3.gg) és a T3 Tools csapata fejleszti a T3 Code-ot, és MIT licenccel teszi közzé a forráskódját. A már meglévő ágens-előfizetéseit használja, és hozzáadja, amire több ágenssel napi munkához szükség van: bármely eszközről követhető szálakat, feladatonként saját worktree-t és egy commit előtt ellenőrzött diffet. A README szerint mérik a teljesítményt, és egy kiesett képkockát is hibának tekintenek. Köszönjük, Theo, hogy nyíltan fejleszti, és forkolhatóan tartja.</p>'
+      en: '<p>Theo (t3.gg) and the team at T3 Tools build T3 Code and publish its source under the MIT licence. It drives your existing agent subscriptions and adds what multi-agent work needs every day. You get threads synced across devices, a worktree per task and a diff to review before every commit. The README says they measure performance and treat a dropped frame as a bug. Thank you, Theo, for building it in the open and keeping it forkable.</p>'
+      de: '<p>Theo (t3.gg) und das Team von T3 Tools entwickeln T3 Code und veröffentlichen den Quellcode unter der MIT-Lizenz. Es steuert Ihre bestehenden Agenten-Abos und liefert alles für den Alltag mit mehreren Agenten. Sie erhalten geräteübergreifende Threads, einen Worktree pro Aufgabe und einen Diff vor jedem Commit. Laut README messen sie die Leistung und behandeln jeden ausgelassenen Frame als Fehler. Danke, Theo, für die offene Entwicklung und Forkbarkeit.</p>'
+      zh: <p>Theo（t3.gg）和 T3 Tools 团队开发了 T3 Code，并以 MIT 许可证公开源代码。它复用您已有的智能体订阅，补齐多智能体协作每天所需的能力：跨设备同步的会话、每个任务一个 worktree，以及提交前可审阅的 diff。README 中提到他们持续测量性能，把掉帧当作 bug 处理。感谢 Theo 开源打造并保持项目可 fork。</p>
+      hu: '<p>Theo (t3.gg) és a T3 Tools csapata fejleszti a T3 Code-ot, és MIT licenccel teszi közzé a forráskódját. A meglévő ágens-előfizetéseire épít, és megadja mindazt, ami a többágenses napi munkához kell. Eszközök között szinkronizált szálakat, feladatonként saját worktree-t és commit előtt ellenőrizhető diffet kap. A README szerint mérik a teljesítményt, és egy kiesett képkockát is hibának tekintenek. Köszönjük, Theo, a nyílt fejlesztést és a forkolhatóságot.</p>'
     link: https://github.com/pingdotgg/t3code
     link_text:
-      en: T3 Code on GitHub
-      de: T3 Code auf GitHub
-      zh: GitHub 上的 T3 Code
-      hu: A T3 Code a GitHubon
+      en: View on GitHub
+      de: Auf GitHub ansehen
+      zh: 在 GitHub 上查看
+      hu: Megnyitás a GitHubon
   - id: checked
     type: callout
     variant: info
