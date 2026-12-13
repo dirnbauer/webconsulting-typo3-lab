@@ -71,3 +71,18 @@ page.includeCSS.desiderioGuide = EXT:site_package/Resources/Public/Css/desiderio
 page.includeJSFooter.desiderioGuide = EXT:site_package/Resources/Public/JavaScript/desiderio-guide.js
 page.includeJSFooter.desiderioGuide.defer = 1
 [END]
+
+# Show the product walkthrough with its screenshot gallery. The English audio
+# and captions belong to the same recording on every language version.
+[site("identifier") == "desiderio"]
+tt_content.stdWrap.append = COA
+tt_content.stdWrap.append {
+  if.value = desiderio_gallery
+  if.equals.field = CType
+  10 = FLUIDTEMPLATE
+  10 {
+    file = EXT:site_package/Resources/Private/Walkthrough/Overview.html
+    dataProcessing.10 = Webconsulting\SitePackage\Walkthrough\WalkthroughProcessor
+  }
+}
+[END]
