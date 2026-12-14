@@ -300,23 +300,23 @@ blocks:
       -
         - 'Hetzner CX53'
         -
-          en: €29.49
-          de: '29,49 €'
-          zh: '29.49 欧元'
-          hu: '29,49 €'
+          en: €29.99
+          de: '29,99 €'
+          zh: '29.99 欧元'
+          hu: '29,99 €'
         -
-          en: '€0.0473/hour up to this cap'
-          de: '0,0473 €/Stunde bis zum Monatslimit'
-          zh: '每小时 0.0473 欧元，月费封顶'
-          hu: '0,0473 €/óra a havi díjhatárig'
+          en: '€0.0481/hour up to this cap'
+          de: '0,0481 €/Stunde bis zum Monatslimit'
+          zh: '每小时 0.0481 欧元，月费封顶'
+          hu: '0,0481 €/óra a havi díjhatárig'
   -
     id: billing
     type: text
     html:
-      en: '<p>Prices checked on 12 December 2026. Hostinger shows an Austrian offer. Hetzner lists Germany and Finland from 15 June 2026, excluding VAT and IPv4. Check tax at checkout.</p><p>For a short upgrade test, hourly billing lets you delete the server afterwards. For a permanent server, budget for renewal. Self-hosted Coolify is free. Allow for backups and model usage separately.</p>'
-      de: '<p>Preisstand vom 12. Dezember 2026. Hostinger zeigt das Angebot für Österreich. Hetzners Preisliste für Deutschland und Finnland gilt ab 15. Juni 2026, zuzüglich Umsatzsteuer und IPv4. Prüfen Sie die Steuer beim Bestellen.</p><p>Für einen kurzen Upgrade-Test lohnt sich die stündliche Abrechnung, wenn Sie den Server danach löschen. Kalkulieren Sie bei Dauerbetrieb den Verlängerungspreis ein. Selbst gehostetes Coolify ist kostenlos. Planen Sie Backups und Modellnutzung gesondert ein.</p>'
-      zh: '<p>价格查阅于 2026 年 12 月 12 日。Hostinger 展示奥地利优惠价。Hetzner 德国和芬兰价目表自 2026 年 6 月 15 日生效，不含增值税和 IPv4。结算时请核对税费。</p><p>短期升级测试可以按小时计费，结束后删除服务器。长期运行则需考虑续费价格。自托管 Coolify 免费，备份和模型调用费用另计。</p>'
-      hu: '<p>Az árakat 2026. december 12-én ellenőriztük. A Hostinger osztrák ajánlatát mutatjuk. A Hetzner 2026. június 15-i német és finn díjai az áfát és az IPv4-címet nem tartalmazzák. Rendeléskor ellenőrizze az adót.</p><p>Rövid frissítési próbához az óradíj előnyös, ha utána törli a gépet. Tartós használatnál számoljon a megújítás díjával. A saját szerveren futó Coolify ingyenes. A mentés és a modellhasználat külön költség.</p>'
+      en: '<p>The Hostinger offer is for Austria (12 December 2026). Hetzner lists the CX53 with IPv4 for Germany and Finland, excluding VAT (14 December 2026). Check availability and the final price before ordering.</p><p>For a short upgrade test, hourly billing lets you delete the server afterwards. For a permanent server, budget for renewal. Self-hosted Coolify is free. Allow for backups and model usage separately.</p>'
+      de: '<p>Das Hostinger-Angebot gilt für Österreich (Stand 12. Dezember 2026). Hetzner nennt für Deutschland und Finnland den Preis des CX53 mit IPv4, zuzüglich Umsatzsteuer (Stand 14. Dezember 2026). Prüfen Sie vor der Bestellung Verfügbarkeit und Endpreis.</p><p>Für einen kurzen Upgrade-Test lohnt sich die stündliche Abrechnung, wenn Sie den Server danach löschen. Kalkulieren Sie bei Dauerbetrieb den Verlängerungspreis ein. Selbst gehostetes Coolify ist kostenlos. Planen Sie Backups und Modellnutzung gesondert ein.</p>'
+      zh: '<p>Hostinger 报价适用于奥地利（2026 年 12 月 12 日）。Hetzner 在德国和芬兰的 CX53 报价包含 IPv4，不含增值税（2026 年 12 月 14 日）。下单前请确认库存和最终价格。</p><p>短期升级测试可以按小时计费，结束后删除服务器。长期运行则需考虑续费价格。自托管 Coolify 免费，备份和模型调用费用另计。</p>'
+      hu: '<p>A Hostinger ajánlata Ausztriára vonatkozik (2026. december 12.). A Hetzner németországi és finnországi CX53-as díja tartalmazza az IPv4-címet, az áfát viszont nem (2026. december 14.). Rendelés előtt ellenőrizze az elérhetőséget és a végösszeget.</p><p>Rövid frissítési próbához az óradíj előnyös, ha utána törli a gépet. Tartós használatnál számoljon a megújítás díjával. A saját szerveren futó Coolify ingyenes. A mentés és a modellhasználat külön költség.</p>'
   -
     id: sources
     type: sources
@@ -351,5 +351,5 @@ blocks:
         read: '2026-12-12'
       -
         title: 'Hetzner · Cloud (DE, FI)'
-        url: 'https://docs.hetzner.com/general/infrastructure-and-availability/price-adjustment/'
-        read: '2026-12-12'
+        url: 'https://www.hetzner.com/cloud/cost-optimized/'
+        read: '2026-12-14'
