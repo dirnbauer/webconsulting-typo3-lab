@@ -33,6 +33,23 @@ final class HostSitemapsTest extends TestCase
     }
 
     #[Test]
+    public function listsDistinctLanguageBasesIncludingTranslationsOfTheCurrentSite(): void
+    {
+        $lines = HostSitemaps::lines('https://lab.example/', [
+            ['base' => 'https://lab.example/', 'sitemap' => true],
+            ['base' => 'https://lab.example/de/', 'sitemap' => true],
+            ['base' => 'https://lab.example/de', 'sitemap' => true],
+            ['base' => 'https://lab.example/blog/zh/', 'sitemap' => true],
+            ['base' => 'https://other.example/hu/', 'sitemap' => true],
+        ]);
+
+        self::assertSame(
+            "\nSitemap: https://lab.example/blog/zh/sitemap.xml\nSitemap: https://lab.example/de/sitemap.xml",
+            $lines
+        );
+    }
+
+    #[Test]
     public function aHostWithOneSiteAddsNothing(): void
     {
         self::assertSame('', HostSitemaps::lines('https://lab.example/', [['base' => 'https://lab.example/', 'sitemap' => true]]));
