@@ -169,3 +169,14 @@ body[data-page-layout="1"] .desiderio-section.textmedia--media-above .d-lightbox
         animation-name: d-enter-media !important;
     }
 }
+
+/* These T3 Code captures have black backgrounds. The two documentation
+   images also contain a baked-in spotlight. Lift their shadows in both
+   the responsive previews and the full-size view, preserving the originals. */
+img[src*="t3-code-desktop-55e626c5"] {
+    filter: brightness(1.15) contrast(.82);
+}
+
+img:is([src*="t3-code-right-panel-59379b47"], [src*="t3-code-provider-instance-card-3e718c00"]) {
+    filter: brightness(2.15) contrast(.84);
+}
