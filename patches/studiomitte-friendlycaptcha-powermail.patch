@@ -1,0 +1,19 @@
+--- a/Classes/FieldValidator/PowermailValidator.php
++++ b/Classes/FieldValidator/PowermailValidator.php
+@@ -33,5 +33,5 @@
+     protected function isFormWithCaptchaField($mail): bool
+     {
+-        foreach ($mail->getForm()->getPages() as $page) {
++        foreach ($mail->getForm()?->getPages() ?? [] as $page) {
+             foreach ($page->getFields() as $field) {
+                 if ($field->getType() === 'friendlycaptcha') {
+@@ -52,6 +52,7 @@
+         if (property_exists($this, 'flexForm')) {
+             $action = $this->getActionName();
+-            $confirmationActive = $this->flexForm['settings']['flexform']['main']['confirmation'] === '1';
+-            $optinActive = $this->flexForm['settings']['flexform']['main']['optin'] === '1';
++            $main = $this->flexForm['settings']['flexform']['main'] ?? [];
++            $confirmationActive = ($main['confirmation'] ?? '0') === '1';
++            $optinActive = ($main['optin'] ?? '0') === '1';
+             if ($action === 'create' && $confirmationActive || $action === 'checkCreate' && $confirmationActive) {
+                 return true;

@@ -1,6 +1,18 @@
 {
-    "_hash": "352b64aaab7dc482969a87c98015a4c77265a58345af333d52ea7d3b592079ac",
+    "_hash": "139e40a322fbbabe0ca9184c62fdaeeeb3472462e28f95ae1ebefa3aeeff9c49",
     "patches": {
+        "studiomitte/friendlycaptcha": [
+            {
+                "package": "studiomitte/friendlycaptcha",
+                "description": "Guard absent forms and optional Powermail FlexForm settings",
+                "url": "patches/studiomitte-friendlycaptcha-powermail.patch",
+                "sha256": "3d70b3e9013a0188794a63284cf68f40d98facb7f74129d224c7ca952da71a7f",
+                "depth": 1,
+                "extra": {
+                    "provenance": "root"
+                }
+            }
+        ],
         "webconsulting/docx-editor": [
             {
                 "package": "webconsulting/docx-editor",

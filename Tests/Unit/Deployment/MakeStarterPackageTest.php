@@ -60,6 +60,11 @@ final class MakeStarterPackageTest extends TestCase
                     self::assertDoesNotMatchRegularExpression('/(\.sql|fileadmin|settings\.php|auth\.json|\.env)/i', $entry);
                 }
 
+                // The public project has no Lab site package or its diagram build plugin.
+                $vite = (string)$zip->getFromName('typo3-lab-starter/vite.config.js');
+                self::assertStringNotContainsString('diagram-themes', $vite);
+                self::assertStringNotContainsString('vite.lab.config.js', (string)$zip->getFromName('typo3-lab-starter/package.json'));
+
                 $composerJson = (string)$zip->getFromName('typo3-lab-starter/composer.json');
                 $composerLock = (string)$zip->getFromName('typo3-lab-starter/composer.lock');
                 $patchesLock = (string)$zip->getFromName('typo3-lab-starter/patches.lock.json');

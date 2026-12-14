@@ -133,11 +133,6 @@
 			"url": "https://github.com/dirnbauer/typo3-docx.git"
 		},
 		{
-			"name": "friendlycaptcha",
-			"type": "vcs",
-			"url": "https://github.com/dirnbauer/friendlycaptcha-typo3.git"
-		},
-		{
 			"name": "solr-numbered-pagination",
 			"type": "vcs",
 			"url": "https://github.com/dirnbauer/solr_numbered_pagination.git"
@@ -174,7 +169,7 @@
 		"paragonie/sodium_compat": "^2.6.0",
 		"praetorius/vite-asset-collector": "^2.0.1",
 		"sgalinski/sg-apicore": "^3.2.0",
-		"studiomitte/friendlycaptcha": "~2.3.0.4",
+		"studiomitte/friendlycaptcha": "~2.3.0",
 		"studiomitte/solr-numbered-pagination": "^1.0.5",
 		"supseven/inline-page-module": "^4.0.5",
 		"t3g/blog": "^14.0.1",
@@ -246,6 +241,9 @@
 			"ignore-dependency-patches": ["webconsulting/webcon-jev"]
 		},
 		"patches": {
+			"studiomitte/friendlycaptcha": {
+				"Guard absent forms and optional Powermail FlexForm settings": "patches/studiomitte-friendlycaptcha-powermail.patch"
+			},
 			"webconsulting/docx-editor": {
 				"Respect TYPO3 file mounts and the boolean FAL permission result for editors": "patches/webconsulting-docx-editor-file-permissions.patch"
 			},

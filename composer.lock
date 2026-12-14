@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "3281059d0dabc81a7f3a7798a12b2c08",
+    "content-hash": "4e639d7510b769f79ced385949e763d2",
     "packages": [
         {
             "name": "apache-solr-for-typo3/solr",
@@ -6079,33 +6079,30 @@
         },
         {
             "name": "studiomitte/friendlycaptcha",
-            "version": "2.3.0.4",
+            "version": "2.3.0",
             "source": {
                 "type": "git",
-                "url": "https://github.com/dirnbauer/friendlycaptcha-typo3.git",
-                "reference": "cc4f86e3588c0862da69b1d52ff209d5bc1b59d6"
+                "url": "https://github.com/studiomitte/friendlycaptcha-typo3.git",
+                "reference": "7fb974b9e4f620542804ddbf6fc3478bed7e11c6"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/dirnbauer/friendlycaptcha-typo3/zipball/cc4f86e3588c0862da69b1d52ff209d5bc1b59d6",
-                "reference": "cc4f86e3588c0862da69b1d52ff209d5bc1b59d6",
+                "url": "https://api.github.com/repos/studiomitte/friendlycaptcha-typo3/zipball/7fb974b9e4f620542804ddbf6fc3478bed7e11c6",
+                "reference": "7fb974b9e4f620542804ddbf6fc3478bed7e11c6",
                 "shasum": ""
             },
             "require": {
                 "typo3/cms-core": "^12.4.5 || ^13.4 || ^14.3"
             },
             "require-dev": {
-                "friendsofphp/php-cs-fixer": "^3.95.27",
+                "friendsofphp/php-cs-fixer": "^3.93",
                 "in2code/powermail": "^12 || ^13 || ^14",
-                "phpstan/phpstan": "^1.12.34 || ^2.3.1",
-                "phpstan/phpstan-phpunit": "^1.4.2 || ^2.1.1",
-                "phpunit/phpunit": "^10.5.66 || ^11.5.57 || ^12.5.40 || ^13.4.3",
-                "saschaegerer/phpstan-typo3": "^1.10 || ^2.0 || ^3.0",
-                "typo3/cms-composer-installers": "^3.1.3 || ^4.0 || ^5.0",
+                "phpunit/phpunit": "^10 || ^11 || ^12",
+                "typo3/cms-composer-installers": "^3.1.3 || 4.0.0-RC1 || ^5.0",
                 "typo3/cms-form": "^12.4.5 || ^13.4 || ^14.3",
-                "typo3/coding-standards": ">=0.5.3 <1.0",
-                "typo3/testing-framework": "^8.3.3 || ^9.7",
-                "webmozart/assert": "^1.12.1 || ^2.5"
+                "typo3/coding-standards": "^0.5.3",
+                "typo3/testing-framework": "^8.2 || ^9.0",
+                "webmozart/assert": "^1.11.0"
             },
             "suggest": {
                 "in2code/powermail": "Support for EXT:powermail",
@@ -6114,9 +6111,9 @@
             "type": "typo3-cms-extension",
             "extra": {
                 "typo3/cms": {
-                    "extension-key": "friendlycaptcha_official",
                     "app-dir": ".Build",
-                    "web-dir": ".Build/Web"
+                    "web-dir": ".Build/Web",
+                    "extension-key": "friendlycaptcha_official"
                 }
             },
             "autoload": {
@@ -6124,28 +6121,18 @@
                     "StudioMitte\\FriendlyCaptcha\\": "Classes"
                 }
             },
-            "autoload-dev": {
-                "psr-4": {
-                    "StudioMitte\\FriendlyCaptcha\\Tests\\": "Tests"
-                }
-            },
-            "scripts": {
-                "cs": [
-                    "php ./.Build/bin/php-cs-fixer fix  --dry-run -v --config ./Build/php-cs-fixer/php-cs-fixer.php ./"
-                ],
-                "csfix": [
-                    "php ./.Build/bin/php-cs-fixer fix  -v --config ./Build/php-cs-fixer/php-cs-fixer.php ./"
-                ],
-                "phpstan": [
-                    "php ./.Build/bin/phpstan analyse --configuration phpstan.neon --memory-limit 1G"
-                ]
-            },
+            "notification-url": "https://packagist.org/downloads/",
             "license": [
                 "GPL-2.0-or-later"
             ],
             "description": "FriendlyCaptcha Plugin for EXT:powermail and EXT:form",
             "homepage": "https://www.studiomitte.com",
-            "time": "2026-10-24T04:21:06+00:00"
+            "support": {
+                "issues": "https://github.com/studiomitte/friendlycaptcha-typo3/issues",
+                "source": "https://github.com/studiomitte/friendlycaptcha-typo3/tree/2.3.0"
+            },
+            "time": "2026-06-22T13:41:03+00:00",
+            "published-time": "2026-06-22T13:45:32+00:00"
         },
         {
             "name": "studiomitte/solr-numbered-pagination",
