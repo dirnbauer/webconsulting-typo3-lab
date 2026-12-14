@@ -2,66 +2,71 @@ WEBVTT - Inkling Small: overview film (hu)
 
 1
 00:00:00.275 --> 00:00:03.920
-Inkling Small, a Thinking
-Machines nyílt modellje:
+Az Inkling Small a Thinking
+Machines nyílt modellje.
 
 2
 00:00:03.920 --> 00:00:09.134
-276 milliárd paraméter,
-ebből 12 milliárd aktív.
+276 milliárd paraméteréből
+egyszerre 12 milliárd aktív.
 
 3
 00:00:09.246 --> 00:00:13.913
-Négy biten 132–170 gigabájtot igényel:
+4 bites súlyokkal 132–170
+GB memóriát igényel.
 
 4
 00:00:13.913 --> 00:00:17.082
-egy 256 gigabájtos Mac Studio,
+Elég egy 256 GB-os Mac Studio,
 
 5
 00:00:17.082 --> 00:00:21.838
-vagy két DGX Spark, amelyek
-a kábelükön osztoznak rajta.
+vagy két közvetlenül összekötött
+DGX Spark is megoszthatja a munkát.
 
 6
 00:00:21.950 --> 00:00:24.957
-Az oldal minden gépre kiszámolja.
+Az oldalon gépenként
+látható a memóriaigény.
 
 7
 00:00:24.957 --> 00:00:30.545
-Egy Spark vagy egy 128
-gigabájtos laptop nem elég.
+Egyetlen DGX Spark vagy egy
+128 GB-os laptop kevés hozzá.
 
 8
 00:00:30.668 --> 00:00:34.558
-A Mac Studión ez egyetlen mlx-vlm-parancs,
+Mac Studión elég a modell
+adatlapján szereplő
 
 9
 00:00:34.558 --> 00:00:36.692
-az, amelyik a modellkártyán áll.
+egyetlen mlx-vlm parancs.
 
 10
 00:00:36.815 --> 00:00:42.330
-Két Sparkon a Mia's AI Lab receptje
-minden réteget megoszt a kettő között,
+A Mia’s AI Lab útmutatója minden
+réteget eloszt a két Spark között.
 
 11
 00:00:42.330 --> 00:00:45.347
-a keys futtatókörnyezetére építve.
+Ehhez a keys futtatókörnyezetét használja.
 
 12
 00:00:45.459 --> 00:00:49.789
-a keys nyílt végű munkára nagyjából
-24 token/másodpercet mért;
+Nyílt végű feladatoknál a keys
+másodpercenként mintegy 24 tokent mért.
 
 13
 00:00:49.789 --> 00:00:54.237
-a Mia's AI Lab 34-et egyetlen kérésre.
+A Mia’s AI Lab egyetlen kérésnél
+34 tokent mért másodpercenként.
 
 14
 00:00:54.372 --> 00:00:59.261
-llama.cpp-ben és Ollamában még nem fut.
+A modell még nem fut sem a
+llama.cpp, sem az Ollama alatt.
 
 15
 00:00:59.384 --> 00:01:01.829
-Minden forrás hivatkozva van az oldalon.
+Az oldalon minden forrás elérhető.
