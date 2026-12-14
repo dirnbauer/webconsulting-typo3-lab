@@ -1,8 +1,9 @@
+import { diagramThemes } from "./Build/Scripts/diagram-themes.mjs";
 import { defineConfig } from "vite";
 import typo3 from "vite-plugin-typo3";
 
 export default defineConfig({
-  plugins: [typo3({ aliases: "EXT" })],
+  plugins: [typo3({ aliases: "EXT" }), diagramThemes()],
   build: {
     // Fonts stay files: an inlined url(data:font/woff2;…) breaks the site's
     // Content Security Policy (font-src without data:), reported on 422 pages

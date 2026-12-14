@@ -48,21 +48,23 @@ const diagrams = {
 for (const [url, names] of Object.entries(diagrams)) {
   test(`diagram colours on ${url}`, async ({ page }) => {
     await page.goto(url, { waitUntil: "domcontentloaded" });
-    for (const mode of ["light", "dark"]) {
+    for (const mode of ["light", "dark", "light"]) {
       await selectTheme(page, mode);
       for (const name of names) {
         const image = page.locator(`img[src*="${name}"]`).first();
         await image.scrollIntoViewIfNeeded();
-        await image.evaluate((img) => img.decode());
+        // WebKit can cancel decode() when the theme changes a lazy image.
+        await expect.poll(() => image.evaluate(img => img.complete && img.naturalWidth > 0)).toBe(true);
         expect(await image.evaluate(img => img.clientWidth <= document.documentElement.clientWidth)).toBe(true);
         await expect(image).toHaveAttribute("src", /\.svg(?:\?|$)/);
         const palette = mode === "light" ? ["f2f8fa", "ffffff"] : ["111618", "192429"];
         await expect.poll(() => background(image), { message: name + " " + mode }).toMatch(new RegExp(palette.join("|")));
-        if (name === "t3-code-remote") {
+        if (await image.evaluate(img => Boolean(img.closest("[data-d-lightbox]")))) {
           await image.click();
           const enlarged = page.locator(".d-lightbox-dialog__img");
           await expect(enlarged).toBeVisible();
-          expect(palette).toContain(await background(enlarged));
+          await expect(enlarged).toHaveAttribute("alt", await image.getAttribute("alt"));
+          await expect.poll(() => background(enlarged)).toMatch(new RegExp(palette.join("|")));
           await page.keyboard.press("Escape");
         }
       }
