@@ -109,6 +109,11 @@ routeEnhancers:
   BlogPosts:
     limitToPages:
       - 987
+  Sitemap:
+    aspects:
+      sitemap:
+        map:
+          news: news
   PageTypeSuffix:
     type: PageType
     default: /

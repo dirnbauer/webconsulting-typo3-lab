@@ -11,3 +11,23 @@ page.includeJSFooter.powermailCond >
 # The conditions endpoint is now supplied by the form wrapper.
 page.3132 >
 plugin.tx_powermail.view.layoutRootPaths.2000000 = EXT:site_package/Resources/Private/Extensions/Powermail/Layouts/
+
+# Only the Desiderio newsroom. The other lab sites have their own storage.
+plugin.tx_seo.config.xmlSitemap.sitemaps.news {
+  provider = GeorgRinger\News\Seo\NewsXmlSitemapDataProvider
+  config {
+    pid = 991
+    recursive = 0
+    excludedTypes = 1,2
+    lastModifiedField = tstamp
+    sortField = datetime
+    url {
+      pageId = {$news.pages.detail}
+      fieldToParameterMap.uid = tx_news_pi1[news]
+      additionalGetParameters {
+        tx_news_pi1.controller = News
+        tx_news_pi1.action = detail
+      }
+    }
+  }
+}
