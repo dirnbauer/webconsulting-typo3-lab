@@ -368,6 +368,14 @@ editor and page views to explain fields, layout and caching. The 237 demo
 pages are the standard pages of the ten Webcon Templates sites, including
 their home and error pages and excluding redirects.
 
+For just the theme comparison, run `node footage/editorial/home.mjs --charts-only`.
+This frames the dashboard's area chart and heatmap together in the style guide
+and cycles through Aurora, Ember and Lagoon (dark). Both charts use the preset
+tokens in this preview. The article keeps its own petrol palette. `lockFrame`
+keeps the plots aligned and cuts directly between presets. Run
+`node render-films.mjs --remake --film=home --refresh-picture` to update the
+picture while preserving the original audio, captions and poster.
+
 The home film and the tours that mention TYPO3 use the English Kokoro v1.0 voice
 bm_george. The phoneme override in `narrate-kokoro.py` reads both TYPO3 and the legacy
 spoken form “typo three” with a long German o and English three. The captions keep

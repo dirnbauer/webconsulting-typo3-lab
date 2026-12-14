@@ -1,4 +1,5 @@
 /** Code examples and local ApacheBench results for the Desiderio overview. */
+import { captureHomeCharts } from './home-charts.mjs';
 import { join } from 'node:path';
 import { chromium, visitor, open, scrollTo, shoot, shotsDir, sleep } from '../_tools/hub-capture.mjs';
 
@@ -6,28 +7,17 @@ const dir = shotsDir('editorial');
 const browser = await chromium.launch();
 try {
     const context = await visitor(browser, { width: 1120, height: 630, dsf: 2 });
+    await captureHomeCharts(context);
+    if (!process.argv.includes('--charts-only')) await captureOtherShots(context);
+} finally {
+    await browser.close();
+}
+
+async function captureOtherShots(context) {
     const home = await context.newPage();
     await open(home, '/', { scroll: false });
     await sleep(1200);
     await shoot(home, join(dir, 'home.png'));
-    // Keep the frame still while the actual style guide switches presets and modes.
-    const guide = await context.newPage();
-    await guide.setViewportSize({ width: 1120, height: 1080 });
-    await open(guide, '/resources/desiderio-styleguide/', { scroll: false });
-    const picker = guide.locator('.dg-bar select');
-    await picker.waitFor();
-    await guide.evaluate(() => window.scrollTo({ top: 0, behavior: 'instant' }));
-    await sleep(600);
-    const y = Math.floor((await picker.boundingBox()).y) - 16;
-    for (const [preset, mode] of [['aurora', 'light'], ['ember', 'light'], ['lagoon', 'dark']]) {
-        await picker.selectOption(preset);
-        await guide.locator(`.dg-switch [data-mode="${mode}"]`).click();
-        await guide.mouse.move(0, 0);
-        await guide.evaluate(() => document.fonts.ready);
-        await sleep(500);
-        await shoot(guide, join(dir, 'home-' + preset + '.png'), { x: 0, y, width: 1120, height: 546 });
-    }
-    await guide.close();
     const skills = await context.newPage();
     await open(skills, '/ai/agentic-skills/find/');
     await scrollTo(skills, 'input[data-skillflow-search-input]', 78);
@@ -97,6 +87,4 @@ try {
             el.scrollWidth > el.clientWidth || el.scrollHeight > el.clientHeight || el.getBoundingClientRect().right > 1728))) throw new Error(key);
         await page.screenshot({path:join(dir, 'home-' + key + '.png')});
     }
-} finally {
-    await browser.close();
 }

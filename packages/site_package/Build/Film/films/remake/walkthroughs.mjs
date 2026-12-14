@@ -48,15 +48,16 @@ export function tour(id, title, audience, promise, first, steps, close) {
 const answer = (id, index) => editorial[id].scenes[index].answer;
 
 const screen = (image, head) => ({ image, focus: 'top', evidence: 'visual', ...(head ? { label: { head }, title: head } : {}) });
+const themePreview = (key, name) => ({ ...screen(capture('home-' + key), 'ui.shadcn.com/create · ' + name), lockFrame: true });
 const backend = (file, head) => screen('vendor/webconsulting/desiderio/Resources/Public/Styleguide/Backend/' + file + '.webp', head);
 
 export default Object.fromEntries([
     tour('home', 'Desiderio in 100 seconds', 'For editors and developers.',
         { show: 'Many sites, hundreds of pages, several languages? That’s why we use TYPO3 with Desiderio.', say: 'Many sites, hundreds of pages, several languages? That’s why we use typo three with Desiderio.' }, backend('feature-easy-workspace-languages-23de7971'), [
             [[
-                screen(capture('home-aurora'), 'ui.shadcn.com/create · Aurora'),
-                screen(capture('home-ember'), 'ui.shadcn.com/create · Ember'),
-                screen(capture('home-lagoon'), 'ui.shadcn.com/create · Lagoon (dark)'),
+                themePreview('aurora', 'Aurora'),
+                themePreview('ember', 'Ember'),
+                themePreview('lagoon', 'Lagoon (dark)'),
             ], 'What changes with a theme?', 'ui.shadcn.com/create', { show: 'We built this entire site with Desiderio content elements. Switch themes and the colours, fonts and buttons change together. The content stays the same.', say: 'We built this entire site with Desiderio content elements. Switch themes and the colours, fonts and buttons change together. The content stays the same.' }],
             [screen(capture('home-blocks')), 'Need another content element?', 'Innesto · ui.shadcn.com/blocks', {
                 show: 'Import a shadcn/ui component with Innesto to start a new content element.',

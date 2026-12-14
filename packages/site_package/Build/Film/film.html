@@ -1235,7 +1235,7 @@ function answerPart(layer, part, a, b, { full = false, focus = null, name = 'ans
   const oy = centre ? centre.y + centre.h / 2 : { top: g.h * 0.25, bottom: g.h * 0.75 }[focus] ?? g.h / 2;
   push.style.transformOrigin = `${ox}px ${oy}px`;
   const p0 = a - DISSOLVE.lead;
-  custom.push((t) => { push.style.transform = `scale(${(1 + (ANSWER.push - 1) * smooth((t - p0) / Math.max(1, b - p0))).toFixed(5)})`; });
+  if (!part.lockFrame) custom.push((t) => { push.style.transform = `scale(${(1 + (ANSWER.push - 1) * smooth((t - p0) / Math.max(1, b - p0))).toFixed(5)})`; });
   if (!full) {
     const problem = answerHeightProblem(view.getBoundingClientRect().height, name);
     if (problem) flag('answer-height', problem);
@@ -1290,8 +1290,10 @@ function answerFrames(layer, scene, parts, { full = false } = {}) {
     const name = `${scene.type === 'opening' ? 'opening picture' : `beat ${scene.index}${scene.chapter ? ` (${scene.chapter})` : ''}`}${parts.length > 1 ? `, picture ${i + 1}` : ''}`;
     const built = answerPart(layer, part, at, end, { full, focus: scene.focus ?? part.focus ?? null, name });
     const asking = i === 0 && !full && scene.ask != null;
-    const inAt = full ? -1 : asking ? scene.start - 110 : at - DISSOLVE.lead;
-    const inEnd = full ? 0 : asking ? scene.start + 170 : at + DISSOLVE.tail;
+    // A matched theme change holds the axes still and switches fonts without ghosting.
+    const matched = part.lockFrame && parts[i - 1]?.lockFrame;
+    const inAt = full ? -1 : asking ? scene.start - 110 : at - (matched ? 1 : DISSOLVE.lead);
+    const inEnd = full ? 0 : asking ? scene.start + 170 : at + (matched ? 0 : DISSOLVE.tail);
     if (last && !covered) {
       // Let the incoming frame cover the outgoing image, with a short tail
       // for the final cut to credits. Keep titles and highlights readable.
