@@ -202,8 +202,8 @@ final class SiteTranslator
                     $pages[] = ['uid' => $page['uid']];
                 }
                 if ($filter->includesTable(TranslationFilter::CONTENT)) {
-                    foreach ($this->defaultRows('tt_content', ['pid' => $page['uid']], ['colPos', 'sorting']) as $row) {
-                        $records[] = ['tt_content', $this->int($row['uid'] ?? 0)];
+                    foreach ($this->defaultUids('tt_content', ['pid' => $page['uid']], ['colPos', 'sorting']) as $uid) {
+                        $records[] = ['tt_content', $uid];
                     }
                 }
             }
@@ -211,8 +211,8 @@ final class SiteTranslator
                 if (!$filter->includesTable($table) || !$this->tcaSchemaFactory->has($table)) {
                     continue;
                 }
-                foreach ($this->defaultRows($table, ['pid' => $page['uid']], ['sorting', 'uid']) as $row) {
-                    $records[] = [$table, $this->int($row['uid'] ?? 0)];
+                foreach ($this->defaultUids($table, ['pid' => $page['uid']], ['sorting', 'uid']) as $uid) {
+                    $records[] = [$table, $uid];
                 }
             }
         }
@@ -385,10 +385,9 @@ final class SiteTranslator
             if ($children === null) {
                 continue;
             }
-            [$childTable, $childRows] = $children;
+            [$childTable, $childUids] = $children;
             $unsynchronized = false;
-            foreach ($childRows as $childRow) {
-                $childUid = $this->int($childRow['uid'] ?? 0);
+            foreach ($childUids as $childUid) {
                 if ($this->translationUid($childTable, $childUid) === null) {
                     $unsynchronized = true;
                     continue;
@@ -401,8 +400,8 @@ final class SiteTranslator
             }
             if (!$syncOnly && $translationUid === null) {
                 // Dry run or a failed localize: still report what the children need.
-                foreach ($childRows as $childRow) {
-                    $this->planRecord($childTable, $this->int($childRow['uid'] ?? 0), false, $depth + 1);
+                foreach ($childUids as $childUid) {
+                    $this->planRecord($childTable, $childUid, false, $depth + 1);
                 }
             }
         }
@@ -749,7 +748,7 @@ final class SiteTranslator
     }
 
     /**
-     * @return array{0: string, 1: list<array<string, mixed>>}|null
+     * @return array{0: string, 1: list<int>}|null
      */
     private function inlineChildren(FieldTypeInterface $field, string $parentTable, int $parentUid): ?array
     {
@@ -775,7 +774,7 @@ final class SiteTranslator
         }
         $sorting = $this->string($config['foreign_sortby'] ?? '');
 
-        return [$childTable, $this->defaultRows($childTable, $conditions, $sorting !== '' ? [$sorting] : ['uid'], true)];
+        return [$childTable, $this->defaultUids($childTable, $conditions, $sorting !== '' ? [$sorting] : ['uid'], true)];
     }
 
     /**
@@ -845,12 +844,12 @@ final class SiteTranslator
      *
      * @param array<string, scalar> $conditions
      * @param list<string> $orderBy
-     * @return list<array<string, mixed>>
+     * @return list<int>
      */
-    private function defaultRows(string $table, array $conditions, array $orderBy, bool $includeHidden = false): array
+    private function defaultUids(string $table, array $conditions, array $orderBy, bool $includeHidden = false): array
     {
         $queryBuilder = $this->queryBuilder($table);
-        $queryBuilder->select('*')->from($table);
+        $queryBuilder->select('uid')->from($table);
         foreach ($conditions as $column => $value) {
             $queryBuilder->andWhere($queryBuilder->expr()->eq(
                 $column,
@@ -872,7 +871,7 @@ final class SiteTranslator
             }
         }
 
-        return array_values($queryBuilder->executeQuery()->fetchAllAssociative());
+        return array_map($this->int(...), $queryBuilder->executeQuery()->fetchFirstColumn());
     }
 
     private function liveOnly(QueryBuilder $queryBuilder, string $table): void
