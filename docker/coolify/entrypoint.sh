@@ -17,39 +17,7 @@ if [ -n "${TYPO3_VAULT_MASTER_KEY_FILE:-}" ]; then
     su -s /bin/sh -c 'exec php /var/www/html/docker/coolify/validate-vault-master-key.php' www-data
 fi
 
-if [ -z "${BASIC_AUTH_USER:-}" ] || [ -z "${BASIC_AUTH_PASSWORD:-}" ]; then
-    echo "BASIC_AUTH_USER and BASIC_AUTH_PASSWORD are required" >&2
-    exit 1
-fi
-
 umask 077
-htpasswd -bcB /etc/apache2/typo3-lab.htpasswd "${BASIC_AUTH_USER}" "${BASIC_AUTH_PASSWORD}" >/dev/null
-chown root:www-data /etc/apache2/typo3-lab.htpasswd
-chmod 0640 /etc/apache2/typo3-lab.htpasswd
-
-# Addresses that skip the lab login (apache-vhost.conf includes this file in
-# its RequireAny). TYPO3_LAB_ALLOWED_IPS holds IPs or CIDR ranges, separated by
-# spaces or commas; it lives in Coolify, not in this public repository. PHP
-# validates every entry as a full IPv4 or IPv6 address with an optional prefix
-# (IPv4 /8 to /32, IPv6 /16 to /128), so a typo can neither inject directives,
-# break Apache's start nor open the lab to the whole internet (/0).
-allowed_ips_conf=/etc/apache2/typo3-lab-allowed-ips.conf
-TYPO3_LAB_ALLOWED_IPS="${TYPO3_LAB_ALLOWED_IPS:-}" php -r '
-    foreach (preg_split("/[\s,]+/", (string)getenv("TYPO3_LAB_ALLOWED_IPS"), -1, PREG_SPLIT_NO_EMPTY) as $entry) {
-        [$ip, $prefix] = array_pad(explode("/", $entry, 2), 2, null);
-        $v4 = filter_var($ip, FILTER_VALIDATE_IP, FILTER_FLAG_IPV4) !== false;
-        $v6 = !$v4 && filter_var($ip, FILTER_VALIDATE_IP, FILTER_FLAG_IPV6) !== false;
-        $ok = ($v4 || $v6) && ($prefix === null || (ctype_digit($prefix)
-            && (int)$prefix >= ($v4 ? 8 : 16) && (int)$prefix <= ($v4 ? 32 : 128)));
-        if ($ok) {
-            echo "Require ip ", $entry, "\n";
-        } else {
-            fwrite(STDERR, "entrypoint: ignoring invalid TYPO3_LAB_ALLOWED_IPS entry\n");
-        }
-    }
-' > "$allowed_ips_conf"
-chmod 0644 "$allowed_ips_conf"
-
 mkdir -p \
     /run/typo3-secrets \
     /var/www/html/config/system \

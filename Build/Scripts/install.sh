@@ -20,7 +20,7 @@
 #
 # The public download is withdrawn: the live site serves nothing under
 # fileadmin/_downloads (docker/coolify/apache-vhost.conf). If the offer comes
-# back, the downloads need the lab login, never an allow-listed address alone.
+# back, protect the downloads separately with their own credentials.
 # Either export it:
 #
 #   export LAB_USER=... LAB_PASSWORD=...

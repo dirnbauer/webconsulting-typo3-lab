@@ -70,8 +70,7 @@ SNAPSHOT_DEMO_PASSWORD="Demo123*"
 #
 # TYPO3's shipped public/.htaccess denies .sh and .sql* from the document root,
 # so the dump cannot ship as .sql.gz and the installer cannot be .sh. Renaming
-# around that keeps the rule intact for every deployment of this repository,
-# including ones without the basic auth that guards this lab.
+# around that keeps the rule intact for every deployment of this repository.
 #
 # Zip rather than tar.gz because Apache serves any .gz with
 # "Content-Encoding: gzip", which HTTP clients transparently decode: a browser

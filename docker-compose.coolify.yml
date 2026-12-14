@@ -8,10 +8,6 @@ services:
     # `environment:` entry would copy the value into the running container.
     image: gitlab.webconsulting.at:5050/extensions/webconsulting-typo3-lab/web:${LAB_IMAGE_TAG:-main}
     environment:
-      BASIC_AUTH_PASSWORD: ${SERVICE_PASSWORD_BASIC}
-      BASIC_AUTH_USER: ${BASIC_AUTH_USER:-lab}
-      # IPs or CIDR ranges that skip the lab login (docker/coolify/entrypoint.sh).
-      TYPO3_LAB_ALLOWED_IPS: ${TYPO3_LAB_ALLOWED_IPS:-}
       TYPO3_CONTEXT: Production
       # Argon2id hash from `typo3 install:password:set --dry-run`. Empty keeps the
       # standalone Install Tool locked; a hash in the secrets volume

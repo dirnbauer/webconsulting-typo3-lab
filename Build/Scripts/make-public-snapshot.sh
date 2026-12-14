@@ -25,8 +25,7 @@ cd "$(dirname "$0")/../.."
 # Filenames are chosen to clear TYPO3's shipped public/.htaccess, which denies
 # .sh and .sql* from the document root: the dump ships as a .tar.gz (which
 # `ddev import-db` reads natively) and the installer as .txt. That rule is
-# worth keeping intact - it travels with the repository, while the basic auth
-# that would otherwise have to justify an exemption does not.
+# kept intact regardless of the access policy on downloads.
 out="public/fileadmin/$SNAPSHOT_DIR_NAME"
 case "${1:-}" in
   --out) out="${2:?directory required}" ;;

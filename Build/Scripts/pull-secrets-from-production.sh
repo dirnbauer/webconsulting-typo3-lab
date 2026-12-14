@@ -36,7 +36,7 @@ set -euo pipefail
 cd "$(dirname "$0")/../.."
 
 # Only these names are ever read or written. The encryption key, the database
-# password, the install tool hash and the basic-auth pair stay on production.
+# password and the install tool hash stay on production.
 ALLOW_LIST="TYPO3_WORKOS_API_KEY TYPO3_WORKOS_CLIENT_ID TYPO3_WORKOS_COOKIE_PASSWORD"
 TARGET=".ddev/config.secrets.local.yaml"
 FINGERPRINTS="Build/Scripts/lib/secret-fingerprints.php"

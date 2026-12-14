@@ -401,17 +401,16 @@ deploy() {
         exit 1
     fi
 
-    # 401 is the healthy answer: the lab sits behind basic auth. The entrypoint
-    # runs migrations before Apache starts, so the edge answers 503 for a while.
+    # Wait until the public page answers after the Compose restart.
     local edge="" tries=0
     while (( tries < 30 )); do
         edge="$(curl -s -o /dev/null -w '%{http_code}' --max-time 20 "https://typo3-lab.webconsulting.at/" || true)"
-        [[ "${edge}" == "401" || "${edge}" == "200" ]] && break
+        [[ "${edge}" == "200" ]] && break
         sleep 20
         tries=$(( tries + 1 ))
     done
     echo "Deployed: $(remote_image_tag || echo unknown) — edge answers ${edge}."
-    [[ "${edge}" == "401" || "${edge}" == "200" ]] || exit 1
+    [[ "${edge}" == "200" ]] || exit 1
 
     keep_three_versions "${base_url}" "${token}"
 }
@@ -554,7 +553,7 @@ publish_poppy() {
     ssh "${SSH_OPTIONS[@]}" "${REMOTE_HOST}" \
         "docker exec -u www-data '${web_container}' vendor/bin/typo3 sitepackage:seed-poppy --allow-production \
          && docker exec -u www-data '${web_container}' vendor/bin/typo3 cache:flush --group pages"
-    echo 'Poppy native content published. Test /poppy/demo using the lab login.'
+    echo 'Poppy native content published. Test /poppy/demo.'
 }
 
 publish_downloads_page() {

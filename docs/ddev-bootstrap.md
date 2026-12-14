@@ -231,24 +231,9 @@ tar -xzOf public/fileadmin/_downloads/db-public.tar.gz db-public.sql \
 
 One INSERT is expected: the demo administrator.
 
-The deployed lab is behind HTTP basic auth (`<Location />` in
-`docker/coolify/apache-vhost.conf`), but that block lets the addresses in
-`TYPO3_LAB_ALLOWED_IPS` and the Poppy protocol paths through without a login.
-Until 2026-12-06 that exception covered `/fileadmin/_downloads/` too, so an
-allow-listed address fetched old snapshot files without credentials while the
-page said the downloads asked for them. The vhost now denies
-`/fileadmin/_downloads/` to everyone (`Require all denied`, a `<LocationMatch>`
-after the `<Location />` block); if the offer comes back, that line becomes
-`Require valid-user`, without the allow-list. `public/.htaccess` is
-untouched: an earlier version of this carried an exemption for the download
-path, which worked but only stayed safe as long as that `<Location />` block
-existed, and it is the `.htaccess` that ships with a clone, not the vhost.
-
-Worth knowing if that ever gets revisited: a grant in the vhost cannot lift a
-deny written in `.htaccess`. Authorization from `.htaccess` is merged last, and
-a `<Location>` grant does not override it — verified by testing, where a
-`<Location>` *deny* took effect immediately while a `<Location>` *grant* on the
-same path stayed 403. The exemption can only live in `.htaccess`, or not exist.
+The public lab denies all direct requests to `/fileadmin/_downloads/` in
+`docker/coolify/apache-vhost.conf`. Keep all snapshot archives outside the
+document root even when testing locally.
 
 `public/fileadmin` is git-ignored and a deployment ships code only, so neither
 the artifacts nor the *Downloads* page record travel with a push. For the live

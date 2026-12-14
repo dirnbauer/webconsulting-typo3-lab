@@ -4,8 +4,7 @@ declare(strict_types=1);
 
 /**
  * Live regression for server rejection feedback with the client summary disabled.
- * Run inside the lab web container, where Basic Auth credentials are environment
- * variables. This submits hidden form state only: required fields and CAPTCHA
+ * Run inside the lab web container. This submits hidden form state only: required fields and CAPTCHA
  * remain empty, so the request must be rejected without saving or sending mail.
  *
  * Usage: php check-powermail-server-errors.php CONTACT_URL EXPECTED_CAPTCHA_ERROR
@@ -23,8 +22,6 @@ curl_setopt_array($curl, [
     CURLOPT_RETURNTRANSFER => true,
     CURLOPT_TIMEOUT => 40,
     CURLOPT_COOKIEFILE => '',
-    CURLOPT_HTTPAUTH => CURLAUTH_BASIC,
-    CURLOPT_USERPWD => getenv('BASIC_AUTH_USER') . ':' . getenv('BASIC_AUTH_PASSWORD'),
 ]);
 $request = static function (string $requestUrl, ?array $data = null) use ($curl): array {
     curl_setopt($curl, CURLOPT_URL, $requestUrl);

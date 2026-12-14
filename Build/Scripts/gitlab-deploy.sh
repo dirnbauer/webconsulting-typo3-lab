@@ -58,7 +58,7 @@ for _ in $(seq 1 90); do
     state="$(api GET "/deployments/${deployment}" | json '.status // empty' || true)"
     case "${state}" in
         finished) break ;;
-        failed|cancelled*) echo "Deployment ${deployment} ended as ${state}; the previous containers keep serving." >&2; exit 1 ;;
+        failed|cancelled*) echo "Deployment ${deployment} ended as ${state}." >&2; exit 1 ;;
     esac
     sleep 10
 done
@@ -85,10 +85,9 @@ if [ "${status}" != "running:healthy" ]; then
     exit 1
 fi
 
-# 401 is Apache's Basic Auth, so this only proves the proxy and Apache answer.
-# The container health check above covers TYPO3: it requests a real page.
+# Check the public edge independently of the internal TYPO3 probe.
 code="$(curl -s -o /dev/null -w '%{http_code}' --max-time 30 "${site_url}" || true)"
 case "${code}" in
-    200|401) echo "${site_url} answers ${code}. Live: ${tag}" ;;
+    200) echo "${site_url} answers ${code}. Live: ${tag}" ;;
     *) echo "${site_url} answers ${code:-nothing}." >&2; exit 1 ;;
 esac
