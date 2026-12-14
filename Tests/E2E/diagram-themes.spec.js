@@ -81,9 +81,11 @@ for (const url of ["/ai/typewright-connector/", ...["a2a", "a2ui", "ag-ui", "ap2
       await selectTheme(page, mode);
       await expect(frame.contentFrame().locator("html")).toHaveAttribute("data-theme", mode);
       await expect(page.locator("[data-anx-diagram-open]").first()).toHaveAttribute("href", new RegExp("theme=" + mode));
-      await expect.poll(() => frame.contentFrame().locator("html").evaluate(el =>
-        getComputedStyle(el).getPropertyValue("--arrow-emphasis").trim()
-      )).toBe(mode === "light" ? "#145e74" : "#74d4ef");
+      // A theme switch can replace the iframe document between reads.
+      // Let the locator reacquire its root throughout the CSS assertion.
+      await expect(frame.contentFrame().locator("html")).toHaveCSS(
+        "--arrow-emphasis", mode === "light" ? "#145e74" : "#74d4ef"
+      );
     }
   });
 }
