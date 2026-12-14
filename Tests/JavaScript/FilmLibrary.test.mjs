@@ -41,3 +41,29 @@ test('published films have complete media and selectable captions in all four si
         }
     }
 });
+
+test('each film and walkthrough has its own cover in the orientation of its video', async () => {
+    const { topics } = await import('../../packages/site_package/Build/Film/lib/poster-topics.mjs');
+    const { createHash } = await import('node:crypto');
+    const digests = new Set();
+    function check(id, file, portrait = false) {
+        assert.ok(topics[id], id);
+        const bytes = readFileSync(file);
+        assert.equal(bytes.toString('ascii', 8, 16), 'WEBPVP8 ', id);
+        const width = bytes.readUInt16LE(26) & 0x3fff;
+        const height = bytes.readUInt16LE(28) & 0x3fff;
+        assert.deepEqual([width, height], portrait ? [720, 1280] : [1600, 900], id);
+        const digest = createHash('sha256').update(bytes).digest('hex');
+        assert.ok(!digests.has(digest), 'Repeated poster: ' + id);
+        digests.add(digest);
+    }
+    for (const file of manifests) {
+        const film = JSON.parse(readFileSync(join(library, file), 'utf8'));
+        check(film.id, join(library, dirname(file), film.poster), film.width < film.height);
+    }
+    check('templates', join(library, '../templates-film-poster.webp'));
+    const tours = JSON.parse(readFileSync(join(library, '../../Data/Walkthroughs.json'), 'utf8'));
+    for (const { film } of Object.values(tours)) {
+        if (film) check('tour-' + film, join(library, '../../../Public/Walkthroughs', film + '.webp'));
+    }
+});

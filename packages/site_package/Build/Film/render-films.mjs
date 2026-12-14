@@ -595,7 +595,7 @@ try {
             const mp4 = join(OUT, `${id}.mp4`);
             await ffmpeg(['-i', join(target, current), '-map', '0:v', '-c:v', 'copy', '-an', mp4]);
             const poster = join(OUT, `${id}-poster.png`);
-            writeFileSync(poster, await renderPoster(page, id, header(spec, duration)));
+            writeFileSync(poster, await renderPoster(page, id, header(spec, duration), false, duration / 1000));
             await finish(id, spec, mp4, poster, timeline);
         } else {
             console.log(`${id}: ${(duration / 1000).toFixed(1)} s, ${timeline.lines.length} lines`);
@@ -605,7 +605,7 @@ try {
             await Promise.all(pages.slice(1).map((p) => p.close()));
             const mp4 = join(OUT, `${id}.mp4`);
             const poster = join(OUT, `${id}-poster.png`);
-            if (!(REMAKE && REFRESH_PICTURE)) writeFileSync(poster, await renderPoster(page, id, header(spec, duration)));
+            if (!(REMAKE && REFRESH_PICTURE)) writeFileSync(poster, await renderPoster(page, id, header(spec, duration), false, duration / 1000));
             await finishEncoding();
             encoding = (async () => {
                 await ffmpeg(webArgs({ input: master, crf: CRF, output: mp4 }));

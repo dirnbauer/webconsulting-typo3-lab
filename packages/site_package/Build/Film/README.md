@@ -345,14 +345,9 @@ previous showcase video on the lab root. The old records remain hidden for rollb
 
 ### Film posters
 
-The renderer uses the webconsulting OG layout from `lib/poster.mjs` with
-the local wordmark, Hanken Grotesk and a still from the demo. The home poster shows Records List cards, then the film opens in the Element Library. Adjust the frame fractions in `posters.mjs` after a recut to avoid capturing fades. Run `node posters.mjs` to refresh
-all posters after localization, including nested films, the portrait talk and the separate templates overview.
-This pass hashes the WebP independently of the MP4. It leaves sound,
-timing, subtitles and transcripts unchanged. Check the planned changes
-with `ddev typo3 sitepackage:films:seed --posters-only --sync-playback --dry-run` before
-using `--posters-only --sync-playback`. Playback starts on request unless a film explicitly enables autoplay. This preserves the published MP4 even if a different
-cut exists locally. Seed new cuts separately with their captions and transcript.
+Run `node posters.mjs` to refresh the library, the portrait talk, the templates overview and the six recorded walkthroughs. For one cover use `--film=innesto` or `--film=tour-winter-tree`. Each entry in `lib/poster-topics.mjs` supplies the short topic, the Lucide glyph and an optional shorter title. The artwork uses the local webconsulting wordmark, Hanken Grotesk and the icon font shipped by Desiderio. It reserves the centre for the player button and fits titles before writing any images.
+
+The renderer reads duration from the film manifest or from the walkthrough MP4 via ffprobe. It hashes library WebPs independently of the MP4. Audio, timing, subtitles and transcripts stay unchanged. Check the planned file changes with `ddev typo3 sitepackage:films:seed --posters-only --dry-run` before using `--posters-only`. The walkthroughs load their posters directly from the site package. Use `--sync-playback` only if you also intend to change autoplay settings.
 
 ### Expandable transcripts
 
