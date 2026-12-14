@@ -24,15 +24,15 @@ final readonly class XPostHook
         }
         $url = trim($row['tx_sitepackage_x_url'] ?? '');
         $deadline = microtime(true) + 8;
-        $posts = XThread::collect($url, (bool)($row['tx_sitepackage_xthread'] ?? false), function (string $handle, string $postId) use ($deadline): array {
-            // Keep the published example reproducible, including on offline installations.
-            if ($handle === 'LDT0545') {
-                $fixture = dirname(__DIR__, 2) . '/Resources/Private/Data/Content/debugging/posts.json';
-                foreach (json_decode((string)file_get_contents($fixture), true, 16, JSON_THROW_ON_ERROR) as $post) {
-                    if ($post['id'] === $postId) {
-                        return $post;
-                    }
-                }
+        $thread = (bool)($row['tx_sitepackage_xthread'] ?? false);
+        $fixture = [];
+        if (strcasecmp(XThread::parse($url)[0] ?? '', 'LDT0545') === 0) {
+            $file = dirname(__DIR__, 2) . '/Resources/Private/Data/Content/debugging/posts.json';
+            $fixture = array_column(json_decode((string)file_get_contents($file), true, 16, JSON_THROW_ON_ERROR), null, 'id');
+        }
+        $fetch = function (string $handle, string $postId) use ($deadline, $fixture): array {
+            if (isset($fixture[$postId])) {
+                return $fixture[$postId];
             }
             $remaining = $deadline - microtime(true);
             if ($remaining < 0.1) {
@@ -47,9 +47,31 @@ final readonly class XPostHook
             } catch (\Exception) {
                 return [];
             }
-        });
-        if ($posts === [] && $url === ($old['tx_sitepackage_x_url'] ?? '')) {
-            return;
+        };
+        $discover = function (string $handle, string $root) use ($deadline, $fixture): array {
+            if (isset($fixture[$root])) {
+                return array_column($fixture, 'id');
+            }
+            $remaining = $deadline - microtime(true);
+            if ($remaining < 0.1) {
+                return [];
+            }
+            try {
+                $response = $this->http->request("https://x.com/$handle/status/$root", 'GET', [
+                    'timeout' => min(3, $remaining), 'connect_timeout' => 2, 'allow_redirects' => false,
+                ]);
+                return XThread::replyIds($response->getBody()->read(2_000_000));
+            } catch (\Exception) {
+                return [];
+            }
+        };
+        $posts = XThread::collect($url, $thread, $fetch, $discover);
+        if ($url === ($old['tx_sitepackage_x_url'] ?? '')) {
+            $previous = json_decode((string)($old['tx_sitepackage_xsnapshot'] ?? ''), true);
+            // An incomplete upstream response must not truncate an existing thread.
+            if ($posts === [] || ($thread && is_array($previous) && count($posts) < count($previous))) {
+                return;
+            }
         }
         $fields['tx_sitepackage_xsnapshot'] = json_encode($posts, JSON_THROW_ON_ERROR | JSON_UNESCAPED_UNICODE);
     }
