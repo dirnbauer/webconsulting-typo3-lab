@@ -29,10 +29,13 @@ final readonly class DeferFriendlyCaptcha
         $assets = $event->getAssetCollector();
         $sdk = $assets->getJavaScripts($event->isPriority())['friendlycaptcha'] ?? null;
         $source = $sdk['source'] ?? '';
-        if (!is_string($source) || !str_starts_with($source, 'EXT:friendlycaptcha_official/Resources/Public/JavaScript/lib/')) {
+        if (is_string($source) && str_starts_with($source, 'EXT:friendlycaptcha_official/Resources/Public/JavaScript/lib/')) {
+            $uri = $this->publisher->generateUri($this->resources->createPublicResource($source), null);
+        } elseif (is_string($source) && preg_match('~^/_assets/vite/friendlycaptcha/\d+\.\d+\.\d+/site\.compat\.min\.js$~D', $source)) {
+            $uri = $source;
+        } else {
             return;
         }
-        $uri = $this->publisher->generateUri($this->resources->createPublicResource($source), null);
         $assets->removeJavaScript('friendlycaptcha')->addJavaScript(
             'friendlycaptcha',
             'EXT:site_package/Resources/Public/JavaScript/captcha-on-demand.js',

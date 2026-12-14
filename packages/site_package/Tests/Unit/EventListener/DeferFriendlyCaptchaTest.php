@@ -17,9 +17,25 @@ use Webconsulting\SitePackage\EventListener\DeferFriendlyCaptcha;
 final class DeferFriendlyCaptchaTest extends TestCase
 {
     #[Test]
+    public function defersTheBundledSiteSdkWithoutResolvingAnExtensionPath(): void
+    {
+        $listener = new DeferFriendlyCaptcha(
+            $this->createStub(SystemResourceFactory::class),
+            $this->createStub(SystemResourcePublisherInterface::class),
+        );
+        $assets = new AssetCollector();
+        $path = '/_assets/vite/friendlycaptcha/1.1.1/site.compat.min.js';
+        $assets->addJavaScript('friendlycaptcha', $path);
+        $listener(new BeforeJavaScriptsRenderingEvent($assets, false, false));
+        $script = $assets->getJavaScripts()['friendlycaptcha'];
+        self::assertStringEndsWith('/captcha-on-demand.js', $script['source']);
+        self::assertSame($path, $script['attributes']['data-sdk']);
+    }
+
+    #[Test]
     public function onlyTheLocalSdkIsDeferredOnceInItsOwnRenderingPass(): void
     {
-        $path = 'EXT:friendlycaptcha_official/Resources/Public/JavaScript/lib/sdk@1.1.1-site.compat.min.js';
+        $path = 'EXT:friendlycaptcha_official/Resources/Public/JavaScript/lib/sdk@0.1.26-site.compat.min.js';
         $factory = $this->createMock(SystemResourceFactory::class);
         $resource = $this->createStub(PublicResourceInterface::class);
         $factory->expects(self::once())->method('createPublicResource')->with($path)->willReturn($resource);
