@@ -1,0 +1,67 @@
+{
+  "version": 1,
+  "site": "desiderio",
+  "root": 505,
+  "records": [
+    {
+      "table": "desiderio_qa_item",
+      "uid": 7330,
+      "expect": {
+        "pid": 7962,
+        "sys_language_uid": 0,
+        "answer": "<p>News 14.1.2 on TYPO3 v14.3 and PHP 8.5. The extension supports TYPO3 v13.4 and v14.3 on PHP 8.2 to 8.5.</p>"
+      },
+      "set": {
+        "answer": "<p>News 14.1.3 on TYPO3 v14.3 and PHP 8.5. The extension supports TYPO3 v13.4 and v14.3 on PHP 8.2 to 8.5.</p>"
+      }
+    },
+    {
+      "table": "desiderio_qa_item",
+      "uid": 7362,
+      "expect": {
+        "pid": 1076,
+        "sys_language_uid": 0,
+        "answer": "<p>Yes, through a maintained fork. Because in2code has no TYPO3 v14 release yet, the fork ports the upstream 13 line to TYPO3 v14.3.6 or newer. It runs on PHP 8.3 to 8.5, and the package name stays in2code/powermail.</p>"
+      },
+      "set": {
+        "answer": "<p>Yes, through a maintained fork.</p><p>This lab uses in2code’s official TYPO3 v14 releases of Powermail and Powermail Conditions. Its <a href=\"https://www.in2code.de/agentur/typo3-extensions/early-access-programm/\">Early Access Programme</a> offers private GitHub access or a private Packagist repository with a token.</p>"
+      }
+    },
+    {
+      "table": "desiderio_qa_item",
+      "uid": 7364,
+      "expect": {
+        "pid": 1076,
+        "sys_language_uid": 0,
+        "answer": "<p>Powermail, the forks and the Desiderio templates are free under GPL-2.0-or-later. Friendly Captcha is an external service with its own terms.</p>"
+      },
+      "set": {
+        "answer": "<p>Early Access costs €389 for sponsors or €189 for freelancers, paid once. Existing customers pay €349 or €179 respectively. Private Packagist access costs an extra €15 through 31 March 2027. All prices exclude VAT. The Desiderio templates are free. Friendly Captcha has its own pricing.</p>"
+      }
+    },
+    {
+      "table": "desiderio_qa_item",
+      "uid": 7375,
+      "expect": {
+        "pid": 1080,
+        "sys_language_uid": 0,
+        "answer": "<p>Version 3.1.2 supports TYPO3 12.3 to 14.3 on PHP 8.2 or newer, and this lab runs it on TYPO3 v14.3 with PHP 8.4. It is published by sgalinski under GPL-2.0-or-later.</p>"
+      },
+      "set": {
+        "answer": "<p>Version 3.2.0 supports TYPO3 12.3 to 14.3 on PHP 8.2 or newer, and this lab runs it on TYPO3 v14.3 with PHP 8.5. It is published by sgalinski under GPL-2.0-or-later.</p>"
+      }
+    },
+    {
+      "table": "tt_content",
+      "uid": 169041,
+      "expect": {
+        "pid": 8183,
+        "sys_language_uid": 0,
+        "sidebar_content": "<p><strong>Say:</strong> “Scan our DDEV site at https://acme.ddev.site and tell me everything that fails WCAG 2.2 AA, page by page.”</p><p><strong>Call it by name:</strong> <code>/typo3-wcag22-aa-agentic</code> in Claude Code and Cursor, <code>$typo3-wcag22-aa-agentic</code> in Codex, <code>@typo3-wcag22-aa-agentic</code> in Windsurf.</p><ul><li><a href=\"https://github.com/dirnbauer/typo3-skills/blob/main/skills/typo3-wcag22-aa-agentic/SKILL.md\">Read its SKILL.md on GitHub</a></li><li><a href=\"t3://page?uid=1030&amp;tx_solr%5Bq%5D=typo3-wcag22-aa-agentic\">See it in the skill search</a></li></ul><p>Superfeature, maintained in the collection by webconsulting.</p>"
+      },
+      "set": {
+        "sidebar_content": "<p><strong>Say:</strong> “Scan our DDEV site at <code>https://acme.ddev.site</code> and tell me everything that fails WCAG 2.2 AA, page by page.”</p><p><strong>Call it by name:</strong> <code>/typo3-wcag22-aa-agentic</code> in Claude Code and Cursor, <code>$typo3-wcag22-aa-agentic</code> in Codex, <code>@typo3-wcag22-aa-agentic</code> in Windsurf.</p><ul><li><a href=\"https://github.com/dirnbauer/typo3-skills/blob/main/skills/typo3-wcag22-aa-agentic/SKILL.md\">Read its SKILL.md on GitHub</a></li><li><a href=\"t3://page?uid=1030&amp;tx_solr%5Bq%5D=typo3-wcag22-aa-agentic\">See it in the skill search</a></li></ul><p>Superfeature, maintained in the collection by webconsulting.</p>"
+      }
+    }
+  ]
+}
