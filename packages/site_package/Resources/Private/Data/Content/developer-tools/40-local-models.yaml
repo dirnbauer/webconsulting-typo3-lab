@@ -65,10 +65,10 @@ blocks:
     link: "@page:deepseek"
     title: DeepSeek V4.1 Flash 1214
     text:
-      en: "<p>Compare five benchmarks with the October version. See what the API costs and why a 445 GB model file changes the hardware decision.</p>"
-      de: "<p>Vergleichen Sie fünf Benchmarks mit der Oktoberversion. Was kostet die API und welche Hardware braucht eine 445 GB große Modelldatei?</p>"
-      zh: "<p>对照 10 月版查看五项基准测试，了解 API 费用以及 445 GB 的模型文件对硬件选择的影响。</p>"
-      hu: "<p>Hasonlítsa össze az öt teszt eredményeit az októberi verzióval. Nézze meg az API díjait és a 445 GB-os modellfájl hardverigényét.</p>"
+      en: "<p>Compare five benchmarks with October’s release. Estimate API costs and check how much memory and SSD space you need for a local setup.</p>"
+      de: "<p>Vergleichen Sie fünf Benchmarks mit der Oktoberversion. Prüfen Sie die API-Kosten und den Bedarf an Arbeitsspeicher und SSD-Platz für den Eigenbetrieb.</p>"
+      zh: "<p>对照 10 月版查看五项基准测试，估算 API 费用，并了解本地部署所需的内存和 SSD 空间。</p>"
+      hu: "<p>Hasonlítsa össze az öt teszt eredményeit az októberi verzióval. Becsülje meg az API költségét és a helyi futtatáshoz szükséges memóriát és SSD-kapacitást.</p>"
   - icon: server
     link: "@page:hardware"
     title:
@@ -316,10 +316,10 @@ blocks:
     zh: 模型对比
     hu: A modellek összehasonlítása
   text:
-    en: The figures for Inkling and Qwen come from the model cards and Unsloth’s guides of 5 December. For DeepSeek we list the file size on 15 December 2026. Allow extra memory for the runtime and context.
-    de: Die Werte für Inkling und Qwen stammen aus den Modellkarten und den Unsloth-Anleitungen vom 5. Dezember. Bei DeepSeek steht die Dateigröße vom 15. Dezember 2026. Planen Sie zusätzlichen Speicher für Laufzeitumgebung und Kontext ein.
-    zh: Inkling 和 Qwen 的数据来自模型卡及 12 月 5 日的 Unsloth 指南。DeepSeek 一栏列出 2026 年 12 月 15 日的文件大小，运行环境和上下文还需额外内存。
-    hu: Az Inkling és a Qwen adatai a modellkártyákból és az Unsloth december 5-i útmutatóiból származnak. A DeepSeek esetében a 2026. december 15-i fájlméret szerepel. A futtatókörnyezet és a kontextus további memóriát igényel.
+    en: "Unsloth estimates memory as RAM plus graphics memory, or unified memory. The DeepSeek figure assumes the Engram table stays on SSD. Download sizes are listed in the model guide."
+    de: "Unsloth zählt Arbeits- und Grafikspeicher zusammen oder rechnet mit gemeinsamem Speicher. Bei DeepSeek bleibt die Engram-Tabelle auf der SSD. Die Downloadgrößen stehen auf der Modellseite."
+    zh: "Unsloth 将内存与显存相加，或按统一内存计算。DeepSeek 一栏假设 Engram 表保留在 SSD 上。下载大小见模型指南。"
+    hu: "Az Unsloth a RAM és a videomemória összegével vagy az egyesített memóriával számol. A DeepSeek esetében az Engram táblázat az SSD-n marad. A letöltési méretek a modell oldalán találhatók."
 - id: compare
   type: table
   columns:
@@ -382,15 +382,12 @@ blocks:
     - Ollama, llama.cpp, vLLM, SGLang, Unsloth
   - - DeepSeek V4.1 Flash 1214
     - DeepSeek, MIT
-    - 763B
-    - en: 445 GB file (Q4_K_M)
-      de: 445 GB Dateigröße (Q4_K_M)
-      zh: 文件大小 445 GB（Q4_K_M）
-      hu: 445 GB-os fájl (Q4_K_M)
-    - en: DeepSeek reference code for the original weights
-      de: DeepSeek-Referenzcode für die Originalgewichte
-      zh: 用于原始权重的 DeepSeek 参考代码
-      hu: A DeepSeek referenciakódja az eredeti súlyokhoz
+    - en: 763 billion
+      de: 763 Milliarden
+      zh: 7630 亿
+      hu: 763 milliárd
+    - ≈ 128 GB (UD-Q4_K_XL)
+    - Unsloth Desktop, llama.cpp
 - id: connect-intro
   type: section
   anchor: connect
@@ -523,6 +520,6 @@ blocks:
   - title: DeepSeek · V4.1 Flash 1214
     url: https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214
     read: '2026-12-15'
-  - title: OpenferenceLabs · DeepSeek V4.1 Flash 1214 Q4_K_M
-    url: https://huggingface.co/OpenferenceLabs/DeepSeek-V4.1-Flash-1214-GGUF/tree/main
+  - title: Unsloth · DeepSeek V4.1 Flash 1214
+    url: https://unsloth.ai/docs/models/deepseek-v4.1-flash
     read: '2026-12-15'
