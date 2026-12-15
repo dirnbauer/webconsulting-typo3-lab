@@ -5,12 +5,18 @@ declare(strict_types=1);
 use Webconsulting\SitePackage\Middleware\BasicAuthSafeBackendDenial;
 use Webconsulting\SitePackage\Middleware\BasicAuthSafeFrontendEditDenial;
 use Webconsulting\SitePackage\Middleware\HomeProposalSwitch;
+use Webconsulting\SitePackage\Middleware\MonitoringReportPrivacy;
 use Webconsulting\SitePackage\Middleware\PreserveFrontendEditorSession;
 use Webconsulting\SitePackage\Middleware\SplitCombinedSolrTypeFilter;
 use Webconsulting\SitePackage\Middleware\TrademarkNotice;
 
 return [
     'frontend' => [
+        'webconsulting/site-package/monitoring-report-privacy' => [
+            'target' => MonitoringReportPrivacy::class,
+            'after' => ['typo3/cms-core/normalized-params-attribute'],
+            'before' => ['typo3/cms-frontend/eid'],
+        ],
         'webconsulting/site-package/preserve-frontend-editor-session' => [
             'target' => PreserveFrontendEditorSession::class,
             'after' => [
