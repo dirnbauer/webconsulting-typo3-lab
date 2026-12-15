@@ -35,7 +35,7 @@ fi
 
 release="${CI_JOB_ID:?Missing GitLab job ID}-${tag}"
 printf '%s\n' "$release" | grep -Eq '^[1-9][0-9]{0,18}-[a-f0-9]{40}$' || exit 1
-body="$(jq -cn --arg value "$release" '{key:"LAB_ROLLING_RELEASE",value:$value,is_preview:false,is_build_time:false}')"
+body="$(jq -cn --arg value "$release" '{key:"LAB_ROLLING_RELEASE",value:$value,is_preview:false,is_buildtime:false}')"
 api PATCH "/applications/${app_uuid}/envs" -H 'Content-Type: application/json' -d "$body" >/dev/null 2>&1 \
     || api POST "/applications/${app_uuid}/envs" -H 'Content-Type: application/json' -d "$body" >/dev/null
 
