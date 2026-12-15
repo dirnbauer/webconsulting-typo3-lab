@@ -1374,20 +1374,20 @@
         },
         {
             "name": "friendsoftypo3/visual-editor",
-            "version": "1.12.0",
+            "version": "1.13.2",
             "source": {
                 "type": "git",
                 "url": "https://github.com/FriendsOfTYPO3/visual_editor.git",
-                "reference": "b50dbb11f4bf63801d9b7842cf82e3dddd485092"
+                "reference": "c87dbfa9e35ae9986e51913e3e8b92f38e164762"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/FriendsOfTYPO3/visual_editor/zipball/b50dbb11f4bf63801d9b7842cf82e3dddd485092",
-                "reference": "b50dbb11f4bf63801d9b7842cf82e3dddd485092",
+                "url": "https://api.github.com/repos/FriendsOfTYPO3/visual_editor/zipball/c87dbfa9e35ae9986e51913e3e8b92f38e164762",
+                "reference": "c87dbfa9e35ae9986e51913e3e8b92f38e164762",
                 "shasum": ""
             },
             "require": {
-                "php": "~8.2.0 || ~8.3.0 || ~8.4.0 || ~8.5.0",
+                "php": "~8.2.0 || ~8.3.0 || ~8.4.0 || ~8.5.0 || ~8.6.0",
                 "typo3/cms-backend": "^13.4.22 || ^14.3.0",
                 "typo3/cms-core": "^13.4.22 || ^14.3.0",
                 "typo3/cms-extbase": "^13.4.22 || ^14.3.0",
@@ -1397,6 +1397,7 @@
             },
             "require-dev": {
                 "b13/container": "^3.2.3",
+                "phpstan/phpstan": "~2.3.7",
                 "phpunit/phpunit": "^11.5.55",
                 "pluswerk/grumphp-config": "^10.2.7 || ^11.0.8",
                 "saschaegerer/phpstan-typo3": "^2.1.1 || ^3.0.1",
@@ -1443,10 +1444,10 @@
             ],
             "support": {
                 "issues": "https://github.com/FriendsOfTYPO3/visual_editor/issues",
-                "source": "https://github.com/FriendsOfTYPO3/visual_editor/tree/1.12.0"
+                "source": "https://github.com/FriendsOfTYPO3/visual_editor/tree/1.13.2"
             },
-            "time": "2026-12-03T06:37:21+00:00",
-            "published-time": "2026-12-03T06:43:37+00:00"
+            "time": "2026-12-14T17:29:18+00:00",
+            "published-time": "2026-12-14T17:33:13+00:00"
         },
         {
             "name": "georgringer/context-edit-records",
@@ -2865,16 +2866,16 @@
         },
         {
             "name": "lochmueller/staticfilecache",
-            "version": "16.3.0",
+            "version": "16.3.2",
             "source": {
                 "type": "git",
                 "url": "https://github.com/lochmueller/staticfilecache.git",
-                "reference": "d0692cdc244ca0ed71bd72f6de643ab31f506dd7"
+                "reference": "cb9d56b35d59da6c42bd91e423ff84e874b28630"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/lochmueller/staticfilecache/zipball/d0692cdc244ca0ed71bd72f6de643ab31f506dd7",
-                "reference": "d0692cdc244ca0ed71bd72f6de643ab31f506dd7",
+                "url": "https://api.github.com/repos/lochmueller/staticfilecache/zipball/cb9d56b35d59da6c42bd91e423ff84e874b28630",
+                "reference": "cb9d56b35d59da6c42bd91e423ff84e874b28630",
                 "shasum": ""
             },
             "require": {
@@ -2944,8 +2945,8 @@
                     "type": "github"
                 }
             ],
-            "time": "2026-11-24T12:40:47+00:00",
-            "published-time": "2026-11-24T12:40:53+00:00"
+            "time": "2026-12-14T21:41:13+00:00",
+            "published-time": "2026-12-14T21:41:19+00:00"
         },
         {
             "name": "logiscape/mcp-sdk-php",
@@ -5237,16 +5238,16 @@
         },
         {
             "name": "praetorius/vite-asset-collector",
-            "version": "2.0.1",
+            "version": "2.0.2",
             "source": {
                 "type": "git",
                 "url": "https://github.com/s2b/vite-asset-collector.git",
-                "reference": "1a0253eab235ab8a2e29759d58bfefcc3bde9dee"
+                "reference": "ac8c86b1deeffd3ebee76f931dfb6d6fe760a892"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/s2b/vite-asset-collector/zipball/1a0253eab235ab8a2e29759d58bfefcc3bde9dee",
-                "reference": "1a0253eab235ab8a2e29759d58bfefcc3bde9dee",
+                "url": "https://api.github.com/repos/s2b/vite-asset-collector/zipball/ac8c86b1deeffd3ebee76f931dfb6d6fe760a892",
+                "reference": "ac8c86b1deeffd3ebee76f931dfb6d6fe760a892",
                 "shasum": ""
             },
             "require": {
@@ -5272,7 +5273,7 @@
                     "Package": {
                         "providesPackages": []
                     },
-                    "version": "2.0.1",
+                    "version": "2.0.2",
                     "web-dir": ".Build/web",
                     "extension-key": "vite_asset_collector"
                 }
@@ -5289,10 +5290,10 @@
             "description": "Use AssetCollector to embed frontend assets generated by vite",
             "support": {
                 "issues": "https://github.com/s2b/vite-asset-collector/issues",
-                "source": "https://github.com/s2b/vite-asset-collector/tree/2.0.1"
+                "source": "https://github.com/s2b/vite-asset-collector/tree/2.0.2"
             },
-            "time": "2026-11-18T12:33:56+00:00",
-            "published-time": "2026-11-18T12:35:16+00:00"
+            "time": "2026-12-07T23:12:24+00:00",
+            "published-time": "2026-12-07T23:14:11+00:00"
         },
         {
             "name": "psr/cache",
