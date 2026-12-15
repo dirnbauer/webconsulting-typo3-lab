@@ -214,7 +214,7 @@ body[data-lab-level] #main-content figure:is(.chart, [class^="chart-"]) {
 }
 
 /* Lab edition, independent of the Composer package version. */
-.desiderio-header__logo::after,
+.desiderio-header__actions::after,
 .desiderio-footer__wordmark::after {
     content: "1214";
     content: "1214" / "Version 1214";
@@ -229,19 +229,7 @@ body[data-lab-level] #main-content figure:is(.chart, [class^="chart-"]) {
 }
 .desiderio-footer__wordmark::after { margin-inline-start: .55rem; }
 
-/* Keep the compact masthead as narrow as the original wordmark. */
-@media (max-width: 32rem) {
-    .desiderio-header .desiderio-header__logo {
-        display: grid;
-        grid-template-columns: auto auto;
-        justify-content: start;
-        row-gap: .125rem;
-    }
-    .desiderio-header__logo .desiderio-header__brand-mark { grid-row: span 2; }
-    .desiderio-header__logo::after {
-        grid-column: 2;
-        justify-self: start;
-        padding: 0 .25rem;
-        font-size: .625rem;
-    }
+/* The compact menu starts at 1024px. Keep the edition in the footer there. */
+@media (max-width: 1024px) {
+    .desiderio-header__actions::after { content: none; }
 }
