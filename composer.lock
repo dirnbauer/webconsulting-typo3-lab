@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "4e639d7510b769f79ced385949e763d2",
+    "content-hash": "8acd5a467d9a763c89ec677b9ac1c282",
     "packages": [
         {
             "name": "apache-solr-for-typo3/solr",
@@ -1516,16 +1516,16 @@
         },
         {
             "name": "georgringer/news",
-            "version": "14.1.3",
+            "version": "14.1.4",
             "source": {
                 "type": "git",
                 "url": "https://github.com/georgringer/news.git",
-                "reference": "477271370df776b2556156909ca5d5ea5a93fc03"
+                "reference": "b7ca5e3d15bed996a7378f421bf2a558a967602e"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/georgringer/news/zipball/477271370df776b2556156909ca5d5ea5a93fc03",
-                "reference": "477271370df776b2556156909ca5d5ea5a93fc03",
+                "url": "https://api.github.com/repos/georgringer/news/zipball/b7ca5e3d15bed996a7378f421bf2a558a967602e",
+                "reference": "b7ca5e3d15bed996a7378f421bf2a558a967602e",
                 "shasum": ""
             },
             "require": {
@@ -1551,6 +1551,7 @@
                 "a9f/typo3-fractor": "@dev",
                 "friendsofphp/php-cs-fixer": "^3.89.2",
                 "phpstan/phpdoc-parser": "^1.33.0",
+                "phpstan/phpstan": "2.3.7",
                 "phpunit/phpunit": "11.5.58",
                 "rector/rector": "2.8.5",
                 "ssch/typo3-rector": "3.17.0",
@@ -1626,8 +1627,8 @@
                     "type": "patreon"
                 }
             ],
-            "time": "2026-12-03T14:54:35+00:00",
-            "published-time": "2026-12-03T14:55:24+00:00"
+            "time": "2026-12-14T18:24:42+00:00",
+            "published-time": "2026-12-14T18:32:07+00:00"
         },
         {
             "name": "georgringer/numbered-pagination",
@@ -9986,6 +9987,83 @@
             "published-time": "2026-08-20T14:56:23+00:00"
         },
         {
+            "name": "t3monitor/t3monitoring_client",
+            "version": "11.0.3",
+            "source": {
+                "type": "git",
+                "url": "https://github.com/georgringer/t3monitoring_client.git",
+                "reference": "a645b7523feacfa3978dbcd3e62c3ca516a61465"
+            },
+            "dist": {
+                "type": "zip",
+                "url": "https://api.github.com/repos/georgringer/t3monitoring_client/zipball/a645b7523feacfa3978dbcd3e62c3ca516a61465",
+                "reference": "a645b7523feacfa3978dbcd3e62c3ca516a61465",
+                "shasum": ""
+            },
+            "require": {
+                "ext-mbstring": "*",
+                "php": "^8.2",
+                "typo3/cms-core": "^12 || ^13 || ^14",
+                "typo3/cms-extensionmanager": "^12 || ^13 || ^14",
+                "typo3/cms-install": "^12 || ^13 || ^14",
+                "typo3/cms-reports": "^12 || ^13 || ^14"
+            },
+            "require-dev": {
+                "friendsofphp/php-cs-fixer": "^3.13.0",
+                "typo3/coding-standards": "^v0.8.0",
+                "typo3/minimal": "^12 || ^13 || ^14",
+                "typo3/testing-framework": "^8 || ^9"
+            },
+            "type": "typo3-cms-extension",
+            "extra": {
+                "typo3/cms": {
+                    "Package": {
+                        "providesPackages": []
+                    },
+                    "version": "11.0.3",
+                    "web-dir": ".Build/web",
+                    "extension-key": "t3monitoring_client"
+                },
+                "branch-alias": {
+                    "dev-master": "11.x-dev"
+                }
+            },
+            "autoload": {
+                "psr-4": {
+                    "T3Monitor\\T3monitoringClient\\": "Classes"
+                }
+            },
+            "notification-url": "https://packagist.org/downloads/",
+            "license": [
+                "GPL-2.0-or-later"
+            ],
+            "description": "Client extension for the t3monitoring service",
+            "support": {
+                "issues": "https://github.com/georgringer/t3monitoring_client/issues",
+                "source": "https://github.com/georgringer/t3monitoring_client/tree/11.0.3"
+            },
+            "funding": [
+                {
+                    "url": "https://paypal.me/GeorgRinger/10",
+                    "type": "custom"
+                },
+                {
+                    "url": "https://www.amazon.de/hz/wishlist/ls/8F573K08TSDG",
+                    "type": "custom"
+                },
+                {
+                    "url": "https://github.com/georgringer",
+                    "type": "github"
+                },
+                {
+                    "url": "https://www.patreon.com/georgringer",
+                    "type": "patreon"
+                }
+            ],
+            "time": "2026-09-11T14:02:22+00:00",
+            "published-time": "2026-09-11T14:02:53+00:00"
+        },
+        {
             "name": "typo3/class-alias-loader",
             "version": "v2.0.1",
             "source": {
@@ -14039,6 +14117,44 @@
                 "source": "https://github.com/dirnbauer/typo3-skillspector"
             },
             "time": "2026-12-05T09:33:55+00:00"
+        },
+        {
+            "name": "webconsulting/t3ops-monitoring",
+            "version": "1.6.0",
+            "dist": {
+                "type": "path",
+                "url": "packages/t3ops-monitoring",
+                "reference": "19fe29aedcea8899b872b5849a5f3c1c3b7007cc"
+            },
+            "require": {
+                "php": "^8.3",
+                "t3monitor/t3monitoring_client": "*",
+                "typo3/cms-backend": "^12.4 || ^13.4 || ^14.3",
+                "typo3/cms-core": "^12.4 || ^13.4 || ^14.3"
+            },
+            "suggest": {
+                "mfd/typo3-prometheus": "Optional TYPO3 metrics exporter for 13.4 and 14.3. See the T3 Ops Prometheus setup."
+            },
+            "type": "typo3-cms-extension",
+            "extra": {
+                "typo3/cms": {
+                    "extension-key": "t3ops_monitoring",
+                    "version": "1.6.0"
+                }
+            },
+            "autoload": {
+                "psr-4": {
+                    "Webconsulting\\T3opsMonitoring\\": "Classes/"
+                }
+            },
+            "license": [
+                "GPL-2.0-or-later"
+            ],
+            "description": "Reports TYPO3 package versions and security configuration to T3 Ops and provides an administrator-only security review.",
+            "transport-options": {
+                "symlink": false,
+                "relative": true
+            }
         },
         {
             "name": "webconsulting/typo3-abilities",

@@ -85,6 +85,18 @@ if (getenv('IS_DDEV_PROJECT') !== 'true') {
                 ],
             ],
             'EXTENSIONS' => [
+                // Each environment owns its monitoring secret outside the image and starter download.
+                't3monitoring_client' => [
+                    'secret' => is_readable('/run/typo3-secrets/t3monitoring')
+                        ? trim((string)file_get_contents('/run/typo3-secrets/t3monitoring'))
+                        : '',
+                    // The client rejects an empty allowlist. Keep each stack's
+                    // ingress addresses with its credentials, outside the image.
+                    'allowedIps' => is_readable('/run/typo3-secrets/t3monitoring-ips')
+                        ? trim((string)file_get_contents('/run/typo3-secrets/t3monitoring-ips'))
+                        : '127.0.0.1',
+                    'enableDebugForErrors' => '0',
+                ],
                 'workos_auth' => [
                     // WorkOS owns authentication for its sessions, including
                     // email-code sign-in. Classic administrator logins keep

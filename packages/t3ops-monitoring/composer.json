@@ -1,0 +1,27 @@
+{
+  "name": "webconsulting/t3ops-monitoring",
+  "description": "Reports TYPO3 package versions and security configuration to T3 Ops and provides an administrator-only security review.",
+  "type": "typo3-cms-extension",
+  "version": "1.6.0",
+  "license": "GPL-2.0-or-later",
+  "require": {
+    "php": "^8.3",
+    "typo3/cms-core": "^12.4 || ^13.4 || ^14.3",
+    "typo3/cms-backend": "^12.4 || ^13.4 || ^14.3",
+    "t3monitor/t3monitoring_client": "*"
+  },
+  "suggest": {
+    "mfd/typo3-prometheus": "Optional TYPO3 metrics exporter for 13.4 and 14.3. See the T3 Ops Prometheus setup."
+  },
+  "autoload": {
+    "psr-4": {
+      "Webconsulting\\T3opsMonitoring\\": "Classes/"
+    }
+  },
+  "extra": {
+    "typo3/cms": {
+      "extension-key": "t3ops_monitoring",
+      "version": "1.6.0"
+    }
+  }
+}

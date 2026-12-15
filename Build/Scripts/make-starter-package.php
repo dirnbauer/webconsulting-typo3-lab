@@ -13,11 +13,12 @@ declare(strict_types=1);
  * extensions) — without any database dump, Fileadmin files or secrets.
  *
  * Only packages that cannot be installed publicly without an in2code Early
- * Access token or the lab-internal site_package are excluded:
+ * Access token or that belong to the lab deployment are excluded:
  * - in2code/powermail (in2code Early Access Packagist)
  * - in2code/powermail_cond (in2code Early Access Packagist)
  * - webconsulting/powermail-studio (public on GitHub, requires in2code/powermail)
  * - webconsulting/site-package (lab-internal path repository)
+ * - webconsulting/t3ops-monitoring and t3monitor/t3monitoring_client (internal monitoring)
  *
  * Never modifies files in the lab checkout; all transformations happen in memory
  * and are written directly into the target zip archive.
@@ -38,6 +39,8 @@ final class StarterPackageBuilder
         'in2code/powermail_cond',
         'webconsulting/powermail-studio',
         'webconsulting/site-package',
+        'webconsulting/t3ops-monitoring',
+        't3monitor/t3monitoring_client',
     ];
 
     /** @var list<string> */
@@ -45,6 +48,7 @@ final class StarterPackageBuilder
         'https://in2code.repo.packagist.com/webconsulting/',
         'https://github.com/dirnbauer/typo3-powermail-studio.git',
         'packages/site_package',
+        'packages/t3ops-monitoring',
     ];
 
     /** @var list<string> */
