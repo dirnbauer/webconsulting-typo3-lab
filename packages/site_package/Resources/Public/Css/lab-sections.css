@@ -212,3 +212,36 @@ body[data-lab-level] #main-content figure:is(.chart, [class^="chart-"]) {
         --chart-5: light-dark(#123340, #74d4ef);
     }
 }
+
+/* Lab edition, independent of the Composer package version. */
+.desiderio-header__logo::after,
+.desiderio-footer__wordmark::after {
+    content: "1214";
+    content: "1214" / "Version 1214";
+    font: 600 .6875rem/1.35 var(--font-mono, monospace);
+    font-variant-numeric: tabular-nums;
+    letter-spacing: .035em;
+    color: var(--foreground);
+    background-color: color-mix(in oklch, var(--primary) 8%, var(--background));
+    border: 1px solid color-mix(in oklch, var(--foreground) 17%, transparent);
+    border-radius: .375rem;
+    padding: .0625rem .35rem;
+}
+.desiderio-footer__wordmark::after { margin-inline-start: .55rem; }
+
+/* Keep the compact masthead as narrow as the original wordmark. */
+@media (max-width: 32rem) {
+    .desiderio-header .desiderio-header__logo {
+        display: grid;
+        grid-template-columns: auto auto;
+        justify-content: start;
+        row-gap: .125rem;
+    }
+    .desiderio-header__logo .desiderio-header__brand-mark { grid-row: span 2; }
+    .desiderio-header__logo::after {
+        grid-column: 2;
+        justify-self: start;
+        padding: 0 .25rem;
+        font-size: .625rem;
+    }
+}

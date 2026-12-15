@@ -75,6 +75,10 @@ test("the Desiderio wordmark fits with mobile search closed and open", async ({ 
   const header = page.locator(".desiderio-header");
   const wordmark = header.locator(".desiderio-header__wordmark");
   await expect(wordmark).toHaveText("Desiderio");
+  for (const selector of [".desiderio-header__logo", ".desiderio-footer__wordmark"]) {
+    const edition = await page.locator(selector).evaluate(node => getComputedStyle(node, "::after").content);
+    expect(edition).toContain("1214");
+  }
   for (const expanded of [false, true]) {
     if (expanded) {
       await header.locator("[data-d-header-search-toggle]").click();
