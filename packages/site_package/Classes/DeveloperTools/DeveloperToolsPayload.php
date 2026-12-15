@@ -57,6 +57,12 @@ final class DeveloperToolsPayload
     ];
     /** A source read on another day names it on the item: `read: '2026-12-06'`. `read: none` is our own record, which has no reading date. */
     public const SOURCES_DATES = [
+        '2026-12-15' => [
+            'en' => 'read on 15 December 2026',
+            'de' => 'gelesen am 15. Dezember 2026',
+            'zh' => '2026 年 12 月 15 日查阅',
+            'hu' => 'olvasva: 2026. december 15.',
+        ],
         '2026-12-12' => [
             'en' => 'read on 12 December 2026',
             'de' => 'gelesen am 12. Dezember 2026',

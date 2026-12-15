@@ -43,7 +43,7 @@ blocks:
     hu: Ismerje meg, mikor érdemes helyi nyílt súlyú modellt használni a TYPO3-munkához. Megtalálja a memóriaigényt, a futtatókörnyezetek telepítését, valamint az IDE, az ágens és a TYPO3 bekötését.
 - id: pages
   type: cards
-  columns: '3'
+  columns: '2'
   items:
   - icon: sparkles
     link: "@page:inkling"
@@ -61,6 +61,14 @@ blocks:
       de: "<p>Das neue Modell des Qwen-Teams von Alibaba mit 35 Milliarden Parametern, davon 3 Milliarden aktiv. Sein 4-Bit-Build ist für einen Laptop mit 32 GB Speicher bemessen.</p>"
       zh: "<p>阿里巴巴 Qwen 团队的新模型，共 350 亿参数，其中 30 亿处于激活状态。其 4 位版本按 32 GB 内存的笔记本设计。</p>"
       hu: "<p>Az Alibaba Qwen-csapatának új, 35 milliárd paraméteres modellje, ebből 3 milliárd aktív. 4 bites buildje 32 GB memóriás laptophoz van méretezve.</p>"
+  - icon: layers
+    link: "@page:deepseek"
+    title: DeepSeek V4.1 Flash 1214
+    text:
+      en: "<p>Compare five benchmarks with the October version. See what the API costs and why a 445 GB model file changes the hardware decision.</p>"
+      de: "<p>Vergleichen Sie fünf Benchmarks mit der Oktoberversion. Was kostet die API und welche Hardware braucht eine 445 GB große Modelldatei?</p>"
+      zh: "<p>对照 10 月版查看五项基准测试，了解 API 费用以及 445 GB 的模型文件对硬件选择的影响。</p>"
+      hu: "<p>Hasonlítsa össze az öt teszt eredményeit az októberi verzióval. Nézze meg az API díjait és a 445 GB-os modellfájl hardverigényét.</p>"
   - icon: server
     link: "@page:hardware"
     title:
@@ -308,10 +316,10 @@ blocks:
     zh: 模型对比
     hu: A modellek összehasonlítása
   text:
-    en: Figures from the model cards and the Unsloth guides of 5 December 2026. Memory is total memory for the whole model (RAM plus graphics memory, or unified memory), as Unsloth publishes it.
-    de: Werte aus den Model Cards und den Unsloth-Anleitungen vom 5. Dezember 2026. Speicher meint den gesamten Speicher für das ganze Modell (RAM plus Grafikspeicher oder gemeinsamer Speicher), wie Unsloth ihn angibt.
-    zh: 数据来自 2026 年 12 月 5 日的模型卡和 Unsloth 指南。内存指运行整个模型所需的总内存（内存加显存，或统一内存），与 Unsloth 公布的口径一致。
-    hu: Az adatok a modellkártyákból és az Unsloth 2026. december 5-i útmutatóiból származnak. A memória a teljes modellhez szükséges összes memória (RAM plusz grafikus memória, vagy egyesített memória), ahogy az Unsloth közli.
+    en: The figures for Inkling and Qwen come from the model cards and Unsloth’s guides of 5 December. For DeepSeek we list the file size on 15 December 2026. Allow extra memory for the runtime and context.
+    de: Die Werte für Inkling und Qwen stammen aus den Modellkarten und den Unsloth-Anleitungen vom 5. Dezember. Bei DeepSeek steht die Dateigröße vom 15. Dezember 2026. Planen Sie zusätzlichen Speicher für Laufzeitumgebung und Kontext ein.
+    zh: Inkling 和 Qwen 的数据来自模型卡及 12 月 5 日的 Unsloth 指南。DeepSeek 一栏列出 2026 年 12 月 15 日的文件大小，运行环境和上下文还需额外内存。
+    hu: Az Inkling és a Qwen adatai a modellkártyákból és az Unsloth december 5-i útmutatóiból származnak. A DeepSeek esetében a 2026. december 15-i fájlméret szerepel. A futtatókörnyezet és a kontextus további memóriát igényel.
 - id: compare
   type: table
   columns:
@@ -372,6 +380,17 @@ blocks:
       zh: 检查点约 20 GB；建议 32 GB 内存
       hu: körülbelül 20 GB-os checkpoint; 32 GB memória ajánlott
     - Ollama, llama.cpp, vLLM, SGLang, Unsloth
+  - - DeepSeek V4.1 Flash 1214
+    - DeepSeek, MIT
+    - 763B
+    - en: 445 GB file (Q4_K_M)
+      de: 445 GB Dateigröße (Q4_K_M)
+      zh: 文件大小 445 GB（Q4_K_M）
+      hu: 445 GB-os fájl (Q4_K_M)
+    - en: DeepSeek reference code for the original weights
+      de: DeepSeek-Referenzcode für die Originalgewichte
+      zh: 用于原始权重的 DeepSeek 参考代码
+      hu: A DeepSeek referenciakódja az eredeti súlyokhoz
 - id: connect-intro
   type: section
   anchor: connect
@@ -447,10 +466,10 @@ blocks:
     link: https://unsloth.ai/docs/models/qwen4
     title: Unsloth
     text:
-      en: "<p>Quantised GGUF builds of both models and an MLX build of Qwen 4. Their guides publish memory requirements and speed tests for each size.</p>"
-      de: "<p>Quantisierte GGUF-Builds beider Modelle und ein MLX-Build von Qwen 4. Die Anleitungen nennen Speicherbedarf und eigene Geschwindigkeitstests für jede Größe.</p>"
-      zh: "<p>提供两个模型的量化 GGUF 构建和 Qwen 4 的 MLX 构建，指南中公开各规格的内存需求与实测速度。</p>"
-      hu: "<p>Mindkét modell kvantált GGUF-buildjei és a Qwen 4 MLX-buildje. Útmutatóik minden mérethez közlik a memóriaigényt és a sebességméréseket.</p>"
+      en: "<p>Unsloth offers GGUF builds for Inkling Small and Qwen 4, plus an MLX build for Qwen 4. Their guides publish memory requirements and speed tests for each size.</p>"
+      de: "<p>Unsloth bietet GGUF-Builds für Inkling Small und Qwen 4 sowie einen MLX-Build für Qwen 4. Die Anleitungen nennen Speicherbedarf und eigene Geschwindigkeitstests für jede Größe.</p>"
+      zh: "<p>提供 Inkling Small 和 Qwen 4 的量化 GGUF 构建和 Qwen 4 的 MLX 构建，指南中公开各规格的内存需求与实测速度。</p>"
+      hu: "<p>Az Inkling Small és a Qwen 4 kvantált GGUF-buildjei és a Qwen 4 MLX-buildje. Útmutatóik minden mérethez közlik a memóriaigényt és a sebességméréseket.</p>"
   - icon: terminal
     link: https://github.com/ggml-org/llama.cpp
     title: llama.cpp (ggml-org)
@@ -501,3 +520,9 @@ blocks:
     url: https://mia-ai.net/
   - title: Mia’s AI Lab on GitHub
     url: https://github.com/MiaAI-Lab
+  - title: DeepSeek · V4.1 Flash 1214
+    url: https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214
+    read: '2026-12-15'
+  - title: OpenferenceLabs · DeepSeek V4.1 Flash 1214 Q4_K_M
+    url: https://huggingface.co/OpenferenceLabs/DeepSeek-V4.1-Flash-1214-GGUF/tree/main
+    read: '2026-12-15'

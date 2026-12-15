@@ -15,6 +15,7 @@ final class DeveloperToolsPayloadTest extends TestCase
 
     /** Fields each element type may set, besides the ones every element has. */
     private const FIELDS = [
+        'desiderio_featurevideo' => ['header', 'video_url'],
         'desiderio_headerpage' => ['eyebrow', 'header', 'subheadline', 'variant'],
         'desiderio_headersection' => ['header', 'subheadline', 'tx_desiderio_anchor', 'variant'],
         'desiderio_textmedia' => ['header', 'content', 'shadcn_layout', 'media_rounded', 'button_link', 'button_text'],
@@ -57,7 +58,7 @@ final class DeveloperToolsPayloadTest extends TestCase
         );
     }
 
-    public function testTheSectionHasItsSevenPagesBelowOneOverview(): void
+    public function testTheSectionHasItsEightPagesBelowOneOverview(): void
     {
         $pages = array_values(array_filter(self::records(), static fn (array $record): bool => $record['table'] === 'pages'));
         self::assertSame([
@@ -67,6 +68,7 @@ final class DeveloperToolsPayloadTest extends TestCase
             '/developer-tools/local-models',
             '/developer-tools/local-models/inkling-small',
             '/developer-tools/local-models/qwen-4-35b',
+            '/developer-tools/local-models/deepseek-v4-1-flash-1214',
             '/developer-tools/local-models/hardware',
         ], array_map(static fn (array $page): string => $page['set']['slug'], $pages));
         self::assertSame(self::ROOT, $pages[0]['pid'], 'the overview sits below the site root');
@@ -74,7 +76,7 @@ final class DeveloperToolsPayloadTest extends TestCase
             self::assertStringStartsWith('@NEW_devtools_page_', (string)$page['pid']);
             self::assertSame(0, $page['set']['nav_hide'], 'every page is in the menu');
         }
-        self::assertSame(['root' => ['overview'], 'overview' => ['openidea', 't3code', 'localmodels'], 'localmodels' => ['inkling', 'qwen', 'hardware']], self::section()->pageOrder());
+        self::assertSame(['root' => ['overview'], 'overview' => ['openidea', 't3code', 'localmodels'], 'localmodels' => ['inkling', 'qwen', 'deepseek', 'hardware']], self::section()->pageOrder());
     }
 
     public function testPagesComeFirstAndEveryReferenceNamesAnEarlierRecord(): void
@@ -199,7 +201,7 @@ final class DeveloperToolsPayloadTest extends TestCase
             foreach ($entries[1] as $entry) {
                 self::assertLessThanOrEqual(1, substr_count($entry, 'read on'), $record['key'] . ': ' . $entry);
                 if (str_contains($entry, 'href=') || str_contains($entry, 'read on')) {
-                    self::assertMatchesRegularExpression('#, read on [56] December 2026$#', $entry, $record['key']);
+                    self::assertMatchesRegularExpression('#, read on (?:[56]|15) December 2026$#', $entry, $record['key']);
                 }
             }
             preg_match_all('/href="([^"]+)"/', $html, $links);

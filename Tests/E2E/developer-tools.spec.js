@@ -10,6 +10,7 @@ const PAGES = [
   "/developer-tools/local-models/",
   "/developer-tools/local-models/inkling-small/",
   "/developer-tools/local-models/qwen-4-35b/",
+  "/developer-tools/local-models/deepseek-v4-1-flash-1214/",
   "/developer-tools/local-models/hardware/",
 ];
 const LANGUAGES = ["", "/de", "/zh", "/hu"];
