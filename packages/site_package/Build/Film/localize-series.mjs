@@ -59,14 +59,10 @@ function track(en, localized, lang) {
     });
 }
 
-// The editorial introduction can change independently of the recorded narration.
-const homeIntro = {
-    en: `<p><strong>One homepage, three themes.</strong> We built this entire site with Desiderio content elements. Watch the colours, fonts and buttons change while the content stays the same.</p>\n<p><strong>Let visitors request a demo.</strong> Add “Demo Request” from the Visual Editor’s Element Library. The form is already set up.</p>\n<p><strong>Choose what goes live.</strong> With Easy Workspace, you can publish the form today and keep tomorrow’s article in draft.</p>`,
-    de: `<p><strong>Eine Startseite, drei Designs.</strong> Wir haben die ganze Website mit Desiderio-Inhaltselementen gebaut. Beim Themewechsel ändern sich Farben, Schriften und Buttons. Die Inhalte bleiben gleich.</p>\n<p><strong>Demo-Anfragen direkt auf der Seite.</strong> Wählen Sie im Visual Editor „Demo Request“ aus der Elementbibliothek. Das Formular ist schon eingerichtet.</p>\n<p><strong>Sie entscheiden, was online geht.</strong> Mit Easy Workspace veröffentlichen Sie heute das Formular. Der Artikel für morgen bleibt im Entwurf.</p>`,
-    hu: `<p><strong>Egy kezdőlap, három téma.</strong> A teljes webhelyet a Desiderio tartalmi elemeiből építettük fel. Témaváltáskor a színek, a betűtípusok és a gombok változnak, a tartalom ugyanaz marad.</p>\n<p><strong>A látogatók az oldalon kérhetnek bemutatót.</strong> Válassza ki a Visual Editor elemtárából a „Demo Request” elemet. Az űrlap már használatra kész.</p>\n<p><strong>Ön dönti el, mi jelenjen meg.</strong> Az Easy Workspace segítségével ma közzéteheti az űrlapot, miközben a holnapi cikk piszkozat marad.</p>`,
-    zh: `<p><strong>同一个首页，三种主题。</strong>整个网站都由 Desiderio 内容元素搭建而成。切换主题时，配色、字体和按钮样式随之改变，内容保持不变。</p>\n<p><strong>演示申请表已经配好了。</strong>在可视化编辑器的元素库中选择“Demo Request”，就能将表单添加到当前页面。</p>\n<p><strong>由您决定哪些内容先上线。</strong>通过 Easy Workspace，您可以今天就发布表单，把明天要发的文章留在草稿里。</p>`,
-};
-const description = (id, language, first) => id === 'home' ? homeIntro[language] : paragraph(first);
+// Keep the editorial copy alongside its English key when regenerating caption tracks.
+const introductions = Object.fromEntries(languages.map(lang => [
+    lang, read(join(resources, 'Data/Translations/desiderio', lang + '.d', 'short-films.json')).strings,
+]));
 
 for (const id of selected) {
     const spec = films[id];
@@ -82,7 +78,7 @@ for (const id of selected) {
         assert.deepEqual(manifest.transcript.map(l => l.text), english, id);
         manifest.captionTracks = { en: manifest.vtt };
         if (id === 'home') manifest.header = 'Desiderio in 100 seconds';
-        manifest.description = description(id, 'en', english[0]);
+        manifest.description ??= paragraph(english[0]);
     }
     for (const language of languages) {
         const local = texts[language][id];
@@ -100,7 +96,7 @@ for (const id of selected) {
         }
         if (titles[id]) memory[manifest.title] = titles[id][language];
         memory[transcript(english)] = transcript(local);
-        memory[manifest.description] = description(id, language, local[0]);
+        memory[manifest.description] = introductions[language][manifest.description] ?? paragraph(local[0]);
         memory[manifest.alt] = local[0];
     }
     if (check) continue;

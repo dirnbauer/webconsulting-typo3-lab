@@ -290,6 +290,9 @@ async function finish(id, spec, mp4, posterPng, timeline) {
     const size = (name) => statSync(join(target, name)).size;
     const seconds = Math.round(timeline.duration / 1000);
     const sub = spec.scenes.find((scene) => scene.type === 'title')?.sub ?? '';
+    // Film introductions are edited independently of the narration and artwork.
+    const manifestPath = join(target, 'film.json');
+    const introduction = existsSync(manifestPath) ? JSON.parse(readFileSync(manifestPath, 'utf8')).description : null;
     const manifest = {
         id,
         page: spec.page,
@@ -298,7 +301,7 @@ async function finish(id, spec, mp4, posterPng, timeline) {
         ...(spec.placements ? { placements: spec.placements } : {}),
         title: spec.title ?? spec.name,
         header: header(spec, timeline.duration),
-        description: spec.video?.description
+        description: introduction ?? spec.video?.description
             ?? `<p>${sub.replace(/[.\s]*$/, '.')} A narrated tour, recorded in this TYPO3 v14 lab, with English captions.</p>`,
         mp4: names.mp4,
         poster: names.poster,
@@ -314,7 +317,7 @@ async function finish(id, spec, mp4, posterPng, timeline) {
         bytes: { mp4: size(names.mp4), poster: size(names.poster), vtt: size(names.vtt) },
         generator: 'packages/site_package/Build/Film/render-films.mjs',
     };
-    writeFileSync(join(target, 'film.json'), JSON.stringify(manifest, null, 2) + '\n');
+    writeFileSync(manifestPath, JSON.stringify(manifest, null, 2) + '\n');
     console.log(`${id}: ${names.mp4} ${(size(names.mp4) / 1024 / 1024).toFixed(2)} MB, ${manifest.duration} s`);
 }
 
