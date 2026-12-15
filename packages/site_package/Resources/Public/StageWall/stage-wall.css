@@ -256,6 +256,8 @@
     }
 
     :root.dark & [data-sw="film"] .feature-video__player {
+        background: var(--film-mat, var(--card));
+        border-color: var(--film-rim, var(--sw-line));
         box-shadow:
             var(--sw-edge-light),
             0 0 0 1px color-mix(in oklch, var(--foreground) 4%, transparent),

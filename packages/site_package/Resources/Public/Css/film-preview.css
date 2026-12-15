@@ -3,6 +3,20 @@
     grid-template-columns: minmax(0, 1fr);
     container-type: inline-size;
 }
+/* The home stage has its own padded bezel. Draw the same edge outside
+   inline players so changing theme never resizes the video or moves the text. */
+:root.dark .lab-film {
+    --film-mat: color-mix(in oklch, var(--foreground) 12%, var(--background));
+    --film-rim: color-mix(in oklch, var(--foreground) 32%, var(--background));
+}
+:root.dark .lab-film:not([data-sw="film"] *) {
+    --film-edge: clamp(.25rem, .6vw, .5625rem);
+    border-radius: var(--tour-radius, var(--d-radius-lg));
+    box-shadow:
+        0 0 0 var(--film-edge) var(--film-mat),
+        0 0 0 calc(var(--film-edge) + 1px) var(--film-rim),
+        0 1rem 2rem -.5rem rgb(0 0 0 / 45%);
+}
 .lab-film > :is(video, .lab-film-cover) {
     grid-area: 1 / 1;
 }

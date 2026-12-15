@@ -39,6 +39,8 @@ body[data-lab-level] #main-content:is(:has(.feature-video), :has(.hero--split), 
     }
     & [data-slot="page-header"] h1 {
         font-size: var(--lab-title);
+        /* Keep descenders inside the title before the next section paints its background. */
+        line-height: 1.18;
         text-align: start;
         text-wrap: balance;
     }
