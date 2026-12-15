@@ -1,4 +1,4 @@
-.feature-video__player.lab-film {
+:is(.feature-video__player, .lab-tour__player).lab-film {
     display: grid;
     grid-template-columns: minmax(0, 1fr);
     container-type: inline-size;
@@ -8,7 +8,7 @@
 }
 .lab-film-cover {
     position: relative;
-    border-radius: var(--sw-r, var(--d-radius-lg));
+    border-radius: var(--tour-radius, var(--sw-r, var(--d-radius-lg)));
     overflow: hidden;
     background: #080f12;
     padding: 0;
@@ -23,16 +23,23 @@
     height: 100%;
     object-fit: contain;
 }
+/* Only the generated Lab artwork changes with the theme. Keep footage and editorial photos untouched. */
+.lab-film-cover img:is([src*="-poster-"], [src*="templates-film-poster"], [src*="/Walkthroughs/"]) {
+    filter: saturate(.8) contrast(.9) brightness(1.04);
+}
+.dark .lab-film-cover img:is([src*="-poster-"], [src*="templates-film-poster"], [src*="/Walkthroughs/"]) {
+    filter: saturate(.82) brightness(.84);
+}
 .lab-film-cover::after {
     content: "";
     position: absolute;
     inset: 50% auto auto 50%;
     transform: translate(-50%, -50%);
-    width: clamp(3rem, 8cqw, 5.5rem);
+    width: clamp(3rem, 7.5cqw, 5rem);
     aspect-ratio: 1;
     border-radius: 50%;
     background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%230e4148' d='M6 3.8Q6 2 7.6 3L21 11Q22.5 12 21 13L7.6 21Q6 22 6 20Z'/%3E%3C/svg%3E") center / 43% no-repeat;
-    box-shadow: 0 0 0 .45rem #0d242740, 0 .5rem 2rem #0005;
+    box-shadow: 0 0 0 .2rem #0d242730, 0 .25rem 1rem #0003;
     transition: scale 200ms ease;
     transform-origin: 0 0;
 }

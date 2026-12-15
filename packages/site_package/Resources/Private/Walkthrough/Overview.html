@@ -13,17 +13,19 @@
                 </f:if>
             </div>
             <f:if condition="{tour.film}">
-                <video controls playsinline preload="none" width="1600" height="900" aria-label="{tour.title}"
-                       poster="{f:uri.resource(path:'Walkthroughs/{tour.film}.webp', extensionName:'site_package')}">
-                    <source src="{f:uri.resource(path:'Walkthroughs/{tour.film}.mp4', extensionName:'site_package')}" type="video/mp4"/>
-                    <f:for each="{tour.tracks}" as="name" key="language">
-                        <f:variable name="url" value="{f:uri.resource(path:'Walkthroughs/{tour.film}.{language}.vtt', extensionName:'site_package')}"/>
-                        <f:if condition="{language} == {tour.language}">
-                            <f:then><track kind="captions" label="{name}" srclang="{language}" src="{url}" default/></f:then>
-                            <f:else><track kind="captions" label="{name}" srclang="{language}" src="{url}"/></f:else>
-                        </f:if>
-                    </f:for>
-                </video>
+                <div class="lab-tour__player">
+                    <video controls playsinline preload="none" width="1600" height="900" aria-label="{tour.title}"
+                           poster="{f:uri.resource(path:'Walkthroughs/{tour.film}.webp', extensionName:'site_package')}">
+                        <source src="{f:uri.resource(path:'Walkthroughs/{tour.film}.mp4', extensionName:'site_package')}" type="video/mp4"/>
+                        <f:for each="{tour.tracks}" as="name" key="language">
+                            <f:variable name="url" value="{f:uri.resource(path:'Walkthroughs/{tour.film}.{language}.vtt', extensionName:'site_package')}"/>
+                            <f:if condition="{language} == {tour.language}">
+                                <f:then><track kind="captions" label="{name}" srclang="{language}" src="{url}" default/></f:then>
+                                <f:else><track kind="captions" label="{name}" srclang="{language}" src="{url}"/></f:else>
+                            </f:if>
+                        </f:for>
+                    </video>
+                </div>
             </f:if>
         </div>
         <f:if condition="{tour.transcript}">

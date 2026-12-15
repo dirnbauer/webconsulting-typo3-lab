@@ -1,7 +1,7 @@
 // The native player remains usable without JS, during playback and on load errors.
-for (const video of document.querySelectorAll('.feature-video__native[poster]:not([data-d-autoplay])')) {
+for (const video of document.querySelectorAll(':is(.feature-video__native, .lab-tour__player > video)[poster]:not([data-d-autoplay])')) {
     if (!video.controls || video.error || !video.paused || video.currentTime) continue;
-    const player = video.closest('.feature-video__player');
+    const player = video.closest('.feature-video__player, .lab-tour__player');
     const play = document.createElement('button');
     play.type = 'button';
     play.className = 'lab-film-cover';
