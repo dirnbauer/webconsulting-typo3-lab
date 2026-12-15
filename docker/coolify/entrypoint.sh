@@ -26,27 +26,38 @@ mkdir -p \
     /var/www/html/public/typo3temp/assets/images \
     /var/www/html/var
 
-if [ ! -s /run/typo3-secrets/encryption-key ]; then
-    php -r 'echo bin2hex(random_bytes(48));' > /run/typo3-secrets/encryption-key
-fi
+if [ -n "${LAB_WEB_REVISION:-}" ]; then
+    # Another release is serving from these volumes. Only the nested cache
+    # and the image-local config and temporary assets belong to this boot.
+    test -s /run/typo3-secrets/encryption-key
+    grep -q ' /var/www/html/var/cache ' /proc/self/mountinfo
+    chown www-data:www-data /var/www/html/var/cache
+    chown -R www-data:www-data /var/www/html/config/system /var/www/html/public/typo3temp
+    export TYPO3_RUN_SETUP=0 TYPO3_RUN_WIZARDS=0 TYPO3_FLUSH_PAGE_CACHE=0 TYPO3_LANGUAGE_UPDATE=0
+    export TYPO3_CHAT_CLEANUP=0 TYPO3_CHAT_RELEASE=0 TYPO3_AGENTNEXUS_CLEANUP=0 TYPO3_CHAT_WORKERS=0
+    export TYPO3_CACHE_WARMUP=1
+else
+    if [ ! -s /run/typo3-secrets/encryption-key ]; then
+        php -r 'echo bin2hex(random_bytes(48));' > /run/typo3-secrets/encryption-key
+    fi
 
-chown -R www-data:www-data \
-    /run/typo3-secrets \
-    /var/www/html/config/system \
-    /var/www/html/public/fileadmin \
-    /var/www/html/public/typo3temp \
-    /var/www/html/var
-chmod 0700 /run/typo3-secrets
-chmod 0600 /run/typo3-secrets/encryption-key
+    chown -R www-data:www-data \
+        /run/typo3-secrets \
+        /var/www/html/config/system \
+        /var/www/html/public/fileadmin \
+        /var/www/html/public/typo3temp \
+        /var/www/html/var
+    chmod 0755 /var/www/html/public/fileadmin /var/www/html/var
+    chmod 0700 /run/typo3-secrets
+    chmod 0600 /run/typo3-secrets/encryption-key
+fi
 chmod 0750 /var/www/html/config/system
 find /var/www/html/config/system -type f -exec chmod 0640 {} +
 chmod 0755 \
-    /var/www/html/public/fileadmin \
     /var/www/html/public/typo3temp \
     /var/www/html/public/typo3temp/assets \
     /var/www/html/public/typo3temp/assets/_processed_ \
-    /var/www/html/public/typo3temp/assets/images \
-    /var/www/html/var
+    /var/www/html/public/typo3temp/assets/images
 
 /usr/local/bin/typo3-provision-powermail-uploads
 
@@ -76,6 +87,7 @@ install -d -o www-data -g www-data -m 0700 /tmp/opcache
 # start, keeping one previous generation, which bounds growth without a cron
 # daemon. Nothing is serving yet, so no writer holds these open.
 for log in /var/www/html/var/log/*.log; do
+    [ -z "${LAB_WEB_REVISION:-}" ] || break
     [ -f "$log" ] || continue
     size=$(wc -c < "$log")
     if [ "$size" -gt "${TYPO3_LOG_MAX_BYTES:-52428800}" ]; then
@@ -246,6 +258,14 @@ if [ "${TYPO3_CACHE_WARMUP:-1}" = "1" ]; then
         exit 1
     fi
     echo "entrypoint: system caches built"
+fi
+
+if [ "${LAB_ROLE:-}" = worker ]; then
+    # No worker accepts a turn until this revision has passed the web probes.
+    touch /run/lab-worker-ready
+    while [ ! -f /run/lab-worker-active ]; do sleep 1; done
+    exec /usr/bin/setpriv --reuid=www-data --regid=www-data --init-groups \
+        sh docker/coolify/ai-chat-worker.sh
 fi
 
 # Chat workers (processingStrategy=worker, packages/site_package/

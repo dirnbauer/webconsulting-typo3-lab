@@ -4,8 +4,6 @@ set -euo pipefail
 
 # The SSH target of the production host is not kept in the repository: set
 # TYPO3_LAB_REMOTE_HOST (user@host, or a Host alias from ~/.ssh/config).
-# Neither are Coolify's address and resource ids: 'deploy' reads COOLIFY_URL,
-# COOLIFY_APP_UUID and COOLIFY_SERVER_UUID from the environment.
 REMOTE_HOST="${TYPO3_LAB_REMOTE_HOST:-}"
 STACK_LABEL="at.webconsulting.stack=typo3-lab"
 BACKUP_ROOT="${TYPO3_LAB_BACKUP_ROOT:-${PWD}/.tarballs/coolify-sync}"
@@ -26,15 +24,10 @@ trap cleanup EXIT
 
 usage() {
     cat <<'USAGE'
-Usage: Build/Scripts/sync-coolify.sh <status|deploy|publish-snapshot|publish-downloads-page|publish-poppy|push|pull> [--confirm|--force]
+Usage: Build/Scripts/sync-coolify.sh <status|deploy|publish-snapshot|publish-downloads-page|publish-poppy|push|pull> [--confirm]
 
   status            Show the local DDEV and remote Coolify container state.
-  deploy            Ask Coolify to redeploy the images it already runs
-                    (LAB_IMAGE_TAG), then wait for the new containers. A new
-                    commit goes live through GitLab CI, not through this.
-                    Code only: it does not touch the database or fileadmin.
-                    Refuses unless the Quality run for origin/main is green;
-                    'deploy --force' skips that check.
+  deploy            Disabled. Retry a rolling deploy-production job in GitLab.
   publish-snapshot --confirm
                     Build the sanitised download snapshot from the LIVE
                     database and fileadmin and place it in the site's
@@ -62,18 +55,12 @@ Usage: Build/Scripts/sync-coolify.sh <status|deploy|publish-snapshot|publish-dow
                     with exports from Coolify.
 
 Pushes to main on GitLab build the images and deploy them (.gitlab-ci.yml).
-"deploy" only restarts the current images; avoid starting it while CI is
-deploying. "status" shows the running image tag.
+"status" shows the running image tag.
 
 Environment:
   TYPO3_LAB_REMOTE_HOST     SSH target of the production host (required; user@host
                             or a Host alias from ~/.ssh/config)
   TYPO3_LAB_BACKUP_ROOT     Local backup directory
-  COOLIFY_URL               Coolify base URL, e.g. https://coolify.example.com (deploy; required)
-  COOLIFY_APP_UUID          UUID of the lab application in Coolify (deploy; required)
-  COOLIFY_SERVER_UUID       UUID of the server it runs on, for the image cleanup (deploy; required)
-  COOLIFY_TOKEN_FILE        File holding the API token (default: ~/.config/coolify-token)
-  COOLIFY_TOKEN             The API token itself, if you prefer not to use a file
   SKIP_SOLR_REINDEX         1: push without rebuilding the search index (run it by hand later)
 USAGE
 }
@@ -90,11 +77,17 @@ remote_container() {
     local service="$1"
     local containers
 
-    containers="$(ssh "${SSH_OPTIONS[@]}" "${REMOTE_HOST}" \
+    if [[ "$service" == web ]] && ssh "${SSH_OPTIONS[@]}" "${REMOTE_HOST}" \
+        test -f /var/lib/typo3-lab-rollout/active.json; then
+        containers="$(ssh "${SSH_OPTIONS[@]}" "${REMOTE_HOST}" \
+            python3 /var/lib/typo3-lab-rollout/bin/rollout.py active)"
+    else
+        containers="$(ssh "${SSH_OPTIONS[@]}" "${REMOTE_HOST}" \
         docker ps \
         --filter "label=${STACK_LABEL}" \
         --filter "label=com.docker.compose.service=${service}" \
         --format '{{.Names}}')"
+    fi
 
     if [[ "$(printf '%s\n' "${containers}" | sed '/^$/d' | wc -l | tr -d ' ')" != "1" ]]; then
         echo "Expected exactly one running ${service} container; found: ${containers:-none}" >&2
@@ -264,209 +257,15 @@ pull_from_coolify() {
     echo "Local database backup: DDEV snapshot pre-coolify-pull-${timestamp}"
 }
 
-coolify_token() {
-    if [[ -n "${COOLIFY_TOKEN:-}" ]]; then
-        printf '%s' "${COOLIFY_TOKEN}"
-        return 0
-    fi
-
-    local token_file="${COOLIFY_TOKEN_FILE:-${HOME}/.config/coolify-token}"
-    if [[ ! -r "${token_file}" ]]; then
-        cat >&2 <<HINT
-No Coolify API token found.
-
-Create one at ${COOLIFY_URL:-<your Coolify>}/security/api-tokens
-with a permission that allows deployments, then store it readable only by you:
-
-    install -m 600 /dev/null "${token_file}"
-    printf '%s' '<token>' > "${token_file}"
-
-Or export COOLIFY_TOKEN for a single run.
-HINT
-        return 1
-    fi
-
-    # A token pasted into a file usually arrives with a trailing newline.
-    tr -d '\r\n' < "${token_file}"
-}
-
-# Coolify's address and ids are not kept in the repository.
-require_coolify_env() {
-    local name description
-    for name in COOLIFY_URL COOLIFY_APP_UUID COOLIFY_SERVER_UUID; do
-        if [[ -z "${!name:-}" ]]; then
-            case "${name}" in
-                COOLIFY_URL) description="the base URL of the Coolify instance (https://…)" ;;
-                COOLIFY_APP_UUID) description="the UUID of the lab application in Coolify (the last part of its URL there)" ;;
-                COOLIFY_SERVER_UUID) description="the UUID of the Coolify server the lab runs on (Servers, the server's URL)" ;;
-            esac
-            echo "Set ${name} to ${description}; it is not kept in the repository." >&2
-            exit 2
-        fi
-    done
-}
-
 deploy() {
-    require_coolify_env
-    local base_url="${COOLIFY_URL%/}"
-    local app_uuid="${COOLIFY_APP_UUID}"
-    local token status body
-
-    token="$(coolify_token)" || exit 2
-
-    # This restarts the images Coolify already runs (LAB_IMAGE_TAG); new commits
-    # go live through GitLab CI. The check below still refuses while the
-    # GitHub Quality run for origin/main is red (2026-09-19: a red commit went
-    # live because nothing checked).
-    if [[ "${1:-}" != "--force" ]]; then
-        require_green_ci
-    fi
-
-    local before
-    before="$(remote_image_tag || true)"
-    echo "Currently deployed: ${before:-unknown}"
-
-    # POST, not GET: Coolify moved this endpoint and answers 405 on a GET.
-    body="$(curl -sS -w $'\n%{http_code}' \
-        --max-time 60 \
-        -X POST \
-        -H "Authorization: Bearer ${token}" \
-        "${base_url}/api/v1/deploy?uuid=${app_uuid}")" || {
-        echo "Could not reach ${base_url}." >&2
-        exit 1
-    }
-    status="${body##*$'\n'}"
-    body="${body%$'\n'*}"
-
-    if [[ "${status}" == "401" ]]; then
-        echo "Coolify rejected the token. Create a new one and try again." >&2
-        exit 1
-    fi
-    if [[ "${status}" == "403" ]]; then
-        # The token is valid but was created without "deploy". Coolify's
-        # permissions are granular (read, read:sensitive, write,
-        # write:sensitive, deploy, root) and default to the read ones, so a
-        # token made for this ends up unable to do it.
-        echo "Coolify refused the call: ${body}" >&2
-        if [[ "${body}" == *"not allowed to access the API"* ]]; then
-            # Coolify's IP allowlist, not the token: this machine's address is
-            # not on Settings > Configuration > Allowed IPs.
-            echo "This machine's IP is not on Coolify's API allowlist; the token is not the problem." >&2
-        else
-            echo "Create the token with the \"deploy\" permission at ${base_url}/security/api-tokens." >&2
-        fi
-        exit 1
-    fi
-    if [[ "${status}" != "200" && "${status}" != "201" ]]; then
-        echo "Coolify answered ${status}: ${body}" >&2
-        exit 1
-    fi
-
-    echo "${body}"
-
-    local deployment_uuid
-    deployment_uuid="$(printf '%s' "${body}" | sed -n 's/.*"deployment_uuid":"\([^"]*\)".*/\1/p')"
-    if [[ -z "${deployment_uuid}" ]]; then
-        echo "Deployment queued. Watch it at ${base_url}, or re-run 'status' in a few minutes."
-        return 0
-    fi
-
-    # A queued deployment is not a deployed site: on 2026-09-20 one failed
-    # because the host rebooted mid-build, and the old image kept serving.
-    local target_sha
-    target_sha="$(git ls-remote origin refs/heads/main | cut -f1)"
-    echo "Waiting for Coolify to finish ${deployment_uuid} ..."
-    local state="" waited=0
-    while (( waited < 1800 )); do
-        state="$(curl -sS --max-time 30 -H "Authorization: Bearer ${token}" \
-            "${base_url}/api/v1/deployments/${deployment_uuid}" \
-            | sed -n 's/.*"status":"\([^"]*\)".*/\1/p' | head -1)" || state=""
-        # "Deployment already queued for this commit" comes with an id Coolify
-        # then answers 404 for. The running image is the ground truth either way.
-        if [[ -z "${state}" && "$(remote_image_tag || true)" == *"${target_sha}"* ]]; then
-            state="finished"
-        fi
-        case "${state}" in
-            finished) break ;;
-            failed|cancelled-by-user|cancelled)
-                echo "Coolify reports the deployment as ${state}; the previous image keeps serving." >&2
-                exit 1
-                ;;
-        esac
-        sleep 20
-        waited=$(( waited + 20 ))
-    done
-    if [[ "${state}" != "finished" ]]; then
-        echo "Gave up after ${waited}s with the deployment still '${state:-unknown}'." >&2
-        exit 1
-    fi
-
-    # Wait until the public page answers after the Compose restart.
-    local edge="" tries=0
-    while (( tries < 30 )); do
-        edge="$(curl -s -o /dev/null -w '%{http_code}' --max-time 20 "https://typo3-lab.webconsulting.at/" || true)"
-        [[ "${edge}" == "200" ]] && break
-        sleep 20
-        tries=$(( tries + 1 ))
-    done
-    echo "Deployed: $(remote_image_tag || echo unknown) — edge answers ${edge}."
-    [[ "${edge}" == "200" ]] || exit 1
-
-    keep_three_versions "${base_url}" "${token}"
-}
-
-# The host keeps the last three deployed versions (user rule, 2026-10-10).
-# Coolify's retention is 6 images (web + Solr per version) but runs only in its
-# nightly cleanup, so start that cleanup now. CI's deploy job does the same.
-keep_three_versions() {
-    local base_url="$1" token="$2"
-    local server_uuid="${COOLIFY_SERVER_UUID}"
-    local body status
-
-    body="$(curl -sS -w $'\n%{http_code}' --max-time 60 \
-        -X POST \
-        -H "Authorization: Bearer ${token}" \
-        -H 'Content-Type: application/json' \
-        -d '{"delete_unused_volumes":false,"delete_unused_networks":false}' \
-        "${base_url}/api/v1/servers/${server_uuid}/docker-cleanup/run")" || body=$'\n000'
-    status="${body##*$'\n'}"
-    body="${body%$'\n'*}"
-
-    case "${status}" in
-        200|201|202) echo "Coolify cleanup started: versions older than the last three are removed." ;;
-        403) echo "Coolify refused the cleanup (the token needs the \"write\" permission): ${body}. The nightly cleanup still keeps three versions." >&2 ;;
-        *) echo "Coolify cleanup answered ${status}: ${body}. The nightly cleanup still keeps three versions." >&2 ;;
-    esac
-}
-
-require_green_ci() {
-    if ! command -v gh >/dev/null 2>&1; then
-        echo "gh is not installed, so the Quality run cannot be checked. Use 'deploy --force' to deploy anyway." >&2
-        exit 1
-    fi
-    local repo="${GITHUB_REPOSITORY:-dirnbauer/webconsulting-typo3-lab}" sha verdict
-    sha="$(git ls-remote origin refs/heads/main | cut -f1)"
-    verdict="$(gh run list -R "${repo}" --workflow Quality --branch main --limit 20 \
-        --json headSha,status,conclusion \
-        --jq "[.[] | select(.headSha == \"${sha}\")][0] | \"\(.status) \(.conclusion)\"" 2>/dev/null || true)"
-    case "${verdict}" in
-        "completed success")
-            echo "Quality is green for ${sha:0:7}."
-            ;;
-        ""|"null null")
-            echo "No Quality run found for ${sha:0:7} on origin/main. Push first, or use 'deploy --force'." >&2
-            exit 1
-            ;;
-        *)
-            echo "Quality for ${sha:0:7} is '${verdict}', not green. Wait for it, fix it, or use 'deploy --force'." >&2
-            exit 1
-            ;;
-    esac
+    echo "Full-stack deploy disabled. Retry a rolling deploy-production job in GitLab." >&2
+    exit 2
 }
 
 remote_image_tag() {
-    ssh "${SSH_OPTIONS[@]}" "${REMOTE_HOST}" \
-        "docker ps --filter 'name=^web-' --format '{{.Image}}' | head -1" 2>/dev/null
+    local web
+    web="$(remote_container web)" || return 1
+    ssh "${SSH_OPTIONS[@]}" "${REMOTE_HOST}" "docker inspect --format '{{with index .Config.Labels \"at.webconsulting.image\"}}{{.}}{{else}}{{.Config.Image}}{{end}}' '$web'"
 }
 
 publish_snapshot() {

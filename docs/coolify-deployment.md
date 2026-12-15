@@ -305,7 +305,7 @@ exceptions, each with a reason, are in `Build/publishable-allowlist.tsv`.
 
 **WorkOS API key.**
 1. WorkOS dashboard, the environment the lab uses, API Keys: create a new key; keep the old one for now.
-2. Coolify, the lab application, Environment Variables: set `TYPO3_WORKOS_API_KEY` to the new key, save, redeploy (`Build/Scripts/sync-coolify.sh deploy`, or Redeploy in Coolify).
+2. Coolify, the lab application, Environment Variables: set `TYPO3_WORKOS_API_KEY` to the new key, save, then coordinate a configuration migration. Ordinary rolling releases inherit the live runtime environment.
 3. Locally: `Build/Scripts/pull-secrets-from-production.sh`, `ddev restart`, then `pull-secrets-from-production.sh --check` and `check-published-secrets.sh`.
 4. Sign in with WorkOS on production and locally; then revoke the old key in the WorkOS dashboard.
 
@@ -347,17 +347,64 @@ Coolify only pulls and starts them.
 | --- | --- |
 | feature branches | nothing automatic; the image jobs can be started by hand |
 | `develop` | builds `web` and `solr` as `:<commit>` and `:develop` |
-| `main` | builds `:<commit>` and `:main`, then `deploy-production` deploys exactly these images |
+| `main` | builds `:<commit>` and `:main`, then `deploy-production` switches the web slot only |
 
 Work on `develop` (or a feature branch merged into it) and merge `develop`
 into `main` to go live. The images live in
 `gitlab.webconsulting.at:5050/extensions/webconsulting-typo3-lab/{web,solr}`.
 
-`deploy-production` (`Build/Scripts/gitlab-deploy.sh`) sets the Coolify
-variable `LAB_IMAGE_TAG` to the commit, which `docker-compose.coolify.yml` uses
-as the image tag, starts the deployment, waits for healthy containers and
-checks the public URL. To roll back, re-run `deploy-production` in an earlier
-`main` pipeline. Without `LAB_IMAGE_TAG` Coolify starts the newest `:main`.
+### Rolling web releases
+
+`deploy-production` sets only `LAB_ROLLING_RELEASE=<job-id>-<full-sha>` in
+Coolify. This requests a single-host blue/green swap. The controller reads the
+request under a host lock, pulls the registry image and verifies the revision.
+It never calls the Coolify Compose deploy endpoint. Keep automatic Coolify
+deployments off. Cancel outstanding pre-rollout jobs before enabling the runner.
+Do **not** retry a pipeline from before this change or click Redeploy in Coolify.
+The Compose web remains stopped after the first cutover. Check the real active
+slot with `sync-coolify.sh status` and the public `X-Lab-Release` header.
+
+Install on the lab host as root from reviewed files. Keep the existing lab
+network repair timer and Traefik file provider enabled. Use a host Docker
+registry pull credential. An image cannot update its own controller.
+
+```sh
+cd docker/rolling
+install -d -m 700 /var/lib/typo3-lab-rollout/bin
+install -m 600 rollout.py schema.php /var/lib/typo3-lab-rollout/bin/
+install -m 644 typo3-lab-rollout.{service,timer} /etc/systemd/system/
+systemctl daemon-reload
+systemctl enable --now typo3-lab-rollout.timer
+journalctl -u typo3-lab-rollout.service -n 40
+```
+
+The previous web keeps serving whilst the next web and workers warm private
+caches. Sessions, uploads and Fileadmin stay shared. Database page caches are
+keyed by revision. The controller checks six real pages internally and through
+a header-restricted TLS preview. Both workers start before the switch.
+Traefik watches an atomically replaced file. Failed checks restore the previous
+route before cleanup. After a successful observation period the old workers
+drain and Apache stops gracefully. GitLab independently verifies five public
+HTTP 200 responses with the requested release marker. A CI timeout does not
+cancel a pending request. Inspect the host before retrying.
+
+A retry has a new job ID. Roll back by deploying a revert on main or retrying
+an earlier **rolling** job with compatible schema. For the one-time bootstrap
+only, `rollout.py bootstrap 1-<sha>` accepts a locally prepared image with
+tag `typo3-lab-prepared:<sha>` and the matching OCI revision. This path is
+never selected by the timer. If `transition.json` remains after a crash, stop
+the timer, check both slots against the actual route, health, release header
+and active.json, then complete or revert the switch and drain only the
+inactive slot before archiving the transition file and restarting the timer.
+Never remove a data volume.
+
+MariaDB, Solr and proxy stay running. The controller blocks changed Compose
+and Solr inputs and pending schema changes. Apply reviewed, backwards-compatible
+additions before deployment, defer removals until the rollback window closes.
+Runtime environment changes, migrations, extension setup, pack updates,
+cleanup and log rotation require separate maintenance. The controller copies
+the current web environment rather than reading new secrets from Coolify.
+This procedure does not provide redundancy for host or database failures.
 
 The web image is built with kaniko on the shared runner, without a Docker
 daemon. Kaniko ignores the BuildKit `--mount` secrets in `Dockerfile.coolify`,
@@ -369,7 +416,7 @@ stores in a layer. A local `docker buildx build` with `--secret` still works.
 Access the pipeline needs:
 
 - `COOLIFY_DEPLOY_TOKEN_B64`: protected, masked GitLab variable, base64 of a
-  Coolify API token with read, write and deploy.
+  Coolify API token with read and write for application settings.
 - `COOLIFY_URL` and `COOLIFY_APP_UUID`: GitLab variables (protected, scoped to
   the production environment) with the Coolify base URL and the lab
   application's UUID; `Build/Scripts/gitlab-deploy.sh` stops when one is
@@ -386,25 +433,11 @@ jobs passed for exactly this commit, and stops on a failure or after 40
 minutes. Push to GitLab, not to GitHub; GitHub is a mirror.
 Confirm the deployed commit with `Build/Scripts/sync-coolify.sh status`.
 
-`Build/Scripts/sync-coolify.sh deploy` only restarts the images Coolify
-already runs:
+### Initial Compose setup only
 
-```bash
-Build/Scripts/sync-coolify.sh deploy
-```
-
-It needs `COOLIFY_URL` (the Coolify instance's base URL), `COOLIFY_APP_UUID`
-(the lab application) and `COOLIFY_SERVER_UUID` (its server, for the image
-cleanup) in the environment: like `TYPO3_LAB_REMOTE_HOST` they are not kept in
-the repository, and the script stops with one sentence naming the one that is
-missing. It also needs
-an API token created in Coolify under Keys & Tokens (`$COOLIFY_URL/security/api-tokens`)
-with the **deploy** permission — Coolify's permissions are granular and a token
-made without it authenticates fine, then answers 403 on the deploy call —
-read from `~/.config/coolify-token` (override with `COOLIFY_TOKEN_FILE`, or pass
-`COOLIFY_TOKEN` for a single run). Deploying ships **code only** — the database
-and `fileadmin` are untouched, and are moved separately by `push` and `pull`
-below.
+The following full-stack startup behaviour applies to initial provisioning.
+Rolling web slots instead use the isolated cache, mandatory warmup and schema
+checks above. The former direct deployment command is disabled.
 
 On start the container also drops the `pages` cache group
 (`TYPO3_FLUSH_PAGE_CACHE=0` to skip). Rendered pages are cached in the database,
@@ -645,16 +678,8 @@ the `typo3-solr` image of one commit) and nothing older:
   images, sorts both services' images together by date and, for a Compose
   application, counts the running one too, so 6 images are 3 versions.
 - Coolify applies that retention only in its nightly Docker cleanup (02:00 UTC,
-  when the disk is at least 75 % full). So after every finished deploy, the CI
-  deploy job and `Build/Scripts/sync-coolify.sh deploy` start the same cleanup
-  through `POST /api/v1/servers/<server uuid>/docker-cleanup/run`, without
-  deleting volumes or networks. That run also removes build cache and other
-  projects' unused images on the host, as the nightly run does. Clearing the
-  build cache matters here: an image built from cache keeps the old build's
-  date (seen 2026-10-10 on a Solr image), and Coolify picks what to keep by
-  date. The cost is one cold build per deploy, about 3 minutes.
-- Both need a token with the **write** permission (besides read and deploy).
-  Without it the deploy still works and the cleanup waits for the night.
+  when the disk is at least 75 % full). Web rollouts do not trigger global
+  image cleanup on the shared host.
 
 Freeing disk by hand: delete only lab versions older than the newest three, plus
 `docker builder prune -f`. Never delete other projects' images or volumes.
