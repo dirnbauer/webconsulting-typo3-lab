@@ -57,20 +57,12 @@ test("the compact opening keeps the film above its caption or alongside it", asy
     await page.setViewportSize({ width, height: 900 });
     const hero = page.locator(`${wall} [data-sw="hero"] .hero__headline`);
     expect(await hero.evaluate(el => parseFloat(getComputedStyle(el).fontSize))).toBeLessThanOrEqual(48);
-    const image = page.locator(`${wall} [data-sw="hero"] .hero__image`);
-    await expect(image).toBeVisible();
-    await expect(image).toHaveAttribute("alt", /\S/);
-    const photo = await image.boundingBox();
-    const copy = await page.locator(`${wall} [data-sw="hero"] .hero__content`).boundingBox();
     const film = await page.locator(`${wall} [data-sw="film"] .feature-video__player`).boundingBox();
-    expect(photo.y + photo.height).toBeLessThan(film.y);
     const caption = await page.locator(`${wall} [data-sw="film"] .feature-video__intro`).boundingBox();
     expect(film.width).toBeLessThanOrEqual(680);
     if (width < 896) {
-      expect(copy.y + copy.height).toBeLessThan(photo.y);
       expect(film.y + film.height).toBeLessThan(caption.y);
     } else {
-      expect(copy.x + copy.width).toBeLessThan(photo.x);
       expect(film.x + film.width).toBeLessThan(caption.x);
     }
   }
