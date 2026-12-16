@@ -216,7 +216,6 @@ body[data-lab-level] #main-content figure:is(.chart, [class^="chart-"]) {
 }
 
 /* Lab edition, independent of the Composer package version. */
-.desiderio-header__actions::after,
 .desiderio-footer__wordmark::after {
     content: "1214";
     content: "1214" / "Version 1214";
@@ -228,10 +227,5 @@ body[data-lab-level] #main-content figure:is(.chart, [class^="chart-"]) {
     border: 1px solid color-mix(in oklch, var(--foreground) 17%, transparent);
     border-radius: .375rem;
     padding: .0625rem .35rem;
-}
-.desiderio-footer__wordmark::after { margin-inline-start: .55rem; }
-
-/* The compact menu starts at 1024px. Keep the edition in the footer there. */
-@media (max-width: 1024px) {
-    .desiderio-header__actions::after { content: none; }
+    margin-inline-start: .55rem;
 }

@@ -50,6 +50,24 @@ for (const width of [390, 820, 1440, 1920]) {
   });
 }
 
+test("the compact opening keeps the film above its caption or alongside it", async ({ page }) => {
+  await open(page);
+  await page.evaluate(() => document.fonts.ready);
+  for (const width of [390, 895, 896, 1440]) {
+    await page.setViewportSize({ width, height: 900 });
+    const hero = page.locator(`${wall} [data-sw="hero"] .hero__headline`);
+    expect(await hero.evaluate(el => parseFloat(getComputedStyle(el).fontSize))).toBeLessThanOrEqual(48);
+    const film = await page.locator(`${wall} [data-sw="film"] .feature-video__player`).boundingBox();
+    const caption = await page.locator(`${wall} [data-sw="film"] .feature-video__intro`).boundingBox();
+    expect(film.width).toBeLessThanOrEqual(680);
+    if (width < 896) {
+      expect(film.y + film.height).toBeLessThan(caption.y);
+    } else {
+      expect(film.x + film.width).toBeLessThan(caption.x);
+    }
+  }
+});
+
 test("the published sections occupy consecutive full-width rows below the film", async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 });
   await open(page);

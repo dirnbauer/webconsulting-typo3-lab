@@ -68,14 +68,14 @@ test("selecting a colour scheme restores focus to its disclosure", async ({ page
   await expect(summary).toBeFocused();
 });
 
-test("the edition follows the desktop actions and stays in the footer on mobile", async ({ page }) => {
+test("the edition appears only in the footer on desktop and mobile", async ({ page }) => {
   await page.goto("/", { waitUntil: "domcontentloaded" });
   const edition = selector => page.locator(selector).evaluate(node => getComputedStyle(node, "::after").content);
   for (const width of [1440, 1025, 1024, 390, 320]) {
     await page.setViewportSize({ width, height: 900 });
     expect(await edition(".desiderio-header__logo")).not.toContain("1214");
     expect(await edition(".desiderio-footer__wordmark")).toContain("1214");
-    expect((await edition(".desiderio-header__actions")).includes("1214")).toBe(width > 1024);
+    expect(await edition(".desiderio-header__actions")).not.toContain("1214");
   }
 });
 
