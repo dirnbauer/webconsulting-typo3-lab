@@ -3,10 +3,8 @@
  * backend layout pagets__StageWall). Loaded by that template only, in the
  * head, so every language of the start page has it before the first paint.
  *
- *   Stage  The hero text stands centred above the product
- *          film in a bezel on a softly lit floor. Its caption and the hero
- *          photo sit in a side rail. The film tilts back a little and
- *          flattens as it scrolls into place (CSS scroll timeline only).
+ *   Stage  A section hero (lab-sections.css), followed by the film and
+ *          its caption in a compact row.
  *   Wall   Every other element is a tile of one 12-column editorial grid on
  *          a quiet tinted ground: neighbours share a row, card stacks become
  *          ruled cells, and calls to action dock under their tile as quiet
@@ -17,11 +15,8 @@
  * tile or connector; column, span, row and rows on the desktop grid; size =
  * narrow, medium or full). Nothing here depends on the position or number of
  * elements. The editor picks a tile's width in the element's "Layout" field.
- * Below 75rem every tile takes the full width in page order. The hero and
- * film sections (and their containers) use display: contents, so the hero
- * text, the photo, the film caption and the player are placed on the stage
- * directly; the DOM, the reading order and the tab order are the ones of the
- * plain start page.
+ * Below 75rem every tile takes the full width in page order. Hero and film
+ * occupy the reserved rows above the first tile.
  *
  * In the Visual Editor (?editMode) the content area is a <ve-content-area>
  * and every element sits in a <ve-content-element>: the wall keeps its tiles
@@ -39,8 +34,7 @@
  * (--sw-*) are declared on the wrapper, inside <body>, where the presets set
  * their tokens.
  *
- * Motion: one scroll-linked tilt (film) and 160-220 ms hover transitions,
- * all inside prefers-reduced-motion: no-preference.
+ * Motion: 160-220 ms hover transitions.
  */
 
 :root:not([data-lab-home]) .desiderio-stage-wall {
@@ -55,9 +49,7 @@
     --sw-r: calc(var(--radius, 0.625rem) * 1.4 + 0.25rem);
     --sw-row: clamp(0.75rem, 0.35rem + 1vw, 1.25rem);
     --sw-lead: clamp(4rem, 3rem + 4vw, 7rem);
-    --sw-display: clamp(2rem, 1.65rem + 1.4vw, 3rem);
     --sw-h2: clamp(1.5rem, 1.2rem + 0.75vw, 1.875rem);
-    --sw-ink-soft: color-mix(in oklch, var(--foreground) 72%, var(--muted-foreground));
     --sw-wall: color-mix(in oklch, var(--muted) 72%, var(--background));
     --sw-tile: var(--card);
     --sw-line: var(--border);
@@ -75,10 +67,8 @@
         [full-start] minmax(calc(var(--sw-gutter) - var(--sw-g)), 1fr)
         [wall-start] repeat(12, minmax(0, var(--sw-col)))
         [wall-end] minmax(calc(var(--sw-gutter) - var(--sw-g)), 1fr) [full-end];
-    /* Phone: hero text, film, film caption, hero photo; the wall follows in
-       page order. Spacing comes from margins: a row gap would also open
-       around the zero-size anchors. */
-    grid-template-rows: [stage-start] auto auto auto auto [stage-end];
+    /* The desktop plan places the first tile in row four after a film. */
+    grid-template-rows: [stage-start] auto auto auto [stage-end];
     column-gap: var(--sw-g);
     row-gap: 0;
     padding-block-end: clamp(3rem, 6vw, 6rem);
@@ -90,7 +80,6 @@
         --sw-wall: var(--background);
         --sw-lift: 0 0 0 1px color-mix(in oklch, var(--foreground) 3%, transparent), 0 28px 56px -36px color-mix(in oklch, black 70%, transparent);
         --sw-edge-light: inset 0 1px 0 color-mix(in oklch, var(--foreground) 7%, transparent);
-        --sw-ink-soft: color-mix(in oklch, var(--foreground) 78%, var(--muted-foreground));
     }
 
     /* ---------------------------------------------------------------- */
@@ -158,123 +147,54 @@
     /* ---------------------------------------------------------------- */
     /*  2. The stage                                                       */
     /* ---------------------------------------------------------------- */
-    & > [data-sw="hero"],
-    & > [data-sw="hero"] > .desiderio-container,
-    & > [data-sw="hero"] .hero__grid,
-    & > [data-sw="film"],
+    & > [data-sw-anchor="hero"],
+    & > [data-sw="hero"] {
+        grid-column: full-start / full-end;
+        grid-row: 1;
+    }
+
+    & > [data-sw-anchor="film"],
+    & > [data-sw="film"] {
+        grid-column: full-start / full-end;
+        grid-row: 2 / stage-end;
+        min-width: 0;
+    }
+
+    & > [data-sw="film"] {
+        padding-block: 0;
+        background: transparent;
+    }
+
     & > [data-sw="film"] > .desiderio-container {
-        display: contents;
-    }
-
-    & > [data-sw-anchor="hero"],
-    & > [data-sw="hero"] .hero__content { grid-row: 1; }
-    & > [data-sw="film"] .feature-video__player { grid-row: 2; }
-    & > [data-sw-anchor="film"],
-    & > [data-sw="film"] .feature-video__intro { grid-row: 3; }
-    & > [data-sw="hero"] .hero__media { grid-row: 4; }
-    & > [data-sw-anchor="hero"],
-    & > [data-sw-anchor="film"],
-    & > [data-sw="hero"] .hero__content,
-    & > [data-sw="hero"] .hero__media,
-    & > [data-sw="film"] .feature-video__player,
-    & > [data-sw="film"] .feature-video__intro {
-        grid-column: wall-start / wall-end;
-    }
-
-    &[data-sw-stage="hero"] > [data-sw="hero"] .hero__media { grid-row: 2; }
-
-    & [data-sw="hero"] .hero__content {
-        justify-self: center;
-        /* A set width, not shrink-to-fit: when the web font arrives the
-           lines reflow inside the box instead of moving the box (CLS). */
-        width: min(100%, 60rem);
-        padding-block: clamp(1.5rem, 3vw, 3rem) var(--d-spacing-8);
-        text-align: center;
-        display: flex;
-        flex-direction: column;
+        display: grid;
+        max-width: 45rem;
         align-items: center;
-    }
+        gap: var(--d-spacing-6);
+        animation: none;
 
-    & [data-sw="hero"] .hero__headline {
-        margin-block: 1rem;
-        font-size: var(--sw-display);
-        font-weight: 700;
-        line-height: 1.08;
-        letter-spacing: -0.035em;
-        text-wrap: balance;
-        max-width: 18ch;
-    }
-
-    /* The headline is lit from above: full ink at the top, a softer ink at
-       the bottom (still far above 4.5:1). Solid ink where clip-text is
-       missing. */
-    @supports ((-webkit-background-clip: text) or (background-clip: text)) {
-        & [data-sw="hero"] .hero__headline {
-            background-image: linear-gradient(180deg, var(--foreground) 30%, var(--sw-ink-soft) 100%);
-            -webkit-background-clip: text;
-            background-clip: text;
-            color: transparent;
-            /* Descenders of the last line stay inside the painted box. */
-            padding-block-end: 0.06em;
+        @media (min-width: 56rem) {
+            max-width: 72rem;
+            &:has(.feature-video__intro) {
+                grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr);
+            }
         }
     }
 
-    & [data-sw="hero"] .hero__subheadline {
-        max-width: 62ch;
-        margin: 0 auto var(--d-spacing-6);
-        font-size: var(--d-text-lg);
-        line-height: 1.5;
-        text-wrap: pretty;
-    }
-
-    & [data-sw="hero"] .hero__actions {
-        justify-content: center;
-        gap: 0.75rem;
-    }
-
-    & [data-sw="hero"] .hero__actions > [data-slot="button"] {
-        min-height: 2.75rem;
-        padding-inline: 1.375rem;
-    }
-
-    /* The film: the object on the stage. */
     & [data-sw="film"] .feature-video__player {
         position: relative;
         z-index: 1;
-        align-self: start;
+        order: -1;
+        min-width: 0;
         padding: clamp(0.375rem, 0.2rem + 0.4vw, 0.625rem);
         border-radius: calc(var(--sw-r) + clamp(0.375rem, 0.2rem + 0.4vw, 0.625rem));
         border: 1px solid var(--sw-line);
         background: linear-gradient(180deg, var(--card), color-mix(in oklch, var(--muted) 65%, var(--card)));
-        box-shadow:
-            var(--sw-edge-light),
-            0 2px 4px color-mix(in oklch, var(--foreground) 5%, transparent),
-            0 60px 120px -60px color-mix(in oklch, var(--foreground) 42%, transparent),
-            0 30px 60px -45px color-mix(in oklch, var(--foreground) 30%, transparent);
-        transform-origin: 50% 100%;
+        box-shadow: var(--sw-edge-light), var(--sw-lift);
     }
 
     :root.dark & [data-sw="film"] .feature-video__player {
         background: var(--film-mat, var(--card));
         border-color: var(--film-rim, var(--sw-line));
-        box-shadow:
-            var(--sw-edge-light),
-            0 0 0 1px color-mix(in oklch, var(--foreground) 4%, transparent),
-            0 60px 120px -50px color-mix(in oklch, black 85%, transparent),
-            0 0 90px -30px oklch(from var(--primary) l c h / clamp(0, c * 1.4, 0.3));
-    }
-
-    /* The floor the film stands on: a soft contact shadow. */
-    & [data-sw="film"] .feature-video__player::after {
-        content: "";
-        position: absolute;
-        z-index: -1;
-        inset-inline: 6%;
-        inset-block-end: -2.75rem;
-        height: 3.5rem;
-        border-radius: 50%;
-        background: radial-gradient(closest-side, color-mix(in oklch, var(--foreground) 16%, transparent), transparent);
-        pointer-events: none;
     }
 
     & [data-sw="film"] .feature-video__native {
@@ -287,7 +207,7 @@
         text-align: center;
         max-width: 40rem;
         justify-self: center;
-        margin: clamp(2.5rem, 2rem + 2vw, 3.5rem) 0 0;
+        margin: 0;
         gap: 0.5rem;
     }
 
@@ -299,21 +219,6 @@
     & [data-sw="film"] .feature-video__intro .d-section-intro__lead {
         font-size: var(--d-text-base, 1rem);
         line-height: 1.6;
-    }
-
-    & [data-sw="hero"] .hero__media {
-        margin-block-start: clamp(1.5rem, 1rem + 2vw, 2.5rem);
-        justify-self: center;
-        width: min(100%, 36rem);
-        padding: 0.375rem;
-        border-radius: calc(var(--sw-r) + 0.375rem);
-        border: 1px solid var(--sw-line);
-        background: var(--card);
-        box-shadow: var(--sw-edge-light), var(--sw-lift);
-    }
-
-    & [data-sw="hero"] .hero__image {
-        border-radius: var(--sw-r);
     }
 
     /* ---------------------------------------------------------------- */
@@ -654,25 +559,6 @@
     /*  5. Phone                                                          */
     /* ---------------------------------------------------------------- */
     @media (max-width: 47.99rem) {
-        & [data-sw="hero"] .hero__actions {
-            width: 100%;
-            flex-direction: column;
-            align-items: stretch;
-        }
-
-        & [data-sw="hero"] .hero__actions > [data-slot="button"] {
-            width: 100%;
-        }
-
-        & [data-sw="hero"] .hero__headline {
-            max-width: none;
-        }
-
-        & [data-sw="film"] .feature-video__player::after {
-            inset-block-end: -1.5rem;
-            height: 2rem;
-        }
-
         & :is([data-sw="tile"], [data-sw="connector"]) .cta-inline__bar {
             flex-direction: column;
             align-items: flex-start;
@@ -709,12 +595,7 @@
     /*  6. Tablet: still one tile per row, two columns inside               */
     /* ---------------------------------------------------------------- */
     @media (min-width: 48rem) {
-        grid-template-rows: [stage-start] auto auto auto [stage-end];
-
-        & > [data-sw-anchor="film"],
         & > [data-sw="film"] .feature-video__intro {
-            grid-row: 3;
-            grid-column: wall-start / span 7;
             align-items: flex-start;
             text-align: start;
             justify-self: stretch;
@@ -724,21 +605,6 @@
 
         & > [data-sw="film"] .feature-video__intro > * {
             margin-inline: 0;
-        }
-
-        & > [data-sw="hero"] .hero__media {
-            grid-row: 3;
-            grid-column: span 5 / wall-end;
-            width: 100%;
-            margin-block-start: clamp(2.5rem, 2rem + 2vw, 3.5rem);
-            align-self: center;
-        }
-
-        &[data-sw-stage="hero"] > [data-sw="hero"] .hero__media {
-            grid-row: 2;
-            grid-column: wall-start / wall-end;
-            width: min(100%, 44rem);
-            justify-self: center;
         }
 
         & [data-sw="tile"] :is(.feature-cards__grid, .category-cards__grid) {
@@ -771,35 +637,9 @@
     }
 
     /* ---------------------------------------------------------------- */
-    /*  7. Desktop: the stage with its rail, and the wall's rows          */
+    /*  7. Desktop: the wall’s rows                                       */
     /* ---------------------------------------------------------------- */
     @media (min-width: 75rem) {
-        grid-template-rows: [stage-start] auto auto auto [stage-end];
-
-        /* Film left (8 columns), rail right (4): caption on top, photo below. */
-        & > [data-sw="film"] .feature-video__player {
-            grid-row: 2 / 4;
-            grid-column: wall-start / span 8;
-        }
-
-        & > [data-sw-anchor="film"],
-        & > [data-sw="film"] .feature-video__intro {
-            grid-row: 2;
-            grid-column: span 4 / wall-end;
-            margin: 0;
-            align-self: start;
-            padding-block-start: clamp(0.5rem, 2vh, 1.5rem);
-            padding-inline-start: clamp(0.5rem, 1vw, 1.25rem);
-        }
-
-        & > [data-sw="hero"] .hero__media {
-            grid-row: 3;
-            grid-column: span 4 / wall-end;
-            margin-block-start: 1.5rem;
-            align-self: end;
-            width: 100%;
-        }
-
         /* Placement from the plan: column, span, first row and rows. */
         & > [data-sw-row="1"] { grid-row-start: 1; }
         & > [data-sw-row="2"] { grid-row-start: 2; }
@@ -1072,16 +912,6 @@
     /* ---------------------------------------------------------------- */
     /*  8. Motion                                                         */
     /* ---------------------------------------------------------------- */
-    @media (prefers-reduced-motion: no-preference) {
-        @supports (animation-timeline: view()) {
-            & > [data-sw="film"] .feature-video__player {
-                animation: sw-stage linear both;
-                animation-timeline: view();
-                animation-range: cover 0% cover 48%;
-            }
-        }
-    }
-
     @media (prefers-reduced-motion: reduce) {
         & :is([data-sw="tile"], [data-sw="connector"]),
         & .cta-inline__bar > [data-slot="button"]::after {
@@ -1107,15 +937,6 @@
 
         & > ve-content-element:has(> [data-sw-lead]) {
             margin-block-start: clamp(2rem, 1.5rem + 2vw, 3.5rem);
-        }
-
-        /* Text being edited keeps a solid ink: transparent text (the lit
-           headline) would hide the caret and the editor's selection. */
-        & [data-sw="hero"] .hero__headline {
-            background-image: none;
-            -webkit-background-clip: border-box;
-            background-clip: border-box;
-            color: var(--foreground);
         }
 
         & [data-sw="hero"] .hero__grid {
@@ -1171,49 +992,5 @@
             & > ve-content-element:has(> [data-sw-rows="5"]) { grid-row-end: span 5; }
             & > ve-content-element:has(> [data-sw-rows="6"]) { grid-row-end: span 6; }
         }
-    }
-}
-
-@keyframes sw-stage {
-    from { transform: perspective(1600px) rotateX(13deg) scale(0.955); }
-    to { transform: none; }
-}
-
-/* Without a hero photo the film and its caption can share the same
-   compact row as on a guide page, independently of the wider wall. */
-:root:not([data-lab-home]) .desiderio-stage-wall:not(:has([data-sw="hero"] .hero__media img)) {
-    & [data-sw="hero"] .hero__media { display: none; }
-    & > [data-sw-anchor="film"] { grid-row: 2; }
-    & > [data-sw="film"] > .desiderio-container {
-        grid-column: full-start / full-end;
-        grid-row: 2 / stage-end;
-        display: grid;
-        max-width: 45rem;
-        align-items: center;
-        gap: var(--d-spacing-6);
-        animation: none;
-
-        @media (min-width: 56rem) {
-            max-width: 72rem;
-            &:has(.feature-video__intro) {
-                grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr);
-            }
-        }
-    }
-
-    & > [data-sw="film"] .feature-video__player {
-        grid-area: auto;
-        order: -1;
-        align-self: center;
-        min-width: 0;
-        animation: none;
-        box-shadow: var(--sw-edge-light), var(--sw-lift);
-    }
-    & > [data-sw="film"] .feature-video__player::after { content: none; }
-    & > [data-sw="film"] .feature-video__intro {
-        grid-area: auto;
-        padding: 0;
-        margin: 0;
-        align-self: center;
     }
 }

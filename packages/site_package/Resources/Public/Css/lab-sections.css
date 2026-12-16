@@ -1,6 +1,7 @@
 /* One opening sequence for the lab. Only the leading section is a hero.
-   Keep the home stage, example content further down and independent sites intact. */
-body[data-lab-level] #main-content {
+   Keep example content further down and independent sites intact. */
+body[data-lab-level] #main-content,
+:root:not([data-lab-home]) .desiderio-stage-wall {
     --lab-measure: 72rem;
     --lab-title: clamp(2rem, 1.65rem + 1.4vw, 3rem);
     --lab-space: var(--d-spacing-8);
@@ -57,12 +58,52 @@ body[data-lab-level] #main-content:is(:has(.feature-video), :has(.hero--split), 
         & .header-section__title { font-size: var(--d-text-xl); line-height: 1.3; letter-spacing: normal; }
         & .header-section__eyebrow { margin-bottom: var(--d-spacing-2); }
     }
-    & .hero-saas__content > [data-slot="badge"], & .hero__content > [data-slot="badge"] {
-        margin-block-end: var(--d-spacing-3);
+    & .feature-video--default {
+        padding-block: var(--lab-gap);
+        & > .desiderio-container {
+            max-width: var(--lab-measure);
+            display: grid;
+            align-items: center;
+            gap: var(--lab-gap);
+        }
+        & .feature-video__intro {
+            margin: 0;
+            max-width: 64ch;
+            text-align: start;
+            align-items: flex-start;
+        }
+        & .feature-video__intro :is(.d-section-intro__heading, .d-section-intro__lead, .feature-video__eyebrow) {
+            text-align: start;
+            margin-inline: 0;
+            overflow-wrap: anywhere;
+        }
+        & .feature-video__player { width: 100%; min-width: 0; margin: 0; }
+        @media (min-width: 56rem) {
+            & > .desiderio-container:has(.feature-video__intro) {
+                grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr);
+            }
+            & .feature-video__player { grid-row: 1; grid-column: 1; }
+            & .feature-video__intro { grid-row: 1; grid-column: 2; }
+            & .feature-video__note { grid-column: 1 / -1; }
+        }
     }
+    & .lab-transcript {
+        padding-block: var(--d-spacing-3) var(--lab-space);
+        & > .desiderio-container { max-width: var(--lab-measure); }
+    }
+}
+
+/* The home hero uses the same split layout as the section pages.
+   Alternate home proposals and the examples in the wall keep their own layout. */
+body[data-lab-level] #main-content:is(:has(.feature-video), :has(.hero--split), :has(.hero-saas), :has(.category-cards)),
+:root:not([data-lab-home]) .desiderio-stage-wall {
+    & > [data-sw="hero"],
     & .desiderio-corporate-template__content > :is(.hero--split, .hero-saas, .hero-illustration, .hero-stats, .header-section, .header-page):first-of-type {
         padding-block: var(--lab-space);
         text-align: start;
+        & :is(.hero-saas__content, .hero__content) > [data-slot="badge"] {
+            margin-block-end: var(--d-spacing-3);
+        }
         & > .desiderio-container {
             max-width: var(--lab-measure);
             margin-inline: auto;
@@ -132,40 +173,6 @@ body[data-lab-level] #main-content:is(:has(.feature-video), :has(.hero--split), 
                 grid-template-columns: minmax(0, 1.08fr) minmax(0, 1fr);
             }
         }
-    }
-
-    & .feature-video--default {
-        padding-block: var(--lab-gap);
-        & > .desiderio-container {
-            max-width: var(--lab-measure);
-            display: grid;
-            align-items: center;
-            gap: var(--lab-gap);
-        }
-        & .feature-video__intro {
-            margin: 0;
-            max-width: 64ch;
-            text-align: start;
-            align-items: flex-start;
-        }
-        & .feature-video__intro :is(.d-section-intro__heading, .d-section-intro__lead, .feature-video__eyebrow) {
-            text-align: start;
-            margin-inline: 0;
-            overflow-wrap: anywhere;
-        }
-        & .feature-video__player { width: 100%; min-width: 0; margin: 0; }
-        @media (min-width: 56rem) {
-            & > .desiderio-container:has(.feature-video__intro) {
-                grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr);
-            }
-            & .feature-video__player { grid-row: 1; grid-column: 1; }
-            & .feature-video__intro { grid-row: 1; grid-column: 2; }
-            & .feature-video__note { grid-column: 1 / -1; }
-        }
-    }
-    & .lab-transcript {
-        padding-block: var(--d-spacing-3) var(--lab-space);
-        & > .desiderio-container { max-width: var(--lab-measure); }
     }
 }
 
