@@ -70,10 +70,10 @@ final class ContentApplyCommand extends Command
 {
     /**
      * Columns a payload may set although they are not text: visibility (in
-     * menus and, with no_index, for search engines: a form's thank-you page)
+     * menus, external crawlers and site search for form confirmations)
      * and, for fixing mislabelled records, the language.
      */
-    private const EXTRA_COLUMNS = ['hidden', 'sys_language_uid', 'slug', 'nav_hide', 'no_index', 'CType', 'colPos', 'sorting', 'pid'];
+    private const EXTRA_COLUMNS = ['hidden', 'sys_language_uid', 'slug', 'nav_hide', 'no_index', 'no_search', 'CType', 'colPos', 'sorting', 'pid'];
 
     /**
      * uid (existing row) or NEW placeholder (created in this run) per `key`
