@@ -36,7 +36,8 @@ export function tour(id, title, audience, promise, first, steps, close) {
             address: id === 'home' ? page : 'webconsulting.at', promptSign: false, say: close,
             ...(id === 'home' ? { mentions: [
                 ['News', 'Georg Ringer'],
-                ['Lufox', 'Sebastian Mendel'],
+                ['Lufox AI-Extensions', 'Sebastian Mendel'],
+                ['Solr for TYPO3', 'Olivier Dobberkau'],
                 ['Visual Editor', 'Matthias “Kanti” Vogel'],
                 ['Content Blocks', 'Nikita Hovratov'],
                 ['Fluid components', 'Simon Praetorius'],
@@ -57,7 +58,7 @@ export default Object.fromEntries([
             [[
                 themePreview('aurora', 'Aurora'),
                 themePreview('ember', 'Ember'),
-                themePreview('lagoon', 'Lagoon (dark)'),
+                { ...themePreview('lagoon', 'Lagoon (dark)'), dissolve: true },
             ], 'What changes with a theme?', 'ui.shadcn.com/create', { show: 'We built this site with Desiderio content elements. Same charts, three different themes.', say: 'We built this site with Desiderio content elements. Same charts, three different themes.' }],
             [[
                 screen(capture('home-innesto-blocks'), 'Blocks.so · Stats with Area Chart'),

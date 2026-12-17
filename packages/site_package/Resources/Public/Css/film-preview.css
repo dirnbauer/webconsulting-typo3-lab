@@ -71,3 +71,76 @@
     .lab-film-cover, .lab-film-cover::after { transition: none; }
     .lab-film-cover:is(:hover, :focus-visible)::after { scale: 1; }
 }
+
+:where(.lab-film-frame) {
+    position: relative;
+}
+.lab-film-fullscreen {
+    position: absolute;
+    z-index: 3;
+    top: 1rem;
+    right: 1rem;
+    display: inline-flex;
+    align-items: center;
+    gap: .45rem;
+    max-width: calc(100% - 2rem);
+    min-height: 2.75rem;
+    padding: .5rem .85rem;
+    border: 1px solid #fff8;
+    border-radius: 999px;
+    background: rgb(9 20 24 / 88%);
+    box-shadow: 0 2px 6px #0003;
+    color: #fff;
+    font: 600 .875rem/1.2 var(--font-sans, system-ui);
+    cursor: pointer;
+}
+.lab-film-fullscreen[hidden] { display: none; }
+.lab-film-fullscreen svg {
+    flex: none;
+    width: 1.25rem;
+    height: 1.25rem;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linejoin: round;
+    stroke-linecap: round;
+}
+.lab-film-fullscreen:hover { background: #0e4148; border-color: #fff; }
+.lab-film-fullscreen:focus-visible { outline: 3px solid white; outline-offset: 2px; box-shadow: 0 0 0 6px #000; }
+@media (max-width: 40rem) {
+    .lab-film-fullscreen { top: .625rem; right: .625rem; font-size: .8125rem; }
+}
+
+/* Override padded home bezels, portrait aspect ratios and scroll animation
+   only while this particular player is in the browser's top layer. */
+.lab-film-frame.lab-film-expanded {
+    display: grid !important;
+    grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+    width: 100% !important;
+    height: 100% !important;
+    max-width: none !important;
+    max-height: none !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    border: none !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    background: black !important;
+    animation: none !important;
+    transform: none !important;
+}
+.lab-film-expanded::after { display: none; }
+.lab-film-expanded > :is(video, iframe, .lab-film-cover) {
+    grid-area: 1 / 1;
+    width: 100% !important;
+    height: 100% !important;
+    max-width: none !important;
+    max-height: none !important;
+    object-fit: contain;
+    border: none !important;
+    border-radius: 0 !important;
+}
+.lab-film-expanded > .lab-film-fullscreen {
+    top: max(1rem, env(safe-area-inset-top));
+    right: max(1rem, env(safe-area-inset-right));
+}

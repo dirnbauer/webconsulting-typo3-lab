@@ -20,6 +20,7 @@ for (const panel of document.querySelectorAll('.lab-external-media')) {
         }
         frame.src = link.href;
         panel.replaceWith(frame);
+        if (frame.allowFullscreen) frame.dispatchEvent(new Event('lab:video-ready', { bubbles: true }));
         frame.focus({preventScroll: true});
     }, {once: true});
     link.replaceWith(button);

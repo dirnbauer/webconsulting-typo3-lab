@@ -221,7 +221,7 @@ html.style-home :is(.headline, .serif, .wordmark, .end-head, .copy h2, .points-h
 .d-frame { border-radius: 12px; background: #fff; }
 .d-view { position: absolute; inset: 0; overflow: hidden; background: #fff; }
 .d-view.d-dark { background: #0b0c0f; }
-.d-push { position: absolute; inset: 0; will-change: transform; }
+.d-push { position: absolute; inset: 0; }
 .d-cam { position: absolute; }
 .d-cam img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: top left; }
 .d-hl { position: absolute; border-radius: 6px; box-shadow: 0 0 0 3px var(--accent), 0 0 0 4000px rgb(0 0 0 / 0.15); opacity: 0; z-index: 5; pointer-events: none; }
@@ -1117,9 +1117,16 @@ const slug = (text) => String(text ?? '').toLowerCase().replace(/<[^>]+>/g, '').
 
 /** Opacity over film time: in over [a, b], out over [c, d] (linear: the montage's even rate). */
 function opacity(element, a, b, c = null, d = null) {
-  const steps = [[a, { opacity: 0 }], [Math.max(a + 1, b), { opacity: 1 }]];
-  if (c != null) steps.push([Math.max(a + 2, b + 1, c), { opacity: 1 }], [Math.max(a + 3, b + 2, c + 1, d), { opacity: 0 }]);
-  track(element, steps);
+  // Seek opacity directly. Keeping dozens of hidden 1080p surfaces on
+  // compositor layers can leave later frames partially painted in Chromium.
+  const peak = Math.max(a + 1, b);
+  const out = c == null ? Infinity : Math.max(peak + 1, c);
+  const end = c == null ? Infinity : Math.max(out + 1, d);
+  custom.push(t => {
+    const value = t < peak ? clamp((t - a) / (peak - a)) : t <= out ? 1 : clamp((end - t) / (end - out));
+    element.style.opacity = String(value);
+    element.style.visibility = value > 0 ? 'visible' : 'hidden';
+  });
 }
 
 function sourceSize(part) {
@@ -1291,7 +1298,7 @@ function answerFrames(layer, scene, parts, { full = false } = {}) {
     const built = answerPart(layer, part, at, end, { full, focus: scene.focus ?? part.focus ?? null, name });
     const asking = i === 0 && !full && scene.ask != null;
     // A matched theme change holds the axes still and switches fonts without ghosting.
-    const matched = part.lockFrame && parts[i - 1]?.lockFrame;
+    const matched = part.lockFrame && parts[i - 1]?.lockFrame && !part.dissolve;
     const inAt = full ? -1 : asking ? scene.start - 110 : at - (matched ? 1 : DISSOLVE.lead);
     const inEnd = full ? 0 : asking ? scene.start + 170 : at + (matched ? 0 : DISSOLVE.tail);
     if (last && !covered) {
