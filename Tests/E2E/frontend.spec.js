@@ -37,7 +37,7 @@ const pages = [
   },
   {
     name: "Usability slogans",
-    path: "/usability-slogans/",
+    path: "/resources/usability-slogans/",
     featureFilm: true,
     pending: true,
   },
@@ -182,7 +182,7 @@ for (const target of pages) {
 
 // The home page sells Desiderio (plan 2026-11-05, D5–D7): of its films only the
 // product film stays. The strategy film stays on /typo3-v14-strategy, the lab
-// film moves to /resources and the usability talk to /usability-slogans.
+// film moves to /resources and the usability talk to /resources/usability-slogans.
 test("the home page carries one film block, the product film", async ({ page, request }) => {
   test.skip(
     !(await roundSeeded(request)),
