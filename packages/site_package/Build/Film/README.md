@@ -376,6 +376,19 @@ keeps the plots aligned and cuts directly between presets. Run
 `node render-films.mjs --remake --film=home --refresh-picture` to update the
 picture while preserving the original audio, captions and poster.
 
+For the Innesto sequence, run this from the lab root with DDEV running before
+rendering the home film on a fresh machine.
+
+```sh
+film=packages/site_package/Build/Film
+bash "$film/footage/_tools/with-film-admin.sh" node "$film/footage/editorial/home-innesto.mjs"
+```
+
+The shot pairs [Blocks.so Stats 10](https://blocks.so/stats/stats-10) with
+the shipped [Innesto demo](https://typo3-lab.webconsulting.at/innesto-demo/).
+It captures the existing fields locally and records the heading change and
+reset into the film cache. It never saves the edit or runs a new AI import.
+
 The home film and the tours that mention TYPO3 use the English Kokoro v1.0 voice
 bm_george. The phoneme override in `narrate-kokoro.py` reads both TYPO3 and the legacy
 spoken form “typo three” with a long German o and English three. The captions keep
@@ -395,7 +408,8 @@ synthesis and fits each take to the original cue. Keep the names in their
 normal spelling in the spec and subtitles. The existing word times describe
 the cut, not a new forced alignment. Render home with `--workers=1` and
 inspect the opening of the encoded MP4, including the title at 1.5 seconds,
-the language panel at 3.7 seconds and the library at 22 seconds.
+the language panel at 3.7 seconds, the heading reset at 22.3 seconds and
+the Element Library at 25 seconds.
 Use `node posters.mjs --film=content-types` to refresh a single poster.
 
 The cache example reports a local DDEV measurement on 13 December 2026.

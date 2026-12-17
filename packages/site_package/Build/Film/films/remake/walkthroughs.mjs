@@ -58,10 +58,18 @@ export default Object.fromEntries([
                 themePreview('aurora', 'Aurora'),
                 themePreview('ember', 'Ember'),
                 themePreview('lagoon', 'Lagoon (dark)'),
-            ], 'What changes with a theme?', 'ui.shadcn.com/create', { show: 'We built this entire site with Desiderio content elements. Switch themes and the colours, fonts and buttons change together. The content stays the same.', say: 'We built this entire site with Desiderio content elements. Switch themes and the colours, fonts and buttons change together. The content stays the same.' }],
-            [screen(capture('home-blocks')), 'Need another content element?', 'Innesto · ui.shadcn.com/blocks', {
-                show: 'Import a shadcn/ui component with Innesto to start a new content element.',
-                say: 'Import a Shad C N component with Innesto to start a new content element.',
+            ], 'What changes with a theme?', 'ui.shadcn.com/create', { show: 'We built this site with Desiderio content elements. Same charts, three different themes.', say: 'We built this site with Desiderio content elements. Same charts, three different themes.' }],
+            [[
+                screen(capture('home-innesto-blocks'), 'Blocks.so · Stats with Area Chart'),
+                { ...screen(capture('home-innesto-fields'), 'innesto:add blocks/stats-10 --ai'), cue: 'AI' },
+                { ...screen(capture('home-innesto-live'), 'typo3-lab.webconsulting.at/innesto-demo/'), cue: 'and', lockFrame: true },
+                {
+                    clip: 'home-innesto-heading', label: { head: 'Visual Editor · Edit and undo' },
+                    focus: 'top', evidence: 'visual', cue: 'content', lockFrame: true,
+                },
+            ], 'Need a new block?', 'Innesto', {
+                show: 'Pick a shadcn/ui chart. With AI, Innesto creates the fields and a styled TYPO3 content element. Change the heading. Undo.',
+                say: 'Pick a Shad C N chart. With AI, Innesto creates the fields and a styled typo three content element. Change the heading. Undo.',
             }],
             [backend('feature-visual-editor-element-library-e630cce5'), 'How do I add content?', 'Visual Editor Enhancements · Element Library', {
                 show: 'Thanks to Kanti for the Visual Editor. We added the Element Library.',
