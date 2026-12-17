@@ -10,10 +10,37 @@ workflow:
   rules:
     - if: '$CI_COMMIT_BRANCH'
 
-stages: [image, deploy]
+stages: [maintenance, image, deploy]
 
 default:
   interruptible: false
+
+# Only the dedicated protected schedule may use the project bot.
+renovate:
+  stage: maintenance
+  image:
+    name: renovate/renovate:45.14.1-full@sha256:02685eec294b6e672fdfea93600f280ee18d57b3e061237ff1feac612ef59e35
+    entrypoint: [""]
+  resource_group: lab-renovate
+  timeout: 45 minutes
+  environment:
+    name: dependency-updates
+    action: access
+  rules:
+    - if: '$CI_PIPELINE_SOURCE == "schedule" && $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH && $CI_COMMIT_REF_PROTECTED == "true" && $RENOVATE_RUN == "true"'
+  variables:
+    RENOVATE_PLATFORM: gitlab
+    RENOVATE_ENDPOINT: $CI_API_V4_URL
+    RENOVATE_CONFIG_FILE: Build/Scripts/renovate.cjs
+    RENOVATE_ONBOARDING: "false"
+    RENOVATE_REQUIRE_CONFIG: required
+    RENOVATE_BINARY_SOURCE: global
+    RENOVATE_ALLOW_SCRIPTS: "false"
+    RENOVATE_ALLOW_PLUGINS: "false"
+  script:
+    - test -n "$RENOVATE_TOKEN" && test -n "$IN2CODE_PACKAGIST_TOKEN" || exit 1
+    - unset GITLAB_EXTENSIONS_READ_KEY
+    - renovate "$CI_PROJECT_PATH"
 
 # Builds one image with kaniko (no Docker daemon, so the shared runner can
 # build unprivileged) and pushes <image>:<commit>; on develop and main also
@@ -26,6 +53,8 @@ default:
   resource_group: typo3-lab-image-build
   timeout: 60 minutes
   rules:
+    - if: '$CI_PIPELINE_SOURCE == "schedule"'
+      when: never
     - if: '($CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH || $CI_COMMIT_BRANCH == "develop") && $CI_PIPELINE_SOURCE == "push"'
     # Other branches can build an image on demand. The build secrets are
     # protected variables, so the web image only builds on protected branches.
