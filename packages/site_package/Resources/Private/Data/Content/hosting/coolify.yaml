@@ -3,49 +3,54 @@ slug: /resources/hosting-with-coolify
 parent: root
 layout: reading
 title:
-  en: 'Hosting TYPO3 with Coolify'
-  de: 'TYPO3 mit Coolify betreiben'
-  zh: '用 Coolify 托管 TYPO3'
-  hu: 'TYPO3 üzemeltetése Coolifyjal'
+  en: 'How we host the TYPO3 Lab with Coolify'
+  de: 'So betreiben wir das TYPO3-Lab mit Coolify'
+  zh: '我们如何用 Coolify 托管 TYPO3 实验室'
+  hu: 'Így üzemeltetjük a TYPO3 Labot Coolifyjal'
 nav_title:
   en: 'Hosting with Coolify'
   de: 'Hosting mit Coolify'
   zh: 'Coolify 托管'
   hu: 'Üzemeltetés Coolifyjal'
 description:
-  en: 'Follow a TYPO3 release from GitLab to Coolify. See how webconsulting separates sites, runs Hermes and compares Hostinger and Hetzner costs.'
-  de: 'Vom GitLab-Commit bis zur TYPO3-Website mit Coolify. So trennt webconsulting Projekte, betreibt Hermes und vergleicht Hostinger mit Hetzner.'
-  zh: '从 GitLab 提交到 Coolify 上线，了解 webconsulting 如何隔离 TYPO3 项目、运行 Hermes 并比较 Hostinger 与 Hetzner 的成本。'
-  hu: 'A GitLab-committól az éles TYPO3-oldalig Coolifyjal. Így választja szét a webconsulting a projekteket, futtatja a Hermest és veti össze a Hostinger és a Hetzner árait.'
+  en: 'See how webconsulting runs PHP and Next.js with Coolify. Follow a TYPO3 update from the GitLab runner to five containers and a blue-green switch.'
+  de: 'So betreibt webconsulting PHP und Next.js mit Coolify. Vier Server, fünf Container im TYPO3-Lab und ein Versionswechsel bei laufendem Betrieb.'
+  zh: '了解 webconsulting 如何用 Coolify 运行 PHP 和 Next.js。通过一次实际发布，看四台服务器和五个容器如何配合完成 TYPO3 蓝绿切换。'
+  hu: 'Így fut nálunk a PHP és a Next.js a Coolifyban. Négy szerver, öt konténer és egy éles verzióváltás a TYPO3 Labban.'
 abstract:
-  en: 'How webconsulting runs this lab, tests updates and hosts several Docker projects on one server.'
-  de: 'So betreibt webconsulting dieses Labor, testet Updates und hostet mehrere Docker-Projekte auf einem Server.'
-  zh: '了解 webconsulting 如何运行本实验室、测试更新，并在一台服务器上托管多个 Docker 项目。'
-  hu: 'Így működteti a webconsulting a labort, teszteli a frissítéseket és futtat több Docker-projektet egy szerveren.'
+  en: 'Four servers share the work. Follow a real release from the GitLab runner to the first request served by the new TYPO3 container.'
+  de: 'Vier Server teilen sich die Arbeit. Wir zeigen ein echtes Update vom Build in GitLab bis zur ersten Anfrage an den neuen TYPO3-Container.'
+  zh: '四台服务器分工协作。跟随一次真实发布，从 GitLab 构建到新 TYPO3 容器响应第一个请求。'
+  hu: 'Négy szerver között osztjuk el a munkát. Egy valódi kiadást követünk a GitLabban induló fordítástól az új TYPO3-konténer első válaszáig.'
 blocks:
   -
     id: hero
     type: hero
     eyebrow: webconsulting
     header:
-      en: 'Hosting TYPO3 with Coolify'
-      de: 'TYPO3 mit Coolify betreiben'
-      zh: '用 Coolify 托管 TYPO3'
-      hu: 'TYPO3 üzemeltetése Coolifyjal'
+      en: 'How we host the TYPO3 Lab with Coolify'
+      de: 'So betreiben wir das TYPO3-Lab mit Coolify'
+      zh: '我们如何用 Coolify 托管 TYPO3 实验室'
+      hu: 'Így üzemeltetjük a TYPO3 Labot Coolifyjal'
     text:
-      en: 'How webconsulting runs this lab, tests updates and hosts several Docker projects on one server.'
-      de: 'So betreibt webconsulting dieses Labor, testet Updates und hostet mehrere Docker-Projekte auf einem Server.'
-      zh: '了解 webconsulting 如何运行本实验室、测试更新，并在一台服务器上托管多个 Docker 项目。'
-      hu: 'Így működteti a webconsulting a labort, teszteli a frissítéseket és futtat több Docker-projektet egy szerveren.'
+      en: 'Coolify is an open-source platform for running apps on your own servers. We use one dashboard for this PHP site and the Next.js dashboard of T3 Ops. Each has its own domain and release cycle.'
+      de: 'Coolify ist eine Open-Source-Plattform für Anwendungen auf eigenen Servern. In derselben Oberfläche verwalten wir dieses TYPO3-Lab mit PHP und das Next.js-Dashboard von T3 Ops. Beide haben eine eigene Domain und lassen sich unabhängig aktualisieren.'
+      zh: 'Coolify 是一个开源平台，用来在自己的服务器上部署和管理应用。我们在同一个面板里管理基于 PHP 的 TYPO3 实验室和基于 Next.js 的 T3 Ops 控制台。两者各有域名，可以独立更新。'
+      hu: 'A Coolify nyílt forráskódú platform saját szerveren futó alkalmazások kezelésére. Egy felületen kezeljük a PHP-alapú TYPO3 Labot és a T3 Ops Next.js-ben készült vezérlőpultját. Mindkettőnek saját domainje van, és külön frissíthetők.'
   -
     id: architecture
     type: section
     anchor: architecture
     header:
-      en: 'One dashboard for four servers'
-      de: 'Vier Server in einer Übersicht'
-      zh: 一个面板管理四台服务器
-      hu: 'Négy szerver egy felületen'
+      en: 'Four servers, one release'
+      de: 'Vier Server für eine Veröffentlichung'
+      zh: 一次发布，四台服务器
+      hu: 'Négy szerver, egy kiadás'
+    text:
+      en: 'When we change a template, a separate machine builds the new version. That leaves the production server free to answer requests.'
+      de: 'Ändern wir ein Template, baut ein anderer Rechner die neue Version. Der Produktionsserver hat so seine Rechenleistung für die Besucher frei.'
+      zh: 修改模板后，由另一台机器构建新版本，生产服务器可以继续处理访问请求。
+      hu: 'Ha módosítunk egy sablont, külön gép állítja össze az új verziót. Az éles szerver így továbbra is a látogatók kéréseit szolgálja ki.'
   -
     id: servers
     type: text
@@ -53,58 +58,66 @@ blocks:
     image:
       file: coolify-servers-wc.svg
       alt:
-        en: 'Coolify connects the TYPO3 host, external monitoring, GitLab and an upgrade worker.'
-        de: 'Coolify verbindet TYPO3, externe Überwachung, GitLab und den Server für Testläufe.'
-        zh: 'Coolify 连接 TYPO3 主机、外部监控、GitLab 和升级测试服务器。'
-        hu: 'A Coolify a TYPO3-at, a külső felügyeletet, a GitLabot és a tesztgépet köti össze.'
+        en: 'The Hostinger runner sends images to GitLab in Falkenstein. Nuremberg runs the lab. Helsinki checks it over HTTPS.'
+        de: 'Der Hostinger-Runner liefert Images an GitLab in Falkenstein. In Nürnberg läuft das Lab. Helsinki prüft es über HTTPS.'
+        zh: 'Hostinger 上的执行器将镜像推送至法尔肯施泰因的 GitLab。实验室在纽伦堡运行，赫尔辛基通过 HTTPS 检查网站。'
+        hu: 'A Hostinger futtatója a falkensteini GitLabba küldi az elkészült képfájlokat. A labort Nürnberg szolgálja ki, Helsinkiből HTTPS-en ellenőrizzük.'
   -
-    id: "servers-cards"
-    type: "cards"
-    space: "joined"
-    columns: "3"
+    id: servers-cards
+    type: cards
+    space: joined
+    columns: '3'
     items:
-      - icon: "server"
+      -
+        icon: git-branch
         title:
-          en: "Serve the sites"
-          de: "Websites ausliefern"
-          zh: "提供网站服务"
-          hu: "Webhelyek kiszolgálása"
+          en: 'Build on Hostinger'
+          de: 'Build bei Hostinger'
+          zh: '在 Hostinger 构建'
+          hu: 'Fordítás a Hostingeren'
         text:
-          en: "<p>Coolify runs the public websites on our server in Nuremberg. Each project has its own containers.</p>"
-          de: "<p>Coolify betreibt die öffentlichen Websites auf unserem Server in Nürnberg. Jedes Projekt hat eigene Container.</p>"
-          zh: "<p>Coolify 在纽伦堡的服务器上运行公开网站，每个项目使用独立的容器。</p>"
-          hu: "<p>A nyilvános webhelyeket a nürnbergi szerveren futtatja a Coolify. Minden projektnek saját konténerei vannak.</p>"
-      - icon: "git-branch"
+          en: '<p>Our GitLab Runner on a KVM 8 uses Kaniko to build the web and Solr images. It sends both to the GitLab container registry in Falkenstein, tagged with the commit ID.</p>'
+          de: '<p>Unser GitLab Runner auf einem KVM 8 baut mit Kaniko die Images für Web und Solr. Er kennzeichnet beide mit der Commit-ID und legt sie in der GitLab Container Registry in Falkenstein ab.</p>'
+          zh: '<p>KVM 8 上的 GitLab Runner 用 Kaniko 构建 Web 和 Solr 镜像，标上提交 ID，再推送到法尔肯施泰因的 GitLab 容器镜像库。</p>'
+          hu: '<p>A KVM 8 gépen a GitLab Runner a Kanikóval készíti el a webes és a Solr-konténerképet. Mindkettőt a commit azonosítójával jelöli, majd feltölti a GitLab falkensteini tárolójába.</p>'
+      -
+        icon: server
         title:
-          en: "Build and test"
-          de: "Bauen und testen"
-          zh: "构建与测试"
-          hu: "Összeállítás és tesztelés"
+          en: 'Serve from Nuremberg'
+          de: 'Betrieb in Nürnberg'
+          zh: 在纽伦堡提供服务
+          hu: 'Kiszolgálás Nürnbergből'
         text:
-          en: "<p>GitLab builds and stores Docker images in Falkenstein. T3 Ops tests upgrades on private copies on a Hostinger KVM 8.</p>"
-          de: "<p>GitLab baut und speichert Docker-Images in Falkenstein. T3 Ops testet Updates auf abgeschirmten Kopien auf einem Hostinger KVM 8.</p>"
-          zh: "<p>GitLab 在法尔肯施泰因构建并保存 Docker 镜像。T3 Ops 在 Hostinger KVM 8 上用非公开副本测试升级。</p>"
-          hu: "<p>A GitLab Falkensteinben készíti és tárolja a Docker-képeket. A T3 Ops egy Hostinger KVM 8 gépen, elkülönített másolatokon teszteli a frissítéseket.</p>"
-      - icon: "monitor"
+          en: '<p>Coolify runs here alongside our applications. Traefik reads the domain in each HTTPS request and sends it to the right container. This page went to TYPO3.</p>'
+          de: '<p>Hier laufen Coolify und unsere Anwendungen. Traefik liest bei jeder HTTPS-Anfrage den Domainnamen und leitet sie zum passenden Container weiter. Bei dieser Seite ist das TYPO3.</p>'
+          zh: '<p>Coolify 和应用都在这里运行。Traefik 根据 HTTPS 请求中的域名选择容器。您正在阅读的这一页由 TYPO3 提供。</p>'
+          hu: '<p>Itt fut a Coolify az alkalmazásainkkal együtt. A Traefik a HTTPS-kérésben szereplő domain alapján választ konténert. Ezt az oldalt a TYPO3 szolgálja ki.</p>'
+      -
+        icon: activity
         title:
-          en: "Check from outside"
-          de: "Von außen prüfen"
-          zh: "从外部检查"
-          hu: "Külső ellenőrzés"
+          en: 'Check from Helsinki'
+          de: 'Kontrolle aus Helsinki'
+          zh: 从赫尔辛基监测
+          hu: 'Ellenőrzés Helsinkiből'
         text:
-          en: "<p>A second Hetzner server in Helsinki checks whether the sites respond. Hermes runs there too.</p>"
-          de: "<p>Ein zweiter Hetzner-Server in Helsinki prüft, ob die Websites erreichbar sind. Dort läuft auch Hermes.</p>"
-          zh: "<p>赫尔辛基的另一台 Hetzner 服务器检查网站是否响应，Hermes 也在这里运行。</p>"
-          hu: "<p>Egy második Hetzner-szerver Helsinkiből figyeli, hogy válaszolnak-e a webhelyek. A Hermes is ott fut.</p>"
+          en: '<p>Uptime Kuma calls the public site from another server. A container can be healthy while a visitor still gets an error from the proxy.</p>'
+          de: '<p>Uptime Kuma ruft die öffentliche Website von einem anderen Server aus auf. So bemerken wir auch Fehler am Proxy, obwohl der Webcontainer selbst einwandfrei läuft.</p>'
+          zh: '<p>Uptime Kuma 从另一台服务器访问公网网址。即使 Web 容器运行正常，也能发现代理返回的错误。</p>'
+          hu: '<p>Az Uptime Kuma egy másik szerverről kéri le a nyilvános weboldalt. Így a proxy hibája akkor is észrevehető, ha a webkonténer rendben fut.</p>'
   -
     id: sites
     type: section
     anchor: sites
     header:
-      en: 'Two websites on one VPS'
-      de: 'Zwei Websites auf einem VPS'
-      zh: '一台 VPS 上的两个网站'
-      hu: 'Két webhely egy VPS-en'
+      en: 'Three images run five containers'
+      de: 'Drei Images, fünf laufende Container'
+      zh: 三个镜像运行五个容器
+      hu: 'Három konténerkép, öt futó konténer'
+    text:
+      en: 'A Docker image packages the files needed to run a program. A container is a running instance of that image. Here is what runs for the lab between releases.'
+      de: 'Ein Docker-Image enthält die Dateien, die ein Programm zum Starten braucht. Ein Container ist eine laufende Instanz dieses Images. So sieht der Normalbetrieb im Lab aus.'
+      zh: 'Docker 镜像打包了程序运行所需的文件。容器是镜像的运行实例。下面是实验室平时运行的五个容器。'
+      hu: 'A Docker-kép a program indításához szükséges fájlokat tartalmazza. A konténer ennek a képnek egy futó példánya. Két kiadás között így működik a labor.'
   -
     id: domains
     type: text
@@ -112,58 +125,96 @@ blocks:
     image:
       file: coolify-sites-wc.svg
       alt:
-        en: 'Traefik sends two domains to separate Docker projects with their own databases.'
-        de: 'Traefik leitet zwei Domains an getrennte Docker-Projekte mit eigenen Datenbanken weiter.'
-        zh: 'Traefik 将两个域名分发到各自带有数据库的 Docker 项目。'
-        hu: 'A Traefik két domaint külön Docker-projektekhez irányít, saját adatbázissal.'
+        en: 'The same web image starts TYPO3 and two AI chat workers. MariaDB and Solr each use a separate image and data volume.'
+        de: 'Dasselbe Web-Image startet TYPO3 und zwei Worker für den KI-Chat. MariaDB und Solr haben jeweils ein eigenes Image und ein eigenes Datenvolume.'
+        zh: '同一个 Web 镜像启动 TYPO3 和两个 AI 聊天工作进程。MariaDB 和 Solr 各有自己的镜像和数据卷。'
+        hu: 'Ugyanabból a webes képből indul a TYPO3 és két MI-csevegést kiszolgáló folyamat. A MariaDB és a Solr külön képet és kötetet használ.'
   -
-    id: "domains-cards"
-    type: "cards"
-    space: "joined"
-    columns: "3"
+    id: domains-cards
+    type: cards
+    space: joined
+    columns: '3'
     items:
-      - icon: "server"
+      -
+        icon: layers
         title:
-          en: "Set up the VPS"
-          de: "VPS einrichten"
-          zh: "配置 VPS"
-          hu: "A VPS beállítása"
+          en: 'One build, three jobs'
+          de: 'Ein Build für drei Container'
+          zh: 一次构建，三个实例
+          hu: 'Egy kép három példányban'
         text:
-          en: "<p>Choose Ubuntu with Coolify on a Hostinger VPS. Create the administrator account and select localhost as the deployment target.</p>"
-          de: "<p>Wählen Sie Ubuntu mit Coolify für den Hostinger-VPS. Legen Sie das Administratorkonto an und wählen Sie localhost als Ziel.</p>"
-          zh: "<p>在 Hostinger VPS 上选择带 Coolify 的 Ubuntu。创建管理员账号并选择 localhost 作为部署目标。</p>"
-          hu: "<p>Válassza az Ubuntut a Coolifyjal a Hostinger VPS-en. Hozza létre a rendszergazdai fiókot, és válassza a localhost célt.</p>"
-      - icon: "layers"
+          en: '<p>Apache and PHP serve TYPO3 in one container. Two more containers run the AI chat workers. All three use the same code and start with different roles.</p>'
+          de: '<p>Ein Container liefert mit Apache und PHP die TYPO3-Seiten aus. Zwei weitere verarbeiten Anfragen an den KI-Chat. Alle drei nutzen denselben Code. Beim Start legen wir die Aufgabe fest.</p>'
+          zh: '<p>一个容器通过 Apache 和 PHP 提供 TYPO3 页面，另外两个处理 AI 聊天请求。三个容器使用相同的代码，启动时指定不同的任务。</p>'
+          hu: '<p>Az egyik konténerben az Apache és a PHP szolgálja ki a TYPO3-oldalakat. Két másik a csevegés kéréseit dolgozza fel. Mindhárom ugyanazt a kódot futtatja, a feladatukat indításkor adjuk meg.</p>'
+      -
+        icon: database
         title:
-          en: "Separate the projects"
-          de: "Projekte trennen"
-          zh: "分开管理项目"
-          hu: "Külön projektek"
+          en: 'Where your edits live'
+          de: 'Wo Änderungen bleiben'
+          zh: 编辑内容存在哪里
+          hu: 'Hol maradnak a módosítások?'
         text:
-          en: "<p>Give each site a Coolify project with its own Compose file, credentials, database and volumes. The lab also runs Solr.</p>"
-          de: "<p>Jede Website erhält ein Coolify-Projekt mit eigener Compose-Datei, eigenen Zugangsdaten, eigener Datenbank und eigenen Volumes. Im Lab läuft zusätzlich Solr.</p>"
-          zh: "<p>为每个网站创建独立的 Coolify 项目，分别配置 Compose 文件、凭据、数据库和持久卷。实验室还运行 Solr。</p>"
-          hu: "<p>Minden webhely külön Coolify-projektet kap saját Compose-fájllal, hozzáférési adatokkal, adatbázissal és kötetekkel. A laborban Solr is fut.</p>"
-      - icon: "git-branch"
+          en: '<p>MariaDB stores page records and content. Uploaded photos live in a shared fileadmin volume. Both versions see the same article and pictures during a switch.</p>'
+          de: '<p>MariaDB speichert Seiten und Inhaltselemente. Hochgeladene Fotos liegen im gemeinsamen fileadmin-Volume. Beim Wechsel sehen beide Versionen denselben Artikel mit denselben Bildern.</p>'
+          zh: '<p>MariaDB 存储页面和内容元素。上传的照片保存在共享的 fileadmin 数据卷。切换时，新旧版本读取的是同一篇文章和同一组图片。</p>'
+          hu: '<p>A MariaDB tárolja az oldalakat és a tartalmi elemeket. A feltöltött fotók a közös fileadmin köteten vannak. Váltáskor mindkét verzió ugyanazt a cikket látja ugyanazokkal a képekkel.</p>'
+      -
+        icon: search
         title:
-          en: "Point both domains at the VPS"
-          de: "Beide Domains verbinden"
-          zh: "连接两个域名"
-          hu: "Két domain egy gépen"
+          en: 'Search stays available'
+          de: 'Die Suche läuft weiter'
+          zh: 搜索持续运行
+          hu: 'A kereső tovább működik'
         text:
-          en: "<p>Traefik routes requests by hostname. You can update sites separately, but they share resources and both go offline if the host fails.</p>"
-          de: "<p>Traefik verteilt Anfragen nach Hostnamen. Sie können beide Websites getrennt aktualisieren. Sie teilen sich die Ressourcen und fallen bei einem Serverausfall gemeinsam aus.</p>"
-          zh: "<p>两个域名都指向同一台 VPS，Traefik 按主机名分发请求。两个网站可独立更新，但共享资源，主机故障会使两者同时下线。</p>"
-          hu: "<p>Mindkét domain a VPS-re mutat. A Traefik gépnév alapján irányítja a kéréseket. A webhelyek külön frissíthetők, de osztoznak az erőforrásokon, és a gép leállásakor mindkettő kiesik.</p>"
+          en: '<p>Solr keeps its index on a separate volume. GitLab builds a Solr image alongside the web image. A normal web release leaves the running search container in place.</p>'
+          de: '<p>Solr hält den Suchindex auf einem eigenen Volume. GitLab baut zwar auch ein Solr-Image, bei einem normalen Web-Update läuft der bestehende Suchcontainer aber weiter.</p>'
+          zh: '<p>Solr 的索引保存在独立的数据卷上。虽然 GitLab 同时构建 Solr 镜像，但常规 Web 发布会保留正在运行的搜索容器。</p>'
+          hu: '<p>A Solr külön köteten tárolja a keresőindexet. A GitLab a Solr képét is elkészíti, de egy szokásos webes kiadáskor a meglévő keresőkonténer fut tovább.</p>'
+  -
+    id: dependencies
+    type: section
+    anchor: dependencies
+    header:
+      en: 'Who updates npm packages?'
+      de: 'Wer aktualisiert die npm-Pakete?'
+      zh: '谁负责更新 npm 包？'
+      hu: 'Ki frissíti az npm-csomagokat?'
+    text:
+      en: 'We use Renovate as an update bot for T3 Ops. npm installs JavaScript packages, Composer installs PHP packages, and Renovate proposes new versions for review.'
+      de: 'Für T3 Ops nutzen wir den Update-Bot Renovate. npm installiert JavaScript-Pakete, Composer die PHP-Pakete. Renovate sucht nach neuen Versionen und legt sie uns zur Prüfung vor.'
+      zh: '我们在 T3 Ops 中使用 Renovate 更新机器人。npm 安装 JavaScript 包，Composer 安装 PHP 包，Renovate 查找新版本并提交更新建议。'
+      hu: 'A T3 Ops függőségeit a Renovate figyeli. Az npm a JavaScript-csomagokat telepíti, a Composer a PHP-csomagokat. A Renovate megkeresi az új verziókat, és ellenőrzésre javasolja őket.'
+  -
+    id: renovate
+    type: text
+    html:
+      en: '<p><strong>Monday, 02:15 Vienna time.</strong> GitLab starts Renovate for <a href="t3://page?uid=@/software/t3-ops">T3 Ops</a>. The window for new merge requests runs from 02:00 to 06:00. We normally give releases three days to settle. Renovate checks package.json against npm, updates package-lock.json on a branch and checks Docker image versions.</p><p><strong>What lands in our review queue?</strong> We bundle smaller updates and review major versions individually. Next.js and its companion packages get a separate request that we approve by hand. The T3 Ops dashboard shows open requests, deferred updates and the next run. After we merge, GitLab builds and tests the new runner images.</p>'
+      de: '<p><strong>Montag, 02:15 Uhr Wiener Zeit.</strong> GitLab startet Renovate für <a href="t3://page?uid=@/software/t3-ops">T3 Ops</a>. Das Zeitfenster für neue Merge Requests reicht von 02:00 bis 06:00 Uhr. Neue Versionen schlägt Renovate in der Regel frühestens drei Tage nach ihrer Veröffentlichung vor. Der Bot gleicht die package.json mit der npm-Registry ab, aktualisiert die package-lock.json in einem eigenen Branch und prüft die Versionen der Docker-Images.</p><p><strong>Was prüfen wir im Team?</strong> Kleinere Updates bündeln wir, größere Versionssprünge prüfen wir einzeln. Für Next.js und die zugehörigen Pakete gibt es einen eigenen Merge Request, den wir von Hand freigeben. In T3 Ops sehen wir offene Anfragen, zurückgestellte Updates und den nächsten Lauf. Nach der Freigabe und dem Merge baut und testet GitLab die neuen Runner-Images.</p>'
+      zh: '<p><strong>每周一维也纳时间 02:15，</strong>GitLab 为 <a href="t3://page?uid=@/software/t3-ops">T3 Ops</a> 启动 Renovate。创建合并请求的时间窗口为 02:00 至 06:00。通常我们会等新版本发布满三天。Renovate 将 package.json 与 npm 仓库中的版本进行比对，在独立分支中更新 package-lock.json，同时检查 Docker 镜像版本。</p><p><strong>团队如何审核？</strong>小更新合并处理，主版本升级单独审核。Next.js 及相关包有独立的合并请求，需人工批准。在 T3 Ops 中可以查看待审核的请求、暂缓的更新和下次运行时间。合并后，GitLab 构建并测试新的 Runner 镜像。</p>'
+      hu: '<p><strong>Hétfőnként, bécsi idő szerint 02:15-kor</strong> a GitLab elindítja a Renovate-ot a <a href="t3://page?uid=@/software/t3-ops">T3 Ops</a> projektben. Új összevonási kérelmek 02:00 és 06:00 között készülhetnek. Kiadás után általában három napot várunk. A Renovate összeveti a package.json tartalmát az npm csomagtárával, külön ágon frissíti a package-lock.json fájlt, és ellenőrzi a Docker-képek verzióit.</p><p><strong>Mit nézünk át?</strong> A kisebb frissítéseket összevonjuk, a főverziókat egyenként ellenőrizzük. A Next.js és a hozzá tartozó csomagok külön kérelmet kapnak, amelyet kézzel hagyunk jóvá. A T3 Ops megmutatja a nyitott kérelmeket, a halasztott frissítéseket és a következő futás idejét. Összevonás után a GitLab elkészíti és teszteli az új Runner-képeket.</p>'
+  -
+    id: lab-check
+    type: text
+    html:
+      en: '<p><strong>In the TYPO3 Lab</strong> we run a separate pipeline. On 17 December the security check stopped our first release attempt. We updated the PHP library Guzzle with Composer and ran the checks again.</p>'
+      de: '<p><strong>Im TYPO3-Lab</strong> läuft eine eigene Pipeline. Am 17. Dezember stoppte der Sicherheitscheck unseren ersten Versuch. Wir aktualisierten die PHP-Bibliothek Guzzle mit Composer und starteten die Prüfungen erneut.</p>'
+      zh: '<p><strong>TYPO3 实验室</strong>使用独立的流水线。12 月 17 日，安全检查拦下了第一次发布。我们用 Composer 更新了 PHP 库 Guzzle，然后重新运行检查。</p>'
+      hu: '<p><strong>A TYPO3 Lab</strong> külön folyamatot használ. December 17-én a biztonsági ellenőrzés megállította az első kiadási kísérletet. Composerrel frissítettük a Guzzle PHP-könyvtárat, majd újraindítottuk az ellenőrzéseket.</p>'
   -
     id: updates
     type: section
     anchor: updates
     header:
-      en: 'From commit to release'
-      de: 'Vom Commit zur Veröffentlichung'
-      zh: 从提交到上线
-      hu: 'A committól az élesítésig'
+      en: 'How we switch versions while the site is live'
+      de: 'So wechseln wir die Version im laufenden Betrieb'
+      zh: 网站在线时如何切换版本
+      hu: 'Így váltunk verziót működés közben'
+    text:
+      en: 'A rolling update replaces replicas in batches. Our Docker Compose setup uses a blue-green switch on one server. Version A serves visitors while we test version B alongside it.'
+      de: 'Ein Rolling Update ersetzt gleichartige Container nach und nach. Für unser Docker-Compose-Projekt nutzen wir einen Blau-Grün-Wechsel auf einem Server. Version A bedient die Besucher, während wir daneben Version B testen.'
+      zh: '滚动更新会分批替换服务副本。我们的 Docker Compose 项目在一台服务器上进行蓝绿切换。版本 A 继续接收访客请求，同时我们在旁边测试版本 B。'
+      hu: 'Gördülő frissítésnél a szolgáltatás példányait csoportonként cserélik. A mi Docker Compose projektünk egy szerveren, kék-zöld váltással működik. Az A verzió fogadja a látogatókat, amíg mellette a B verziót teszteljük.'
   -
     id: release
     type: text
@@ -171,84 +222,120 @@ blocks:
     image:
       file: coolify-release-wc.svg
       alt:
-        en: 'GitLab builds the images. After GitHub checks, Coolify deploys them and the pipeline tests HTTPS.'
-        de: 'GitLab baut die Images. Nach den GitHub-Tests spielt Coolify sie aus. Die Pipeline prüft HTTPS.'
-        zh: 'GitLab 构建镜像，GitHub 检查后由 Coolify 部署，再由流水线测试 HTTPS。'
-        hu: 'A GitLab elkészíti a képeket. A GitHub tesztjei után a Coolify telepít, a folyamat pedig ellenőrzi a HTTPS-t.'
+        en: 'Traefik routes visitors to A and preview requests to B. After six pages pass, B takes public traffic while A remains available briefly for rollback.'
+        de: 'Traefik leitet Besucher zu A und Testanfragen zu B. Nach der Prüfung von sechs Seiten übernimmt B. A bleibt für einen möglichen Rückwechsel kurz verfügbar.'
+        zh: 'Traefik 把访客请求发给 A，预览请求发给 B。六个页面通过检查后，B 接管流量，A 短暂保留以便回退。'
+        hu: 'A Traefik az A verzióhoz irányítja a látogatókat, a B-hez a tesztkéréseket. Hat oldal ellenőrzése után B veszi át a forgalmat. A rövid ideig még elérhető a visszaállításhoz.'
   -
-    id: "release-cards"
-    type: "cards"
-    space: "joined"
-    columns: "3"
+    id: release-cards
+    type: cards
+    space: joined
+    columns: '3'
     items:
-      - icon: "git-branch"
+      -
+        icon: git-branch
         title:
-          en: "Build one revision"
-          de: "Version bauen"
-          zh: "构建指定版本"
-          hu: "Egy verzió összeállítása"
+          en: '1. Start a second copy'
+          de: '1. Zweite Version starten'
+          zh: '1. 启动新版本'
+          hu: '1. Az új verzió indítása'
         text:
-          en: "<p>A push to main starts GitLab CI. It tags the web and Solr images with the commit ID and waits for GitHub Quality to pass for that commit.</p>"
-          de: "<p>Ein Push auf main startet GitLab CI. Web- und Solr-Image erhalten die Commit-ID. Erst wenn GitHub Quality genau diesen Commit bestätigt, geht es weiter.</p>"
-          zh: "<p>推送到 main 会触发 GitLab CI。它用提交 ID 标记 Web 和 Solr 镜像，等待该提交通过 GitHub Quality 检查。</p>"
-          hu: "<p>A main ágra küldött módosítás elindítja a GitLab CI-t. A webes és a Solr-kép megkapja a commit azonosítóját. A kiadás megvárja az adott commit GitHub Quality ellenőrzését.</p>"
-      - icon: "monitor"
+          en: '<p>Once GitHub checks pass for the same commit, GitLab requests the release in Coolify. Our own controller on the host verifies the image and starts a second web container with a fresh cache.</p>'
+          de: '<p>Sobald die GitHub-Tests für denselben Commit bestanden sind, hinterlegt GitLab die gewünschte Version in Coolify. Unser eigener Dienst auf dem Server prüft das Image und startet den neuen Webcontainer mit eigenem Cache.</p>'
+          zh: '<p>同一次提交通过 GitHub 检查后，GitLab 在 Coolify 中指定待发布的版本。我们在主机上运行的控制程序验证镜像，用独立的缓存启动新 Web 容器。</p>'
+          hu: '<p>Ha a GitHub ellenőrzései ugyanarra a commitra sikeresek, a GitLab beállítja a kívánt verziót a Coolifyban. A szerveren futó saját vezérlőnk ellenőrzi a képet, majd külön gyorsítótárral elindítja az új webkonténert.</p>'
+      -
+        icon: shield-check
         title:
-          en: "Check the live page"
-          de: "Live-Seite prüfen"
-          zh: "检查线上页面"
-          hu: "Az éles oldal ellenőrzése"
+          en: '2. Test six pages'
+          de: '2. Sechs Seiten prüfen'
+          zh: '2. 检查六个页面'
+          hu: '2. Hat oldal ellenőrzése'
         text:
-          en: "<p>Coolify starts the containers and checks their health. The pipeline requests the public page. Database records and uploads stay on persistent storage.</p>"
-          de: "<p>Coolify startet die Container und prüft ihren Zustand. Die Pipeline ruft die öffentliche Seite ab. Datenbank und Uploads bleiben auf persistentem Speicher.</p>"
-          zh: "<p>Coolify 启动容器并检查运行状态，流水线随后请求公开页面。数据库和上传文件保留在持久存储中。</p>"
-          hu: "<p>A Coolify elindítja és ellenőrzi a konténereket. A folyamat ezután lekéri a nyilvános oldalt. Az adatbázis és a feltöltések tartós tárhelyen maradnak.</p>"
-      - icon: "database"
+          en: '<p>We check the homepage in four languages, the tools overview and a navigation example. We check the HTML inside the container and the release ID through a private HTTPS preview. Both new chat workers must be running.</p>'
+          de: '<p>Wir testen die Startseite in vier Sprachen, die Werkzeugübersicht und ein Navigationsbeispiel. Im Container prüfen wir das HTML, in der geschützten HTTPS-Vorschau die Versionskennung. Beide neuen Chat-Worker müssen laufen.</p>'
+          zh: '<p>我们检查四种语言的首页、工具总览和导航示例。在容器内检查 HTML，再通过受保护的 HTTPS 预览验证版本标识。两个新的聊天工作进程也必须正常运行。</p>'
+          hu: '<p>Négy nyelven teszteljük a kezdőlapot, majd az eszközök áttekintését és egy navigációs példát. A konténerben a HTML-t, a védett HTTPS-előnézetben a kiadás azonosítóját ellenőrizzük. Mindkét új csevegőfolyamatnak futnia kell.</p>'
+      -
+        icon: refresh-cw
         title:
-          en: "Plan the rollback"
-          de: "Rückweg planen"
-          zh: "准备回滚"
-          hu: "Visszaállítás tervezése"
+          en: '3. Switch traffic'
+          de: '3. Anfragen umleiten'
+          zh: '3. 切换流量'
+          hu: '3. A forgalom átirányítása'
         text:
-          en: "<p>Test a copy and verify the backup before upgrading. Redeploying a previous version restores code. A schema change may also require a database restore.</p>"
-          de: "<p>Testen Sie vor dem Update eine Kopie und prüfen Sie das Backup. Ein älteres Deployment stellt den Code wieder her. Nach einer Schemaänderung kann auch eine Datenbankwiederherstellung nötig sein.</p>"
-          zh: "<p>升级前先测试副本并验证备份。重新部署旧版本可以恢复代码，数据库结构有变化时还可能需要恢复数据库。</p>"
-          hu: "<p>Frissítés előtt teszteljen egy másolatot, és ellenőrizze a mentést. Az előző kiadás visszahozza a kódot. Sémaváltozás után az adatbázist is vissza kellhet állítani.</p>"
+          en: '<p>Traefik now sends visitors to B. The controller checks the site every second for 15 seconds. If these checks fail, it restores the old route. Once B is stable, the old workers finish their jobs and A shuts down.</p>'
+          de: '<p>Traefik leitet neue Anfragen an B. Unser Dienst prüft die Website 15 Sekunden lang jede Sekunde. Schlägt die Prüfung fehl, stellt er die alte Route wieder her. Läuft B stabil, schließen die alten Worker ihre Arbeit ab und A fährt herunter.</p>'
+          zh: '<p>Traefik 将新请求交给 B。控制程序在接下来的 15 秒内每秒检查一次，失败就恢复原路由。B 稳定后，旧工作进程完成手头的任务，A 随即关闭。</p>'
+          hu: '<p>A Traefik az új kéréseket B-hez küldi. A vezérlő 15 másodpercen át másodpercenként ellenőrzi az oldalt. Hiba esetén visszaállítja a régi útvonalat. Ha B stabil, a régi folyamatok befejezik a munkát, és A leáll.</p>'
+  -
+    id: measured
+    type: callout
+    variant: info
+    html:
+      en: '<p><strong>17 December 2026.</strong> We tested the switch from outside our network. All 954 requests returned HTTP 200 and a complete page. The new web container and both workers started that morning. MariaDB and Solr had been running since 15 December.</p>'
+      de: '<p><strong>17. Dezember 2026.</strong> Wir haben den Wechsel von außen gemessen. Alle 954 Abrufe lieferten HTTP 200 und eine vollständige Seite. Der Webcontainer und beide Worker starteten an diesem Morgen neu. MariaDB und Solr liefen seit dem 15. Dezember durch.</p>'
+      zh: '<p><strong>2026 年 12 月 17 日。</strong>我们从外部监测了这次切换。954 次请求均返回 HTTP 200 和完整页面。Web 容器和两个工作进程当天早上启动。MariaDB 和 Solr 自 12 月 15 日起一直在运行。</p>'
+      hu: '<p><strong>2026. december 17.</strong> Kívülről mértük a váltást. Mind a 954 kérésre teljes oldal érkezett HTTP 200 válasszal. A webkonténer és a két háttérfolyamat aznap reggel indult el. A MariaDB és a Solr december 15. óta megszakítás nélkül futott.</p>'
+  -
+    id: maintenance
+    type: section
+    anchor: maintenance
+    header:
+      en: 'What needs a separate update?'
+      de: 'Was aktualisieren wir separat?'
+      zh: 哪些部分要单独更新？
+      hu: 'Mit frissítünk külön?'
+    text:
+      en: 'Both versions share one host and one database. Switching back restores the previous code. It cannot undo a database change or cover a server outage.'
+      de: 'Beide Versionen teilen sich einen Server und eine Datenbank. Ein Rückwechsel bringt den alten Code zurück. Er macht keine Datenbankänderung rückgängig und schützt nicht vor einem Ausfall des Servers.'
+      zh: 两个版本共用一台服务器和一个数据库。切回旧版只能恢复原代码，无法撤销数据库变更，也无法应对整台服务器宕机。
+      hu: 'Mindkét verzió ugyanazt a szervert és adatbázist használja. Visszaváltáskor a korábbi kód indul el. Az adatbázis módosításai megmaradnak, és a szerver kiesése ellen ez sem véd.'
+  -
+    id: agent
+    type: text
+    html:
+      en: '<p><strong>Database and search.</strong> If TYPO3 needs a schema change, the controller stops before switching. We plan that migration separately. Changes to Docker Compose or the Solr image definition also require a separate review.</p><p><strong>Coolify itself.</strong> A scheduled service checks for updates. It waits for active deployments to finish and makes a backup before updating. Afterwards it checks the dashboard and the running applications.</p>'
+      de: '<p><strong>Datenbank und Suche.</strong> Braucht TYPO3 eine Änderung am Datenbankschema, stoppt unser Dienst vor dem Umschalten. Wir planen die Migration separat. Auch Änderungen an Docker Compose oder am Bauplan des Solr-Images prüfen wir gesondert.</p><p><strong>Coolify selbst.</strong> Ein zeitgesteuerter Dienst sucht nach Updates. Wenn ein Deployment läuft, verschiebt er das Update. Vorher erstellt er eine Sicherung, danach prüft er das Dashboard und die laufenden Anwendungen.</p>'
+      zh: '<p><strong>数据库与搜索。</strong>如果 TYPO3 需要修改数据库结构，控制程序会在切换前停止。我们单独安排迁移，也会单独审核 Docker Compose 配置或 Solr 镜像定义的改动。</p><p><strong>Coolify 平台。</strong>定时服务检查新版本。若有应用正在发布，平台更新会推迟。服务在更新前备份，更新后检查控制台和运行中的应用。</p>'
+      hu: '<p><strong>Adatbázis és keresés.</strong> Ha a TYPO3 adatbázissémája módosításra szorul, a vezérlő a váltás előtt megáll. A migrációt külön tervezzük meg. A Docker Compose és a Solr-kép összeállításának változásait is külön ellenőrizzük.</p><p><strong>Maga a Coolify.</strong> Ütemezett szolgáltatás keresi a frissítéseket. Ha éppen kiadás zajlik, elhalasztja a frissítést. Előtte mentést készít, utána ellenőrzi a vezérlőpultot és a futó alkalmazásokat.</p>'
   -
     id: backup
     type: callout
     variant: info
     html:
-      en: '<p>We encrypt backups every night and store them off site in S3 storage. A daily read check catches damaged archives. A restore test also checks that TYPO3 starts with the saved files and database.</p>'
-      de: '<p>Wir sichern jede Nacht verschlüsselt in einem externen S3-Speicher. Täglich prüfen wir die Lesbarkeit. Ein zusätzlicher Wiederherstellungstest zeigt, ob TYPO3 mit Dateien und Datenbank startet.</p>'
-      zh: '<p>我们每晚加密备份并存入异地 S3 存储，每天检查备份能否读取。还可通过恢复测试确认 TYPO3 能否使用备份的文件和数据库启动。</p>'
-      hu: '<p>Éjszakánként titkosítva mentünk külső S3-tárhelyre. Naponta ellenőrizzük, hogy a mentés olvasható-e. Egy visszaállítási próba azt is megmutatja, elindul-e a TYPO3 a mentett fájlokkal és adatbázissal.</p>'
+      en: '<p><strong>Backups serve a different purpose.</strong> We keep encrypted copies off site. A read check tells us whether we can open an archive. A restore test goes further by starting TYPO3 with the saved database and files.</p>'
+      de: '<p><strong>Wozu dann noch Backups?</strong> Wir bewahren verschlüsselte Sicherungen außerhalb des Produktionsservers auf. Eine Leseprüfung zeigt, ob sich das Archiv öffnen lässt. Erst ein Wiederherstellungstest zeigt, ob TYPO3 mit der gesicherten Datenbank und den Dateien startet.</p>'
+      zh: '<p><strong>为什么还需要备份？</strong>我们在生产服务器之外保存加密备份。读取检查只能确认归档可以打开。恢复测试还会验证 TYPO3 能否使用备份的数据库和文件启动。</p>'
+      hu: '<p><strong>Miért kell mentés is?</strong> A titkosított másolatokat az éles szerveren kívül tároljuk. Az olvasási próba megmutatja, hogy az archívum megnyitható-e. A visszaállítási próba azt is ellenőrzi, hogy a TYPO3 elindul-e a mentett adatbázissal és fájlokkal.</p>'
   -
     id: hermes
     type: section
     anchor: hermes
     header:
-      en: 'Hermes as a separate Docker project'
-      de: 'Hermes als eigenes Docker-Projekt'
-      zh: '将 Hermes 作为独立的 Docker 项目'
-      hu: 'Hermes külön Docker-projektben'
-  -
-    id: agent
-    type: text
-    html:
-      en: '<p>On Hostinger with Docker Manager, open the catalogue, select Hermes Agent and launch the project. Open the Hermes CLI and configure a model provider. Hostinger AI Router uses prepaid credits.</p><p>If Coolify manages the server, deploy the Hermes image there instead. Mount a persistent volume at <code>/opt/data</code>. Give the agent its own credentials and limit access to the project it needs.</p><p>Before updating, back up the volume. Select the new image version, redeploy and test a familiar task. Update Coolify and the host OS separately.</p>'
-      de: '<p>Öffnen Sie bei Hostinger im Docker Manager den Katalog und starten Sie Hermes Agent als Projekt. Richten Sie im Hermes-Terminal den Modellanbieter ein. Hostinger AI Router nutzt vorausbezahltes Guthaben.</p><p>Verwaltet Coolify den Server, legen Sie das Hermes-Image direkt dort an. Binden Sie unter <code>/opt/data</code> ein dauerhaftes Volume ein. Geben Sie dem Agenten eigene Zugangsdaten nur für das benötigte Projekt.</p><p>Sichern Sie vor dem Update das Volume. Wählen Sie die neue Image-Version, starten Sie das Deployment und testen Sie eine bekannte Aufgabe. Aktualisieren Sie Coolify und das Betriebssystem separat.</p>'
-      zh: '<p>在 Hostinger 的 Docker Manager 中打开目录，选择 Hermes Agent 并启动项目。在 Hermes 终端中配置模型提供商。Hostinger AI Router 使用预付额度。</p><p>如果服务器由 Coolify 管理，就在其中部署 Hermes 镜像。将持久卷挂载到 <code>/opt/data</code>。为智能体分配独立凭据，只授权其访问所需项目。</p><p>更新前备份数据卷。选择新镜像版本，重新部署并运行一项熟悉的任务。Coolify 和主机操作系统需分别更新。</p>'
-      hu: '<p>A Hostinger Docker Manager katalógusában válassza ki a Hermes Agentet, és indítsa el a projektet. A Hermes terminálján állítsa be a modellszolgáltatót. A Hostinger AI Router előre feltöltött keretet használ.</p><p>Ha a gépet a Coolify kezeli, ott telepítse a Hermes-képet. Csatoljon tartós kötetet az <code>/opt/data</code> útvonalhoz. Az ágens saját hozzáférést kapjon, kizárólag a szükséges projekthez.</p><p>Frissítés előtt mentse a kötetet. Válassza ki az új verziót, telepítse újra, majd próbáljon ki egy ismert feladatot. A Coolifyt és az operációs rendszert külön frissítse.</p>'
+      en: 'Hermes runs on its own schedule'
+      de: 'Hermes hat einen eigenen Update-Zyklus'
+      zh: 'Hermes 独立更新'
+      hu: 'A Hermes külön ütemben frissül'
+    text:
+      en: 'Hermes runs in Helsinki. Its update job tests the official image and pins the exact build by its SHA-256 digest. It then verifies which image is actually running. A TYPO3 release leaves Hermes untouched.'
+      de: 'Hermes läuft in Helsinki. Ein eigener Update-Dienst testet das offizielle Image und legt die geprüfte Fassung über ihren SHA-256-Prüfwert fest. Anschließend kontrolliert er, welches Image tatsächlich läuft. Ein TYPO3-Release lässt Hermes unberührt.'
+      zh: 'Hermes 在赫尔辛基运行。独立的更新任务测试官方镜像，通过 SHA-256 摘要锁定已测试的版本，再核实实际运行的镜像。TYPO3 发布不会影响 Hermes。'
+      hu: 'A Hermes Helsinkiben fut. Saját frissítési feladata teszteli a hivatalos képet, majd a SHA-256 lenyomattal rögzíti a bevizsgált változatot. Ezután ellenőrzi, melyik kép fut ténylegesen. A TYPO3 kiadása nem érinti a Hermest.'
   -
     id: costs
     type: section
     anchor: costs
     header:
-      en: 'Hostinger and Hetzner at 32 GB RAM'
-      de: 'Hostinger und Hetzner mit 32 GB RAM'
-      zh: 'Hostinger 与 Hetzner 的 32 GB 内存方案'
-      hu: 'Hostinger és Hetzner 32 GB memóriával'
+      en: 'What does a 32 GB build server cost?'
+      de: 'Was kostet ein Build-Server mit 32 GB RAM?'
+      zh: '32 GB 内存的构建服务器要多少钱？'
+      hu: 'Mennyibe kerül egy 32 GB-os buildkiszolgáló?'
+    text:
+      en: 'We use the Hostinger KVM 8 for builds. The Hetzner CX53 is a comparison at the same memory size. These rates cover one server, not our whole setup.'
+      de: 'Für Builds nutzen wir den KVM 8 von Hostinger. Zum Vergleich zeigen wir den Hetzner CX53 mit gleich viel Arbeitsspeicher. Die Preise gelten jeweils für einen Server. Der übrige Betrieb kommt dazu.'
+      zh: '我们用 Hostinger KVM 8 构建镜像，并列出同内存容量的 Hetzner CX53 作为对照。表中是单台服务器的价格，未包含整套系统的费用。'
+      hu: 'A képek összeállításához Hostinger KVM 8 gépet használunk. Az azonos memóriájú Hetzner CX53 árait összehasonlításként mutatjuk. A díjak egyetlen gépre vonatkoznak.'
   -
     id: prices
     type: table
@@ -313,43 +400,59 @@ blocks:
     id: billing
     type: text
     html:
-      en: '<p>The Hostinger offer is for Austria (12 December 2026). Hetzner lists the CX53 with IPv4 for Germany and Finland, excluding VAT (14 December 2026). Check availability and the final price before ordering.</p><p>For a short upgrade test, hourly billing lets you delete the server afterwards. For a permanent server, budget for renewal. Self-hosted Coolify is free. Allow for backups and model usage separately.</p>'
-      de: '<p>Das Hostinger-Angebot gilt für Österreich (Stand 12. Dezember 2026). Hetzner nennt für Deutschland und Finnland den Preis des CX53 mit IPv4, zuzüglich Umsatzsteuer (Stand 14. Dezember 2026). Prüfen Sie vor der Bestellung Verfügbarkeit und Endpreis.</p><p>Für einen kurzen Upgrade-Test lohnt sich die stündliche Abrechnung, wenn Sie den Server danach löschen. Kalkulieren Sie bei Dauerbetrieb den Verlängerungspreis ein. Selbst gehostetes Coolify ist kostenlos. Planen Sie Backups und Modellnutzung gesondert ein.</p>'
-      zh: '<p>Hostinger 报价适用于奥地利（2026 年 12 月 12 日）。Hetzner 在德国和芬兰的 CX53 报价包含 IPv4，不含增值税（2026 年 12 月 14 日）。下单前请确认库存和最终价格。</p><p>短期升级测试可以按小时计费，结束后删除服务器。长期运行则需考虑续费价格。自托管 Coolify 免费，备份和模型调用费用另计。</p>'
-      hu: '<p>A Hostinger ajánlata Ausztriára vonatkozik (2026. december 12.). A Hetzner németországi és finnországi CX53-as díja tartalmazza az IPv4-címet, az áfát viszont nem (2026. december 14.). Rendelés előtt ellenőrizze az elérhetőséget és a végösszeget.</p><p>Rövid frissítési próbához az óradíj előnyös, ha utána törli a gépet. Tartós használatnál számoljon a megújítás díjával. A saját szerveren futó Coolify ingyenes. A mentés és a modellhasználat külön költség.</p>'
+      en: '<p>Prices checked on 17 December 2026. Hostinger Austria lists the first term and the renewal separately. Hetzner quotes prices before VAT and bills by the hour up to a monthly cap. Check availability before planning a short test.</p>'
+      de: '<p>Preisstand 17. Dezember 2026. Hostinger Österreich unterscheidet zwischen Erstlaufzeit und Verlängerung. Hetzner nennt Nettopreise und rechnet stundenweise bis zum Monatshöchstpreis ab. Prüfen Sie vor einem kurzfristigen Test die Verfügbarkeit.</p>'
+      zh: '<p>价格核对日期为 2026 年 12 月 17 日。Hostinger 奥地利区分首期和续费价格。Hetzner 标价不含增值税，按小时计费，设月费上限。短期测试前请确认库存。</p>'
+      hu: '<p>Az árakat 2026. december 17-én ellenőriztük. A Hostinger osztrák oldalán külön ár vonatkozik az első időszakra és a megújításra. A Hetzner nettó óradíjat számol fel havi felső határral. Rövid teszt előtt ellenőrizze az elérhetőséget.</p>'
   -
     id: sources
     type: sources
     items:
       -
         title:
-          en: 'Our Coolify configuration, Compose files and GitLab pipeline'
-          de: 'Unsere Coolify-Konfiguration, Compose-Dateien und GitLab-Pipeline'
-          zh: '我们的 Coolify 配置、Compose 文件和 GitLab 流水线'
-          hu: 'Saját Coolify-beállításaink, Compose-fájljaink és GitLab-folyamatunk'
-        read: none
+          en: 'Our server inventory, deployment logs and 954 external checks on 17 December 2026'
+          de: 'Unser Serverbestand, die Deployment-Protokolle und 954 externe Abrufe vom 17. Dezember 2026'
+          zh: '2026 年 12 月 17 日的服务器清单、部署日志和 954 次外部访问记录'
+          hu: 'Szerverleltárunk, a kiadási naplók és a 2026. december 17-i 954 külső ellenőrzés'
         url: ''
+        read: none
       -
-        title: 'Coolify · Self-hosted'
-        url: 'https://coolify.io/self-hosted'
-        read: '2026-12-12'
+        title: 'TYPO3 Lab · Docker Compose'
+        url: 'https://github.com/dirnbauer/webconsulting-typo3-lab/blob/main/docker-compose.coolify.yml'
+        read: none
       -
-        title: 'Hostinger · Coolify VPS'
-        url: 'https://www.hostinger.com/support/9615197-how-to-use-the-coolify-vps-template-at-hostinger/'
-        read: '2026-12-12'
+        title: 'TYPO3 Lab · GitLab CI'
+        url: 'https://github.com/dirnbauer/webconsulting-typo3-lab/blob/main/.gitlab-ci.yml'
+        read: none
       -
-        title: 'Hostinger · Hermes Agent'
-        url: 'https://www.hostinger.com/support/how-to-get-started-with-hermes-agent-on-hostinger-vps/'
-        read: '2026-12-12'
+        title: 'TYPO3 Lab · Blue-green deployment'
+        url: 'https://github.com/dirnbauer/webconsulting-typo3-lab/blob/main/docker/rolling/rollout.py'
+        read: none
       -
-        title: 'Hermes Agent · Docker'
-        url: 'https://hermesagent.com/docs/user-guide/docker'
-        read: '2026-12-12'
+        title: 'Coolify · Docker Compose'
+        url: 'https://coolify.io/docs/applications/builds/docker-compose'
+        read: none
+      -
+        title: 'Coolify · Rolling updates'
+        url: 'https://coolify.io/docs/applications/deployments/rolling-updates'
+        read: none
+      -
+        title: 'Docker · Rolling updates'
+        url: 'https://docs.docker.com/engine/swarm/swarm-tutorial/rolling-update/'
+        read: none
+      -
+        title: 'Next.js · Docker'
+        url: 'https://nextjs.org/docs/app/getting-started/deploying'
+        read: none
+      -
+        title: 'Renovate · npm'
+        url: 'https://docs.renovatebot.com/modules/manager/npm/'
+        read: none
       -
         title: 'Hostinger · VPS (AT)'
         url: 'https://www.hostinger.com/at/vps'
-        read: '2026-12-12'
+        read: none
       -
-        title: 'Hetzner · Cloud (DE, FI)'
+        title: 'Hetzner · Cloud'
         url: 'https://www.hetzner.com/cloud/cost-optimized/'
-        read: '2026-12-14'
+        read: none

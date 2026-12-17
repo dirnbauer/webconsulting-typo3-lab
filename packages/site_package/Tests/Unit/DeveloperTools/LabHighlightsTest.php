@@ -26,6 +26,23 @@ final class LabHighlightsTest extends TestCase
     }
 
     #[DataProvider('languages')]
+    public function testHostingScheduleLinksToTheLocalT3OpsPage(string $language): void
+    {
+        $records = DeveloperToolsPayload::hosting()->payload(123, static function (string $slug): int {
+            self::assertSame('/software/t3-ops', $slug);
+            return 987;
+        })['records'];
+        $schedule = array_column($records, 'set', 'key')[DeveloperToolsPayload::elementKey('hosting', 'renovate')]['content'];
+        $memory = TranslationMemory::fromFiles(self::RESOURCES . 'Private/Data/Translations/desiderio/' . $language . '.json', $language);
+        $translated = $memory->translate($schedule);
+        self::assertNotNull($translated);
+        foreach ([$schedule, $translated] as $copy) {
+            self::assertStringContainsString('href="t3://page?uid=987"', $copy);
+            self::assertStringContainsString('02:15', $copy);
+        }
+    }
+
+    #[DataProvider('languages')]
     public function testDebuggingResourceKeepsTheOriginalPost(string $language): void
     {
         $section = DeveloperToolsPayload::debugging();

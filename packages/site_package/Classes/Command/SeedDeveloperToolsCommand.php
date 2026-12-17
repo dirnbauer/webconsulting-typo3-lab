@@ -111,7 +111,16 @@ final class SeedDeveloperToolsCommand extends Command
                 'set' => ['CType' => 'sitepackage_xpost', 'sys_language_uid' => 0] + $example,
             ]]], $dryRun, $output, false);
         }
-        $keys = $this->apply($section->payload($resource ? $after : $root), $dryRun, $output, true);
+        $payload = $section->payload($resource ? $after : $root, function (string $slug) use ($root): int {
+            $parent = $root;
+            $path = '';
+            foreach (explode('/', trim($slug, '/')) as $part) {
+                $path .= '/' . $part;
+                $parent = $this->pageUid($path, $parent) ?? throw new \RuntimeException('Missing page ' . $path);
+            }
+            return $parent;
+        });
+        $keys = $this->apply($payload, $dryRun, $output, true);
         if ($dryRun) {
             $stale = $this->staleElements($section, $this->existingPages($section));
             $this->listStale($io, $stale, 'would be deleted');

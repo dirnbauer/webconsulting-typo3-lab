@@ -254,9 +254,10 @@ final class DeveloperToolsPayload
     /**
      * The sitepackage:content:apply payload, in English.
      *
+     * @param null|callable(string): int $resolvePage Resolve site-relative slugs when seeding an installation.
      * @return array{version: int, site: string, root: int, language: int, languageCode: string, records: list<array<string, mixed>>}
      */
-    public function payload(int $root): array
+    public function payload(int $root, ?callable $resolvePage = null): array
     {
         $records = [];
         foreach ($this->pages as $page) {
@@ -291,6 +292,13 @@ final class DeveloperToolsPayload
                 $block['_after'] = $previous;
                 $previous = (string)($block['type'] ?? '');
                 foreach ($this->blockRecords($key, $block) as $record) {
+                    if ($resolvePage !== null && isset($record['set']['content'])) {
+                        $record['set']['content'] = preg_replace_callback(
+                            '~t3://page\?uid=@(/[a-z0-9/-]+)~',
+                            static fn (array $match): string => 't3://page?uid=' . $resolvePage($match[1]),
+                            $record['set']['content'],
+                        );
+                    }
                     $records[] = $record;
                 }
             }
