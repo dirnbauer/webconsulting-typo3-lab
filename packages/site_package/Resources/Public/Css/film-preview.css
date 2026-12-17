@@ -144,3 +144,18 @@
     top: max(1rem, env(safe-area-inset-top));
     right: max(1rem, env(safe-area-inset-right));
 }
+
+/* Native controls and captions share the bottom of a narrow player.
+   Keep the cover at 16:9 and give playback a separate control strip. */
+@container (max-width: 31rem) {
+    .lab-film:not(.lab-film-expanded) > video[controls]:not(.feature-video--portrait *) {
+        height: calc(56.25cqw + 4.5rem);
+        object-fit: contain;
+        object-position: top center;
+        background: #08191f;
+    }
+    .lab-film:not(.lab-film-expanded) > .lab-film-fullscreen {
+        top: .25rem;
+        right: .375rem;
+    }
+}

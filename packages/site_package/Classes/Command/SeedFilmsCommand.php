@@ -195,10 +195,9 @@ final class SeedFilmsCommand extends Command
                     $this->syncAutoplay($video, false);
                 }
                 if (!$this->postersOnly) {
-                    $manifest = GeneralUtility::getFileAbsFileName('EXT:webcon_templates/Resources/Private/Fixtures/Overview/film/film.json');
-                    $templateFilm = json_decode((string)file_get_contents($manifest), true, 512, JSON_THROW_ON_ERROR);
-                    $mp4 = basename($this->text($templateFilm, 'mp4'));
-                    $this->refreshPictureReference($video, 'video_file', dirname($manifest) . '/' . $mp4, 'templates');
+                    // Keep the package's narration, captions and placements. The
+                    // Lab edition adds the same animated title as the other films.
+                    $this->refreshPictureReference($video, 'video_file', self::FILMS . '/../templates-motion.mp4', 'templates');
                 }
                 $this->refreshPictureReference($video, 'poster', self::FILMS . '/../templates-film-poster.webp', 'templates');
             }
