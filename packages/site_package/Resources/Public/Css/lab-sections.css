@@ -60,7 +60,7 @@ body[data-lab-level] #main-content:is(:has(.feature-video), :has(.hero--split), 
     & .hero-saas__content > [data-slot="badge"], & .hero__content > [data-slot="badge"] {
         margin-block-end: var(--d-spacing-3);
     }
-    & .desiderio-corporate-template__content > :is(.hero--split, .hero-saas, .hero-illustration, .hero-stats, .header-section, .header-page):first-of-type {
+    & :is(.desiderio-corporate-template__content, .desiderio-blog-list__content) > :is(.hero--split, .hero-saas, .hero-illustration, .hero-stats, .header-section, .header-page):first-of-type {
         padding-block: var(--lab-space);
         text-align: start;
         & > .desiderio-container {
@@ -228,4 +228,27 @@ body[data-lab-level] #main-content figure:is(.chart, [class^="chart-"]) {
     border-radius: .375rem;
     padding: .0625rem .35rem;
     margin-inline-start: .55rem;
+}
+
+/* The classic blog places the list and its introduction in the same column.
+   Let the introduction span the sidebar and keep one accessible page title. */
+body[data-lab-level] .desiderio-blog--classic:has(.desiderio-blog-list__content > .hero--split:first-of-type) {
+    & .desiderio-blog-classic__masthead {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip-path: inset(50%);
+        & > :not(h1) { display: none; }
+    }
+    & .desiderio-blog-classic__columns { row-gap: var(--lab-gap); }
+    & .desiderio-blog-list__content {
+        display: contents;
+        & > a[id] { position: absolute; }
+        & > .desiderio-section { grid-column: 1; }
+        & > .hero--split:first-of-type { grid-column: 1 / -1; }
+    }
+    @media (min-width: 64rem) {
+        & .desiderio-blog-classic__sidebar { grid-column: 2; grid-row: 2; }
+    }
 }

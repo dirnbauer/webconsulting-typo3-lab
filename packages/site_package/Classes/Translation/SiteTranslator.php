@@ -352,6 +352,16 @@ final class SiteTranslator
             $columns = $GLOBALS['TCA'][$table]['columns'] ?? [];
             $changes = [...$changes, ...self::excludedScalarChanges(is_array($columns) ? $columns : [], $source, $translation)];
             $changes = [...$changes, ...self::linkChanges(is_array($columns) ? $columns : [], $source, $translation, fn(string $link): ?string => $this->memory->entry($link))];
+            // A converted section heading retains its old alignment in translated
+            // rows. A split hero needs both layout fields to show the image.
+            if ($table === 'tt_content' && ($source['CType'] ?? '') === 'desiderio_hero'
+                && ($source['variant'] ?? '') === 'split'
+                && str_starts_with($this->string($source['rowDescription'] ?? ''), 'devtools:')
+            ) {
+                foreach (['variant', 'image_position'] as $name) {
+                    $this->addChange($changes, $translation, $name, $this->string($source[$name]));
+                }
+            }
             // Guide translations share the media position defined in the source YAML.
             // Content Blocks makes this select editable in each language.
             if ($table === 'tt_content' && ($source['CType'] ?? '') === 'desiderio_textmedia'

@@ -25,12 +25,22 @@ abstract: &intro
 blocks:
   - id: hero
     type: hero
+    layout: split
+    eyebrow:
+      en: 'Debugging with AI'
+      de: 'Debugging mit KI'
+      hu: 'Hibakeresés AI-val'
+      zh: '用 AI 调试'
     header:
       en: 'What “fix this” leaves out'
       de: 'Was „Reparier das“ offenlässt'
       zh: '一句“修一下”漏掉了什么？'
       hu: 'Mi marad ki abból, hogy „javítsd ki”?'
-    text: *intro
+    text:
+      en: 'Give the AI the error, the file and the result you expected. Tobi’s prompt asks it to explain the cause first, limit the change and show the test results.'
+      de: 'Geben Sie der KI die Fehlermeldung, die Datei und das erwartete Ergebnis. Tobis Prompt fordert sie auf, zuerst die Ursache zu erklären, nur den Fehler zu beheben und die Tests zu zeigen.'
+      hu: 'Adja meg az AI-nak a hibaüzenetet, a fájlt és a várt eredményt. Tobi utasítása először magyarázatot kér, majd célzott javítást és teszteredményeket.'
+      zh: '把报错信息、文件和预期结果告诉 AI。Tobi 的提示词要求它先解释原因，再做有针对性的修改，并展示测试结果。'
     image:
       # Desiderio styleguide library, lib-editorial-notes-79c619d6.webp.
       file: debugging-notes-79c619d6.webp
@@ -39,7 +49,20 @@ blocks:
         de: 'Eine Person macht sich neben dem Laptop handschriftliche Notizen.'
         zh: '有人在打开的笔记本电脑旁手写笔记。'
         hu: 'Valaki egy nyitott laptop mellett kézzel jegyzetel.'
+    link: t3://page?uid=current#thread
+    link_text:
+      en: 'Read the original thread'
+      de: 'Originalbeiträge lesen'
+      hu: 'Az eredeti bejegyzések'
+      zh: '阅读原帖'
+    link2: https://x.com/LDT0545/status/2131534063345291743
+    link2_text:
+      en: 'Open on X'
+      de: 'Auf X öffnen'
+      hu: 'Megnyitás az X-en'
+      zh: '在 X 上打开'
   - id: thread
+    anchor: thread
     type: xpost
     url: 'https://x.com/LDT0545/status/2131534063345291743'
     thread: true

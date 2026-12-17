@@ -11,7 +11,7 @@ const pages = [
   { name: "former skill entry redirects to the finder", path: "/desiderio-corporate-starter/skill/", destination: "/ai/agentic-skills/find/" },
   { name: "news detail in a blog tree", path: "/blog/news/detail/article/basket-makers-see-early-easter-demand-from-local-markets" },
   { name: "news detail in a blog tree (en)", path: "/blog/en/news/detail/article/basket-makers-see-early-easter-demand-from-local-markets" },
-  { name: "news detail", path: "/news/article/inline-editing-for-every-element/" },
+  { name: "news detail", path: "/resources/news/article/inline-editing-for-every-element/" },
   { name: "RTE combinations", path: "/content-types/rte-combinations/" },
   { name: "content page", path: "/desiderio-corporate-starter/advisory-services/" },
 ];
@@ -52,8 +52,8 @@ const listPages = [
   "/typo3-blog/tag/tag/seo",
   "/typo3-blog/author/author/webconsulting-typo3-team",
   "/typo3-blog/archive/archive/2026",
-  "/news/",
-  "/de/news/",
+  "/resources/news/",
+  "/de/resources/news/",
 ];
 
 for (const path of listPages) {

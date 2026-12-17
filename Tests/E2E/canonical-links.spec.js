@@ -18,7 +18,7 @@ for (const path of [
   });
 }
 
-for (const path of ["/news/page-2/", "/blog/news/page-2"]) {
+for (const path of ["/resources/news/page-2/", "/blog/news/page-2"]) {
   test(`numbered pagination remains available on ${path}`, async ({ page }) => {
     const response = await page.goto(path, { waitUntil: "domcontentloaded" });
     expect(response.status()).toBe(200);

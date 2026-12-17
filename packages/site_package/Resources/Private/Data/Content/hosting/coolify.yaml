@@ -26,17 +26,37 @@ blocks:
   -
     id: hero
     type: hero
-    eyebrow: webconsulting
+    layout: split
+    eyebrow:
+      en: 'Inside the lab'
+      de: 'Einblick ins Lab'
+      hu: 'A Lab működése'
+      zh: '实验室幕后'
     header:
       en: 'How we host the TYPO3 Lab with Coolify'
       de: 'So betreiben wir das TYPO3-Lab mit Coolify'
       zh: '我们如何用 Coolify 托管 TYPO3 实验室'
       hu: 'Így üzemeltetjük a TYPO3 Labot Coolifyjal'
     text:
-      en: 'Coolify is an open-source platform for running apps on your own servers. We use one dashboard for this PHP site and the Next.js dashboard of T3 Ops. Each has its own domain and release cycle.'
-      de: 'Coolify ist eine Open-Source-Plattform für Anwendungen auf eigenen Servern. In derselben Oberfläche verwalten wir dieses TYPO3-Lab mit PHP und das Next.js-Dashboard von T3 Ops. Beide haben eine eigene Domain und lassen sich unabhängig aktualisieren.'
-      zh: 'Coolify 是一个开源平台，用来在自己的服务器上部署和管理应用。我们在同一个面板里管理基于 PHP 的 TYPO3 实验室和基于 Next.js 的 T3 Ops 控制台。两者各有域名，可以独立更新。'
-      hu: 'A Coolify nyílt forráskódú platform saját szerveren futó alkalmazások kezelésére. Egy felületen kezeljük a PHP-alapú TYPO3 Labot és a T3 Ops Next.js-ben készült vezérlőpultját. Mindkettőnek saját domainje van, és külön frissíthetők.'
+      en: 'Coolify runs our PHP and Next.js sites on our own servers. Follow a change from a Renovate proposal to the moment the new TYPO3 container takes over.'
+      de: 'Mit Coolify betreiben wir PHP- und Next.js-Websites auf eigenen Servern. Verfolgen Sie ein Update vom Vorschlag in Renovate bis zur Übergabe an den neuen TYPO3-Container.'
+      hu: 'A Coolify segítségével saját szervereinken futtatjuk PHP- és Next.js-oldalainkat. Kövesse a frissítést a Renovate javaslatától addig, amíg az új TYPO3-konténer átveszi a forgalmat.'
+      zh: '我们用 Coolify 在自有服务器上运行 PHP 和 Next.js 网站。跟随一次更新，从 Renovate 提出建议到新的 TYPO3 容器接手流量。'
+    image:
+      library: Library
+      file: lib-editorial-server-aisle-09eb392a.webp
+    link: t3://page?uid=current#architecture
+    link_text:
+      en: 'See the servers'
+      de: 'Server ansehen'
+      hu: 'A szerverek megtekintése'
+      zh: '查看服务器架构'
+    link2: t3://page?uid=current#renovate
+    link2_text:
+      en: 'Set up Renovate'
+      de: 'Renovate einrichten'
+      hu: 'A Renovate beállítása'
+      zh: '配置 Renovate'
   -
     id: architecture
     type: section
@@ -193,6 +213,53 @@ blocks:
       de: '<p><strong>Montag, 02:15 Uhr Wiener Zeit.</strong> GitLab startet Renovate für <a href="t3://page?uid=@/software/t3-ops">T3 Ops</a>. Das Zeitfenster für neue Merge Requests reicht von 02:00 bis 06:00 Uhr. Neue Versionen schlägt Renovate in der Regel frühestens drei Tage nach ihrer Veröffentlichung vor. Der Bot gleicht die package.json mit der npm-Registry ab, aktualisiert die package-lock.json in einem eigenen Branch und prüft die Versionen der Docker-Images.</p><p><strong>Was prüfen wir im Team?</strong> Kleinere Updates bündeln wir, größere Versionssprünge prüfen wir einzeln. Für Next.js und die zugehörigen Pakete gibt es einen eigenen Merge Request, den wir von Hand freigeben. In T3 Ops sehen wir offene Anfragen, zurückgestellte Updates und den nächsten Lauf. Nach der Freigabe und dem Merge baut und testet GitLab die neuen Runner-Images.</p>'
       zh: '<p><strong>每周一维也纳时间 02:15，</strong>GitLab 为 <a href="t3://page?uid=@/software/t3-ops">T3 Ops</a> 启动 Renovate。创建合并请求的时间窗口为 02:00 至 06:00。通常我们会等新版本发布满三天。Renovate 将 package.json 与 npm 仓库中的版本进行比对，在独立分支中更新 package-lock.json，同时检查 Docker 镜像版本。</p><p><strong>团队如何审核？</strong>小更新合并处理，主版本升级单独审核。Next.js 及相关包有独立的合并请求，需人工批准。在 T3 Ops 中可以查看待审核的请求、暂缓的更新和下次运行时间。合并后，GitLab 构建并测试新的 Runner 镜像。</p>'
       hu: '<p><strong>Hétfőnként, bécsi idő szerint 02:15-kor</strong> a GitLab elindítja a Renovate-ot a <a href="t3://page?uid=@/software/t3-ops">T3 Ops</a> projektben. Új összevonási kérelmek 02:00 és 06:00 között készülhetnek. Kiadás után általában három napot várunk. A Renovate összeveti a package.json tartalmát az npm csomagtárával, külön ágon frissíti a package-lock.json fájlt, és ellenőrzi a Docker-képek verzióit.</p><p><strong>Mit nézünk át?</strong> A kisebb frissítéseket összevonjuk, a főverziókat egyenként ellenőrizzük. A Next.js és a hozzá tartozó csomagok külön kérelmet kapnak, amelyet kézzel hagyunk jóvá. A T3 Ops megmutatja a nyitott kérelmeket, a halasztott frissítéseket és a következő futás idejét. Összevonás után a GitLab elkészíti és teszteli az új Runner-képeket.</p>'
+  -
+    id: renovate-setup
+    type: section
+    anchor: renovate
+    header:
+      en: Set up Renovate in GitLab
+      de: Renovate in GitLab einrichten
+      zh: 在 GitLab 中配置 Renovate
+      hu: A Renovate beállítása a GitLabban
+    text:
+      en: GitLab starts the job. The rules in renovate.json decide which updates the bot proposes and when it may open new branches.
+      de: GitLab startet den Job. In der renovate.json legen wir fest, welche Updates der Bot vorschlägt und wann er neue Branches anlegen darf.
+      zh: GitLab 负责启动任务。仓库中的 renovate.json 决定机器人建议哪些更新，以及何时可以创建分支。
+      hu: A GitLab indítja a feladatot. A renovate.json szabályozza, milyen frissítéseket javasolhat a robot, és mikor nyithat új ágakat.
+  -
+    id: renovate-access
+    type: text
+    html:
+      en: '<p><strong>1. Give the bot its own account.</strong> Protect the main branch. Create a GitLab project access token with the Developer role and the api scope. Store it as a protected, masked and hidden CI/CD variable called RENOVATE_TOKEN. Copy the <a href="https://github.com/dirnbauer/webconsulting-typo3-lab/blob/main/.gitlab-ci.yml">Renovate job</a> and adapt the registry settings to your project.</p>'
+      de: '<p><strong>1. Dem Bot einen eigenen Zugang geben.</strong> Schützen Sie den Hauptbranch. Erstellen Sie in GitLab einen Projektzugriffstoken mit der Rolle Developer und dem Geltungsbereich api. Speichern Sie ihn als geschützte, maskierte und ausgeblendete CI/CD-Variable RENOVATE_TOKEN. Übernehmen Sie den <a href="https://github.com/dirnbauer/webconsulting-typo3-lab/blob/main/.gitlab-ci.yml">Renovate-Job</a> und passen Sie die Paketquellen an Ihr Projekt an.</p>'
+      zh: '<p><strong>1. 为机器人单独授权。</strong>保护主分支。在 GitLab 中创建项目访问令牌，选择 Developer 角色和 api 权限。将令牌保存为受保护、掩码且隐藏的 CI/CD 变量 RENOVATE_TOKEN。复制 <a href="https://github.com/dirnbauer/webconsulting-typo3-lab/blob/main/.gitlab-ci.yml">Renovate 任务</a>，并根据项目修改软件包源设置。</p>'
+      hu: '<p><strong>1. Adjon külön hozzáférést a robotnak.</strong> Védje le a fő ágat. A GitLabban hozzon létre projekt-hozzáférési tokent Developer szerepkörrel és api jogosultsággal. Mentse védett, maszkolt és rejtett CI/CD-változóként RENOVATE_TOKEN néven. Másolja át a <a href="https://github.com/dirnbauer/webconsulting-typo3-lab/blob/main/.gitlab-ci.yml">Renovate-feladatot</a>, majd igazítsa a csomagforrásokat a projektjéhez.</p>'
+  -
+    id: renovate-example
+    type: code
+    header:
+      en: 2. Add renovate.json at the project root
+      de: 2. Die Datei renovate.json im Projektverzeichnis anlegen
+      zh: 2. 在项目根目录创建 renovate.json
+      hu: 2. Hozza létre a renovate.json fájlt a projekt gyökerében
+    language: JSON
+    code: |-
+      {
+        "extends": ["config:recommended"],
+        "timezone": "Europe/Vienna",
+        "schedule": ["* 2-5 * * 1"],
+        "minimumReleaseAge": "3 days",
+        "automerge": false
+      }
+  -
+    id: renovate-cadence
+    type: text
+    html:
+      en: '<p><strong>3. Schedule a test run.</strong> In GitLab, open Build → Pipeline schedules. Choose main, set RENOVATE_RUN=true and add RENOVATE_DRY_RUN=lookup. Run once and check that the log lists the expected packages. Remove the dry-run variable to allow merge requests.</p><p><strong>How often?</strong> We check the Lab weekly, on Mondays at 03:15 Vienna time (15 3 * * 1). The example allows new branches from 02:00 to 06:00 and normally waits three days after a release. For a fast-moving project, check daily and adjust both schedules. Investigate critical security alerts immediately. See the <a href="https://github.com/dirnbauer/webconsulting-typo3-lab/blob/main/renovate.json">full Lab configuration</a>.</p>'
+      de: '<p><strong>3. Den ersten Lauf testen.</strong> Öffnen Sie in GitLab unter Build → Pipeline schedules den Zeitplan für main. Setzen Sie RENOVATE_RUN=true und für den Test RENOVATE_DRY_RUN=lookup. Starten Sie den Job und prüfen Sie im Protokoll, ob alle erwarteten Pakete auftauchen. Entfernen Sie danach die Testvariable, damit Renovate Merge Requests anlegen kann.</p><p><strong>Wie oft?</strong> Für das Lab reicht ein wöchentlicher Lauf am Montag um 03:15 Uhr Wiener Zeit (15 3 * * 1). Das Beispiel erlaubt neue Branches von 02:00 bis 06:00 Uhr. Releases müssen in der Regel drei Tage alt sein. Bei häufigen Änderungen lohnt sich ein täglicher Lauf. Passen Sie dann beide Zeitpläne an. Kritische Sicherheitsmeldungen prüfen wir sofort. Hier finden Sie die <a href="https://github.com/dirnbauer/webconsulting-typo3-lab/blob/main/renovate.json">vollständige Lab-Konfiguration</a>.</p>'
+      zh: '<p><strong>3. 安排一次试运行。</strong>在 GitLab 的 Build → Pipeline schedules 中选择 main 分支，设置 RENOVATE_RUN=true 和 RENOVATE_DRY_RUN=lookup。运行一次，检查日志中是否列出了预期的软件包。删除试运行变量后，Renovate 就能创建合并请求。</p><p><strong>多久运行一次？</strong>实验室每周一维也纳时间 03:15 运行一次（15 3 * * 1）。示例仅允许在 02:00 至 06:00 创建新分支，通常会等版本发布满三天。更新频繁的项目可以每天检查，记得同时调整两处时间设置。遇到严重安全警报应立即排查。参阅<a href="https://github.com/dirnbauer/webconsulting-typo3-lab/blob/main/renovate.json">实验室的完整配置</a>。</p>'
+      hu: '<p><strong>3. Ütemezzen próbafutást.</strong> A GitLab Build → Pipeline schedules menüjében válassza a main ágat. Állítsa be a RENOVATE_RUN=true és a RENOVATE_DRY_RUN=lookup változót. Indítsa el a feladatot, majd nézze meg, hogy minden várt csomag szerepel-e a naplóban. Törölje a próbafutás változóját, hogy a Renovate összevonási kérelmeket nyithasson.</p><p><strong>Milyen gyakran?</strong> A Labot hetente ellenőrizzük, hétfőnként bécsi idő szerint 03:15-kor (15 3 * * 1). A példában új ágak 02:00 és 06:00 között készülhetnek, általában legalább három nappal a kiadás után. Gyorsan változó projektnél érdemes naponta ellenőrizni és mindkét ütemezést módosítani. A kritikus biztonsági jelzéseket azonnal kivizsgáljuk. Itt található a <a href="https://github.com/dirnbauer/webconsulting-typo3-lab/blob/main/renovate.json">Lab teljes konfigurációja</a>.</p>'
   -
     id: lab-check
     type: text

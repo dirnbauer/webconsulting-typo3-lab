@@ -51,6 +51,7 @@ final class SeedDeveloperToolsCommand extends Command
     protected function configure(): void
     {
         $this->addOption('hosting', null, InputOption::VALUE_NONE, 'Publish only the hosting guide below /resources.')
+            ->addOption('openings', null, InputOption::VALUE_NONE, 'Update the first block on the existing pricing, audience and resource pages.')
             ->addOption('diagram-cards', null, InputOption::VALUE_NONE, 'Add explanations to the existing AI diagrams.')
             ->addOption('styleguide', null, InputOption::VALUE_NONE, 'Publish only the Desiderio style guide below /resources.')
             ->addOption('predictions', null, InputOption::VALUE_NONE, 'Publish only the AI predictions below /resources.')
@@ -67,14 +68,18 @@ final class SeedDeveloperToolsCommand extends Command
             $io->error('Production publishing requires --allow-production.');
             return Command::FAILURE;
         }
+        $openings = (bool)$input->getOption('openings');
         $diagrams = (bool)$input->getOption('diagram-cards');
         $hosting = (bool)$input->getOption('hosting');
         $debugging = (bool)$input->getOption('debugging');
         $styleguide = (bool)$input->getOption('styleguide');
         $predictions = (bool)$input->getOption('predictions');
-        if ((int)$diagrams + (int)$hosting + (int)$debugging + (int)$predictions + (int)$styleguide > 1) {
+        if ((int)$openings + (int)$diagrams + (int)$hosting + (int)$debugging + (int)$predictions + (int)$styleguide > 1) {
             $io->error('Select one resource at a time.');
             return Command::INVALID;
+        }
+        if ($openings) {
+            return $this->openings($dryRun, $output);
         }
         if ($diagrams) {
             return $this->diagramCards($dryRun, $output);
@@ -138,6 +143,67 @@ final class SeedDeveloperToolsCommand extends Command
         $moves = $this->orderContent($section, $pages) + ($resource ? 0 : $this->orderPages($section, $pages, $after, $root));
         $io->writeln(sprintf('Order: %d move(s).', $moves));
         $io->success(sprintf('Developer tools pages: %s', implode(',', $pages)));
+
+        return Command::SUCCESS;
+    }
+
+    /** Reuse the existing intro in place, preserving translations and inbound anchors. */
+    private function openings(bool $dryRun, OutputInterface $output): int
+    {
+        $root = $this->sites->getSiteByIdentifier('desiderio')->getRootPageId();
+        $db = $this->pool->getConnectionForTable('tt_content');
+        $definitions = DeveloperToolsPayload::openings()->pages();
+        $where = ['sys_language_uid' => 0, 'colPos' => 0, 'hidden' => 0, 'deleted' => 0, 't3ver_wsid' => 0];
+        $records = [];
+        foreach ($definitions as $page) {
+            $parent = $this->pageUid($page['section'], $root);
+            $pid = $parent ? $this->pageUid($page['slug'], $parent) : null;
+            if (!$pid) {
+                throw new \RuntimeException('Expected one page at ' . $page['slug']);
+            }
+            $first = $db->select(['uid', 'CType', 'header', 'rowDescription'], 'tt_content', ['pid' => $pid] + $where, [], ['sorting' => 'ASC'], 1)->fetchAssociative();
+            $record = (new DeveloperToolsPayload([$page]))->additionalContent([$page['key'] => $pid])['records'][0];
+            $same = $first && $first['rowDescription'] === $record['set']['rowDescription'];
+            if (!$first || (!$same && ($first['CType'] !== $page['first'] || $first['header'] !== $page['original']))) {
+                throw new \RuntimeException('Unexpected opening at ' . $page['slug']);
+            }
+            if ($same || empty($page['insert'])) {
+                $record['action'] = 'update';
+                $record['uid'] = (int)$first['uid'];
+                $record['expect'] = ['CType' => $first['CType'], 'header' => $first['header']];
+            }
+            foreach (['primary_button_link', 'secondary_button_link'] as $field) {
+                $link = $record['set'][$field] ?? '';
+                if (str_starts_with($link, '/')) {
+                    $parts = explode('|', $link);
+                    $target = $root;
+                    foreach ($parts as $slug) {
+                        $target = $this->pageUid($slug, $target) ?? throw new \RuntimeException('Missing page ' . $slug);
+                    }
+                    $record['set'][$field] = 't3://page?uid=' . $target;
+                }
+            }
+            $records[] = $record;
+            // The German Powermail samples are excluded from content:translate.
+            // Update only their overview hero, leaving the form seeders in charge below it.
+            if ($page['key'] === 'forms') {
+                $de = $db->select(['uid'], 'tt_content', ['pid' => $pid, 'l18n_parent' => $first['uid'], 'sys_language_uid' => 1] + $where)->fetchOne();
+                if (!$de) {
+                    throw new \RuntimeException('Expected a German Powermail introduction.');
+                }
+                $translated = $record;
+                unset($translated['expect'], $translated['key']);
+                $translated['uid'] = (int)$de;
+                $translated['set']['sys_language_uid'] = 1;
+                $block = $page['blocks'][0];
+                foreach (['header' => 'header', 'badge_text' => 'eyebrow', 'subheadline' => 'text', 'primary_button_text' => 'link_text', 'secondary_button_text' => 'link2_text'] as $name => $source) {
+                    $translated['set'][$name] = $block[$source]['de'];
+                }
+                $records[] = $translated;
+            }
+            $records[] = ['table' => 'pages', 'uid' => $pid, 'set' => ['tx_desiderio_h1_sronly' => 1]];
+        }
+        $this->apply(['version' => 1, 'site' => 'desiderio', 'language' => 0, 'records' => $records], $dryRun, $output, false);
 
         return Command::SUCCESS;
     }

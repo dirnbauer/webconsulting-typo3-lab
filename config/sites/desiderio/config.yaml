@@ -104,7 +104,7 @@ routeEnhancers:
         tableName: tx_nrllm_skill
         routeFieldName: name
   # EXT:blog's post list pager (imported below) claims /page-{page} on every
-  # page, so /news/page-2/ resolved to the blog pager and the news list stayed
+  # page, so /resources/news/page-2/ resolved to the blog pager and the news list stayed
   # on page 1. The blog post list lives on the success stories page only.
   BlogPosts:
     limitToPages:

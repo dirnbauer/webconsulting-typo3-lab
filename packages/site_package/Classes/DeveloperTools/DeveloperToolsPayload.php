@@ -98,6 +98,11 @@ final class DeveloperToolsPayload
         $this->pages = $pages;
     }
 
+    public static function openings(): self
+    {
+        return new self(Yaml::parseFile(dirname(self::directory()) . '/openings.yaml'));
+    }
+
     public static function styleguide(): self
     {
         return self::fromDirectory(dirname(self::directory()) . '/styleguide');
@@ -224,7 +229,7 @@ final class DeveloperToolsPayload
                 }
                 if (isset($block['image'])) {
                     $file = (string)($block['image']['file'] ?? '');
-                    if ($imageDirectory !== null && !is_file(rtrim($imageDirectory, '/') . '/' . $file)) {
+                    if ($imageDirectory !== null && !isset($block['image']['library']) && !is_file(rtrim($imageDirectory, '/') . '/' . $file)) {
                         $problems[] = sprintf('%s:%s: image %s is missing.', $key, $id, $file);
                     }
                 }
@@ -622,9 +627,12 @@ final class DeveloperToolsPayload
                     break;
                 }
                 $set += ['header' => $text('header'), 'subheadline' => $text('text')];
-                $set += $dashboard
-                    ? ['CType' => 'desiderio_herosaas']
-                    : ['CType' => 'desiderio_heroillustration', 'image_position' => 'right'];
+                $split = ($block['layout'] ?? '') === 'split';
+                $set += match (true) {
+                    $split => ['CType' => 'desiderio_hero', 'variant' => 'split', 'image_position' => 'right', 'badge_text' => $text('eyebrow')],
+                    $dashboard => ['CType' => 'desiderio_herosaas'],
+                    default => ['CType' => 'desiderio_heroillustration', 'image_position' => 'right'],
+                };
                 if (isset($block['link'])) {
                     $set += ['primary_button_link' => self::link((string)$block['link']), 'primary_button_text' => $text('link_text')];
                 }
@@ -636,9 +644,11 @@ final class DeveloperToolsPayload
                     $files = ['illustration' => [], 'dashboard_image' => []];
                     break;
                 }
-                $files = [($dashboard ? 'dashboard_image' : 'illustration') => [[
-                    'source' => self::IMAGE_DIRECTORY . $block['image']['file'],
-                    'folder' => self::IMAGE_FOLDER,
+                $library = $block['image']['library'] ?? null;
+                $field = $split ? 'hero_image' : ($dashboard ? 'dashboard_image' : 'illustration');
+                $files = [$field => [[
+                    'source' => ($library ? 'EXT:desiderio/Resources/Public/Styleguide/' . $library . '/' : self::IMAGE_DIRECTORY) . $block['image']['file'],
+                    'folder' => $library ? '1:/desiderio-styleguide/' : self::IMAGE_FOLDER,
                     'alternative' => self::text($block['image']['alt'] ?? ''),
                     'title' => '',
                     'description' => self::text($block['image']['caption'] ?? ''),

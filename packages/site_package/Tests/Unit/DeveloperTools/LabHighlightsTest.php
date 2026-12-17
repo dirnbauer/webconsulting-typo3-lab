@@ -51,7 +51,7 @@ final class LabHighlightsTest extends TestCase
         self::assertCount(3, $records);
         self::assertSame(123, $records[0]['pid']);
         self::assertSame(0, $records[0]['set']['nav_hide']);
-        self::assertNotEmpty($records[1]['files']['illustration']);
+        self::assertNotEmpty($records[1]['files']['hero_image']);
         $post = $records[2]['set'];
         self::assertSame('sitepackage_xpost', $post['CType']);
         self::assertSame('https://x.com/LDT0545/status/2131534063345291743', $post['tx_sitepackage_x_url']);
@@ -60,6 +60,26 @@ final class LabHighlightsTest extends TestCase
         $summary = $records[1]['set']['subheadline'];
         self::assertNotNull($memory->translate($summary));
         self::assertNotSame($summary, $memory->translate($summary));
+    }
+
+    public function testSectionOpeningsHaveOnePictureAndLocalisedActions(): void
+    {
+        $pages = DeveloperToolsPayload::openings()->pages();
+        foreach ([DeveloperToolsPayload::hosting(), DeveloperToolsPayload::debugging(), DeveloperToolsPayload::predictions(), DeveloperToolsPayload::styleguide()] as $guide) {
+            $pages[] = $guide->pages()[0];
+        }
+        self::assertCount(14, array_unique(array_column($pages, 'slug')));
+        foreach ($pages as $page) {
+            $block = $page['blocks'][0];
+            self::assertSame('hero', $block['type']);
+            self::assertSame('split', $block['layout']);
+            self::assertNotEmpty($block['image']['file']);
+            foreach (['eyebrow', 'header', 'text', 'link_text', 'link2_text'] as $field) {
+                foreach (['en', 'de', 'hu', 'zh'] as $language) {
+                    self::assertNotEmpty($block[$field][$language], $page['slug'] . ' ' . $field . ' ' . $language);
+                }
+            }
+        }
     }
 
     public static function languages(): iterable

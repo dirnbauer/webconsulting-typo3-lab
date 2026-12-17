@@ -25,12 +25,22 @@ abstract: &intro
 blocks:
   - id: hero
     type: hero
+    layout: split
+    eyebrow:
+      en: 'AI in 2027'
+      de: 'KI im Jahr 2027'
+      hu: 'AI 2027-ben'
+      zh: '2027 年的 AI'
     header:
       en: "Which AI releases can you skip?"
       de: "Welche KI-Updates können Sie auslassen?"
       hu: "Mely AI-frissítéseket hagyhatja ki?"
       zh: "哪些 AI 更新可以跳过？"
-    text: *intro
+    text:
+      en: 'A faster draft rarely means an earlier launch. Explore Nate B. Jones’s seven predictions and test a new model against the work that actually slows your TYPO3 team down.'
+      de: 'Ein schnellerer Entwurf bringt eine Seite selten früher online. Lesen Sie die sieben Prognosen von Nate B. Jones und testen Sie ein neues Modell dort, wo Ihr TYPO3-Team Zeit verliert.'
+      hu: 'A gyorsabb vázlat ritkán hozza előre a megjelenést. Olvassa el Nate B. Jones hét előrejelzését, majd tesztelje az új modellt azon a feladaton, amely lassítja a TYPO3-csapatát.'
+      zh: '初稿写得更快，页面却未必更早上线。了解 Nate B. Jones 的七项预测，再用真正拖慢 TYPO3 团队进度的任务测试新模型。'
     image:
       file: lib-editorial-workshop-wall-3d1334a5.webp
       alt:
@@ -38,7 +48,20 @@ blocks:
         de: "Eine petrolfarbene Karte zwischen weißen Notizzetteln."
         hu: "Egy türkiz kártya fehér jegyzetlapok között."
         zh: "一张蓝绿色卡片夹在白色便签中。"
+    link: t3://page?uid=current#film
+    link_text:
+      en: 'Watch the talk'
+      de: 'Vortrag ansehen'
+      hu: 'Előadás megtekintése'
+      zh: '观看演讲'
+    link2: t3://page?uid=current#chapters
+    link2_text:
+      en: 'Read the seven predictions'
+      de: 'Sieben Prognosen lesen'
+      hu: 'A hét előrejelzés'
+      zh: '阅读七项预测'
   - id: film
+    anchor: film
     type: video
     url: 'https://www.youtube-nocookie.com/embed/CbH_hTv5xfc'
     header:
@@ -47,6 +70,7 @@ blocks:
       hu: "Nate B. Jones · 2026. december 8."
       zh: "Nate B. Jones · 2026年12月8日"
   - id: chapters
+    anchor: chapters
     type: text
     header:
       en: "Seven AI predictions for 2027"

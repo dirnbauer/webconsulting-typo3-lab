@@ -16,5 +16,30 @@ abstract: *intro
 blocks:
   - id: intro
     type: hero
+    layout: split
+    eyebrow:
+      en: 'Theme preview'
+      de: 'Theme-Vorschau'
+      hu: 'Téma előnézete'
+      zh: '主题预览'
     header: *name
-    text: *intro
+    text:
+      en: 'Switch themes to compare colours, type and components. Download DESIGN.md for the design rules or TOKENS.md for the exact values behind the theme.'
+      de: 'Wechseln Sie das Theme und vergleichen Sie Farben, Schriften und Komponenten. In DESIGN.md finden Sie die Gestaltungsregeln, in TOKENS.md die genauen Werte.'
+      hu: 'Váltson témát, és hasonlítsa össze a színeket, a betűtípusokat és a komponenseket. A DESIGN.md a tervezési szabályokat, a TOKENS.md a pontos értékeket tartalmazza.'
+      zh: '切换主题，比较配色、字体和组件。下载 DESIGN.md 查看设计规范，或下载 TOKENS.md 获取主题的具体数值。'
+    image:
+      library: Library
+      file: lib-editorial-studio-c9fa5521.webp
+    link: t3://page?uid=1311
+    link_text:
+      en: 'Try the themes'
+      de: 'Themes ausprobieren'
+      hu: 'Témák kipróbálása'
+      zh: '试用主题'
+    link2: t3://page?uid=1093
+    link2_text:
+      en: 'Browse content elements'
+      de: 'Inhaltselemente ansehen'
+      hu: 'Tartalmi elemek böngészése'
+      zh: '浏览内容元素'
