@@ -22,7 +22,7 @@ for (const [locale, title] of Object.entries(heading)) {
     await expect(main).toContainText("11–30");
     await expect(main).toContainText("Content Blocks");
     await expect(main).toContainText("jQuery");
-    await expect(main.locator(".textmedia img")).toHaveCount(3);
+    await expect(main.locator(".lab-comparison__pair img")).toHaveCount(20);
     for (const path of ["registrieren", "zertifizierte-websites/guetezeichen", "unternehmen/kosten"]) {
       await expect(main.locator(`a[href="https://www.guetezeichen.at/${path}/"]`).first()).toBeVisible();
     }

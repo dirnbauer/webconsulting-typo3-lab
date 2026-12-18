@@ -10,7 +10,7 @@ track for the page language. Every page also has a timed transcript.
 
 ## Sources
 
-The WebP captures show the projects on 18 December 2026. They are local
+The WebP captures used in the films show the projects on 18 December 2026. They are local
 captures of the public-facing templates at 2.5 device pixels per CSS pixel.
 The shot names and measured crops are in [projects.mjs](projects.mjs).
 
@@ -25,8 +25,38 @@ The shot names and measured crops are in [projects.mjs](projects.mjs).
   [industries](https://www.comb-sol.com/en/industries) and the
   [office map](https://www.comb-sol.com/en/company) before and after the
   Vienna office is focused. The viewports are 1230 CSS pixels wide.
-- The overview reuses the project shots, including both fee estimates from
+- The overview film reuses the project shots, including both fee estimates from
   the [Gütezeichen production notes](guetezeichen/README.md).
+
+## Page images
+
+The overview hero uses the three original project SVGs in [logos](logos).
+They come from `brand-saferinternet.svg`, `guetezeichen-logo.svg` and the
+Combustion Solutions site package's `Logo.svg`. Rebuild the 16:10 image with
+`node packages/site_package/Build/Film/practice/overview-hero.mjs`.
+
+Each case study has ten pairs of screenshots in its practice YAML. The
+Gütezeichen and Combustion Solutions comparisons use these sources.
+
+| Project | Earlier TYPO3 12.4.45 site | Current public site |
+| --- | --- | --- |
+| Gütezeichen Österreich | Project revision `0f9df65d` and the 28 July 2026 database snapshot | [guetezeichen.at](https://www.guetezeichen.at/), 18 December 2026 |
+| Combustion Solutions | Project revision `1b412fd` and the 27 July 2026 database snapshot | [comb-sol.com](https://www.comb-sol.com/), 18 December 2026 |
+
+We opened the earlier public pages locally, using cached HTML or rendering
+the original templates against isolated copies of the snapshots. The old
+Combustion Solutions homepage uses a frame of the archived burner film.
+Its product marks come from the original project PDFs. The new homepage
+shows the public animation paused during the turn.
+
+Use the German public view for both sides, with the same task and selections.
+For the quote choose B2C and 11–30 employees. Leave personal details blank
+and do not submit the form. Capture the open mobile menus at 390 × 844 CSS
+pixels and export at double resolution. Keep the unlabelled WebPs in
+`Resources/Public/Images/DeveloperTools`. Put each language's image
+description and explanation in the YAML in before/after order. Only
+public views belong in this repository. Keep database snapshots, restored
+applications and customer configurations outside the checkout.
 
 ## Rebuild
 
@@ -73,4 +103,6 @@ ddev exec vendor/bin/typo3 sitepackage:films:seed --film=updates,saferinternet,c
 
 Translate the affected IDs, flush the page caches and refresh their Solr
 entries. Verify playback and the transcript with
-`npx playwright test Tests/E2E/practice-films.spec.js`.
+`npx playwright test Tests/E2E/practice-films.spec.js Tests/E2E/guetezeichen.spec.js`.
+Check the image pairs, keyboard controls, anchors and numbered text with
+`npx playwright test Tests/E2E/practice-comparisons.spec.js`.
