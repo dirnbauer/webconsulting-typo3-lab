@@ -1,0 +1,82 @@
+key: guetezeichen
+parent: updates
+slug: /resources/typo3-14-in-practice/guetezeichen
+title:
+  en: 'A new homepage for Gütezeichen Österreich'
+  de: 'Neue Startseite für Gütezeichen Österreich'
+  zh: 奥地利电商认证标志的新首页
+  hu: 'Új kezdőlap a Gütezeichen Österreich számára'
+description:
+  en: 'The new homepage explains what certification involves and gives online businesses a direct way to get started.'
+  de: 'Die neue Startseite erklärt, was die Zertifizierung umfasst, und führt Online-Anbieter direkt zum Einstieg.'
+  zh: 新首页说明认证的具体内容，并为线上经营者提供直接申请入口。
+  hu: 'Az új kezdőlap bemutatja a tanúsítás tartalmát, és közvetlen belépési pontot kínál az online vállalkozásoknak.'
+blocks:
+  - id: hero
+    type: hero
+    layout: split
+    eyebrow:
+      en: 'Project case study'
+      de: Projektbeispiel
+      zh: 项目案例
+      hu: Projektpélda
+    header:
+      en: 'A new homepage for Gütezeichen Österreich'
+      de: 'Neue Startseite für Gütezeichen Österreich'
+      zh: 奥地利电商认证标志的新首页
+      hu: 'Új kezdőlap a Gütezeichen Österreich számára'
+    text:
+      en: 'The new homepage explains what certification involves and gives online businesses a direct way to get started.'
+      de: 'Die neue Startseite erklärt, was die Zertifizierung umfasst, und führt Online-Anbieter direkt zum Einstieg.'
+      zh: 新首页说明认证的具体内容，并为线上经营者提供直接申请入口。
+      hu: 'Az új kezdőlap bemutatja a tanúsítás tartalmát, és közvetlen belépési pontot kínál az online vállalkozásoknak.'
+    image:
+      file: guetezeichen.webp
+      alt:
+        en: 'Homepage screenshot'
+        de: 'Screenshot der Startseite'
+        zh: 首页截图
+        hu: 'Képernyőkép a kezdőlapról'
+  - id: homepage
+    type: text
+    header:
+      en: 'Two jobs for one homepage'
+      de: 'Zwei Aufgaben für eine Startseite'
+      zh: 一个首页，两项任务
+      hu: 'Egy kezdőlap, két feladat'
+    html:
+      en: '<p>Businesses can start certification from the top of the page and see what is checked, from terms and privacy to checkout. Shoppers can look up certified providers in the directory. Annual reviews, advice and dispute resolution make the promise of trust concrete.</p>'
+      de: '<p>Anbieter können die Zertifizierung gleich oben starten und sehen, was geprüft wird: von AGB und Datenschutz bis zum Checkout. Käufer finden zertifizierte Anbieter im Verzeichnis. Jährliche Prüfung, Beratung und Schlichtung zeigen, was hinter dem Gütezeichen steht.</p>'
+      zh: '<p>商家可从页面顶部开始认证，并了解从条款、隐私到结账的审核范围。消费者可以在名录中查询认证商家。年度复审、咨询和纠纷调解让认证承诺更具体。</p>'
+      hu: '<p>A vállalkozások az oldal tetején indíthatják a tanúsítást, és láthatják, mit vizsgálnak a feltételektől az adatvédelmen át a fizetésig. A vásárlók a címtárban kereshetnek tanúsított szolgáltatókat. Az éves vizsgálat, a tanácsadás és a vitarendezés kézzelfoghatóvá teszi a minősítés értékét.</p>'
+  - id: details
+    type: text
+    header:
+      en: 'A fresher look, from homepage to certificate'
+      de: 'Frischer vom Einstieg bis zum Zertifikat'
+      zh: '从首页到证书，视觉焕新'
+      hu: 'Frissebb megjelenés a kezdőlaptól a tanúsítványig'
+    html:
+      en: '<p>We used the update to TYPO3 14 to modernise the design. The benefit cards now stay in place while visitors read them. Matching category labels make lists easier to scan, and the criteria are grouped in a download panel.</p><p>We checked what editors and certified businesses see as well. Text in the editor follows the typography of the website. Both wide and tall logos keep their proportions on certificates. On a phone, the footer links remain easy to reach.</p>'
+      de: '<p>Das Update auf TYPO3 14 war der Anlass, das Design zu modernisieren. Die Karten mit den Vorteilen bleiben beim Lesen an ihrem Platz. Einheitliche Kategoriehinweise erleichtern den Vergleich. Die Prüfkriterien stehen zusammen in einem eigenen Downloadbereich.</p><p>Auch die Redaktion und die zertifizierten Unternehmen profitieren. Die Schrift im Texteditor entspricht der Darstellung auf der Website. Auf dem Zertifikat behalten schmale und breite Firmenlogos ihre Proportionen. Auf dem Smartphone sind die Links in der Fußzeile leichter erreichbar.</p>'
+      zh: '<p>借升级 TYPO3 14 的机会，我们更新了视觉设计。优势卡片在阅读时保持静止，统一的分类标签便于比较，审核标准集中在单独的下载区。</p><p>编辑人员和获证企业也能看到变化。编辑器的排版与网站一致，证书上的横版和竖版标志均保持原有比例。手机上的页脚链接也更容易操作。</p>'
+      hu: '<p>A TYPO3 14-re frissítés alkalmat adott a megjelenés korszerűsítésére. Az előnyöket bemutató kártyák olvasás közben a helyükön maradnak. Az egységes kategóriajelölések megkönnyítik az összehasonlítást, a feltételek külön letöltési felületre kerültek.</p><p>A szerkesztő betűképe megegyezik a webhelyével. A tanúsítványokon a keskeny és a széles céges logók egyaránt megőrzik arányaikat. Mobilon a lábléc hivatkozásai is könnyebben elérhetők.</p>'
+    link: 'https://www.guetezeichen.at/'
+    link_text:
+      en: 'Visit Gütezeichen Österreich'
+      de: 'Zu Gütezeichen Österreich'
+      zh: 访问奥地利电商认证网站
+      hu: 'A Gütezeichen Österreich webhelye'
+  - id: sources
+    type: sources
+    items:
+      - title: 'Österreichisches E-Commerce-Gütezeichen'
+        url: 'https://www.guetezeichen.at/'
+        read: '2026-12-18'
+      - title:
+          en: 'Our project notes'
+          de: 'Eigene Projektdokumentation'
+          zh: 我们的项目记录
+          hu: 'Saját projektdokumentáció'
+        url: ''
+        read: none

@@ -57,7 +57,7 @@ Then, after a `ddev snapshot`:
 2. `ddev exec vendor/bin/typo3 sitepackage:seed-utility-translations` (always after 1: the styleguide seed replaces content in every language)
 3. `ddev exec vendor/bin/typo3 webcon-jev:examples:seed` (always after 1: the styleguide seed replaces the content of the Powermail Lab page, including the overview section that lists forms 07–11)
 4. `ddev exec vendor/bin/typo3 webcon-templates:overview:seed` (after 1, which creates its parent page /features: the Templates overview with screenshots of the ten template sites, Desiderio content elements only; DataHandler only, a second run reports 0 changes, `--allow-production` on production; the film is added once the film pipeline has written `Fixtures/Overview/film/film.json`)
-   Before the film import, run `ddev exec vendor/bin/typo3 sitepackage:seed-developer-tools` without a resource flag. It creates the Developer tools pages, including OpenIDEA, T3 Code and the local model guides. Verify their translation fragments with `ddev exec php packages/site_package/Build/Scripts/build-developer-tools-memory.php --check`. The film importer needs these pages in the tree. A poster refresh skips missing pages.
+   Before the film import, run `ddev exec vendor/bin/typo3 sitepackage:seed-developer-tools` without a resource flag. It creates the Developer tools pages, including OpenIDEA, T3 Code, Software factories, Devin and the local model guides. Run the same command with `--practice` for the six new resource pages and the cards on the existing Resources page. Verify their translation fragments with `ddev exec php packages/site_package/Build/Scripts/build-developer-tools-memory.php --check`. The film importer needs these pages in the tree. A poster refresh skips missing pages.
 4a. Run `ddev exec vendor/bin/typo3 sitepackage:films:seed` after step 1. It places each film and expandable transcript from `Fixtures/Films/` according to the fixture, by default after the first element. Files go to `fileadmin/films/<id>/`. A second run reports 0 changes. Use `--film=<id>` for one film and `--allow-production` on production.
 5. `ddev exec vendor/bin/typo3 sitepackage:content:translate --site=desiderio` (always after 1–4a: it translates what they created into German, Chinese and Hungarian and leaves the translations of steps 2 and 3 alone)
 6. `ddev exec vendor/bin/typo3 desiderio:starter:seed --preset=corporate --root-map=corporate:740` (without `--hide-unmanaged-children`, which would hide the element library folder)
@@ -151,11 +151,11 @@ Composer update. It refuses to run while development clones are linked. The
 styleguide seed leaves the Templates overview (step 4) alone, so run step 4
 only after its source changed, then step 5.
 
-## Updating the local model charts
+## Updating the local model charts and films
 
 The local model overview and each model guide read the same
 [benchmark snapshot](../../packages/site_package/Resources/Private/Data/Content/model-benchmarks.yaml)
-when TYPO3 renders the page. A manual update only needs this file and a page cache flush.
+when TYPO3 renders a page. The five films read this snapshot at build time.
 There is no scheduled import or request to X or Artificial Analysis during rendering.
 
 1. Check the [Artificial Analysis leaderboard](https://artificialanalysis.ai/leaderboards/models)
@@ -169,15 +169,79 @@ There is no scheduled import or request to X or Artificial Analysis during rende
 3. Keep the `guide` slug for each Lab model. The overview highlights the slugs in
    `featured`. A guide highlights its own row. The three access categories are
    `proprietary`, `restricted` (open weights with commercial restrictions) and `open`.
-4. Run `ddev exec vendor/bin/phpunit -c Build/UnitTests.xml --filter ModelBenchmarks`,
-   then `ddev exec vendor/bin/typo3 cache:flush --group pages`. Check
-   `/de/developer-tools/local-models/#intelligence` and one guide.
+4. If the narration or local hardware changes, edit the four languages and two
+   on-screen labels in [model-film-copy.json](../../packages/site_package/Build/Film/model-film-copy.json).
+5. Run `ddev lab-models` on a Mac with the [film build dependencies](../../packages/site_package/Build/Film/model-films.md).
+   It renders and checks the MP4s, posters, transcripts and captions, seeds Developer
+   tools, updates the model films and translates the section. Run `ddev lab-models --check`
+   for a read-only check including the shared benchmark and narration hashes.
+   Check `/de/developer-tools/local-models/#intelligence` and one guide. Include the
+   fixtures and translation fragments when committing the change.
 
-For a new guide, copy the `intelligence` block from an existing guide, add its card and
+For a new guide, copy the core blocks from Mistral 5 Flash, add the film copy and placement name, its card and
 hardware row to the overview, rebuild the translation fragments and run the Developer
 tools seed and translation steps above. On the first installation of the content block,
 publish its assets with `ddev exec vendor/bin/typo3 content-blocks:assets:publish` and
 flush the system caches.
+
+## TYPO3 project reports, software factories and the Austrian directory
+
+Edit the four languages in `packages/site_package/Resources/Private/Data/Content/`.
+The `developer-tools` folder contains Software factories and Devin. The `practice`
+folder contains the upgrade hub, three reports, the directory and
+a set of cards on the existing Resources page. Run the memory builder once for
+each changed folder. The same flags with `--check` verify the result.
+
+```sh
+ddev exec php packages/site_package/Build/Scripts/build-developer-tools-memory.php
+ddev exec php packages/site_package/Build/Scripts/build-developer-tools-memory.php --practice
+ddev exec vendor/bin/typo3 sitepackage:seed-developer-tools
+ddev exec vendor/bin/typo3 sitepackage:seed-developer-tools --practice
+ddev exec vendor/bin/typo3 sitepackage:films:seed --film=updates,saferinternet,guetezeichen,combsol,publicsites,factories,devin
+```
+
+Translate the page IDs printed by the two seeders as described below, then flush
+the caches. The [practice film instructions](../../packages/site_package/Build/Film/practice/README.md)
+describe the original footage and how to rebuild it. To change the interactive
+upgrade diagram, edit its four JSON sources and run
+`python3 packages/site_package/Build/Diagrams/Upgrade/build.py`. Set `ARCHIFY_CLI`
+to the path of the Archify CLI if it is installed outside the local Agent Nexus checkout.
+
+A fresh install needs the extension schema including `tx_sitepackage_publicsite`,
+the published Content Block assets and Desiderio's four Solr cores. After the page
+seed, `ddev exec vendor/bin/typo3 sitepackage:public-sites:index` imports the checked-in
+snapshots into TYPO3 and replaces only the directory documents in each core. It
+checks every new batch generation before retiring old URLs. Flush the page caches
+afterwards. A full `sitepackage:solr:reindex --index` also restores the directory.
+The directory facet and profile links are part of the standard Desiderio search.
+
+### Refreshing the source data
+
+The import runs offline. Fetching new source files is a separate manual step.
+The first script verifies the URL, institution and relationship counts from the
+[Austria Websites v2 API](https://www.webconsulting.at/api/austria-websites/v2?stats=true).
+The second script checks the federal ministry and public university lists, then
+follows public links to legal notices. It uses Python with `aiohttp`, `lxml` and
+`protego`. Use a new local cache for each survey, reusing it only to resume that survey.
+
+```sh
+cache="$(mktemp -d)/public-profiles.jsonl"
+python3 packages/site_package/Build/Scripts/public-sites.py
+python3 packages/site_package/Build/Scripts/public-profiles.py "$cache"
+python3 packages/site_package/Build/Scripts/public-profiles.py "$cache" --imprints
+ddev exec vendor/bin/typo3 sitepackage:public-sites:index
+ddev exec vendor/bin/typo3 cache:flush --group pages
+```
+
+The optional second pass revisits incomplete attributions. Keep the local cache
+out of Git. Version the two compressed snapshots together. Check the dated
+coverage paragraph in `practice/20-publicsites.yaml` and update it when needed.
+The missing-URL count measures records in the baseline register, not missing domains.
+A profile represents a distinct address and retains the related register entries.
+Purpose is inferred from the source category. Subjects come from headings and
+links. Attribution is automated and can be incomplete. Review corrections in
+`public-sites-reviewed.json` against the cited notices and update the review date.
+A later crawl supersedes older editorial checks.
 
 ## Translating part of a site
 

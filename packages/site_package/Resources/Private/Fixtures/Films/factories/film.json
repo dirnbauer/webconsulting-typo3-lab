@@ -1,0 +1,59 @@
+{
+  "id": "factories",
+  "slug": "/developer-tools/software-factories",
+  "title": "Software factories for TYPO3",
+  "header": "Software factories for TYPO3",
+  "description": "<p>A Fluid template fix shows how a software factory turns a clear ticket into a pull request a teammate can verify.</p>",
+  "alt": "A pipeline from task through code and tests to approval",
+  "mp4": "factories-7774a0415933.mp4",
+  "poster": "factories-ad41bdade75c.webp",
+  "vtt": "factories-e75789aba3d7.en.vtt",
+  "captionTracks": {
+    "en": "factories-e75789aba3d7.en.vtt",
+    "de": "factories-b287f10bf428.de.vtt",
+    "zh": "factories-4cd801f0af3c.zh.vtt",
+    "hu": "factories-04126f84f4c9.hu.vtt"
+  },
+  "sound": true,
+  "width": 1440,
+  "height": 810,
+  "fps": 30.0,
+  "duration": 19.979773,
+  "transcript": [
+    {
+      "at": "0:00",
+      "text": "Start with a precise ticket: a teaser without a destination should render without an empty link."
+    },
+    {
+      "at": "0:06",
+      "text": "Guard the Fluid link and render both cases. The linked teaser should still work, and the unlinked teaser should still show its text."
+    },
+    {
+      "at": "0:14",
+      "text": "Give the reviewer the diff and the test results. A teammate checks the change before approving it."
+    }
+  ],
+  "captions": {
+    "language": "en",
+    "label": "English",
+    "burnedIn": false,
+    "languages": [
+      "en",
+      "de",
+      "zh",
+      "hu"
+    ]
+  },
+  "generator": "packages/site_package/Build/Film/practice/build.py",
+  "bytes": {
+    "mp4": 2445395,
+    "poster": 34642,
+    "vtt": 429,
+    "captionTracks": {
+      "en": 429,
+      "de": 470,
+      "zh": 383,
+      "hu": 489
+    }
+  }
+}

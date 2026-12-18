@@ -1,8 +1,8 @@
 # Inkling Small (/developer-tools/local-models/inkling-small). WP17, round 2 (design); facts read on 2026-12-05.
-# Same order of parts as the Qwen page: hero, numbers, machines, install, speeds, TYPO3, limits, sources.
 key: inkling
 slug: "/developer-tools/local-models/inkling-small"
 parent: localmodels
+layout: reading
 title: Inkling Small
 nav_title: Inkling Small
 description:
@@ -21,43 +21,26 @@ blocks:
   layout: dashboard
   header: Inkling Small
   text:
-    en: 'The open-weight model from Thinking Machines Lab has 276 billion parameters, 12 billion active per token. Run it on a 256 GB Mac Studio or two linked DGX Sparks. A single 128 GB machine cannot hold it at 4 bits.'
-    de: 'Das Open-Weight-Modell von Thinking Machines Lab hat 276 Milliarden Parameter, davon 12 Milliarden pro Token aktiv. Es läuft auf einem Mac Studio mit 256 GB oder zwei gekoppelten DGX Spark. Ein einzelner 128-GB-Rechner reicht für 4 Bit nicht.'
-    zh: 'Thinking Machines Lab 的开放权重模型共有 2760 亿参数，每个 token 激活 120 亿。它需要 256 GB Mac Studio 或两台直连的 DGX Spark；单台 128 GB 机器放不下 4 位版本。'
-    hu: 'A Thinking Machines Lab nyílt súlyú modellje 276 milliárd paraméteres, tokenenként 12 milliárd aktív. 256 GB-os Mac Studión vagy két összekötött DGX Sparkon fut. Egyetlen 128 GB-os gépre 4 biten nem fér rá.'
-  link: t3://page?uid=current#install-mac
+    en: The open-weight model from Thinking Machines Lab has 276 billion parameters, 12 billion active per token. Run it on a 256 GB Mac Studio or two linked DGX Sparks. A single 128 GB machine cannot hold it at 4 bits.
+    de: Das Open-Weight-Modell von Thinking Machines Lab hat 276 Milliarden Parameter, davon 12 Milliarden pro Token aktiv. Es läuft auf einem Mac Studio mit 256 GB oder zwei gekoppelten DGX Spark. Ein einzelner 128-GB-Rechner reicht für 4 Bit nicht.
+    zh: Thinking Machines Lab 的开放权重模型共有 2760 亿参数，每个 token 激活 120 亿。它需要 256 GB Mac Studio 或两台直连的 DGX Spark；单台 128 GB 机器放不下 4 位版本。
+    hu: A Thinking Machines Lab nyílt súlyú modellje 276 milliárd paraméteres, tokenenként 12 milliárd aktív. 256 GB-os Mac Studión vagy két összekötött DGX Sparkon fut. Egyetlen 128 GB-os gépre 4 biten nem fér rá.
+  link: t3://page?uid=current#intelligence
   link_text:
-    en: Install on Mac
-    de: Auf Mac installieren
-    zh: 在 Mac 上安装
-    hu: Telepítés Macre
-  link2: t3://page?uid=current#install-sparks
+    en: Compare models
+    de: Modelle vergleichen
+    zh: 比较模型
+    hu: Modellek összehasonlítása
+  link2: t3://page?uid=current#run
   link2_text:
-    en: Two DGX Sparks
-    de: Zwei DGX Spark
-    zh: 两台 DGX Spark
-    hu: Két DGX Spark
-- id: jump
-  type: callout
-  variant: info
-  html:
-    en: <p><strong>On this page:</strong> <a href="t3://page?uid=current#intelligence">Intelligence Index</a> · <a href="t3://page?uid=current#machines">Can my machine run it?</a> · <a href="t3://page?uid=current#install-mac">Install on a Mac</a> · <a href="t3://page?uid=current#install-sparks">Install on two DGX Sparks</a> · <a href="t3://page?uid=current#speeds">Speeds</a> · <a href="t3://page?uid=current#typo3">On TYPO3 tasks</a> · <a href="t3://page?uid=current#limits">Limits and sources</a></p>
-    de: <p><strong>Auf dieser Seite:</strong> <a href="t3://page?uid=current#intelligence">Intelligence Index</a> · <a href="t3://page?uid=current#machines">Läuft es auf meinem Rechner?</a> · <a href="t3://page?uid=current#install-mac">Installation auf einem Mac</a> · <a href="t3://page?uid=current#install-sparks">Installation auf zwei DGX Spark</a> · <a href="t3://page?uid=current#speeds">Geschwindigkeiten</a> · <a href="t3://page?uid=current#typo3">Bei TYPO3-Aufgaben</a> · <a href="t3://page?uid=current#limits">Grenzen und Quellen</a></p>
-    zh: <p><strong>本页内容：</strong><a href="t3://page?uid=current#intelligence">Intelligence Index</a> · <a href="t3://page?uid=current#machines">我的机器能运行吗？</a> · <a href="t3://page?uid=current#install-mac">在 Mac 上安装</a> · <a href="t3://page?uid=current#install-sparks">在两台 DGX Spark 上安装</a> · <a href="t3://page?uid=current#speeds">速度</a> · <a href="t3://page?uid=current#typo3">TYPO3 任务表现</a> · <a href="t3://page?uid=current#limits">限制与来源</a></p>
-    hu: <p><strong>Ezen az oldalon:</strong> <a href="t3://page?uid=current#intelligence">Intelligence Index</a> · <a href="t3://page?uid=current#machines">Elfut a gépemen?</a> · <a href="t3://page?uid=current#install-mac">Telepítés Macre</a> · <a href="t3://page?uid=current#install-sparks">Telepítés két DGX Sparkra</a> · <a href="t3://page?uid=current#speeds">Sebességek</a> · <a href="t3://page?uid=current#typo3">TYPO3-feladatokon</a> · <a href="t3://page?uid=current#limits">Korlátok és források</a></p>
-- id: numbers
+    en: API or local?
+    de: API oder Eigenbetrieb?
+    zh: 用 API 还是本地部署？
+    hu: API vagy helyi futtatás?
+# Use a new collection so TYPO3 retires all six child records of the former numbers block.
+- id: primary-numbers
   type: stats
   columns: '3'
-  header:
-    en: The numbers at a glance
-    de: Die Zahlen auf einen Blick
-    zh: 关键数字一览
-    hu: A számok egy pillantással
-  text:
-    en: Each figure names its source; all were read on 5 December 2026.
-    de: Jede Zahl nennt ihre Quelle; alle wurden am 5. Dezember 2026 gelesen.
-    zh: 每个数字都注明了来源，均于 2026 年 12 月 5 日查阅。
-    hu: Minden szám megnevezi a forrását; mindegyiket 2026. december 5-én olvastuk.
   items:
   - value:
       en: 276 billion
@@ -104,6 +87,93 @@ blocks:
       de: Der MXFP4-Build von mlx-community, Dateigrößen auf Hugging Face.
       zh: mlx-community 的 MXFP4 版本，Hugging Face 上的文件大小。
       hu: Az mlx-community MXFP4-buildje, fájlméretek a Hugging Face-en.
+- id: intelligence
+  type: benchmarks
+  header: Artificial Analysis Intelligence Index
+  anchor: intelligence
+- id: run
+  type: section
+  anchor: run
+  header:
+    en: Try Inkling Small on a TYPO3 task
+    de: Inkling Small an einer TYPO3-Aufgabe testen
+    zh: 用 TYPO3 任务测试 Inkling Small
+    hu: A Inkling Small kipróbálása egy TYPO3-feladaton
+  text:
+    en: Start the local mlx-vlm server on your Mac as described below. Ask it to name a TypoScript object and explain how a Fluid template is selected.
+    de: Starten Sie den lokalen mlx-vlm-Server auf dem Mac wie unten beschrieben. Fragen Sie nach einem TypoScript-Objekt und danach, wie TYPO3 das Fluid-Template auswählt.
+    zh: 按下方说明在 Mac 上启动本地 mlx-vlm 服务器。请模型指出一个 TypoScript 对象，并解释如何选择 Fluid 模板。
+    hu: Az alábbi útmutató alapján indítsa el a helyi mlx-vlm szervert a Macen. Kérje egy TypoScript-objektum nevét és a Fluid-sablon kiválasztásának magyarázatát.
+- id: api
+  type: code
+  language: Bash
+  header:
+    en: First request via mlx-vlm
+    de: Erste Anfrage über mlx-vlm
+    zh: 通过 mlx-vlm 发出首次请求
+    hu: Első kérés az mlx-vlm segítségével
+  code: "curl --fail-with-body http://localhost:8080/v1/chat/completions \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\n    \"model\": \"mlx-community/Inkling-Small-mxfp4\",\n    \"messages\": [{\n      \"role\": \"user\",\n      \"content\": \"Which TypoScript object can render a TYPO3 14 page with Fluid? Explain how it selects the template.\"\n    }],\n    \"max_tokens\": 512\n  }'\n"
+- id: check
+  type: text
+  space: joined
+  html:
+    en: <p>For <code>PAGEVIEW</code>, check the template paths and the name derived from the backend layout. For <code>FLUIDTEMPLATE</code>, look for an explicit file or template name. Verify the proposed path in the site package.</p>
+    de: <p>Nennt das Modell <code>PAGEVIEW</code>, prüfen Sie die Template-Pfade und den aus dem Backend-Layout abgeleiteten Namen. Bei <code>FLUIDTEMPLATE</code> achten Sie auf eine Datei oder einen Template-Namen. Suchen Sie den vorgeschlagenen Pfad im Sitepackage.</p>
+    zh: <p>若回答为 <code>PAGEVIEW</code>，请检查模板路径及由后端布局推导出的名称。若为 <code>FLUIDTEMPLATE</code>，请检查文件或模板名称，并在站点包中核对路径。</p>
+    hu: <p>A <code>PAGEVIEW</code> esetén ellenőrizze a sablon útvonalát és a backend elrendezéséből képzett nevet. A <code>FLUIDTEMPLATE</code> esetén keresse a fájlt vagy a sablon nevét. Vesse össze a javasolt útvonalat a webhelycsomaggal.</p>
+- id: cost
+  type: text
+  header:
+    en: What does a local request cost?
+    de: Was kostet eine lokale Anfrage?
+    zh: 本地请求的成本是多少？
+    hu: Mennyibe kerül egy helyi kérés?
+  html:
+    en: <p>For a local run, multiply power consumption in kWh by your electricity rate. Add the hardware cost for the same period and divide by the number of correct results. The chart above shows the cost of the benchmark tasks.</p>
+    de: <p>Multiplizieren Sie den Verbrauch in kWh mit Ihrem Strompreis. Addieren Sie die anteiligen Hardwarekosten und teilen Sie die Summe durch die Zahl der richtigen Ergebnisse. Das Diagramm oben zeigt die Kosten der Benchmark-Aufgaben.</p>
+    zh: <p>将耗电量（千瓦时）乘以电价，加上同期硬件分摊成本，再除以正确结果数。上方图表展示基准任务的成本。</p>
+    hu: <p>A kWh-ban mért fogyasztást szorozza meg az áram árával. Adja hozzá az adott időszakra eső hardverköltséget, majd ossza el a helyes válaszok számával. A fenti ábra a mérési feladatok költségét mutatja.</p>
+- id: local
+  type: text
+  header:
+    en: Run Inkling Small on your own hardware
+    de: Inkling Small auf eigener Hardware betreiben
+    zh: 在本地硬件上运行 Inkling Small
+    hu: A Inkling Small futtatása saját hardveren
+  html:
+    en: <p>The MLX download alone is 140.3 GB. The two setups below use a Mac Studio with 256 GB of unified memory or two connected DGX Sparks.</p>
+    de: <p>Schon der MLX-Download umfasst 140,3 GB. Die beiden Anleitungen unten führen durch die Installation auf einem Mac Studio mit 256 GB gemeinsamem Speicher oder zwei verbundenen DGX Spark.</p>
+    zh: <p>仅 MLX 下载就有 140.3 GB。下文介绍如何在配备 256 GB 统一内存的 Mac Studio 或两台互联的 DGX Spark 上安装。</p>
+    hu: <p>Csak az MLX letöltése 140,3 GB. Az alábbi útmutatók egy 256 GB egyesített memóriával szerelt Mac Studio vagy két összekapcsolt DGX Spark használatát mutatják be.</p>
+  link: t3://page?uid=current#machines
+  link_text:
+    en: Compare hardware
+    de: Hardware vergleichen
+    zh: 硬件对比
+    hu: Hardver összehasonlítása
+- id: licence
+  type: callout
+  variant: info
+  header: Apache 2.0
+  html:
+    en: <p>The weights use the Apache 2.0 licence. You may use, change and redistribute the model, including commercially, if you keep licence and copyright notices and mark changes. It grants no trademark rights beyond naming origin and comes without warranty. The route diagram on this page is our own; Thinking Machines Lab and Inkling are named in text.</p>
+    de: <p>Die Gewichte stehen unter der Apache-2.0-Lizenz. Sie erlaubt Nutzung, Änderung und Weitergabe, auch kommerziell, sofern Lizenz- und Copyright-Hinweise bleiben und Änderungen markiert werden. Markenrechte über die Herkunftsangabe hinaus umfasst sie nicht; eine Gewährleistung besteht nicht. Das Diagramm auf dieser Seite stammt von uns; Thinking Machines Lab und Inkling nennen wir im Text.</p>
+    zh: <p>权重采用 Apache 2.0 许可证，允许商业及非商业使用、修改和再分发，前提是保留许可与版权声明并标注改动。除标明来源外不授予商标权，且不提供担保。本页的方案示意图由我们绘制，文中提及 Thinking Machines Lab 与 Inkling。</p>
+    hu: <p>A súlyok az Apache 2.0 licenc alá tartoznak. Használhatja, módosíthatja és továbbadhatja a modellt üzleti célra is, ha megtartja a licenc- és szerzői jogi közleményeket és jelöli a módosításokat. A származás megjelölésén túl védjegyjogot nem ad, és garancia nélkül érkezik. Az oldalon látható ábra saját készítésű; a Thinking Machines Labet és az Inklinget szövegben nevezzük meg.</p>
+- id: extra-numbers
+  type: stats
+  columns: '3'
+  header:
+    en: The numbers at a glance
+    de: Die Zahlen auf einen Blick
+    zh: 关键数字一览
+    hu: A számok egy pillantással
+  text:
+    en: Each figure names its source; all were read on 5 December 2026.
+    de: Jede Zahl nennt ihre Quelle; alle wurden am 5. Dezember 2026 gelesen.
+    zh: 每个数字都注明了来源，均于 2026 年 12 月 5 日查阅。
+    hu: Minden szám megnevezi a forrását; mindegyiket 2026. december 5-én olvastuk.
+  items:
   - value:
       en: 170.8 GB
       de: 170,8 GB
@@ -145,10 +215,14 @@ blocks:
       de: Am 27. Juli 2026 auf Hugging Face veröffentlicht (Repository angelegt).
       zh: 2026 年 7 月 27 日发布于 Hugging Face（仓库创建日期）。
       hu: 2026. július 27-én jelent meg a Hugging Face-en (a tároló létrehozása).
-- id: intelligence
-  type: benchmarks
-  header: Artificial Analysis Intelligence Index
-  anchor: intelligence
+- id: jump
+  type: callout
+  variant: info
+  html:
+    en: <p><strong>On this page:</strong> <a href="t3://page?uid=current#intelligence">Intelligence Index</a> · <a href="t3://page?uid=current#machines">Can my machine run it?</a> · <a href="t3://page?uid=current#install-mac">Install on a Mac</a> · <a href="t3://page?uid=current#install-sparks">Install on two DGX Sparks</a> · <a href="t3://page?uid=current#speeds">Speeds</a> · <a href="t3://page?uid=current#typo3">On TYPO3 tasks</a> · <a href="t3://page?uid=current#limits">Limits and sources</a></p>
+    de: <p><strong>Auf dieser Seite:</strong> <a href="t3://page?uid=current#intelligence">Intelligence Index</a> · <a href="t3://page?uid=current#machines">Läuft es auf meinem Rechner?</a> · <a href="t3://page?uid=current#install-mac">Installation auf einem Mac</a> · <a href="t3://page?uid=current#install-sparks">Installation auf zwei DGX Spark</a> · <a href="t3://page?uid=current#speeds">Geschwindigkeiten</a> · <a href="t3://page?uid=current#typo3">Bei TYPO3-Aufgaben</a> · <a href="t3://page?uid=current#limits">Grenzen und Quellen</a></p>
+    zh: <p><strong>本页内容：</strong><a href="t3://page?uid=current#intelligence">Intelligence Index</a> · <a href="t3://page?uid=current#machines">我的机器能运行吗？</a> · <a href="t3://page?uid=current#install-mac">在 Mac 上安装</a> · <a href="t3://page?uid=current#install-sparks">在两台 DGX Spark 上安装</a> · <a href="t3://page?uid=current#speeds">速度</a> · <a href="t3://page?uid=current#typo3">TYPO3 任务表现</a> · <a href="t3://page?uid=current#limits">限制与来源</a></p>
+    hu: <p><strong>Ezen az oldalon:</strong> <a href="t3://page?uid=current#intelligence">Intelligence Index</a> · <a href="t3://page?uid=current#machines">Elfut a gépemen?</a> · <a href="t3://page?uid=current#install-mac">Telepítés Macre</a> · <a href="t3://page?uid=current#install-sparks">Telepítés két DGX Sparkra</a> · <a href="t3://page?uid=current#speeds">Sebességek</a> · <a href="t3://page?uid=current#typo3">TYPO3-feladatokon</a> · <a href="t3://page?uid=current#limits">Korlátok és források</a></p>
 - id: machines-intro
   type: section
   anchor: machines
@@ -1044,19 +1118,6 @@ blocks:
     de: "<p><strong>Was heute nicht funktioniert.</strong></p><ul><li><strong>llama.cpp und Ollama:</strong> Kein Release betreibt Inkling Small. Die Unterstützung steckt im offenen Entwurfs-PR 25731 (Stand 5. Dezember 2026, zuletzt aktualisiert am 14. November). Ollama führt kein Inkling-Small-Modell; GGUFs von Hugging Face brauchen diesen PR.</li><li><strong>Andere Laufzeiten:</strong> vLLM und SGLang erfordern NVIDIA-/AMD-Rechenzentrumshardware oder DGX; MLX erfordert Apple Silicon. Die Unsloth-App läuft auf macOS, Windows und Linux, braucht aber denselben Speicher.</li><li><strong>Rechner unter 132 GB:</strong> Unter rund 132 GB läuft kein 4-Bit-Build. Für 2 Bit nennt Unsloth 89 GB bei deutlichem Qualitätsverlust.</li><li><strong>Das Modell selbst:</strong> Die Model Card nennt Halluzinationen, ungenaues Befolgen von Anweisungen, schwächere Langgespräche, Wissensstichtag und mögliche Verzerrungen. Wo Ergebnisse zählen, bleibt menschliche Prüfung nötig.</li></ul>"
     zh: "<p><strong>目前不可行的部分。</strong></p><ul><li><strong>llama.cpp 与 Ollama：</strong>尚无正式版支持 Inkling Small。llama.cpp 支持仍在未合并草稿 PR 25731 中（截至 2026 年 12 月 5 日，11 月 14 日更新）；Ollama 没有该模型，Hugging Face GGUF 需自行编译此 PR。</li><li><strong>其他运行环境：</strong>vLLM 与 SGLang 需 NVIDIA/AMD 数据中心卡或 DGX；MLX 需 Apple 芯片。Unsloth 桌面应用支持三大系统，但内存要求相同。</li><li><strong>低于 132 GB 的单机：</strong>无法运行 4 位版本；Unsloth 给出 2 位需 89 GB，但质量明显下降。</li><li><strong>模型本身：</strong>模型卡提示存在幻觉、指令遵循偏差、长对话退化、知识截止与潜在偏见，关键结果务必人工审核。</li></ul>"
     hu: "<p><strong>Ami ma nem működik.</strong></p><ul><li><strong>llama.cpp és Ollama:</strong> egyetlen kiadás sem futtatja az Inkling Smallt. A llama.cpp-támogatás a 25731-es nyitott vázlat-PR-ben van (2026. december 5., frissítve nov. 14.). Az Ollamában nincs ilyen modell, a GGUF-fájlokhoz ez a PR kell.</li><li><strong>Más futtatókörnyezetek:</strong> a vLLM és SGLang adatközponti NVIDIA/AMD hardvert vagy DGX-et kér; az MLX Apple silicont. Az Unsloth alkalmazás mindhárom rendszeren fut, azonos memóriaigénnyel.</li><li><strong>132 GB alatti egyedi gépek:</strong> 4 bites build nem fut el; 2 biten az Unsloth 89 GB-ot ad meg, érezhető minőségvesztéssel.</li><li><strong>Maga a modell:</strong> a modellkártya hallucinációt, pontatlan utasításkövetést, gyengülő hosszú párbeszédeket, tudáshatárt és torzításokat jelez. Fontos eredményeknél emberi ellenőrzés szükséges.</li></ul>"
-- id: licence
-  type: text
-  header:
-    en: Licence
-    de: Lizenz
-    zh: 许可
-    hu: Licenc
-  html:
-    en: "<p>The weights use the Apache 2.0 licence. You may use, change and redistribute the model, including commercially, if you keep licence and copyright notices and mark changes. It grants no trademark rights beyond naming origin and comes without warranty. The route diagram on this page is our own; Thinking Machines Lab and Inkling are named in text.</p>"
-    de: "<p>Die Gewichte stehen unter der Apache-2.0-Lizenz. Sie erlaubt Nutzung, Änderung und Weitergabe, auch kommerziell, sofern Lizenz- und Copyright-Hinweise bleiben und Änderungen markiert werden. Markenrechte über die Herkunftsangabe hinaus umfasst sie nicht; eine Gewährleistung besteht nicht. Das Diagramm auf dieser Seite stammt von uns; Thinking Machines Lab und Inkling nennen wir im Text.</p>"
-    zh: "<p>权重采用 Apache 2.0 许可证，允许商业及非商业使用、修改和再分发，前提是保留许可与版权声明并标注改动。除标明来源外不授予商标权，且不提供担保。本页的方案示意图由我们绘制，文中提及 Thinking Machines Lab 与 Inkling。</p>"
-    hu: "<p>A súlyok az Apache 2.0 licenc alá tartoznak. Használhatja, módosíthatja és továbbadhatja a modellt üzleti célra is, ha megtartja a licenc- és szerzői jogi közleményeket és jelöli a módosításokat. A származás megjelölésén túl védjegyjogot nem ad, és garancia nélkül érkezik. Az oldalon látható ábra saját készítésű; a Thinking Machines Labet és az Inklinget szövegben nevezzük meg.</p>"
-  space: joined
 - id: family
   type: callout
   variant: info
@@ -1205,4 +1266,3 @@ blocks:
   collapsed: true
   anchor: sources
   space: joined
-layout: reading

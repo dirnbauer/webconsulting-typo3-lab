@@ -16,6 +16,7 @@ final class DeveloperToolsPayloadTest extends TestCase
     /** Fields each element type may set, besides the ones every element has. */
     private const FIELDS = [
         'sitepackage_modelbenchmarks' => ['header'],
+        'desiderio_hero' => ['header', 'subheadline', 'variant', 'image_position', 'badge_text', 'primary_button_link', 'primary_button_text'],
         'desiderio_featurevideo' => ['header', 'video_url'],
         'desiderio_headerpage' => ['eyebrow', 'header', 'subheadline', 'variant'],
         'desiderio_headersection' => ['header', 'subheadline', 'tx_desiderio_anchor', 'variant'],
@@ -49,6 +50,30 @@ final class DeveloperToolsPayloadTest extends TestCase
         self::assertSame([], self::section()->problems(dirname(__DIR__, 3) . '/Resources/Public/Images/DeveloperTools'));
     }
 
+    public function testEveryModelHasTheSameCoreAndACaptionedFilmAfterTheHero(): void
+    {
+        $core = ['hero', 'stats', 'benchmarks', 'section', 'code', 'text', 'text', 'text', 'callout'];
+        $count = 0;
+        foreach (self::section()->pages() as $page) {
+            if (($page['parent'] ?? '') !== 'localmodels' || str_ends_with($page['slug'], '/hardware')) {
+                continue;
+            }
+            ++$count;
+            $blocks = $page['blocks'];
+            self::assertSame($core, array_column(array_slice($blocks, 0, count($core)), 'type'), $page['key']);
+            self::assertSame(['check', 'cost', 'local', 'licence'], array_column(array_slice($blocks, 5, 4), 'id'));
+            self::assertCount(3, $blocks[1]['items']);
+            self::assertSame('sources', end($blocks)['type']);
+            $manifest = dirname(__DIR__, 3) . '/Resources/Private/Fixtures/Films/' . basename($page['slug']) . '/film.json';
+            $film = json_decode((string)file_get_contents($manifest), true, 16, JSON_THROW_ON_ERROR);
+            self::assertSame($page['slug'], $film['placements'][0]['slug']);
+            self::assertSame($blocks[0]['header'], $film['placements'][0]['after']['header']);
+            self::assertSame(['en', 'de', 'zh', 'hu'], array_keys($film['captionTracks']));
+            self::assertStringContainsString('Artificial Analysis', $film['transcript'][1]['text']);
+        }
+        self::assertGreaterThanOrEqual(5, $count);
+    }
+
     public function testASingleStepCannotBePublishedAsAHowToSection(): void
     {
         $pages = self::section()->pages();
@@ -66,6 +91,8 @@ final class DeveloperToolsPayloadTest extends TestCase
             '/developer-tools',
             '/developer-tools/openidea-t3-idea',
             '/developer-tools/t3-code',
+            '/developer-tools/software-factories',
+            '/developer-tools/software-factories/devin',
             '/developer-tools/local-models',
             '/developer-tools/local-models/inkling-small',
             '/developer-tools/local-models/qwen-4-35b',
@@ -79,7 +106,7 @@ final class DeveloperToolsPayloadTest extends TestCase
             self::assertStringStartsWith('@NEW_devtools_page_', (string)$page['pid']);
             self::assertSame(0, $page['set']['nav_hide'], 'every page is in the menu');
         }
-        self::assertSame(['root' => ['overview'], 'overview' => ['openidea', 't3code', 'localmodels'], 'localmodels' => ['inkling', 'qwen', 'deepseek', 'mistralflash', 'mistralnano', 'hardware']], self::section()->pageOrder());
+        self::assertSame(['root' => ['overview'], 'overview' => ['openidea', 't3code', 'factories', 'localmodels'], 'factories' => ['devin'], 'localmodels' => ['inkling', 'qwen', 'deepseek', 'mistralflash', 'mistralnano', 'hardware']], self::section()->pageOrder());
     }
 
     public function testPagesComeFirstAndEveryReferenceNamesAnEarlierRecord(): void

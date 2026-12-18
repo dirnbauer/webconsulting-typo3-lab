@@ -7,6 +7,8 @@ const PAGES = [
   "/developer-tools/",
   "/developer-tools/openidea-t3-idea/",
   "/developer-tools/t3-code/",
+  "/developer-tools/software-factories/",
+  "/developer-tools/software-factories/devin/",
   "/developer-tools/local-models/",
   "/developer-tools/local-models/inkling-small/",
   "/developer-tools/local-models/qwen-4-35b/",
@@ -49,6 +51,22 @@ for (const prefix of LANGUAGES) {
 
       await page.waitForLoadState("load");
       if (path.startsWith("/developer-tools/local-models/") && !path.endsWith("/hardware/")) {
+        if (path !== "/developer-tools/local-models/") {
+          const main = page.locator("main");
+          await expect(main.locator(".stats__grid").first().locator(".stats__item")).toHaveCount(3);
+          const video = main.locator("video.feature-video__native");
+          await expect(video).toHaveCount(1);
+          await expect(video).toHaveAttribute("poster", /\S+/);
+          await expect(video.locator('source[type="video/mp4"]')).toHaveAttribute("src", /\.mp4$/);
+          for (const language of ["en", "de", "zh", "hu"]) {
+            await expect(video.locator(`track[srclang="${language}"]`)).toHaveCount(1);
+          }
+          const contentOrder = await main.locator(".hero-saas, video.feature-video__native, .lab-comparison").evaluateAll(
+            (elements) => elements.map((element) => ["hero-saas", "feature-video__native", "lab-comparison"]
+              .find((className) => element.classList.contains(className))),
+          );
+          expect(contentOrder).toEqual(["hero-saas", "feature-video__native", "lab-comparison"]);
+        }
         const comparison = page.locator(".lab-comparison");
         await expect(comparison.locator("figure")).toHaveCount(2);
         await expect(comparison.getByRole("combobox")).toBeVisible();

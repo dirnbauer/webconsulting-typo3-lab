@@ -1,0 +1,76 @@
+{
+  "id": "mistral-5-nano",
+  "slug": "/developer-tools/local-models/mistral-5-nano",
+  "placements": [
+    {
+      "slug": "/developer-tools/local-models/mistral-5-nano",
+      "after": {
+        "header": "Mistral 5 Nano"
+      }
+    }
+  ],
+  "title": "Mistral 5 Nano · Local Models film",
+  "header": "Mistral 5 Nano on film",
+  "description": "<p>Ask Mistral 5 Nano to shorten and translate a TYPO3 news item. Check that the teaser keeps both dates. Mistral lists one H100 or one H200 for the preview. The runtime and context cache add to the memory needed for the weight files.</p>",
+  "alt": "Mistral 5 Nano film with English narration and selectable captions",
+  "mp4": "mistral-5-nano-39ff48eb2442.mp4",
+  "poster": "mistral-5-nano-f866008a36e4.webp",
+  "vtt": "mistral-5-nano-5c67f98d456d.en.vtt",
+  "captionTracks": {
+    "en": "mistral-5-nano-5c67f98d456d.en.vtt",
+    "de": "mistral-5-nano-6840ff147a14.de.vtt",
+    "zh": "mistral-5-nano-5ce4d903ebec.zh.vtt",
+    "hu": "mistral-5-nano-d377042fc0db.hu.vtt"
+  },
+  "duration": 29.488021,
+  "width": 1600,
+  "height": 900,
+  "fps": 30,
+  "sound": true,
+  "transcript": [
+    {
+      "at": "0:00",
+      "text": "Ask Mistral 5 Nano to shorten and translate a TYPO3 news item. Check that the teaser keeps both dates."
+    },
+    {
+      "at": "0:07",
+      "text": "Artificial Analysis snapshot, 2026-12-18. Intelligence Index: 36. Cost per task: 0.48 dollars. Reasoning effort: max."
+    },
+    {
+      "at": "0:20",
+      "text": "Mistral lists one H100 or one H200 for the preview. The runtime and context cache add to the memory needed for the weight files."
+    }
+  ],
+  "captions": {
+    "language": "en",
+    "label": "English",
+    "burnedIn": false,
+    "languages": [
+      "en",
+      "de",
+      "zh",
+      "hu"
+    ],
+    "cueLines": [
+      0,
+      0,
+      1,
+      1,
+      2,
+      2
+    ]
+  },
+  "bytes": {
+    "mp4": 684821,
+    "poster": 22500,
+    "vtt": 543,
+    "captionTracks": {
+      "en": 543,
+      "de": 574,
+      "zh": 562,
+      "hu": 639
+    }
+  },
+  "generator": "packages/site_package/Build/Film/build-model-films.py",
+  "inputSha256": "5f1919c4948f2cea0dc9157289078c55201d5f232c05baf8150da1fc4c92c7eb"
+}

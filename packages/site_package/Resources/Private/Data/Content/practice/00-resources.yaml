@@ -1,0 +1,36 @@
+key: resources
+title: ''
+parent: root
+slug: /resources
+blocks:
+  - id: related
+    type: cards
+    header:
+      en: 'From our projects'
+      de: 'Aus unserer Praxis'
+      zh: 来自我们的项目
+      hu: 'A gyakorlatunkból'
+    columns: '3'
+    items:
+      - title:
+          en: 'TYPO3 14 in practice'
+          de: 'TYPO3 14 in der Praxis'
+          zh: 'TYPO3 14 实践'
+          hu: 'TYPO3 14 a gyakorlatban'
+        text:
+          en: '<p>Three projects, three reasons to upgrade: protect familiar journeys, make a service easier to understand, and present industrial technology clearly.</p>'
+          de: '<p>Drei Projekte, drei Gründe für den Umbau: vertraute Wege schützen, einen Service verständlicher machen und Industrietechnik anschaulich zeigen.</p>'
+          zh: '<p>三个项目，三种改造目标：保留熟悉的使用路径，让服务更易懂，让工业技术更直观。</p>'
+          hu: '<p>Három projekt, három cél: a megszokott útvonalak megőrzése, egy szolgáltatás érthetőbb bemutatása és az ipari technika szemléltetése.</p>'
+        link: '@page:updates'
+      - title:
+          en: 'Austria’s public websites'
+          de: 'Österreichs öffentliche Websites'
+          zh: 奥地利公共网站
+          hu: 'Ausztria közintézményeinek webhelyei'
+        text:
+          en: '<p>Search the register evidence, then see how a shared website toolkit could help an Austrian administration rebuild one service at a time.</p>'
+          de: '<p>Durchsuchen Sie die Registerbelege und sehen Sie, wie eine österreichische Verwaltung ihre Website mit gemeinsamen Bausteinen Dienst für Dienst umbauen könnte.</p>'
+          zh: '<p>查阅登记来源，再看看奥地利的行政机构如何用共用网站组件逐项改造公共服务。</p>'
+          hu: '<p>Keressen a nyilvántartási forrásokban, majd nézze meg, hogyan építhetné át szolgáltatásait egy osztrák hivatal közös webes elemekkel.</p>'
+        link: '@page:publicsites'

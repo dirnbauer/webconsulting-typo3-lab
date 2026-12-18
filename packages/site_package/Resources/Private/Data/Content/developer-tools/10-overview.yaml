@@ -17,10 +17,10 @@ nav_title:
   zh: 开发者工具
   hu: Fejlesztői eszközök
 description:
-  en: An IDE with a TYPO3 plugin, a desk for coding agents and local models for TYPO3 work, with install steps for macOS, Windows and Linux.
-  de: Eine IDE mit TYPO3-Plugin, ein Arbeitsplatz für Coding-Agenten und lokale Modelle für die TYPO3-Arbeit, mit Installationsschritten für macOS, Windows und Linux.
-  zh: 带 TYPO3 插件的 IDE、编程智能体工作台以及用于 TYPO3 工作的本地模型，附 macOS、Windows 和 Linux 的安装步骤。
-  hu: IDE TYPO3-bővítménnyel, munkafelület kódoló ágensekhez és helyi modellek a TYPO3-munkához, telepítési lépésekkel macOS-re, Windowsra és Linuxra.
+  en: From a TYPO3 editor to a reviewed pull request. Explore OpenIDEA, T3 Code, software factories with Devin and local models.
+  de: Vom TYPO3-Editor bis zum geprüften Pull Request. Lernen Sie OpenIDEA, T3 Code, Software Factories mit Devin und lokale Modelle kennen.
+  zh: 从 TYPO3 编辑器到通过审查的拉取请求，了解 OpenIDEA、T3 Code、使用 Devin 的软件工厂和本地模型。
+  hu: A TYPO3 szerkesztőtől az ellenőrzött pull requestig. Ismerje meg az OpenIDEA, a T3 Code, a Devinnel működő szoftvergyárak és a helyi modellek szerepét.
 abstract:
   en: The tools we use around this TYPO3 lab, what they are and how they connect to a TYPO3 project.
   de: Die Werkzeuge, die wir rund um dieses TYPO3-Labor verwenden, was sie sind und wie sie sich mit einem TYPO3-Projekt verbinden.
@@ -40,10 +40,10 @@ blocks:
       zh: 开发者工具
       hu: Fejlesztői eszközök
     text:
-      en: The editor, the desk for coding agents and the local models we use around this TYPO3 lab. Each page says what a tool is, how to install it and how it connects to a TYPO3 project.
-      de: Der Editor, der Arbeitsplatz für Coding-Agenten und die lokalen Modelle, die wir rund um dieses TYPO3-Labor verwenden. Jede Seite erklärt, was ein Werkzeug ist, wie Sie es installieren und wie es sich mit einem TYPO3-Projekt verbindet.
-      zh: 我们在这个 TYPO3 实验室周围使用的编辑器、编程智能体工作台和本地模型。每一页都说明工具是什么、如何安装，以及如何与 TYPO3 项目连接。
-      hu: A szerkesztő, a kódoló ágensek munkafelülete és a helyi modellek, amelyeket e TYPO3-labor körül használunk. Minden oldal leírja, mi az eszköz, hogyan telepítheti, és hogyan kapcsolódik egy TYPO3-projekthez.
+      en: From a TYPO3 editor to a reviewed pull request. Explore OpenIDEA, T3 Code, software factories with Devin and local models.
+      de: Vom TYPO3-Editor bis zum geprüften Pull Request. Lernen Sie OpenIDEA, T3 Code, Software Factories mit Devin und lokale Modelle kennen.
+      zh: 从 TYPO3 编辑器到通过审查的拉取请求，了解 OpenIDEA、T3 Code、使用 Devin 的软件工厂和本地模型。
+      hu: A TYPO3 szerkesztőtől az ellenőrzött pull requestig. Ismerje meg az OpenIDEA, a T3 Code, a Devinnel működő szoftvergyárak és a helyi modellek szerepét.
   - id: tools-intro
     type: section
     anchor: tools
@@ -54,7 +54,7 @@ blocks:
       hu: Az eszközök
   - id: tools
     type: cards
-    columns: '3'
+    columns: '2'
     items:
       - icon: code
         link: '@page:openidea'
@@ -76,6 +76,18 @@ blocks:
           de: <p>Eine Oberfläche für die Coding-Agenten auf Ihrem Rechner, mit einem Worktree pro Aufgabe, einem Diff zur Prüfung und Freigaben vom Handy.</p>
           zh: <p>为您电脑上已安装的编程智能体提供统一界面：每个任务一个 worktree，可审阅的 diff，并可在手机上批准操作。</p>
           hu: '<p>Egyetlen felület a számítógépén telepített kódoló ágensekhez: feladatonként saját worktree, ellenőrizhető diff és jóváhagyás a telefonról.</p>'
+      - icon: code
+        link: '@page:factories'
+        title:
+          en: Software factories for TYPO3
+          de: Software Factories für TYPO3
+          zh: TYPO3 软件工厂
+          hu: Szoftvergyárak TYPO3-hoz
+        text:
+          en: <p>Follow a change to a Fluid template from a ticket to a browser test. See where we use Devin and who approves the result.</p>
+          de: <p>Verfolgen Sie eine Änderung am Fluid-Template vom Ticket bis zum Browsertest. Wo setzen wir Devin ein und wer gibt das Ergebnis frei?</p>
+          zh: <p>从工单到浏览器测试，跟踪一次 Fluid 模板变更。看看我们在哪些步骤使用 Devin，以及谁来批准结果。</p>
+          hu: <p>Kövessen egy Fluid-sablonmódosítást a feladattól a böngészőtesztig. Hol használjuk a Devint, és ki hagyja jóvá az eredményt?</p>
       - icon: server
         link: '@page:localmodels'
         title:

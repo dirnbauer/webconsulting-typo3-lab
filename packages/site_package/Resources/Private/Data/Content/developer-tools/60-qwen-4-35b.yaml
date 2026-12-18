@@ -1,8 +1,8 @@
 # Qwen 4 35B (/developer-tools/local-models/qwen-4-35b). WP17, round 2 (design); facts read on 2026-12-05.
-# Same order of parts as the Inkling page: hero, numbers, machines, install, speeds, TYPO3, limits, sources.
 key: qwen
 slug: "/developer-tools/local-models/qwen-4-35b"
 parent: localmodels
+layout: reading
 title: Qwen 4 35B
 nav_title: Qwen 4 35B
 description:
@@ -24,40 +24,23 @@ blocks:
     en: Alibaba’s Qwen team released Qwen4-35B-A3B on 4 December 2026. It has 35 billion parameters, 3 billion active per token, and a one-million-token context. Unsloth sizes its 4-bit build for a 32 GB laptop. By the same arithmetic it fits every machine on our hardware page. The lab ran it on one machine, a 64 GB MacBook Pro.
     de: Das Qwen-Team von Alibaba veröffentlichte Qwen4-35B-A3B am 4. Dezember 2026. Es hat 35 Milliarden Parameter, 3 Milliarden aktiv pro Token und 1 Million Tokens Kontext. Unsloth bemisst den 4-Bit-Build für einen 32-GB-Laptop. Nach derselben Rechnung passt es auf jeden Rechner unserer Hardware-Seite. Das Labor testete es auf einem MacBook Pro mit 64 GB.
     zh: 阿里巴巴 Qwen 团队于 2026 年 12 月 4 日发布 Qwen4-35B-A3B。该模型共 350 亿参数，每个 token 激活 30 亿，上下文达 100 万 token。Unsloth 按 32 GB 笔记本设计其 4 位版本；按同样计算，它适合我们硬件页上的每台机器。本实验室只在一台 64 GB 的 MacBook Pro 上运行过它。
-    hu: "Az Alibaba Qwen-csapata 2026. december 4-én adta ki a Qwen4-35B-A3B modellt. 35 milliárd paraméteres, tokenenként 3 milliárd aktív, egymillió tokenes kontextussal. Az Unsloth a 4 bites buildet 32 GB-os laptophoz méretezi; ugyanezzel a számítással hardveroldalunk minden gépére elfér. A labor egy gépen futtatta: egy 64 GB-os MacBook Prón."
-  link: t3://page?uid=current#install-macos
+    hu: 'Az Alibaba Qwen-csapata 2026. december 4-én adta ki a Qwen4-35B-A3B modellt. 35 milliárd paraméteres, tokenenként 3 milliárd aktív, egymillió tokenes kontextussal. Az Unsloth a 4 bites buildet 32 GB-os laptophoz méretezi; ugyanezzel a számítással hardveroldalunk minden gépére elfér. A labor egy gépen futtatta: egy 64 GB-os MacBook Prón.'
+  link: t3://page?uid=current#intelligence
   link_text:
-    en: Install it
-    de: Installieren
-    zh: 安装
-    hu: Telepítés
-  link2: t3://page?uid=current#machines
+    en: Compare models
+    de: Modelle vergleichen
+    zh: 比较模型
+    hu: Modellek összehasonlítása
+  link2: t3://page?uid=current#run
   link2_text:
-    en: Check your hardware
-    de: Hardware prüfen
-    zh: 检查硬件要求
-    hu: Hardver ellenőrzése
-- id: jump
-  type: callout
-  variant: info
-  html:
-    en: <p><strong>On this page:</strong> <a href="t3://page?uid=current#intelligence">Intelligence Index</a> · <a href="t3://page?uid=current#machines">Can my machine run it?</a> · <a href="t3://page?uid=current#install-macos">macOS</a> · <a href="t3://page?uid=current#install-windows">Windows</a> · <a href="t3://page?uid=current#install-linux">Linux</a> · <a href="t3://page?uid=current#install-spark">One DGX Spark</a> · <a href="t3://page?uid=current#use">Use it</a> · <a href="t3://page?uid=current#speeds">Speeds</a> · <a href="t3://page?uid=current#typo3">On TYPO3 tasks</a> · <a href="t3://page?uid=current#limits">Limits and sources</a></p>
-    de: <p><strong>Auf dieser Seite:</strong> <a href="t3://page?uid=current#intelligence">Intelligence Index</a> · <a href="t3://page?uid=current#machines">Läuft es auf meinem Rechner?</a> · <a href="t3://page?uid=current#install-macos">macOS</a> · <a href="t3://page?uid=current#install-windows">Windows</a> · <a href="t3://page?uid=current#install-linux">Linux</a> · <a href="t3://page?uid=current#install-spark">Ein DGX Spark</a> · <a href="t3://page?uid=current#use">Nutzen</a> · <a href="t3://page?uid=current#speeds">Geschwindigkeiten</a> · <a href="t3://page?uid=current#typo3">Bei TYPO3-Aufgaben</a> · <a href="t3://page?uid=current#limits">Grenzen und Quellen</a></p>
-    zh: <p><strong>本页内容：</strong><a href="t3://page?uid=current#intelligence">Intelligence Index</a> · <a href="t3://page?uid=current#machines">我的机器能运行吗？</a> · <a href="t3://page?uid=current#install-macos">macOS</a> · <a href="t3://page?uid=current#install-windows">Windows</a> · <a href="t3://page?uid=current#install-linux">Linux</a> · <a href="t3://page?uid=current#install-spark">一台 DGX Spark</a> · <a href="t3://page?uid=current#use">使用</a> · <a href="t3://page?uid=current#speeds">速度</a> · <a href="t3://page?uid=current#typo3">TYPO3 任务表现</a> · <a href="t3://page?uid=current#limits">限制与来源</a></p>
-    hu: <p><strong>Ezen az oldalon:</strong> <a href="t3://page?uid=current#intelligence">Intelligence Index</a> · <a href="t3://page?uid=current#machines">Elfut a gépemen?</a> · <a href="t3://page?uid=current#install-macos">macOS</a> · <a href="t3://page?uid=current#install-windows">Windows</a> · <a href="t3://page?uid=current#install-linux">Linux</a> · <a href="t3://page?uid=current#install-spark">Egy DGX Spark</a> · <a href="t3://page?uid=current#use">Használat</a> · <a href="t3://page?uid=current#speeds">Sebességek</a> · <a href="t3://page?uid=current#typo3">TYPO3-feladatokon</a> · <a href="t3://page?uid=current#limits">Korlátok és források</a></p>
-- id: numbers
+    en: API or local?
+    de: API oder Eigenbetrieb?
+    zh: 用 API 还是本地部署？
+    hu: API vagy helyi futtatás?
+# Use a new collection so TYPO3 retires all six child records of the former numbers block.
+- id: primary-numbers
   type: stats
   columns: '3'
-  header:
-    en: The numbers at a glance
-    de: Die Zahlen auf einen Blick
-    zh: 关键数字一览
-    hu: A számok egy pillantással
-  text:
-    en: Each figure names its source; all were read on 5 December 2026 and checked again on 6 December.
-    de: Jede Zahl nennt ihre Quelle; alle wurden am 5. Dezember 2026 gelesen und am 6. Dezember erneut geprüft.
-    zh: 每个数字都注明了来源，均于 2026 年 12 月 5 日查阅，并于 12 月 6 日再次核对。
-    hu: Minden szám megnevezi a forrását; mindegyiket 2026. december 5-én olvastuk, és december 6-án újra ellenőriztük.
   items:
   - value:
       en: 35 billion
@@ -100,10 +83,99 @@ blocks:
       zh: Ollama 下载大小
       hu: Letöltés Ollamával
     text:
-      en: "On a Mac with an M chip, Ollama’s MLX build (nvfp4): 35,892,108,534 bytes in the lab on 5 December 2026. Ollama’s GGUF build q4_K_M is 37.0 GB; Ollama picks the build for your system. In memory the Mac build held 24.8 to 25.8 GB at a 16,384-token context."
-      de: "Auf einem Mac mit M-Chip Ollamas MLX-Build (nvfp4): 35.892.108.534 Bytes im Labor am 5. Dezember 2026. Ollamas GGUF-Build q4_K_M hat 37,0 GB; Ollama wählt den Build für Ihr System. Im Speicher belegte der Mac-Build 24,8 bis 25,8 GB bei einem Kontext von 16.384 Tokens."
-      zh: "在配备 M 芯片的 Mac 上为 Ollama 的 MLX 版本（nvfp4）：本实验室于 2026 年 12 月 5 日测得 35,892,108,534 字节。Ollama 的 GGUF 版本 q4_K_M 为 37.0 GB；Ollama 会为您的系统选择版本。在 16,384 token 的上下文下，Mac 版本在内存中占用 24.8 至 25.8 GB。"
-      hu: "M chipes Macen az Ollama MLX-buildje (nvfp4): 35 892 108 534 bájt a laborban, 2026. december 5-én. Az Ollama GGUF-buildje, a q4_K_M 37,0 GB; az Ollama a rendszeréhez választja a buildet. A memóriában a Mac-build 24,8–25,8 GB-ot foglalt 16 384 tokenes kontextusnál."
+      en: 'On a Mac with an M chip, Ollama’s MLX build (nvfp4): 35,892,108,534 bytes in the lab on 5 December 2026. Ollama’s GGUF build q4_K_M is 37.0 GB; Ollama picks the build for your system. In memory the Mac build held 24.8 to 25.8 GB at a 16,384-token context.'
+      de: 'Auf einem Mac mit M-Chip Ollamas MLX-Build (nvfp4): 35.892.108.534 Bytes im Labor am 5. Dezember 2026. Ollamas GGUF-Build q4_K_M hat 37,0 GB; Ollama wählt den Build für Ihr System. Im Speicher belegte der Mac-Build 24,8 bis 25,8 GB bei einem Kontext von 16.384 Tokens.'
+      zh: 在配备 M 芯片的 Mac 上为 Ollama 的 MLX 版本（nvfp4）：本实验室于 2026 年 12 月 5 日测得 35,892,108,534 字节。Ollama 的 GGUF 版本 q4_K_M 为 37.0 GB；Ollama 会为您的系统选择版本。在 16,384 token 的上下文下，Mac 版本在内存中占用 24.8 至 25.8 GB。
+      hu: 'M chipes Macen az Ollama MLX-buildje (nvfp4): 35 892 108 534 bájt a laborban, 2026. december 5-én. Az Ollama GGUF-buildje, a q4_K_M 37,0 GB; az Ollama a rendszeréhez választja a buildet. A memóriában a Mac-build 24,8–25,8 GB-ot foglalt 16 384 tokenes kontextusnál.'
+- id: intelligence
+  type: benchmarks
+  header: Artificial Analysis Intelligence Index
+  anchor: intelligence
+- id: run
+  type: section
+  anchor: run
+  header:
+    en: Try Qwen 4 35B on a TYPO3 task
+    de: Qwen 4 35B an einer TYPO3-Aufgabe testen
+    zh: 用 TYPO3 任务测试 Qwen 4 35B
+    hu: A Qwen 4 35B kipróbálása egy TYPO3-feladaton
+  text:
+    en: Use Ollama to ask for a field with two options. The short task makes it easy to check whether the generated TCA matches TYPO3 14.
+    de: Lassen Sie sich mit Ollama ein Feld mit zwei Optionen anlegen. An diesem kleinen Beispiel lässt sich prüfen, ob die vorgeschlagene TCA-Konfiguration zu TYPO3 14 passt.
+    zh: 通过 Ollama 请求一个含两个选项的字段。这个小示例便于核对生成的 TCA 是否符合 TYPO3 14。
+    hu: Kérjen az Ollamában egy két lehetőséget kínáló mezőt. Az apró feladaton jól ellenőrizhető, hogy a javasolt TCA megfelel-e a TYPO3 14-nek.
+- id: api
+  type: code
+  language: Bash
+  header:
+    en: First request via Ollama
+    de: Erste Anfrage über Ollama
+    zh: 通过 Ollama 发出首次请求
+    hu: Első kérés az Ollamával
+  code: 'ollama run qwen4 "Write a TYPO3 14 TCA column of type select with renderType selectSingle and two items, Draft and Ready."
+
+    '
+- id: check
+  type: text
+  space: joined
+  html:
+    en: <p>Check that both items have a <code>label</code> and a distinct <code>value</code>. In a test installation, select Ready, save and reopen the record. Is the same item still selected?</p>
+    de: <p>Prüfen Sie, ob beide Einträge ein <code>label</code> und unterschiedliche <code>value</code>-Werte haben. Wählen Sie in einer Testinstallation „Ready“, speichern Sie und öffnen Sie den Datensatz erneut. Bleibt die Auswahl erhalten?</p>
+    zh: <p>检查两个选项是否都有 <code>label</code> 和不同的 <code>value</code>。在测试环境选择 Ready，保存并重新打开记录。选项是否保留？</p>
+    hu: <p>Ellenőrizze, hogy mindkét elemnek van-e <code>label</code> mezője és eltérő <code>value</code> értéke. Tesztkörnyezetben válassza a Ready lehetőséget, majd mentse és nyissa meg újra a rekordot. Megmaradt a választás?</p>
+- id: cost
+  type: text
+  header:
+    en: What does a local request cost?
+    de: Was kostet eine lokale Anfrage?
+    zh: 本地请求的成本是多少？
+    hu: Mennyibe kerül egy helyi kérés?
+  html:
+    en: <p>For a local run, multiply power consumption in kWh by your electricity rate. Add the hardware cost for the same period and divide by the number of correct results. The chart above shows the cost of the benchmark tasks.</p>
+    de: <p>Multiplizieren Sie den Verbrauch in kWh mit Ihrem Strompreis. Addieren Sie die anteiligen Hardwarekosten und teilen Sie die Summe durch die Zahl der richtigen Ergebnisse. Das Diagramm oben zeigt die Kosten der Benchmark-Aufgaben.</p>
+    zh: <p>将耗电量（千瓦时）乘以电价，加上同期硬件分摊成本，再除以正确结果数。上方图表展示基准任务的成本。</p>
+    hu: <p>A kWh-ban mért fogyasztást szorozza meg az áram árával. Adja hozzá az adott időszakra eső hardverköltséget, majd ossza el a helyes válaszok számával. A fenti ábra a mérési feladatok költségét mutatja.</p>
+- id: local
+  type: text
+  header:
+    en: Run Qwen 4 35B on your own hardware
+    de: Qwen 4 35B auf eigener Hardware betreiben
+    zh: 在本地硬件上运行 Qwen 4 35B
+    hu: A Qwen 4 35B futtatása saját hardveren
+  html:
+    en: <p>On a 32 GB machine start with a 4-bit variant and a short context. The 35.9 GB MLX build needs a larger memory budget. Check the memory table before downloading.</p>
+    de: <p>Beginnen Sie auf einem Rechner mit 32 GB mit einer 4-Bit-Variante und kurzem Kontext. Der MLX-Build mit 35,9 GB braucht mehr Speicher. Prüfen Sie vor dem Download die Speichertabelle.</p>
+    zh: <p>32 GB 设备可先用 4 位量化版本和较短的上下文。35.9 GB 的 MLX 版本需要更多内存。下载前请查看内存表。</p>
+    hu: <p>32 GB-os gépen kezdje 4 bites változattal és rövid kontextussal. A 35,9 GB-os MLX-változat több memóriát igényel. Letöltés előtt nézze meg a memóriatáblázatot.</p>
+  link: t3://page?uid=current#machines
+  link_text:
+    en: Compare hardware
+    de: Hardware vergleichen
+    zh: 硬件对比
+    hu: Hardver összehasonlítása
+- id: licence
+  type: callout
+  variant: info
+  header: Apache 2.0
+  html:
+    en: <p>The weights use the Apache 2.0 licence. You may use, change and redistribute the model, including commercially. Keep the licence, copyright notices and any NOTICE file, and mark changed files. It grants no right to the maker’s trademarks beyond naming where the work comes from, and it comes without warranty. The memory diagram is our own drawing; the page names Qwen in text.</p>
+    de: <p>Die Gewichte stehen unter der Apache-2.0-Lizenz. Sie dürfen das Modell nutzen, ändern und weitergeben, auch kommerziell. Behalten Sie Lizenz, Urheberhinweise sowie eine etwaige NOTICE-Datei und kennzeichnen Sie geänderte Dateien. Sie gibt kein Recht an den Marken des Herstellers über die Nennung der Herkunft hinaus und kommt ohne Gewährleistung. Das Speicherdiagramm ist unsere eigene Zeichnung; die Seite nennt Qwen im Text.</p>
+    zh: <p>权重采用 Apache 2.0 许可证。它允许使用、修改和再分发模型，包括商业用途，前提是保留许可证、版权和署名声明以及任何 NOTICE 文件，并标明您修改过的文件。它不授予除说明作品来源以外的任何商标权利，且不提供担保。内存示意图是我们自己绘制的；本页以文字提及 Qwen。</p>
+    hu: <p>A súlyok az Apache 2.0 licenc alá tartoznak. Ez megengedi a modell használatát, módosítását és továbbadását, üzleti célra is. Ehhez tartsa meg a licencet, a szerzői jogi és forrásmegjelölő közleményeket és az esetleges NOTICE-fájlt, és jelölje meg a módosított fájlokat. A gyártó védjegyeihez a származás megnevezésén túl nem ad jogot, és garancia nélkül érkezik. A memóriaábra saját rajzunk; az oldal a Qwent szövegben nevezi meg.</p>
+- id: extra-numbers
+  type: stats
+  columns: '3'
+  header:
+    en: The numbers at a glance
+    de: Die Zahlen auf einen Blick
+    zh: 关键数字一览
+    hu: A számok egy pillantással
+  text:
+    en: Each figure names its source; all were read on 5 December 2026 and checked again on 6 December.
+    de: Jede Zahl nennt ihre Quelle; alle wurden am 5. Dezember 2026 gelesen und am 6. Dezember erneut geprüft.
+    zh: 每个数字都注明了来源，均于 2026 年 12 月 5 日查阅，并于 12 月 6 日再次核对。
+    hu: Minden szám megnevezi a forrását; mindegyiket 2026. december 5-én olvastuk, és december 6-án újra ellenőriztük.
+  items:
   - value:
       en: 36.2 GB
       de: 36,2 GB
@@ -145,10 +217,14 @@ blocks:
       de: Repository auf Hugging Face am 3. Dezember 2026 angelegt; Qwen kündigte die Veröffentlichung am 4. Dezember an.
       zh: Hugging Face 仓库创建于 2026 年 12 月 3 日；Qwen 于 12 月 4 日宣布发布。
       hu: A tárolót 2026. december 3-án hozták létre a Hugging Face-en; a Qwen december 4-én jelentette be a megjelenést.
-- id: intelligence
-  type: benchmarks
-  header: Artificial Analysis Intelligence Index
-  anchor: intelligence
+- id: jump
+  type: callout
+  variant: info
+  html:
+    en: <p><strong>On this page:</strong> <a href="t3://page?uid=current#intelligence">Intelligence Index</a> · <a href="t3://page?uid=current#machines">Can my machine run it?</a> · <a href="t3://page?uid=current#install-macos">macOS</a> · <a href="t3://page?uid=current#install-windows">Windows</a> · <a href="t3://page?uid=current#install-linux">Linux</a> · <a href="t3://page?uid=current#install-spark">One DGX Spark</a> · <a href="t3://page?uid=current#use">Use it</a> · <a href="t3://page?uid=current#speeds">Speeds</a> · <a href="t3://page?uid=current#typo3">On TYPO3 tasks</a> · <a href="t3://page?uid=current#limits">Limits and sources</a></p>
+    de: <p><strong>Auf dieser Seite:</strong> <a href="t3://page?uid=current#intelligence">Intelligence Index</a> · <a href="t3://page?uid=current#machines">Läuft es auf meinem Rechner?</a> · <a href="t3://page?uid=current#install-macos">macOS</a> · <a href="t3://page?uid=current#install-windows">Windows</a> · <a href="t3://page?uid=current#install-linux">Linux</a> · <a href="t3://page?uid=current#install-spark">Ein DGX Spark</a> · <a href="t3://page?uid=current#use">Nutzen</a> · <a href="t3://page?uid=current#speeds">Geschwindigkeiten</a> · <a href="t3://page?uid=current#typo3">Bei TYPO3-Aufgaben</a> · <a href="t3://page?uid=current#limits">Grenzen und Quellen</a></p>
+    zh: <p><strong>本页内容：</strong><a href="t3://page?uid=current#intelligence">Intelligence Index</a> · <a href="t3://page?uid=current#machines">我的机器能运行吗？</a> · <a href="t3://page?uid=current#install-macos">macOS</a> · <a href="t3://page?uid=current#install-windows">Windows</a> · <a href="t3://page?uid=current#install-linux">Linux</a> · <a href="t3://page?uid=current#install-spark">一台 DGX Spark</a> · <a href="t3://page?uid=current#use">使用</a> · <a href="t3://page?uid=current#speeds">速度</a> · <a href="t3://page?uid=current#typo3">TYPO3 任务表现</a> · <a href="t3://page?uid=current#limits">限制与来源</a></p>
+    hu: <p><strong>Ezen az oldalon:</strong> <a href="t3://page?uid=current#intelligence">Intelligence Index</a> · <a href="t3://page?uid=current#machines">Elfut a gépemen?</a> · <a href="t3://page?uid=current#install-macos">macOS</a> · <a href="t3://page?uid=current#install-windows">Windows</a> · <a href="t3://page?uid=current#install-linux">Linux</a> · <a href="t3://page?uid=current#install-spark">Egy DGX Spark</a> · <a href="t3://page?uid=current#use">Használat</a> · <a href="t3://page?uid=current#speeds">Sebességek</a> · <a href="t3://page?uid=current#typo3">TYPO3-feladatokon</a> · <a href="t3://page?uid=current#limits">Korlátok és források</a></p>
 - id: machines-intro
   type: section
   anchor: machines
@@ -1339,19 +1415,6 @@ blocks:
     de: "<p><strong>Was Sie bedenken sollten.</strong></p><ul><li><strong>Ein neues Modell:</strong> veröffentlicht am 4. Dezember 2026; die Laufzeiten bauen die Unterstützung noch aus, und Anleitungen ändern sich von Version zu Version.</li><li><strong>Tokenizer:</strong> Die Model Card empfiehlt Qwens eigenen Tokenizer mit trust_remote_code. Die Jinja-Chat-Vorlage liegt nur zur Kompatibilität bei und kann andere Token-IDs erzeugen.</li><li><strong>MLX:</strong> Unsloths MLX-Build ist nur für Text, und sein Beispiel braucht ein Patch-Modul (mlx_qwen4_moe), bevor mlx-lm ihn lädt.</li><li><strong>Lange Agentenaufgaben</strong> brauchen großzügige Ausgabegrenzen: In unserem Test endeten 7 von 30 Läufen bei 12.000 Tokens. Das Modell hatte 11 dieser 30 Läufe richtig, prüfen Sie also, was es schreibt.</li></ul>"
     zh: "<p><strong>需要注意的事项。</strong></p><ul><li><strong>新模型：</strong>2026 年 12 月 4 日发布；各运行环境仍在完善支持，操作说明会随版本变化。</li><li><strong>分词器：</strong>模型卡推荐使用 Qwen 自己的分词器实现，需要 trust_remote_code；附带的 Jinja 聊天模板仅为兼容而提供，可能产生不同的 token ID。</li><li><strong>MLX：</strong>Unsloth 的 MLX 版本只支持文本，其示例需要先加载补丁模块（mlx_qwen4_moe），mlx-lm 才能载入。</li><li><strong>长时间的智能体任务</strong>需要充足的输出上限：在我们的测试中，30 次运行有 7 次停在 12,000 token。模型在这 30 次运行中答对 11 次，因此请核对它写出的内容。</li></ul>"
     hu: "<p><strong>Amit érdemes szem előtt tartani.</strong></p><ul><li><strong>Új modell:</strong> 2026. december 4-én jelent meg; a futtatókörnyezetek még bővítik a támogatást, és az útmutatók verzióról verzióra változnak.</li><li><strong>Tokenizáló:</strong> a modellkártya a Qwen saját tokenizáló-implementációját javasolja, amelyhez trust_remote_code kell. A Jinja csevegősablon csak a kompatibilitás miatt van mellékelve, és más token-azonosítókat adhat.</li><li><strong>MLX:</strong> az Unsloth MLX-buildje csak szöveges, és a példájához egy javítómodul (mlx_qwen4_moe) kell, mielőtt az mlx-lm betölti.</li><li><strong>Hosszú ágensfeladatokhoz</strong> bőséges kimeneti korlát kell: tesztünkben 30 futtatásból 7 a 12 000 tokennél ért véget. A modell e 30 futtatásból 11-et oldott meg helyesen, ezért ellenőrizze, amit ír.</li></ul>"
-- id: licence
-  type: text
-  header:
-    en: Licence
-    de: Lizenz
-    zh: 许可
-    hu: Licenc
-  html:
-    en: "<p>The weights use the Apache 2.0 licence. You may use, change and redistribute the model, including commercially. Keep the licence, copyright notices and any NOTICE file, and mark changed files. It grants no right to the maker’s trademarks beyond naming where the work comes from, and it comes without warranty. The memory diagram is our own drawing; the page names Qwen in text.</p>"
-    de: "<p>Die Gewichte stehen unter der Apache-2.0-Lizenz. Sie dürfen das Modell nutzen, ändern und weitergeben, auch kommerziell. Behalten Sie Lizenz, Urheberhinweise sowie eine etwaige NOTICE-Datei und kennzeichnen Sie geänderte Dateien. Sie gibt kein Recht an den Marken des Herstellers über die Nennung der Herkunft hinaus und kommt ohne Gewährleistung. Das Speicherdiagramm ist unsere eigene Zeichnung; die Seite nennt Qwen im Text.</p>"
-    zh: "<p>权重采用 Apache 2.0 许可证。它允许使用、修改和再分发模型，包括商业用途，前提是保留许可证、版权和署名声明以及任何 NOTICE 文件，并标明您修改过的文件。它不授予除说明作品来源以外的任何商标权利，且不提供担保。内存示意图是我们自己绘制的；本页以文字提及 Qwen。</p>"
-    hu: "<p>A súlyok az Apache 2.0 licenc alá tartoznak. Ez megengedi a modell használatát, módosítását és továbbadását, üzleti célra is. Ehhez tartsa meg a licencet, a szerzői jogi és forrásmegjelölő közleményeket és az esetleges NOTICE-fájlt, és jelölje meg a módosított fájlokat. A gyártó védjegyeihez a származás megnevezésén túl nem ad jogot, és garancia nélkül érkezik. A memóriaábra saját rajzunk; az oldal a Qwent szövegben nevezi meg.</p>"
-  space: joined
 - id: sources
   type: sources
   items:
@@ -1546,4 +1609,3 @@ blocks:
   collapsed: true
   anchor: sources
   space: joined
-layout: reading

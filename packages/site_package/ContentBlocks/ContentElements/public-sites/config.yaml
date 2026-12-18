@@ -1,0 +1,13 @@
+name: site-package/public-sites
+typeName: sitepackage_publicsites
+title: 'Public websites'
+description: 'Search the directory of Austrian public websites and display their profiles.'
+group: data
+prefixFields: false
+basics:
+  - Desiderio/Appearance
+  - TYPO3/Links
+  - TYPO3/Categories
+fields:
+  - identifier: header
+    useExistingField: true

@@ -16,6 +16,7 @@ use Symfony\Component\Console\Input\InputOption;
 use Symfony\Component\Console\Output\OutputInterface;
 use Symfony\Component\Console\Style\SymfonyStyle;
 use TYPO3\CMS\Core\Utility\GeneralUtility;
+use Webconsulting\SitePackage\PublicSites\Indexer;
 
 /**
  * Starts a full re-index of the Solr sites.
@@ -44,6 +45,11 @@ use TYPO3\CMS\Core\Utility\GeneralUtility;
 )]
 final class SolrReindexCommand extends Command
 {
+    public function __construct(private readonly Indexer $directory)
+    {
+        parent::__construct();
+    }
+
     protected function configure(): void
     {
         $this->addOption('site', null, InputOption::VALUE_REQUIRED, 'Only these site root page uids, comma-separated');
@@ -95,6 +101,14 @@ final class SolrReindexCommand extends Command
                 $connection->getWriteService()->deleteByQuery($deleteQuery);
                 if ($configuration->getEnableCommits()) {
                     $connection->getWriteService()->commit(false, false);
+                }
+            }
+
+            // Directory profiles are bulk-indexed, outside the page queue.
+            if ($site->getSiteIdentifier() === 'desiderio') {
+                $indexed = $this->directory->refresh($site, skipMissingPage: true);
+                if ($indexed !== []) {
+                    $io->writeln('  Austrian website profiles: ' . json_encode($indexed, JSON_THROW_ON_ERROR));
                 }
             }
 

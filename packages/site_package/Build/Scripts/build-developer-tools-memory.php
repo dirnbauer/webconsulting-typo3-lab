@@ -27,11 +27,12 @@ require $root . '/vendor/autoload.php';
 
 $check = in_array('--check', $_SERVER['argv'] ?? [], true);
 $openings = in_array('--openings', $_SERVER['argv'] ?? [], true);
+$practice = in_array('--practice', $_SERVER['argv'] ?? [], true);
 $hosting = in_array('--hosting', $_SERVER['argv'] ?? [], true);
 $debugging = in_array('--debugging', $_SERVER['argv'] ?? [], true);
 $styleguide = in_array('--styleguide', $_SERVER['argv'] ?? [], true);
 $predictions = in_array('--predictions', $_SERVER['argv'] ?? [], true);
-if ((int)$openings + (int)$debugging + (int)$hosting + (int)$predictions + (int)$styleguide > 1) {
+if ((int)$openings + (int)$debugging + (int)$practice + (int)$hosting + (int)$predictions + (int)$styleguide > 1) {
     throw new InvalidArgumentException('Select one resource at a time.');
 }
 [$section, $slug, $name] = match (true) {
@@ -39,6 +40,7 @@ if ((int)$openings + (int)$debugging + (int)$hosting + (int)$predictions + (int)
     $styleguide => [DeveloperToolsPayload::styleguide(), DeveloperToolsPayload::STYLEGUIDE_SLUG, 'styleguide'],
     $predictions => [DeveloperToolsPayload::predictions(), DeveloperToolsPayload::PREDICTIONS_SLUG, 'predictions'],
     $debugging => [DeveloperToolsPayload::debugging(), DeveloperToolsPayload::DEBUGGING_SLUG, 'debugging'],
+    $practice => [DeveloperToolsPayload::practice(), '/resources', 'practice'],
     $hosting => [DeveloperToolsPayload::hosting(), DeveloperToolsPayload::HOSTING_SLUG, 'hosting'],
     default => [DeveloperToolsPayload::fromDirectory(), DeveloperToolsPayload::SECTION_SLUG, 'developer-tools'],
 };

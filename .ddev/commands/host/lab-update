@@ -78,10 +78,6 @@ ddev exec "${reseed[@]}" vendor/bin/typo3 sitepackage:seed-utility-translations 
 # again, together with the forms, decisions and conditions it lists.
 echo "==> Refreshing the Jev Powermail examples"
 ddev exec "${reseed[@]}" vendor/bin/typo3 webcon-jev:examples:seed --no-interaction
-# The styleguide seed deletes every Desiderio element on its pages, the
-# overview films and their transcripts too.
-echo "==> Putting the overview films back on their pages"
-ddev exec "${reseed[@]}" vendor/bin/typo3 sitepackage:films:seed --no-interaction
 # It also rebuilds the breadcrumb demo and the RTE regression page with the
 # core Text element. They are Desiderio pages, so the HTML moves into Split
 # Text & Media before the translations are made.
@@ -93,6 +89,11 @@ ddev exec "${reseed[@]}" vendor/bin/typo3 sitepackage:classic-text:convert --no-
 # runs before the translation step, which translates it with the rest.
 echo "==> Developer tools section"
 ddev exec "${reseed[@]}" vendor/bin/typo3 sitepackage:seed-developer-tools --no-interaction
+ddev exec "${reseed[@]}" vendor/bin/typo3 sitepackage:seed-developer-tools --practice --no-interaction
+# The styleguide seed deletes every Desiderio element on its pages, the
+# overview films and their transcripts too.
+echo "==> Putting the overview films back on their pages"
+ddev exec "${reseed[@]}" vendor/bin/typo3 sitepackage:films:seed --no-interaction
 # The lab home links to both pages by slug. Restore them before applying
 # the lab copy to the freshly seeded Desiderio elements.
 echo "==> Powermail Studio, hosting guide and lab highlights"

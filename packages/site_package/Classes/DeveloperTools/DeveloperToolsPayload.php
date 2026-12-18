@@ -22,7 +22,7 @@ use Webconsulting\SitePackage\Translation\TranslationMemory;
  * - the order of the elements on each page and of the pages below the section,
  * - the translation memory fragments `<lang>.d/developer-tools.json`.
  *
- * Block types: hero, section, text, video, xpost, benchmarks, code, table, cards,
+ * Block types: hero, section, text, video, xpost, benchmarks, directory, workflow, code, table, cards,
  * steps, stats, accordion, callout, highlight, sources. See the YAML files for their fields.
  *
  * How a block sits: a block directly after a section heading is joined to it
@@ -122,6 +122,11 @@ final class DeveloperToolsPayload
     public static function debugging(): self
     {
         return self::fromDirectory(dirname(self::directory()) . '/debugging');
+    }
+
+    public static function practice(): self
+    {
+        return self::fromDirectory(dirname(self::directory()) . '/practice');
     }
 
     public static function hosting(): self
@@ -227,7 +232,7 @@ final class DeveloperToolsPayload
                 }
                 $ids[$id] = true;
                 $hero += ($block['type'] ?? '') === 'hero' ? 1 : 0;
-                if (!in_array($block['type'] ?? '', ['hero', 'section', 'text', 'video', 'xpost', 'benchmarks', 'code', 'table', 'cards', 'steps', 'stats', 'accordion', 'callout', 'highlight', 'sources'], true)) {
+                if (!in_array($block['type'] ?? '', ['hero', 'section', 'text', 'video', 'xpost', 'benchmarks', 'directory', 'workflow', 'code', 'table', 'cards', 'steps', 'stats', 'accordion', 'callout', 'highlight', 'sources'], true)) {
                     $problems[] = sprintf('%s:%s: unknown block type "%s".', $key, $id, (string)($block['type'] ?? ''));
                 }
                 if (($block['type'] ?? '') === 'steps' && count($block['items'] ?? []) < 2) {
@@ -245,7 +250,11 @@ final class DeveloperToolsPayload
                     }
                 }
             }
-            if ($hero !== 1 || ($page['blocks'][0]['type'] ?? '') !== 'hero') {
+            if ($key === 'resources' && $parent === 'root' && $sectionSlug === '/resources') {
+                if ($hero !== 0) {
+                    $problems[] = 'The existing resource hub already has a hero.';
+                }
+            } elseif ($hero !== 1 || ($page['blocks'][0]['type'] ?? '') !== 'hero') {
                 $problems[] = sprintf('%s: the first block, and only that one, must be the hero.', $key);
             }
             foreach ($this->translatable($page) as $value) {
@@ -274,7 +283,12 @@ final class DeveloperToolsPayload
         foreach ($this->pages as $page) {
             $key = (string)$page['key'];
             $parent = (string)$page['parent'];
-            $pid = $parent === 'root' ? $root : '@' . self::pageKey($parent);
+            // The Resources landing page is owned by Desiderio. Only add the
+            // marked cards there, never replace its title, layout or intro.
+            if ($key === 'resources') {
+                continue;
+            }
+            $pid = in_array($parent, ['root', 'resources'], true) ? $root : '@' . self::pageKey($parent);
             $records[] = [
                 'table' => 'pages',
                 'action' => 'create',
@@ -303,6 +317,9 @@ final class DeveloperToolsPayload
                 $block['_after'] = $previous;
                 $previous = (string)($block['type'] ?? '');
                 foreach ($this->blockRecords($key, $block) as $record) {
+                    if ($key === 'resources') {
+                        $record['pid'] = $record['match']['pid'] = $root;
+                    }
                     if ($resolvePage !== null && isset($record['set']['content'])) {
                         $record['set']['content'] = preg_replace_callback(
                             '~t3://page\?uid=@(/[a-z0-9/-]+)~',
@@ -665,6 +682,12 @@ final class DeveloperToolsPayload
                 break;
             case 'video':
                 $set += ['CType' => 'desiderio_featurevideo', 'header' => $text('header'), 'video_url' => $block['url']];
+                break;
+            case 'directory':
+                $set += ['CType' => 'sitepackage_publicsites', 'header' => $text('header')];
+                break;
+            case 'workflow':
+                $set += ['CType' => 'sitepackage_upgradeworkflow', 'header' => $text('header'), 'subheader' => $text('link_text'), 'bodytext' => $text('text')];
                 break;
             case 'benchmarks':
                 $set += ['CType' => 'sitepackage_modelbenchmarks', 'header' => $text('header')];

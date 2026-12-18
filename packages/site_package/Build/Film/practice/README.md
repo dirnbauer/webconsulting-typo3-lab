@@ -1,0 +1,24 @@
+# Practice and developer tools films
+
+From the TYPO3 Lab checkout, with Python 3, Pillow, PyYAML, ffmpeg and ffprobe
+installed, run:
+
+```sh
+python3 packages/site_package/Build/Film/practice/build.py --heroes-only
+python3 packages/site_package/Build/Film/practice/build.py
+```
+
+The full build uses macOS Arial and the Samantha voice. Keep the `combsol` checkout alongside the Lab checkout.
+The Combustion Solutions scenes use the original burner animation and a still
+from that animation. Other footage is rendered from the included public
+screenshots and diagrams with English narration.
+
+The two PNG files are captures of the public
+[Saferinternet.at homepage](https://www.saferinternet.at/) and
+[Gütezeichen Österreich homepage](https://www.guetezeichen.at/). They are kept as
+inputs so rebuilds use the same views even as the websites change. The Austria
+outline comes from [world.geo.json](https://github.com/johan/world.geo.json/blob/master/countries/AUT.geo.json).
+
+The build reads the page slugs and localized copy from the content YAMLs and
+writes WebP heroes, content-hashed film assets, manifests and translation
+fragments. `scenes.txt` contains the scene labels, narration and caption copy.
