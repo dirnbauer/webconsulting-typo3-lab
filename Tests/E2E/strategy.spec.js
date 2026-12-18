@@ -1,0 +1,53 @@
+import { expect, test } from "@playwright/test";
+
+const headings = {
+  en: "Our strategy in 10 points",
+  de: "Unsere Strategie in 10 Punkten",
+  zh: "我们的 10 条策略",
+  hu: "Stratégiánk 10 pontban",
+};
+
+for (const [language, heading] of Object.entries(headings)) {
+  const prefix = language === "en" ? "" : `/${language}`;
+  test(`TYPO3 v14 strategy in ${language} shows the decisions, evidence and recovery steps`, async ({ page }) => {
+    const response = await page.goto(`${prefix}/typo3-v14-strategy/`, { waitUntil: "domcontentloaded" });
+    expect(response.status()).toBe(200);
+    const main = page.getByRole("main");
+    const rules = main.locator(".feature-numbered");
+    await main.locator('.hero-stats a[href$="#top-10"]').click();
+    await expect(page).toHaveURL(`${prefix}/typo3-v14-strategy/#top-10`);
+    await expect(rules.getByRole("heading", { name: heading, exact: true })).toBeInViewport();
+    await expect(rules.locator("ol > li h3")).toHaveCount(10);
+    await expect(rules.locator("ol > li p")).toHaveCount(10);
+    await expect(rules.locator("ol > li a")).toHaveCount(10);
+    const examples = rules.locator('a[href^="#"]');
+    await expect(examples).toHaveCount(7);
+    for (const id of await examples.evaluateAll(links => links.map(link => link.hash))) {
+      await expect(main.locator(id)).toHaveCount(1);
+    }
+    await rules.locator('a[href="#durable-bots"]').click();
+    await expect(main.locator(".feature-timeline h2")).toBeInViewport();
+    await expect(main.locator(".feature-timeline li")).toHaveCount(4);
+    await expect(main.locator("table tbody tr")).toHaveCount(10);
+    await expect(main.locator("table tbody td")).toHaveCount(20);
+    await expect(main.locator("video")).toHaveCount(1);
+    await expect(main.locator("video track[default]")).toHaveAttribute("srclang", language);
+    const sections = await main.locator(".feature-numbered ol, .comparison-table-section table, .feature-video video").evaluateAll(
+      nodes => nodes.map(node => node.tagName),
+    );
+    expect(sections).toEqual(["OL", "TABLE", "VIDEO"]);
+
+    // Re-seeding just this page must still find the callback form under Resources.
+    const callbacks = main.locator('a[href*="/desiderio-powermail/callback"]');
+    await expect(callbacks).toHaveCount(1);
+    expect(await callbacks.first().getAttribute("href")).toMatch(new RegExp(`^${prefix}/`));
+    await expect(main.locator('a[href*="/blog/ki-workshop"]')).toHaveCount(1);
+    await expect(main.locator('a[href*="/knowledge-base/"], a[href*="/wissensbasis/"]')).toHaveCount(3);
+
+    const cases = main.locator(".faq details");
+    await expect(cases.locator('a[href^="https://www.reddit.com/r/"]')).toHaveCount(5);
+    await cases.first().locator("summary").press("Enter");
+    await expect(cases.first().getByRole("link")).toBeVisible();
+    expect(await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)).toBeLessThanOrEqual(1);
+  });
+}
