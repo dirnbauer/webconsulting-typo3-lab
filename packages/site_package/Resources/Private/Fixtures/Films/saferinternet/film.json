@@ -1,42 +1,71 @@
 {
   "id": "saferinternet",
   "slug": "/resources/typo3-14-in-practice/saferinternet",
-  "title": "Saferinternet.at",
-  "header": "Saferinternet.at",
-  "description": "<p>Saferinternet.at moved from TYPO3 12 to 14.3. Familiar routes stayed recognisable while search, materials and navigation got easier to use.</p>",
-  "alt": "Homepage screenshot",
-  "mp4": "saferinternet-c507977b4578.mp4",
-  "poster": "saferinternet-2c157f9f5d3c.webp",
-  "vtt": "saferinternet-f19527cfe085.en.vtt",
-  "captionTracks": {
-    "en": "saferinternet-f19527cfe085.en.vtt",
-    "de": "saferinternet-0c949675bee9.de.vtt",
-    "zh": "saferinternet-5674a5e50795.zh.vtt",
-    "hu": "saferinternet-25910225d76f.hu.vtt"
-  },
-  "sound": true,
-  "width": 1440,
-  "height": 810,
+  "placements": [
+    {
+      "slug": "/resources/typo3-14-in-practice/saferinternet"
+    }
+  ],
+  "title": "A password game for the classroom",
+  "header": "A password game for the classroom",
+  "description": "<p>Follow a teacher from a search for “Passwort” to a game about keys and passwords. The age filter narrows the results to two activities.</p>",
+  "mp4": "saferinternet-659fdf15.mp4",
+  "poster": "saferinternet-poster-659fdf15.webp",
+  "vtt": "saferinternet-659fdf15.en.vtt",
+  "duration": 36.161,
+  "width": 1920,
+  "height": 1080,
   "fps": 30,
-  "duration": 19.913107,
+  "sound": true,
+  "alt": "Finding a kindergarten activity and downloading the handbook on Saferinternet.at",
   "transcript": [
     {
       "at": "0:00",
-      "text": "Start where visitors already do: with the audience navigation or a search for a teaching resource."
+      "text": "How do you explain passwords to a five-year-old?"
     },
     {
-      "at": "0:06",
-      "text": "Behind the homepage, Site Sets replace legacy template records and Content Blocks take over from Mask."
+      "at": "0:05",
+      "text": "Open the schools menu on Saferinternet.at to find teaching ideas."
     },
     {
-      "at": "0:13",
-      "text": "Before publishing, try a Solr search and submit a Powermail form in the upgraded environment."
+      "at": "0:10",
+      "text": "A search for the German word for password finds three activities."
+    },
+    {
+      "at": "0:15",
+      "text": "Select kindergarten and the list narrows to two."
+    },
+    {
+      "at": "0:18",
+      "text": "The first activity needs a floor plan and some coloured pens."
+    },
+    {
+      "at": "0:23",
+      "text": "Children mark keys in green and places that need a password in red."
+    },
+    {
+      "at": "0:28",
+      "text": "Teachers can also download the full handbook from the same page."
+    },
+    {
+      "at": "0:32",
+      "text": "Try the search on Saferinternet.at."
     }
   ],
   "captions": {
     "language": "en",
     "label": "English",
     "burnedIn": false,
+    "cueLines": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
     "languages": [
       "en",
       "de",
@@ -44,16 +73,23 @@
       "hu"
     ]
   },
-  "generator": "packages/site_package/Build/Film/practice/build.py",
   "bytes": {
-    "mp4": 3701036,
-    "poster": 86770,
-    "vtt": 396,
+    "mp4": 6729145,
+    "poster": 53848,
+    "vtt": 772,
     "captionTracks": {
-      "en": 396,
-      "de": 453,
-      "zh": 348,
-      "hu": 426
+      "en": 772,
+      "de": 806,
+      "zh": 745,
+      "hu": 775
     }
+  },
+  "generator": "packages/site_package/Build/Film/render-films.mjs",
+  "voice": "Kokoro bm_george",
+  "captionTracks": {
+    "en": "saferinternet-659fdf15.en.vtt",
+    "de": "saferinternet-ea3472f6d801.de.vtt",
+    "zh": "saferinternet-caae25b3699f.zh.vtt",
+    "hu": "saferinternet-b0033c1d3601.hu.vtt"
   }
 }

@@ -10,6 +10,8 @@ from tempfile import TemporaryDirectory
 
 from PIL import Image, ImageDraw, ImageFont, ImageOps
 
+import project_films
+
 HERE = Path(__file__).resolve().parent
 PACKAGE = HERE.parents[2]
 ROOT = PACKAGE.parents[1]
@@ -17,14 +19,13 @@ HERO = PACKAGE / 'Resources/Public/Images/DeveloperTools'
 FIXTURES = PACKAGE / 'Resources/Private/Fixtures/Films'
 DATA = PACKAGE / 'Resources/Private/Data'
 BOCKI = ROOT.parent / 'torland/portal/public'
-COMBSOL = ROOT.parent / 'combsol/packages/site_package/Resources/Public/Videos/Animation/burner-variant11-explode-turn.mp4'
 LANGS = ('en', 'de', 'zh', 'hu')
 SIZE = (1440, 810)
 INK = '#101b2c'
 PAPER = '#eef5fc'
 MUTED = '#9eb6cc'
 ACCENT = '#62e7d2'
-KEYS = ('saferinternet', 'combsol', 'torlander', 'publicsites', 'factories', 'devin', 'updates')
+KEYS = ('torlander', 'publicsites', 'factories', 'devin')
 
 
 def run(*args):
@@ -57,7 +58,7 @@ def canvas():
 def heroes(tmp):
     HERO.mkdir(parents=True, exist_ok=True)
     still = tmp / 'burner.png'
-    ff('-ss', '3', '-i', COMBSOL, '-frames:v', '1', still)
+    ff('-ss', '3', '-i', project_films.burner_source(), '-frames:v', '1', still)
     sources = {
         'saferinternet': HERE / 'saferinternet.png',
         'guetezeichen': HERE / 'guetezeichen.png',
@@ -214,12 +215,8 @@ def narrated(tmp, title, scenes):
         motion = ("[0:v]scale=2880:1620,zoompan=z='1+0.00032*on':"
                   "x='iw/2-iw/zoom/2':y='ih/2-ih/zoom/2':d="
                   f'{frames}:s=1440x810:fps=30,setsar=1')
-        if key == 'combsol' and index == 0:
-            args += ['-stream_loop', '-1', '-i', COMBSOL]
-            motion += '[base];[1:v]scale=760:500:force_original_aspect_ratio=decrease,'
-            motion += 'pad=760:500:(ow-iw)/2:(oh-ih)/2,setsar=1[burner];[base][burner]overlay=610:147'
         args += ['-i', voice]
-        ff(*args, '-filter_complex', motion + '[v]', '-map', '[v]', '-map', '2:a' if len(args) > 4 else '1:a',
+        ff(*args, '-filter_complex', motion + '[v]', '-map', '[v]', '-map', '1:a',
            '-af', 'adelay=300,apad', '-t', f'{length:.6f}', '-r', '30',
            '-c:v', 'libx264', '-preset', 'fast', '-crf', '20', '-pix_fmt', 'yuv420p',
            '-c:a', 'aac', '-b:a', '128k', clip)
@@ -323,6 +320,8 @@ def main():
         guetezeichen.build(heroes_only=args.heroes_only)
         if args.heroes_only:
             return
+        for key in ('saferinternet', 'combsol', 'updates'):
+            project_films.build(key)
         strings = {lang: {} for lang in LANGS[1:]}
         for key in KEYS:
             print(f'Building {key}', flush=True)

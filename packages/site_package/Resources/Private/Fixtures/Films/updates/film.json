@@ -1,42 +1,61 @@
 {
   "id": "updates",
   "slug": "/resources/typo3-14-in-practice",
-  "title": "TYPO3 14 in practice",
-  "header": "TYPO3 14 in practice",
-  "description": "<p>Three projects, three reasons to upgrade: protect familiar journeys, make a service easier to understand, and present industrial technology clearly.</p>",
-  "alt": "Three project views side by side",
-  "mp4": "updates-86cfa718477c.mp4",
-  "poster": "updates-ce519a483ee1.webp",
-  "vtt": "updates-eb327e665dc3.en.vtt",
-  "captionTracks": {
-    "en": "updates-eb327e665dc3.en.vtt",
-    "de": "updates-cb8b96cbafbe.de.vtt",
-    "zh": "updates-499d46673f90.zh.vtt",
-    "hu": "updates-7e3e34ca7f79.hu.vtt"
-  },
-  "sound": true,
-  "width": 1440,
-  "height": 810,
+  "placements": [
+    {
+      "slug": "/resources/typo3-14-in-practice"
+    }
+  ],
+  "title": "Three tasks to test after an upgrade",
+  "header": "Three tasks to test after an upgrade",
+  "description": "<p>Find a teaching activity, check how the fee changes with the number of employees and watch an industrial burner turn.</p>",
+  "mp4": "updates-c0b56117.mp4",
+  "poster": "updates-poster-c0b56117.webp",
+  "vtt": "updates-c0b56117.en.vtt",
+  "duration": 22.389,
+  "width": 1920,
+  "height": 1080,
   "fps": 30,
-  "duration": 19.913107,
+  "sound": true,
+  "alt": "A teaching activity on Saferinternet.at, the Gütezeichen fee and a Combustion Solutions burner",
   "transcript": [
     {
       "at": "0:00",
-      "text": "At Saferinternet, the upgrade keeps familiar routes visible while the team modernises the templates underneath."
+      "text": "What would you test after upgrading a website to TYPO3 14?"
     },
     {
-      "at": "0:07",
-      "text": "Gütezeichen gives businesses an explanation of certification and a direct way to get started."
+      "at": "0:05",
+      "text": "Can a teacher find a game about passwords for young children?"
     },
     {
-      "at": "0:13",
-      "text": "Combustion Solutions uses its burner animation to give visitors a visual introduction to industrial combustion."
+      "at": "0:09",
+      "text": "How much does a shop pay for certification?"
+    },
+    {
+      "at": "0:12",
+      "text": "Does the fee change when the shop hires more people?"
+    },
+    {
+      "at": "0:15",
+      "text": "Can you see how the parts of an industrial burner fit together?"
+    },
+    {
+      "at": "0:20",
+      "text": "Explore all three projects."
     }
   ],
   "captions": {
     "language": "en",
     "label": "English",
     "burnedIn": false,
+    "cueLines": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
     "languages": [
       "en",
       "de",
@@ -44,16 +63,23 @@
       "hu"
     ]
   },
-  "generator": "packages/site_package/Build/Film/practice/build.py",
   "bytes": {
-    "mp4": 3046809,
-    "poster": 90214,
-    "vtt": 419,
+    "mp4": 7171331,
+    "poster": 56282,
+    "vtt": 559,
     "captionTracks": {
-      "en": 419,
-      "de": 398,
-      "zh": 310,
-      "hu": 395
+      "en": 559,
+      "de": 553,
+      "zh": 485,
+      "hu": 554
     }
+  },
+  "generator": "packages/site_package/Build/Film/render-films.mjs",
+  "voice": "Kokoro bm_george",
+  "captionTracks": {
+    "en": "updates-c0b56117.en.vtt",
+    "de": "updates-111fff8a4751.de.vtt",
+    "zh": "updates-8c483eea826b.zh.vtt",
+    "hu": "updates-b09a449702f0.hu.vtt"
   }
 }
