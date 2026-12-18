@@ -1,10 +1,9 @@
 {
-  "voice": "George",
+  "voice": "Kokoro bm_george",
   "delivery": {
-    "stability": 0.62,
-    "similarity_boost": 0.78,
-    "style": 0.18,
-    "speed": 0.9
+    "language": "en-gb",
+    "timing": "fit to original cues",
+    "TYPO3": "tˈaɪpoː θɹˈiː"
   },
   "lines": [
     {
@@ -144,7 +143,7 @@
           "end": 8673
         }
       ],
-      "heard": "How long will the upgrade take, and what if a step goes wrong? Four skills give your coding agent a plan before it touches the code."
+      "sha256": "24ba4254ccf92efc9b9d6ff51bc1811fd4c4ad5e067922849707470c64209a75"
     },
     {
       "say": "It estimates the upgrade per extension, from the lock file and each package's constraints: here two and a half to nine hours.",
@@ -263,7 +262,7 @@
           "end": 8139
         }
       ],
-      "heard": "It estimates the upgrade per extension from the lock file and each package's constraints, here 2.5 to 9 hours."
+      "sha256": "17b790cb1a090d1171d1c968cef2ef64cb9a84f883638be6574860e9e3939dd8"
     },
     {
       "say": "It moves the project itself to the new LTS: site configuration, TypoScript, stored content and database.",
@@ -352,7 +351,7 @@
           "end": 8173
         }
       ],
-      "heard": "It moves the project itself to the new LTS Site Configuration, Typoscript, Stored Content and Database"
+      "sha256": "b2c504f09b2fdba7c4acab580b56886244a3fe94920243a4e7f8c5d5877fd854"
     },
     {
       "say": "Every step runs behind a rollback point, so a failed attempt costs minutes.",
@@ -426,7 +425,7 @@
           "end": 5039
         }
       ],
-      "heard": "Every step runs behind a rollback point, so a failed attempt costs minutes."
+      "sha256": "ac243df6db655c39faa8411d717eaf6946a0c4747a965d1cfa944053b836013c"
     },
     {
       "say": "And it reviews a run that stopped halfway: what was done, what is open, what went wrong.",
@@ -520,7 +519,7 @@
           "end": 6095
         }
       ],
-      "heard": "and it reviews a run that stopped halfway. What was done, what is open, what went wrong?"
+      "sha256": "2c4730cfe4eac55970329c1455ac811e43d4fd68d2a60a0b2053e66ccfc05dfa"
     },
     {
       "say": "Open source. Clone the skills, and help us improve them.",
@@ -579,7 +578,7 @@
           "end": 3855
         }
       ],
-      "heard": "Open source. Clone the skills and help us improve them."
+      "sha256": "b208f84187a7c1cc4bfb30f86bede166b2ec0c5b4a83ada09923a23c1e82ce86"
     }
   ]
 }

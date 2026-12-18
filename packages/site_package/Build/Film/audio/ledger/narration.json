@@ -1,10 +1,9 @@
 {
-  "voice": "George",
+  "voice": "Kokoro bm_george",
   "delivery": {
-    "stability": 0.62,
-    "similarity_boost": 0.78,
-    "style": 0.18,
-    "speed": 0.9
+    "language": "en-gb",
+    "timing": "fit to original cues",
+    "TYPO3": "tˈaɪpoː θɹˈiː"
   },
   "lines": [
     {
@@ -89,8 +88,8 @@
           "end": 6420
         }
       ],
-      "heard": "Hours in Redmine, receipts in the inbox, bookings in the bank. Three places, one month end.",
-      "end": 6440
+      "end": 6440,
+      "sha256": "852ae6e0027e62548db26091f45016f550c2a596f4a0e12f4c10547ed0f40e14"
     },
     {
       "say": "Ledger turns them into invoices, checked receipts and a handover your accountant can use.",
@@ -169,7 +168,7 @@
           "end": 5166
         }
       ],
-      "heard": "Ledger turns them into invoices, checked receipts and a handover your accountant can use."
+      "sha256": "066248bb2856fbb999975a34492ca3fa1a8b699a2a376d02e5542dd568d84f6a"
     },
     {
       "say": "It imports billable hours from Redmine and drafts the invoice, one line per ticket.",
@@ -248,8 +247,8 @@
           "end": 5201
         }
       ],
-      "heard": "It imports billable hours from Redmine and drafts the invoice, one line per ticket.",
-      "end": 5190
+      "end": 5190,
+      "sha256": "c8a334a51d0feba66524272256a39c9c84c2abefeda590d25ba28a9163038203"
     },
     {
       "say": "Receipts arrive from mail, Drive or upload. AI reads number, date and VAT; you confirm.",
@@ -333,7 +332,7 @@
           "end": 7221
         }
       ],
-      "heard": "Receipts arrive from mail, drive or upload. AI reads number, date and VAT. You confirm."
+      "sha256": "f2d193e11997cf0fe83c2a996ebd182377e65f50e3d0ec5d942654b45e8b97e1"
     },
     {
       "say": "Bank bookings come in over P S D two. Clear matches are booked; the rest waits for you.",
@@ -432,7 +431,7 @@
           "end": 6188
         }
       ],
-      "heard": "Bank bookings come in over PSD too. Clear matches are booked. The rest waits for you."
+      "sha256": "fd913d6357c7f6caebec6056bfcc5bd540e3a2ad436ab54ce3e83d3c43995734"
     },
     {
       "say": "The monthly statement shows every booking with its receipt, ready for the tax advisor.",
@@ -511,8 +510,8 @@
           "end": 5306
         }
       ],
-      "heard": "The monthly statement shows every booking with its receipt, ready for the tax advisor,",
-      "end": 5340
+      "end": 5340,
+      "sha256": "4488a846e86760310dbe6b850d3881621376bf10c22e283b934a972a1a4bf088"
     },
     {
       "say": "Ledger. Less bookkeeping, more overview.",
@@ -546,7 +545,7 @@
           "end": 2682
         }
       ],
-      "heard": "Ledger, less bookkeeping, more overview."
+      "sha256": "e88475080b54820ff35dc8ec7a83977c767d226bf2bf1cb67252d9291b259625"
     }
   ]
 }

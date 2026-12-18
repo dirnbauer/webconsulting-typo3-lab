@@ -5,6 +5,7 @@ import html
 import json
 from pathlib import Path
 import re
+import runpy
 import subprocess
 from tempfile import TemporaryDirectory
 
@@ -175,30 +176,35 @@ def scenes_for(key):
     return [block[index:index+5] for index in range(0, len(block), 5)]
 
 
-def bocki(tmp, translations):
+def bocki(tmp, translations, speech):
     source = BOCKI / 'film/bocki.mp4'
     video = tmp / 'film.mp4'
-    ff('-i', source, '-vf', 'scale=720:-2,fps=30', '-c:v', 'libx264', '-crf', '22',
-       '-pix_fmt', 'yuv420p', '-c:a', 'copy', '-movflags', '+faststart', video)
     german = (BOCKI / 'film/bocki.vtt').read_text()
     cues = re.findall(r'^(\d\d:[\d:.]+) --> (\d\d:[\d:.]+)\n(.+?)(?=\n\n|\Z)',
                       german.strip(), re.M | re.S)
     assert len(cues) == len(translations)
     rows = [(start, end, [en, de, zh, hu])
             for (start, end, de), (en, zh, hu) in zip(cues, translations)]
+    # Only the Lab export is dubbed. Leave the German source clip intact.
+    voice = tmp / 'campaign.wav'
+    timing = [(speech['seconds'](start), speech['seconds'](end), lines[0]) for start, end, lines in rows]
+    speech['voiceover'](timing, float(probe(source)['format']['duration']), voice)
+    ff('-i', source, '-i', voice, '-map', '0:v:0', '-map', '1:a:0',
+       '-vf', 'scale=720:-2,fps=30', '-c:v', 'libx264', '-crf', '22',
+       '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '160k', '-movflags', '+faststart', video)
     return video, rows, german
 
 
-def narrated(tmp, title, scenes):
+def narrated(tmp, title, scenes, speech):
     time = 0
     clips = []
     rows = []
     for index, (visual, *lines) in enumerate(scenes):
         label, key = visual.split('|')
-        voice = tmp / f'{index}.aiff'
+        voice = tmp / f'{index}.wav'
         still = tmp / f'{index}.png'
         clip = tmp / f'{index}.mp4'
-        run('say', '-v', 'Samantha', '-r', '174', '-o', voice, lines[0])
+        speech['save'](speech['take'](lines[0]), voice)
         duration = float(probe(voice)['format']['duration'])
         frames = int((duration + 0.9) * 30 + .5)
         length = frames / 30
@@ -234,7 +240,7 @@ def hashed_asset(directory, key, suffix, data):
     return name
 
 
-def build_film(key, tmp, strings):
+def build_film(key, tmp, strings, speech):
     import yaml
 
     page_path = next(path for path in (DATA / 'Content').glob('*/*.yaml')
@@ -249,7 +255,8 @@ def build_film(key, tmp, strings):
     folder = FIXTURES / key
     folder.mkdir(parents=True, exist_ok=True)
     scenes = scenes_for(key)
-    video, rows, german = bocki(tmp, scenes) if key == 'torlander' else narrated(tmp, title['en'], scenes)
+    video, rows, german = (bocki(tmp, scenes, speech) if key == 'torlander'
+                            else narrated(tmp, title['en'], scenes, speech))
     poster = tmp / 'poster.webp'
     plate(title['en'], key).save(poster, quality=91)
     media_files = {}
@@ -272,14 +279,14 @@ def build_film(key, tmp, strings):
     picture = next(stream for stream in metadata['streams'] if stream['codec_type'] == 'video')
     assert any(stream['codec_type'] == 'audio' for stream in metadata['streams'])
     numerator, denominator = map(int, picture['r_frame_rate'].split('/'))
-    original = 'de' if key == 'torlander' else 'en'
     # Sitewide source strings are English, including the primary transcript.
     film = dict(id=key, slug=page['slug'], title=title['en'], header=title['en'],
                 description=description['en'], alt=alt['en'], mp4=mp4, poster=poster_name,
                 vtt=media_files['en'], captionTracks=media_files, sound=True,
                 width=picture['width'], height=picture['height'], fps=numerator / denominator,
                 duration=float(metadata['format']['duration']), transcript=transcripts['en'],
-                captions=dict(language=original, label='Deutsch' if original == 'de' else 'English',
+                voice='Kokoro ' + speech['VOICE'],
+                captions=dict(language='en', label='English',
                               burnedIn=False, languages=list(LANGS)),
                 generator=str((HERE / 'build.py').relative_to(ROOT)))
     film['bytes'] = {field: (folder / film[field]).stat().st_size for field in ('mp4', 'poster', 'vtt')}
@@ -314,10 +321,11 @@ def main():
             return
         for key in ('saferinternet', 'combsol', 'updates'):
             project_films.build(key)
+        speech = runpy.run_path(str(HERE.parent / 'homepage_voice.py'))
         strings = {lang: {} for lang in LANGS[1:]}
         for key in KEYS:
             print(f'Building {key}', flush=True)
-            build_film(key, tmp, strings)
+            build_film(key, tmp, strings, speech)
         run('node', HERE.parent / 'posters.mjs', '--film=' + ','.join(KEYS))
         for lang, localized in strings.items():
             path = DATA / f'Translations/desiderio/{lang}.d/practice-films.json'

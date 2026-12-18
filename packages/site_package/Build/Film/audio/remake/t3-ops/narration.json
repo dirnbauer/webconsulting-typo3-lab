@@ -1,10 +1,9 @@
 {
-  "voice": "George",
+  "voice": "Kokoro bm_george",
   "delivery": {
-    "stability": 0.62,
-    "similarity_boost": 0.78,
-    "style": 0.18,
-    "speed": 0.9
+    "language": "en-gb",
+    "timing": "fit to original cues",
+    "TYPO3": "tˈaɪpoː θɹˈiː"
   },
   "lines": [
     {
@@ -115,7 +114,7 @@
           "end": 6711
         }
       ],
-      "heard": "Run the update on a staging copy first. Your team can see which pages changed before deciding to release it."
+      "sha256": "57c4112b53b89bcea984442f24e418412dc3f0029233b8ecbd31348e3626594c"
     },
     {
       "say": "Start with the security overview. It brings core versions, extension updates and advisories together.",
@@ -194,7 +193,7 @@
           "end": 6583
         }
       ],
-      "heard": "Start with the security overview. It brings core versions, extension updates and advisories together."
+      "sha256": "8a6a832a4abf4be43b77bb8f848abd30307bb6be3d359fdf026cc031f9303167"
     },
     {
       "say": "The update assistant walks through the backup, installation and deployment on a staging copy.",
@@ -273,7 +272,7 @@
           "end": 5538
         }
       ],
-      "heard": "The update assistant walks through the backup, installation and deployment on a staging copy."
+      "sha256": "8bbdd2c56c2f2546831e18e8f7ef36f41511bcf233e64f202907e520cbecf820"
     },
     {
       "say": "Open the run and inspect the page comparisons. A person decides whether the changes are ready for release.",
@@ -373,7 +372,7 @@
           "end": 6629
         }
       ],
-      "heard": "Open the run and inspect the page comparisons. A person decides whether the changes are ready for release."
+      "sha256": "45e07e05513a60d26b097427ffa47133df821bc8d43c3f24f54bd687256ef584"
     },
     {
       "say": "Follow an update in the lab.",
@@ -412,7 +411,7 @@
           "end": 1707
         }
       ],
-      "heard": "Follow an update in the lab."
+      "sha256": "35ff835035a234dbd20163e1622a9110ea167ea94787d7a6d95674bcc65df934"
     }
   ]
 }

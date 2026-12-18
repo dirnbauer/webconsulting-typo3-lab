@@ -10,15 +10,18 @@ python3 packages/site_package/Build/Film/practice/build.py
 
 The [project report films](PROJECTS.md) for Saferinternet.at, Gütezeichen,
 Combustion Solutions and the overview use Kokoro and the homepage renderer.
-The remaining slide films use macOS Arial and Samantha. The full build also
+The slide films use macOS Arial and the same Kokoro voice. Set
+`KOKORO_MODELS` to the directory containing `kokoro-v1.0.onnx` and
+`voices-v1.0.bin`. Install kokoro-onnx, numpy and soundfile in the build
+Python environment. The full build also
 runs the shared poster renderer using Node, Playwright Chromium, Composer
 fonts and cwebp. To refresh only the covers, run
 `node packages/site_package/Build/Film/posters.mjs --film=saferinternet,combsol,torlander,publicsites,factories,devin,updates`.
 
 Keep the `torland` and `combsol` checkouts alongside the Lab checkout.
-The TORLANDER portrait film uses the complete Bocki clip, retains its
-original audio stream and copies its original German VTT. The translated cue
-timing comes from that same VTT.
+The Lab copy of the complete TORLANDER clip uses the English homepage voice
+and the cue timing of the original German VTT. The original film stays in the
+campaign checkout. The Lab page and its card are hidden in the practice content.
 
 The two PNG files are captures of the public
 [Saferinternet.at homepage](https://www.saferinternet.at/) and
