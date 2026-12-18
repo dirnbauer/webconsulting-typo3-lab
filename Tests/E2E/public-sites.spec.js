@@ -50,6 +50,13 @@ for (const language of ["en", "de", "zh", "hu"]) {
     });
   }
 
+  test(`${language} skills search keeps its own Solr facets`, async ({ page }) => {
+    const response = await page.goto(prefix + "/ai/agentic-skills/find/");
+    expect(response.status()).toBe(200);
+    await expect(page.locator("main .sf-filters__label").first()).toBeAttached();
+    await expect(page.locator('[data-facet-item-value="tx_sitepackage_publicsite"]')).toHaveCount(0);
+  });
+
   test(`${language} Solr filters, pagination, a profile and browser back`, async ({ page }) => {
     await page.goto(prefix + directory);
     const list = page.locator("[data-public-sites]");

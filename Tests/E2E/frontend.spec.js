@@ -150,12 +150,12 @@ for (const target of pages) {
     }
 
     if (target.featureFilm) {
-      // Feature pages carry their film (sitepackage:films:seed): one native player
-      // with controls and a poster, nothing that plays as a background.
+      // The cover starts playback. The native controls appear on the first frame.
       const film = page.locator("main video");
       await expect(film).toHaveCount(1);
-      await expect(film).toHaveAttribute("controls", "");
       await expect(film).toHaveAttribute("poster", /\S/);
+      await expect(film).toHaveJSProperty("paused", true);
+      await expect(page.locator("main .lab-film-cover")).toHaveAccessibleName(/Play video/);
       await expect(page.locator("video")).toHaveCount(1);
     } else {
       await expect(page.locator("video")).toHaveCount(0);
@@ -175,6 +175,13 @@ for (const target of pages) {
       (violation) => violation.impact === "serious" || violation.impact === "critical",
     );
     expect(seriousViolations).toEqual([]);
+    if (target.featureFilm) {
+      const film = page.locator("main video");
+      await page.locator("main .lab-film-cover").click();
+      await expect(film).toHaveJSProperty("controls", true);
+      await expect.poll(() => film.evaluate(video => video.currentTime)).toBeGreaterThan(0);
+      await film.evaluate(video => video.pause());
+    }
     expect(failedAssets).toEqual([]);
     expect(browserErrors).toEqual([]);
   });
@@ -193,7 +200,8 @@ test("the home page carries one film block, the product film", async ({ page, re
   expect(response.status()).toBe(200);
   await expect(page.locator("h1")).toHaveCount(1);
   await expect(page.locator("main section.feature-video")).toHaveCount(1);
-  await expect(page.locator('main video source[src*="/fileadmin/films/"]')).toHaveCount(0);
+  await expect(page.locator("main video")).toHaveCount(1);
+  await expect(page.locator('main video source[type="video/mp4"]')).toHaveAttribute("src", /\/fileadmin\/films\/home\//);
 });
 
 // Lab and resources (plan 2026-11-05, 5.5): the lab overview film after the hero.
