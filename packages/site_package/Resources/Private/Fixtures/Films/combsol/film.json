@@ -1,38 +1,71 @@
 {
   "id": "combsol",
   "slug": "/resources/typo3-14-in-practice/combsol",
-  "title": "Combustion Solutions",
-  "header": "Combustion Solutions",
-  "description": "<p>The TYPO3 14 relaunch gives industrial combustion a visual introduction and gives editors clear ways to maintain technical content.</p>",
-  "alt": "Burner in the technical animation",
-  "mp4": "combsol-1b6e107e41ca.mp4",
-  "poster": "combsol-2c0abb4e16aa.webp",
-  "vtt": "combsol-45508f313d76.en.vtt",
-  "captionTracks": {
-    "en": "combsol-45508f313d76.en.vtt",
-    "de": "combsol-57f323440ca9.de.vtt",
-    "zh": "combsol-d03fdc0fcf2b.zh.vtt",
-    "hu": "combsol-8f8dbfaa0825.hu.vtt"
-  },
-  "sound": true,
-  "width": 1440,
-  "height": 810,
+  "placements": [
+    {
+      "slug": "/resources/typo3-14-in-practice/combsol"
+    }
+  ],
+  "title": "Inside an industrial burner",
+  "header": "Inside an industrial burner",
+  "description": "<p>Watch the parts of a burner move apart, compare two models and locate the Vienna office on the map.</p>",
+  "mp4": "combsol-b7f21506.mp4",
+  "poster": "combsol-poster-b7f21506.webp",
+  "vtt": "combsol-b7f21506.en.vtt",
+  "duration": 32.503,
+  "width": 1920,
+  "height": 1080,
   "fps": 30,
-  "duration": 13.44644,
+  "sound": true,
+  "alt": "Combustion Solutions burner animation, product comparison and interactive map",
   "transcript": [
     {
       "at": "0:00",
-      "text": "The burner turns in the original technical animation, so visitors can see its shape and how the parts fit together."
+      "text": "How do the parts of an industrial burner fit together?"
     },
     {
-      "at": "0:07",
-      "text": "On the relaunched site, editors can maintain the technical content and its visuals in TYPO3."
+      "at": "0:05",
+      "text": "Watch the parts slide apart as the burner turns."
+    },
+    {
+      "at": "0:08",
+      "text": "On the new website you can compare two burner designs side by side."
+    },
+    {
+      "at": "0:13",
+      "text": "Open a product to see which fuels it can burn."
+    },
+    {
+      "at": "0:16",
+      "text": "You can also start with your industry, from refining to mining."
+    },
+    {
+      "at": "0:21",
+      "text": "In TYPO3, editors enter the coordinates alongside each address."
+    },
+    {
+      "at": "0:26",
+      "text": "Select the Vienna office and its pin lights up on the map."
+    },
+    {
+      "at": "0:30",
+      "text": "Visit Combustion Solutions."
     }
   ],
   "captions": {
     "language": "en",
     "label": "English",
     "burnedIn": false,
+    "cueLines": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
     "languages": [
       "en",
       "de",
@@ -40,16 +73,23 @@
       "hu"
     ]
   },
-  "generator": "packages/site_package/Build/Film/practice/build.py",
   "bytes": {
-    "mp4": 2507765,
-    "poster": 91390,
-    "vtt": 278,
+    "mp4": 13353744,
+    "poster": 57228,
+    "vtt": 749,
     "captionTracks": {
-      "en": 278,
-      "de": 287,
-      "zh": 231,
-      "hu": 290
+      "en": 749,
+      "de": 797,
+      "zh": 736,
+      "hu": 830
     }
+  },
+  "generator": "packages/site_package/Build/Film/render-films.mjs",
+  "voice": "Kokoro bm_george",
+  "captionTracks": {
+    "en": "combsol-b7f21506.en.vtt",
+    "de": "combsol-bc1db26d99b0.de.vtt",
+    "zh": "combsol-f832048360c5.zh.vtt",
+    "hu": "combsol-b12db3ffd43d.hu.vtt"
   }
 }
