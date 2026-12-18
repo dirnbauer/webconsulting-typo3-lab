@@ -1,4 +1,6 @@
 .dg { margin-block-start: 2rem; min-width: 0; font-size: .9rem; }
+.dg h2 { font: 700 clamp(1.5rem, 3vw, 2rem)/1.2 var(--d-font-heading); margin-bottom: 1.25rem; }
+.dg-bar label, .dg select { min-width: 0; max-width: 100%; }
 .dg-bar, .dg-docs, .dg-files, .dg-switch, .dg-demo, .dg-bar label {
     display: flex; align-items: center; flex-wrap: wrap; gap: .65rem;
 }
