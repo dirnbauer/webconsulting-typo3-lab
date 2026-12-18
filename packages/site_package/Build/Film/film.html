@@ -31,10 +31,10 @@
   from the lab, everything else from /cache/footage/.
 -->
 <style>
-@font-face { font-family: "Geist"; font-weight: 100 900; font-display: block; src: url(/packages/webcon_templates/Resources/Public/Themes/QuietPages/Fonts/Geist-Variable.woff2) format("woff2"); }
-@font-face { font-family: "Geist Mono"; font-weight: 100 900; font-display: block; src: url(/packages/webcon_templates/Resources/Public/Themes/QuietPages/Fonts/GeistMono-Variable.woff2) format("woff2"); }
-@font-face { font-family: "Newsreader"; font-weight: 200 800; font-style: normal; font-display: block; src: url(/packages/webcon_templates/Resources/Public/Themes/QuietPages/Fonts/newsreader-latin.woff2) format("woff2"); }
-@font-face { font-family: "Newsreader"; font-weight: 200 800; font-style: italic; font-display: block; src: url(/packages/webcon_templates/Resources/Public/Themes/QuietPages/Fonts/newsreader-latin-italic.woff2) format("woff2"); }
+@font-face { font-family: "Geist"; font-weight: 100 900; font-display: block; src: url(/vendor/webconsulting/webcon-templates/Resources/Public/Themes/QuietPages/Fonts/Geist-Variable.woff2) format("woff2"); }
+@font-face { font-family: "Geist Mono"; font-weight: 100 900; font-display: block; src: url(/vendor/webconsulting/webcon-templates/Resources/Public/Themes/QuietPages/Fonts/GeistMono-Variable.woff2) format("woff2"); }
+@font-face { font-family: "Newsreader"; font-weight: 200 800; font-style: normal; font-display: block; src: url(/vendor/webconsulting/webcon-templates/Resources/Public/Themes/QuietPages/Fonts/newsreader-latin.woff2) format("woff2"); }
+@font-face { font-family: "Newsreader"; font-weight: 200 800; font-style: italic; font-display: block; src: url(/vendor/webconsulting/webcon-templates/Resources/Public/Themes/QuietPages/Fonts/newsreader-latin-italic.woff2) format("woff2"); }
 :root {
   --stage: #070709;
   --ink: #f4f1ec;
@@ -1415,13 +1415,17 @@ builders.close = (scene) => {
   STILLS.push({ name: '99-close', at: end - Math.round(1000 / 30) });
 };
 
-/** Reads the natural size of every image the design's answers use (the cover geometry needs it). */
-async function readSizes(spec) {
+function designParts(spec) {
   const parts = [];
   for (const scene of spec.scenes) {
     if (scene.type === 'opening') parts.push(scene.picture);
     if (scene.type === 'askAnswer') parts.push(...(Array.isArray(scene.answer) ? scene.answer : [scene.answer]));
   }
+  return parts;
+}
+
+/** Reads the natural size of every image the design's answers use (the cover geometry needs it). */
+async function readSizes(parts) {
   await Promise.all(parts.filter((part) => part?.image).map((part) => new Promise((done) => {
     const img = new Image();
     img.onload = () => { SIZES[part.image] = { width: img.naturalWidth, height: img.naturalHeight }; done(); };
@@ -1530,7 +1534,9 @@ window.seek = async (t) => {
 window.ready = (async () => {
   const json = async (url, fallback) => { try { const r = await fetch(url); return r.ok ? await r.json() : fallback; } catch { return fallback; } };
   const narration = await json(`audio/${SPEC.audio ?? ID}/narration.json`, null);
-  FOOTAGE = await json(`${FOOT}footage.json`, {});
+  const parts = DESIGN ? designParts(SPEC) : [];
+  // A film made entirely from stills needs no local clip catalogue.
+  if (!DESIGN || parts.some(part => part?.clip)) FOOTAGE = await json(`${FOOT}footage.json`, {});
   FOCUS = await json('data/focus.json', {});
   if (DESIGN) validateDesignSpec(SPEC, ID);
   TL = timeline(SPEC, narration);
@@ -1539,7 +1545,7 @@ window.ready = (async () => {
   // The design measures its type while it builds (title lines, label corners): its fonts first.
   if (DESIGN) await Promise.all(['650 96px "Geist"', '400 34px "Geist Mono"', '650 96px "Inter Variable"', '400 34px "JetBrains Mono Variable"'].map((font) => document.fonts.load(font)));
   if (DESIGN) $('aura').style.display = 'none';
-  if (DESIGN) await readSizes(SPEC);
+  if (DESIGN) await readSizes(parts);
   for (const scene of TL.scenes) builders[scene.type](scene);
   if (!DESIGN) {
     start(DURATION);
