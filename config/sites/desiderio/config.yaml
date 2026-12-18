@@ -20,6 +20,7 @@ dependencies:
   # site settings skillflow.*). Listed after solr-defaults on purpose: its
   # page-scoped search settings must load after EXT:solr's default TypoScript.
   - webconsulting/skillflow-solr
+  - webconsulting/public-sites
   # Netresearch: the on-device browser AI plugins (page Q&A, form assistant).
   # They show nothing until an editor adds one of their elements; the script
   # only starts on a page that has one.
@@ -87,6 +88,14 @@ languages:
     solr_core_read: core_hu
 rootPageId: 505
 routeEnhancers:
+  PublicWebsites:
+    type: PublicSiteProfile
+    routePath: '/profile/{publicSite}'
+    aspects:
+      publicSite:
+        type: PersistedAliasMapper
+        tableName: tx_sitepackage_publicsite
+        routeFieldName: slug
   # Skill detail pages: /ai/agentic-skills/find/skill/<skill name>/ (1066).
   SkillDetail:
     type: Extbase

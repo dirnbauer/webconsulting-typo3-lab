@@ -1,0 +1,28 @@
+#!/usr/bin/env bash
+
+## Description: Refresh the local model films, benchmark figures, captions and translated TYPO3 pages.
+## Usage: lab-models [--check]
+## Example: "ddev lab-models" or "ddev lab-models --check"
+
+set -euo pipefail
+cd "${DDEV_APPROOT}"
+build=packages/site_package/Build
+if [[ $# -gt 1 || ( $# -eq 1 && "$1" != "--check" ) ]]; then
+    echo "Usage: ddev lab-models [--check]" >&2
+    exit 2
+fi
+if [[ "${1:-}" == "--check" ]]; then
+    python3 "$build/Film/check-model-films.py"
+    ddev exec php "$build/Scripts/build-developer-tools-memory.php" --check
+    exit 0
+fi
+LAB_MODEL_PHP=ddev python3 "$build/Film/build-model-films.py"
+python3 "$build/Film/check-model-films.py"
+ddev exec php "$build/Scripts/build-developer-tools-memory.php"
+ddev exec vendor/bin/typo3 sitepackage:seed-developer-tools -n
+films=$(python3 -c 'import json,sys; print(",".join(json.load(open(sys.argv[1]))))' "$build/Film/model-film-copy.json")
+ddev exec vendor/bin/typo3 sitepackage:films:seed --film="$films" -n
+pages=$(ddev mysql -N -e "SELECT GROUP_CONCAT(uid ORDER BY uid) FROM pages WHERE (slug='/developer-tools/local-models' OR slug LIKE '/developer-tools/local-models/%') AND deleted=0 AND t3ver_wsid=0 AND sys_language_uid=0")
+[[ "$pages" =~ ^[0-9]+(,[0-9]+)*$ ]] || { echo "No model pages found" >&2; exit 1; }
+ddev exec vendor/bin/typo3 sitepackage:content:translate --site=desiderio --pages="$pages" --fail-on-missing -n
+ddev exec vendor/bin/typo3 cache:flush

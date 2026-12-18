@@ -51,6 +51,7 @@ final class SeedDeveloperToolsCommand extends Command
     protected function configure(): void
     {
         $this->addOption('hosting', null, InputOption::VALUE_NONE, 'Publish only the hosting guide below /resources.')
+            ->addOption('practice', null, InputOption::VALUE_NONE, 'Add the practice guides and their links to /resources.')
             ->addOption('openings', null, InputOption::VALUE_NONE, 'Update the first block on the existing pricing, audience and resource pages.')
             ->addOption('diagram-cards', null, InputOption::VALUE_NONE, 'Add explanations to the existing AI diagrams.')
             ->addOption('styleguide', null, InputOption::VALUE_NONE, 'Publish only the Desiderio style guide below /resources.')
@@ -70,11 +71,12 @@ final class SeedDeveloperToolsCommand extends Command
         }
         $openings = (bool)$input->getOption('openings');
         $diagrams = (bool)$input->getOption('diagram-cards');
+        $practice = (bool)$input->getOption('practice');
         $hosting = (bool)$input->getOption('hosting');
         $debugging = (bool)$input->getOption('debugging');
         $styleguide = (bool)$input->getOption('styleguide');
         $predictions = (bool)$input->getOption('predictions');
-        if ((int)$openings + (int)$diagrams + (int)$hosting + (int)$debugging + (int)$predictions + (int)$styleguide > 1) {
+        if ((int)$openings + (int)$diagrams + (int)$practice + (int)$hosting + (int)$debugging + (int)$predictions + (int)$styleguide > 1) {
             $io->error('Select one resource at a time.');
             return Command::INVALID;
         }
@@ -84,11 +86,12 @@ final class SeedDeveloperToolsCommand extends Command
         if ($diagrams) {
             return $this->diagramCards($dryRun, $output);
         }
-        $resource = $hosting || $debugging || $predictions || $styleguide;
+        $resource = $practice || $hosting || $debugging || $predictions || $styleguide;
         [$section, $slug] = match (true) {
             $styleguide => [DeveloperToolsPayload::styleguide(), DeveloperToolsPayload::STYLEGUIDE_SLUG],
             $predictions => [DeveloperToolsPayload::predictions(), DeveloperToolsPayload::PREDICTIONS_SLUG],
             $debugging => [DeveloperToolsPayload::debugging(), DeveloperToolsPayload::DEBUGGING_SLUG],
+            $practice => [DeveloperToolsPayload::practice(), '/resources'],
             $hosting => [DeveloperToolsPayload::hosting(), DeveloperToolsPayload::HOSTING_SLUG],
             default => [DeveloperToolsPayload::fromDirectory(), DeveloperToolsPayload::SECTION_SLUG],
         };
@@ -132,6 +135,9 @@ final class SeedDeveloperToolsCommand extends Command
             $io->note('Dry run: collections and order are checked after a real run only.');
             return Command::SUCCESS;
         }
+        if ($practice) {
+            $keys[DeveloperToolsPayload::pageKey('resources')] = $after;
+        }
         $this->apply($section->linkPayload($keys), false, $output, false);
         $pages = [];
         foreach ($section->pages() as $page) {
@@ -140,7 +146,7 @@ final class SeedDeveloperToolsCommand extends Command
         $stale = $this->staleElements($section, $pages);
         $this->listStale($io, $stale, 'deleted');
         $this->deleteElements($stale);
-        $moves = $this->orderContent($section, $pages) + ($resource ? 0 : $this->orderPages($section, $pages, $after, $root));
+        $moves = $this->orderContent($section, $pages) + ($resource && !$practice ? 0 : $this->orderPages($section, $pages, $after, $root));
         $io->writeln(sprintf('Order: %d move(s).', $moves));
         $io->success(sprintf('Developer tools pages: %s', implode(',', $pages)));
 
@@ -291,7 +297,7 @@ final class SeedDeveloperToolsCommand extends Command
         $moves = 0;
         foreach ($section->contentOrder() as $pageKey => $markers) {
             $page = $pages[$pageKey];
-            $rows = $this->pool->getConnectionForTable('tt_content')->select(['uid', 'rowDescription'], 'tt_content', [
+            $rows = $this->pool->getConnectionForTable('tt_content')->select(['uid', 'rowDescription', 'CType'], 'tt_content', [
                 'pid' => $page, 'colPos' => 0, 'sys_language_uid' => 0, 'deleted' => 0, 't3ver_wsid' => 0,
             ], [], ['sorting' => 'ASC', 'uid' => 'ASC'])->fetchAllAssociative();
             $byMarker = [];
@@ -312,6 +318,15 @@ final class SeedDeveloperToolsCommand extends Command
                     $films[] = (int)$row['uid'];
                 }
             }
+            if ($pageKey === 'resources') {
+                // Leave the existing hero and overview film ahead of our links.
+                foreach ($rows as $row) {
+                    if (str_starts_with((string)$row['CType'], 'desiderio_hero')) {
+                        array_unshift($wanted, (int)$row['uid']);
+                        break;
+                    }
+                }
+            }
             array_splice($wanted, 1, 0, $films);
             $current = array_map(static fn (array $row): int => (int)$row['uid'], $rows);
             foreach (TalkOrdering::moves($current, $wanted) as $move) {
@@ -327,12 +342,14 @@ final class SeedDeveloperToolsCommand extends Command
     private function orderPages(DeveloperToolsPayload $section, array $pages, int $after, int $root): int
     {
         $moves = 0;
-        $siblings = $this->childPages($root);
-        $overview = $pages['overview'];
-        $position = array_search($after, $siblings, true);
-        if ($position === false || ($siblings[$position + 1] ?? null) !== $overview) {
-            $this->move('pages', $overview, -$after);
-            $moves++;
+        if (isset($pages['overview'])) {
+            $siblings = $this->childPages($root);
+            $overview = $pages['overview'];
+            $position = array_search($after, $siblings, true);
+            if ($position === false || ($siblings[$position + 1] ?? null) !== $overview) {
+                $this->move('pages', $overview, -$after);
+                $moves++;
+            }
         }
         foreach ($section->pageOrder() as $parentKey => $children) {
             if ($parentKey === 'root') {

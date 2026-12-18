@@ -161,3 +161,6 @@ $GLOBALS['TYPO3_CONF_VARS']['RTE']['Presets']['default'] = 'EXT:site_package/Con
 
 $GLOBALS['TYPO3_CONF_VARS']['EXTENSIONS']['desiderio']['libraryHostExtensions'][] = 'site_package';
 $GLOBALS['TYPO3_CONF_VARS']['SC_OPTIONS']['t3lib/class.t3lib_tcemain.php']['processDatamapClass'][] = \Webconsulting\SitePackage\Social\XPostHook::class;
+
+$GLOBALS['TYPO3_CONF_VARS']['SYS']['routing']['enhancers']['PublicSiteProfile']
+    = \Webconsulting\SitePackage\PublicSites\ProfileEnhancer::class;

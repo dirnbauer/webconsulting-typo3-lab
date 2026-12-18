@@ -1,0 +1,148 @@
+key: factories
+parent: overview
+slug: /developer-tools/software-factories
+title:
+  en: 'Software factories for TYPO3'
+  de: 'Software Factories für TYPO3'
+  zh: 'TYPO3 软件工厂'
+  hu: 'Szoftvergyárak TYPO3-hoz'
+description:
+  en: 'A Fluid template fix shows how a software factory turns a clear ticket into a pull request a teammate can verify.'
+  de: 'Eine Korrektur am Fluid-Template zeigt, wie aus einem klaren Ticket ein Pull Request wird, den das Team prüfen kann.'
+  zh: '以一次 Fluid 模板修复为例，看看软件工厂如何把明确的工单变成团队可验证的拉取请求。'
+  hu: 'Egy Fluid-sablon javításán mutatjuk meg, hogyan lesz a pontos feladatból a csapat által ellenőrizhető pull request.'
+blocks:
+  - id: hero
+    type: hero
+    layout: split
+    eyebrow:
+      en: 'Developer tools'
+      de: Entwicklerwerkzeuge
+      zh: 开发者工具
+      hu: 'Fejlesztői eszközök'
+    header:
+      en: 'Software factories for TYPO3'
+      de: 'Software Factories für TYPO3'
+      zh: 'TYPO3 软件工厂'
+      hu: 'Szoftvergyárak TYPO3-hoz'
+    text:
+      en: 'A Fluid template fix shows how a software factory turns a clear ticket into a pull request a teammate can verify.'
+      de: 'Eine Korrektur am Fluid-Template zeigt, wie aus einem klaren Ticket ein Pull Request wird, den das Team prüfen kann.'
+      zh: '以一次 Fluid 模板修复为例，看看软件工厂如何把明确的工单变成团队可验证的拉取请求。'
+      hu: 'Egy Fluid-sablon javításán mutatjuk meg, hogyan lesz a pontos feladatból a csapat által ellenőrizhető pull request.'
+    image:
+      file: factories.webp
+      alt:
+        en: 'A pipeline from task through code and tests to approval'
+        de: 'Pipeline von der Aufgabe über Code und Tests zur Freigabe'
+        zh: 从任务、代码和测试到审批的流程
+        hu: 'Folyamat a feladattól a kódon és teszteken át a jóváhagyásig'
+  - id: method
+    type: text
+    header:
+      en: 'What changes for a TYPO3 team?'
+      de: 'Was ändert sich für ein TYPO3-Team?'
+      zh: 'TYPO3 团队的工作方式有何变化？'
+      hu: 'Mi változik a TYPO3-csapat munkájában?'
+    html:
+      en: |-
+        <p>In a software factory, we define a repeatable path from issue to review. The team decides what must work. An agent gets a separate working copy, a reproducible TYPO3 installation and the project tests. It can prepare the change while a developer works on another issue.</p>
+        <p>Suppose three sites use the same teaser. We reproduce the fault once, fix the shared Fluid partial and test all three site packages in their own languages and layouts. Each site gets its own evidence. When the ticket leaves an editorial decision open, we ask the editor before changing the behaviour.</p>
+      de: |-
+        <p>In einer Software Factory legen wir für wiederkehrende Aufgaben einen festen Weg vom Ticket bis zur Abnahme fest. Das Team beschreibt, was funktionieren muss. Ein Agent erhält eine eigene Arbeitskopie, eine reproduzierbare TYPO3-Installation und die Projekttests. Während er die Änderung vorbereitet, kann die Entwicklerin am nächsten Ticket arbeiten.</p>
+        <p>Nutzen drei Websites denselben Teaser, stellen wir den Fehler einmal nach und korrigieren das gemeinsame Fluid-Partial. Dann testen wir jedes Sitepackage in seinen Sprachen und Layouts. Für jede Website gibt es einen eigenen Nachweis. Lässt das Ticket eine redaktionelle Frage offen, klären wir sie vor der Änderung mit der Redaktion.</p>
+      zh: |-
+        <p>在软件工厂中，我们为重复任务建立从工单到验收的固定流程。团队明确预期结果，智能体获得独立的工作副本、可复现的 TYPO3 安装和项目测试。在它准备变更期间，开发人员可以处理其他工单。</p>
+        <p>假设三个网站使用同一个导读卡片。我们先复现问题，修复共享的 Fluid 局部模板，再按每个站点包的语言和布局测试，分别提供证据。若工单涉及未明确的编辑决策，我们会在改动前先与编辑确认。</p>
+      hu: |-
+        <p>A szoftvergyárban az ismétlődő feladatokhoz rögzítjük a folyamatot a hibajegytől az átvételig. A csapat leírja az elvárt működést. Az ágens külön munkapéldányt, újra létrehozható TYPO3-telepítést és projektteszteket kap. A fejlesztő közben másik feladaton dolgozhat.</p>
+        <p>Ha három webhely ugyanazt az ajánlót használja, egyszer reprodukáljuk a hibát, és kijavítjuk a közös Fluid-részsablont. Ezután minden webhelycsomagot a saját nyelvein és elrendezéseivel tesztelünk. Az eredményeket külön dokumentáljuk. A nyitott szerkesztési kérdéseket a módosítás előtt egyeztetjük a szerkesztőséggel.</p>
+  - id: example
+    type: text
+    header:
+      en: 'From empty link to reviewed fix'
+      de: 'Vom leeren Link zur geprüften Korrektur'
+      zh: 从空链接到可审查的修复
+      hu: 'Az üres linktől az ellenőrzött javításig'
+    html:
+      en: |-
+        <ul>
+        <li>Report the symptom. A teaser without a destination renders an empty, focusable link. Give the agent the page, the record and the steps to reproduce it.</li>
+        <li>Set acceptance criteria. The card still shows its heading and text. With no destination there is no link or tab stop. With a destination the link keeps its label and works by keyboard.</li>
+        <li>Change the Fluid condition and run the project checks in TYPO3 on DDEV. Render both records with a cold cache, inspect the HTML and test the tab order in the browser.</li>
+        <li>Open a small PR with the ticket, diff, test commands, results and before-and-after evidence. A reviewer repeats both cases and decides whether to merge.</li>
+        </ul>
+      de: |-
+        <ul>
+        <li>Fehler beschreiben. Ein Teaser ohne Ziel erzeugt einen leeren, fokussierbaren Link. Ins Ticket gehören Seite, Datensatz und Schritte zum Nachstellen.</li>
+        <li>Abnahme festlegen. Titel und Text bleiben sichtbar. Ohne Ziel gibt es weder Link noch Tab-Stopp. Mit Ziel bleibt der Link beschriftet und per Tastatur bedienbar.</li>
+        <li>Fluid-Bedingung ändern und die Projektprüfungen in TYPO3 unter DDEV ausführen. Beide Datensätze mit geleertem Cache rendern, HTML ansehen und die Tab-Reihenfolge im Browser testen.</li>
+        <li>Kleinen PR mit Ticket, Diff, Testbefehlen, Ergebnissen und Vorher-nachher-Belegen öffnen. Eine prüfende Person spielt beide Fälle durch und entscheidet über den Merge.</li>
+        </ul>
+      zh: |-
+        <ul>
+        <li>描述现象：没有目标地址的导读卡片渲染出可聚焦的空链接。工单写明页面、记录和复现步骤。</li>
+        <li>明确验收条件：卡片仍显示标题和正文。没有目标时不生成链接，也不占用 Tab 焦点。有目标时链接保留文字并支持键盘操作。</li>
+        <li>修改 Fluid 条件，在 DDEV 的 TYPO3 环境中运行项目检查。清空缓存后渲染两条记录，检查 HTML，并在浏览器中测试 Tab 顺序。</li>
+        <li>提交范围明确的 PR，附工单、代码差异、测试命令、结果及前后对比。审查者复跑两种情况并决定是否合并。</li>
+        </ul>
+      hu: |-
+        <ul>
+        <li>Írja le a hibát. A cél nélküli ajánló üres, fókuszálható linket hoz létre. Adja meg az oldalt, a rekordot és a reprodukció lépéseit.</li>
+        <li>Rögzítse az átvételi feltételeket. A cím és a szöveg látható marad. Cél nélkül nincs link és tabulátoros fókuszpont. Céllal a link felirata megmarad, és billentyűzettel is használható.</li>
+        <li>Módosítsa a Fluid-feltételt, majd futtassa a projekt ellenőrzéseit DDEV-ben, TYPO3 alatt. Üres gyorsítótárral jelenítse meg mindkét rekordot, nézze át a HTML-t, és próbálja ki a fókuszsorrendet.</li>
+        <li>Nyisson kis PR-t a feladattal, a diff-fel, a tesztparancsokkal, az eredményekkel és az előtte-utána bizonyítékokkal. Az ellenőrző mindkét esetet kipróbálja, majd dönt a beolvasztásról.</li>
+        </ul>
+  - id: devin
+    type: text
+    header:
+      en: 'Our current implementation'
+      de: 'Unsere derzeitige Lösung'
+      zh: 我们目前的实现
+      hu: 'Jelenlegi megoldásunk'
+    html:
+      en: '<p>We currently use Devin for this workflow. Give it a bounded task and a test environment, then review the evidence in the PR.</p>'
+      de: '<p>Wir setzen dafür derzeit Devin ein. Geben Sie ihm eine abgegrenzte Aufgabe und eine Testumgebung. Prüfen Sie anschließend die Nachweise im PR.</p>'
+      zh: '<p>我们目前用 Devin 执行这套流程。给它范围明确的任务和测试环境，再到 PR 中核对证据。</p>'
+      hu: '<p>Ehhez jelenleg a Devint használjuk. Adjon neki körülhatárolt feladatot és tesztkörnyezetet, majd nézze át a PR bizonyítékait.</p>'
+    link: '@page:devin'
+    link_text:
+      en: 'How we use Devin'
+      de: 'So setzen wir Devin ein'
+      zh: '我们如何使用 Devin'
+      hu: 'Hogyan használjuk a Devint'
+  - id: related
+    type: cards
+    header:
+      en: 'Work locally'
+      de: 'Lokal arbeiten'
+      zh: 在本地工作
+      hu: 'Helyi munka'
+    columns: '1'
+    items:
+      - title: 'T3 Code'
+        text:
+          en: '<p>Work through a coding task with a local agent and review its diff.</p>'
+          de: '<p>Mit einem lokalen Agenten an einer Aufgabe arbeiten und seinen Diff prüfen.</p>'
+          zh: '<p>与本地智能体一起处理任务并审阅代码差异。</p>'
+          hu: '<p>Dolgozzon helyi ágenssel, és ellenőrizze a módosításokat.</p>'
+        link: '@page:t3code'
+  - id: sources
+    type: sources
+    items:
+      - title: 'Cognition · Devin'
+        url: 'https://devin.ai/'
+        read: '2026-12-18'
+      - title: 'Introducing Devin'
+        url: 'https://docs.devin.ai/get-started/devin-intro'
+        read: '2026-12-18'
+      - title: 'Cognition · Software Factory Bot'
+        url: 'https://devin.ai/bots/templates/software-factory'
+        read: '2026-12-18'
+      - title:
+          en: 'Our project notes'
+          de: 'Eigene Projektdokumentation'
+          zh: 我们的项目记录
+          hu: 'Saját projektdokumentáció'
+        url: ''
+        read: none
