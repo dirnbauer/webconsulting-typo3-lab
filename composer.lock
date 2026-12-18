@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "8acd5a467d9a763c89ec677b9ac1c282",
+    "content-hash": "d7a02532293bcee571e5a2931ecdf0fc",
     "packages": [
         {
             "name": "apache-solr-for-typo3/solr",
@@ -3395,16 +3395,16 @@
         },
         {
             "name": "netresearch/nr-llm",
-            "version": "v0.55.3",
+            "version": "v0.55.4",
             "source": {
                 "type": "git",
                 "url": "https://github.com/lufox-digital/t3x-nr-llm.git",
-                "reference": "3f3ae9765940d219a9202eb33232a1661a0417fd"
+                "reference": "e873ec1f2718bd1eaeacc7ded134c4cd68c7e22c"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/lufox-digital/t3x-nr-llm/zipball/3f3ae9765940d219a9202eb33232a1661a0417fd",
-                "reference": "3f3ae9765940d219a9202eb33232a1661a0417fd",
+                "url": "https://api.github.com/repos/lufox-digital/t3x-nr-llm/zipball/e873ec1f2718bd1eaeacc7ded134c4cd68c7e22c",
+                "reference": "e873ec1f2718bd1eaeacc7ded134c4cd68c7e22c",
                 "shasum": ""
             },
             "require": {
@@ -3430,7 +3430,7 @@
                 "nikic/php-parser": "^5.4",
                 "open-telemetry/sdk": "^1.9",
                 "phpunit/phpcov": "^10.0 || ^11.0 || ^12.0 || ^13.0",
-                "thieleundklose/autotranslate": "^3.6",
+                "thieleundklose/autotranslate": "^3.7",
                 "tpwd/ke_search": "^7.0",
                 "typo3/cms-dashboard": "^13.4 || ^14.3",
                 "typo3/cms-filemetadata": "^13.4 || ^14.3",
@@ -3457,7 +3457,7 @@
                     "Package": {
                         "providesPackages": []
                     },
-                    "version": "0.55.3",
+                    "version": "0.55.4",
                     "web-dir": ".Build/Web",
                     "extension-key": "nr_llm"
                 },
@@ -3502,8 +3502,8 @@
                 "issues": "https://github.com/lufox-digital/t3x-nr-llm/issues",
                 "source": "https://github.com/lufox-digital/t3x-nr-llm"
             },
-            "time": "2026-12-12T07:49:04+00:00",
-            "published-time": "2026-12-12T09:02:41+00:00"
+            "time": "2026-12-16T16:04:42+00:00",
+            "published-time": "2026-12-16T16:38:35+00:00"
         },
         {
             "name": "netresearch/nr-mcp-agent",
@@ -13133,16 +13133,16 @@
         },
         {
             "name": "webconsulting/desiderio",
-            "version": "v4.42.1",
+            "version": "v4.42.2",
             "source": {
                 "type": "git",
                 "url": "https://github.com/dirnbauer/desiderio.git",
-                "reference": "c1bb5dde22004db04387fa9734e4536ebde6ca7f"
+                "reference": "4111186c8ec7d2cfed39c9290e56a97c2891c92a"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/dirnbauer/desiderio/zipball/c1bb5dde22004db04387fa9734e4536ebde6ca7f",
-                "reference": "c1bb5dde22004db04387fa9734e4536ebde6ca7f",
+                "url": "https://api.github.com/repos/dirnbauer/desiderio/zipball/4111186c8ec7d2cfed39c9290e56a97c2891c92a",
+                "reference": "4111186c8ec7d2cfed39c9290e56a97c2891c92a",
                 "shasum": ""
             },
             "require": {
@@ -13185,7 +13185,7 @@
             "extra": {
                 "typo3/cms": {
                     "extension-key": "desiderio",
-                    "version": "4.42.1",
+                    "version": "4.42.2",
                     "Package": {
                         "providesPackages": []
                     }
@@ -13236,7 +13236,7 @@
                 }
             ],
             "description": "Desiderio — shadcn/ui-inspired Fluid 5 component library, 244 Desiderio Content Blocks, and theme layer for TYPO3 14",
-            "time": "2026-12-14T01:34:35+00:00"
+            "time": "2026-12-18T08:12:39+00:00"
         },
         {
             "name": "webconsulting/docx-editor",
@@ -17449,7 +17449,7 @@
     },
     "platform-dev": {},
     "platform-overrides": {
-        "php": "8.5.13"
+        "php": "8.5.14"
     },
     "plugin-api-version": "2.11.0"
 }
