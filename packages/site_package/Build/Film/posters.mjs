@@ -37,9 +37,11 @@ try {
         const film = read(path);
         if (filter && !filter.includes(film.id)) continue;
         const bytes = await encode(film.id, film.header, film.duration, film.width < film.height);
-        const hash = createHash('sha256').update(bytes).digest('hex').slice(0, 8);
         const old = film.poster;
-        film.poster = old.replace(/-[a-f0-9]{8}\.webp$/, '-' + hash + '.webp');
+        const digest = old.match(/-([a-f0-9]{8}|[a-f0-9]{12})\.webp$/);
+        if (!digest) throw Error('Missing content hash in ' + old);
+        const hash = createHash('sha256').update(bytes).digest('hex').slice(0, digest[1].length);
+        film.poster = old.replace(digest[0], '-' + hash + '.webp');
         film.bytes.poster = bytes.length;
         jobs.push({ target: join(dirname(path), film.poster), bytes, path, film, old });
     }

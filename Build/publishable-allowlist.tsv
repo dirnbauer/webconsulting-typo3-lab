@@ -11,6 +11,9 @@
 #
 # Keep entries narrow: a path, not a folder, wherever one file is meant.
 
+archive	packages/site_package/Resources/Private/Data/public-(sites|profiles)\.json\.gz	*	reproducible JSON snapshots of public Austrian institutions and their websites, read by the directory importer
+ipv4	packages/site_package/Resources/Public/Diagrams/typo3-upgrade-(de|en|hu|zh)\.html	1\.23\.82\.72	adjacent coordinates in Archify's inline GitHub SVG mask
+
 *	Build/Scripts/check-publishable\.sh|Build/publishable-allowlist\.tsv|Tests/Unit/Deployment/CheckPublishableTest\.php	*	the guard's own patterns, this list and the made-up samples of its test
 reports-path	\.gitignore	*	the entry that keeps internal reports out of the repository
 database-dump	Build/Scripts/sql/webconsulting-contact-blog\.sql	*	a hand-written UPDATE migration of demo author addresses, not a dump

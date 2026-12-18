@@ -327,6 +327,7 @@ def main():
         for key in KEYS:
             print(f'Building {key}', flush=True)
             build_film(key, tmp, strings)
+        run('node', HERE.parent / 'posters.mjs', '--film=' + ','.join(KEYS))
         for lang, localized in strings.items():
             path = DATA / f'Translations/desiderio/{lang}.d/practice-films.json'
             write_json(path, dict(language=lang, source='en', site='desiderio', strings=localized))
