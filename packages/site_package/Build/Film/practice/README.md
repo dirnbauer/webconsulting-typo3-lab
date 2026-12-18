@@ -8,7 +8,10 @@ python3 packages/site_package/Build/Film/practice/build.py --heroes-only
 python3 packages/site_package/Build/Film/practice/build.py
 ```
 
-The full build uses macOS Arial and the Samantha voice. Keep the `torland` and
+The full build uses macOS Arial and Samantha for the slide films.
+The [Gütezeichen relaunch](guetezeichen/README.md) has its own Kokoro build
+with the homepage voice, real subpages and four caption tracks. The full
+build also runs that renderer. Keep the `torland` and
 `combsol` checkouts alongside the Lab checkout. The TORLANDER portrait film uses
 the complete Bocki clip, retains its original audio stream and copies its
 original German VTT. The translated cue timing comes from that same VTT.
