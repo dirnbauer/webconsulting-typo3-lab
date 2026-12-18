@@ -14,7 +14,7 @@ final class LabHighlightsTest extends TestCase
 {
     private const RESOURCES = __DIR__ . '/../../../Resources/';
 
-    public function testHostingIsASingleIndependentPageWithThreeDiagrams(): void
+    public function testHostingIsASinglePageWithThreeIllustrationsAndTheKanikoWorkflow(): void
     {
         $section = DeveloperToolsPayload::hosting();
         self::assertSame([], $section->problems(self::RESOURCES . 'Public/Images/DeveloperTools', DeveloperToolsPayload::HOSTING_SLUG));
@@ -23,6 +23,9 @@ final class LabHighlightsTest extends TestCase
         self::assertSame(123, $records[0]['pid']);
         self::assertSame('/resources/hosting-with-coolify', $records[0]['set']['slug']);
         self::assertCount(3, array_filter($records, static fn (array $record): bool => isset($record['files']['media'][0])));
+        $workflow = array_column($records, 'set', 'key')[DeveloperToolsPayload::elementKey('hosting', 'kaniko')];
+        self::assertSame('sitepackage_upgradeworkflow', $workflow['CType']);
+        self::assertSame('kaniko', $workflow['variant']);
     }
 
     #[DataProvider('languages')]

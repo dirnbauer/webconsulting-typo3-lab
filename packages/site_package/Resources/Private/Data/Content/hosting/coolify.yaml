@@ -125,6 +125,25 @@ blocks:
           zh: '<p>Uptime Kuma 从另一台服务器访问公网网址。即使 Web 容器运行正常，也能发现代理返回的错误。</p>'
           hu: '<p>Az Uptime Kuma egy másik szerverről kéri le a nyilvános weboldalt. Így a proxy hibája akkor is észrevehető, ha a webkonténer rendben fut.</p>'
   -
+    id: kaniko
+    type: workflow
+    variant: kaniko
+    header:
+      en: 'From Kaniko to Coolify'
+      de: 'Von Kaniko zu Coolify'
+      zh: '从 Kaniko 到 Coolify'
+      hu: 'A Kanikótól a Coolifyig'
+    text:
+      en: 'A push to main starts two GitLab jobs. Kaniko reads a separate Dockerfile for each image and builds both without a Docker daemon. Once GitHub checks pass for the same commit, GitLab records the release request in Coolify. Our controller pulls only the web image by its commit ID. Solr keeps running.'
+      de: 'Ein Push auf main startet zwei GitLab-Jobs. Kaniko liest für jedes Image ein eigenes Dockerfile und baut beide ohne Docker-Daemon. Sobald die GitHub-Tests für denselben Commit bestanden sind, hinterlegt GitLab den Auftrag in Coolify. Unser Dienst lädt anhand der Commit-ID nur das Web-Image. Solr läuft weiter.'
+      zh: '推送到 main 分支会启动两个 GitLab 任务。Kaniko 分别读取两个 Dockerfile，无需 Docker 守护进程就能构建两个镜像。同一次提交通过 GitHub 检查后，GitLab 将发布请求写入 Coolify。主机控制器只按提交 ID 拉取 Web 镜像，Solr 继续运行。'
+      hu: 'A main ágra küldött módosítás két GitLab-feladatot indít. A Kaniko külön Dockerfile alapján, Docker-démon nélkül készíti el a két konténerképet. Ha az adott commit átment a GitHub ellenőrzésein, a GitLab rögzíti a kiadási kérést a Coolifyban. A vezérlőnk a commit azonosítója alapján csak a webes képet tölti le. A Solr tovább fut.'
+    link_text:
+      en: 'Open the Kaniko diagram'
+      de: 'Kaniko-Diagramm öffnen'
+      zh: '打开 Kaniko 流程图'
+      hu: 'A Kaniko folyamatábrájának megnyitása'
+  -
     id: sites
     type: section
     anchor: sites

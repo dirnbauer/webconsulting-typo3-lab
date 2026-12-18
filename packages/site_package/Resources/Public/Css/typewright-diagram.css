@@ -22,7 +22,8 @@
     border: 1px solid var(--border, currentColor);
 }
 
-.typewright-diagram--review iframe {
+.typewright-diagram--review iframe,
+.typewright-diagram--kaniko iframe {
     min-inline-size: 44rem;
 }
 

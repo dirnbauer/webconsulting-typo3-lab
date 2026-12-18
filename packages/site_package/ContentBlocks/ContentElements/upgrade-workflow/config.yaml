@@ -1,7 +1,7 @@
 name: site-package/upgrade-workflow
 typeName: sitepackage_upgradeworkflow
 title: 'TYPO3 workflow'
-description: 'An interactive diagram of a TYPO3 upgrade or editorial review.'
+description: 'An interactive diagram of a TYPO3 upgrade, editorial review or Kaniko build.'
 group: data
 prefixFields: false
 basics:
@@ -16,6 +16,7 @@ fields:
     items:
       - { label: 'TYPO3 upgrade', value: upgrade }
       - { label: 'Editorial review', value: review }
+      - { label: 'Kaniko to Coolify', value: kaniko }
     default: upgrade
   - identifier: header
     useExistingField: true

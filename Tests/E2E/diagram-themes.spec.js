@@ -72,7 +72,7 @@ for (const [url, names] of Object.entries(diagrams)) {
   });
 }
 
-for (const url of ["/ai/typewright-connector/", ...["a2a", "a2ui", "ag-ui", "ap2", "ucp"].map(id => "/agent-nexus/" + id + "/")]) {
+for (const url of ["/ai/typewright-connector/", "/resources/hosting-with-coolify/", ...["a2a", "a2ui", "ag-ui", "ap2", "ucp"].map(id => "/agent-nexus/" + id + "/")]) {
   test(`interactive diagram follows the page on ${url}`, async ({ page }) => {
     await page.goto(url, { waitUntil: "domcontentloaded" });
     const frame = page.locator("[data-anx-diagram-frame]").first();
@@ -87,6 +87,21 @@ for (const url of ["/ai/typewright-connector/", ...["a2a", "a2ui", "ag-ui", "ap2
         "--arrow-emphasis", mode === "light" ? "#145e74" : "#74d4ef"
       );
     }
+  });
+}
+
+for (const language of ["en", "de", "zh", "hu"]) {
+  test(`Kaniko workflow on the ${language} hosting guide`, async ({ page }) => {
+    const prefix = language === "en" ? "" : "/" + language;
+    await page.goto(prefix + "/resources/hosting-with-coolify/", { waitUntil: "domcontentloaded" });
+    const frame = page.locator("main [data-anx-diagram-frame]");
+    await expect(frame).toHaveAttribute("src", new RegExp(`typo3-kaniko-${language}\\.html`));
+    await frame.scrollIntoViewIfNeeded();
+    const diagram = frame.contentFrame().locator("svg[data-layout-contract]");
+    await expect(diagram).toHaveAttribute("role", "group");
+    await expect(diagram.locator('[data-node-id="kaniko"]')).toContainText("Kaniko");
+    await expect(diagram.locator('[data-node-id="coolify"]')).toContainText("Coolify");
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1)).toBe(true);
   });
 }
 
