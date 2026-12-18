@@ -7,6 +7,13 @@ const headings = {
   hu: "Stratégiánk 10 pontban",
 };
 
+const elementEditing = {
+  en: "Edit each interface element through chat",
+  de: "Jedes Element per Chatbox bearbeiten",
+  zh: "通过聊天框编辑每个界面元素",
+  hu: "Minden felületi elem szerkesztése csevegéssel",
+};
+
 for (const [language, heading] of Object.entries(headings)) {
   const prefix = language === "en" ? "" : `/${language}`;
   test(`TYPO3 v14 strategy in ${language} shows the decisions, evidence and recovery steps`, async ({ page }) => {
@@ -18,6 +25,13 @@ for (const [language, heading] of Object.entries(headings)) {
     await expect(page).toHaveURL(`${prefix}/typo3-v14-strategy/#top-10`);
     await expect(rules.getByRole("heading", { name: heading, exact: true })).toBeInViewport();
     await expect(rules.locator("ol > li h3")).toHaveCount(10);
+    const points = rules.locator("ol > li");
+    await expect(points.first().locator("h3")).toHaveText(elementEditing[language]);
+    const agentAccess = points.nth(1);
+    await expect(agentAccess.locator("h3")).toContainText("Do it for the agents.");
+    await expect(agentAccess.getByRole("link")).toHaveAttribute("href", "https://www.linkedin.com/pulse/apis-guillermo-rauch-aeupf");
+    await expect(agentAccess).toContainText("API");
+    await expect(agentAccess).toContainText(/token|令牌/i);
     await expect(rules.locator("ol > li p")).toHaveCount(10);
     await expect(rules.locator("ol > li a")).toHaveCount(10);
     const examples = rules.locator('a[href^="#"]');
