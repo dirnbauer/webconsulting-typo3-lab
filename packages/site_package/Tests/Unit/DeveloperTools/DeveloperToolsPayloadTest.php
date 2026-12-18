@@ -54,11 +54,18 @@ final class DeveloperToolsPayloadTest extends TestCase
     {
         $section = DeveloperToolsPayload::practice();
         self::assertSame([], $section->problems(dirname(__DIR__, 3) . '/Resources/Public/Images/DeveloperTools', '/resources'));
+        $pairs = [
+            '@NEW_devtools_page_saferinternet' => 0,
+            '@NEW_devtools_page_guetezeichen' => 0,
+            '@NEW_devtools_page_combsol' => 0,
+        ];
         $screenshots = [];
         foreach ($section->payload(self::ROOT)['records'] as $record) {
             $fields = $record['set'];
             if (($fields['CType'] ?? '') === 'sitepackage_comparison') {
-                self::assertSame('@NEW_devtools_page_saferinternet', $record['pid']);
+                self::assertArrayHasKey($record['pid'], $pairs);
+                $number = ++$pairs[$record['pid']];
+                self::assertStringStartsWith($number . '. ', $fields['header']);
                 self::assertCount(2, $record['files']['media']);
                 foreach ($record['files']['media'] as $index => $image) {
                     self::assertStringEndsWith($index === 0 ? '-before.webp' : '-after.webp', $image['source']);
@@ -68,8 +75,10 @@ final class DeveloperToolsPayloadTest extends TestCase
                 }
             }
         }
-        self::assertCount(20, $screenshots);
-        self::assertCount(20, array_unique($screenshots));
+        foreach ($pairs as $page => $count) {
+            self::assertSame(10, $count, $page);
+        }
+        self::assertCount(60, array_unique($screenshots));
     }
 
     public function testEveryModelHasTheSameCoreAndACaptionedFilmAfterTheHero(): void
