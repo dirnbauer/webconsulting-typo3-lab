@@ -24,6 +24,7 @@ export const topics = {
     'docx-editor': ['Word in TYPO3', 'file-pen-line'],
     'easy-workspace': ['Drafts & review', 'git-branch'],
     features: ['TYPO3 Lab', 'wrench'],
+    guetezeichen: ['Website relaunch', 'badge-check', 'Gütezeichen Österreich'],
     hardware: ['Local AI', 'cpu', 'Choosing hardware'],
     home: ['In 100 seconds', 'layers', 'Desiderio'],
     'how-we-earn': ['Open source', 'hand-coins', 'How we earn'],

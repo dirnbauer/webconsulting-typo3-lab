@@ -1,0 +1,65 @@
+key: updates
+parent: resources
+slug: /resources/typo3-14-in-practice
+title:
+  en: TYPO3 14 in practice
+  de: TYPO3 14 in der Praxis
+  zh: TYPO3 14 实践
+  hu: TYPO3 14 a gyakorlatban
+description:
+  en: How do you test a website relaunch? Start with a task people come to the site to complete. Then check what editors need to keep that service up to date.
+  de: Wie prüft man einen Website-Relaunch? Starten Sie mit einer Aufgabe, die Besucher auf der Website erledigen wollen. Prüfen Sie dann, wie die Redaktion die Inhalte aktuell hält.
+  zh: 如何检验网站改版的效果？先完成一项访客常做的任务，再检查编辑能否及时更新相关内容。
+  hu: Hogyan tesztelhető egy megújult webhely? Induljon ki egy látogatói feladatból, majd nézze meg, miként tarthatják naprakészen a tartalmat a szerkesztők.
+blocks:
+  - id: hero
+    type: hero
+    layout: split
+    eyebrow:
+      en: Project reports
+      de: Projektberichte
+      zh: 项目报告
+      hu: Projektbeszámolók
+    header:
+      en: TYPO3 14 in practice
+      de: TYPO3 14 in der Praxis
+      zh: TYPO3 14 实践
+      hu: TYPO3 14 a gyakorlatban
+    text:
+      en: How do you test a website relaunch? Start with a task people come to the site to complete. Then check what editors need to keep that service up to date.
+      de: Wie prüft man einen Website-Relaunch? Starten Sie mit einer Aufgabe, die Besucher auf der Website erledigen wollen. Prüfen Sie dann, wie die Redaktion die Inhalte aktuell hält.
+      zh: 如何检验网站改版的效果？先完成一项访客常做的任务，再检查编辑能否及时更新相关内容。
+      hu: Hogyan tesztelhető egy megújult webhely? Induljon ki egy látogatói feladatból, majd nézze meg, miként tarthatják naprakészen a tartalmat a szerkesztők.
+    image:
+      file: guetezeichen-verzeichnis.webp
+      alt:
+        en: Certified shops alongside filters for name, initial letter, target group and category
+        de: Zertifizierte Shops mit Filtern für Name, Anfangsbuchstabe, Zielgruppe und Kategorie
+        zh: 认证网店名录旁的名称、首字母、客户群和行业筛选项
+        hu: A minősített boltok listája név, kezdőbetű, célcsoport és kategória szerinti szűrőkkel
+  - id: guetezeichen
+    type: text
+    layout: media-left
+    header:
+      en: Relaunching the Gütezeichen Österreich website
+      de: Website-Relaunch für Gütezeichen Österreich
+      zh: 奥地利电商认证网站全面改版
+      hu: Megújult a Gütezeichen Österreich webhelye
+    html:
+      en: <p>Change the number of employees in the quote form. Does the fee change? Open a certificate from the directory. Is it for the shop you are visiting?</p>
+      de: <p>Ändern Sie die Mitarbeiterzahl im Anfrageformular. Ändert sich die Gebühr? Öffnen Sie dann ein Zertifikat im Verzeichnis. Passt die Webadresse zum besuchten Shop?</p>
+      zh: <p>修改报价表单里的员工人数，看看年费是否随之变化。再从网店名录中打开证书，核对上面的网址是否与所访问的网店一致。</p>
+      hu: <p>Változtassa meg a létszámot az ajánlatkérő űrlapon. Változik a díj? Nyisson meg egy tanúsítványt a jegyzékből. Egyezik a webcím a felkeresett boltéval?</p>
+    image:
+      file: guetezeichen-angebot.webp
+      alt:
+        en: Annual fee estimate for a shop with 11–30 employees, directly below the staff selector
+        de: Die geschätzte Jahresgebühr für 11–30 Beschäftigte steht direkt unter der Auswahl im Formular.
+        zh: 在报价表单中选择 11–30 名员工后，下方显示对应的预计年费。
+        hu: A 11–30 fős vállalkozás becsült éves díja közvetlenül a létszámválasztó alatt jelenik meg.
+    link: '@page:guetezeichen'
+    link_text:
+      en: Read the case study
+      de: Zum Projektbericht
+      zh: 阅读项目案例
+      hu: A projekt bemutatása

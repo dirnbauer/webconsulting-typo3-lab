@@ -57,6 +57,12 @@ final class DeveloperToolsPayload
     ];
     /** A source read on another day names it on the item: `read: '2026-12-06'`. `read: none` is our own record, which has no reading date. */
     public const SOURCES_DATES = [
+        '2026-12-18' => [
+            'en' => 'read on 18 December 2026',
+            'de' => 'gelesen am 18. Dezember 2026',
+            'zh' => '2026 年 12 月 18 日查阅',
+            'hu' => 'olvasva: 2026. december 18.',
+        ],
         '2026-12-15' => [
             'en' => 'read on 15 December 2026',
             'de' => 'gelesen am 15. Dezember 2026',
@@ -116,6 +122,11 @@ final class DeveloperToolsPayload
     public static function debugging(): self
     {
         return self::fromDirectory(dirname(self::directory()) . '/debugging');
+    }
+
+    public static function practice(): self
+    {
+        return self::fromDirectory(dirname(self::directory()) . '/practice');
     }
 
     public static function hosting(): self
@@ -239,7 +250,11 @@ final class DeveloperToolsPayload
                     }
                 }
             }
-            if ($hero !== 1 || ($page['blocks'][0]['type'] ?? '') !== 'hero') {
+            if ($key === 'resources' && $parent === 'root' && $sectionSlug === '/resources') {
+                if ($hero !== 0) {
+                    $problems[] = 'The existing resource hub already has a hero.';
+                }
+            } elseif ($hero !== 1 || ($page['blocks'][0]['type'] ?? '') !== 'hero') {
                 $problems[] = sprintf('%s: the first block, and only that one, must be the hero.', $key);
             }
             foreach ($this->translatable($page) as $value) {
@@ -268,7 +283,12 @@ final class DeveloperToolsPayload
         foreach ($this->pages as $page) {
             $key = (string)$page['key'];
             $parent = (string)$page['parent'];
-            $pid = $parent === 'root' ? $root : '@' . self::pageKey($parent);
+            // The Resources landing page is owned by Desiderio. Only add the
+            // marked cards there, never replace its title, layout or intro.
+            if ($key === 'resources') {
+                continue;
+            }
+            $pid = in_array($parent, ['root', 'resources'], true) ? $root : '@' . self::pageKey($parent);
             $records[] = [
                 'table' => 'pages',
                 'action' => 'create',
@@ -297,6 +317,9 @@ final class DeveloperToolsPayload
                 $block['_after'] = $previous;
                 $previous = (string)($block['type'] ?? '');
                 foreach ($this->blockRecords($key, $block) as $record) {
+                    if ($key === 'resources') {
+                        $record['pid'] = $record['match']['pid'] = $root;
+                    }
                     if ($resolvePage !== null && isset($record['set']['content'])) {
                         $record['set']['content'] = preg_replace_callback(
                             '~t3://page\?uid=@(/[a-z0-9/-]+)~',
