@@ -58,7 +58,7 @@ Then, after a `ddev snapshot`:
 3. `ddev exec vendor/bin/typo3 webcon-jev:examples:seed` (always after 1: the styleguide seed replaces the content of the Powermail Lab page, including the overview section that lists forms 07–11)
 4. `ddev exec vendor/bin/typo3 webcon-templates:overview:seed` (after 1, which creates its parent page /features: the Templates overview with screenshots of the ten template sites, Desiderio content elements only; DataHandler only, a second run reports 0 changes, `--allow-production` on production; the film is added once the film pipeline has written `Fixtures/Overview/film/film.json`)
    Before the film import, run `ddev exec vendor/bin/typo3 sitepackage:seed-developer-tools` without a resource flag. It creates the Developer tools pages, including OpenIDEA, T3 Code and the local model guides. Verify their translation fragments with `ddev exec php packages/site_package/Build/Scripts/build-developer-tools-memory.php --check`. The film importer needs these pages in the tree. A poster refresh skips missing pages.
-4a. `ddev exec vendor/bin/typo3 sitepackage:films:seed` (always after 1, which deletes every Desiderio element on its pages, the films too: puts each film of `Fixtures/Films/` right after its page's first element, with the expandable transcript below; files go to `fileadmin/films/<id>/`; a second run reports 0 changes, `--film=<id>` limits it, `--allow-production` on production)
+4a. Run `ddev exec vendor/bin/typo3 sitepackage:films:seed` after step 1. It places each film and expandable transcript from `Fixtures/Films/` according to the fixture, by default after the first element. Files go to `fileadmin/films/<id>/`. A second run reports 0 changes. Use `--film=<id>` for one film and `--allow-production` on production.
 5. `ddev exec vendor/bin/typo3 sitepackage:content:translate --site=desiderio` (always after 1–4a: it translates what they created into German, Chinese and Hungarian and leaves the translations of steps 2 and 3 alone)
 6. `ddev exec vendor/bin/typo3 desiderio:starter:seed --preset=corporate --root-map=corporate:740` (without `--hide-unmanaged-children`, which would hide the element library folder)
 7. `ddev exec vendor/bin/typo3 desiderio:library:seed --parent=505 --hosts=desiderio,innesto,core`, then `--parent=740`, `--parent=1290 --hosts=astryx_typo3,core`, and `--parent=933 --locale=de`
@@ -96,8 +96,10 @@ cut's recipe stays in `Build/Film/talk/` but its MP4 is not a fixture any more.
 
 Since 2026-11-05 (plan `docs/plans/2026-11-05-open-source-sales-plan.md`, 6.1 and 6.2) the home page carries
 only the product film, a seeded Desiderio block; the films seeder puts nothing on `/` any more. The
-placements of the films that used to be there: `typo3-v14-strategy` → `[{"slug": "/typo3-v14-strategy"}]`
-(the strategy page only), `lab-overview` → `[{"slug": "/resources"}]` (Lab and resources, after the hero),
+strategy film and its transcript follow the comparison table on `/typo3-v14-strategy`. Its placement
+uses `"after": {"header": "Where each part stands today"}` so the opening example and the ten points stay
+together. Keep that heading in sync with the film spec and fixture if it changes. The other placements
+are `lab-overview` → `[{"slug": "/resources"}]` (Lab and resources, after the hero) and
 `usability-slogans` (long cut) → `[{"slug": "/usability-slogans"}]`. The model film `how-we-earn` ("Free
 software, paid care", spec `Build/Film/films/how-we-earn.mjs`, about 58 s) goes on `/pricing/how-we-earn`
 after its hero (`[{"slug": "/pricing/how-we-earn"}]`). The two new pages come from the styleguide seed

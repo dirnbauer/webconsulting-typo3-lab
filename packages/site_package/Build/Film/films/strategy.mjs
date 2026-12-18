@@ -1,11 +1,11 @@
 /**
- * The strategy film typo3-v14-strategy: on /typo3-v14-strategy after its hero
+ * The strategy film typo3-v14-strategy: on /typo3-v14-strategy after its comparison table
  * (film.json placements; the home placement after "Five points for all our
  * software" was removed on 2026-11-05, plan 2026-11-05 6.1; background orbits,
  * bed focus).
  *
- * Shape: hook, title, the five points in two scenes (3 + 2, the same texts as
- * the page's checklist), a grid of lab screens that run parts of it today,
+ * Original cut: hook, title, the five shared product principles in two scenes
+ * (3 + 2, from the home page), a grid of lab screens that run parts of it today,
  * the strategy page itself for decision D13 (the five points are the standard
  * for all our software: communicated, not an audit), end. The stills of the
  * strategy page come from desiderio's Build/Data/feature-screenshots.strategy.json.
@@ -28,7 +28,7 @@ export default {
         name: 'Our TYPO3 v14 strategy',
         page: 1121,
         slug: '/typo3-v14-strategy',
-        placements: [{ slug: '/typo3-v14-strategy' }],
+        placements: [{ slug: '/typo3-v14-strategy', after: { header: 'Where each part stands today' } }],
         title: 'TYPO3 v14 and AI agents: strategy film',
         video: { description: '<p>Our strategy for TYPO3 v14 and AI agents, 2026 to 2030: five points that are the standard for everything we build. Narrated, with English captions.</p>' },
         url: `${HOST}/typo3-v14-strategy/`,

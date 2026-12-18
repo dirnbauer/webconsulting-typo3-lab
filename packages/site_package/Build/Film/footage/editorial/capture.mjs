@@ -10,7 +10,7 @@ try {
     for (const [url, shots] of [
         ['/', { home: null, create: 'Change the theme in three steps' }],
         ['/pricing/how-we-earn/', { pricing: null, free: 'What is always free, and what costs money', client: 'The first live client site', care: 'Care: we run your site' }],
-        ['/typo3-v14-strategy/', { strategy: null, permissions: 'The strategy in five points', roadmap: 'Where each part stands today' }],
+        ['/typo3-v14-strategy/', { strategy: null, permissions: 'Check what an agent could do', roadmap: 'Where each part stands today' }],
     ]) {
         await open(page, url, { scroll: false });
         for (const [name, title] of Object.entries(shots)) {
