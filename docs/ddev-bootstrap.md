@@ -47,9 +47,9 @@ Without it the lab boots all the same; only the WorkOS sign-in stays inactive.
 Where every secret lives: [Coolify deployment](coolify-deployment.md#secrets-where-they-live).
 
 Open `https://webconsulting-typo3-lab.ddev.site/typo3/`. The supplied local demo
-account is `admin` / `Demo123*`. PHP 8.5, Node.js 26.12.1 and the DDEV services are
+account is `admin` / `Demo123*`. PHP 8.5, Node.js 26.15.1 and the DDEV services are
 configured in `.ddev/config.yaml`. DDEV 1.25.4 or newer is required.
-The build uses npm 12.2.1 on the host, CI and DDEV.
+The build uses npm 12.2.3 on the host, CI and DDEV.
 
 Run npm inside DDEV. Host-installed native dependencies can make the Linux
 build fail with missing Rolldown bindings. `ddev npm ci` reinstalls exactly the
