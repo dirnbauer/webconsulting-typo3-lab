@@ -7,11 +7,28 @@ const labels = {
   hu: ["Előtte", "Utána"],
 };
 
-for (const [language, sides] of Object.entries(labels)) {
-  const prefix = language === "en" ? "" : "/" + language;
-  test(language + " Saferinternet shows ten comparisons and all 38 changes in order", async ({ page }) => {
-    await page.goto(prefix + "/resources/typo3-14-in-practice/saferinternet/");
-    for (const id of ["search", "brochures", "newsletter", "more-changes"]) {
+const reports = [
+  { slug: "saferinternet", count: 38, links: ["search", "brochures", "newsletter"] },
+  { slug: "guetezeichen", count: 38, links: ["costs", "criteria", "directory"] },
+  { slug: "combsol", count: 42, links: ["industry", "engineering", "locations"] },
+];
+
+for (const report of reports) {
+  for (const [language, sides] of Object.entries(labels)) {
+    checkComparisons(report, language, sides);
+  }
+}
+
+function checkComparisons({ slug, count, links }, language, sides) {
+  test(`${language} ${slug} shows ten comparisons and all ${count} changes in order`, async ({ page }) => {
+    const prefix = language === "en" ? "" : "/" + language;
+    await page.goto(`${prefix}/resources/typo3-14-in-practice/${slug}/`);
+    if (slug !== "saferinternet") {
+      await page.locator('main a[href="#changes"]').click();
+      await expect(page).toHaveURL(/#changes$/);
+      await expect(page.locator("#changes")).toBeInViewport();
+    }
+    for (const id of [...links, "more-changes"]) {
       await expect(page.locator('main a[href="#' + id + '"]')).toHaveCount(1);
       await expect(page.locator("#" + id)).toHaveCount(1);
     }
@@ -21,9 +38,10 @@ for (const [language, sides] of Object.entries(labels)) {
 
     const pairs = page.locator("main .lab-comparison__pair");
     await expect(pairs).toHaveCount(10);
+    await expect(page.locator("main .textmedia img")).toHaveCount(0);
     const numbers = await page.locator("main .lab-comparison__heading, main .textmedia__richtext strong")
       .evaluateAll(entries => entries.map(entry => entry.textContent.trim().match(/^(\d+)\. /)?.[1]).filter(Boolean).map(Number));
-    expect(numbers).toEqual(Array.from({ length: 38 }, (_, index) => index + 1));
+    expect(numbers).toEqual(Array.from({ length: count }, (_, index) => index + 1));
     expect(await pairs.locator("figcaption strong").allTextContents().then(texts => texts.map(text => text.trim())))
       .toEqual(Array(10).fill(sides).flat());
     const pictures = await pairs.locator("figure").evaluateAll(figures => Promise.all(figures.map(async figure => {

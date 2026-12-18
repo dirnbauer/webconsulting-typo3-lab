@@ -45,6 +45,12 @@ for (const lang of ["en", "de", "zh", "hu"]) {
       await expect(transcript.locator("strong:visible")).toHaveCount(film.transcript.length);
       for (const { at } of film.transcript) await expect(transcript).toContainText(at);
       if (film.id === "updates") {
+        const logos = main.locator("img").first();
+        await expect(logos).toHaveAttribute("alt", /Saferinternet\.at.*Combustion Solutions/);
+        expect(await logos.evaluate(async image => {
+          await image.decode();
+          return image.naturalWidth / image.naturalHeight;
+        })).toBeCloseTo(1.6, 2);
         for (const slug of ["saferinternet", "guetezeichen", "combsol"]) {
           await expect(main.locator(`a[href="${expected}${slug}/"]`).first()).toBeVisible();
         }
