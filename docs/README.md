@@ -6,6 +6,7 @@ extension-specific behaviour remains in each extension repository.
 
 | Document | Purpose |
 |---|---|
+| [Writing skills](content/writing-skills.md) | Review copy, create Desiderio pages and maintain the Skillflow writing list. |
 | [Desiderio template audit](content/desiderio-audit-2026-12-13.md) | Component use, test coverage and remaining findings for the 244 content elements. |
 | [coolify-deployment.md](coolify-deployment.md) | Deployment architecture and explicit DDEV synchronization procedures. |
 | [ddev-bootstrap.md](ddev-bootstrap.md) | Database/Fileadmin import, backups, reset and release snapshots. |
