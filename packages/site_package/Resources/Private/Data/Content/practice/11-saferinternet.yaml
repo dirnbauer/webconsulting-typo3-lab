@@ -1,0 +1,128 @@
+key: saferinternet
+parent: updates
+slug: /resources/typo3-14-in-practice/saferinternet
+title:
+  en: Saferinternet.at
+  de: Saferinternet.at
+  zh: Saferinternet.at
+  hu: Saferinternet.at
+description:
+  en: 'Saferinternet.at moved from TYPO3 12 to 14.3. Familiar routes stayed recognisable while search, materials and navigation got easier to use.'
+  de: 'Saferinternet.at wechselte von TYPO3 12 auf 14.3. Vertraute Wege blieben erkennbar, Suche, Materialien und Navigation wurden einfacher.'
+  zh: 'Saferinternet.at 从 TYPO3 12 升到 14.3，保留熟悉的访问路径，同时简化搜索、资料获取和导航。'
+  hu: 'A Saferinternet.at TYPO3 12-ről 14.3-ra váltott. A megszokott útvonalak felismerhetők maradtak, a keresés, az anyagok és a navigáció egyszerűbb lett.'
+film:
+  header:
+    en: 'A password game for the classroom'
+    de: 'Ein Passwort-Spiel für den Kindergarten'
+    zh: 幼儿园里的密码游戏
+    hu: 'Jelszavas játék óvodásoknak'
+  description:
+    en: 'Follow a teacher from a search for “Passwort” to a game about keys and passwords. The age filter narrows the results to two activities.'
+    de: 'Vom Suchbegriff „Passwort“ zum Bewegungsspiel mit Schlüsseln und Passwörtern. Der Filter „Kindergarten“ grenzt die Auswahl auf zwei Übungen ein.'
+    zh: '跟随教师搜索“Passwort”，再按幼儿园年龄段筛选出两个活动，看看如何用钥匙向孩子解释密码。'
+    hu: 'A „Passwort” keresés után az óvodás korosztályra szűrve két játék marad. Az egyikben a gyerekek kulcsok segítségével ismerkednek a jelszavakkal.'
+  alt:
+    en: 'Finding a kindergarten activity and downloading the handbook on Saferinternet.at'
+    de: 'Übung für den Kindergarten finden und das Handbuch auf Saferinternet.at herunterladen'
+    zh: '在 Saferinternet.at 上查找幼儿园活动并下载教学手册'
+    hu: 'Óvodai játék keresése és a kézikönyv letöltése a Saferinternet.at oldalon'
+blocks:
+  - id: hero
+    type: hero
+    layout: split
+    eyebrow:
+      en: 'Evolution over revolution'
+      de: 'Evolution statt Revolution'
+      zh: 循序改进
+      hu: 'Fokozatos megújulás'
+    header:
+      en: Saferinternet.at
+      de: Saferinternet.at
+      zh: Saferinternet.at
+      hu: Saferinternet.at
+    text:
+      en: 'Saferinternet.at moved from TYPO3 12 to 14.3. Familiar routes stayed recognisable while search, materials and navigation got easier to use.'
+      de: 'Saferinternet.at wechselte von TYPO3 12 auf 14.3. Vertraute Wege blieben erkennbar, Suche, Materialien und Navigation wurden einfacher.'
+      zh: 'Saferinternet.at 从 TYPO3 12 升到 14.3，保留熟悉的访问路径，同时简化搜索、资料获取和导航。'
+      hu: 'A Saferinternet.at TYPO3 12-ről 14.3-ra váltott. A megszokott útvonalak felismerhetők maradtak, a keresés, az anyagok és a navigáció egyszerűbb lett.'
+    image:
+      file: saferinternet.webp
+      alt:
+        en: 'Homepage screenshot'
+        de: 'Screenshot der Startseite'
+        zh: 首页截图
+        hu: 'Képernyőkép a kezdőlapról'
+  - id: migration
+    type: text
+    header:
+      en: 'What changed underneath'
+      de: 'Was sich unter der Oberfläche änderte'
+      zh: 底层有哪些变化
+      hu: 'Mi változott a felszín alatt?'
+    html:
+      en: '<p>The route went through 13.4. Site Sets replaced sys_template, Content Blocks took over from Mask, and the unused Webpack build went away. Inline SVG replaced the icon font, processed images use AVIF with WebP fallback, and scripts load where needed. Solr and Powermail were checked in the upgraded environment.</p>'
+      de: '<p>Der Weg führte über 13.4. Site Sets ersetzten sys_template, Content Blocks übernahmen von Mask und der ungenutzte Webpack-Build entfiel. Inline-SVG ersetzte die Icon-Schrift, aufbereitete Bilder nutzen AVIF mit WebP als Rückfall und Skripte laden bei Bedarf. Solr und Powermail wurden in der aktualisierten Umgebung geprüft.</p>'
+      zh: '<p>升级经由 13.4。Site Sets 取代 sys_template，Content Blocks 接替 Mask，移除了闲置的 Webpack 构建。内联 SVG 取代图标字体，处理后的图片优先用 AVIF、回退到 WebP，脚本按需加载。Solr 和 Powermail 在升级后的环境中验证。</p>'
+      hu: '<p>A frissítés a 13.4-en át vezetett. A Site Sets váltotta a sys_template-et, a Content Blocks a Maskot, a használaton kívüli Webpack-build kikerült. Az ikonbetűt inline SVG váltotta, a feldolgozott képek AVIF-et használnak WebP-tartalékkal, a szkriptek igény szerint töltődnek be. A Solrt és a Powermailt a frissített környezetben ellenőriztük.</p>'
+  - id: changes
+    type: text
+    header:
+      en: '38 changes by theme'
+      de: '38 Änderungen nach Themen'
+      zh: '按主题查看 38 项改动'
+      hu: '38 változás témák szerint'
+    html:
+      en: |-
+        <ul>
+        <li>Homepage and navigation (1–11). Full-width homepage, audience dropdowns, mobile search and audience row, larger menu rows, clearer news cards, campaign card beside workshops, social media guide band, advice and help group, newsletter preview, larger brochure covers and a grouped footer.</li>
+        <li>Search and materials (12–19). Results with excerpts and filters, list or grid with page size, teaching filters, brochure search with orderability filter, consistent cover/category/action layout, clearer details and quantity controls, mobile material details and cart confirmation.</li>
+        <li>Forms and orientation (20–25). Explicit newsletter consent, inline statistics selector, breadcrumb and related-page bar, active sticky section, mobile section strip and current glossary letter.</li>
+        <li>Reading and ordering (26–33). Age notices for news, consistent lists, unified tip icons, aligned text and images, optional related-page bar off by default, full first-page PDF thumbnails, readable order email and a prominent next step after ordering.</li>
+        <li>Editorial tools (34–38). Editable card labels, up to five priority search terms, always-visible backend search, locally completed redirect cleanup awaiting publication, and AI image labels driven by file metadata (documented separately).</li>
+        </ul>
+      de: |-
+        <ul>
+        <li>Startseite und Navigation (1–11). Volle Breite, Zielgruppenmenüs, eigene mobile Such- und Zielgruppenzeile, größere Menüzeilen, klarere News-Karten, Aktionskarte neben Workshops, Ratgeberband, Rat &amp; Hilfe, Newsletter-Vorschau, größere Broschürencover und gruppierter Footer.</li>
+        <li>Suche und Materialien (12–19). Treffer mit Auszügen und Filtern, Liste oder Kacheln mit wählbarer Trefferzahl, Unterrichtsfilter, Broschürensuche mit Bestellfilter, einheitliche Cover/Kategorien/Aktionen, klarere Details mit Mengenwahl, mobile Detailansicht und Warenkorbbestätigung.</li>
+        <li>Formulare und Orientierung (20–25). Newsletter-Einwilligung, Statistik-Auswahl in der Seite, Seitenpfad und Bereichsleiste, aktiver haftender Abschnitt, mobile Abschnittsleiste und aktueller Glossarbuchstabe.</li>
+        <li>Lesen und Bestellen (26–33). Aktualitätshinweis für News, einheitliche Listen und Hinweissymbole, bündige Texte und Bilder, standardmäßig ausgeblendete Bereichsleiste, ganze erste PDF-Seite als Vorschau, lesbare Bestellmail und hervorgehobener nächster Schritt nach der Bestellung.</li>
+        <li>Redaktion (34–38). Pflegbare Kartenlabels, bis zu fünf priorisierte Suchbegriffe, ständig sichtbare Backend-Suche, lokal abgeschlossene und noch unveröffentlichte Weiterleitungsbereinigung sowie separat dokumentierte KI-Bildkennzeichnung aus Dateimetadaten.</li>
+        </ul>
+      zh: |-
+        <ul>
+        <li>首页与导航（1–11）：全宽首页、受众下拉菜单、移动端独立搜索与受众栏、更大的菜单行、更清晰的新闻卡、工作坊旁的活动卡、社媒指南专栏、咨询与帮助区、订阅说明、更大的手册封面和分组页脚。</li>
+        <li>搜索与资料（12–19）：带摘要和过滤器的结果、可调每页条数的列表或网格、教学案例筛选、支持筛选可订购手册的搜索、统一的封面分类和操作布局、更清晰的详情和数量控件、移动详情页及购物车确认。</li>
+        <li>表单与定位（20–25）：明确的订阅同意、页面内统计选择、面包屑与相关页面栏、吸顶栏高亮当前章节、移动端章节栏和词汇表字母标记。</li>
+        <li>阅读与订购（26–33）：旧新闻时效提示、统一列表和提示图标、图文对齐、默认隐藏相关页面栏、整页 PDF 首页缩略图、易读的订单邮件和醒目的订购后续操作。</li>
+        <li>编辑工具（34–38）：可编辑的卡片标签、最多五个优先搜索词、一直可见的后台搜索、已在本地完成但尚未发布的重定向清理，以及单独记录的基于文件元数据的 AI 图片标识。</li>
+        </ul>
+      hu: |-
+        <ul>
+        <li>Kezdőlap és navigáció (1–11). Teljes szélesség, célcsoportmenük, külön mobil kereső- és célcsoportsor, nagyobb menüsorok, áttekinthető hírek, akciókártya a workshopok mellett, közösségimédia-kalauz, tanácsadás és segítség, hírlevél-előnézet, nagyobb borítók és csoportosított lábléc.</li>
+        <li>Keresés és anyagok (12–19). Kivonatos és szűrhető találatok, lista vagy rács állítható oldalmérettel, oktatási szűrők, rendelhetőség szerinti brosúrakereső, egységes borító-, kategória- és műveleti elrendezés, áttekinthető részletek és mennyiségválasztó, mobil részletek és kosár-visszaigazolás.</li>
+        <li>Űrlapok és tájékozódás (20–25). Kifejezett hírlevél-hozzájárulás, oldalon belüli statisztikaválasztó, morzsamenü és kapcsolódó oldalak sávja, kiemelt aktív szakasz, mobil szakaszsáv és az aktuális szótári betű.</li>
+        <li>Olvasás és rendelés (26–33). Hírek aktualitásjelzése, egységes listák és tippikonok, igazított szöveg és képek, alapból rejtett kapcsolódó oldalsáv, teljes első PDF-oldal előnézete, olvasható rendelési e-mail és kiemelt következő lépés.</li>
+        <li>Szerkesztői eszközök (34–38). Szerkeszthető kártyacímkék, legfeljebb öt kiemelt keresőkifejezés, mindig látható backend-kereső, helyben elkészült és még nem közzétett átirányítás-tisztítás, valamint külön dokumentált AI-képjelölés fájlmetaadatokból.</li>
+        </ul>
+  - id: upgrade-skill
+    type: text
+    header:
+      en: 'From loop to checkpoints'
+      de: 'Von der Schleife zu Prüfpunkten'
+      zh: 从循环到分阶段检查
+      hu: 'A ciklustól az ellenőrzési pontokig'
+    html:
+      en: '<p>The old skill repeated the entire plan, build, check and repair loop after any mismatch. The current workflow inventories the site, establishes a baseline with two matching runs, upgrades in stages, runs specialist tasks in parallel with locks, compares again and asks a person to approve. A mismatch goes back to its cause and only affected pages are rechecked. Retries and patch size are capped.</p>'
+      de: '<p>Früher wiederholte der Skill bei jeder Abweichung die ganze Schleife aus Planen, Umsetzen, Prüfen und Korrigieren. Heute folgen Bestandsaufnahme, zwei übereinstimmende Vorher-Messungen, gestuftes Upgrade, parallele Spezialaufgaben mit Sperren, Nachvergleich und menschliche Freigabe. Bei Abweichungen wird die Ursache behoben und nur Betroffenes neu geprüft. Wiederholungen und Reparaturumfang sind begrenzt.</p>'
+      zh: '<p>旧技能遇到任何偏差都会重跑规划、实施、验证、修正的整个循环。新流程先盘点，两次测量一致后确立基线，再分段升级、加锁并行处理专项任务、复核差异并由人工批准。出现偏差时定位原因，只复检受影响页面。重试次数和修复范围均有限制。</p>'
+      hu: '<p>A régi skill eltéréskor újrakezdte a teljes tervezés, megvalósítás, ellenőrzés és javítás ciklust. Ma a leltárt két egyező kiinduló mérés, lépcsőzetes frissítés, zárolással védett párhuzamos szakfeladatok, összevetés és emberi jóváhagyás követi. Eltéréskor az okot javítjuk, és az érintett oldalakat mérjük újra. Az ismétlések és javítások mérete korlátozott.</p>'
+  - id: sources
+    type: sources
+    items:
+      - title: Saferinternet.at
+        url: 'https://www.saferinternet.at/'
+        read: '2026-12-18'
+      - title: 'Saferinternet.at · TYPO3 14 Update'
+        url: 'https://www.webconsulting.at/blog/saferinternet-typo3-14-update-evolution'
+        read: '2026-12-18'

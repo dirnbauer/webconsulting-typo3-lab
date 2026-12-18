@@ -11,6 +11,22 @@ description:
   de: Wie prüft man einen Website-Relaunch? Starten Sie mit einer Aufgabe, die Besucher auf der Website erledigen wollen. Prüfen Sie dann, wie die Redaktion die Inhalte aktuell hält.
   zh: 如何检验网站改版的效果？先完成一项访客常做的任务，再检查编辑能否及时更新相关内容。
   hu: Hogyan tesztelhető egy megújult webhely? Induljon ki egy látogatói feladatból, majd nézze meg, miként tarthatják naprakészen a tartalmat a szerkesztők.
+film:
+  header:
+    en: 'Three tasks to test after an upgrade'
+    de: 'Drei Aufgaben für den Test nach dem Upgrade'
+    zh: 升级后要测试的三个任务
+    hu: 'Három feladat a frissítés ellenőrzéséhez'
+  description:
+    en: 'Find a teaching activity, check how the fee changes with the number of employees and watch an industrial burner turn.'
+    de: 'Finden Sie eine Übung, prüfen Sie die Jahresgebühr für zwei Unternehmensgrößen und betrachten Sie einen Brenner von mehreren Seiten.'
+    zh: '查找教学活动，比较两种员工规模对应的年费，再从不同角度观察工业燃烧器。'
+    hu: 'Keressen egy játékot, hasonlítsa össze két különböző méretű cég éves díját, majd nézzen meg egy ipari égőt több szögből.'
+  alt:
+    en: 'A teaching activity on Saferinternet.at, the Gütezeichen fee and a Combustion Solutions burner'
+    de: 'Eine Übung auf Saferinternet.at, die Gebühr für das Gütezeichen und ein Brenner von Combustion Solutions'
+    zh: 'Saferinternet.at 的教学活动、Gütezeichen 认证费用和 Combustion Solutions 的燃烧器'
+    hu: 'Játék a Saferinternet.at oldalon, a Gütezeichen díja és a Combustion Solutions egyik égője'
 blocks:
   - id: hero
     type: hero
@@ -63,3 +79,55 @@ blocks:
       de: Zum Projektbericht
       zh: 阅读项目案例
       hu: A projekt bemutatása
+  - id: saferinternet
+    type: text
+    layout: media-right
+    header:
+      en: Saferinternet.at
+      de: Saferinternet.at
+      zh: Saferinternet.at
+      hu: Saferinternet.at
+    html:
+      en: <p>Can a teacher still find a familiar activity after the TYPO3 upgrade? Search for “Passwort”, choose the kindergarten age group and open the instructions for the game.</p>
+      de: <p>Finden Lehrkräfte nach dem TYPO3-Upgrade ihre gewohnten Materialien wieder? Suchen Sie nach „Passwort“, wählen Sie „Kindergarten“ und öffnen Sie die Spielanleitung.</p>
+      zh: <p>升级 TYPO3 后，教师还能找到以前用过的活动吗？搜索“Passwort”，选择“幼儿园”，然后打开游戏说明。</p>
+      hu: <p>Megtalálják a pedagógusok a megszokott feladatokat a TYPO3 frissítése után is? Keressen rá a „Passwort” szóra, válassza az óvodás korosztályt, és nyissa meg a játékleírást.</p>
+    image:
+      file: saferinternet.webp
+      alt:
+        en: Saferinternet.at with separate menus for schools, parents, youth workers and young people
+        de: Saferinternet.at mit eigenen Menüs für Schulen, Eltern, Jugendarbeit und Jugendliche
+        zh: Saferinternet.at 为学校、家长、青少年工作者和青少年分别设置的菜单
+        hu: A Saferinternet.at külön menüje iskoláknak, szülőknek, ifjúsági szakembereknek és fiataloknak
+    link: '@page:saferinternet'
+    link_text:
+      en: Explore the Saferinternet.at upgrade
+      de: Zum Upgrade von Saferinternet.at
+      zh: 查看 Saferinternet.at 升级案例
+      hu: A Saferinternet.at frissítése
+  - id: combsol
+    type: text
+    layout: media-left
+    header:
+      en: Combustion Solutions
+      de: Combustion Solutions
+      zh: Combustion Solutions
+      hu: Combustion Solutions
+    html:
+      en: <p>Watch the burner turn and compare two models. Then choose the Vienna office and check which point lights up on the map.</p>
+      de: <p>Betrachten Sie den Brenner von mehreren Seiten und vergleichen Sie zwei Modelle. Wählen Sie anschließend das Wiener Büro aus. Welcher Punkt leuchtet auf der Karte auf?</p>
+      zh: <p>从不同角度观察燃烧器，比较两种型号。再选中维也纳办事处，看看地图上哪个标记会亮起。</p>
+      hu: <p>Nézze meg az égőt több szögből, majd hasonlítson össze két típust. Válassza ki a bécsi irodát, és figyelje meg, melyik pont világít a térképen.</p>
+    image:
+      file: combsol.webp
+      alt:
+        en: Technical 3D view of an industrial burner by Combustion Solutions
+        de: Technische 3D-Ansicht eines Industriebrenners von Combustion Solutions
+        zh: Combustion Solutions 工业燃烧器的三维技术图
+        hu: A Combustion Solutions ipari égőjének műszaki 3D-nézete
+    link: '@page:combsol'
+    link_text:
+      en: Explore the Combustion Solutions relaunch
+      de: Zum Relaunch von Combustion Solutions
+      zh: 查看 Combustion Solutions 改版案例
+      hu: A Combustion Solutions megújult webhelye
