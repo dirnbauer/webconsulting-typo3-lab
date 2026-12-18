@@ -8,7 +8,10 @@ python3 packages/site_package/Build/Film/practice/build.py --heroes-only
 python3 packages/site_package/Build/Film/practice/build.py
 ```
 
-The full build uses macOS Arial and Samantha for the slide films.
+The full build uses macOS Arial and Samantha for the slide films. It runs the
+shared poster renderer using Node, Playwright Chromium, Composer fonts and
+`cwebp`. To refresh only the covers, run
+`node packages/site_package/Build/Film/posters.mjs --film=saferinternet,combsol,publicsites,factories,devin,updates`.
 The [Gütezeichen relaunch](guetezeichen/README.md) has its own Kokoro build
 with the homepage voice, real subpages and four caption tracks. The full
 build also runs that renderer. Keep the `combsol` checkout alongside the Lab checkout.

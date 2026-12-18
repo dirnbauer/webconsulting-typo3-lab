@@ -9,6 +9,7 @@ licence. Each notice travels with the package.
 | [Hanken Grotesk](#hanken-grotesk) | [marcologous/hanken-grotesk](https://github.com/marcologous/hanken-grotesk) | not recorded | OFL-1.1 | `Resources/Public/Backend/Fonts/` |
 | [Inter](#inter) | [rsms/inter](https://github.com/rsms/inter) | not recorded | OFL-1.1 | `Resources/Public/Css/Backend/fonts/` |
 | [Archify viewer](#archify) | [tt-a1i/archify](https://github.com/tt-a1i/archify) | 3.2.0 (`208acba`) | MIT | `Resources/Public/Diagrams/typewright-create-content.html` |
+| [Archify viewer](#archify) | [tt-a1i/archify](https://github.com/tt-a1i/archify) | 3.3.5 (`9045d28`) | Apache-2.0 | `Resources/Public/Diagrams/typo3-upgrade-*.html` |
 | [JetBrains Mono](#jetbrains-mono) | [JetBrains/JetBrainsMono](https://github.com/JetBrains/JetBrainsMono) | Google Fonts revision v24 | OFL-1.1 | embedded in `Resources/Public/Diagrams/typewright-create-content.html` |
 | [TYPO3 Dev Companion diagram](#dev-companion-diagram) (adapted) | [news.typo3.com article](https://news.typo3.com/article/meet-the-typo3-dev-companion-typo3-knowledge-for-your-coding-agent), Benjamin Kott / TYPO3 | 5 October 2026 | MIT | `Build/Film/footage/agentic-skills/shots/hub-diagram.png`, `hub-companion.png`; shown in the film `Resources/Private/Fixtures/Films/agentic-skills/` |
 | [T3-Idea README](#t3-idea-readme) | [gaumondp/t3-idea](https://github.com/gaumondp/t3-idea), Patrick Gaumond | as fetched on 2026-12-05 | Apache-2.0 | `Build/Film/footage/openidea-t3-idea-f7/t3-idea-README.md`, `shots/readme-*.png` beside it |
@@ -117,6 +118,13 @@ not combined with it; its licence travels with it in this file.
 <a id="archify"></a>
 
 ## Archify viewer
+
+The four TYPO3 upgrade workflows use [Archify 3.3.5](https://github.com/tt-a1i/archify/tree/9045d28304f325409b5170198633bb653fc203b9).
+Each HTML file includes the Apache-2.0 licence, NOTICE and third-party notices
+in `archify-software-notices`. The Lab builder assigns the interactive SVG a
+group role for assistive technology and removes trailing whitespace.
+
+The following licence applies to the earlier Typewright diagram.
 
 - Source: <https://github.com/tt-a1i/archify>, version 3.2.0 (the file's
   `<meta name="generator" content="archify 3.2.0">`), which is tag `v3.2.0`, commit

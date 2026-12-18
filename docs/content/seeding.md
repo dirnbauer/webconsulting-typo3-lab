@@ -204,8 +204,11 @@ Translate the page IDs printed by the two seeders as described below, then flush
 the caches. The [practice film instructions](../../packages/site_package/Build/Film/practice/README.md)
 describe the original footage and how to rebuild it. To change the interactive
 upgrade diagram, edit its four JSON sources and run
-`python3 packages/site_package/Build/Diagrams/Upgrade/build.py`. Set `ARCHIFY_CLI`
-to the path of the Archify CLI if it is installed outside the local Agent Nexus checkout.
+`python3 packages/site_package/Build/Diagrams/Upgrade/build.py`. On the first run,
+the builder downloads Archify 3.3.5 from GitHub into the user cache and verifies
+the pinned Git revision before execution. For an offline build, point
+`ARCHIFY_CLI` to an existing 3.3.5 `archify/bin/archify.mjs`. Each output must
+pass Archify's showcase checks and include the version and software notices.
 
 A fresh install needs the extension schema including `tx_sitepackage_publicsite`,
 the published Content Block assets and Desiderio's four Solr cores. After the page
