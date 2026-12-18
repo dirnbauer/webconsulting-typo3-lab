@@ -50,6 +50,33 @@ final class DeveloperToolsPayloadTest extends TestCase
         self::assertSame([], self::section()->problems(dirname(__DIR__, 3) . '/Resources/Public/Images/DeveloperTools'));
     }
 
+    public function testPracticeSeedsPairedScreenshotsAndKeepsTheCampaignHidden(): void
+    {
+        $section = DeveloperToolsPayload::practice();
+        self::assertSame([], $section->problems(dirname(__DIR__, 3) . '/Resources/Public/Images/DeveloperTools', '/resources'));
+        $screenshots = [];
+        $hidden = [];
+        foreach ($section->payload(self::ROOT)['records'] as $record) {
+            $fields = $record['set'];
+            if (($fields['CType'] ?? '') === 'sitepackage_comparison') {
+                self::assertSame('@NEW_devtools_page_saferinternet', $record['pid']);
+                self::assertCount(2, $record['files']['media']);
+                foreach ($record['files']['media'] as $index => $image) {
+                    self::assertStringEndsWith($index === 0 ? '-before.webp' : '-after.webp', $image['source']);
+                    self::assertNotEmpty($image['alternative']);
+                    self::assertNotEmpty($image['description']);
+                    $screenshots[] = $image['source'];
+                }
+            }
+            if (($fields['slug'] ?? '') === '/resources/torlander-product-campaign' || ($fields['link'] ?? '') === '@NEW_devtools_page_torlander') {
+                $hidden[$record['table']] = $fields['hidden'];
+            }
+        }
+        self::assertCount(20, $screenshots);
+        self::assertCount(20, array_unique($screenshots));
+        self::assertSame(['pages' => 1, 'desiderio_icon_card_link' => 1], $hidden);
+    }
+
     public function testEveryModelHasTheSameCoreAndACaptionedFilmAfterTheHero(): void
     {
         $core = ['hero', 'stats', 'benchmarks', 'section', 'code', 'text', 'text', 'text', 'callout'];

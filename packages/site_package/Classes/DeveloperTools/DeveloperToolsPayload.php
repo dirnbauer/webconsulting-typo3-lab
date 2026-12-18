@@ -232,8 +232,19 @@ final class DeveloperToolsPayload
                 }
                 $ids[$id] = true;
                 $hero += ($block['type'] ?? '') === 'hero' ? 1 : 0;
-                if (!in_array($block['type'] ?? '', ['hero', 'section', 'text', 'video', 'xpost', 'benchmarks', 'directory', 'workflow', 'code', 'table', 'cards', 'steps', 'stats', 'accordion', 'callout', 'highlight', 'sources'], true)) {
+                if (!in_array($block['type'] ?? '', ['hero', 'section', 'text', 'comparison', 'video', 'xpost', 'benchmarks', 'directory', 'workflow', 'code', 'table', 'cards', 'steps', 'stats', 'accordion', 'callout', 'highlight', 'sources'], true)) {
                     $problems[] = sprintf('%s:%s: unknown block type "%s".', $key, $id, (string)($block['type'] ?? ''));
+                }
+                if (($block['type'] ?? '') === 'comparison') {
+                    if (count($block['items'] ?? []) !== 2) {
+                        $problems[] = sprintf('%s:%s: a comparison needs a before and an after image.', $key, $id);
+                    }
+                    foreach ($block['items'] ?? [] as $item) {
+                        $file = (string)($item['file'] ?? '');
+                        if ($file === '' || basename($file) !== $file || ($imageDirectory !== null && !is_file(rtrim($imageDirectory, '/') . '/' . $file))) {
+                            $problems[] = sprintf('%s:%s: comparison image %s is missing.', $key, $id, $file);
+                        }
+                    }
                 }
                 if (($block['type'] ?? '') === 'steps' && count($block['items'] ?? []) < 2) {
                     $problems[] = sprintf('%s:%s: How-to Steps needs at least two items.', $key, $id);
@@ -297,7 +308,7 @@ final class DeveloperToolsPayload
                 'match' => ['pid' => $pid, 'slug' => $page['slug'], 'sys_language_uid' => 0],
                 'set' => [
                     'slug' => $page['slug'],
-                    'hidden' => 0,
+                    'hidden' => (int)($page['hidden'] ?? false),
                     'nav_hide' => 0,
                     'sys_language_uid' => 0,
                     'title' => self::text($page['title']),
@@ -699,6 +710,18 @@ final class DeveloperToolsPayload
                     'tx_sitepackage_xthread' => (int)($block['thread'] ?? false),
                 ];
                 break;
+            case 'comparison':
+                $set += ['CType' => 'sitepackage_comparison', 'header' => $text('header')];
+                $files = ['media' => []];
+                foreach ($block['items'] as $image) {
+                    $files['media'][] = [
+                        'source' => self::IMAGE_DIRECTORY . $image['file'],
+                        'folder' => self::IMAGE_FOLDER,
+                        'alternative' => self::text($image['title']),
+                        'description' => self::text($image['text']),
+                    ];
+                }
+                break;
             case 'text':
                 $set += ['CType' => 'desiderio_textmedia', 'header' => $text('header'), 'content' => $text('html'), 'shadcn_layout' => (string)($block['layout'] ?? 'media-right'), 'media_rounded' => 1];
                 if (isset($block['link'])) {
@@ -760,6 +783,9 @@ final class DeveloperToolsPayload
                         'tablenames' => 'tt_content',
                         'fieldname' => 'desiderio_benefitcards_items',
                     ];
+                    if (isset($item['hidden'])) {
+                        $childSet['hidden'] = (int)$item['hidden'];
+                    }
                     $children[] = $this->child('desiderio_icon_card_link', $key . '_' . ($index + 1), $pid, $key, $index + 1, $childSet, ['tablenames' => 'tt_content', 'fieldname' => 'desiderio_benefitcards_items']);
                 }
                 break;

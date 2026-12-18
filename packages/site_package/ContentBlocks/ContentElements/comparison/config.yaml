@@ -1,0 +1,19 @@
+name: site-package/comparison
+typeName: sitepackage_comparison
+title: 'Before and after'
+description: 'Two screenshots with separate explanations. Put the earlier view first.'
+group: content
+prefixFields: false
+basics:
+  - Desiderio/Appearance
+  - TYPO3/Links
+  - TYPO3/Categories
+fields:
+  - identifier: header
+    useExistingField: true
+  - identifier: media
+    type: File
+    label: 'Screenshots (before, after) with alternative text and description'
+    allowed: common-image-types
+    minitems: 2
+    maxitems: 2
