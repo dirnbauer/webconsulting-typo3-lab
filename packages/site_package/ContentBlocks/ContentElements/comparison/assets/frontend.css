@@ -78,7 +78,8 @@
 
 .lab-comparison__dialog {
     position: fixed;
-    margin: auto;
+    /* Top-aligned so the buttons stay put while a screenshot loads. */
+    margin: 3dvh auto auto;
     padding: 0;
     width: min(95vw, 94rem);
     max-width: none;
