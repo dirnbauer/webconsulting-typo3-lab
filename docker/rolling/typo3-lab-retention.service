@@ -1,0 +1,11 @@
+[Unit]
+Description=Expire superseded TYPO3 Lab web images
+After=docker.service network-online.target
+ConditionPathExists=/var/lib/typo3-lab-rollout/active.json
+
+[Service]
+Type=oneshot
+UMask=0077
+ExecStart=/usr/bin/python3 -B /var/lib/typo3-lab-rollout/bin/retain_images.py --apply
+TimeoutStartSec=2min
+Nice=10

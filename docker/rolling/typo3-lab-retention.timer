@@ -1,0 +1,10 @@
+[Unit]
+Description=Expire superseded TYPO3 Lab web images
+
+[Timer]
+OnBootSec=10min
+OnUnitInactiveSec=10min
+AccuracySec=30s
+
+[Install]
+WantedBy=timers.target

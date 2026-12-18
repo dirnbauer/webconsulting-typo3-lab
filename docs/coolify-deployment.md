@@ -371,12 +371,21 @@ registry pull credential. An image cannot update its own controller.
 ```sh
 cd docker/rolling
 install -d -m 700 /var/lib/typo3-lab-rollout/bin
-install -m 600 rollout.py schema.php /var/lib/typo3-lab-rollout/bin/
-install -m 644 typo3-lab-rollout.{service,timer} /etc/systemd/system/
+install -m 600 rollout.py schema.php retain_images.py /var/lib/typo3-lab-rollout/bin/
+install -m 644 typo3-lab-{rollout,retention}.{service,timer} /etc/systemd/system/
 systemctl daemon-reload
-systemctl enable --now typo3-lab-rollout.timer
+systemctl enable --now typo3-lab-rollout.timer typo3-lab-retention.timer
 journalctl -u typo3-lab-rollout.service -n 40
 ```
+
+Every 10 minutes `typo3-lab-retention.timer` removes local `web:<sha>` images
+outside the rollback window. It keeps the active and the requested revision
+plus the two most recently served ones (`served.json`, since journald rotates
+within hours), filled up with the newest builds. It skips a run during a
+rollout, a backup or an unhealthy release. An image is only removed when no
+container uses it, it has exactly one tag and the registry still holds the
+same digest, so a rollback can pull it again. Preview with
+`python3 -B /var/lib/typo3-lab-rollout/bin/retain_images.py` (without `--apply`).
 
 The previous web keeps serving whilst the next web and workers warm private
 caches. Sessions, uploads and Fileadmin stay shared. Database page caches are
