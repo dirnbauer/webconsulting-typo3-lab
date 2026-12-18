@@ -5,6 +5,7 @@ import html
 import json
 from pathlib import Path
 import re
+import runpy
 import subprocess
 from tempfile import TemporaryDirectory
 
@@ -110,15 +111,7 @@ def heroes(tmp):
     draw.text((143, 618), 'Checks passed   ·   Human review requested', font=font(28, True), fill=PAPER)
     image.save(HERO / 'devin.webp', quality=89)
 
-    image, draw = canvas()
-    for i, (key, title) in enumerate([
-        ('saferinternet', 'Saferinternet.at'), ('guetezeichen', 'Gütezeichen Österreich'), ('combsol', 'Combustion Solutions')
-    ]):
-        x = 40 + i * 460
-        draw.rounded_rectangle((x, 132, x+440, 673), 22, fill='#203850')
-        image.paste(cover(HERO / f'{key}.webp', (420, 400), (.32, .32)), (x+10, 151))
-        draw.text((x+24, 589), title, font=font(30, True), fill=PAPER)
-    image.save(HERO / 'updates.webp', quality=89)
+    run('node', HERE / 'overview-hero.mjs')
 
 
 def probe(path):
@@ -178,16 +171,16 @@ def scenes_for(key):
     return [block[index:index+5] for index in range(0, len(block), 5)]
 
 
-def narrated(tmp, title, scenes):
+def narrated(tmp, title, scenes, speech):
     time = 0
     clips = []
     rows = []
     for index, (visual, *lines) in enumerate(scenes):
         label, key = visual.split('|')
-        voice = tmp / f'{index}.aiff'
+        voice = tmp / f'{index}.wav'
         still = tmp / f'{index}.png'
         clip = tmp / f'{index}.mp4'
-        run('say', '-v', 'Samantha', '-r', '174', '-o', voice, lines[0])
+        speech['save'](speech['take'](lines[0]), voice)
         duration = float(probe(voice)['format']['duration'])
         frames = int((duration + 0.9) * 30 + .5)
         length = frames / 30
@@ -223,7 +216,7 @@ def hashed_asset(directory, key, suffix, data):
     return name
 
 
-def build_film(key, tmp, strings):
+def build_film(key, tmp, strings, speech):
     import yaml
 
     page_path = next(path for path in (DATA / 'Content').glob('*/*.yaml')
@@ -238,7 +231,7 @@ def build_film(key, tmp, strings):
     folder = FIXTURES / key
     folder.mkdir(parents=True, exist_ok=True)
     scenes = scenes_for(key)
-    video, rows = narrated(tmp, title['en'], scenes)
+    video, rows = narrated(tmp, title['en'], scenes, speech)
     poster = tmp / 'poster.webp'
     plate(title['en'], key).save(poster, quality=91)
     media_files = {}
@@ -259,14 +252,14 @@ def build_film(key, tmp, strings):
     picture = next(stream for stream in metadata['streams'] if stream['codec_type'] == 'video')
     assert any(stream['codec_type'] == 'audio' for stream in metadata['streams'])
     numerator, denominator = map(int, picture['r_frame_rate'].split('/'))
-    original = 'en'
     # Sitewide source strings are English, including the primary transcript.
     film = dict(id=key, slug=page['slug'], title=title['en'], header=title['en'],
                 description=description['en'], alt=alt['en'], mp4=mp4, poster=poster_name,
                 vtt=media_files['en'], captionTracks=media_files, sound=True,
                 width=picture['width'], height=picture['height'], fps=numerator / denominator,
                 duration=float(metadata['format']['duration']), transcript=transcripts['en'],
-                captions=dict(language=original, label='Deutsch' if original == 'de' else 'English',
+                voice='Kokoro ' + speech['VOICE'],
+                captions=dict(language='en', label='English',
                               burnedIn=False, languages=list(LANGS)),
                 generator=str((HERE / 'build.py').relative_to(ROOT)))
     film['bytes'] = {field: (folder / film[field]).stat().st_size for field in ('mp4', 'poster', 'vtt')}
@@ -301,10 +294,11 @@ def main():
             return
         for key in ('saferinternet', 'combsol', 'updates'):
             project_films.build(key)
+        speech = runpy.run_path(str(HERE.parent / 'homepage_voice.py'))
         strings = {lang: {} for lang in LANGS[1:]}
         for key in KEYS:
             print(f'Building {key}', flush=True)
-            build_film(key, tmp, strings)
+            build_film(key, tmp, strings, speech)
         run('node', HERE.parent / 'posters.mjs', '--film=' + ','.join(KEYS))
         for lang, localized in strings.items():
             path = DATA / f'Translations/desiderio/{lang}.d/practice-films.json'

@@ -42,7 +42,7 @@
  * name it has), next to film.json, which names them for the seeder.
  *
  * The soundtrack: each narration line (<cache>/audio/<id>/, from
- * generate-film-audio.mjs) at the time film.html gives it, the music bed
+ * narrate-kokoro.py) at the time film.html gives it, the music bed
  * (the film's `music`, synthesised by lib/music.mjs to the length it plays)
  * 15 LU under the voice and 10 % louder in the pauses, faded in and out, then
  * one measured gain to -16 LUFS and a limiter.
@@ -183,6 +183,25 @@ function captions(spec, lines, duration) {
     return `WEBVTT - ${spec.name} (narration, English)\n\n${cues.join('\n')}`;
 }
 
+/** Old takes in the private cache can have the same names as the new recordings. */
+function approvedTakes(key) {
+    const load = name => JSON.parse(readFileSync(join(FILM, 'audio', name, 'narration.json'), 'utf8'));
+    const takes = load(key);
+    const home = load('remake/home');
+    const mentionsTypo3 = takes.lines.some(line => /typo(?:3| three)/i.test(line.say));
+    if (!home.voice.startsWith('Kokoro ') || takes.voice !== home.voice || (mentionsTypo3 && takes.delivery.TYPO3 !== home.delivery.TYPO3)) {
+        throw new Error(key + ': record the homepage voice with narrate-kokoro.py first');
+    }
+    for (const { file, sha256 } of takes.lines) {
+        if (!sha256) continue;
+        const path = join(VOICE, key, file);
+        if (!existsSync(path) || createHash('sha256').update(readFileSync(path)).digest('hex') !== sha256) {
+            throw new Error(key + '/' + file + ': missing or stale recording. Run narrate-kokoro.py for this cut.');
+        }
+    }
+    return takes;
+}
+
 /** The soundtrack under the picture, when the voice lines are there. */
 async function score(id, spec, mp4, timeline) {
     const { lines, duration, lead = 0, content = duration } = timeline;
@@ -192,10 +211,7 @@ async function score(id, spec, mp4, timeline) {
     const from = lead / 1000;
     const until = (lead + content) / 1000;
     const missing = lines.filter((line) => !line.measured || !existsSync(join(VOICE, id, line.file)));
-    if (missing.length) {
-        console.warn(`${id}: ${missing.length} narration lines missing, rendering without sound`);
-        return false;
-    }
+    if (missing.length) throw new Error(id + ': missing or stale narration. Run narrate-kokoro.py before publishing.');
     // The lab's own bed (lib/music.mjs), exactly as long as the scenes: its last chord rings out where they end.
     const music = bedFile(OUT, spec.music ?? 'calm', until * 1000 - from * 1000);
     const voiceLufs = lines.reduce((sum, line) => sum + lufs(join(VOICE, id, line.file)), 0) / lines.length;
@@ -274,6 +290,7 @@ function designScore(id, spec, mp4, timeline) {
 
 async function finish(id, spec, mp4, posterPng, timeline) {
     if (REFRESH_PICTURE) return refreshPicture(id, spec, mp4, posterPng, timeline);
+    approvedTakes(spec.audio ?? id);
     // Format 2: several cues per line; `cueLines` names each cue's line, for translate-film-captions.mjs.
     const cues = spec.format === 2 ? captionCues(timeline.lines, timeline.duration) : null;
     if (cues && cueProblems(cues).length) throw new Error(`${id}: captions: ${cueProblems(cues).join('; ')}`);
@@ -495,7 +512,7 @@ try {
         }
         if (REFRESH_AUDIO) {
             const target = join(TARGET, id);
-            const takes = JSON.parse(readFileSync(join(FILM, 'audio', spec.audio ?? id, 'narration.json'), 'utf8'));
+            const takes = approvedTakes(spec.audio ?? id);
             // Match film.html's scene-to-film clock, including legacy title cards.
             const scenes = filmTimeline(spec, takes);
             const lead = leadOf(spec);

@@ -1,11 +1,59 @@
 import assert from 'node:assert/strict';
-import { readFileSync, readdirSync, statSync } from 'node:fs';
+import { execFileSync, spawnSync } from 'node:child_process';
+import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
 import test from 'node:test';
 
 const library = fileURLToPath(new URL('../../packages/site_package/Resources/Private/Fixtures/Films/', import.meta.url));
 const manifests = readdirSync(library, { recursive: true }).filter(file => file.endsWith('/film.json'));
+
+const json = file => JSON.parse(readFileSync(file, 'utf8'));
+const audio = join(library, '../../../../Build/Film/audio');
+const recordings = json(join(audio, 'recordings.json'));
+
+test('every narrated cut uses the homepage voice and the matching script', () => {
+    const home = json(join(audio, 'remake/home/narration.json'));
+    assert.match(home.voice, /^Kokoro /);
+    for (const file of manifests) {
+        const film = json(join(library, file));
+        assert.equal(film.sound, true, file);
+        if (film.source === 'recording') {
+            assert.ok(recordings.audioSha256[film.id], film.id);
+        } else if (film.generator?.endsWith('/render-films.mjs')) {
+            const remake = join(audio, 'remake', film.id, 'narration.json');
+            const takes = json(existsSync(remake) ? remake : join(audio, film.id, 'narration.json'));
+            assert.equal(takes.voice, home.voice, film.id);
+            if (takes.lines.some(line => /typo(?:3| three)/i.test(line.say))) {
+                assert.equal(takes.delivery.TYPO3, home.delivery.TYPO3, film.id);
+            }
+            assert.deepEqual(takes.lines.map(line => line.show), film.transcript.map(line => line.text), film.id);
+        } else {
+            assert.equal(film.voice, home.voice, film.id);
+        }
+    }
+});
+
+test('recorded walkthroughs and the templates overview keep their verified narration', t => {
+    assert.equal(recordings.voice, json(join(audio, 'remake/home/narration.json')).voice);
+    const files = { templates: join(library, '../templates-motion.mp4') };
+    for (const file of manifests) {
+        const film = json(join(library, file));
+        if (film.source === 'recording') files[film.id] = join(library, dirname(file), film.mp4);
+    }
+    const tours = join(library, '../../../Public/Walkthroughs');
+    for (const name of readdirSync(tours).filter(name => name.endsWith('.mp4'))) {
+        files['tour-' + name.slice(0, -4)] = join(tours, name);
+    }
+    assert.deepEqual(Object.keys(files).sort(), Object.keys(recordings.audioSha256).sort());
+    // The Node-only CI image need not install the media toolchain.
+    if (spawnSync('ffmpeg', ['-version']).error?.code === 'ENOENT') return t.diagnostic('Audio hashes need FFmpeg');
+    for (const [id, file] of Object.entries(files)) {
+        const hash = execFileSync('ffmpeg', ['-v', 'error', '-i', file, '-map', '0:a:0', '-c:a', 'copy',
+            '-f', 'hash', '-hash', 'sha256', '-'], { encoding: 'utf8' });
+        assert.equal(hash.trim(), 'SHA256=' + recordings.audioSha256[id], id);
+    }
+});
 
 function milliseconds(stamp) {
     const [hours, minutes, seconds] = stamp.split(':').map(Number);

@@ -1,10 +1,9 @@
 {
-  "voice": "George",
+  "voice": "Kokoro bm_george",
   "delivery": {
-    "stability": 0.62,
-    "similarity_boost": 0.78,
-    "style": 0.18,
-    "speed": 0.9
+    "language": "en-gb",
+    "timing": "fit to original cues",
+    "TYPO3": "tˈaɪpoː θɹˈiː"
   },
   "lines": [
     {
@@ -74,8 +73,8 @@
           "end": 4667
         }
       ],
-      "heard": "Charts pasted in as screenshots go stale and screen readers skip them.",
-      "end": 4710
+      "end": 4710,
+      "sha256": "9ae388480d6fdc7692cd91cb98e8d38e186ed2e58407e2b4ec38ca1b21e08b6b"
     },
     {
       "say": "Data and Dashboards has 29 elements, and the charts render on the server.",
@@ -149,8 +148,8 @@
           "end": 4748
         }
       ],
-      "heard": "Data and Dashboards has 29 elements and the charts render on the server.",
-      "end": 4730
+      "end": 4730,
+      "sha256": "02af4395304b1cf5a08023250e6cc3988a7f57ddee9d87b5ff6ca50039b7b068"
     },
     {
       "say": "Metric dashboards, heatmaps, leaderboards, K P I cards, bar charts and donuts, from numbers editors type in.",
@@ -244,7 +243,7 @@
           "end": 9543
         }
       ],
-      "heard": "metric dashboards, heat maps, leaderboards, KPI cards, bar charts and donuts. From numbers editors type in"
+      "sha256": "b5da0521d565c3e82a738659814189ae9a2782ad0df4726a165cdd8e3d0e256d"
     },
     {
       "say": "Change a number in the backend, and the chart follows on the next page load.",
@@ -328,7 +327,7 @@
           "end": 4180
         }
       ],
-      "heard": "Change a number in the back end and the chart follows on the next page load."
+      "sha256": "d54b23be907e267b5b4e1ef48048b6889eff70668c937b6bff155cfd122f2dba"
     }
   ]
 }
