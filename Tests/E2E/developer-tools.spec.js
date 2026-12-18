@@ -11,6 +11,8 @@ const PAGES = [
   "/developer-tools/local-models/inkling-small/",
   "/developer-tools/local-models/qwen-4-35b/",
   "/developer-tools/local-models/deepseek-v4-1-flash-1214/",
+  "/developer-tools/local-models/mistral-5-flash/",
+  "/developer-tools/local-models/mistral-5-nano/",
   "/developer-tools/local-models/hardware/",
 ];
 const LANGUAGES = ["", "/de", "/zh", "/hu"];
@@ -46,6 +48,20 @@ for (const prefix of LANGUAGES) {
       await expect(page.locator("main")).toContainText(/Sources|Quellen|来源|Források/);
 
       await page.waitForLoadState("load");
+      if (path.startsWith("/developer-tools/local-models/") && !path.endsWith("/hardware/")) {
+        const comparison = page.locator(".lab-comparison");
+        await expect(comparison.locator("figure")).toHaveCount(2);
+        await expect(comparison.getByRole("combobox")).toBeVisible();
+        await expect(comparison.locator(".lab-ranking li.is-active").first()).toBeVisible();
+        await expect(comparison.locator(".lab-dot.is-active").first()).toBeVisible();
+        await expect(comparison.locator(".lab-scatter polyline")).toHaveAttribute("points", /\d+,\d+/);
+        if (path.includes("mistral-5-")) {
+          const model = path.includes("flash") ? "Mistral 5 Flash" : "Mistral 5 Nano";
+          await expect(comparison.locator(".lab-ranking li.is-active")).toContainText(model);
+          await expect(comparison.locator(".lab-dot.is-active")).toContainText(model);
+          await expect(page.locator('main a[href="#intelligence"]')).toHaveCount(1);
+        }
+      }
       const accessibility = await new AxeBuilder({ page })
         .withTags(["wcag2a", "wcag2aa", "wcag21aa", "wcag22aa"])
         .analyze();
@@ -88,6 +104,18 @@ for (const prefix of LANGUAGES) {
     expect(header.rows).toBe(1);
   });
 }
+
+test("choosing a model changes the highlight in both figures", async ({ page }) => {
+  const response = await page.goto("/de/developer-tools/local-models/mistral-5-flash/");
+  test.skip(response?.status() === 404, "The model guides have not been seeded.");
+  const chart = page.locator(".lab-comparison");
+  const picker = chart.getByRole("combobox", { name: "Modell hervorheben" });
+  const nano = picker.locator("option").filter({ hasText: "Mistral 5 Nano" });
+  await picker.selectOption(await nano.getAttribute("value"));
+  await expect(chart.locator(".lab-ranking li.is-active")).toContainText("Mistral 5 Nano");
+  await expect(chart.locator(".lab-dot.is-active")).toContainText("Mistral 5 Nano");
+  await expect(chart.locator(".lab-dot.is-active span")).toBeVisible();
+});
 
 test("the T3 Code guide stays legible when scrolling stops mid-reveal", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "no-preference" });

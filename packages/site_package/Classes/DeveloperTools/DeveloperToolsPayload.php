@@ -22,8 +22,8 @@ use Webconsulting\SitePackage\Translation\TranslationMemory;
  * - the order of the elements on each page and of the pages below the section,
  * - the translation memory fragments `<lang>.d/developer-tools.json`.
  *
- * Block types: hero, section, text, code, table, cards, steps, stats,
- * accordion, callout, highlight, sources. See the YAML files for their fields.
+ * Block types: hero, section, text, video, xpost, benchmarks, code, table, cards,
+ * steps, stats, accordion, callout, highlight, sources. See the YAML files for their fields.
  *
  * How a block sits: a block directly after a section heading is joined to it
  * (space_before_class "joined": no seam, the reading gap), so a heading sits
@@ -57,6 +57,12 @@ final class DeveloperToolsPayload
     ];
     /** A source read on another day names it on the item: `read: '2026-12-06'`. `read: none` is our own record, which has no reading date. */
     public const SOURCES_DATES = [
+        '2026-12-18' => [
+            'en' => 'read on 18 December 2026',
+            'de' => 'gelesen am 18. Dezember 2026',
+            'zh' => '2026 年 12 月 18 日查阅',
+            'hu' => 'olvasva: 2026. december 18.',
+        ],
         '2026-12-15' => [
             'en' => 'read on 15 December 2026',
             'de' => 'gelesen am 15. Dezember 2026',
@@ -221,7 +227,7 @@ final class DeveloperToolsPayload
                 }
                 $ids[$id] = true;
                 $hero += ($block['type'] ?? '') === 'hero' ? 1 : 0;
-                if (!in_array($block['type'] ?? '', ['hero', 'section', 'text', 'video', 'xpost', 'code', 'table', 'cards', 'steps', 'stats', 'accordion', 'callout', 'highlight', 'sources'], true)) {
+                if (!in_array($block['type'] ?? '', ['hero', 'section', 'text', 'video', 'xpost', 'benchmarks', 'code', 'table', 'cards', 'steps', 'stats', 'accordion', 'callout', 'highlight', 'sources'], true)) {
                     $problems[] = sprintf('%s:%s: unknown block type "%s".', $key, $id, (string)($block['type'] ?? ''));
                 }
                 if (($block['type'] ?? '') === 'steps' && count($block['items'] ?? []) < 2) {
@@ -659,6 +665,9 @@ final class DeveloperToolsPayload
                 break;
             case 'video':
                 $set += ['CType' => 'desiderio_featurevideo', 'header' => $text('header'), 'video_url' => $block['url']];
+                break;
+            case 'benchmarks':
+                $set += ['CType' => 'sitepackage_modelbenchmarks', 'header' => $text('header')];
                 break;
             case 'xpost':
                 $set += [

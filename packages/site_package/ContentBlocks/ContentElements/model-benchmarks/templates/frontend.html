@@ -1,0 +1,90 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers"
+      xmlns:sp="http://typo3.org/ns/Webconsulting/SitePackage/ViewHelpers"
+      xmlns:cb="http://typo3.org/ns/TYPO3/CMS/ContentBlocks/ViewHelpers"
+      xmlns:d="http://typo3.org/ns/Webconsulting/Desiderio/Components/ComponentCollection"
+      data-namespace-typo3-fluid="true">
+
+<f:asset.css identifier="lab-model-benchmarks" href="{cb:assetPath()}/frontend.css"/>
+<f:asset.script identifier="lab-model-benchmarks" src="{cb:assetPath()}/frontend.js" type="module"/>
+<f:variable name="chart" value="{sp:modelBenchmarks()}"/>
+<f:variable name="labels" value="{chart.labels}"/>
+
+<d:layout.section frame="{data.frame_class}" spaceBefore="{data.space_before_class}" spaceAfter="{data.space_after_class}" class="lab-benchmarks">
+    <d:layout.container>
+        <div class="lab-comparison">
+            <h2>{data.header} <small>v{chart.version}</small></h2>
+            <p class="lab-comparison__source">
+                <time datetime="{chart.date}">{chart.date}</time> · {labels.source}
+                <a href="{chart.source}">Artificial Analysis</a> · <a href="{chart.original}">{labels.original}</a>
+            </p>
+
+            <figure>
+                <figcaption>{labels.ranking}</figcaption>
+                <div class="lab-key">
+                    <span class="lab-proprietary">{labels.proprietary}</span>
+                    <span class="lab-restricted">{labels.restricted}</span>
+                    <span class="lab-open">{labels.open}</span>
+                    <span class="lab-usd">{labels.unit}</span>
+                    <span class="lab-unavailable">{labels.unavailable}</span>
+                </div>
+                <ol class="lab-ranking">
+                    <f:for each="{chart.models}" as="model" iteration="loop">
+                        <li class="lab-{model.access} {f:if(condition: model.active, then: 'is-active')}"
+                            data-rank="{loop.index}">
+                            <span>{model.name} <f:if condition="{model.effort}"><small>({model.effort})</small></f:if></span>
+                            <span class="sr-only">{labels.{model.access}}</span>
+                            <span class="lab-bar" aria-hidden="true" style="--score: {model.height}%"></span>
+                            <strong>{model.score}</strong>
+                            <span class="lab-price">
+                                <f:if condition="{model.price} == '—'">
+                                    <f:then><span aria-hidden="true">—</span><span class="sr-only">{labels.unavailable}</span></f:then>
+                                    <f:else><span aria-hidden="true">$</span>{model.price}<span class="sr-only"> {labels.unit}</span></f:else>
+                                </f:if>
+                            </span>
+                        </li>
+                    </f:for>
+                </ol>
+            </figure>
+
+            <figure>
+                <figcaption>{labels.cost}</figcaption>
+                <p>{labels.guide}</p>
+                <label class="lab-picker" hidden>
+                    {labels.select}
+                    <select>
+                        <f:for each="{chart.models}" as="model" iteration="loop">
+                            <f:if condition="{model.usd} > 0">
+                                <option value="{loop.index}">{model.name} <f:if condition="{model.effort}">({model.effort})</f:if> · {model.score} · ${model.price}</option>
+                            </f:if>
+                        </f:for>
+                    </select>
+                </label>
+                <f:comment>The ordered bars above give the same data in text, including zero and missing prices.</f:comment>
+                <div class="lab-scatter" aria-hidden="true">
+                    <span class="lab-scatter__axis">Intelligence Index</span>
+                    <f:for each="{chart.levels}" as="level">
+                        <span class="lab-level" style="bottom: {level.at}%"><span>{level.label}</span></span>
+                    </f:for>
+                    <f:for each="{chart.ticks}" as="tick">
+                        <span class="lab-tick {f:if(condition: tick.major, then: 'is-major')}" style="left: {tick.at}%">{tick.label}</span>
+                    </f:for>
+                    <svg width="100%" height="100%" viewBox="0 0 100 100" preserveAspectRatio="none" focusable="false">
+                        <polyline points="{chart.frontier}" stroke="currentColor" stroke-width="2" stroke-dasharray="2 5" vector-effect="non-scaling-stroke" fill="none"/>
+                    </svg>
+                    <f:for each="{chart.models}" as="model" iteration="loop">
+                        <f:if condition="{model.usd} > 0">
+                            <span class="lab-dot lab-{model.access} {f:if(condition: model.active, then: 'is-active')}"
+                                  data-point="{loop.index}" style="left: {model.left}%; bottom: {model.height}%"
+                                  title="{model.name} · {model.score} · ${model.price}">
+                                <span>{model.name}</span>
+                            </span>
+                        </f:if>
+                    </f:for>
+                </div>
+                <p class="lab-cost-axis">{labels.unit} · {labels.scale}</p>
+                <p>{labels.note}</p>
+            </figure>
+        </div>
+    </d:layout.container>
+</d:layout.section>
+</html>

@@ -1,0 +1,192 @@
+key: mistralflash
+slug: /developer-tools/local-models/mistral-5-flash
+parent: localmodels
+layout: reading
+title: Mistral 5 Flash
+description:
+  en: Try Mistral 5 Flash for TYPO3 debugging. Compare its Intelligence Index and task costs, calculate API fees and check the GPU requirements for local inference.
+  de: Mistral 5 Flash für die TYPO3-Fehlersuche testen. Intelligence Index und Aufgabenkosten vergleichen, API-Preis berechnen und den GPU-Bedarf prüfen.
+  zh: 用 Mistral 5 Flash 排查 TYPO3 问题。比较智能指数和任务成本，计算 API 费用并核对本地推理需要的 GPU。
+  hu: Próbálja ki a Mistral 5 Flash modellt TYPO3-hibakereséshez. Hasonlítsa össze a teszteredményeket és a költségeket, majd ellenőrizze a GPU-igényt.
+abstract:
+  en: Mistral 5 Flash in TYPO3, from a first API request to the requirements for running the preview on your own GPUs.
+  de: Mistral 5 Flash in TYPO3, von der ersten API-Anfrage bis zu den Voraussetzungen für die Vorschau auf eigenen GPUs.
+  zh: 在 TYPO3 中使用 Mistral 5 Flash，从首次 API 请求到在自有 GPU 上运行预览版的要求。
+  hu: Mistral 5 Flash a TYPO3-ban az első API-kéréstől a saját GPU-kon futtatott előzetes követelményeiig.
+blocks:
+- id: hero
+  type: hero
+  layout: dashboard
+  header: Mistral 5 Flash
+  text:
+    en: A button appears on the English page and vanishes in German. Ask Flash to trace the field from the translated record through TypoScript to the Fluid template. The public preview released on 17 December 2026 accepts text and screenshots and returns text.
+    de: Auf der englischen Seite erscheint der Button, auf der deutschen fehlt er. Lassen Sie Flash den Feldwert vom übersetzten Datensatz über TypoScript bis ins Fluid-Template verfolgen. Die öffentliche Vorschau vom 17. Dezember 2026 verarbeitet Text und Screenshots und antwortet mit Text.
+    zh: 英文页面有按钮，德文页面却没有。让 Flash 从翻译记录开始，经过 TypoScript，追踪字段值如何传到 Fluid 模板。2026 年 12 月 17 日发布的公开预览版接受文本和截图输入，输出文本。
+    hu: Az angol oldalon megjelenik a gomb, a németen eltűnik. Kérje meg a Flash modellt, hogy kövesse a mező értékét a lefordított rekordtól a TypoScripten át a Fluid-sablonig. A 2026. december 17-én kiadott nyilvános előzetes szöveget és képernyőképet fogad, és szöveggel válaszol.
+  link: t3://page?uid=current#intelligence
+  link_text:
+    en: Compare models
+    de: Modelle vergleichen
+    zh: 比较模型
+    hu: Modellek összehasonlítása
+  link2: t3://page?uid=current#run
+  link2_text:
+    en: API or local?
+    de: API oder Eigenbetrieb?
+    zh: 用 API 还是本地部署？
+    hu: API vagy helyi futtatás?
+- id: numbers
+  type: stats
+  columns: '3'
+  items:
+  - value:
+      en: 422.1B
+      de: 422,1 Mrd.
+      zh: 4221 亿
+      hu: 422,1 milliárd
+    title:
+      en: Total parameters
+      de: Parameter insgesamt
+      zh: 总参数量
+      hu: Összes paraméter
+    text:
+      en: 24.1 billion parameters are active for each token.
+      de: Pro Token sind 24,1 Milliarden Parameter aktiv.
+      zh: 每个 token 激活 241 亿个参数。
+      hu: Tokenenként 24,1 milliárd paraméter aktív.
+  - value: 1M
+    title:
+      en: Tokens of context
+      de: Tokens Kontext
+      zh: 上下文 token 数
+      hu: Token kontextus
+    text:
+      en: The API limits a single response to 256K tokens.
+      de: Die API begrenzt eine Antwort auf 256K Tokens.
+      zh: 每次 API 回复的上限为 256K 个 token。
+      hu: Az API egy válaszban legfeljebb 256K tokent ad vissza.
+  - value:
+      en: 258.3 GB
+      de: 258,3 GB
+      zh: 258.3 GB
+      hu: 258,3 GB
+    title:
+      en: Weight files
+      de: Gewichtsdateien
+      zh: 权重文件
+      hu: Súlyfájlok
+    text:
+      en: Total size of the safetensors files in the preview download.
+      de: Gesamtgröße der Safetensors-Dateien im Download der Vorschau.
+      zh: 预览版下载包中所有 safetensors 文件的总大小。
+      hu: Az előzetes safetensors fájljainak összesített mérete.
+- id: intelligence
+  type: benchmarks
+  header: Artificial Analysis Intelligence Index
+  anchor: intelligence
+- id: run
+  type: section
+  anchor: run
+  header:
+    en: Try Flash on a TYPO3 task
+    de: Flash an einer TYPO3-Aufgabe testen
+    zh: 用 TYPO3 任务测试 Flash
+    hu: A Flash kipróbálása egy TYPO3-feladaton
+  text:
+    en: Mistral offers low, high and max reasoning effort. This example uses the default high setting. Artificial Analysis tested Flash at max.
+    de: Mistral bietet die Denkstufen low, high und max. Das Beispiel nutzt die Voreinstellung high. Artificial Analysis hat Flash mit max getestet.
+    zh: Mistral 提供 low、high 和 max 三档推理强度。示例使用默认的 high，Artificial Analysis 使用 max 测试了 Flash。
+    hu: A Mistral három gondolkodási szintet kínál (low, high, max). A példa az alapértelmezett high beállítást használja. Az Artificial Analysis a Flash modellt max szinten tesztelte.
+- id: api
+  type: code
+  language: Bash
+  header:
+    en: First request with a key in MISTRAL_API_KEY
+    de: Erste Anfrage mit dem Schlüssel in MISTRAL_API_KEY
+    zh: 使用 MISTRAL_API_KEY 中的密钥发送首次请求
+    hu: Első kérés a MISTRAL_API_KEY változóban tárolt kulccsal
+  code: |
+    curl --fail-with-body https://api.mistral.ai/v1/chat/completions \
+      -H "Authorization: Bearer ${MISTRAL_API_KEY}" \
+      -H "Content-Type: application/json" \
+      -d '{
+        "model": "mistral-5-flash",
+        "reasoning_effort": "high",
+        "messages": [{
+          "role": "user",
+          "content": "A translated TYPO3 page has no button. Which three read-only checks would you make in the content record, TypoScript and Fluid? Give one expected finding for each."
+        }]
+      }'
+- id: check
+  type: text
+  space: joined
+  html:
+    en: <p>Try the three checks on a copy of the page. Clear just the German button label. A useful answer identifies the empty field and explains which condition skips the button. Repeat with Nano using the same evidence and compare the number of correct checks.</p>
+    de: <p>Testen Sie die drei Prüfschritte an einer Kopie der Seite. Leeren Sie nur die deutsche Buttonbeschriftung. Eine hilfreiche Antwort nennt das leere Feld und erklärt, welche Bedingung den Button ausblendet. Geben Sie Nano dieselben Informationen und vergleichen Sie die Zahl der richtigen Prüfschritte.</p>
+    zh: <p>在页面副本上执行三项检查，只清空德语按钮标签。有用的回答应指出空字段，并解释哪个条件使按钮不再显示。向 Nano 提供相同材料，比较两者列出的正确检查项数量。</p>
+    hu: <p>Végezze el a három ellenőrzést az oldal másolatán. Csak a német gombfeliratot törölje. A hasznos válasz azonosítja az üres mezőt, és megmagyarázza, melyik feltétel rejti el a gombot. Adja meg ugyanezeket az adatokat a Nanónak is, majd hasonlítsa össze a helyes ellenőrzések számát.</p>
+  link: "@page:mistralnano"
+  link_text: Mistral 5 Nano
+- id: cost
+  type: text
+  header:
+    en: How much does an API request cost?
+    de: Was kostet eine API-Anfrage?
+    zh: 一次 API 请求要多少钱？
+    hu: Mennyibe kerül egy API-kérés?
+  html:
+    en: <p>On 18 December 2026 Mistral charges USD 0.21 per million input tokens, USD 0.025 for cached input and USD 0.60 for output. With 100,000 uncached input tokens and 10,000 output tokens, the bill comes to <strong>USD 0.027</strong>.</p>
+    de: <p>Am 18. Dezember 2026 berechnet Mistral pro Million Tokens 0,21 USD für Eingaben, 0,025 USD für Eingaben aus dem Cache und 0,60 USD für Ausgaben. Bei 100.000 Eingabetokens ohne Cache und 10.000 Ausgabetokens kostet die Anfrage <strong>0,027 USD</strong>.</p>
+    zh: <p>2026 年 12 月 18 日，Mistral 每百万 token 收费为输入 0.21 美元、缓存输入 0.025 美元、输出 0.60 美元。一次请求含 10 万个未命中缓存的输入 token 和 1 万个输出 token，费用为 <strong>0.027 美元</strong>。</p>
+    hu: <p>2026. december 18-án a Mistral egymillió tokenért 0,21 USD-t számít fel bemenetnél, 0,025 USD-t gyorsítótárból olvasott bemenetnél és 0,60 USD-t kimenetnél. 100 000 gyorsítótáron kívüli bemeneti és 10 000 kimeneti token díja <strong>0,027 USD</strong>.</p>
+- id: local
+  type: text
+  header:
+    en: Run Flash on your own hardware
+    de: Flash auf eigener Hardware betreiben
+    zh: 在本地硬件上运行 Flash
+    hu: A Flash futtatása saját hardveren
+  html:
+    en: <p>For <code>NemoChonk-Flash-422B-A24B-Preview</code>, Mistral lists <strong>8 H100, 4 H200, 2 B200 or 2 B300</strong> GPUs. The download size covers 13 weight files. Allow additional memory for the runtime and context cache.</p>
+    de: <p>Für <code>NemoChonk-Flash-422B-A24B-Preview</code> nennt Mistral <strong>8 H100, 4 H200, 2 B200 oder 2 B300</strong>. Die Downloadgröße bezieht sich auf die 13 Gewichtsdateien. Laufzeitumgebung und Kontext-Cache benötigen zusätzlichen Platz.</p>
+    zh: <p>Mistral 为 <code>NemoChonk-Flash-422B-A24B-Preview</code> 列出的配置是 <strong>8 张 H100、4 张 H200、2 张 B200 或 2 张 B300</strong>。仅 13 个权重文件合计就超过了 256 GB，运行环境与上下文缓存还需要额外内存。</p>
+    hu: <p>A <code>NemoChonk-Flash-422B-A24B-Preview</code> modellhez a Mistral <strong>8 H100, 4 H200, 2 B200 vagy 2 B300</strong> kártyát ad meg. A 13 súlyfájl együtt több mint 256 GB. A futtatókörnyezet és a kontextus gyorsítótára további memóriát igényel.</p>
+  link: https://huggingface.co/mistralai/NemoChonk-Flash-422B-A24B-Preview#installation
+  link_text:
+    en: Open Mistral’s vLLM instructions
+    de: Zur vLLM-Anleitung von Mistral
+    zh: 查看 Mistral 的 vLLM 说明
+    hu: A Mistral vLLM-útmutatója
+- id: licence
+  type: callout
+  variant: info
+  header: Mistral 5 Ecosystem Open-Weight License
+  html:
+    en: <p>Before hosting the weights commercially, check sections 2 and 3 of the licence. They cover model hosting services, group revenue above USD 1 billion in any consecutive 12 months and exceptions for internal testing and use through Mistral’s official products.</p>
+    de: <p>Prüfen Sie vor dem kommerziellen Eigenbetrieb die Abschnitte 2 und 3 der Lizenz. Sie regeln das Anbieten von Modelldiensten, Gruppenumsätze über einer Milliarde USD in zwölf aufeinanderfolgenden Monaten und Ausnahmen für interne Tests und die Nutzung über offizielle Mistral-Produkte.</p>
+    zh: <p>自行部署权重用于商业用途前，请查阅许可证第 2、3 条。条款涉及模型托管服务、连续 12 个月集团收入超过 10 亿美元的情形，以及内部测试和通过 Mistral 官方产品使用时的例外。</p>
+    hu: <p>Üzleti célú saját üzemeltetés előtt olvassa el a licenc 2. és 3. pontját. Ezek a modellszolgáltatásra, a bármely 12 egymást követő hónapban egymilliárd USD-t meghaladó csoportszintű bevételre, valamint a belső tesztek és a hivatalos Mistral-termékek kivételeire térnek ki.</p>
+- id: sources
+  type: sources
+  items:
+  - title: Mistral 5 · Nano and Flash
+    url: https://mistral.ai/news/mistral-5/
+    read: '2026-12-18'
+  - title: Mistral 5 Flash · API
+    url: https://docs.mistral.ai/models/mistral-5-flash
+    read: '2026-12-18'
+  - title: Mistral · Chat Completions
+    url: https://docs.mistral.ai/api/endpoint/chat
+    read: '2026-12-18'
+  - title: Mistral 5 Flash Preview · NemoChonk
+    url: https://huggingface.co/mistralai/NemoChonk-Flash-422B-A24B-Preview
+    read: '2026-12-18'
+  - title: NemoChonk Flash · Safetensors
+    url: https://huggingface.co/mistralai/NemoChonk-Flash-422B-A24B-Preview/tree/main
+    read: '2026-12-18'
+  - title: Mistral 5 Ecosystem Open-Weight License
+    url: https://huggingface.co/mistralai/NemoChonk-Flash-422B-A24B-Preview/blob/main/LICENSE.md
+    read: '2026-12-18'
+  - title: Artificial Analysis · Mistral 5 Flash and Nano
+    url: https://artificialanalysis.ai/articles/mistral-5-flash-and-nano
+    read: '2026-12-18'

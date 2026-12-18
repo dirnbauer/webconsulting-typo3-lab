@@ -57,7 +57,7 @@ Then, after a `ddev snapshot`:
 2. `ddev exec vendor/bin/typo3 sitepackage:seed-utility-translations` (always after 1: the styleguide seed replaces content in every language)
 3. `ddev exec vendor/bin/typo3 webcon-jev:examples:seed` (always after 1: the styleguide seed replaces the content of the Powermail Lab page, including the overview section that lists forms 07–11)
 4. `ddev exec vendor/bin/typo3 webcon-templates:overview:seed` (after 1, which creates its parent page /features: the Templates overview with screenshots of the ten template sites, Desiderio content elements only; DataHandler only, a second run reports 0 changes, `--allow-production` on production; the film is added once the film pipeline has written `Fixtures/Overview/film/film.json`)
-   Before the film import, run `ddev exec vendor/bin/typo3 sitepackage:seed-developer-tools` without a resource flag. It creates the seven Developer tools pages, including OpenIDEA and T3 Code. Verify their translation fragments with `ddev exec php packages/site_package/Build/Scripts/build-developer-tools-memory.php --check`. The film importer needs these pages in the tree. A poster refresh skips missing pages.
+   Before the film import, run `ddev exec vendor/bin/typo3 sitepackage:seed-developer-tools` without a resource flag. It creates the Developer tools pages, including OpenIDEA, T3 Code and the local model guides. Verify their translation fragments with `ddev exec php packages/site_package/Build/Scripts/build-developer-tools-memory.php --check`. The film importer needs these pages in the tree. A poster refresh skips missing pages.
 4a. `ddev exec vendor/bin/typo3 sitepackage:films:seed` (always after 1, which deletes every Desiderio element on its pages, the films too: puts each film of `Fixtures/Films/` right after its page's first element, with the expandable transcript below; files go to `fileadmin/films/<id>/`; a second run reports 0 changes, `--film=<id>` limits it, `--allow-production` on production)
 5. `ddev exec vendor/bin/typo3 sitepackage:content:translate --site=desiderio` (always after 1–4a: it translates what they created into German, Chinese and Hungarian and leaves the translations of steps 2 and 3 alone)
 6. `ddev exec vendor/bin/typo3 desiderio:starter:seed --preset=corporate --root-map=corporate:740` (without `--hide-unmanaged-children`, which would hide the element library folder)
@@ -148,6 +148,34 @@ not registered in `films/index.mjs`.
 Composer update. It refuses to run while development clones are linked. The
 styleguide seed leaves the Templates overview (step 4) alone, so run step 4
 only after its source changed, then step 5.
+
+## Updating the local model charts
+
+The local model overview and each model guide read the same
+[benchmark snapshot](../../packages/site_package/Resources/Private/Data/Content/model-benchmarks.yaml)
+when TYPO3 renders the page. A manual update only needs this file and a page cache flush.
+There is no scheduled import or request to X or Artificial Analysis during rendering.
+
+1. Check the [Artificial Analysis leaderboard](https://artificialanalysis.ai/leaderboards/models)
+   and the original comparison linked under `original`. Use the same model release,
+   reasoning effort and index version for both figures. Check older releases such as
+   [Inkling Small](https://artificialanalysis.ai/models/inkling-small) on their own model pages.
+2. Update the quoted ISO date, version and sources. Give each model its rounded index
+   `score` and weighted `usd` per index task at that effort. Use a decimal point,
+   `0` for zero and `null` for no public API. The log plot and its Pareto line
+   use the positive prices in this selection. The ranking includes every row.
+3. Keep the `guide` slug for each Lab model. The overview highlights the slugs in
+   `featured`. A guide highlights its own row. The three access categories are
+   `proprietary`, `restricted` (open weights with commercial restrictions) and `open`.
+4. Run `ddev exec vendor/bin/phpunit -c Build/UnitTests.xml --filter ModelBenchmarks`,
+   then `ddev exec vendor/bin/typo3 cache:flush --group pages`. Check
+   `/de/developer-tools/local-models/#intelligence` and one guide.
+
+For a new guide, copy the `intelligence` block from an existing guide, add its card and
+hardware row to the overview, rebuild the translation fragments and run the Developer
+tools seed and translation steps above. On the first installation of the content block,
+publish its assets with `ddev exec vendor/bin/typo3 content-blocks:assets:publish` and
+flush the system caches.
 
 ## Translating part of a site
 

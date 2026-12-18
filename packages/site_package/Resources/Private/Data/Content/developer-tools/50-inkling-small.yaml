@@ -41,10 +41,10 @@ blocks:
   type: callout
   variant: info
   html:
-    en: <p><strong>On this page:</strong> <a href="t3://page?uid=current#machines">Can my machine run it?</a> · <a href="t3://page?uid=current#install-mac">Install on a Mac</a> · <a href="t3://page?uid=current#install-sparks">Install on two DGX Sparks</a> · <a href="t3://page?uid=current#speeds">Speeds</a> · <a href="t3://page?uid=current#typo3">On TYPO3 tasks</a> · <a href="t3://page?uid=current#limits">Limits and sources</a></p>
-    de: <p><strong>Auf dieser Seite:</strong> <a href="t3://page?uid=current#machines">Läuft es auf meinem Rechner?</a> · <a href="t3://page?uid=current#install-mac">Installation auf einem Mac</a> · <a href="t3://page?uid=current#install-sparks">Installation auf zwei DGX Spark</a> · <a href="t3://page?uid=current#speeds">Geschwindigkeiten</a> · <a href="t3://page?uid=current#typo3">Bei TYPO3-Aufgaben</a> · <a href="t3://page?uid=current#limits">Grenzen und Quellen</a></p>
-    zh: <p><strong>本页内容：</strong><a href="t3://page?uid=current#machines">我的机器能运行吗？</a> · <a href="t3://page?uid=current#install-mac">在 Mac 上安装</a> · <a href="t3://page?uid=current#install-sparks">在两台 DGX Spark 上安装</a> · <a href="t3://page?uid=current#speeds">速度</a> · <a href="t3://page?uid=current#typo3">TYPO3 任务表现</a> · <a href="t3://page?uid=current#limits">限制与来源</a></p>
-    hu: <p><strong>Ezen az oldalon:</strong> <a href="t3://page?uid=current#machines">Elfut a gépemen?</a> · <a href="t3://page?uid=current#install-mac">Telepítés Macre</a> · <a href="t3://page?uid=current#install-sparks">Telepítés két DGX Sparkra</a> · <a href="t3://page?uid=current#speeds">Sebességek</a> · <a href="t3://page?uid=current#typo3">TYPO3-feladatokon</a> · <a href="t3://page?uid=current#limits">Korlátok és források</a></p>
+    en: <p><strong>On this page:</strong> <a href="t3://page?uid=current#intelligence">Intelligence Index</a> · <a href="t3://page?uid=current#machines">Can my machine run it?</a> · <a href="t3://page?uid=current#install-mac">Install on a Mac</a> · <a href="t3://page?uid=current#install-sparks">Install on two DGX Sparks</a> · <a href="t3://page?uid=current#speeds">Speeds</a> · <a href="t3://page?uid=current#typo3">On TYPO3 tasks</a> · <a href="t3://page?uid=current#limits">Limits and sources</a></p>
+    de: <p><strong>Auf dieser Seite:</strong> <a href="t3://page?uid=current#intelligence">Intelligence Index</a> · <a href="t3://page?uid=current#machines">Läuft es auf meinem Rechner?</a> · <a href="t3://page?uid=current#install-mac">Installation auf einem Mac</a> · <a href="t3://page?uid=current#install-sparks">Installation auf zwei DGX Spark</a> · <a href="t3://page?uid=current#speeds">Geschwindigkeiten</a> · <a href="t3://page?uid=current#typo3">Bei TYPO3-Aufgaben</a> · <a href="t3://page?uid=current#limits">Grenzen und Quellen</a></p>
+    zh: <p><strong>本页内容：</strong><a href="t3://page?uid=current#intelligence">Intelligence Index</a> · <a href="t3://page?uid=current#machines">我的机器能运行吗？</a> · <a href="t3://page?uid=current#install-mac">在 Mac 上安装</a> · <a href="t3://page?uid=current#install-sparks">在两台 DGX Spark 上安装</a> · <a href="t3://page?uid=current#speeds">速度</a> · <a href="t3://page?uid=current#typo3">TYPO3 任务表现</a> · <a href="t3://page?uid=current#limits">限制与来源</a></p>
+    hu: <p><strong>Ezen az oldalon:</strong> <a href="t3://page?uid=current#intelligence">Intelligence Index</a> · <a href="t3://page?uid=current#machines">Elfut a gépemen?</a> · <a href="t3://page?uid=current#install-mac">Telepítés Macre</a> · <a href="t3://page?uid=current#install-sparks">Telepítés két DGX Sparkra</a> · <a href="t3://page?uid=current#speeds">Sebességek</a> · <a href="t3://page?uid=current#typo3">TYPO3-feladatokon</a> · <a href="t3://page?uid=current#limits">Korlátok és források</a></p>
 - id: numbers
   type: stats
   columns: '3'
@@ -145,6 +145,10 @@ blocks:
       de: Am 27. Juli 2026 auf Hugging Face veröffentlicht (Repository angelegt).
       zh: 2026 年 7 月 27 日发布于 Hugging Face（仓库创建日期）。
       hu: 2026. július 27-én jelent meg a Hugging Face-en (a tároló létrehozása).
+- id: intelligence
+  type: benchmarks
+  header: Artificial Analysis Intelligence Index
+  anchor: intelligence
 - id: machines-intro
   type: section
   anchor: machines

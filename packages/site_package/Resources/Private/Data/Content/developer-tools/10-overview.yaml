@@ -84,10 +84,10 @@ blocks:
           zh: 本地模型
           hu: Helyi modellek
         text:
-          en: "<p>Compare Qwen 4 35B, Inkling Small and DeepSeek V4.1 Flash 1214. Find out which model fits your hardware and when to use an API.</p>"
-          de: "<p>Vergleichen Sie Qwen 4 35B, Inkling Small und DeepSeek V4.1 Flash 1214. Welches Modell passt zu Ihrer Hardware und wann lohnt sich eine API?</p>"
-          zh: "<p>比较 Qwen 4 35B、Inkling Small 和 DeepSeek V4.1 Flash 1214，了解哪款模型适合您的硬件，以及何时适合使用 API。</p>"
-          hu: "<p>Hasonlítsa össze a Qwen 4 35B, az Inkling Small és a DeepSeek V4.1 Flash 1214 modelleket. Melyik illik a gépéhez, és mikor érdemes API-t használni?</p>"
+          en: "<p>Compare Mistral 5 Flash and Nano with Qwen 4 35B, Inkling Small and DeepSeek V4.1 Flash 1214. Check benchmark scores, API costs and hardware requirements.</p>"
+          de: "<p>Vergleichen Sie Mistral 5 Flash und Nano mit Qwen 4 35B, Inkling Small und DeepSeek V4.1 Flash 1214. Prüfen Sie Testergebnisse, API-Kosten und Hardwarebedarf.</p>"
+          zh: "<p>将 Mistral 5 Flash 和 Nano 与 Qwen 4 35B、Inkling Small 和 DeepSeek V4.1 Flash 1214 进行比较，查看基准测试成绩、API 成本和硬件要求。</p>"
+          hu: "<p>Hasonlítsa össze a Mistral 5 Flash és Nano eredményeit a Qwen 4 35B, az Inkling Small és a DeepSeek V4.1 Flash 1214 modellével. Ellenőrizze az API-költségeket és a gépigényt.</p>"
   - id: lab-intro
     type: section
     anchor: in-this-lab
@@ -175,10 +175,10 @@ blocks:
     type: callout
     variant: note
     html:
-      en: <p><strong>How these pages are written.</strong> Every fact comes from the project’s website, repository, model card or release notes, read on 5 December 2026. Sources are listed on each page. Changing numbers such as versions, sizes and stars carry their date. Checks run on our own machines are marked clearly.</p>
-      de: <p><strong>Wie diese Seiten entstehen.</strong> Jede Angabe stammt aus Website, Repository, Model Card oder Release Notes des Projekts (Stand 5. Dezember 2026). Alle Quellen stehen am Seitenende. Werte wie Versionen, Größen und Sterne tragen ihr Datum. Eigene Messungen sind ausdrücklich gekennzeichnet.</p>
-      zh: <p><strong>这些页面的写法。</strong>所有事实均来自项目的官方网站、代码仓库、模型卡或发布说明（2026 年 12 月 5 日查阅），每页末尾都附有来源。版本、体积和星标等动态数值均注明日期，本实验室的实测结果也会单独标注。</p>
-      hu: <p><strong>Hogyan készülnek ezek az oldalak.</strong> Minden adat a projekt saját weboldaláról, tárolójából, modellkártyájából vagy kiadási jegyzeteiből származik (2026. december 5-i állapot). A források minden oldal alján szerepelnek. A változó adatok, például verziók, méretek és csillagok dátumot kapnak. A saját gépeinken végzett méréseket külön jelöljük.</p>
+      en: <p><strong>How we check the figures.</strong> Each guide links to the project documentation and dates its sources. The model charts use Artificial Analysis results. We label measurements from our own machines separately.</p>
+      de: <p><strong>Woher die Zahlen stammen.</strong> Jede Anleitung verlinkt die Projektdokumentation und nennt das Abrufdatum. Die Modelldiagramme zeigen Ergebnisse von Artificial Analysis. Eigene Messungen kennzeichnen wir gesondert.</p>
+      zh: <p><strong>数据来源。</strong>每篇指南都附有项目文档链接和查阅日期。模型图表使用 Artificial Analysis 的结果。本实验室的实测数据会单独标注。</p>
+      hu: <p><strong>Az adatok forrása.</strong> Minden útmutatóban szerepel a projektdokumentáció hivatkozása és a források megtekintésének dátuma. A modellek ábrái az Artificial Analysis eredményeit mutatják. A saját méréseinket külön jelöljük.</p>
   - id: sources
     type: sources
     items:

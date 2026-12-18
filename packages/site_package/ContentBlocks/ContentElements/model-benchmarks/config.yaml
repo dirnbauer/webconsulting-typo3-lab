@@ -1,0 +1,13 @@
+name: site-package/model-benchmarks
+typeName: sitepackage_modelbenchmarks
+title: 'Model comparison'
+description: 'Show the shared Artificial Analysis scores and task costs. The current guide determines which model is highlighted.'
+group: data
+prefixFields: false
+basics:
+  - Desiderio/Appearance
+  - TYPO3/Links
+  - TYPO3/Categories
+fields:
+  - identifier: header
+    useExistingField: true
