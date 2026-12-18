@@ -1,0 +1,175 @@
+.lab-comparison__heading {
+    font-size: clamp(1.35rem, 3vw, 2rem);
+    line-height: 1.18;
+    letter-spacing: -.025em;
+    font-weight: 650;
+    text-wrap: balance;
+    margin: 0 0 1.25rem;
+}
+
+.lab-comparison__pair {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem clamp(1.25rem, 3vw, 2.5rem);
+}
+
+.lab-comparison__pair figure {
+    display: grid;
+    grid-template-rows: subgrid;
+    grid-row: span 2;
+    margin: 0;
+    min-width: 0;
+}
+
+.lab-comparison__pair figcaption strong {
+    display: inline-block;
+    font-size: .925rem;
+    border-bottom: 3px solid #87939e;
+    padding-bottom: .15rem;
+    margin-bottom: .6rem;
+}
+
+.lab-comparison__pair figure + figure strong {
+    border-color: #da7800;
+}
+
+.lab-comparison__pair figcaption p {
+    line-height: 1.55;
+    max-width: 62ch;
+    margin: 0;
+}
+
+.lab-comparison__view {
+    color: inherit;
+    display: grid;
+    grid-template-rows: minmax(0, 1fr) auto;
+    border: 1px solid color-mix(in srgb, currentColor 22%, transparent);
+    background-color: color-mix(in srgb, currentColor 4%, transparent);
+    border-radius: var(--radius, .5rem);
+    text-decoration: none;
+    cursor: zoom-in;
+    overflow: hidden;
+}
+
+.lab-comparison__view img {
+    display: block;
+    margin: auto;
+    width: 100%;
+    max-height: min(61vh, 30rem);
+    object-fit: contain;
+}
+
+.lab-comparison__view span {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: .4rem;
+    padding: .75rem;
+    line-height: 1.25;
+    font-size: .875rem;
+    font-weight: 600;
+    background: var(--background, Canvas);
+    border-top: 1px solid color-mix(in srgb, currentColor 15%, transparent);
+}
+
+.lab-comparison__view:is(:focus-visible, :hover) span {
+    text-decoration: underline;
+}
+
+.lab-comparison__dialog {
+    position: fixed;
+    margin: auto;
+    padding: 0;
+    width: min(95vw, 94rem);
+    max-width: none;
+    max-height: 94dvh;
+    background: #f2f5f7;
+    color: #172f39;
+    border: none;
+    border-radius: .75rem;
+    overscroll-behavior: contain;
+}
+
+.lab-comparison__dialog::backdrop {
+    background: rgb(4 17 26 / 78%);
+}
+
+.lab-comparison__bar {
+    display: flex;
+    align-items: center;
+    position: sticky;
+    top: 0;
+    left: 0;
+    flex-wrap: wrap;
+    gap: .35rem;
+    padding: .65rem;
+    background: #fff;
+    box-shadow: 0 1px 5px #0001;
+}
+
+.lab-comparison__bar button {
+    background: #eff3f5;
+    color: #142f3e;
+    border: 0;
+    border-radius: .375rem;
+    font: inherit;
+    font-size: .95rem;
+    font-weight: 600;
+    min-width: 2.75rem;
+    min-height: 2.75rem;
+    padding-inline: .75rem;
+    cursor: pointer;
+}
+
+.lab-comparison__bar button[aria-pressed="true"] {
+    background: #113d4d;
+    color: white;
+}
+
+.lab-comparison__bar button:last-child {
+    margin-inline-start: auto;
+    font-size: 1.5rem;
+    line-height: 1;
+}
+
+.lab-comparison__dialog img {
+    display: block;
+    margin: 0 auto;
+    max-width: 100%;
+    height: auto;
+}
+
+.lab-comparison__dialog--original img {
+    width: auto;
+    max-width: none;
+}
+
+html:has(.lab-comparison__dialog[open]) {
+    overflow: hidden;
+}
+
+.lab-comparison__dialog img[hidden] {
+    display: none;
+}
+
+@media (width < 44rem) {
+    .lab-comparison__bar {
+        padding: .375rem;
+        gap: .25rem;
+    }
+
+    .lab-comparison__bar button {
+        padding-inline: .5rem;
+    }
+
+    .lab-comparison__pair {
+        grid-template-columns: 1fr;
+        row-gap: 1.5rem;
+    }
+
+    .lab-comparison__pair figure {
+        grid-template-rows: auto auto;
+        grid-row: auto;
+        gap: .8rem;
+    }
+}

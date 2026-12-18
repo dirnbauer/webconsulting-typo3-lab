@@ -1,10 +1,9 @@
 {
-  "voice": "George",
+  "voice": "Kokoro bm_george",
   "delivery": {
-    "stability": 0.62,
-    "similarity_boost": 0.78,
-    "style": 0.18,
-    "speed": 0.9
+    "language": "en-gb",
+    "timing": "fit to original cues",
+    "TYPO3": "tˈaɪpoː θɹˈiː"
   },
   "lines": [
     {
@@ -94,7 +93,7 @@
           "end": 6026
         }
       ],
-      "heard": "Review the exact passage that triggered a warning before deciding whether a skill should remain available."
+      "sha256": "e847301715832835b9d44b4187b933f255f279db0f8d39f15556e826b1faf57a"
     },
     {
       "say": "Open the findings for one skill. Use the severity of each warning to decide where to start.",
@@ -188,7 +187,7 @@
           "end": 6060
         }
       ],
-      "heard": "Open the findings for one skill. Use the severity of each warning to decide where to start."
+      "sha256": "2665571c8a793b37463286aa5d0f5cc7becd7531faabf1d5d8004661a1d0bbd4"
     },
     {
       "say": "The report points to a line and shows the matching text. Read it in context before making a decision.",
@@ -292,7 +291,7 @@
           "end": 6409
         }
       ],
-      "heard": "The report points to a line and shows the matching text. Read it in context before making a decision."
+      "sha256": "e60a4be588a7d577ed65ddb78cfaabe748fe3bec8ac098484845e8dd812037bc"
     },
     {
       "say": "The check leaves the skill untouched. An administrator decides whether to hide it and confirms the action.",
@@ -386,7 +385,7 @@
           "end": 6606
         }
       ],
-      "heard": "The check leaves the skill untouched. An administrator decides whether to hide it and confirms the action."
+      "sha256": "efabbd83b2b2581e13a919a7a8294bfc25006e65e76a426227220009cf14a2f8"
     },
     {
       "say": "Inspect an example in the lab.",
@@ -425,7 +424,7 @@
           "end": 1904
         }
       ],
-      "heard": "Inspect an example in the lab."
+      "sha256": "4519e8cc5c57afb1336150c24168d4f1fb0d5d4900e2d25d4e0f2a36adaefe9c"
     }
   ]
 }

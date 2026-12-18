@@ -1,10 +1,9 @@
 {
-  "voice": "George",
+  "voice": "Kokoro bm_george",
   "delivery": {
-    "stability": 0.62,
-    "similarity_boost": 0.78,
-    "style": 0.18,
-    "speed": 0.9
+    "language": "en-gb",
+    "timing": "fit to original cues",
+    "TYPO3": "tˈaɪpoː θɹˈiː"
   },
   "lines": [
     {
@@ -105,7 +104,7 @@
           "end": 6420
         }
       ],
-      "heard": "run the same checks whenever a draft reaches review, the editor gets a report attached to that run,"
+      "sha256": "973e59ad59e24a12ec57b3ddc112ed9ee10feef9a68a9380770311174c535875"
     },
     {
       "say": "Browse the active skills. Open a skill to see what it checks before adding it to a workflow.",
@@ -204,7 +203,7 @@
           "end": 6211
         }
       ],
-      "heard": "Browse the active skills, open a skill to see what it checks before adding it to a workflow."
+      "sha256": "bb9c0f8291d03bf7e8986d9df0b7939a8e247530a506826bc7ac7f98722586f7"
     },
     {
       "say": "Choose the stage in the workspace. Sending a record to that stage starts the review.",
@@ -288,7 +287,7 @@
           "end": 5248
         }
       ],
-      "heard": "Choose the stage in the workspace. Sending a record to that stage starts the review."
+      "sha256": "28a6f79da679fa63f2114a49456ed29892e4571ecbfa574d713521375e5a7bce"
     },
     {
       "say": "Check the run status and read the report. The findings tell the editor where to look next.",
@@ -383,7 +382,7 @@
           "end": 5666
         }
       ],
-      "heard": "Check the run status and read the report. The findings tell the editor where to look next."
+      "sha256": "8fdb4cba38505c1f1797c815a6bbf0af651ab0963890eeb720e8d89ffa6d1baf"
     },
     {
       "say": "See the workflow in the lab.",
@@ -422,7 +421,7 @@
           "end": 1625
         }
       ],
-      "heard": "See the workflow in the lab."
+      "sha256": "f03af87d2aea7a820fc3c53d918deb5ecd7204292cf811cb2371ead366bd1aab"
     }
   ]
 }

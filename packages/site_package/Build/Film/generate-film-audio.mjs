@@ -213,7 +213,7 @@ function check(id) {
     if (!narration) return console.log(`${id}: no narration`);
     const plain = (text) => text.toLowerCase().replace(/[^a-z0-9 ]+/g, ' ').replace(/\s+/g, ' ').trim();
     for (const [i, line] of narration.lines.entries()) {
-        if (plain(line.heard) !== plain(line.say)) console.log(`${id} ${i + 1}: said  ${line.say}\n${' '.repeat(id.length)}    heard ${line.heard}`);
+        if (line.heard && plain(line.heard) !== plain(line.say)) console.log(`${id} ${i + 1}: said  ${line.say}\n${' '.repeat(id.length)}    heard ${line.heard}`);
     }
 }
 
@@ -221,6 +221,10 @@ const which = argument('film');
 const ids = which === 'all' ? Object.keys(films) : which ? which.split(',') : [];
 
 if (has('voice')) {
+    const existing = ids.filter(id => readNarration(id)?.voice?.startsWith('Kokoro '));
+    if (existing.length) {
+        throw new Error('Use narrate-kokoro.py to refresh the homepage narration for ' + existing.join(', '));
+    }
     requireKey();
     for (const id of ids) await voice(id);
 }

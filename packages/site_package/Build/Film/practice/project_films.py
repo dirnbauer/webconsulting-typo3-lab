@@ -30,9 +30,7 @@ def narrate(key, scenes):
     models = Path(os.environ.get('KOKORO_MODELS', CACHE / 'kokoro-v1.0'))
     speech = runpy.run_path(str(FILM / 'narrate-kokoro.py'))
     home = json.loads((FILM / 'audio/remake/home/narration.json').read_text())
-    voice = home['voice'].removeprefix('Kokoro ')
-    if not home['voice'].startswith('Kokoro ') or speech['TYPO3_IPA'] != home['delivery']['TYPO3']:
-        raise ValueError('Check the homepage voice and TYPO3 pronunciation before recording.')
+    voice = speech['homepage']()
     model = Kokoro(str(models / 'kokoro-v1.0.onnx'), str(models / 'voices-v1.0.bin'))
     output = CACHE / 'audio' / audio
     output.mkdir(parents=True, exist_ok=True)

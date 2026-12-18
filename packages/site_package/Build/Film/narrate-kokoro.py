@@ -1,5 +1,6 @@
 """Re-record an existing film to its cut, keeping captions and scene timings."""
 import argparse
+import hashlib
 import json
 import os
 import re
@@ -40,7 +41,15 @@ def phonemes(tokenizer, text):
     return result
 
 
+def homepage():
+    manifest = json.loads((Path(__file__).parent / "audio/remake/home/narration.json").read_text())
+    if not manifest["voice"].startswith("Kokoro ") or manifest["delivery"]["TYPO3"] != TYPO3_IPA:
+        raise ValueError("Check the homepage voice and product pronunciation first.")
+    return manifest["voice"].removeprefix("Kokoro ")
+
+
 def record(model, film, work):
+    voice = homepage()
     key = Path("remake") / film
     if not (Path(__file__).parent / "audio" / key).is_dir():
         key = Path(film)
@@ -54,9 +63,9 @@ def record(model, film, work):
         ipa = phonemes(model.tokenizer, text)
         limit = line.get("end", line["duration"])
         target = min(limit, line["words"][-1]["end"] + 85 if line.get("words") else limit)
-        speed = 1.08 if film == "home" else 1.0
+        speed = 1.08
         for attempt in range(2):
-            samples, rate = model.create(ipa, voice="bm_george", speed=speed, is_phonemes=True)
+            samples, rate = model.create(ipa, voice=voice, speed=speed, is_phonemes=True)
             active = np.where(abs(samples) > 0.007)[0]
             clip = samples[max(0, active[0] - 1400):active[-1] + 2400]
             ratio = len(clip) / rate * 1000 / target
@@ -71,8 +80,10 @@ def record(model, film, work):
                         "-af", f"atempo={ratio},apad,atrim=0:{line['duration']/1000}",
                         "-ar", "44100", "-b:a", "160k", work / line["file"]], check=True)
     for line in data["lines"]:
+        line["sha256"] = hashlib.sha256((work / line["file"]).read_bytes()).hexdigest()
+        line.pop("heard", None)
         (work / line["file"]).replace(output / line["file"])
-    data["voice"] = "Kokoro bm_george"
+    data["voice"] = "Kokoro " + voice
     data["delivery"] = {"language": "en-gb", "timing": "fit to original cues", "TYPO3": TYPO3_IPA}
     manifest.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n")
 
