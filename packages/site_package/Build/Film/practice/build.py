@@ -110,15 +110,7 @@ def heroes(tmp):
     draw.text((143, 618), 'Checks passed   ·   Human review requested', font=font(28, True), fill=PAPER)
     image.save(HERO / 'devin.webp', quality=89)
 
-    image, draw = canvas()
-    for i, (key, title) in enumerate([
-        ('saferinternet', 'Saferinternet.at'), ('guetezeichen', 'Gütezeichen Österreich'), ('combsol', 'Combustion Solutions')
-    ]):
-        x = 40 + i * 460
-        draw.rounded_rectangle((x, 132, x+440, 673), 22, fill='#203850')
-        image.paste(cover(HERO / f'{key}.webp', (420, 400), (.32, .32)), (x+10, 151))
-        draw.text((x+24, 589), title, font=font(30, True), fill=PAPER)
-    image.save(HERO / 'updates.webp', quality=89)
+    run('node', HERE / 'overview-hero.mjs')
 
 
 def probe(path):

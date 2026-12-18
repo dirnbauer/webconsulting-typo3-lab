@@ -3,10 +3,18 @@ import { expect, test } from "@playwright/test";
 
 const directory = "/resources/public-websites-austria/";
 const updates = "/resources/typo3-14-in-practice/";
+const campaign = "/resources/torlander-product-campaign/";
 const pages = [updates, ...["saferinternet", "guetezeichen", "combsol"].map(slug => updates + slug + "/"), directory];
 
 for (const language of ["en", "de", "zh", "hu"]) {
   const prefix = language === "en" ? "" : "/" + language;
+  test(language + " hides the campaign and its resource link", async ({ page }) => {
+    expect((await page.request.get(prefix + campaign)).status()).toBe(404);
+    const response = await page.goto(prefix + "/resources/");
+    expect(response.status()).toBe(200);
+    await expect(page.locator('main a[href*="torlander-product-campaign"]')).toHaveCount(0);
+  });
+
   for (const path of pages) {
     test(`${language} ${path} has one heading, a captioned film and no overflow`, async ({ page }) => {
       const errors = [];
