@@ -210,6 +210,13 @@ the pinned Git revision before execution. For an offline build, point
 `ARCHIFY_CLI` to an existing 3.3.5 `archify/bin/archify.mjs`. Each output must
 pass Archify's showcase checks and include the version and software notices.
 
+For the AI predictions article, edit `Content/predictions/jones.yaml` and run
+the translation memory builder and `sitepackage:seed-developer-tools` with
+`--predictions`. Translate the printed page ID. To rebuild its editorial workflow,
+run `node packages/site_package/Build/Diagrams/Predictions/build.mjs` from the
+lab root. It uses the same Archify CLI and the Webconsulting palette from the
+local Agent Nexus checkout.
+
 A fresh install needs the extension schema including `tx_sitepackage_publicsite`,
 the published Content Block assets and Desiderio's four Solr cores. After the page
 seed, `ddev exec vendor/bin/typo3 sitepackage:public-sites:index` imports the checked-in

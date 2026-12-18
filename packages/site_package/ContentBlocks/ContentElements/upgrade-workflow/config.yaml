@@ -1,7 +1,7 @@
 name: site-package/upgrade-workflow
 typeName: sitepackage_upgradeworkflow
-title: 'TYPO3 upgrade workflow'
-description: 'An interactive diagram of the TYPO3 14 upgrade and approval process.'
+title: 'TYPO3 workflow'
+description: 'An interactive diagram of a TYPO3 upgrade or editorial review.'
 group: data
 prefixFields: false
 basics:
@@ -9,6 +9,14 @@ basics:
   - TYPO3/Links
   - TYPO3/Categories
 fields:
+  - identifier: variant
+    type: Select
+    renderType: selectSingle
+    label: Workflow
+    items:
+      - { label: 'TYPO3 upgrade', value: upgrade }
+      - { label: 'Editorial review', value: review }
+    default: upgrade
   - identifier: header
     useExistingField: true
   - identifier: subheader
