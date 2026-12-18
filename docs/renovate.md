@@ -1,6 +1,6 @@
-# Weekly dependency checks for the TYPO3 Lab
+# Nightly dependency checks for the TYPO3 Lab
 
-GitLab starts Renovate on Mondays at 03:15 Europe/Vienna, one hour after
+GitLab starts Renovate every night at 03:15 Europe/Vienna, one hour after
 T3 Ops. The job checks the root Composer and npm manifests, both production
 Dockerfiles and the GitLab CI images. It also checks the Renovate image.
 It leaves local path packages, fixture manifests, the npm toolchain and
@@ -15,7 +15,7 @@ the private Compose deployment references to their maintainers.
    `RENOVATE_TOKEN` scoped to `dependency-updates`. Keep variable expansion
    disabled. The existing protected `IN2CODE_PACKAGIST_TOKEN` grants access
    to Powermail. Never commit either token.
-3. Create a pipeline schedule on protected `main` with `15 3 * * 1` in
+3. Create a pipeline schedule on protected `main` with `15 3 * * *` in
    `Europe/Vienna` and `RENOVATE_RUN=true`. Set `RENOVATE_DRY_RUN=lookup` for
    the first run. Play the schedule, inspect the dependency counts and
    lookup warnings, then remove the dry-run variable and enable the schedule.
@@ -27,7 +27,7 @@ the private Compose deployment references to their maintainers.
 ## Change the policy
 
 The pipeline schedule starts the job. The separate window in
-[`renovate.json`](../renovate.json) allows new update branches on Mondays
+[`renovate.json`](../renovate.json) allows new update branches every night
 from 02:00 until 06:00. Adjust both when changing the cadence.
 We normally wait three days after a release. Keep automatic merging off.
 Review major versions and patched dependencies on the dashboard before
@@ -37,7 +37,7 @@ how it lists VCS repositories. It maps the locked packages to Git tags.
 The PHP constraint is managed by hand, while Renovate checks the PHP
 Docker base image. No GitHub token is needed for these Git tag lookups.
 
-Weekly checks keep the queue manageable. For a critical advisory, assess
+For a critical advisory, assess
 exposure immediately and prepare a targeted update through the normal
 review process. A manual schedule run still respects the branch window.
 

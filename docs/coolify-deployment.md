@@ -20,19 +20,19 @@ provisioning with an explicit error instead of replacing uploaded files.
 
 ## Production PHP runtime
 
-Production uses PHP 8.5.13 (PHP's security release of 19 November 2026). The Dockerfile's `PHP_BASE_IMAGE` build argument
+Production uses PHP 8.5.14 (PHP's security release of 17 December 2026). The Dockerfile's `PHP_BASE_IMAGE` build argument
 and the matching Compose build argument allow an immutable base reference.
 PHP 8.5 includes OPcache in its core build, so it is no longer listed in
 `docker-php-ext-install`.
 
-The application uses the official PHP 8.5.13 Apache Trixie image, pinned by
+The application uses the official PHP 8.5.14 Apache Trixie image, pinned by
 digest in `Dockerfile.coolify`. Keep any Coolify `PHP_BASE_IMAGE` override
 aligned with that tested reference. Coolify itself uses its official vendor
 image.
 
-The project's PHP minimum is 8.5 and its Composer platform is 8.5.13, the
-release production runs (raised from 8.5.12 on 2026-12-04; never set it above
-the `PHP_BASE_IMAGE` of `Dockerfile.coolify`). CI still runs on PHP 8.5.12
+The project's PHP minimum is 8.5 and its Composer platform is 8.5.14, the
+release production runs (keep it at or below
+the `PHP_BASE_IMAGE` of `Dockerfile.coolify`). CI runs on PHP 8.5.14
 (`.github/workflows/quality.yml`). The MariaDB pin matches the 11.8.9 image already running
 on the server, preserving that update during future deployments.
 
