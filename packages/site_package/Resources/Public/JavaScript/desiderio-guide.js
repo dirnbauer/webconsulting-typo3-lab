@@ -1,8 +1,8 @@
 // Read the same generated stylesheet as Desiderio's own preset gallery.
 // No theme is applied to the page itself and neither download needs a server.
 (() => {
-    const header = document.querySelector('main .header-page__inner');
-    if (!header) return;
+    const main = document.querySelector('main');
+    if (!main || main.querySelector('.dg')) return;
     const language = document.documentElement.lang.split('-')[0];
     const labels = {
         en: ['Theme', 'Light', 'Dark', 'Download', 'Typography', 'Components', 'Save changes', 'Cancel', 'Colours', 'Copy', 'Copied', 'Select text', 'Theme data unavailable.', 'Preview', 'Both modes included'],
@@ -25,14 +25,17 @@
         }
     }
     const root = document.createElement('section');
-    root.className = 'dg';
+    root.className = 'dg desiderio-container mx-auto w-full px-4 sm:px-6 lg:px-8 max-w-7xl';
     root.setAttribute('aria-label', preview);
-    header.after(root);
+    const hero = main.querySelector('.hero, .header-page__inner');
+    if (hero) hero.after(root);
+    else main.prepend(root);
     if (!presets.size) {
         root.textContent = error;
         return;
     }
     root.innerHTML = `
+        <h2>${preview}</h2>
         <div class="dg-bar">
             <label>${theme}<select></select></label>
             <div class="dg-switch" role="group" aria-label="${preview}">
