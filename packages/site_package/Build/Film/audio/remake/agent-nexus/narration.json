@@ -1,10 +1,9 @@
 {
-  "voice": "George",
+  "voice": "Kokoro bm_george",
   "delivery": {
-    "stability": 0.62,
-    "similarity_boost": 0.78,
-    "style": 0.18,
-    "speed": 0.9
+    "language": "en-gb",
+    "timing": "fit to original cues",
+    "TYPO3": "tˈaɪpoː θɹˈiː"
   },
   "lines": [
     {
@@ -99,7 +98,7 @@
           "end": 6084
         }
       ],
-      "heard": "a shopping agent can prepare a priced cart. The customer still decides whether to place the order"
+      "sha256": "26203276877d278e35edd638229809c174c6bdea8644ade87acd3131c29583a8"
     },
     {
       "say": "Check the products, quantities and total. Nothing is ordered while the cart is waiting for approval.",
@@ -189,7 +188,7 @@
           "end": 6153
         }
       ],
-      "heard": "Check the products, quantities and total. Nothing is ordered while the cart is waiting for approval."
+      "sha256": "a742ba86325f96e3d174e139e653cd5997f9e385ea8b388e0f1aa13ec024e80a"
     },
     {
       "say": "See the steps as they happen. When a step needs approval, a person can accept or decline.",
@@ -283,7 +282,7 @@
           "end": 5886
         }
       ],
-      "heard": "See the steps as they happen. When a step needs approval, a person can accept or decline."
+      "sha256": "a5732ac832cb81ad1af77d178bf2a1ea14ff322c78e6000d185302937b205c9f"
     },
     {
       "say": "Open the traffic log to follow the requests and events. Personal details are masked in the log.",
@@ -377,7 +376,7 @@
           "end": 6060
         }
       ],
-      "heard": "Open the traffic log to follow the requests and events. Personal details are masked in the log."
+      "sha256": "42e572292c83852474b10b176bdc3ee4e292c8b635c394046d7c07635865091f"
     },
     {
       "say": "Explore the demos in the lab.",
@@ -416,7 +415,7 @@
           "end": 1869
         }
       ],
-      "heard": "Explore the demos in the lab."
+      "sha256": "b7bc9494442b3045fdf11a8da022d35790918269d5031ca37922a6303d6c52f4"
     }
   ]
 }

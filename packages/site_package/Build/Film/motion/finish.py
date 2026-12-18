@@ -35,6 +35,14 @@ def original(key):
     return path
 
 
+def soundtrack(key):
+    # Re-apply motion to the untouched picture but retain the latest approved narration.
+    path = original(key)
+    if key == 'templates' or key.startswith('tour-'):
+        return path
+    return path.with_name(json.loads(path.with_name('film.json').read_text())['mp4'])
+
+
 def probe(path):
     return json.loads(command('ffprobe', '-v', 'error', '-select_streams', 'v:0',
                               '-show_entries', 'stream=width,height,r_frame_rate,nb_frames',
@@ -95,11 +103,14 @@ def render(key):
         filters.append(f"[v{j}][card{j}]overlay=y={858 if talk else 0}:eof_action=pass:"
                        f"enable='between(n,{start},{end+hold-1})'[v{j+1}]")
     movie = OUT / (key + '.mp4')
-    command(*args, '-filter_complex_threads', '2', '-filter_complex', ';'.join(filters),
-            '-map', f'[v{len(cues)}]', '-map', '0:a?', '-c:a', 'copy', '-c:v', 'libx264',
+    voice = soundtrack(key)
+    if probe(voice) != video:
+        raise ValueError(f'The cut has changed for {key}. Check the motion timings first.')
+    command(*args, '-i', voice, '-filter_complex_threads', '2', '-filter_complex', ';'.join(filters),
+            '-map', f'[v{len(cues)}]', '-map', f'{len(cues)+1}:a?', '-c:a', 'copy', '-c:v', 'libx264',
             '-crf', '24', '-preset', 'fast', '-threads', '4', '-pix_fmt', 'yuv420p',
             '-movflags', '+faststart', movie)
-    assert probe(movie)==video and audio(master)==audio(movie), key
+    assert probe(movie)==video and audio(voice)==audio(movie), key
     print(key, total, 'frames OK', flush=True)
 
 
@@ -139,7 +150,7 @@ if __name__ == '__main__':
         for key in options.ids or keys:
             master = original(key) if key == 'templates' else OUT / ('source-' + key + '.mp4')
             movie = OUT / (key + '.mp4')
-            if not movie.is_file() or probe(movie) != probe(master) or audio(movie) != audio(master):
+            if not movie.is_file() or probe(movie) != probe(master) or audio(movie) != audio(soundtrack(key)):
                 raise ValueError(f'Export failed validation: {key}')
     with concurrent.futures.ThreadPoolExecutor(3) as pool:
         list(pool.map(publish if options.publish else render, options.ids or keys))

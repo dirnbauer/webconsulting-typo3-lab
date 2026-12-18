@@ -10,9 +10,11 @@ The check compares each film’s input hash with the current snapshot and copy.
 For a file-only rebuild run
 `LAB_MODEL_PHP=ddev python3 packages/site_package/Build/Film/build-model-films.py`.
 Omit `LAB_MODEL_PHP=ddev` if the host PHP can load this checkout.
-The build needs macOS with the Samantha voice and Arial, Python 3.10+ with
-Pillow, PHP matching the Composer checkout with its dependencies installed, and
-FFmpeg with FFprobe and libx264 on PATH.
+The build uses macOS Arial, Python 3.10+ with Pillow, kokoro-onnx, numpy and
+soundfile, PHP matching the Composer checkout with its dependencies installed, and
+FFmpeg with FFprobe and libx264 on PATH. Set `KOKORO_MODELS` to the local
+Kokoro v1.0 model directory. The films share the homepage voice and the
+spoken chart values preserve the date, score and cost in the captions.
 
 Edit `model-film-copy.json` for the overview, local setup and on-screen cards.
 Update the common benchmark data in

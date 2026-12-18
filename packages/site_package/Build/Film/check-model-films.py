@@ -27,6 +27,8 @@ def check(directory, memories, copy):
     expected = hashlib.sha256((PRIVATE / "Data/Content/model-benchmarks.yaml").read_bytes()
                               + json.dumps(copy, sort_keys=True).encode()).hexdigest()
     assert film.get("inputSha256") == expected, f"{directory.name} is stale. Run ddev lab-models."
+    home = json.loads((HERE / "audio/remake/home/narration.json").read_text())
+    assert film.get("voice") == home["voice"], f"{directory.name} uses a different voice"
     assert film["id"] == directory.name
     assert film["slug"].endswith("/" + film["id"])
     media = probe(directory / film["mp4"])

@@ -9,6 +9,7 @@ import tempfile
 import textwrap
 from pathlib import Path
 
+import homepage_voice
 from PIL import Image, ImageDraw, ImageFont
 
 HERE = Path(__file__).resolve().parent
@@ -176,13 +177,13 @@ def build(guide, copy, target, work, memories):
     texts = {lang: [copy[lang][0], benchmark_intro[lang] + " " + benchmark[lang], copy[lang][1]] for lang in LANGS}
     starts = [0]
     for index, image in enumerate(images):
-        still, audio = work / f"{index}.png", work / f"{index}.aiff"
+        still, audio = work / f"{index}.png", work / f"{index}.wav"
         image.save(still)
-        run("say", "-v", "Samantha", "-r", "163", "-o", str(audio), texts["en"][index])
+        homepage_voice.save(homepage_voice.take(texts["en"][index]), audio)
         seconds = float(probe(audio)["format"]["duration"])
         frames = int(seconds * FPS) + FPS
         run("ffmpeg", "-y", "-loglevel", "error", "-loop", "1", "-framerate", str(FPS), "-i", str(still),
-            "-i", str(audio), "-af", "aresample=48000,alimiter=limit=0.85,apad",
+            "-i", str(audio), "-af", "apad",
             "-t", f"{frames / FPS:.6f}", "-c:v", "libx264", "-threads", "4", "-preset", "fast",
             "-crf", "20", "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "128k", str(work / f"{index}.mp4"))
         starts.append(starts[-1] + frames / FPS)
@@ -214,7 +215,7 @@ def build(guide, copy, target, work, memories):
             start, end = starts[index:index + 2]
             second = int(start)
             transcripts[lang].append({"at": f"{second // 60}:{second % 60:02}", "text": line})
-            lines = textwrap.wrap(line, width=22 if lang == "zh" else 42)
+            lines = textwrap.wrap(line, width=22 if lang == "zh" else 42, break_on_hyphens=False)
             chunks = ["\n".join(lines[i:i + 2]) for i in range(0, len(lines), 2)]
             for number, chunk in enumerate(chunks):
                 first = start + (end - start) * number / len(chunks)
@@ -231,6 +232,7 @@ def build(guide, copy, target, work, memories):
         "title": title, "header": header, "description": descriptions["en"], "alt": alt,
         "mp4": media, "poster": cover, "vtt": tracks["en"], "captionTracks": tracks,
         "duration": duration, "width": WIDTH, "height": HEIGHT, "fps": FPS, "sound": True,
+        "voice": "Kokoro " + homepage_voice.VOICE,
         "transcript": transcripts["en"],
         "captions": {"language": "en", "label": "English", "burnedIn": False, "languages": list(LANGS), "cueLines": cue_lines},
         "bytes": {

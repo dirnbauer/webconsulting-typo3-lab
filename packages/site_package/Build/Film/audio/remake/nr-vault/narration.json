@@ -1,10 +1,9 @@
 {
-  "voice": "George",
+  "voice": "Kokoro bm_george",
   "delivery": {
-    "stability": 0.62,
-    "similarity_boost": 0.78,
-    "style": 0.18,
-    "speed": 0.9
+    "language": "en-gb",
+    "timing": "fit to original cues",
+    "TYPO3": "tˈaɪpoː θɹˈiː"
   },
   "lines": [
     {
@@ -95,7 +94,7 @@
           "end": 5074
         }
       ],
-      "heard": "Check who used a key and when, while the key itself stays hidden from the list."
+      "sha256": "c2b5995a05cd35ba0808b103169eb1d46f244907b750e4e6f3f5fa2d1413fbff"
     },
     {
       "say": "Find the entry by its name and owner. You can check the read count without displaying the value.",
@@ -194,7 +193,7 @@
           "end": 5817
         }
       ],
-      "heard": "Find the entry by its name and owner. You can check the read count without displaying the value."
+      "sha256": "0b3cb0c096f0b3a87052d110c8f09b2a0246b19382ec8e4723b7d7c14bd1e67f"
     },
     {
       "say": "The readiness screen flags unfinished setup and explains what an administrator needs to do next.",
@@ -279,7 +278,7 @@
           "end": 6153
         }
       ],
-      "heard": "The Readiness screen flags unfinished setup and explains what an administrator needs to do next."
+      "sha256": "48f5ca85d5bc4e30cc03974e953a49a8641766b76f68d6ea6684f0e80e28041a"
     },
     {
       "say": "Look up the application and time in the audit log. You can see denied attempts alongside successful reads.",
@@ -378,7 +377,7 @@
           "end": 6629
         }
       ],
-      "heard": "Look up the application and time in the audit log. You can see denied attempts alongside successful reads."
+      "sha256": "07bb4e9eadff2194014053e33d8a388af6c0fe1009cc5cd86940f0ea0b97dcf2"
     },
     {
       "say": "Explore the vault in the lab.",
@@ -417,7 +416,7 @@
           "end": 1637
         }
       ],
-      "heard": "Explore the vault in the lab."
+      "sha256": "a33f52c0d3f52be6df2ad71c78822a18c27769b1560bda273566c26caa9f9601"
     }
   ]
 }

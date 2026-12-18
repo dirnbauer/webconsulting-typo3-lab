@@ -305,7 +305,8 @@ English captions again, so run `translate-film-captions.mjs --film=<id>` after i
 
 `skillFilm`/`hubFilm` set `audio: 'remake/<id>'`: `audio/remake/<id>/narration.json` and the takes in
 `~/.cache/lab-films/audio/remake/<id>/`, so the old film's narration (and with it `--refresh-picture` of the old
-film) stays intact. `generate-film-audio.mjs --remake --film=<id> --voice` writes there (paid, fal.ai).
+film) stays intact. Use `narrate-kokoro.py` for these cuts. The historical paid generator
+refuses to overwrite a recorded Kokoro script.
 
 ## Local screening of the 33 December cuts
 
@@ -389,8 +390,20 @@ the shipped [Innesto demo](https://typo3-lab.webconsulting.at/innesto-demo/).
 It captures the existing fields locally and records the heading change and
 reset into the film cache. It never saves the edit or runs a new AI import.
 
-The home film and the tours that mention TYPO3 use the English Kokoro v1.0 voice
-bm_george. The phoneme override in `narrate-kokoro.py` reads both TYPO3 and the legacy
+The Lab uses the English Kokoro v1.0 voice `bm_george` from the
+[homepage recording](audio/remake/home/narration.json). Model guides, practice slides,
+the Lab campaign copy and the avatar talk use `homepage_voice.py`. Set
+`KOKORO_MODELS` to the model directory, which defaults to `~/.cache/lab-films/kokoro-v1.0`.
+To record a voiceover for an existing English subtitle track, run
+`python3 homepage_voice.py captions.en.vtt 305.28 voice.wav` using the duration of
+the original film in seconds. Always check pacing against the picture and the original cues.
+When reapplying a motion graphic, `motion/finish.py` copies the current audio stream and
+uses the original picture as the master.
+
+The renderer checks the voice against the homepage and verifies checksums for
+re-recorded takes. Run the recorder again if a cache still contains older files.
+
+The phoneme override in `narrate-kokoro.py` reads both TYPO3 and the legacy
 spoken form “typo three” with a long German o and English three. The captions keep
 the product name. To refresh the voice of an unchanged cut, generate its takes and
 run `node render-films.mjs --remake --refresh-audio --film=home`. The command checks
