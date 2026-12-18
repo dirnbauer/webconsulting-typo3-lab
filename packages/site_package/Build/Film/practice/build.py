@@ -23,7 +23,7 @@ INK = '#101b2c'
 PAPER = '#eef5fc'
 MUTED = '#9eb6cc'
 ACCENT = '#62e7d2'
-KEYS = ('saferinternet', 'guetezeichen', 'combsol', 'publicsites', 'factories', 'devin', 'updates')
+KEYS = ('saferinternet', 'combsol', 'publicsites', 'factories', 'devin', 'updates')
 
 
 def run(*args):
@@ -291,12 +291,15 @@ def build_film(key, tmp, strings):
 
 
 def main():
+    import guetezeichen
+
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--heroes-only', action='store_true')
     args = parser.parse_args()
     with TemporaryDirectory() as temporary:
         tmp = Path(temporary)
         heroes(tmp)
+        guetezeichen.build(heroes_only=args.heroes_only)
         if args.heroes_only:
             return
         strings = {lang: {} for lang in LANGS[1:]}

@@ -8,7 +8,10 @@ python3 packages/site_package/Build/Film/practice/build.py --heroes-only
 python3 packages/site_package/Build/Film/practice/build.py
 ```
 
-The full build uses macOS Arial and the Samantha voice. Keep the `combsol` checkout alongside the Lab checkout.
+The full build uses macOS Arial and Samantha for the slide films.
+The [Gütezeichen relaunch](guetezeichen/README.md) has its own Kokoro build
+with the homepage voice, real subpages and four caption tracks. The full
+build also runs that renderer. Keep the `combsol` checkout alongside the Lab checkout.
 The Combustion Solutions scenes use the original burner animation and a still
 from that animation. Other footage is rendered from the included public
 screenshots and diagrams with English narration.

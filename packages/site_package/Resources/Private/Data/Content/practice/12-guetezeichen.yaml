@@ -2,81 +2,175 @@ key: guetezeichen
 parent: updates
 slug: /resources/typo3-14-in-practice/guetezeichen
 title:
-  en: 'A new homepage for Gütezeichen Österreich'
-  de: 'Neue Startseite für Gütezeichen Österreich'
-  zh: 奥地利电商认证标志的新首页
-  hu: 'Új kezdőlap a Gütezeichen Österreich számára'
+  en: Relaunching the Gütezeichen Österreich website
+  de: Website-Relaunch für Gütezeichen Österreich
+  zh: 奥地利电商认证网站全面改版
+  hu: Megújult a Gütezeichen Österreich webhelye
 description:
-  en: 'The new homepage explains what certification involves and gives online businesses a direct way to get started.'
-  de: 'Die neue Startseite erklärt, was die Zertifizierung umfasst, und führt Online-Anbieter direkt zum Einstieg.'
-  zh: 新首页说明认证的具体内容，并为线上经营者提供直接申请入口。
-  hu: 'Az új kezdőlap bemutatja a tanúsítás tartalmát, és közvetlen belépési pontot kínál az online vállalkozásoknak.'
+  en: We rebuilt the site in TYPO3 14. Shops can calculate their annual fee and request a quote. Customers can check a certificate before buying.
+  de: Wir haben die Website mit TYPO3 14 neu aufgebaut. Shops berechnen ihre Jahresgebühr und fragen ein Angebot an. Käufer prüfen das Zertifikat.
+  zh: 我们用 TYPO3 14 重建了整个网站。网店可以估算年费并申请报价，消费者可以在购物前核对证书。
+  hu: A teljes webhelyet TYPO3 14-ben újítottuk meg. A webáruházak kiszámíthatják az éves díjat és ajánlatot kérhetnek, a vásárlók ellenőrizhetik a tanúsítványt.
+film:
+  header:
+    en: 'From a quote to a certificate'
+    de: 'Von der Anfrage zum Zertifikat'
+    zh: 从询价到查看证书
+    hu: 'Az ajánlatkéréstől a tanúsítványig'
+  description:
+    en: 'Watch the estimate change when a shop selects a different staff range. Then follow a customer from the directory to a certificate.'
+    de: 'Sehen Sie, wie die Mitarbeiterzahl die angezeigte Gebühr verändert. Anschließend führt der Film vom Shopverzeichnis zum Zertifikat.'
+    zh: 影片演示了员工人数如何影响预计年费，以及消费者如何通过网店名录查阅证书。
+    hu: 'Nézze meg, hogyan változik a díj a létszámmal, majd kövesse a vásárló útját a jegyzéktől a tanúsítványig.'
+  alt:
+    en: 'Gütezeichen Österreich website relaunch, a narrated film with selectable subtitles'
+    de: 'Website-Relaunch für Gütezeichen Österreich, Film mit Sprecher und wählbaren Untertiteln'
+    zh: 奥地利电商认证网站改版介绍，配有旁白和可选字幕
+    hu: 'A Gütezeichen Österreich webhelyének megújulása narrációval és választható feliratokkal'
 blocks:
   - id: hero
     type: hero
     layout: split
     eyebrow:
-      en: 'Project case study'
+      en: Project case study
       de: Projektbeispiel
       zh: 项目案例
       hu: Projektpélda
     header:
-      en: 'A new homepage for Gütezeichen Österreich'
-      de: 'Neue Startseite für Gütezeichen Österreich'
-      zh: 奥地利电商认证标志的新首页
-      hu: 'Új kezdőlap a Gütezeichen Österreich számára'
+      en: Relaunching the Gütezeichen Österreich website
+      de: Website-Relaunch für Gütezeichen Österreich
+      zh: 奥地利电商认证网站全面改版
+      hu: Megújult a Gütezeichen Österreich webhelye
     text:
-      en: 'The new homepage explains what certification involves and gives online businesses a direct way to get started.'
-      de: 'Die neue Startseite erklärt, was die Zertifizierung umfasst, und führt Online-Anbieter direkt zum Einstieg.'
-      zh: 新首页说明认证的具体内容，并为线上经营者提供直接申请入口。
-      hu: 'Az új kezdőlap bemutatja a tanúsítás tartalmát, és közvetlen belépési pontot kínál az online vállalkozásoknak.'
+      en: We rebuilt the site in TYPO3 14. Shops can calculate their annual fee and request a quote. Customers can check a certificate before buying.
+      de: Wir haben die Website mit TYPO3 14 neu aufgebaut. Shops berechnen ihre Jahresgebühr und fragen ein Angebot an. Käufer prüfen das Zertifikat.
+      zh: 我们用 TYPO3 14 重建了整个网站。网店可以估算年费并申请报价，消费者可以在购物前核对证书。
+      hu: A teljes webhelyet TYPO3 14-ben újítottuk meg. A webáruházak kiszámíthatják az éves díjat és ajánlatot kérhetnek, a vásárlók ellenőrizhetik a tanúsítványt.
     image:
-      file: guetezeichen.webp
+      file: guetezeichen-kosten.webp
       alt:
-        en: 'Homepage screenshot'
-        de: 'Screenshot der Startseite'
-        zh: 首页截图
-        hu: 'Képernyőkép a kezdőlapról'
-  - id: homepage
+        en: The fees and services page with the annual fee table and a link to request a quote
+        de: Kosten und Leistungen mit der Tabelle der Jahresgebühren und dem Link zur Angebotsanfrage
+        zh: 费用与服务页面列出了年费表和申请报价的入口
+        hu: A díjak és szolgáltatások oldala az éves díjak táblázatával és az ajánlatkérés hivatkozásával
+  - id: quote
     type: text
+    layout: media-left
     header:
-      en: 'Two jobs for one homepage'
-      de: 'Zwei Aufgaben für eine Startseite'
-      zh: 一个首页，两项任务
-      hu: 'Egy kezdőlap, két feladat'
+      en: What will certification cost my shop?
+      de: Was kostet das Gütezeichen für meinen Shop?
+      zh: 我的网店申请认证要花多少钱？
+      hu: Mennyibe kerül a tanúsítás a boltomnak?
     html:
-      en: '<p>Businesses can start certification from the top of the page and see what is checked, from terms and privacy to checkout. Shoppers can look up certified providers in the directory. Annual reviews, advice and dispute resolution make the promise of trust concrete.</p>'
-      de: '<p>Anbieter können die Zertifizierung gleich oben starten und sehen, was geprüft wird: von AGB und Datenschutz bis zum Checkout. Käufer finden zertifizierte Anbieter im Verzeichnis. Jährliche Prüfung, Beratung und Schlichtung zeigen, was hinter dem Gütezeichen steht.</p>'
-      zh: '<p>商家可从页面顶部开始认证，并了解从条款、隐私到结账的审核范围。消费者可以在名录中查询认证商家。年度复审、咨询和纠纷调解让认证承诺更具体。</p>'
-      hu: '<p>A vállalkozások az oldal tetején indíthatják a tanúsítást, és láthatják, mit vizsgálnak a feltételektől az adatvédelmen át a fizetésig. A vásárlók a címtárban kereshetnek tanúsított szolgáltatókat. Az éves vizsgálat, a tanácsadás és a vitarendezés kézzelfoghatóvá teszi a minősítés értékét.</p>'
+      en: <p>The Austrian e-commerce trust mark has separate criteria for shops selling to consumers and those selling to businesses. Shop owners can read the relevant criteria online or download the PDF.</p><p>The quote form shows the estimated annual fee as soon as someone picks one of five staff ranges. Try switching from 1–3 to 11–30 employees. The amount changes in place. Both staff size and target group are optional. A confirmation page tells applicants when their request has gone through.</p>
+      de: <p>Für Shops, die an Privatpersonen verkaufen, gelten andere Prüfkriterien als für Shops, die Unternehmen beliefern. Beim Österreichischen E-Commerce-Gütezeichen lassen sich beide Fassungen online lesen und als PDF herunterladen.</p><p>Im Anfrageformular stehen fünf Unternehmensgrößen zur Wahl. Wechseln Sie etwa von 1–3 auf 11–30 Beschäftigte. Sofort sehen Sie die neue voraussichtliche Jahresgebühr. Mitarbeiterzahl und Zielgruppe bleiben freiwillig. Nach dem Absenden bestätigt eine eigene Seite den Eingang der Anfrage.</p>
+      zh: <p>奥地利电商认证对面向消费者和面向企业的网店分别设有审核标准。经营者可以在线阅读相应版本，也可以下载 PDF。</p><p>报价表单提供五个员工人数区间。将人数从 1–3 人改为 11–30 人，预计年费就会立即更新。员工人数和目标客户均为选填项。提交后，确认页会告知申请人网站已收到请求。</p>
+      hu: <p>Más feltételek vonatkoznak a fogyasztókat és a cégeket kiszolgáló webáruházakra. Az osztrák e-kereskedelmi minősítés mindkét feltételrendszere online is olvasható és PDF-ben is letölthető.</p><p>Az ajánlatkérő űrlapon öt létszámkategória közül választhat. Váltson például 1–3 főről 11–30 főre. A várható éves díj azonnal változik. A létszám és a célcsoport megadása önkéntes. A beküldést külön oldal igazolja vissza.</p>
+    image:
+      file: guetezeichen-angebot.webp
+      alt:
+        en: Annual fee estimate for a shop with 11–30 employees, directly below the staff selector
+        de: Die geschätzte Jahresgebühr für 11–30 Beschäftigte steht direkt unter der Auswahl im Formular.
+        zh: 在报价表单中选择 11–30 名员工后，下方显示对应的预计年费。
+        hu: A 11–30 fős vállalkozás becsült éves díja közvetlenül a létszámválasztó alatt jelenik meg.
+    link: https://www.guetezeichen.at/registrieren/
+    link_text:
+      en: Try the fee calculator
+      de: Gebührenrechner ausprobieren
+      zh: 试算年费
+      hu: A díjkalkulátor kipróbálása
+  - id: certificate
+    type: text
+    layout: media-right
+    header:
+      en: Does the certificate cover this shop?
+      de: Gehört das Zertifikat zu diesem Shop?
+      zh: 这张证书对应的是这家网店吗？
+      hu: Ehhez a bolthoz tartozik a tanúsítvány?
+    html:
+      en: <p>Before buying, a customer can search for the shop by name or web address. Filters narrow the list by category and target group. The result opens the certificate, where the customer can compare the address with the one in their browser and check the expiry date.</p><p>We made the category labels consistent across the directory and adjusted the certificate layout so that wide and tall company logos keep their proportions.</p>
+      de: <p>Wer vor dem Kauf einen Shop prüfen will, sucht im Verzeichnis nach dem Namen oder der Webadresse. Filter grenzen die Treffer nach Branche und Zielgruppe ein. Öffnen Sie das Zertifikat, vergleichen Sie die angeführte Adresse mit der im Browser und prüfen Sie das Ablaufdatum.</p><p>Wir haben die Kennzeichnungen im Verzeichnis vereinheitlicht. Auf den Zertifikaten behalten auch sehr breite oder hohe Firmenlogos ihre Proportionen.</p>
+      zh: <p>购物前，消费者可以按名称或网址查找网店，也可以按行业和客户群体筛选。在结果列表中打开证书，就能把上面的网址与浏览器中的地址进行比对，并查看有效期。</p><p>我们统一了名录中的分类标签，也调整了证书版式。无论企业标志是横版还是竖版，都能保持原有比例。</p>
+      hu: <p>Vásárlás előtt név vagy webcím alapján is megkereshető a bolt. Ágazat és célcsoport szerint szűkíthető a lista. A találatból megnyitható a tanúsítvány, így összevethető a rajta lévő cím a böngészőben látottal, és ellenőrizhető a lejárat.</p><p>Egységesítettük a kategóriajelöléseket. A tanúsítványon a széles és a magas céges logók is megőrzik az arányaikat.</p>
+    image:
+      file: guetezeichen-verzeichnis.webp
+      alt:
+        en: Certified shops alongside filters for name, initial letter, target group and category
+        de: Zertifizierte Shops mit Filtern für Name, Anfangsbuchstabe, Zielgruppe und Kategorie
+        zh: 认证网店名录旁的名称、首字母、客户群和行业筛选项
+        hu: A minősített boltok listája név, kezdőbetű, célcsoport és kategória szerinti szűrőkkel
+    link: https://www.guetezeichen.at/zertifizierte-websites/guetezeichen/
+    link_text:
+      en: Find a certified shop
+      de: Zertifizierten Shop suchen
+      zh: 查找认证网店
+      hu: Minősített bolt keresése
+  - id: editing
+    type: text
+    layout: media-left
+    header:
+      en: How editors change a discount
+      de: So ändert die Redaktion einen Rabatt
+      zh: 编辑如何调整折扣说明
+      hu: Így módosítható egy kedvezmény
+    html:
+      en: <p>We split the pricing page into five editable sections in TYPO3. Services, the application process, discounts, frequently asked questions and related links each have their own content block. To change one discount, an editor opens just that block.</p><p>We adjusted editing permissions and matched the type in the text editor to the website. On the blog, editors can pair each article with a photograph, caption and credit.</p>
+      de: <p>Für die Kostenseite haben wir fünf eigene TYPO3-Inhaltselemente angelegt. Leistungen, Ablauf, Rabatte, häufige Fragen und weiterführende Links lassen sich einzeln pflegen. Ändert sich ein Rabatt, öffnet die Redaktion nur das passende Element.</p><p>Dafür haben wir die Bearbeitungsrechte angepasst. Der Texteditor nutzt die Schrift der Website. Im Blog kann die Redaktion zu einem Beitrag ein Foto mit Bildunterschrift und Bildnachweis hinterlegen.</p>
+      zh: <p>我们把费用页拆分为五个独立的 TYPO3 内容块，分别管理服务、申请流程、折扣、常见问题和相关链接。要修改一项折扣，编辑只需打开对应的内容块。</p><p>我们相应调整了编辑权限，让文本编辑器和网站使用同一字体。发布博客文章时，编辑还可以添加照片、图注和图片来源。</p>
+      hu: <p>A díjoldalt öt külön szerkeszthető TYPO3-tartalmi elemre bontottuk. A szolgáltatások, az igénylés menete, a kedvezmények, a gyakori kérdések és a kapcsolódó hivatkozások önállóan kezelhetők. Egy kedvezmény módosításához elég a megfelelő elemet megnyitni.</p><p>Ehhez igazítottuk a jogosultságokat. A szövegszerkesztő a webhely betűtípusát használja. A blogbejegyzésekhez fénykép, képaláírás és forrás is megadható.</p>
+    image:
+      file: guetezeichen-leistungen.webp
+      alt:
+        en: Two separate parts of the pricing page show what the fee covers and how to apply
+        de: Zwei getrennte Abschnitte der Kostenseite zeigen die enthaltenen Leistungen und den Ablauf der Zertifizierung.
+        zh: 费用页面分两个区块介绍费用包含的服务和认证申请流程。
+        hu: A díjoldal két külön része mutatja be a szolgáltatásokat és az igénylés menetét.
+    link: https://www.guetezeichen.at/unternehmen/kosten/
+    link_text:
+      en: See the pricing page
+      de: Kosten und Leistungen ansehen
+      zh: 查看费用与服务
+      hu: Díjak és szolgáltatások
   - id: details
     type: text
     header:
-      en: 'A fresher look, from homepage to certificate'
-      de: 'Frischer vom Einstieg bis zum Zertifikat'
-      zh: '从首页到证书，视觉焕新'
-      hu: 'Frissebb megjelenés a kezdőlaptól a tanúsítványig'
+      en: What we migrated and tested
+      de: Was wir umgestellt und getestet haben
+      zh: 迁移与测试范围
+      hu: Mit költöztettünk át és mit teszteltünk?
     html:
-      en: '<p>We used the update to TYPO3 14 to modernise the design. The benefit cards now stay in place while visitors read them. Matching category labels make lists easier to scan, and the criteria are grouped in a download panel.</p><p>We checked what editors and certified businesses see as well. Text in the editor follows the typography of the website. Both wide and tall logos keep their proportions on certificates. On a phone, the footer links remain easy to reach.</p>'
-      de: '<p>Das Update auf TYPO3 14 war der Anlass, das Design zu modernisieren. Die Karten mit den Vorteilen bleiben beim Lesen an ihrem Platz. Einheitliche Kategoriehinweise erleichtern den Vergleich. Die Prüfkriterien stehen zusammen in einem eigenen Downloadbereich.</p><p>Auch die Redaktion und die zertifizierten Unternehmen profitieren. Die Schrift im Texteditor entspricht der Darstellung auf der Website. Auf dem Zertifikat behalten schmale und breite Firmenlogos ihre Proportionen. Auf dem Smartphone sind die Links in der Fußzeile leichter erreichbar.</p>'
-      zh: '<p>借升级 TYPO3 14 的机会，我们更新了视觉设计。优势卡片在阅读时保持静止，统一的分类标签便于比较，审核标准集中在单独的下载区。</p><p>编辑人员和获证企业也能看到变化。编辑器的排版与网站一致，证书上的横版和竖版标志均保持原有比例。手机上的页脚链接也更容易操作。</p>'
-      hu: '<p>A TYPO3 14-re frissítés alkalmat adott a megjelenés korszerűsítésére. Az előnyöket bemutató kártyák olvasás közben a helyükön maradnak. Az egységes kategóriajelölések megkönnyítik az összehasonlítást, a feltételek külön letöltési felületre kerültek.</p><p>A szerkesztő betűképe megegyezik a webhelyével. A tanúsítványokon a keskeny és a széles céges logók egyaránt megőrzik arányaikat. Mobilon a lábléc hivatkozásai is könnyebben elérhetők.</p>'
-    link: 'https://www.guetezeichen.at/'
+      en: <p>As part of the TYPO3 14 upgrade, we migrated existing content to new Content Blocks, replaced the old Bootstrap Package elements and removed the frontend dependency on jQuery. We also reworked navigation, member sign-in and password recovery.</p><p>Our automated browser tests check all five fee ranges, the expandable criteria and the proportions of logos on certificates. At a phone width of 390 pixels, the fee table must open without forcing the visitor to scroll sideways.</p>
+      de: <p>Beim Umstieg auf TYPO3 14 haben wir bestehende Inhalte in neue Content Blocks übertragen und die alten Elemente des Bootstrap Package abgelöst. Die Website kommt im Frontend ohne jQuery aus. Auch die Navigation, den Mitglieder-Login und das Zurücksetzen des Passworts haben wir überarbeitet.</p><p>Automatisierte Browsertests prüfen unter anderem alle fünf Gebührenstufen, die aufklappbaren Prüfkriterien und die Proportionen der Logos auf Zertifikaten. Bei 390 Pixeln Bildschirmbreite muss sich die Gebührentabelle öffnen lassen, ohne dass man seitlich scrollen muss.</p>
+      zh: <p>升级到 TYPO3 14 时，我们把原有内容迁移到新的 Content Blocks，替换了旧的 Bootstrap Package 内容元素，前端也不再依赖 jQuery。导航、会员登录和密码重置流程都做了调整。</p><p>自动化浏览器测试覆盖五档年费、可展开的审核标准和证书上的标志比例。测试还会在 390 像素宽的手机视口中展开费率表，确保页面无需横向滚动。</p>
+      hu: <p>A TYPO3 14-re váltáskor a meglévő tartalmakat új Content Blocks elemekbe költöztettük, és lecseréltük a Bootstrap Package régi elemeit. A webhely felülete már jQuery nélkül működik. Megújult a navigáció, a tagok bejelentkezése és a jelszó-visszaállítás is.</p><p>Automatikus böngészőtesztek ellenőrzik mind az öt díjsávot, a lenyitható feltételeket és a logók arányait a tanúsítványokon. A díjtáblázatnak 390 pixel széles mobilnézetben is oldalirányú görgetés nélkül kell kinyílnia.</p>
+    link: https://www.guetezeichen.at/
     link_text:
-      en: 'Visit Gütezeichen Österreich'
-      de: 'Zu Gütezeichen Österreich'
+      en: Visit Gütezeichen Österreich
+      de: Zur Website des Gütezeichens
       zh: 访问奥地利电商认证网站
-      hu: 'A Gütezeichen Österreich webhelye'
+      hu: A Gütezeichen Österreich webhelye
   - id: sources
     type: sources
     items:
-      - title: 'Österreichisches E-Commerce-Gütezeichen'
-        url: 'https://www.guetezeichen.at/'
+      - title: Prüfkriterien für B2C-Shops
+        url: https://www.guetezeichen.at/unternehmen/kriterien-1/
+        read: '2026-12-18'
+      - title: Prüfkriterien für B2B-Shops
+        url: https://www.guetezeichen.at/unternehmen/kriterien-2/
+        read: '2026-12-18'
+      - title: Kosten und Leistungen
+        url: https://www.guetezeichen.at/unternehmen/kosten/
+        read: '2026-12-18'
+      - title: Zertifizierte Websites
+        url: https://www.guetezeichen.at/zertifizierte-websites/guetezeichen/
+        read: '2026-12-18'
+      - title: Blog des Österreichischen E-Commerce-Gütezeichens
+        url: https://www.guetezeichen.at/blog/
         read: '2026-12-18'
       - title:
-          en: 'Our project notes'
-          de: 'Eigene Projektdokumentation'
-          zh: 我们的项目记录
-          hu: 'Saját projektdokumentáció'
+          en: Project migrations and browser tests
+          de: Migrationen und Browsertests aus dem Projekt
+          zh: 项目迁移脚本与浏览器测试
+          hu: A projekt migrációi és böngészőtesztjei
         url: ''
         read: none
