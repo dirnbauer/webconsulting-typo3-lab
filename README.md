@@ -17,8 +17,8 @@ content editing, search, forms, APIs and governed agent workflows.
 | PHP | `8.5` minimum |
 | DDEV | `>=1.25.4`, Apache FPM, Mutagen |
 | Database | MariaDB `10.11` |
-| Node.js | `26.12.1` inside DDEV (`.ddev/config.yaml`) |
-| npm | `12.2.1`, pinned for DDEV, CI and production builds |
+| Node.js | `26.15.1` inside DDEV (`.ddev/config.yaml`) |
+| npm | `12.2.3`, pinned for DDEV, CI and production builds |
 | Frontend | Vite `8`, official TYPO3 plugin and asset collector |
 | Search | EXT:solr `14.0.2` against Apache Solr `10.0.0` through `ddev/ddev-typo3-solr` |
 | AI stack (Netresearch) | nr-llm `0.55`, nr-vault `1.13`, AI Chat (nr-mcp-agent `0.40`), Cowriter `3.28`, browser AI; see [AI Chat](docs/ai-chat.md) |

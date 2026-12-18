@@ -399,7 +399,7 @@ database:
   version: "10.11"
 use_dns_when_possible: true
 composer_version: "2"
-nodejs_version: "26.12.1"
+nodejs_version: "26.15.1"
 ddev_version_constraint: ">= v1.25.4"
 web_environment:
   - TYPO3_CONTEXT=Development/DDEV

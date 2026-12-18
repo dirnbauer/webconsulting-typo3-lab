@@ -14,7 +14,7 @@ upload_dirs:
 use_dns_when_possible: true
 share_default_provider: cloudflared
 composer_version: "2"
-nodejs_version: "26.12.1"
+nodejs_version: "26.15.1"
 ddev_version_constraint: ">= v1.25.4"
 web_environment:
   - TYPO3_CONTEXT=Development/DDEV
@@ -24,8 +24,8 @@ corepack_enable: false
 hooks:
   post-start:
     - exec: >-
-        if [ "$(npm --version)" != "12.2.1" ]; then
-          npm install --global npm@12.2.1;
+        if [ "$(npm --version)" != "12.2.3" ]; then
+          npm install --global npm@12.2.3;
         fi
     - exec: php Build/Scripts/make-starter-package.php --output=public/starter/typo3-lab-starter.zip
     - exec-host: ddev solrctl apply
