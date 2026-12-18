@@ -698,7 +698,7 @@ final class DeveloperToolsPayload
                 $set += ['CType' => 'sitepackage_publicsites', 'header' => $text('header')];
                 break;
             case 'workflow':
-                $set += ['CType' => 'sitepackage_upgradeworkflow', 'header' => $text('header'), 'subheader' => $text('link_text'), 'bodytext' => $text('text')];
+                $set += ['CType' => 'sitepackage_upgradeworkflow', 'variant' => $block['variant'] ?? 'upgrade', 'header' => $text('header'), 'subheader' => $text('link_text'), 'bodytext' => $text('text')];
                 break;
             case 'benchmarks':
                 $set += ['CType' => 'sitepackage_modelbenchmarks', 'header' => $text('header')];
