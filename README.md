@@ -25,7 +25,7 @@ content editing, search, forms, APIs and governed agent workflows.
 | Forms | Powermail `14.3` and Powermail Conditions `14.0` from in2code's Early Access Packagist (token needed, see below) |
 | Browser regression | Playwright + axe-core, desktop and mobile Chromium |
 
-The Composer platform is PHP 8.5.13, the release production runs. Run Composer, npm and Vite inside DDEV so
+The Composer platform is PHP 8.5.14, the release production runs. Run Composer, npm and Vite inside DDEV so
 native Node packages are installed for Linux rather than the host platform.
 
 ## Quick start
