@@ -4,6 +4,24 @@ All notable changes to Webconsulting TYPO3 Lab are documented in this file.
 
 ## Unreleased
 
+### European Civilization Atlas on the Software hub — 2026-12-19
+
+- Desiderio 4.43.1 (was 4.42.3): `/software/civilization-atlas` presents the
+  European Civilization Atlas (Beta) with ten screenshots of the start page and
+  the Austrian atlas, the credits of every data source and a thank-you to
+  Andrej Karpathy for usaciv. The release also brings the Technical features
+  hero of the earlier commit. The Software hub lists five products; the
+  "Everything in this lab" card on the home page and on Lab and resources says
+  "5 products" and names the Atlas.
+- A 63-second overview film of the Atlas, narrated with Kokoro in the homepage
+  voice, with captions in English, German, Chinese and Hungarian
+  (`Build/Film/films/remake/civilization-atlas.mjs`). `narrate-kokoro.py` says
+  Graz as "Grahts".
+- `sitepackage:seed-redaktion` maps the new hub wording of Desiderio to the
+  lab's own and names the Atlas in the hub's description and stack card.
+- German, Chinese and Hungarian for the page, the hub, the overview card and
+  the film in `Translations/desiderio/<lang>.d/civilization-atlas.json`.
+
 ### Repository cleanup — 2026-12-19
 
 - Removed what nothing uses any more: the `.tarballs/` README about the

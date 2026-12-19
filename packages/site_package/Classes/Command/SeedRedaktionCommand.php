@@ -86,16 +86,29 @@ final class SeedRedaktionCommand extends Command
         // Remove hard-coded product counts now that the section can grow.
         $replacements = [
             'Software by webconsulting: four products we run' => 'Software by webconsulting: tools for real work',
-            'Four products built on this lab’s stack: T3 Ops for TYPO3 fleets, Ledger for the month-end, MedAtlas Austria for medicine shortages and CapexOne Plus.' => 'Tools built by webconsulting: T3 Ops, Ledger, MedAtlas Austria, CapexOne Plus and Typewright, a calm Mac workspace for TYPO3 content.',
+            'Four products built on this lab’s stack: T3 Ops for TYPO3 fleets, Ledger for the month-end, MedAtlas Austria for medicine shortages and CapexOne Plus.' => 'Tools built by webconsulting: T3 Ops, Ledger, MedAtlas Austria, CapexOne Plus, the Civilization Atlas and Typewright, a calm Mac workspace for TYPO3 content.',
             // The 2.2 wording, before the app was renamed to Typewright.
-            'Tools built by webconsulting: T3 Ops, Ledger, MedAtlas Austria, CapexOne Plus and Redaktion, a focused desktop workspace for TYPO3 news.' => 'Tools built by webconsulting: T3 Ops, Ledger, MedAtlas Austria, CapexOne Plus and Typewright, a calm Mac workspace for TYPO3 content.',
-            'Four products on this lab’s stack: T3 Ops runs TYPO3 fleets, Ledger closes the month, MedAtlas tracks shortages, CapexOne Plus governs capital projects.' => 'Software for TYPO3 operations, accounting, medicine availability, capital projects and focused editorial work.',
+            'Tools built by webconsulting: T3 Ops, Ledger, MedAtlas Austria, CapexOne Plus and Redaktion, a focused desktop workspace for TYPO3 news.' => 'Tools built by webconsulting: T3 Ops, Ledger, MedAtlas Austria, CapexOne Plus, the Civilization Atlas and Typewright, a calm Mac workspace for TYPO3 content.',
+            'Four products on this lab’s stack: T3 Ops runs TYPO3 fleets, Ledger closes the month, MedAtlas tracks shortages, CapexOne Plus governs capital projects.' => 'Software for TYPO3 operations, accounting, medicine availability, capital projects, open-data maps and focused editorial work.',
             'Four products from the same stack as this lab: Next.js, PostgreSQL, Coolify on EU servers, AI with people in charge.' => 'Web services and desktop tools built around real workflows. Open interfaces, clear responsibilities and people deciding what goes live.',
             'Four products' => 'Our software',
             'Four products, each one running' => 'Tools we build and use',
             'What the four products share, from the database to the people who approve.' => 'Shared principles, from the database to the people who approve.',
-            'Each product is a Next.js app on a PostgreSQL database, written in TypeScript.' => 'Our web services use Next.js and PostgreSQL. Typewright brings a calm Electron workspace to the Mac and connects to TYPO3 through its API.',
-            'Our web services use Next.js and PostgreSQL. Redaktion brings a focused Electron workspace to the Mac and connects to TYPO3 through its API.' => 'Our web services use Next.js and PostgreSQL. Typewright brings a calm Electron workspace to the Mac and connects to TYPO3 through its API.',
+            'Each product is a Next.js app on a PostgreSQL database, written in TypeScript.' => 'Our web services use Next.js and PostgreSQL, and the Civilization Atlas is a static site built from open data. Typewright brings a calm Electron workspace to the Mac and connects to TYPO3 through its API.',
+            // Desiderio 4.43.0 adds the European Civilization Atlas as the fifth product.
+            'Software by webconsulting: five products we run' => 'Software by webconsulting: tools for real work',
+            'Five products by webconsulting: T3 Ops for TYPO3 fleets, Ledger for the month-end, MedAtlas Austria, CapexOne Plus and the European Civilization Atlas.' => 'Tools built by webconsulting: T3 Ops, Ledger, MedAtlas Austria, CapexOne Plus, the Civilization Atlas and Typewright, a calm Mac workspace for TYPO3 content.',
+            'Five products: T3 Ops runs TYPO3 fleets, Ledger closes the month, MedAtlas tracks shortages, CapexOne Plus governs projects, the Atlas maps open data.' => 'Software for TYPO3 operations, accounting, medicine availability, capital projects, open-data maps and focused editorial work.',
+            'Five products we build and run: four apps on Next.js and PostgreSQL and a map of Europe’s open data, with people in charge.' => 'Web services and desktop tools built around real workflows. Open interfaces, clear responsibilities and people deciding what goes live.',
+            'Five products' => 'Our software',
+            'Five products, each one running' => 'Tools we build and use',
+            'What the products share, from the database to the people who approve.' => 'Shared principles, from the database to the people who approve.',
+            'The four apps are Next.js apps on PostgreSQL databases, written in TypeScript. The Atlas is a static site built from open data.' => 'Our web services use Next.js and PostgreSQL, and the Civilization Atlas is a static site built from open data. Typewright brings a calm Electron workspace to the Mac and connects to TYPO3 through its API.',
+            // The lab's own wording before the Atlas.
+            'Tools built by webconsulting: T3 Ops, Ledger, MedAtlas Austria, CapexOne Plus and Typewright, a calm Mac workspace for TYPO3 content.' => 'Tools built by webconsulting: T3 Ops, Ledger, MedAtlas Austria, CapexOne Plus, the Civilization Atlas and Typewright, a calm Mac workspace for TYPO3 content.',
+            'Software for TYPO3 operations, accounting, medicine availability, capital projects and focused editorial work.' => 'Software for TYPO3 operations, accounting, medicine availability, capital projects, open-data maps and focused editorial work.',
+            'Our web services use Next.js and PostgreSQL. Typewright brings a calm Electron workspace to the Mac and connects to TYPO3 through its API.' => 'Our web services use Next.js and PostgreSQL, and the Civilization Atlas is a static site built from open data. Typewright brings a calm Electron workspace to the Mac and connects to TYPO3 through its API.',
+            'Our web services use Next.js and PostgreSQL. Redaktion brings a focused Electron workspace to the Mac and connects to TYPO3 through its API.' => 'Our web services use Next.js and PostgreSQL, and the Civilization Atlas is a static site built from open data. Typewright brings a calm Electron workspace to the Mac and connects to TYPO3 through its API.',
         ];
         foreach (['pages', 'tt_content', 'feature_cards_items'] as $table) {
             $connection = $this->pool->getConnectionForTable($table);

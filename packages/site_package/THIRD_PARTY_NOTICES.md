@@ -87,6 +87,13 @@ table lists them.
 None of the pictures shows the EU map, whose boundaries (Eurostat GISCO, © EuroGeographics) are
 licensed for non-commercial use only; the Austrian atlas does not use them.
 
+The film `Resources/Private/Fixtures/Films/civilization-atlas/` (19 December 2026) shows ten
+screenshots of the start page, the Austrian atlas and its data dossier that ship with Desiderio
+4.43.1 (`Resources/Public/Styleguide/Frontend/frontend-feature-civatlas-*.webp`). Desiderio's
+`THIRD_PARTY_NOTICES.md` credits their data sources; the page `/software/civilization-atlas`
+names them under "Data and picture credits", and the film's description points there. Its voice is
+the lab's homepage narrator, synthesised locally with Kokoro v1.0 (`Build/Film/narrate-kokoro.py`).
+
 ## Compatibility with GPL-2.0-or-later
 
 MIT code may be distributed with GPL-2.0-or-later code. The fonts are separate works under
