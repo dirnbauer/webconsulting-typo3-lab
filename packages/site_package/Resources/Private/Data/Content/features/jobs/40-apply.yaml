@@ -1,0 +1,50 @@
+key: jobsapply
+parent: jobs
+slug: /features/jobs/apply
+plain: true
+title:
+  en: 'Apply for a job'
+  de: 'Online bewerben'
+  zh: '在线申请'
+  hu: 'Online jelentkezés'
+nav_title:
+  en: 'Application form'
+  de: 'Bewerbungsformular'
+  zh: '申请表'
+  hu: 'Jelentkezési űrlap'
+description:
+  en: 'The application form of the sample jobs. It is a demo: nothing you enter is stored or sent.'
+  de: 'Das Bewerbungsformular der Beispielstellen. Es ist eine Demo: Ihre Eingaben werden weder gespeichert noch versendet.'
+  zh: '示例职位的申请表。这是演示：您输入的内容不会被保存或发送。'
+  hu: 'A mintaállások jelentkezési űrlapja. Ez bemutató: a megadott adatokat nem tároljuk és nem küldjük el.'
+blocks:
+  - id: demo
+    type: callout
+    variant: info
+    header:
+      en: 'This form is a demo'
+      de: 'Dieses Formular ist eine Demo'
+      zh: '此表单仅供演示'
+      hu: 'Ez az űrlap csak bemutató'
+    html:
+      en: '<p>The form checks what you enter and then discards it. No application is stored, no email is sent and nobody reads it. File upload is switched off. Please use invented details.</p>'
+      de: '<p>Das Formular prüft Ihre Eingaben und verwirft sie danach. Es wird keine Bewerbung gespeichert, keine E-Mail versendet, und niemand liest mit. Der Datei-Upload ist abgeschaltet. Bitte verwenden Sie erfundene Angaben.</p>'
+      zh: '<p>表单会检查您输入的内容，随后将其丢弃。不会保存申请，不会发送电子邮件，也没有人会阅读。文件上传已关闭。请使用虚构的信息。</p>'
+      hu: '<p>Az űrlap ellenőrzi a megadott adatokat, majd törli őket. Nem tárolunk jelentkezést, nem küldünk e-mailt, és senki sem olvassa el. A fájlfeltöltés ki van kapcsolva. Kérjük, kitalált adatokat adjon meg.</p>'
+  - id: form
+    type: plugin
+    ctype: jobapplications_applicationform
+    pages: jobsrecords
+    flexform:
+      singleView:
+        settings.successPage: '@page:jobsthanks'
+        settings.sendEmailToContact: false
+        settings.sendEmailToInternal: ''
+        settings.sendEmailToApplicant: false
+        settings.saveApplicationInBackend: false
+        settings.showSalarayExpectation: true
+        settings.showEarliestDateOfJoining: true
+        settings.showMessage: true
+        settings.messageMaxLength: 2000
+        settings.honeypot: true
+        settings.linkPrivacy: 't3://page?uid=735'

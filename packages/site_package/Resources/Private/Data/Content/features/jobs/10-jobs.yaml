@@ -1,0 +1,277 @@
+key: jobs
+parent: root
+slug: /features/jobs
+title: &name
+  en: 'Jobs and applications'
+  de: 'Stellen und Bewerbungen'
+  zh: '职位与求职申请'
+  hu: 'Állások és jelentkezések'
+description: &intro
+  en: 'Job list with filters, job page and application form for TYPO3, with the extension jobapplications and Desiderio templates. With 40 sample jobs to try.'
+  de: 'Stellenliste mit Filtern, Stellenseite und Bewerbungsformular für TYPO3, mit der Extension jobapplications und Desiderio-Templates. Zum Ausprobieren gibt es 40 Beispielstellen.'
+  zh: '基于 jobapplications 扩展和 Desiderio 模板的 TYPO3 招聘功能：带筛选的职位列表、职位页面和申请表，并提供 40 个示例职位供试用。'
+  hu: 'Szűrhető álláslista, állásoldal és jelentkezési űrlap TYPO3-hoz, a jobapplications bővítménnyel és Desiderio-sablonokkal. 40 mintaállással kipróbálható.'
+abstract: *intro
+blocks:
+  - id: intro
+    type: hero
+    eyebrow:
+      en: 'TYPO3 extension'
+      de: 'TYPO3-Extension'
+      zh: 'TYPO3 扩展'
+      hu: 'TYPO3-bővítmény'
+    header: *name
+    text:
+      en: 'The extension jobapplications manages job postings, contact people and applications in TYPO3. Desiderio supplies the templates for the website. This page shows what editors and visitors can do with it and how to set it up.'
+      de: 'Die Extension jobapplications verwaltet Stellen, Ansprechpersonen und Bewerbungen in TYPO3. Desiderio liefert die Templates für die Website. Diese Seite zeigt, was Redaktion und Besucher damit tun können und wie Sie es einrichten.'
+      zh: 'jobapplications 扩展在 TYPO3 中管理职位、联系人和求职申请，Desiderio 提供网站模板。本页介绍编辑人员和访客可以做什么，以及如何进行设置。'
+      hu: 'A jobapplications bővítmény állásokat, kapcsolattartókat és jelentkezéseket kezel a TYPO3-ban. A webhely sablonjait a Desiderio adja. Ez az oldal bemutatja, mire használhatják a szerkesztők és a látogatók, és hogyan állítható be.'
+  - id: live
+    type: section
+    anchor: try
+    header:
+      en: 'Try it'
+      de: 'Ausprobieren'
+      zh: '立即试用'
+      hu: 'Próbálja ki'
+    text:
+      en: 'The employers, contact people and jobs are invented. The cities are real.'
+      de: 'Arbeitgeber, Ansprechpersonen und Stellen sind erfunden. Die Städte gibt es wirklich.'
+      zh: '雇主、联系人和职位均为虚构，城市真实存在。'
+      hu: 'A munkáltatók, a kapcsolattartók és az állások kitaláltak. A városok valódiak.'
+  - id: live-pages
+    type: cards
+    columns: '2'
+    items:
+      - icon: search
+        link: '@page:jobslist'
+        title:
+          en: 'Open positions'
+          de: 'Offene Stellen'
+          zh: '招聘职位'
+          hu: 'Nyitott pozíciók'
+        text:
+          en: '<p>40 sample jobs in Austria, Germany, Switzerland, Hungary and China. Six of them are remote. Each entry leads to the page of the job.</p>'
+          de: '<p>40 Beispielstellen in Österreich, Deutschland, der Schweiz, Ungarn und China, sechs davon remote. Jeder Eintrag führt zur Seite der Stelle.</p>'
+          zh: '<p>奥地利、德国、瑞士、匈牙利和中国的 40 个示例职位，其中六个为远程职位。每个条目都链接到相应的职位页面。</p>'
+          hu: '<p>40 mintaállás Ausztriában, Németországban, Svájcban, Magyarországon és Kínában, közülük hat távmunka. Minden tétel az állás oldalára vezet.</p>'
+      - icon: file-code
+        link: '@page:jobsapply'
+        title:
+          en: 'Application form'
+          de: 'Bewerbungsformular'
+          zh: '申请表'
+          hu: 'Jelentkezési űrlap'
+        text:
+          en: '<p>The form for an unsolicited application. From the page of a job you reach the same form with that job filled in. Entries are checked and then discarded.</p>'
+          de: '<p>Das Formular für eine Initiativbewerbung. Von der Seite einer Stelle aus öffnet sich dasselbe Formular für diese Stelle. Ihre Eingaben werden geprüft und danach verworfen.</p>'
+          zh: '<p>用于主动求职的申请表。从某个职位页面进入时，会打开针对该职位的同一表单。输入的内容经检查后即被丢弃。</p>'
+          hu: '<p>Az általános jelentkezés űrlapja. Egy állás oldaláról ugyanez az űrlap az adott álláshoz nyílik meg. A megadott adatokat az űrlap ellenőrzi, majd törli.</p>'
+  - id: visitors
+    type: section
+    anchor: visitors
+    header:
+      en: 'For visitors'
+      de: 'Für Besucherinnen und Besucher'
+      zh: '面向访客'
+      hu: 'A látogatóknak'
+  - id: visitors-text
+    type: text
+    html:
+      en: '<ul><li>Filter the list by department, career level, working time and location. The filters work without JavaScript.</li><li>See employer, place, working time, level and salary in the list.</li><li>Read tasks, profile and benefits on the page of the job, next to a box with all facts and the contact person.</li><li>Apply with name and email address. Phone, salary expectation, start date and message are optional.</li><li>If an entry is missing or wrong, the form names the field, links to it and keeps the other entries.</li></ul>'
+      de: '<ul><li>Die Liste lässt sich nach Abteilung, Karrierestufe, Arbeitszeit und Standort filtern. Die Filter funktionieren ohne JavaScript.</li><li>Arbeitgeber, Ort, Arbeitszeit, Karrierestufe und Gehalt stehen schon in der Liste.</li><li>Die Seite der Stelle zeigt Aufgaben, Profil und Angebot, daneben alle Eckdaten und die Ansprechperson.</li><li>Für die Bewerbung genügen Name und E-Mail-Adresse. Telefon, Gehaltsvorstellung, Eintrittsdatum und Nachricht sind freiwillig.</li><li>Fehlt eine Angabe oder ist sie falsch, nennt das Formular das Feld, verlinkt es und behält die übrigen Eingaben.</li></ul>'
+      zh: '<ul><li>可按部门、职业级别、工作时间和地点筛选列表，筛选无需 JavaScript。</li><li>列表直接显示雇主、地点、工作时间、级别和薪资。</li><li>职位页面介绍职责、要求和福利，旁边的信息框列出所有要点和联系人。</li><li>申请只需填写姓名和电子邮件地址。电话、期望薪资、入职日期和留言均为选填。</li><li>如果有内容缺失或有误，表单会指出相应字段并提供链接，同时保留其他内容。</li></ul>'
+      hu: '<ul><li>A lista részleg, karrierszint, munkaidő és helyszín szerint szűrhető. A szűrők JavaScript nélkül is működnek.</li><li>A munkáltató, a hely, a munkaidő, a karrierszint és a fizetés már a listában látható.</li><li>Az állás oldalán olvashatók a feladatok, az elvárások és a juttatások, mellettük az összes adat és a kapcsolattartó.</li><li>A jelentkezéshez elég a név és az e-mail-cím. A telefonszám, a fizetési igény, a kezdés dátuma és az üzenet nem kötelező.</li><li>Ha egy adat hiányzik vagy hibás, az űrlap megnevezi a mezőt, hivatkozást ad hozzá, és megőrzi a többi adatot.</li></ul>'
+  - id: editors
+    type: section
+    anchor: editors
+    header:
+      en: 'For editors'
+      de: 'Für die Redaktion'
+      zh: '面向编辑人员'
+      hu: 'A szerkesztőknek'
+  - id: editors-text
+    type: text
+    html:
+      en: '<ul><li>Each job is a record with tasks, profile, benefits, career level, working time, terms, salary, publication date and end date.</li><li>Locations, contact people and categories are separate records. One location or person can serve many jobs.</li><li>The fields “Employer” and “Employer’s website” come from Desiderio. Fill them in when a website lists jobs of several employers. If they stay empty, the company from the settings of the extension applies.</li><li>A minimum salary alone is shown as “from”, a minimum and a maximum as a range. The Austrian samples state a minimum, most German ones a range.</li><li>Applications appear in a backend module and carry a status. The lab has 15 sample applications in seven statuses.</li></ul>'
+      de: '<ul><li>Jede Stelle ist ein Datensatz mit Aufgaben, Profil, Angebot, Karrierestufe, Arbeitszeit, Vertragsart, Gehalt, Veröffentlichungsdatum und Enddatum.</li><li>Standorte, Ansprechpersonen und Kategorien sind eigene Datensätze. Ein Standort oder eine Person kann zu vielen Stellen gehören.</li><li>Die Felder „Arbeitgeber“ und „Website des Arbeitgebers“ stammen von Desiderio. Füllen Sie sie aus, wenn eine Website Stellen mehrerer Arbeitgeber zeigt. Bleiben sie leer, gilt das Unternehmen aus den Einstellungen der Extension.</li><li>Ein Mindestgehalt allein erscheint als „ab“, Mindest- und Höchstgehalt erscheinen als Spanne. Die österreichischen Beispiele nennen ein Mindestgehalt, die meisten deutschen eine Spanne.</li><li>Bewerbungen erscheinen in einem Backend-Modul und haben einen Status. Im Labor liegen 15 Beispielbewerbungen mit sieben Status.</li></ul>'
+      zh: '<ul><li>每个职位是一条记录，包含职责、要求、福利、职业级别、工作时间、合同类型、薪资、发布日期和截止日期。</li><li>地点、联系人和分类是独立的记录，同一地点或联系人可用于多个职位。</li><li>“雇主”和“雇主网站”字段由 Desiderio 提供。当网站列出多个雇主的职位时请填写；留空时使用扩展设置中的公司。</li><li>只填写最低薪资时显示为“起”，同时填写最低和最高薪资时显示为范围。奥地利示例标明最低薪资，德国示例大多标明薪资范围。</li><li>求职申请显示在后台模块中并带有状态。本实验室有 15 份示例申请，分属七种状态。</li></ul>'
+      hu: '<ul><li>Minden állás egy rekord feladatokkal, elvárásokkal, juttatásokkal, karrierszinttel, munkaidővel, szerződéstípussal, fizetéssel, megjelenési és záró dátummal.</li><li>A helyszínek, a kapcsolattartók és a kategóriák külön rekordok. Egy helyszín vagy személy több álláshoz is tartozhat.</li><li>A „Munkáltató” és „A munkáltató webhelye” mezőt a Desiderio adja hozzá. Akkor töltse ki, ha a webhely több munkáltató állásait mutatja. Ha üresen marad, a bővítmény beállításaiban megadott cég érvényes.</li><li>Ha csak minimális fizetés van megadva, az alsó határ jelenik meg, minimum és maximum esetén a sáv. Az osztrák minták minimális bért, a németek többsége bérsávot ad meg.</li><li>A jelentkezések egy háttérfelületi modulban jelennek meg, és állapotuk van. A laborban 15 mintajelentkezés található hét állapottal.</li></ul>'
+  - id: seo
+    type: callout
+    variant: info
+    header:
+      en: 'Data for search engines'
+      de: 'Daten für Suchmaschinen'
+      zh: '面向搜索引擎的数据'
+      hu: 'Adatok a keresőmotoroknak'
+    html:
+      en: '<p>The page of a job carries schema.org <code>JobPosting</code> data: title, description, publication date, end date, working time, employer, place or remote work, and salary. The sample jobs are set to <code>noindex</code>, so that invented jobs do not appear in search engines.</p>'
+      de: '<p>Die Seite einer Stelle enthält <code>JobPosting</code>-Daten nach schema.org: Titel, Beschreibung, Veröffentlichungsdatum, Enddatum, Arbeitszeit, Arbeitgeber, Ort oder Remote-Arbeit und Gehalt. Die Beispielstellen stehen auf <code>noindex</code>, damit erfundene Stellen nicht in Suchmaschinen erscheinen.</p>'
+      zh: '<p>职位页面包含 schema.org 的 <code>JobPosting</code> 数据：标题、描述、发布日期、截止日期、工作时间、雇主、地点或远程工作以及薪资。示例职位设为 <code>noindex</code>，避免虚构职位出现在搜索引擎中。</p>'
+      hu: '<p>Az állás oldala schema.org szerinti <code>JobPosting</code> adatokat tartalmaz: cím, leírás, megjelenési és záró dátum, munkaidő, munkáltató, helyszín vagy távmunka, valamint fizetés. A mintaállások <code>noindex</code> beállításúak, hogy a kitalált állások ne jelenjenek meg a keresőkben.</p>'
+  - id: setup
+    type: section
+    anchor: setup
+    header:
+      en: 'How to set it up'
+      de: 'So richten Sie es ein'
+      zh: '如何设置'
+      hu: 'Így állíthatja be'
+    text:
+      en: 'You need TYPO3 13.4 or 14.3 for the extension and Desiderio for the templates. This lab runs TYPO3 14.3 with jobapplications 5.1.2.'
+      de: 'Die Extension braucht TYPO3 13.4 oder 14.3, die Templates brauchen Desiderio. Dieses Labor läuft mit TYPO3 14.3 und jobapplications 5.1.2.'
+      zh: '该扩展需要 TYPO3 13.4 或 14.3，模板需要 Desiderio。本实验室使用 TYPO3 14.3 和 jobapplications 5.1.2。'
+      hu: 'A bővítményhez TYPO3 13.4 vagy 14.3, a sablonokhoz Desiderio szükséges. Ebben a laborban TYPO3 14.3 és jobapplications 5.1.2 fut.'
+  - id: setup-install
+    type: code
+    header:
+      en: 'Install the extension and create its tables'
+      de: 'Extension installieren und Tabellen anlegen'
+      zh: '安装扩展并创建数据表'
+      hu: 'A bővítmény telepítése és a táblák létrehozása'
+    language: 'Shell'
+    code: "composer require itx/jobapplications\nvendor/bin/typo3 extension:setup\nvendor/bin/typo3 cache:flush"
+  - id: setup-set
+    type: code
+    header:
+      en: 'Add the site set in config/sites/<site>/config.yaml'
+      de: 'Site-Set in config/sites/<site>/config.yaml eintragen'
+      zh: '在 config/sites/<site>/config.yaml 中添加站点集'
+      hu: 'A site set felvétele a config/sites/<site>/config.yaml fájlba'
+    language: 'YAML'
+    code: "dependencies:\n  - webconsulting/desiderio-jobs"
+  - id: setup-steps
+    type: steps
+    header:
+      en: 'Pages and plugins'
+      de: 'Seiten und Plugins'
+      zh: '页面与插件'
+      hu: 'Oldalak és bővítménymodulok'
+    items:
+      - title:
+          en: 'Create a folder for the records'
+          de: 'Ordner für die Datensätze anlegen'
+          zh: '为记录创建文件夹'
+          hu: 'Hozzon létre mappát a rekordoknak'
+        text:
+          en: '<p>Jobs, locations, contact people and applications go into it. Select it as the storage page in every plugin.</p>'
+          de: '<p>Hier liegen Stellen, Standorte, Ansprechpersonen und Bewerbungen. Wählen Sie ihn in jedem Plugin als Datensatzsammlung.</p>'
+          zh: '<p>职位、地点、联系人和申请都保存在其中。请在每个插件中将其选为存储页面。</p>'
+          hu: '<p>Ide kerülnek az állások, a helyszínek, a kapcsolattartók és a jelentkezések. Minden modulban ezt válassza tárolóoldalnak.</p>'
+      - title:
+          en: 'Create four pages'
+          de: 'Vier Seiten anlegen'
+          zh: '创建四个页面'
+          hu: 'Hozzon létre négy oldalt'
+        text:
+          en: '<p>One page each for the list, the job, the application form and the message after sending. Each gets its own plugin of the extension.</p>'
+          de: '<p>Je eine Seite für die Liste, die Stelle, das Bewerbungsformular und die Meldung nach dem Absenden. Auf jede kommt das passende Plugin der Extension.</p>'
+          zh: '<p>分别为列表、职位、申请表和提交后的提示创建页面，每个页面放置扩展中对应的插件。</p>'
+          hu: '<p>Egyet a listának, egyet az állásnak, egyet a jelentkezési űrlapnak és egyet a küldés utáni üzenetnek. Mindegyikre a bővítmény megfelelő modulja kerül.</p>'
+      - title:
+          en: 'Connect the pages'
+          de: 'Seiten verbinden'
+          zh: '关联页面'
+          hu: 'Kapcsolja össze az oldalakat'
+        text:
+          en: '<p>Enter the job page in the list plugin, the form page in the job plugin and the success page in the form plugin.</p>'
+          de: '<p>Tragen Sie im Listen-Plugin die Stellenseite ein, im Stellen-Plugin die Formularseite und im Formular-Plugin die Erfolgsseite.</p>'
+          zh: '<p>在列表插件中填写职位页面，在职位插件中填写表单页面，在表单插件中填写成功页面。</p>'
+          hu: '<p>A listamodulban adja meg az állás oldalát, az állásmodulban az űrlap oldalát, az űrlapmodulban pedig a sikeres küldés oldalát.</p>'
+      - title:
+          en: 'Decide what happens to applications'
+          de: 'Festlegen, was mit Bewerbungen geschieht'
+          zh: '决定如何处理申请'
+          hu: 'Döntse el, mi történjen a jelentkezésekkel'
+        text:
+          en: '<p>The form plugin decides whether applications are stored and who receives an email. Link your privacy policy there.</p>'
+          de: '<p>Im Formular-Plugin legen Sie fest, ob Bewerbungen gespeichert werden und wer eine E-Mail erhält. Verlinken Sie dort auch Ihre Datenschutzerklärung.</p>'
+          zh: '<p>在表单插件中设置是否保存申请以及谁会收到电子邮件，并在此链接您的隐私政策。</p>'
+          hu: '<p>Az űrlapmodulban állítható be, hogy a rendszer tárolja-e a jelentkezéseket, és ki kap e-mailt. Itt adja meg az adatkezelési tájékoztató hivatkozását is.</p>'
+  - id: setup-cleanup
+    type: code
+    header:
+      en: 'Delete or anonymise old applications, for example once a day'
+      de: 'Alte Bewerbungen löschen oder anonymisieren, zum Beispiel einmal am Tag'
+      zh: '删除或匿名化旧申请，例如每天一次'
+      hu: 'Régi jelentkezések törlése vagy anonimizálása, például naponta egyszer'
+    language: 'Shell'
+    code: "# delete applications older than 90 days\nvendor/bin/typo3 jobapplications:cleanupApplicationsCommand 90\n\n# or keep them without personal data\nvendor/bin/typo3 jobapplications:anonymizeApplicationsCommand 90"
+  - id: limits
+    type: accordion
+    anchor: limits
+    header:
+      en: 'What to know'
+      de: 'Was Sie wissen sollten'
+      zh: '注意事项'
+      hu: 'Amit tudni érdemes'
+    items:
+      - title:
+          en: 'No file upload'
+          de: 'Kein Datei-Upload'
+          zh: '不支持文件上传'
+          hu: 'Nincs fájlfeltöltés'
+        text:
+          en: '<p>Desiderio’s form has no upload field. The extension saves uploaded files in <code>fileadmin/applications</code>, and the web server delivers files from <code>fileadmin</code>. Before you add an upload field, close that folder to the web. If you need a CV, ask for it by email.</p>'
+          de: '<p>Das Formular von Desiderio hat kein Upload-Feld. Die Extension speichert hochgeladene Dateien in <code>fileadmin/applications</code>, und der Webserver liefert Dateien aus <code>fileadmin</code> aus. Sperren Sie diesen Ordner, bevor Sie ein Upload-Feld ergänzen. Brauchen Sie einen Lebenslauf, bitten Sie per E-Mail darum.</p>'
+          zh: '<p>Desiderio 的表单没有上传字段。该扩展将上传的文件保存在 <code>fileadmin/applications</code> 中，而 Web 服务器会直接提供 <code>fileadmin</code> 中的文件。添加上传字段之前，请先禁止通过 Web 访问该文件夹。如需简历，请通过电子邮件索取。</p>'
+          hu: '<p>A Desiderio űrlapján nincs feltöltési mező. A bővítmény a feltöltött fájlokat a <code>fileadmin/applications</code> mappába menti, a <code>fileadmin</code> fájljait pedig a webszerver kiszolgálja. Mielőtt feltöltési mezőt ad hozzá, zárja le ezt a mappát a web felől. Ha önéletrajzra van szüksége, kérje e-mailben.</p>'
+      - title:
+          en: 'What the demo does with entries'
+          de: 'Was die Demo mit Eingaben macht'
+          zh: '演示如何处理输入的内容'
+          hu: 'Mit tesz a bemutató a megadott adatokkal'
+        text:
+          en: '<p>On this website the form stores no application and sends no email. A name never reaches the address of the thank-you page. The 15 applications in the backend are invented and have no files.</p>'
+          de: '<p>Auf dieser Website speichert das Formular keine Bewerbung und versendet keine E-Mail. Auch in der Adresse der Dankesseite steht kein Name. Die 15 Bewerbungen im Backend sind erfunden und haben keine Dateien.</p>'
+          zh: '<p>在本网站上，表单不保存申请，也不发送电子邮件，感谢页面的地址中也不会出现姓名。后台中的 15 份申请均为虚构，且没有附件。</p>'
+          hu: '<p>Ezen a webhelyen az űrlap nem tárol jelentkezést, és nem küld e-mailt. A köszönőoldal címében sem szerepel név. A háttérfelületen látható 15 jelentkezés kitalált, és nem tartozik hozzájuk fájl.</p>'
+      - title:
+          en: 'Message length'
+          de: 'Länge der Nachricht'
+          zh: '留言长度'
+          hu: 'Az üzenet hossza'
+        text:
+          en: '<p>The extension counts the length of the message in bytes. An umlaut counts as two, most Chinese characters as three. Set the limit in the form plugin higher if your visitors write in such languages.</p>'
+          de: '<p>Die Extension misst die Länge der Nachricht in Bytes. Ein Umlaut zählt doppelt, die meisten chinesischen Zeichen zählen dreifach. Setzen Sie die Grenze im Formular-Plugin entsprechend höher.</p>'
+          zh: '<p>该扩展按字节计算留言长度：变音字母计为两个字节，大多数汉字计为三个字节。如果访客使用这些语言，请在表单插件中调高上限。</p>'
+          hu: '<p>A bővítmény bájtokban méri az üzenet hosszát. Egy ékezetes betű kettőnek, a legtöbb kínai írásjel háromnak számít. Ennek megfelelően állítson be magasabb határt az űrlapmodulban.</p>'
+      - title:
+          en: 'Scripts of the extension'
+          de: 'Skripte der Extension'
+          zh: '扩展自带的脚本'
+          hu: 'A bővítmény szkriptjei'
+        text:
+          en: '<p>The extension also ships site sets for jQuery and Bootstrap. The Desiderio templates need neither, so leave them out.</p>'
+          de: '<p>Die Extension liefert auch Site-Sets für jQuery und Bootstrap. Die Desiderio-Templates brauchen beide nicht. Binden Sie sie nicht ein.</p>'
+          zh: '<p>该扩展还提供 jQuery 和 Bootstrap 的站点集。Desiderio 模板两者都不需要，因此无需启用。</p>'
+          hu: '<p>A bővítmény jQueryhez és Bootstraphez is ad site setet. A Desiderio sablonjainak egyikre sincs szükségük, ezért hagyja ki őket.</p>'
+  - id: thanks
+    type: callout
+    variant: success
+    header:
+      en: 'Thank you, it.x informationssysteme'
+      de: 'Danke, it.x informationssysteme'
+      zh: '感谢 it.x informationssysteme'
+      hu: 'Köszönjük, it.x informationssysteme'
+    html:
+      en: '<p>it.x informationssysteme gmbh develops jobapplications and publishes it under the GPL. Without this work, none of these pages would exist.</p>'
+      de: '<p>Die it.x informationssysteme gmbh entwickelt jobapplications und veröffentlicht die Extension unter der GPL. Ohne diese Arbeit gäbe es keine dieser Seiten.</p>'
+      zh: '<p>it.x informationssysteme gmbh 开发了 jobapplications，并以 GPL 许可证发布。没有他们的工作，就没有这些页面。</p>'
+      hu: '<p>Az it.x informationssysteme gmbh fejleszti a jobapplications bővítményt, és GPL licenc alatt teszi közzé. Munkájuk nélkül ezek az oldalak nem léteznének.</p>'
+  - id: sources
+    type: sources
+    items:
+      - title: 'jobapplications · Documentation'
+        url: 'https://docs.typo3.org/p/itx/jobapplications/main/en-us/'
+        read: '2026-12-19'
+      - title: 'jobapplications 5.1.2 · Source code'
+        url: 'https://github.com/itx-informationssysteme/jobapplications'
+        read: '2026-12-19'
+      - title: 'schema.org · JobPosting'
+        url: 'https://schema.org/JobPosting'
+        read: '2026-12-19'
+      - title: 'Desiderio · Source code'
+        url: 'https://github.com/dirnbauer/desiderio'
+        read: none

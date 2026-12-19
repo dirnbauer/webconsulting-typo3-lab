@@ -1,0 +1,476 @@
+# Sample jobs of /features/jobs, written by sitepackage:seed-jobs. Employers,
+# people and positions are invented; cities and postal codes are real.
+postings:
+  robotics-engineer-shenzhen:
+    company: qinglu
+    locations:
+      - shenzhen
+    division: engineering
+    careerLevel: senior
+    employmentType:
+      - fulltime
+    contract: permanent
+    start: '2027-03-08'
+    salary:
+      - 'CNY 32000'
+      - 'CNY 45000'
+      - MONTH
+    posted: '2026-12-01'
+    until: '2027-10-31'
+    benefits:
+      - flex
+      - health
+      - training5
+      - lunch
+    documents: cv
+    remote: ''
+    note: CN
+    title:
+      en: 'Robotics Navigation Engineer'
+      de: 'Ingenieur:in für Roboternavigation'
+      zh: 机器人导航工程师
+      hu: 'Robotnavigációs mérnök'
+    intro:
+      en: 'You teach transport robots to find their way through hospital corridors.'
+      de: 'Sie bringen Transportrobotern bei, ihren Weg durch Krankenhausflure zu finden.'
+      zh: 您将让运输机器人学会在医院走廊中自主导航。
+      hu: 'Szállítórobotokat tanít meg arra, hogy eligazodjanak a kórházi folyosókon.'
+    tasks:
+      en:
+        - 'Develop route planning and obstacle detection'
+        - 'Test robots in a model corridor'
+        - 'Evaluate data from daily operation'
+      de:
+        - 'Routenplanung und Hinderniserkennung entwickeln'
+        - 'Roboter in einem Modellflur testen'
+        - 'Daten aus dem täglichen Betrieb auswerten'
+      zh:
+        - 开发路径规划和障碍物检测
+        - 在模拟走廊中测试机器人
+        - 分析日常运行数据
+      hu:
+        - 'Útvonaltervezés és akadályfelismerés fejlesztése'
+        - 'Robotok tesztelése modellfolyosón'
+        - 'A napi működés adatainak kiértékelése'
+    profile:
+      en:
+        - 'Degree in robotics, computer science or automation'
+        - 'Experience with ROS 2 and C++'
+        - 'Chinese and English'
+      de:
+        - 'Studium Robotik, Informatik oder Automatisierung'
+        - 'Erfahrung mit ROS 2 und C++'
+        - 'Chinesisch und Englisch'
+      zh:
+        - 机器人、计算机或自动化专业学位
+        - '有 ROS 2 和 C++ 经验'
+        - 会中文和英语
+      hu:
+        - 'Robotikai, informatikai vagy automatizálási diploma'
+        - 'ROS 2- és C++-tapasztalat'
+        - 'Kínai és angol nyelvtudás'
+  assembly-supervisor-suzhou:
+    company: qinglu
+    locations:
+      - suzhou
+    division: production
+    careerLevel: lead
+    employmentType:
+      - fulltime
+    contract: permanent
+    start: '2027-03-01'
+    salary:
+      - 'CNY 16000'
+      - 'CNY 21000'
+      - MONTH
+    posted: '2026-11-26'
+    until: '2027-09-30'
+    benefits:
+      - shiftplan
+      - lunch
+      - housing
+      - health
+    documents: cv
+    remote: ''
+    note: CN
+    title:
+      en: 'Assembly Line Supervisor'
+      de: 'Leitung Montagelinie'
+      zh: 装配线主管
+      hu: 'Összeszerelő sor vezetője'
+    intro:
+      en: 'You lead 25 people who build ten robots a day.'
+      de: 'Sie leiten 25 Personen, die zehn Roboter pro Tag bauen.'
+      zh: '您将领导 25 人的团队，每天组装十台机器人。'
+      hu: '25 embert vezet, akik naponta tíz robotot építenek.'
+    tasks:
+      en:
+        - 'Plan staff and material for each shift'
+        - 'Check quality at four stations'
+        - 'Improve work steps together with the team'
+      de:
+        - 'Personal und Material je Schicht planen'
+        - 'Qualität an vier Stationen prüfen'
+        - 'Arbeitsschritte gemeinsam mit dem Team verbessern'
+      zh:
+        - 规划每班人员和物料
+        - 在四个工位检查质量
+        - 与团队一起改进工序
+      hu:
+        - 'Létszám és anyag tervezése műszakonként'
+        - 'Minőség-ellenőrzés négy állomáson'
+        - 'Munkalépések fejlesztése a csapattal'
+    profile:
+      en:
+        - 'Technical training'
+        - 'Three years as a shift or line supervisor'
+        - 'Chinese, English is welcome'
+      de:
+        - 'Technische Ausbildung'
+        - 'Drei Jahre Schicht- oder Linienleitung'
+        - 'Chinesisch, Englisch ist willkommen'
+      zh:
+        - 技术教育背景
+        - 三年班组或产线管理经验
+        - 会中文，会英语者优先
+      hu:
+        - 'Műszaki végzettség'
+        - 'Hároméves műszak- vagy sorvezetői tapasztalat'
+        - 'Kínai nyelvtudás, az angol előny'
+  supplier-quality-suzhou:
+    company: qinglu
+    locations:
+      - suzhou
+    division: logistics
+    careerLevel: professional
+    employmentType:
+      - fulltime
+    contract: permanent
+    start: '2027-04-01'
+    salary:
+      - 'CNY 14000'
+      - 'CNY 19000'
+      - MONTH
+    posted: '2026-12-07'
+    until: '2027-08-31'
+    benefits:
+      - lunch
+      - health
+      - training5
+    documents: cv
+    remote: ''
+    note: CN
+    title:
+      en: 'Supplier Quality Specialist'
+      de: 'Fachkraft für Lieferantenqualität'
+      zh: 供应商质量专员
+      hu: 'Beszállítói minőségügyi szakember'
+    intro:
+      en: 'You check motors, batteries and sensors before they go into a robot.'
+      de: 'Sie prüfen Motoren, Akkus und Sensoren, bevor sie in einen Roboter kommen.'
+      zh: 您将在电机、电池和传感器装入机器人之前对其进行检验。
+      hu: 'Motorokat, akkumulátorokat és érzékelőket ellenőriz, mielőtt robotba kerülnek.'
+    tasks:
+      en:
+        - 'Visit suppliers and check their processes'
+        - 'Define test plans for incoming goods'
+        - 'Follow up on faulty deliveries'
+      de:
+        - 'Lieferfirmen besuchen und Abläufe prüfen'
+        - 'Prüfpläne für den Wareneingang festlegen'
+        - 'Fehlerhafte Lieferungen nachverfolgen'
+      zh:
+        - 走访供应商并检查其流程
+        - 制定来料检验计划
+        - 跟进不合格交货
+      hu:
+        - 'Beszállítók látogatása és folyamataik ellenőrzése'
+        - 'Vizsgálati tervek készítése a beérkező árukhoz'
+        - 'Hibás szállítmányok nyomon követése'
+    profile:
+      en:
+        - 'Degree in engineering or quality management'
+        - 'Two years in electronics or mechanics'
+        - 'Willing to travel within China'
+      de:
+        - 'Studium Technik oder Qualitätsmanagement'
+        - 'Zwei Jahre in Elektronik oder Mechanik'
+        - 'Reisebereitschaft innerhalb Chinas'
+      zh:
+        - 工程或质量管理专业学位
+        - 两年电子或机械行业经验
+        - 愿意在中国境内出差
+      hu:
+        - 'Mérnöki vagy minőségirányítási diploma'
+        - 'Kétéves elektronikai vagy gépipari tapasztalat'
+        - 'Kínán belüli utazás vállalása'
+  german-teacher-shanghai:
+    company: zhuyun
+    locations:
+      - shanghai
+    division: teaching
+    careerLevel: professional
+    employmentType:
+      - fulltime
+      - parttime
+    contract: fixed24
+    start: '2027-09-01'
+    salary:
+      - 'CNY 18000'
+      - 'CNY 24000'
+      - MONTH
+    posted: '2026-12-05'
+    until: '2027-07-31'
+    benefits:
+      - housing
+      - health
+      - language
+    documents: certificates
+    remote: ''
+    note: CN
+    title:
+      en: 'Teacher of German as a Foreign Language'
+      de: 'Lehrkraft für Deutsch als Fremdsprache'
+      zh: 对外德语教师
+      hu: 'Német mint idegen nyelv tanára'
+    intro:
+      en: 'You teach German to adults who want to work or study abroad.'
+      de: 'Sie unterrichten Deutsch für Erwachsene, die im Ausland arbeiten oder studieren möchten.'
+      zh: 您将教授计划出国工作或留学的成年人德语。
+      hu: 'Németet tanít olyan felnőtteknek, akik külföldön szeretnének dolgozni vagy tanulni.'
+    tasks:
+      en:
+        - 'Teach groups of up to twelve people'
+        - 'Prepare learners for B1 and B2 exams'
+        - 'Develop exercises for the online course'
+      de:
+        - 'Gruppen mit bis zu zwölf Personen unterrichten'
+        - 'Auf Prüfungen der Stufen B1 und B2 vorbereiten'
+        - 'Übungen für den Onlinekurs entwickeln'
+      zh:
+        - '教授不超过 12 人的小班'
+        - '帮助学员准备 B1 和 B2 考试'
+        - 为线上课程开发练习
+      hu:
+        - 'Legfeljebb tizenkét fős csoportok tanítása'
+        - 'Felkészítés B1-es és B2-es vizsgákra'
+        - 'Gyakorlatok készítése az online tanfolyamhoz'
+    profile:
+      en:
+        - 'Degree in German or a teaching qualification'
+        - 'Two years of teaching experience'
+        - 'German at C2 level'
+      de:
+        - 'Studium Germanistik oder Lehrbefähigung'
+        - 'Zwei Jahre Unterrichtserfahrung'
+        - 'Deutsch auf Niveau C2'
+      zh:
+        - 德语专业学位或教师资格
+        - 两年教学经验
+        - '德语达到 C2 水平'
+      hu:
+        - 'Germanisztikai diploma vagy tanári képesítés'
+        - 'Kétéves tanítási tapasztalat'
+        - 'C2-es szintű német'
+  learning-centre-manager-chengdu:
+    company: zhuyun
+    locations:
+      - chengdu
+    division: teaching
+    careerLevel: lead
+    employmentType:
+      - fulltime
+    contract: permanent
+    start: '2027-05-10'
+    salary:
+      - 'CNY 20000'
+      - 'CNY 27000'
+      - MONTH
+    posted: '2026-12-11'
+    until: '2027-09-30'
+    benefits:
+      - health
+      - training5
+      - leave30
+    documents: cv
+    remote: ''
+    note: CN
+    title:
+      en: 'Learning Centre Manager'
+      de: 'Leitung Lernzentrum'
+      zh: 学习中心负责人
+      hu: 'Tanulóközpont vezetője'
+    intro:
+      en: 'You open and run our third learning centre.'
+      de: 'Sie eröffnen und leiten unser drittes Lernzentrum.'
+      zh: 您将负责开设并管理我们的第三个学习中心。
+      hu: 'Megnyitja és vezeti harmadik tanulóközpontunkat.'
+    tasks:
+      en:
+        - 'Hire and support twelve teachers'
+        - 'Plan courses, rooms and budget'
+        - 'Talk to learners and improve the programme'
+      de:
+        - 'Zwölf Lehrkräfte einstellen und begleiten'
+        - 'Kurse, Räume und Budget planen'
+        - 'Mit Lernenden sprechen und das Programm verbessern'
+      zh:
+        - 招聘并支持十二名教师
+        - 规划课程、教室和预算
+        - 与学员沟通并改进课程
+      hu:
+        - 'Tizenkét tanár felvétele és támogatása'
+        - 'Tanfolyamok, termek és költségvetés tervezése'
+        - 'Beszélgetés a tanulókkal és a program fejlesztése'
+    profile:
+      en:
+        - 'Experience in education management'
+        - 'Good with people and figures'
+        - 'Chinese and English'
+      de:
+        - 'Erfahrung im Bildungsmanagement'
+        - 'Gespür für Menschen und Zahlen'
+        - 'Chinesisch und Englisch'
+      zh:
+        - 有教育管理经验
+        - 善于与人沟通并精于数字
+        - 会中文和英语
+      hu:
+        - 'Oktatásszervezési tapasztalat'
+        - 'Jó érzék az emberekhez és a számokhoz'
+        - 'Kínai és angol nyelvtudás'
+  video-editor-remote-china:
+    company: zhuyun
+    locations:
+      - remote
+    division: design
+    careerLevel: entry
+    employmentType:
+      - contractor
+      - parttime
+    contract: project
+    start: '2027-03-01'
+    salary:
+      - 'CNY 120'
+      - 'CNY 180'
+      - HOUR
+    posted: '2026-12-06'
+    until: '2027-06-30'
+    benefits:
+      - anywhere
+      - flex
+    documents: work
+    remote: china
+    note: hour
+    title:
+      en: 'Video Editor for Language Lessons'
+      de: 'Videoeditor:in für Sprachlektionen'
+      zh: 语言课程视频剪辑师
+      hu: 'Videóvágó nyelvleckékhez'
+    intro:
+      en: 'You cut short lessons and add subtitles in two languages.'
+      de: 'Sie schneiden kurze Lektionen und ergänzen Untertitel in zwei Sprachen.'
+      zh: 您将剪辑短课并添加双语字幕。
+      hu: 'Rövid leckéket vág, és két nyelven feliratozza őket.'
+    tasks:
+      en:
+        - 'Cut recordings to five minutes'
+        - 'Add subtitles and chapter marks'
+        - 'Check sound and picture before publishing'
+      de:
+        - 'Aufnahmen auf fünf Minuten schneiden'
+        - 'Untertitel und Kapitelmarken setzen'
+        - 'Ton und Bild vor der Veröffentlichung prüfen'
+      zh:
+        - 将录像剪辑至五分钟
+        - 添加字幕和章节标记
+        - 发布前检查声音和画面
+      hu:
+        - 'Felvételek ötpercesre vágása'
+        - 'Feliratok és fejezetjelölők hozzáadása'
+        - 'Hang és kép ellenőrzése közzététel előtt'
+    profile:
+      en:
+        - 'Experience with a video editing program'
+        - 'A feeling for rhythm and language'
+        - 'Chinese, plus English or German'
+      de:
+        - 'Erfahrung mit einem Schnittprogramm'
+        - 'Gefühl für Rhythmus und Sprache'
+        - 'Chinesisch sowie Englisch oder Deutsch'
+      zh:
+        - 有视频剪辑软件使用经验
+        - 对节奏和语言有感觉
+        - 会中文以及英语或德语
+      hu:
+        - 'Videóvágó program ismerete'
+        - 'Érzék a ritmushoz és a nyelvhez'
+        - 'Kínai, valamint angol vagy német nyelvtudás'
+  web-developer-shanghai:
+    company: zhuyun
+    locations:
+      - shanghai
+    division: software
+    careerLevel: professional
+    employmentType:
+      - fulltime
+    contract: permanent
+    start: '2027-04-12'
+    salary:
+      - 'CNY 22000'
+      - 'CNY 30000'
+      - MONTH
+    posted: '2026-12-13'
+    until: '2027-10-31'
+    benefits:
+      - flex
+      - home2
+      - health
+      - equipment
+    documents: work
+    remote: ''
+    note: CN
+    title:
+      en: 'Web Developer for Learning Software'
+      de: 'Webentwickler:in für Lernsoftware'
+      zh: '学习软件 Web 开发工程师'
+      hu: 'Webfejlesztő tanulószoftverhez'
+    intro:
+      en: 'You build the exercises that 30,000 learners open on their phones.'
+      de: 'Sie bauen die Übungen, die 30.000 Lernende auf ihrem Handy öffnen.'
+      zh: '您将开发 3 万名学员在手机上使用的练习。'
+      hu: 'Azokat a gyakorlatokat készíti, amelyeket 30 000 tanuló nyit meg a telefonján.'
+    tasks:
+      en:
+        - 'Develop exercises with TypeScript'
+        - 'Keep loading times short on slow networks'
+        - 'Test on older phones'
+      de:
+        - 'Übungen mit TypeScript entwickeln'
+        - 'Ladezeiten auch bei langsamer Verbindung kurz halten'
+        - 'Auf älteren Handys testen'
+      zh:
+        - '使用 TypeScript 开发练习'
+        - 在慢速网络下保持较短的加载时间
+        - 在旧款手机上进行测试
+      hu:
+        - 'Gyakorlatok fejlesztése TypeScripttel'
+        - 'Rövid betöltési idő lassú hálózaton is'
+        - 'Tesztelés régebbi telefonokon'
+    profile:
+      en:
+        - 'Three years of web development'
+        - 'Knowledge of accessible interfaces'
+        - 'Chinese and English'
+      de:
+        - 'Drei Jahre Webentwicklung'
+        - 'Kenntnisse in barrierefreien Oberflächen'
+        - 'Chinesisch und Englisch'
+      zh:
+        - '三年 Web 开发经验'
+        - 了解无障碍界面
+        - 会中文和英语
+      hu:
+        - 'Hároméves webfejlesztői tapasztalat'
+        - 'Akadálymentes felületek ismerete'
+        - 'Kínai és angol nyelvtudás'

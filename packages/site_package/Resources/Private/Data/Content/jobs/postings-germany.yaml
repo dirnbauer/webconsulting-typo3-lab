@@ -1,0 +1,682 @@
+# Sample jobs of /features/jobs, written by sitepackage:seed-jobs. Employers,
+# people and positions are invented; cities and postal codes are real.
+postings:
+  mechanical-designer-munich:
+    company: kalterbach
+    locations:
+      - munich
+    division: engineering
+    careerLevel: professional
+    employmentType:
+      - fulltime
+    contract: permanent
+    start: '2027-04-01'
+    salary:
+      - '58000'
+      - '72000'
+      - YEAR
+    posted: '2026-12-01'
+    until: '2027-10-31'
+    benefits:
+      - flex
+      - leave30
+      - lunch
+      - bike
+    documents: cv
+    remote: ''
+    note: DE
+    title:
+      en: 'Mechanical Design Engineer'
+      de: 'Konstrukteur:in Maschinenbau'
+      zh: 机械设计工程师
+      hu: 'Gépészeti tervező'
+    intro:
+      en: 'You design assemblies for machines that pack bread without plastic film.'
+      de: 'Sie konstruieren Baugruppen für Maschinen, die Brot ohne Kunststofffolie verpacken.'
+      zh: 您将为无塑料薄膜的面包包装机设计部件。
+      hu: 'Műanyag fólia nélkül csomagoló kenyércsomagoló gépek részegységeit tervezi.'
+    tasks:
+      en:
+        - 'Create 3D models and production drawings'
+        - 'Choose materials and purchased parts'
+        - 'Support the first assembly in the workshop'
+      de:
+        - '3D-Modelle und Fertigungszeichnungen erstellen'
+        - 'Werkstoffe und Zukaufteile auswählen'
+        - 'Die Erstmontage in der Werkstatt begleiten'
+      zh:
+        - 创建三维模型和生产图纸
+        - 选择材料和外购件
+        - 在车间协助首次装配
+      hu:
+        - '3D modellek és gyártási rajzok készítése'
+        - 'Anyagok és vásárolt alkatrészek kiválasztása'
+        - 'Az első összeszerelés támogatása a műhelyben'
+    profile:
+      en:
+        - "Degree in mechanical engineering or technician's certificate"
+        - 'Experience with a 3D CAD system'
+        - 'Good German and English'
+      de:
+        - 'Studium Maschinenbau oder Technikerabschluss'
+        - 'Erfahrung mit einem 3D-CAD-System'
+        - 'Gutes Deutsch und Englisch'
+      zh:
+        - 机械工程学位或技师资格
+        - '有三维 CAD 使用经验'
+        - 德语和英语良好
+      hu:
+        - 'Gépészmérnöki diploma vagy technikusi végzettség'
+        - '3D CAD-rendszer ismerete'
+        - 'Jó német- és angoltudás'
+  welder-munich:
+    company: kalterbach
+    locations:
+      - munich
+    division: production
+    careerLevel: professional
+    employmentType:
+      - fulltime
+    contract: permanent
+    start: '2027-02-01'
+    salary:
+      - '24.50'
+      - ''
+      - HOUR
+    posted: '2026-11-20'
+    until: '2027-08-31'
+    benefits:
+      - leave30
+      - lunch
+      - health
+    documents: certificates
+    remote: ''
+    note: hour
+    title:
+      en: 'Welder for Stainless Steel'
+      de: 'Schweißer:in für Edelstahl'
+      zh: 不锈钢焊工
+      hu: Rozsdamentesacél-hegesztő
+    intro:
+      en: 'You weld frames and covers for machines used in the food industry.'
+      de: 'Sie schweißen Gestelle und Verkleidungen für Maschinen in der Lebensmittelindustrie.'
+      zh: 您将为食品工业机械焊接机架和外壳。
+      hu: 'Élelmiszeripari gépek vázait és burkolatait hegeszti.'
+    tasks:
+      en:
+        - 'Weld stainless steel sheets with the TIG process'
+        - 'Grind and check seams'
+        - 'Read drawings and set up fixtures'
+      de:
+        - 'Edelstahlbleche im WIG-Verfahren schweißen'
+        - 'Nähte schleifen und prüfen'
+        - 'Zeichnungen lesen und Vorrichtungen einrichten'
+      zh:
+        - '使用 TIG 工艺焊接不锈钢板'
+        - 打磨并检查焊缝
+        - 读图并安装夹具
+      hu:
+        - 'Rozsdamentes lemezek AWI-hegesztése'
+        - 'Varratok csiszolása és ellenőrzése'
+        - 'Rajzolvasás és készülékek beállítása'
+    profile:
+      en:
+        - 'Training in metalwork'
+        - 'Valid welding certificate for TIG'
+        - 'Good eyesight and a steady hand'
+      de:
+        - 'Ausbildung im Metallbereich'
+        - 'Gültige Schweißprüfung WIG'
+        - 'Gutes Auge und ruhige Hand'
+      zh:
+        - 金属加工职业培训
+        - '持有有效的 TIG 焊工证书'
+        - 视力良好，手法稳定
+      hu:
+        - 'Fémipari szakképesítés'
+        - 'Érvényes AWI hegesztői minősítés'
+        - 'Jó látás és biztos kéz'
+  purchasing-manager-munich:
+    company: kalterbach
+    locations:
+      - munich
+    division: logistics
+    careerLevel: senior
+    employmentType:
+      - fulltime
+    contract: permanent
+    start: '2027-05-01'
+    salary:
+      - '66000'
+      - '80000'
+      - YEAR
+    posted: '2026-12-08'
+    until: '2027-09-30'
+    benefits:
+      - flex
+      - home2
+      - leave30
+      - pension
+    documents: cv
+    remote: ''
+    note: DE
+    title:
+      en: 'Strategic Purchaser, drive technology'
+      de: 'Strategische:r Einkäufer:in, Antriebstechnik'
+      zh: 战略采购专员（驱动技术）
+      hu: 'Stratégiai beszerző, hajtástechnika'
+    intro:
+      en: 'You buy motors, gears and controls for 90 machines a year.'
+      de: 'Sie kaufen Motoren, Getriebe und Steuerungen für 90 Maschinen pro Jahr ein.'
+      zh: '您将为每年 90 台设备采购电机、减速器和控制系统。'
+      hu: 'Évi 90 géphez vásárol motorokat, hajtóműveket és vezérléseket.'
+    tasks:
+      en:
+        - 'Compare suppliers and negotiate contracts'
+        - 'Secure delivery dates with production planning'
+        - 'Check suppliers on site twice a year'
+      de:
+        - 'Lieferfirmen vergleichen und Verträge verhandeln'
+        - 'Liefertermine mit der Fertigungsplanung sichern'
+        - 'Zweimal jährlich Lieferfirmen vor Ort prüfen'
+      zh:
+        - 比较供应商并进行合同谈判
+        - 与生产计划部门共同确保交货期
+        - 每年两次实地考察供应商
+      hu:
+        - 'Beszállítók összehasonlítása és szerződéstárgyalás'
+        - 'Szállítási határidők biztosítása a gyártástervezéssel'
+        - 'Évente kétszer helyszíni beszállítói ellenőrzés'
+    profile:
+      en:
+        - 'Commercial or technical training'
+        - 'Five years in purchasing'
+        - 'Negotiation skills in German and English'
+      de:
+        - 'Kaufmännische oder technische Ausbildung'
+        - 'Fünf Jahre im Einkauf'
+        - 'Verhandlungssicheres Deutsch und Englisch'
+      zh:
+        - 商科或技术教育背景
+        - 五年采购经验
+        - 能用德语和英语谈判
+      hu:
+        - 'Gazdasági vagy műszaki végzettség'
+        - 'Öt év beszerzési tapasztalat'
+        - 'Tárgyalóképes német- és angoltudás'
+  train-dispatcher-hamburg:
+    company: hafenlot
+    locations:
+      - hamburg
+    division: logistics
+    careerLevel: professional
+    employmentType:
+      - fulltime
+    contract: permanent
+    start: '2027-03-01'
+    salary:
+      - '46000'
+      - '56000'
+      - YEAR
+    posted: '2026-12-04'
+    until: '2027-10-31'
+    benefits:
+      - shiftplan
+      - ticket
+      - lunch
+      - health
+    documents: cv
+    remote: ''
+    note: DE
+    title:
+      en: 'Rail Freight Dispatcher'
+      de: 'Disponent:in Schienengüterverkehr'
+      zh: 铁路货运调度员
+      hu: 'Vasúti áruszállítási diszpécser'
+    intro:
+      en: 'You plan 14 freight trains a day between the port and the inland terminals.'
+      de: 'Sie planen täglich 14 Güterzüge zwischen dem Hafen und den Terminals im Binnenland.'
+      zh: '您将每天安排港口与内陆枢纽之间的 14 列货运列车。'
+      hu: 'Naponta 14 tehervonatot tervez a kikötő és a szárazföldi terminálok között.'
+    tasks:
+      en:
+        - 'Assign wagons, locomotives and drivers'
+        - 'React to delays and inform customers'
+        - 'Hand over open points to the next shift'
+      de:
+        - 'Wagen, Lokomotiven und Fahrpersonal einteilen'
+        - 'Auf Verspätungen reagieren und Kundschaft informieren'
+        - 'Offene Punkte an die nächste Schicht übergeben'
+      zh:
+        - 调配车厢、机车和司机
+        - 应对延误并通知客户
+        - 将未完成事项交接给下一班
+      hu:
+        - 'Vagonok, mozdonyok és vezetők beosztása'
+        - 'Késések kezelése és az ügyfelek tájékoztatása'
+        - 'A nyitott ügyek átadása a következő műszaknak'
+    profile:
+      en:
+        - 'Training in logistics or railway operations'
+        - 'Willing to work in shifts'
+        - 'Quick and clear decisions'
+      de:
+        - 'Ausbildung in Logistik oder im Bahnbetrieb'
+        - 'Bereitschaft zur Schichtarbeit'
+        - 'Schnelle und klare Entscheidungen'
+      zh:
+        - 物流或铁路运营相关培训
+        - 愿意轮班工作
+        - 决策迅速明确
+      hu:
+        - 'Logisztikai vagy vasútüzemi képzettség'
+        - Műszakvállalás
+        - 'Gyors és világos döntéshozatal'
+  warehouse-assistant-hamburg:
+    company: hafenlot
+    locations:
+      - hamburg
+    division: logistics
+    careerLevel: entry
+    employmentType:
+      - fulltime
+      - temporary
+    contract: fixed6
+    start: '2027-02-01'
+    salary:
+      - '16.20'
+      - ''
+      - HOUR
+    posted: '2026-12-12'
+    until: '2027-05-31'
+    benefits:
+      - ticket
+      - lunch
+      - language
+      - takeover
+    documents: cv
+    remote: ''
+    note: hour
+    title:
+      en: 'Warehouse Assistant'
+      de: 'Lagermitarbeiter:in'
+      zh: 仓库助理
+      hu: 'Raktári munkatárs'
+    intro:
+      en: 'You load and unload containers in a hall at the port.'
+      de: 'Sie be- und entladen Container in einer Halle am Hafen.'
+      zh: 您将在港口仓库装卸集装箱。
+      hu: 'Konténereket rakodik egy kikötői csarnokban.'
+    tasks:
+      en:
+        - 'Check goods against delivery notes'
+        - 'Move pallets with a forklift or pallet truck'
+        - 'Secure loads for transport'
+      de:
+        - 'Waren mit Lieferscheinen abgleichen'
+        - 'Paletten mit Stapler oder Hubwagen bewegen'
+        - 'Ladung für den Transport sichern'
+      zh:
+        - 按送货单核对货物
+        - 使用叉车或托盘车搬运托盘
+        - 固定待运货物
+      hu:
+        - 'Áruk egyeztetése a szállítólevelekkel'
+        - 'Raklapok mozgatása targoncával vagy kézi emelővel'
+        - 'Rakományok rögzítése szállításhoz'
+    profile:
+      en:
+        - 'Forklift licence or willing to get one'
+        - 'Physically fit'
+        - 'Basic German'
+      de:
+        - 'Staplerschein oder Bereitschaft, ihn zu machen'
+        - 'Körperliche Belastbarkeit'
+        - 'Grundkenntnisse in Deutsch'
+      zh:
+        - 持有叉车证或愿意考取
+        - 身体健康
+        - 具备基础德语能力
+      hu:
+        - 'Targoncavezetői engedély vagy hajlandóság a megszerzésére'
+        - 'Jó fizikai állapot'
+        - 'Alapfokú németnyelv-tudás'
+  data-engineer-remote-germany:
+    company: hafenlot
+    locations:
+      - remote
+      - hamburg
+    division: data
+    careerLevel: senior
+    employmentType:
+      - fulltime
+    contract: permanent
+    start: '2027-04-01'
+    salary:
+      - '78000'
+      - '94000'
+      - YEAR
+    posted: '2026-12-05'
+    until: '2027-11-30'
+    benefits:
+      - anywhere
+      - equipment
+      - leave30
+      - training5
+    documents: cv
+    remote: germany
+    note: DE
+    title:
+      en: 'Data Engineer'
+      de: 'Data Engineer (alle Geschlechter)'
+      zh: 数据工程师
+      hu: Adatmérnök
+    intro:
+      en: 'You bring the data of trains, trucks and terminals together in one place.'
+      de: 'Sie führen die Daten von Zügen, Lkw und Terminals an einer Stelle zusammen.'
+      zh: 您将把列车、卡车和枢纽的数据汇集到统一平台。
+      hu: 'Egy helyre gyűjti a vonatok, teherautók és terminálok adatait.'
+    tasks:
+      en:
+        - 'Build data pipelines with Python and SQL'
+        - 'Monitor data quality and fix gaps'
+        - 'Provide figures for route planning'
+      de:
+        - 'Datenstrecken mit Python und SQL aufbauen'
+        - 'Datenqualität überwachen und Lücken schließen'
+        - 'Kennzahlen für die Routenplanung bereitstellen'
+      zh:
+        - '使用 Python 和 SQL 构建数据管道'
+        - 监控数据质量并修复缺失
+        - 为路线规划提供指标
+      hu:
+        - 'Adatfolyamatok építése Pythonnal és SQL-lel'
+        - 'Adatminőség figyelése és hiányok javítása'
+        - 'Mutatószámok biztosítása az útvonaltervezéshez'
+    profile:
+      en:
+        - 'Several years of work with databases'
+        - 'Experience with streaming or message queues'
+        - 'Good English, basic German'
+      de:
+        - 'Mehrjährige Arbeit mit Datenbanken'
+        - 'Erfahrung mit Streaming oder Nachrichtenwarteschlangen'
+        - 'Gutes Englisch, Grundkenntnisse in Deutsch'
+      zh:
+        - 多年数据库工作经验
+        - 有流处理或消息队列经验
+        - 英语良好，具备基础德语能力
+      hu:
+        - 'Többéves adatbázis-tapasztalat'
+        - 'Streaming vagy üzenetsorok ismerete'
+        - 'Jó angol-, alapfokú németnyelv-tudás'
+  ux-designer-berlin:
+    company: morgenfalter
+    locations:
+      - berlin
+      - leipzig
+    division: design
+    careerLevel: professional
+    employmentType:
+      - fulltime
+      - parttime
+    contract: permanent
+    start: '2027-03-01'
+    salary:
+      - '52000'
+      - '64000'
+      - YEAR
+    posted: '2026-12-06'
+    until: '2027-10-31'
+    benefits:
+      - home2
+      - fourday
+      - equipment
+    documents: work
+    remote: ''
+    note: DE
+    title:
+      en: 'UX Designer'
+      de: 'UX-Designer:in'
+      zh: 用户体验设计师
+      hu: UX-tervező
+    intro:
+      en: 'You design websites that people with and without disabilities can use equally well.'
+      de: 'Sie gestalten Websites, die Menschen mit und ohne Behinderung gleich gut nutzen können.'
+      zh: 您将设计残障人士与非残障人士都能同样便捷使用的网站。
+      hu: 'Olyan webhelyeket tervez, amelyeket fogyatékkal élők és nem fogyatékkal élők egyformán jól használhatnak.'
+    tasks:
+      en:
+        - 'Interview visitors of museums and libraries'
+        - 'Draw and test prototypes'
+        - 'Describe components for the development team'
+      de:
+        - 'Besucherinnen und Besucher von Museen und Bibliotheken befragen'
+        - 'Prototypen zeichnen und testen'
+        - 'Komponenten für die Entwicklung beschreiben'
+      zh:
+        - 访谈博物馆和图书馆访客
+        - 绘制并测试原型
+        - 为开发团队编写组件说明
+      hu:
+        - 'Múzeumok és könyvtárak látogatóinak megkérdezése'
+        - 'Prototípusok rajzolása és tesztelése'
+        - 'Komponensek leírása a fejlesztőknek'
+    profile:
+      en:
+        - 'Three years in interface design'
+        - 'Knowledge of the WCAG 2.2'
+        - 'Good German'
+      de:
+        - 'Drei Jahre Erfahrung im Interface-Design'
+        - 'Kenntnis der WCAG 2.2'
+        - 'Gutes Deutsch'
+      zh:
+        - 三年界面设计经验
+        - '熟悉 WCAG 2.2'
+        - 德语良好
+      hu:
+        - 'Hároméves felülettervezési tapasztalat'
+        - 'A WCAG 2.2 ismerete'
+        - 'Jó németnyelv-tudás'
+  editor-plain-language-leipzig:
+    company: morgenfalter
+    locations:
+      - leipzig
+    division: design
+    careerLevel: professional
+    employmentType:
+      - parttime
+      - contractor
+    contract: project
+    start: '2027-02-15'
+    salary:
+      - '38'
+      - '52'
+      - HOUR
+    posted: '2026-11-27'
+    until: '2027-07-31'
+    benefits:
+      - flex
+      - home2
+    documents: work
+    remote: ''
+    note: hour
+    title:
+      en: 'Editor for Plain Language'
+      de: 'Redakteur:in für Einfache Sprache'
+      zh: 通俗语言编辑
+      hu: 'Közérthető nyelvi szerkesztő'
+    intro:
+      en: 'You rewrite the texts of public authorities so that more people understand them.'
+      de: 'Sie schreiben Texte von Behörden so um, dass mehr Menschen sie verstehen.'
+      zh: 您将改写公共机构的文本，让更多人能够理解。
+      hu: 'Úgy írja át a hivatalok szövegeit, hogy többen értsék őket.'
+    tasks:
+      en:
+        - 'Shorten and structure texts'
+        - 'Test texts with a group of readers'
+        - 'Advise authorities on wording'
+      de:
+        - 'Texte kürzen und gliedern'
+        - 'Texte mit einer Lesegruppe prüfen'
+        - 'Behörden bei Formulierungen beraten'
+      zh:
+        - 精简并梳理文本
+        - 与读者小组一起检验文本
+        - 为公共机构提供措辞建议
+      hu:
+        - 'Szövegek rövidítése és tagolása'
+        - 'Szövegek ellenőrzése olvasócsoporttal'
+        - 'Hivatalok tanácsadása a megfogalmazásban'
+    profile:
+      en:
+        - 'Experience in editing or journalism'
+        - 'Knowledge of the rules for plain language'
+        - 'German at native level'
+      de:
+        - 'Erfahrung in Redaktion oder Journalismus'
+        - 'Kenntnis der Regeln für Einfache Sprache'
+        - 'Deutsch auf muttersprachlichem Niveau'
+      zh:
+        - 编辑或新闻工作经验
+        - 熟悉通俗语言规则
+        - 德语达到母语水平
+      hu:
+        - 'Szerkesztői vagy újságírói tapasztalat'
+        - 'A közérthető nyelv szabályainak ismerete'
+        - 'Anyanyelvi szintű németnyelv-tudás'
+  frontend-intern-berlin:
+    company: morgenfalter
+    locations:
+      - berlin
+    division: software
+    careerLevel: trainee
+    employmentType:
+      - intern
+    contract: fixed6
+    start: '2027-04-01'
+    salary:
+      - '1800'
+      - ''
+      - MONTH
+    posted: '2026-12-11'
+    until: '2027-06-30'
+    benefits:
+      - mentor
+      - ticket
+      - equipment
+    documents: work
+    remote: ''
+    note: allowance
+    title:
+      en: 'Internship in Front-end Development'
+      de: 'Praktikum Frontend-Entwicklung'
+      zh: 前端开发实习生
+      hu: 'Frontend-fejlesztő gyakornok'
+    intro:
+      en: 'You turn designs into web pages and learn how a design system works.'
+      de: 'Sie setzen Entwürfe in Webseiten um und lernen, wie ein Designsystem funktioniert.'
+      zh: 您将把设计稿实现为网页，并了解设计系统的运作方式。
+      hu: 'Terveket alakít weboldallá, és megismeri egy designrendszer működését.'
+    tasks:
+      en:
+        - 'Build components with HTML, CSS and TypeScript'
+        - 'Check pages with a screen reader'
+        - 'Present your work every two weeks'
+      de:
+        - 'Komponenten mit HTML, CSS und TypeScript bauen'
+        - 'Seiten mit einem Screenreader prüfen'
+        - 'Alle zwei Wochen die eigene Arbeit vorstellen'
+      zh:
+        - '使用 HTML、CSS 和 TypeScript 构建组件'
+        - 使用屏幕阅读器检查页面
+        - 每两周展示一次工作成果
+      hu:
+        - 'Komponensek készítése HTML, CSS és TypeScript segítségével'
+        - 'Oldalak ellenőrzése képernyőolvasóval'
+        - 'A munka bemutatása kéthetente'
+    profile:
+      en:
+        - 'Enrolled in a course of study or training'
+        - 'First own web pages'
+        - 'Good German or English'
+      de:
+        - 'Laufendes Studium oder laufende Ausbildung'
+        - 'Erste eigene Webseiten'
+        - 'Gutes Deutsch oder Englisch'
+      zh:
+        - 在读学生或学员
+        - 有自己制作网页的初步经验
+        - 德语或英语良好
+      hu:
+        - 'Folyamatban lévő tanulmányok vagy képzés'
+        - 'Első saját weboldalak'
+        - 'Jó német- vagy angoltudás'
+  sales-consultant-cologne:
+    company: kalterbach
+    locations:
+      - cologne
+    division: service
+    careerLevel: professional
+    employmentType:
+      - fulltime
+    contract: permanent
+    start: '2027-03-01'
+    salary:
+      - '60000'
+      - '78000'
+      - YEAR
+    posted: '2026-11-25'
+    until: '2027-09-30'
+    benefits:
+      - home2
+      - leave30
+      - pension
+    documents: cv
+    remote: ''
+    note: DE
+    title:
+      en: 'Technical Sales Consultant'
+      de: 'Technische:r Vertriebsberater:in'
+      zh: 技术销售顾问
+      hu: 'Műszaki értékesítési tanácsadó'
+    intro:
+      en: 'You advise bakeries and dairies in western Germany on new packaging machines.'
+      de: 'Sie beraten Bäckereien und Molkereien in Westdeutschland zu neuen Verpackungsmaschinen.'
+      zh: 您将为德国西部的面包房和乳品厂提供新型包装机械咨询。
+      hu: 'Nyugat-németországi pékségeknek és tejüzemeknek ad tanácsot új csomagológépekről.'
+    tasks:
+      en:
+        - 'Visit customers and record their needs'
+        - 'Prepare offers with the design team'
+        - 'Accompany the start-up of new machines'
+      de:
+        - 'Betriebe besuchen und Bedarf aufnehmen'
+        - 'Angebote mit der Konstruktion erstellen'
+        - 'Die Inbetriebnahme neuer Maschinen begleiten'
+      zh:
+        - 拜访客户并记录需求
+        - 与设计团队一起编制报价
+        - 陪同新设备的调试
+      hu:
+        - 'Ügyfelek látogatása és igények felmérése'
+        - 'Ajánlatok készítése a tervezőcsapattal'
+        - 'Új gépek üzembe helyezésének kísérése'
+    profile:
+      en:
+        - 'Technical training and experience in sales'
+        - 'Willing to travel two to three days a week'
+        - 'Driving licence for cars'
+      de:
+        - 'Technische Ausbildung und Vertriebserfahrung'
+        - 'Reisebereitschaft an zwei bis drei Tagen pro Woche'
+        - 'Führerschein B'
+      zh:
+        - 技术教育背景和销售经验
+        - 愿意每周出差两至三天
+        - 持有小型汽车驾照
+      hu:
+        - 'Műszaki végzettség és értékesítési tapasztalat'
+        - 'Heti két-három nap utazás vállalása'
+        - 'B kategóriás jogosítvány'

@@ -1,0 +1,33 @@
+key: jobsthanks
+parent: jobs
+slug: /features/jobs/thanks
+plain: true
+nav_hide: true
+title:
+  en: 'Application sent'
+  de: 'Bewerbung gesendet'
+  zh: '申请已提交'
+  hu: 'Jelentkezés elküldve'
+description:
+  en: 'The page after the application form.'
+  de: 'Die Seite nach dem Bewerbungsformular.'
+  zh: '提交申请表后显示的页面。'
+  hu: 'A jelentkezési űrlap utáni oldal.'
+blocks:
+  - id: thanks
+    type: plugin
+    ctype: jobapplications_successpage
+    pages: jobsrecords
+  - id: demo
+    type: callout
+    variant: info
+    header:
+      en: 'What happened to your details'
+      de: 'Was mit Ihren Angaben geschehen ist'
+      zh: '您的信息如何处理'
+      hu: 'Mi történt az adataival'
+    html:
+      en: '<p>This was a demo. Your details were checked and discarded. Nothing was stored or sent.</p>'
+      de: '<p>Das war eine Demo. Ihre Angaben wurden geprüft und verworfen. Nichts wurde gespeichert oder versendet.</p>'
+      zh: '<p>这是演示。您的信息经过检查后已被丢弃，没有任何内容被保存或发送。</p>'
+      hu: '<p>Ez bemutató volt. Az adatait ellenőriztük, majd töröltük. Semmit sem tároltunk vagy küldtünk el.</p>'

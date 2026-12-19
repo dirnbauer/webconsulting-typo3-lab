@@ -1,0 +1,229 @@
+# Sample jobs of /features/jobs, written by sitepackage:seed-jobs. Employers,
+# people and positions are invented; cities and postal codes are real.
+contactDivision:
+  en: 'People and recruiting'
+  de: 'Personal und Recruiting'
+  zh: 人事与招聘
+  hu: 'HR és toborzás'
+industries:
+  it:
+    en: 'Information technology'
+    de: Informationstechnologie
+    zh: 信息技术
+    hu: Informatika
+  manufacturing:
+    en: Manufacturing
+    de: 'Industrie und Fertigung'
+    zh: 制造业
+    hu: Gyártóipar
+  health:
+    en: 'Health care'
+    de: Gesundheit
+    zh: 医疗健康
+    hu: Egészségügy
+  transport:
+    en: 'Transport and logistics'
+    de: 'Transport und Logistik'
+    zh: 运输与物流
+    hu: 'Szállítás és logisztika'
+  energy:
+    en: Energy
+    de: Energie
+    zh: 能源
+    hu: Energetika
+  education:
+    en: Education
+    de: Bildung
+    zh: 教育
+    hu: Oktatás
+  tourism:
+    en: Tourism
+    de: Tourismus
+    zh: 旅游业
+    hu: Turizmus
+  media:
+    en: 'Media and design'
+    de: 'Medien und Design'
+    zh: 媒体与设计
+    hu: 'Média és design'
+companies:
+  quellwind:
+    name: 'Quellwind Energietechnik GmbH'
+    website: 'https://www.quellwind.example'
+    industry: energy
+    country: AT
+    contact:
+      - Renate
+      - Hollergschwandt
+      - jobs@quellwind.example
+      - ''
+    description:
+      en: 'Quellwind plans and maintains small hydropower and solar plants for municipalities. 180 people work at three sites in Austria.'
+      de: 'Quellwind plant und wartet Kleinwasserkraft- und Solaranlagen für Gemeinden. 180 Menschen arbeiten an drei Standorten in Österreich.'
+      zh: 'Quellwind 为市镇规划并维护小型水电和太阳能设施，在奥地利三个地点共有 180 名员工。'
+      hu: 'A Quellwind kisméretű víz- és naperőműveket tervez és tart karban települések számára. Három ausztriai telephelyén 180-an dolgoznak.'
+  brueckstein:
+    name: 'Brückstein Software GmbH'
+    website: 'https://www.brueckstein.example'
+    industry: it
+    country: AT
+    contact:
+      - Milan
+      - Oberkastner
+      - jobs@brueckstein.example
+      - ''
+    description:
+      en: 'Brückstein builds booking and billing software for cultural venues. The team of 60 works in Vienna and from home.'
+      de: 'Brückstein entwickelt Buchungs- und Abrechnungssoftware für Kulturbetriebe. Das Team mit 60 Personen arbeitet in Wien und von zu Hause.'
+      zh: 'Brückstein 为文化场馆开发预订和结算软件。60 人的团队在维也纳和家中办公。'
+      hu: 'A Brückstein foglalási és számlázási szoftvert fejleszt kulturális intézményeknek. A 60 fős csapat Bécsben és otthonról dolgozik.'
+  lindmoos:
+    name: 'Lindmoos Kliniken gGmbH'
+    website: 'https://www.lindmoos.example'
+    industry: health
+    country: AT
+    contact:
+      - Theresa
+      - Wiesquell
+      - jobs@lindmoos.example
+      - ''
+    description:
+      en: 'Lindmoos runs two rehabilitation clinics and an outpatient centre. The wards are small, with 18 beds at most.'
+      de: 'Lindmoos betreibt zwei Rehabilitationskliniken und ein ambulantes Zentrum. Die Stationen sind klein, mit höchstens 18 Betten.'
+      zh: 'Lindmoos 经营两家康复医院和一个门诊中心。病区规模较小，最多 18 张床位。'
+      hu: 'A Lindmoos két rehabilitációs klinikát és egy járóbeteg-központot működtet. Az osztályok kicsik, legfeljebb 18 ágyasak.'
+  kalterbach:
+    name: 'Kalterbach Maschinenbau GmbH'
+    website: 'https://www.kalterbach.example'
+    industry: manufacturing
+    country: DE
+    contact:
+      - Jonas
+      - Ellerwegen
+      - jobs@kalterbach.example
+      - '+49 89 99998 214'
+    description:
+      en: 'Kalterbach makes packaging machines for bakeries and dairies. Every machine is designed, built and tested in-house.'
+      de: 'Kalterbach baut Verpackungsmaschinen für Bäckereien und Molkereien. Jede Maschine wird im Haus konstruiert, gebaut und geprüft.'
+      zh: 'Kalterbach 为面包房和乳品厂制造包装机械，每台设备均在厂内设计、制造和测试。'
+      hu: 'A Kalterbach csomagológépeket gyárt pékségeknek és tejüzemeknek. Minden gépet házon belül terveznek, építenek és tesztelnek.'
+  hafenlot:
+    name: 'Hafenlot Logistik GmbH'
+    website: 'https://www.hafenlot.example'
+    industry: transport
+    country: DE
+    contact:
+      - Aylin
+      - Petersholt
+      - jobs@hafenlot.example
+      - '+49 40 66969 310'
+    description:
+      en: 'Hafenlot moves goods by rail and truck between the port of Hamburg and inland terminals. 420 people work around the clock.'
+      de: 'Hafenlot bringt Waren per Bahn und Lkw vom Hamburger Hafen zu Terminals im Binnenland. 420 Menschen arbeiten rund um die Uhr.'
+      zh: 'Hafenlot 通过铁路和卡车在汉堡港与内陆枢纽之间运输货物，420 名员工全天候运营。'
+      hu: 'A Hafenlot vasúton és közúton szállít árut a hamburgi kikötő és a szárazföldi terminálok között. 420 munkatárs dolgozik éjjel-nappal.'
+  morgenfalter:
+    name: 'Morgenfalter Medien GmbH'
+    website: 'https://www.morgenfalter.example'
+    industry: media
+    country: DE
+    contact:
+      - Charlotte
+      - Vanderbeek
+      - jobs@morgenfalter.example
+      - '+49 30 23125 082'
+    description:
+      en: 'Morgenfalter is a design studio for museums, libraries and public authorities. 35 people work in Berlin, Leipzig and from home.'
+      de: 'Morgenfalter ist ein Designstudio für Museen, Bibliotheken und Behörden. 35 Menschen arbeiten in Berlin, Leipzig und von zu Hause.'
+      zh: 'Morgenfalter 是一家为博物馆、图书馆和公共机构服务的设计工作室，35 人在柏林、莱比锡和家中办公。'
+      hu: 'A Morgenfalter múzeumoknak, könyvtáraknak és hivataloknak dolgozó designstúdió. 35 munkatársa Berlinben, Lipcsében és otthonról dolgozik.'
+  rautalp:
+    name: 'Rautalp Instruments AG'
+    website: 'https://www.rautalp.example'
+    industry: manufacturing
+    country: CH
+    contact:
+      - Beat
+      - Zurlinth
+      - jobs@rautalp.example
+      - ''
+    description:
+      en: 'Rautalp develops measuring instruments for laboratories. Development and assembly are in Switzerland.'
+      de: 'Rautalp entwickelt Messgeräte für Labore. Entwicklung und Montage sind in der Schweiz.'
+      zh: 'Rautalp 为实验室开发测量仪器，研发和组装均在瑞士。'
+      hu: 'A Rautalp laboratóriumi mérőműszereket fejleszt. A fejlesztés és az összeszerelés Svájcban történik.'
+  firnquell:
+    name: 'Firnquell Gastgeber AG'
+    website: 'https://www.firnquell.example'
+    industry: tourism
+    country: CH
+    contact:
+      - Ladina
+      - Caflischer
+      - jobs@firnquell.example
+      - ''
+    description:
+      en: 'Firnquell runs guest houses and restaurants at lakes and in the mountains. The houses stay open all year.'
+      de: 'Firnquell führt Gästehäuser und Restaurants an Seen und in den Bergen. Die Häuser sind das ganze Jahr geöffnet.'
+      zh: 'Firnquell 在湖畔和山区经营客栈和餐厅，全年营业。'
+      hu: 'A Firnquell vendégházakat és éttermeket működtet tavak mellett és a hegyekben. A házak egész évben nyitva tartanak.'
+  holdkavics:
+    name: 'Holdkavics Szoftver Kft.'
+    website: 'https://www.holdkavics.example'
+    industry: it
+    country: HU
+    contact:
+      - Borbála
+      - Szélvölgyi
+      - allas@holdkavics.example
+      - ''
+    description:
+      en: 'Holdkavics develops software for schools and city libraries. 45 people work in Budapest and Szeged.'
+      de: 'Holdkavics entwickelt Software für Schulen und Stadtbibliotheken. 45 Menschen arbeiten in Budapest und Szeged.'
+      zh: 'Holdkavics 为学校和城市图书馆开发软件，45 人在布达佩斯和塞格德工作。'
+      hu: 'A Holdkavics iskoláknak és városi könyvtáraknak fejleszt szoftvert. 45 munkatársa Budapesten és Szegeden dolgozik.'
+  ronaszel:
+    name: 'Rónaszél Járműtechnika Kft.'
+    website: 'https://www.ronaszel.example'
+    industry: manufacturing
+    country: HU
+    contact:
+      - Gergő
+      - Kútvölgyes
+      - allas@ronaszel.example
+      - ''
+    description:
+      en: 'Rónaszél makes brake parts for trains and trams. The plant in Győr runs in two shifts.'
+      de: 'Rónaszél fertigt Bremsteile für Züge und Straßenbahnen. Das Werk in Győr arbeitet in zwei Schichten.'
+      zh: 'Rónaszél 生产火车和有轨电车的制动部件，杰尔工厂实行两班制。'
+      hu: 'A Rónaszél vonatok és villamosok fékalkatrészeit gyártja. A győri üzem két műszakban dolgozik.'
+  qinglu:
+    name: 'Qinglu Robotics Co., Ltd.'
+    website: 'https://www.qinglu-robotics.example'
+    industry: manufacturing
+    country: CN
+    contact:
+      - Wanqing
+      - Shao
+      - jobs@qinglu-robotics.example
+      - ''
+    description:
+      en: 'Qinglu develops transport robots for warehouses and hospitals. Development is in Shenzhen, production in Suzhou.'
+      de: 'Qinglu entwickelt Transportroboter für Lager und Krankenhäuser. Entwickelt wird in Shenzhen, produziert in Suzhou.'
+      zh: 'Qinglu 为仓库和医院研发运输机器人，研发在深圳，生产在苏州。'
+      hu: 'A Qinglu szállítórobotokat fejleszt raktáraknak és kórházaknak. A fejlesztés Sencsenben, a gyártás Szucsouban zajlik.'
+  zhuyun:
+    name: 'Zhuyun Learning Co., Ltd.'
+    website: 'https://www.zhuyun-learning.example'
+    industry: education
+    country: CN
+    contact:
+      - Boyu
+      - Lian
+      - jobs@zhuyun-learning.example
+      - ''
+    description:
+      en: 'Zhuyun publishes language courses for adults, online and in three learning centres.'
+      de: 'Zhuyun bietet Sprachkurse für Erwachsene an, online und in drei Lernzentren.'
+      zh: 'Zhuyun 面向成人提供语言课程，包括线上课程和三个学习中心。'
+      hu: 'A Zhuyun felnőtteknek kínál nyelvtanfolyamokat, online és három tanulóközpontban.'

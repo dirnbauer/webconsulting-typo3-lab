@@ -78,6 +78,10 @@ return [
                 'typo3/cms-frontend/shortcut-and-mountpoint-redirect',
             ],
         ],
+        // EXT:jobapplications takes uploads from anybody and stores them in the
+        // public fileadmin. The application form offers no file field.
+        'itx/jobapplications/fileupload' => ['disabled' => true],
+        'itx/jobapplications/file-revert' => ['disabled' => true],
     ],
     'backend' => [
         // Wraps the authentication and everything after it, and needs the

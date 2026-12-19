@@ -1,0 +1,263 @@
+# Sample jobs of /features/jobs, written by sitepackage:seed-jobs. Employers,
+# people and positions are invented; cities and postal codes are real.
+divisions:
+  software:
+    en: 'Software development'
+    de: Softwareentwicklung
+    zh: 软件开发
+    hu: Szoftverfejlesztés
+  data:
+    en: 'Data and analytics'
+    de: 'Daten und Analyse'
+    zh: 数据与分析
+    hu: 'Adat és elemzés'
+  design:
+    en: 'Design and content'
+    de: 'Design und Inhalte'
+    zh: 设计与内容
+    hu: 'Design és tartalom'
+  engineering:
+    en: Engineering
+    de: 'Technik und Konstruktion'
+    zh: 工程技术
+    hu: 'Műszaki tervezés'
+  production:
+    en: 'Production and maintenance'
+    de: 'Produktion und Instandhaltung'
+    zh: 生产与维护
+    hu: 'Gyártás és karbantartás'
+  care:
+    en: 'Care and therapy'
+    de: 'Pflege und Therapie'
+    zh: 护理与治疗
+    hu: 'Ápolás és terápia'
+  logistics:
+    en: 'Logistics and purchasing'
+    de: 'Logistik und Einkauf'
+    zh: 物流与采购
+    hu: 'Logisztika és beszerzés'
+  service:
+    en: 'Customer service and sales'
+    de: 'Kundenservice und Vertrieb'
+    zh: 客户服务与销售
+    hu: 'Ügyfélszolgálat és értékesítés'
+  office:
+    en: 'Finance and administration'
+    de: 'Finanzen und Verwaltung'
+    zh: 财务与行政
+    hu: 'Pénzügy és adminisztráció'
+  teaching:
+    en: 'Teaching and training'
+    de: 'Lehre und Training'
+    zh: 教学与培训
+    hu: 'Oktatás és képzés'
+careerLevels:
+  trainee:
+    en: 'Internship and training'
+    de: 'Praktikum und Ausbildung'
+    zh: 实习与培训
+    hu: 'Gyakornok és tanuló'
+  entry:
+    en: 'Entry level'
+    de: Berufseinstieg
+    zh: 入门级
+    hu: Pályakezdő
+  professional:
+    en: Professional
+    de: 'Mit Berufserfahrung'
+    zh: 有工作经验
+    hu: 'Tapasztalt szakember'
+  senior:
+    en: Senior
+    de: Senior
+    zh: 高级
+    hu: Senior
+  lead:
+    en: 'Team lead'
+    de: Teamleitung
+    zh: 团队负责人
+    hu: Csoportvezető
+contracts:
+  permanent:
+    en: 'Permanent contract'
+    de: 'Unbefristeter Vertrag'
+    zh: 无固定期限合同
+    hu: 'Határozatlan idejű szerződés'
+  fixed6:
+    en: 'Contract for 6 months'
+    de: 'Vertrag für 6 Monate'
+    zh: '6 个月合同'
+    hu: '6 hónapos szerződés'
+  fixed12:
+    en: 'Contract for 12 months'
+    de: 'Vertrag für 12 Monate'
+    zh: '12 个月合同'
+    hu: '12 hónapos szerződés'
+  fixed24:
+    en: 'Contract for 24 months'
+    de: 'Vertrag für 24 Monate'
+    zh: '24 个月合同'
+    hu: '24 hónapos szerződés'
+  fixed36:
+    en: 'Contract for 36 months'
+    de: 'Vertrag für 36 Monate'
+    zh: '36 个月合同'
+    hu: '36 hónapos szerződés'
+  project:
+    en: 'Project contract'
+    de: Projektvertrag
+    zh: 项目合同
+    hu: Projektszerződés
+start:
+  en: '{contract}, from {date}'
+  de: '{contract}, ab {date}'
+  zh: '{contract}，{date}入职'
+  hu: '{contract}, kezdés: {date}'
+benefits:
+  flex:
+    en: 'Flexible working hours with a core time from 10 am to 2 pm'
+    de: 'Gleitzeit mit Kernzeit von 10 bis 14 Uhr'
+    zh: '弹性工作时间，核心时段为 10 点至 14 点'
+    hu: 'Rugalmas munkaidő, törzsidő 10 és 14 óra között'
+  home2:
+    en: 'Two days a week from home'
+    de: 'Zwei Tage pro Woche im Homeoffice'
+    zh: 每周可在家办公两天
+    hu: 'Hetente két nap otthoni munkavégzés'
+  anywhere:
+    en: 'Work from any place in the area named above'
+    de: 'Arbeiten von jedem Ort im oben genannten Gebiet'
+    zh: 可在上述地区内任意地点办公
+    hu: 'Munkavégzés a fent megadott terület bármely pontjáról'
+  training5:
+    en: 'Five paid training days a year'
+    de: 'Fünf bezahlte Weiterbildungstage pro Jahr'
+    zh: 每年五天带薪培训
+    hu: 'Évente öt fizetett képzési nap'
+  ticket:
+    en: 'Annual ticket for public transport'
+    de: 'Jahreskarte für öffentliche Verkehrsmittel'
+    zh: 公共交通年票
+    hu: 'Éves bérlet tömegközlekedésre'
+  lunch:
+    en: 'Warm lunch in the canteen for a small fixed price'
+    de: 'Warmes Mittagessen in der Kantine zum kleinen Fixpreis'
+    zh: 食堂提供固定低价的热午餐
+    hu: 'Meleg ebéd az étkezdében, alacsony, fix áron'
+  bike:
+    en: 'Leasing for a company bike'
+    de: Dienstrad-Leasing
+    zh: 公司自行车租赁
+    hu: 'Céges kerékpár lízingje'
+  childcare:
+    en: 'Places in a childcare centre next to the site'
+    de: 'Betreuungsplätze in einer Kindertagesstätte neben dem Standort'
+    zh: 工作地点旁的托儿所名额
+    hu: 'Férőhelyek a telephely melletti bölcsődében és óvodában'
+  leave30:
+    en: '30 days of holiday'
+    de: '30 Urlaubstage'
+    zh: '30 天年假'
+    hu: '30 nap szabadság'
+  fourday:
+    en: 'Four-day week on request'
+    de: 'Vier-Tage-Woche auf Wunsch'
+    zh: 可申请四天工作制
+    hu: 'Kérésre négynapos munkahét'
+  mentor:
+    en: 'A mentor for the first six months'
+    de: 'Eine feste Ansprechperson für die Einarbeitung in den ersten sechs Monaten'
+    zh: 入职前六个月有专人指导
+    hu: 'Mentor az első hat hónapban'
+  shiftplan:
+    en: 'Shift plan fixed six weeks ahead'
+    de: 'Dienstplan sechs Wochen im Voraus'
+    zh: 提前六周确定排班
+    hu: 'Hat héttel előre rögzített beosztás'
+  health:
+    en: 'Supplementary health insurance'
+    de: 'Zusätzliche Krankenversicherung'
+    zh: 补充医疗保险
+    hu: 'Kiegészítő egészségbiztosítás'
+  housing:
+    en: 'Staff room close to the workplace for a reduced rent'
+    de: 'Personalzimmer in der Nähe zu vergünstigter Miete'
+    zh: 工作地点附近的优惠员工宿舍
+    hu: 'Kedvezményes szolgálati szállás a munkahely közelében'
+  equipment:
+    en: 'Laptop and operating system of your choice'
+    de: 'Laptop und Betriebssystem nach Wahl'
+    zh: 自选笔记本电脑和操作系统
+    hu: 'Szabadon választott laptop és operációs rendszer'
+  language:
+    en: 'Language course during working hours'
+    de: 'Sprachkurs in der Arbeitszeit'
+    zh: 工作时间内的语言课程
+    hu: 'Nyelvtanfolyam munkaidőben'
+  pension:
+    en: 'Company pension plan'
+    de: 'Betriebliche Altersvorsorge'
+    zh: 企业养老金计划
+    hu: 'Vállalati nyugdíj-előtakarékosság'
+  takeover:
+    en: 'A permanent position afterwards is possible'
+    de: 'Übernahme in eine feste Anstellung ist möglich'
+    zh: 期满后有机会转为正式员工
+    hu: 'A szerződés végén állandó állás is lehetséges'
+documents:
+  cv:
+    en: '<p>A short application and a CV are enough.</p>'
+    de: '<p>Ein kurzes Anschreiben und ein Lebenslauf reichen aus.</p>'
+    zh: '<p>只需提供简短的求职信和简历。</p>'
+    hu: '<p>Egy rövid jelentkezés és egy önéletrajz elegendő.</p>'
+  work:
+    en: '<p>A CV and two or three examples of your work, as links.</p>'
+    de: '<p>Lebenslauf und zwei bis drei Arbeitsproben als Links.</p>'
+    zh: '<p>简历以及两到三个作品链接。</p>'
+    hu: '<p>Önéletrajz és két-három munkaminta hivatkozásként.</p>'
+  certificates:
+    en: '<p>A CV and proof of your qualification.</p>'
+    de: '<p>Lebenslauf und Nachweis Ihrer Qualifikation.</p>'
+    zh: '<p>简历和资格证明。</p>'
+    hu: '<p>Önéletrajz és a képesítést igazoló dokumentum.</p>'
+salaryNotes:
+  AT:
+    en: 'The salary stated is the minimum gross salary for full-time work under the collective agreement, paid 14 times a year. We pay more depending on your qualifications and experience.'
+    de: 'Das angegebene Gehalt ist das kollektivvertragliche Mindestentgelt brutto für Vollzeit, ausbezahlt 14-mal im Jahr. Je nach Qualifikation und Erfahrung bezahlen wir mehr.'
+    zh: '所列薪资为集体协议规定的全职最低税前月薪，每年发放 14 次。我们会根据资历和经验支付更高薪资。'
+    hu: 'A megadott fizetés a kollektív szerződés szerinti bruttó minimálbér teljes munkaidőre, évente 14 alkalommal fizetve. Képzettségtől és tapasztalattól függően többet fizetünk.'
+  DE:
+    en: 'The range states the gross annual salary for full-time work.'
+    de: 'Die Spanne nennt das Bruttojahresgehalt für Vollzeit.'
+    zh: 薪资范围为全职税前年薪。
+    hu: 'A sáv a teljes munkaidőre járó bruttó éves fizetést mutatja.'
+  CH:
+    en: 'The range states the gross annual salary for a workload of 100 percent.'
+    de: 'Die Spanne nennt das Bruttojahresgehalt für ein Pensum von 100 Prozent.'
+    zh: '薪资范围为 100% 工作量的税前年薪。'
+    hu: 'A sáv a 100 százalékos munkaidőre járó bruttó éves fizetést mutatja.'
+  HU:
+    en: 'The range states the gross monthly salary for full-time work.'
+    de: 'Die Spanne nennt das Bruttomonatsgehalt für Vollzeit.'
+    zh: 薪资范围为全职税前月薪。
+    hu: 'A sáv a teljes munkaidőre járó bruttó havi fizetést mutatja.'
+  CN:
+    en: 'The range states the gross monthly salary for full-time work.'
+    de: 'Die Spanne nennt das Bruttomonatsgehalt für Vollzeit.'
+    zh: 薪资范围为全职税前月薪。
+    hu: 'A sáv a teljes munkaidőre járó bruttó havi fizetést mutatja.'
+  hour:
+    en: 'The salary stated is the gross hourly wage.'
+    de: 'Das angegebene Gehalt ist der Bruttostundenlohn.'
+    zh: 所列薪资为税前时薪。
+    hu: 'A megadott összeg a bruttó órabér.'
+  allowance:
+    en: 'The amount is the gross monthly allowance during the training.'
+    de: 'Der Betrag ist die monatliche Bruttovergütung während der Ausbildung.'
+    zh: 该金额为培训期间的税前月津贴。
+    hu: 'Az összeg a képzés alatti havi bruttó juttatás.'
+sampleNote:
+  en: 'Sample data: this employer, this contact person and this position are invented.'
+  de: 'Beispieldaten: Arbeitgeber, Ansprechperson und Stelle sind erfunden.'
+  zh: 示例数据：该雇主、联系人和职位均为虚构。
+  hu: 'Mintaadat: a munkáltató, a kapcsolattartó és az állás kitalált.'
