@@ -52,6 +52,7 @@ final class SeedDeveloperToolsCommand extends Command
     {
         $this->addOption('hosting', null, InputOption::VALUE_NONE, 'Publish only the hosting guide below /resources.')
             ->addOption('architecture', null, InputOption::VALUE_NONE, 'Publish the shadcn/ui architecture comparison below /product.')
+            ->addOption('feature', null, InputOption::VALUE_REQUIRED, 'Publish one extension topic below /features (a folder name in Content/features), or "all".')
             ->addOption('practice', null, InputOption::VALUE_NONE, 'Add the practice guides and their links to /resources.')
             ->addOption('openings', null, InputOption::VALUE_NONE, 'Update the first block on the existing pricing, audience and resource pages.')
             ->addOption('diagram-cards', null, InputOption::VALUE_NONE, 'Add explanations to the existing AI diagrams.')
@@ -70,6 +71,19 @@ final class SeedDeveloperToolsCommand extends Command
             $io->error('Production publishing requires --allow-production.');
             return Command::FAILURE;
         }
+        $feature = $input->getOption('feature');
+        $feature = is_string($feature) ? $feature : '';
+        if ($feature === 'all') {
+            foreach (DeveloperToolsPayload::featureTopics() as $topic) {
+                $arguments = ['--feature' => $topic, '--dry-run' => $dryRun, '--allow-production' => (bool)$input->getOption('allow-production')];
+                $status = $this->run(new ArrayInput($arguments), $output);
+                if ($status !== Command::SUCCESS) {
+                    return $status;
+                }
+            }
+
+            return Command::SUCCESS;
+        }
         $openings = (bool)$input->getOption('openings');
         $diagrams = (bool)$input->getOption('diagram-cards');
         $practice = (bool)$input->getOption('practice');
@@ -78,7 +92,7 @@ final class SeedDeveloperToolsCommand extends Command
         $debugging = (bool)$input->getOption('debugging');
         $styleguide = (bool)$input->getOption('styleguide');
         $predictions = (bool)$input->getOption('predictions');
-        if (count(array_filter([$openings, $diagrams, $practice, $hosting, $architecture, $debugging, $predictions, $styleguide])) > 1) {
+        if (count(array_filter([$openings, $diagrams, $practice, $hosting, $architecture, $debugging, $predictions, $styleguide, $feature !== ''])) > 1) {
             $io->error('Select one resource at a time.');
             return Command::INVALID;
         }
@@ -90,6 +104,7 @@ final class SeedDeveloperToolsCommand extends Command
         }
         $resource = $practice || $hosting || $debugging || $predictions || $styleguide;
         [$section, $slug] = match (true) {
+            $feature !== '' => [DeveloperToolsPayload::feature($feature), DeveloperToolsPayload::FEATURES_SLUG . '/' . $feature],
             $architecture => [DeveloperToolsPayload::architecture(), DeveloperToolsPayload::ARCHITECTURE_SLUG],
             $styleguide => [DeveloperToolsPayload::styleguide(), DeveloperToolsPayload::STYLEGUIDE_SLUG],
             $predictions => [DeveloperToolsPayload::predictions(), DeveloperToolsPayload::PREDICTIONS_SLUG],
@@ -107,7 +122,12 @@ final class SeedDeveloperToolsCommand extends Command
             return Command::FAILURE;
         }
         $root = $this->sites->getSiteByIdentifier('desiderio')->getRootPageId();
-        $anchor = $architecture ? '/product' : ($resource ? '/resources' : DeveloperToolsPayload::AFTER_SLUG);
+        $anchor = match (true) {
+            $feature !== '' => DeveloperToolsPayload::FEATURES_SLUG,
+            $architecture => '/product',
+            $resource => '/resources',
+            default => DeveloperToolsPayload::AFTER_SLUG,
+        };
         $after = $this->pageUid($anchor, $root);
         if ($after === null) {
             $io->error(sprintf('No page %s below the Desiderio root; run desiderio:styleguide:seed first.', $anchor));
@@ -122,7 +142,7 @@ final class SeedDeveloperToolsCommand extends Command
                 'set' => ['CType' => 'sitepackage_xpost', 'sys_language_uid' => 0] + $example,
             ]]], $dryRun, $output, false);
         }
-        $payload = $section->payload($resource || $architecture ? $after : $root, function (string $slug) use ($root): int {
+        $payload = $section->payload($resource || $architecture || $feature !== '' ? $after : $root, function (string $slug) use ($root): int {
             $parent = $root;
             $path = '';
             foreach (explode('/', trim($slug, '/')) as $part) {

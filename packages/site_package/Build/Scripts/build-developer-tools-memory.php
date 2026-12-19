@@ -16,6 +16,8 @@ declare(strict_types=1);
  *     ddev exec php packages/site_package/Build/Scripts/build-developer-tools-memory.php
  *     ddev exec php packages/site_package/Build/Scripts/build-developer-tools-memory.php --check
  *
+ * --feature=<topic> builds the fragment of one page group below /features.
+ *
  * --check writes nothing and exits 1 when a fragment is out of date.
  */
 
@@ -33,10 +35,12 @@ $architecture = in_array('--architecture', $_SERVER['argv'] ?? [], true);
 $debugging = in_array('--debugging', $_SERVER['argv'] ?? [], true);
 $styleguide = in_array('--styleguide', $_SERVER['argv'] ?? [], true);
 $predictions = in_array('--predictions', $_SERVER['argv'] ?? [], true);
-if (count(array_filter([$openings, $debugging, $practice, $hosting, $architecture, $predictions, $styleguide])) > 1) {
+$feature = (string)(getopt('', ['feature:', 'check'])['feature'] ?? '');
+if (count(array_filter([$feature !== '', $openings, $debugging, $practice, $hosting, $architecture, $predictions, $styleguide])) > 1) {
     throw new InvalidArgumentException('Select one resource at a time.');
 }
 [$section, $slug, $name] = match (true) {
+    $feature !== '' => [DeveloperToolsPayload::feature($feature), DeveloperToolsPayload::FEATURES_SLUG . '/' . $feature, 'feature-' . $feature],
     $architecture => [DeveloperToolsPayload::architecture(), DeveloperToolsPayload::ARCHITECTURE_SLUG, 'architecture'],
     $openings => [DeveloperToolsPayload::openings(), '', 'openings'],
     $styleguide => [DeveloperToolsPayload::styleguide(), DeveloperToolsPayload::STYLEGUIDE_SLUG, 'styleguide'],

@@ -23,7 +23,15 @@ use Webconsulting\SitePackage\Translation\TranslationMemory;
  * - the translation memory fragments `<lang>.d/developer-tools.json`.
  *
  * Block types: hero, section, text, video, xpost, benchmarks, directory, workflow, code, table, cards,
- * steps, stats, accordion, callout, highlight, sources. See the YAML files for their fields.
+ * steps, stats, accordion, callout, highlight, plugin, sources. See the YAML files for their fields.
+ *
+ * The pages below /features that show an extension (Content/features/<topic>/)
+ * use two more things. A `plugin` block places a frontend plugin: `ctype`,
+ * `pages` (the page key of the record folder), `set` (further tt_content
+ * fields) and `flexform` (sheet => field => value). "@page:<key>" inside a
+ * FlexForm value becomes the uid of that page. A page with `plain: true`
+ * shows its own title and needs no hero; `doktype: 254` makes it a folder,
+ * `nav_hide: true` keeps it out of the menu, `fe_group` protects it.
  *
  * How a block sits: a block directly after a section heading is joined to it
  * (space_before_class "joined": no seam, the reading gap), so a heading sits
@@ -46,6 +54,7 @@ final class DeveloperToolsPayload
     public const DEBUGGING_SLUG = '/resources/debugging-with-ai';
     public const HOSTING_SLUG = '/resources/hosting-with-coolify';
     public const SECTION_SLUG = '/developer-tools';
+    public const FEATURES_SLUG = '/features';
     public const AFTER_SLUG = '/software';
     public const IMAGE_DIRECTORY = 'EXT:site_package/Resources/Public/Images/DeveloperTools/';
     public const IMAGE_FOLDER = '1:/user_upload/developer-tools/';
@@ -58,6 +67,12 @@ final class DeveloperToolsPayload
     ];
     /** A source read on another day names it on the item: `read: '2026-12-06'`. `read: none` is our own record, which has no reading date. */
     public const SOURCES_DATES = [
+        '2026-12-20' => [
+            'en' => 'read on 20 December 2026',
+            'de' => 'gelesen am 20. Dezember 2026',
+            'zh' => '2026 年 12 月 20 日查阅',
+            'hu' => 'olvasva: 2026. december 20.',
+        ],
         '2026-12-19' => [
             'en' => 'read on 19 December 2026',
             'de' => 'gelesen am 19. Dezember 2026',
@@ -144,6 +159,26 @@ final class DeveloperToolsPayload
     public static function hosting(): self
     {
         return self::fromDirectory(dirname(self::directory()) . '/hosting');
+    }
+
+    /** The feature page of one extension topic and its live pages. */
+    public static function feature(string $topic): self
+    {
+        $directory = dirname(self::directory()) . '/features/' . $topic;
+        if (preg_match('/^[a-z0-9-]+$/', $topic) !== 1 || !is_dir($directory)) {
+            throw new \InvalidArgumentException(sprintf('There is no feature topic "%s".', $topic));
+        }
+
+        return self::fromDirectory($directory);
+    }
+
+    /** @return list<string> */
+    public static function featureTopics(): array
+    {
+        $directories = glob(dirname(self::directory()) . '/features/*', GLOB_ONLYDIR) ?: [];
+        sort($directories);
+
+        return array_map(basename(...), $directories);
     }
 
     public static function directory(): string
@@ -244,7 +279,7 @@ final class DeveloperToolsPayload
                 }
                 $ids[$id] = true;
                 $hero += ($block['type'] ?? '') === 'hero' ? 1 : 0;
-                if (!in_array($block['type'] ?? '', ['hero', 'section', 'text', 'comparison', 'video', 'xpost', 'benchmarks', 'directory', 'workflow', 'code', 'table', 'cards', 'steps', 'stats', 'accordion', 'callout', 'highlight', 'sources'], true)) {
+                if (!in_array($block['type'] ?? '', ['hero', 'section', 'text', 'comparison', 'video', 'xpost', 'benchmarks', 'directory', 'workflow', 'code', 'table', 'cards', 'steps', 'stats', 'accordion', 'callout', 'highlight', 'plugin', 'sources'], true)) {
                     $problems[] = sprintf('%s:%s: unknown block type "%s".', $key, $id, (string)($block['type'] ?? ''));
                 }
                 if (($block['type'] ?? '') === 'comparison') {
@@ -255,6 +290,16 @@ final class DeveloperToolsPayload
                         $file = (string)($item['file'] ?? '');
                         if ($file === '' || basename($file) !== $file || ($imageDirectory !== null && !is_file(rtrim($imageDirectory, '/') . '/' . $file))) {
                             $problems[] = sprintf('%s:%s: comparison image %s is missing.', $key, $id, $file);
+                        }
+                    }
+                }
+                if (($block['type'] ?? '') === 'plugin') {
+                    if (preg_match('/^[a-z0-9_]+$/', (string)($block['ctype'] ?? '')) !== 1) {
+                        $problems[] = sprintf('%s:%s: a plugin needs its ctype.', $key, $id);
+                    }
+                    foreach (self::pluginPages($block) as $target) {
+                        if (!isset($keys[$target])) {
+                            $problems[] = sprintf('%s:%s: the plugin names the unknown page "%s".', $key, $id, $target);
                         }
                     }
                 }
@@ -276,6 +321,10 @@ final class DeveloperToolsPayload
             if ($key === 'resources' && $parent === 'root' && $sectionSlug === '/resources') {
                 if ($hero !== 0) {
                     $problems[] = 'The existing resource hub already has a hero.';
+                }
+            } elseif (self::isPlain($page)) {
+                if ($hero !== 0) {
+                    $problems[] = sprintf('%s: a plain page or folder shows its title and has no hero.', $key);
                 }
             } elseif ($hero !== 1 || ($page['blocks'][0]['type'] ?? '') !== 'hero') {
                 $problems[] = sprintf('%s: the first block, and only that one, must be the hero.', $key);
@@ -318,16 +367,18 @@ final class DeveloperToolsPayload
                 'key' => self::pageKey($key),
                 'pid' => $pid,
                 'match' => ['pid' => $pid, 'slug' => $page['slug'], 'sys_language_uid' => 0],
-                'set' => [
+                'set' => (isset($page['doktype']) ? ['doktype' => (int)$page['doktype']] : [])
+                    + (isset($page['fe_group']) ? ['fe_group' => (string)$page['fe_group']] : [])
+                    + [
                     'slug' => $page['slug'],
                     'hidden' => (int)($page['hidden'] ?? false),
-                    'nav_hide' => 0,
+                    'nav_hide' => (int)($page['nav_hide'] ?? false),
                     'sys_language_uid' => 0,
                     'title' => self::text($page['title']),
                     'nav_title' => self::text($page['nav_title'] ?? $page['title']),
                     'description' => self::text($page['description'] ?? ''),
                     'abstract' => self::text($page['abstract'] ?? ''),
-                    'tx_desiderio_h1_sronly' => 1,
+                    'tx_desiderio_h1_sronly' => self::isPlain($page) ? 0 : 1,
                     'layout' => ($page['layout'] ?? '') === 'reading' ? 1 : 0,
                 ],
             ];
@@ -336,7 +387,7 @@ final class DeveloperToolsPayload
         foreach ($this->pages as $page) {
             $key = (string)$page['key'];
             $previous = null;
-            foreach ($page['blocks'] as $block) {
+            foreach ($page['blocks'] ?? [] as $block) {
                 $block['_after'] = $previous;
                 $previous = (string)($block['type'] ?? '');
                 foreach ($this->blockRecords($key, $block) as $record) {
@@ -369,7 +420,7 @@ final class DeveloperToolsPayload
         $records = [];
         foreach ($this->pages as $page) {
             $pid = $pages[$page['key']];
-            foreach ($page['blocks'] as $block) {
+            foreach ($page['blocks'] ?? [] as $block) {
                 foreach ($this->blockRecords($page['key'], $block) as $record) {
                     $record['pid'] = $record['match']['pid'] = $pid;
                     $records[] = $record;
@@ -391,7 +442,7 @@ final class DeveloperToolsPayload
         $links = [];
         foreach ($this->pages as $page) {
             $pageKey = (string)$page['key'];
-            foreach ($page['blocks'] as $block) {
+            foreach ($page['blocks'] ?? [] as $block) {
                 $parent = self::elementKey($pageKey, (string)$block['id']);
                 $type = (string)$block['type'];
                 if (in_array($type, ['cards', 'steps', 'stats', 'accordion'], true) || self::isCollapsedSources($block)) {
@@ -452,7 +503,63 @@ final class DeveloperToolsPayload
             $records[] = ['table' => $table, 'uid' => (int)$keys[$parent], 'action' => 'update', 'set' => [$field => implode(',', $uids)]];
         }
 
+        foreach ($this->pages as $page) {
+            foreach ($page['blocks'] ?? [] as $block) {
+                if (($block['type'] ?? '') === 'plugin' && is_array($block['flexform'] ?? null)) {
+                    $records[] = [
+                        'table' => 'tt_content',
+                        'uid' => (int)$keys[self::elementKey((string)$page['key'], (string)$block['id'])],
+                        'action' => 'update',
+                        'set' => ['pi_flexform' => self::flexForm($block['flexform'], $keys)],
+                    ];
+                }
+            }
+        }
+
         return ['version' => 1, 'site' => 'desiderio', 'language' => 0, 'records' => $records];
+    }
+
+    /**
+     * @param array<string, array<string, mixed>> $sheets
+     * @param array<string, int|string> $keys
+     */
+    private static function flexForm(array $sheets, array $keys): string
+    {
+        $xml = '<?xml version="1.0" encoding="utf-8" standalone="yes" ?>' . "\n<T3FlexForms>\n    <data>\n";
+        foreach ($sheets as $sheet => $fields) {
+            $xml .= sprintf("        <sheet index=\"%s\">\n            <language index=\"lDEF\">\n", $sheet);
+            foreach ($fields as $field => $value) {
+                $text = preg_replace_callback(
+                    '/@page:([a-z0-9]+)/',
+                    static fn (array $match): string => (string)($keys[self::pageKey($match[1])] ?? throw new \RuntimeException('No uid for page ' . $match[1])),
+                    is_bool($value) ? (string)(int)$value : (string)$value,
+                );
+                $xml .= sprintf("                <field index=\"%s\">\n                    <value index=\"vDEF\">%s</value>\n                </field>\n", $field, htmlspecialchars((string)$text, ENT_XML1 | ENT_QUOTES));
+            }
+            $xml .= "            </language>\n        </sheet>\n";
+        }
+
+        return $xml . "    </data>\n</T3FlexForms>";
+    }
+
+    /** @param array<string, mixed> $page */
+    private static function isPlain(array $page): bool
+    {
+        return !empty($page['plain']) || (int)($page['doktype'] ?? 1) === 254;
+    }
+
+    /**
+     * The page keys a plugin block names, as record storage or in its FlexForm.
+     *
+     * @param array<string, mixed> $block
+     * @return list<string>
+     */
+    private static function pluginPages(array $block): array
+    {
+        $pages = isset($block['pages']) ? [(string)$block['pages']] : [];
+        preg_match_all('/@page:([a-z0-9]+)/', (string)json_encode($block['flexform'] ?? [], JSON_UNESCAPED_SLASHES), $matches);
+
+        return array_values(array_unique([...$pages, ...$matches[1]]));
     }
 
     /**
@@ -464,7 +571,7 @@ final class DeveloperToolsPayload
     {
         $order = [];
         foreach ($this->pages as $page) {
-            foreach ($page['blocks'] as $block) {
+            foreach ($page['blocks'] ?? [] as $block) {
                 $order[(string)$page['key']][] = self::marker((string)$page['key'], (string)$block['id']);
             }
         }
@@ -560,7 +667,7 @@ final class DeveloperToolsPayload
     private function translatable(array $page): array
     {
         $values = [$page['title'], $page['nav_title'] ?? $page['title'], $page['description'] ?? '', $page['abstract'] ?? ''];
-        foreach ($page['blocks'] as $block) {
+        foreach ($page['blocks'] ?? [] as $block) {
             foreach (['eyebrow', 'header', 'text', 'html', 'link_text', 'link2_text'] as $field) {
                 if (isset($block[$field])) {
                     $values[] = $block[$field];
@@ -756,6 +863,11 @@ final class DeveloperToolsPayload
                     // A muted band: no section seam between a step's text and its commands.
                     $set['frame_class'] = (string)$block['frame'];
                 }
+                break;
+            case 'plugin':
+                $set += ['CType' => (string)$block['ctype'], 'header' => $text('header')]
+                    + (isset($block['pages']) ? ['pages' => '@' . self::pageKey((string)$block['pages'])] : [])
+                    + (array)($block['set'] ?? []);
                 break;
             case 'callout':
                 $set += ['CType' => 'desiderio_callout', 'header' => $text('header'), 'content' => $text('html'), 'variant' => (string)($block['variant'] ?? 'info')];
