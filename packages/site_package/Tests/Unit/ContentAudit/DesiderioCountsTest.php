@@ -47,6 +47,8 @@ final class DesiderioCountsTest extends TestCase
         ['file' => 'ShowcaseSuccessStories.php', 'phrase' => 'Presets in use', 'reason' => 'how many presets one (fictional) customer uses'],
         ['file' => 'NewsDemoSeeder.php', 'phrase' => '6 Powermail demo forms', 'reason' => 'Powermail, not the Form Framework (canon powermail_forms)'],
         ['file' => 'NewsDemoSeeder.php', 'phrase' => '6 demo forms', 'reason' => 'the Powermail demo forms (canon powermail_forms)'],
+        ['file' => 'CivilizationAtlas.php', 'phrase' => '24 languages', 'reason' => 'the languages of the European Civilization Atlas, not of the lab'],
+        ['file' => 'CivilizationAtlas.php', 'phrase' => 'Languages', 'reason' => 'the Atlas in figures: its 24 languages'],
     ];
 
     /** @var array<string, int> */
