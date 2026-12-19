@@ -9,6 +9,30 @@ content editing, search, forms, APIs and governed agent workflows.
 [Poppy + Pi Durable](docs/poppy.md) ·
 [GitHub](https://github.com/dirnbauer/webconsulting-typo3-lab)
 
+## Install your own copy (DDEV installer)
+
+Run the complete lab on your computer, with every page, element and film, in
+one command. Three separate downloads:
+
+- [`install.txt`](https://typo3-lab.webconsulting.at/fileadmin/_downloads/install.txt): the installer, a Bash script (about 6 KB)
+- [`db-public.zip`](https://typo3-lab.webconsulting.at/fileadmin/_downloads/db-public.zip): the database (about 7 MB)
+- [`fileadmin-public.zip`](https://typo3-lab.webconsulting.at/fileadmin/_downloads/fileadmin-public.zip): images, films and documents (about 1.4 GB)
+
+You need DDEV 1.25.4 or newer with Docker Desktop or OrbStack, Git and about
+6 GB of free disk space. The installer fetches and checks both archives itself:
+
+```bash
+curl -fLO https://typo3-lab.webconsulting.at/fileadmin/_downloads/install.txt
+bash install.txt          # optional before: export IN2CODE_PACKAGIST_TOKEN=... for Powermail
+```
+
+After 20 to 40 minutes, sign in at `https://webconsulting-typo3-lab.ddev.site/typo3/`
+with `admin` / `Demo123*` and change that password. The copy contains **no
+credentials, tokens or personal data**: one demo administrator, no API keys or
+Vault secrets, no form entries, no hidden pages. Every installation gets its
+own encryption key. Step-by-step guide, manual install and troubleshooting:
+[Public lab copy](docs/ddev-bootstrap.md#public-lab-copy-installer-database-and-files).
+
 ## Runtime
 
 | Component | Version or policy |
@@ -30,7 +54,8 @@ native Node packages are installed for Linux rather than the host platform.
 
 ## Quick start
 
-Requirements: Docker or OrbStack, DDEV `>=1.25.4`, Git and the two demo-data
+This is the maintainer setup with the private data pair; for a public copy use
+the installer above. Requirements: Docker or OrbStack, DDEV `>=1.25.4`, Git and the two demo-data
 artifacts described in [DDEV bootstrap](docs/ddev-bootstrap.md). A full install
 needs the in2code Early Access token for Powermail and Powermail Conditions.
 Composer installs Powermail Studio at the GitHub commit in `composer.lock`.

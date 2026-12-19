@@ -24,10 +24,15 @@ trap cleanup EXIT
 
 usage() {
     cat <<'USAGE'
-Usage: Build/Scripts/sync-coolify.sh <status|deploy|publish-snapshot|publish-downloads-page|publish-poppy|push|pull> [--confirm]
+Usage: Build/Scripts/sync-coolify.sh <status|deploy|upload-snapshot|publish-snapshot|publish-downloads-page|publish-poppy|push|pull> [--confirm]
 
   status            Show the local DDEV and remote Coolify container state.
   deploy            Disabled. Retry a rolling deploy-production job in GitLab.
+  upload-snapshot --confirm
+                    Copy the sanitised snapshot built here by
+                    Build/Scripts/make-public-snapshot.sh into the site's
+                    fileadmin/_downloads and check its SHA-256 sums there.
+                    Changes no database content.
   publish-snapshot --confirm
                     Build the sanitised download snapshot from the LIVE
                     database and fileadmin and place it in the site's
@@ -35,8 +40,6 @@ Usage: Build/Scripts/sync-coolify.sh <status|deploy|publish-snapshot|publish-dow
                     inside that directory; it changes no existing content.
                     Refuses while sitepackage:addresses:anonymise --dry-run
                     reports real address records there, or is missing.
-                    The vhost serves nothing from that folder while the
-                    download offer is withdrawn.
   publish-downloads-page --confirm
                     Create or update the /downloads/ page on the live site from
                     Build/Scripts/lib/downloads-page.json. The page is a
@@ -383,15 +386,46 @@ publish_downloads_page() {
 
     ssh "${SSH_OPTIONS[@]}" "${REMOTE_HOST}" "rm -rf '${stage}'"
     echo
-    # Since 2026-12-05 the page offers a copy on request and links to no file;
-    # publish-snapshot would put a public download back, which is withdrawn.
-    echo "The page offers a copy on request; it links to no files. Do not run 'publish-snapshot' unless the download offer is back."
+    echo "The page links to the files in fileadmin/${SNAPSHOT_DIR_NAME}; publish them with upload-snapshot or publish-snapshot."
+}
+
+upload_snapshot() {
+    local source="public/fileadmin/${SNAPSHOT_DIR_NAME}"
+    local files=("${SNAPSHOT_DB_ARCHIVE}" "${SNAPSHOT_FILES_ARCHIVE}" "${SNAPSHOT_INSTALLER}" "${SNAPSHOT_README}" SHA256SUMS.txt)
+    local stage web_container dest f
+
+    for f in "${files[@]}"; do
+        [ -s "${source}/${f}" ] || { echo "missing ${source}/${f}: run Build/Scripts/make-public-snapshot.sh first" >&2; exit 1; }
+    done
+    (cd "${source}" && shasum -a 256 -c SHA256SUMS.txt) || { echo "local checksums do not match; rebuild the snapshot" >&2; exit 1; }
+
+    stage="/var/tmp/typo3-lab-upload-$(date -u +%Y%m%dT%H%M%SZ)"
+    web_container="$(remote_container web)"
+    dest="/var/www/html/public/fileadmin/${SNAPSHOT_DIR_NAME}"
+
+    ssh "${SSH_OPTIONS[@]}" "${REMOTE_HOST}" "install -d -m 0700 '${stage}'"
+    for f in "${files[@]}"; do
+        scp "${SSH_OPTIONS[@]}" "${source}/${f}" "${REMOTE_HOST}:${stage}/${f}"
+    done
+    # Each file lands under a temporary name and is renamed into place, so a
+    # visitor never downloads a half-copied archive.
+    ssh "${SSH_OPTIONS[@]}" "${REMOTE_HOST}" "set -e
+        (cd '${stage}' && sha256sum -c SHA256SUMS.txt)
+        docker exec '${web_container}' mkdir -p '${dest}'
+        for f in ${files[*]}; do
+            docker cp \"${stage}/\$f\" '${web_container}:${dest}/.'\"\$f\".part
+            docker exec '${web_container}' mv -f '${dest}/.'\"\$f\".part '${dest}/'\"\$f\"
+        done
+        docker exec '${web_container}' sh -c \"chown -R www-data:www-data '${dest}' && chmod 0644 '${dest}'/*\"
+        docker exec -w '${dest}' '${web_container}' sha256sum -c SHA256SUMS.txt
+        rm -rf '${stage}'"
+    echo "uploaded to ${dest}"
 }
 
 command="${1:-}"
 
 case "${command}" in
-    status|deploy|publish-snapshot|publish-downloads-page|publish-poppy|push|pull)
+    status|deploy|upload-snapshot|publish-snapshot|publish-downloads-page|publish-poppy|push|pull)
         if [ -z "${REMOTE_HOST}" ]; then
             echo "Set TYPO3_LAB_REMOTE_HOST to the SSH target of the production host (user@host or a ~/.ssh/config alias)." >&2
             exit 2
@@ -405,6 +439,10 @@ case "${command}" in
         ;;
     deploy)
         deploy "${2:-}"
+        ;;
+    upload-snapshot)
+        require_confirmation "$@"
+        upload_snapshot
         ;;
     publish-snapshot)
         require_confirmation "$@"

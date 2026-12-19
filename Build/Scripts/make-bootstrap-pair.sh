@@ -35,13 +35,18 @@ db="$out/dump.sql.gz"
 files="$out/.tarballs/fileadmin.tar.gz"
 revision="$(git rev-parse --short HEAD 2>/dev/null || echo unknown)"
 
+# Rendered pages fill the cache tables; they rebuild themselves after import.
+ddev typo3 cache:flush >/dev/null
 echo "exporting database  -> $db"
 ddev export-db --file="$db"
 
 echo "exporting fileadmin -> $files"
 # Archive the *contents* of fileadmin: `ddev import-files` unpacks into the
 # upload directory, so a nested fileadmin/ would land at fileadmin/fileadmin.
-tar -czf "$files" -C public/fileadmin .
+# _processed_ is rebuilt by TYPO3 on demand (a missing processed file is
+# generated again), and _downloads holds the public snapshot, a copy of all
+# of this.
+tar -czf "$files" --exclude=./_processed_ --exclude=./_downloads -C public/fileadmin .
 
 cat > "$out/.tarballs/PAIR.txt" <<EOF
 Exported $(date -u '+%Y-%m-%d %H:%M:%S UTC') from git revision $revision

@@ -24,9 +24,11 @@ final class PublicFrontendTest extends TestCase
     {
         $config = file_get_contents(dirname(__DIR__, 3) . '/docker/coolify/apache-vhost.conf');
         self::assertSame(1, preg_match('~<LocationMatch "([^"]+)">\s+Require all denied\s+</LocationMatch>~', $config, $match));
-        foreach (['/fileadmin/_downloads/archive.zip', '/fileadmin/ai-chat/file.pdf', '/fileadmin//AI-chat/'] as $path) {
+        foreach (['/fileadmin/ai-chat/file.pdf', '/fileadmin//AI-chat/'] as $path) {
             self::assertMatchesRegularExpression('~' . $match[1] . '~', $path);
         }
-        self::assertDoesNotMatchRegularExpression('~' . $match[1] . '~', '/fileadmin/user_upload/photo.jpg');
+        foreach (['/fileadmin/user_upload/photo.jpg', '/fileadmin/_downloads/db-public.zip'] as $path) {
+            self::assertDoesNotMatchRegularExpression('~' . $match[1] . '~', $path);
+        }
     }
 }
