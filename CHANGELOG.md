@@ -4,6 +4,16 @@ All notable changes to Webconsulting TYPO3 Lab are documented in this file.
 
 ## Unreleased
 
+### Repository cleanup — 2026-12-19
+
+- Removed what nothing uses any more: the `.tarballs/` README about the
+  v1.2.0 Fileadmin archive (the folder stays ignored for local exports), 14
+  unreferenced demo images in `public/fileadmin/user_upload` (Fileadmin moves
+  with `sync-coolify.sh`, so all of it is ignored now), the July demo skills in
+  `skills/` (Skillflow reads its skills from typo3-skills since 1.7), the
+  parked `.ai/mcp/mcp.json.disabled`, the completed Visual Editor 1.5/1.6 and
+  Typewright plans, and four one-off reports from October.
+
 ### Lufox, formerly Netresearch — 2026-12-19
 
 - Netresearch DTT GmbH is now Lufox Digital GmbH (`github.com/lufox-digital`).

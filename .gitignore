@@ -9,14 +9,8 @@ nbproject
 /var/*
 !/var/labels
 /vendor
+# Fileadmin is content, not code: it moves with Build/Scripts/sync-coolify.sh.
 /public/*
-# normally we would ignore the whole fileadmin folder. but for the demo we need to keep fileadmin
-!/public/fileadmin
-/public/fileadmin/*
-!/public/fileadmin/user_upload
-/public/fileadmin/user_upload/_temp_
-# Imported by sitepackage:seed-poppy from the versioned source diagrams.
-/public/fileadmin/user_upload/poppy/
 !/public/.htaccess
 node_modules/*
 apps/*/.next/
@@ -33,8 +27,7 @@ scripts/*
 !/packages/t3ops-monitoring/
 /.ddev/traefik/
 /backup-*/
-/.tarballs/*
-!/.tarballs/README.md
+/.tarballs/
 # Rotated passwords, wherever a script or a stray working directory puts them.
 be-password-*.txt
 /Build/.tarballs/
@@ -51,17 +44,6 @@ dump.sql.gz
 
 # Development links recorded by Build/Scripts/lab-link.sh (per checkout)
 /.lab-links
-
-# Generated FAL copies of the Redaktion source screenshots
-/public/fileadmin/user_upload/redaktion/
-# Imported by sitepackage:seed-netresearch-talk from Resources/Public/Images/NetresearchTalk
-/public/fileadmin/user_upload/netresearch-talk/
-# Copies the Developer tools seeder makes of the images in
-# packages/site_package/Resources/Public/Images/DeveloperTools/.
-/public/fileadmin/user_upload/developer-tools/
-/public/fileadmin/user_upload/powermail-studio/
-# Copies innesto-demo.payload.json imports from Resources/Public/Images/Innesto/
-/public/fileadmin/user_upload/innesto/
 
 # Optional private Redaktion connector: local Composer profile only
 /.composer-redaktion-dev.json

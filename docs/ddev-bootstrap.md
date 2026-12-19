@@ -10,10 +10,6 @@ physical files.
 | Database export | `dump.sql.gz` |
 | Matching Fileadmin export | `.tarballs/fileadmin.tar.gz` |
 
-The [historical v1.2.0 Fileadmin archive](https://curt.at/downloads/typo3-lab/fileadmin-v1.2.0.tar.gz)
-belongs to that old demo snapshot. It is not a replacement for the matching
-archive of the current database.
-
 ## First-time setup
 
 After cloning the repository and obtaining both artifacts:
