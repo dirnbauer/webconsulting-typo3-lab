@@ -196,7 +196,7 @@ the same in German, English, Hungarian and Chinese.
 2. Optional, for the Powermail forms: export your own in2code Early Access
    token. Without one, the installer removes Powermail before
    `composer install` (`Build/Scripts/lib/drop-powermail.php`); everything
-   else works and the forms show as unavailable.
+   else works and the forms show a short notice instead.
 
    ```bash
    export IN2CODE_PACKAGIST_TOKEN=...
@@ -212,7 +212,7 @@ the same in German, English, Hungarian and Chinese.
 4. Wait 20 to 40 minutes. The installer clones this repository from GitHub,
    gives the copy its own TYPO3 encryption key (`.ddev/config.local.yaml`),
    downloads and checks both archives, starts DDEV, installs the Composer and
-   npm packages, imports the database and the files, runs
+   npm packages, creates the search cores, imports the database and the files, runs
    `extension:setup`, rebuilds the reference index, builds the frontend and
    sets a new Install Tool password.
 5. Open `https://webconsulting-typo3-lab.ddev.site/typo3/`, sign in with
@@ -249,6 +249,7 @@ shasum -a 256 -c SHA256SUMS.txt && cd ..
 ddev start
 ddev exec php Build/Scripts/lib/drop-powermail.php   # only without an in2code token
 ddev composer install
+ddev solrctl apply                                   # `ddev start` ran before EXT:solr was installed
 ddev npm ci
 ddev import-db --file=.tarballs/db-public.zip
 ddev import-files --source=.tarballs/fileadmin-public.zip

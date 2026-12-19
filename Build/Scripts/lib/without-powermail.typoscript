@@ -1,0 +1,12 @@
+
+# Added by Build/Scripts/lib/drop-powermail.php: this copy was installed without
+# Powermail, so its form elements show a notice instead of a form.
+tt_content.powermail_pi1 >
+tt_content.powermail_pi1 = TEXT
+tt_content.powermail_pi1 {
+  value = This form is not available here: this copy of the lab was installed without Powermail.
+  lang.de = Dieses Formular ist hier nicht verfügbar: Diese Kopie des Labs wurde ohne Powermail installiert.
+  lang.hu = Ez az űrlap itt nem érhető el: a lab ezen példánya Powermail nélkül lett telepítve.
+  lang.zh = 此表单在这里不可用：此实验室副本安装时未包含 Powermail。
+  wrap = <div class="ce-fsc-powermail mx-auto max-w-3xl px-4 py-6"><p class="rounded-lg border bg-muted p-6 text-sm" role="note">|</p></div>
+}

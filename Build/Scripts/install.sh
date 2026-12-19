@@ -107,6 +107,10 @@ else
   ddev composer install --no-interaction
 fi
 
+step "Creating the search cores"
+# `ddev start` tries this too, but in a fresh clone EXT:solr is not there yet.
+ddev solrctl apply
+
 step "Installing npm packages"
 ddev npm ci
 
