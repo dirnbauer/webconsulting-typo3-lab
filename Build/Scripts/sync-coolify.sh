@@ -315,7 +315,9 @@ publish_snapshot() {
             '${SNAPSHOT_FILES_ARCHIVE}' '${SNAPSHOT_INSTALLER}' \
             '${SNAPSHOT_README}' '${SNAPSHOT_DIR_NAME}' \
             '${SNAPSHOT_PRIVATE_PATHS}' \
-            '${SNAPSHOT_ROW_FILTERS}'"
+            '${SNAPSHOT_ROW_FILTERS}' \
+            '${SNAPSHOT_SOFT_CONDITION}' \
+            '${SNAPSHOT_VISIBLE_CONDITION}'"
 
     # Check what was just published, inside the web container: no rows in a
     # table the pattern empties, no credential-shaped strings, one account, no
