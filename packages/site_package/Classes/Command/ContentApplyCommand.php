@@ -36,7 +36,9 @@ use TYPO3\CMS\Core\Utility\GeneralUtility;
  *
  * Record actions: `update` (default), `hide`, `delete` (soft delete through
  * DataHandler) and `create` (with `key`, `pid` and optional `match`, which
- * finds an existing row to update instead of creating a second one).
+ * finds an existing row to update instead of creating a second one). A `uid`
+ * on a `create` record is the uid the new row gets, if it is still free: for
+ * pages that a site configuration names by uid on every installation.
  * `"_position": n` in a `match` picks the n-th matching row in stored order
  * (the table's sortby field, then uid) instead of naming a field value: the
  * way to find collection items whose own values repeat (two "–" cells of a
@@ -104,6 +106,13 @@ final class ContentApplyCommand extends Command
      */
     private array $deferredRelations = [];
 
+    /**
+     * "table:uid" of created records that name their own uid.
+     *
+     * @var array<string, bool>
+     */
+    private array $fixedUids = [];
+
     /** @var array<string, int> */
     private array $counts = ['updated' => 0, 'created' => 0, 'hidden' => 0, 'deleted' => 0, 'unchanged' => 0, 'skipped' => 0, 'files' => 0];
 
@@ -136,7 +145,7 @@ final class ContentApplyCommand extends Command
 
         // Seeders call the same command twice in one process (create, then link).
         // Deferred work and NEW ids belong to a single DataHandler pass.
-        $this->keys = $this->deferredFiles = $this->deferredRelations = [];
+        $this->keys = $this->deferredFiles = $this->deferredRelations = $this->fixedUids = [];
         $this->counts = array_fill_keys(array_keys($this->counts), 0);
         $argument = $input->getArgument('payload');
         $path = GeneralUtility::getFileAbsFileName(is_string($argument) ? $argument : '');
@@ -187,6 +196,7 @@ final class ContentApplyCommand extends Command
         $created = [];
         if ($dataMap !== [] || $commandMap !== []) {
             $dataHandler = GeneralUtility::makeInstance(DataHandler::class);
+            $dataHandler->suggestedInsertUids = $this->fixedUids;
             $dataHandler->start($dataMap, $commandMap);
             $dataHandler->process_datamap();
             $dataHandler->process_cmdmap();
@@ -306,6 +316,12 @@ final class ContentApplyCommand extends Command
                 $pid = $record['pid'];
                 $dataMap[$table][$key] = $this->deferNewReferences($table, $key, $this->validFields($table, $set, $io))
                     + ['pid' => is_string($pid) ? $pid : (int)$this->scalar($pid)];
+                if ($uid > 0 && $this->isUidFree($table, $uid)) {
+                    $dataMap[$table][$key]['uid'] = $uid;
+                    $this->fixedUids[$table . ':' . $uid] = true;
+                } elseif ($uid > 0) {
+                    $io->warning(sprintf('%s:%d is taken; the new record gets another uid.', $table, $uid));
+                }
                 $language = (int)$this->scalar($set['sys_language_uid'] ?? 0);
                 if ($this->fields($record['files'] ?? null) !== []) {
                     $this->deferredFiles[] = ['record' => $record, 'table' => $table, 'key' => $key, 'language' => $language];
@@ -767,6 +783,17 @@ final class ContentApplyCommand extends Command
         }
 
         return true;
+    }
+
+    private function isUidFree(string $table, int $uid): bool
+    {
+        $queryBuilder = $this->connectionPool->getQueryBuilderForTable($table);
+        $queryBuilder->getRestrictions()->removeAll();
+        $queryBuilder->count('uid')->from($table)->where(
+            $queryBuilder->expr()->eq('uid', $queryBuilder->createNamedParameter($uid, Connection::PARAM_INT)),
+        );
+
+        return (int)$this->scalar($queryBuilder->executeQuery()->fetchOne()) === 0;
     }
 
     private function isDeleted(string $table, int $uid): bool

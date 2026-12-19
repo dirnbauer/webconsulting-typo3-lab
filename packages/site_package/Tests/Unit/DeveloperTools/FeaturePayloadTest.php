@@ -20,7 +20,7 @@ final class FeaturePayloadTest extends TestCase
             ['key' => 'demo', 'parent' => 'root', 'slug' => '/features/demo', 'title' => 'Demo', 'blocks' => [
                 ['id' => 'hero', 'type' => 'hero', 'header' => 'Demo'],
             ]],
-            ['key' => 'demofolder', 'parent' => 'demo', 'slug' => '/features/demo/records', 'title' => 'Records', 'doktype' => 254],
+            ['key' => 'demofolder', 'parent' => 'demo', 'slug' => '/features/demo/records', 'title' => 'Records', 'doktype' => 254, 'uid' => 77],
             ['key' => 'demolist', 'parent' => 'demo', 'slug' => '/features/demo/list', 'title' => 'List', 'plain' => true, 'fe_group' => '-2', 'blocks' => [
                 ['id' => 'list', 'type' => 'plugin', 'ctype' => 'demo_list', 'pages' => 'demofolder', 'flexform' => ['sDEF' => ['settings.detailPid' => '@page:demo', 'settings.note' => 'A & B', 'settings.on' => true]]],
             ]],
@@ -30,6 +30,8 @@ final class FeaturePayloadTest extends TestCase
         $records = array_column($section->payload(1068)['records'], null, 'key');
         self::assertSame(1068, $records['NEW_devtools_page_demo']['pid']);
         self::assertSame(254, $records['NEW_devtools_page_demofolder']['set']['doktype']);
+        self::assertSame(77, $records['NEW_devtools_page_demofolder']['uid']);
+        self::assertArrayNotHasKey('uid', $records['NEW_devtools_page_demo']);
         self::assertSame(0, $records['NEW_devtools_page_demolist']['set']['tx_desiderio_h1_sronly']);
         self::assertSame('-2', $records['NEW_devtools_page_demolist']['set']['fe_group']);
         $plugin = $records['NEW_devtools_demolist_list']['set'];

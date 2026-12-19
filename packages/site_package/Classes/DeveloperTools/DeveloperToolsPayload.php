@@ -31,7 +31,8 @@ use Webconsulting\SitePackage\Translation\TranslationMemory;
  * fields) and `flexform` (sheet => field => value). "@page:<key>" inside a
  * FlexForm value becomes the uid of that page. A page with `plain: true`
  * shows its own title and needs no hero; `doktype: 254` makes it a folder,
- * `nav_hide: true` keeps it out of the menu, `fe_group` protects it.
+ * `nav_hide: true` keeps it out of the menu, `fe_group` protects it. `uid` is
+ * the uid a new page gets, for a page the site settings name by uid.
  *
  * How a block sits: a block directly after a section heading is joined to it
  * (space_before_class "joined": no seam, the reading gap), so a heading sits
@@ -381,7 +382,7 @@ final class DeveloperToolsPayload
                     'tx_desiderio_h1_sronly' => self::isPlain($page) ? 0 : 1,
                     'layout' => ($page['layout'] ?? '') === 'reading' ? 1 : 0,
                 ],
-            ];
+            ] + (isset($page['uid']) ? ['uid' => (int)$page['uid']] : []);
         }
         // Content after every page, so a card can link a page that comes later.
         foreach ($this->pages as $page) {
