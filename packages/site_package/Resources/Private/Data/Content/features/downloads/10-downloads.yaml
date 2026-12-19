@@ -1,0 +1,259 @@
+key: downloads
+parent: root
+slug: /features/downloads
+title: &name
+  en: 'Protected downloads: files only for those who may have them'
+  de: 'Geschützte Downloads: Dateien nur für Berechtigte'
+  zh: '受保护的下载：文件仅供有权限的人使用'
+  hu: 'Védett letöltések: fájlok csak jogosultaknak'
+nav_title:
+  en: 'Protected downloads'
+  de: 'Geschützte Downloads'
+  zh: '受保护的下载'
+  hu: 'Védett letöltések'
+description: &intro
+  en: 'A login protects a page, but not the files on it: whoever knows the address of a file can open it. The extension Secure Downloads closes this gap.'
+  de: 'Ein Login schützt eine Seite, aber nicht die Dateien darauf: Wer die Adresse einer Datei kennt, kann sie öffnen. Die Extension Secure Downloads schließt diese Lücke.'
+  zh: '登录只能保护页面，不能保护页面上的文件：知道文件地址的人都能打开它。扩展 Secure Downloads 可以弥补这一漏洞。'
+  hu: 'A bejelentkezés az oldalt védi, a rajta lévő fájlokat nem: aki ismeri egy fájl címét, megnyithatja. A Secure Downloads bővítmény ezt a rést zárja be.'
+abstract: *intro
+blocks:
+  - id: intro
+    type: hero
+    eyebrow: 'Secure Downloads 14'
+    header: *name
+    text: *intro
+  - id: try
+    type: section
+    anchor: try
+    header:
+      en: 'Two pages to compare'
+      de: 'Zwei Seiten im Vergleich'
+      zh: '对比两个页面'
+      hu: 'Két oldal összehasonlítása'
+    text:
+      en: 'Copy a link from each page and open it in a private window.'
+      de: 'Kopieren Sie von jeder Seite einen Link und öffnen Sie ihn in einem privaten Fenster.'
+      zh: '从两个页面各复制一个链接，然后在无痕窗口中打开。'
+      hu: 'Másoljon ki egy-egy hivatkozást mindkét oldalról, és nyissa meg privát ablakban.'
+  - id: pages
+    type: cards
+    columns: '3'
+    items:
+      - icon: file-text
+        title: {en: 'Public download', de: 'Öffentlicher Download', zh: '公开下载', hu: 'Nyilvános letöltés'}
+        text:
+          en: '<p>An ordinary file in <code>fileadmin</code>. The link works for everybody.</p>'
+          de: '<p>Eine gewöhnliche Datei in <code>fileadmin</code>. Der Link funktioniert bei allen.</p>'
+          zh: '<p><code>fileadmin</code> 中的普通文件，任何人都能使用该链接。</p>'
+          hu: '<p>Egy közönséges fájl a <code>fileadmin</code> mappában. A hivatkozás mindenkinél működik.</p>'
+        link: '@page:downloadspublic'
+      - icon: lock
+        title: {en: 'Downloads for members', de: 'Downloads für Mitglieder', zh: '会员下载', hu: 'Letöltések tagoknak'}
+        text:
+          en: '<p>Files outside the web directory. Each link works only for the member who opened the page.</p>'
+          de: '<p>Dateien außerhalb des Webverzeichnisses. Jeder Link funktioniert nur für das Mitglied, das die Seite geöffnet hat.</p>'
+          zh: '<p>文件位于 Web 目录之外，每个链接仅对打开页面的会员本人有效。</p>'
+          hu: '<p>A fájlok a webkönyvtáron kívül vannak. Minden hivatkozás csak annál a tagnál működik, aki megnyitotta az oldalt.</p>'
+        link: '@page:downloadsmembers'
+      - icon: user
+        title: {en: 'Get a demo account', de: 'Demokonto anlegen', zh: '创建演示账户', hu: 'Demófiók létrehozása'}
+        text:
+          en: '<p>The second page needs a login. The registration takes a minute and sends no e-mail.</p>'
+          de: '<p>Die zweite Seite verlangt einen Login. Die Registrierung dauert eine Minute und verschickt keine E-Mail.</p>'
+          zh: '<p>第二个页面需要登录。注册只需一分钟，且不会发送邮件。</p>'
+          hu: '<p>A második oldalhoz be kell jelentkezni. A regisztráció egy percig tart, és nem küld e-mailt.</p>'
+        link: 't3://page?uid=@/features/members/register'
+  - id: cases
+    type: section
+    anchor: cases
+    header:
+      en: 'Three files, three audiences'
+      de: 'Drei Dateien, drei Zielgruppen'
+      zh: '三类文件，三类受众'
+      hu: 'Három fájl, három célcsoport'
+    text:
+      en: 'The editor decides twice: where the file is stored, and who sees the list.'
+      de: 'Die Redaktion entscheidet zweimal: wo die Datei liegt und wer die Liste sieht.'
+      zh: '编辑需要决定两件事：文件存放在哪里，以及谁能看到列表。'
+      hu: 'A szerkesztő kétszer dönt: hol tárolja a fájlt, és ki látja a listát.'
+  - id: cases-table
+    type: table
+    columns:
+      - {en: 'Who opens the link', de: 'Wer den Link öffnet', zh: '谁打开链接', hu: 'Ki nyitja meg a hivatkozást'}
+      - {en: 'Public file', de: 'Öffentliche Datei', zh: '公开文件', hu: 'Nyilvános fájl'}
+      - {en: 'File for members', de: 'Datei für Mitglieder', zh: '会员文件', hu: 'Tagoknak szóló fájl'}
+      - {en: 'File for the project team', de: 'Datei für das Projektteam', zh: '项目团队文件', hu: 'A projektcsapat fájlja'}
+    rows:
+      -
+        - {en: 'Visitor without login', de: 'Besuch ohne Login', zh: '未登录的访客', hu: 'Látogató bejelentkezés nélkül'}
+        - &file {en: 'Gets the file', de: 'Bekommt die Datei', zh: '可以下载', hu: 'Megkapja a fájlt'}
+        - &login {en: 'Is sent to the login', de: 'Kommt zum Login', zh: '转到登录页', hu: 'A bejelentkezéshez jut'}
+        - *login
+      -
+        - {en: 'Member, own link', de: 'Mitglied, eigener Link', zh: '会员，自己的链接', hu: 'Tag, saját hivatkozás'}
+        - *file
+        - *file
+        - {en: 'Does not see the list', de: 'Sieht die Liste nicht', zh: '看不到列表', hu: 'Nem látja a listát'}
+      -
+        - {en: 'Member of the project team', de: 'Mitglied im Projektteam', zh: '项目团队成员', hu: 'A projektcsapat tagja'}
+        - *file
+        - *file
+        - *file
+      -
+        - {en: 'Member with the link of somebody else', de: 'Mitglied mit einem fremden Link', zh: '会员，使用他人的链接', hu: 'Tag más hivatkozásával'}
+        - *file
+        - &no {en: 'Access denied', de: 'Zugriff verweigert', zh: '拒绝访问', hu: 'Hozzáférés megtagadva'}
+        - *no
+      -
+        - {en: 'Anybody with an expired link', de: 'Beliebige Person mit abgelaufenem Link', zh: '任何人，使用过期链接', hu: 'Bárki lejárt hivatkozással'}
+        - {en: 'Public links do not expire', de: 'Öffentliche Links laufen nicht ab', zh: '公开链接不会过期', hu: 'A nyilvános hivatkozás nem jár le'}
+        - &noaccess {en: 'No file', de: 'Keine Datei', zh: '无法下载', hu: 'Nincs fájl'}
+        - *noaccess
+  - id: how
+    type: section
+    anchor: how
+    header:
+      en: 'What happens on a click'
+      de: 'Was beim Klick passiert'
+      zh: '点击时发生了什么'
+      hu: 'Mi történik kattintáskor'
+  - id: how-steps
+    type: steps
+    items:
+      - title: {en: 'TYPO3 writes a signed link', de: 'TYPO3 schreibt einen signierten Link', zh: 'TYPO3 生成签名链接', hu: 'A TYPO3 aláírt hivatkozást készít'}
+        text:
+          en: '<p>The address starts with <code>/securedl/</code>. It carries the file, the member and the expiry time, signed with the key of the installation. Nobody can change it unnoticed.</p>'
+          de: '<p>Die Adresse beginnt mit <code>/securedl/</code>. Sie enthält Datei, Mitglied und Ablaufzeit und ist mit dem Schlüssel der Installation signiert. Niemand kann sie unbemerkt ändern.</p>'
+          zh: '<p>地址以 <code>/securedl/</code> 开头，包含文件、会员和到期时间，并用本系统的密钥签名，任何改动都会被发现。</p>'
+          hu: '<p>A cím <code>/securedl/</code> előtaggal kezdődik. Tartalmazza a fájlt, a tagot és a lejárati időt, a telepítés kulcsával aláírva. Észrevétlenül senki sem módosíthatja.</p>'
+      - title: {en: 'Secure Downloads checks it', de: 'Secure Downloads prüft ihn', zh: 'Secure Downloads 进行检查', hu: 'A Secure Downloads ellenőrzi'}
+        text:
+          en: '<p>The signature must be right, the link must not have expired and the logged-in member must be the one in the link.</p>'
+          de: '<p>Die Signatur muss stimmen, der Link darf nicht abgelaufen sein, und das angemeldete Mitglied muss das im Link genannte sein.</p>'
+          zh: '<p>签名必须正确，链接不能过期，且当前登录的会员必须与链接中的会员一致。</p>'
+          hu: '<p>Az aláírásnak helyesnek kell lennie, a hivatkozás nem járhatott le, és a bejelentkezett tagnak egyeznie kell a hivatkozásban szereplővel.</p>'
+      - title: {en: 'PHP sends the file', de: 'PHP liefert die Datei', zh: '由 PHP 发送文件', hu: 'A PHP küldi el a fájlt'}
+        text:
+          en: '<p>The file is stored outside the web directory. The web server has no address for it, so there is no way around the check.</p>'
+          de: '<p>Die Datei liegt außerhalb des Webverzeichnisses. Der Webserver kennt keine Adresse dafür. An der Prüfung führt deshalb kein Weg vorbei.</p>'
+          zh: '<p>文件存放在 Web 目录之外，Web 服务器上没有对应的地址，因此无法绕过检查。</p>'
+          hu: '<p>A fájl a webkönyvtáron kívül van. A webkiszolgálónál nincs címe, ezért az ellenőrzést nem lehet megkerülni.</p>'
+  - id: setup
+    type: section
+    anchor: setup
+    header:
+      en: 'Set it up'
+      de: 'Einrichten'
+      zh: '如何配置'
+      hu: 'Beállítás'
+    text:
+      en: 'One package, four settings and a file storage. The file list is a standard TYPO3 element.'
+      de: 'Ein Paket, vier Einstellungen und ein Dateispeicher. Die Dateiliste ist ein Standardelement von TYPO3.'
+      zh: '一个软件包、四项设置和一个文件存储。文件列表是 TYPO3 的标准元素。'
+      hu: 'Egy csomag, négy beállítás és egy fájltároló. A fájllista szabványos TYPO3-elem.'
+  - id: setup-steps
+    type: steps
+    items:
+      - title: {en: 'Install the extension', de: 'Extension installieren', zh: '安装扩展', hu: 'A bővítmény telepítése'}
+        text:
+          en: '<p>Run <code>composer require leuchtfeuer/secure-downloads:^14.1</code>, then <code>vendor/bin/typo3 extension:setup</code>.</p>'
+          de: '<p>Führen Sie <code>composer require leuchtfeuer/secure-downloads:^14.1</code> aus, danach <code>vendor/bin/typo3 extension:setup</code>.</p>'
+          zh: '<p>先执行 <code>composer require leuchtfeuer/secure-downloads:^14.1</code>，再执行 <code>vendor/bin/typo3 extension:setup</code>。</p>'
+          hu: '<p>Futtassa a <code>composer require leuchtfeuer/secure-downloads:^14.1</code>, majd a <code>vendor/bin/typo3 extension:setup</code> parancsot.</p>'
+      - title: {en: 'Narrow the settings', de: 'Einstellungen eingrenzen', zh: '收紧设置', hu: 'A beállítások szűkítése'}
+        text:
+          en: '<p>As installed, the extension also signs the links to all public images in <code>fileadmin</code>. The settings below leave them alone.</p>'
+          de: '<p>Ab Werk signiert die Extension auch die Links zu allen öffentlichen Bildern in <code>fileadmin</code>. Die Einstellungen unten lassen diese in Ruhe.</p>'
+          zh: '<p>默认情况下，扩展还会给 <code>fileadmin</code> 中所有公开图片的链接签名。下面的设置可避免这种情况。</p>'
+          hu: '<p>Alapállapotban a bővítmény a <code>fileadmin</code> összes nyilvános képének hivatkozását is aláírja. Az alábbi beállítások ezeket érintetlenül hagyják.</p>'
+      - title: {en: 'Create the file storage', de: 'Dateispeicher anlegen', zh: '创建文件存储', hu: 'A fájltároló létrehozása'}
+        text:
+          en: '<p>Add a file storage with the driver “Secure Downloads”. Its base path is a directory outside the web directory, for example <code>../var/member-downloads/</code>.</p>'
+          de: '<p>Legen Sie einen Dateispeicher mit dem Treiber „Secure Downloads“ an. Der Basispfad ist ein Verzeichnis außerhalb des Webverzeichnisses, zum Beispiel <code>../var/member-downloads/</code>.</p>'
+          zh: '<p>新建文件存储，驱动选择“Secure Downloads”，基础路径设为 Web 目录之外的目录，例如 <code>../var/member-downloads/</code>。</p>'
+          hu: '<p>Vegyen fel egy fájltárolót a „Secure Downloads” meghajtóval. Alapútvonala a webkönyvtáron kívüli mappa, például <code>../var/member-downloads/</code>.</p>'
+      - title: {en: 'Place the file list', de: 'Dateiliste platzieren', zh: '放置文件列表', hu: 'A fájllista elhelyezése'}
+        text:
+          en: '<p>Use the content element “File Links” and limit its access to the group that may have the files.</p>'
+          de: '<p>Verwenden Sie das Inhaltselement „Dateilinks“ und beschränken Sie den Zugriff auf die Gruppe, die die Dateien haben darf.</p>'
+          zh: '<p>使用内容元素“File Links”，并将其访问权限限制为允许获取文件的用户组。</p>'
+          hu: '<p>Használja a „File Links” tartalmi elemet, és korlátozza a hozzáférését arra a csoportra, amelyik megkaphatja a fájlokat.</p>'
+  - id: setup-code
+    type: code
+    header: {en: 'Settings', de: 'Einstellungen', zh: '设置', hu: 'Beállítások'}
+    language: PHP
+    filename: ext_localconf.php
+    code: |-
+      $GLOBALS['TYPO3_CONF_VARS']['EXTENSIONS']['secure_downloads'] = array_replace(
+          $GLOBALS['TYPO3_CONF_VARS']['EXTENSIONS']['secure_downloads'] ?? [],
+          [
+              'securedDirs' => '',
+              'enableGroupCheck' => '0',
+              'groupCheckDirs' => '',
+              'allowPublicAccess' => '0',
+          ],
+      );
+  - id: lab-code
+    type: code
+    header: {en: 'The sample files in this lab', de: 'Die Beispieldateien in diesem Lab', zh: '本实验站的示例文件', hu: 'A labor mintafájljai'}
+    language: Bash
+    code: |-
+      # File storage, four sample files, the group "Project team" and the lists
+      vendor/bin/typo3 sitepackage:seed-downloads
+  - id: limits
+    type: section
+    anchor: limits
+    header:
+      en: 'Good to know'
+      de: 'Gut zu wissen'
+      zh: '须知'
+      hu: 'Jó tudni'
+  - id: limits-items
+    type: accordion
+    items:
+      - title: {en: 'Why the group check is off', de: 'Warum die Gruppenprüfung aus ist', zh: '为什么关闭用户组检查', hu: 'Miért van kikapcsolva a csoportellenőrzés'}
+        open: true
+        text:
+          en: '<p>With the group check, a link works for everybody who shares a group with its owner. TYPO3 puts all logged-in users into one common group, so every member could use a link that was passed on. Without the check, a link belongs to one member. Who sees the list is still decided by the access settings of the element.</p>'
+          de: '<p>Mit der Gruppenprüfung funktioniert ein Link bei allen, die eine Gruppe mit der Besitzerin oder dem Besitzer teilen. TYPO3 ordnet alle Angemeldeten einer gemeinsamen Gruppe zu. Jedes Mitglied könnte also einen weitergegebenen Link benutzen. Ohne diese Prüfung gehört ein Link genau einem Mitglied. Wer die Liste sieht, regeln weiterhin die Zugriffsrechte des Elements.</p>'
+          zh: '<p>启用用户组检查后，只要与链接所有者同属一个用户组，就能使用该链接。TYPO3 会把所有已登录用户归入同一个公共组，因此任何会员都能使用被转发的链接。关闭此检查后，每个链接只属于一位会员；谁能看到列表，仍由元素的访问设置决定。</p>'
+          hu: '<p>Csoportellenőrzéssel a hivatkozás mindenkinél működik, akinek van közös csoportja a tulajdonosával. A TYPO3 minden bejelentkezett felhasználót egy közös csoportba sorol, így bármelyik tag használhatná a továbbadott hivatkozást. Az ellenőrzés nélkül egy hivatkozás egyetlen tagé. Azt, hogy ki látja a listát, továbbra is az elem hozzáférési beállításai döntik el.</p>'
+      - title: {en: 'How long a link works', de: 'Wie lange ein Link funktioniert', zh: '链接的有效期', hu: 'Meddig működik a hivatkozás'}
+        text:
+          en: '<p>As long as the page may stay in the cache, plus one hour. A cached page therefore never shows an expired link. The page properties set the cache lifetime; on the sample page it is one day. A copied link stops working after that.</p>'
+          de: '<p>So lange, wie die Seite im Cache bleiben darf, plus eine Stunde. Eine Seite aus dem Cache zeigt deshalb nie einen abgelaufenen Link. Die Cache-Lebensdauer steht in den Seiteneigenschaften, auf der Beispielseite ist es ein Tag. Danach funktioniert ein kopierter Link nicht mehr.</p>'
+          zh: '<p>等于页面允许的缓存时间再加一小时，因此缓存页面不会出现过期链接。缓存时间在页面属性中设置，示例页面为一天。超过该时间后，复制出来的链接便会失效。</p>'
+          hu: '<p>Ameddig az oldal a gyorsítótárban maradhat, plusz egy óra. A gyorsítótárazott oldalon ezért sosem jelenik meg lejárt hivatkozás. A gyorsítótár élettartama az oldal tulajdonságaiban állítható; a mintaoldalon egy nap. A kimásolt hivatkozás ezután nem működik.</p>'
+      - title: {en: 'A downloaded file is free', de: 'Eine heruntergeladene Datei ist frei', zh: '已下载的文件不再受控', hu: 'A letöltött fájl már szabad'}
+        text:
+          en: '<p>The protection ends with the download. Members can pass on a file they have saved.</p>'
+          de: '<p>Der Schutz endet mit dem Download. Eine gespeicherte Datei können Mitglieder weitergeben.</p>'
+          zh: '<p>保护在下载完成后即结束，会员可以转发已保存的文件。</p>'
+          hu: '<p>A védelem a letöltéssel véget ér. A tagok továbbadhatják a mentett fájlt.</p>'
+      - title: {en: 'Large files', de: 'Große Dateien', zh: '大文件', hu: 'Nagy fájlok'}
+        text:
+          en: '<p>PHP is busy as long as it sends a file. With nginx the extension can hand this work to the web server; with Apache it cannot.</p>'
+          de: '<p>PHP ist beschäftigt, solange es eine Datei ausliefert. Mit nginx kann die Extension diese Arbeit an den Webserver abgeben, mit Apache nicht.</p>'
+          zh: '<p>PHP 在发送文件期间会一直被占用。使用 nginx 时，扩展可以把发送工作交给 Web 服务器；使用 Apache 时则不行。</p>'
+          hu: '<p>A PHP addig foglalt, amíg a fájlt küldi. Nginx esetén a bővítmény ezt a webkiszolgálóra bízhatja, Apache esetén nem.</p>'
+  - id: thanks
+    type: highlight
+    header: {en: 'Thank you', de: 'Danke', zh: '致谢', hu: 'Köszönet'}
+    html:
+      en: '<p>Secure Downloads is developed by Leuchtfeuer Digital Marketing. Thank you for maintaining it for TYPO3 14.</p>'
+      de: '<p>Secure Downloads entwickelt Leuchtfeuer Digital Marketing. Danke, dass Sie die Extension für TYPO3 14 pflegen.</p>'
+      zh: '<p>Secure Downloads 由 Leuchtfeuer Digital Marketing 开发。感谢他们为 TYPO3 14 持续维护该扩展。</p>'
+      hu: '<p>A Secure Downloads fejlesztője a Leuchtfeuer Digital Marketing. Köszönjük, hogy TYPO3 14-hez is karbantartják.</p>'
+  - id: sources
+    type: sources
+    items:
+      - title: 'Secure Downloads · Source code and README'
+        url: 'https://github.com/Leuchtfeuer/typo3-secure-downloads'
+        read: '2026-12-20'
+      - title: 'Secure Downloads · TYPO3 Extension Repository'
+        url: 'https://extensions.typo3.org/extension/secure_downloads'
+        read: '2026-12-20'
+      - title: 'TYPO3 · File abstraction layer'
+        url: 'https://docs.typo3.org/m/typo3/reference-coreapi/main/en-us/ApiOverview/Fal/Index.html'
+        read: '2026-12-20'

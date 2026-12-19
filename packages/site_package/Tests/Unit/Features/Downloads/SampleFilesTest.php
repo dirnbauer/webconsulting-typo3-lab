@@ -1,0 +1,28 @@
+<?php
+
+declare(strict_types=1);
+
+namespace Webconsulting\SitePackage\Tests\Unit\Features\Downloads;
+
+use PHPUnit\Framework\Attributes\Test;
+use PHPUnit\Framework\TestCase;
+use Webconsulting\SitePackage\Features\Downloads\SampleFiles;
+
+final class SampleFilesTest extends TestCase
+{
+    #[Test]
+    public function everyAudienceHasFilesWithTextsInFourLanguages(): void
+    {
+        $files = SampleFiles::all();
+
+        self::assertEqualsCanonicalizing(['public', 'members', 'team'], array_values(array_unique(array_column($files, 'folder'))));
+        self::assertCount(count($files), array_unique(array_column($files, 'file')));
+        foreach ($files as $file) {
+            self::assertSame(['en', 'de', 'zh', 'hu'], array_keys($file['title']));
+            self::assertCount(4, array_unique($file['description']));
+            if (str_ends_with($file['file'], '.pdf')) {
+                self::assertStringStartsWith('%PDF-', (string)file_get_contents($file['path'], length: 5));
+            }
+        }
+    }
+}

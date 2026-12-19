@@ -1,0 +1,39 @@
+<?php
+
+// Analysis-only contracts for the demo mode of the member area (DemoListener).
+namespace In2code\Femanager\Domain\Model;
+
+class User extends \TYPO3\CMS\Extbase\DomainObject\AbstractEntity
+{
+    public function getUsername(): string {}
+    public function getEmail(): string {}
+    public function setEmail(string $email): void {}
+}
+
+namespace In2code\Femanager\Event;
+
+use In2code\Femanager\Domain\Model\User;
+use Symfony\Component\Mime\Email;
+
+final class BeforeUserCreateEvent
+{
+    public function getUser(): ?User {}
+}
+
+final class BeforeUpdateUserEvent
+{
+    public function getUser(): ?User {}
+}
+
+final class BeforeUserConfirmEvent
+{
+    public function getUser(): ?User {}
+}
+
+final class BeforeMailSendEvent
+{
+    public function getEmail(): Email {}
+
+    /** @return array<string, mixed> */
+    public function getVariables(): array {}
+}

@@ -52,14 +52,17 @@ $GLOBALS['TYPO3_CONF_VARS']['GFX']['imageFileConversionFormats'] = [
 ];
 
 // Secure Downloads protects typo3temp and the whole of fileadmin by default,
-// which would turn every public image and film into an expiring link. Only the
-// member folder is protected; the group check follows the page it is linked on.
+// which would turn every public image and film into an expiring link. No public
+// folder is protected here: the member files are in a storage outside the
+// document root (sitepackage:seed-downloads), where no web address reaches them.
+// The group check stays off, because it binds a link to the visitor for whom
+// the page was cached, and the next member would be refused.
 $GLOBALS['TYPO3_CONF_VARS']['EXTENSIONS']['secure_downloads'] = array_replace(
     $GLOBALS['TYPO3_CONF_VARS']['EXTENSIONS']['secure_downloads'] ?? [],
     [
-        'securedDirs' => 'fileadmin/member_downloads',
-        'groupCheckDirs' => 'fileadmin/member_downloads',
-        'enableGroupCheck' => '1',
+        'securedDirs' => '',
+        'groupCheckDirs' => '',
+        'enableGroupCheck' => '0',
         'allowPublicAccess' => '0',
     ],
 );
@@ -85,7 +88,7 @@ $GLOBALS['TYPO3_CONF_VARS']['EXTENSIONS']['staticfilecache']['useFallbackMiddlew
 // German keeps the official language pack for every standard key.
 // The WorkOS templates address their labels by domain (workos_auth.messages),
 // so the override is registered under the file and the domain name.
-foreach (['de' => ['blog', 'news'], 'zh' => ['blog', 'news', 'powermail', 'workos_auth', 'friendlycaptcha_official', 'form', 'felogin'], 'hu' => ['blog', 'news', 'powermail', 'workos_auth', 'friendlycaptcha_official', 'form', 'felogin']] as $siteLabelLanguage => $siteLabelExtensions) {
+foreach (['de' => ['blog', 'news', 'femanager'], 'zh' => ['blog', 'news', 'powermail', 'workos_auth', 'friendlycaptcha_official', 'form', 'felogin', 'femanager'], 'hu' => ['blog', 'news', 'powermail', 'workos_auth', 'friendlycaptcha_official', 'form', 'felogin', 'femanager']] as $siteLabelLanguage => $siteLabelExtensions) {
     foreach ($siteLabelExtensions as $siteLabelExtension) {
         $siteLabelOverride = 'EXT:site_package/Resources/Private/Language/Overrides/' . $siteLabelLanguage . '.' . $siteLabelExtension . '.xlf';
         $GLOBALS['TYPO3_CONF_VARS']['LANG']['resourceOverrides'][$siteLabelLanguage]['EXT:' . $siteLabelExtension . '/Resources/Private/Language/locallang.xlf'][] = $siteLabelOverride;

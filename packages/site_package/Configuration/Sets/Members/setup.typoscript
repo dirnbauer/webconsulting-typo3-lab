@@ -1,0 +1,9 @@
+# The public demo: anybody can register here. This set is the switch for
+# Classes/Features/Members, which replaces e-mail addresses and keeps the
+# mails. Without the set femanager works as installed.
+plugin.tx_femanager {
+  view.partialRootPaths.300 = EXT:site_package/Resources/Private/Extensions/Femanager/Partials/
+
+  # No picture of a visitor ends up on a public address.
+  settings.misc.uploadFolder =
+}

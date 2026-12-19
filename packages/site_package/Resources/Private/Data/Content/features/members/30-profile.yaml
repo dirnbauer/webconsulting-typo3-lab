@@ -1,0 +1,23 @@
+key: membersprofile
+parent: members
+slug: /features/members/profile
+plain: true
+title:
+  en: 'Your profile'
+  de: 'Ihr Profil'
+  zh: '您的个人资料'
+  hu: 'Az Ön profilja'
+nav_title:
+  en: 'Profile'
+  de: 'Profil'
+  zh: '个人资料'
+  hu: 'Profil'
+description:
+  en: 'Change your details and your password, or delete your account.'
+  de: 'Ändern Sie Ihre Angaben und Ihr Passwort oder löschen Sie Ihr Konto.'
+  zh: '修改您的资料和密码，或删除您的账户。'
+  hu: 'Módosítsa adatait és jelszavát, vagy törölje a fiókját.'
+blocks:
+  - id: form
+    type: plugin
+    ctype: femanager_edit

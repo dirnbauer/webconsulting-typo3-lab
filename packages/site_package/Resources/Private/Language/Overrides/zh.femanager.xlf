@@ -1,0 +1,545 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xliff version="2.0" xmlns="urn:oasis:names:tc:xliff:document:2.0" srcLang="en" trgLang="zh">
+  <file id="femanager">
+    <unit id="tx_femanager_domain_model_user.username">
+      <segment state="final">
+        <source>Username</source>
+        <target>用户名</target>
+      </segment>
+    </unit>
+    <unit id="tx_femanager_domain_model_user.password">
+      <segment state="final">
+        <source>Password</source>
+        <target>密码</target>
+      </segment>
+    </unit>
+    <unit id="tx_femanager_domain_model_user.password_repeat">
+      <segment state="final">
+        <source>Repeat Password</source>
+        <target>再次输入密码</target>
+      </segment>
+    </unit>
+    <unit id="tx_femanager_domain_model_user.usergroup">
+      <segment state="final">
+        <source>Usergroup</source>
+        <target>用户组</target>
+      </segment>
+    </unit>
+    <unit id="tx_femanager_domain_model_user.name">
+      <segment state="final">
+        <source>Full Name</source>
+        <target>姓名</target>
+      </segment>
+    </unit>
+    <unit id="tx_femanager_domain_model_user.firstName">
+      <segment state="final">
+        <source>Firstname</source>
+        <target>名字</target>
+      </segment>
+    </unit>
+    <unit id="tx_femanager_domain_model_user.middleName">
+      <segment state="final">
+        <source>Middlename</source>
+        <target>中间名</target>
+      </segment>
+    </unit>
+    <unit id="tx_femanager_domain_model_user.lastName">
+      <segment state="final">
+        <source>Lastname</source>
+        <target>姓氏</target>
+      </segment>
+    </unit>
+    <unit id="tx_femanager_domain_model_user.dateOfBirth">
+      <segment state="final">
+        <source>Birthdate</source>
+        <target>出生日期</target>
+      </segment>
+    </unit>
+    <unit id="tx_femanager_domain_model_user.gender">
+      <segment state="final">
+        <source>Gender</source>
+        <target>性别</target>
+      </segment>
+    </unit>
+    <unit id="tx_femanager_domain_model_user.gender.item0">
+      <segment state="final">
+        <source>Male</source>
+        <target>男</target>
+      </segment>
+    </unit>
+    <unit id="tx_femanager_domain_model_user.gender.item1">
+      <segment state="final">
+        <source>Female</source>
+        <target>女</target>
+      </segment>
+    </unit>
+    <unit id="tx_femanager_domain_model_user.gender.item2">
+      <segment state="final">
+        <source>Diverse</source>
+        <target>其他</target>
+      </segment>
+    </unit>
+    <unit id="tx_femanager_domain_model_user.address">
+      <segment state="final">
+        <source>Address</source>
+        <target>街道和门牌号</target>
+      </segment>
+    </unit>
+    <unit id="tx_femanager_domain_model_user.telephone">
+      <segment state="final">
+        <source>Telephone</source>
+        <target>电话</target>
+      </segment>
+    </unit>
+    <unit id="tx_femanager_domain_model_user.fax">
+      <segment state="final">
+        <source>Fax</source>
+        <target>传真</target>
+      </segment>
+    </unit>
+    <unit id="tx_femanager_domain_model_user.email">
+      <segment state="final">
+        <source>Email</source>
+        <target>电子邮箱</target>
+      </segment>
+    </unit>
+    <unit id="tx_femanager_domain_model_user.title">
+      <segment state="final">
+        <source>Title</source>
+        <target>头衔</target>
+      </segment>
+    </unit>
+    <unit id="tx_femanager_domain_model_user.zip">
+      <segment state="final">
+        <source>ZIP</source>
+        <target>邮政编码</target>
+      </segment>
+    </unit>
+    <unit id="tx_femanager_domain_model_user.city">
+      <segment state="final">
+        <source>City</source>
+        <target>城市</target>
+      </segment>
+    </unit>
+    <unit id="tx_femanager_domain_model_user.country">
+      <segment state="final">
+        <source>Country</source>
+        <target>国家或地区</target>
+      </segment>
+    </unit>
+    <unit id="tx_femanager_domain_model_user.www">
+      <segment state="final">
+        <source>Website</source>
+        <target>网站</target>
+      </segment>
+    </unit>
+    <unit id="tx_femanager_domain_model_user.company">
+      <segment state="final">
+        <source>Company</source>
+        <target>公司</target>
+      </segment>
+    </unit>
+    <unit id="tx_femanager_domain_model_user.image">
+      <segment state="final">
+        <source>Image</source>
+        <target>图片</target>
+      </segment>
+    </unit>
+    <unit id="tx_femanager_domain_model_user.terms">
+      <segment state="final">
+        <source>I accept the terms and conditions</source>
+        <target>我接受使用条款。</target>
+      </segment>
+    </unit>
+    <unit id="tx_femanager_domain_model_log.state.104">
+      <segment state="final">
+        <source>Registration refused by user</source>
+        <target>注册已删除。</target>
+      </segment>
+    </unit>
+    <unit id="tx_femanager_domain_model_log.state.105">
+      <segment state="final">
+        <source>Registration refused by admin</source>
+        <target>注册已被拒绝。</target>
+      </segment>
+    </unit>
+    <unit id="tx_femanager_domain_model_log.state.201">
+      <segment state="final">
+        <source>Profile updated</source>
+        <target>您的资料已保存。</target>
+      </segment>
+    </unit>
+    <unit id="tx_femanager_domain_model_log.state.203">
+      <segment state="final">
+        <source>Profile update refused by admin</source>
+        <target>更改已被拒绝。</target>
+      </segment>
+    </unit>
+    <unit id="tx_femanager_domain_model_log.state.205">
+      <segment state="final">
+        <source>Profile update security failure</source>
+        <target>请求与您的登录信息不符。请刷新页面后重试。</target>
+      </segment>
+    </unit>
+    <unit id="tx_femanager_domain_model_log.state.206">
+      <segment state="final">
+        <source>Image deleted</source>
+        <target>图片已删除。</target>
+      </segment>
+    </unit>
+    <unit id="tx_femanager_domain_model_log.state.208">
+      <segment state="final">
+        <source>Profile update not authorized</source>
+        <target>您无权进行此更改。</target>
+      </segment>
+    </unit>
+    <unit id="tx_femanager_domain_model_log.state.301">
+      <segment state="final">
+        <source>Profile deleted</source>
+        <target>您的账户已删除。</target>
+      </segment>
+    </unit>
+    <unit id="error_not_authorized">
+      <segment state="final">
+        <source>You are not authorized for this action</source>
+        <target>此链接无效或已被使用。</target>
+      </segment>
+    </unit>
+    <unit id="validationError">
+      <segment state="final">
+        <source>Error</source>
+        <target>错误</target>
+      </segment>
+    </unit>
+    <unit id="emailCreateAdminConfirmationSubject">
+      <segment state="final">
+        <source>Please confirm a new registration</source>
+        <target>请审批新的注册</target>
+      </segment>
+    </unit>
+    <unit id="emailCreateAdminConfirmationSalutation">
+      <segment state="final">
+        <source>Dear Admin,</source>
+        <target>您好：</target>
+      </segment>
+    </unit>
+    <unit id="emailCreateAdminConfirmationUserProperties">
+      <segment state="final">
+        <source>User properties:</source>
+        <target>账户信息：</target>
+      </segment>
+    </unit>
+    <unit id="emailCreateAdminConfirmationText1">
+      <segment state="final">
+        <source>Please confirm registration of %s by clicking the following link:</source>
+        <target>点击以下链接批准 %s 的注册：</target>
+      </segment>
+    </unit>
+    <unit id="emailCreateAdminConfirmationLinkConfirm">
+      <segment state="final">
+        <source>Confirm registration</source>
+        <target>批准注册</target>
+      </segment>
+    </unit>
+    <unit id="emailCreateAdminConfirmationText2">
+      <segment state="final">
+        <source>If you want to delete the registration, click this link:</source>
+        <target>点击以下链接拒绝该注册：</target>
+      </segment>
+    </unit>
+    <unit id="emailCreateAdminConfirmationLinkConfirmRefused">
+      <segment state="final">
+        <source>Delete profile</source>
+        <target>拒绝注册</target>
+      </segment>
+    </unit>
+    <unit id="emailCreateAdminConfirmationText3">
+      <segment state="final">
+        <source>If you want to delete the registration, without sending an email to the user, click this link:</source>
+        <target>点击以下链接拒绝该注册，且不通知对方：</target>
+      </segment>
+    </unit>
+    <unit id="emailCreateAdminConfirmationLinkConfirmRefusedSilent">
+      <segment state="final">
+        <source>Silently delete profile</source>
+        <target>拒绝且不通知</target>
+      </segment>
+    </unit>
+    <unit id="emailCreateNotifySubject">
+      <segment state="final">
+        <source>New profile registration</source>
+        <target>新的注册</target>
+      </segment>
+    </unit>
+    <unit id="emailCreateNotifySalutation">
+      <segment state="final">
+        <source>Dear Admin,</source>
+        <target>您好：</target>
+      </segment>
+    </unit>
+    <unit id="emailCreateNotifyText1">
+      <segment state="final">
+        <source>Profile creation - User %s</source>
+        <target>新账户：%s</target>
+      </segment>
+    </unit>
+    <unit id="emailCreateNotifyUserProperties">
+      <segment state="final">
+        <source>Profile properties:</source>
+        <target>账户信息：</target>
+      </segment>
+    </unit>
+    <unit id="emailUpdateNotifySubject">
+      <segment state="final">
+        <source>Profile update</source>
+        <target>个人资料已更改</target>
+      </segment>
+    </unit>
+    <unit id="emailUpdateNotifySalutation">
+      <segment state="final">
+        <source>Dear Admin,</source>
+        <target>您好：</target>
+      </segment>
+    </unit>
+    <unit id="emailUpdateNotifyText1">
+      <segment state="final">
+        <source>Profile change by user %s</source>
+        <target>%s 更改了个人资料。</target>
+      </segment>
+    </unit>
+    <unit id="emailUpdateNotifyField">
+      <segment state="final">
+        <source>Fieldname</source>
+        <target>字段</target>
+      </segment>
+    </unit>
+    <unit id="emailUpdateNotifyOld">
+      <segment state="final">
+        <source>Old value</source>
+        <target>原值</target>
+      </segment>
+    </unit>
+    <unit id="emailUpdateNotifyNew">
+      <segment state="final">
+        <source>New value</source>
+        <target>新值</target>
+      </segment>
+    </unit>
+    <unit id="emailUpdateRequestSubject">
+      <segment state="final">
+        <source>New profile change request</source>
+        <target>请审批个人资料更改</target>
+      </segment>
+    </unit>
+    <unit id="emailUpdateRequestSalutation">
+      <segment state="final">
+        <source>Dear Admin,</source>
+        <target>您好：</target>
+      </segment>
+    </unit>
+    <unit id="emailUpdateRequestText1">
+      <segment state="final">
+        <source>Profile change request from %s</source>
+        <target>%s 希望更改个人资料。</target>
+      </segment>
+    </unit>
+    <unit id="emailUpdateRequestText2">
+      <segment state="final">
+        <source>All changes:</source>
+        <target>所有更改：</target>
+      </segment>
+    </unit>
+    <unit id="emailUpdateRequestField">
+      <segment state="final">
+        <source>Fieldname</source>
+        <target>字段</target>
+      </segment>
+    </unit>
+    <unit id="emailUpdateRequestOld">
+      <segment state="final">
+        <source>Old value</source>
+        <target>原值</target>
+      </segment>
+    </unit>
+    <unit id="emailUpdateRequestNew">
+      <segment state="final">
+        <source>New value</source>
+        <target>新值</target>
+      </segment>
+    </unit>
+    <unit id="emailUpdateRequestLinkConfirm">
+      <segment state="final">
+        <source>Confirm changes</source>
+        <target>批准更改</target>
+      </segment>
+    </unit>
+    <unit id="emailUpdateRequestLinkRefuse">
+      <segment state="final">
+        <source>Refuse changes and notify user</source>
+        <target>拒绝更改并通知对方</target>
+      </segment>
+    </unit>
+    <unit id="emailUpdateRequestLinkSiltentRefuse">
+      <segment state="final">
+        <source>Refuse changes and do not notify user</source>
+        <target>拒绝更改且不通知</target>
+      </segment>
+    </unit>
+    <unit id="emailUpdateRequestRefusedSubject">
+      <segment state="final">
+        <source>Your update request was refused</source>
+        <target>您的资料更改已被拒绝</target>
+      </segment>
+    </unit>
+    <unit id="emailUpdateRequestRefusedSalutation">
+      <segment state="final">
+        <source>Dear</source>
+        <target>您好，</target>
+      </segment>
+    </unit>
+    <unit id="emailUpdateRequestRefusedText1">
+      <segment state="final">
+        <source>Thank you for your update request. We're sorry to tell you, that we had to refuse your request.</source>
+        <target>我们无法接受您的更改。</target>
+      </segment>
+    </unit>
+    <unit id="emailUpdateRequestRefusedText2">
+      <segment state="final">
+        <source>Please contact %s for further information.</source>
+        <target>如有疑问，请联系 %s。</target>
+      </segment>
+    </unit>
+    <unit id="emailUpdateRequestRefusedSignature">
+      <segment state="final">
+        <source>Your website team.</source>
+        <target>网站团队</target>
+      </segment>
+    </unit>
+    <unit id="create">
+      <segment state="final">
+        <source>Profile successfully created</source>
+        <target>您的账户已激活，现在可以登录。</target>
+      </segment>
+    </unit>
+    <unit id="createRequestWaitingForUserConfirm">
+      <segment state="final">
+        <source>Thank you for your request. Please check your mail account to confirm the profile.</source>
+        <target>感谢您的注册。请点击邮件中的链接确认您的账户。</target>
+      </segment>
+    </unit>
+    <unit id="createRequestWaitingForAdminConfirm">
+      <segment state="final">
+        <source>Thank you for your registration. Your profile will be available as soon as the admin confirms your request.</source>
+        <target>感谢您的注册。账户获得批准后，您即可登录。</target>
+      </segment>
+    </unit>
+    <unit id="resendConfirmationMailSend">
+      <segment state="final">
+        <source>If your registration is still awaiting confirmation, a confirmation email has been sent to this address. Please check your inbox.</source>
+        <target>如果该邮箱的注册仍待确认，我们已重新发送确认邮件。</target>
+      </segment>
+    </unit>
+    <unit id="resendConfirmationMailFail">
+      <segment state="final">
+        <source>We received no valid mail.</source>
+        <target>请输入有效的电子邮箱。</target>
+      </segment>
+    </unit>
+    <unit id="ratelimiter_too_many_attempts">
+      <segment state="final">
+        <source>Too many attempts from this IP address. Try again later.</source>
+        <target>您的 IP 地址尝试次数过多，请稍后再试。</target>
+      </segment>
+    </unit>
+    <unit id="createFailedProfile">
+      <segment state="final">
+        <source>Profile creation failed</source>
+        <target>无法创建账户。</target>
+      </segment>
+    </unit>
+    <unit id="userAlreadyConfirmed">
+      <segment state="final">
+        <source>Profile is already confirmed</source>
+        <target>此账户已确认。</target>
+      </segment>
+    </unit>
+    <unit id="confirmationLinkExpired">
+      <segment state="final">
+        <source>This confirmation link has expired. Please request a new one.</source>
+        <target>此确认链接已过期，请重新申请。</target>
+      </segment>
+    </unit>
+    <unit id="confirmationLinkExpiredUpdate">
+      <segment state="final">
+        <source>This confirmation link has expired. The profile change was not applied, please submit it again.</source>
+        <target>此链接已过期，更改未生效。请重新提交。</target>
+      </segment>
+    </unit>
+    <unit id="missingUserInDatabase">
+      <segment state="final">
+        <source>No Profile found in database. Maybe it was deleted before.</source>
+        <target>此账户已不存在。</target>
+      </segment>
+    </unit>
+    <unit id="createProfileDeleted">
+      <segment state="final">
+        <source>Profile successfully deleted</source>
+        <target>注册已删除。</target>
+      </segment>
+    </unit>
+    <unit id="update">
+      <segment state="final">
+        <source>Profile successfully changed</source>
+        <target>您的更改已保存。</target>
+      </segment>
+    </unit>
+    <unit id="noChanges">
+      <segment state="final">
+        <source>No changes detected, nothing to update</source>
+        <target>您没有进行任何更改。</target>
+      </segment>
+    </unit>
+    <unit id="updateRequest">
+      <segment state="final">
+        <source>Your change request was transmitted to the administrator. After a confirmation, your profile will be up-to-date.</source>
+        <target>您的更改正在等待审批，批准后将显示在您的资料中。</target>
+      </segment>
+    </unit>
+    <unit id="updateProfile">
+      <segment state="final">
+        <source>Profile successfully updated</source>
+        <target>更改已生效。</target>
+      </segment>
+    </unit>
+    <unit id="updateFailedProfile">
+      <segment state="final">
+        <source>Profile update failed</source>
+        <target>无法更改个人资料。</target>
+      </segment>
+    </unit>
+    <unit id="login">
+      <segment state="final">
+        <source>You're successfully logged in now</source>
+        <target>您已登录。</target>
+      </segment>
+    </unit>
+    <unit id="notLoggedIn">
+      <segment state="final">
+        <source>Please log in before</source>
+        <target>请先登录。</target>
+      </segment>
+    </unit>
+    <unit id="empty">
+      <segment state="final">
+        <source>empty</source>
+        <target>空</target>
+      </segment>
+    </unit>
+    <unit id="pleaseChoose">
+      <segment state="final">
+        <source>Please choose ...</source>
+        <target>请选择</target>
+      </segment>
+    </unit>
+  </file>
+</xliff>

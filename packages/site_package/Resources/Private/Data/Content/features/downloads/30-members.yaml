@@ -1,0 +1,48 @@
+key: downloadsmembers
+parent: downloads
+slug: /features/downloads/members
+plain: true
+fe_group: '-2'
+title: &name
+  en: 'Downloads for members'
+  de: 'Downloads für Mitglieder'
+  zh: '会员下载'
+  hu: 'Letöltések tagoknak'
+nav_title: *name
+description:
+  en: 'Only logged-in members see this page. Its links work only for the member who opened it.'
+  de: 'Diese Seite sehen nur angemeldete Mitglieder. Ihre Links funktionieren nur für das Mitglied, das sie geöffnet hat.'
+  zh: '只有登录的会员才能看到此页面，其中的链接仅对打开页面的会员本人有效。'
+  hu: 'Ezt az oldalt csak a bejelentkezett tagok látják. Hivatkozásai csak annál a tagnál működnek, aki megnyitotta.'
+blocks:
+  - id: members
+    type: plugin
+    ctype: uploads
+    header:
+      en: 'For all members'
+      de: 'Für alle Mitglieder'
+      zh: '面向所有会员'
+      hu: 'Minden tagnak'
+    set: {filelink_size: 1, uploads_description: 1, uploads_type: 1}
+  - id: team
+    type: plugin
+    ctype: uploads
+    header:
+      en: 'For the project team'
+      de: 'Für das Projektteam'
+      zh: '面向项目团队'
+      hu: 'A projektcsapatnak'
+    set: {filelink_size: 1, uploads_description: 1, uploads_type: 1}
+  - id: groups
+    type: callout
+    variant: info
+    header:
+      en: 'One more list for one group'
+      de: 'Eine weitere Liste für eine Gruppe'
+      zh: '另一个仅供特定用户组的列表'
+      hu: 'Még egy lista egyetlen csoportnak'
+    html:
+      en: '<p>Members of the group “Project team” see a second list on this page. Demo accounts do not belong to that group.</p>'
+      de: '<p>Mitglieder der Gruppe „Project team“ sehen auf dieser Seite eine zweite Liste. Demokonten gehören nicht zu dieser Gruppe.</p>'
+      zh: '<p>“Project team”用户组的成员会在此页面看到第二个列表。演示账户不属于该用户组。</p>'
+      hu: '<p>A „Project team” csoport tagjai egy második listát is látnak ezen az oldalon. A demófiókok nem tartoznak ebbe a csoportba.</p>'

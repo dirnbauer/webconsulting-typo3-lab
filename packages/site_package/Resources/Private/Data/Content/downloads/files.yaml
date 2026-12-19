@@ -1,0 +1,52 @@
+# The sample files of /features/downloads, from downloads/files/.
+# "public" goes to fileadmin, "members" and "team" to the protected storage.
+# The folder name is also the part of the page that lists the files.
+files:
+  - folder: public
+    file: member-area-guide.pdf
+    title:
+      en: 'Guide to the member area'
+      de: 'Leitfaden für den Mitgliederbereich'
+      zh: '会员区指南'
+      hu: 'Útmutató a tagi területhez'
+    description:
+      en: 'Four steps from the registration to the download. One page per language.'
+      de: 'Vier Schritte von der Registrierung bis zum Download. Eine Seite pro Sprache.'
+      zh: '从注册到下载的四个步骤，每种语言一页。'
+      hu: 'Négy lépés a regisztrációtól a letöltésig. Nyelvenként egy oldal.'
+  - folder: members
+    file: profile-checklist.pdf
+    title:
+      en: 'Checklist for a complete profile'
+      de: 'Checkliste für ein vollständiges Profil'
+      zh: '完整个人资料检查清单'
+      hu: 'Ellenőrzőlista a teljes profilhoz'
+    description:
+      en: 'Six points to check before others look you up. One page per language.'
+      de: 'Sechs Punkte, die Sie prüfen sollten, bevor andere Sie suchen. Eine Seite pro Sprache.'
+      zh: '其他人查找您之前需要检查的六项，每种语言一页。'
+      hu: 'Hat pont, amelyet érdemes átnézni, mielőtt mások keresik. Nyelvenként egy oldal.'
+  - folder: members
+    file: about-your-links.txt
+    title:
+      en: 'About your download links'
+      de: 'Über Ihre Download-Links'
+      zh: '关于您的下载链接'
+      hu: 'A letöltési hivatkozásairól'
+    description:
+      en: 'Why a link stops working after a while.'
+      de: 'Warum ein Link nach einiger Zeit nicht mehr funktioniert.'
+      zh: '为什么链接过一段时间会失效。'
+      hu: 'Miért nem működik egy idő után a hivatkozás.'
+  - folder: team
+    file: project-plan.pdf
+    title:
+      en: 'Sample project plan: website relaunch'
+      de: 'Beispiel-Projektplan: Relaunch einer Website'
+      zh: '示例项目计划：网站改版'
+      hu: 'Minta projektterv: webhely megújítása'
+    description:
+      en: 'Twelve weeks from the goals to the launch. One page per language.'
+      de: 'Zwölf Wochen von den Zielen bis zum Start. Eine Seite pro Sprache.'
+      zh: '从确定目标到上线的十二周安排，每种语言一页。'
+      hu: 'Tizenkét hét a céloktól az indulásig. Nyelvenként egy oldal.'

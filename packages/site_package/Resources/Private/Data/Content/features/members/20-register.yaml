@@ -1,0 +1,37 @@
+key: membersregister
+parent: members
+slug: /features/members/register
+plain: true
+title:
+  en: 'Register as a member'
+  de: 'Als Mitglied registrieren'
+  zh: '注册会员'
+  hu: 'Regisztráció tagként'
+nav_title:
+  en: 'Register'
+  de: 'Registrieren'
+  zh: '注册'
+  hu: 'Regisztráció'
+description:
+  en: 'Create a demo account, confirm it and log in to the member area.'
+  de: 'Legen Sie ein Demokonto an, bestätigen Sie es und melden Sie sich im Mitgliederbereich an.'
+  zh: '创建演示账户，确认后即可登录会员区。'
+  hu: 'Hozzon létre egy demófiókot, erősítse meg, és jelentkezzen be a tagi területre.'
+blocks:
+  - id: rules
+    type: callout
+    variant: info
+    header:
+      en: 'This is a demo'
+      de: 'Das ist eine Demo'
+      zh: '这是演示'
+      hu: 'Ez egy demó'
+    html:
+      en: '<p>Please do not use your real name or a password you use elsewhere. The demo sends no e-mails: you read the confirmation e-mail on the next page. Whatever address you enter, it is stored as your username with the ending @example.org.</p>'
+      de: '<p>Bitte verwenden Sie weder Ihren echten Namen noch ein Passwort, das Sie anderswo nutzen. Die Demo verschickt keine E-Mails: Die Bestätigungsmail lesen Sie auf der nächsten Seite. Welche Adresse Sie auch eingeben, gespeichert wird Ihr Benutzername mit der Endung @example.org.</p>'
+      zh: '<p>请不要使用您的真实姓名或在其他地方使用的密码。本演示不会发送邮件：您将在下一页直接看到确认邮件。无论您输入什么邮箱，系统都会将其保存为“用户名@example.org”。</p>'
+      hu: '<p>Kérjük, ne a valódi nevét és ne máshol is használt jelszavát adja meg. A demó nem küld e-mailt: a megerősítő levelet a következő oldalon olvashatja el. Bármilyen címet ad meg, a rendszer a felhasználónevét tárolja @example.org végződéssel.</p>'
+  - id: form
+    type: plugin
+    ctype: femanager_registration
+    space: joined

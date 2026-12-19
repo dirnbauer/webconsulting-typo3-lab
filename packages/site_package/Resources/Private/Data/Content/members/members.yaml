@@ -1,0 +1,46 @@
+# Forty invented members for /features/members/directory. Names, companies and
+# streets do not exist. The cities do. Phone numbers come from the ranges that
+# Ofcom, Bundesnetzagentur, ARCEP and PTS keep free for films and books; Austria,
+# Hungary and China have no such range, so those members have no number.
+# sitepackage:seed-members adds <username>@example.org and a random password.
+members:
+  - { username: 'nora.lindqvist', first_name: 'Nora', last_name: 'Lindqvist', company: 'Exempel Design Göteborg', address: 'Exempelgatan 4', zip: '411 10', city: 'Göteborg', country: 'SWE', telephone: '+46 31 390 06 12' }
+  - { username: 'elias.bergstrand', first_name: 'Elias', last_name: 'Bergstrand', company: 'Exempel Snickeri Malmö', address: 'Provgatan 18', zip: '211 20', city: 'Malmö', country: 'SWE', telephone: '+46 40 628 04 27' }
+  - { username: 'maja.sundell', first_name: 'Maja', last_name: 'Sundell', title: 'Dr.', company: 'Exempel Analys Stockholm', address: 'Mönstervägen 7', zip: '111 20', city: 'Stockholm', country: 'SWE', telephone: '+46 8 465 004 31' }
+  - { username: 'jonas.wikander', first_name: 'Jonas', last_name: 'Wikander', company: 'Exempel Foto Göteborg', address: 'Exempelgatan 22', zip: '411 10', city: 'Göteborg', country: 'SWE', telephone: '+46 31 390 06 45' }
+  - { username: 'lena.hartwig', first_name: 'Lena', last_name: 'Hartwig', company: 'Beispielbau Hamburg', address: 'Musterweg 12', zip: '20095', city: 'Hamburg', country: 'DEU', telephone: '+49 40 66969 114' }
+  - { username: 'tobias.kessler', first_name: 'Tobias', last_name: 'Kessler', company: 'Musterlicht Berlin', address: 'Beispielstraße 41', zip: '10115', city: 'Berlin', country: 'DEU', telephone: '+49 30 23125 208' }
+  - { username: 'miriam.vogt', first_name: 'Miriam', last_name: 'Vogt', title: 'Dr.', company: 'Musterlabor München', address: 'Musterallee 3', zip: '80331', city: 'München', country: 'DEU', telephone: '+49 89 99998 331' }
+  - { username: 'felix.brandner', first_name: 'Felix', last_name: 'Brandner', company: 'Beispieldruck Köln', address: 'Probeweg 9', zip: '50667', city: 'Köln', country: 'DEU', telephone: '+49 221 4710 152' }
+  - { username: 'sabine.ostertag', first_name: 'Sabine', last_name: 'Ostertag', company: 'Musterfinanz Frankfurt', address: 'Musterplatz 5', zip: '60311', city: 'Frankfurt am Main', country: 'DEU', telephone: '+49 69 90009 417' }
+  - { username: 'henrik.dahlmann', first_name: 'Henrik', last_name: 'Dahlmann', company: 'Beispielhafen Logistik', address: 'Musterkai 2', zip: '20457', city: 'Hamburg', country: 'DEU', telephone: '+49 40 66969 528' }
+  - { username: 'carla.riedinger', first_name: 'Carla', last_name: 'Riedinger', company: 'Musterküche Berlin', address: 'Beispielstraße 77', zip: '10117', city: 'Berlin', country: 'DEU', telephone: '+49 30 23125 633' }
+  - { username: 'oskar.feldkamp', first_name: 'Oskar', last_name: 'Feldkamp', company: 'Beispielrad Köln', address: 'Probeweg 30', zip: '50668', city: 'Köln', country: 'DEU', telephone: '+49 221 4710 746' }
+  - { username: 'amelia.hartley', first_name: 'Amelia', last_name: 'Hartley', company: 'Example Bakery Leeds', address: '12 Sample Street', zip: 'LS1 4AP', city: 'Leeds', country: 'GBR', telephone: '+44 113 496 0121' }
+  - { username: 'oliver.penrose', first_name: 'Oliver', last_name: 'Penrose', company: 'Example Books Edinburgh', address: '8 Pattern Close', zip: 'EH1 1YZ', city: 'Edinburgh', country: 'GBR', telephone: '+44 131 496 0234' }
+  - { username: 'grace.whitcombe', first_name: 'Grace', last_name: 'Whitcombe', title: 'Dr.', company: 'Example Clinic Bristol', address: '31 Specimen Road', zip: 'BS1 5TR', city: 'Bristol', country: 'GBR', telephone: '+44 117 496 0345' }
+  - { username: 'harry.ashdown', first_name: 'Harry', last_name: 'Ashdown', company: 'Example Bikes Manchester', address: '5 Sample Yard', zip: 'M1 1AE', city: 'Manchester', country: 'GBR', telephone: '+44 161 496 0456' }
+  - { username: 'isla.mackinnon', first_name: 'Isla', last_name: 'Mackinnon', company: 'Example Textiles Glasgow', address: '19 Pattern Lane', zip: 'G1 1XQ', city: 'Glasgow', country: 'GBR', telephone: '+44 141 496 0567' }
+  - { username: 'george.tilbury', first_name: 'George', last_name: 'Tilbury', company: 'Example Audio Liverpool', address: '2 Specimen Dock', zip: 'L1 8JQ', city: 'Liverpool', country: 'GBR', telephone: '+44 151 496 0678' }
+  - { username: 'ruby.fenwick', first_name: 'Ruby', last_name: 'Fenwick', company: 'Example Gardens Sheffield', address: '44 Sample Hill', zip: 'S1 2HE', city: 'Sheffield', country: 'GBR', telephone: '+44 114 496 0789' }
+  - { username: 'arthur.colby', first_name: 'Arthur', last_name: 'Colby', company: 'Example Maps London', address: '60 Pattern Street', zip: 'SE1 9GF', city: 'London', country: 'GBR', telephone: '+44 20 7946 0812' }
+  - { username: 'camille.durieux', first_name: 'Camille', last_name: 'Durieux', company: 'Exemple Conseil Lyon', address: '14 rue du Modèle', zip: '69002', city: 'Lyon', country: 'FRA', telephone: '+33 4 65 71 12 08' }
+  - { username: 'hugo.marchetal', first_name: 'Hugo', last_name: 'Marchetal', company: 'Exemple Vélo Nantes', address: '3 rue de l’Essai', zip: '44000', city: 'Nantes', country: 'FRA', telephone: '+33 2 61 91 23 19' }
+  - { username: 'lucie.bonnefond', first_name: 'Lucie', last_name: 'Bonnefond', company: 'Exemple Édition Paris', address: '27 rue du Modèle', zip: '75002', city: 'Paris', country: 'FRA', telephone: '+33 1 99 00 34 20' }
+  - { username: 'theo.lavergne', first_name: 'Théo', last_name: 'Lavergne', company: 'Exemple Cuisine Toulouse', address: '9 allée du Spécimen', zip: '31000', city: 'Toulouse', country: 'FRA', telephone: '+33 5 36 49 45 31' }
+  - { username: 'ines.carpentras', first_name: 'Inès', last_name: 'Carpentras', company: 'Exemple Fleurs Strasbourg', address: '6 rue de l’Essai', zip: '67000', city: 'Strasbourg', country: 'FRA', telephone: '+33 3 53 01 56 42' }
+  - { username: 'antoine.rivoire', first_name: 'Antoine', last_name: 'Rivoire', title: 'Dr.', company: 'Exemple Énergie Marseille', address: '50 quai du Modèle', zip: '13002', city: 'Marseille', country: 'FRA', telephone: '+33 4 65 71 67 53' }
+  - { username: 'johanna.steinlechner', first_name: 'Johanna', last_name: 'Steinlechner', company: 'Musterholz Wien', address: 'Mustergasse 8', zip: '1010', city: 'Wien', country: 'AUT' }
+  - { username: 'markus.pichlbauer', first_name: 'Markus', last_name: 'Pichlbauer', company: 'Beispieldach Graz', address: 'Beispielgasse 15', zip: '8010', city: 'Graz', country: 'AUT' }
+  - { username: 'katharina.egger-moor', first_name: 'Katharina', last_name: 'Egger-Moor', company: 'Musterreisen Salzburg', address: 'Musterkai 11', zip: '5020', city: 'Salzburg', country: 'AUT' }
+  - { username: 'paul.wiesenthaler', first_name: 'Paul', last_name: 'Wiesenthaler', company: 'Beispielwerk Linz', address: 'Probestraße 23', zip: '4020', city: 'Linz', country: 'AUT' }
+  - { username: 'verena.hochreit', first_name: 'Verena', last_name: 'Hochreit', title: 'Dr.', company: 'Musterschule Innsbruck', address: 'Beispielplatz 1', zip: '6020', city: 'Innsbruck', country: 'AUT' }
+  - { username: 'anna.kelemenfi', first_name: 'Anna', last_name: 'Kelemenfi', company: 'Minta Bútor Budapest', address: 'Minta utca 10.', zip: '1051', city: 'Budapest', country: 'HUN' }
+  - { username: 'balazs.tordai', first_name: 'Balázs', last_name: 'Tordai', company: 'Minta Pékség Győr', address: 'Példa tér 2.', zip: '9021', city: 'Győr', country: 'HUN' }
+  - { username: 'eszter.somlyay', first_name: 'Eszter', last_name: 'Somlyay', company: 'Minta Könyv Szeged', address: 'Minta utca 33.', zip: '6720', city: 'Szeged', country: 'HUN' }
+  - { username: 'gergely.palfalvi', first_name: 'Gergely', last_name: 'Pálfalvi', company: 'Minta Szoftver Debrecen', address: 'Példa utca 5.', zip: '4024', city: 'Debrecen', country: 'HUN' }
+  - { username: 'wei.jiannan', first_name: 'Jiannan', last_name: 'Wei', company: '示例设计工作室', address: '示例路 18 号', zip: '200001', city: '上海', country: 'CHN' }
+  - { username: 'lin.shuyao', first_name: 'Shuyao', last_name: 'Lin', company: '示例书店', address: '样本街 6 号', zip: '100010', city: '北京', country: 'CHN' }
+  - { username: 'zhou.qinghe', first_name: 'Qinghe', last_name: 'Zhou', company: '示例茶业', address: '示例路 72 号', zip: '310001', city: '杭州', country: 'CHN' }
+  - { username: 'tang.yichen', first_name: 'Yichen', last_name: 'Tang', company: '示例软件', address: '样本街 25 号', zip: '518000', city: '深圳', country: 'CHN' }
+  - { username: 'he.ruolan', first_name: 'Ruolan', last_name: 'He', company: '示例花艺', address: '示例路 9 号', zip: '610000', city: '成都', country: 'CHN' }
