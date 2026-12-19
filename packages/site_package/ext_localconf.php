@@ -51,6 +51,19 @@ $GLOBALS['TYPO3_CONF_VARS']['GFX']['imageFileConversionFormats'] = [
     'default' => 'webp',
 ];
 
+// Secure Downloads protects typo3temp and the whole of fileadmin by default,
+// which would turn every public image and film into an expiring link. Only the
+// member folder is protected; the group check follows the page it is linked on.
+$GLOBALS['TYPO3_CONF_VARS']['EXTENSIONS']['secure_downloads'] = array_replace(
+    $GLOBALS['TYPO3_CONF_VARS']['EXTENSIONS']['secure_downloads'] ?? [],
+    [
+        'securedDirs' => 'fileadmin/member_downloads',
+        'groupCheckDirs' => 'fileadmin/member_downloads',
+        'enableGroupCheck' => '1',
+        'allowPublicAccess' => '0',
+    ],
+);
+
 // StaticFileCache: let Apache serve the static files, never the PHP fallback.
 //
 // The fallback middleware is a convenience for setups whose webserver has no

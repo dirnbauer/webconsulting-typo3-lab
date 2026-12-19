@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "d7a02532293bcee571e5a2931ecdf0fc",
+    "content-hash": "fed0e8a17d3fafbf436771deac70d794",
     "packages": [
         {
             "name": "apache-solr-for-typo3/solr",
@@ -650,6 +650,140 @@
             "published-time": "2025-09-16T12:25:04+00:00"
         },
         {
+            "name": "derhansen/sf-event-mgt-contentelements",
+            "version": "4.0.0",
+            "source": {
+                "type": "git",
+                "url": "https://github.com/derhansen/sf_event_mgt_contentelements.git",
+                "reference": "7f2871389b0c6b2ec231eb569d065d83555fd893"
+            },
+            "dist": {
+                "type": "zip",
+                "url": "https://api.github.com/repos/derhansen/sf_event_mgt_contentelements/zipball/7f2871389b0c6b2ec231eb569d065d83555fd893",
+                "reference": "7f2871389b0c6b2ec231eb569d065d83555fd893",
+                "shasum": ""
+            },
+            "require": {
+                "derhansen/sf_event_mgt": "^9.0.0",
+                "typo3/cms-core": "^14.3"
+            },
+            "replace": {
+                "typo3-ter/sf_event_mgt_contentelements": "self.version"
+            },
+            "type": "typo3-cms-extension",
+            "extra": {
+                "typo3/cms": {
+                    "Package": {
+                        "providesPackages": []
+                    },
+                    "version": "4.0.0",
+                    "extension-key": "sf_event_mgt_contentelements"
+                }
+            },
+            "autoload": {
+                "psr-4": {
+                    "Derhansen\\SfEventMgtContentelements\\": "Classes"
+                }
+            },
+            "notification-url": "https://packagist.org/downloads/",
+            "license": [
+                "GPL-2.0-or-later"
+            ],
+            "authors": [
+                {
+                    "name": "Torben Hansen",
+                    "email": "derhansen@gmail.com",
+                    "homepage": "https://www.derhansen.com",
+                    "role": "Developer"
+                }
+            ],
+            "description": "Adds a relation field for content elements to events",
+            "homepage": "https://github.com/derhansen/sf_event_mgt_contentelements",
+            "keywords": [
+                "TYPO3 CMS",
+                "content elements",
+                "event management"
+            ],
+            "support": {
+                "issues": "https://github.com/derhansen/sf_event_mgt_contentelements/issues",
+                "source": "https://github.com/derhansen/sf_event_mgt_contentelements/tree/4.0.0"
+            },
+            "funding": [
+                {
+                    "url": "https://www.paypal.me/derhansen",
+                    "type": "custom"
+                }
+            ],
+            "time": "2026-05-12T16:58:33+00:00",
+            "published-time": "2026-05-12T17:02:08+00:00"
+        },
+        {
+            "name": "derhansen/sf_event_mgt",
+            "version": "9.0.7",
+            "source": {
+                "type": "git",
+                "url": "https://github.com/derhansen/sf_event_mgt.git",
+                "reference": "0be53ad882c5527cf7947ca168f9702c557ae069"
+            },
+            "dist": {
+                "type": "zip",
+                "url": "https://api.github.com/repos/derhansen/sf_event_mgt/zipball/0be53ad882c5527cf7947ca168f9702c557ae069",
+                "reference": "0be53ad882c5527cf7947ca168f9702c557ae069",
+                "shasum": ""
+            },
+            "require": {
+                "typo3/cms-core": "^14.3"
+            },
+            "type": "typo3-cms-extension",
+            "extra": {
+                "typo3/cms": {
+                    "Package": {
+                        "providesPackages": []
+                    },
+                    "version": "9.0.7",
+                    "extension-key": "sf_event_mgt"
+                }
+            },
+            "autoload": {
+                "psr-4": {
+                    "DERHANSEN\\SfEventMgt\\": "Classes"
+                }
+            },
+            "notification-url": "https://packagist.org/downloads/",
+            "license": [
+                "GPL-2.0-or-later"
+            ],
+            "authors": [
+                {
+                    "name": "Torben Hansen",
+                    "email": "derhansen@gmail.com",
+                    "homepage": "https://www.derhansen.com",
+                    "role": "Developer"
+                }
+            ],
+            "description": "Event management and registration - Configurable event management and registration extension based on ExtBase and Fluid",
+            "homepage": "https://github.com/derhansen/sf_event_mgt",
+            "keywords": [
+                "TYPO3 CMS",
+                "event management",
+                "event registration",
+                "extbase",
+                "fluid"
+            ],
+            "support": {
+                "issues": "https://github.com/derhansen/sf_event_mgt/issues",
+                "source": "https://github.com/derhansen/sf_event_mgt/tree/9.0.7"
+            },
+            "funding": [
+                {
+                    "url": "https://www.paypal.me/derhansen",
+                    "type": "custom"
+                }
+            ],
+            "time": "2026-12-14T18:09:30+00:00",
+            "published-time": "2026-12-14T18:26:55+00:00"
+        },
+        {
             "name": "dflydev/dot-access-data",
             "version": "v3.0.3",
             "source": {
@@ -1140,6 +1274,56 @@
             },
             "time": "2026-10-20T09:45:10+00:00",
             "published-time": "2026-10-20T09:46:58+00:00"
+        },
+        {
+            "name": "featdd/dpn-glossary",
+            "version": "v7.0.3",
+            "source": {
+                "type": "git",
+                "url": "https://github.com/featdd/dpn_glossary.git",
+                "reference": "769016797e563b1c002f0ae8e51f2a9aa1d0bfa9"
+            },
+            "dist": {
+                "type": "zip",
+                "url": "https://api.github.com/repos/featdd/dpn_glossary/zipball/769016797e563b1c002f0ae8e51f2a9aa1d0bfa9",
+                "reference": "769016797e563b1c002f0ae8e51f2a9aa1d0bfa9",
+                "shasum": ""
+            },
+            "require": {
+                "ext-dom": "*",
+                "ext-libxml": "*",
+                "php": ">=8.2 <8.6",
+                "typo3/cms-core": "^13.4||^14.3"
+            },
+            "replace": {
+                "typo3-ter/dpn-glossary": "self.version"
+            },
+            "suggest": {
+                "ext-intl": "Used for transliterate characters of terms for grouped list view"
+            },
+            "type": "typo3-cms-extension",
+            "extra": {
+                "typo3/cms": {
+                    "extension-key": "dpn_glossary"
+                }
+            },
+            "autoload": {
+                "psr-4": {
+                    "Featdd\\DpnGlossary\\": "Classes"
+                }
+            },
+            "notification-url": "https://packagist.org/downloads/",
+            "license": [
+                "GPL-2.0-or-later"
+            ],
+            "description": "dreipunktnull Glossar - Glossary extension with page parser",
+            "homepage": "https://extensions.typo3.org/extension/dpn_glossary",
+            "support": {
+                "issues": "https://github.com/featdd/dpn_glossary/issues",
+                "source": "https://github.com/featdd/dpn_glossary/tree/v7.0.3"
+            },
+            "time": "2026-11-08T13:50:42+00:00",
+            "published-time": "2026-11-08T13:51:00+00:00"
         },
         {
             "name": "firebase/php-jwt",
@@ -2376,6 +2560,192 @@
             "time": "2026-10-24T03:52:07+00:00"
         },
         {
+            "name": "in2code/femanager",
+            "version": "14.1.1",
+            "dist": {
+                "type": "zip",
+                "url": "https://in2code.repo.packagist.com/webconsulting/dists/in2code/femanager/14.1.1.0/1cff39625975eae341838561696f5fc8a4ef2f53.zip",
+                "reference": "1cff39625975eae341838561696f5fc8a4ef2f53",
+                "mirrors": [
+                    {
+                        "url": "https://in2code.repo.packagist.com/webconsulting/dists/%package%/%version%/r%reference%.%type%",
+                        "preferred": true
+                    }
+                ]
+            },
+            "require": {
+                "ext-fileinfo": "*",
+                "ext-intl": "*",
+                "ext-json": "*",
+                "ext-pdo": "*",
+                "php": ">=8.2",
+                "symfony/config": "^7.0",
+                "typo3/cms-backend": "^14.0",
+                "typo3/cms-core": "^14.0",
+                "typo3/cms-extbase": "^14.0",
+                "typo3/cms-fluid": "^14.0",
+                "typo3/cms-frontend": "^14.0"
+            },
+            "replace": {
+                "typo3-ter/femanager": "self.version"
+            },
+            "require-dev": {
+                "behat/behat": "^3.12",
+                "behat/mink-selenium2-driver": "^1.6",
+                "drevops/behat-screenshot": "^1.2",
+                "friends-of-behat/mink-browserkit-driver": "^1.6",
+                "friends-of-behat/mink-extension": "^2.7",
+                "friendsofphp/php-cs-fixer": "^3.14",
+                "genesis/behat-fail-aid": "^3.7",
+                "helhum/typo3-console": "^8.3",
+                "helmich/typo3-typoscript-lint": "^3.1",
+                "mikey179/vfsstream": "^1.6",
+                "phpmd/phpmd": "^2.13",
+                "phpstan/extension-installer": "^1.2",
+                "phpunit/phpunit": "^11.4",
+                "saschaegerer/phpstan-typo3": "dev-main",
+                "se/selenium-server-standalone": "^3.141",
+                "typo3/cms-adminpanel": "^14.0",
+                "typo3/cms-belog": "^14.0",
+                "typo3/cms-beuser": "^14.0",
+                "typo3/cms-dashboard": "^14.0",
+                "typo3/cms-extensionmanager": "^14.0",
+                "typo3/cms-felogin": "^14.0",
+                "typo3/cms-filelist": "^14.0",
+                "typo3/cms-fluid-styled-content": "^14.0",
+                "typo3/cms-impexp": "^14.0",
+                "typo3/cms-info": "^14.0",
+                "typo3/cms-install": "^14.0",
+                "typo3/cms-lowlevel": "^14.0",
+                "typo3/cms-recycler": "^14.0",
+                "typo3/cms-rte-ckeditor": "^14.0",
+                "typo3/cms-scheduler": "^14.0",
+                "typo3/cms-seo": "^14.0",
+                "typo3/cms-setup": "^14.0",
+                "typo3/cms-styleguide": "^14.0",
+                "typo3/cms-tstemplate": "^14.0",
+                "typo3/testing-framework": "dev-main"
+            },
+            "type": "typo3-cms-extension",
+            "extra": {
+                "typo3/cms": {
+                    "cms-package-dir": "{$vendor-dir}/typo3/cms",
+                    "web-dir": ".Build/Web",
+                    "extension-key": "femanager"
+                }
+            },
+            "autoload": {
+                "psr-4": {
+                    "In2code\\Femanager\\": "Classes/"
+                }
+            },
+            "autoload-dev": {
+                "psr-4": {
+                    "In2code\\Femanager\\Tests\\": "Tests/",
+                    "TYPO3\\CMS\\Core\\Tests\\": ".Build/vendor/typo3/cms/typo3/sysext/core/Tests/",
+                    "TYPO3\\CMS\\Fluid\\Tests\\": ".Build/vendor/typo3/cms/typo3/sysext/fluid/Tests/"
+                }
+            },
+            "notification-url": "https://in2code.repo.packagist.com/webconsulting/downloads/",
+            "scripts": {
+                "test:unit": [
+                    "phpunit -c phpunit.xml.dist"
+                ],
+                "test:functional": [
+                    "phpunit -c phpunit.functional.xml.dist"
+                ],
+                "test:functional:ddev": [
+                    "@putenv typo3DatabaseDriver=mysqli",
+                    "@putenv typo3DatabaseHost=db",
+                    "@putenv typo3DatabaseName=t3functional",
+                    "@putenv typo3DatabaseUsername=root",
+                    "@putenv typo3DatabasePassword=root",
+                    "phpunit -c phpunit.functional.xml.dist"
+                ],
+                "test:behaviour:ddev": [
+                    "behat --config Tests/Behaviour/behat.ddev.yml"
+                ],
+                "test:behaviour:ddev:tag": [
+                    "behat --config Tests/Behaviour/behat.ddev.yml --tags"
+                ],
+                "test:behaviour:ddev:stop": [
+                    "behat --config Tests/Behaviour/behat.ddev.yml --stop-on-failure"
+                ],
+                "test:behaviour:docker": [
+                    "behat --config Tests/Behaviour/behat.docker.yml"
+                ],
+                "test:behaviour:docker:tag": [
+                    "behat --config Tests/Behaviour/behat.docker.yml --tags"
+                ],
+                "test:behaviour:docker:stop": [
+                    "behat --config Tests/Behaviour/behat.docker.yml --stop-on-failure"
+                ],
+                "test:php:lint": [
+                    "find *.php Classes Configuration Tests -name '*.php' -print0 | xargs -0 -n 1 -P 4 php -l"
+                ],
+                "test:php:cs": [
+                    "php-cs-fixer fix --dry-run --config=.project/tests/.php-cs-fixer.php --diff"
+                ],
+                "test:php:fix": [
+                    "php-cs-fixer fix --config=.project/tests/.php-cs-fixer.php --diff"
+                ],
+                "test:php:stan": [
+                    "phpstan analyse -c .project/qa/phpstan.neon"
+                ],
+                "test:php:md": [
+                    "phpmd Classes ansi .project/qa/.phpmd.xml"
+                ],
+                "test:qa": [
+                    "@test:php:lint",
+                    "@test:php:cs",
+                    "@test:ts:lint",
+                    "@test:php:stan",
+                    "@test:php:md"
+                ],
+                "test:ts:lint": [
+                    "typoscript-lint -c .project/tests/typoscript-lint.yml --fail-on-warnings"
+                ]
+            },
+            "license": [
+                "GPL-2.0-or-later"
+            ],
+            "authors": [
+                {
+                    "name": "Stefan Busemann",
+                    "role": "Product owner",
+                    "email": "stefan.busemann@in2code.de"
+                },
+                {
+                    "name": "Sebastian Stein",
+                    "role": "Developer",
+                    "homepage": "https://www.in2code.de"
+                }
+            ],
+            "description": "Modern TYPO3 Frontend User Registration.",
+            "homepage": "https://github.com/in2code-de/femanager",
+            "keywords": [
+                "fe_users",
+                "form",
+                "frontend",
+                "profile",
+                "registration",
+                "sr_feuser_register",
+                "typo3"
+            ],
+            "funding": [
+                {
+                    "type": "other",
+                    "url": "https://www.in2code.de/supportopensource"
+                },
+                {
+                    "type": "github",
+                    "url": "https://github.com/orgs/in2code-de/sponsoring"
+                }
+            ],
+            "time": "2026-12-15T06:55:27+00:00",
+            "published-time": "2026-12-15T07:19:38+00:00"
+        },
+        {
             "name": "in2code/powermail",
             "version": "14.3.0",
             "dist": {
@@ -2674,6 +3044,69 @@
             "published-time": "2026-11-04T19:21:03+00:00"
         },
         {
+            "name": "itx/jobapplications",
+            "version": "5.1.2",
+            "source": {
+                "type": "git",
+                "url": "https://github.com/itx-informationssysteme/jobapplications.git",
+                "reference": "c74033b07a68aaece5d4cf57286928af55ebaee7"
+            },
+            "dist": {
+                "type": "zip",
+                "url": "https://api.github.com/repos/itx-informationssysteme/jobapplications/zipball/c74033b07a68aaece5d4cf57286928af55ebaee7",
+                "reference": "c74033b07a68aaece5d4cf57286928af55ebaee7",
+                "shasum": ""
+            },
+            "require": {
+                "ext-openssl": "*",
+                "php": ">=8.2",
+                "typo3/cms-core": "^13.4 || ^14.3"
+            },
+            "replace": {
+                "typo3-ter/jobapplications": "self.version"
+            },
+            "require-dev": {
+                "phpstan/phpstan": "^1.4",
+                "typo3/cms-dashboard": "*",
+                "typo3/cms-install": "*",
+                "typo3/cms-scheduler": "*"
+            },
+            "suggest": {
+                "typo3/cms-dashboard": "*"
+            },
+            "type": "typo3-cms-extension",
+            "extra": {
+                "typo3/cms": {
+                    "extension-key": "jobapplications"
+                }
+            },
+            "autoload": {
+                "psr-4": {
+                    "ITX\\Jobapplications\\": "Classes"
+                }
+            },
+            "notification-url": "https://packagist.org/downloads/",
+            "license": [
+                "GPL-3.0-or-later"
+            ],
+            "authors": [
+                {
+                    "name": "it.x informationssysteme gmbh",
+                    "role": "Developer"
+                }
+            ],
+            "description": "This extension enables you to manage job postings, has an application form for applicants to apply and an Application Managment Backend Module",
+            "homepage": "http://www.itx.de",
+            "support": {
+                "docs": "https://docs.typo3.org/p/itx/jobapplications/main/en-us/",
+                "email": "support@itx.de",
+                "issues": "https://github.com/typo3-itx/jobapplications/issues",
+                "source": "https://github.com/itx-informationssysteme/jobapplications/tree/5.1.2"
+            },
+            "time": "2026-10-08T05:59:29+00:00",
+            "published-time": "2026-10-08T06:01:21+00:00"
+        },
+        {
             "name": "league/commonmark",
             "version": "2.10.11",
             "source": {
@@ -2863,6 +3296,94 @@
             ],
             "time": "2022-12-11T20:36:23+00:00",
             "published-time": "2022-12-11T20:36:45+00:00"
+        },
+        {
+            "name": "leuchtfeuer/secure-downloads",
+            "version": "v14.1.1",
+            "source": {
+                "type": "git",
+                "url": "https://github.com/Leuchtfeuer/typo3-secure-downloads.git",
+                "reference": "25fe142b337b301e9c1971a48eb8bbdcf8ffe93f"
+            },
+            "dist": {
+                "type": "zip",
+                "url": "https://api.github.com/repos/Leuchtfeuer/typo3-secure-downloads/zipball/25fe142b337b301e9c1971a48eb8bbdcf8ffe93f",
+                "reference": "25fe142b337b301e9c1971a48eb8bbdcf8ffe93f",
+                "shasum": ""
+            },
+            "require": {
+                "ext-pdo": "*",
+                "firebase/php-jwt": "^7.0",
+                "php": ">= 8.2 <= 8.5.99",
+                "typo3/cms-backend": "^14.1",
+                "typo3/cms-core": "^14.1",
+                "typo3/cms-extbase": "^14.1",
+                "typo3/cms-frontend": "^14.1"
+            },
+            "replace": {
+                "bitmotion/secure-downloads": "self.version",
+                "typo3-ter/secure-downloads": "self.version"
+            },
+            "require-dev": {
+                "friendsofphp/php-cs-fixer": "^3.10",
+                "typo3/coding-standards": "^0.7.1",
+                "typo3/testing-framework": "^8.0.1"
+            },
+            "suggest": {
+                "ext-fileinfo": "For getting mime types from file path."
+            },
+            "type": "typo3-cms-extension",
+            "extra": {
+                "typo3/cms": {
+                    "Package": {
+                        "providesPackages": {
+                            "firebase/php-jwt": "Libraries/vendor"
+                        }
+                    },
+                    "app-dir": ".Build",
+                    "version": "14.1.1",
+                    "web-dir": ".Build/public",
+                    "extension-key": "secure_downloads"
+                }
+            },
+            "autoload": {
+                "psr-4": {
+                    "Leuchtfeuer\\SecureDownloads\\": "Classes"
+                }
+            },
+            "notification-url": "https://packagist.org/downloads/",
+            "license": [
+                "GPL-2.0-or-later"
+            ],
+            "authors": [
+                {
+                    "name": "Dev",
+                    "email": "dev@Leuchtfeuer.com",
+                    "homepage": "https://www.Leuchtfeuer.com",
+                    "role": "Developer"
+                }
+            ],
+            "description": "Secure Download - Apply TYPO3 access rights to ALL file assets (PDFs, TGZs or JPGs etc. - configurable) - protect them from direct access.",
+            "homepage": "https://www.Leuchtfeuer.com",
+            "keywords": [
+                "downloads",
+                "secure",
+                "typo3"
+            ],
+            "support": {
+                "docs": "https://docs.typo3.org/p/leuchtfeuer/secure-downloads/master/en-us/",
+                "email": "dev@Leuchtfeuer.com",
+                "issues": "https://github.com/Leuchtfeuer/typo3-secure-downloads/issues",
+                "source": "https://github.com/Leuchtfeuer/typo3-secure-downloads/"
+            },
+            "funding": [
+                {
+                    "url": "https://www.Leuchtfeuer.com",
+                    "type": "custom"
+                }
+            ],
+            "time": "2026-10-13T11:27:56+00:00",
+            "published-time": "2026-10-13T11:29:57+00:00"
         },
         {
             "name": "lochmueller/staticfilecache",

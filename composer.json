@@ -37,7 +37,7 @@
 			"name": "in2code",
 			"type": "composer",
 			"url": "https://in2code.repo.packagist.com/webconsulting/",
-			"only": ["in2code/powermail", "in2code/powermail_cond"]
+			"only": ["in2code/powermail", "in2code/powermail_cond", "in2code/femanager"]
 		},
 		{
 			"name": "poppy",
@@ -160,16 +160,23 @@
 		}
 	],
 	"require": {
+		"php": "^8.5",
 		"apache-solr-for-typo3/solr": "^14.0.2",
 		"cweagans/composer-patches": "^2.0",
+		"derhansen/sf-event-mgt-contentelements": "^4.0",
+		"derhansen/sf_event_mgt": "^9.0.7",
+		"featdd/dpn-glossary": "^7.0.3",
 		"friendsoftypo3/tt-address": "^10.0.1",
 		"friendsoftypo3/visual-editor": "^1.12.0",
 		"georgringer/context-edit-records": "^1.0",
 		"georgringer/news": "^14.1.3",
 		"georgringer/numbered-pagination": "^2.2",
 		"hn/typo3-mcp-server": "^0.9.8",
+		"in2code/femanager": "^14.1",
 		"in2code/powermail": "^14.3",
 		"in2code/powermail_cond": "^14.0.1",
+		"itx/jobapplications": "^5.1.2",
+		"leuchtfeuer/secure-downloads": "^14.1.1",
 		"lochmueller/staticfilecache": "^16.3.0",
 		"netresearch/nr-browser-ai": "^0.9.0",
 		"netresearch/nr-llm": ">=0.51.1",
@@ -177,7 +184,6 @@
 		"netresearch/nr-vault": "^1.13",
 		"netresearch/t3-cowriter": "^3.28.11",
 		"paragonie/sodium_compat": "^2.6.0",
-		"php": "^8.5",
 		"praetorius/vite-asset-collector": "^2.0.1",
 		"sgalinski/sg-apicore": "^3.2.0",
 		"studiomitte/friendlycaptcha": "~2.3.0",

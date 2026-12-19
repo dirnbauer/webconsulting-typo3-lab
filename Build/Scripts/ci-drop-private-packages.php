@@ -3,8 +3,8 @@
 declare(strict_types=1);
 
 /*
- * Removes the Early Access Powermail packages and their dependent
- * Powermail Studio extension from a throw-away GitHub Actions checkout.
+ * Removes the packages from in2code's private Packagist (Powermail, Femanager)
+ * and the dependent Powermail Studio extension from a throw-away GitHub Actions checkout.
  * The production image build uses the full lock and the in2code credentials.
  *
  * It changes, in the checkout it runs in:
@@ -33,7 +33,7 @@ namespace Webconsulting\Lab\Build;
 
 final class CiDropPrivatePackages
 {
-    public const PRIVATE_PACKAGES = ['in2code/powermail', 'in2code/powermail_cond', 'webconsulting/powermail-studio'];
+    public const PRIVATE_PACKAGES = ['in2code/powermail', 'in2code/powermail_cond', 'in2code/femanager', 'webconsulting/powermail-studio'];
 
     /** Repositories for packages excluded from public CI. */
     public const DROPPED_REPOSITORY_URLS = [
