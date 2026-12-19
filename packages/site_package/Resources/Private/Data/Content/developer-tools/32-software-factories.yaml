@@ -7,10 +7,10 @@ title:
   zh: 'TYPO3 软件工厂'
   hu: 'Szoftvergyárak TYPO3-hoz'
 description:
-  en: 'A Fluid template fix shows how a software factory turns a clear ticket into a pull request a teammate can verify.'
-  de: 'Eine Korrektur am Fluid-Template zeigt, wie aus einem klaren Ticket ein Pull Request wird, den das Team prüfen kann.'
-  zh: '以一次 Fluid 模板修复为例，看看软件工厂如何把明确的工单变成团队可验证的拉取请求。'
-  hu: 'Egy Fluid-sablon javításán mutatjuk meg, hogyan lesz a pontos feladatból a csapat által ellenőrizhető pull request.'
+  en: 'How do software factories work? Follow a TYPO3 template fix from ticket to review and see where DDEV, automated tests and the AI coding agent Devin fit in.'
+  de: 'Wie funktionieren Software Factories für TYPO3? Eine Änderung am Fluid-Template zeigt, wie DDEV, automatisierte Tests und der KI-Agent Devin zusammenspielen.'
+  zh: '软件工厂如何运作？通过一次 TYPO3 Fluid 模板修复，了解从工单到代码审查的过程中，DDEV、自动化测试和 AI 编程智能体 Devin 分别起什么作用。'
+  hu: 'Hogyan működnek a szoftvergyárak? Egy TYPO3-sablon javításán követjük végig a DDEV, az automatizált tesztek és a Devin MI-ágens szerepét a hibajegytől a kódellenőrzésig.'
 blocks:
   - id: hero
     type: hero
@@ -26,10 +26,10 @@ blocks:
       zh: 'TYPO3 软件工厂'
       hu: 'Szoftvergyárak TYPO3-hoz'
     text:
-      en: 'A software factory is a repeatable process for turning tickets into tested code changes. In our TYPO3 projects, an AI agent writes the code and runs the tests. A developer reviews the result and decides whether to merge it.'
-      de: 'In einer Software Factory wird aus einem Ticket nach einem festen Ablauf eine getestete Codeänderung. In unseren TYPO3-Projekten schreibt ein KI-Agent den Code und führt die Tests aus. Ein Teammitglied prüft das Ergebnis und entscheidet über den Merge.'
-      zh: '软件工厂通过一套可重复的流程，将工单转化为经过测试的代码变更。在我们的 TYPO3 项目中，AI 智能体负责编写代码和运行测试，开发人员审核结果并决定是否合并。'
-      hu: 'A szoftvergyárban egy jól bevált, ismételhető folyamat során a hibajegyből tesztelt kódmódosítás lesz. TYPO3-projektjeinkben egy MI-ágens írja a kódot és futtatja a teszteket. Egy fejlesztő ellenőrzi az eredményt, és dönt a módosítás beolvasztásáról.'
+      en: 'Software factories combine reusable components, automated tests and code review. In our TYPO3 projects, the AI coding agent Devin turns a ticket into a proposed change. A developer checks the result and decides whether to merge it.'
+      de: 'Software Factories verbinden wiederverwendbare Bausteine, automatisierte Tests und Code-Reviews. In unseren TYPO3-Projekten schlägt der KI-Agent Devin anhand eines Tickets eine Codeänderung vor. Ein Teammitglied prüft das Ergebnis und entscheidet über die Freigabe.'
+      zh: '软件工厂将可复用组件、自动化测试和代码审查结合起来。在我们的 TYPO3 项目中，AI 编程智能体 Devin 根据工单提出代码修改方案，开发人员审核结果并决定是否合并。'
+      hu: 'A szoftvergyárakban az újrafelhasználható elemek, az automatizált tesztek és a kódellenőrzés egy folyamat részei. TYPO3-projektjeinkben a Devin MI-ágens a hibajegy alapján módosítást javasol. Egy fejlesztő ellenőrzi az eredményt, és dönt a beolvasztásról.'
     image:
       file: factories.webp
       alt:
@@ -37,26 +37,82 @@ blocks:
         de: 'Ein Roboterarm setzt auf einem Förderband ein Codemodul zusammen. Ein grüner Haken zeigt, dass das vorherige Modul die Tests bestanden hat.'
         zh: '机械臂在传送带上组装代码模块。前一个模块上的绿色对勾表示它已通过测试。'
         hu: 'Egy robotkar kódmodult szerel össze a szállítószalagon. Az előző modulon zöld pipa jelzi, hogy átment a teszteken.'
+  - id: definition
+    type: text
+    header:
+      en: 'What are software factories?'
+      de: 'Was sind Software Factories?'
+      zh: '什么是软件工厂？'
+      hu: 'Mik azok a szoftvergyárak?'
+    html:
+      en: |-
+        <p>A software factory is a way of organising software development so that a team can repeat the same steps for many different changes. The factory analogy applies to the process: each ticket is different, but the team can reuse the test environment, checks and review criteria.</p>
+        <p>A continuous integration (CI) pipeline automatically checks submitted code. A software factory also covers the work on either side: defining what should change for users and deciding whether the result meets that requirement. An AI agent can help, but a team can run a software factory without one.</p>
+      de: |-
+        <p>Eine Software Factory, auf Deutsch auch Softwarefabrik, ist eine Form der Softwareentwicklung, bei der ein Team wiederkehrende Arbeitsschritte vereinheitlicht und automatisiert. Der Vergleich mit einer Fabrik bezieht sich auf den Ablauf: Jedes Ticket ist anders, doch das Team kann dieselbe Testumgebung, dieselben Prüfungen und dieselben Regeln für die Freigabe nutzen.</p>
+        <p>Ein Teil dieser automatisierten Softwareentwicklung ist die CI-Pipeline (Continuous Integration). Sie prüft eingereichten Code automatisch. Eine Software Factory umfasst auch die Arbeit davor und danach: Was soll sich für die Nutzer ändern? Woran erkennt das Team, dass die Lösung funktioniert? Ein KI-Agent kann dabei helfen, ist aber keine Voraussetzung.</p>
+      zh: |-
+        <p>软件工厂（Software Factory）是一种软件开发组织方式，让团队把反复执行的步骤标准化并自动化。“工厂”比喻的是流程：每张工单的内容不同，但团队可以复用测试环境、检查步骤和验收规则。</p>
+        <p>持续集成（CI）流水线会自动检查提交的代码。软件工厂还涵盖检查前后的工作：用户应该看到什么变化？团队如何判断修改达到了预期？AI 智能体可以提供帮助，但并非必需。</p>
+      hu: |-
+        <p>A szoftvergyár (software factory) olyan fejlesztési módszer, amellyel a csapat egységesíti és automatizálja az ismétlődő lépéseket. A gyárhasonlat a folyamatra utal: minden hibajegy más, de a tesztkörnyezet, az ellenőrzések és a jóváhagyási szabályok újra felhasználhatók.</p>
+        <p>A folyamatos integráció (CI) során egy automatizált folyamat ellenőrzi a beküldött kódot. A szoftvergyár az ezt megelőző és követő munkát is magában foglalja. Mi változzon a felhasználó számára? Honnan tudja a csapat, hogy a megoldás működik? Egy MI-ágens segíthet ebben, de nélküle is működhet a szoftvergyár.</p>
+  - id: basics
+    type: text
+    header:
+      en: 'Software factory basics: from ticket to review'
+      de: 'Grundlagen einer Software Factory: vom Ticket bis zur Freigabe'
+      zh: '软件工厂基础：从工单到审批'
+      hu: 'A szoftvergyár alapjai: a hibajegytől a jóváhagyásig'
+    html:
+      en: |-
+        <ol>
+        <li><strong>Define the outcome.</strong> Describe what happens now and what should happen instead. Write an acceptance criterion that someone else can check.</li>
+        <li><strong>Reproduce the problem.</strong> Start from a known version of the code and a test record. Confirm the fault before changing anything.</li>
+        <li><strong>Automate the checks.</strong> Run the same tests before and after the change. A regression test checks that the fault stays fixed in future versions.</li>
+        <li><strong>Review the change.</strong> A pull request brings the code changes and test results together. A second person checks them against the ticket and decides whether to merge.</li>
+        </ol>
+      de: |-
+        <ol>
+        <li><strong>Ziel festlegen.</strong> Was passiert heute, was soll stattdessen passieren? Das Ticket nennt ein Abnahmekriterium, das eine andere Person überprüfen kann.</li>
+        <li><strong>Fehler nachstellen.</strong> Das Team startet mit einem bekannten Code-Stand und einem Testdatensatz. Zuerst muss der Fehler sichtbar sein.</li>
+        <li><strong>Prüfungen automatisieren.</strong> Vor und nach der Änderung laufen dieselben Tests. Ein Regressionstest schlägt an, falls der Fehler in einer späteren Version wieder auftritt.</li>
+        <li><strong>Änderung prüfen.</strong> Im Pull Request stehen die Codeänderungen und die Testergebnisse zusammen. Eine zweite Person gleicht beides mit dem Ticket ab und entscheidet, ob die Änderung in den Hauptzweig kommt.</li>
+        </ol>
+      zh: |-
+        <ol>
+        <li><strong>明确目标。</strong>描述当前行为和预期行为。在工单中写下其他人也能验证的验收条件。</li>
+        <li><strong>复现问题。</strong>从已知的代码版本和测试记录开始，先确认能重现故障，再动手修改。</li>
+        <li><strong>自动检查。</strong>在修改前后运行相同的测试。如果问题在后续版本中再次出现，回归测试就会报错。</li>
+        <li><strong>审核变更。</strong>拉取请求汇总了代码变更和测试结果。另一位团队成员对照工单检查两者，并决定是否合并。</li>
+        </ol>
+      hu: |-
+        <ol>
+        <li><strong>A cél meghatározása.</strong> Mi történik most, és minek kellene történnie helyette? A hibajegyben olyan átvételi feltétel szerepeljen, amelyet más is ellenőrizhet.</li>
+        <li><strong>A hiba reprodukálása.</strong> A csapat ismert kódverzióval és egy tesztrekorddal indul. Módosítás előtt ellenőrzi, hogy a hiba előidézhető.</li>
+        <li><strong>Automatizált tesztelés.</strong> A változtatás előtt és után ugyanazok a tesztek futnak le. A regressziós teszt jelzi, ha a hiba egy későbbi verzióban visszatér.</li>
+        <li><strong>A változtatás ellenőrzése.</strong> A pull requestben együtt látható a kódmódosítás és a teszteredmény. Egy másik csapattag összeveti őket a hibajeggyel, majd dönt a beolvasztásról.</li>
+        </ol>
   - id: method
     type: text
     header:
-      en: 'What changes for a TYPO3 team?'
-      de: 'Was ändert sich für ein TYPO3-Team?'
-      zh: 'TYPO3 团队的工作方式有何变化？'
-      hu: 'Mi változik a TYPO3-csapat munkájában?'
+      en: 'Software factories and TYPO3: one template, three websites'
+      de: 'Software Factories und TYPO3: ein Template für drei Websites'
+      zh: '软件工厂与 TYPO3：三个网站共用一个模板'
+      hu: 'Szoftvergyárak és TYPO3: egy sablon három webhelyen'
     html:
       en: |-
-        <p>In a software factory, we define a repeatable path from issue to review. The team decides what must work. An agent gets a separate working copy, a reproducible TYPO3 installation and the project tests. It can prepare the change while a developer works on another issue.</p>
-        <p>Suppose three sites use the same teaser. We reproduce the fault once, fix the shared Fluid partial and test all three site packages in their own languages and layouts. Each site gets its own evidence. When the ticket leaves an editorial decision open, we ask the editor before changing the behaviour.</p>
+        <p>In our TYPO3 software factory, DDEV starts a separate copy of the project with the same TYPO3 version and extensions. We use test records to see the HTML that TYPO3 actually generates from a Fluid template.</p>
+        <p>Suppose three websites use the same preview card, often called a teaser in TYPO3. We fix the shared template component, known as a Fluid partial, once. Then we test the card in each site’s languages and layouts. The editors decide whether a card without a link should appear at all.</p>
       de: |-
-        <p>In einer Software Factory legen wir für wiederkehrende Aufgaben einen festen Weg vom Ticket bis zur Abnahme fest. Das Team beschreibt, was funktionieren muss. Ein Agent erhält eine eigene Arbeitskopie, eine reproduzierbare TYPO3-Installation und die Projekttests. Während er die Änderung vorbereitet, kann die Entwicklerin am nächsten Ticket arbeiten.</p>
-        <p>Nutzen drei Websites denselben Teaser, stellen wir den Fehler einmal nach und korrigieren das gemeinsame Fluid-Partial. Dann testen wir jedes Sitepackage in seinen Sprachen und Layouts. Für jede Website gibt es einen eigenen Nachweis. Lässt das Ticket eine redaktionelle Frage offen, klären wir sie vor der Änderung mit der Redaktion.</p>
+        <p>In unserer Software Factory für TYPO3 starten wir mit DDEV eine eigene Kopie des Projekts mit derselben TYPO3-Version und denselben Extensions. Anhand von Testdatensätzen prüfen wir, welches HTML TYPO3 aus einem Fluid-Template erzeugt.</p>
+        <p>Angenommen, drei Websites nutzen dieselbe Vorschaukarte, in TYPO3 oft Teaser genannt. Wir korrigieren den gemeinsamen Template-Baustein, das Fluid-Partial, einmal. Anschließend prüfen wir die Karte auf allen drei Websites in den jeweiligen Sprachen und Layouts. Ob eine Karte ohne Link überhaupt erscheinen soll, entscheidet die Redaktion.</p>
       zh: |-
-        <p>在软件工厂中，我们为重复任务建立从工单到验收的固定流程。团队明确预期结果，智能体获得独立的工作副本、可复现的 TYPO3 安装和项目测试。在它准备变更期间，开发人员可以处理其他工单。</p>
-        <p>假设三个网站使用同一个导读卡片。我们先复现问题，修复共享的 Fluid 局部模板，再按每个站点包的语言和布局测试，分别提供证据。若工单涉及未明确的编辑决策，我们会在改动前先与编辑确认。</p>
+        <p>在我们的 TYPO3 软件工厂中，我们用 DDEV 启动独立的项目副本，保持 TYPO3 版本和扩展一致。借助测试记录，我们可以检查 TYPO3 根据 Fluid 模板实际生成的 HTML。</p>
+        <p>假设三个网站共用一种摘要卡片，在 TYPO3 中常称为 Teaser。我们只需修复一次共享的 Fluid 局部模板，然后在三个网站各自的语言和布局下测试卡片。没有链接的卡片是否应该显示，由编辑决定。</p>
       hu: |-
-        <p>A szoftvergyárban az ismétlődő feladatokhoz rögzítjük a folyamatot a hibajegytől az átvételig. A csapat leírja az elvárt működést. Az ágens külön munkapéldányt, újra létrehozható TYPO3-telepítést és projektteszteket kap. A fejlesztő közben másik feladaton dolgozhat.</p>
-        <p>Ha három webhely ugyanazt az ajánlót használja, egyszer reprodukáljuk a hibát, és kijavítjuk a közös Fluid-részsablont. Ezután minden webhelycsomagot a saját nyelvein és elrendezéseivel tesztelünk. Az eredményeket külön dokumentáljuk. A nyitott szerkesztési kérdéseket a módosítás előtt egyeztetjük a szerkesztőséggel.</p>
+        <p>A TYPO3-szoftvergyárunkban a DDEV segítségével külön projektpéldányt indítunk azonos TYPO3-verzióval és bővítményekkel. Tesztrekordokkal ellenőrizzük, hogy a TYPO3 milyen HTML-t állít elő a Fluid-sablonból.</p>
+        <p>Tegyük fel, hogy három webhely ugyanazt az ajánlókártyát használja. A közös Fluid-részsablont elég egyszer javítani. Ezután mindhárom webhelyen teszteljük a kártyát az ott használt nyelveken és elrendezésekben. Arról a szerkesztőség dönt, hogy egyáltalán megjelenjen-e a kártya hivatkozás nélkül.</p>
   - id: example
     type: text
     header:
@@ -96,15 +152,23 @@ blocks:
   - id: devin
     type: text
     header:
-      en: 'Our current implementation'
-      de: 'Unsere derzeitige Lösung'
-      zh: 我们目前的实现
-      hu: 'Jelenlegi megoldásunk'
+      en: 'Tools for TYPO3 software factories: where Devin fits in'
+      de: 'Welche Rolle spielt Devin in einer Software Factory für TYPO3?'
+      zh: 'TYPO3 软件工厂的工具：Devin 负责什么？'
+      hu: 'A TYPO3-szoftvergyár eszközei: mi a Devin feladata?'
     html:
-      en: '<p>We currently use Devin for this workflow. Give it a bounded task and a test environment, then review the evidence in the PR.</p>'
-      de: '<p>Wir setzen dafür derzeit Devin ein. Geben Sie ihm eine abgegrenzte Aufgabe und eine Testumgebung. Prüfen Sie anschließend die Nachweise im PR.</p>'
-      zh: '<p>我们目前用 Devin 执行这套流程。给它范围明确的任务和测试环境，再到 PR 中核对证据。</p>'
-      hu: '<p>Ehhez jelenleg a Devint használjuk. Adjon neki körülhatárolt feladatot és tesztkörnyezetet, majd nézze át a PR bizonyítékait.</p>'
+      en: |-
+        <p>Devin is an AI coding agent from Cognition. For the teaser fix, we give Devin the repository, a test site and two records: one with a link and one without. Devin can find the Fluid partial, adjust the condition, test both versions in a browser and open a pull request with the results.</p>
+        <p>Cognition also offers a bot template called Software Factory. It looks for improvements in a part of the codebase you choose and proposes small pull requests. The template is one tool in a software factory. The TYPO3 team still sets priorities, checks the results and approves changes.</p>
+      de: |-
+        <p>Devin ist ein KI-Programmieragent von Cognition. Für die Korrektur am Teaser geben wir Devin Zugriff auf das Repository, eine Testwebsite und zwei Datensätze: einen mit Link und einen ohne. Devin kann das Fluid-Partial finden, die Bedingung anpassen, beide Varianten im Browser testen und einen Pull Request mit den Ergebnissen öffnen.</p>
+        <p>Cognition bietet außerdem eine Bot-Vorlage namens „Software Factory“ an. Sie sucht in einem vorgegebenen Teil des Codes nach Verbesserungsmöglichkeiten und schlägt kleine Pull Requests vor. Die Vorlage ist ein Werkzeug für die KI-gestützte Softwareentwicklung. Welche Änderungen Vorrang haben und welche davon in das Projekt einfließen, entscheidet das TYPO3-Team.</p>
+      zh: |-
+        <p>Devin 是 Cognition 开发的 AI 编程智能体。修复摘要卡片时，我们让 Devin 访问代码仓库、测试站点和两条记录，一条带链接，另一条不带。Devin 可以找到 Fluid 局部模板，修改判断条件，在浏览器中测试两种情况，并提交附有测试结果的拉取请求。</p>
+        <p>Cognition 还提供名为“Software Factory”的机器人模板。它在指定的代码范围内寻找改进机会，并提出小型拉取请求。这个模板只是软件工厂中的一种工具。优先级、结果审核和变更审批仍由 TYPO3 团队负责。</p>
+      hu: |-
+        <p>A Devin a Cognition programozó MI-ágense. Az ajánló javításához hozzáférést adunk neki a kódtárhoz, egy tesztoldalhoz és két rekordhoz: az egyikben van hivatkozás, a másikban nincs. A Devin megkeresheti a Fluid-részsablont, módosíthatja a feltételt, böngészőben ellenőrizheti mindkét változatot, majd az eredményekkel együtt pull requestet nyithat.</p>
+        <p>A Cognition Software Factory néven botsablont is kínál. A kijelölt kódrészben javítási lehetőségeket keres, és kisebb pull requesteket javasol. A sablon a szoftvergyár egyik eszköze. A TYPO3-csapat határozza meg a prioritásokat, ellenőrzi az eredményeket és hagyja jóvá a módosításokat.</p>
     link: '@page:devin'
     link_text:
       en: 'How we use Devin'
