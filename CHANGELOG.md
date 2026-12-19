@@ -31,6 +31,9 @@ All notable changes to Webconsulting TYPO3 Lab are documented in this file.
   `skills/` (Skillflow reads its skills from typo3-skills since 1.7), the
   parked `.ai/mcp/mcp.json.disabled`, the completed Visual Editor 1.5/1.6 and
   Typewright plans, and four one-off reports from October.
+- Removed `apps/news-native-studio`, the PULSE prototype of July 2026. Its
+  successor is Typewright (formerly webconsulting Redaktion), developed in its
+  own repository.
 
 ### Lufox, formerly Netresearch — 2026-12-19
 
