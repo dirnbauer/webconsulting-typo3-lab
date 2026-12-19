@@ -4,6 +4,18 @@ All notable changes to Webconsulting TYPO3 Lab are documented in this file.
 
 ## Unreleased
 
+### Innesto demo and Technical features — 2026-12-19
+
+- `/innesto-demo/` opens with a hero, a 56-second overview film and the
+  four-step guide "Add a new element in four steps" (tested with Magic UI's
+  Bento Grid); the six grafted elements follow under "Examples".
+- `/technical-features/` opens with the hero "How Desiderio is built" and a
+  53-second film, and explains Content Blocks and typed Fluid components.
+- Both pages and films in German, Chinese and Hungarian.
+- Innesto 2.3.7 (was 2.3.6): `innesto:add` names `cache:flush` before
+  `extension:setup`, and registering a graft keeps the comments of the site
+  set's `config.yaml`.
+
 ### European Civilization Atlas on the Software hub — 2026-12-19
 
 - Desiderio 4.43.1 (was 4.42.3): `/software/civilization-atlas` presents the
