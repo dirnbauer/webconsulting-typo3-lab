@@ -46,6 +46,9 @@ All notable changes to Webconsulting TYPO3 Lab are documented in this file.
   their existing translations.
 - Skillflow 1.10.7 (was 1.10.6): the skill search names Lufox as publisher of
   the 16 vendored skills, after typo3-skills re-synced them from Lufox.
+- Skillflow 1.10.9: the skill dates follow typo3-skills e01ccc0, which credits
+  every skill's author and the work it adapts. The TYPO3 Skills source is
+  synced and both skill indexes are rebuilt.
 - Skillflow 1.10.8: the seven writing skills are listed under the TYPO3
   Association, whose Content and Marketing Guide holds the original prompts.
 
