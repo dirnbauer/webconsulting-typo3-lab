@@ -65,8 +65,8 @@ active names when switching from previews to the repository.
 
 ## Credits and copyright
 
-**Mathias Bolt Lesniak** wrote the [AI-assisted writing workflows](https://docs.typo3.org/m/typo3/guide-contentandmarketing/main/en-us/Content/AiAssistedWriting/Index.html#ai-assist)
-in the *TYPO3 Content and Marketing Guide*. Thank you to him and the TYPO3 Content
+**Mathias Bolt Lesniak**, with **Felicity Brand** (Open Strategy Partners), wrote the TYPO3 Association’s [AI-assisted writing workflows](https://docs.typo3.org/m/typo3/guide-contentandmarketing/main/en-us/Content/AiAssistedWriting/Index.html#ai-assist)
+in the *TYPO3 Content and Marketing Guide*. Thank you to them and the TYPO3 Content
 Group and Marketing Team. The original guide is © TYPO3 Project Contributors,
 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The seven adaptations keep
 that licence; webconsulting.at claims no copyright in them. Only the Desiderio workflow
