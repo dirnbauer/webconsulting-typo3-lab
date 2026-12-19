@@ -4,6 +4,16 @@ All notable changes to Webconsulting TYPO3 Lab are documented in this file.
 
 ## Unreleased
 
+### Image Workbench 0.3.7 and Skillspector 1.2.7 — 2026-12-19
+
+- `webconsulting/image-workbench` 0.3.7 (was 0.3.6): **Save as copy** previews
+  and fills transparent backgrounds of PNG and WebP copies. Both packages now
+  ship their GPL-2.0 `LICENSE`, which they declared but never contained;
+  Image Workbench also lists the MIT notices of its bundled editor.
+- `webconsulting/skillspector` 1.2.7 (was 1.2.6): the licence file only.
+- `.ddev/mutagen/mutagen.yml` no longer carries ignore rules for the removed
+  `apps/` folder (run `ddev mutagen reset` once).
+
 ### Innesto demo and Technical features — 2026-12-19
 
 - `/innesto-demo/` opens with a hero, a 56-second overview film and the
