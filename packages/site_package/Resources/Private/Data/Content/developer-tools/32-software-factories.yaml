@@ -26,10 +26,10 @@ blocks:
       zh: 'TYPO3 软件工厂'
       hu: 'Szoftvergyárak TYPO3-hoz'
     text:
-      en: 'Software factories combine reusable components, automated tests and code review. In our TYPO3 projects, the AI coding agent Devin turns a ticket into a proposed change. A developer checks the result and decides whether to merge it.'
-      de: 'Software Factories verbinden wiederverwendbare Bausteine, automatisierte Tests und Code-Reviews. In unseren TYPO3-Projekten schlägt der KI-Agent Devin anhand eines Tickets eine Codeänderung vor. Ein Teammitglied prüft das Ergebnis und entscheidet über die Freigabe.'
-      zh: '软件工厂将可复用组件、自动化测试和代码审查结合起来。在我们的 TYPO3 项目中，AI 编程智能体 Devin 根据工单提出代码修改方案，开发人员审核结果并决定是否合并。'
-      hu: 'A szoftvergyárakban az újrafelhasználható elemek, az automatizált tesztek és a kódellenőrzés egy folyamat részei. TYPO3-projektjeinkben a Devin MI-ágens a hibajegy alapján módosítást javasol. Egy fejlesztő ellenőrzi az eredményt, és dönt a beolvasztásról.'
+      en: 'Software factories combine reusable components, automated tests and code review. An AI coding agent turns a ticket into a proposed change; we are testing Devin for this step. A developer checks the result and decides whether to merge it.'
+      de: 'Software Factories verbinden wiederverwendbare Bausteine, automatisierte Tests und Code-Reviews. Ein KI-Agent schlägt anhand eines Tickets eine Codeänderung vor. Für diesen Schritt testen wir gerade Devin. Ein Teammitglied prüft das Ergebnis und entscheidet über die Freigabe.'
+      zh: '软件工厂将可复用组件、自动化测试和代码审查结合起来。AI 编程智能体根据工单提出代码修改方案，我们正在为这一步测试 Devin。开发人员审核结果并决定是否合并。'
+      hu: 'A szoftvergyárakban az újrafelhasználható elemek, az automatizált tesztek és a kódellenőrzés egy folyamat részei. Egy MI-ágens a hibajegy alapján módosítást javasol, ehhez a lépéshez most a Devint teszteljük. Egy fejlesztő ellenőrzi az eredményt, és dönt a beolvasztásról.'
     image:
       file: factories-assembly.webp
       alt:
@@ -158,23 +158,23 @@ blocks:
       hu: 'A TYPO3-szoftvergyár eszközei: mi a Devin feladata?'
     html:
       en: |-
-        <p>Devin is an AI coding agent from Cognition. For the teaser fix, we give Devin the repository, a test site and two records: one with a link and one without. Devin can find the Fluid partial, adjust the condition, test both versions in a browser and open a pull request with the results.</p>
+        <p>Devin is an AI coding agent from Cognition. For the teaser fix, Devin needs the repository, a test site and two records: one with a link and one without. Devin can find the Fluid partial, adjust the condition, test both versions in a browser and open a pull request with the results.</p>
         <p>Cognition also offers a bot template called Software Factory. It looks for improvements in a part of the codebase you choose and proposes small pull requests. The template is one tool in a software factory. The TYPO3 team still sets priorities, checks the results and approves changes.</p>
       de: |-
-        <p>Devin ist ein KI-Programmieragent von Cognition. Für die Korrektur am Teaser geben wir Devin Zugriff auf das Repository, eine Testwebsite und zwei Datensätze: einen mit Link und einen ohne. Devin kann das Fluid-Partial finden, die Bedingung anpassen, beide Varianten im Browser testen und einen Pull Request mit den Ergebnissen öffnen.</p>
+        <p>Devin ist ein KI-Programmieragent von Cognition. Für die Korrektur am Teaser braucht Devin Zugriff auf das Repository, eine Testwebsite und zwei Datensätze: einen mit Link und einen ohne. Devin kann das Fluid-Partial finden, die Bedingung anpassen, beide Varianten im Browser testen und einen Pull Request mit den Ergebnissen öffnen.</p>
         <p>Cognition bietet außerdem eine Bot-Vorlage namens „Software Factory“ an. Sie sucht in einem vorgegebenen Teil des Codes nach Verbesserungsmöglichkeiten und schlägt kleine Pull Requests vor. Die Vorlage ist ein Werkzeug für die KI-gestützte Softwareentwicklung. Welche Änderungen Vorrang haben und welche davon in das Projekt einfließen, entscheidet das TYPO3-Team.</p>
       zh: |-
-        <p>Devin 是 Cognition 开发的 AI 编程智能体。修复摘要卡片时，我们让 Devin 访问代码仓库、测试站点和两条记录，一条带链接，另一条不带。Devin 可以找到 Fluid 局部模板，修改判断条件，在浏览器中测试两种情况，并提交附有测试结果的拉取请求。</p>
+        <p>Devin 是 Cognition 开发的 AI 编程智能体。修复摘要卡片时，Devin 需要访问代码仓库、测试站点和两条记录，一条带链接，另一条不带。Devin 可以找到 Fluid 局部模板，修改判断条件，在浏览器中测试两种情况，并提交附有测试结果的拉取请求。</p>
         <p>Cognition 还提供名为“Software Factory”的机器人模板。它在指定的代码范围内寻找改进机会，并提出小型拉取请求。这个模板只是软件工厂中的一种工具。优先级、结果审核和变更审批仍由 TYPO3 团队负责。</p>
       hu: |-
-        <p>A Devin a Cognition programozó MI-ágense. Az ajánló javításához hozzáférést adunk neki a kódtárhoz, egy tesztoldalhoz és két rekordhoz: az egyikben van hivatkozás, a másikban nincs. A Devin megkeresheti a Fluid-részsablont, módosíthatja a feltételt, böngészőben ellenőrizheti mindkét változatot, majd az eredményekkel együtt pull requestet nyithat.</p>
+        <p>A Devin a Cognition programozó MI-ágense. Az ajánló javításához hozzáférésre van szüksége a kódtárhoz, egy tesztoldalhoz és két rekordhoz: az egyikben van hivatkozás, a másikban nincs. A Devin megkeresheti a Fluid-részsablont, módosíthatja a feltételt, böngészőben ellenőrizheti mindkét változatot, majd az eredményekkel együtt pull requestet nyithat.</p>
         <p>A Cognition Software Factory néven botsablont is kínál. A kijelölt kódrészben javítási lehetőségeket keres, és kisebb pull requesteket javasol. A sablon a szoftvergyár egyik eszköze. A TYPO3-csapat határozza meg a prioritásokat, ellenőrzi az eredményeket és hagyja jóvá a módosításokat.</p>
     link: '@page:devin'
     link_text:
-      en: 'How we use Devin'
-      de: 'So setzen wir Devin ein'
-      zh: '我们如何使用 Devin'
-      hu: 'Hogyan használjuk a Devint'
+      en: 'Devin for TYPO3'
+      de: 'Devin für TYPO3'
+      zh: '面向 TYPO3 的 Devin'
+      hu: 'Devin TYPO3-hoz'
   - id: related
     type: cards
     header:
