@@ -4,7 +4,7 @@
     "root": 505,
     "language": 0,
     "languageCode": "en",
-    "_note": "Innesto demo (/innesto-demo/, page 1032): keeps the 6 Innesto elements that read well (marquee, stats-area-chart, stats-segmented-progress, stats-status, stats-usage-breakdown, terminal), deletes the other 13 from the page (the element types stay installed and in the element library), renames the page and adds the sources section with a thank-you note at the bottom. Translations: sitepackage:content:translate --site=desiderio --pages=1032.",
+    "_note": "Innesto demo (/innesto-demo/, page 1032): keeps the 6 Innesto elements that read well (marquee, stats-area-chart, stats-segmented-progress, stats-status, stats-usage-breakdown, terminal), deletes the other 13 from the page (the element types stay installed and in the element library), renames the page and adds the sources section with a thank-you note at the bottom. Translations: sitepackage:content:translate --site=desiderio --pages=1032. Since 2026-12-19 the page opens like the feature pages: a hero (title screen-reader only), the film innesto-demo with its transcript (sitepackage:films:seed puts both after the hero), the four steps of adding an element, then a short heading above the six demo elements.",
     "records": [
         {
             "table": "pages",
@@ -370,6 +370,196 @@
                 "content": "<p>Thank you, <a href=\"https://magicui.design\">Magic UI</a> team and <a href=\"https://ephraimduncan.com\">Ephraim Duncan</a> (<a href=\"https://blocks.so\">blocks.so</a>), for sharing these components under the MIT licence. Thanks to <a href=\"https://ui.shadcn.com\">shadcn</a> for the registry format.</p>",
                 "variant": "muted",
                 "alignment": "center"
+            }
+        },
+        {
+            "table": "pages",
+            "uid": 1032,
+            "set": {
+                "tx_desiderio_h1_sronly": 1
+            },
+            "_context": {
+                "page": 1032,
+                "why": "the hero shows the title, as on every page that opens with a hero"
+            }
+        },
+        {
+            "table": "tt_content",
+            "action": "create",
+            "key": "innesto_demo_hero",
+            "pid": 1032,
+            "match": {
+                "pid": 1032,
+                "CType": "desiderio_herosaas",
+                "sys_language_uid": 0
+            },
+            "set": {
+                "CType": "desiderio_herosaas",
+                "colPos": 0,
+                "sys_language_uid": 0,
+                "hidden": 0,
+                "header_layout": 2,
+                "badge_text": "Innesto demo",
+                "header": "Turn a shadcn component into a TYPO3 element",
+                "subheadline": "Innesto fetches a component from a shadcn registry, converts it to Desiderio’s design tokens and writes a Content Block. Editors then fill it in like any other element. Below: how to add one, and six grafted elements.",
+                "primary_button_text": "Get Innesto",
+                "primary_button_link": "https://github.com/dirnbauer/innesto",
+                "secondary_button_text": "About Innesto",
+                "secondary_button_link": "/features/innesto/"
+            },
+            "files": {
+                "dashboard_image": [
+                    {
+                        "source": "EXT:site_package/Resources/Public/Images/Innesto/innesto-demo-hero-3f2fe399.webp",
+                        "folder": "1:/user_upload/innesto/",
+                        "alternative": "Innesto’s Stats with Area Chart element on this page: event volume in Frankfurt and Dublin with three small area charts.",
+                        "title": "Stats with Area Chart, grafted from blocks.so",
+                        "description": "Live screenshot from the TYPO3 v14 lab."
+                    }
+                ]
+            },
+            "_context": {
+                "page": 1032,
+                "why": "the page opens like the feature pages; the film follows the hero"
+            }
+        },
+        {
+            "table": "how_to_steps_items",
+            "action": "create",
+            "key": "innesto_step_graft",
+            "pid": 1032,
+            "match": {
+                "pid": 1032,
+                "title": "Graft the component with one command",
+                "sys_language_uid": 0
+            },
+            "set": {
+                "title": "Graft the component with one command",
+                "content": "<p>innesto:add fetches the registry item, converts its CSS to Desiderio’s design tokens, writes the Content Block and lists it in the Innesto site set, so it appears in the content wizard.</p><pre><code>vendor/bin/typo3 innesto:add magicui/bento-grid --key feature-bento --ai</code></pre><p>With <code>--ai</code> the same command also runs the finishing pass through the Claude CLI: it turns the React markup into Fluid with Desiderio components, models the editor fields and writes demo content. In our test that took three and a half minutes. Under DDEV the Claude CLI runs on your computer, not in the container: there, innesto:add prints the command for the pass.</p>",
+                "sys_language_uid": 0,
+                "hidden": 0
+            }
+        },
+        {
+            "table": "how_to_steps_items",
+            "action": "create",
+            "key": "innesto_step_review",
+            "pid": 1032,
+            "match": {
+                "pid": 1032,
+                "title": "Review it, then install it",
+                "sys_language_uid": 0
+            },
+            "set": {
+                "title": "Review it, then install it",
+                "content": "<p>Read the result like a pull request and run Innesto’s unit tests, which check tokens, components and fields. Then flush the caches first, so TYPO3 finds the new element, and create its tables:</p><pre><code>vendor/bin/typo3 cache:flush\nvendor/bin/typo3 extension:setup</code></pre>",
+                "sys_language_uid": 0,
+                "hidden": 0
+            }
+        },
+        {
+            "table": "how_to_steps_items",
+            "action": "create",
+            "key": "innesto_step_add",
+            "pid": 1032,
+            "match": {
+                "pid": 1032,
+                "title": "Add it to a page",
+                "sys_language_uid": 0
+            },
+            "set": {
+                "title": "Add it to a page",
+                "content": "<p>Editors open the content wizard, search for the element and add it like any other. To try it quickly, innesto:seed puts the element with its demo content on a page:</p><pre><code>vendor/bin/typo3 innesto:seed &lt;page-uid&gt; --element feature-bento</code></pre>",
+                "sys_language_uid": 0,
+                "hidden": 0
+            },
+            "files": {
+                "image": [
+                    {
+                        "source": "EXT:site_package/Resources/Public/Images/Innesto/innesto-graft-wizard-1bf92325.webp",
+                        "folder": "1:/user_upload/innesto/",
+                        "alternative": "The TYPO3 content wizard, searched for “bento”: the new element Bento Grid with its icon and description.",
+                        "title": "The content wizard finds the new Bento Grid element",
+                        "description": "Test run in the TYPO3 v14 lab, 19 December 2026."
+                    }
+                ]
+            }
+        },
+        {
+            "table": "how_to_steps_items",
+            "action": "create",
+            "key": "innesto_step_fill",
+            "pid": 1032,
+            "match": {
+                "pid": 1032,
+                "title": "Fill in the fields",
+                "sys_language_uid": 0
+            },
+            "set": {
+                "title": "Fill in the fields",
+                "content": "<p>The fields come from the element’s config.yaml: here a heading and a list of feature cards with icon, text and link. The element paints only with Desiderio tokens, so it follows every preset and dark mode.</p>",
+                "sys_language_uid": 0,
+                "hidden": 0
+            },
+            "files": {
+                "image": [
+                    {
+                        "source": "EXT:site_package/Resources/Public/Images/Innesto/innesto-graft-result-f0188d03.webp",
+                        "folder": "1:/user_upload/innesto/",
+                        "alternative": "The Bento Grid element on a Desiderio page: the heading “Plan, write and ship without switching tools” above feature cards with icons.",
+                        "title": "The Bento Grid element on a page",
+                        "description": "Test run in the TYPO3 v14 lab, 19 December 2026."
+                    }
+                ]
+            }
+        },
+        {
+            "table": "tt_content",
+            "action": "create",
+            "key": "innesto_demo_howto",
+            "pid": "-@innesto_demo_hero",
+            "match": {
+                "pid": 1032,
+                "CType": "desiderio_howtosteps",
+                "sys_language_uid": 0
+            },
+            "set": {
+                "CType": "desiderio_howtosteps",
+                "colPos": 0,
+                "sys_language_uid": 0,
+                "hidden": 0,
+                "header": "Add a new element in four steps",
+                "description": "<p>We tried it on 19 December 2026 with Magic UI’s Bento Grid. One command creates the element, a finishing pass completes it. The pictures show that test run; the Bento Grid is not part of this page.</p>",
+                "desiderio_howtosteps_items": "@innesto_step_graft,@innesto_step_review,@innesto_step_add,@innesto_step_fill"
+            },
+            "_context": {
+                "page": 1032,
+                "why": "what the page shows first after the film: how an element gets here"
+            }
+        },
+        {
+            "table": "tt_content",
+            "action": "create",
+            "key": "innesto_demo_examples",
+            "pid": "-@innesto_demo_howto",
+            "match": {
+                "pid": 1032,
+                "CType": "desiderio_headersection",
+                "sys_language_uid": 0
+            },
+            "set": {
+                "CType": "desiderio_headersection",
+                "colPos": 0,
+                "sys_language_uid": 0,
+                "hidden": 0,
+                "eyebrow": "Examples",
+                "header": "Six elements grafted with Innesto",
+                "subheadline": "Each one began as a shadcn registry component. Editors fill in their fields like those of any other Desiderio element.",
+                "variant": "center"
+            },
+            "_context": {
+                "page": 1032,
+                "why": "introduces the demo elements, which now follow the explanation"
             }
         }
     ]
