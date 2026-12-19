@@ -28,6 +28,11 @@ ACCENT = '#62e7d2'
 KEYS = ('publicsites', 'factories', 'devin')
 
 
+def hero_filename(key):
+    # The original factories.webp diagram is still cached by returning visitors.
+    return 'factories-assembly.webp' if key == 'factories' else f'{key}.webp'
+
+
 def run(*args):
     subprocess.run(args, check=True)
 
@@ -81,7 +86,6 @@ def heroes(tmp):
     draw.text((165, 86), 'Österreich', font=font(54, True), fill=PAPER)
     image.save(HERO / 'publicsites.webp', quality=89)
 
-    # factories.webp is a checked-in illustration, used directly by plate().
     image, draw = canvas()
     draw.rounded_rectangle((92, 110, 1348, 705), 24, fill='#172c42', outline='#46667c', width=2)
     draw.text((140, 153), 'Guard empty links in the teaser', font=font(54, True), fill=PAPER)
@@ -146,7 +150,7 @@ def plate(title, key, label=None, number=0, total=1):
     xy = (610, 147)
     draw.rounded_rectangle((xy[0]-3, xy[1]-3, xy[0]+art_size[0]+3, xy[1]+art_size[1]+3),
                            12, fill='#45657a')
-    image.paste(cover(HERO / f'{key}.webp', art_size, (.43, .22)), xy)
+    image.paste(cover(HERO / hero_filename(key), art_size, (.43, .22)), xy)
     return image
 
 
@@ -209,7 +213,7 @@ def build_film(key, tmp, strings, speech):
                      if path.read_text().startswith(f'key: {key}\n'))
     page = yaml.safe_load(page_path.read_text())
     hero = next(block for block in page['blocks'] if block['id'] == 'hero')
-    assert hero['image']['file'] == f'{key}.webp'
+    assert hero['image']['file'] == hero_filename(key)
     title = hero['header']
     description = {lang: f'<p>{html.escape(page["description"][lang], quote=False)}</p>'
                    for lang in LANGS}
