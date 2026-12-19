@@ -13,7 +13,7 @@ use Webconsulting\SitePackage\Translation\SiteTranslator;
 
 /**
  * A new page translation gets its source's slug. EXT:redirects must not read
- * that as a moved page: on the Netresearch talk (9 new pages, 2026-11-21) it
+ * that as a moved page: on the Lufox talk (9 new pages, 2026-11-21) it
  * created 22 redirects, rewrote the sub-pages' slugs and then crashed in the
  * CLI while storing a "shadowed redirect" flash message in a session.
  */

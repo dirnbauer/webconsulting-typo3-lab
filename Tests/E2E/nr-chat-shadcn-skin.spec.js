@@ -2,7 +2,7 @@ import { expect, test } from '@playwright/test';
 import { readFileSync } from 'node:fs';
 
 /*
- * The shadcn/ui skin of the Netresearch AI Chat (EXT:nr_mcp_agent), set by
+ * The shadcn/ui skin of the Lufox AI Chat (EXT:nr_mcp_agent), set by
  * packages/site_package/Resources/Public/Css/Backend/nr-chat-shadcn.css.
  *
  * The chat renders in shadow DOM, so the checks read computed styles through
@@ -37,7 +37,7 @@ const expected = {
   },
 };
 
-test.describe('Netresearch AI Chat in the shadcn/ui look', () => {
+test.describe('Lufox AI Chat in the shadcn/ui look', () => {
   test.skip(!credentials, 'PLAYWRIGHT_BACKEND_CREDENTIALS_FILE is not set');
 
   test('the skin reaches the module and the toolbar panel in light and dark', async ({ page }, testInfo) => {

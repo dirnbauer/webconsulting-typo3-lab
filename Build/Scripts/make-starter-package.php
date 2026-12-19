@@ -9,7 +9,7 @@ declare(strict_types=1);
  *
  * The starter ships a clean DDEV + Composer + Vite base installation with every
  * public TYPO3 Lab package (Desiderio, Astryx, Innesto, Poppy, Webcon Templates,
- * Netresearch AI stack, Solr 14, News 14, Blog 14 and all public webconsulting
+ * Lufox AI stack, Solr 14, News 14, Blog 14 and all public webconsulting
  * extensions) — without any database dump, Fileadmin files or secrets.
  *
  * Only packages that cannot be installed publicly without an in2code Early
@@ -430,7 +430,7 @@ GITIGNORE . "\n";
 
 A clean TYPO3 v14 base installation preconfigured with {$publicPackageCount} public
 Composer packages from the Webconsulting TYPO3 Lab — including Desiderio, Astryx,
-Innesto, Visual Editor + Enhancements, Poppy, Webcon Templates, the Netresearch AI
+Innesto, Visual Editor + Enhancements, Poppy, Webcon Templates, the Lufox AI
 stack, Solr 14, News 14, Blog 14 and all public webconsulting extensions.
 
 This archive contains **no database dump, no Fileadmin files and no secrets**.

@@ -31,13 +31,13 @@ Six layers. Every component is open source or self-hostable; every layer is exch
 | # | Layer | Component | Author / origin | Status |
 |---|---|---|---|---|
 | L1 | Content platform | TYPO3 v14.3 LTS + Desiderio design system | TYPO3 Association & community · webconsulting | ✅ |
-| L2 | LLM abstraction | `nr-llm` | **Netresearch DTT GmbH** | ✅ core · ⭕ named EU profiles |
-| L3 | Credential custody | `nr-vault` | **Netresearch DTT GmbH** | ✅ |
+| L2 | LLM abstraction | `nr-llm` | **Lufox Digital GmbH** | ✅ core · ⭕ named EU profiles |
+| L3 | Credential custody | `nr-vault` | **Lufox Digital GmbH** | ✅ |
 | L4 | MCP tool surface | `typo3-mcp-server` (lab fork) | Marco Pfeiffer / hauptsacheNet · lab fork | ✅ |
 | L5 | Abilities registry | `typo3-abilities` + `typo3-capability-manifest` | webconsulting | ✅ core · 🌱 REST projection |
-| L6 | Audit & trace | Skillflow runs · abilities traces · nr-vault audit log | webconsulting · Netresearch DTT GmbH | 🌱 partial — see items 13/15 |
+| L6 | Audit & trace | Skillflow runs · abilities traces · nr-vault audit log | webconsulting · Lufox Digital GmbH | 🌱 partial — see items 13/15 |
 
-**Credit where it is due:** the LLM foundation of this architecture — `nr-llm`, `nr-vault` and `nr-mcp-agent`, the AI Chat the lab's backend runs since 2026-11-20, and `t3-cowriter` — is the work of [Netresearch DTT GmbH](https://github.com/netresearch); the MCP server originates from Marco Pfeiffer (hauptsacheNet, [`hn/typo3-mcp-server`](https://github.com/hauptsacheNet/typo3-mcp-server)); TYPO3 itself is the product of the TYPO3 Association and its open-source community. The lab's contribution is selection, hardening, the registry and trace layers, the modern governed chat surfaces, and this composition.
+**Credit where it is due:** the LLM foundation of this architecture — `nr-llm`, `nr-vault` and `nr-mcp-agent`, the AI Chat the lab's backend runs since 2026-11-20, and `t3-cowriter` — is the work of [Lufox Digital GmbH](https://github.com/lufox-digital) (formerly Netresearch DTT GmbH); the MCP server originates from Marco Pfeiffer (hauptsacheNet, [`hn/typo3-mcp-server`](https://github.com/hauptsacheNet/typo3-mcp-server)); TYPO3 itself is the product of the TYPO3 Association and its open-source community. The lab's contribution is selection, hardening, the registry and trace layers, the modern governed chat surfaces, and this composition.
 
 ### L1 — Content platform: TYPO3 v14 LTS
 

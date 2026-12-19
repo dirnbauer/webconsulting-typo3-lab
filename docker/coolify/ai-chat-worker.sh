@@ -1,5 +1,5 @@
 #!/bin/sh
-# Keeps one Netresearch AI Chat worker (`typo3 ai-chat:worker`, EXT:nr_mcp_agent)
+# Keeps one Lufox AI Chat worker (`typo3 ai-chat:worker`, EXT:nr_mcp_agent)
 # running: whenever it ends, a new one starts.
 #
 # The chat runs with processingStrategy=worker (packages/site_package/

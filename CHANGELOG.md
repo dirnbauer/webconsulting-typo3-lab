@@ -4,6 +4,18 @@ All notable changes to Webconsulting TYPO3 Lab are documented in this file.
 
 ## Unreleased
 
+### Lufox, formerly Netresearch — 2026-12-19
+
+- Netresearch DTT GmbH is now Lufox Digital GmbH (`github.com/lufox-digital`).
+  Docs, comments, command descriptions and the AI Chat's system prompt name
+  Lufox. Composer packages keep their `netresearch/*` names, PHP namespaces
+  and the `/ai/netresearch-talk/` slug stay. Seed data and Desiderio's
+  showcase keep the old English source on purpose:
+  `sitepackage:apply-lab-highlights` rewrites it to the Lufox credits with
+  their existing translations.
+- Skillflow 1.10.7 (was 1.10.6): the skill search names Lufox as publisher of
+  the 16 vendored skills, after typo3-skills re-synced them from Lufox.
+
 ### Records List Types & Examples 2.1.1 — 2026-12-08
 
 - `webconsulting/records-list-types` ^2.1.1 and

@@ -1,5 +1,5 @@
 /*
- * The Netresearch AI Chat (EXT:nr_mcp_agent) in the shadcn/ui look, by CSS only.
+ * The Lufox AI Chat (EXT:nr_mcp_agent) in the shadcn/ui look, by CSS only.
  *
  * Registered in ext_localconf.php as a backend stylesheet, so TYPO3 loads it
  * into every backend document: the module iframe (<nr-chat-app>) and the top
@@ -109,7 +109,7 @@ ai-chat-panel {
 
   /* Context chips above the composer: secondary for the page, card for the
      element; the element marker is primary with a primary-foreground dot
-     instead of Netresearch's black and lime. */
+     instead of Lufox's black and lime. */
   --nr-chat-chip-page-bg: var(--webcon-chat-secondary);
   --nr-chat-chip-page-text: var(--webcon-chat-secondary-foreground);
   --nr-chat-chip-element-bg: var(--webcon-chat-card);

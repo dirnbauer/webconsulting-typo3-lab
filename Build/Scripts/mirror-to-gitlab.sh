@@ -39,7 +39,7 @@ REPOS=(
   "$LAB"/packages/webcon_jev
   "$LAB"/packages/workos_auth
   "$LAB"/packages/x402_paywall
-  # No longer installed (2026-11-20): the Netresearch chat (nr-mcp-agent)
+  # No longer installed (2026-11-20): the Lufox chat (nr-mcp-agent)
   # replaced the AI assistant. Its clone stays, and so does its GitLab mirror:
   # an image of an older lab commit is rebuilt from it.
   "$LAB"/packages/ai_assistant

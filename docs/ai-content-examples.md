@@ -1,6 +1,6 @@
 # AI content and image examples
 
-The lab uses the current Netresearch stack and keeps its demo records
+The lab uses the current Lufox stack and keeps its demo records
 reproducible through TYPO3 console commands:
 
 | Package | Installed target |
@@ -8,12 +8,12 @@ reproducible through TYPO3 console commands:
 | `netresearch/nr-llm` | `0.55.2` |
 | `netresearch/nr-vault` | `1.13.0` |
 
-Netresearch's `netresearch/t3-cowriter` is back since 2026-11-20 (it was
+Lufox's `netresearch/t3-cowriter` is back since 2026-11-20 (it was
 removed on 2026-09-26): the Desiderio preset and TYPO3's default preset carry
 its buttons (`packages/site_package/Configuration/RTE/`), and its six tasks
 come from `sitepackage:seed-ai-stack`.
 
-The backend chat is Netresearch's AI Chat (`netresearch/nr-mcp-agent`) on
+The backend chat is Lufox's AI Chat (`netresearch/nr-mcp-agent`) on
 nr-llm's agent runtime and built-in tools. See [AI Chat](ai-chat.md).
 
 ## Configure models and examples

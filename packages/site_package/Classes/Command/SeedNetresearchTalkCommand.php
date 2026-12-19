@@ -26,7 +26,7 @@ use Webconsulting\SitePackage\NetresearchTalk\TalkOrdering;
 use Webconsulting\SitePackage\NetresearchTalk\TalkPayload;
 
 /**
- * The Netresearch talk "KI in TYPO3" (Sebastian Mendel, MTUG München,
+ * The Lufox talk "KI in TYPO3" (Sebastian Mendel, MTUG München,
  * 9 November 2026) as one lab-owned Desiderio page below /ai, plus a card on
  * /ai and on /resources.
  *
@@ -54,7 +54,7 @@ use Webconsulting\SitePackage\NetresearchTalk\TalkPayload;
  * modification time; the command then flushes the page caches of the pages
  * that show the file.
  */
-#[AsCommand(name: 'sitepackage:seed-netresearch-talk', description: 'Publish the Netresearch talk and its cards on /ai and /resources.')]
+#[AsCommand(name: 'sitepackage:seed-netresearch-talk', description: 'Publish the Lufox talk and its cards on /ai and /resources.')]
 final class SeedNetresearchTalkCommand extends Command
 {
     public const PARENT_SLUG = '/ai';

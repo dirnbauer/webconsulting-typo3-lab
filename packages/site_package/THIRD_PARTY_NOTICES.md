@@ -62,10 +62,10 @@ gone from the pauses, and under the voice the separation leaves at most a trace 
   `Resources/Public/Images/Redaktion/`, `Resources/Public/Images/NetresearchTalk/`,
   `Resources/Public/Images/Blog/AiAssistant/` and `Resources/Private/ContentImages/blog/v14/blog-templates-*.webp`.
   They show the user interfaces of TYPO3 and of the extensions installed there, including
-  Netresearch's AI extensions.
+  Lufox's AI extensions.
 - SVG diagrams drawn for the lab: `Resources/Public/Images/DeveloperTools/`, `Resources/Public/Images/Poppy/`.
 - `Resources/Public/Css/Backend/nr-chat-shadcn.css` is webconsulting's own stylesheet. It
-  restyles the Netresearch AI Chat extension and contains none of its code.
+  restyles the Lufox AI Chat extension and contains none of its code.
 - Content payloads under `Resources/Private/Data/Content/` refer to some files that live
   only in a site's `fileadmin` and are not part of this package.
 
