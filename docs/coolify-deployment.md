@@ -476,7 +476,7 @@ step. A failed migration is logged and the container still serves, so the
 problem is visible in both the logs and the site rather than hidden behind a
 boot loop.
 
-On start the container also prepares the Netresearch AI Chat
+On start the container also prepares the Lufox AI Chat
 ([ai-chat.md](ai-chat.md)): it writes the chat's task uid into `settings.php`
 (`sitepackage:seed-ai-stack --settings-only`, `TYPO3_CHAT_SETTINGS=0` to skip),
 would run `ai-chat:cleanup --delete-after-days=90` if `TYPO3_CHAT_CLEANUP`

@@ -124,7 +124,7 @@ fi
 # stamped (without it a provider falls back to the strictest zone, and runs
 # lose their diagnostics, code and configuration tools), the never-applied 30 s
 # API timeout becomes 120 s, and well-known embedding models get their vector
-# size. nr-mcp-agent 0.39 (the Netresearch AI Chat): a stored English
+# size. nr-mcp-agent 0.39 (the Lufox AI Chat): a stored English
 # "waiting for approval" sentence is cleared; the messages of the chats from
 # its earlier install move from the conversation rows into their own table,
 # then each conversation gets its last-message time. All of them only fill or
@@ -187,7 +187,7 @@ if [ "${TYPO3_FLUSH_PAGE_CACHE:-1}" = "1" ]; then
         || echo "entrypoint: WARNING page cache flush failed; pages may render from the previous release" >&2
 fi
 
-# The Netresearch AI Chat (EXT:nr_mcp_agent) finds the nr-llm task it runs on
+# The Lufox AI Chat (EXT:nr_mcp_agent) finds the nr-llm task it runs on
 # by uid (llmTaskUid). The uid belongs to this database, and settings.php is
 # rebuilt from settings.php.example by every image, so the start writes it again
 # from the task's identifier ("backend-ai-chat"). It only reads the database and

@@ -13,7 +13,7 @@ use Webconsulting\SitePackage\ContentAudit\FieldRole;
 use Webconsulting\SitePackage\NetresearchTalk\TalkPayload;
 
 /**
- * The shipped Netresearch talk payload: consistent keys and markers, only
+ * The shipped Lufox talk payload: consistent keys and markers, only
  * fields the Desiderio elements have, well-formed links, every image slot
  * declared, the copy canon met (quotations excepted) and the attribution at
  * the top of the page.
@@ -245,7 +245,7 @@ final class TalkPayloadTest extends TestCase
         foreach ($slots['slots'] as $slot) {
             self::assertNotSame('', trim((string)$slot['shows']), $slot['file'] . ' says what the capture must show');
         }
-        // Netresearch's own captures are never shipped (their file names start like this).
+        // Lufox's own captures are never shipped (their file names start like this).
         foreach (glob(dirname(TalkPayload::DIRECTORY, 4) . '/Public/Images/NetresearchTalk/*') ?: [] as $file) {
             self::assertDoesNotMatchRegularExpression('/-light-2026-|^04-ai-search|landingpage-preview-detail-2026/', basename($file));
         }

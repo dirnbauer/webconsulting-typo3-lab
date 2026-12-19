@@ -14,7 +14,7 @@ use TYPO3\CMS\Core\Core\Bootstrap;
 use Webconsulting\SitePackage\AiStack\AiStackSeeder;
 
 /**
- * Configures the Netresearch AI stack (nr-llm, nr-mcp-agent, t3-cowriter) the
+ * Configures the Lufox AI stack (nr-llm, nr-mcp-agent, t3-cowriter) the
  * same way locally and in production; see {@see AiStackSeeder}.
  *
  * Production runs it once per data run (docs/content/seeding.md). The
@@ -24,7 +24,7 @@ use Webconsulting\SitePackage\AiStack\AiStackSeeder;
  */
 #[AsCommand(
     name: 'sitepackage:seed-ai-stack',
-    description: 'Configure the Netresearch AI chat, the Cowriter tasks, the chat tools, the editor grants and the Skillflow stage review (idempotent).',
+    description: 'Configure the Lufox AI chat, the Cowriter tasks, the chat tools, the editor grants and the Skillflow stage review (idempotent).',
 )]
 final class SeedAiStackCommand extends Command
 {

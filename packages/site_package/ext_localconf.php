@@ -111,7 +111,7 @@ $GLOBALS['TYPO3_CONF_VARS']['LANG']['resourceOverrides']['de']['EXT:backend/Reso
 $GLOBALS['TYPO3_CONF_VARS']['LANG']['resourceOverrides']['de']['EXT:seo/Resources/Private/Language/db.xlf'][]
     = 'EXT:site_package/Resources/Private/Language/Overrides/de.seo_db.xlf';
 
-// German labels of the Netresearch AI stack (chat, dashboard widgets, nr-llm)
+// German labels of the Lufox AI stack (chat, dashboard widgets, nr-llm)
 // in the "Sie" form: the shipped ones say "du". The list and the reasons are
 // in Translation\FormalGermanLabels.
 foreach (\Webconsulting\SitePackage\Translation\FormalGermanLabels::registrations() as $formalLabelKey => $formalLabelFiles) {
@@ -121,7 +121,7 @@ foreach (\Webconsulting\SitePackage\Translation\FormalGermanLabels::registration
 }
 unset($formalLabelKey, $formalLabelFiles, $formalLabelFile);
 
-// Netresearch AI Chat (EXT:nr_mcp_agent): every chat turn goes to a waiting
+// Lufox AI Chat (EXT:nr_mcp_agent): every chat turn goes to a waiting
 // `ai-chat:worker`. The extension's default, "exec", starts a PHP process per
 // turn from the web request and takes the binary from PHP_BINARY, which is an
 // empty string under Apache's mod_php in the production image, so no turn

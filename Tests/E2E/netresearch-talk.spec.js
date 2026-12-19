@@ -83,7 +83,7 @@ for (const prefix of LANGUAGES) {
   test(`${prefix}${TALK} redirects its former subpages to sections`, async ({ request }) => {
     const hub = `${prefix}${TALK}`;
     const response = await request.get(hub);
-    test.skip(response.status() === 404, "The Netresearch talk has not been seeded.");
+    test.skip(response.status() === 404, "The Lufox talk has not been seeded.");
     expect(response.status()).toBe(200);
 
     const oldSlugs = [...SECTIONS, "technical-details"];

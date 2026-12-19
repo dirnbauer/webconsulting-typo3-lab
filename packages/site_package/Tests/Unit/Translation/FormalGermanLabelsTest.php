@@ -11,7 +11,7 @@ use Webconsulting\SitePackage\Translation\FormalGermanLabels;
 
 /**
  * Guard for the owner rule "German copy uses Sie" in the backend labels of the
- * Netresearch AI stack: every German label these packages ship, with the
+ * Lufox AI stack: every German label these packages ship, with the
  * lab's overrides applied, must not address the reader informally.
  *
  * Informal is canon.yaml's `address.sie` pattern (du, dich, dein…, euch,

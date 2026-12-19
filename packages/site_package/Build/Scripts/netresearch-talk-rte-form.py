@@ -1,4 +1,4 @@
-"""Bring rich text of the Netresearch talk payload into the form TYPO3's RTE transformation stores.
+"""Bring rich text of the Lufox talk payload into the form TYPO3's RTE transformation stores.
 
 Observed on lab-nr (TYPO3 14.3, first seed 2026-11-21): a rich text value that contains <br> is stored
 with every <br> written as <br /> and with CRLF between its top-level block elements. Values without

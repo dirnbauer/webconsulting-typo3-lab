@@ -14,7 +14,7 @@ use TYPO3\CMS\Core\Database\Connection;
 use TYPO3\CMS\Core\Database\ConnectionPool;
 
 /**
- * Releases the Netresearch AI Chat turns (EXT:nr_mcp_agent) that a container
+ * Releases the Lufox AI Chat turns (EXT:nr_mcp_agent) that a container
  * stop or an OOM kill interrupted.
  *
  * A running turn holds its conversation in `locked` (or `tool_loop`). The

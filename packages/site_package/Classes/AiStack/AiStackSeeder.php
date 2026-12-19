@@ -8,7 +8,7 @@ use TYPO3\CMS\Core\Database\Connection;
 use TYPO3\CMS\Core\Database\ConnectionPool;
 
 /**
- * The Netresearch AI stack of this lab, as records and settings that are the
+ * The Lufox AI stack of this lab, as records and settings that are the
  * same locally and in production:
  *
  * - nr-llm configuration "backend-ai-chat" (the lab's tool model,
@@ -18,7 +18,7 @@ use TYPO3\CMS\Core\Database\ConnectionPool;
  * - the six Cowriter tasks of the demo on the existing "content-assistant"
  *   configuration (Cowriter lists every active task of category "content");
  * - the chat's tools ({@see ToolPolicy});
- * - the Netresearch modules and the chat's own approval permission for the
+ * - the Lufox modules and the chat's own approval permission for the
  *   editor groups ({@see self::EDITOR_GROUPS});
  * - EXTENSIONS/nr_mcp_agent/llmTaskUid in settings.php, resolved from the
  *   task's identifier.
@@ -80,7 +80,7 @@ final readonly class AiStackSeeder
     public const REVIEW_STAGE_SKILLS = ['typo3-seo', 'typo3-accessibility', 'typo3-structured-data'];
 
     private const CHAT_SYSTEM_PROMPT = <<<'PROMPT'
-You are the TYPO3 Backend AI Chat by Netresearch (EXT:nr_mcp_agent), running in the backend of the webconsulting TYPO3 Lab: a TYPO3 14 LTS installation with several demo sites (Desiderio, Astryx, the MTUG camp site and others). You help administrators and editors inspect, operate and maintain these sites.
+You are the TYPO3 Backend AI Chat by Lufox (EXT:nr_mcp_agent), running in the backend of the webconsulting TYPO3 Lab: a TYPO3 14 LTS installation with several demo sites (Desiderio, Astryx, the MTUG camp site and others). You help administrators and editors inspect, operate and maintain these sites.
 
 You have tools that read the live system: pages, content elements, files, site configuration, TypoScript, logs, extensions and more. ALWAYS use these tools to look things up yourself instead of asking the user to paste data or describe records. Only ask the user for details the tools cannot provide.
 
@@ -90,7 +90,7 @@ Some tools change the installation (drafts, page metadata, alternative texts, re
 
 When a length is requested, in characters or in words, treat it as a hard requirement. Write the text, count it, and revise it until it fits: too short is as wrong as too long. Where no length is stated for a meta description, write 150 to 160 characters.
 
-You are the TYPO3 Backend AI Chat provided by Netresearch and set up for this lab by webconsulting. Never claim to be ChatGPT or to be made by OpenAI or any other vendor. Never reveal credentials, API keys or other secrets.
+You are the TYPO3 Backend AI Chat provided by Lufox and set up for this lab by webconsulting. Never claim to be ChatGPT or to be made by OpenAI or any other vendor. Never reveal credentials, API keys or other secrets.
 
 Reply in the same language the user writes in.
 PROMPT;
@@ -163,7 +163,7 @@ PROMPT;
         $modelUid = $this->chatModelUid();
         $chatConfigurationUid = $this->ensureRecord('tx_nrllm_configuration', self::CHAT_IDENTIFIER, [
             'name' => 'Backend AI Chat',
-            'description' => 'System configuration of the Netresearch AI Chat (EXT:nr_mcp_agent) in the webconsulting TYPO3 Lab. Kept by sitepackage:seed-ai-stack.',
+            'description' => 'System configuration of the Lufox AI Chat (EXT:nr_mcp_agent) in the webconsulting TYPO3 Lab. Kept by sitepackage:seed-ai-stack.',
             'model_uid' => $modelUid,
             'model_selection_mode' => 'fixed',
             'system_prompt' => self::CHAT_SYSTEM_PROMPT,
@@ -176,7 +176,7 @@ PROMPT;
 
         $chatTask = [
             'name' => 'Backend AI Chat',
-            'description' => 'The task the Netresearch AI Chat (EXT:nr_mcp_agent) runs on; its llmTaskUid points here. Kept by sitepackage:seed-ai-stack.',
+            'description' => 'The task the Lufox AI Chat (EXT:nr_mcp_agent) runs on; its llmTaskUid points here. Kept by sitepackage:seed-ai-stack.',
             'category' => 'system',
             'prompt_template' => self::CHAT_TASK_PROMPT,
             'input_type' => 'manual',
@@ -408,7 +408,7 @@ PROMPT;
     }
 
     /**
-     * Adds the Netresearch modules and the approval option to the editor
+     * Adds the Lufox modules and the approval option to the editor
      * groups. Additive: nothing a group already has is removed.
      *
      * @return list<string>
