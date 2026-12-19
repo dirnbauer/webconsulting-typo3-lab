@@ -7,3 +7,9 @@ plugin.tx_femanager {
   # No picture of a visitor ends up on a public address.
   settings.misc.uploadFolder =
 }
+
+# TYPO3 drops links to pages a visitor may not open. The cards of these two
+# topics keep them: the click leads to the login and from there to the page.
+[traverse(page, "slug") matches "#^/features/(members|downloads)(/|$)#"]
+config.typolinkLinkAccessRestrictedPages = NONE
+[global]

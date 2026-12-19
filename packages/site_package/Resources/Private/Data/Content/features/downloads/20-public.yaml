@@ -23,16 +23,21 @@ blocks:
       zh: '面向所有人'
       hu: 'Mindenkinek'
     set: {filelink_size: 1, uploads_description: 1, uploads_type: 1}
-  - id: next
-    type: callout
-    variant: info
+  - id: memberfiles
+    type: highlight
     header:
       en: 'The other case'
       de: 'Der andere Fall'
       zh: '另一种情况'
       hu: 'A másik eset'
     html:
-      en: '<p>The files on the page <a href="/features/downloads/members">Downloads for members</a> look the same, but their links work only for you.</p>'
-      de: '<p>Die Dateien auf der Seite <a href="/de/features/downloads/members">Downloads für Mitglieder</a> sehen gleich aus, ihre Links funktionieren aber nur für Sie.</p>'
-      zh: '<p><a href="/zh/features/downloads/members">会员下载</a>页面上的文件看起来一样，但链接只对您本人有效。</p>'
-      hu: '<p>A <a href="/hu/features/downloads/members">Letöltések tagoknak</a> oldal fájljai ugyanígy néznek ki, de a hivatkozásaik csak Önnél működnek.</p>'
+      en: '<p>The files for members look the same, but their links work only for you.</p>'
+      de: '<p>Die Dateien für Mitglieder sehen gleich aus, ihre Links funktionieren aber nur für Sie.</p>'
+      zh: '<p>会员文件看起来一样，但链接只对您本人有效。</p>'
+      hu: '<p>A tagoknak szánt fájlok ugyanígy néznek ki, de a hivatkozásaik csak Önnél működnek.</p>'
+    link: '@page:downloadsmembers'
+    link_text:
+      en: 'Downloads for members'
+      de: 'Downloads für Mitglieder'
+      zh: '会员下载'
+      hu: 'Letöltések tagoknak'
