@@ -26,17 +26,17 @@ blocks:
       zh: 'TYPO3 软件工厂'
       hu: 'Szoftvergyárak TYPO3-hoz'
     text:
-      en: 'A Fluid template fix shows how a software factory turns a clear ticket into a pull request a teammate can verify.'
-      de: 'Eine Korrektur am Fluid-Template zeigt, wie aus einem klaren Ticket ein Pull Request wird, den das Team prüfen kann.'
-      zh: '以一次 Fluid 模板修复为例，看看软件工厂如何把明确的工单变成团队可验证的拉取请求。'
-      hu: 'Egy Fluid-sablon javításán mutatjuk meg, hogyan lesz a pontos feladatból a csapat által ellenőrizhető pull request.'
+      en: 'A software factory is a repeatable process for turning tickets into tested code changes. In our TYPO3 projects, an AI agent writes the code and runs the tests. A developer reviews the result and decides whether to merge it.'
+      de: 'In einer Software Factory wird aus einem Ticket nach einem festen Ablauf eine getestete Codeänderung. In unseren TYPO3-Projekten schreibt ein KI-Agent den Code und führt die Tests aus. Ein Teammitglied prüft das Ergebnis und entscheidet über den Merge.'
+      zh: '软件工厂通过一套可重复的流程，将工单转化为经过测试的代码变更。在我们的 TYPO3 项目中，AI 智能体负责编写代码和运行测试，开发人员审核结果并决定是否合并。'
+      hu: 'A szoftvergyárban egy jól bevált, ismételhető folyamat során a hibajegyből tesztelt kódmódosítás lesz. TYPO3-projektjeinkben egy MI-ágens írja a kódot és futtatja a teszteket. Egy fejlesztő ellenőrzi az eredményt, és dönt a módosítás beolvasztásáról.'
     image:
       file: factories.webp
       alt:
-        en: 'A pipeline from task through code and tests to approval'
-        de: 'Pipeline von der Aufgabe über Code und Tests zur Freigabe'
-        zh: 从任务、代码和测试到审批的流程
-        hu: 'Folyamat a feladattól a kódon és teszteken át a jóváhagyásig'
+        en: 'A robotic arm assembles a code module on a conveyor belt. A green check mark shows that the previous module passed its tests.'
+        de: 'Ein Roboterarm setzt auf einem Förderband ein Codemodul zusammen. Ein grüner Haken zeigt, dass das vorherige Modul die Tests bestanden hat.'
+        zh: '机械臂在传送带上组装代码模块。前一个模块上的绿色对勾表示它已通过测试。'
+        hu: 'Egy robotkar kódmodult szerel össze a szállítószalagon. Az előző modulon zöld pipa jelzi, hogy átment a teszteken.'
   - id: method
     type: text
     header:
@@ -60,10 +60,10 @@ blocks:
   - id: example
     type: text
     header:
-      en: 'From empty link to reviewed fix'
-      de: 'Vom leeren Link zur geprüften Korrektur'
-      zh: 从空链接到可审查的修复
-      hu: 'Az üres linktől az ellenőrzött javításig'
+      en: 'Example: fixing an empty link in a TYPO3 teaser'
+      de: 'Beispiel: Einen leeren Link in einem TYPO3-Teaser entfernen'
+      zh: '示例：修复 TYPO3 摘要卡片中的空链接'
+      hu: 'Példa: üres hivatkozás javítása egy TYPO3-ajánlóban'
     html:
       en: |-
         <ul>

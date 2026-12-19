@@ -81,21 +81,7 @@ def heroes(tmp):
     draw.text((165, 86), 'Österreich', font=font(54, True), fill=PAPER)
     image.save(HERO / 'publicsites.webp', quality=89)
 
-    image, draw = canvas()
-    draw.text((94, 132), 'Fluid template fix', font=font(64, True), fill=PAPER)
-    for index, (label, detail) in enumerate([
-        ('Task', 'Empty link'), ('Code', 'Guard the link'),
-        ('Tests', 'Render both cases'), ('Approval', 'Review the diff'),
-    ]):
-        x = 94 + index * 320
-        draw.rounded_rectangle((x, 330, x+292, 568), 24, fill='#203850', outline='#46667c', width=2)
-        draw.text((x+22, 370), f'0{index+1}', font=font(27, True), fill=ACCENT)
-        draw.text((x+22, 421), label, font=font(41, True), fill=PAPER)
-        draw.text((x+22, 492), detail, font=font(24), fill=MUTED)
-        if index < 3:
-            draw.line((x+292, 449, x+320, 449), fill=ACCENT, width=4)
-    image.save(HERO / 'factories.webp', quality=89)
-
+    # factories.webp is a checked-in illustration, used directly by plate().
     image, draw = canvas()
     draw.rounded_rectangle((92, 110, 1348, 705), 24, fill='#172c42', outline='#46667c', width=2)
     draw.text((140, 153), 'Guard empty links in the teaser', font=font(54, True), fill=PAPER)
