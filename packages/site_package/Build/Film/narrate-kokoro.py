@@ -18,7 +18,7 @@ import numpy as np
 import soundfile as sf
 
 # Kokoro uses the eSpeak stress convention (mark the stressed vowel).
-NAMES = {"Desiderio": "dezidˈɛɾjo", "Innesto": "innˈɛsto", "Kanti": "kˈanti"}
+NAMES = {"Desiderio": "dezidˈɛɾjo", "Innesto": "innˈɛsto", "Kanti": "kˈanti", "Graz": "ɡɹˈaːts"}
 
 
 # "Teipo thrie": the German long o, followed by English three. Keep the

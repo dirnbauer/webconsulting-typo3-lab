@@ -7,6 +7,7 @@ export const topics = {
     astryx: ['Design system', 'swatch-book'],
     blog: ['Publishing', 'book-open'],
     'capex-one': ['Capital projects', 'chart-column-increasing'],
+    'civilization-atlas': ['Open data', 'map', 'Civilization Atlas'],
     combsol: ['Website relaunch', 'flame', 'Combustion Solutions'],
     'content-types': ['Desiderio', 'layout-grid', 'Content elements'],
     'content-types-content-editorial': ['Content elements', 'text-align-start'],

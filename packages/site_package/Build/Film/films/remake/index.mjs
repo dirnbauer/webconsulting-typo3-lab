@@ -30,5 +30,7 @@ import qwen4 from './qwen-4-35b.mjs';
 // The two pages of 2026-12-19 (docs/plans/2026-12-19-innesto-demo-and-technical-features.md)
 import innestoDemo from './innesto-demo.mjs';
 import technicalFeatures from './technical-features.mjs';
+// The European Civilization Atlas on /software/civilization-atlas (2026-12-19)
+import civilizationAtlas from './civilization-atlas.mjs';
 
-export const remakes = { ...labOverview, ...ai, ...agenticSkills, ...redaktion, ...accessibility, ...contentModelling, ...designSystem, ...editorExperience, ...searchSeoAgents, ...securityOperations, ...codeMigration, ...v14Development, ...testingQuality, ...releaseOpenSource, ...upgradePlanning, ...provenSiteUpgrade, ...developerTools, ...localModels, ...hardware, ...inklingSmall, ...openideaT3Idea, ...t3Code, ...qwen4, ...innestoDemo, ...technicalFeatures, ...approved };
+export const remakes = { ...labOverview, ...ai, ...agenticSkills, ...redaktion, ...accessibility, ...contentModelling, ...designSystem, ...editorExperience, ...searchSeoAgents, ...securityOperations, ...codeMigration, ...v14Development, ...testingQuality, ...releaseOpenSource, ...upgradePlanning, ...provenSiteUpgrade, ...developerTools, ...localModels, ...hardware, ...inklingSmall, ...openideaT3Idea, ...t3Code, ...qwen4, ...innestoDemo, ...technicalFeatures, ...civilizationAtlas, ...approved };
