@@ -1,0 +1,40 @@
+key: eventsevent
+parent: events
+slug: /features/events/event
+plain: true
+nav_hide: true
+title:
+  en: 'Conference'
+  de: 'Konferenz'
+  zh: '会议'
+  hu: 'Konferencia'
+description:
+  en: 'One sample conference: programme, speakers, prices, travel and hotels.'
+  de: 'Eine Beispielkonferenz: Programm, Vortragende, Preise, Anreise und Hotels.'
+  zh: '一场示例会议的日程、演讲者、价格、交通和酒店。'
+  hu: 'Egy mintakonferencia: program, előadók, árak, utazás és szállodák.'
+blocks:
+  - id: event
+    type: plugin
+    ctype: sfeventmgt_pieventdetail
+    flexform:
+      sDEF:
+        settings.storagePage: '@page:eventsrecords'
+        settings.recursive: '0'
+      additional:
+        settings.detailPid: '@page:eventsevent'
+        settings.listPid: '@page:eventslist'
+        settings.registrationPid: '@page:eventsregistration'
+  - id: note
+    type: callout
+    variant: info
+    header:
+      en: 'Sample event'
+      de: 'Beispielveranstaltung'
+      zh: '示例活动'
+      hu: 'Mintarendezvény'
+    html:
+      en: '<p>The conference, its venue, speakers, hotels and prices are invented. The city, the stations and the airports are real.</p>'
+      de: '<p>Die Konferenz, ihr Veranstaltungsort, die Vortragenden, Hotels und Preise sind erfunden. Die Stadt, die Bahnhöfe und die Flughäfen gibt es wirklich.</p>'
+      zh: '<p>会议及其场馆、演讲者、酒店和价格均为虚构。城市、车站和机场是真实的。</p>'
+      hu: '<p>A konferencia, a helyszín, az előadók, a szállodák és az árak kitaláltak. A város, a pályaudvarok és a repülőterek valódiak.</p>'

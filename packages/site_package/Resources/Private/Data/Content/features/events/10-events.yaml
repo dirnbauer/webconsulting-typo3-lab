@@ -1,0 +1,338 @@
+key: events
+parent: root
+slug: /features/events
+title: &name
+  en: 'Events: list, calendar and registration'
+  de: 'Veranstaltungen: Liste, Kalender und Anmeldung'
+  zh: '活动：列表、日历与报名'
+  hu: 'Rendezvények: lista, naptár és regisztráció'
+nav_title:
+  en: 'Events and registration'
+  de: 'Veranstaltungen'
+  zh: '活动与报名'
+  hu: 'Rendezvények'
+description: &intro
+  en: 'Publish conferences, courses and trade fairs, take registrations and keep a waiting list. With the extension sf_event_mgt and the templates of Desiderio.'
+  de: 'Konferenzen, Kurse und Messen veröffentlichen, Anmeldungen entgegennehmen und eine Warteliste führen. Mit der Extension sf_event_mgt und den Templates von Desiderio.'
+  zh: '发布会议、课程和展会，接收报名并管理候补名单。基于扩展 sf_event_mgt 和 Desiderio 的模板。'
+  hu: 'Konferenciák, tanfolyamok és vásárok közzététele, regisztrációk fogadása és várólista vezetése. Az sf_event_mgt bővítménnyel és a Desiderio sablonjaival.'
+abstract: *intro
+blocks:
+  - id: intro
+    type: hero
+    header: *name
+    text: *intro
+  - id: live
+    type: cards
+    columns: '3'
+    header:
+      en: 'See it at work'
+      de: 'Im Einsatz ansehen'
+      zh: '查看实际效果'
+      hu: 'Nézze meg működés közben'
+    text:
+      en: 'Twenty-four invented AI conferences in Europe, the USA and China, spread over all of 2027.'
+      de: 'Vierundzwanzig erfundene KI-Konferenzen in Europa, den USA und China, verteilt über das ganze Jahr 2027.'
+      zh: '二十四场虚构的人工智能会议，分布在欧洲、美国和中国，贯穿 2027 年全年。'
+      hu: 'Huszonnégy kitalált MI-konferencia Európában, az USA-ban és Kínában, a teljes 2027-es évre elosztva.'
+    items:
+      - icon: layout-grid
+        link: '@page:eventslist'
+        title:
+          en: 'List with filters'
+          de: 'Liste mit Filtern'
+          zh: '带筛选的列表'
+          hu: 'Szűrhető lista'
+        text:
+          en: 'Filter by region, topic, format and attendance. Each choice has its own address.'
+          de: 'Filtern Sie nach Region, Thema, Format und Teilnahme. Jede Auswahl hat ihre eigene Adresse.'
+          zh: '按地区、主题、形式和参加方式筛选。每种选择都有自己的网址。'
+          hu: 'Szűrés régió, téma, forma és részvétel szerint. Minden választásnak saját címe van.'
+      - icon: calendar
+        link: '@page:eventscalendar'
+        title:
+          en: 'Month calendar'
+          de: 'Monatskalender'
+          zh: '月历'
+          hu: 'Havi naptár'
+        text:
+          en: 'A month with week numbers. On a narrow screen it becomes a list of days.'
+          de: 'Ein Monat mit Kalenderwochen. Auf schmalen Bildschirmen wird daraus eine Liste der Tage.'
+          zh: '带周数的月视图。在窄屏幕上会变成按日排列的列表。'
+          hu: 'Havi nézet a hetek számával. Keskeny képernyőn a napok listájává alakul.'
+      - icon: search
+        link: '@page:eventssearch'
+        title:
+          en: 'Event search'
+          de: 'Veranstaltungssuche'
+          zh: '活动搜索'
+          hu: 'Rendezvénykeresés'
+        text:
+          en: 'Find events by a word and a period.'
+          de: 'Finden Sie Veranstaltungen nach Stichwort und Zeitraum.'
+          zh: '按关键词和时间段查找活动。'
+          hu: 'Rendezvények keresése szó és időszak szerint.'
+      - icon: file-text
+        link: '/features/events/event/ai-paris-2027'
+        title:
+          en: 'A conference'
+          de: 'Eine Konferenz'
+          zh: '一场会议'
+          hu: 'Egy konferencia'
+        text:
+          en: '<p>Programme, speakers, four ticket prices, travel, hotels and food: Open Models in Paris.</p>'
+          de: '<p>Programm, Vortragende, vier Ticketpreise, Anreise, Hotels und Essen: Offene Modelle in Paris.</p>'
+          zh: '<p>日程、演讲者、四种票价、交通、酒店和餐饮：巴黎“开放模型”会议。</p>'
+          hu: '<p>Program, előadók, négyféle jegyár, utazás, szállodák és étkezés: Nyílt modellek Párizsban.</p>'
+      - icon: users
+        link: '/features/events/registration/ai-austin-2027'
+        title:
+          en: 'Registration for a team'
+          de: 'Anmeldung für ein Team'
+          zh: '团队报名'
+          hu: 'Csapat regisztrációja'
+        text:
+          en: '<p>A form with its own questions and up to five people at once: Hackathon in Austin.</p>'
+          de: '<p>Ein Formular mit eigenen Fragen und bis zu fünf Personen auf einmal: Hackathon in Austin.</p>'
+          zh: '<p>带有自定义问题的表单，一次最多为五人报名：奥斯汀黑客松。</p>'
+          hu: '<p>Űrlap saját kérdésekkel, egyszerre legfeljebb öt főnek: austini hackathon.</p>'
+      - icon: user
+        link: '@page:eventsmyregistrations'
+        title:
+          en: 'My registrations'
+          de: 'Meine Anmeldungen'
+          zh: '我的报名'
+          hu: 'Regisztrációim'
+        text:
+          en: 'Members see what they registered for and cancel it. You have to log in first.'
+          de: 'Mitglieder sehen, wozu sie angemeldet sind, und stornieren dort. Dafür müssen Sie sich anmelden.'
+          zh: '会员可查看自己的报名并取消。需要先登录。'
+          hu: 'A tagok láthatják és lemondhatják a regisztrációikat. Ehhez be kell jelentkezni.'
+  - id: visitors
+    type: text
+    layout: media-right
+    header:
+      en: 'What visitors get'
+      de: 'Was Besucherinnen und Besucher bekommen'
+      zh: '访客能得到什么'
+      hu: 'Mit kapnak a látogatók?'
+    image:
+      file: events-detail.webp
+      alt:
+        en: 'Detail page of a conference. On the left the description and the programme, on the right a card with date, venue, four prices and the button Register.'
+        de: 'Detailseite einer Konferenz. Links Beschreibung und Programm, rechts eine Karte mit Datum, Veranstaltungsort, vier Preisen und der Schaltfläche „Anmelden“.'
+        zh: '会议详情页。左侧是介绍和日程，右侧卡片列出日期、地点、四种票价和报名按钮。'
+        hu: 'Egy konferencia részletes oldala. Bal oldalon a leírás és a program, jobb oldalon kártya a dátummal, a helyszínnel, négy árral és a regisztráció gombjával.'
+    html:
+      en: '<p>One badge says whether you can still come: places left, waiting list, cancelled or no registration needed. An early-bird price disappears on its last day without any editing.</p><p>The date can be saved as a calendar file. Times are the local times of the venue. The page carries schema.org data, so search engines can read date, place, price and status.</p>'
+      de: '<p>Eine Plakette sagt, ob Sie noch teilnehmen können: freie Plätze, Warteliste, abgesagt oder ohne Anmeldung. Ein Frühbucherpreis verschwindet nach seinem letzten Tag, ohne dass jemand etwas ändert.</p><p>Der Termin lässt sich als Kalenderdatei speichern. Uhrzeiten sind Ortszeiten am Veranstaltungsort. Die Seite enthält schema.org-Daten: Suchmaschinen lesen daraus Datum, Ort, Preis und Status.</p>'
+      zh: '<p>一枚标签说明您是否还能参加：剩余名额、候补名单、已取消或无需报名。早鸟价过了最后一天会自动消失，无需人工修改。</p><p>日程可保存为日历文件。时间均为会场当地时间。页面包含 schema.org 数据，搜索引擎可读取日期、地点、价格和状态。</p>'
+      hu: '<p>Egy címke jelzi, hogy van-e még esély a részvételre: szabad helyek, várólista, elmarad vagy regisztráció nélkül látogatható. A korai ár az utolsó napja után magától eltűnik.</p><p>Az időpont naptárfájlként elmenthető. Az időpontok a helyszín helyi idejét jelentik. Az oldal schema.org-adatokat tartalmaz, így a keresők ki tudják olvasni a dátumot, a helyet, az árat és az állapotot.</p>'
+  - id: editors
+    type: accordion
+    header:
+      en: 'What editors decide'
+      de: 'Was die Redaktion festlegt'
+      zh: '编辑人员可以决定什么'
+      hu: 'Amiről a szerkesztők döntenek'
+    items:
+      - open: true
+        title:
+          en: 'Registration'
+          de: 'Anmeldung'
+          zh: '报名'
+          hu: 'Regisztráció'
+        text:
+          en: '<p>Per event: from when until when people can register, how many places there are, how many people one registration covers, and until when it can be cancelled. Registration can also stay off.</p>'
+          de: '<p>Pro Veranstaltung: von wann bis wann die Anmeldung offen ist, wie viele Plätze es gibt, für wie viele Personen eine Anmeldung gilt und bis wann sie storniert werden kann. Die Anmeldung kann auch ausgeschaltet bleiben.</p>'
+          zh: '<p>每场活动可单独设置：报名起止时间、名额数量、一次报名可包含的人数，以及取消的截止时间。也可以不开放报名。</p>'
+          hu: '<p>Rendezvényenként: mettől meddig lehet regisztrálni, hány hely van, hány főre szól egy regisztráció, és meddig mondható le. A regisztráció ki is kapcsolható.</p>'
+      - title:
+          en: 'Waiting list'
+          de: 'Warteliste'
+          zh: '候补名单'
+          hu: 'Várólista'
+        text:
+          en: '<p>When all places are taken, the same form leads to the waiting list. If someone cancels, the next person moves up. The workshop in Lisbon shows this.</p>'
+          de: '<p>Sind alle Plätze vergeben, führt dasselbe Formular auf die Warteliste. Sagt jemand ab, rückt die nächste Person nach. Das zeigt der Workshop in Lissabon.</p>'
+          zh: '<p>名额满后，同一表单会将访客加入候补名单。有人取消时，下一位自动递补。里斯本工作坊就是一个例子。</p>'
+          hu: '<p>Ha minden hely elfogyott, ugyanaz az űrlap a várólistára visz. Ha valaki lemondja, a következő kerül a helyére. Erre példa a lisszaboni műhely.</p>'
+      - title:
+          en: 'Prices'
+          de: 'Preise'
+          zh: '价格'
+          hu: 'Árak'
+        text:
+          en: '<p>One price, several tickets or free of charge, in any currency. A ticket can have a last day. The amount is shown in the notation of the page language.</p>'
+          de: '<p>Ein Preis, mehrere Tickets oder kostenlos, in jeder Währung. Ein Ticket kann einen letzten Tag haben. Der Betrag erscheint in der Schreibweise der Seitensprache.</p>'
+          zh: '<p>单一价格、多种票型或免费，可使用任何货币。票型可设置截止日期。金额按页面语言的习惯显示。</p>'
+          hu: '<p>Egy ár, többféle jegy vagy ingyenes belépés, bármilyen pénznemben. Egy jegynek lehet utolsó napja. Az összeg az oldal nyelvének megfelelő írásmóddal jelenik meg.</p>'
+      - title:
+          en: 'Own questions in the form'
+          de: 'Eigene Fragen im Formular'
+          zh: '表单中的自定义问题'
+          hu: 'Saját kérdések az űrlapon'
+        text:
+          en: '<p>Text, choice, date and checkbox fields can be added to a single event, required or not. The hackathon in Austin asks for a team name, the conference in Barcelona for the lunch.</p>'
+          de: '<p>Text-, Auswahl-, Datums- und Ankreuzfelder lassen sich zu einer einzelnen Veranstaltung hinzufügen, als Pflichtfeld oder nicht. Der Hackathon in Austin fragt nach dem Teamnamen, die Konferenz in Barcelona nach dem Mittagessen.</p>'
+          zh: '<p>可为单场活动添加文本、选项、日期和复选字段，并设为必填或选填。奥斯汀黑客松会询问队伍名称，巴塞罗那会议会询问午餐偏好。</p>'
+          hu: '<p>Egy-egy rendezvényhez szöveges, választó-, dátum- és jelölőmezők adhatók, kötelezőként vagy anélkül. Az austini hackathon a csapat nevét kérdezi, a barcelonai konferencia az ebédet.</p>'
+      - title:
+          en: 'Content elements inside the event'
+          de: 'Inhaltselemente in der Veranstaltung'
+          zh: '活动中的内容元素'
+          hu: 'Tartalmi elemek a rendezvényben'
+        text:
+          en: '<p>With the second extension, editors place any content element in the event record. Travel, hotels and food on the sample conferences are ordinary Desiderio elements.</p>'
+          de: '<p>Mit der zweiten Extension setzt die Redaktion beliebige Inhaltselemente in den Datensatz der Veranstaltung. Anreise, Hotels und Essen sind bei den Beispielkonferenzen gewöhnliche Desiderio-Elemente.</p>'
+          zh: '<p>借助第二个扩展，编辑人员可在活动记录中放置任意内容元素。示例会议中的交通、酒店和餐饮都是普通的 Desiderio 元素。</p>'
+          hu: '<p>A második bővítménnyel a szerkesztők bármilyen tartalmi elemet elhelyezhetnek a rendezvény rekordjában. A mintakonferenciáknál az utazás, a szállodák és az étkezés szokásos Desiderio-elemek.</p>'
+  - id: setup
+    type: section
+    anchor: setup
+    header:
+      en: 'Set it up'
+      de: 'Einrichten'
+      zh: '如何配置'
+      hu: 'Beállítás'
+    text:
+      en: 'You need a folder for the events and one page each for the list, the event and the registration.'
+      de: 'Sie brauchen einen Ordner für die Veranstaltungen und je eine Seite für Liste, Veranstaltung und Anmeldung.'
+      zh: '您需要一个存放活动的文件夹，以及列表、活动和报名各一个页面。'
+      hu: 'Szükség van egy mappára a rendezvényeknek, valamint egy-egy oldalra a listának, a rendezvénynek és a regisztrációnak.'
+  - id: install
+    type: code
+    header:
+      en: 'Install the extensions'
+      de: 'Extensions installieren'
+      zh: '安装扩展'
+      hu: 'A bővítmények telepítése'
+    language: Shell
+    code: |-
+      composer require derhansen/sf_event_mgt derhansen/sf-event-mgt-contentelements
+      vendor/bin/typo3 extension:setup
+  - id: set
+    type: code
+    header:
+      en: 'Add the site set'
+      de: 'Site-Set einbinden'
+      zh: '添加站点集'
+      hu: 'Adja hozzá a site setet'
+    language: YAML
+    code: |-
+      # config/sites/<site>/config.yaml
+      dependencies:
+        - webconsulting/desiderio
+        - webconsulting/desiderio-events
+  - id: routes
+    type: code
+    header:
+      en: 'Readable addresses for events'
+      de: 'Lesbare Adressen für Veranstaltungen'
+      zh: '易读的活动网址'
+      hu: 'Olvasható címek a rendezvényekhez'
+    language: YAML
+    code: |-
+      # config/sites/<site>/config.yaml
+      routeEnhancers:
+        EventDetail:
+          type: Extbase
+          limitToPages: [123]
+          extension: SfEventMgt
+          plugin: Pieventdetail
+          routes:
+            - routePath: '/{event}'
+              _controller: 'Event::detail'
+              _arguments: { event: event }
+          aspects:
+            event:
+              type: PersistedAliasMapper
+              tableName: tx_sfeventmgt_domain_model_event
+              routeFieldName: slug
+  - id: cleanup
+    type: code
+    header:
+      en: 'Delete old registrations: 30 days after the event, as a scheduled task'
+      de: 'Alte Anmeldungen löschen: 30 Tage nach der Veranstaltung, als geplante Aufgabe'
+      zh: '删除旧报名：活动结束 30 天后，作为计划任务运行'
+      hu: 'Régi regisztrációk törlése: 30 nappal a rendezvény után, ütemezett feladatként'
+    language: Shell
+    code: |-
+      vendor/bin/typo3 sf_event_mgt:cleanup:gdpr 30
+  - id: limits
+    type: accordion
+    header:
+      en: 'Good to know'
+      de: 'Gut zu wissen'
+      zh: '须知'
+      hu: 'Jó tudni'
+    items:
+      - open: true
+        title:
+          en: 'This demo sends no e-mails'
+          de: 'Diese Demo verschickt keine E-Mails'
+          zh: '本演示不发送邮件'
+          hu: 'Ez a demó nem küld e-mailt'
+        text:
+          en: '<p>The extension only sends mail when a sender address is configured. Here it is not, so a registration is confirmed at once. What visitors enter is deleted within two days.</p>'
+          de: '<p>Die Extension verschickt nur dann Mails, wenn eine Absenderadresse eingetragen ist. Hier fehlt sie, deshalb ist eine Anmeldung sofort bestätigt. Eingaben werden innerhalb von zwei Tagen gelöscht.</p>'
+          zh: '<p>只有配置了发件人地址，扩展才会发送邮件。此处未配置，因此报名会立即确认。访客填写的内容会在两天内删除。</p>'
+          hu: '<p>A bővítmény csak akkor küld levelet, ha meg van adva feladói cím. Itt nincs, ezért a regisztráció azonnal megerősítést kap. A megadott adatokat két napon belül töröljük.</p>'
+      - title:
+          en: 'Mails in four languages'
+          de: 'Mails in vier Sprachen'
+          zh: '四种语言的邮件'
+          hu: 'Levelek négy nyelven'
+        text:
+          en: '<p>Desiderio brings texts for registration, confirmation, cancellation and waiting list, in the language of the registration. The sender address is the site setting <code>sf_event_mgt.notification.senderEmail</code>.</p>'
+          de: '<p>Desiderio bringt Texte für Anmeldung, Bestätigung, Stornierung und Warteliste mit, in der Sprache der Anmeldung. Die Absenderadresse ist die Site-Einstellung <code>sf_event_mgt.notification.senderEmail</code>.</p>'
+          zh: '<p>Desiderio 自带报名、确认、取消和候补名单的邮件文本，按报名时的语言发送。发件人地址是站点设置 <code>sf_event_mgt.notification.senderEmail</code>。</p>'
+          hu: '<p>A Desiderio tartalmazza a regisztráció, a megerősítés, a lemondás és a várólista levélszövegeit, a regisztráció nyelvén. A feladói cím a webhely <code>sf_event_mgt.notification.senderEmail</code> beállítása.</p>'
+      - title:
+          en: 'Cancelled, hybrid and online events'
+          de: 'Abgesagte, hybride und Online-Veranstaltungen'
+          zh: '已取消、混合与线上活动'
+          hu: 'Elmaradó, hibrid és online rendezvények'
+        text:
+          en: '<p>The event record has no field for this. Desiderio reads it from three categories; their slugs are site settings.</p>'
+          de: '<p>Der Datensatz hat dafür kein Feld. Desiderio liest es aus drei Kategorien, deren Slugs in den Site-Einstellungen stehen.</p>'
+          zh: '<p>活动记录没有相应字段。Desiderio 通过三个分类来识别，其 slug 在站点设置中定义。</p>'
+          hu: '<p>A rendezvény rekordjában erre nincs mező. A Desiderio három kategóriából olvassa ki; a slugjaik a webhely beállításai között adhatók meg.</p>'
+      - title:
+          en: 'Payment'
+          de: 'Bezahlung'
+          zh: '付款'
+          hu: 'Fizetés'
+        text:
+          en: '<p>The extension prepares payment methods, but a payment provider needs its own extension. This demo takes no money.</p>'
+          de: '<p>Die Extension ist auf Zahlungsarten vorbereitet, ein Zahlungsanbieter braucht aber eine eigene Extension. Diese Demo nimmt kein Geld ein.</p>'
+          zh: '<p>扩展已预留付款方式，但接入支付服务商需要单独的扩展。本演示不收取任何费用。</p>'
+          hu: '<p>A bővítmény fel van készítve a fizetési módokra, de a fizetési szolgáltatóhoz külön bővítmény kell. Ez a demó nem fogad pénzt.</p>'
+  - id: thanks
+    type: callout
+    variant: info
+    header:
+      en: 'Thank you, Torben Hansen'
+      de: 'Danke, Torben Hansen'
+      zh: '感谢 Torben Hansen'
+      hu: 'Köszönjük, Torben Hansen'
+    html:
+      en: '<p>Torben Hansen develops and maintains sf_event_mgt and its add-on for content elements and publishes both as free software.</p>'
+      de: '<p>Torben Hansen entwickelt und pflegt sf_event_mgt und die Ergänzung für Inhaltselemente und veröffentlicht beide als freie Software.</p>'
+      zh: '<p>Torben Hansen 开发并维护 sf_event_mgt 及其内容元素附加扩展，并将两者作为自由软件发布。</p>'
+      hu: '<p>Torben Hansen fejleszti és tartja karban az sf_event_mgt bővítményt és a tartalmi elemekhez készült kiegészítőjét, és mindkettőt szabad szoftverként teszi közzé.</p>'
+  - id: sources
+    type: sources
+    items:
+      - title: 'sf_event_mgt · TYPO3 Documentation'
+        url: 'https://docs.typo3.org/p/derhansen/sf_event_mgt/main/en-us/'
+        read: '2026-12-19'
+      - title: 'sf_event_mgt · Source code'
+        url: 'https://github.com/derhansen/sf_event_mgt'
+        read: '2026-12-19'
+      - title: 'sf_event_mgt_contentelements · Source code'
+        url: 'https://github.com/derhansen/sf_event_mgt_contentelements'
+        read: '2026-12-19'
+      - title: 'schema.org · Event'
+        url: 'https://schema.org/Event'
+        read: '2026-12-19'

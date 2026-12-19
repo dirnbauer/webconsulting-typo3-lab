@@ -1,0 +1,47 @@
+key: eventsregistration
+parent: events
+slug: /features/events/registration
+plain: true
+nav_hide: true
+title:
+  en: 'Register for a conference'
+  de: 'Zu einer Konferenz anmelden'
+  zh: '报名参加会议'
+  hu: 'Regisztráció konferenciára'
+nav_title:
+  en: 'Registration'
+  de: 'Anmeldung'
+  zh: '报名'
+  hu: 'Regisztráció'
+description:
+  en: 'Registration form for the sample conferences. This is a demo.'
+  de: 'Anmeldeformular für die Beispielkonferenzen. Das ist eine Demo.'
+  zh: '示例会议的报名表。此为演示。'
+  hu: 'Regisztrációs űrlap a mintakonferenciákhoz. Ez egy demó.'
+blocks:
+  - id: note
+    type: callout
+    variant: info
+    header:
+      en: 'This is a demo'
+      de: 'Das ist eine Demo'
+      zh: '这是演示'
+      hu: 'Ez egy demó'
+    html:
+      en: '<p>The conference does not take place. Please do not enter real personal data. The demo sends no e-mails and charges nothing. Your entry is deleted within two days.</p>'
+      de: '<p>Die Konferenz findet nicht statt. Bitte geben Sie keine echten persönlichen Daten ein. Die Demo verschickt keine E-Mails und stellt nichts in Rechnung. Ihre Angaben werden innerhalb von zwei Tagen gelöscht.</p>'
+      zh: '<p>该会议并不会真正举行。请不要填写真实的个人信息。本演示不发送邮件，也不收取费用。您填写的内容将在两天内删除。</p>'
+      hu: '<p>A konferencia nem valódi. Kérjük, ne adjon meg valós személyes adatokat. A demó nem küld e-mailt, és semmit sem számláz ki. Az adatait két napon belül töröljük.</p>'
+  - id: form
+    type: plugin
+    ctype: sfeventmgt_pieventregistration
+    space: joined
+    flexform:
+      sDEF:
+        settings.storagePage: '@page:eventsrecords'
+        settings.recursive: '0'
+        settings.registration.requiredFields: ''
+      additional:
+        settings.detailPid: '@page:eventsevent'
+        settings.listPid: '@page:eventslist'
+        settings.registrationPid: '@page:eventsregistration'

@@ -1,0 +1,29 @@
+key: eventsmyregistrations
+parent: events
+slug: /features/events/my-registrations
+plain: true
+fe_group: '-2'
+title:
+  en: 'My registrations'
+  de: 'Meine Anmeldungen'
+  zh: '我的报名'
+  hu: 'Regisztrációim'
+description:
+  en: 'The registrations of the logged-in member.'
+  de: 'Die Anmeldungen des angemeldeten Mitglieds.'
+  zh: '已登录会员的报名记录。'
+  hu: 'A bejelentkezett tag regisztrációi.'
+blocks:
+  - id: list
+    type: plugin
+    ctype: sfeventmgt_piuserreg
+    flexform:
+      sDEF:
+        settings.userRegistration.displayMode: all
+        settings.userRegistration.orderField: event.startdate
+        settings.userRegistration.orderDirection: asc
+        settings.userRegistration.storagePage: '@page:eventsrecords'
+        settings.userRegistration.recursive: '0'
+      additional:
+        settings.detailPid: '@page:eventsevent'
+        settings.registrationPid: '@page:eventsregistration'

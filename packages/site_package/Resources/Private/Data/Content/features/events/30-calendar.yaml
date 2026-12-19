@@ -1,0 +1,36 @@
+key: eventscalendar
+parent: events
+slug: /features/events/calendar
+plain: true
+title:
+  en: 'Conference calendar'
+  de: 'Konferenzkalender'
+  zh: '会议日历'
+  hu: 'Konferencianaptár'
+nav_title:
+  en: 'Calendar'
+  de: 'Kalender'
+  zh: '日历'
+  hu: 'Naptár'
+description:
+  en: 'The sample conferences of 2027, month by month.'
+  de: 'Die Beispielkonferenzen 2027, Monat für Monat.'
+  zh: '按月浏览 2027 年的示例会议。'
+  hu: 'A 2027-es mintakonferenciák hónapról hónapra.'
+blocks:
+  - id: calendar
+    type: plugin
+    ctype: sfeventmgt_pieventcalendar
+    flexform:
+      sDEF:
+        settings.displayMode: all
+        settings.orderField: startdate
+        settings.orderDirection: asc
+        settings.categoryConjunction: and
+        settings.storagePage: '@page:eventsrecords'
+        settings.recursive: '0'
+      additional:
+        settings.detailPid: '@page:eventsevent'
+        settings.listPid: '@page:eventslist'
+        settings.registrationPid: '@page:eventsregistration'
+        settings.restrictForeignRecordsToStoragePage: '1'

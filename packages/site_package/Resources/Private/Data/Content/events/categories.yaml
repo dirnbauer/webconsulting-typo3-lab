@@ -1,0 +1,149 @@
+# The filters of the event list: each entry with children is one row.
+- slug: region
+  title:
+    en: Region
+    de: Region
+    zh: 地区
+    hu: Régió
+  children:
+    - slug: europe
+      title:
+        en: Europe
+        de: Europa
+        zh: 欧洲
+        hu: Európa
+    - slug: usa
+      title:
+        en: USA
+        de: USA
+        zh: 美国
+        hu: USA
+    - slug: china
+      title:
+        en: China
+        de: China
+        zh: 中国
+        hu: Kína
+- slug: topic
+  title:
+    en: Topic
+    de: Thema
+    zh: 主题
+    hu: Téma
+  children:
+    - slug: life-sciences
+      title:
+        en: Health and life sciences
+        de: Gesundheit und Life Sciences
+        zh: 医疗与生命科学
+        hu: Egészség és élettudományok
+    - slug: industry
+      title:
+        en: Industry and robotics
+        de: Industrie und Robotik
+        zh: 工业与机器人
+        hu: Ipar és robotika
+    - slug: models
+      title:
+        en: Language models and agents
+        de: Sprachmodelle und Agenten
+        zh: 语言模型与智能体
+        hu: Nyelvi modellek és ágensek
+    - slug: government
+      title:
+        en: Government and law
+        de: Verwaltung und Recht
+        zh: 政务与法律
+        hu: Közigazgatás és jog
+    - slug: business
+      title:
+        en: Commerce and finance
+        de: Handel und Finanzen
+        zh: 商业与金融
+        hu: Kereskedelem és pénzügy
+    - slug: mobility
+      title:
+        en: Cities, transport and energy
+        de: Städte, Verkehr und Energie
+        zh: 城市、交通与能源
+        hu: Városok, közlekedés és energia
+    - slug: culture
+      title:
+        en: Design, culture and education
+        de: Gestaltung, Kultur und Bildung
+        zh: 设计、文化与教育
+        hu: Dizájn, kultúra és oktatás
+- slug: format
+  title:
+    en: Format
+    de: Format
+    zh: 形式
+    hu: Forma
+  children:
+    - slug: conference
+      title:
+        en: Conference
+        de: Konferenz
+        zh: 会议
+        hu: Konferencia
+    - slug: summit
+      title:
+        en: Summit
+        de: Gipfel
+        zh: 峰会
+        hu: Csúcstalálkozó
+    - slug: symposium
+      title:
+        en: Symposium
+        de: Symposium
+        zh: 学术研讨会
+        hu: Szimpózium
+    - slug: workshop
+      title:
+        en: Workshop
+        de: Workshop
+        zh: 工作坊
+        hu: Műhely
+    - slug: fair
+      title:
+        en: Trade fair
+        de: Messe
+        zh: 展会
+        hu: Szakvásár
+    - slug: hackathon
+      title:
+        en: Hackathon
+        de: Hackathon
+        zh: 黑客松
+        hu: Hackathon
+    - slug: unconference
+      title:
+        en: Unconference
+        de: Barcamp
+        zh: 非传统会议
+        hu: Unkonferencia
+- slug: attendance
+  title:
+    en: Attendance
+    de: Teilnahme
+    zh: 参加方式
+    hu: Részvétel
+  children:
+    - slug: in-person
+      title:
+        en: In person
+        de: Vor Ort
+        zh: 线下
+        hu: Személyesen
+    - slug: hybrid
+      title:
+        en: On site and online
+        de: Vor Ort und online
+        zh: 线下与线上
+        hu: Helyszínen és online
+- slug: cancelled
+  title:
+    en: Cancelled
+    de: Abgesagt
+    zh: 已取消
+    hu: Elmarad
