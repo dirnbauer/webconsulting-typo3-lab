@@ -1,0 +1,69 @@
+key: glossarypreviews
+parent: glossary
+slug: /features/glossary/previews
+title: &name
+  en: 'Show single terms on any page'
+  de: 'Einzelne Begriffe auf jeder Seite zeigen'
+  zh: '在任意页面显示单个术语'
+  hu: 'Egyes fogalmak bármelyik oldalon'
+nav_title:
+  en: 'Previews'
+  de: 'Vorschauen'
+  zh: '预览元素'
+  hu: 'Előnézetek'
+description: &intro
+  en: 'Three content elements show the newest terms, a random choice or the terms an editor picks.'
+  de: 'Drei Inhaltselemente zeigen die neuesten Begriffe, eine zufällige Auswahl oder die Begriffe, die die Redaktion wählt.'
+  zh: '三种内容元素分别显示最新术语、随机术语或编辑人员选定的术语。'
+  hu: 'Három tartalmi elem a legújabb, a véletlenszerűen választott vagy a szerkesztő által kijelölt fogalmakat mutatja.'
+blocks:
+  - id: intro
+    type: hero
+    header: *name
+    text: *intro
+  - id: selected
+    type: plugin
+    ctype: dpnglossary_glossarypreviewselected
+    pages: glossaryrecords
+    header:
+      en: 'Chosen by the editors'
+      de: 'Von der Redaktion ausgewählt'
+      zh: '编辑精选'
+      hu: 'A szerkesztők válogatása'
+  - id: newest
+    type: plugin
+    ctype: dpnglossary_glossarypreviewnewest
+    pages: glossaryrecords
+    header:
+      en: 'Newest terms'
+      de: 'Neueste Begriffe'
+      zh: '最新术语'
+      hu: 'A legújabb fogalmak'
+    flexform:
+      sDEF:
+        settings.previewlimit: '3'
+  - id: random
+    type: plugin
+    ctype: dpnglossary_glossarypreviewrandom
+    pages: glossaryrecords
+    header:
+      en: 'Random terms'
+      de: 'Zufällige Begriffe'
+      zh: '随机术语'
+      hu: 'Véletlenszerű fogalmak'
+    flexform:
+      sDEF:
+        settings.previewlimit: '3'
+  - id: note
+    type: callout
+    variant: info
+    header:
+      en: 'How often the random choice changes'
+      de: 'Wie oft die zufällige Auswahl wechselt'
+      zh: '随机选择多久更换一次'
+      hu: 'Milyen gyakran változik a véletlen választás'
+    html:
+      en: '<p>The choice is stored with the page in the page cache. It changes when the cache entry expires or is cleared, not with every visit.</p>'
+      de: '<p>Die Auswahl liegt mit der Seite im Seitencache. Sie wechselt, wenn der Eintrag abläuft oder gelöscht wird, nicht bei jedem Besuch.</p>'
+      zh: '<p>所选术语随页面一起存入页面缓存。缓存条目过期或被清除时才会更换，而不是每次访问都更换。</p>'
+      hu: '<p>A választás az oldallal együtt az oldal gyorsítótárában tárolódik. Akkor változik, amikor a bejegyzés lejár vagy törlik, nem minden látogatáskor.</p>'

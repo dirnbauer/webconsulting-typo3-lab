@@ -1,0 +1,701 @@
+# Glossary terms about TYPO3 (sitepackage:seed-glossary). Own wording; facts
+# checked against docs.typo3.org for TYPO3 14.3 on 2026-12-19.
+#   key      slug of the term in every language, never change it
+#   type     abbreviation or acronym, shown as a label
+#   case     match only this spelling in running text
+#   parse    false: never linked in running text (an everyday word)
+#   english  true: the name is an English phrase, announced with lang="en"
+#   related  keys of other terms, shown in this order
+#   also     synonyms and word forms, the same number in every language
+#   text     plain text: a blank line starts a paragraph, `x` is code
+- key: backend
+  related: [frontend, workspace, page-tree]
+  en:
+    name: Backend
+    short: The part of TYPO3 where editors and administrators work after logging in.
+    text: |-
+      The backend is reached at `/typo3` by default. It shows the modules a user may open, the page tree and the forms for editing records. What somebody sees depends on the permissions of their user groups.
+
+      Changes made here are stored in the database. Visitors see them in the frontend.
+    also: [TYPO3 backend, administration interface]
+  de:
+    name: Backend
+    short: Der Teil von TYPO3, in dem Redaktion und Administration nach dem Login arbeiten.
+    text: |-
+      Das Backend ist standardmäßig unter `/typo3` erreichbar. Es zeigt die freigegebenen Module, den Seitenbaum und die Formulare zum Bearbeiten von Datensätzen. Was jemand sieht, hängt von den Rechten der eigenen Benutzergruppen ab.
+
+      Änderungen landen in der Datenbank. Im Frontend werden sie für Besucherinnen und Besucher sichtbar.
+    also: [TYPO3-Backend, Verwaltungsoberfläche]
+  zh:
+    name: 后台
+    short: TYPO3 中供编辑和管理员登录后工作的部分。
+    text: |-
+      后台默认地址为 `/typo3`。这里显示用户有权打开的模块、页面树以及编辑记录的表单。能看到哪些内容，取决于用户所属用户组的权限。
+
+      在后台所做的更改保存在数据库中，访客在前台看到结果。
+    also: [TYPO3 后台, 管理界面]
+  hu:
+    name: Háttérfelület
+    short: A TYPO3 azon része, ahol a szerkesztők és az adminisztrátorok bejelentkezés után dolgoznak.
+    text: |-
+      A háttérfelület alapértelmezés szerint a `/typo3` címen érhető el. Itt jelennek meg az engedélyezett modulok, az oldalfa és a rekordok szerkesztőűrlapjai. Hogy ki mit lát, a felhasználócsoportjainak jogosultságaitól függ.
+
+      A módosítások az adatbázisba kerülnek, a látogatók pedig a webhely nyilvános felületén látják őket.
+    also: [háttérfelületen, backend]
+- key: frontend
+  related: [backend, fluid, cache]
+  en:
+    name: Frontend
+    short: The public website that TYPO3 delivers to visitors.
+    text: |-
+      For each request TYPO3 finds the page, reads its content from the database and renders it with templates. The finished page usually goes into a cache, so the next visitor gets it without this work.
+
+      In web development in general, frontend also means the code that runs in the browser.
+    also: [TYPO3 frontend, public website]
+  de:
+    name: Frontend
+    short: Die öffentliche Website, die TYPO3 an Besucherinnen und Besucher ausliefert.
+    text: |-
+      Für jede Anfrage sucht TYPO3 die Seite, liest ihre Inhalte aus der Datenbank und gibt sie mit Templates aus. Die fertige Seite landet meist in einem Cache. Der nächste Aufruf kommt dann ohne diese Arbeit aus.
+
+      In der Webentwicklung bezeichnet Frontend allgemein auch den Code, der im Browser läuft.
+    also: [TYPO3-Frontend, öffentliche Website]
+  zh:
+    name: 前台
+    short: TYPO3 向访客提供的公开网站。
+    text: |-
+      对于每个请求，TYPO3 会找到对应页面，从数据库读取内容，并用模板渲染。生成的页面通常会存入缓存，下一位访客访问时就不必重复这些工作。
+
+      在一般的网页开发中，“前端”也指在浏览器中运行的代码。
+    also: [TYPO3 前台, 公开网站]
+  hu:
+    name: Nyilvános felület
+    short: Az a nyilvános webhely, amelyet a TYPO3 a látogatóknak kiszolgál.
+    text: |-
+      A TYPO3 minden kérésnél megkeresi az oldalt, beolvassa a tartalmát az adatbázisból, és sablonokkal megjeleníti. Az elkészült oldal többnyire gyorsítótárba kerül, így a következő látogatónál ez a munka elmarad.
+
+      A webfejlesztésben a frontend általában a böngészőben futó kódot is jelenti.
+    also: [nyilvános felületen, frontend]
+- key: content-element
+  related: [content-blocks, record, backend]
+  en:
+    name: Content element
+    short: A building block of a TYPO3 page, such as a text, an image or a form.
+    text: |-
+      Editors put a page together from content elements. Each element has a type, which decides the fields in the form and the template in the frontend. The elements are stored in the table `tt_content`.
+
+      An element belongs to one page and one column of it. It can be moved, copied, hidden or given a publishing date.
+    also: [content elements, CE]
+  de:
+    name: Inhaltselement
+    short: Ein Baustein einer TYPO3-Seite, zum Beispiel ein Text, ein Bild oder ein Formular.
+    text: |-
+      Die Redaktion setzt eine Seite aus Inhaltselementen zusammen. Jedes Element hat einen Typ. Er bestimmt die Felder im Formular und das Template im Frontend. Gespeichert werden die Elemente in der Tabelle `tt_content`.
+
+      Ein Element gehört zu einer Seite und dort zu einer Spalte. Es lässt sich verschieben, kopieren, verbergen oder mit einem Veröffentlichungsdatum versehen.
+    also: [Inhaltselemente, Inhaltselementen]
+  zh:
+    name: 内容元素
+    short: TYPO3 页面的组成单元，例如文本、图片或表单。
+    text: |-
+      编辑人员用内容元素拼装页面。每个元素都有类型，类型决定表单中的字段和前台使用的模板。元素保存在数据表 `tt_content` 中。
+
+      一个元素属于某个页面及其中一栏，可以移动、复制、隐藏，或设置发布日期。
+    also: [内容单元, content element]
+  hu:
+    name: Tartalmi elem
+    short: A TYPO3-oldal építőeleme, például egy szöveg, egy kép vagy egy űrlap.
+    text: |-
+      A szerkesztők tartalmi elemekből állítják össze az oldalt. Minden elemnek van típusa, ez határozza meg az űrlap mezőit és a megjelenítés sablonját. Az elemek a `tt_content` táblában tárolódnak.
+
+      Egy elem egy oldalhoz és azon belül egy oszlophoz tartozik. Áthelyezhető, másolható, elrejthető, és megjelenési dátum is adható neki.
+    also: [tartalmi elemek, tartalmi elemet]
+- key: content-blocks
+  related: [content-element, tca, fluid]
+  en:
+    name: Content Blocks
+    short: A TYPO3 extension for defining content elements in one folder with a YAML file and templates.
+    text: |-
+      A Content Block keeps everything about a content element together: the fields in `config.yaml`, the labels, the icon and the templates for frontend and preview. TYPO3 derives the table configuration and the database fields from it.
+
+      Without Content Blocks, the same element needs entries in several files of an extension. Content Blocks can also define page types and other record types.
+    also: [Content Block, TYPO3 Content Blocks]
+  de:
+    name: Content Blocks
+    english: true
+    short: Eine TYPO3-Extension, die Inhaltselemente in einem Ordner mit YAML-Datei und Templates definiert.
+    text: |-
+      Ein Content Block hält alles zu einem Inhaltselement beisammen: die Felder in `config.yaml`, die Beschriftungen, das Icon und die Templates für Frontend und Vorschau. TYPO3 leitet daraus die Tabellenkonfiguration und die Datenbankfelder ab.
+
+      Ohne Content Blocks braucht dasselbe Element Einträge in mehreren Dateien einer Extension. Auch Seitentypen und andere Datensatztypen lassen sich so festlegen.
+    also: [Content Block, TYPO3 Content Blocks]
+  zh:
+    name: Content Blocks
+    english: true
+    short: 一个 TYPO3 扩展，用一个文件夹中的 YAML 文件和模板来定义内容元素。
+    text: |-
+      一个 Content Block 把内容元素的所有部分放在一起：`config.yaml` 中的字段、标签、图标，以及前台和预览模板。TYPO3 由此生成数据表配置和数据库字段。
+
+      如果不用 Content Blocks，同样的元素需要在扩展的多个文件中分别登记。它还可以定义页面类型和其他记录类型。
+    also: [Content Block, 内容区块]
+  hu:
+    name: Content Blocks
+    english: true
+    short: TYPO3-bővítmény, amellyel a tartalmi elemek egyetlen mappában, YAML-fájllal és sablonokkal határozhatók meg.
+    text: |-
+      Egy Content Block a tartalmi elem minden részét egy helyen tartja: a mezőket a `config.yaml` fájlban, a feliratokat, az ikont, valamint a nyilvános felület és az előnézet sablonját. A TYPO3 ebből állítja elő a táblakonfigurációt és az adatbázismezőket.
+
+      Nélküle ugyanehhez az elemhez egy bővítmény több fájljába kell bejegyzést írni. Oldaltípusok és más rekordtípusok is megadhatók vele.
+    also: [Content Block, TYPO3 Content Blocks]
+- key: page-tree
+  related: [backend, record, site-configuration]
+  en:
+    name: Page tree
+    short: The hierarchical list of all pages in the TYPO3 backend.
+    text: |-
+      The page tree shows which page lies below which. Navigation menus are usually built from this order, and the web addresses follow it unless an editor changes them.
+
+      Besides normal pages it holds folders for records, links and other page types. Access rights can be set per page.
+    also: [page trees, tree of pages]
+  de:
+    name: Seitenbaum
+    short: Die hierarchische Liste aller Seiten im TYPO3-Backend.
+    text: |-
+      Der Seitenbaum zeigt, welche Seite unter welcher liegt. Navigationsmenüs entstehen meist aus dieser Ordnung. Auch die Webadressen folgen ihr, solange die Redaktion sie nicht ändert.
+
+      Neben normalen Seiten enthält er Ordner für Datensätze, Verweise und weitere Seitentypen. Zugriffsrechte lassen sich pro Seite setzen.
+    also: [Seitenbaums, Seitenbäume]
+  zh:
+    name: 页面树
+    short: TYPO3 后台中按层级排列的全部页面列表。
+    text: |-
+      页面树显示页面之间的上下级关系。导航菜单通常按这一顺序生成，网址也随之形成，除非编辑人员另行修改。
+
+      除普通页面外，页面树中还有存放记录的文件夹、链接和其他页面类型。访问权限可以按页面设置。
+    also: [页面结构, page tree]
+  hu:
+    name: Oldalfa
+    short: Az összes oldal hierarchikus listája a TYPO3 háttérfelületén.
+    text: |-
+      Az oldalfa megmutatja, melyik oldal melyik alatt található. A navigációs menük többnyire ebből a rendből épülnek fel, és a webcímek is ezt követik, amíg egy szerkesztő meg nem változtatja őket.
+
+      A szokásos oldalak mellett rekordmappák, hivatkozások és más oldaltípusok is helyet kapnak benne. A hozzáférési jogok oldalanként állíthatók.
+    also: [oldalfában, oldalfát]
+- key: extbase
+  related: [fluid, extension, record]
+  en:
+    name: Extbase
+    short: The TYPO3 framework for extensions that follow the model-view-controller pattern.
+    text: |-
+      Extbase maps database records to PHP objects. A controller receives the request, a repository fetches the objects and a Fluid template prints them. Arguments and forms are checked before the controller uses them.
+
+      Many extensions with lists and detail pages are built this way, and so is this glossary.
+    also: [Extbase framework, Extbase plugin]
+  de:
+    name: Extbase
+    short: Das TYPO3-Framework für Extensions nach dem Muster Model-View-Controller.
+    text: |-
+      Extbase bildet Datensätze auf PHP-Objekte ab. Ein Controller nimmt die Anfrage entgegen, ein Repository holt die Objekte und ein Fluid-Template gibt sie aus. Argumente und Formulare werden geprüft, bevor der Controller sie verwendet.
+
+      Viele Extensions mit Liste und Detailseite sind so gebaut, auch dieses Glossar.
+    also: [Extbase-Framework, Extbase-Plugin]
+  zh:
+    name: Extbase
+    short: TYPO3 的扩展开发框架，采用“模型—视图—控制器”模式。
+    text: |-
+      Extbase 把数据库记录映射为 PHP 对象。控制器接收请求，仓库取出对象，Fluid 模板负责输出。参数和表单在控制器使用之前会先经过检查。
+
+      许多带列表页和详情页的扩展都采用这种结构，这个术语表也是如此。
+    also: [Extbase 框架, Extbase 插件]
+  hu:
+    name: Extbase
+    short: A TYPO3 keretrendszere a modell-nézet-vezérlő mintát követő bővítményekhez.
+    text: |-
+      Az Extbase PHP-objektumokká alakítja az adatbázis rekordjait. A vezérlő fogadja a kérést, a tároló lekéri az objektumokat, a Fluid-sablon pedig megjeleníti őket. Az argumentumokat és az űrlapokat a keretrendszer előbb ellenőrzi, a vezérlő csak utána használja.
+
+      Sok listát és részletező oldalt adó bővítmény épül így, ez a fogalomtár is.
+    also: [Extbase-keretrendszer, Extbase-bővítmény]
+- key: fluid
+  case: true
+  related: [viewhelper, extbase, frontend]
+  en:
+    name: Fluid
+    short: The template engine of TYPO3. It combines HTML with variables and ViewHelpers.
+    text: |-
+      A Fluid template is an HTML file with placeholders such as `{title}` and tags such as `<f:for>`. Logic stays in PHP, and the template decides how the result looks.
+
+      Fluid escapes variables in HTML by default. This protects pages against cross-site scripting, as long as nobody switches it off with `f:format.raw`.
+    also: [Fluid templates, Fluid template]
+  de:
+    name: Fluid
+    short: Die Template-Engine von TYPO3. Sie verbindet HTML mit Variablen und ViewHelpern.
+    text: |-
+      Ein Fluid-Template ist eine HTML-Datei mit Platzhaltern wie `{title}` und Tags wie `<f:for>`. Die Logik bleibt in PHP, das Template bestimmt das Aussehen.
+
+      Fluid maskiert Variablen in HTML von sich aus. Das schützt Seiten vor Cross-Site-Scripting, solange niemand es mit `f:format.raw` abschaltet.
+    also: [Fluid-Templates, Fluid-Template]
+  zh:
+    name: Fluid
+    short: TYPO3 的模板引擎，把 HTML 与变量和 ViewHelper 结合起来。
+    text: |-
+      Fluid 模板是 HTML 文件，其中包含 `{title}` 这样的占位符和 `<f:for>` 这样的标签。逻辑留在 PHP 中，模板只决定外观。
+
+      Fluid 默认会对 HTML 中的变量进行转义，从而防止跨站脚本攻击；除非有人用 `f:format.raw` 关闭转义。
+    also: [Fluid 模板, Fluid 模板引擎]
+  hu:
+    name: Fluid
+    short: A TYPO3 sablonmotorja. A HTML-t változókkal és ViewHelperekkel kapcsolja össze.
+    text: |-
+      A Fluid-sablon olyan HTML-fájl, amelyben `{title}` alakú helyőrzők és `<f:for>` jellegű címkék állnak. A logika a PHP-ban marad, a sablon a megjelenésről dönt.
+
+      A Fluid a HTML-ben alapból megfelelően kódolja a változókat. Ez véd a webhelyközi parancsfájlfuttatás ellen, amíg valaki ki nem kapcsolja az `f:format.raw` használatával.
+    also: [Fluid-sablonok, Fluid-sablon]
+- key: viewhelper
+  related: [fluid, extension, extbase]
+  en:
+    name: ViewHelper
+    short: A PHP class that a Fluid template calls like a tag, for example to build a link or format a date.
+    text: |-
+      ViewHelpers bring functions into templates. `<f:link.page>` creates a link to a page and `<f:format.date>` prints a date. TYPO3 ships many of them, and extensions can add their own.
+
+      A namespace at the top of the template says where the ViewHelpers come from.
+    also: [ViewHelpers, view helper]
+  de:
+    name: ViewHelper
+    short: Eine PHP-Klasse, die ein Fluid-Template wie ein Tag aufruft, etwa für einen Link oder ein Datum.
+    text: |-
+      ViewHelper bringen Funktionen in Templates. `<f:link.page>` erzeugt einen Link auf eine Seite, `<f:format.date>` gibt ein Datum aus. TYPO3 liefert viele mit, Extensions können eigene ergänzen.
+
+      Ein Namespace am Anfang des Templates legt fest, woher die ViewHelper stammen.
+    also: [ViewHelpers, ViewHelpern]
+  zh:
+    name: ViewHelper
+    short: 一种 PHP 类，Fluid 模板可以像标签一样调用它，例如生成链接或格式化日期。
+    text: |-
+      ViewHelper 为模板提供功能。`<f:link.page>` 生成指向页面的链接，`<f:format.date>` 输出日期。TYPO3 自带许多 ViewHelper，扩展也可以增加自己的。
+
+      模板开头的命名空间说明这些 ViewHelper 来自哪里。
+    also: [视图助手, 视图辅助类]
+  hu:
+    name: ViewHelper
+    short: PHP-osztály, amelyet a Fluid-sablon címkeként hív meg, például hivatkozáshoz vagy dátumhoz.
+    text: |-
+      A ViewHelperek függvényeket adnak a sablonoknak. Az `<f:link.page>` oldalra mutató hivatkozást készít, az `<f:format.date>` dátumot ír ki. A TYPO3 sokat tartalmaz, és a bővítmények sajátokat is adhatnak.
+
+      A sablon elején álló névtér mondja meg, honnan származnak a ViewHelperek.
+    also: [ViewHelperek, ViewHelpert]
+- key: typoscript
+  related: [tsconfig, site-set, frontend]
+  en:
+    name: TypoScript
+    short: The configuration language that controls how TYPO3 renders the frontend.
+    text: |-
+      TypoScript is a list of settings in a tree, written as paths and values: `page.10 = PAGEVIEW`. It is not a programming language. PHP reads the settings and does the work.
+
+      Today TypoScript often comes with a site set, as a file under version control. It can still be stored in a record in the backend.
+    also: [TypoScript setup, TypoScript configuration]
+  de:
+    name: TypoScript
+    short: Die Konfigurationssprache, die steuert, wie TYPO3 das Frontend ausgibt.
+    text: |-
+      TypoScript ist ein Baum von Einstellungen aus Pfaden und Werten: `page.10 = PAGEVIEW`. Es ist keine Programmiersprache. PHP liest die Einstellungen und erledigt die Arbeit.
+
+      Heute kommt TypoScript oft mit einem Site-Set, also als versionierte Datei. Es kann weiterhin in einem Datensatz im Backend liegen.
+    also: [TypoScript-Setup, TypoScript-Konfiguration]
+  zh:
+    name: TypoScript
+    short: 控制 TYPO3 如何渲染前台的配置语言。
+    text: |-
+      TypoScript 是由路径和值组成的树状设置，例如 `page.10 = PAGEVIEW`。它不是编程语言，真正执行工作的是读取这些设置的 PHP。
+
+      如今 TypoScript 常随站点集以文件形式提供，便于版本管理，也仍可保存在后台的记录中。
+    also: [TypoScript 设置, TypoScript 配置]
+  hu:
+    name: TypoScript
+    short: Konfigurációs nyelv, amely megadja, hogyan jelenítse meg a TYPO3 a nyilvános felületet.
+    text: |-
+      A TypoScript útvonalakból és értékekből álló beállításfa: `page.10 = PAGEVIEW`. Nem programnyelv. A beállításokat a PHP olvassa be, és az végzi el a munkát.
+
+      Ma a TypoScript gyakran egy webhelykészlettel, verziókezelt fájlban érkezik. Továbbra is tárolható a háttérfelület egyik rekordjában.
+    also: [TypoScript-beállítás, TypoScript-konfiguráció]
+- key: tsconfig
+  related: [typoscript, backend, site-set]
+  en:
+    name: TSconfig
+    short: Settings in TypoScript syntax that adjust the TYPO3 backend for pages or users.
+    text: |-
+      Page TSconfig applies to a page and everything below it. It can hide fields, rename labels or limit the content elements on offer. User TSconfig applies to a user or a user group.
+
+      TSconfig changes the backend, while TypoScript controls the frontend. Both share the same way of writing.
+    also: [Page TSconfig, User TSconfig]
+  de:
+    name: TSconfig
+    short: Einstellungen in TypoScript-Schreibweise, die das TYPO3-Backend für Seiten oder Personen anpassen.
+    text: |-
+      Page TSconfig gilt für eine Seite und alles darunter. Damit lassen sich Felder ausblenden, Beschriftungen ändern oder die angebotenen Inhaltselemente begrenzen. User TSconfig gilt für einzelne Konten oder Benutzergruppen.
+
+      TSconfig verändert das Backend, TypoScript steuert das Frontend. Die Schreibweise ist dieselbe.
+    also: [Page TSconfig, User TSconfig]
+  zh:
+    name: TSconfig
+    short: 采用 TypoScript 语法的设置，用于按页面或用户调整 TYPO3 后台。
+    text: |-
+      页面 TSconfig 作用于某个页面及其所有下级页面，可以隐藏字段、修改标签或限制可用的内容元素。用户 TSconfig 作用于某个用户或用户组。
+
+      TSconfig 改变后台，TypoScript 控制前台，两者的书写方式相同。
+    also: [Page TSconfig, User TSconfig]
+  hu:
+    name: TSconfig
+    short: TypoScript-szintaxisú beállítások, amelyek oldalanként vagy felhasználónként igazítják a TYPO3 háttérfelületét.
+    text: |-
+      A Page TSconfig egy oldalra és minden alatta lévőre érvényes. Mezőket rejthet el, feliratokat nevezhet át, vagy szűkítheti a választható tartalmi elemeket. A User TSconfig egy felhasználóra vagy felhasználócsoportra vonatkozik.
+
+      A TSconfig a háttérfelületet módosítja, a TypoScript a nyilvános felületet vezérli. Az írásmódjuk azonos.
+    also: [Page TSconfig, User TSconfig]
+- key: tca
+  type: abbreviation
+  case: true
+  related: [content-blocks, flexform, record]
+  en:
+    name: TCA
+    short: The Table Configuration Array, a PHP array that describes the database tables TYPO3 manages.
+    text: |-
+      The TCA says which fields a table has, how they appear in the edit form, how values are checked and which tables are related. The backend builds its forms and lists from this description.
+
+      TYPO3 can also derive most database columns from it, so many fields no longer have to be declared twice.
+    also: [Table Configuration Array, table configuration]
+  de:
+    name: TCA
+    short: Das Table Configuration Array, ein PHP-Array, das die von TYPO3 verwalteten Datenbanktabellen beschreibt.
+    text: |-
+      Das TCA legt fest, welche Felder eine Tabelle hat, wie sie im Formular erscheinen, wie Werte geprüft werden und welche Tabellen zusammenhängen. Das Backend baut daraus seine Formulare und Listen.
+
+      TYPO3 leitet auch die meisten Datenbankspalten daraus ab. Viele Felder müssen deshalb nicht mehr doppelt angelegt werden.
+    also: [Table Configuration Array, Tabellenkonfiguration]
+  zh:
+    name: TCA
+    short: 数据表配置数组（Table Configuration Array），用 PHP 数组描述 TYPO3 管理的数据库表。
+    text: |-
+      TCA 说明一张表有哪些字段、字段在编辑表单中如何显示、如何校验取值，以及表之间的关系。后台据此生成表单和列表。
+
+      TYPO3 还能由此推导出大部分数据库列，因此许多字段不必再声明两次。
+    also: [Table Configuration Array, 数据表配置]
+  hu:
+    name: TCA
+    short: A Table Configuration Array rövidítése. Ez a PHP-tömb írja le a TYPO3 által kezelt adatbázistáblákat.
+    text: |-
+      A TCA adja meg, milyen mezői vannak egy táblának, hogyan jelennek meg az űrlapon, hogyan ellenőrzi a rendszer az értékeket, és mely táblák kapcsolódnak egymáshoz. A háttérfelület ebből építi fel az űrlapjait és a listáit.
+
+      A TYPO3 a legtöbb adatbázisoszlopot is ebből vezeti le, ezért sok mezőt már nem kell kétszer megadni.
+    also: [Table Configuration Array, táblakonfiguráció]
+- key: flexform
+  related: [tca, content-element, extension]
+  en:
+    name: FlexForm
+    short: A field that holds a small form of its own, stored as XML in a single database column.
+    text: |-
+      Plugins use FlexForms for settings that only they need, for example the number of entries in a list. An XML file describes the fields, and the editor sees a normal form.
+
+      Values inside a FlexForm are hard to search and to relate to other records. Data with a life of its own belongs in normal fields.
+    also: [FlexForms, flexible form]
+  de:
+    name: FlexForm
+    short: Ein Feld mit einem eigenen kleinen Formular, gespeichert als XML in einer einzigen Datenbankspalte.
+    text: |-
+      Plugins nutzen FlexForms für Einstellungen, die nur sie brauchen, etwa die Zahl der Einträge einer Liste. Eine XML-Datei beschreibt die Felder, die Redaktion sieht ein normales Formular.
+
+      Werte in einem FlexForm lassen sich schlecht durchsuchen und kaum mit anderen Datensätzen verknüpfen. Eigenständige Daten gehören in normale Felder.
+    also: [FlexForms, FlexForm-Feld]
+  zh:
+    name: FlexForm
+    short: 一种自带小型表单的字段，内容以 XML 形式存放在单个数据库列中。
+    text: |-
+      插件用 FlexForm 保存只有自己需要的设置，例如列表显示多少条。字段由 XML 文件描述，编辑人员看到的是普通表单。
+
+      FlexForm 中的值不易搜索，也难以与其他记录建立关系。独立的数据应放在普通字段中。
+    also: [FlexForms, 弹性表单]
+  hu:
+    name: FlexForm
+    short: Saját kis űrlapot tartalmazó mező, amelynek értékei XML-ként egyetlen adatbázisoszlopba kerülnek.
+    text: |-
+      A bővítmények olyan beállításokhoz használják, amelyekre csak nekik van szükségük, például hogy hány bejegyzés legyen egy listában. A mezőket XML-fájl írja le, a szerkesztő szokásos űrlapot lát.
+
+      A FlexFormban tárolt értékekben nehéz keresni, és más rekordokhoz is nehezen kapcsolhatók. Az önálló adatoknak rendes mezőben a helyük.
+    also: [FlexFormok, FlexFormban]
+- key: site-set
+  related: [site-configuration, typoscript, extension]
+  en:
+    name: Site set
+    short: A bundle of TypoScript, TSconfig and settings that a TYPO3 site can switch on.
+    text: |-
+      An extension ships a site set as a folder in `Configuration/Sets`. The site configuration names the sets it uses as dependencies, and a set can depend on others. TYPO3 loads them in the right order.
+
+      Site sets arrived with TYPO3 13.1. They replace records in the backend with files that can be reviewed and deployed.
+    also: [site sets, set of a site]
+  de:
+    name: Site-Set
+    short: Ein Paket aus TypoScript, TSconfig und Einstellungen, das eine TYPO3-Site einbinden kann.
+    text: |-
+      Eine Extension liefert ein Site-Set als Ordner in `Configuration/Sets` mit. Die Site-Konfiguration nennt die verwendeten Sets als Abhängigkeiten, und ein Set kann von anderen abhängen. TYPO3 lädt sie in der richtigen Reihenfolge.
+
+      Site-Sets gibt es seit TYPO3 13.1. Sie ersetzen Datensätze im Backend durch Dateien, die sich prüfen und ausrollen lassen.
+    also: [Site-Sets, Site Set]
+  zh:
+    name: 站点集
+    short: 由 TypoScript、TSconfig 和设置组成的组合包，TYPO3 站点可以按需启用。
+    text: |-
+      扩展把站点集作为文件夹放在 `Configuration/Sets` 中。站点配置以依赖项的形式列出所用的站点集，站点集之间也可以相互依赖，TYPO3 会按正确的顺序加载。
+
+      站点集从 TYPO3 13.1 开始提供。它用可以审查和部署的文件取代了后台中的记录。
+    also: [site set, 站点配置集]
+  hu:
+    name: Webhelykészlet
+    short: TypoScript, TSconfig és beállítások csomagja, amelyet egy TYPO3-webhely bekapcsolhat.
+    text: |-
+      A bővítmény a webhelykészletet a `Configuration/Sets` mappában adja. A webhely konfigurációja függőségként sorolja fel a használt készleteket, és egy készlet másokra is épülhet. A TYPO3 a megfelelő sorrendben tölti be őket.
+
+      A webhelykészletek a TYPO3 13.1-ben jelentek meg. A háttérfelület rekordjai helyett ellenőrizhető és telepíthető fájlokat adnak.
+    also: [webhelykészletek, site set]
+- key: site-configuration
+  related: [site-set, route-enhancer, page-tree]
+  en:
+    name: Site configuration
+    short: The file that tells TYPO3 the domain, languages and web address rules of a website.
+    text: |-
+      Each website in a TYPO3 installation has a folder in `config/sites` with a `config.yaml`. It names the root page, the base address, the languages, the error pages and the route enhancers.
+
+      The values can be edited in the backend or directly in the file.
+    also: [site configurations, site config]
+  de:
+    name: Site-Konfiguration
+    short: Die Datei, die TYPO3 Domain, Sprachen und Regeln für Webadressen einer Website nennt.
+    text: |-
+      Jede Website einer TYPO3-Installation hat einen Ordner in `config/sites` mit einer `config.yaml`. Dort stehen Startseite, Basisadresse, Sprachen, Fehlerseiten und Route Enhancer.
+
+      Die Werte lassen sich im Backend oder direkt in der Datei bearbeiten.
+    also: [Site-Konfigurationen, Seitenkonfiguration]
+  zh:
+    name: 站点配置
+    short: 告诉 TYPO3 某个网站的域名、语言和网址规则的文件。
+    text: |-
+      TYPO3 安装中的每个网站在 `config/sites` 下都有一个文件夹，其中的 `config.yaml` 记录根页面、基础地址、语言、错误页面和路由增强器。
+
+      这些值可以在后台编辑，也可以直接修改文件。
+    also: [站点配置文件, site configuration]
+  hu:
+    name: Webhely-konfiguráció
+    short: Az a fájl, amely megadja a TYPO3-nak egy webhely tartományát, nyelveit és webcímszabályait.
+    text: |-
+      Egy TYPO3-telepítés minden webhelyének van egy mappája a `config/sites` alatt, benne egy `config.yaml` fájllal. Ebben szerepel a gyökéroldal, az alapcím, a nyelvek, a hibaoldalak és az útvonalbővítők.
+
+      Az értékek a háttérfelületen vagy közvetlenül a fájlban is szerkeszthetők.
+    also: [webhely-konfigurációt, webhely-konfigurációban]
+- key: route-enhancer
+  related: [site-configuration, canonical-url, extension]
+  en:
+    name: Route enhancer
+    short: A rule in the site configuration that turns the parameters of a plugin into a readable web address.
+    text: |-
+      Without a rule, a detail page carries long parameters after a question mark. A route enhancer maps them to parts of the path, for example the slug of an article. It works in both directions: for building links and for resolving a request.
+
+      Since TYPO3 14.1 a site set can bring its own route enhancers.
+    also: [route enhancers, routing rule]
+  de:
+    name: Route Enhancer
+    english: true
+    short: Eine Regel der Site-Konfiguration, die Plugin-Parameter in eine lesbare Webadresse übersetzt.
+    text: |-
+      Ohne Regel trägt eine Detailseite lange Parameter hinter einem Fragezeichen. Ein Route Enhancer bildet sie auf Teile des Pfads ab, etwa auf das URL-Segment eines Artikels. Das funktioniert in beide Richtungen: beim Erzeugen von Links und beim Auflösen einer Anfrage.
+
+      Seit TYPO3 14.1 kann ein Site-Set eigene Route Enhancer mitbringen.
+    also: [Route Enhancers, Routing-Regel]
+  zh:
+    name: 路由增强器
+    short: 站点配置中的规则，把插件参数转换为易读的网址。
+    text: |-
+      如果没有规则，详情页的网址在问号后面会带有很长的参数。路由增强器把参数映射到路径的各个部分，例如文章的网址片段。它在两个方向上都起作用：生成链接和解析请求。
+
+      从 TYPO3 14.1 起，站点集可以自带路由增强器。
+    also: [route enhancer, 路由规则]
+  hu:
+    name: Útvonalbővítő
+    short: A webhely-konfiguráció szabálya, amely egy bővítmény paramétereiből olvasható webcímet készít.
+    text: |-
+      Szabály nélkül a részletező oldal címében hosszú paraméterek állnak a kérdőjel után. Az útvonalbővítő az útvonal részeihez rendeli őket, például egy cikk URL-részletéhez. Mindkét irányban működik: hivatkozás készítésekor és a kérés feloldásakor is.
+
+      A TYPO3 14.1 óta egy webhelykészlet saját útvonalbővítőket is hozhat.
+    also: [útvonalbővítők, route enhancer]
+- key: workspace
+  related: [backend, record, datahandler]
+  en:
+    name: Workspace
+    short: A separate version of the content in which changes are prepared and reviewed before they go live.
+    text: |-
+      In a workspace, editors change pages and elements without touching the live website. A preview shows the result. When everything is approved, the changes are published together.
+
+      The system extension Workspaces adds review stages and the module for publishing.
+    also: [workspaces, TYPO3 workspace]
+  de:
+    name: Arbeitsbereich
+    short: Eine eigene Fassung der Inhalte, in der Änderungen vorbereitet und geprüft werden, bevor sie live gehen.
+    text: |-
+      In einem Arbeitsbereich ändert die Redaktion Seiten und Elemente, ohne die Live-Website zu berühren. Eine Vorschau zeigt das Ergebnis. Nach der Freigabe werden die Änderungen gemeinsam veröffentlicht.
+
+      Die Systemextension Workspaces ergänzt Prüfschritte und das Modul zum Veröffentlichen.
+    also: [Arbeitsbereiche, Workspace]
+  zh:
+    name: 工作区
+    short: 内容的独立版本，更改先在其中准备和审核，然后才上线。
+    text: |-
+      在工作区中，编辑人员可以修改页面和元素而不影响正式网站，并通过预览查看结果。全部批准后，这些更改一起发布。
+
+      系统扩展 Workspaces 提供审核阶段和发布模块。
+    also: [工作空间, workspace]
+  hu:
+    name: Munkaterület
+    short: A tartalom külön változata, ahol a módosításokat élesítés előtt előkészítik és ellenőrzik.
+    text: |-
+      A munkaterületen a szerkesztők úgy módosítják az oldalakat és az elemeket, hogy az éles webhely nem változik. Az előnézet mutatja az eredményt. A jóváhagyás után a módosítások együtt jelennek meg.
+
+      A Workspaces rendszerbővítmény ellenőrzési lépéseket és közzétételi modult ad hozzá.
+    also: [munkaterületek, munkaterületen]
+- key: datahandler
+  related: [record, workspace, tca]
+  en:
+    name: DataHandler
+    short: The TYPO3 class through which the backend creates, changes, copies and deletes records.
+    text: |-
+      The DataHandler checks permissions, validates values against the TCA, updates relations, writes the history and clears caches. Extensions that write straight to the database skip all of this.
+
+      Scripts use it too: they hand over a list of data and a list of commands.
+    also: [DataHandlers, data handler]
+  de:
+    name: DataHandler
+    short: Die TYPO3-Klasse, über die das Backend Datensätze anlegt, ändert, kopiert und löscht.
+    text: |-
+      Der DataHandler prüft Rechte, kontrolliert Werte anhand des TCA, pflegt Verknüpfungen, schreibt die Historie und leert Caches. Wer direkt in die Datenbank schreibt, umgeht das alles.
+
+      Auch Skripte nutzen ihn: Sie übergeben eine Liste mit Daten und eine Liste mit Befehlen.
+    also: [DataHandlers, Data Handler]
+  zh:
+    name: DataHandler
+    short: TYPO3 中的一个类，后台通过它创建、修改、复制和删除记录。
+    text: |-
+      DataHandler 会检查权限、按 TCA 校验取值、更新关联、写入历史并清除缓存。直接写数据库的扩展会绕过这一切。
+
+      脚本也可以使用它：传入一份数据列表和一份命令列表即可。
+    also: [数据处理器, data handler]
+  hu:
+    name: DataHandler
+    short: Az a TYPO3-osztály, amelyen keresztül a háttérfelület rekordokat hoz létre, módosít, másol és töröl.
+    text: |-
+      A DataHandler ellenőrzi a jogosultságokat, a TCA alapján vizsgálja az értékeket, karbantartja a kapcsolatokat, naplózza az előzményeket, és üríti a gyorsítótárakat. Aki közvetlenül az adatbázisba ír, mindezt kihagyja.
+
+      Szkriptek is használják: egy adatlistát és egy parancslistát adnak át neki.
+    also: [DataHandlert, adatkezelő]
+- key: fal
+  type: abbreviation
+  case: true
+  related: [record, backend, extension]
+  en:
+    name: FAL
+    short: The File Abstraction Layer, which lets TYPO3 manage files and their metadata wherever they are stored.
+    text: |-
+      FAL sits between TYPO3 and the place where files live. A driver connects the local disk or a cloud storage. The File list module then works the same way for all of them.
+
+      A content element does not point to a path but to a reference. The same image can therefore have a different crop or alternative text on each page.
+    also: [File Abstraction Layer, file abstraction]
+  de:
+    name: FAL
+    short: Der File Abstraction Layer, mit dem TYPO3 Dateien und ihre Metadaten unabhängig vom Speicherort verwaltet.
+    text: |-
+      FAL liegt zwischen TYPO3 und dem Ort, an dem die Dateien liegen. Ein Treiber bindet die lokale Festplatte oder einen Cloud-Speicher an. Das Modul Dateiliste arbeitet dann überall gleich.
+
+      Ein Inhaltselement verweist nicht auf einen Pfad, sondern auf eine Dateireferenz. Dasselbe Bild kann deshalb auf jeder Seite einen anderen Ausschnitt oder Alternativtext haben.
+    also: [File Abstraction Layer, Dateiabstraktion]
+  zh:
+    name: FAL
+    short: 文件抽象层（File Abstraction Layer），让 TYPO3 管理文件及其元数据，而不必在意存储位置。
+    text: |-
+      FAL 位于 TYPO3 与文件实际存放位置之间。驱动程序负责连接本地磁盘或云存储，“文件列表”模块的操作方式则始终相同。
+
+      内容元素指向的不是路径，而是文件引用。因此同一张图片在每个页面上可以有不同的裁剪或替代文本。
+    also: [File Abstraction Layer, 文件抽象层]
+  hu:
+    name: FAL
+    short: A File Abstraction Layer rövidítése. Ezzel kezeli a TYPO3 a fájlokat és metaadataikat, bárhol is tárolódnak.
+    text: |-
+      A FAL a TYPO3 és a fájlok tényleges helye között áll. A helyi lemezt vagy a felhőtárhelyet illesztőprogram kapcsolja be, a Fájllista modul pedig mindegyikkel ugyanúgy működik.
+
+      A tartalmi elem nem útvonalra, hanem fájlhivatkozásra mutat. Ugyanannak a képnek ezért oldalanként más kivágása vagy alternatív szövege lehet.
+    also: [File Abstraction Layer, fájlabsztrakciós réteg]
+- key: record
+  parse: false
+  related: [tca, datahandler, page-tree]
+  en:
+    name: Record
+    short: One entry in a TYPO3 database table, for example a page, a user or a glossary term.
+    text: |-
+      Every record has a unique number, the `uid`. The field `pid` names the page or folder it is stored on. Further fields say whether it is hidden, deleted or a translation.
+
+      Editors find records in the Records module, where they can be sorted, copied and exported.
+    also: [records, database record]
+  de:
+    name: Datensatz
+    short: Ein Eintrag in einer TYPO3-Datenbanktabelle, etwa eine Seite, ein Konto oder ein Glossarbegriff.
+    text: |-
+      Jeder Datensatz hat eine eindeutige Nummer, die `uid`. Das Feld `pid` nennt die Seite oder den Ordner, in dem er liegt. Weitere Felder sagen, ob er verborgen, gelöscht oder eine Übersetzung ist.
+
+      Die Redaktion findet Datensätze im Modul „Datensätze“. Dort lassen sie sich sortieren, kopieren und exportieren.
+    also: [Datensätze, Datensatzes]
+  zh:
+    name: 记录
+    short: TYPO3 数据库表中的一个条目，例如页面、用户或术语。
+    text: |-
+      每条记录都有唯一的编号 `uid`。字段 `pid` 说明它存放在哪个页面或文件夹中。其他字段表示记录是否隐藏、已删除或是译文。
+
+      编辑人员可以在“记录”模块中找到记录，并进行排序、复制和导出。
+    also: [数据记录, record]
+  hu:
+    name: Rekord
+    short: Egy TYPO3-adatbázistábla egyetlen bejegyzése, például egy oldal, egy felhasználó vagy egy fogalom.
+    text: |-
+      Minden rekordnak egyedi száma van, ez az `uid`. A `pid` mező azt az oldalt vagy mappát nevezi meg, ahol a rekord tárolódik. További mezők jelzik, hogy rejtett, törölt vagy fordítás-e.
+
+      A szerkesztők a Rekordok modulban találják meg a rekordokat, ahol rendezhetik, másolhatják és exportálhatják őket.
+    also: [rekordok, adatbázisrekord]
+- key: extension
+  parse: false
+  related: [extbase, site-set, content-blocks]
+  en:
+    name: Extension
+    short: A package that adds functions to TYPO3, from a small plugin to a complete theme.
+    text: |-
+      Large parts of TYPO3 are extensions themselves, the system extensions. Others come from the community or are written for one project. Most are installed with Composer.
+
+      The public directory is the TYPO3 Extension Repository. It names the author, the supported TYPO3 versions and the documentation of each extension.
+    also: [extensions, TYPO3 extension]
+  de:
+    name: Extension
+    short: Ein Paket, das TYPO3 um Funktionen erweitert, vom kleinen Plugin bis zum vollständigen Theme.
+    text: |-
+      Große Teile von TYPO3 sind selbst Extensions, die Systemextensions. Andere stammen aus der Community oder entstehen für ein einzelnes Projekt. Die meisten werden mit Composer installiert.
+
+      Das öffentliche Verzeichnis ist das TYPO3 Extension Repository. Es nennt zu jeder Extension Autor oder Autorin, unterstützte TYPO3-Versionen und Dokumentation.
+    also: [Extensions, TYPO3-Extension]
+  zh:
+    name: 扩展
+    short: 为 TYPO3 增加功能的软件包，小到一个插件，大到完整主题。
+    text: |-
+      TYPO3 的很大一部分本身就是扩展，称为系统扩展。其他扩展来自社区，或专为某个项目编写，大多通过 Composer 安装。
+
+      公开目录是 TYPO3 扩展库（TYPO3 Extension Repository），其中列出每个扩展的作者、支持的 TYPO3 版本和文档。
+    also: [TYPO3 扩展, 扩展包]
+  hu:
+    name: Bővítmény
+    short: Csomag, amely új funkciókkal egészíti ki a TYPO3-at, a kis beépülőtől a teljes témáig.
+    text: |-
+      A TYPO3 nagy része maga is bővítmény, ezek a rendszerbővítmények. Mások a közösségtől származnak, vagy egyetlen projekthez készülnek. A legtöbbet Composerrel telepítik.
+
+      A nyilvános jegyzék a TYPO3 Extension Repository. Minden bővítménynél megadja a szerzőt, a támogatott TYPO3-verziókat és a dokumentációt.
+    also: [bővítmények, TYPO3-bővítmény]

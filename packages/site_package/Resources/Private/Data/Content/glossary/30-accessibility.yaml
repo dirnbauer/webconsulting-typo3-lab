@@ -1,0 +1,686 @@
+# Glossary terms about accessibility, see 10-typo3.yaml for the keys.
+- key: wcag
+  type: abbreviation
+  case: true
+  related: [en-301-549, contrast-ratio, target-size]
+  en:
+    name: WCAG
+    short: The Web Content Accessibility Guidelines, the W3C standard for accessible web content.
+    text: |-
+      The guidelines rest on four principles: content has to be perceivable, operable, understandable and robust. Testable success criteria belong to each of them, sorted into the levels A, AA and AAA.
+
+      WCAG 2.2 has been a W3C Recommendation since October 2023. Laws and tenders usually ask for level AA.
+    also: [Web Content Accessibility Guidelines, WCAG 2.2]
+  de:
+    name: WCAG
+    short: Die Web Content Accessibility Guidelines, der W3C-Standard für barrierefreie Webinhalte.
+    text: |-
+      Die Richtlinien beruhen auf vier Prinzipien: Inhalte müssen wahrnehmbar, bedienbar, verständlich und robust sein. Zu jedem gehören prüfbare Erfolgskriterien in den Stufen A, AA und AAA.
+
+      WCAG 2.2 ist seit Oktober 2023 eine Empfehlung des W3C. Gesetze und Ausschreibungen verlangen meist die Stufe AA.
+    also: [Web Content Accessibility Guidelines, WCAG 2.2]
+  zh:
+    name: WCAG
+    short: 《Web 内容无障碍指南》，W3C 关于无障碍网页内容的标准。
+    text: |-
+      指南以四项原则为基础：内容必须可感知、可操作、可理解且稳健。每项原则下都有可检验的成功标准，分为 A、AA 和 AAA 三个级别。
+
+      WCAG 2.2 自 2023 年 10 月起成为 W3C 推荐标准。法律和招标通常要求达到 AA 级。
+    also: [Web 内容无障碍指南, WCAG 2.2]
+  hu:
+    name: WCAG
+    short: A Web Content Accessibility Guidelines, vagyis a W3C szabványa az akadálymentes webtartalomhoz.
+    text: |-
+      Az irányelvek négy alapelvre épülnek: a tartalomnak észlelhetőnek, kezelhetőnek, érthetőnek és robusztusnak kell lennie. Mindegyikhez ellenőrizhető sikerkritériumok tartoznak A, AA és AAA szinten.
+
+      A WCAG 2.2 2023 októbere óta W3C-ajánlás. A jogszabályok és a pályázatok többnyire az AA szintet kérik.
+    also: [Web Content Accessibility Guidelines, WCAG 2.2]
+- key: wai-aria
+  type: abbreviation
+  related: [accessible-name, semantic-html, accessibility-tree]
+  en:
+    name: WAI-ARIA
+    short: A W3C standard of HTML attributes that tell assistive technology the role, name and state of controls.
+    text: |-
+      ARIA describes what HTML has no element for, such as a set of tabs. It also reports states, for example `aria-expanded` for something that opens and closes.
+
+      ARIA changes only what is announced. Keyboard support has to be built as well. A native HTML element that does the job is the better choice.
+    also: [ARIA, ARIA attributes]
+  de:
+    name: WAI-ARIA
+    short: Ein W3C-Standard für HTML-Attribute, die Hilfsmitteln Rolle, Namen und Zustand von Bedienelementen nennen.
+    text: |-
+      ARIA beschreibt, wofür HTML kein eigenes Element hat, etwa eine Gruppe von Reitern. Es meldet auch Zustände, zum Beispiel `aria-expanded` bei etwas, das sich öffnet und schließt.
+
+      ARIA ändert nur, was angesagt wird. Die Bedienung mit der Tastatur muss zusätzlich gebaut werden. Gibt es ein passendes HTML-Element, ist dieses die bessere Wahl.
+    also: [ARIA, ARIA-Attribute]
+  zh:
+    name: WAI-ARIA
+    short: W3C 标准，用 HTML 属性向辅助技术说明控件的角色、名称和状态。
+    text: |-
+      ARIA 描述 HTML 没有专门元素的内容，例如一组选项卡。它还能说明状态，例如用 `aria-expanded` 表示可展开和收起的部分。
+
+      ARIA 只改变播报的内容，键盘操作仍需另外实现。如果有合适的原生 HTML 元素，应优先使用。
+    also: [ARIA, ARIA 属性]
+  hu:
+    name: WAI-ARIA
+    short: W3C-szabvány olyan HTML-attribútumokhoz, amelyek közlik a vezérlők szerepét, nevét és állapotát.
+    text: |-
+      Az ARIA azt írja le, amire a HTML-nek nincs külön eleme, például egy lapfülcsoportot. Állapotokat is jelez, például az `aria-expanded` attribútummal azt, ami kinyitható és becsukható.
+
+      Az ARIA csak azt változtatja meg, ami elhangzik. A billentyűzetes kezelést külön kell megvalósítani. Ha van megfelelő HTML-elem, az a jobb választás.
+    also: [ARIA, ARIA-attribútumok]
+- key: screen-reader
+  related: [assistive-technology, accessible-name, accessibility-tree]
+  en:
+    name: Screen reader
+    short: A program that reads the content of a screen aloud or sends it to a braille display.
+    text: |-
+      Blind people and some people with low vision or reading difficulties use screen readers. They move through a page by headings, links, landmarks or form fields.
+
+      Well-known examples are NVDA and JAWS on Windows, VoiceOver on Apple devices and TalkBack on Android.
+    also: [screen readers, screen reading software]
+  de:
+    name: Screenreader
+    short: Ein Programm, das den Bildschirminhalt vorliest oder an eine Braillezeile ausgibt.
+    text: |-
+      Blinde Menschen und manche Menschen mit Seh- oder Leseschwierigkeiten verwenden Screenreader. Sie bewegen sich damit über Überschriften, Links, Landmarks oder Formularfelder durch eine Seite.
+
+      Bekannte Beispiele sind NVDA und JAWS unter Windows, VoiceOver auf Apple-Geräten und TalkBack auf Android.
+    also: [Screenreadern, Bildschirmleser]
+  zh:
+    name: 屏幕阅读器
+    short: 朗读屏幕内容或把内容输出到盲文显示器的程序。
+    text: |-
+      盲人以及部分低视力或阅读困难的人使用屏幕阅读器。他们通过标题、链接、地标区域或表单字段在页面中移动。
+
+      常见的有 Windows 上的 NVDA 和 JAWS、Apple 设备上的 VoiceOver，以及 Android 上的 TalkBack。
+    also: [读屏软件, 屏幕朗读器]
+  hu:
+    name: Képernyőolvasó
+    short: Program, amely felolvassa a képernyő tartalmát, vagy Braille-kijelzőre küldi.
+    text: |-
+      Vak, valamint egyes gyengénlátó vagy olvasási nehézséggel élő emberek használják. Címsorok, hivatkozások, tájékozódási pontok vagy űrlapmezők mentén haladnak végig az oldalon.
+
+      Ismert példa az NVDA és a JAWS Windowson, a VoiceOver az Apple eszközein és a TalkBack Androidon.
+    also: [képernyőolvasók, képernyőolvasót]
+- key: alternative-text
+  related: [screen-reader, accessible-name, captions]
+  en:
+    name: Alternative text
+    short: A text in the HTML code that says what an image shows or what it is for.
+    text: |-
+      Screen readers read it out, and browsers show it when the image does not load. It belongs in the `alt` attribute. Good alternative text carries the same information as the image in this place.
+
+      A purely decorative image gets an empty `alt`, so that it is skipped. A linked image names the target of the link.
+    also: [alt text, alt attribute]
+  de:
+    name: Alternativtext
+    short: Ein Text im HTML-Code, der sagt, was ein Bild zeigt oder wozu es dient.
+    text: |-
+      Screenreader lesen ihn vor, und Browser zeigen ihn, wenn das Bild nicht lädt. Er gehört in das Attribut `alt`. Ein guter Alternativtext vermittelt dieselbe Information wie das Bild an dieser Stelle.
+
+      Ein rein dekoratives Bild bekommt ein leeres `alt` und wird übersprungen. Ein verlinktes Bild nennt das Ziel des Links.
+    also: [Alternativtexte, Alt-Text]
+  zh:
+    name: 替代文本
+    short: HTML 代码中说明图片内容或用途的文字。
+    text: |-
+      屏幕阅读器会读出它，图片无法加载时浏览器也会显示它。替代文本写在 `alt` 属性中。好的替代文本传达的信息与图片在该处传达的信息相同。
+
+      纯装饰性图片使用空的 `alt`，以便被跳过。带链接的图片应说明链接目标。
+    also: [alt 文本, 替换文字]
+  hu:
+    name: Alternatív szöveg
+    short: A HTML-kódban lévő szöveg, amely megmondja, mit mutat egy kép, vagy mire szolgál.
+    text: |-
+      A képernyőolvasók felolvassák, a böngészők pedig megjelenítik, ha a kép nem töltődik be. Az `alt` attribútumban a helye. A jó alternatív szöveg ugyanazt az információt adja, mint a kép az adott helyen.
+
+      A pusztán díszítő kép üres `alt` értéket kap, így a képernyőolvasó átugorja. A hivatkozást tartalmazó kép a hivatkozás célját nevezi meg.
+    also: [alternatív szövege, alt szöveg]
+- key: contrast-ratio
+  related: [wcag, focus-indicator, design-token]
+  en:
+    name: Contrast ratio
+    short: A number from 1:1 to 21:1 that says how clearly two colours differ in brightness.
+    text: |-
+      WCAG level AA asks for at least 4.5:1 for normal text and 3:1 for large text. Large means from about 24 px, or from about 18.7 px in bold. Parts of controls and graphics that carry meaning need 3:1 as well.
+
+      The ratio is calculated from the luminance of both colours. Black on white gives 21:1.
+    also: [contrast ratios, colour contrast]
+  de:
+    name: Kontrastverhältnis
+    short: Eine Zahl von 1:1 bis 21:1, die angibt, wie deutlich sich zwei Farben in der Helligkeit unterscheiden.
+    text: |-
+      Die WCAG verlangt auf Stufe AA mindestens 4,5:1 für normalen und 3:1 für großen Text. Groß heißt ab etwa 24 px oder ab etwa 18,7 px in fetter Schrift. Auch Teile von Bedienelementen und Grafiken, die etwas bedeuten, brauchen 3:1.
+
+      Berechnet wird der Wert aus der Leuchtdichte beider Farben. Schwarz auf Weiß ergibt 21:1.
+    also: [Kontrastverhältnisse, Farbkontrast]
+  zh:
+    name: 对比度
+    short: 从 1:1 到 21:1 的数值，表示两种颜色的明暗差别有多清楚。
+    text: |-
+      WCAG AA 级要求普通文字至少为 4.5:1，大号文字至少为 3:1。大号是指约 24 px 以上，或粗体约 18.7 px 以上。控件和图形中有含义的部分同样需要 3:1。
+
+      该数值由两种颜色的亮度计算得出，白底黑字为 21:1。
+    also: [颜色对比度, 对比度比值]
+  hu:
+    name: Kontrasztarány
+    short: 1:1 és 21:1 közötti szám, amely megmutatja, mennyire tér el két szín világossága.
+    text: |-
+      A WCAG AA szintje normál szövegnél legalább 4,5:1, nagy szövegnél legalább 3:1 arányt kér. Nagynak számít a körülbelül 24 px, félkövéren a körülbelül 18,7 px feletti méret. A vezérlők és ábrák jelentést hordozó részeihez szintén 3:1 kell.
+
+      Az arány a két szín fénysűrűségéből számítható ki. A fehér alapon fekete szöveg értéke 21:1.
+    also: [kontrasztarányok, színkontraszt]
+- key: focus-indicator
+  related: [keyboard-operability, contrast-ratio, skip-link]
+  en:
+    name: Focus indicator
+    short: The visible mark, often an outline, that shows which control reacts to the keyboard.
+    text: |-
+      People who work without a mouse follow it through the page. If it is missing, they do not know where they are. WCAG requires a visible focus at level AA.
+
+      Browsers draw an outline by default. Style sheets should replace it only with something at least as clear, and no fixed bar may cover the focused element completely.
+    also: [focus indicators, visible focus]
+  de:
+    name: Fokusindikator
+    short: Die sichtbare Markierung, oft ein Rahmen, die zeigt, welches Element auf die Tastatur reagiert.
+    text: |-
+      Wer ohne Maus arbeitet, folgt ihr durch die Seite. Fehlt sie, ist nicht erkennbar, wo man sich befindet. Die WCAG verlangt auf Stufe AA einen sichtbaren Fokus.
+
+      Browser zeichnen von sich aus einen Rahmen. Stylesheets sollten ihn nur durch etwas mindestens ebenso Deutliches ersetzen. Eine feststehende Leiste darf das fokussierte Element nicht ganz verdecken.
+    also: [Fokusindikatoren, sichtbarer Fokus]
+  zh:
+    name: 焦点指示
+    short: 显示哪个控件会响应键盘的可见标记，通常是轮廓线。
+    text: |-
+      不使用鼠标的人依靠它在页面中移动。如果没有，就无法知道自己在哪里。WCAG 在 AA 级要求焦点可见。
+
+      浏览器默认会画出轮廓线。样式表只应以至少同样清楚的样式替换它，固定栏也不得完全遮住获得焦点的元素。
+    also: [焦点指示器, 可见焦点]
+  hu:
+    name: Fókuszjelzés
+    short: Látható jelölés, gyakran keret, amely megmutatja, melyik elem reagál a billentyűzetre.
+    text: |-
+      Aki egér nélkül dolgozik, ezt követi az oldalon. Ha hiányzik, nem tudja, hol tart. A WCAG az AA szinten látható fókuszt ír elő.
+
+      A böngészők maguktól is kirajzolnak egy keretet. A stíluslap csak legalább ilyen jól látható jelölésre cserélje, és rögzített sáv ne takarja el teljesen a fókuszban lévő elemet.
+    also: [fókuszjelzések, látható fókusz]
+- key: keyboard-operability
+  related: [focus-indicator, skip-link, wcag]
+  en:
+    name: Keyboard operability
+    short: Everything on a page that works with a mouse also works with the keyboard alone.
+    text: |-
+      Tab moves forward, Shift+Tab back, Enter and Space trigger controls, and Escape closes what is open. The order should follow the reading order, and the focus must never get trapped.
+
+      Native links, buttons and form fields can do this from the start. A `div` with a click handler cannot.
+    also: [keyboard accessibility, keyboard navigation]
+  de:
+    name: Tastaturbedienbarkeit
+    short: Alles, was auf einer Seite mit der Maus geht, geht auch allein mit der Tastatur.
+    text: |-
+      Tab führt weiter, Umschalt+Tab zurück, Enter und Leertaste lösen Bedienelemente aus, Escape schließt Geöffnetes. Die Reihenfolge sollte der Leserichtung folgen, und der Fokus darf nirgends hängen bleiben.
+
+      Native Links, Schaltflächen und Formularfelder können das von Anfang an. Ein `div` mit Klick-Funktion kann es nicht.
+    also: [Tastaturbedienung, Tastaturnavigation]
+  zh:
+    name: 键盘可操作性
+    short: 页面上能用鼠标完成的一切，也能只用键盘完成。
+    text: |-
+      Tab 向前，Shift+Tab 向后，Enter 和空格键触发控件，Esc 关闭已打开的内容。顺序应符合阅读顺序，焦点不得被困在某处。
+
+      原生链接、按钮和表单字段天生具备这些能力，带点击事件的 `div` 则没有。
+    also: [键盘操作, 键盘导航]
+  hu:
+    name: Billentyűzetes kezelhetőség
+    short: Ami az oldalon egérrel működik, az csak billentyűzettel is működik.
+    text: |-
+      A Tab előre, a Shift+Tab visszafelé léptet, az Enter és a szóköz aktiválja a vezérlőket, az Escape bezárja, ami nyitva van. A sorrend kövesse az olvasás irányát, és a fókusz sehol ne akadjon el.
+
+      A natív hivatkozások, gombok és űrlapmezők ezt eleve tudják. A kattintásra figyelő `div` nem.
+    also: [billentyűzetes kezelés, billentyűzetes navigáció]
+- key: landmark
+  related: [semantic-html, skip-link, screen-reader]
+  en:
+    name: Landmark
+    short: A marked region of a page, such as navigation or main content, that screen readers can jump to.
+    text: |-
+      HTML elements create landmarks: `header`, `nav`, `main`, `aside` and `footer`. A page has one `main`. Two regions of the same kind, such as two navigations, each need a name of their own.
+
+      Too many landmarks make the list hard to use. A few meaningful ones are enough.
+    also: [landmarks, landmark region]
+  de:
+    name: Landmark
+    short: Ein ausgezeichneter Bereich einer Seite, etwa Navigation oder Hauptinhalt, den Screenreader anspringen können.
+    text: |-
+      HTML-Elemente erzeugen Landmarks: `header`, `nav`, `main`, `aside` und `footer`. Eine Seite hat ein `main`. Zwei gleichartige Bereiche, etwa zwei Navigationen, brauchen jeweils einen eigenen Namen.
+
+      Zu viele Landmarks machen die Liste unübersichtlich. Wenige sinnvolle reichen.
+    also: [Landmarks, Seitenbereich]
+  zh:
+    name: 地标区域
+    short: 页面中标记出来的区域，例如导航或主要内容，屏幕阅读器可以直接跳转。
+    text: |-
+      HTML 元素会产生地标区域：`header`、`nav`、`main`、`aside` 和 `footer`。一个页面只有一个 `main`。同类区域若有两个，例如两个导航，则各自需要名称。
+
+      地标区域过多会使列表难以使用，少量有意义的就足够了。
+    also: [页面地标, landmark]
+  hu:
+    name: Tájékozódási pont
+    short: Az oldal megjelölt része, például a navigáció vagy a fő tartalom, amelyre a képernyőolvasó odaugorhat.
+    text: |-
+      A tájékozódási pontokat HTML-elemek hozzák létre: `header`, `nav`, `main`, `aside` és `footer`. Egy oldalon egy `main` van. Két azonos fajta résznek, például két navigációnak, külön nevet kell adni.
+
+      A túl sok tájékozódási pont áttekinthetetlenné teszi a listát. Néhány jól megválasztott elég.
+    also: [tájékozódási pontok, landmark]
+- key: skip-link
+  related: [keyboard-operability, landmark, focus-indicator]
+  en:
+    name: Skip link
+    short: A link at the start of a page that leads past the navigation, straight to the content.
+    text: |-
+      Without it, people using the keyboard pass through the whole menu on every page. The link is often hidden until it receives the focus.
+
+      It is one way to meet the WCAG criterion on bypassing repeated blocks.
+    also: [skip links, skip navigation link]
+  de:
+    name: Sprunglink
+    short: Ein Link am Seitenanfang, der an der Navigation vorbei direkt zum Inhalt führt.
+    text: |-
+      Ohne ihn müssen Menschen mit Tastatur auf jeder Seite durch das ganze Menü. Oft ist der Link verborgen, bis er den Fokus erhält.
+
+      Er ist ein Weg, das WCAG-Kriterium zum Umgehen wiederholter Blöcke zu erfüllen.
+    also: [Sprunglinks, Skip-Link]
+  zh:
+    name: 跳转链接
+    short: 位于页面开头的链接，可越过导航直接到达内容。
+    text: |-
+      如果没有它，使用键盘的人在每个页面都要经过整个菜单。该链接通常是隐藏的，获得焦点时才显示。
+
+      这是满足 WCAG 中“绕过重复区块”标准的一种方法。
+    also: [跳过导航链接, skip link]
+  hu:
+    name: Ugróhivatkozás
+    short: Az oldal elején álló hivatkozás, amely a navigációt átugorva egyenesen a tartalomhoz visz.
+    text: |-
+      Nélküle a billentyűzetet használóknak minden oldalon végig kell menniük az egész menün. A hivatkozás gyakran rejtett, amíg fókuszt nem kap.
+
+      Így teljesíthető a WCAG ismétlődő blokkok átugrására vonatkozó kritériuma.
+    also: [ugróhivatkozások, skip link]
+- key: accessible-name
+  related: [wai-aria, alternative-text, accessibility-tree]
+  en:
+    name: Accessible name
+    short: The name by which assistive technology announces a control or an image.
+    text: |-
+      Browsers work it out from the code, for example from the text of a button, the `label` of a field, the `alt` of an image or `aria-label`. Fixed rules say which source wins.
+
+      A button with only an icon has no name until somebody adds one. If there is visible text, the name should contain it, so that voice control finds the button.
+    also: [accessible names, programmatic name]
+  de:
+    name: Zugänglicher Name
+    short: Der Name, mit dem Hilfsmittel ein Bedienelement oder Bild ansagen.
+    text: |-
+      Browser ermitteln ihn aus dem Code, etwa aus dem Text einer Schaltfläche, dem `label` eines Felds, dem `alt` eines Bilds oder aus `aria-label`. Feste Regeln legen fest, welche Quelle Vorrang hat.
+
+      Eine Schaltfläche, die nur ein Icon zeigt, hat keinen Namen, bis ihr jemand einen gibt. Gibt es sichtbaren Text, sollte der Name ihn enthalten, damit die Sprachsteuerung die Schaltfläche findet.
+    also: [zugänglichen Namen, Accessible Name]
+  zh:
+    name: 无障碍名称
+    short: 辅助技术播报控件或图片时使用的名称。
+    text: |-
+      浏览器从代码中得出名称，例如按钮的文字、字段的 `label`、图片的 `alt` 或 `aria-label`。哪个来源优先有固定的规则。
+
+      只有图标的按钮在有人补上名称之前没有名称。如果有可见文字，名称应包含它，这样语音控制才能找到按钮。
+    also: [可访问名称, accessible name]
+  hu:
+    name: Akadálymentes név
+    short: Az a név, amellyel a segítő technológia bejelent egy vezérlőt vagy képet.
+    text: |-
+      A böngésző a kódból állapítja meg, például a gomb szövegéből, a mező `label` eleméből, a kép `alt` értékéből vagy az `aria-label` attribútumból. Rögzített szabályok döntik el, melyik forrás az erősebb.
+
+      A csak ikont mutató gombnak nincs neve, amíg valaki nem ad neki. Ha van látható szöveg, a név tartalmazza azt, hogy a hangvezérlés megtalálja a gombot.
+    also: [akadálymentes nevet, accessible name]
+- key: assistive-technology
+  related: [screen-reader, accessibility-tree, wai-aria]
+  en:
+    name: Assistive technology
+    short: Hardware and software that helps people with disabilities to use a computer or phone.
+    text: |-
+      Examples are screen readers, magnifiers, braille displays, switches, head pointers and voice control.
+
+      A website does not have to know which of them is in use. Clean HTML and respect for the standards are what they all build on.
+    also: [assistive technologies, assistive tools]
+  de:
+    name: Assistive Technologie
+    short: Geräte und Programme, die Menschen mit Behinderungen die Nutzung von Computer oder Telefon ermöglichen.
+    text: |-
+      Beispiele sind Screenreader, Vergrößerungsprogramme, Braillezeilen, Schalter, Kopfzeiger und Sprachsteuerung.
+
+      Eine Website muss nicht wissen, was davon verwendet wird. Alle bauen auf sauberem HTML und eingehaltenen Standards auf.
+    also: [assistive Technologien, Hilfstechnologie]
+  zh:
+    name: 辅助技术
+    short: 帮助残障人士使用电脑或手机的硬件和软件。
+    text: |-
+      例如屏幕阅读器、放大软件、盲文显示器、开关设备、头控指点设备和语音控制。
+
+      网站不需要知道用户使用的是哪一种。它们都依赖规范的 HTML 和对标准的遵守。
+    also: [辅助工具, 辅助设备]
+  hu:
+    name: Segítő technológia
+    short: Eszközök és programok, amelyek segítik a fogyatékossággal élőket a számítógép vagy a telefon használatában.
+    text: |-
+      Ilyen a képernyőolvasó, a nagyítóprogram, a Braille-kijelző, a kapcsoló, a fejjel vezérelt mutató és a hangvezérlés.
+
+      A webhelynek nem kell tudnia, melyiket használják. Mindegyik a tiszta HTML-re és a szabványok betartására épít.
+    also: [segítő technológiák, segítő eszközök]
+- key: european-accessibility-act
+  related: [en-301-549, wcag, accessibility-statement]
+  en:
+    name: European Accessibility Act
+    short: Directive (EU) 2019/882, which sets accessibility rules for certain products and services.
+    text: |-
+      It covers online shops, banking services, e-books, parts of passenger transport and devices such as computers, phones and ticket machines, among others. The rules have applied since 28 June 2025, with transition periods for some cases.
+
+      Member states put the directive into national law. Microenterprises that provide services are exempt. Websites of public bodies fall under another directive, (EU) 2016/2102.
+    also: [EAA, Directive (EU) 2019/882]
+  de:
+    name: European Accessibility Act
+    english: true
+    short: Die Richtlinie (EU) 2019/882 mit Regeln zur Barrierefreiheit bestimmter Produkte und Dienstleistungen.
+    text: |-
+      Sie erfasst unter anderem Online-Shops, Bankdienstleistungen, E-Books, Teile des Personenverkehrs und Geräte wie Computer, Telefone und Fahrkartenautomaten. Die Regeln gelten seit 28. Juni 2025, in einzelnen Fällen mit Übergangsfristen.
+
+      Die Mitgliedstaaten setzen die Richtlinie in eigenes Recht um. Kleinstunternehmen, die Dienstleistungen erbringen, sind ausgenommen. Für Websites öffentlicher Stellen gilt eine andere Richtlinie, (EU) 2016/2102.
+    also: [EAA, Richtlinie (EU) 2019/882]
+  zh:
+    name: 欧洲无障碍法案
+    short: 欧盟第 2019/882 号指令，为某些产品和服务规定了无障碍要求。
+    text: |-
+      其适用范围包括网上商店、银行服务、电子书、部分客运服务，以及电脑、手机和售票机等设备。相关规定自 2025 年 6 月 28 日起适用，个别情况有过渡期。
+
+      成员国将指令转化为本国法律。提供服务的微型企业不在适用范围内。公共机构网站适用另一项指令，即 (EU) 2016/2102。
+    also: [EAA, European Accessibility Act]
+  hu:
+    name: Európai akadálymentesítési irányelv
+    short: Az (EU) 2019/882 irányelv, amely egyes termékek és szolgáltatások akadálymentességét szabályozza.
+    text: |-
+      Kiterjed többek között a webáruházakra, a banki szolgáltatásokra, az e-könyvekre, a személyszállítás egyes részeire, valamint olyan eszközökre, mint a számítógép, a telefon és a jegyautomata. A szabályokat 2025. június 28. óta kell alkalmazni, egyes esetekben átmeneti idővel.
+
+      A tagállamok saját jogukba ültetik át. A szolgáltatást nyújtó mikrovállalkozások mentesülnek. A közszféra webhelyeire másik irányelv, az (EU) 2016/2102 vonatkozik.
+    also: [EAA, European Accessibility Act]
+- key: en-301-549
+  related: [wcag, european-accessibility-act, accessibility-statement]
+  en:
+    name: EN 301 549
+    short: The European standard with accessibility requirements for ICT products and services.
+    text: |-
+      For web pages it takes over the success criteria of WCAG at levels A and AA. It goes further and covers software, documents, hardware and support services.
+
+      Version 4.1.1 of September 2026 refers to WCAG 2.2, while version 3.2.1 referred to WCAG 2.1. Tenders should name the version they mean.
+    also: [ETSI EN 301 549, EN 301549]
+  de:
+    name: EN 301 549
+    short: Die europäische Norm mit Anforderungen an die Barrierefreiheit von IKT-Produkten und -Diensten.
+    text: |-
+      Für Webseiten übernimmt sie die Erfolgskriterien der WCAG in den Stufen A und AA. Sie reicht weiter und behandelt auch Software, Dokumente, Hardware und Supportdienste.
+
+      Version 4.1.1 vom September 2026 bezieht sich auf WCAG 2.2, Version 3.2.1 bezog sich auf WCAG 2.1. Ausschreibungen sollten die gemeinte Version nennen.
+    also: [ETSI EN 301 549, EN 301549]
+  zh:
+    name: EN 301 549
+    short: 规定信息通信技术产品和服务无障碍要求的欧洲标准。
+    text: |-
+      对于网页，它采用 WCAG 的 A 级和 AA 级成功标准。它的范围更广，还涵盖软件、文档、硬件和支持服务。
+
+      2026 年 9 月发布的 4.1.1 版以 WCAG 2.2 为依据，3.2.1 版则以 WCAG 2.1 为依据。招标文件应写明所指的版本。
+    also: [ETSI EN 301 549, EN 301549]
+  hu:
+    name: EN 301 549
+    short: Az IKT-termékek és -szolgáltatások akadálymentességi követelményeit tartalmazó európai szabvány.
+    text: |-
+      A weboldalakra a WCAG A és AA szintű sikerkritériumait veszi át. Ennél tágabb: szoftverekre, dokumentumokra, hardverre és támogatási szolgáltatásokra is kiterjed.
+
+      A 2026. szeptemberi 4.1.1-es változat a WCAG 2.2-re, a 3.2.1-es a WCAG 2.1-re hivatkozik. A pályázatokban meg kell nevezni, melyik változatról van szó.
+    also: [ETSI EN 301 549, EN 301549]
+- key: accessibility-tree
+  related: [semantic-html, accessible-name, dom]
+  en:
+    name: Accessibility tree
+    short: The browser's simplified view of a page that assistive technology reads.
+    text: |-
+      The browser builds it from the HTML, ARIA attributes and parts of the CSS. Each entry has a role, a name and states, for example "button, Send, not available".
+
+      What is hidden with `display: none` or `aria-hidden="true"` is missing from it. Developer tools can show the tree, which makes it a quick way to check a page.
+    also: [accessibility trees, accessibility object model]
+  de:
+    name: Accessibility Tree
+    english: true
+    short: Die vereinfachte Sicht des Browsers auf eine Seite, die Hilfsmittel auslesen.
+    text: |-
+      Der Browser baut ihn aus HTML, ARIA-Attributen und Teilen des CSS. Jeder Eintrag hat eine Rolle, einen Namen und Zustände, zum Beispiel „Schaltfläche, Senden, nicht verfügbar“.
+
+      Was mit `display: none` oder `aria-hidden="true"` verborgen ist, fehlt darin. Die Entwicklerwerkzeuge zeigen den Baum an. So lässt sich eine Seite rasch prüfen.
+    also: [Accessibility Trees, Barrierefreiheitsbaum]
+  zh:
+    name: 无障碍树
+    short: 浏览器为页面生成的简化视图，供辅助技术读取。
+    text: |-
+      浏览器根据 HTML、ARIA 属性和部分 CSS 生成无障碍树。每个条目都有角色、名称和状态，例如“按钮，发送，不可用”。
+
+      用 `display: none` 或 `aria-hidden="true"` 隐藏的内容不在其中。开发者工具可以显示这棵树，便于快速检查页面。
+    also: [可访问性树, accessibility tree]
+  hu:
+    name: Akadálymentességi fa
+    short: Az oldal egyszerűsített képe a böngészőben, amelyet a segítő technológia olvas ki.
+    text: |-
+      A böngésző a HTML-ből, az ARIA-attribútumokból és a CSS egyes részeiből építi fel. Minden bejegyzésnek szerepe, neve és állapota van, például „gomb, Küldés, nem érhető el”.
+
+      Ami `display: none` vagy `aria-hidden="true"` miatt rejtett, az hiányzik belőle. A fejlesztői eszközök megjelenítik a fát, így az oldal gyorsan ellenőrizhető.
+    also: [akadálymentességi fában, accessibility tree]
+- key: accessibility-statement
+  related: [wcag, en-301-549, european-accessibility-act]
+  en:
+    name: Accessibility statement
+    short: A page on which an operator says how accessible the website is and how to report a barrier.
+    text: |-
+      Public bodies in the EU have to publish one. It names the state of conformity, the content that is not accessible with the reasons, a contact and the enforcement procedure.
+
+      A useful statement rests on a real test and carries a date. It is updated when the website changes.
+    also: [accessibility statements, accessibility declaration]
+  de:
+    name: Barrierefreiheitserklärung
+    short: Eine Seite, auf der Betreiber sagen, wie barrierefrei die Website ist und wie man Barrieren meldet.
+    text: |-
+      Öffentliche Stellen in der EU müssen sie veröffentlichen. Sie nennt den Stand der Vereinbarkeit, nicht barrierefreie Inhalte mit Begründung, einen Kontakt und das Durchsetzungsverfahren.
+
+      Eine brauchbare Erklärung beruht auf einer echten Prüfung und trägt ein Datum. Ändert sich die Website, wird sie angepasst.
+    also: [Barrierefreiheitserklärungen, Erklärung zur Barrierefreiheit]
+  zh:
+    name: 无障碍声明
+    short: 网站运营者说明网站无障碍程度以及如何反馈障碍的页面。
+    text: |-
+      欧盟的公共机构必须发布无障碍声明。其中要说明符合标准的情况、未达到无障碍要求的内容及原因、联系方式和执行程序。
+
+      有用的声明以真实的测试为依据，注明日期，并在网站变化时更新。
+    also: [无障碍说明, 可访问性声明]
+  hu:
+    name: Akadálymentesítési nyilatkozat
+    short: Oldal, amelyen az üzemeltető leírja, mennyire akadálymentes a webhely, és hogyan jelezhető egy akadály.
+    text: |-
+      Az uniós közszférabeli szervezeteknek közzé kell tenniük. Megnevezi a megfelelés állapotát, a nem akadálymentes tartalmakat és ezek okát, egy kapcsolattartót és a jogérvényesítési eljárást.
+
+      A használható nyilatkozat valódi vizsgálaton alapul, és dátum is szerepel rajta. Ha a webhely változik, frissíteni kell.
+    also: [akadálymentesítési nyilatkozatok, akadálymentességi nyilatkozat]
+- key: captions
+  related: [audio-description, alternative-text, wcag]
+  en:
+    name: Captions
+    short: Text in a video that shows what is said and which sounds matter.
+    text: |-
+      Captions help people who are deaf or hard of hearing, and everybody who watches without sound. They name the speaker where this is unclear and describe sounds such as applause.
+
+      Subtitles in the narrow sense only translate the dialogue. WCAG asks for captions at level A for recorded video and at level AA for live video.
+    also: [closed captions, caption track]
+  de:
+    name: Untertitel für Gehörlose
+    short: Text im Video, der zeigt, was gesagt wird und welche Geräusche wichtig sind.
+    text: |-
+      Solche Untertitel helfen gehörlosen und schwerhörigen Menschen und allen, die ohne Ton zusehen. Sie nennen die sprechende Person, wo das unklar ist, und beschreiben Geräusche wie Applaus.
+
+      Übersetzte Untertitel geben dagegen nur den Dialog wieder. Die WCAG verlangt erweiterte Untertitel auf Stufe A für aufgezeichnete Videos und auf Stufe AA für Live-Videos.
+    also: [erweiterte Untertitel, Captions]
+  zh:
+    name: 隐藏式字幕
+    short: 视频中显示说话内容和重要声音的文字。
+    text: |-
+      这种字幕帮助失聪或听力不佳的人，以及所有静音观看的人。说话人不明确时会注明是谁，还会描述掌声等声音。
+
+      一般的翻译字幕只翻译对白。WCAG 在 A 级要求录制视频提供字幕，在 AA 级要求直播视频提供字幕。
+    also: [闭路字幕, CC 字幕]
+  hu:
+    name: Feliratozás
+    short: A videóban megjelenő szöveg, amely mutatja az elhangzottakat és a fontos hangokat.
+    text: |-
+      A siket és nagyothalló embereknek segít, és mindenkinek, aki hang nélkül néz videót. Megnevezi a beszélőt, ha nem egyértelmű, és leírja az olyan hangokat, mint a taps.
+
+      A fordított felirat ezzel szemben csak a párbeszédet adja vissza. A WCAG rögzített videóhoz A szinten, élő videóhoz AA szinten ír elő feliratot.
+    also: [videófelirat, zárt felirat]
+- key: audio-description
+  related: [captions, alternative-text, wcag]
+  en:
+    name: Audio description
+    short: An extra spoken track that describes what can only be seen in a video.
+    text: |-
+      The voice uses the pauses in the dialogue and tells about actions, places and text on the screen. Blind people and people with low vision can then follow the story.
+
+      WCAG asks for it at level AA for recorded video. If the narrator already says everything that matters, no extra track is needed.
+    also: [audio descriptions, described video]
+  de:
+    name: Audiodeskription
+    short: Eine zusätzliche Tonspur, die beschreibt, was in einem Video nur zu sehen ist.
+    text: |-
+      Die Stimme nutzt Pausen im Dialog und erzählt von Handlungen, Orten und Text im Bild. So können blinde und sehbehinderte Menschen der Geschichte folgen.
+
+      Die WCAG verlangt sie auf Stufe AA für aufgezeichnete Videos. Sagt der gesprochene Text bereits alles Wichtige, ist keine eigene Tonspur nötig.
+    also: [Audiodeskriptionen, Hörfilmfassung]
+  zh:
+    name: 口述影像
+    short: 附加的语音轨道，描述视频中只能看到的内容。
+    text: |-
+      旁白利用对白的间隙，讲述动作、地点和画面上的文字，让盲人和低视力者能够理解情节。
+
+      WCAG 在 AA 级要求录制视频提供口述影像。如果原有旁白已经说出所有重要内容，就不需要另外的轨道。
+    also: [音频描述, 视障旁白]
+  hu:
+    name: Hangalámondás
+    short: Kiegészítő hangsáv, amely leírja, ami a videóban csak látható.
+    text: |-
+      A narrátor a párbeszéd szüneteiben beszél a cselekvésekről, a helyszínekről és a képen lévő szövegekről. Így a vak és gyengénlátó emberek is követni tudják a történetet.
+
+      A WCAG rögzített videóhoz AA szinten írja elő. Ha a beszéd már minden fontosat elmond, nem kell külön hangsáv.
+    also: [hangalámondásos változat, narráció látássérülteknek]
+- key: target-size
+  related: [wcag, responsive-design, keyboard-operability]
+  en:
+    name: Target size
+    short: The size of the area that reacts to a click or touch, for example of a button.
+    text: |-
+      WCAG 2.2 asks for at least 24 by 24 CSS pixels at level AA. Smaller targets pass if there is enough space around them. Links within a sentence are an exception.
+
+      On phones, 44 by 44 pixels are more comfortable. This is also the value of level AAA.
+    also: [target sizes, touch target]
+  de:
+    name: Zielgröße
+    short: Die Größe der Fläche, die auf Klick oder Berührung reagiert, etwa einer Schaltfläche.
+    text: |-
+      WCAG 2.2 verlangt auf Stufe AA mindestens 24 mal 24 CSS-Pixel. Kleinere Flächen sind zulässig, wenn rundherum genug Platz ist. Links in einem Satz sind ausgenommen.
+
+      Auf Telefonen sind 44 mal 44 Pixel angenehmer. Das ist auch der Wert der Stufe AAA.
+    also: [Zielgrößen, Touch-Fläche]
+  zh:
+    name: 目标尺寸
+    short: 响应点击或触摸的区域大小，例如按钮的大小。
+    text: |-
+      WCAG 2.2 在 AA 级要求至少 24 × 24 CSS 像素。如果周围留有足够的空间，较小的目标也可以接受。句子中的链接除外。
+
+      在手机上，44 × 44 像素更舒适，这也是 AAA 级的数值。
+    also: [点击区域大小, 触控目标]
+  hu:
+    name: Célterület mérete
+    short: A kattintásra vagy érintésre reagáló terület, például egy gomb mérete.
+    text: |-
+      A WCAG 2.2 az AA szinten legalább 24 × 24 CSS-képpontot kér. Kisebb terület is megfelel, ha elég hely van körülötte. A mondatban álló hivatkozások kivételt jelentenek.
+
+      Telefonon a 44 × 44 képpont kényelmesebb. Ez egyben az AAA szint értéke is.
+    also: [célterület méretét, érintési célterület]
+- key: reduced-motion
+  related: [wcag, responsive-design, css-custom-property]
+  en:
+    name: Reduced motion
+    short: A system setting with which people ask websites and apps to show fewer animations.
+    text: |-
+      Movement can cause dizziness or nausea, for example with parallax effects and large zooms. Websites read the wish with the media query `prefers-reduced-motion: reduce`.
+
+      Reduced does not have to mean none. A short fade is usually fine, while content that slides or spins should stay still.
+    also: [prefers-reduced-motion, motion reduction]
+  de:
+    name: Reduzierte Bewegung
+    short: Eine Systemeinstellung, mit der Menschen Websites und Apps um weniger Animationen bitten.
+    text: |-
+      Bewegung kann Schwindel oder Übelkeit auslösen, etwa bei Parallax-Effekten und großen Zooms. Websites lesen den Wunsch mit der Media Query `prefers-reduced-motion: reduce` aus.
+
+      Reduziert heißt nicht unbedingt keine. Ein kurzes Überblenden ist meist in Ordnung. Was gleitet oder sich dreht, sollte stillstehen.
+    also: [prefers-reduced-motion, Bewegungsreduktion]
+  zh:
+    name: 减弱动态效果
+    short: 一项系统设置，用户借此请求网站和应用减少动画。
+    text: |-
+      动态效果可能引起头晕或恶心，例如视差效果和大幅缩放。网站通过媒体查询 `prefers-reduced-motion: reduce` 得知这一需求。
+
+      减弱不一定等于完全取消。短暂的淡入淡出通常没有问题，滑动或旋转的内容则应保持静止。
+    also: [prefers-reduced-motion, 减少动画]
+  hu:
+    name: Csökkentett mozgás
+    short: Rendszerbeállítás, amellyel a felhasználó kevesebb animációt kér a webhelyektől és az alkalmazásoktól.
+    text: |-
+      A mozgás szédülést vagy hányingert okozhat, például parallaxhatásnál és nagy nagyításnál. A webhely a `prefers-reduced-motion: reduce` médialekérdezéssel ismeri fel a kérést.
+
+      A csökkentett nem feltétlenül azt jelenti, hogy semmi sem mozog. Egy rövid áttűnés többnyire rendben van, de ami csúszik vagy forog, az maradjon mozdulatlan.
+    also: [prefers-reduced-motion, mozgáscsökkentés]
+- key: plain-language
+  related: [wcag, accessibility-statement, semantic-html]
+  en:
+    name: Plain language
+    short: Writing so clearly that readers find, understand and use what they need the first time.
+    text: |-
+      Short sentences, familiar words, one thought per paragraph and headings that say what follows are the usual means. Technical terms are explained or avoided.
+
+      Easy-to-read language goes further. It follows stricter rules for people with learning difficulties and is checked by them.
+    also: [plain English, clear language]
+  de:
+    name: Einfache Sprache
+    short: So klar schreiben, dass Lesende auf Anhieb finden, verstehen und nutzen können, was sie brauchen.
+    text: |-
+      Üblich sind kurze Sätze, bekannte Wörter, ein Gedanke pro Absatz und Überschriften, die sagen, was folgt. Fachbegriffe werden erklärt oder vermieden.
+
+      Leichte Sprache geht weiter. Sie folgt strengeren Regeln für Menschen mit Lernschwierigkeiten und wird von ihnen geprüft.
+    also: [Einfacher Sprache, verständliche Sprache]
+  zh:
+    name: 简明语言
+    short: 写得足够清楚，让读者第一次就能找到、理解并使用所需内容。
+    text: |-
+      常用的方法是短句、常见词、每段一个意思，以及能说明下文的标题。专业术语应加以解释或避免使用。
+
+      “易读语言”要求更高：它为有学习困难的人遵循更严格的规则，并由他们检查。
+    also: [平实语言, plain language]
+  hu:
+    name: Közérthető nyelv
+    short: Olyan világos írásmód, amellyel az olvasó elsőre megtalálja, megérti és használni tudja, amire szüksége van.
+    text: |-
+      Rövid mondatok, ismert szavak, bekezdésenként egy gondolat és beszédes címsorok jellemzik. A szakszavakat megmagyarázza vagy kerüli.
+
+      A könnyen érthető kommunikáció ennél tovább megy. Szigorúbb szabályokat követ a tanulási nehézséggel élők számára, és ők maguk ellenőrzik.
+    also: [közérthető nyelven, közérthető fogalmazás]

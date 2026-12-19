@@ -1,0 +1,24 @@
+key: glossaryterms
+parent: glossary
+slug: /features/glossary/terms
+plain: true
+title:
+  en: 'Glossary: TYPO3, AI, accessibility, web'
+  de: 'Glossar: TYPO3, KI, Barrierefreiheit, Web'
+  zh: '术语表：TYPO3、AI、无障碍与网页开发'
+  hu: 'Fogalomtár: TYPO3, MI, akadálymentesség, web'
+nav_title:
+  en: 'A to Z'
+  de: 'A bis Z'
+  zh: '术语索引'
+  hu: 'A-tól Z-ig'
+description:
+  en: 'Eighty terms from TYPO3, artificial intelligence, accessibility and web development, each with a short definition and a longer explanation.'
+  de: 'Achtzig Begriffe aus TYPO3, künstlicher Intelligenz, Barrierefreiheit und Webentwicklung, jeweils mit kurzer Definition und längerer Erklärung.'
+  zh: '八十个术语，涵盖 TYPO3、人工智能、无障碍和网页开发，每个都有简短定义和详细说明。'
+  hu: 'Nyolcvan fogalom a TYPO3, a mesterséges intelligencia, az akadálymentesség és a webfejlesztés köréből, rövid meghatározással és bővebb magyarázattal.'
+blocks:
+  - id: list
+    type: plugin
+    ctype: dpnglossary_glossary
+    pages: glossaryrecords

@@ -1,0 +1,697 @@
+# Glossary terms about web development, see 10-typo3.yaml for the keys.
+- key: cache
+  related: [cdn, frontend, core-web-vitals]
+  en:
+    name: Cache
+    short: A store for finished results, so that the same work does not have to be done again.
+    text: |-
+      A website uses several: the browser keeps images and style sheets, a proxy or CDN keeps whole pages, and TYPO3 keeps rendered pages and parsed templates.
+
+      The difficult part is knowing when an entry is out of date. TYPO3 tags its cache entries with the records they contain and removes the fitting ones when a record changes.
+    also: [caches, caching]
+  de:
+    name: Cache
+    short: Ein Zwischenspeicher für fertige Ergebnisse, damit dieselbe Arbeit nicht noch einmal anfällt.
+    text: |-
+      Eine Website nutzt mehrere: Der Browser behält Bilder und Stylesheets, ein Proxy oder CDN ganze Seiten, und TYPO3 behält ausgegebene Seiten und verarbeitete Templates.
+
+      Schwierig ist zu wissen, wann ein Eintrag veraltet ist. TYPO3 markiert seine Einträge mit den enthaltenen Datensätzen und entfernt die passenden, sobald sich ein Datensatz ändert.
+    also: [Caches, Zwischenspeicher]
+  zh:
+    name: 缓存
+    short: 保存已完成的结果，避免重复同样的工作。
+    text: |-
+      网站会用到多种缓存：浏览器保存图片和样式表，代理或 CDN 保存整个页面，TYPO3 则保存已渲染的页面和已解析的模板。
+
+      难点在于判断条目何时过期。TYPO3 会为缓存条目加上所含记录的标签，记录发生变化时便清除对应的条目。
+    also: [页面缓存, 缓存机制]
+  hu:
+    name: Gyorsítótár
+    short: Kész eredmények tárolója, hogy ugyanazt a munkát ne kelljen újra elvégezni.
+    text: |-
+      Egy webhely többet is használ: a böngésző képeket és stíluslapokat, a proxy vagy a CDN teljes oldalakat, a TYPO3 pedig megjelenített oldalakat és feldolgozott sablonokat őriz meg.
+
+      A nehéz az, hogy kiderüljön, mikor avul el egy bejegyzés. A TYPO3 megjelöli, mely rekordok szerepelnek benne, és rekordmódosításkor törli az érintetteket.
+    also: [gyorsítótárak, gyorsítótárba]
+- key: cdn
+  type: abbreviation
+  case: true
+  related: [cache, https, core-web-vitals]
+  en:
+    name: CDN
+    short: A content delivery network, a group of servers in many places that deliver files from nearby.
+    text: |-
+      The first visitor of a region causes a fetch from the original server. Afterwards the CDN answers from its cache, which shortens the way and takes load off the website.
+
+      A CDN sees the IP addresses of visitors. Its operator and location therefore matter for data protection.
+    also: [content delivery network, content delivery networks]
+  de:
+    name: CDN
+    short: Ein Content Delivery Network, also Server an vielen Orten, die Dateien aus der Nähe ausliefern.
+    text: |-
+      Der erste Aufruf aus einer Region holt die Datei vom Ursprungsserver. Danach antwortet das CDN aus seinem Cache. Das verkürzt den Weg und entlastet die Website.
+
+      Ein CDN sieht die IP-Adressen der Besucherinnen und Besucher. Betreiber und Standort sind deshalb für den Datenschutz wichtig.
+    also: [Content Delivery Network, Content Delivery Networks]
+  zh:
+    name: CDN
+    short: 内容分发网络，由分布在多个地点的服务器就近提供文件。
+    text: |-
+      某个地区的首次访问会从源服务器获取文件，之后由 CDN 的缓存直接响应。这样缩短了传输距离，也减轻了网站的负载。
+
+      CDN 能看到访客的 IP 地址，因此其运营者和所在地对数据保护很重要。
+    also: [内容分发网络, content delivery network]
+  hu:
+    name: CDN
+    short: Tartalomszolgáltató hálózat, vagyis sok helyen lévő kiszolgálók, amelyek közelről adják a fájlokat.
+    text: |-
+      Egy térségből az első kérés az eredeti kiszolgálóról hozza le a fájlt. Utána a CDN a saját gyorsítótárából válaszol. Ez lerövidíti az utat, és tehermentesíti a webhelyet.
+
+      A CDN látja a látogatók IP-címét, ezért az üzemeltetője és a helye adatvédelmi szempontból is számít.
+    also: [tartalomszolgáltató hálózat, content delivery network]
+- key: content-security-policy
+  related: [cross-site-scripting, https, web-component]
+  en:
+    name: Content Security Policy
+    short: An HTTP header in which a website tells the browser which sources of scripts, styles and images are allowed.
+    text: |-
+      The browser blocks whatever the policy does not allow. An attacker who manages to put a script into a page then cannot run it in most cases.
+
+      Permitted inline scripts carry a random value, the nonce, that changes with every delivery. TYPO3 supports such policies for backend and frontend.
+    also: [CSP, content security policies]
+  de:
+    name: Content Security Policy
+    english: true
+    short: Ein HTTP-Header, in dem eine Website dem Browser erlaubte Quellen für Skripte, Stile und Bilder nennt.
+    text: |-
+      Der Browser blockiert, was die Richtlinie nicht erlaubt. Gelingt es jemandem, ein Skript in eine Seite einzuschleusen, wird es dann in den meisten Fällen nicht ausgeführt.
+
+      Erlaubte Inline-Skripte tragen einen Zufallswert, die Nonce, der sich bei jeder Auslieferung ändert. TYPO3 unterstützt solche Richtlinien für Backend und Frontend.
+    also: [CSP, Content Security Policies]
+  zh:
+    name: 内容安全策略
+    short: 一种 HTTP 头，网站用它告诉浏览器允许哪些脚本、样式和图片来源。
+    text: |-
+      策略未允许的内容会被浏览器阻止。即使攻击者设法在页面中插入脚本，多数情况下也无法运行。
+
+      获准的内联脚本带有随机值（nonce），每次输出时都会变化。TYPO3 在后台和前台都支持这类策略。
+    also: [CSP, Content Security Policy]
+  hu:
+    name: Tartalombiztonsági szabályzat
+    short: HTTP-fejléc, amelyben a webhely megadja a böngészőnek a szkriptek, stílusok és képek engedélyezett forrásait.
+    text: |-
+      A böngésző letiltja, amit a szabályzat nem engedélyez. Ha egy támadónak sikerül szkriptet juttatnia az oldalba, az a legtöbb esetben nem fut le.
+
+      Az engedélyezett beágyazott szkriptek véletlen értéket, úgynevezett nonce-t viselnek, amely minden kiszolgáláskor változik. A TYPO3 a háttérfelületen és a nyilvános felületen is támogatja.
+    also: [CSP, Content Security Policy]
+- key: cross-site-scripting
+  related: [content-security-policy, csrf, fluid]
+  en:
+    name: Cross-site scripting
+    short: An attack that brings foreign script code into a page, where it runs with the rights of the visitor.
+    text: |-
+      It happens when input from outside reaches the HTML without being escaped, for example from a comment or a search field. The script can then read data or act in the name of the person logged in.
+
+      Escaping on output is the main protection. Fluid does this by default, and a Content Security Policy adds a second barrier.
+    also: [XSS, XSS attack]
+  de:
+    name: Cross-Site-Scripting
+    short: Ein Angriff, der fremden Skriptcode in eine Seite bringt. Er läuft dort mit den Rechten der Besuchenden.
+    text: |-
+      Das passiert, wenn Eingaben von außen unmaskiert ins HTML gelangen, etwa aus einem Kommentar oder Suchfeld. Das Skript kann dann Daten lesen oder im Namen der angemeldeten Person handeln.
+
+      Der wichtigste Schutz ist das Maskieren bei der Ausgabe. Fluid macht das von sich aus. Eine Content Security Policy ist eine zweite Hürde.
+    also: [XSS, XSS-Angriff]
+  zh:
+    name: 跨站脚本攻击
+    short: 把外来脚本代码带入页面的攻击，脚本会以访客的权限运行。
+    text: |-
+      当外部输入（例如评论或搜索框的内容）未经转义就进入 HTML 时，就会发生这种攻击。脚本随后可以读取数据，或以已登录用户的名义操作。
+
+      主要的防护是在输出时转义，Fluid 默认就会这样做。内容安全策略则是第二道屏障。
+    also: [XSS, 跨站脚本]
+  hu:
+    name: Webhelyközi parancsfájlfuttatás
+    short: Támadás, amely idegen szkriptkódot juttat egy oldalba, ahol az a látogató jogaival fut.
+    text: |-
+      Akkor fordul elő, ha külső bemenet, például hozzászólás vagy keresőmező tartalma kódolás nélkül kerül a HTML-be. A szkript ekkor adatokat olvashat, vagy a bejelentkezett személy nevében cselekedhet.
+
+      A legfontosabb védelem a kimenet kódolása. A Fluid ezt alapból elvégzi, a tartalombiztonsági szabályzat pedig második akadályt jelent.
+    also: [XSS, XSS-támadás]
+- key: csrf
+  type: abbreviation
+  case: true
+  related: [cross-site-scripting, https, content-security-policy]
+  en:
+    name: CSRF
+    short: Cross-site request forgery, an attack in which another website sends a request in your name.
+    text: |-
+      You are logged in to a website, and the browser sends its cookie along with requests. A foreign page can use this to trigger an action there, for example to change an address.
+
+      Forms defend themselves with a secret token that the foreign page does not know. The cookie attribute `SameSite` helps as well.
+    also: [cross-site request forgery, CSRF token]
+  de:
+    name: CSRF
+    short: Cross-Site-Request-Forgery, ein Angriff, bei dem eine fremde Website eine Anfrage in Ihrem Namen sendet.
+    text: |-
+      Sie sind bei einer Website angemeldet, und der Browser schickt deren Cookie bei Anfragen mit. Eine fremde Seite kann das ausnutzen und dort eine Aktion auslösen, etwa eine Adresse ändern.
+
+      Formulare wehren sich mit einem geheimen Token, das die fremde Seite nicht kennt. Auch das Cookie-Attribut `SameSite` hilft.
+    also: [Cross-Site-Request-Forgery, CSRF-Token]
+  zh:
+    name: CSRF
+    short: 跨站请求伪造，即其他网站以您的名义发送请求的攻击。
+    text: |-
+      您登录某个网站后，浏览器会在请求中附带该网站的 Cookie。外部页面可以借此在那里触发操作，例如修改地址。
+
+      表单通过外部页面不知道的秘密令牌来防御。Cookie 属性 `SameSite` 也有帮助。
+    also: [跨站请求伪造, CSRF 令牌]
+  hu:
+    name: CSRF
+    short: Webhelyközi kéréshamisítás, vagyis olyan támadás, amelyben egy idegen webhely küld kérést az Ön nevében.
+    text: |-
+      Ön be van jelentkezve egy webhelyre, és a böngésző a kérésekkel együtt elküldi annak sütijét. Egy idegen oldal ezt kihasználva műveletet indíthat ott, például megváltoztathat egy címet.
+
+      Az űrlapok titkos tokennel védekeznek, amelyet az idegen oldal nem ismer. A süti `SameSite` attribútuma is segít.
+    also: [webhelyközi kéréshamisítás, CSRF-token]
+- key: https
+  type: abbreviation
+  case: true
+  related: [csrf, content-security-policy, cdn]
+  en:
+    name: HTTPS
+    short: HTTP over an encrypted connection, so that nobody on the way can read or change the data.
+    text: |-
+      The encryption comes from TLS. A certificate proves that the server belongs to the domain. Browsers mark pages without HTTPS as not secure.
+
+      HTTPS protects the connection and says nothing about who runs the website. A fraudulent page can have a valid certificate too.
+    also: [TLS, TLS certificate]
+  de:
+    name: HTTPS
+    short: HTTP über eine verschlüsselte Verbindung. Unterwegs kann niemand die Daten lesen oder verändern.
+    text: |-
+      Die Verschlüsselung stammt von TLS. Ein Zertifikat belegt, dass der Server zur Domain gehört. Browser kennzeichnen Seiten ohne HTTPS als nicht sicher.
+
+      HTTPS schützt die Verbindung und sagt nichts darüber, wer die Website betreibt. Auch eine betrügerische Seite kann ein gültiges Zertifikat haben.
+    also: [TLS, TLS-Zertifikat]
+  zh:
+    name: HTTPS
+    short: 通过加密连接传输的 HTTP，途中无人能读取或篡改数据。
+    text: |-
+      加密由 TLS 提供。证书证明服务器属于该域名。没有 HTTPS 的页面会被浏览器标记为不安全。
+
+      HTTPS 保护的是连接，并不说明网站由谁运营。欺诈网站同样可以拥有有效证书。
+    also: [TLS, TLS 证书]
+  hu:
+    name: HTTPS
+    short: Titkosított kapcsolaton futó HTTP. Útközben senki sem olvashatja el vagy módosíthatja az adatokat.
+    text: |-
+      A titkosítást a TLS adja. A tanúsítvány igazolja, hogy a kiszolgáló a tartományhoz tartozik. A HTTPS nélküli oldalakat a böngészők nem biztonságosként jelölik.
+
+      A HTTPS a kapcsolatot védi, arról nem mond semmit, ki üzemelteti a webhelyet. Egy csaló oldalnak is lehet érvényes tanúsítványa.
+    also: [TLS, TLS-tanúsítvány]
+- key: responsive-design
+  related: [target-size, css-custom-property, core-web-vitals]
+  en:
+    name: Responsive design
+    short: Building a page so that it adapts to the space available, from phone to large screen.
+    text: |-
+      Flexible grids, images that scale and media or container queries make this possible. There is one page with one address for all devices.
+
+      People who zoom benefit as well: at 400 percent on a wide screen they get the narrow layout. WCAG asks that nothing is lost in that case.
+    also: [responsive layout, responsive web design]
+  de:
+    name: Responsives Design
+    short: Eine Seite so bauen, dass sie sich dem verfügbaren Platz anpasst, vom Telefon bis zum großen Bildschirm.
+    text: |-
+      Flexible Raster, mitwachsende Bilder sowie Media und Container Queries machen das möglich. Es gibt eine Seite mit einer Adresse für alle Geräte.
+
+      Auch wer zoomt, hat etwas davon: Bei 400 Prozent auf einem breiten Bildschirm erscheint die schmale Ansicht. Die WCAG verlangt, dass dabei nichts verloren geht.
+    also: [responsives Layout, Responsive Webdesign]
+  zh:
+    name: 响应式设计
+    short: 让页面适应可用空间的设计方式，从手机到大屏幕都适用。
+    text: |-
+      弹性网格、可缩放的图片以及媒体查询或容器查询使这成为可能。所有设备使用同一个页面和同一个网址。
+
+      放大页面的人也会受益：在宽屏上放大到 400% 时显示的是窄版布局。WCAG 要求此时不得丢失任何内容。
+    also: [响应式布局, 响应式网页设计]
+  hu:
+    name: Reszponzív tervezés
+    short: Az oldal a rendelkezésre álló helyhez igazodik, a telefontól a nagy képernyőig.
+    text: |-
+      Rugalmas rácsok, méreteződő képek, valamint média- és tárolólekérdezések teszik lehetővé. Minden eszköznek ugyanaz az oldal és ugyanaz a cím jut.
+
+      Annak is jó, aki nagyít: széles képernyőn 400 százaléknál a keskeny elrendezés jelenik meg. A WCAG elvárja, hogy ilyenkor semmi se vesszen el.
+    also: [reszponzív elrendezés, reszponzív webdizájn]
+- key: progressive-enhancement
+  related: [semantic-html, lazy-loading, web-component]
+  en:
+    name: Progressive enhancement
+    short: Starting with HTML that works on its own and adding style and scripts on top.
+    text: |-
+      The content and the main functions are available first, for example a form that sends without JavaScript. Newer browsers then get the more convenient version.
+
+      If a script fails to load, the page still does its job. This also helps on slow connections.
+    also: [progressively enhanced, progressive enhancements]
+  de:
+    name: Progressive Enhancement
+    english: true
+    short: Mit HTML beginnen, das allein funktioniert, und Gestaltung und Skripte darauf aufbauen.
+    text: |-
+      Zuerst stehen Inhalt und Hauptfunktionen bereit, etwa ein Formular, das ohne JavaScript sendet. Neuere Browser bekommen dann die bequemere Fassung.
+
+      Lädt ein Skript nicht, erfüllt die Seite trotzdem ihren Zweck. Das hilft auch bei langsamen Verbindungen.
+    also: [progressive Verbesserung, schrittweise Verbesserung]
+  zh:
+    name: 渐进增强
+    short: 从能独立工作的 HTML 开始，再逐步加上样式和脚本。
+    text: |-
+      先提供内容和主要功能，例如不用 JavaScript 也能提交的表单；较新的浏览器再获得更方便的版本。
+
+      如果脚本未能加载，页面仍能完成任务。在网速较慢时这也很有帮助。
+    also: [渐进式增强, progressive enhancement]
+  hu:
+    name: Fokozatos bővítés
+    short: Először önmagában is működő HTML készül, erre épül a formázás és a szkript.
+    text: |-
+      Elsőként a tartalom és a fő funkciók állnak rendelkezésre, például egy JavaScript nélkül is elküldhető űrlap. Az újabb böngészők ezután megkapják a kényelmesebb változatot.
+
+      Ha egy szkript nem töltődik be, az oldal akkor is ellátja a feladatát. Lassú kapcsolatnál ez szintén segít.
+    also: [progresszív bővítés, progressive enhancement]
+- key: design-token
+  related: [css-custom-property, contrast-ratio, responsive-design]
+  en:
+    name: Design token
+    short: A named design decision, such as a colour or a spacing, that all parts of a product refer to.
+    text: |-
+      Instead of the value `#1d4ed8`, a component uses the name `primary`. Change the token and every place that refers to it follows. Names by purpose make dark mode and several brands possible.
+
+      On the web, tokens are usually delivered as CSS custom properties. A W3C community group has published a file format for exchanging them between tools.
+    also: [design tokens, semantic token]
+  de:
+    name: Design-Token
+    short: Eine benannte Gestaltungsentscheidung, etwa Farbe oder Abstand, auf die sich alle Teile beziehen.
+    text: |-
+      Eine Komponente verwendet statt des Werts `#1d4ed8` den Namen `primary`. Ändert sich das Token, folgen alle Stellen, die es verwenden. Namen nach Zweck ermöglichen Dunkelmodus und mehrere Marken.
+
+      Im Web werden Tokens meist als CSS Custom Properties ausgeliefert. Eine Community Group des W3C hat ein Dateiformat für den Austausch zwischen Werkzeugen veröffentlicht.
+    also: [Design-Tokens, semantisches Token]
+  zh:
+    name: 设计令牌
+    short: 有名称的设计决定，例如颜色或间距，产品的各个部分都引用它。
+    text: |-
+      组件使用的是名称 `primary`，而不是具体的值 `#1d4ed8`。修改令牌后，所有引用它的地方随之改变。按用途命名使深色模式和多品牌成为可能。
+
+      在网页上，令牌通常以 CSS 自定义属性的形式提供。W3C 的一个社区小组发布了用于在工具之间交换令牌的文件格式。
+    also: [design token, 语义令牌]
+  hu:
+    name: Dizájntoken
+    short: Névvel ellátott tervezési döntés, például szín vagy térköz, amelyre a termék minden része hivatkozik.
+    text: |-
+      A komponens a `#1d4ed8` érték helyett a `primary` nevet használja. Ha a token változik, minden rá hivatkozó hely követi. A cél szerinti nevek teszik lehetővé a sötét módot és a több márkát.
+
+      A weben a tokeneket többnyire egyéni CSS-tulajdonságként adják ki. A W3C egyik közösségi csoportja fájlformátumot tett közzé az eszközök közötti cseréhez.
+    also: [dizájntokenek, szemantikus token]
+- key: css-custom-property
+  related: [design-token, responsive-design, web-component]
+  en:
+    name: CSS custom property
+    short: A value with a name of its own in CSS, written as --name and read with var().
+    text: |-
+      Custom properties are inherited like colours or fonts. Set on an element, they apply to it and everything inside. Scripts can change them while the page is open.
+
+      Dark mode is a typical use: the rules stay the same and only the values change.
+    also: [CSS custom properties, CSS variable]
+  de:
+    name: CSS Custom Property
+    english: true
+    short: Ein Wert mit eigenem Namen in CSS, geschrieben als --name und gelesen mit var().
+    text: |-
+      Custom Properties vererben sich wie Farben oder Schriften. An einem Element gesetzt, gelten sie für dieses und alles darin. Skripte können sie ändern, während die Seite offen ist.
+
+      Der Dunkelmodus ist ein typisches Beispiel: Die Regeln bleiben gleich, nur die Werte wechseln.
+    also: [CSS Custom Properties, CSS-Variable]
+  zh:
+    name: CSS 自定义属性
+    short: CSS 中自行命名的值，写作 --name，用 var() 读取。
+    text: |-
+      自定义属性像颜色或字体一样可以继承。在某个元素上设置后，对该元素及其内部全部内容生效。页面打开时，脚本也可以修改它。
+
+      深色模式是典型用途：规则不变，只更换数值。
+    also: [CSS 变量, CSS custom property]
+  hu:
+    name: Egyéni CSS-tulajdonság
+    short: Saját névvel ellátott érték a CSS-ben. Írásmódja --name, kiolvasása var().
+    text: |-
+      Az egyéni tulajdonságok ugyanúgy öröklődnek, mint a színek vagy a betűtípusok. Egy elemen megadva arra és mindenre érvényesek, ami benne van. Szkript is módosíthatja őket, miközben az oldal nyitva van.
+
+      Jellemző példa a sötét mód: a szabályok maradnak, csak az értékek cserélődnek.
+    also: [egyéni CSS-tulajdonságok, CSS-változó]
+- key: web-component
+  related: [dom, progressive-enhancement, wai-aria]
+  en:
+    name: Web component
+    short: A custom HTML element with behaviour and style of its own, built with browser standards.
+    text: |-
+      A script registers a name with a hyphen, such as `user-card`, and the element can then be used like any other. A shadow DOM can shield its inside from the styles of the page.
+
+      Web components work in any framework and without one. Until their script has loaded, only the content between the tags is visible.
+    also: [web components, custom element]
+  de:
+    name: Web Component
+    english: true
+    short: Ein eigenes HTML-Element mit Verhalten und Gestaltung, gebaut mit den Standards der Browser.
+    text: |-
+      Ein Skript meldet einen Namen mit Bindestrich an, etwa `user-card`. Danach lässt sich das Element wie jedes andere verwenden. Ein Shadow DOM kann das Innere von den Stilen der Seite abschirmen.
+
+      Web Components funktionieren in jedem Framework und ohne. Bis ihr Skript geladen ist, ist nur der Inhalt zwischen den Tags sichtbar.
+    also: [Web Components, Custom Element]
+  zh:
+    name: Web 组件
+    short: 具有自身行为和样式的自定义 HTML 元素，基于浏览器标准构建。
+    text: |-
+      脚本注册一个带连字符的名称，例如 `user-card`，之后就可以像其他元素一样使用。Shadow DOM 可以把内部与页面样式隔离。
+
+      Web 组件可用于任何框架，也可以不用框架。在脚本加载之前，只能看到标签之间的内容。
+    also: [web component, 自定义元素]
+  hu:
+    name: Webkomponens
+    short: Saját viselkedéssel és stílussal rendelkező egyéni HTML-elem, a böngészők szabványaira építve.
+    text: |-
+      Egy szkript kötőjeles nevet regisztrál, például `user-card`, és az elem ezután ugyanúgy használható, mint bármelyik másik. A shadow DOM elszigetelheti a belsejét az oldal stílusaitól.
+
+      A webkomponens bármely keretrendszerben és anélkül is működik. Amíg a szkriptje be nem töltődik, csak a címkék közötti tartalom látszik.
+    also: [webkomponensek, egyéni elem]
+- key: dom
+  type: abbreviation
+  case: true
+  related: [accessibility-tree, web-component, semantic-html]
+  en:
+    name: DOM
+    short: The Document Object Model, the tree of objects that a browser builds from the HTML of a page.
+    text: |-
+      Scripts read and change the DOM, and the browser shows the new state. The DOM can therefore differ from the HTML that the server sent.
+
+      Faulty HTML is repaired while the tree is built. A look at the developer tools shows the result.
+    also: [Document Object Model, DOM tree]
+  de:
+    name: DOM
+    short: Das Document Object Model, der Baum aus Objekten, den ein Browser aus dem HTML einer Seite baut.
+    text: |-
+      Skripte lesen und ändern das DOM, und der Browser zeigt den neuen Stand. Das DOM kann deshalb vom HTML abweichen, das der Server geschickt hat.
+
+      Fehlerhaftes HTML wird beim Aufbau des Baums repariert. Was dabei herauskommt, zeigen die Entwicklerwerkzeuge.
+    also: [Document Object Model, DOM-Baum]
+  zh:
+    name: DOM
+    short: 文档对象模型，浏览器根据页面 HTML 构建的对象树。
+    text: |-
+      脚本读取并修改 DOM，浏览器随即显示新的状态。因此 DOM 可能与服务器发送的 HTML 不同。
+
+      构建对象树时，有错误的 HTML 会被修复。在开发者工具中可以看到结果。
+    also: [文档对象模型, DOM 树]
+  hu:
+    name: DOM
+    short: A Document Object Model, vagyis az objektumfa, amelyet a böngésző az oldal HTML-jéből épít.
+    text: |-
+      A szkriptek olvassák és módosítják a DOM-ot, a böngésző pedig az új állapotot mutatja. A DOM ezért eltérhet attól a HTML-től, amelyet a kiszolgáló küldött.
+
+      A hibás HTML a fa felépítésekor javítódik. Az eredmény a fejlesztői eszközökben látható.
+    also: [Document Object Model, DOM-fa]
+- key: json-ld
+  type: abbreviation
+  related: [structured-data, rest-api, canonical-url]
+  en:
+    name: JSON-LD
+    short: A way of writing linked data as JSON, often used to describe a web page for search engines.
+    text: |-
+      The data sits in a `script` element of the type `application/ld+json` and is not visible. The key `@type` says what is described, for example an article, an event or a defined term.
+
+      JSON-LD 1.1 is a W3C Recommendation. This page describes its term in JSON-LD with the vocabulary of schema.org.
+    also: [JSON for Linking Data, JSON-LD 1.1]
+  de:
+    name: JSON-LD
+    short: Eine Schreibweise für verknüpfte Daten in JSON, oft genutzt, um Webseiten für Suchmaschinen zu beschreiben.
+    text: |-
+      Die Daten stehen in einem `script`-Element vom Typ `application/ld+json` und sind nicht sichtbar. Der Schlüssel `@type` sagt, was beschrieben wird, etwa ein Artikel, eine Veranstaltung oder ein definierter Begriff.
+
+      JSON-LD 1.1 ist eine Empfehlung des W3C. Diese Seite beschreibt ihren Begriff in JSON-LD mit dem Vokabular von schema.org.
+    also: [JSON for Linking Data, JSON-LD 1.1]
+  zh:
+    name: JSON-LD
+    short: 用 JSON 书写关联数据的方式，常用于向搜索引擎描述网页。
+    text: |-
+      数据放在类型为 `application/ld+json` 的 `script` 元素中，页面上看不到。键 `@type` 说明所描述的对象，例如文章、活动或定义的术语。
+
+      JSON-LD 1.1 是 W3C 推荐标准。本页就用 JSON-LD 和 schema.org 词汇描述了自己的术语。
+    also: [JSON for Linking Data, JSON-LD 1.1]
+  hu:
+    name: JSON-LD
+    short: Összekapcsolt adatok leírása JSON-ban, gyakran weboldalak ismertetésére a keresőmotorok számára.
+    text: |-
+      Az adatok egy `application/ld+json` típusú `script` elemben állnak, és nem láthatók. A `@type` kulcs mondja meg, mit írnak le, például cikket, eseményt vagy meghatározott fogalmat.
+
+      A JSON-LD 1.1 W3C-ajánlás. Ez az oldal is JSON-LD-ben, a schema.org szókincsével írja le a saját fogalmát.
+    also: [JSON for Linking Data, JSON-LD 1.1]
+- key: structured-data
+  related: [json-ld, semantic-html, canonical-url]
+  en:
+    name: Structured data
+    short: Machine-readable statements about the content of a page, such as author, date or price.
+    text: |-
+      The vocabulary usually comes from schema.org, the notation is JSON-LD, Microdata or RDFa. Search engines use it for richer results but promise nothing.
+
+      Only what visitors can also see on the page belongs in it. Wrong or hidden claims can lead to penalties in search.
+    also: [schema markup, schema.org markup]
+  de:
+    name: Strukturierte Daten
+    short: Maschinenlesbare Aussagen über den Inhalt einer Seite, etwa Autor, Datum oder Preis.
+    text: |-
+      Das Vokabular stammt meist von schema.org, notiert wird in JSON-LD, Microdata oder RDFa. Suchmaschinen nutzen es für erweiterte Ergebnisse, versprechen aber nichts.
+
+      Hinein gehört nur, was auch auf der Seite zu sehen ist. Falsche oder versteckte Angaben können zu Nachteilen in der Suche führen.
+    also: [strukturierten Daten, Schema-Markup]
+  zh:
+    name: 结构化数据
+    short: 关于页面内容的机器可读说明，例如作者、日期或价格。
+    text: |-
+      词汇通常来自 schema.org，写法有 JSON-LD、Microdata 或 RDFa。搜索引擎会用它显示更丰富的结果，但不作任何保证。
+
+      其中只应包含访客在页面上也能看到的内容。错误或隐藏的信息可能导致在搜索中受到处罚。
+    also: [结构化标记, schema.org 标记]
+  hu:
+    name: Strukturált adatok
+    short: Géppel olvasható állítások az oldal tartalmáról, például szerző, dátum vagy ár.
+    text: |-
+      A szókincs többnyire a schema.org-ról származik, a jelölés JSON-LD, Microdata vagy RDFa. A keresőmotorok gazdagabb találatokhoz használják, de semmit sem ígérnek.
+
+      Csak olyasmi való bele, ami az oldalon is látható. A hamis vagy rejtett állítások hátrányt jelenthetnek a keresőben.
+    also: [strukturált adatokat, schema.org-jelölés]
+- key: rest-api
+  related: [model-context-protocol, https, json-ld]
+  en:
+    name: REST API
+    short: An interface through which programs read and change data by using web addresses and HTTP methods.
+    text: |-
+      Each address stands for a resource, for example `/api/pages/12`. GET reads, POST creates, PUT or PATCH changes and DELETE removes it. The answer is mostly JSON.
+
+      Every request carries all it needs, so the server keeps no session between two calls. Status codes tell whether it worked.
+    also: [REST APIs, REST interface]
+  de:
+    name: REST-API
+    short: Eine Schnittstelle, über die Programme mit Webadressen und HTTP-Methoden Daten lesen und ändern.
+    text: |-
+      Jede Adresse steht für eine Ressource, zum Beispiel `/api/pages/12`. GET liest, POST legt an, PUT oder PATCH ändert und DELETE löscht. Die Antwort ist meist JSON.
+
+      Jede Anfrage bringt alles mit, was sie braucht. Der Server merkt sich zwischen zwei Aufrufen keine Sitzung. Statuscodes sagen, ob es geklappt hat.
+    also: [REST-APIs, REST-Schnittstelle]
+  zh:
+    name: REST API
+    short: 程序通过网址和 HTTP 方法读取和修改数据的接口。
+    text: |-
+      每个地址代表一个资源，例如 `/api/pages/12`。GET 读取，POST 创建，PUT 或 PATCH 修改，DELETE 删除。返回结果多为 JSON。
+
+      每个请求都带有所需的全部信息，服务器在两次调用之间不保存会话。状态码说明操作是否成功。
+    also: [REST 接口, RESTful API]
+  hu:
+    name: REST API
+    short: Felület, amelyen keresztül a programok webcímekkel és HTTP-metódusokkal olvasnak és módosítanak adatokat.
+    text: |-
+      Minden cím egy erőforrást jelöl, például `/api/pages/12`. A GET olvas, a POST létrehoz, a PUT vagy a PATCH módosít, a DELETE töröl. A válasz többnyire JSON.
+
+      Minden kérés magával hozza, amire szüksége van, a kiszolgáló két hívás között nem őriz munkamenetet. Az állapotkód mutatja, sikerült-e a művelet.
+    also: [REST API-k, REST-felület]
+- key: core-web-vitals
+  related: [lazy-loading, cache, responsive-design]
+  en:
+    name: Core Web Vitals
+    short: Three measurements by Google for loading speed, reaction time and visual stability of a page.
+    text: |-
+      LCP is the time until the largest element is visible and should be at most 2.5 seconds. INP measures how fast the page reacts to input, with 200 milliseconds as the limit. CLS counts unexpected shifts and should stay at or below 0.1.
+
+      What counts is the value that three out of four real visits reach. A test on your own computer shows only a part of this.
+    also: [Web Vitals, LCP, INP, CLS]
+  de:
+    name: Core Web Vitals
+    english: true
+    short: Drei Messwerte von Google für Ladezeit, Reaktionszeit und visuelle Stabilität einer Seite.
+    text: |-
+      LCP ist die Zeit, bis das größte Element sichtbar ist, und sollte höchstens 2,5 Sekunden betragen. INP misst, wie schnell die Seite auf Eingaben reagiert, die Grenze liegt bei 200 Millisekunden. CLS zählt unerwartete Verschiebungen und sollte höchstens 0,1 erreichen.
+
+      Es zählt der Wert, den drei von vier echten Besuchen erreichen. Ein Test am eigenen Computer zeigt nur einen Teil davon.
+    also: [Web Vitals, LCP, INP, CLS]
+  zh:
+    name: 核心网页指标
+    short: Google 的三项指标，衡量页面的加载速度、响应时间和视觉稳定性。
+    text: |-
+      LCP 是最大元素显示出来所需的时间，应不超过 2.5 秒。INP 衡量页面对输入的响应速度，界限为 200 毫秒。CLS 统计意外的布局移动，应不超过 0.1。
+
+      以四分之三的真实访问能达到的数值为准。在自己电脑上的测试只能反映其中一部分。
+    also: [Core Web Vitals, LCP, INP, CLS]
+  hu:
+    name: Core Web Vitals
+    english: true
+    short: A Google három mérőszáma az oldal betöltési sebességéről, reakcióidejéről és vizuális stabilitásáról.
+    text: |-
+      Az LCP a legnagyobb elem megjelenéséig eltelt idő, legfeljebb 2,5 másodperc legyen. Az INP azt méri, milyen gyorsan reagál az oldal a bevitelre, a határérték 200 ezredmásodperc. A CLS a váratlan elmozdulásokat számolja, és legfeljebb 0,1 legyen.
+
+      Az az érték számít, amelyet négy valódi látogatásból három elér. A saját gépen végzett teszt ennek csak egy részét mutatja.
+    also: [Web Vitals, LCP, INP, CLS]
+- key: lazy-loading
+  related: [core-web-vitals, progressive-enhancement, cache]
+  en:
+    name: Lazy loading
+    short: Loading images and other content only when they are about to come into view.
+    text: |-
+      For images, the attribute `loading="lazy"` is enough. The browser then decides on the right moment. Width and height should be set, so that nothing jumps when the image appears.
+
+      The large image at the top of a page should not be lazy, because it would then appear later than necessary.
+    also: [lazy-loaded, deferred loading]
+  de:
+    name: Lazy Loading
+    english: true
+    short: Bilder und andere Inhalte erst laden, wenn sie bald ins Blickfeld kommen.
+    text: |-
+      Bei Bildern genügt das Attribut `loading="lazy"`. Den richtigen Zeitpunkt wählt der Browser. Breite und Höhe sollten angegeben sein, damit beim Erscheinen nichts springt.
+
+      Das große Bild am Seitenanfang sollte nicht verzögert laden, weil es sonst später als nötig erscheint.
+    also: [verzögertes Laden, Lazy-Loading]
+  zh:
+    name: 延迟加载
+    short: 图片等内容在即将进入视野时才加载。
+    text: |-
+      对图片来说，属性 `loading="lazy"` 就足够了，由浏览器决定合适的时机。应写明宽度和高度，以免图片出现时页面跳动。
+
+      页面顶部的大图不应延迟加载，否则会比必要的时间更晚出现。
+    also: [懒加载, lazy loading]
+  hu:
+    name: Késleltetett betöltés
+    short: A képek és más tartalmak csak akkor töltődnek be, amikor hamarosan láthatóvá válnak.
+    text: |-
+      Képeknél elég a `loading="lazy"` attribútum, a megfelelő pillanatot a böngésző választja meg. A szélességet és a magasságot meg kell adni, hogy a kép megjelenésekor semmi se ugorjon el.
+
+      Az oldal tetején lévő nagy képet nem szabad késleltetni, mert a szükségesnél később jelenne meg.
+    also: [lusta betöltés, lazy loading]
+- key: semantic-html
+  related: [landmark, accessibility-tree, wai-aria]
+  en:
+    name: Semantic HTML
+    short: Using HTML elements for what they mean and not for how they look.
+    text: |-
+      A heading is an `h2`, a list is a `ul` and a button is a `button`. Browsers, search engines and screen readers then know what they are dealing with. Keyboard support comes with it.
+
+      A `div` with a nice style has no meaning. The appearance is the job of CSS.
+    also: [semantic markup, HTML semantics]
+  de:
+    name: Semantisches HTML
+    short: HTML-Elemente nach ihrer Bedeutung verwenden und nicht nach ihrem Aussehen.
+    text: |-
+      Eine Überschrift ist ein `h2`, eine Liste ein `ul`, eine Schaltfläche ein `button`. Browser, Suchmaschinen und Screenreader wissen dann, womit sie es zu tun haben. Die Bedienung mit der Tastatur ist schon dabei.
+
+      Ein hübsch gestaltetes `div` hat keine Bedeutung. Für das Aussehen ist CSS zuständig.
+    also: [semantisches Markup, semantischem HTML]
+  zh:
+    name: 语义化 HTML
+    short: 按含义而不是按外观使用 HTML 元素。
+    text: |-
+      标题用 `h2`，列表用 `ul`，按钮用 `button`。这样浏览器、搜索引擎和屏幕阅读器就知道面对的是什么，键盘操作也随之具备。
+
+      样式再漂亮的 `div` 也没有含义。外观由 CSS 负责。
+    also: [语义化标记, semantic HTML]
+  hu:
+    name: Szemantikus HTML
+    short: A HTML-elemek jelentésük és nem kinézetük szerinti használata.
+    text: |-
+      A címsor `h2`, a lista `ul`, a gomb `button`. A böngészők, a keresőmotorok és a képernyőolvasók így tudják, mivel van dolguk. A billentyűzetes kezelés is vele jár.
+
+      A szépen formázott `div` nem jelent semmit. A megjelenés a CSS dolga.
+    also: [szemantikus jelölés, HTML-szemantika]
+- key: hreflang
+  related: [canonical-url, site-configuration, structured-data]
+  en:
+    name: hreflang
+    short: An attribute that tells search engines which address holds the same page in another language.
+    text: |-
+      The entries stand in the head of the page as `link` elements, or in the sitemap. Each language version names all versions, including itself. `x-default` marks the address for everybody else.
+
+      TYPO3 writes these entries with the system extension SEO for every translation that exists.
+    also: [hreflang attribute, hreflang tags]
+  de:
+    name: hreflang
+    short: Ein Attribut, das Suchmaschinen nennt, unter welcher Adresse es dieselbe Seite in einer anderen Sprache gibt.
+    text: |-
+      Die Angaben stehen als `link`-Elemente im Kopf der Seite oder in der Sitemap. Jede Sprachfassung nennt alle Fassungen, auch sich selbst. `x-default` bezeichnet die Adresse für alle übrigen.
+
+      TYPO3 schreibt diese Angaben mit der Systemextension SEO für jede vorhandene Übersetzung.
+    also: [hreflang-Attribut, hreflang-Angaben]
+  zh:
+    name: hreflang
+    short: 一种属性，告诉搜索引擎同一页面的其他语言版本位于哪个网址。
+    text: |-
+      这些条目以 `link` 元素的形式写在页面头部，或写在站点地图中。每个语言版本都要列出所有版本，包括自身。`x-default` 表示面向其他用户的网址。
+
+      TYPO3 的系统扩展 SEO 会为每个已有的译文输出这些条目。
+    also: [hreflang 属性, hreflang 标签]
+  hu:
+    name: hreflang
+    short: Attribútum, amely megadja a keresőmotoroknak, melyik címen érhető el ugyanaz az oldal más nyelven.
+    text: |-
+      A bejegyzések `link` elemként az oldal fejlécében vagy az oldaltérképen állnak. Minden nyelvi változat felsorolja az összeset, önmagát is. Az `x-default` a mindenki másnak szánt címet jelöli.
+
+      A TYPO3 ezeket a SEO rendszerbővítménnyel írja ki minden meglévő fordításhoz.
+    also: [hreflang attribútum, hreflang-címkék]
+- key: canonical-url
+  related: [hreflang, route-enhancer, structured-data]
+  en:
+    name: Canonical URL
+    short: The address a website names as the preferred one when the same content has several addresses.
+    text: |-
+      It is written into the head of the page as `link rel="canonical"`. Filters, sorting and tracking parameters often create many addresses for one page, and this entry says which one should count.
+
+      Search engines treat it as a strong hint and can decide otherwise. Each language version has a canonical URL of its own.
+    also: [canonical link, canonical URLs]
+  de:
+    name: Kanonische URL
+    short: Die Adresse, die eine Website als bevorzugt nennt, wenn derselbe Inhalt mehrere Adressen hat.
+    text: |-
+      Sie steht als `link rel="canonical"` im Kopf der Seite. Filter, Sortierung und Tracking-Parameter erzeugen oft viele Adressen für eine Seite. Die Angabe sagt, welche davon zählen soll.
+
+      Suchmaschinen verstehen sie als starken Hinweis und können anders entscheiden. Jede Sprachfassung hat ihre eigene kanonische URL.
+    also: [Canonical-Link, Canonical URL]
+  zh:
+    name: 规范网址
+    short: 同一内容有多个网址时，网站指定的首选网址。
+    text: |-
+      它以 `link rel="canonical"` 的形式写在页面头部。筛选、排序和跟踪参数常常使一个页面产生许多网址，这个条目说明应以哪一个为准。
+
+      搜索引擎把它视为重要提示，但也可能作出不同的决定。每个语言版本都有自己的规范网址。
+    also: [规范链接, canonical URL]
+  hu:
+    name: Kanonikus URL
+    short: Az a cím, amelyet a webhely elsődlegesként ad meg, ha ugyanaz a tartalom több címen is elérhető.
+    text: |-
+      Az oldal fejlécében `link rel="canonical"` formában áll. A szűrők, a rendezés és a követési paraméterek gyakran sok címet hoznak létre egy oldalhoz. Ez a bejegyzés mondja meg, melyik számítson.
+
+      A keresőmotorok erős jelzésnek tekintik, de másként is dönthetnek. Minden nyelvi változatnak saját kanonikus URL-je van.
+    also: [kanonikus hivatkozás, canonical URL]
