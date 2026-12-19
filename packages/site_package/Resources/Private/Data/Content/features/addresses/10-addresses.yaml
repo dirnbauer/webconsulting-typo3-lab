@@ -1,0 +1,420 @@
+key: addresses
+parent: root
+slug: /features/addresses
+uid: 10948
+title: &name
+  en: 'Address directory with search'
+  de: 'Adressverzeichnis mit Suche'
+  zh: '带搜索功能的地址名录'
+  hu: 'Címjegyzék keresővel'
+nav_title:
+  en: 'Address directory'
+  de: 'Adressverzeichnis'
+  zh: '地址名录'
+  hu: 'Címjegyzék'
+description: &intro
+  en: 'Address directory for TYPO3 with the extensions tt_address and EXT:solr and Desiderio templates. Visitors search 299 sample addresses and filter by industry, service, place and language.'
+  de: 'Adressverzeichnis für TYPO3 mit den Extensions tt_address und EXT:solr und mit Desiderio-Templates. 299 Beispieladressen lassen sich durchsuchen und nach Branche, Leistung, Ort und Sprache filtern.'
+  zh: '基于 tt_address 与 EXT:solr 扩展和 Desiderio 模板的 TYPO3 地址名录。访客可搜索 299 个示例地址，并按行业、服务、地点和语言筛选。'
+  hu: 'Címjegyzék TYPO3-hoz a tt_address és az EXT:solr bővítménnyel, Desiderio-sablonokkal. A látogatók 299 mintacímben kereshetnek, és iparág, szolgáltatás, hely és nyelv szerint szűrhetnek.'
+abstract: *intro
+blocks:
+  - id: intro
+    type: hero
+    eyebrow:
+      en: 'TYPO3 extensions'
+      de: 'TYPO3-Extensions'
+      zh: 'TYPO3 扩展'
+      hu: 'TYPO3-bővítmények'
+    header: *name
+    text:
+      en: 'Editors keep companies and contact people in TYPO3 with tt_address. Apache Solr makes them searchable. Desiderio adds the fields a visitor filters by and the templates for search, list and address page.'
+      de: 'Die Redaktion pflegt Unternehmen und Ansprechpersonen mit tt_address in TYPO3. Apache Solr macht sie durchsuchbar. Desiderio ergänzt die Felder zum Filtern und die Templates für Suche, Liste und Adressseite.'
+      zh: '编辑人员使用 tt_address 在 TYPO3 中维护企业和联系人，Apache Solr 提供搜索。Desiderio 增加用于筛选的字段，以及搜索页、列表和地址页的模板。'
+      hu: 'A szerkesztők a tt_address segítségével kezelik a cégeket és kapcsolattartókat a TYPO3-ban. Az Apache Solr teszi őket kereshetővé. A Desiderio adja a szűrhető mezőket, valamint a kereső, a lista és a címoldal sablonjait.'
+  - id: live
+    type: section
+    anchor: try
+    header:
+      en: 'Try it'
+      de: 'Ausprobieren'
+      zh: '立即试用'
+      hu: 'Próbálja ki'
+    text:
+      en: 'People, companies, streets and telephone numbers are invented. The cities are real.'
+      de: 'Personen, Unternehmen, Straßen und Telefonnummern sind erfunden. Die Städte gibt es wirklich.'
+      zh: '人物、企业、街道和电话号码均为虚构，城市真实存在。'
+      hu: 'A személyek, cégek, utcák és telefonszámok kitaláltak. A városok valódiak.'
+  - id: live-pages
+    type: cards
+    columns: '2'
+    items:
+      - icon: search
+        link: '@page:addressessearch'
+        title:
+          en: 'Find an address'
+          de: 'Adresse finden'
+          zh: '查找地址'
+          hu: 'Cím keresése'
+        text:
+          en: '<p>Search box, seven filters, sorting and result count. Filters that are in use stand above the results and can be removed one by one.</p>'
+          de: '<p>Suchfeld, sieben Filter, Sortierung und Trefferzahl. Aktive Filter stehen über den Ergebnissen und lassen sich einzeln entfernen.</p>'
+          zh: '<p>搜索框、七个筛选条件、排序和结果数量。已启用的筛选条件显示在结果上方，可逐个移除。</p>'
+          hu: '<p>Keresőmező, hét szűrő, rendezés és találatszám. Az aktív szűrők a találatok felett állnak, és egyenként eltávolíthatók.</p>'
+      - icon: users
+        link: '@page:addressesdirectory'
+        title:
+          en: 'Addresses from A to Z'
+          de: 'Adressen von A bis Z'
+          zh: '地址名录'
+          hu: 'Címek A-tól Z-ig'
+        text:
+          en: '<p>All 299 addresses in alphabetical order. Each entry leads to the page of the address with contact details, opening hours and a link to a map.</p>'
+          de: '<p>Alle 299 Adressen in alphabetischer Reihenfolge. Jeder Eintrag führt zur Seite der Adresse mit Kontaktdaten, Öffnungszeiten und einem Link zur Karte.</p>'
+          zh: '<p>按字母顺序排列的全部 299 个地址。每个条目链接到地址页面，其中有联系方式、营业时间和地图链接。</p>'
+          hu: '<p>Mind a 299 cím betűrendben. Minden tétel a cím oldalára vezet, ahol elérhetőségek, nyitvatartás és térképhivatkozás található.</p>'
+  - id: visitors
+    type: section
+    anchor: visitors
+    header:
+      en: 'For visitors'
+      de: 'Für Besucherinnen und Besucher'
+      zh: '面向访客'
+      hu: 'A látogatóknak'
+  - id: visitors-text
+    type: text
+    html:
+      en: '<ul><li>Type a name, a service or a place. The search also knows countries and languages by name, in the language of the page.</li><li>Filter by industry, services, country, city, languages spoken, company size and opening hours (Saturday, Sunday, evening). You can choose several options in each filter.</li><li>The page shows all addresses before you type anything.</li><li>Search, filters, sorting and paging work without JavaScript.</li><li>The map opens on OpenStreetMap in a page of its own. Nothing is loaded from there before you click.</li></ul>'
+      de: '<ul><li>Geben Sie einen Namen, eine Leistung oder einen Ort ein. Die Suche kennt auch Länder und Sprachen beim Namen, in der Sprache der Seite.</li><li>Filtern Sie nach Branche, Leistungen, Land, Ort, gesprochenen Sprachen, Unternehmensgröße und Öffnungszeiten (Samstag, Sonntag, abends). In jedem Filter sind mehrere Optionen wählbar.</li><li>Die Seite zeigt alle Adressen, noch bevor Sie etwas eingeben.</li><li>Suche, Filter, Sortierung und Blättern funktionieren ohne JavaScript.</li><li>Die Karte öffnet sich bei OpenStreetMap auf einer eigenen Seite. Vor dem Klick wird von dort nichts geladen.</li></ul>'
+      zh: '<ul><li>输入名称、服务或地点即可搜索。搜索也能识别以页面语言书写的国家和语言名称。</li><li>可按行业、服务、国家、城市、所用语言、企业规模和营业时间（周六、周日、晚间）筛选，每个筛选条件可多选。</li><li>输入内容之前，页面已显示所有地址。</li><li>搜索、筛选、排序和翻页无需 JavaScript。</li><li>地图在 OpenStreetMap 的独立页面中打开，点击之前不会从该网站加载任何内容。</li></ul>'
+      hu: '<ul><li>Írjon be nevet, szolgáltatást vagy helyet. A kereső az országokat és a nyelveket is ismeri név szerint, az oldal nyelvén.</li><li>Szűrjön iparág, szolgáltatás, ország, város, beszélt nyelv, cégméret és nyitvatartás (szombat, vasárnap, este) szerint. Minden szűrőben több lehetőség is választható.</li><li>Az oldal már a beírás előtt megjeleníti az összes címet.</li><li>A keresés, a szűrés, a rendezés és a lapozás JavaScript nélkül is működik.</li><li>A térkép az OpenStreetMap saját oldalán nyílik meg. Kattintás előtt onnan semmi nem töltődik be.</li></ul>'
+  - id: editors
+    type: section
+    anchor: editors
+    header:
+      en: 'For editors'
+      de: 'Für die Redaktion'
+      zh: '面向编辑人员'
+      hu: 'A szerkesztőknek'
+    text:
+      en: 'tt_address brings name, company, address, contact details, coordinates and description. Desiderio adds five fields on a tab of their own.'
+      de: 'tt_address bringt Name, Unternehmen, Anschrift, Kontaktdaten, Koordinaten und Beschreibung mit. Desiderio ergänzt fünf Felder auf einem eigenen Reiter.'
+      zh: 'tt_address 自带姓名、企业、地址、联系方式、坐标和描述字段。Desiderio 在单独的选项卡上增加五个字段。'
+      hu: 'A tt_address tartalmazza a nevet, a céget, a címet, az elérhetőségeket, a koordinátákat és a leírást. A Desiderio öt mezőt ad hozzá egy külön lapon.'
+  - id: fields
+    type: table
+    columns:
+      - en: 'Field'
+        de: 'Feld'
+        zh: '字段'
+        hu: 'Mező'
+      - en: 'Type'
+        de: 'Typ'
+        zh: '类型'
+        hu: 'Típus'
+      - en: 'Why'
+        de: 'Warum'
+        zh: '原因'
+        hu: 'Miért'
+    rows:
+      - - en: 'Industry'
+          de: 'Branche'
+          zh: '行业'
+          hu: 'Iparág'
+        - en: 'One category'
+          de: 'Eine Kategorie'
+          zh: '单个分类'
+          hu: 'Egy kategória'
+        - en: 'Editors add and translate industries themselves.'
+          de: 'Die Redaktion ergänzt und übersetzt Branchen selbst.'
+          zh: '编辑人员可自行添加和翻译行业。'
+          hu: 'A szerkesztők maguk vehetnek fel és fordíthatnak le iparágakat.'
+      - - en: 'Services'
+          de: 'Leistungen'
+          zh: '服务'
+          hu: 'Szolgáltatások'
+        - en: 'Several categories'
+          de: 'Mehrere Kategorien'
+          zh: '多个分类'
+          hu: 'Több kategória'
+        - en: 'Same reason; an address offers more than one service.'
+          de: 'Derselbe Grund; eine Adresse bietet oft mehrere Leistungen.'
+          zh: '原因相同；一个地址通常提供多项服务。'
+          hu: 'Ugyanezért; egy címhez gyakran több szolgáltatás tartozik.'
+      - - en: 'Languages spoken'
+          de: 'Gesprochene Sprachen'
+          zh: '所用语言'
+          hu: 'Beszélt nyelvek'
+        - en: 'Selection, 35 languages'
+          de: 'Auswahl aus 35 Sprachen'
+          zh: '从 35 种语言中选择'
+          hu: 'Választás 35 nyelvből'
+        - en: 'Stored as language codes, so every visitor reads the names in their language.'
+          de: 'Gespeichert als Sprachcode. So erscheinen die Namen in der Sprache der Seite.'
+          zh: '以语言代码存储，因此名称会以页面语言显示。'
+          hu: 'Nyelvkódként tárolódik, így a nevek az oldal nyelvén jelennek meg.'
+      - - en: 'Company size'
+          de: 'Unternehmensgröße'
+          zh: '企业规模'
+          hu: 'Cégméret'
+        - en: 'Selection, four sizes'
+          de: 'Auswahl aus vier Größen'
+          zh: '四档选择'
+          hu: 'Négy méret közül választható'
+        - en: 'The size classes of the European Union by number of employees.'
+          de: 'Die Größenklassen der Europäischen Union nach Zahl der Beschäftigten.'
+          zh: '采用欧盟按员工人数划分的规模等级。'
+          hu: 'Az Európai Unió létszám szerinti méretkategóriái.'
+      - - en: 'Opening hours'
+          de: 'Öffnungszeiten'
+          zh: '营业时间'
+          hu: 'Nyitvatartás'
+        - en: 'Text, one rule per line'
+          de: 'Text, eine Regel pro Zeile'
+          zh: '文本，每行一条规则'
+          hu: 'Szöveg, soronként egy szabály'
+        - en: 'Written as “Mo-Fr 09:00-17:00”. The filter and the translated day names come from it.'
+          de: 'Schreibweise „Mo-Fr 09:00-17:00“. Daraus entstehen der Filter und die übersetzten Wochentage.'
+          zh: '写作“Mo-Fr 09:00-17:00”，由此生成筛选条件和翻译后的星期名称。'
+          hu: 'Írásmód: „Mo-Fr 09:00-17:00”. Ebből készül a szűrő és a napok lefordított neve.'
+  - id: other-types
+    type: section
+    anchor: search
+    header:
+      en: 'One search for the whole website'
+      de: 'Eine Suche für die ganze Website'
+      zh: '全站统一搜索'
+      hu: 'Egy kereső az egész webhelyhez'
+    text:
+      en: 'The same set indexes events, glossary terms and jobs. In the site search, visitors pick a content type; the filters of that type then appear.'
+      de: 'Dasselbe Set indexiert auch Veranstaltungen, Glossarbegriffe und Stellen. In der Website-Suche wählen Sie eine Inhaltsart, danach erscheinen die passenden Filter.'
+      zh: '同一站点集还会索引活动、术语和职位。在全站搜索中选择内容类型后，会显示该类型的筛选条件。'
+      hu: 'Ugyanez a set indexeli az eseményeket, a szószedet kifejezéseit és az állásokat is. A webhely keresőjében a látogató tartalomtípust választ, ekkor megjelennek az ahhoz tartozó szűrők.'
+  - id: facets
+    type: table
+    columns:
+      - en: 'Content type'
+        de: 'Inhaltsart'
+        zh: '内容类型'
+        hu: 'Tartalomtípus'
+      - en: 'Filters'
+        de: 'Filter'
+        zh: '筛选条件'
+        hu: 'Szűrők'
+    rows:
+      - - en: 'Pages, blog and news'
+          de: 'Seiten, Blog und News'
+          zh: '页面、博客和新闻'
+          hu: 'Oldalak, blog és hírek'
+        - en: 'Category, tag, author, year'
+          de: 'Kategorie, Schlagwort, Person, Jahr'
+          zh: '分类、标签、作者、年份'
+          hu: 'Kategória, címke, szerző, év'
+      - - en: 'Addresses'
+          de: 'Adressen'
+          zh: '地址'
+          hu: 'Címek'
+        - en: 'Industry, services, country, city, languages, company size, opening hours'
+          de: 'Branche, Leistungen, Land, Ort, Sprachen, Unternehmensgröße, Öffnungszeiten'
+          zh: '行业、服务、国家、城市、语言、企业规模、营业时间'
+          hu: 'Iparág, szolgáltatások, ország, város, nyelvek, cégméret, nyitvatartás'
+      - - en: 'Event dates'
+          de: 'Veranstaltungen'
+          zh: '活动'
+          hu: 'Események'
+        - en: 'Region, topic, format, attendance, month, country, city, price'
+          de: 'Region, Thema, Format, Teilnahme, Monat, Land, Ort, Preis'
+          zh: '地区、主题、形式、参加方式、月份、国家、城市、价格'
+          hu: 'Régió, téma, formátum, részvétel, hónap, ország, város, ár'
+      - - en: 'Jobs'
+          de: 'Stellen'
+          zh: '职位'
+          hu: 'Állások'
+        - en: 'Category, employer, department, career level, country, city, working time, contract, place of work'
+          de: 'Kategorie, Arbeitgeber, Abteilung, Karrierestufe, Land, Ort, Arbeitszeit, Vertragsart, Arbeitsort'
+          zh: '分类、雇主、部门、职业级别、国家、城市、工作时间、合同类型、工作地点'
+          hu: 'Kategória, munkáltató, részleg, karrierszint, ország, város, munkaidő, szerződés típusa, munkavégzés helye'
+      - - en: 'Glossary'
+          de: 'Glossar'
+          zh: '术语表'
+          hu: 'Szószedet'
+        - en: 'First letter, type of term'
+          de: 'Anfangsbuchstabe, Art des Begriffs'
+          zh: '首字母、术语类型'
+          hu: 'Kezdőbetű, a kifejezés típusa'
+  - id: privacy
+    type: callout
+    variant: info
+    header:
+      en: 'What is not in the search index'
+      de: 'Was nicht im Suchindex steht'
+      zh: '搜索索引中不包含的内容'
+      hu: 'Ami nem kerül a keresőindexbe'
+    html:
+      en: '<p>Addresses, events and pages for a login group are not indexed. E-mail addresses and telephone numbers of an address are not copied into the index either; they appear on the page of the address only.</p>'
+      de: '<p>Adressen, Veranstaltungen und Seiten für eine Login-Gruppe werden nicht indexiert. Auch E-Mail-Adressen und Telefonnummern einer Adresse kommen nicht in den Index, sie stehen nur auf der Seite der Adresse.</p>'
+      zh: '<p>仅限登录用户组访问的地址、活动和页面不会被索引。地址的电子邮件和电话号码也不会写入索引，只显示在地址页面上。</p>'
+      hu: '<p>A bejelentkezett csoportoknak szánt címek, események és oldalak nem kerülnek az indexbe. A címek e-mail-címe és telefonszáma sem; ezek csak a cím oldalán láthatók.</p>'
+  - id: setup
+    type: section
+    anchor: setup
+    header:
+      en: 'How to set it up'
+      de: 'So richten Sie es ein'
+      zh: '如何设置'
+      hu: 'Így állíthatja be'
+    text:
+      en: 'You need a running Apache Solr server with the cores of EXT:solr. This lab runs TYPO3 14.3 with tt_address 10.0 and EXT:solr 14.0.'
+      de: 'Sie brauchen einen laufenden Apache-Solr-Server mit den Cores von EXT:solr. Dieses Labor läuft mit TYPO3 14.3, tt_address 10.0 und EXT:solr 14.0.'
+      zh: '您需要一台运行中的 Apache Solr 服务器，并配置 EXT:solr 的 core。本实验室使用 TYPO3 14.3、tt_address 10.0 和 EXT:solr 14.0。'
+      hu: 'Futó Apache Solr szerver szükséges az EXT:solr coreokkal. Ebben a laborban TYPO3 14.3, tt_address 10.0 és EXT:solr 14.0 fut.'
+  - id: setup-install
+    type: code
+    header:
+      en: 'Install the extensions and create the fields'
+      de: 'Extensions installieren und Felder anlegen'
+      zh: '安装扩展并创建字段'
+      hu: 'A bővítmények telepítése és a mezők létrehozása'
+    language: 'Shell'
+    code: "composer require friendsoftypo3/tt-address apache-solr-for-typo3/solr\nvendor/bin/typo3 extension:setup\nvendor/bin/typo3 cache:flush"
+  - id: setup-sets
+    type: code
+    header:
+      en: 'Add the site sets in config/sites/<site>/config.yaml'
+      de: 'Site-Sets in config/sites/<site>/config.yaml eintragen'
+      zh: '在 config/sites/<site>/config.yaml 中添加站点集'
+      hu: 'A site setek felvétele a config/sites/<site>/config.yaml fájlba'
+    language: 'YAML'
+    code: "dependencies:\n  - webconsulting/solr-defaults\n  - webconsulting/desiderio-addresses\n  - webconsulting/desiderio-solr-records"
+  - id: setup-settings
+    type: code
+    header:
+      en: 'Name the two pages in config/sites/<site>/settings.yaml'
+      de: 'Die zwei Seiten in config/sites/<site>/settings.yaml nennen'
+      zh: '在 config/sites/<site>/settings.yaml 中指定两个页面'
+      hu: 'A két oldal megadása a config/sites/<site>/settings.yaml fájlban'
+    language: 'YAML'
+    code: "desiderio.addresses.searchPage: /addresses/search\ndesiderio.addresses.detailPage: /addresses/directory"
+  - id: setup-steps
+    type: steps
+    header:
+      en: 'Set up the pages'
+      de: 'Seiten einrichten'
+      zh: '设置页面'
+      hu: 'Az oldalak beállítása'
+    items:
+      - title:
+          en: 'Folder'
+          de: 'Ordner'
+          zh: '文件夹'
+          hu: 'Mappa'
+        text:
+          en: '<p>Create a folder for the addresses and the two category trees “Industries” and “Services”.</p>'
+          de: '<p>Legen Sie einen Ordner für die Adressen und die beiden Kategoriebäume „Branchen“ und „Leistungen“ an.</p>'
+          zh: '<p>为地址以及“行业”和“服务”两个分类树创建一个文件夹。</p>'
+          hu: '<p>Hozzon létre egy mappát a címeknek, valamint az „Iparágak” és a „Szolgáltatások” kategóriafának.</p>'
+      - title:
+          en: 'Directory page'
+          de: 'Verzeichnisseite'
+          zh: '名录页面'
+          hu: 'Címjegyzékoldal'
+        text:
+          en: '<p>Add the address plugin of tt_address and choose the folder as its record storage. The same page shows the list and each address.</p>'
+          de: '<p>Fügen Sie das Adress-Plugin von tt_address ein und wählen Sie den Ordner als Ausgangspunkt. Dieselbe Seite zeigt die Liste und jede einzelne Adresse.</p>'
+          zh: '<p>插入 tt_address 的地址插件，并选择该文件夹作为起点。同一页面既显示列表，也显示每个地址。</p>'
+          hu: '<p>Szúrja be a tt_address címmodulját, és válassza ki a mappát kiindulópontként. Ugyanez az oldal mutatja a listát és az egyes címeket is.</p>'
+      - title:
+          en: 'Search page'
+          de: 'Suchseite'
+          zh: '搜索页面'
+          hu: 'Keresőoldal'
+        text:
+          en: '<p>Add the plugin “Search: Form, Result, Additional Components” of EXT:solr. The setting <code>searchPage</code> turns it into the address search on this page only.</p>'
+          de: '<p>Fügen Sie das Plugin „Search: Form, Result, Additional Components“ von EXT:solr ein. Die Einstellung <code>searchPage</code> macht daraus nur auf dieser Seite die Adresssuche.</p>'
+          zh: '<p>插入 EXT:solr 的“Search: Form, Result, Additional Components”插件。设置 <code>searchPage</code> 使其仅在此页面上成为地址搜索。</p>'
+          hu: '<p>Szúrja be az EXT:solr „Search: Form, Result, Additional Components” modulját. A <code>searchPage</code> beállítás csak ezen az oldalon alakítja címkeresővé.</p>'
+      - title:
+          en: 'Index'
+          de: 'Index'
+          zh: '索引'
+          hu: 'Index'
+        text:
+          en: '<p>Open the backend module “Index Queue” of EXT:solr, queue “addresses” and run the indexing. A scheduler task keeps the index up to date.</p>'
+          de: '<p>Öffnen Sie das Backend-Modul „Index Queue“ von EXT:solr, stellen Sie „addresses“ in die Warteschlange und starten Sie die Indexierung. Eine Scheduler-Aufgabe hält den Index aktuell.</p>'
+          zh: '<p>打开 EXT:solr 的后台模块“Index Queue”，将“addresses”加入队列并开始索引。计划任务会保持索引为最新状态。</p>'
+          hu: '<p>Nyissa meg az EXT:solr „Index Queue” háttérmodulját, vegye fel a sorba az „addresses” elemet, és indítsa el az indexelést. Egy ütemezett feladat tartja naprakészen az indexet.</p>'
+  - id: limits
+    type: accordion
+    header:
+      en: 'Good to know'
+      de: 'Gut zu wissen'
+      zh: '须知'
+      hu: 'Jó tudni'
+    items:
+      - title:
+          en: 'Person, company or shop'
+          de: 'Person, Unternehmen oder Geschäft'
+          zh: '个人、企业或店铺'
+          hu: 'Személy, cég vagy üzlet'
+        text:
+          en: '<p>The address page carries schema.org data that depends on the record: <code>Person</code> with a first or last name, <code>LocalBusiness</code> with opening hours, otherwise <code>Organization</code>.</p>'
+          de: '<p>Die Adressseite enthält schema.org-Daten, die vom Datensatz abhängen: <code>Person</code> mit Vor- oder Nachname, <code>LocalBusiness</code> mit Öffnungszeiten, sonst <code>Organization</code>.</p>'
+          zh: '<p>地址页面包含取决于记录内容的 schema.org 数据：有名字或姓氏时为 <code>Person</code>，有营业时间时为 <code>LocalBusiness</code>，否则为 <code>Organization</code>。</p>'
+          hu: '<p>A címoldal schema.org adatai a rekordtól függnek: kereszt- vagy vezetéknévvel <code>Person</code>, nyitvatartással <code>LocalBusiness</code>, egyébként <code>Organization</code>.</p>'
+      - title:
+          en: 'Filters with one option'
+          de: 'Filter mit nur einer Option'
+          zh: '只有一个选项的筛选条件'
+          hu: 'Szűrő egyetlen lehetőséggel'
+        text:
+          en: '<p>A filter appears when the results offer at least two options. A filter in use stays visible, so that you can remove it.</p>'
+          de: '<p>Ein Filter erscheint, wenn die Ergebnisse mindestens zwei Optionen bieten. Ein aktiver Filter bleibt sichtbar, damit Sie ihn entfernen können.</p>'
+          zh: '<p>当结果中至少有两个选项时，筛选条件才会显示。已启用的筛选条件始终可见，以便移除。</p>'
+          hu: '<p>Egy szűrő akkor jelenik meg, ha a találatok legalább két lehetőséget kínálnak. Az aktív szűrő látható marad, hogy el lehessen távolítani.</p>'
+      - title:
+          en: 'Coordinates and telephone numbers'
+          de: 'Koordinaten und Telefonnummern'
+          zh: '坐标和电话号码'
+          hu: 'Koordináták és telefonszámok'
+        text:
+          en: '<p>The sample uses the coordinates of the city centre, because the streets are invented. Its telephone numbers come from American and British ranges reserved for fiction, also for addresses in other countries.</p>'
+          de: '<p>Die Beispiele nutzen die Koordinaten der Stadtmitte, weil die Straßen erfunden sind. Die Telefonnummern stammen aus amerikanischen und britischen Bereichen für fiktive Nummern, auch bei Adressen in anderen Ländern.</p>'
+          zh: '<p>由于街道为虚构，示例使用市中心的坐标。电话号码取自美国和英国为虚构作品保留的号段，其他国家的地址也是如此。</p>'
+          hu: '<p>Mivel az utcák kitaláltak, a minta a városközpont koordinátáit használja. A telefonszámok kitalált számoknak fenntartott amerikai és brit tartományból valók, más országok címeinél is.</p>'
+      - title:
+          en: 'No vCard, no embedded map'
+          de: 'Keine vCard, keine eingebettete Karte'
+          zh: '没有 vCard，没有嵌入式地图'
+          hu: 'Nincs vCard, nincs beágyazott térkép'
+        text:
+          en: '<p>tt_address does not offer a vCard download. Its map view loads map tiles from another server; these templates link to the map instead.</p>'
+          de: '<p>tt_address bietet keinen vCard-Download. Die Kartenansicht der Extension lädt Kacheln von einem anderen Server; diese Templates verlinken stattdessen auf die Karte.</p>'
+          zh: '<p>tt_address 不提供 vCard 下载。其地图视图会从其他服务器加载地图图块；这些模板改为链接到地图。</p>'
+          hu: '<p>A tt_address nem kínál vCard-letöltést. Térképnézete másik szerverről tölt be térképcsempéket; ezek a sablonok ehelyett a térképre mutató hivatkozást adnak.</p>'
+  - id: thanks
+    type: highlight
+    header:
+      en: 'Who develops the extensions'
+      de: 'Wer die Extensions entwickelt'
+      zh: '扩展的开发者'
+      hu: 'Kik fejlesztik a bővítményeket'
+    html:
+      en: '<p>tt_address is developed by the tt_address Development Team in the group Friends of TYPO3, EXT:solr by dkd Internet Service GmbH and its contributors. Both are open source under the GPL.</p>'
+      de: '<p>tt_address entwickelt das tt_address Development Team in der Gruppe Friends of TYPO3, EXT:solr die dkd Internet Service GmbH mit weiteren Beitragenden. Beide sind Open Source unter der GPL.</p>'
+      zh: '<p>tt_address 由 Friends of TYPO3 小组中的 tt_address Development Team 开发，EXT:solr 由 dkd Internet Service GmbH 及其贡献者开发。两者均为 GPL 许可的开源软件。</p>'
+      hu: '<p>A tt_address bővítményt a Friends of TYPO3 csoport tt_address Development Team nevű csapata fejleszti, az EXT:solr bővítményt a dkd Internet Service GmbH és közreműködői. Mindkettő nyílt forráskódú, GPL licenc alatt.</p>'
+  - id: sources
+    type: sources
+    items:
+      - title: 'tt_address: documentation'
+        url: 'https://docs.typo3.org/p/friendsoftypo3/tt-address/main/en-us/'
+        read: '2026-12-19'
+      - title: 'Apache Solr for TYPO3: facets'
+        url: 'https://docs.typo3.org/p/apache-solr-for-typo3/solr/main/en-us/Frontend/Facets.html'
+        read: '2026-12-19'
+      - title: 'schema.org: LocalBusiness'
+        url: 'https://schema.org/LocalBusiness'
+        read: '2026-12-19'
+      - title: 'schema.org: openingHours'
+        url: 'https://schema.org/openingHours'
+        read: '2026-12-19'

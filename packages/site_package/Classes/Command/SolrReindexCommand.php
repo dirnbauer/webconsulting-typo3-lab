@@ -37,6 +37,9 @@ use Webconsulting\SitePackage\PublicSites\Indexer;
  * document although the queue indexed some. --check does only that, without
  * clearing or queueing anything (after a push, or to look at a live site).
  *
+ * --only=addresses,events repeats single indexing configurations: their
+ * documents are deleted and queued again, everything else stays indexed.
+ *
  * EXT:solr ships no console command for this.
  */
 #[AsCommand(
@@ -53,6 +56,7 @@ final class SolrReindexCommand extends Command
     protected function configure(): void
     {
         $this->addOption('site', null, InputOption::VALUE_REQUIRED, 'Only these site root page uids, comma-separated');
+        $this->addOption('only', null, InputOption::VALUE_REQUIRED, 'Only these indexing configurations, comma-separated (for example addresses,events); the other documents stay');
         $this->addOption('index', null, InputOption::VALUE_NONE, 'Index the queued items right away, in batches of 50');
         $this->addOption('verify', null, InputOption::VALUE_NONE, 'Afterwards compare queue and documents per core; exit 1 on failed or pending items or an empty index');
         $this->addOption('check', null, InputOption::VALUE_NONE, 'Only compare queue and documents per core (no clearing, no queueing)');
@@ -63,6 +67,9 @@ final class SolrReindexCommand extends Command
         $io = new SymfonyStyle($input, $output);
         $option = $input->getOption('site');
         $only = is_string($option) && $option !== '' ? array_map('intval', explode(',', $option)) : [];
+
+        $option = $input->getOption('only');
+        $onlyNames = is_string($option) && $option !== '' ? array_map('trim', explode(',', $option)) : [];
 
         $sites = GeneralUtility::makeInstance(SiteRepository::class)->getAvailableSites();
         $connectionManager = GeneralUtility::makeInstance(ConnectionManager::class);
@@ -85,7 +92,7 @@ final class SolrReindexCommand extends Command
             $configuration = $site->getSolrConfiguration();
             $names = array_values(array_filter(
                 $configuration->getEnabledIndexQueueConfigurationNames(),
-                static fn (mixed $name): bool => is_string($name)
+                static fn (mixed $name): bool => is_string($name) && ($onlyNames === [] || in_array($name, $onlyNames, true))
             ));
             if ($names === []) {
                 continue;
@@ -97,6 +104,10 @@ final class SolrReindexCommand extends Command
             // stayed in the results and the facets with links that no longer
             // work. Everything the site should have is queued again below.
             $deleteQuery = 'siteHash:' . $site->getSiteHash();
+            if ($onlyNames !== []) {
+                $types = array_map($configuration->getIndexQueueTypeOrFallbackToConfigurationName(...), $names);
+                $deleteQuery .= ' AND type:(' . implode(' OR ', $types) . ')';
+            }
             foreach ($connectionManager->getConnectionsBySite($site) as $connection) {
                 $connection->getWriteService()->deleteByQuery($deleteQuery);
                 if ($configuration->getEnableCommits()) {
@@ -105,7 +116,7 @@ final class SolrReindexCommand extends Command
             }
 
             // Directory profiles are bulk-indexed, outside the page queue.
-            if ($site->getSiteIdentifier() === 'desiderio') {
+            if ($onlyNames === [] && $site->getSiteIdentifier() === 'desiderio') {
                 $indexed = $this->directory->refresh($site, skipMissingPage: true);
                 if ($indexed !== []) {
                     $io->writeln('  Austrian website profiles: ' . json_encode($indexed, JSON_THROW_ON_ERROR));

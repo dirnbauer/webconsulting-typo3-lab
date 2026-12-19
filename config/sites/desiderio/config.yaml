@@ -12,10 +12,19 @@ dependencies:
   - webconsulting/powermail-studio
   - webconsulting/desiderio-content-elements
   - webconsulting/desiderio-blog
+  - webconsulting/desiderio-glossary
+  - webconsulting/desiderio-members
+  - webconsulting/site-package-members
+  - webconsulting/desiderio-events
+  - webconsulting/desiderio-addresses
+  - webconsulting/desiderio-jobs
   - webconsulting/desiderio-preset-corporate
   - webconsulting/innesto
   - webconsulting/site-package-workos
   - webconsulting/agent-nexus
+  # Topic "addresses": addresses, events, glossary terms and jobs in the search.
+  # Like skillflow-solr below, after solr-defaults.
+  - webconsulting/desiderio-solr-records
   # Skills index and the skills search on /ai/agentic-skills/find (1030,
   # site settings skillflow.*). Listed after solr-defaults on purpose: its
   # page-scoped search settings must load after EXT:solr's default TypoScript.
@@ -124,6 +133,197 @@ routeEnhancers:
   BlogPosts:
     limitToPages:
       - 987
+  # Topic "jobs" (EXT:jobapplications, /features/jobs): short addresses for the
+  # list's pages, a job and its form. The pages are named by their slug because
+  # their uids differ between installations.
+  JobList:
+    type: Extbase
+    namespace: tx_jobapplications_frontend
+    limitToPages:
+      - 'page["slug"] == "/features/jobs/list"'
+    routes:
+      # Not "/page-{page}": the News pager of shared/route-enhancers.yaml
+      # claims that on every page.
+      - routePath: '/positions-{page}'
+        _controller: 'Posting::list'
+        _arguments:
+          page: page
+        requirements:
+          page: '\d+'
+    defaultController: 'Posting::list'
+    aspects:
+      page:
+        type: StaticRangeMapper
+        start: '1'
+        end: '50'
+  JobDetail:
+    type: Extbase
+    namespace: tx_jobapplications_detailview
+    limitToPages:
+      - 'page["slug"] == "/features/jobs/detail"'
+    routes:
+      - routePath: '/{job}'
+        _controller: 'Posting::show'
+        _arguments:
+          job: posting
+    defaultController: 'Posting::show'
+    aspects:
+      job:
+        type: PersistedAliasMapper
+        tableName: tx_jobapplications_domain_model_posting
+        routeFieldName: slug
+  JobApplication:
+    type: Extbase
+    namespace: tx_jobapplications_applicationform
+    limitToPages:
+      - 'page["slug"] == "/features/jobs/apply"'
+    routes:
+      - routePath: '/{job}'
+        _controller: 'Application::new'
+        _arguments:
+          job: posting
+    defaultController: 'Application::new'
+    aspects:
+      job:
+        type: PersistedAliasMapper
+        tableName: tx_jobapplications_domain_model_posting
+        routeFieldName: slug
+  # Topic "addresses" (EXT:tt_address, /features/addresses/directory): the A to Z
+  # list's pages and one address. Named by slug, because uids differ between
+  # installations.
+  AddressDirectory:
+    type: Extbase
+    namespace: tx_ttaddress_listview
+    limitToPages:
+      - 'page["slug"] == "/features/addresses/directory"'
+    routes:
+      # Not "/page-{page}": the News pager of shared/route-enhancers.yaml
+      # claims that on every page.
+      - routePath: '/list-{page}'
+        _controller: 'Address::list'
+        _arguments:
+          page: currentPage
+        requirements:
+          page: '\d+'
+      - routePath: '/{address}'
+        _controller: 'Address::show'
+        _arguments:
+          address: address
+    defaultController: 'Address::list'
+    defaults:
+      page: '1'
+    aspects:
+      page:
+        type: StaticRangeMapper
+        start: '1'
+        end: '100'
+      address:
+        type: PersistedAliasMapper
+        tableName: tt_address
+        routeFieldName: slug
+  # Topic "events" (EXT:sf_event_mgt, /features/events): short addresses for the
+  # list's pages, the months of the calendar, an event and its registration
+  # form. Pages by slug, because uids differ between installations.
+  EventList:
+    type: Extbase
+    namespace: tx_sfeventmgt_pieventlist
+    limitToPages:
+      - 'page["slug"] == "/features/events/list"'
+    routes:
+      # Not "/page-{page}": the News pager of shared/route-enhancers.yaml
+      # claims that on every page.
+      - routePath: '/events-{page}'
+        _controller: 'Event::list'
+        _arguments:
+          page: currentPage
+        requirements:
+          page: '\d+'
+    defaultController: 'Event::list'
+    aspects:
+      page:
+        type: StaticRangeMapper
+        start: '1'
+        end: '50'
+  EventCalendar:
+    type: Extbase
+    namespace: tx_sfeventmgt_pieventcalendar
+    limitToPages:
+      - 'page["slug"] == "/features/events/calendar"'
+    routes:
+      - routePath: '/{year}/{month}'
+        _controller: 'Event::calendar'
+        _arguments:
+          year: overwriteDemand/year
+          month: overwriteDemand/month
+    defaultController: 'Event::calendar'
+    aspects:
+      year:
+        type: StaticRangeMapper
+        start: '2025'
+        end: '2035'
+      month:
+        type: StaticRangeMapper
+        start: '1'
+        end: '12'
+  EventDetail:
+    type: Extbase
+    namespace: tx_sfeventmgt_pieventdetail
+    limitToPages:
+      - 'page["slug"] == "/features/events/event"'
+    routes:
+      - routePath: '/{event}'
+        _controller: 'Event::detail'
+        _arguments:
+          event: event
+      - routePath: '/{event}/calendar-file'
+        _controller: 'Event::icalDownload'
+        _arguments:
+          event: event
+    defaultController: 'Event::detail'
+    aspects:
+      event:
+        type: PersistedAliasMapper
+        tableName: tx_sfeventmgt_domain_model_event
+        routeFieldName: slug
+  EventRegistration:
+    type: Extbase
+    namespace: tx_sfeventmgt_pieventregistration
+    limitToPages:
+      - 'page["slug"] == "/features/events/registration"'
+    routes:
+      - routePath: '/{event}'
+        _controller: 'Event::registration'
+        _arguments:
+          event: event
+    defaultController: 'Event::registration'
+    aspects:
+      event:
+        type: PersistedAliasMapper
+        tableName: tx_sfeventmgt_domain_model_event
+        routeFieldName: slug
+  # Topic "glossary" (EXT:dpn_glossary, /features/glossary/terms): the address of
+  # a term is the page plus its slug. "dpnGlossary" comes with the extension's
+  # set and would apply to every page; page 0 does not exist, so it applies to
+  # none. Page by slug, because uids differ between installations.
+  dpnGlossary:
+    limitToPages:
+      - 0
+  GlossaryTerm:
+    type: Extbase
+    namespace: tx_dpnglossary_glossary
+    limitToPages:
+      - 'page["slug"] == "/features/glossary/terms"'
+    routes:
+      - routePath: '/{term_name}'
+        _controller: 'Term::show'
+        _arguments:
+          term_name: term
+    defaultController: 'Term::list'
+    aspects:
+      term_name:
+        type: PersistedAliasMapper
+        tableName: tx_dpnglossary_domain_model_term
+        routeFieldName: url_segment
   Sitemap:
     aspects:
       sitemap:
