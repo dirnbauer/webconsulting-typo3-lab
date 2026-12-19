@@ -12,6 +12,10 @@ RES = LAB / 'packages/site_package/Resources'
 FIX = RES / 'Private/Fixtures'
 OUT = HERE / 'out'
 BASE = '046d13372c830f32d6b2506f9c5cebd0370cf885'
+# Films rendered after BASE have no master in Git. Their first render is kept here before the first
+# publish, as <id>/<file name of that render>. After a new render of such a film, delete its folder.
+MASTERS = Path.home() / '.cache/lab-films/motion-masters'
+NEW = {'innesto-demo', 'technical-features'}
 TEMPLATES = 'templates-film-a3dd8342.mp4'
 
 
@@ -30,9 +34,23 @@ def original(key):
         directory = FIX / 'Films' / key
         if key == 'usability-slogans':
             directory /= 'long'
+        if key in NEW:
+            return directory / json.loads((directory / 'film.json').read_text())['mp4']
         manifest = (directory / 'film.json').relative_to(LAB)
         path = directory / json.loads(command('git', 'show', BASE + ':' + str(manifest)))['mp4']
     return path
+
+
+def kept(key):
+    """The untouched render of a film that is newer than BASE: kept once, before its first publish."""
+    folder = MASTERS / key
+    found = sorted(folder.glob('*.mp4')) if folder.is_dir() else []
+    if found:
+        return found[0]
+    current = original(key)
+    folder.mkdir(parents=True, exist_ok=True)
+    (folder / current.name).write_bytes(current.read_bytes())
+    return folder / current.name
 
 
 def soundtrack(key):
@@ -61,6 +79,8 @@ def render(key):
     master = OUT / ('source-' + key + '.mp4')
     if key == 'templates':
         master = path
+    elif key in NEW:
+        master.write_bytes(kept(key).read_bytes())
     else:
         master.write_bytes(command('git', 'show', BASE + ':' + str(path.relative_to(LAB))))
     video = probe(master)

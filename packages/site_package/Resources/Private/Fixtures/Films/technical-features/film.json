@@ -1,0 +1,98 @@
+{
+  "id": "technical-features",
+  "page": 1149,
+  "slug": "/technical-features",
+  "placements": [
+    {
+      "slug": "/technical-features"
+    }
+  ],
+  "title": "Technical features: overview film",
+  "header": "Technical features",
+  "description": "<p>Each Desiderio element is a Content Block: one config.yaml for its fields, and a template that combines typed Fluid components.</p><p>All 244 elements share 67 components and one set of design tokens, so one preset or dark mode changes them all.</p>",
+  "mp4": "technical-features-adf6d166.mp4",
+  "poster": "technical-features-poster-92190c4a.webp",
+  "vtt": "technical-features-92190c4a.en.vtt",
+  "duration": 52.877,
+  "width": 1920,
+  "height": 1080,
+  "fps": 30,
+  "sound": true,
+  "alt": "Overview film, 53 seconds: Technical features. For TYPO3 developers who want to know what is under the elements. Narrated, with selectable captions.",
+  "transcript": [
+    {
+      "at": "0:00",
+      "text": "Desiderio builds 244 content elements from 67 typed Fluid components. Here is one of them, from its schema to the page."
+    },
+    {
+      "at": "0:10",
+      "text": "Each element is a Content Block. One config.yaml lists its fields."
+    },
+    {
+      "at": "0:15",
+      "text": "From that file, TYPO3 creates the database columns and this editing form. Nobody writes TCA or SQL by hand."
+    },
+    {
+      "at": "0:24",
+      "text": "The template writes no markup of its own. It combines components: a section, a card, a feature item."
+    },
+    {
+      "at": "0:31",
+      "text": "Every component declares typed arguments. A wrong type fails when the page renders on your machine, not later in production."
+    },
+    {
+      "at": "0:40",
+      "text": "All 244 elements share these components and their design tokens. Change the preset or switch to dark mode, and every element follows."
+    },
+    {
+      "at": "0:50",
+      "text": "The source is on GitHub."
+    }
+  ],
+  "captions": {
+    "language": "en",
+    "label": "English",
+    "burnedIn": false,
+    "cueLines": [
+      0,
+      0,
+      1,
+      1,
+      2,
+      2,
+      3,
+      3,
+      4,
+      4,
+      4,
+      5,
+      5,
+      5,
+      6
+    ],
+    "languages": [
+      "en",
+      "de",
+      "zh",
+      "hu"
+    ]
+  },
+  "bytes": {
+    "mp4": 5485295,
+    "poster": 56192,
+    "vtt": 1229,
+    "captionTracks": {
+      "en": 1229,
+      "de": 1304,
+      "zh": 1278,
+      "hu": 1280
+    }
+  },
+  "generator": "packages/site_package/Build/Film/render-films.mjs",
+  "captionTracks": {
+    "en": "technical-features-92190c4a.en.vtt",
+    "de": "technical-features-92190c4a.de.vtt",
+    "zh": "technical-features-92190c4a.zh.vtt",
+    "hu": "technical-features-92190c4a.hu.vtt"
+  }
+}

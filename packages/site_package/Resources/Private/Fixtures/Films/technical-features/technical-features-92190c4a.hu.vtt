@@ -1,0 +1,67 @@
+WEBVTT - Technical features: overview film (hu)
+
+1
+00:00:00.240 --> 00:00:04.871
+A Desiderio 67 típusos Fluid-komponensből
+épít 244 tartalmi elemet.
+
+2
+00:00:04.871 --> 00:00:10.140
+Íme az egyik, a sémától az oldalig.
+
+3
+00:00:10.240 --> 00:00:12.604
+Minden elem egy Content Block.
+
+4
+00:00:12.604 --> 00:00:15.532
+Egy config.yaml sorolja fel a mezőit.
+
+5
+00:00:15.632 --> 00:00:21.225
+Ebből a TYPO3 elkészíti az adatbázis
+oszlopait és ezt az űrlapot.
+
+6
+00:00:21.225 --> 00:00:24.444
+Senki sem ír kézzel TCA-t vagy SQL-t.
+
+7
+00:00:24.544 --> 00:00:27.704
+A sablon nem ír saját markupot.
+
+8
+00:00:27.704 --> 00:00:31.820
+Komponenseket kombinál: egy szakaszt,
+egy kártyát, egy funkcióelemet.
+
+9
+00:00:31.920 --> 00:00:33.937
+Minden komponens típusos
+argumentumokat deklarál.
+
+10
+00:00:33.937 --> 00:00:38.243
+A rossz típus már akkor hibát ad,
+amikor az oldal az Ön gépén renderel,
+
+11
+00:00:38.243 --> 00:00:40.049
+nem később, élesben.
+
+12
+00:00:40.149 --> 00:00:44.805
+Mind a 244 elem ezeken a komponenseken
+és design tokenjeiken osztozik.
+
+13
+00:00:44.805 --> 00:00:48.482
+Váltson előbeállítást vagy sötét módra,
+
+14
+00:00:48.482 --> 00:00:50.561
+és minden elem követi.
+
+15
+00:00:50.661 --> 00:00:52.817
+A forráskód a GitHubon van.

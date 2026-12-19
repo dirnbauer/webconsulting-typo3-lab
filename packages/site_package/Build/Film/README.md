@@ -308,6 +308,12 @@ English captions again, so run `translate-film-captions.mjs --film=<id>` after i
 film) stays intact. Use `narrate-kokoro.py` for these cuts. The historical paid generator
 refuses to overwrite a recorded Kokoro script.
 
+A new film has no earlier cut to fit: `python3 narrate-kokoro.py /path/to/models --new <id>` records first
+takes of the spec's lines in the homepage voice and writes `narration.json`; it refuses when that file exists.
+`motion/finish.py` treats such films (its `NEW` list) differently: there is no older picture, so the first render
+is kept once in `~/.cache/lab-films/motion-masters/<id>/` as the master. After a new render of the film, delete
+that folder before running `finish.py` again.
+
 ## Local screening of the 33 December cuts
 
 The review registry selects the 33 films from the remake series. Run these commands from this directory

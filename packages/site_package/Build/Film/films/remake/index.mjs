@@ -27,5 +27,8 @@ import inklingSmall from './inkling-small.mjs';
 import openideaT3Idea from './openidea-t3-idea.mjs';
 import t3Code from './t3-code.mjs';
 import qwen4 from './qwen-4-35b.mjs';
+// The two pages of 2026-12-19 (docs/plans/2026-12-19-innesto-demo-and-technical-features.md)
+import innestoDemo from './innesto-demo.mjs';
+import technicalFeatures from './technical-features.mjs';
 
-export const remakes = { ...labOverview, ...ai, ...agenticSkills, ...redaktion, ...accessibility, ...contentModelling, ...designSystem, ...editorExperience, ...searchSeoAgents, ...securityOperations, ...codeMigration, ...v14Development, ...testingQuality, ...releaseOpenSource, ...upgradePlanning, ...provenSiteUpgrade, ...developerTools, ...localModels, ...hardware, ...inklingSmall, ...openideaT3Idea, ...t3Code, ...qwen4, ...approved };
+export const remakes = { ...labOverview, ...ai, ...agenticSkills, ...redaktion, ...accessibility, ...contentModelling, ...designSystem, ...editorExperience, ...searchSeoAgents, ...securityOperations, ...codeMigration, ...v14Development, ...testingQuality, ...releaseOpenSource, ...upgradePlanning, ...provenSiteUpgrade, ...developerTools, ...localModels, ...hardware, ...inklingSmall, ...openideaT3Idea, ...t3Code, ...qwen4, ...innestoDemo, ...technicalFeatures, ...approved };
