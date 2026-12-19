@@ -9,13 +9,16 @@ import editorial from './editorial.mjs';
 
 const capture = name => 'packages/site_package/Build/Film/footage/editorial/shots/' + name + '.png';
 const shots = id => films[id].scenes.filter(scene => scene.type === 'shot');
-const detail = (image, x = 0.5, y = 0.5) => ({
-    image, evidence: 'visual', focus: x < 0.4 ? 'left' : x > 0.6 ? 'right' : 'top',
-    crop: [x - 0.2, y - 0.18, 0.4, 0.36],
-});
+const detail = (image, x = 0.5, y = 0.5) => {
+    const crop = Array.isArray(x) ? x : [x - 0.2, y - 0.18, 0.4, 0.36];
+    const centre = crop[0] + crop[2] / 2;
+    return { image, evidence: 'visual', focus: centre < 0.4 ? 'left' : centre > 0.6 ? 'right' : 'top', crop };
+};
 
 // The short answer is visible even with sound and captions off. The crop follows
 // the control or change in the screenshot rather than shrinking the whole desktop.
+// A step gives the whole rectangle [x, y, w, h] instead of its centre when the
+// labels of a form or the first column of a table sit at the edge of the page.
 export function tour(id, title, audience, promise, first, steps, close) {
     const source = films[id];
     const page = source?.url ?? HOST + '/';
@@ -166,7 +169,7 @@ export default Object.fromEntries([
     tour('jev', 'Send form mail to the right team', 'Jev for teams sharing a TYPO3 contact form.',
         'When a customer describes a problem, Jev can send the message straight to support. The customer need not choose a department.', 2, [
             [0, 'Is there enough to answer?', 'Ask for a useful message', 'An empty message gives the team nothing to work with. The form asks the visitor for more detail.', 0.49, 0.65],
-            [2, 'Can I test the routing?', 'Try a sample message first', 'Enter a sample support request in the playground. Check the suggested team and confidence before using the rule.', 0.76, 0.39],
-            [3, 'Why did a message go there?', 'Check the decision in the run log', 'Look up the call in the run log. You can check the answer, how long it took and the cost.', 0.50, 0.40],
+            [2, 'Can I test the routing?', 'Try a sample message first', 'Enter a sample support request in the playground. Check the suggested team and confidence before using the rule.', [0, 0.105, 1, 0.78]],
+            [3, 'Why did a message go there?', 'Check the decision in the run log', 'Look up the call in the run log. You can check the answer, how long it took and the cost.', [0, 0.26, 1, 0.6]],
         ], 'Try the forms in the lab.'),
 ]);

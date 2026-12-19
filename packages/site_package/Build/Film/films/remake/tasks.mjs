@@ -10,14 +10,14 @@ export default Object.fromEntries([
         ], 'Try the side panel in the lab.'),
     tour('blog', 'Publish a post like a TYPO3 page', 'TYPO3 Blog for editorial teams.',
         'Build a blog post from the same content elements you use on the rest of your TYPO3 site.', 2, [
-            [0, 'Where do I write?', 'Build the post in the Page module', 'Write the introduction, add a picture and arrange the remaining content as you would on any page.', 0.43, 0.46],
-            [1, 'How do I find an older post?', 'Browse posts by author and date', 'The Posts module lists each article alongside its author, publication date, categories and tags.', 0.40, 0.46],
+            [0, 'Where do I write?', 'Build the post in the Page module', 'Write the introduction, add a picture and arrange the remaining content as you would on any page.', [0, 0.24, 0.74, 0.56]],
+            [1, 'How do I find an older post?', 'Browse posts by author and date', 'The Posts module lists each article alongside its author, publication date, categories and tags.', [0, 0.4, 1, 0.5]],
             [2, 'What do readers see?', 'A headline, teaser and reading time', 'Readers can see the subject and the reading time before they start the article.', 0.38, 0.32],
             [3, 'Who controls comments?', 'Review comments before publication', 'Readers can reply below the article. Your team can check each comment before it appears.', 0.41, 0.41],
         ], 'See the blog in the lab.'),
     tour('news', 'Publish news in your own design', 'Desiderio templates for TYPO3 news editors.',
         'Write a story in the familiar news form. The list and the article already match your site.', 0, [
-            [2, 'Where do I write the story?', 'Use the news record you know', 'Add a title, teaser and text. The other tabs hold media, categories and related stories.', 0.42, 0.33],
+            [2, 'Where do I write the story?', 'Use the news record you know', 'Add a title, teaser and text. The other tabs hold media, categories and related stories.', [0, 0.22, 0.62, 0.68]],
             [0, 'How do readers find it?', 'Each story gets a dated card', 'The list shows a date and a short introduction on each card. Readers choose the story they want.', 0.34, 0.32],
             [1, 'What opens after a click?', 'The full story, starting with the teaser', 'The article opens with the headline and teaser. The content elements follow underneath.', 0.43, 0.40],
             [3, 'Does dark mode work too?', 'The same news in dark mode', 'Change the colour scheme. The cards and badges follow the rest of your site.', 0.34, 0.32],
@@ -40,18 +40,18 @@ export default Object.fromEntries([
         'Use the same identity on your website and in the TYPO3 backend. Editors can keep their existing sign-in method.', 1, [
             [0, 'How do visitors join?', 'Create an account on the website', 'Visitors can register by email or use an account with a provider such as Google or Microsoft.', 0.5, 0.4],
             [1, 'Where do editors sign in?', 'Use the same account in TYPO3', 'The backend offers the same sign-in options. Editors can still switch to the classic login form.', 0.5, 0.48],
-            [2, 'How do I connect the two?', 'Copy the addresses from setup', 'The setup assistant lists the addresses the sign-in service needs to send people back to your site.', 0.4, 0.62],
+            [2, 'How do I connect the two?', 'Copy the addresses from setup', 'The setup assistant lists the addresses the sign-in service needs to send people back to your site.', [0, 0.22, 0.72, 0.5]],
         ], 'Open the setup guide in the lab.'),
     tour('t3-ops', 'Test an update before it goes live', 'T3 Ops for teams managing TYPO3 sites.',
         'Run the update on a staging copy first. Your team can see which pages changed before deciding to release it.', 1, [
-            [0, 'Which sites need attention?', 'Check core and extension updates', 'Start with the security overview. It brings core versions, extension updates and advisories together.', 0.35, 0.37],
+            [0, 'Which sites need attention?', 'Check core and extension updates', 'Start with the security overview. It brings core versions, extension updates and advisories together.', [0.16, 0.1, 0.82, 0.62]],
             [1, 'Where does the update run?', 'Rehearse the update on staging', 'The update assistant walks through the backup, installation and deployment on a staging copy.', 0.38, 0.48],
             [2, 'How do I spot a layout change?', 'Compare pages before and after', 'Open the run and inspect the page comparisons. A person decides whether the changes are ready for release.', 0.42, 0.51],
         ], 'Follow an update in the lab.'),
     tour('x402', 'Test a paid page before launch', 'x402 Paywall for TYPO3 site owners.',
         'Set a price on one TYPO3 page and check what a client receives before any money changes hands.', 1, [
             [0, 'Where do I set the price?', 'Enable payment in page properties', 'Open the page properties, switch on the paywall and enter the price for this page.', 0.39, 0.58],
-            [1, 'Can I test it for free?', 'Inspect the payment request', 'The simulator requests the page and explains the payment details in the response. The test spends nothing.', 0.41, 0.43],
-            [2, 'What happens after launch?', 'Review settled payments', 'Open the dashboard to check the site configuration and review revenue from settled payments.', 0.4, 0.39],
+            [1, 'Can I test it for free?', 'Inspect the payment request', 'The simulator requests the page and explains the payment details in the response. The test spends nothing.', [0, 0.22, 0.62, 0.48]],
+            [2, 'What happens after launch?', 'Review settled payments', 'Open the dashboard to check the site configuration and review revenue from settled payments.', [0, 0.25, 0.99, 0.4]],
         ], 'Explore the simulator in the lab.'),
 ]);

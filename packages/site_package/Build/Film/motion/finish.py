@@ -12,10 +12,13 @@ RES = LAB / 'packages/site_package/Resources'
 FIX = RES / 'Private/Fixtures'
 OUT = HERE / 'out'
 BASE = '046d13372c830f32d6b2506f9c5cebd0370cf885'
-# Films rendered after BASE have no master in Git. Their first render is kept here before the first
-# publish, as <id>/<file name of that render>. After a new render of such a film, delete its folder.
+# Films rendered after BASE, or reframed with --refresh-picture since, have no master in Git. Their first
+# render is kept here before the first publish, as <id>/<file name of that render>. After a new render of
+# such a film, delete its folder.
 MASTERS = Path.home() / '.cache/lab-films/motion-masters'
-NEW = {'innesto-demo', 'technical-features', 'civilization-atlas'}
+NEW = {'innesto-demo', 'technical-features', 'civilization-atlas',
+       'news', 'blog', 'workos', 't3-ops', 'x402', 'jev', 'agentation', 'agent-nexus', 'llms-txt', 'mcp-server',
+       'nr-llm-manual', 'nr-vault', 'sg-apicore', 'skillflow', 'skillspector', 'typo3-abilities'}
 TEMPLATES = 'templates-film-a3dd8342.mp4'
 
 
