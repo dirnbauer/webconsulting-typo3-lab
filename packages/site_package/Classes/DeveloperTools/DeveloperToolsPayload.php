@@ -38,6 +38,7 @@ use Webconsulting\SitePackage\Translation\TranslationMemory;
 final class DeveloperToolsPayload
 {
     public const LANGUAGES = ['de', 'zh', 'hu'];
+    public const ARCHITECTURE_SLUG = '/shadcn-architecture';
     public const STYLEGUIDE_SLUG = '/resources/desiderio-styleguide';
 
     public const PREDICTIONS_SLUG = '/resources/ai-predictions-2027';
@@ -57,6 +58,12 @@ final class DeveloperToolsPayload
     ];
     /** A source read on another day names it on the item: `read: '2026-12-06'`. `read: none` is our own record, which has no reading date. */
     public const SOURCES_DATES = [
+        '2026-12-19' => [
+            'en' => 'read on 19 December 2026',
+            'de' => 'gelesen am 19. Dezember 2026',
+            'zh' => '2026 年 12 月 19 日查阅',
+            'hu' => 'olvasva: 2026. december 19.',
+        ],
         '2026-12-18' => [
             'en' => 'read on 18 December 2026',
             'de' => 'gelesen am 18. Dezember 2026',
@@ -107,6 +114,11 @@ final class DeveloperToolsPayload
     public static function openings(): self
     {
         return new self(Yaml::parseFile(dirname(self::directory()) . '/openings.yaml'));
+    }
+
+    public static function architecture(): self
+    {
+        return self::fromDirectory(dirname(self::directory()) . '/architecture');
     }
 
     public static function styleguide(): self

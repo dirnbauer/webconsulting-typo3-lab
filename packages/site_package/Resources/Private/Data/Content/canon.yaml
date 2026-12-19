@@ -36,7 +36,7 @@ facts:
   desiderio:
     elements: { value: 244, source: 'ls packages/desiderio/ContentBlocks/ContentElements | wc -l' }
     element_groups: { value: 10, detail: 'hero 21, navigation 24, content 24, features 25, pricing 25, social proof 25, team 24, data 29, conversion 24, footer 23', source: 'packages/desiderio/Resources/Private/Data/styleguide-content-groups.json' }
-    components: { value: 67, detail: '20 atoms, 39 molecules, 4 layouts, 4 organisms (Desiderio 4.41.0)', source: 'find packages/desiderio/Resources/Private/Components/{Atom,Molecule,Layout,Organism} -name "*.html"' }
+    components: { value: 66, detail: '19 atoms, 39 molecules, 4 layouts, 4 organisms (Desiderio 4.44.0)', source: 'find packages/desiderio/Resources/Private/Components/{Atom,Molecule,Layout,Organism} -name "*.html"' }
     presets: { value: 15, detail: '5 shadcn create presets + 10 house presets', source: 'desiderio.shadcn.preset enum in Configuration/Sets/Desiderio/settings.definitions.yaml (without custom)' }
     icon_libraries: { value: 5, detail: 'Lucide, Tabler, HugeIcons, Phosphor, Remix', source: 'desiderio.shadcn.iconLibrary enum' }
     pricing: { detail: 'Community €0 forever (GPL-2.0) · Studio €590/year or €59/month, up to 5 live sites · Agency €1,990/year or €199/month, up to 25 live sites, 10 more for €490/year · Partner €4,900/year, unlimited sites, five places. Staging and local installs are free; one plan covers Desiderio and Astryx · Care (we run the site) €390 a month per live site, €3,900 a year (two months free), every further live site of the same customer €290 a month: hosting on the customer''s own Coolify instance in the EU, T3 Ops updates within the maintenance promise, monitoring, daily backups, next-business-day answers', source: 'ShowcasePricing::plans() and care(), the sales plan of 2026-09-27, Care decided by the user 2026-11-05' }
@@ -127,10 +127,10 @@ facts:
 
 # Numbers and phrases that used to be in the copy and are wrong.
 forbidden:
-  - { pattern: '\b(53|49)\s+(typed\s+|Fluid\s+)?components\b', message: 'Desiderio has 67 components (20 atoms, 39 molecules, 4 layouts, 4 organisms)' }
-  # 62 was right from September to 12 October 2026; dated posts on other sites keep it.
-  - { pattern: '\b(62|63)\s+(typed\s+|Fluid\s+)*(Fluid\s+5\s+)?components\b', message: 'Desiderio has 67 components (20 atoms, 39 molecules, 4 layouts, 4 organisms)', sites: [desiderio, corporate-starter, element-library-de] }
-  - { pattern: '\b17\s*\+\s*(28|37|38)\s*\+\s*4\b', message: 'component split is 20 + 39 + 4 + 4' }
+  - { pattern: '\b(53|49)\s+(typed\s+|Fluid\s+)?components\b', message: 'Desiderio has 66 components (19 atoms, 39 molecules, 4 layouts, 4 organisms)' }
+  # 62 was right until 12 October 2026, 67 until 19 December 2026; dated posts and film transcripts keep them.
+  - { pattern: '\b(62|63|67)\s+(typed\s+|Fluid\s+)*(Fluid\s+5\s+)?components\b', message: 'Desiderio has 66 components (19 atoms, 39 molecules, 4 layouts, 4 organisms)', sites: [desiderio, corporate-starter, element-library-de] }
+  - { pattern: '\b17\s*\+\s*(28|37|38)\s*\+\s*4\b', message: 'component split is 19 + 39 + 4 + 4' }
   - { pattern: '\b(28|37|38)\s+molecules\b', message: 'Desiderio has 39 molecules' }
   - { pattern: '\bPHPStan\s+(at\s+)?(level\s+max|max\s+level|its\s+strictest\s+level)\b', message: 'Desiderio and Astryx run PHPStan at level 8' }
   - { pattern: '\b(255|288|300)(th)?\s+([a-z-]+\s+)?(content\s+)?elements?\b', message: 'Desiderio has 244 content elements' }

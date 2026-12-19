@@ -32,6 +32,12 @@ errorHandling:
     errorCode: 404
     errorHandler: Page
     errorContentSource: 't3://page?uid=737'
+  -
+    errorCode: 403
+    errorHandler: PHP
+    errorPhpClassFQCN: TYPO3\CMS\Core\Error\PageErrorHandler\RedirectLoginErrorHandler
+    loginRedirectTarget: 't3://page?uid=10903'
+    loginRedirectParameter: return_url
 friendlycaptcha_js_path: '/_assets/vite/friendlycaptcha/1.1.1/site.compat.min.js'
 friendlycaptcha_secret_key: '%env(FRIENDLYCAPTCHA_API_KEY)%'
 friendlycaptcha_site_key: '%env(FRIENDLYCAPTCHA_SITE_KEY)%'

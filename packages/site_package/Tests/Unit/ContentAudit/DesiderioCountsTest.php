@@ -369,8 +369,8 @@ final class DesiderioCountsTest extends TestCase
         self::assertSame(2, substr_count($all, 'states 62 components'), $all);
 
         $right = self::mismatches('chart-pie/fixture.json', implode("\n", [
-            '"segments": "Atoms | 20\nMolecules | 39\nLayouts | 4\nOrganisms | 4",',
-            '"chart_data": "[{\"label\":\"Atoms\",\"value\":20},{\"label\":\"Molecules\",\"value\":39},{\"label\":\"Layouts\",\"value\":4},{\"label\":\"Organisms\",\"value\":4}]",',
+            '"segments": "Atoms | 19\nMolecules | 39\nLayouts | 4\nOrganisms | 4",',
+            '"chart_data": "[{\"label\":\"Atoms\",\"value\":19},{\"label\":\"Molecules\",\"value\":39},{\"label\":\"Layouts\",\"value\":4},{\"label\":\"Organisms\",\"value\":4}]",',
             '"segments": "Hero | 21\nNavigation | 24",',
         ]));
         self::assertSame([], $right, implode("\n", $right));

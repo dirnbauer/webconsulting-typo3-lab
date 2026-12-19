@@ -51,6 +51,7 @@ final class SeedDeveloperToolsCommand extends Command
     protected function configure(): void
     {
         $this->addOption('hosting', null, InputOption::VALUE_NONE, 'Publish only the hosting guide below /resources.')
+            ->addOption('architecture', null, InputOption::VALUE_NONE, 'Publish the shadcn/ui architecture comparison below /product.')
             ->addOption('practice', null, InputOption::VALUE_NONE, 'Add the practice guides and their links to /resources.')
             ->addOption('openings', null, InputOption::VALUE_NONE, 'Update the first block on the existing pricing, audience and resource pages.')
             ->addOption('diagram-cards', null, InputOption::VALUE_NONE, 'Add explanations to the existing AI diagrams.')
@@ -73,10 +74,11 @@ final class SeedDeveloperToolsCommand extends Command
         $diagrams = (bool)$input->getOption('diagram-cards');
         $practice = (bool)$input->getOption('practice');
         $hosting = (bool)$input->getOption('hosting');
+        $architecture = (bool)$input->getOption('architecture');
         $debugging = (bool)$input->getOption('debugging');
         $styleguide = (bool)$input->getOption('styleguide');
         $predictions = (bool)$input->getOption('predictions');
-        if ((int)$openings + (int)$diagrams + (int)$practice + (int)$hosting + (int)$debugging + (int)$predictions + (int)$styleguide > 1) {
+        if (count(array_filter([$openings, $diagrams, $practice, $hosting, $architecture, $debugging, $predictions, $styleguide])) > 1) {
             $io->error('Select one resource at a time.');
             return Command::INVALID;
         }
@@ -88,6 +90,7 @@ final class SeedDeveloperToolsCommand extends Command
         }
         $resource = $practice || $hosting || $debugging || $predictions || $styleguide;
         [$section, $slug] = match (true) {
+            $architecture => [DeveloperToolsPayload::architecture(), DeveloperToolsPayload::ARCHITECTURE_SLUG],
             $styleguide => [DeveloperToolsPayload::styleguide(), DeveloperToolsPayload::STYLEGUIDE_SLUG],
             $predictions => [DeveloperToolsPayload::predictions(), DeveloperToolsPayload::PREDICTIONS_SLUG],
             $debugging => [DeveloperToolsPayload::debugging(), DeveloperToolsPayload::DEBUGGING_SLUG],
@@ -104,7 +107,7 @@ final class SeedDeveloperToolsCommand extends Command
             return Command::FAILURE;
         }
         $root = $this->sites->getSiteByIdentifier('desiderio')->getRootPageId();
-        $anchor = $resource ? '/resources' : DeveloperToolsPayload::AFTER_SLUG;
+        $anchor = $architecture ? '/product' : ($resource ? '/resources' : DeveloperToolsPayload::AFTER_SLUG);
         $after = $this->pageUid($anchor, $root);
         if ($after === null) {
             $io->error(sprintf('No page %s below the Desiderio root; run desiderio:styleguide:seed first.', $anchor));
@@ -119,7 +122,7 @@ final class SeedDeveloperToolsCommand extends Command
                 'set' => ['CType' => 'sitepackage_xpost', 'sys_language_uid' => 0] + $example,
             ]]], $dryRun, $output, false);
         }
-        $payload = $section->payload($resource ? $after : $root, function (string $slug) use ($root): int {
+        $payload = $section->payload($resource || $architecture ? $after : $root, function (string $slug) use ($root): int {
             $parent = $root;
             $path = '';
             foreach (explode('/', trim($slug, '/')) as $part) {
@@ -146,7 +149,18 @@ final class SeedDeveloperToolsCommand extends Command
         $stale = $this->staleElements($section, $pages);
         $this->listStale($io, $stale, 'deleted');
         $this->deleteElements($stale);
-        $moves = $this->orderContent($section, $pages) + ($resource && !$practice ? 0 : $this->orderPages($section, $pages, $after, $root));
+        $moves = $this->orderContent($section, $pages);
+        if ($architecture) {
+            $technical = $this->pageUid('/technical-features', $after);
+            $siblings = $this->childPages($after);
+            $position = array_search($technical, $siblings, true);
+            if ($position !== false && ($siblings[$position + 1] ?? null) !== $pages['architecture']) {
+                $this->move('pages', $pages['architecture'], -$siblings[$position]);
+                $moves++;
+            }
+        } elseif (!$resource || $practice) {
+            $moves += $this->orderPages($section, $pages, $after, $root);
+        }
         $io->writeln(sprintf('Order: %d move(s).', $moves));
         $io->success(sprintf('Developer tools pages: %s', implode(',', $pages)));
 

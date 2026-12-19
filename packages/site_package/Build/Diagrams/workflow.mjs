@@ -8,14 +8,14 @@ const here = fileURLToPath(new URL('.', import.meta.url));
 const output = join(here, '../../Resources/Public/Diagrams');
 
 // Share the pinned CLI and translated viewer controls with the upgrade workflow.
-export function buildWorkflow(variant, describe) {
+export function buildWorkflow(variant, describe, { directory = output, languages = ['en', 'de', 'zh', 'hu'] } = {}) {
   const cli = execFileSync('python3', ['-B', '-c', 'from build import archify_cli; print(archify_cli())'], {
     cwd: join(here, 'Upgrade'), encoding: 'utf8',
   }).trim();
   const work = process.env.ARCHIFY_WORK ?? 'var/.archify';
   mkdirSync(work, { recursive: true });
   const dir = mkdtempSync(join(work, `workflow-typo3-${variant}-`));
-  for (const [index, language] of ['en', 'de', 'zh', 'hu'].entries()) {
+  for (const [index, language] of languages.entries()) {
     const { title, ...workflow } = describe((...values) => values[index]);
     const { locale, translations } = JSON.parse(readFileSync(join(here, 'Upgrade', language + '.json'))).meta;
     const name = `typo3-${variant}-${language}.html`;
@@ -44,6 +44,6 @@ export function buildWorkflow(variant, describe) {
   </style></head>`)
       .replace('data-layout-contract="readable-v2" role="img"', 'data-layout-contract="readable-v2" role="group"');
     if (!html.includes('data-layout-contract="readable-v2" role="group"')) throw new Error('Unexpected workflow SVG');
-    writeFileSync(join(output, name), html.replace(/[ \t]+$/gm, ''));
+    writeFileSync(join(directory, name), html.replace(/[ \t]+$/gm, ''));
   }
 }

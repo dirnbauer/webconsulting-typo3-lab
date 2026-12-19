@@ -1,0 +1,13 @@
+<html
+    xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers"
+    xmlns:d="http://typo3.org/ns/Webconsulting/Desiderio/Components/ComponentCollection"
+    data-namespace-typo3-fluid="true"
+>
+<f:argument name="message" type="string" />
+<f:argument name="type" type="string" optional="{true}" default="info" />
+
+<f:variable name="isError" value="{f:if(condition: '{type} == \'danger\' || {type} == \'error\'', then: 1, else: 0)}" />
+<d:molecule.alert variant="{f:if(condition: isError, then: 'destructive', else: 'default')}" role="{f:if(condition: isError, then: 'alert', else: 'status')}">
+    <d:molecule.alertDescription>{message}</d:molecule.alertDescription>
+</d:molecule.alert>
+</html>

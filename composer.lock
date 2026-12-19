@@ -13133,16 +13133,16 @@
         },
         {
             "name": "webconsulting/desiderio",
-            "version": "v4.43.3",
+            "version": "v4.44.1",
             "source": {
                 "type": "git",
                 "url": "https://github.com/dirnbauer/desiderio.git",
-                "reference": "4ef91c9139a956e0fb2ad662db5da329bad2a52b"
+                "reference": "faef5769110278f7324b847a4fcfdbac6dacb183"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/dirnbauer/desiderio/zipball/4ef91c9139a956e0fb2ad662db5da329bad2a52b",
-                "reference": "4ef91c9139a956e0fb2ad662db5da329bad2a52b",
+                "url": "https://api.github.com/repos/dirnbauer/desiderio/zipball/faef5769110278f7324b847a4fcfdbac6dacb183",
+                "reference": "faef5769110278f7324b847a4fcfdbac6dacb183",
                 "shasum": ""
             },
             "require": {
@@ -13170,6 +13170,7 @@
                 "saschaegerer/phpstan-typo3": "^3.1",
                 "ssch/typo3-rector": "^3.16",
                 "t3g/blog": "^14.0.1",
+                "typo3/cms-felogin": "^14.3.6",
                 "typo3/coding-standards": "^0.9",
                 "typo3/testing-framework": "^9.7"
             },
@@ -13179,13 +13180,14 @@
                 "in2code/powermail": "Optional. Drives the shadcn-styled Powermail templates and demo form seeder. Thank you, in2code.",
                 "netresearch/nr-llm": "Optional. Netresearch's AI foundation for TYPO3 — the shared LLM provider layer behind the agentic features shown in the styleguide, alongside nr-mcp-agent, nr-vault and t3-cowriter. Thank you, Netresearch DTT GmbH.",
                 "studiomitte/friendlycaptcha": "Optional. Protects the bundled TYPO3 Form Framework and Powermail lab forms with Friendly Captcha. For TYPO3 14 install the fork: add the VCS repository https://github.com/dirnbauer/friendlycaptcha-typo3 and require studiomitte/friendlycaptcha:~2.3.0.1 (upstream 2.3.0 plus the Powermail 14 validator fix). Without it the captcha element renders an inert placeholder and validation passes. Thank you, Studio Mitte.",
-                "t3g/blog": "Optional. Drives the shadcn-styled t3g/blog overrides shipped under webconsulting/desiderio-blog. Thank you, TYPO3 GmbH."
+                "t3g/blog": "Optional. Drives the shadcn-styled t3g/blog overrides shipped under webconsulting/desiderio-blog. Thank you, TYPO3 GmbH.",
+                "typo3/cms-felogin": "Optional. Drives the login area: sign-in form, password recovery and protected member pages."
             },
             "type": "typo3-cms-extension",
             "extra": {
                 "typo3/cms": {
                     "extension-key": "desiderio",
-                    "version": "4.43.3",
+                    "version": "4.44.1",
                     "Package": {
                         "providesPackages": []
                     }
@@ -13236,7 +13238,7 @@
                 }
             ],
             "description": "Desiderio — shadcn/ui-inspired Fluid 5 component library, 244 Desiderio Content Blocks, and theme layer for TYPO3 14",
-            "time": "2026-12-19T17:02:12+00:00"
+            "time": "2026-12-19T20:01:46+00:00"
         },
         {
             "name": "webconsulting/docx-editor",

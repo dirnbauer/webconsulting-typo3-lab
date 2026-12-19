@@ -1,0 +1,25 @@
+<html
+    xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers"
+    xmlns:d="http://typo3.org/ns/Webconsulting/Desiderio/Components/ComponentCollection"
+    data-namespace-typo3-fluid="true"
+>
+<f:argument name="id" type="string" />
+<f:argument name="name" type="string" />
+<f:argument name="label" type="string" />
+<f:argument name="type" type="string" optional="{true}" default="text" />
+<f:argument name="value" type="string" optional="{true}" default="" />
+<f:argument name="placeholder" type="string" optional="{true}" default="" />
+<f:argument name="required" type="bool" optional="{true}" default="{false}" />
+<f:argument name="class" type="string" optional="{true}" default="" />
+<f:argument name="attributes" type="array" optional="{true}" default="{}" />
+<f:argument name="hint" type="string" optional="{true}" default="" />
+
+<f:if condition="{hint}">
+    <f:variable name="attributes" value="{f:merge(array: attributes, with: {aria-describedby: '{id}-hint'})}" />
+</f:if>
+<d:molecule.field role="">
+    <d:molecule.fieldLabel for="{id}">{label}</d:molecule.fieldLabel>
+    <d:atom.input id="{id}" name="{name}" type="{type}" value="{value}" placeholder="{placeholder}" required="{required}" class="{class}" attributes="{attributes}" />
+    <f:if condition="{hint}"><p id="{id}-hint" class="text-sm text-muted-foreground" data-slot="field-description">{hint}</p></f:if>
+</d:molecule.field>
+</html>
