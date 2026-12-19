@@ -175,7 +175,7 @@ final class CiDropPrivatePackagesTest extends TestCase
     {
         $json = json_decode(self::read(self::FIXTURES . '/input/composer.json'), true, 512, JSON_THROW_ON_ERROR);
         self::assertIsArray($json);
-        $json['repositories'][0]['only'][] = 'in2code/femanager';
+        $json['repositories'][0]['only'][] = 'in2code/luxletter';
 
         $this->expectExceptionCode(1790200005);
         CiDropPrivatePackages::drop(

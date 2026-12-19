@@ -37,6 +37,7 @@ final class StarterPackageBuilder
     public const EXCLUDED_PACKAGES = [
         'in2code/powermail',
         'in2code/powermail_cond',
+        'in2code/femanager',
         'webconsulting/powermail-studio',
         'webconsulting/site-package',
         'webconsulting/t3ops-monitoring',
