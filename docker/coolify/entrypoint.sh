@@ -86,6 +86,8 @@ install -d -o www-data -g www-data -m 0700 /tmp/opcache
 # made the log useless to read and slow to search. Roll anything oversized at
 # start, keeping one previous generation, which bounds growth without a cron
 # daemon. Nothing is serving yet, so no writer holds these open.
+# Rolling releases (LAB_WEB_REVISION) share var/log with the web still serving
+# and skip this; there the host rotates (docker/rolling/typo3-lab-logs.logrotate).
 for log in /var/www/html/var/log/*.log; do
     [ -z "${LAB_WEB_REVISION:-}" ] || break
     [ -f "$log" ] || continue

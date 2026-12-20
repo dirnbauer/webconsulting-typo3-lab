@@ -1,0 +1,12 @@
+# TYPO3's FileWriter appends forever. Rolling releases share var/log with the
+# web that is still serving, so the container cannot rotate at start: the host
+# does it daily. copytruncate keeps the open file handles of PHP valid.
+/var/lib/docker/volumes/kj8tirxaijsk4cmzevgaphvr_typo3-runtime/_data/log/*.log {
+    su root root
+    daily
+    size 50M
+    rotate 2
+    compress
+    missingok
+    copytruncate
+}

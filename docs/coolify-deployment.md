@@ -474,6 +474,21 @@ On start the container also rotates any log in `var/log` over 50 MB
 FileWriter appends forever and nothing else rotates it, so the main log had
 reached 239 MB — large enough to be slow to search and unpleasant to read.
 
+Rolling releases skip that step, because the previous web still writes to the
+shared `var/log`. The host rotates there instead: once a day, every log over
+50 MB, two compressed generations. Install or update the rule with
+
+```bash
+install -m 644 docker/rolling/typo3-lab-logs.logrotate /etc/logrotate.d/typo3-lab-logs
+logrotate -d /etc/logrotate.d/typo3-lab-logs
+```
+
+Between 15 and 20 December 2026 nothing rotated, and the deprecation log grew to
+18 GB: EXT:solr triggers one notice per facet option and crawlers follow every
+facet link. That filled the disk on 18 December and stopped a release on
+19 December. Production therefore no longer writes the deprecation log
+(`config/system/additional.coolify.php`); DDEV still does.
+
 On start the container clears `var/cache/code` and runs `extension:setup`. Both
 exist because `var/` is a persistent volume: a new image otherwise inherits the
 compiled dependency-injection container from the old one, and new code arrives

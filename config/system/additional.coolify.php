@@ -109,6 +109,21 @@ if (getenv('IS_DDEV_PROJECT') !== 'true') {
                 'processor_enabled' => true,
                 'processor_path' => '/usr/bin/',
             ],
+            // One deprecation line per Solr facet option filled the disk: 18 GB in
+            // five days. Deprecations are read on DDEV, never here.
+            'LOG' => [
+                'TYPO3' => [
+                    'CMS' => [
+                        'deprecations' => [
+                            'writerConfiguration' => [
+                                'notice' => [
+                                    \TYPO3\CMS\Core\Log\Writer\FileWriter::class => ['disabled' => true],
+                                ],
+                            ],
+                        ],
+                    ],
+                ],
+            ],
             'MAIL' => $mail,
             'SYS' => [
                 'devIPmask' => '',
