@@ -33,8 +33,8 @@ final readonly class ResearchPortal implements MiddlewareInterface
             $documents = [];
             if (mb_strlen($query) >= 3) {
                 try {
-                    $matches = $this->search->find(['p' => '1', 'size' => '10'] + $filters);
-                    foreach (array_slice($matches['items'], 0, 5) as $item) {
+                    $matches = $this->search->find($filters, suggest: true);
+                    foreach ($matches['items'] as $item) {
                         $documents[] = [
                             'title' => $item['title'] . ($item['domain'] ? ' · Extern · ' . $item['domain'] : ''),
                             'link' => $item['origin'] ?: $item['detailUrl'],

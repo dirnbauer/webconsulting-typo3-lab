@@ -65,7 +65,7 @@ final readonly class Search
                 'id' => $id, 'variantId' => $id, 'appKey' => 'EXT:solr', 'uid' => $uid, 'pid' => $row['pid'], 'type' => Catalog::ENTRY,
                 'siteHash' => $hash, 'site' => 'desiderio', 'access' => ['r:0'], 'title' => $row['title'],
                 'heading_stringM' => Directory::terms($row['title']),
-                'lookup_stringM' => Directory::terms(implode(' ', [$row['summary'], $row['details'], $row['question'], $row['impact'], $topic['title'], $topic['keywords'], $row['organization'], $row['origin']])),
+                'lookup_stringM' => Directory::terms(implode(' ', [$row['summary'], $row['details'], $row['question'] ?? '', $row['impact'] ?? '', $topic['title'], $topic['keywords'], $row['organization'], $row['origin']])),
                 'kind_stringS' => $row['kind'], 'topic_stringS' => (string)$row['topic'],
                 'published_stringS' => $row['publication_date'], 'pick_stringS' => $row['priority'] ? sprintf('%03d', $row['priority']) : 'zzz',
                 'revision_stringS' => $version,
@@ -115,7 +115,7 @@ final readonly class Search
         };
         $entry['organization'] = $this->catalog->records(Catalog::INSTITUTION)[$entry['institution']]['title'] ?? '';
         $entry['date'] = implode('.', array_reverse(explode('-', $entry['publication_date'])));
-        $entry['chart'] = Comparison::parse((string)$entry['comparison']);
+        $entry['chart'] = Comparison::parse((string)($entry['comparison'] ?? ''));
         return $entry;
     }
 
@@ -123,7 +123,7 @@ final readonly class Search
      * @param array<string, mixed> $input
      * @return array<string, mixed>
      */
-    public function find(array $input, int $exclude = 0): array
+    public function find(array $input, int $exclude = 0, bool $suggest = false): array
     {
         $topics = $this->catalog->records(Catalog::TOPIC);
         $get = static fn(string $key): string => is_string($input[$key] ?? null) ? trim($input[$key]) : '';
@@ -149,15 +149,17 @@ final readonly class Search
             $size = self::SIZES[0];
         }
         $sort = isset(self::SORTS[$get('sort')]) ? $get('sort') : 'relevance';
-        if ($get('view') === 'all' && !$kind && !$topic && $q === '' && !$from && !$to && $sort === 'relevance') {
+        $unfiltered = !$kind && !$topic && $q === '' && !$from && !$to;
+        if ($get('view') === 'all' && $unfiltered && $sort === 'relevance') {
             $sort = 'recent';
         }
-        $picks = $sort === 'relevance' && !$kind && !$topic && $q === '' && !$from && !$to && $get('view') !== 'all';
-        $page = max(1, min(1000, (int)$get('p')));
+        $picks = $sort === 'relevance' && $unfiltered;
+        $page = $exclude || $suggest ? 1 : max(1, min(1000, (int)$get('p')));
+        $limit = $exclude ? 2 : ($suggest ? 5 : $size);
         [$connection, $hash] = $this->connection();
         $client = $connection->getReadService()->getClient();
         $select = $client->createSelect();
-        $select->setFields(['uid'])->setStart(($page - 1) * $size)->setRows($exclude ? 2 : $size);
+        $select->setFields(['uid'])->setStart(($page - 1) * $size)->setRows($limit);
         if ($exclude) {
             $select->createFilterQuery('other')->setQuery('-uid:' . $exclude);
         }
@@ -181,7 +183,7 @@ final readonly class Search
             if ($values) {
                 $select->createFilterQuery($field)->setQuery($field . '_stringS:(' . implode(' OR ', $values) . ')')->addTag($field);
             }
-            if (!$exclude) {
+            if (!$exclude && !$suggest) {
                 $select->getFacetSet()->createFacetField($field)->setField($field . '_stringS')
                     ->setExcludes([$field])->setSort('count')->setLimit(-1);
             }
@@ -196,20 +198,17 @@ final readonly class Search
         if ($page > max(1, $pages)) {
             return $this->find(['p' => '1'] + $input);
         }
-        $facets = [];
-        foreach (['kind' => Catalog::TYPES, 'topic' => array_column($topics, 'title', 'uid')] as $field => $labels) {
-            $facet = $result->getFacetSet()?->getFacet($field);
-            $counts = $facet instanceof \Solarium\Component\Result\Facet\Field ? $facet->getValues() : [];
-            foreach ($labels as $key => $label) {
-                $facets[$field][] = [
-                    'value' => $key, 'label' => $label, 'count' => (int)($counts[$key] ?? 0),
-                    'icon' => $topics[$key]['icon'] ?? '', 'checked' => in_array($key, $selected[$field], true),
-                ];
-            }
-            if (isset($facets[$field])) {
-                usort($facets[$field], static fn($a, $b) => $b['count'] <=> $a['count'] ?: strcasecmp($a['label'], $b['label']));
-            }
+        $params = array_filter(compact('q', 'from', 'to', 'kind', 'topic'), static fn($v) => $v !== '' && $v !== []);
+        if (!$picks) {
+            $params['view'] = 'all';
         }
+        if ($size !== self::SIZES[0]) {
+            $params['size'] = $size;
+        }
+        if ($sort !== 'relevance') {
+            $params['sort'] = $sort;
+        }
+        $context = $exclude ? [] : ($page > 1 ? ['p' => $page] + $params : $params);
         $items = $links = [];
         $institutions = $this->catalog->records(Catalog::INSTITUTION);
         $ids = array_map(static fn($doc) => (int)$doc->getFields()['uid'], $result->getDocuments());
@@ -226,46 +225,30 @@ final readonly class Search
             if (!$item['domain']) {
                 $item['origin'] = '';
             }
-            $item['detailUrl'] = '?r[id]=' . $uid;
+            $item['detailUrl'] = '?' . http_build_query(['r' => ['id' => $uid] + $context]);
             $items[] = $item;
         }
-        // A detail recommendation needs only two matching records, no navigation.
-        if ($exclude) {
+        if ($exclude || $suggest) {
             return ['items' => $items];
         }
-        $params = array_filter(compact('q', 'from', 'to', 'kind', 'topic'), static fn($v) => $v !== '' && $v !== []);
-        if (!$picks) {
-            $params['view'] = 'all';
-        }
-        if ($size !== self::SIZES[0]) {
-            $params['size'] = $size;
-        }
-        if ($sort !== 'relevance') {
-            $params['sort'] = $sort;
-        }
-        $context = $page > 1 ? ['p' => $page] + $params : $params;
-        foreach ($items as $index => $item) {
-            $items[$index]['detailUrl'] = '?' . http_build_query(['r' => ['id' => $item['uid']] + $context]);
-        }
-        $active = [];
-        foreach ($facets as $field => $options) {
-            foreach ($options as $option) {
-                if ($option['checked']) {
-                    $remaining = $params;
-                    $remaining[$field] = array_values(array_diff($params[$field] ?? [], [$option['value']]));
-                    $active[] = ['label' => $option['label'], 'href' => self::url($remaining)];
-                }
+        $facets = [];
+        foreach (['kind' => Catalog::TYPES, 'topic' => array_column($topics, 'title', 'uid')] as $field => $labels) {
+            $facet = $result->getFacetSet()?->getFacet($field);
+            $counts = $facet instanceof \Solarium\Component\Result\Facet\Field ? $facet->getValues() : [];
+            foreach ($labels as $key => $label) {
+                $facets[$field][] = [
+                    'value' => $key, 'label' => $label, 'count' => (int)($counts[$key] ?? 0),
+                    'icon' => $topics[$key]['icon'] ?? '', 'checked' => in_array($key, $selected[$field], true),
+                ];
+            }
+            if (isset($facets[$field])) {
+                usort($facets[$field], static fn($a, $b) => $b['count'] <=> $a['count'] ?: strcasecmp($a['label'], $b['label']));
             }
         }
-        foreach (['q' => 'Suche', 'from' => 'Von', 'to' => 'Bis'] as $field => $label) {
-            if (isset($params[$field])) {
-                $value = $field === 'q' ? $q : implode('.', array_reverse(explode('-', $params[$field])));
-                $active[] = ['label' => $label . ' · ' . $value, 'href' => self::url(array_diff_key($params, [$field => true]))];
-            }
-        }
+        $active = self::activeFilters($params, $facets);
         $sorts = $sizes = [];
         $choices = self::SORTS;
-        if (!$kind && !$topic && $q === '' && !$from && !$to) {
+        if ($unfiltered) {
             $choices['relevance'] = 'Top Picks zuerst';
         }
         foreach ($choices as $key => $label) {
@@ -280,9 +263,35 @@ final readonly class Search
         }
         $related = $items[0]['topic'] ?? ($topic[0] ?? 0);
         $sortLabel = $choices[$sort];
-        $suggest = '?' . http_build_query(['r' => ['suggest' => 1] + array_diff_key($params, ['q' => true])]);
-        return compact('q', 'from', 'to', 'page', 'pages', 'total', 'links', 'items', 'picks', 'facets', 'related',
-            'active', 'size', 'sizes', 'sort', 'sortLabel', 'sorts', 'suggest');
+        $suggestUrl = '?' . http_build_query(['r' => ['suggest' => 1] + array_diff_key($params, ['q' => true])]);
+        return ['suggest' => $suggestUrl] + compact('q', 'from', 'to', 'page', 'pages', 'total', 'links', 'items', 'picks', 'facets', 'related',
+            'active', 'size', 'sizes', 'sort', 'sortLabel', 'sorts');
+    }
+
+    /**
+     * @param array<string, mixed> $params
+     * @param array<string, list<array<string, mixed>>> $facets
+     * @return list<array{label: string, href: string}>
+     */
+    private static function activeFilters(array $params, array $facets): array
+    {
+        $active = [];
+        foreach ($facets as $field => $options) {
+            foreach ($options as $option) {
+                if ($option['checked']) {
+                    $remaining = $params;
+                    $remaining[$field] = array_values(array_diff($params[$field] ?? [], [$option['value']]));
+                    $active[] = ['label' => $option['label'], 'href' => self::url($remaining)];
+                }
+            }
+        }
+        foreach (['q' => 'Suche', 'from' => 'Von', 'to' => 'Bis'] as $field => $label) {
+            if (isset($params[$field])) {
+                $value = $field === 'q' ? $params[$field] : implode('.', array_reverse(explode('-', $params[$field])));
+                $active[] = ['label' => $label . ' · ' . $value, 'href' => self::url(array_diff_key($params, [$field => true]))];
+            }
+        }
+        return $active;
     }
 
     /** @param array<string, mixed> $filters */

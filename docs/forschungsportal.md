@@ -15,13 +15,28 @@ Unter **Inhalt → Forschungsportal** können Administratoren im Live-Arbeitsber
 
 Titel und Leadtext des Portals lassen sich am Inhaltselement bearbeiten. Bei den Treffern führt der Titel direkt zur hinterlegten HTTPS-Adresse. „Extern“ und der Hostname kennzeichnen das Ziel vor dem Klick. Bei einem DOI steht dort der Dienst doi.org, der zur jeweiligen Veröffentlichung weiterleitet. Ohne gültigen externen Link zeigt das Portal eine eigene Seite mit Titel, Leadtext, Datum, Thema und dem optionalen ausführlichen Text. Ausgeblendete, gelöschte oder externe Einträge erhalten keine interne Detailansicht.
 
+### Interne Beiträge
+
+Die Redaktion kann die Forschungsfrage, die Methode und den praktischen Nutzen getrennt pflegen. Die sechs Symbole der Startthemen haben je eine Themenillustration. Solr findet zwei weitere Beiträge desselben Themas. Der Rücklink am Seitenanfang erhält Filter, Suchtext, Sortierung und Seite der vorigen Suche.
+
+Das optionale Feld **Datenvergleich** enthält in der ersten Zeile die Messgröße mit Einheit und die Bezeichnungen der Spalten. Je Vergleichsgruppe folgt eine Zeile mit gleich vielen Spalten. Verwenden Sie nichtnegative Zahlen mit Punkt oder Komma als Dezimalzeichen.
+
+```text
+Oberflächentemperatur in °C | 9 Uhr | 12 Uhr | 15 Uhr
+Unter dem Baum | 21 | 26 | 28
+Unter dem Sonnensegel | 22 | 30 | 34
+Offener Asphalt | 24 | 45 | 49
+```
+
+Der Vergleich verwendet für alle Spalten dieselbe Skala ab null. Alle Werte sind zusätzlich als Tabelle verfügbar. Unvollständige oder ungültige Tabellen werden ausgeblendet. Die Daten im Beispiel sind frei erfunden.
+
 ## Konzept und Bestand
 
 Das [Referenzportal](https://www.ages.at/forschung/forschungsportal) trennt Projekte und Publikationen und filtert unter anderem nach Themenbereich, Forschungsfrage, Start- bzw. Erscheinungsdatum und Förderung. Im Lab beginnt der Einstieg mit dem Nutzen der Forschung und der redaktionellen Auswahl. Sechs konkrete Themen verbinden mehrere Fachrichtungen. Ihre deutschen Namen sind redaktionell gewählte Bezeichnungen. Die zugeordneten OpenAlex-IDs verweisen auf fachlich verwandte Themen.
 
 Die Startdaten umfassen 60 Förderprojekte und 180 Zeitschriftenbeiträge von Crossref sowie 60 eigenständig formulierte Beispiele. Die Abfragen für die sechs Bereiche verwendeten „urban heat“, „drinking water“, „pollinators“, „food waste“, „soil carbon“ und „air pollution“. Der Stand vom 20.12.2026 liegt als reproduzierbarer Auszug in [crossref.json](../packages/site_package/Resources/Private/Data/Research/crossref.json). Jede Zeile enthält Themenindex, Projektkennzeichen, ISO-Datum, Originaltitel und DOI. Die [Beispiele](../packages/site_package/Resources/Private/Data/Research/examples.yaml) enthalten keine übernommenen AGES-Texte. Die deutschen [Leadtexte](../packages/site_package/Resources/Private/Data/Research/leads.json) für externe Einträge beziehen sich auf die Originaltitel. Die [internen Beiträge](../packages/site_package/Resources/Private/Data/Research/stories.json) haben zusätzlich einen ausführlicheren Text. Externe Titel sind als Quellen verlinkt. Aus ihrer Aufnahme lässt sich keine Beteiligung der Portalbetreiber ableiten.
 
-Die Suche verwendet EXT:solr und Solarium im deutschen Core mit eigener Kennung. Suchwörter werden kombiniert, Titel stärker gewichtet. Die Auswahl innerhalb einer Facette ist eine ODER-Verknüpfung, zwischen Facetten gilt UND. Die Trefferzahlen jeder Facette berücksichtigen die anderen Filter. Beide Datumsgrenzen sind eingeschlossen. Das Formular und die Seitennavigation funktionieren ohne JavaScript.
+Der Content Block verwendet EXT:solr und Solarium im deutschen Core mit eigener Kennung. Er nutzt die Desiderio-Komponenten für Vorschläge, Facetten, Hervorhebungen, Trefferkarten und Navigation. Die Abfrage ist auf Forschungsdaten beschränkt. Ab drei Zeichen erscheinen bis zu fünf Vorschläge. Die Trefferliste zeigt wahlweise 10, 20 oder 50 Einträge je Seite. Suchwörter werden kombiniert, Titel stärker gewichtet. Die Auswahl innerhalb einer Facette ist eine ODER-Verknüpfung, zwischen Facetten gilt UND. Die Trefferzahlen jeder Facette berücksichtigen die anderen Filter. Beide Datumsgrenzen sind eingeschlossen. Das Formular und die Seitennavigation funktionieren ohne JavaScript.
 
 ## Quellen und Nutzungsgrenzen
 

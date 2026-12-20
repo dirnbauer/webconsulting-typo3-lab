@@ -13,6 +13,9 @@
 .research header p:last-child { font-size: 1.125rem; max-width: 62ch; }
 .research h2:not(.sr-only) { font-size: clamp(1.5rem,3vw,2.1rem); font-weight: 600; margin-bottom: .6rem; line-height: 1.25; }
 .research form { margin-top: 2rem; }
+.research form#treffer { scroll-margin-block-start: 1rem; }
+.research #treffer:focus-visible { outline: none; }
+.research #treffer:focus-visible .d-solr-command__bar { outline: 2px solid currentColor; outline-offset: 3px; }
 .research form .d-solr-command__bar { border-color: var(--line); }
 .research form .d-solr-command__input { font-size: 1rem; border: 0; padding: 0; width: auto; }
 .research form .d-solr-command__input::placeholder { color: color-mix(in srgb,var(--foreground) 75%,var(--background)); }
@@ -39,7 +42,7 @@
 .research .d-solr-results-list { gap: 1rem; }
 .research .research-cards { margin-block: 0; }
 .research .research-cards li { min-width: 0; }
-.research .results-highlight { color: var(--foreground); background: color-mix(in srgb, var(--foreground) 12%, var(--background)); font-weight: 700; }
+.research .results-highlight { padding: 0; border-radius: 0; color: var(--foreground); background: color-mix(in srgb, var(--foreground) 12%, var(--background)); font-weight: 700; }
 @media (max-width: 44rem) {
     .research .research-actions { gap: .5rem; }
     .research .research-actions details:first-child .d-menu-popover { left: 0; right: auto; }
