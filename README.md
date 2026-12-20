@@ -9,6 +9,12 @@ content editing, search, forms, APIs and governed agent workflows.
 [Poppy + Pi Durable](docs/poppy.md) ·
 [GitHub](https://github.com/dirnbauer/webconsulting-typo3-lab)
 
+> **Building a new TYPO3 extension?** Reuse Desiderio’s ten Fluid components
+> for lists, detail pages and search. Extbase records and Solr results share
+> the same cards, icons and pagination.
+> [Explore the design concept](docs/plans/2026-12-20-record-views-one-design.md)
+> or [start with the Fluid example](https://github.com/dirnbauer/desiderio/blob/main/Documentation/Developer/RecordViews.rst).
+
 ## Install your own copy (DDEV installer)
 
 Run the complete lab on your computer, with every page, element and film, in
