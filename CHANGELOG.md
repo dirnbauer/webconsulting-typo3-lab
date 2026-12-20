@@ -4,6 +4,11 @@ All notable changes to Webconsulting TYPO3 Lab are documented in this file.
 
 ## Unreleased
 
+### Skillflow 1.10.11 — 2026-12-20
+
+- On skill pages, checkboxes replace bullets and align with the first line
+  of each task. Wrapped text stays aligned on narrow screens.
+
 ### Conference calendar — 2026-12-20
 
 - Desiderio 4.45.6 keeps the month grid visible on phones and lists each
