@@ -32,5 +32,12 @@ import innestoDemo from './innesto-demo.mjs';
 import technicalFeatures from './technical-features.mjs';
 // The European Civilization Atlas on /software/civilization-atlas (2026-12-19)
 import civilizationAtlas from './civilization-atlas.mjs';
+// The extension topics below /features (2026-12-20)
+import events from './events.mjs';
+import glossary from './glossary.mjs';
+import addresses from './addresses.mjs';
+import jobs from './jobs.mjs';
+import downloads from './downloads.mjs';
+import members from './members.mjs';
 
-export const remakes = { ...labOverview, ...ai, ...agenticSkills, ...redaktion, ...accessibility, ...contentModelling, ...designSystem, ...editorExperience, ...searchSeoAgents, ...securityOperations, ...codeMigration, ...v14Development, ...testingQuality, ...releaseOpenSource, ...upgradePlanning, ...provenSiteUpgrade, ...developerTools, ...localModels, ...hardware, ...inklingSmall, ...openideaT3Idea, ...t3Code, ...qwen4, ...innestoDemo, ...technicalFeatures, ...civilizationAtlas, ...approved };
+export const remakes = { ...labOverview, ...ai, ...agenticSkills, ...redaktion, ...accessibility, ...contentModelling, ...designSystem, ...editorExperience, ...searchSeoAgents, ...securityOperations, ...codeMigration, ...v14Development, ...testingQuality, ...releaseOpenSource, ...upgradePlanning, ...provenSiteUpgrade, ...developerTools, ...localModels, ...hardware, ...inklingSmall, ...openideaT3Idea, ...t3Code, ...qwen4, ...innestoDemo, ...technicalFeatures, ...civilizationAtlas, ...events, ...glossary, ...addresses, ...jobs, ...downloads, ...members, ...approved };

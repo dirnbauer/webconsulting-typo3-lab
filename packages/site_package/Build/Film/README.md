@@ -350,6 +350,16 @@ Run the full localization pass after any individual re-render. A partial pass wi
 by id, then translate the affected pages and flush page caches. The home film replaces the
 previous showcase video on the lab root. The old records remain hidden for rollback.
 
+### Films of the extension topics
+
+Events, glossary, addresses, jobs, downloads and members below `/features` have a hub film each
+(`films/remake/<topic>.mjs`, pictures from `footage/<topic>/capture.mjs`). `region()` in
+`footage/_tools/hub-capture.mjs` shoots a part of a page in the shape of the answer band and prints its
+`textPx` and highlight rectangle, so the specification needs no crop. The downloads and members captures
+register invented accounts on the demo page (`footage/_tools/demo-member.mjs`) and delete them in their
+profile. Run `ddev typo3 sitepackage:purge-demo-members` afterwards; it removes the deleted rows. The form
+accepts ten registrations per hour, and the members capture refuses a form that shows a newsletter field.
+
 ### Film posters
 
 Run `node posters.mjs` to refresh the library, the portrait talk, the templates overview and the six recorded walkthroughs. For one cover use `--film=innesto` or `--film=tour-winter-tree`. Each entry in `lib/poster-topics.mjs` supplies the short topic, the Lucide glyph and an optional shorter title. The artwork uses the local webconsulting wordmark, Hanken Grotesk and the icon font shipped by Desiderio. It reserves the centre for the player button and fits titles before writing any images.

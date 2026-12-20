@@ -90,6 +90,10 @@ ddev exec "${reseed[@]}" vendor/bin/typo3 sitepackage:classic-text:convert --no-
 echo "==> Developer tools section"
 ddev exec "${reseed[@]}" vendor/bin/typo3 sitepackage:seed-developer-tools --no-interaction
 ddev exec "${reseed[@]}" vendor/bin/typo3 sitepackage:seed-developer-tools --practice --no-interaction
+# The pages of the extension topics below /features: six of them have a film,
+# so they must exist before the films are placed.
+echo "==> Pages of the extension topics (events, glossary, jobs, members, downloads, addresses)"
+ddev exec "${reseed[@]}" vendor/bin/typo3 sitepackage:seed-developer-tools --feature=all --no-interaction
 # The styleguide seed deletes every Desiderio element on its pages, the
 # overview films and their transcripts too.
 echo "==> Putting the overview films back on their pages"
@@ -100,10 +104,9 @@ echo "==> Powermail Studio, hosting guide and lab highlights"
 ddev exec "${reseed[@]}" vendor/bin/typo3 sitepackage:seed-powermail-studio --no-interaction
 ddev exec "${reseed[@]}" vendor/bin/typo3 sitepackage:seed-developer-tools --hosting --no-interaction
 ddev exec "${reseed[@]}" vendor/bin/typo3 sitepackage:seed-developer-tools --architecture --no-interaction
-# Extension topics below /features: pages, then the events, whose content
-# elements the translation step translates with the pages.
-echo "==> Extension topics (events, glossary, jobs, members, downloads, addresses)"
-ddev exec "${reseed[@]}" vendor/bin/typo3 sitepackage:seed-developer-tools --feature=all --no-interaction
+# Events of the extension topics: the translation step translates their
+# content elements with the pages.
+echo "==> Events of the extension topics"
 ddev exec "${reseed[@]}" vendor/bin/typo3 sitepackage:seed-events --no-interaction
 ddev exec "${reseed[@]}" vendor/bin/typo3 sitepackage:apply-lab-highlights --no-interaction
 # The seeders above create the site in English. Its German, Chinese and

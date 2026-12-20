@@ -1,0 +1,102 @@
+{
+  "id": "downloads",
+  "page": 10994,
+  "slug": "/features/downloads",
+  "placements": [
+    {
+      "slug": "/features/downloads"
+    }
+  ],
+  "title": "Protected downloads: overview film",
+  "header": "Protected downloads",
+  "description": "<p>Compare a public file with files for members and see what happens when somebody passes on a link.</p><p>The refused link in the film is real: one demo account copied it, another one opened it.</p>",
+  "mp4": "downloads-b86200d3.mp4",
+  "poster": "downloads-poster-e116d0f3.webp",
+  "vtt": "downloads-e116d0f3.en.vtt",
+  "duration": 49.563,
+  "width": 1920,
+  "height": 1080,
+  "fps": 30,
+  "sound": true,
+  "alt": "Overview film, 50 seconds: Protected downloads. For websites that offer files to members or customers. Narrated, with selectable captions.",
+  "transcript": [
+    {
+      "at": "0:00",
+      "text": "A login protects a page, but not the files on it. Whoever knows the address of a file can open it."
+    },
+    {
+      "at": "0:06",
+      "text": "For a public file, that is fine. The link works without a login and does not expire."
+    },
+    {
+      "at": "0:12",
+      "text": "The files for members lie outside the web directory. The web server has no address for them."
+    },
+    {
+      "at": "0:18",
+      "text": "Secure Downloads checks a signed link instead. It carries the file, the member and the expiry time."
+    },
+    {
+      "at": "0:25",
+      "text": "If another member opens a copied link, access is denied. A visitor without a login is sent to the login page."
+    },
+    {
+      "at": "0:33",
+      "text": "Editors decide who sees a list. On this page, a second list appears only for the project team."
+    },
+    {
+      "at": "0:40",
+      "text": "A copied link also stops working after a while. On the sample page, that takes about a day."
+    },
+    {
+      "at": "0:46",
+      "text": "Open both pages and compare the links."
+    }
+  ],
+  "captions": {
+    "language": "en",
+    "label": "English",
+    "burnedIn": false,
+    "cueLines": [
+      0,
+      0,
+      1,
+      1,
+      2,
+      2,
+      3,
+      3,
+      4,
+      4,
+      5,
+      5,
+      6,
+      6,
+      7
+    ],
+    "languages": [
+      "en",
+      "de",
+      "zh",
+      "hu"
+    ]
+  },
+  "bytes": {
+    "mp4": 5313552,
+    "poster": 57896,
+    "vtt": 1263,
+    "captionTracks": {
+      "en": 1263,
+      "de": 1409,
+      "zh": 1266,
+      "hu": 1421
+    }
+  },
+  "generator": "packages/site_package/Build/Film/render-films.mjs",
+  "captionTracks": {
+    "en": "downloads-e116d0f3.en.vtt",
+    "de": "downloads-e116d0f3.de.vtt",
+    "zh": "downloads-e116d0f3.zh.vtt",
+    "hu": "downloads-e116d0f3.hu.vtt"
+  }
+}
