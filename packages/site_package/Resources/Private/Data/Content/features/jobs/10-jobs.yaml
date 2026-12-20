@@ -249,18 +249,18 @@ blocks:
           zh: '<p>该扩展还提供 jQuery 和 Bootstrap 的站点集。Desiderio 模板两者都不需要，因此无需启用。</p>'
           hu: '<p>A bővítmény jQueryhez és Bootstraphez is ad site setet. A Desiderio sablonjainak egyikre sincs szükségük, ezért hagyja ki őket.</p>'
   - id: thanks
-    type: callout
-    variant: success
+    type: highlight
+    alignment: center
     header:
       en: 'Thank you, it.x informationssysteme'
       de: 'Danke, it.x informationssysteme'
       zh: '感谢 it.x informationssysteme'
       hu: 'Köszönjük, it.x informationssysteme'
     html:
-      en: '<p>it.x informationssysteme gmbh develops jobapplications and publishes it under the GPL. Without this work, none of these pages would exist.</p>'
-      de: '<p>Die it.x informationssysteme gmbh entwickelt jobapplications und veröffentlicht die Extension unter der GPL. Ohne diese Arbeit gäbe es keine dieser Seiten.</p>'
-      zh: '<p>it.x informationssysteme gmbh 开发了 jobapplications，并以 GPL 许可证发布。没有他们的工作，就没有这些页面。</p>'
-      hu: '<p>Az it.x informationssysteme gmbh fejleszti a jobapplications bővítményt, és GPL licenc alatt teszi közzé. Munkájuk nélkül ezek az oldalak nem léteznének.</p>'
+      en: '<p><a href="https://github.com/itx-informationssysteme/jobapplications">jobapplications</a> is the work of it.x informationssysteme gmbh and its contributors. Thank you so much for building and maintaining it.</p>'
+      de: '<p><a href="https://github.com/itx-informationssysteme/jobapplications">jobapplications</a> ist das Werk der it.x informationssysteme gmbh und aller Mitwirkenden. Vielen herzlichen Dank für die Entwicklung und Pflege.</p>'
+      zh: '<p><a href="https://github.com/itx-informationssysteme/jobapplications">jobapplications</a> 由 it.x informationssysteme gmbh 及所有贡献者共同打造。非常感谢他们的开发与维护。</p>'
+      hu: '<p>A <a href="https://github.com/itx-informationssysteme/jobapplications">jobapplications</a> az it.x informationssysteme gmbh és minden közreműködő munkája. Nagyon köszönjük a fejlesztést és a karbantartást.</p>'
   - id: sources
     type: sources
     items:

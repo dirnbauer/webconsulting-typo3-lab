@@ -234,18 +234,18 @@ blocks:
           zh: '<p>术语表只显示文字。访客无法输入任何内容，它既不设置 Cookie，也不发送邮件。</p>'
           hu: '<p>A fogalomtár csak szövegeket mutat. A látogatók semmit sem írhatnak be, sütit nem állít be, és e-mailt sem küld.</p>'
   - id: thanks
-    type: callout
-    variant: info
+    type: highlight
+    alignment: center
     header:
-      en: 'Thank you'
-      de: 'Danke'
-      zh: '致谢'
-      hu: 'Köszönet'
+      en: 'Thank you, Daniel Dorndorf'
+      de: 'Danke, Daniel Dorndorf'
+      zh: '感谢 Daniel Dorndorf'
+      hu: 'Köszönjük, Daniel Dorndorf'
     html:
-      en: '<p>The extension dpn_glossary is developed by Daniel Dorndorf and published under the GPL. <a href="https://github.com/featdd/dpn_glossary">Source code and issue tracker on GitHub</a></p>'
-      de: '<p>Die Extension dpn_glossary entwickelt Daniel Dorndorf. Sie steht unter der GPL. <a href="https://github.com/featdd/dpn_glossary">Quellcode und Fehlermeldungen auf GitHub</a></p>'
-      zh: '<p>扩展 dpn_glossary 由 Daniel Dorndorf 开发，以 GPL 许可发布。<a href="https://github.com/featdd/dpn_glossary">GitHub 上的源代码和问题跟踪</a></p>'
-      hu: '<p>A dpn_glossary bővítményt Daniel Dorndorf fejleszti, és GPL licenc alatt jelenik meg. <a href="https://github.com/featdd/dpn_glossary">Forráskód és hibabejelentés a GitHubon</a></p>'
+      en: '<p><a href="https://github.com/featdd/dpn_glossary">dpn_glossary</a> is the work of Daniel Dorndorf and its contributors. Thank you so much for building and maintaining it.</p>'
+      de: '<p><a href="https://github.com/featdd/dpn_glossary">dpn_glossary</a> ist das Werk von Daniel Dorndorf und allen Mitwirkenden. Vielen herzlichen Dank für die Entwicklung und Pflege.</p>'
+      zh: '<p><a href="https://github.com/featdd/dpn_glossary">dpn_glossary</a> 由 Daniel Dorndorf 及所有贡献者共同打造。非常感谢他们的开发与维护。</p>'
+      hu: '<p>A <a href="https://github.com/featdd/dpn_glossary">dpn_glossary</a> Daniel Dorndorf és minden közreműködő munkája. Nagyon köszönjük a fejlesztést és a karbantartást.</p>'
   - id: sources
     type: sources
     items:

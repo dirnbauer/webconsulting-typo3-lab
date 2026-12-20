@@ -240,12 +240,17 @@ blocks:
           hu: '<p>A PHP addig foglalt, amíg a fájlt küldi. Nginx esetén a bővítmény ezt a webkiszolgálóra bízhatja, Apache esetén nem.</p>'
   - id: thanks
     type: highlight
-    header: {en: 'Thank you', de: 'Danke', zh: '致谢', hu: 'Köszönet'}
+    alignment: center
+    header:
+      en: 'Thank you, Leuchtfeuer Digital Marketing'
+      de: 'Danke, Leuchtfeuer Digital Marketing'
+      zh: '感谢 Leuchtfeuer Digital Marketing'
+      hu: 'Köszönjük, Leuchtfeuer Digital Marketing'
     html:
-      en: '<p>Secure Downloads is developed by Leuchtfeuer Digital Marketing. Thank you for maintaining it for TYPO3 14.</p>'
-      de: '<p>Secure Downloads entwickelt Leuchtfeuer Digital Marketing. Danke, dass Sie die Extension für TYPO3 14 pflegen.</p>'
-      zh: '<p>Secure Downloads 由 Leuchtfeuer Digital Marketing 开发。感谢他们为 TYPO3 14 持续维护该扩展。</p>'
-      hu: '<p>A Secure Downloads fejlesztője a Leuchtfeuer Digital Marketing. Köszönjük, hogy TYPO3 14-hez is karbantartják.</p>'
+      en: '<p><a href="https://github.com/Leuchtfeuer/typo3-secure-downloads">Secure Downloads</a> is the work of Leuchtfeuer Digital Marketing and its contributors. Thank you so much for building and maintaining it.</p>'
+      de: '<p><a href="https://github.com/Leuchtfeuer/typo3-secure-downloads">Secure Downloads</a> ist das Werk von Leuchtfeuer Digital Marketing und allen Mitwirkenden. Vielen herzlichen Dank für die Entwicklung und Pflege.</p>'
+      zh: '<p><a href="https://github.com/Leuchtfeuer/typo3-secure-downloads">Secure Downloads</a> 由 Leuchtfeuer Digital Marketing 及所有贡献者共同打造。非常感谢他们的开发与维护。</p>'
+      hu: '<p>A <a href="https://github.com/Leuchtfeuer/typo3-secure-downloads">Secure Downloads</a> a Leuchtfeuer Digital Marketing és minden közreműködő munkája. Nagyon köszönjük a fejlesztést és a karbantartást.</p>'
   - id: sources
     type: sources
     items:

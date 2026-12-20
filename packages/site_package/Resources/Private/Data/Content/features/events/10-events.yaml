@@ -310,18 +310,18 @@ blocks:
           zh: '<p>扩展已预留付款方式，但接入支付服务商需要单独的扩展。本演示不收取任何费用。</p>'
           hu: '<p>A bővítmény fel van készítve a fizetési módokra, de a fizetési szolgáltatóhoz külön bővítmény kell. Ez a demó nem fogad pénzt.</p>'
   - id: thanks
-    type: callout
-    variant: info
+    type: highlight
+    alignment: center
     header:
       en: 'Thank you, Torben Hansen'
       de: 'Danke, Torben Hansen'
       zh: '感谢 Torben Hansen'
       hu: 'Köszönjük, Torben Hansen'
     html:
-      en: '<p>Torben Hansen develops and maintains sf_event_mgt and its add-on for content elements and publishes both as free software.</p>'
-      de: '<p>Torben Hansen entwickelt und pflegt sf_event_mgt und die Ergänzung für Inhaltselemente und veröffentlicht beide als freie Software.</p>'
-      zh: '<p>Torben Hansen 开发并维护 sf_event_mgt 及其内容元素附加扩展，并将两者作为自由软件发布。</p>'
-      hu: '<p>Torben Hansen fejleszti és tartja karban az sf_event_mgt bővítményt és a tartalmi elemekhez készült kiegészítőjét, és mindkettőt szabad szoftverként teszi közzé.</p>'
+      en: '<p><a href="https://github.com/derhansen/sf_event_mgt">sf_event_mgt</a> and <a href="https://github.com/derhansen/sf_event_mgt_contentelements">sf_event_mgt_contentelements</a> are the work of Torben Hansen and their contributors. Thank you so much for building and maintaining them.</p>'
+      de: '<p><a href="https://github.com/derhansen/sf_event_mgt">sf_event_mgt</a> und <a href="https://github.com/derhansen/sf_event_mgt_contentelements">sf_event_mgt_contentelements</a> sind das Werk von Torben Hansen und allen Mitwirkenden. Vielen herzlichen Dank für die Entwicklung und Pflege.</p>'
+      zh: '<p><a href="https://github.com/derhansen/sf_event_mgt">sf_event_mgt</a> 和 <a href="https://github.com/derhansen/sf_event_mgt_contentelements">sf_event_mgt_contentelements</a> 由 Torben Hansen 及所有贡献者共同打造。非常感谢他们的开发与维护。</p>'
+      hu: '<p>Az <a href="https://github.com/derhansen/sf_event_mgt">sf_event_mgt</a> és az <a href="https://github.com/derhansen/sf_event_mgt_contentelements">sf_event_mgt_contentelements</a> Torben Hansen és minden közreműködő munkája. Nagyon köszönjük a fejlesztést és a karbantartást.</p>'
   - id: sources
     type: sources
     items:

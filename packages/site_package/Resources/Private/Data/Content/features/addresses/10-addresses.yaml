@@ -393,16 +393,17 @@ blocks:
           hu: '<p>A tt_address nem kínál vCard-letöltést. Térképnézete másik szerverről tölt be térképcsempéket; ezek a sablonok ehelyett a térképre mutató hivatkozást adnak.</p>'
   - id: thanks
     type: highlight
+    alignment: center
     header:
-      en: 'Who develops the extensions'
-      de: 'Wer die Extensions entwickelt'
-      zh: '扩展的开发者'
-      hu: 'Kik fejlesztik a bővítményeket'
+      en: 'Thank you, Friends of TYPO3 and dkd'
+      de: 'Danke, Friends of TYPO3 und dkd'
+      zh: '感谢 Friends of TYPO3 和 dkd'
+      hu: 'Köszönjük, Friends of TYPO3 és dkd'
     html:
-      en: '<p>tt_address is developed by the tt_address Development Team in the group Friends of TYPO3, EXT:solr by dkd Internet Service GmbH and its contributors. Both are open source under the GPL.</p>'
-      de: '<p>tt_address entwickelt das tt_address Development Team in der Gruppe Friends of TYPO3, EXT:solr die dkd Internet Service GmbH mit weiteren Beitragenden. Beide sind Open Source unter der GPL.</p>'
-      zh: '<p>tt_address 由 Friends of TYPO3 小组中的 tt_address Development Team 开发，EXT:solr 由 dkd Internet Service GmbH 及其贡献者开发。两者均为 GPL 许可的开源软件。</p>'
-      hu: '<p>A tt_address bővítményt a Friends of TYPO3 csoport tt_address Development Team nevű csapata fejleszti, az EXT:solr bővítményt a dkd Internet Service GmbH és közreműködői. Mindkettő nyílt forráskódú, GPL licenc alatt.</p>'
+      en: '<p><a href="https://github.com/FriendsOfTYPO3/tt_address">tt_address</a> is the work of the tt_address Development Team in the group Friends of TYPO3, <a href="https://github.com/TYPO3-Solr/ext-solr">Apache Solr for TYPO3</a> of dkd Internet Service GmbH and its contributors. Thank you so much for building and maintaining them.</p>'
+      de: '<p><a href="https://github.com/FriendsOfTYPO3/tt_address">tt_address</a> ist das Werk des tt_address Development Teams in der Gruppe Friends of TYPO3, <a href="https://github.com/TYPO3-Solr/ext-solr">Apache Solr für TYPO3</a> das der dkd Internet Service GmbH und aller Mitwirkenden. Vielen herzlichen Dank für die Entwicklung und Pflege.</p>'
+      zh: '<p><a href="https://github.com/FriendsOfTYPO3/tt_address">tt_address</a> 由 Friends of TYPO3 小组的 tt_address Development Team 打造，<a href="https://github.com/TYPO3-Solr/ext-solr">Apache Solr for TYPO3</a> 由 dkd Internet Service GmbH 及所有贡献者共同打造。非常感谢他们的开发与维护。</p>'
+      hu: '<p>A <a href="https://github.com/FriendsOfTYPO3/tt_address">tt_address</a> a Friends of TYPO3 csoport tt_address Development Team nevű csapatának munkája, az <a href="https://github.com/TYPO3-Solr/ext-solr">Apache Solr for TYPO3</a> a dkd Internet Service GmbH és minden közreműködő munkája. Nagyon köszönjük a fejlesztést és a karbantartást.</p>'
   - id: sources
     type: sources
     items:

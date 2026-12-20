@@ -250,12 +250,17 @@ blocks:
       hu: '<ul><li>A femanager a jelszó hosszát és a benne lévő karaktereket ellenőrzi. A TYPO3 jelszóházirendjét nem olvassa.</li><li>Az űrlap az sr_freecap bővítmény captchájával védhető. Friendly Captchához nincs dokumentált kapcsolat.</li><li>A tag által törölt fiókok töröltként megjelölve az adatbázisban maradnak, amíg egy takarítás el nem távolítja őket.</li><li>A Desiderio sablonjai a regisztrációt, a profilt, a listát és a részletes oldalt fedik le. A meghívó modul és a képfeltöltés a femanager sablonjait használja.</li></ul>'
   - id: thanks
     type: highlight
-    header: {en: 'Thank you', de: 'Danke', zh: '致谢', hu: 'Köszönet'}
+    alignment: center
+    header:
+      en: 'Thank you, in2code'
+      de: 'Danke, in2code'
+      zh: '感谢 in2code'
+      hu: 'Köszönjük, in2code'
     html:
-      en: '<p>femanager is developed by in2code in Rosenheim, with Stefan Busemann as product owner and Sebastian Stein as developer. Thank you for maintaining it for TYPO3 14.</p>'
-      de: '<p>femanager entwickelt in2code in Rosenheim, mit Stefan Busemann (Product Owner) und Sebastian Stein (Entwicklung). Danke, dass Sie die Extension für TYPO3 14 pflegen.</p>'
-      zh: '<p>femanager 由罗森海姆的 in2code 开发，Stefan Busemann 担任产品负责人，Sebastian Stein 负责开发。感谢他们为 TYPO3 14 持续维护该扩展。</p>'
-      hu: '<p>A femanagert a rosenheimi in2code fejleszti; terméktulajdonosa Stefan Busemann, fejlesztője Sebastian Stein. Köszönjük, hogy TYPO3 14-hez is karbantartják.</p>'
+      en: '<p><a href="https://github.com/in2code-de/femanager">femanager</a> is the work of in2code, with Stefan Busemann as product owner and Sebastian Stein as developer, and its contributors. Thank you so much for building and maintaining it.</p>'
+      de: '<p><a href="https://github.com/in2code-de/femanager">femanager</a> ist das Werk von in2code, mit Stefan Busemann (Product Owner) und Sebastian Stein (Entwicklung), und allen Mitwirkenden. Vielen herzlichen Dank für die Entwicklung und Pflege.</p>'
+      zh: '<p><a href="https://github.com/in2code-de/femanager">femanager</a> 由 in2code（产品负责人 Stefan Busemann，开发者 Sebastian Stein）及所有贡献者共同打造。非常感谢他们的开发与维护。</p>'
+      hu: '<p>A <a href="https://github.com/in2code-de/femanager">femanager</a> az in2code (terméktulajdonos: Stefan Busemann, fejlesztő: Sebastian Stein) és minden közreműködő munkája. Nagyon köszönjük a fejlesztést és a karbantartást.</p>'
   - id: sources
     type: sources
     items:

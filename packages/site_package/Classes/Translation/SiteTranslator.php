@@ -369,6 +369,13 @@ final class SiteTranslator
             ) {
                 $this->addChange($changes, $translation, 'shadcn_layout', $this->string($source['shadcn_layout'] ?? ''));
             }
+            // A highlight box, such as the thank-you at the end of a page, has the
+            // same frame and alignment in every language.
+            if ($table === 'tt_content' && ($source['CType'] ?? '') === 'desiderio_contenthighlight') {
+                foreach (['variant', 'alignment'] as $name) {
+                    $this->addChange($changes, $translation, $name, $this->string($source[$name] ?? ''));
+                }
+            }
             // Record slugs (news, tags, categories) of a new translation are
             // the source's, not one built from the "[Translate to …]" title
             // that localize starts from, so detail URLs match across languages.
