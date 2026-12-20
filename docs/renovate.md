@@ -24,6 +24,10 @@ the private Compose deployment references to their maintainers.
    lockfile diff, run the relevant tests and verify patched packages before
    merging. A merge to main starts the normal release pipeline.
 
+The job pulls its image through the dependency proxy of the `extensions`
+group, because the runner's direct downloads from Docker Hub time out. Keep
+the proxy enabled. GitLab retries the job twice if the runner still fails.
+
 ## Change the policy
 
 The pipeline schedule starts the job. The separate window in
