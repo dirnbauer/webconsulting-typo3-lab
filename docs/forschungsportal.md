@@ -4,18 +4,22 @@ Die deutsche Seite liegt unter [Labor und Ressourcen → Forschungsportal](https
 
 ## Redaktion
 
+Die [Videoanleitung unter Website-Tools](https://webconsulting-typo3-lab.ddev.site/de/features/forschungsdatenbank/) zeigt den Import am Beispiel der Universität Wien und eines Crossref-Projekts. Der Film verwendet die Lab-Stimme George und die Hintergrundmusik „calm“. Er startet auf Wunsch und hat deutsche und englische Untertitel sowie ein Transkript.
+
 Unter **Inhalt → Forschungsportal** können Administratoren im Live-Arbeitsbereich recherchieren. Die Vorschau schreibt noch keine Daten. Erst **Übernehmen** legt den gewählten Datensatz auf der Portalseite an. Beiträge werden damit öffentlich. Die Quelladresse dient zur Dublettenprüfung. Prüfen Sie beim Import die thematische Zuordnung, die Titelsprache und gegebenenfalls die zugehörige Einrichtung.
 
 1. In ROR eine Einrichtung suchen, etwa „University of Vienna“. **Themen der Einrichtung laden** fragt die zugehörigen Forschungsfelder bei OpenAlex über die ROR-ID ab. Einzelne Themen auswählen und übernehmen. Die Einrichtung selbst kann separat gespeichert werden.
 2. Für eine direkte Themensuche OpenAlex oder für deutsche Schlagwörter Wikidata wählen. Im Datensatz einen kurzen deutschen Titel, einen passenden Desiderio-Icon-Namen und englische Suchwörter für die internationale Suche hinterlegen. Die englischen Suchwörter werden an OpenAlex übermittelt.
-3. Über Crossref nach Forschungsprojekten oder Zeitschriftenbeiträgen suchen. DataCite liefert Texte. Nur Treffer mit tagesgenauem Projektbeginn bzw. Publikationsdatum werden angeboten.
+3. Über Crossref nach Forschungsprojekten oder Zeitschriftenbeiträgen suchen. DataCite liefert Metadaten zu Texten. Ergänzen Sie vor der Übernahme den Pflicht-Leadtext in eigenen Worten. Auch der Titel ist ein Pflichtfeld. Nur Treffer mit tagesgenauem Projektbeginn bzw. Publikationsdatum werden angeboten.
 4. Über **Stammdaten und Beiträge bearbeiten oder neu anlegen** lassen sich auch vollständig eigene Themen, Einrichtungen und Beiträge erstellen. Bei „Top Picks“ zieht eine positive Zahl den Beitrag nach vorne. 1 kommt zuerst, 0 bedeutet normale Reihenfolge. Die übrigen Einträge folgen nach Datum. Beispiele bleiben als fiktiv markiert.
+
+Titel und Leadtext des Portals lassen sich am Inhaltselement bearbeiten. Bei den Treffern führt der Titel direkt zur hinterlegten HTTPS-Adresse. „Extern“ und der Hostname kennzeichnen das Ziel vor dem Klick. Bei einem DOI steht dort der Dienst doi.org, der zur jeweiligen Veröffentlichung weiterleitet. Ohne gültigen externen Link zeigt das Portal eine eigene Seite mit Titel, Leadtext, Datum, Thema und dem optionalen ausführlichen Text. Ausgeblendete, gelöschte oder externe Einträge erhalten keine interne Detailansicht.
 
 ## Konzept und Bestand
 
 Das [Referenzportal](https://www.ages.at/forschung/forschungsportal) trennt Projekte und Publikationen und filtert unter anderem nach Themenbereich, Forschungsfrage, Start- bzw. Erscheinungsdatum und Förderung. Im Lab beginnt der Einstieg mit dem Nutzen der Forschung und der redaktionellen Auswahl. Sechs konkrete Themen verbinden mehrere Fachrichtungen. Ihre deutschen Namen sind redaktionell gewählte Bezeichnungen. Die zugeordneten OpenAlex-IDs verweisen auf fachlich verwandte Themen.
 
-Die Startdaten umfassen 60 Förderprojekte und 180 Zeitschriftenbeiträge von Crossref sowie 60 eigenständig formulierte Beispiele. Die Abfragen für die sechs Bereiche verwendeten „urban heat“, „drinking water“, „pollinators“, „food waste“, „soil carbon“ und „air pollution“. Der Stand vom 20.12.2026 liegt als reproduzierbarer Auszug in [crossref.json](../packages/site_package/Resources/Private/Data/Research/crossref.json). Jede Zeile enthält Themenindex, Projektkennzeichen, ISO-Datum, Originaltitel und DOI. Die [Beispiele](../packages/site_package/Resources/Private/Data/Research/examples.yaml) enthalten keine übernommenen AGES-Texte. Externe Titel sind als Quellen verlinkt. Aus ihrer Aufnahme lässt sich keine Beteiligung der Portalbetreiber ableiten.
+Die Startdaten umfassen 60 Förderprojekte und 180 Zeitschriftenbeiträge von Crossref sowie 60 eigenständig formulierte Beispiele. Die Abfragen für die sechs Bereiche verwendeten „urban heat“, „drinking water“, „pollinators“, „food waste“, „soil carbon“ und „air pollution“. Der Stand vom 20.12.2026 liegt als reproduzierbarer Auszug in [crossref.json](../packages/site_package/Resources/Private/Data/Research/crossref.json). Jede Zeile enthält Themenindex, Projektkennzeichen, ISO-Datum, Originaltitel und DOI. Die [Beispiele](../packages/site_package/Resources/Private/Data/Research/examples.yaml) enthalten keine übernommenen AGES-Texte. Die deutschen [Leadtexte](../packages/site_package/Resources/Private/Data/Research/leads.json) für externe Einträge beziehen sich auf die Originaltitel. Die [internen Beiträge](../packages/site_package/Resources/Private/Data/Research/stories.json) haben zusätzlich einen ausführlicheren Text. Externe Titel sind als Quellen verlinkt. Aus ihrer Aufnahme lässt sich keine Beteiligung der Portalbetreiber ableiten.
 
 Die Suche verwendet EXT:solr und Solarium im deutschen Core mit eigener Kennung. Suchwörter werden kombiniert, Titel stärker gewichtet. Die Auswahl innerhalb einer Facette ist eine ODER-Verknüpfung, zwischen Facetten gilt UND. Die Trefferzahlen jeder Facette berücksichtigen die anderen Filter. Beide Datumsgrenzen sind eingeschlossen. Das Formular und die Seitennavigation funktionieren ohne JavaScript.
 
@@ -37,12 +41,16 @@ Es werden keine fremden Abstracts, Volltexte, Logos oder Bilder veröffentlicht.
 ddev typo3 cache:flush
 ddev typo3 extension:setup -e site_package
 ddev typo3 sitepackage:research --seed
+ddev typo3 sitepackage:films:seed --film=research
+guide=$(ddev mysql -N -e "SELECT uid FROM pages WHERE pid=1068 AND slug='/features/forschungsdatenbank' AND sys_language_uid=0 AND deleted=0")
+ddev typo3 sitepackage:content:translate --site=505 --pages="$guide" --languages=de --fail-on-missing
+ddev typo3 cache:flush -g pages
 ddev typo3 sitepackage:research --refresh-related
 ddev typo3 mcp:tool ability_research_search --param q=Wasser --plain
 npx playwright test Tests/E2E/research.spec.js
 ```
 
-Der Seed ist auf Development und den Desiderio-Ressourcenbereich beschränkt. Existiert die Seite bereits, bleiben die redaktionellen Daten erhalten. Änderungen über TYPO3 stoßen den Indexaufbau an. Nach einem vollständigen Core-Reset oder einem direkten Datenbankimport baut `ddev typo3 sitepackage:research` den Portalindex wieder auf.
+Der Seed ist auf Development beschränkt. Er legt das Portal unter Ressourcen und die Anleitung unter Website-Tools an. Bei bestehendem Portal ergänzt er leere Texte der bekannten Beispiele und die ursprüngliche Einführung. Der Film-Seed synchronisiert Video und Transkript aus dem Filmverzeichnis. Die Übersetzung aktualisiert danach die deutschen Dateiverweise. Änderungen über TYPO3 stoßen den Indexaufbau an. Nach einem vollständigen Core-Reset oder einem direkten Datenbankimport baut `ddev typo3 sitepackage:research` den Portalindex wieder auf.
 
 Der internationale Vergleich zeigt bis zu drei verschiedene Einrichtungen anhand der ersten Autorenzuordnung aktueller Veröffentlichungen zum Thema des ersten Treffers. Die Abfrage umfasst die vergangenen zwölf Monate und schließt zurückgezogene Arbeiten aus. Sie ist eine Stichprobe. Der Browser sendet nur die Themen-ID an TYPO3. Die Suche wartet nicht auf OpenAlex. Für höhere Kontingente kann serverseitig `OPENALEX_API_KEY` gesetzt werden.
 

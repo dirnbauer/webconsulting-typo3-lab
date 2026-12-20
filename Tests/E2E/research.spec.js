@@ -63,18 +63,7 @@ test("Free text, empty results and reset work by keyboard", async ({ page }) => 
 
 test("WCAG AA checks and reflow across colour schemes", async ({ page }) => {
   test.setTimeout(90000);
-  const width = page.viewportSize().width < 700 ? 320 : 1360;
-  await page.setViewportSize({ width, height: 900 });
-  for (const mode of ["light", "dark"]) {
-    const switcher = page.locator("[data-d-theme-switch]");
-    await switcher.locator("summary").press("Enter");
-    await switcher.locator(`[data-d-theme-option="${mode}"]`).press("Enter");
-    await expect(page.locator("html")).toHaveCSS("color-scheme", mode);
-    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(width);
-    const results = await new AxeBuilder({ page })
-      .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"]).analyze();
-    expect(results.violations).toEqual([]);
-  }
+  await checkBothSchemes(page);
 });
 
 test.describe("Server-rendered portal", () => {
@@ -90,4 +79,60 @@ test.describe("Server-rendered portal", () => {
     await panel.getByRole("button", { name: "Filter anwenden" }).click();
     await expect(panel.locator("article").first()).toContainText("05.10.2026");
   });
+});
+
+test("Every card has a lead and routes to its own page or a named external source", async ({ page }) => {
+  const panel = page.locator(".research");
+  await expect(panel.locator("header h1")).toHaveText(/Wir forschen/);
+  await expect(panel.locator("header p").last()).toContainText("Schulhof");
+  const cards = panel.locator("article");
+  await expect(cards.locator("h3 a")).toHaveCount(10);
+  await expect(cards.locator(".research-lead").filter({ hasText: /\S/ })).toHaveCount(10);
+  const external = cards.nth(3).getByRole("link");
+  await expect(external).toHaveAccessibleName(/Safeguarding European wild pollinators.*Extern · doi.org/);
+  await expect(external).toHaveAttribute("href", "https://doi.org/10.3030/101003476");
+  const internal = cards.first().getByRole("link");
+  const title = (await internal.textContent()).trim();
+  const lead = await cards.first().locator(".research-lead").textContent();
+  await internal.press("Enter");
+  await expect(page).toHaveTitle(/Schulhof/);
+  await expect(page.locator("h1")).toHaveText(title);
+  await expect(panel.locator(".research-detail .research-lead")).toHaveText(lead);
+  await expect(panel.locator(".research-body")).toContainText("Schattenverlauf");
+  await expect(panel.locator("aside")).toContainText("Testinstitut");
+  await checkBothSchemes(page);
+  await panel.getByRole("link", { name: /Zum Forschungsportal/ }).press("Enter");
+  await expect(cards.first()).toContainText(title);
+  const missing = await page.goto(portal + "?r%5Bid%5D=0");
+  expect(missing.status()).toBe(404);
+  await expect(page.locator("h1")).toHaveText("Beitrag nicht gefunden");
+});
+
+async function checkBothSchemes(page) {
+  const width = page.viewportSize().width < 700 ? 320 : 1360;
+  await page.setViewportSize({ width, height: 900 });
+  for (const mode of ["light", "dark"]) {
+    const switcher = page.locator("[data-d-theme-switch]");
+    await switcher.locator("summary").press("Enter");
+    await switcher.locator(`[data-d-theme-option="${mode}"]`).press("Enter");
+    await expect(page.locator("html")).toHaveCSS("color-scheme", mode);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(width);
+    const results = await new AxeBuilder({ page })
+      .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"]).analyze();
+    expect(results.violations).toEqual([]);
+  }
+}
+
+test("Website tools includes the captioned research walkthrough and transcript", async ({ page }) => {
+  await page.goto("/de/features/forschungsdatenbank/");
+  const main = page.locator("main");
+  await expect(main.getByRole("heading", { level: 1 })).toHaveText("Forschungsdatenbank");
+  await expect(main.getByRole("link", { name: /Forschungsportal öffnen/ })).toHaveAttribute("href", portal);
+  const movie = main.locator("video");
+  await expect(movie.locator('track[srclang="de"][default], track[srclang="en"]')).toHaveCount(2);
+  await expect(main).toContainText("Mit „Übernehmen“ wird der Beitrag öffentlich.");
+  await checkBothSchemes(page);
+  await main.getByRole("button", { name: /Video abspielen/ }).press("Enter");
+  await expect.poll(() => movie.evaluate(video => video.currentTime)).toBeGreaterThan(0);
+  expect(await movie.evaluate(video => video.textTracks[0].cues.length)).toBe(20);
 });

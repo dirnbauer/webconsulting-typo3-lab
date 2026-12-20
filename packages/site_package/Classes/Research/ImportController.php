@@ -85,6 +85,11 @@ final readonly class ImportController
             return 'Bereits vorhanden. Es wurde keine Kopie angelegt.';
         }
         if ($table === Catalog::ENTRY) {
+            $record['title'] = trim($post['title'] ?? '');
+            $record['summary'] = trim($post['summary'] ?? '');
+            if ($record['title'] === '' || $record['summary'] === '') {
+                return 'Bitte Titel und Leadtext ergänzen.';
+            }
             $topic = (int)($post['topic'] ?? 0);
             if (!isset($this->catalog->records(Catalog::TOPIC)[$topic])) {
                 return 'Bitte ein Forschungsthema wählen.';

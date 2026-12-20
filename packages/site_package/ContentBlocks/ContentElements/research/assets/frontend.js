@@ -1,7 +1,8 @@
 async function related(panel) {
     const status = panel.querySelector("p");
     panel.hidden = false;
-    panel.closest(".research").querySelector("[data-related-link]").hidden = false;
+    const jump = panel.closest(".research").querySelector("[data-related-link]");
+    if (jump) jump.hidden = false;
     status.textContent = "Aktuelle Veröffentlichungen werden geladen …";
     try {
         const url = new URL(location.pathname, location.origin);
@@ -20,7 +21,7 @@ async function related(panel) {
             link.rel = "noreferrer";
             link.lang = work.language;
             link.textContent = work.title;
-            item.append(link, `${work.institution} · ${work.date.split("-").reverse().join(".")}`);
+            item.append(link, `Extern · ${new URL(work.url).hostname} · ${work.institution} · ${work.date.split("-").reverse().join(".")}`);
             panel.querySelector("ul").append(item);
         }
     } catch {

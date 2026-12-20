@@ -187,3 +187,8 @@ img[src*="t3-code-desktop-55e626c5"] {
 img:is([src*="t3-code-right-panel-59379b47"], [src*="t3-code-provider-instance-card-3e718c00"]) {
     filter: brightness(2.15) contrast(.84);
 }
+
+/* Interpolating inverted text and fill colours briefly removes the contrast. */
+.header-page__actions [data-slot="button"][data-variant="default"] {
+    transition-property: transform, box-shadow;
+}

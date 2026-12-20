@@ -17,6 +17,10 @@ final class ResearchViewHelper extends AbstractRequestAwareViewHelper
     public function render(): array
     {
         $params = (array)($this->request()?->getAttributes()['researchFilters'] ?? []);
+        $detail = $this->request()?->getAttributes()['researchDetail'] ?? null;
+        if ($detail) {
+            return ['detail' => $detail, 'related' => $detail['topic']];
+        }
         try {
             return $this->search->find($params);
         } catch (\InvalidArgumentException $exception) {

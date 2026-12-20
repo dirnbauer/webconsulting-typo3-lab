@@ -13,7 +13,7 @@ return [
         'enablecolumns' => ['disabled' => 'hidden'], 'searchFields' => 'title,summary,origin',
         'security' => ['ignorePageTypeRestriction' => true],
     ],
-    'types' => ['0' => ['showitem' => 'hidden,title,title_language,kind,topic,institution,publication_date,summary,priority,origin,demo']],
+    'types' => ['0' => ['showitem' => 'hidden,title,title_language,summary,details,kind,topic,institution,publication_date,priority,origin,demo']],
     'columns' => [
         'hidden' => ['label' => 'Ausblenden', 'config' => ['type' => 'check', 'renderType' => 'checkboxToggle']],
         'title' => ['label' => 'Titel', 'config' => ['type' => 'text', 'rows' => 2, 'required' => true]],
@@ -24,9 +24,10 @@ return [
         'topic' => ['label' => 'Forschungsthema', 'config' => $relation('topic', true)],
         'institution' => ['label' => 'Einrichtung', 'config' => $relation('institution', false)],
         'publication_date' => ['label' => 'Projektbeginn oder Veröffentlichung', 'config' => ['type' => 'datetime', 'format' => 'date', 'dbType' => 'date', 'required' => true]],
-        'summary' => ['label' => 'Eigene Kurzbeschreibung', 'config' => ['type' => 'text']],
+        'summary' => ['label' => 'Leadtext', 'config' => ['type' => 'text', 'required' => true, 'rows' => 3, 'eval' => 'trim']],
+        'details' => ['label' => 'Ausführlicher Text für die Detailseite', 'config' => ['type' => 'text', 'rows' => 8]],
         'priority' => ['label' => 'Top Picks · 1 zuerst, 0 außerhalb der Auswahl', 'config' => ['type' => 'number', 'range' => ['lower' => 0, 'upper' => 999]]],
-        'origin' => ['label' => 'Quelladresse', 'config' => ['type' => 'input', 'max' => 255]],
+        'origin' => ['label' => 'Externer Link zum Original (HTTPS)', 'config' => ['type' => 'input', 'max' => 255]],
         'demo' => ['label' => 'Fiktives Beispiel', 'config' => ['type' => 'check']],
     ],
 ];

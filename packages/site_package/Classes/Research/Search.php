@@ -32,6 +32,13 @@ final readonly class Search
         return [$connection, $site->getSiteHash() . '-research'];
     }
 
+    /** @param array<string, mixed> $row */
+    private static function complete(array $row): bool
+    {
+        return isset(Catalog::TYPES[$row['kind']]) && $row['publication_date']
+            && trim((string)$row['title']) !== '' && trim((string)$row['summary']) !== '';
+    }
+
     public function index(): int
     {
         if (!$this->catalog->pid()) {
@@ -45,11 +52,11 @@ final readonly class Search
         $docs = [];
         foreach ($this->catalog->records(Catalog::ENTRY) as $uid => $row) {
             $topic = $topics[$row['topic']] ?? null;
-            if (!$topic || !isset(Catalog::TYPES[$row['kind']]) || !$row['publication_date']) {
+            if (!$topic || !self::complete($row)) {
                 continue;
             }
             $row['organization'] = $institutions[$row['institution']]['title'] ?? '';
-            if (!str_starts_with($row['origin'], 'https://') || !filter_var($row['origin'], FILTER_VALIDATE_URL)) {
+            if (!self::domain($row['origin'])) {
                 $row['origin'] = '';
             }
             $id = $hash . '/' . $uid;
@@ -57,7 +64,7 @@ final readonly class Search
                 'id' => $id, 'variantId' => $id, 'appKey' => 'EXT:solr', 'uid' => $uid, 'pid' => $row['pid'], 'type' => Catalog::ENTRY,
                 'siteHash' => $hash, 'site' => 'desiderio', 'access' => ['r:0'], 'title' => $row['title'],
                 'heading_stringM' => Directory::terms($row['title']),
-                'lookup_stringM' => Directory::terms(implode(' ', [$row['summary'], $topic['title'], $topic['keywords'], $row['organization'], $row['origin']])),
+                'lookup_stringM' => Directory::terms(implode(' ', [$row['summary'], $row['details'], $topic['title'], $topic['keywords'], $row['organization'], $row['origin']])),
                 'kind_stringS' => $row['kind'], 'topic_stringS' => (string)$row['topic'],
                 'published_stringS' => $row['publication_date'], 'pick_stringS' => $row['priority'] ? sprintf('%03d', $row['priority']) : 'zzz',
                 'revision_stringS' => $version,
@@ -77,6 +84,31 @@ final readonly class Search
         $write->deleteByQuery($scope . ' AND -revision_stringS:' . $version);
         $write->commit();
         return count($docs);
+    }
+
+    private static function domain(string $url): string
+    {
+        if (!str_starts_with($url, 'https://') || !filter_var($url, FILTER_VALIDATE_URL) || parse_url($url, PHP_URL_USER) !== null) {
+            return '';
+        }
+        return (string)parse_url($url, PHP_URL_HOST);
+    }
+
+    /** @return array<string, mixed> */
+    public function detail(int $uid): array
+    {
+        $entry = $this->catalog->entries([$uid])[$uid] ?? null;
+        if (!$entry || self::domain($entry['origin']) || !self::complete($entry)) {
+            return [];
+        }
+        $topic = $this->catalog->records(Catalog::TOPIC)[$entry['topic']] ?? null;
+        if (!$topic) {
+            return [];
+        }
+        $entry['subject'] = $topic['title'];
+        $entry['organization'] = $this->catalog->records(Catalog::INSTITUTION)[$entry['institution']]['title'] ?? '';
+        $entry['date'] = implode('.', array_reverse(explode('-', $entry['publication_date'])));
+        return $entry;
     }
 
     /**
@@ -160,13 +192,14 @@ final readonly class Search
         $entries = $this->catalog->entries($ids);
         foreach ($ids as $uid) {
             $item = $entries[$uid] ?? null;
-            if (!$item || !isset($topics[$item['topic']])) {
+            if (!$item || !self::complete($item) || !isset($topics[$item['topic']])) {
                 continue;
             }
             $item['organization'] = $institutions[$item['institution']]['title'] ?? '';
+            $item['domain'] = self::domain($item['origin']);
             $item['subject'] = $topics[$item['topic']]['title'];
             $item['date'] = implode('.', array_reverse(explode('-', $item['publication_date'])));
-            if (!str_starts_with($item['origin'], 'https://') || !filter_var($item['origin'], FILTER_VALIDATE_URL)) {
+            if (!$item['domain']) {
                 $item['origin'] = '';
             }
             $items[] = $item;

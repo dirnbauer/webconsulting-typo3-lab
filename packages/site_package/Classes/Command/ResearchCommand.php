@@ -20,6 +20,11 @@ use Webconsulting\SitePackage\Research\Sources;
 #[AsCommand(name: 'sitepackage:research', description: 'Index research records or install the initial Desiderio demo.')]
 final class ResearchCommand extends Command
 {
+    private const INTRO = [
+        'header' => 'Wir forschen, damit aus Fragen gute Entscheidungen werden.',
+        'subheadline' => 'Wo braucht ein Schulhof Schatten? Wie bleibt unser Wasser sauber? Wir messen vor Ort, prüfen unsere Ergebnisse und zeigen, was sich im Alltag bewährt.',
+    ];
+
     public function __construct(
         private readonly ConnectionPool $pool,
         private readonly Catalog $catalog,
@@ -32,7 +37,7 @@ final class ResearchCommand extends Command
     protected function configure(): void
     {
         $this->addOption('refresh-related', null, InputOption::VALUE_NONE, 'Refresh local OpenAlex snapshots for MCP.');
-        $this->addOption('seed', null, InputOption::VALUE_NONE, 'Install the demo on an empty page in Development.');
+        $this->addOption('seed', null, InputOption::VALUE_NONE, 'Install or complete the research demo in Development.');
     }
 
     protected function execute(InputInterface $input, OutputInterface $output): int
@@ -62,6 +67,58 @@ final class ResearchCommand extends Command
 
     private function install(Connection $db): void
     {
+        $this->createPortal($db);
+        $pid = $this->catalog->pid();
+        // Earlier installations rendered the introduction directly in the template.
+        $original = ['pid' => $pid, 'CType' => 'sitepackage_research', 'header' => 'Forschungsportal', 'deleted' => 0];
+        foreach ($db->select(['uid', 'subheadline'], 'tt_content', $original)->fetchAllAssociative() as $element) {
+            if (trim((string)$element['subheadline']) === '') {
+                $db->update('tt_content', self::INTRO, ['uid' => $element['uid']]);
+            }
+        }
+        $path = dirname(__DIR__, 2) . '/Resources/Private/Data/Research/';
+        $stories = json_decode((string)file_get_contents($path . 'stories.json'), true, flags: JSON_THROW_ON_ERROR);
+        $leads = json_decode((string)file_get_contents($path . 'leads.json'), true, flags: JSON_THROW_ON_ERROR);
+        // Complete the original demo without overwriting editorial changes.
+        foreach ($this->catalog->records(Catalog::ENTRY) as $uid => $row) {
+            $doi = substr($row['origin'], strlen('https://doi.org/'));
+            $copy = $row['demo'] ? ($stories[$row['title']] ?? []) : [];
+            if (str_starts_with($row['origin'], 'https://doi.org/') && isset($leads[$doi])) {
+                $copy = ['summary' => $leads[$doi]];
+            }
+            $missing = array_filter($copy, static fn(string $field): bool => trim((string)$row[$field]) === '', ARRAY_FILTER_USE_KEY);
+            if ($missing) {
+                $db->update(Catalog::ENTRY, $missing, ['uid' => $uid, 'pid' => $pid]);
+            }
+        }
+        $this->createGuide($db, $pid);
+    }
+
+    private function createGuide(Connection $db, int $portal): void
+    {
+        $slug = '/features/forschungsdatenbank';
+        if ($db->count('*', 'pages', ['pid' => 1068, 'slug' => $slug, 'deleted' => 0])) {
+            return;
+        }
+        if (!$db->count('*', 'pages', ['uid' => 1068, 'pid' => 505, 'deleted' => 0])) {
+            throw new \RuntimeException('Missing Desiderio features page.');
+        }
+        $page = ['pid' => 1068, 'title' => 'Research database', 'slug' => $slug, 'doktype' => 1,
+            'sorting' => 29000, 'tx_desiderio_h1_sronly' => 1, 'tstamp' => time(), 'crdate' => time()];
+        $db->insert('pages', $page);
+        $pid = (int)$db->lastInsertId();
+        $db->insert('pages', ['title' => 'Forschungsdatenbank', 'sys_language_uid' => 1, 'l10n_parent' => $pid] + $page);
+        $db->insert('tt_content', [
+            'pid' => $pid, 'CType' => 'desiderio_headerpage', 'sys_language_uid' => 0,
+            'header' => 'Research database', 'eyebrow' => 'Website tools',
+            'subheadline' => 'How does a research project get into the portal? Find an institution, select its research topics and add your own introduction to the source record.',
+            'button_text' => 'Open the research portal', 'button_link' => 't3://page?uid=' . $portal,
+            'sorting' => 128, 'colPos' => 0, 'tstamp' => time(), 'crdate' => time(),
+        ]);
+    }
+
+    private function createPortal(Connection $db): void
+    {
         if ($this->catalog->pid()) {
             return;
         }
@@ -73,16 +130,16 @@ final class ResearchCommand extends Command
         $db->insert('pages', $page);
         $pid = (int)$db->lastInsertId();
         $db->insert('pages', $page + ['sys_language_uid' => 1, 'l10n_parent' => $pid]);
-        $content = ['pid' => $pid, 'CType' => 'sitepackage_research', 'header' => 'Forschungsportal',
-            'tstamp' => time(), 'crdate' => time(), 'colPos' => 0];
+        $content = ['pid' => $pid, 'CType' => 'sitepackage_research',
+            'tstamp' => time(), 'crdate' => time(), 'colPos' => 0] + self::INTRO;
         $db->insert('tt_content', $content);
         $db->insert('tt_content', $content + ['sys_language_uid' => 1, 'l18n_parent' => (int)$db->lastInsertId()]);
         $path = dirname(__DIR__, 2) . '/Resources/Private/Data/Research/';
         $topics = [];
         $features = [
-            'Wie viel Schatten braucht ein Schulhof?' => [1, 'Wir messen zur selben Uhrzeit unter Bäumen, unter Sonnensegeln und auf offenem Asphalt. Die Temperaturkarten helfen Schulen, den nächsten Baum dort zu pflanzen, wo Kinder ihre Pause verbringen.'],
-            'Nachtfalter im Licht der Straßenlaternen' => [2, 'An zwölf Wegabschnitten zählen wir Blütenbesuche nach Einbruch der Dunkelheit. Wir vergleichen beleuchtete Wege mit benachbarten dunklen Säumen.'],
-            'Wie viel Brot braucht ein Dorf?' => [3, 'Drei Bäckereien protokollieren, was am Abend übrig bleibt. Wir prüfen, wie sich Markttage, Ferien und Wetter auf den Bedarf auswirken.'],
+            'Wie viel Schatten braucht ein Schulhof?' => 1,
+            'Nachtfalter im Licht der Straßenlaternen' => 2,
+            'Wie viel Brot braucht ein Dorf?' => 3,
         ];
         foreach (Yaml::parseFile($path . 'examples.yaml') as $n => $topic) {
             $examples = $topic['examples'];
@@ -90,10 +147,9 @@ final class ResearchCommand extends Command
             $db->insert(Catalog::TOPIC, ['pid' => $pid] + $topic);
             $topics[$n] = (int)$db->lastInsertId();
             foreach ($examples as $i => $title) {
-                [$priority, $summary] = $features[$title] ?? [0, ''];
                 $db->insert(Catalog::ENTRY, [
                     'pid' => $pid, 'title' => $title, 'kind' => $i % 3 === 1 ? 'paper' : 'project',
-                    'topic' => $topics[$n], 'priority' => $priority, 'title_language' => 'de', 'summary' => $summary, 'demo' => 1,
+                    'topic' => $topics[$n], 'priority' => $features[$title] ?? 0, 'title_language' => 'de', 'demo' => 1,
                     'publication_date' => sprintf('%d-%02d-%02d', 2017 + $i, 1 + ($n + $i) % 11, 5 + $n),
                 ]);
             }

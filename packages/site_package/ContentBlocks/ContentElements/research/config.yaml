@@ -7,3 +7,9 @@ prefixFields: false
 fields:
   - identifier: header
     useExistingField: true
+    label: Titel
+    required: true
+  - identifier: subheadline
+    type: Textarea
+    label: Leadtext
+    required: true

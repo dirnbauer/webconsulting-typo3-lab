@@ -8,13 +8,15 @@ use Psr\Http\Message\ResponseInterface;
 use Psr\Http\Message\ServerRequestInterface;
 use Psr\Http\Server\MiddlewareInterface;
 use Psr\Http\Server\RequestHandlerInterface;
+use TYPO3\CMS\Core\Http\HtmlResponse;
 use TYPO3\CMS\Core\Http\JsonResponse;
-use Webconsulting\SitePackage\Research\Sources;
 use Webconsulting\SitePackage\Research\Catalog;
+use Webconsulting\SitePackage\Research\Search;
+use Webconsulting\SitePackage\Research\Sources;
 
 final readonly class ResearchPortal implements MiddlewareInterface
 {
-    public function __construct(private Catalog $catalog, private Sources $sources) {}
+    public function __construct(private Catalog $catalog, private Sources $sources, private Search $search) {}
 
     public function process(ServerRequestInterface $request, RequestHandlerInterface $handler): ResponseInterface
     {
@@ -25,7 +27,7 @@ final readonly class ResearchPortal implements MiddlewareInterface
             return $handler->handle($request);
         }
         // Uncached GET form. Only the portal consumes these parameters, outside TYPO3 routing.
-        $filters = $params['r'] ?? [];
+        $filters = is_array($params['r'] ?? null) ? $params['r'] : [];
         if (isset($filters['related']) && is_string($filters['related'])) {
             $topic = $this->catalog->records(Catalog::TOPIC)[$filters['related']] ?? null;
             if (!$topic) {
@@ -37,6 +39,20 @@ final readonly class ResearchPortal implements MiddlewareInterface
                 $snapshot = $this->sources->snapshot($topic);
                 return $snapshot ? new JsonResponse($snapshot + ['stale' => true]) : new JsonResponse([], 503);
             }
+        }
+        if (isset($filters['id'])) {
+            $id = $filters['id'];
+            $item = is_string($id) && ctype_digit($id) ? $this->search->detail((int)$id) : [];
+            if (!$item) {
+                return new HtmlResponse(
+                    '<!doctype html><html lang="de"><meta name="viewport" content="width=device-width, initial-scale=1">'
+                    . '<title>Beitrag nicht gefunden</title><main><h1>Beitrag nicht gefunden</h1>'
+                    . '<a href="?r[view]=picks">Zum Forschungsportal</a></main></html>',
+                    404,
+                    ['Cache-Control' => 'private, no-store'],
+                );
+            }
+            $request = $request->withAttribute('researchDetail', $item);
         }
         unset($params['r']);
         return $handler->handle($request->withQueryParams($params)->withAttribute('researchFilters', $filters))
