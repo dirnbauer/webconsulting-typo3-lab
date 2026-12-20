@@ -1,3 +1,7 @@
+CREATE TABLE fe_users (
+    gender int unsigned DEFAULT 5 NOT NULL
+);
+
 CREATE TABLE tt_content (
     tx_sitepackage_xsnapshot mediumtext,
     KEY site_blog_tag (tx_blog_tag_content, sorting),
