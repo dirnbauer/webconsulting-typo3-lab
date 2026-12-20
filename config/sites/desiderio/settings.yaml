@@ -56,6 +56,12 @@ desiderio.footer.trademarkNotice: true
 powermailStudio.storagePid: 10608
 powermailStudio.preview.template: 'EXT:desiderio/Resources/Private/Templates/Pages/ElementPreview.fluid.html'
 
+# Frontend Users uses the registration and edit plugins for workflow links.
+# After "Login as", show the member's profile.
+plugin.tx_femanager.settings.backend.workflow.registrationPageUid: 10916
+plugin.tx_femanager.settings.backend.workflow.updatePageUid: 10917
+plugin.tx_femanager.settings.backend.loginAsTargetPid: 10917
+
 # Topic "addresses" (sets webconsulting/desiderio-addresses and
 # webconsulting/desiderio-solr-records): the pages by path, because their uids
 # differ between installations. A type without a detail page is not indexed.
