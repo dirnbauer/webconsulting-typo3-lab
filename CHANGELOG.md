@@ -4,6 +4,12 @@ All notable changes to Webconsulting TYPO3 Lab are documented in this file.
 
 ## Unreleased
 
+### Conference calendar — 2026-12-20
+
+- Desiderio 4.45.6 keeps the month grid visible on phones and lists each
+  conference with its dates and location. The Today button returns to the
+  current month in all four languages.
+
 ### Address search — 2026-12-20
 
 - Desiderio 4.45.5 shows the industry and services as badges on address
