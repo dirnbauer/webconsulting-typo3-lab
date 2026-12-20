@@ -51,6 +51,7 @@ git ls-files -z --cached --others --exclude-standard \
     | tr '\0' '\n' \
     | awk '
         { rule = "" }
+        tolower($0) ~ /torlander|bocki/ { rule = "private-campaign" }
         /\.(zip|tar|tgz|gz|bz2|xz|7z|rar|zst)$/ { rule = "archive" }
         /(^|\/)\.DS_Store$/ { rule = "ds-store" }
         /\.pyc$|(^|\/)__pycache__\// { rule = "python-bytecode" }
@@ -79,6 +80,11 @@ text_rule backup-folder 'lab-backups|history-purge'
 text_rule root-at 'root@[A-Za-z0-9][A-Za-z0-9.-]*'
 text_rule backend-token '/typo3/[^[:space:]"'"'"'<>]*[?&]token=[0-9A-Fa-f]{8,}'
 text_rule reports-path 'docs/reports/'
+
+# Shared translations and film scripts may include private copy even when the
+# original media are ignored. The access rules and negative URL tests live outside packages/.
+git grep --untracked -I -i -n -o -E 'torlander|bocki|torland[.]eco' -- packages/site_package/ \
+    | awk -F: '{ printf "private-campaign\t%s\t%s\t%s\n", $1, $2, $3 }' >> "${FINDINGS}" || true
 
 # IPv4: four numbers with their neighbours, so that version numbers (~2.3.0.4,
 # /14.2.0.0/), SVG coordinates (1.3,61.24) and ranges (-1.3.7.2-) can be told
