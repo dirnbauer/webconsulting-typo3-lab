@@ -70,10 +70,10 @@ blocks:
           hu: '<p>Válasszon egyes oldalakat és híreket, vagy egy teljes részt és hírmappát időhatárral, például „30 napnál újabb”. Az előre beállított forrásokkal egy kattintással megismételhető a választás.</p>'
       - title: {en: 'Edit the texts', de: 'Texte bearbeiten', zh: '编辑文本', hu: 'Szövegek szerkesztése'}
         text:
-          en: '<p>Titles and summaries come from the pages and can be changed for the mail. If a summary is missing, the AI can suggest one through nr-llm. It is used only after an editor accepts it.</p>'
-          de: '<p>Titel und Zusammenfassungen kommen von den Seiten und lassen sich für die Mail ändern. Fehlt eine Zusammenfassung, kann die KI über nr-llm eine vorschlagen. Verwendet wird sie erst, wenn die Redaktion sie übernimmt.</p>'
-          zh: '<p>标题和摘要取自页面，可针对邮件修改。缺少摘要时，AI 可通过 nr-llm 提出建议，经编辑采纳后才会使用。</p>'
-          hu: '<p>A címek és összefoglalók az oldalakról származnak, és a levélhez módosíthatók. Ha hiányzik egy összefoglaló, az MI az nr-llm segítségével javasolhat egyet. Csak akkor kerül a levélbe, ha egy szerkesztő elfogadja.</p>'
+          en: '<p>Edit titles and summaries for the newsletter. Photos are cropped to 2:1 without changing the original. If a summary or photo is missing, you can ask AI for a draft. You decide what to use. Generated photos carry an AI label.</p>'
+          de: '<p>Passen Sie Titel und Kurztexte für den Newsletter an. Fotos werden auf 2:1 zugeschnitten. Das Original bleibt erhalten. Fehlt ein Kurztext oder Foto, können Sie einen KI-Vorschlag anfordern. Sie entscheiden, was Sie übernehmen. KI-Bilder sind gekennzeichnet.</p>'
+          zh: '<p>您可以为通讯修改标题和摘要。照片会裁剪为 2:1，原图保持不变。如果缺少摘要或照片，可以请 AI 生成草稿，由您决定是否采用。AI 生成的图片带有标识。</p>'
+          hu: '<p>Szerkessze a hírlevél címeit és összefoglalóit. A fotókat a rendszer 2:1 arányúra vágja, az eredeti képek változatlanok maradnak. Ha hiányzik egy összefoglaló vagy kép, kérhet javaslatot az MI-től. Ön dönti el, mit használ fel. Az MI-vel készült képeket jelölés azonosítja.</p>'
       - title: {en: 'Choose the recipients', de: 'Empfängerkreis wählen', zh: '选择收件人', hu: 'Címzettek kiválasztása'}
         text:
           en: '<p>Choose lists and segments that exist in Brevo, and the sender. Addresses stay in Brevo.</p>'

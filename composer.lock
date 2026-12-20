@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "cb52e08c47b7bc583a164169850c20f5",
+    "content-hash": "8d37bc8561d831bb33d227f6befdac68",
     "packages": [
         {
             "name": "apache-solr-for-typo3/solr",
@@ -15440,16 +15440,16 @@
         },
         {
             "name": "webconsulting/webcon-newsletter",
-            "version": "v0.1.0-alpha1",
+            "version": "v0.1.0-alpha2",
             "source": {
                 "type": "git",
                 "url": "https://github.com/dirnbauer/typo3-webcon-newsletter.git",
-                "reference": "0244da5b737818d39fa0ba0718191d6f4f9762aa"
+                "reference": "b2c6653441a17735b7b9ae11c9c1519e93b8cdb7"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/dirnbauer/typo3-webcon-newsletter/zipball/0244da5b737818d39fa0ba0718191d6f4f9762aa",
-                "reference": "0244da5b737818d39fa0ba0718191d6f4f9762aa",
+                "url": "https://api.github.com/repos/dirnbauer/typo3-webcon-newsletter/zipball/b2c6653441a17735b7b9ae11c9c1519e93b8cdb7",
+                "reference": "b2c6653441a17735b7b9ae11c9c1519e93b8cdb7",
                 "shasum": ""
             },
             "require": {
@@ -15470,10 +15470,11 @@
                 "typo3/testing-framework": "^9.2"
             },
             "suggest": {
+                "ext-gd": "Crop and label AI-generated newsletter images",
                 "georgringer/news": "News records as a content source",
                 "in2code/femanager": "Newsletter checkbox in registration and profile",
                 "in2code/powermail": "Newsletter sign-up with a Powermail form",
-                "netresearch/nr-llm": "AI drafts for item summaries, used only after an editor accepted them",
+                "netresearch/nr-llm": "Optional AI drafts for summaries and missing images",
                 "netresearch/nr-vault": "Keeps the Brevo API key encrypted",
                 "typo3/cms-scheduler": "Runs the status, retry and clean-up commands",
                 "webconsulting/desiderio": "The theme whose presets the e-mail wears"
@@ -15540,7 +15541,7 @@
                 "issues": "https://github.com/dirnbauer/typo3-webcon-newsletter/issues",
                 "source": "https://github.com/dirnbauer/typo3-webcon-newsletter"
             },
-            "time": "2026-12-20T09:10:22+00:00"
+            "time": "2026-12-20T12:27:24+00:00"
         },
         {
             "name": "webconsulting/webcon-secure-downloads",
