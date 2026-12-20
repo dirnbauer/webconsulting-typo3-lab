@@ -1,0 +1,55 @@
+# Shown with status 403 to members who are logged in but may not open a page or file
+# (errorHandling in config/sites/desiderio/config.yaml).
+key: membersnoaccess
+parent: members
+slug: /features/members/no-access
+uid: 11150
+plain: true
+nav_hide: true
+no_index: true
+no_search: true
+title: &name
+  en: 'No access with this account'
+  de: 'Kein Zugriff mit diesem Konto'
+  zh: '此账户无权访问'
+  hu: 'Ezzel a fiókkal nem érhető el'
+nav_title: *name
+description:
+  en: 'You are logged in, but this page or file is not meant for your account.'
+  de: 'Sie sind angemeldet, aber diese Seite oder Datei ist nicht für Ihr Konto bestimmt.'
+  zh: '您已登录，但此页面或文件不对您的账户开放。'
+  hu: 'Be van jelentkezve, de ez az oldal vagy fájl nem az Ön fiókjának szól.'
+blocks:
+  - id: why
+    type: callout
+    variant: info
+    header:
+      en: 'Did somebody send you this link?'
+      de: 'Hat Ihnen jemand diesen Link geschickt?'
+      zh: '这个链接是别人发给您的吗？'
+      hu: 'Valaki elküldte Önnek ezt a hivatkozást?'
+    html:
+      en: '<p>Links to protected files work only for the member who opened the page. Open the download page yourself to get your own link.</p>'
+      de: '<p>Links zu geschützten Dateien funktionieren nur für das Mitglied, das die Seite geöffnet hat. Öffnen Sie die Download-Seite selbst, dann erhalten Sie Ihren eigenen Link.</p>'
+      zh: '<p>受保护文件的链接只对打开页面的会员本人有效。请自行打开下载页面，以获取您自己的链接。</p>'
+      hu: '<p>A védett fájlok hivatkozása csak annál a tagnál működik, aki az oldalt megnyitotta. Nyissa meg Ön is a letöltési oldalt, és saját hivatkozást kap.</p>'
+  - id: next
+    type: cards
+    columns: '2'
+    items:
+      - icon: download
+        title: {en: 'Downloads for members', de: 'Downloads für Mitglieder', zh: '会员下载', hu: 'Letöltések tagoknak'}
+        text:
+          en: '<p>All files that your account may open.</p>'
+          de: '<p>Alle Dateien, die Ihr Konto öffnen darf.</p>'
+          zh: '<p>您的账户可以打开的全部文件。</p>'
+          hu: '<p>Minden fájl, amelyet a fiókja megnyithat.</p>'
+        link: 't3://page?uid=@/features/downloads/members'
+      - icon: user
+        title: {en: 'Your profile', de: 'Ihr Profil', zh: '您的个人资料', hu: 'Az Ön profilja'}
+        text:
+          en: '<p>See which account you are logged in with.</p>'
+          de: '<p>Hier sehen Sie, mit welchem Konto Sie angemeldet sind.</p>'
+          zh: '<p>查看您当前登录的账户。</p>'
+          hu: '<p>Itt látja, melyik fiókkal van bejelentkezve.</p>'
+        link: '@page:membersprofile'

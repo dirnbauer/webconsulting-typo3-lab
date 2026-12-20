@@ -31,7 +31,8 @@ use Webconsulting\SitePackage\Translation\TranslationMemory;
  * fields) and `flexform` (sheet => field => value). "@page:<key>" inside a
  * FlexForm value becomes the uid of that page. A page with `plain: true`
  * shows its own title and needs no hero; `doktype: 254` makes it a folder,
- * `nav_hide: true` keeps it out of the menu, `fe_group` protects it. `uid` is
+ * `nav_hide: true` keeps it out of the menu, `no_index` and `no_search` out of
+ * search engines and the site search, `fe_group` protects it. `uid` is
  * the uid a new page gets, for a page the site settings name by uid.
  *
  * How a block sits: a block directly after a section heading is joined to it
@@ -370,6 +371,7 @@ final class DeveloperToolsPayload
                 'match' => ['pid' => $pid, 'slug' => $page['slug'], 'sys_language_uid' => 0],
                 'set' => (isset($page['doktype']) ? ['doktype' => (int)$page['doktype']] : [])
                     + (isset($page['fe_group']) ? ['fe_group' => (string)$page['fe_group']] : [])
+                    + array_map(intval(...), array_intersect_key($page, ['no_index' => true, 'no_search' => true]))
                     + [
                     'slug' => $page['slug'],
                     'hidden' => (int)($page['hidden'] ?? false),
