@@ -31,11 +31,29 @@ blocks:
     type: plugin
     ctype: uploads
     header:
-      en: 'For all members'
-      de: 'Für alle Mitglieder'
-      zh: '面向所有会员'
-      hu: 'Minden tagnak'
-    set: {filelink_size: 1, uploads_description: 1, uploads_type: 1}
+      en: 'Profile and access'
+      de: 'Profil und Zugang'
+      zh: '个人资料与访问权限'
+      hu: 'Profil és hozzáférés'
+    set: &options {filelink_size: 1, uploads_description: 1, uploads_type: 1}
+  - id: workshops
+    type: plugin
+    ctype: uploads
+    header:
+      en: 'Workshop materials'
+      de: 'Workshop-Unterlagen'
+      zh: '工作坊资料'
+      hu: 'Műhelymunka anyagai'
+    set: *options
+  - id: meetings
+    type: plugin
+    ctype: uploads
+    header:
+      en: 'Meeting templates'
+      de: 'Vorlagen für Besprechungen'
+      zh: '会议模板'
+      hu: 'Megbeszéléssablonok'
+    set: *options
   - id: team
     type: plugin
     ctype: uploads
@@ -44,7 +62,7 @@ blocks:
       de: 'Für das Projektteam'
       zh: '面向项目团队'
       hu: 'A projektcsapatnak'
-    set: {filelink_size: 1, uploads_description: 1, uploads_type: 1}
+    set: *options
   - id: groups
     type: callout
     variant: info
@@ -54,7 +72,7 @@ blocks:
       zh: '另一个仅供特定用户组的列表'
       hu: 'Még egy lista egyetlen csoportnak'
     html:
-      en: '<p>Members of the group “Project team” see a second list on this page. Demo accounts do not belong to that group.</p>'
-      de: '<p>Mitglieder der Gruppe „Project team“ sehen auf dieser Seite eine zweite Liste. Demokonten gehören nicht zu dieser Gruppe.</p>'
-      zh: '<p>“Project team”用户组的成员会在此页面看到第二个列表。演示账户不属于该用户组。</p>'
-      hu: '<p>A „Project team” csoport tagjai egy második listát is látnak ezen az oldalon. A demófiókok nem tartoznak ebbe a csoportba.</p>'
+      en: '<p>Members of the group “Project team” see an additional list on this page. Demo accounts do not belong to that group.</p>'
+      de: '<p>Mitglieder der Gruppe „Project team“ sehen auf dieser Seite eine zusätzliche Liste. Demokonten gehören nicht zu dieser Gruppe.</p>'
+      zh: '<p>“Project team”用户组的成员会在此页面看到额外的列表。演示账户不属于该用户组。</p>'
+      hu: '<p>A „Project team” csoport tagjai egy további listát is látnak ezen az oldalon. A demófiókok nem tartoznak ebbe a csoportba.</p>'

@@ -3,38 +3,48 @@ parent: downloads
 slug: /features/downloads/public
 uid: 10995
 title: &name
-  en: 'Public download'
-  de: 'Öffentlicher Download'
+  en: 'Public downloads'
+  de: 'Öffentliche Downloads'
   zh: '公开下载'
-  hu: 'Nyilvános letöltés'
+  hu: 'Nyilvános letöltések'
 nav_title: *name
-description:
-  en: 'A file for everybody. The link works without a login and does not expire.'
-  de: 'Eine Datei für alle. Der Link funktioniert ohne Login und läuft nicht ab.'
-  zh: '面向所有人的文件。链接无需登录即可使用，且不会过期。'
-  hu: 'Egy fájl mindenkinek. A hivatkozás bejelentkezés nélkül működik, és nem jár le.'
+description: &intro
+  en: 'Download guides, checklists and templates without logging in. The links never expire and you can share them.'
+  de: 'Laden Sie Anleitungen, Checklisten und Vorlagen ohne Anmeldung herunter. Die Links laufen nicht ab und lassen sich weitergeben.'
+  zh: '无需登录即可下载指南、清单和模板。链接不会过期，可以分享给他人。'
+  hu: 'Az útmutatók, ellenőrzőlisták és sablonok bejelentkezés nélkül letölthetők. A hivatkozások nem járnak le, és megoszthatók.'
 blocks:
   - id: intro
     type: hero
-    header:
-      en: 'Public download'
-      de: 'Öffentlicher Download'
-      zh: '公开下载'
-      hu: 'Nyilvános letöltés'
-    text:
-      en: 'A file for everybody. The link works without a login, does not expire and can be passed on.'
-      de: 'Eine Datei für alle. Der Link funktioniert ohne Login, läuft nicht ab und darf weitergegeben werden.'
-      zh: '面向所有人的文件。链接无需登录即可使用，不会过期，也可以转发。'
-      hu: 'Egy fájl mindenkinek. A hivatkozás bejelentkezés nélkül működik, nem jár le, és továbbadható.'
+    header: *name
+    text: *intro
   - id: files
     type: plugin
     ctype: uploads
     header:
-      en: 'For everybody'
-      de: 'Für alle'
-      zh: '面向所有人'
-      hu: 'Mindenkinek'
-    set: {filelink_size: 1, uploads_description: 1, uploads_type: 1}
+      en: 'Getting started'
+      de: 'Erste Schritte'
+      zh: '入门'
+      hu: 'Első lépések'
+    set: &options {filelink_size: 1, uploads_description: 1, uploads_type: 1}
+  - id: checklists
+    type: plugin
+    ctype: uploads
+    header:
+      en: 'Editorial checklists'
+      de: 'Checklisten für die Redaktion'
+      zh: '编辑检查清单'
+      hu: 'Szerkesztői ellenőrzőlisták'
+    set: *options
+  - id: templates
+    type: plugin
+    ctype: uploads
+    header:
+      en: 'Planning templates'
+      de: 'Vorlagen für die Planung'
+      zh: '规划模板'
+      hu: 'Tervezési sablonok'
+    set: *options
   - id: memberfiles
     type: highlight
     header:

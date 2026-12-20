@@ -42,12 +42,12 @@ blocks:
     columns: '3'
     items:
       - icon: file-text
-        title: {en: 'Public download', de: 'Öffentlicher Download', zh: '公开下载', hu: 'Nyilvános letöltés'}
+        title: {en: 'Public downloads', de: 'Öffentliche Downloads', zh: '公开下载', hu: 'Nyilvános letöltések'}
         text:
-          en: '<p>An ordinary file in <code>fileadmin</code>. The link works for everybody.</p>'
-          de: '<p>Eine gewöhnliche Datei in <code>fileadmin</code>. Der Link funktioniert bei allen.</p>'
-          zh: '<p><code>fileadmin</code> 中的普通文件，任何人都能使用该链接。</p>'
-          hu: '<p>Egy közönséges fájl a <code>fileadmin</code> mappában. A hivatkozás mindenkinél működik.</p>'
+          en: '<p>Guides, checklists and templates in <code>fileadmin</code>. Anyone can open the links.</p>'
+          de: '<p>Anleitungen, Checklisten und Vorlagen in <code>fileadmin</code>. Alle können die Links öffnen.</p>'
+          zh: '<p>指南、清单和模板存放在 <code>fileadmin</code> 中，任何人都能打开这些链接。</p>'
+          hu: '<p>Útmutatók, ellenőrzőlisták és sablonok a <code>fileadmin</code> mappában. A hivatkozásokat bárki megnyithatja.</p>'
         link: '@page:downloadspublic'
       - icon: lock
         title: {en: 'Downloads for members', de: 'Downloads für Mitglieder', zh: '会员下载', hu: 'Letöltések tagoknak'}
@@ -200,7 +200,7 @@ blocks:
     header: {en: 'The sample files in this lab', de: 'Die Beispieldateien in diesem Lab', zh: '本实验站的示例文件', hu: 'A labor mintafájljai'}
     language: Bash
     code: |-
-      # File storage, four sample files, the group "Project team" and the lists
+      # File storage, sample files, the group "Project team" and the lists
       vendor/bin/typo3 sitepackage:seed-downloads
   - id: limits
     type: section

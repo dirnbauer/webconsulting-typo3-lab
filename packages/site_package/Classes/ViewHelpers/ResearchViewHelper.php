@@ -19,7 +19,14 @@ final class ResearchViewHelper extends AbstractRequestAwareViewHelper
         $params = (array)($this->request()?->getAttributes()['researchFilters'] ?? []);
         $detail = $this->request()?->getAttributes()['researchDetail'] ?? null;
         if ($detail) {
-            return ['detail' => $detail, 'related' => $detail['topic']];
+            try {
+                $more = $this->search->find(['topic' => [$detail['topic']]], (int)$detail['uid'])['items'];
+            } catch (\Throwable $exception) {
+                // A failed recommendation request must not take the article offline.
+                error_log($exception->getMessage());
+                $more = [];
+            }
+            return ['detail' => $detail, 'back' => Search::returnUrl($params), 'more' => $more, 'related' => $detail['topic']];
         }
         try {
             return $this->search->find($params);

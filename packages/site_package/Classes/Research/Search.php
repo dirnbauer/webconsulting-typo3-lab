@@ -13,7 +13,8 @@ use Webconsulting\SitePackage\PublicSites\Directory;
 
 final readonly class Search
 {
-    private const SIZE = 10;
+    private const SIZES = [10, 20, 50];
+    private const SORTS = ['relevance' => 'Relevanz', 'recent' => 'Neueste zuerst', 'oldest' => 'Älteste zuerst'];
 
     public function __construct(private Catalog $catalog, private SiteFinder $sites) {}
 
@@ -64,7 +65,7 @@ final readonly class Search
                 'id' => $id, 'variantId' => $id, 'appKey' => 'EXT:solr', 'uid' => $uid, 'pid' => $row['pid'], 'type' => Catalog::ENTRY,
                 'siteHash' => $hash, 'site' => 'desiderio', 'access' => ['r:0'], 'title' => $row['title'],
                 'heading_stringM' => Directory::terms($row['title']),
-                'lookup_stringM' => Directory::terms(implode(' ', [$row['summary'], $row['details'], $topic['title'], $topic['keywords'], $row['organization'], $row['origin']])),
+                'lookup_stringM' => Directory::terms(implode(' ', [$row['summary'], $row['details'], $row['question'], $row['impact'], $topic['title'], $topic['keywords'], $row['organization'], $row['origin']])),
                 'kind_stringS' => $row['kind'], 'topic_stringS' => (string)$row['topic'],
                 'published_stringS' => $row['publication_date'], 'pick_stringS' => $row['priority'] ? sprintf('%03d', $row['priority']) : 'zzz',
                 'revision_stringS' => $version,
@@ -106,8 +107,15 @@ final readonly class Search
             return [];
         }
         $entry['subject'] = $topic['title'];
+        $entry['icon'] = $topic['icon'];
+        $entry['scene'] = match ($topic['icon']) {
+            'sun' => 'heat', 'shield-check' => 'water', 'git-branch' => 'flowers',
+            'heart' => 'food', 'layers' => 'soil', 'cloud' => 'air',
+            default => '',
+        };
         $entry['organization'] = $this->catalog->records(Catalog::INSTITUTION)[$entry['institution']]['title'] ?? '';
         $entry['date'] = implode('.', array_reverse(explode('-', $entry['publication_date'])));
+        $entry['chart'] = Comparison::parse((string)$entry['comparison']);
         return $entry;
     }
 
@@ -115,7 +123,7 @@ final readonly class Search
      * @param array<string, mixed> $input
      * @return array<string, mixed>
      */
-    public function find(array $input): array
+    public function find(array $input, int $exclude = 0): array
     {
         $topics = $this->catalog->records(Catalog::TOPIC);
         $get = static fn(string $key): string => is_string($input[$key] ?? null) ? trim($input[$key]) : '';
@@ -136,12 +144,23 @@ final readonly class Search
         ));
         $kind = $selection('kind', Catalog::TYPES);
         $topic = $selection('topic', $topics);
-        $picks = !$kind && !$topic && $q === '' && !$from && !$to && $get('view') !== 'all';
+        $size = (int)$get('size');
+        if (!in_array($size, self::SIZES, true)) {
+            $size = self::SIZES[0];
+        }
+        $sort = isset(self::SORTS[$get('sort')]) ? $get('sort') : 'relevance';
+        if ($get('view') === 'all' && !$kind && !$topic && $q === '' && !$from && !$to && $sort === 'relevance') {
+            $sort = 'recent';
+        }
+        $picks = $sort === 'relevance' && !$kind && !$topic && $q === '' && !$from && !$to && $get('view') !== 'all';
         $page = max(1, min(1000, (int)$get('p')));
         [$connection, $hash] = $this->connection();
         $client = $connection->getReadService()->getClient();
         $select = $client->createSelect();
-        $select->setFields(['uid'])->setStart(($page - 1) * self::SIZE)->setRows(self::SIZE);
+        $select->setFields(['uid'])->setStart(($page - 1) * $size)->setRows($exclude ? 2 : $size);
+        if ($exclude) {
+            $select->createFilterQuery('other')->setQuery('-uid:' . $exclude);
+        }
         $select->createFilterQuery('scope')->setQuery('type:' . Catalog::ENTRY . ' AND siteHash:"' . $hash . '"');
         $terms = array_slice(Directory::terms($q), 0, 12);
         $select->addParam('defType', 'lucene');
@@ -162,13 +181,18 @@ final readonly class Search
             if ($values) {
                 $select->createFilterQuery($field)->setQuery($field . '_stringS:(' . implode(' OR ', $values) . ')')->addTag($field);
             }
-            $select->getFacetSet()->createFacetField($field)->setField($field . '_stringS')
-                ->setExcludes([$field])->setSort('count')->setLimit(-1);
+            if (!$exclude) {
+                $select->getFacetSet()->createFacetField($field)->setField($field . '_stringS')
+                    ->setExcludes([$field])->setSort('count')->setLimit(-1);
+            }
         }
-        $select->addSort('score', 'desc')->addSort('published_stringS', 'desc')->addSort('id', 'asc');
+        if ($sort === 'relevance') {
+            $select->addSort('score', 'desc');
+        }
+        $select->addSort('published_stringS', $sort === 'oldest' ? 'asc' : 'desc')->addSort('id', 'asc');
         $result = $client->select($select);
         $total = (int)$result->getNumFound();
-        $pages = (int)ceil($total / self::SIZE);
+        $pages = (int)ceil($total / $size);
         if ($page > max(1, $pages)) {
             return $this->find(['p' => '1'] + $input);
         }
@@ -202,13 +226,75 @@ final readonly class Search
             if (!$item['domain']) {
                 $item['origin'] = '';
             }
+            $item['detailUrl'] = '?r[id]=' . $uid;
             $items[] = $item;
         }
-        $params = compact('q', 'from', 'to', 'kind', 'topic') + ['view' => $picks ? 'picks' : 'all'];
+        // A detail recommendation needs only two matching records, no navigation.
+        if ($exclude) {
+            return ['items' => $items];
+        }
+        $params = array_filter(compact('q', 'from', 'to', 'kind', 'topic'), static fn($v) => $v !== '' && $v !== []);
+        if (!$picks) {
+            $params['view'] = 'all';
+        }
+        if ($size !== self::SIZES[0]) {
+            $params['size'] = $size;
+        }
+        if ($sort !== 'relevance') {
+            $params['sort'] = $sort;
+        }
+        $context = $page > 1 ? ['p' => $page] + $params : $params;
+        foreach ($items as $index => $item) {
+            $items[$index]['detailUrl'] = '?' . http_build_query(['r' => ['id' => $item['uid']] + $context]);
+        }
+        $active = [];
+        foreach ($facets as $field => $options) {
+            foreach ($options as $option) {
+                if ($option['checked']) {
+                    $remaining = $params;
+                    $remaining[$field] = array_values(array_diff($params[$field] ?? [], [$option['value']]));
+                    $active[] = ['label' => $option['label'], 'href' => self::url($remaining)];
+                }
+            }
+        }
+        foreach (['q' => 'Suche', 'from' => 'Von', 'to' => 'Bis'] as $field => $label) {
+            if (isset($params[$field])) {
+                $value = $field === 'q' ? $q : implode('.', array_reverse(explode('-', $params[$field])));
+                $active[] = ['label' => $label . ' · ' . $value, 'href' => self::url(array_diff_key($params, [$field => true]))];
+            }
+        }
+        $sorts = $sizes = [];
+        $choices = self::SORTS;
+        if (!$kind && !$topic && $q === '' && !$from && !$to) {
+            $choices['relevance'] = 'Top Picks zuerst';
+        }
+        foreach ($choices as $key => $label) {
+            $sorts[] = ['label' => $label, 'current' => $key === $sort,
+                'href' => self::url(['sort' => $key, 'view' => $key === 'relevance' ? 'picks' : 'all'] + $params)];
+        }
+        foreach (self::SIZES as $value) {
+            $sizes[] = ['label' => $value . ' pro Seite', 'current' => $value === $size, 'href' => self::url(['size' => $value] + $params)];
+        }
         for ($i = max(1, min($page - 1, $pages - 2)); $i <= min($pages, max(3, $page + 1)); $i++) {
-            $links[$i] = '?' . http_build_query(['r' => ['p' => $i] + $params]) . '#treffer';
+            $links[$i] = self::url(['p' => $i] + $params);
         }
         $related = $items[0]['topic'] ?? ($topic[0] ?? 0);
-        return compact('q', 'from', 'to', 'page', 'pages', 'total', 'links', 'items', 'picks', 'facets', 'related');
+        $sortLabel = $choices[$sort];
+        $suggest = '?' . http_build_query(['r' => ['suggest' => 1] + array_diff_key($params, ['q' => true])]);
+        return compact('q', 'from', 'to', 'page', 'pages', 'total', 'links', 'items', 'picks', 'facets', 'related',
+            'active', 'size', 'sizes', 'sort', 'sortLabel', 'sorts', 'suggest');
+    }
+
+    /** @param array<string, mixed> $filters */
+    public static function returnUrl(array $filters): string
+    {
+        $params = array_intersect_key($filters, array_flip(['q', 'from', 'to', 'kind', 'topic', 'p', 'view', 'size', 'sort']));
+        return self::url($params ?: ['view' => 'picks']);
+    }
+
+    /** @param array<string, mixed> $params */
+    private static function url(array $params): string
+    {
+        return '?' . http_build_query(['r' => $params]) . '#treffer';
     }
 }

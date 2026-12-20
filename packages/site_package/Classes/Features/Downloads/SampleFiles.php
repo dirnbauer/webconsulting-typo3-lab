@@ -14,19 +14,28 @@ final class SampleFiles
 {
     private const string DIRECTORY = '/Resources/Private/Data/Content/downloads';
 
+    public const array PUBLIC_FOLDERS = [
+        'public' => 'member-area',
+        'checklists' => 'download-checklists',
+        'templates' => 'download-templates',
+    ];
+
+    public const array PROTECTED_FOLDERS = ['members', 'workshops', 'meetings', 'team'];
+
     /**
-     * @return list<array{folder: 'public'|'members'|'team', file: string, path: string, title: array<string, string>, description: array<string, string>}>
+     * @return list<array{folder: key-of<self::PUBLIC_FOLDERS>|value-of<self::PROTECTED_FOLDERS>, file: string, path: string, title: array<string, string>, description: array<string, string>}>
      */
     public static function all(): array
     {
         $directory = dirname(__DIR__, 3) . self::DIRECTORY;
         $source = Yaml::parseFile($directory . '/files.yaml');
+        $folders = [...array_keys(self::PUBLIC_FOLDERS), ...self::PROTECTED_FOLDERS];
         $files = [];
         foreach (is_array($source) && is_array($source['files'] ?? null) ? $source['files'] : [] as $file) {
             $folder = is_array($file) ? ($file['folder'] ?? null) : null;
             $name = is_array($file) ? ($file['file'] ?? null) : null;
-            if (!in_array($folder, ['public', 'members', 'team'], true) || !is_string($name) || basename($name) !== $name) {
-                throw new \RuntimeException('Every sample file needs a name and the folder public, members or team.', 1797760011);
+            if (!in_array($folder, $folders, true) || !is_string($name) || basename($name) !== $name) {
+                throw new \RuntimeException('Every sample file needs a name and a known download folder.', 1797760011);
             }
             $path = $directory . '/files/' . $name;
             if (!is_file($path)) {

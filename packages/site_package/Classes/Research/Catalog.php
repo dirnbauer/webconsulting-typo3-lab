@@ -16,10 +16,21 @@ final readonly class Catalog
 
     public function __construct(private ConnectionPool $pool) {}
 
-    public function pid(): int
+    public function resourcesPid(): int
     {
         return (int)$this->pool->getConnectionForTable('pages')->select(['uid'], 'pages', [
-            'pid' => 2232, 'slug' => self::SLUG, 'deleted' => 0, 'sys_language_uid' => 0, 't3ver_wsid' => 0,
+            'pid' => 505, 'slug' => '/resources', 'deleted' => 0, 'sys_language_uid' => 0, 't3ver_wsid' => 0,
+        ])->fetchOne();
+    }
+
+    public function pid(): int
+    {
+        $parent = $this->resourcesPid();
+        if (!$parent) {
+            return 0;
+        }
+        return (int)$this->pool->getConnectionForTable('pages')->select(['uid'], 'pages', [
+            'pid' => $parent, 'slug' => self::SLUG, 'deleted' => 0, 'sys_language_uid' => 0, 't3ver_wsid' => 0,
         ])->fetchOne();
     }
 

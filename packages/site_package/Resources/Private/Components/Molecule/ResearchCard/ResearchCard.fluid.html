@@ -1,0 +1,23 @@
+<html xmlns:d="http://typo3.org/ns/Webconsulting/Desiderio/Components/ComponentCollection"
+      xmlns:di="http://typo3.org/ns/Webconsulting/Desiderio/ViewHelpers" data-namespace-typo3-fluid="true">
+<f:argument name="item" type="array"/>
+<f:argument name="query" type="string" optional="{true}" default=""/>
+<d:molecule.recordCard headingTag="h3" layout="row" class="d-solr-result-card">
+    <f:fragment name="badges">
+        <f:if condition="{item.priority}"><d:atom.badge><d:atom.icon name="star" size="xs"/> Top Pick</d:atom.badge></f:if>
+        <d:atom.badge variant="secondary">{f:if(condition: "{item.kind} == 'project'", then: 'Forschungsprojekt', else: 'Publikation')}</d:atom.badge>
+        <f:if condition="{item.demo}"><d:atom.badge variant="outline">Fiktives Beispiel</d:atom.badge></f:if>
+        <time datetime="{item.publication_date}">{item.date}</time>
+    </f:fragment>
+    <f:fragment name="title">
+        <f:if condition="{item.origin}">
+            <f:then><a href="{item.origin}" rel="noreferrer"><span lang="{item.title_language}"><di:searchSnippet text="{item.title}" query="{query}" maxCharacters="10000"/></span> <span class="research-external">↗ Extern · {item.domain}</span></a></f:then>
+            <f:else><a href="{item.detailUrl}" lang="{item.title_language}"><di:searchSnippet text="{item.title}" query="{query}" maxCharacters="10000"/></a></f:else>
+        </f:if>
+    </f:fragment>
+    <f:fragment name="text"><p class="research-lead"><di:searchSnippet text="{item.summary}" query="{query}" maxCharacters="10000"/></p></f:fragment>
+    <f:fragment name="facts">
+        <p>{item.subject}<f:if condition="{item.organization}"> · {item.organization}</f:if></p>
+    </f:fragment>
+</d:molecule.recordCard>
+</html>

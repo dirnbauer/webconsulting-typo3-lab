@@ -1,6 +1,5 @@
 # The sample files of /features/downloads, from downloads/files/.
-# "public" goes to fileadmin, "members" and "team" to the protected storage.
-# The folder name is also the part of the page that lists the files.
+# Public groups use separate fileadmin folders. Member and team lists use protected storage.
 files:
   - folder: public
     file: member-area-guide.pdf
@@ -14,6 +13,66 @@ files:
       de: 'Vier Schritte von der Registrierung bis zum Download. Eine Seite pro Sprache.'
       zh: '从注册到下载的四个步骤，每种语言一页。'
       hu: 'Négy lépés a regisztrációtól a letöltésig. Nyelvenként egy oldal.'
+  - folder: public
+    file: sharing-links.txt
+    title:
+      en: 'Sharing download links'
+      de: 'Download-Links weitergeben'
+      zh: '分享下载链接'
+      hu: 'Letöltési hivatkozások megosztása'
+    description:
+      en: 'When to send a direct link and when to share the page instead.'
+      de: 'Wann Sie die Datei direkt verlinken können und wann Sie besser die Seite teilen.'
+      zh: '何时可以分享文件直链，何时应该分享页面。'
+      hu: 'Mikor érdemes a fájlra mutató hivatkozást elküldeni, és mikor az oldalt?'
+  - folder: checklists
+    file: file-check.txt
+    title:
+      en: 'Preparing a file'
+      de: 'Datei vorbereiten'
+      zh: '准备文件'
+      hu: 'Fájl előkészítése'
+    description:
+      en: 'Check the file name, contents and format before uploading.'
+      de: 'Prüfen Sie vor dem Hochladen Dateinamen, Inhalt und Format.'
+      zh: '上传前检查文件名、内容和格式。'
+      hu: 'Feltöltés előtt ellenőrizze a fájl nevét, tartalmát és formátumát.'
+  - folder: checklists
+    file: link-check.txt
+    title:
+      en: 'Testing a download'
+      de: 'Download testen'
+      zh: '测试下载'
+      hu: 'Letöltés tesztelése'
+    description:
+      en: 'Test the link with and without a login and check the downloaded file.'
+      de: 'Testen Sie den Link mit und ohne Anmeldung und öffnen Sie die heruntergeladene Datei.'
+      zh: '分别在登录和退出后测试链接，并打开下载的文件。'
+      hu: 'Próbálja ki a hivatkozást bejelentkezve és kijelentkezve, majd nyissa meg a letöltött fájlt.'
+  - folder: templates
+    file: download-inventory.csv
+    title:
+      en: 'Download inventory'
+      de: 'Dateiverzeichnis'
+      zh: '下载文件目录'
+      hu: 'Fájljegyzék'
+    description:
+      en: 'Record each file, its audience and the date of the next review.'
+      de: 'Erfassen Sie für jede Datei die Zielgruppe und den nächsten Prüftermin.'
+      zh: '记录每个文件的目标用户和下次检查日期。'
+      hu: 'Rögzítse minden fájl célközönségét és a következő ellenőrzés időpontját.'
+  - folder: templates
+    file: publication-plan.csv
+    title:
+      en: 'Publication schedule'
+      de: 'Redaktionsplan'
+      zh: '发布计划'
+      hu: 'Közzétételi ütemterv'
+    description:
+      en: 'Plan topics, deadlines and responsibilities for upcoming downloads.'
+      de: 'Planen Sie Themen, Termine und Zuständigkeiten für neue Downloads.'
+      zh: '为即将发布的下载文件安排主题、日期和负责人。'
+      hu: 'Tervezze meg az új letöltések témáját, határidejét és felelősét.'
   - folder: members
     file: profile-checklist.pdf
     title:
@@ -38,6 +97,54 @@ files:
       de: 'Warum ein Link nach einiger Zeit nicht mehr funktioniert.'
       zh: '为什么链接过一段时间会失效。'
       hu: 'Miért nem működik egy idő után a hivatkozás.'
+  - folder: workshops
+    file: workshop-brief.txt
+    title:
+      en: 'Preparing for a workshop'
+      de: 'Workshop vorbereiten'
+      zh: '工作坊准备清单'
+      hu: 'Felkészülés a műhelymunkára'
+    description:
+      en: 'Bring a concrete example, a question and a goal for the session.'
+      de: 'Halten Sie ein Beispiel, eine offene Frage und Ihr Ziel für den Workshop fest.'
+      zh: '写下一个实例、一个待解答的问题和本次工作坊的目标。'
+      hu: 'Írjon le egy példát, egy nyitott kérdést és egy célt a műhelymunkához.'
+  - folder: workshops
+    file: workshop-review.txt
+    title:
+      en: 'Workshop reflection'
+      de: 'Workshop nachbereiten'
+      zh: '工作坊回顾'
+      hu: 'A műhelymunka értékelése'
+    description:
+      en: 'Record what you learned and decide what to try next.'
+      de: 'Notieren Sie, was Sie gelernt haben und was Sie als Nächstes ausprobieren möchten.'
+      zh: '记录所学内容，并确定下一步想尝试的做法。'
+      hu: 'Jegyezze fel, mit tanult, és mit szeretne legközelebb kipróbálni.'
+  - folder: meetings
+    file: meeting-agenda.csv
+    title:
+      en: 'Meeting agenda'
+      de: 'Tagesordnung'
+      zh: '会议议程'
+      hu: 'Napirend'
+    description:
+      en: 'Plan a 30-minute meeting with time slots, topics and roles.'
+      de: 'Planen Sie eine halbstündige Besprechung mit Zeitfenstern, Themen und Zuständigkeiten.'
+      zh: '安排半小时会议的时间、议题和分工。'
+      hu: 'Tervezze meg egy félórás megbeszélés időbeosztását, témáit és felelőseit.'
+  - folder: meetings
+    file: meeting-minutes.txt
+    title:
+      en: 'Meeting minutes'
+      de: 'Ergebnisprotokoll'
+      zh: '会议纪要'
+      hu: 'Emlékeztető'
+    description:
+      en: 'Document decisions, open questions and deadlines in one place.'
+      de: 'Dokumentieren Sie Beschlüsse, offene Fragen und Fristen in einer Vorlage.'
+      zh: '在同一份模板中记录决定、待解决的问题和截止日期。'
+      hu: 'Rögzítse egy helyen a döntéseket, a nyitott kérdéseket és a határidőket.'
   - folder: team
     file: project-plan.pdf
     title:
@@ -50,3 +157,15 @@ files:
       de: 'Zwölf Wochen von den Zielen bis zum Start. Eine Seite pro Sprache.'
       zh: '从确定目标到上线的十二周安排，每种语言一页。'
       hu: 'Tizenkét hét a céloktól az indulásig. Nyelvenként egy oldal.'
+  - folder: team
+    file: relaunch-tasks.csv
+    title:
+      en: 'Website relaunch task list'
+      de: 'Aufgabenliste für den Website-Relaunch'
+      zh: '网站改版任务清单'
+      hu: 'A webhely megújításának feladatai'
+    description:
+      en: 'Track responsibilities and progress over the twelve weeks of the project plan.'
+      de: 'Verfolgen Sie Zuständigkeiten und Fortschritt über die zwölf Wochen des Projektplans.'
+      zh: '在项目计划的十二周内跟踪分工与进度。'
+      hu: 'Kövesse a felelősöket és az előrehaladást a projektterv tizenkét hetében.'

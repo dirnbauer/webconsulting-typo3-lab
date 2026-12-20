@@ -15,7 +15,14 @@ final class SampleFilesTest extends TestCase
     {
         $files = SampleFiles::all();
 
-        self::assertEqualsCanonicalizing(['public', 'members', 'team'], array_values(array_unique(array_column($files, 'folder'))));
+        $counts = array_count_values(array_column($files, 'folder'));
+        self::assertEqualsCanonicalizing(['public', 'checklists', 'templates'], array_keys(SampleFiles::PUBLIC_FOLDERS));
+        self::assertEqualsCanonicalizing(['members', 'workshops', 'meetings', 'team'], SampleFiles::PROTECTED_FOLDERS);
+        $folders = [...array_keys(SampleFiles::PUBLIC_FOLDERS), ...SampleFiles::PROTECTED_FOLDERS];
+        self::assertEqualsCanonicalizing($folders, array_keys($counts));
+        foreach ($folders as $folder) {
+            self::assertGreaterThanOrEqual(2, $counts[$folder], $folder);
+        }
         self::assertCount(count($files), array_unique(array_column($files, 'file')));
         foreach ($files as $file) {
             self::assertSame(['en', 'de', 'zh', 'hu'], array_keys($file['title']));

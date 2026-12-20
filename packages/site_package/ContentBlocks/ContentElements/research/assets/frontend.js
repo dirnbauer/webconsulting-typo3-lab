@@ -30,3 +30,11 @@ async function related(panel) {
 }
 
 document.querySelectorAll(".research [data-related]").forEach(related);
+
+// Keep native disclosure semantics in sync with Desiderio's desktop sidebar.
+for (const filters of document.querySelectorAll(".research .d-solr-filters")) {
+    const wide = matchMedia("(min-width: 900px)");
+    const sync = () => { filters.open = wide.matches || !!filters.closest("form").querySelector('[role="alert"]'); };
+    wide.addEventListener("change", sync);
+    sync();
+}

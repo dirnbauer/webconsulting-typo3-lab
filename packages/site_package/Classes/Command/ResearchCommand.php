@@ -37,14 +37,16 @@ final class ResearchCommand extends Command
     protected function configure(): void
     {
         $this->addOption('refresh-related', null, InputOption::VALUE_NONE, 'Refresh local OpenAlex snapshots for MCP.');
-        $this->addOption('seed', null, InputOption::VALUE_NONE, 'Install or complete the research demo in Development.');
+        $this->addOption('seed', null, InputOption::VALUE_NONE, 'Install or complete the research demo.');
+        $this->addOption('allow-production', null, InputOption::VALUE_NONE, 'Allow seeding in Production.');
     }
 
     protected function execute(InputInterface $input, OutputInterface $output): int
     {
         if ($input->getOption('seed')) {
-            if (!Environment::getContext()->isDevelopment()) {
-                throw new \RuntimeException('Only seed in Development.');
+            $context = Environment::getContext();
+            if (!$context->isDevelopment() && !($context->isProduction() && $input->getOption('allow-production'))) {
+                throw new \RuntimeException('Seed in Development or explicitly pass --allow-production in Production.');
             }
             $this->pool->getConnectionForTable('pages')->transactional($this->install(...));
         }
@@ -122,10 +124,11 @@ final class ResearchCommand extends Command
         if ($this->catalog->pid()) {
             return;
         }
-        if (!$db->count('*', 'pages', ['uid' => 2232, 'pid' => 505, 'deleted' => 0])) {
+        $parent = $this->catalog->resourcesPid();
+        if (!$parent) {
             throw new \RuntimeException('Missing Desiderio resources page.');
         }
-        $page = ['pid' => 2232, 'title' => 'Forschungsportal', 'slug' => Catalog::SLUG, 'doktype' => 1,
+        $page = ['pid' => $parent, 'title' => 'Forschungsportal', 'slug' => Catalog::SLUG, 'doktype' => 1,
             'sorting' => 30000, 'tstamp' => time(), 'crdate' => time(), 'no_index' => 1];
         $db->insert('pages', $page);
         $pid = (int)$db->lastInsertId();

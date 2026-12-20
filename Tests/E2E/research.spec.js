@@ -12,6 +12,13 @@ test.beforeEach(async ({ page }) => {
   await page.goto(portal);
 });
 
+async function openFilters(panel) {
+  const toggle = panel.locator(".d-solr-filters > summary");
+  if (await toggle.isVisible() && !(await panel.locator(".d-solr-filters").evaluate(el => el.open))) {
+    await toggle.press("Enter");
+  }
+}
+
 test("Editorial picks lead one paged list and filters search the entire index", async ({ page }) => {
   const panel = page.locator(".research");
   const count = panel.locator('[data-slot="result-bar"]');
@@ -25,16 +32,19 @@ test("Editorial picks lead one paged list and filters search the entire index", 
   const topics = panel.locator(".research-topics [data-slot=badge]");
   const counts = (await topics.allTextContents()).map(s => parseInt(s, 10));
   expect(counts).toEqual([60, 55, 52, 47, 46, 40]);
+  await openFilters(panel);
   const water = panel.getByRole("checkbox", { name: /Sauberes Trinkwasser/ });
   await water.focus();
   await water.press("Space");
   await panel.getByRole("button", { name: "Filter anwenden" }).press("Enter");
   await expect(count).toContainText("55 Treffer");
+  await openFilters(panel);
   await expect(water).toBeChecked();
   const first = await cards.first().locator("h3").textContent();
   await panel.locator('nav a').first().press("Enter");
   await expect(count).toContainText("Seite 2 von 6");
   await expect(cards.first()).not.toContainText(first.trim());
+  await openFilters(panel);
   await expect(water).toBeChecked();
   await panel.getByRole("checkbox", { name: /Forschungsprojekte/ }).check();
   await panel.getByLabel("Datum von").fill("2018-01-01");
@@ -42,6 +52,7 @@ test("Editorial picks lead one paged list and filters search the entire index", 
   await panel.getByRole("button", { name: "Suchen", exact: true }).click();
   await expect(count).toContainText("11 Treffer");
   await expect(cards.filter({ hasText: "Publikation" })).toHaveCount(0);
+  await openFilters(panel);
   await panel.getByLabel("Datum von").fill("2025-01-01");
   await panel.getByRole("button", { name: "Suchen", exact: true }).click();
   await expect(panel.getByRole("alert")).toContainText("Startdatum");
@@ -49,10 +60,10 @@ test("Editorial picks lead one paged list and filters search the entire index", 
 
 test("Free text, empty results and reset work by keyboard", async ({ page }) => {
   const panel = page.locator(".research");
-  const q = panel.getByRole("searchbox");
+  const q = panel.getByRole("combobox", { name: "Suchbegriff" });
   await q.fill("Wasser");
   await q.press("Enter");
-  await expect(panel.locator('[data-slot="result-bar"]')).toContainText("56 Treffer");
+  await expect(panel.locator('[data-slot="result-bar"]')).toContainText("57 Treffer");
   await q.fill("keineergebnissehier");
   await q.press("Enter");
   await expect(panel).toContainText("Keine Treffer.");
@@ -70,10 +81,12 @@ test.describe("Server-rendered portal", () => {
   test.use({ javaScriptEnabled: false });
   test("combines topics and includes the end date without scripts", async ({ page }) => {
     const panel = page.locator(".research");
+    await openFilters(panel);
     await panel.getByRole("checkbox", { name: /Hitze in der Stadt/ }).check();
     await panel.getByRole("checkbox", { name: /Sauberes Trinkwasser/ }).check();
     await panel.getByRole("button", { name: "Filter anwenden" }).click();
     await expect(panel.locator('[data-slot="result-bar"]')).toContainText("115 Treffer");
+    await openFilters(panel);
     await panel.getByLabel("Datum von").fill("2026-10-05");
     await panel.getByLabel("Datum bis").fill("2026-10-05");
     await panel.getByRole("button", { name: "Filter anwenden" }).click();
@@ -99,6 +112,14 @@ test("Every card has a lead and routes to its own page or a named external sourc
   await expect(page.locator("h1")).toHaveText(title);
   await expect(panel.locator(".research-detail .research-lead")).toHaveText(lead);
   await expect(panel.locator(".research-body")).toContainText("Schattenverlauf");
+  await expect.poll(() => panel.locator(".research-intro img").evaluate(image => image.naturalWidth)).toBeGreaterThan(0);
+  await expect(panel.locator(".research-more article")).toHaveCount(2);
+  await expect(panel.locator(".research-more")).not.toContainText(title);
+  await expect(panel.locator(".research-story")).toContainText("Sitzbank");
+  await panel.getByRole("tab", { name: "9 Uhr" }).press("ArrowRight");
+  await expect(panel.getByRole("tabpanel")).toContainText("45");
+  await panel.getByText("Alle Werte als Tabelle").press("Enter");
+  await expect(panel.getByRole("table")).toContainText("49");
   await expect(panel.locator("aside")).toContainText("Testinstitut");
   await checkBothSchemes(page);
   await panel.getByRole("link", { name: /Zum Forschungsportal/ }).press("Enter");
@@ -135,4 +156,28 @@ test("Website tools includes the captioned research walkthrough and transcript",
   await main.getByRole("button", { name: /Video abspielen/ }).press("Enter");
   await expect.poll(() => movie.evaluate(video => video.currentTime)).toBeGreaterThan(0);
   expect(await movie.evaluate(video => video.textTracks[0].cues.length)).toBe(20);
+});
+
+test("Desiderio Solr suggestions, active filters, sort and page size", async ({ page }) => {
+  const panel = page.locator(".research");
+  const input = panel.getByRole("combobox", { name: "Suchbegriff" });
+  await input.fill("Schulhof");
+  await expect(panel.getByRole("option").first()).toContainText("Wie viel Schatten braucht ein Schulhof?");
+  await input.press("ArrowDown");
+  await input.press("Enter");
+  await expect(panel.locator(".research-detail h1")).toHaveText("Wie viel Schatten braucht ein Schulhof?");
+  await panel.getByRole("link", { name: /Zum Forschungsportal/ }).click();
+  await expect(input).toHaveValue("Schulhof");
+  await input.fill("Trinkwasser");
+  await input.press("Enter");
+  await expect(panel.locator(".results-highlight").first()).toHaveText(/trinkwasser/i);
+  await panel.getByRole("link", { name: /Filter entfernen .*Trinkwasser/ }).click();
+  await expect(panel.locator('[data-slot="result-bar"]')).toContainText("300 Treffer");
+  await panel.locator(".research-actions summary").first().click();
+  await panel.getByRole("link", { name: "Älteste zuerst" }).click();
+  await expect(panel.locator("article time").first()).toHaveText("05.01.2017");
+  await panel.locator(".research-actions summary").last().click();
+  await panel.getByRole("link", { name: "20 pro Seite" }).click();
+  await expect(panel.locator(".research-cards article")).toHaveCount(20);
+  await expect(panel.locator('[data-slot="result-bar"]')).toContainText("Seite 1 von 15");
 });

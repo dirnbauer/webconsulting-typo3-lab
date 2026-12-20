@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480">
+  <path d="M0 0h640v480H0z" fill="#152e4e"/>
+  <circle cx="492" cy="108" r="62" fill="#ffda91"/><circle cx="492" cy="108" r="82" fill="none" stroke="#dbb575" stroke-dasharray="2 8"/>
+  <path d="M0 419Q254 180 640 298v182H0" fill="#315266"/>
+  <path d="M0 308Q294 304 640 451v29H0" fill="#204849"/>
+  <g fill="#e5dcad"><circle cx="66" cy="75" r="3"/><circle cx="158" cy="159" r="4"/><circle cx="584" cy="216" r="2"/><circle cx="318" cy="43" r="3"/><circle cx="87" cy="247" r="2"/><path d="m201 38 3 12 12 3-12 3-3 12-3-12-12-3 12-3z"/></g>
+  <defs>
+    <g id="flower">
+      <path d="M0 270Q-35 77 0 0" fill="none" stroke="#9bbd77" stroke-width="6"/>
+      <path d="M-13 123Q-99 103-93 37q72 23 80 86M-14 186Q-2 89 66 90q-5 59-80 96" fill="#72ae84"/>
+      <path d="M0 0C-127-10-88-85-33-36c-40-95 61-87 40-20 47-80 97-11 38 22 107-17 63 63 4 41C47 73-3 53 0 0" fill="#f3a286"/>
+      <circle r="24" fill="#fcc24c"/><circle r="16" stroke="#a34235" stroke-width="3" stroke-dasharray="2 5" fill="none"/>
+    </g>
+    <g id="wing">
+      <path d="M0 0Q-94-137-156-52q30 88 122 73-80 12-49 57 43 23 83-45" fill="#ffd89a"/>
+      <path d="M-12 0Q-80-104-145-48q58 5 64 47l59 11M-22 26q-65 6-46 43l36-18" fill="#cc6146"/>
+      <circle cx="-85" cy="-29" r="19" fill="#342d50"/><circle cx="-85" cy="-29" r="10" fill="#fff0b4"/>
+    </g>
+  </defs>
+  <use href="#flower" transform="translate(99 364) scale(1.18)"/><use href="#flower" transform="translate(510 298) scale(.93)"/>
+  <use href="#flower" transform="translate(616 402) scale(.7)"/><use href="#flower" transform="translate(296 432) scale(.8)"/>
+  <g transform="translate(290 194) rotate(-23)">
+    <use href="#wing"/><use href="#wing" transform="scale(-1 1)"/>
+    <ellipse rx="12" ry="51" cy="15" fill="#482c36"/><path d="M0-17q-5-53-37-55M0-17q12-43 39-48" stroke="#ffdfa1" stroke-width="3" fill="none"/>
+  </g>
+</svg>

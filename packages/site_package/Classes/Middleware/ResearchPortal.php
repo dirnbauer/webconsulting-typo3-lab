@@ -28,6 +28,25 @@ final readonly class ResearchPortal implements MiddlewareInterface
         }
         // Uncached GET form. Only the portal consumes these parameters, outside TYPO3 routing.
         $filters = is_array($params['r'] ?? null) ? $params['r'] : [];
+        if (isset($filters['suggest'])) {
+            $query = is_string($filters['q'] ?? null) ? trim($filters['q']) : '';
+            $documents = [];
+            if (mb_strlen($query) >= 3) {
+                try {
+                    $matches = $this->search->find(['p' => '1', 'size' => '10'] + $filters);
+                    foreach (array_slice($matches['items'], 0, 5) as $item) {
+                        $documents[] = [
+                            'title' => $item['title'] . ($item['domain'] ? ' · Extern · ' . $item['domain'] : ''),
+                            'link' => $item['origin'] ?: $item['detailUrl'],
+                            'content' => $item['subject'],
+                        ];
+                    }
+                } catch (\Throwable) {
+                    return new JsonResponse([], 503);
+                }
+            }
+            return new JsonResponse(['documents' => $documents], 200, ['Cache-Control' => 'private, no-store']);
+        }
         if (isset($filters['related']) && is_string($filters['related'])) {
             $topic = $this->catalog->records(Catalog::TOPIC)[$filters['related']] ?? null;
             if (!$topic) {

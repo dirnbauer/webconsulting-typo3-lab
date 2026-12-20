@@ -922,8 +922,13 @@ goes back to `draft`, and the next hand-over updates the same campaign.
 - One lock per issue: two editors cannot hand over the same issue at once.
 - An issue of the dry run has to be handed over again after the switch to Brevo.
 - The link to Brevo leads to its start page. No address of a single campaign is documented.
-- **Not verified:** no request was ever sent to Brevo. Payloads and answers follow the published
-  reference. Cancelling sends the status `draft`.
+- **Live check, 20 December 2026.** The renderer and transport scheduled a campaign for a separate
+  one-address list. Brevo reported one delivery. The free plan refused tags, so the transport
+  now uses the internal name to recover drafts on that response. Creation, lookup and update
+  were checked with temporary drafts. Double opt-in restored the test address to the list after
+  confirmation. All seven wizard steps ran through the controller. Brevo delivered the wizard
+  test mail. The missing agreement date blocked live approval. An isolated offline run covered
+  approval, hand-over, scheduling, cancellation, rescheduling and status sync.
 
 ### Errors
 

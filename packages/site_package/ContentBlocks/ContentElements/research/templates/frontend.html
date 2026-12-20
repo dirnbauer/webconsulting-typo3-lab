@@ -7,26 +7,64 @@
 <f:asset.css identifier="research" href="{cb:assetPath()}/frontend.css"/>
 <f:asset.script identifier="research" src="{cb:assetPath()}/frontend.js" type="module"/>
 <f:variable name="s" value="{sp:research()}"/>
-<d:layout.section>
+<d:layout.section spacing="sm">
 <d:layout.container>
 <div class="research" lang="de">
     <f:if condition="{s.detail}">
         <f:then>
             <f:page.title>{s.detail.title} · Forschungsportal</f:page.title>
             <article class="research-detail">
-                <a href="?r[view]=picks#treffer">← Zum Forschungsportal</a>
-                <p class="research-kicker">{f:if(condition: "{s.detail.kind} == 'project'", then: 'Forschungsprojekt', else: 'Publikation')} · {s.detail.subject}</p>
-                <h1 lang="{s.detail.title_language}">{s.detail.title}</h1>
-                <p class="research-lead">{s.detail.summary}</p>
-                <dl>
-                    <div><dt>{f:if(condition: "{s.detail.kind} == 'project'", then: 'Projektbeginn', else: 'Veröffentlicht am')}</dt>
+                <a class="research-back" href="{s.back}"><d:atom.icon name="arrow-left" size="sm"/> Zum Forschungsportal</a>
+                <div class="research-intro">
+                    <div>
+                        <div class="research-labels">
+                            <d:atom.badge variant="secondary">{f:if(condition: "{s.detail.kind} == 'project'", then: 'Forschungsprojekt', else: 'Publikation')}</d:atom.badge>
+                            <a href="?r[topic][]={s.detail.topic}#treffer"><d:atom.icon name="{s.detail.icon}" size="sm"/>{s.detail.subject}</a>
+                        </div>
+                        <h1 lang="{s.detail.title_language}">{s.detail.title}</h1>
+                        <p class="research-lead">{s.detail.summary}</p>
+                    </div>
+                    <f:if condition="{s.detail.scene}">
+                        <img src="{f:uri.resource(path: 'ContentBlocks/site-package/research/scenes/{s.detail.scene}.svg', extensionName: 'SitePackage')}" alt="" width="640" height="480"/>
+                    </f:if>
+                </div>
+                <dl class="research-facts">
+                    <div><dt><d:atom.icon name="calendar" size="sm"/>{f:if(condition: "{s.detail.kind} == 'project'", then: 'Projektbeginn', else: 'Veröffentlicht am')}</dt>
                     <dd><time datetime="{s.detail.publication_date}">{s.detail.date}</time></dd></div>
-                    <f:if condition="{s.detail.organization}"><div><dt>Einrichtung</dt><dd>{s.detail.organization}</dd></div></f:if>
-                    <div><dt>Quelle</dt><dd>{f:if(condition: s.detail.demo, then: 'Fiktives Beispiel', else: 'Redaktion des Forschungsportals')}</dd></div>
+                    <f:if condition="{s.detail.organization}"><div><dt><d:atom.icon name="building" size="sm"/>Einrichtung</dt><dd>{s.detail.organization}</dd></div></f:if>
+                    <div><dt><d:atom.icon name="book-open" size="sm"/>Quelle</dt><dd>{f:if(condition: s.detail.demo, then: 'Fiktives Beispiel', else: 'Redaktion des Forschungsportals')}</dd></div>
+                    <f:if condition="{s.detail.priority}"><div><dt><d:atom.icon name="star" size="sm"/>Auswahl</dt><dd>Top Pick der Redaktion</dd></div></f:if>
                 </dl>
-                <f:if condition="{s.detail.details}"><h2>Einblick in die Forschung</h2><p class="research-body">{s.detail.details}</p></f:if>
-                <a href="?r[topic][]={s.detail.topic}#treffer">Alle Beiträge zum Thema „{s.detail.subject}“</a>
+                <div class="research-sections">
+                    <div class="research-story">
+                        <f:if condition="{s.detail.question}">
+                            <section><h2>Forschungsfrage</h2><p>{s.detail.question}</p></section>
+                        </f:if>
+                        <f:if condition="{s.detail.details}">
+                            <section><h2>Wie wir vorgehen</h2><p class="research-body">{s.detail.details}</p></section>
+                        </f:if>
+                        <f:if condition="{s.detail.impact}">
+                            <section><h2>Was das für die Praxis bedeutet</h2><p>{s.detail.impact}</p></section>
+                        </f:if>
+                    </div>
+                    <f:if condition="{s.detail.chart}">
+                        <list:molecule.comparison id="werte-{s.detail.uid}" data="{s.detail.chart}" tableLabel="Alle Werte als Tabelle" rowLabel="Vergleich">
+                            <f:fragment name="heading">
+                                <h2>{f:if(condition: s.detail.demo, then: 'Fiktive Messwerte', else: 'Messwerte im Vergleich')}</h2>
+                            </f:fragment>
+                        </list:molecule.comparison>
+                    </f:if>
+                </div>
             </article>
+            <section class="research-more">
+                <h2>Mehr zum Thema „{s.detail.subject}“</h2>
+                <f:if condition="{s.more}">
+                    <d:layout.recordGrid layout="cards" class="research-cards">
+                        <f:for each="{s.more}" as="item"><li><list:molecule.researchCard item="{item}"/></li></f:for>
+                    </d:layout.recordGrid>
+                </f:if>
+                <a href="?r[topic][]={s.detail.topic}#treffer">Alle Beiträge zum Thema „{s.detail.subject}“</a>
+            </section>
         </f:then>
         <f:else>
             <header>
@@ -44,84 +82,100 @@
                     <path d="M32 100V58m0 22Q2 79 9 50q24 4 23 30Zm0-12q-2-29 26-35 5 26-26 35Z"/>
                 </svg>
             </header>
-            <form tabindex="-1" id="suche" method="get" action="#treffer" role="search" aria-label="Forschungsportal">
+            <form id="treffer" tabindex="-1" method="get" action="#treffer" role="search" aria-label="Forschungsportal"
+                  class="tx_solr d-solr-create" data-shadcn-pattern="create-shell"
+                  data-suggest="{s.suggest}" data-suggest-param="r[q]" data-suggest-results="documents"
+                  data-suggest-header="Passende Beiträge" data-suggest-allow-empty="true">
                 <input type="hidden" name="r[view]" value="all"/>
-                <div class="research-query">
-                    <label>Suchbegriff<d:atom.input name="r[q]" type="search" value="{s.q}" placeholder="z. B. Wasser, Hitze oder DOI" attributes="{maxlength: 120}"/></label>
-                    <label>Datum von<d:atom.input type="date" name="r[from]" value="{s.from}"/></label>
-                    <label>Datum bis<d:atom.input type="date" name="r[to]" value="{s.to}"/></label>
-                    <d:atom.button type="submit"><d:atom.icon name="search" size="sm"/> Suchen</d:atom.button>
-                </div>
-                <p>Das Datum bezieht sich auf den Projektbeginn oder die Veröffentlichung. Ohne Auswahl suchen Sie in allen Bereichen.</p>
-                <fieldset>
-                    <legend>Art des Beitrags</legend>
-                    <div class="research-types">
-                        <f:for each="{s.facets.kind}" as="option">
-                            <list:molecule.iconFacet option="{option}" name="r[kind]"/>
-                        </f:for>
+                <input type="hidden" name="r[size]" value="{s.size}"/>
+                <input type="hidden" name="r[sort]" value="{s.sort}"/>
+                <div class="d-solr-create__grid">
+                    <div class="d-solr-create__sidebar" role="region" aria-label="Suchfilter" tabindex="0">
+                        <details class="d-solr-filters">
+                            <summary class="d-solr-filters__summary">Suchfilter</summary>
+                            <div class="d-solr-filters__body">
+                                <fieldset>
+                                    <legend>Art des Beitrags</legend>
+                                    <f:for each="{s.facets.kind}" as="option">
+                                        <list:molecule.iconFacet option="{option}" name="r[kind]"/>
+                                    </f:for>
+                                </fieldset>
+                                <fieldset class="research-topics">
+                                    <legend>Themen nach Trefferzahl</legend>
+                                    <f:for each="{s.facets.topic}" as="option">
+                                        <list:molecule.iconFacet option="{option}" name="r[topic]"/>
+                                    </f:for>
+                                </fieldset>
+                                <fieldset>
+                                    <legend>Zeitraum</legend>
+                                    <p>Projektbeginn oder Veröffentlichung</p>
+                                    <label>Datum von<d:atom.input type="date" name="r[from]" value="{s.from}"/></label>
+                                    <label>Datum bis<d:atom.input type="date" name="r[to]" value="{s.to}"/></label>
+                                </fieldset>
+                                <d:atom.button type="submit" variant="outline">Filter anwenden</d:atom.button>
+                            </div>
+                        </details>
                     </div>
-                </fieldset>
-                <fieldset>
-                    <legend>Themen nach Trefferzahl</legend>
-                    <div class="research-topics">
-                        <f:for each="{s.facets.topic}" as="option">
-                            <list:molecule.iconFacet option="{option}" name="r[topic]"/>
-                        </f:for>
+                    <div class="d-solr-create__main">
+                        <div class="d-solr-search" data-shadcn-pattern="search-results">
+                            <d:molecule.card class="tx-solr-search-form d-solr-command" attributes="{data-shadcn-pattern:'command-palette'}">
+                                <div class="d-solr-command__bar">
+                                    <span class="d-solr-command__icon" aria-hidden="true"><d:atom.icon name="search" size="sm"/></span>
+                                    <d:atom.input type="search" name="r[q]" id="suche" value="{s.q}" placeholder="Titel, Thema oder DOI"
+                                        class="tx-solr-q js-solr-q d-solr-command__input" attributes="{maxlength:120, aria-label:'Suchbegriff', data-d-solr-suggest:''}"/>
+                                    <d:atom.button type="submit" class="tx-solr-submit d-solr-command__submit">Suchen</d:atom.button>
+                                </div>
+                            </d:molecule.card>
+                            <f:if condition="{s.active}">
+                                <div class="d-solr-active-facets">
+                                    <f:for each="{s.active}" as="filter">
+                                        <d:atom.badge href="{filter.href}" variant="outline">
+                                            <span class="sr-only">Filter entfernen </span>{filter.label} <span aria-hidden="true">×</span>
+                                        </d:atom.badge>
+                                    </f:for>
+                                    <a href="?r[view]=picks#treffer">Filter löschen · Top Picks zuerst</a>
+                                </div>
+                            </f:if>
+                            <f:if condition="{s.error}">
+                                <f:then><p role="alert">{s.error}</p><a href="#suche">Eingaben prüfen</a></f:then>
+                                <f:else>
+                                    <h2 class="sr-only">Suchergebnisse</h2>
+                                    <d:molecule.resultBar>
+                                        <f:fragment name="count">{s.total} Treffer<f:if condition="{s.pages} > 1"> · Seite {s.page} von {s.pages}</f:if></f:fragment>
+                                        <f:fragment name="controls">
+                                            <div class="research-actions">
+                                                <list:molecule.resultMenu label="Sortierung" value="{s.sortLabel}" options="{s.sorts}"/>
+                                                <list:molecule.resultMenu label="Trefferzahl" value="{s.size} pro Seite" options="{s.sizes}"/>
+                                            </div>
+                                        </f:fragment>
+                                    </d:molecule.resultBar>
+                                    <f:if condition="{s.total}">
+                                        <f:then>
+                                            <d:layout.recordGrid layout="rows" class="d-solr-results-list research-cards">
+                                                <f:for each="{s.items}" as="item">
+                                                    <li><list:molecule.researchCard item="{item}" query="{s.q}"/></li>
+                                                </f:for>
+                                            </d:layout.recordGrid>
+                                        </f:then>
+                                        <f:else><d:molecule.emptyState class="d-solr-no-results">Keine Treffer. Versuchen Sie einen kürzeren Suchbegriff oder erweitern Sie den Zeitraum.</d:molecule.emptyState></f:else>
+                                    </f:if>
+                                    <f:if condition="{s.pages} > 1">
+                                        <nav aria-label="Ergebnisseiten"><ul>
+                                            <f:for each="{s.links}" as="link" key="number">
+                                                <d:molecule.paginationItem page="{number}" currentPage="{s.page}" totalPages="{s.pages}" href="{link}"/>
+                                            </f:for>
+                                        </ul></nav>
+                                    </f:if>
+                                    <div class="research-actions">
+                                        <a href="#suche">Suche ändern</a>
+                                        <f:if condition="{s.related}"><a href="#vergleich" data-related-link hidden="hidden">Internationaler Vergleich</a></f:if>
+                                    </div>
+                                </f:else>
+                            </f:if>
+                        </div>
                     </div>
-                </fieldset>
-                <div class="research-actions">
-                    <d:atom.button type="submit" variant="outline">Filter anwenden</d:atom.button>
-                    <a href="?r[view]=all#treffer">Alle nach Datum</a>
-                    <a href="?r[view]=picks#treffer">Filter löschen · Top Picks zuerst</a>
                 </div>
             </form>
-            <div id="treffer" tabindex="-1">
-                <f:if condition="{s.error}">
-                    <f:then><p role="alert">{s.error}</p><a href="#suche">Eingaben prüfen</a></f:then>
-                    <f:else>
-                        <h2>{f:if(condition: s.picks, then: 'Alle Beiträge · Top Picks zuerst', else: 'Suchergebnisse')}</h2>
-                        <d:molecule.resultBar>
-                            <f:fragment name="count">{s.total} Treffer<f:if condition="{s.pages} > 1"> · Seite {s.page} von {s.pages}</f:if></f:fragment>
-                            <f:fragment name="controls">
-                                <div class="research-actions">
-                                    <f:if condition="{s.related}"><a href="#vergleich" data-related-link hidden="hidden">Internationaler Vergleich</a></f:if>
-                                    <a href="#suche">Suche ändern</a>
-                                </div>
-                            </f:fragment>
-                        </d:molecule.resultBar>
-                        <f:if condition="!{s.total}"><d:molecule.emptyState>Keine Treffer. Versuchen Sie einen kürzeren Suchbegriff oder erweitern Sie den Zeitraum.</d:molecule.emptyState></f:if>
-                        <div class="research-cards">
-                            <f:for each="{s.items}" as="item">
-                                <d:molecule.recordCard headingTag="h3" layout="list" class="d-solr-result-card">
-                                    <f:fragment name="badges">
-                                        <f:if condition="{item.priority}"><d:atom.badge><d:atom.icon name="star" size="xs"/> Top Pick</d:atom.badge></f:if>
-                                        <d:atom.badge variant="secondary">{f:if(condition: "{item.kind} == 'project'", then: 'Forschungsprojekt', else: 'Publikation')}</d:atom.badge>
-                                        <f:if condition="{item.demo}"><d:atom.badge variant="outline">Fiktives Beispiel</d:atom.badge></f:if>
-                                        <time datetime="{item.publication_date}">{item.date}</time>
-                                    </f:fragment>
-                                    <f:fragment name="title">
-                                        <f:if condition="{item.origin}">
-                                            <f:then><a href="{item.origin}" rel="noreferrer"><span lang="{item.title_language}">{item.title}</span> <span class="research-external">↗ Extern · {item.domain}</span></a></f:then>
-                                            <f:else><a href="?r[id]={item.uid}" lang="{item.title_language}">{item.title}</a></f:else>
-                                        </f:if>
-                                    </f:fragment>
-                                    <f:fragment name="text"><p class="research-lead">{item.summary}</p></f:fragment>
-                                    <f:fragment name="facts">
-                                        <p>{item.subject}<f:if condition="{item.organization}"> · {item.organization}</f:if></p>
-                                    </f:fragment>
-                                </d:molecule.recordCard>
-                            </f:for>
-                        </div>
-                        <f:if condition="{s.pages} > 1">
-                            <nav aria-label="Ergebnisseiten"><ul>
-                                <f:for each="{s.links}" as="link" key="number">
-                                    <d:molecule.paginationItem page="{number}" currentPage="{s.page}" totalPages="{s.pages}" href="{link}"/>
-                                </f:for>
-                            </ul></nav>
-                        </f:if>
-                    </f:else>
-                </f:if>
-            </div>
         </f:else>
     </f:if>
     <f:if condition="{s.related}">

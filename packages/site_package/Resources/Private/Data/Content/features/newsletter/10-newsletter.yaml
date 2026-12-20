@@ -775,17 +775,17 @@ blocks:
       hu: '<p>Különben bárki beírhatná más címét, és megtudhatná, hogy az illető megkapja-e a hírlevelet. Ezért közvetlenül az űrlap után minden címre ugyanaz a válasz. A „már feliratkozott” üzenet csak a levélben lévő hivatkozás megnyitása után vagy a bejelentkezett tag profiljában jelenik meg.</p>'
   - id: limits-tested
     type: callout
-    variant: warning
+    variant: info
     header:
-      en: 'Not tried with a real Brevo account yet'
-      de: 'Noch nicht mit einem echten Brevo-Konto erprobt'
-      zh: '尚未使用真实的 Brevo 账户试用'
-      hu: 'Valódi Brevo-fiókkal még nem próbáltuk ki'
+      en: 'Delivery and double opt-in tested with Brevo'
+      de: 'Versand und Double-Opt-in mit Brevo getestet'
+      zh: '已通过 Brevo 测试邮件投递和双重确认订阅'
+      hu: 'Kézbesítés és kettős megerősítés a Brevóval'
     html:
-      en: '<p>The connection follows Brevo’s documentation and is checked by automated tests against simulated answers. It has not sent a campaign through a live account.</p>'
-      de: '<p>Die Anbindung folgt der Dokumentation von Brevo und wird mit automatischen Tests gegen nachgestellte Antworten geprüft. Über ein echtes Konto hat sie noch keine Kampagne versendet.</p>'
-      zh: '<p>接口依照 Brevo 的文档实现，并通过针对模拟应答的自动化测试，但尚未通过真实账户发送过营销活动。</p>'
-      hu: '<p>A kapcsolat a Brevo dokumentációját követi, és automatikus tesztek ellenőrzik szimulált válaszokkal. Valódi fiókon keresztül még nem küldött kampányt.</p>'
+      en: '<p>Brevo delivered a scheduled campaign to one test address. A separate sign-up added that address to the test list only after confirmation. The seven-step wizard also sent a test email. A missing agreement date blocked live approval, so we tested the remaining steps with simulated Brevo replies.</p>'
+      de: '<p>Brevo stellte eine geplante Kampagne an eine einzige Testadresse zu. Bei der anschließenden Anmeldung kam die Adresse erst nach der Bestätigung wieder auf die Testliste. Auch die Testmail aus dem Assistenten kam an. Weil das Datum des Auftragsverarbeitungsvertrags fehlte, war die Freigabe gesperrt. Die weiteren Schritte haben wir mit simulierten Brevo-Antworten getestet.</p>'
+      zh: '<p>Brevo 将定时发送的邮件投递到了唯一的测试地址。重新订阅时，只有点击确认链接后，该地址才回到测试列表中。七步向导发出的测试邮件也已送达。由于缺少数据处理协议的签订日期，系统阻止了正式审批。我们使用模拟的 Brevo 响应测试了后续步骤。</p>'
+      hu: '<p>A Brevo egyetlen tesztcímre kézbesítette az ütemezett kampányt. Az újbóli feliratkozáskor a cím csak a megerősítés után került vissza a tesztlistára. A hétlépéses varázsló tesztlevele is megérkezett. Az adatfeldolgozási szerződés dátuma hiányzott, ezért a rendszer letiltotta az éles jóváhagyást. A további lépéseket szimulált Brevo-válaszokkal teszteltük.</p>'
   - id: sources
     type: sources
     items:

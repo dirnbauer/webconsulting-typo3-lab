@@ -21,7 +21,7 @@ try {
         const page = await tab();
         await open(page, '/features/downloads/public/');
         const title = page.getByText('Guide to the member area').first();
-        await region(page, file('public'), { at: page.getByRole('heading', { name: 'For everybody' }).first(), left: 24, top: 70, width: 700, text: title });
+        await region(page, file('public'), { at: page.getByRole('heading', { name: 'Getting started' }).first(), left: 24, top: 70, width: 700, text: title });
         const wide = await tab({ width: 900 });
         await open(wide, '/features/downloads/');
         const table = wide.getByText('Member with the link of somebody else').first();
@@ -53,7 +53,7 @@ try {
             }
             await open(one, '/features/downloads/members/');
             if (wanted('members')) {
-                const heading = one.getByRole('heading', { name: 'For all members' }).first();
+                const heading = one.getByRole('heading', { name: 'Profile and access' }).first();
                 await region(one, file('members'), { at: heading, left: 24, top: 30, width: 700, text: one.getByText('Checklist for a complete profile').first() });
                 await region(one, file('group'), { at: one.getByText('One more list for one group').first(), left: 80, top: 120, width: 700, text: one.getByText('One more list for one group').first() });
                 await one.setViewportSize({ width: 1024, height: 900 });

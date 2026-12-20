@@ -35,7 +35,7 @@ use Webconsulting\SitePackage\Features\Downloads\SampleFiles;
  *   is outside the document root, so no address of the web server leads to it.
  * - the sample files with titles in every language,
  * - one file collection per folder, and the lists that show them,
- * - the group "Project team", the only one that sees the third list,
+ * - the group "Project team", the only one that sees the team list,
  * - a cache lifetime of one day for the member page, which limits its links.
  *
  * Pages, elements and groups are found by slug, marker and title: their uids
@@ -53,14 +53,16 @@ final class SeedDownloadsCommand extends Command
     private const string GROUP = 'Project team';
     private const string STORAGE = 'Member downloads (protected)';
     private const string STORAGE_DIRECTORY = 'member-downloads';
-    private const string PUBLIC_FOLDER = 'member-area';
-    /** Folder of the sample files => element that lists them. */
+    /** Folder of the sample files => content element and file collection title. */
     private const array LISTS = [
-        'public' => 'downloadspublic:files',
-        'members' => 'downloadsmembers:members',
-        'team' => 'downloadsmembers:team',
+        'public' => ['downloadspublic:files', 'Downloads for everybody'],
+        'checklists' => ['downloadspublic:checklists', 'Editorial checklists'],
+        'templates' => ['downloadspublic:templates', 'Planning templates'],
+        'members' => ['downloadsmembers:members', 'Downloads for members'],
+        'workshops' => ['downloadsmembers:workshops', 'Workshops for members'],
+        'meetings' => ['downloadsmembers:meetings', 'Meeting templates for members'],
+        'team' => ['downloadsmembers:team', 'Downloads for the project team'],
     ];
-    private const array COLLECTIONS = ['public' => 'Downloads for everybody', 'members' => 'Downloads for members', 'team' => 'Downloads for the project team'];
 
     public function __construct(
         private readonly ConnectionPool $pool,
@@ -117,20 +119,26 @@ final class SeedDownloadsCommand extends Command
         $protected = $this->storages->getStorageObject((string)$storageUid);
         $languages = $this->languages($records);
 
+        $folders = [];
+        foreach (self::LISTS as $key => $_) {
+            $publicFolder = SampleFiles::PUBLIC_FOLDERS[$key] ?? null;
+            $folders[$key] = $publicFolder === null ? [$protected, $key] : [$default, $publicFolder];
+        }
         $changes = 0;
         foreach (SampleFiles::all() as $sample) {
-            [$storage, $folder] = $sample['folder'] === 'public' ? [$default, self::PUBLIC_FOLDER] : [$protected, $sample['folder']];
+            [$storage, $folder] = $folders[$sample['folder']];
             [$file, $changed] = $this->file($storage, $folder, $sample['path'], $sample['file']);
             $changes += (int)$changed;
             foreach ($languages as $languageId => $code) {
                 $changes += $this->metadata($file->getUid(), $languageId, ['title' => $sample['title'][$code], 'description' => $sample['description'][$code]]);
             }
         }
-        foreach (self::LISTS as $folder => $marker) {
-            $identifier = $folder === 'public' ? $default->getUid() . ':/' . self::PUBLIC_FOLDER . '/' : $storageUid . ':/' . $folder . '/';
-            $collection = $this->uid('sys_file_collection', ['pid' => $records, 'title' => self::COLLECTIONS[$folder]])
-                ?? $this->create('sys_file_collection', ['pid' => $records, 'title' => self::COLLECTIONS[$folder], 'type' => 'folder', 'folder_identifier' => $identifier]);
-            $fields = ['file_collections' => (string)$collection] + ($folder === 'team' ? ['fe_group' => (string)$group] : []);
+        foreach (self::LISTS as $key => [$marker, $title]) {
+            [$storage, $folder] = $folders[$key];
+            $identifier = $storage->getUid() . ':/' . $folder . '/';
+            $collection = $this->uid('sys_file_collection', ['pid' => $records, 'title' => $title])
+                ?? $this->create('sys_file_collection', ['pid' => $records, 'title' => $title, 'type' => 'folder', 'folder_identifier' => $identifier]);
+            $fields = ['file_collections' => (string)$collection] + ($key === 'team' ? ['fe_group' => (string)$group] : []);
             $changes += $this->elements(DeveloperToolsPayload::MARKER_PREFIX . $marker, $fields);
         }
         // A link lives as long as its page may stay in the cache, plus an hour.
