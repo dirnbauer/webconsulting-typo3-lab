@@ -23,7 +23,7 @@ settings is a demo value: nobody has checked a Brevo account.
 
 | Part | Source |
 |---|---|
-| Page and folder for the records (11160, 11161) | `Data/Content/features/newsletter/*.yaml` |
+| Page and folder for the records (12160, 12161) | `Data/Content/features/newsletter/*.yaml` |
 | Pages a sign-up ends on (11060 to 11067) and the Powermail form (11100) | seed commands of `webcon_newsletter`; `Features/Newsletter/PinnedPageUids.php` gives them the uids the site settings name |
 | Introduction at the top of these pages | `Data/Newsletter/introductions.yaml` |
 | Sample issue "Lab letter, January 2027" | `Features/Newsletter/SampleIssue.php` |
@@ -42,7 +42,7 @@ typo3() { ddev exec env WEBCON_NEWSLETTER_FORCE_DRYRUN=1 vendor/bin/typo3 "$@"; 
 typo3 sitepackage:seed-developer-tools --feature=newsletter
 typo3 sitepackage:seed-newsletter
 typo3 sitepackage:films:seed --film=newsletter
-typo3 sitepackage:content:translate --site=desiderio --pages=11061,11062,11063,11064,11065,11066,11067,11100,11160,11161
+typo3 sitepackage:content:translate --site=desiderio --pages=11061,11062,11063,11064,11065,11066,11067,11100,12160,12161
 typo3 cache:flush
 ```
 
