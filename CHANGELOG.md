@@ -4,6 +4,11 @@ All notable changes to Webconsulting TYPO3 Lab are documented in this file.
 
 ## Unreleased
 
+### Address search — 2026-12-20
+
+- Desiderio 4.45.5 shows the industry and services as badges on address
+  results. Long labels wrap on phones. The address link stays on the name.
+
 ### Maps and address search — 2026-12-20
 
 - The Lab serves OpenStreetMap tiles through its own cache and displays them
