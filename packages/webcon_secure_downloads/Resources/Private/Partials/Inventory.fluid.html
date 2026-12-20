@@ -20,7 +20,7 @@
                 <f:translate key="{lll}limit" />
             </f:be.infobox>
         </f:if>
-        <div class="card-container">
+        <div class="row row-cols-1 row-cols-sm-3 g-3 mb-3">
             <f:render section="Metric" arguments="{title: '{lll}files', value: '{files -> f:count()}'}" />
             <f:render section="Metric" arguments="{title: '{lll}folders', value: '{folders -> f:count()}'}" />
             <f:render section="Metric" arguments="{title: '{lll}totalSize', value: '{bytes -> f:format.bytes(decimals: 1)}'}" />
@@ -39,13 +39,13 @@
 </f:if>
 
 <f:section name="Metric">
-    <div class="card card-size-small">
-        <div class="card-header">
-            <div class="card-header-body">
-                <h3 class="card-title"><f:translate key="{title}" /></h3>
+    <div class="col">
+        <div class="card h-100 mb-0">
+            <div class="card-body">
+                <h3 class="h5 text-variant mb-1"><f:translate key="{title}" /></h3>
+                <p class="h2 mb-0">{value}</p>
             </div>
         </div>
-        <div class="card-body"><p class="h3 mb-0">{value}</p></div>
     </div>
 </f:section>
 
@@ -55,10 +55,7 @@
         <form class="row g-2 align-items-end mb-3" role="search">
             <div class="col-12 col-md">
                 <label for="file-search" class="form-label"><f:translate key="{lll}search" /></label>
-                <div class="input-group">
-                    <span class="input-group-text"><core:icon identifier="actions-search" /></span>
-                    <input id="file-search" name="search" class="form-control" type="search" autocomplete="off" />
-                </div>
+                <input id="file-search" name="search" class="form-control" type="search" autocomplete="off" />
             </div>
             <div class="col-6 col-md-3">
                 <label for="file-folder" class="form-label"><f:translate key="{lll}folder" /></label>
