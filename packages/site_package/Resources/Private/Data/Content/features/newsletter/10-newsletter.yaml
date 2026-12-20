@@ -21,6 +21,14 @@ abstract: *intro
 blocks:
   - id: intro
     type: hero
+    layout: split
+    image:
+      file: newsletter/backend-images.webp
+      alt:
+        en: 'Step 3 in TYPO3 shows the article title and summary beside a photo of two people at a laptop. The editor has selected “Show image”.'
+        de: 'Schritt 3 in TYPO3 zeigt Titel und Kurztext neben einem Foto von zwei Personen am Laptop. Die Option „Bild anzeigen“ ist aktiviert.'
+        zh: 'TYPO3 第 3 步中，文章标题和摘要旁是一张两人使用笔记本电脑的照片。编辑已勾选“显示图片”。'
+        hu: 'A TYPO3 harmadik lépésében a cím és az összefoglaló mellett két ember látható egy laptopnál. A szerkesztő bejelölte a „Kép megjelenítése” lehetőséget.'
     eyebrow:
       en: 'TYPO3 extension'
       de: 'TYPO3-Extension'
@@ -90,6 +98,251 @@ blocks:
           de: '<p>Nach der Freigabe legt TYPO3 die Kampagne in Brevo an, als Entwurf oder mit Versandtermin. Den Versand übernimmt Brevo.</p>'
           zh: '<p>审批通过后，TYPO3 在 Brevo 中创建营销活动，可为草稿或设定发送时间。发送由 Brevo 完成。</p>'
           hu: '<p>A jóváhagyás után a TYPO3 létrehozza a kampányt a Brevóban vázlatként vagy küldési időponttal. A küldést a Brevo végzi.</p>'
+  - id: backend
+    type: section
+    anchor: backend
+    header:
+      en: 'What editors see'
+      de: 'Was die Redaktion sieht'
+      zh: '编辑看到的界面'
+      hu: 'Amit a szerkesztők látnak'
+    text:
+      en: 'The backend of this lab needs a login. The pictures show the newsletter module in the dry run, with its English interface. Further down you see the finished mail.'
+      de: 'Das Backend dieses Labors braucht einen Login. Die Bilder zeigen das Newsletter-Modul im Probelauf, mit englischer Oberfläche. Weiter unten sehen Sie die fertige Mail.'
+      zh: '本实验站的后台需要登录。图片展示试运行中的通讯模块（英文界面），再往下可以看到完成的邮件。'
+      hu: 'A labor háttérfelületéhez bejelentkezés kell. A képek a hírlevélmodult mutatják próbaüzemben, angol felülettel. Lejjebb a kész levél látható.'
+  - id: backend-cards
+    type: cards
+    columns: '3'
+    items:
+      - icon: file-text
+        title: {en: 'Issues', de: 'Ausgaben', zh: '期刊列表', hu: 'Lapszámok'}
+        text:
+          en: '<p>The list with the state of every issue, the seven steps, the test mail and a log of who did what.</p>'
+          de: '<p>Die Liste mit dem Status jeder Ausgabe, die sieben Schritte, die Testmail und ein Protokoll, wer was getan hat.</p>'
+          zh: '<p>包含每期状态的列表、七个步骤、测试邮件以及操作日志。</p>'
+          hu: '<p>A számok listája állapottal, a hét lépés, a tesztlevél és a napló arról, ki mit tett.</p>'
+      - icon: settings
+        title: {en: 'Master data', de: 'Stammdaten', zh: '主数据', hu: 'Törzsadatok'}
+        text:
+          en: '<p>Sender, company data, sign-up, theme and standard texts of each site. The module names what is still missing.</p>'
+          de: '<p>Absender, Firmendaten, Anmeldung, Theme und Standardtexte jeder Website. Das Modul nennt, was noch fehlt.</p>'
+          zh: '<p>各网站的发件人、公司信息、订阅、主题和标准文本。模块会指出还缺少什么。</p>'
+          hu: '<p>Az egyes webhelyek feladója, cégadatai, feliratkozása, témája és alapszövegei. A modul megnevezi, mi hiányzik még.</p>'
+      - icon: mail
+        title: {en: 'Client tests', de: 'Mailprogramm-Tests', zh: '邮件客户端测试', hu: 'Levelezőprogram-tesztek'}
+        text:
+          en: '<p>Built-in checks of the mail, and the way to a testing service that shows it in real mail programs.</p>'
+          de: '<p>Eingebaute Prüfungen der Mail und der Weg zu einem Testdienst, der sie in echten Mailprogrammen zeigt.</p>'
+          zh: '<p>内置的邮件检查，以及通往测试服务的入口，可查看邮件在真实客户端中的显示效果。</p>'
+          hu: '<p>A levél beépített ellenőrzései és az út egy tesztszolgáltatáshoz, amely valódi levelezőprogramokban mutatja meg.</p>'
+  - id: backend-gallery
+    # Pictures: Build/Film/footage/newsletter/backend-gallery.mjs
+    type: gallery
+    columns: '3'
+    header:
+      en: 'The newsletter module in the backend'
+      de: 'Das Newsletter-Modul im Backend'
+      zh: '后台中的新闻通讯模块'
+      hu: 'A hírlevélmodul a háttérfelületen'
+    text:
+      en: 'Follow the sample issue through all seven steps. Select a thumbnail to enlarge it.'
+      de: 'Sehen Sie alle sieben Schritte am Beispiel einer Ausgabe. Wählen Sie ein Vorschaubild, um es zu vergrößern.'
+      zh: '以示例期刊为例，查看全部七个步骤。点击缩略图即可放大。'
+      hu: 'Kövesse végig a mintaszám elkészítésének hét lépését. A nagyításhoz válasszon egy bélyegképet.'
+    items:
+      - file: newsletter/backend-overview.webp
+        title:
+          en: 'Content → Newsletter'
+          de: 'Inhalt → Newsletter'
+          zh: '内容 → 新闻通讯'
+          hu: 'Tartalom → Hírlevél'
+        text:
+          en: 'The module sits in the content area and has three pages.'
+          de: 'Das Modul liegt im Bereich Inhalt und hat drei Seiten.'
+          zh: '该模块位于内容区域，包含三个页面。'
+          hu: 'A modul a tartalom területén van, és három oldala van.'
+        alt:
+          en: 'TYPO3 backend with the menu on the left and the module Newsletter open. Three cards lead to Issues, Master data and Client tests.'
+          de: 'TYPO3-Backend mit dem Menü links und dem geöffneten Modul Newsletter. Drei Karten führen zu Ausgaben, Stammdaten und Mailprogramm-Tests.'
+          zh: 'TYPO3 后台，左侧为菜单，已打开新闻通讯模块。三张卡片分别通往期刊列表、主数据和邮件客户端测试。'
+          hu: 'TYPO3-háttérfelület, balra a menü, megnyitva a Hírlevél modul. Három kártya vezet a számokhoz, a törzsadatokhoz és a levelezőprogram-tesztekhez.'
+      - file: newsletter/backend-issues.webp
+        title:
+          en: 'Issues'
+          de: 'Ausgaben'
+          zh: '期刊列表'
+          hu: 'Lapszámok'
+        text:
+          en: 'Every issue with its date, state and recipients.'
+          de: 'Jede Ausgabe mit Datum, Status und Empfängerkreis.'
+          zh: '每一期的日期、状态和收件人。'
+          hu: 'Minden szám dátummal, állapottal és címzettekkel.'
+        alt:
+          en: 'List of the issues with name, date, language, state and recipients, and buttons to continue, preview, duplicate and delete.'
+          de: 'Liste der Ausgaben mit Name, Datum, Sprache, Status und Empfängerkreis, dazu Buttons zum Fortsetzen, Ansehen, Duplizieren und Löschen.'
+          zh: '期刊列表，显示名称、日期、语言、状态和收件人，并有继续、预览、复制和删除按钮。'
+          hu: 'A számok listája névvel, dátummal, nyelvvel, állapottal és címzettekkel, valamint gombokkal a folytatáshoz, előnézethez, másoláshoz és törléshez.'
+      - file: newsletter/backend-issue.webp
+        title:
+          en: 'Step 1: issue'
+          de: 'Schritt 1: Ausgabe'
+          zh: '第 1 步：期刊'
+          hu: '1. lépés: lapszám'
+        text:
+          en: 'The internal name helps editors find the issue. Readers see the subject line in their inbox.'
+          de: 'Am internen Namen erkennt die Redaktion die Ausgabe. Im Posteingang sehen die Leserinnen und Leser den Betreff.'
+          zh: '内部名称方便编辑查找期刊。读者在收件箱中看到的是邮件主题。'
+          hu: 'A belső név alapján a szerkesztők megtalálják a lapszámot. Az olvasók a levél tárgyát látják a beérkező levelek között.'
+        alt:
+          en: 'Step 1 of 7 with the name “Lab letter, January 2027” and fields for the occasion and language.'
+          de: 'Schritt 1 von 7 mit dem Namen „Lab letter, January 2027“ und Feldern für Anlass und Sprache.'
+          zh: '第 1 步（共 7 步），显示名称“Lab letter, January 2027”以及场合和语言字段。'
+          hu: 'Az első lépés a hétből, a „Lab letter, January 2027” névvel, az alkalom és a nyelv mezőjével.'
+      - file: newsletter/backend-content.webp
+        title:
+          en: 'Step 2: content'
+          de: 'Schritt 2: Inhalte'
+          zh: '第 2 步：内容'
+          hu: '2. lépés: tartalom'
+        text:
+          en: 'Pages and news that go into the mail.'
+          de: 'Seiten und News, die in die Mail kommen.'
+          zh: '要放入邮件的页面和新闻。'
+          hu: 'Oldalak és hírek, amelyek a levélbe kerülnek.'
+        alt:
+          en: 'Step 2 of 7 with the chosen pages, among them events, glossary and address directory. Each has a button to remove it.'
+          de: 'Schritt 2 von 7 mit den gewählten Seiten, darunter Veranstaltungen, Glossar und Adressverzeichnis. Jede hat einen Button zum Entfernen.'
+          zh: '第 2 步（共 7 步），显示已选页面，包括活动、术语表和地址目录，每项都有移除按钮。'
+          hu: 'A 7 lépésből a 2., a kiválasztott oldalakkal, köztük a rendezvényekkel, a fogalomtárral és a címjegyzékkel. Mindegyikhez eltávolító gomb tartozik.'
+      - file: newsletter/backend-texts.webp
+        title:
+          en: 'Step 3: texts'
+          de: 'Schritt 3: Texte'
+          zh: '第 3 步：文本'
+          hu: '3. lépés: szövegek'
+        text:
+          en: 'Title and summary of each item, with an AI suggestion on request.'
+          de: 'Titel und Zusammenfassung jedes Eintrags, auf Wunsch mit KI-Vorschlag.'
+          zh: '每个条目的标题和摘要，可按需获取 AI 建议。'
+          hu: 'Minden tétel címe és összefoglalója, kérésre MI-javaslattal.'
+        alt:
+          en: 'Step 3 of 7 with the first of eight items: fields for title and text, each with a count of its characters.'
+          de: 'Schritt 3 von 7 mit dem ersten von acht Einträgen: Felder für Titel und Text, jeweils mit Zeichenzähler.'
+          zh: '第 3 步（共 7 步），显示八个条目中的第一个：标题和文本字段，均带字符计数。'
+          hu: 'A 7 lépésből a 3., a nyolc tétel közül az elsővel: mező a címnek és a szövegnek, mindkettőnél karakterszámláló.'
+      - file: newsletter/backend-recipients.webp
+        title:
+          en: 'Step 4: recipients'
+          de: 'Schritt 4: Empfängerkreis'
+          zh: '第 4 步：收件人'
+          hu: '4. lépés: címzettek'
+        text:
+          en: 'Lists and segments from Brevo, here with fictional numbers.'
+          de: 'Listen und Segmente aus Brevo, hier mit erfundenen Zahlen.'
+          zh: '来自 Brevo 的列表和细分，此处数字为虚构。'
+          hu: 'Listák és szegmensek a Brevóból, itt kitalált számokkal.'
+        alt:
+          en: 'Step 4 of 7 with three fictional demo lists. List A with 120 contacts is chosen.'
+          de: 'Schritt 4 von 7 mit drei erfundenen Demo-Listen. Gewählt ist Liste A mit 120 Kontakten.'
+          zh: '第 4 步（共 7 步），显示三个虚构的演示列表，已选择有 120 个联系人的列表 A。'
+          hu: 'A 7 lépésből a 4., három kitalált bemutatólistával. A 120 kapcsolatot tartalmazó A lista van kiválasztva.'
+      - file: newsletter/backend-theme.webp
+        title:
+          en: 'Step 5: design'
+          de: 'Schritt 5: Gestaltung'
+          zh: '第 5 步：设计'
+          hu: '5. lépés: arculat'
+        text:
+          en: 'The theme of the site is chosen, 14 others are one click away.'
+          de: 'Das Theme der Website ist gewählt, 14 weitere sind einen Klick entfernt.'
+          zh: '已选用网站主题，另外 14 个主题一键可换。'
+          hu: 'A webhely témája van kiválasztva, további 14 egy kattintásra van.'
+        alt:
+          en: 'Step 5 of 7 with 15 themes as tiles with colour samples. Lagoon is marked as the theme of the site.'
+          de: 'Schritt 5 von 7 mit 15 Themes als Kacheln mit Farbmustern. Lagoon ist als Theme der Website markiert.'
+          zh: '第 5 步（共 7 步），以带颜色样本的方块显示 15 个主题，Lagoon 标记为网站主题。'
+          hu: 'A 7 lépésből az 5., 15 téma színmintás csempéken. A Lagoon van a webhely témájaként megjelölve.'
+      - file: newsletter/backend-preview.webp
+        title:
+          en: 'Step 5: mail preview'
+          de: 'Schritt 5: Mailvorschau'
+          zh: '第 5 步：邮件预览'
+          hu: '5. lépés: a levél előnézete'
+        text:
+          en: 'Switch between desktop and phone widths and check the mail in light and dark mode.'
+          de: 'Wechseln Sie zwischen Desktop- und Handybreite und prüfen Sie die Mail im hellen und dunklen Modus.'
+          zh: '切换桌面和手机宽度，检查邮件在浅色和深色模式下的显示效果。'
+          hu: 'Váltson az asztali és a mobilnézet között, és nézze meg a levelet világos és sötét módban.'
+        alt:
+          en: 'TYPO3 shows the January lab letter in the desktop preview, with controls for screen width and colour scheme above the mail.'
+          de: 'TYPO3 zeigt die Januarausgabe des Lab Letters in der Desktop-Vorschau. Über der Mail lässt sich die Bildschirmbreite und das Farbschema wählen.'
+          zh: 'TYPO3 在桌面预览中显示一月刊，邮件上方可选择屏幕宽度和配色方案。'
+          hu: 'A januári Lab letter asztali előnézete a TYPO3-ban. A levél fölött a képernyő szélessége és a színséma állítható be.'
+      - file: newsletter/backend-checks.webp
+        title:
+          en: 'Step 6: checks'
+          de: 'Schritt 6: Prüfungen'
+          zh: '第 6 步：检查'
+          hu: '6. lépés: ellenőrzés'
+        text:
+          en: 'The checks show what would stop the hand-over.'
+          de: 'Die Prüfungen zeigen, was die Übergabe aufhalten würde.'
+          zh: '检查会显示哪些问题会阻止移交。'
+          hu: 'Az ellenőrzés megmutatja, mi akadályozná az átadást.'
+        alt:
+          en: 'Step 6 of 7: nothing blocks the hand-over, 23 checks passed, one warning because no test mail was sent.'
+          de: 'Schritt 6 von 7: Nichts hält die Übergabe auf, 23 Prüfungen sind bestanden, eine Warnung wegen der fehlenden Testmail.'
+          zh: '第 6 步（共 7 步）：没有阻止移交的问题，23 项检查通过，一条警告提示尚未发送测试邮件。'
+          hu: 'A 7 lépésből a 6.: semmi sem akadályozza az átadást, 23 ellenőrzés sikeres, egy figyelmeztetés a hiányzó tesztlevél miatt.'
+      - file: newsletter/backend-approval.webp
+        title:
+          en: 'Step 7: hand-over'
+          de: 'Schritt 7: Übergabe'
+          zh: '第 7 步：移交'
+          hu: '7. lépés: átadás'
+        text:
+          en: 'Before approval, the editor can check the details and go back to any step to make changes.'
+          de: 'Vor der Freigabe kann die Redaktion alle Angaben prüfen und direkt zum jeweiligen Schritt zurückspringen.'
+          zh: '批准前，编辑可以核对各项信息，并直接返回相应步骤进行修改。'
+          hu: 'Jóváhagyás előtt a szerkesztő ellenőrizheti az adatokat, és a módosításhoz visszaléphet a megfelelő lépéshez.'
+        alt:
+          en: 'Step 7 of 7 shows eight items, demo list A and the Lagoon theme. The dry run sends nothing.'
+          de: 'Schritt 7 von 7 zeigt acht Beiträge, die Demoliste A und das Theme Lagoon. Im Probelauf wird nichts verschickt.'
+          zh: '第 7 步（共 7 步）显示 8 篇文章、演示列表 A 和 Lagoon 主题。试运行不会发送邮件。'
+          hu: 'A 7. lépés összesítése nyolc bejegyzéssel, az A jelű demólistával és a Lagoon témával. A próbaüzemben nem megy ki levél.'
+      - file: newsletter/backend-master-data.webp
+        title:
+          en: 'Master data'
+          de: 'Stammdaten'
+          zh: '主数据'
+          hu: 'Törzsadatok'
+        text:
+          en: 'What a site needs before its first issue, and what is still missing.'
+          de: 'Was eine Website vor der ersten Ausgabe braucht und was noch fehlt.'
+          zh: '网站在发布第一期之前需要什么，还缺少什么。'
+          hu: 'Mi kell egy webhelynek az első szám előtt, és mi hiányzik még.'
+        alt:
+          en: 'Master data of the site with the notice on the dry run and a list of six entries that Brevo needs before it really sends.'
+          de: 'Stammdaten der Website mit dem Hinweis auf den Probelauf und einer Liste von sechs Angaben, die Brevo vor dem echten Versand braucht.'
+          zh: '网站主数据，包含试运行提示以及真实发送前 Brevo 所需的六项信息列表。'
+          hu: 'A webhely törzsadatai a próbaüzem jelzésével és hat adat listájával, amelyek a Brevónak a valódi küldés előtt kellenek.'
+      - file: newsletter/backend-client-tests.webp
+        title:
+          en: 'Client tests'
+          de: 'Mailprogramm-Tests'
+          zh: '邮件客户端测试'
+          hu: 'Levelezőprogram-tesztek'
+        text:
+          en: 'Eight built-in checks, then the way to a testing service.'
+          de: 'Acht eingebaute Prüfungen, danach der Weg zu einem Testdienst.'
+          zh: '八项内置检查，然后可转到测试服务。'
+          hu: 'Nyolc beépített ellenőrzés, utána az út egy tesztszolgáltatáshoz.'
+        alt:
+          en: 'Client tests with the choice of an issue and the result: all eight built-in checks found nothing.'
+          de: 'Mailprogramm-Tests mit der Auswahl einer Ausgabe und dem Ergebnis: Alle acht eingebauten Prüfungen haben nichts gefunden.'
+          zh: '邮件客户端测试，可选择某一期并显示结果：八项内置检查均未发现问题。'
+          hu: 'Levelezőprogram-tesztek egy szám kiválasztásával és az eredménnyel: mind a nyolc beépített ellenőrzés hibátlan.'
   - id: setup
     type: section
     anchor: setup
@@ -299,235 +552,6 @@ blocks:
       -
         - {en: 'Newsletter settings', de: 'Newsletter-Einstellungen', zh: '新闻通讯设置', hu: 'Hírlevél-beállítások'}
         - {en: 'For changes, through the mail or the member account', de: 'Für Änderungen, über die Mail oder das Mitgliedskonto', zh: '通过邮件或会员账户进行更改时', hu: 'Módosításhoz, a levélből vagy a tagi fiókból'}
-  - id: backend
-    type: section
-    anchor: backend
-    header:
-      en: 'What editors see'
-      de: 'Was die Redaktion sieht'
-      zh: '编辑看到的界面'
-      hu: 'Amit a szerkesztők látnak'
-    text:
-      en: 'The backend of this lab needs a login. The pictures show the newsletter module in the dry run, with its English interface. Further down you see the finished mail.'
-      de: 'Das Backend dieses Labors braucht einen Login. Die Bilder zeigen das Newsletter-Modul im Probelauf, mit englischer Oberfläche. Weiter unten sehen Sie die fertige Mail.'
-      zh: '本实验站的后台需要登录。图片展示试运行中的通讯模块（英文界面），再往下可以看到完成的邮件。'
-      hu: 'A labor háttérfelületéhez bejelentkezés kell. A képek a hírlevélmodult mutatják próbaüzemben, angol felülettel. Lejjebb a kész levél látható.'
-  - id: backend-cards
-    type: cards
-    columns: '3'
-    items:
-      - icon: file-text
-        title: {en: 'Issues', de: 'Ausgaben', zh: '期刊列表', hu: 'Lapszámok'}
-        text:
-          en: '<p>The list with the state of every issue, the seven steps, the test mail and a log of who did what.</p>'
-          de: '<p>Die Liste mit dem Status jeder Ausgabe, die sieben Schritte, die Testmail und ein Protokoll, wer was getan hat.</p>'
-          zh: '<p>包含每期状态的列表、七个步骤、测试邮件以及操作日志。</p>'
-          hu: '<p>A számok listája állapottal, a hét lépés, a tesztlevél és a napló arról, ki mit tett.</p>'
-      - icon: settings
-        title: {en: 'Master data', de: 'Stammdaten', zh: '主数据', hu: 'Törzsadatok'}
-        text:
-          en: '<p>Sender, company data, sign-up, theme and standard texts of each site. The module names what is still missing.</p>'
-          de: '<p>Absender, Firmendaten, Anmeldung, Theme und Standardtexte jeder Website. Das Modul nennt, was noch fehlt.</p>'
-          zh: '<p>各网站的发件人、公司信息、订阅、主题和标准文本。模块会指出还缺少什么。</p>'
-          hu: '<p>Az egyes webhelyek feladója, cégadatai, feliratkozása, témája és alapszövegei. A modul megnevezi, mi hiányzik még.</p>'
-      - icon: mail
-        title: {en: 'Client tests', de: 'Mailprogramm-Tests', zh: '邮件客户端测试', hu: 'Levelezőprogram-tesztek'}
-        text:
-          en: '<p>Built-in checks of the mail, and the way to a testing service that shows it in real mail programs.</p>'
-          de: '<p>Eingebaute Prüfungen der Mail und der Weg zu einem Testdienst, der sie in echten Mailprogrammen zeigt.</p>'
-          zh: '<p>内置的邮件检查，以及通往测试服务的入口，可查看邮件在真实客户端中的显示效果。</p>'
-          hu: '<p>A levél beépített ellenőrzései és az út egy tesztszolgáltatáshoz, amely valódi levelezőprogramokban mutatja meg.</p>'
-  - id: backend-gallery
-    # Pictures: Build/Film/footage/newsletter/backend-gallery.mjs
-    type: gallery
-    columns: '3'
-    header:
-      en: 'The newsletter module in the backend'
-      de: 'Das Newsletter-Modul im Backend'
-      zh: '后台中的新闻通讯模块'
-      hu: 'A hírlevélmodul a háttérfelületen'
-    text:
-      en: 'Follow the sample issue through all seven steps. Select a thumbnail to enlarge it.'
-      de: 'Sehen Sie alle sieben Schritte am Beispiel einer Ausgabe. Wählen Sie ein Vorschaubild, um es zu vergrößern.'
-      zh: '以示例期刊为例，查看全部七个步骤。点击缩略图即可放大。'
-      hu: 'Kövesse végig a mintaszám elkészítésének hét lépését. A nagyításhoz válasszon egy bélyegképet.'
-    items:
-      - file: newsletter/backend-overview.webp
-        title:
-          en: 'Content → Newsletter'
-          de: 'Inhalt → Newsletter'
-          zh: '内容 → 新闻通讯'
-          hu: 'Tartalom → Hírlevél'
-        text:
-          en: 'The module sits in the content area and has three pages.'
-          de: 'Das Modul liegt im Bereich Inhalt und hat drei Seiten.'
-          zh: '该模块位于内容区域，包含三个页面。'
-          hu: 'A modul a tartalom területén van, és három oldala van.'
-        alt:
-          en: 'TYPO3 backend with the menu on the left and the module Newsletter open. Three cards lead to Issues, Master data and Client tests.'
-          de: 'TYPO3-Backend mit dem Menü links und dem geöffneten Modul Newsletter. Drei Karten führen zu Ausgaben, Stammdaten und Mailprogramm-Tests.'
-          zh: 'TYPO3 后台，左侧为菜单，已打开新闻通讯模块。三张卡片分别通往期刊列表、主数据和邮件客户端测试。'
-          hu: 'TYPO3-háttérfelület, balra a menü, megnyitva a Hírlevél modul. Három kártya vezet a számokhoz, a törzsadatokhoz és a levelezőprogram-tesztekhez.'
-      - file: newsletter/backend-issues.webp
-        title:
-          en: 'Issues'
-          de: 'Ausgaben'
-          zh: '期刊列表'
-          hu: 'Lapszámok'
-        text:
-          en: 'Every issue with its date, state and recipients.'
-          de: 'Jede Ausgabe mit Datum, Status und Empfängerkreis.'
-          zh: '每一期的日期、状态和收件人。'
-          hu: 'Minden szám dátummal, állapottal és címzettekkel.'
-        alt:
-          en: 'List of the issues with name, date, language, state and recipients, and buttons to continue, preview, duplicate and delete.'
-          de: 'Liste der Ausgaben mit Name, Datum, Sprache, Status und Empfängerkreis, dazu Buttons zum Fortsetzen, Ansehen, Duplizieren und Löschen.'
-          zh: '期刊列表，显示名称、日期、语言、状态和收件人，并有继续、预览、复制和删除按钮。'
-          hu: 'A számok listája névvel, dátummal, nyelvvel, állapottal és címzettekkel, valamint gombokkal a folytatáshoz, előnézethez, másoláshoz és törléshez.'
-      - file: newsletter/backend-issue.webp
-        title:
-          en: 'Step 1: issue'
-          de: 'Schritt 1: Ausgabe'
-          zh: '第 1 步：期刊'
-          hu: '1. lépés: lapszám'
-        text:
-          en: 'The internal name helps editors find the issue. Readers see the subject line in their inbox.'
-          de: 'Am internen Namen erkennt die Redaktion die Ausgabe. Im Posteingang sehen die Leserinnen und Leser den Betreff.'
-          zh: '内部名称方便编辑查找期刊。读者在收件箱中看到的是邮件主题。'
-          hu: 'A belső név alapján a szerkesztők megtalálják a lapszámot. Az olvasók a levél tárgyát látják a beérkező levelek között.'
-        alt:
-          en: 'Step 1 of 7 with the name “Lab letter, January 2027” and fields for the occasion and language.'
-          de: 'Schritt 1 von 7 mit dem Namen „Lab letter, January 2027“ und Feldern für Anlass und Sprache.'
-          zh: '第 1 步（共 7 步），显示名称“Lab letter, January 2027”以及场合和语言字段。'
-          hu: 'Az első lépés a hétből, a „Lab letter, January 2027” névvel, az alkalom és a nyelv mezőjével.'
-      - file: newsletter/backend-content.webp
-        title:
-          en: 'Step 2: content'
-          de: 'Schritt 2: Inhalte'
-          zh: '第 2 步：内容'
-          hu: '2. lépés: tartalom'
-        text:
-          en: 'Pages and news that go into the mail.'
-          de: 'Seiten und News, die in die Mail kommen.'
-          zh: '要放入邮件的页面和新闻。'
-          hu: 'Oldalak és hírek, amelyek a levélbe kerülnek.'
-        alt:
-          en: 'Step 2 of 7 with the chosen pages, among them events, glossary and address directory. Each has a button to remove it.'
-          de: 'Schritt 2 von 7 mit den gewählten Seiten, darunter Veranstaltungen, Glossar und Adressverzeichnis. Jede hat einen Button zum Entfernen.'
-          zh: '第 2 步（共 7 步），显示已选页面，包括活动、术语表和地址目录，每项都有移除按钮。'
-          hu: 'A 7 lépésből a 2., a kiválasztott oldalakkal, köztük a rendezvényekkel, a fogalomtárral és a címjegyzékkel. Mindegyikhez eltávolító gomb tartozik.'
-      - file: newsletter/backend-texts.webp
-        title:
-          en: 'Step 3: texts'
-          de: 'Schritt 3: Texte'
-          zh: '第 3 步：文本'
-          hu: '3. lépés: szövegek'
-        text:
-          en: 'Title and summary of each item, with an AI suggestion on request.'
-          de: 'Titel und Zusammenfassung jedes Eintrags, auf Wunsch mit KI-Vorschlag.'
-          zh: '每个条目的标题和摘要，可按需获取 AI 建议。'
-          hu: 'Minden tétel címe és összefoglalója, kérésre MI-javaslattal.'
-        alt:
-          en: 'Step 3 of 7 with the first of eight items: fields for title and text, each with a count of its characters.'
-          de: 'Schritt 3 von 7 mit dem ersten von acht Einträgen: Felder für Titel und Text, jeweils mit Zeichenzähler.'
-          zh: '第 3 步（共 7 步），显示八个条目中的第一个：标题和文本字段，均带字符计数。'
-          hu: 'A 7 lépésből a 3., a nyolc tétel közül az elsővel: mező a címnek és a szövegnek, mindkettőnél karakterszámláló.'
-      - file: newsletter/backend-recipients.webp
-        title:
-          en: 'Step 4: recipients'
-          de: 'Schritt 4: Empfängerkreis'
-          zh: '第 4 步：收件人'
-          hu: '4. lépés: címzettek'
-        text:
-          en: 'Lists and segments from Brevo, here with fictional numbers.'
-          de: 'Listen und Segmente aus Brevo, hier mit erfundenen Zahlen.'
-          zh: '来自 Brevo 的列表和细分，此处数字为虚构。'
-          hu: 'Listák és szegmensek a Brevóból, itt kitalált számokkal.'
-        alt:
-          en: 'Step 4 of 7 with three fictional demo lists. List A with 120 contacts is chosen.'
-          de: 'Schritt 4 von 7 mit drei erfundenen Demo-Listen. Gewählt ist Liste A mit 120 Kontakten.'
-          zh: '第 4 步（共 7 步），显示三个虚构的演示列表，已选择有 120 个联系人的列表 A。'
-          hu: 'A 7 lépésből a 4., három kitalált bemutatólistával. A 120 kapcsolatot tartalmazó A lista van kiválasztva.'
-      - file: newsletter/backend-theme.webp
-        title:
-          en: 'Step 5: design'
-          de: 'Schritt 5: Gestaltung'
-          zh: '第 5 步：设计'
-          hu: '5. lépés: arculat'
-        text:
-          en: 'The theme of the site is chosen, 14 others are one click away.'
-          de: 'Das Theme der Website ist gewählt, 14 weitere sind einen Klick entfernt.'
-          zh: '已选用网站主题，另外 14 个主题一键可换。'
-          hu: 'A webhely témája van kiválasztva, további 14 egy kattintásra van.'
-        alt:
-          en: 'Step 5 of 7 with 15 themes as tiles with colour samples. Lagoon is marked as the theme of the site.'
-          de: 'Schritt 5 von 7 mit 15 Themes als Kacheln mit Farbmustern. Lagoon ist als Theme der Website markiert.'
-          zh: '第 5 步（共 7 步），以带颜色样本的方块显示 15 个主题，Lagoon 标记为网站主题。'
-          hu: 'A 7 lépésből az 5., 15 téma színmintás csempéken. A Lagoon van a webhely témájaként megjelölve.'
-      - file: newsletter/backend-checks.webp
-        title:
-          en: 'Step 6: checks'
-          de: 'Schritt 6: Prüfungen'
-          zh: '第 6 步：检查'
-          hu: '6. lépés: ellenőrzés'
-        text:
-          en: 'The checks show what would stop the hand-over.'
-          de: 'Die Prüfungen zeigen, was die Übergabe aufhalten würde.'
-          zh: '检查会显示哪些问题会阻止移交。'
-          hu: 'Az ellenőrzés megmutatja, mi akadályozná az átadást.'
-        alt:
-          en: 'Step 6 of 7: nothing blocks the hand-over, 23 checks passed, one warning because no test mail was sent.'
-          de: 'Schritt 6 von 7: Nichts hält die Übergabe auf, 23 Prüfungen sind bestanden, eine Warnung wegen der fehlenden Testmail.'
-          zh: '第 6 步（共 7 步）：没有阻止移交的问题，23 项检查通过，一条警告提示尚未发送测试邮件。'
-          hu: 'A 7 lépésből a 6.: semmi sem akadályozza az átadást, 23 ellenőrzés sikeres, egy figyelmeztetés a hiányzó tesztlevél miatt.'
-      - file: newsletter/backend-approval.webp
-        title:
-          en: 'Step 7: hand-over'
-          de: 'Schritt 7: Übergabe'
-          zh: '第 7 步：移交'
-          hu: '7. lépés: átadás'
-        text:
-          en: 'Before approval, the editor can check the details and go back to any step to make changes.'
-          de: 'Vor der Freigabe kann die Redaktion alle Angaben prüfen und direkt zum jeweiligen Schritt zurückspringen.'
-          zh: '批准前，编辑可以核对各项信息，并直接返回相应步骤进行修改。'
-          hu: 'Jóváhagyás előtt a szerkesztő ellenőrizheti az adatokat, és a módosításhoz visszaléphet a megfelelő lépéshez.'
-        alt:
-          en: 'Step 7 of 7 shows eight items, demo list A and the Lagoon theme. The dry run sends nothing.'
-          de: 'Schritt 7 von 7 zeigt acht Beiträge, die Demoliste A und das Theme Lagoon. Im Probelauf wird nichts verschickt.'
-          zh: '第 7 步（共 7 步）显示 8 篇文章、演示列表 A 和 Lagoon 主题。试运行不会发送邮件。'
-          hu: 'A 7. lépés összesítése nyolc bejegyzéssel, az A jelű demólistával és a Lagoon témával. A próbaüzemben nem megy ki levél.'
-      - file: newsletter/backend-master-data.webp
-        title:
-          en: 'Master data'
-          de: 'Stammdaten'
-          zh: '主数据'
-          hu: 'Törzsadatok'
-        text:
-          en: 'What a site needs before its first issue, and what is still missing.'
-          de: 'Was eine Website vor der ersten Ausgabe braucht und was noch fehlt.'
-          zh: '网站在发布第一期之前需要什么，还缺少什么。'
-          hu: 'Mi kell egy webhelynek az első szám előtt, és mi hiányzik még.'
-        alt:
-          en: 'Master data of the site with the notice on the dry run and a list of six entries that Brevo needs before it really sends.'
-          de: 'Stammdaten der Website mit dem Hinweis auf den Probelauf und einer Liste von sechs Angaben, die Brevo vor dem echten Versand braucht.'
-          zh: '网站主数据，包含试运行提示以及真实发送前 Brevo 所需的六项信息列表。'
-          hu: 'A webhely törzsadatai a próbaüzem jelzésével és hat adat listájával, amelyek a Brevónak a valódi küldés előtt kellenek.'
-      - file: newsletter/backend-client-tests.webp
-        title:
-          en: 'Client tests'
-          de: 'Mailprogramm-Tests'
-          zh: '邮件客户端测试'
-          hu: 'Levelezőprogram-tesztek'
-        text:
-          en: 'Eight built-in checks, then the way to a testing service.'
-          de: 'Acht eingebaute Prüfungen, danach der Weg zu einem Testdienst.'
-          zh: '八项内置检查，然后可转到测试服务。'
-          hu: 'Nyolc beépített ellenőrzés, utána az út egy tesztszolgáltatáshoz.'
-        alt:
-          en: 'Client tests with the choice of an issue and the result: all eight built-in checks found nothing.'
-          de: 'Mailprogramm-Tests mit der Auswahl einer Ausgabe und dem Ergebnis: Alle acht eingebauten Prüfungen haben nichts gefunden.'
-          zh: '邮件客户端测试，可选择某一期并显示结果：八项内置检查均未发现问题。'
-          hu: 'Levelezőprogram-tesztek egy szám kiválasztásával és az eredménnyel: mind a nyolc beépített ellenőrzés hibátlan.'
   - id: gallery
     type: gallery
     columns: '4'

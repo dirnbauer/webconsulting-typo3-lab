@@ -4,6 +4,8 @@
  *   FILM_ADMIN_USER_NAME=newsletter-shots packages/site_package/Build/Film/footage/_tools/with-film-admin.sh \
  *       node packages/site_package/Build/Film/footage/newsletter/backend-gallery.mjs [--only=issues,theme] [--out=<folder>]
  *
+ * The hero (--only=images) uses a second demo issue with an article photo. On labs
+ * with only the seeded issue, a full run leaves the existing hero in place.
  * Writes backend-<name>.webp to Resources/Public/Images/DeveloperTools/newsletter/. Needs cwebp.
  */
 import { execFileSync } from 'node:child_process';
@@ -11,7 +13,7 @@ import { mkdirSync, mkdtempSync, rmSync, statSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 import { argument, backend, chromium, FOOTAGE_DIR, module, sleep, wanted } from '../_tools/hub-capture.mjs';
-import { ISSUES, sampleIssue, wizard } from './issue.mjs';
+import { ISSUES, issueUid, sampleIssue, wizard } from './issue.mjs';
 
 const target = resolve(argument('out') ?? join(FOOTAGE_DIR, '../../../Resources/Public/Images/DeveloperTools/newsletter'));
 mkdirSync(target, { recursive: true });
@@ -26,8 +28,36 @@ const SHOTS = [
     { name: 'issue', viewport: { width: 1420, height: 900 }, open: (page) => wizard(page, issue, 1) },
     { name: 'content', open: (page) => wizard(page, issue, 2) },
     { name: 'texts', open: (page) => wizard(page, issue, 3) },
+    {
+        name: 'images',
+        open: async (page) => {
+            const illustrated = issueUid('Neues aus dem TYPO3-Labor');
+            if (!illustrated && !argument('only')) {
+                console.warn('Skipping the hero: the illustrated demo issue is missing.');
+                return null;
+            }
+            if (!illustrated) throw new Error('The images shot needs the illustrated demo issue “Neues aus dem TYPO3-Labor”.');
+            const frame = await wizard(page, illustrated, 3);
+            await frame.locator('.nl-item-image img').first().evaluate((image) => image.decode());
+            return frame;
+        },
+    },
     { name: 'recipients', open: (page) => wizard(page, issue, 4) },
     { name: 'theme', open: (page) => wizard(page, issue, 5) },
+    {
+        name: 'preview',
+        open: async (page) => {
+            const frame = await wizard(page, issue, 5);
+            // Keep the preview heading and file size below the sticky document header.
+            await frame.locator('#preview').evaluate((section) => {
+                const header = section.ownerDocument.querySelector('.module-docheader-wrapper');
+                const top = header.getBoundingClientRect().bottom + 12;
+                section.ownerDocument.scrollingElement.scrollTop += section.getBoundingClientRect().top - top;
+            });
+            await frame.frameLocator('.nl-frame').locator('body').waitFor();
+            return frame;
+        },
+    },
     { name: 'checks', open: (page) => wizard(page, issue, 6) },
     // Include the complete issue summary, down to the theme and transport.
     { name: 'approval', viewport: { width: 1508, height: 980 }, open: (page) => wizard(page, issue, 7) },
@@ -44,6 +74,7 @@ try {
     for (const shot of SHOTS.filter(({ name }) => wanted(name))) {
         await page.setViewportSize(shot.viewport ?? viewport);
         const frame = await shot.open(page);
+        if (!frame) continue;
         await sleep(1500);
         // The wizard moves the focus to its heading; a picture needs no focus ring.
         await frame.locator('body').evaluate((body) => body.ownerDocument.activeElement?.blur());
