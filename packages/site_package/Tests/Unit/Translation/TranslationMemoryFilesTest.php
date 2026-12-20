@@ -69,6 +69,20 @@ final class TranslationMemoryFilesTest extends TestCase
         self::assertNotEmpty(iterator_to_array(self::memoryFiles()));
     }
 
+    public function testLocalizedRecordFoldersHavePageTranslations(): void
+    {
+        $directory = ContentTranslateCommand::MEMORY_DIRECTORY . '/desiderio';
+        $scope = TranslationScope::fromFile($directory . '/scope.json');
+        foreach (['events', 'glossary', 'jobs'] as $feature) {
+            $folder = \Symfony\Component\Yaml\Yaml::parseFile($directory . '/../../Content/features/' . $feature . '/90-records.yaml');
+            self::assertContains($folder['slug'], $scope->recordFolders);
+            foreach (['de', 'zh', 'hu'] as $language) {
+                $memory = TranslationMemory::fromFile($directory . '/' . $language . '.d/feature-' . $feature . '.json', $language);
+                self::assertSame($folder['title'][$language], $memory->entry($folder['title']['en']));
+            }
+        }
+    }
+
     #[DataProvider('scopeFiles')]
     public function testScopeFileIsReadable(string $path): void
     {

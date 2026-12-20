@@ -197,14 +197,14 @@ final class SiteTranslator
                 continue;
             }
             $hasContent = !in_array($page['doktype'], self::CONTENT_DOKTYPES_WITHOUT_CONTENT, true);
-            if ($hasContent) {
-                if ($filter->includesTable(TranslationFilter::PAGES)) {
-                    $pages[] = ['uid' => $page['uid']];
-                }
-                if ($filter->includesTable(TranslationFilter::CONTENT)) {
-                    foreach ($this->defaultUids('tt_content', ['pid' => $page['uid']], ['colPos', 'sorting']) as $uid) {
-                        $records[] = ['tt_content', $uid];
-                    }
+            // Folder records (including event content) keep their own seeders.
+            $recordFolder = $page['doktype'] === 254 && in_array($page['slug'], $this->scope->recordFolders, true);
+            if (($hasContent || $recordFolder) && $filter->includesTable(TranslationFilter::PAGES)) {
+                $pages[] = ['uid' => $page['uid']];
+            }
+            if ($hasContent && $filter->includesTable(TranslationFilter::CONTENT)) {
+                foreach ($this->defaultUids('tt_content', ['pid' => $page['uid']], ['colPos', 'sorting']) as $uid) {
+                    $records[] = ['tt_content', $uid];
                 }
             }
             foreach ($this->scope->recordTables as $table) {
