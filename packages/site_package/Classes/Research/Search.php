@@ -14,6 +14,7 @@ use Webconsulting\SitePackage\PublicSites\Directory;
 final readonly class Search
 {
     private const SIZES = [10, 20, 50];
+    private const PAGE_WINDOW = 10;
     private const SORTS = ['relevance' => 'Relevanz', 'recent' => 'Neueste zuerst', 'oldest' => 'Älteste zuerst'];
 
     public function __construct(private Catalog $catalog, private SiteFinder $sites) {}
@@ -258,7 +259,9 @@ final readonly class Search
         foreach (self::SIZES as $value) {
             $sizes[] = ['label' => $value . ' pro Seite', 'current' => $value === $size, 'href' => self::url(['size' => $value] + $params)];
         }
-        for ($i = max(1, min($page - 1, $pages - 2)); $i <= min($pages, max(3, $page + 1)); $i++) {
+        $first = max(1, min($page - intdiv(self::PAGE_WINDOW - 1, 2), $pages - self::PAGE_WINDOW + 1));
+        $last = min($pages, $first + self::PAGE_WINDOW - 1);
+        for ($i = $first; $i <= $last; $i++) {
             $links[$i] = self::url(['p' => $i] + $params);
         }
         $related = $items[0]['topic'] ?? ($topic[0] ?? 0);

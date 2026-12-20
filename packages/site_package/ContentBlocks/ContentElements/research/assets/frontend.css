@@ -32,7 +32,7 @@
 .research .list-facet [data-slot=badge] { padding-inline: .35rem; }
 .research .d-solr-active-facets [data-slot=badge] { height: auto; min-height: 2rem; max-width: 100%; white-space: normal; font-size: .93rem; }
 .research .d-solr-active-facets { min-width: 0; }
-.research-actions, .research nav ul { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem 1rem; }
+.research-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem 1rem; }
 .research .research-actions summary { cursor: pointer; transition-property: transform, box-shadow; }
 .research .research-actions details { position: relative; }
 .research .research-actions .d-menu-popover { min-width: 100%; width: max-content; }
@@ -55,7 +55,12 @@
 .research-cards time { margin-inline-start: auto; font-size: .9rem; }
 .research-cards [data-slot=badge] { font-size: .82rem; height: auto; }
 .research-cards :is(p,.text-muted-foreground), .research [data-slot=result-bar] { font-size: 1rem; color: inherit; }
-.research nav ul { justify-content: center; }
+.research .d-pagination { container-type: inline-size; }
+.research .d-pagination ul { display: flex; flex-wrap: wrap; justify-content: center; gap: .5rem; margin-inline: auto; }
+@container (width < 27rem) {
+    /* Two rows of five when ten 2.25rem buttons cannot fit side by side. */
+    .research .d-pagination ul:has(> li:nth-child(10)) { max-width: 13.25rem; }
+}
 .research aside { margin-top: 2.5rem; border-block-start: 1px solid var(--border); padding-top: 2rem; }
 .research aside li { padding-block: .8rem; display: grid; gap: .4rem; }
 .research aside a { font-weight: 600; }

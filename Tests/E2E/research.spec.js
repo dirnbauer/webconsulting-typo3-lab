@@ -38,6 +38,7 @@ test("Editorial picks lead one paged list and filters search the entire index", 
   await water.press("Space");
   await panel.getByRole("button", { name: "Filter anwenden" }).press("Enter");
   await expect(count).toContainText("55 Treffer");
+  await expect(panel.locator('nav[aria-label="Ergebnisseiten"] li')).toHaveCount(6);
   await openFilters(panel);
   await expect(water).toBeChecked();
   const first = await cards.first().locator("h3").textContent();
@@ -58,6 +59,21 @@ test("Editorial picks lead one paged list and filters search the entire index", 
   await expect(panel.getByRole("alert")).toContainText("Startdatum");
 });
 
+test("Research pagination shows up to ten consecutive pages without extra jump links", async ({ page }) => {
+  const panel = page.locator(".research");
+  const nav = panel.getByRole("navigation", { name: "Ergebnisseiten" });
+  for (const [current, first] of [[3, 1], [15, 11], [30, 21]]) {
+    await page.goto(portal + "?r%5Bp%5D=" + current);
+    await expect(nav.getByRole("listitem")).toHaveCount(10);
+    await expect(nav.locator('[aria-current="page"]')).toContainText(`Seite ${current} von 30`);
+    const numbers = await nav.locator("li").evaluateAll(items => items.map(item => parseInt(item.innerText, 10)));
+    expect(numbers).toEqual(Array.from({ length: 10 }, (_, i) => first + i));
+    await expect(panel.locator('a[href="#suche"], a[href="#vergleich"]')).toHaveCount(0);
+  }
+  await nav.locator("a").first().click();
+  await expect(panel.locator('[data-slot="result-bar"]')).toContainText("Seite 21 von 30");
+});
+
 test("Free text, empty results and reset work by keyboard", async ({ page }) => {
   const panel = page.locator(".research");
   const q = panel.getByRole("combobox", { name: "Suchbegriff" });
@@ -67,6 +83,7 @@ test("Free text, empty results and reset work by keyboard", async ({ page }) => 
   await q.fill("keineergebnissehier");
   await q.press("Enter");
   await expect(panel).toContainText("Keine Treffer.");
+  await expect(panel.locator('[data-slot="pagination"]')).toHaveCount(0);
   await panel.getByText("Filter löschen · Top Picks zuerst", { exact: true }).press("Enter");
   await expect(panel).toContainText("300 Treffer");
   await expect(q).toHaveValue("");
@@ -188,4 +205,8 @@ test("Desiderio Solr suggestions, active filters, sort and page size", async ({ 
   await panel.getByRole("link", { name: "20 pro Seite" }).click();
   await expect(panel.locator(".research-cards article")).toHaveCount(20);
   await expect(panel.locator('[data-slot="result-bar"]')).toContainText("Seite 1 von 15");
+  await panel.locator('[data-slot="pagination"] a').last().click();
+  await expect(panel.locator('[data-slot="result-bar"]')).toContainText("Seite 10 von 15");
+  await expect(panel.locator(".research-cards article")).toHaveCount(20);
+  await expect(panel.locator(".research-actions summary").first()).toContainText("Älteste zuerst");
 });

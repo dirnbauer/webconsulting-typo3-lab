@@ -160,16 +160,12 @@
                                         <f:else><d:molecule.emptyState class="d-solr-no-results">Keine Treffer. Versuchen Sie einen kürzeren Suchbegriff oder erweitern Sie den Zeitraum.</d:molecule.emptyState></f:else>
                                     </f:if>
                                     <f:if condition="{s.pages} > 1">
-                                        <nav aria-label="Ergebnisseiten"><ul>
+                                        <nav data-slot="pagination" class="d-pagination" aria-label="Ergebnisseiten"><ul role="list">
                                             <f:for each="{s.links}" as="link" key="number">
                                                 <d:molecule.paginationItem page="{number}" currentPage="{s.page}" totalPages="{s.pages}" href="{link}"/>
                                             </f:for>
                                         </ul></nav>
                                     </f:if>
-                                    <div class="research-actions">
-                                        <a href="#suche">Suche ändern</a>
-                                        <f:if condition="{s.related}"><a href="#vergleich" data-related-link hidden="hidden">Internationaler Vergleich</a></f:if>
-                                    </div>
                                 </f:else>
                             </f:if>
                         </div>

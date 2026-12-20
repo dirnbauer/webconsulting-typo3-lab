@@ -1,8 +1,6 @@
 async function related(panel) {
     const status = panel.querySelector("p");
     panel.hidden = false;
-    const jump = panel.closest(".research").querySelector("[data-related-link]");
-    if (jump) jump.hidden = false;
     status.textContent = "Aktuelle Veröffentlichungen werden geladen …";
     try {
         const url = new URL(location.pathname, location.origin);
