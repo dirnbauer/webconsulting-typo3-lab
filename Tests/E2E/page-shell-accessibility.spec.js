@@ -143,6 +143,42 @@ test("Chinese address autocomplete completes the whole city name", async ({ page
   await expect(form.locator(".d-solr-suggest__mark").first()).toHaveText("布达佩");
 });
 
+test("the address sort button reflects the applied field and direction", async ({ page }) => {
+  await page.goto("/features/addresses/search/");
+  const menu = page.locator("#tx-solr-sorting");
+  const button = menu.locator("summary");
+  const current = menu.locator('a[aria-current="true"]');
+  await expect(button).toContainText("Name");
+  await expect(button).toContainText("ascending");
+
+  for (const [choice, sort, direction] of [
+    ["Name", "title desc", "descending"],
+    ["City", "city asc", "ascending"],
+    ["City", "city desc", "descending"],
+    ["Best match", "relevance desc", ""],
+  ]) {
+    await button.click();
+    await menu.getByRole("link", { name: new RegExp(choice) }).click();
+    await expect(page).toHaveURL(url => url.searchParams.get("tx_solr[sort]") === sort);
+    await expect(menu).not.toHaveAttribute("open");
+    await expect(button).toContainText(choice);
+    await expect(current).toHaveText([choice, direction].filter(Boolean).join(" "));
+    if (direction) await expect(button).toContainText(direction);
+    else await expect(button).not.toContainText(/ascending|descending/);
+  }
+});
+
+test("the address contact card keeps long links readable on narrow screens", async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 900 });
+  await page.goto("/features/addresses/directory/alistair-elderwick/");
+  const card = page.locator(".desiderio-address aside");
+  await expect(card.getByRole("heading", { name: "Contact" })).toBeVisible();
+  await expect(card.locator('a[href^="tel:"]')).toBeVisible();
+  await expect(card.locator('a[href^="mailto:"]')).toBeVisible();
+  await expect(card).toContainText("Opening hours");
+  expect(await card.evaluate(el => el.scrollWidth <= el.clientWidth && el.getBoundingClientRect().right <= innerWidth)).toBe(true);
+});
+
 test("address filters expand and collapse the extra industry and city options", async ({ page }) => {
   await page.goto("/features/addresses/search/");
   const sidebar = page.locator(".d-solr-create__sidebar");
