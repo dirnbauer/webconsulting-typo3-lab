@@ -62,7 +62,27 @@ tt_content.blog_footer.templateName = BlogPlugin
 # robots.txt at the host root names the sitemap of every site on the host
 # (crawlers read /robots.txt only; the other sites live below paths of the
 # same host). Classes/Seo/HostSitemaps.php. QA4, 2026-12-06.
+# Result and filter URLs of the searches are closed to crawlers: every filter
+# links to more combinations, and GPTBot and ClaudeBot followed them 15,000
+# times in four hours (2026-12-20). The search pages without parameters stay
+# open. The wildcard covers every site of the host, the plain prefixes serve
+# crawlers without wildcards. Rules come before "Allow: /" for readers that
+# take the first match.
 [site("identifier") == "desiderio"]
+desiderioRobotsTxt.10.value (
+User-agent: *
+Disallow: /*?*tx_solr
+Disallow: /search/?
+Disallow: /de/suche/?
+Disallow: /zh/search/?
+Disallow: /hu/kereses/?
+Disallow: /ai/agentic-skills/find/?
+Disallow: /de/ai/agentic-skills/find/?
+Disallow: /zh/ai/agentic-skills/find/?
+Disallow: /hu/ai/agentic-skills/find/?
+Allow: /
+Sitemap: {site:base}{$desiderio.seo.sitemapPath}
+)
 desiderioRobotsTxt.20 = USER
 desiderioRobotsTxt.20 {
   if.isTrue = {$desiderio.seo.robotsTxtEnabled}
