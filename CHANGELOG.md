@@ -4,6 +4,18 @@ All notable changes to Webconsulting TYPO3 Lab are documented in this file.
 
 ## Unreleased
 
+### Desiderio 4.45.1 and the live demos — 2026-12-20
+
+- The homepage tour now shows the address directory, calendar, jobs, glossary,
+  member login, protected files and newsletter. Its introduction links directly
+  to the demos. Both new cuts have captions and transcripts in four languages.
+- Desiderio shares record cards, filters and pagination across the extensions
+  and Solr. Editors can change text in lists and detail views.
+- The newsletter demo uses the first 0.1.0 alpha with delivery locked to a dry
+  run. See [the setup and cleanup commands](docs/newsletter-demo.md).
+- The lab includes backend modules for job applications and secure downloads.
+  Their local Composer repositories are excluded from the standalone starter.
+
 ### Image Workbench 0.3.7 and Skillspector 1.2.7 — 2026-12-19
 
 - `webconsulting/image-workbench` 0.3.7 (was 0.3.6): **Save as copy** previews

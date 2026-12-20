@@ -115,3 +115,21 @@ test('each film and walkthrough has its own cover in the orientation of its vide
         if (film) check('tour-' + film, join(library, '../../../Public/Walkthroughs', film + '.webp'));
     }
 });
+
+test('the homepage tour keeps its demo links in every translation', () => {
+    const { description } = json(join(library, 'home/film.json'));
+    const destinations = Array.from(description.matchAll(/href="{{page:features\/([^}]+)}}"/g), match => match[1]);
+    assert.deepEqual(destinations, [
+        'addresses/search', 'events/calendar', 'jobs/list', 'glossary/terms',
+        'members/register', 'login', 'downloads', 'newsletter',
+    ]);
+    const normalize = text => text.replace(/{{page:[^}]+}}|t3:\/\/[^"]+/g, 't3://');
+    const targets = text => text.match(/t3:\/\/page\?uid=\d+/g)?.sort();
+    for (const language of ['de', 'hu', 'zh']) {
+        const { strings } = json(join(library, '../../Data/Translations/desiderio', language + '.d/short-films.json'));
+        const key = Object.keys(strings).find(text => normalize(text) === normalize(description));
+        assert.ok(key, language);
+        assert.equal(new Set(targets(key)).size, destinations.length);
+        assert.deepEqual(targets(strings[key]), targets(key), language);
+    }
+});

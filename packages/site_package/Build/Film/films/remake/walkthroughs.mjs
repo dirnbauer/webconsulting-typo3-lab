@@ -52,6 +52,7 @@ export function tour(id, title, audience, promise, first, steps, close) {
 const answer = (id, index) => editorial[id].scenes[index].answer;
 
 const screen = (image, head) => ({ image, focus: 'top', evidence: 'visual', ...(head ? { label: { head }, title: head } : {}) });
+const demo = (topic, shot, title) => screen('packages/site_package/Build/Film/footage/' + topic + '/shots/' + shot + '.png', title);
 const themePreview = (key, name) => ({ ...screen(capture('home-' + key), 'ui.shadcn.com/create · ' + name), lockFrame: true });
 const backend = (file, head) => screen('vendor/webconsulting/desiderio/Resources/Public/Styleguide/Backend/' + file + '.webp', head);
 
@@ -89,25 +90,26 @@ export default Object.fromEntries([
                 backend('feature-records-list-canvas-60f3efc5', 'Records List Types · Canvas'),
             ], 'How do I browse records?', 'Records List Types', 'Browse records as cards, a compact list or a canvas of connections.'],
             [[
-                screen(shots('news')[0].image, 'News · List'),
-                screen(shots('news')[1].image, 'News · Article'),
-                { ...screen('vendor/webconsulting/desiderio/Resources/Public/Styleguide/Frontend/frontend-feature-blog-list-d69aaec1.webp', 'Blog · List'), cue: 'blog' },
-                screen(shots('blog')[2].image, 'Blog · Post'),
-            ], 'What do readers see?', 'News and blog', 'Open a news story or blog post straight from its list.'],
+                demo('addresses', 'search', 'Address directory · Search'),
+                { ...demo('addresses', 'saturday', 'Opening hours · Saturday'), cue: 'open' },
+            ], 'Who is open on Saturday?', 'Address directory', 'Search the directory for businesses open on Saturday.'],
             [[
-                screen(shots('solr')[0].image, 'Solr · Search suggestions'),
-                { ...screen(shots('solr')[1].image, 'Solr · Filter results'), cue: 'filter' },
-            ], 'How do I find it?', 'Apache Solr', { show: 'Solr suggests matches as you type. Then filter the results.', say: 'Solar suggests matches as you type. Then filter the results.' }],
-            [screen(shots('image-workbench')[0].image), 'Need a different crop?', 'Image Workbench', { show: 'Crop images right inside TYPO3.', say: 'Crop images right inside typo three.' }],
+                demo('events', 'calendar', 'Events · Calendar'),
+                { ...demo('events', 'registration', 'Events · Registration'), cue: 'reserve' },
+            ], 'Can I book a place?', 'Events', 'Pick a conference on the calendar and reserve a place.'],
             [[
-                screen('vendor/webconsulting/desiderio/Resources/Public/Styleguide/Frontend/frontend-gallery-demo-request-f2614531.png', 'Demo request · Built-in TYPO3 form'),
-                { ...screen(shots('powermail')[1].image, 'Powermail · Contact form'), cue: 'Power' },
-                { ...screen(shots('jev')[2].image, 'Jev · Test the routing rule'), cue: 'routes' },
-            ], 'Do I have to build every form?', 'Forms and routing', {
-                show: 'The demo request comes with its own form. For Powermail, Jev routes messages to the right team.',
-                say: 'The demo request comes with its own form. For Power mail, Jev routes messages to the right team.',
-            }],
-            [screen(shots('agentation')[0].image), 'Where should I leave feedback?', 'Agentation · Visual feedback', 'With Agentation, point to the exact spot and leave a note.'],
+                demo('jobs', 'filtered', 'Jobs · Filter vacancies'),
+                demo('glossary', 'term', 'Glossary · Read a definition'),
+            ], 'What else can I find?', 'Jobs and glossary', 'Browse jobs or look up a term.'],
+            [[
+                demo('members', 'register', 'Members · Registration'),
+                { ...demo('downloads', 'login', 'Member login'), cue: 'log' },
+                { ...demo('downloads', 'members', 'Protected downloads'), cue: 'download' },
+            ], 'Which files can I open?', 'Member access', 'Create a demo account, log in and download files reserved for members.'],
+            [[
+                demo('newsletter', 'collected', 'Newsletter · Choose pages'),
+                { ...demo('newsletter', 'mail-dark', 'Newsletter · Preview'), cue: 'newsletter' },
+            ], 'Can I reuse these pages?', 'Newsletter', 'Turn selected pages into a newsletter and preview it.'],
             [[
                 backend('feature-visual-editor-field-chooser-a8716d4f', 'Content Blocks · Fill in the fields'),
                 { ...screen(shots('desiderio')[3].image, 'Fluid components · Consistent layouts'), cue: 'Fluid' },

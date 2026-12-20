@@ -15,6 +15,7 @@ const texts = Object.fromEntries(languages.map(lang => [lang, read(join(FILM, 'f
 const check = process.argv.includes('--check');
 const selected = argument('film')?.split(',') ?? Object.keys(films);
 const titles = {
+    newsletter: { de: 'Newsletter im Überblick', hu: 'A hírlevél bemutatása', zh: '新闻通讯概览' },
     home: { de: 'TYPO3 Lab im Überblick', hu: 'A TYPO3 Lab bemutatása', zh: 'TYPO3 实验室概览' },
     'docx-editor': { de: 'DOCX Editor im Überblick', hu: 'A DOCX Editor bemutatása', zh: 'DOCX Editor 概览' },
     'how-we-earn': { de: 'Wie wir mit freier Software Geld verdienen', hu: 'Hogyan keresünk pénzt szabad szoftverrel?', zh: '我们如何通过自由软件获得收入' },
@@ -96,7 +97,11 @@ for (const id of selected) {
         }
         if (titles[id]) memory[manifest.title] = titles[id][language];
         memory[transcript(english)] = transcript(local);
-        memory[manifest.description] = introductions[language][manifest.description] ?? paragraph(local[0]);
+        // Match the link-neutral keys used by TYPO3's TranslationMemory.
+        const key = text => text.replace(/\{\{page:[^}]+\}\}|t3:\/\/[^"]+/g, 't3://');
+        const source = Object.keys(introductions[language]).find(text => key(text) === key(manifest.description));
+        if (!source && manifest.description.includes('{{page:')) throw new Error(id + ': missing translated links');
+        memory[source ?? manifest.description] = introductions[language][source] ?? paragraph(local[0]);
         memory[manifest.alt] = local[0];
     }
     if (check) continue;
@@ -104,11 +109,11 @@ for (const id of selected) {
     manifest.bytes.captionTracks = Object.fromEntries(Object.entries(manifest.captionTracks).map(([lang, name]) => [lang, statSync(join(folder, name)).size]));
     write(manifestFile, manifest);
 }
-// Only a complete build replaces the shared translation fragments.
-if (!check && !argument('film')) {
+// A partial build merges its entries into the existing translation fragments.
+if (!check) {
     for (const language of languages) {
         write(join(resources, 'Data/Translations/desiderio', language + '.d', 'short-films.json'), {
-            language, source: 'en', site: 'desiderio', strings: memories[language],
+            language, source: 'en', site: 'desiderio', strings: argument('film') ? { ...introductions[language], ...memories[language] } : memories[language],
         });
     }
 }

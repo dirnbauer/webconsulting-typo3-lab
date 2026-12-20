@@ -346,7 +346,7 @@ node localize-series.mjs
 ```
 
 Run the full localization pass after any individual re-render. A partial pass with
-`--film=<id>` only updates the selected tracks and manifests. After deployment, seed the films
+`--film=<id>` updates the selected tracks and manifests and merges their translated texts. After deployment, seed the films
 by id, then translate the affected pages and flush page caches. The home film replaces the
 previous showcase video on the lab root. The old records remain hidden for rollback.
 
