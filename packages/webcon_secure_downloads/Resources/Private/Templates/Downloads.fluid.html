@@ -1,0 +1,34 @@
+<f:layout name="Module"/>
+<f:section name="Content">
+    <f:variable name="lll" value="LLL:EXT:webcon_secure_downloads/Resources/Private/Language/locallang.xlf:"/>
+    <main class="wsdl">
+        <header class="wsdl-head">
+            <div class="wsdl-brand">
+                <svg width="40" height="40" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+                    <rect width="40" height="40" rx="11" fill="currentColor"/>
+                    <path d="M20 7.5 30 11v8c0 6-4 10.5-10 13.5C14 29.5 10 25 10 19v-8z" stroke="white" stroke-width="2" stroke-linejoin="round"/>
+                    <path d="M20 14v10m-4-4 4 4 4-4" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                <h1>Secure Downloads</h1>
+            </div>
+            <f:if condition="{rootUrl}">
+                <a class="btn wsdl-primary" href="{rootUrl}" data-dispatch-action="TYPO3.ModuleMenu.showModule" data-dispatch-args-list="media_management,id={rootId}">
+                    <core:icon identifier="actions-folder"/> <f:translate key="{lll}openList"/>
+                </a>
+            </f:if>
+        </header>
+        <nav class="wsdl-tabs" aria-label="Secure Downloads">
+            <a href="{filesUrl}" aria-current="{f:if(condition: showLog, then: 'false', else: 'page')}">
+                <core:icon identifier="actions-file-shield"/> <f:translate key="{lll}files"/>
+            </a>
+            <a href="{logUrl}" aria-current="{f:if(condition: showLog, then: 'page', else: 'false')}">
+                <core:icon identifier="actions-history"/> <f:translate key="{lll}log"/>
+                <f:if condition="!{logging}"><span class="wsdl-pill"><f:translate key="{lll}off"/></span></f:if>
+            </a>
+        </nav>
+        <f:if condition="{showLog}">
+            <f:then><f:render partial="Log" arguments="{_all}"/></f:then>
+            <f:else><f:render partial="Inventory" arguments="{_all}"/></f:else>
+        </f:if>
+    </main>
+</f:section>

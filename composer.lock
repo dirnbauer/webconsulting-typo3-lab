@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "1c18eaafbb1f784112cf82e7b57749f5",
+    "content-hash": "36dbb9912d4b1d627e830fbd4975e445",
     "packages": [
         {
             "name": "apache-solr-for-typo3/solr",
@@ -15433,6 +15433,41 @@
                 "GPL-3.0-or-later"
             ],
             "description": "Native TYPO3 application inbox for itx/jobapplications",
+            "transport-options": {
+                "symlink": true,
+                "relative": true
+            }
+        },
+        {
+            "name": "webconsulting/webcon-secure-downloads",
+            "version": "0.1.0",
+            "dist": {
+                "type": "path",
+                "url": "packages/webcon_secure_downloads",
+                "reference": "6d2c3502c6ee0031bbf5f2f949b36edc528a6ea5"
+            },
+            "require": {
+                "leuchtfeuer/secure-downloads": "^14.1.1",
+                "php": "^8.4",
+                "typo3/cms-backend": "^14.3",
+                "typo3/cms-filelist": "^14.3",
+                "typo3/cms-fluid": "^14.3"
+            },
+            "type": "typo3-cms-extension",
+            "extra": {
+                "typo3/cms": {
+                    "extension-key": "webcon_secure_downloads"
+                }
+            },
+            "autoload": {
+                "psr-4": {
+                    "Webconsulting\\WebconSecureDownloads\\": "Classes/"
+                }
+            },
+            "license": [
+                "GPL-2.0-or-later"
+            ],
+            "description": "File inventory and download log for the Secure Downloads backend module",
             "transport-options": {
                 "symlink": true,
                 "relative": true

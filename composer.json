@@ -76,6 +76,17 @@
 			}
 		},
 		{
+			"name": "webcon-secure-downloads",
+			"type": "path",
+			"url": "packages/webcon_secure_downloads",
+			"options": {
+				"symlink": true,
+				"versions": {
+					"webconsulting/webcon-secure-downloads": "0.1.0"
+				}
+			}
+		},
+		{
 			"name": "powermail-studio",
 			"type": "vcs",
 			"url": "https://github.com/dirnbauer/typo3-powermail-studio.git",
@@ -258,6 +269,7 @@
 		"webconsulting/webcon-easy-workspace": "^1.12.0",
 		"webconsulting/webcon-jev": "^0.3.3",
 		"webconsulting/webcon-jobapplications": "^0.1.0",
+		"webconsulting/webcon-secure-downloads": "^0.1.0",
 		"webconsulting/webcon-templates": "^1.0.5",
 		"webconsulting/workos-auth": "^2.4.0"
 	},

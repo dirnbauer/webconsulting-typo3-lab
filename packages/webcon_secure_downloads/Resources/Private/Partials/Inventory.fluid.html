@@ -1,0 +1,119 @@
+<f:if condition="{storage}">
+    <f:then>
+        <f:if condition="{storages -> f:count()} > 1">
+            <div class="wsdl-links">
+                <f:for each="{storages}" as="item">
+                    <a class="btn btn-default" href="{filesUrl}&amp;storage={item.uid}" aria-current="{f:if(condition: '{item.uid} == {storage.uid}', then: 'page', else: 'false')}">{item.name}</a>
+                </f:for>
+            </div>
+        </f:if>
+        <f:if condition="{truncated}"><p class="alert alert-warning"><f:translate key="{lll}limit"/></p></f:if>
+        <dl class="wsdl-stats">
+            <div>
+                <dt><span><core:icon identifier="actions-file" size="medium"/></span><f:translate key="{lll}files"/></dt>
+                <dd>{files -> f:count()}</dd>
+            </div>
+            <div>
+                <dt><span><core:icon identifier="actions-folder" size="medium"/></span><f:translate key="{lll}folders"/></dt>
+                <dd>{folders -> f:count()}</dd>
+            </div>
+            <div>
+                <dt><span><core:icon identifier="actions-database" size="medium"/></span><f:translate key="{lll}totalSize"/></dt>
+                <dd>{bytes -> f:format.bytes(decimals: 1)}</dd>
+            </div>
+        </dl>
+        <section class="wsdl-panel" data-inventory>
+            <div class="wsdl-title">
+                <h2>{storage.name}</h2>
+                <span class="wsdl-pill wsdl-online"><f:translate key="{lll}online"/></span>
+                <f:if condition="{storage.public}"><span class="wsdl-pill"><f:translate key="{lll}public"/></span></f:if>
+            </div>
+            <f:if condition="{files}">
+                <f:then>
+                    <form class="wsdl-filters" role="search">
+                        <label class="wsdl-search">
+                            <core:icon identifier="actions-search"/>
+                            <input name="search" class="form-control" type="search" autocomplete="off" placeholder="{f:translate(key: '{lll}search')}" aria-label="{f:translate(key: '{lll}search')}"/>
+                        </label>
+                        <select name="folder" class="form-select" aria-label="{f:translate(key: '{lll}folders')}">
+                            <option value=""><f:translate key="{lll}allFolders"/></option>
+                            <f:for each="{folders}" as="folder"><option value="{folder}">{folder}</option></f:for>
+                        </select>
+                        <select name="type" class="form-select" aria-label="{f:translate(key: '{lll}type')}">
+                            <option value=""><f:translate key="{lll}allTypes"/></option>
+                            <f:for each="{types}" as="type"><option value="{type}">{type}</option></f:for>
+                        </select>
+                        <button class="btn btn-default" type="reset" hidden><f:translate key="{lll}reset"/></button>
+                    </form>
+                    <div class="wsdl-scroll">
+                        <table aria-label="{storage.name}">
+                            <thead><tr>
+                                <f:for each="{0: 'name', 1: 'folder', 2: 'size', 3: 'modified'}" as="column">
+                                    <th scope="col" aria-sort="{f:if(condition: '{column} == \'name\'', then: 'ascending', else: 'none')}">
+                                        <button type="button" data-sort="{column}">
+                                            <f:translate key="{lll}{column}"/> <core:icon identifier="actions-arrow-up"/>
+                                        </button>
+                                    </th>
+                                </f:for>
+                                <f:if condition="{showCounts}">
+                                    <th scope="col" aria-sort="none">
+                                        <button type="button" data-sort="downloads" title="{f:translate(key: '{lll}allPages')}">Downloads <core:icon identifier="actions-arrow-up"/></button>
+                                    </th>
+                                </f:if>
+                                <f:if condition="{rootUrl}"><th scope="col" class="wsdl-actions"><span class="visually-hidden"><f:translate key="{lll}openFolder"/></span></th></f:if>
+                            </tr></thead>
+                            <tbody>
+                                <f:for each="{files}" as="file">
+                                    <tr data-downloads="{file.downloads}" data-name="{file.name}" data-folder="{file.folder}" data-type="{file.type}" data-size="{file.size}" data-modified="{file.modified}">
+                                        <th scope="row">
+                                            <span class="wsdl-file">
+                                                <span class="wsdl-fileicon" data-extension="{file.type}">
+                                                    <core:icon identifier="{f:if(condition: '{file.type} == \'PDF\'', then: 'actions-file-pdf', else: 'actions-file-text')}" size="medium"/>
+                                                </span>
+                                                {file.name}
+                                            </span>
+                                        </th>
+                                        <td><span class="wsdl-folder"><core:icon identifier="actions-folder"/> {file.folder}</span></td>
+                                        <td>{file.size -> f:format.bytes(decimals: 1)}</td>
+                                        <td>{file.modified -> f:format.date(format: 'd.m.Y, H:i')}</td>
+                                        <f:if condition="{showCounts}">
+                                            <td>
+                                                <f:if condition="{file.logUrl}">
+                                                    <f:then><a class="wsdl-count" href="{file.logUrl}" aria-label="{f:translate(key: '{lll}log')} · {file.name} · {file.downloads}" title="{f:translate(key: '{lll}log')} · {f:translate(key: '{lll}allPages')}"><core:icon identifier="actions-download"/> {file.downloads}</a></f:then>
+                                                    <f:else>0</f:else>
+                                                </f:if>
+                                            </td>
+                                        </f:if>
+                                        <f:if condition="{file.url}">
+                                            <td class="wsdl-actions">
+                                                <a class="btn btn-default btn-sm" href="{file.url}" title="{f:translate(key: '{lll}openFolder')}" aria-label="{f:translate(key: '{lll}openFolder')} {file.folder}" data-dispatch-action="TYPO3.ModuleMenu.showModule" data-dispatch-args-list="media_management,id={file.folderId}">
+                                                    <core:icon identifier="actions-window-open"/>
+                                                </a>
+                                            </td>
+                                        </f:if>
+                                    </tr>
+                                </f:for>
+                            </tbody>
+                        </table>
+                    </div>
+                    <p class="wsdl-empty" data-empty hidden><f:translate key="{lll}noResults"/></p>
+                    <footer>
+                        <span role="status"><span data-count>{files -> f:count()}</span> <f:translate key="{lll}of"/> {files -> f:count()} <f:translate key="{lll}files"/></span>
+                        <div class="wsdl-links" data-pager hidden>
+                            <button type="button" class="btn btn-default" data-back><f:translate key="{lll}previous"/></button>
+                            <span data-page></span>
+                            <button type="button" class="btn btn-default" data-next><f:translate key="{lll}next"/></button>
+                        </div>
+                    </footer>
+                </f:then>
+                <f:else><p class="wsdl-empty"><f:translate key="{lll}noFiles"/></p></f:else>
+            </f:if>
+        </section>
+    </f:then>
+    <f:else>
+        <section class="wsdl-panel wsdl-empty">
+            <h2><f:translate key="{lll}noStorage"/></h2>
+            <p><f:translate key="{lll}storageHelp"/></p>
+        </section>
+    </f:else>
+</f:if>
