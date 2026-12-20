@@ -2,7 +2,6 @@ key: eventscalendar
 parent: events
 slug: /features/events/calendar
 uid: 10923
-plain: true
 title:
   en: 'Conference calendar'
   de: 'Konferenzkalender'
@@ -19,6 +18,18 @@ description:
   zh: '按月浏览 2027 年的示例会议。'
   hu: 'A 2027-es mintakonferenciák hónapról hónapra.'
 blocks:
+  - id: intro
+    type: hero
+    header:
+      en: 'Conference calendar'
+      de: 'Konferenzkalender'
+      zh: '会议日历'
+      hu: 'Konferencianaptár'
+    text:
+      en: 'See at a glance which conferences take place in which month. Move from month to month and select a conference to read its programme, prices and travel information.'
+      de: 'Sehen Sie auf einen Blick, welche Konferenzen in welchem Monat stattfinden. Blättern Sie von Monat zu Monat und wählen Sie eine Konferenz, um Programm, Preise und Anreise zu lesen.'
+      zh: '一目了然地查看每个月举办哪些会议。您可以逐月翻看，选择一场会议即可了解日程、价格和交通。'
+      hu: 'Egy pillantással láthatja, melyik hónapban milyen konferenciák lesznek. Lapozzon hónapról hónapra, és válasszon egy konferenciát a programért, az árakért és az utazási tudnivalókért.'
   - id: calendar
     type: plugin
     ctype: sfeventmgt_pieventcalendar

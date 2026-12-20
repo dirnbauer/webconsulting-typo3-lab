@@ -2,7 +2,6 @@ key: membersprofile
 parent: members
 slug: /features/members/profile
 uid: 10917
-plain: true
 title:
   en: 'Your profile'
   de: 'Ihr Profil'
@@ -19,6 +18,18 @@ description:
   zh: '修改您的资料和密码，或删除您的账户。'
   hu: 'Módosítsa adatait és jelszavát, vagy törölje a fiókját.'
 blocks:
+  - id: intro
+    type: hero
+    header:
+      en: 'Your profile'
+      de: 'Ihr Profil'
+      zh: '您的个人资料'
+      hu: 'Az Ön profilja'
+    text:
+      en: 'Keep your details up to date, choose a new password or delete your account. Changes take effect as soon as you save them.'
+      de: 'Halten Sie Ihre Angaben aktuell, wählen Sie ein neues Passwort oder löschen Sie Ihr Konto. Änderungen gelten, sobald Sie sie speichern.'
+      zh: '在此更新您的信息、设置新密码或删除账户。保存后，更改立即生效。'
+      hu: 'Itt frissítheti adatait, új jelszót választhat, vagy törölheti a fiókját. A módosítások a mentéssel azonnal érvénybe lépnek.'
   - id: form
     type: plugin
     ctype: femanager_edit

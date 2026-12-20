@@ -2,7 +2,6 @@ key: jobslist
 parent: jobs
 slug: /features/jobs/list
 uid: 10935
-plain: true
 title:
   en: 'Open positions'
   de: 'Offene Stellen'
@@ -19,19 +18,18 @@ description:
   zh: '奥地利、德国、瑞士、匈牙利和中国虚构雇主的 40 个示例职位，可按部门、职业级别、工作时间和地点筛选。'
   hu: '40 mintaállás kitalált munkáltatóktól Ausztriában, Németországban, Svájcban, Magyarországon és Kínában, részleg, karrierszint, munkaidő és helyszín szerinti szűrővel.'
 blocks:
-  - id: sample
-    type: callout
-    variant: info
+  - id: intro
+    type: hero
     header:
-      en: 'Sample data'
-      de: 'Beispieldaten'
-      zh: '示例数据'
-      hu: 'Mintaadatok'
-    html:
-      en: '<p>All employers, contact people and jobs on this page are invented. The cities are real.</p>'
-      de: '<p>Alle Arbeitgeber, Ansprechpersonen und Stellen auf dieser Seite sind erfunden. Die Städte gibt es wirklich.</p>'
-      zh: '<p>本页的所有雇主、联系人和职位均为虚构，城市真实存在。</p>'
-      hu: '<p>Az oldalon szereplő összes munkáltató, kapcsolattartó és állás kitalált. A városok valódiak.</p>'
+      en: 'Open positions'
+      de: 'Offene Stellen'
+      zh: '招聘职位'
+      hu: 'Nyitott pozíciók'
+    text:
+      en: 'Forty positions in Austria, Germany, Switzerland, Hungary and China. Filter by department, career level, working time and location. Every job shows tasks, profile, salary and a contact person.'
+      de: 'Vierzig Stellen in Österreich, Deutschland, der Schweiz, Ungarn und China. Filtern Sie nach Abteilung, Karrierestufe, Arbeitszeit und Standort. Jede Stelle nennt Aufgaben, Profil, Gehalt und eine Ansprechperson.'
+      zh: '奥地利、德国、瑞士、匈牙利和中国的四十个职位。您可以按部门、职级、工作时间和地点筛选。每个职位都列出职责、要求、薪资和联系人。'
+      hu: 'Negyven állás Ausztriában, Németországban, Svájcban, Magyarországon és Kínában. Szűrjön részleg, karrierszint, munkaidő és helyszín szerint. Minden állásnál megtalálja a feladatokat, az elvárásokat, a fizetést és egy kapcsolattartót.'
   - id: list
     type: plugin
     ctype: jobapplications_frontend
@@ -53,3 +51,16 @@ blocks:
       singleView:
         settings.selectedContacts: ''
         settings.header: ''
+  - id: sample
+    type: callout
+    variant: info
+    header:
+      en: 'Sample data'
+      de: 'Beispieldaten'
+      zh: '示例数据'
+      hu: 'Mintaadatok'
+    html:
+      en: '<p>All employers, contact people and jobs on this page are invented. The cities are real.</p>'
+      de: '<p>Alle Arbeitgeber, Ansprechpersonen und Stellen auf dieser Seite sind erfunden. Die Städte gibt es wirklich.</p>'
+      zh: '<p>本页的所有雇主、联系人和职位均为虚构，城市真实存在。</p>'
+      hu: '<p>Az oldalon szereplő összes munkáltató, kapcsolattartó és állás kitalált. A városok valódiak.</p>'

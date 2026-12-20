@@ -129,6 +129,9 @@ final class SeedAddressesCommand extends Command
             $records[] = $plugin;
         }
         $this->apply(['version' => 1, 'site' => 'desiderio', 'language' => 0, 'records' => $records], false, $output);
+        if ($plugin !== null) {
+            $this->placeAfterIntroduction((int)$plugin['pid']);
+        }
 
         $left = $this->placeholders($folder, array_values($uids));
         if ($left !== []) {
@@ -242,6 +245,26 @@ final class SeedAddressesCommand extends Command
                 'pi_flexform' => $flexForm,
             ],
         ];
+    }
+
+    /**
+     * A new record lands at the top of its page. The introduction, which comes
+     * from features/addresses/30-directory.yaml, has to stay above the plugin.
+     */
+    private function placeAfterIntroduction(int $page): void
+    {
+        $rows = $this->pool->getConnectionForTable('tt_content')->select(['uid', 'rowDescription'], 'tt_content', [
+            'pid' => $page, 'colPos' => 0, 'sys_language_uid' => 0, 'deleted' => 0, 't3ver_wsid' => 0,
+        ], [], ['sorting' => 'ASC', 'uid' => 'ASC'])->fetchAllAssociative();
+        if (!isset($rows[1]) || $rows[0]['rowDescription'] !== self::PLUGIN_MARKER) {
+            return;
+        }
+        $handler = GeneralUtility::makeInstance(DataHandler::class);
+        $handler->start([], ['tt_content' => [(int)$rows[0]['uid'] => ['move' => -(int)$rows[1]['uid']]]]);
+        $handler->process_cmdmap();
+        if ($handler->errorLog !== []) {
+            throw new \RuntimeException('The address plugin could not be moved below the introduction: ' . implode(' ', array_filter($handler->errorLog, is_string(...))));
+        }
     }
 
     private function folder(int $root): int

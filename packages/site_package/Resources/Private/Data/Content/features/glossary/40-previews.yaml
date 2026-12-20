@@ -12,7 +12,7 @@ nav_title:
   de: 'Vorschauen'
   zh: '预览元素'
   hu: 'Előnézetek'
-description: &intro
+description:
   en: 'Three content elements show the newest terms, a random choice or the terms an editor picks.'
   de: 'Drei Inhaltselemente zeigen die neuesten Begriffe, eine zufällige Auswahl oder die Begriffe, die die Redaktion wählt.'
   zh: '三种内容元素分别显示最新术语、随机术语或编辑人员选定的术语。'
@@ -21,7 +21,11 @@ blocks:
   - id: intro
     type: hero
     header: *name
-    text: *intro
+    text:
+      en: 'The glossary has its own page with every term from A to Z. You can also show single terms on any other page, for example three that fit an article. Three content elements do this: the editors pick the terms themselves, or the page shows the newest ones or a random choice. Below you see all three.'
+      de: 'Das Glossar hat eine eigene Seite mit allen Begriffen von A bis Z. Einzelne Begriffe können Sie auch auf jeder anderen Seite zeigen, zum Beispiel drei passende unter einem Artikel. Dafür gibt es drei Inhaltselemente: Die Redaktion wählt die Begriffe selbst aus, oder die Seite zeigt die neuesten oder eine zufällige Auswahl. Unten sehen Sie alle drei.'
+      zh: '术语表有自己的页面，按字母顺序列出全部术语。您也可以在任何其他页面上显示单个术语，例如在文章下方放三个相关术语。为此有三种内容元素：由编辑人员自行挑选术语，或由页面显示最新术语或随机术语。下方可以看到这三种元素。'
+      hu: 'A fogalomtárnak saját oldala van, amelyen minden fogalom szerepel A-tól Z-ig. Egyes fogalmakat bármelyik másik oldalon is megjeleníthet, például három odaillőt egy cikk alatt. Erre három tartalmi elem szolgál: a szerkesztők maguk választják ki a fogalmakat, vagy az oldal a legújabbakat, illetve egy véletlenszerű válogatást mutat. Lent mindhármat láthatja.'
   - id: selected
     type: plugin
     ctype: dpnglossary_glossarypreviewselected

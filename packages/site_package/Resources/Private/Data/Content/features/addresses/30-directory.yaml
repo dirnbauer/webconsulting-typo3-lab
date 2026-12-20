@@ -2,7 +2,6 @@ key: addressesdirectory
 parent: addresses
 slug: /features/addresses/directory
 uid: 10954
-plain: true
 title:
   en: 'Addresses from A to Z'
   de: 'Adressen von A bis Z'
@@ -18,3 +17,16 @@ description:
   de: 'Alle 299 Beispieladressen in alphabetischer Reihenfolge, jede mit einer eigenen Seite.'
   zh: '全部 299 个示例地址，按字母顺序排列，每个地址都有独立页面。'
   hu: 'Mind a 299 mintacím betűrendben, mindegyiknek saját oldala van.'
+blocks:
+  - id: intro
+    type: hero
+    header:
+      en: 'Addresses from A to Z'
+      de: 'Adressen von A bis Z'
+      zh: '地址名录'
+      hu: 'Címek A-tól Z-ig'
+    text:
+      en: 'All 299 companies and contact people in alphabetical order. Choose a letter to jump to the names you need. Every address has its own page with contact details, services and opening hours.'
+      de: 'Alle 299 Unternehmen und Ansprechpersonen in alphabetischer Reihenfolge. Wählen Sie einen Buchstaben, um direkt zu den gesuchten Namen zu springen. Jede Adresse hat eine eigene Seite mit Kontaktdaten, Leistungen und Öffnungszeiten.'
+      zh: '全部 299 家企业和联系人，按字母顺序排列。选择一个字母即可直接跳转到相应名称。每个地址都有独立页面，包含联系方式、服务和营业时间。'
+      hu: 'Mind a 299 cég és kapcsolattartó betűrendben. Válasszon egy betűt, és rögtön a keresett nevekhez ugrik. Minden címnek saját oldala van elérhetőségekkel, szolgáltatásokkal és nyitvatartással.'

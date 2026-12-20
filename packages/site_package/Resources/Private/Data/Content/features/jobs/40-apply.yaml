@@ -2,7 +2,6 @@ key: jobsapply
 parent: jobs
 slug: /features/jobs/apply
 uid: 10937
-plain: true
 title:
   en: 'Apply for a job'
   de: 'Online bewerben'
@@ -19,19 +18,18 @@ description:
   zh: '示例职位的申请表。这是演示：您输入的内容不会被保存或发送。'
   hu: 'A mintaállások jelentkezési űrlapja. Ez bemutató: a megadott adatokat nem tároljuk és nem küldjük el.'
 blocks:
-  - id: demo
-    type: callout
-    variant: info
+  - id: intro
+    type: hero
     header:
-      en: 'This form is a demo'
-      de: 'Dieses Formular ist eine Demo'
-      zh: '此表单仅供演示'
-      hu: 'Ez az űrlap csak bemutató'
-    html:
-      en: '<p>The form checks what you enter and then discards it. No application is stored, no email is sent and nobody reads it. File upload is switched off. Please use invented details.</p>'
-      de: '<p>Das Formular prüft Ihre Eingaben und verwirft sie danach. Es wird keine Bewerbung gespeichert, keine E-Mail versendet, und niemand liest mit. Der Datei-Upload ist abgeschaltet. Bitte verwenden Sie erfundene Angaben.</p>'
-      zh: '<p>表单会检查您输入的内容，随后将其丢弃。不会保存申请，不会发送电子邮件，也没有人会阅读。文件上传已关闭。请使用虚构的信息。</p>'
-      hu: '<p>Az űrlap ellenőrzi a megadott adatokat, majd törli őket. Nem tárolunk jelentkezést, nem küldünk e-mailt, és senki sem olvassa el. A fájlfeltöltés ki van kapcsolva. Kérjük, kitalált adatokat adjon meg.</p>'
+      en: 'Apply for a job'
+      de: 'Online bewerben'
+      zh: '在线申请'
+      hu: 'Online jelentkezés'
+    text:
+      en: 'Apply online in a few minutes: your contact details, your earliest starting date and a short message are enough. This is a demonstration: please use invented details, nothing is stored or sent.'
+      de: 'Bewerben Sie sich online in wenigen Minuten: Kontaktdaten, frühester Eintritt und eine kurze Nachricht genügen. Das ist eine Demonstration: Bitte verwenden Sie erfundene Angaben, nichts wird gespeichert oder versendet.'
+      zh: '几分钟即可完成在线申请：只需联系方式、最早入职日期和一段简短留言。这是一个演示：请使用虚构的信息，不会保存或发送任何内容。'
+      hu: 'Jelentkezzen online néhány perc alatt: elég az elérhetősége, a legkorábbi kezdési időpont és egy rövid üzenet. Ez bemutató: kérjük, kitalált adatokat adjon meg, semmit sem tárolunk vagy küldünk el.'
   - id: form
     type: plugin
     ctype: jobapplications_applicationform
@@ -49,3 +47,16 @@ blocks:
         settings.messageMaxLength: 2000
         settings.honeypot: true
         settings.linkPrivacy: 't3://page?uid=735'
+  - id: demo
+    type: callout
+    variant: info
+    header:
+      en: 'This form is a demo'
+      de: 'Dieses Formular ist eine Demo'
+      zh: '此表单仅供演示'
+      hu: 'Ez az űrlap csak bemutató'
+    html:
+      en: '<p>The form checks what you enter and then discards it. No application is stored, no email is sent and nobody reads it. File upload is switched off. Please use invented details.</p>'
+      de: '<p>Das Formular prüft Ihre Eingaben und verwirft sie danach. Es wird keine Bewerbung gespeichert, keine E-Mail versendet, und niemand liest mit. Der Datei-Upload ist abgeschaltet. Bitte verwenden Sie erfundene Angaben.</p>'
+      zh: '<p>表单会检查您输入的内容，随后将其丢弃。不会保存申请，不会发送电子邮件，也没有人会阅读。文件上传已关闭。请使用虚构的信息。</p>'
+      hu: '<p>Az űrlap ellenőrzi a megadott adatokat, majd törli őket. Nem tárolunk jelentkezést, nem küldünk e-mailt, és senki sem olvassa el. A fájlfeltöltés ki van kapcsolva. Kérjük, kitalált adatokat adjon meg.</p>'

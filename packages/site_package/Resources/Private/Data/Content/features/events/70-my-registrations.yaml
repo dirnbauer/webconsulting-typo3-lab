@@ -2,7 +2,6 @@ key: eventsmyregistrations
 parent: events
 slug: /features/events/my-registrations
 uid: 10927
-plain: true
 fe_group: '-2'
 title:
   en: 'My registrations'
@@ -15,6 +14,18 @@ description:
   zh: '已登录会员的报名记录。'
   hu: 'A bejelentkezett tag regisztrációi.'
 blocks:
+  - id: intro
+    type: hero
+    header:
+      en: 'My registrations'
+      de: 'Meine Anmeldungen'
+      zh: '我的报名'
+      hu: 'Regisztrációim'
+    text:
+      en: 'All conferences you have registered for, with date and status. If your plans change, you can cancel here until the deadline of the event.'
+      de: 'Alle Konferenzen, zu denen Sie angemeldet sind, mit Datum und Status. Ändern sich Ihre Pläne, können Sie hier bis zur Frist der Veranstaltung stornieren.'
+      zh: '您报名的所有会议及其日期和状态。如果计划有变，您可以在会议规定的截止日期前在此取消。'
+      hu: 'Minden konferencia, amelyre regisztrált, dátummal és állapottal. Ha változnak a tervei, itt a rendezvény határidejéig lemondhatja a részvételt.'
   - id: list
     type: plugin
     ctype: sfeventmgt_piuserreg

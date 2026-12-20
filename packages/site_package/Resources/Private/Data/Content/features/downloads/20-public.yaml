@@ -2,7 +2,6 @@ key: downloadspublic
 parent: downloads
 slug: /features/downloads/public
 uid: 10995
-plain: true
 title: &name
   en: 'Public download'
   de: 'Öffentlicher Download'
@@ -15,6 +14,18 @@ description:
   zh: '面向所有人的文件。链接无需登录即可使用，且不会过期。'
   hu: 'Egy fájl mindenkinek. A hivatkozás bejelentkezés nélkül működik, és nem jár le.'
 blocks:
+  - id: intro
+    type: hero
+    header:
+      en: 'Public download'
+      de: 'Öffentlicher Download'
+      zh: '公开下载'
+      hu: 'Nyilvános letöltés'
+    text:
+      en: 'A file for everybody. The link works without a login, does not expire and can be passed on.'
+      de: 'Eine Datei für alle. Der Link funktioniert ohne Login, läuft nicht ab und darf weitergegeben werden.'
+      zh: '面向所有人的文件。链接无需登录即可使用，不会过期，也可以转发。'
+      hu: 'Egy fájl mindenkinek. A hivatkozás bejelentkezés nélkül működik, nem jár le, és továbbadható.'
   - id: files
     type: plugin
     ctype: uploads

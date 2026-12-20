@@ -2,7 +2,6 @@ key: membersterms
 parent: members
 slug: /features/members/terms
 uid: 10919
-plain: true
 nav_hide: true
 title:
   en: 'Terms of use for the demo account'
@@ -20,6 +19,18 @@ description:
   zh: '本演示会保存哪些信息、保存多久以及用途。'
   hu: 'Mit tárol Önről a demó, meddig és mire.'
 blocks:
+  - id: intro
+    type: hero
+    header:
+      en: 'Terms of use for the demo account'
+      de: 'Nutzungsbedingungen für das Demokonto'
+      zh: '演示账户使用条款'
+      hu: 'A demófiók használati feltételei'
+    text:
+      en: 'These terms explain in plain words what the demo account is for, what is stored about you and when it is deleted.'
+      de: 'Diese Bedingungen erklären in klaren Worten, wofür das Demokonto gedacht ist, was über Sie gespeichert wird und wann es gelöscht wird.'
+      zh: '本条款用简明的语言说明演示账户的用途、会保存您的哪些信息以及何时删除。'
+      hu: 'Ezek a feltételek közérthetően leírják, mire való a bemutatófiók, mit tárolunk Önről, és mikor töröljük.'
   - id: terms
     type: text
     html:

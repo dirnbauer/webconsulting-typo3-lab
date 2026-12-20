@@ -4,7 +4,6 @@ key: membersnoaccess
 parent: members
 slug: /features/members/no-access
 uid: 11150
-plain: true
 nav_hide: true
 no_index: true
 no_search: true
@@ -20,19 +19,18 @@ description:
   zh: '您已登录，但此页面或文件不对您的账户开放。'
   hu: 'Be van jelentkezve, de ez az oldal vagy fájl nem az Ön fiókjának szól.'
 blocks:
-  - id: why
-    type: callout
-    variant: info
+  - id: intro
+    type: hero
     header:
-      en: 'Did somebody send you this link?'
-      de: 'Hat Ihnen jemand diesen Link geschickt?'
-      zh: '这个链接是别人发给您的吗？'
-      hu: 'Valaki elküldte Önnek ezt a hivatkozást?'
-    html:
-      en: '<p>Links to protected files work only for the member who opened the page. Open the download page yourself to get your own link.</p>'
-      de: '<p>Links zu geschützten Dateien funktionieren nur für das Mitglied, das die Seite geöffnet hat. Öffnen Sie die Download-Seite selbst, dann erhalten Sie Ihren eigenen Link.</p>'
-      zh: '<p>受保护文件的链接只对打开页面的会员本人有效。请自行打开下载页面，以获取您自己的链接。</p>'
-      hu: '<p>A védett fájlok hivatkozása csak annál a tagnál működik, aki az oldalt megnyitotta. Nyissa meg Ön is a letöltési oldalt, és saját hivatkozást kap.</p>'
+      en: 'No access with this account'
+      de: 'Kein Zugriff mit diesem Konto'
+      zh: '此账户无权访问'
+      hu: 'Ezzel a fiókkal nem érhető el'
+    text:
+      en: 'You are logged in, but this page or file is not meant for your account. Below you find the pages that are open to you.'
+      de: 'Sie sind angemeldet, aber diese Seite oder Datei ist nicht für Ihr Konto bestimmt. Unten finden Sie die Seiten, die Ihnen offenstehen.'
+      zh: '您已登录，但此页面或文件不对您的账户开放。您可以访问的页面列在下方。'
+      hu: 'Be van jelentkezve, de ez az oldal vagy fájl nem az Ön fiókjának szól. Alább megtalálja az Ön számára elérhető oldalakat.'
   - id: next
     type: cards
     columns: '2'
@@ -53,3 +51,16 @@ blocks:
           zh: '<p>查看您当前登录的账户。</p>'
           hu: '<p>Itt látja, melyik fiókkal van bejelentkezve.</p>'
         link: '@page:membersprofile'
+  - id: why
+    type: callout
+    variant: info
+    header:
+      en: 'Did somebody send you this link?'
+      de: 'Hat Ihnen jemand diesen Link geschickt?'
+      zh: '这个链接是别人发给您的吗？'
+      hu: 'Valaki elküldte Önnek ezt a hivatkozást?'
+    html:
+      en: '<p>Links to protected files work only for the member who opened the page. Open the download page yourself to get your own link.</p>'
+      de: '<p>Links zu geschützten Dateien funktionieren nur für das Mitglied, das die Seite geöffnet hat. Öffnen Sie die Download-Seite selbst, dann erhalten Sie Ihren eigenen Link.</p>'
+      zh: '<p>受保护文件的链接只对打开页面的会员本人有效。请自行打开下载页面，以获取您自己的链接。</p>'
+      hu: '<p>A védett fájlok hivatkozása csak annál a tagnál működik, aki az oldalt megnyitotta. Nyissa meg Ön is a letöltési oldalt, és saját hivatkozást kap.</p>'

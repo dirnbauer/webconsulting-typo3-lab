@@ -2,7 +2,6 @@ key: eventssearch
 parent: events
 slug: /features/events/search
 uid: 10924
-plain: true
 title:
   en: 'Search conferences'
   de: 'Konferenzen suchen'
@@ -19,6 +18,18 @@ description:
   zh: '按关键词和日期查找示例会议。'
   hu: 'Mintakonferenciák keresése szó és dátum szerint.'
 blocks:
+  - id: intro
+    type: hero
+    header:
+      en: 'Search conferences'
+      de: 'Konferenzen suchen'
+      zh: '搜索会议'
+      hu: 'Konferenciák keresése'
+    text:
+      en: 'Looking for a certain topic? Enter a word, choose a period if you like, and the search lists the conferences that match.'
+      de: 'Sie suchen ein bestimmtes Thema? Geben Sie ein Stichwort ein und wählen Sie bei Bedarf einen Zeitraum. Die Suche zeigt die passenden Konferenzen.'
+      zh: '想找某个主题？输入关键词，并可按需选择时间段，搜索结果会列出符合条件的会议。'
+      hu: 'Egy bizonyos témát keres? Írjon be egy szót, és ha szeretné, adjon meg időszakot. A kereső felsorolja a megfelelő konferenciákat.'
   - id: search
     type: plugin
     ctype: sfeventmgt_pieventsearch
