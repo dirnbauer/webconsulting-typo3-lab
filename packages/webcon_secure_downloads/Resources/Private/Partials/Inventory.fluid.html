@@ -130,7 +130,10 @@
             </table>
         </div>
         <div data-empty hidden><f:be.infobox><f:translate key="{lll}noResults" /></f:be.infobox></div>
-        <p role="status"><span data-count>{files -> f:count()}</span> <f:translate key="{lll}of" /> {files -> f:count()} <f:translate key="{lll}files" /></p>
+        <f:variable name="totalFiles" value="{files -> f:count()}" />
+        <p role="status" data-count="{f:translate(key: '{lll}matches', arguments: {shown: '__shown__', total: totalFiles})}">
+            <f:translate key="{lll}matches" arguments="{shown: totalFiles, total: totalFiles}" />
+        </p>
         <div data-pager hidden>
             <nav class="pagination-wrap">
                 <ul class="pagination">

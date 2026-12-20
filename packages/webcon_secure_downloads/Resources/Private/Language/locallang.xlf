@@ -24,7 +24,7 @@
             <trans-unit id="modified"><source>Last modified</source></trans-unit>
             <trans-unit id="openFolder"><source>Open folder in file list</source></trans-unit>
             <trans-unit id="noResults"><source>No matches. Try a different filter or reset the filters.</source></trans-unit>
-            <trans-unit id="of"><source>of</source></trans-unit>
+            <trans-unit id="matches"><source>{shown} of {total, plural, one {# file} other {# files}}</source></trans-unit>
             <trans-unit id="previous"><source>Previous</source></trans-unit>
             <trans-unit id="next"><source>Next</source></trans-unit>
             <trans-unit id="noFiles"><source>No readable files in this storage.</source></trans-unit>
@@ -49,7 +49,7 @@
             <trans-unit id="page"><source>Page</source></trans-unit>
             <trans-unit id="noHistory"><source>No downloads recorded for this selection.</source></trans-unit>
             <trans-unit id="clear"><source>Clear download log</source></trans-unit>
-            <trans-unit id="confirmPage"><source>Permanently delete all entries for page #%s, including those hidden by filters.</source></trans-unit>
+            <trans-unit id="confirmPage"><source>Permanently delete all entries for page #{pageId}, including those hidden by filters.</source></trans-unit>
             <trans-unit id="confirmAll"><source>Permanently delete all entries for all pages, including those hidden by filters.</source></trans-unit>
             <trans-unit id="file"><source>File</source></trans-unit>
         </body>

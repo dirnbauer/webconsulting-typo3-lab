@@ -144,8 +144,9 @@ final readonly class DownloadController
 
     private function configureHeader(ModuleTemplate $view, int $id, bool $showLog, string $filesUrl, string $logUrl): void
     {
-        $view->setTitle('Secure Downloads');
-        $view->getDocHeaderComponent()->setShortcutContext('web_sdl_traffic', 'Secure Downloads', [
+        $title = $GLOBALS['LANG']->sL(self::LABELS . 'mlang_tabs_tab');
+        $view->setTitle($title);
+        $view->getDocHeaderComponent()->setShortcutContext('web_sdl_traffic', $title, [
             'id' => $id,
             'view' => $showLog ? 'log' : 'files',
         ]);

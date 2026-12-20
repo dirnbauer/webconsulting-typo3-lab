@@ -1,7 +1,7 @@
 # Presets for step 2 of the newsletter wizard. 1068 is /features, 991 the news folder.
 plugin.tx_webconnewsletter.settings.presets {
   newFeaturePages {
-    label = New feature pages
+    label = LLL:EXT:site_package/Resources/Private/Language/newsletter.xlf:preset.newFeaturePages
     source = pages
     mode = container
     uids = 1068
@@ -11,7 +11,7 @@ plugin.tx_webconnewsletter.settings.presets {
   }
 
   labNews {
-    label = News of the last 60 days
+    label = LLL:EXT:site_package/Resources/Private/Language/newsletter.xlf:preset.labNews
     source = news
     mode = container
     uids = 991
@@ -20,7 +20,7 @@ plugin.tx_webconnewsletter.settings.presets {
   }
 
   evergreen {
-    label = Always included: News and Features
+    label = LLL:EXT:site_package/Resources/Private/Language/newsletter.xlf:preset.evergreen
     source = pages
     mode = fixed
     uids = 992,1068
