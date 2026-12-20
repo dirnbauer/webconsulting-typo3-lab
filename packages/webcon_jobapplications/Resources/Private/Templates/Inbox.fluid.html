@@ -1,0 +1,113 @@
+<f:layout name="Module" />
+<f:section name="Content">
+    <f:asset.css identifier="job-inbox" href="EXT:webcon_jobapplications/Resources/Public/Css/inbox.css" />
+    <h1>{l.title}</h1>
+    <nav class="nav nav-tabs jobs-tabs" aria-label="{l.title}">
+        <f:for each="{tabs}" as="tab">
+            <a href="{tab.url}" class="nav-link jobs-tab {f:if(condition: '{tab.name} == {filters.view}', then: 'active')}"
+               {f:if(condition: '{tab.name} == {filters.view}', then: 'aria-current="page"')}>
+                <f:if condition="{tab.name} == 'archive'"><core:icon identifier="actions-archive" size="small" /></f:if>
+                {l.{tab.name}} <span class="badge badge-pill badge-secondary">{tab.count}</span>
+            </a>
+        </f:for>
+    </nav>
+    <form method="post" action="{reset}" class="jobs-filters" role="search">
+        <input type="hidden" name="view" value="{filters.view}" />
+        <input type="hidden" name="sort" value="{filters.sort}" />
+        <input type="hidden" name="direction" value="{filters.direction}" />
+        <div>
+            <label for="job-q" class="form-label">{l.search}</label>
+            <input id="job-q" class="form-control" type="search" name="q" value="{filters.q}" maxlength="100" placeholder="{l.placeholder}" />
+        </div>
+        <f:for each="{selects}" as="select">
+            <div>
+                <label for="job-{select.name}" class="form-label">{l.{select.name}}</label>
+                <select id="job-{select.name}" name="{select.name}" class="form-select">
+                    <f:for each="{select.choices}" key="id" as="label">
+                        <option value="{id}" {f:if(condition: '{filters.{select.name}} == {id}', then: 'selected')}>{label}</option>
+                    </f:for>
+                </select>
+            </div>
+        </f:for>
+        <div class="d-flex gap-2">
+            <button type="submit" class="btn btn-primary"><core:icon identifier="actions-filter" size="small" /> {l.filter}</button>
+            <a class="btn btn-default" href="{reset}" title="{l.reset}" aria-label="{l.reset}"><core:icon identifier="actions-filter-close" size="small" /></a>
+        </div>
+    </form>
+    <f:if condition="{rows}">
+        <f:then>
+            <div class="table-fit">
+                <table class="table table-striped table-hover jobs-table">
+                    <thead>
+                        <tr>
+                            <f:for each="{columns}" as="column">
+                                <th scope="col" aria-sort="{column.order}">
+                                    <a href="{column.url}">{l.{column.name}}
+                                        <f:if condition="{column.active}">
+                                            <core:icon identifier="actions-arrow-{f:if(condition: '{filters.direction} == \'asc\'', then: 'up', else: 'down')}" size="small" />
+                                        </f:if>
+                                    </a>
+                                </th>
+                            </f:for>
+                            <th class="col-control"><span class="visually-hidden">{l.actions}</span></th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <f:for each="{rows}" as="row">
+                            <tr>
+                                <td>
+                                    <a href="{row.url}" class="jobs-name">
+                                        <f:if condition="{row.first_name} || {row.last_name}">
+                                            <f:then>{row.first_name} {row.last_name}</f:then>
+                                            <f:else>{l.anonymized} #{row.uid}</f:else>
+                                        </f:if>
+                                    </a>
+                                    <f:if condition="{row.email}"><a class="jobs-meta" href="mailto:{row.email}">{row.email}</a></f:if>
+                                </td>
+                                <td>
+                                    <f:if condition="{row.posting}">
+                                        <f:then>{row.title ?: l.unknown}<span class="jobs-meta">{row.division}</span></f:then>
+                                        <f:else>{l.unsolicited}</f:else>
+                                    </f:if>
+                                </td>
+                                <td><span class="jobs-contact-label">{l.contact} · </span><f:if condition="{row.contactFirst} || {row.contactLast}"><f:then>{row.contactFirst} {row.contactLast}</f:then><f:else>–</f:else></f:if></td>
+                                <td><f:render partial="QuickStatus" arguments="{row: row, l: l, updateUrl: updateUrl}" /></td>
+                                <td class="text-nowrap"><f:format.date format="d.m.Y">{row.crdate}</f:format.date><span class="jobs-meta"><f:format.date format="H:i">{row.crdate}</f:format.date></span></td>
+                                <td class="col-control">
+                                    <a href="{row.url}" class="btn btn-default btn-sm" title="{l.open}" aria-label="{l.open} · {row.first_name} {row.last_name}">
+                                        <core:icon identifier="actions-document-view" size="small" />
+                                    </a>
+                                </td>
+                            </tr>
+                        </f:for>
+                    </tbody>
+                </table>
+            </div>
+            <nav class="jobs-pages" aria-label="{l.pagination}">
+                <span>{pagination.startRecordNumber}–{pagination.endRecordNumber} {l.of} {paginator.totalNumberOfItems}</span>
+                <f:if condition="{paginator.numberOfPages} > 1">
+                    <ul class="pagination">
+                        <f:if condition="{pagination.previousPageNumber}">
+                            <li class="page-item"><a class="page-link" href="{pages.{pagination.previousPageNumber}}" aria-label="{l.previous}"><core:icon identifier="actions-chevron-start" size="small" /></a></li>
+                        </f:if>
+                        <f:for each="{pages}" key="number" as="url">
+                            <f:if condition="{number} == {paginator.currentPageNumber}">
+                                <f:then><li class="page-item active"><span class="page-link" aria-current="page">{number}</span></li></f:then>
+                                <f:else><li class="page-item"><a href="{url}" class="page-link">{number}</a></li></f:else>
+                            </f:if>
+                        </f:for>
+                        <f:if condition="{pagination.nextPageNumber}">
+                            <li class="page-item"><a class="page-link" href="{pages.{pagination.nextPageNumber}}" aria-label="{l.next}"><core:icon identifier="actions-chevron-end" size="small" /></a></li>
+                        </f:if>
+                    </ul>
+                </f:if>
+            </nav>
+        </f:then>
+        <f:else>
+            <f:be.infobox title="{f:if(condition: '{filters.view} == \'archive\'', then: l.emptyArchive, else: l.empty)}" state="{f:constant(name: 'TYPO3\CMS\Core\Type\ContextualFeedbackSeverity::INFO')}">
+                <p>{l.hint}</p>
+                <a class="btn btn-default" href="{reset}">{l.reset}</a>
+            </f:be.infobox>
+        </f:else>
+    </f:if>
+</f:section>

@@ -1,0 +1,9 @@
+services:
+  _defaults:
+    autowire: true
+    autoconfigure: true
+    public: false
+
+  Webconsulting\WebconJobapplications\:
+    resource: '../Classes/*'
+    exclude: '../Classes/Filters.php'

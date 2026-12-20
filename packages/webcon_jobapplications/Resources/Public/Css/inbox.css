@@ -1,0 +1,190 @@
+.job-inbox {
+    container-type: inline-size;
+}
+.jobs-tab, .jobs-pages {
+    display: flex;
+    align-items: center;
+    gap: .5rem;
+}
+.jobs-tabs {
+    flex-wrap: wrap;
+    margin-block-end: 1.25rem;
+}
+.jobs-tab:last-child {
+    margin-inline-start: auto;
+}
+.jobs-filters {
+    display: grid;
+    grid-template-columns: 1.3fr 1.2fr 1fr 1fr auto;
+    align-items: end;
+    gap: 1rem;
+    margin-block-end: 1.5rem;
+}
+.jobs-filters > div {
+    min-width: 0;
+}
+.jobs-table td {
+    vertical-align: middle;
+    padding-block: .7rem;
+    white-space: normal;
+    overflow-wrap: anywhere;
+}
+.jobs-table th a {
+    color: inherit;
+    white-space: nowrap;
+}
+.jobs-table td:nth-child(1), .jobs-table td:nth-child(2) {
+    width: 25%;
+}
+.jobs-table .badge {
+    white-space: normal;
+    text-align: start;
+}
+.jobs-name {
+    font-weight: 600;
+}
+.jobs-meta {
+    display: block;
+    font-size: .92em;
+    color: var(--typo3-text-color-variant);
+    margin-block-start: .125rem;
+}
+.jobs-pages {
+    justify-content: space-between;
+    margin-block: 1rem;
+}
+@container (width < 940px) {
+    .jobs-filters {
+        grid-template-columns: 1fr 1fr auto;
+    }
+    .jobs-filters > div:first-of-type {
+        grid-column: span 2;
+    }
+}
+@container (width < 650px) {
+    .jobs-filters {
+        grid-template-columns: 1fr 1fr;
+    }
+    .jobs-tab {
+        padding-inline: .4rem;
+    }
+    .jobs-tab:last-child {
+        margin-inline-start: 0;
+    }
+}
+.job-inbox .module-body-container h1 {
+    margin-block-start: 0;
+}
+.jobs-title {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    margin-block-end: 1.5rem;
+    overflow-wrap: anywhere;
+}
+.jobs-detail {
+    display: grid;
+    grid-template-columns: minmax(0, 1.7fr) minmax(18rem, 1fr);
+    gap: 1.5rem;
+    overflow-wrap: anywhere;
+}
+.jobs-detail .panel-heading {
+    font-size: 1rem;
+    font-weight: 600;
+    margin: 0;
+}
+.jobs-data {
+    display: grid;
+    grid-template-columns: minmax(8rem, 32%) 1fr;
+    gap: .75rem 1rem;
+}
+.jobs-data, .jobs-data dd, .jobs-message {
+    margin: 0;
+}
+.jobs-message {
+    white-space: pre-wrap;
+    margin-top: .5rem;
+}
+@container (width < 720px) {
+    .jobs-detail {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 0;
+    }
+}
+
+.jobs-contact-label {
+    display: none;
+}
+@container (width < 820px) {
+    .jobs-workflow, .jobs-workflow tbody, .jobs-table, .jobs-table thead, .jobs-table tbody {
+        display: block;
+    }
+    .jobs-table thead tr {
+        display: flex;
+        flex-wrap: wrap;
+        padding: .5rem;
+    }
+    .jobs-table thead th {
+        padding: .375rem .5rem;
+        border: 0;
+    }
+    .jobs-table thead .col-control {
+        display: none;
+    }
+    .jobs-workflow thead {
+        display: none;
+    }
+    .jobs-workflow tbody tr, .jobs-table tbody tr {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) auto;
+        padding: .9rem 1rem;
+        gap: .5rem;
+        border-block-start: 1px solid var(--typo3-component-border-color);
+    }
+    .job-inbox .jobs-workflow tbody tr > *, .job-inbox .jobs-table tbody tr td:nth-child(n) {
+        width: auto;
+        padding: 0;
+        border: 0;
+        background: none;
+    }
+    .jobs-workflow td:not(.col-control), .jobs-table td:nth-child(2), .jobs-table td:nth-child(3) {
+        grid-column: span 2;
+    }
+    .jobs-table td:nth-child(5) {
+        text-align: end;
+    }
+    .jobs-workflow td.col-control, .job-inbox .jobs-table td.col-control {
+        grid-column: 2;
+        grid-row: 1;
+    }
+    .jobs-table .jobs-meta {
+        margin-top: 0;
+    }
+    .jobs-table td:nth-child(2) .jobs-meta, .jobs-contact-label {
+        display: inline;
+    }
+    .jobs-table td:nth-child(2) .jobs-meta:not(:empty)::before {
+        content: " · ";
+    }
+    .jobs-table td:nth-child(3) {
+        color: var(--typo3-text-color-variant);
+    }
+    .jobs-table .dropdown-toggle {
+        max-width: 100%;
+        white-space: normal;
+    }
+}
+@container (width < 480px) {
+    .jobs-filters > div:nth-of-type(2) {
+        grid-column: span 2;
+    }
+    .jobs-data {
+        grid-template-columns: 1fr;
+        gap: .25rem;
+    }
+    .jobs-data dd + dt {
+        margin-top: .5rem;
+    }
+}

@@ -1,0 +1,21 @@
+{
+    "name": "webconsulting/webcon-jobapplications",
+    "type": "typo3-cms-extension",
+    "description": "Native TYPO3 application inbox for itx/jobapplications",
+    "license": "GPL-3.0-or-later",
+    "require": {
+        "php": "^8.2",
+        "itx/jobapplications": "^5.1.2",
+        "typo3/cms-backend": "^14.3"
+    },
+    "autoload": {
+        "psr-4": {
+            "Webconsulting\\WebconJobapplications\\": "Classes/"
+        }
+    },
+    "extra": {
+        "typo3/cms": {
+            "extension-key": "webcon_jobapplications"
+        }
+    }
+}

@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "c0db736aad8ef4fc94b11c3d9b843f9e",
+    "content-hash": "1c18eaafbb1f784112cf82e7b57749f5",
     "packages": [
         {
             "name": "apache-solr-for-typo3/solr",
@@ -15404,6 +15404,39 @@
                 "source": "https://github.com/dirnbauer/typo3-webcon-jev"
             },
             "time": "2026-12-09T04:06:30+00:00"
+        },
+        {
+            "name": "webconsulting/webcon-jobapplications",
+            "version": "0.1.0",
+            "dist": {
+                "type": "path",
+                "url": "packages/webcon_jobapplications",
+                "reference": "a42e98c4179b09d27eab272b1a042e05bba9a67b"
+            },
+            "require": {
+                "itx/jobapplications": "^5.1.2",
+                "php": "^8.2",
+                "typo3/cms-backend": "^14.3"
+            },
+            "type": "typo3-cms-extension",
+            "extra": {
+                "typo3/cms": {
+                    "extension-key": "webcon_jobapplications"
+                }
+            },
+            "autoload": {
+                "psr-4": {
+                    "Webconsulting\\WebconJobapplications\\": "Classes/"
+                }
+            },
+            "license": [
+                "GPL-3.0-or-later"
+            ],
+            "description": "Native TYPO3 application inbox for itx/jobapplications",
+            "transport-options": {
+                "symlink": true,
+                "relative": true
+            }
         },
         {
             "name": "webconsulting/webcon-templates",

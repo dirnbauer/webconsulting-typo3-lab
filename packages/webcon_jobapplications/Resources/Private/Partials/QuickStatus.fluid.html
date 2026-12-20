@@ -1,0 +1,20 @@
+<f:if condition="{row.next}">
+    <f:then>
+        <form class="dropdown" method="post" action="{updateUrl}">
+            <f:render partial="Identity" arguments="{row: row}" />
+            <input type="hidden" name="operation" value="status" />
+            <input type="hidden" name="inline" value="1" />
+            <button type="button" class="dropdown-toggle dropdown-toggle-link" popovertarget="change-{row.uid}"
+                    title="{l.change}" aria-label="{l.change} · {row.first_name} {row.last_name} · {row.statusName}">
+                <f:render partial="Status" arguments="{row: row, l: l}" />
+            </button>
+            <ul id="change-{row.uid}" class="dropdown-menu" popover>
+                <li class="dropdown-header">{l.change}</li>
+                <f:for each="{row.next}" key="id" as="name">
+                    <li><button class="dropdown-item" type="submit" name="status" value="{id}">{name}</button></li>
+                </f:for>
+            </ul>
+        </form>
+    </f:then>
+    <f:else><f:render partial="Status" arguments="{row: row, l: l}" /></f:else>
+</f:if>

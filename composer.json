@@ -65,6 +65,17 @@
 			}
 		},
 		{
+			"name": "webcon-jobapplications",
+			"type": "path",
+			"url": "packages/webcon_jobapplications",
+			"options": {
+				"symlink": true,
+				"versions": {
+					"webconsulting/webcon-jobapplications": "0.1.0"
+				}
+			}
+		},
+		{
 			"name": "powermail-studio",
 			"type": "vcs",
 			"url": "https://github.com/dirnbauer/typo3-powermail-studio.git",
@@ -246,6 +257,7 @@
 		"webconsulting/visual-editor-enhancements": "^1.8.0",
 		"webconsulting/webcon-easy-workspace": "^1.12.0",
 		"webconsulting/webcon-jev": "^0.3.3",
+		"webconsulting/webcon-jobapplications": "^0.1.0",
 		"webconsulting/webcon-templates": "^1.0.5",
 		"webconsulting/workos-auth": "^2.4.0"
 	},
