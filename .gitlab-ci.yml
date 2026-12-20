@@ -18,11 +18,16 @@ default:
 # Only the dedicated protected schedule may use the project bot.
 renovate:
   stage: maintenance
+  # Through GitLab's dependency proxy: the runner's direct downloads from Docker
+  # Hub time out. Renovate recognises this prefix and still updates the image.
   image:
-    name: renovate/renovate:45.14.1-full@sha256:02685eec294b6e672fdfea93600f280ee18d57b3e061237ff1feac612ef59e35
+    name: $CI_DEPENDENCY_PROXY_GROUP_IMAGE_PREFIX/renovate/renovate:45.14.1-full@sha256:02685eec294b6e672fdfea93600f280ee18d57b3e061237ff1feac612ef59e35
     entrypoint: [""]
   resource_group: lab-renovate
   timeout: 45 minutes
+  retry:
+    max: 2
+    when: runner_system_failure
   environment:
     name: dependency-updates
     action: access
