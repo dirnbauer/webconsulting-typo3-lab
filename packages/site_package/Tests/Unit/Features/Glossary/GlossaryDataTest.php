@@ -49,7 +49,9 @@ final class GlossaryDataTest extends TestCase
 
         $descriptions = $data->descriptions($term, 'de', $uids);
 
-        self::assertSame(['Im Detail', 'Verwandte Begriffe'], array_column($descriptions, 'meaning'));
+        self::assertSame(['Erklärung', 'Weitere Begriffe zum Thema'], array_column($descriptions, 'meaning'));
         self::assertSame(count($term['related']), substr_count($descriptions[1]['text'], 't3://record?identifier=glossary&amp;uid='));
+        $related = $data->terms[$uids[$term['related'][0]]]['de'];
+        self::assertStringContainsString('>' . $related['name'] . '</a>: ' . $related['short'] . '</li>', html_entity_decode($descriptions[1]['text']));
     }
 }

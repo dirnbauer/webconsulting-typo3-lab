@@ -23,10 +23,10 @@ final class GlossaryData
     public const array SELECTED = ['design-token', 'prompt-injection', 'site-set'];
 
     private const array HEADINGS = [
-        'en' => ['In detail', 'Related terms'],
-        'de' => ['Im Detail', 'Verwandte Begriffe'],
-        'zh' => ['详细说明', '相关术语'],
-        'hu' => ['Részletesen', 'Kapcsolódó fogalmak'],
+        'en' => ['Explanation', 'More terms on this topic'],
+        'de' => ['Erklärung', 'Weitere Begriffe zum Thema'],
+        'zh' => ['说明', '同一主题的其他术语'],
+        'hu' => ['Magyarázat', 'További fogalmak a témában'],
     ];
 
     /**
@@ -132,7 +132,8 @@ final class GlossaryData
     }
 
     /**
-     * The longer text, then the links to the related terms.
+     * The longer text, then the links to the related terms. Each link comes with
+     * the short definition, so that nobody takes the term for a synonym.
      *
      * @param Term $term
      * @param array<string, int> $uids key => uid of the term in the default language
@@ -140,13 +141,20 @@ final class GlossaryData
      */
     public function descriptions(array $term, string $language, array $uids): array
     {
-        $names = [];
+        $others = [];
         foreach ($this->terms as $other) {
-            $names[$other['key']] = self::wording($other, $language)['name'];
+            $others[$other['key']] = self::wording($other, $language);
         }
+        $colon = $language === 'zh' ? '：' : ': ';
         $links = '';
         foreach ($term['related'] as $key) {
-            $links .= sprintf('<li><a href="t3://record?identifier=glossary&amp;uid=%d">%s</a></li>', $uids[$key] ?? 0, htmlspecialchars($names[$key] ?? $key));
+            $links .= sprintf(
+                '<li><a href="t3://record?identifier=glossary&amp;uid=%d">%s</a>%s%s</li>',
+                $uids[$key] ?? 0,
+                htmlspecialchars($others[$key]['name'] ?? $key, ENT_NOQUOTES | ENT_HTML5),
+                $colon,
+                htmlspecialchars($others[$key]['short'] ?? '', ENT_NOQUOTES | ENT_HTML5),
+            );
         }
         [$detail, $related] = self::HEADINGS[$language] ?? self::HEADINGS['en'];
 

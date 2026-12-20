@@ -76,6 +76,12 @@
 			}
 		},
 		{
+			"name": "webcon-newsletter",
+			"type": "vcs",
+			"url": "https://github.com/dirnbauer/typo3-webcon-newsletter.git",
+			"only": ["webconsulting/webcon-newsletter"]
+		},
+		{
 			"name": "webcon-secure-downloads",
 			"type": "path",
 			"url": "packages/webcon_secure_downloads",
@@ -250,7 +256,7 @@
 		"webconsulting/agent-nexus": "^4.1.4",
 		"webconsulting/agentation": "^1.5.2",
 		"webconsulting/astryx-typo3": "^2.7.1",
-		"webconsulting/desiderio": "^4.45.0",
+		"webconsulting/desiderio": "^4.45.1",
 		"webconsulting/docx-editor": "^2.5.4",
 		"webconsulting/image-workbench": "^0.3.6",
 		"webconsulting/innesto": "^2.3.5",
@@ -269,6 +275,7 @@
 		"webconsulting/webcon-easy-workspace": "^1.12.0",
 		"webconsulting/webcon-jev": "^0.3.3",
 		"webconsulting/webcon-jobapplications": "^0.1.0",
+		"webconsulting/webcon-newsletter": "^0.1.0-alpha1",
 		"webconsulting/webcon-secure-downloads": "^0.1.0",
 		"webconsulting/webcon-templates": "^1.0.5",
 		"webconsulting/workos-auth": "^2.4.0"

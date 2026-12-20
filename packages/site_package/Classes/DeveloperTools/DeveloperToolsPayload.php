@@ -23,7 +23,7 @@ use Webconsulting\SitePackage\Translation\TranslationMemory;
  * - the translation memory fragments `<lang>.d/developer-tools.json`.
  *
  * Block types: hero, section, text, video, xpost, benchmarks, directory, workflow, code, table, cards,
- * steps, stats, accordion, callout, highlight, plugin, sources. See the YAML files for their fields.
+ * steps, stats, accordion, callout, highlight, plugin, gallery, signup, sources. See the YAML files for their fields.
  *
  * The pages below /features that show an extension (Content/features/<topic>/)
  * use two more things. A `plugin` block places a frontend plugin: `ctype`,
@@ -114,6 +114,8 @@ final class DeveloperToolsPayload
         'steps' => ['tt_content', 'desiderio_howtosteps_items', 'how_to_steps_items', false],
         'stats' => ['tt_content', 'desiderio_stats_stats', 'stats_stats', false],
         'accordion' => ['tt_content', 'desiderio_accordion_items', 'accordion_items', false],
+        'gallery' => ['tt_content', 'desiderio_gallery_items', 'gallery_items', false],
+        'signup' => ['tt_content', 'desiderio_newslettersignup_points', 'newsletter_signup_points', false],
         'columns' => ['tt_content', 'desiderio_datatable_column_definitions', 'data_table_columns', false],
         'rows' => ['tt_content', 'desiderio_datatable_rows', 'data_table_rows', false],
         'cells' => ['data_table_rows', 'cells', 'data_table_cells', false],
@@ -281,7 +283,7 @@ final class DeveloperToolsPayload
                 }
                 $ids[$id] = true;
                 $hero += ($block['type'] ?? '') === 'hero' ? 1 : 0;
-                if (!in_array($block['type'] ?? '', ['hero', 'section', 'text', 'comparison', 'video', 'xpost', 'benchmarks', 'directory', 'workflow', 'code', 'table', 'cards', 'steps', 'stats', 'accordion', 'callout', 'highlight', 'plugin', 'sources'], true)) {
+                if (!in_array($block['type'] ?? '', ['hero', 'section', 'text', 'comparison', 'video', 'xpost', 'benchmarks', 'directory', 'workflow', 'code', 'table', 'cards', 'steps', 'stats', 'accordion', 'callout', 'highlight', 'plugin', 'gallery', 'signup', 'sources'], true)) {
                     $problems[] = sprintf('%s:%s: unknown block type "%s".', $key, $id, (string)($block['type'] ?? ''));
                 }
                 if (($block['type'] ?? '') === 'comparison') {
@@ -292,6 +294,17 @@ final class DeveloperToolsPayload
                         $file = (string)($item['file'] ?? '');
                         if ($file === '' || basename($file) !== $file || ($imageDirectory !== null && !is_file(rtrim($imageDirectory, '/') . '/' . $file))) {
                             $problems[] = sprintf('%s:%s: comparison image %s is missing.', $key, $id, $file);
+                        }
+                    }
+                }
+                if (($block['type'] ?? '') === 'gallery') {
+                    foreach ($block['items'] ?? [] as $item) {
+                        $file = (string)($item['file'] ?? '');
+                        if (preg_match('~^[a-z0-9-]+(?:/[a-z0-9-]+)*\.(?:webp|png|jpg)$~', $file) !== 1 || ($imageDirectory !== null && !is_file(rtrim($imageDirectory, '/') . '/' . $file))) {
+                            $problems[] = sprintf('%s:%s: gallery image %s is missing.', $key, $id, $file);
+                        }
+                        if (trim(self::text($item['alt'] ?? '')) === '') {
+                            $problems[] = sprintf('%s:%s: gallery image %s has no alternative text.', $key, $id, $file);
                         }
                     }
                 }
@@ -397,12 +410,14 @@ final class DeveloperToolsPayload
                     if ($key === 'resources') {
                         $record['pid'] = $record['match']['pid'] = $root;
                     }
-                    if ($resolvePage !== null && isset($record['set']['content'])) {
-                        $record['set']['content'] = preg_replace_callback(
-                            '~t3://page\?uid=@(/[a-z0-9/-]+)~',
-                            static fn (array $match): string => 't3://page?uid=' . $resolvePage($match[1]),
-                            $record['set']['content'],
-                        );
+                    foreach (['content', 'link'] as $field) {
+                        if ($resolvePage !== null && isset($record['set'][$field])) {
+                            $record['set'][$field] = preg_replace_callback(
+                                '~t3://page\?uid=@(/[a-z0-9/-]+)~',
+                                static fn (array $match): string => 't3://page?uid=' . $resolvePage($match[1]),
+                                $record['set'][$field],
+                            );
+                        }
                     }
                     $records[] = $record;
                 }
@@ -448,7 +463,7 @@ final class DeveloperToolsPayload
             foreach ($page['blocks'] ?? [] as $block) {
                 $parent = self::elementKey($pageKey, (string)$block['id']);
                 $type = (string)$block['type'];
-                if (in_array($type, ['cards', 'steps', 'stats', 'accordion'], true) || self::isCollapsedSources($block)) {
+                if (in_array($type, ['cards', 'steps', 'stats', 'accordion', 'gallery', 'signup'], true) || self::isCollapsedSources($block)) {
                     $type = self::isCollapsedSources($block) ? 'accordion' : $type;
                     $children = [];
                     foreach (array_values(self::collapsedItems($block)) as $index => $item) {
@@ -671,7 +686,7 @@ final class DeveloperToolsPayload
     {
         $values = [$page['title'], $page['nav_title'] ?? $page['title'], $page['description'] ?? '', $page['abstract'] ?? ''];
         foreach ($page['blocks'] ?? [] as $block) {
-            foreach (['eyebrow', 'header', 'text', 'html', 'link_text', 'link2_text'] as $field) {
+            foreach (['eyebrow', 'header', 'text', 'html', 'link_text', 'link2_text', 'privacy'] as $field) {
                 if (isset($block[$field])) {
                     $values[] = $block[$field];
                 }
@@ -689,6 +704,9 @@ final class DeveloperToolsPayload
                 }
                 $values[] = $item['title'] ?? '';
                 $values[] = $item['text'] ?? '';
+                if (($block['type'] ?? '') === 'gallery') {
+                    $values[] = $item['alt'] ?? '';
+                }
                 if (($block['type'] ?? '') === 'stats') {
                     $values[] = $item['value'] ?? '';
                 }
@@ -871,6 +889,26 @@ final class DeveloperToolsPayload
                 $set += ['CType' => (string)$block['ctype'], 'header' => $text('header')]
                     + (isset($block['pages']) ? ['pages' => '@' . self::pageKey((string)$block['pages'])] : [])
                     + (array)($block['set'] ?? []);
+                break;
+            case 'gallery':
+                $set += ['CType' => 'desiderio_gallery', 'header' => $text('header'), 'subheadline' => $text('text'), 'columns' => (string)($block['columns'] ?? '3')];
+                foreach (array_values($block['items']) as $index => $item) {
+                    $children[] = $this->child('gallery_items', $key . '_' . ($index + 1), $pid, $key, $index + 1, ['title' => self::text($item['title']), 'description' => self::text($item['text'] ?? '')])
+                        + ['files' => ['image' => [[
+                            'source' => self::IMAGE_DIRECTORY . $item['file'],
+                            'folder' => self::IMAGE_FOLDER . (str_contains((string)$item['file'], '/') ? dirname((string)$item['file']) . '/' : ''),
+                            'alternative' => self::text($item['alt']),
+                            'title' => '',
+                            'description' => '',
+                        ]]]];
+                }
+                break;
+            case 'signup':
+                // Desiderio's sign-up form (Form Framework), with the form that the extension ships.
+                $set += ['CType' => 'desiderio_newslettersignup', 'eyebrow' => $text('eyebrow'), 'header' => $text('header'), 'subheadline' => $text('text'), 'privacy_text' => $text('privacy')];
+                foreach (array_values($block['items'] ?? []) as $index => $item) {
+                    $children[] = $this->child('newsletter_signup_points', $key . '_' . ($index + 1), $pid, $key, $index + 1, ['text' => self::text($item['title'])]);
+                }
                 break;
             case 'callout':
                 $set += ['CType' => 'desiderio_callout', 'header' => $text('header'), 'content' => $text('html'), 'variant' => (string)($block['variant'] ?? 'info')];

@@ -90,9 +90,9 @@ ddev exec "${reseed[@]}" vendor/bin/typo3 sitepackage:classic-text:convert --no-
 echo "==> Developer tools section"
 ddev exec "${reseed[@]}" vendor/bin/typo3 sitepackage:seed-developer-tools --no-interaction
 ddev exec "${reseed[@]}" vendor/bin/typo3 sitepackage:seed-developer-tools --practice --no-interaction
-# The pages of the extension topics below /features: six of them have a film,
-# so they must exist before the films are placed.
-echo "==> Pages of the extension topics (events, glossary, jobs, members, downloads, addresses)"
+# The pages of the extension topics below /features: they have films, so they
+# must exist before the films are placed.
+echo "==> Pages of the extension topics (events, glossary, jobs, members, downloads, addresses, newsletter)"
 ddev exec "${reseed[@]}" vendor/bin/typo3 sitepackage:seed-developer-tools --feature=all --no-interaction
 # The styleguide seed deletes every Desiderio element on its pages, the
 # overview films and their transcripts too.
@@ -109,6 +109,13 @@ ddev exec "${reseed[@]}" vendor/bin/typo3 sitepackage:seed-developer-tools --arc
 echo "==> Events of the extension topics"
 ddev exec "${reseed[@]}" vendor/bin/typo3 sitepackage:seed-events --no-interaction
 ddev exec "${reseed[@]}" vendor/bin/typo3 sitepackage:apply-lab-highlights --no-interaction
+# The pages a newsletter sign-up ends on, the Powermail sample form and the
+# sample issue. It needs the topic pages (the issue is made of them) and comes
+# before the translation step, which translates the introductions. The command
+# refuses to run without the lock that keeps the demo from sending; the
+# container has it from .ddev/config.yaml after a restart, so it is named here.
+echo "==> Newsletter demo: sign-up pages and sample issue"
+ddev exec "${reseed[@]}" WEBCON_NEWSLETTER_FORCE_DRYRUN=1 vendor/bin/typo3 sitepackage:seed-newsletter --no-interaction
 # The seeders above create the site in English. Its German, Chinese and
 # Hungarian pages come from the translation memories in site_package, keyed by
 # the English text, so they survive the new uids of a reseed.

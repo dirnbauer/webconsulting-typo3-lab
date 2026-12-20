@@ -39,6 +39,8 @@ final class StarterPackageBuilder
         'in2code/powermail_cond',
         'in2code/femanager',
         'webconsulting/powermail-studio',
+        'webconsulting/webcon-jobapplications',
+        'webconsulting/webcon-secure-downloads',
         'webconsulting/site-package',
         'webconsulting/t3ops-monitoring',
         't3monitor/t3monitoring_client',
@@ -48,6 +50,8 @@ final class StarterPackageBuilder
     public const EXCLUDED_REPOSITORY_URLS = [
         'https://in2code.repo.packagist.com/webconsulting/',
         'https://github.com/dirnbauer/typo3-powermail-studio.git',
+        'packages/webcon_jobapplications',
+        'packages/webcon_secure_downloads',
         'packages/site_package',
         'packages/t3ops-monitoring',
     ];

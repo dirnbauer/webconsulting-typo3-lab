@@ -14,6 +14,7 @@ extension-specific behaviour remains in each extension repository.
 | [poppy.md](poppy.md) | Personal Agent Protocol extension, native pages, Pi Durable example and verification. |
 | [mcp-clients.md](mcp-clients.md) | Codex, Claude Code and Cursor stdio setup and troubleshooting. |
 | [workos-frontend-plugins.md](workos-frontend-plugins.md) | WorkOS page tree, Desiderio overrides and verification. |
+| [newsletter-demo.md](newsletter-demo.md) | Newsletter demo: why it cannot send, parts, seed order and clean-up. |
 | [ai-content-examples.md](ai-content-examples.md) | LLM routing, Content Assistant and image examples. |
 | [ai-chat.md](ai-chat.md) | Backend AI chat by Lufox (nr-mcp-agent) and Cowriter: seed command, tools and approvals, worker processing, container start. |
 | [mcp-spec-2026-07-28-adoption.md](mcp-spec-2026-07-28-adoption.md) | MCP 2026-07-28 adoption record. |

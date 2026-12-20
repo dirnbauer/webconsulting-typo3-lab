@@ -19,6 +19,8 @@ ddev_version_constraint: ">= v1.25.4"
 web_environment:
   - TYPO3_CONTEXT=Development/DDEV
   - PLAYWRIGHT_BROWSERS_PATH=/mnt/ddev-global-cache/playwright
+  # Same lock as in production: the newsletter demo sends nothing (docs/newsletter-demo.md).
+  - WEBCON_NEWSLETTER_FORCE_DRYRUN=1
 corepack_enable: false
 
 hooks:

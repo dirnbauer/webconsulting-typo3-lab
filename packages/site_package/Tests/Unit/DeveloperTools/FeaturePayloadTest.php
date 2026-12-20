@@ -55,6 +55,32 @@ final class FeaturePayloadTest extends TestCase
         self::assertSame(['demo:list: the plugin names the unknown page "elsewhere".'], $section->problems(null, '/features/demo'));
     }
 
+    public function testAGalleryAndASignUpFormBecomeDesiderioElements(): void
+    {
+        $page = ['key' => 'demo', 'parent' => 'root', 'slug' => '/features/demo', 'title' => 'Demo', 'blocks' => [
+            ['id' => 'hero', 'type' => 'hero', 'header' => 'Demo'],
+            ['id' => 'pictures', 'type' => 'gallery', 'header' => 'Themes', 'items' => [
+                ['file' => 'demo/one.webp', 'title' => 'One', 'alt' => 'The first theme'],
+            ]],
+            ['id' => 'form', 'type' => 'signup', 'header' => 'Subscribe', 'privacy' => 'Use an invented address.', 'items' => [['title' => 'Short']]],
+        ]];
+        $section = new DeveloperToolsPayload([$page]);
+        self::assertSame([], $section->problems(null, '/features/demo'));
+
+        $records = array_column($section->payload(1068)['records'], null, 'key');
+        self::assertSame('desiderio_gallery', $records['NEW_devtools_demo_pictures']['set']['CType']);
+        $picture = $records['NEW_devtools_demo_pictures_1'];
+        self::assertSame('One', $picture['set']['title']);
+        self::assertSame('The first theme', $picture['files']['image'][0]['alternative']);
+        self::assertStringEndsWith('demo/one.webp', $picture['files']['image'][0]['source']);
+        self::assertSame('desiderio_newslettersignup', $records['NEW_devtools_demo_form']['set']['CType']);
+        self::assertSame('Use an invented address.', $records['NEW_devtools_demo_form']['set']['privacy_text']);
+        self::assertSame('Short', $records['NEW_devtools_demo_form_1']['set']['text']);
+
+        unset($page['blocks'][1]['items'][0]['alt']);
+        self::assertSame(['demo:pictures: gallery image demo/one.webp has no alternative text.'], (new DeveloperToolsPayload([$page]))->problems(null, '/features/demo'));
+    }
+
     public function testEveryTopicIsConsistentAndTranslated(): void
     {
         $resources = dirname(__DIR__, 3) . '/Resources';

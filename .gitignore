@@ -1,4 +1,5 @@
 .DS_Store
+/.phpunit.result.cache
 ._*
 .ddev/config.local.yaml
 # Secrets the local lab gets from production (Build/Scripts/pull-secrets-from-production.sh),
@@ -82,3 +83,6 @@ __pycache__/
 # Private campaign sources, including versioned exports from the film tools.
 *[Tt][Oo][Rr][Ll][Aa][Nn][Dd][Ee][Rr]*
 *[Bb][Oo][Cc][Kk][Ii]*
+
+# Scratch captures used while setting up newsletter film shots.
+/packages/site_package/Build/Film/footage/newsletter/_*.mjs

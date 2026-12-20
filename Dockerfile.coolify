@@ -14,6 +14,8 @@ ARG NPM_VERSION=12.2.3
 # when it exits the kernel kills the rest. The entrypoint therefore releases,
 # at the next start, every turn that was running when the container went down
 # (sitepackage:ai-chat:release-interrupted).
+# Rolling web and worker slots use the image directly. Keep the demo offline in both.
+ENV WEBCON_NEWSLETTER_FORCE_DRYRUN=1
 ENV APACHE_DOCUMENT_ROOT=/var/www/html/public \
     COMPOSER_ALLOW_SUPERUSER=1 \
     COMPOSER_HOME=/tmp/composer \

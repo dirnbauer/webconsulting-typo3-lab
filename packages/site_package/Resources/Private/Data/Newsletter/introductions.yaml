@@ -1,0 +1,12 @@
+# The introduction at the top of each page a sign-up ends on, and of the Powermail sample form.
+# sitepackage:seed-newsletter writes it above the content that webcon_newsletter made; the heading is
+# the title of the page. Pages with a form say that they are a demo and ask for invented data.
+# The translations are in Data/Translations/desiderio/<lang>.d/newsletter-pages.json.
+/newsletter/check-your-inbox: 'If this address is not subscribed yet, an e-mail with a link arrives within a few minutes. The subscription begins when you open that link. This is a demo and sends no e-mail: the button below stands in for the link, so an invented address is enough.'
+/newsletter/confirmed: 'Thank you, your subscription is confirmed. Your address is now on the list for the next newsletter. This is a demo: no newsletter is sent, and the next clean-up deletes the address.'
+/newsletter/already-subscribed: 'This address already receives the newsletter. You do not have to do anything else. This page appears only after a click on a confirmation link, never right after the form: otherwise anybody could test whether somebody else is subscribed.'
+/newsletter/link-expired: 'The link is too old or incomplete, so it cannot confirm a subscription. You can ask for a new e-mail with the form below. This is a demo: no e-mail is sent, so please use an invented address.'
+/newsletter/unsubscribed: 'Your address is off the newsletter list. You will receive no more newsletters from this list, and you can subscribe again below at any time. This is a demo: no e-mail is sent, so please use an invented address.'
+/newsletter/preferences: 'Here you find out how to choose your topics, change your address or unsubscribe. There are two ways: the link in every newsletter, and your account on this website. This is a demo, so no newsletter with such a link is sent.'
+/newsletter/error: 'The sign-up is not available right now, and your request did not go through. Please try again later. If it still does not work, write to us.'
+/newsletter/sign-up: 'Enter an address and tick the box to subscribe to the newsletter. The form is built with Powermail, and a few settings in its plugin turn it into a sign-up. This is a demo: no e-mail is sent, so please use an invented address.'

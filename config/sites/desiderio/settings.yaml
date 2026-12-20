@@ -72,3 +72,45 @@ desiderio.solrRecords.excludedPages: '/features/events/event,/features/events/re
 dpn-glossary.storagePidList: '10933'
 dpn-glossary.glossaryPage: 10930
 dpn-glossary.parsingPids: '10929,10930,10931,10932'
+
+# Newsletter demo (webcon_newsletter), see docs/newsletter-demo.md. Dry run: lists, counts and
+# contacts are invented and nothing leaves the server. WEBCON_NEWSLETTER_FORCE_DRYRUN=1 in
+# .ddev/config.yaml and docker-compose.coolify.yml locks this, whatever stands here.
+newsletter.transport: dryrun
+newsletter.storagePid: 11161
+newsletter.brevo.defaultListIds: ['1']
+newsletter.brevo.senderId: 1
+newsletter.brevo.replyTo: 'newsletter@example.org'
+newsletter.brevo.testAddresses: ['editor@example.org']
+# The fictional company of the lab, the same as in the imprint element on the demo pages.
+newsletter.company.name: 'Northstar Advisory Group GmbH (fictional)'
+newsletter.company.street: 'Beispielstraße 8'
+newsletter.company.postcode: '10117'
+newsletter.company.city: 'Berlin'
+newsletter.company.country: 'Germany'
+newsletter.company.registerCourt: 'Amtsgericht Charlottenburg (Berlin)'
+newsletter.company.registerNumber: 'HRB 000000 B'
+newsletter.company.vatId: 'DE000000000'
+newsletter.company.representatives: 'Mara Stein'
+newsletter.company.mediaOwner: 'Northstar Advisory Group GmbH (fictional)'
+newsletter.company.publisher: 'Northstar Advisory Group GmbH (fictional)'
+newsletter.company.phone: '+49 30 23125 400'
+newsletter.company.email: 'northstar@example.com'
+newsletter.legal.profiles: ['de', 'at', 'ch']
+newsletter.legal.imprintPid: 734
+newsletter.legal.privacyPid: 735
+newsletter.legal.disclosurePid: 734
+# Demo values: no Brevo account stands behind them. With "undecided" the checks would stop every issue.
+newsletter.legal.tracking: 'off'
+newsletter.legal.trackingVerifiedDate: '2026-12-20'
+newsletter.design.footerNote: 'Fictional company, demo newsletter · Fiktives Unternehmen, Demo-Newsletter · 虚构公司，演示通讯 · Kitalált cég, bemutató hírlevél'
+newsletter.sources.newsDetailPid: 992
+newsletter.signup.listIds: ['1']
+newsletter.signup.femanagerListIds: ['1']
+newsletter.signup.pages.pending: 11061
+newsletter.signup.pages.confirmed: 11062
+newsletter.signup.pages.already: 11063
+newsletter.signup.pages.expired: 11064
+newsletter.signup.pages.unsubscribed: 11065
+newsletter.signup.pages.preferences: 11066
+newsletter.signup.pages.error: 11067

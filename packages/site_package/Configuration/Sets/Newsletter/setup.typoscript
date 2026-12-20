@@ -1,0 +1,33 @@
+# Presets for step 2 of the newsletter wizard. 1068 is /features, 991 the news folder.
+plugin.tx_webconnewsletter.settings.presets {
+  newFeaturePages {
+    label = New feature pages
+    source = pages
+    mode = container
+    uids = 1068
+    depth = 1
+    age = 30
+    direction = newer
+  }
+
+  labNews {
+    label = News of the last 60 days
+    source = news
+    mode = container
+    uids = 991
+    age = 60
+    direction = newer
+  }
+
+  evergreen {
+    label = Always included: News and Features
+    source = pages
+    mode = fixed
+    uids = 992,1068
+  }
+}
+
+# The sign-up form of Desiderio writes a mail to the website team first, with the visitor's address
+# as reply-to. The public demo writes to nobody, so that finisher is taken out. The sign-up itself
+# (finisher BrevoContact) goes to webcon_newsletter, which is locked to the dry run.
+plugin.tx_form.settings.formDefinitionOverrides.desiderio-newsletter.finishers.0 = __UNSET
