@@ -168,9 +168,7 @@ if (getenv('IS_DDEV_PROJECT') !== 'true') {
         dirname(__DIR__, 2) . '/public'
     );
 
-    // Secure Downloads reads this before ext_localconf.php in the backend.
-    // Public media need permanent URLs. Member files use the separate protected driver.
-    $GLOBALS['TYPO3_CONF_VARS']['EXTENSIONS']['secure_downloads']['securedDirs'] = '';
+    require __DIR__ . '/secure-downloads.php';
 
     // WorkOS keys from Coolify's variables, shared with the DDEV checkout
     // (additional.php.example). settings.php.example reads them too, but

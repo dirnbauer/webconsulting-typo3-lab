@@ -50,7 +50,7 @@ final readonly class DownloadController
         if ($id === false) {
             return new HtmlResponse('', 400);
         }
-        $showLog = $request->getAttribute('moduleData')->get('view') === 'log';
+        $showLog = $request->getAttribute('moduleData')?->get('view') === 'log';
         $filesUrl = $this->url(['id' => $id, 'view' => 'files']);
         $logUrl = $this->url(['id' => $id, 'view' => 'log']);
         $view = $this->templates->create($request);
