@@ -135,6 +135,13 @@ body[data-page-layout="1"] .desiderio-section.textmedia--media-above .d-lightbox
     inline-size: min(100%, 52rem);
 }
 
+/* The shadcn/ui comparison uses PNG diagrams with large labels. Keep them as
+   wide as the text; the lightbox shows the full size. */
+.textmedia--media-above .d-lightbox:is([data-d-lightbox-src*="shadcn-registry"], [data-d-lightbox-src*="shadcn-rendering"], [data-d-lightbox-src*="shadcn-integration"]) {
+    display: block;
+    max-inline-size: var(--d-reading-measure, 46rem);
+}
+
 /* Mini-Mi shares its editable list with the feature split. Put the workflow
    before its steps and preserve the illustration's native aspect ratio. */
 .feature-split__grid:has(.feature-split__image[src*="t3ops-illustration-workspace"]) {
