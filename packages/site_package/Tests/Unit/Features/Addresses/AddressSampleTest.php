@@ -54,7 +54,7 @@ final class AddressSampleTest extends TestCase
         self::assertCount(40, $images);
         self::assertCount(40, array_unique($images));
         foreach ($images as $image) {
-            self::assertFileExists(dirname(__DIR__, 5) . '/desiderio/' . substr(AddressSample::PORTRAITS, strlen('EXT:desiderio/')) . $image);
+            self::assertFileExists(dirname(__DIR__, 6) . '/vendor/webconsulting/desiderio/' . substr(AddressSample::PORTRAITS, strlen('EXT:desiderio/')) . $image);
         }
     }
 }
