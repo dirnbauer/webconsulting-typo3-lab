@@ -12,6 +12,8 @@ namespace Webconsulting\SitePackage\Translation;
  *   per language or for all of them. Their rows are never touched.
  * - `recordTables`: tables whose records are translated wherever they are
  *   stored in the tree, sysfolders included (news, tags, categories, forms).
+ * - `recordFolders`: slugs of sysfolders that need their own page translations
+ *   so the Records module can group their localized records by language.
  * - `ignoreFields`: text columns that hold identifiers, not copy.
  * - `translateFields`: text columns whose name reads like an identifier
  *   (`mode`, `author`, `position` …) but which hold copy the reader sees.
@@ -29,6 +31,7 @@ final readonly class TranslationScope
      * @param array<string, array<string, non-empty-string>> $lineFields table => field => separator
      * @param array<string, list<string>> $translateFields
      * @param array<string, array<string, list<string>>> $flexFormFields table => field => setting keys
+     * @param list<string> $recordFolders
      */
     public function __construct(
         public array $skip = [],
@@ -37,6 +40,7 @@ final readonly class TranslationScope
         public array $lineFields = [],
         public array $translateFields = [],
         public array $flexFormFields = [],
+        public array $recordFolders = [],
     ) {}
 
     public static function fromFile(string $path): self
@@ -104,6 +108,7 @@ final readonly class TranslationScope
             $lineFields,
             $translateFields,
             $flexFormFields,
+            array_values(array_map(self::string(...), self::list($data['recordFolders'] ?? []))),
         );
     }
 
