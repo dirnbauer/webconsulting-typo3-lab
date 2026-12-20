@@ -12,15 +12,11 @@ for (const panel of document.querySelectorAll('.lab-external-media')) {
         const frame = document.createElement('iframe');
         frame.title = panel.dataset.title;
         frame.referrerPolicy = 'strict-origin-when-cross-origin';
-        if (panel.dataset.provider === 'YouTube') {
-            frame.allowFullscreen = true;
-            frame.allow = 'encrypted-media; picture-in-picture';
-        } else {
-            frame.className = 'map-embed__iframe';
-        }
+        frame.allowFullscreen = true;
+        frame.allow = 'encrypted-media; picture-in-picture';
         frame.src = link.href;
         panel.replaceWith(frame);
-        if (frame.allowFullscreen) frame.dispatchEvent(new Event('lab:video-ready', { bubbles: true }));
+        frame.dispatchEvent(new Event('lab:video-ready', { bubbles: true }));
         frame.focus({preventScroll: true});
     }, {once: true});
     link.replaceWith(button);

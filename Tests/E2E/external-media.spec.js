@@ -2,7 +2,6 @@ import { expect, test } from "@playwright/test";
 
 const examples = [
   ["/resources/ai-predictions-2027/", "www.youtube-nocookie.com"],
-  ["/content-types/navigation-wayfinding/", "www.openstreetmap.org"],
 ];
 
 for (const [path, host] of examples) {
@@ -18,7 +17,7 @@ for (const [path, host] of examples) {
       await panel.scrollIntoViewIfNeeded();
       const button = panel.getByRole("button");
       await expect(button).toBeVisible();
-      await expect(button).toHaveAccessibleName(/YouTube|OpenStreetMap/);
+      await expect(button).toHaveAccessibleName(/YouTube/);
       expect(requests).toEqual([]);
       const frame = page.locator(`iframe[src^="https://${host}/"]`);
       await expect(frame).toHaveCount(0);
@@ -36,3 +35,32 @@ test("the native home film needs no third-party player or loader", async ({ page
   await expect(page.locator("video track[kind=captions]").first()).toBeAttached();
   await expect(page.locator('script[src*="external-media"],link[href*="external-media"],.lab-external-media')).toHaveCount(0);
 });
+
+for (const path of [
+  ...["", "/de", "/hu", "/zh"].map(lang => lang + "/content-types/navigation-wayfinding/"),
+  "/features/addresses/directory/alistair-elderwick/",
+]) {
+  test(`map on ${path} loads locally without activation`, async ({ page }) => {
+    const external = [];
+    await page.route(/https?:\/\/([^.]+\.)*openstreetmap\.org\//, async route => {
+      external.push(route.request().url());
+      await route.abort();
+    });
+    // Avoid accessing public tile servers during automated tests.
+    await page.route("**/lab-map/**", route => route.fulfill({
+      contentType: "image/png",
+      body: Buffer.from("iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNk+A8AAQUBAScY42YAAAAASUVORK5CYII=", "base64"),
+    }));
+    await page.goto(path);
+    const map = page.locator(".lab-map").first();
+    await map.scrollIntoViewIfNeeded();
+    await expect(map.locator(".leaflet-tile-loaded").first()).toBeVisible();
+    await expect(map.locator(".leaflet-tile").first()).toHaveCSS("border-top-width", "0px");
+    await expect(map.locator(".leaflet-control-attribution")).toContainText("OpenStreetMap");
+    await expect(page.locator('iframe[src*="openstreetmap"],.lab-external-media[data-provider="OpenStreetMap"]')).toHaveCount(0);
+    const nextZoom = Number(await map.getAttribute("data-zoom")) + 1;
+    await map.locator(".leaflet-control-zoom-in").click();
+    await expect(map.locator(`img[src*="/${nextZoom}/"].leaflet-tile-loaded`).first()).toBeVisible();
+    expect(external).toEqual([]);
+  });
+}

@@ -9,11 +9,12 @@ use Psr\Http\Message\ServerRequestInterface;
 use TYPO3\CMS\Core\Attribute\AsAllowedCallable;
 use TYPO3\CMS\Core\View\ViewFactoryData;
 use TYPO3\CMS\Core\View\ViewFactoryInterface;
+use Webconsulting\Desiderio\Utility\MapLocation;
 
-/** Let the visitor decide when a third-party player or map may connect. */
+/** Replace OSM embeds locally and defer third-party video players. */
 final readonly class ExternalMedia
 {
-    public function __construct(private ViewFactoryInterface $views) {}
+    public function __construct(private ViewFactoryInterface $views, private MapTiles $tiles) {}
 
     /** @param array<string, mixed> $conf */
     #[AsAllowedCallable]
@@ -40,6 +41,19 @@ final readonly class ExternalMedia
                 'provider' => $provider,
                 'title' => trim($frame?->getAttribute('title') ?? '') ?: $provider,
             ]);
+            if ($provider === 'OpenStreetMap') {
+                $point = MapLocation::fromUrl($url);
+                if ($point !== null && abs($point['lat']) < 85.051129) {
+                    $zoom = min(19, $point['zoom'] + 1);
+                    $view->assignMultiple([
+                        'point' => $point,
+                        'zoom' => $zoom,
+                        'openUrl' => MapLocation::openStreetMapUrl($point),
+                        'tiles' => $this->tiles->path($point['lat'], $point['lng'], $zoom),
+                    ]);
+                }
+                return $view->render('Media/Map');
+            }
             return $view->render('Media/External');
         }, $content) ?? $content;
     }

@@ -1,7 +1,2 @@
-# The map content element embeds the OpenStreetMap export frame.
+# The Lab renders OpenStreetMap locally. No external map frame is needed.
 inheritDefault: true
-mutations:
-  - mode: extend
-    directive: frame-src
-    sources:
-      - 'https://www.openstreetmap.org'

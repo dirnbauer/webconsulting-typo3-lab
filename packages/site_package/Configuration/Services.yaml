@@ -26,3 +26,7 @@ services:
 
   Webconsulting\SitePackage\Media\ExternalMedia:
     public: true
+
+  Webconsulting\SitePackage\Middleware\MapTile:
+    arguments:
+      $cache: '@cache.hash'

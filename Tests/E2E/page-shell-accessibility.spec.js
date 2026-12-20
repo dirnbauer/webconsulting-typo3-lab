@@ -120,6 +120,29 @@ test("wrapped feature tabs keep separate touch targets", async ({ page }) => {
   }
 });
 
+test("address autocomplete suggests Budapest and its directory entries", async ({ page }) => {
+  await page.goto("/features/addresses/search/?tx_solr%5Bq%5D=Budapest");
+  const form = page.locator("#tx-solr-search-form-pi-results");
+  const input = form.getByRole("combobox");
+  await input.focus();
+  await expect(form.locator(".d-solr-suggest__term").first()).toHaveText(/budapest/i);
+  await input.fill("Bud");
+  await expect(form.locator(".d-solr-suggest__mark").first()).toHaveText(/^bud$/i);
+  await expect(form.locator(".d-solr-suggest__document").first()).toBeVisible();
+  await input.press("Escape");
+  await expect(form.getByRole("listbox")).toBeHidden();
+});
+
+test("Chinese address autocomplete completes the whole city name", async ({ page }) => {
+  await page.goto("/zh/features/addresses/search/");
+  const form = page.locator("#tx-solr-search-form-pi-results");
+  const input = form.getByRole("combobox");
+  await input.fill("布达");
+  await expect(form.locator(".d-solr-suggest__term").first()).toHaveText("布达佩斯");
+  await input.fill("布达佩");
+  await expect(form.locator(".d-solr-suggest__mark").first()).toHaveText("布达佩");
+});
+
 test("address filters expand and collapse the extra industry and city options", async ({ page }) => {
   await page.goto("/features/addresses/search/");
   const sidebar = page.locator(".d-solr-create__sidebar");

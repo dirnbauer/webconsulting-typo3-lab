@@ -5,6 +5,7 @@ declare(strict_types=1);
 use Webconsulting\SitePackage\Middleware\BasicAuthSafeBackendDenial;
 use Webconsulting\SitePackage\Middleware\BasicAuthSafeFrontendEditDenial;
 use Webconsulting\SitePackage\Middleware\HomeProposalSwitch;
+use Webconsulting\SitePackage\Middleware\MapTile;
 use Webconsulting\SitePackage\Middleware\MonitoringReportPrivacy;
 use Webconsulting\SitePackage\Middleware\PreserveFrontendEditorSession;
 use Webconsulting\SitePackage\Middleware\PublicSitesSearch;
@@ -13,6 +14,11 @@ use Webconsulting\SitePackage\Middleware\TrademarkNotice;
 
 return [
     'frontend' => [
+        'webconsulting/site-package/map-tile' => [
+            'target' => MapTile::class,
+            'after' => ['typo3/cms-frontend/site'],
+            'before' => ['typo3/cms-frontend/authentication'],
+        ],
         'webconsulting/site-package/public-sites' => [
             'target' => PublicSitesSearch::class,
             'after' => ['typo3/cms-frontend/site'],

@@ -4,9 +4,14 @@ import { diagramThemes } from "./Build/Scripts/diagram-themes.mjs";
 
 // Keep the local SDK independent of the older copy in the TYPO3 extension.
 // Its versioned URL is configured per site and requested only on form focus.
-const captchaSdk = {
-  name: "lab-friendlycaptcha",
+const labAssets = {
+  name: "lab-assets",
   buildStart() {
+    this.emitFile({
+      type: "asset",
+      fileName: "leaflet/LICENSE",
+      source: readFileSync("node_modules/leaflet/LICENSE"),
+    });
     const dir = "node_modules/@friendlycaptcha/sdk";
     const { version } = JSON.parse(readFileSync(`${dir}/package.json`, "utf8"));
     for (const file of ["site.compat.min.js", "LICENSE"]) {
@@ -20,4 +25,4 @@ const captchaSdk = {
 };
 
 // The public starter ships the shared Vite config without Lab content.
-export default { ...base, plugins: [...base.plugins, diagramThemes(), captchaSdk] };
+export default { ...base, plugins: [...base.plugins, diagramThemes(), labAssets] };
