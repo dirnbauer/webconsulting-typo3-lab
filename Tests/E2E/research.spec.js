@@ -150,12 +150,20 @@ test("Website tools includes the captioned research walkthrough and transcript",
   await expect(main.getByRole("heading", { level: 1 })).toHaveText("Forschungsdatenbank");
   await expect(main.getByRole("link", { name: /Forschungsportal öffnen/ })).toHaveAttribute("href", portal);
   const movie = main.locator("video");
-  await expect(movie.locator('track[srclang="de"][default], track[srclang="en"]')).toHaveCount(2);
+  await expect(movie.locator('track[default]')).toHaveAttribute('srclang', 'de');
+  await expect(movie.locator('track')).toHaveCount(4);
   await expect(main).toContainText("Mit „Übernehmen“ wird der Beitrag öffentlich.");
   await checkBothSchemes(page);
   await main.getByRole("button", { name: /Video abspielen/ }).press("Enter");
   await expect.poll(() => movie.evaluate(video => video.currentTime)).toBeGreaterThan(0);
-  expect(await movie.evaluate(video => video.textTracks[0].cues.length)).toBe(20);
+  for (const language of ['de', 'en', 'hu', 'zh']) {
+    const track = movie.locator(`track[srclang="${language}"]`);
+    // Browsers load disabled caption tracks only after they are selected.
+    await track.evaluate(element => {
+      if (element.track.mode === 'disabled') element.track.mode = 'hidden';
+    });
+    await expect.poll(() => track.evaluate(element => element.track.cues?.length)).toBe(20);
+  }
 });
 
 test("Desiderio Solr suggestions, active filters, sort and page size", async ({ page }) => {
