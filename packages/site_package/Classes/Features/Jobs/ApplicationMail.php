@@ -6,10 +6,11 @@ namespace Webconsulting\SitePackage\Features\Jobs;
 
 use ITX\Jobapplications\Event\BeforeApplicationPersisted;
 use ITX\Jobapplications\Event\BeforeApplicationProcessedEvent;
+use Netresearch\NrVault\Service\VaultServiceInterface;
+use Symfony\Component\Mailer\Envelope;
 use Symfony\Component\Mailer\Event\MessageEvent;
 use Symfony\Component\Mailer\Transport\Smtp\EsmtpTransport;
-use Symfony\Component\Process\Exception\ProcessTimedOutException;
-use Symfony\Component\Process\Process;
+use Symfony\Component\Mime\Address;
 use TYPO3\CMS\Core\Attribute\AsEventListener;
 use TYPO3\CMS\Core\Http\Response;
 use TYPO3\CMS\Core\Mail\FluidEmail;
@@ -18,18 +19,23 @@ use TYPO3\CMS\Frontend\Event\ModifyPageLinkConfigurationEvent;
 
 /**
  * The lab captures mail from unrelated forms in mbox. Only the two messages
- * from a validated application may use Sendmail or the dedicated SMTP account.
+ * from a validated application may use the dedicated SMTP account.
  * DDEV continues to deliver through Mailpit.
  */
 final class ApplicationMail
 {
-    private const string PASSWORD_FILE = '/run/typo3-secrets/jobs-smtp-password';
+    public const string SMTP_ACCOUNT = 'jobs_smtp_account';
+    private const string JOBS = 'jobs@webconsulting.at';
 
     private ?string $applicant = null;
 
     private bool $deliveryUnavailable = false;
 
-    public function __construct(private readonly RateLimiterFactoryInterface $limits) {}
+    public function __construct(
+        private readonly RateLimiterFactoryInterface $limits,
+        private readonly VaultServiceInterface $vault,
+        private readonly EsmtpTransport $smtp,
+    ) {}
 
     #[AsEventListener('sitepackage/jobs-mail-limit', after: 'desiderio/validate-job-application')]
     public function limit(BeforeApplicationProcessedEvent $event): void
@@ -64,43 +70,38 @@ final class ApplicationMail
             return;
         }
         $recipients = $event->getEnvelope()->getRecipients();
-        if (count($recipients) !== 1 || !in_array($recipients[0]->getAddress(), ['jobs@webconsulting.at', $this->applicant], true)) {
+        if (count($recipients) !== 1 || !in_array($recipients[0]->getAddress(), [self::JOBS, $this->applicant], true)) {
             return;
         }
 
-        // Do not write a second copy to the lab mailbox. The extension catches
-        // delivery exceptions and displays a warning on the receipt page.
+        // Never duplicate an application in mbox or retry via direct MX.
         $event->reject();
-        $password = is_readable(self::PASSWORD_FILE) ? trim((string)file_get_contents(self::PASSWORD_FILE)) : '';
-        $server = (string)getenv('TYPO3_MAIL_SMTP_SERVER');
-        $username = (string)getenv('TYPO3_MAIL_SMTP_USERNAME');
-        if ($password === '' && getenv('TYPO3_JOBS_SENDMAIL') === '1') {
-            $recipient = $recipients[0]->getEncodedAddress();
-            // The submission program can return zero when it only queued a
-            // message. These containers have no queue runner. Require a remote
-            // acceptance and keep the SMTP transcript out of application logs.
-            $process = new Process([
-                '/usr/sbin/sendmail', '-Ac', '-odi', '-ep', '-oi', '-N', 'NEVER', '-v',
-                '-f', $event->getEnvelope()->getSender()->getEncodedAddress(), '--', $recipient,
-            ], input: str_replace("\r\n", "\n", $mail->toString()), timeout: 45);
-            try {
-                if ($process->run() !== 0 || !str_contains($process->getOutput(), $recipient . '... Sent')) {
-                    $this->deliveryUnavailable = true;
-                }
-            } catch (ProcessTimedOutException) {
+        try {
+            $secret = $this->vault->retrieveForFrontend(self::SMTP_ACCOUNT);
+            $account = json_decode($secret ?? '', true, flags: JSON_THROW_ON_ERROR);
+            if (!is_array($account) || !is_string($account['username'] ?? null)
+                || !is_string($account['password'] ?? null) || $account['password'] === '') {
+                $this->deliveryUnavailable = true;
+                return;
+            }
+
+            $sender = new Address($account['username'], 'webconsulting TYPO3 Lab');
+            $mail->from($sender);
+            // The extension already sets the applicant as Reply-To on the staff notification.
+            if ($mail->getReplyTo() === []) {
+                $mail->replyTo(self::JOBS);
+            }
+            $this->smtp->setRequireTls(true);
+            $this->smtp->setUsername($sender->getAddress());
+            $this->smtp->setPassword($account['password']);
+            if ($this->smtp->send($mail, new Envelope($sender, $recipients)) === null) {
                 $this->deliveryUnavailable = true;
             }
-            return;
-        }
-        if ($password === '' || $username === '' || !preg_match('/^([a-z0-9.-]+):([0-9]+)$/iD', $server, $parts)) {
+        } catch (\Exception) {
+            // The extension logs exceptions with the full email. Keep SMTP details
+            // and personal data out of logs and surface the receipt warning instead.
             $this->deliveryUnavailable = true;
-            return;
         }
-        $smtp = new EsmtpTransport($parts[1], (int)$parts[2], filter_var(getenv('TYPO3_MAIL_SMTP_ENCRYPT'), FILTER_VALIDATE_BOOL));
-        $smtp->setRequireTls(true);
-        $smtp->setUsername($username);
-        $smtp->setPassword($password);
-        $smtp->send($mail, $event->getEnvelope());
     }
 
     #[AsEventListener('sitepackage/jobs-mail-status')]

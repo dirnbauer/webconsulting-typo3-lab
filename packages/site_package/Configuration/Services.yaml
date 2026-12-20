@@ -7,6 +7,15 @@ services:
   Webconsulting\SitePackage\:
     resource: '../Classes/*'
 
+  sitepackage.jobs.smtp:
+    class: Symfony\Component\Mailer\Transport\Smtp\EsmtpTransport
+    autowire: false
+    arguments: ['mail.your-server.de', 587, false]
+
+  Webconsulting\SitePackage\Features\Jobs\ApplicationMail:
+    arguments:
+      $smtp: '@sitepackage.jobs.smtp'
+
   # A TypoScript userFunc (the host's robots.txt) is made with makeInstance,
   # which reaches public services only.
   Webconsulting\SitePackage\Seo\HostSitemaps:

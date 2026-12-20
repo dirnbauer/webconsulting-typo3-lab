@@ -242,4 +242,3 @@ RUN apt-get update \
 COPY docker/coolify/submit.mc /etc/mail/submit.mc
 RUN m4 /etc/mail/submit.mc > /etc/mail/submit.cf \
     && grep -q '^Djtypo3-lab.webconsulting.at$' /etc/mail/submit.cf
-ENV TYPO3_JOBS_SENDMAIL=1
