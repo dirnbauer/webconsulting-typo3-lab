@@ -4,6 +4,13 @@ All notable changes to Webconsulting TYPO3 Lab are documented in this file.
 
 ## Unreleased
 
+### Maps and address search — 2026-12-20
+
+- The Lab serves OpenStreetMap tiles through its own cache and displays them
+  with locally bundled Leaflet. Maps load without an activation prompt.
+- Desiderio 4.45.3 adapts map cards to the available space and theme. Address
+  autocomplete includes cities and companies after reindexing.
+
 ### Newsletter preview — 2026-12-20
 
 - Step 5 shows the selected theme immediately. It keeps the chosen width and
