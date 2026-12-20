@@ -120,25 +120,29 @@ test("wrapped feature tabs keep separate touch targets", async ({ page }) => {
   }
 });
 
-test("address filters expand and collapse the extra industry options", async ({ page }) => {
+test("address filters expand and collapse the extra industry and city options", async ({ page }) => {
   await page.goto("/features/addresses/search/");
   const sidebar = page.locator(".d-solr-create__sidebar");
   const summary = sidebar.locator("summary.d-solr-filters__summary");
   if (await summary.isVisible()) await summary.click();
 
-  const industry = sidebar.getByRole("group", { name: "Industry", exact: true });
-  const toggle = industry.locator(".d-facet-group__toggle");
-  const extra = industry.locator(".tx-solr-facet-hidden").first();
-  await expect(toggle).toHaveText("Show more");
-  await expect(extra).toBeAttached();
-  await expect(extra).toBeHidden();
-  await toggle.press("Enter");
-  await expect(toggle).toHaveText("Show fewer");
-  await expect(extra.getByRole("checkbox")).toBeVisible();
-  await expect(toggle).toBeFocused();
-  await toggle.press("Enter");
-  await expect(toggle).toHaveText("Show more");
-  await expect(extra).toBeHidden();
+  for (const name of ["Industry", "City"]) {
+    const group = sidebar.getByRole("group", { name, exact: true });
+    const toggle = group.locator(".d-facet-group__toggle");
+    const options = group.locator(".d-facet-option__checkbox");
+    const visible = group.getByRole("checkbox");
+    const total = await options.count();
+    expect(total).toBeGreaterThan(10);
+    await expect(toggle).toHaveText("Show more");
+    await expect(visible).toHaveCount(10);
+    await toggle.press("Enter");
+    await expect(toggle).toHaveText("Show fewer");
+    await expect(visible).toHaveCount(total);
+    await expect(toggle).toBeFocused();
+    await toggle.press("Enter");
+    await expect(toggle).toHaveText("Show more");
+    await expect(visible).toHaveCount(10);
+  }
 });
 
 test("Astryx gives labelled search facets a group role", async ({ page }) => {

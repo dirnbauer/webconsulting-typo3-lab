@@ -4,6 +4,11 @@ All notable changes to Webconsulting TYPO3 Lab are documented in this file.
 
 ## Unreleased
 
+### Desiderio 4.45.2 — 2026-12-20
+
+- “Show more” now expands Solr filters beyond the first ten options. The
+  sidebar shows the scrollbar and leaves space for keyboard focus outlines.
+
 ### Skillflow 1.10.10 — 2026-12-20
 
 - The skill search now shows 20 December for `typo3-security` and
