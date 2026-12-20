@@ -387,6 +387,12 @@ container uses it, it has exactly one tag and the registry still holds the
 same digest, so a rollback can pull it again. Preview with
 `python3 -B /var/lib/typo3-lab-rollout/bin/retain_images.py` (without `--apply`).
 
+Each rollout runs the same cleanup before it pulls the new image, because
+back-to-back rollouts hold the lock and starve the timer. With less than 15 GB
+free it also drops the two local fallbacks. Treat those as a cache: Coolify's
+own cleanup of coolify-01 (05:50 and 17:50 UTC) removes every unused image.
+The registry copy is what a rollback relies on.
+
 The previous web keeps serving whilst the next web and workers warm private
 caches. Sessions, uploads and Fileadmin stay shared. Database page caches are
 keyed by revision. The controller checks six real pages internally and through

@@ -17,6 +17,7 @@ HOST = 'typo3-lab.webconsulting.at'
 IMAGE = 'gitlab.webconsulting.at:5050/extensions/webconsulting-typo3-lab/web:'
 LAB = 'at.webconsulting.stack=typo3-lab'
 TAG = 'at.webconsulting.rollout'
+TIGHT = 15 * 1024**3  # 5 GB reserve plus a pulled, unpacked image and its caches
 HERE = Path(__file__).resolve().parent
 CACHE = '/var/www/html/var/cache'
 VOLUMES = {'/var/www/html/public/fileadmin', '/var/www/html/var',
@@ -251,6 +252,19 @@ def capacity():
     require(shutil.disk_usage(ROOT).free > 5 * 1024**3, 'Insufficient disk space for overlap')
 
 
+def make_room():
+    # Back-to-back rollouts hold the lock, so the retention timer may not get a
+    # turn. Below the tight mark drop the local fallbacks as well: cleanup only
+    # removes images the registry still holds, a rollback pulls them again.
+    import retain_images
+    try:
+        retain_images.cleanup(True)
+        if shutil.disk_usage(ROOT).free < TIGHT:
+            retain_images.cleanup(True, fallbacks=0)
+    except Exception as error:
+        print('Image cleanup skipped:', error, flush=True)  # capacity() decides
+
+
 def prepare(source, sha, local):
     ref = ('typo3-lab-prepared:' if local else IMAGE) + revision(sha)
     if not local:
@@ -299,6 +313,7 @@ def rollout(release, local=False):
     require(source['State']['Health']['Status'] == 'healthy' and edge(old['release']), 'Origin is not healthy')
     single('database')
     single('typo3-solr')
+    make_room()
     capacity()
     image = prepare(source, sha, local)
     name = 'lab-roll-' + secrets.token_hex(6)

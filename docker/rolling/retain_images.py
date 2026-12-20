@@ -22,13 +22,13 @@ def remember(release):
     return served
 
 
-def candidates(served, pinned, local):
+def candidates(served, pinned, local, fallbacks=FALLBACKS):
     """local maps each local web tag to its creation time."""
     newest = sorted(local, key=local.get, reverse=True)
     # A rollback can make an old build current. Prefer real activation order and
     # fall back to build age only while the history is shorter than the window.
     order = dict.fromkeys([*(r.IMAGE + r.target(item) for item in served), *newest])
-    keep = set(pinned) | set([ref for ref in order if ref in local and ref not in pinned][:FALLBACKS])
+    keep = set(pinned) | set([ref for ref in order if ref in local and ref not in pinned][:fallbacks])
     return [ref for ref in newest if ref not in keep]
 
 
@@ -48,7 +48,7 @@ def removable(ref):
             and r.IMAGE[:-1] + '@' + digest in (obj.get('RepoDigests') or []))
 
 
-def cleanup(apply):
+def cleanup(apply, fallbacks=FALLBACKS):
     if (r.ROOT / 'transition.json').exists() or not (r.ROOT / 'active.json').exists():
         return
     slot = r.active()
@@ -59,7 +59,7 @@ def cleanup(apply):
         pinned.append(r.IMAGE + r.target(requested.read_text().strip()))
     rows = r.docker('image', 'ls', '--format', '{{.Repository}}:{{.Tag}}\t{{.CreatedAt}}', r.IMAGE[:-1])
     local = dict(row.split('\t', 1) for row in rows.splitlines() if TAG.fullmatch(row.split('\t')[0]))
-    plan = candidates(served, pinned, local)
+    plan = candidates(served, pinned, local, fallbacks)
     if not plan:
         return
     r.require(r.edge(slot['release']) and r.inspect(slot['name'])['State']['Health']['Status'] == 'healthy',

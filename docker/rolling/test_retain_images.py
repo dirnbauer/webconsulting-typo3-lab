@@ -1,7 +1,7 @@
 from pathlib import Path
 from tempfile import TemporaryDirectory
 import unittest
-from unittest.mock import patch
+from unittest.mock import call, patch
 
 import retain_images as k
 import rollout as r
@@ -43,6 +43,21 @@ class RetentionTest(unittest.TestCase):
     def test_short_history_fills_with_newest(self):
         plan = k.candidates([release(9, 'b')], [ref('b')], self.local)
         self.assertEqual([ref('c'), ref('a')], plan)
+
+    def test_tight_disk_keeps_only_pinned(self):
+        plan = k.candidates([release(9, 'e')], [ref('e'), ref('d')], self.local, 0)
+        self.assertEqual([ref('c'), ref('b'), ref('a')], plan)
+
+    def test_rollout_drops_fallbacks_only_when_tight(self):
+        for free, calls in ((r.TIGHT, [call(True)]), (r.TIGHT - 1, [call(True), call(True, fallbacks=0)])):
+            with patch.object(k, 'cleanup') as cleanup, patch.object(r.shutil, 'disk_usage') as disk:
+                disk.return_value.free = free
+                r.make_room()
+                self.assertEqual(calls, cleanup.call_args_list)
+
+    def test_failed_cleanup_does_not_block_a_rollout(self):
+        with patch.object(k, 'cleanup', side_effect=RuntimeError('registry down')), patch('builtins.print'):
+            r.make_room()
 
     def test_window_not_full(self):
         self.assertEqual([], k.candidates([release(9, 'a')], [ref('a')], {ref('a'): '1', ref('b'): '2'}))
