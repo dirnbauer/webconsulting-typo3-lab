@@ -10,19 +10,27 @@ use Psr\Http\Message\ServerRequestInterface;
 use TYPO3\CMS\Backend\Attribute\AsController;
 use TYPO3\CMS\Backend\Module\ModuleProvider;
 use TYPO3\CMS\Backend\Routing\UriBuilder;
+use TYPO3\CMS\Backend\Template\Components\ComponentFactory;
+use TYPO3\CMS\Backend\Template\ModuleTemplate;
 use TYPO3\CMS\Backend\Template\ModuleTemplateFactory;
 use TYPO3\CMS\Backend\Utility\BackendUtility;
 use TYPO3\CMS\Core\Configuration\ExtensionConfiguration;
 use TYPO3\CMS\Core\FormProtection\FormProtectionFactory;
 use TYPO3\CMS\Core\Http\HtmlResponse;
 use TYPO3\CMS\Core\Http\RedirectResponse;
+use TYPO3\CMS\Core\Imaging\IconFactory;
+use TYPO3\CMS\Core\Imaging\IconSize;
 use TYPO3\CMS\Core\Page\PageRenderer;
 use TYPO3\CMS\Core\Type\Bitmask\Permission;
 
 #[AsController]
 final readonly class DownloadController
 {
+    private const LABELS = 'LLL:EXT:webcon_secure_downloads/Resources/Private/Language/locallang.xlf:';
+
     public function __construct(
+        private ComponentFactory $components,
+        private IconFactory $icons,
         private ModuleTemplateFactory $templates,
         private PageRenderer $renderer,
         private UriBuilder $uris,
@@ -46,11 +54,11 @@ final readonly class DownloadController
         $filesUrl = $this->url(['id' => $id, 'view' => 'files']);
         $logUrl = $this->url(['id' => $id, 'view' => 'log']);
         $view = $this->templates->create($request);
-        $view->getDocHeaderComponent()->disable();
-        $view->setTitle('Secure Downloads');
-        $this->renderer->addCssFile('EXT:webcon_secure_downloads/Resources/Public/Css/module.css');
+        $this->configureHeader($view, $id, $showLog, $filesUrl, $logUrl);
         $this->renderer->loadJavaScriptModule('@typo3/backend/action-dispatcher.js');
         $view->assignMultiple([
+            'lll' => self::LABELS,
+            'dateFormat' => $GLOBALS['TYPO3_CONF_VARS']['SYS']['ddmmyy'] . ' ' . $GLOBALS['TYPO3_CONF_VARS']['SYS']['hhmm'],
             'id' => $id,
             'showLog' => $showLog,
             'logging' => (bool)$this->configuration->get('secure_downloads', 'log'),
@@ -60,6 +68,17 @@ final readonly class DownloadController
         if (!$showLog) {
             $this->renderer->loadJavaScriptModule('@webconsulting/secure-downloads/inventory.js');
             $inventory = $this->inventory->forUser($user, (int)($query['storage'] ?? 0));
+            if (!empty($inventory['rootUrl'])) {
+                $view->addButtonToButtonBar($this->components->createLinkButton()
+                    ->setTitle($GLOBALS['LANG']->sL(self::LABELS . 'openList'))
+                    ->setShowLabelText(true)
+                    ->setIcon($this->icons->getIcon('actions-folder', IconSize::SMALL))
+                    ->setHref($inventory['rootUrl'])
+                    ->setDataAttributes([
+                        'dispatch-action' => 'TYPO3.ModuleMenu.showModule',
+                        'dispatch-args-list' => 'media_management,id=' . $inventory['rootId'],
+                    ]));
+            }
             if ($user->isAdmin() && !empty($inventory['files'])) {
                 $counts = $this->log->countsByFile(array_keys($inventory['files']));
                 foreach ($inventory['files'] as $uid => $file) {
@@ -121,6 +140,26 @@ final readonly class DownloadController
             'tokenClear' => !$fileId && $user->isAdmin() ? $form->generateToken('web_sdl_traffic', 'clear', (string)$id) : null,
         ]);
         return $view->renderResponse('Downloads');
+    }
+
+    private function configureHeader(ModuleTemplate $view, int $id, bool $showLog, string $filesUrl, string $logUrl): void
+    {
+        $view->setTitle('Secure Downloads');
+        $view->getDocHeaderComponent()->setShortcutContext('web_sdl_traffic', 'Secure Downloads', [
+            'id' => $id,
+            'view' => $showLog ? 'log' : 'files',
+        ]);
+        $menu = $this->components->createDropDownButton()
+            ->setLabel($GLOBALS['LANG']->sL('backend.messages:moduleMenu.dropdown.label'))
+            ->setShowActiveLabelText(true)
+            ->setShowLabelText(true);
+        foreach (['files' => $filesUrl, 'log' => $logUrl] as $key => $url) {
+            $menu->addItem($this->components->createDropDownRadio()
+                ->setLabel($GLOBALS['LANG']->sL(self::LABELS . $key))
+                ->setHref($url)
+                ->setActive($showLog === ($key === 'log')));
+        }
+        $view->addButtonToButtonBar($menu, buttonGroup: 0);
     }
 
     /** @param array<string, int|string> $parameters */

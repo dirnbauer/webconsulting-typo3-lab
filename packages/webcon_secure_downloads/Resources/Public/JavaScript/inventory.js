@@ -23,7 +23,9 @@ if (form) {
         panel.querySelector('[data-count]').textContent = matches.length;
         panel.querySelector('[data-pager]').hidden = pages <= 1;
         panel.querySelector('[data-page]').textContent = page + ' / ' + pages;
-        form.querySelector('[type=reset]').hidden = !term && !folder.value && !type.value;
+        form.querySelector('[type=reset]').disabled = !search.value && !folder.value && !type.value;
+        back.closest('li').classList.toggle('disabled', page === 1);
+        next.closest('li').classList.toggle('disabled', page >= pages);
         back.disabled = page === 1;
         next.disabled = page >= pages;
     }
@@ -43,8 +45,12 @@ if (form) {
             const key = button.dataset.sort;
             const header = button.closest('th');
             const desc = header.ariaSort === 'ascending';
-            panel.querySelectorAll('th[aria-sort]').forEach(th => th.ariaSort = 'none');
-            header.ariaSort = desc ? 'descending' : 'ascending';
+            panel.querySelectorAll('th[aria-sort]').forEach(th => {
+                const active = th === header;
+                th.ariaSort = active ? (desc ? 'descending' : 'ascending') : 'none';
+                th.querySelector('[data-ascending]').hidden = !active || desc;
+                th.querySelector('[data-descending]').hidden = !active || !desc;
+            });
             rows.sort((a, b) => {
                 const order = ['size', 'modified', 'downloads'].includes(key)
                     ? Number(a.dataset[key]) - Number(b.dataset[key])
