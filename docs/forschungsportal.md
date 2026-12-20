@@ -1,0 +1,51 @@
+# Forschungsportal im Desiderio-Lab
+
+Die deutsche Seite liegt unter [Labor und Ressourcen → Forschungsportal](https://webconsulting-typo3-lab.ddev.site/de/resources/forschungsportal/). Sie verwendet den Content Block `sitepackage_research`. Das Lab-Beispiel ist für Suchmaschinen auf `noindex` gesetzt.
+
+## Redaktion
+
+Unter **Inhalt → Forschungsportal** können Administratoren im Live-Arbeitsbereich recherchieren. Die Vorschau schreibt noch keine Daten. Erst **Übernehmen** legt den gewählten Datensatz auf der Portalseite an. Beiträge werden damit öffentlich. Die Quelladresse dient zur Dublettenprüfung. Prüfen Sie beim Import die thematische Zuordnung, die Titelsprache und gegebenenfalls die zugehörige Einrichtung.
+
+1. In ROR eine Einrichtung suchen, etwa „University of Vienna“. **Themen der Einrichtung laden** fragt die zugehörigen Forschungsfelder bei OpenAlex über die ROR-ID ab. Einzelne Themen auswählen und übernehmen. Die Einrichtung selbst kann separat gespeichert werden.
+2. Für eine direkte Themensuche OpenAlex oder für deutsche Schlagwörter Wikidata wählen. Im Datensatz einen kurzen deutschen Titel, einen passenden Desiderio-Icon-Namen und englische Suchwörter für die internationale Suche hinterlegen. Die englischen Suchwörter werden an OpenAlex übermittelt.
+3. Über Crossref nach Forschungsprojekten oder Zeitschriftenbeiträgen suchen. DataCite liefert Texte. Nur Treffer mit tagesgenauem Projektbeginn bzw. Publikationsdatum werden angeboten.
+4. Über **Stammdaten und Beiträge bearbeiten oder neu anlegen** lassen sich auch vollständig eigene Themen, Einrichtungen und Beiträge erstellen. Bei „Top Picks“ zieht eine positive Zahl den Beitrag nach vorne. 1 kommt zuerst, 0 bedeutet normale Reihenfolge. Die übrigen Einträge folgen nach Datum. Beispiele bleiben als fiktiv markiert.
+
+## Konzept und Bestand
+
+Das [Referenzportal](https://www.ages.at/forschung/forschungsportal) trennt Projekte und Publikationen und filtert unter anderem nach Themenbereich, Forschungsfrage, Start- bzw. Erscheinungsdatum und Förderung. Im Lab beginnt der Einstieg mit dem Nutzen der Forschung und der redaktionellen Auswahl. Sechs konkrete Themen verbinden mehrere Fachrichtungen. Ihre deutschen Namen sind redaktionell gewählte Bezeichnungen. Die zugeordneten OpenAlex-IDs verweisen auf fachlich verwandte Themen.
+
+Die Startdaten umfassen 60 Förderprojekte und 180 Zeitschriftenbeiträge von Crossref sowie 60 eigenständig formulierte Beispiele. Die Abfragen für die sechs Bereiche verwendeten „urban heat“, „drinking water“, „pollinators“, „food waste“, „soil carbon“ und „air pollution“. Der Stand vom 20.12.2026 liegt als reproduzierbarer Auszug in [crossref.json](../packages/site_package/Resources/Private/Data/Research/crossref.json). Jede Zeile enthält Themenindex, Projektkennzeichen, ISO-Datum, Originaltitel und DOI. Die [Beispiele](../packages/site_package/Resources/Private/Data/Research/examples.yaml) enthalten keine übernommenen AGES-Texte. Externe Titel sind als Quellen verlinkt. Aus ihrer Aufnahme lässt sich keine Beteiligung der Portalbetreiber ableiten.
+
+Die Suche verwendet EXT:solr und Solarium im deutschen Core mit eigener Kennung. Suchwörter werden kombiniert, Titel stärker gewichtet. Die Auswahl innerhalb einer Facette ist eine ODER-Verknüpfung, zwischen Facetten gilt UND. Die Trefferzahlen jeder Facette berücksichtigen die anderen Filter. Beide Datumsgrenzen sind eingeschlossen. Das Formular und die Seitennavigation funktionieren ohne JavaScript.
+
+## Quellen und Nutzungsgrenzen
+
+| Quelle | Verwendete Daten | Grundlage |
+| --- | --- | --- |
+| Crossref | Titel, DOI, Projektbeginn oder Publikationsdatum | [Bibliografische Fakten sind frei nachnutzbar. Abstracts können geschützt sein.](https://www.crossref.org/documentation/retrieve-metadata/rest-api/rest-api-metadata-license-information) |
+| DataCite | Titel, DOI und Datum aus „Issued“ | [CC0 für DOI-Metadaten einschließlich REST API](https://datacite.org/blog/announcing-datacites-first-public-data-file/) |
+| OpenAlex | Themen, IDs, aktuelle Publikationstitel und Einrichtungsnamen | [CC0 für Daten und separate API-Kontingente](https://help.openalex.org/api/authentication/) |
+| ROR | Namen und Kennungen von Einrichtungen | [CC0 für Registerdaten](https://ror.org/about/terms/) |
+| Wikidata | Strukturierte Bezeichnungen und Kennungen | [CC0 für strukturierte Daten](https://www.wikidata.org/wiki/Wikidata:Licensing) |
+
+Es werden keine fremden Abstracts, Volltexte, Logos oder Bilder veröffentlicht. Die Nachnutzung der verlinkten Werke ist separat zu klären. Der Quellencheck dokumentiert die Anbieterangaben für diesen Umfang und ist keine Einzelfallfreigabe. Neue Quellen benötigen eine Prüfung ihrer Bedingungen und einen Adapter in der Klasse `Sources`. Die Endpunkte sind fest vorgegeben.
+
+## Betrieb und Prüfung
+
+```sh
+ddev typo3 cache:flush
+ddev typo3 extension:setup -e site_package
+ddev typo3 sitepackage:research --seed
+ddev typo3 sitepackage:research --refresh-related
+ddev typo3 mcp:tool ability_research_search --param q=Wasser --plain
+npx playwright test Tests/E2E/research.spec.js
+```
+
+Der Seed ist auf Development und den Desiderio-Ressourcenbereich beschränkt. Existiert die Seite bereits, bleiben die redaktionellen Daten erhalten. Änderungen über TYPO3 stoßen den Indexaufbau an. Nach einem vollständigen Core-Reset oder einem direkten Datenbankimport baut `ddev typo3 sitepackage:research` den Portalindex wieder auf.
+
+Der internationale Vergleich zeigt bis zu drei verschiedene Einrichtungen anhand der ersten Autorenzuordnung aktueller Veröffentlichungen zum Thema des ersten Treffers. Die Abfrage umfasst die vergangenen zwölf Monate und schließt zurückgezogene Arbeiten aus. Sie ist eine Stichprobe. Der Browser sendet nur die Themen-ID an TYPO3. Die Suche wartet nicht auf OpenAlex. Für höhere Kontingente kann serverseitig `OPENALEX_API_KEY` gesetzt werden.
+
+Die Website aktualisiert den lokalen Stand bei Aufruf nach 15 Minuten. Bei Ausfall ist ein gekennzeichneter Rückgriff auf Daten bis zu 24 Stunden möglich. Die Lab-Richtlinie verbietet MCP-Abilities externe Netzwerkzugriffe. `ability_research_search` liest deshalb Solr und den gespeicherten Stand samt Abrufzeit. Bei fehlendem oder abgelaufenem Stand gibt es keine internationalen Treffer. Für eine von Seitenaufrufen unabhängige Aktualisierung kann der Befehl mit `--refresh-related` regelmäßig ausgeführt werden.
+
+Die Playwright-Tests erwarten den initialen Datenbestand. Sie prüfen Tastaturbedienung, Paginierung, Datumsgrenzen, Ergebniszustände, Farbwechsel und Reflow mit axe-core. Für einen vollständigen Nachweis nach [WCAG 2.2 AA](https://www.w3.org/TR/WCAG22/) stehen insbesondere manuelle Prüfungen mit assistiven Technologien und eine redaktionelle Prüfung der Inhalte aus.

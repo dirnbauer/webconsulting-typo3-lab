@@ -1,0 +1,8 @@
+[page["slug"] == "/resources/forschungsportal"]
+  lib.pageHeadingOwnedByContent.235 = TEXT
+  lib.pageHeadingOwnedByContent.235.value = 1
+  lib.researchContent < tt_content.sitepackage_research
+  tt_content.sitepackage_research >
+  tt_content.sitepackage_research = COA_INT
+  tt_content.sitepackage_research.10 < lib.researchContent
+[END]

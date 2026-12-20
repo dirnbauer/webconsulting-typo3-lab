@@ -1,0 +1,30 @@
+<?php
+
+declare(strict_types=1);
+
+namespace Webconsulting\SitePackage\ViewHelpers;
+
+use Webconsulting\Desiderio\ViewHelpers\AbstractRequestAwareViewHelper;
+use Webconsulting\SitePackage\Research\Search;
+
+final class ResearchViewHelper extends AbstractRequestAwareViewHelper
+{
+    public function __construct(private readonly Search $search) {}
+
+    /**
+     * @return array<string, mixed>
+     */
+    public function render(): array
+    {
+        $params = (array)($this->request()?->getAttributes()['researchFilters'] ?? []);
+        try {
+            return $this->search->find($params);
+        } catch (\InvalidArgumentException $exception) {
+            $values = array_intersect_key(array_filter($params, 'is_string'), array_flip(['q', 'from', 'to']));
+            return ['error' => $exception->getMessage()] + $values + $this->search->find(['from' => '', 'to' => ''] + $params);
+        } catch (\Throwable $exception) {
+            error_log($exception->getMessage());
+            return ['error' => 'Die Suche ist derzeit nicht verfügbar. Bitte versuchen Sie es später erneut.'];
+        }
+    }
+}

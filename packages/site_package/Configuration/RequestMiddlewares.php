@@ -14,6 +14,11 @@ use Webconsulting\SitePackage\Middleware\TrademarkNotice;
 
 return [
     'frontend' => [
+        'webconsulting/site-package/research' => [
+            'target' => \Webconsulting\SitePackage\Middleware\ResearchPortal::class,
+            'after' => ['typo3/cms-frontend/site'],
+            'before' => ['typo3/cms-frontend/page-resolver'],
+        ],
         'webconsulting/site-package/map-tile' => [
             'target' => MapTile::class,
             'after' => ['typo3/cms-frontend/site'],

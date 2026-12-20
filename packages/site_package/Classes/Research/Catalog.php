@@ -1,0 +1,62 @@
+<?php
+
+declare(strict_types=1);
+
+namespace Webconsulting\SitePackage\Research;
+
+use TYPO3\CMS\Core\Database\ConnectionPool;
+
+final readonly class Catalog
+{
+    public const ENTRY = 'tx_sitepackage_research';
+    public const TOPIC = self::ENTRY . 'topic';
+    public const INSTITUTION = self::ENTRY . 'institution';
+    public const SLUG = '/resources/forschungsportal';
+    public const TYPES = ['project' => 'Forschungsprojekte', 'paper' => 'Publikationen'];
+
+    public function __construct(private ConnectionPool $pool) {}
+
+    public function pid(): int
+    {
+        return (int)$this->pool->getConnectionForTable('pages')->select(['uid'], 'pages', [
+            'pid' => 2232, 'slug' => self::SLUG, 'deleted' => 0, 'sys_language_uid' => 0, 't3ver_wsid' => 0,
+        ])->fetchOne();
+    }
+
+    /**
+     * Fetch only the current Solr page, rechecking publication state.
+     *
+     * @param array<int, int> $ids
+     * @return array<int, array<string, mixed>>
+     */
+    public function entries(array $ids): array
+    {
+        if (!$ids) {
+            return [];
+        }
+        $query = $this->pool->getQueryBuilderForTable(self::ENTRY);
+        return array_column($query->select('*')->from(self::ENTRY)->where(
+            $query->expr()->in('uid', $query->createNamedParameter($ids, \TYPO3\CMS\Core\Database\Connection::PARAM_INT_ARRAY)),
+            $query->expr()->eq('pid', $query->createNamedParameter($this->pid())),
+            $query->expr()->eq('hidden', 0),
+            $query->expr()->eq('deleted', 0),
+        )->executeQuery()->fetchAllAssociative(), null, 'uid');
+    }
+
+    /**
+     * @return array<int, array<string, mixed>>
+     */
+    public function records(string $table): array
+    {
+        $pid = $this->pid();
+        if (!$pid) {
+            return [];
+        }
+        $where = ['pid' => $pid, 'deleted' => 0];
+        if ($table === self::ENTRY) {
+            $where['hidden'] = 0;
+        }
+        return array_column($this->pool->getConnectionForTable($table)
+            ->select(['*'], $table, $where)->fetchAllAssociative(), null, 'uid');
+    }
+}

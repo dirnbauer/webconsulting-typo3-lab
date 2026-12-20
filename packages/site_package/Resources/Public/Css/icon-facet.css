@@ -1,0 +1,5 @@
+.list-facet { display: flex; align-items: center; gap: .65rem; padding: .8rem; min-height: 3rem; cursor: pointer; color: var(--card-foreground); background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); }
+.list-facet:hover { border-color: currentColor; }
+.list-facet:has(:checked) { border-color: currentColor; background: var(--accent); color: var(--accent-foreground); }
+.list-facet [data-slot=badge] { margin-inline-start: auto; font-size: .875rem; height: auto; }
+.list-facet input { width: 1rem; height: 1rem; accent-color: var(--foreground); }

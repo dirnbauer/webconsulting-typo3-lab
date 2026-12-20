@@ -30,3 +30,6 @@ services:
   Webconsulting\SitePackage\Middleware\MapTile:
     arguments:
       $cache: '@cache.hash'
+
+  Webconsulting\SitePackage\Research\RecordMonitor:
+    public: true

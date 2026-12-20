@@ -1,0 +1,9 @@
+name: site-package/research
+typeName: sitepackage_research
+title: Forschungsportal
+description: Redaktionelle Auswahl und facettierte Solr-Suche
+group: data
+prefixFields: false
+fields:
+  - identifier: header
+    useExistingField: true

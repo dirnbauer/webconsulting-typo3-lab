@@ -1,0 +1,115 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers"
+      xmlns:sp="http://typo3.org/ns/Webconsulting/SitePackage/ViewHelpers"
+      xmlns:list="http://typo3.org/ns/Webconsulting/SitePackage/Components/ComponentCollection"
+      xmlns:cb="http://typo3.org/ns/TYPO3/CMS/ContentBlocks/ViewHelpers"
+      xmlns:d="http://typo3.org/ns/Webconsulting/Desiderio/Components/ComponentCollection"
+      data-namespace-typo3-fluid="true">
+<f:asset.css identifier="research" href="{cb:assetPath()}/frontend.css"/>
+<f:asset.script identifier="research" src="{cb:assetPath()}/frontend.js" type="module"/>
+<f:variable name="s" value="{sp:research()}"/>
+<d:layout.section>
+<d:layout.container>
+<div class="research" lang="de">
+    <header>
+        <div>
+            <p class="research-kicker">Forschungsportal</p>
+            <h1>Wir forschen, damit aus Fragen gute Entscheidungen werden.</h1>
+            <p>Wo braucht ein Schulhof Schatten? Wie bleibt unser Wasser sauber? Wir messen vor Ort, prüfen unsere Ergebnisse und zeigen, was sich im Alltag bewährt.</p>
+        </div>
+        <svg viewBox="0 0 320 226" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6">
+            <circle cx="181" cy="106" r="87" stroke-dasharray="2 5"/>
+            <circle cx="181" cy="106" r="66" fill="currentColor" fill-opacity=".09"/>
+            <path d="M181 8v154M86 106h192" stroke-dasharray="5 6"/>
+            <circle cx="181" cy="106" r="7" fill="currentColor"/>
+            <path d="M8 152Q66 83 126 143T312 124M8 163Q69 97 126 152T312 135M8 174Q69 111 126 161T312 146M8 185Q69 125 126 170T312 157M8 196Q69 139 126 179T312 168M8 207Q69 153 126 188T312 179"/>
+            <path d="M32 100V58m0 22Q2 79 9 50q24 4 23 30Zm0-12q-2-29 26-35 5 26-26 35Z"/>
+        </svg>
+    </header>
+    <form tabindex="-1" id="suche" method="get" action="#treffer" role="search" aria-label="Forschungsportal">
+        <input type="hidden" name="r[view]" value="all"/>
+        <div class="research-query">
+            <label>Suchbegriff<d:atom.input name="r[q]" type="search" value="{s.q}" placeholder="z. B. Wasser, Hitze oder DOI" attributes="{maxlength: 120}"/></label>
+            <label>Datum von<d:atom.input type="date" name="r[from]" value="{s.from}"/></label>
+            <label>Datum bis<d:atom.input type="date" name="r[to]" value="{s.to}"/></label>
+            <d:atom.button type="submit"><d:atom.icon name="search" size="sm"/> Suchen</d:atom.button>
+        </div>
+        <p>Das Datum bezieht sich auf den Projektbeginn oder die Veröffentlichung. Ohne Auswahl suchen Sie in allen Bereichen.</p>
+        <fieldset>
+            <legend>Art des Beitrags</legend>
+            <div class="research-types">
+                <f:for each="{s.facets.kind}" as="option">
+                    <list:molecule.iconFacet option="{option}" name="r[kind]"/>
+                </f:for>
+            </div>
+        </fieldset>
+        <fieldset>
+            <legend>Themen nach Trefferzahl</legend>
+            <div class="research-topics">
+                <f:for each="{s.facets.topic}" as="option">
+                    <list:molecule.iconFacet option="{option}" name="r[topic]"/>
+                </f:for>
+            </div>
+        </fieldset>
+        <div class="research-actions">
+            <d:atom.button type="submit" variant="outline">Filter anwenden</d:atom.button>
+            <a href="?r[view]=all#treffer">Alle nach Datum</a>
+            <a href="?r[view]=picks#treffer">Filter löschen · Top Picks zuerst</a>
+        </div>
+    </form>
+    <div id="treffer" tabindex="-1">
+        <f:if condition="{s.error}">
+            <f:then><p role="alert">{s.error}</p><a href="#suche">Eingaben prüfen</a></f:then>
+            <f:else>
+                <h2>{f:if(condition: s.picks, then: 'Alle Beiträge · Top Picks zuerst', else: 'Suchergebnisse')}</h2>
+                <d:molecule.resultBar>
+                    <f:fragment name="count">{s.total} Treffer<f:if condition="{s.pages} > 1"> · Seite {s.page} von {s.pages}</f:if></f:fragment>
+                    <f:fragment name="controls">
+                        <div class="research-actions">
+                            <f:if condition="{s.related}"><a href="#vergleich" data-related-link hidden="hidden">Internationaler Vergleich</a></f:if>
+                            <a href="#suche">Suche ändern</a>
+                        </div>
+                    </f:fragment>
+                </d:molecule.resultBar>
+                <f:if condition="!{s.total}"><d:molecule.emptyState>Keine Treffer. Versuchen Sie einen kürzeren Suchbegriff oder erweitern Sie den Zeitraum.</d:molecule.emptyState></f:if>
+                <div class="research-cards">
+                    <f:for each="{s.items}" as="item">
+                        <d:molecule.recordCard headingTag="h3" class="d-solr-result-card">
+                            <f:fragment name="badges">
+                                <f:if condition="{item.priority}"><d:atom.badge><d:atom.icon name="star" size="xs"/> Top Pick</d:atom.badge></f:if>
+                                <d:atom.badge variant="secondary">{f:if(condition: "{item.kind} == 'project'", then: 'Forschungsprojekt', else: 'Publikation')}</d:atom.badge>
+                                <f:if condition="{item.demo}"><d:atom.badge variant="outline">Fiktives Beispiel</d:atom.badge></f:if>
+                                <time datetime="{item.publication_date}">{item.date}</time>
+                            </f:fragment>
+                            <f:fragment name="title">
+                                <f:if condition="{item.origin}">
+                                    <f:then><a href="{item.origin}" rel="noreferrer"><span lang="{item.title_language}">{item.title}</span> <d:atom.icon name="arrow-right" size="sm"/></a></f:then>
+                                    <f:else><span lang="{item.title_language}">{item.title}</span></f:else>
+                                </f:if>
+                            </f:fragment>
+                            <f:fragment name="text">{item.summary}</f:fragment>
+                            <f:fragment name="facts">
+                                <p>{item.subject}<f:if condition="{item.organization}"> · {item.organization}</f:if></p>
+                            </f:fragment>
+                        </d:molecule.recordCard>
+                    </f:for>
+                </div>
+                <f:if condition="{s.pages} > 1">
+                    <nav aria-label="Ergebnisseiten"><ul>
+                        <f:for each="{s.links}" as="link" key="number">
+                            <d:molecule.paginationItem page="{number}" currentPage="{s.page}" totalPages="{s.pages}" href="{link}"/>
+                        </f:for>
+                    </ul></nav>
+                </f:if>
+                <f:if condition="{s.related}">
+                    <aside id="vergleich" tabindex="-1" data-related="{s.related}" hidden="hidden">
+                        <h2>Woran forschen andere gerade?</h2>
+                        <p role="status"></p><ul></ul>
+                    </aside>
+                </f:if>
+            </f:else>
+        </f:if>
+    </div>
+</div>
+</d:layout.container>
+</d:layout.section>
+</html>
