@@ -84,7 +84,7 @@
                 </table>
             </div>
             <nav class="jobs-pages" aria-label="{l.pagination}">
-                <span>{pagination.startRecordNumber}–{pagination.endRecordNumber} {l.of} {paginator.totalNumberOfItems}</span>
+                <span><f:translate key="LLL:EXT:webcon_jobapplications/Resources/Private/Language/locallang.xlf:range" arguments="{first: pagination.startRecordNumber, last: pagination.endRecordNumber, total: paginator.totalNumberOfItems}" /></span>
                 <f:if condition="{paginator.numberOfPages} > 1">
                     <ul class="pagination">
                         <f:if condition="{pagination.previousPageNumber}">

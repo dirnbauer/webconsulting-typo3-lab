@@ -47,7 +47,7 @@ final readonly class DownloadController
         $logUrl = $this->url(['id' => $id, 'view' => 'log']);
         $view = $this->templates->create($request);
         $view->getDocHeaderComponent()->disable();
-        $view->setTitle('Secure Downloads');
+        $view->setTitle($GLOBALS['LANG']->sL('LLL:EXT:webcon_secure_downloads/Resources/Private/Language/locallang.xlf:mlang_tabs_tab'));
         $this->renderer->addCssFile('EXT:webcon_secure_downloads/Resources/Public/Css/module.css');
         $this->renderer->loadJavaScriptModule('@typo3/backend/action-dispatcher.js');
         $view->assignMultiple([

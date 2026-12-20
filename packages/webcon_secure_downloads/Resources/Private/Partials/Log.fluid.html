@@ -117,7 +117,7 @@
                     <label>
                         <input type="checkbox" name="confirm" required value="yes"/>
                         <f:if condition="{id}">
-                            <f:then><f:translate key="{lll}confirmPage" arguments="{0: id}"/></f:then>
+                            <f:then><f:translate key="{lll}confirmPage" arguments="{pageId: id}"/></f:then>
                             <f:else><f:translate key="{lll}confirmAll"/></f:else>
                         </f:if>
                     </label>

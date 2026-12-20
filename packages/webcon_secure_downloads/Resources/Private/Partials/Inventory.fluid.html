@@ -98,7 +98,10 @@
                     </div>
                     <p class="wsdl-empty" data-empty hidden><f:translate key="{lll}noResults"/></p>
                     <footer>
-                        <span role="status"><span data-count>{files -> f:count()}</span> <f:translate key="{lll}of"/> {files -> f:count()} <f:translate key="{lll}files"/></span>
+                        <f:variable name="totalFiles" value="{files -> f:count()}" />
+                        <span role="status" data-count="{f:translate(key: '{lll}matches', arguments: {shown: '__shown__', total: totalFiles})}">
+                            <f:translate key="{lll}matches" arguments="{shown: totalFiles, total: totalFiles}" />
+                        </span>
                         <div class="wsdl-links" data-pager hidden>
                             <button type="button" class="btn btn-default" data-back><f:translate key="{lll}previous"/></button>
                             <span data-page></span>

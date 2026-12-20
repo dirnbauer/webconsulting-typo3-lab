@@ -4,6 +4,7 @@ if (form) {
     const body = panel.querySelector('tbody');
     const rows = [...body.rows];
     const pageSize = 25;
+    const count = panel.querySelector('[data-count]');
     const collator = new Intl.Collator(document.documentElement.lang || undefined, { numeric: true, sensitivity: 'base' });
     const back = panel.querySelector('[data-back]');
     const next = panel.querySelector('[data-next]');
@@ -20,7 +21,7 @@ if (form) {
         const pages = Math.ceil(matches.length / pageSize);
         body.replaceChildren(...matches.slice((page - 1) * pageSize, page * pageSize));
         panel.querySelector('[data-empty]').hidden = matches.length > 0;
-        panel.querySelector('[data-count]').textContent = matches.length;
+        count.textContent = count.dataset.count.replace('__shown__', String(matches.length));
         panel.querySelector('[data-pager]').hidden = pages <= 1;
         panel.querySelector('[data-page]').textContent = page + ' / ' + pages;
         form.querySelector('[type=reset]').hidden = !term && !folder.value && !type.value;

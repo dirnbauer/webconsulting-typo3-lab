@@ -76,17 +76,28 @@ final class InboxTest extends TestCase
         }
     }
 
-    public function testBothLanguagesHaveTheSameLabels(): void
+    public function testAllLanguagesHaveTheSameLabels(): void
     {
         $keys = static function (string $prefix): array {
             $xml = simplexml_load_file(dirname(__DIR__, 2) . '/Resources/Private/Language/' . $prefix . 'locallang.xlf');
+            self::assertInstanceOf(\SimpleXMLElement::class, $xml);
             $keys = [];
             foreach ($xml->file->body->{'trans-unit'} as $label) {
-                self::assertNotSame('', (string)($prefix === '' ? $label->source : $label->target));
-                $keys[] = (string)$label['id'];
+                $value = trim((string)($prefix === '' ? $label->source : $label->target));
+                self::assertNotSame('', $value);
+                $keys[(string)$label['id']] = (string)$label->source;
+                if ((string)$label['id'] === 'range') {
+                    $range = \MessageFormatter::formatMessage(rtrim($prefix, '.') ?: 'en', $value, ['first' => 11, 'last' => 20, 'total' => 37]);
+                    self::assertIsString($range);
+                    self::assertMatchesRegularExpression('/11.*20.*37/', $range);
+                }
             }
             return $keys;
         };
-        self::assertSame($keys(''), $keys('de.'));
+        $english = $keys('');
+        self::assertArrayHasKey('range', $english);
+        foreach (['de.', 'hu.', 'zh.'] as $prefix) {
+            self::assertSame($english, $keys($prefix));
+        }
     }
 }

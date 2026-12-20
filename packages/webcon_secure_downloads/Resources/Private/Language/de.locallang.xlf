@@ -25,7 +25,7 @@
             <trans-unit id="modified"><source>Last modified</source><target state="translated">Zuletzt geändert</target></trans-unit>
             <trans-unit id="openFolder"><source>Open folder in file list</source><target state="translated">Ordner in der Dateiliste öffnen</target></trans-unit>
             <trans-unit id="noResults"><source>No matches. Try a different filter or reset the filters.</source><target state="translated">Keine Treffer. Ändern Sie die Filter oder setzen Sie sie zurück.</target></trans-unit>
-            <trans-unit id="of"><source>of</source><target state="translated">von</target></trans-unit>
+            <trans-unit id="matches"><source>{shown} of {total, plural, one {# file} other {# files}}</source><target>{shown} von {total, plural, one {# Datei} other {# Dateien}}</target></trans-unit>
             <trans-unit id="previous"><source>Previous</source><target state="translated">Zurück</target></trans-unit>
             <trans-unit id="next"><source>Next</source><target state="translated">Weiter</target></trans-unit>
             <trans-unit id="noFiles"><source>No readable files in this storage.</source><target state="translated">Keine lesbaren Dateien in diesem Speicher.</target></trans-unit>
@@ -50,7 +50,7 @@
             <trans-unit id="page"><source>Page</source><target state="translated">Seite</target></trans-unit>
             <trans-unit id="noHistory"><source>No downloads recorded for this selection.</source><target state="translated">Für diese Auswahl wurden keine Downloads erfasst.</target></trans-unit>
             <trans-unit id="clear"><source>Clear download log</source><target state="translated">Download-Protokoll löschen</target></trans-unit>
-            <trans-unit id="confirmPage"><source>Permanently delete all entries for page #%s, including those hidden by filters.</source><target state="translated">Alle Einträge für Seite #%s unwiderruflich löschen, auch die durch Filter ausgeblendeten.</target></trans-unit>
+            <trans-unit id="confirmPage"><source>Permanently delete all entries for page #{pageId}, including those hidden by filters.</source><target state="translated">Alle Einträge für Seite #{pageId} unwiderruflich löschen, auch die durch Filter ausgeblendeten.</target></trans-unit>
             <trans-unit id="confirmAll"><source>Permanently delete all entries for all pages, including those hidden by filters.</source><target state="translated">Alle Einträge für alle Seiten unwiderruflich löschen, auch die durch Filter ausgeblendeten.</target></trans-unit>
             <trans-unit id="file"><source>File</source><target state="translated">Datei</target></trans-unit>
         </body>
