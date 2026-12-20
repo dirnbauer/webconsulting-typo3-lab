@@ -6,19 +6,21 @@
   "eyebrow": "Video guide",
   "description": "<p>Find research topics at the University of Vienna. Then check a project on wild pollinators, write an introduction and choose a topic.</p>",
   "mp4": "research.mp4",
-  "poster": "research.webp",
+  "poster": "research-poster-87b330d8.webp",
   "vtt": "research.en.vtt",
-  "captionTracks": [
-    "research.de.vtt",
-    "research.en.vtt"
-  ],
+  "captionTracks": {
+    "en": "research.en.vtt",
+    "de": "research.de.vtt",
+    "hu": "research.hu.vtt",
+    "zh": "research.zh.vtt"
+  },
   "duration": 73.9,
   "width": 1920,
   "height": 1080,
   "fps": 30,
   "sound": true,
   "autoplay": false,
-  "caption": "English narration with German and English captions",
+  "caption": "English narration with English, German, Hungarian and Chinese captions",
   "alt": "Search for an institution, load its topics and import a project in the TYPO3 backend.",
   "transcript": [
     {
@@ -61,5 +63,17 @@
       "at": "1:05",
       "text": "External links show the destination. Entries without an external link open on their own page in the portal."
     }
-  ]
+  ],
+  "voice": "Kokoro bm_george",
+  "bytes": {
+    "mp4": 3574798,
+    "poster": 91442,
+    "vtt": 1635,
+    "captionTracks": {
+      "en": 1635,
+      "de": 1694,
+      "hu": 1809,
+      "zh": 1599
+    }
+  }
 }
