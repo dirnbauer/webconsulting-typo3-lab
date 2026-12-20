@@ -4,6 +4,11 @@ All notable changes to Webconsulting TYPO3 Lab are documented in this file.
 
 ## Unreleased
 
+### Skillflow 1.10.10 — 2026-12-20
+
+- The skill search now shows 20 December for `typo3-security` and
+  `typo3-upgrade-run`. The catalog follows typo3-skills `6df3224`.
+
 ### Desiderio 4.45.1 and the live demos — 2026-12-20
 
 - The homepage tour now shows the address directory, calendar, jobs, glossary,
