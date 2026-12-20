@@ -36,10 +36,14 @@ ddev typo3 cache:flush
 ddev exec Build/Scripts/runTests.sh -s ci -p 8.5
 ```
 
-`additional.php` is copied before the first `ddev start`: DDEV would otherwise
-write its own, and that one lacks the last line, which reads the WorkOS keys
-from the environment the way production does. With access to production
-(`TYPO3_LAB_REMOTE_HOST`), give the lab the same WorkOS keys:
+Copy `additional.php` before the first `ddev start` so TYPO3 loads the lab's
+download settings and reads the WorkOS keys from the environment. On existing
+checkouts, keep local changes and make sure `config/system/additional.php`
+includes `require __DIR__ . '/secure-downloads.php';` as shown in the example.
+Secure Downloads reads its settings early in startup. This keeps public images
+and PDFs on permanent URLs while member files use the protected storage.
+
+With access to production (`TYPO3_LAB_REMOTE_HOST`), give the lab the same WorkOS keys:
 
 ```bash
 Build/Scripts/pull-secrets-from-production.sh   # writes .ddev/config.secrets.local.yaml (0600, git-ignored)

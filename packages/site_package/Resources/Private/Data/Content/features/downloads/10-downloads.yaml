@@ -184,7 +184,7 @@ blocks:
     type: code
     header: {en: 'Settings', de: 'Einstellungen', zh: '设置', hu: 'Beállítások'}
     language: PHP
-    filename: ext_localconf.php
+    filename: config/system/additional.php
     code: |-
       $GLOBALS['TYPO3_CONF_VARS']['EXTENSIONS']['secure_downloads'] = array_replace(
           $GLOBALS['TYPO3_CONF_VARS']['EXTENSIONS']['secure_downloads'] ?? [],
