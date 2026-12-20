@@ -44,7 +44,7 @@ blocks:
       - icon: badge-check
         title: {en: 'Register', de: 'Registrieren', zh: '注册', hu: 'Regisztráció'}
         text:
-          en: '<p>Create an account and confirm it with the link in the confirmation e-mail.</p>'
+          en: '<p>Create an account and confirm it with the link in the confirmation email.</p>'
           de: '<p>Konto anlegen und mit dem Link in der Bestätigungsmail bestätigen.</p>'
           zh: '<p>创建账户，并通过确认邮件中的链接完成确认。</p>'
           hu: '<p>Fiók létrehozása és megerősítése a megerősítő levélben kapott hivatkozással.</p>'
@@ -82,7 +82,7 @@ blocks:
       zh: '本演示的不同之处'
       hu: 'Miben más ez a demó'
     html:
-      en: '<p>Nobody receives an e-mail from here. The confirmation e-mail appears on the page, and only for the visitor who sent the form. The demo replaces the address you enter with your username and the ending @example.org, unless it is an example address already. Files cannot be uploaded.</p>'
+      en: '<p>Nobody receives an email from here. The confirmation email appears on the page, and only for the visitor who sent the form. The demo replaces the address you enter with your username and the ending @example.org, unless it is an example address already. Files cannot be uploaded.</p>'
       de: '<p>Von hier bekommt niemand eine E-Mail. Die Bestätigungsmail erscheint auf der Seite, und zwar nur für die Person, die das Formular abgeschickt hat. Die eingegebene Adresse ersetzt die Demo durch Ihren Benutzernamen mit der Endung @example.org, außer es ist schon eine Beispieladresse. Dateien lassen sich nicht hochladen.</p>'
       zh: '<p>本演示不会向任何人发送邮件。确认邮件直接显示在页面上，并且只有提交表单的访客本人可以看到。除非您填写的已是示例地址，否则系统会将其替换为“用户名@example.org”。演示不支持上传文件。</p>'
       hu: '<p>Innen senki sem kap e-mailt. A megerősítő levél az oldalon jelenik meg, és csak annak, aki az űrlapot elküldte. A megadott címet a demó a felhasználónevére cseréli @example.org végződéssel, kivéve, ha az már példacím. Fájlt nem lehet feltölteni.</p>'
@@ -108,10 +108,10 @@ blocks:
     rows:
       -
         - {en: 'New account', de: 'Neues Konto', zh: '新账户', hu: 'Új fiók'}
-        - {en: 'Fills in the form and confirms the e-mail address', de: 'Füllt das Formular aus und bestätigt die E-Mail-Adresse', zh: '填写表单并确认邮箱地址', hu: 'Kitölti az űrlapot, és megerősíti az e-mail-címét'}
+        - {en: 'Fills in the form and confirms the email address', de: 'Füllt das Formular aus und bestätigt die E-Mail-Adresse', zh: '填写表单并确认邮箱地址', hu: 'Kitölti az űrlapot, és megerősíti az e-mail-címét'}
         - {en: 'Chooses fields, user group and, if wanted, approval by an administrator', de: 'Wählt Felder, Benutzergruppe und auf Wunsch eine Freigabe durch die Administration', zh: '选择字段、用户组，并可启用管理员审批', hu: 'Kiválasztja a mezőket, a felhasználói csoportot és igény szerint az adminisztrátori jóváhagyást'}
       -
-        - {en: 'Confirmation e-mail is missing', de: 'Bestätigungsmail fehlt', zh: '未收到确认邮件', hu: 'Nem jött meg a megerősítő levél'}
+        - {en: 'Confirmation email is missing', de: 'Bestätigungsmail fehlt', zh: '未收到确认邮件', hu: 'Nem jött meg a megerősítő levél'}
         - {en: 'Requests it again', de: 'Fordert sie erneut an', zh: '重新申请发送', hu: 'Újra kéri'}
         - {en: 'Nothing to do', de: 'Muss nichts tun', zh: '无需操作', hu: 'Nincs teendője'}
       -
