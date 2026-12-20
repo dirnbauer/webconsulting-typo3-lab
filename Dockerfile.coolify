@@ -233,3 +233,13 @@ RUN cd /tmp/webcon-security-backports \
     && rm -rf /tmp/webcon-security-backports
 USER 0
 # END webcon security backports
+
+# Outbound mail from the application only. No listener or daemon is started.
+RUN apt-get update \
+    && DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends sendmail-bin sendmail-cf \
+    && test -x /usr/sbin/sendmail \
+    && rm -rf /var/lib/apt/lists/*
+COPY docker/coolify/submit.mc /etc/mail/submit.mc
+RUN m4 /etc/mail/submit.mc > /etc/mail/submit.cf \
+    && grep -q '^Djtypo3-lab.webconsulting.at$' /etc/mail/submit.cf
+ENV TYPO3_JOBS_SENDMAIL=1

@@ -162,6 +162,9 @@ final class SeedDeveloperToolsCommand extends Command
             $keys[DeveloperToolsPayload::pageKey('resources')] = $after;
         }
         $this->apply($section->linkPayload($keys), false, $output, false);
+        if ($feature === 'jobs') {
+            $this->syncApplicationForms((int)$keys[DeveloperToolsPayload::elementKey('jobsapply', 'form')]);
+        }
         $pages = [];
         foreach ($section->pages() as $page) {
             $pages[(string)$page['key']] = (int)$keys[DeveloperToolsPayload::pageKey((string)$page['key'])];
@@ -185,6 +188,48 @@ final class SeedDeveloperToolsCommand extends Command
         $io->success(sprintf('Developer tools pages: %s', implode(',', $pages)));
 
         return Command::SUCCESS;
+    }
+
+    // Existing translated plugins keep independent FlexForms. Updating just
+    // the default language would silently discard applications on those pages.
+    private function syncApplicationForms(int $source): void
+    {
+        $table = $this->pool->getConnectionForTable('tt_content');
+        $xml = $table->select(['pi_flexform'], 'tt_content', ['uid' => $source])->fetchOne();
+        if (!is_string($xml) || $xml === '') {
+            throw new \RuntimeException('Missing application form settings.');
+        }
+        $messages = [
+            1 => ['Ihre Bewerbung bei webconsulting ist eingegangen', 'Vielen Dank. Wir haben Ihre Bewerbung im TYPO3 Lab von webconsulting erhalten. Die Stellen sind erfunden. Bei Fragen schreiben Sie an jobs@webconsulting.at.'],
+            2 => ['webconsulting 已收到您的申请', '感谢您在 webconsulting TYPO3 Lab 提交申请。职位仅为示例。如有疑问，请联系 jobs@webconsulting.at。'],
+            3 => ['A webconsulting megkapta a jelentkezését', 'Köszönjük a jelentkezését a webconsulting TYPO3 Lab oldalán. Az állások kitaláltak. Kérdéseivel forduljon a jobs@webconsulting.at címhez.'],
+        ];
+        $rows = $table->select(['uid', 'sys_language_uid', 'pi_flexform'], 'tt_content', [
+            'l18n_parent' => $source, 'CType' => 'jobapplications_applicationform', 'deleted' => 0, 't3ver_wsid' => 0,
+        ])->fetchAllAssociative();
+        $data = [];
+        foreach ($rows as $row) {
+            $message = $messages[(int)$row['sys_language_uid']] ?? null;
+            $form = GeneralUtility::xml2array($xml);
+            if (!is_array($form)) {
+                throw new \RuntimeException('Invalid application form settings.');
+            }
+            if ($message !== null) {
+                $form['data']['singleView']['lDEF']['settings.sendEmailToApplicantSubject']['vDEF'] = $message[0];
+                $form['data']['singleView']['lDEF']['settings.sendEmailToApplicantText']['vDEF'] = '<p>' . $message[1] . '</p>';
+            }
+            if (GeneralUtility::xml2array((string)$row['pi_flexform']) != $form) {
+                $data[(int)$row['uid']] = ['pi_flexform' => $form];
+            }
+        }
+        if ($data !== []) {
+            $handler = GeneralUtility::makeInstance(DataHandler::class);
+            $handler->start(['tt_content' => $data], []);
+            $handler->process_datamap();
+            if ($handler->errorLog !== []) {
+                throw new \RuntimeException(implode('; ', $handler->errorLog));
+            }
+        }
     }
 
     /** Reuse the existing intro in place, preserving translations and inbound anchors. */

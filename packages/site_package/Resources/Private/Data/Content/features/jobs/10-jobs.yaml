@@ -64,10 +64,10 @@ blocks:
           zh: '申请表'
           hu: 'Jelentkezési űrlap'
         text:
-          en: '<p>The form for an unsolicited application. From the page of a job you reach the same form with that job filled in. Entries are checked and then discarded.</p>'
-          de: '<p>Das Formular für eine Initiativbewerbung. Von der Seite einer Stelle aus öffnet sich dasselbe Formular für diese Stelle. Ihre Eingaben werden geprüft und danach verworfen.</p>'
-          zh: '<p>用于主动求职的申请表。从某个职位页面进入时，会打开针对该职位的同一表单。输入的内容经检查后即被丢弃。</p>'
-          hu: '<p>Az általános jelentkezés űrlapja. Egy állás oldaláról ugyanez az űrlap az adott álláshoz nyílik meg. A megadott adatokat az űrlap ellenőrzi, majd törli.</p>'
+          en: '<p>Apply directly or open the form from a job listing to include its title. The jobs are examples. The form saves what you submit.</p>'
+          de: '<p>Bewerben Sie sich initiativ oder öffnen Sie das Formular über eine Stelle, um deren Titel zu übernehmen. Die Stellen sind Beispiele. Das Formular speichert Ihre Angaben.</p>'
+          zh: '<p>您可以直接提交申请，也可以从职位页面打开表单以带入职位名称。职位仅为示例，提交的信息会被保存。</p>'
+          hu: '<p>Jelentkezhet közvetlenül, vagy megnyithatja az űrlapot egy állás oldaláról a munkakör megadásához. Az állások példák. Az űrlap tárolja a beküldött adatokat.</p>'
   - id: visitors
     type: section
     anchor: visitors
@@ -219,15 +219,15 @@ blocks:
           zh: '<p>Desiderio 的表单没有上传字段。该扩展将上传的文件保存在 <code>fileadmin/applications</code> 中，而 Web 服务器会直接提供 <code>fileadmin</code> 中的文件。添加上传字段之前，请先禁止通过 Web 访问该文件夹。如需简历，请通过电子邮件索取。</p>'
           hu: '<p>A Desiderio űrlapján nincs feltöltési mező. A bővítmény a feltöltött fájlokat a <code>fileadmin/applications</code> mappába menti, a <code>fileadmin</code> fájljait pedig a webszerver kiszolgálja. Mielőtt feltöltési mezőt ad hozzá, zárja le ezt a mappát a web felől. Ha önéletrajzra van szüksége, kérje e-mailben.</p>'
       - title:
-          en: 'What the demo does with entries'
-          de: 'Was die Demo mit Eingaben macht'
-          zh: '演示如何处理输入的内容'
-          hu: 'Mit tesz a bemutató a megadott adatokkal'
+          en: 'Who receives your application'
+          de: 'Wer Ihre Bewerbung erhält'
+          zh: '谁会收到您的申请'
+          hu: 'Ki kapja meg a jelentkezést?'
         text:
-          en: '<p>On this website the form stores no application and sends no email. A name never reaches the address of the thank-you page. The 15 applications in the backend are invented and have no files.</p>'
-          de: '<p>Auf dieser Website speichert das Formular keine Bewerbung und versendet keine E-Mail. Auch in der Adresse der Dankesseite steht kein Name. Die 15 Bewerbungen im Backend sind erfunden und haben keine Dateien.</p>'
-          zh: '<p>在本网站上，表单不保存申请，也不发送电子邮件，感谢页面的地址中也不会出现姓名。后台中的 15 份申请均为虚构，且没有附件。</p>'
-          hu: '<p>Ezen a webhelyen az űrlap nem tárol jelentkezést, és nem küld e-mailt. A köszönőoldal címében sem szerepel név. A háttérfelületen látható 15 jelentkezés kitalált, és nem tartozik hozzájuk fájl.</p>'
+          en: '<p>TYPO3 saves your application. The webconsulting team can review it even if email delivery fails. The employers in the listings are fictional and receive nothing.</p>'
+          de: '<p>TYPO3 speichert Ihre Bewerbung. Das Team von webconsulting kann sie auch bei einem Fehler im E-Mail-Versand lesen. Die erfundenen Arbeitgeber erhalten nichts.</p>'
+          zh: '<p>TYPO3 会保存您的申请。即使邮件发送失败，webconsulting 团队也能查看申请。示例中的雇主是虚构的，不会收到申请。</p>'
+          hu: '<p>A TYPO3 menti a jelentkezését. A webconsulting csapata akkor is elolvashatja, ha az e-mail küldése sikertelen. A kitalált munkáltatók nem kapnak értesítést.</p>'
       - title:
           en: 'Message length'
           de: 'Länge der Nachricht'

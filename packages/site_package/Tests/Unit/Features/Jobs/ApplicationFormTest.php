@@ -5,7 +5,6 @@ declare(strict_types=1);
 namespace Webconsulting\SitePackage\Tests\Unit\Features\Jobs;
 
 use ITX\Jobapplications\Domain\Model\Application;
-use ITX\Jobapplications\Event\BeforeApplicationPersisted;
 use ITX\Jobapplications\Event\BeforeApplicationProcessedEvent;
 use PHPUnit\Framework\Attributes\Test;
 use PHPUnit\Framework\Attributes\TestWith;
@@ -13,29 +12,19 @@ use PHPUnit\Framework\TestCase;
 use TYPO3\CMS\Core\Http\ServerRequest;
 use TYPO3\CMS\Extbase\Mvc\ExtbaseRequestParameters;
 use TYPO3\CMS\Extbase\Mvc\Request;
-use Webconsulting\SitePackage\Features\Jobs\DiscardApplicantData;
+use TYPO3\CMS\Frontend\Event\ModifyPageLinkConfigurationEvent;
+use Webconsulting\SitePackage\Features\Jobs\ApplicationForm;
 
-final class DiscardApplicantDataTest extends TestCase
+final class ApplicationFormTest extends TestCase
 {
     #[Test]
-    public function nothingThePersonEnteredIsLeft(): void
+    public function successLinkKeepsPostingAndMailStatusWithoutApplicantDetails(): void
     {
-        $application = new Application();
-        $application->setFirstName('Entered');
-        $application->setLastName('Entered');
-        $application->setEmail('entered@example.com');
-        $application->setPhone('Entered');
-        $application->setSalaryExpectation('Entered');
-        $application->setMessage('Entered');
-        $application->setEarliestDateOfJoining(new \DateTime('2027-03-01'));
-
-        (new DiscardApplicantData())->discard(new BeforeApplicationPersisted($application));
-
-        self::assertSame('Demo', $application->getFirstName());
-        self::assertSame('Demo', $application->getLastName());
-        self::assertSame('demo@example.org', $application->getEmail());
-        self::assertSame('', $application->getPhone() . $application->getSalaryExpectation() . $application->getMessage());
-        self::assertNull($application->getEarliestDateOfJoining());
+        $keep = ['postingUid' => 17, 'problems' => ['problemWithApplicantMail' => true]];
+        $query = ['tx_jobapplications_successpage' => $keep + ['firstName' => 'A', 'lastName' => 'B', 'salutation' => 'div'], 'other' => 12];
+        $event = new ModifyPageLinkConfigurationEvent([], [], [], $query, '', new ServerRequest());
+        (new ApplicationForm())->removeNames($event);
+        self::assertSame(['tx_jobapplications_successpage' => $keep, 'other' => 12], $event->getQueryParameters());
     }
 
     #[Test]
@@ -63,7 +52,7 @@ final class DiscardApplicantDataTest extends TestCase
         $parameters = (new ExtbaseRequestParameters())->setArguments($arguments);
         $request = new Request((new ServerRequest('https://example.org/', 'POST'))->withAttribute('extbase', $parameters));
         $event = new BeforeApplicationProcessedEvent(new Application(), null, $request);
-        (new DiscardApplicantData())->refuseUploads($event);
+        (new ApplicationForm())->refuseUploads($event);
 
         return $event->getResponse()?->getStatusCode();
     }
