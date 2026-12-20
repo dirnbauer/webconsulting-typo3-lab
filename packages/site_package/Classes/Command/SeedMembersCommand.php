@@ -154,13 +154,13 @@ final class SeedMembersCommand extends Command
     {
         $forms = [
             DeveloperToolsPayload::MARKER_PREFIX . 'membersregister:form' => ['new' => [
-                'settings.new.fields' => 'username,email,password,firstName,lastName,terms',
+                'settings.new.fields' => 'username,email,password,firstName,lastName,gender,terms',
                 'settings.new.confirmByUser' => '1',
                 'settings.new.overrideUserGroup' => (string)$group,
                 'settings.misc.termsUrl' => (string)$terms,
             ]],
             DeveloperToolsPayload::MARKER_PREFIX . 'membersprofile:form' => ['edit' => [
-                'settings.edit.fields' => 'title,firstName,lastName,company,address,zip,city,country,telephone,www,email,username,password',
+                'settings.edit.fields' => 'title,firstName,lastName,gender,company,address,zip,city,country,telephone,www,email,username,password',
                 'settings.edit.showDeleteLink' => '1',
             ]],
         ];
