@@ -21,6 +21,22 @@ const work = mkdtempSync(join(tmpdir(), 'newsletter-backend-'));
 const issue = sampleIssue();
 const MODULE = '/typo3/module/content/newsletter';
 
+// Step 3 uses backend thumbnails. Check the actual mail too, where a login
+// redirect or an expiring download link would leave readers with only alt text.
+async function checkMailImages(page, issue) {
+    const frame = await wizard(page, issue, 5);
+    const mail = frame.frameLocator('.nl-frame');
+    await mail.locator('img').first().waitFor({ state: 'attached' });
+    await mail.locator('img').evaluateAll(async (images) => {
+        await Promise.all(images.map(async (image) => {
+            if (/^\/(securedl|typo3)\//.test(new URL(image.src).pathname)) {
+                throw new Error('Newsletter images must use permanent public URLs.');
+            }
+            await image.decode();
+        }));
+    });
+}
+
 const SHOTS = [
     // The whole backend window, to show where the module is.
     { name: 'overview', window: true, open: (page) => module(page, MODULE, 'h1') },
@@ -37,6 +53,7 @@ const SHOTS = [
                 return null;
             }
             if (!illustrated) throw new Error('The images shot needs the illustrated demo issue “Neues aus dem TYPO3-Labor”.');
+            await checkMailImages(page, illustrated);
             const frame = await wizard(page, illustrated, 3);
             await frame.locator('.nl-item-image img').first().evaluate((image) => image.decode());
             return frame;

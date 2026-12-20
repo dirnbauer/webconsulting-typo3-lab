@@ -4,6 +4,15 @@ All notable changes to Webconsulting TYPO3 Lab are documented in this file.
 
 ## Unreleased
 
+### Newsletter preview — 2026-12-20
+
+- Step 5 shows the selected theme immediately. It keeps the chosen width and
+  light or dark appearance. Editors can restore hidden images and review AI
+  suggestions for missing pictures and descriptions.
+- Public newsletter images load on the first preview. Protected downloads
+  continue to use their separate storage. Each demo footer shows the notice
+  in the language of the issue.
+
 ### Desiderio 4.45.2 — 2026-12-20
 
 - “Show more” now expands Solr filters beyond the first ten options. The

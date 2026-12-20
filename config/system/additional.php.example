@@ -62,6 +62,10 @@ if (getenv('IS_DDEV_PROJECT') == 'true') {
     unset($ddevConfig, $ddevDriver);
 }
 
+// Secure Downloads reads this before ext_localconf.php in the backend.
+// Public media need permanent URLs. Member files use the separate protected driver.
+$GLOBALS['TYPO3_CONF_VARS']['EXTENSIONS']['secure_downloads']['securedDirs'] = '';
+
 // WorkOS keys from the environment (.ddev/config.secrets.local.yaml, written by
 // Build/Scripts/pull-secrets-from-production.sh); unset, settings.php decides.
 require __DIR__ . '/secrets-from-environment.php';

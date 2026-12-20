@@ -89,18 +89,18 @@ newsletter.brevo.senderId: 1
 newsletter.brevo.replyTo: 'newsletter@example.org'
 newsletter.brevo.testAddresses: ['editor@example.org']
 # The fictional company of the lab, the same as in the imprint element on the demo pages.
-newsletter.company.name: 'Northstar Advisory Group GmbH (fictional)'
+newsletter.company.name: 'Northstar Advisory Group GmbH'
 newsletter.company.street: 'Beispielstraße 8'
 newsletter.company.postcode: '10117'
 newsletter.company.city: 'Berlin'
-newsletter.company.country: 'Germany'
-newsletter.company.registerCourt: 'Amtsgericht Charlottenburg (Berlin)'
+newsletter.company.country: 'DE'
+newsletter.company.registerCourt: 'Amtsgericht Charlottenburg'
 newsletter.company.registerNumber: 'HRB 000000 B'
 newsletter.company.vatId: 'DE000000000'
 newsletter.company.representatives: 'Mara Stein'
-newsletter.company.mediaOwner: 'Northstar Advisory Group GmbH (fictional)'
-newsletter.company.publisher: 'Northstar Advisory Group GmbH (fictional)'
-newsletter.company.phone: '+49 30 23125 400'
+newsletter.company.mediaOwner: 'Northstar Advisory Group GmbH'
+newsletter.company.publisher: 'Northstar Advisory Group GmbH'
+newsletter.company.phone: '+49 30 000 000 00'
 newsletter.company.email: 'northstar@example.com'
 newsletter.legal.profiles: ['de', 'at', 'ch']
 newsletter.legal.imprintPid: 734
@@ -109,7 +109,10 @@ newsletter.legal.disclosurePid: 734
 # Demo values: no Brevo account stands behind them. With "undecided" the checks would stop every issue.
 newsletter.legal.tracking: 'off'
 newsletter.legal.trackingVerifiedDate: '2026-12-20'
-newsletter.design.footerNote: 'Fictional company, demo newsletter · Fiktives Unternehmen, Demo-Newsletter · 虚构公司，演示通讯 · Kitalált cég, bemutató hírlevél'
+newsletter.texts.en.footerNote: 'Demo newsletter. All company and contact details are fictional.'
+newsletter.texts.de.footerNote: 'Demo-Newsletter. Alle Firmen- und Kontaktdaten sind frei erfunden.'
+newsletter.texts.hu.footerNote: 'Bemutató hírlevél. Minden cégadat és elérhetőség kitalált.'
+newsletter.texts.zh.footerNote: '此为演示通讯，所有公司信息和联系方式均属虚构。'
 newsletter.sources.newsDetailPid: 992
 newsletter.signup.listIds: ['1']
 newsletter.signup.femanagerListIds: ['1']
