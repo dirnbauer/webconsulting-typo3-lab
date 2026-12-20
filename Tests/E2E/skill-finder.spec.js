@@ -60,6 +60,25 @@ test("Markdown checklists have names as well as a checked state", async ({ page 
   }
 });
 
+test("Markdown checkboxes replace bullets and align with the first line", async ({ page }) => {
+  await page.goto("/ai/agentic-skills/find/skill/typo3-simplify/");
+  await page.locator(".sf-doc__toggle").click();
+  const doc = page.locator(".sf-doc");
+  await expect(doc.getByRole("checkbox", { name: /One class per file/ })).toBeVisible();
+  await expect(doc.locator("ul > li:not(:has(input))").first()).toHaveCSS("list-style-type", "disc");
+
+  const misplaced = await doc.getByRole("checkbox").evaluateAll((tasks) => tasks.filter((task) => {
+    const item = task.closest("li");
+    const style = getComputedStyle(item);
+    const row = item.getBoundingClientRect();
+    const box = task.getBoundingClientRect();
+    const firstLineCenter = row.top + parseFloat(style.lineHeight) / 2;
+    return style.listStyleType !== "none" || box.right >= row.left
+      || Math.abs(box.top + box.height / 2 - firstLineCenter) > 1;
+  }).map((task) => task.ariaLabel));
+  expect(misplaced).toEqual([]);
+});
+
 test("links to Markdown headings reveal the target below the sticky header", async ({ page }) => {
   const section = "sf-section-backend-fields";
   await page.goto(`/ai/agentic-skills/find/skill/typo3-visual-editor/#${section}`);
