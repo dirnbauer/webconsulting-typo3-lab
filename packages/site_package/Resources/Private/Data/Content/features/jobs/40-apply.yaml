@@ -13,10 +13,10 @@ nav_title:
   zh: '申请表'
   hu: 'Jelentkezési űrlap'
 description:
-  en: 'The application form of the sample jobs. It is a demo: nothing you enter is stored or sent.'
-  de: 'Das Bewerbungsformular der Beispielstellen. Es ist eine Demo: Ihre Eingaben werden weder gespeichert noch versendet.'
-  zh: '示例职位的申请表。这是演示：您输入的内容不会被保存或发送。'
-  hu: 'A mintaállások jelentkezési űrlapja. Ez bemutató: a megadott adatokat nem tároljuk és nem küldjük el.'
+  en: 'Submit an application to webconsulting for a sample job or without selecting a job.'
+  de: 'Senden Sie webconsulting eine Bewerbung für eine Beispielstelle oder eine Initiativbewerbung.'
+  zh: '向 webconsulting 提交示例职位申请或主动求职申请。'
+  hu: 'Küldjön jelentkezést a webconsultingnak egy mintaállásra vagy állás megjelölése nélkül.'
 blocks:
   - id: intro
     type: hero
@@ -26,10 +26,10 @@ blocks:
       zh: '在线申请'
       hu: 'Online jelentkezés'
     text:
-      en: 'Apply online in a few minutes: your contact details, your earliest starting date and a short message are enough. This is a demonstration: please use invented details, nothing is stored or sent.'
-      de: 'Bewerben Sie sich online in wenigen Minuten: Kontaktdaten, frühester Eintritt und eine kurze Nachricht genügen. Das ist eine Demonstration: Bitte verwenden Sie erfundene Angaben, nichts wird gespeichert oder versendet.'
-      zh: '几分钟即可完成在线申请：只需联系方式、最早入职日期和一段简短留言。这是一个演示：请使用虚构的信息，不会保存或发送任何内容。'
-      hu: 'Jelentkezzen online néhány perc alatt: elég az elérhetősége, a legkorábbi kezdési időpont és egy rövid üzenet. Ez bemutató: kérjük, kitalált adatokat adjon meg, semmit sem tárolunk vagy küldünk el.'
+      en: 'The jobs are fictional. Your application is saved in TYPO3 for the webconsulting team. The form attempts to email jobs@webconsulting.at and send you a receipt. Check the next page for delivery problems.'
+      de: 'Die Stellen sind erfunden. Ihre Bewerbung wird in TYPO3 für das Team von webconsulting gespeichert. Das Formular versucht, jobs@webconsulting.at zu benachrichtigen und Ihnen eine Bestätigung zu senden. Die nächste Seite weist auf Versandprobleme hin.'
+      zh: '职位是虚构的。您的申请将保存在 TYPO3 中，供 webconsulting 团队查看。表单会尝试通知 jobs@webconsulting.at 并向您发送回执。如发送失败，下一页会显示提示。'
+      hu: 'Az állások kitaláltak. A TYPO3 a webconsulting csapatának menti a jelentkezését. Az űrlap megpróbálja értesíteni a jobs@webconsulting.at címet és visszaigazolást küldeni Önnek. A következő oldal jelzi, ha a küldés sikertelen.'
   - id: form
     type: plugin
     ctype: jobapplications_applicationform
@@ -38,9 +38,13 @@ blocks:
       singleView:
         settings.successPage: '@page:jobsthanks'
         settings.sendEmailToContact: false
-        settings.sendEmailToInternal: ''
-        settings.sendEmailToApplicant: false
-        settings.saveApplicationInBackend: false
+        settings.sendEmailToInternal: 'jobs@webconsulting.at'
+        settings.sendEmailToApplicant: true
+        settings.emailSender: 'office@webconsulting.at'
+        settings.emailSenderName: 'webconsulting'
+        settings.sendEmailToApplicantSubject: 'Application received by webconsulting'
+        settings.sendEmailToApplicantText: '<p>Thank you. We received your application on the webconsulting TYPO3 Lab website. The job listings are fictional. For questions, contact jobs@webconsulting.at.</p>'
+        settings.saveApplicationInBackend: true
         settings.showSalarayExpectation: true
         settings.showEarliestDateOfJoining: true
         settings.showMessage: true
@@ -51,12 +55,12 @@ blocks:
     type: callout
     variant: info
     header:
-      en: 'This form is a demo'
-      de: 'Dieses Formular ist eine Demo'
-      zh: '此表单仅供演示'
-      hu: 'Ez az űrlap csak bemutató'
+      en: 'Files and follow-up'
+      de: 'Dateien und Rückfragen'
+      zh: '附件与后续联系'
+      hu: 'Fájlok és kapcsolatfelvétel'
     html:
-      en: '<p>The form checks what you enter and then discards it. No application is stored, no email is sent and nobody reads it. File upload is switched off. Please use invented details.</p>'
-      de: '<p>Das Formular prüft Ihre Eingaben und verwirft sie danach. Es wird keine Bewerbung gespeichert, keine E-Mail versendet, und niemand liest mit. Der Datei-Upload ist abgeschaltet. Bitte verwenden Sie erfundene Angaben.</p>'
-      zh: '<p>表单会检查您输入的内容，随后将其丢弃。不会保存申请，不会发送电子邮件，也没有人会阅读。文件上传已关闭。请使用虚构的信息。</p>'
-      hu: '<p>Az űrlap ellenőrzi a megadott adatokat, majd törli őket. Nem tárolunk jelentkezést, nem küldünk e-mailt, és senki sem olvassa el. A fájlfeltöltés ki van kapcsolva. Kérjük, kitalált adatokat adjon meg.</p>'
+      en: '<p>You can send the form without a CV. File uploads are disabled. For questions about your submission, contact jobs@webconsulting.at.</p>'
+      de: '<p>Sie können das Formular ohne Lebenslauf absenden. Datei-Uploads sind deaktiviert. Fragen zu Ihrer Bewerbung richten Sie bitte an jobs@webconsulting.at.</p>'
+      zh: '<p>提交表单无需简历。文件上传功能已关闭。如对申请有疑问，请联系 jobs@webconsulting.at。</p>'
+      hu: '<p>Az űrlapot önéletrajz nélkül küldheti el. Fájlfeltöltésre nincs lehetőség. Kérdéseivel forduljon a jobs@webconsulting.at címhez.</p>'

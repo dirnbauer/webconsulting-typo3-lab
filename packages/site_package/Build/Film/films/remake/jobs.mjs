@@ -28,7 +28,7 @@ export default Object.fromEntries([hubFilm({
     accent: '#9fb4ff',
     music: 'bright',
     newFilm: true,
-    description: '<p>Filter the job list, open a job and see what the application form does when an entry is missing.</p><p>Employers, contact people and the 40 jobs are invented. The demo stores no application and sends no email.</p>',
+    description: '<p>Filter the job list, open a job and see what the application form does when an entry is missing.</p><p>Employers, contact people and the 40 jobs are invented. The film shows an earlier version. The current form saves applications in TYPO3.</p>',
     opening: {
         picture: pic('opening', { textPx: 58 }),
         say: 'Publish jobs in TYPO3 and receive applications. This demo has 40 invented jobs of several employers.',
@@ -66,7 +66,7 @@ export default Object.fromEntries([hubFilm({
         {
             chapter: 'Applications',
             answer: pic('demo', { textPx: 40, focus: 'left', url: `${URL}apply/`, label: label('What the demo does') }),
-            say: 'Editors decide whether applications are stored and who receives an email. This demo checks an entry and then discards it.',
+            say: 'Editors decide whether applications are stored and who receives an email. This form saves applications in TYPO3.',
         },
     ],
     close: { line: URL, promptSign: false, address: 'webconsulting.at', say: 'Open the list and look at a job.' },

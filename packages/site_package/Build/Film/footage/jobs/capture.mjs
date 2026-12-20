@@ -49,7 +49,7 @@ try {
     }
     if (wanted('errors')) {
         const page = await view('/features/jobs/apply/');
-        await region(page, file('demo'), { at: page.getByText('This form is a demo').first(), left: 80, top: 100, width: 960, text: page.getByText('The form checks what you enter').first() });
+        await region(page, file('demo'), { at: page.getByText('Files and follow-up').first(), left: 80, top: 100, width: 960, text: page.getByText('You can send the form without a CV').first() });
         await page.getByLabel('First name').first().fill('Nora');
         await page.getByLabel('Email').first().fill('nora.example');
         // Without the browser's own check the server answers, as it does for a visitor whose browser checks nothing.
