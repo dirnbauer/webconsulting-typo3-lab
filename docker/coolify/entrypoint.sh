@@ -7,7 +7,7 @@ container_started=$(date +%s)
 
 # Docker gives the container a short hostname. Sendmail waits a minute for
 # DNS on every invocation unless it can resolve that name to a qualified alias.
-if [ "${TYPO3_JOBS_SENDMAIL:-}" = 1 ]; then
+if [ -x /usr/sbin/sendmail ]; then
     mail_host=$(hostname)
     case "$mail_host" in
         *.*) ;;
