@@ -229,7 +229,8 @@ Installer options, all optional:
 | `IN2CODE_PACKAGIST_TOKEN` | Install with Powermail 14 and Powermail Conditions 14 |
 | `LAB_PROJECT_NAME` | Another DDEV project name, for a second copy next to an existing one; the site configuration follows the new address (`https://<name>.ddev.site`) |
 | `LAB_DOWNLOADS` | Fetch the archives from another URL or a local `python3 -m http.server` |
-| `LAB_REPO` | Clone another repository or a local path |
+| `LAB_REPO` | Clone another repository or an absolute local path |
+| `LAB_REF` | Install another commit (full ID), branch or tag. The default is the commit the archives were built from; newer code may need newer archives |
 
 Pass a target folder as the first argument: `bash install.txt my-lab`.
 
@@ -238,6 +239,7 @@ Pass a target folder as the first argument: `bash install.txt my-lab`.
 ```bash
 git clone https://github.com/dirnbauer/webconsulting-typo3-lab.git
 cd webconsulting-typo3-lab
+git reset --hard 6f031f9ea04100d9c4ea06494b3defa361da1f17   # the version the archives belong to
 cp config/system/settings.php.example config/system/settings.php
 cp config/system/additional.php.example config/system/additional.php
 printf 'web_environment:\n  - TYPO3_ENCRYPTION_KEY=%s\n' "$(openssl rand -hex 48)" > .ddev/config.local.yaml
@@ -299,6 +301,8 @@ live in `Build/Scripts/lib/public-snapshot.sh`:
 
 ```bash
 ddev typo3 sitepackage:addresses:anonymise --dry-run   # must report 0 selected
+# Set REF in Build/Scripts/install.sh to the commit the archives are built from;
+# it must be on GitHub before the installer is uploaded.
 Build/Scripts/make-public-snapshot.sh                  # writes public/fileadmin/_downloads/
 ddev exec php -d memory_limit=3G Build/Scripts/lib/scan-snapshot.php /tmp/snapshot-pattern.txt /var/www/html/public/fileadmin/_downloads
 Build/Scripts/sync-coolify.sh upload-snapshot --confirm

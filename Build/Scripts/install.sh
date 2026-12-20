@@ -4,7 +4,8 @@
 #   bash install.txt [target-directory]      default: ./webconsulting-typo3-lab
 #
 # What it does, in this order:
-#   1. clones the public repository from GitHub,
+#   1. clones the public repository from GitHub, at the version the archives
+#      were built from (newer code needs newer archives),
 #   2. downloads the sanitised database (db-public.zip) and the matching
 #      Fileadmin files (fileadmin-public.zip) and checks their SHA-256 sums,
 #   3. starts DDEV, installs Composer and npm packages, imports both archives,
@@ -29,10 +30,14 @@
 #                      a different name also rewrites the site addresses
 #   LAB_DOWNLOADS      where the archives are (default: the lab website)
 #   LAB_REPO           repository to clone (default: GitHub)
+#   LAB_REF            full commit ID, branch or tag to install instead
 set -euo pipefail
 
 DOWNLOADS="${LAB_DOWNLOADS:-https://typo3-lab.webconsulting.at/fileadmin/_downloads}"
 REPO="${LAB_REPO:-https://github.com/dirnbauer/webconsulting-typo3-lab.git}"
+# The commit db-public.zip and fileadmin-public.zip belong to. Change it
+# whenever the archives are rebuilt, to a commit that is already on GitHub.
+REF="${LAB_REF:-6f031f9ea04100d9c4ea06494b3defa361da1f17}"
 DEFAULT_NAME="webconsulting-typo3-lab"
 NAME="${LAB_PROJECT_NAME:-$DEFAULT_NAME}"
 target="${1:-$NAME}"
@@ -57,8 +62,11 @@ else
 fi
 
 step "Cloning the repository into $target"
-git clone --depth 1 "$REPO" "$target"
+git init --quiet --initial-branch=main "$target"
 cd "$target"
+git remote add origin "$REPO"
+git fetch --depth 1 origin "$REF" || fail "Version $REF is not available in $REPO."
+git reset --quiet --hard FETCH_HEAD
 
 cp config/system/settings.php.example config/system/settings.php
 # Before the first `ddev start`, or DDEV writes its own additional.php without
