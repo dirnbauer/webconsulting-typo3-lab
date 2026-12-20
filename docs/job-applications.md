@@ -6,15 +6,17 @@ the file storage is publicly accessible.
 
 The form sends a notification to `jobs@webconsulting.at` and a localized receipt
 to the applicant. DDEV captures both in Mailpit. The public lab uses `mbox` for
-other forms. To enable SMTP only for job applications, provision the app password
-in the existing secrets volume as `/run/typo3-secrets/jobs-smtp-password`, readable
-only by the web user. The server, port, username and implicit TLS setting come
-from the existing `TYPO3_MAIL_SMTP_*` environment variables. STARTTLS is required
-when implicit TLS is off. Leave the global transport unchanged.
+other forms. The production web image installs Debian Sendmail and sets
+`TYPO3_JOBS_SENDMAIL=1`. The form invokes the submission program as the web
+user, using DNS MX records for outbound delivery. It starts no SMTP listener.
+A deferred or rejected message triggers a warning on the receipt page. There
+is no queue runner. Review stored applications in TYPO3 during mail outages.
 
-Without the credential, TYPO3 retains the application and reports the delivery
-failure on the receipt page. There is no automatic retry. Check the Applications
-module for submissions made during an outage.
+To use authenticated SMTP instead, provision an app password as
+`/run/typo3-secrets/jobs-smtp-password` in the existing secrets volume,
+readable only by the web user. The server, port, username and implicit TLS
+setting come from the existing `TYPO3_MAIL_SMTP_*` environment variables.
+Leave the global mail transport unchanged.
 
 After deploying the PHP changes, run the following in the web container as the
 web user. Verify the page IDs against the output of the first command.

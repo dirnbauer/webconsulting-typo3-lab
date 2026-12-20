@@ -5,6 +5,18 @@ set -eu
 # were last touched before this moment (see the release step at the end).
 container_started=$(date +%s)
 
+# Docker gives the container a short hostname. Sendmail waits a minute for
+# DNS on every invocation unless it can resolve that name to a qualified alias.
+if [ "${TYPO3_JOBS_SENDMAIL:-}" = 1 ]; then
+    mail_host=$(hostname)
+    case "$mail_host" in
+        *.*) ;;
+        *) if ! grep -Fq " $mail_host.internal $mail_host" /etc/hosts; then
+               printf '127.0.0.1 %s.internal %s\n' "$mail_host" "$mail_host" >> /etc/hosts
+           fi ;;
+    esac
+fi
+
 # Opt-in custody validation must fail before startup writes or migrations.
 # Run as Apache's user so a root-readable but runtime-unreadable file fails.
 if [ -n "${TYPO3_VAULT_MASTER_KEY_FILE:-}" ]; then

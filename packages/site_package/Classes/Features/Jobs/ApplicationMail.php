@@ -8,6 +8,8 @@ use ITX\Jobapplications\Event\BeforeApplicationPersisted;
 use ITX\Jobapplications\Event\BeforeApplicationProcessedEvent;
 use Symfony\Component\Mailer\Event\MessageEvent;
 use Symfony\Component\Mailer\Transport\Smtp\EsmtpTransport;
+use Symfony\Component\Process\Exception\ProcessTimedOutException;
+use Symfony\Component\Process\Process;
 use TYPO3\CMS\Core\Attribute\AsEventListener;
 use TYPO3\CMS\Core\Http\Response;
 use TYPO3\CMS\Core\Mail\FluidEmail;
@@ -16,7 +18,7 @@ use TYPO3\CMS\Frontend\Event\ModifyPageLinkConfigurationEvent;
 
 /**
  * The lab captures mail from unrelated forms in mbox. Only the two messages
- * from a validated application may use the dedicated production SMTP account.
+ * from a validated application may use Sendmail or the dedicated SMTP account.
  * DDEV continues to deliver through Mailpit.
  */
 final class ApplicationMail
@@ -72,6 +74,24 @@ final class ApplicationMail
         $password = is_readable(self::PASSWORD_FILE) ? trim((string)file_get_contents(self::PASSWORD_FILE)) : '';
         $server = (string)getenv('TYPO3_MAIL_SMTP_SERVER');
         $username = (string)getenv('TYPO3_MAIL_SMTP_USERNAME');
+        if ($password === '' && getenv('TYPO3_JOBS_SENDMAIL') === '1') {
+            $recipient = $recipients[0]->getEncodedAddress();
+            // The submission program can return zero when it only queued a
+            // message. These containers have no queue runner. Require a remote
+            // acceptance and keep the SMTP transcript out of application logs.
+            $process = new Process([
+                '/usr/sbin/sendmail', '-Ac', '-odi', '-ep', '-oi', '-N', 'NEVER', '-v',
+                '-f', $event->getEnvelope()->getSender()->getEncodedAddress(), '--', $recipient,
+            ], input: str_replace("\r\n", "\n", $mail->toString()), timeout: 45);
+            try {
+                if ($process->run() !== 0 || !str_contains($process->getOutput(), $recipient . '... Sent')) {
+                    $this->deliveryUnavailable = true;
+                }
+            } catch (ProcessTimedOutException) {
+                $this->deliveryUnavailable = true;
+            }
+            return;
+        }
         if ($password === '' || $username === '' || !preg_match('/^([a-z0-9.-]+):([0-9]+)$/iD', $server, $parts)) {
             $this->deliveryUnavailable = true;
             return;
