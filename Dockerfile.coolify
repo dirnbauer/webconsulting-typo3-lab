@@ -117,13 +117,23 @@ RUN --mount=type=ssh \
     fi \
     && export COMPOSER_AUTH="{\"http-basic\":{\"in2code.repo.packagist.com\":{\"username\":\"token\",\"password\":\"${in2code_token}\"}}}" \
     && unset in2code_token IN2CODE_PACKAGIST_TOKEN \
+    && if [ -d /kaniko/build-secrets ]; then \
+        for package in news femanager powermail; do \
+            curl -fsS --retry 3 --header @/kaniko/build-secrets/registry-header \
+                "https://gitlab.webconsulting.at/api/v4/projects/200/packages/generic/lab-typo3-integrations/2026.12.21/${package}.zip" \
+                -o "${secret_dir}/${package}.zip" || exit 1; \
+        done; \
+        php Build/Scripts/production-integrations.php "${secret_dir}" \
+        && export COMPOSER=.lab-build.json; \
+    fi \
     && composer install \
         --no-dev \
         --no-interaction \
         --no-progress \
         --optimize-autoloader \
         --prefer-dist \
-    && unset COMPOSER_AUTH \
+    && unset COMPOSER_AUTH COMPOSER \
+    && rm -f .lab-build.json .lab-build.lock \
     && npm ci --ignore-scripts \
     && npm run build \
     && php Build/Scripts/make-starter-package.php --output=public/starter/typo3-lab-starter.zip \

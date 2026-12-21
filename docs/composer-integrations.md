@@ -1,8 +1,20 @@
 # Composer integrations
 
-The lab installs the upstream packages as distributed. It has no Composer
-patch plugin, patch payloads or secondary lock file. The dependency check in
-public CI runs before the licensed dependencies are removed from the runner.
+The public lock and starter use the upstream releases. The GitLab web image
+installs private Lab builds of News 14.1.4, Femanager 14.1.1 and Powermail 14.3.0
+for TYPO3 14.3. They match the DDEV development links and cover FlexForms,
+extension configuration, validation and request handling. Public CI checks
+the upstream lock before removing the licensed dependencies.
+
+The web job reads the three ZIPs from the private GitLab generic package
+`lab-typo3-integrations` version `2026.12.21` with its short-lived job token.
+`Build/Scripts/production-integrations.php` checks each upstream revision,
+archive checksum and package name before generating a temporary Composer
+profile for the image build. It never changes the public lock. A change to
+any base revision stops the build until the corresponding pin is reviewed.
+Remove the distribution override when the upstream release contains the fix.
+Keep the archives and their sources out of public branches. Local Docker
+builds outside GitLab use the upstream releases.
 
 ## Deployment and existing development installs
 

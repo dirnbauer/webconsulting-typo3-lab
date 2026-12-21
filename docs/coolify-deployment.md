@@ -41,9 +41,9 @@ on the server, preserving that update during future deployments.
 Since 2026-11-20, Powermail 14 and Powermail Conditions 14 come from in2code's
 Early Access Packagist for TYPO3 14 (`https://in2code.repo.packagist.com/webconsulting/`,
 repository `in2code` in `composer.json`, restricted to Powermail, Conditions
-and Femanager, HTTP basic auth with user `token`). The lab uses the original
-archives. See [Composer integrations](composer-integrations.md) for the
-site-level changes and the first deployment after removing Composer Patches.
+and Femanager, HTTP basic auth with user `token`). The web image uses the checksum-pinned
+[private Lab distributions](composer-integrations.md) for Powermail,
+Femanager and News. Conditions still comes directly from in2code.
 
 The token (the bare token, never a JSON block) is in exactly two
 places (owner decision of 2026-11-21):

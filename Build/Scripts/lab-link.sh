@@ -41,12 +41,16 @@ webconsulting/webcon-easy-workspace webcon_easy_workspace
 webconsulting/webcon-templates webcon_templates
 webconsulting/skillspector skillspector
 webconsulting/webcon-jev webcon_jev
+webconsulting/webcon-newsletter webcon_newsletter
 webconsulting/agentation agentation
 webconsulting/docx-editor docx_editor
 webconsulting/image-workbench image_workbench
 webconsulting/workos-auth workos_auth
 webconsulting/typo3-x402-paywall x402_paywall
 hn/typo3-mcp-server mcp_server
+georgringer/news news
+in2code/femanager femanager
+in2code/powermail powermail
 studiomitte/friendlycaptcha friendlycaptcha
 studiomitte/solr-numbered-pagination solr_numbered_pagination
 '
