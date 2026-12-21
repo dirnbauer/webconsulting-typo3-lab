@@ -165,9 +165,15 @@ body[data-lab-level] #main-content:is(:has(.feature-video), :has(.hero--split), 
             & .feature-video__note { grid-column: 1 / -1; }
         }
     }
+    /* Keep the transcript close to its film. Give the boundary with the
+       next section equal space on both sides, including TYPO3 anchors. */
     & .lab-transcript {
-        padding-block: var(--d-spacing-3);
+        padding-block: var(--d-spacing-3) var(--lab-space);
         & > .desiderio-container { max-width: var(--lab-measure); }
+    }
+    & .lab-transcript + .desiderio-section.bg-background,
+    & .lab-transcript + a[id] + .desiderio-section.bg-background {
+        padding-block-start: var(--lab-space);
     }
 }
 

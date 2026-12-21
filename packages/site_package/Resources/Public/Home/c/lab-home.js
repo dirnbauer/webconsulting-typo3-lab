@@ -224,9 +224,16 @@
             reset.hidden = id === own;
         };
 
+        document.addEventListener('desiderio:preview-preset', event => {
+            if (current !== event.detail) paint(event.detail);
+        });
+
         const choose = (id, announce = true) => {
             if (id === current) return;
-            const run = () => paint(id);
+            const run = () => {
+                paint(id);
+                document.dispatchEvent(new CustomEvent('desiderio:choose-preset', { detail: id }));
+            };
             if (!reduceMotion.matches && typeof document.startViewTransition === 'function') {
                 document.startViewTransition(run);
             } else {
