@@ -1,7 +1,7 @@
 import { expect, test } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
 
-const portal = "/de/resources/forschungsportal/";
+const portal = "/de/resources/forschungsatlas/";
 
 test.beforeEach(async ({ page }) => {
   // Isolate automated runs from upstream availability, quota and changing titles.
@@ -211,6 +211,22 @@ test("Desiderio Solr suggestions, active filters, sort and page size", async ({ 
   await expect(panel.locator(".research-actions summary").first()).toContainText("Älteste zuerst");
 });
 
+test("Former atlas links retain their language, project and search term", async ({ request }) => {
+  for (const prefix of ["de/", "", "hu/", "zh/"]) {
+    const oldPath = "/" + prefix + "resources/forschungsportal";
+    for (const slash of ["", "/"]) {
+      const response = await request.get(oldPath + slash + "?r%5Bid%5D=10&r%5Bq%5D=Schulhof", { maxRedirects: 0 });
+      expect(response.status()).toBe(301);
+      const url = new URL(response.headers().location, response.url());
+      expect(url.origin).toBe(new URL(response.url()).origin);
+      expect(url.pathname).toBe("/" + prefix + "resources/forschungsatlas/");
+      expect(url.searchParams.has("cHash")).toBe(false);
+      expect(url.searchParams.get("r[id]")).toBe("10");
+      expect(url.searchParams.get("r[q]")).toBe("Schulhof");
+    }
+  }
+});
+
 test("Atlas topics and interface follow the site language while source texts keep theirs", async ({ page }) => {
   for (const [prefix, title, topic, count] of [
     ["de/", "Forschungsatlas", "Hitze in der Stadt", "300 Treffer"],
@@ -218,7 +234,7 @@ test("Atlas topics and interface follow the site language while source texts kee
     ["hu/", "Kutatási atlasz", "Városi hőség", "300 találat"],
     ["zh/", "科研图谱", "城市高温", "300 条结果"],
   ]) {
-    await page.goto("/" + prefix + "resources/forschungsportal/");
+    await page.goto("/" + prefix + "resources/forschungsatlas/");
     const panel = page.locator(".research");
     await expect(panel.locator(".research-kicker")).toHaveText(title);
     await expect(panel.locator("[data-slot=result-bar]")).toContainText(count);

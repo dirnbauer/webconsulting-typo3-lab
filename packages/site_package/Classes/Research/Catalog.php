@@ -11,7 +11,7 @@ final readonly class Catalog
     public const ENTRY = 'tx_sitepackage_research';
     public const TOPIC = self::ENTRY . 'topic';
     public const INSTITUTION = self::ENTRY . 'institution';
-    public const SLUG = '/resources/forschungsportal';
+    public const SLUG = '/resources/forschungsatlas';
     public const TYPES = ['project' => 'briefcase', 'paper' => 'book-open'];
 
     public function __construct(private ConnectionPool $pool) {}

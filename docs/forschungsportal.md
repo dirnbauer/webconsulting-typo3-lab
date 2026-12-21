@@ -1,8 +1,8 @@
 # Forschungsatlas im Desiderio-Lab
 
-Die deutsche Seite liegt unter [Labor und Ressourcen → Forschungsatlas](https://webconsulting-typo3-lab.ddev.site/de/resources/forschungsportal/). Sie verwendet den Content Block `sitepackage_research`. Das Lab-Beispiel ist für Suchmaschinen auf `noindex` gesetzt.
+Die deutsche Seite liegt unter [Labor und Ressourcen → Forschungsatlas](https://webconsulting-typo3-lab.ddev.site/de/resources/forschungsatlas/). Sie verwendet den Content Block `sitepackage_research`. Das Lab-Beispiel ist für Suchmaschinen auf `noindex` gesetzt.
 
-Der Forschungsatlas und die Anleitung sind auf Deutsch, Englisch, Ungarisch und Chinesisch verfügbar. Die bisherigen Pfade bleiben für bestehende Links erhalten. Die Oberfläche verwendet die TYPO3-Sprachdateien der Domain `site_package.research` mit ICU für Trefferzahlen und Seitenangaben.
+Der Forschungsatlas und die Anleitung sind auf Deutsch, Englisch, Ungarisch und Chinesisch verfügbar. Der Seed benennt bestehende Atlas-Seiten um. Die früheren Adressen leiten mit HTTP 301 auf die jeweilige Sprachfassung weiter. Suchfilter und Detail-IDs bleiben erhalten. Die Oberfläche verwendet die TYPO3-Sprachdateien der Domain `site_package.research` mit ICU für Trefferzahlen und Seitenangaben.
 
 ## Redaktion
 
@@ -64,7 +64,7 @@ ddev typo3 extension:setup -e site_package
 ddev typo3 sitepackage:research --seed
 ddev typo3 sitepackage:films:seed --film=research
 guide=$(ddev mysql -N -e "SELECT uid FROM pages WHERE pid=1068 AND slug='/features/forschungsdatenbank' AND sys_language_uid=0 AND deleted=0")
-atlas=$(ddev mysql -N -e "SELECT uid FROM pages WHERE slug='/resources/forschungsportal' AND sys_language_uid=0 AND deleted=0")
+atlas=$(ddev mysql -N -e "SELECT uid FROM pages WHERE slug='/resources/forschungsatlas' AND sys_language_uid=0 AND deleted=0")
 ddev typo3 sitepackage:content:translate --site=505 --pages="$atlas,$guide" --fail-on-missing
 ddev typo3 cache:flush -g pages
 ddev typo3 sitepackage:research --refresh-related
