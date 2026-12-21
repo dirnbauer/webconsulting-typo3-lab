@@ -48,6 +48,7 @@ export const topics = {
     'mistral-5-nano': ['Local models', 'cpu', 'Mistral 5 Nano'],
     addresses: ['Website tools', 'map-pinned', 'Address directory'],
     downloads: ['Website tools', 'file-lock', 'Protected downloads'],
+    scorm: ['Website tools', 'graduation-cap', 'LMS3 SCORM Player'],
     events: ['Website tools', 'calendar-days', 'Events and registration'],
     glossary: ['Website tools', 'book-a', 'Glossary'],
     jobs: ['Website tools', 'briefcase-business', 'Jobs and applications'],
@@ -102,8 +103,53 @@ export const topics = {
 
 // Credit the extension shown, even when the film title describes a task or our integration.
 const news = 'News by Georg Ringer';
+const blog = 'Blog by TYPO3 GmbH';
 const editor = 'Visual Editor by Matthis Vogel';
+const solr = 'EXT:solr by dkd Internet Service';
+const forms = 'Powermail by in2code';
+const chat = 'AI Chat by Lufox Digital';
+const mcp = 'Original MCP Server by Marco Pfeiffer';
+const blocks = 'Content Blocks by the\nTYPO3 Content Types Team';
+const upgrade = ['Introduction Package Team', 'Bootstrap Package by Benjamin Kott'];
 
 export const extensionCredits = {
+    addresses: ['tt_address by Friends of TYPO3', solr],
+    ai: [chat, mcp],
+    blog: ['Extension by TYPO3 GmbH'],
+    'context-edit-records': ['Extension by Georg Ringer'],
+    'developer-tools': ['t3-idea by Patrick Gaumond'],
+    downloads: ['Secure Downloads by Leuchtfeuer Digital Marketing'],
+    events: ['sf_event_mgt by Torben Hansen'],
+    features: [editor, solr, forms],
+    glossary: ['dpn_glossary by Daniel Dorndorf'],
+    home: [editor, blocks, 'StaticFileCache by Tim Lochmüller'],
+    'innesto-demo': [blocks],
+    jobs: ['jobapplications by it.x informationssysteme'],
+    'lab-overview': [editor, solr, forms, chat, mcp],
+    'local-models': ['nr-llm and AI Chat by Lufox Digital'],
+    'mcp-server': [mcp],
+    members: ['femanager by in2code'],
+    news: ['Extension by Georg Ringer'],
+    'nr-llm-manual': ['Extension by Lufox Digital GmbH'],
+    'nr-vault': ['Extension by Lufox Digital GmbH'],
+    powermail: [forms, 'Friendly Captcha plugin by Studio Mitte'],
+    'records-list': [news],
+    redaktion: [news],
+    scorm: ['Extension by Stefan Ramaker'],
+    'sg-apicore': ['Extension by Stefan Galinski'],
+    'skills-code-migration': ['Instagram extension by in2code'],
+    'skills-content-modelling': [blocks, news],
+    'skills-editor-experience': [editor],
+    'skills-proven-site-upgrade': upgrade,
+    'skills-search-seo-agents': [blog, news, solr],
+    'skills-security-operations': [solr],
+    'skills-upgrade-planning': upgrade,
+    solr: ['TYPO3 extension by\ndkd Internet Service GmbH'],
+    'technical-features': [blocks],
+    templates: [editor],
+    'tour-ai-draft': [chat],
+    'tour-winter-tree': [editor],
+    'typo3-v14-strategy': [mcp],
     'visual-editor-news': [editor, news],
+    'visual-editor': [editor],
 };

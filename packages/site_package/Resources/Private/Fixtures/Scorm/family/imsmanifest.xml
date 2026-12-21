@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<manifest identifier="LAB-FAMILY" version="1.0" xmlns="http://www.imsproject.org/xsd/imscp_rootv1p1p2" xmlns:adlcp="http://www.adlnet.org/xsd/adlcp_rootv1p2">
+  <metadata><schema>ADL SCORM</schema><schemaversion>1.2</schemaversion></metadata>
+  <organizations default="family"><organization identifier="family">
+    <title>Social Media in der Familie</title>
+    <item identifier="privacy" identifierref="course"><title>Teilen oder nicht?</title></item>
+  </organization></organizations>
+  <resources><resource identifier="course" type="webcontent" adlcp:scormtype="sco" href="index.html">
+    <file href="index.html"/><file href="course.js"/><file href="course.css"/>
+  </resource></resources>
+</manifest>

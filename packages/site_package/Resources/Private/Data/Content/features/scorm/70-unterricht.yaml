@@ -1,0 +1,35 @@
+key: scormunterricht
+parent: scorm
+slug: /features/scorm/unterricht
+title: &name
+  en: "Real or out of context?"
+  de: "Echt oder aus dem Kontext?"
+  zh: "真实还是断章取义？"
+  hu: "Valódi vagy kiragadott?"
+nav_title: *name
+description: &intro
+  en: "Investigate a supposed school closure with your class and leave with a 15-minute lesson plan on source checking."
+  de: "Prüfen Sie mit der Klasse eine angebliche Schulschließung. Am Ende steht ein Unterrichtsplan für 15 Minuten Quellenarbeit bereit."
+  zh: "带领学生核实学校停课的传闻，获得一份 15 分钟的信息来源核查教案。"
+  hu: "Járjon utána az állítólagos iskolabezárásnak az osztállyal. A végén 15 perces óratervet kap a források ellenőrzéséhez."
+blocks:
+  - id: intro
+    type: hero
+    eyebrow:
+      en: "Teachers in grades 6–8 · 10–12 minutes"
+      de: "Lehrkräfte der 6. bis 8. Schulstufe · 10–12 Minuten"
+      zh: "六至八年级教师 · 10–12 分钟"
+      hu: "6–8. évfolyamon tanító pedagógusok · 10–12 perc"
+    header: *name
+    text: *intro
+  - id: course
+    type: plugin
+    ctype: lms3scormplayer_scormplayeriframe
+    scorm:
+      name: 'Echt oder aus dem Kontext?'
+      file: unterricht-v1.zip
+    flexform:
+      sDEF:
+        settings.runtimemode: all
+        settings.frameHeight: 720
+        settings.link: 't3://page?uid=@page:scorm#medien'

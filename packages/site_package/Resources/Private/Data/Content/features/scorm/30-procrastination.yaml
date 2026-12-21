@@ -1,0 +1,27 @@
+key: scormresume
+parent: scorm
+slug: /features/scorm/procrastination
+title: &name Procrastination 101
+nav_title: *name
+description: &intro
+  en: "On step three, tick a few boxes. Choose Save and exit, then reopen this page to check your bookmark. Use invented details only."
+  de: "Kreuzen Sie in Schritt drei etwas an. Wählen Sie „Save and exit“ und öffnen Sie die Seite erneut. Verwenden Sie nur erfundene Angaben."
+  zh: "在第三步勾选几项，选择“Save and exit”，再打开本页看看书签。请只填写虚构信息。"
+  hu: "A harmadik lépésben jelöljön be néhány négyzetet. Kattintson a „Save and exit” gombra, majd nyissa meg újra az oldalt. Csak kitalált adatokat használjon."
+blocks:
+  - id: intro
+    type: hero
+    eyebrow: 'English · SCORM 1.2'
+    header: *name
+    text: *intro
+  - id: course
+    type: plugin
+    ctype: lms3scormplayer_scormplayeriframe
+    scorm:
+      name: 'Procrastination 101'
+      file: procrastination-resume-test-scorm12.zip
+    flexform:
+      sDEF:
+        settings.runtimemode: all
+        settings.frameHeight: 680
+        settings.link: 't3://page?uid=@page:scorm#courses'

@@ -1,0 +1,27 @@
+key: scormsnacks
+parent: scorm
+slug: /features/scorm/snack-safety
+title: &name Snack Safety
+nav_title: *name
+description: &intro
+  en: "Study the snack rules in this office parody. Take the quiz and see whether you reach the pass mark of 70 percent."
+  de: "Lernen Sie die Snackregeln dieser Büroparodie kennen. Schaffen Sie im Quiz die nötigen 70 Prozent?"
+  zh: "了解这场办公室模拟培训中的零食规则，看看测验能否达到 70 分。"
+  hu: "Ismerje meg az irodai paródia nassolási szabályait. Sikerül elérnie a kvízben a 70 százalékot?"
+blocks:
+  - id: intro
+    type: hero
+    eyebrow: 'English · SCORM 2004'
+    header: *name
+    text: *intro
+  - id: course
+    type: plugin
+    ctype: lms3scormplayer_scormplayeriframe
+    scorm:
+      name: 'Mandatory Annual Snack Safety Training'
+      file: snack-safety-scorm2004.zip
+    flexform:
+      sDEF:
+        settings.runtimemode: all
+        settings.frameHeight: 680
+        settings.link: 't3://page?uid=@page:scorm#courses'

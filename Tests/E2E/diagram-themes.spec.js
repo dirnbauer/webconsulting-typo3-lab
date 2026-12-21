@@ -72,7 +72,7 @@ for (const [url, names] of Object.entries(diagrams)) {
   });
 }
 
-for (const url of ["/ai/typewright-connector/", "/resources/hosting-with-coolify/", ...["a2a", "a2ui", "ag-ui", "ap2", "ucp"].map(id => "/agent-nexus/" + id + "/")]) {
+for (const url of ["/ai/typewright-connector/", "/features/scorm/", "/resources/hosting-with-coolify/", ...["a2a", "a2ui", "ag-ui", "ap2", "ucp"].map(id => "/agent-nexus/" + id + "/")]) {
   test(`interactive diagram follows the page on ${url}`, async ({ page }) => {
     await page.goto(url, { waitUntil: "domcontentloaded" });
     const frame = page.locator("[data-anx-diagram-frame]").first();
