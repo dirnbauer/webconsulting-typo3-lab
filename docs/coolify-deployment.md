@@ -634,6 +634,9 @@ encrypted values in the imported database remain readable.
 
 ## Solr indexing
 
+Before cutover, the candidate renders a Desiderio search in all four languages
+serially. Check the per-language timings in the rollout service journal.
+
 Run on the production host as root, outside the serving container. The lab
 controller, backups and indexing share a non-blocking lock. Retry after the
 current operation finishes. Use a persistent terminal session for long rebuilds.

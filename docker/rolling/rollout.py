@@ -98,13 +98,22 @@ def launch(source, sha, name, role, image):
     return cid
 
 
-def probe(name, paths=PATHS):
+def probe(name, paths=PATHS, timeout=20):
     for path in paths:
-        body = docker('exec', name, 'curl', '-fsS', '--max-time', '20', '-H', 'DNT: 1',
+        body = docker('exec', name, 'curl', '-fsS', '--max-time', str(timeout), '-H', 'DNT: 1',
                       '-H', 'Host: ' + HOST, '-H', 'X-Forwarded-Proto: https',
                       '-w', '\n%{http_code}', 'http://127.0.0.1' + path)
         require(body.endswith('\n200') and '<main' in body and '</html>' in body and 'Desiderio' in body,
                 'Invalid TYPO3 response on ' + path)
+
+
+def warm_search(name):
+    # Rendering the first result list per locale can take longer than the
+    # edge timeout. Do this serially, before the candidate serves visitors.
+    for path in ('/search/', '/de/suche/', '/zh/search/', '/hu/kereses/'):
+        start = time.monotonic()
+        probe(name, [path + '?tx_solr%5Bq%5D=Desiderio'], timeout=45)
+        print(f'Warmed {path} in {time.monotonic() - start:.2f}s', flush=True)
 
 
 def ready(name, role):
@@ -117,6 +126,7 @@ def ready(name, role):
                 changes = docker('exec', '-i', '-u', 'www-data', name, 'php', '-d', 'memory_limit=1536M',
                                  '/dev/stdin', data=(HERE / 'schema.php').read_bytes())
                 require(changes == '[]', 'Schema changes require a separate backwards-compatible migration')
+                warm_search(name)
                 return
         elif docker('exec', name, 'sh', '-c', 'if test -f /run/lab-worker-ready; then echo ready; fi') == 'ready':
             return

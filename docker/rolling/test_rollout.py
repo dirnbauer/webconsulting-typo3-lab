@@ -25,6 +25,16 @@ class ReleaseTest(unittest.TestCase):
             self.assertEqual(4, top.call_count)
             top.assert_called_with('top', 'worker', '-eo', 'pid,args')
 
+    def test_warm_localised_result_pages_on_candidate_only(self):
+        with patch.object(r, 'docker', return_value='<main>Desiderio</main></html>\n200') as docker, \
+                patch('builtins.print'):
+            r.warm_search('candidate')
+        self.assertEqual(4, docker.call_count)
+        for call, path in zip(docker.call_args_list, ['/search/', '/de/suche/', '/zh/search/', '/hu/kereses/']):
+            self.assertEqual(('exec', 'candidate', 'curl'), call.args[:3])
+            self.assertEqual('http://127.0.0.1' + path + '?tx_solr%5Bq%5D=Desiderio', call.args[-1])
+            self.assertIn('DNT: 1', call.args)
+
     def test_strict_release(self):
         self.assertEqual('b'*40, r.target(self.old['release']))
         for value in ('latest', '0-' + 'b'*40, '1-main', '1-' + 'b'*40 + '\n', '2-../a', '2-' + 'f'*41):
