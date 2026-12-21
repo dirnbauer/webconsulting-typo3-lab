@@ -83,7 +83,7 @@ try {
       document.documentElement.dataset.theme = 'light';
       document.body.replaceChildren(element);
       const { width, height } = element.viewBox.baseVal;
-      element.style.cssText = `width: 960px; height: ${960 * height / width}px; transform: none; background: white`;
+      element.style.cssText = `width: 960px; height: ${960 * height / width}px; transform: none; background: var(--bg)`;
       // The page carries the heading, so crop the space the viewer keeps for its title.
       const frame = element.getBoundingClientRect();
       const boxes = [...element.querySelectorAll('rect, text, path')]
@@ -98,12 +98,16 @@ try {
         height: Math.max(...boxes.map(box => box.bottom)) + 16 - y,
       };
     });
-    await page.screenshot({
-      animations: 'disabled',
-      fullPage: true,
-      clip,
-      path: fileURLToPath(new URL(`../../../Resources/Public/Images/DeveloperTools/shadcn-${variant}.png`, import.meta.url)),
-    });
+    for (const mode of ['light', 'dark']) {
+      await page.evaluate(theme => { document.documentElement.dataset.theme = theme; }, mode);
+      const suffix = mode === 'dark' ? '-dark' : '';
+      await page.screenshot({
+        animations: 'disabled',
+        fullPage: true,
+        clip,
+        path: fileURLToPath(new URL(`../../../Resources/Public/Images/DeveloperTools/shadcn-${variant}${suffix}.png`, import.meta.url)),
+      });
+    }
   }
 } finally {
   await browser.close();

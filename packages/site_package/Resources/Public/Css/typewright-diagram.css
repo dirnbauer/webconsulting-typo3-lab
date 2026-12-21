@@ -4,6 +4,10 @@
     margin: 0 auto;
 }
 
+.typewright-diagram--scorm {
+    max-inline-size: 60rem;
+}
+
 .typewright-diagram h2 {
     margin: 0;
     font-size: clamp(1.125rem, 2vw, 1.5rem);
@@ -12,6 +16,7 @@
 
 .typewright-diagram-scroll {
     overflow-x: auto;
+    overscroll-behavior-inline: contain;
 }
 
 .typewright-diagram iframe {
@@ -19,7 +24,7 @@
     inline-size: 100%;
     min-inline-size: 60rem;
     block-size: 36rem;
-    border: 1px solid var(--border, currentColor);
+    border: 0;
 }
 
 .typewright-diagram--review iframe,
@@ -29,7 +34,12 @@
 }
 
 .typewright-diagram figcaption {
-    margin-block-end: 0.75rem;
+    margin-block-end: var(--d-spacing-4);
+}
+
+.typewright-diagram figcaption p {
+    margin: var(--d-spacing-1) 0 0;
+    color: var(--muted-foreground);
 }
 
 .typewright-diagram-heading {
@@ -38,9 +48,4 @@
     justify-content: space-between;
     align-items: baseline;
     gap: 0.5rem 1rem;
-}
-
-.typewright-diagram figcaption a {
-    text-decoration: underline;
-    text-underline-offset: 0.2em;
 }

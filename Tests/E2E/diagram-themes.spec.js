@@ -72,7 +72,35 @@ for (const [url, names] of Object.entries(diagrams)) {
   });
 }
 
-for (const url of ["/ai/typewright-connector/", "/features/scorm/", "/resources/hosting-with-coolify/", ...["a2a", "a2ui", "ag-ui", "ap2", "ucp"].map(id => "/agent-nexus/" + id + "/")]) {
+test("architecture diagrams and their lightboxes follow the site theme", async ({ page }) => {
+  await page.goto("/shadcn-architecture/", { waitUntil: "domcontentloaded" });
+  for (const mode of ["dark", "light"]) {
+    await selectTheme(page, mode);
+    for (const name of ["registry", "rendering", "integration"]) {
+      const image = page.locator(`main img[src*="shadcn-${name}"]`).first();
+      await image.scrollIntoViewIfNeeded();
+      if (mode === "dark") {
+        await expect(image).not.toHaveAttribute("srcset");
+        await expect(image).toHaveAttribute("src", /-dark-.*\.png$/);
+      } else {
+        await expect(image).toHaveAttribute("srcset", /_processed_/);
+      }
+      await image.click();
+      const enlarged = page.locator(".d-lightbox-dialog__img");
+      await expect(enlarged).toBeVisible();
+      await expect(enlarged).toHaveAttribute("src", mode === "dark" ? /-dark-.*\.png$/ : /_processed_/);
+      await expect.poll(() => enlarged.evaluate(img => img.complete && img.naturalWidth > 0)).toBe(true);
+      await page.keyboard.press("Escape");
+    }
+  }
+});
+
+for (const url of [
+  "/ai/typewright-connector/", "/features/scorm/", "/resources/hosting-with-coolify/",
+  "/resources/ai-predictions-2027/",
+  ...["", "/de", "/zh", "/hu"].map(prefix => prefix + "/resources/typo3-14-in-practice/"),
+  ...["a2a", "a2ui", "ag-ui", "ap2", "ucp"].map(id => "/agent-nexus/" + id + "/"),
+]) {
   test(`interactive diagram follows the page on ${url}`, async ({ page }) => {
     await page.goto(url, { waitUntil: "domcontentloaded" });
     const frame = page.locator("[data-anx-diagram-frame]").first();
@@ -90,6 +118,26 @@ for (const url of ["/ai/typewright-connector/", "/features/scorm/", "/resources/
       await expect(frame.contentFrame().locator("html")).toHaveCSS(
         "--arrow-emphasis", mode === "light" ? "#145e74" : "#74d4ef"
       );
+      if (await frame.evaluate(el => el.closest("figure").matches('[class*="typewright-diagram--"]'))) {
+        const svg = frame.contentFrame().locator("svg[data-layout-contract]");
+        const margins = await svg.evaluate(el => {
+          const viewport = el.getBoundingClientRect();
+          const contents = Array.from(el.querySelectorAll(".c-lane, [data-edge-from]"), item => item.getBoundingClientRect());
+          return [
+            Math.min(...contents.map(rect => rect.top)) - viewport.top,
+            viewport.bottom - Math.max(...contents.map(rect => rect.bottom)),
+          ];
+        });
+        expect(margins[0]).toBeGreaterThan(0);
+        expect(margins[0]).toBeCloseTo(margins[1], 0);
+      }
+      if (url.includes("typo3-14-in-practice")) {
+        const svg = frame.contentFrame().locator("svg[data-layout-contract]");
+        await expect(svg.locator(".a-emphasis").first()).toHaveCSS(
+          "stroke", mode === "light" ? "rgb(20, 94, 116)" : "rgb(116, 212, 239)"
+        );
+        await expect(svg.locator('[data-node-id="compare"]')).toBeVisible();
+      }
     }
   });
 }

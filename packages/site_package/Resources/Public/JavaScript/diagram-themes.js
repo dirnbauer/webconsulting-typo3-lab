@@ -1,36 +1,55 @@
-// The original SVG remains the fallback without JavaScript. Only switch
-// recognised Lab diagrams, never arbitrary FAL images or responsive photos.
+import registry from "../Images/DeveloperTools/shadcn-registry-dark.png";
+import rendering from "../Images/DeveloperTools/shadcn-rendering-dark.png";
+import integration from "../Images/DeveloperTools/shadcn-integration-dark.png";
+
+const architecture = { registry, rendering, integration };
+
+// Keep TYPO3's responsive images and full-size lightbox URLs as the fallback.
 export function syncDiagrams(variants) {
   const root = document.documentElement;
-  const diagrams = [];
-  for (const img of document.querySelectorAll('main img[src*=".svg"]')) {
+  const diagrams = new Set();
+  for (const img of document.querySelectorAll('main img[src*=".svg"], main img[src*="shadcn-"]')) {
     const { origin, pathname } = new URL(img.src);
-    if (origin !== location.origin || !Object.hasOwn(variants, pathname) || img.srcset) continue;
+    if (origin !== location.origin) continue;
     const trigger = img.closest("[data-d-lightbox]");
-    const original = img.src;
-    const item = { img, trigger, pathname };
+    const original = { src: img.getAttribute("src"), srcset: img.srcset, full: trigger?.dataset.dLightboxSrc };
+    let sources;
+    if (Object.hasOwn(variants, pathname) && !img.srcset) {
+      const base = "/_assets/vite/diagrams/" + variants[pathname] + "/";
+      sources = { light: { src: base + "light" + pathname }, dark: { src: base + "dark" + pathname } };
+    } else {
+      // FAL turns the three Archify PNGs into csm_<name>_<hash>.webp.
+      const match = pathname.match(/^\/fileadmin\/(?:_processed_\/.+\/csm_|user_upload\/developer-tools\/)shadcn-(registry|rendering|integration)(?:_[a-f0-9]+)?\.(?:png|webp|avif)$/);
+      if (!match) continue;
+      sources = { light: original, dark: { src: architecture[match[1]] } };
+    }
+
+    function show({ src, srcset = "", full = src }) {
+      if (img.getAttribute("src") === src && img.srcset === srcset) return;
+      const enlarged = document.querySelector("dialog[open] .d-lightbox-dialog__img");
+      if (trigger && enlarged?.src === new URL(trigger.dataset.dLightboxSrc, location.href).href) {
+        enlarged.src = full;
+      }
+      if (srcset) img.srcset = srcset;
+      else img.removeAttribute("srcset");
+      img.src = src;
+      if (trigger) trigger.dataset.dLightboxSrc = full;
+    }
+
+    const update = mode => show(sources[mode]);
     // A cached page may still refer to assets from the previous release.
     img.addEventListener("error", () => {
-      if (img.src === original) return;
-      diagrams.splice(diagrams.indexOf(item), 1);
-      img.src = original;
-      if (trigger) trigger.dataset.dLightboxSrc = original;
+      diagrams.delete(update);
+      show(original);
     }, { once: true });
-    diagrams.push(item);
+    diagrams.add(update);
   }
-  if (!diagrams.length) return;
+  if (!diagrams.size) return;
 
-  function update() {
+  function updateAll() {
     const mode = root.classList.contains("dark") ? "dark" : "light";
-    const enlarged = document.querySelector("dialog[open] .d-lightbox-dialog__img");
-    for (const { img, trigger, pathname } of diagrams) {
-      const src = "/_assets/vite/diagrams/" + variants[pathname] + "/" + mode + pathname;
-      if (img.getAttribute("src") === src) continue;
-      if (enlarged?.src === img.src) enlarged.src = src;
-      img.src = src;
-      if (trigger) trigger.dataset.dLightboxSrc = src;
-    }
+    for (const update of diagrams) update(mode);
   }
-  update();
-  new MutationObserver(update).observe(root, { attributes: true, attributeFilter: ["class"] });
+  updateAll();
+  new MutationObserver(updateAll).observe(root, { attributes: true, attributeFilter: ["class"] });
 }

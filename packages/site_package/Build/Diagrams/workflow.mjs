@@ -7,6 +7,20 @@ import { webconsultingTheme } from '../../../agent_nexus/Build/render-diagrams.m
 const here = fileURLToPath(new URL('.', import.meta.url));
 const output = join(here, '../../Resources/Public/Diagrams');
 
+// Embedded workflows have their title outside the frame and no legend.
+// Include return paths below the lanes when trimming the reserved space.
+function fitEmbeddedWorkflow() {
+  const svg = document.querySelector('html[data-embed="true"] svg[data-layout-contract]');
+  if (!svg) return;
+  const boxes = Array.from(svg.querySelectorAll('.c-lane, [data-node-id], [data-edge-from]'), el => el.getBBox());
+  if (!boxes.length) return;
+  const top = Math.min(...boxes.map(box => box.y));
+  const bottom = Math.max(...boxes.map(box => box.y + box.height));
+  const padding = 16;
+  svg.viewBox.baseVal.y = top - padding;
+  svg.viewBox.baseVal.height = bottom - top + 2 * padding;
+}
+
 // Share the pinned CLI and translated viewer controls with the upgrade workflow.
 export function buildWorkflow(variant, describe, { directory = output, languages = ['en', 'de', 'zh', 'hu'] } = {}) {
   const [version, cli] = execFileSync('python3', [
@@ -47,6 +61,7 @@ export function buildWorkflow(variant, describe, { directory = output, languages
     }
     html[data-preset="classic"][data-theme="dark"] { color-scheme: dark; }
   </style></head>`)
+      .replace('</body>', `<script>(${fitEmbeddedWorkflow})();</script>\n</body>`)
       .replace('data-layout-contract="readable-v2" role="img"', 'data-layout-contract="readable-v2" role="group"');
     if (!html.includes('data-layout-contract="readable-v2" role="group"')) throw new Error('Unexpected workflow SVG');
     writeFileSync(join(directory, name), html.replace(/[ \t]+$/gm, ''));

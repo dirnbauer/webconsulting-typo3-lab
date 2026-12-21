@@ -16504,5 +16504,16 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       }
     });
   </script>
+<script>(function fitEmbeddedWorkflow() {
+  const svg = document.querySelector('html[data-embed="true"] svg[data-layout-contract]');
+  if (!svg) return;
+  const boxes = Array.from(svg.querySelectorAll('.c-lane, [data-node-id], [data-edge-from]'), el => el.getBBox());
+  if (!boxes.length) return;
+  const top = Math.min(...boxes.map(box => box.y));
+  const bottom = Math.max(...boxes.map(box => box.y + box.height));
+  const padding = 16;
+  svg.viewBox.baseVal.y = top - padding;
+  svg.viewBox.baseVal.height = bottom - top + 2 * padding;
+})();</script>
 </body>
 </html>
