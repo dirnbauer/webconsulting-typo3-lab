@@ -118,10 +118,13 @@ test('each film and walkthrough has its own cover in the orientation of its vide
 
 test('the homepage tour keeps its demo links in every translation', () => {
     const { description } = json(join(library, 'home/film.json'));
-    const destinations = Array.from(description.matchAll(/href="{{page:features\/([^}]+)}}"/g), match => match[1]);
+    const destinations = Array.from(description.matchAll(/href="{{page:([^}]+)}}"/g), match => match[1]);
     assert.deepEqual(destinations, [
-        'addresses/search', 'events/calendar', 'jobs/list', 'glossary/terms',
-        'members/register', 'login', 'downloads', 'newsletter',
+        'features/addresses/search', 'features/events/calendar',
+        'features/jobs/list', 'features/glossary/terms',
+        'features/members/register', 'features/login', 'features/downloads',
+        'features/scorm', 'resources/forschungsatlas', 'features/newsletter',
+        'features', 'features/desiderio',
     ]);
     const normalize = text => text.replace(/{{page:[^}]+}}|t3:\/\/[^"]+/g, 't3://');
     const targets = text => text.match(/t3:\/\/page\?uid=\d+/g)?.sort();
