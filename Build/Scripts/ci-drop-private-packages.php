@@ -9,12 +9,10 @@ declare(strict_types=1);
  *
  * It changes, in the checkout it runs in:
  * - composer.json: the private packages leave "require"/"require-dev", their
- *   repositories and extra.patches entries go;
+ *   repositories go.
  * - composer.lock: the packages, their stability flags and aliases go,
  *   and "content-hash" is recomputed exactly as Composer does
  *   (Composer\Package\Locker::getContentHash());
- * - patches.lock.json: their blocks go and "_hash" is recomputed exactly as
- *   cweagans/composer-patches 2 does (cweagans\Composer\Locker::getCollectionHash()).
  *
  * It refuses to run outside GitHub Actions unless --force is given, and it
  * fails when a retained package requires a dropped package, or when
@@ -22,7 +20,7 @@ declare(strict_types=1);
  * private repository must be decided on, not silently kept or dropped).
  *
  * Never run it on a developer checkout (it rewrites the lock) and never in the
- * Docker build: the image must carry Powermail, its patches and Studio.
+ * Docker build: the image must carry Powermail and Studio.
  * .dockerignore keeps this file out of the build context.
  *
  * Usage: php Build/Scripts/ci-drop-private-packages.php [--force] [--root=<dir>]
@@ -76,25 +74,9 @@ final class CiDropPrivatePackages
     }
 
     /**
-     * cweagans\Composer\Locker::getCollectionHash(): the sha256 of the lock
-     * data without "_hash", decoded as arrays, key-sorted, encoded with flags 0.
+     * @return array{composerJson: string, composerLock: string, messages: list<string>}
      */
-    public static function patchesLockHash(string $patchesLockJson): string
-    {
-        $data = json_decode($patchesLockJson, true, 512, \JSON_THROW_ON_ERROR);
-        if (!is_array($data)) {
-            throw new \RuntimeException('patches.lock.json is not a JSON object.', 1790200002);
-        }
-        unset($data['_hash']);
-        ksort($data);
-
-        return hash('sha256', (string)json_encode($data, 0));
-    }
-
-    /**
-     * @return array{composerJson: string, composerLock: string, patchesLock: ?string, messages: list<string>}
-     */
-    public static function drop(string $composerJson, string $composerLock, ?string $patchesLock): array
+    public static function drop(string $composerJson, string $composerLock): array
     {
         $messages = [];
         $private = self::PRIVATE_PACKAGES;
@@ -142,7 +124,7 @@ final class CiDropPrivatePackages
             $json->repositories = $isList ? array_values($kept) : (object)$kept;
         }
 
-        // 2. Root requirements and patches.
+        // 2. Root requirements.
         foreach (['require', 'require-dev'] as $section) {
             if (!isset($json->{$section}) || !$json->{$section} instanceof \stdClass) {
                 continue;
@@ -154,15 +136,6 @@ final class CiDropPrivatePackages
                 }
             }
         }
-        if (isset($json->extra->patches) && $json->extra->patches instanceof \stdClass) {
-            foreach ($private as $name) {
-                if (property_exists($json->extra->patches, $name)) {
-                    unset($json->extra->patches->{$name});
-                    $messages[] = sprintf('composer.json: removed the patches for %s', $name);
-                }
-            }
-        }
-
         // 3. The lock: refuse when anything else still needs them.
         $dependents = [];
         $removed = [];
@@ -224,30 +197,9 @@ final class CiDropPrivatePackages
         $lock->{'content-hash'} = self::composerContentHash($newComposerJson);
         $newComposerLock = self::encode($lock, '    ');
 
-        // 4. patches.lock.json (cweagans/composer-patches 2).
-        $newPatchesLock = null;
-        if ($patchesLock !== null) {
-            $patches = json_decode($patchesLock, false, 512, \JSON_THROW_ON_ERROR);
-            if (!$patches instanceof \stdClass) {
-                throw new \RuntimeException('patches.lock.json is not a JSON object.', 1790200007);
-            }
-            if (isset($patches->patches) && $patches->patches instanceof \stdClass) {
-                foreach ($private as $name) {
-                    if (property_exists($patches->patches, $name)) {
-                        unset($patches->patches->{$name});
-                        $messages[] = sprintf('patches.lock.json: removed the patches for %s', $name);
-                    }
-                }
-            }
-            $patches->_hash = '';
-            $patches->_hash = self::patchesLockHash(self::encode($patches, '    '));
-            $newPatchesLock = self::encode($patches, '    ');
-        }
-
         return [
             'composerJson' => $newComposerJson,
             'composerLock' => $newComposerLock,
-            'patchesLock' => $newPatchesLock,
             'messages' => $messages,
         ];
     }
@@ -292,7 +244,7 @@ final class CiDropPrivatePackages
             }
         }
         if (!$force && !self::isCi($environment)) {
-            fwrite(\STDERR, "Refusing to run: this rewrites composer.json, composer.lock and patches.lock.json without the private packages.\n"
+            fwrite(\STDERR, "Refusing to run: this rewrites composer.json and composer.lock without the private packages.\n"
                 . "It is meant for the throw-away GitHub Actions checkout only (CI=true, GITHUB_ACTIONS=true).\n"
                 . "Pass --force only on a scratch copy you will delete.\n");
 
@@ -316,7 +268,6 @@ final class CiDropPrivatePackages
             $result = self::drop(
                 (string)$read('composer.json', true),
                 (string)$read('composer.lock', true),
-                $read('patches.lock.json', false),
             );
         } catch (\Throwable $exception) {
             fwrite(\STDERR, '::error::' . $exception->getMessage() . "\n");
@@ -326,9 +277,6 @@ final class CiDropPrivatePackages
 
         file_put_contents($root . '/composer.json', $result['composerJson']);
         file_put_contents($root . '/composer.lock', $result['composerLock']);
-        if ($result['patchesLock'] !== null) {
-            file_put_contents($root . '/patches.lock.json', $result['patchesLock']);
-        }
         foreach ($result['messages'] === [] ? ['Nothing to drop: the private packages are not in this checkout.'] : $result['messages'] as $message) {
             fwrite(\STDOUT, $message . "\n");
         }

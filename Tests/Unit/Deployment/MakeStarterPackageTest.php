@@ -29,7 +29,7 @@ final class MakeStarterPackageTest extends TestCase
         $output = sys_get_temp_dir() . '/typo3-lab-starter-test-' . bin2hex(random_bytes(6)) . '.zip';
         try {
             $count = StarterPackageBuilder::writeZip(self::root(), $output);
-            self::assertGreaterThanOrEqual(8, $count);
+            self::assertSame(7, $count);
             self::assertFileExists($output);
 
             $zip = new \ZipArchive();
@@ -45,7 +45,6 @@ final class MakeStarterPackageTest extends TestCase
                 foreach ([
                     'typo3-lab-starter/composer.json',
                     'typo3-lab-starter/composer.lock',
-                    'typo3-lab-starter/patches.lock.json',
                     'typo3-lab-starter/package.json',
                     'typo3-lab-starter/vite.config.js',
                     'typo3-lab-starter/.ddev/config.yaml',
@@ -67,7 +66,6 @@ final class MakeStarterPackageTest extends TestCase
 
                 $composerJson = (string)$zip->getFromName('typo3-lab-starter/composer.json');
                 $composerLock = (string)$zip->getFromName('typo3-lab-starter/composer.lock');
-                $patchesLock = (string)$zip->getFromName('typo3-lab-starter/patches.lock.json');
 
                 self::assertStringNotContainsString('packagist.com', $composerJson);
                 self::assertStringNotContainsString('gitlab.webconsulting.at', $composerJson);
@@ -76,11 +74,9 @@ final class MakeStarterPackageTest extends TestCase
 
                 $decodedJson = json_decode($composerJson, true, 512, JSON_THROW_ON_ERROR);
                 $decodedLock = json_decode($composerLock, true, 512, JSON_THROW_ON_ERROR);
-                $decodedPatches = json_decode($patchesLock, true, 512, JSON_THROW_ON_ERROR);
 
                 self::assertIsArray($decodedJson);
                 self::assertIsArray($decodedLock);
-                self::assertIsArray($decodedPatches);
 
                 foreach ($decodedLock['packages'] ?? [] as $pkg) {
                     $srcUrl = is_string($pkg['source']['url'] ?? null) ? $pkg['source']['url'] : '';
@@ -112,22 +108,12 @@ final class MakeStarterPackageTest extends TestCase
                     self::assertArrayHasKey($required, $decodedJson['require'] ?? [], $required . ' must be in the starter package');
                 }
 
-                // Hashes match Composer and cweagans/composer-patches 2 expectations.
+                self::assertNotContains('typo3-lab-starter/patches.lock.json', $entries);
+                self::assertArrayNotHasKey('cweagans/composer-patches', $decodedJson['require']);
                 self::assertSame(
                     StarterPackageBuilder::composerContentHash($composerJson),
                     $decodedLock['content-hash'] ?? null,
                 );
-                self::assertSame(
-                    StarterPackageBuilder::patchesLockHash($patchesLock),
-                    $decodedPatches['_hash'] ?? null,
-                );
-
-                // Every declared patch file is bundled inside the zip.
-                foreach ($decodedPatches['patches'] ?? [] as $packagePatches) {
-                    foreach ($packagePatches as $patch) {
-                        self::assertContains('typo3-lab-starter/' . $patch['url'], $entries);
-                    }
-                }
             } finally {
                 $zip->close();
             }

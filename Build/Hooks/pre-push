@@ -4,7 +4,7 @@
 #
 # GitHub CI cannot install Powermail 14 (the in2code token is not there by
 # decision), so `ddev check-powermail` must pass locally before a change to the
-# lock, the patches or the lab's Powermail files is merged. This hook notices
+# lock or the lab's Powermail files is merged. This hook notices
 # when the pushed commits change such a file (Build/Scripts/lib/powermail-check-paths.sh)
 # and the last full pass of the check in this checkout was for other content.
 #

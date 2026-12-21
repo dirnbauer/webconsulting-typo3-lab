@@ -47,3 +47,19 @@ final class CustomValidatorEvent
     public function getMail(): Mail {}
     public function getCustomValidator(): CustomValidator {}
 }
+
+final class FormControllerInitializeObjectEvent
+{
+    /** @return array<string, mixed> */
+    public function getSettings(): array {}
+    /** @param array<string, mixed> $settings */
+    public function setSettings(array $settings): self {}
+}
+
+namespace In2code\Powermail\Domain\Validator;
+
+abstract class AbstractValidator
+{
+    /** @var array<string, mixed> */
+    protected array $flexForm = [];
+}

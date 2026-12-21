@@ -152,3 +152,60 @@ for (const language of ['', 'de/', 'hu/', 'zh/']) {
     }
   });
 }
+
+test('Powermail waits for the latest condition before submitting and preserves field requirements', async ({ page }) => {
+  await page.setContent(`
+    <form class="powermail_form" data-condition-uri="/conditions">
+      <input class="powermail_form_uid" type="hidden" value="8">
+      <input name="question">
+      <div class="powermail_fieldwrap_extra">
+        <input name="extra" required data-powermail-required="yes" value="follow-up">
+        <button type="submit">Conditional submit</button>
+      </div>
+      <button type="button" data-powermail-morestep-show="1">Next</button>
+    </form>
+    <script type="application/json" id="form-8-actions">{"todo":{"8":{"1":{"extra":{"#action":"hide"}}}}}</script>
+  `);
+  await page.evaluate(() => {
+    const form = document.forms[0];
+    window.results = [];
+    window.requests = [];
+    window.fetch = (_, { body }) => new Promise(resolve => {
+      window.requests.push({ question: body.get('question'), resolve });
+    });
+    window.answer = action => window.requests.shift().resolve(Response.json({
+      todo: { 8: { 1: { extra: { '#action': action } } } },
+    }));
+    form.submit = () => window.results.push(['submit', new FormData(form).get('extra')]);
+    form.querySelector('button[type=button]').onclick = () => window.results.push('step');
+    form.addEventListener('powermailcond:processed', event => window.results.push(event.detail.todo[8][1].extra['#action']));
+  });
+  await page.addScriptTag({ path: 'packages/site_package/Resources/Public/JavaScript/PowermailCondition.js' });
+  const extra = page.locator('[name=extra]');
+  await expect(extra).toBeDisabled();
+  await expect(extra).not.toHaveAttribute('required');
+  await expect(page.locator('button[type=submit]')).toBeDisabled();
+  const change = value => page.evaluate(text => {
+    const input = document.forms[0].elements.question;
+    input.value = text;
+    input.dispatchEvent(new Event('change', { bubbles: true }));
+  }, value);
+  await change('first');
+  await page.getByText('Next').click();
+  expect(await page.evaluate(() => window.results)).toEqual(['hide']);
+  await page.evaluate(() => window.answer('un_hide'));
+  await expect(extra).toBeEnabled();
+  await expect(extra).toHaveAttribute('required');
+  await expect(extra).toHaveAttribute('data-powermail-required', 'yes');
+  await change('old');
+  await change('latest');
+  await page.evaluate(() => {
+    document.forms[0].requestSubmit();
+    document.forms[0].requestSubmit();
+    window.answer('un_hide');
+  });
+  await expect.poll(() => page.evaluate(() => window.requests[0]?.question)).toBe('latest');
+  expect(await page.evaluate(() => window.results)).toEqual(['hide', 'un_hide', 'step']);
+  await page.evaluate(() => window.answer('hide'));
+  await expect.poll(() => page.evaluate(() => window.results)).toEqual(['hide', 'un_hide', 'step', 'hide', ['submit', null]]);
+});

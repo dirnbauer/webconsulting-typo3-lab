@@ -6,6 +6,8 @@ services:
 
   Webconsulting\SitePackage\:
     resource: '../Classes/*'
+    # Instantiated via Powermail TypoScript only when the licensed extension is present.
+    exclude: '../Classes/Powermail/FriendlyCaptchaValidator.php'
 
   sitepackage.jobs.smtp:
     class: Symfony\Component\Mailer\Transport\Smtp\EsmtpTransport

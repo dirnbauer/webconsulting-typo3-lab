@@ -10,9 +10,9 @@
 # that content, so the push goes through without running it again.
 
 # Paths (relative to the repository root) whose change can break Powermail:
-# the lock and the patches, Composer's view of them, the lab's Powermail
+# the Composer manifest and lock, the lab's Powermail
 # templates, labels and scripts, and the E2E journeys.
-POWERMAIL_CHECK_PATHS_REGEX='^(composer\.json|composer\.lock|patches\.lock\.json|patches/[^/]*\.patch|packages/site_package/Resources/Private/Extensions/Powermail/.*|packages/site_package/Resources/Private/Language/Overrides/[^/]*powermail[^/]*|packages/site_package/Resources/Public/JavaScript/desiderio-powermail-[^/]*|Tests/E2E/powermail\.spec\.js)$'
+POWERMAIL_CHECK_PATHS_REGEX='^(composer\.json|composer\.lock|config/sites/desiderio/(config\.yaml|setup\.typoscript)|packages/site_package/(Tests/Functional/PowermailIntegrationTest\.php|Classes/(EventListener/NormalizePowermailForm\.php|Powermail/.*)|Configuration/Sets/DesiderioConditions/.*|Resources/Public/JavaScript/PowermailCondition\.js)|packages/site_package/Resources/Private/Extensions/Powermail/.*|packages/site_package/Resources/Private/Language/Overrides/[^/]*powermail[^/]*|packages/site_package/Resources/Public/JavaScript/desiderio-powermail-[^/]*|Tests/E2E/powermail\.spec\.js)$'
 
 # Where a pass is recorded: in the git directory of this checkout (for a
 # worktree its own .git/worktrees/<name>/), never in the working tree. The
@@ -36,7 +36,7 @@ powermail_check_fingerprint_commit() {
 # Fingerprint of the same files as they are in the working tree.
 powermail_check_fingerprint_worktree() {
   local root="$1" file
-  git -C "${root}" ls-files -z \
+  git -C "${root}" ls-files --cached --others --exclude-standard -z \
     | while IFS= read -r -d '' file; do
         if [[ "${file}" =~ ${POWERMAIL_CHECK_PATHS_REGEX} ]] && [[ -f "${root}/${file}" ]]; then
           printf '%s %s\n' "$(git -C "${root}" hash-object -- "${file}")" "${file}"

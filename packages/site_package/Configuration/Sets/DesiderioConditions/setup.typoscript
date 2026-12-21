@@ -1,0 +1,10 @@
+@import 'EXT:powermail_cond/Configuration/TypoScript/setup.typoscript'
+
+# The Fluid layout registers the assets once for each page containing forms.
+page.includeJSFooter.powermailCond >
+page.3132 >
+plugin.tx_powermail.settings.setup.powermailCond.prerender = 1
+
+[extensionLoaded("friendlycaptcha_official")]
+  plugin.tx_powermail.settings.setup.validators.981818.class = Webconsulting\SitePackage\Powermail\FriendlyCaptchaValidator
+[END]

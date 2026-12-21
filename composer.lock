@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "1c942224c4929ce28177dd506d98a018",
+    "content-hash": "46e15d56c6081781207192eeb563362e",
     "packages": [
         {
             "name": "apache-solr-for-typo3/solr",
@@ -472,131 +472,6 @@
             ],
             "time": "2026-10-29T09:13:34+00:00",
             "published-time": "2026-10-29T09:14:11+00:00"
-        },
-        {
-            "name": "cweagans/composer-configurable-plugin",
-            "version": "2.0.0",
-            "source": {
-                "type": "git",
-                "url": "https://github.com/cweagans/composer-configurable-plugin.git",
-                "reference": "15433906511a108a1806710e988629fd24b89974"
-            },
-            "dist": {
-                "type": "zip",
-                "url": "https://api.github.com/repos/cweagans/composer-configurable-plugin/zipball/15433906511a108a1806710e988629fd24b89974",
-                "reference": "15433906511a108a1806710e988629fd24b89974",
-                "shasum": ""
-            },
-            "require": {
-                "php": ">=8.0.0"
-            },
-            "require-dev": {
-                "codeception/codeception": "~4.0",
-                "codeception/module-asserts": "^2.0",
-                "composer/composer": "~2.0",
-                "php-coveralls/php-coveralls": "~2.0",
-                "php-parallel-lint/php-parallel-lint": "^1.0.0",
-                "phpro/grumphp": "^1.8.0",
-                "sebastian/phpcpd": "^6.0",
-                "squizlabs/php_codesniffer": "^3.0"
-            },
-            "type": "library",
-            "autoload": {
-                "psr-4": {
-                    "cweagans\\Composer\\": "src"
-                }
-            },
-            "notification-url": "https://packagist.org/downloads/",
-            "license": [
-                "BSD-3-Clause"
-            ],
-            "authors": [
-                {
-                    "name": "Cameron Eagans",
-                    "email": "me@cweagans.net"
-                }
-            ],
-            "description": "Provides a lightweight configuration system for Composer plugins.",
-            "support": {
-                "issues": "https://github.com/cweagans/composer-configurable-plugin/issues",
-                "source": "https://github.com/cweagans/composer-configurable-plugin/tree/2.0.0"
-            },
-            "funding": [
-                {
-                    "url": "https://github.com/cweagans",
-                    "type": "github"
-                }
-            ],
-            "time": "2023-02-12T04:58:58+00:00",
-            "published-time": "2023-02-12T05:06:43+00:00"
-        },
-        {
-            "name": "cweagans/composer-patches",
-            "version": "2.0.0",
-            "source": {
-                "type": "git",
-                "url": "https://github.com/cweagans/composer-patches.git",
-                "reference": "bfa6018a5f864653d9ed899b902ea72f858a2cf7"
-            },
-            "dist": {
-                "type": "zip",
-                "url": "https://api.github.com/repos/cweagans/composer-patches/zipball/bfa6018a5f864653d9ed899b902ea72f858a2cf7",
-                "reference": "bfa6018a5f864653d9ed899b902ea72f858a2cf7",
-                "shasum": ""
-            },
-            "require": {
-                "composer-plugin-api": "^2.0",
-                "cweagans/composer-configurable-plugin": "^2.0",
-                "ext-json": "*",
-                "php": ">=8.0.0"
-            },
-            "require-dev": {
-                "codeception/codeception": "~4.0",
-                "codeception/module-asserts": "^2.0",
-                "codeception/module-cli": "^2.0",
-                "codeception/module-filesystem": "^2.0",
-                "composer/composer": "~2.0",
-                "php-coveralls/php-coveralls": "~2.0",
-                "php-parallel-lint/php-parallel-lint": "^1.0.0",
-                "phpro/grumphp": "^1.8.0",
-                "sebastian/phpcpd": "^6.0",
-                "squizlabs/php_codesniffer": "^4.0"
-            },
-            "type": "composer-plugin",
-            "extra": {
-                "_": "The following two lines ensure that composer-patches is loaded as early as possible.",
-                "class": "cweagans\\Composer\\Plugin\\Patches",
-                "plugin-modifies-downloads": true,
-                "plugin-modifies-install-path": true
-            },
-            "autoload": {
-                "psr-4": {
-                    "cweagans\\Composer\\": "src"
-                }
-            },
-            "notification-url": "https://packagist.org/downloads/",
-            "license": [
-                "BSD-3-Clause"
-            ],
-            "authors": [
-                {
-                    "name": "Cameron Eagans",
-                    "email": "me@cweagans.net"
-                }
-            ],
-            "description": "Provides a way to patch Composer packages.",
-            "support": {
-                "issues": "https://github.com/cweagans/composer-patches/issues",
-                "source": "https://github.com/cweagans/composer-patches/tree/2.0.0"
-            },
-            "funding": [
-                {
-                    "url": "https://github.com/cweagans",
-                    "type": "github"
-                }
-            ],
-            "time": "2025-10-30T23:44:22+00:00",
-            "published-time": "2025-10-31T01:21:00+00:00"
         },
         {
             "name": "dasprid/enum",
@@ -13836,16 +13711,16 @@
         },
         {
             "name": "webconsulting/docx-editor",
-            "version": "v2.5.4",
+            "version": "v2.5.6",
             "source": {
                 "type": "git",
                 "url": "https://github.com/dirnbauer/typo3-docx.git",
-                "reference": "b99269c7218fefb24a4f93796c1b2982c433d363"
+                "reference": "aed81e2290c3f76748b6dc4dc72b750d2d3f115d"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/dirnbauer/typo3-docx/zipball/b99269c7218fefb24a4f93796c1b2982c433d363",
-                "reference": "b99269c7218fefb24a4f93796c1b2982c433d363",
+                "url": "https://api.github.com/repos/dirnbauer/typo3-docx/zipball/aed81e2290c3f76748b6dc4dc72b750d2d3f115d",
+                "reference": "aed81e2290c3f76748b6dc4dc72b750d2d3f115d",
                 "shasum": ""
             },
             "require": {
@@ -13877,7 +13752,7 @@
             "extra": {
                 "typo3/cms": {
                     "extension-key": "docx_editor",
-                    "version": "2.5.4"
+                    "version": "2.5.6"
                 }
             },
             "autoload": {
@@ -13952,7 +13827,7 @@
                 "issues": "https://github.com/dirnbauer/typo3-docx/issues",
                 "source": "https://github.com/dirnbauer/typo3-docx"
             },
-            "time": "2026-10-26T22:47:03+00:00"
+            "time": "2026-12-21T16:29:44+00:00"
         },
         {
             "name": "webconsulting/image-workbench",
@@ -15357,16 +15232,16 @@
         },
         {
             "name": "webconsulting/webcon-jev",
-            "version": "v0.3.3",
+            "version": "v0.3.5",
             "source": {
                 "type": "git",
                 "url": "https://github.com/dirnbauer/typo3-webcon-jev.git",
-                "reference": "3b79aabc43a03595ba4974f75f8dbf4945cd5a95"
+                "reference": "b160ed1e3d81c12be3c2fd84dda3e2bf76619098"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/dirnbauer/typo3-webcon-jev/zipball/3b79aabc43a03595ba4974f75f8dbf4945cd5a95",
-                "reference": "3b79aabc43a03595ba4974f75f8dbf4945cd5a95",
+                "url": "https://api.github.com/repos/dirnbauer/typo3-webcon-jev/zipball/b160ed1e3d81c12be3c2fd84dda3e2bf76619098",
+                "reference": "b160ed1e3d81c12be3c2fd84dda3e2bf76619098",
                 "shasum": ""
             },
             "require": {
@@ -15380,7 +15255,6 @@
                 "typo3/cms-fluid": "^14.3"
             },
             "require-dev": {
-                "cweagans/composer-patches": "^2.0",
                 "friendsofphp/php-cs-fixer": "^3.95.27",
                 "in2code/powermail": "^14.2",
                 "in2code/powermail_cond": "^14.0.1",
@@ -15395,18 +15269,13 @@
             },
             "suggest": {
                 "in2code/powermail": "Routes a submission to the receiver a decision names (Powermail 14 for TYPO3 v14, from in2code's Early Access Packagist)",
-                "in2code/powermail_cond": "Adds Jev rule operators to powermail conditions (Powermail Conditions 14 from in2code's Early Access Packagist, with the EvaluateRuleEvent seam, see Build/patches/)"
+                "in2code/powermail_cond": "Enables Jev rule operators with Powermail Conditions 14 from in2code"
             },
             "type": "typo3-cms-extension",
             "extra": {
                 "typo3/cms": {
                     "extension-key": "webcon_jev",
                     "web-dir": ".Build/Web"
-                },
-                "patches": {
-                    "in2code/powermail_cond": {
-                        "Let extensions evaluate their own rule operators": "Build/patches/in2code-powermail-cond-evaluate-rule-event.patch"
-                    }
                 }
             },
             "autoload": {
@@ -15469,7 +15338,7 @@
                 "issues": "https://github.com/dirnbauer/typo3-webcon-jev/issues",
                 "source": "https://github.com/dirnbauer/typo3-webcon-jev"
             },
-            "time": "2026-12-09T04:06:30+00:00"
+            "time": "2026-12-21T16:29:35+00:00"
         },
         {
             "name": "webconsulting/webcon-jobapplications",

@@ -229,17 +229,15 @@ builds the frontend, and audits Composer/npm dependencies.
 
 ### Powermail: the local check before each merge
 
-GitHub Actions runs the quality suite with the public subset of the lock.
-`Build/Scripts/ci-drop-private-packages.php` removes Powermail, Powermail Conditions,
-Powermail Studio, their repositories and the in2code patches from the runner's throw-away checkout (it
-refuses to run anywhere else without `--force`). Before the drop, CI runs the
-one check that needs no in2code code, `Build/Scripts/check-patch-declarations.php`:
-every patch `composer.json` declares exists, is locked in `patches.lock.json`
-with its sha256, no patch file is undeclared, and each is a well-formed diff.
+Powermail 14 and Powermail Conditions 14 require in2code's **private Early Access
+Packagist**. GitHub Actions checks the public subset. Before installation it
+rejects Composer patches, then removes Powermail, Conditions, Powermail Studio
+and Femanager from its disposable checkout. See the [integration notes](docs/composer-integrations.md)
+for the site set, validators, Jev rules and migration steps.
 
 Everything else about Powermail is one local command, against the DDEV
 instance of the checkout it runs in. Run it before every merge, and always when
-`composer.json`, `composer.lock`, `patches/` or the lab's Powermail templates,
+`composer.json`, `composer.lock` or the lab's Powermail templates,
 labels or E2E journeys changed:
 
 ```bash
@@ -248,11 +246,10 @@ ddev check-powermail
 
 | Step | What it proves |
 |---|---|
-| Patch declarations | the static guard above, as in CI |
+| Dependency check | rejects patch plugins, declarations, payloads and a leftover patch lock |
 | `composer validate` | composer.json and composer.lock agree |
 | Installed = lock | the installed version and dist reference of both in2code packages equal composer.lock; the lock's URLs carry no credentials |
-| Reinstall | `composer reinstall` from in2code's repository applies all four patches to the pristine archive (cweagans/composer-patches 2 aborts with "No available patcher was able to apply patch", exactly as in the Coolify build), then `dump-autoload` (reinstall drops TYPO3's `autoload-include.php` otherwise), opcache clear and `cache:flush` |
-| Patches applied | a scratch copy of each installed package is un-patched in reverse order without fuzz, so the running code contains every patch |
+| Reinstall | Composer downloads the original in2code packages, rebuilds autoloading, flushes caches and warms the system cache |
 | Unit tests | the lab's unit tests that touch Powermail, and webcon_jev's unit tests at the commit composer.lock pins, against this `vendor/` |
 | E2E | `Tests/E2E/powermail.spec.js` (Powermail validation, Conditions with Jev routing) and the Powermail page of `frontend.spec.js`, desktop and mobile, against the instance |
 | `composer audit` | including the two in2code packages |
