@@ -2,6 +2,7 @@
  * Films remade in the design of 2026-12-05 (`format: 2`), rendered with `render-films.mjs --remake`.
  * Same ids as the old films in films/index.mjs, which keep rendering as before until a remake replaces them.
  */
+import visualEditorNews from './visual-editor-news.mjs';
 import approved from './review.mjs';
 import accessibility from './skills-accessibility.mjs';
 import contentModelling from './skills-content-modelling.mjs';
@@ -40,4 +41,4 @@ import jobs from './jobs.mjs';
 import downloads from './downloads.mjs';
 import members from './members.mjs';
 
-export const remakes = { ...labOverview, ...ai, ...agenticSkills, ...redaktion, ...accessibility, ...contentModelling, ...designSystem, ...editorExperience, ...searchSeoAgents, ...securityOperations, ...codeMigration, ...v14Development, ...testingQuality, ...releaseOpenSource, ...upgradePlanning, ...provenSiteUpgrade, ...developerTools, ...localModels, ...hardware, ...inklingSmall, ...openideaT3Idea, ...t3Code, ...qwen4, ...innestoDemo, ...technicalFeatures, ...civilizationAtlas, ...events, ...glossary, ...addresses, ...jobs, ...downloads, ...members, ...approved };
+export const remakes = { ...visualEditorNews, ...labOverview, ...ai, ...agenticSkills, ...redaktion, ...accessibility, ...contentModelling, ...designSystem, ...editorExperience, ...searchSeoAgents, ...securityOperations, ...codeMigration, ...v14Development, ...testingQuality, ...releaseOpenSource, ...upgradePlanning, ...provenSiteUpgrade, ...developerTools, ...localModels, ...hardware, ...inklingSmall, ...openideaT3Idea, ...t3Code, ...qwen4, ...innestoDemo, ...technicalFeatures, ...civilizationAtlas, ...events, ...glossary, ...addresses, ...jobs, ...downloads, ...members, ...approved };

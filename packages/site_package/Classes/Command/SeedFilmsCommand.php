@@ -237,7 +237,9 @@ final class SeedFilmsCommand extends Command
             static fn(string $file): bool => !in_array(dirname($file), $foldersWithCuts, true),
         ));
         $files = [...$films, ...$cuts];
-        sort($files, SORT_STRING);
+        // Compare directories so visual-editor comes before visual-editor-news.
+        // In the full paths the hyphen sorts before the slash of the first film.
+        usort($files, static fn(string $a, string $b): int => strcmp(dirname($a), dirname($b)));
 
         return $files;
     }

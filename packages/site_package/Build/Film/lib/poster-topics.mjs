@@ -87,6 +87,7 @@ export const topics = {
     'typo3-abilities': ['Agent permissions', 'key-round'],
     'typo3-v14-strategy': ['Our strategy', 'compass', 'TYPO3 v14'],
     'usability-slogans': ['Kurt Dirnbauer', 'mic', 'Ten usability slogans'],
+    'visual-editor-news': ['Visual Editor', 'newspaper', 'Edit news in the Visual Editor'],
     'visual-editor': ['Element library', 'mouse-pointer-2', 'Visual Editor'],
     workos: ['Sign-in', 'fingerprint'],
     x402: ['Paid access', 'lock-keyhole'],
@@ -97,4 +98,12 @@ export const topics = {
     'tour-feedback': ['Agentation', 'message-square', 'Page feedback'],
     'tour-ai-draft': ['AI Chat', 'wand-sparkles', 'Draft a page'],
     'tour-image-workbench': ['Image Workbench', 'snowflake', 'Winter wreath'],
+};
+
+// Credit the extension shown, even when the film title describes a task or our integration.
+const news = 'News by Georg Ringer';
+const editor = 'Visual Editor by Matthis Vogel';
+
+export const extensionCredits = {
+    'visual-editor-news': [editor, news],
 };

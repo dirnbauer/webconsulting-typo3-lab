@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { FILM, LAB } from './capture.mjs';
-import { topics } from './poster-topics.mjs';
+import { extensionCredits, topics } from './poster-topics.mjs';
 
 const backend = join(FILM, '../../Resources/Public/Backend');
 const icons = join(LAB, 'vendor/webconsulting/desiderio/Resources/Public/IconFonts/lucide');
@@ -42,6 +42,11 @@ export async function poster(page, id, header, portrait = false, duration = 0) {
     .topic{font-size:2.05vw;line-height:1.2;font-weight:650;letter-spacing:.085em;text-transform:uppercase;
         color:#86e1e4;padding-left:.2vw;margin-bottom:1.35vw}
     h1{margin:0;font:700 7.6vw/.99 Hanken,sans-serif;letter-spacing:-.048em;text-wrap:balance;white-space:pre-line}
+    .credits{margin:1.55vw 0 0 .2vw;font-size:2.38vw;line-height:1.22;font-weight:550;color:#cce9f0;
+        white-space:pre-line;text-wrap:balance}
+    .credits:empty{display:none}
+    @media(orientation:landscape){.credits:has(div + div){font-size:2.1vw;line-height:1.28}}
+    .credits div + div{margin-top:.28vw}
     .length{position:absolute;left:6.25vw;bottom:10vh;display:flex;align-items:center;gap:1vw;
         font-size:2.25vw;line-height:1;color:#cce9f0;font-weight:550;font-variant-numeric:tabular-nums}
     /* Walkthroughs expose the browser's native controls even before playback. */
@@ -68,6 +73,7 @@ export async function poster(page, id, header, portrait = false, duration = 0) {
         .copy{width:84vw;top:27%;left:8vw}
         .topic{font-size:4vw;margin-bottom:2vw}
         h1{font-size:11.2vw}
+        .credits{font-size:4.7vw;margin-top:3vw}
         .art{left:52%;top:70%;scale:1.72;transform-origin:top left}
         .length{bottom:6vh;left:8vw;font-size:4.7vw;gap:4vw}
         .bars{scale:2;transform-origin:left}
@@ -80,15 +86,20 @@ export async function poster(page, id, header, portrait = false, duration = 0) {
       <g fill="none" stroke="url(#tide)" stroke-width="1.25">${ribbon()}</g>
     </svg>
     <img class="brand" alt="webconsulting" src="data:image/svg+xml;base64,${logo}">
-    <div class="copy"><div class="topic"></div><h1></h1></div>
+    <div class="copy"><div class="topic"></div><h1></h1><div class="credits"></div></div>
     <div class="length${id.startsWith('tour-') ? ' native' : ''}"><span class="bars">${[32,68,100,49,82,41,20].map(h => '<i style="height:' + h + '%"></i>').join('')}</span>${time}</div>
     <div class="art"><div class="tile back"></div><div class="tile middle"></div>
       <div class="tile front"><span class="symbol">${glyphs.get(icon)}</span></div></div>`);
-    await page.evaluate(async ({title, topic, portrait}) => {
+    await page.evaluate(async ({title, topic, portrait, credits}) => {
         const get = selector => document.querySelector(selector);
         const heading = get('h1');
         heading.textContent = title;
         get('.topic').textContent = topic;
+        for (const credit of credits) {
+            const line = document.createElement('div');
+            line.textContent = credit;
+            get('.credits').append(line);
+        }
         await Promise.all([...document.images].map(img => img.decode()));
         await document.fonts.ready;
         const copy = get('.copy');
@@ -108,6 +119,6 @@ export async function poster(page, id, header, portrait = false, duration = 0) {
             art.bottom > innerHeight || area('.front').right > innerWidth) {
             throw Error('Unsafe poster layout: ' + title);
         }
-    }, {title, topic, portrait});
+    }, {title, topic, portrait, credits: extensionCredits[id] ?? []});
     return page.screenshot({ type: 'png' });
 }
