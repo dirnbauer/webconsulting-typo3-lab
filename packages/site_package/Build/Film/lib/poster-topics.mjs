@@ -54,6 +54,7 @@ export const topics = {
     jobs: ['Website tools', 'briefcase-business', 'Jobs and applications'],
     research: ['Website tools', 'microscope', 'Research Atlas'],
     newsletter: ['Website tools', 'mail', 'Newsletter'],
+    'newsletter-images': ['Newsletter', 'images', 'Adding photos'],
     members: ['Website tools', 'users-round', 'Member area'],
     news: ['Publishing', 'newspaper'],
     'nr-llm-manual': ['AI tasks', 'brain-circuit'],
