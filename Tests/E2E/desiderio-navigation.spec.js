@@ -39,16 +39,21 @@ for (const [prefix, tools, dev, integrations] of [
     }
     await expect(group.locator(`a[href="${index}jobs/"]`)).toBeVisible();
   });
+}
 
+for (const prefix of ["", "/de", "/hu", "/zh"]) {
   test(`${prefix || "en"} old routes preserve language, path and query`, async ({ request }) => {
     for (const [oldPath, newPath] of [
       ["/product/", "/desiderio/"],
+      ["/features/members/register/", "/desiderio/extensions/members/register/"],
+      ["/resources/desiderio-powermail-lab/", "/desiderio/forms/"],
       ["/developer-tools/t3-code/", "/dev-tools/t3-code/"],
       ["/features/events/calendar/2027/3/", "/desiderio/extensions/events/calendar/2027/3/"],
     ]) {
       const redirect = await request.get(`${prefix}${oldPath}?from=test`, { maxRedirects: 0 });
       expect(redirect.status()).toBe(301);
       const target = new URL(redirect.headers().location, redirect.url());
+      expect(target.origin).toBe(new URL(redirect.url()).origin);
       expect(target.pathname + target.search).toBe(`${prefix}${newPath}?from=test`);
     }
   });
