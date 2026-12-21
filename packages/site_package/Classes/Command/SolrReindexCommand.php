@@ -190,6 +190,23 @@ final class SolrReindexCommand extends Command
 
     private function drainQueue(Site $site, SymfonyStyle $io): void
     {
+        // The SCORM player builds iframe URLs from server variables even for
+        // CLI sub-requests. Scope defaults to this site, preserving overrides.
+        $base = $site->getTypo3SiteObject()->getBase();
+        $defaults = ['SERVER_NAME' => $base->getHost(), 'HTTPS' => $base->getScheme() === 'https' ? 'on' : 'off'];
+        $missing = array_diff_key($defaults, $_SERVER);
+        $_SERVER += $missing;
+        try {
+            $this->indexItems($site, $io);
+        } finally {
+            foreach ($missing as $key => $_) {
+                unset($_SERVER[$key]);
+            }
+        }
+    }
+
+    private function indexItems(Site $site, SymfonyStyle $io): void
+    {
         $queue = GeneralUtility::makeInstance(Queue::class);
         $indexService = GeneralUtility::makeInstance(IndexService::class, $site);
         // A batch that makes no progress (every item failing) ends the loop.
