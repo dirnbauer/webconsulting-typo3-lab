@@ -13,6 +13,7 @@ use Symfony\Component\Yaml\Yaml;
 use TYPO3\CMS\Core\Core\Environment;
 use TYPO3\CMS\Core\Database\Connection;
 use TYPO3\CMS\Core\Database\ConnectionPool;
+use TYPO3\CMS\Core\Site\SiteFinder;
 use Webconsulting\SitePackage\Research\Catalog;
 use Webconsulting\SitePackage\Research\Search;
 use Webconsulting\SitePackage\Research\Sources;
@@ -20,6 +21,8 @@ use Webconsulting\SitePackage\Research\Sources;
 #[AsCommand(name: 'sitepackage:research', description: 'Index research records or install the initial Desiderio demo.')]
 final class ResearchCommand extends Command
 {
+    private const OLD_SLUG = '/resources/forschungsportal';
+
     private const INTRO = [
         'header' => 'Research that turns questions into better decisions.',
         'subheadline' => 'Where does a schoolyard need shade? How can we keep water clean? We take measurements, check the results and show what works in everyday life.',
@@ -35,6 +38,7 @@ final class ResearchCommand extends Command
         private readonly Catalog $catalog,
         private readonly Search $search,
         private readonly Sources $sources,
+        private readonly SiteFinder $sites,
     ) {
         parent::__construct();
     }
@@ -76,6 +80,7 @@ final class ResearchCommand extends Command
     {
         $this->createPortal($db);
         $pid = $this->catalog->pid();
+        $this->redirectFormerUrls($db);
         // Earlier installations rendered the introduction directly in the template.
         $original = ['pid' => $pid, 'CType' => 'sitepackage_research', 'header' => 'Forschungsportal', 'deleted' => 0];
         foreach ($db->select(['uid', 'subheadline', 'sys_language_uid'], 'tt_content', $original)->fetchAllAssociative() as $element) {
@@ -145,6 +150,26 @@ final class ResearchCommand extends Command
         ]);
     }
 
+    private function redirectFormerUrls(Connection $db): void
+    {
+        foreach ($this->sites->getSiteByIdentifier('desiderio')->getLanguages() as $language) {
+            $base = $language->getBase();
+            $prefix = rtrim($base->getPath(), '/');
+            $source = [
+                'source_host' => $base->getHost() ?: '*',
+                'source_path' => $prefix . self::OLD_SLUG,
+            ];
+            if (!$db->count('*', 'sys_redirect', $source + ['deleted' => 0])) {
+                // A page link adds a cHash to search queries, causing a second redirect.
+                $db->insert('sys_redirect', $source + [
+                    'target' => (string)$base->withPath($prefix . Catalog::SLUG . '/'),
+                    'target_statuscode' => 301, 'keep_query_parameters' => 1,
+                    'createdon' => time(), 'updatedon' => time(),
+                ]);
+            }
+        }
+    }
+
     private function createPortal(Connection $db): void
     {
         if ($this->catalog->pid()) {
@@ -153,6 +178,15 @@ final class ResearchCommand extends Command
         $parent = $this->catalog->resourcesPid();
         if (!$parent) {
             throw new \RuntimeException('Missing Desiderio resources page.');
+        }
+        // Rename the original atlas in place so record UIDs and curated links survive reseeding.
+        $legacy = ['pid' => $parent, 'slug' => self::OLD_SLUG, 'deleted' => 0, 't3ver_wsid' => 0];
+        $existing = (int)$db->select(['uid'], 'pages', $legacy + ['sys_language_uid' => 0])->fetchOne();
+        if ($existing) {
+            $rename = ['slug' => Catalog::SLUG, 'tstamp' => time()];
+            $db->update('pages', $rename, $legacy + ['uid' => $existing]);
+            $db->update('pages', $rename, $legacy + ['l10n_parent' => $existing]);
+            return;
         }
         $page = ['pid' => $parent, 'title' => 'Research Atlas', 'slug' => Catalog::SLUG, 'doktype' => 1,
             'sorting' => 30000, 'tstamp' => time(), 'crdate' => time(), 'no_index' => 1];
