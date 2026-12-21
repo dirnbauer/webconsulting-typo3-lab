@@ -215,6 +215,54 @@ body[data-lab-level] #main-content figure:is(.chart, [class^="chart-"]) {
     }
 }
 
+/* Keep the registration actions and demo note in the form's reading column. */
+body[data-lab-level] #main-content .ce-fsc--femanager_registration {
+    & label:has(> [data-slot="checkbox"]) {
+        align-items: flex-start;
+        & ~ p { padding-inline-start: calc(1rem + var(--d-spacing-3)); }
+    }
+
+    & [data-slot="card-footer"] {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        gap: var(--d-spacing-2) var(--d-spacing-6);
+        & [data-variant="link"] {
+            padding-inline: 0;
+            height: auto;
+            min-height: 2rem;
+            white-space: normal;
+            text-align: center;
+            font-size: var(--d-text-sm);
+            text-decoration: underline;
+            text-decoration-color: var(--muted-foreground);
+            &:hover { text-decoration-color: currentColor; }
+        }
+        @media (min-width: 40rem) {
+            grid-template-columns: auto minmax(0, 1fr);
+            row-gap: 0;
+            & button { grid-row: span 2; }
+            & [data-variant="link"] {
+                justify-self: end;
+                text-align: end;
+            }
+        }
+    }
+
+    & ~ .callout-section.frame-space-before-joined:last-of-type .callout {
+        max-width: var(--container-2xl);
+        padding: var(--d-spacing-4);
+        & .callout__title {
+            font-size: var(--d-text-base);
+            line-height: 1.5;
+        }
+        & .callout__icon { block-size: calc(1.5 * var(--d-text-base)); }
+        @media (width < 40rem) {
+            & .callout__icon { grid-row: 1; }
+            & .callout__content { grid-column: 1 / -1; }
+        }
+    }
+}
+
 /* Lab edition, independent of the Composer package version. */
 .desiderio-footer__wordmark::after {
     content: "1214";
