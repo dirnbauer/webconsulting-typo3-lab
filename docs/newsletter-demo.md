@@ -30,6 +30,7 @@ settings is a demo value: nobody has checked a Brevo account.
 | Translations | `Data/Translations/desiderio/<lang>.d/feature-newsletter.json` and `newsletter-pages.json` |
 | Presets for step 2 | `Configuration/Sets/Newsletter/setup.typoscript` |
 | Film and gallery | `Build/Film/footage/newsletter/`, `Build/Film/films/remake/newsletter.mjs` |
+| Screen recording after “What editors see” | `Resources/Private/Fixtures/Films/newsletter-images/` (MP4, poster and four caption tracks), `Data/Translations/desiderio/<lang>.d/newsletter-images-film.json` |
 
 The paths are below `packages/site_package/`: `Data/` is in `Resources/Private/`, `Features/` in `Classes/`.
 
@@ -41,7 +42,7 @@ In this order. `ddev lab-update` does the same.
 typo3() { ddev exec env WEBCON_NEWSLETTER_FORCE_DRYRUN=1 vendor/bin/typo3 "$@"; }
 typo3 sitepackage:seed-developer-tools --feature=newsletter
 typo3 sitepackage:seed-newsletter
-typo3 sitepackage:films:seed --film=newsletter
+typo3 sitepackage:films:seed --film=newsletter,newsletter-images
 typo3 sitepackage:content:translate --site=desiderio --pages=11061,11062,11063,11064,11065,11066,11067,11100,12160,12161
 typo3 cache:flush
 ```
