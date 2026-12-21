@@ -27,9 +27,9 @@
       "rangeStrategy": "update-lockfile"
     },
     {
-      "description": "Local path packages and the PHP runtime constraint are maintained in this repository.",
+      "description": "Maintain the PHP runtime constraint by hand.",
       "matchManagers": ["composer"],
-      "matchDepNames": ["php", "webconsulting/site-package", "webconsulting/t3ops-monitoring"],
+      "matchDepNames": ["php"],
       "enabled": false
     },
     {
