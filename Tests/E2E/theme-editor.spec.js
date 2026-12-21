@@ -1,6 +1,40 @@
 import { expect, test } from "@playwright/test";
 import { readFile } from "node:fs/promises";
 
+for (const [prefix, title, end] of [
+  ["", "Theme editor", "You can save these settings for your site."],
+  ["/de", "Theme-Editor", "Sie können diese Einstellungen für Ihre Website speichern."],
+  ["/hu", "Témaszerkesztő", "Ezeket a beállításokat elmentheti a webhelyéhez."],
+  ["/zh", "主题编辑器", "您可以为自己的网站保存这些设置。"],
+]) {
+  test(`${prefix || "en"} theme guide opens the editor and demonstrates the header menu`, async ({ page }) => {
+    const path = prefix + "/desiderio/theme-editor/";
+    expect((await page.goto(path)).status()).toBe(200);
+    await expect(page.locator("main h1")).toHaveText(title);
+    const dropdown = page.locator("#desiderio-subnav-1");
+    const links = await dropdown.locator("a").evaluateAll(nodes => nodes.map(a => a.pathname));
+    const themes = links.indexOf(prefix + "/themes/");
+    expect(themes).toBeGreaterThan(-1);
+    expect(links.slice(themes + 1, themes + 3)).toEqual([path, prefix + "/templates/"]);
+    await expect(dropdown.locator(`a[href="${path}"]`)).toHaveText(title);
+    await expect(page.locator('main source[src*="/films/theme-editor/"]')).toHaveCount(1);
+    await expect(page.locator("main video track")).toHaveCount(4);
+    await expect(page.locator(".lab-transcript")).toContainText(end);
+    await expect(page.locator('main img[src*="stills/theme-editor-"]')).toHaveCount(6);
+    await expect(page.locator("main")).toContainText("desiderio.shadcn.menuColor: inverted-translucent");
+    await page.locator('main a[href$="#theme-editor"]').click();
+    const editor = page.getByRole("dialog", { name: title });
+    await expect(editor).toBeVisible();
+    await editor.locator('[name="shadcnPreset"]').selectOption("ember");
+    if (await page.locator('[aria-controls="desiderio-subnav-1"]').isVisible()) {
+      await page.locator('[aria-controls="desiderio-subnav-1"]').hover();
+      await expect(dropdown).toBeVisible();
+      await expect(editor).toBeVisible();
+      await expect(dropdown.locator('[aria-current="page"]')).toHaveText(title);
+    }
+  });
+}
+
 test("the preset cards preview every menu pair and keep Default neutral", async ({ page }) => {
   await page.goto("/de/themes/");
   const editor = page.getByRole("dialog", { name: "Theme-Editor" });

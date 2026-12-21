@@ -1,0 +1,204 @@
+{
+  "version": 1,
+  "site": "desiderio",
+  "root": 505,
+  "language": 0,
+  "languageCode": "en",
+  "records": [
+    {
+      "table": "pages",
+      "action": "create",
+      "key": "desiderio",
+      "pid": 505,
+      "match": {
+        "pid": 505,
+        "sys_language_uid": 0,
+        "slug": "/desiderio"
+      },
+      "set": {
+        "sys_language_uid": 0,
+        "slug": "/desiderio"
+      }
+    },
+    {
+      "table": "pages",
+      "action": "create",
+      "key": "themes",
+      "pid": "@desiderio",
+      "match": {
+        "pid": "@desiderio",
+        "sys_language_uid": 0,
+        "slug": "/themes"
+      },
+      "set": {
+        "slug": "/themes"
+      }
+    },
+    {
+      "table": "pages",
+      "action": "create",
+      "key": "editor",
+      "pid": "-@themes",
+      "match": {
+        "pid": "@desiderio",
+        "sys_language_uid": 0,
+        "slug": "/desiderio/theme-editor"
+      },
+      "set": {
+        "sys_language_uid": 0,
+        "title": "Theme editor",
+        "nav_title": "Theme editor",
+        "slug": "/desiderio/theme-editor",
+        "hidden": 0,
+        "nav_hide": 0,
+        "description": "Try eight menu styles in the Desiderio navigation, compare 15 base themes and export your design as TYPO3 site settings.",
+        "abstract": "Change the menu at the top of this page, save a personal theme and download the settings for your TYPO3 site."
+      }
+    },
+    {
+      "table": "how_to_steps_items",
+      "action": "create",
+      "key": "base",
+      "pid": "@editor",
+      "match": {
+        "pid": "@editor",
+        "sys_language_uid": 0,
+        "title": "Choose a starting point"
+      },
+      "set": {
+        "sys_language_uid": 0,
+        "title": "Choose a starting point",
+        "content": "<p>Open <strong>Theme editor</strong> in the footer. Choose <strong>Ember</strong> under <strong>Base theme</strong>. It gives you orange highlights, rounded corners and a matching set of icons. Choose your base first, as switching themes also resets individual overrides.</p>",
+        "hidden": 0
+      }
+    },
+    {
+      "table": "how_to_steps_items",
+      "action": "create",
+      "key": "surface",
+      "pid": "@editor",
+      "match": {
+        "pid": "@editor",
+        "sys_language_uid": 0,
+        "title": "Change the menu surface"
+      },
+      "set": {
+        "sys_language_uid": 0,
+        "title": "Change the menu surface",
+        "content": "<p>Set <strong>Colour scheme</strong> to <strong>Light</strong> and <strong>Menu</strong> to <strong>Default / Solid</strong>. Close the editor and open <strong>Desiderio</strong> at the top. Repeat with <strong>Inverted / Solid</strong> to give the menu a dark background. Choose a translucent surface to let the page show through a blur.</p>",
+        "hidden": 0
+      }
+    },
+    {
+      "table": "how_to_steps_items",
+      "action": "create",
+      "key": "accent",
+      "pid": "@editor",
+      "match": {
+        "pid": "@editor",
+        "sys_language_uid": 0,
+        "title": "Compare the same menu item"
+      },
+      "set": {
+        "sys_language_uid": 0,
+        "title": "Compare the same menu item",
+        "content": "<p>Under <strong>Menu accent</strong>, switch from <strong>Subtle</strong> to <strong>Bold</strong>. Open the same menu and point to <strong>Themes</strong>. The highlight now uses the primary colour. Four surfaces and two accents give you eight combinations.</p>",
+        "hidden": 0
+      }
+    },
+    {
+      "table": "how_to_steps_items",
+      "action": "create",
+      "key": "save",
+      "pid": "@editor",
+      "match": {
+        "pid": "@editor",
+        "sys_language_uid": 0,
+        "title": "Keep a personal copy"
+      },
+      "set": {
+        "sys_language_uid": 0,
+        "title": "Keep a personal copy",
+        "content": "<p>Try a different heading font, corner radius or spacing. Enter a theme name and choose <strong>Save</strong>. The design follows you across this site in the same browser. Choose <strong>Site theme</strong> to return to the original design. Your copy remains under <strong>My themes</strong>.</p>",
+        "hidden": 0
+      }
+    },
+    {
+      "table": "how_to_steps_items",
+      "action": "create",
+      "key": "export",
+      "pid": "@editor",
+      "match": {
+        "pid": "@editor",
+        "sys_language_uid": 0,
+        "title": "Apply the design to your TYPO3 site"
+      },
+      "set": {
+        "sys_language_uid": 0,
+        "title": "Apply the design to your TYPO3 site",
+        "content": "<p>Choose <strong>↓ YAML</strong> to download all 16 settings. Merge the keys into your site’s <code>settings.yaml</code> and flush the TYPO3 caches. To check the result, choose <strong>Site theme</strong> or open a fresh browser. Saving in the editor alone only changes your own view.</p>",
+        "hidden": 0
+      }
+    },
+    {
+      "table": "tt_content",
+      "action": "create",
+      "key": "guide",
+      "pid": "@editor",
+      "match": {
+        "pid": "@editor",
+        "sys_language_uid": 0,
+        "CType": "desiderio_howtosteps"
+      },
+      "set": {
+        "sys_language_uid": 0,
+        "CType": "desiderio_howtosteps",
+        "colPos": 0,
+        "hidden": 0,
+        "header": "Build your own theme",
+        "description": "<p>Follow these steps on this page. On a phone, use the navigation button to open the menu after each change.</p>",
+        "desiderio_howtosteps_items": "@base,@surface,@accent,@save,@export"
+      }
+    },
+    {
+      "table": "tt_content",
+      "action": "create",
+      "key": "example",
+      "pid": "-@guide",
+      "match": {
+        "pid": "@editor",
+        "sys_language_uid": 0,
+        "CType": "desiderio_codeblock"
+      },
+      "set": {
+        "sys_language_uid": 0,
+        "CType": "desiderio_codeblock",
+        "colPos": 0,
+        "hidden": 0,
+        "header": "Example settings for a dark, translucent menu",
+        "filename": "settings.yaml",
+        "language": "YAML",
+        "code": "desiderio.shadcn.preset: ember\ndesiderio.shadcn.menuColor: inverted-translucent\ndesiderio.shadcn.menuAccent: bold"
+      }
+    },
+    {
+      "table": "tt_content",
+      "action": "create",
+      "key": "admin",
+      "pid": "-@example",
+      "match": {
+        "pid": "@editor",
+        "sys_language_uid": 0,
+        "CType": "desiderio_contenthighlight"
+      },
+      "set": {
+        "sys_language_uid": 0,
+        "CType": "desiderio_contenthighlight",
+        "colPos": 0,
+        "hidden": 0,
+        "header": "Offer the editor to your visitors",
+        "content": "<p>In TYPO3, open the site settings and enable <strong>Show the theme editor in the footer</strong>. You can also set <code>desiderio.theme.editor</code> to <code>true</code> in <code>settings.yaml</code>. Leave it off if you only want to publish the design.</p><p>To let each page use its own menu style, set both menu options to <code>preset</code>. <a href=\"https://github.com/dirnbauer/desiderio/blob/main/Documentation/Configuration/Index.rst\">Read the Desiderio configuration guide</a>.</p>"
+      }
+    }
+  ]
+}

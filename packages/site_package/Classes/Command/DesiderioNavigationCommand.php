@@ -40,6 +40,7 @@ final class DesiderioNavigationCommand extends Command
         '/desiderio/design-system' => 'Design system',
         '/content-types' => 'Content elements',
         '/themes' => 'Themes',
+        '/desiderio/theme-editor' => 'Theme editor',
         '/templates' => 'Website templates',
         self::EXTENSIONS => 'Styled extensions',
         '/desiderio/extensions/blog' => 'Blog',
@@ -109,6 +110,9 @@ final class DesiderioNavigationCommand extends Command
                 $placements[$child] = [$parent, ($index + 1) * 128];
             }
         }
+
+        // Between Themes and Website templates, keeping existing page positions.
+        $placements['/desiderio/theme-editor'] = ['/desiderio', 448];
 
         // Resolve only the live tree of this site. Never use installation-specific page IDs.
         $parents = [$root];

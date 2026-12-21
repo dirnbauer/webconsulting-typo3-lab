@@ -18,6 +18,23 @@ Store both `<id>.webp` and `<id>-small.webp` under `Resources/Public/Walkthrough
 reusing an image. Add caption translations to `Resources/Private/Data/Walkthroughs.{de,hu,zh}.json`.
 Run `node --test Tests/JavaScript/FilmLibrary.test.mjs` to check the files and caption coverage.
 
+## Theme editor recording
+
+Run `~/.cache/lab-films/kokoro-venv/bin/python theme-editor/voice.py` from this directory.
+Record a fresh English `/themes/` tab (1200 × 675 at 2×). Run `theme-editor/capture.js`
+in the page after starting capture. Stop when `window.editorTake.finished` is true.
+Review the eight entries in `window.editorTake.changes` for the open navigation.
+The lead-in is the returned epoch minus the recording start in seconds, converting both
+timestamps to the same units. Use a disposable browser profile for the saved theme.
+
+```sh
+node theme-editor/build.mjs /path/to/recording.mp4 1.22
+node posters.mjs --film=theme-editor
+```
+
+Use the measured lead-in for each take. For caption edits, run `node theme-editor/build.mjs --captions`
+with the cached movie and WAV files. Retire superseded hashed files after checking the new manifest.
+
 ## Film designs
 
 There are two designs:

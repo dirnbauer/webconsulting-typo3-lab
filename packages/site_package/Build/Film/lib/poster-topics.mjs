@@ -85,6 +85,7 @@ export const topics = {
     updates: ['Project reports', 'refresh-cw', 'TYPO3 14 in practice'],
     templates: ['TYPO3 imports', 'panels-right-bottom', '10 website templates'],
     themes: ['Desiderio', 'paintbrush', 'Colour themes'],
+    'theme-editor': ['Desiderio', 'sliders-horizontal', 'Theme editor'],
     'technical-features': ['Desiderio', 'blocks', 'How Desiderio is built'],
     'typo3-abilities': ['Agent permissions', 'key-round'],
     'typo3-v14-strategy': ['Our strategy', 'compass', 'TYPO3 v14'],
