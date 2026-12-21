@@ -54,11 +54,14 @@ export async function confirmAndLogin(page, link, { username, password }) {
 
 export async function leave(page, { username }) {
     await open(page, '/features/members/profile/');
-    await page.getByText('Delete account', { exact: true }).first().click();
+    if (await page.locator('#femanager_field_username').inputValue() !== username) {
+        throw new Error('The active profile does not match the demo account.');
+    }
+    await page.locator('section[aria-labelledby="femanager-delete-title"] summary').click();
     await sleep(400);
     page.once('dialog', (dialog) => dialog.accept());
     await page.locator('main details[open]').getByRole('button').last().click();
     await settled(page);
-    if (!(await page.getByText('Your account is deleted').count())) throw new Error(`${username} is still there, see ${new URL(page.url()).pathname}: ${(await page.locator('body').innerText()).slice(0, 300)}`);
+    await page.getByText('Your account has been deleted', { exact: true }).waitFor();
     console.log(`account ${username} deleted in its profile`);
 }

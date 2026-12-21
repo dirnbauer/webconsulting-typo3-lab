@@ -27,7 +27,8 @@ try {
     await region(page, file('register'), { at: page.locator('label[for="femanager_field_username"]'), left: 24, top: 40, width: 700, text: page.locator('label[for="femanager_field_username"]') });
     await region(page, file('register-name'), { at: page.locator('label[for="femanager_field_firstName"]'), left: 24, top: 40, width: 700, text: page.locator('label[for="femanager_field_firstName"]') });
     const link = await submitRegistration(page);
-    await region(page, file('mail'), { at: label('This e-mail was not sent'), left: 40, top: 54, width: 700, text: label('This e-mail was not sent') });
+    const mailTitle = page.locator('#member-demo-mail');
+    await region(page, file('mail'), { at: mailTitle, left: 40, top: 54, width: 700, text: mailTitle });
     await page.goto(link);
     await sleep(1000);
     const button = page.getByRole('button', { name: 'Confirm account' });
@@ -44,11 +45,11 @@ try {
         await region(page, file('search'), { at: label('Search members'), left: 24, top: 40, width: 700, text: label('Show all members') });
         await open(page, '/features/members/profile/');
         await refuseNewsletterField(page);
-        await region(page, file('profile'), { at: label('Your details'), left: 24, top: 40, width: 700, text: page.locator('main label').filter({ hasText: 'First name' }).first() });
-        await label('Delete account').click();
+        await region(page, file('profile'), { at: page.getByRole('form', { name: 'Your details' }), left: 24, top: 40, width: 700, text: page.locator('main label').filter({ hasText: 'First name' }).first() });
+        await page.locator('section[aria-labelledby="femanager-delete-title"] summary').click();
         await sleep(500);
         const last = page.locator('main details[open]').getByRole('button').last();
-        await region(page, file('delete'), { at: label('Delete account'), left: 40, top: 110, width: 700, text: last });
+        await region(page, file('delete'), { at: page.locator('#femanager-delete-title'), left: 40, top: 110, width: 700, text: last });
     } finally {
         await leave(page, person);
     }
