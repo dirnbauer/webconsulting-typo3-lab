@@ -19,12 +19,14 @@
 .research form .d-solr-command__bar { border-color: var(--line); }
 .research form .d-solr-command__input { font-size: 1rem; border: 0; padding: 0; width: auto; }
 .research .d-solr-filters__body { display: grid; gap: 1rem; }
+.research [data-filter-hint] { margin-bottom: .75rem; font-size: .9rem; }
 .research fieldset { min-inline-size: 0; }
 .research legend { font-weight: 650; margin-bottom: .4rem; }
 .research fieldset p { font-size: .9rem; margin-bottom: .5rem; }
 .research fieldset label:not(.list-facet) { display: grid; gap: .25rem; margin-top: .5rem; }
 .research fieldset input[type=date] { border-color: var(--line); font-size: 1rem; min-height: 2.5rem; color-scheme: inherit; }
 .research .list-facet { border-color: transparent; gap: .45rem; padding: .5rem .3rem; background: transparent; color: inherit; font-size: .93rem; min-height: 2.65rem; }
+.research .list-facet + .list-facet { margin-block-start: .375rem; }
 .research .list-facet:hover, .research .list-facet:has(:checked) { background: var(--accent); color: var(--accent-foreground); }
 .research .list-facet:has(:focus-visible) { outline: 2px solid currentColor; outline-offset: -2px; }
 .research .list-facet > svg { flex: none; width: 1.15rem; }

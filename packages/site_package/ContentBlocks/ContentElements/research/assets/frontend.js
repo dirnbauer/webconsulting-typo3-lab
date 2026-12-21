@@ -35,6 +35,7 @@ document.querySelectorAll(".research [data-related]").forEach(related);
 for (const form of document.querySelectorAll(".research form#treffer")) {
     const root = form.closest(".research");
     const filters = form.querySelector(".d-solr-filters");
+    filters.querySelector("[data-filter-hint]").hidden = false;
     const input = form.querySelector('input[type="search"]');
     const wide = matchMedia("(min-width: 900px)");
     const sync = () => { filters.open = wide.matches || !!form.querySelector('[role="alert"]'); };
@@ -50,8 +51,9 @@ for (const form of document.querySelectorAll(".research form#treffer")) {
     new MutationObserver(closeSuggestions).observe(input, { attributeFilter: ["aria-expanded"] });
 
     // Reuse the server-rendered Fluid components and keep the live Desiderio combobox.
-    let pending;
-    async function update(url, push) {
+    let pending, filterTimer;
+    async function update(url, push, automatic = false) {
+        clearTimeout(filterTimer);
         pending?.abort();
         const controller = new AbortController();
         pending = controller;
@@ -63,14 +65,40 @@ for (const form of document.querySelectorAll(".research form#treffer")) {
             const next = doc.querySelector(".research form#treffer");
             if (controller.signal.aborted) return;
             if (!next?.querySelector("[data-research-results]")) throw new Error();
-            for (const selector of [".d-solr-filters__body", "[data-research-results]"]) {
-                form.querySelector(selector).replaceWith(next.querySelector(selector));
+            form.querySelector("[data-research-results]").replaceWith(next.querySelector("[data-research-results]"));
+            if (automatic) {
+                // Solr reorders facets by count. Keep the date picker and mobile disclosure intact.
+                const focused = document.activeElement;
+                const groups = ".d-solr-filters fieldset:has(.list-facet)";
+                const replacements = next.querySelectorAll(groups);
+                filters.querySelectorAll(groups).forEach((group, index) => {
+                    const replacement = replacements[index];
+                    if (!replacement) return;
+                    const current = group.querySelectorAll("input");
+                    const updated = replacement.querySelectorAll("input");
+                    if (current.length === updated.length && [...current].every((field, i) => field.value === updated[i].value)) {
+                        // Keep the actual controls (and the screen reader's position) whenever possible.
+                        const counts = replacement.querySelectorAll("[data-slot=badge]");
+                        group.querySelectorAll("[data-slot=badge]").forEach((badge, i) => badge.replaceWith(counts[i]));
+                    } else {
+                        group.replaceWith(replacement);
+                    }
+                });
+                if (!focused.isConnected && focused.type === "checkbox") {
+                    const match = [...filters.querySelectorAll('input[type="checkbox"]')].find(
+                        field => field.name === focused.name && field.value === focused.value
+                    );
+                    match?.focus({ preventScroll: true });
+                }
+            } else {
+                filters.querySelector(".d-solr-filters__body").replaceWith(next.querySelector(".d-solr-filters__body"));
+                input.value = next.elements.namedItem(input.name).value;
+                sync();
             }
-            for (const field of form.querySelectorAll('input[type="hidden"], input[type="search"]')) {
+            for (const field of form.querySelectorAll('input[type="hidden"]')) {
                 field.value = next.elements.namedItem(field.name).value;
             }
             form.dataset.suggest = next.dataset.suggest;
-            sync();
             const previous = root.querySelector("[data-related]");
             const panel = doc.querySelector(".research [data-related]");
             if (panel?.dataset.related !== previous?.dataset.related) {
@@ -80,9 +108,10 @@ for (const form of document.querySelectorAll(".research form#treffer")) {
                     related(panel);
                 }
             }
-            if (push) history.pushState({ research: true }, "", url);
+            if (push && url.href !== location.href) history.pushState({ research: true }, "", url);
             root.querySelector("[data-research-status]").textContent =
                 form.querySelector('[data-slot="result-bar"] [role="status"]')?.textContent || "";
+            if (automatic) return;
             form.focus({ preventScroll: true });
             closeSuggestions();
             if (push || url.hash === "#treffer") form.scrollIntoView({ block: "start" });
@@ -93,12 +122,28 @@ for (const form of document.querySelectorAll(".research form#treffer")) {
         }
     }
 
+    function search(automatic) {
+        const url = new URL(form.action);
+        url.search = new URLSearchParams(new FormData(form));
+        if (automatic && !input.value.trim() && !filters.querySelector(":checked")
+            && ![...filters.querySelectorAll('input[type="date"]')].some(field => field.value)) {
+            url.searchParams.set("r[view]", "picks");
+        }
+        update(url, true, automatic);
+    }
+
+    filters.addEventListener("change", event => {
+        if (!event.target.matches('input[type="checkbox"], input[type="date"]')) return;
+        pending?.abort();
+        clearTimeout(filterTimer);
+        filterTimer = setTimeout(() => {
+            if (form.checkValidity()) search(true);
+        }, 200);
+    });
     form.addEventListener("submit", event => {
         if (event.defaultPrevented) return;
         event.preventDefault();
-        const url = new URL(form.action);
-        url.search = new URLSearchParams(new FormData(form));
-        update(url, true);
+        search(false);
     });
     form.addEventListener("click", event => {
         const link = event.target.closest(".d-solr-active-facets a, .research-actions a, .d-pagination a");

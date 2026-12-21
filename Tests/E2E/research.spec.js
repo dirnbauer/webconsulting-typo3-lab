@@ -36,8 +36,11 @@ test("Editorial picks lead one paged list and filters search the entire index", 
   const water = panel.getByRole("checkbox", { name: /Sauberes Trinkwasser/ });
   await water.focus();
   await water.press("Space");
-  await panel.getByRole("button", { name: "Filter anwenden" }).press("Enter");
   await expect(count).toContainText("55 Treffer");
+  await expect(water).toBeFocused();
+  await expect(water).toBeInViewport();
+  await expect(panel.locator("[data-research-status][role=status]")).toContainText("55 Treffer");
+  await expect(panel.locator(".list-facet:has(:focus-visible)")).toHaveCSS("outline-style", "solid");
   await expect(panel.locator('nav[aria-label="Ergebnisseiten"] li')).toHaveCount(6);
   await openFilters(panel);
   await expect(water).toBeChecked();
@@ -50,13 +53,37 @@ test("Editorial picks lead one paged list and filters search the entire index", 
   await panel.getByRole("checkbox", { name: /Forschungsprojekte/ }).check();
   await panel.getByLabel("Datum von").fill("2018-01-01");
   await panel.getByLabel("Datum bis").fill("2024-12-31");
-  await panel.getByRole("button", { name: "Suchen", exact: true }).click();
   await expect(count).toContainText("11 Treffer");
   await expect(cards.filter({ hasText: "Publikation" })).toHaveCount(0);
   await openFilters(panel);
   await panel.getByLabel("Datum von").fill("2025-01-01");
-  await panel.getByRole("button", { name: "Suchen", exact: true }).click();
   await expect(panel.getByRole("alert")).toContainText("Startdatum");
+});
+
+test("Facet changes update in place, keep spacing and restore picks on deselection", async ({ page }) => {
+  const panel = page.locator(".research");
+  const bar = panel.locator('[data-slot="result-bar"]');
+  await openFilters(panel);
+  const heat = panel.getByRole("checkbox", { name: /Hitze in der Stadt/ });
+  const water = panel.getByRole("checkbox", { name: /Sauberes Trinkwasser/ });
+  await heat.check();
+  await water.check();
+  await expect(bar).toContainText("115 Treffer");
+  await expect(panel.locator(".d-solr-filters")).toHaveJSProperty("open", true);
+  for (const group of await panel.locator("fieldset:has(.list-facet)").all()) {
+    const gap = await group.locator(".list-facet").evaluateAll(rows =>
+      rows[1].getBoundingClientRect().top - rows[0].getBoundingClientRect().bottom);
+    expect(gap).toBeGreaterThanOrEqual(4);
+  }
+  await heat.uncheck();
+  await expect(bar).toContainText("55 Treffer");
+  await water.uncheck();
+  await expect(bar).toContainText("300 Treffer");
+  await expect(panel.locator("article").first()).toContainText("Top Pick");
+  await page.goBack();
+  await expect(bar).toContainText("55 Treffer");
+  await openFilters(panel);
+  await expect(water).toBeChecked();
 });
 
 test("Research pagination shows up to ten consecutive pages without extra jump links", async ({ page }) => {
@@ -91,6 +118,12 @@ test("Free text, empty results and reset work by keyboard", async ({ page }) => 
 
 test("WCAG AA checks and reflow across colour schemes", async ({ page }) => {
   test.setTimeout(90000);
+  await checkBothSchemes(page);
+  const panel = page.locator(".research");
+  await openFilters(panel);
+  await expect(panel.locator("[data-filter-hint]")).toContainText("automatisch");
+  await panel.getByRole("checkbox", { name: /Forschungsprojekte/ }).press("Space");
+  await expect(panel.locator("[data-research-status]")).toContainText("102 Treffer");
   await checkBothSchemes(page);
 });
 
