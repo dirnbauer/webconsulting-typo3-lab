@@ -5,7 +5,10 @@ test("the calendar keeps the month in view and lists each conference once", asyn
   const calendar = page.locator("#event-calendar");
   await expect(calendar.getByRole("status")).toContainText("No events this month");
   await expect(calendar.getByRole("link", { name: "Show all events" })).toHaveAttribute("href", "/features/events/list/");
-  await calendar.locator('a[rel~="next"]').click();
+  const next = calendar.locator('a[rel~="next"]');
+  await expect(next).toHaveAccessibleName("January 2027");
+  await expect(next).toHaveAttribute("rel", /\bnofollow\b/);
+  await next.click();
   await expect(page).toHaveURL(/\/calendar\/2027\/1\/#event-calendar$/);
   await expect(calendar.getByRole("heading", { name: "January 2027" })).toBeInViewport();
   await expect(calendar.locator('[aria-current="true"]')).toHaveText("Jan");
@@ -17,6 +20,12 @@ test("the calendar keeps the month in view and lists each conference once", asyn
   const eventUrls = await agenda.evaluateAll(links);
   expect(new Set(eventUrls).size).toBe(eventUrls.length);
   expect(new Set(await dates.evaluateAll(links))).toEqual(new Set(eventUrls));
+  const previous = calendar.locator('a[rel~="prev"]');
+  await expect(previous).toHaveAccessibleName("December 2026");
+  await expect(previous).toHaveAttribute("rel", /\bnofollow\b/);
+  await previous.click();
+  await expect(page).toHaveURL(/\/calendar\/2026\/12\/#event-calendar$/);
+  await expect(calendar.locator('[aria-current="true"]')).toHaveText("Dec");
   await calendar.getByRole("link", { name: "Today" }).click();
   await expect(page).toHaveURL(/\/calendar\/#event-calendar$/);
   await expect(calendar.locator('[aria-current="date"]')).toHaveCount(1);

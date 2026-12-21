@@ -52,6 +52,14 @@ for (const path of [
       body: Buffer.from("iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNk+A8AAQUBAScY42YAAAAASUVORK5CYII=", "base64"),
     }));
     await page.goto(path);
+    if (path.startsWith("/features/addresses/")) {
+      const open = page.locator(".desiderio-address__map .map-embed__open");
+      await expect(open).toBeVisible();
+      await expect(open).toHaveAttribute("href", /^https:\/\/www\.openstreetmap\.org\//);
+      await expect(open).toHaveAttribute("target", "_blank");
+      await expect(open).toHaveAttribute("rel", /\bnoopener\b/);
+      await expect(open).toHaveAttribute("rel", /\bnoreferrer\b/);
+    }
     const map = page.locator(".lab-map").first();
     await map.scrollIntoViewIfNeeded();
     await expect(map.locator(".leaflet-tile-loaded").first()).toBeVisible();
