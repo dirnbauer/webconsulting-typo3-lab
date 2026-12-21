@@ -42,7 +42,9 @@ use Webconsulting\SitePackage\Translation\TranslationMemory;
  * on its content; `space: joined` joins any other block to the one above,
  * `space: default` keeps the section rhythm. `anchor` names a block (and its
  * steps or accordion items, "#anchor-2"). A page with `layout: reading` is a
- * Desiderio reading page (one text measure, tighter rhythm). A hero with an
+ * Desiderio reading page (one text measure, tighter rhythm). A page with
+ * `layout: stage-wall` uses the home layout. Its `centered` hero keeps the
+ * image reference but leaves the stage to the film. A hero with an
  * `image` uses an illustration by default, or a product screenshot with
  * `layout: dashboard`. Sources with `collapsed: true` are
  * an accordion, one item per `group`.
@@ -411,6 +413,7 @@ final class DeveloperToolsPayload
                 'match' => ['pid' => $pid, 'slug' => $page['slug'], 'sys_language_uid' => 0],
                 'set' => (isset($page['doktype']) ? ['doktype' => (int)$page['doktype']] : [])
                     + (isset($page['fe_group']) ? ['fe_group' => (string)$page['fe_group']] : [])
+                    + (($page['layout'] ?? '') === 'stage-wall' ? ['backend_layout' => 'pagets__StageWall'] : [])
                     + array_map(intval(...), array_intersect_key($page, ['no_index' => true, 'no_search' => true]))
                     + [
                     'slug' => $page['slug'],
@@ -828,15 +831,16 @@ final class DeveloperToolsPayload
 
         switch ($type) {
             case 'hero':
-                $dashboard = ($block['layout'] ?? '') === 'dashboard';
-                if (!$dashboard && !isset($block['image'])) {
+                $layout = $block['layout'] ?? '';
+                $dashboard = $layout === 'dashboard';
+                if (!$dashboard && $layout !== 'centered' && !isset($block['image'])) {
                     $set += ['CType' => 'desiderio_headerpage', 'eyebrow' => $text('eyebrow'), 'header' => $text('header'), 'subheadline' => $text('text'), 'variant' => 'left'];
                     break;
                 }
                 $set += ['header' => $text('header'), 'subheadline' => $text('text')];
-                $split = ($block['layout'] ?? '') === 'split';
+                $hero = in_array($layout, ['split', 'centered'], true);
                 $set += match (true) {
-                    $split => ['CType' => 'desiderio_hero', 'variant' => 'split', 'image_position' => 'right', 'badge_text' => $text('eyebrow')],
+                    $hero => ['CType' => 'desiderio_hero', 'variant' => $layout, 'image_position' => 'right', 'badge_text' => $text('eyebrow')],
                     $dashboard => ['CType' => 'desiderio_herosaas'],
                     default => ['CType' => 'desiderio_heroillustration', 'image_position' => 'right'],
                 };
@@ -848,11 +852,11 @@ final class DeveloperToolsPayload
                 }
                 if (!isset($block['image'])) {
                     // The linked model guides present their diagram in the hardware section.
-                    $files = ['illustration' => [], 'dashboard_image' => []];
+                    $files = $hero ? ['hero_image' => []] : ['illustration' => [], 'dashboard_image' => []];
                     break;
                 }
                 $library = $block['image']['library'] ?? null;
-                $field = $split ? 'hero_image' : ($dashboard ? 'dashboard_image' : 'illustration');
+                $field = $hero ? 'hero_image' : ($dashboard ? 'dashboard_image' : 'illustration');
                 $files = [$field => [[
                     'source' => ($library ? 'EXT:desiderio/Resources/Public/Styleguide/' . $library . '/' : self::IMAGE_DIRECTORY) . $block['image']['file'],
                     'folder' => $library ? '1:/desiderio-styleguide/' : self::IMAGE_FOLDER,

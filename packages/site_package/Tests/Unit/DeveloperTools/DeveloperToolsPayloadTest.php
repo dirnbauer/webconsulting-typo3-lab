@@ -50,6 +50,18 @@ final class DeveloperToolsPayloadTest extends TestCase
         self::assertSame([], self::section()->problems(dirname(__DIR__, 3) . '/Resources/Public/Images/DeveloperTools'));
     }
 
+    public function testPracticeOverviewUsesTheHomeStageWithACenteredHero(): void
+    {
+        $records = array_column(DeveloperToolsPayload::practice()->payload(self::ROOT)['records'], null, 'key');
+        $page = $records[DeveloperToolsPayload::pageKey('updates')]['set'];
+        $hero = $records[DeveloperToolsPayload::elementKey('updates', 'hero')];
+        self::assertSame('pagets__StageWall', $page['backend_layout']);
+        self::assertArrayNotHasKey('backend_layout_next_level', $page);
+        self::assertSame('desiderio_hero', $hero['set']['CType']);
+        self::assertSame('centered', $hero['set']['variant']);
+        self::assertStringEndsWith('/updates.webp', $hero['files']['hero_image'][0]['source']);
+    }
+
     public function testPracticeSeedsPairedScreenshots(): void
     {
         $section = DeveloperToolsPayload::practice();

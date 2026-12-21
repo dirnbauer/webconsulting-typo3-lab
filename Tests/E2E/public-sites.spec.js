@@ -35,6 +35,12 @@ for (const language of ["en", "de", "zh", "hu"]) {
       const media = await page.request.head(url);
       expect(media.ok()).toBeTruthy();
       if (path === updates) {
+        const headline = page.locator('main [data-sw="hero"] .hero__headline');
+        await expect(headline).toHaveCSS("text-align", "center");
+        await expect(page.locator('main [data-sw="hero"] img')).toHaveCount(0);
+        const player = await film.boundingBox();
+        expect(player.width).toBeGreaterThan(250);
+        expect(player.y).toBeGreaterThan((await headline.boundingBox()).y);
         const diagram = page.locator("main iframe[data-anx-diagram-frame]");
         await expect(diagram).toHaveAttribute("src", new RegExp("typo3-upgrade-" + language + ".html"));
         await diagram.scrollIntoViewIfNeeded();
