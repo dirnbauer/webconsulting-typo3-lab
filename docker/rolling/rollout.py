@@ -59,7 +59,7 @@ def revision(value):
     return value
 
 
-def launch(source, sha, name, role, image):
+def container_options(source, sha, name, role):
     net = source['Config']['Labels']['traefik.docker.network']
     require(re.fullmatch('[a-z0-9]{20,32}', net), 'Unexpected network')
     mounts = {m['Destination']: m for m in source['Mounts'] if m['Destination'] != CACHE}
@@ -85,7 +85,12 @@ def launch(source, sha, name, role, image):
                COOLIFY_CONTAINER_NAME=name)
     for k in env:
         opt += ['--env', k]
-    cid = docker('create', *opt, image, env={**os.environ, **env})
+    return opt, {**os.environ, **env}
+
+
+def launch(source, sha, name, role, image):
+    opt, env = container_options(source, sha, name, role)
+    cid = docker('create', *opt, image, env=env)
     created = inspect(cid)
     require(any(m['Destination'] == CACHE and m.get('Name') for m in created['Mounts']), 'Cache not isolated')
     require(created['Image'] == image, 'Container image differs from validated image')
