@@ -37,6 +37,10 @@ def run(action, site=None, only=None):
                # First boot writes settings.php. Only touch this container's local
                # config and anonymous cache, never change shared volume ownership.
                'chown www-data:www-data config/system/settings.php var/cache; '
+               # Compile the large TCA schema in a process which exits before
+               # the queue manager and its first worker share the memory budget.
+               'as_www() { setpriv --reuid=www-data --regid=www-data --init-groups "$@"; }; '
+               'as_www php -d memory_limit=1536M vendor/bin/typo3 cache:warmup --group system --no-interaction; '
                'exec setpriv --reuid=www-data --regid=www-data --init-groups php "$@"', 'php',
                '-d', 'memory_limit=1536M', 'vendor/bin/typo3', 'sitepackage:solr:reindex',
                '--no-interaction']

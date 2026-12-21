@@ -660,6 +660,10 @@ EXT:solr renders uncached pages inside the PHP CLI. On 21 December 2026 the
 web cgroup reached 5.5 GiB during a rebuild and Linux killed two Apache
 processes. The indexer now uses the active image with a private cache, a
 2304 MiB memory limit and 1.5 CPUs. It never serves traffic or runs migrations.
+System caches warm in a separate process. The queue manager runs at most
+50 items per PHP worker, sequentially, so rendering state cannot accumulate
+over the entire site. If interrupted after a site was queued, resume with
+`--pending` for that site. Rebuild any sites not yet queued separately.
 Docker removes the temporary container and its cache on exit.
 
 ## Memory: why Apache is capped at six workers
