@@ -19,6 +19,23 @@ user. The command uses the configured nr-vault provisioner and stores the
 credentials encrypted under `jobs_smtp_account`. Server-side frontend access is
 required for anonymous submissions. Leave the global mail transport unchanged.
 
+## Checking production email
+
+Hetzner manages the DNS records for `curt.at` separately from deployments.
+The job form uses DKIM selector `default2309`. DMARC starts with `p=none` for
+the domain and subdomains, relaxed alignment and no reporting address. Review
+all legitimate senders before moving to quarantine or rejection.
+
+Run `bash Build/Scripts/check-job-mail-dns.sh` with `dig` installed. It checks
+that the authoritative servers agree on SPF, DKIM and DMARC. After a key
+rotation, pass the new selector as the first argument.
+
+For an end-to-end check, submit one clearly marked test application with an
+inbox you control. Confirm the application was saved, both messages were
+accepted and the new receipt's receiving server reports `spf=pass`, `dkim=pass`
+and `dmarc=pass` for the expected sender domain. Verify replies go to
+`jobs@webconsulting.at`, then remove only the test application.
+
 ## Job search with Solr
 
 Under **Jobs and applications → Job search with Solr**, open `/features/jobs/search/`.
