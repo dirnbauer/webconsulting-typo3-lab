@@ -42,7 +42,7 @@ blocks:
       hu: 'A munkáltatók, a kapcsolattartók és az állások kitaláltak. A városok valódiak.'
   - id: live-pages
     type: cards
-    columns: '2'
+    columns: '3'
     items:
       - icon: search
         link: '@page:jobslist'
@@ -68,6 +68,18 @@ blocks:
           de: '<p>Bewerben Sie sich initiativ oder öffnen Sie das Formular über eine Stelle, um deren Titel zu übernehmen. Die Stellen sind Beispiele. Das Formular speichert Ihre Angaben.</p>'
           zh: '<p>您可以直接提交申请，也可以从职位页面打开表单以带入职位名称。职位仅为示例，提交的信息会被保存。</p>'
           hu: '<p>Jelentkezhet közvetlenül, vagy megnyithatja az űrlapot egy állás oldaláról a munkakör megadásához. Az állások példák. Az űrlap tárolja a beküldött adatokat.</p>'
+      - icon: layers
+        link: '@page:jobssearch'
+        title:
+          en: 'Job search with Solr'
+          de: 'Stellensuche mit Solr'
+          zh: '用 Solr 搜索职位'
+          hu: 'Álláskeresés Solrral'
+        text:
+          en: '<p>Start typing to see suggested jobs. Combine filters to find part-time work in Vienna or a remote role for someone starting their career.</p>'
+          de: '<p>Schon beim Tippen erscheinen passende Stellen. Kombinieren Sie Filter für Teilzeit in Wien oder eine Remote-Stelle zum Berufseinstieg.</p>'
+          zh: '<p>输入时即可看到职位建议。组合筛选条件，查找维也纳的兼职工作或适合新人的远程职位。</p>'
+          hu: '<p>Gépelés közben megjelennek az állásjavaslatok. A szűrők kombinálásával bécsi részmunkaidős vagy pályakezdőknek szóló távoli állásokat találhat.</p>'
   - id: visitors
     type: section
     anchor: visitors

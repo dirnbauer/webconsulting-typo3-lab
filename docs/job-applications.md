@@ -19,12 +19,40 @@ user. The command uses the configured nr-vault provisioner and stores the
 credentials encrypted under `jobs_smtp_account`. Server-side frontend access is
 required for anonymous submissions. Leave the global mail transport unchanged.
 
-After deploying the PHP changes, run the following in the web container as the
-web user. Verify the page IDs against the output of the first command.
+## Job search with Solr
+
+Under **Jobs and applications → Job search with Solr**, open `/features/jobs/search/`.
+The existing list at `/features/jobs/list/` stays available. These examples use
+the 40 fictional postings in the lab. Each quick search starts a fresh search.
+Submitting a keyword keeps the selected filters.
+
+| Visitor goal | Try it | Expected outcome |
+| --- | --- | --- |
+| Work part-time in Vienna | Choose **Part-time in Vienna**, then search for `PHP`. | Two positions match the schedule and city. Adding PHP leaves the TYPO3 developer position. |
+| Start a career remotely | Choose **Entry-level remote jobs**. | Four postings match both filters. Remove the career level to see all six remote jobs. |
+| Get practical experience | Choose **Internships** and follow the job title. | The front-end internship opens in the existing job detail view. |
+| Explore an industry | Select **Information technology** under Category, then **Remote possible**. | Eight IT roles narrow to four. Each filter can be removed separately. |
+| Find a skill or employer | Type `PHP` and choose a suggested job, or search for `Brückstein`. | Suggestions lead straight to job details. The employer search returns four jobs. |
+| Recover from an empty search | Search for `xyzzzz123`, then choose **Show all jobs**. | The empty state gives guidance and the link restores the full list. |
+
+The JobSearch site set scopes EXT:solr results and suggestions to postings on
+this slug. It reuses Desiderio's job index, facet mappings, responsive filters,
+suggest controller and result bar. The Fluid organism `JobSearch` composes the
+search controls and quick links. The `JobResult` molecule combines the Desiderio
+record card, badges, highlighted snippets and job facts. The quick links use the
+indexed city and career level in the page language. Keep the `vienna` and `entry`
+translations in sync with the sample records.
+
+## Updating the job pages
+
+Run the following in the web container as the web user. Verify the page IDs
+and set `JOBS_SEARCH_UID` to the default-language page UID for
+`/features/jobs/search` after seeding. The UID varies by installation.
 
 ```sh
 vendor/bin/typo3 sitepackage:seed-developer-tools --feature=jobs --allow-production
 vendor/bin/typo3 sitepackage:films:seed --film=jobs --allow-production
-vendor/bin/typo3 sitepackage:content:translate --site=desiderio --pages=10934,10937,10938 --fail-on-missing --allow-production
+vendor/bin/typo3 sitepackage:content:translate --site=desiderio --pages="10934,10937,10938,${JOBS_SEARCH_UID:?Set the job search page UID}" --fail-on-missing --allow-production
+vendor/bin/typo3 cache:flush --group=system
 vendor/bin/typo3 cache:flush --group=pages
 ```

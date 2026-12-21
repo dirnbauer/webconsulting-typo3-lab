@@ -1,0 +1,27 @@
+<html xmlns:d="http://typo3.org/ns/Webconsulting/Desiderio/Components/ComponentCollection"
+      xmlns:di="http://typo3.org/ns/Webconsulting/Desiderio/ViewHelpers"
+      data-namespace-typo3-fluid="true">
+<f:argument name="document" type="object"/>
+<f:argument name="query" type="string" optional="true" default=""/>
+
+<d:molecule.recordCard layout="row" headingTag="h3" class="search-result results-entry d-solr-result-card"
+    attributes="{data-document-id: document.id, data-document-url: document.url}">
+    <f:fragment name="badges">
+        <f:for each="{document.category_stringM}" as="category">
+            <d:atom.badge variant="secondary">{category}</d:atom.badge>
+        </f:for>
+        <f:if condition="{document.jobCareerLevel_stringS}">
+            <d:atom.badge variant="outline">{document.jobCareerLevel_stringS}</d:atom.badge>
+        </f:if>
+    </f:fragment>
+    <f:fragment name="title">
+        <d:atom.link variant="title" href="{document.url}">
+            <di:searchSnippet text="{document.title}" query="{query}" maxCharacters="140"/>
+        </d:atom.link>
+    </f:fragment>
+    <f:fragment name="text">
+        <p class="result-content"><di:searchSnippet text="{document.content}" query="{query}" maxCharacters="175" /></p>
+    </f:fragment>
+    <f:fragment name="facts"><f:slot /></f:fragment>
+</d:molecule.recordCard>
+</html>

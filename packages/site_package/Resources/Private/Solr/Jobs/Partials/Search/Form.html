@@ -1,0 +1,10 @@
+<html xmlns:lab="http://typo3.org/ns/Webconsulting/SitePackage/Components/ComponentCollection"
+      data-namespace-typo3-fluid="true">
+<f:argument name="search" type="object" optional="true"/>
+<f:argument name="additionalFilters" type="array" optional="true"/>
+<f:argument name="pluginNamespace" type="string"/>
+<f:argument name="resultSet" type="object"/>
+<f:section name="Form">
+    <lab:organism.jobSearch namespace="{pluginNamespace}" query="{resultSet.usedQuery.rawSearchTerm}" additionalFilters="{additionalFilters}" />
+</f:section>
+</html>
