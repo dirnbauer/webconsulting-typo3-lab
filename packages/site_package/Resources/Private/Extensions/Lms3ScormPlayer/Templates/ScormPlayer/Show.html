@@ -1,0 +1,52 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers"
+      xmlns:d="http://typo3.org/ns/Webconsulting/Desiderio/Components/ComponentCollection"
+      data-namespace-typo3-fluid="true">
+<f:asset.css identifier="lab-scorm" href="EXT:site_package/Resources/Public/Css/scorm.css"/>
+<d:layout.section spacing="sm">
+    <d:layout.container>
+        <div class="lab-scorm">
+            <f:if condition="{unavailable}">
+                <f:then>
+                    <p class="lab-scorm__bar" role="status">
+                        <d:atom.icon name="info" size="sm"/>
+                        <f:translate key="player.unavailable.{unavailable}"/>
+                    </p>
+                </f:then>
+                <f:else>
+                    <div class="lab-scorm__bar">
+                        <d:atom.badge variant="secondary">SCORM {f:if(condition: package.version2004, then: '2004', else: '1.2')}</d:atom.badge>
+                        <f:if condition="{user} && {settings.runtimemode} != 'nonfe'">
+                            <f:then>
+                                <span><d:atom.icon name="user" size="sm"/> <f:translate key="site_package.scorm:member"/></span>
+                            </f:then>
+                            <f:else>
+                                <span><d:atom.icon name="monitor" size="sm"/> <f:translate key="site_package.scorm:guest"/></span>
+                            </f:else>
+                        </f:if>
+                        <f:if condition="{settings.showCourseIndex}">
+                            <f:variable name="indexPage" value="{f:cObject(typoscriptObjectPath: 'lib.labScormParent')}"/>
+                            <d:atom.button variant="outline" size="sm" href="{f:uri.page(pageUid: indexPage, section: 'courses')}">
+                                <d:atom.icon name="arrow-left" size="sm"/> <f:translate key="site_package.scorm:courses"/>
+                            </d:atom.button>
+                        </f:if>
+                    </div>
+                    <iframe class="scorm-player-frame" width="100%" height="{frame.height}" style="height: {frame.height}px" src="{package.startFile}"
+                            allow="fullscreen; autoplay" title="{package.name}"{f:if(condition: frame.fitContent, then: ' data-scorm-fit-content="1"')}></iframe>
+                    <f:if condition="{settings.link}">
+                        <div class="scorm-next-link"{f:if(condition: completed, else: ' style="display: none;"')}>
+                            <div class="lab-scorm__bar">
+                                <span><d:atom.icon name="circle-check" size="sm"/> <f:translate key="site_package.scorm:done"/></span>
+                                <d:atom.button typolink="{settings.link}">
+                                    <f:if condition="{settings.linkLabel}" then="{settings.linkLabel}" else="{f:translate(key: 'player.next')}"/>
+                                    <d:atom.icon name="arrow-right" size="sm"/>
+                                </d:atom.button>
+                            </div>
+                        </div>
+                    </f:if>
+                    <f:render partial="Scorm/JavaScript" arguments="{_all}"/>
+                </f:else>
+            </f:if>
+        </div>
+    </d:layout.container>
+</d:layout.section>
+</html>

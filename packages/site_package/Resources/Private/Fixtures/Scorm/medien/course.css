@@ -1,0 +1,68 @@
+* { box-sizing: border-box; }
+[hidden], .poster :is(.klassenchat,.eltern,.unterricht) { display:none; }
+body.klassenchat .klassenchat, body.eltern .eltern, body.unterricht .unterricht { display:block; }
+:root { font: 1rem/1.48 system-ui,sans-serif; color:#21213c; background:#fff; }
+body { margin:0; --main:#afa5ff; --tint:#eeeaff; --accent:#4b35b4; }
+body.eltern { --main:#ffac8c; --tint:#fff0df; --accent:#953911; }
+body.unterricht { --main:#71d7bd; --tint:#e1f7ed; --accent:#086052; }
+header, .brand, #sponsor:not([hidden]), .meta { display:flex; align-items:center; gap:.45rem; }
+header, .meta { justify-content:space-between; }
+header { padding:.85rem 4%; border-bottom:1px solid #e8e8ed; }
+.brand { font-weight:750; letter-spacing:-.03em; }
+.brand span { font-size:1.75rem; line-height:1; color:var(--accent); }
+#sponsor small { color:#555568; font-size:.75rem; margin-right:.25rem; }
+#sponsor img { object-fit:contain; }
+main { width:min(92%,65rem); margin:0 auto; padding:clamp(1.3rem,4vw,3rem) 0; }
+#intro:not([hidden]) { display:grid; grid-template-columns:1.3fr 1fr; align-items:center; gap:4%; }
+h1,h2,p { margin:0; }
+h1 { margin:.75rem 0 1rem; letter-spacing:-.045em; font-size:clamp(1.6rem,3vw,2.25rem); line-height:1.1; text-wrap:balance; }
+#intro h1 { font-size:clamp(2rem,4.7vw,3.8rem); max-width:16ch; }
+h2 { font-size:1.08rem; line-height:1.35; margin:1.25rem 0 .75rem; }
+.tag, .meta, .message b { color:var(--accent); font-weight:700; font-size:.9rem; }
+#introText { font-size:1.12rem; }
+#goal { margin:.8rem 0 1.6rem; color:#51516b; }
+#duration { display:inline-block; margin:.6rem; color:#494961; }
+button, summary { cursor:pointer; font:inherit; }
+button { min-height:46px; border:1px solid #bbbcca; background:white; padding:.7rem 1rem; border-radius:.8rem; color:inherit; text-align:left; }
+button:enabled:hover { background:var(--tint); border-color:var(--accent); }
+.primary { display:inline-flex; align-items:center; gap:1rem; border-color:#21213c; background:#21213c; color:white; font-weight:650; }
+.primary:enabled:hover { background:var(--accent); }
+:focus-visible { outline:3px solid var(--accent); outline-offset:3px; }
+h1:focus, #feedback:focus { outline:none; }
+#exercise, #result { margin:auto; max-width:49rem; }
+progress { width:100%; height:.45rem; display:block; margin:.5rem 0 1.25rem; accent-color:var(--accent); }
+.message, #feedback { background:var(--tint); padding:1rem 1.2rem; border-radius:1rem; }
+.message b { display:block; margin-bottom:.25rem; }
+#choices { display:grid; gap:.55rem; }
+#choices button { display:flex; align-items:center; gap:.9rem; }
+#choices button span { flex:none; background:#f2f2f6; border-radius:.45rem; width:1.9rem; line-height:1.9; text-align:center; font-weight:650; }
+#choices button:disabled { cursor:default; opacity:1; }
+#choices button[aria-pressed=true] { border-color:var(--accent); box-shadow:inset 0 0 0 1px var(--accent); }
+#choices button[aria-pressed=true] span { background:var(--accent); color:white; }
+#feedback { margin-top:1rem; scroll-margin-block:1rem; }
+#feedback p { margin:.35rem 0 .85rem; }
+ol { padding-left:1.6rem; }
+li { padding:.45rem; }
+li::marker { color:var(--accent); font-weight:700; }
+details { margin:1.3rem 0; }
+summary { color:var(--accent); font-weight:650; }
+#review p { margin:.5rem 0; }
+#warning { border-left:4px solid #b94118; padding:.5rem; margin-bottom:1rem; }
+#result button { margin:0 .4rem .5rem 0; }
+@media(max-width:700px) {
+    header { font-size:.88rem; }
+    #sponsor:not([hidden]) { display:grid; grid-template-columns:auto auto; gap:0 .3rem; line-height:1.2; }
+    #sponsor img { grid-row:1/3; grid-column:1; width:26px; }
+    #sponsor small { font-size:.65rem; }
+    #intro:not([hidden]) { display:block; }
+    .poster { width:min(70%,15rem); margin:1rem auto 0; }
+    #introText { font-size:1rem; }
+    #choices button { align-items:flex-start; padding:.7rem; gap:.6rem; }
+    .message, #feedback { padding:.85rem; }
+    .meta { font-size:.8rem; }
+}
+@media print {
+    #score, details, button, #warning { display:none !important; }
+    main { width:100%; }
+    .message { border:1px solid; }
+}

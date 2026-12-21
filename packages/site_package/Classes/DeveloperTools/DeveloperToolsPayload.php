@@ -29,7 +29,9 @@ use Webconsulting\SitePackage\Translation\TranslationMemory;
  * use two more things. A `plugin` block places a frontend plugin: `ctype`,
  * `pages` (the page key of the record folder), `set` (further tt_content
  * fields) and `flexform` (sheet => field => value). "@page:<key>" inside a
- * FlexForm value becomes the uid of that page. A page with `plain: true`
+ * FlexForm value becomes the uid of that page. The LMS3 plugin also
+ * takes `scorm: {name, file}` for its package record and ZIP fixture.
+ * A page with `plain: true`
  * shows its own title and needs no hero; `doktype: 254` makes it a folder,
  * `nav_hide: true` keeps it out of the menu, `no_index` and `no_search` out of
  * search engines and the site search, `fe_group` protects it. `uid` is
@@ -69,6 +71,12 @@ final class DeveloperToolsPayload
     ];
     /** A source read on another day names it on the item: `read: '2026-12-06'`. `read: none` is our own record, which has no reading date. */
     public const SOURCES_DATES = [
+        '2026-12-21' => [
+            'en' => 'read on 21 December 2026',
+            'de' => 'gelesen am 21. Dezember 2026',
+            'zh' => '2026 年 12 月 21 日查阅',
+            'hu' => 'olvasva: 2026. december 21.',
+        ],
         '2026-12-20' => [
             'en' => 'read on 20 December 2026',
             'de' => 'gelesen am 20. Dezember 2026',
@@ -312,6 +320,17 @@ final class DeveloperToolsPayload
                     if (preg_match('/^[a-z0-9_]+$/', (string)($block['ctype'] ?? '')) !== 1) {
                         $problems[] = sprintf('%s:%s: a plugin needs its ctype.', $key, $id);
                     }
+                    if (isset($block['scorm'])) {
+                        $file = (string)($block['scorm']['file'] ?? '');
+                        if (($block['ctype'] ?? '') !== 'lms3scormplayer_scormplayeriframe'
+                            || !is_array($block['flexform']['sDEF'] ?? null)
+                            || trim((string)($block['scorm']['name'] ?? '')) === ''
+                            || !preg_match('/^[a-z0-9-]+\.zip$/', $file)
+                            || !is_file(dirname(__DIR__, 2) . '/Resources/Private/Fixtures/Scorm/' . $file)
+                        ) {
+                            $problems[] = sprintf('%s:%s: invalid SCORM player or missing ZIP fixture.', $key, $id);
+                        }
+                    }
                     foreach (self::pluginPages($block) as $target) {
                         if (!isset($keys[$target])) {
                             $problems[] = sprintf('%s:%s: the plugin names the unknown page "%s".', $key, $id, $target);
@@ -524,9 +543,15 @@ final class DeveloperToolsPayload
         foreach ($this->pages as $page) {
             foreach ($page['blocks'] ?? [] as $block) {
                 if (($block['type'] ?? '') === 'plugin' && is_array($block['flexform'] ?? null)) {
+                    $element = self::elementKey((string)$page['key'], (string)$block['id']);
+                    if (isset($block['scorm'])) {
+                        // This spelling is part of LMS3's FlexForm schema.
+                        $block['flexform']['sDEF']['settings.scrompackage'] = $keys[$element . '_package']
+                            ?? throw new \RuntimeException('Missing SCORM package for ' . $element);
+                    }
                     $records[] = [
                         'table' => 'tt_content',
-                        'uid' => (int)$keys[self::elementKey((string)$page['key'], (string)$block['id'])],
+                        'uid' => (int)$keys[$element],
                         'action' => 'update',
                         'set' => ['pi_flexform' => self::flexForm($block['flexform'], $keys)],
                     ];
@@ -886,6 +911,21 @@ final class DeveloperToolsPayload
                 }
                 break;
             case 'plugin':
+                if (isset($block['scorm'])) {
+                    $package = $block['scorm'];
+                    $children[] = [
+                        'table' => 'tx_lms3scormplayer_domain_model_scormpackage',
+                        'action' => 'create',
+                        'key' => $key . '_package',
+                        'pid' => $pid,
+                        'match' => ['pid' => $pid, 'name' => $package['name'], 'sys_language_uid' => 0],
+                        'set' => ['name' => $package['name'], 'sys_language_uid' => 0],
+                        'files' => ['zip_file' => [[
+                            'source' => 'EXT:site_package/Resources/Private/Fixtures/Scorm/' . basename($package['file']),
+                            'folder' => '1:/lab-scorm/',
+                        ]]],
+                    ];
+                }
                 $set += ['CType' => (string)$block['ctype'], 'header' => $text('header')]
                     + (isset($block['pages']) ? ['pages' => '@' . self::pageKey((string)$block['pages'])] : [])
                     + (array)($block['set'] ?? []);

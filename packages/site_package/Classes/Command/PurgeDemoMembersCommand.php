@@ -66,6 +66,7 @@ final class PurgeDemoMembersCommand extends Command
         foreach (array_chunk($accounts, 200) as $uids) {
             $this->delete('fe_sessions', 'ses_userid', $uids);
             $this->delete('tx_femanager_domain_model_log', 'user', $uids);
+            $this->delete('tx_lms3scormplayer_domain_model_userscormpackage', 'user', $uids);
             $this->delete('fe_users', 'uid', $uids);
         }
         $io->success(sprintf('%d demo accounts deleted.', count($accounts)));

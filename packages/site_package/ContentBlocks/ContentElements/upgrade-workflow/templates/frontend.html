@@ -5,7 +5,7 @@
 <f:asset.css identifier="typewright-diagram" href="EXT:site_package/Resources/Public/Css/typewright-diagram.css" />
 <f:asset.script identifier="anx-protocol-diagram" src="EXT:agent_nexus/Resources/Public/JavaScript/protocol-diagram.js" type="module" />
 <f:variable name="language" value="{sp:guideLanguage()}"/>
-<f:variable name="workflow" value="{f:if(condition: '{data.variant} == review || {data.variant} == kaniko', then: data.variant, else: 'upgrade')}"/>
+<f:variable name="workflow" value="{f:if(condition: '{data.variant} == review || {data.variant} == kaniko || {data.variant} == scorm', then: data.variant, else: 'upgrade')}"/>
 <f:variable name="diagramUrl" value="{f:uri.resource(path:'Diagrams/typo3-{workflow}-{language}.html', extensionName:'site_package')}"/>
 <d:layout.section frame="{data.frame_class}" spaceBefore="{data.space_before_class}" spaceAfter="{data.space_after_class}">
     <d:layout.container>

@@ -1,0 +1,94 @@
+{
+  "title": "Echt oder aus dem Kontext?",
+  "audience": "Lehrkräfte der Sekundarstufe I · 6. bis 8. Schulstufe",
+  "duration": "10–12 Minuten",
+  "intro": "Ein Foto zeigt eine überflutete Turnhalle. Angeblich fällt morgen der Unterricht aus. Ihre Klasse will wissen, ob das Bild mit KI erzeugt wurde.",
+  "goal": "Sie moderieren eine Quellenprüfung, unterscheiden Bild und Behauptung und planen eine 15-minütige Übung für Ihre Klasse.",
+  "tool": "Unterrichtsplan für 15 Minuten",
+  "takeaway": [
+    "0–3 Minuten · Zeigen Sie die erfundene Meldung „Morgen schulfrei wegen Hochwasser!“ mit der Bildbeschreibung „Turnhalle, Wasser auf dem Boden“. Sammeln Sie Beobachtungen und Behauptungen getrennt.",
+    "3–10 Minuten · Verteilen Sie drei Hinweise: Die erste Nachricht hat kein Datum. Das Bild erschien vor zwei Jahren in einem anderen Ort. Die eigene Schule bestätigt heute den regulären Unterricht. Paare ordnen jeder Aussage einen Beleg zu.",
+    "10–15 Minuten · Jedes Paar schreibt eine Korrektur ohne Bild. Zum Abschluss nennt jedes Kind einen noch offenen Punkt und eine Stelle, die ihn klären könnte."
+  ],
+  "action": "Prüfkriterium: Die Klasse kann erklären, weshalb ein echtes Bild eine falsche Behauptung stützen kann. Nutzen Sie erfundene Ortsnamen und lassen Sie private Chats geschlossen.",
+  "steps": [
+    {
+      "topic": "Beobachten",
+      "title": "Eine aufgeregte Klasse",
+      "sender": "Stundenbeginn · 08:00",
+      "message": "„Morgen schulfrei! Unsere Turnhalle steht unter Wasser!“ Auf einem Bild sind eine Halle, ein Basketballkorb und Wasser zu sehen. Ein Ortsschild fehlt.",
+      "question": "Mit welcher Frage eröffnen Sie die Prüfung?",
+      "options": [
+        ["„Was sehen wir auf dem Bild und was behauptet erst der Begleittext?“", "Trennen Sie die Antworten an der Tafel. Wasser ist zu sehen. Ort, Datum und Unterrichtsausfall sind zusätzliche Behauptungen."],
+        ["„Wer glaubt, dass morgen schulfrei ist?“", "Eine Abstimmung zeigt die Stimmung. Für den Wahrheitsgehalt brauchen Sie Belege. Beginnen Sie mit dem, was alle sehen können."],
+        ["„Wer hat das zuerst in den Klassenchat gestellt?“", "Die Frage kann einzelne Kinder bloßstellen. Arbeiten Sie mit einer anonymisierten Fallbeschreibung und suchen Sie die ursprüngliche Quelle."]
+      ],
+      "answer": 0
+    },
+    {
+      "topic": "Quellensuche",
+      "title": "Vier Posts, eine Quelle",
+      "sender": "Gruppenarbeit · 08:03",
+      "message": "Vier lokale Profile zeigen dieselbe Aufnahme mit exakt demselben Tippfehler. Alle verweisen auf den gleichen undatierten Beitrag.",
+      "question": "Welchen Arbeitsauftrag erhält die Gruppe?",
+      "options": [
+        ["Die Gruppe zählt die Likes aller vier Beiträge zusammen.", "Die Summe misst Aufmerksamkeit. Sie sagt nichts darüber, ob jemand die Turnhalle selbst gesehen hat."],
+        ["Die Gruppe nimmt den ältesten der vier Posts als gesicherte Quelle.", "Der älteste gefundene Beitrag kann selbst eine Kopie sein. Prüfen Sie, wohin er verweist."],
+        ["Die Gruppe zeichnet die Verweise nach und sucht eine unabhängige Bestätigung.", "Vier Kopien können auf dieselbe Behauptung zurückgehen. Eine aktuelle Auskunft der betroffenen Schule hat für die Frage nach dem Unterricht besonderes Gewicht."]
+      ],
+      "answer": 2
+    },
+    {
+      "topic": "Kontext",
+      "title": "Ein älterer Treffer",
+      "sender": "Materialkarte · 08:05",
+      "message": "Ein Zeitungsarchiv zeigt dasselbe Foto bereits vor zwei Jahren. Die Bildlegende nennt eine Nachbargemeinde.",
+      "question": "Welche Schlussfolgerung lässt der Fund zu?",
+      "options": [
+        ["Heute kann es in der eigenen Schule keinen Wasserschaden geben.", "Das alte Foto belegt nichts über den heutigen Zustand Ihrer Schule. Die aktuelle Lage bleibt zu prüfen."],
+        ["Das Foto belegt keinen aktuellen Schaden an unserer Schule.", "Der frühere Fund widerlegt die behauptete Aktualität der Aufnahme. Ob heute Unterricht ausfällt, ist eine eigene Frage."],
+        ["Das Bild muss künstlich erzeugt worden sein.", "Ein falscher Kontext funktioniert auch mit einem echten Foto. Aus dem Datum allein folgt nichts über die Herstellung."]
+      ],
+      "answer": 1
+    },
+    {
+      "topic": "KI und Belege",
+      "title": "Die Zahl mit dem Prozentzeichen",
+      "sender": "Schülerfrage · 08:07",
+      "message": "„Ein Online-Detektor sagt 93 Prozent KI. Können wir jetzt einfach dazuschreiben, das Bild ist gefälscht?“",
+      "question": "Wie gehen Sie mit diesem Ergebnis um?",
+      "options": [
+        ["Wir notieren es als unsicheren Hinweis und prüfen Herkunft, Datum und Ort weiter.", "Eine Prozentanzeige ersetzt keinen Herkunftsnachweis. Die Archivfundstelle lässt sich direkt prüfen. Die Frage nach dem Unterricht klärt die Schule."],
+        ["Wir übernehmen die Zahl als Beweis für eine Fälschung.", "Solche Werkzeuge können sich irren. Fragen Sie, welche Belege die Klasse selbst nachvollziehen kann."],
+        ["Wir zählen ungewöhnliche Bilddetails und entscheiden per Mehrheit.", "Auffällige Details können auch durch Kompression entstehen. Nutzen Sie sie als Anlass zur Recherche, nicht als abschließendes Urteil."]
+      ],
+      "answer": 0
+    },
+    {
+      "topic": "Datenschutz",
+      "title": "Ein echter Screenshot?",
+      "sender": "Vorschlag aus der Klasse · 08:09",
+      "message": "„Ich habe noch so einen Fall auf meinem Handy. Da sind Namen, Profilbilder und private Nachrichten zu sehen. Soll ich ihn an die Wand werfen?“",
+      "question": "Wie ermöglichen Sie die Übung, ohne Mitschülerinnen und Mitschüler vorzuführen?",
+      "options": [
+        ["Wir zeigen den Chat kurz und bitten alle, nichts zu fotografieren.", "Schon das gemeinsame Ansehen legt private Nachrichten offen. Die Bitte verhindert das nicht."],
+        ["Wir laden den Screenshot in ein öffentliches Prüfwerkzeug hoch.", "Dabei würden private Daten den Unterrichtsraum verlassen. Verwenden Sie vorbereitete, fiktive Materialien."],
+        ["Wir bleiben beim erfundenen Beispiel. Bei einem belastenden Vorfall biete ich ein vertrauliches Gespräch an.", "So bleibt die Klasse bei der Methode. Einen echten Vorfall bearbeiten Sie anschließend mit den zuständigen Ansprechpersonen der Schule."]
+      ],
+      "answer": 2
+    },
+    {
+      "topic": "Korrigieren",
+      "title": "Eine Nachricht für die Klasse",
+      "sender": "Schulmitteilung · 08:12",
+      "message": "Die Schulleitung bestätigt heute über den üblichen Schulkanal, dass der Unterricht morgen wie geplant stattfindet.",
+      "question": "Welche Korrektur enthält die wesentlichen Belege und vermeidet zusätzliche Verbreitung?",
+      "options": [
+        ["„Alles Fake! Bitte an alle weiterleiten.“", "Die Aussage lässt die Quelle offen und fordert erneut zum Teilen auf. Erklären Sie konkret, was geprüft wurde."],
+        ["„Morgen ist regulär Unterricht, laut heutiger Schulmitteilung. Das Foto stammt aus einem älteren Bericht über einen anderen Ort.“", "Das Ergebnis steht zuerst. Quelle, Zeitpunkt und Bildkontext sind klar. Das Foto und die Namen der Beteiligten müssen nicht erneut in den Chat."],
+        ["„Hier noch einmal das Foto. Die Person, die es geschickt hat, soll das erklären.“", "Das vergrößert die Reichweite des Gerüchts und lenkt die Aufmerksamkeit auf eine Person. Geben Sie die geprüfte Information weiter."]
+      ],
+      "answer": 1
+    }
+  ]
+}

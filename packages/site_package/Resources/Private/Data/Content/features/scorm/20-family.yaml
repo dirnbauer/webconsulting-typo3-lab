@@ -1,0 +1,31 @@
+key: scormfamily
+parent: scorm
+slug: /features/scorm/family
+title: &name
+  en: "Social media in the family"
+  de: "Social Media in der Familie"
+  zh: "家庭与社交媒体"
+  hu: "Közösségi média a családban"
+nav_title: *name
+description: &intro
+  en: "Compare your choices as a family. What would you share on social media, and when would you ask for help? This lesson is in German."
+  de: "Was würden Sie posten und wann würden Sie Hilfe holen? Spielen Sie die Situationen als Familie durch und vergleichen Sie Ihre Antworten."
+  zh: "全家一起讨论，在社交媒体上哪些内容可以分享，什么时候应该求助？课程语言为德语。"
+  hu: "Mit osztanának meg a közösségi médiában, és mikor kérnének segítséget? Beszéljék meg családi körben a német nyelvű feladatokat."
+blocks:
+  - id: intro
+    type: hero
+    eyebrow: 'Deutsch · SCORM 1.2'
+    header: *name
+    text: *intro
+  - id: course
+    type: plugin
+    ctype: lms3scormplayer_scormplayeriframe
+    scorm:
+      name: 'Social Media in der Familie'
+      file: family-v1.zip
+    flexform:
+      sDEF:
+        settings.runtimemode: all
+        settings.frameHeight: 680
+        settings.link: 't3://page?uid=@page:scorm#courses'
