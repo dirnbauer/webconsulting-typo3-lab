@@ -151,6 +151,8 @@ final class SeedFilmsPlacementsTest extends TestCase
             'usability-slogans/film.json',
             'usability-slogans/short/film.json',
             'usability-slogans/long/film.json',
+            'visual-editor-news/film.json',
+            'visual-editor/film.json',
             'lab-overview/film.json',
             'ai/film.json',
             'skill-typo3-rector/film.json',
@@ -163,7 +165,15 @@ final class SeedFilmsPlacementsTest extends TestCase
         try {
             $relative = array_map(static fn(string $file): string => substr($file, strlen($directory) + 1), SeedFilmsCommand::manifests($directory));
             self::assertSame(
-                ['ai/film.json', 'lab-overview/film.json', 'skill-typo3-rector/film.json', 'usability-slogans/long/film.json', 'usability-slogans/short/film.json'],
+                [
+                    'ai/film.json',
+                    'lab-overview/film.json',
+                    'skill-typo3-rector/film.json',
+                    'usability-slogans/long/film.json',
+                    'usability-slogans/short/film.json',
+                    'visual-editor/film.json',
+                    'visual-editor-news/film.json',
+                ],
                 $relative,
                 'cut folders are films of their own; a folder with cuts loses its own manifest during a change-over',
             );
@@ -171,7 +181,10 @@ final class SeedFilmsPlacementsTest extends TestCase
             foreach ($manifests as $manifest) {
                 unlink($directory . '/' . $manifest);
             }
-            foreach (['usability-slogans/short', 'usability-slogans/long', 'usability-slogans', 'lab-overview', 'ai', 'skill-typo3-rector', 'no-manifest'] as $folder) {
+            foreach ([
+                'usability-slogans/short', 'usability-slogans/long', 'usability-slogans',
+                'lab-overview', 'ai', 'skill-typo3-rector', 'visual-editor', 'visual-editor-news', 'no-manifest',
+            ] as $folder) {
                 rmdir($directory . '/' . $folder);
             }
             rmdir($directory);
