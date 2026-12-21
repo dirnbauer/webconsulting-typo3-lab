@@ -134,7 +134,8 @@ body[data-lab-level] #main-content:is(:has(.feature-video), :has(.hero--split), 
         }
     }
 
-    & .feature-video--default {
+    /* Standalone films only. The opening grids place the player and caption themselves. */
+    & .feature-video--default:not([data-sw="film"], .lab-film-stage *) {
         padding-block: var(--lab-gap);
         & > .desiderio-container {
             max-width: var(--lab-measure);

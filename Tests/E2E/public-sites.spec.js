@@ -37,8 +37,14 @@ for (const language of ["en", "de", "zh", "hu"]) {
       if (path === updates) {
         const headline = page.locator('main [data-sw="hero"] .hero__headline');
         await expect(headline).toHaveCSS("text-align", "center");
-        await expect(page.locator('main [data-sw="hero"] img')).toHaveCount(0);
+        const logos = page.locator('main [data-sw="hero"] img');
+        await expect(logos).toBeVisible();
         const player = await film.boundingBox();
+        const width = page.viewportSize().width;
+        const aboveLogos = width >= 768 && width < 1200
+          ? player
+          : await page.locator('main [data-sw="film"] .feature-video__intro').boundingBox();
+        expect((await logos.boundingBox()).y).toBeGreaterThanOrEqual(aboveLogos.y + aboveLogos.height);
         expect(player.width).toBeGreaterThan(250);
         expect(player.y).toBeGreaterThan((await headline.boundingBox()).y);
         const diagram = page.locator("main iframe[data-anx-diagram-frame]");

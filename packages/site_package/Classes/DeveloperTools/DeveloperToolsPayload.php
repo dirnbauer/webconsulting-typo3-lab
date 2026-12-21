@@ -43,8 +43,8 @@ use Webconsulting\SitePackage\Translation\TranslationMemory;
  * `space: default` keeps the section rhythm. `anchor` names a block (and its
  * steps or accordion items, "#anchor-2"). A page with `layout: reading` is a
  * Desiderio reading page (one text measure, tighter rhythm). A page with
- * `layout: stage-wall` uses the home layout. Its `centered` hero keeps the
- * image reference but leaves the stage to the film. A hero with an
+ * `layout: stage-wall` uses the home layout. Its `split` hero puts the image
+ * beside the film on wide screens and below it on phones. A hero with an
  * `image` uses an illustration by default, or a product screenshot with
  * `layout: dashboard`. Sources with `collapsed: true` are
  * an accordion, one item per `group`.
