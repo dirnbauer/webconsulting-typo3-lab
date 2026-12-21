@@ -25,12 +25,11 @@
 .research fieldset p { font-size: .9rem; margin-bottom: .5rem; }
 .research fieldset label:not(.list-facet) { display: grid; gap: .25rem; margin-top: .5rem; }
 .research fieldset input[type=date] { border-color: var(--line); font-size: 1rem; min-height: 2.5rem; color-scheme: inherit; }
-.research .list-facet { border-color: transparent; gap: .45rem; padding: .5rem .3rem; background: transparent; color: inherit; font-size: .93rem; min-height: 2.65rem; }
+.research .list-facet { border-color: transparent; background: transparent; color: inherit; font-size: .93rem; min-height: 2.65rem; }
 .research .list-facet + .list-facet { margin-block-start: .375rem; }
 .research .list-facet:hover, .research .list-facet:has(:checked) { background: var(--accent); color: var(--accent-foreground); }
 .research .list-facet:has(:focus-visible) { outline: 2px solid currentColor; outline-offset: -2px; }
 .research .list-facet > svg { flex: none; width: 1.15rem; }
-.research .list-facet [data-slot=badge] { padding-inline: .35rem; }
 .research .d-solr-active-facets [data-slot=badge] { height: auto; min-height: 2rem; max-width: 100%; white-space: normal; font-size: .93rem; }
 .research .d-solr-active-facets { min-width: 0; }
 .research-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem 1rem; }

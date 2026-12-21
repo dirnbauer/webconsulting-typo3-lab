@@ -43,7 +43,7 @@ for (const [locale, title] of Object.entries(heading)) {
     });
     expect(meta.duration).toBeCloseTo(film.duration, 1);
     expect([meta.width, meta.height]).toEqual([1920, 1080]);
-    await expect(main.locator(".lab-transcript strong")).toHaveCount(film.transcript.length);
+    await expect(main.locator('.lab-transcript [data-slot="badge"]')).toHaveText(film.transcript.map(line => line.at));
     await page.goto(prefix + "/resources/typo3-14-in-practice/");
     await expect(page.locator(`main a[href="${url}"]`).first()).toBeVisible();
   });

@@ -167,8 +167,8 @@ not combined with it; its licence travels with it in this file.
 The TYPO3 upgrade, editorial review, Kaniko and SCORM workflows use [Archify 3.3.5](https://github.com/tt-a1i/archify/tree/9045d28304f325409b5170198633bb653fc203b9).
 Each HTML file includes the Apache-2.0 licence, NOTICE and third-party notices
 in `archify-software-notices`. The Lab builder assigns the interactive SVG a
-group role for assistive technology and removes trailing whitespace. The editorial
-review, Kaniko and SCORM diagrams also use the Webconsulting colour palette.
+group role for assistive technology and removes trailing whitespace. All four
+workflows use the Webconsulting light and dark colour palettes.
 
 The following licence applies to the earlier Typewright diagram.
 

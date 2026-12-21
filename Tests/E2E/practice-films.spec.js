@@ -41,11 +41,18 @@ for (const lang of ["en", "de", "zh", "hu"]) {
       })).toBe(lang);
 
       const transcript = main.locator(".lab-transcript");
-      await transcript.locator("summary").press("Enter");
-      await expect(transcript.locator("strong:visible")).toHaveCount(film.transcript.length);
-      for (const { at } of film.transcript) await expect(transcript).toContainText(at);
+      const trigger = transcript.getByRole("button");
+      const times = transcript.locator('[data-slot="badge"]:visible');
+      await expect(times).toHaveText([film.transcript[0].at]);
+      await trigger.press("Enter");
+      await expect(trigger).toHaveAttribute("aria-expanded", "true");
+      await expect(times).toHaveText(film.transcript.map(line => line.at));
+      await trigger.press("Space");
+      await expect(trigger).toHaveAttribute("aria-expanded", "false");
+      await expect(times).toHaveText([film.transcript[0].at]);
       if (film.id === "updates") {
-        const logos = main.locator("img").first();
+        const logos = main.locator('[data-sw="hero"] img.hero__image');
+        await expect(logos).toBeVisible();
         await expect(logos).toHaveAttribute("alt", /Saferinternet\.at.*Combustion Solutions/);
         expect(await logos.evaluate(async image => {
           await image.decode();

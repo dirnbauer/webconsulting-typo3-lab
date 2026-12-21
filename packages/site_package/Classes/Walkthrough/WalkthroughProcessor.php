@@ -21,6 +21,7 @@ final class WalkthroughProcessor implements DataProcessorInterface
         'close' => 'Close',
         'image' => 'Screenshot',
         'zoom' => 'Zoom screenshot',
+        'transcriptHeading' => 'What the film says',
         'transcript' => 'Read the transcript',
     ];
 
@@ -78,13 +79,16 @@ final class WalkthroughProcessor implements DataProcessorInterface
             // Reuse the published cues so the transcript follows later caption edits.
             $file = __DIR__ . '/../../Resources/Public/Walkthroughs/' . $tour['film'] . '.' . $code . '.vtt';
             $blocks = explode("\n\n", trim(str_replace("\r", '', (string)file_get_contents($file))));
-            $tour['transcript'] = [];
+            $lines = [];
             foreach (array_chunk(array_slice($blocks, 1), 4) as $group) {
                 $text = [];
                 foreach ($group as $block) {
                     $text[] = implode(' ', array_slice(explode("\n", $block), 1));
                 }
-                $tour['transcript'][] = ['time' => substr($group[0], 3, 5), 'text' => implode(' ', $text)];
+                $lines[] = ['time' => substr($group[0], 3, 5), 'content' => implode(' ', $text)];
+            }
+            if ($lines !== []) {
+                $tour['transcript'] = ['lead' => array_shift($lines), 'rest' => $lines];
             }
         }
         return $tour;

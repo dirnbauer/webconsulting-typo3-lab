@@ -6,6 +6,14 @@ Der Forschungsatlas und die Anleitung sind auf Deutsch, Englisch, Ungarisch und 
 
 ## Redaktion
 
+### Beiträge auf anderen Seiten einbinden
+
+Legen Sie unter **Neues Inhaltselement → Plugins → Forschungsatlas – manuelle Auswahl** eine Liste an. Die Überschrift ist optional. Wählen Sie im Reiter **Plugin** unter **Forschungsbeiträge** einen oder mehrere Beiträge aus. Mit den Pfeilen können Sie die Auswahl sortieren. Diese Reihenfolge gilt nur für das aktuelle Inhaltselement und ist unabhängig von den „Top Picks“ im Atlas.
+
+Jede Zeile öffnet die Detailseite in der aktuellen Seitensprache. Einträge mit externer Quelladresse stehen nicht zur Auswahl. Ausgeblendete oder gelöschte Beiträge verschwinden aus der Liste. Ein Beispiel steht unter dem Transkript der [Videoanleitung](https://webconsulting-typo3-lab.ddev.site/de/features/forschungsdatenbank/).
+
+### Beiträge anlegen und importieren
+
 Die [Videoanleitung unter Website-Tools](https://webconsulting-typo3-lab.ddev.site/de/features/forschungsdatenbank/) zeigt den Import am Beispiel der Universität Wien und eines Crossref-Projekts. Der Film verwendet die Lab-Stimme George und die Hintergrundmusik „calm“. Er startet auf Wunsch und hat deutsche, englische, ungarische und chinesische Untertitel sowie ein Transkript.
 
 Unter **Inhalt → Forschungsatlas** können Administratoren im Live-Arbeitsbereich recherchieren. Die Vorschau schreibt noch keine Daten. Erst **Übernehmen** legt den gewählten Datensatz auf der Portalseite an. Beiträge werden damit öffentlich. Die Quelladresse dient zur Dublettenprüfung. Prüfen Sie beim Import die thematische Zuordnung, die Titelsprache und gegebenenfalls die zugehörige Einrichtung.

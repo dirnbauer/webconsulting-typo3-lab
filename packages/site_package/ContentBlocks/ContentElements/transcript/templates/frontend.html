@@ -1,30 +1,31 @@
 <html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers"
       xmlns:sp="http://typo3.org/ns/Webconsulting/SitePackage/ViewHelpers"
-      xmlns:cb="http://typo3.org/ns/TYPO3/CMS/ContentBlocks/ViewHelpers"
+      xmlns:lab="http://typo3.org/ns/Webconsulting/SitePackage/Components/ComponentCollection"
       xmlns:d="http://typo3.org/ns/Webconsulting/Desiderio/Components/ComponentCollection"
       data-namespace-typo3-fluid="true">
 
-<f:asset.css identifier="site-transcript" href="{cb:assetPath()}/frontend.css"/>
 <d:layout.section frame="{data.frame_class}" spaceBefore="{data.space_before_class}" spaceAfter="{data.space_after_class}" class="lab-transcript">
     <d:layout.container size="md">
-        <f:if condition="{data.header}"><d:atom.typography tag="h2" variant="large">{data -> f:render.text(field: 'header')}</d:atom.typography></f:if>
-        <f:for each="{data.desiderio_accordion_items}" as="item" iteration="loop">
-            <div class="lab-transcript__part"{item -> f:mark.item(collection: 'desiderio_accordion_items')}>
-                <f:variable name="text" value="{sp:transcript(content: item.content)}"/>
-                <f:if condition="{loop.isFirst}">
-                    <div class="d-richtext lab-transcript__lead"><f:format.html>{text.lead}</f:format.html></div>
-                </f:if>
-                <f:if condition="{text.rest} || !{loop.isFirst}">
-                    <details>
-                        <summary>{item.title}</summary>
-                        <div class="d-richtext">
-                            <f:if condition="!{loop.isFirst}"><f:format.html>{text.lead}</f:format.html></f:if>
-                            <f:format.html>{text.rest}</f:format.html>
-                        </div>
-                    </details>
-                </f:if>
-            </div>
-        </f:for>
+        <lab:molecule.transcript>
+            <f:fragment name="heading"><f:if condition="{data.header}">{data -> f:render.text(field: 'header')}</f:if></f:fragment>
+            <f:fragment name="body">
+                <f:for each="{data.desiderio_accordion_items}" as="item" iteration="loop">
+                    <div{item -> f:mark.item(collection: 'desiderio_accordion_items')}>
+                        <f:if condition="{loop.isFirst}">
+                            <f:then>
+                                <lab:molecule.transcriptBody text="{sp:transcript(content: item.content)}" trigger="{item.title}" open="{item.open_by_default}"/>
+                            </f:then>
+                            <f:else>
+                                <d:atom.separator/>
+                                <d:molecule.accordionItem trigger="{item.title}" open="{item.open_by_default}">
+                                    <div class="d-richtext">{item -> f:render.text(field: 'content')}</div>
+                                </d:molecule.accordionItem>
+                            </f:else>
+                        </f:if>
+                    </div>
+                </f:for>
+            </f:fragment>
+        </lab:molecule.transcript>
     </d:layout.container>
 </d:layout.section>
 </html>

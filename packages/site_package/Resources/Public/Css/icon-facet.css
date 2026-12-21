@@ -1,5 +1,20 @@
 .list-facet { display: flex; align-items: center; gap: .65rem; padding: .8rem; min-height: 3rem; cursor: pointer; color: var(--card-foreground); background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); }
 .list-facet:hover { border-color: currentColor; }
 .list-facet:has(:checked) { border-color: currentColor; background: var(--accent); color: var(--accent-foreground); }
-.list-facet [data-slot=badge] { margin-inline-start: auto; font-size: .875rem; height: auto; }
+.list-facet > span[lang] { overflow-wrap: anywhere; hyphens: auto; hyphenate-limit-chars: 10 4 4; text-wrap: balance; }
+.list-facet [data-slot=badge] { margin-inline-start: auto; font-size: .875rem; font-variant-numeric: tabular-nums; height: auto; }
 .list-facet input { width: 1rem; height: 1rem; accent-color: var(--foreground); }
+
+/* Leave room for both the icon and the count in two-column searches. */
+@media (min-width: 900px) {
+    .d-solr-create__grid:has(> .d-solr-create__sidebar .list-facet) {
+        grid-template-columns: minmax(13rem, 17.5rem) minmax(0, 1fr);
+    }
+}
+.d-solr-create__sidebar:has(.list-facet) { container-type: inline-size; }
+.d-solr-create__sidebar .list-facet { gap: .45rem; padding: .5rem .3rem; }
+.d-solr-create__sidebar .list-facet [data-slot=badge] { min-inline-size: 2.5rem; padding-inline: .35rem; }
+@container (width < 17rem) {
+    .d-solr-create__sidebar .list-facet { gap: .3rem; padding-inline: .125rem; }
+    .d-solr-create__sidebar .list-facet [data-slot=badge] { min-inline-size: 2.25rem; padding-inline: .25rem; }
+}

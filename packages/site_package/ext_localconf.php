@@ -173,3 +173,9 @@ foreach (['processDatamapClass', 'processCmdmapClass'] as $hook) {
     $GLOBALS['TYPO3_CONF_VARS']['SC_OPTIONS']['t3lib/class.t3lib_tcemain.php'][$hook]['site_package_research']
         = \Webconsulting\SitePackage\Research\RecordMonitor::class;
 }
+
+\TYPO3\CMS\Extbase\Utility\ExtensionUtility::configurePlugin(
+    'SitePackage',
+    'ResearchSelection',
+    [\Webconsulting\SitePackage\Controller\ResearchSelectionController::class => 'list'],
+);

@@ -145,24 +145,44 @@ final readonly class Search
         return (string)parse_url($url, PHP_URL_HOST);
     }
 
+    /**
+     * Only entries with an atlas detail page, in the order chosen by the editor.
+     *
+     * @param array<int, int> $ids
+     * @return list<array<string, mixed>>
+     */
+    public function selection(array $ids, Labels $labels): array
+    {
+        $entries = $this->catalog->entries($ids);
+        if (!$entries) {
+            return [];
+        }
+        $topics = $this->catalog->records(Catalog::TOPIC);
+        $institutions = $this->catalog->records(Catalog::INSTITUTION);
+        $items = [];
+        foreach (array_unique($ids) as $uid) {
+            $entry = $entries[$uid] ?? null;
+            if (!$entry || self::domain($entry['origin']) || !self::complete($entry) || !isset($topics[$entry['topic']])) {
+                continue;
+            }
+            $item = self::present($entry, $labels->topic($topics[$entry['topic']]), $institutions[$entry['institution']] ?? [], $labels);
+            $item['scene'] = match ($item['icon']) {
+                'sun' => 'heat', 'shield-check' => 'water', 'git-branch' => 'flowers',
+                'heart' => 'food', 'layers' => 'soil', 'cloud' => 'air',
+                default => '',
+            };
+            $items[] = $item;
+        }
+        return $items;
+    }
+
     /** @return array<string, mixed> */
     public function detail(int $uid, Labels $labels): array
     {
-        $entry = $this->catalog->entries([$uid])[$uid] ?? null;
-        if (!$entry || self::domain($entry['origin']) || !self::complete($entry)) {
+        $entry = $this->selection([$uid], $labels)[0] ?? null;
+        if (!$entry) {
             return [];
         }
-        $topic = $this->catalog->records(Catalog::TOPIC)[$entry['topic']] ?? null;
-        if (!$topic) {
-            return [];
-        }
-        $institution = $this->catalog->records(Catalog::INSTITUTION)[$entry['institution']] ?? [];
-        $entry = self::present($entry, $labels->topic($topic), $institution, $labels);
-        $entry['scene'] = match ($topic['icon']) {
-            'sun' => 'heat', 'shield-check' => 'water', 'git-branch' => 'flowers',
-            'heart' => 'food', 'layers' => 'soil', 'cloud' => 'air',
-            default => '',
-        };
         $entry['chart'] = Comparison::parse((string)($entry['comparison'] ?? ''));
         return $entry;
     }

@@ -149,6 +149,29 @@ for (const target of pages) {
       expect(headingStyle.fontWeight).toBeGreaterThanOrEqual(600);
     }
 
+    if (target.heroHeading && target.featureFilm) {
+      const stage = page.locator("main .lab-film-stage");
+      const screenshot = stage.locator(".hero-saas__dashboard");
+      await expect(screenshot).toBeVisible();
+      await screenshot.evaluate(image => image.decode());
+      await expect(visibleHeading).toHaveCSS("text-align", "center");
+      const title = await visibleHeading.boundingBox();
+      const width = page.viewportSize().width;
+      expect(Math.abs(title.x + title.width / 2 - width / 2)).toBeLessThan(12);
+      const player = await stage.locator(".feature-video__player").boundingBox();
+      const caption = await stage.locator(".feature-video__intro").boundingBox();
+      const image = await screenshot.boundingBox();
+      expect(player.y).toBeGreaterThan(title.y + title.height);
+      if (width < 768 || width >= 1200) {
+        expect(image.y).toBeGreaterThanOrEqual(caption.y + caption.height);
+      }
+      if (width >= 1200) {
+        expect(image.x).toBeGreaterThan(player.x + player.width);
+      } else {
+        expect(caption.y).toBeGreaterThan(player.y + player.height);
+      }
+    }
+
     if (target.featureFilm) {
       // The cover starts playback. The native controls appear on the first frame.
       const film = page.locator("main video");
@@ -216,4 +239,20 @@ test("the lab and resources page plays the lab overview film", async ({ page, re
   await expect(page.locator("h1")).toHaveCount(1);
   await expect(page.locator("main video")).toHaveCount(1);
   await expect(page.locator('main video source[src*="/films/lab-overview/"]')).toHaveCount(1);
+});
+
+test("German context editing pairs the opening film with its screenshot and an expandable transcript", async ({ page }) => {
+  const response = await page.goto("/de/features/context-edit-records/");
+  expect(response.status()).toBe(200);
+  const stage = page.locator("main .lab-film-stage");
+  await expect(stage.locator(".hero-saas__headline")).toHaveCSS("text-align", "center");
+  await expect(stage.locator(".hero-saas__dashboard")).toBeVisible();
+  await expect(stage.locator("video")).toHaveCount(1);
+  const card = page.locator("main .lab-transcript-card");
+  const lines = card.locator(".lab-transcript__line:visible");
+  await expect(lines).toHaveCount(1);
+  const trigger = card.getByRole("button", { name: /Transkript lesen/ });
+  await trigger.press("Enter");
+  await expect(trigger).toHaveAttribute("aria-expanded", "true");
+  await expect(lines.nth(1)).toBeVisible();
 });

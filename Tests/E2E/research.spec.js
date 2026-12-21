@@ -60,6 +60,24 @@ test("Editorial picks lead one paged list and filters search the entire index", 
   await expect(panel.getByRole("alert")).toContainText("Startdatum");
 });
 
+test("Icon facets keep the German labels on one line and counts aligned", async ({ page }) => {
+  const width = page.viewportSize().width < 900 ? 320 : 900;
+  await page.setViewportSize({ width, height: 800 });
+  const panel = page.locator(".research");
+  await openFilters(panel);
+  const labels = panel.locator(".list-facet > span[lang]");
+  await expect(labels).toHaveCount(8);
+  await page.evaluate(() => document.fonts.ready);
+  const wrapped = await labels.evaluateAll(items => items
+    .filter(item => item.offsetHeight > Math.ceil(parseFloat(getComputedStyle(item).lineHeight))
+      || item.scrollWidth > item.clientWidth)
+    .map(item => item.textContent));
+  expect(wrapped).toEqual([]);
+  const counts = panel.locator(".list-facet [data-slot=badge]");
+  const edges = await counts.evaluateAll(items => items.map(item => item.getBoundingClientRect().right));
+  expect(new Set(edges).size).toBe(1);
+});
+
 test("Facet changes update in place, keep spacing and restore picks on deselection", async ({ page }) => {
   const panel = page.locator(".research");
   const bar = panel.locator('[data-slot="result-bar"]');
@@ -193,6 +211,31 @@ async function checkBothSchemes(page) {
     expect(results.violations).toEqual([]);
   }
 }
+
+test("Manual research selections keep editorial order and link to localised detail pages", async ({ page }) => {
+  const titles = [
+    "Nachtfalter im Licht der Straßenlaternen",
+    "Wie viel Schatten braucht ein Schulhof?",
+    "Wie viel Brot braucht ein Dorf?",
+  ];
+  for (const prefix of ["de/", "", "hu/", "zh/"]) {
+    await page.goto("/" + prefix + "features/forschungsdatenbank/");
+    const list = page.locator("main .research-selection");
+    const cards = list.locator("li[data-slot=card]");
+    await expect(cards.locator("h3")).toHaveText(titles);
+    await expect(cards.locator("img:visible")).toHaveCount(titles.length);
+    expect(await cards.evaluateAll(rows => rows.every(row => row.scrollWidth <= row.clientWidth))).toBe(true);
+    const links = list.getByRole("link");
+    await expect(links).toHaveCount(titles.length);
+    for (const link of await links.all()) {
+      const url = new URL(await link.getAttribute("href"), page.url());
+      expect(url.pathname).toBe("/" + prefix + "resources/forschungsatlas/");
+      expect(url.searchParams.get("r[id]")).toMatch(/^[1-9]\d*$/);
+    }
+    await links.first().press("Enter");
+    await expect(page.locator(".research-detail h1")).toHaveText(titles[0]);
+  }
+});
 
 test("Website tools includes the captioned research walkthrough and transcript", async ({ page }) => {
   await page.goto("/de/features/forschungsdatenbank/");

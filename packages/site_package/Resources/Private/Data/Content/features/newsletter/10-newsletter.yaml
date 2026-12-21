@@ -777,15 +777,15 @@ blocks:
     type: callout
     variant: info
     header:
-      en: 'Delivery and double opt-in tested with Brevo'
-      de: 'Versand und Double-Opt-in mit Brevo getestet'
-      zh: '已通过 Brevo 测试邮件投递和双重确认订阅'
-      hu: 'Kézbesítés és kettős megerősítés a Brevóval'
+      en: 'Double opt-in and all seven steps tested with Brevo'
+      de: 'Double-Opt-in und alle sieben Schritte mit Brevo getestet'
+      zh: '已通过 Brevo 测试双重确认订阅和向导的全部七个步骤'
+      hu: 'Kettős megerősítés és a varázsló mind a hét lépése éles Brevo-fiókkal'
     html:
-      en: '<p>Brevo delivered a scheduled campaign to one test address. A separate sign-up added that address to the test list only after confirmation. The seven-step wizard also sent a test email. A missing agreement date blocked live approval, so we tested the remaining steps with simulated Brevo replies.</p>'
-      de: '<p>Brevo stellte eine geplante Kampagne an eine einzige Testadresse zu. Bei der anschließenden Anmeldung kam die Adresse erst nach der Bestätigung wieder auf die Testliste. Auch die Testmail aus dem Assistenten kam an. Weil das Datum des Auftragsverarbeitungsvertrags fehlte, war die Freigabe gesperrt. Die weiteren Schritte haben wir mit simulierten Brevo-Antworten getestet.</p>'
-      zh: '<p>Brevo 将定时发送的邮件投递到了唯一的测试地址。重新订阅时，只有点击确认链接后，该地址才回到测试列表中。七步向导发出的测试邮件也已送达。由于缺少数据处理协议的签订日期，系统阻止了正式审批。我们使用模拟的 Brevo 响应测试了后续步骤。</p>'
-      hu: '<p>A Brevo egyetlen tesztcímre kézbesítette az ütemezett kampányt. Az újbóli feliratkozáskor a cím csak a megerősítés után került vissza a tesztlistára. A hétlépéses varázsló tesztlevele is megérkezett. Az adatfeldolgozási szerződés dátuma hiányzott, ezért a rendszer letiltotta az éles jóváhagyást. A további lépéseket szimulált Brevo-válaszokkal teszteltük.</p>'
+      en: '<p>We used a separate list with one test address. Brevo added the address after we clicked the confirmation link. In TYPO3 we created an issue, sent a preview, approved it and scheduled delivery. We cancelled the schedule and set a new time for the same campaign. Brevo delivered it once, and TYPO3 showed one delivery.</p>'
+      de: '<p>Wir haben eine eigene Liste mit einer Testadresse verwendet. Brevo nahm die Adresse erst nach dem Klick auf den Bestätigungslink auf. In TYPO3 haben wir eine Ausgabe erstellt, eine Testmail verschickt, die Ausgabe freigegeben und den Versand geplant. Anschließend haben wir den Termin aufgehoben und für dieselbe Kampagne einen neuen festgelegt. Brevo stellte die Kampagne einmal zu. TYPO3 zeigte eine Zustellung an.</p>'
+      zh: '<p>我们使用了一个独立的测试列表，其中只有一个邮箱地址。点击确认链接后，Brevo 才将该地址加入列表。我们在 TYPO3 中创建了新闻通讯，发送了预览邮件，完成了审批并安排了发送时间。随后，我们取消了原定时间，并为同一营销活动重新排期。Brevo 只投递了一次，TYPO3 也显示一次投递成功。</p>'
+      hu: '<p>A teszthez külön listát használtunk egyetlen címmel. A Brevo csak a megerősítő hivatkozásra kattintás után vette fel a címet. A TYPO3-ban létrehoztunk egy lapszámot, tesztlevelet küldtünk, majd jóváhagytuk a lapszámot és ütemeztük a küldést. Visszavontuk az ütemezést, és új időpontot adtunk meg ugyanahhoz a kampányhoz. A Brevo egyszer kézbesítette a levelet, és a TYPO3 is egy kézbesítést jelzett.</p>'
   - id: sources
     type: sources
     items:
@@ -800,8 +800,8 @@ blocks:
       - {title: 'MedienG § 24 (Austria)', url: 'https://www.ris.bka.gv.at/NormDokument.wxe?Abfrage=Bundesnormen&Gesetzesnummer=10000719&Paragraf=24', read: '2026-12-19'}
       - {title: 'UWG Art. 3 (Switzerland)', url: 'https://www.fedlex.admin.ch/eli/cc/1988/223_223_223/de', read: '2026-12-19'}
       - {title: 'GDPR, Regulation (EU) 2016/679', url: 'https://eur-lex.europa.eu/eli/reg/2016/679/oj', read: none}
-      - {title: 'nr-llm · Source code', url: 'https://github.com/netresearch/t3x-nr-llm', read: none}
-      - {title: 'nr-vault · Source code', url: 'https://github.com/netresearch/t3x-nr-vault', read: none}
+      - {title: 'nr-llm · Source code', url: 'https://github.com/lufox-digital/t3x-nr-llm', read: none}
+      - {title: 'nr-vault · Source code', url: 'https://github.com/lufox-digital/t3x-nr-vault', read: none}
       - {title: 'Powermail · Source code', url: 'https://github.com/in2code-de/powermail', read: none}
       - {title: 'femanager · Source code', url: 'https://github.com/in2code-de/femanager', read: none}
       - {title: 'Desiderio · Source code', url: 'https://github.com/dirnbauer/desiderio', read: none}

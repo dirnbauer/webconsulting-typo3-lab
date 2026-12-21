@@ -28,3 +28,13 @@ $GLOBALS['TCA']['tt_content']['columns']['tx_sitepackage_xsnapshot'] = [
     'config' => ['type' => 'passthrough'],
     'l10n_mode' => 'exclude',
 ];
+
+\TYPO3\CMS\Extbase\Utility\ExtensionUtility::registerPlugin(
+    'SitePackage',
+    'ResearchSelection',
+    'LLL:EXT:site_package/Resources/Private/Language/research.xlf:manual.title',
+    'content-listgroup',
+    'plugins',
+    'LLL:EXT:site_package/Resources/Private/Language/research.xlf:manual.hint',
+    'FILE:EXT:site_package/Configuration/FlexForms/ResearchSelection.xml',
+);

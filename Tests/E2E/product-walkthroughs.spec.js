@@ -67,7 +67,7 @@ for (const language of ['en', 'de', 'hu', 'zh']) {
       expect(response.status()).toBe(200);
       const section = page.locator('[data-lab-tour]');
       await expect(section).toHaveAttribute('lang', language);
-      await expect(section.getByRole('heading')).toHaveText(translate(tour.title));
+      await expect(section.getByRole('heading', { level: 2 })).toHaveText(translate(tour.title));
       await expect(section.locator('[data-caption]')).toHaveText(tour.images.map(shot => translate(shot.caption)));
       await expect(section.locator('.lab-tour__intro')).toContainText(translate(tour.description));
       if (tour.film) {
@@ -89,11 +89,16 @@ for (const language of ['en', 'de', 'hu', 'zh']) {
         const captions = tracks.find(track => track.selected).cues;
         expect(captions.length).toBeGreaterThan(1);
         for (const track of tracks) expect(track.cues).toHaveLength(captions.length);
-        const transcript = section.locator('details');
-        await expect(transcript).toHaveJSProperty('open', false);
-        await transcript.locator('summary').press('Enter');
-        await expect(transcript).toHaveJSProperty('open', true);
-        await expect(transcript).toContainText(captions.at(-1));
+        const transcript = section.locator('.lab-transcript-card');
+        await expect(transcript.getByRole('heading', { level: 3 })).toHaveText(translate('What the film says'));
+        const trigger = transcript.getByRole('button', { name: translate('Read the transcript') });
+        const lines = transcript.locator('.lab-transcript__line:visible');
+        await expect(lines).toHaveCount(1);
+        await expect(lines.first()).toContainText(captions[0]);
+        await trigger.press('Enter');
+        await expect(trigger).toHaveAttribute('aria-expanded', 'true');
+        await expect(lines).toHaveCount(Math.ceil(captions.length / 4));
+        await expect(lines.last()).toContainText(captions.at(-1));
       }
       await section.locator('[data-shot]').first().press('Enter');
       const dialog = section.getByRole('dialog');

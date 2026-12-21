@@ -222,6 +222,14 @@ the pinned Git revision before execution. For an offline build, point
 `ARCHIFY_CLI` to an existing 3.3.5 `archify/bin/archify.mjs`. Each output must
 pass Archify's showcase checks and include the version and software notices.
 
+The upgrade, review, Kaniko and SCORM workflows share the light and dark
+Webconsulting palettes in `Build/Diagrams/workflow.mjs`. The embedded view
+fits the lanes and return paths while the standalone viewer keeps its full canvas.
+To regenerate both PNG variants for the shadcn architecture comparison, run
+`node packages/site_package/Build/Diagrams/Architecture/build.mjs` with
+Playwright Chromium installed, followed by `npm run build`. TYPO3 still serves
+the light originals and Vite supplies the dark versions for the page and lightbox.
+
 For the AI predictions article, edit `Content/predictions/jones.yaml` and run
 the translation memory builder and `sitepackage:seed-developer-tools` with
 `--predictions`. Translate the printed page ID. To rebuild its editorial workflow,

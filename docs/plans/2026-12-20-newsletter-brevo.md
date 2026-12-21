@@ -389,7 +389,7 @@ Three tables for issues, described here, and one for consent, described in
 | `approved` | snapshot stored, hash fixed | `draft` (any change), `handing_over` |
 | `handing_over` | the create call is out, no answer stored yet | `handed_over`, `unknown`, `failed` |
 | `unknown` | the call timed out, Brevo may or may not have the campaign | `handed_over` (found by tag), `approved` (not found) |
-| `handed_over` | campaign exists in Brevo as a draft | `scheduled`, `draft` |
+| `handed_over` | campaign exists in Brevo as a draft or a suspended campaign | `scheduled`, `draft` |
 | `scheduled` | Brevo will send at `send_at` | `handed_over` (cancelled), `sent`, `failed` |
 | `sent` | Brevo reports the campaign as sent | final |
 | `failed` | Brevo refused, with `last_error` | `draft` |
@@ -775,7 +775,7 @@ All **verified** in Brevo's API reference.
 | Update campaign | `PUT /v3/emailCampaigns/{id}` | only while draft or scheduled |
 | Test mail | `POST /v3/emailCampaigns/{id}/sendTest` | `emailTo`. At most 50 test mails a day. `400` lists `blackListedEmails`, `unexistingEmails`, `withoutListEmails` |
 | Schedule | `PUT /v3/emailCampaigns/{id}` with `scheduledAt` | `listIds` are mandatory when `scheduledAt` is set |
-| Cancel schedule | `PUT /v3/emailCampaigns/{id}/status` | allowed values include `draft`, `suspended`, `cancel` |
+| Cancel schedule | `PUT /v3/emailCampaigns/{id}/status` | Send `suspended`. A queued campaign rejects `draft` and `cancel` with HTTP 400. |
 | State and statistics | `GET /v3/emailCampaigns/{id}?statistics=globalStats` | `status`, `sentDate`, `delivered`, `hardBounces`, `softBounces`, `unsubscriptions`, `complaints`, `uniqueViews`, `uniqueClicks`, `appleMppOpens` |
 | Find by tag | `GET /v3/emailCampaigns?status=draft&excludeHtmlContent=true` | for the state `unknown` |
 
@@ -929,6 +929,11 @@ goes back to `draft`, and the next hand-over updates the same campaign.
   confirmation. All seven wizard steps ran through the controller. Brevo delivered the wizard
   test mail. The missing agreement date blocked live approval. An isolated offline run covered
   approval, hand-over, scheduling, cancellation, rescheduling and status sync.
+- **Live wizard check, 21 December 2026.** The backend controller passed all seven steps with
+  the agreement date set for the isolated test. Brevo rejected `draft` and `cancel` on a queued
+  campaign. Setting `suspended` stopped the schedule, and the same campaign accepted a new time.
+  The inbox received the preview and one campaign. The status command recorded one delivery
+  and no bounces.
 
 ### Errors
 

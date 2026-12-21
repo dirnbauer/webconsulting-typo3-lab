@@ -10,6 +10,7 @@ use Symfony\Component\Console\Input\InputInterface;
 use Symfony\Component\Console\Input\InputOption;
 use Symfony\Component\Console\Output\OutputInterface;
 use Symfony\Component\Yaml\Yaml;
+use TYPO3\CMS\Core\Configuration\FlexForm\FlexFormTools;
 use TYPO3\CMS\Core\Core\Environment;
 use TYPO3\CMS\Core\Database\Connection;
 use TYPO3\CMS\Core\Database\ConnectionPool;
@@ -39,6 +40,7 @@ final class ResearchCommand extends Command
         private readonly Search $search,
         private readonly Sources $sources,
         private readonly SiteFinder $sites,
+        private readonly FlexFormTools $flexForms,
     ) {
         parent::__construct();
     }
@@ -111,10 +113,35 @@ final class ResearchCommand extends Command
                 $db->update(Catalog::ENTRY, $missing, ['uid' => $uid, 'pid' => $pid]);
             }
         }
-        $this->createGuide($db, $pid);
+        $guide = $this->createGuide($db, $pid);
+        $this->createSelection($db, $guide);
     }
 
-    private function createGuide(Connection $db, int $portal): void
+    private function createSelection(Connection $db, int $guide): void
+    {
+        $element = ['pid' => $guide, 'CType' => 'sitepackage_researchselection', 'sys_language_uid' => 0];
+        if ($db->count('*', 'tt_content', $element)) {
+            return;
+        }
+        $records = array_column($this->catalog->records(Catalog::ENTRY), 'uid', 'title');
+        $ids = array_filter([
+            $records['Nachtfalter im Licht der Straßenlaternen'] ?? null,
+            $records['Wie viel Schatten braucht ein Schulhof?'] ?? null,
+            $records['Wie viel Brot braucht ein Dorf?'] ?? null,
+        ]);
+        if (!$ids) {
+            return;
+        }
+        $db->insert('tt_content', $element + [
+            'header' => 'From the Research Atlas',
+            'pi_flexform' => $this->flexForms->flexArray2Xml([
+                'data' => ['sDEF' => ['lDEF' => ['settings.entries' => ['vDEF' => implode(',', $ids)]]]],
+            ]),
+            'sorting' => 1024, 'colPos' => 0, 'tstamp' => time(), 'crdate' => time(),
+        ]);
+    }
+
+    private function createGuide(Connection $db, int $portal): int
     {
         $slug = '/features/forschungsdatenbank';
         $pid = (int)$db->select(['uid'], 'pages', [
@@ -131,7 +158,7 @@ final class ResearchCommand extends Command
             ], $hero + [
                 'subheadline' => 'How does a research project get into the portal? Find an institution, select its research topics and add your own introduction to the source record.',
             ]);
-            return;
+            return $pid;
         }
         if (!$db->count('*', 'pages', ['uid' => 1068, 'pid' => 505, 'deleted' => 0])) {
             throw new \RuntimeException('Missing Desiderio features page.');
@@ -148,6 +175,7 @@ final class ResearchCommand extends Command
             'button_text' => 'Open the Research Atlas', 'button_link' => 't3://page?uid=' . $portal,
             'sorting' => 128, 'colPos' => 0, 'tstamp' => time(), 'crdate' => time(),
         ]);
+        return $pid;
     }
 
     private function redirectFormerUrls(Connection $db): void

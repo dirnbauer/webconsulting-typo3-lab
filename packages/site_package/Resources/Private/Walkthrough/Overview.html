@@ -1,4 +1,5 @@
-<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" data-namespace-typo3-fluid="true">
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers"
+      xmlns:lab="http://typo3.org/ns/Webconsulting/SitePackage/Components/ComponentCollection" data-namespace-typo3-fluid="true">
 <f:if condition="{tour}">
     <f:asset.css identifier="lab-walkthrough" href="EXT:site_package/Resources/Public/Css/walkthrough.css"/>
     <f:asset.script identifier="lab-walkthrough" src="EXT:site_package/Resources/Public/JavaScript/walkthrough.js" type="module"/>
@@ -29,12 +30,14 @@
             </f:if>
         </div>
         <f:if condition="{tour.transcript}">
-            <details class="lab-tour__transcript">
-                <summary>{tour.labels.transcript}</summary>
-                <f:for each="{tour.transcript}" as="part">
-                    <p><strong>{part.time}</strong> {part.text}</p>
-                </f:for>
-            </details>
+            <lab:molecule.transcript headingTag="h3">
+                <f:fragment name="heading">{tour.labels.transcriptHeading}</f:fragment>
+                <f:fragment name="body">
+                    <div>
+                        <lab:molecule.transcriptBody text="{tour.transcript}" trigger="{tour.labels.transcript}"/>
+                    </div>
+                </f:fragment>
+            </lab:molecule.transcript>
         </f:if>
         <ol class="lab-tour__shots">
             <f:for each="{tour.images}" as="shot" iteration="step">

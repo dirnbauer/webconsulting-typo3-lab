@@ -1,0 +1,20 @@
+<html xmlns:d="http://typo3.org/ns/Webconsulting/Desiderio/Components/ComponentCollection" data-namespace-typo3-fluid="true">
+<f:argument name="headingTag" type="string" optional="{true}" default="h2"/>
+<f:asset.css identifier="site-transcript" href="EXT:site_package/Resources/Public/Css/transcript.css"/>
+
+<d:molecule.card class="lab-transcript-card">
+    <f:if condition="{f:slot(name: 'heading') -> f:format.trim()}">
+        <d:molecule.cardHeader>
+            <d:atom.typography tag="{headingTag}" variant="large" class="flex items-center gap-2">
+                <d:atom.icon name="file-text" class="text-muted-foreground"/>
+                <f:slot name="heading"/>
+            </d:atom.typography>
+        </d:molecule.cardHeader>
+    </f:if>
+    <d:molecule.cardContent>
+        <d:molecule.accordion type="multiple">
+            <f:slot name="body"/>
+        </d:molecule.accordion>
+    </d:molecule.cardContent>
+</d:molecule.card>
+</html>

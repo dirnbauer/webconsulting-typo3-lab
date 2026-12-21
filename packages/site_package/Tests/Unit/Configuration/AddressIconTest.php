@@ -9,7 +9,7 @@ use PHPUnit\Framework\TestCase;
 /**
  * Configuration/TCA/Overrides/tt_content.php gives the
  * tt_address plugin the site's icon, adds the X snapshot and registers the Typewright Connector
- * diagram as a content type. Everything else in tt_content stays as it was.
+ * diagram and the research selection plugin. Everything else in tt_content stays as it was.
  */
 final class AddressIconTest extends TestCase
 {
@@ -44,7 +44,7 @@ final class AddressIconTest extends TestCase
             'config' => ['type' => 'passthrough'],
             'l10n_mode' => 'exclude',
         ];
-        self::assertSame($tca, $result);
+        self::assertSame(self::withResearchSelection($tca), $result);
     }
 
     public function testWithoutTheAddressPluginTheDiagramAndSnapshotAreAdded(): void
@@ -64,7 +64,28 @@ final class AddressIconTest extends TestCase
             'config' => ['type' => 'passthrough'],
             'l10n_mode' => 'exclude',
         ];
-        self::assertSame($tca, $result);
+        self::assertSame(self::withResearchSelection($tca), $result);
+    }
+
+    /**
+     * @param array<string, mixed> $tca
+     * @return array<string, mixed>
+     */
+    private static function withResearchSelection(array $tca): array
+    {
+        $type = 'sitepackage_researchselection';
+        $tca['tt_content']['columns']['CType']['config']['items'][] = [
+            'label' => 'LLL:EXT:site_package/Resources/Private/Language/research.xlf:manual.title',
+            'value' => $type,
+            'icon' => 'content-listgroup',
+            'iconOverlay' => null,
+            'group' => 'plugins',
+            'description' => 'LLL:EXT:site_package/Resources/Private/Language/research.xlf:manual.hint',
+        ];
+        $tca['tt_content']['ctrl']['typeicon_classes'][$type] = 'content-listgroup';
+        $tca['tt_content']['types'][$type]['columnsOverrides']['pi_flexform']['config']['ds']
+            = 'FILE:EXT:site_package/Configuration/FlexForms/ResearchSelection.xml';
+        return $tca;
     }
 
     /**

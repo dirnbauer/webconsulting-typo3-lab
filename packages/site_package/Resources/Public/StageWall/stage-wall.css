@@ -55,9 +55,7 @@
     --sw-r: calc(var(--radius, 0.625rem) * 1.4 + 0.25rem);
     --sw-row: clamp(0.75rem, 0.35rem + 1vw, 1.25rem);
     --sw-lead: clamp(4rem, 3rem + 4vw, 7rem);
-    --sw-display: clamp(2rem, 1.65rem + 1.4vw, 3rem);
     --sw-h2: clamp(1.5rem, 1.2rem + 0.75vw, 1.875rem);
-    --sw-ink-soft: color-mix(in oklch, var(--foreground) 72%, var(--muted-foreground));
     --sw-wall: color-mix(in oklch, var(--muted) 72%, var(--background));
     --sw-tile: var(--card);
     --sw-line: var(--border);
@@ -90,7 +88,6 @@
         --sw-wall: var(--background);
         --sw-lift: 0 0 0 1px color-mix(in oklch, var(--foreground) 3%, transparent), 0 28px 56px -36px color-mix(in oklch, black 70%, transparent);
         --sw-edge-light: inset 0 1px 0 color-mix(in oklch, var(--foreground) 7%, transparent);
-        --sw-ink-soft: color-mix(in oklch, var(--foreground) 78%, var(--muted-foreground));
     }
 
     /* ---------------------------------------------------------------- */
@@ -182,60 +179,6 @@
     }
 
     &[data-sw-stage="hero"] > [data-sw="hero"] .hero__media { grid-row: 2; }
-
-    & [data-sw="hero"] .hero__content {
-        justify-self: center;
-        /* A set width, not shrink-to-fit: when the web font arrives the
-           lines reflow inside the box instead of moving the box (CLS). */
-        width: min(100%, 60rem);
-        padding-block: clamp(1.5rem, 3vw, 3rem) var(--d-spacing-8);
-        text-align: center;
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-    }
-
-    & [data-sw="hero"] .hero__headline {
-        margin-block: 1rem;
-        font-size: var(--sw-display);
-        font-weight: 700;
-        line-height: 1.08;
-        letter-spacing: -0.035em;
-        text-wrap: balance;
-        max-width: 18ch;
-    }
-
-    /* The headline is lit from above: full ink at the top, a softer ink at
-       the bottom (still far above 4.5:1). Solid ink where clip-text is
-       missing. */
-    @supports ((-webkit-background-clip: text) or (background-clip: text)) {
-        & [data-sw="hero"] .hero__headline {
-            background-image: linear-gradient(180deg, var(--foreground) 30%, var(--sw-ink-soft) 100%);
-            -webkit-background-clip: text;
-            background-clip: text;
-            color: transparent;
-            /* Descenders of the last line stay inside the painted box. */
-            padding-block-end: 0.06em;
-        }
-    }
-
-    & [data-sw="hero"] .hero__subheadline {
-        max-width: 62ch;
-        margin: 0 auto var(--d-spacing-6);
-        font-size: var(--d-text-lg);
-        line-height: 1.5;
-        text-wrap: pretty;
-    }
-
-    & [data-sw="hero"] .hero__actions {
-        justify-content: center;
-        gap: 0.75rem;
-    }
-
-    & [data-sw="hero"] .hero__actions > [data-slot="button"] {
-        min-height: 2.75rem;
-        padding-inline: 1.375rem;
-    }
 
     /* The film: the object on the stage. */
     & [data-sw="film"] .feature-video__player {
@@ -654,20 +597,6 @@
     /*  5. Phone                                                          */
     /* ---------------------------------------------------------------- */
     @media (max-width: 47.99rem) {
-        & [data-sw="hero"] .hero__actions {
-            width: 100%;
-            flex-direction: column;
-            align-items: stretch;
-        }
-
-        & [data-sw="hero"] .hero__actions > [data-slot="button"] {
-            width: 100%;
-        }
-
-        & [data-sw="hero"] .hero__headline {
-            max-width: none;
-        }
-
         & [data-sw="film"] .feature-video__player::after {
             inset-block-end: -1.5rem;
             height: 2rem;
