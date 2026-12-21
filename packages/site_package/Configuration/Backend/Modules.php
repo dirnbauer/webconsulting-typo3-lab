@@ -11,7 +11,7 @@ return [
         'access' => 'admin',
         'workspaces' => 'live',
         'path' => '/module/content/research',
-        'iconIdentifier' => 'actions-search',
+        'iconIdentifier' => 'module-indexed_search',
         'labels' => 'site_package.research',
         'routes' => ['_default' => ['target' => ImportController::class . '::handle']],
     ],
