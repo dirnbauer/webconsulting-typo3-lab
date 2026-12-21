@@ -16,6 +16,8 @@ use Symfony\Component\Console\Input\InputInterface;
 use Symfony\Component\Console\Input\InputOption;
 use Symfony\Component\Console\Output\OutputInterface;
 use Symfony\Component\Console\Style\SymfonyStyle;
+use Symfony\Component\Process\Process;
+use TYPO3\CMS\Core\Core\Environment;
 use TYPO3\CMS\Core\Utility\GeneralUtility;
 use Webconsulting\SitePackage\PublicSites\Indexer;
 
@@ -59,6 +61,7 @@ final class SolrReindexCommand extends Command
         $this->addOption('site', null, InputOption::VALUE_REQUIRED, 'Only these site root page uids, comma-separated');
         $this->addOption('only', null, InputOption::VALUE_REQUIRED, 'Only these indexing configurations, comma-separated (for example addresses,events); the other documents stay');
         $this->addOption('index', null, InputOption::VALUE_NONE, 'Index the queued items right away, in batches of 50');
+        $this->addOption('single-batch', null, InputOption::VALUE_NONE, 'Worker mode: process up to 50 existing items for one --site with --pending');
         $this->addOption('pending', null, InputOption::VALUE_NONE, 'Process and verify existing queues without clearing the index or queueing new items');
         $this->addOption('verify', null, InputOption::VALUE_NONE, 'Afterwards compare queue and documents per core; exit 1 on failed or pending items or an empty index');
         $this->addOption('check', null, InputOption::VALUE_NONE, 'Only compare queue and documents per core (no clearing, no queueing)');
@@ -82,6 +85,12 @@ final class SolrReindexCommand extends Command
         $option = $input->getOption('site');
         $only = is_string($option) && $option !== '' ? array_map('intval', explode(',', $option)) : [];
 
+        $singleBatch = (bool)$input->getOption('single-batch');
+        if ($singleBatch && (!$pendingOnly || count($only) !== 1 || $only[0] <= 0 || $input->getOption('verify'))) {
+            $io->error('A worker needs --pending and one --site. Verification belongs to the parent.');
+            return Command::INVALID;
+        }
+
         $option = $input->getOption('only');
         $onlyNames = is_string($option) && $option !== '' ? array_map('trim', explode(',', $option)) : [];
 
@@ -95,6 +104,10 @@ final class SolrReindexCommand extends Command
         foreach ($sites as $site) {
             if ($only !== [] && !in_array($site->getRootPageId(), $only, true)) {
                 continue;
+            }
+            if ($singleBatch) {
+                $this->indexBatch($site);
+                return Command::SUCCESS;
             }
             if ($check || $pendingOnly) {
                 if ($site->getSolrConfiguration()->getEnabledIndexQueueConfigurationNames() !== []) {
@@ -156,6 +169,10 @@ final class SolrReindexCommand extends Command
                 $verified[] = $this->verifySite($site, $connectionManager);
             }
         }
+        if ($singleBatch) {
+            $io->error('Unknown site for Solr worker.');
+            return Command::INVALID;
+        }
         if ($verify) {
             $io->table(
                 ['Site', 'Queue: indexed', 'failed', 'pending', 'Documents per core', 'Result'],
@@ -188,7 +205,7 @@ final class SolrReindexCommand extends Command
         return Command::SUCCESS;
     }
 
-    private function drainQueue(Site $site, SymfonyStyle $io): void
+    private function indexBatch(Site $site): void
     {
         // The SCORM player builds iframe URLs from server variables even for
         // CLI sub-requests. Scope defaults to this site, preserving overrides.
@@ -197,7 +214,7 @@ final class SolrReindexCommand extends Command
         $missing = array_diff_key($defaults, $_SERVER);
         $_SERVER += $missing;
         try {
-            $this->indexItems($site, $io);
+            GeneralUtility::makeInstance(IndexService::class, $site)->indexItems(50);
         } finally {
             foreach ($missing as $key => $_) {
                 unset($_SERVER[$key]);
@@ -205,18 +222,27 @@ final class SolrReindexCommand extends Command
         }
     }
 
-    private function indexItems(Site $site, SymfonyStyle $io): void
+    private function drainQueue(Site $site, SymfonyStyle $io): void
     {
         $queue = GeneralUtility::makeInstance(Queue::class);
-        $indexService = GeneralUtility::makeInstance(IndexService::class, $site);
         // A batch that makes no progress (every item failing) ends the loop.
         $pending = $queue->getStatisticsBySite($site)->getPendingCount();
         while ($pending > 0) {
-            $indexService->indexItems(50);
+            // Each uncached page renders once per language and access group.
+            // A fresh CLI frees all request state, including third-party static
+            // caches. Only this parent ever clears documents or initialises queues.
+            $process = new Process([
+                PHP_BINARY, '-d', 'memory_limit=' . ini_get('memory_limit'),
+                Environment::getProjectPath() . '/vendor/bin/typo3', 'sitepackage:solr:reindex',
+                '--pending', '--single-batch', '--site=' . $site->getRootPageId(), '--no-interaction',
+            ]);
+            $process->setTimeout(1800); // Per batch, independent of total site size.
+            $process->mustRun();
             $left = $queue->getStatisticsBySite($site)->getPendingCount();
             if ($left >= $pending) {
-                break;
+                throw new \RuntimeException('Solr queue made no progress for site ' . $site->getRootPageId());
             }
+            $io->writeln(sprintf('  site %d: %d remaining', $site->getRootPageId(), $left));
             $pending = $left;
         }
         $statistic = $queue->getStatisticsBySite($site);
