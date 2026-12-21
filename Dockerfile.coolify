@@ -87,6 +87,8 @@ RUN mkdir -p -m 0700 /root/.ssh \
 # is deleted at the end of this step, and composer.lock records only
 # credential-free dist URLs. Never add `set -x` to this step.
 #
+# The private archives retain DDEV permissions. Before packaging the image,
+# give the runtime user read access and check the extracted files as www-data.
 # GitLab CI builds with kaniko, which ignores these --mount flags. Its job
 # writes both secrets to /kaniko/build-secrets instead: kaniko never puts
 # /kaniko into a layer, but RUN steps can read it (.gitlab-ci.yml).
@@ -134,6 +136,8 @@ RUN --mount=type=ssh \
         --prefer-dist \
     && unset COMPOSER_AUTH COMPOSER \
     && rm -f .lab-build.json .lab-build.lock \
+    && chmod -R a+rX vendor/georgringer/news vendor/in2code/femanager vendor/in2code/powermail \
+    && setpriv --reuid=www-data --regid=www-data --init-groups php -r 'foreach (["georgringer/news", "in2code/femanager", "in2code/powermail"] as $name) { foreach (new RecursiveIteratorIterator(new RecursiveDirectoryIterator("vendor/" . $name, FilesystemIterator::SKIP_DOTS)) as $file) { if (!$file->isReadable()) { throw new RuntimeException("Unreadable extension file " . $file); } } }' \
     && npm ci --ignore-scripts \
     && npm run build \
     && php Build/Scripts/make-starter-package.php --output=public/starter/typo3-lab-starter.zip \
