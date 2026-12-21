@@ -241,6 +241,23 @@ test("the lab and resources page plays the lab overview film", async ({ page, re
   await expect(page.locator('main video source[src*="/films/lab-overview/"]')).toHaveCount(1);
 });
 
+test("Fluid comments show literal delimiters and the copy button preserves the source", async ({ page }) => {
+  await page.goto("/technical-features/");
+  const code = page.locator('code[data-astro-filename$="feature-grid-3/templates/frontend.html"]');
+  const comments = code.locator(".token.comment");
+  await expect(comments).toHaveText([/^<!-- config\.yaml .* -->$/, /^<!-- The template .* -->$/]);
+  await expect(comments.first()).toHaveCSS("font-variant-ligatures", "none");
+  await expect(comments.first()).toHaveCSS("font-style", "italic");
+  const source = await code.getAttribute("data-astro-source");
+  expect(source).toContain(" -> f:render.text");
+  // Capture the copy request without touching the system clipboard.
+  await page.evaluate(() => {
+    navigator.clipboard.writeText = async text => { window.copiedSample = text; };
+  });
+  await page.locator(".code-block").filter({ has: code }).locator("[data-astro-copy]").click();
+  await expect.poll(() => page.evaluate(() => window.copiedSample)).toBe(source);
+});
+
 test("German context editing pairs the opening film with its screenshot and an expandable transcript", async ({ page }) => {
   const response = await page.goto("/de/features/context-edit-records/");
   expect(response.status()).toBe(200);

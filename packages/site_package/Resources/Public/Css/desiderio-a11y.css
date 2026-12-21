@@ -53,6 +53,15 @@ a[href^="/success-stories/"] {
     margin-top: 0;
 }
 
+/* Keep HTML comments and Fluid operators legible as the characters readers copy. */
+.code-block__code {
+    font-variant-ligatures: none;
+}
+
+.code-block .code-block__code .token.comment {
+    color: color-mix(in oklch, var(--d-code-comment) 75%, var(--foreground));
+}
+
 .technical-features-page .content-grid .content-grid__item {
     padding: var(--d-spacing-lg, 1.5rem);
 }

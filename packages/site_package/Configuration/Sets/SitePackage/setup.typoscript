@@ -98,19 +98,28 @@ page.includeJSFooter.desiderioGuide = EXT:site_package/Resources/Public/JavaScri
 page.includeJSFooter.desiderioGuide.defer = 1
 [END]
 
-# Show the product walkthrough with its screenshot gallery. The English audio
-# and captions belong to the same recording on every language version.
+# Product walkthroughs follow their galleries. Standalone screenshots follow
+# the film transcript, or the menu on the extensions overview.
 [site("identifier") == "desiderio"]
 tt_content.stdWrap.append = COA
 tt_content.stdWrap.append {
-  if.value = desiderio_gallery
-  if.equals.field = CType
+  if.value = desiderio_gallery,sitepackage_transcript
+  if.isInList.field = CType
   10 = FLUIDTEMPLATE
   10 {
     file = EXT:site_package/Resources/Private/Walkthrough/Overview.html
     dataProcessing.10 = Webconsulting\SitePackage\Walkthrough\WalkthroughProcessor
   }
 }
+[END]
+
+[site("identifier") == "desiderio" && page["slug"] == "/desiderio/extensions"]
+tt_content.stdWrap.append.if.value := addToList(menu_subpages)
+[END]
+
+[site("identifier") == "desiderio" && page["slug"] == "/resources/ai-predictions-2027"]
+# This external talk has no Lab transcript.
+tt_content.stdWrap.append.if.value := addToList(desiderio_featurevideo)
 [END]
 
 [site("identifier") == "desiderio"]

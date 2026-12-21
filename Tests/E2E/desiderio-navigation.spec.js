@@ -30,6 +30,7 @@ for (const [prefix, tools, dev, integrations] of [
       const selector = `a[href="${index}${slug}/"]`;
       await expect(group.locator(selector)).toHaveCount(1);
       await expect(page.locator(`main ${selector}`)).toHaveCount(1);
+      await expect(page.locator(`main ${selector} .ce-fsc-menu__text`)).toHaveText(/\S/);
     }
     const mobile = page.locator("[data-d-menu-toggle]");
     if (await mobile.isVisible()) await mobile.click();

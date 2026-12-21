@@ -25,8 +25,13 @@ final readonly class ResearchPortal implements MiddlewareInterface
         $params = $request->getQueryParams();
         $path = rtrim($request->getUri()->getPath(), '/');
         $language = $request->getAttribute('language');
-        if (!$language || $request->getAttribute('site')?->getIdentifier() !== 'desiderio'
-            || $path !== rtrim($language->getBase()->getPath(), '/') . Catalog::SLUG) {
+        if (!$language || $request->getAttribute('site')?->getIdentifier() !== 'desiderio') {
+            return $handler->handle($request);
+        }
+        $prefix = rtrim($language->getBase()->getPath(), '/');
+        // Once moved, pass the complete query string through to TYPO3's redirect handler.
+        if ($path !== $prefix . Catalog::SLUG
+            && ($path !== $prefix . Catalog::PREVIOUS_SLUG || !$this->catalog->resourcePid(Catalog::PREVIOUS_SLUG))) {
             return $handler->handle($request);
         }
         $labels = new Labels($this->languages->createFromSiteLanguage($language));

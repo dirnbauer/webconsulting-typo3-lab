@@ -11,26 +11,36 @@ final readonly class Catalog
     public const ENTRY = 'tx_sitepackage_research';
     public const TOPIC = self::ENTRY . 'topic';
     public const INSTITUTION = self::ENTRY . 'institution';
-    public const SLUG = '/resources/forschungsatlas';
+    public const GUIDE_SLUG = '/features/forschungsdatenbank';
+    public const SLUG = self::GUIDE_SLUG . '/forschungsatlas';
+    public const PREVIOUS_SLUG = '/resources/forschungsatlas';
     public const TYPES = ['project' => 'briefcase', 'paper' => 'book-open'];
 
     public function __construct(private ConnectionPool $pool) {}
 
-    public function resourcesPid(): int
+    public function guidePid(): int
     {
-        return (int)$this->pool->getConnectionForTable('pages')->select(['uid'], 'pages', [
-            'pid' => 505, 'slug' => '/resources', 'deleted' => 0, 'sys_language_uid' => 0, 't3ver_wsid' => 0,
-        ])->fetchOne();
+        return $this->pageId(1068, self::GUIDE_SLUG);
+    }
+
+    public function resourcePid(string $slug): int
+    {
+        return $this->pageId($this->pageId(505, '/resources'), $slug);
     }
 
     public function pid(): int
     {
-        $parent = $this->resourcesPid();
+        // A rolling release serves the old tree until the database move commits.
+        return $this->pageId($this->guidePid(), self::SLUG) ?: $this->resourcePid(self::PREVIOUS_SLUG);
+    }
+
+    public function pageId(int $parent, string $slug): int
+    {
         if (!$parent) {
             return 0;
         }
         return (int)$this->pool->getConnectionForTable('pages')->select(['uid'], 'pages', [
-            'pid' => $parent, 'slug' => self::SLUG, 'deleted' => 0, 'sys_language_uid' => 0, 't3ver_wsid' => 0,
+            'pid' => $parent, 'slug' => $slug, 'deleted' => 0, 'sys_language_uid' => 0, 't3ver_wsid' => 0,
         ])->fetchOne();
     }
 

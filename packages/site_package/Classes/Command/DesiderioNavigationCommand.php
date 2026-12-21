@@ -116,7 +116,7 @@ final class DesiderioNavigationCommand extends Command
         $ids = ['/' => $root];
         while ($parents !== []) {
             $rows = $db->executeQuery(
-                'SELECT uid,pid,sys_language_uid,slug,title,nav_title,sorting,is_siteroot FROM pages
+                'SELECT uid,pid,sys_language_uid,slug,title,nav_title,abstract,description,sorting,is_siteroot FROM pages
                  WHERE pid IN (?) AND deleted=0 AND t3ver_wsid=0',
                 [$parents], [ArrayParameterType::INTEGER],
             )->fetchAllAssociative();
@@ -166,6 +166,10 @@ final class DesiderioNavigationCommand extends Command
                     $fields += ['pid' => $ids[$parent], 'sorting' => $sorting];
                 }
                 $language = (int)$row['sys_language_uid'];
+                // The subpage cards use the abstract. The login seed already supplies a localized description.
+                if ($slug === self::EXTENSIONS . '/login' && trim((string)$row['abstract']) === '' && trim((string)$row['description']) !== '') {
+                    $fields['abstract'] = $row['description'];
+                }
                 if (isset(self::LABELS[$slug]) && array_key_exists($language, $languages)) {
                     $label = self::LABELS[$slug];
                     $fields['nav_title'] = $languages[$language]?->entry($label) ?? $label;

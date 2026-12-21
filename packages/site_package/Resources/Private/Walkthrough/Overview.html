@@ -6,10 +6,12 @@
     <section class="lab-tour" lang="{tour.language}" aria-labelledby="tour-{data.uid}" data-lab-tour>
         <div class="lab-tour__intro">
             <div>
-                <p class="lab-tour__label">{tour.labels.steps}</p>
+                <f:if condition="!{tour.screenshotsOnly}">
+                    <p class="lab-tour__label">{tour.labels.steps}</p>
+                </f:if>
                 <h2 id="tour-{data.uid}">{tour.title}</h2>
                 <p>{tour.description}</p>
-                <f:if condition="!{tour.film}">
+                <f:if condition="!{tour.film} && !{tour.screenshotsOnly}">
                     <a class="lab-tour__try" href="/agent-nexus/playground/">{tour.labels.demo} <span aria-hidden="true">→</span></a>
                 </f:if>
             </div>
