@@ -371,7 +371,7 @@ registry pull credential. An image cannot update its own controller.
 ```sh
 cd docker/rolling
 install -d -m 700 /var/lib/typo3-lab-rollout/bin
-install -m 600 rollout.py schema.php retain_images.py /var/lib/typo3-lab-rollout/bin/
+install -m 600 rollout.py reindex.py schema.php retain_images.py /var/lib/typo3-lab-rollout/bin/
 install -m 644 typo3-lab-{rollout,retention}.{service,timer} /etc/systemd/system/
 systemctl daemon-reload
 systemctl enable --now typo3-lab-rollout.timer typo3-lab-retention.timer
@@ -631,6 +631,33 @@ DDEV database snapshot and a fileadmin archive below
 
 The push operation also transfers the existing TYPO3 encryption key so
 encrypted values in the imported database remain readable.
+
+## Solr indexing
+
+Run on the production host as root, outside the serving container. The lab
+controller, backups and indexing share a non-blocking lock. Retry after the
+current operation finishes. Use a persistent terminal session for long rebuilds.
+
+```sh
+cd /var/lib/typo3-lab-rollout/bin
+python3 -B reindex.py --check                    # queue and core counts only
+python3 -B reindex.py --pending                  # process queued changes and verify
+python3 -B reindex.py --index --site=505         # rebuild one site and verify
+python3 -B reindex.py --index                    # all sites after a full database push
+```
+
+Prefer `--pending` when TYPO3 has queued the edits. It cannot discover direct
+SQL changes. A rebuild deletes matching documents before replacing them, so
+search results are temporarily incomplete. Scope it with `--site` and, when
+appropriate, `--only=pages`. For content changes flush only the pages group
+(`cache:flush --group pages`). A full cache flush forces concurrent Apache
+workers to recompile the system caches.
+
+EXT:solr renders uncached pages inside the PHP CLI. On 21 December 2026 the
+web cgroup reached 5.5 GiB during a rebuild and Linux killed two Apache
+processes. The indexer now uses the active image with a private cache, a
+2304 MiB memory limit and 1.5 CPUs. It never serves traffic or runs migrations.
+Docker removes the temporary container and its cache on exit.
 
 ## Memory: why Apache is capped at six workers
 

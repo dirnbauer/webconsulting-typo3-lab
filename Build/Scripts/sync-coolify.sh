@@ -9,6 +9,7 @@ STACK_LABEL="at.webconsulting.stack=typo3-lab"
 BACKUP_ROOT="${TYPO3_LAB_BACKUP_ROOT:-${PWD}/.tarballs/coolify-sync}"
 SSH_OPTIONS=(-o BatchMode=yes -o ConnectTimeout=15)
 SYNC_WORK_DIR=""
+INDEXER=/var/lib/typo3-lab-rollout/bin/reindex.py
 
 # What counts as sensitive, and what the published files are called, is shared
 # with make-public-snapshot.sh so the local and remote snapshots cannot drift.
@@ -146,6 +147,13 @@ push_to_coolify() {
     database_container="$(remote_container database)"
     web_container="$(remote_container web)"
 
+    if [[ "${SKIP_SOLR_REINDEX:-0}" != "1" ]]; then
+        ssh "${SSH_OPTIONS[@]}" "${REMOTE_HOST}" "test -r '$INDEXER'" || {
+            echo "Install the isolated Solr indexer before replacing live data." >&2
+            exit 1
+        }
+    fi
+
     echo "Exporting DDEV database..."
     ddev export-db --file="${SYNC_WORK_DIR}/database.sql.gz"
     echo "Archiving DDEV fileadmin..."
@@ -182,14 +190,12 @@ push_to_coolify() {
     ssh "${SSH_OPTIONS[@]}" "${REMOTE_HOST}" \
         "docker exec -u www-data '${web_container}' vendor/bin/typo3 extension:setup"
     ssh "${SSH_OPTIONS[@]}" "${REMOTE_HOST}" \
-        "docker exec -u www-data '${web_container}' vendor/bin/typo3 cache:flush"
-    ssh "${SSH_OPTIONS[@]}" "${REMOTE_HOST}" \
-        "docker exec -u www-data '${web_container}' vendor/bin/typo3 cache:warmup"
+        "docker exec -u www-data '${web_container}' vendor/bin/typo3 cache:flush --group pages"
 
     ssh "${SSH_OPTIONS[@]}" "${REMOTE_HOST}" "rm -rf '${remote_stage}'"
     echo "Push completed. Coolify now contains the DDEV database and fileadmin."
 
-    push_search_index "${web_container}"
+    push_search_index
 }
 
 # LAST STEP OF A PUSH: the search index (WP23, 2026-12-06).
@@ -206,21 +212,19 @@ push_to_coolify() {
 # cores are empty or partial until its queue is through).
 # Skip with SKIP_SOLR_REINDEX=1; then run it by hand later (same command).
 push_search_index() {
-    local web_container="$1"
-
     if [[ "${SKIP_SOLR_REINDEX:-0}" == "1" ]]; then
         echo "Search index: SKIPPED (SKIP_SOLR_REINDEX=1). The live search shows the OLD index until this runs on the host:" >&2
-        echo "  docker exec -u www-data ${web_container} php -d memory_limit=1536M vendor/bin/typo3 sitepackage:solr:reindex --index --verify" >&2
+        echo "  python3 ${INDEXER} --index" >&2
         return 0
     fi
     echo "Rebuilding the search index (last step; SKIP_SOLR_REINDEX=1 skips it)..."
     # Keepalives: a large site indexes for minutes without printing a line.
     if ! ssh "${SSH_OPTIONS[@]}" -o ServerAliveInterval=30 -o ServerAliveCountMax=10 "${REMOTE_HOST}" \
-        "docker exec -u www-data '${web_container}' php -d memory_limit=1536M vendor/bin/typo3 sitepackage:solr:reindex --index --verify --no-interaction"; then
+        "python3 '${INDEXER}' --index"; then
         echo >&2
         echo "PUSH DONE, SEARCH INDEX NOT: the database and fileadmin are replaced, but the search index is incomplete (table above)." >&2
-        echo "Look at it:   ssh ${REMOTE_HOST} docker exec -u www-data ${web_container} php -d memory_limit=1536M vendor/bin/typo3 sitepackage:solr:reindex --check" >&2
-        echo "Run it again: ssh ${REMOTE_HOST} docker exec -u www-data ${web_container} php -d memory_limit=1536M vendor/bin/typo3 sitepackage:solr:reindex --index --verify" >&2
+        echo "Look at it:   ssh ${REMOTE_HOST} python3 ${INDEXER} --check" >&2
+        echo "Run it again: ssh ${REMOTE_HOST} python3 ${INDEXER} --index" >&2
         exit 1
     fi
     echo "Search index rebuilt and verified."

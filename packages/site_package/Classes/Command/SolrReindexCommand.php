@@ -8,6 +8,7 @@ use ApacheSolrForTypo3\Solr\ConnectionManager;
 use ApacheSolrForTypo3\Solr\Domain\Index\IndexService;
 use ApacheSolrForTypo3\Solr\Domain\Index\Queue\QueueInitializationService;
 use ApacheSolrForTypo3\Solr\IndexQueue\Queue;
+use ApacheSolrForTypo3\Solr\Domain\Site\Site;
 use ApacheSolrForTypo3\Solr\Domain\Site\SiteRepository;
 use Symfony\Component\Console\Attribute\AsCommand;
 use Symfony\Component\Console\Command\Command;
@@ -58,6 +59,7 @@ final class SolrReindexCommand extends Command
         $this->addOption('site', null, InputOption::VALUE_REQUIRED, 'Only these site root page uids, comma-separated');
         $this->addOption('only', null, InputOption::VALUE_REQUIRED, 'Only these indexing configurations, comma-separated (for example addresses,events); the other documents stay');
         $this->addOption('index', null, InputOption::VALUE_NONE, 'Index the queued items right away, in batches of 50');
+        $this->addOption('pending', null, InputOption::VALUE_NONE, 'Process and verify existing queues without clearing the index or queueing new items');
         $this->addOption('verify', null, InputOption::VALUE_NONE, 'Afterwards compare queue and documents per core; exit 1 on failed or pending items or an empty index');
         $this->addOption('check', null, InputOption::VALUE_NONE, 'Only compare queue and documents per core (no clearing, no queueing)');
     }
@@ -65,6 +67,18 @@ final class SolrReindexCommand extends Command
     protected function execute(InputInterface $input, OutputInterface $output): int
     {
         $io = new SymfonyStyle($input, $output);
+        $check = (bool)$input->getOption('check');
+        $pendingOnly = (bool)$input->getOption('pending');
+        if ($pendingOnly && ($check || $input->getOption('index') || $input->getOption('only') !== null)) {
+            $io->error('Use --pending alone or with --site, without --only, --index or --check.');
+            return Command::INVALID;
+        }
+        // Solr renders uncached frontend requests in this PHP process. Do not
+        // compete with Apache or the chat workers for their cgroup memory.
+        if (!$check && getenv('LAB_WEB_REVISION') && getenv('LAB_ROLE') !== 'indexer') {
+            $io->error('Run on the host: python3 /var/lib/typo3-lab-rollout/bin/reindex.py --pending (or --index for a rebuild).');
+            return Command::FAILURE;
+        }
         $option = $input->getOption('site');
         $only = is_string($option) && $option !== '' ? array_map('intval', explode(',', $option)) : [];
 
@@ -76,15 +90,17 @@ final class SolrReindexCommand extends Command
         $initialization = GeneralUtility::makeInstance(QueueInitializationService::class);
         $failed = false;
 
-        $check = (bool)$input->getOption('check');
-        $verify = $check || (bool)$input->getOption('verify');
+        $verify = $check || $pendingOnly || (bool)$input->getOption('verify');
         $verified = [];
         foreach ($sites as $site) {
             if ($only !== [] && !in_array($site->getRootPageId(), $only, true)) {
                 continue;
             }
-            if ($check) {
+            if ($check || $pendingOnly) {
                 if ($site->getSolrConfiguration()->getEnabledIndexQueueConfigurationNames() !== []) {
+                    if ($pendingOnly) {
+                        $this->drainQueue($site, $io);
+                    }
                     $verified[] = $this->verifySite($site, $connectionManager);
                 }
                 continue;
@@ -134,25 +150,7 @@ final class SolrReindexCommand extends Command
             ));
 
             if ($ok && $input->getOption('index')) {
-                $queue = GeneralUtility::makeInstance(Queue::class);
-                $indexService = GeneralUtility::makeInstance(IndexService::class, $site);
-                // A batch that makes no progress (every item failing) ends the loop.
-                $pending = $queue->getStatisticsBySite($site)->getPendingCount();
-                while ($pending > 0) {
-                    $indexService->indexItems(50);
-                    $left = $queue->getStatisticsBySite($site)->getPendingCount();
-                    if ($left >= $pending) {
-                        break;
-                    }
-                    $pending = $left;
-                }
-                $statistic = $queue->getStatisticsBySite($site);
-                $io->writeln(sprintf(
-                    '  indexed %d, failed %d, pending %d',
-                    $statistic->getSuccessCount(),
-                    $statistic->getFailedCount(),
-                    $statistic->getPendingCount()
-                ));
+                $this->drainQueue($site, $io);
             }
             if ($ok && $verify) {
                 $verified[] = $this->verifySite($site, $connectionManager);
@@ -175,7 +173,7 @@ final class SolrReindexCommand extends Command
                 $io->error(sprintf('%d site(s) are not completely indexed (see the table): the live search is incomplete.', count($problems)));
                 return Command::FAILURE;
             }
-            if ($check) {
+            if ($check || $pendingOnly) {
                 $io->success('Every Solr site is indexed: nothing failed, nothing pending, documents in its cores.');
                 return Command::SUCCESS;
             }
@@ -190,13 +188,36 @@ final class SolrReindexCommand extends Command
         return Command::SUCCESS;
     }
 
+    private function drainQueue(Site $site, SymfonyStyle $io): void
+    {
+        $queue = GeneralUtility::makeInstance(Queue::class);
+        $indexService = GeneralUtility::makeInstance(IndexService::class, $site);
+        // A batch that makes no progress (every item failing) ends the loop.
+        $pending = $queue->getStatisticsBySite($site)->getPendingCount();
+        while ($pending > 0) {
+            $indexService->indexItems(50);
+            $left = $queue->getStatisticsBySite($site)->getPendingCount();
+            if ($left >= $pending) {
+                break;
+            }
+            $pending = $left;
+        }
+        $statistic = $queue->getStatisticsBySite($site);
+        $io->writeln(sprintf(
+            '  indexed %d, failed %d, pending %d',
+            $statistic->getSuccessCount(),
+            $statistic->getFailedCount(),
+            $statistic->getPendingCount()
+        ));
+    }
+
     /**
      * Queue numbers of one site and the documents of that site in each of its
      * cores (one per language), with what is wrong, if anything.
      *
      * @return array{site: string, indexed: int, failed: int, pending: int, cores: array<string, int>, problem: string}
      */
-    private function verifySite(\ApacheSolrForTypo3\Solr\Domain\Site\Site $site, ConnectionManager $connectionManager): array
+    private function verifySite(Site $site, ConnectionManager $connectionManager): array
     {
         $statistic = GeneralUtility::makeInstance(Queue::class)->getStatisticsBySite($site);
         $cores = [];
