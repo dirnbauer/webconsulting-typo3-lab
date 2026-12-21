@@ -35,6 +35,12 @@ for (const [language, heading] of Object.entries(headings)) {
     await expect(agentAccess.getByRole("link")).toHaveAttribute("href", "https://www.linkedin.com/pulse/apis-guillermo-rauch-aeupf");
     await expect(agentAccess).toContainText("API");
     await expect(agentAccess).toContainText(/token|令牌/i);
+    const verification = points.nth(8);
+    await expect(verification).toContainText("Lauren Tan");
+    await expect(verification.getByRole("link")).toHaveAttribute("href", "#software-factory");
+    const formExample = main.locator("section.textmedia").filter({ hasText: "@poteto" });
+    await expect(formExample.locator('a[href="https://www.youtube.com/watch?v=O_zcc6Xl12g"]')).toBeVisible();
+    await expect(formExample.locator("ol > li")).toHaveCount(4);
     await expect(rules.locator("ol > li p")).toHaveCount(10);
     await expect(rules.locator("ol > li a")).toHaveCount(10);
     const examples = rules.locator('a[href^="#"]');
@@ -54,14 +60,16 @@ for (const [language, heading] of Object.entries(headings)) {
     );
     expect(sections).toEqual(["OL", "TABLE", "VIDEO"]);
 
-    // Re-seeding just this page must still find the callback form under Desiderio.
-    const callbacks = main.locator('a[href*="/desiderio/forms/callback"]');
+    // A standalone seed must resolve the callback before and after the navigation migration.
+    const callbacks = main.locator('a[href*="/desiderio/forms/callback"], a[href*="/desiderio-powermail/callback"]');
     await expect(callbacks).toHaveCount(1);
     expect(await callbacks.first().getAttribute("href")).toMatch(new RegExp(`^${prefix}/`));
     await expect(main.locator('a[href*="/blog/ki-workshop"]')).toHaveCount(1);
     for (const id of [6778, 5532, 4020, 4159, 6877, 6173, 6650]) {
       await expect(main.locator(`a[href$="/knowledge-base/${id}"], a[href$="/wissensbasis/${id}"]`)).toHaveCount(1);
     }
+
+    await expect(main.locator(`a[href="${prefix}/dev-tools/software-factories/"], a[href="${prefix}/developer-tools/software-factories/"]`)).toHaveCount(1);
 
     const cases = main.locator(".faq details");
     await expect(cases.locator('a[href^="https://www.reddit.com/r/"]')).toHaveCount(5);

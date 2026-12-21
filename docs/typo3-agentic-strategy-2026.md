@@ -2,7 +2,26 @@
 
 **Working inventory from July 2026.** The 23 proposals below record the platform, operations and agentic web work considered at that time.
 
-The 18 December 2026 revision of `/typo3-v14-strategy/#top-10` applies the five shared product principles in ten decisions. Its comparison table distinguishes the ten areas already explored in the lab from the next tests. The interrupted translation is a proposed recovery exercise. The page source is `ShowcaseStrategyPages::typo3V14StrategyPage()` in Desiderio.
+The 21 December 2026 revision of `/typo3-v14-strategy/#top-10` applies the five product principles in ten decisions. [Elad Gil’s forecast](https://blog.eladgil.com/p/ai-10x-in-2027) raises the question of how teams put AI to work. [Guillermo Rauch’s advice on APIs](https://www.linkedin.com/pulse/apis-guillermo-rauch-aeupf) informs the design. The comparison table separates current lab features from proposed tests. The page source is `ShowcaseStrategyPages::typo3V14StrategyPage()` in Desiderio.
+
+### How to verify a correction
+
+In [her talk about Grok Bot](https://www.youtube.com/watch?v=O_zcc6Xl12g), Lauren Tan (@poteto) describes how her team builds trust in agents. Put clear constraints in code, let agents run the application and inspect the evidence. Save written guidance for decisions that require judgment.
+
+Point 9 applies that principle to a TYPO3 contact form. A server-side rule rejects an empty email address. A repeatable test submits one invalid and one valid message on a test site, checks both responses and verifies that the test inbox received only the valid message. Keep the tests for future releases. The lab team retains release approval.
+
+### Proposed pilot for three translations
+
+The [backend chat](ai-chat.md) already asks for approval before writes. The pilot would add an [interactive preview](https://www.webconsulting.at/en/knowledge-base/6778) beside the selected record. Chat, forms and external agents should submit the same structured request. Keep permissions, job history and verification in the application so changing the model leaves the approval process intact.
+
+| Observation after a restart | Expected action |
+|---|---|
+| An approved save lost its reply | Recheck access and source revision. Look up the saved operation key for this job, workspace, language and revision. Verify the draft reads noon on Friday before recording success. |
+| A temporary outage left no draft | Retry only with valid approval and service-side deduplication. Reuse the key at minutes 1 and 5 in this exercise. Count attempts across restarts. |
+| The outcome is unknown, the time is wrong, or retries ran out | Pause automatic writes. Give the assigned editor the error, last confirmed step and permitted draft links. Record whether they corrected, resumed or cancelled the job. |
+| Permissions or source changed | Stop. Require fresh authorization or a review of the revised source before another write. |
+
+Run the exercise with two providers in separate workspaces. Expect one correct draft per language or an explicit handover, with live pages unchanged. Also test [stale knowledge entries](https://www.webconsulting.at/en/knowledge-base/4020) after a source edit and [missing field labels](https://www.webconsulting.at/en/knowledge-base/5532) after an update. Assign an owner to [maintain each bot](https://www.webconsulting.at/en/knowledge-base/4159) and repeat these checks when its tools change.
 
 The inventory of 7 July 2026 draws on the lab and `github.com/dirnbauer` repositories and on research into CMSs, agent standards and EU rules in mid-2026. Primary sources are linked inline.
 
