@@ -42,11 +42,16 @@ for (const [prefix, tools, dev, integrations] of [
 }
 
 for (const prefix of ["", "/de", "/hu", "/zh"]) {
+  const jevForm = prefix === "/de" ? "support-triage-de" : "support-triage";
+
   test(`${prefix || "en"} old routes preserve language, path and query`, async ({ request }) => {
     for (const [oldPath, newPath] of [
       ["/product/", "/desiderio/"],
       ["/features/members/register/", "/desiderio/extensions/members/register/"],
       ["/resources/desiderio-powermail-lab/", "/desiderio/forms/"],
+      ["/resources/desiderio-powermail-jev/", "/desiderio/forms/"],
+      ["/desiderio/forms/jev/", "/desiderio/forms/"],
+      [`/resources/desiderio-powermail-jev/${jevForm}/`, `/desiderio/forms/jev/${jevForm}/`],
       ["/developer-tools/t3-code/", "/dev-tools/t3-code/"],
       ["/features/events/calendar/2027/3/", "/desiderio/extensions/events/calendar/2027/3/"],
     ]) {
@@ -56,5 +61,13 @@ for (const prefix of ["", "/de", "/hu", "/zh"]) {
       expect(target.origin).toBe(new URL(redirect.url()).origin);
       expect(target.pathname + target.search).toBe(`${prefix}${newPath}?from=test`);
     }
+  });
+
+  test(`${prefix || "en"} Jev forms are listed on the shared forms page`, async ({ request }) => {
+    const forms = await request.get(`${prefix}/desiderio/forms/`, { maxRedirects: 0 });
+    expect(forms.status()).toBe(200);
+    const formPath = `${prefix}/desiderio/forms/jev/${jevForm}/`;
+    expect(await forms.text()).toContain(`href="${formPath}"`);
+    expect((await request.get(formPath, { maxRedirects: 0 })).status()).toBe(200);
   });
 }

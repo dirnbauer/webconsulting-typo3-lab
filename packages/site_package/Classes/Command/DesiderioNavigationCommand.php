@@ -207,11 +207,21 @@ final class DesiderioNavigationCommand extends Command
                 }
             }
             $redirects = 0;
+            $rules = [];
             foreach ($moves as $old => $new) {
                 // Capture the language and complete route-enhancer suffix (event, calendar, job, etc.).
                 $pattern = '#^/((?:de/|zh/|hu/)?)' . preg_quote(substr($old, 1), '#') . '((?:/.*)?)$#';
+                $rules[] = [$pattern, '/$1' . substr($new, 1) . '$2', 1, $old];
+            }
+            // Jev has individual forms but no index. Exact paths take precedence over the
+            // subtree redirect. Cover its previous destination for cached 301s as well.
+            foreach (['', '/de', '/zh', '/hu'] as $prefix) {
+                foreach (['/resources/desiderio-powermail-jev/', '/desiderio/forms/jev/'] as $path) {
+                    $rules[] = [$prefix . $path, $prefix . '/desiderio/forms/', 0, $prefix . $path];
+                }
+            }
+            foreach ($rules as [$pattern, $target, $regexp, $old]) {
                 $source = ['source_host' => '*', 'source_path' => $pattern, 'deleted' => 0];
-                $target = '/$1' . substr($new, 1) . '$2';
                 $previous = $db->select(['target'], 'sys_redirect', $source)->fetchOne();
                 if ($previous !== false) {
                     if ($previous !== $target) {
@@ -221,7 +231,7 @@ final class DesiderioNavigationCommand extends Command
                 }
                 if ($apply) {
                     $db->insert('sys_redirect', $source + [
-                        'is_regexp' => 1, 'target' => $target, 'target_statuscode' => 301, 'keep_query_parameters' => 1,
+                        'is_regexp' => $regexp, 'target' => $target, 'target_statuscode' => 301, 'keep_query_parameters' => 1,
                         'createdon' => $now, 'updatedon' => $now, 'description' => 'Desiderio navigation: ' . $old,
                     ]);
                 }
