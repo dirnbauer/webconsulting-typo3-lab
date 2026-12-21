@@ -1,5 +1,5 @@
 /**
- * inkling-small: film of the page /developer-tools/local-models/inkling-small (rewritten by WP17), design of
+ * inkling-small: film of the page /dev-tools/local-models/inkling-small (rewritten by WP17), design of
  * 2026-12-05. Film table of work package 10, rewritten by film worker F7 after the owner's decision of 2026-12-05: no measurement on
  * his machines. Every picture is the page, our diagram, or the recipe's public repository page; every number is
  * the documentation's or a named person's published measurement, never ours.
@@ -14,7 +14,7 @@ import { hubFilm } from './design-film.mjs';
 const SHOTS = 'packages/site_package/Build/Film/footage/inkling-small/shots/';
 const ROUTES = 'packages/site_package/Build/Film/footage/developer-tools/diagrams/inkling-small-routes@3x.png';
 const LAB = 'webconsulting-typo3-lab.ddev.site';
-const URL = `${LAB}/developer-tools/local-models/inkling-small/`;
+const URL = `${LAB}/dev-tools/local-models/inkling-small/`;
 const RECIPE = 'github.com/MiaAI-Lab/Inkling-Small-NVFP4-Dual-DGX-Sparks';
 const label = (head) => ({ eyebrow: 'Inkling Small', head });
 
@@ -25,7 +25,7 @@ export default Object.fromEntries([hubFilm({
     title: 'Inkling Small on your desk',
     audience: 'What it takes to run it: a Mac Studio with 256 GB, or two DGX Sparks.',
     page: 10679,
-    slug: '/developer-tools/local-models/inkling-small',
+    slug: '/dev-tools/local-models/inkling-small',
     url: `https://${URL}`,
     accent: '#a3e635',
     music: 'focus',   // F5 round 7: a developer film; it shares 'focus' with the skill films, ai and agentic-skills ('calm' is for the client and editor films)

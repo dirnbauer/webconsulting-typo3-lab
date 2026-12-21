@@ -139,7 +139,7 @@ final class SeedNewsletterCommand extends Command
         $allow = $production ? ['--allow-production' => true] : [];
         try {
             foreach ([
-                'newsletter:pages:seed' => ['--articles-page' => '992', '--contact-page' => '734', '--profile-page' => (string)($this->uid('pages', 'slug', '/features/members/profile') ?? 0), '--print-settings' => true],
+                'newsletter:pages:seed' => ['--articles-page' => '992', '--contact-page' => '734', '--profile-page' => (string)($this->uid('pages', 'slug', '/desiderio/extensions/members/profile') ?? 0), '--print-settings' => true],
                 'newsletter:powermail:seed' => [],
             ] as $name => $options) {
                 $command = $this->getApplication()?->find($name);

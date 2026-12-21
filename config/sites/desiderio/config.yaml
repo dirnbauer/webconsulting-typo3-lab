@@ -140,14 +140,14 @@ routeEnhancers:
   BlogPosts:
     limitToPages:
       - 987
-  # Topic "jobs" (EXT:jobapplications, /features/jobs): short addresses for the
+  # Topic "jobs" (EXT:jobapplications, /desiderio/extensions/jobs): short addresses for the
   # list's pages, a job and its form. The pages are named by their slug because
   # their uids differ between installations.
   JobList:
     type: Extbase
     namespace: tx_jobapplications_frontend
     limitToPages:
-      - 'page["slug"] == "/features/jobs/list"'
+      - 'page["slug"] == "/desiderio/extensions/jobs/list"'
     routes:
       # Not "/page-{page}": the News pager of shared/route-enhancers.yaml
       # claims that on every page.
@@ -167,7 +167,7 @@ routeEnhancers:
     type: Extbase
     namespace: tx_jobapplications_detailview
     limitToPages:
-      - 'page["slug"] == "/features/jobs/detail"'
+      - 'page["slug"] == "/desiderio/extensions/jobs/detail"'
     routes:
       - routePath: '/{job}'
         _controller: 'Posting::show'
@@ -183,7 +183,7 @@ routeEnhancers:
     type: Extbase
     namespace: tx_jobapplications_applicationform
     limitToPages:
-      - 'page["slug"] == "/features/jobs/apply"'
+      - 'page["slug"] == "/desiderio/extensions/jobs/apply"'
     routes:
       - routePath: '/{job}'
         _controller: 'Application::new'
@@ -195,14 +195,14 @@ routeEnhancers:
         type: PersistedAliasMapper
         tableName: tx_jobapplications_domain_model_posting
         routeFieldName: slug
-  # Topic "addresses" (EXT:tt_address, /features/addresses/directory): the A to Z
+  # Topic "addresses" (EXT:tt_address, /desiderio/extensions/addresses/directory): the A to Z
   # list's pages and one address. Named by slug, because uids differ between
   # installations.
   AddressDirectory:
     type: Extbase
     namespace: tx_ttaddress_listview
     limitToPages:
-      - 'page["slug"] == "/features/addresses/directory"'
+      - 'page["slug"] == "/desiderio/extensions/addresses/directory"'
     routes:
       # Not "/page-{page}": the News pager of shared/route-enhancers.yaml
       # claims that on every page.
@@ -228,14 +228,14 @@ routeEnhancers:
         type: PersistedAliasMapper
         tableName: tt_address
         routeFieldName: slug
-  # Topic "events" (EXT:sf_event_mgt, /features/events): short addresses for the
+  # Topic "events" (EXT:sf_event_mgt, /desiderio/extensions/events): short addresses for the
   # list's pages, the months of the calendar, an event and its registration
   # form. Pages by slug, because uids differ between installations.
   EventList:
     type: Extbase
     namespace: tx_sfeventmgt_pieventlist
     limitToPages:
-      - 'page["slug"] == "/features/events/list"'
+      - 'page["slug"] == "/desiderio/extensions/events/list"'
     routes:
       # Not "/page-{page}": the News pager of shared/route-enhancers.yaml
       # claims that on every page.
@@ -255,7 +255,7 @@ routeEnhancers:
     type: Extbase
     namespace: tx_sfeventmgt_pieventcalendar
     limitToPages:
-      - 'page["slug"] == "/features/events/calendar"'
+      - 'page["slug"] == "/desiderio/extensions/events/calendar"'
     routes:
       - routePath: '/{year}/{month}'
         _controller: 'Event::calendar'
@@ -276,7 +276,7 @@ routeEnhancers:
     type: Extbase
     namespace: tx_sfeventmgt_pieventdetail
     limitToPages:
-      - 'page["slug"] == "/features/events/event"'
+      - 'page["slug"] == "/desiderio/extensions/events/event"'
     routes:
       - routePath: '/{event}'
         _controller: 'Event::detail'
@@ -296,7 +296,7 @@ routeEnhancers:
     type: Extbase
     namespace: tx_sfeventmgt_pieventregistration
     limitToPages:
-      - 'page["slug"] == "/features/events/registration"'
+      - 'page["slug"] == "/desiderio/extensions/events/registration"'
     routes:
       - routePath: '/{event}'
         _controller: 'Event::registration'
@@ -308,7 +308,7 @@ routeEnhancers:
         type: PersistedAliasMapper
         tableName: tx_sfeventmgt_domain_model_event
         routeFieldName: slug
-  # Topic "glossary" (EXT:dpn_glossary, /features/glossary/terms): the address of
+  # Topic "glossary" (EXT:dpn_glossary, /desiderio/extensions/glossary/terms): the address of
   # a term is the page plus its slug. "dpnGlossary" comes with the extension's
   # set and would apply to every page; page 0 does not exist, so it applies to
   # none. Page by slug, because uids differ between installations.
@@ -319,7 +319,7 @@ routeEnhancers:
     type: Extbase
     namespace: tx_dpnglossary_glossary
     limitToPages:
-      - 'page["slug"] == "/features/glossary/terms"'
+      - 'page["slug"] == "/desiderio/extensions/glossary/terms"'
     routes:
       - routePath: '/{term_name}'
         _controller: 'Term::show'

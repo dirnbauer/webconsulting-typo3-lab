@@ -21,14 +21,14 @@ use Webconsulting\SitePackage\Features\Events\SampleEvents;
  * The sample conferences of the Desiderio site, after
  * `sitepackage:seed-developer-tools --feature=events` created its pages.
  *
- * Everything goes into the folder /features/events/records, found by its slug:
+ * Everything goes into the folder /desiderio/extensions/events/records, found by its slug:
  * uids differ between installations. A second run changes nothing. Events that
  * left the sample data are deleted, but only those this command created.
  */
-#[AsCommand(name: 'sitepackage:seed-events', description: 'Create the sample conferences and registrations of /features/events in four languages.')]
+#[AsCommand(name: 'sitepackage:seed-events', description: 'Create the sample conferences and registrations of /desiderio/extensions/events in four languages.')]
 final class SeedEventsCommand extends Command
 {
-    public const string FOLDER_SLUG = '/features/events/records';
+    public const string FOLDER_SLUG = '/desiderio/extensions/events/records';
     private const string MEMBER = 'demo-member';
 
     public function __construct(

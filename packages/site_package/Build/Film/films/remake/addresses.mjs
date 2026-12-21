@@ -1,5 +1,5 @@
 /**
- * addresses: film of the page /features/addresses/ (2026-12-20). What visitors and editors get from tt_address and
+ * addresses: film of the page /desiderio/extensions/addresses/ (2026-12-20). What visitors and editors get from tt_address and
  * EXT:solr with the Desiderio templates, on the 299 sample addresses of the demo.
  *
  * Every statement is on that page or on the pages below it; the result counts (299, 51, 32) are the ones the search
@@ -12,7 +12,7 @@
 import { HOST, hubFilm } from './design-film.mjs';
 
 const FOOT = 'packages/site_package/Build/Film/footage/addresses/shots/';
-const URL = `${HOST}/features/addresses/`;
+const URL = `${HOST}/desiderio/extensions/addresses/`;
 const pic = (name, extra = {}) => ({ image: `${FOOT}${name}.png`, focus: 'top', url: `${URL}search/`, ...extra });
 const label = (head) => ({ eyebrow: 'Addresses', head });
 
@@ -23,7 +23,7 @@ export default Object.fromEntries([hubFilm({
     title: 'An address directory people can search',
     audience: 'For associations, chambers and companies with many contacts in TYPO3.',
     page: 10948,
-    slug: '/features/addresses',
+    slug: '/desiderio/extensions/addresses',
     url: URL,
     accent: '#f5c98b',
     music: 'focus',
@@ -53,7 +53,7 @@ export default Object.fromEntries([hubFilm({
             answer: [
                 pic('hours-field', { textPx: 36, url: 'TYPO3 backend · Address', label: label('One rule per line') }),
                 pic('hours-en', { textPx: 41, url: `${URL}directory/ulmotal-school/`, label: label('The English page'), cue: 'page' }),
-                pic('hours-de', { textPx: 41, url: `${HOST}/de/features/addresses/directory/ulmotal-school/`, label: label('The German page'), cue: 'visitor', lockFrame: true }),
+                pic('hours-de', { textPx: 41, url: `${HOST}/de/desiderio/extensions/addresses/directory/ulmotal-school/`, label: label('The German page'), cue: 'visitor', lockFrame: true }),
             ],
             say: 'Editors type opening hours as short rules. The page shows the day names in the language of the visitor. The Saturday filter reads the same field.',
         },

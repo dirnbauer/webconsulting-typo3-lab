@@ -2,7 +2,7 @@
  * desiderio in the design of 2026-12-05 (remake of 2026-12-12; the old film: films/features.mjs, id desiderio).
  *
  * One outcome: finished TYPO3 pages from one design system, without template work. Every fact and number is what
- * /features/desiderio/ and /content-types/ say on 2026-12-12 (244 elements, 10 groups, 15 presets, free under
+ * /desiderio/design-system/ and /content-types/ say on 2026-12-12 (244 elements, 10 groups, 15 presets, free under
  * GPL-2.0-or-later, no licence key, no locked features, the repository github.com/dirnbauer/desiderio).
  *
  * Pictures, all visitor captures of this lab in English:
@@ -22,7 +22,7 @@ import contentTypes from './content-types.mjs';
 
 const FOOT = 'packages/site_package/Build/Film/footage/desiderio/shots/';
 const THEMES = 'packages/site_package/Build/Film/footage/lab-overview/shots/themes-row.png';
-const PAGE = `${HOST}/features/desiderio/`;
+const PAGE = `${HOST}/desiderio/design-system/`;
 
 const ask = (head) => ({ eyebrow: 'Desiderio', head });
 
@@ -32,8 +32,8 @@ export default Object.fromEntries([hubFilm({
     title: 'Finished TYPO3 pages, without template work',
     audience: 'For TYPO3 teams who build pages for clients.',
     page: 1073,
-    slug: '/features/desiderio',
-    url: `${HOST}/features/desiderio/`,
+    slug: '/desiderio/design-system',
+    url: `${HOST}/desiderio/design-system/`,
     accent: '#9fb4ff',
     palette: ['#4a57ff', '#7c5cff', '#2c5a52'],
     maxSeconds: 60,
@@ -80,5 +80,5 @@ export default Object.fromEntries([hubFilm({
         },
     ],
     // Where to get it: the repository the page's install steps name; the steps themselves are on the lab's page.
-    close: { line: 'github.com/dirnbauer/desiderio', promptSign: false, address: `${HOST}/features/desiderio/`, say: 'Get it on GitHub. The install steps are in the lab.' },
+    close: { line: 'github.com/dirnbauer/desiderio', promptSign: false, address: `${HOST}/desiderio/design-system/`, say: 'Get it on GitHub. The install steps are in the lab.' },
 })]);

@@ -9,7 +9,7 @@ use Webconsulting\SitePackage\DeveloperTools\DeveloperToolsPayload;
 use Webconsulting\SitePackage\Translation\TranslationMemory;
 
 /**
- * The pages below /features that show an extension, and the plugin block they
+ * The pages that show an extension, and the plugin block they
  * place on their live pages.
  */
 final class FeaturePayloadTest extends TestCase
@@ -91,7 +91,7 @@ final class FeaturePayloadTest extends TestCase
         $problems = [];
         foreach (DeveloperToolsPayload::featureTopics() as $topic) {
             $section = DeveloperToolsPayload::feature($topic);
-            array_push($problems, ...$section->problems($resources . '/Public/Images/DeveloperTools', DeveloperToolsPayload::FEATURES_SLUG . '/' . $topic));
+            array_push($problems, ...$section->problems($resources . '/Public/Images/DeveloperTools', DeveloperToolsPayload::featureSlug($topic)));
             foreach ($memories as $language => $memory) {
                 foreach ($section->memory($language) as $source => $translation) {
                     if ($memory->translate($source) !== $translation) {

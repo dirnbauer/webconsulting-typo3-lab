@@ -1,5 +1,5 @@
 /**
- * hardware: film of the page /developer-tools/local-models/hardware, design of 2026-12-05. Film table of
+ * hardware: film of the page /dev-tools/local-models/hardware, design of 2026-12-05. Film table of
  * work package 10, changed by film worker F7.
  *
  * The owner decided on 2026-12-05 that no measurement is taken on his machines. Round 2 (planning thread): the
@@ -22,7 +22,7 @@ const CW = 4579, CH = 2234, OX = 129, OY = 67;
 /** The diagram with one machine's row outlined (rows of the SVG: y 104, 246, 388, 530, height 130). */
 const machine = (y, head, anchor) => ({ image: DIAGRAM, crop: [0, 0, 1, 1], textPx: 67, focus: 'top', url: `${URL}#${anchor}`,
     highlight: [(OX + 24 * 3) / CW, (OY + y * 3) / CH, (1392 * 3) / CW, (130 * 3) / CH], label: { eyebrow: 'Hardware', head } });
-const URL = `${LAB}/developer-tools/local-models/hardware/`;
+const URL = `${LAB}/dev-tools/local-models/hardware/`;
 
 export default Object.fromEntries([hubFilm({
     id: 'hardware',
@@ -30,7 +30,7 @@ export default Object.fromEntries([hubFilm({
     title: 'Hardware for local models',
     audience: 'Which machine runs which model, and which job each one suits.',
     page: 10681,
-    slug: '/developer-tools/local-models/hardware',
+    slug: '/dev-tools/local-models/hardware',
     url: `https://${URL}`,
     accent: '#a3e635',
     music: 'focus',   // F5 round 7: a developer film; it shares 'focus' with the skill films, ai and agentic-skills ('calm' is for the client and editor films)

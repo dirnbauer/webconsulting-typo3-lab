@@ -33,12 +33,12 @@ async function background(image) {
 }
 
 const diagrams = {
-  "/developer-tools/t3-code/": ["t3-code-remote"],
-  "/developer-tools/openidea-t3-idea/": ["openidea-t3-idea"],
-  "/developer-tools/local-models/": ["local-model-stack"],
-  "/developer-tools/local-models/hardware/": ["hardware-four-machines"],
-  "/developer-tools/local-models/inkling-small/": ["inkling-small-routes"],
-  "/developer-tools/local-models/qwen-4-35b/": ["qwen-4-35b-memory"],
+  "/dev-tools/t3-code/": ["t3-code-remote"],
+  "/dev-tools/openidea-t3-idea/": ["openidea-t3-idea"],
+  "/dev-tools/local-models/": ["local-model-stack"],
+  "/dev-tools/local-models/hardware/": ["hardware-four-machines"],
+  "/dev-tools/local-models/inkling-small/": ["inkling-small-routes"],
+  "/dev-tools/local-models/qwen-4-35b/": ["qwen-4-35b-memory"],
   "/resources/hosting-with-coolify/": ["coolify-release-wc", "coolify-sites-wc", "coolify-servers-wc"],
   "/agent-nexus/poppy/": ["poppy-flow-v1"],
   "/ai/agentic-skills/": ["frontend-dev-companion-skills"],

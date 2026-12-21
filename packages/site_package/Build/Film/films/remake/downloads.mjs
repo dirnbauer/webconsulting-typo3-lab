@@ -1,5 +1,5 @@
 /**
- * downloads: film of the page /features/downloads/ (2026-12-20). A public file next to the files for members, the
+ * downloads: film of the page /desiderio/extensions/downloads/ (2026-12-20). A public file next to the files for members, the
  * signed link of Secure Downloads, and what happens when somebody else opens a copied link.
  *
  * Every statement is on that page. The refused link is real: one demo account copied it, another one opened it and
@@ -11,7 +11,7 @@
 import { HOST, hubFilm } from './design-film.mjs';
 
 const FOOT = 'packages/site_package/Build/Film/footage/downloads/shots/';
-const URL = `${HOST}/features/downloads/`;
+const URL = `${HOST}/desiderio/extensions/downloads/`;
 const pic = (name, extra = {}) => ({ image: `${FOOT}${name}.png`, focus: 'top', url: `${URL}members/`, ...extra });
 const label = (head) => ({ eyebrow: 'Downloads', head });
 
@@ -21,7 +21,7 @@ export default Object.fromEntries([hubFilm({
     title: 'Files only for those who may have them',
     audience: 'For websites that offer files to members or customers.',
     page: 10994,
-    slug: '/features/downloads',
+    slug: '/desiderio/extensions/downloads',
     url: URL,
     accent: '#86d7c9',
     music: 'focus',
@@ -51,7 +51,7 @@ export default Object.fromEntries([hubFilm({
             chapter: 'A copied link',
             answer: [
                 pic('denied', { textPx: 59, url: `${HOST}/securedl/…`, label: label('Another member: refused') }),
-                pic('login', { textPx: 43, url: `${HOST}/features/login/`, label: label('Without a login'), cue: 'visitor', lockFrame: true }),
+                pic('login', { textPx: 43, url: `${HOST}/desiderio/extensions/login/`, label: label('Without a login'), cue: 'visitor', lockFrame: true }),
             ],
             say: 'If another member opens a copied link, access is denied. A visitor without a login is sent to the login page.',
         },

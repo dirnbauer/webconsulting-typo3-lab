@@ -2,7 +2,7 @@
 # (errorHandling in config/sites/desiderio/config.yaml).
 key: membersnoaccess
 parent: members
-slug: /features/members/no-access
+slug: /desiderio/extensions/members/no-access
 uid: 11150
 nav_hide: true
 no_index: true
@@ -42,7 +42,7 @@ blocks:
           de: '<p>Alle Dateien, die Ihr Konto öffnen darf.</p>'
           zh: '<p>您的账户可以打开的全部文件。</p>'
           hu: '<p>Minden fájl, amelyet a fiókja megnyithat.</p>'
-        link: 't3://page?uid=@/features/downloads/members'
+        link: 't3://page?uid=@/desiderio/extensions/downloads/members'
       - icon: user
         title: {en: 'Your profile', de: 'Ihr Profil', zh: '您的个人资料', hu: 'Az Ön profilja'}
         text:

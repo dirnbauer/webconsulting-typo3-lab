@@ -1,5 +1,5 @@
 /**
- * local-models: film of the page /developer-tools/local-models, design of 2026-12-05. Film table of
+ * local-models: film of the page /dev-tools/local-models, design of 2026-12-05. Film table of
  * work package 10, changed by film worker F7.
  *
  * Evidence: footage/local-models/ (manifest.json)
@@ -26,8 +26,8 @@ export default Object.fromEntries([hubFilm({
     title: 'Local models for TYPO3 work',
     audience: 'When a model on your own machine is worth it, and how TYPO3 uses it.',
     page: 10678,
-    slug: '/developer-tools/local-models',
-    url: `https://${LAB}/developer-tools/local-models/`,
+    slug: '/dev-tools/local-models',
+    url: `https://${LAB}/dev-tools/local-models/`,
     accent: '#a3e635',
     music: 'focus',   // F5 round 7: a developer film; it shares 'focus' with the skill films, ai and agentic-skills ('calm' is for the client and editor films)
     maxSeconds: 60,
@@ -35,7 +35,7 @@ export default Object.fromEntries([hubFilm({
     opening: {
         // The page's hero and its three cards. Heading "Local models for TYPO3 work": 70 px, card titles 64 px
         // (shots/local-models-960.png, tools/lines.py 0.02,0.02,0.9,0.06).
-        picture: { image: `${FOOT}shots/local-models-top-1280.png`, crop: [0, 0.1275, 1, 0.2825], textPx: 70, focus: 'top', url: `${LAB}/developer-tools/local-models/` },
+        picture: { image: `${FOOT}shots/local-models-top-1280.png`, crop: [0, 0.1275, 1, 0.2825], textPx: 70, focus: 'top', url: `${LAB}/dev-tools/local-models/` },
         say: 'A model on your own machine keeps client code where it is, and no meter is running.',
     },
     beats: [
@@ -43,7 +43,7 @@ export default Object.fromEntries([hubFilm({
             chapter: 'Memory first',
             answer: [
                 // "As a rule of thumb, weights need parameters × bits per": 47 px (shots/local-models-960.png 0.015,0.2165,0.3,0.0022).
-                { image: `${FOOT}shots/local-models-needs-1280.png`, crop: [0, 0.10667, 0.8809, 0.61111], textPx: 47, focus: 'left', url: `${LAB}/developer-tools/local-models/#needs`,
+                { image: `${FOOT}shots/local-models-needs-1280.png`, crop: [0, 0.10667, 0.8809, 0.61111], textPx: 47, focus: 'left', url: `${LAB}/dev-tools/local-models/#needs`,
                   label: { eyebrow: 'Local models', head: 'What a model needs' } },
             ],
             say: 'First check the memory: parameters times bits per weight, divided by eight, plus room for the context.',
@@ -103,7 +103,7 @@ export default Object.fromEntries([hubFilm({
             chapter: 'Thank you, Mia',
             answer: [
                 // Body line of the thank-you card: 50 px (shots/local-models-960.png 0.15,0.8025,0.6,0.0022).
-                { image: PAGE, crop: [0, 0.7657, 0.8229, 0.04844], textPx: 50, focus: 'top', url: `${LAB}/developer-tools/local-models/#people`,
+                { image: PAGE, crop: [0, 0.7657, 0.8229, 0.04844], textPx: 50, focus: 'top', url: `${LAB}/dev-tools/local-models/#people`,
                   label: { eyebrow: 'Local models', head: 'The people behind it' } },
             ],
             say: 'Recipes and measurements by people like Mia\'s AI Lab make the bigger models runnable. Thank you, Mia.',
@@ -111,7 +111,7 @@ export default Object.fromEntries([hubFilm({
     ],
     close: {
         line: 'curl -fsSL https://ollama.com/install.sh | sh',
-        address: `typo3-lab.webconsulting.at/developer-tools/local-models/`,
+        address: `typo3-lab.webconsulting.at/dev-tools/local-models/`,
         say: 'The steps are on the page.',
     },
 })]);

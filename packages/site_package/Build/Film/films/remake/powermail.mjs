@@ -3,7 +3,7 @@
  *
  * One outcome: editors build their own forms. The pattern of every remake: the opening says who the film is for
  * and what they get, each beat is a question in the viewer's words (the label) with the real screen that answers
- * it, the close says where to try it. Facts and numbers are those of /features/powermail on 2026-12-12
+ * it, the close says where to try it. Facts and numbers are those of /desiderio/extensions/powermail on 2026-12-12
  * ("six working demo forms", errors at the field and a second check on the server, steps, Friendly Captcha
  * bypassed in the Development context, light and dark mode).
  *
@@ -19,7 +19,7 @@
 
 import { HOST, hubFilm, shot } from './design-film.mjs';
 
-const FORMS = `${HOST}/features/powermail/`;
+const FORMS = `${HOST}/desiderio/extensions/powermail/`;
 const OVERVIEW = 'packages/site_package/Build/Film/footage/lab-overview/shots/';
 
 /** A beat's label: the viewer's question, at most eight words. */
@@ -31,8 +31,8 @@ export default Object.fromEntries([hubFilm({
     title: 'Forms your editors build themselves',
     audience: 'For editors and site owners on TYPO3 v14.',
     page: 1076,
-    slug: '/features/powermail',
-    url: `${HOST}/features/powermail/`,
+    slug: '/desiderio/extensions/powermail',
+    url: `${HOST}/desiderio/extensions/powermail/`,
     accent: '#fdba74',
     palette: ['#e08a36', '#2c5a52', '#4a57ff'],
     maxSeconds: 60,
@@ -84,5 +84,5 @@ export default Object.fromEntries([hubFilm({
         },
     ],
     // The close types the film's page in the lab; "six working demo forms" is the page's own number.
-    close: { line: `${HOST}/features/powermail/`, promptSign: false, address: 'webconsulting.at', say: 'Try the six demo forms yourself.' },
+    close: { line: `${HOST}/desiderio/extensions/powermail/`, promptSign: false, address: 'webconsulting.at', say: 'Try the six demo forms yourself.' },
 })]);

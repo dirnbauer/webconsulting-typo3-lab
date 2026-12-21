@@ -25,7 +25,7 @@ use Webconsulting\SitePackage\Translation\TranslationMemory;
  * Block types: hero, section, text, video, xpost, benchmarks, directory, workflow, code, table, cards,
  * steps, stats, accordion, callout, highlight, plugin, gallery, signup, sources. See the YAML files for their fields.
  *
- * The pages below /features that show an extension (Content/features/<topic>/)
+ * The pages that show an extension (Content/features/<topic>/)
  * use two more things. A `plugin` block places a frontend plugin: `ctype`,
  * `pages` (the page key of the record folder), `set` (further tt_content
  * fields) and `flexform` (sheet => field => value). "@page:<key>" inside a
@@ -51,14 +51,13 @@ final class DeveloperToolsPayload
 {
     public const LANGUAGES = ['de', 'zh', 'hu'];
     public const ARCHITECTURE_SLUG = '/shadcn-architecture';
-    public const STYLEGUIDE_SLUG = '/resources/desiderio-styleguide';
+    public const STYLEGUIDE_SLUG = '/desiderio/styleguide';
 
     public const PREDICTIONS_SLUG = '/resources/ai-predictions-2027';
 
     public const DEBUGGING_SLUG = '/resources/debugging-with-ai';
     public const HOSTING_SLUG = '/resources/hosting-with-coolify';
-    public const SECTION_SLUG = '/developer-tools';
-    public const FEATURES_SLUG = '/features';
+    public const SECTION_SLUG = '/dev-tools';
     public const AFTER_SLUG = '/software';
     public const IMAGE_DIRECTORY = 'EXT:site_package/Resources/Public/Images/DeveloperTools/';
     public const IMAGE_FOLDER = '1:/user_upload/developer-tools/';
@@ -141,6 +140,15 @@ final class DeveloperToolsPayload
     public static function openings(): self
     {
         return new self(Yaml::parseFile(dirname(self::directory()) . '/openings.yaml'));
+    }
+
+    public static function featureSlug(string $topic): string
+    {
+        $section = match ($topic) {
+            'addresses', 'downloads', 'events', 'glossary', 'jobs', 'members' => '/desiderio/extensions',
+            default => '/features',
+        };
+        return $section . '/' . $topic;
     }
 
     public static function architecture(): self

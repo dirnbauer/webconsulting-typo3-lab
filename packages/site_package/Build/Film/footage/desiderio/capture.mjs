@@ -4,7 +4,7 @@
  *
  *   node packages/site_package/Build/Film/footage/desiderio/capture.mjs [--only=hero,cost,groups]
  *
- *   hero   the first screen of /features/desiderio/ (visitor): the page's own promise; 16:9, the opening is full frame
+ *   hero   the first screen of /desiderio/design-system/ (visitor): the page's own promise; 16:9, the opening is full frame
  *   cost   the question "What does it cost?" on that page, opened (visitor)
  *   groups the groups of /content-types/, "Find an element by what you need" (visitor)
  *
@@ -15,7 +15,7 @@ import { join } from 'node:path';
 import { chromium, noBrokenImages, open, shoot, shotsDir, sleep, visitor, wanted } from '../_tools/hub-capture.mjs';
 
 const DIR = shotsDir('desiderio');
-const PATH = '/features/desiderio/';
+const PATH = '/desiderio/design-system/';
 const WIDTH = 1060;
 const HEIGHT = Math.round(WIDTH / 2.05);
 

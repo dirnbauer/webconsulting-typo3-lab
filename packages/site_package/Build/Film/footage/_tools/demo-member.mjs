@@ -16,7 +16,7 @@ const settled = async (page) => { await page.waitForLoadState('load'); await sle
 /** Fills in the registration form and returns the person; `submitRegistration` sends it and returns the confirmation link. */
 export async function fillRegistration(page, { username, firstName, lastName }) {
     const person = { username, firstName, lastName, password: `${randomBytes(9).toString('base64url')}aA7!` };
-    await open(page, '/features/members/register/');
+    await open(page, '/desiderio/extensions/members/register/');
     await page.locator('#femanager_field_username').fill(username);
     await page.locator('#femanager_field_email').fill(`${username}@example.org`);
     await page.locator('#femanager_field_password').fill(person.password);
@@ -44,7 +44,7 @@ export async function confirmAndLogin(page, link, { username, password }) {
     await page.goto(link);
     await page.getByRole('button', { name: 'Confirm account' }).click();
     await settled(page);
-    await open(page, '/features/login/');
+    await open(page, '/desiderio/extensions/login/');
     await page.getByLabel('Username').first().fill(username);
     await page.getByLabel('Password', { exact: true }).first().fill(password);
     await page.locator('main form').getByRole('button', { name: 'Login' }).first().click();
@@ -53,7 +53,7 @@ export async function confirmAndLogin(page, link, { username, password }) {
 }
 
 export async function leave(page, { username }) {
-    await open(page, '/features/members/profile/');
+    await open(page, '/desiderio/extensions/members/profile/');
     if (await page.locator('#femanager_field_username').inputValue() !== username) {
         throw new Error('The active profile does not match the demo account.');
     }

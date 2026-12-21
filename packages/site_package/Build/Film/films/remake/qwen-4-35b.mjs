@@ -1,5 +1,5 @@
 /**
- * qwen-4-35b: film of the page /developer-tools/local-models/qwen-4-35b (rewritten by WP17), design of
+ * qwen-4-35b: film of the page /dev-tools/local-models/qwen-4-35b (rewritten by WP17), design of
  * 2026-12-05. Film table of work package 10, rewritten by film worker F7.
  *
  * Every number is the page's (with its source) or measured on this MacBook Pro, Apple M1 Max, 64 GB, on
@@ -21,7 +21,7 @@ import { hubFilm } from './design-film.mjs';
 
 const FOOT = 'packages/site_package/Build/Film/footage/qwen-4-35b/';
 const LAB = 'webconsulting-typo3-lab.ddev.site';
-const URL = `${LAB}/developer-tools/local-models/qwen-4-35b/`;
+const URL = `${LAB}/dev-tools/local-models/qwen-4-35b/`;
 const ok = (text) => ['success', text];
 const dim = (text) => ['muted', text];
 const GAP = dim('…');
@@ -35,7 +35,7 @@ export default Object.fromEntries([hubFilm({
     title: 'Qwen 4 35B on a laptop',
     audience: 'Run it locally for coding and TYPO3 questions, and check what it says.',
     page: 10680,
-    slug: '/developer-tools/local-models/qwen-4-35b',
+    slug: '/dev-tools/local-models/qwen-4-35b',
     url: `https://${URL}`,
     accent: '#a3e635',
     music: 'focus',   // F5 round 7: a developer film; it shares 'focus' with the skill films, ai and agentic-skills ('calm' is for the client and editor films)

@@ -1,5 +1,5 @@
 /**
- * Shots of the film `glossary` (page /features/glossary/, 2026-12-20): the A to Z list, terms in running text in
+ * Shots of the film `glossary` (page /desiderio/extensions/glossary/, 2026-12-20): the A to Z list, terms in running text in
  * three languages, the page of a term, and the record behind it.
  *
  *   node packages/site_package/Build/Film/footage/glossary/capture.mjs [--only=list,open]
@@ -22,12 +22,12 @@ const view = async (path, size = {}) => {
 
 try {
     if (wanted('list')) {
-        const page = await view('/features/glossary/terms/');
+        const page = await view('/desiderio/extensions/glossary/terms/');
         await region(page, file('list'), { at: page.locator('a[href$="#A" i], nav a').filter({ hasText: /^\s*A\s*$/ }).first(), left: 24, top: 30, width: 1024, text: page.getByRole('link', { name: 'Accessibility tree' }).first() });
         await page.context().close();
     }
     if (wanted('text')) {
-        const page = await view('/features/glossary/in-text/', { width: 720 });
+        const page = await view('/desiderio/extensions/glossary/in-text/', { width: 720 });
         const heading = page.getByRole('heading', { name: 'Writing in the backend' }).first();
         const term = page.getByRole('button', { name: 'page tree' }).first();
         await region(page, file('text'), { at: heading, left: 28, top: 40, width: 720, text: term });
@@ -41,20 +41,20 @@ try {
         await page.context().close();
     }
     if (wanted('rules')) {
-        const page = await view('/features/glossary/in-text/', { width: 900 });
+        const page = await view('/desiderio/extensions/glossary/in-text/', { width: 900 });
         await region(page, file('rules'), { at: page.getByText('What is linked and what is not').first(), left: 60, top: 170, width: 860, text: page.getByText('Only the first mention of a term').first() });
         await page.context().close();
     }
     if (wanted('term')) {
-        const page = await view('/features/glossary/terms/page-tree/', { width: 760 });
+        const page = await view('/desiderio/extensions/glossary/terms/page-tree/', { width: 760 });
         await region(page, file('term'), { at: page.getByRole('heading', { name: 'Page tree' }).first(), left: 28, top: 20, width: 760, text: page.getByText('page trees').first() });
         await page.context().close();
     }
     if (wanted('languages')) {
-        const hu = await view('/hu/features/glossary/in-text/', { width: 720 });
+        const hu = await view('/hu/desiderio/extensions/glossary/in-text/', { width: 720 });
         await region(hu, file('hungarian'), { at: hu.getByRole('heading', { name: 'Írás a háttérfelületen' }).first(), left: 28, top: 40, width: 720, text: hu.getByText('oldalfában').first() });
         await hu.context().close();
-        const zh = await view('/zh/features/glossary/in-text/', { width: 720 });
+        const zh = await view('/zh/desiderio/extensions/glossary/in-text/', { width: 720 });
         await region(zh, file('chinese'), { at: zh.getByRole('heading', { name: '在后台撰写' }).first(), left: 28, top: 40, width: 720, text: zh.getByText('页面树').first() });
         await zh.context().close();
     }

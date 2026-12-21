@@ -1,5 +1,5 @@
 /**
- * openidea-t3-idea: film of the page /developer-tools/openidea-t3-idea, design of 2026-12-05. Interim form
+ * openidea-t3-idea: film of the page /dev-tools/openidea-t3-idea, design of 2026-12-05. Interim form
  * (film plan section 7; planning thread, 2026-12-05): built from what needs nobody's screen, the page, the
  * README Patrick Gaumond publishes, the plugin's manifest as installed on this Mac, and Homebrew's record of
  * the cask. Film table of work package 10, rewritten by film worker F7.
@@ -19,7 +19,7 @@ import { hubFilm } from './design-film.mjs';
 
 const FOOT = 'packages/site_package/Build/Film/footage/openidea-t3-idea-f7/';
 const LAB = 'webconsulting-typo3-lab.ddev.site';
-const URL = `${LAB}/developer-tools/openidea-t3-idea/`;
+const URL = `${LAB}/dev-tools/openidea-t3-idea/`;
 const README = 'github.com/gaumondp/t3-idea';
 const ok = (text) => ['success', text];
 const dim = (text) => ['muted', text];
@@ -32,7 +32,7 @@ export default Object.fromEntries([hubFilm({
     title: 'OpenIDEA with T3-Idea',
     audience: 'An editor that knows TypoScript, Fluid, labels and TCA.',
     page: 10676,
-    slug: '/developer-tools/openidea-t3-idea',
+    slug: '/dev-tools/openidea-t3-idea',
     url: `https://${URL}`,
     accent: '#a3e635',
     music: 'focus',

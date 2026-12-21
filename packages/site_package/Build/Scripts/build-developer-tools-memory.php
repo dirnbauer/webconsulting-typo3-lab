@@ -16,7 +16,7 @@ declare(strict_types=1);
  *     ddev exec php packages/site_package/Build/Scripts/build-developer-tools-memory.php
  *     ddev exec php packages/site_package/Build/Scripts/build-developer-tools-memory.php --check
  *
- * --feature=<topic> builds the fragment of one page group below /features.
+ * --feature=<topic> builds the fragment of one extension topic.
  *
  * --check writes nothing and exits 1 when a fragment is out of date.
  */
@@ -40,7 +40,7 @@ if (count(array_filter([$feature !== '', $openings, $debugging, $practice, $host
     throw new InvalidArgumentException('Select one resource at a time.');
 }
 [$section, $slug, $name] = match (true) {
-    $feature !== '' => [DeveloperToolsPayload::feature($feature), DeveloperToolsPayload::FEATURES_SLUG . '/' . $feature, 'feature-' . $feature],
+    $feature !== '' => [DeveloperToolsPayload::feature($feature), DeveloperToolsPayload::featureSlug($feature), 'feature-' . $feature],
     $architecture => [DeveloperToolsPayload::architecture(), DeveloperToolsPayload::ARCHITECTURE_SLUG, 'architecture'],
     $openings => [DeveloperToolsPayload::openings(), '', 'openings'],
     $styleguide => [DeveloperToolsPayload::styleguide(), DeveloperToolsPayload::STYLEGUIDE_SLUG, 'styleguide'],

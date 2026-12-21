@@ -1,7 +1,7 @@
 import { expect, test } from "@playwright/test";
 
 test("Powermail explains invalid phone numbers before submission", async ({ page }) => {
-  await page.goto("/resources/desiderio-powermail/callback/", { waitUntil: "domcontentloaded" });
+  await page.goto("/desiderio/forms/callback/", { waitUntil: "domcontentloaded" });
   const field = page.locator("#powermail_field_phone");
   const error = page.locator("#powermail_field_error_phone");
   await field.fill("abc");

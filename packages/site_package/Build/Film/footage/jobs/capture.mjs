@@ -1,5 +1,5 @@
 /**
- * Shots of the film `jobs` (page /features/jobs/, 2026-12-20): the job list with a filter, salaries in two
+ * Shots of the film `jobs` (page /desiderio/extensions/jobs/, 2026-12-20): the job list with a filter, salaries in two
  * languages, the page of a job and the application form with two mistakes. The form is sent once with missing
  * details: the server answers with the list of errors, and nothing is stored or sent.
  *
@@ -20,7 +20,7 @@ const view = async (path, size = {}) => {
 
 try {
     if (wanted('list')) {
-        const page = await view('/features/jobs/list/');
+        const page = await view('/desiderio/extensions/jobs/list/');
         const card = page.getByText('Receptionist for the Summer Season').first();
         await region(page, file('opening'), { at: card, left: 40, top: 92, width: 1024, ratio: 16 / 9, text: card });
         await page.setViewportSize({ width: 700, height: 900 });
@@ -35,20 +35,20 @@ try {
         await page.context().close();
     }
     if (wanted('salary')) {
-        for (const [name, path, title, salary] of [['en', '/features/jobs/list/', 'Junior Data Analyst, 30 hours', /HUF/], ['de', '/de/features/jobs/list/', 'Junior-Datenanalyst:in, 30 Stunden', /HUF/]]) {
+        for (const [name, path, title, salary] of [['en', '/desiderio/extensions/jobs/list/', 'Junior Data Analyst, 30 hours', /HUF/], ['de', '/de/desiderio/extensions/jobs/list/', 'Junior-Datenanalyst:in, 30 Stunden', /HUF/]]) {
             const page = await view(path, { width: 820 });
             await region(page, file(`salary-${name}`), { at: page.getByText(title).first(), left: 48, top: 70, width: 820, text: page.getByText(salary).first() });
             await page.context().close();
         }
     }
     if (wanted('job')) {
-        const page = await view('/features/jobs/detail/customer-support-remote-austria/');
+        const page = await view('/desiderio/extensions/jobs/detail/customer-support-remote-austria/');
         await region(page, file('job'), { at: page.getByRole('heading', { name: 'At a glance' }).first(), left: 674, top: 40, width: 960, text: page.getByText('from €2,350 per month').first() });
         await region(page, file('contact'), { at: page.getByRole('heading', { name: 'Contact person' }).first(), left: 674, top: 260, width: 960, text: page.getByRole('heading', { name: 'Contact person' }).first() });
         await page.context().close();
     }
     if (wanted('errors')) {
-        const page = await view('/features/jobs/apply/');
+        const page = await view('/desiderio/extensions/jobs/apply/');
         await region(page, file('demo'), { at: page.getByText('Files and follow-up').first(), left: 80, top: 100, width: 960, text: page.getByText('You can send the form without a CV').first() });
         await page.getByLabel('First name').first().fill('Nora');
         await page.getByLabel('Email').first().fill('nora.example');

@@ -1,5 +1,5 @@
 /**
- * glossary: film of the page /features/glossary/ (2026-12-20). What readers and editors get from dpn_glossary with
+ * glossary: film of the page /desiderio/extensions/glossary/ (2026-12-20). What readers and editors get from dpn_glossary with
  * the Desiderio templates, on the 80 terms of the demo.
  *
  * Every statement is on that page or on the pages below it: the list from A to Z with letters switched off, the
@@ -14,7 +14,7 @@
 import { HOST, hubFilm } from './design-film.mjs';
 
 const FOOT = 'packages/site_package/Build/Film/footage/glossary/shots/';
-const URL = `${HOST}/features/glossary/`;
+const URL = `${HOST}/desiderio/extensions/glossary/`;
 const pic = (name, extra = {}) => ({ image: `${FOOT}${name}.png`, focus: 'top', url: `${URL}in-text/`, ...extra });
 const label = (head) => ({ eyebrow: 'Glossary', head });
 
@@ -24,7 +24,7 @@ export default Object.fromEntries([hubFilm({
     title: 'Explain terms where they are read',
     audience: 'For editors whose texts need technical terms.',
     page: 10929,
-    slug: '/features/glossary',
+    slug: '/desiderio/extensions/glossary',
     url: URL,
     accent: '#b9e6a5',
     music: 'calm',
@@ -61,8 +61,8 @@ export default Object.fromEntries([hubFilm({
         {
             chapter: 'Languages',
             answer: [
-                pic('chinese', { textPx: 44, url: `${HOST}/zh/features/glossary/in-text/`, label: label('Chinese') }),
-                pic('hungarian', { textPx: 38, url: `${HOST}/hu/features/glossary/in-text/`, label: label('Hungarian'), cue: 'Hungarian' }),
+                pic('chinese', { textPx: 44, url: `${HOST}/zh/desiderio/extensions/glossary/in-text/`, label: label('Chinese') }),
+                pic('hungarian', { textPx: 38, url: `${HOST}/hu/desiderio/extensions/glossary/in-text/`, label: label('Hungarian'), cue: 'Hungarian' }),
             ],
             say: 'Terms are found in Chinese, which has no spaces between words, and in Hungarian, where words take endings.',
         },

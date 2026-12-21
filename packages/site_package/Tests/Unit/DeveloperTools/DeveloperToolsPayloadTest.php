@@ -119,18 +119,18 @@ final class DeveloperToolsPayloadTest extends TestCase
     {
         $pages = array_values(array_filter(self::records(), static fn (array $record): bool => $record['table'] === 'pages'));
         self::assertSame([
-            '/developer-tools',
-            '/developer-tools/openidea-t3-idea',
-            '/developer-tools/t3-code',
-            '/developer-tools/software-factories',
-            '/developer-tools/software-factories/devin',
-            '/developer-tools/local-models',
-            '/developer-tools/local-models/inkling-small',
-            '/developer-tools/local-models/qwen-4-35b',
-            '/developer-tools/local-models/deepseek-v4-1-flash-1214',
-            '/developer-tools/local-models/mistral-5-flash',
-            '/developer-tools/local-models/mistral-5-nano',
-            '/developer-tools/local-models/hardware',
+            '/dev-tools',
+            '/dev-tools/openidea-t3-idea',
+            '/dev-tools/t3-code',
+            '/dev-tools/software-factories',
+            '/dev-tools/software-factories/devin',
+            '/dev-tools/local-models',
+            '/dev-tools/local-models/inkling-small',
+            '/dev-tools/local-models/qwen-4-35b',
+            '/dev-tools/local-models/deepseek-v4-1-flash-1214',
+            '/dev-tools/local-models/mistral-5-flash',
+            '/dev-tools/local-models/mistral-5-nano',
+            '/dev-tools/local-models/hardware',
         ], array_map(static fn (array $page): string => $page['set']['slug'], $pages));
         self::assertSame(self::ROOT, $pages[0]['pid'], 'the overview sits below the site root');
         foreach (array_slice($pages, 1) as $page) {
@@ -314,8 +314,8 @@ final class DeveloperToolsPayloadTest extends TestCase
             self::assertContains($record['set']['layout'], [0, 1], (string)$record['key']);
         }
         $layouts = array_column(array_column(array_filter(self::records(), static fn (array $r): bool => $r['table'] === 'pages'), 'set'), 'layout', 'slug');
-        self::assertSame(1, $layouts['/developer-tools/local-models/inkling-small']);
-        self::assertSame(1, $layouts['/developer-tools/local-models/qwen-4-35b']);
+        self::assertSame(1, $layouts['/dev-tools/local-models/inkling-small']);
+        self::assertSame(1, $layouts['/dev-tools/local-models/qwen-4-35b']);
     }
 
     public function testOnlyElementsOfTheSeederWhoseBlockLeftTheYamlAreStale(): void

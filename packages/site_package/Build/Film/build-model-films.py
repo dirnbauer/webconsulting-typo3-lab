@@ -143,7 +143,7 @@ def build(guide, copy, target, work, memories):
     if row is None:
         raise ValueError(f"{guide} has no matching guide entry in model-benchmarks.yaml")
     benchmark = benchmark_copy(row)
-    slug = f"/developer-tools/local-models/{guide}"
+    slug = f"/dev-tools/local-models/{guide}"
     name = {
         "inkling-small": "Inkling Small",
         "qwen-4-35b": "Qwen 4 35B",

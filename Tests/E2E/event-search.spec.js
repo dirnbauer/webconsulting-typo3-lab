@@ -2,7 +2,7 @@ import { expect, test } from "@playwright/test";
 
 test.describe.configure({ timeout: 60_000 });
 
-const search = "/de/features/events/search/";
+const search = "/de/desiderio/extensions/events/search/";
 const records = "main [data-slot=record-grid] a[data-variant=title]";
 const pager = "main [data-slot=pagination]";
 
@@ -19,7 +19,7 @@ test("Berlin finds the conference by city in suggestions and the event search", 
   await expect(input).toHaveValue("Berlin");
   await input.press("Enter");
   await expect(page.locator(records)).toHaveCount(1);
-  await expect(page.locator(records)).toHaveAttribute("href", "/de/features/events/event/ai-berlin-2027/");
+  await expect(page.locator(records)).toHaveAttribute("href", "/de/desiderio/extensions/events/event/ai-berlin-2027/");
 });
 
 test("a date-only search keeps both limits on the next page", async ({ page }) => {
@@ -43,7 +43,7 @@ test("a date-only search keeps both limits on the next page", async ({ page }) =
 
 test("the address directory keeps its page size and fits a narrow screen", async ({ page, isMobile }) => {
   if (isMobile) await page.setViewportSize({ width: 320, height: 800 });
-  await page.goto("/features/addresses/directory/");
+  await page.goto("/desiderio/extensions/addresses/directory/");
   const menu = page.locator("main [data-slot=result-bar] details");
   const links = page.locator(records);
   await expect(links).toHaveCount(20);

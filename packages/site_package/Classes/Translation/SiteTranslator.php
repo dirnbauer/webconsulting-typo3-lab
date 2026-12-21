@@ -270,7 +270,7 @@ final class SiteTranslator
             // translation keeps the value it got when it was made, and a
             // seeder that changes the source later (the styleguide seed sets
             // tx_desiderio_h1_sronly on pages whose hero shows the title)
-            // left /de|zh|hu/features/blog with a visible second title.
+            // left /de|zh|hu/desiderio/extensions/blog with a visible second title.
             $columns = $GLOBALS['TCA']['pages']['columns'] ?? [];
             $changes = [...$changes, ...self::excludedScalarChanges(is_array($columns) ? $columns : [], $source, $translation)];
             $changes = [...$changes, ...self::linkChanges(is_array($columns) ? $columns : [], $source, $translation, fn(string $link): ?string => $this->memory->entry($link))];

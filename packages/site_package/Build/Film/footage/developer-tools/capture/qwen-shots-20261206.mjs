@@ -2,7 +2,7 @@
 import { createRequire } from 'node:module';
 const { chromium } = createRequire(process.env.HOME + '/projects/webconsulting-typo3-lab/packages/desiderio/package.json')('playwright');
 const OUT = process.argv[2];
-const URL = 'https://webconsulting-typo3-lab.ddev.site/developer-tools/local-models/qwen-4-35b/';
+const URL = 'https://webconsulting-typo3-lab.ddev.site/dev-tools/local-models/qwen-4-35b/';
 const browser = await chromium.launch();
 
 async function open(width) {

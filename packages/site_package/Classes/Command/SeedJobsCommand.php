@@ -20,9 +20,9 @@ use Webconsulting\SitePackage\Features\Jobs\JobRecordSeeder;
 use Webconsulting\SitePackage\Features\Jobs\SampleJobs;
 
 /**
- * The sample data of /features/jobs: 40 jobs of invented employers with their
+ * The sample data of /desiderio/extensions/jobs: 40 jobs of invented employers with their
  * contacts, locations and industries in four languages, and 15 applications
- * for the backend module. The records live in the folder /features/jobs/records,
+ * for the backend module. The records live in the folder /desiderio/extensions/jobs/records,
  * which sitepackage:seed-developer-tools --feature=jobs creates first.
  *
  * It also keeps the page of a single job out of search engines: an invented job
@@ -33,11 +33,11 @@ use Webconsulting\SitePackage\Features\Jobs\SampleJobs;
  *
  * A run without differences writes nothing.
  */
-#[AsCommand(name: 'sitepackage:seed-jobs', description: 'Write the sample jobs and sample applications of /features/jobs.')]
+#[AsCommand(name: 'sitepackage:seed-jobs', description: 'Write the sample jobs and sample applications of /desiderio/extensions/jobs.')]
 final class SeedJobsCommand extends Command
 {
-    private const string FOLDER_SLUG = '/features/jobs/records';
-    private const string DETAIL_SLUG = '/features/jobs/detail';
+    private const string FOLDER_SLUG = '/desiderio/extensions/jobs/records';
+    private const string DETAIL_SLUG = '/desiderio/extensions/jobs/detail';
 
     public function __construct(
         private readonly ConnectionPool $pool,

@@ -65,12 +65,12 @@ plugin.tx_femanager.settings.backend.loginAsTargetPid: 10917
 # Topic "addresses" (sets webconsulting/desiderio-addresses and
 # webconsulting/desiderio-solr-records): the pages by path, because their uids
 # differ between installations. A type without a detail page is not indexed.
-desiderio.addresses.searchPage: /features/addresses/search
-desiderio.addresses.detailPage: /features/addresses/directory
-desiderio.solrRecords.eventDetailPage: /features/events/event
-desiderio.solrRecords.glossaryPage: /features/glossary/terms
-desiderio.solrRecords.jobDetailPage: /features/jobs/detail
-desiderio.solrRecords.excludedPages: '/features/events/event,/features/events/registration,/features/jobs/detail,/features/jobs/apply,/features/jobs/thanks,/features/members/profile'
+desiderio.addresses.searchPage: /desiderio/extensions/addresses/search
+desiderio.addresses.detailPage: /desiderio/extensions/addresses/directory
+desiderio.solrRecords.eventDetailPage: /desiderio/extensions/events/event
+desiderio.solrRecords.glossaryPage: /desiderio/extensions/glossary/terms
+desiderio.solrRecords.jobDetailPage: /desiderio/extensions/jobs/detail
+desiderio.solrRecords.excludedPages: '/desiderio/extensions/events/event,/desiderio/extensions/events/registration,/desiderio/extensions/jobs/detail,/desiderio/extensions/jobs/apply,/desiderio/extensions/jobs/thanks,/desiderio/extensions/members/profile'
 
 # Topic "glossary" (set webconsulting/desiderio-glossary): uids of this
 # installation; `sitepackage:seed-glossary` prints them. Terms in running text

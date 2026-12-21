@@ -13,6 +13,6 @@ plugin.tx_femanager {
 
 # TYPO3 drops links to pages a visitor may not open. The cards of these two
 # topics keep them: the click leads to the login and from there to the page.
-[traverse(page, "slug") matches "#^/features/(members|downloads)(/|$)#"]
+[traverse(page, "slug") matches "#^/desiderio/extensions/(members|downloads)(/|$)#"]
 config.typolinkLinkAccessRestrictedPages = NONE
 [global]

@@ -41,6 +41,8 @@ Link the development clones first, so the seeders read what you edited:
 
 ```bash
 Build/Scripts/lab-link.sh webconsulting/desiderio
+Build/Scripts/lab-link.sh webconsulting/webcon-jev
+Build/Scripts/lab-link.sh webconsulting/webcon-templates
 ```
 
 Then, after a `ddev snapshot`:
@@ -54,13 +56,22 @@ Then, after a `ddev snapshot`:
    On production run `php -d memory_limit=3G Build/Scripts/warm-element-previews.php --site=<site>`
    as www-data in the web container.
    Never two seed runs at the same time; production: `--allow-production` in the web container.
+   On a database with the old `/product` or `/developer-tools` pages, first run
+   `ddev exec vendor/bin/typo3 sitepackage:desiderio-navigation` to preview the moves.
+   Repeat with `--apply` **before** reseeding. The command keeps the original page IDs,
+   moves translations with their pages, and redirects old paths including detail routes.
+   The demo login seeder takes the UID of `/desiderio/extensions` as its parent.
 1. `ddev exec vendor/bin/typo3 desiderio:styleguide:seed`
 2. `ddev exec vendor/bin/typo3 sitepackage:seed-utility-translations` (always after 1: the styleguide seed replaces content in every language)
 3. `ddev exec vendor/bin/typo3 webcon-jev:examples:seed` (always after 1: the styleguide seed replaces the content of the Powermail Lab page, including the overview section that lists forms 07–11)
-4. `ddev exec vendor/bin/typo3 webcon-templates:overview:seed` (after 1, which creates its parent page /features: the Templates overview with screenshots of the ten template sites, Desiderio content elements only; DataHandler only, a second run reports 0 changes, `--allow-production` on production; the film is added once the film pipeline has written `Fixtures/Overview/film/film.json`)
+4. `ddev exec vendor/bin/typo3 webcon-templates:overview:seed` (after 1, which creates its parent page /desiderio: the Templates overview with screenshots of the ten template sites, Desiderio content elements only; DataHandler only, a second run reports 0 changes, `--allow-production` on production; the film is added once the film pipeline has written `Fixtures/Overview/film/film.json`)
    Before the film import, run `ddev exec vendor/bin/typo3 sitepackage:seed-developer-tools` without a resource flag. It creates the Developer tools pages, including OpenIDEA, T3 Code, Software factories, Devin and the local model guides. Run the same command with `--practice` for the six new resource pages and the cards on the existing Resources page. Check these pages with `ddev exec php packages/site_package/Build/Scripts/build-developer-tools-memory.php --practice --check`. The [Gütezeichen film build](../../packages/site_package/Build/Film/practice/guetezeichen/README.md) uses the homepage voice. Verify their translation fragments with `ddev exec php packages/site_package/Build/Scripts/build-developer-tools-memory.php --check`. The film importer needs these pages in the tree. A poster refresh skips missing pages.
 4a. Run `ddev exec vendor/bin/typo3 sitepackage:films:seed` after step 1. It places each film and expandable transcript from `Fixtures/Films/` according to the fixture, by default after the first element. Files go to `fileadmin/films/<id>/`. A second run reports 0 changes. Use `--film=<id>` for one film and `--allow-production` on production.
 5. `ddev exec vendor/bin/typo3 sitepackage:content:translate --site=desiderio` (always after 1–4a: it translates what they created into German, Chinese and Hungarian and leaves the translations of steps 2 and 3 alone)
+5a. Run `ddev exec vendor/bin/typo3 sitepackage:desiderio-navigation --apply` to order the combined
+   menu and apply the short labels after the individual imports. A repeat preview should
+   show zero changes. After URL changes, refresh the affected local search documents with
+   `ddev exec env SERVER_NAME=webconsulting-typo3-lab.ddev.site HTTPS=on vendor/bin/typo3 sitepackage:solr:reindex --site=505 --only=pages,addresses,events,glossary,jobs --index --verify`.
 6. `ddev exec vendor/bin/typo3 desiderio:starter:seed --preset=corporate --root-map=corporate:740` (without `--hide-unmanaged-children`, which would hide the element library folder)
 7. `ddev exec vendor/bin/typo3 desiderio:library:seed --parent=505 --hosts=desiderio,innesto,core`, then `--parent=740`, `--parent=1290 --hosts=astryx_typo3,core`, and `--parent=933 --locale=de`
 8. `ddev exec vendor/bin/typo3 desiderio:blog:seed-pages --root=69` and `--root=390`. Never without `--root`: it would seed English demo posts into every blog. A blog keeps its page template ("Blog – Classic" or "Blog – Modern"); one that has neither gets Blog – Classic, and `--layout=classic` or `--layout=modern` picks one. Only the seeder's own demo posts get an example comment.
@@ -176,7 +187,7 @@ There is no scheduled import or request to X or Artificial Analysis during rende
    It renders and checks the MP4s, posters, transcripts and captions, seeds Developer
    tools, updates the model films and translates the section. Run `ddev lab-models --check`
    for a read-only check including the shared benchmark and narration hashes.
-   Check `/de/developer-tools/local-models/#intelligence` and one guide. Include the
+   Check `/de/dev-tools/local-models/#intelligence` and one guide. Include the
    fixtures and translation fragments when committing the change.
 
 For a new guide, copy the core blocks from Mistral 5 Flash, add the film copy and placement name, its card and

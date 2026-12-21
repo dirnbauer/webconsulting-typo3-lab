@@ -1,10 +1,10 @@
 import { expect, test } from "@playwright/test";
 
-const search = "/features/jobs/search/";
+const search = "/desiderio/extensions/jobs/search/";
 const results = "main .search-result";
 
 test("search suggestions open postings and a new keyword preserves both filters", async ({ page }) => {
-  await page.goto("/features/jobs/");
+  await page.goto("/desiderio/extensions/jobs/");
   await page.locator(`main a[href="${search}"]`).click();
   const input = page.getByRole("combobox", { name: "Search jobs" });
   await expect(page.locator("main [data-slot=result-bar]")).toContainText("Found 40 results");
@@ -12,7 +12,7 @@ test("search suggestions open postings and a new keyword preserves both filters"
   const suggestions = page.locator("main .d-solr-suggest__option--document");
   await expect(suggestions).toHaveCount(2);
   await suggestions.filter({ hasText: "PHP Developer" }).click();
-  await expect(page).toHaveURL(/\/features\/jobs\/detail\/php-developer-budapest\//);
+  await expect(page).toHaveURL(/\/desiderio\/extensions\/jobs\/detail\/php-developer-budapest\//);
 
   await page.goto(search);
   await page.getByRole("link", { name: "Part-time in Vienna" }).click();
@@ -42,7 +42,7 @@ test("category and remote filters narrow the same result set", async ({ page }) 
   await expect(page.locator(results)).toHaveCount(8);
   await select(/Remote possible/);
   await expect(page.locator(results)).toHaveCount(4);
-  await expect(page.locator("main .search-result h3 a[href^='/features/jobs/detail/']")).toHaveCount(4);
+  await expect(page.locator("main .search-result h3 a[href^='/desiderio/extensions/jobs/detail/']")).toHaveCount(4);
 });
 
 for (const language of ["de", "hu", "zh"]) {
@@ -52,7 +52,7 @@ for (const language of ["de", "hu", "zh"]) {
     for (const [index, count] of [2, 4, 1].entries()) {
       await links.nth(index).click();
       await expect(page.locator(results)).toHaveCount(count);
-      await expect(page.locator(results).first().locator("h3 a")).toHaveAttribute("href", new RegExp(`^/${language}/features/jobs/detail/`));
+      await expect(page.locator(results).first().locator("h3 a")).toHaveAttribute("href", new RegExp(`^/${language}/desiderio/extensions/jobs/detail/`));
     }
   });
 }

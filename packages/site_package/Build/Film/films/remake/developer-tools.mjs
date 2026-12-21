@@ -1,5 +1,5 @@
 /**
- * developer-tools: the overview film of the section "Developer tools" (page /developer-tools), design of
+ * developer-tools: the overview film of the section "Developer tools" (page /dev-tools), design of
  * 2026-12-05. Film table of work package 10, with the changes of film worker F7.
  *
  * Evidence: footage/developer-tools/ (manifest.json)
@@ -23,8 +23,8 @@ export default Object.fromEntries([hubFilm({
     title: 'Developer tools for TYPO3',
     audience: 'An editor that knows TYPO3, one desk for coding agents, and local models.',
     page: 10675,
-    slug: '/developer-tools',
-    url: `https://${LAB}/developer-tools/`,
+    slug: '/dev-tools',
+    url: `https://${LAB}/dev-tools/`,
     accent: '#a3e635',
     music: 'focus',   // F5 round 7: a developer film; it shares 'focus' with the skill films, ai and agentic-skills ('calm' is for the client and editor films)
     maxSeconds: 60,
@@ -32,7 +32,7 @@ export default Object.fromEntries([hubFilm({
     opening: {
         // The three cards of the section page. Card title "OpenIDEA with t3-idea": 52 px
         // (measure-text.mjs shots/overview-960.png 0.04,0.2785,0.27,0.0095).
-        picture: { image: PAGE, crop: [0, 0.2626, 1, 0.0733], textPx: 52, focus: 'top', url: `${LAB}/developer-tools/` },
+        picture: { image: PAGE, crop: [0, 0.2626, 1, 0.0733], textPx: 52, focus: 'top', url: `${LAB}/dev-tools/` },
         say: 'Three tools for TYPO3 developers: an editor that understands TypoScript, one desk for your coding agents, and models that run on your own machine.',
     },
     beats: [
@@ -40,7 +40,7 @@ export default Object.fromEntries([hubFilm({
             chapter: 'OpenIDEA with t3-idea',
             answer: [
                 // Box heading "OpenIDEA": 68 px (diagrams/openidea-t3-idea@3x.png 0.38,0.37,0.1,0.045).
-                { image: `${FOOT}diagrams/openidea-t3-idea@3x.png`, crop: [0, 0.03, 1, 0.94], textPx: 68, focus: 'top', url: `${LAB}/developer-tools/openidea-t3-idea/`,
+                { image: `${FOOT}diagrams/openidea-t3-idea@3x.png`, crop: [0, 0.03, 1, 0.94], textPx: 68, focus: 'top', url: `${LAB}/dev-tools/openidea-t3-idea/`,
                   label: { eyebrow: 'Developer tools', head: 'OpenIDEA with t3-idea' } },
             ],
             say: 'OpenIDEA with Patrick Gaumond\'s t3-idea plugin: completion, navigation and checks for TypoScript, Fluid, labels and TCA.',
@@ -49,7 +49,7 @@ export default Object.fromEntries([hubFilm({
             chapter: 'T3 Code',
             answer: [
                 // Box heading "Host computer": 67 px (diagrams/t3-code-remote@3x.png 0.06,0.37,0.13,0.045).
-                { image: `${FOOT}diagrams/t3-code-remote@3x.png`, crop: [0, 0.03, 1, 0.94], textPx: 67, focus: 'top', url: `${LAB}/developer-tools/t3-code/`,
+                { image: `${FOOT}diagrams/t3-code-remote@3x.png`, crop: [0, 0.03, 1, 0.94], textPx: 67, focus: 'top', url: `${LAB}/dev-tools/t3-code/`,
                   label: { eyebrow: 'Developer tools', head: 'T3 Code' } },
             ],
             say: 'T3 Code runs your coding agents side by side, one worktree per task, and shows the diff before anything is committed.',
@@ -83,7 +83,7 @@ export default Object.fromEntries([hubFilm({
                 // columns; the third runs past the page's 960 px (the table scrolls on the page). F5 round 7: the
                 // second column's ink ends at 0.8583 and the third's begins at 0.8764; the crop's right edge (0.874)
                 // and the push-in around its centre (edge 0.861 at the end) stay in that gap, so no text is cut.
-                { image: PAGE, crop: [0, 0.4766, 0.874, 0.1069], textPx: 41, focus: [0, 0.4766, 0.874, 0.1069], url: `${LAB}/developer-tools/#in-this-lab`,
+                { image: PAGE, crop: [0, 0.4766, 0.874, 0.1069], textPx: 41, focus: [0, 0.4766, 0.874, 0.1069], url: `${LAB}/dev-tools/#in-this-lab`,
                   label: { eyebrow: 'Developer tools', head: 'What in this lab matters' } },
             ],
             say: 'Each page names the packages of this lab the tools work with.',
@@ -91,7 +91,7 @@ export default Object.fromEntries([hubFilm({
     ],
     close: {
         line: 'ollama run qwen4',
-        address: `typo3-lab.webconsulting.at/developer-tools/`,
+        address: `typo3-lab.webconsulting.at/dev-tools/`,
         say: 'Each tool installs on macOS, Windows and Linux. The steps are on the pages.',
     },
 })]);

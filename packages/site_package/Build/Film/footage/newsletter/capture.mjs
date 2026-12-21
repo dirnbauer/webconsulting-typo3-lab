@@ -152,7 +152,7 @@ try {
         let frame = await step(6);
         await shoot('blocked', frame.locator('#checks'), { text: frame.locator('.nl-check-message').first() });
         frame = await step(1);
-        await intro(frame, INTRO('/features/events/'));
+        await intro(frame, INTRO('/desiderio/extensions/events/'));
         await act(frame, 'goto:6');
         await calm(frame);
         await shoot('passed', frame.locator('#checks'), { text: frame.locator('.nl-check-summary strong') });

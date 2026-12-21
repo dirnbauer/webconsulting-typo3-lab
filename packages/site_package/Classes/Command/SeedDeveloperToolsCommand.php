@@ -20,7 +20,7 @@ use Webconsulting\SitePackage\DeveloperTools\DeveloperToolsPayload;
 use Webconsulting\SitePackage\NetresearchTalk\TalkOrdering;
 
 /**
- * The Developer tools section of the Desiderio site: /developer-tools in the
+ * The Developer tools section of the Desiderio site: /dev-tools in the
  * main menu, right after /software, with OpenIDEA and t3-idea, T3 Code and the
  * local models pages below it.
  *
@@ -38,7 +38,7 @@ use Webconsulting\SitePackage\NetresearchTalk\TalkOrdering;
  * translate only these pages, pass the uids it prints to
  * `sitepackage:content:translate --site=desiderio --pages=<uids>`.
  */
-#[AsCommand(name: 'sitepackage:seed-developer-tools', description: 'Publish the Developer tools section of the Desiderio site (/developer-tools and its pages).')]
+#[AsCommand(name: 'sitepackage:seed-developer-tools', description: 'Publish the Developer tools section of the Desiderio site (/dev-tools and its pages).')]
 final class SeedDeveloperToolsCommand extends Command
 {
     public function __construct(
@@ -51,12 +51,12 @@ final class SeedDeveloperToolsCommand extends Command
     protected function configure(): void
     {
         $this->addOption('hosting', null, InputOption::VALUE_NONE, 'Publish only the hosting guide below /resources.')
-            ->addOption('architecture', null, InputOption::VALUE_NONE, 'Publish the shadcn/ui architecture comparison below /product.')
-            ->addOption('feature', null, InputOption::VALUE_REQUIRED, 'Publish one extension topic below /features (a folder name in Content/features), or "all".')
+            ->addOption('architecture', null, InputOption::VALUE_NONE, 'Publish the shadcn/ui architecture comparison below /desiderio.')
+            ->addOption('feature', null, InputOption::VALUE_REQUIRED, 'Publish one extension topic (a folder name in Content/features), or "all".')
             ->addOption('practice', null, InputOption::VALUE_NONE, 'Add the practice guides and their links to /resources.')
             ->addOption('openings', null, InputOption::VALUE_NONE, 'Update the first block on the existing pricing, audience and resource pages.')
             ->addOption('diagram-cards', null, InputOption::VALUE_NONE, 'Add explanations to the existing AI diagrams.')
-            ->addOption('styleguide', null, InputOption::VALUE_NONE, 'Publish only the Desiderio style guide below /resources.')
+            ->addOption('styleguide', null, InputOption::VALUE_NONE, 'Publish only the Desiderio style guide below /desiderio.')
             ->addOption('predictions', null, InputOption::VALUE_NONE, 'Publish only the AI predictions below /resources.')
             ->addOption('debugging', null, InputOption::VALUE_NONE, 'Publish only the debugging prompt below /resources.')
             ->addOption('dry-run', null, InputOption::VALUE_NONE, 'Show what content:apply would change; write nothing.')
@@ -104,7 +104,7 @@ final class SeedDeveloperToolsCommand extends Command
         }
         $resource = $practice || $hosting || $debugging || $predictions || $styleguide;
         [$section, $slug] = match (true) {
-            $feature !== '' => [DeveloperToolsPayload::feature($feature), DeveloperToolsPayload::FEATURES_SLUG . '/' . $feature],
+            $feature !== '' => [DeveloperToolsPayload::feature($feature), DeveloperToolsPayload::featureSlug($feature)],
             $architecture => [DeveloperToolsPayload::architecture(), DeveloperToolsPayload::ARCHITECTURE_SLUG],
             $styleguide => [DeveloperToolsPayload::styleguide(), DeveloperToolsPayload::STYLEGUIDE_SLUG],
             $predictions => [DeveloperToolsPayload::predictions(), DeveloperToolsPayload::PREDICTIONS_SLUG],
@@ -123,16 +123,21 @@ final class SeedDeveloperToolsCommand extends Command
         }
         $root = $this->sites->getSiteByIdentifier('desiderio')->getRootPageId();
         $anchor = match (true) {
-            $feature !== '' => DeveloperToolsPayload::FEATURES_SLUG,
-            $architecture => '/product',
+            $feature !== '' => dirname($slug),
+            $architecture || $styleguide => '/desiderio',
             $resource => '/resources',
             default => DeveloperToolsPayload::AFTER_SLUG,
         };
-        $after = $this->pageUid($anchor, $root);
-        if ($after === null) {
-            $io->error(sprintf('No page %s below the Desiderio root; run desiderio:styleguide:seed first.', $anchor));
-            return Command::FAILURE;
-        }
+        $resolve = function (string $slug) use ($root): int {
+            $parent = $root;
+            $path = '';
+            foreach (explode('/', trim($slug, '/')) as $part) {
+                $path .= '/' . $part;
+                $parent = $this->pageUid($path, $parent) ?? throw new \RuntimeException('Missing page ' . $path);
+            }
+            return $parent;
+        };
+        $after = $resolve($anchor);
 
         if ($debugging && ($folder = $this->pageUid('/element-library', $root)) !== null) {
             $example = json_decode((string)file_get_contents(dirname(__DIR__, 2) . '/ContentBlocks/ContentElements/x-post/library.json'), true, 16, JSON_THROW_ON_ERROR);
@@ -142,15 +147,7 @@ final class SeedDeveloperToolsCommand extends Command
                 'set' => ['CType' => 'sitepackage_xpost', 'sys_language_uid' => 0] + $example,
             ]]], $dryRun, $output, false);
         }
-        $payload = $section->payload($resource || $architecture || $feature !== '' ? $after : $root, function (string $slug) use ($root): int {
-            $parent = $root;
-            $path = '';
-            foreach (explode('/', trim($slug, '/')) as $part) {
-                $path .= '/' . $part;
-                $parent = $this->pageUid($path, $parent) ?? throw new \RuntimeException('Missing page ' . $path);
-            }
-            return $parent;
-        });
+        $payload = $section->payload($resource || $architecture || $feature !== '' ? $after : $root, $resolve);
         $keys = $this->apply($payload, $dryRun, $output, true);
         if ($dryRun) {
             $stale = $this->staleElements($section, $this->existingPages($section));

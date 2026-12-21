@@ -2,7 +2,7 @@ import { readFile } from "node:fs/promises";
 import { expect, test } from "@playwright/test";
 
 test("Desiderio guide previews a preset and downloads both matching Markdown files", async ({ page }) => {
-  await page.goto("/resources/desiderio-styleguide/");
+  await page.goto("/desiderio/styleguide/");
   const guide = page.locator(".dg");
   await expect(guide.locator("select option")).toHaveCount(15);
   await guide.locator("select").selectOption("lagoon");

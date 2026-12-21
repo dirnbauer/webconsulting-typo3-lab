@@ -90,7 +90,7 @@ desiderioRobotsTxt.20 {
 }
 [END]
 
-[site("identifier") == "desiderio" && page["slug"] == "/resources/desiderio-styleguide"]
+[site("identifier") == "desiderio" && page["slug"] == "/desiderio/styleguide"]
 page.includeCSS.desiderioSamples = EXT:desiderio/Resources/Public/Css/preset-samples.css
 page.includeCSS.desiderioGuide = EXT:site_package/Resources/Public/Css/desiderio-guide.css
 page.includeJSFooter.desiderioGuide = EXT:site_package/Resources/Public/JavaScript/desiderio-guide.js

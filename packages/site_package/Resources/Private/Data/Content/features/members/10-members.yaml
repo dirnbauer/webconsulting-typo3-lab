@@ -1,6 +1,6 @@
 key: members
 parent: root
-slug: /features/members
+slug: /desiderio/extensions/members
 uid: 10915
 title: &name
   en: 'Member area: register, edit, find each other'
@@ -56,7 +56,7 @@ blocks:
           de: '<p>Anmelden, ein neues Passwort anfordern und zur gewünschten Seite zurückkehren.</p>'
           zh: '<p>登录、申请新密码，并返回原先要访问的页面。</p>'
           hu: '<p>Bejelentkezés, új jelszó kérése és visszatérés a keresett oldalra.</p>'
-        link: 't3://page?uid=@/features/login'
+        link: 't3://page?uid=@/desiderio/extensions/login'
       - icon: user
         title: {en: 'Profile', de: 'Profil', zh: '个人资料', hu: 'Profil'}
         text:

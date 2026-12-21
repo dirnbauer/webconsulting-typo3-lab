@@ -1,5 +1,5 @@
 /**
- * events: film of the page /features/events/ (2026-12-20). What visitors and editors get from sf_event_mgt with the
+ * events: film of the page /desiderio/extensions/events/ (2026-12-20). What visitors and editors get from sf_event_mgt with the
  * Desiderio templates, on the 24 invented conferences of the demo.
  *
  * Every statement is on that page or on the pages below it: the filters with an address of their own, the month
@@ -13,7 +13,7 @@
 import { HOST, hubFilm } from './design-film.mjs';
 
 const FOOT = 'packages/site_package/Build/Film/footage/events/shots/';
-const URL = `${HOST}/features/events/`;
+const URL = `${HOST}/desiderio/extensions/events/`;
 const pic = (name, extra = {}) => ({ image: `${FOOT}${name}.png`, focus: 'top', url: URL, ...extra });
 const label = (head) => ({ eyebrow: 'Events', head });
 
@@ -23,7 +23,7 @@ export default Object.fromEntries([hubFilm({
     title: 'Events with registration and a waiting list',
     audience: 'For editors who publish conferences, courses and trade fairs in TYPO3.',
     page: 10921,
-    slug: '/features/events',
+    slug: '/desiderio/extensions/events',
     url: URL,
     accent: '#8fd3ff',
     music: 'bright',

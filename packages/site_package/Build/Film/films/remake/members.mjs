@@ -1,5 +1,5 @@
 /**
- * members: film of the page /features/members/ (2026-12-20). Registration, confirmation, directory and profile of
+ * members: film of the page /desiderio/extensions/members/ (2026-12-20). Registration, confirmation, directory and profile of
  * the extension femanager with the Desiderio templates.
  *
  * Every statement is on that page or on the pages below it. Robin Sample is invented, the account is deleted, and
@@ -11,7 +11,7 @@
 import { HOST, hubFilm } from './design-film.mjs';
 
 const FOOT = 'packages/site_package/Build/Film/footage/members/shots/';
-const URL = `${HOST}/features/members/`;
+const URL = `${HOST}/desiderio/extensions/members/`;
 const pic = (name, extra = {}) => ({ image: `${FOOT}${name}.png`, focus: 'top', url: `${URL}register/`, ...extra });
 const label = (head) => ({ eyebrow: 'Member area', head });
 
@@ -21,7 +21,7 @@ export default Object.fromEntries([hubFilm({
     title: 'Register, edit, find each other',
     audience: 'For associations and companies with a member area.',
     page: 10915,
-    slug: '/features/members',
+    slug: '/desiderio/extensions/members',
     url: URL,
     accent: '#ffb3a1',
     music: 'calm',

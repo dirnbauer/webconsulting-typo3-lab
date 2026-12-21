@@ -7,7 +7,7 @@ namespace Webconsulting\SitePackage\Features\Downloads;
 use Symfony\Component\Yaml\Yaml;
 
 /**
- * The sample files of /features/downloads: Resources/Private/Data/Content/
+ * The sample files of /desiderio/extensions/downloads: Resources/Private/Data/Content/
  * downloads/files.yaml describes them, downloads/files/ holds them.
  */
 final class SampleFiles

@@ -101,7 +101,7 @@ final class LabHighlightsTest extends TestCase
         }
         $home = json_decode((string)file_get_contents(self::RESOURCES . 'Private/Data/Content/desiderio/lab-home.json'), true, 512, JSON_THROW_ON_ERROR);
         self::assertCount(6, $home['cards']);
-        $text = str_replace(['@/features/powermail-studio', '@/features/powermail', '@/ai/jev'], ['t3://page?uid=41', 't3://page?uid=42', 't3://page?uid=43'], $home['cards'][3]['description']);
+        $text = str_replace(['@/features/powermail-studio', '@/desiderio/extensions/powermail', '@/ai/jev'], ['t3://page?uid=41', 't3://page?uid=42', 't3://page?uid=43'], $home['cards'][3]['description']);
         $translated = $memory->translate($text);
         self::assertNotNull($translated);
         preg_match_all('/uid=(\d+)/', $translated, $matches);

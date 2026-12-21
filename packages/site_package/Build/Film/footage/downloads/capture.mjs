@@ -1,5 +1,5 @@
 /**
- * Shots of the film `downloads` (page /features/downloads/, 2026-12-20): the public file, the files for members,
+ * Shots of the film `downloads` (page /desiderio/extensions/downloads/, 2026-12-20): the public file, the files for members,
  * how the signed link is checked, and what a copied link does. Two invented demo accounts (_tools/demo-member.mjs)
  * are made for it: one copies a link, the other one opens it and gets 403 with the page "No access with this
  * account"; a visitor without login lands on the login page. Both accounts are deleted at the end. No link, token or password is printed or in a picture.
@@ -19,11 +19,11 @@ const tab = async (size = {}) => (await visitor(browser, { width: 700, height: 9
 try {
     if (wanted('pages')) {
         const page = await tab();
-        await open(page, '/features/downloads/public/');
+        await open(page, '/desiderio/extensions/downloads/public/');
         const title = page.getByText('Guide to the member area').first();
         await region(page, file('public'), { at: page.getByRole('heading', { name: 'Getting started' }).first(), left: 24, top: 70, width: 700, text: title });
         const wide = await tab({ width: 900 });
-        await open(wide, '/features/downloads/');
+        await open(wide, '/desiderio/extensions/downloads/');
         const table = wide.getByText('Member with the link of somebody else').first();
         await region(wide, file('table'), { at: wide.locator('table').first(), left: 12, top: 50, width: 876, text: table, box: wide.locator('tr').filter({ hasText: 'Member of the project team' }).first() });
         await page.goto(wide.url());
@@ -51,7 +51,7 @@ try {
                 await confirmAndLogin(page, await submitRegistration(page), person);
                 joined.push([page, person]);
             }
-            await open(one, '/features/downloads/members/');
+            await open(one, '/desiderio/extensions/downloads/members/');
             if (wanted('members')) {
                 const heading = one.getByRole('heading', { name: 'Profile and access' }).first();
                 await region(one, file('members'), { at: heading, left: 24, top: 30, width: 700, text: one.getByText('Checklist for a complete profile').first() });

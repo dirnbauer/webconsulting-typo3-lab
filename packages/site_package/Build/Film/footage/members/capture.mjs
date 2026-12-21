@@ -1,5 +1,5 @@
 /**
- * Shots of the film `members` (page /features/members/, 2026-12-20): an invented person registers, reads the
+ * Shots of the film `members` (page /desiderio/extensions/members/, 2026-12-20): an invented person registers, reads the
  * confirmation email on the page, confirms the account, searches the directory and opens the profile. The account
  * is deleted at the end (_tools/demo-member.mjs). The picture of the email ends above the confirmation link.
  *
@@ -16,7 +16,7 @@ const browser = await chromium.launch();
 
 try {
     const wide = await (await visitor(browser, { width: 1024, height: 900, dsf: 3 })).newPage();
-    await open(wide, '/features/members/');
+    await open(wide, '/desiderio/extensions/members/');
     const card = wide.getByText('Member directory', { exact: true }).last();
     await region(wide, file('opening'), { at: wide.getByRole('heading', { name: 'Try it' }).first(), left: 24, top: 40, width: 1024, ratio: 16 / 9, text: card });
 
@@ -35,7 +35,7 @@ try {
     await region(page, file('confirm'), { at: button, left: 24, top: 150, width: 700, text: button });
     await confirmAndLogin(page, link, person);
     try {
-        await open(page, '/features/members/directory/');
+        await open(page, '/desiderio/extensions/members/directory/');
         const field = label('Search members');
         await region(page, file('directory'), { at: field, left: 24, top: 40, width: 700, text: page.getByText('40 members').first() });
         await page.getByLabel('Search members').first().fill('Hamburg');
@@ -43,7 +43,7 @@ try {
         await page.waitForLoadState('load');
         await sleep(1200);
         await region(page, file('search'), { at: label('Search members'), left: 24, top: 40, width: 700, text: label('Show all members') });
-        await open(page, '/features/members/profile/');
+        await open(page, '/desiderio/extensions/members/profile/');
         await refuseNewsletterField(page);
         await region(page, file('profile'), { at: page.getByRole('form', { name: 'Your details' }), left: 24, top: 40, width: 700, text: page.locator('main label').filter({ hasText: 'First name' }).first() });
         await page.locator('section[aria-labelledby="femanager-delete-title"] summary').click();

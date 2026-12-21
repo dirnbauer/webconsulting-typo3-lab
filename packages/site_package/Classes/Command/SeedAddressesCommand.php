@@ -23,7 +23,7 @@ use Webconsulting\SitePackage\Features\Addresses\AddressSample;
 /**
  * Fills the folder "Address" of the Desiderio site with complete, invented
  * addresses in four languages, their categories, and the address plugin on
- * /features/addresses/directory.
+ * /desiderio/extensions/addresses/directory.
  *
  * The folder held placeholders ("Load User 93", "Test User 4", "Sample Person
  * 8"). A record of the sample is found by its e-mail address; one that is not
@@ -45,7 +45,7 @@ final class SeedAddressesCommand extends Command
 {
     private const string FOLDER_SLUG = '/address';
     private const string FOLDER_TITLE = 'Address';
-    private const string DIRECTORY_SLUG = '/features/addresses/directory';
+    private const string DIRECTORY_SLUG = '/desiderio/extensions/addresses/directory';
     private const string PLACEHOLDERS = '/^(?:load-user|test-user|sample-person)-?\d+(?:-\d+)?$/';
     private const array TRANSLATED = ['position', 'city', 'region', 'description'];
     private const string IMAGE_FOLDER = '1:/user_upload/addresses/';

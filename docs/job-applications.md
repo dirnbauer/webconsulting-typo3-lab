@@ -38,8 +38,8 @@ and `dmarc=pass` for the expected sender domain. Verify replies go to
 
 ## Job search with Solr
 
-Under **Jobs and applications → Job search with Solr**, open `/features/jobs/search/`.
-The existing list at `/features/jobs/list/` stays available. These examples use
+Under **Jobs and applications → Job search with Solr**, open `/desiderio/extensions/jobs/search/`.
+The existing list at `/desiderio/extensions/jobs/list/` stays available. These examples use
 the 40 fictional postings in the lab. Each quick search starts a fresh search.
 Submitting a keyword keeps the selected filters.
 
@@ -64,7 +64,7 @@ translations in sync with the sample records.
 
 Run the following in the web container as the web user. Verify the page IDs
 and set `JOBS_SEARCH_UID` to the default-language page UID for
-`/features/jobs/search` after seeding. The UID varies by installation.
+`/desiderio/extensions/jobs/search` after seeding. The UID varies by installation.
 
 ```sh
 vendor/bin/typo3 sitepackage:seed-developer-tools --feature=jobs --allow-production

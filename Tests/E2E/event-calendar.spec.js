@@ -1,10 +1,10 @@
 import { expect, test } from "@playwright/test";
 
 test("the calendar keeps the month in view and lists each conference once", async ({ page }) => {
-  await page.goto("/features/events/calendar/2026/12/");
+  await page.goto("/desiderio/extensions/events/calendar/2026/12/");
   const calendar = page.locator("#event-calendar");
   await expect(calendar.getByRole("status")).toContainText("No events this month");
-  await expect(calendar.getByRole("link", { name: "Show all events" })).toHaveAttribute("href", "/features/events/list/");
+  await expect(calendar.getByRole("link", { name: "Show all events" })).toHaveAttribute("href", "/desiderio/extensions/events/list/");
   const next = calendar.locator('a[rel~="next"]');
   await expect(next).toHaveAccessibleName("January 2027");
   await expect(next).toHaveAttribute("rel", /\bnofollow\b/);
@@ -34,7 +34,7 @@ test("the calendar keeps the month in view and lists each conference once", asyn
 for (const [prefix, today] of [["de", "Heute"], ["hu", "Ma"], ["zh", "今天"]]) {
   test(`${prefix} calendar fits on a narrow phone`, async ({ page }) => {
     await page.setViewportSize({ width: 320, height: 800 });
-    await page.goto(`/${prefix}/features/events/calendar/2027/1/`);
+    await page.goto(`/${prefix}/desiderio/extensions/events/calendar/2027/1/`);
     const calendar = page.locator("#event-calendar");
     await expect(calendar.getByRole("link", { name: today, exact: true })).toBeVisible();
     await expect(calendar.getByRole("table")).toBeVisible();

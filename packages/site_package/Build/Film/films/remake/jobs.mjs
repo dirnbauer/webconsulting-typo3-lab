@@ -1,5 +1,5 @@
 /**
- * jobs: film of the page /features/jobs/ (2026-12-20). What visitors and editors get from the extension
+ * jobs: film of the page /desiderio/extensions/jobs/ (2026-12-20). What visitors and editors get from the extension
  * jobapplications with the Desiderio templates, on the 40 invented jobs of the demo.
  *
  * Every statement is on that page or on the pages below it. The two salary pictures show the same two jobs on the
@@ -12,7 +12,7 @@
 import { HOST, hubFilm } from './design-film.mjs';
 
 const FOOT = 'packages/site_package/Build/Film/footage/jobs/shots/';
-const URL = `${HOST}/features/jobs/`;
+const URL = `${HOST}/desiderio/extensions/jobs/`;
 const JOB = `${URL}detail/customer-support-remote-austria/`;
 const pic = (name, extra = {}) => ({ image: `${FOOT}${name}.png`, focus: 'top', url: `${URL}list/`, ...extra });
 const label = (head) => ({ eyebrow: 'Jobs', head });
@@ -23,7 +23,7 @@ export default Object.fromEntries([hubFilm({
     title: 'Job list, job page and application form',
     audience: 'For companies and associations that publish jobs in TYPO3.',
     page: 10934,
-    slug: '/features/jobs',
+    slug: '/desiderio/extensions/jobs',
     url: URL,
     accent: '#9fb4ff',
     music: 'bright',
@@ -46,7 +46,7 @@ export default Object.fromEntries([hubFilm({
             chapter: 'Salary',
             answer: [
                 pic('salary-en', { textPx: 38, label: label('Salaries in English') }),
-                pic('salary-de', { textPx: 39, url: `${HOST}/de/features/jobs/list/`, label: label('The same jobs in German'), cue: 'language', lockFrame: true }),
+                pic('salary-de', { textPx: 39, url: `${HOST}/de/desiderio/extensions/jobs/list/`, label: label('The same jobs in German'), cue: 'language', lockFrame: true }),
             ],
             say: 'The list shows employer, place and salary. Every language of the website writes the amounts in its own way.',
         },

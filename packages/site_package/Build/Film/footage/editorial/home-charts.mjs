@@ -16,7 +16,7 @@ export async function captureHomeCharts(context) {
         const charts = await Promise.all([area, heatmap].map(chart => chart.evaluate(el => el.outerHTML)));
         const styles = await page.locator('link[href*="/chart-area/"],link[href*="/chart-heatmap/"]').evaluateAll(links => links.map(l => l.href));
         assert.equal(styles.length, 2);
-        await open(page, '/resources/desiderio-styleguide/', { scroll: false });
+        await open(page, '/desiderio/styleguide/', { scroll: false });
         for (const url of styles) await page.addStyleTag({ url });
         // Compose a film frame outside the lab article's fixed petrol palette.
         // The guide updates the preview variables on every change of preset or mode.

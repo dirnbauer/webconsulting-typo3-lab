@@ -7,11 +7,11 @@ const headings = {
   hu: "Stratégiánk 10 pontban",
 };
 
-const elementEditing = {
-  en: "Edit each interface element through chat",
-  de: "Jedes Element per Chatbox bearbeiten",
-  zh: "通过聊天框编辑每个界面元素",
-  hu: "Minden felületi elem szerkesztése csevegéssel",
+const contextualChat = {
+  en: "Offer chat in every view",
+  de: "Chat in jeder Ansicht anbieten",
+  zh: "在每个界面提供对话入口",
+  hu: "Csevegés minden nézetben",
 };
 
 for (const [language, heading] of Object.entries(headings)) {
@@ -20,13 +20,16 @@ for (const [language, heading] of Object.entries(headings)) {
     const response = await page.goto(`${prefix}/typo3-v14-strategy/`, { waitUntil: "domcontentloaded" });
     expect(response.status()).toBe(200);
     const main = page.getByRole("main");
+    const intro = main.getByRole("note").filter({ hasText: "Elad Gil" });
+    await expect(intro.locator('a[href="https://x.com/eladgil/status/2133665154470683001"]')).toBeVisible();
+    await expect(intro.getByRole("link", { name: "Elad Gil" })).toHaveAttribute("href", "https://blog.eladgil.com/p/ai-10x-in-2027");
     const rules = main.locator(".feature-numbered");
     await main.locator('.hero-stats a[href$="#top-10"]').click();
     await expect(page).toHaveURL(`${prefix}/typo3-v14-strategy/#top-10`);
     await expect(rules.getByRole("heading", { name: heading, exact: true })).toBeInViewport();
     await expect(rules.locator("ol > li h3")).toHaveCount(10);
     const points = rules.locator("ol > li");
-    await expect(points.first().locator("h3")).toHaveText(elementEditing[language]);
+    await expect(points.first().locator("h3")).toHaveText(contextualChat[language]);
     const agentAccess = points.nth(1);
     await expect(agentAccess.locator("h3")).toContainText("Do it for the agents.");
     await expect(agentAccess.getByRole("link")).toHaveAttribute("href", "https://www.linkedin.com/pulse/apis-guillermo-rauch-aeupf");
@@ -35,7 +38,7 @@ for (const [language, heading] of Object.entries(headings)) {
     await expect(rules.locator("ol > li p")).toHaveCount(10);
     await expect(rules.locator("ol > li a")).toHaveCount(10);
     const examples = rules.locator('a[href^="#"]');
-    await expect(examples).toHaveCount(7);
+    await expect(examples).toHaveCount(6);
     for (const id of await examples.evaluateAll(links => links.map(link => link.hash))) {
       await expect(main.locator(id)).toHaveCount(1);
     }
@@ -51,12 +54,14 @@ for (const [language, heading] of Object.entries(headings)) {
     );
     expect(sections).toEqual(["OL", "TABLE", "VIDEO"]);
 
-    // Re-seeding just this page must still find the callback form under Resources.
-    const callbacks = main.locator('a[href*="/desiderio-powermail/callback"]');
+    // Re-seeding just this page must still find the callback form under Desiderio.
+    const callbacks = main.locator('a[href*="/desiderio/forms/callback"]');
     await expect(callbacks).toHaveCount(1);
     expect(await callbacks.first().getAttribute("href")).toMatch(new RegExp(`^${prefix}/`));
     await expect(main.locator('a[href*="/blog/ki-workshop"]')).toHaveCount(1);
-    await expect(main.locator('a[href*="/knowledge-base/"], a[href*="/wissensbasis/"]')).toHaveCount(3);
+    for (const id of [6778, 5532, 4020, 4159, 6877, 6173, 6650]) {
+      await expect(main.locator(`a[href$="/knowledge-base/${id}"], a[href$="/wissensbasis/${id}"]`)).toHaveCount(1);
+    }
 
     const cases = main.locator(".faq details");
     await expect(cases.locator('a[href^="https://www.reddit.com/r/"]')).toHaveCount(5);

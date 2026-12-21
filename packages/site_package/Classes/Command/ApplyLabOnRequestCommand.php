@@ -95,8 +95,8 @@ final class ApplyLabOnRequestCommand extends Command
             }
         }
 
-        // 4. /product closing CTA banner
-        $productUid = $this->findPageBySlug($treePids, '/product');
+        // 4. /desiderio closing CTA banner
+        $productUid = $this->findPageBySlug($treePids, '/desiderio');
         if ($productUid > 0) {
             $prodCtaUid = $this->findContent($productUid, 'desiderio_ctabanner');
             if ($prodCtaUid > 0) {

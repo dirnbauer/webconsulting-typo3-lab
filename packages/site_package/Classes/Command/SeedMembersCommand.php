@@ -25,7 +25,7 @@ use Webconsulting\SitePackage\Features\Members\SampleMembers;
  * The member area of the Desiderio site, after
  * `sitepackage:seed-developer-tools --feature=members` created its pages:
  *
- * - forty sample members in the folder /features/members/records,
+ * - forty sample members in the folder /desiderio/extensions/members/records,
  * - the registration and the profile form, connected to the folder and the
  *   group of the login area (desiderio:login:seed-pages).
  *
@@ -33,10 +33,10 @@ use Webconsulting\SitePackage\Features\Members\SampleMembers;
  * between installations. Only sample members are ever deleted, and only in
  * that folder. A second run changes nothing.
  */
-#[AsCommand(name: 'sitepackage:seed-members', description: 'Create the sample members and connect the member forms of /features/members.')]
+#[AsCommand(name: 'sitepackage:seed-members', description: 'Create the sample members and connect the member forms of /desiderio/extensions/members.')]
 final class SeedMembersCommand extends Command
 {
-    private const string FOLDER_SLUG = '/features/members/records';
+    private const string FOLDER_SLUG = '/desiderio/extensions/members/records';
     private const string USER_FOLDER_SLUG = '/website-users';
     private const string GROUP = 'Members';
     /** Marks the records of this command in fe_users.description. */
@@ -64,7 +64,7 @@ final class SeedMembersCommand extends Command
             return Command::FAILURE;
         }
         $folder = $this->uid('pages', ['slug' => self::FOLDER_SLUG, 'sys_language_uid' => 0]);
-        $terms = $this->uid('pages', ['slug' => '/features/members/terms', 'sys_language_uid' => 0]);
+        $terms = $this->uid('pages', ['slug' => '/desiderio/extensions/members/terms', 'sys_language_uid' => 0]);
         $users = $this->uid('pages', ['slug' => self::USER_FOLDER_SLUG, 'sys_language_uid' => 0]);
         $group = $users === null ? null : $this->uid('fe_groups', ['pid' => $users, 'title' => self::GROUP]);
         if ($folder === null || $terms === null) {

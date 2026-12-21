@@ -11,12 +11,12 @@ const pages = [
   },
   {
     name: "Powermail support",
-    path: "/desiderio-powermail/support/",
+    path: "/desiderio/forms/support/",
     modernHeading: true,
   },
   {
     name: "blog",
-    path: "/features/blog",
+    path: "/desiderio/extensions/blog",
     modernHeading: true,
     heroHeading: true,
     featureFilm: true,
