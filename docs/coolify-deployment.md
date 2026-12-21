@@ -40,10 +40,10 @@ on the server, preserving that update during future deployments.
 
 Since 2026-11-20, Powermail 14 and Powermail Conditions 14 come from in2code's
 Early Access Packagist for TYPO3 14 (`https://in2code.repo.packagist.com/webconsulting/`,
-repository `in2code` in `composer.json`, limited to `in2code/powermail` and
-`in2code/powermail_cond`; HTTP basic auth, user `token`). The behaviours our
-forks added are composer patches (`patches/README.md`). The forks' GitLab
-mirrors stay, so an image of an older commit can still be built.
+repository `in2code` in `composer.json`, restricted to Powermail, Conditions
+and Femanager, HTTP basic auth with user `token`). The lab uses the original
+archives. See [Composer integrations](composer-integrations.md) for the
+site-level changes and the first deployment after removing Composer Patches.
 
 The token (the bare token, never a JSON block) is in exactly two
 places (owner decision of 2026-11-21):
@@ -54,55 +54,20 @@ places (owner decision of 2026-11-21):
 | The developer's own machine | `~/.config/in2code/eap-packagist-token` (0600), outside every repository. `ddev lab-update` reads it; any other Composer command gets it as `COMPOSER_AUTH` for that one command (below). Not in an `auth.json`, not in `~/.ddev/homeadditions` |
 
 Composer installs Powermail Studio from GitHub at the commit in `composer.lock`.
-Publish the matching `0.1.0` tag before the first image build.
 
-**GitHub has no copy.** The repository is public and in2code's Early Access
-packages are licensed: a GitHub secret would be one more place the token can
-leak from (workflow logs, a changed workflow on a branch, the Composer cache
-that `actions/cache` shares between branches), for a check the image build makes
-anyway. The Quality job therefore runs `Build/Scripts/ci-drop-private-packages.php`
-before `composer install`. In the runner's throw-away checkout, it removes
-`in2code/powermail`, `in2code/powermail_cond` and `webconsulting/powermail-studio`
-from `composer.json`, drops their repositories and the in2code `extra.patches`
-entries, removes the three packages
-from `composer.lock` and recomputes its `content-hash` exactly as Composer does,
-and removes their blocks from `patches.lock.json` with the `_hash`
-cweagans/composer-patches computes. It refuses to run outside GitHub Actions
-(`CI=true` and `GITHUB_ACTIONS=true`) unless `--force` is given, it is
-docker-ignored so the image build never sees it, and it fails when another
-locked package requires one of the three or when `composer.json` lists a private
-`composer` repository it does not know. Nothing in the lab's own code needs
-Powermail for PHP lint, PHPStan, PHPUnit or the frontend build.
+**GitHub has no copy of the token.** The Quality job first runs
+`php Build/Scripts/check-patch-declarations.php` on the full manifest and lock.
+It rejects patch plugins, patch definitions and leftover patch files.
+`Build/Scripts/ci-drop-private-packages.php` then removes the three private
+packages, Powermail Studio and their repositories in the disposable runner
+checkout. It recomputes the lock content hash. It refuses to modify a developer
+checkout unless explicitly forced. The Docker build excludes this script
+and installs the full lock using its build secret.
 
-Before the drop, the Quality job runs `Build/Scripts/check-patch-declarations.php`,
-which needs no package code: every declared patch exists, is locked in
-`patches.lock.json` with its sha256 (and the file's `_hash` is the one
-cweagans/composer-patches computes), no patch file in `patches/` is undeclared,
-and every patch is a well-formed unified diff (relative paths inside the
-package, hunk line counts that match their headers).
-
-The full build checks installation of the three packages. For the Powermail
-checks that require in2code access, including whether the four Powermail
-patches still apply, `composer audit` and the Powermail unit and E2E tests,
-use the local check and the image build:
-
-- **Before each merge, locally:** `ddev check-powermail`
-  (`Build/Scripts/check-powermail.sh`; README, "Powermail: the local check
-  before each merge"). It verifies the installed packages against the lock,
-  reinstalls them from in2code with their patches, proves the patches are in
-  the running code, runs the Powermail unit and E2E tests and the audit, and
-  finally proves no file holds the token. The opt-in pre-push hook
-  (`Build/Scripts/install-hooks.sh`) reminds whoever pushes a change to
-  `composer.lock`, `patches/` or the Powermail templates without a passing run.
-- **On every deploy, in the image build (GitLab CI):** `composer install` applies the
-  patches; cweagans/composer-patches 2 throws "No available patcher was able
-  to apply patch …" on a patch that does not apply and Composer exits non-zero
-  (2.x ignores the 1.x option `composer-exit-on-patch-failure`, still set in
-  `composer.json`, and always aborts). The `RUN` step fails, Coolify keeps the
-  previous image, and the GitLab image job turns red with a message that
-  points to `ddev check-powermail`. Proven on 2026-11-21 with a broken patch
-  in a scratch copy of the lab: `composer reinstall` stopped with that message
-  and exit code 1.
+Run `ddev check-powermail` before merging a change to the Composer files,
+forms or integration code. It reinstalls the original in2code packages,
+checks the resolved versions, runs tests and audits, and scans for the token.
+The optional pre-push hook checks the fingerprint of the tested files.
 
 Any other Composer command that must reach in2code (a first `composer install`,
 `composer update` of other packages, the full local quality suite with its
@@ -561,27 +526,10 @@ current public 13.x fix. The nr-llm 0.41.3 / nr-vault 1.1.0 update preserves the
 schema, secret format and key material. Do not initialize or rotate the vault
 as part of deployment.
 
-Two local Composer patches repair the 1.1.0 diagnostic checks. The bounded
-audit verifier now reads the preceding stored row so that a healthy tail does
-not falsely fail on its first entry. It still checks the selected row's link,
-signature and epoch transition, and does not claim to verify excluded history.
-The inventory check distinguishes an absent current credential from an absent
-identifier whose latest successful lifecycle operation was deletion. The
-latter remains a visible investigation warning: the exact physical purge
-history is unproven, and epoch-1 signatures do not authenticate every field.
-
-The patches are locked by SHA256 in `patches.lock.json` and applied by the
-existing Composer Patches plugin during a fresh image build. They write no
-audit rows, secrets, keys, permissions or schema. Since nr-vault 1.10.0
-(2026-11-20) the bounded-audit fix is upstream and only the inventory-lifecycle
-patch remains; on 2026-12-04 it was rebased onto 1.13.0 unchanged (upstream did
-not touch `InventoryConsistencyCheck.php` between 1.10.0 and 1.13.0) and
-checked with `vendor/bin/typo3 vault:doctor`. The former companion regression
-patch `patches/tests/netresearch-nr-vault-diagnostics-tests.patch` documented
-the 1.1.0 state, no longer applied to 1.13.0 and was removed (2026-12-04).
-Remove the runtime
-patch only after an upstream release contains the same fix and a fresh install
-passes the check.
+The lab uses the original NR Vault inventory check. Its missing count includes
+identifiers that were deleted after creation. Review the audit history before
+drawing conclusions about a missing row. Removing the earlier diagnostic
+customization requires no change to credentials, audit rows or keys.
 
 Full audit-history verification requires an existing authorized reviewer with
 `audit.view`; the configured technical provisioner has no such grant. The

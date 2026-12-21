@@ -59,17 +59,13 @@ jobs:
           printf '%s\n' "$GITLAB_EXTENSIONS_READ_KEY" > ~/.ssh/id_ed25519
           chmod 600 ~/.ssh/id_ed25519
 
-      # The one check of the four Powermail patches GitHub can make without
-      # the in2code code: each declared patch exists, is locked with its sha256
-      # in patches.lock.json, and is a well-formed diff. It must run before the
-      # drop below removes their declarations.
-      - name: Check the patch declarations (including Powermail's)
+      - name: Require unmodified Composer dependencies
         run: php Build/Scripts/check-patch-declarations.php
 
-      # Powermail 14 and Powermail Conditions 14 come from in2code's Early
+      # Powermail 14, Powermail Conditions 14 and Femanager use in2code's Early
       # Access Packagist. Its token lives only in GitLab (build-only variable
       # IN2CODE_PACKAGIST_TOKEN) and on the developer's machine; GitHub has no
-      # copy. Powermail Studio depends on Powermail. Drop all three packages
+      # copy. Powermail Studio depends on Powermail. Drop all four packages
       # from this throw-away checkout.
       # The image build installs the full lock (docs/coolify-deployment.md).
       - name: Exclude the Powermail stack from public CI

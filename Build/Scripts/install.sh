@@ -19,8 +19,8 @@
 #
 #   export IN2CODE_PACKAGIST_TOKEN=...      # optional
 #
-# Without one, the installer removes Powermail before `composer install`.
-# Everything else works; the Powermail forms show as unavailable.
+# Without one, the installer omits Powermail, Conditions, Studio, Femanager
+# and their dependent site sets. Powermail forms show as unavailable.
 #
 # The token only ever reaches Composer through the environment of one
 # `docker exec`: it is not written to auth.json, the shell history or any file.
@@ -58,7 +58,7 @@ fi
 if [ -n "${IN2CODE_PACKAGIST_TOKEN:-}" ]; then
   echo "IN2CODE_PACKAGIST_TOKEN is set: installing with Powermail 14."
 else
-  echo "IN2CODE_PACKAGIST_TOKEN is not set: installing without Powermail (forms show as unavailable)."
+  echo "IN2CODE_PACKAGIST_TOKEN is not set: installing without Powermail, Conditions, Studio and Femanager."
 fi
 
 step "Cloning the repository into $target"

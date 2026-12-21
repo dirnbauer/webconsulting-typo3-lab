@@ -6,7 +6,7 @@ declare(strict_types=1);
  * The PHP half of Build/Scripts/check-powermail.sh (ddev check-powermail), the
  * local proof that the two licensed in2code packages (Powermail 14 and
  * Powermail Conditions 14 from in2code's Early Access Packagist) are installed
- * exactly as composer.lock says and carry the lab's patches. GitHub CI cannot
+ * exactly as composer.lock says. GitHub CI cannot
  * check this: it has no copy of the token (docs/coolify-deployment.md).
  *
  * Subcommands (all read-only, plain PHP 8.3+, no vendor/ needed):
@@ -14,11 +14,6 @@ declare(strict_types=1);
  *   installed    the installed version and dist/source reference of both
  *                packages equal composer.lock, they are real directories (not
  *                lab-link symlinks), and their lock URLs carry no credentials
- *   patches      every lab patch of both packages has the sha256
- *                patches.lock.json records, and the installed code contains
- *                all of them: a scratch copy of each package is un-patched
- *                with GNU patch in reverse order, without fuzz, the way the
- *                patches were applied
  *   jev-source   prints "<url> <commit>" of the locked webconsulting/webcon-jev
  *                source, for running its unit tests against this vendor/
  *   scan-token   reads ONE secret from stdin (never from an argument) and lists
@@ -100,96 +95,6 @@ final class PowermailCheck
         }
 
         return $root . '/vendor/' . $name;
-    }
-
-    /**
-     * @return list<array{package: string, url: string, sha256: ?string, depth: int}>
-     */
-    public static function lockedPatches(string $patchesLock): array
-    {
-        $lock = json_decode($patchesLock, true, 512, \JSON_THROW_ON_ERROR);
-        $patches = [];
-        foreach (self::PACKAGES as $name) {
-            foreach (self::listOf(is_array($lock) && is_array($lock['patches'] ?? null) ? ($lock['patches'][$name] ?? []) : []) as $entry) {
-                if (!is_string($entry['url'] ?? null)) {
-                    continue;
-                }
-                $patches[] = [
-                    'package' => $name,
-                    'url' => $entry['url'],
-                    'sha256' => is_string($entry['sha256'] ?? null) ? $entry['sha256'] : null,
-                    'depth' => is_int($entry['depth'] ?? null) ? $entry['depth'] : 1,
-                ];
-            }
-        }
-
-        return $patches;
-    }
-
-    /**
-     * Proves that every locked patch is contained in the installed package:
-     * a scratch copy is un-patched in reverse order (GNU patch -R, no fuzz).
-     *
-     * @return array{problems: list<string>, applied: list<string>}
-     */
-    public static function patchProblems(string $root, string $patchBinary = 'patch'): array
-    {
-        $problems = [];
-        $applied = [];
-        $patchesLock = self::read($root . '/patches.lock.json');
-        $installedJson = self::read($root . '/vendor/composer/installed.json');
-        if ($patchesLock === null || $installedJson === null) {
-            return ['problems' => ['patches.lock.json or vendor/composer/installed.json is missing.'], 'applied' => []];
-        }
-        $byPackage = [];
-        foreach (self::lockedPatches($patchesLock) as $patch) {
-            $byPackage[$patch['package']][] = $patch;
-        }
-        foreach (self::PACKAGES as $name) {
-            if (!isset($byPackage[$name])) {
-                continue;
-            }
-            $directory = self::installPath($root, $installedJson, $name);
-            if (!is_dir($directory)) {
-                $problems[] = sprintf('%s is not installed at %s.', $name, $directory);
-                continue;
-            }
-            if (is_link(rtrim($directory, '/'))) {
-                $problems[] = sprintf('%s is a symlink (lab-link?); the check needs the installed dist.', $directory);
-                continue;
-            }
-            $scratch = self::scratchCopy($directory);
-            $packageApplied = [];
-            try {
-                foreach (array_reverse($byPackage[$name]) as $patch) {
-                    $file = $root . '/' . $patch['url'];
-                    if (!is_file($file)) {
-                        $problems[] = sprintf('%s: %s does not exist.', $name, $patch['url']);
-                        continue;
-                    }
-                    $hash = hash_file('sha256', $file);
-                    if ($patch['sha256'] !== null && $hash !== $patch['sha256']) {
-                        $problems[] = sprintf('%s: %s has sha256 %s, patches.lock.json says %s; composer-patches refuses such a file.', $name, $patch['url'], (string)$hash, $patch['sha256']);
-                        continue;
-                    }
-                    [$exitCode, $output] = self::run([
-                        $patchBinary, '--reverse', '--forward', '--batch', '--silent', '--fuzz=0',
-                        '--no-backup-if-mismatch', '--reject-file=-', '-p' . $patch['depth'],
-                        '--directory=' . $scratch, '--input=' . $file,
-                    ]);
-                    if ($exitCode !== 0) {
-                        $problems[] = sprintf('%s: %s is NOT applied to the installed code (patch -R: %s).', $name, $patch['url'], trim($output) === '' ? 'exit ' . $exitCode : trim($output));
-                        continue;
-                    }
-                    $packageApplied[] = sprintf('%s: %s', $name, $patch['url']);
-                }
-            } finally {
-                self::remove($scratch);
-            }
-            array_push($applied, ...array_reverse($packageApplied));
-        }
-
-        return ['problems' => $problems, 'applied' => $applied];
     }
 
     /** @return array{url: string, reference: string}|null */
@@ -331,13 +236,6 @@ final class PowermailCheck
                     );
 
                     return self::report($problems, sprintf('%s are installed exactly as composer.lock says.', implode(' and ', self::PACKAGES)));
-                case 'patches':
-                    $result = self::patchProblems($root);
-                    foreach ($result['applied'] as $line) {
-                        fwrite(\STDOUT, '  applied  ' . $line . "\n");
-                    }
-
-                    return self::report($result['problems'], sprintf('All %d lab patches of %s are applied to the installed code.', count($result['applied']), implode(' and ', self::PACKAGES)));
                 case 'jev-source':
                     $source = self::jevSource((string)self::read($root . '/composer.lock'));
                     if ($source === null) {
@@ -380,7 +278,7 @@ final class PowermailCheck
 
     private static function usage(): int
     {
-        fwrite(\STDERR, "Usage: php Build/Scripts/check-powermail.php installed|patches|jev-source [--root=<dir>]\n"
+        fwrite(\STDERR, "Usage: php Build/Scripts/check-powermail.php installed|jev-source [--root=<dir>]\n"
             . "       php Build/Scripts/check-powermail.php scan-token [--root=<dir>] [--git-files] <path>… < secret\n");
 
         return 2;
@@ -417,24 +315,6 @@ final class PowermailCheck
         fclose($pipes[2]);
 
         return [proc_close($process), $output];
-    }
-
-    private static function scratchCopy(string $directory): string
-    {
-        $scratch = sys_get_temp_dir() . '/check-powermail-' . bin2hex(random_bytes(6));
-        [$exitCode, $output] = self::run(['cp', '-R', rtrim($directory, '/'), $scratch]);
-        if ($exitCode !== 0) {
-            throw new \RuntimeException(sprintf('Cannot copy %s to %s: %s', $directory, $scratch, $output), 1790300002);
-        }
-
-        return $scratch;
-    }
-
-    private static function remove(string $directory): void
-    {
-        if (str_starts_with($directory, sys_get_temp_dir() . '/check-powermail-')) {
-            self::run(['rm', '-rf', $directory]);
-        }
     }
 
     private static function normalize(string $path): string

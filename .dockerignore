@@ -6,7 +6,7 @@
 auth.json
 **/auth.json
 # The CI-only script that drops Powermail from GitHub's throw-away checkout
-# must never run in the image build: the image carries Powermail and its patches.
+# must never run in the image build: the image carries the full Powermail stack.
 Build/Scripts/ci-drop-private-packages.php
 .composer
 .abilities-demo-token

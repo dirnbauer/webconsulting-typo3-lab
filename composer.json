@@ -7,7 +7,6 @@
 	"prefer-stable": true,
 	"config": {
 		"allow-plugins": {
-			"cweagans/composer-patches": true,
 			"php-http/discovery": true,
 			"typo3/class-alias-loader": true,
 			"typo3/cms-composer-installers": true
@@ -190,7 +189,6 @@
 	"require": {
 		"php": "^8.5",
 		"apache-solr-for-typo3/solr": "^14.0.2",
-		"cweagans/composer-patches": "^2.0",
 		"derhansen/sf-event-mgt-contentelements": "^4.0",
 		"derhansen/sf_event_mgt": "^9.0.7",
 		"featdd/dpn-glossary": "^7.0.3",
@@ -258,7 +256,7 @@
 		"webconsulting/agentation": "^1.5.2",
 		"webconsulting/astryx-typo3": "^2.7.1",
 		"webconsulting/desiderio": "^4.45.9",
-		"webconsulting/docx-editor": "^2.5.4",
+		"webconsulting/docx-editor": "^2.5.6",
 		"webconsulting/image-workbench": "^0.3.6",
 		"webconsulting/innesto": "^2.3.5",
 		"webconsulting/powermail-studio": "^0.1.0",
@@ -274,7 +272,7 @@
 		"webconsulting/typo3-x402-paywall": "^1.4.3",
 		"webconsulting/visual-editor-enhancements": "^1.8.0",
 		"webconsulting/webcon-easy-workspace": "^1.12.0",
-		"webconsulting/webcon-jev": "^0.3.3",
+		"webconsulting/webcon-jev": "^0.3.5",
 		"webconsulting/webcon-jobapplications": "^0.1.0",
 		"webconsulting/webcon-newsletter": "^0.1.0-alpha5",
 		"webconsulting/webcon-secure-downloads": "^0.1.0",
@@ -286,34 +284,6 @@
 		"phpunit/phpunit": "^13.5.1",
 		"saschaegerer/phpstan-typo3": "^3.1",
 		"typo3/testing-framework": "^9.2"
-	},
-	"extra": {
-		"composer-exit-on-patch-failure": true,
-		"composer-patches": {
-			"ignore-dependency-patches": ["webconsulting/webcon-jev"]
-		},
-		"patches": {
-			"studiomitte/friendlycaptcha": {
-				"Guard absent forms and optional Powermail FlexForm settings": "patches/studiomitte-friendlycaptcha-powermail.patch"
-			},
-			"webconsulting/docx-editor": {
-				"Respect TYPO3 file mounts and the boolean FAL permission result for editors": "patches/webconsulting-docx-editor-file-permissions.patch"
-			},
-			"in2code/powermail": {
-				"Accept the default-language form of a translated plugin": "patches/in2code-powermail-translated-plugin-form.patch"
-			},
-			"in2code/powermail_cond": {
-				"Let extensions evaluate their own rule operators": "patches/in2code-powermail-cond-evaluate-rule-event.patch",
-				"Provide the Powermail Conditions site set and the prerender flag": "patches/in2code-powermail-cond-site-set-prerender.patch",
-				"Wait for the condition endpoint and announce processed responses": "patches/in2code-powermail-cond-frontend-wait-and-processed-event.patch"
-			},
-			"netresearch/nr-vault": {
-				"Distinguish missing current credentials from historical deleted inventory": "patches/netresearch-nr-vault-inventory-lifecycle.patch"
-			},
-			"t3g/blog": {
-				"Modernize blog backend, plugin, and record icons for TYPO3 v14": "patches/t3g-blog-typo3-v14-icons.patch"
-			}
-		}
 	},
 	"scripts": {
 		"lab-relink": "sh -c 'test -s .lab-links || exit 0; bash Build/Scripts/lab-link.sh --relink || echo \"lab-relink failed: run Build/Scripts/lab-link.sh --relink\"'",

@@ -9,7 +9,7 @@ use Webconsulting\Lab\Build\PowermailCheck;
 
 /**
  * The logic of `ddev check-powermail` (Build/Scripts/check-powermail.php):
- * installed vs. locked Powermail, the reverse application of the lab patches,
+ * installed vs. locked Powermail
  * and the scan that proves the in2code token stayed out of every file.
  */
 final class PowermailCheckTest extends TestCase
@@ -130,51 +130,6 @@ final class PowermailCheckTest extends TestCase
 
         self::assertSame(['url' => 'https://github.com/dirnbauer/typo3-webcon-jev.git', 'reference' => '0d220f0'], PowermailCheck::jevSource($lock));
         self::assertNull(PowermailCheck::jevSource(self::lock()));
-    }
-
-    /**
-     * A tiny package with two patches that touch the same file: applied in
-     * order they pass, a missing one is reported, and a patch whose content
-     * differs from the lock's sha256 is reported before it is tried.
-     */
-    public function testPatchesAreProvenByReverseApplication(): void
-    {
-        if (!is_executable('/usr/bin/patch') && trim((string)shell_exec('command -v patch')) === '') {
-            self::markTestSkipped('GNU patch is not installed.');
-        }
-        $package = $this->root . '/vendor/in2code/powermail';
-        mkdir($package . '/Classes', 0o777, true);
-        mkdir($this->root . '/vendor/composer', 0o777, true);
-        mkdir($this->root . '/patches');
-        file_put_contents($this->root . '/vendor/composer/installed.json', (string)json_encode(['packages' => [['name' => 'in2code/powermail', 'install-path' => '../in2code/powermail']]]));
-
-        $first = "--- a/Classes/A.php\n+++ b/Classes/A.php\n@@ -1,3 +1,3 @@\n one\n-two\n+TWO\n three\n";
-        $second = "--- a/Classes/A.php\n+++ b/Classes/A.php\n@@ -1,3 +1,3 @@\n one\n TWO\n-three\n+THREE\n";
-        file_put_contents($this->root . '/patches/first.patch', $first);
-        file_put_contents($this->root . '/patches/second.patch', $second);
-        $lock = static fn(string $secondHash): string => (string)json_encode(['patches' => ['in2code/powermail' => [
-            ['package' => 'in2code/powermail', 'url' => 'patches/first.patch', 'sha256' => hash('sha256', $first), 'depth' => 1],
-            ['package' => 'in2code/powermail', 'url' => 'patches/second.patch', 'sha256' => $secondHash, 'depth' => 1],
-        ]]]);
-        file_put_contents($this->root . '/patches.lock.json', $lock(hash('sha256', $second)));
-
-        // Both applied: the second patch only applies on top of the first.
-        file_put_contents($package . '/Classes/A.php', "one\nTWO\nTHREE\n");
-        $result = PowermailCheck::patchProblems($this->root);
-        self::assertSame([], $result['problems']);
-        self::assertSame(['in2code/powermail: patches/first.patch', 'in2code/powermail: patches/second.patch'], $result['applied']);
-        self::assertSame("one\nTWO\nTHREE\n", file_get_contents($package . '/Classes/A.php'), 'The installed file stays untouched.');
-
-        // The second one is missing.
-        file_put_contents($package . '/Classes/A.php', "one\nTWO\nthree\n");
-        $result = PowermailCheck::patchProblems($this->root);
-        self::assertCount(1, $result['problems']);
-        self::assertStringContainsString('patches/second.patch is NOT applied', $result['problems'][0]);
-
-        // The patch file differs from what patches.lock.json recorded.
-        file_put_contents($this->root . '/patches.lock.json', $lock(str_repeat('0', 64)));
-        $result = PowermailCheck::patchProblems($this->root);
-        self::assertStringContainsString('patches.lock.json says 000', implode("\n", $result['problems']));
     }
 
     public function testTheTokenScanFindsTheSecretAcrossChunkBordersAndSkipsSymlinks(): void

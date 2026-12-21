@@ -9,7 +9,7 @@
 #   Build/Scripts/install-hooks.sh --status   show what is installed
 #
 # Hooks:
-#   pre-push  stops a push that changes composer.lock, patches/ or the lab's
+#   pre-push  stops a push that changes composer.lock or the lab's
 #             Powermail files while `ddev check-powermail` has not passed for
 #             that content (git config lab.powermailCheck block|remind|off).
 #

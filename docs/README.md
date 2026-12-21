@@ -26,8 +26,4 @@ Package and app documentation:
 
 - [Local site package](../packages/site_package/README.md)
 - [Skills Inspector](https://github.com/dirnbauer/typo3-skillspector) (own repository since 2026-09-23)
-- [Composer patches](../patches/README.md)
-
-The site-package README is its canonical manual. Retired patch experiments
-and superseded upgrade reports remain available in Git history; active patch
-requirements are documented in `patches/README.md`.
+- [Composer integrations and migration from local patches](composer-integrations.md)
