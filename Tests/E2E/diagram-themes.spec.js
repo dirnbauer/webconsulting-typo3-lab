@@ -83,6 +83,10 @@ for (const url of ["/ai/typewright-connector/", "/features/scorm/", "/resources/
       await expect(page.locator("[data-anx-diagram-open]").first()).toHaveAttribute("href", new RegExp("theme=" + mode));
       // A theme switch can replace the iframe document between reads.
       // Let the locator reacquire its root throughout the CSS assertion.
+      const canvas = frame.contentFrame().locator(".diagram-container").first();
+      await expect(canvas).toHaveCSS("background-image", "none");
+      await expect(canvas).toHaveCSS("background-color",
+        mode === "light" ? "rgb(255, 255, 255)" : "rgb(22, 29, 32)");
       await expect(frame.contentFrame().locator("html")).toHaveCSS(
         "--arrow-emphasis", mode === "light" ? "#145e74" : "#74d4ef"
       );
