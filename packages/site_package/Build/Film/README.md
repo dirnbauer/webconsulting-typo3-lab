@@ -7,6 +7,19 @@ narration timings are in `audio/<id>/narration.json`, the takes in `~/.cache/lab
 `capture-docx.mjs`. Review output goes to the review notes outside the public repository (see
 [Raw records and review notes](#raw-records-and-review-notes)).
 
+## Still images for film pages
+
+Keep the existing screenshot gallery when a page already has one. Otherwise, add the source page slug
+under `sitepackage_transcript` in `Resources/Private/Data/FilmScreenshots.json` and choose representative
+captures from the film. The viewer follows the transcript. The extensions index uses `menu_subpages`
+and the external talk uses `desiderio_featurevideo` because those pages have no Lab transcript.
+
+Store both `<id>.webp` and `<id>-small.webp` under `Resources/Public/Walkthroughs/`. Use the same ID when
+reusing an image. Add caption translations to `Resources/Private/Data/Walkthroughs.{de,hu,zh}.json`.
+Run `node --test Tests/JavaScript/FilmLibrary.test.mjs` to check the files and caption coverage.
+
+## Film designs
+
 There are two designs:
 
 | | old films | the design of 2026-12-05 |

@@ -10,6 +10,7 @@ use Symfony\Component\Console\Input\InputInterface;
 use Symfony\Component\Console\Input\InputOption;
 use Symfony\Component\Console\Output\OutputInterface;
 use Symfony\Component\Yaml\Yaml;
+use TYPO3\CMS\Core\Cache\CacheManager;
 use TYPO3\CMS\Core\Configuration\FlexForm\FlexFormTools;
 use TYPO3\CMS\Core\Core\Environment;
 use TYPO3\CMS\Core\Database\Connection;
@@ -41,6 +42,7 @@ final class ResearchCommand extends Command
         private readonly Sources $sources,
         private readonly SiteFinder $sites,
         private readonly FlexFormTools $flexForms,
+        private readonly CacheManager $cache,
     ) {
         parent::__construct();
     }
@@ -49,17 +51,26 @@ final class ResearchCommand extends Command
     {
         $this->addOption('refresh-related', null, InputOption::VALUE_NONE, 'Refresh local OpenAlex snapshots for MCP.');
         $this->addOption('seed', null, InputOption::VALUE_NONE, 'Install or complete the research demo.');
-        $this->addOption('allow-production', null, InputOption::VALUE_NONE, 'Allow seeding in Production.');
+        $this->addOption('move', null, InputOption::VALUE_NONE, 'Move the existing atlas under its guide and update redirects only.');
+        $this->addOption('allow-production', null, InputOption::VALUE_NONE, 'Allow seeding or moving in Production.');
     }
 
     protected function execute(InputInterface $input, OutputInterface $output): int
     {
-        if ($input->getOption('seed')) {
+        $moveOnly = (bool)$input->getOption('move');
+        if ($moveOnly || $input->getOption('seed')) {
             $context = Environment::getContext();
             if (!$context->isDevelopment() && !($context->isProduction() && $input->getOption('allow-production'))) {
-                throw new \RuntimeException('Seed in Development or explicitly pass --allow-production in Production.');
+                throw new \RuntimeException('Run in Development or explicitly pass --allow-production in Production.');
             }
-            $this->pool->getConnectionForTable('pages')->transactional($this->install(...));
+            $pid = $this->pool->getConnectionForTable('pages')->transactional(
+                fn(Connection $db): int => $this->install($db, $moveOnly),
+            );
+            $this->cache->flushCachesInGroup('pages');
+            if ($moveOnly) {
+                $output->writeln('PID ' . $pid . ' · ' . Catalog::SLUG);
+                return Command::SUCCESS;
+            }
         }
         if ($input->getOption('refresh-related')) {
             $status = Command::SUCCESS;
@@ -78,11 +89,27 @@ final class ResearchCommand extends Command
         return Command::SUCCESS;
     }
 
-    private function install(Connection $db): void
+    private function install(Connection $db, bool $moveOnly): int
     {
-        $this->createPortal($db);
-        $pid = $this->catalog->pid();
+        $guide = $this->catalog->guidePid();
+        $newGuide = !$guide;
+        if (!$moveOnly) {
+            $guide = $this->createGuide($db, $guide);
+        }
+        $pid = $this->movePortal($db, $guide);
+        if (!$pid) {
+            if ($moveOnly) {
+                throw new \RuntimeException('Missing Research Atlas page.');
+            }
+            $pid = $this->createPortal($db, $guide);
+        }
         $this->redirectFormerUrls($db);
+        if ($moveOnly) {
+            return $pid;
+        }
+        if ($newGuide) {
+            $this->createGuideHeader($db, $guide, $pid);
+        }
         // Earlier installations rendered the introduction directly in the template.
         $original = ['pid' => $pid, 'CType' => 'sitepackage_research', 'header' => 'Forschungsportal', 'deleted' => 0];
         foreach ($db->select(['uid', 'subheadline', 'sys_language_uid'], 'tt_content', $original)->fetchAllAssociative() as $element) {
@@ -113,8 +140,8 @@ final class ResearchCommand extends Command
                 $db->update(Catalog::ENTRY, $missing, ['uid' => $uid, 'pid' => $pid]);
             }
         }
-        $guide = $this->createGuide($db, $pid);
         $this->createSelection($db, $guide);
+        return $pid;
     }
 
     private function createSelection(Connection $db, int $guide): void
@@ -141,12 +168,8 @@ final class ResearchCommand extends Command
         ]);
     }
 
-    private function createGuide(Connection $db, int $portal): int
+    private function createGuide(Connection $db, int $pid): int
     {
-        $slug = '/features/forschungsdatenbank';
-        $pid = (int)$db->select(['uid'], 'pages', [
-            'pid' => 1068, 'slug' => $slug, 'sys_language_uid' => 0, 'deleted' => 0, 't3ver_wsid' => 0,
-        ])->fetchOne();
         if ($pid) {
             $db->update('pages', ['title' => 'Research Atlas in TYPO3'], ['uid' => $pid, 'title' => 'Research database']);
             $db->update('pages', ['title' => 'Forschungsatlas in TYPO3'], ['l10n_parent' => $pid, 'sys_language_uid' => 1, 'title' => 'Forschungsdatenbank']);
@@ -163,11 +186,16 @@ final class ResearchCommand extends Command
         if (!$db->count('*', 'pages', ['uid' => 1068, 'pid' => 505, 'deleted' => 0])) {
             throw new \RuntimeException('Missing Desiderio features page.');
         }
-        $page = ['pid' => 1068, 'title' => 'Research Atlas in TYPO3', 'slug' => $slug, 'doktype' => 1,
+        $page = ['pid' => 1068, 'title' => 'Research Atlas in TYPO3', 'slug' => Catalog::GUIDE_SLUG, 'doktype' => 1,
             'sorting' => 29000, 'tx_desiderio_h1_sronly' => 1, 'tstamp' => time(), 'crdate' => time()];
         $db->insert('pages', $page);
         $pid = (int)$db->lastInsertId();
         $db->insert('pages', ['title' => 'Forschungsatlas in TYPO3', 'sys_language_uid' => 1, 'l10n_parent' => $pid] + $page);
+        return $pid;
+    }
+
+    private function createGuideHeader(Connection $db, int $pid, int $portal): void
+    {
         $db->insert('tt_content', [
             'pid' => $pid, 'CType' => 'desiderio_headerpage', 'sys_language_uid' => 0,
             'header' => 'Research Atlas in TYPO3', 'eyebrow' => 'Website tools',
@@ -175,7 +203,6 @@ final class ResearchCommand extends Command
             'button_text' => 'Open the Research Atlas', 'button_link' => 't3://page?uid=' . $portal,
             'sorting' => 128, 'colPos' => 0, 'tstamp' => time(), 'crdate' => time(),
         ]);
-        return $pid;
     }
 
     private function redirectFormerUrls(Connection $db): void
@@ -183,14 +210,24 @@ final class ResearchCommand extends Command
         foreach ($this->sites->getSiteByIdentifier('desiderio')->getLanguages() as $language) {
             $base = $language->getBase();
             $prefix = rtrim($base->getPath(), '/');
-            $source = [
-                'source_host' => $base->getHost() ?: '*',
-                'source_path' => $prefix . self::OLD_SLUG,
-            ];
-            if (!$db->count('*', 'sys_redirect', $source + ['deleted' => 0])) {
-                // A page link adds a cHash to search queries, causing a second redirect.
+            // A page link adds a cHash to search queries, causing a second redirect.
+            $target = (string)$base->withPath($prefix . Catalog::SLUG . '/');
+            $previous = (string)$base->withPath($prefix . Catalog::PREVIOUS_SLUG . '/');
+            foreach ([self::OLD_SLUG, Catalog::PREVIOUS_SLUG] as $slug) {
+                $source = ['source_host' => $base->getHost() ?: '*', 'source_path' => $prefix . $slug, 'deleted' => 0];
+                $existing = $db->select(['target'], 'sys_redirect', $source)->fetchOne();
+                if ($existing === $target) {
+                    continue;
+                }
+                if ($slug === self::OLD_SLUG && $existing === $previous) {
+                    $db->update('sys_redirect', ['target' => $target, 'updatedon' => time()], $source + ['target' => $previous]);
+                    continue;
+                }
+                if ($existing !== false) {
+                    throw new \RuntimeException('Conflicting redirect for ' . $source['source_path']);
+                }
                 $db->insert('sys_redirect', $source + [
-                    'target' => (string)$base->withPath($prefix . Catalog::SLUG . '/'),
+                    'target' => $target,
                     'target_statuscode' => 301, 'keep_query_parameters' => 1,
                     'createdon' => time(), 'updatedon' => time(),
                 ]);
@@ -198,24 +235,32 @@ final class ResearchCommand extends Command
         }
     }
 
-    private function createPortal(Connection $db): void
+    private function movePortal(Connection $db, int $guide): int
     {
-        if ($this->catalog->pid()) {
-            return;
+        if (!$guide) {
+            throw new \RuntimeException('Missing Research Atlas guide.');
         }
-        $parent = $this->catalog->resourcesPid();
-        if (!$parent) {
-            throw new \RuntimeException('Missing Desiderio resources page.');
+        $pid = $this->catalog->pageId($guide, Catalog::SLUG);
+        foreach ([Catalog::PREVIOUS_SLUG, self::OLD_SLUG] as $slug) {
+            $existing = $this->catalog->resourcePid($slug);
+            if (!$existing) {
+                continue;
+            }
+            if ($pid) {
+                throw new \RuntimeException('Multiple Research Atlas pages found.');
+            }
+            // Localizations share the default-language parent. Preserve their UIDs and all records.
+            $move = ['pid' => $guide, 'slug' => Catalog::SLUG, 'tstamp' => time()];
+            $live = ['deleted' => 0, 't3ver_wsid' => 0];
+            $db->update('pages', $move, $live + ['uid' => $existing]);
+            $db->update('pages', $move, $live + ['l10n_parent' => $existing]);
+            $pid = $existing;
         }
-        // Rename the original atlas in place so record UIDs and curated links survive reseeding.
-        $legacy = ['pid' => $parent, 'slug' => self::OLD_SLUG, 'deleted' => 0, 't3ver_wsid' => 0];
-        $existing = (int)$db->select(['uid'], 'pages', $legacy + ['sys_language_uid' => 0])->fetchOne();
-        if ($existing) {
-            $rename = ['slug' => Catalog::SLUG, 'tstamp' => time()];
-            $db->update('pages', $rename, $legacy + ['uid' => $existing]);
-            $db->update('pages', $rename, $legacy + ['l10n_parent' => $existing]);
-            return;
-        }
+        return $pid;
+    }
+
+    private function createPortal(Connection $db, int $parent): int
+    {
         $page = ['pid' => $parent, 'title' => 'Research Atlas', 'slug' => Catalog::SLUG, 'doktype' => 1,
             'sorting' => 30000, 'tstamp' => time(), 'crdate' => time(), 'no_index' => 1];
         $db->insert('pages', $page);
@@ -263,5 +308,6 @@ final class ResearchCommand extends Command
                 },
             ]);
         }
+        return $pid;
     }
 }

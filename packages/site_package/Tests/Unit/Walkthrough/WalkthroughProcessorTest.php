@@ -15,16 +15,35 @@ final class WalkthroughProcessorTest extends TestCase
 {
     public function testTranslatedPageWithAnOlderSlugUsesTheSourceGallery(): void
     {
+        $result = $this->render('desiderio_gallery', '/features/docx-editor/');
+        self::assertSame('word-round-trip', $result['tour']['film']);
+        self::assertSame([], $this->render('sitepackage_transcript', '/features/docx-editor/'));
+    }
+
+    public function testScreenshotGalleryAppearsOnlyAfterItsConfiguredElement(): void
+    {
+        $slug = '/desiderio/extensions/events';
+        $result = $this->render('sitepackage_transcript', $slug);
+        self::assertTrue($result['tour']['screenshotsOnly']);
+        self::assertCount(3, $result['tour']['images']);
+        self::assertArrayNotHasKey('film', $result['tour']);
+        self::assertSame([], $this->render('desiderio_gallery', $slug));
+        self::assertSame([], $this->render('menu_subpages', $slug));
+    }
+
+    /** @return array<string, mixed> */
+    private function render(string $type, string $sourceSlug): array
+    {
         $page = new PageInformation();
         $page->setPageRecord([
-            'slug' => '/features/docx-editor-edit-word-files-inside-typo3',
-            '_TRANSLATION_SOURCE' => new Page(['uid' => 42, 'pid' => 1, 'slug' => '/features/docx-editor/']),
+            'slug' => '/older-translated-slug',
+            '_TRANSLATION_SOURCE' => new Page(['uid' => 42, 'pid' => 1, 'slug' => $sourceSlug]),
         ]);
         $renderer = $this->createStub(ContentObjectRenderer::class);
+        $renderer->data['CType'] = $type;
         $renderer->method('getRequest')->willReturn(
             (new ServerRequest())->withAttribute('frontend.page.information', $page),
         );
-        $result = (new WalkthroughProcessor())->process($renderer, [], [], []);
-        self::assertSame('word-round-trip', $result['tour']['film']);
+        return (new WalkthroughProcessor())->process($renderer, [], [], []);
     }
 }

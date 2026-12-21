@@ -1,8 +1,8 @@
 # Forschungsatlas im Desiderio-Lab
 
-Die deutsche Seite liegt unter [Labor und Ressourcen → Forschungsatlas](https://webconsulting-typo3-lab.ddev.site/de/resources/forschungsatlas/). Sie verwendet den Content Block `sitepackage_research`. Das Lab-Beispiel ist für Suchmaschinen auf `noindex` gesetzt.
+Die deutsche Seite liegt unter [TYPO3-Tools → Forschungsatlas in TYPO3 → Forschungsatlas](https://webconsulting-typo3-lab.ddev.site/de/features/forschungsdatenbank/forschungsatlas/). Sie verwendet den Content Block `sitepackage_research`. Das Lab-Beispiel ist für Suchmaschinen auf `noindex` gesetzt.
 
-Der Forschungsatlas und die Anleitung sind auf Deutsch, Englisch, Ungarisch und Chinesisch verfügbar. Der Seed benennt bestehende Atlas-Seiten um. Die früheren Adressen leiten mit HTTP 301 auf die jeweilige Sprachfassung weiter. Suchfilter und Detail-IDs bleiben erhalten. Die Oberfläche verwendet die TYPO3-Sprachdateien der Domain `site_package.research` mit ICU für Trefferzahlen und Seitenangaben.
+Der Forschungsatlas und die Anleitung sind auf Deutsch, Englisch, Ungarisch und Chinesisch verfügbar. Der Seed verschiebt die bestehende Atlas-Seite mit ihren Übersetzungen unter die Anleitung. Die früheren Adressen `/resources/forschungsatlas/` und `/resources/forschungsportal/` leiten mit HTTP 301 auf die jeweilige Sprachfassung weiter. Suchfilter und Detail-IDs bleiben erhalten. Die Oberfläche verwendet die TYPO3-Sprachdateien der Domain `site_package.research` mit ICU für Trefferzahlen und Seitenangaben.
 
 ## Redaktion
 
@@ -72,7 +72,7 @@ ddev typo3 extension:setup -e site_package
 ddev typo3 sitepackage:research --seed
 ddev typo3 sitepackage:films:seed --film=research
 guide=$(ddev mysql -N -e "SELECT uid FROM pages WHERE pid=1068 AND slug='/features/forschungsdatenbank' AND sys_language_uid=0 AND deleted=0")
-atlas=$(ddev mysql -N -e "SELECT uid FROM pages WHERE slug='/resources/forschungsatlas' AND sys_language_uid=0 AND deleted=0")
+atlas=$(ddev mysql -N -e "SELECT uid FROM pages WHERE slug='/features/forschungsdatenbank/forschungsatlas' AND sys_language_uid=0 AND deleted=0")
 ddev typo3 sitepackage:content:translate --site=505 --pages="$atlas,$guide" --fail-on-missing
 ddev typo3 cache:flush -g pages
 ddev typo3 sitepackage:research --refresh-related
@@ -80,7 +80,7 @@ ddev typo3 mcp:tool ability_research_search --param q=Wasser --plain
 npx playwright test Tests/E2E/research.spec.js
 ```
 
-In Production erfordert der Seed zusätzlich `--allow-production`. Die Ressourcenseite wird anhand des Pfads `/resources` unter der Desiderio-Startseite ermittelt. Er legt das Portal unter Ressourcen und die Anleitung unter Website-Tools an. Bei bestehendem Portal ergänzt er leere Texte der bekannten Beispiele und die ursprüngliche Einführung. Der Film-Seed synchronisiert Video und Transkript aus dem Filmverzeichnis. Die Übersetzung aktualisiert danach die lokalisierten Seiten und Dateiverweise. Änderungen über TYPO3 stoßen den Indexaufbau an. Nach einem vollständigen Core-Reset oder einem direkten Datenbankimport baut `ddev typo3 sitepackage:research` den Portalindex wieder auf.
+Für den Umzug einer bestehenden Installation genügt `ddev typo3 sitepackage:research --move`. Der Befehl erhält die Seiten-IDs, aktualisiert die Weiterleitungen und leert den Seitencache. Die Beiträge und der Solr-Index bleiben unverändert. In Production erfordern `--move` und `--seed` zusätzlich `--allow-production`. Der Seed legt bei Bedarf zuerst die Anleitung unter TYPO3-Tools und dann das Portal als Unterseite an. Bei bestehendem Portal ergänzt er leere Texte der bekannten Beispiele und die ursprüngliche Einführung. Der Film-Seed synchronisiert Video und Transkript aus dem Filmverzeichnis. Die Übersetzung aktualisiert danach die lokalisierten Seiten und Dateiverweise. Änderungen über TYPO3 stoßen den Indexaufbau an. Nach einem vollständigen Core-Reset oder einem direkten Datenbankimport baut `ddev typo3 sitepackage:research` den Portalindex wieder auf.
 
 Der internationale Vergleich zeigt bis zu drei verschiedene Einrichtungen anhand der ersten Autorenzuordnung aktueller Veröffentlichungen zum Thema des ersten Treffers. Die Abfrage umfasst die vergangenen zwölf Monate und schließt zurückgezogene Arbeiten aus. Sie ist eine Stichprobe. Der Browser sendet nur die Themen-ID an TYPO3. Die Suche wartet nicht auf OpenAlex. Für höhere Kontingente kann serverseitig `OPENALEX_API_KEY` gesetzt werden.
 

@@ -1,7 +1,9 @@
 import { expect, test } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
 
-const portal = "/de/resources/forschungsatlas/";
+const guide = "features/forschungsdatenbank/";
+const atlas = guide + "forschungsatlas/";
+const portal = "/de/" + atlas;
 
 test.beforeEach(async ({ page }) => {
   // Isolate automated runs from upstream availability, quota and changing titles.
@@ -219,7 +221,7 @@ test("Manual research selections keep editorial order and link to localised deta
     "Wie viel Brot braucht ein Dorf?",
   ];
   for (const prefix of ["de/", "", "hu/", "zh/"]) {
-    await page.goto("/" + prefix + "features/forschungsdatenbank/");
+    await page.goto("/" + prefix + guide);
     const list = page.locator("main .research-selection");
     const cards = list.locator("li[data-slot=card]");
     await expect(cards.locator("h3")).toHaveText(titles);
@@ -229,7 +231,7 @@ test("Manual research selections keep editorial order and link to localised deta
     await expect(links).toHaveCount(titles.length);
     for (const link of await links.all()) {
       const url = new URL(await link.getAttribute("href"), page.url());
-      expect(url.pathname).toBe("/" + prefix + "resources/forschungsatlas/");
+      expect(url.pathname).toBe("/" + prefix + atlas);
       expect(url.searchParams.get("r[id]")).toMatch(/^[1-9]\d*$/);
     }
     await links.first().press("Enter");
@@ -238,7 +240,7 @@ test("Manual research selections keep editorial order and link to localised deta
 });
 
 test("Website tools includes the captioned research walkthrough and transcript", async ({ page }) => {
-  await page.goto("/de/features/forschungsdatenbank/");
+  await page.goto("/de/" + guide);
   const main = page.locator("main");
   await expect(main.getByRole("heading", { level: 1 })).toHaveText("Forschungsatlas in TYPO3");
   await expect(main.getByRole("link", { name: /Forschungsatlas öffnen/ })).toHaveAttribute("href", portal);
@@ -289,13 +291,12 @@ test("Desiderio Solr suggestions, active filters, sort and page size", async ({ 
 
 test("Former atlas links retain their language, project and search term", async ({ request }) => {
   for (const prefix of ["de/", "", "hu/", "zh/"]) {
-    const oldPath = "/" + prefix + "resources/forschungsportal";
-    for (const slash of ["", "/"]) {
-      const response = await request.get(oldPath + slash + "?r%5Bid%5D=10&r%5Bq%5D=Schulhof", { maxRedirects: 0 });
+    for (const name of ["forschungsatlas", "forschungsatlas/", "forschungsportal", "forschungsportal/"]) {
+      const response = await request.get("/" + prefix + "resources/" + name + "?r%5Bid%5D=10&r%5Bq%5D=Schulhof", { maxRedirects: 0 });
       expect(response.status()).toBe(301);
       const url = new URL(response.headers().location, response.url());
       expect(url.origin).toBe(new URL(response.url()).origin);
-      expect(url.pathname).toBe("/" + prefix + "resources/forschungsatlas/");
+      expect(url.pathname).toBe("/" + prefix + atlas);
       expect(url.searchParams.has("cHash")).toBe(false);
       expect(url.searchParams.get("r[id]")).toBe("10");
       expect(url.searchParams.get("r[q]")).toBe("Schulhof");
@@ -310,7 +311,8 @@ test("Atlas topics and interface follow the site language while source texts kee
     ["hu/", "Kutatási atlasz", "Városi hőség", "300 találat"],
     ["zh/", "科研图谱", "城市高温", "300 条结果"],
   ]) {
-    await page.goto("/" + prefix + "resources/forschungsatlas/");
+    await page.goto("/" + prefix + atlas);
+    await expect(page.locator('[data-slot="breadcrumb"] a').last()).toHaveAttribute("href", "/" + prefix + guide);
     const panel = page.locator(".research");
     await expect(panel.locator(".research-kicker")).toHaveText(title);
     await expect(panel.locator("[data-slot=result-bar]")).toContainText(count);

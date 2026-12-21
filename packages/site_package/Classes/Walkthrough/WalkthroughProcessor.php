@@ -45,11 +45,28 @@ final class WalkthroughProcessor implements DataProcessorInterface
         // Match the source page without changing any public URLs.
         $record = $page->getPageRecord();
         $slug = rtrim((string)($record['_TRANSLATION_SOURCE']['slug'] ?? $record['slug'] ?? ''), '/');
-        $pages = json_decode((string)file_get_contents(__DIR__ . '/../../Resources/Private/Data/Walkthroughs.json'), true, flags: JSON_THROW_ON_ERROR);
-        if (is_array($pages) && isset($pages[$slug]) && is_array($pages[$slug])) {
+        $type = $cObj->data['CType'] ?? '';
+        $directory = __DIR__ . '/../../Resources/Private/Data/';
+        if ($type === 'desiderio_gallery') {
+            $pages = json_decode((string)file_get_contents($directory . 'Walkthroughs.json'), true, flags: JSON_THROW_ON_ERROR);
+            $tour = $pages[$slug] ?? null;
+        } else {
+            $pages = json_decode((string)file_get_contents($directory . 'FilmScreenshots.json'), true, flags: JSON_THROW_ON_ERROR);
+            $images = $pages[$type][$slug] ?? [];
+            if (!$images) {
+                return $processedData;
+            }
+            $tour = [
+                'screenshotsOnly' => true,
+                'title' => 'Screenshots',
+                'description' => 'Select a screenshot to enlarge it.',
+                'images' => $images,
+            ];
+        }
+        if (is_array($tour)) {
             $language = $cObj->getRequest()->getAttribute('language');
             $code = $language instanceof SiteLanguage ? $language->getLocale()->getLanguageCode() : 'en';
-            $processedData['tour'] = self::localise($pages[$slug], $code);
+            $processedData['tour'] = self::localise($tour, $code);
         }
         return $processedData;
     }

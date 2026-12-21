@@ -12,6 +12,28 @@ const json = file => JSON.parse(readFileSync(file, 'utf8'));
 const audio = join(library, '../../../../Build/Film/audio');
 const recordings = json(join(audio, 'recordings.json'));
 
+test('film screenshots have thumbnails, full-size images and translated captions', () => {
+    const data = join(library, '../../Data');
+    const pages = json(join(data, 'FilmScreenshots.json'));
+    const captions = new Set(['Screenshots', 'Select a screenshot to enlarge it.']);
+    for (const [slug, shots] of Object.values(pages).flatMap(Object.entries)) {
+        assert.ok(shots.length >= 2, slug);
+        assert.equal(new Set(shots.map(shot => shot.id)).size, shots.length, slug);
+        for (const { id, caption } of shots) {
+            assert.ok(caption.trim(), slug);
+            captions.add(caption);
+            for (const suffix of ['-small.webp', '.webp']) {
+                const file = join(library, '../../../Public/Walkthroughs', id + suffix);
+                assert.equal(readFileSync(file).toString('ascii', 8, 12), 'WEBP', file);
+            }
+        }
+    }
+    for (const language of ['de', 'hu', 'zh']) {
+        const strings = json(join(data, 'Walkthroughs.' + language + '.json'));
+        for (const caption of captions) assert.ok(strings[caption]?.trim(), language + ' ' + caption);
+    }
+});
+
 test('every narrated cut uses the homepage voice and the matching script', () => {
     const home = json(join(audio, 'remake/home/narration.json'));
     assert.match(home.voice, /^Kokoro /);
@@ -123,7 +145,7 @@ test('the homepage tour keeps its demo links in every translation', () => {
         'desiderio/extensions/addresses/search', 'desiderio/extensions/events/calendar',
         'desiderio/extensions/jobs/list', 'desiderio/extensions/glossary/terms',
         'desiderio/extensions/members/register', 'desiderio/extensions/login', 'desiderio/extensions/downloads',
-        'features/scorm', 'resources/forschungsatlas', 'features/newsletter',
+        'features/scorm', 'features/forschungsdatenbank/forschungsatlas', 'features/newsletter',
         'features', 'desiderio/extensions',
     ]);
     const normalize = text => text.replace(/{{page:[^}]+}}|t3:\/\/[^"]+/g, 't3://');

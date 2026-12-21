@@ -3,6 +3,26 @@ import { readFileSync } from 'node:fs';
 
 const tours = JSON.parse(readFileSync('packages/site_package/Resources/Private/Data/Walkthroughs.json', 'utf8'));
 
+for (const slug of ['addresses', 'events', 'glossary', 'jobs', 'members', 'downloads']) {
+  test('Film screenshots on the extension page for ' + slug, async ({ page }) => {
+    await page.goto('/desiderio/extensions/' + slug + '/');
+    await expect(page.locator('main video')).toHaveCount(1);
+    const gallery = page.locator('main [data-lab-tour]');
+    await expect(gallery).toHaveCount(1);
+    await expect(gallery.locator('[data-shot]')).toHaveCount(3);
+    await expect(gallery.locator('.lab-tour__try, video')).toHaveCount(0);
+    await gallery.locator('[data-shot]').first().click();
+    const dialog = gallery.getByRole('dialog');
+    await expect(dialog).toBeVisible();
+    await expect.poll(() => dialog.locator('img').evaluate(img => img.naturalWidth)).toBeGreaterThan(0);
+    await page.keyboard.press('ArrowRight');
+    await expect(dialog.locator('[data-current]')).toHaveText(await gallery.locator('[data-caption]').nth(1).innerText());
+    await page.keyboard.press('Escape');
+    await expect(gallery.locator('[data-shot]').first()).toBeFocused();
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth + 1)).toBeTruthy();
+  });
+}
+
 for (const [slug, tour] of Object.entries(tours)) {
   test('Product walkthrough ' + slug, async ({ page }) => {
     const errors = [];
@@ -60,6 +80,19 @@ for (const language of ['en', 'de', 'hu', 'zh']) {
     `packages/site_package/Resources/Private/Data/Walkthroughs.${language}.json`, 'utf8',
   ));
   const translate = value => language === 'en' ? value : translations[value];
+  test(language + ' screenshots and summaries on the extensions overview', async ({ page }) => {
+    const slug = '/desiderio/extensions';
+    const prefix = language === 'en' ? '' : '/' + language;
+    await page.goto(prefix + slug + '/');
+    const gallery = page.locator('main [data-lab-tour]');
+    await expect(gallery).toHaveAttribute('lang', language);
+    await expect(gallery.getByRole('heading', { level: 2 })).toHaveText(translate('Screenshots'));
+    const shots = JSON.parse(readFileSync('packages/site_package/Resources/Private/Data/FilmScreenshots.json', 'utf8'));
+    await expect(gallery.locator('[data-caption]')).toHaveText(shots.menu_subpages[slug].map(shot => translate(shot.caption)));
+    await expect(gallery.locator('[data-shot]')).toHaveCount(11);
+    await expect(page.locator('main .ce-fsc-menu__text').filter({ hasText: /\S/ })).toHaveCount(11);
+  });
+
   for (const [slug, tour] of Object.entries(tours)) {
     test(`${language} walkthrough and caption language on ${slug}`, async ({ page }) => {
       const prefix = language === 'en' ? '' : '/' + language;
