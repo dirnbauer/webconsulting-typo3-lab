@@ -21,6 +21,11 @@ use Webconsulting\SitePackage\Research\Sources;
 final class ResearchCommand extends Command
 {
     private const INTRO = [
+        'header' => 'Research that turns questions into better decisions.',
+        'subheadline' => 'Where does a schoolyard need shade? How can we keep water clean? We take measurements, check the results and show what works in everyday life.',
+    ];
+
+    private const INTRO_DE = [
         'header' => 'Wir forschen, damit aus Fragen gute Entscheidungen werden.',
         'subheadline' => 'Wo braucht ein Schulhof Schatten? Wie bleibt unser Wasser sauber? Wir messen vor Ort, prüfen unsere Ergebnisse und zeigen, was sich im Alltag bewährt.',
     ];
@@ -73,11 +78,19 @@ final class ResearchCommand extends Command
         $pid = $this->catalog->pid();
         // Earlier installations rendered the introduction directly in the template.
         $original = ['pid' => $pid, 'CType' => 'sitepackage_research', 'header' => 'Forschungsportal', 'deleted' => 0];
-        foreach ($db->select(['uid', 'subheadline'], 'tt_content', $original)->fetchAllAssociative() as $element) {
+        foreach ($db->select(['uid', 'subheadline', 'sys_language_uid'], 'tt_content', $original)->fetchAllAssociative() as $element) {
             if (trim((string)$element['subheadline']) === '') {
-                $db->update('tt_content', self::INTRO, ['uid' => $element['uid']]);
+                $db->update('tt_content', $element['sys_language_uid'] ? self::INTRO_DE : self::INTRO, ['uid' => $element['uid']]);
             }
         }
+        $db->update('pages', ['title' => 'Research Atlas'], ['uid' => $pid, 'title' => 'Forschungsportal']);
+        $db->update('pages', ['title' => 'Forschungsatlas'], ['l10n_parent' => $pid, 'sys_language_uid' => 1, 'title' => 'Forschungsportal']);
+        $db->update('tt_content', self::INTRO, [
+            'pid' => $pid, 'CType' => 'sitepackage_research', 'sys_language_uid' => 0, 'deleted' => 0,
+        ] + self::INTRO_DE);
+        $db->update(Catalog::ENTRY, ['text_language' => 'de'], ['pid' => $pid, 'text_language' => '']);
+        $db->update(Catalog::TOPIC, ['title_language' => 'de'], ['pid' => $pid, 'title_language' => '']);
+        $db->update(Catalog::INSTITUTION, ['title_language' => 'en'], ['pid' => $pid, 'title' => 'University of Vienna', 'title_language' => '']);
         $path = dirname(__DIR__, 2) . '/Resources/Private/Data/Research/';
         $stories = json_decode((string)file_get_contents($path . 'stories.json'), true, flags: JSON_THROW_ON_ERROR);
         $leads = json_decode((string)file_get_contents($path . 'leads.json'), true, flags: JSON_THROW_ON_ERROR);
@@ -99,22 +112,35 @@ final class ResearchCommand extends Command
     private function createGuide(Connection $db, int $portal): void
     {
         $slug = '/features/forschungsdatenbank';
-        if ($db->count('*', 'pages', ['pid' => 1068, 'slug' => $slug, 'deleted' => 0])) {
+        $pid = (int)$db->select(['uid'], 'pages', [
+            'pid' => 1068, 'slug' => $slug, 'sys_language_uid' => 0, 'deleted' => 0, 't3ver_wsid' => 0,
+        ])->fetchOne();
+        if ($pid) {
+            $db->update('pages', ['title' => 'Research Atlas in TYPO3'], ['uid' => $pid, 'title' => 'Research database']);
+            $db->update('pages', ['title' => 'Forschungsatlas in TYPO3'], ['l10n_parent' => $pid, 'sys_language_uid' => 1, 'title' => 'Forschungsdatenbank']);
+            $hero = ['pid' => $pid, 'CType' => 'desiderio_headerpage', 'sys_language_uid' => 0, 'deleted' => 0];
+            $db->update('tt_content', ['header' => 'Research Atlas in TYPO3'], $hero + ['header' => 'Research database']);
+            $db->update('tt_content', ['button_text' => 'Open the Research Atlas'], $hero + ['button_text' => 'Open the research portal']);
+            $db->update('tt_content', [
+                'subheadline' => 'How does a research project get into the Research Atlas? Find an institution, select its research topics and add your own introduction to the source record.',
+            ], $hero + [
+                'subheadline' => 'How does a research project get into the portal? Find an institution, select its research topics and add your own introduction to the source record.',
+            ]);
             return;
         }
         if (!$db->count('*', 'pages', ['uid' => 1068, 'pid' => 505, 'deleted' => 0])) {
             throw new \RuntimeException('Missing Desiderio features page.');
         }
-        $page = ['pid' => 1068, 'title' => 'Research database', 'slug' => $slug, 'doktype' => 1,
+        $page = ['pid' => 1068, 'title' => 'Research Atlas in TYPO3', 'slug' => $slug, 'doktype' => 1,
             'sorting' => 29000, 'tx_desiderio_h1_sronly' => 1, 'tstamp' => time(), 'crdate' => time()];
         $db->insert('pages', $page);
         $pid = (int)$db->lastInsertId();
-        $db->insert('pages', ['title' => 'Forschungsdatenbank', 'sys_language_uid' => 1, 'l10n_parent' => $pid] + $page);
+        $db->insert('pages', ['title' => 'Forschungsatlas in TYPO3', 'sys_language_uid' => 1, 'l10n_parent' => $pid] + $page);
         $db->insert('tt_content', [
             'pid' => $pid, 'CType' => 'desiderio_headerpage', 'sys_language_uid' => 0,
-            'header' => 'Research database', 'eyebrow' => 'Website tools',
-            'subheadline' => 'How does a research project get into the portal? Find an institution, select its research topics and add your own introduction to the source record.',
-            'button_text' => 'Open the research portal', 'button_link' => 't3://page?uid=' . $portal,
+            'header' => 'Research Atlas in TYPO3', 'eyebrow' => 'Website tools',
+            'subheadline' => 'How does a research project get into the Research Atlas? Find an institution, select its research topics and add your own introduction to the source record.',
+            'button_text' => 'Open the Research Atlas', 'button_link' => 't3://page?uid=' . $portal,
             'sorting' => 128, 'colPos' => 0, 'tstamp' => time(), 'crdate' => time(),
         ]);
     }
@@ -128,15 +154,15 @@ final class ResearchCommand extends Command
         if (!$parent) {
             throw new \RuntimeException('Missing Desiderio resources page.');
         }
-        $page = ['pid' => $parent, 'title' => 'Forschungsportal', 'slug' => Catalog::SLUG, 'doktype' => 1,
+        $page = ['pid' => $parent, 'title' => 'Research Atlas', 'slug' => Catalog::SLUG, 'doktype' => 1,
             'sorting' => 30000, 'tstamp' => time(), 'crdate' => time(), 'no_index' => 1];
         $db->insert('pages', $page);
         $pid = (int)$db->lastInsertId();
-        $db->insert('pages', $page + ['sys_language_uid' => 1, 'l10n_parent' => $pid]);
+        $db->insert('pages', ['title' => 'Forschungsatlas', 'sys_language_uid' => 1, 'l10n_parent' => $pid] + $page);
         $content = ['pid' => $pid, 'CType' => 'sitepackage_research',
             'tstamp' => time(), 'crdate' => time(), 'colPos' => 0] + self::INTRO;
         $db->insert('tt_content', $content);
-        $db->insert('tt_content', $content + ['sys_language_uid' => 1, 'l18n_parent' => (int)$db->lastInsertId()]);
+        $db->insert('tt_content', self::INTRO_DE + $content + ['sys_language_uid' => 1, 'l18n_parent' => (int)$db->lastInsertId()]);
         $path = dirname(__DIR__, 2) . '/Resources/Private/Data/Research/';
         $topics = [];
         $features = [
@@ -147,7 +173,7 @@ final class ResearchCommand extends Command
         foreach (Yaml::parseFile($path . 'examples.yaml') as $n => $topic) {
             $examples = $topic['examples'];
             unset($topic['examples']);
-            $db->insert(Catalog::TOPIC, ['pid' => $pid] + $topic);
+            $db->insert(Catalog::TOPIC, ['pid' => $pid, 'title_language' => 'de'] + $topic);
             $topics[$n] = (int)$db->lastInsertId();
             foreach ($examples as $i => $title) {
                 $db->insert(Catalog::ENTRY, [

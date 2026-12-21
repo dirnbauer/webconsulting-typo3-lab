@@ -51,7 +51,7 @@ export const topics = {
     events: ['Website tools', 'calendar-days', 'Events and registration'],
     glossary: ['Website tools', 'book-a', 'Glossary'],
     jobs: ['Website tools', 'briefcase-business', 'Jobs and applications'],
-    research: ['Website tools', 'microscope', 'Research database'],
+    research: ['Website tools', 'microscope', 'Research Atlas'],
     newsletter: ['Website tools', 'mail', 'Newsletter'],
     members: ['Website tools', 'users-round', 'Member area'],
     news: ['Publishing', 'newspaper'],

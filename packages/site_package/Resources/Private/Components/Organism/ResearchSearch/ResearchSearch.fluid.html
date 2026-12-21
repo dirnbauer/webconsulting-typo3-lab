@@ -1,0 +1,30 @@
+<html xmlns:d="http://typo3.org/ns/Webconsulting/Desiderio/Components/ComponentCollection"
+      xmlns:list="http://typo3.org/ns/Webconsulting/SitePackage/Components/ComponentCollection"
+      data-namespace-typo3-fluid="true">
+<f:argument name="s" type="array"/>
+<form id="treffer" tabindex="-1" method="get" action="#treffer" role="search" aria-label="{f:translate(key: 'site_package.research:title')}"
+      class="tx_solr d-solr-create" data-shadcn-pattern="create-shell"
+      data-suggest="{s.suggest}" data-suggest-param="r[q]" data-suggest-results="documents"
+      data-suggest-header="{f:translate(key: 'site_package.research:suggest')}" data-suggest-allow-empty="true">
+    <input type="hidden" name="r[view]" value="all"/>
+    <input type="hidden" name="r[size]" value="{s.size}"/>
+    <input type="hidden" name="r[sort]" value="{s.sort}"/>
+    <div class="d-solr-create__grid">
+        <list:organism.researchFilters s="{s}"/>
+        <div class="d-solr-create__main">
+            <div class="d-solr-search" data-shadcn-pattern="search-results">
+                <d:molecule.card class="tx-solr-search-form d-solr-command" attributes="{data-shadcn-pattern:'command-palette'}">
+                    <div class="d-solr-command__bar">
+                        <span class="d-solr-command__icon" aria-hidden="true"><d:atom.icon name="search" size="sm"/></span>
+                        <f:variable name="queryLabel" value="{f:translate(key: 'site_package.research:query')}"/>
+                        <d:atom.input type="search" name="r[q]" id="suche" value="{s.q}" placeholder="{f:translate(key: 'site_package.research:placeholder')}"
+                            class="tx-solr-q js-solr-q d-solr-command__input" attributes="{maxlength:120, aria-label: queryLabel, data-d-solr-suggest:''}"/>
+                        <d:atom.button type="submit" class="tx-solr-submit d-solr-command__submit">{f:translate(key: 'site_package.research:search')}</d:atom.button>
+                    </div>
+                </d:molecule.card>
+                <list:organism.researchResults s="{s}"/>
+            </div>
+        </div>
+    </div>
+</form>
+</html>

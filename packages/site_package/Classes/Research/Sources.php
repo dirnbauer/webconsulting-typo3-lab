@@ -10,12 +10,12 @@ use TYPO3\CMS\Core\Http\RequestFactory;
 final readonly class Sources
 {
     public const PROVIDERS = [
-        'openalex' => 'OpenAlex · Forschungsthemen',
-        'wikidata' => 'Wikidata · Begriffe',
-        'ror' => 'ROR · Forschungseinrichtungen',
-        'crossref' => 'Crossref · Publikationen',
-        'grants' => 'Crossref · Forschungsprojekte',
-        'datacite' => 'DataCite · Texte',
+        'openalex' => ['OpenAlex', 'researchTopics'],
+        'wikidata' => ['Wikidata', 'terms'],
+        'ror' => ['ROR', 'institutions'],
+        'crossref' => ['Crossref', 'kind.paper'],
+        'grants' => ['Crossref', 'kind.project'],
+        'datacite' => ['DataCite', 'texts'],
     ];
 
     public function __construct(private RequestFactory $http, private Registry $registry) {}
@@ -65,7 +65,7 @@ final readonly class Sources
                     $topics = $data['results'];
                 }
                 foreach ($topics as $item) {
-                    $rows[] = ['title' => $item['display_name'], 'origin' => $item['id'], 'keywords' => $item['display_name']];
+                    $rows[] = ['title' => $item['display_name'], 'title_language' => 'en', 'origin' => $item['id'], 'keywords' => $item['display_name']];
                 }
                 break;
             case 'wikidata':
@@ -73,7 +73,7 @@ final readonly class Sources
                     'action' => 'wbsearchentities', 'language' => 'de', 'uselang' => 'de', 'format' => 'json', 'search' => $query,
                 ]);
                 foreach ($data['search'] as $item) {
-                    $rows[] = ['title' => $item['label'], 'origin' => 'https://www.wikidata.org/wiki/' . $item['id'], 'keywords' => $item['label']];
+                    $rows[] = ['title' => $item['label'], 'title_language' => self::language($item['match']['language'] ?? 'de'), 'origin' => 'https://www.wikidata.org/wiki/' . $item['id'], 'keywords' => $item['label']];
                 }
                 break;
             case 'ror':
@@ -81,7 +81,7 @@ final readonly class Sources
                 foreach ($data['items'] as $item) {
                     foreach ($item['names'] as $name) {
                         if (in_array('ror_display', $name['types'], true)) {
-                            $rows[] = ['title' => $name['value'], 'origin' => $item['id']];
+                            $rows[] = ['title' => $name['value'], 'title_language' => self::language($name['lang'] ?? ''), 'origin' => $item['id']];
                         }
                     }
                 }
@@ -97,7 +97,10 @@ final readonly class Sources
                     if (count($date) !== 3) {
                         continue;
                     }
+                    $titles = $grant ? ($item['project'][0]['project-title'] ?? []) : [];
                     $rows[] = [
+                        'title_language' => self::language($titles[0]['language'] ?? $item['language'] ?? ''),
+                        'source_titles' => self::translations(array_slice($titles, 1)),
                         'title' => $grant ? ($item['project'][0]['project-title'][0]['title'] ?? '') : ($item['title'][0] ?? ''),
                         'kind' => $grant ? 'project' : 'paper', 'origin' => 'https://doi.org/' . $item['DOI'],
                         'publication_date' => sprintf('%04d-%02d-%02d', ...$date),
@@ -115,6 +118,8 @@ final readonly class Sources
                         continue;
                     }
                     $rows[] = ['title' => $attr['titles'][0]['title'] ?? '', 'kind' => 'paper',
+                        'title_language' => self::language($attr['titles'][0]['lang'] ?? $attr['language'] ?? ''),
+                        'source_titles' => self::translations(array_filter($attr['titles'] ?? [], static fn(array $t): bool => ($t['titleType'] ?? '') === 'TranslatedTitle')),
                         'origin' => 'https://doi.org/' . $item['id'], 'publication_date' => $date];
                 }
                 break;
@@ -129,6 +134,27 @@ final readonly class Sources
             }
         }
         return array_slice($results, 0, 12);
+    }
+
+    public static function language(string $code): string
+    {
+        $parts = explode('-', str_replace('_', '-', trim($code)));
+        $code = strtolower($parts[0]) . (isset($parts[1]) ? '-' . strtoupper($parts[1]) : '');
+        return count($parts) <= 2 && preg_match('/^[a-z]{2,3}(-[A-Z]{2})?$/D', $code) ? $code : 'und';
+    }
+
+    /** @param array<int, array<string, mixed>> $titles */
+    private static function translations(array $titles): string
+    {
+        $translations = [];
+        foreach ($titles as $title) {
+            $lang = self::language($title['lang'] ?? $title['language'] ?? '');
+            $text = trim(html_entity_decode(strip_tags($title['title'] ?? '')));
+            if ($lang !== 'und' && $text !== '') {
+                $translations[$lang] = $text;
+            }
+        }
+        return json_encode($translations, JSON_THROW_ON_ERROR);
     }
 
     private static function validLink(string $url): bool
@@ -188,7 +214,7 @@ final readonly class Sources
             }
             $items[$institution] = [
                 'title' => strip_tags($work['title']), 'url' => $url, 'date' => $work['publication_date'],
-                'institution' => $institution, 'language' => $work['language'] ?? 'und',
+                'institution' => $institution, 'language' => self::language($work['language'] ?? ''),
             ];
             if (count($items) === 3) {
                 break;

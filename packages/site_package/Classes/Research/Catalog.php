@@ -12,7 +12,7 @@ final readonly class Catalog
     public const TOPIC = self::ENTRY . 'topic';
     public const INSTITUTION = self::ENTRY . 'institution';
     public const SLUG = '/resources/forschungsportal';
-    public const TYPES = ['project' => 'Forschungsprojekte', 'paper' => 'Publikationen'];
+    public const TYPES = ['project' => 'briefcase', 'paper' => 'book-open'];
 
     public function __construct(private ConnectionPool $pool) {}
 

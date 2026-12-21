@@ -1,15 +1,15 @@
 name: site-package/research
 typeName: sitepackage_research
-title: Forschungsportal
-description: Redaktionelle Auswahl und facettierte Solr-Suche
+title: LLL:EXT:site_package/Resources/Private/Language/research.xlf:title
+description: LLL:EXT:site_package/Resources/Private/Language/research.xlf:block
 group: data
 prefixFields: false
 fields:
   - identifier: header
     useExistingField: true
-    label: Titel
+    label: LLL:EXT:site_package/Resources/Private/Language/research.xlf:heading
     required: true
   - identifier: subheadline
     type: Textarea
-    label: Leadtext
+    label: LLL:EXT:site_package/Resources/Private/Language/research.xlf:lead
     required: true

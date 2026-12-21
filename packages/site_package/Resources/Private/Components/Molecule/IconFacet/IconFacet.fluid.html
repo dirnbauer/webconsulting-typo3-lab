@@ -7,7 +7,7 @@
         <input type="checkbox" name="{name}[]" value="{option.value}" {f:if(condition: option.checked, then: 'checked="checked"')}/>
     </d:molecule.checkboxControl>
     <f:if condition="{option.icon}"><d:atom.icon name="{option.icon}" /></f:if>
-    <span>{option.label}</span>
-    <d:atom.badge variant="secondary">{option.count}<span class="sr-only"> Treffer</span></d:atom.badge>
+    <span lang="{option.language}">{option.label}</span>
+    <d:atom.badge variant="secondary"><span aria-hidden="true">{option.count}</span> <span class="sr-only">{option.countLabel}</span></d:atom.badge>
 </label>
 </html>

@@ -1,0 +1,49 @@
+<html xmlns:d="http://typo3.org/ns/Webconsulting/Desiderio/Components/ComponentCollection"
+      xmlns:list="http://typo3.org/ns/Webconsulting/SitePackage/Components/ComponentCollection"
+      data-namespace-typo3-fluid="true">
+<f:argument name="s" type="array"/>
+<div class="d-solr-search" data-research-results="">
+    <f:if condition="{s.active}">
+        <div class="d-solr-active-facets">
+            <f:for each="{s.active}" as="filter">
+                <d:atom.badge href="{filter.href}" variant="outline">
+                    <span class="sr-only">{f:translate(key: 'site_package.research:remove')} </span><span lang="{filter.language}">{filter.label}</span> <span aria-hidden="true">×</span>
+                </d:atom.badge>
+            </f:for>
+            <a class="d-solr-active-facets__clear" href="?r[view]=picks#treffer">{f:translate(key: 'site_package.research:clear')}</a>
+        </div>
+    </f:if>
+    <f:if condition="{s.error}">
+        <f:then><p role="alert">{s.error}</p><a href="#suche">{f:translate(key: 'site_package.research:check')}</a></f:then>
+        <f:else>
+            <h2 class="sr-only">{f:translate(key: 'site_package.research:results')}</h2>
+            <d:molecule.resultBar>
+                <f:fragment name="count">{f:translate(key: 'site_package.research:count', arguments: {count: s.total})}<f:if condition="{s.pages} > 1"> · {f:translate(key: 'site_package.research:pages', arguments: {page: s.page, pages: s.pages})}</f:if></f:fragment>
+                <f:fragment name="controls">
+                    <div class="research-actions">
+                        <list:molecule.resultMenu label="{f:translate(key: 'site_package.research:sort')}" value="{s.sortLabel}" options="{s.sorts}"/>
+                        <list:molecule.resultMenu label="{f:translate(key: 'site_package.research:size')}" value="{f:translate(key: 'site_package.research:perPage', arguments: {count: s.size})}" options="{s.sizes}"/>
+                    </div>
+                </f:fragment>
+            </d:molecule.resultBar>
+            <f:if condition="{s.total}">
+                <f:then>
+                    <d:layout.recordGrid layout="rows" class="d-solr-results-list research-cards">
+                        <f:for each="{s.items}" as="item">
+                            <li><list:molecule.researchCard item="{item}" query="{s.q}"/></li>
+                        </f:for>
+                    </d:layout.recordGrid>
+                </f:then>
+                <f:else><d:molecule.emptyState class="d-solr-no-results">{f:translate(key: 'site_package.research:empty')}</d:molecule.emptyState></f:else>
+            </f:if>
+            <f:if condition="{s.pages} > 1">
+                <nav data-slot="pagination" class="d-pagination" aria-label="{f:translate(key: 'site_package.research:pagination')}"><ul role="list">
+                    <f:for each="{s.links}" as="link" key="number">
+                        <d:molecule.paginationItem page="{number}" currentPage="{s.page}" totalPages="{s.pages}" href="{link}"/>
+                    </f:for>
+                </ul></nav>
+            </f:if>
+        </f:else>
+    </f:if>
+</div>
+</html>

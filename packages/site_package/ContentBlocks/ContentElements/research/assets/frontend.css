@@ -18,7 +18,6 @@
 .research #treffer:focus-visible .d-solr-command__bar { outline: 2px solid currentColor; outline-offset: 3px; }
 .research form .d-solr-command__bar { border-color: var(--line); }
 .research form .d-solr-command__input { font-size: 1rem; border: 0; padding: 0; width: auto; }
-.research form .d-solr-command__input::placeholder { color: color-mix(in srgb,var(--foreground) 75%,var(--background)); }
 .research .d-solr-filters__body { display: grid; gap: 1rem; }
 .research fieldset { min-inline-size: 0; }
 .research legend { font-weight: 650; margin-bottom: .4rem; }
@@ -39,7 +38,6 @@
 .research .research-actions .d-menu-row { text-decoration: none; min-height: 2.5rem; }
 .research .research-actions .d-menu-row[aria-current=true] { font-weight: bold; text-decoration: underline; }
 .research .research-actions .d-menu-row:focus-visible { outline-offset: -3px; }
-.research .d-solr-results-list { gap: 1rem; }
 .research .research-cards { margin-block: 0; }
 .research .research-cards li { min-width: 0; }
 .research .results-highlight { padding: 0; border-radius: 0; color: var(--foreground); background: color-mix(in srgb, var(--foreground) 12%, var(--background)); font-weight: 700; }
@@ -49,12 +47,10 @@
     .research .d-solr-command__icon { display: none; }
     .research .d-solr-command__input { margin-inline-start: .45rem; }
 }
-.research a:not([data-slot=button]) { text-decoration: underline; text-underline-offset: .22em; color: inherit; }
-.research-cards article { overflow: visible; padding-block: 1.4rem; }
-.research-cards h3 { max-width: 62ch; font-size: 1.24rem; line-height: 1.35; }
+.research a:not([data-slot],.d-menu-row,.d-solr-active-facets__clear) { text-decoration: underline; text-underline-offset: .22em; color: inherit; }
 .research-cards time { margin-inline-start: auto; font-size: .9rem; }
-.research-cards [data-slot=badge] { font-size: .82rem; height: auto; }
-.research-cards :is(p,.text-muted-foreground), .research [data-slot=result-bar] { font-size: 1rem; color: inherit; }
+.research .research-topic[data-slot=badge] { gap: .45rem; height: auto; padding: .35rem .65rem; border: 1px solid var(--border); font-size: .875rem; white-space: normal; }
+.research .research-topic svg { flex: none; width: 1.1rem; height: 1.1rem; }
 .research .d-pagination { container-type: inline-size; }
 .research .d-pagination ul { display: flex; flex-wrap: wrap; justify-content: center; gap: .5rem; margin-inline: auto; }
 @container (width < 27rem) {

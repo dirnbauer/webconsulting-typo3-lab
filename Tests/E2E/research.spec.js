@@ -139,7 +139,7 @@ test("Every card has a lead and routes to its own page or a named external sourc
   await expect(panel.getByRole("table")).toContainText("49");
   await expect(panel.locator("aside")).toContainText("Testinstitut");
   await checkBothSchemes(page);
-  await panel.getByRole("link", { name: /Zum Forschungsportal/ }).press("Enter");
+  await panel.getByRole("link", { name: /Zum Forschungsatlas/ }).press("Enter");
   await expect(cards.first()).toContainText(title);
   const missing = await page.goto(portal + "?r%5Bid%5D=0");
   expect(missing.status()).toBe(404);
@@ -164,8 +164,8 @@ async function checkBothSchemes(page) {
 test("Website tools includes the captioned research walkthrough and transcript", async ({ page }) => {
   await page.goto("/de/features/forschungsdatenbank/");
   const main = page.locator("main");
-  await expect(main.getByRole("heading", { level: 1 })).toHaveText("Forschungsdatenbank");
-  await expect(main.getByRole("link", { name: /Forschungsportal öffnen/ })).toHaveAttribute("href", portal);
+  await expect(main.getByRole("heading", { level: 1 })).toHaveText("Forschungsatlas in TYPO3");
+  await expect(main.getByRole("link", { name: /Forschungsatlas öffnen/ })).toHaveAttribute("href", portal);
   const movie = main.locator("video");
   await expect(movie.locator('track[default]')).toHaveAttribute('srclang', 'de');
   await expect(movie.locator('track')).toHaveCount(4);
@@ -191,7 +191,7 @@ test("Desiderio Solr suggestions, active filters, sort and page size", async ({ 
   await input.press("ArrowDown");
   await input.press("Enter");
   await expect(panel.locator(".research-detail h1")).toHaveText("Wie viel Schatten braucht ein Schulhof?");
-  await panel.getByRole("link", { name: /Zum Forschungsportal/ }).click();
+  await panel.getByRole("link", { name: /Zum Forschungsatlas/ }).click();
   await expect(input).toHaveValue("Schulhof");
   await input.fill("Trinkwasser");
   await input.press("Enter");
@@ -209,4 +209,50 @@ test("Desiderio Solr suggestions, active filters, sort and page size", async ({ 
   await expect(panel.locator('[data-slot="result-bar"]')).toContainText("Seite 10 von 15");
   await expect(panel.locator(".research-cards article")).toHaveCount(20);
   await expect(panel.locator(".research-actions summary").first()).toContainText("Älteste zuerst");
+});
+
+test("Atlas topics and interface follow the site language while source texts keep theirs", async ({ page }) => {
+  for (const [prefix, title, topic, count] of [
+    ["de/", "Forschungsatlas", "Hitze in der Stadt", "300 Treffer"],
+    ["", "Research Atlas", "Urban heat", "300 results"],
+    ["hu/", "Kutatási atlasz", "Városi hőség", "300 találat"],
+    ["zh/", "科研图谱", "城市高温", "300 条结果"],
+  ]) {
+    await page.goto("/" + prefix + "resources/forschungsportal/");
+    const panel = page.locator(".research");
+    await expect(panel.locator(".research-kicker")).toHaveText(title);
+    await expect(panel.locator("[data-slot=result-bar]")).toContainText(count);
+    await expect(panel.locator(".research-topic").first()).toContainText(topic);
+    await expect(panel.locator(".research-topic svg:visible")).toHaveCount(10);
+    await openFilters(panel);
+    await expect(panel.locator(".list-facet svg:visible")).toHaveCount(8);
+    await expect(panel.locator(".research-topic").first().locator("svg:visible")).toHaveAttribute("data-icon-name", "sun");
+    await expect(panel.locator("article").nth(3).locator("h3 span[lang=en]")).toContainText("Safeguarding European wild pollinators");
+    await expect(panel.locator("article").nth(3).locator(".research-lead span[lang=de]")).toHaveCount(1);
+    await panel.locator("article h3 a").first().click();
+    await expect(panel.locator(".research-detail .research-topic")).toContainText(topic);
+  }
+});
+
+test("Solr updates keep the search field and restore the query and results through history", async ({ page }) => {
+  const panel = page.locator(".research");
+  const input = panel.getByRole("combobox");
+  await input.evaluate(el => el.dataset.kept = "yes");
+  await input.fill("Wasser");
+  await input.press("Enter");
+  const bar = panel.locator("[data-slot=result-bar]");
+  await expect(bar).toContainText("57 Treffer");
+  await expect(input).toHaveAttribute("data-kept", "yes");
+  await expect(page).toHaveURL(/Wasser/);
+  await panel.locator(".d-pagination a").first().click();
+  await expect(bar).toContainText("Seite 2 von 6");
+  await page.goBack();
+  await expect(bar).toContainText("Seite 1 von 6");
+  await page.goBack();
+  await expect(bar).toContainText("300 Treffer");
+  await expect(input).toHaveValue("");
+  await page.goForward();
+  await expect(input).toHaveValue("Wasser");
+  await expect(bar).toContainText("57 Treffer");
+  await expect(input).toHaveAttribute("data-kept", "yes");
 });
