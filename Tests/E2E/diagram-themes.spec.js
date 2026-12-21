@@ -91,7 +91,7 @@ for (const url of ["/ai/typewright-connector/", "/features/scorm/", "/resources/
 }
 
 for (const language of ["en", "de", "zh", "hu"]) {
-  test(`Kaniko workflow on the ${language} hosting guide`, async ({ page }) => {
+  test(`Kaniko workflow on the ${language} hosting guide`, async ({ page, isMobile }) => {
     const prefix = language === "en" ? "" : "/" + language;
     await page.goto(prefix + "/resources/hosting-with-coolify/", { waitUntil: "domcontentloaded" });
     const frame = page.locator("main [data-anx-diagram-frame]");
@@ -99,8 +99,19 @@ for (const language of ["en", "de", "zh", "hu"]) {
     await frame.scrollIntoViewIfNeeded();
     const diagram = frame.contentFrame().locator("svg[data-layout-contract]");
     await expect(diagram).toHaveAttribute("role", "group");
-    await expect(diagram.locator('[data-node-id="kaniko"]')).toContainText("Kaniko");
+    const kaniko = diagram.getByRole("button", { name: /Kaniko/ });
+    await expect(kaniko).toContainText("Kaniko");
     await expect(diagram.locator('[data-node-id="coolify"]')).toContainText("Coolify");
+    if (isMobile) await kaniko.tap();
+    else await kaniko.press("Enter");
+    await expect(kaniko).toHaveAttribute("aria-pressed", "true");
+    const connections = diagram.locator("[data-edge-from][data-focus-match]");
+    await expect(connections).toHaveCount(2);
+    await expect(diagram.locator('[data-edge-from="runner"][data-edge-to="kaniko"]')).toHaveAttribute("data-focus-match");
+    await expect(diagram.locator('[data-edge-from="kaniko"][data-edge-to="registry"]')).toHaveAttribute("data-focus-match");
+    await page.keyboard.press("Escape");
+    await expect(kaniko).toHaveAttribute("aria-pressed", "false");
+    await expect(connections).toHaveCount(0);
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1)).toBe(true);
   });
 }
