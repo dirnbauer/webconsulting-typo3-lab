@@ -21,7 +21,7 @@ use Webconsulting\SitePackage\Translation\TranslationMemory;
 final class DesiderioNavigationCommand extends Command
 {
     private const EXTENSIONS = '/desiderio/extensions';
-    private const TOPICS = ['blog', 'news', 'powermail', 'solr', 'addresses', 'events', 'glossary', 'jobs', 'login', 'members', 'downloads'];
+    private const TOPICS = ['blog', 'news', 'powermail', 'solr', 'addresses', 'events', 'glossary', 'jobs', 'login', 'members', 'downloads', 'scorm'];
     private const MOVES = [
         '/product' => '/desiderio',
         '/developer-tools' => '/dev-tools',
@@ -103,7 +103,9 @@ final class DesiderioNavigationCommand extends Command
             '/desiderio/innesto' => ['/innesto-demo'],
             '/features' => array_map(static fn(string $topic): string => '/features/' . $topic, [
                 'visual-editor', 'easy-workspace', 'records-list', 'context-edit-records', 'docx-editor', 'image-workbench',
-                'powermail-studio', 'newsletter', 'scorm', 'forschungsdatenbank', 'astryx', 'workos', 'x402-paywall', 'sg-apicore', 'nr-vault',
+                'powermail-studio', 'newsletter',
+                // Leave SCORM's former slot free so the other tools keep their positions.
+                9 => 'forschungsdatenbank', 'astryx', 'workos', 'x402-paywall', 'sg-apicore', 'nr-vault',
             ]),
         ];
         $placements = [];

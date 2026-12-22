@@ -1,6 +1,6 @@
 import { expect, test } from "@playwright/test";
 
-const base = "/features/scorm/";
+const base = "/desiderio/extensions/scorm/";
 
 async function course(page, slug) {
   await page.goto(base + slug + "/");
@@ -75,7 +75,7 @@ for (const [language, heading] of Object.entries({
   });
 }
 
-test("Website Tools offers six lessons and a captioned film", async ({ page }) => {
+test("Styled extensions offers six lessons and a captioned film", async ({ page }) => {
   await page.goto(base);
   for (const slug of ["family", "procrastination", "snack-safety", "klassenchat", "eltern", "unterricht"]) {
     await expect(page.locator(`main a[href="${base}${slug}/"]`).first()).toBeVisible();

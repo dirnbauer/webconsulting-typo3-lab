@@ -96,7 +96,7 @@ test("architecture diagrams and their lightboxes follow the site theme", async (
 });
 
 for (const url of [
-  "/ai/typewright-connector/", "/features/scorm/", "/resources/hosting-with-coolify/",
+  "/ai/typewright-connector/", "/desiderio/extensions/scorm/", "/resources/hosting-with-coolify/",
   "/resources/ai-predictions-2027/",
   ...["", "/de", "/zh", "/hu"].map(prefix => prefix + "/resources/typo3-14-in-practice/"),
   ...["a2a", "a2ui", "ag-ui", "ap2", "ucp"].map(id => "/agent-nexus/" + id + "/"),

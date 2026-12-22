@@ -7,6 +7,7 @@ the first seed in the translation command. These IDs are from the development la
 node packages/site_package/Build/Diagrams/Scorm/build.mjs
 ddev exec php packages/site_package/Build/Scripts/build-developer-tools-memory.php --feature=scorm
 ddev typo3 extension:setup -e lms3scormplayer
+ddev typo3 sitepackage:desiderio-navigation --apply
 ddev typo3 sitepackage:seed-developer-tools --feature=scorm
 ddev typo3 sitepackage:films:seed --film=scorm
 ddev typo3 sitepackage:content:translate --site=505 --pages=12179,12180,12181,12182,12199,12200,12201 --fail-on-missing
@@ -53,4 +54,4 @@ for the label and sponsor name, and replace `medien/sponsor.svg` with the approv
 The logo is decorative because the name is rendered as text. Set `sponsor` to `null`
 to hide this area. Run `python3 medien/build.py` from this directory to rebuild the three
 ZIPs. When publishing a replacement, bump the filename suffix in the builder and in the
-corresponding page YAML files. The course index is at `/de/features/scorm/#medien`.
+corresponding page YAML files. The course index is at `/de/desiderio/extensions/scorm/#medien`.

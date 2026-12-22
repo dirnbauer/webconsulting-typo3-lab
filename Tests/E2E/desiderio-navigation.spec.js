@@ -1,6 +1,6 @@
 import { expect, test } from "@playwright/test";
 
-const extensions = ["blog", "news", "powermail", "solr", "addresses", "events", "glossary", "jobs", "login", "members", "downloads"];
+const extensions = ["blog", "news", "powermail", "solr", "addresses", "events", "glossary", "jobs", "login", "members", "downloads", "scorm"];
 const publicDemos = {
   addresses: ["search", "directory"],
   events: ["list", "calendar", "search"],
@@ -8,6 +8,7 @@ const publicDemos = {
   jobs: ["list", "search", "apply"],
   members: ["register", "profile"],
   downloads: ["public"],
+  scorm: ["family", "procrastination", "snack-safety", "klassenchat", "eltern", "unterricht"],
 };
 
 for (const [prefix, tools, dev, integrations] of [
@@ -99,6 +100,8 @@ for (const prefix of ["", "/de", "/hu", "/zh"]) {
     for (const [oldPath, newPath] of [
       ["/product/", "/desiderio/"],
       ["/features/members/register/", "/desiderio/extensions/members/register/"],
+      ["/features/scorm/", "/desiderio/extensions/scorm/"],
+      ["/features/scorm/family/", "/desiderio/extensions/scorm/family/"],
       ["/resources/desiderio-powermail-lab/", "/desiderio/forms/"],
       ["/resources/desiderio-powermail-jev/", "/desiderio/forms/"],
       ["/desiderio/forms/jev/", "/desiderio/forms/"],

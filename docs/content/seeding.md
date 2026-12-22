@@ -56,7 +56,7 @@ Then, after a `ddev snapshot`:
    On production run `php -d memory_limit=3G Build/Scripts/warm-element-previews.php --site=<site>`
    as www-data in the web container.
    Never two seed runs at the same time; production: `--allow-production` in the web container.
-   On a database with the old `/product` or `/developer-tools` pages, first run
+   On a database with the old `/product`, `/developer-tools` or `/features/scorm` pages, first run
    `ddev exec vendor/bin/typo3 sitepackage:desiderio-navigation` to preview the moves.
    Repeat with `--apply` **before** reseeding. The command keeps the original page IDs,
    moves translations with their pages, and redirects old paths including detail routes.
