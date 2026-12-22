@@ -8,6 +8,12 @@ CREATE TABLE tt_content (
     KEY site_blog_category (tx_blog_category_content, sorting)
 );
 
+# Autotranslate defines a signed fallback UID for installations without News.
+# Keep the existing TYPO3 News primary key and its full unsigned range.
+CREATE TABLE tx_news_domain_model_news (
+    uid int unsigned NOT NULL AUTO_INCREMENT
+);
+
 CREATE TABLE tx_sitepackage_publicsite (
     uid int unsigned NOT NULL AUTO_INCREMENT,
     slug varchar(180) DEFAULT '' NOT NULL,
