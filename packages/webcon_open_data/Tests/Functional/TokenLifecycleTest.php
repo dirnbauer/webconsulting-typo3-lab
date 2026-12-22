@@ -50,11 +50,11 @@ final class TokenLifecycleTest extends FunctionalTestCase
         $this->members = new MemberEndpoint($this->context, $this->tokens, $access, $this->throttle);
     }
 
-    private static function request(int $sessionUser = 21, bool $isNew = false): ServerRequest
+    private static function request(int $sessionUser = 21, bool $isNew = false, string $session = 'session-test'): ServerRequest
     {
         $user = self::createStub(FrontendUserAuthentication::class);
         $user->method('getUserId')->willReturn(21);
-        $user->method('getSession')->willReturn(UserSession::createFromRecord('session-test', ['ses_userid' => $sessionUser], $isNew));
+        $user->method('getSession')->willReturn(UserSession::createFromRecord($session, ['ses_userid' => $sessionUser], $isNew));
         return (new ServerRequest())->withAttribute('frontend.user', $user);
     }
 
@@ -89,6 +89,51 @@ final class TokenLifecycleTest extends FunctionalTestCase
         $deleted = $this->members->handle($post->withParsedBody(['action' => 'delete', 'id' => $data['id']]), $this->site);
         self::assertSame(200, $deleted->getStatusCode());
         self::assertNull($this->tokens->authenticate($this->site, $data['secret']));
+    }
+
+    public function testSharedDemoOnlyPermitsOneShortLivedTokenPerSession(): void
+    {
+        $site = new Site('lab', 1, [], SiteSettings::create(new Settings([
+            'openData.demoMemberUid' => 21,
+            'openData.requireConfirmedRegistration' => true,
+            'openData.memberStoragePid' => 12,
+        ])));
+        $security = SecurityAspect::provideIn($this->context);
+        $first = self::request(session: 'first');
+        $second = self::request(session: 'second');
+        $scope = 'webcon_open_data/tokens/lab/21/';
+        $security->setReceivedRequestToken(RequestToken::create($scope . hash('sha256', 'first')));
+        $post = $first->withMethod('POST')->withHeader(RequestToken::HEADER_NAME, 'verified-by-core');
+        $details = ['action' => 'create', 'label' => 'Test token'];
+        $long = $post->withParsedBody($details + ['days' => '90']);
+        self::assertSame(400, $this->members->handle($long, $site)->getStatusCode());
+        $create = $post->withParsedBody($details + ['days' => '0']);
+        $issued = $this->members->handle($create, $site);
+        self::assertSame(201, $issued->getStatusCode());
+        $data = json_decode((string)$issued->getBody(), true, flags: JSON_THROW_ON_ERROR);
+        self::assertSame(900, $data['tokens'][0]['expires_at'] - $data['tokens'][0]['created_at']);
+        self::assertSame(409, $this->members->handle($create, $site)->getStatusCode());
+        self::assertSame(21, $this->tokens->authenticate($site, $data['secret'])['owner']);
+        self::assertNull($this->tokens->authenticate($this->site, $data['secret']));
+        $request = $post->withParsedBody(['id' => $data['id']]);
+        self::assertSame($data['id'], $this->members->downloadToken($request, $site)['token_id']);
+        self::assertNull($this->members->downloadToken($request->withoutHeader(RequestToken::HEADER_NAME), $site));
+        self::assertNull($this->members->downloadToken($request->withHeader('Sec-Fetch-Site', 'cross-site'), $site));
+
+        $other = json_decode((string)$this->members->handle($second, $site)->getBody(), true, flags: JSON_THROW_ON_ERROR);
+        self::assertSame([], $other['tokens']);
+        $remove = $second->withMethod('POST')->withHeader(RequestToken::HEADER_NAME, 'verified-by-core')
+            ->withParsedBody(['action' => 'delete', 'id' => $data['id']]);
+        self::assertSame(403, $this->members->handle($remove, $site)->getStatusCode());
+        $security->setReceivedRequestToken(RequestToken::create($scope . hash('sha256', 'second')));
+        self::assertNull($this->members->downloadToken($remove, $site));
+        self::assertSame(404, $this->members->handle($remove, $site)->getStatusCode());
+        self::assertSame(201, $this->members->handle($remove->withParsedBody($details + ['days' => '0']), $site)->getStatusCode());
+        self::assertCount(1, $this->tokens->active('lab', 21, hash('sha256', 'first')));
+        $security->setReceivedRequestToken(RequestToken::create($scope . hash('sha256', 'first')));
+        self::assertSame(200, $this->members->handle($post->withParsedBody(['action' => 'delete', 'id' => $data['id']]), $site)->getStatusCode());
+        self::assertNull($this->members->downloadToken($request, $site));
+        self::assertNull($this->tokens->authenticate($site, $data['secret']));
     }
 
     public function testAccessTracksSiteOwnerAndMembershipRestrictionsAtReadTime(): void
@@ -152,6 +197,15 @@ final class TokenLifecycleTest extends FunctionalTestCase
         self::assertSame(401, $anonymous->getStatusCode());
         self::assertSame('private, no-store', $anonymous->getHeaderLine('Cache-Control'));
         self::assertSame(405, $middleware->process($request->withMethod('POST'), $next)->getStatusCode());
+        foreach (['download/events.json', 'download/all.json.zip'] as $name) {
+            $download = $request->withUri($request->getUri()->withPath('/open-data/v1/' . $name));
+            self::assertSame(401, $middleware->process($download, $next)->getStatusCode());
+            self::assertSame(401, $middleware->process($download->withMethod('POST')->withParsedBody(['id' => 'unknown']), $next)->getStatusCode());
+        }
+        foreach (['all.json.zip', 'download/events.json.zip', 'download/all.xml.zip', 'download/../jobs.json'] as $name) {
+            $invalid = $request->withUri($request->getUri()->withPath('/open-data/v1/' . $name));
+            self::assertSame(404, $middleware->process($invalid, $next)->getStatusCode());
+        }
         $first = $this->tokens->issue('feeds', 21, 'First', 1);
         $second = $this->tokens->issue('feeds', 21, 'Second', 1);
         $authorized = $request->withHeader('Authorization', 'Bearer ' . $first['secret']);

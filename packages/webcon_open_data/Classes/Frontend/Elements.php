@@ -35,6 +35,7 @@ final readonly class Elements
             return '';
         }
         $settings = $site->getSettings();
+        $demo = $owner !== null && MemberAccess::isDemo($site, $owner);
         $api = rtrim((string)$language->getBase(), '/') . Catalog::PATH;
         $partials = ['EXT:webcon_open_data/Resources/Private/Partials/'];
         $desiderio = ExtensionManagementUtility::isLoaded('desiderio');
@@ -53,12 +54,14 @@ final readonly class Elements
             'limit' => Catalog::limit($site),
             'member' => $owner !== null,
             'eligible' => $owner !== null && $this->access->eligible($site, $owner),
+            'demo' => $demo,
+            'catalogPid' => (int)$settings->get('openData.catalogPid'),
             'profilePid' => (int)$settings->get('openData.profilePid'),
             'registerPid' => (int)$settings->get('openData.registerPid'),
             'loginPid' => (int)$settings->get('openData.loginPid'),
         ]);
         if ($profile) {
-            $view->assignMultiple(['days' => TokenStore::DAYS, 'maxActive' => TokenStore::MAX_ACTIVE]);
+            $view->assignMultiple(['days' => TokenStore::DAYS, 'maxActive' => $demo ? 1 : TokenStore::MAX_ACTIVE]);
             return $view->render('Tokens');
         }
 

@@ -23,6 +23,24 @@ final readonly class MemberAccess
         return $user->getUserId();
     }
 
+    public static function isDemo(Site $site, int $owner): bool
+    {
+        return $owner > 0 && $owner === (int)$site->getSettings()->get('openData.demoMemberUid', 0);
+    }
+
+    /** Called only after owner() verified the established frontend session. */
+    public static function sessionScope(ServerRequestInterface $request, Site $site, int $owner): string
+    {
+        if (!self::isDemo($site, $owner)) {
+            return '';
+        }
+        $identifier = $request->getAttribute('frontend.user')?->getSession()->getIdentifier() ?? '';
+        if ($identifier === '') {
+            throw new \RuntimeException('Missing demo session.');
+        }
+        return hash('sha256', $identifier);
+    }
+
     public function eligible(Site $site, int $owner): bool
     {
         if ($owner < 1) {
@@ -34,7 +52,7 @@ final readonly class MemberAccess
         if ($folder > 0) {
             $filters['pid'] = $folder;
         }
-        if ($settings->get('openData.requireConfirmedRegistration')) {
+        if (!self::isDemo($site, $owner) && $settings->get('openData.requireConfirmedRegistration')) {
             if (!isset($GLOBALS['TCA']['fe_users']['columns']['tx_femanager_confirmedbyuser'])) {
                 return false;
             }

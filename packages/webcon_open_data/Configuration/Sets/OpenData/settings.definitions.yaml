@@ -23,6 +23,16 @@ settings:
     category: openData
     type: int
     default: 60
+  openData.catalogPid:
+    label: 'Catalogue page for the link from the member profile'
+    category: openData
+    type: page
+    default: 0
+  openData.demoMemberUid:
+    label: 'Shared demo user ID for one 15-minute token per session (0 disables this exception)'
+    category: openData
+    type: int
+    default: 0
   openData.profilePid:
     label: 'Member profile with token management'
     category: openData

@@ -16737,12 +16737,13 @@
             "dist": {
                 "type": "path",
                 "url": "packages/webcon_open_data",
-                "reference": "ad63454ce0bd7a6a42287507af00eb730e979e5f"
+                "reference": "5ba2310c807ec3af1a02905f84da6155aef5e4f5"
             },
             "require": {
                 "apache-solr-for-typo3/solr": "^14.0.2",
                 "ext-mbstring": "*",
                 "ext-xmlwriter": "*",
+                "maennchen/zipstream-php": "^3.1",
                 "php": "^8.4",
                 "symfony/yaml": "^7.4 || ^8.0",
                 "typo3/cms-core": "^14.3",

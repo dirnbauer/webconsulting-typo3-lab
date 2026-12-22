@@ -16,10 +16,12 @@ final readonly class SolrReader
     public function __construct(private ConnectionManager $connections, private SiteHashService $hashes) {}
 
     /**
+     * With no limit, walk the index once in bounded batches. For the paginated
+     * API, return the total even when the requested page is empty.
      * @param Dataset $dataset
-     * @return array{total: int, records: list<array<string, mixed>>}
+     * @return \Generator<int, array<string, mixed>, mixed, int>
      */
-    public function read(Site $site, SiteLanguage $language, array $dataset, int $offset, int $limit): array
+    public function records(Site $site, SiteLanguage $language, array $dataset, int $offset = 0, ?int $limit = null): \Generator
     {
         $hash = $this->hashes->getSiteHash($site);
         $client = $this->connections->getConnectionByTypo3Site($site, $language->getLanguageId())->getReadService()->getClient();
@@ -41,7 +43,6 @@ final readonly class SolrReader
             $query->createFilterQuery('published')->setQuery('openDataPageType_intS:' . ($dataset['pageType'] ?? '[1 TO *]'));
         }
         $query->setFields(array_values(array_unique(['siteHash', 'type', 'access', ...$fields])));
-        $records = [];
         if (isset($dataset['items'])) {
             $query->createFilterQuery('collection')->setQuery($dataset['items'] . ':[* TO *]');
             // Element order is page id then editorial order. Scan bounded batches
@@ -53,24 +54,30 @@ final readonly class SolrReader
                 $result = $client->select($query->setStart($start)->setRows(100));
                 foreach ($result->getDocuments() as $document) {
                     foreach (self::elements($dataset, $hash, $document->getFields(), $now) as $record) {
-                        if ($total >= $offset && count($records) < $limit) {
-                            $records[] = $record;
+                        if ($total >= $offset && ($limit === null || $total < $offset + $limit)) {
+                            yield $record;
                         }
                         ++$total;
                     }
                 }
                 $start += 100;
             } while ($start < $result->getNumFound());
-            return compact('total', 'records');
+            return $total;
         }
-        $result = $client->select($query->setStart($offset)->setRows($limit));
-        foreach ($result->getDocuments() as $document) {
-            $record = self::project($dataset, $hash, $document->getFields());
-            if ($record !== null) {
-                $records[] = $record;
+        $rows = $limit ?? ExportEndpoint::PAGE_SIZE;
+        $count = 0;
+        do {
+            $result = $client->select($query->setStart($offset)->setRows($rows));
+            foreach ($result->getDocuments() as $document) {
+                $record = self::project($dataset, $hash, $document->getFields());
+                if ($record !== null) {
+                    ++$count;
+                    yield $record;
+                }
             }
-        }
-        return ['total' => (int)$result->getNumFound(), 'records' => $records];
+            $offset += $rows;
+        } while ($limit === null && $offset < $result->getNumFound());
+        return $limit === null ? $count : (int)$result->getNumFound();
     }
 
     /**
