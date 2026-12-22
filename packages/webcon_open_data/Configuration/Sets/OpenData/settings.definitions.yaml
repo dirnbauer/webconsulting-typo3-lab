@@ -53,6 +53,11 @@ settings:
     category: openData
     type: page
     default: 0
+  openData.memberStorageSlug:
+    label: 'Restrict tokens to one folder directly under the site root by slug'
+    category: openData
+    type: string
+    default: ''
   openData.requireConfirmedRegistration:
     label: 'Only allow members who confirmed their own Femanager registration'
     category: openData

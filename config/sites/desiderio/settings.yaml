@@ -14,7 +14,8 @@ desiderio.footer.style: columns
 openData.enabled: true
 openData.endpoints: [addresses, events, jobs, glossary, pages, tt_content, news, blog, products, reviews, skills, websites]
 openData.requireConfirmedRegistration: true
-openData.memberStoragePid: 10902
+# The member seed resolves this folder under the site root. Its UID differs on live.
+openData.memberStorageSlug: '/website-users'
 openData.profilePid: 10917
 openData.catalogPid: 12280
 openData.demoMemberUid: 5

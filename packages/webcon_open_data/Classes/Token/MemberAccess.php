@@ -6,6 +6,7 @@ namespace Webconsulting\WebconOpenData\Token;
 
 use Psr\Http\Message\ServerRequestInterface;
 use TYPO3\CMS\Core\Database\ConnectionPool;
+use TYPO3\CMS\Core\Domain\Repository\PageRepository;
 use TYPO3\CMS\Core\Site\Entity\Site;
 use TYPO3\CMS\Frontend\Authentication\FrontendUserAuthentication;
 
@@ -49,6 +50,28 @@ final readonly class MemberAccess
         $settings = $site->getSettings();
         $filters = ['uid' => $owner];
         $folder = (int)$settings->get('openData.memberStoragePid');
+        $slug = trim((string)$settings->get('openData.memberStorageSlug', ''));
+        if ($slug !== '') {
+            // Folder IDs can differ across installations. Never relax the scope on a failed lookup.
+            $folders = $this->pool->getConnectionForTable('pages')->select(
+                ['uid'],
+                'pages',
+                [
+                    'pid' => $site->getRootPageId(),
+                    'slug' => $slug,
+                    'doktype' => PageRepository::DOKTYPE_SYSFOLDER,
+                    'sys_language_uid' => 0,
+                    't3ver_wsid' => 0,
+                ],
+                [],
+                [],
+                2,
+            )->fetchFirstColumn();
+            if (count($folders) !== 1 || ($folder > 0 && $folder !== (int)$folders[0])) {
+                return false;
+            }
+            $folder = (int)$folders[0];
+        }
         if ($folder > 0) {
             $filters['pid'] = $folder;
         }
