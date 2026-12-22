@@ -19,7 +19,9 @@ test('TYPO3 in practice keeps all three screenshots in the transcript grid cell'
   for (const shot of await shots.all()) {
     await shot.scrollIntoViewIfNeeded();
     await expect.poll(() => shot.evaluate(img => img.naturalWidth)).toBeGreaterThan(0);
-    expect((await shot.boundingBox()).width).toBeGreaterThan(180);
+    const image = await shot.boundingBox();
+    expect(image.width).toBeGreaterThan(180);
+    expect(image.x + image.width).toBeLessThanOrEqual(area.x + area.width + 1);
   }
   await shots.first().click();
   await expect(gallery.getByRole('dialog')).toBeVisible();
