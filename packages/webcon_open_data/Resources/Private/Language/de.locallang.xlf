@@ -6,7 +6,7 @@
     <unit id="catalog.title"><segment state="final"><source>Build an API request</source><target>API-Anfrage erstellen</target></segment></unit>
     <unit id="catalog.member"><segment state="final"><source>Choose a dataset and a format. You can create an access token in your profile.</source><target>Wählen Sie einen Datensatz und ein Format. Das Zugriffstoken erstellen Sie in Ihrem Profil.</target></segment></unit>
     <unit id="catalog.guest"><segment state="final"><source>Register and sign in to create an access token in your profile. You can prepare a request here before you sign in.</source><target>Registrieren Sie sich und melden Sie sich an, um im Profil ein Zugriffstoken zu erstellen. Ihre Anfrage können Sie schon hier vorbereiten.</target></segment></unit>
-    <unit id="registrationRequired"><segment state="final"><source>Access tokens require a personal account. Sign out, register and confirm your registration.</source><target>Für Zugriffstoken brauchen Sie ein persönliches Konto. Melden Sie sich ab, registrieren Sie sich und bestätigen Sie Ihre Registrierung.</target></segment></unit>
+    <unit id="registrationRequired"><segment state="final"><source>Access tokens require a confirmed personal account. Sign out to register or sign in with your own account.</source><target>Für Zugriffstoken benötigen Sie ein bestätigtes persönliches Konto. Melden Sie sich ab, um sich zu registrieren oder mit Ihrem eigenen Konto anzumelden.</target></segment></unit>
     <unit id="manage"><segment state="final"><source>Manage tokens</source><target>Token verwalten</target></segment></unit>
     <unit id="login"><segment state="final"><source>Sign in</source><target>Anmelden</target></segment></unit>
     <unit id="logout"><segment state="final"><source>Sign out</source><target>Abmelden</target></segment></unit>
@@ -21,13 +21,26 @@
     <unit id="copyRequest"><segment state="final"><source>Copy command</source><target>Befehl kopieren</target></segment></unit>
     <unit id="copyUrl"><segment state="final"><source>Copy URL</source><target>URL kopieren</target></segment></unit>
     <unit id="commandHint"><segment state="final"><source>Set OPEN_DATA_TOKEN to your secret in the terminal. Run the command to display up to 10 records.</source><target>Setzen Sie im Terminal OPEN_DATA_TOKEN auf Ihren geheimen Schlüssel. Der Befehl zeigt bis zu 10 Einträge an.</target></segment></unit>
-    <unit id="bulkHint"><segment state="final"><source>Set OPEN_DATA_TOKEN in your terminal, then run the command. Each run creates a new open-data folder with numbered files. Each file holds one page of up to %1$d records.</source><target>Setzen Sie OPEN_DATA_TOKEN im Terminal und führen Sie den Befehl aus. Jeder Aufruf erstellt einen neuen Ordner mit dem Präfix open-data. Jede nummerierte Datei enthält eine Seite mit bis zu %1$d Einträgen.</target></segment></unit>
+    <unit id="bulkHint"><segment state="final"><source>Set OPEN_DATA_TOKEN in your terminal. The script fetches up to %1$d records at a time until the export is complete. It saves each batch as a numbered file in a new folder.</source><target>Setzen Sie OPEN_DATA_TOKEN im Terminal. Das Skript lädt pro Anfrage bis zu %1$d Einträge, bis der Export vollständig ist. Es speichert die nummerierten Dateien in einem neuen Ordner.</target></segment></unit>
+    <unit id="downloadScript"><segment state="final"><source>Download script (.sh)</source><target>Skript herunterladen (.sh)</target></segment></unit>
+    <unit id="runScript"><segment state="final"><source>Run in terminal</source><target>Im Terminal ausführen</target></segment></unit>
     <unit id="command"><segment state="final"><source>Terminal command</source><target>Terminalbefehl</target></segment></unit>
     <unit id="files"><segment state="final"><source>Example files</source><target>Beispieldateien</target></segment></unit>
     <unit id="fields"><segment state="final"><source>Fields</source><target>Felder</target></segment></unit>
     <unit id="pagination"><segment state="final"><source>Use limit to request up to %1$d records and offset to skip records. Each account can make %2$d requests per minute across all datasets.</source><target>Mit limit rufen Sie bis zu %1$d Einträge ab. Mit offset überspringen Sie Einträge. Pro Konto sind insgesamt %2$d Anfragen pro Minute möglich.</target></segment></unit>
     <unit id="tokens.title"><segment state="final"><source>Open Data access tokens</source><target>Open-Data-Zugriffstoken</target></segment></unit>
-    <unit id="tokens.hint"><segment state="final"><source>Use a separate token for each application. Up to %2$d tokens share %1$d requests per minute. Tokens stop working when your account expires.</source><target>Nutzen Sie pro Anwendung ein eigenes Token. Bis zu %2$d Token teilen sich %1$d Anfragen pro Minute. Läuft Ihr Konto ab, verlieren auch die Token ihre Gültigkeit.</target></segment></unit>
+    <unit id="tokens.intro"><segment state="final"><source>Use a token to download public datasets from the Open Data API.</source><target>Mit einem Token können Sie öffentliche Daten über die Open-Data-API abrufen.</target></segment></unit>
+    <unit id="tokens.active"><segment state="final"><source>Active tokens</source><target>Aktive Token</target></segment></unit>
+    <unit id="tokens.access"><segment state="final"><source>API access</source><target>API-Zugriff</target></segment></unit>
+    <unit id="tokens.readOnly"><segment state="final"><source>Read only</source><target>Nur Lesen</target></segment></unit>
+    <unit id="tokens.restricted"><segment state="final"><source>Not enabled</source><target>Nicht freigeschaltet</target></segment></unit>
+    <unit id="tokens.limit"><segment state="final"><source>Request limit</source><target>Anfragelimit</target></segment></unit>
+    <unit id="tokens.perMinute"><segment state="final"><source>%1$d per minute</source><target>%1$d pro Minute</target></segment></unit>
+    <unit id="tokens.loading"><segment state="final"><source>Loading access tokens…</source><target>Zugriffstoken werden geladen …</target></segment></unit>
+    <unit id="tokens.id"><segment state="final"><source>Token ID</source><target>Token-ID</target></segment></unit>
+    <unit id="tokens.unused"><segment state="final"><source>Never</source><target>Noch nie</target></segment></unit>
+    <unit id="tokens.getStarted"><segment state="final"><source>Enter a name for your application and choose how long the token should be valid.</source><target>Geben Sie einen Namen für Ihre Anwendung ein und wählen Sie die Gültigkeitsdauer des Tokens.</target></segment></unit>
+    <unit id="tokens.hint"><segment state="final"><source>Use a separate token for each application. All tokens share the request limit and expire when your account expires.</source><target>Verwenden Sie pro Anwendung ein eigenes Token. Das Anfragelimit gilt für alle Token zusammen. Läuft Ihr Konto ab, verlieren auch die Token ihre Gültigkeit.</target></segment></unit>
     <unit id="label"><segment state="final"><source>Token name</source><target>Tokenname</target></segment></unit>
     <unit id="exampleLabel"><segment state="final"><source>Event calendar</source><target>Veranstaltungskalender</target></segment></unit>
     <unit id="duration"><segment state="final"><source>Expires in</source><target>Gültig für</target></segment></unit>
@@ -40,7 +53,7 @@
     <unit id="copyOnce"><segment state="final"><source>You can copy this secret once. Store it in your password manager. Once you close this message, you will need a new token to get another secret.</source><target>Sie können den Schlüssel einmal kopieren. Speichern Sie ihn in Ihrem Passwortmanager. Nach dem Schließen dieser Nachricht erhalten Sie nur mit einem neuen Token einen neuen Schlüssel.</target></segment></unit>
     <unit id="copySecret"><segment state="final"><source>Copy secret</source><target>Schlüssel kopieren</target></segment></unit>
     <unit id="dismiss"><segment state="final"><source>Close</source><target>Schließen</target></segment></unit>
-    <unit id="empty"><segment state="final"><source>You have no active tokens.</source><target>Sie haben keine aktiven Token.</target></segment></unit>
+    <unit id="empty"><segment state="final"><source>No active access tokens</source><target>Keine aktiven Zugriffstoken</target></segment></unit>
     <unit id="maxed"><segment state="final"><source>Delete a token before creating another one.</source><target>Löschen Sie ein Token, bevor Sie ein weiteres erstellen.</target></segment></unit>
     <unit id="expires"><segment state="final"><source>Expires</source><target>Gültig bis</target></segment></unit>
     <unit id="lastUsed"><segment state="final"><source>Last used</source><target>Zuletzt verwendet</target></segment></unit>

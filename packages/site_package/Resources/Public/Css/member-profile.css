@@ -1,0 +1,27 @@
+.member-profile-nav { max-width: 42rem; }
+.member-profile-nav h2 {
+    margin: 0 0 .75rem;
+    font-size: 1rem;
+    line-height: 1.4;
+    font-weight: 600;
+}
+.member-profile-nav ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .5rem;
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+.member-profile-nav a[data-slot="button"] {
+    min-height: 2.25rem;
+    height: auto;
+    white-space: normal;
+    overflow-wrap: anywhere;
+}
+@media (max-width: 36rem) {
+    .member-profile-nav a[data-slot="button"] { min-height: 2.75rem; }
+}
+.tx-femanager :is([data-slot="field-section"], #femanager-delete-title) {
+    scroll-margin-top: 6rem;
+}

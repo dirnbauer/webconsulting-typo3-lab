@@ -1,0 +1,20 @@
+<html xmlns:d="http://typo3.org/ns/Webconsulting/Desiderio/Components/ComponentCollection" data-namespace-typo3-fluid="true">
+<div class="tx-femanager">
+    <f:if condition="{user}">
+        <f:asset.script identifier="member-profile-navigation" src="EXT:site_package/Resources/Public/JavaScript/member-profile.js" type="module"/>
+        <f:asset.css identifier="member-profile-navigation" href="EXT:site_package/Resources/Public/Css/member-profile.css"/>
+        <nav class="member-profile-nav" aria-labelledby="member-profile-heading" hidden>
+            <h2 id="member-profile-heading"><f:translate key="LLL:EXT:desiderio/Resources/Private/Language/locallang.xlf:blog.onThisPage"/></h2>
+            <ul></ul>
+            <template>
+                <li>
+                    <d:atom.button href="#" variant="outline" size="sm">
+                        <span></span><d:atom.icon name="arrow-down" size="xs"/>
+                    </d:atom.button>
+                </li>
+            </template>
+        </nav>
+    </f:if>
+    <f:render section="main"/>
+</div>
+</html>

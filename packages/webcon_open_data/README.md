@@ -5,7 +5,7 @@ TYPO3 14.3 extension for publishing selected fields from the same Solr index tha
 ## Try it in the Desiderio lab
 
 1. Open [Styled extensions → Open Data](https://webconsulting-typo3-lab.ddev.site/desiderio/extensions/open-data/), choose a dataset and inspect its fields.
-2. Register and confirm your own member account. Sign in and open **Open Data access tokens** in the [member profile](https://webconsulting-typo3-lab.ddev.site/desiderio/extensions/members/profile/#open-data-tokens). Shared demo logins cannot issue tokens.
+2. Register and confirm your own member account. Sign in and choose **Open Data access tokens** at the top of the [member profile](https://webconsulting-typo3-lab.ddev.site/desiderio/extensions/members/profile/#open-data-tokens). The overview shows the number of active tokens, API access and the shared request limit. Shared demo logins show an empty list and cannot issue tokens.
 3. Give the token an application name and choose 1, 7, 30 or 90 days. Copy the secret once and save it in a secret manager. The ID in the list is a reference for revocation. A lost secret requires deleting and replacing the token.
 4. Provide the secret as `OPEN_DATA_TOKEN` to your client. For example, download the first ten events from the default English index.
 
@@ -15,7 +15,9 @@ curl --fail-with-body --show-error \
   'https://webconsulting-typo3-lab.ddev.site/open-data/v1/events.json?limit=10'
 ```
 
-For a complete export choose the full dataset or all datasets and copy the generated shell command. It writes one numbered file per page in a new `open-data.XXXXXXXX` folder. Each file is valid on its own. The command uses curl, awk and mktemp. It reads `X-Total-Count` to stop after the last page.
+For a complete export choose **Full dataset** or **All datasets** and a format. Copy the command or choose **Download script (.sh)**. The file uses your current language and selection. It contains no credentials. With `OPEN_DATA_TOKEN` set in your environment, run the downloaded script in a terminal. For example, to export all datasets as XML, run `sh open-data-all-xml.sh`.
+
+The script uses curl, awk and mktemp. It starts at offset 0 for each dataset, advances by 500 records per request and reads `X-Total-Count` to stop after the last page. It prints each filename as it saves the page in a new `open-data.XXXXXXXX` folder. Each numbered file is valid on its own.
 
 The account must remain active. The lab's demo member cleanup can end access before the chosen token expiry.
 

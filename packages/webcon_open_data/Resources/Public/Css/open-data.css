@@ -79,10 +79,19 @@
 .od-fields li { font-size: .9rem; padding: .2rem .55rem; background: var(--od-tint); color: inherit; border-radius: calc(var(--od-radius) * .75); }
 .od .od-note { max-inline-size: none; margin-block-start: 1.15rem; }
 .od-tokens { max-width: 42rem; }
-.od-account { padding: var(--od-space); }
+.od-account { padding: var(--od-space); grid-template-columns: minmax(0, 1fr); }
+.od-overview { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin: 0; gap: .75rem; }
+.od-overview > div + div { border-inline-start: 1px solid var(--od-rule); padding-inline-start: 1rem; }
+.od-overview dt, .od-dates dt, .od-capacity { font-size: .85rem; color: var(--od-quiet); font-weight: 450; }
+.od-overview dd { margin: .2rem 0 0; font-size: 1rem; line-height: 1.4; font-weight: 600; font-variant-numeric: tabular-nums; }
+.od-empty { display: flex; align-items: flex-start; gap: .8rem; border-radius: var(--od-radius); padding: 1.1rem; background: var(--od-tint); }
+.od-empty svg { flex: none; }
+.od-empty p { margin-block-start: .25rem; }
+.od-empty a { margin-block-start: .85rem; }
 .od-create { display: flex; align-items: end; flex-wrap: wrap; gap: .9rem; }
 .od-create label { display: grid; gap: .4rem; flex: 1 1 7rem; font-size: .94rem; font-weight: 500; }
 .od-create label:first-child { flex-basis: 12rem; }
+.od-create p { flex: 1 1 100%; font-size: .85rem; }
 .od-create input, .od-create select {
     min-width: 0;
     width: 100%;
@@ -99,6 +108,9 @@
 .od-token { padding-block-start: 1rem; border-block-start: 1px solid var(--od-rule); }
 .od-token + .od-token { margin-block-start: 1.2rem; }
 .od-token code { display: inline-block; margin-block: .35rem; }
+.od-dates { display: flex; flex-wrap: wrap; gap: .5rem 1.75rem; margin: .35rem 0 0; }
+.od-dates dd { margin: 0; font-size: .94rem; }
+.od-token code { color: var(--card-foreground, CanvasText); }
 .od [role="status"] { font-size: .9rem; font-weight: 500; color: inherit; }
 @container open-data (min-width: 52rem) {
     .od-builder { grid-template-columns: minmax(0, 4fr) minmax(0, 5fr); }
@@ -106,6 +118,13 @@
 }
 @container open-data (min-width: 39rem) and (max-width: 51.99rem) {
     .od-datasets { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@container open-data (max-width: 34rem) {
+    .od-overview { grid-template-columns: 1fr; gap: .55rem; }
+    .od-overview > div { display: flex; align-items: baseline; justify-content: space-between; gap: .75rem; }
+    .od-overview > div + div { border: 0; padding: 0; }
+    .od-overview dd { margin: 0; text-align: end; }
+    .od-empty { padding: .9rem; gap: .6rem; }
 }
 @container open-data (max-width: 24rem) {
     .od-lead > img { inline-size: 2.5rem; block-size: 2.5rem; }

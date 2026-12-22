@@ -6,7 +6,7 @@
     <unit id="catalog.title"><segment state="final"><source>Build an API request</source><target>生成 API 请求</target></segment></unit>
     <unit id="catalog.member"><segment state="final"><source>Choose a dataset and a format. You can create an access token in your profile.</source><target>选择数据集和格式。您可以在个人资料中创建访问令牌。</target></segment></unit>
     <unit id="catalog.guest"><segment state="final"><source>Register and sign in to create an access token in your profile. You can prepare a request here before you sign in.</source><target>注册并登录后，即可在个人资料中创建访问令牌。您也可以先在此生成请求。</target></segment></unit>
-    <unit id="registrationRequired"><segment state="final"><source>Access tokens require a personal account. Sign out, register and confirm your registration.</source><target>访问令牌需要个人账户。请先退出登录，再自行注册并确认注册信息。</target></segment></unit>
+    <unit id="registrationRequired"><segment state="final"><source>Access tokens require a confirmed personal account. Sign out to register or sign in with your own account.</source><target>只有已验证的个人账户才能创建访问令牌。请退出当前账户，然后注册或登录您的个人账户。</target></segment></unit>
     <unit id="manage"><segment state="final"><source>Manage tokens</source><target>管理令牌</target></segment></unit>
     <unit id="login"><segment state="final"><source>Sign in</source><target>登录</target></segment></unit>
     <unit id="logout"><segment state="final"><source>Sign out</source><target>退出登录</target></segment></unit>
@@ -21,13 +21,26 @@
     <unit id="copyRequest"><segment state="final"><source>Copy command</source><target>复制命令</target></segment></unit>
     <unit id="copyUrl"><segment state="final"><source>Copy URL</source><target>复制网址</target></segment></unit>
     <unit id="commandHint"><segment state="final"><source>Set OPEN_DATA_TOKEN to your secret in the terminal. Run the command to display up to 10 records.</source><target>在终端中将 OPEN_DATA_TOKEN 设为您的密钥。运行命令即可显示最多 10 条记录。</target></segment></unit>
-    <unit id="bulkHint"><segment state="final"><source>Set OPEN_DATA_TOKEN in your terminal, then run the command. Each run creates a new open-data folder with numbered files. Each file holds one page of up to %1$d records.</source><target>在终端中设置 OPEN_DATA_TOKEN 后运行命令。每次运行都会新建一个以 open-data 开头的文件夹。每页单独保存为一个带序号的文件，最多包含 %1$d 条记录。</target></segment></unit>
+    <unit id="bulkHint"><segment state="final"><source>Set OPEN_DATA_TOKEN in your terminal. The script fetches up to %1$d records at a time until the export is complete. It saves each batch as a numbered file in a new folder.</source><target>请在终端中设置 OPEN_DATA_TOKEN。脚本每次最多获取 %1$d 条记录，直到导出完成。每批记录都会保存到新文件夹中的一个编号文件中。</target></segment></unit>
+    <unit id="downloadScript"><segment state="final"><source>Download script (.sh)</source><target>下载脚本 (.sh)</target></segment></unit>
+    <unit id="runScript"><segment state="final"><source>Run in terminal</source><target>在终端中运行</target></segment></unit>
     <unit id="command"><segment state="final"><source>Terminal command</source><target>终端命令</target></segment></unit>
     <unit id="files"><segment state="final"><source>Example files</source><target>示例文件</target></segment></unit>
     <unit id="fields"><segment state="final"><source>Fields</source><target>字段</target></segment></unit>
     <unit id="pagination"><segment state="final"><source>Use limit to request up to %1$d records and offset to skip records. Each account can make %2$d requests per minute across all datasets.</source><target>使用 limit 参数可请求最多 %1$d 条记录，使用 offset 参数可跳过指定数量的记录。每个账户每分钟最多可发送 %2$d 次请求。</target></segment></unit>
     <unit id="tokens.title"><segment state="final"><source>Open Data access tokens</source><target>开放数据访问令牌</target></segment></unit>
-    <unit id="tokens.hint"><segment state="final"><source>Use a separate token for each application. Up to %2$d tokens share %1$d requests per minute. Tokens stop working when your account expires.</source><target>建议每个应用使用单独的令牌。最多 %2$d 个令牌，每分钟合计可发送 %1$d 次请求。账户到期时，令牌也会失效。</target></segment></unit>
+    <unit id="tokens.intro"><segment state="final"><source>Use a token to download public datasets from the Open Data API.</source><target>您的应用可以使用访问令牌，通过开放数据 API 下载公开数据集。</target></segment></unit>
+    <unit id="tokens.active"><segment state="final"><source>Active tokens</source><target>有效令牌</target></segment></unit>
+    <unit id="tokens.access"><segment state="final"><source>API access</source><target>API 访问权限</target></segment></unit>
+    <unit id="tokens.readOnly"><segment state="final"><source>Read only</source><target>只读</target></segment></unit>
+    <unit id="tokens.restricted"><segment state="final"><source>Not enabled</source><target>未开通</target></segment></unit>
+    <unit id="tokens.limit"><segment state="final"><source>Request limit</source><target>请求上限</target></segment></unit>
+    <unit id="tokens.perMinute"><segment state="final"><source>%1$d per minute</source><target>每分钟 %1$d 次</target></segment></unit>
+    <unit id="tokens.loading"><segment state="final"><source>Loading access tokens…</source><target>正在加载访问令牌…</target></segment></unit>
+    <unit id="tokens.id"><segment state="final"><source>Token ID</source><target>令牌 ID</target></segment></unit>
+    <unit id="tokens.unused"><segment state="final"><source>Never</source><target>尚未使用</target></segment></unit>
+    <unit id="tokens.getStarted"><segment state="final"><source>Enter a name for your application and choose how long the token should be valid.</source><target>请输入应用名称并选择令牌的有效期。</target></segment></unit>
+    <unit id="tokens.hint"><segment state="final"><source>Use a separate token for each application. All tokens share the request limit and expire when your account expires.</source><target>建议每个应用使用一个独立的令牌。所有令牌共享请求上限，并在账户到期时一并失效。</target></segment></unit>
     <unit id="label"><segment state="final"><source>Token name</source><target>令牌名称</target></segment></unit>
     <unit id="exampleLabel"><segment state="final"><source>Event calendar</source><target>活动日历</target></segment></unit>
     <unit id="duration"><segment state="final"><source>Expires in</source><target>有效期</target></segment></unit>
@@ -40,7 +53,7 @@
     <unit id="copyOnce"><segment state="final"><source>You can copy this secret once. Store it in your password manager. Once you close this message, you will need a new token to get another secret.</source><target>此密钥只能复制一次，请将其保存在密码管理器中。关闭此消息后，您需要创建新令牌才能获取新的密钥。</target></segment></unit>
     <unit id="copySecret"><segment state="final"><source>Copy secret</source><target>复制密钥</target></segment></unit>
     <unit id="dismiss"><segment state="final"><source>Close</source><target>关闭</target></segment></unit>
-    <unit id="empty"><segment state="final"><source>You have no active tokens.</source><target>目前没有有效令牌。</target></segment></unit>
+    <unit id="empty"><segment state="final"><source>No active access tokens</source><target>暂无有效的访问令牌</target></segment></unit>
     <unit id="maxed"><segment state="final"><source>Delete a token before creating another one.</source><target>请先删除一个令牌，再创建新令牌。</target></segment></unit>
     <unit id="expires"><segment state="final"><source>Expires</source><target>到期时间</target></segment></unit>
     <unit id="lastUsed"><segment state="final"><source>Last used</source><target>上次使用时间</target></segment></unit>

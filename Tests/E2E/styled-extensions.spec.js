@@ -1,4 +1,5 @@
 import { expect, test } from "@playwright/test";
+import { readFile } from "node:fs/promises";
 
 const section = "/desiderio/extensions/";
 
@@ -35,8 +36,10 @@ test("the public request builder and the authenticated API agree on the availabl
     "news", "blog", "products", "reviews", "skills", "websites"];
   const command = ui.locator("[data-command]");
   const copyUrl = ui.locator('[data-od-action="url"]');
+  const download = ui.locator('[data-od-action="download"]');
   const option = (name, value) => ui.locator(`input[name="${name}"][value="${value}"]`);
   await expect(option("scope", "sample")).toBeChecked();
+  await expect(download).toBeHidden();
   await expect(ui.locator('input[name="dataset"]')).toHaveCount(datasets.length);
   for (const name of datasets) {
     await option("dataset", name).check();
@@ -61,7 +64,16 @@ test("the public request builder and the authenticated API agree on the availabl
       expect(script).toContain("--retry");
       expect(script).toContain("X-Total-Count");
       expect(script).toContain("." + format + "?limit=500&offset=$offset");
+      expect(script).toContain("offset=$((offset + 500))");
+      expect(script).toContain('[ "$offset" -lt "$total" ] || break');
       expect(script).toContain("for dataset in " + (scope === "all" ? datasets.join(" ") : "products") + ";");
+      const filename = `open-data-${scope === "all" ? "all" : "products"}-${format}.sh`;
+      await expect(ui.locator("[data-run] code")).toHaveText("sh " + filename);
+      const ready = page.waitForEvent("download");
+      await download.click();
+      const file = await ready;
+      expect(file.suggestedFilename()).toBe(filename);
+      expect(await readFile(await file.path(), "utf8")).toBe("#!/bin/sh\n" + script + "\n");
       await ui.locator('[data-od-action="request"]').click();
       expect(await page.evaluate(() => window.copiedForTest)).toBe(script);
       await expect(ui.getByRole("status")).toContainText("Copied");
@@ -73,6 +85,8 @@ test("the public request builder and the authenticated API agree on the availabl
   expect(await command.textContent()).toBe(all);
   await option("scope", "sample").check();
   await expect(copyUrl).toBeVisible();
+  await expect(download).toBeHidden();
+  await expect(ui.locator("[data-run]")).toBeHidden();
   await expect(ui.locator("[data-summary]")).toContainText("Demo reviews");
   await expect(command).toContainText("reviews.json?limit=10");
   await expect(ui.locator("input:not([type=radio])")).toHaveCount(0);
@@ -80,6 +94,35 @@ test("the public request builder and the authenticated API agree on the availabl
   const response = await page.request.get(endpoint + "events.csv?limit=1");
   expect(response.status()).toBe(401);
   expect(response.headers()["cache-control"]).toContain("no-store");
+});
+
+test("the shared member profile links to the token overview without offering personal credentials", async ({page}) => {
+  const tokenRequests = [];
+  page.on("request", request => {
+    if (new URL(request.url()).pathname.endsWith("/open-data/v1/tokens")) tokenRequests.push(request.method());
+  });
+  await page.goto(section + "members/profile/");
+  const main = page.locator("main");
+  await expect(main.locator("#open-data-tokens")).toHaveCount(0);
+  await main.getByRole("link", {name: "Log in", exact: true}).click();
+  const [username, password] = await main.locator(".callout__content code").allTextContents();
+  expect(username).toBe("demo-member");
+  await main.getByRole("textbox", {name: "Username"}).fill(username);
+  await main.getByLabel("Password", {exact: true}).fill(password);
+  await main.getByRole("button", {name: "Login", exact: true}).click();
+  const overview = main.getByRole("navigation", {name: "On this page"});
+  await expect(overview.getByRole("link", {name: "Login details"})).toBeVisible();
+  await overview.getByRole("link", {name: "Open Data access tokens"}).click();
+  await expect(page).toHaveURL(/\/members\/profile\/#open-data-tokens$/);
+  const tokens = main.locator("#open-data-tokens");
+  await expect(tokens).toBeInViewport();
+  await expect(tokens.locator("[data-active]")).toHaveText("0");
+  await expect(tokens.locator(".od-overview")).toContainText("Not enabled");
+  await expect(tokens.locator("[data-empty]")).toContainText("No active access tokens");
+  await expect(tokens.locator("[data-empty]")).toContainText("confirmed personal account");
+  await expect(tokens.getByRole("link", {name: "Sign out"})).toBeVisible();
+  await expect(tokens.locator("form, [data-od-tokens]")).toHaveCount(0);
+  expect(tokenRequests).toEqual([]);
 });
 
 test("the public invitation copies its demo password without opening the plan", async ({page}) => {
