@@ -29,6 +29,9 @@ dependencies:
   # Topic "addresses": addresses, events, glossary terms and jobs in the search.
   # Like skillflow-solr below, after solr-defaults.
   - webconsulting/desiderio-solr-records
+  - webconsulting/webcon-open-data
+  - webconsulting/site-package-page-password
+  - wapplersystems/commerce
   # Skills index and the skills search on /ai/agentic-skills/find (1030,
   # site settings skillflow.*). Listed after solr-defaults on purpose: its
   # page-scoped search settings must load after EXT:solr's default TypoScript.
@@ -42,6 +45,7 @@ dependencies:
   - netresearch/browser-ai
   # Opt in to server-side counting of published page paths. No browser tracker.
   - webconsulting/lab-statistics
+pagepassword_default_login_page: 't3://page?uid=11170'
 errorHandling:
   -
     errorCode: 404
@@ -63,6 +67,7 @@ friendlycaptcha_verify_url: 'https://global.frcapi.com/api/v2/captcha/siteverify
 languages:
   -
     languageId: 0
+    deeplSourceLang: EN
     desiderioSeoDefaultDescription: 'Desiderio lab site for TYPO3 page templates and content elements.'
     title: English
     navigationTitle: English
@@ -74,6 +79,7 @@ languages:
     solr_core_read: core_en
   -
     languageId: 1
+    deeplTargetLang: DE
     desiderioSeoDefaultDescription: 'Desiderio-Laborsite für TYPO3-Seitenvorlagen und Inhaltselemente.'
     title: German
     navigationTitle: Deutsch
@@ -357,6 +363,8 @@ imports:
     resource: 'EXT:blog/Configuration/Routes/Default.yaml'
   -
     resource: '../../shared/route-enhancers.yaml'
+  - resource: 'EXT:site_package/Configuration/Autotranslate/Demo.yaml'
+  - resource: 'EXT:site_package/Configuration/Routes/Nook.yaml'
 
 # Domain-wide Personal Agent Protocol draft 0.1 (guest knowledge profile).
 poppy:

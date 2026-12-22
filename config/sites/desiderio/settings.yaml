@@ -10,6 +10,31 @@ desiderio.theme.editor: true
 # Keep the original three-column lab footer when enabling the style controls.
 desiderio.footer.style: columns
 
+# Public Solr exports. Registration and the member profile stay in Femanager.
+openData.enabled: true
+openData.requireConfirmedRegistration: true
+openData.memberStoragePid: 10902
+openData.profilePid: 10917
+openData.registerPid: 10916
+openData.loginPid: 10903
+openData.requestsPerMinute: 60
+
+# Nook. Page IDs are reserved by sitepackage:seed-shop.
+commerce.currency: EUR
+commerce.detailPid: 12301
+commerce.cartPid: 12302
+commerce.checkoutPid: 12303
+commerce.storagePid: '12304'
+commerce.countries: AT
+commerce.itemsPerPage: 20
+commerce.alerts.stock: false
+commerce.wishlist: false
+commerce.header.css: false
+commerce.reviews.enabled: true
+commerce.reviews.who: buyers
+commerce.reviews.moderation: true
+commerce.reviews.notify: false
+
 # Visual Editor element-library picker: per-site sysfolder seeded by
 # desiderio:library:seed --parent=505 (previews render in this site's shadcn preset).
 elementLibrary.storagePid: 1065

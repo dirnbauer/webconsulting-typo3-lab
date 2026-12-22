@@ -1,0 +1,52 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers"
+      xmlns:d="http://typo3.org/ns/Webconsulting/Desiderio/Components/ComponentCollection"
+      data-namespace-typo3-fluid="true">
+
+<f:asset.css identifier="lab-page-password" href="EXT:site_package/Resources/Public/Css/page-password.css" />
+
+<d:layout.section class="lab-studio" spacing="sm">
+    <d:layout.container size="md">
+        <d:molecule.card tag="article" class="lab-studio__card">
+            <figure class="lab-studio__cover">
+                <svg viewBox="0 0 260 296" role="img" aria-labelledby="nook-plan-title">
+                    <title id="nook-plan-title">A 90 by 110 cm alcove with a 68 cm chair, a reading light on the left wall and a tray on the right arm</title>
+                    <g stroke="currentColor" fill="none" stroke-width="1.5">
+                        <path d="M40 266V46H220V266" stroke-width="5" />
+                        <path d="M40 36V14M220 36V14M40 24H95M165 24H220M230 46H252M230 266H252M242 46V118M242 194V266" />
+                        <rect x="62" y="68" width="136" height="156" rx="18" fill="currentColor" fill-opacity=".08" />
+                        <rect x="74" y="80" width="112" height="32" rx="10" />
+                        <rect x="84" y="118" width="92" height="100" rx="10" />
+                        <path d="M62 128H84M176 128H198M42 76H54L66 104" />
+                        <circle cx="66" cy="104" r="13" fill="currentColor" />
+                        <circle cx="66" cy="104" r="26" stroke-dasharray="3 4" />
+                        <rect x="180" y="146" width="30" height="58" rx="3" fill="currentColor" fill-opacity=".2" />
+                        <circle cx="195" cy="162" r="9" />
+                        <path d="M185 180H205V198H185Z" />
+                        <path d="M62 234V258M198 234V258M62 246H98M162 246H198" />
+                    </g>
+                    <g fill="currentColor" font-size="13" text-anchor="middle" font-family="monospace">
+                        <text x="130" y="28">90 cm</text>
+                        <text transform="translate(238 156) rotate(90)">110 cm</text>
+                        <text x="130" y="250">68 cm</text>
+                    </g>
+                </svg>
+                <figcaption>Plan view · Dimensions in cm</figcaption>
+            </figure>
+            <d:molecule.cardContent class="lab-studio__body">
+                <d:atom.badge variant="secondary">
+                    <d:atom.icon name="check-circle" size="sm" /> {data -> f:render.text(field: 'eyebrow')}
+                </d:atom.badge>
+                <d:atom.typography tag="h2" variant="h2">{data -> f:render.text(field: 'header')}</d:atom.typography>
+                <p>{data -> f:render.text(field: 'subheadline')}</p>
+                <p>Start with a 68 cm chair. The 11 cm gap on each side leaves room for a swing-arm light on the left and a clip-on tray on the right.</p>
+                <f:if condition="{data.button_text} && {data.button_link.url}">
+                    <d:atom.button variant="outline" typolink="{data.button_link}">
+                        <d:atom.icon name="arrow-left" size="sm" /> {data -> f:render.text(field: 'button_text')}
+                    </d:atom.button>
+                    {data -> f:render.link(field: 'button_link')}
+                </f:if>
+            </d:molecule.cardContent>
+        </d:molecule.card>
+    </d:layout.container>
+</d:layout.section>
+</html>

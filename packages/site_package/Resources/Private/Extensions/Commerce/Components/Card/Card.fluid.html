@@ -1,0 +1,37 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers"
+      xmlns:shop="http://typo3.org/ns/Webconsulting/SitePackage/Components/ShopCollection"
+      xmlns:commerce="http://typo3.org/ns/WapplerSystems/Commerce/ViewHelpers"
+      data-namespace-typo3-fluid="true">
+<f:argument name="product" type="object" />
+<f:argument name="detailUrl" type="string" />
+<f:argument name="cartPid" type="integer" />
+<f:argument name="currency" type="string" />
+<f:argument name="alternate" type="mixed" optional="{true}" />
+<article class="nook-card" data-sku="{product.sku}">
+    <a class="nook-card-link" href="{detailUrl}">
+        <div class="nook-media">
+            <f:if condition="{product.image}">
+                <f:then>
+                    <f:image image="{product.image}" maxWidth="680" loading="lazy" decoding="async" alt="{product.image.alternative}" />
+                    <f:if condition="{alternate}">
+                        <f:image image="{alternate}" maxWidth="680" loading="lazy" decoding="async" class="nook-alt" alt="{alternate.alternative}" aria="{hidden:'true'}" />
+                    </f:if>
+                </f:then>
+                <f:else><span class="nook-no-photo" aria-hidden="true">{product.sku}</span></f:else>
+            </f:if>
+        </div>
+        <div class="nook-info">
+            <h3>{product.title}</h3>
+            <div class="nook-card-meta">
+                <span class="nook-price"><commerce:price amount="{product.price.price}" currency="{currency}" /></span>
+                <f:if condition="{product.ratingCount}">
+                    <shop:rating score="{product.ratingAverage}" count="{product.ratingCount}" compact="{true}" />
+                </f:if>
+            </div>
+        </div>
+    </a>
+    <f:if condition="{product.price} && ({product.inStock} || !{product.tracksStock}) && {product.type} == 'simple'">
+        <shop:buy product="{product}" cartPid="{cartPid}" />
+    </f:if>
+</article>
+</html>

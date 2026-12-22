@@ -1,0 +1,50 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers"
+      xmlns:d="http://typo3.org/ns/Webconsulting/Desiderio/Components/ComponentCollection"
+      xmlns:shop="http://typo3.org/ns/Webconsulting/SitePackage/Components/ShopCollection"
+      xmlns:site="http://typo3.org/ns/Webconsulting/SitePackage/ViewHelpers"
+      xmlns:commerce="http://typo3.org/ns/WapplerSystems/Commerce/ViewHelpers"
+      data-namespace-typo3-fluid="true">
+<f:layout name="Default" />
+<f:section name="Main">
+    <f:variable name="product" value="{detail.product}" />
+    <article class="nook-detail" data-sku="{product.sku}">
+        <shop:gallery images="{detail.images}" label="{product.title}" />
+        <div class="nook-detail-copy">
+            <p class="nook-kicker"><span aria-hidden="true"></span> {product.sku}</p>
+            <d:atom.typography tag="h1" variant="h1" class="nook-title">{product.title}</d:atom.typography>
+            <div class="nook-row nook-price-row">
+                <p class="nook-amount"><commerce:price amount="{product.price.price}" currency="{currency}" /></p>
+                <f:if condition="{reviews.enabled} && {product.ratingCount}">
+                    <a href="#reviews"><shop:rating score="{product.ratingAverage}" count="{product.ratingCount}" /></a>
+                </f:if>
+            </div>
+            <p class="nook-problem" lang="en">{product.shortDescription}</p>
+            <p lang="en">{product.description}</p>
+            <dl class="nook-facts">
+                <f:for each="{detail.groups}" as="group">
+                    <f:for each="{group.attributes}" as="attribute">
+                        <div>
+                            <dt><f:translate key="site_package.nook:attribute.{attribute.code}" default="{attribute.label}" /></dt>
+                            <dd lang="en">{attribute.text}</dd>
+                        </div>
+                    </f:for>
+                </f:for>
+            </dl>
+            <f:if condition="{detail.purchasable}">
+                <f:then><shop:buy product="{product}" cartPid="{nav.cartPid}" limits="{detail.quantityLimits}" /></f:then>
+                <f:else><d:atom.badge variant="secondary"><f:translate key="site_package.nook:unavailable" /></d:atom.badge></f:else>
+            </f:if>
+            <p class="nook-detail-note"><d:atom.icon name="map-pin" size="sm" /> <f:translate key="site_package.nook:pickup" /></p>
+        </div>
+    </article>
+    <f:if condition="{reviews.enabled} && {reviews.items}">
+        <f:render partial="Product/Reviews" arguments="{product:product, reviews:reviews}" />
+    </f:if>
+    <f:if condition="{detail.links.related}">
+        <section class="nook-related">
+            <h2><f:translate key="site_package.nook:related" /></h2>
+            <f:render partial="Product/Grid" arguments="{products:detail.links.related, currency:currency, settings:settings, photos:'{site:nookPhotos(products:detail.links.related)}'}" />
+        </section>
+    </f:if>
+</f:section>
+</html>

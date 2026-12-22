@@ -1,0 +1,68 @@
+# Only the fields mapped here are read from Solr. The keys are the public export column names.
+addresses:
+  type: tt_address
+  labels:
+    en: Addresses
+    de: Adressen
+    hu: Címek
+    zh: 地址
+  fields:
+    id: uid
+    organisation: company_stringS
+    city: city_stringM
+    country: country_stringM
+    industry: addressIndustry_stringS
+    services: addressServices_stringM
+    languages: addressLanguages_stringM
+    url: url
+
+events:
+  type: tx_sfeventmgt_domain_model_event
+  labels:
+    en: Events
+    de: Veranstaltungen
+    hu: Események
+    zh: 活动
+  fields:
+    id: uid
+    title: title
+    start: eventStart_dateS
+    end: eventEnd_dateS
+    venue: eventLocation_stringS
+    city: city_stringM
+    country: country_stringM
+    topics: eventTopic_stringM
+    format: eventFormat_stringM
+    url: url
+
+jobs:
+  type: tx_jobapplications_domain_model_posting
+  labels:
+    en: Job openings
+    de: Stellenangebote
+    hu: Állásajánlatok
+    zh: 招聘信息
+  fields:
+    id: uid
+    title: title
+    employer: jobEmployer_stringS
+    department: jobDivision_stringS
+    level: jobCareerLevel_stringS
+    employment: jobEmployment_stringM
+    city: city_stringM
+    country: country_stringM
+    url: url
+
+glossary:
+  type: tx_dpnglossary_domain_model_term
+  labels:
+    en: Glossary
+    de: Glossar
+    hu: Szószedet
+    zh: 术语表
+  fields:
+    id: uid
+    term: title
+    definition: abstract
+    kind: termType_stringS
+    url: url

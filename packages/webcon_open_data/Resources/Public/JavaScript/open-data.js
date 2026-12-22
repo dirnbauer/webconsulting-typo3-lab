@@ -1,0 +1,181 @@
+async function copy(root, value) {
+    const status = root.querySelector('[role="status"]');
+    status.textContent = '';
+    try {
+        await navigator.clipboard.writeText(value);
+        status.textContent = root.dataset.copied;
+        return true;
+    } catch {
+        status.textContent = root.dataset.copyFailed;
+        return false;
+    }
+}
+
+function catalogue(root) {
+    const form = root.querySelector('form');
+    const command = root.querySelector('[data-command]');
+    let url;
+    function update() {
+        const { dataset, format } = form.elements;
+        url = new URL(root.dataset.api + dataset.value + '.' + format.value, location.origin).href;
+        command.textContent = 'curl -H "Authorization: Bearer $OPEN_DATA_TOKEN" \\\n  "' + url + '?limit=10"';
+        root.querySelectorAll('[data-fields]').forEach(fields => {
+            fields.hidden = fields.dataset.fields !== dataset.value;
+        });
+        root.querySelector('[role="status"]').textContent = '';
+    }
+
+    form.addEventListener('change', update);
+    form.addEventListener('submit', event => event.preventDefault());
+    form.querySelector('[data-od-action="url"]').addEventListener('click', () => copy(root, url));
+    form.querySelector('[data-od-action="request"]').addEventListener('click', () => copy(root, command.textContent));
+    update();
+    root.querySelector('[data-copy-controls]').hidden = false;
+}
+
+function tokens(root) {
+    const form = root.querySelector('form');
+    const list = root.querySelector('[data-list]');
+    const status = root.querySelector('[role="status"]');
+    const notice = root.querySelector('[data-issued]');
+    const copySecret = root.querySelector('[data-od-action="secret"]');
+    const formatter = new Intl.DateTimeFormat(document.documentElement.lang || 'en', {
+        dateStyle: 'medium', timeStyle: 'short',
+    });
+    let csrf;
+    let issued;
+    let activeRequest;
+
+    function clearIssued() {
+        issued = undefined;
+        notice.hidden = true;
+        copySecret.disabled = true;
+    }
+
+    function displayDate(time, value) {
+        const date = new Date(Number(value) * 1000);
+        time.dateTime = date.toISOString();
+        time.textContent = formatter.format(date);
+    }
+
+    function render(records) {
+        list.replaceChildren();
+        for (const record of records) {
+            const row = root.querySelector('template').content.cloneNode(true);
+            row.querySelector('[data-label]').textContent = record.label;
+            row.querySelector('[data-id]').textContent = record.token_id;
+            displayDate(row.querySelector('[data-expires]'), record.expires_at);
+            const lastUsed = row.querySelector('[data-last-used]');
+            if (Number(record.last_used_at)) {
+                displayDate(lastUsed, record.last_used_at);
+            } else {
+                lastUsed.parentElement.remove();
+            }
+            row.querySelector('[data-od-action="identifier"]').addEventListener('click', () => copy(root, record.token_id));
+            row.querySelector('[data-od-action="delete"]').addEventListener('click', () => {
+                if (!activeRequest && window.confirm(root.dataset.confirm + ' “' + record.label + '”')) {
+                    send({action: 'delete', id: record.token_id});
+                }
+            });
+            list.append(row);
+        }
+        root.querySelector('[data-empty]').hidden = records.length !== 0;
+        root.querySelector('[data-maxed]').hidden = records.length < Number(root.dataset.max);
+        form.hidden = Boolean(issued) || records.length >= Number(root.dataset.max);
+    }
+
+    async function send(fields) {
+        if (activeRequest) return;
+        const controller = new AbortController();
+        activeRequest = controller;
+        root.setAttribute('aria-busy', 'true');
+        status.textContent = '';
+        try {
+            const response = await fetch(root.dataset.endpoint, {
+                signal: controller.signal,
+                cache: 'no-store',
+                mode: 'same-origin',
+                redirect: 'error',
+                method: fields ? 'POST' : 'GET',
+                headers: fields ? {'X-TYPO3-RequestToken': csrf} : {},
+                body: fields ? new URLSearchParams(fields) : undefined,
+            });
+            if (!response.ok) {
+                status.textContent = response.status === 429 ? root.dataset.rateLimit : root.dataset.error;
+                return;
+            }
+            const result = await response.json();
+            if (controller.signal.aborted) return;
+            if (result.requestToken) csrf = result.requestToken;
+            if (fields?.action === 'delete') {
+                if (fields.id === issued?.id) clearIssued();
+                status.textContent = root.dataset.deleted;
+            }
+            if (result.secret) {
+                // Keep the secret only in this closure. It never becomes a DOM attribute, form value or URL.
+                issued = {id: result.id, secret: result.secret};
+                form.reset();
+                notice.hidden = false;
+                copySecret.disabled = false;
+                notice.querySelector('h3').focus();
+            }
+            render(result.tokens);
+            if (fields?.action === 'delete') {
+                (form.hidden ? root.querySelector('[data-od-action="identifier"]') : form.elements.label)?.focus();
+            }
+        } catch {
+            if (!controller.signal.aborted) status.textContent = root.dataset.error;
+        } finally {
+            if (activeRequest === controller) {
+                activeRequest = undefined;
+                root.removeAttribute('aria-busy');
+            }
+        }
+    }
+
+    form.addEventListener('submit', event => {
+        event.preventDefault();
+        if (issued || activeRequest) return;
+        if (!navigator.clipboard?.writeText) {
+            status.textContent = root.dataset.copyFailed;
+            return;
+        }
+        send({action: 'create', label: form.elements.label.value, days: form.elements.days.value});
+    });
+
+    function dismiss() {
+        clearIssued();
+        form.hidden = list.childElementCount >= Number(root.dataset.max);
+        (form.hidden ? root.querySelector('[data-od-action="identifier"]') : form.elements.label)?.focus();
+    }
+    copySecret.addEventListener('click', async () => {
+        if (!issued || copySecret.disabled) return;
+        copySecret.disabled = true;
+        if (await copy(root, issued.secret)) {
+            dismiss();
+        } else {
+            copySecret.disabled = false;
+        }
+    });
+    root.querySelector('[data-od-action="dismiss"]').addEventListener('click', dismiss);
+    // A previous member's profile may survive a logout in the browser's back/forward cache.
+    window.addEventListener('pagehide', () => {
+        activeRequest?.abort();
+        activeRequest = csrf = undefined;
+        root.removeAttribute('aria-busy');
+        clearIssued();
+        form.reset();
+        form.hidden = true;
+        list.replaceChildren();
+        status.textContent = '';
+        root.querySelector('[data-empty]').hidden = true;
+        root.querySelector('[data-maxed]').hidden = true;
+    });
+    window.addEventListener('pageshow', event => {
+        if (event.persisted) send();
+    });
+    send();
+}
+
+document.querySelectorAll('[data-od-catalog]').forEach(catalogue);
+document.querySelectorAll('[data-od-tokens]').forEach(tokens);

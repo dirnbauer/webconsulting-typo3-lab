@@ -1,0 +1,9 @@
+<f:variable name="variant" value="{f:if(condition: variant, then: variant, else: 'default')}"/>
+<f:if condition="{href}">
+    <f:then><a href="{href}" class="od-button od-button--{variant}"><f:translate key="{label}" domain="webcon_open_data.messages"/></a></f:then>
+    <f:else>
+        <button type="{f:if(condition: submit, then: 'submit', else: 'button')}" class="od-button od-button--{variant}" data-od-action="{action}">
+            <f:translate key="{label}" domain="webcon_open_data.messages"/>
+        </button>
+    </f:else>
+</f:if>

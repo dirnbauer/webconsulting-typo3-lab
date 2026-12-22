@@ -1,0 +1,38 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers"
+      xmlns:d="http://typo3.org/ns/Webconsulting/Desiderio/Components/ComponentCollection"
+      xmlns:shop="http://typo3.org/ns/Webconsulting/SitePackage/Components/ShopCollection"
+      xmlns:commerce="http://typo3.org/ns/WapplerSystems/Commerce/ViewHelpers"
+      data-namespace-typo3-fluid="true">
+<ul class="nook-lines">
+    <f:for each="{lines}" as="line">
+        <li class="nook-line">
+            <f:variable name="link" value="{f:uri.page(pageUid:settings.detailPid, additionalParams:{tx_wscommerce_productdetail:{controller:'Product',action:'show',product:line.linkProduct}})}" />
+            <a class="nook-preview" href="{link}">
+                <f:if condition="{line.image}"><f:image image="{line.image}" maxWidth="276" alt="" /></f:if>
+                <span><strong>{line.title}</strong><small>{line.sku} · <commerce:price amount="{line.unitPrice}" currency="{currency}" /></small></span>
+            </a>
+            <f:if condition="{editing}">
+                <span class="nook-line-subtotal"><f:translate key="site_package.nook:subtotal" /> ({line.quantity})</span>
+            </f:if>
+            <strong><commerce:price amount="{line.rowTotal}" currency="{currency}" /></strong>
+            <f:if condition="{editing}">
+                <f:then>
+                    <div class="nook-edit">
+                        <div class="nook-edit-qty">
+                            <shop:quantity name="tx_wscommerce_cart[quantities][{line.uid}]" value="{line.quantity}" label="{line.title}"
+                                           min="{1}" max="{line.maxQuantity}" step="{line.quantityStep}" />
+                            <d:atom.button type="submit" variant="ghost" size="sm"><f:translate key="site_package.nook:update" /><span class="sr-only"> {line.title}</span></d:atom.button>
+                        </div>
+                        <d:atom.button type="submit" variant="ghost" size="sm" class="nook-remove"
+                                       attributes="{form:'nook-remove-line', name:'tx_wscommerce_cart[item]', value:line.uid}">
+                            <shop:mark name="remove" />
+                            <span><f:translate key="site_package.nook:remove" /><span class="sr-only"> {line.title}</span></span>
+                        </d:atom.button>
+                    </div>
+                </f:then>
+                <f:else><span class="nook-line-count"><f:translate key="site_package.nook:quantity" /> {line.quantity}</span></f:else>
+            </f:if>
+        </li>
+    </f:for>
+</ul>
+</html>

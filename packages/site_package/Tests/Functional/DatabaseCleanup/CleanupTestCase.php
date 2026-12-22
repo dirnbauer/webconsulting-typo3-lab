@@ -30,7 +30,7 @@ use Webconsulting\SitePackage\DatabaseCleanup\CleanupPlanner;
  */
 abstract class CleanupTestCase extends FunctionalTestCase
 {
-    protected array $coreExtensionsToLoad = ['extbase', 'fluid', 'frontend', 'workspaces', 'redirects', 'lowlevel'];
+    protected array $coreExtensionsToLoad = ['extbase', 'fluid', 'frontend', 'filelist', 'workspaces', 'redirects', 'lowlevel'];
 
     protected array $testExtensionsToLoad = [
         'in2code/powermail',

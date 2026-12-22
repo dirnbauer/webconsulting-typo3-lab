@@ -1,0 +1,37 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers"
+      xmlns:d="http://typo3.org/ns/Webconsulting/Desiderio/Components/ComponentCollection"
+      xmlns:shop="http://typo3.org/ns/Webconsulting/SitePackage/Components/ShopCollection"
+      xmlns:commerce="http://typo3.org/ns/WapplerSystems/Commerce/ViewHelpers"
+      data-namespace-typo3-fluid="true">
+<f:layout name="Default" />
+<f:section name="Main">
+    <d:atom.typography tag="h1" variant="h1" class="nook-title"><f:translate key="site_package.nook:checkout" /></d:atom.typography>
+    <f:if condition="{summary.cart.lines}">
+        <f:then>
+            <div class="nook-order">
+                <f:render partial="Bag/Lines" arguments="{lines:summary.cart.lines, settings:settings, currency:currency}" />
+                <aside class="nook-totals">
+                    <h2><f:translate key="site_package.nook:summary" /></h2>
+                    <div class="nook-row"><span><f:translate key="site_package.nook:subtotal" /> ({summary.cart.itemCount})</span><span><commerce:price amount="{summary.goodsTotal}" currency="{currency}" /></span></div>
+                    <div class="nook-row"><span><f:translate key="site_package.nook:collectionPoint" /></span><span><commerce:price amount="{summary.shippingCost}" currency="{currency}" /></span></div>
+                    <div class="nook-row nook-total"><strong><f:translate key="site_package.nook:total" /></strong><strong><commerce:price amount="{summary.grandTotal}" currency="{currency}" /></strong></div>
+                    <f:if condition="{summary.taxLines}">
+                        <small><f:translate key="site_package.nook:vat" /> <commerce:price amount="{summary.taxTotal}" currency="{currency}" /></small>
+                    </f:if>
+                    <p><f:translate key="site_package.nook:explain" /></p>
+                    <f:comment>Finish the simulation using the native cart action. No order form or payment finisher is rendered.</f:comment>
+                    <form method="post" action="{f:uri.page(pageUid:nav.cartPid)}">
+                        <input type="hidden" name="tx_wscommerce_cart[action]" value="update" />
+                        <f:for each="{summary.cart.lines}" as="line">
+                            <input type="hidden" name="tx_wscommerce_cart[quantities][{line.uid}]" value="0" />
+                        </f:for>
+                        <d:atom.button type="submit" class="nook-btn" size="lg"><f:translate key="site_package.nook:finish" /> <d:atom.icon name="check" /></d:atom.button>
+                    </form>
+                    <f:link.page pageUid="{nav.cartPid}" class="nook-review"><f:translate key="site_package.nook:editBag" /></f:link.page>
+                </aside>
+            </div>
+        </f:then>
+        <f:else><shop:empty shopPid="{nav.shopPid}" /></f:else>
+    </f:if>
+</f:section>
+</html>

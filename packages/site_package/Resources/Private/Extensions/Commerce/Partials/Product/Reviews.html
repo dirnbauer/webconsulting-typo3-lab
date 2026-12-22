@@ -1,0 +1,40 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers"
+      xmlns:shop="http://typo3.org/ns/Webconsulting/SitePackage/Components/ShopCollection"
+      xmlns:commerce="http://typo3.org/ns/WapplerSystems/Commerce/ViewHelpers"
+      data-namespace-typo3-fluid="true">
+<section class="nook-reviews" id="reviews" aria-labelledby="nook-reviews-heading">
+    <div class="nook-overview">
+        <h2 id="nook-reviews-heading"><f:translate key="site_package.nook:reviews" /></h2>
+        <div class="nook-score">
+            <strong><commerce:number value="{product.ratingAverage}" maxDecimals="1" /></strong>
+            <shop:rating score="{product.ratingAverage}" />
+            <span>({product.ratingCount})</span>
+        </div>
+        <ul class="nook-distribution">
+            <f:for each="{reviews.distribution}" as="row">
+                <li>
+                    <span>{row.stars} <f:if condition="{row.stars} == 1"><f:then><f:translate key="site_package.nook:star" /></f:then><f:else><f:translate key="site_package.nook:stars" /></f:else></f:if></span>
+                    <meter min="0" max="100" value="{row.percent}" aria-hidden="true">{row.percent}%</meter>
+                    <span>{row.count}</span>
+                </li>
+            </f:for>
+        </ul>
+        <p><f:translate key="site_package.nook:reviewIntro" /></p>
+    </div>
+    <ul class="nook-feedback">
+        <f:for each="{reviews.items}" as="review">
+            <li>
+                <div class="nook-row">
+                    <shop:rating score="{review.rating}" />
+                    <span>{review.author}</span>
+                </div>
+                <h3 lang="en">{review.title}</h3>
+                <p lang="en">{review.text}</p>
+                <f:if condition="{review.answer}">
+                    <blockquote><strong><f:translate key="site_package.nook:reviewReply" /></strong> <span lang="en">{review.answer}</span></blockquote>
+                </f:if>
+            </li>
+        </f:for>
+    </ul>
+</section>
+</html>

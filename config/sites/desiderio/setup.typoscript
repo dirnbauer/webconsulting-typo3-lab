@@ -1,6 +1,9 @@
 # Desiderio → Styled extensions → Powermail → Demo forms → individual form.
 lib.fluidPage.dataProcessing.10.levels = 5
 
+@import 'EXT:site_package/Configuration/TypoScript/Nook/setup.typoscript'
+@import 'EXT:site_package/Configuration/TypoScript/Nook/storefront.typoscript'
+
 # Only direct extension pages get the homepage opening. Their search, list
 # and detail pages keep their own headers. The menu respects visitor access.
 lib.labExtensionHero = TEXT

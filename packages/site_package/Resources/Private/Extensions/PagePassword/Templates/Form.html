@@ -1,0 +1,49 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers"
+      xmlns:d="http://typo3.org/ns/Webconsulting/Desiderio/Components/ComponentCollection"
+      data-namespace-typo3-fluid="true">
+
+<f:asset.css identifier="lab-page-password" href="EXT:site_package/Resources/Public/Css/page-password.css" />
+<f:variable name="inputClass"><d:atom.controlClass slot="input" /></f:variable>
+<f:variable name="demoPage" value="{f:constant(name: 'Webconsulting\SitePackage\Features\PagePassword\Demo::SECRET')}" />
+
+<div class="lab-studio lab-studio--form">
+    <d:molecule.card class="lab-studio__card">
+        <div class="lab-studio__cover" aria-hidden="true">
+            <span class="lab-studio__seal"><d:atom.icon name="lock" size="xl" /></span>
+        </div>
+        <d:molecule.cardContent class="lab-studio__body">
+            <d:atom.badge variant="secondary">Password protected</d:atom.badge>
+            <d:atom.typography tag="h2" variant="h2">Unlock this page</d:atom.typography>
+            <p>Enter the shared password. You can revisit this page during your browser session.</p>
+
+            <f:flashMessages as="errors">
+                <f:for each="{errors}" as="error">
+                    <d:molecule.alert variant="destructive" role="alert">
+                        <d:molecule.alertDescription>{error.message}</d:molecule.alertDescription>
+                    </d:molecule.alert>
+                </f:for>
+            </f:flashMessages>
+
+            <f:form id="page-password-login" action="login" method="post" requestToken="{requestToken}">
+                <d:molecule.field role="">
+                    <d:molecule.fieldLabel for="page-password">Page password</d:molecule.fieldLabel>
+                    <f:form.password id="page-password" name="password" required="required"
+                                     autocomplete="current-password" data-slot="input"
+                                     class="{inputClass -> f:format.trim()}" />
+                </d:molecule.field>
+                <f:form.hidden name="redirect_uri" value="{redirectUri}" />
+                <f:form.hidden name="uid" value="{protectedPageId}" />
+                <f:form.hidden name="language" value="{protectedPageLanguageId}" />
+                <d:atom.button type="submit" size="lg">
+                    Unlock page <d:atom.icon name="arrow-right" size="sm" />
+                </d:atom.button>
+            </f:form>
+
+            <f:if condition="{protectedPageId} == {demoPage}">
+                <f:variable name="intro" value="{f:constant(name: 'Webconsulting\SitePackage\Features\PagePassword\Demo::INTRO')}" />
+                <d:atom.link href="{f:uri.page(pageUid: intro)}">Find the demo password</d:atom.link>
+            </f:if>
+        </d:molecule.cardContent>
+    </d:molecule.card>
+</div>
+</html>

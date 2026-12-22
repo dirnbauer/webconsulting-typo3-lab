@@ -4,6 +4,14 @@ declare(strict_types=1);
 
 defined('TYPO3') or die();
 
+// Only sitepackage:seed-autotranslate may send this demo to the translator.
+// In particular, keep the extension's automatic hooks off unrelated tables
+// without a TCA language field (null array keys are deprecated in PHP 8.5).
+unset(
+    $GLOBALS['TYPO3_CONF_VARS']['SC_OPTIONS']['t3lib/class.t3lib_tcemain.php']['processDatamapClass']['autotranslate'],
+    $GLOBALS['TYPO3_CONF_VARS']['SC_OPTIONS']['t3lib/class.t3lib_tcemain.php']['processCmdmapClass']['autotranslate'],
+);
+
 // Keep the compiled Vite manifest as the reliable default. The official
 // Vite Asset Collector otherwise enables its development server
 // automatically for every DDEV request, even when no Vite process is

@@ -1,0 +1,9 @@
+# Fictional products should stay out of public product feeds.
+plugin.tx_seo.config.xmlSitemap.sitemaps.wscommerceProducts >
+
+[traverse(page, "slug") matches "#^/desiderio/extensions/shop(/|$)#"]
+# The shop templates render their own heading, including the product name.
+lib.pageHeadingOwnedByContent.140 = TEXT
+lib.pageHeadingOwnedByContent.140.value = 1
+
+[END]

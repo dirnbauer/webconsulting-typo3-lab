@@ -124,9 +124,13 @@ ddev exec "${reseed[@]}" vendor/bin/typo3 sitepackage:content:translate --site=d
 # Sample records that bring their own translations. They need the translated
 # pages above.
 echo "==> Sample records of the extension topics"
-for topic in glossary jobs members downloads addresses; do
+for topic in glossary jobs members downloads addresses open-data solr-content page-password shop kuma-health; do
   ddev exec "${reseed[@]}" vendor/bin/typo3 "sitepackage:seed-${topic}" --no-interaction
 done
+# Keep the single illustrated translation reproducible, even without an API account.
+ddev exec "${reseed[@]}" vendor/bin/typo3 sitepackage:seed-autotranslate --translate-de-local --no-interaction
+# The shop pages are created after the general translation pass. Leave the product folder in English.
+ddev exec "${reseed[@]}" vendor/bin/typo3 sitepackage:content:translate --site=desiderio --pages=12300 --recursive --tables=pages,tt_content --no-interaction
 # The reseed creates the start page's elements anew, as full-width tiles. The
 # start page is "Stage and Wall": its backend layout and the tile widths of
 # the design are put back (idempotent; translations follow the default

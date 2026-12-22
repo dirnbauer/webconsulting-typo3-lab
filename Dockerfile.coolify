@@ -57,7 +57,7 @@ RUN apt-get update \
         /etc/locale.gen \
     && locale-gen \
     && docker-php-ext-configure gd --with-freetype --with-jpeg --with-webp \
-    && docker-php-ext-install -j"$(nproc)" gd intl mysqli pcntl pdo_mysql soap zip \
+    && docker-php-ext-install -j"$(nproc)" bcmath gd intl mysqli pcntl pdo_mysql soap zip \
     && a2enmod deflate expires headers remoteip rewrite setenvif \
     && rm -rf /var/lib/apt/lists/*
 

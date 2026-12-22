@@ -1,0 +1,43 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers"
+      xmlns:d="http://typo3.org/ns/Webconsulting/Desiderio/Components/ComponentCollection"
+      xmlns:site="http://typo3.org/ns/Webconsulting/SitePackage/ViewHelpers"
+      xmlns:shop="http://typo3.org/ns/Webconsulting/SitePackage/Components/ShopCollection"
+      data-namespace-typo3-fluid="true">
+<f:asset.css identifier="nook" href="EXT:site_package/Resources/Public/Css/nook.css" />
+<f:asset.script identifier="nook" src="EXT:site_package/Resources/Public/JavaScript/nook.js" defer="true" />
+<f:variable name="nav" value="{site:nookNavigation()}" />
+<div class="nook" data-nook="" data-summary="{nav.summaryUrl}">
+    <nav class="nook-bar" aria-label="Nook">
+        <f:link.page pageUid="{nav.shopPid}" class="nook-brand" aria-label="Nook">
+            <svg viewBox="0 0 42 38" aria-hidden="true" width="42" height="38" fill="currentColor">
+                <path d="M1 34V15L20 4l8 5-18 10v15zm12 0V21l18-10 9 5v18h-9V21l-9 5v8z"/>
+            </svg>
+            Nook
+        </f:link.page>
+        <span class="nook-caption"><f:translate key="site_package.nook:tagline" /></span>
+        <div class="nook-actions">
+            <f:if condition="{nav.currentPid} != {nav.shopPid}">
+                <d:atom.button href="{f:uri.page(pageUid: nav.shopPid, section: 'collection')}" variant="ghost" class="nook-back"
+                               attributes="{aria-label: '{f:translate(key: \'site_package.nook:browse\')}'}">
+                    <d:atom.icon name="arrow-left" size="sm" /> <f:translate key="site_package.nook:browse" />
+                </d:atom.button>
+            </f:if>
+            <d:atom.button href="{f:uri.page(pageUid: nav.cartPid)}" variant="outline" class="nook-bag">
+                <shop:mark name="bag" />
+                <f:translate key="site_package.nook:bag" />
+                <span data-count="" hidden="hidden"></span>
+            </d:atom.button>
+        </div>
+    </nav>
+    <f:render section="Main" arguments="{_all}" />
+    <aside class="nook-note">
+        <d:atom.icon name="info" size="sm" />
+        <p><f:translate key="site_package.nook:disclaimer" /></p>
+    </aside>
+    <div class="nook-toast" role="status" aria-live="polite" hidden="hidden">
+        <span data-message=""></span>
+        <f:link.page pageUid="{nav.cartPid}"><f:translate key="site_package.nook:viewBag" /> <shop:mark name="open" /></f:link.page>
+        <button type="button" aria-label="{f:translate(key:'site_package.nook:close')}" data-dismiss=""><d:atom.icon name="x" size="sm" /></button>
+    </div>
+</div>
+</html>

@@ -17,7 +17,7 @@ use Webconsulting\SitePackage\Powermail\FriendlyCaptchaValidator;
 
 final class PowermailIntegrationTest extends FunctionalTestCase
 {
-    protected array $coreExtensionsToLoad = ['backend', 'frontend', 'extbase', 'fluid', 'scheduler'];
+    protected array $coreExtensionsToLoad = ['backend', 'frontend', 'filelist', 'extbase', 'fluid', 'scheduler'];
     protected array $testExtensionsToLoad = ['in2code/powermail', 'studiomitte/friendlycaptcha'];
 
     public function testOnlyConfiguredFormsPassTheOriginalSubmissionAndOptinChecks(): void

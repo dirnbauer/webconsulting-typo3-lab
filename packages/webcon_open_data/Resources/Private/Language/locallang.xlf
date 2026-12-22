@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xliff version="2.0" xmlns="urn:oasis:names:tc:xliff:document:2.0" srcLang="en">
+  <file id="webcon-open-data">
+    <unit id="plugin.catalog"><segment><source>Open Data catalogue</source></segment></unit>
+    <unit id="plugin.tokens"><segment><source>Open Data access tokens</source></segment></unit>
+    <unit id="catalog.title"><segment><source>Build an API request</source></segment></unit>
+    <unit id="catalog.member"><segment><source>Choose a dataset and a format. You can create an access token in your profile.</source></segment></unit>
+    <unit id="catalog.guest"><segment><source>Register and sign in to create an access token in your profile. You can prepare a request here before you sign in.</source></segment></unit>
+    <unit id="registrationRequired"><segment><source>Access tokens require a personal account. Sign out, register and confirm your registration.</source></segment></unit>
+    <unit id="manage"><segment><source>Manage tokens</source></segment></unit>
+    <unit id="login"><segment><source>Sign in</source></segment></unit>
+    <unit id="logout"><segment><source>Sign out</source></segment></unit>
+    <unit id="register"><segment><source>Register</source></segment></unit>
+    <unit id="dataset"><segment><source>Dataset</source></segment></unit>
+    <unit id="format"><segment><source>Export format</source></segment></unit>
+    <unit id="copyRequest"><segment><source>Copy command</source></segment></unit>
+    <unit id="copyUrl"><segment><source>Copy URL</source></segment></unit>
+    <unit id="commandHint"><segment><source>Set OPEN_DATA_TOKEN to your secret in the terminal. The command retrieves the first ten records.</source></segment></unit>
+    <unit id="fields"><segment><source>Fields</source></segment></unit>
+    <unit id="pagination"><segment><source>Use limit to request up to %1$d records and offset to skip records. Each account can make %2$d requests per minute across all datasets.</source></segment></unit>
+    <unit id="tokens.title"><segment><source>Open Data access tokens</source></segment></unit>
+    <unit id="tokens.hint"><segment><source>Use a separate token for each application. Up to %2$d tokens share %1$d requests per minute. Tokens stop working when your account expires.</source></segment></unit>
+    <unit id="label"><segment><source>Token name</source></segment></unit>
+    <unit id="exampleLabel"><segment><source>Event calendar</source></segment></unit>
+    <unit id="duration"><segment><source>Expires in</source></segment></unit>
+    <unit id="days.1"><segment><source>1 day</source></segment></unit>
+    <unit id="days.7"><segment><source>7 days</source></segment></unit>
+    <unit id="days.30"><segment><source>30 days</source></segment></unit>
+    <unit id="days.90"><segment><source>90 days</source></segment></unit>
+    <unit id="create"><segment><source>Create token</source></segment></unit>
+    <unit id="issued"><segment><source>Copy your secret now</source></segment></unit>
+    <unit id="copyOnce"><segment><source>You can copy this secret once. Store it in your password manager. Once you close this message, you will need a new token to get another secret.</source></segment></unit>
+    <unit id="copySecret"><segment><source>Copy secret</source></segment></unit>
+    <unit id="dismiss"><segment><source>Close</source></segment></unit>
+    <unit id="empty"><segment><source>You have no active tokens.</source></segment></unit>
+    <unit id="maxed"><segment><source>Delete a token before creating another one.</source></segment></unit>
+    <unit id="expires"><segment><source>Expires</source></segment></unit>
+    <unit id="lastUsed"><segment><source>Last used</source></segment></unit>
+    <unit id="copyId"><segment><source>Copy ID</source></segment></unit>
+    <unit id="delete"><segment><source>Delete</source></segment></unit>
+    <unit id="confirm"><segment><source>Delete this token? Applications using it will immediately lose access.</source></segment></unit>
+    <unit id="deleted"><segment><source>Token deleted.</source></segment></unit>
+    <unit id="copied"><segment><source>Copied to clipboard.</source></segment></unit>
+    <unit id="copyFailed"><segment><source>Allow clipboard access in your browser and try again.</source></segment></unit>
+    <unit id="error"><segment><source>Check your sign-in and reload the page to try again.</source></segment></unit>
+    <unit id="rateLimit"><segment><source>Too many requests. Try again in a minute.</source></segment></unit>
+    <unit id="requiresJs"><segment><source>Enable JavaScript to manage tokens and copy your secret.</source></segment></unit>
+  </file>
+</xliff>

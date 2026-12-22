@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xliff version="2.0" xmlns="urn:oasis:names:tc:xliff:document:2.0" srcLang="en" trgLang="zh">
+  <file id="webcon-open-data">
+    <unit id="plugin.catalog"><segment state="final"><source>Open Data catalogue</source><target>开放数据目录</target></segment></unit>
+    <unit id="plugin.tokens"><segment state="final"><source>Open Data access tokens</source><target>开放数据访问令牌</target></segment></unit>
+    <unit id="catalog.title"><segment state="final"><source>Build an API request</source><target>生成 API 请求</target></segment></unit>
+    <unit id="catalog.member"><segment state="final"><source>Choose a dataset and a format. You can create an access token in your profile.</source><target>选择数据集和格式。您可以在个人资料中创建访问令牌。</target></segment></unit>
+    <unit id="catalog.guest"><segment state="final"><source>Register and sign in to create an access token in your profile. You can prepare a request here before you sign in.</source><target>注册并登录后，即可在个人资料中创建访问令牌。您也可以先在此生成请求。</target></segment></unit>
+    <unit id="registrationRequired"><segment state="final"><source>Access tokens require a personal account. Sign out, register and confirm your registration.</source><target>访问令牌需要个人账户。请先退出登录，再自行注册并确认注册信息。</target></segment></unit>
+    <unit id="manage"><segment state="final"><source>Manage tokens</source><target>管理令牌</target></segment></unit>
+    <unit id="login"><segment state="final"><source>Sign in</source><target>登录</target></segment></unit>
+    <unit id="logout"><segment state="final"><source>Sign out</source><target>退出登录</target></segment></unit>
+    <unit id="register"><segment state="final"><source>Register</source><target>注册</target></segment></unit>
+    <unit id="dataset"><segment state="final"><source>Dataset</source><target>数据集</target></segment></unit>
+    <unit id="format"><segment state="final"><source>Export format</source><target>导出格式</target></segment></unit>
+    <unit id="copyRequest"><segment state="final"><source>Copy command</source><target>复制命令</target></segment></unit>
+    <unit id="copyUrl"><segment state="final"><source>Copy URL</source><target>复制网址</target></segment></unit>
+    <unit id="commandHint"><segment state="final"><source>Set OPEN_DATA_TOKEN to your secret in the terminal. The command retrieves the first ten records.</source><target>在终端中将 OPEN_DATA_TOKEN 环境变量设为您的密钥。此命令将获取前十条记录。</target></segment></unit>
+    <unit id="fields"><segment state="final"><source>Fields</source><target>字段</target></segment></unit>
+    <unit id="pagination"><segment state="final"><source>Use limit to request up to %1$d records and offset to skip records. Each account can make %2$d requests per minute across all datasets.</source><target>使用 limit 参数可请求最多 %1$d 条记录，使用 offset 参数可跳过指定数量的记录。每个账户每分钟最多可发送 %2$d 次请求。</target></segment></unit>
+    <unit id="tokens.title"><segment state="final"><source>Open Data access tokens</source><target>开放数据访问令牌</target></segment></unit>
+    <unit id="tokens.hint"><segment state="final"><source>Use a separate token for each application. Up to %2$d tokens share %1$d requests per minute. Tokens stop working when your account expires.</source><target>建议每个应用使用单独的令牌。最多 %2$d 个令牌，每分钟合计可发送 %1$d 次请求。账户到期时，令牌也会失效。</target></segment></unit>
+    <unit id="label"><segment state="final"><source>Token name</source><target>令牌名称</target></segment></unit>
+    <unit id="exampleLabel"><segment state="final"><source>Event calendar</source><target>活动日历</target></segment></unit>
+    <unit id="duration"><segment state="final"><source>Expires in</source><target>有效期</target></segment></unit>
+    <unit id="days.1"><segment state="final"><source>1 day</source><target>1 天</target></segment></unit>
+    <unit id="days.7"><segment state="final"><source>7 days</source><target>7 天</target></segment></unit>
+    <unit id="days.30"><segment state="final"><source>30 days</source><target>30 天</target></segment></unit>
+    <unit id="days.90"><segment state="final"><source>90 days</source><target>90 天</target></segment></unit>
+    <unit id="create"><segment state="final"><source>Create token</source><target>创建令牌</target></segment></unit>
+    <unit id="issued"><segment state="final"><source>Copy your secret now</source><target>请立即复制密钥</target></segment></unit>
+    <unit id="copyOnce"><segment state="final"><source>You can copy this secret once. Store it in your password manager. Once you close this message, you will need a new token to get another secret.</source><target>此密钥只能复制一次，请将其保存在密码管理器中。关闭此消息后，您需要创建新令牌才能获取新的密钥。</target></segment></unit>
+    <unit id="copySecret"><segment state="final"><source>Copy secret</source><target>复制密钥</target></segment></unit>
+    <unit id="dismiss"><segment state="final"><source>Close</source><target>关闭</target></segment></unit>
+    <unit id="empty"><segment state="final"><source>You have no active tokens.</source><target>目前没有有效令牌。</target></segment></unit>
+    <unit id="maxed"><segment state="final"><source>Delete a token before creating another one.</source><target>请先删除一个令牌，再创建新令牌。</target></segment></unit>
+    <unit id="expires"><segment state="final"><source>Expires</source><target>到期时间</target></segment></unit>
+    <unit id="lastUsed"><segment state="final"><source>Last used</source><target>上次使用时间</target></segment></unit>
+    <unit id="copyId"><segment state="final"><source>Copy ID</source><target>复制标识符</target></segment></unit>
+    <unit id="delete"><segment state="final"><source>Delete</source><target>删除</target></segment></unit>
+    <unit id="confirm"><segment state="final"><source>Delete this token? Applications using it will immediately lose access.</source><target>要删除此令牌吗？使用此令牌的应用将立即失去访问权限。</target></segment></unit>
+    <unit id="deleted"><segment state="final"><source>Token deleted.</source><target>令牌已删除。</target></segment></unit>
+    <unit id="copied"><segment state="final"><source>Copied to clipboard.</source><target>已复制到剪贴板。</target></segment></unit>
+    <unit id="copyFailed"><segment state="final"><source>Allow clipboard access in your browser and try again.</source><target>请允许浏览器访问剪贴板，然后重试。</target></segment></unit>
+    <unit id="error"><segment state="final"><source>Check your sign-in and reload the page to try again.</source><target>请检查登录状态，重新加载页面后再试。</target></segment></unit>
+    <unit id="rateLimit"><segment state="final"><source>Too many requests. Try again in a minute.</source><target>请求过多，请在一分钟后重试。</target></segment></unit>
+    <unit id="requiresJs"><segment state="final"><source>Enable JavaScript to manage tokens and copy your secret.</source><target>请启用 JavaScript 以管理令牌并复制密钥。</target></segment></unit>
+  </file>
+</xliff>

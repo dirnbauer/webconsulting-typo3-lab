@@ -81,6 +81,17 @@
 			"only": ["webconsulting/webcon-newsletter"]
 		},
 		{
+			"name": "webcon-open-data",
+			"type": "path",
+			"url": "packages/webcon_open_data",
+			"options": {
+				"symlink": true,
+				"versions": {
+					"webconsulting/webcon-open-data": "0.1.0"
+				}
+			}
+		},
+		{
 			"name": "webcon-secure-downloads",
 			"type": "path",
 			"url": "packages/webcon_secure_downloads",
@@ -189,6 +200,8 @@
 	"require": {
 		"php": "^8.5",
 		"apache-solr-for-typo3/solr": "^14.0.2",
+		"apicodo/kuma-health": "^1.0",
+		"deepl/deepl-php": "1.21.0",
 		"derhansen/sf-event-mgt-contentelements": "^4.0",
 		"derhansen/sf_event_mgt": "^9.0.7",
 		"featdd/dpn-glossary": "^7.0.3",
@@ -212,12 +225,14 @@
 		"netresearch/t3-cowriter": "^3.28.11",
 		"paragonie/sodium_compat": "^2.6.0",
 		"praetorius/vite-asset-collector": "^2.0.1",
+		"rovitch/page-password": "^1.4.2",
 		"sgalinski/sg-apicore": "^3.2.0",
 		"studiomitte/friendlycaptcha": "~2.3.0",
 		"studiomitte/solr-numbered-pagination": "^1.0.5",
 		"supseven/inline-page-module": "^4.0.5",
 		"t3g/blog": "^14.0.1",
 		"t3monitor/t3monitoring_client": "^11.0",
+		"thieleundklose/autotranslate": "^3.8",
 		"typo3/class-alias-loader": "^2.0.1",
 		"typo3/cms-adminpanel": "^14.3.12",
 		"typo3/cms-backend": "^14.3.12",
@@ -251,6 +266,7 @@
 		"typo3/cms-webhooks": "^14.3.12",
 		"typo3/cms-workspaces": "^14.3.12",
 		"typo3/theme-camino": "^14.3.12",
+		"wapplersystems/commerce": "^14.0.1",
 		"wapplersystems/multisite-belogin": "^14.2.0",
 		"webconsulting/agent-nexus": "^4.2.1",
 		"webconsulting/agentation": "^1.5.2",
@@ -275,8 +291,9 @@
 		"webconsulting/webcon-jev": "^0.3.5",
 		"webconsulting/webcon-jobapplications": "^0.1.0",
 		"webconsulting/webcon-newsletter": "^0.1.0-alpha6",
+		"webconsulting/webcon-open-data": "^0.1.0",
 		"webconsulting/webcon-secure-downloads": "^0.1.0",
-		"webconsulting/webcon-templates": "^1.0.8",
+		"webconsulting/webcon-templates": "^1.0.9",
 		"webconsulting/workos-auth": "^2.4.0"
 	},
 	"require-dev": {
@@ -284,6 +301,9 @@
 		"phpunit/phpunit": "^13.5.1",
 		"saschaegerer/phpstan-typo3": "^3.1",
 		"typo3/testing-framework": "^9.2"
+	},
+	"replace": {
+		"deeplcom/deepl-php": "1.21.0"
 	},
 	"scripts": {
 		"lab-relink": "sh -c 'test -s .lab-links || exit 0; bash Build/Scripts/lab-link.sh --relink || echo \"lab-relink failed: run Build/Scripts/lab-link.sh --relink\"'",

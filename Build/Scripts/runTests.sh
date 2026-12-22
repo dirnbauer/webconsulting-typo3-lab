@@ -47,7 +47,7 @@ case "${SUITE}" in
         vendor/bin/phpstan analyse --configuration=Build/phpstan/phpstan.neon --memory-limit=512M --no-progress
         ;;
     phpLint|lint)
-        find packages/site_package -name '*.php' -not -path '*/vendor/*' -print0 \
+        find packages/site_package packages/webcon_open_data -name '*.php' -not -path '*/vendor/*' -print0 \
             | xargs -0 -n 1 php -l
         ;;
     unit)
@@ -92,7 +92,7 @@ case "${SUITE}" in
             YAML_FILE_COUNT=$((YAML_FILE_COUNT + 1))
         # Match the repository-owned scope used by PHP lint. Local packages/*
         # can contain ignored development checkouts with other YAML dialects.
-        done < <(find config packages/site_package -type f \( -name '*.yaml' -o -name '*.yml' \) \
+        done < <(find config packages/site_package packages/webcon_open_data -type f \( -name '*.yaml' -o -name '*.yml' \) \
             -not -path '*/vendor/*' -not -path '*/node_modules/*' -print0)
         echo "Validated ${YAML_FILE_COUNT} YAML files."
         ;;

@@ -1,0 +1,81 @@
+<f:layout name="{layout}"/>
+<f:section name="Main">
+<f:asset.css identifier="webcon-open-data" href="EXT:webcon_open_data/Resources/Public/Css/open-data.css"/>
+<f:asset.script identifier="webcon-open-data" src="EXT:webcon_open_data/Resources/Public/JavaScript/open-data.js" type="module"/>
+<section class="od od-catalog" data-od-catalog data-api="{api}"
+         data-copied="{f:translate(domain: 'webcon_open_data.messages', key: 'copied')}"
+         data-copy-failed="{f:translate(domain: 'webcon_open_data.messages', key: 'copyFailed')}">
+    <div class="od-lead">
+        <img src="{f:uri.resource(path: 'EXT:webcon_open_data/Resources/Public/Icons/Extension.svg')}" width="48" height="48" alt=""/>
+        <div>
+            <h2><f:translate domain="webcon_open_data.messages" key="catalog.title"/></h2>
+            <p>
+                <f:if condition="{eligible}">
+                    <f:then><f:translate domain="webcon_open_data.messages" key="catalog.member"/></f:then>
+                    <f:else if="{member}"><f:translate domain="webcon_open_data.messages" key="registrationRequired"/></f:else>
+                    <f:else><f:translate domain="webcon_open_data.messages" key="catalog.guest"/></f:else>
+                </f:if>
+            </p>
+        </div>
+        <div class="od-actions">
+            <f:if condition="{eligible} && {profilePid}">
+                <f:then>
+                    <f:render partial="Button" arguments="{href: '{f:uri.page(pageUid: profilePid, section: \'open-data-tokens\')}', label: 'manage', icon: 'lock'}"/>
+                </f:then>
+                <f:else>
+                    <f:if condition="{registerPid} && !{member}">
+                        <f:render partial="Button" arguments="{href: '{f:uri.page(pageUid: registerPid)}', label: 'register'}"/>
+                    </f:if>
+                    <f:if condition="{loginPid}">
+                        <f:variable name="returnUrl" value="{f:uri.page(pageUid: profilePid, absolute: 1, section: 'open-data-tokens')}"/>
+                        <f:variable name="login" value="{f:uri.page(pageUid: loginPid, additionalParams: {return_url: returnUrl})}"/>
+                        <f:render partial="Button" arguments="{href: login, label: '{f:if(condition: member, then: \'logout\', else: \'login\')}', variant: 'outline'}"/>
+                    </f:if>
+                </f:else>
+            </f:if>
+        </div>
+    </div>
+
+    <form class="od-box od-builder">
+        <fieldset class="od-datasets">
+            <legend><f:translate domain="webcon_open_data.messages" key="dataset"/></legend>
+            <f:for each="{datasets}" key="name" as="dataset" iteration="i">
+                <label>
+                    <input type="radio" name="dataset" value="{name}" {f:if(condition: i.isFirst, then: 'checked')}/>
+                    <span><strong>{dataset.label}</strong><code>/{name}</code></span>
+                </label>
+            </f:for>
+        </fieldset>
+        <div class="od-request">
+            <fieldset class="od-formats">
+                <legend><f:translate domain="webcon_open_data.messages" key="format"/></legend>
+                <f:for each="{formats}" as="format" iteration="i">
+                    <label>
+                        <input type="radio" name="format" value="{format}" {f:if(condition: i.isFirst, then: 'checked')}/>
+                        {format -> f:format.case(mode: 'upper')}
+                    </label>
+                </f:for>
+            </fieldset>
+            <div class="od-command">
+                <code data-command>curl -H "Authorization: Bearer $OPEN_DATA_TOKEN" \
+  "{example}?limit=10"</code>
+            </div>
+            <div class="od-actions" hidden data-copy-controls>
+                <f:render partial="Button" arguments="{label: 'copyRequest', action: 'request', icon: 'copy'}"/>
+                <f:render partial="Button" arguments="{label: 'copyUrl', action: 'url', variant: 'outline', icon: 'link'}"/>
+                <span role="status"></span>
+            </div>
+            <p><f:translate domain="webcon_open_data.messages" key="commandHint"/></p>
+            <f:for each="{datasets}" key="name" as="dataset">
+                <div data-fields="{name}">
+                    <h3>{dataset.label} · <f:translate domain="webcon_open_data.messages" key="fields"/></h3>
+                    <ul class="od-fields">
+                        <f:for each="{dataset.fields}" as="source" key="field"><li><code>{field}</code></li></f:for>
+                    </ul>
+                </div>
+            </f:for>
+        </div>
+    </form>
+    <p class="od-note"><f:translate domain="webcon_open_data.messages" key="pagination" arguments="{0: pageSize, 1: limit}"/></p>
+</section>
+</f:section>

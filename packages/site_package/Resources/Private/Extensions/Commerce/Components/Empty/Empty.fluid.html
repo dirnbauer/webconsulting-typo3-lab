@@ -1,0 +1,13 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers"
+      xmlns:d="http://typo3.org/ns/Webconsulting/Desiderio/Components/ComponentCollection"
+      xmlns:shop="http://typo3.org/ns/Webconsulting/SitePackage/Components/ShopCollection"
+      data-namespace-typo3-fluid="true">
+<f:argument name="shopPid" type="integer" />
+<div class="nook-empty">
+    <shop:mark name="bag" />
+    <h2><f:translate key="site_package.nook:empty" /></h2>
+    <d:atom.button href="{f:uri.page(pageUid:shopPid, section:'collection')}" class="nook-btn" size="lg">
+        <f:translate key="site_package.nook:explore" /> <d:atom.icon name="arrow-right" />
+    </d:atom.button>
+</div>
+</html>

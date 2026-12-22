@@ -18,6 +18,7 @@ declare(strict_types=1);
  * - in2code/powermail_cond (in2code Early Access Packagist)
  * - webconsulting/powermail-studio (public on GitHub, requires in2code/powermail)
  * - webconsulting/site-package (lab-internal path repository)
+ * - webconsulting/webcon-open-data (lab path repository with site-specific datasets)
  * - webconsulting/t3ops-monitoring and t3monitor/t3monitoring_client (internal monitoring)
  *
  * Never modifies files in the lab checkout; all transformations happen in memory
@@ -42,6 +43,7 @@ final class StarterPackageBuilder
         'webconsulting/webcon-jobapplications',
         'webconsulting/webcon-secure-downloads',
         'webconsulting/site-package',
+        'webconsulting/webcon-open-data',
         'webconsulting/t3ops-monitoring',
         't3monitor/t3monitoring_client',
     ];
@@ -53,6 +55,7 @@ final class StarterPackageBuilder
         'packages/webcon_jobapplications',
         'packages/webcon_secure_downloads',
         'packages/site_package',
+        'packages/webcon_open_data',
         'packages/t3ops-monitoring',
     ];
 

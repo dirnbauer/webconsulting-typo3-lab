@@ -1,0 +1,35 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers"
+      xmlns:d="http://typo3.org/ns/Webconsulting/Desiderio/Components/ComponentCollection"
+      data-namespace-typo3-fluid="true">
+
+<f:asset.css identifier="lab-page-password" href="EXT:site_package/Resources/Public/Css/page-password.css" />
+<f:variable name="sample" value="{f:constant(name: 'Webconsulting\SitePackage\Features\PagePassword\Demo::PASSWORD')}" />
+
+<d:layout.section class="lab-studio" spacing="sm">
+    <d:layout.container size="md">
+        <d:molecule.card tag="article" class="lab-studio__card">
+            <div class="lab-studio__cover">
+                <span>Demo password</span>
+                <code class="lab-studio__password">{sample}</code>
+                <d:atom.button variant="outline" class="lab-studio__copy" attributes="{data-d-copy-link: sample, hidden: 'hidden'}">
+                    <span data-d-copy-label="">Copy password</span>
+                    <span data-d-copy-done="">Password copied</span>
+                </d:atom.button>
+            </div>
+            <d:molecule.cardContent class="lab-studio__body">
+                <d:atom.badge variant="secondary">
+                    <d:atom.icon name="lock" size="sm" /> {data -> f:render.text(field: 'eyebrow')}
+                </d:atom.badge>
+                <d:atom.typography tag="h2" variant="h2">{data -> f:render.text(field: 'header')}</d:atom.typography>
+                <p>{data -> f:render.text(field: 'subheadline')}</p>
+                <f:if condition="{data.button_text} && {data.button_link.url}">
+                    <d:atom.button typolink="{data.button_link}">
+                        {data -> f:render.text(field: 'button_text')} <d:atom.icon name="arrow-right" size="sm" />
+                    </d:atom.button>
+                    {data -> f:render.link(field: 'button_link')}
+                </f:if>
+            </d:molecule.cardContent>
+        </d:molecule.card>
+    </d:layout.container>
+</d:layout.section>
+</html>

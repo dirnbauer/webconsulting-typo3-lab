@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xliff version="2.0" xmlns="urn:oasis:names:tc:xliff:document:2.0" srcLang="en" trgLang="hu">
+  <file id="webcon-open-data">
+    <unit id="plugin.catalog"><segment state="final"><source>Open Data catalogue</source><target>Nyílt adatok katalógusa</target></segment></unit>
+    <unit id="plugin.tokens"><segment state="final"><source>Open Data access tokens</source><target>A nyílt adatok hozzáférési tokenjei</target></segment></unit>
+    <unit id="catalog.title"><segment state="final"><source>Build an API request</source><target>API-kérés összeállítása</target></segment></unit>
+    <unit id="catalog.member"><segment state="final"><source>Choose a dataset and a format. You can create an access token in your profile.</source><target>Válasszon adatkészletet és formátumot. A profiljában hozhat létre hozzáférési tokent.</target></segment></unit>
+    <unit id="catalog.guest"><segment state="final"><source>Register and sign in to create an access token in your profile. You can prepare a request here before you sign in.</source><target>Regisztráljon és jelentkezzen be, majd hozzon létre hozzáférési tokent a profiljában. A kérést már bejelentkezés előtt összeállíthatja.</target></segment></unit>
+    <unit id="registrationRequired"><segment state="final"><source>Access tokens require a personal account. Sign out, register and confirm your registration.</source><target>A hozzáférési tokenhez saját fiók szükséges. Jelentkezzen ki, regisztráljon, majd erősítse meg a regisztrációját.</target></segment></unit>
+    <unit id="manage"><segment state="final"><source>Manage tokens</source><target>Tokenek kezelése</target></segment></unit>
+    <unit id="login"><segment state="final"><source>Sign in</source><target>Bejelentkezés</target></segment></unit>
+    <unit id="logout"><segment state="final"><source>Sign out</source><target>Kijelentkezés</target></segment></unit>
+    <unit id="register"><segment state="final"><source>Register</source><target>Regisztráció</target></segment></unit>
+    <unit id="dataset"><segment state="final"><source>Dataset</source><target>Adatkészlet</target></segment></unit>
+    <unit id="format"><segment state="final"><source>Export format</source><target>Exportformátum</target></segment></unit>
+    <unit id="copyRequest"><segment state="final"><source>Copy command</source><target>Parancs másolása</target></segment></unit>
+    <unit id="copyUrl"><segment state="final"><source>Copy URL</source><target>URL másolása</target></segment></unit>
+    <unit id="commandHint"><segment state="final"><source>Set OPEN_DATA_TOKEN to your secret in the terminal. The command retrieves the first ten records.</source><target>Állítsa be az OPEN_DATA_TOKEN környezeti változó értékét a titkos kulcsra a terminálban. A parancs az első tíz rekordot kéri le.</target></segment></unit>
+    <unit id="fields"><segment state="final"><source>Fields</source><target>Mezők</target></segment></unit>
+    <unit id="pagination"><segment state="final"><source>Use limit to request up to %1$d records and offset to skip records. Each account can make %2$d requests per minute across all datasets.</source><target>A limit paraméterrel legfeljebb %1$d rekordot kérhet le, az offset értékével rekordokat hagyhat ki. Egy fiókkal összesen %2$d kérés küldhető percenként.</target></segment></unit>
+    <unit id="tokens.title"><segment state="final"><source>Open Data access tokens</source><target>Nyílt adatok hozzáférési tokenjei</target></segment></unit>
+    <unit id="tokens.hint"><segment state="final"><source>Use a separate token for each application. Up to %2$d tokens share %1$d requests per minute. Tokens stop working when your account expires.</source><target>Minden alkalmazáshoz külön tokent használjon. A legfeljebb %2$d tokennel összesen %1$d kérés küldhető percenként. A fiók lejártakor a tokenek is érvényüket vesztik.</target></segment></unit>
+    <unit id="label"><segment state="final"><source>Token name</source><target>Token neve</target></segment></unit>
+    <unit id="exampleLabel"><segment state="final"><source>Event calendar</source><target>Eseménynaptár</target></segment></unit>
+    <unit id="duration"><segment state="final"><source>Expires in</source><target>Érvényesség</target></segment></unit>
+    <unit id="days.1"><segment state="final"><source>1 day</source><target>1 nap</target></segment></unit>
+    <unit id="days.7"><segment state="final"><source>7 days</source><target>7 nap</target></segment></unit>
+    <unit id="days.30"><segment state="final"><source>30 days</source><target>30 nap</target></segment></unit>
+    <unit id="days.90"><segment state="final"><source>90 days</source><target>90 nap</target></segment></unit>
+    <unit id="create"><segment state="final"><source>Create token</source><target>Token létrehozása</target></segment></unit>
+    <unit id="issued"><segment state="final"><source>Copy your secret now</source><target>Másolja le a titkos kulcsot most</target></segment></unit>
+    <unit id="copyOnce"><segment state="final"><source>You can copy this secret once. Store it in your password manager. Once you close this message, you will need a new token to get another secret.</source><target>A titkos kulcsot egyszer másolhatja le. Mentse el a jelszókezelőjében. Az üzenet bezárása után új tokent kell létrehoznia egy másik kulcshoz.</target></segment></unit>
+    <unit id="copySecret"><segment state="final"><source>Copy secret</source><target>Titkos kulcs másolása</target></segment></unit>
+    <unit id="dismiss"><segment state="final"><source>Close</source><target>Bezárás</target></segment></unit>
+    <unit id="empty"><segment state="final"><source>You have no active tokens.</source><target>Nincs aktív tokenje.</target></segment></unit>
+    <unit id="maxed"><segment state="final"><source>Delete a token before creating another one.</source><target>Új token létrehozása előtt töröljön egy meglévőt.</target></segment></unit>
+    <unit id="expires"><segment state="final"><source>Expires</source><target>Lejárat</target></segment></unit>
+    <unit id="lastUsed"><segment state="final"><source>Last used</source><target>Utoljára használva</target></segment></unit>
+    <unit id="copyId"><segment state="final"><source>Copy ID</source><target>Azonosító másolása</target></segment></unit>
+    <unit id="delete"><segment state="final"><source>Delete</source><target>Törlés</target></segment></unit>
+    <unit id="confirm"><segment state="final"><source>Delete this token? Applications using it will immediately lose access.</source><target>Törli ezt a tokent? Az azt használó alkalmazások azonnal elveszítik a hozzáférést.</target></segment></unit>
+    <unit id="deleted"><segment state="final"><source>Token deleted.</source><target>A tokent töröltük.</target></segment></unit>
+    <unit id="copied"><segment state="final"><source>Copied to clipboard.</source><target>A vágólapra másolva.</target></segment></unit>
+    <unit id="copyFailed"><segment state="final"><source>Allow clipboard access in your browser and try again.</source><target>Engedélyezze a vágólap elérését a böngészőjében, majd próbálja újra.</target></segment></unit>
+    <unit id="error"><segment state="final"><source>Check your sign-in and reload the page to try again.</source><target>Ellenőrizze, hogy be van-e jelentkezve, majd töltse be újra az oldalt.</target></segment></unit>
+    <unit id="rateLimit"><segment state="final"><source>Too many requests. Try again in a minute.</source><target>Túl sok kérés. Próbálja újra egy perc múlva.</target></segment></unit>
+    <unit id="requiresJs"><segment state="final"><source>Enable JavaScript to manage tokens and copy your secret.</source><target>A tokenek kezeléséhez és a titkos kulcs másolásához engedélyezze a JavaScriptet.</target></segment></unit>
+  </file>
+</xliff>
