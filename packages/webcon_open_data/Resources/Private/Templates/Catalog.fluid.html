@@ -2,7 +2,7 @@
 <f:section name="Main">
 <f:asset.css identifier="webcon-open-data" href="EXT:webcon_open_data/Resources/Public/Css/open-data.css"/>
 <f:asset.script identifier="webcon-open-data" src="EXT:webcon_open_data/Resources/Public/JavaScript/open-data.js" type="module"/>
-<section class="od od-catalog" data-od-catalog data-api="{api}"
+<section class="od od-catalog" data-od-catalog data-api="{api}" data-page-size="{pageSize}"
          data-copied="{f:translate(domain: 'webcon_open_data.messages', key: 'copied')}"
          data-copy-failed="{f:translate(domain: 'webcon_open_data.messages', key: 'copyFailed')}">
     <div class="od-lead">
@@ -37,8 +37,25 @@
     </div>
 
     <form class="od-box od-builder">
+        <fieldset class="od-scopes" hidden data-scopes>
+            <legend><f:translate domain="webcon_open_data.messages" key="scope"/></legend>
+            <label>
+                <input type="radio" name="scope" value="sample" checked/>
+                <span><f:translate domain="webcon_open_data.messages" key="scope.sample"/></span>
+            </label>
+            <label>
+                <input type="radio" name="scope" value="dataset"/>
+                <span><f:translate domain="webcon_open_data.messages" key="scope.dataset"/></span>
+            </label>
+            <label>
+                <input type="radio" name="scope" value="all"/>
+                <span><f:translate domain="webcon_open_data.messages" key="scope.all"/></span>
+                <span class="od-count">{datasets -> f:count()}</span>
+            </label>
+        </fieldset>
         <fieldset class="od-datasets">
             <legend><f:translate domain="webcon_open_data.messages" key="dataset"/></legend>
+            <p data-inspect hidden><f:translate domain="webcon_open_data.messages" key="scope.inspect"/></p>
             <f:for each="{datasets}" key="name" as="dataset" iteration="i">
                 <label>
                     <input type="radio" name="dataset" value="{name}" {f:if(condition: i.isFirst, then: 'checked')}/>
@@ -56,16 +73,24 @@
                     </label>
                 </f:for>
             </fieldset>
-            <div class="od-command">
-                <code data-command>curl -H "Authorization: Bearer $OPEN_DATA_TOKEN" \
-  "{example}?limit=10"</code>
+            <div class="od-preview">
+                <h3 data-summary aria-live="polite" aria-atomic="true" hidden></h3>
+                <p data-sample-hint><f:translate domain="webcon_open_data.messages" key="commandHint"/></p>
+                <p data-bulk-hint hidden><f:translate domain="webcon_open_data.messages" key="bulkHint" arguments="{0: pageSize}"/></p>
+                <p class="od-files" hidden data-files>
+                    <f:translate domain="webcon_open_data.messages" key="files"/>
+                    <code></code>
+                </p>
             </div>
             <div class="od-actions" hidden data-copy-controls>
                 <f:render partial="Button" arguments="{label: 'copyRequest', action: 'request', icon: 'copy'}"/>
                 <f:render partial="Button" arguments="{label: 'copyUrl', action: 'url', variant: 'outline', icon: 'link'}"/>
                 <span role="status"></span>
             </div>
-            <p><f:translate domain="webcon_open_data.messages" key="commandHint"/></p>
+            <div class="od-command" role="region" aria-label="{f:translate(domain: 'webcon_open_data.messages', key: 'command')}">
+                <code data-command>printf 'Authorization: Bearer %s\n' "$OPEN_DATA_TOKEN" |
+  curl -q -fsS -H @- '{example}?limit=10'</code>
+            </div>
             <f:for each="{datasets}" key="name" as="dataset">
                 <div data-fields="{name}">
                     <h3>{dataset.label} · <f:translate domain="webcon_open_data.messages" key="fields"/></h3>

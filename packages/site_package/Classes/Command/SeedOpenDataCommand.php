@@ -20,7 +20,7 @@ use TYPO3\CMS\Core\Site\Entity\Site;
 use TYPO3\CMS\Core\Site\SiteFinder;
 use TYPO3\CMS\Core\Utility\GeneralUtility;
 
-/** Create missing records only. Leave page copy, form settings and editorial changes alone. */
+/** Seed missing records and upgrade the original four-dataset introduction. Preserve editorial changes. */
 #[AsCommand(name: 'sitepackage:seed-open-data', description: 'Add the Open Data catalogue and member profile token controls to Desiderio.')]
 final class SeedOpenDataCommand extends Command
 {
@@ -70,7 +70,7 @@ final class SeedOpenDataCommand extends Command
 
         $count = $this->seed($site, true);
         if ($dryRun || $count === 0) {
-            $io->success(sprintf('%d records missing. Nothing written.', $count));
+            $io->success(sprintf('%d records need an update. Nothing written.', $count));
             return Command::SUCCESS;
         }
 
@@ -81,7 +81,7 @@ final class SeedOpenDataCommand extends Command
         $count = $this->pool->getConnectionForTable('pages')->transactional(
             fn(): int => AutotranslateHook::runWithSuspendedHook(fn(): int => $this->seed($site, false))
         );
-        $io->success(sprintf('Created %d records for %s/ and the member profile.', $count, self::SLUG));
+        $io->success(sprintf('Created or updated %d records for %s/ and the member profile.', $count, self::SLUG));
         return Command::SUCCESS;
     }
 
@@ -146,6 +146,9 @@ final class SeedOpenDataCommand extends Command
                 if ($element) {
                     $this->check($element, $identity, $access);
                     $uid = (int)$element['uid'];
+                    if ($key === 'intro') {
+                        $count += $this->refreshIntro('tt_content', $element, ['subheadline'], $text, $dryRun);
+                    }
                 } elseif ($dryRun) {
                     ++$count;
                 } else {
@@ -172,7 +175,34 @@ final class SeedOpenDataCommand extends Command
         return $count;
     }
 
-    /** @param array{title: string, intro: string} $text */
+    /**
+     * @param array<string, mixed> $record
+     * @param list<string> $fields
+     * @param array{intro: string, previousIntro: string} $text
+     */
+    private function refreshIntro(string $table, array $record, array $fields, array $text, bool $dryRun): int
+    {
+        $updates = [];
+        foreach ($fields as $field) {
+            if ($record[$field] === $text['previousIntro']) {
+                $updates[$field] = $text['intro'];
+            }
+        }
+        if ($updates === []) {
+            return 0;
+        }
+        if (!$dryRun) {
+            $handler = GeneralUtility::makeInstance(DataHandler::class);
+            $handler->start([$table => [$record['uid'] => $updates]], []);
+            $handler->process_datamap();
+            if ($handler->errorLog !== []) {
+                throw new \RuntimeException(implode("\n", $handler->errorLog));
+            }
+        }
+        return 1;
+    }
+
+    /** @param array{title: string, intro: string, previousIntro: string} $text */
     private function landing(int $parent, int $language, array $text, bool $dryRun): int
     {
         $source = $language === 0 ? 0 : self::PAGE;
@@ -190,7 +220,7 @@ final class SeedOpenDataCommand extends Command
         );
         if ($page) {
             $this->check($page, $identity, 0);
-            return 0;
+            return $this->refreshIntro('pages', $page, ['abstract', 'description'], $text, $dryRun);
         }
         if (!$source && ($this->one('tt_content', ['pid' => self::PAGE]) || $this->one('pages', ['pid' => self::PAGE]))) {
             throw new \RuntimeException('The reserved Open Data page ID already has content or subpages.');

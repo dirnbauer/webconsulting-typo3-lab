@@ -13,7 +13,7 @@ use TYPO3\CMS\Core\Utility\GeneralUtility;
 /**
  * The UI and the API share the same allowlist. Only administrators can add Solr fields.
  *
- * @phpstan-type Dataset array{type: string, label: string, fields: array<string, string>}
+ * @phpstan-type Dataset array{type: string, label: string, fields: array<string, string>, pageType?: int, items?: string}
  */
 final readonly class Catalog
 {
@@ -63,17 +63,31 @@ final readonly class Catalog
         $fields = $definition['fields'] ?? [];
         // Raw Solr queries, field aliases, transformers and wildcards are not field names.
         if (!preg_match('/^[a-z][a-z0-9_-]{0,62}$/D', $name) || !is_string($type) || !preg_match('/^[a-z][a-z0-9_]*$/D', $type)
-            || in_array($type, ['fe_users', 'be_users', 'pages'], true) || !is_array($fields) || !$fields) {
+            || in_array($type, ['fe_users', 'be_users', 'tx_webconopendata_token'], true) || !is_array($fields) || !$fields) {
             throw new \UnexpectedValueException('Invalid Open Data dataset configuration.');
         }
         foreach ($fields as $column => $field) {
             if (!is_string($column) || !preg_match('/^[a-z][a-zA-Z0-9_]*$/D', $column)
                 || !is_string($field) || !preg_match('/^[a-zA-Z][a-zA-Z0-9_]*$/D', $field)
-                || in_array($field, ['access', 'id', 'variantId', 'siteHash', 'typo3Context', 'rootline'], true)) {
+                || (str_starts_with($field, 'openData') && $field !== 'openDataPageType_intS')
+                || in_array($field, ['access', 'id', 'variantId', 'siteHash', 'typo3Context', 'rootline', 'endtime'], true)) {
                 throw new \UnexpectedValueException('Invalid Open Data column mapping.');
             }
         }
         $label = (string)($definition['labels'][$locale] ?? $definition['labels']['en'] ?? $name);
-        return compact('type', 'label', 'fields');
+        $dataset = compact('type', 'label', 'fields');
+        if (isset($definition['pageType'])) {
+            if ($type !== 'pages' || !is_int($definition['pageType']) || $definition['pageType'] <= 0) {
+                throw new \UnexpectedValueException('Only a positive page type can restrict a pages dataset.');
+            }
+            $dataset['pageType'] = $definition['pageType'];
+        }
+        if (isset($definition['items'])) {
+            if ($type !== 'pages' || !is_string($definition['items']) || !preg_match('/^openData[A-Z][a-zA-Z0-9]*_stringM$/D', $definition['items'])) {
+                throw new \UnexpectedValueException('Expected an Open Data item collection on a public page.');
+            }
+            $dataset['items'] = $definition['items'];
+        }
+        return $dataset;
     }
 }

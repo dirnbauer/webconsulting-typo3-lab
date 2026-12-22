@@ -11,11 +11,19 @@
     <unit id="login"><segment state="final"><source>Sign in</source><target>Anmelden</target></segment></unit>
     <unit id="logout"><segment state="final"><source>Sign out</source><target>Abmelden</target></segment></unit>
     <unit id="register"><segment state="final"><source>Register</source><target>Registrieren</target></segment></unit>
+    <unit id="scope"><segment state="final"><source>Export scope</source><target>Umfang des Exports</target></segment></unit>
+    <unit id="scope.sample"><segment state="final"><source>First 10 records</source><target>Erste 10 Einträge</target></segment></unit>
+    <unit id="scope.dataset"><segment state="final"><source>Full dataset</source><target>Ganzer Datensatz</target></segment></unit>
+    <unit id="scope.all"><segment state="final"><source>All datasets</source><target>Alle Datensätze</target></segment></unit>
+    <unit id="scope.inspect"><segment state="final"><source>All datasets are included. Choose one to inspect its fields.</source><target>Der Export enthält alle Datensätze. Wählen Sie einen aus, um seine Felder zu sehen.</target></segment></unit>
     <unit id="dataset"><segment state="final"><source>Dataset</source><target>Datensatz</target></segment></unit>
     <unit id="format"><segment state="final"><source>Export format</source><target>Exportformat</target></segment></unit>
     <unit id="copyRequest"><segment state="final"><source>Copy command</source><target>Befehl kopieren</target></segment></unit>
     <unit id="copyUrl"><segment state="final"><source>Copy URL</source><target>URL kopieren</target></segment></unit>
-    <unit id="commandHint"><segment state="final"><source>Set OPEN_DATA_TOKEN to your secret in the terminal. The command retrieves the first ten records.</source><target>Setzen Sie im Terminal die Umgebungsvariable OPEN_DATA_TOKEN auf Ihren geheimen Schlüssel. Der Befehl ruft die ersten zehn Einträge ab.</target></segment></unit>
+    <unit id="commandHint"><segment state="final"><source>Set OPEN_DATA_TOKEN to your secret in the terminal. Run the command to display up to 10 records.</source><target>Setzen Sie im Terminal OPEN_DATA_TOKEN auf Ihren geheimen Schlüssel. Der Befehl zeigt bis zu 10 Einträge an.</target></segment></unit>
+    <unit id="bulkHint"><segment state="final"><source>Set OPEN_DATA_TOKEN in your terminal, then run the command. Each run creates a new open-data folder with numbered files. Each file holds one page of up to %1$d records.</source><target>Setzen Sie OPEN_DATA_TOKEN im Terminal und führen Sie den Befehl aus. Jeder Aufruf erstellt einen neuen Ordner mit dem Präfix open-data. Jede nummerierte Datei enthält eine Seite mit bis zu %1$d Einträgen.</target></segment></unit>
+    <unit id="command"><segment state="final"><source>Terminal command</source><target>Terminalbefehl</target></segment></unit>
+    <unit id="files"><segment state="final"><source>Example files</source><target>Beispieldateien</target></segment></unit>
     <unit id="fields"><segment state="final"><source>Fields</source><target>Felder</target></segment></unit>
     <unit id="pagination"><segment state="final"><source>Use limit to request up to %1$d records and offset to skip records. Each account can make %2$d requests per minute across all datasets.</source><target>Mit limit rufen Sie bis zu %1$d Einträge ab. Mit offset überspringen Sie Einträge. Pro Konto sind insgesamt %2$d Anfragen pro Minute möglich.</target></segment></unit>
     <unit id="tokens.title"><segment state="final"><source>Open Data access tokens</source><target>Open-Data-Zugriffstoken</target></segment></unit>

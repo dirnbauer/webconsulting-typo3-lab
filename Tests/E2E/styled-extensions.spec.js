@@ -23,18 +23,60 @@ test("Solr explains and links to the list, filtered search and Open Data", async
 });
 
 test("the public request builder and the authenticated API agree on the available exports", async ({page}) => {
+  await page.addInitScript(() => {
+    Object.defineProperty(navigator, "clipboard", {value: {
+      writeText: async text => { window.copiedForTest = text; },
+    }});
+  });
   await page.goto(section + "open-data/");
   const ui = page.locator("[data-od-catalog]");
   const endpoint = await ui.getAttribute("data-api");
-  for (const name of ["addresses", "events", "jobs", "glossary"]) {
-    await ui.locator('input[name="dataset"][value="' + name + '"]').check();
-    for (const format of ["json", "csv", "xml"]) {
-      await ui.locator('input[name="format"][value="' + format + '"]').check();
-      const command = ui.locator("[data-command]");
-      await expect(command).toContainText(name + "." + format);
-      await expect(command).toContainText("$OPEN_DATA_TOKEN");
+  const datasets = ["addresses", "events", "jobs", "glossary", "pages", "tt_content",
+    "news", "blog", "products", "reviews", "skills", "websites"];
+  const command = ui.locator("[data-command]");
+  const copyUrl = ui.locator('[data-od-action="url"]');
+  const option = (name, value) => ui.locator(`input[name="${name}"][value="${value}"]`);
+  await expect(option("scope", "sample")).toBeChecked();
+  await expect(ui.locator('input[name="dataset"]')).toHaveCount(datasets.length);
+  for (const name of datasets) {
+    await option("dataset", name).check();
+    await expect(ui.locator("[data-fields]:visible")).toHaveAttribute("data-fields", name);
+    await expect(command).toContainText(name + ".json?limit=10");
+  }
+  await option("dataset", "products").check();
+  await expect(ui.locator('[data-fields="products"]')).toContainText("sku");
+  await expect(ui.locator('[data-fields="products"]')).toContainText("imageAlt");
+  await copyUrl.click();
+  expect(await page.evaluate(() => window.copiedForTest)).toBe(endpoint + "products.json?limit=10");
+  for (const scope of ["dataset", "all"]) {
+    await option("scope", scope).check();
+    await expect(copyUrl).toBeHidden();
+    await expect(ui.locator("[data-bulk-hint]")).toBeVisible();
+    for (const format of ["csv", "xml", "json"]) {
+      await option("format", format).check();
+      await expect(ui.locator("[data-files]")).toContainText("-0001." + format);
+      const script = await command.textContent();
+      expect(script).toContain("mktemp -d");
+      expect(script).toContain("$OPEN_DATA_TOKEN");
+      expect(script).toContain("--retry");
+      expect(script).toContain("X-Total-Count");
+      expect(script).toContain("." + format + "?limit=500&offset=$offset");
+      expect(script).toContain("for dataset in " + (scope === "all" ? datasets.join(" ") : "products") + ";");
+      await ui.locator('[data-od-action="request"]').click();
+      expect(await page.evaluate(() => window.copiedForTest)).toBe(script);
+      await expect(ui.getByRole("status")).toContainText("Copied");
     }
   }
+  const all = await command.textContent();
+  await option("dataset", "reviews").check();
+  await expect(ui.locator("[data-fields]:visible")).toContainText("reply");
+  expect(await command.textContent()).toBe(all);
+  await option("scope", "sample").check();
+  await expect(copyUrl).toBeVisible();
+  await expect(ui.locator("[data-summary]")).toContainText("Demo reviews");
+  await expect(command).toContainText("reviews.json?limit=10");
+  await expect(ui.locator("input:not([type=radio])")).toHaveCount(0);
+  expect(await ui.evaluate(node => node.scrollWidth <= node.clientWidth)).toBe(true);
   const response = await page.request.get(endpoint + "events.csv?limit=1");
   expect(response.status()).toBe(401);
   expect(response.headers()["cache-control"]).toContain("no-store");

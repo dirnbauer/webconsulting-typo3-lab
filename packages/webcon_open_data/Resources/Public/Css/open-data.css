@@ -39,9 +39,12 @@
 .od-lead p, .od-issued p { margin-block-start: .45rem; }
 .od-box { background: var(--card, Canvas); color: var(--card-foreground, CanvasText); border: 1px solid var(--od-rule); border-radius: calc(var(--od-radius) + .25rem); box-shadow: var(--d-surface-shadow, none); }
 .od-builder { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--od-space); padding: var(--od-space); }
-.od-datasets { display: grid; gap: .45rem; align-content: start; }
+.od-scopes, .od-datasets { display: grid; gap: .5rem; align-content: start; }
+.od-scopes { grid-column: 1 / -1; grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr)); }
+.od-datasets { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.od-datasets p { grid-column: 1 / -1; margin-block-end: .4rem; }
 .od legend { margin-block-end: .8rem; }
-.od-datasets label, .od-formats label {
+.od-builder label {
     display: flex;
     align-items: center;
     gap: .65rem;
@@ -52,19 +55,25 @@
     min-block-size: 2.6rem;
     line-height: 1.35;
 }
-.od label:hover:has(input[type="radio"]) { border-color: currentColor; }
-.od label:has(input:checked) { color: var(--accent-foreground, inherit); background: var(--accent, var(--od-tint)); border-color: currentColor; }
+.od-builder label:hover { border-color: currentColor; }
+.od-builder label:has(input:checked) { color: var(--accent-foreground, inherit); background: var(--accent, var(--od-tint)); border-color: currentColor; }
+.od-builder label:has(input:focus-visible) { outline: 2px solid currentColor; outline-offset: 3px; }
+.od-builder label input:focus-visible { outline: none; }
 .od input[type="radio"] { flex-shrink: 0; margin: 0; width: 1rem; height: 1rem; accent-color: var(--primary, currentColor); }
-.od-datasets label span { display: flex; flex-direction: column; gap: .25rem; }
-@container open-data (max-width: 41.99rem) {
-    .od-datasets label span { flex-direction: row; flex-wrap: wrap; align-items: baseline; justify-content: space-between; flex: 1; }
-}
-.od-datasets strong { font-weight: 550; }
-.od-datasets code { font-size: .8rem; }
+.od-scopes label { font-weight: 550; min-block-size: 3rem; }
+.od-count { margin-inline-start: auto; padding: .15rem .5rem; border-radius: 1rem; font-size: .78rem; background: var(--foreground, CanvasText); color: var(--background, Canvas); }
+.od-datasets label span { display: grid; min-width: 0; gap: .2rem; }
+.od-datasets strong { font-size: .93rem; font-weight: 550; hyphens: auto; }
+.od-datasets code { font-size: .8rem; color: var(--od-quiet); }
+.od-datasets label:has(input:checked) code { color: inherit; }
 .od-request, .od-account { display: grid; align-content: start; min-width: 0; gap: 1rem; }
 .od-formats, .od-fields { display: flex; flex-wrap: wrap; gap: .5rem; }
 .od-formats label { font-size: .88rem; font-weight: 550; }
-.od-command { padding: clamp(.85rem, 3vw, 1.25rem); border-radius: var(--od-radius); background: var(--foreground, #0d2525); color: var(--background, #fff); }
+.od-preview { display: grid; gap: .5rem; }
+.od-files { display: flex; flex-wrap: wrap; gap: .25rem .6rem; align-items: baseline; }
+.od-files code { color: var(--foreground, CanvasText); }
+.od-command { max-block-size: 18rem; overflow: auto; padding: clamp(.85rem, 3vw, 1.25rem); border-radius: var(--od-radius); background: var(--foreground, #0d2525); color: var(--background, #fff); }
+.od-command:focus-visible { outline: 2px solid var(--foreground, CanvasText); outline-offset: 3px; }
 .od-command code { white-space: pre-wrap; overflow-wrap: anywhere; line-height: 1.65; }
 .od .od-fields { margin-block-start: .7rem; }
 .od-fields li { font-size: .9rem; padding: .2rem .55rem; background: var(--od-tint); color: inherit; border-radius: calc(var(--od-radius) * .75); }
@@ -91,13 +100,20 @@
 .od-token + .od-token { margin-block-start: 1.2rem; }
 .od-token code { display: inline-block; margin-block: .35rem; }
 .od [role="status"] { font-size: .9rem; font-weight: 500; color: inherit; }
-@container open-data (min-width: 42rem) {
-    .od-builder { grid-template-columns: minmax(12rem, 1fr) minmax(0, 2fr); }
+@container open-data (min-width: 52rem) {
+    .od-builder { grid-template-columns: minmax(0, 4fr) minmax(0, 5fr); }
     .od-request { padding-inline-start: var(--od-space); border-inline-start: 1px solid var(--od-rule); }
+}
+@container open-data (min-width: 39rem) and (max-width: 51.99rem) {
+    .od-datasets { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
 @container open-data (max-width: 24rem) {
     .od-lead > img { inline-size: 2.5rem; block-size: 2.5rem; }
     .od .od-actions > :is(button, a) { flex: 1 1 auto; min-block-size: 2.75rem; }
     .od-formats label { padding: .55rem; font-size: .8rem; gap: .35rem; }
+    .od-datasets label { gap: .4rem; padding: .55rem .45rem; }
+    .od-datasets strong { font-size: .85rem; }
+    .od-datasets code { font-size: .72rem; }
+    .od-scopes label { min-block-size: 2.75rem; font-size: .92rem; }
     .od-create label, .od-create > button { flex-basis: 100%; }
 }

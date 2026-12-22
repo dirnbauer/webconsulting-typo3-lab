@@ -11,15 +11,80 @@ async function copy(root, value) {
     }
 }
 
+function shellQuote(value) {
+    return "'" + value.replaceAll("'", "'\\''") + "'";
+}
+
+// Send the header on stdin so the token stays out of curl's arguments.
+// Run the export in a subshell. Only promote fully downloaded pages to their final names.
+function downloadCommand(api, datasets, format, pageSize) {
+    return `(
+  : "\${OPEN_DATA_TOKEN:?Set OPEN_DATA_TOKEN}"
+  dir=$(mktemp -d ./open-data.XXXXXXXX) || exit 1
+  printf '%s\\n' "$dir"
+  trap 'rm -f "$dir/.headers" "$dir/.part"' 0
+  base=${shellQuote(api)}
+  for dataset in ${datasets.join(' ')}; do
+    offset=0
+    while :; do
+      printf 'Authorization: Bearer %s\\n' "$OPEN_DATA_TOKEN" |
+        curl -q --retry 5 -fsS -H @- -D "$dir/.headers" -o "$dir/.part" \\
+          "$base$dataset.${format}?limit=${pageSize}&offset=$offset" || exit 1
+      total=$(awk '
+        /^HTTP\\// { n = "" }
+        tolower($1) == "x-total-count:" { n = $2 }
+        END {
+          sub(/\\r$/, "", n)
+          if (n ~ /^[0-9]+$/) print n
+          else exit 1
+        }
+      ' "$dir/.headers") || { echo "Invalid X-Total-Count" >&2; exit 1; }
+      page=$(printf '%04d' "$((offset / ${pageSize} + 1))")
+      mv "$dir/.part" "$dir/$dataset-$page.${format}" || exit 1
+      offset=$((offset + ${pageSize}))
+      [ "$offset" -lt "$total" ] || break
+    done
+  done
+)`;
+}
+
 function catalogue(root) {
     const form = root.querySelector('form');
     const command = root.querySelector('[data-command]');
+    const copyUrl = form.querySelector('[data-od-action="url"]');
+    const summary = form.querySelector('[data-summary]');
+    const files = form.querySelector('[data-files]');
+    const names = Array.from(form.querySelectorAll('input[name="dataset"]'), input => input.value);
+    const api = new URL(root.dataset.api, location.origin).href;
+    const pageSize = Number(root.dataset.pageSize);
     let url;
+
     function update() {
-        const { dataset, format } = form.elements;
-        url = new URL(root.dataset.api + dataset.value + '.' + format.value, location.origin).href;
-        command.textContent = 'curl -H "Authorization: Bearer $OPEN_DATA_TOKEN" \\\n  "' + url + '?limit=10"';
-        root.querySelectorAll('[data-fields]').forEach(fields => {
+        const { dataset, format, scope } = form.elements;
+        const bulk = scope.value !== 'sample';
+        const all = scope.value === 'all';
+        const datasets = all ? names : [dataset.value];
+        url = api + dataset.value + '.' + format.value + '?limit=10';
+        command.textContent = bulk
+            ? downloadCommand(api, datasets, format.value, pageSize)
+            : `printf 'Authorization: Bearer %s\\n' "$OPEN_DATA_TOKEN" |
+  curl -q -fsS -H @- ${shellQuote(url)}`;
+        command.parentElement.scrollTop = 0;
+        command.parentElement.tabIndex = bulk ? 0 : -1;
+        copyUrl.hidden = bulk;
+        form.querySelector('[data-sample-hint]').hidden = bulk;
+        form.querySelector('[data-bulk-hint]').hidden = !bulk;
+        form.querySelector('[data-inspect]').hidden = !all;
+        files.hidden = !bulk;
+        if (bulk) {
+            const first = `${datasets[0]}-0001.${format.value}`;
+            const next = datasets.length > 1 ? `${datasets[1]}-0001` : `${datasets[0]}-0002`;
+            files.querySelector('code').textContent = `${first}, ${next}.${format.value}`;
+        }
+        const scopeLabel = form.querySelector('input[name="scope"]:checked').labels[0].querySelector('span').textContent;
+        const label = form.querySelector('input[name="dataset"]:checked').labels[0].querySelector('strong').textContent;
+        summary.textContent = [all ? '' : label, scopeLabel, format.value.toUpperCase()].filter(Boolean).join(' · ');
+        form.querySelectorAll('[data-fields]').forEach(fields => {
             fields.hidden = fields.dataset.fields !== dataset.value;
         });
         root.querySelector('[role="status"]').textContent = '';
@@ -27,9 +92,11 @@ function catalogue(root) {
 
     form.addEventListener('change', update);
     form.addEventListener('submit', event => event.preventDefault());
-    form.querySelector('[data-od-action="url"]').addEventListener('click', () => copy(root, url));
+    copyUrl.addEventListener('click', () => copy(root, url));
     form.querySelector('[data-od-action="request"]').addEventListener('click', () => copy(root, command.textContent));
+    form.querySelector('[data-scopes]').hidden = false;
     update();
+    summary.hidden = false;
     root.querySelector('[data-copy-controls]').hidden = false;
 }
 

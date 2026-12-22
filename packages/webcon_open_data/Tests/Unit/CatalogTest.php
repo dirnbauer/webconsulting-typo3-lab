@@ -16,13 +16,15 @@ final class CatalogTest extends TestCase
     private const array DEFINITION = ['type' => 'tt_address', 'fields' => ['id' => 'uid', 'city' => 'city_stringM']];
 
     #[Test]
-    public function allDefaultEndpointsHavePublicColumnMappingsAndLabels(): void
+    public function theExtendedCatalogueKeepsTheDefaultExportsOptIn(): void
     {
         $base = dirname(__DIR__, 2) . '/Configuration/';
         $definitions = Yaml::parseFile($base . 'Datasets.yaml');
         $settings = Yaml::parseFile($base . 'Sets/OpenData/settings.definitions.yaml')['settings'];
         self::assertFalse($settings['openData.enabled']['default']);
-        self::assertSame($settings['openData.endpoints']['default'], array_keys($definitions));
+        $defaults = $settings['openData.endpoints']['default'];
+        self::assertSame(['addresses', 'events', 'jobs', 'glossary'], $defaults);
+        self::assertSame([], array_diff($defaults, array_keys($definitions)));
         self::assertSame($settings['openData.formats']['default'], array_keys(Catalog::FORMATS));
         foreach ($definitions as $key => $definition) {
             foreach (['en', 'de', 'zh', 'hu'] as $locale) {

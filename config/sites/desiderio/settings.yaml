@@ -12,6 +12,7 @@ desiderio.footer.style: columns
 
 # Public Solr exports. Registration and the member profile stay in Femanager.
 openData.enabled: true
+openData.endpoints: [addresses, events, jobs, glossary, pages, tt_content, news, blog, products, reviews, skills, websites]
 openData.requireConfirmedRegistration: true
 openData.memberStoragePid: 10902
 openData.profilePid: 10917
