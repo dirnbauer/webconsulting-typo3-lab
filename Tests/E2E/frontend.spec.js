@@ -258,6 +258,25 @@ test("Fluid comments show literal delimiters and the copy button preserves the s
   await expect.poll(() => page.evaluate(() => window.copiedSample)).toBe(source);
 });
 
+test("the Innesto steps keep their panel padding after the film transcript", async ({ page }) => {
+  await page.goto("/innesto-demo/");
+  const steps = page.locator("main .lab-transcript ~ .how-to-steps");
+  await expect(steps.locator(".how-to-steps__headline")).toBeVisible();
+  for (const density of ["comfortable", "compact", "spacious"]) {
+    await page.locator("body").evaluate((body, value) => body.dataset.density = value, density);
+    const { top, bottom } = await steps.evaluate(section => {
+      const style = getComputedStyle(section);
+      const panel = getComputedStyle(section, "::before");
+      return {
+        top: parseFloat(style.paddingTop) - parseFloat(panel.top),
+        bottom: parseFloat(style.paddingBottom) - parseFloat(panel.bottom),
+      };
+    });
+    expect(top, density).toBeGreaterThanOrEqual(24);
+    expect(top, density).toBeCloseTo(bottom);
+  }
+});
+
 test("German context editing pairs the opening film with its screenshot and an expandable transcript", async ({ page }) => {
   const response = await page.goto("/de/features/context-edit-records/");
   expect(response.status()).toBe(200);
