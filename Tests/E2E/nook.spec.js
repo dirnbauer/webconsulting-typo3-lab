@@ -338,6 +338,11 @@ test("German demo order, single cash receipt, confirmed withdrawal and full refu
   await expect(order).toContainText("DEMO-ORD-");
   await expect(order).toContainText("DEMO-INV-");
   await expect(order).toContainText("NK-001");
+  await expect(order).toContainText(catalogue("de")["NK-001"].name);
+  await page.goto(shop + "cart/");
+  await expect(order).toContainText("Rill Window Bookcase");
+  await page.goto(store + "cart/");
+  await expect(order).toContainText(catalogue("de")["NK-001"].name);
   await expect(page.locator('[data-service="receipt"]')).toHaveCount(0);
   const cart = store + "cart/";
   await page.request.post(cart, {form: payload});
@@ -372,11 +377,12 @@ for (const locale of ["zh", "hu"]) {
   test(locale + " demo invoice, contract and withdrawal before pickup", async ({page}) => {
     const store = "/" + locale + shop;
     await open(page, store);
-    await page.locator(".nook-quick").first().click();
+    await page.locator('.nook-card[data-sku="NK-001"] .nook-quick').click();
     await expect(page.locator("[data-count]")).toHaveText("1");
     await open(page, store + "checkout/");
     await page.locator("[data-finish] button").click();
     await expect(page.locator(".nook-document")).toContainText("DEMO-INV-");
+    await expect(page.locator(".nook-document")).toContainText(catalogue(locale)["NK-001"].name);
     await documentCopy(page, "invoice", /^DEMO-INV-\d+-invoice.pdf$/);
     await documentCopy(page, "contract", /^DEMO-ORD-\d+-contract.pdf$/);
     await page.locator(".nook-withdraw summary").click();
