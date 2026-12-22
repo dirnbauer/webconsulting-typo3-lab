@@ -30,6 +30,28 @@ commerce.cartPid: 12302
 commerce.checkoutPid: 12303
 commerce.storagePid: '12304'
 commerce.countries: AT
+commerce.tax.originCountry: AT
+commerce.pricesIncludeTax: true
+# The cart hosts the demo terms and the demo withdrawal function.
+commerce.termsPid: 12302
+commerce.privacyPid: 735
+commerce.legalGuarantee.enabled: true
+commerce.withdrawal.pid: 12302
+commerce.withdrawal.days: 14
+# The separate Nook download marks every page as a sample. Disable commercial delivery.
+commerce.withdrawal.enabled: false
+commerce.invoice.enabled: false
+commerce.invoice.send: 'none'
+commerce.invoice.attachToConfirmation: false
+commerce.invoice.creditorName: 'Nook Demo'
+commerce.invoice.creditorCountry: AT
+commerce.invoice.creditorStreet: 'Musterweg'
+commerce.invoice.creditorBuildingNumber: '1'
+commerce.invoice.creditorZip: '1010'
+commerce.invoice.creditorCity: 'Wien'
+commerce.invoice.contactEmail: 'studio@nook.invalid'
+commerce.invoice.paymentTermDays: 0
+commerce.numbers.invoice.separate: true
 commerce.itemsPerPage: 20
 commerce.alerts.stock: false
 commerce.wishlist: false

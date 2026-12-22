@@ -1,5 +1,5 @@
 import { test, expect } from '@playwright/test';
-import { mkdirSync } from 'node:fs';
+import { mkdirSync, readFileSync } from 'node:fs';
 
 const capture = process.env.AGENT_NEXUS_CAPTURE;
 const live = process.env.AGENT_NEXUS_LIVE === '1';
@@ -115,3 +115,27 @@ test.describe('Agent Nexus playground', () => {
     });
   });
 });
+
+for (const path of ['ucp', 'playground']) {
+  test('UCP demo invoice after approval on ' + path, async ({ page }) => {
+    test.skip(!live, 'Uses the UCP sandbox and a model call.');
+    test.setTimeout(110000);
+    await page.goto('/agent-nexus/' + path + '/');
+    const widget = page.locator('[data-ucp-checkout]');
+    await expect(widget.locator('.ucp-cc__sim')).toContainText('DEMO');
+    await expect(widget.locator('[data-demo-invoice]')).toHaveCount(0);
+    await widget.locator('[data-ucp-run]').click();
+    await expect(widget.locator('[data-ucp-auth]')).toBeVisible({timeout: 60000});
+    const email = widget.locator('[data-ucp-email]');
+    if (await email.isVisible()) await expect(email).toHaveValue('alex@example.invalid');
+    await widget.locator('[data-ucp-auth-form] button[type=submit]').click();
+    const link = widget.locator('[data-demo-invoice]');
+    await expect(link).toBeVisible({timeout: 25000});
+    const [download] = await Promise.all([page.waitForEvent('download'), link.click()]);
+    expect(download.suggestedFilename()).toMatch(/^DEMO-UCP-.*\.html$/);
+    const copy = readFileSync(await download.path(), 'utf8');
+    expect(copy).toContain('DEMO · No payment');
+    expect(copy).toContain(await widget.locator('.ucp-cc__receipt-row b').first().innerText());
+    expect(copy).not.toContain('alex@example.invalid');
+  });
+}

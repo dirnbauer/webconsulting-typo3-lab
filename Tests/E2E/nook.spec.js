@@ -262,7 +262,9 @@ test("quick add, edit the quantity and finish the simulated checkout", async ({p
   await expect(page).toHaveURL(url => url.pathname === shop + "checkout/");
   await expect(page.locator('.nook-order input:not([type="hidden"])')).toHaveCount(0);
   await page.locator(".nook-order button[type=submit]").click();
-  await expect(page.locator(".nook-alert")).toContainText("no order was placed");
+  await expect(page.locator(".nook-document")).toContainText("DEMO-INV-");
+  await expect(page.locator(".nook-document")).toContainText("2 ×");
+  await expect(page.locator(".nook-document")).toContainText("No payment");
   await page.locator(".nook-bag").click();
   await expect(page.locator(".nook-empty")).toBeVisible();
 });
@@ -306,5 +308,110 @@ test("the product, cart and remove forms work without JavaScript", async ({brows
     await expect(page.locator(".nook-empty")).toBeVisible();
   } finally {
     await page.close();
+  }
+});
+
+async function documentCopy(page, name, filename) {
+  const [download] = await Promise.all([
+    page.waitForEvent("download"),
+    page.locator('[data-service="' + name + '"]').click(),
+  ]);
+  expect(download.suggestedFilename()).toMatch(filename);
+  expect(readFileSync(await download.path()).subarray(0, 5).toString()).toBe("%PDF-");
+}
+
+test("German demo order, single cash receipt, confirmed withdrawal and full refund", async ({page, request}) => {
+  const store = "/de" + shop;
+  await open(page, store);
+  await expect(page.locator(".nook-service-links")).toContainText("Keine Zahlung");
+  await expect(page.locator(".nook-service-links a").last()).toHaveAttribute("href", /\/cart\/#nook-withdraw$/);
+  const warranty = page.locator(".nook-terms img");
+  expect((await request.get(await warranty.getAttribute("src"))).ok()).toBeTruthy();
+  await page.locator('.nook-card[data-sku="NK-001"] .nook-quick').click();
+  await expect(page.locator("[data-count]")).toHaveText("1");
+  await open(page, store + "checkout/");
+  await expect(page.locator("[data-specs]")).toContainText("Eiche");
+  const submit = page.locator("[data-finish]");
+  const payload = await submit.evaluate(form => Object.fromEntries(new FormData(form)));
+  await submit.locator("button").click();
+  const order = page.locator(".nook-document");
+  await expect(order).toContainText("DEMO-ORD-");
+  await expect(order).toContainText("DEMO-INV-");
+  await expect(order).toContainText("NK-001");
+  await expect(page.locator('[data-service="receipt"]')).toHaveCount(0);
+  const cart = store + "cart/";
+  await page.request.post(cart, {form: payload});
+  await page.reload();
+  await expect(order).toHaveCount(1);
+  const invoice = await page.locator('[data-service="invoice"]').evaluate(button => Object.fromEntries(new FormData(button.form)));
+  expect((await request.post(cart, {form: invoice})).status()).toBe(403);
+  await documentCopy(page, "invoice", /^DEMO-INV-\d+-invoice.pdf$/);
+  const cash = page.locator('[data-service="cash"]');
+  const pay = await cash.evaluate(button => Object.fromEntries(new FormData(button.form)));
+  await cash.click();
+  await expect(order).toContainText("DEMO-CASH-");
+  const receipt = (await order.innerText()).match(/DEMO-CASH-\d+/)[0];
+  await page.request.post(cart, {form: pay});
+  await page.reload();
+  await expect(order).toContainText(receipt);
+  await expect(cash).toHaveCount(0);
+  await documentCopy(page, "receipt", /^DEMO-CASH-\d+-receipt.pdf$/);
+  await page.getByText("Vertrag widerrufen", {exact: true}).filter({visible: true}).last().click();
+  await expect(page.locator(".nook-withdraw")).toContainText("alex@example.invalid");
+  await page.getByRole("button", {name: "Widerruf bestätigen", exact: true}).click();
+  await expect(order).toContainText("Widerruf eingegangen");
+  await documentCopy(page, "ack", /^DEMO-ORD-\d+-ack.pdf$/);
+  await page.locator('[data-service="refund"]').click();
+  await expect(order).toContainText("DEMO-CR-");
+  await expect(page.locator('[data-service="refund"]')).toHaveCount(0);
+  await documentCopy(page, "credit", /^DEMO-CR-\d+-credit.pdf$/);
+  expect(await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth)).toBeLessThanOrEqual(1);
+});
+
+for (const locale of ["zh", "hu"]) {
+  test(locale + " demo invoice, contract and withdrawal before pickup", async ({page}) => {
+    const store = "/" + locale + shop;
+    await open(page, store);
+    await page.locator(".nook-quick").first().click();
+    await expect(page.locator("[data-count]")).toHaveText("1");
+    await open(page, store + "checkout/");
+    await page.locator("[data-finish] button").click();
+    await expect(page.locator(".nook-document")).toContainText("DEMO-INV-");
+    await documentCopy(page, "invoice", /^DEMO-INV-\d+-invoice.pdf$/);
+    await documentCopy(page, "contract", /^DEMO-ORD-\d+-contract.pdf$/);
+    await page.locator(".nook-withdraw summary").click();
+    await page.locator('[data-service="withdraw"]').click();
+    await expect(page.locator('[data-service="ack"]')).toBeVisible();
+    await expect(page.locator('[data-service="cash"], [data-service="receipt"]')).toHaveCount(0);
+  });
+}
+
+test("a stale checkout keeps the changed bag, and a fresh review works without JavaScript", async ({browser, baseURL}) => {
+  const context = await browser.newContext({baseURL, javaScriptEnabled: false, ignoreHTTPSErrors: true});
+  const page = await context.newPage();
+  try {
+    await open(page, product);
+    await page.locator(".nook-detail [data-buy] [type=submit]").click();
+    await page.locator(".nook-totals a").click();
+    const reviewed = page.locator("[data-finish] button");
+    await expect(reviewed).toBeVisible();
+    const other = await page.context().newPage();
+    await other.goto(shop + "cart/");
+    await other.locator(".nook-edit input[type=number]").fill("2");
+    await other.locator('.nook-edit-qty [type="submit"]').click();
+    await expect(other.locator(".nook-edit input[type=number]")).toHaveValue("2");
+    await other.close();
+    await reviewed.click();
+    await expect(page.locator("#nook-changed")).toBeVisible();
+    await expect(page.locator(".nook-document")).toHaveCount(0);
+    await page.locator(".nook-totals a").click();
+    await reviewed.click();
+    await expect(page.locator(".nook-document")).toContainText("2 ×");
+    await documentCopy(page, "invoice", /^DEMO-INV-\d+-invoice.pdf$/);
+    await page.locator(".nook-withdraw summary").click();
+    await page.locator('[data-service="withdraw"]').click();
+    await expect(page.locator('[data-service="ack"]')).toBeVisible();
+  } finally {
+    await context.close();
   }
 });

@@ -1,0 +1,57 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers"
+      xmlns:site="http://typo3.org/ns/Webconsulting/SitePackage/ViewHelpers"
+      xmlns:commerce="http://typo3.org/ns/WapplerSystems/Commerce/ViewHelpers"
+      data-namespace-typo3-fluid="true">
+<f:variable name="service" value="{site:nookService()}" />
+<p id="nook-changed" class="nook-alert" role="alert"><f:translate key="site_package.nook:service.changed" /></p>
+<section class="nook-desk" id="nook-withdraw">
+    <h2><f:translate key="site_package.nook:service.desk" /></h2>
+    <f:if condition="!{service.orders}"><p><f:translate key="site_package.nook:service.intro" /></p></f:if>
+    <f:for each="{service.orders}" as="order">
+        <article class="nook-document" id="demo-{order.uid}">
+            <h3><f:translate key="site_package.nook:service.order" /> · {order.order_number}</h3>
+            <p>{order.date.crdate} · {order.invoice_number}</p>
+            <strong><f:translate key="site_package.nook:service.stamp" /></strong>
+            <ul>
+                <f:for each="{order.lines}" as="line">
+                    <li>{line.quantity} × {line.title} · {line.sku} · <commerce:price amount="{line.row_total}" currency="EUR" /></li>
+                </f:for>
+            </ul>
+            <p><b><f:translate key="site_package.nook:total" /> <commerce:price amount="{order.grand_total}" currency="EUR" /></b>
+                · <f:translate key="site_package.nook:vat" /> <commerce:price amount="{order.tax_total}" currency="EUR" /></p>
+            <div class="nook-papers">
+                <f:for each="{0:'invoice',1:'contract',2:'receipt',3:'ack',4:'credit'}" as="doc">
+                    <f:if condition="{order.tokens.{doc}}">
+                        <f:render partial="Service/Action" arguments="{nav:nav, order:order, action:doc, label:doc, pdf:1}" />
+                    </f:if>
+                </f:for>
+            </div>
+            <f:if condition="{order.paid_at}">
+                <p><f:translate key="site_package.nook:service.paid" /> · {order.demo.receipt} · {order.date.paid_at}<br />
+                    <f:translate key="site_package.nook:service.until" /> · {order.date.until}</p>
+            </f:if>
+            <f:if condition="{order.canceled_at}">
+                <f:then>
+                    <p role="status"><b><f:translate key="site_package.nook:service.ack" /></b> · {order.date.canceled_at}<br />
+                        <f:translate key="site_package.nook:service.statement" /> {order.order_number} · Alex Muster · alex@example.invalid</p>
+                    <f:if condition="{order.payment_status} == 'paid'">
+                        <f:render partial="Service/Action" arguments="{nav:nav, order:order, action:'refund', label:'refund'}" />
+                    </f:if>
+                    <f:if condition="{order.demo.credit}"><p><f:translate key="site_package.nook:service.credit" /> · {order.demo.credit}</p></f:if>
+                </f:then>
+                <f:else>
+                    <f:if condition="!{order.paid_at}">
+                        <f:render partial="Service/Action" arguments="{nav:nav, order:order, action:'cash', label:'cash'}" />
+                    </f:if>
+                    <details class="nook-withdraw">
+                        <summary><f:translate key="site_package.nook:service.withdraw" /></summary>
+                        <p><f:translate key="site_package.nook:service.statement" /></p>
+                        <p><f:translate key="site_package.nook:service.identity" /><br />Alex Muster · {order.order_number} · alex@example.invalid</p>
+                        <f:render partial="Service/Action" arguments="{nav:nav, order:order, action:'withdraw', label:'confirm'}" />
+                    </details>
+                </f:else>
+            </f:if>
+        </article>
+    </f:for>
+</section>
+</html>

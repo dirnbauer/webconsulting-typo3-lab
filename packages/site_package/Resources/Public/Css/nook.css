@@ -525,3 +525,35 @@ body:has(.nook dialog[open]) { overflow: hidden; }
     .nook :is(.nook-finder, .nook-limits label, .nook-toast) { border: 1px solid CanvasText; }
     .nook button:disabled { color: GrayText; opacity: 1; }
 }
+
+/* Customer service and private demo documents */
+.nook :is(.nook-service-links, .nook-papers) { display: flex; flex-wrap: wrap; align-items: center; gap: .55rem 1rem; }
+.nook .nook-service-links { padding-block: .9rem; font-size: .88rem; border-bottom: 1px solid var(--nk-line); }
+.nook-service-links strong { border-inline-start: 3px solid var(--nk-mark); padding-inline-start: .65rem; }
+.nook-service-links span { margin-inline-end: auto; }
+.nook :is(.nook-service-links, .nook-terms, .nook-totals p) a { text-decoration: underline; text-underline-offset: .22em; }
+.nook :is(.nook-desk, .nook-terms, .nook-document, .nook-totals, .nook-service-links) { overflow-wrap: anywhere; scroll-margin-top: 7rem; }
+.nook :is(.nook-desk, .nook-terms) { margin-block: 2rem; }
+.nook :is(.nook-desk, .nook-terms) h2 { font-size: clamp(1.3rem, 3cqi, 1.8rem); margin-bottom: .6rem; }
+.nook .nook-terms details { border-top: 1px solid var(--nk-line); }
+.nook .nook-terms > p { margin-bottom: 1rem; }
+.nook :is(.nook-terms, .nook-desk) summary { cursor: pointer; font-weight: 600; padding-block: .9rem; }
+.nook details p { max-width: 76ch; margin-bottom: 1rem; }
+.nook .nook-terms img { width: min(440px, 100%); height: auto; margin-block: 1rem; }
+.nook .nook-document { display: grid; gap: .8rem; margin-block: 1rem; padding: clamp(1rem, 3cqi, 2rem); background: var(--nk-paper); border-radius: var(--nk-corner); font-variant-numeric: tabular-nums; }
+.nook .nook-document h3 { font-size: 1.25rem; }
+.nook .nook-document ul { border-block: 1px solid var(--nk-line); padding-block: .8rem; }
+.nook .nook-document:target { box-shadow: inset 3px 0 var(--nk-mark); }
+.nook .nook-paper-action { border: 1px solid currentColor; padding: .65rem .95rem; min-height: 44px; cursor: pointer; border-radius: var(--nk-corner); font: inherit; background: var(--background); color: var(--foreground); }
+.nook .nook-paper-action:is(:hover, [data-service="invoice"], [data-service="withdraw"]) { color: var(--primary-foreground); background: var(--primary); }
+.nook .nook-paper-action:hover { text-decoration: underline; }
+.nook .nook-withdraw { border-top: 1px solid var(--nk-line); }
+.nook .nook-withdraw summary { text-decoration: underline; text-underline-offset: .22em; }
+.nook .nook-totals .nook-btn { white-space: normal; height: auto; padding-block: .85rem; }
+.nook #nook-changed:not(:target) { display: none; }
+@media print {
+    .nook :is(.nook-bar, .nook-paper-action, .nook-btn, .nook-review, .nook-toast) { display: none !important; }
+    .nook .nook-order { display: block; }
+    .nook .nook-line { break-inside: avoid; }
+    .nook .nook-terms details::details-content { content-visibility: visible; }
+}

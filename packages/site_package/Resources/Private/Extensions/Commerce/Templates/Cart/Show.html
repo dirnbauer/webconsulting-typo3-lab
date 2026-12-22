@@ -8,10 +8,7 @@
     <d:atom.typography tag="h1" variant="h1" class="nook-title"><f:translate key="site_package.nook:yourBag" /></d:atom.typography>
     <f:for each="{cart.notices}" as="notice">
         <p role="status" class="nook-alert">
-            <f:if condition="!{cart.lines} && {notice.key} == 'updated'">
-                <f:then><f:translate key="site_package.nook:done" /></f:then>
-                <f:else><f:translate key="cart.notice.{notice.key}" extensionName="WsCommerce" arguments="{notice.arguments}" /></f:else>
-            </f:if>
+            <f:translate key="cart.notice.{notice.key}" extensionName="WsCommerce" arguments="{notice.arguments}" />
         </p>
     </f:for>
     <f:if condition="{cart.lines}">
@@ -35,7 +32,8 @@
                 </aside>
             </div>
         </f:then>
-        <f:else><shop:empty shopPid="{nav.shopPid}" /></f:else>
     </f:if>
+    <f:render partial="Service/Desk" arguments="{nav:nav}" />
+    <f:if condition="!{cart.lines}"><shop:empty shopPid="{nav.shopPid}" /></f:if>
 </f:section>
 </html>

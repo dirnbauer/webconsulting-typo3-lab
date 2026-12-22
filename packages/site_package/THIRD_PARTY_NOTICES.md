@@ -451,3 +451,7 @@ SOFTWARE.
 
    END OF TERMS AND CONDITIONS
 ```
+
+## Nook invoice typeface
+
+[Resources/Private/Fonts/NookSC.ttf](Resources/Private/Fonts/NookSC.ttf) is a static weight 400 subset of [Noto Sans SC](https://github.com/google/fonts/tree/main/ofl/notosanssc) for the Simplified Chinese Nook catalogue and document labels. Copyright 2014–2021 Adobe. Distributed under the [SIL Open Font License 1.1](Resources/Private/Fonts/NookSC-OFL.txt).

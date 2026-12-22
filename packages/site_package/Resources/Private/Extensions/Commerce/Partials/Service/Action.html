@@ -1,0 +1,10 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" data-namespace-typo3-fluid="true">
+<form method="post" action="{f:uri.page(pageUid:nav.cartPid)}">
+    <input type="hidden" name="nook" value="{action}" />
+    <input type="hidden" name="token" value="{order.tokens.{action}}" />
+    <input type="hidden" name="order" value="{order.uid}" />
+    <button class="nook-paper-action" type="submit" data-service="{action}">
+        <f:translate key="site_package.nook:service.{label}" /><f:if condition="{pdf}"> · PDF</f:if>
+    </button>
+</form>
+</html>

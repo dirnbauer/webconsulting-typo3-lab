@@ -15,6 +15,11 @@ use Webconsulting\SitePackage\Middleware\TrademarkNotice;
 
 return [
     'frontend' => [
+        'webconsulting/site-package/nook-checkout' => [
+            'target' => \Webconsulting\SitePackage\Middleware\NookCheckout::class,
+            'after' => ['typo3/cms-frontend/page-resolver', 'wapplersystems/commerce/cart'],
+            'before' => ['typo3/cms-frontend/prepare-tsfe-rendering'],
+        ],
         'webconsulting/site-package/page-password' => [
             'target' => PagePasswordDemo::class,
             'after' => ['typo3/cms-frontend/page-resolver'],

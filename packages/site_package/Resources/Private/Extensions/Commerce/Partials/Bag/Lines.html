@@ -1,15 +1,17 @@
 <html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers"
+      xmlns:site="http://typo3.org/ns/Webconsulting/SitePackage/ViewHelpers"
       xmlns:d="http://typo3.org/ns/Webconsulting/Desiderio/Components/ComponentCollection"
       xmlns:shop="http://typo3.org/ns/Webconsulting/SitePackage/Components/ShopCollection"
       xmlns:commerce="http://typo3.org/ns/WapplerSystems/Commerce/ViewHelpers"
       data-namespace-typo3-fluid="true">
+<f:if condition="!{editing}"><f:variable name="specs" value="{site:nookSpecifications()}" /></f:if>
 <ul class="nook-lines">
     <f:for each="{lines}" as="line">
         <li class="nook-line">
             <f:variable name="link" value="{f:uri.page(pageUid:settings.detailPid, additionalParams:{tx_wscommerce_productdetail:{controller:'Product',action:'show',product:line.linkProduct}})}" />
             <a class="nook-preview" href="{link}">
                 <f:if condition="{line.image}"><f:image image="{line.image}" maxWidth="276" alt="" /></f:if>
-                <span><strong>{line.title}</strong><small>{line.sku} · <commerce:price amount="{line.unitPrice}" currency="{currency}" /></small></span>
+                <span><strong>{line.title}</strong><small>{line.sku} · <commerce:price amount="{line.unitPrice}" currency="{currency}" /></small><f:if condition="!{editing}"><small data-specs>{specs.{line.sku}}</small></f:if></span>
             </a>
             <f:if condition="{editing}">
                 <span class="nook-line-subtotal"><f:translate key="site_package.nook:subtotal" /> ({line.quantity})</span>
