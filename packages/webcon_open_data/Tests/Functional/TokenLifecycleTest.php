@@ -58,6 +58,25 @@ final class TokenLifecycleTest extends FunctionalTestCase
         return (new ServerRequest())->withAttribute('frontend.user', $user);
     }
 
+    public function testMemberFolderSlugRequiresOneMatchingFolderBelowTheSiteRoot(): void
+    {
+        $pool = $this->getConnectionPool();
+        $access = new MemberAccess($pool);
+        $site = new Site('lab', 1, ['base' => 'https://example.org/', 'settings' => [
+            'openData' => ['memberStorageSlug' => '/website-users'],
+        ]]);
+        $pages = $pool->getConnectionForTable('pages');
+        $folder = ['slug' => '/website-users', 'doktype' => 254];
+        $pages->insert('pages', ['uid' => 45, 'pid' => 2] + $folder);
+        self::assertFalse($access->eligible($site, 21));
+        $pages->insert('pages', ['uid' => 12, 'pid' => 1] + $folder);
+        self::assertTrue($access->eligible($site, 21));
+        $pool->getConnectionForTable('fe_users')->insert('fe_users', ['uid' => 22, 'pid' => 45, 'username' => 'other-site']);
+        self::assertFalse($access->eligible($site, 22));
+        $pages->insert('pages', ['uid' => 46, 'pid' => 1] + $folder);
+        self::assertFalse($access->eligible($site, 21));
+    }
+
     public function testProfileRequiresAnEstablishedMatchingSessionAndAScopedRequestToken(): void
     {
         foreach ([new ServerRequest(), self::request(22), self::request(21, true)] as $anonymous) {

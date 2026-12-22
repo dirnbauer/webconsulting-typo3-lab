@@ -4,7 +4,7 @@ TYPO3 14.3 extension for publishing selected fields from the same Solr index tha
 
 ## Try it in the Desiderio lab
 
-1. In the [member profile](https://webconsulting-typo3-lab.ddev.site/desiderio/extensions/members/profile/#open-data-tokens), choose **Open Data access tokens**. A confirmed personal account can create up to five tokens with a name and a lifetime of 1, 7, 30 or 90 days. The shared demo account can create one 15-minute token per session.
+1. In the [member profile](https://webconsulting-typo3-lab.ddev.site/desiderio/extensions/members/profile/#open-data-tokens), choose **Open Data access tokens**. A confirmed personal account can create up to five tokens with a name and a lifetime of 1, 7, 30 or 90 days. In the local lab, the shared demo account can create one 15-minute token per session. The public lab uses confirmed personal accounts.
 2. Select **Download data**. In the [catalogue](https://webconsulting-typo3-lab.ddev.site/desiderio/extensions/open-data/#open-data-downloads), choose **Full dataset** or **All datasets** and a format. Select an active token by name and download the file. The ZIP contains one complete file for each enabled dataset, including empty datasets. Every file uses the selected site language.
 3. For an external application, copy the secret immediately after creation and keep it in a secret manager. A lost secret requires replacing the token. Deleting a token revokes it immediately. Account expiry can end access before the chosen token expiry.
 
@@ -27,14 +27,14 @@ In this lab the site package can create the page and profile elements with `ddev
 
 ### Site settings
 
-Leave `openData.demoMemberUid` at zero on ordinary sites. The lab explicitly configures the shared demo user (UID 5) as an exception to registration confirmation. Only an established login to that account in the configured folder can request a test token. The server enforces a 15-minute lifetime and separates listing, deletion and browser downloads by session. A copied bearer secret works in external clients until expiry or revocation. Removing the exception invalidates existing demo tokens. All demo sessions share the account’s rate limit.
+Leave `openData.demoMemberUid` at zero on ordinary sites. The local lab configures the shared demo user (UID 5) as an exception to registration confirmation. Only an established login to that account in the configured folder can request a test token. The server enforces a 15-minute lifetime and separates listing, deletion and browser downloads by session. A copied bearer secret works in external clients until expiry or revocation. Removing the exception invalidates existing demo tokens. All demo sessions share the account’s rate limit.
 
-These example page IDs belong to the lab. For another installation replace them with its member folder and page IDs. Enable the confirmation check only when the site uses Femanager's confirmation field. If enabled and the field is absent, access is denied. A storage PID of zero allows any eligible frontend user in the installation.
+Use your own page IDs. The lab finds the member folder by slug because the local and live databases assign different UIDs. The slug must identify exactly one visible default-language system folder directly below the site root. You can instead set `openData.memberStoragePid` to a fixed folder UID. If both are set, they must agree. Leaving both unset removes the folder restriction. Enable the confirmation check only when the site uses Femanager's confirmation field. If enabled and the field is absent, access is denied.
 
 ```yaml
 # config/sites/desiderio/settings.yaml
 openData.enabled: true
-openData.memberStoragePid: 10902
+openData.memberStorageSlug: '/website-users'
 openData.requireConfirmedRegistration: true
 openData.profilePid: 10917
 openData.catalogPid: 12280
