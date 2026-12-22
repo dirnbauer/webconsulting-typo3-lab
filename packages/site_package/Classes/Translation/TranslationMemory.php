@@ -212,11 +212,13 @@ final class TranslationMemory
     }
 
     /**
-     * The lookup key: whitespace-normalised, with every t3:// target blanked.
+     * Match equivalent RTE line breaks and whitespace across installations.
+     * The t3:// targets are restored from the current source on lookup.
      */
     public static function key(string $source): string
     {
-        return (string)preg_replace(self::LINK_TARGET, 't3://', self::normalise($source));
+        $text = str_replace(['<br />', '<br/>'], '<br>', self::normalise($source));
+        return (string)preg_replace(self::LINK_TARGET, 't3://', $text);
     }
 
     /**
