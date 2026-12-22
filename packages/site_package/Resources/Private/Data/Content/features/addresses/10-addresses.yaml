@@ -14,7 +14,7 @@ nav_title:
   hu: 'Címjegyzék'
 description: &intro
   en: 'Address directory for TYPO3 with the extensions tt_address and EXT:solr and Desiderio templates. Visitors search 299 sample addresses and filter by industry, service, place and language.'
-  de: 'Adressverzeichnis für TYPO3 mit den Extensions tt_address und EXT:solr und mit Desiderio-Templates. 299 Beispieladressen lassen sich durchsuchen und nach Branche, Leistung, Ort und Sprache filtern.'
+  de: 'Adressverzeichnis für TYPO3 mit tt_address, EXT:solr und Desiderio-Templates. 299 Beispieladressen lassen sich durchsuchen und nach Branche, Leistung, Ort und Sprache filtern.'
   zh: '基于 tt_address 与 EXT:solr 扩展和 Desiderio 模板的 TYPO3 地址名录。访客可搜索 299 个示例地址，并按行业、服务、地点和语言筛选。'
   hu: 'Címjegyzék TYPO3-hoz a tt_address és az EXT:solr bővítménnyel, Desiderio-sablonokkal. A látogatók 299 mintacímben kereshetnek, és iparág, szolgáltatás, hely és nyelv szerint szűrhetnek.'
 abstract: *intro
@@ -85,7 +85,7 @@ blocks:
     type: text
     html:
       en: '<ul><li>Type a name, a service or a place. The search also knows countries and languages by name, in the language of the page.</li><li>Filter by industry, services, country, city, languages spoken, company size and opening hours (Saturday, Sunday, evening). You can choose several options in each filter.</li><li>The page shows all addresses before you type anything.</li><li>Search, filters, sorting and paging work without JavaScript.</li><li>The map loads here without cookies. Use the OpenStreetMap link to explore a wider area.</li></ul>'
-      de: '<ul><li>Geben Sie einen Namen, eine Leistung oder einen Ort ein. Die Suche kennt auch Länder und Sprachen beim Namen, in der Sprache der Seite.</li><li>Filtern Sie nach Branche, Leistungen, Land, Ort, gesprochenen Sprachen, Unternehmensgröße und Öffnungszeiten (Samstag, Sonntag, abends). In jedem Filter sind mehrere Optionen wählbar.</li><li>Die Seite zeigt alle Adressen, noch bevor Sie etwas eingeben.</li><li>Suche, Filter, Sortierung und Blättern funktionieren ohne JavaScript.</li><li>Die Karte lädt hier ohne Cookies. Über den Link zu OpenStreetMap können Sie die weitere Umgebung erkunden.</li></ul>'
+      de: '<ul><li>Geben Sie einen Namen, eine Leistung oder einen Ort ein. Die Suche erkennt auch Länder- und Sprachnamen in der jeweiligen Seitensprache.</li><li>Filtern Sie nach Branche, Leistungen, Land, Ort, gesprochenen Sprachen, Unternehmensgröße und Öffnungszeiten (Samstag, Sonntag, abends). In jedem Filter sind mehrere Optionen wählbar.</li><li>Die Seite zeigt alle Adressen, noch bevor Sie etwas eingeben.</li><li>Suche, Filter, Sortierung und Blättern funktionieren ohne JavaScript.</li><li>Die Karte lädt hier ohne Cookies. Über den Link zu OpenStreetMap können Sie die weitere Umgebung erkunden.</li></ul>'
       zh: '<ul><li>输入名称、服务或地点即可搜索。搜索也能识别以页面语言书写的国家和语言名称。</li><li>可按行业、服务、国家、城市、所用语言、企业规模和营业时间（周六、周日、晚间）筛选，每个筛选条件可多选。</li><li>输入内容之前，页面已显示所有地址。</li><li>搜索、筛选、排序和翻页无需 JavaScript。</li><li>本站地图不使用 Cookie。点击 OpenStreetMap 链接即可查看更大范围的地图。</li></ul>'
       hu: '<ul><li>Írjon be nevet, szolgáltatást vagy helyet. A kereső az országokat és a nyelveket is ismeri név szerint, az oldal nyelvén.</li><li>Szűrjön iparág, szolgáltatás, ország, város, beszélt nyelv, cégméret és nyitvatartás (szombat, vasárnap, este) szerint. Minden szűrőben több lehetőség is választható.</li><li>Az oldal már a beírás előtt megjeleníti az összes címet.</li><li>A keresés, a szűrés, a rendezés és a lapozás JavaScript nélkül is működik.</li><li>A térkép itt sütik nélkül töltődik be. A tágabb környéket az OpenStreetMap hivatkozásán tekintheti meg.</li></ul>'
   - id: editors
@@ -138,7 +138,7 @@ blocks:
           zh: '多个分类'
           hu: 'Több kategória'
         - en: 'Same reason; an address offers more than one service.'
-          de: 'Derselbe Grund; eine Adresse bietet oft mehrere Leistungen.'
+          de: 'Aus demselben Grund – eine Adresse bietet oft mehrere Leistungen.'
           zh: '原因相同；一个地址通常提供多项服务。'
           hu: 'Ugyanezért; egy címhez gyakran több szolgáltatás tartozik.'
       - - en: 'Languages spoken'
@@ -187,7 +187,7 @@ blocks:
       hu: 'Egy kereső az egész webhelyhez'
     text:
       en: 'The same set indexes events, glossary terms and jobs. In the site search, visitors pick a content type; the filters of that type then appear.'
-      de: 'Dasselbe Set indexiert auch Veranstaltungen, Glossarbegriffe und Stellen. In der Website-Suche wählen Sie eine Inhaltsart, danach erscheinen die passenden Filter.'
+      de: 'Dasselbe Site-Set indexiert auch Veranstaltungen, Glossarbegriffe und Stellen. In der Website-Suche wählen Sie eine Inhaltsart, danach erscheinen die passenden Filter.'
       zh: '同一站点集还会索引活动、术语和职位。在全站搜索中选择内容类型后，会显示该类型的筛选条件。'
       hu: 'Ugyanez a set indexeli az eseményeket, a szószedet kifejezéseit és az állásokat is. A webhely keresőjében a látogató tartalomtípust választ, ekkor megjelennek az ahhoz tartozó szűrők.'
   - id: facets
@@ -251,8 +251,8 @@ blocks:
       zh: '搜索索引中不包含的内容'
       hu: 'Ami nem kerül a keresőindexbe'
     html:
-      en: '<p>Addresses, events and pages for a login group are not indexed. E-mail addresses and telephone numbers of an address are not copied into the index either; they appear on the page of the address only.</p>'
-      de: '<p>Adressen, Veranstaltungen und Seiten für eine Login-Gruppe werden nicht indexiert. Auch E-Mail-Adressen und Telefonnummern einer Adresse kommen nicht in den Index, sie stehen nur auf der Seite der Adresse.</p>'
+      en: '<p>Addresses, events and pages for a login group are not indexed. Email addresses and telephone numbers of an address are not copied into the index either; they appear on the page of the address only.</p>'
+      de: '<p>Adressen, Veranstaltungen und Seiten für eine Login-Gruppe werden nicht indexiert. Auch E-Mail-Adressen und Telefonnummern landen nicht im Index, sondern erscheinen nur auf der jeweiligen Adressseite.</p>'
       zh: '<p>仅限登录用户组访问的地址、活动和页面不会被索引。地址的电子邮件和电话号码也不会写入索引，只显示在地址页面上。</p>'
       hu: '<p>A bejelentkezett csoportoknak szánt címek, események és oldalak nem kerülnek az indexbe. A címek e-mail-címe és telefonszáma sem; ezek csak a cím oldalán láthatók.</p>'
   - id: setup
@@ -264,8 +264,8 @@ blocks:
       zh: '如何设置'
       hu: 'Így állíthatja be'
     text:
-      en: 'You need a running Apache Solr server with the cores of EXT:solr. This lab runs TYPO3 14.3 with tt_address 10.0 and EXT:solr 14.0.'
-      de: 'Sie brauchen einen laufenden Apache-Solr-Server mit den Cores von EXT:solr. Dieses Labor läuft mit TYPO3 14.3, tt_address 10.0 und EXT:solr 14.0.'
+      en: 'You need a running Apache Solr server with the cores of EXT:solr. This lab runs TYPO3 v14.3 with tt_address 10.0 and EXT:solr 14.0.'
+      de: 'Sie brauchen einen laufenden Apache-Solr-Server mit den Cores von EXT:solr. Dieses Lab läuft mit TYPO3 v14.3, tt_address 10.0 und EXT:solr 14.0.'
       zh: '您需要一台运行中的 Apache Solr 服务器，并配置 EXT:solr 的 core。本实验室使用 TYPO3 14.3、tt_address 10.0 和 EXT:solr 14.0。'
       hu: 'Futó Apache Solr szerver szükséges az EXT:solr coreokkal. Ebben a laborban TYPO3 14.3, tt_address 10.0 és EXT:solr 14.0 fut.'
   - id: setup-install
@@ -280,19 +280,19 @@ blocks:
   - id: setup-sets
     type: code
     header:
-      en: 'Add the site sets in config/sites/<site>/config.yaml'
-      de: 'Site-Sets in config/sites/<site>/config.yaml eintragen'
-      zh: '在 config/sites/<site>/config.yaml 中添加站点集'
-      hu: 'A site setek felvétele a config/sites/<site>/config.yaml fájlba'
+      en: 'Add site sets in config.yaml'
+      de: 'Site-Sets in config.yaml eintragen'
+      zh: '在 config.yaml 中添加站点集'
+      hu: 'A site setek felvétele a config.yaml fájlba'
     language: 'YAML'
     code: "dependencies:\n  - webconsulting/solr-defaults\n  - webconsulting/desiderio-addresses\n  - webconsulting/desiderio-solr-records"
   - id: setup-settings
     type: code
     header:
-      en: 'Name the two pages in config/sites/<site>/settings.yaml'
-      de: 'Die zwei Seiten in config/sites/<site>/settings.yaml nennen'
-      zh: '在 config/sites/<site>/settings.yaml 中指定两个页面'
-      hu: 'A két oldal megadása a config/sites/<site>/settings.yaml fájlban'
+      en: 'Set page paths in settings.yaml'
+      de: 'Seitenpfade in settings.yaml eintragen'
+      zh: '在 settings.yaml 中指定两个页面'
+      hu: 'A két oldal megadása a settings.yaml fájlban'
     language: 'YAML'
     code: "desiderio.addresses.searchPage: /addresses/search\ndesiderio.addresses.detailPage: /addresses/directory"
   - id: setup-steps
@@ -388,7 +388,7 @@ blocks:
           hu: 'Nincs vCard, nincs beágyazott térkép'
         text:
           en: '<p>tt_address does not offer a vCard download. Its map view loads map tiles from another server; these templates link to the map instead.</p>'
-          de: '<p>tt_address bietet keinen vCard-Download. Die Kartenansicht der Extension lädt Kacheln von einem anderen Server; diese Templates verlinken stattdessen auf die Karte.</p>'
+          de: '<p>tt_address bietet keinen vCard-Download. Die Kartenansicht der Extension lädt Kartenkacheln von einem externen Server; diese Templates verlinken stattdessen direkt auf die Karte.</p>'
           zh: '<p>tt_address 不提供 vCard 下载。其地图视图会从其他服务器加载地图图块；这些模板改为链接到地图。</p>'
           hu: '<p>A tt_address nem kínál vCard-letöltést. Térképnézete másik szerverről tölt be térképcsempéket; ezek a sablonok ehelyett a térképre mutató hivatkozást adnak.</p>'
   - id: thanks
@@ -400,8 +400,8 @@ blocks:
       zh: '感谢 Friends of TYPO3 和 dkd'
       hu: 'Köszönjük, Friends of TYPO3 és dkd'
     html:
-      en: '<p><a href="https://github.com/FriendsOfTYPO3/tt_address">tt_address</a> is the work of the tt_address Development Team in the group Friends of TYPO3, <a href="https://github.com/TYPO3-Solr/ext-solr">Apache Solr for TYPO3</a> of dkd Internet Service GmbH and its contributors. Thank you so much for building and maintaining them.</p>'
-      de: '<p><a href="https://github.com/FriendsOfTYPO3/tt_address">tt_address</a> ist das Werk des tt_address Development Teams in der Gruppe Friends of TYPO3, <a href="https://github.com/TYPO3-Solr/ext-solr">Apache Solr für TYPO3</a> das der dkd Internet Service GmbH und aller Mitwirkenden. Vielen herzlichen Dank für die Entwicklung und Pflege.</p>'
+      en: '<p><a href="https://github.com/FriendsOfTYPO3/tt_address">tt_address</a> is built by the tt_address Development Team within Friends of TYPO3. <a href="https://github.com/TYPO3-Solr/ext-solr">Apache Solr for TYPO3</a> is built by dkd Internet Service GmbH and its contributors. Thank you for maintaining both extensions.</p>'
+      de: '<p><a href="https://github.com/FriendsOfTYPO3/tt_address">tt_address</a> stammt vom tt_address Development Team bei Friends of TYPO3. <a href="https://github.com/TYPO3-Solr/ext-solr">Apache Solr für TYPO3</a> entwickeln die dkd Internet Service GmbH und ihre Mitwirkenden. Herzlichen Dank für Entwicklung und Pflege.</p>'
       zh: '<p><a href="https://github.com/FriendsOfTYPO3/tt_address">tt_address</a> 由 Friends of TYPO3 小组的 tt_address Development Team 打造，<a href="https://github.com/TYPO3-Solr/ext-solr">Apache Solr for TYPO3</a> 由 dkd Internet Service GmbH 及所有贡献者共同打造。非常感谢他们的开发与维护。</p>'
       hu: '<p>A <a href="https://github.com/FriendsOfTYPO3/tt_address">tt_address</a> a Friends of TYPO3 csoport tt_address Development Team nevű csapatának munkája, az <a href="https://github.com/TYPO3-Solr/ext-solr">Apache Solr for TYPO3</a> a dkd Internet Service GmbH és minden közreműködő munkája. Nagyon köszönjük a fejlesztést és a karbantartást.</p>'
   - id: sources

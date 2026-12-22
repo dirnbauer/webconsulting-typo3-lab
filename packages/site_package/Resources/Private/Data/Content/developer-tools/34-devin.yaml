@@ -45,8 +45,8 @@ blocks:
       zh: 'Devin 能做什么'
       hu: 'Mit kínál a Devin?'
     html:
-      en: '<p>Cognition offers Devin for cloud and local work. Devin can inspect a repository, edit code, run commands, test in a browser and open a PR. Cognition offers Software Factory as a bot template to find bugs, polish, performance and refactoring work in a named area and propose one small PR with evidence per finding.</p>'
-      de: '<p>Cognition bietet Devin für die Cloud und den lokalen Einsatz an. Devin kann ein Repository untersuchen, Code ändern, Befehle ausführen, im Browser testen und einen PR öffnen. Cognition bietet Software Factory als Bot-Vorlage an. Der Bot sucht in einem vorgegebenen Bereich nach Fehlern und Möglichkeiten für Feinschliff, bessere Performance und Refactoring. Pro Fund schlägt er einen kleinen PR mit Nachweis vor.</p>'
+      en: '<p>Cognition offers Devin for cloud and local work. Devin can inspect a repository, edit code, run commands, test in a browser and open a PR. Cognition also offers Software Factory as a bot template. It scans a chosen area for bugs, polish, performance and refactoring. For each finding, it proposes one small PR with evidence.</p>'
+      de: '<p>Cognition bietet Devin für die Cloud und den lokalen Einsatz an. Devin kann ein Repository untersuchen, Code ändern, Befehle ausführen, im Browser testen und einen PR öffnen. Außerdem bietet Cognition Software Factory als Bot-Template an. Der Bot sucht in einem vorgegebenen Bereich nach Fehlern sowie Potenzial für Feinschliff, Performance und Refactoring. Pro Fund schlägt er einen kleinen PR mit Nachweis vor.</p>'
       zh: '<p>Cognition 提供云端和本地 Devin。它可以查看仓库、修改代码、运行命令、在浏览器中测试并提交 PR。按 Cognition 的介绍，Software Factory 是一个机器人模板，会在指定范围寻找缺陷和体验、性能、重构机会，并为每项提出附有证据的小型 PR。</p>'
       hu: '<p>A Cognition felhős és helyi használatra is kínál Devint. Az eszköz áttekinti a repót, módosítja a kódot, parancsokat futtat, böngészőben tesztel és PR-t nyit. A Cognition szerint a Software Factory botsablon a kijelölt területen hibákat és finomítási, teljesítményjavítási, illetve refaktorálási lehetőségeket keres, és mindegyikhez kis PR-t javasol bizonyítékkal.</p>'
   - id: handoff
@@ -58,7 +58,7 @@ blocks:
       hu: 'Mi kerüljön az átadásba?'
     html:
       en: '<p>Supply the repo, target branch, TYPO3 setup, fixture and acceptance criteria. Give the session access to a test instance. Ask for the exact commands and browser observations, including any checks it could not run. The reviewer owns approval; T3 Code is where we can inspect or continue the work locally.</p>'
-      de: '<p>Übergeben Sie Repository, Zielbranch, TYPO3-Setup, Testdatensatz und Abnahmekriterien. Geben Sie der Sitzung Zugriff auf eine Testinstanz. Fordern Sie konkrete Befehle, Browserbefunde und eine Liste nicht ausführbarer Prüfungen an. Die Freigabe liegt beim Review. In T3 Code können wir lokal prüfen oder weiterarbeiten.</p>'
+      de: '<p>Übergeben Sie Repository, Zielbranch, TYPO3-Setup, Testdatensatz und Abnahmekriterien. Geben Sie der Session Zugriff auf eine Testinstanz. Fordern Sie konkrete Befehle, Browserbefunde und eine Liste nicht ausführbarer Prüfungen an. Die Freigabe liegt beim Review. In T3 Code können wir lokal prüfen oder weiterarbeiten.</p>'
       zh: '<p>提供仓库、目标分支、TYPO3 环境、测试数据和验收条件，并让会话访问测试实例。要求记录具体命令、浏览器观察结果和无法执行的检查。审批由审查者负责，也可以在 T3 Code 中本地审核或继续处理。</p>'
       hu: '<p>Adja meg a repót, a célágat, a TYPO3-környezetet, a tesztadatot és az átvételi feltételeket. Tegyen elérhetővé tesztpéldányt. Kérje el a pontos parancsokat, a böngészős megfigyeléseket és a nem futtatható ellenőrzések listáját. A jóváhagyás az ellenőrzőé, a T3 Code-ban pedig helyben vizsgálhatjuk vagy folytathatjuk a munkát.</p>'
   - id: related

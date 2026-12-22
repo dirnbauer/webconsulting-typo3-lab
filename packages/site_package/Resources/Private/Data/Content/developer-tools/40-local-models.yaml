@@ -15,12 +15,12 @@ nav_title:
   hu: Helyi modellek
 description:
   en: 'Run open-weight models locally for TYPO3: memory rules, runtimes on macOS, Windows and Linux, and setup for IDEs, agents and nr-llm.'
-  de: 'Lokale Modelle für TYPO3 betreiben: Speicherbedarf, Laufzeiten unter macOS, Windows und Linux sowie Anbindung an IDE, Agenten und nr-llm.'
+  de: 'Lokale Modelle für TYPO3 betreiben: Speicherbedarf, Runtimes unter macOS, Windows und Linux sowie Anbindung an IDE, Agenten und nr-llm.'
   zh: '为 TYPO3 本地运行开放权重模型：内存要求、macOS/Windows/Linux 运行环境，以及与 IDE、智能体和 nr-llm 的连接方法。'
   hu: 'Nyílt súlyú modellek helyi futtatása TYPO3-hoz: memóriaigény, futtatókörnyezetek macOS-en, Windowson és Linuxon, valamint bekötés IDE-be és nr-llm-be.'
 abstract:
   en: Why and when to run a model locally, the runtimes, the models compared and how they connect to your tools.
-  de: Warum und wann ein Modell lokal laufen sollte, die Laufzeiten, die Modelle im Vergleich und wie sie sich mit Ihren Werkzeugen verbinden.
+  de: Wann sich ein lokales Modell lohnt, welche Runtimes infrage kommen, die Modelle im Vergleich und die Anbindung an Ihre Tools.
   zh: 为什么以及何时在本地运行模型、运行环境、模型对比，以及如何连接您的工具。
   hu: Miért és mikor futtasson modellt helyben, a futtatókörnyezetek, a modellek összehasonlítása, és hogyan kapcsolódnak az eszközeihez.
 blocks:
@@ -38,7 +38,7 @@ blocks:
     hu: Helyi modellek a TYPO3-munkához
   text:
     en: Learn when local open-weight models fit TYPO3 work. See hardware requirements, runtime installs on macOS, Windows and Linux, and integration with your IDE, coding agent and TYPO3.
-    de: Erfahren Sie, wann sich lokale Modelle für die TYPO3-Arbeit lohnen. Hier finden Sie Speicherbedarf, Laufzeiten für macOS, Windows und Linux sowie die Anbindung an IDE, Agenten und TYPO3.
+    de: Erfahren Sie, wann sich lokale Modelle für die TYPO3-Arbeit lohnen. Hier finden Sie Speicherbedarf, Runtimes für macOS, Windows und Linux sowie die Anbindung an IDE, Agenten und TYPO3.
     zh: 了解何时适合在本地运行开放权重模型辅助 TYPO3 开发。本页涵盖硬件要求、macOS/Windows/Linux 运行环境安装，以及如何连接 IDE、编程智能体和 TYPO3。
     hu: Ismerje meg, mikor érdemes helyi nyílt súlyú modellt használni a TYPO3-munkához. Megtalálja a memóriaigényt, a futtatókörnyezetek telepítését, valamint az IDE, az ágens és a TYPO3 bekötését.
 - id: pages
@@ -94,7 +94,7 @@ blocks:
       hu: Hardver
     text:
       en: "<p>Four machines as worked examples, with the memory arithmetic, the right runtime and the jobs each one suits.</p>"
-      de: "<p>Vier Rechner als durchgerechnete Beispiele, mit der Speicherrechnung, der passenden Laufzeit und den Aufgaben, für die jeder taugt.</p>"
+      de: "<p>Vier Rechner als durchgerechnete Beispiele – mit Speicherrechnung, passender Runtime und den Aufgaben, für die sich jeder eignet.</p>"
       zh: "<p>以四台机器为实例，给出内存计算、合适的运行环境以及各自适合的工作。</p>"
       hu: "<p>Négy gép kidolgozott példaként, memóriaszámítással, a megfelelő futtatókörnyezettel és azokkal a feladatokkal, amelyekre mindegyik alkalmas.</p>"
 - id: why-intro
@@ -109,7 +109,7 @@ blocks:
   type: text
   html:
     en: "<p><strong>For it:</strong> code and content stay on your machine, which matters for client code under NDA and unpublished drafts. Without per-request billing, site-wide batch jobs cost electricity instead of tokens. Everything works offline, and you control model updates.</p><p><strong>Against it:</strong> hardware costs money up front and you maintain the runtime yourself. On complex tasks, a desk-sized model is slower and makes more mistakes than the largest hosted models.</p><p><strong>Good first jobs in TYPO3 work:</strong> IDE code completion, editor drafts and summaries, image alt texts, internal translations and batch checks across pages. Keep a human review step before anything goes live.</p>"
-    de: "<p><strong>Dafür:</strong> Code und Inhalte bleiben auf Ihrem Rechner, wichtig bei Kundencode unter Geheimhaltung und unveröffentlichten Entwürfen. Ohne Anfragezähler kosten Batch-Aufgaben über ganze Websites nur Strom statt Tokens. Alles läuft offline, und Sie bestimmen Modellwechsel selbst.</p><p><strong>Dagegen:</strong> Hardware kostet vorab Geld und Sie pflegen die Laufzeit selbst. Bei komplexen Aufgaben ist ein lokales Modell oft langsamer und fehleranfälliger als die größten gehosteten Modelle.</p><p><strong>Gute erste Aufgaben in der TYPO3-Arbeit:</strong> Code-Vervollständigung in der IDE, Redaktionsentwürfe, Zusammenfassungen, Bild-Alt-Texte, interne Übersetzungen und Batch-Prüfungen. Lassen Sie Ergebnisse vor dem Veröffentlichen immer von einem Menschen prüfen.</p>"
+    de: "<p><strong>Dafür:</strong> Code und Inhalte bleiben auf Ihrem Rechner – wichtig bei Kundencode unter Geheimhaltung und unveröffentlichten Entwürfen. Ohne Anfragezähler kosten Batch-Aufgaben über ganze Websites nur Strom statt Tokens. Alles läuft offline, und Sie bestimmen Modellwechsel selbst.</p><p><strong>Dagegen:</strong> Hardware kostet vorab Geld und Sie pflegen die Runtime selbst. Bei komplexen Aufgaben ist ein lokales Modell oft langsamer und fehleranfälliger als die größten gehosteten Modelle.</p><p><strong>Gute erste Aufgaben in der TYPO3-Arbeit:</strong> Code-Autocomplete in der IDE, Redaktionsentwürfe, Zusammenfassungen, Bild-Alt-Texte, interne Übersetzungen und Batch-Prüfungen. Lassen Sie Ergebnisse vor dem Veröffentlichen immer von einem Menschen prüfen.</p>"
     zh: "<p><strong>优势：</strong>代码和内容留在本地机器上，适合受保密协议约束的客户代码和未发布草稿。没有按次计费，全站批量任务只需电费，不花 token。完全支持离线运行，模型版本何时更新也由您决定。</p><p><strong>局限：</strong>硬件需要前期投入，运行环境需自行维护。在复杂任务上，桌面级模型通常比大型托管模型更慢、出错更多。</p><p><strong>适合优先尝试的 TYPO3 任务：</strong>IDE 代码补全、编辑草稿与摘要、图片替代文本、内部文档翻译及跨页面批量检查。所有结果上线前都应经过人工审核。</p>"
     hu: "<p><strong>Mellette szól:</strong> a kód és a tartalom a saját gépén marad, ami titoktartás alá eső ügyfélkódnál és megjelenés előtti vázlatoknál döntő. Kérésenkénti díj nélkül a teljes webhelyre kiterjedő kötegelt feladatok áramot fogyasztanak, nem tokeneket. Offline is működik, és Ön dönt a modellfrissítésekről.</p><p><strong>Ellene szól:</strong> a hardver előre pénzbe kerül, a futtatókörnyezetet pedig maga tartja karban. Összetettebb feladatoknál az asztali gépbe férő modell lassabb és többet hibázik, mint a legnagyobb hosztolt modellek.</p><p><strong>Jó első feladatok a TYPO3-munkában:</strong> kódkiegészítés az IDE-ben, szerkesztői vázlatok és összefoglalók, képek alternatív szövege, belső fordítások és kötegelt ellenőrzések. Élesítés előtt mindig maradjon emberi jóváhagyás.</p>"
 - id: needs-intro
@@ -127,7 +127,7 @@ blocks:
     file: local-model-stack.svg
     alt:
       en: Local model stack diagram from model weights and an OpenAI-compatible runtime to coding agents, the IDE and TYPO3 nr-llm.
-      de: Diagramm des lokalen Modell-Stacks von den Modellgewichten über eine OpenAI-kompatible Laufzeit bis zu Coding-Agent, IDE und nr-llm.
+      de: Diagramm des lokalen Modell-Stacks von den Modellgewichten über eine OpenAI-kompatible Runtime bis zu Coding-Agent, IDE und nr-llm.
       zh: 本地模型技术栈示意图：从模型权重与 OpenAI 兼容运行环境，到编程智能体、IDE 和 TYPO3 的 nr-llm。
       hu: A helyi modellverem ábrája a modellsúlyoktól és az OpenAI-kompatibilis futtatókörnyezettől a kódoló ágensig, az IDE-ig és az nr-llm-ig.
     caption:
@@ -183,14 +183,14 @@ blocks:
     hu: Modellfuttatási módok
   text:
     en: The runtimes on these pages, at their newest release on 5 December 2026. A runtime loads the weights and offers an HTTP API that other tools call.
-    de: Die Laufzeiten auf diesen Seiten mit ihrem neuesten Release am 5. Dezember 2026. Eine Laufzeit lädt die Gewichte und bietet eine HTTP-API, die andere Werkzeuge aufrufen.
+    de: Die Runtimes auf diesen Seiten mit ihrem neuesten Release vom 5. Dezember 2026. Eine Runtime lädt die Gewichte und stellt eine HTTP-API für andere Tools bereit.
     zh: 本栏目涉及的运行环境，均为 2026 年 12 月 5 日的最新版本。运行环境负责加载权重，并提供供其他工具调用的 HTTP API。
     hu: Az oldalakon szereplő futtatókörnyezetek a 2026. december 5-i legújabb kiadásukkal. A futtatókörnyezet betölti a súlyokat, és HTTP API-t kínál, amelyet más eszközök hívnak.
 - id: runtimes
   type: table
   columns:
   - en: Runtime
-    de: Laufzeit
+    de: Runtime
     zh: 运行环境
     hu: Futtatókörnyezet
   - en: Newest release
@@ -202,7 +202,7 @@ blocks:
     zh: 支持平台
     hu: Platformok
   - en: API for your tools
-    de: API für Ihre Werkzeuge
+    de: API für Ihre Tools
     zh: 供工具调用的 API
     hu: API az eszközeinek
   rows:
@@ -268,12 +268,12 @@ blocks:
   anchor: install
   header:
     en: Install a runtime
-    de: Eine Laufzeit installieren
+    de: Eine Runtime installieren
     zh: 安装运行环境
     hu: Futtatókörnyezet telepítése
   text:
     en: Ollama and llama.cpp cover all three operating systems. The commands follow the vendors’ install pages of 5 December 2026. Install one, check that it runs, then follow the model page for the download.
-    de: Ollama und llama.cpp decken alle drei Betriebssysteme ab. Die Befehle folgen den Installationsseiten der Hersteller vom 5. Dezember 2026. Installieren Sie eine Laufzeit, prüfen Sie, dass sie läuft, und folgen Sie dann der Modellseite für den Download.
+    de: Ollama und llama.cpp decken alle drei Betriebssysteme ab. Die Befehle folgen den Installationsseiten der Hersteller vom 5. Dezember 2026. Installieren Sie eine Runtime, prüfen Sie, ob sie läuft, und folgen Sie dann der Modellseite für den Download.
     zh: Ollama 和 llama.cpp 覆盖全部三种操作系统。命令依据各厂商 2026 年 12 月 5 日的安装页面。先安装一个，确认能够运行，再按模型页面下载模型。
     hu: Az Ollama és a llama.cpp mindhárom operációs rendszert lefedi. A parancsok a gyártók 2026. december 5-i telepítési oldalait követik. Telepítsen egyet, ellenőrizze, hogy fut, majd a letöltéshez kövesse a modell oldalát.
 - id: ollama-unix
@@ -356,7 +356,7 @@ blocks:
     zh: 4 位所需内存或 GPU 配置
     hu: Memória 4 biten vagy GPU-konfiguráció
   - en: Local runtimes
-    de: Lokale Laufzeiten
+    de: Lokale Runtimes
     zh: 本地运行环境
     hu: Helyi futtatókörnyezetek
   rows:
@@ -368,7 +368,7 @@ blocks:
       hu: 276 milliárd, 12 milliárd aktív
     - 132–170 GB
     - en: vLLM, SGLang, MLX (mlx-vlm); llama.cpp only with an unmerged pull request
-      de: vLLM, SGLang, MLX (mlx-vlm); llama.cpp nur mit einem noch nicht übernommenen Pull Request
+      de: vLLM, SGLang, MLX (mlx-vlm); llama.cpp nur mit einem offenen Pull Request
       zh: vLLM、SGLang、MLX（mlx-vlm）；llama.cpp 需使用尚未合并的 pull request
       hu: vLLM, SGLang, MLX (mlx-vlm); a llama.cpp csak egy még be nem olvasztott pull requesttel
   - - Qwen4-35B-A3B
@@ -405,7 +405,7 @@ blocks:
     - ≈ 128 GB (UD-Q4_K_XL)
     - Unsloth Desktop, llama.cpp
   - - Mistral 5 Flash
-    - Mistral, Mistral 5 Ecosystem Open-Weight License
+    - Mistral, Mistral 5 Ecosystem Open-Weight Licence
     - en: 422.1 billion, 24.1 billion active
       de: 422,1 Milliarden, 24,1 Milliarden aktiv
       zh: 4221 亿，激活 241 亿
@@ -413,7 +413,7 @@ blocks:
     - 8 × H100 / 4 × H200 / 2 × B200 / 2 × B300
     - vLLM (Mistral5-NemoChonk-Preview)
   - - Mistral 5 Nano
-    - Mistral, Mistral 5 Ecosystem Open-Weight License
+    - Mistral, Mistral 5 Ecosystem Open-Weight Licence
     - en: 95.2 billion, 6.7 billion active
       de: 95,2 Milliarden, 6,7 Milliarden aktiv
       zh: 952 亿，激活 67 亿
@@ -429,14 +429,14 @@ blocks:
   anchor: connect
   header:
     en: Connect a local model to your tools
-    de: Ein lokales Modell mit Ihren Werkzeugen verbinden
+    de: Lokales Modell mit Ihren Tools verbinden
     zh: 把本地模型连接到您的工具
     hu: Helyi modell bekötése az eszközeibe
 - id: connect
   type: text
   html:
     en: "<p><strong>Coding agent.</strong> Ollama’s Qwen 4 page shows how to launch Claude Code locally: <code>ollama launch claude --model qwen4</code>. It writes settings into <code>~/.ollama/config.json</code> and <code>~/.claude.json</code>. Claude Code does not know the model’s context window (see the Qwen 4 35B page). In T3 Code, the agent then appears like any other.</p><p><strong>IDE.</strong> OpenIDEA reaches agents through its MCP server, so the agent decides which model it uses.</p><p><strong>nr-llm in TYPO3.</strong> Installed version nr-llm 0.55.2 ships an ollama adapter that needs no API key. Its custom adapter calls any OpenAI-compatible endpoint such as llama-server. In this lab’s DDEV container, the host responds as host.docker.internal even when Ollama listens only on 127.0.0.1. That was verified on 5 December 2026 with DDEV 1.25.4 and OrbStack, giving <code>http://host.docker.internal:11434</code>. Allow the host first by adding <code>host.docker.internal</code> to <code>$GLOBALS['TYPO3_CONF_VARS']['HTTP']['allowed_hosts']</code> in <code>config/system/additional.php</code> (below). Until then, the connection test reports an SSRF host-filter refusal.</p><p><strong>The AI chat needs a large context.</strong> In our lab test, nr-llm estimated about 46,000 tokens for its instructions and tools. Start Ollama with <code>OLLAMA_CONTEXT_LENGTH=65536</code> or higher and set the same value in nr-llm. At 16,384 tokens the chat stopped without an answer, while shorter tasks such as a connection test worked. With 48 GiB or more of VRAM, Ollama 0.40.21 defaults to 262,144 tokens (context-length docs). At 16,384 tokens Ollama held about 25 GB for Qwen 4 35B on a MacBook Pro M1 Max (64 GB). Extra memory for 65,536 tokens was not measured.</p>"
-    de: "<p><strong>Coding-Agent.</strong> Die Ollama-Seite für Qwen 4 zeigt den Start von Claude Code: <code>ollama launch claude --model qwen4</code>. Der Befehl schreibt Einstellungen nach <code>~/.ollama/config.json</code> und <code>~/.claude.json</code>. Claude Code kennt das Kontextfenster des Modells nicht (siehe Qwen-4-35B-Seite). In T3 Code erscheint der Agent wie jeder andere.</p><p><strong>IDE.</strong> OpenIDEA erreicht Agenten über den MCP-Server; damit entscheidet der Agent über das Modell.</p><p><strong>nr-llm in TYPO3.</strong> Das hier installierte nr-llm 0.55.2 bietet einen ollama-Adapter ohne API-Schlüssel. Der custom-Adapter spricht jeden OpenAI-kompatiblen Endpunkt wie llama-server an. Im DDEV-Web-Container antwortet der Host als host.docker.internal, auch wenn Ollama nur auf 127.0.0.1 lauscht. Geprüft am 5. Dezember 2026 mit DDEV 1.25.4 und OrbStack ergibt sich <code>http://host.docker.internal:11434</code>. Tragen Sie zuerst <code>host.docker.internal</code> in <code>$GLOBALS['TYPO3_CONF_VARS']['HTTP']['allowed_hosts']</code> in <code>config/system/additional.php</code> ein (Codeblock unten). Sonst lehnt der SSRF-Host-Filter die Verbindung ab.</p><p><strong>Der KI-Chat braucht einen großen Kontext.</strong> Im Labortest schätzte nr-llm rund 46.000 Tokens für Anweisungen und Werkzeuge. Starten Sie Ollama mit <code>OLLAMA_CONTEXT_LENGTH=65536</code> oder mehr und tragen Sie denselben Wert in nr-llm ein. Mit 16.384 Tokens brach der Chat ohne Antwort ab, während kurze Konfigurationstests liefen. Ab 48 GiB Grafikspeicher nutzt Ollama 0.40.21 standardmäßig 262.144 Tokens (Kontextlängen-Dokumentation). Bei 16.384 Tokens belegte Ollama für Qwen 4 35B auf einem MacBook Pro M1 Max (64 GB) rund 25 GB. Der Mehrbedarf bei 65.536 Tokens wurde nicht gemessen.</p>"
+    de: "<p><strong>Coding-Agent.</strong> Die Ollama-Seite für Qwen 4 zeigt den Start von Claude Code: <code>ollama launch claude --model qwen4</code>. Der Befehl schreibt Einstellungen nach <code>~/.ollama/config.json</code> und <code>~/.claude.json</code>. Claude Code kennt das Kontextfenster des Modells nicht (siehe Qwen-4-35B-Seite). In T3 Code erscheint der Agent wie jeder andere.</p><p><strong>IDE.</strong> OpenIDEA erreicht Agenten über den MCP-Server; damit entscheidet der Agent über das Modell.</p><p><strong>nr-llm in TYPO3.</strong> Das hier installierte nr-llm 0.55.2 bietet einen ollama-Adapter ohne API-Key. Der custom-Adapter spricht jeden OpenAI-kompatiblen Endpunkt wie llama-server an. Im DDEV-Web-Container antwortet der Host als host.docker.internal, auch wenn Ollama nur auf 127.0.0.1 lauscht. Geprüft am 5. Dezember 2026 mit DDEV 1.25.4 und OrbStack ergibt sich <code>http://host.docker.internal:11434</code>. Tragen Sie zuerst <code>host.docker.internal</code> in <code>$GLOBALS['TYPO3_CONF_VARS']['HTTP']['allowed_hosts']</code> in <code>config/system/additional.php</code> ein (Codeblock unten). Sonst lehnt der SSRF-Host-Filter die Verbindung ab.</p><p><strong>Der KI-Chat braucht einen großen Kontext.</strong> Im Lab-Test schätzte nr-llm rund 46.000 Tokens für Anweisungen und Tools. Starten Sie Ollama mit <code>OLLAMA_CONTEXT_LENGTH=65536</code> oder mehr und tragen Sie denselben Wert in nr-llm ein. Mit 16.384 Tokens brach der Chat ohne Antwort ab, während kurze Konfigurationstests liefen. Ab 48 GiB Grafikspeicher nutzt Ollama 0.40.21 standardmäßig 262.144 Tokens (Kontextlängen-Dokumentation). Bei 16.384 Tokens belegte Ollama für Qwen 4 35B auf einem MacBook Pro M1 Max (64 GB) rund 25 GB. Der Mehrbedarf bei 65.536 Tokens wurde nicht gemessen.</p>"
     zh: "<p><strong>编程智能体。</strong>Ollama 的 Qwen 4 页面展示了如何用本地模型启动 Claude Code：<code>ollama launch claude --model qwen4</code>。该命令会把设置写入 <code>~/.ollama/config.json</code> 和 <code>~/.claude.json</code>。Claude Code 不知道模型的上下文窗口（详见 Qwen 4 35B 页面）。在 T3 Code 中，该智能体会像其他智能体一样出现。</p><p><strong>IDE。</strong>OpenIDEA 通过 MCP 服务器连接智能体，因此由智能体决定使用哪个模型。</p><p><strong>TYPO3 中的 nr-llm。</strong>本实验室安装的 nr-llm 0.55.2 内置无需 API 密钥的 ollama 适配器，也提供可连接 llama-server 等 OpenAI 兼容端点的 custom 适配器。在 DDEV Web 容器中，即使 Ollama 仅监听 127.0.0.1，宿主机仍可通过 host.docker.internal 访问。我们在 2026 年 12 月 5 日用 DDEV 1.25.4 和 OrbStack 验证了这一点。端点为 <code>http://host.docker.internal:11434</code>。请先在 <code>config/system/additional.php</code> 中将 <code>host.docker.internal</code> 加入 <code>$GLOBALS['TYPO3_CONF_VARS']['HTTP']['allowed_hosts']</code>（见下方代码），否则连接测试会被 SSRF 主机过滤器拒绝。</p><p><strong>AI 聊天需要大上下文。</strong>本实验室测试中，nr-llm 估算其指令与工具约占 46,000 个 token。请用 <code>OLLAMA_CONTEXT_LENGTH=65536</code> 或更高值启动 Ollama，并在 nr-llm 模型记录中填入相同数值。在 16,384 token 下聊天会无响应停止，但配置测试等短任务可正常运行。显存达 48 GiB 及以上时，Ollama 0.40.21 默认使用 262,144 token（见上下文长度文档）。在 16,384 token 下，Ollama 于 M1 Max 64 GB 的 MacBook Pro 上运行 Qwen 4 35B 约占 25 GB；65,536 token 的额外内存占用尚未实测。</p>"
     hu: "<p><strong>Kódoló ágens.</strong> Az Ollama Qwen 4 oldalán szerepel a Claude Code helyi indítása: <code>ollama launch claude --model qwen4</code>. A parancs a <code>~/.ollama/config.json</code> és a <code>~/.claude.json</code> fájlba írja a beállításokat. A Claude Code nem ismeri a modell kontextusablakát (lásd a Qwen 4 35B oldalt). A T3 Code-ban az ágens ugyanúgy jelenik meg, mint bármely másik.</p><p><strong>IDE.</strong> Az OpenIDEA az MCP-szerverén át éri el az ágenseket, ezért az ágens választja ki a modellt.</p><p><strong>nr-llm a TYPO3-ban.</strong> A telepített nr-llm 0.55.2 API-kulcs nélküli ollama adaptert és OpenAI-kompatibilis végpontokhoz (pl. llama-server) való custom adaptert kínál. A DDEV-webkonténerben a gazdagép host.docker.internal néven akkor is elérhető, ha az Ollama csak a 127.0.0.1 címen figyel. Ezt ellenőriztük (2026. december 5-én ellenőrizve, DDEV 1.25.4 és OrbStack). A végpont <code>http://host.docker.internal:11434</code>. Először engedélyezze a <code>host.docker.internal</code> hosztot a <code>$GLOBALS['TYPO3_CONF_VARS']['HTTP']['allowed_hosts']</code> tömbben a <code>config/system/additional.php</code> fájlban (lent). Addig az SSRF-szűrő elutasítja a kapcsolatot.</p><p><strong>Az AI-csevegéshez nagy kontextus kell.</strong> Tesztünkben az nr-llm kb. 46 000 tokent becsült az utasításaira és eszközeire. Indítsa az Ollamát <code>OLLAMA_CONTEXT_LENGTH=65536</code> vagy nagyobb értékkel, és ugyanezt állítsa be az nr-llm-ben. 16 384 tokennel a csevegés válasz nélkül leállt, míg a rövid konfigurációtesztek lefutottak. 48 GiB vagy több videomemória esetén az Ollama 0.40.21 alapértéke 262 144 token (kontextushossz-dokumentáció). 16 384 tokennél a Qwen 4 35B kb. 25 GB-ot foglalt M1 Max, 64 GB-os MacBook Prón; a 65 536 token többletigényét nem mértük.</p>"
 - id: connect-test
@@ -508,7 +508,7 @@ blocks:
     title: llama.cpp (ggml-org)
     text:
       en: "<p>The runtime behind many local tools. Qwen 4 support arrived with release v1.1.1 on 4 December 2026.</p>"
-      de: "<p>Die Laufzeit hinter vielen lokalen Werkzeugen. Die Unterstützung für Qwen 4 kam mit Release v1.1.1 am 4. Dezember 2026.</p>"
+      de: "<p>Die Runtime hinter vielen lokalen Tools. Die Unterstützung für Qwen 4 kam mit Release v1.1.1 am 4. Dezember 2026.</p>"
       zh: "<p>许多本地工具背后的运行环境。对 Qwen 4 的支持随 2026 年 12 月 4 日的 v1.1.1 版发布。</p>"
       hu: "<p>Sok helyi eszköz mögötti futtatókörnyezet. A Qwen 4 támogatása a 2026. december 4-i v1.1.1-es kiadással érkezett.</p>"
   - icon: zap

@@ -157,7 +157,7 @@ blocks:
       hu: Munka egy TYPO3-projekten
     text:
       en: '<p>Example from this lab: two agents work at once on one extension’s TCA and a Fluid template fix.</p>'
-      de: '<p>Beispiel aus diesem Labor: Zwei Agenten bearbeiten gleichzeitig das TCA einer Extension und ein Fluid-Template.</p>'
+      de: '<p>Beispiel aus diesem Lab: Zwei Agenten bearbeiten gleichzeitig das TCA einer Extension und ein Fluid-Template.</p>'
       zh: <p>本实验室示例：两个智能体同时处理一个扩展的 TCA 修改和一个 Fluid 模板修复。</p>
       hu: '<p>Példa ebből a laborból: két ágens egyszerre dolgozik egy bővítmény TCA-ján és egy Fluid-sablon javításán.</p>'
     items:
@@ -198,7 +198,7 @@ blocks:
           hu: Ellenőrizze a diffet, aztán commitoljon
         text:
           en: <p>Each turn’s changes appear as a diff. When the TCA change looks right, commit, push and open a pull request with one button. Your DDEV project serves the main checkout, so test a worktree’s change there once you have brought it in.</p>
-          de: <p>Die Änderungen jeder Runde erscheinen als Diff. Sieht die TCA-Änderung richtig aus, committen, pushen und öffnen Sie einen Pull Request mit einem Klick. Ihr DDEV-Projekt bedient den Haupt-Checkout; testen Sie die Änderung eines Worktrees dort, nachdem Sie sie übernommen haben.</p>
+          de: <p>Jeder Schritt zeigt seine Änderungen als Diff. Passt die TCA-Änderung, committen, pushen und öffnen Sie einen Pull Request mit einem Klick. Ihr DDEV-Projekt bedient den Haupt-Checkout; testen Sie die Änderung aus dem Worktree dort, sobald Sie sie übernommen haben.</p>
           zh: <p>每一轮的修改都会以 diff 显示。确认 TCA 修改无误后，一键提交、推送并创建 pull request。DDEV 项目使用的是主检出目录，因此请在合并 worktree 的修改后再在那里测试。</p>
           hu: <p>Minden kör módosításai diffként jelennek meg. Ha a TCA-módosítás jónak tűnik, egy gombbal commitolhat, pusholhat és pull requestet nyithat. A DDEV-projekt a fő checkoutot szolgálja ki, ezért egy worktree módosítását azután tesztelje ott, hogy átvette.</p>
   - id: special-intro
@@ -265,7 +265,7 @@ blocks:
           hu: Ágensek egy másik gépen
         text:
           en: <p>The desktop app can add an SSH host as an environment, install its runtime there and forward ports. Agents then run next to a staging server’s TYPO3 instead of on your laptop.</p>
-          de: <p>Die Desktop-App kann einen SSH-Host als Umgebung hinzufügen, dort ihre Laufzeit installieren und Ports weiterleiten. Agenten laufen dann neben dem TYPO3 eines Staging-Servers statt auf Ihrem Laptop.</p>
+          de: <p>Die Desktop-App kann einen SSH-Host als Umgebung hinzufügen, dort ihre Runtime installieren und Ports weiterleiten. Agenten laufen dann direkt neben dem TYPO3 eines Staging-Servers statt auf Ihrem Laptop.</p>
           zh: <p>桌面应用可以把 SSH 主机添加为环境，在那里安装运行时并转发端口。这样智能体就运行在预发布服务器的 TYPO3 旁边，而不是您的笔记本上。</p>
           hu: <p>Az asztali alkalmazás SSH-gazdagépet is felvehet környezetként, telepítheti ott a futtatókörnyezetét, és portokat továbbíthat. Az ágensek így egy tesztszerver TYPO3-ja mellett futnak, nem a laptopján.</p>
       - icon: shield-check
@@ -304,7 +304,7 @@ blocks:
         hu: Ábra egy gazdagépről, amely a T3 Code-ban kódoló ágenseket futtat, és amelyhez az asztali alkalmazás, a webes alkalmazás és egy telefon kapcsolódik
       caption:
         en: Our diagram, drawn from the T3 Code documentation.
-        de: Unser Diagramm, gezeichnet nach der Dokumentation von T3 Code.
+        de: Unser Diagramm auf Basis der Dokumentation von T3 Code.
         zh: 我们根据 T3 Code 文档绘制的示意图。
         hu: Saját ábránk a T3 Code dokumentációja alapján.
   - id: "what-cards"
@@ -380,7 +380,7 @@ blocks:
           hu: Követeljen jóváhagyást az új eszközökhöz
         text:
           en: <p>By default, every device signed in to your account can connect. Turn on Require approval for new devices on the host. New devices then show a 10-minute code that you approve from a trusted device.</p>
-          de: <p>Standardmäßig darf sich jedes angemeldete Gerät verbinden. Aktivieren Sie auf dem Host Require approval for new devices. Neue Geräte zeigen dann einen zehn Minuten gültigen Code für die Freigabe auf einem vertrauten Gerät.</p>
+          de: <p>Standardmäßig darf sich jedes angemeldete Gerät verbinden. Aktivieren Sie auf dem Host Require approval for new devices. Neue Geräte zeigen dann einen zehn Minuten gültigen Code, den Sie auf einem vertrauten Gerät freigeben.</p>
           zh: <p>默认情况下，所有登录该账户的设备都能连接。请在主机上开启 Require approval for new devices。之后新设备会显示一个有效期 10 分钟的短代码，需在已信任设备上批准。</p>
           hu: <p>Alapértelmezés szerint a fiókba bejelentkezett minden eszköz csatlakozhat. Kapcsolja be a gazdagépen a Require approval for new devices opciót. Ekkor az új eszköz 10 percig érvényes kódot mutat, amelyet egy megbízható eszközről hagyhat jóvá.</p>
   - id: phone-lan
@@ -412,7 +412,7 @@ blocks:
       hu: Köszönjük, Theo
     html:
       en: '<p>Theo (t3.gg) and the team at T3 Tools build T3 Code and publish its source under the MIT licence. It drives your existing agent subscriptions and adds what multi-agent work needs every day. You get threads synced across devices, a worktree per task and a diff to review before every commit. The README says they measure performance and treat a dropped frame as a bug. Thank you, Theo, for building it in the open and keeping it forkable.</p>'
-      de: '<p>Theo (t3.gg) und das Team von T3 Tools entwickeln T3 Code und veröffentlichen den Quellcode unter der MIT-Lizenz. Es steuert Ihre bestehenden Agenten-Abos und liefert alles für den Alltag mit mehreren Agenten. Sie erhalten geräteübergreifende Threads, einen Worktree pro Aufgabe und einen Diff vor jedem Commit. Laut README messen sie die Leistung und behandeln jeden ausgelassenen Frame als Fehler. Danke, Theo, für die offene Entwicklung und Forkbarkeit.</p>'
+      de: '<p>Theo (t3.gg) und das Team von T3 Tools entwickeln T3 Code und veröffentlichen den Quellcode unter der MIT-Lizenz. Es steuert Ihre bestehenden Agenten-Abos und liefert alles für den Alltag mit mehreren Agenten. Sie erhalten geräteübergreifende Threads, einen Worktree pro Aufgabe und einen Diff vor jedem Commit. Laut README messen sie die Performance und behandeln jeden ausgelassenen Frame als Fehler. Danke, Theo, für die offene Entwicklung und dafür, dass das Projekt forkbar bleibt.</p>'
       zh: <p>Theo（t3.gg）和 T3 Tools 团队开发了 T3 Code，并以 MIT 许可证公开源代码。它复用您已有的智能体订阅，补齐多智能体协作每天所需的能力：跨设备同步的会话、每个任务一个 worktree，以及提交前可审阅的 diff。README 中提到他们持续测量性能，把掉帧当作 bug 处理。感谢 Theo 开源打造并保持项目可 fork。</p>
       hu: '<p>Theo (t3.gg) és a T3 Tools csapata fejleszti a T3 Code-ot, és MIT licenccel teszi közzé a forráskódját. A meglévő ágens-előfizetéseire épít, és megadja mindazt, ami a többágenses napi munkához kell. Eszközök között szinkronizált szálakat, feladatonként saját worktree-t és commit előtt ellenőrizhető diffet kap. A README szerint mérik a teljesítményt, és egy kiesett képkockát is hibának tekintenek. Köszönjük, Theo, a nyílt fejlesztést és a forkolhatóságot.</p>'
     link: https://github.com/pingdotgg/t3code

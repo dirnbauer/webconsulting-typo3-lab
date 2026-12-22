@@ -5,12 +5,12 @@
  "strings": {
   "+100 since v2": "+100 seit v2",
   "+5 since 2025": "+5 seit 2025",
-  "<p>We shipped fifteen Astryx for TYPO3 releases in eight weeks. Each release passed the same checks across four component layers, four shared breakpoints and two languages.</p><p>You can switch the position of the figures and the text. In the source, the explanation always comes first so readers know what the numbers mean.</p>": "<p>In acht Wochen haben wir fünfzehn Versionen von Astryx für TYPO3 veröffentlicht. Jede Version durchlief dieselben Tests für vier Komponentenebenen, vier gemeinsame Umbruchpunkte und zwei Sprachen.</p><p>Sie können die Position von Text und Kennzahlen vertauschen. Im Quelltext steht die Erklärung immer zuerst. So ist klar, worauf sich die Zahlen beziehen.</p>",
+  "<p>We shipped fifteen Astryx for TYPO3 releases in eight weeks. Each release passed the same checks across four component layers, four shared breakpoints and two languages.</p><p>You can switch the position of the figures and the text. In the source, the explanation always comes first so readers know what the numbers mean.</p>": "<p>In acht Wochen haben wir fünfzehn Releases von Astryx für TYPO3 veröffentlicht. Jedes Release durchlief dieselben Checks über vier Komponentenebenen, vier gemeinsame Breakpoints und zwei Sprachen.</p><p>Die Position von Text und Kennzahlen lässt sich tauschen. Im Quelltext steht die Erklärung immer zuerst, damit der Kontext der Zahlen klar bleibt.</p>",
   "<p>Meta’s Astryx design system includes 164 components. You can use 159 of them by name in a Fluid template.</p><p>The other five provide settings to React components. Theme, MediaTheme, LinkProvider, InternationalizationProvider and AppShell produce no markup of their own, so they need no Fluid equivalent.</p>": "<p>Das Designsystem Astryx von Meta enthält 164 Komponenten. Davon können Sie 159 direkt in einem Fluid-Template aufrufen.</p><p>Die übrigen fünf stellen Einstellungen für React-Komponenten bereit. Theme, MediaTheme, LinkProvider, InternationalizationProvider und AppShell erzeugen selbst kein HTML. Daher benötigen sie keine Entsprechung in Fluid.</p>",
-  "<p>The script shows one panel at a time. Use the arrow keys to switch tabs. Home selects the first tab and End selects the last. The whole row takes one Tab stop.</p>": "<p>Das Skript zeigt jeweils einen Bereich an. Mit den Pfeiltasten wechseln Sie zwischen den Reitern. Pos1 wählt den ersten, Ende den letzten Reiter. Mit der Tabulatortaste erreichen Sie die ganze Reihe in einem Schritt.</p>",
-  "<p>Each build checks 9,256 colour pairs across 25 themes in light and dark mode. The test covers design tokens and text on badges, buttons and notifications. A single failure stops the build.</p><p>Some original colours need adjusting, including secondary text in several themes. The generator keeps the hue and adjusts the colour until text contrast reaches 4.5:1. These checks cover colour contrast alone.</p>": "<p>Bei jedem Build prüfen wir 9.256 Farbpaare in 25 Themes im hellen und dunklen Modus. Der Test umfasst Design-Tokens und Texte auf Plaketten, Schaltflächen und Benachrichtigungen. Ein einziger Fehler stoppt den Build.</p><p>Einige Originalfarben brauchen eine Anpassung, etwa für ergänzende Texte. Der Generator behält den Farbton bei und passt die Farbe an, bis der Textkontrast 4,5:1 erreicht. Dieser Test prüft ausschließlich Farbkontraste.</p>",
+  "<p>The script shows one panel at a time. Use the arrow keys to switch tabs. Home selects the first tab and End selects the last. The whole row takes one Tab stop.</p>": "<p>Das Skript zeigt jeweils ein Panel an. Mit den Pfeiltasten wechseln Sie zwischen den Tabs. Pos1 wählt den ersten, Ende den letzten Tab. Per Tab-Taste erreichen Sie die gesamte Reihe in einem Schritt.</p>",
+  "<p>Each build checks 9,256 colour pairs across 25 themes in light and dark mode. The test covers design tokens and text on badges, buttons and notifications. A single failure stops the build.</p><p>Some original colours need adjusting, including secondary text in several themes. The generator keeps the hue and adjusts the colour until text contrast reaches 4.5:1. These checks cover colour contrast alone.</p>": "<p>Bei jedem Build prüfen wir 9.256 Farbpaare in 25 Themes im Light und Dark Mode. Der Test umfasst Design-Tokens sowie Texte auf Badges, Buttons und Benachrichtigungen. Ein einziger Fehler stoppt den Build.</p><p>Einige Originalfarben brauchen eine Anpassung, etwa Sekundärtext in mehreren Themes. Der Generator behält den Farbton bei und justiert die Farbe bis zu einem Kontrast von 4,5:1. Geprüft werden ausschließlich Farbkontraste.</p>",
   "Printed links include the full internal address": "Interne Links erscheinen im Druck mit vollständiger Adresse",
-  "Layouts in the rich text editor": "Layouts im Texteditor",
+  "Layouts in the rich text editor": "Layouts im Rich-Text-Editor",
   "Ask on GitHub": "Auf GitHub fragen",
   "Astryx components have Fluid equivalents": "Astryx-Komponenten haben Entsprechungen in Fluid",
   "Explore 25 themes": "25 Themes entdecken",
@@ -19,7 +19,7 @@
   "Paid services": "Bezahlte Leistungen",
   "40 libraries · median": "40 Bibliotheken · Median",
   "Data elements": "Datenelemente",
-  "Footer elements": "Fußzeilenelemente",
+  "Footer elements": "Footer-Elemente",
   "Form Framework guide": "Form Framework",
   "Content Blocks docs": "Content Blocks",
   "TYPO3 documentation": "TYPO3-Dokumentation",
@@ -41,7 +41,7 @@
   "Booking elements": "Buchungselemente",
   "Community registration": "Community-Anmeldung",
   "Contact elements": "Kontaktelemente",
-  "Explore content elements": "Inhalte entdecken",
+  "Explore content elements": "Content-Elemente entdecken",
   "Explore conversion": "Conversion ansehen",
   "Explore data elements": "Daten entdecken",
   "Data tables": "Datentabellen",
@@ -55,7 +55,7 @@
   "Tests on GitHub": "Tests auf GitHub",
   "Email feedback": "Feedback mailen",
   "Before and after": "Vorher und nachher",
-  "make up each tested content element": "gehören zu jedem geprüften Inhaltselement",
+  "make up each tested content element": "gehören zu jedem geprüften Content-Element",
   "How do you check text contrast?": "Wie prüfen Sie den Textkontrast?"
  }
 }

@@ -3,8 +3,8 @@ slug: /shadcn-architecture
 parent: root
 layout: reading
 title: &name
-  en: 'shadcn/ui, Basecoat and Desiderio: three architectures compared'
-  de: 'shadcn/ui, Basecoat und Desiderio: drei Architekturen im Vergleich'
+  en: 'shadcn/ui, Basecoat and Desiderio compared'
+  de: 'shadcn/ui, Basecoat und Desiderio im Vergleich'
   zh: 'shadcn/ui、Basecoat 与 Desiderio：三种架构对比'
   hu: 'shadcn/ui, Basecoat és Desiderio: három architektúra összehasonlítása'
 nav_title:
@@ -29,7 +29,7 @@ blocks:
     header: *name
     text:
       en: 'All three share the same design language. They place the component contract in different layers: React, HTML and CSS, or Fluid. This analysis follows a button and a form field through the code. It is written for developers who know Tailwind CSS and server-side templates.'
-      de: 'Alle drei sprechen dieselbe Designsprache. Den Komponentenvertrag legen sie in verschiedene Schichten: React, HTML und CSS oder Fluid. Diese Analyse verfolgt einen Button und ein Formularfeld durch den Code. Sie richtet sich an Entwicklungsteams, die Tailwind CSS und serverseitige Templates kennen.'
+      de: 'Alle drei sprechen dieselbe Designsprache. Den Komponentenvertrag legen sie in verschiedene Schichten: React, HTML und CSS oder Fluid. Diese Analyse verfolgt den Weg eines Buttons und eines Formularfelds durch den Code. Sie richtet sich an Entwicklungsteams, die Tailwind CSS und serverseitige Templates kennen.'
       zh: '三者采用同一种设计语言，但把组件契约放在不同的层：React、HTML 与 CSS，或 Fluid。本文沿着代码追踪一个按钮和一个表单字段，面向熟悉 Tailwind CSS 和服务器端模板的开发者。'
       hu: 'Mindhárom ugyanazt a formanyelvet használja, de a komponensek szerződését más rétegben rögzíti: Reactben, HTML-ben és CSS-ben vagy Fluidban. Az elemzés egy gomb és egy űrlapmező útját követi a kódban. Olyan fejlesztőknek szól, akik ismerik a Tailwind CSS-t és a szerveroldali sablonokat.'
   - id: verdict
@@ -42,7 +42,7 @@ blocks:
       hu: 'Röviden'
     html:
       en: '<p>Desiderio is not a form of Basecoat. It generates Fluid components from the shadcn/ui registry, so its component model and the origin of its styles are closer to shadcn/ui. We would not rewrite it on Basecoat: Content Blocks, links, form binding and inline editing would still be our job.</p>'
-      de: '<p>Desiderio ist keine Spielart von Basecoat. Es erzeugt Fluid-Komponenten aus der shadcn/ui-Registry. Komponentenmodell und Herkunft der Styles liegen damit näher an shadcn/ui. Wir würden es nicht auf Basecoat umschreiben: Content Blocks, Links, Formularbindung und Inline-Bearbeitung blieben weiterhin unsere Aufgabe.</p>'
+      de: '<p>Desiderio ist keine Spielart von Basecoat. Es erzeugt Fluid-Komponenten aus der shadcn/ui-Registry. Komponentenmodell und Herkunft der Styles liegen damit näher an shadcn/ui. Wir würden es nicht auf Basecoat umstellen: Content Blocks, Links, Formularbindung und Inline-Editing blieben weiterhin unsere Aufgabe.</p>'
       zh: '<p>Desiderio 并不是 Basecoat 的变体。它从 shadcn/ui registry 生成 Fluid 组件，因此组件模型和样式来源更接近 shadcn/ui。我们不会用 Basecoat 重写它：Content Blocks、链接、表单绑定和页内编辑仍需由我们自己实现。</p>'
       hu: '<p>A Desiderio nem a Basecoat egyik változata. Fluid-komponenseket állít elő a shadcn/ui registryből, ezért a komponensmodellje és a stílusok eredete közelebb áll a shadcn/ui-hoz. Nem írnánk át Basecoatra: a Content Blocks, a hivatkozások, az űrlapkötés és a helyben szerkesztés továbbra is a mi feladatunk maradna.</p>'
   - id: numbers
@@ -188,11 +188,11 @@ blocks:
           zh: 'CMS 编辑'
           hu: 'Szerkesztés a CMS-ben'
         - en: 'Not its task'
-          de: 'Nicht die Aufgabe'
+          de: 'Nicht vorgesehen'
           zh: '不在其职责范围内'
           hu: 'Nem feladata'
         - en: 'Not its task'
-          de: 'Nicht die Aufgabe'
+          de: 'Nicht vorgesehen'
           zh: '不在其职责范围内'
           hu: 'Nem feladata'
         - en: 'Content Blocks and Visual Editor'
@@ -279,13 +279,13 @@ blocks:
     image:
       file: shadcn-registry.png
       alt:
-        en: 'The sync script loads button.json from the shadcn/ui registry, extracts the recipes, replaces fixed sizes with tokens and writes Button.fluid.html. Tailwind CSS and Vite then build the assets.'
-        de: 'Das Sync-Skript lädt button.json aus der shadcn/ui-Registry, liest die Rezepte aus, ersetzt feste Größen durch Tokens und schreibt Button.fluid.html. Danach bauen Tailwind CSS und Vite die Assets.'
+        en: 'Sync script reads button.json from shadcn/ui, replaces fixed sizes with tokens and writes Button.fluid.html for Vite.'
+        de: 'Das Sync-Skript liest button.json aus shadcn/ui, ersetzt feste Größen durch Tokens und schreibt Button.fluid.html für Vite.'
         zh: '同步脚本从 shadcn/ui registry 加载 button.json，提取配方，将固定尺寸替换为令牌，并写入 Button.fluid.html。随后由 Tailwind CSS 和 Vite 构建资源。'
         hu: 'A szinkronizáló szkript betölti a button.json fájlt a shadcn/ui registryből, kiolvassa a recepteket, a rögzített méreteket tokenekre cseréli, majd megírja a Button.fluid.html fájlt. Ezután a Tailwind CSS és a Vite elkészíti az állományokat.'
     html:
       en: '<p><code>npm run shadcn:sync-fluid</code> loads twelve registry items for the chosen style. It knows the same eight style families as Basecoat: Vega, Nova, Maia, Lyra, Mira, Luma, Sera and Rhea.</p><p>The script reads the base, variant and size classes. It replaces fixed heights, spacing and focus rings with variables such as <code>--d-control-h</code>. One recipe can then serve every theme preset.</p><p>With <code>--check</code> it only compares. If a generated file differs from the registry, the check fails. <strong>The cost:</strong> the script depends on how shadcn/ui structures its source. When that changes, we have to adapt the generator.</p>'
-      de: '<p><code>npm run shadcn:sync-fluid</code> lädt zwölf Registry-Einträge für den gewählten Stil. Das Skript kennt dieselben acht Stilfamilien wie Basecoat: Vega, Nova, Maia, Lyra, Mira, Luma, Sera und Rhea.</p><p>Es liest die Klassen für Basis, Variante und Größe aus. Feste Höhen, Abstände und Fokusringe ersetzt es durch Variablen wie <code>--d-control-h</code>. So passt ein Rezept zu jedem Theme-Preset.</p><p>Mit <code>--check</code> vergleicht es nur. Weicht eine generierte Datei von der Registry ab, schlägt die Prüfung fehl. <strong>Der Preis:</strong> Das Skript hängt vom Aufbau des shadcn/ui-Quellcodes ab. Ändert sich dieser, müssen wir den Generator anpassen.</p>'
+      de: '<p><code>npm run shadcn:sync-fluid</code> lädt zwölf Registry-Einträge für den gewählten Stil. Das Skript kennt dieselben acht Stilfamilien wie Basecoat: Vega, Nova, Maia, Lyra, Mira, Luma, Sera und Rhea.</p><p>Es liest die Klassen für Basis, Variante und Größe aus. Feste Höhen, Abstände und Focus Rings ersetzt es durch Variablen wie <code>--d-control-h</code>. So passt ein Rezept zu jedem Theme-Preset.</p><p>Mit <code>--check</code> vergleicht es nur. Weicht eine generierte Datei von der Registry ab, schlägt die Prüfung fehl. <strong>Der Preis:</strong> Das Skript hängt vom Aufbau des shadcn/ui-Quellcodes ab. Ändert sich dieser Aufbau, müssen wir den Generator anpassen.</p>'
       zh: '<p><code>npm run shadcn:sync-fluid</code> 为所选样式加载十二个 registry 条目。它支持与 Basecoat 相同的八个样式系列：Vega、Nova、Maia、Lyra、Mira、Luma、Sera 和 Rhea。</p><p>脚本读取基础、变体和尺寸类名，并将固定的高度、间距和焦点环替换为 <code>--d-control-h</code> 等变量。这样，一份配方就能用于所有主题预设。</p><p>使用 <code>--check</code> 时只做比对。如果生成的文件与 registry 不一致，检查就会失败。<strong>代价是：</strong>脚本依赖 shadcn/ui 的源码结构。一旦结构改变，我们就必须调整生成器。</p>'
       hu: '<p>Az <code>npm run shadcn:sync-fluid</code> tizenkét registry-elemet tölt be a kiválasztott stílushoz. Ugyanazt a nyolc stíluscsaládot ismeri, mint a Basecoat: Vega, Nova, Maia, Lyra, Mira, Luma, Sera és Rhea.</p><p>A szkript kiolvassa az alap, a változat és a méret osztályait. A rögzített magasságokat, térközöket és fókuszgyűrűket olyan változókra cseréli, mint a <code>--d-control-h</code>. Így egyetlen recept minden témához használható.</p><p>A <code>--check</code> kapcsolóval csak összehasonlít. Ha egy generált fájl eltér a registrytől, az ellenőrzés hibát jelez. <strong>Ennek ára van:</strong> a szkript a shadcn/ui forráskódjának felépítésétől függ. Ha az megváltozik, a generátort is módosítanunk kell.</p>'
   - id: rendering
@@ -293,7 +293,7 @@ blocks:
     anchor: rendering
     header:
       en: 'From the content element to HTML'
-      de: 'Vom Inhaltselement zum HTML'
+      de: 'Vom Content-Element zum HTML'
       zh: '从内容元素到 HTML'
       hu: 'A tartalmi elemtől a HTML-ig'
     text:
@@ -307,13 +307,13 @@ blocks:
     image:
       file: shadcn-rendering.png
       alt:
-        en: 'A call to action from the Visual Editor is stored in tt_content. Its Fluid template calls the button atom, which uses the typolink atom. The browser receives HTML styled by the active theme preset.'
-        de: 'Ein Call-to-Action aus dem Visual Editor liegt in tt_content. Sein Fluid-Template ruft das Button-Atom auf, dieses nutzt das Typolink-Atom. Der Browser erhält HTML, das vom aktiven Theme-Preset gestaltet wird.'
+        en: 'Visual Editor CTA in tt_content rendered via the button and typolink atoms as HTML styled by the active theme preset.'
+        de: 'CTA aus dem Visual Editor in tt_content: Button- und Typolink-Atom rendern HTML im Design des aktiven Theme-Presets.'
         zh: 'Visual Editor 中的行动号召保存在 tt_content 中。其 Fluid 模板调用按钮原子，按钮原子再使用 typolink 原子。浏览器收到由当前主题预设定义样式的 HTML。'
         hu: 'A Visual Editorban készült felhívás a tt_content táblába kerül. Fluid-sablonja a gomb atomot hívja meg, az pedig a typolink atomot. A böngésző az aktív témakészlettel formázott HTML-t kapja meg.'
     html:
       en: '<p>In the call to action, <code>f:render.text</code> keeps the button label editable in the Visual Editor. <code>d:atom.button</code> chooses the appearance. <code>d:atom.typolink</code> turns the stored page link into a URL.</p><p>The colours stay out of the template. The body element carries <code>data-shadcn-preset</code>, and CSS variables do the rest. An editor can give one section of the site its own preset without a new build.</p>'
-      de: '<p>Im Call-to-Action sorgt <code>f:render.text</code> dafür, dass die Beschriftung im Visual Editor bearbeitbar bleibt. <code>d:atom.button</code> bestimmt das Aussehen. <code>d:atom.typolink</code> macht aus dem gespeicherten Seitenlink eine URL.</p><p>Farben stehen nicht im Template. Das Body-Element trägt <code>data-shadcn-preset</code>, den Rest erledigen CSS-Variablen. Die Redaktion kann einem Seitenbereich ein eigenes Preset geben, ganz ohne neuen Build.</p>'
+      de: '<p>Im CTA-Element sorgt <code>f:render.text</code> dafür, dass die Beschriftung im Visual Editor bearbeitbar bleibt. <code>d:atom.button</code> bestimmt das Aussehen. <code>d:atom.typolink</code> macht aus dem gespeicherten Seitenlink eine URL.</p><p>Farben stehen nicht im Template. Das Body-Element trägt <code>data-shadcn-preset</code>, den Rest erledigen CSS-Variablen. Die Redaktion kann einem Seitenbereich ein eigenes Preset geben, ganz ohne neuen Build.</p>'
       zh: '<p>在行动号召元素中，<code>f:render.text</code> 让按钮文字可以在 Visual Editor 中编辑，<code>d:atom.button</code> 决定外观，<code>d:atom.typolink</code> 将保存的页面链接转换为 URL。</p><p>模板中不写颜色。body 元素带有 <code>data-shadcn-preset</code>，其余由 CSS 变量完成。编辑人员可以为网站的某个栏目设置单独的预设，无需重新构建。</p>'
       hu: '<p>A felhívásban az <code>f:render.text</code> teszi szerkeszthetővé a gomb feliratát a Visual Editorban. A <code>d:atom.button</code> határozza meg a megjelenést. A <code>d:atom.typolink</code> URL-t készít az elmentett oldalhivatkozásból.</p><p>A sablonban nincsenek színek. A body elem tartalmazza a <code>data-shadcn-preset</code> attribútumot, a többit a CSS-változók végzik. A szerkesztő új fordítás nélkül adhat saját témát a webhely egyik részének.</p>'
   - id: integrations
@@ -326,7 +326,7 @@ blocks:
       hu: 'Bevált gyakorlat a bővítmények sablonjaihoz'
     text:
       en: 'Solr, News, events, forms and login bring their own logic. Their templates take the appearance from the same components as the content elements.'
-      de: 'Solr, News, Veranstaltungen, Formulare und Login bringen eigene Logik mit. Ihre Templates beziehen das Aussehen aus denselben Komponenten wie die Inhaltselemente.'
+      de: 'Solr, News, Events, Formulare und Login bringen eigene Logik mit. Ihre Templates beziehen das Aussehen aus denselben Komponenten wie die Content-Elemente.'
       zh: 'Solr、News、活动、表单和登录各有自己的逻辑，但它们的模板与内容元素使用同一组组件来呈现外观。'
       hu: 'A Solr, a News, az események, az űrlapok és a bejelentkezés saját logikát hoz. Sablonjaik megjelenését ugyanazok a komponensek adják, mint a tartalmi elemekét.'
   - id: integration-flow
@@ -335,13 +335,13 @@ blocks:
     image:
       file: shadcn-integration.png
       alt:
-        en: 'Powermail supplies the field. Desiderio wraps it in d:molecule.field and fetches the input recipe from controlClass. f:form.textfield combines the recipe with the form binding and renders the input.'
-        de: 'Powermail liefert das Feld. Desiderio umschließt es mit d:molecule.field und holt das Input-Rezept aus controlClass. f:form.textfield verbindet das Rezept mit der Formularbindung und rendert das Eingabefeld.'
+        en: 'Powermail field wrapped in d:molecule.field using controlClass recipes so f:form.textfield renders the styled input.'
+        de: 'Powermail-Feld in d:molecule.field mit Rezept aus controlClass: f:form.textfield bindet und rendert das Eingabefeld.'
         zh: 'Powermail 提供字段。Desiderio 用 d:molecule.field 包裹它，并从 controlClass 获取输入框配方。f:form.textfield 将配方与表单绑定结合，并渲染输入框。'
         hu: 'A mezőt a Powermail adja. A Desiderio a d:molecule.field komponensbe foglalja, és a controlClass segítségével kéri le a beviteli mező receptjét. Az f:form.textfield összekapcsolja a receptet az űrlapkötéssel, és megjeleníti a mezőt.'
     html:
       en: '<p>A text field shows the split. Powermail knows its value, name and validation rules. Desiderio knows its height, border and focus ring. Neither has to copy the other.</p>'
-      de: '<p>Ein Textfeld zeigt die Aufteilung. Powermail kennt Wert, Namen und Prüfregeln. Desiderio kennt Höhe, Rahmen und Fokusring. Keine Seite muss die andere kopieren.</p>'
+      de: '<p>Ein Textfeld zeigt die Aufteilung. Powermail kennt Wert, Namen und Validierungsregeln. Desiderio kennt Höhe, Rahmen und Focus Ring. Keine Seite muss die andere kopieren.</p>'
       zh: '<p>一个文本框就能说明这种分工。Powermail 知道它的值、名称和校验规则，Desiderio 知道它的高度、边框和焦点环。双方都不必复制对方的代码。</p>'
       hu: '<p>Egy szövegmező jól mutatja a munkamegosztást. A Powermail ismeri az értékét, a nevét és az ellenőrzési szabályait. A Desiderio ismeri a magasságát, a keretét és a fókuszgyűrűjét. Egyiknek sem kell lemásolnia a másikat.</p>'
   - id: integration-rules
@@ -353,18 +353,18 @@ blocks:
       hu: 'Öt szabály'
     items:
       - title:
-          en: 'Use the component wherever it can render the element'
-          de: 'Die Komponente verwenden, wo sie das Element rendern kann'
+          en: 'Render with the component wherever possible'
+          de: 'Wenn möglich, die Komponente rendern lassen'
           zh: '组件能够渲染元素时，就使用组件'
           hu: 'Használja a komponenst, ahol meg tudja jeleníteni az elemet'
         text:
           en: '<p>The plugin calculates the URL, the component renders it. A News card uses <code>d:molecule.card</code>, <code>d:atom.badge</code> and <code>d:atom.link</code>. So does a Solr result.</p>'
-          de: '<p>Das Plugin berechnet die URL, die Komponente rendert sie. Eine News-Karte nutzt <code>d:molecule.card</code>, <code>d:atom.badge</code> und <code>d:atom.link</code>. Ein Solr-Treffer ebenso.</p>'
+          de: '<p>Das Plugin berechnet die URL, die Komponente rendert sie. Eine News-Card nutzt <code>d:molecule.card</code>, <code>d:atom.badge</code> und <code>d:atom.link</code>. Ein Solr-Treffer ebenso.</p>'
           zh: '<p>插件负责计算 URL，组件负责渲染。新闻卡片使用 <code>d:molecule.card</code>、<code>d:atom.badge</code> 和 <code>d:atom.link</code>，Solr 搜索结果也是如此。</p>'
           hu: '<p>A bővítmény kiszámítja az URL-t, a komponens megjeleníti. A hírkártya a <code>d:molecule.card</code>, a <code>d:atom.badge</code> és a <code>d:atom.link</code> komponenst használja. Ugyanígy a Solr-találat is.</p>'
       - title:
           en: 'Keep the plugin’s ViewHelper for form binding'
-          de: 'Für die Formularbindung den ViewHelper des Plugins behalten'
+          de: 'Formularbindung beim Plugin-ViewHelper lassen'
           zh: '表单绑定保留插件自己的 ViewHelper'
           hu: 'Az űrlapkötéshez maradjon a bővítmény ViewHelpere'
         text:
@@ -384,12 +384,12 @@ blocks:
           hu: '<p>Egy bővítmény CSS-e elrendezheti a keresősáv részeit. A szín, a magasság és a fókusz az atomhoz tartozik. Így a témaváltás egyszerre éri el a keresőmezőt és a kapcsolatfelvételi űrlapot.</p>'
       - title:
           en: 'Offer small partials for project changes'
-          de: 'Kleine Partials für Projektanpassungen anbieten'
+          de: 'Kleine Partials für Projektanpassungen'
           zh: '为项目定制提供小型 partial'
           hu: 'Adjon kis partialokat a projektek módosításaihoz'
         text:
           en: '<p>The TYPO3 Lab names two extra index types in Solr. It overrides only <code>Result/TypeLabel.html</code>. The result card stays shared and receives every update.</p>'
-          de: '<p>Das TYPO3-Lab benennt in Solr zwei zusätzliche Indextypen. Dafür überschreibt es nur <code>Result/TypeLabel.html</code>. Die Trefferkarte bleibt gemeinsam und erhält jedes Update.</p>'
+          de: '<p>Das TYPO3 Lab benennt in Solr zwei zusätzliche Indextypen. Dafür überschreibt es nur <code>Result/TypeLabel.html</code>. Die gemeinsame Trefferkarte bleibt unverändert und erhält jedes Update.</p>'
           zh: '<p>TYPO3 实验室在 Solr 中增加了两种索引类型的名称，为此只覆盖 <code>Result/TypeLabel.html</code>。结果卡片仍然共用，并能获得所有更新。</p>'
           hu: '<p>A TYPO3 Lab két további indextípust nevez meg a Solrban. Ehhez csak a <code>Result/TypeLabel.html</code> fájlt írja felül. A találati kártya közös marad, és minden frissítést megkap.</p>'
       - title:
@@ -426,8 +426,8 @@ blocks:
   - id: editor-code
     type: code
     header:
-      en: 'A card from a content element: marker outside, text in the slot'
-      de: 'Eine Karte aus einem Inhaltselement: Markierung außen, Text im Slot'
+      en: 'Card element: marker outside, text in slot'
+      de: 'Card-Element: Markierung außen, Text im Slot'
       zh: '内容元素中的卡片：标记在外，文字在插槽内'
       hu: 'Egy tartalmi elem kártyája: a jelölés kívül, a szöveg a slotban'
     language: Fluid
@@ -448,7 +448,7 @@ blocks:
       hu: 'Melyik rész honnan származik?'
     text:
       en: 'Each recipe exists once. Content elements, the page header and extensions all call it.'
-      de: 'Jedes Rezept gibt es einmal. Inhaltselemente, Seitenkopf und Extensions rufen es auf.'
+      de: 'Jedes Rezept gibt es nur einmal. Content-Elemente, Header und Extensions greifen darauf zu.'
       zh: '每份配方只存在一次，内容元素、页眉和扩展都调用它。'
       hu: 'Minden recept egyszer létezik. A tartalmi elemek, a fejléc és a bővítmények is ezt hívják meg.'
   - id: parts-table
@@ -569,7 +569,7 @@ blocks:
       -
         - 'TYPO3 Blog'
         - en: 'Two page templates, Classic and Modern, plus sidebar, comments and archive'
-          de: 'Zwei Seitenvorlagen, Classic und Modern, dazu Seitenleiste, Kommentare und Archiv'
+          de: 'Zwei Seiten-Templates (Classic und Modern) sowie Sidebar, Kommentare und Archiv'
           zh: 'Classic 和 Modern 两种页面模板，以及侧边栏、评论和归档'
           hu: 'Két oldalsablon, Classic és Modern, valamint oldalsáv, hozzászólások és archívum'
         - en: 'Site set webconsulting/desiderio-blog'
@@ -686,7 +686,7 @@ blocks:
           zh: '为 Powermail 和 Form Framework 提供垃圾信息防护'
           hu: 'Spamvédelem a Powermailhez és a Form Frameworkhöz'
         - en: 'Install the extension and enter your key'
-          de: 'Extension installieren und Schlüssel eintragen'
+          de: 'Extension installieren und API-Key eintragen'
           zh: '安装扩展并填写密钥'
           hu: 'Telepítse a bővítményt, és adja meg a kulcsot'
   - id: extensions-columns
@@ -694,7 +694,7 @@ blocks:
     space: joined
     html:
       en: '<h3>Columns without a container extension</h3><p>Columns, grids, tabs and accordions are content elements in Desiderio. Editors choose “Content Columns”, “Content Grid” or “Bento Feature Grid” and fill in the fields. You do not need an extra container extension for this. The limit: a column holds the fields of its element, not any other content element.</p>'
-      de: '<h3>Spalten ohne Container-Extension</h3><p>Spalten, Raster, Tabs und Akkordeons sind in Desiderio Inhaltselemente. Die Redaktion wählt „Content Columns“, „Content Grid“ oder „Bento Feature Grid“ und füllt die Felder aus. Eine zusätzliche Container-Extension brauchen Sie dafür nicht. Die Grenze: Eine Spalte enthält die Felder ihres Elements, keine beliebigen anderen Inhaltselemente.</p>'
+      de: '<h3>Spalten ohne Container-Extension</h3><p>Spalten, Grids, Tabs und Akkordeons sind in Desiderio eigene Content-Elemente. Die Redaktion wählt „Content Columns“, „Content Grid“ oder „Bento Feature Grid“ und füllt die Felder aus. Eine zusätzliche Container-Extension brauchen Sie dafür nicht. Die Grenze: Eine Spalte enthält nur die Felder ihres Elements, keine beliebigen anderen Content-Elemente.</p>'
       zh: '<h3>无需容器扩展即可分栏</h3><p>在 Desiderio 中，分栏、网格、选项卡和手风琴都是内容元素。编辑人员选择“Content Columns”“Content Grid”或“Bento Feature Grid”，然后填写字段即可，不需要额外安装容器扩展。限制在于：每一栏只包含该元素自身的字段，不能放入其他任意内容元素。</p>'
       hu: '<h3>Hasábok container bővítmény nélkül</h3><p>A Desiderióban a hasábok, rácsok, lapfülek és harmonikák tartalmi elemek. A szerkesztő kiválasztja a „Content Columns”, a „Content Grid” vagy a „Bento Feature Grid” elemet, és kitölti a mezőket. Ehhez nincs szükség külön container bővítményre. A korlát: egy hasáb a saját elemének mezőit tartalmazza, tetszőleges más tartalmi elemet nem.</p>'
   - id: basecoat
@@ -709,14 +709,14 @@ blocks:
     type: text
     html:
       en: '<p><strong>Across different stacks.</strong> Basecoat works wherever you can write HTML. A team that runs Django, Rails and a static site can share one set of components. Desiderio is made for TYPO3.</p><p><strong>For complex controls.</strong> Basecoat maintains modules for combobox, command menu, date picker and other controls. Keyboard support and focus handling take lasting care. Here its code is a useful reference for us.</p><p><strong>How we would use it.</strong> A single control could sit behind the existing Fluid component if it fits better. Editors and content elements would not notice the change. We would first compare its size, accessibility, theme support and behaviour in the Visual Editor.</p>'
-      de: '<p><strong>Bei unterschiedlichen Systemen.</strong> Basecoat funktioniert überall, wo man HTML schreiben kann. Ein Team mit Django, Rails und einer statischen Website kann dieselben Komponenten nutzen. Desiderio ist für TYPO3 gemacht.</p><p><strong>Bei komplexen Bedienelementen.</strong> Basecoat pflegt Module für Combobox, Befehlsmenü, Datumsauswahl und weitere Elemente. Tastaturbedienung und Fokussteuerung brauchen dauerhafte Pflege. Hier ist der Code für uns eine gute Referenz.</p><p><strong>So würden wir es einsetzen.</strong> Ein einzelnes Bedienelement könnte hinter der bestehenden Fluid-Komponente liegen, wenn es besser passt. Redaktion und Inhaltselemente würden davon nichts merken. Vorher würden wir Größe, Barrierefreiheit, Theme-Unterstützung und das Verhalten im Visual Editor vergleichen.</p>'
+      de: '<p><strong>Bei unterschiedlichen Stacks.</strong> Basecoat funktioniert überall, wo HTML gerendert wird. Ein Team mit Django, Rails und einer statischen Website kann dieselben Komponenten nutzen. Desiderio ist für TYPO3 gemacht.</p><p><strong>Bei komplexen UI-Controls.</strong> Basecoat pflegt Module für Combobox, Command-Menü, Datepicker und weitere Elemente. Tastaturbedienung und Fokussteuerung brauchen dauerhafte Pflege. Hier ist der Code für uns eine gute Referenz.</p><p><strong>So würden wir es einsetzen.</strong> Ein einzelnes Control könnte hinter der bestehenden Fluid-Komponente liegen, wenn es besser passt. Redaktion und Content-Elemente würden davon nichts merken. Vorher würden wir Dateigröße, Barrierefreiheit, Theme-Unterstützung und das Verhalten im Visual Editor vergleichen.</p>'
       zh: '<p><strong>技术栈不统一时。</strong>只要能写 HTML，就能使用 Basecoat。同时维护 Django、Rails 和静态网站的团队可以共用一套组件。Desiderio 则专为 TYPO3 打造。</p><p><strong>需要复杂控件时。</strong>Basecoat 持续维护组合框、命令菜单、日期选择器等模块。键盘操作和焦点管理需要长期投入，它的代码对我们很有参考价值。</p><p><strong>我们会怎样使用。</strong>如果某个控件更合适，可以把它放在现有 Fluid 组件之后，编辑人员和内容元素都不受影响。在此之前，我们会比较体积、无障碍、主题支持以及在 Visual Editor 中的表现。</p>'
       hu: '<p><strong>Eltérő rendszerek esetén.</strong> A Basecoat mindenhol működik, ahol HTML írható. Egy Djangót, Railst és statikus webhelyet üzemeltető csapat ugyanazokat a komponenseket használhatja. A Desiderio TYPO3-hoz készült.</p><p><strong>Összetett vezérlőknél.</strong> A Basecoat külön modulokat tart karban többek között a kombinált listához, a parancsmenühöz és a dátumválasztóhoz. A billentyűzetes kezelés és a fókuszkezelés folyamatos gondozást igényel. Ebben a kódja jó hivatkozási alap számunkra.</p><p><strong>Így használnánk.</strong> Egy-egy vezérlő a meglévő Fluid-komponens mögé kerülhetne, ha jobban megfelel. A szerkesztők és a tartalmi elemek ebből semmit sem vennének észre. Előtte összevetnénk a méretét, az akadálymentességét, a témák támogatását és a Visual Editorban mutatott viselkedését.</p>'
   - id: learnings
     type: section
     anchor: learnings
     header:
-      en: 'Learnings: five changes we would like in Fluid'
+      en: 'Learnings: five wishes for Fluid'
       de: 'Learnings: fünf Wünsche an Fluid'
       zh: '经验总结：我们希望 Fluid 做出的五项改进'
       hu: 'Tanulságok: öt változás, amelyet a Fluidban szeretnénk'
@@ -730,7 +730,7 @@ blocks:
     anchor: fluid-slots
     html:
       en: '<h3>1. Pass values to the slot</h3><p><code>f:slot</code> accepts only a name. The content of a slot sees the variables of the caller, not those of the component.</p><h4>Today</h4><p>In this example, the input loses its ID and classes. We therefore pass the ID to both the field and the input. For inputs that a form ViewHelper renders, <code>controlClass</code> supplies the classes.</p>'
-      de: '<h3>1. Werte an den Slot übergeben</h3><p><code>f:slot</code> nimmt nur einen Namen an. Der Inhalt eines Slots sieht die Variablen des Aufrufers, nicht die der Komponente.</p><h4>Heute</h4><p>Im Beispiel bleibt das Eingabefeld ohne ID und ohne Klassen. Wir übergeben die ID deshalb an beide, an das Feld und an die Eingabe. Rendert ein Formular-ViewHelper das Eingabefeld, liefert <code>controlClass</code> die Klassen.</p>'
+      de: '<h3>1. Werte an den Slot übergeben</h3><p><code>f:slot</code> nimmt nur einen Namen an. Der Inhalt eines Slots sieht die Variablen des Aufrufers, nicht die der Komponente.</p><h4>Heute</h4><p>Im Beispiel bleibt das Eingabefeld ohne ID und ohne Klassen. Wir übergeben die ID deshalb an beide: an das Feld und an das Input-Element. Rendert ein Formular-ViewHelper das Eingabefeld, liefert <code>controlClass</code> die Klassen.</p>'
       zh: '<h3>1. 向插槽传值</h3><p><code>f:slot</code> 只接受名称。插槽内容能读取调用方的变量，但读不到组件自身的变量。</p><h4>目前的做法</h4><p>在这个示例中，输入框得不到 ID 和类名。因此，我们把 ID 同时传给字段组件和输入框。如果输入框由表单 ViewHelper 渲染，类名则由 <code>controlClass</code> 提供。</p>'
       hu: '<h3>1. Értékek átadása a slotnak</h3><p>Az <code>f:slot</code> csak nevet fogad el. A slot tartalma a hívó változóit látja, a komponenséit nem.</p><h4>Ma</h4><p>A példában a beviteli mező azonosító és osztályok nélkül marad. Ezért az azonosítót a mezőnek és a bevitelnek is átadjuk. Ha egy űrlap-ViewHelper rendereli a beviteli mezőt, az osztályokat a <code>controlClass</code> adja.</p>'
   - id: fluid-slots-today
@@ -808,7 +808,7 @@ blocks:
     space: joined
     html:
       en: '<h4>Our wish</h4><p>Fluid collects everything the component does not declare in a separate attribute bag, which the component prints on its root element. <a href="https://laravel.com/docs/12.x/blade#component-attributes">Laravel Blade</a> and <a href="https://symfony.com/bundles/ux-twig-component/current/index.html#component-attributes">Symfony Twig Components</a> work this way. <a href="https://github.com/TYPO3/Fluid/issues/1265">Issue #1265</a> proposes the first step: telling declared and additional arguments apart.</p>'
-      de: '<h4>Unser Wunsch</h4><p>Fluid sammelt alles, was die Komponente nicht deklariert, in einer eigenen Attributsammlung. Die Komponente gibt sie an ihrem Wurzelelement aus. So arbeiten <a href="https://laravel.com/docs/12.x/blade#component-attributes">Laravel Blade</a> und <a href="https://symfony.com/bundles/ux-twig-component/current/index.html#component-attributes">Symfony Twig Components</a>. <a href="https://github.com/TYPO3/Fluid/issues/1265">Issue #1265</a> schlägt den ersten Schritt vor: deklarierte und zusätzliche Argumente unterscheiden.</p>'
+      de: '<h4>Unser Wunsch</h4><p>Fluid sammelt alle nicht deklarierten Attribute der Komponente in einer eigenen Attributsammlung. Die Komponente gibt sie an ihrem Root-Element aus. So arbeiten <a href="https://laravel.com/docs/12.x/blade#component-attributes">Laravel Blade</a> und <a href="https://symfony.com/bundles/ux-twig-component/current/index.html#component-attributes">Symfony Twig Components</a>. <a href="https://github.com/TYPO3/Fluid/issues/1265">Issue #1265</a> schlägt den ersten Schritt vor: deklarierte und zusätzliche Argumente sauber zu trennen.</p>'
       zh: '<h4>我们的期望</h4><p>Fluid 把组件未声明的参数收集到独立的属性集合中，由组件输出到根元素上。<a href="https://laravel.com/docs/12.x/blade#component-attributes">Laravel Blade</a> 和 <a href="https://symfony.com/bundles/ux-twig-component/current/index.html#component-attributes">Symfony Twig Components</a> 就是这样做的。<a href="https://github.com/TYPO3/Fluid/issues/1265">issue #1265</a> 提出了第一步：区分已声明的参数和额外参数。</p>'
       hu: '<h4>Amit szeretnénk</h4><p>A Fluid külön attribútumgyűjteménybe teszi mindazt, amit a komponens nem deklarál, a komponens pedig a gyökérelemén írja ki. Így működik a <a href="https://laravel.com/docs/12.x/blade#component-attributes">Laravel Blade</a> és a <a href="https://symfony.com/bundles/ux-twig-component/current/index.html#component-attributes">Symfony Twig Components</a>. Az <a href="https://github.com/TYPO3/Fluid/issues/1265">#1265-ös issue</a> az első lépést javasolja: a deklarált és a további argumentumok megkülönböztetését.</p>'
   - id: fluid-attributes-wish-code
@@ -828,7 +828,7 @@ blocks:
     anchor: fluid-values
     html:
       en: '<h3>3. Check allowed values</h3><p>A button knows a handful of variants. If someone mistypes one, our button renders the default classes and no error occurs.</p><h4>Today</h4><p>A PHP enum is possible as a type and rejects wrong values. Fluid 5.3.2 does not convert a string written in the template, though, so every call needs <code>f:constant</code> and the full class name.</p>'
-      de: '<h3>3. Erlaubte Werte prüfen</h3><p>Ein Button kennt eine Handvoll Varianten. Vertippt sich jemand, rendert unser Button die Standardklassen, und es erscheint kein Fehler.</p><h4>Heute</h4><p>Ein PHP-Enum ist als Typ möglich und lehnt falsche Werte ab. Fluid 5.3.2 wandelt einen String im Template aber nicht um. Wer den Wert dort hineinschreibt, braucht <code>f:constant</code> und den vollen Klassennamen.</p>'
+      de: '<h3>3. Erlaubte Werte prüfen</h3><p>Ein Button kennt eine Handvoll Varianten. Vertippt sich jemand, rendert unser Button die Standardklassen, und es erscheint kein Fehler.</p><h4>Heute</h4><p>Ein PHP-Enum ist als Typ möglich und lehnt falsche Werte ab. Fluid 5.3.2 wandelt einen String im Template aber nicht um. Wer den Wert direkt im Template angibt, braucht <code>f:constant</code> und den vollen Klassennamen.</p>'
       zh: '<h3>3. 校验允许的取值</h3><p>按钮只有少数几种变体。如果有人写错名称，我们的按钮会渲染默认样式，而且不会报错。</p><h4>目前的做法</h4><p>类型可以声明为 PHP 枚举，它会拒绝错误的值。但是 Fluid 5.3.2 不会转换模板中直接书写的字符串，因此必须使用 <code>f:constant</code> 和完整类名。</p>'
       hu: '<h3>3. A megengedett értékek ellenőrzése</h3><p>Egy gombnak néhány változata van. Elgépeléskor a gombunk az alapértelmezett osztályokat rendereli, és nem jelenik meg hiba.</p><h4>Ma</h4><p>Típusként PHP-enum is megadható, amely elutasítja a hibás értékeket. A Fluid 5.3.2 azonban nem alakítja át a sablonba írt szöveget. Aki ott adja meg az értéket, annak az <code>f:constant</code> és a teljes osztálynév kell.</p>'
   - id: fluid-values-today
@@ -878,7 +878,7 @@ blocks:
     anchor: fluid-plain-value
     html:
       en: '<h3>4. Return a plain value</h3><p><code>controlClass</code> returns nothing but CSS classes. It is a component because our generator writes every recipe as a Fluid file. Line breaks from that file end up in the result.</p><h4>Today</h4><p>We trim the value where we call it. A ViewHelper in PHP would return it without this step, but the recipes would then live in two languages.</p>'
-      de: '<h3>4. Einen reinen Wert zurückgeben</h3><p><code>controlClass</code> gibt nur CSS-Klassen zurück. Es ist eine Komponente, weil unser Generator jedes Rezept als Fluid-Datei schreibt. Zeilenumbrüche aus dieser Datei landen im Ergebnis.</p><h4>Heute</h4><p>Wir kürzen den Wert beim Aufruf. Ein ViewHelper in PHP käme ohne diesen Schritt aus, dann lägen die Rezepte aber in zwei Sprachen.</p>'
+      de: '<h3>4. Einen reinen Wert zurückgeben</h3><p><code>controlClass</code> gibt nur CSS-Klassen zurück. Es ist eine Komponente, weil unser Generator jedes Rezept als Fluid-Datei schreibt. Zeilenumbrüche aus dieser Datei landen im Ergebnis.</p><h4>Heute</h4><p>Wir trimmen den Wert beim Aufruf. Ein ViewHelper in PHP käme ohne diesen Schritt aus, dann lägen die Rezepte aber in zwei Sprachen.</p>'
       zh: '<h3>4. 返回纯值</h3><p><code>controlClass</code> 只返回 CSS 类名。它之所以是组件，是因为我们的生成器把每个配方都写成 Fluid 文件。文件中的换行会进入结果。</p><h4>目前的做法</h4><p>我们在调用处去除空白。用 PHP 编写 ViewHelper 可以省去这一步，但配方就会分散在两种语言中。</p>'
       hu: '<h3>4. Egyszerű érték visszaadása</h3><p>A <code>controlClass</code> csak CSS-osztályokat ad vissza. Azért komponens, mert a generátorunk minden receptet Fluid-fájlként ír ki. A fájl sortörései bekerülnek az eredménybe.</p><h4>Ma</h4><p>Az értéket a hívás helyén vágjuk meg. Egy PHP-ban írt ViewHelpernél nem kellene ez a lépés, a receptek viszont két nyelvben lennének.</p>'
   - id: fluid-plain-value-today
@@ -901,7 +901,7 @@ blocks:
     space: joined
     html:
       en: '<h4>Our wish</h4><p>A component can declare that it returns a plain value. Fluid then drops the whitespace around it.</p>'
-      de: '<h4>Unser Wunsch</h4><p>Eine Komponente kann angeben, dass sie einen reinen Wert zurückgibt. Fluid lässt dann den Leerraum darum weg.</p>'
+      de: '<h4>Unser Wunsch</h4><p>Eine Komponente kann angeben, dass sie einen reinen Wert zurückgibt. Fluid entfernt dann automatisch den umgebenden Whitespace.</p>'
       zh: '<h4>我们的期望</h4><p>组件可以声明自己返回纯值，Fluid 随即去掉其前后的空白。</p>'
       hu: '<h4>Amit szeretnénk</h4><p>A komponens jelezheti, hogy egyszerű értéket ad vissza. A Fluid ekkor elhagyja a körülötte lévő üres karaktereket.</p>'
   - id: fluid-plain-value-wish-code
@@ -965,13 +965,13 @@ blocks:
       hu: 'A szerződés marad, a részek cserélhetők'
     html:
       en: '<p>The Fluid API is the stable layer. Behind it, we can update a recipe, change a theme or try a Basecoat control. The 244 content elements keep their fields and templates.</p>'
-      de: '<p>Die Fluid-API ist die stabile Schicht. Dahinter können wir ein Rezept aktualisieren, ein Theme wechseln oder ein Bedienelement aus Basecoat erproben. Die 244 Inhaltselemente behalten ihre Felder und Templates.</p>'
+      de: '<p>Die Fluid-API ist die stabile Schicht. Dahinter können wir ein Rezept aktualisieren, ein Theme wechseln oder ein Control aus Basecoat testen. Die 244 Content-Elemente behalten ihre Felder und Templates.</p>'
       zh: '<p>Fluid API 是稳定的一层。在它背后，我们可以更新配方、切换主题，或试用 Basecoat 的控件，而 244 个内容元素的字段和模板保持不变。</p>'
       hu: '<p>A Fluid API a stabil réteg. Mögötte frissíthetünk egy receptet, témát válthatunk, vagy kipróbálhatunk egy Basecoat-vezérlőt. A 244 tartalmi elem megtartja mezőit és sablonjait.</p>'
     link: t3://page?uid=1093
     link_text:
-      en: 'Browse the content elements'
-      de: 'Inhaltselemente ansehen'
+      en: 'Browse all elements'
+      de: 'Content-Elemente ansehen'
       zh: '浏览内容元素'
       hu: 'Tartalmi elemek böngészése'
   - id: sources
@@ -999,7 +999,7 @@ blocks:
       - title: 'Basecoat · Installation'
         url: 'https://basecoatui.com/installation/'
         read: '2026-12-19'
-      - title: 'Basecoat · Customization'
+      - title: 'Basecoat · Customisation'
         url: 'https://basecoatui.com/customization/'
         read: '2026-12-19'
       - title: 'Fluid · Packagist'

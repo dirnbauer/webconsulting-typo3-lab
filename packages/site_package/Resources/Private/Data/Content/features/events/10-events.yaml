@@ -106,7 +106,7 @@ blocks:
           hu: 'Regisztrációim'
         text:
           en: 'Members see what they registered for and cancel it. You have to log in first.'
-          de: 'Mitglieder sehen, wozu sie angemeldet sind, und stornieren dort. Dafür müssen Sie sich anmelden.'
+          de: 'Mitglieder sehen ihre Anmeldungen und können sie hier stornieren. Dafür ist ein Login nötig.'
           zh: '会员可查看自己的报名并取消。需要先登录。'
           hu: 'A tagok láthatják és lemondhatják a regisztrációikat. Ehhez be kell jelentkezni.'
   - id: visitors
@@ -121,12 +121,12 @@ blocks:
       file: events-detail.webp
       alt:
         en: 'Detail page of a conference. On the left the description and the programme, on the right a card with date, venue, four prices and the button Register.'
-        de: 'Detailseite einer Konferenz. Links Beschreibung und Programm, rechts eine Karte mit Datum, Veranstaltungsort, vier Preisen und der Schaltfläche „Anmelden“.'
+        de: 'Detailseite einer Konferenz. Links Beschreibung und Programm, rechts eine Card mit Datum, Veranstaltungsort, vier Preisen und dem Button „Anmelden“.'
         zh: '会议详情页。左侧是介绍和日程，右侧卡片列出日期、地点、四种票价和报名按钮。'
         hu: 'Egy konferencia részletes oldala. Bal oldalon a leírás és a program, jobb oldalon kártya a dátummal, a helyszínnel, négy árral és a regisztráció gombjával.'
     html:
       en: '<p>One badge says whether you can still come: places left, waiting list, cancelled or no registration needed. An early-bird price disappears on its last day without any editing.</p><p>The date can be saved as a calendar file. Times are the local times of the venue. The page carries schema.org data, so search engines can read date, place, price and status.</p>'
-      de: '<p>Eine Plakette sagt, ob Sie noch teilnehmen können: freie Plätze, Warteliste, abgesagt oder ohne Anmeldung. Ein Frühbucherpreis verschwindet nach seinem letzten Tag, ohne dass jemand etwas ändert.</p><p>Der Termin lässt sich als Kalenderdatei speichern. Uhrzeiten sind Ortszeiten am Veranstaltungsort. Die Seite enthält schema.org-Daten: Suchmaschinen lesen daraus Datum, Ort, Preis und Status.</p>'
+      de: '<p>Ein Badge zeigt sofort den Status: freie Plätze, Warteliste, abgesagt oder ohne Anmeldung. Ein Frühbucherpreis endet nach seinem Stichtag automatisch.</p><p>Der Termin lässt sich als Kalenderdatei speichern. Uhrzeiten sind Ortszeiten am Veranstaltungsort. Die Seite enthält schema.org-Daten: Suchmaschinen lesen daraus Datum, Ort, Preis und Status.</p>'
       zh: '<p>一枚标签说明您是否还能参加：剩余名额、候补名单、已取消或无需报名。早鸟价过了最后一天会自动消失，无需人工修改。</p><p>日程可保存为日历文件。时间均为会场当地时间。页面包含 schema.org 数据，搜索引擎可读取日期、地点、价格和状态。</p>'
       hu: '<p>Egy címke jelzi, hogy van-e még esély a részvételre: szabad helyek, várólista, elmarad vagy regisztráció nélkül látogatható. A korai ár az utolsó napja után magától eltűnik.</p><p>Az időpont naptárfájlként elmenthető. Az időpontok a helyszín helyi idejét jelentik. Az oldal schema.org-adatokat tartalmaz, így a keresők ki tudják olvasni a dátumot, a helyet, az árat és az állapotot.</p>'
   - id: editors
@@ -144,8 +144,8 @@ blocks:
           zh: '报名'
           hu: 'Regisztráció'
         text:
-          en: '<p>Per event: from when until when people can register, how many places there are, how many people one registration covers, and until when it can be cancelled. Registration can also stay off.</p>'
-          de: '<p>Pro Veranstaltung: von wann bis wann die Anmeldung offen ist, wie viele Plätze es gibt, für wie viele Personen eine Anmeldung gilt und bis wann sie storniert werden kann. Die Anmeldung kann auch ausgeschaltet bleiben.</p>'
+          en: '<p>For each event, set the registration window, available places, group size and cancellation deadline. Registration can also stay off.</p>'
+          de: '<p>Pro Veranstaltung legen Sie Anmeldezeitraum, Platzkontingent, Gruppengröße und Stornofrist fest. Die Anmeldung lässt sich auch komplett deaktivieren.</p>'
           zh: '<p>每场活动可单独设置：报名起止时间、名额数量、一次报名可包含的人数，以及取消的截止时间。也可以不开放报名。</p>'
           hu: '<p>Rendezvényenként: mettől meddig lehet regisztrálni, hány hely van, hány főre szól egy regisztráció, és meddig mondható le. A regisztráció ki is kapcsolható.</p>'
       - title:
@@ -175,17 +175,17 @@ blocks:
           hu: 'Saját kérdések az űrlapon'
         text:
           en: '<p>Text, choice, date and checkbox fields can be added to a single event, required or not. The hackathon in Austin asks for a team name, the conference in Barcelona for the lunch.</p>'
-          de: '<p>Text-, Auswahl-, Datums- und Ankreuzfelder lassen sich zu einer einzelnen Veranstaltung hinzufügen, als Pflichtfeld oder nicht. Der Hackathon in Austin fragt nach dem Teamnamen, die Konferenz in Barcelona nach dem Mittagessen.</p>'
+          de: '<p>Text-, Auswahl-, Datums- und Checkbox-Felder lassen sich pro Veranstaltung ergänzen – optional oder als Pflichtfeld. Der Hackathon in Austin fragt nach dem Teamnamen, die Konferenz in Barcelona nach dem Mittagessen.</p>'
           zh: '<p>可为单场活动添加文本、选项、日期和复选字段，并设为必填或选填。奥斯汀黑客松会询问队伍名称，巴塞罗那会议会询问午餐偏好。</p>'
           hu: '<p>Egy-egy rendezvényhez szöveges, választó-, dátum- és jelölőmezők adhatók, kötelezőként vagy anélkül. Az austini hackathon a csapat nevét kérdezi, a barcelonai konferencia az ebédet.</p>'
       - title:
           en: 'Content elements inside the event'
-          de: 'Inhaltselemente in der Veranstaltung'
+          de: 'Content-Elemente in der Veranstaltung'
           zh: '活动中的内容元素'
           hu: 'Tartalmi elemek a rendezvényben'
         text:
           en: '<p>With the second extension, editors place any content element in the event record. Travel, hotels and food on the sample conferences are ordinary Desiderio elements.</p>'
-          de: '<p>Mit der zweiten Extension setzt die Redaktion beliebige Inhaltselemente in den Datensatz der Veranstaltung. Anreise, Hotels und Essen sind bei den Beispielkonferenzen gewöhnliche Desiderio-Elemente.</p>'
+          de: '<p>Mit der zweiten Extension pflegt die Redaktion beliebige Content-Elemente direkt im Veranstaltungsdatensatz. Anreise, Hotels und Verpflegung sind bei den Beispielkonferenzen reguläre Desiderio-Elemente.</p>'
           zh: '<p>借助第二个扩展，编辑人员可在活动记录中放置任意内容元素。示例会议中的交通、酒店和餐饮都是普通的 Desiderio 元素。</p>'
           hu: '<p>A második bővítménnyel a szerkesztők bármilyen tartalmi elemet elhelyezhetnek a rendezvény rekordjában. A mintakonferenciáknál az utazás, a szállodák és az étkezés szokásos Desiderio-elemek.</p>'
   - id: setup
@@ -253,8 +253,8 @@ blocks:
   - id: cleanup
     type: code
     header:
-      en: 'Delete old registrations: 30 days after the event, as a scheduled task'
-      de: 'Alte Anmeldungen löschen: 30 Tage nach der Veranstaltung, als geplante Aufgabe'
+      en: 'Delete old registrations after 30 days'
+      de: 'Alte Anmeldungen nach 30 Tagen löschen'
       zh: '删除旧报名：活动结束 30 天后，作为计划任务运行'
       hu: 'Régi regisztrációk törlése: 30 nappal a rendezvény után, ütemezett feladatként'
     language: Shell
@@ -270,18 +270,18 @@ blocks:
     items:
       - open: true
         title:
-          en: 'This demo sends no e-mails'
+          en: 'This demo sends no emails'
           de: 'Diese Demo verschickt keine E-Mails'
           zh: '本演示不发送邮件'
           hu: 'Ez a demó nem küld e-mailt'
         text:
           en: '<p>The extension only sends mail when a sender address is configured. Here it is not, so a registration is confirmed at once. What visitors enter is deleted within two days.</p>'
-          de: '<p>Die Extension verschickt nur dann Mails, wenn eine Absenderadresse eingetragen ist. Hier fehlt sie, deshalb ist eine Anmeldung sofort bestätigt. Eingaben werden innerhalb von zwei Tagen gelöscht.</p>'
+          de: '<p>Die Extension verschickt erst dann E-Mails, wenn eine Absenderadresse hinterlegt ist. Hier fehlt sie, deshalb ist eine Anmeldung sofort bestätigt. Eingaben werden innerhalb von zwei Tagen gelöscht.</p>'
           zh: '<p>只有配置了发件人地址，扩展才会发送邮件。此处未配置，因此报名会立即确认。访客填写的内容会在两天内删除。</p>'
           hu: '<p>A bővítmény csak akkor küld levelet, ha meg van adva feladói cím. Itt nincs, ezért a regisztráció azonnal megerősítést kap. A megadott adatokat két napon belül töröljük.</p>'
       - title:
           en: 'Mails in four languages'
-          de: 'Mails in vier Sprachen'
+          de: 'E-Mails in vier Sprachen'
           zh: '四种语言的邮件'
           hu: 'Levelek négy nyelven'
         text:
@@ -306,7 +306,7 @@ blocks:
           hu: 'Fizetés'
         text:
           en: '<p>The extension prepares payment methods, but a payment provider needs its own extension. This demo takes no money.</p>'
-          de: '<p>Die Extension ist auf Zahlungsarten vorbereitet, ein Zahlungsanbieter braucht aber eine eigene Extension. Diese Demo nimmt kein Geld ein.</p>'
+          de: '<p>Die Extension unterstützt Zahlungsarten; ein Zahlungsanbieter benötigt jedoch eine eigene Extension. Diese Demo verarbeitet keine Zahlungen.</p>'
           zh: '<p>扩展已预留付款方式，但接入支付服务商需要单独的扩展。本演示不收取任何费用。</p>'
           hu: '<p>A bővítmény fel van készítve a fizetési módokra, de a fizetési szolgáltatóhoz külön bővítmény kell. Ez a demó nem fogad pénzt.</p>'
   - id: thanks

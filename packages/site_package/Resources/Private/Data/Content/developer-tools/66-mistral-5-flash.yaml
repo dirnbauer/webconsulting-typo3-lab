@@ -101,8 +101,8 @@ blocks:
   type: code
   language: Bash
   header:
-    en: First request with a key in MISTRAL_API_KEY
-    de: Erste Anfrage mit dem Schlüssel in MISTRAL_API_KEY
+    en: First request using MISTRAL_API_KEY
+    de: Erste Anfrage mit MISTRAL_API_KEY
     zh: 使用 MISTRAL_API_KEY 中的密钥发送首次请求
     hu: Első kérés a MISTRAL_API_KEY változóban tárolt kulccsal
   code: |
@@ -122,7 +122,7 @@ blocks:
   space: joined
   html:
     en: <p>Try the three checks on a copy of the page. Clear just the German button label. A useful answer identifies the empty field and explains which condition skips the button. Repeat with Nano using the same evidence and compare the number of correct checks.</p>
-    de: <p>Testen Sie die drei Prüfschritte an einer Kopie der Seite. Leeren Sie nur die deutsche Buttonbeschriftung. Eine hilfreiche Antwort nennt das leere Feld und erklärt, welche Bedingung den Button ausblendet. Geben Sie Nano dieselben Informationen und vergleichen Sie die Zahl der richtigen Prüfschritte.</p>
+    de: <p>Testen Sie die drei Prüfschritte an einer Kopie der Seite. Leeren Sie nur die deutsche Button-Beschriftung. Eine hilfreiche Antwort nennt das leere Feld und erklärt, welche Bedingung den Button ausblendet. Geben Sie Nano dieselben Informationen und vergleichen Sie die Zahl der richtigen Prüfschritte.</p>
     zh: <p>在页面副本上执行三项检查，只清空德语按钮标签。有用的回答应指出空字段，并解释哪个条件使按钮不再显示。向 Nano 提供相同材料，比较两者列出的正确检查项数量。</p>
     hu: <p>Végezze el a három ellenőrzést az oldal másolatán. Csak a német gombfeliratot törölje. A hasznos válasz azonosítja az üres mezőt, és megmagyarázza, melyik feltétel rejti el a gombot. Adja meg ugyanezeket az adatokat a Nanónak is, majd hasonlítsa össze a helyes ellenőrzések számát.</p>
   link: "@page:mistralnano"
@@ -148,22 +148,22 @@ blocks:
     hu: A Flash futtatása saját hardveren
   html:
     en: <p>For <code>NemoChonk-Flash-422B-A24B-Preview</code>, Mistral lists <strong>8 H100, 4 H200, 2 B200 or 2 B300</strong> GPUs. The download size covers 13 weight files. Allow additional memory for the runtime and context cache.</p>
-    de: <p>Für <code>NemoChonk-Flash-422B-A24B-Preview</code> nennt Mistral <strong>8 H100, 4 H200, 2 B200 oder 2 B300</strong>. Die Downloadgröße bezieht sich auf die 13 Gewichtsdateien. Laufzeitumgebung und Kontext-Cache benötigen zusätzlichen Platz.</p>
+    de: <p>Für <code>NemoChonk-Flash-422B-A24B-Preview</code> nennt Mistral <strong>8 H100, 4 H200, 2 B200 oder 2 B300</strong>. Die Downloadgröße bezieht sich auf die 13 Gewichtsdateien. Runtime und Kontext-Cache benötigen zusätzlichen Platz.</p>
     zh: <p>Mistral 为 <code>NemoChonk-Flash-422B-A24B-Preview</code> 列出的配置是 <strong>8 张 H100、4 张 H200、2 张 B200 或 2 张 B300</strong>。仅 13 个权重文件合计就超过了 256 GB，运行环境与上下文缓存还需要额外内存。</p>
     hu: <p>A <code>NemoChonk-Flash-422B-A24B-Preview</code> modellhez a Mistral <strong>8 H100, 4 H200, 2 B200 vagy 2 B300</strong> kártyát ad meg. A 13 súlyfájl együtt több mint 256 GB. A futtatókörnyezet és a kontextus gyorsítótára további memóriát igényel.</p>
   link: https://huggingface.co/mistralai/NemoChonk-Flash-422B-A24B-Preview#installation
   link_text:
-    en: Open Mistral’s vLLM instructions
-    de: Zur vLLM-Anleitung von Mistral
+    en: Mistral vLLM guide
+    de: Mistrals vLLM-Anleitung
     zh: 查看 Mistral 的 vLLM 说明
     hu: A Mistral vLLM-útmutatója
 - id: licence
   type: callout
   variant: info
-  header: Mistral 5 Ecosystem Open-Weight License
+  header: Mistral 5 Ecosystem Open-Weight Licence
   html:
-    en: <p>Before hosting the weights commercially, check sections 2 and 3 of the licence. They cover model hosting services, group revenue above USD 1 billion in any consecutive 12 months and exceptions for internal testing and use through Mistral’s official products.</p>
-    de: <p>Prüfen Sie vor dem kommerziellen Eigenbetrieb die Abschnitte 2 und 3 der Lizenz. Sie regeln das Anbieten von Modelldiensten, Gruppenumsätze über einer Milliarde USD in zwölf aufeinanderfolgenden Monaten und Ausnahmen für interne Tests und die Nutzung über offizielle Mistral-Produkte.</p>
+    en: <p>Before hosting the weights commercially, check sections 2 and 3 of the licence. They cover model hosting services and group revenue above USD 1 billion in any 12 consecutive months. Exceptions apply to internal testing and Mistral’s official products.</p>
+    de: <p>Prüfen Sie vor dem kommerziellen Eigenbetrieb die Abschnitte 2 und 3 der Lizenz. Sie regeln Model-Hosting-Dienste und Gruppenumsätze über einer Milliarde USD in zwölf aufeinanderfolgenden Monaten. Ausnahmen gelten für interne Tests und die Nutzung über offizielle Mistral-Produkte.</p>
     zh: <p>自行部署权重用于商业用途前，请查阅许可证第 2、3 条。条款涉及模型托管服务、连续 12 个月集团收入超过 10 亿美元的情形，以及内部测试和通过 Mistral 官方产品使用时的例外。</p>
     hu: <p>Üzleti célú saját üzemeltetés előtt olvassa el a licenc 2. és 3. pontját. Ezek a modellszolgáltatásra, a bármely 12 egymást követő hónapban egymilliárd USD-t meghaladó csoportszintű bevételre, valamint a belső tesztek és a hivatalos Mistral-termékek kivételeire térnek ki.</p>
 - id: sources
@@ -184,7 +184,7 @@ blocks:
   - title: NemoChonk Flash · Safetensors
     url: https://huggingface.co/mistralai/NemoChonk-Flash-422B-A24B-Preview/tree/main
     read: '2026-12-18'
-  - title: Mistral 5 Ecosystem Open-Weight License
+  - title: Mistral 5 Ecosystem Open-Weight Licence
     url: https://huggingface.co/mistralai/NemoChonk-Flash-422B-A24B-Preview/blob/main/LICENSE.md
     read: '2026-12-18'
   - title: Artificial Analysis · Mistral 5 Flash and Nano

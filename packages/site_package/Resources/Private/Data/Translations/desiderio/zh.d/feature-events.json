@@ -23,7 +23,7 @@
         "<p>One badge says whether you can still come: places left, waiting list, cancelled or no registration needed. An early-bird price disappears on its last day without any editing.</p><p>The date can be saved as a calendar file. Times are the local times of the venue. The page carries schema.org data, so search engines can read date, place, price and status.</p>": "<p>一枚标签说明您是否还能参加：剩余名额、候补名单、已取消或无需报名。早鸟价过了最后一天会自动消失，无需人工修改。</p><p>日程可保存为日历文件。时间均为会场当地时间。页面包含 schema.org 数据，搜索引擎可读取日期、地点、价格和状态。</p>",
         "Detail page of a conference. On the left the description and the programme, on the right a card with date, venue, four prices and the button Register.": "会议详情页。左侧是介绍和日程，右侧卡片列出日期、地点、四种票价和报名按钮。",
         "Registration": "报名",
-        "<p>Per event: from when until when people can register, how many places there are, how many people one registration covers, and until when it can be cancelled. Registration can also stay off.</p>": "<p>每场活动可单独设置：报名起止时间、名额数量、一次报名可包含的人数，以及取消的截止时间。也可以不开放报名。</p>",
+        "<p>For each event, set the registration window, available places, group size and cancellation deadline. Registration can also stay off.</p>": "<p>每场活动可单独设置：报名起止时间、名额数量、一次报名可包含的人数，以及取消的截止时间。也可以不开放报名。</p>",
         "Waiting list": "候补名单",
         "<p>When all places are taken, the same form leads to the waiting list. If someone cancels, the next person moves up. The workshop in Lisbon shows this.</p>": "<p>名额满后，同一表单会将访客加入候补名单。有人取消时，下一位自动递补。里斯本工作坊就是一个例子。</p>",
         "Prices": "价格",
@@ -35,8 +35,8 @@
         "You need a folder for the events and one page each for the list, the event and the registration.": "您需要一个存放活动的文件夹，以及列表、活动和报名各一个页面。",
         "Install the extensions": "安装扩展",
         "Readable addresses for events": "易读的活动网址",
-        "Delete old registrations: 30 days after the event, as a scheduled task": "删除旧报名：活动结束 30 天后，作为计划任务运行",
-        "This demo sends no e-mails": "本演示不发送邮件",
+        "Delete old registrations after 30 days": "删除旧报名：活动结束 30 天后，作为计划任务运行",
+        "This demo sends no emails": "本演示不发送邮件",
         "<p>The extension only sends mail when a sender address is configured. Here it is not, so a registration is confirmed at once. What visitors enter is deleted within two days.</p>": "<p>只有配置了发件人地址，扩展才会发送邮件。此处未配置，因此报名会立即确认。访客填写的内容会在两天内删除。</p>",
         "Mails in four languages": "四种语言的邮件",
         "<p>Desiderio brings texts for registration, confirmation, cancellation and waiting list, in the language of the registration. The sender address is the site setting <code>sf_event_mgt.notification.senderEmail</code>.</p>": "<p>Desiderio 自带报名、确认、取消和候补名单的邮件文本，按报名时的语言发送。发件人地址是站点设置 <code>sf_event_mgt.notification.senderEmail</code>。</p>",
@@ -66,7 +66,7 @@
         "Register for a conference": "报名参加会议",
         "Registration form for the sample conferences. This is a demo.": "示例会议的报名表。此为演示。",
         "Register yourself or a whole team in a few steps. Choose your ticket, enter the details of the participants and check the overview. This is a demonstration: please use invented details, nothing will be charged.": "只需几步即可为自己或整个团队报名。选择门票，填写参会者信息并核对。这是一个演示：请使用虚构的信息，不会产生任何费用。",
-        "<p>The conference does not take place. Please do not enter real personal data. The demo sends no e-mails and charges nothing. Your entry is deleted within two days.</p>": "<p>该会议并不会真正举行。请不要填写真实的个人信息。本演示不发送邮件，也不收取费用。您填写的内容将在两天内删除。</p>",
+        "<p>The conference does not take place. Please do not enter real personal data. The demo sends no emails and charges nothing. Your entry is deleted within two days.</p>": "<p>该会议并不会真正举行。请不要填写真实的个人信息。本演示不发送邮件，也不收取费用。您填写的内容将在两天内删除。</p>",
         "The registrations of the logged-in member.": "已登录会员的报名记录。",
         "All conferences you have registered for, with date and status. If your plans change, you can cancel here until the deadline of the event.": "您报名的所有会议及其日期和状态。如果计划有变，您可以在会议规定的截止日期前在此取消。"
     }

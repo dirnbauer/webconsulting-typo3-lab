@@ -4,7 +4,7 @@ slug: /desiderio/extensions/glossary
 uid: 10929
 title: &name
   en: 'Glossary: explain terms where they are read'
-  de: 'Glossar: Begriffe dort erklären, wo sie gelesen werden'
+  de: 'Glossar: Begriffe direkt im Text erklären'
   zh: '术语表：在阅读之处解释术语'
   hu: 'Fogalomtár: magyarázat ott, ahol olvassák'
 nav_title:
@@ -70,7 +70,7 @@ blocks:
           hu: 'Előnézetek'
         text:
           en: 'Selected, newest or random terms as a content element for any page.'
-          de: 'Ausgewählte, neueste oder zufällige Begriffe als Inhaltselement für jede Seite.'
+          de: 'Ausgewählte, neueste oder zufällige Begriffe als Content-Element für jede Seite.'
           zh: '以内容元素形式在任意页面显示选定、最新或随机的术语。'
           hu: 'Kiválasztott, legújabb vagy véletlenszerű fogalmak tartalmi elemként bármelyik oldalon.'
   - id: text
@@ -85,12 +85,12 @@ blocks:
       file: glossary-explanation.png
       alt:
         en: 'The term "page tree" in a paragraph. Below it a small box gives a one-sentence explanation and a link to the page of the term.'
-        de: 'Der Begriff „Seitenbaum“ in einem Absatz. Darunter erklärt ihn ein kleines Feld in einem Satz und verlinkt auf die Seite des Begriffs.'
+        de: 'Der Begriff „Seitenbaum“ in einem Absatz. Darunter erklärt ihn ein kleines Infofeld in einem Satz und verlinkt auf die Seite des Begriffs.'
         zh: '段落中的术语“页面树”。下方的小框用一句话加以解释，并附有通往术语页面的链接。'
         hu: 'Az „oldalfa” fogalom egy bekezdésben. Alatta egy kis mező egy mondatban elmagyarázza, és a fogalom oldalára hivatkozik.'
     html:
       en: '<p>A term in the text is a button with a dotted underline. It opens with a click, a tap, Enter or Space and closes with Escape or a click next to it. Screen readers announce whether the explanation is open and then read it.</p><p>The browser does this on its own, without JavaScript. From the explanation a link leads to the page of the term, with the longer text, synonyms and related terms.</p>'
-      de: '<p>Ein Begriff im Text ist eine Schaltfläche mit gepunkteter Unterstreichung. Sie öffnet sich per Klick, Antippen, Enter oder Leertaste und schließt mit Escape oder einem Klick daneben. Screenreader sagen an, ob die Erklärung offen ist, und lesen sie dann vor.</p><p>Das erledigt der Browser selbst, ohne JavaScript. Aus der Erklärung führt ein Link zur Seite des Begriffs mit dem längeren Text, Synonymen und verwandten Begriffen.</p>'
+      de: '<p>Ein Begriff im Text ist ein Button mit gepunkteter Unterstreichung. Er öffnet die Erklärung per Klick, Antippen, Enter oder Leertaste und schließt sie mit Escape oder einem Klick daneben. Screenreader sagen an, ob die Erklärung offen ist, und lesen sie dann vor.</p><p>Das erledigt der Browser selbst, ohne JavaScript. Aus der Erklärung führt ein Link zur Seite des Begriffs mit dem längeren Text, Synonymen und verwandten Begriffen.</p>'
       zh: '<p>正文中的术语是带点状下划线的按钮。点击、触摸、按 Enter 或空格键即可打开，按 Esc 或点击旁边即可关闭。屏幕阅读器会播报解释是否已打开，并接着朗读内容。</p><p>这一切由浏览器自行完成，无需 JavaScript。解释中的链接通向术语页面，那里有详细说明、同义词和相关术语。</p>'
       hu: '<p>A szövegben a fogalom pontozott aláhúzású gomb. Kattintásra, érintésre, Enterre vagy szóközre nyílik, Escape-re vagy mellé kattintva záródik. A képernyőolvasó bejelenti, nyitva van-e a magyarázat, majd felolvassa.</p><p>Ezt a böngésző maga végzi, JavaScript nélkül. A magyarázatból hivatkozás vezet a fogalom oldalára, ahol a bővebb szöveg, a szinonimák és a kapcsolódó fogalmak állnak.</p>'
   - id: editors
@@ -109,7 +109,7 @@ blocks:
           hu: 'Fogalmanként egy rekord'
         text:
           en: '<p>The form asks for the name, a short definition of up to 255 characters, synonyms and any number of longer descriptions. Links between terms are set in the text editor: the link window has a tab with all glossary terms.</p>'
-          de: '<p>Das Formular fragt nach Name, kurzer Definition mit bis zu 255 Zeichen, Synonymen und beliebig vielen längeren Beschreibungen. Links zwischen Begriffen setzt man im Texteditor: Das Linkfenster hat einen Reiter mit allen Glossarbegriffen.</p>'
+          de: '<p>Das Formular fragt nach Name, kurzer Definition mit bis zu 255 Zeichen, Synonymen und beliebig vielen längeren Beschreibungen. Links zwischen Begriffen setzen Sie direkt im RTE: Das Linkfenster hat einen eigenen Tab mit allen Glossarbegriffen.</p>'
           zh: '<p>表单包含名称、最多 255 个字符的简短定义、同义词，以及任意数量的详细描述。术语之间的链接在文本编辑器中设置：链接窗口有一个列出全部术语的选项卡。</p>'
           hu: '<p>Az űrlap a nevet, egy legfeljebb 255 karakteres rövid meghatározást, szinonimákat és tetszőleges számú bővebb leírást kér. A fogalmak közötti hivatkozások a szövegszerkesztőben adhatók meg: a hivatkozásablakban külön lap sorolja fel az összes fogalmat.</p>'
       - title:
@@ -142,7 +142,7 @@ blocks:
       hu: 'Beállítás'
     text:
       en: 'You need a folder for the terms and a page with the content element “Glossary”.'
-      de: 'Sie brauchen einen Ordner für die Begriffe und eine Seite mit dem Inhaltselement „Glossar“.'
+      de: 'Sie brauchen einen Ordner für die Begriffe und eine Seite mit dem Content-Element „Glossar“.'
       zh: '您需要一个存放术语的文件夹，以及一个带有“Glossary”内容元素的页面。'
       hu: 'Szükség van egy mappára a fogalmaknak és egy oldalra a „Glossary” tartalmi elemmel.'
   - id: install
@@ -158,20 +158,20 @@ blocks:
     type: code
     space: joined
     header:
-      en: 'Add the site set in config/sites/<site>/config.yaml'
-      de: 'Site-Set in config/sites/<site>/config.yaml eintragen'
-      zh: '在 config/sites/<site>/config.yaml 中添加站点集'
-      hu: 'A site set felvétele a config/sites/<site>/config.yaml fájlba'
+      en: 'Add the site set in config.yaml'
+      de: 'Site-Set in config.yaml eintragen'
+      zh: '在 config.yaml 中添加站点集'
+      hu: 'A site set felvétele a config.yaml fájlba'
     language: 'YAML'
     code: "dependencies:\n  - webconsulting/desiderio\n  - webconsulting/desiderio-glossary"
   - id: settings
     type: code
     space: joined
     header:
-      en: 'Name folder and pages in config/sites/<site>/settings.yaml'
-      de: 'Ordner und Seiten in config/sites/<site>/settings.yaml nennen'
-      zh: '在 config/sites/<site>/settings.yaml 中指定文件夹和页面'
-      hu: 'A mappa és az oldalak megadása a config/sites/<site>/settings.yaml fájlban'
+      en: 'Set folder and pages in settings.yaml'
+      de: 'Ordner und Seiten in settings.yaml eintragen'
+      zh: '在 settings.yaml 中指定文件夹和页面'
+      hu: 'A mappa és az oldalak megadása a settings.yaml fájlban'
     language: 'YAML'
     code: "# folder with the terms\ndpn-glossary.storagePidList: '12'\n# page with the content element \"Glossary\"\ndpn-glossary.glossaryPage: 13\n# pages on which terms in the text are explained, 0 for all\ndpn-glossary.parsingPids: '14,15'"
   - id: limits
@@ -225,7 +225,7 @@ blocks:
           hu: '<p>A magyarázatok beillesztéséhez a bővítmény a PHP HTML-elemzőjével olvassa be a kész oldalt. Ez elhagyja az olyan attribútumokat, mint a <code>@click</code>, amelyet egyes JavaScript-könyvtárak használnak. A hosszú alak, az <code>x-on:click</code> megmarad.</p>'
       - title:
           en: 'No form, no visitor data'
-          de: 'Kein Formular, keine Besuchsdaten'
+          de: 'Kein Formular, keine Besucherdaten'
           zh: '没有表单，不收集访客数据'
           hu: 'Nincs űrlap, nincs látogatói adat'
         text:

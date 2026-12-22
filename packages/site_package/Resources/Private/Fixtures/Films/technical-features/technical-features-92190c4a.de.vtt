@@ -2,12 +2,12 @@ WEBVTT - Technical features: overview film (de)
 
 1
 00:00:00.240 --> 00:00:04.871
-Desiderio baut 244 Inhaltselemente
+Desiderio baut 244 Content-Elemente
 aus 67 typisierten Fluid-Komponenten.
 
 2
 00:00:04.871 --> 00:00:10.140
-Hier ist eines davon,
+Hier ein Beispiel –
 vom Schema bis zur Seite.
 
 3
@@ -16,7 +16,7 @@ Jedes Element ist ein Content Block.
 
 4
 00:00:12.604 --> 00:00:15.532
-Eine config.yaml listet seine Felder auf.
+Eine config.yaml definiert seine Felder.
 
 5
 00:00:15.632 --> 00:00:21.225
@@ -29,12 +29,12 @@ Niemand schreibt TCA oder SQL von Hand.
 
 7
 00:00:24.544 --> 00:00:27.704
-Das Template schreibt kein eigenes Markup.
+Das Template enthält kein eigenes Markup.
 
 8
 00:00:27.704 --> 00:00:31.820
 Es kombiniert Komponenten:
-Abschnitt, Karte, Feature-Eintrag.
+Section, Card, Feature-Item.
 
 9
 00:00:31.920 --> 00:00:33.937
@@ -43,12 +43,12 @@ typisierte Argumente.
 
 10
 00:00:33.937 --> 00:00:38.243
-Ein falscher Typ scheitert, sobald
-die Seite auf Ihrem Rechner rendert,
+Ein falscher Typ fällt sofort beim
+Rendern auf Ihrem Rechner auf –
 
 11
 00:00:38.243 --> 00:00:40.049
-nicht erst später in der Produktion.
+nicht erst live in Produktion.
 
 12
 00:00:40.149 --> 00:00:44.805
@@ -58,11 +58,11 @@ Komponenten und ihre Design-Tokens.
 13
 00:00:44.805 --> 00:00:48.482
 Wechseln Sie das Preset
-oder in den Dark Mode,
+oder schalten Sie in den Dark Mode,
 
 14
 00:00:48.482 --> 00:00:50.561
-und jedes Element folgt.
+und jedes Element zieht mit.
 
 15
 00:00:50.661 --> 00:00:52.817

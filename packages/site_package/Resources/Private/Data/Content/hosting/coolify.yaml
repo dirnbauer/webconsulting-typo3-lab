@@ -4,7 +4,7 @@ parent: root
 layout: reading
 title:
   en: 'How we host the TYPO3 Lab with Coolify'
-  de: 'So betreiben wir das TYPO3-Lab mit Coolify'
+  de: 'So betreiben wir das TYPO3 Lab mit Coolify'
   zh: '我们如何用 Coolify 托管 TYPO3 实验室'
   hu: 'Így üzemeltetjük a TYPO3 Labot Coolifyjal'
 nav_title:
@@ -14,7 +14,7 @@ nav_title:
   hu: 'Üzemeltetés Coolifyjal'
 description:
   en: 'See how webconsulting runs PHP and Next.js with Coolify. Follow a TYPO3 update from the GitLab runner to five containers and a blue-green switch.'
-  de: 'So betreibt webconsulting PHP und Next.js mit Coolify. Vier Server, fünf Container im TYPO3-Lab und ein Versionswechsel bei laufendem Betrieb.'
+  de: 'So betreibt webconsulting PHP und Next.js mit Coolify. Vier Server, fünf Container im TYPO3 Lab und ein Versionswechsel bei laufendem Betrieb.'
   zh: '了解 webconsulting 如何用 Coolify 运行 PHP 和 Next.js。通过一次实际发布，看四台服务器和五个容器如何配合完成 TYPO3 蓝绿切换。'
   hu: 'Így fut nálunk a PHP és a Next.js a Coolifyban. Négy szerver, öt konténer és egy éles verzióváltás a TYPO3 Labban.'
 abstract:
@@ -34,7 +34,7 @@ blocks:
       zh: '实验室幕后'
     header:
       en: 'How we host the TYPO3 Lab with Coolify'
-      de: 'So betreiben wir das TYPO3-Lab mit Coolify'
+      de: 'So betreiben wir das TYPO3 Lab mit Coolify'
       zh: '我们如何用 Coolify 托管 TYPO3 实验室'
       hu: 'Így üzemeltetjük a TYPO3 Labot Coolifyjal'
     text:
@@ -139,7 +139,7 @@ blocks:
       zh: '推送到 main 分支会启动两个 GitLab 任务。Kaniko 分别读取两个 Dockerfile，无需 Docker 守护进程就能构建两个镜像。同一次提交通过 GitHub 检查后，GitLab 将发布请求写入 Coolify。主机控制器只按提交 ID 拉取 Web 镜像，Solr 继续运行。'
       hu: 'A main ágra küldött módosítás két GitLab-feladatot indít. A Kaniko külön Dockerfile alapján, Docker-démon nélkül készíti el a két konténerképet. Ha az adott commit átment a GitHub ellenőrzésein, a GitLab rögzíti a kiadási kérést a Coolifyban. A vezérlőnk a commit azonosítója alapján csak a webes képet tölti le. A Solr tovább fut.'
     link_text:
-      en: 'Open the Kaniko diagram'
+      en: 'Open Kaniko diagram'
       de: 'Kaniko-Diagramm öffnen'
       zh: '打开 Kaniko 流程图'
       hu: 'A Kaniko folyamatábrájának megnyitása'
@@ -195,7 +195,7 @@ blocks:
           hu: 'Hol maradnak a módosítások?'
         text:
           en: '<p>MariaDB stores page records and content. Uploaded photos live in a shared fileadmin volume. Both versions see the same article and pictures during a switch.</p>'
-          de: '<p>MariaDB speichert Seiten und Inhaltselemente. Hochgeladene Fotos liegen im gemeinsamen fileadmin-Volume. Beim Wechsel sehen beide Versionen denselben Artikel mit denselben Bildern.</p>'
+          de: '<p>MariaDB speichert Seiten und Content-Elemente. Hochgeladene Fotos liegen im gemeinsamen fileadmin-Volume. Beim Wechsel sehen beide Versionen denselben Artikel mit denselben Bildern.</p>'
           zh: '<p>MariaDB 存储页面和内容元素。上传的照片保存在共享的 fileadmin 数据卷。切换时，新旧版本读取的是同一篇文章和同一组图片。</p>'
           hu: '<p>A MariaDB tárolja az oldalakat és a tartalmi elemeket. A feltöltött fotók a közös fileadmin köteten vannak. Váltáskor mindkét verzió ugyanazt a cikket látja ugyanazokkal a képekkel.</p>'
       -
@@ -259,7 +259,7 @@ blocks:
     type: code
     header:
       en: 2. Add renovate.json at the project root
-      de: 2. Die Datei renovate.json im Projektverzeichnis anlegen
+      de: 2. renovate.json im Projekt-Root anlegen
       zh: 2. 在项目根目录创建 renovate.json
       hu: 2. Hozza létre a renovate.json fájlt a projekt gyökerében
     language: JSON
@@ -284,7 +284,7 @@ blocks:
     type: text
     html:
       en: '<p><strong>In the TYPO3 Lab</strong> we run a separate pipeline. On 17 December the security check stopped our first release attempt. We updated the PHP library Guzzle with Composer and ran the checks again.</p>'
-      de: '<p><strong>Im TYPO3-Lab</strong> läuft eine eigene Pipeline. Am 17. Dezember stoppte der Sicherheitscheck unseren ersten Versuch. Wir aktualisierten die PHP-Bibliothek Guzzle mit Composer und starteten die Prüfungen erneut.</p>'
+      de: '<p><strong>Im TYPO3 Lab</strong> läuft eine eigene Pipeline. Am 17. Dezember stoppte der Sicherheitscheck unseren ersten Versuch. Wir aktualisierten die PHP-Bibliothek Guzzle mit Composer und starteten die Prüfungen erneut.</p>'
       zh: '<p><strong>TYPO3 实验室</strong>使用独立的流水线。12 月 17 日，安全检查拦下了第一次发布。我们用 Composer 更新了 PHP 库 Guzzle，然后重新运行检查。</p>'
       hu: '<p><strong>A TYPO3 Lab</strong> külön folyamatot használ. December 17-én a biztonsági ellenőrzés megállította az első kiadási kísérletet. Composerrel frissítettük a Guzzle PHP-könyvtárat, majd újraindítottuk az ellenőrzéseket.</p>'
   -
@@ -292,7 +292,7 @@ blocks:
     type: section
     anchor: updates
     header:
-      en: 'How we switch versions while the site is live'
+      en: 'Switching versions while the site is live'
       de: 'So wechseln wir die Version im laufenden Betrieb'
       zh: 网站在线时如何切换版本
       hu: 'Így váltunk verziót működés közben'
@@ -339,7 +339,7 @@ blocks:
           hu: '2. Hat oldal ellenőrzése'
         text:
           en: '<p>We check the homepage in four languages, the tools overview and a navigation example. We check the HTML inside the container and the release ID through a private HTTPS preview. Both new chat workers must be running.</p>'
-          de: '<p>Wir testen die Startseite in vier Sprachen, die Werkzeugübersicht und ein Navigationsbeispiel. Im Container prüfen wir das HTML, in der geschützten HTTPS-Vorschau die Versionskennung. Beide neuen Chat-Worker müssen laufen.</p>'
+          de: '<p>Wir testen die Startseite in vier Sprachen, die Tools-Übersicht und ein Navigationsbeispiel. Im Container prüfen wir das HTML, in der geschützten HTTPS-Vorschau die Versionskennung. Beide neuen Chat-Worker müssen laufen.</p>'
           zh: '<p>我们检查四种语言的首页、工具总览和导航示例。在容器内检查 HTML，再通过受保护的 HTTPS 预览验证版本标识。两个新的聊天工作进程也必须正常运行。</p>'
           hu: '<p>Négy nyelven teszteljük a kezdőlapot, majd az eszközök áttekintését és egy navigációs példát. A konténerben a HTML-t, a védett HTTPS-előnézetben a kiadás azonosítóját ellenőrizzük. Mindkét új csevegőfolyamatnak futnia kell.</p>'
       -
@@ -391,7 +391,7 @@ blocks:
     variant: info
     html:
       en: '<p><strong>Backups serve a different purpose.</strong> We keep encrypted copies off site. A read check tells us whether we can open an archive. A restore test goes further by starting TYPO3 with the saved database and files.</p>'
-      de: '<p><strong>Wozu dann noch Backups?</strong> Wir bewahren verschlüsselte Sicherungen außerhalb des Produktionsservers auf. Eine Leseprüfung zeigt, ob sich das Archiv öffnen lässt. Erst ein Wiederherstellungstest zeigt, ob TYPO3 mit der gesicherten Datenbank und den Dateien startet.</p>'
+      de: '<p><strong>Wozu dann noch Backups?</strong> Wir bewahren verschlüsselte Sicherungen außerhalb des Produktionsservers auf. Eine Leseprüfung zeigt, ob sich das Archiv öffnen lässt. Erst ein Restore-Test zeigt, ob TYPO3 mit der gesicherten Datenbank und den Dateien startet.</p>'
       zh: '<p><strong>为什么还需要备份？</strong>我们在生产服务器之外保存加密备份。读取检查只能确认归档可以打开。恢复测试还会验证 TYPO3 能否使用备份的数据库和文件启动。</p>'
       hu: '<p><strong>Miért kell mentés is?</strong> A titkosított másolatokat az éles szerveren kívül tároljuk. Az olvasási próba megmutatja, hogy az archívum megnyitható-e. A visszaállítási próba azt is ellenőrzi, hogy a TYPO3 elindul-e a mentett adatbázissal és fájlokkal.</p>'
   -

@@ -29,7 +29,7 @@ blocks:
     header: *name
     text:
       en: 'Switch themes to compare colours, type and components. Download DESIGN.md for the design rules or TOKENS.md for the exact values behind the theme.'
-      de: 'Wechseln Sie das Theme und vergleichen Sie Farben, Schriften und Komponenten. In DESIGN.md finden Sie die Gestaltungsregeln, in TOKENS.md die genauen Werte.'
+      de: 'Wechseln Sie das Theme und vergleichen Sie Farben, Schriften und Komponenten. In DESIGN.md finden Sie die Designregeln, in TOKENS.md die genauen Werte.'
       hu: 'Váltson témát, és hasonlítsa össze a színeket, a betűtípusokat és a komponenseket. A DESIGN.md a tervezési szabályokat, a TOKENS.md a pontos értékeket tartalmazza.'
       zh: '切换主题，比较配色、字体和组件。下载 DESIGN.md 查看设计规范，或下载 TOKENS.md 获取主题的具体数值。'
     image:
@@ -44,7 +44,7 @@ blocks:
     link2: t3://page?uid=1093
     link2_text:
       en: 'Browse content elements'
-      de: 'Inhaltselemente ansehen'
+      de: 'Content-Elemente ansehen'
       hu: 'Tartalmi elemek böngészése'
       zh: '浏览内容元素'
   - id: handoff
@@ -63,9 +63,9 @@ blocks:
         <p><strong>For development, share tokens.md.</strong> Use <code>--primary</code> for the booking button and <code>--primary-foreground</code> for its label. The file lists the CSS values for both light and dark mode. When you change themes, the names stay the same.</p>
         <p>Try switching from Lagoon to Forest above. Only the preview changes. Both downloads follow your selection and include both modes.</p>
       de: >-
-        <p><strong>Für die Designabstimmung eignet sich design.md.</strong> Sie planen zum Beispiel ein Buchungsformular. Der Leitfaden zeigt, welche Schrift dazu passt, wie rund die Ecken sind und wie sich „Buchen“ von „Abbrechen“ abhebt.</p>
-        <p><strong>Für die Entwicklung geben Sie tokens.md weiter.</strong> Verwenden Sie <code>--primary</code> für die Schaltfläche „Buchen“ und <code>--primary-foreground</code> für die Beschriftung. Die Datei enthält die CSS-Werte für den hellen und dunklen Modus. Die Namen bleiben beim Theme-Wechsel gleich.</p>
-        <p>Wechseln Sie oben von Lagoon zu Forest. Das verändert nur die Vorschau. Beide Downloads enthalten das gewählte Theme in beiden Modi.</p>
+        <p><strong>Für die Designabstimmung eignet sich design.md.</strong> Sie planen zum Beispiel ein Buchungsformular. Der Leitfaden zeigt, welche Schrift dazu passt, wie stark die Ecken abgerundet sind und wie sich „Buchen“ von „Abbrechen“ abhebt.</p>
+        <p><strong>Für die Entwicklung geben Sie tokens.md weiter.</strong> Verwenden Sie <code>--primary</code> für den Button „Buchen“ und <code>--primary-foreground</code> für die Beschriftung. Die Datei enthält die CSS-Werte für Light Mode und Dark Mode. Die Namen bleiben beim Theme-Wechsel gleich.</p>
+        <p>Wechseln Sie oben von Lagoon zu Forest. Das verändert nur die Vorschau. Beide Downloads enthalten das gewählte Theme für beide Modi.</p>
       hu: >-
         <p><strong>A látványterv egyeztetéséhez a design.md fájlt ossza meg.</strong> Ha például foglalási űrlapot tervez, az útmutató megmutatja, milyen betűtípust és sarokkerekítést használjon, és hogyan emelje ki a „Foglalás” gombot a „Mégse” mellett.</p>
         <p><strong>A fejlesztőknek a tokens.md fájlt küldje el.</strong> A „Foglalás” gomb hátterét a <code>--primary</code>, a felirat színét a <code>--primary-foreground</code> adja meg. A fájl a világos és a sötét mód CSS-értékeit is tartalmazza. A változók neve témaváltáskor is ugyanaz marad.</p>

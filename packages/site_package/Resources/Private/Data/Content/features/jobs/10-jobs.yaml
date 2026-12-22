@@ -24,7 +24,7 @@ blocks:
     header: *name
     text:
       en: 'The extension jobapplications manages job postings, contact people and applications in TYPO3. Desiderio supplies the templates for the website. This page shows what editors and visitors can do with it and how to set it up.'
-      de: 'Die Extension jobapplications verwaltet Stellen, Ansprechpersonen und Bewerbungen in TYPO3. Desiderio liefert die Templates für die Website. Diese Seite zeigt, was Redaktion und Besucher damit tun können und wie Sie es einrichten.'
+      de: 'Die Extension jobapplications verwaltet Stellen, Ansprechpersonen und Bewerbungen in TYPO3. Desiderio liefert die Templates für die Website. Diese Seite zeigt die Funktionen für Redaktion und Website – und wie Sie alles einrichten.'
       zh: 'jobapplications 扩展在 TYPO3 中管理职位、联系人和求职申请，Desiderio 提供网站模板。本页介绍编辑人员和访客可以做什么，以及如何进行设置。'
       hu: 'A jobapplications bővítmény állásokat, kapcsolattartókat és jelentkezéseket kezel a TYPO3-ban. A webhely sablonjait a Desiderio adja. Ez az oldal bemutatja, mire használhatják a szerkesztők és a látogatók, és hogyan állítható be.'
   - id: live
@@ -92,7 +92,7 @@ blocks:
     type: text
     html:
       en: '<ul><li>Filter the list by department, career level, working time and location. The filters work without JavaScript.</li><li>See employer, place, working time, level and salary in the list.</li><li>Read tasks, profile and benefits on the page of the job, next to a box with all facts and the contact person.</li><li>Apply with name and email address. Phone, salary expectation, start date and message are optional.</li><li>If an entry is missing or wrong, the form names the field, links to it and keeps the other entries.</li></ul>'
-      de: '<ul><li>Die Liste lässt sich nach Abteilung, Karrierestufe, Arbeitszeit und Standort filtern. Die Filter funktionieren ohne JavaScript.</li><li>Arbeitgeber, Ort, Arbeitszeit, Karrierestufe und Gehalt stehen schon in der Liste.</li><li>Die Seite der Stelle zeigt Aufgaben, Profil und Angebot, daneben alle Eckdaten und die Ansprechperson.</li><li>Für die Bewerbung genügen Name und E-Mail-Adresse. Telefon, Gehaltsvorstellung, Eintrittsdatum und Nachricht sind freiwillig.</li><li>Fehlt eine Angabe oder ist sie falsch, nennt das Formular das Feld, verlinkt es und behält die übrigen Eingaben.</li></ul>'
+      de: '<ul><li>Die Liste lässt sich nach Abteilung, Karrierestufe, Arbeitszeit und Standort filtern. Die Filter funktionieren ohne JavaScript.</li><li>Arbeitgeber, Ort, Arbeitszeit, Karrierestufe und Gehalt stehen schon in der Liste.</li><li>Die Seite der Stelle zeigt Aufgaben, Profil und Angebot, daneben alle Eckdaten und die Ansprechperson.</li><li>Für die Bewerbung genügen Name und E-Mail-Adresse. Telefon, Gehaltsvorstellung, Eintrittsdatum und Nachricht sind optional.</li><li>Fehlt eine Angabe oder ist sie falsch, nennt das Formular das Feld, verlinkt es und behält die übrigen Eingaben.</li></ul>'
       zh: '<ul><li>可按部门、职业级别、工作时间和地点筛选列表，筛选无需 JavaScript。</li><li>列表直接显示雇主、地点、工作时间、级别和薪资。</li><li>职位页面介绍职责、要求和福利，旁边的信息框列出所有要点和联系人。</li><li>申请只需填写姓名和电子邮件地址。电话、期望薪资、入职日期和留言均为选填。</li><li>如果有内容缺失或有误，表单会指出相应字段并提供链接，同时保留其他内容。</li></ul>'
       hu: '<ul><li>A lista részleg, karrierszint, munkaidő és helyszín szerint szűrhető. A szűrők JavaScript nélkül is működnek.</li><li>A munkáltató, a hely, a munkaidő, a karrierszint és a fizetés már a listában látható.</li><li>Az állás oldalán olvashatók a feladatok, az elvárások és a juttatások, mellettük az összes adat és a kapcsolattartó.</li><li>A jelentkezéshez elég a név és az e-mail-cím. A telefonszám, a fizetési igény, a kezdés dátuma és az üzenet nem kötelező.</li><li>Ha egy adat hiányzik vagy hibás, az űrlap megnevezi a mezőt, hivatkozást ad hozzá, és megőrzi a többi adatot.</li></ul>'
   - id: editors
@@ -107,7 +107,7 @@ blocks:
     type: text
     html:
       en: '<ul><li>Each job is a record with tasks, profile, benefits, career level, working time, terms, salary, publication date and end date.</li><li>Locations, contact people and categories are separate records. One location or person can serve many jobs.</li><li>The fields “Employer” and “Employer’s website” come from Desiderio. Fill them in when a website lists jobs of several employers. If they stay empty, the company from the settings of the extension applies.</li><li>A minimum salary alone is shown as “from”, a minimum and a maximum as a range. The Austrian samples state a minimum, most German ones a range.</li><li>Applications appear in a backend module and carry a status. The lab has 15 sample applications in seven statuses.</li></ul>'
-      de: '<ul><li>Jede Stelle ist ein Datensatz mit Aufgaben, Profil, Angebot, Karrierestufe, Arbeitszeit, Vertragsart, Gehalt, Veröffentlichungsdatum und Enddatum.</li><li>Standorte, Ansprechpersonen und Kategorien sind eigene Datensätze. Ein Standort oder eine Person kann zu vielen Stellen gehören.</li><li>Die Felder „Arbeitgeber“ und „Website des Arbeitgebers“ stammen von Desiderio. Füllen Sie sie aus, wenn eine Website Stellen mehrerer Arbeitgeber zeigt. Bleiben sie leer, gilt das Unternehmen aus den Einstellungen der Extension.</li><li>Ein Mindestgehalt allein erscheint als „ab“, Mindest- und Höchstgehalt erscheinen als Spanne. Die österreichischen Beispiele nennen ein Mindestgehalt, die meisten deutschen eine Spanne.</li><li>Bewerbungen erscheinen in einem Backend-Modul und haben einen Status. Im Labor liegen 15 Beispielbewerbungen mit sieben Status.</li></ul>'
+      de: '<ul><li>Jede Stelle ist ein Datensatz mit Aufgaben, Profil, Angebot, Karrierestufe, Arbeitszeit, Vertragsart, Gehalt, Veröffentlichungsdatum und Enddatum.</li><li>Standorte, Ansprechpersonen und Kategorien sind eigene Datensätze. Ein Standort oder eine Person kann zu vielen Stellen gehören.</li><li>Die Felder „Arbeitgeber“ und „Website des Arbeitgebers“ stammen von Desiderio. Füllen Sie sie aus, wenn eine Website Stellen mehrerer Arbeitgeber zeigt. Bleiben sie leer, gilt das Unternehmen aus den Einstellungen der Extension.</li><li>Ein Mindestgehalt allein erscheint als „ab“, Mindest- und Höchstgehalt erscheinen als Spanne. Die österreichischen Beispiele nennen ein Mindestgehalt, die meisten deutschen eine Spanne.</li><li>Bewerbungen erscheinen in einem Backend-Modul und haben einen Status. Im Lab liegen 15 Beispielbewerbungen in sieben Status.</li></ul>'
       zh: '<ul><li>每个职位是一条记录，包含职责、要求、福利、职业级别、工作时间、合同类型、薪资、发布日期和截止日期。</li><li>地点、联系人和分类是独立的记录，同一地点或联系人可用于多个职位。</li><li>“雇主”和“雇主网站”字段由 Desiderio 提供。当网站列出多个雇主的职位时请填写；留空时使用扩展设置中的公司。</li><li>只填写最低薪资时显示为“起”，同时填写最低和最高薪资时显示为范围。奥地利示例标明最低薪资，德国示例大多标明薪资范围。</li><li>求职申请显示在后台模块中并带有状态。本实验室有 15 份示例申请，分属七种状态。</li></ul>'
       hu: '<ul><li>Minden állás egy rekord feladatokkal, elvárásokkal, juttatásokkal, karrierszinttel, munkaidővel, szerződéstípussal, fizetéssel, megjelenési és záró dátummal.</li><li>A helyszínek, a kapcsolattartók és a kategóriák külön rekordok. Egy helyszín vagy személy több álláshoz is tartozhat.</li><li>A „Munkáltató” és „A munkáltató webhelye” mezőt a Desiderio adja hozzá. Akkor töltse ki, ha a webhely több munkáltató állásait mutatja. Ha üresen marad, a bővítmény beállításaiban megadott cég érvényes.</li><li>Ha csak minimális fizetés van megadva, az alsó határ jelenik meg, minimum és maximum esetén a sáv. Az osztrák minták minimális bért, a németek többsége bérsávot ad meg.</li><li>A jelentkezések egy háttérfelületi modulban jelennek meg, és állapotuk van. A laborban 15 mintajelentkezés található hét állapottal.</li></ul>'
   - id: seo
@@ -132,8 +132,8 @@ blocks:
       zh: '如何设置'
       hu: 'Így állíthatja be'
     text:
-      en: 'You need TYPO3 13.4 or 14.3 for the extension and Desiderio for the templates. This lab runs TYPO3 14.3 with jobapplications 5.1.2.'
-      de: 'Die Extension braucht TYPO3 13.4 oder 14.3, die Templates brauchen Desiderio. Dieses Labor läuft mit TYPO3 14.3 und jobapplications 5.1.2.'
+      en: 'You need TYPO3 v13.4 or v14.3 for the extension and Desiderio for the templates. This lab runs TYPO3 v14.3 with jobapplications 5.1.2.'
+      de: 'Die Extension braucht TYPO3 v13.4 oder v14.3, die Templates benötigen Desiderio. Dieses Lab läuft mit TYPO3 v14.3 und jobapplications 5.1.2.'
       zh: '该扩展需要 TYPO3 13.4 或 14.3，模板需要 Desiderio。本实验室使用 TYPO3 14.3 和 jobapplications 5.1.2。'
       hu: 'A bővítményhez TYPO3 13.4 vagy 14.3, a sablonokhoz Desiderio szükséges. Ebben a laborban TYPO3 14.3 és jobapplications 5.1.2 fut.'
   - id: setup-install
@@ -148,10 +148,10 @@ blocks:
   - id: setup-set
     type: code
     header:
-      en: 'Add the site set in config/sites/<site>/config.yaml'
-      de: 'Site-Set in config/sites/<site>/config.yaml eintragen'
-      zh: '在 config/sites/<site>/config.yaml 中添加站点集'
-      hu: 'A site set felvétele a config/sites/<site>/config.yaml fájlba'
+      en: 'Add the site set in config.yaml'
+      de: 'Site-Set in config.yaml eintragen'
+      zh: '在 config.yaml 中添加站点集'
+      hu: 'A site set felvétele a config.yaml fájlba'
     language: 'YAML'
     code: "dependencies:\n  - webconsulting/desiderio-jobs"
   - id: setup-steps
@@ -205,8 +205,8 @@ blocks:
   - id: setup-cleanup
     type: code
     header:
-      en: 'Delete or anonymise old applications, for example once a day'
-      de: 'Alte Bewerbungen löschen oder anonymisieren, zum Beispiel einmal am Tag'
+      en: 'Clean up old applications daily'
+      de: 'Alte Bewerbungen täglich bereinigen'
       zh: '删除或匿名化旧申请，例如每天一次'
       hu: 'Régi jelentkezések törlése vagy anonimizálása, például naponta egyszer'
     language: 'Shell'
@@ -227,7 +227,7 @@ blocks:
           hu: 'Nincs fájlfeltöltés'
         text:
           en: '<p>Desiderio’s form has no upload field. The extension saves uploaded files in <code>fileadmin/applications</code>, and the web server delivers files from <code>fileadmin</code>. Before you add an upload field, close that folder to the web. If you need a CV, ask for it by email.</p>'
-          de: '<p>Das Formular von Desiderio hat kein Upload-Feld. Die Extension speichert hochgeladene Dateien in <code>fileadmin/applications</code>, und der Webserver liefert Dateien aus <code>fileadmin</code> aus. Sperren Sie diesen Ordner, bevor Sie ein Upload-Feld ergänzen. Brauchen Sie einen Lebenslauf, bitten Sie per E-Mail darum.</p>'
+          de: '<p>Das Formular von Desiderio hat kein Upload-Feld. Die Extension speichert hochgeladene Dateien in <code>fileadmin/applications</code>, und der Webserver liefert Dateien aus <code>fileadmin</code> aus. Sperren Sie diesen Ordner für den Webzugriff, bevor Sie ein Upload-Feld ergänzen. Brauchen Sie einen Lebenslauf, bitten Sie per E-Mail darum.</p>'
           zh: '<p>Desiderio 的表单没有上传字段。该扩展将上传的文件保存在 <code>fileadmin/applications</code> 中，而 Web 服务器会直接提供 <code>fileadmin</code> 中的文件。添加上传字段之前，请先禁止通过 Web 访问该文件夹。如需简历，请通过电子邮件索取。</p>'
           hu: '<p>A Desiderio űrlapján nincs feltöltési mező. A bővítmény a feltöltött fájlokat a <code>fileadmin/applications</code> mappába menti, a <code>fileadmin</code> fájljait pedig a webszerver kiszolgálja. Mielőtt feltöltési mezőt ad hozzá, zárja le ezt a mappát a web felől. Ha önéletrajzra van szüksége, kérje e-mailben.</p>'
       - title:
@@ -247,7 +247,7 @@ blocks:
           hu: 'Az üzenet hossza'
         text:
           en: '<p>The extension counts the length of the message in bytes. An umlaut counts as two, most Chinese characters as three. Set the limit in the form plugin higher if your visitors write in such languages.</p>'
-          de: '<p>Die Extension misst die Länge der Nachricht in Bytes. Ein Umlaut zählt doppelt, die meisten chinesischen Zeichen zählen dreifach. Setzen Sie die Grenze im Formular-Plugin entsprechend höher.</p>'
+          de: '<p>Die Extension misst die Länge der Nachricht in Bytes. Ein Umlaut zählt doppelt, die meisten chinesischen Zeichen zählen dreifach. Setzen Sie das Zeichenlimit im Formular-Plugin entsprechend höher.</p>'
           zh: '<p>该扩展按字节计算留言长度：变音字母计为两个字节，大多数汉字计为三个字节。如果访客使用这些语言，请在表单插件中调高上限。</p>'
           hu: '<p>A bővítmény bájtokban méri az üzenet hosszát. Egy ékezetes betű kettőnek, a legtöbb kínai írásjel háromnak számít. Ennek megfelelően állítson be magasabb határt az űrlapmodulban.</p>'
       - title:

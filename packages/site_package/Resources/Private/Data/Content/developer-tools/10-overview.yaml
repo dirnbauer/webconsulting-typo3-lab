@@ -23,7 +23,7 @@ description:
   hu: A TYPO3 szerkesztőtől az ellenőrzött pull requestig. Ismerje meg az OpenIDEA, a T3 Code, a Devinnel működő szoftvergyárak és a helyi modellek szerepét.
 abstract:
   en: The tools we use around this TYPO3 lab, what they are and how they connect to a TYPO3 project.
-  de: Die Werkzeuge, die wir rund um dieses TYPO3-Labor verwenden, was sie sind und wie sie sich mit einem TYPO3-Projekt verbinden.
+  de: Die Tools rund um dieses TYPO3 Lab – was sie können und wie sie mit einem TYPO3-Projekt zusammenspielen.
   zh: 我们在这个 TYPO3 实验室周围使用的工具：它们是什么，以及如何与 TYPO3 项目连接。
   hu: 'Az eszközök, amelyeket e TYPO3-labor körül használunk: mik ezek, és hogyan kapcsolódnak egy TYPO3-projekthez.'
 blocks:
@@ -49,7 +49,7 @@ blocks:
     anchor: tools
     header:
       en: The tools
-      de: Die Werkzeuge
+      de: Die Tools
       zh: 工具
       hu: Az eszközök
   - id: tools
@@ -65,7 +65,7 @@ blocks:
           hu: OpenIDEA a t3-ideával
         text:
           en: <p>An open-source desktop IDE with a Rust core, and Patrick Gaumond’s plugin that adds TypoScript, Fluid, XLIFF labels and TCA support to it.</p>
-          de: <p>Eine quelloffene Desktop-IDE mit Rust-Kern und das Plugin von Patrick Gaumond, das ihr TypoScript, Fluid, XLIFF-Labels und TCA beibringt.</p>
+          de: <p>Eine Open-Source-Desktop-IDE mit Rust-Kern und Patrick Gaumonds Plugin für TypoScript, Fluid, XLIFF-Labels und TCA.</p>
           zh: <p>一款以 Rust 为核心的开源桌面 IDE，以及 Patrick Gaumond 为其编写的插件，为它加入 TypoScript、Fluid、XLIFF 标签和 TCA 支持。</p>
           hu: <p>Nyílt forráskódú asztali IDE Rust maggal, és Patrick Gaumond bővítménye, amely TypoScript-, Fluid-, XLIFF-címke- és TCA-támogatást ad hozzá.</p>
       - icon: bot
@@ -97,7 +97,7 @@ blocks:
           hu: Helyi modellek
         text:
           en: "<p>Compare Mistral 5 Flash and Nano with Qwen 4 35B, Inkling Small and DeepSeek V4.1 Flash 1214. Check benchmark scores, API costs and hardware requirements.</p>"
-          de: "<p>Vergleichen Sie Mistral 5 Flash und Nano mit Qwen 4 35B, Inkling Small und DeepSeek V4.1 Flash 1214. Prüfen Sie Testergebnisse, API-Kosten und Hardwarebedarf.</p>"
+          de: "<p>Vergleichen Sie Mistral 5 Flash und Nano mit Qwen 4 35B, Inkling Small und DeepSeek V4.1 Flash 1214. Prüfen Sie Benchmarks, API-Kosten und Hardwarebedarf.</p>"
           zh: "<p>将 Mistral 5 Flash 和 Nano 与 Qwen 4 35B、Inkling Small 和 DeepSeek V4.1 Flash 1214 进行比较，查看基准测试成绩、API 成本和硬件要求。</p>"
           hu: "<p>Hasonlítsa össze a Mistral 5 Flash és Nano eredményeit a Qwen 4 35B, az Inkling Small és a DeepSeek V4.1 Flash 1214 modellével. Ellenőrizze az API-költségeket és a gépigényt.</p>"
   - id: lab-intro
@@ -105,12 +105,12 @@ blocks:
     anchor: in-this-lab
     header:
       en: What in this lab matters to a developer
-      de: Was in diesem Labor für Entwickler wichtig ist
+      de: Was in diesem Lab für Entwickler wichtig ist
       zh: 本实验室中与开发者相关的部分
       hu: Mi fontos ebben a laborban egy fejlesztőnek
     text:
       en: Extensions and packages installed in this lab as of 5 December 2026. These are the pieces you touch with the tools below.
-      de: Extensions und Pakete dieses Labors mit Stand 5. Dezember 2026. Mit diesen Bausteinen arbeiten die Werkzeuge dieses Bereichs.
+      de: Extensions und Pakete dieses Labs (Stand 5. Dezember 2026). Mit diesen Bausteinen arbeiten die Tools in diesem Bereich.
       zh: 本实验室截至 2026 年 12 月 5 日安装的扩展和软件包。使用本栏目工具开发时会直接接触它们。
       hu: A laborban 2026. december 5-én telepített bővítmények és csomagok. Ezekkel dolgozik együtt az alábbi eszközökkel.
   - id: lab-table
@@ -125,13 +125,13 @@ blocks:
         zh: 在这里的作用
         hu: Mit csinál itt
       - en: Where the tools meet it
-        de: Wo die Werkzeuge darauf treffen
+        de: Wo die Tools ansetzen
         zh: 与工具的关联
         hu: Hol találkoznak vele az eszközök
     rows:
       - - typo3/cms-core 14.3.12
         - en: The TYPO3 core the lab runs on, in DDEV.
-          de: Der TYPO3-Core, auf dem das Labor in DDEV läuft.
+          de: Der TYPO3-Core, auf dem das Lab in DDEV läuft.
           zh: 实验室在 DDEV 中运行所用的 TYPO3 核心。
           hu: A TYPO3-mag, amelyen a labor DDEV-ben fut.
         - en: t3-idea checks code against the TYPO3 version each extension declares.
@@ -140,7 +140,7 @@ blocks:
           hu: A t3-idea a kódot az egyes bővítmények által megadott TYPO3-verzióhoz méri.
       - - webconsulting/desiderio 4.39.0
         - en: 244 content elements built with Content Blocks, Fluid 5 components and themes.
-          de: 244 Inhaltselemente aus Content Blocks, Fluid-5-Komponenten und Themes.
+          de: 244 Content-Elemente aus Content Blocks, Fluid-5-Komponenten und Themes.
           zh: 用 Content Blocks 构建的 244 个内容元素、Fluid 5 组件和主题。
           hu: 244 Content Blocks-alapú tartalmi elem, Fluid 5 komponensek és témák.
         - en: Fluid templates, partials and XLIFF labels that t3-idea indexes.
@@ -149,7 +149,7 @@ blocks:
           hu: Fluid-sablonok, partialok és XLIFF-címkék, amelyeket a t3-idea indexel.
       - - netresearch/nr-llm 0.55.2
         - en: Named LLM configurations for every AI extension of the lab.
-          de: Benannte LLM-Konfigurationen für alle KI-Extensions des Labors.
+          de: Benannte LLM-Konfigurationen für alle KI-Extensions des Labs.
           zh: 为实验室中所有 AI 扩展提供命名的 LLM 配置。
           hu: Elnevezett LLM-konfigurációk a labor minden AI-bővítményéhez.
         - en: Its Ollama adapter and its adapter for OpenAI-compatible endpoints can use a local model.
@@ -176,7 +176,7 @@ blocks:
           hu: A T3 Code kódoló ágense az OpenIDEA saját MCP-szervere mellett ezt is használhatja.
       - - webconsulting/site-package 14.3.6
         - en: The lab’s seeders, content payloads and translation memories.
-          de: Die Seeder, Content-Payloads und Übersetzungsspeicher des Labors.
+          de: Die Seeder, Content-Payloads und Übersetzungsspeicher des Labs.
           zh: 实验室的 seeder、内容 payload 和翻译记忆库。
           hu: A labor seederei, tartalmi payloadjai és fordítási memóriái.
         - en: These pages come from it; agents change content there, not in the backend.
@@ -204,7 +204,7 @@ blocks:
         url: https://github.com/lufox-digital/t3x-nr-llm
       - title:
           en: Installed versions in this lab’s composer.lock
-          de: Installierte Versionen in der composer.lock dieses Labors
+          de: Installierte Versionen in der composer.lock dieses Labs
           zh: 本实验室的 composer.lock 中记录的已安装版本
           hu: A labor composer.lock fájljában rögzített telepített verziók
         url: ''

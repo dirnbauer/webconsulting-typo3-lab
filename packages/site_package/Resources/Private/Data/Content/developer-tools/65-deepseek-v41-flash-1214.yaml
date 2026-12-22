@@ -81,21 +81,21 @@ blocks:
   type: section
   anchor: run
   header:
-    en: Try DeepSeek V4.1 Flash 1214 on a TYPO3 task
-    de: DeepSeek V4.1 Flash 1214 an einer TYPO3-Aufgabe testen
+    en: Try Flash 1214 on a TYPO3 task
+    de: Flash 1214 an einer TYPO3-Aufgabe testen
     zh: 用 TYPO3 任务测试 DeepSeek V4.1 Flash 1214
     hu: A DeepSeek V4.1 Flash 1214 kipróbálása egy TYPO3-feladaton
   text:
     en: On 15 December 2026 the API name deepseek-flash points to 1214. DeepSeek can update this alias. For a reproducible local test, record the exact checkpoint, runtime and settings.
-    de: Am 15. Dezember 2026 verweist der API-Name deepseek-flash auf 1214. DeepSeek kann diese Zuordnung ändern. Für einen reproduzierbaren lokalen Test halten Sie den genauen Checkpoint, Laufzeitumgebung und Einstellungen fest.
+    de: Am 15. Dezember 2026 verweist der API-Name deepseek-flash auf 1214. DeepSeek kann diese Zuordnung ändern. Für einen reproduzierbaren lokalen Test halten Sie den genauen Checkpoint, die Runtime und die Einstellungen fest.
     zh: 截至 2026 年 12 月 15 日，API 名称 deepseek-flash 指向 1214。DeepSeek 可以调整此映射。要复现本地测试，请记录确切的权重版本、运行环境和设置。
     hu: 2026. december 15-én a deepseek-flash API-név az 1214-es verzióra mutat. A DeepSeek ezt megváltoztathatja. A megismételhető helyi teszthez jegyezze fel a súlyok verzióját, a futtatókörnyezetet és a beállításokat.
 - id: api
   type: code
   language: Bash
   header:
-    en: First request with a key in DEEPSEEK_API_KEY
-    de: Erste Anfrage mit dem Schlüssel in DEEPSEEK_API_KEY
+    en: First request using DEEPSEEK_API_KEY
+    de: Erste Anfrage mit DEEPSEEK_API_KEY
     zh: 使用 DEEPSEEK_API_KEY 环境变量中的密钥发送首次请求
     hu: Első kérés a DEEPSEEK_API_KEY változóban tárolt kulccsal
   code: |
@@ -137,7 +137,7 @@ blocks:
     zh: 笔记本电脑能运行 1214 吗？
     hu: Elfut az 1214-es verzió a laptopomon?
   html:
-    en: <p><strong>With 32 GB, start with Qwen 4 35B.</strong> Unsloth’s smallest 1-bit build of Flash 1214 needs about 64 GB of combined RAM and graphics memory, or unified memory, plus 233 GB on an SSD.</p><p>For the 4-bit UD-Q4_K_XL build, Unsloth lists a <strong>506.9 GB download</strong> and about <strong>128 GB of memory</strong> with offloading. Unsloth Desktop or a compatible llama.cpp build can read the Engram lookup table from the SSD as needed. Allow extra space for context and test the speed on your own workload.</p>
+    en: <p><strong>With 32 GB, start with Qwen 4 35B.</strong> Unsloth’s smallest 1-bit build of Flash 1214 needs about 64 GB of combined RAM and graphics memory, or unified memory. It also needs 233 GB of SSD space.</p><p>For the 4-bit UD-Q4_K_XL build, Unsloth lists a <strong>506.9 GB download</strong> and about <strong>128 GB of memory</strong> with offloading. Unsloth Desktop or a compatible llama.cpp build can read the Engram lookup table from the SSD as needed. Allow extra space for context and test the speed on your own workload.</p>
     de: <p><strong>Mit 32 GB empfehlen wir Qwen 4 35B.</strong> Für die kleinste 1-Bit-Variante von Flash 1214 nennt Unsloth rund 64 GB Arbeits- und Grafikspeicher zusammen oder ebenso viel gemeinsamen Speicher. Hinzu kommen 233 GB auf einer SSD.</p><p>Für die 4-Bit-Variante UD-Q4_K_XL gibt Unsloth <strong>506,9 GB Downloadgröße</strong> und mit Auslagerung rund <strong>128 GB Speicherbedarf</strong> an. Unsloth Desktop oder ein kompatibler llama.cpp-Build lesen die Engram-Tabelle bei Bedarf von der SSD. Planen Sie Reserven für den Kontext ein und testen Sie die Geschwindigkeit an einer typischen Aufgabe.</p>
     zh: <p><strong>如果只有 32 GB 内存，建议先试 Qwen 4 35B。</strong>据 Unsloth 估算，最小的 1 位 Flash 1214 版本需要约 64 GB 内存和显存（合计）或同等容量的统一内存，另需 233 GB SSD 空间。</p><p>4 位 UD-Q4_K_XL 版本的<strong>下载大小为 506.9 GB</strong>，启用卸载后约需 <strong>128 GB 内存和显存</strong>。Unsloth Desktop 或兼容的 llama.cpp 版本可以按需从 SSD 读取 Engram 查找表。请为上下文预留空间，并用实际任务测试速度。</p>
     hu: <p><strong>32 GB memóriával a Qwen 4 35B modellt ajánljuk.</strong> Az Unsloth szerint a Flash 1214 legkisebb, 1 bites változatához összesen körülbelül 64 GB RAM és videomemória vagy ugyanennyi egyesített memória szükséges. Az SSD-n további 233 GB hely kell.</p><p>A 4 bites UD-Q4_K_XL esetében a <strong>letöltés 506,9 GB</strong>, a memóriaigény tehermentesítéssel körülbelül <strong>128 GB</strong>. Az Unsloth Desktop vagy egy kompatibilis llama.cpp-verzió szükség szerint az SSD-ről olvassa be az Engram táblázatot. Hagyjon helyet a kontextusnak, és mérje meg egy jellemző feladat futási idejét.</p>

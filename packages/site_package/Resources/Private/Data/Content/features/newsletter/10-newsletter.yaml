@@ -3,8 +3,8 @@ parent: root
 slug: /features/newsletter
 uid: 12160
 title: &name
-  en: 'From pages and news to a newsletter, in seven steps'
-  de: 'Aus Seiten und News wird ein Newsletter, in sieben Schritten'
+  en: 'From pages to a newsletter in 7 steps'
+  de: 'Von Seiten zum Newsletter in 7 Schritten'
   zh: '七步将页面和新闻变成通讯'
   hu: 'Oldalakból és hírekből hírlevél, hét lépésben'
 nav_title:
@@ -65,7 +65,7 @@ blocks:
       - title: {en: 'Choose the content', de: 'Inhalte auswählen', zh: '选择内容', hu: 'Tartalom kiválasztása'}
         text:
           en: '<p>Pick single pages and news, or a whole section and a news folder with an age limit, for example “newer than 30 days”. Presets repeat a choice with one click.</p>'
-          de: '<p>Einzelne Seiten und News auswählen oder einen ganzen Bereich und einen News-Ordner mit Altersgrenze, etwa „neuer als 30 Tage“. Vorlagen wiederholen eine Auswahl mit einem Klick.</p>'
+          de: '<p>Einzelne Seiten und News auswählen oder einen ganzen Bereich und einen News-Ordner mit Altersgrenze, etwa „neuer als 30 Tage“. Presets wiederholen eine Auswahl mit einem Klick.</p>'
           zh: '<p>选择单个页面和新闻，或选择整个栏目和新闻文件夹并设定时间范围，例如“最近 30 天”。预设可一键重复使用同一选择。</p>'
           hu: '<p>Válasszon egyes oldalakat és híreket, vagy egy teljes részt és hírmappát időhatárral, például „30 napnál újabb”. Az előre beállított forrásokkal egy kattintással megismételhető a választás.</p>'
       - title: {en: 'Edit the texts', de: 'Texte bearbeiten', zh: '编辑文本', hu: 'Szövegek szerkesztése'}
@@ -83,7 +83,7 @@ blocks:
       - title: {en: 'Choose the theme', de: 'Theme wählen', zh: '选择主题', hu: 'Téma kiválasztása'}
         text:
           en: '<p>The mail uses the theme of the site. An issue can take any of the 15 theme presets of Desiderio. The preview shows light, dark and a narrow screen.</p>'
-          de: '<p>Die Mail verwendet das Theme der Website. Eine Ausgabe kann jedes der 15 Theme-Presets von Desiderio verwenden. Die Vorschau zeigt hell, dunkel und einen schmalen Bildschirm.</p>'
+          de: '<p>Die Mail verwendet das Theme der Website. Eine Ausgabe kann jedes der 15 Theme-Presets von Desiderio verwenden. Die Vorschau zeigt Light Mode, Dark Mode und die Mobilansicht.</p>'
           zh: '<p>邮件沿用网站主题，每一期也可选用 Desiderio 的 15 个主题预设之一。预览可显示浅色、深色和窄屏效果。</p>'
           hu: '<p>A levél a webhely témáját használja. Egy szám a Desiderio 15 témabeállításának bármelyikét megkaphatja. Az előnézet világos, sötét és keskeny képernyőn is megmutatja.</p>'
       - title: {en: 'Let the checks run', de: 'Prüfen lassen', zh: '运行检查', hu: 'Ellenőrzés futtatása'}
@@ -108,7 +108,7 @@ blocks:
       hu: 'Amit a szerkesztők látnak'
     text:
       en: 'The backend of this lab needs a login. The pictures show the newsletter module in the dry run, with its English interface. Further down you see the finished mail.'
-      de: 'Das Backend dieses Labors braucht einen Login. Die Bilder zeigen das Newsletter-Modul im Probelauf, mit englischer Oberfläche. Weiter unten sehen Sie die fertige Mail.'
+      de: 'Das Backend dieses Labs erfordert einen Login. Die Screenshots zeigen das Newsletter-Modul im Probelauf mit englischer Oberfläche. Weiter unten sehen Sie die fertige E-Mail.'
       zh: '本实验站的后台需要登录。图片展示试运行中的通讯模块（英文界面），再往下可以看到完成的邮件。'
       hu: 'A labor háttérfelületéhez bejelentkezés kell. A képek a hírlevélmodult mutatják próbaüzemben, angol felülettel. Lejjebb a kész levél látható.'
   - id: backend-cards
@@ -130,10 +130,10 @@ blocks:
           zh: '<p>各网站的发件人、公司信息、订阅、主题和标准文本。模块会指出还缺少什么。</p>'
           hu: '<p>Az egyes webhelyek feladója, cégadatai, feliratkozása, témája és alapszövegei. A modul megnevezi, mi hiányzik még.</p>'
       - icon: mail
-        title: {en: 'Client tests', de: 'Mailprogramm-Tests', zh: '邮件客户端测试', hu: 'Levelezőprogram-tesztek'}
+        title: {en: 'Client tests', de: 'E-Mail-Client-Tests', zh: '邮件客户端测试', hu: 'Levelezőprogram-tesztek'}
         text:
           en: '<p>Built-in checks of the mail, and the way to a testing service that shows it in real mail programs.</p>'
-          de: '<p>Eingebaute Prüfungen der Mail und der Weg zu einem Testdienst, der sie in echten Mailprogrammen zeigt.</p>'
+          de: '<p>Integrierte Prüfungen für die E-Mail – plus Übergabe an einen Testdienst für echte E-Mail-Clients.</p>'
           zh: '<p>内置的邮件检查，以及通往测试服务的入口，可查看邮件在真实客户端中的显示效果。</p>'
           hu: '<p>A levél beépített ellenőrzései és az út egy tesztszolgáltatáshoz, amely valódi levelezőprogramokban mutatja meg.</p>'
   - id: backend-gallery
@@ -164,7 +164,7 @@ blocks:
           hu: 'A modul a tartalom területén van, és három oldala van.'
         alt:
           en: 'TYPO3 backend with the menu on the left and the module Newsletter open. Three cards lead to Issues, Master data and Client tests.'
-          de: 'TYPO3-Backend mit dem Menü links und dem geöffneten Modul Newsletter. Drei Karten führen zu Ausgaben, Stammdaten und Mailprogramm-Tests.'
+          de: 'TYPO3-Backend mit dem Menü links und dem geöffneten Modul Newsletter. Drei Cards führen zu Ausgaben, Stammdaten und E-Mail-Client-Tests.'
           zh: 'TYPO3 后台，左侧为菜单，已打开新闻通讯模块。三张卡片分别通往期刊列表、主数据和邮件客户端测试。'
           hu: 'TYPO3-háttérfelület, balra a menü, megnyitva a Hírlevél modul. Három kártya vezet a számokhoz, a törzsadatokhoz és a levelezőprogram-tesztekhez.'
       - file: newsletter/backend-issues.webp
@@ -271,7 +271,7 @@ blocks:
           hu: '5. lépés: a levél előnézete'
         text:
           en: 'Switch between desktop and phone widths and check the mail in light and dark mode.'
-          de: 'Wechseln Sie zwischen Desktop- und Handybreite und prüfen Sie die Mail im hellen und dunklen Modus.'
+          de: 'Wechseln Sie zwischen Desktop- und Mobilansicht und prüfen Sie die E-Mail im Light und Dark Mode.'
           zh: '切换桌面和手机宽度，检查邮件在浅色和深色模式下的显示效果。'
           hu: 'Váltson az asztali és a mobilnézet között, és nézze meg a levelet világos és sötét módban.'
         alt:
@@ -330,17 +330,17 @@ blocks:
       - file: newsletter/backend-client-tests.webp
         title:
           en: 'Client tests'
-          de: 'Mailprogramm-Tests'
+          de: 'E-Mail-Client-Tests'
           zh: '邮件客户端测试'
           hu: 'Levelezőprogram-tesztek'
         text:
           en: 'Eight built-in checks, then the way to a testing service.'
-          de: 'Acht eingebaute Prüfungen, danach der Weg zu einem Testdienst.'
+          de: 'Acht integrierte Prüfungen, danach die Übergabe an einen Testdienst.'
           zh: '八项内置检查，然后可转到测试服务。'
           hu: 'Nyolc beépített ellenőrzés, utána az út egy tesztszolgáltatáshoz.'
         alt:
           en: 'Client tests with the choice of an issue and the result: all eight built-in checks found nothing.'
-          de: 'Mailprogramm-Tests mit der Auswahl einer Ausgabe und dem Ergebnis: Alle acht eingebauten Prüfungen haben nichts gefunden.'
+          de: 'E-Mail-Client-Tests mit der Auswahl einer Ausgabe und dem Ergebnis: Alle acht integrierten Prüfungen haben keine Probleme gefunden.'
           zh: '邮件客户端测试，可选择某一期并显示结果：八项内置检查均未发现问题。'
           hu: 'Levelezőprogram-tesztek egy szám kiválasztásával és az eredménnyel: mind a nyolc beépített ellenőrzés hibátlan.'
   - id: setup
@@ -352,8 +352,8 @@ blocks:
       zh: '如何设置'
       hu: 'Így állíthatja be'
     text:
-      en: 'You need TYPO3 14.3 and, for real mailings, an account with Brevo. The extension is under development and not released yet.'
-      de: 'Sie brauchen TYPO3 14.3 und für den echten Versand ein Konto bei Brevo. Die Extension ist in Entwicklung und noch nicht veröffentlicht.'
+      en: 'You need TYPO3 v14.3 and, for real mailings, an account with Brevo. The extension is under development and not released yet.'
+      de: 'Sie brauchen TYPO3 v14.3 und für den echten Versand ein Konto bei Brevo. Die Extension befindet sich in Entwicklung und ist noch nicht veröffentlicht.'
       zh: '您需要 TYPO3 14.3；如需真实发送，还需要 Brevo 账户。该扩展正在开发中，尚未发布。'
       hu: 'TYPO3 14.3 szükséges, a valódi küldéshez pedig egy Brevo-fiók. A bővítmény fejlesztés alatt áll, még nem jelent meg.'
   - id: setup-install
@@ -401,12 +401,12 @@ blocks:
           hu: '<p>A „Törzsadatok” modul tartalmazza a feladót, a lábléc cégadatait, az impresszumot és az adatvédelmi oldalt, az alapszövegeket és a témát. Minden webhelynek saját adatai vannak.</p>'
       - title:
           en: 'Store the Brevo key'
-          de: 'Brevo-Schlüssel ablegen'
+          de: 'Brevo-API-Key hinterlegen'
           zh: '保存 Brevo 密钥'
           hu: 'Tárolja a Brevo-kulcsot'
         text:
           en: '<p>The key goes into nr-vault or an environment variable, never into Git. Without a key the extension stays in the dry run.</p>'
-          de: '<p>Der Schlüssel gehört in nr-vault oder in eine Umgebungsvariable, nie in Git. Ohne Schlüssel bleibt die Extension im Probelauf.</p>'
+          de: '<p>Der API-Key gehört in nr-vault oder in eine Umgebungsvariable, nie in Git. Ohne API-Key bleibt die Extension im Probelauf.</p>'
           zh: '<p>密钥保存在 nr-vault 或环境变量中，绝不写入 Git。没有密钥时，扩展保持试运行模式。</p>'
           hu: '<p>A kulcs az nr-vaultba vagy környezeti változóba kerül, soha nem a Gitbe. Kulcs nélkül a bővítmény próbaüzemben marad.</p>'
       - title:
@@ -423,7 +423,7 @@ blocks:
     type: code
     header:
       en: 'Offer a source as a preset, in TypoScript'
-      de: 'Eine Quelle als Vorlage anbieten, in TypoScript'
+      de: 'Quelle als Preset in TypoScript anlegen'
       zh: '在 TypoScript 中将来源设为预设'
       hu: 'Egy forrás előre beállítása TypoScriptben'
     language: 'TypoScript'
@@ -458,23 +458,23 @@ blocks:
     # The heading and the text above this form are the consent text that the record keeps.
     type: signup
     eyebrow:
-      en: 'Form 1: TYPO3 Form Framework'
-      de: 'Formular 1: TYPO3 Form Framework'
+      en: '1. Form Framework'
+      de: '1. Form Framework'
       zh: '表单 1：TYPO3 表单框架'
       hu: '1. űrlap: TYPO3 Form Framework'
     header:
       en: 'Subscribe to the lab letter'
-      de: 'Laborbrief abonnieren'
+      de: 'Lab-Newsletter abonnieren'
       zh: '订阅实验室通讯'
       hu: 'Iratkozzon fel a laborlevélre'
     text:
       en: 'New features and articles of this lab by email. You can unsubscribe at any time through the link in every mail.'
-      de: 'Neue Funktionen und Artikel dieses Labors per E-Mail. Sie können sich jederzeit über den Link in jeder Mail abmelden.'
+      de: 'Neue Funktionen und Artikel dieses Labs per E-Mail. Sie können sich jederzeit über den Link in jeder E-Mail abmelden.'
       zh: '通过电子邮件接收本实验室的新功能和文章。您可以随时通过每封邮件中的链接退订。'
       hu: 'A labor új funkciói és cikkei e-mailben. Bármikor leiratkozhat a minden levélben megtalálható hivatkozással.'
     privacy:
       en: 'Use an invented address such as name@example.org. The demo deletes it at its next clean-up.'
-      de: 'Verwenden Sie eine erfundene Adresse wie name@example.org. Die Demo löscht sie beim nächsten Aufräumen.'
+      de: 'Verwenden Sie eine erfundene Adresse wie name@example.org. Die Demo löscht sie beim nächsten Bereinigungslauf.'
       zh: '请使用虚构的地址，例如 name@example.org。演示会在下次清理时删除该地址。'
       hu: 'Adjon meg kitalált címet, például: name@example.org. A bemutató a következő takarításkor törli.'
     items:
@@ -508,7 +508,7 @@ blocks:
           hu: '2. űrlap: Powermail'
         text:
           en: '<p>Any Powermail form can take a sign-up along. The editor names the email field and the consent box in the plugin.</p>'
-          de: '<p>Jedes Powermail-Formular kann eine Anmeldung mitnehmen. Die Redaktion nennt im Plugin das E-Mail-Feld und das Feld mit der Einwilligung.</p>'
+          de: '<p>Jedes Powermail-Formular kann eine Anmeldung mitführen. Die Redaktion wählt im Plugin das E-Mail-Feld und das Einwilligungsfeld aus.</p>'
           zh: '<p>任何 Powermail 表单都可以附带订阅功能。编辑在插件中指定邮箱字段和同意复选框。</p>'
           hu: '<p>Bármelyik Powermail-űrlap fogadhat feliratkozást. A szerkesztő a modulban adja meg az e-mail-mezőt és a hozzájárulás jelölőnégyzetét.</p>'
       - icon: badge-check
@@ -562,7 +562,7 @@ blocks:
       hu: 'Egy szám 15 témában'
     text:
       en: 'The sample issue “Lab letter, January 2027” with its light version on the left and its dark version on the right. The mail program of the reader decides which one is shown.'
-      de: 'Die Beispielausgabe „Lab letter, January 2027“, links hell und rechts dunkel. Welche Fassung erscheint, entscheidet das Mailprogramm der Person, die sie liest.'
+      de: 'Die Beispielausgabe „Lab letter, January 2027“, links hell und rechts dunkel. Welche Darstellung erscheint, entscheidet der jeweilige E-Mail-Client.'
       zh: '示例期刊“Lab letter, January 2027”，左侧为浅色版，右侧为深色版。显示哪一种由读者的邮件程序决定。'
       hu: 'A „Lab letter, January 2027” mintaszám, balra világos, jobbra sötét változatban. Az olvasó levelezőprogramja dönti el, melyik jelenik meg.'
     items:
@@ -570,7 +570,7 @@ blocks:
         title: 'Default neutral'
         text: {en: 'Accent colour: black', de: 'Akzentfarbe: Schwarz', zh: '强调色：黑色', hu: 'Kiemelőszín: fekete'}
         alt:
-          en: 'The sample newsletter in the theme Default neutral, light on the left and dark on the right, each with a title, an introduction and two entries. Accent colour: black.'
+          en: 'Sample newsletter in theme Default neutral, light on the left and dark on the right, with title, intro and two entries. Accent colour: black.'
           de: 'Der Beispiel-Newsletter im Theme Default neutral, links hell und rechts dunkel, jeweils mit Titel, Einleitung und zwei Einträgen. Akzentfarbe: Schwarz.'
           zh: '主题 Default neutral 的示例通讯，左侧浅色，右侧深色，均含标题、导语和两个条目。强调色：黑色。'
           hu: 'A minta hírlevél Default neutral témában, balra világos, jobbra sötét változatban, mindkettőben cím, bevezető és két tétel. Kiemelőszín: fekete.'
@@ -578,31 +578,31 @@ blocks:
         title: 'Olive product system'
         text: {en: 'Accent colour: teal', de: 'Akzentfarbe: Petrol', zh: '强调色：蓝绿色', hu: 'Kiemelőszín: kékeszöld'}
         alt:
-          en: 'The sample newsletter in the theme Olive product system, light on the left and dark on the right, each with a title, an introduction and two entries. Accent colour: teal.'
+          en: 'Sample newsletter in theme Olive product system, light on the left and dark on the right, with title, intro and two entries. Accent colour: teal.'
           de: 'Der Beispiel-Newsletter im Theme Olive product system, links hell und rechts dunkel, jeweils mit Titel, Einleitung und zwei Einträgen. Akzentfarbe: Petrol.'
           zh: '主题 Olive product system 的示例通讯，左侧浅色，右侧深色，均含标题、导语和两个条目。强调色：蓝绿色。'
           hu: 'A minta hírlevél Olive product system témában, balra világos, jobbra sötét változatban, mindkettőben cím, bevezető és két tétel. Kiemelőszín: kékeszöld.'
       - file: newsletter/b3iwpgrwni.webp
         title: 'Mist dashboard'
-        text: {en: 'Accent colour: blue, with headings in a typewriter face', de: 'Akzentfarbe: Blau, Überschriften in einer Schreibmaschinenschrift', zh: '强调色：蓝色，标题使用等宽字体', hu: 'Kiemelőszín: kék, írógépes címsorokkal'}
+        text: {en: 'Accent colour: blue, with headings in a typewriter face', de: 'Akzentfarbe: Blau, Überschriften in einer Monospace-Schrift', zh: '强调色：蓝色，标题使用等宽字体', hu: 'Kiemelőszín: kék, írógépes címsorokkal'}
         alt:
-          en: 'The sample newsletter in the theme Mist dashboard, light on the left and dark on the right, each with a title, an introduction and two entries. Accent colour: blue, with headings in a typewriter face.'
-          de: 'Der Beispiel-Newsletter im Theme Mist dashboard, links hell und rechts dunkel, jeweils mit Titel, Einleitung und zwei Einträgen. Akzentfarbe: Blau, Überschriften in einer Schreibmaschinenschrift.'
+          en: 'Sample newsletter in theme Mist dashboard, light on the left and dark on the right, with title, intro and two entries. Accent colour: blue, with headings in a typewriter face.'
+          de: 'Der Beispiel-Newsletter im Theme Mist dashboard, links hell und rechts dunkel, jeweils mit Titel, Einleitung und zwei Einträgen. Akzentfarbe: Blau, Überschriften in einer Monospace-Schrift.'
           zh: '主题 Mist dashboard 的示例通讯，左侧浅色，右侧深色，均含标题、导语和两个条目。强调色：蓝色，标题使用等宽字体。'
           hu: 'A minta hírlevél Mist dashboard témában, balra világos, jobbra sötét változatban, mindkettőben cím, bevezető és két tétel. Kiemelőszín: kék, írógépes címsorokkal.'
       - file: newsletter/b6g5977cw.webp
         title: 'Lyra mono olive'
-        text: {en: 'Accent colour: black, all text in a typewriter face', de: 'Akzentfarbe: Schwarz, der ganze Text in einer Schreibmaschinenschrift', zh: '强调色：黑色，全文使用等宽字体', hu: 'Kiemelőszín: fekete, végig írógépes betűvel'}
+        text: {en: 'Accent colour: black, all text in a typewriter face', de: 'Akzentfarbe: Schwarz, der gesamte Text in einer Monospace-Schrift', zh: '强调色：黑色，全文使用等宽字体', hu: 'Kiemelőszín: fekete, végig írógépes betűvel'}
         alt:
-          en: 'The sample newsletter in the theme Lyra mono olive, light on the left and dark on the right, each with a title, an introduction and two entries. Accent colour: black, all text in a typewriter face.'
-          de: 'Der Beispiel-Newsletter im Theme Lyra mono olive, links hell und rechts dunkel, jeweils mit Titel, Einleitung und zwei Einträgen. Akzentfarbe: Schwarz, der ganze Text in einer Schreibmaschinenschrift.'
+          en: 'Sample newsletter in theme Lyra mono olive, light on the left and dark on the right, with title, intro and two entries. Accent colour: black, all text in a typewriter face.'
+          de: 'Der Beispiel-Newsletter im Theme Lyra mono olive, links hell und rechts dunkel, jeweils mit Titel, Einleitung und zwei Einträgen. Akzentfarbe: Schwarz, der gesamte Text in einer Monospace-Schrift.'
           zh: '主题 Lyra mono olive 的示例通讯，左侧浅色，右侧深色，均含标题、导语和两个条目。强调色：黑色，全文使用等宽字体。'
           hu: 'A minta hírlevél Lyra mono olive témában, balra világos, jobbra sötét változatban, mindkettőben cím, bevezető és két tétel. Kiemelőszín: fekete, végig írógépes betűvel.'
       - file: newsletter/b27gcrro.webp
         title: 'Rhea modern neutral'
         text: {en: 'Accent colour: black', de: 'Akzentfarbe: Schwarz', zh: '强调色：黑色', hu: 'Kiemelőszín: fekete'}
         alt:
-          en: 'The sample newsletter in the theme Rhea modern neutral, light on the left and dark on the right, each with a title, an introduction and two entries. Accent colour: black.'
+          en: 'Sample newsletter in theme Rhea modern neutral, light on the left and dark on the right, with title, intro and two entries. Accent colour: black.'
           de: 'Der Beispiel-Newsletter im Theme Rhea modern neutral, links hell und rechts dunkel, jeweils mit Titel, Einleitung und zwei Einträgen. Akzentfarbe: Schwarz.'
           zh: '主题 Rhea modern neutral 的示例通讯，左侧浅色，右侧深色，均含标题、导语和两个条目。强调色：黑色。'
           hu: 'A minta hírlevél Rhea modern neutral témában, balra világos, jobbra sötét változatban, mindkettőben cím, bevezető és két tétel. Kiemelőszín: fekete.'
@@ -680,10 +680,10 @@ blocks:
           hu: 'A minta hírlevél Blossom témában, balra világos, jobbra sötét változatban, mindkettőben cím, bevezető és két tétel. Kiemelőszín: pink.'
       - file: newsletter/citrus.webp
         title: 'Citrus'
-        text: {en: 'Accent colour: lime, all text in a typewriter face', de: 'Akzentfarbe: Limette, der ganze Text in einer Schreibmaschinenschrift', zh: '强调色：青柠色，全文使用等宽字体', hu: 'Kiemelőszín: lime, végig írógépes betűvel'}
+        text: {en: 'Accent colour: lime, all text in a typewriter face', de: 'Akzentfarbe: Limette, der gesamte Text in einer Monospace-Schrift', zh: '强调色：青柠色，全文使用等宽字体', hu: 'Kiemelőszín: lime, végig írógépes betűvel'}
         alt:
           en: 'The sample newsletter in the theme Citrus, light on the left and dark on the right, each with a title, an introduction and two entries. Accent colour: lime, all text in a typewriter face.'
-          de: 'Der Beispiel-Newsletter im Theme Citrus, links hell und rechts dunkel, jeweils mit Titel, Einleitung und zwei Einträgen. Akzentfarbe: Limette, der ganze Text in einer Schreibmaschinenschrift.'
+          de: 'Der Beispiel-Newsletter im Theme Citrus, links hell und rechts dunkel, jeweils mit Titel, Einleitung und zwei Einträgen. Akzentfarbe: Limette, der gesamte Text in einer Monospace-Schrift.'
           zh: '主题 Citrus 的示例通讯，左侧浅色，右侧深色，均含标题、导语和两个条目。强调色：青柠色，全文使用等宽字体。'
           hu: 'A minta hírlevél Citrus témában, balra világos, jobbra sötét változatban, mindkettőben cím, bevezető és két tétel. Kiemelőszín: lime, végig írógépes betűvel.'
   - id: limits
@@ -698,7 +698,7 @@ blocks:
     type: text
     html:
       en: '<ul><li>It does not send mail to recipients. Brevo holds the contacts, sends, and handles bounces and unsubscribes.</li><li>It does not manage contacts. TYPO3 asks Brevo to start the confirmation and takes an address off a list when its owner says so. It imports nobody.</li><li>It has no drag-and-drop editor. The layout is fixed: header, introduction, entries, footer.</li><li>It does not greet recipients by name, test subject lines against each other or build an archive on the website.</li><li>It has no workspace versions of an issue. Approval takes their place.</li></ul>'
-      de: '<ul><li>Sie verschickt keine Mails an Empfängerinnen und Empfänger. Brevo verwaltet die Kontakte, versendet und kümmert sich um Rückläufer und Abmeldungen.</li><li>Sie verwaltet keine Kontakte. TYPO3 bittet Brevo, die Bestätigung zu starten, und nimmt eine Adresse von der Liste, wenn die Person das will. Importiert wird niemand.</li><li>Sie hat keinen Drag-and-drop-Editor. Der Aufbau steht fest: Kopf, Einleitung, Einträge, Fußzeile.</li><li>Sie spricht niemanden mit Namen an, vergleicht keine Betreffzeilen im Test und baut kein Archiv auf der Website.</li><li>Für Ausgaben gibt es keine Arbeitsbereich-Versionen. An ihre Stelle tritt die Freigabe.</li></ul>'
+      de: '<ul><li>Sie verschickt keine E-Mails direkt an Abonnierende. Brevo verwaltet Kontakte, Versand, Bounces und Abmeldungen.</li><li>Sie verwaltet keine Kontakte. TYPO3 stößt die Bestätigung über Brevo an und entfernt eine Adresse auf Wunsch von der Liste. Importiert wird niemand.</li><li>Sie hat keinen Drag-and-drop-Editor. Der Aufbau steht fest: Kopf, Einleitung, Einträge, Fußzeile.</li><li>Sie personalisiert keine Anreden, bietet keine A/B-Tests für Betreffzeilen und erzeugt kein Online-Archiv.</li><li>Für Ausgaben gibt es keine Workspace-Versionen. Stattdessen greift der Freigabe-Workflow.</li></ul>'
       zh: '<ul><li>不向收件人发送邮件。联系人保存、发送、退信和退订均由 Brevo 处理。</li><li>不管理联系人。TYPO3 请求 Brevo 启动确认流程，并在本人要求时将地址移出列表，不导入任何人。</li><li>没有拖放式编辑器。布局固定：页眉、导语、条目、页脚。</li><li>不提供姓名称呼、主题行对比测试，也不在网站上建立存档。</li><li>每期没有工作区版本，由审批取而代之。</li></ul>'
       hu: '<ul><li>Nem küld levelet a címzetteknek. A kapcsolatokat a Brevo tárolja, ő küld, és ő kezeli a visszapattanó leveleket és a leiratkozásokat.</li><li>Nem kezel kapcsolatokat. A TYPO3 megkéri a Brevót a megerősítés indítására, és leveszi a címet a listáról, ha a tulajdonosa kéri. Senkit sem importál.</li><li>Nincs benne fogd és vidd szerkesztő. Az elrendezés kötött: fejléc, bevezető, tételek, lábléc.</li><li>Nem szólít meg név szerint, nem vet össze tárgysorokat, és nem épít archívumot a webhelyen.</li><li>A számoknak nincs munkaterületi változatuk. Helyette jóváhagyás van.</li></ul>'
   - id: law
@@ -757,7 +757,7 @@ blocks:
       hu: 'Köszönjük, Sebastian Mendel és in2code'
     html:
       en: '<p><a href="https://github.com/lufox-digital/t3x-nr-llm">nr-llm</a> and <a href="https://github.com/lufox-digital/t3x-nr-vault">nr-vault</a> by <a href="https://github.com/CybotTM">Sebastian Mendel</a> (Lufox) bring the AI suggestion and the safe place for the key. <a href="https://github.com/in2code-de/powermail">Powermail</a> and <a href="https://github.com/in2code-de/femanager">femanager</a> by in2code carry two of the three sign-up forms. Thank you so much for building and maintaining them.</p>'
-      de: '<p><a href="https://github.com/lufox-digital/t3x-nr-llm">nr-llm</a> und <a href="https://github.com/lufox-digital/t3x-nr-vault">nr-vault</a> von <a href="https://github.com/CybotTM">Sebastian Mendel</a> (Lufox) liefern den KI-Vorschlag und den sicheren Platz für den Schlüssel. Auf <a href="https://github.com/in2code-de/powermail">Powermail</a> und <a href="https://github.com/in2code-de/femanager">femanager</a> von in2code beruhen zwei der drei Anmeldeformulare. Vielen herzlichen Dank für die Entwicklung und Pflege.</p>'
+      de: '<p><a href="https://github.com/lufox-digital/t3x-nr-llm">nr-llm</a> und <a href="https://github.com/lufox-digital/t3x-nr-vault">nr-vault</a> von <a href="https://github.com/CybotTM">Sebastian Mendel</a> (Lufox) liefern die KI-Vorschläge und den sicheren Speicher für den API-Key. Auf <a href="https://github.com/in2code-de/powermail">Powermail</a> und <a href="https://github.com/in2code-de/femanager">femanager</a> von in2code beruhen zwei der drei Anmeldeformulare. Vielen herzlichen Dank für die Entwicklung und Pflege.</p>'
       zh: '<p><a href="https://github.com/CybotTM">Sebastian Mendel</a>（Lufox）的 <a href="https://github.com/lufox-digital/t3x-nr-llm">nr-llm</a> 和 <a href="https://github.com/lufox-digital/t3x-nr-vault">nr-vault</a> 提供 AI 建议和密钥的安全存放处。三个订阅表单中有两个以 in2code 的 <a href="https://github.com/in2code-de/powermail">Powermail</a> 和 <a href="https://github.com/in2code-de/femanager">femanager</a> 为基础。非常感谢他们的开发与维护。</p>'
       hu: '<p><a href="https://github.com/CybotTM">Sebastian Mendel</a> (Lufox) bővítményei, az <a href="https://github.com/lufox-digital/t3x-nr-llm">nr-llm</a> és az <a href="https://github.com/lufox-digital/t3x-nr-vault">nr-vault</a> adják az MI-javaslatot és a kulcs biztonságos helyét. A három feliratkozási űrlapból kettő az in2code <a href="https://github.com/in2code-de/powermail">Powermail</a> és <a href="https://github.com/in2code-de/femanager">femanager</a> bővítményére épül. Nagyon köszönjük a fejlesztést és a karbantartást.</p>'
   - id: demo-privacy
@@ -770,15 +770,15 @@ blocks:
       hu: 'Miért nem írja ki az űrlap, hogy „már feliratkozott”'
     html:
       en: '<p>Otherwise anybody could type somebody else’s address and find out whether that person gets the newsletter. Right after the form, the answer is the same for every address. “Already subscribed” appears only after a click on a link from the mail, or in the profile of a logged-in member.</p>'
-      de: '<p>Sonst könnte jede Person eine fremde Adresse eintippen und erfahren, ob sie den Newsletter bekommt. Direkt nach dem Formular ist die Antwort deshalb für jede Adresse gleich. „Bereits angemeldet“ erscheint erst nach dem Klick auf einen Link aus der Mail oder im Profil eines angemeldeten Mitglieds.</p>'
+      de: '<p>Sonst könnte jeder eine fremde Adresse eingeben und prüfen, ob sie für den Newsletter angemeldet ist. Direkt nach dem Formular ist die Antwort deshalb für jede Adresse gleich. „Bereits angemeldet“ erscheint erst nach dem Klick auf einen Link aus der E-Mail oder im Profil eines angemeldeten Mitglieds.</p>'
       zh: '<p>否则任何人都可以输入他人的地址，查出对方是否订阅了通讯。因此提交表单后，所有地址得到的答复都相同。只有点击邮件中的链接后，或在已登录会员的个人资料中，才会显示“已订阅”。</p>'
       hu: '<p>Különben bárki beírhatná más címét, és megtudhatná, hogy az illető megkapja-e a hírlevelet. Ezért közvetlenül az űrlap után minden címre ugyanaz a válasz. A „már feliratkozott” üzenet csak a levélben lévő hivatkozás megnyitása után vagy a bejelentkezett tag profiljában jelenik meg.</p>'
   - id: limits-tested
     type: callout
     variant: info
     header:
-      en: 'Double opt-in and all seven steps tested with Brevo'
-      de: 'Double-Opt-in und alle sieben Schritte mit Brevo getestet'
+      en: 'Double opt-in and workflow tested with Brevo'
+      de: 'Double-Opt-in und Workflow mit Brevo getestet'
       zh: '已通过 Brevo 测试双重确认订阅和向导的全部七个步骤'
       hu: 'Kettős megerősítés és a varázsló mind a hét lépése éles Brevo-fiókkal'
     html:
@@ -789,7 +789,7 @@ blocks:
   - id: sources
     type: sources
     items:
-      - {title: 'Brevo · Create an email campaign', url: 'https://developers.brevo.com/reference/create-email-campaign', read: '2026-12-19'}
+      - {title: {en: 'Brevo · Create an email campaign', de: 'Brevo · E-Mail-Kampagne anlegen', zh: 'Brevo · Create an email campaign', hu: 'Brevo · Create an email campaign'}, url: 'https://developers.brevo.com/reference/create-email-campaign', read: '2026-12-19'}
       - {title: 'Brevo · Create a contact with double opt-in', url: 'https://developers.brevo.com/reference/create-doi-contact', read: '2026-12-19'}
       - {title: 'Brevo · Rate limits', url: 'https://developers.brevo.com/docs/api-limits', read: '2026-12-19'}
       - {title: 'UWG § 7 (Germany)', url: 'https://www.gesetze-im-internet.de/uwg_2004/__7.html', read: '2026-12-19'}

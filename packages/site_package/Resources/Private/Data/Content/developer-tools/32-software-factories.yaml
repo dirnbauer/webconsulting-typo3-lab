@@ -49,7 +49,7 @@ blocks:
         <p>A software factory is a way of organising software development so that a team can repeat the same steps for many different changes. The factory analogy applies to the process: each ticket is different, but the team can reuse the test environment, checks and review criteria.</p>
         <p>A continuous integration (CI) pipeline automatically checks submitted code. A software factory also covers the work on either side: defining what should change for users and deciding whether the result meets that requirement. An AI agent can help, but a team can run a software factory without one.</p>
       de: |-
-        <p>Eine Software Factory, auf Deutsch auch Softwarefabrik, ist eine Form der Softwareentwicklung, bei der ein Team wiederkehrende Arbeitsschritte vereinheitlicht und automatisiert. Der Vergleich mit einer Fabrik bezieht sich auf den Ablauf: Jedes Ticket ist anders, doch das Team kann dieselbe Testumgebung, dieselben Prüfungen und dieselben Regeln für die Freigabe nutzen.</p>
+        <p>Eine Software Factory, auf Deutsch auch Softwarefabrik, ist eine Form der Softwareentwicklung, bei der ein Team wiederkehrende Arbeitsschritte vereinheitlicht und automatisiert. Der Vergleich mit einer Fabrik bezieht sich auf den Ablauf. Jedes Ticket ist anders, doch Testumgebung, Prüfungen und Freigaberegeln bleiben gleich.</p>
         <p>Ein Teil dieser automatisierten Softwareentwicklung ist die CI-Pipeline (Continuous Integration). Sie prüft eingereichten Code automatisch. Eine Software Factory umfasst auch die Arbeit davor und danach: Was soll sich für die Nutzer ändern? Woran erkennt das Team, dass die Lösung funktioniert? Ein KI-Agent kann dabei helfen, ist aber keine Voraussetzung.</p>
       zh: |-
         <p>软件工厂（Software Factory）是一种软件开发组织方式，让团队把反复执行的步骤标准化并自动化。“工厂”比喻的是流程：每张工单的内容不同，但团队可以复用测试环境、检查步骤和验收规则。</p>
@@ -61,7 +61,7 @@ blocks:
     type: text
     header:
       en: 'Software factory basics: from ticket to review'
-      de: 'Grundlagen einer Software Factory: vom Ticket bis zur Freigabe'
+      de: 'Software Factory: vom Ticket bis zur Freigabe'
       zh: '软件工厂基础：从工单到审批'
       hu: 'A szoftvergyár alapjai: a hibajegytől a jóváhagyásig'
     html:
@@ -97,7 +97,7 @@ blocks:
     type: text
     header:
       en: 'Software factories and TYPO3: one template, three websites'
-      de: 'Software Factories und TYPO3: ein Template für drei Websites'
+      de: 'TYPO3 Software Factory: ein Template, drei Websites'
       zh: '软件工厂与 TYPO3：三个网站共用一个模板'
       hu: 'Szoftvergyárak és TYPO3: egy sablon három webhelyen'
     html:
@@ -116,8 +116,8 @@ blocks:
   - id: example
     type: text
     header:
-      en: 'Example: fixing an empty link in a TYPO3 teaser'
-      de: 'Beispiel: Einen leeren Link in einem TYPO3-Teaser entfernen'
+      en: 'Example: fixing an empty TYPO3 teaser link'
+      de: 'Beispiel: Leeren Link im TYPO3-Teaser entfernen'
       zh: '示例：修复 TYPO3 摘要卡片中的空链接'
       hu: 'Példa: üres hivatkozás javítása egy TYPO3-ajánlóban'
     html:
@@ -152,8 +152,8 @@ blocks:
   - id: devin
     type: text
     header:
-      en: 'Tools for TYPO3 software factories: where Devin fits in'
-      de: 'Welche Rolle spielt Devin in einer Software Factory für TYPO3?'
+      en: 'TYPO3 software factories: where Devin fits'
+      de: 'TYPO3 Software Factory: Wo Devin ansetzt'
       zh: 'TYPO3 软件工厂的工具：Devin 负责什么？'
       hu: 'A TYPO3-szoftvergyár eszközei: mi a Devin feladata?'
     html:
@@ -162,7 +162,7 @@ blocks:
         <p>Cognition also offers a bot template called Software Factory. It looks for improvements in a part of the codebase you choose and proposes small pull requests. The template is one tool in a software factory. The TYPO3 team still sets priorities, checks the results and approves changes.</p>
       de: |-
         <p>Devin ist ein KI-Programmieragent von Cognition. Für die Korrektur am Teaser braucht Devin Zugriff auf das Repository, eine Testwebsite und zwei Datensätze: einen mit Link und einen ohne. Devin kann das Fluid-Partial finden, die Bedingung anpassen, beide Varianten im Browser testen und einen Pull Request mit den Ergebnissen öffnen.</p>
-        <p>Cognition bietet außerdem eine Bot-Vorlage namens „Software Factory“ an. Sie sucht in einem vorgegebenen Teil des Codes nach Verbesserungsmöglichkeiten und schlägt kleine Pull Requests vor. Die Vorlage ist ein Werkzeug für die KI-gestützte Softwareentwicklung. Welche Änderungen Vorrang haben und welche davon in das Projekt einfließen, entscheidet das TYPO3-Team.</p>
+        <p>Cognition bietet außerdem ein Bot-Template namens „Software Factory“ an. Es sucht in einem vorgegebenen Bereich des Codes nach Verbesserungen und schlägt kleine Pull Requests vor. Dieses Template ist ein Tool für die KI-gestützte Softwareentwicklung. Welche Änderungen Vorrang haben und ins Projekt einfließen, entscheidet weiterhin das TYPO3-Team.</p>
       zh: |-
         <p>Devin 是 Cognition 开发的 AI 编程智能体。修复摘要卡片时，Devin 需要访问代码仓库、测试站点和两条记录，一条带链接，另一条不带。Devin 可以找到 Fluid 局部模板，修改判断条件，在浏览器中测试两种情况，并提交附有测试结果的拉取请求。</p>
         <p>Cognition 还提供名为“Software Factory”的机器人模板。它在指定的代码范围内寻找改进机会，并提出小型拉取请求。这个模板只是软件工厂中的一种工具。优先级、结果审核和变更审批仍由 TYPO3 团队负责。</p>

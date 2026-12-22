@@ -4,7 +4,7 @@ slug: /desiderio/extensions/members
 uid: 10915
 title: &name
   en: 'Member area: register, edit, find each other'
-  de: 'Mitgliederbereich: registrieren, bearbeiten, finden'
+  de: 'Mitgliederbereich: Konto, Profil, Verzeichnis'
   zh: '会员区：注册、编辑与查找'
   hu: 'Tagi terület: regisztráció, szerkesztés, keresés'
 nav_title:
@@ -142,11 +142,11 @@ blocks:
   - id: protection-items
     type: accordion
     items:
-      - title: {en: 'Confirming takes a click on the page', de: 'Bestätigt wird erst mit einem Klick auf der Seite', zh: '需在页面上点击才算确认', hu: 'A megerősítéshez az oldalon kell kattintani'}
+      - title: {en: 'Confirming takes a click on the page', de: 'Bestätigung erst per Klick auf der Seite', zh: '需在页面上点击才算确认', hu: 'A megerősítéshez az oldalon kell kattintani'}
         open: true
         text:
           en: '<p>Some mail programs open every link to scan it. The link therefore leads to a page with a button, and only the button confirms the account. The link is valid for one day.</p>'
-          de: '<p>Manche Mailprogramme öffnen jeden Link, um ihn zu prüfen. Der Link führt deshalb zu einer Seite mit einem Button, und erst der Button bestätigt das Konto. Der Link gilt einen Tag.</p>'
+          de: '<p>Manche E-Mail-Programme öffnen jeden Link zur Prüfung. Der Link führt deshalb zu einer Seite mit einem Button, und erst der Button bestätigt das Konto. Der Link gilt einen Tag.</p>'
           zh: '<p>有些邮件程序会自动打开每个链接进行扫描，因此链接只会打开一个带按钮的页面，点击按钮后账户才会确认。链接有效期为一天。</p>'
           hu: '<p>Egyes levelezőprogramok ellenőrzésképpen minden hivatkozást megnyitnak. A hivatkozás ezért egy gombot tartalmazó oldalra vezet, és csak a gomb erősíti meg a fiókot. A hivatkozás egy napig érvényes.</p>'
       - title: {en: 'Ten registrations per hour', de: 'Zehn Registrierungen pro Stunde', zh: '每小时最多十次注册', hu: 'Óránként tíz regisztráció'}
@@ -176,8 +176,8 @@ blocks:
       zh: '如何配置'
       hu: 'Beállítás'
     text:
-      en: 'Five steps in an existing TYPO3 14 site with Desiderio.'
-      de: 'Fünf Schritte in einer bestehenden TYPO3-14-Site mit Desiderio.'
+      en: 'Five steps in an existing TYPO3 v14 site with Desiderio.'
+      de: 'Fünf Schritte in einer bestehenden TYPO3-v14-Site mit Desiderio.'
       zh: '在已有 Desiderio 的 TYPO3 14 站点中分五步完成。'
       hu: 'Öt lépés egy meglévő, Desideriót használó TYPO3 14 webhelyen.'
   - id: setup-steps
@@ -192,7 +192,7 @@ blocks:
       - title: {en: 'Add the site set', de: 'Site-Set einbinden', zh: '添加站点集', hu: 'Adja hozzá a site setet'}
         text:
           en: '<p>Add <code>webconsulting/desiderio-members</code> to the dependencies in the <code>config.yaml</code> of the site. It brings the set of femanager with it.</p>'
-          de: '<p>Tragen Sie <code>webconsulting/desiderio-members</code> in der <code>config.yaml</code> der Site als Abhängigkeit ein. Das Site-Set von femanager kommt damit von selbst.</p>'
+          de: '<p>Tragen Sie <code>webconsulting/desiderio-members</code> in der <code>config.yaml</code> der Site als Abhängigkeit ein. Das Site-Set von femanager wird dabei automatisch mitgeladen.</p>'
           zh: '<p>把 <code>webconsulting/desiderio-members</code> 加入站点 <code>config.yaml</code> 的依赖项，femanager 自带的站点集会随之加载。</p>'
           hu: '<p>Vegye fel a <code>webconsulting/desiderio-members</code> nevet a webhely <code>config.yaml</code> fájljában a függőségek közé. Ez a femanager készletét is betölti.</p>'
       - title: {en: 'Create login page, folder and group', de: 'Login-Seite, Ordner und Gruppe anlegen', zh: '创建登录页、文件夹和用户组', hu: 'Bejelentkezési oldal, mappa és csoport létrehozása'}
@@ -225,7 +225,7 @@ blocks:
       plugin.tx_femanager.settings.ratelimiter.limit: 10
   - id: demo-code
     type: code
-    header: {en: 'Sample members and cleaning up in this lab', de: 'Beispielmitglieder und Aufräumen in diesem Lab', zh: '本实验站的示例会员与清理命令', hu: 'Mintatagok és takarítás ebben a laborban'}
+    header: {en: 'Sample members and cleaning up in this lab', de: 'Beispielmitglieder und Bereinigung in diesem Lab', zh: '本实验站的示例会员与清理命令', hu: 'Mintatagok és takarítás ebben a laborban'}
     language: Bash
     code: |-
       # Forty sample members, and the folder and group for the plugins
@@ -245,7 +245,7 @@ blocks:
     type: text
     html:
       en: '<ul><li>femanager checks the length of a password and which characters it contains. It does not read the password policy of TYPO3.</li><li>It can protect the form with the captcha of the extension sr_freecap. It documents no connection to Friendly Captcha.</li><li>Accounts a member deletes stay in the database, marked as deleted, until a clean-up removes them.</li><li>The Desiderio templates cover registration, profile, list and detail. The invitation plugin and the upload of a picture keep the templates of femanager.</li></ul>'
-      de: '<ul><li>femanager prüft die Länge eines Passworts und welche Zeichen es enthält. Die Passwortrichtlinie von TYPO3 liest es nicht.</li><li>Das Formular lässt sich mit dem Captcha der Extension sr_freecap schützen. Eine Anbindung an Friendly Captcha ist nicht dokumentiert.</li><li>Konten, die ein Mitglied löscht, bleiben als gelöscht markiert in der Datenbank, bis ein Aufräumlauf sie entfernt.</li><li>Die Desiderio-Templates decken Registrierung, Profil, Liste und Detail ab. Das Einladungs-Plugin und der Bild-Upload behalten die Templates von femanager.</li></ul>'
+      de: '<ul><li>femanager prüft die Länge eines Passworts und welche Zeichen es enthält. Die Passwortrichtlinie von TYPO3 liest es nicht.</li><li>Das Formular lässt sich mit dem Captcha der Extension sr_freecap schützen. Eine Anbindung an Friendly Captcha ist nicht dokumentiert.</li><li>Konten, die ein Mitglied löscht, bleiben als gelöscht markiert in der Datenbank, bis ein Bereinigungslauf sie entfernt.</li><li>Die Desiderio-Templates decken Registrierung, Profil, Liste und Detail ab. Das Einladungs-Plugin und der Bild-Upload behalten die Templates von femanager.</li></ul>'
       zh: '<ul><li>femanager 会检查密码长度和字符类型，但不会读取 TYPO3 的密码策略。</li><li>表单可用扩展 sr_freecap 的验证码保护；文档中没有与 Friendly Captcha 的对接方法。</li><li>会员删除的账户仍以“已删除”标记保留在数据库中，直到执行清理。</li><li>Desiderio 模板涵盖注册、个人资料、列表和详情。邀请插件和图片上传仍使用 femanager 自带的模板。</li></ul>'
       hu: '<ul><li>A femanager a jelszó hosszát és a benne lévő karaktereket ellenőrzi. A TYPO3 jelszóházirendjét nem olvassa.</li><li>Az űrlap az sr_freecap bővítmény captchájával védhető. Friendly Captchához nincs dokumentált kapcsolat.</li><li>A tag által törölt fiókok töröltként megjelölve az adatbázisban maradnak, amíg egy takarítás el nem távolítja őket.</li><li>A Desiderio sablonjai a regisztrációt, a profilt, a listát és a részletes oldalt fedik le. A meghívó modul és a képfeltöltés a femanager sablonjait használja.</li></ul>'
   - id: thanks

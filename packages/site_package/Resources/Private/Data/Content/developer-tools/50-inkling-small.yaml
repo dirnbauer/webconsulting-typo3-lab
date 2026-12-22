@@ -12,7 +12,7 @@ description:
   hu: 'Inkling Small helyi futtatása 256 GB-os Mac Studión vagy két DGX Sparkon: hardver, telepítés, közzétett sebességek és korlátok.'
 abstract:
   en: An open-weight model with 276 billion parameters, 12 billion active, for a Mac Studio with 256 GB or two DGX Sparks.
-  de: Ein Modell mit offenen Gewichten und 276 Milliarden Parametern, davon 12 Milliarden aktiv, für ein Mac Studio mit 256 GB oder zwei DGX Spark.
+  de: Ein Open-Weight-Modell mit 276 Milliarden Parametern, davon 12 Milliarden aktiv, für einen Mac Studio mit 256 GB oder zwei DGX Spark.
   zh: 一个 2760 亿参数（激活 120 亿）的开放权重模型，适合 256 GB 的 Mac Studio 或两台 DGX Spark。
   hu: Nyílt súlyú modell 276 milliárd paraméterrel, ebből 12 milliárd aktív, 256 GB-os Mac Studióhoz vagy két DGX Sparkhoz.
 blocks:
@@ -264,7 +264,7 @@ blocks:
         hu: "Egy Mac Studio"
       text:
         en: "<p>The MXFP4 build takes 140.3 GB. On a 256 GB Mac Studio that leaves about 116 GB for the system, runtime and context.</p>"
-        de: "<p>Die MXFP4-Variante belegt 140,3 GB. Auf einem Mac Studio mit 256 GB bleiben rund 116 GB für System, Laufzeitumgebung und Kontext.</p>"
+        de: "<p>Die MXFP4-Variante belegt 140,3 GB. Auf einem Mac Studio mit 256 GB bleiben rund 116 GB für System, Runtime und Kontext.</p>"
         zh: "<p>MXFP4 版本占用 140.3 GB。在 256 GB 的 Mac Studio 上，约有 116 GB 可用于系统、运行环境和上下文。</p>"
         hu: "<p>Az MXFP4 változat 140,3 GB-ot foglal. A 256 GB-os Mac Studión mintegy 116 GB marad a rendszernek, a futtatókörnyezetnek és a kontextusnak.</p>"
     - icon: "server"
@@ -301,7 +301,7 @@ blocks:
     zh: 能运行吗？
     hu: Elfut?
   - en: Build and runtime
-    de: Build und Laufzeit
+    de: Build und Runtime
     zh: 版本与运行环境
     hu: Build és futtatókörnyezet
   - en: Memory arithmetic
@@ -399,7 +399,7 @@ blocks:
   variant: note
   html:
     en: "<p><strong>How these steps came about.</strong> They follow documentation read on 5 December 2026: model cards, mlx-vlm, NVIDIA’s DGX Spark guide and Mia’s AI Lab recipe. The lab has not run them. Where sources disagree, the step notes the difference.</p>"
-    de: "<p><strong>Wie diese Schritte entstanden sind.</strong> Sie folgen der Dokumentation vom 5. Dezember 2026: Model Cards, mlx-vlm, NVIDIAs DGX-Spark-Handbuch und Mias Rezept. Das Labor hat sie nicht ausgeführt. Widersprechen sich Quellen, weist der Schritt darauf hin.</p>"
+    de: "<p><strong>Wie diese Schritte entstanden sind.</strong> Sie folgen der Dokumentation vom 5. Dezember 2026: Model Cards, mlx-vlm, NVIDIAs DGX-Spark-Handbuch und Mias Rezept. Im Lab wurden sie nicht ausgeführt. Widersprechen sich Quellen, weist der Schritt darauf hin.</p>"
     zh: "<p><strong>步骤来源。</strong>以下步骤依据 2026 年 12 月 5 日的文档：模型卡、mlx-vlm、NVIDIA DGX Spark 指南及 Mia’s AI Lab 方案。本实验室未实际执行；来源存在差异处已在步骤中注明。</p>"
     hu: "<p><strong>Honnan származnak a lépések.</strong> A 2026. december 5-i dokumentációt követik: modellkártyák, mlx-vlm, NVIDIA DGX Spark-útmutató és Mia receptje. A labor nem futtatta őket; a források közti eltéréseket a lépések jelzik.</p>"
 - id: mac-intro
@@ -412,7 +412,7 @@ blocks:
     hu: Telepítés 256 GB-os Mac Studióra
   text:
     en: On Apple silicon Inkling Small runs with mlx-vlm, the MLX package for models that also read images and audio. Seven steps from an empty Mac to an endpoint your tools can call.
-    de: Auf Apple Silicon läuft Inkling Small mit mlx-vlm, dem MLX-Paket für Modelle, die auch Bilder und Audio lesen. Sieben Schritte von einem leeren Mac zu einem Endpunkt, den Ihre Werkzeuge aufrufen können.
+    de: Auf Apple Silicon läuft Inkling Small mit mlx-vlm, dem MLX-Paket für Modelle, die auch Bilder und Audio lesen. Sieben Schritte von einem leeren Mac zu einem Endpunkt für Ihre Tools.
     zh: 在 Apple 芯片上，Inkling Small 通过 mlx-vlm 运行，这是 MLX 用于同时读取图像和音频的模型的软件包。从一台空 Mac 到工具可调用的端点，共七步。
     hu: Apple siliconon az Inkling Small mlx-vlm-mel fut, amely az MLX csomagja a képet és hangot is olvasó modellekhez. Hét lépés egy üres Mactől az eszközei által hívható végpontig.
 - id: mac-steps
@@ -518,7 +518,7 @@ blocks:
         <p>Tools speaking the OpenAI API use the first address below. For nr-llm in TYPO3, pick the custom adapter. From the lab’s DDEV container the Mac answers as host.docker.internal, so nr-llm uses the second address. Setup steps sit on the overview page under “Connect a local model to your tools”.</p><pre><code>http://localhost:8080/v1
         http://host.docker.internal:8080/v1</code></pre>
       de: |-
-        <p>Werkzeuge mit OpenAI-API nutzen die erste Adresse unten. Für nr-llm in TYPO3 wählen Sie den Adapter custom. Aus dem DDEV-Container antwortet der Mac als host.docker.internal, daher nutzt nr-llm die zweite Adresse. Details stehen auf der Übersichtsseite unter „Ein lokales Modell mit Ihren Werkzeugen verbinden“.</p><pre><code>http://localhost:8080/v1
+        <p>Tools mit OpenAI-API nutzen die erste Adresse unten. Für nr-llm in TYPO3 wählen Sie den Adapter custom. Aus dem DDEV-Container antwortet der Mac als host.docker.internal, daher nutzt nr-llm die zweite Adresse. Details stehen auf der Übersichtsseite unter „Lokales Modell mit Ihren Tools verbinden“.</p><pre><code>http://localhost:8080/v1
         http://host.docker.internal:8080/v1</code></pre>
       zh: |-
         <p>支持 OpenAI API 的工具使用下方第一个地址。TYPO3 中的 nr-llm 请使用 custom 适配器；在本实验室的 DDEV 容器中，Mac 的地址是 host.docker.internal，因此 nr-llm 使用第二个地址。两者的设置方法见概览页的“把本地模型连接到您的工具”。</p><pre><code>http://localhost:8080/v1
@@ -573,7 +573,7 @@ blocks:
   link: "@page:localmodels"
   link_text:
     en: Connect your tools
-    de: Ihre Werkzeuge anbinden
+    de: Ihre Tools anbinden
     zh: 连接您的工具
     hu: Eszközök kapcsolása
 - id: mac-help
@@ -643,7 +643,7 @@ blocks:
   type: text
   html:
     en: '<p><strong>Whose work this is.</strong> The recipe is published by <a href="https://github.com/MiaAI-Lab/Inkling-Small-NVFP4-Dual-DGX-Sparks">Mia’s AI Lab</a>. Its scripts wrap the runtime, Docker image and settings of keys (GitHub <a href="https://github.com/drowzeys/keys-1M-CTX-Inkling-Small-NVFP4-Dspark-NVFP4-KV-Cache-SGlang-SM121-optimized-on-Two-DGX-Sparks">drowzeys</a>). They build on SGLang, NVIDIA ModelOpt and RadixArk’s DSpark draft model. Below is their recipe in our words with their commands and sources.</p><p><strong>Another route.</strong> SGLang’s cookbook now lists a verified two-Spark setup: NVFP4, TP=2 and image lmsysorg/sglang:dev-inkling-small-dgx-spark. Because its page generates the launch command dynamically, we link to it directly.</p>'
-    de: '<p><strong>Wessen Arbeit das ist.</strong> Das Rezept veröffentlicht <a href="https://github.com/MiaAI-Lab/Inkling-Small-NVFP4-Dual-DGX-Sparks">Mia’s AI Lab</a>. Seine Skripte kapseln Laufzeit, Docker-Image und Einstellungen von keys (GitHub <a href="https://github.com/drowzeys/keys-1M-CTX-Inkling-Small-NVFP4-Dspark-NVFP4-KV-Cache-SGlang-SM121-optimized-on-Two-DGX-Sparks">drowzeys</a>). Sie bauen auf SGLang, NVIDIA ModelOpt und dem DSpark-Entwurfsmodell von RadixArk auf. Unten steht ihr Rezept in unseren Worten mit Originalbefehlen und Quellen.</p><p><strong>Ein anderer Weg.</strong> SGLangs Cookbook bietet nun ein geprüftes Setup für zwei Spark: NVFP4, TP=2 und lmsysorg/sglang:dev-inkling-small-dgx-spark. Da ein Generator den Startbefehl baut, verlinken wir direkt darauf.</p>'
+    de: '<p><strong>Wessen Arbeit das ist.</strong> Das Rezept veröffentlicht <a href="https://github.com/MiaAI-Lab/Inkling-Small-NVFP4-Dual-DGX-Sparks">Mia’s AI Lab</a>. Die Skripte kapseln Runtime, Docker-Image und Einstellungen von keys (GitHub <a href="https://github.com/drowzeys/keys-1M-CTX-Inkling-Small-NVFP4-Dspark-NVFP4-KV-Cache-SGlang-SM121-optimized-on-Two-DGX-Sparks">drowzeys</a>). Sie bauen auf SGLang, NVIDIA ModelOpt und dem DSpark-Draft-Modell von RadixArk auf. Unten steht das Rezept in unseren Worten mit Originalbefehlen und Quellen.</p><p><strong>Ein anderer Weg.</strong> SGLangs Cookbook bietet nun ein geprüftes Setup für zwei Spark: NVFP4, TP=2 und lmsysorg/sglang:dev-inkling-small-dgx-spark. Da ein Generator den Startbefehl baut, verlinken wir direkt darauf.</p>'
     zh: '<p><strong>成果归属。</strong>该方案由 <a href="https://github.com/MiaAI-Lab/Inkling-Small-NVFP4-Dual-DGX-Sparks">Mia’s AI Lab</a> 发布，脚本封装了 keys（GitHub <a href="https://github.com/drowzeys/keys-1M-CTX-Inkling-Small-NVFP4-Dspark-NVFP4-KV-Cache-SGlang-SM121-optimized-on-Two-DGX-Sparks">drowzeys</a>）的运行环境、Docker 镜像与参数，并基于 SGLang、NVIDIA ModelOpt 和 RadixArk 的 DSpark 草稿模型。下文用我们的说明呈现原方案和命令，并注明来源。</p><p><strong>另一种方式。</strong>SGLang 官方 cookbook 现提供经验证的双 Spark 配置（NVFP4、TP=2、镜像 lmsysorg/sglang:dev-inkling-small-dgx-spark）。其启动命令由页面生成器生成，因此直接提供链接。</p>'
     hu: '<p><strong>Kinek a munkája.</strong> A receptet a <a href="https://github.com/MiaAI-Lab/Inkling-Small-NVFP4-Dual-DGX-Sparks">Mia’s AI Lab</a> tette közzé. Szkriptjei keys (GitHub: <a href="https://github.com/drowzeys/keys-1M-CTX-Inkling-Small-NVFP4-Dspark-NVFP4-KV-Cache-SGlang-SM121-optimized-on-Two-DGX-Sparks">drowzeys</a>) futtatókörnyezetét, Docker-képét és beállításait fogják össze. Az SGLangra, az NVIDIA ModelOptra és a RadixArk DSpark vázlatmodelljére épülnek. Alább a receptjük szerepel a mi szavainkkal, eredeti parancsokkal.</p><p><strong>Másik út.</strong> Az SGLang cookbookja már ellenőrzött két-Sparkos beállítást is közöl: NVFP4, TP=2, lmsysorg/sglang:dev-inkling-small-dgx-spark. Mivel az indítóparancsot generátor készíti, közvetlenül linkeljük.</p>'
   link: https://docs.sglang.io/cookbook/autoregressive/ThinkingMachines/Inkling-Small
@@ -661,7 +661,7 @@ blocks:
     hu: Amire szüksége van
   html:
     en: "<ul><li><strong>Two 128 GB DGX Sparks.</strong> Two 64 GB units total 128 GB, below the 170.8 GB build. keys’s README specifies 128 GB; Mia’s README lists 64 GB, which cannot hold it.</li><li><strong>One 200 Gb/s QSFP cable.</strong> NVIDIA approves Amphenol NJAAKK-N911 (400 mm), NJAAKK0006 (0.5 m) and Luxshare LMTQF022-SD-R (400 mm).</li><li><strong>Software versions.</strong> DGX OS 7.6.0, CUDA 13.0.3 and driver 580.178.04 (NVIDIA release notes), plus Docker with NVIDIA runtime and sshfs on both Sparks. keys names DGX OS and CUDA 13. Mia’s README lists JetPack 6.2 and L4T, which belong to Jetson, not DGX OS.</li><li><strong>Two networks.</strong> Ethernet for SSH and the API (defaults 10.0.0.1 and 10.0.0.2), plus the RoCE cable network (10.0.22.1 and 10.0.22.2).</li><li><strong>Disk on the first Spark.</strong> 170.8 GB weights + 1.8 GB draft model + about 43 GB Docker image ≈ 216 GB. Mia recommends 500 GB (minimum 200 GB).</li><li><strong>User names.</strong> NVIDIA’s playbook expects matching user names on both Sparks. The script reads the second user from WORKER_USER (default mia).</li></ul>"
-    de: "<ul><li><strong>Zwei DGX Spark mit je 128 GB.</strong> Zwei 64-GB-Geräte ergeben 128 GB, zu wenig für 170,8 GB. keys nennt 128 GB; Mias README nennt 64 GB, was nicht ausreicht.</li><li><strong>Ein 200-Gb/s-QSFP-Kabel.</strong> NVIDIA gibt Amphenol NJAAKK-N911 (400 mm), NJAAKK0006 (0,5 m) und Luxshare LMTQF022-SD-R (400 mm) frei.</li><li><strong>Softwareversionen.</strong> DGX OS 7.6.0, CUDA 13.0.3 und Treiber 580.178.04 (NVIDIA Release Notes), dazu Docker mit NVIDIA-Laufzeit und sshfs auf beiden Spark. keys nennt DGX OS und CUDA 13. Mias README nennt JetPack 6.2 und L4T – das gilt für Jetson, nicht DGX OS.</li><li><strong>Zwei Netze.</strong> Ethernet für SSH und API (Standard 10.0.0.1 und 10.0.0.2) sowie das RoCE-Kabelnetz (10.0.22.1 und 10.0.22.2).</li><li><strong>Speicherplatz am ersten Spark.</strong> 170,8 GB Gewichte + 1,8 GB Entwurfsmodell + rund 43 GB Docker-Image ≈ 216 GB. Mia empfiehlt 500 GB (Minimum 200 GB).</li><li><strong>Benutzernamen.</strong> NVIDIAs Playbook erwartet denselben Benutzernamen auf beiden Spark. Das Skript liest den zweiten aus WORKER_USER (Standard mia).</li></ul>"
+    de: "<ul><li><strong>Zwei DGX Spark mit je 128 GB.</strong> Zwei 64-GB-Geräte ergeben 128 GB, zu wenig für 170,8 GB. keys nennt 128 GB; Mias README nennt 64 GB, was nicht ausreicht.</li><li><strong>Ein 200-Gb/s-QSFP-Kabel.</strong> NVIDIA gibt Amphenol NJAAKK-N911 (400 mm), NJAAKK0006 (0,5 m) und Luxshare LMTQF022-SD-R (400 mm) frei.</li><li><strong>Softwareversionen.</strong> DGX OS 7.6.0, CUDA 13.0.3 und Treiber 580.178.04 (NVIDIA Release Notes), dazu Docker mit NVIDIA-Runtime und sshfs auf beiden Spark. keys nennt DGX OS und CUDA 13. Mias README nennt JetPack 6.2 und L4T – das gilt für Jetson, nicht DGX OS.</li><li><strong>Zwei Netze.</strong> Ethernet für SSH und API (Standard 10.0.0.1 und 10.0.0.2) sowie das RoCE-Kabelnetz (10.0.22.1 und 10.0.22.2).</li><li><strong>Speicherplatz am ersten Spark.</strong> 170,8 GB Gewichte + 1,8 GB Draft-Modell + rund 43 GB Docker-Image ≈ 216 GB. Mia empfiehlt 500 GB (Minimum 200 GB).</li><li><strong>Benutzernamen.</strong> NVIDIAs Playbook erwartet denselben Benutzernamen auf beiden Spark. Das Skript liest den zweiten aus WORKER_USER (Standard mia).</li></ul>"
     zh: "<ul><li><strong>两台 128 GB DGX Spark。</strong>两台 64 GB 合计 128 GB，小于 170.8 GB 版本。keys 的 README 写明 128 GB；Mia 的 README 写 64 GB，实际装不下。</li><li><strong>一根 200 Gb/s QSFP 线缆。</strong>NVIDIA 认可 Amphenol NJAAKK-N911（400 mm）、NJAAKK0006（0.5 m）和 Luxshare LMTQF022-SD-R（400 mm）。</li><li><strong>软件版本。</strong>DGX OS 7.6.0、CUDA 13.0.3、驱动 580.178.04（NVIDIA 发布说明），以及带 NVIDIA 运行时的 Docker 和两台上的 sshfs。keys 写明 DGX OS 与 CUDA 13；Mia 的 README 写了面向 Jetson 的 JetPack 6.2 与 L4T。</li><li><strong>两个网络。</strong>用于 SSH 和 API 的以太网（默认 10.0.0.1 / 10.0.0.2）与 RoCE 直连线缆网（10.0.22.1 / 10.0.22.2）。</li><li><strong>第一台 Spark 磁盘。</strong>170.8 GB 权重 + 1.8 GB 草稿模型 + 约 43 GB 镜像 ≈ 216 GB。Mia 建议 500 GB（最低 200 GB）。</li><li><strong>用户名。</strong>NVIDIA playbook 要求两台使用相同用户名；脚本从 WORKER_USER 读取第二台用户名（默认 mia）。</li></ul>"
     hu: "<ul><li><strong>Két 128 GB-os DGX Spark.</strong> Két 64 GB-os gép együtt 128 GB, kevesebb a 170,8 GB-os buildnél. keys 128 GB-ot ír; Mia README-je 64 GB-ot, amire nem fér rá.</li><li><strong>Egy 200 Gb/s-os QSFP-kábel.</strong> Az NVIDIA az Amphenol NJAAKK-N911 (400 mm), NJAAKK0006 (0,5 m) és a Luxshare LMTQF022-SD-R (400 mm) kábelt hagyja jóvá.</li><li><strong>Szoftververziók.</strong> DGX OS 7.6.0, CUDA 13.0.3, 580.178.04-es meghajtó (NVIDIA), NVIDIA-futtatókörnyezetes Docker és sshfs mindkét Sparkon. keys DGX OS-t és CUDA 13-at ír; Mia JetPack 6.2-t és L4T-t említ, amely Jetsonhoz való.</li><li><strong>Két hálózat.</strong> Ethernet az SSH-hoz és API-hoz (10.0.0.1 és 10.0.0.2), valamint RoCE kábelhálózat (10.0.22.1 és 10.0.22.2).</li><li><strong>Lemez az első Sparkon.</strong> 170,8 GB súly + 1,8 GB vázlatmodell + kb. 43 GB Docker-kép ≈ 216 GB. Mia 500 GB-ot ajánl (minimum 200 GB).</li><li><strong>Felhasználónevek.</strong> Az NVIDIA playbookja azonos felhasználónevet vár mindkét gépen. A szkript a WORKER_USER változóból olvassa a másodikat (alapérték: mia).</li></ul>"
   space: joined
@@ -671,7 +671,7 @@ blocks:
   anchor: spark-step
   text:
     en: <p>The steps of this route:</p><ol><li><a href="t3://page?uid=current#spark-step-1">Connect the cable and check the link</a></li><li><a href="t3://page?uid=current#spark-step-2">Give the cable its own network</a></li><li><a href="t3://page?uid=current#spark-step-3">Set up SSH and SSHFS</a></li><li><a href="t3://page?uid=current#spark-step-4">Download the weights on the first Spark</a></li><li><a href="t3://page?uid=current#spark-step-5">Get the recipe and match its settings</a></li><li><a href="t3://page?uid=current#spark-step-6">Start both Sparks from the first one</a></li><li><a href="t3://page?uid=current#spark-step-7">Check that it answers</a></li><li><a href="t3://page?uid=current#spark-step-8">Connect your tools</a></li><li><a href="t3://page?uid=current#spark-step-9">Stop it</a></li></ol>
-    de: <p>Die Schritte dieses Wegs:</p><ol><li><a href="t3://page?uid=current#spark-step-1">Kabel stecken und Verbindung prüfen</a></li><li><a href="t3://page?uid=current#spark-step-2">Dem Kabel ein eigenes Netz geben</a></li><li><a href="t3://page?uid=current#spark-step-3">SSH und SSHFS einrichten</a></li><li><a href="t3://page?uid=current#spark-step-4">Die Gewichte auf den ersten Spark laden</a></li><li><a href="t3://page?uid=current#spark-step-5">Das Rezept holen und seine Einstellungen anpassen</a></li><li><a href="t3://page?uid=current#spark-step-6">Beide Spark vom ersten aus starten</a></li><li><a href="t3://page?uid=current#spark-step-7">Prüfen, dass es antwortet</a></li><li><a href="t3://page?uid=current#spark-step-8">Ihre Werkzeuge anbinden</a></li><li><a href="t3://page?uid=current#spark-step-9">Beenden</a></li></ol>
+    de: <p>Die Schritte dieses Wegs:</p><ol><li><a href="t3://page?uid=current#spark-step-1">Kabel stecken und Verbindung prüfen</a></li><li><a href="t3://page?uid=current#spark-step-2">Dem Kabel ein eigenes Netz geben</a></li><li><a href="t3://page?uid=current#spark-step-3">SSH und SSHFS einrichten</a></li><li><a href="t3://page?uid=current#spark-step-4">Die Gewichte auf den ersten Spark laden</a></li><li><a href="t3://page?uid=current#spark-step-5">Das Rezept holen und seine Einstellungen anpassen</a></li><li><a href="t3://page?uid=current#spark-step-6">Beide Spark vom ersten aus starten</a></li><li><a href="t3://page?uid=current#spark-step-7">Prüfen, dass es antwortet</a></li><li><a href="t3://page?uid=current#spark-step-8">Ihre Tools anbinden</a></li><li><a href="t3://page?uid=current#spark-step-9">Beenden</a></li></ol>
     zh: <p>此方式的步骤：</p><ol><li><a href="t3://page?uid=current#spark-step-1">连接线缆并检查链路</a></li><li><a href="t3://page?uid=current#spark-step-2">为线缆配置独立网络</a></li><li><a href="t3://page?uid=current#spark-step-3">配置 SSH 和 SSHFS</a></li><li><a href="t3://page?uid=current#spark-step-4">在第一台 Spark 上下载权重</a></li><li><a href="t3://page?uid=current#spark-step-5">获取方案并调整设置</a></li><li><a href="t3://page?uid=current#spark-step-6">从第一台启动两台 Spark</a></li><li><a href="t3://page?uid=current#spark-step-7">检查是否应答</a></li><li><a href="t3://page?uid=current#spark-step-8">连接您的工具</a></li><li><a href="t3://page?uid=current#spark-step-9">停止</a></li></ol>
     hu: <p>Az út lépései:</p><ol><li><a href="t3://page?uid=current#spark-step-1">A kábel csatlakoztatása és a kapcsolat ellenőrzése</a></li><li><a href="t3://page?uid=current#spark-step-2">Saját hálózat a kábelnek</a></li><li><a href="t3://page?uid=current#spark-step-3">Az SSH és az SSHFS beállítása</a></li><li><a href="t3://page?uid=current#spark-step-4">A súlyok letöltése az első Sparkra</a></li><li><a href="t3://page?uid=current#spark-step-5">A recept letöltése és beállításainak igazítása</a></li><li><a href="t3://page?uid=current#spark-step-6">Mindkét Spark indítása az elsőről</a></li><li><a href="t3://page?uid=current#spark-step-7">A válasz ellenőrzése</a></li><li><a href="t3://page?uid=current#spark-step-8">Eszközök kapcsolása</a></li><li><a href="t3://page?uid=current#spark-step-9">Leállítás</a></li></ol>
   items:
@@ -823,8 +823,8 @@ blocks:
       zh: 从第一台启动两台 Spark
       hu: Mindkét Spark indítása az elsőről
     text:
-      en: "<pre><code>./start_sglang.sh</code></pre><p>The script checks SSH and Docker on both Sparks and pulls ghcr.io/drowzeys/inkling-sglang-gb10:kvquant (about 43 GB, ~473 MB from keys). It copies the image to Spark 2, mounts the cache, and starts Spark 2 then Spark 1. It waits up to 20 minutes for the API (Mia expects 5–15 minutes; keys notes ~8 minutes to load). When ready, it prints “SGLang + DSpark is up and running!” with “Parallel: TP=2 nnodes=2”. If the log says “1/2 clients joined”, Spark 2 never started.</p>"
-      de: "<pre><code>./start_sglang.sh</code></pre><p>Das Skript prüft SSH und Docker auf beiden Spark und lädt ghcr.io/drowzeys/inkling-sglang-gb10:kvquant (ca. 43 GB, davon ~473 MB von keys). Danach kopiert es das Image, hängt den Cache ein und startet Spark 2 vor Spark 1. Es wartet bis zu 20 Minuten auf die API (Mia: 5–15 Min., keys: ~8 Min. Ladezeit). Bei Erfolg meldet es „SGLang + DSpark is up and running!“ mit „Parallel: TP=2 nnodes=2“. Zeigt das Log „1/2 clients joined“, startete Spark 2 nicht.</p>"
+      en: "<pre><code>./start_sglang.sh</code></pre><p>The script checks SSH and Docker on both Sparks and pulls ghcr.io/drowzeys/inkling-sglang-gb10:kvquant (about 43 GB, ~473 MB from keys). It copies the image to Spark 2, mounts the cache, and starts Spark 2 then Spark 1. It waits up to 20 minutes for the API (Mia expects 5–15 minutes; keys notes ~8 minutes to load). When ready, it confirms that SGLang + DSpark is up and running and prints “Parallel: TP=2 nnodes=2”. If the log says “1/2 clients joined”, Spark 2 never started.</p>"
+      de: "<pre><code>./start_sglang.sh</code></pre><p>Das Skript prüft SSH und Docker auf beiden Spark und lädt ghcr.io/drowzeys/inkling-sglang-gb10:kvquant (ca. 43 GB, davon ~473 MB von keys). Danach kopiert es das Image, hängt den Cache ein und startet Spark 2 vor Spark 1. Es wartet bis zu 20 Minuten auf die API (Mia: 5–15 Min., keys: ~8 Min. Ladezeit). Bei Erfolg bestätigt es den Start von SGLang + DSpark samt „Parallel: TP=2 nnodes=2“. Zeigt das Log „1/2 clients joined“, startete Spark 2 nicht.</p>"
       zh: "<pre><code>./start_sglang.sh</code></pre><p>脚本会检查两台 Spark 的 SSH 与 Docker，拉取 ghcr.io/drowzeys/inkling-sglang-gb10:kvquant（约 43 GB，其中约 473 MB 为 keys 的改动）。随后它把镜像复制到第二台并挂载缓存，先启动第二台再启动第一台。脚本最多等待 20 分钟（Mia 预计 5–15 分钟，keys 实测加载约 8 分钟）。就绪后会输出 “SGLang + DSpark is up and running!” 和 “Parallel: TP=2 nnodes=2”。若日志出现 “1/2 clients joined”，说明第二台未启动。</p>"
       hu: "<pre><code>./start_sglang.sh</code></pre><p>A szkript ellenőrzi az SSH-t és a Dockert mindkét Sparkon, majd letölti a ghcr.io/drowzeys/inkling-sglang-gb10:kvquant képet (kb. 43 GB, ~473 MB keys módosítása). Átmásolja a második Sparkra, csatolja a gyorsítótárat, és elindítja a második, majd az első gépet. Legfeljebb 20 percet vár az API-ra (Mia: 5–15 perc, keys: ~8 perc betöltés). Siker esetén kiírja: „SGLang + DSpark is up and running!” és „Parallel: TP=2 nnodes=2”. A „1/2 clients joined” üzenet azt jelzi, hogy a második Spark nem indult el.</p>"
   - title:
@@ -842,7 +842,7 @@ blocks:
         <p>Der Test des Rezepts, von jedem Rechner im Management-Netz:</p><pre><code>curl -s http://10.0.0.1:8888/v1/models | head
         curl -s http://10.0.0.1:8888/v1/completions \
           -H 'Content-Type: application/json' \
-          -d '{"model": "inkling-small", "prompt": "The capital of France is", "max_tokens": 12, "temperature": 0}'</code></pre><p>Die Antwort muss exakt „ Paris. The capital of Germany is Berlin. The capital of“ lauten. Das entspricht der Referenzausgabe ohne Cache-Quantisierung (keys) und bestätigt Cache sowie Entwurfsmodell. Das Log logs/sglang-head.log nennt die KV-Cache-Größe: Mia nennt 1.142.712 Tokens, keys 1.082.627 bei vollem Kontext.</p>
+          -d '{"model": "inkling-small", "prompt": "The capital of France is", "max_tokens": 12, "temperature": 0}'</code></pre><p>Die Antwort muss exakt „ Paris. The capital of Germany is Berlin. The capital of“ lauten. Das entspricht der Referenzausgabe ohne Cache-Quantisierung (keys) und bestätigt Cache sowie Draft-Modell. Das Log logs/sglang-head.log nennt die KV-Cache-Größe: Mia nennt 1.142.712 Tokens, keys 1.082.627 bei vollem Kontext.</p>
       zh: |-
         <p>方案自带测试，可在管理网络任意机器运行：</p><pre><code>curl -s http://10.0.0.1:8888/v1/models | head
         curl -s http://10.0.0.1:8888/v1/completions \
@@ -855,12 +855,12 @@ blocks:
           -d '{"model": "inkling-small", "prompt": "The capital of France is", "max_tokens": 12, "temperature": 0}'</code></pre><p>A válasznak pontosan ennek kell lennie: „ Paris. The capital of Germany is Berlin. The capital of”. Ez megegyezik a nem kvantált gyorsítótár referenciakimenetével (keys README), igazolva a gyorsítótár és a vázlatmodell működését. A logs/sglang-head.log jelzi a KV-gyorsítótárat: Mia 1 142 712, keys teljes kontextusnál 1 082 627 tokent közöl.</p>
   - title:
       en: Connect your tools
-      de: Ihre Werkzeuge anbinden
+      de: Ihre Tools anbinden
       zh: 连接您的工具
       hu: Eszközök kapcsolása
     text:
       en: "<p>The endpoint is the address below, the model name inkling-small. For nr-llm in TYPO3 use the adapter custom with this address. More on the overview page, in “Connect a local model to your tools”.</p><pre><code>http://10.0.0.1:8888/v1</code></pre>"
-      de: "<p>Der Endpunkt ist die Adresse unten, der Modellname inkling-small. Für nr-llm in TYPO3 nehmen Sie den Adapter custom mit dieser Adresse. Mehr auf der Übersichtsseite unter „Ein lokales Modell mit Ihren Werkzeugen verbinden“.</p><pre><code>http://10.0.0.1:8888/v1</code></pre>"
+      de: "<p>Der Endpunkt ist die Adresse unten, der Modellname inkling-small. Für nr-llm in TYPO3 nehmen Sie den Adapter custom mit dieser Adresse. Mehr auf der Übersichtsseite unter „Lokales Modell mit Ihren Tools verbinden“.</p><pre><code>http://10.0.0.1:8888/v1</code></pre>"
       zh: "<p>端点为下方地址，模型名称为 inkling-small。TYPO3 中的 nr-llm 请用 custom 适配器并填入此地址。更多内容见概览页的“把本地模型连接到您的工具”。</p><pre><code>http://10.0.0.1:8888/v1</code></pre>"
       hu: "<p>A végpont az alábbi cím, a modell neve inkling-small. A TYPO3-beli nr-llm-hez a custom adaptert használja ezzel a címmel. Bővebben az áttekintő oldal „Helyi modell bekötése az eszközeibe” részében.</p><pre><code>http://10.0.0.1:8888/v1</code></pre>"
   - title:
@@ -892,7 +892,7 @@ blocks:
   link: "@page:localmodels"
   link_text:
     en: Connect your tools
-    de: Ihre Werkzeuge anbinden
+    de: Ihre Tools anbinden
     zh: 连接您的工具
     hu: Eszközök kapcsolása
 - id: spark-help
@@ -965,7 +965,7 @@ blocks:
     hu: Mások által közzétett sebességek
   text:
     en: These are their measurements. The lab has not run Inkling Small.
-    de: Das sind deren Messungen. Das Labor hat Inkling Small nicht betrieben.
+    de: Das sind externe Messungen. Im Lab wurde Inkling Small nicht betrieben.
     zh: 以下是他人的测量结果。本实验室没有运行过 Inkling Small。
     hu: Ezek az ő méréseik. A labor nem futtatta az Inkling Smallt.
 - id: speeds
@@ -1015,7 +1015,7 @@ blocks:
       zh: 两台 DGX Spark
       hu: Két DGX Spark
     - en: NVFP4, SGLang, no draft model
-      de: NVFP4, SGLang, ohne Entwurfsmodell
+      de: NVFP4, SGLang, ohne Draft-Modell
       zh: NVFP4，SGLang，无草稿模型
       hu: NVFP4, SGLang, vázlatmodell nélkül
     - en: about 13 tokens/s
@@ -1082,7 +1082,7 @@ blocks:
   variant: info
   html:
     en: "<p><strong>The settings behind these numbers.</strong> keys used full recipe settings (4-bit KV cache, 1M context, draft block 7, temperature 0, 32 prompts per type). Results: 26.0 tokens/s for code explanation, 23.2 for chat. Mia used the same settings with 512 tokens per reply and 1–8 parallel requests. Per-request speed was 24.9 tokens/s (2), 18.8 (4) and 11.9 (8, 74.9 total).</p><p><strong>Why 24 and not 34 tokens per second.</strong> keys withdrew an earlier 34.3 tokens/s result on 1 August 2026. That test fed plain text without a chat template, which inflates draft-model hit rates. keys now advises planning with ~24 tokens/s for open-ended work and ~2× for short structured tasks. Mia’s README still cites “~34 tok/s per user” for one single request.</p>"
-    de: "<p><strong>Einstellungen hinter diesen Zahlen.</strong> keys testete mit vollen Rezeptwerten (4-Bit-KV-Cache, 1 Mio. Kontext, Entwurfsblock 7, Temperatur 0, 32 Prompts). Code-Erklärung erreichte 26,0 Tokens/s, Chat 23,2. Mia nutzte dieselben Werte mit 512 Tokens pro Antwort bei 1 bis 8 parallelen Anfragen. Pro Anfrage ergaben sich 24,9 Tokens/s (2), 18,8 (4) und 11,9 (8; gesamt 74,9).</p><p><strong>Warum 24 statt 34 Tokens pro Sekunde.</strong> keys zog frühere 34,3 Tokens/s am 1. August 2026 zurück. Jener Test nutzte Rohtext ohne Chat-Vorlage, was das Entwurfsmodell begünstigt. keys rät zu rund 24 Tokens/s bei offenen Aufgaben und etwa dem Doppelten bei kurzen strukturierten Aufgaben. Mias README nennt noch „~34 tok/s per user“ für eine Einzelanfrage.</p>"
+    de: "<p><strong>Einstellungen hinter diesen Zahlen.</strong> keys testete mit vollen Rezeptwerten (4-Bit-KV-Cache, 1 Mio. Kontext, Draft-Block 7, Temperatur 0, 32 Prompts). Code-Erklärung erreichte 26,0 Tokens/s, Chat 23,2. Mia nutzte dieselben Werte mit 512 Tokens pro Antwort bei 1 bis 8 parallelen Anfragen. Pro Anfrage ergaben sich 24,9 Tokens/s (2), 18,8 (4) und 11,9 (8; gesamt 74,9).</p><p><strong>Warum 24 statt 34 Tokens pro Sekunde.</strong> keys zog frühere 34,3 Tokens/s am 1. August 2026 zurück. Jener Test nutzte Rohtext ohne Chat-Template, was das Draft-Modell begünstigt. keys rät zu rund 24 Tokens/s bei offenen Aufgaben und etwa dem Doppelten bei kurzen strukturierten Aufgaben. Mias README nennt noch „~34 tok/s per user“ für eine Einzelanfrage.</p>"
     zh: "<p><strong>数据背后的测试条件。</strong>keys 使用完整方案配置（4 位 KV 缓存、100 万上下文、草稿块 7、温度 0、每类 32 条提示），代码解释 26.0 token/秒、聊天 23.2。Mia 在相同设置下每次回复 512 token、并发 1–8 路，单路速度分别为 24.9（2 路）、18.8（4 路）、11.9（8 路，总计 74.9）。</p><p><strong>为什么是 24 而非 34 token/秒。</strong>keys 于 2026 年 8 月 1 日撤回了早前的 34.3 token/秒，因该测试未套用聊天模板而高估了草稿模型命中率。keys 建议开放任务按约 24 token/秒规划，短结构化任务约两倍。Mia 的 README 仍标注单请求约 34 tok/s。</p>"
     hu: "<p><strong>A számok mögötti beállítások.</strong> keys a recept teljes beállításait használta (4 bites KV-gyorsítótár, 1M kontextus, 7-es vázlatblokk, 0 hőmérséklet, típusonként 32 prompt). Kódmagyarázatnál 26,0, csevegésnél 23,2 token/s adódott. Mia ugyanezzel, válaszonként 512 tokennel 1–8 párhuzamos kérést mért: kérésenként 24,9 (2), 18,8 (4) és 11,9 (8, összesen 74,9).</p><p><strong>Miért 24 és nem 34 token/s.</strong> keys 2026. augusztus 1-jén visszavonta a 34,3 token/s értéket. Az a próba csevegősablon nélküli nyers szöveget adott be, ami túlértékeli a vázlatmodellt. keys nyitott feladatoknál kb. 24 token/s-mal, rövid strukturált feladatoknál ennek duplájával javasol tervezni. Mia README-je egyetlen kérésre jelzi a „~34 tok/s per user” értéket.</p>"
   space: joined
@@ -1099,7 +1099,7 @@ blocks:
   variant: note
   html:
     en: "<p><strong>Not measured.</strong> The lab has not run Inkling Small, so there is no result on TYPO3 work. Thinking Machines reports 80.2% on SWE-bench Verified with a bash-only harness; that is the vendor’s own figure on general code, not TYPO3.</p>"
-    de: "<p><strong>Nicht gemessen.</strong> Das Labor hat Inkling Small nicht betrieben, daher gibt es kein Ergebnis zu TYPO3-Arbeit. Thinking Machines nennt 80,2 % bei SWE-bench Verified mit einer reinen Bash-Umgebung; das ist die eigene Angabe des Herstellers zu allgemeinem Code, nicht zu TYPO3.</p>"
+    de: "<p><strong>Nicht gemessen.</strong> Im Lab lief Inkling Small bisher nicht; eigene Ergebnisse zu TYPO3-Aufgaben gibt es daher nicht. Thinking Machines nennt 80,2 % bei SWE-bench Verified mit einer reinen Bash-Umgebung; das ist die eigene Angabe des Herstellers zu allgemeinem Code, nicht zu TYPO3.</p>"
     zh: "<p><strong>未测量。</strong>本实验室没有运行过 Inkling Small，因此没有 TYPO3 工作的结果。Thinking Machines 报告其在仅用 bash 的测试框架下 SWE-bench Verified 得分 80.2%；这是厂商自己针对通用代码的数据，并非 TYPO3。</p>"
     hu: "<p><strong>Nem mértük.</strong> A labor nem futtatta az Inkling Smallt, így TYPO3-munkára nincs eredmény. A Thinking Machines 80,2%-ot közöl a SWE-bench Verifieden, csak bash-t használó környezettel; ez a gyártó saját adata általános kódra, nem TYPO3-ra.</p>"
 - id: limits-intro
@@ -1115,7 +1115,7 @@ blocks:
   variant: warning
   html:
     en: "<p><strong>What does not work today.</strong></p><ul><li><strong>llama.cpp and Ollama:</strong> no release runs Inkling Small yet. Support in llama.cpp sits in draft pull request 25731 (open on 5 December 2026, updated 14 November). Ollama has no Inkling Small model, and Hugging Face GGUFs need that pull request.</li><li><strong>Other runtimes:</strong> vLLM and SGLang need NVIDIA or AMD data-centre or DGX hardware; MLX needs Apple silicon. Unsloth’s desktop app offers Inkling on macOS, Windows and Linux, with the same memory limits.</li><li><strong>Machines below 132 GB:</strong> a single machine under ~132 GB cannot run a 4-bit build. At 2 bits Unsloth lists 89 GB, with clear quality loss.</li><li><strong>The model itself:</strong> the model card notes hallucinations, imprecise instruction following, weaker long chats, a knowledge cutoff and possible bias. Always keep human review where results matter.</li></ul>"
-    de: "<p><strong>Was heute nicht funktioniert.</strong></p><ul><li><strong>llama.cpp und Ollama:</strong> Kein Release betreibt Inkling Small. Die Unterstützung steckt im offenen Entwurfs-PR 25731 (Stand 5. Dezember 2026, zuletzt aktualisiert am 14. November). Ollama führt kein Inkling-Small-Modell; GGUFs von Hugging Face brauchen diesen PR.</li><li><strong>Andere Laufzeiten:</strong> vLLM und SGLang erfordern NVIDIA-/AMD-Rechenzentrumshardware oder DGX; MLX erfordert Apple Silicon. Die Unsloth-App läuft auf macOS, Windows und Linux, braucht aber denselben Speicher.</li><li><strong>Rechner unter 132 GB:</strong> Unter rund 132 GB läuft kein 4-Bit-Build. Für 2 Bit nennt Unsloth 89 GB bei deutlichem Qualitätsverlust.</li><li><strong>Das Modell selbst:</strong> Die Model Card nennt Halluzinationen, ungenaues Befolgen von Anweisungen, schwächere Langgespräche, Wissensstichtag und mögliche Verzerrungen. Wo Ergebnisse zählen, bleibt menschliche Prüfung nötig.</li></ul>"
+    de: "<p><strong>Was heute nicht funktioniert.</strong></p><ul><li><strong>llama.cpp und Ollama:</strong> Kein Release betreibt Inkling Small. Die Unterstützung steckt im offenen Draft-PR 25731 (Stand 5. Dezember 2026, zuletzt aktualisiert am 14. November). Ollama führt kein Inkling-Small-Modell; GGUFs von Hugging Face brauchen diesen PR.</li><li><strong>Andere Runtimes:</strong> vLLM und SGLang erfordern NVIDIA-/AMD-Rechenzentrumshardware oder DGX; MLX erfordert Apple Silicon. Die Unsloth-App läuft auf macOS, Windows und Linux, braucht aber denselben Speicher.</li><li><strong>Rechner unter 132 GB:</strong> Unter rund 132 GB läuft kein 4-Bit-Build. Für 2 Bit nennt Unsloth 89 GB bei deutlichem Qualitätsverlust.</li><li><strong>Das Modell selbst:</strong> Die Model Card nennt Halluzinationen, ungenaues Befolgen von Anweisungen, schwächere Langgespräche, einen Knowledge-Cutoff und mögliche Verzerrungen. Wo Ergebnisse zählen, bleibt menschliche Prüfung nötig.</li></ul>"
     zh: "<p><strong>目前不可行的部分。</strong></p><ul><li><strong>llama.cpp 与 Ollama：</strong>尚无正式版支持 Inkling Small。llama.cpp 支持仍在未合并草稿 PR 25731 中（截至 2026 年 12 月 5 日，11 月 14 日更新）；Ollama 没有该模型，Hugging Face GGUF 需自行编译此 PR。</li><li><strong>其他运行环境：</strong>vLLM 与 SGLang 需 NVIDIA/AMD 数据中心卡或 DGX；MLX 需 Apple 芯片。Unsloth 桌面应用支持三大系统，但内存要求相同。</li><li><strong>低于 132 GB 的单机：</strong>无法运行 4 位版本；Unsloth 给出 2 位需 89 GB，但质量明显下降。</li><li><strong>模型本身：</strong>模型卡提示存在幻觉、指令遵循偏差、长对话退化、知识截止与潜在偏见，关键结果务必人工审核。</li></ul>"
     hu: "<p><strong>Ami ma nem működik.</strong></p><ul><li><strong>llama.cpp és Ollama:</strong> egyetlen kiadás sem futtatja az Inkling Smallt. A llama.cpp-támogatás a 25731-es nyitott vázlat-PR-ben van (2026. december 5., frissítve nov. 14.). Az Ollamában nincs ilyen modell, a GGUF-fájlokhoz ez a PR kell.</li><li><strong>Más futtatókörnyezetek:</strong> a vLLM és SGLang adatközponti NVIDIA/AMD hardvert vagy DGX-et kér; az MLX Apple silicont. Az Unsloth alkalmazás mindhárom rendszeren fut, azonos memóriaigénnyel.</li><li><strong>132 GB alatti egyedi gépek:</strong> 4 bites build nem fut el; 2 biten az Unsloth 89 GB-ot ad meg, érezhető minőségvesztéssel.</li><li><strong>Maga a modell:</strong> a modellkártya hallucinációt, pontatlan utasításkövetést, gyengülő hosszú párbeszédeket, tudáshatárt és torzításokat jelez. Fontos eredményeknél emberi ellenőrzés szükséges.</li></ul>"
 - id: family
@@ -1246,21 +1246,21 @@ blocks:
     url: https://github.com/ggml-org/llama.cpp/pull/25731
     group:
       en: Other runtimes, family and licence
-      de: Andere Laufzeiten, Familie und Lizenz
+      de: Andere Runtimes, Modellfamilie und Lizenz
       zh: 其他运行环境、模型系列与许可证
       hu: Más futtatókörnyezetek, modellcsalád és licenc
   - title: Inkling 2 Mini model card
     url: https://huggingface.co/thinkingmachines/Inkling-2-Mini
     group:
       en: Other runtimes, family and licence
-      de: Andere Laufzeiten, Familie und Lizenz
+      de: Andere Runtimes, Modellfamilie und Lizenz
       zh: 其他运行环境、模型系列与许可证
       hu: Más futtatókörnyezetek, modellcsalád és licenc
   - title: Apache 2.0 licence
     url: https://www.apache.org/licenses/LICENSE-2.0
     group:
       en: Other runtimes, family and licence
-      de: Andere Laufzeiten, Familie und Lizenz
+      de: Andere Runtimes, Modellfamilie und Lizenz
       zh: 其他运行环境、模型系列与许可证
       hu: Más futtatókörnyezetek, modellcsalád és licenc
   collapsed: true

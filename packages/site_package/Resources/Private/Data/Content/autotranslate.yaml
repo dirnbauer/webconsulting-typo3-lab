@@ -1,14 +1,14 @@
 page:
   title: The ferry that moved on paper
   nav_title: Autotranslate
-  seo_title: The ferry that moved on paper | Autotranslate in TYPO3
+  seo_title: The ferry that moved on paper | Autotranslate
   abstract: A river, two landings and a missing word. Follow a field note from the riverbank to a bilingual town bulletin in this Autotranslate example.
   description: Read a short story about a river survey and see how TYPO3 Autotranslate handles headings, rich text and four image descriptions in English and German.
 
 elements:
   opening:
     CType: desiderio_headerpage
-    eyebrow: Autotranslate · A story in four pictures
+    eyebrow: Autotranslate demo
     header: The ferry that moved on paper
     subheadline: Every Thursday, Mara collects a bottle of river water at the old ferry. One morning a letter arrives from a man who can see the landing from his kitchen. He has never seen her there.
 
@@ -41,7 +41,7 @@ elements:
     image: lab-bench.jpg
     alternative: A technician in blue gloves holds a pipette beside a wire rack of capped sample bottles on a laboratory bench.
     content: |-
-      <p>At the laboratory the bottle goes into a wire rack. Its label reads <strong>F17</strong>. The same three characters appear on a shelf, in a spreadsheet and on the spine of a green folder so old that the plastic has split at both corners.</p>
+      <p>At the laboratory the bottle goes into a wire rack. Its label reads <strong>F17</strong>. Those three characters appear on a shelf, in a spreadsheet and on a green folder. The plastic has split at both corners.</p>
       <p>Inside the cover is a photograph of the ferry. A woman in a white apron is wheeling a bicycle down the steps beside the kitchen. Across the water, much further along than Mara would have guessed, a boy is waiting with a basket. Behind him she recognises the slab where she leaves her coat.</p>
       <p>She had always pictured the crossing as a straight line across the page. It ran diagonally. The old ferry had two addresses, and for thirty years the laboratory had needed only one of them.</p>
 
@@ -52,7 +52,7 @@ elements:
     image: lib-editorial-notes-79c619d6.webp
     alternative: A hand writes in an open notebook beside a silver laptop and a green cup of coffee.
     content: |-
-      <p>I edit the town bulletin. I am also the person who cut the words after the comma. We print the English and German editions side by side, and in the space I had left above the fold, the German heading ran to a third line. I shortened both versions until the columns matched.</p>
+      <p>I edit the town bulletin. I am also the person who cut the words after the comma. We print the English and German editions side by side. Above the fold, the German heading ran to a third line, so I shortened both versions until the columns matched.</p>
       <p>On Friday Mara brings me the drawing and the photograph. We try half a dozen ways of describing the spot before she asks me where I would go if I wanted to find her. I put my finger on the striped post.</p>
       <p>In the next issue we print <em>at the old ferry landing beside the gauge, on the left bank looking downstream</em>. The German takes an extra line. I borrow it from the weather forecast.</p>
       <p>On Thursday a second letter arrives. There is no drawing this time. “I found you,” it says. “How do you take your coffee?”</p>
@@ -62,5 +62,5 @@ elements:
     variant: note
     header: How would you translate “landing”?
     content: |-
-      <p>This story is fiction. In the offline demo, the <a href="https://extensions.typo3.org/extension/autotranslate">Autotranslate extension for TYPO3</a> looks up each passage in a local translation memory prepared for this story. In the German version, would a reader looking for the ferry find a place to board a boat or a space at the top of a staircase?</p>
+      <p>This story is fiction. In the offline demo, the <a href="https://extensions.typo3.org/extension/autotranslate">Autotranslate extension for TYPO3</a> looks up each passage in a local translation memory prepared for this story. In German, would a reader find a boat landing or the top of a staircase?</p>
       <p>When reviewing the translation, follow the directions with a finger on the drawing you imagine. Check that <strong>F17</strong> still matches the bottle. Then read the four image descriptions without looking at the pictures. Can you tell where the notebook was left?</p>

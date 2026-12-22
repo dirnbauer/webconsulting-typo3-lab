@@ -3,8 +3,8 @@ parent: root
 slug: /desiderio/extensions/downloads
 uid: 10994
 title: &name
-  en: 'Protected downloads: files only for those who may have them'
-  de: 'Geschützte Downloads: Dateien nur für Berechtigte'
+  en: 'Protected downloads for TYPO3'
+  de: 'Geschützte Downloads für TYPO3'
   zh: '受保护的下载：文件仅供有权限的人使用'
   hu: 'Védett letöltések: fájlok csak jogosultaknak'
 nav_title:
@@ -60,7 +60,7 @@ blocks:
       - icon: user
         title: {en: 'Get a demo account', de: 'Demokonto anlegen', zh: '创建演示账户', hu: 'Demófiók létrehozása'}
         text:
-          en: '<p>The second page needs a login. The registration takes a minute and sends no e-mail.</p>'
+          en: '<p>The second page needs a login. The registration takes a minute and sends no email.</p>'
           de: '<p>Die zweite Seite verlangt einen Login. Die Registrierung dauert eine Minute und verschickt keine E-Mail.</p>'
           zh: '<p>第二个页面需要登录。注册只需一分钟，且不会发送邮件。</p>'
           hu: '<p>A második oldalhoz be kell jelentkezni. A regisztráció egy percig tart, és nem küld e-mailt.</p>'
@@ -87,7 +87,7 @@ blocks:
       - {en: 'File for the project team', de: 'Datei für das Projektteam', zh: '项目团队文件', hu: 'A projektcsapat fájlja'}
     rows:
       -
-        - {en: 'Visitor without login', de: 'Besuch ohne Login', zh: '未登录的访客', hu: 'Látogató bejelentkezés nélkül'}
+        - {en: 'Visitor without login', de: 'Ohne Login', zh: '未登录的访客', hu: 'Látogató bejelentkezés nélkül'}
         - &file {en: 'Gets the file', de: 'Bekommt die Datei', zh: '可以下载', hu: 'Megkapja a fájlt'}
         - &login {en: 'Is sent to the login', de: 'Kommt zum Login', zh: '转到登录页', hu: 'A bejelentkezéshez jut'}
         - *login
@@ -107,7 +107,7 @@ blocks:
         - &no {en: 'Access denied', de: 'Zugriff verweigert', zh: '拒绝访问', hu: 'Hozzáférés megtagadva'}
         - *no
       -
-        - {en: 'Anybody with an expired link', de: 'Beliebige Person mit abgelaufenem Link', zh: '任何人，使用过期链接', hu: 'Bárki lejárt hivatkozással'}
+        - {en: 'Anybody with an expired link', de: 'Jemand mit abgelaufenem Link', zh: '任何人，使用过期链接', hu: 'Bárki lejárt hivatkozással'}
         - {en: 'Public links do not expire', de: 'Öffentliche Links laufen nicht ab', zh: '公开链接不会过期', hu: 'A nyilvános hivatkozás nem jár le'}
         - &noaccess {en: 'No file', de: 'Keine Datei', zh: '无法下载', hu: 'Nincs fájl'}
         - *noaccess
@@ -131,7 +131,7 @@ blocks:
       - title: {en: 'Secure Downloads checks it', de: 'Secure Downloads prüft ihn', zh: 'Secure Downloads 进行检查', hu: 'A Secure Downloads ellenőrzi'}
         text:
           en: '<p>The signature must be right, the link must not have expired and the logged-in member must be the one in the link.</p>'
-          de: '<p>Die Signatur muss stimmen, der Link darf nicht abgelaufen sein, und das angemeldete Mitglied muss das im Link genannte sein.</p>'
+          de: '<p>Die Signatur muss stimmen, der Link darf noch nicht abgelaufen sein und das angemeldete Mitglied muss zum Link passen.</p>'
           zh: '<p>签名必须正确，链接不能过期，且当前登录的会员必须与链接中的会员一致。</p>'
           hu: '<p>Az aláírásnak helyesnek kell lennie, a hivatkozás nem járhatott le, és a bejelentkezett tagnak egyeznie kell a hivatkozásban szereplővel.</p>'
       - title: {en: 'PHP sends the file', de: 'PHP liefert die Datei', zh: '由 PHP 发送文件', hu: 'A PHP küldi el a fájlt'}
@@ -165,7 +165,7 @@ blocks:
       - title: {en: 'Narrow the settings', de: 'Einstellungen eingrenzen', zh: '收紧设置', hu: 'A beállítások szűkítése'}
         text:
           en: '<p>As installed, the extension also signs the links to all public images in <code>fileadmin</code>. The settings below leave them alone.</p>'
-          de: '<p>Ab Werk signiert die Extension auch die Links zu allen öffentlichen Bildern in <code>fileadmin</code>. Die Einstellungen unten lassen diese in Ruhe.</p>'
+          de: '<p>Standardmäßig signiert die Extension auch die Links zu allen öffentlichen Bildern in <code>fileadmin</code>. Die Einstellungen unten schließen diese aus.</p>'
           zh: '<p>默认情况下，扩展还会给 <code>fileadmin</code> 中所有公开图片的链接签名。下面的设置可避免这种情况。</p>'
           hu: '<p>Alapállapotban a bővítmény a <code>fileadmin</code> összes nyilvános képének hivatkozását is aláírja. Az alábbi beállítások ezeket érintetlenül hagyják.</p>'
       - title: {en: 'Create the file storage', de: 'Dateispeicher anlegen', zh: '创建文件存储', hu: 'A fájltároló létrehozása'}
@@ -177,7 +177,7 @@ blocks:
       - title: {en: 'Place the file list', de: 'Dateiliste platzieren', zh: '放置文件列表', hu: 'A fájllista elhelyezése'}
         text:
           en: '<p>Use the content element “File Links” and limit its access to the group that may have the files.</p>'
-          de: '<p>Verwenden Sie das Inhaltselement „Dateilinks“ und beschränken Sie den Zugriff auf die Gruppe, die die Dateien haben darf.</p>'
+          de: '<p>Verwenden Sie das Content-Element „Dateilinks“ und beschränken Sie den Zugriff auf die berechtigte Gruppe.</p>'
           zh: '<p>使用内容元素“File Links”，并将其访问权限限制为允许获取文件的用户组。</p>'
           hu: '<p>Használja a „File Links” tartalmi elemet, és korlátozza a hozzáférését arra a csoportra, amelyik megkaphatja a fájlokat.</p>'
   - id: setup-code
@@ -217,7 +217,7 @@ blocks:
         open: true
         text:
           en: '<p>With the group check, a link works for everybody who shares a group with its owner. TYPO3 puts all logged-in users into one common group, so every member could use a link that was passed on. Without the check, a link belongs to one member. Who sees the list is still decided by the access settings of the element.</p>'
-          de: '<p>Mit der Gruppenprüfung funktioniert ein Link bei allen, die eine Gruppe mit der Besitzerin oder dem Besitzer teilen. TYPO3 ordnet alle Angemeldeten einer gemeinsamen Gruppe zu. Jedes Mitglied könnte also einen weitergegebenen Link benutzen. Ohne diese Prüfung gehört ein Link genau einem Mitglied. Wer die Liste sieht, regeln weiterhin die Zugriffsrechte des Elements.</p>'
+          de: '<p>Mit der Gruppenprüfung funktioniert ein Link für alle, die in derselben Gruppe sind. TYPO3 ordnet alle Angemeldeten einer gemeinsamen Gruppe zu. Jedes Mitglied könnte also einen weitergegebenen Link nutzen. Ohne diese Prüfung gilt ein Link genau für ein Mitglied. Wer die Liste sieht, regeln weiterhin die Zugriffsrechte des Elements.</p>'
           zh: '<p>启用用户组检查后，只要与链接所有者同属一个用户组，就能使用该链接。TYPO3 会把所有已登录用户归入同一个公共组，因此任何会员都能使用被转发的链接。关闭此检查后，每个链接只属于一位会员；谁能看到列表，仍由元素的访问设置决定。</p>'
           hu: '<p>Csoportellenőrzéssel a hivatkozás mindenkinél működik, akinek van közös csoportja a tulajdonosával. A TYPO3 minden bejelentkezett felhasználót egy közös csoportba sorol, így bármelyik tag használhatná a továbbadott hivatkozást. Az ellenőrzés nélkül egy hivatkozás egyetlen tagé. Azt, hogy ki látja a listát, továbbra is az elem hozzáférési beállításai döntik el.</p>'
       - title: {en: 'How long a link works', de: 'Wie lange ein Link funktioniert', zh: '链接的有效期', hu: 'Meddig működik a hivatkozás'}
@@ -235,7 +235,7 @@ blocks:
       - title: {en: 'Large files', de: 'Große Dateien', zh: '大文件', hu: 'Nagy fájlok'}
         text:
           en: '<p>PHP is busy as long as it sends a file. With nginx the extension can hand this work to the web server; with Apache it cannot.</p>'
-          de: '<p>PHP ist beschäftigt, solange es eine Datei ausliefert. Mit nginx kann die Extension diese Arbeit an den Webserver abgeben, mit Apache nicht.</p>'
+          de: '<p>Solange PHP eine Datei ausliefert, bleibt der Prozess belegt. Mit nginx übernimmt das der Webserver, mit Apache nicht.</p>'
           zh: '<p>PHP 在发送文件期间会一直被占用。使用 nginx 时，扩展可以把发送工作交给 Web 服务器；使用 Apache 时则不行。</p>'
           hu: '<p>A PHP addig foglalt, amíg a fájlt küldi. Nginx esetén a bővítmény ezt a webkiszolgálóra bízhatja, Apache esetén nem.</p>'
   - id: thanks

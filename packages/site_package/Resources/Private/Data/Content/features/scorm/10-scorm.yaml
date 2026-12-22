@@ -29,7 +29,7 @@ blocks:
       hu: 'Mi az a SCORM?'
     text:
       en: 'SCORM stands for Sharable Content Object Reference Model. It is a standard that lets you use the same online course on different learning platforms. Course authors bundle the lessons, images and quizzes into a ZIP file. Here, the LMS3 player opens the course in TYPO3 and receives updates from it about your progress and quiz scores. If you pause at question three, for example, the course can take you back to that question on your next visit.'
-      de: 'SCORM steht für Sharable Content Object Reference Model. Mit diesem Standard lässt sich derselbe Onlinekurs auf verschiedenen Lernplattformen nutzen. Wer den Kurs erstellt, packt Lektionen, Bilder und Quizfragen in eine ZIP-Datei. Hier öffnet der LMS3-Player den Kurs in TYPO3 und der Kurs meldet ihm Ihren Lernstand und Ihre Ergebnisse. Wenn Sie zum Beispiel bei der dritten Frage eine Pause machen, können Sie beim nächsten Besuch genau dort weitermachen.'
+      de: 'SCORM steht für Sharable Content Object Reference Model. Mit diesem Standard lässt sich derselbe Onlinekurs auf verschiedenen Lernplattformen nutzen. Wer den Kurs erstellt, packt Lektionen, Bilder und Quizfragen in eine ZIP-Datei. Hier öffnet der LMS3-Player den Kurs direkt in TYPO3 und erhält vom Kurs Ihren Lernstand und Ihre Ergebnisse. Wenn Sie zum Beispiel bei der dritten Frage eine Pause machen, können Sie beim nächsten Besuch genau dort weitermachen.'
       zh: 'SCORM 的全称是 Sharable Content Object Reference Model（可共享内容对象参考模型）。有了这套标准，同一门在线课程就能在不同的学习平台上使用。课程制作者将课程内容、图片和测验打包成一个 ZIP 文件。在这里，LMS3 播放器会在 TYPO3 中打开课程，课程则将学习进度和测验成绩传给播放器。比如，您在第 3 题暂停，下次打开课程时就可以从这一题继续。'
       hu: 'A SCORM a Sharable Content Object Reference Model rövidítése. Ez a szabvány lehetővé teszi, hogy ugyanazt az online tanfolyamot több oktatási felületen is használja. A kurzus készítője egy ZIP-fájlba csomagolja a leckéket, a képeket és a kvízeket. Itt az LMS3 lejátszó nyitja meg a kurzust a TYPO3-ban, a kurzus pedig jelzi a lejátszónak, hogy Ön hol tart és hány pontot ért el. Ha például a harmadik kérdésnél szünetet tart, legközelebb onnan folytathatja.'
     link_text:
@@ -62,7 +62,7 @@ blocks:
         title: Procrastination 101
         text:
           en: '<p>English · SCORM 1.2</p><p>Tick a few boxes, save and leave. Come back to see which choices the course remembers.</p>'
-          de: '<p>Englisch · SCORM 1.2</p><p>Ein paar Kästchen ankreuzen, speichern und aussteigen. Was merkt sich der Kurs bis zum nächsten Besuch?</p>'
+          de: '<p>Englisch · SCORM 1.2</p><p>Ein paar Checkboxen ankreuzen, speichern und aussteigen. Was merkt sich der Kurs bis zum nächsten Besuch?</p>'
           zh: '<p>英语 · SCORM 1.2</p><p>勾选几项，保存并退出。再打开课程，看看它记住了哪些选择。</p>'
           hu: '<p>Angol · SCORM 1.2</p><p>Jelöljön be néhány négyzetet, mentsen és lépjen ki. Mire emlékszik a tanfolyam, amikor visszatér?</p>'
         link: '@page:scormresume'
@@ -132,7 +132,7 @@ blocks:
       zh: '<p>请在两台设备上使用同一演示账户。访客进度保留在原浏览器中。</p>'
       hu: '<p>Mindkét eszközön ugyanazzal a demófiókkal lépjen be. A vendégként elért eredmény az eredeti böngészőben marad.</p>'
     link: 't3://page?uid=@/desiderio/extensions/login'
-    link_text: {en: Sign in before starting, de: Vor Kursbeginn anmelden, zh: 开始前登录, hu: Bejelentkezés kezdés előtt}
+    link_text: {en: Sign in first, de: Zuerst anmelden, zh: 开始前登录, hu: Bejelentkezés kezdés előtt}
   - id: setup
     type: section
     header: {en: How editors add a course, de: So fügt die Redaktion einen Kurs hinzu, zh: 编辑如何添加课程, hu: Tanfolyam hozzáadása szerkesztőként}
@@ -148,13 +148,13 @@ blocks:
       - title: {en: Attach the file, de: Datei zuordnen, zh: 关联文件, hu: A fájl csatolása}
         text:
           en: '<p>Upload the ZIP to fileadmin in Media. Create a SCORM package record and select that file.</p>'
-          de: '<p>Laden Sie das ZIP unter Medien in fileadmin hoch. Legen Sie einen SCORM-Paketdatensatz an und wählen Sie die Datei aus.</p>'
+          de: '<p>Laden Sie die ZIP-Datei unter Medien in fileadmin hoch. Legen Sie einen SCORM-Paketdatensatz an und wählen Sie die Datei aus.</p>'
           zh: '<p>在媒体中把 ZIP 上传至 fileadmin。创建 SCORM 包记录并选择文件。</p>'
           hu: '<p>A Média modulban töltse fel a ZIP-et a fileadmin mappába. Hozzon létre egy SCORM-csomagrekordot és válassza ki a fájlt.</p>'
       - title: {en: Place one player per page, de: Einen Player pro Seite einfügen, zh: 每页放置一个播放器, hu: Oldalanként egy lejátszó}
         text:
           en: '<p>Add the LMS3 player, select the package and choose All visitors. The unpacked files have public URLs. Use material you can share publicly.</p>'
-          de: '<p>Fügen Sie den LMS3-Player ein, wählen Sie das Paket und alle Besucher als Zielgruppe. Die entpackten Dateien sind öffentlich erreichbar. Verwenden Sie nur frei zugängliche Inhalte.</p>'
+          de: '<p>Fügen Sie den LMS3-Player ein, wählen Sie das Paket und als Zielgruppe „Alle Besucher“. Die entpackten Dateien sind öffentlich erreichbar. Verwenden Sie nur frei zugängliche Inhalte.</p>'
           zh: '<p>添加 LMS3 播放器，选择包并允许所有人访问。解压后的文件有公开网址，请仅使用可公开分享的内容。</p>'
           hu: '<p>Adja hozzá az LMS3 lejátszót, válassza ki a csomagot és az összes látogatót. A kicsomagolt fájlok nyilvánosak, ezért csak közzétehető anyagot használjon.</p>'
   - id: sources
