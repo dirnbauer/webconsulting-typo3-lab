@@ -7,9 +7,9 @@ namespace Webconsulting\SitePackage\Features\PagePassword;
 /** The site configuration points to UNLOCK. Only the invitation belongs in the menu. */
 final class Demo
 {
-    public const int INTRO = 11169;
-    public const int UNLOCK = 11170;
-    public const int SECRET = 11171;
+    public const int INTRO = 12290;
+    public const int UNLOCK = 12291;
+    public const int SECRET = 12292;
     public const string PARENT = '/desiderio/extensions';
     public const string SLUG = self::PARENT . '/page-password';
     public const string PASSWORD = 'Studio-27';
