@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Webconsulting\SitePackage\Command;
 
+use ApacheSolrForTypo3\Solr\IndexQueue\Queue;
 use Symfony\Component\Console\Attribute\AsCommand;
 use Symfony\Component\Console\Command\Command;
 use Symfony\Component\Console\Input\InputInterface;
@@ -15,9 +16,11 @@ use TYPO3\CMS\Core\Core\Bootstrap;
 use TYPO3\CMS\Core\Core\Environment;
 use TYPO3\CMS\Core\Database\ConnectionPool;
 use TYPO3\CMS\Core\Site\SiteFinder;
+use TYPO3\CMS\Core\Utility\GeneralUtility;
 use WapplerSystems\Commerce\Product\ProductRowRepository;
 use Webconsulting\SitePackage\Features\Shop\Nook;
 use Webconsulting\SitePackage\Features\Shop\NookCatalogue;
+use Webconsulting\SitePackage\Features\Shop\NookTranslations;
 use Webconsulting\SitePackage\Features\Shop\ShopProducts;
 use Webconsulting\SitePackage\Features\Shop\ShopRecords;
 use Webconsulting\SitePackage\Features\Shop\ShopReviews;
@@ -62,6 +65,14 @@ final class SeedShopCommand extends Command
         $pages = $this->pages();
         $products = NookCatalogue::read();
         $reviews = ShopReviews::read(array_keys($products));
+        $translations = [];
+        foreach ($this->sites->getSiteByIdentifier('desiderio')->getLanguages() as $language) {
+            if ($language->getLanguageId() !== 0) {
+                $translations[$language->getLanguageId()] = NookTranslations::catalogue(
+                    $language->getLocale()->getLanguageCode(), $products, $reviews,
+                );
+            }
+        }
         $images = $this->products->images($products);
         $files = array_sum(array_map(count(...), $images));
         $existing = $this->pool->getConnectionForTable(ProductRowRepository::TABLE)->count(
@@ -102,10 +113,12 @@ final class SeedShopCommand extends Command
             $this->content($pid, $plugin);
         }
         $this->checkout();
-        $changed = $this->products->seed($products, $categories, $images, $reviews);
+        $changed = $this->products->seed($products, $categories, $images, $reviews, $translations);
         if ($changed + $this->records->writes > 0) {
             // An image replaced in fileadmin can change a whole listing
             // without a change to the page or the product's file reference.
+            // The public shop page also carries the Open Data collections.
+            GeneralUtility::makeInstance(Queue::class)->updateItem('pages', Nook::SHOP, time());
             $ids = [...array_keys($pages), $pages[Nook::SHOP]['pid']];
             $this->caches->flushCachesInGroupByTags('pages', array_map(static fn(int $id): string => 'pageId_' . $id, $ids));
         }

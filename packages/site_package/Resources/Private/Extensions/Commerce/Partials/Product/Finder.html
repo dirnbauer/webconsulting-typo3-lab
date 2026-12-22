@@ -48,7 +48,7 @@
                 <li data-terms="{entry.terms}" data-score="{piece.ratingAverage}" data-price="{piece.price.price}" data-width="{entry.width}">
                     <f:link.action action="show" controller="Product" extensionName="WsCommerce" pluginName="ProductDetail" pageUid="{settings.detailPid}" arguments="{product:piece.uid}">
                     <f:if condition="{piece.image}"><f:image image="{piece.image}" width="128c" height="128c" alt="" loading="lazy" decoding="async" /></f:if>
-                    <span class="nook-match" lang="en">
+                    <span class="nook-match">
                         <strong>{piece.title}</strong>
                         <span>{entry.problem}</span>
                         <f:if condition="{entry.dimensions}"><span class="nook-match-size">{entry.dimensions}</span></f:if>

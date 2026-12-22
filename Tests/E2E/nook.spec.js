@@ -1,3 +1,4 @@
+import { readFileSync } from "node:fs";
 import { expect, test } from "@playwright/test";
 
 const shop = "/desiderio/extensions/shop/";
@@ -54,6 +55,48 @@ test("translated category pages keep the shop navigation and link to the same ca
     await expect(page.locator(".nook-card-link").first()).toHaveAttribute("href", new RegExp("^" + prefix + shop + "product/"));
   }
 });
+
+const catalogue = locale => JSON.parse(readFileSync(
+  new URL(`../../packages/site_package/Resources/Private/Data/Shop/${locale}.json`, import.meta.url), "utf8",
+));
+
+for (const [locale, material] of [["de", "Eiche"], ["hu", "tölgy"], ["zh", "橡木"]]) {
+  test(`the ${locale} storefront carries translated product copy through search, reviews and bag`, async ({page}) => {
+    const texts = catalogue(locale);
+    const chair = texts["NK-021"];
+    const shelf = texts["NK-001"];
+    await open(page, "/" + locale + shop);
+    await expect(page.locator(".nook-note")).toContainText("Sven Wappler");
+    const card = page.locator('.nook-card[data-sku="NK-001"]');
+    await expect(card.locator("h3")).toHaveText(shelf.name);
+    await expect(card.locator("img").last()).toHaveAttribute("alt", shelf.imageAlt[2]);
+    await page.locator("[data-open-finder]").click();
+    const finder = page.locator(".nook-finder");
+    const search = finder.getByRole("searchbox");
+    await search.fill(material + " NK-001");
+    await expect(finder.locator("li:visible strong")).toHaveText(shelf.name);
+    await search.fill(chair.name);
+    await finder.locator("li:visible a").click();
+    await expect(page.locator(".nook-title")).toHaveText(chair.name);
+    await expect(page.locator(".nook-problem")).toHaveText(chair.problem);
+    await expect(page.locator(".nook-problem + p")).toHaveText(chair.description);
+    await expect(page.locator(".nook-facts dd")).toHaveText([chair.dimensions, chair.material, chair.color]);
+    await expect(page.locator("[data-zoom] img").first()).toHaveAttribute("alt", chair.imageAlt[0]);
+    const feedback = page.locator(".nook-feedback > li");
+    await expect(feedback).toHaveCount(chair.reviews.length);
+    for (const review of chair.reviews) {
+      const item = feedback.filter({hasText: review.title});
+      await expect(item.locator("p")).toHaveText(review.body);
+      if (review.answer) await expect(item.locator("blockquote span")).toHaveText(review.answer);
+    }
+    await page.locator(".nook-detail [data-buy] [type=submit]").click();
+    await expect(page.locator("[data-count]")).toHaveText("1");
+    await page.locator(".nook-bag").click();
+    await expect(page.locator(".nook-preview strong")).toHaveText(chair.name);
+    await page.goto(shop + "cart/");
+    await expect(page.locator(".nook-preview strong")).toHaveText("Cove Reading Chair");
+  });
+}
 
 test("enlarged text keeps the mobile shop actions and search results in reach", async ({page}) => {
   await page.setViewportSize({width: 320, height: 740});

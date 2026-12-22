@@ -23,7 +23,11 @@ final class NookPhotosViewHelper extends AbstractViewHelper
     public function render(): array
     {
         return $this->images->all(array_map(
-            static fn(ProductCard $card): array => ['uid' => $card->uid],
+            // The card's first image already resolved the language fallback.
+            static fn(ProductCard $card): array => [
+                'uid' => $card->uid,
+                '_LOCALIZED_UID' => $card->image?->getReferenceProperty('uid_foreign'),
+            ],
             array_values($this->arguments['products']),
         ));
     }

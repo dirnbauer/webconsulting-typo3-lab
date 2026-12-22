@@ -18,14 +18,14 @@
                     <a href="#reviews"><shop:rating score="{product.ratingAverage}" count="{product.ratingCount}" /></a>
                 </f:if>
             </div>
-            <p class="nook-problem" lang="en">{product.shortDescription}</p>
-            <p lang="en">{product.description}</p>
+            <p class="nook-problem">{product.shortDescription}</p>
+            <p>{product.description}</p>
             <dl class="nook-facts">
                 <f:for each="{detail.groups}" as="group">
                     <f:for each="{group.attributes}" as="attribute">
                         <div>
                             <dt><f:translate key="site_package.nook:attribute.{attribute.code}" default="{attribute.label}" /></dt>
-                            <dd lang="en">{attribute.text}</dd>
+                            <dd>{attribute.text}</dd>
                         </div>
                     </f:for>
                 </f:for>

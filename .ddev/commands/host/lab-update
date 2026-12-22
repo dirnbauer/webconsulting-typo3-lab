@@ -129,7 +129,7 @@ for topic in glossary jobs members downloads addresses open-data solr-content pa
 done
 # Keep the single illustrated translation reproducible, even without an API account.
 ddev exec "${reseed[@]}" vendor/bin/typo3 sitepackage:seed-autotranslate --translate-de-local --no-interaction
-# The shop pages are created after the general translation pass. Leave the product folder in English.
+# Translate the new shop pages. The shop seeder already localized the products and image descriptions.
 ddev exec "${reseed[@]}" vendor/bin/typo3 sitepackage:content:translate --site=desiderio --pages=12300 --recursive --tables=pages,tt_content --no-interaction
 # The reseed creates the start page's elements anew, as full-width tiles. The
 # start page is "Stage and Wall": its backend layout and the tile widths of

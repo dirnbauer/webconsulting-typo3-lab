@@ -42,7 +42,7 @@ final class ShopRecords
     public function ensure(string $table, int $pid, array $identity, array $fields = [], int $after = 0): int
     {
         if (isset($GLOBALS['TCA'][$table]['ctrl']['languageField'])) {
-            $identity['sys_language_uid'] = 0;
+            $identity['sys_language_uid'] ??= 0;
         }
         $row = $this->find($table, ['pid' => $pid, 'deleted' => 0] + $identity);
         if ($row === null) {

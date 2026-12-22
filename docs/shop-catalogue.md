@@ -23,6 +23,21 @@ Keep each SKU stable when editing a product. In the shop, `problem` is the short
 and `description` explains how the piece works. `imagePrompt` describes its shape and
 materials. The three entries in `imageAlt` follow the planned views for each SKU.
 
+Keep the German, Hungarian and Simplified Chinese files beside the English sources.
+Each entry uses the same SKU, model name, measurements, image order and review
+positions. Prices, star ratings and slugs come from the original catalogue.
+`sitepackage:seed-shop --require-images --dry-run` validates all three files.
+Run it without `--dry-run` to save product translations, WS Commerce attribute
+values and localised FAL references. The images themselves remain shared.
+
+The site package keeps product links and reviews on the original product.
+TYPO3 normally copies inline children when it synchronises excluded fields.
+The [TCA override](../packages/site_package/Configuration/TCA/Overrides/tx_wscommerce_domain_model_product.php)
+keeps these relationships editable on the original. The review partial renders
+the matching translation only for approved demo entries whose text still
+matches the source. Editing or removing a shop reply takes precedence.
+Refresh the Solr page index after changing the catalogue or moderation state.
+
 | File under `public/fileadmin/nook/<SKU>/` | Shot |
 | --- | --- |
 | `1.webp` | The whole piece in the studio, with a clear outline |

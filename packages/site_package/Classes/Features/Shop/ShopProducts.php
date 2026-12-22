@@ -18,6 +18,7 @@ use WapplerSystems\Commerce\Product\ProductValueService;
 
 /**
  * @phpstan-import-type Product from NookCatalogue
+ * @phpstan-import-type Copy from NookTranslations
  * @phpstan-import-type Review from ShopReviews
  */
 final readonly class ShopProducts
@@ -34,12 +35,12 @@ final readonly class ShopProducts
 
     /**
      * @param array<string, Product> $products
-     * @return array<string, array<string, string>> FAL identifiers to alternative texts, per SKU
+     * @return array<string, array<int, string>> image position to FAL identifier, per SKU
      */
     public function images(array $products): array
     {
         $files = [];
-        foreach ($products as $sku => $product) {
+        foreach (array_keys($products) as $sku) {
             $files[$sku] = [];
             foreach ([1, 2, 3] as $position) {
                 $path = sprintf('/nook/%s/%d.webp', $sku, $position);
@@ -48,7 +49,7 @@ final readonly class ShopProducts
                 // incomplete file as a product photograph.
                 $image = is_file($source) ? @getimagesize($source) : false;
                 if ($image !== false && $image[2] === IMAGETYPE_WEBP) {
-                    $files[$sku][$path] = $product['imageAlt'][$position - 1];
+                    $files[$sku][$position - 1] = $path;
                 }
             }
         }
@@ -77,38 +78,44 @@ final readonly class ShopProducts
     /**
      * @param array<string, Product> $products
      * @param array<string, int> $categories
-     * @param array<string, array<string, string>> $images
+     * @param array<string, array<int, string>> $images
      * @param array<string, list<Review>> $reviews
+     * @param array<int, array<string, Copy>> $translations
      * @return int number of products with changed values or reindexed files
      */
-    public function seed(array $products, array $categories, array $images, array $reviews): int
+    public function seed(array $products, array $categories, array $images, array $reviews, array $translations): int
     {
         $set = $this->attributeSet();
         $previous = 0;
         $uids = [];
         $changed = 0;
         foreach ($products as $sku => $product) {
-            $uid = $this->records->ensure(ProductRowRepository::TABLE, Nook::RECORDS, ['sku' => $sku], [
+            $fields = [
                 'product_type' => 'simple',
                 'sites' => 'desiderio',
-                'title' => $product['name'],
                 'slug' => $product['slug'],
                 'attribute_set' => $set,
                 'categories' => (string)$categories[$product['category']],
                 'price' => number_format($product['price'], 4, '.', ''),
-                'short_description' => $product['problem'],
-                'description' => $product['description'],
                 'stock' => 100,
                 'hidden' => 0,
-            ], $previous);
+            ];
+            $uid = $this->records->ensure(ProductRowRepository::TABLE, Nook::RECORDS, ['sku' => $sku], $fields + self::text($product), $previous);
             $previous = $uids[$sku] = $uid;
-            $values = [];
-            foreach (array_keys(self::ATTRIBUTES) as $key) {
-                $values['nook_' . $key] = $product[$key];
+            [$files, $reindexed] = $this->indexImages($images[$sku]);
+            $originals = $this->attachImages($uid, $files, $product['imageAlt']);
+            $updates = $this->values->save($uid, self::attributes($product));
+
+            foreach ($translations as $language => $copies) {
+                $copy = $copies[$sku];
+                $overlay = $this->records->ensure(ProductRowRepository::TABLE, Nook::RECORDS, [
+                    'sys_language_uid' => $language, 'l10n_parent' => $uid,
+                ], ['l10n_source' => $uid, 'sku' => $sku] + $fields + self::text($copy));
+                $this->attachImages($overlay, $files, $copy['imageAlt'], $language, $originals);
+                // WS Commerce stores localised values against the original product.
+                $updates += $this->values->save($uid, self::attributes($copy), $language);
             }
-            $attributes = $this->values->save($uid, $values);
-            $reindexed = $this->attachImages($uid, $images[$sku]);
-            $changed += (int)($attributes !== [] || $reindexed);
+            $changed += (int)($updates !== [] || $reindexed);
         }
 
         foreach (NookCatalogue::related($products) as $sku => $others) {
@@ -121,6 +128,33 @@ final readonly class ShopProducts
         return $changed;
     }
 
+    /**
+     * @param Product|Copy $product
+     * @return array<string, string>
+     */
+    private static function text(array $product): array
+    {
+        return [
+            'title' => $product['name'],
+            'short_description' => $product['problem'],
+            'description' => $product['description'],
+        ];
+    }
+
+    /**
+     * @param Product|Copy $product
+     * @return array<string, string>
+     */
+    private static function attributes(array $product): array
+    {
+        $values = [];
+        foreach (array_keys(self::ATTRIBUTES) as $key) {
+            $values['nook_' . $key] = $product[$key];
+        }
+
+        return $values;
+    }
+
     private function attributeSet(): int
     {
         $attributes = [];
@@ -131,7 +165,7 @@ final readonly class ShopProducts
                 throw new \RuntimeException('This attribute code belongs to a different catalogue. ' . $code);
             }
             $attributes[] = $this->records->ensure(AttributeDefinitionRepository::TABLE, Nook::RECORDS, ['code' => $code], [
-                'label' => $label, 'frontend_input' => 'text', 'is_comparable' => 1,
+                'label' => $label, 'frontend_input' => 'text', 'is_comparable' => 1, 'is_translatable' => 1,
             ]);
         }
 
@@ -173,28 +207,14 @@ final readonly class ShopProducts
     }
 
     /**
-     * Reuse FAL records and update alternative texts in place. Keep existing
-     * references when only some of the image files have been produced.
-     *
-     * @param array<string, string> $images
+     * @param array<int, string> $images
+     * @return array{array<int, int>, bool} file uid to photo position, and whether a file changed
      */
-    private function attachImages(int $product, array $images): bool
+    private function indexImages(array $images): array
     {
-        if ($images === []) {
-            return false;
-        }
-        $match = [
-            'pid' => Nook::RECORDS, 'uid_foreign' => $product, 'fieldname' => 'images',
-            'tablenames' => ProductRowRepository::TABLE, 'sys_language_uid' => 0, 't3ver_wsid' => 0,
-        ];
-        $existing = $this->pool->getConnectionForTable('sys_file_reference')->select(
-            ['uid', 'uid_local', 'alternative'], 'sys_file_reference', $match + ['deleted' => 0], [], ['sorting_foreign' => 'asc'],
-        )->fetchAllAssociative();
-        $refs = array_column($existing, null, 'uid_local');
-        $ids = [];
-        $map = [];
+        $files = [];
         $reindexed = false;
-        foreach ($images as $identifier => $alt) {
+        foreach ($images as $position => $identifier) {
             self::publish($identifier);
             $file = $this->files->getFileObjectFromCombinedIdentifier('1:' . $identifier);
             if (!$file instanceof File) {
@@ -212,22 +232,56 @@ final readonly class ShopProducts
                     'maxWidth' => null, 'maxHeight' => null, 'crop' => null,
                 ]);
             }
-            $ref = $refs[$file->getUid()] ?? null;
-            unset($refs[$file->getUid()]);
-            $id = $ref['uid'] ?? 'NEWimage' . count($ids);
-            $ids[] = $id;
+            $files[$file->getUid()] = $position;
+        }
+
+        return [$files, $reindexed];
+    }
+
+    /**
+     * All languages share the files. Each localised reference points to its
+     * original reference even if only part of the gallery is available.
+     *
+     * @param array<int, int> $files
+     * @param list<string> $alternatives
+     * @param array<int, int> $originals
+     * @return array<int, int> file uid to reference uid
+     */
+    private function attachImages(int $product, array $files, array $alternatives, int $language = 0, array $originals = []): array
+    {
+        if ($files === []) {
+            return [];
+        }
+        $match = [
+            'pid' => Nook::RECORDS, 'uid_foreign' => $product, 'fieldname' => 'images',
+            'tablenames' => ProductRowRepository::TABLE, 'sys_language_uid' => $language, 't3ver_wsid' => 0,
+        ];
+        $existing = $this->pool->getConnectionForTable('sys_file_reference')->select(
+            ['uid', 'uid_local', 'alternative'], 'sys_file_reference', $match + ['deleted' => 0], [], ['sorting_foreign' => 'asc'],
+        )->fetchAllAssociative();
+        $refs = array_column($existing, null, 'uid_local');
+        $ids = [];
+        $map = [];
+        foreach ($files as $file => $position) {
+            $ref = $refs[$file] ?? null;
+            unset($refs[$file]);
+            $id = $ref['uid'] ?? 'NEWimage' . $position;
+            $ids[$file] = $id;
+            $alt = $alternatives[$position];
             if ($ref === null) {
-                $map['sys_file_reference'][$id] = $match + ['uid_local' => $file->getUid(), 'alternative' => $alt];
+                $map['sys_file_reference'][$id] = $match + [
+                    'uid_local' => $file, 'alternative' => $alt, 'l10n_parent' => $originals[$file] ?? 0,
+                ];
             } elseif ($ref['alternative'] !== $alt) {
                 $map['sys_file_reference'][$id] = ['alternative' => $alt];
             }
         }
-        $ids = array_merge($ids, array_column($refs, 'uid'));
-        if ($ids !== array_column($existing, 'uid')) {
-            $map[ProductRowRepository::TABLE][$product] = ['images' => implode(',', $ids)];
+        $order = array_merge($ids, array_column($refs, 'uid'));
+        if ($order !== array_column($existing, 'uid')) {
+            $map[ProductRowRepository::TABLE][$product] = ['images' => implode(',', $order)];
         }
-        $this->records->write($map);
+        $created = $this->records->write($map);
 
-        return $reindexed;
+        return array_map(static fn(int|string $id): int => $created[$id] ?? (int)$id, $ids);
     }
 }
