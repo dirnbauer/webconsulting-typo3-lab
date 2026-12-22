@@ -20,7 +20,9 @@ for (const [prefix, title, end] of [
     await expect(page.locator('main source[src*="/films/theme-editor/"]')).toHaveCount(1);
     await expect(page.locator("main video track")).toHaveCount(4);
     await expect(page.locator(".lab-transcript")).toContainText(end);
-    await expect(page.locator('main img[src*="stills/theme-editor-"]')).toHaveCount(6);
+    await expect(page.locator('main img[src*="stills/theme-editor-"]')).toHaveCount(9);
+    await expect(page.locator('main img[src*="stills/theme-editor-shadow-"]')).toHaveCount(2);
+    await expect(page.locator('.feature-video__intro a[href$="/pricing/"]')).toHaveCount(1);
     await expect(page.locator("main")).toContainText("desiderio.shadcn.menuColor: inverted-translucent");
     await page.locator('main a[href$="#theme-editor"]').click();
     const editor = page.getByRole("dialog", { name: title });
@@ -133,10 +135,13 @@ test("blocked storage still allows a page preview and YAML export", async ({ pag
   await expect(page.locator("body")).toHaveAttribute("data-shadcn-preset", "b0");
 });
 
-test("the header menu renders all eight combinations on the neutral canvas", async ({ page }) => {
+test("the header menu renders all eight combinations on the neutral canvas", async ({ page, isMobile }) => {
   await page.goto("/de/themes/");
   const summary = page.locator("[data-d-theme-summary]");
   const menu = page.locator(".desiderio-theme-switch__list");
+  const dropdown = page.locator("#desiderio-subnav-1");
+  const trigger = page.locator('[aria-controls="desiderio-subnav-1"]');
+  const navigation = new Set();
   const appearances = new Set();
   for (const surface of ["default", "inverted", "default-translucent", "inverted-translucent"]) {
     for (const accent of ["subtle", "bold"]) {
@@ -150,9 +155,20 @@ test("the header menu renders all eight combinations on the neutral canvas", asy
       ]);
       appearances.add(colors.join("/"));
       await summary.press("Enter");
+      if (!isMobile) {
+        await trigger.press("Enter");
+        await expect(dropdown).toBeVisible();
+        const pair = await dropdown.evaluate(el => [
+          getComputedStyle(el).backgroundColor,
+          getComputedStyle(el.querySelector('[aria-current="page"]')).backgroundColor,
+        ]);
+        navigation.add(pair.join("/"));
+        await page.keyboard.press("Escape");
+      }
     }
   }
   expect(appearances.size).toBe(8);
+  if (!isMobile) expect(navigation.size).toBe(8);
   await page.locator("[data-d-menu-lab-reset]").click();
   await expect(page.locator("body")).toHaveAttribute("data-menu-color", "default");
   await expect(page.locator("body")).toHaveAttribute("data-menu-accent", "subtle");

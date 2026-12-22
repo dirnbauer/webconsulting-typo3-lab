@@ -1,7 +1,7 @@
 # Theme editor
 
 Open [Desiderio → Theme editor](https://typo3-lab.webconsulting.at/desiderio/theme-editor/) for the film,
-its transcript and six screenshots. The film uses the English interface. You can switch subtitles
+the 3 min 32 s walkthrough, its transcript and nine screenshots. The film uses the English interface. You can switch subtitles
 between English, German, Hungarian and Chinese.
 
 ## Try the menu at the top
@@ -22,6 +22,34 @@ between English, German, Hungarian and Chinese.
 5. Compare **Marine**, **Bloom** and **Midnight**. Each base resets the individual style choices.
    Choose the base before fine-tuning fonts, icons, corners, controls, focus, shadows, spacing, width,
    divider, header and footer. Default neutral keeps its original solid menu and subtle accent.
+
+## Check the result on a real page
+
+Save a copy and open [Pricing](https://typo3-lab.webconsulting.at/pricing/). Open the editor in
+the footer and scroll the page back to **Support plans**. Leave the editor open on a desktop.
+On a phone, close the panel after each change.
+
+| Film | What to try | Where to look |
+| --- | --- | --- |
+| 0:00 | Choose a base theme, menu surface and accent | Open Desiderio in the header and find the current page. |
+| 0:50 | Change Headings, Body font and Icons | Compare the plan names, line breaks and check marks. |
+| 1:15 | Switch Corners from None to Full | Look at the top corners of the cards. |
+| 1:24 | Compare Shadow at None, Small and Large | Watch the area below the plan buttons. The close-up starts at 1:40. |
+| 1:47 | Change Control size and Focus ring | Tab to a plan button to see its outline. |
+| 2:05 | Switch Colour scheme, Divider and Spacing | Compare the light and dark pages, then the line and gap above Support plans. Dividers appear between plain sections. |
+| 2:33 | Try Narrow and Wide, then Solid and Sticky | Count the plans per row on a desktop and scroll to see whether the header stays visible. |
+| 2:52 | Change Footer from Centered to Minimal | Look for the site name above the links. |
+| 3:02 | Compare three bases and save one | Picking a base resets individual overrides. Save your changes before comparing. |
+
+![A fine border remains when Shadow is set to None.](../../packages/site_package/Resources/Public/Walkthroughs/stills/theme-editor-shadow-none-f89f60c9.webp)
+
+![The same cards cast a wider shadow with Large.](../../packages/site_package/Resources/Public/Walkthroughs/stills/theme-editor-shadow-large-860e3a87.webp)
+
+**From theme** restores the original shadow for each component. With a manual setting, reopen
+the header menu to see the same choice on the dropdown. The preset samples on Themes keep
+their own styling so you can compare them.
+
+![The first button has a 3 px keyboard focus ring.](../../packages/site_package/Resources/Public/Walkthroughs/stills/theme-editor-focus-9ff210bc.webp)
 
 ## Save a copy or publish the design
 

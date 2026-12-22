@@ -21,14 +21,20 @@ Run `node --test Tests/JavaScript/FilmLibrary.test.mjs` to check the files and c
 ## Theme editor recording
 
 Run `~/.cache/lab-films/kokoro-venv/bin/python theme-editor/voice.py` from this directory.
-Record a fresh English `/themes/` tab (1200 × 675 at 2×). Run `theme-editor/capture.js`
-in the page after starting capture. Stop when `window.editorTake.finished` is true.
-Review the eight entries in `window.editorTake.changes` for the open navigation.
-The lead-in is the returned epoch minus the recording start in seconds, converting both
-timestamps to the same units. Use a disposable browser profile for the saved theme.
+Use a fresh disposable browser profile, English, light mode, 1360 × 765 at 2×.
+Record three parts in the same tab. For each, start capture, evaluate
+`theme-editor/capture.js` in the page and stop when `window.editorTake.finished` is true.
+Subtract the recording start from the returned epoch and convert to seconds for each lead-in.
+
+1. On `/themes/`, start at the footer with the editor closed. Check all five dropdown
+   openings in `window.editorTake.changes` and that Copper was saved (50 s).
+2. Navigate to `/pricing/`, open the editor with Copper selected and set
+   `window.editorChapter = 2`. Check the 1 px and 3 px outlines and finish in Dark (80 s).
+3. Keep the same page and open panel, and set `window.editorChapter = 3`. Check
+   the three base designs and that Evening was saved (82 s).
 
 ```sh
-node theme-editor/build.mjs /path/to/recording.mp4 1.22
+node theme-editor/build.mjs menus.mp4 1.216 cards.mp4 1.219 layout.mp4 1.234
 node posters.mjs --film=theme-editor
 ```
 

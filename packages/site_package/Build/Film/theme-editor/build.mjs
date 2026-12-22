@@ -9,10 +9,11 @@ import { mixDesign } from '../lib/sound.mjs';
 
 const id = 'theme-editor';
 const slug = '/desiderio/' + id;
-const work = join(homedir(), '.cache/lab-films/footage', id);
+const work = join(homedir(), '.cache/lab-films/footage', id + '-long');
 const fixture = join(import.meta.dirname, '../../../Resources/Private/Fixtures/Films', id);
 const json = name => JSON.parse(readFileSync(join(import.meta.dirname, name), 'utf8'));
-const duration = 73500;
+const parts = [50, 80, 82];
+const duration = parts.reduce((sum, seconds) => sum + seconds, 0) * 1000;
 const movie = join(work, 'film.mp4');
 const picture = join(work, 'screen.mp4');
 const length = file => Math.round(Number(execFileSync('ffprobe', ['-v', 'error', '-show_entries',
@@ -22,10 +23,23 @@ const lines = json('lines.json').map(([at, text], index) => {
     return { at, file, text, duration: length(file) };
 });
 if (!process.argv.includes('--captions')) {
-    const [raw, offset] = process.argv.slice(2);
-    if (!raw || !offset) throw Error('Supply recording path and lead-in in seconds');
-    execFileSync('ffmpeg', ['-loglevel', 'error', '-y', '-ss', offset, '-i', raw, '-an', '-t', String(duration / 1000),
-        '-vf', 'fps=30,scale=1920:1080:flags=lanczos:out_color_matrix=bt709:out_range=tv,format=yuv420p',
+    const args = process.argv.slice(2);
+    if (args.length !== parts.length * 2) throw Error('Supply three recordings, each followed by its lead-in in seconds');
+    const inputs = [];
+    const filters = parts.map((seconds, i) => {
+        const [file, offset] = args.slice(i * 2, i * 2 + 2);
+        if (length(file) < (seconds + Number(offset)) * 1000) throw Error('Short recording: ' + file);
+        inputs.push('-ss', offset, '-t', String(seconds + 0.2), '-i', file);
+        return '[' + i + ':v]fps=30,scale=1920:1080:flags=lanczos:out_color_matrix=bt709:out_range=tv,' +
+            'format=yuv420p,setsar=1,trim=duration=' + seconds + ',setpts=PTS-STARTPTS[v' + i + ']';
+    });
+    // Repeat the None / Large comparison in a close view of the same two card edges.
+    filters.push('[v1]split[page][cards]',
+        '[cards]crop=960:540:28:482,scale=1920:1080:flags=lanczos[detail]',
+        "[page][detail]overlay=0:0:enable='between(t,49.5,56.6)'[compare]",
+        '[v0][compare][v2]concat=n=3:v=1:a=0[video]');
+    execFileSync('ffmpeg', ['-loglevel', 'error', '-y', ...inputs, '-an',
+        '-filter_complex', filters.join(';'), '-map', '[video]',
         '-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709', '-color_range', 'tv',
         '-c:v', 'libx264', '-preset', 'fast', '-crf', '16', picture]);
     if (Math.abs(length(picture) - duration) > 40) throw Error('Recording ends too soon');
@@ -56,10 +70,10 @@ for (const [lang, text] of Object.entries(tracks)) {
 }
 const size = name => statSync(join(fixture, name)).size;
 const vtt = captionTracks.en;
-const header = 'Watch the menu change as you edit';
+const header = 'Try all 16 theme settings';
 writeFileSync(manifest, JSON.stringify({
     id, slug, placements: [{ slug }], title: header, header,
-    description: '<p><a href="#theme-editor">Open the theme editor</a> and try a new look. Hover over Desiderio at the top to see your changes in the navigation. On a touch screen, close the editor first.</p><p>Start from any of the 15 designs on the <a href="{{page:themes}}">Themes</a> page. Save a copy in this browser or download the settings for TYPO3.</p>',
+    description: '<p><a href="#theme-editor">Open the theme editor</a> and choose Ember. Hover over Desiderio at the top to see your menu and accent together. On a touch screen, close the editor first.</p><p>Save a copy, then open <a href="{{page:pricing}}">Pricing</a>. Switch Shadow from None to Large and look below the plan cards. Tab to a button to check the focus ring. Compare all 15 base designs on <a href="{{page:themes}}">Themes</a>.</p>',
     mp4, poster, vtt, duration: duration / 1000, width: 1920, height: 1080, fps: 30, sound: true,
     alt: 'The Desiderio navigation beside the theme editor, with Themes highlighted in orange',
     transcript: lines.map(({ at, text }) => ({ at: time(at).slice(4, 8), text })),

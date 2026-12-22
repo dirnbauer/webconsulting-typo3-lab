@@ -21,6 +21,19 @@ body[data-lab-level="overview"] #main-content {
     --lab-gap: var(--d-spacing-8);
 }
 
+/* The lab's opening sequence has a shorter rhythm than a full section.
+   Carry the site settings through without changing the default composition. */
+body[data-lab-level][data-container="narrow"] #main-content { --lab-measure: 48rem; }
+body[data-lab-level][data-container="full"] #main-content { --lab-measure: none; }
+body[data-lab-level][data-density="compact"] #main-content {
+    --lab-space: var(--d-spacing-6);
+    --lab-gap: var(--d-spacing-4);
+}
+body[data-lab-level][data-density="spacious"] #main-content {
+    --lab-space: max(var(--d-spacing-12), min(7vw, var(--d-spacing-20)));
+    --lab-gap: var(--d-spacing-10);
+}
+
 /* Keep opening text readable during motion, including guides without a film.
    The player handles its own transition, independent of the scroll position. */
 body[data-lab-level] #main-content {
@@ -157,11 +170,13 @@ body[data-lab-level] #main-content:is(:has(.feature-video), :has(.hero--split), 
         }
         & .feature-video__player { width: 100%; min-width: 0; margin: 0; }
         @media (min-width: 56rem) {
-            & > .desiderio-container:has(.feature-video__intro) {
-                grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr);
+            &:not([data-container="narrow"] *) {
+                & > .desiderio-container:has(.feature-video__intro) {
+                    grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr);
+                }
+                & .feature-video__player { grid-row: 1; grid-column: 1; }
+                & .feature-video__intro { grid-row: 1; grid-column: 2; }
             }
-            & .feature-video__player { grid-row: 1; grid-column: 1; }
-            & .feature-video__intro { grid-row: 1; grid-column: 2; }
             & .feature-video__note { grid-column: 1 / -1; }
         }
     }

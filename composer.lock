@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "f625236a97e60d6dc27e85b4d4cd5aa2",
+    "content-hash": "c391cb4901a4bf3436fdc239e4e846a1",
     "packages": [
         {
             "name": "apache-solr-for-typo3/solr",
@@ -2983,16 +2983,16 @@
         },
         {
             "name": "league/commonmark",
-            "version": "2.10.11",
+            "version": "2.11.1",
             "source": {
                 "type": "git",
                 "url": "https://github.com/thephpleague/commonmark.git",
-                "reference": "6b3e51fc89ef73ae5f0178ebe4e426492c230c07"
+                "reference": "8e4f42619bc20a38add5d6b901420d5fea19b98d"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/thephpleague/commonmark/zipball/6b3e51fc89ef73ae5f0178ebe4e426492c230c07",
-                "reference": "6b3e51fc89ef73ae5f0178ebe4e426492c230c07",
+                "url": "https://api.github.com/repos/thephpleague/commonmark/zipball/8e4f42619bc20a38add5d6b901420d5fea19b98d",
+                "reference": "8e4f42619bc20a38add5d6b901420d5fea19b98d",
                 "shasum": ""
             },
             "require": {
@@ -3029,7 +3029,7 @@
             "type": "library",
             "extra": {
                 "branch-alias": {
-                    "dev-main": "2.11-dev"
+                    "dev-main": "2.12-dev"
                 }
             },
             "autoload": {
@@ -3080,14 +3080,10 @@
                 {
                     "url": "https://github.com/colinodell",
                     "type": "github"
-                },
-                {
-                    "url": "https://tidelift.com/funding/github/packagist/league/commonmark",
-                    "type": "tidelift"
                 }
             ],
-            "time": "2026-12-01T12:13:14+00:00",
-            "published-time": "2026-12-01T12:13:25+00:00"
+            "time": "2026-12-22T01:44:06+00:00",
+            "published-time": "2026-12-22T01:50:10+00:00"
         },
         {
             "name": "league/config",
@@ -13595,16 +13591,16 @@
         },
         {
             "name": "webconsulting/desiderio",
-            "version": "v4.46.0",
+            "version": "v4.46.1",
             "source": {
                 "type": "git",
                 "url": "https://github.com/dirnbauer/desiderio.git",
-                "reference": "4c8f3f0a23aeae20a1c3af789da2feb6ba44c32b"
+                "reference": "3ecd24cf4c5315f1b76647cb2af7f2ecddd6cf5f"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/dirnbauer/desiderio/zipball/4c8f3f0a23aeae20a1c3af789da2feb6ba44c32b",
-                "reference": "4c8f3f0a23aeae20a1c3af789da2feb6ba44c32b",
+                "url": "https://api.github.com/repos/dirnbauer/desiderio/zipball/3ecd24cf4c5315f1b76647cb2af7f2ecddd6cf5f",
+                "reference": "3ecd24cf4c5315f1b76647cb2af7f2ecddd6cf5f",
                 "shasum": ""
             },
             "require": {
@@ -13656,7 +13652,7 @@
             "extra": {
                 "typo3/cms": {
                     "extension-key": "desiderio",
-                    "version": "4.46.0",
+                    "version": "4.46.1",
                     "Package": {
                         "providesPackages": []
                     }
@@ -13707,7 +13703,7 @@
                 }
             ],
             "description": "Desiderio — shadcn/ui-inspired Fluid 5 component library, 244 Desiderio Content Blocks, and theme layer for TYPO3 14",
-            "time": "2026-12-21T21:47:15+00:00"
+            "time": "2026-12-22T06:56:30+00:00"
         },
         {
             "name": "webconsulting/docx-editor",

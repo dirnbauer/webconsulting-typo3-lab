@@ -1,5 +1,11 @@
+/* Keep the contrast halo and the original 2px outline until a site or
+   visitor chooses a specific ring width. */
+body[data-focus-ring]:not([data-focus-ring="preset"]) {
+    --lab-focus-width: var(--d-ring-width);
+}
+
 .content-highlight__cta:focus-visible {
-    outline: 2px solid var(--ring, currentColor);
+    outline: var(--lab-focus-width, 2px) solid var(--ring, currentColor);
     outline-offset: 2px;
     box-shadow: 0 0 0 3px color-mix(in oklch, var(--ring, currentColor) 50%, transparent);
 }
@@ -7,7 +13,7 @@
 .desiderio-content-element :where(a, button, input, select, textarea, summary):focus-visible,
 [data-slot="button"]:focus-visible,
 [data-slot="input"]:focus-visible {
-    outline: 2px solid var(--ring, currentColor) !important;
+    outline: var(--lab-focus-width, 2px) solid var(--ring, currentColor) !important;
     outline-offset: 2px !important;
     box-shadow: 0 0 0 3px color-mix(in oklch, var(--ring, currentColor) 50%, transparent) !important;
 }
@@ -24,7 +30,7 @@ a[href^="/success-stories/"] {
 }
 
 .gallery__thumb:focus-visible {
-    outline: 2px solid var(--ring, currentColor) !important;
+    outline: var(--lab-focus-width, 2px) solid var(--ring, currentColor) !important;
     outline-offset: 2px !important;
     box-shadow: 0 0 0 3px color-mix(in oklch, var(--ring, currentColor) 50%, transparent) !important;
 }
@@ -44,7 +50,7 @@ a[href^="/success-stories/"] {
 }
 
 .desiderio-footer__wordmark:focus-visible {
-    outline: 2px solid var(--ring, currentColor);
+    outline: var(--lab-focus-width, 2px) solid var(--ring, currentColor);
     outline-offset: 2px;
 }
 
