@@ -46,23 +46,34 @@ final class LabHighlightsTest extends TestCase
     }
 
     #[DataProvider('languages')]
-    public function testDebuggingResourceKeepsTheOriginalPost(string $language): void
+    public function testDebuggingResourceSummarisesAllFivePromptsBeforeTheOriginalThread(string $language): void
     {
         $section = DeveloperToolsPayload::debugging();
         self::assertSame([], $section->problems(self::RESOURCES . 'Public/Images/DeveloperTools', DeveloperToolsPayload::DEBUGGING_SLUG));
         $records = $section->payload(123)['records'];
-        self::assertCount(3, $records);
+        self::assertCount(4, $records);
         self::assertSame(123, $records[0]['pid']);
         self::assertSame(0, $records[0]['set']['nav_hide']);
         self::assertNotEmpty($records[1]['files']['hero_image']);
-        $post = $records[2]['set'];
+        $summary = $records[2]['set'];
+        self::assertSame('desiderio_textmedia', $summary['CType']);
+        self::assertSame(5, substr_count($summary['content'], '<li>'));
+        $post = $records[3]['set'];
         self::assertSame('sitepackage_xpost', $post['CType']);
+        self::assertSame('thread', $post['tx_desiderio_anchor']);
+        self::assertSame('t3://page?uid=current#thread', $records[1]['set']['primary_button_link']);
         self::assertSame('https://x.com/LDT0545/status/2131534063345291743', $post['tx_sitepackage_x_url']);
         self::assertSame(1, $post['tx_sitepackage_xthread']);
         $memory = TranslationMemory::fromFiles(self::RESOURCES . 'Private/Data/Translations/desiderio/' . $language . '.json', $language);
-        $summary = $records[1]['set']['subheadline'];
-        self::assertNotNull($memory->translate($summary));
-        self::assertNotSame($summary, $memory->translate($summary));
+        foreach ([$records[1]['set']['subheadline'], $summary['header']] as $source) {
+            $translated = $memory->translate($source);
+            self::assertNotEmpty($translated);
+            self::assertNotSame($source, $translated);
+        }
+        $translatedSummary = $memory->translate($summary['content']);
+        self::assertNotNull($translatedSummary);
+        self::assertNotSame($summary['content'], $translatedSummary);
+        self::assertSame(5, substr_count($translatedSummary, '<li>'));
     }
 
     public function testSectionOpeningsHaveOnePictureAndLocalisedActions(): void

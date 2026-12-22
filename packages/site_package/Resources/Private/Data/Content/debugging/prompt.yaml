@@ -3,25 +3,25 @@ slug: /resources/debugging-with-ai
 parent: root
 layout: reading
 title:
-  en: 'Debugging with AI: a prompt for focused fixes'
-  de: 'Debugging mit KI: Prompt für gezielte Fixes'
-  zh: '用 AI 调试：让修改聚焦问题的提示词'
-  hu: 'Hibakeresés AI-val: prompt célzott javításokhoz'
+  en: '5 AI prompts for debugging and code review'
+  de: '5 KI-Prompts für Debugging und Code-Reviews'
+  zh: '从调试到代码审查的 5 个 AI 提示词'
+  hu: '5 AI-prompt hibakereséshez és kódellenőrzéshez'
 nav_title:
   en: Debugging with AI
   de: Debugging mit KI
   zh: 用 AI 调试
   hu: Hibakeresés AI-val
 description:
-  en: 'Tobi’s debugging prompt asks an AI coding assistant to explain the cause, limit the change and show the test results. Read the original X post.'
-  de: 'Tobis Debugging-Prompt lässt die KI die Ursache erklären, die Änderung eingrenzen und Testergebnisse zeigen. Mit dem Originalbeitrag auf X.'
-  zh: 'Tobi 的调试提示词让 AI 编程助手解释原因、限定修改范围并展示测试结果。附 X 帖子原文。'
-  hu: 'Tobi promptjával az AI megmagyarázza a hiba okát, csak a szükséges kódot módosítja, és bemutatja a teszteredményeket. Az eredeti X-bejegyzéssel.'
+  en: 'Tobi shares 5 AI prompts for debugging, refactoring, planning an app, writing tests and reviewing code. Read the summary and the original X thread.'
+  de: 'Tobi stellt 5 KI-Prompts für Debugging, Refactoring, App-Planung, Tests und Code-Reviews vor. Lesen Sie die Zusammenfassung und den Originalthread auf X.'
+  zh: 'Tobi 分享了 5 个 AI 提示词，涵盖调试、重构、应用规划、编写测试和代码审查。这里有中文摘要和 X 上的英文原帖。'
+  hu: 'Tobi 5 AI-promptot mutat be hibakereséshez, kódátalakításhoz, alkalmazástervezéshez, tesztíráshoz és kódellenőrzéshez. Magyar összefoglaló és angol eredeti.'
 abstract: &intro
-  en: 'Tobi gives his AI assistant the error message, the file and the result he expected. Before editing, it should explain the cause, flag other files at risk and ask if unsure. Then it should fix just that bug and show the test output.'
-  de: 'Tobi gibt der KI die Fehlermeldung, die Datei und das erwartete Ergebnis. Vor dem ersten Eingriff soll sie die Ursache erklären, weitere betroffene Dateien nennen und bei Unsicherheit nachfragen. Dann soll sie nur diesen Fehler beheben und die Testausgabe zeigen.'
-  zh: 'Tobi 把报错信息、出错的文件和预期结果告诉 AI。动手前，先请它解释原因，指出还可能影响哪些文件，有疑问就先问。然后只修复这个问题，并展示测试输出。'
-  hu: 'Tobi megadja az AI-nak a hibaüzenetet, az érintett fájlt és a várt eredményt. Mielőtt a kódhoz nyúlna, az AI magyarázza el a hiba okát, nevezze meg a többi érintett fájlt, és ha bizonytalan, kérdezzen vissza. Végül csak ezt a hibát javítsa ki, és mutassa meg a tesztek kimenetét.'
+  en: 'Tobi shares 5 prompts for everyday coding tasks. Each tells the AI what you expect, what it may change and how you’ll check the result.'
+  de: 'Sagen Sie der KI, was Sie erwarten, was sie ändern darf und wie Sie das Ergebnis prüfen. Tobi zeigt das an 5 Beispielen aus dem Programmieralltag.'
+  zh: 'Tobi 用 5 个日常编程示例演示如何写提示词。告诉 AI 你想实现什么、允许它改动哪些地方，以及你会如何验证结果。'
+  hu: 'Tobi 5 gyakori programozási feladathoz ad mintát. Írja le, mit vár az AI-tól, min változtathat az AI, és hogyan ellenőrzi majd az eredményt.'
 blocks:
   - id: hero
     type: hero
@@ -36,11 +36,7 @@ blocks:
       de: 'Was „Reparier das“ offenlässt'
       zh: '一句“修一下”漏掉了什么？'
       hu: 'Mi marad ki abból, hogy „javítsd ki”?'
-    text:
-      en: 'Give the AI the error, the file and the result you expected. Tobi’s prompt asks it to explain the cause first, limit the change and show the test results.'
-      de: 'Geben Sie der KI die Fehlermeldung, die Datei und das erwartete Ergebnis. Tobis Prompt fordert sie auf, zuerst die Ursache zu erklären, nur den Fehler zu beheben und die Tests zu zeigen.'
-      hu: 'Adja meg az AI-nak a hibaüzenetet, a fájlt és a várt eredményt. Tobi utasítása először magyarázatot kér, majd célzott javítást és teszteredményeket.'
-      zh: '把报错信息、文件和预期结果告诉 AI。Tobi 的提示词要求它先解释原因，再做有针对性的修改，并展示测试结果。'
+    text: *intro
     image:
       # Desiderio styleguide library, lib-editorial-notes-79c619d6.webp.
       file: debugging-notes-79c619d6.webp
@@ -61,6 +57,47 @@ blocks:
       de: 'Auf X öffnen'
       hu: 'Megnyitás az X-en'
       zh: '在 X 上打开'
+  - id: summary
+    anchor: summary
+    type: text
+    header:
+      en: 'The 5 prompts at a glance'
+      de: 'Zusammenfassung der 5 Prompts'
+      zh: '5 个提示词的要点'
+      hu: 'Az 5 prompt röviden'
+    html:
+      en: >-
+        <ol>
+        <li><strong>Fix a bug.</strong> Share the error, file and expected result. Ask the AI to explain the cause, fix only that bug and show the test output.</li>
+        <li><strong>Refactor code.</strong> Keep behaviour and public interfaces intact. Compare test results before and after the change.</li>
+        <li><strong>Plan an app.</strong> Describe the users and the main feature. Approve the plan before the AI builds and tests the first step.</li>
+        <li><strong>Write tests.</strong> Have the AI test the 5 most likely ways the code could fail. Ask for suggested fixes before making changes.</li>
+        <li><strong>Review code.</strong> Ask the AI to rank the 5 biggest risks by impact. For each, get the location, consequences and a specific fix.</li>
+        </ol>
+      de: >-
+        <ol>
+        <li><strong>Fehler beheben.</strong> Nennen Sie die Fehlermeldung, die Datei und das erwartete Ergebnis. Die KI soll die Ursache erklären, nur diesen Fehler beheben und die Testausgabe zeigen.</li>
+        <li><strong>Code vereinfachen.</strong> Verhalten und öffentliche Schnittstellen müssen gleich bleiben. Vergleichen Sie die Testergebnisse vor und nach dem Refactoring.</li>
+        <li><strong>Eine App planen.</strong> Beschreiben Sie Zielgruppe und Hauptfunktion. Erst wenn Sie den Plan freigeben, soll die KI den ersten Schritt umsetzen und testen.</li>
+        <li><strong>Tests schreiben.</strong> Lassen Sie die KI die 5 wahrscheinlichsten Fehlerfälle testen und Lösungen vorschlagen. Der Code bleibt vorerst unverändert.</li>
+        <li><strong>Code prüfen.</strong> Lassen Sie die KI die 5 größten Risiken nach ihren Auswirkungen ordnen. Zu jedem Risiko soll sie die betroffene Stelle, die Folgen und eine konkrete Lösung nennen.</li>
+        </ol>
+      zh: >-
+        <ol>
+        <li><strong>修复错误。</strong>提供报错信息、出错的文件和预期结果。让 AI 先解释原因，只修复这个问题，再展示测试输出。</li>
+        <li><strong>重构代码。</strong>保持程序行为和对外接口不变。比较重构前后的测试结果。</li>
+        <li><strong>规划应用。</strong>说明谁会使用这款应用，最重要的功能是什么。等你确认方案后，AI 再完成并测试第一步。</li>
+        <li><strong>编写测试。</strong>让 AI 针对最可能出错的 5 种情况编写并运行测试，给出修复建议，先别改动被测代码。</li>
+        <li><strong>审查代码。</strong>让 AI 按影响程度列出最大的 5 项风险，逐一指出问题出在哪里、会造成什么后果以及如何修复。</li>
+        </ol>
+      hu: >-
+        <ol>
+        <li><strong>Hibajavítás.</strong> Adja meg a hibaüzenetet, a fájlt és a várt eredményt. Az AI magyarázza el az okot, csak ezt a hibát javítsa ki, majd mutassa meg a tesztek kimenetét.</li>
+        <li><strong>A kód átalakítása.</strong> A működés és a nyilvános interfészek maradjanak változatlanok. Hasonlítsa össze a teszteredményeket az átalakítás előtt és után.</li>
+        <li><strong>Alkalmazástervezés.</strong> Írja le, kik használják majd az alkalmazást, és mi a fő feladata. Az AI csak a terv jóváhagyása után valósítsa meg és tesztelje az első lépést.</li>
+        <li><strong>Tesztírás.</strong> Az AI tesztelje az 5 legvalószínűbb hibalehetőséget, és javasoljon javításokat. A kódon egyelőre ne változtasson.</li>
+        <li><strong>Kódellenőrzés.</strong> Az AI rangsorolja hatásuk szerint az 5 legnagyobb kockázatot. Mindegyiknél jelölje meg a hiba helyét, következményeit és a konkrét megoldást.</li>
+        </ol>
   - id: thread
     anchor: thread
     type: xpost
