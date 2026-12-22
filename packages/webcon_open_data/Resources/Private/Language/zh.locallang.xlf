@@ -3,9 +3,9 @@
   <file id="webcon-open-data">
     <unit id="plugin.catalog"><segment state="final"><source>Open Data catalogue</source><target>开放数据目录</target></segment></unit>
     <unit id="plugin.tokens"><segment state="final"><source>Open Data access tokens</source><target>开放数据访问令牌</target></segment></unit>
-    <unit id="catalog.title"><segment state="final"><source>Build an API request</source><target>生成 API 请求</target></segment></unit>
-    <unit id="catalog.member"><segment state="final"><source>Choose a dataset and a format. You can create an access token in your profile.</source><target>选择数据集和格式。您可以在个人资料中创建访问令牌。</target></segment></unit>
-    <unit id="catalog.guest"><segment state="final"><source>Register and sign in to create an access token in your profile. You can prepare a request here before you sign in.</source><target>注册并登录后，即可在个人资料中创建访问令牌。您也可以先在此生成请求。</target></segment></unit>
+    <unit id="catalog.title"><segment state="final"><source>Download public data</source><target>下载公开数据</target></segment></unit>
+    <unit id="catalog.member"><segment state="final"><source>Choose a dataset or download the entire catalogue as a ZIP file. Select an active token to start the download.</source><target>选择单个数据集或将整个目录下载为 ZIP 文件。下载时请选择有效的令牌。</target></segment></unit>
+    <unit id="catalog.guest"><segment state="final"><source>Sign in to download files with an access token. You can try it with the demo account or register for a personal token.</source><target>登录后可使用访问令牌下载文件。你可以通过演示账号试用，或注册获取个人令牌。</target></segment></unit>
     <unit id="registrationRequired"><segment state="final"><source>Access tokens require a confirmed personal account. Sign out to register or sign in with your own account.</source><target>只有已验证的个人账户才能创建访问令牌。请退出当前账户，然后注册或登录您的个人账户。</target></segment></unit>
     <unit id="manage"><segment state="final"><source>Manage tokens</source><target>管理令牌</target></segment></unit>
     <unit id="login"><segment state="final"><source>Sign in</source><target>登录</target></segment></unit>
@@ -66,5 +66,24 @@
     <unit id="error"><segment state="final"><source>Check your sign-in and reload the page to try again.</source><target>请检查登录状态，重新加载页面后再试。</target></segment></unit>
     <unit id="rateLimit"><segment state="final"><source>Too many requests. Try again in a minute.</source><target>请求过多，请在一分钟后重试。</target></segment></unit>
     <unit id="requiresJs"><segment state="final"><source>Enable JavaScript to manage tokens and copy your secret.</source><target>请启用 JavaScript 以管理令牌并复制密钥。</target></segment></unit>
+    <unit id="download.one"><segment state="final"><source>Download file</source><target>下载文件</target></segment></unit>
+    <unit id="download.all"><segment state="final"><source>Download ZIP</source><target>下载 ZIP</target></segment></unit>
+    <unit id="download.token"><segment state="final"><source>Access token</source><target>访问令牌</target></segment></unit>
+    <unit id="download.login"><segment state="final"><source>Sign in to download</source><target>登录下载</target></segment></unit>
+    <unit id="download.wait"><segment state="final"><source>Preparing your download…</source><target>正在准备下载…</target></segment></unit>
+    <unit id="download.done"><segment state="final"><source>Download started.</source><target>下载已开始。</target></segment></unit>
+    <unit id="download.error"><segment state="final"><source>The download failed. Please try again.</source><target>下载失败，请重试。</target></segment></unit>
+    <unit id="download.singleHint"><segment state="final"><source>One file containing all records.</source><target>所有记录均包含在一个文件中。</target></segment></unit>
+    <unit id="download.zipHint"><segment state="final"><source>One complete file per dataset in a ZIP archive.</source><target>ZIP 压缩包中每个数据集对应一个完整文件。</target></segment></unit>
+    <unit id="developer"><segment state="final"><source>For developers</source><target>开发者选项</target></segment></unit>
+    <unit id="developer.script"><segment state="final"><source>Pagination script</source><target>分页脚本</target></segment></unit>
+    <unit id="developer.example"><segment state="final"><source>API example</source><target>API 示例</target></segment></unit>
+    <unit id="tokens.demo"><segment state="final"><source>Demo token</source><target>演示令牌</target></segment></unit>
+    <unit id="tokens.demoInfo"><segment state="final"><source>Create a token for 15 minutes. Only this browser session can manage it. Register a personal account for longer access.</source><target>创建有效期为 15 分钟的演示令牌。只有当前浏览器会话可管理此令牌。若需更长的有效期，请注册个人账号。</target></segment></unit>
+    <unit id="tokens.demoAccess"><segment state="final"><source>Demo · 15 min</source><target>演示 · 15 分钟</target></segment></unit>
+    <unit id="tokens.demoCreate"><segment state="final"><source>Create demo token</source><target>创建演示令牌</target></segment></unit>
+    <unit id="tokens.catalog"><segment state="final"><source>Download data</source><target>下载数据</target></segment></unit>
+    <unit id="tokens.activeHint"><segment state="final"><source>To download files here, select your token by name. You only need the secret for external applications.</source><target>在本站下载文件只需选择令牌。仅外部应用需要使用密钥。</target></segment></unit>
+    <unit id="tokens.secretHint"><segment state="final"><source>Save the secret now if you plan to use the API in another application. You cannot retrieve it later.</source><target>如果你计划在其他应用中使用 API，请立即保存密钥。之后将无法再次获取。</target></segment></unit>
   </file>
 </xliff>

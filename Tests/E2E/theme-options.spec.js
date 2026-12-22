@@ -61,7 +61,7 @@ test("every editor option is offered, saved, reloaded and exported to its TYPO3 
   }
 });
 
-test("shadows, corners, controls, focus and icons reach actual plan cards", async ({ page, isMobile }) => {
+test("shadows, corners, controls and focus reach actual plan cards", async ({ page, isMobile }) => {
   await page.goto("/pricing/");
   const plan = page.locator(".pricing-four-tier [data-slot=card]").first();
   const original = await plan.evaluate(el => getComputedStyle(el).boxShadow);
@@ -105,16 +105,35 @@ test("shadows, corners, controls, focus and icons reach actual plan cards", asyn
     await expect(button).toHaveCSS("outline-width", i + 1 + "px");
     await open(page);
   }
-  const icon = plan.locator(".d-checked-list-item__marker").first().locator(".d-icon:visible");
-  for (const library of options("iconLibrary")) {
-    await choose(page, "iconLibrary", library);
-    await expect(icon).toHaveCount(1);
-    await expect(icon).toHaveAttribute("data-icon-library", library);
-  }
   await choose(page, "elevation", "lg");
   await expect(plan).toHaveCSS("box-shadow", shadows.lg);
   await page.locator(".d-editor-reset").click();
   await expect(plan).toHaveCSS("box-shadow", original);
+});
+
+test("the icon selector previews the artwork used on actual plan cards", async ({ page }) => {
+  await page.goto("/pricing/");
+  const marker = page.locator(".pricing-four-tier .d-checked-list-item__marker").first().locator(".d-icon:visible");
+  const original = await page.locator("body").getAttribute("data-icon-library");
+  const sample = page.locator(".d-editor-icons");
+  const shapes = new Set();
+  await open(page);
+  await page.locator('.d-editor-grid [name="iconLibrary"]').scrollIntoViewIfNeeded();
+  await expect(sample).toBeInViewport();
+  await expect(sample.locator("[id]")).toHaveCount(0);
+  await expect(sample.locator(".d-icon:visible")).toHaveCount(4);
+  for (const library of options("iconLibrary")) {
+    await choose(page, "iconLibrary", library);
+    await expect(marker).toHaveAttribute("data-icon-library", library);
+    await expect(sample.locator(`[data-icon-library="${library}"]:visible`)).toHaveCount(4);
+    const path = await marker.locator("path").first().getAttribute("d");
+    expect(path).toBeTruthy();
+    await expect(sample.locator('[data-icon-name="check"]:visible path').first()).toHaveAttribute("d", path);
+    shapes.add(path);
+  }
+  expect(shapes.size).toBe(options("iconLibrary").length);
+  await page.locator(".d-editor-reset").click();
+  await expect(sample.locator(`[data-icon-library="${original}"]:visible`)).toHaveCount(4);
 });
 
 test("body text and headings use their selected faces independently, including on films", async ({ page, isMobile }) => {

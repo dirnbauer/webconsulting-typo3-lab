@@ -4,32 +4,30 @@ TYPO3 14.3 extension for publishing selected fields from the same Solr index tha
 
 ## Try it in the Desiderio lab
 
-1. Open [Styled extensions → Open Data](https://webconsulting-typo3-lab.ddev.site/desiderio/extensions/open-data/), choose a dataset and inspect its fields.
-2. Register and confirm your own member account. Sign in and choose **Open Data access tokens** at the top of the [member profile](https://webconsulting-typo3-lab.ddev.site/desiderio/extensions/members/profile/#open-data-tokens). The overview shows the number of active tokens, API access and the shared request limit. Shared demo logins show an empty list and cannot issue tokens.
-3. Give the token an application name and choose 1, 7, 30 or 90 days. Copy the secret once and save it in a secret manager. The ID in the list is a reference for revocation. A lost secret requires deleting and replacing the token.
-4. Provide the secret as `OPEN_DATA_TOKEN` to your client. For example, download the first ten events from the default English index.
+1. In the [member profile](https://webconsulting-typo3-lab.ddev.site/desiderio/extensions/members/profile/#open-data-tokens), choose **Open Data access tokens**. A confirmed personal account can create up to five tokens with a name and a lifetime of 1, 7, 30 or 90 days. The shared demo account can create one 15-minute token per session.
+2. Select **Download data**. In the [catalogue](https://webconsulting-typo3-lab.ddev.site/desiderio/extensions/open-data/#open-data-downloads), choose **Full dataset** or **All datasets** and a format. Select an active token by name and download the file. The ZIP contains one complete file for each enabled dataset, including empty datasets. Every file uses the selected site language.
+3. For an external application, copy the secret immediately after creation and keep it in a secret manager. A lost secret requires replacing the token. Deleting a token revokes it immediately. Account expiry can end access before the chosen token expiry.
+
+**For developers** offers a ten-record API example and an optional pagination script. Set `OPEN_DATA_TOKEN` in your environment. To download the complete events file in a terminal, run
 
 ```sh
-curl --fail-with-body --show-error \
-  -H "Authorization: Bearer $OPEN_DATA_TOKEN" \
-  'https://webconsulting-typo3-lab.ddev.site/open-data/v1/events.json?limit=10'
+printf 'Authorization: Bearer %s\n' "$OPEN_DATA_TOKEN" |
+  curl -q -fsS -H @- -o events.json 'https://webconsulting-typo3-lab.ddev.site/open-data/v1/download/events.json'
 ```
 
-For a complete export choose **Full dataset** or **All datasets** and a format. Copy the command or choose **Download script (.sh)**. The file uses your current language and selection. It contains no credentials. With `OPEN_DATA_TOKEN` set in your environment, run the downloaded script in a terminal. For example, to export all datasets as XML, run `sh open-data-all-xml.sh`.
-
-The script uses curl, awk and mktemp. It starts at offset 0 for each dataset, advances by 500 records per request and reads `X-Total-Count` to stop after the last page. It prints each filename as it saves the page in a new `open-data.XXXXXXXX` folder. Each numbered file is valid on its own.
-
-The account must remain active. The lab's demo member cleanup can end access before the chosen token expiry.
+For separate numbered files use **Download script (.sh)**. The generated script has no credentials. It uses curl, awk and mktemp to save pages of up to 500 records in a new directory. Each page is valid on its own. Run `sh open-data-all-xml.sh` to use the script generated for all datasets in XML.
 
 ## Installation
 
-The Composer package is `webconsulting/webcon-open-data` and the extension key is `webcon_open_data`. Use PHP 8.4 or newer with mbstring and XMLWriter, TYPO3 14.3, and EXT:solr 14 with working site and language connections. Apply the database schema for `tx_webconopendata_token`, clear the system cache and include the **Open Data from Solr** site set (`webconsulting/webcon-open-data`). The API is disabled by default.
+The Composer package is `webconsulting/webcon-open-data` and the extension key is `webcon_open_data`. Use PHP 8.4 or newer with mbstring and XMLWriter, TYPO3 14.3, and EXT:solr 14 with working site and language connections. Apply the database schema for `tx_webconopendata_token` (including `session_scope` on upgrade), clear the system cache and include the **Open Data from Solr** site set (`webconsulting/webcon-open-data`). The API is disabled by default.
 
 Add **Open Data catalogue** (`webconopendata_catalog`) on a public page and **Open Data access tokens** (`webconopendata_tokens`) to a logged-in member profile. Restrict that page or element to logged-in users. The extension uses the existing registration and login flow. It supports English, German, Hungarian and Chinese. When Desiderio is installed, both elements use its container and button components.
 
 In this lab the site package can create the page and profile elements with `ddev exec vendor/bin/typo3 sitepackage:seed-open-data`. Add `--dry-run` to inspect missing records.
 
 ### Site settings
+
+Leave `openData.demoMemberUid` at zero on ordinary sites. The lab explicitly configures the shared demo user (UID 5) as an exception to registration confirmation. Only an established login to that account in the configured folder can request a test token. The server enforces a 15-minute lifetime and separates listing, deletion and browser downloads by session. A copied bearer secret works in external clients until expiry or revocation. Removing the exception invalidates existing demo tokens. All demo sessions share the account’s rate limit.
 
 These example page IDs belong to the lab. For another installation replace them with its member folder and page IDs. Enable the confirmation check only when the site uses Femanager's confirmation field. If enabled and the field is absent, access is denied. A storage PID of zero allows any eligible frontend user in the installation.
 
@@ -39,6 +37,8 @@ openData.enabled: true
 openData.memberStoragePid: 10902
 openData.requireConfirmedRegistration: true
 openData.profilePid: 10917
+openData.catalogPid: 12280
+openData.demoMemberUid: 0
 openData.registerPid: 10916
 openData.loginPid: 10903
 openData.endpoints: [addresses, events, jobs, glossary, pages, tt_content, news, blog, products, reviews, skills, websites]
@@ -90,6 +90,18 @@ After initial setup, rebuild the page documents in all site languages with `ddev
 
 ## Export API
 
+Send an HTTPS GET with the bearer header to a complete download route. The endpoint rejects pagination parameters.
+
+| Path under the language base | Response |
+| --- | --- |
+| `/open-data/v1/download/reviews.json` | All visible reviews in one JSON array |
+| `/open-data/v1/download/all.csv.zip` | ZIP with one CSV per enabled dataset |
+| `/open-data/v1/download/all.xml.zip` | ZIP with a complete XML document per enabled dataset |
+
+All routes support the configured JSON, CSV and XML formats. A complete download counts as one request. The server reads bounded batches from Solr, assembles each file in temporary storage and returns the attachment after successful completion. The catalogue uses a same-origin POST to the same route with a valid TYPO3 request token and the ID of an active token belonging to the signed-in member. It never needs a saved bearer secret.
+
+### Paginated API
+
 Send an HTTPS GET to `{language-base}/open-data/v1/{dataset}.{format}`. For example, `/de/open-data/v1/events.csv` reads the German connection. Send one bearer secret in the Authorization header. Behind an HTTP Basic proxy, use the separate `X-Open-Data-Token` header for the secret. Never put credentials in the URL.
 
 Only `limit` (1–500, default 500) and `offset` (0–999999, default 0) are accepted. Results are ordered by Solr document ID and then by position within each collection. Advance the offset by the page size until it reaches `X-Total-Count`, the number of Solr matches before the final access check. The index may change during a sequence of downloads.
@@ -100,7 +112,7 @@ Only `limit` (1–500, default 500) and `offset` (0–999999, default 0) are acc
 
 Responses include `Cache-Control: private, no-store`. Successful exports report `X-RateLimit-Limit` and `X-RateLimit-Remaining`. All tokens, formats and datasets of a member share one site-specific minute budget. HTTP 429 includes `Retry-After` in seconds. Management requests are limited to 20 per member per minute and failed export authentication to 30 per IP per minute.
 
-Errors are JSON. HTTP 400 indicates invalid parameters, 401 missing or expired credentials, 403 a transport or membership failure, 404 an unavailable endpoint, 405 an unsupported method, 409 the five-active-token limit, and 503 an unavailable backend or invalid catalogue.
+Errors are JSON. HTTP 400 indicates invalid parameters, 401 missing or expired credentials, 403 a transport or membership failure, 404 an unavailable endpoint, 405 an unsupported method, 409 the active-token limit, and 503 an unavailable backend or invalid catalogue.
 
 ## Credential handling and operations
 

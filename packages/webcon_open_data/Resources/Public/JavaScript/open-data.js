@@ -65,8 +65,15 @@ function catalogue(root) {
 
     function update() {
         const { dataset, format, scope } = form.elements;
-        const bulk = scope.value !== 'sample';
         const all = scope.value === 'all';
+        const bulk = all || form.elements.mode.value === 'script';
+        form.querySelector('[data-examples]').hidden = all;
+        form.querySelector('[data-single]').hidden = all;
+        form.querySelector('[data-archive]').hidden = !all;
+        if (form.querySelector('[data-direct]')) {
+            form.querySelector('[data-od-action="file"]').hidden = all;
+            form.querySelector('[data-od-action="zip"]').hidden = !all;
+        }
         const datasets = all ? names : [dataset.value];
         url = api + dataset.value + '.' + format.value + '?limit=10';
         command.textContent = bulk
@@ -103,16 +110,117 @@ function catalogue(root) {
     form.querySelector('[data-od-action="request"]').addEventListener('click', () => copy(root, command.textContent));
     download.addEventListener('click', () => {
         const script = new Blob(['#!/bin/sh\n', command.textContent, '\n'], {type: 'application/x-sh'});
-        const link = document.createElement('a');
-        link.download = filename;
-        link.href = URL.createObjectURL(script);
-        link.click();
-        setTimeout(() => URL.revokeObjectURL(link.href), 1000);
+        save(script, filename);
     });
     form.querySelector('[data-scopes]').hidden = false;
     update();
+    directDownloads(root, api);
     summary.hidden = false;
     root.querySelector('[data-copy-controls]').hidden = false;
+}
+
+// The session can select its own active token. A bearer secret never enters the catalogue.
+function directDownloads(root, api) {
+    const direct = root.querySelector('[data-direct]');
+    if (!direct) return;
+    const form = root.querySelector('form');
+    const select = direct.querySelector('select');
+    const setup = root.querySelector('[data-create]');
+    const status = root.querySelector('[role="status"]');
+    const buttons = direct.querySelectorAll('button');
+    let csrf;
+    let pending;
+    let expiry;
+
+    function clear() {
+        clearTimeout(expiry);
+        pending?.abort();
+        pending = csrf = undefined;
+        select.replaceChildren();
+        direct.hidden = true;
+        if (setup) setup.hidden = true;
+        status.textContent = '';
+    }
+
+    async function load() {
+        clear();
+        const controller = new AbortController();
+        pending = controller;
+        try {
+            const response = await fetch(api + 'tokens', {
+                signal: controller.signal, mode: 'same-origin', cache: 'no-store', redirect: 'error',
+            });
+            if (!response.ok) {
+                status.textContent = response.status === 429 ? root.dataset.rateLimit : root.dataset.error;
+                return;
+            }
+            const result = await response.json();
+            if (controller.signal.aborted) return;
+            csrf = result.requestToken;
+            for (const token of result.tokens) {
+                select.add(new Option(token.label + ' · …' + token.token_id.slice(-6), token.token_id));
+            }
+            direct.hidden = select.length === 0;
+            if (setup) setup.hidden = !direct.hidden;
+            if (select.length) {
+                const remaining = Math.min(...result.tokens.map(token => token.expires_at)) * 1000 - Date.now();
+                expiry = setTimeout(load, Math.max(10000, Math.min(remaining + 1000, 3600000)));
+            }
+        } catch {
+            if (!controller.signal.aborted) status.textContent = root.dataset.error;
+        } finally {
+            if (pending === controller) pending = undefined;
+        }
+    }
+
+    async function download() {
+        if (pending || !select.value || !csrf) return;
+        const {dataset, format, scope} = form.elements;
+        const all = scope.value === 'all';
+        const filename = all ? 'open-data-' + format.value + '.zip' : dataset.value + '.' + format.value;
+        const path = all ? 'all.' + format.value + '.zip' : filename;
+        const controller = new AbortController();
+        pending = controller;
+        status.textContent = root.dataset.wait;
+        for (const button of buttons) button.disabled = true;
+        try {
+            const response = await fetch(api + 'download/' + path, {
+                signal: controller.signal, mode: 'same-origin', cache: 'no-store', redirect: 'error',
+                method: 'POST', headers: {'X-TYPO3-RequestToken': csrf},
+                body: new URLSearchParams({id: select.value}),
+            });
+            if (response.status === 401 || response.status === 403) {
+                await load();
+                return;
+            }
+            if (!response.ok || !response.headers.get('Content-Disposition')?.startsWith('attachment;')) {
+                status.textContent = response.status === 429 ? root.dataset.rateLimit : root.dataset.failed;
+                return;
+            }
+            const file = await response.blob();
+            if (controller.signal.aborted) return;
+            save(file, filename);
+            status.textContent = root.dataset.done;
+        } catch {
+            if (!controller.signal.aborted) status.textContent = root.dataset.failed;
+        } finally {
+            if (pending === controller) pending = undefined;
+            for (const button of buttons) button.disabled = false;
+        }
+    }
+
+    for (const button of buttons) button.addEventListener('click', download);
+    window.addEventListener('pagehide', clear);
+    window.addEventListener('pageshow', event => { if (event.persisted) load(); });
+    load();
+}
+
+function save(blob, filename) {
+    const link = document.createElement('a');
+    link.download = filename;
+    link.href = URL.createObjectURL(blob);
+    link.click();
+    setTimeout(() => URL.revokeObjectURL(link.href), 30000);
 }
 
 function tokens(root) {
@@ -129,6 +237,9 @@ function tokens(root) {
     let csrf;
     let issued;
     let activeRequest;
+    let expiry;
+    const next = root.querySelector('[data-next]');
+    const firstField = form.querySelector('input[type="text"], button[type="submit"]');
 
     function clearIssued() {
         issued = undefined;
@@ -143,6 +254,13 @@ function tokens(root) {
     }
 
     function render(records) {
+        clearTimeout(expiry);
+        if (records.length) {
+            const remaining = Math.min(...records.map(record => record.expires_at)) * 1000 - Date.now();
+            expiry = setTimeout(() => send(), Math.max(10000, Math.min(remaining + 1000, 3600000)));
+        }
+        if (issued && !records.some(record => record.token_id === issued.id)) clearIssued();
+        if (next) next.hidden = records.length === 0;
         active.textContent = String(records.length);
         list.replaceChildren();
         for (const record of records) {
@@ -165,7 +283,7 @@ function tokens(root) {
             list.append(row);
         }
         root.querySelector('[data-empty]').hidden = records.length !== 0;
-        root.querySelector('[data-maxed]').hidden = records.length < Number(root.dataset.max);
+        root.querySelector('[data-maxed]').hidden = records.length < Number(root.dataset.max) || root.dataset.max === '1';
         form.hidden = Boolean(issued) || records.length >= Number(root.dataset.max);
     }
 
@@ -207,7 +325,7 @@ function tokens(root) {
             }
             render(result.tokens);
             if (fields?.action === 'delete') {
-                (form.hidden ? root.querySelector('[data-od-action="identifier"]') : form.elements.label)?.focus();
+                (form.hidden ? root.querySelector('[data-od-action="identifier"]') : firstField)?.focus();
             }
         } catch {
             if (!controller.signal.aborted) status.textContent = root.dataset.error;
@@ -223,17 +341,13 @@ function tokens(root) {
     form.addEventListener('submit', event => {
         event.preventDefault();
         if (issued || activeRequest) return;
-        if (!navigator.clipboard?.writeText) {
-            status.textContent = root.dataset.copyFailed;
-            return;
-        }
         send({action: 'create', label: form.elements.label.value, days: form.elements.days.value});
     });
 
     function dismiss() {
         clearIssued();
         form.hidden = list.childElementCount >= Number(root.dataset.max);
-        (form.hidden ? root.querySelector('[data-od-action="identifier"]') : form.elements.label)?.focus();
+        (form.hidden ? root.querySelector('[data-od-action="identifier"]') : firstField)?.focus();
     }
     copySecret.addEventListener('click', async () => {
         if (!issued || copySecret.disabled) return;
@@ -247,6 +361,8 @@ function tokens(root) {
     root.querySelector('[data-od-action="dismiss"]').addEventListener('click', dismiss);
     // A previous member's profile may survive a logout in the browser's back/forward cache.
     window.addEventListener('pagehide', () => {
+        clearTimeout(expiry);
+        if (next) next.hidden = true;
         activeRequest?.abort();
         activeRequest = csrf = undefined;
         root.removeAttribute('aria-busy');

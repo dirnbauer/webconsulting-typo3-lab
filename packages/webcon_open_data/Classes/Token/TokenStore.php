@@ -13,12 +13,13 @@ final readonly class TokenStore
 {
     private const string TABLE = 'tx_webconopendata_token';
     public const array DAYS = [1, 7, 30, 90];
+    public const int DEMO_SECONDS = 900;
     public const int MAX_ACTIVE = 5;
 
     public function __construct(private ConnectionPool $pool, private LockFactory $locks, private MemberAccess $access) {}
 
     /** @return list<array{token_id: string, label: string, created_at: int, expires_at: int, last_used_at: int}> */
-    public function active(string $site, int $owner): array
+    public function active(string $site, int $owner, string $session = ''): array
     {
         $query = $this->pool->getQueryBuilderForTable(self::TABLE);
         $rows = $query->select('token_id', 'label', 'created_at', 'expires_at', 'last_used_at')
@@ -26,6 +27,7 @@ final readonly class TokenStore
             ->where(
                 $query->expr()->eq('site', $query->createNamedParameter($site)),
                 $query->expr()->eq('owner', $query->createNamedParameter($owner, Connection::PARAM_INT)),
+                $query->expr()->eq('session_scope', $query->createNamedParameter($session)),
                 $query->expr()->gt('expires_at', time()),
             )
             ->orderBy('created_at', 'DESC')
@@ -40,9 +42,10 @@ final readonly class TokenStore
     }
 
     /** @return array{id: string, secret: string}|null */
-    public function issue(string $site, int $owner, string $label, int $days): ?array
+    public function issue(string $site, int $owner, string $label, int $days, string $session = ''): ?array
     {
-        if ($owner < 1 || !self::validLabel($label) || !in_array($days, self::DAYS, true)) {
+        $demo = $session !== '';
+        if ($owner < 1 || !self::validLabel($label) || ($demo ? $days !== 0 : !in_array($days, self::DAYS, true))) {
             throw new \InvalidArgumentException('Invalid token details.');
         }
         $lock = $this->locks->createLocker('open-data-create-' . $site . '-' . $owner);
@@ -50,7 +53,7 @@ final readonly class TokenStore
             throw new \RuntimeException('Token creation is busy.');
         }
         try {
-            if (count($this->active($site, $owner)) >= self::MAX_ACTIVE) {
+            if (count($this->active($site, $owner, $session)) >= ($demo ? 1 : self::MAX_ACTIVE)) {
                 return null;
             }
             $now = time();
@@ -63,7 +66,8 @@ final readonly class TokenStore
                 'label' => $label,
                 'secret_hash' => hash('sha256', $secret),
                 'created_at' => $now,
-                'expires_at' => $now + 86400 * $days,
+                'expires_at' => $now + ($demo ? self::DEMO_SECONDS : 86400 * $days),
+                'session_scope' => $session,
             ]);
             return compact('id', 'secret');
         } finally {
@@ -76,12 +80,13 @@ final readonly class TokenStore
         return trim($label) !== '' && preg_match('/^[^\p{C}]{1,60}$/uD', $label) === 1;
     }
 
-    public function delete(string $site, int $owner, string $id): bool
+    public function delete(string $site, int $owner, string $id, string $session = ''): bool
     {
         return $this->pool->getConnectionForTable(self::TABLE)->delete(self::TABLE, [
             'token_id' => $id,
             'site' => $site,
             'owner' => $owner,
+            'session_scope' => $session,
         ]) === 1;
     }
 
@@ -92,7 +97,7 @@ final readonly class TokenStore
             return null;
         }
         $token = $this->pool->getConnectionForTable(self::TABLE)->select(
-            ['token_id', 'owner', 'expires_at'],
+            ['token_id', 'owner', 'expires_at', 'session_scope'],
             self::TABLE,
             ['site' => $site->getIdentifier(), 'secret_hash' => hash('sha256', $secret)],
         )->fetchAssociative();
@@ -100,7 +105,7 @@ final readonly class TokenStore
             return null;
         }
         $owner = (int)$token['owner'];
-        if (!$this->access->eligible($site, $owner)) {
+        if (MemberAccess::isDemo($site, $owner) !== ($token['session_scope'] !== '') || !$this->access->eligible($site, $owner)) {
             return null;
         }
         return ['token_id' => $token['token_id'], 'owner' => $owner];

@@ -136,3 +136,25 @@
     .od-scopes label { min-block-size: 2.75rem; font-size: .92rem; }
     .od-create label, .od-create > button { flex-basis: 100%; }
 }
+.od-direct { display: grid; gap: .55rem; margin-block-start: .55rem; min-width: 0; }
+.od-direct label { padding: 0; border: 0; min-height: 0; font-size: .875rem; font-weight: 500; cursor: default; }
+.od-direct select {
+    min-width: 0;
+    width: 100%;
+    border: 1px solid var(--input, var(--od-rule));
+    border-radius: var(--od-radius);
+    background-color: var(--background, Canvas);
+    color: var(--foreground, CanvasText);
+    min-height: 2.5rem;
+    padding-inline: .75rem;
+    font-size: 1rem;
+}
+.od-preview > :is(.od-actions, .od-direct) { margin-top: .5rem; }
+.od-next { display: flex; align-items: center; gap: 1rem; flex-wrap: wrap; border-top: 1px solid var(--od-rule); padding-top: 1rem; }
+.od-next p { flex: 1 1 16rem; font-size: .875rem; }
+.od-developer { min-width: 0; padding-block: 1rem; border-block: 1px solid var(--od-rule); }
+.od-developer summary { font-size: .95rem; font-weight: 550; cursor: pointer; }
+.od-developer > :not(summary) { margin-top: 1rem; }
+.od-developer summary:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+.od-developer .od-actions { gap: .5rem; }
+.od-developer .od-actions :is(a, button) { white-space: normal; height: auto; }

@@ -26,29 +26,44 @@
                 <ul data-list aria-label="{f:translate(domain: 'webcon_open_data.messages', key: 'tokens.active')}"></ul>
                 <p hidden data-maxed><f:translate domain="webcon_open_data.messages" key="maxed"/></p>
                 <form method="post" class="od-create" hidden>
-                    <label><f:translate domain="webcon_open_data.messages" key="label"/>
-                        <input type="text" name="label" maxlength="60" required autocomplete="off" placeholder="{f:translate(domain: 'webcon_open_data.messages', key: 'exampleLabel')}"/>
-                    </label>
-                    <label><f:translate domain="webcon_open_data.messages" key="duration"/>
-                        <select name="days">
-                            <f:for each="{days}" as="dayCount">
-                                <option value="{dayCount}" {f:if(condition: '{dayCount} == 30', then: 'selected')}>
-                                    <f:translate domain="webcon_open_data.messages" key="days.{dayCount}"/>
-                                </option>
-                            </f:for>
-                        </select>
-                    </label>
-                    <f:render partial="Button" arguments="{label: 'create', submit: 1, icon: 'plus'}"/>
-                    <p><f:translate domain="webcon_open_data.messages" key="tokens.hint"/></p>
+                    <f:if condition="{demo}">
+                        <f:then>
+                            <input type="hidden" name="label" value="{f:translate(domain: 'webcon_open_data.messages', key: 'tokens.demo')}"/>
+                            <input type="hidden" name="days" value="0"/>
+                            <f:render partial="Button" arguments="{label: 'tokens.demoCreate', submit: 1, icon: 'plus'}"/>
+                        </f:then>
+                        <f:else>
+                            <label><f:translate domain="webcon_open_data.messages" key="label"/>
+                                <input type="text" name="label" maxlength="60" required autocomplete="off" placeholder="{f:translate(domain: 'webcon_open_data.messages', key: 'exampleLabel')}"/>
+                            </label>
+                            <label><f:translate domain="webcon_open_data.messages" key="duration"/>
+                                <select name="days">
+                                    <f:for each="{days}" as="dayCount">
+                                        <option value="{dayCount}" {f:if(condition: '{dayCount} == 30', then: 'selected')}>
+                                            <f:translate domain="webcon_open_data.messages" key="days.{dayCount}"/>
+                                        </option>
+                                    </f:for>
+                                </select>
+                            </label>
+                            <f:render partial="Button" arguments="{label: 'create', submit: 1, icon: 'plus'}"/>
+                            <p><f:translate domain="webcon_open_data.messages" key="tokens.hint"/></p>
+                        </f:else>
+                    </f:if>
                 </form>
                 <div class="od-issued" hidden data-issued>
                     <h3 tabindex="-1"><f:translate domain="webcon_open_data.messages" key="issued"/></h3>
-                    <p><f:translate domain="webcon_open_data.messages" key="copyOnce"/></p>
+                    <p><f:translate domain="webcon_open_data.messages" key="tokens.secretHint"/></p>
                     <div class="od-actions">
                         <f:render partial="Button" arguments="{label: 'copySecret', action: 'secret', icon: 'copy'}"/>
                         <f:render partial="Button" arguments="{label: 'dismiss', action: 'dismiss', variant: 'outline'}"/>
                     </div>
                 </div>
+                <f:if condition="{catalogPid}">
+                    <div class="od-next" data-next hidden>
+                        <p><f:translate domain="webcon_open_data.messages" key="tokens.activeHint"/></p>
+                        <f:render partial="Button" arguments="{href: '{f:uri.page(pageUid: catalogPid, section: \'open-data-downloads\')}', label: 'tokens.catalog', icon: 'download'}"/>
+                    </div>
+                </f:if>
                 <template>
                     <li class="od-token">
                         <h3 data-label></h3>
@@ -88,7 +103,12 @@
         </div>
         <div>
             <dt><f:translate domain="webcon_open_data.messages" key="tokens.access"/></dt>
-            <dd><f:translate domain="webcon_open_data.messages" key="{f:if(condition: eligible, then: 'tokens.readOnly', else: 'tokens.restricted')}"/></dd>
+            <dd>
+                <f:if condition="{demo} && {eligible}">
+                    <f:then><f:translate domain="webcon_open_data.messages" key="tokens.demoAccess"/></f:then>
+                    <f:else><f:translate domain="webcon_open_data.messages" key="{f:if(condition: eligible, then: 'tokens.readOnly', else: 'tokens.restricted')}"/></f:else>
+                </f:if>
+            </dd>
         </div>
         <div>
             <dt><f:translate domain="webcon_open_data.messages" key="tokens.limit"/></dt>
@@ -102,7 +122,9 @@
         <div>
             <h3><f:translate domain="webcon_open_data.messages" key="empty"/></h3>
             <f:if condition="{eligible}">
-                <f:then><p><f:translate domain="webcon_open_data.messages" key="tokens.getStarted"/></p></f:then>
+                <f:then>
+                    <p><f:translate domain="webcon_open_data.messages" key="{f:if(condition: demo, then: 'tokens.demoInfo', else: 'tokens.getStarted')}"/></p>
+                </f:then>
                 <f:else>
                     <p><f:translate domain="webcon_open_data.messages" key="registrationRequired"/></p>
                     <f:if condition="{loginPid}">

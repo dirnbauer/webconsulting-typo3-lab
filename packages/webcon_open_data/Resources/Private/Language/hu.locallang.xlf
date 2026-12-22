@@ -3,9 +3,9 @@
   <file id="webcon-open-data">
     <unit id="plugin.catalog"><segment state="final"><source>Open Data catalogue</source><target>Nyílt adatok katalógusa</target></segment></unit>
     <unit id="plugin.tokens"><segment state="final"><source>Open Data access tokens</source><target>A nyílt adatok hozzáférési tokenjei</target></segment></unit>
-    <unit id="catalog.title"><segment state="final"><source>Build an API request</source><target>API-kérés összeállítása</target></segment></unit>
-    <unit id="catalog.member"><segment state="final"><source>Choose a dataset and a format. You can create an access token in your profile.</source><target>Válasszon adatkészletet és formátumot. A profiljában hozhat létre hozzáférési tokent.</target></segment></unit>
-    <unit id="catalog.guest"><segment state="final"><source>Register and sign in to create an access token in your profile. You can prepare a request here before you sign in.</source><target>Regisztráljon és jelentkezzen be, majd hozzon létre hozzáférési tokent a profiljában. A kérést már bejelentkezés előtt összeállíthatja.</target></segment></unit>
+    <unit id="catalog.title"><segment state="final"><source>Download public data</source><target>Nyilvános adatok letöltése</target></segment></unit>
+    <unit id="catalog.member"><segment state="final"><source>Choose a dataset or download the entire catalogue as a ZIP file. Select an active token to start the download.</source><target>Válassz egy adatkészletet, vagy töltsd le a teljes katalógust ZIP-fájlként. A letöltéshez aktív token szükséges.</target></segment></unit>
+    <unit id="catalog.guest"><segment state="final"><source>Sign in to download files with an access token. You can try it with the demo account or register for a personal token.</source><target>A letöltéshez jelentkezz be, és használj hozzáférési tokent. Próbáld ki a demófiókot, vagy regisztrálj személyes tokenért.</target></segment></unit>
     <unit id="registrationRequired"><segment state="final"><source>Access tokens require a confirmed personal account. Sign out to register or sign in with your own account.</source><target>Hozzáférési tokent csak megerősített személyes fiókkal hozhat létre. Jelentkezzen ki, majd regisztráljon vagy jelentkezzen be saját fiókjával.</target></segment></unit>
     <unit id="manage"><segment state="final"><source>Manage tokens</source><target>Tokenek kezelése</target></segment></unit>
     <unit id="login"><segment state="final"><source>Sign in</source><target>Bejelentkezés</target></segment></unit>
@@ -66,5 +66,24 @@
     <unit id="error"><segment state="final"><source>Check your sign-in and reload the page to try again.</source><target>Ellenőrizze, hogy be van-e jelentkezve, majd töltse be újra az oldalt.</target></segment></unit>
     <unit id="rateLimit"><segment state="final"><source>Too many requests. Try again in a minute.</source><target>Túl sok kérés. Próbálja újra egy perc múlva.</target></segment></unit>
     <unit id="requiresJs"><segment state="final"><source>Enable JavaScript to manage tokens and copy your secret.</source><target>A tokenek kezeléséhez és a titkos kulcs másolásához engedélyezze a JavaScriptet.</target></segment></unit>
+    <unit id="download.one"><segment state="final"><source>Download file</source><target>Fájl letöltése</target></segment></unit>
+    <unit id="download.all"><segment state="final"><source>Download ZIP</source><target>ZIP letöltése</target></segment></unit>
+    <unit id="download.token"><segment state="final"><source>Access token</source><target>Hozzáférési token</target></segment></unit>
+    <unit id="download.login"><segment state="final"><source>Sign in to download</source><target>Bejelentkezés a letöltéshez</target></segment></unit>
+    <unit id="download.wait"><segment state="final"><source>Preparing your download…</source><target>Letöltés előkészítése…</target></segment></unit>
+    <unit id="download.done"><segment state="final"><source>Download started.</source><target>A letöltés elindult.</target></segment></unit>
+    <unit id="download.error"><segment state="final"><source>The download failed. Please try again.</source><target>Sikertelen letöltés. Próbáld újra.</target></segment></unit>
+    <unit id="download.singleHint"><segment state="final"><source>One file containing all records.</source><target>Az összes rekord egyetlen fájlban.</target></segment></unit>
+    <unit id="download.zipHint"><segment state="final"><source>One complete file per dataset in a ZIP archive.</source><target>Egy ZIP-archívum, benne adatkészletenként egy teljes fájl.</target></segment></unit>
+    <unit id="developer"><segment state="final"><source>For developers</source><target>Fejlesztőknek</target></segment></unit>
+    <unit id="developer.script"><segment state="final"><source>Pagination script</source><target>Lapozó szkript</target></segment></unit>
+    <unit id="developer.example"><segment state="final"><source>API example</source><target>API-példa</target></segment></unit>
+    <unit id="tokens.demo"><segment state="final"><source>Demo token</source><target>Demótoken</target></segment></unit>
+    <unit id="tokens.demoInfo"><segment state="final"><source>Create a token for 15 minutes. Only this browser session can manage it. Register a personal account for longer access.</source><target>Hozz létre egy 15 percig érvényes tokent. Csak ebből a böngésző-munkamenetből kezelhető. Hosszabb használathoz regisztrálj saját fiókot.</target></segment></unit>
+    <unit id="tokens.demoAccess"><segment state="final"><source>Demo · 15 min</source><target>Demó · 15 perc</target></segment></unit>
+    <unit id="tokens.demoCreate"><segment state="final"><source>Create demo token</source><target>Demótoken létrehozása</target></segment></unit>
+    <unit id="tokens.catalog"><segment state="final"><source>Download data</source><target>Adatok letöltése</target></segment></unit>
+    <unit id="tokens.activeHint"><segment state="final"><source>To download files here, select your token by name. You only need the secret for external applications.</source><target>A webhelyen a letöltéshez elég kiválasztanod a tokent. A titkos kulcs csak külső alkalmazásokhoz szükséges.</target></segment></unit>
+    <unit id="tokens.secretHint"><segment state="final"><source>Save the secret now if you plan to use the API in another application. You cannot retrieve it later.</source><target>Mentsd el most a titkos kulcsot, ha másik alkalmazásból is szeretnéd használni az API-t. Később nem kérheted le újra.</target></segment></unit>
   </file>
 </xliff>

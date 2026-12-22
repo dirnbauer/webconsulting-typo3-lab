@@ -12,6 +12,7 @@ plugin.tx_femanager {
 }
 
 [traverse(page, "slug") == "/desiderio/extensions/members/profile"]
+plugin.tx_femanager.view.partialRootPaths.310 = EXT:site_package/Resources/Private/Extensions/Femanager/Profile/
 plugin.tx_femanager.view.layoutRootPaths.300 = EXT:site_package/Resources/Private/Extensions/Femanager/Layouts/
 [global]
 

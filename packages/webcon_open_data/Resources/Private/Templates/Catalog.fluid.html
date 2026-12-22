@@ -2,7 +2,12 @@
 <f:section name="Main">
 <f:asset.css identifier="webcon-open-data" href="EXT:webcon_open_data/Resources/Public/Css/open-data.css"/>
 <f:asset.script identifier="webcon-open-data" src="EXT:webcon_open_data/Resources/Public/JavaScript/open-data.js" type="module"/>
-<section class="od od-catalog" data-od-catalog data-api="{api}" data-page-size="{pageSize}"
+<section class="od od-catalog" id="open-data-downloads" data-od-catalog data-api="{api}" data-page-size="{pageSize}"
+         data-wait="{f:translate(domain: 'webcon_open_data.messages', key: 'download.wait')}"
+         data-done="{f:translate(domain: 'webcon_open_data.messages', key: 'download.done')}"
+         data-failed="{f:translate(domain: 'webcon_open_data.messages', key: 'download.error')}"
+         data-error="{f:translate(domain: 'webcon_open_data.messages', key: 'error')}"
+         data-rate-limit="{f:translate(domain: 'webcon_open_data.messages', key: 'rateLimit')}"
          data-copied="{f:translate(domain: 'webcon_open_data.messages', key: 'copied')}"
          data-copy-failed="{f:translate(domain: 'webcon_open_data.messages', key: 'copyFailed')}">
     <div class="od-lead">
@@ -40,11 +45,7 @@
         <fieldset class="od-scopes" hidden data-scopes>
             <legend><f:translate domain="webcon_open_data.messages" key="scope"/></legend>
             <label>
-                <input type="radio" name="scope" value="sample" checked/>
-                <span><f:translate domain="webcon_open_data.messages" key="scope.sample"/></span>
-            </label>
-            <label>
-                <input type="radio" name="scope" value="dataset"/>
+                <input type="radio" name="scope" value="dataset" checked/>
                 <span><f:translate domain="webcon_open_data.messages" key="scope.dataset"/></span>
             </label>
             <label>
@@ -75,6 +76,39 @@
             </fieldset>
             <div class="od-preview">
                 <h3 data-summary aria-live="polite" aria-atomic="true" hidden></h3>
+                <p data-single><f:translate domain="webcon_open_data.messages" key="download.singleHint"/></p>
+                <p data-archive hidden><f:translate domain="webcon_open_data.messages" key="download.zipHint"/></p>
+                <f:if condition="{eligible}">
+                    <f:then>
+                        <div class="od-direct" data-direct hidden>
+                            <label for="od-credential"><f:translate domain="webcon_open_data.messages" key="download.token"/></label>
+                            <select id="od-credential" name="credential"></select>
+                            <div class="od-actions">
+                                <f:render partial="Button" arguments="{label: 'download.one', action: 'file', icon: 'download'}"/>
+                                <f:render partial="Button" arguments="{label: 'download.all', action: 'zip', icon: 'download'}"/>
+                            </div>
+                        </div>
+                        <f:if condition="{profilePid}">
+                            <div class="od-actions" data-create hidden>
+                                <f:variable name="createLabel" value="{f:if(condition: demo, then: 'tokens.demoCreate', else: 'create')}"/>
+                                <f:render partial="Button" arguments="{href: '{f:uri.page(pageUid: profilePid, section: \'open-data-tokens\')}', label: createLabel, icon: 'plus'}"/>
+                            </div>
+                        </f:if>
+                        <noscript><f:translate domain="webcon_open_data.messages" key="requiresJs"/></noscript>
+                    </f:then>
+                    <f:else if="{login} && !{member}">
+                        <div class="od-actions"><f:render partial="Button" arguments="{href: login, label: 'download.login', icon: 'lock'}"/></div>
+                    </f:else>
+                </f:if>
+                <span role="status"></span>
+            </div>
+            <details class="od-developer">
+                <summary><f:translate domain="webcon_open_data.messages" key="developer"/></summary>
+                <fieldset class="od-formats" data-examples hidden>
+                    <legend><f:translate domain="webcon_open_data.messages" key="developer.example"/></legend>
+                    <label><input type="radio" name="mode" value="sample" checked/><f:translate domain="webcon_open_data.messages" key="scope.sample"/></label>
+                    <label><input type="radio" name="mode" value="script"/><f:translate domain="webcon_open_data.messages" key="developer.script"/></label>
+                </fieldset>
                 <p data-sample-hint><f:translate domain="webcon_open_data.messages" key="commandHint"/></p>
                 <p data-bulk-hint hidden><f:translate domain="webcon_open_data.messages" key="bulkHint" arguments="{0: pageSize}"/></p>
                 <p class="od-files" hidden data-run>
@@ -85,17 +119,17 @@
                     <f:translate domain="webcon_open_data.messages" key="files"/>
                     <code></code>
                 </p>
-            </div>
-            <div class="od-actions" hidden data-copy-controls>
-                <f:render partial="Button" arguments="{label: 'downloadScript', action: 'download', icon: 'download', variant: 'outline'}"/>
-                <f:render partial="Button" arguments="{label: 'copyRequest', action: 'request', icon: 'copy'}"/>
-                <f:render partial="Button" arguments="{label: 'copyUrl', action: 'url', variant: 'outline', icon: 'link'}"/>
-                <span role="status"></span>
-            </div>
-            <div class="od-command" role="region" aria-label="{f:translate(domain: 'webcon_open_data.messages', key: 'command')}">
-                <code data-command>printf 'Authorization: Bearer %s\n' "$OPEN_DATA_TOKEN" |
-  curl -q -fsS -H @- '{example}?limit=10'</code>
-            </div>
+                <div class="od-actions" hidden data-copy-controls>
+                    <f:render partial="Button" arguments="{label: 'downloadScript', action: 'download', icon: 'download', variant: 'outline'}"/>
+                    <f:render partial="Button" arguments="{label: 'copyRequest', action: 'request', icon: 'copy'}"/>
+                    <f:render partial="Button" arguments="{label: 'copyUrl', action: 'url', variant: 'outline', icon: 'link'}"/>
+                </div>
+                <div class="od-command" role="region" aria-label="{f:translate(domain: 'webcon_open_data.messages', key: 'command')}">
+                    <code data-command>printf 'Authorization: Bearer %s\n' "$OPEN_DATA_TOKEN" |
+      curl -q -fsS -H @- '{example}?limit=10'</code>
+                </div>
+                <p class="od-note"><f:translate domain="webcon_open_data.messages" key="pagination" arguments="{0: pageSize, 1: limit}"/></p>
+            </details>
             <f:for each="{datasets}" key="name" as="dataset">
                 <div data-fields="{name}">
                     <h3>{dataset.label} · <f:translate domain="webcon_open_data.messages" key="fields"/></h3>
@@ -106,6 +140,5 @@
             </f:for>
         </div>
     </form>
-    <p class="od-note"><f:translate domain="webcon_open_data.messages" key="pagination" arguments="{0: pageSize, 1: limit}"/></p>
 </section>
 </f:section>

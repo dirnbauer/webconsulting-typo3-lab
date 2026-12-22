@@ -14,6 +14,26 @@ final class EncoderTest extends TestCase
     private const array ROW = ['id' => 5, 'title' => 'Für "A", B & <C>', 'topics' => ['中文', 'Prága'], 'note' => null];
 
     #[Test]
+    public function aSingleDocumentCanSpanMoreThanOnePage(): void
+    {
+        $rows = static function (): \Generator {
+            for ($n = 1; $n <= 1001; ++$n) {
+                yield ['id' => $n, 'title' => 'Ä · É · 数据'];
+            }
+        };
+        $columns = ['id', 'title'];
+        $json = stream_get_contents(Encoder::stream('json', $columns, $rows()));
+        self::assertSame(iterator_to_array($rows()), json_decode($json, true, flags: JSON_THROW_ON_ERROR));
+        $csv = stream_get_contents(Encoder::stream('csv', $columns, $rows()));
+        self::assertSame(1, substr_count($csv, "id,title\r\n"));
+        self::assertSame(1002, substr_count($csv, "\r\n"));
+        $xml = new \DOMDocument();
+        self::assertTrue($xml->loadXML(stream_get_contents(Encoder::stream('xml', $columns, $rows()))));
+        self::assertSame(1001, $xml->getElementsByTagName('record')->length);
+        self::assertSame('[]', Encoder::encode('json', $columns, []));
+    }
+
+    #[Test]
     public function jsonPreservesNumbersListsAndMissingValues(): void
     {
         $json = Encoder::encode('json', self::COLUMNS, [self::ROW]);

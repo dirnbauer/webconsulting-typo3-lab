@@ -13,7 +13,9 @@ use TYPO3\CMS\Core\Http\JsonResponse;
 use TYPO3\CMS\Core\Site\Entity\Site;
 use TYPO3\CMS\Core\Site\Entity\SiteLanguage;
 use Webconsulting\WebconOpenData\Catalog;
+use Webconsulting\WebconOpenData\Token\MemberEndpoint;
 use Webconsulting\WebconOpenData\Token\TokenStore;
+use ZipStream\ZipStream;
 
 final readonly class ExportEndpoint
 {
@@ -23,6 +25,7 @@ final readonly class ExportEndpoint
         private Catalog $catalog,
         private SolrReader $solr,
         private TokenStore $tokens,
+        private MemberEndpoint $members,
         private Throttle $throttle,
         private ResponseFactoryInterface $responses,
         private StreamFactoryInterface $streams,
@@ -30,16 +33,23 @@ final readonly class ExportEndpoint
 
     public function handle(ServerRequestInterface $request, Site $site, SiteLanguage $language, string $resource): ResponseInterface
     {
-        if ($request->getMethod() !== 'GET') {
-            return new JsonResponse(['error' => 'method_not_allowed'], 405, ['Allow' => 'GET']);
+        $complete = str_starts_with($resource, 'download/');
+        $methods = $complete ? ['GET', 'POST'] : ['GET'];
+        if (!in_array($request->getMethod(), $methods, true)) {
+            return new JsonResponse(['error' => 'method_not_allowed'], 405, ['Allow' => implode(', ', $methods)]);
         }
-        if (!preg_match('/^([a-z][a-z0-9_-]*)\.([a-z]+)$/D', $resource, $matches)
-            || !in_array($matches[2], Catalog::formats($site), true)) {
+        $file = $complete ? substr($resource, strlen('download/')) : $resource;
+        if (!preg_match('/^([a-z][a-z0-9_-]*)\.([a-z]+)(\.zip)?$/D', $file, $matches)
+            || !in_array($matches[2], Catalog::formats($site), true)
+            || (isset($matches[3]) && (!$complete || $matches[1] !== 'all'))) {
             return new JsonResponse(['error' => 'not_found'], 404);
         }
         [, $name, $format] = $matches;
+        $archive = isset($matches[3]);
         $identifier = $site->getIdentifier();
-        $token = $this->tokens->authenticate($site, self::secret($request));
+        $token = $request->getMethod() === 'POST'
+            ? $this->members->downloadToken($request, $site)
+            : $this->tokens->authenticate($site, self::secret($request));
         if ($token === null) {
             $ip = $request->getAttribute('normalizedParams')?->getRemoteAddress() ?? 'unknown';
             $failed = $this->throttle->consume('unauthorized', $identifier . ':' . $ip, 30);
@@ -51,23 +61,45 @@ final readonly class ExportEndpoint
         if (!$budget->isAccepted()) {
             return self::tooMany($budget);
         }
-        $dataset = $this->catalog->datasets($site, $language)[$name] ?? null;
-        if ($dataset === null) {
+        $datasets = $this->catalog->datasets($site, $language);
+        if (!$datasets || (!$archive && !isset($datasets[$name]))) {
             return new JsonResponse(['error' => 'not_found'], 404);
         }
         $page = self::page($request->getQueryParams());
-        if ($page === null) {
+        if ($page === null || ($complete && $request->getQueryParams() !== [])) {
             return new JsonResponse(['error' => 'invalid_pagination'], 400);
         }
-        [$offset, $limit] = $page;
-        $result = $this->solr->read($site, $language, $dataset, $offset, $limit);
-        $body = Encoder::encode($format, array_keys($dataset['fields']), $result['records']);
+
+        $response = $this->responses->createResponse();
+        if ($archive) {
+            $body = fopen('php://temp', 'w+b');
+            if ($body === false) {
+                throw new \RuntimeException('Cannot open archive.');
+            }
+            $zip = new ZipStream(outputStream: $body, sendHttpHeaders: false);
+            foreach ($datasets as $key => $dataset) {
+                $records = $this->solr->records($site, $language, $dataset);
+                $part = Encoder::stream($format, array_keys($dataset['fields']), $records);
+                $zip->addFileFromStream($key . '.' . $format, $part);
+                unset($part);
+            }
+            $zip->finish();
+            rewind($body);
+            $file = 'open-data-' . $format . '.zip';
+            $type = 'application/zip';
+        } else {
+            [$offset, $limit] = $page;
+            $dataset = $datasets[$name];
+            $records = $this->solr->records($site, $language, $dataset, $offset, $complete ? null : $limit);
+            $body = Encoder::stream($format, array_keys($dataset['fields']), $records);
+            $response = $response->withHeader('X-Total-Count', (string)$records->getReturn());
+            $type = Catalog::FORMATS[$format] . '; charset=utf-8';
+        }
         $this->tokens->markUsed($token['token_id']);
-        return $this->responses->createResponse()
-            ->withBody($this->streams->createStream($body))
-            ->withHeader('Content-Type', Catalog::FORMATS[$format] . '; charset=utf-8')
-            ->withHeader('Content-Disposition', 'attachment; filename="' . $resource . '"')
-            ->withHeader('X-Total-Count', (string)$result['total'])
+        return $response
+            ->withBody($this->streams->createStreamFromResource($body))
+            ->withHeader('Content-Type', $type)
+            ->withHeader('Content-Disposition', 'attachment; filename="' . $file . '"')
             ->withHeader('X-RateLimit-Limit', (string)$budget->getLimit())
             ->withHeader('X-RateLimit-Remaining', (string)$budget->getRemainingTokens());
     }

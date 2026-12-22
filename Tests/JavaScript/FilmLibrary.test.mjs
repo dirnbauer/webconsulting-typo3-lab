@@ -145,7 +145,7 @@ test('the homepage tour keeps its demo links in every translation', () => {
         'desiderio/extensions/addresses/search', 'desiderio/extensions/events/calendar',
         'desiderio/extensions/jobs/list', 'desiderio/extensions/glossary/terms',
         'desiderio/extensions/members/register', 'desiderio/extensions/login', 'desiderio/extensions/downloads',
-        'features/scorm', 'features/forschungsdatenbank/forschungsatlas', 'features/newsletter',
+        'desiderio/extensions/scorm', 'features/forschungsdatenbank/forschungsatlas', 'features/newsletter',
         'features', 'desiderio/extensions',
     ]);
     const normalize = text => text.replace(/{{page:[^}]+}}|t3:\/\/[^"]+/g, 't3://');

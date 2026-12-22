@@ -1,6 +1,6 @@
 # Styled extensions in Desiderio
 
-All five new examples are ordinary TYPO3 pages under [Styled extensions](https://webconsulting-typo3-lab.ddev.site/desiderio/extensions/). The Solr page also links to the searchable address list and jobs demo. Solr is the shared source for published search results and exports. TYPO3 remains the place where editors maintain the records. An edit becomes visible to these readers when indexing finishes.
+The examples are ordinary TYPO3 pages under [Styled extensions](https://webconsulting-typo3-lab.ddev.site/desiderio/extensions/). The Solr page also links to the searchable address list and jobs demo. Solr is the shared source for published search results and exports. TYPO3 remains the place where editors maintain the records. An edit becomes visible to these readers when indexing finishes.
 
 ## Local setup
 
@@ -49,7 +49,8 @@ The optional import requires ImageMagick and 2,048 × 2,048 JPEG originals named
 
 ### Other examples
 
-- [Open Data](../packages/webcon_open_data/README.md) offers a ten-row sample, a complete dataset or all twelve public datasets in the current language. The request builder and the authenticated API use the same field mappings. Run `ddev exec vendor/bin/typo3 sitepackage:solr:reindex --site=505 --only=pages --index --verify` to refresh public pages, the blog, content elements, Nook products and demo feedback after installing the page indexer.
+- [SCORM](https://webconsulting-typo3-lab.ddev.site/desiderio/extensions/scorm/) includes six interactive lessons. Run `ddev exec vendor/bin/typo3 sitepackage:desiderio-navigation --apply` before reseeding an existing installation. The existing page IDs, translations and course links are preserved.
+- [Open Data](../packages/webcon_open_data/README.md) offers one complete file or a ZIP with all twelve datasets in the current language. In the profile, the shared demo login can create a 15-minute test token. Personal tokens require a confirmed registration. The ten-row example and pagination script are available under **For developers**. Run `ddev exec vendor/bin/typo3 sitepackage:solr:reindex --site=505 --only=pages --index --verify` to refresh public pages, the blog, content elements, Nook products and demo feedback after installing the page indexer.
 - [Page Password](https://webconsulting-typo3-lab.ddev.site/desiderio/extensions/page-password/) demonstrates a hidden studio preview. The public example password is `Studio-27`. A separate browser session must unlock the page again. Use only sample material on this page.
 - [Autotranslate](autotranslate.md) processes one illustrated story in English and German, including image alternatives.
 - [Kuma Health](kuma-health.md) explains the private CLI checks and the optional Uptime Kuma heartbeat. The public demonstration uses a fictional theatre scenario and displays no live infrastructure data.
