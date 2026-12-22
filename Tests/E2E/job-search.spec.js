@@ -5,7 +5,7 @@ const results = "main .search-result";
 
 test("search suggestions open postings and a new keyword preserves both filters", async ({ page }) => {
   await page.goto("/desiderio/extensions/jobs/");
-  await page.locator(`main a[href="${search}"]`).click();
+  await page.locator(`main .hero__actions a[href="${search}"]`).click();
   const input = page.getByRole("combobox", { name: "Search jobs" });
   await expect(page.locator("main [data-slot=result-bar]")).toContainText("Found 40 results");
   await input.fill("PHP");

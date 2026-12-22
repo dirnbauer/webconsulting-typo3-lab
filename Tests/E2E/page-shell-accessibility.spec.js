@@ -120,6 +120,23 @@ test("wrapped feature tabs keep separate touch targets", async ({ page }) => {
   }
 });
 
+for (const [site, url, row, title, snippet] of [
+  ["Desiderio", "/search/?tx_solr%5Bq%5D=desiderio", ".d-solr-result-card", "h3 a", ".result-content"],
+  ["Astryx", "/astryx-typo3/search/?tx_solr%5Bq%5D=astryx", ".g-search__result", ".g-search__result-title a", ".g-search__result-snippet"],
+]) {
+  test(`${site} Solr keeps titles linked without a separate path line`, async ({ page }) => {
+    await page.goto(url);
+    const results = page.locator(`main ${row}`);
+    await expect(results.first().locator(title)).toHaveAttribute("href", /\S/);
+    await expect(results.first().locator(snippet)).toHaveText(/\S/);
+    const printedPaths = await results.evaluateAll((cards, selector) => cards.flatMap(card => {
+      const link = card.querySelector(selector);
+      return card.innerText.split("\n").filter(line => [link.href, link.pathname].includes(line.trim()));
+    }), title);
+    expect(printedPaths).toEqual([]);
+  });
+}
+
 test("address autocomplete suggests Budapest and its directory entries", async ({ page }) => {
   await page.goto("/desiderio/extensions/addresses/search/?tx_solr%5Bq%5D=Budapest");
   const form = page.locator("#tx-solr-search-form-pi-results");

@@ -38,7 +38,7 @@ final class DesiderioNavigationCommand extends Command
     private const LABELS = [
         '/desiderio' => 'Desiderio',
         '/desiderio/design-system' => 'Design system',
-        '/content-types' => 'Content elements',
+        '/content-types' => '244 Content elements',
         '/themes' => 'Themes',
         '/desiderio/theme-editor' => 'Theme editor',
         '/templates' => 'Website templates',
@@ -95,10 +95,12 @@ final class DesiderioNavigationCommand extends Command
             '/' => ['/desiderio', '/features', '/ai', '/software', '/dev-tools', '/target-groups', '/pricing', '/resources'],
             '/desiderio' => [
                 '/desiderio/design-system', '/content-types', '/themes', '/templates', self::EXTENSIONS,
-                '/desiderio/forms', '/desiderio/innesto', '/innesto-demo', '/desiderio/styleguide',
+                '/desiderio/innesto', '/desiderio/styleguide',
                 '/technical-features', '/shadcn-architecture',
             ],
             self::EXTENSIONS => array_map(static fn(string $topic): string => self::EXTENSIONS . '/' . $topic, self::TOPICS),
+            '/desiderio/extensions/powermail' => ['/desiderio/forms'],
+            '/desiderio/innesto' => ['/innesto-demo'],
             '/features' => array_map(static fn(string $topic): string => '/features/' . $topic, [
                 'visual-editor', 'easy-workspace', 'records-list', 'context-edit-records', 'docx-editor', 'image-workbench',
                 'powermail-studio', 'newsletter', 'scorm', 'forschungsdatenbank', 'astryx', 'workos', 'x402-paywall', 'sg-apicore', 'nr-vault',
@@ -167,6 +169,9 @@ final class DesiderioNavigationCommand extends Command
                 $fields = ['slug' => $slug];
                 if (isset($placements[$slug])) {
                     [$parent, $sorting] = $placements[$slug];
+                    if (!isset($ids[$parent])) {
+                        throw new \RuntimeException('Missing parent ' . $parent . ' for ' . $slug);
+                    }
                     $fields += ['pid' => $ids[$parent], 'sorting' => $sorting];
                 }
                 $language = (int)$row['sys_language_uid'];

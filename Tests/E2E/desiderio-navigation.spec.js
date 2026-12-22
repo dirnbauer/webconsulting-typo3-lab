@@ -1,6 +1,14 @@
 import { expect, test } from "@playwright/test";
 
 const extensions = ["blog", "news", "powermail", "solr", "addresses", "events", "glossary", "jobs", "login", "members", "downloads"];
+const publicDemos = {
+  addresses: ["search", "directory"],
+  events: ["list", "calendar", "search"],
+  glossary: ["terms", "in-text", "previews"],
+  jobs: ["list", "search", "apply"],
+  members: ["register", "profile"],
+  downloads: ["public"],
+};
 
 for (const [prefix, tools, dev, integrations] of [
   ["", "TYPO3 tools", "Dev tools", "Styled extensions"],
@@ -19,7 +27,7 @@ for (const [prefix, tools, dev, integrations] of [
     const first = nav.locator('[data-d-nav-level="1"]').first();
     await expect(first.locator(".desiderio-header__nav-link")).toHaveAttribute("href", `${prefix}/desiderio/`);
     await expect(first.locator(".desiderio-header__nav-link")).toHaveClass(/nav-link--active/);
-    for (const slug of ["content-types", "themes", "templates", "desiderio/forms", "desiderio/styleguide", "desiderio/innesto"]) {
+    for (const slug of ["themes", "templates", "desiderio/styleguide", "desiderio/innesto"]) {
       await expect(first.locator(`a[href="${prefix}/${slug}/"]`)).toHaveCount(1);
     }
     await expect(nav.locator(`a[href="${prefix}/features/"]`)).toHaveText(tools);
@@ -44,6 +52,48 @@ for (const [prefix, tools, dev, integrations] of [
 
 for (const prefix of ["", "/de", "/hu", "/zh"]) {
   const jevForm = prefix === "/de" ? "support-triage-de" : "support-triage";
+
+  test(`${prefix || "en"} styled extensions expose their public demos and searches`, async ({ page, isMobile }) => {
+    const index = `${prefix}/desiderio/extensions/`;
+    await page.goto(`${index}addresses/`);
+    await page.evaluate(() => document.fonts.ready);
+    const nav = page.locator("[data-d-primary-nav]");
+    const branch = href => nav.locator(`[data-d-nav-sub]:has(> span > a[href="${href}"])`);
+    const toggle = item => item.locator(":scope > span > [data-d-subnav-toggle]");
+
+    const catalogue = { "": "244 Content elements", "/de": "244 Inhaltselemente", "/hu": "244 tartalmi elem", "/zh": "244 个内容元素" };
+    await expect(nav.locator(`a[href="${prefix}/content-types/"]`)).toHaveText(catalogue[prefix]);
+    const forms = branch(`${index}powermail/`).locator('[data-d-nav-level="4"]');
+    await expect(forms.locator(":scope > span > a")).toHaveAttribute("href", `${prefix}/desiderio/forms/`);
+    await expect(forms.locator(":scope > div a")).toHaveCount(11);
+    await expect(branch(`${prefix}/desiderio/innesto/`).locator(":scope > div a")).toHaveAttribute("href", `${prefix}/innesto-demo/`);
+
+    for (const [topic, children] of Object.entries(publicDemos)) {
+      const path = `${index}${topic}/`;
+      const item = branch(path);
+      await expect(item.locator(":scope > div a")).toHaveCount(children.length);
+      for (const child of children) {
+        await expect(item.locator(`a[href="${path}${child}/"]`)).toHaveCount(1);
+      }
+    }
+
+    const addresses = branch(`${index}addresses/`);
+    const buttons = page.locator(".lab-film-stage .hero__actions a");
+    await expect(buttons).toHaveText((await addresses.locator(":scope > div a").allTextContents()).map(title => title.trim()));
+    await expect(buttons.first()).toHaveAttribute("href", `${index}addresses/search/`);
+    await expect(buttons.last()).toHaveAttribute("href", `${index}addresses/directory/`);
+    if (isMobile) await page.locator("[data-d-menu-toggle]").click();
+    for (const item of [branch(`${prefix}/desiderio/`), branch(index), addresses]) {
+      if (isMobile) await toggle(item).click();
+      else await item.locator(":scope > span").hover();
+      await expect(toggle(item)).toHaveAttribute("aria-expanded", "true");
+    }
+    const search = addresses.locator(`a[href="${index}addresses/search/"]`);
+    await expect(search).toBeVisible();
+    await search.click();
+    await expect(page).toHaveURL(`${index}addresses/search/`);
+    await expect(nav.locator('[aria-current="page"]')).toHaveAttribute("href", `${index}addresses/search/`);
+  });
 
   test(`${prefix || "en"} old routes preserve language, path and query`, async ({ request }) => {
     for (const [oldPath, newPath] of [
@@ -72,3 +122,28 @@ for (const prefix of ["", "/de", "/hu", "/zh"]) {
     expect((await request.get(formPath, { maxRedirects: 0 })).status()).toBe(200);
   });
 }
+
+test("the fifth level stays reachable on a narrow laptop and Escape returns focus", async ({ page, isMobile }) => {
+  test.skip(isMobile, "Desktop flyout positioning");
+  await page.setViewportSize({ width: 1025, height: 720 });
+  await page.goto("/desiderio/extensions/powermail/");
+  await page.evaluate(() => document.fonts.ready);
+  await expect(page.locator('.lab-film-stage a[href="/desiderio/forms/"]')).toBeVisible();
+  const nav = page.locator("[data-d-primary-nav]");
+  const toggles = ["Desiderio", "Styled extensions", "Powermail", "Demo forms"].map(title =>
+    nav.getByRole("button", { name: `Submenu of ${title}`, exact: true })
+  );
+  for (const button of toggles) {
+    await button.press("Enter");
+    await expect(button).toHaveAttribute("aria-expanded", "true");
+  }
+  const last = nav.getByRole("link", { name: "Powermail 11", exact: false });
+  await last.focus();
+  await expect(last).toBeInViewport();
+  await expect(toggles[2]).toBeInViewport();
+  await toggles[2].click({ trial: true });
+  await last.press("Escape");
+  await expect(toggles[3]).toBeFocused();
+  await expect(toggles[3]).toHaveAttribute("aria-expanded", "false");
+  await expect(toggles[2]).toHaveAttribute("aria-expanded", "true");
+});

@@ -195,6 +195,7 @@ body[data-lab-level] #main-content:is(:has(.feature-video), :has(.hero--split), 
 /* The home stage and inner pages with a film share one centered opening. */
 :root:not([data-lab-home]) .desiderio-stage-wall [data-sw="hero"],
 body[data-lab-level] .lab-film-stage,
+body[data-lab-level] .desiderio-corporate-template__content > .lab-extension-hero,
 body[data-lab-level] .desiderio-corporate-template__content > :is(.hero--split, .hero-saas, .hero-illustration, .hero-stats):first-of-type:has(~ .feature-video) {
     --sw-display: clamp(2rem, 1.65rem + 1.4vw, 3rem);
     --sw-ink-soft: color-mix(in oklch, var(--foreground) 72%, var(--muted-foreground));
@@ -392,6 +393,35 @@ body[data-lab-level] #main-content .lab-film-stage {
             & .feature-video__intro { grid-area: 2 / 2; margin-top: 0; }
         }
     }
+    /* The extension demo keeps its short caption and thumbnail beside the
+       film on laptops too. The full gallery stays below the transcript. */
+    &.lab-film-stage--extension {
+        & :is(.hero__subheadline, .hero-saas__subheadline) {
+            font-size: var(--d-text-base);
+            max-width: 70ch;
+            color: var(--muted-foreground);
+        }
+        & .feature-video__intro .d-section-intro__heading {
+            font-size: var(--d-text-xl);
+            margin-block: var(--d-spacing-2);
+        }
+        & .feature-video__intro .d-section-intro__lead {
+            font-size: var(--d-text-sm);
+            line-height: 1.5;
+        }
+        & :is(.hero__media, .hero-saas__preview) {
+            max-width: 24rem;
+            margin-top: var(--d-spacing-4);
+        }
+        @media (min-width: 56rem) {
+            &:has(> .feature-video--default) {
+                grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+                & .feature-video__player { grid-area: 2 / 1 / 4 / 2; }
+                & .feature-video__intro { grid-area: 2 / 2; margin-top: 0; align-self: end; }
+                & :is(.hero__media, .hero-saas__preview) { place-self: start; }
+            }
+        }
+    }
     @media (min-width: 75rem) {
         &:has(> .feature-video--default):has(:is(.hero__media, .hero-saas__preview, .hero-illustration__media) img) {
             width: min(100% - 2 * var(--d-spacing-6), 84rem);
@@ -413,6 +443,12 @@ body[data-lab-level] #main-content .lab-film-stage {
             }
         }
     }
+}
+
+body[data-lab-level] #main-content .desiderio-corporate-template__content > .lab-extension-hero {
+    padding-block: 0;
+    & .hero__content { margin-inline: auto; padding-block-end: 0; }
+    & .hero__subheadline { font-size: var(--d-text-base); }
 }
 
 /* The count and introduction already describe the catalogue film. */

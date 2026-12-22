@@ -10,13 +10,15 @@
 <f:if condition="{content.identifier}">
     <f:variable name="hero" value="{content.records.0}"/>
     <f:variable name="film" value="{content.records.1}"/>
+    <f:variable name="extensionHero" value="{f:cObject(typoscriptObjectPath: 'lib.labExtensionHero')}"/>
     <f:if condition="{content.identifier} == 'main' && {film.recordType} == 'desiderio_featurevideo'
-        && ({hero.recordType} == 'desiderio_hero' || {hero.recordType} == 'desiderio_herosaas' || {hero.recordType} == 'desiderio_heroillustration')">
+        && ({hero.recordType} == 'desiderio_hero' || {hero.recordType} == 'desiderio_herosaas' || {hero.recordType} == 'desiderio_heroillustration'
+        || ({extensionHero} && {hero.recordType} == 'desiderio_headerpage'))">
         <f:then>
             <f:render.contentArea contentArea="{content}" recordAs="record">
                 <f:if condition="{record.uid} == {hero.uid}">
                     <f:then>
-                        <section class="lab-film-stage">
+                        <section class="lab-film-stage{f:if(condition: extensionHero, then: ' lab-film-stage--extension')}">
                             <f:render.record record="{hero}"/>
                             <f:render.record record="{film}"/>
                         </section>

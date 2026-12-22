@@ -1,3 +1,31 @@
+# Desiderio → Styled extensions → Powermail → Demo forms → individual form.
+lib.fluidPage.dataProcessing.10.levels = 5
+
+# Only direct extension pages get the homepage opening. Their search, list
+# and detail pages keep their own headers. The menu respects visitor access.
+lib.labExtensionHero = TEXT
+[traverse(page, "slug") matches "#^/desiderio/extensions/[^/]+$#"]
+lib.labExtensionHero.value = 1
+tt_content.desiderio_headerpage {
+  templateRootPaths.99 = EXT:site_package/Resources/Private/Desiderio/ExtensionHero/
+  dataProcessing.100 = menu
+  dataProcessing.100 {
+    special = directory
+    special.value.data = page:uid
+    levels = 1
+    titleField = nav_title // title
+    as = heroSubpages
+  }
+  dataProcessing.110 = Webconsulting\SitePackage\Walkthrough\WalkthroughProcessor
+}
+[END]
+
+# The login page has a section header and a form, without a film.
+[traverse(page, "slug") == "/desiderio/extensions/login"]
+tt_content.desiderio_headersection.templateRootPaths.99 = EXT:site_package/Resources/Private/Desiderio/ExtensionHero/
+tt_content.desiderio_headersection.dataProcessing.100 < tt_content.desiderio_headerpage.dataProcessing.100
+[END]
+
 # Use Skillflow's own template, search behaviour and catalogue configuration.
 [traverse(page, "uid") == 1030]
 page.includeCSS.skillFinder = EXT:site_package/Resources/Public/Css/skill-finder.css

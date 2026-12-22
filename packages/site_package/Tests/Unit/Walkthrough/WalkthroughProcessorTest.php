@@ -20,6 +20,16 @@ final class WalkthroughProcessorTest extends TestCase
         self::assertSame([], $this->render('sitepackage_transcript', '/features/docx-editor/'));
     }
 
+    public function testHeroReusesTheMatchingFrontendStillFromTheOverview(): void
+    {
+        $slug = '/desiderio/extensions/addresses';
+        $overview = $this->render('menu_subpages', '/desiderio/extensions');
+        $shots = array_column($overview['tour']['images'], null, 'page');
+        $hero = $this->render('desiderio_headerpage', $slug);
+        self::assertSame([$shots[$slug]], $hero['tour']['images']);
+        self::assertSame([], $this->render('desiderio_headerpage', $slug . '/search'));
+    }
+
     public function testScreenshotGalleryAppearsOnlyAfterItsConfiguredElement(): void
     {
         $slug = '/desiderio/extensions/events';

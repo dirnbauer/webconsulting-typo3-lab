@@ -75,7 +75,10 @@ Then, after a `ddev snapshot`:
 4a. Run `ddev exec vendor/bin/typo3 sitepackage:films:seed` after step 1. It places each film and expandable transcript from `Fixtures/Films/` according to the fixture, by default after the first element. Files go to `fileadmin/films/<id>/`. A second run reports 0 changes. Use `--film=<id>` for one film and `--allow-production` on production.
 5. `ddev exec vendor/bin/typo3 sitepackage:content:translate --site=desiderio` (always after 1–4a: it translates what they created into German, Chinese and Hungarian and leaves the translations of steps 2 and 3 alone)
 5a. Run `ddev exec vendor/bin/typo3 sitepackage:desiderio-navigation --apply` to order the combined
-   menu and apply the short labels after the individual imports. A repeat preview should
+   menu and apply the short labels after the individual imports. Demo forms moves under
+   Powermail and Innesto demo moves under Innesto. Both keep their original URLs.
+   The site requests five levels so the individual forms remain visible.
+   A repeat preview should
    show zero changes. After URL changes, refresh the affected local search documents with
    `ddev exec env SERVER_NAME=webconsulting-typo3-lab.ddev.site HTTPS=on vendor/bin/typo3 sitepackage:solr:reindex --site=505 --only=pages,addresses,events,glossary,jobs --index --verify`.
 6. `ddev exec vendor/bin/typo3 desiderio:starter:seed --preset=corporate --root-map=corporate:740` (without `--hide-unmanaged-children`, which would hide the element library folder)

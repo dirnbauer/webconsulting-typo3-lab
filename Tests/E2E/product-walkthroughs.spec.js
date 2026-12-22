@@ -7,6 +7,23 @@ for (const slug of ['addresses', 'events', 'glossary', 'jobs', 'members', 'downl
   test('Film screenshots on the extension page for ' + slug, async ({ page }) => {
     await page.goto('/desiderio/extensions/' + slug + '/');
     await expect(page.locator('main video')).toHaveCount(1);
+    const stage = page.locator('main .lab-film-stage');
+    const thumbnail = stage.locator('.hero__media img');
+    await expect(stage.locator('.hero__headline')).toHaveCSS('text-align', 'center');
+    await expect(thumbnail).toHaveAttribute('alt', /\S/);
+    await expect.poll(() => thumbnail.evaluate(img => img.naturalWidth)).toBeGreaterThan(0);
+    const player = await stage.locator('.feature-video__player').boundingBox();
+    const image = await thumbnail.boundingBox();
+    if (page.viewportSize().width >= 896) {
+      expect(image.x).toBeGreaterThan(player.x + player.width);
+      expect(image.width).toBeLessThan(player.width / 2);
+    } else {
+      expect(image.y).toBeGreaterThan(player.y + player.height);
+    }
+    const branch = page.locator('[data-d-nav-sub]:has(> span > a[aria-current="page"])');
+    const links = await branch.locator(':scope > div a').evaluateAll(nodes => nodes.map(a => a.href));
+    expect(links.length).toBeGreaterThan(0);
+    expect(await stage.locator('.hero__actions a').evaluateAll(nodes => nodes.map(a => a.href))).toEqual(links);
     const gallery = page.locator('main [data-lab-tour]');
     await expect(gallery).toHaveCount(1);
     await expect(gallery.locator('[data-shot]')).toHaveCount(3);
