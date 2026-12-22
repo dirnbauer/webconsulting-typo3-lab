@@ -98,18 +98,19 @@ page.includeJSFooter.desiderioGuide = EXT:site_package/Resources/Public/JavaScri
 page.includeJSFooter.desiderioGuide.defer = 1
 [END]
 
-# Product walkthroughs follow their galleries. Standalone screenshots follow
-# the film transcript, or the menu on the extensions overview.
+# Render film screenshots inside the transcript's section. The Stage Wall
+# assigns one grid cell per record, so a second root would escape its cell.
 [site("identifier") == "desiderio"]
+lib.labWalkthrough = FLUIDTEMPLATE
+lib.labWalkthrough {
+  file = EXT:site_package/Resources/Private/Walkthrough/Overview.html
+  dataProcessing.10 = Webconsulting\SitePackage\Walkthrough\WalkthroughProcessor
+}
 tt_content.stdWrap.append = COA
 tt_content.stdWrap.append {
-  if.value = desiderio_gallery,sitepackage_transcript
+  if.value = desiderio_gallery
   if.isInList.field = CType
-  10 = FLUIDTEMPLATE
-  10 {
-    file = EXT:site_package/Resources/Private/Walkthrough/Overview.html
-    dataProcessing.10 = Webconsulting\SitePackage\Walkthrough\WalkthroughProcessor
-  }
+  10 < lib.labWalkthrough
 }
 [END]
 

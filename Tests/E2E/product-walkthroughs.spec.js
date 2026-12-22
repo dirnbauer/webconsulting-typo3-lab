@@ -3,6 +3,30 @@ import { readFileSync } from 'node:fs';
 
 const tours = JSON.parse(readFileSync('packages/site_package/Resources/Private/Data/Walkthroughs.json', 'utf8'));
 
+test('TYPO3 in practice keeps all three screenshots in the transcript grid cell', async ({ page }) => {
+  await page.goto('/resources/typo3-14-in-practice/');
+  const transcript = page.locator('main .lab-transcript-card');
+  const gallery = page.locator('main [data-lab-tour]');
+  await expect(gallery).toHaveCount(1);
+  const shots = gallery.locator('[data-shot] img');
+  await expect(shots).toHaveCount(3);
+  await gallery.scrollIntoViewIfNeeded();
+  const card = await transcript.boundingBox();
+  const area = await gallery.boundingBox();
+  expect(area.y).toBeGreaterThanOrEqual(card.y + card.height);
+  expect(area.width).toBeGreaterThan(page.viewportSize().width / 2);
+  expect(Math.abs(area.x - card.x)).toBeLessThan(2);
+  for (const shot of await shots.all()) {
+    await shot.scrollIntoViewIfNeeded();
+    await expect.poll(() => shot.evaluate(img => img.naturalWidth)).toBeGreaterThan(0);
+    expect((await shot.boundingBox()).width).toBeGreaterThan(180);
+  }
+  await shots.first().click();
+  await expect(gallery.getByRole('dialog')).toBeVisible();
+  await page.keyboard.press('Escape');
+  await expect(gallery.locator('[data-shot]').first()).toBeFocused();
+});
+
 for (const slug of ['addresses', 'events', 'glossary', 'jobs', 'members', 'downloads']) {
   test('Film screenshots on the extension page for ' + slug, async ({ page }) => {
     await page.goto('/desiderio/extensions/' + slug + '/');
@@ -106,8 +130,10 @@ for (const language of ['en', 'de', 'hu', 'zh']) {
     await expect(gallery.getByRole('heading', { level: 2 })).toHaveText(translate('Screenshots'));
     const shots = JSON.parse(readFileSync('packages/site_package/Resources/Private/Data/FilmScreenshots.json', 'utf8'));
     await expect(gallery.locator('[data-caption]')).toHaveText(shots.menu_subpages[slug].map(shot => translate(shot.caption)));
-    await expect(gallery.locator('[data-shot]')).toHaveCount(11);
-    await expect(page.locator('main .ce-fsc-menu__text').filter({ hasText: /\S/ })).toHaveCount(11);
+    await expect(gallery.locator('[data-shot]')).toHaveCount(shots.menu_subpages[slug].length);
+    const links = page.locator('main .ce-fsc-menu__link');
+    await expect(links.first()).toBeVisible();
+    await expect(links.filter({ hasNot: page.locator('.ce-fsc-menu__text').filter({ hasText: /\S/ }) })).toHaveCount(0);
   });
 
   for (const [slug, tour] of Object.entries(tours)) {

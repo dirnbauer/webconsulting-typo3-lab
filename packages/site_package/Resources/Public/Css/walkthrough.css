@@ -5,6 +5,10 @@
     --tour-rule: color-mix(in srgb, currentColor 18%, transparent);
     --tour-radius: var(--radius, .75rem);
 }
+.lab-transcript .lab-tour {
+    width: 100%;
+    margin-block-end: 0;
+}
 .lab-tour__intro { display: grid; align-items: center; gap: 1.5rem; }
 .lab-tour__intro h2 { font-size: clamp(1.6rem, 3vw, 2.4rem); line-height: 1.12; letter-spacing: -.025em; font-weight: 650; }
 .lab-tour__intro p { max-width: 62ch; line-height: 1.55; margin: .8rem 0; }
