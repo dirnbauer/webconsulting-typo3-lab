@@ -50,7 +50,9 @@ test("translated category pages keep the shop navigation and link to the same ca
     await expect(page.locator(".desiderio-breadcrumb__list")).toContainText(title);
     await expect(page.locator(".desiderio-breadcrumb__page")).toHaveText(label);
     await expect(page.locator(".nook-categories [aria-current=page]")).toHaveText(label);
-    await expect(page.locator(".nook-bag")).toHaveText(bag);
+    const cart = page.locator(".nook-bag");
+    await expect(cart).toHaveAccessibleName(bag);
+    await expect(cart.locator("[data-count]")).toBeHidden();
     await expect(page.locator(".nook-card")).toHaveCount(20);
     await expect(page.locator(".nook-card-link").first()).toHaveAttribute("href", new RegExp("^" + prefix + shop + "product/"));
   }
