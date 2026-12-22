@@ -147,7 +147,7 @@ final class DeveloperToolsPayload
     public static function featureSlug(string $topic): string
     {
         $section = match ($topic) {
-            'addresses', 'downloads', 'events', 'glossary', 'jobs', 'members' => '/desiderio/extensions',
+            'addresses', 'downloads', 'events', 'glossary', 'jobs', 'members', 'scorm' => '/desiderio/extensions',
             default => '/features',
         };
         return $section . '/' . $topic;

@@ -90,9 +90,9 @@ ddev exec "${reseed[@]}" vendor/bin/typo3 sitepackage:classic-text:convert --no-
 echo "==> Developer tools section"
 ddev exec "${reseed[@]}" vendor/bin/typo3 sitepackage:seed-developer-tools --no-interaction
 ddev exec "${reseed[@]}" vendor/bin/typo3 sitepackage:seed-developer-tools --practice --no-interaction
-# The pages of the extension topics below /features: they have films, so they
-# must exist before the films are placed.
-echo "==> Pages of the extension topics (events, glossary, jobs, members, downloads, addresses, newsletter)"
+# Move existing demo pages before the topic seed looks up their new paths.
+echo "==> Styled extensions and other extension topics"
+ddev exec "${reseed[@]}" vendor/bin/typo3 sitepackage:desiderio-navigation --apply --no-interaction
 ddev exec "${reseed[@]}" vendor/bin/typo3 sitepackage:seed-developer-tools --feature=all --no-interaction
 # The styleguide seed deletes every Desiderio element on its pages, the
 # overview films and their transcripts too.

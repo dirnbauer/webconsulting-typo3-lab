@@ -1,6 +1,6 @@
 import { HOST, hubFilm } from './design-film.mjs';
 
-const url = HOST + '/features/scorm/';
+const url = HOST + '/desiderio/extensions/scorm/';
 const picture = (name, path, head) => ({
     image: 'packages/site_package/Build/Film/footage/scorm/shots/' + name + '.png',
     focus: 'top', textPx: 42, url: url + path, label: { eyebrow: 'LMS3', head },
@@ -9,7 +9,7 @@ const picture = (name, path, head) => ({
 export default Object.fromEntries([hubFilm({
     id: 'scorm', name: 'LMS3 SCORM Player', title: 'Pause a lesson and come back',
     audience: 'For families, learners and course editors.',
-    page: 12179, slug: '/features/scorm', url, accent: '#86d7c9', music: 'focus', newFilm: true,
+    page: 12179, slug: '/desiderio/extensions/scorm', url, accent: '#86d7c9', music: 'focus', newFilm: true,
     description: '<p>Watch a family quiz and see how a course remembers your choices.</p>',
     opening: {
         picture: picture('opening', 'family/', 'Family quiz'),

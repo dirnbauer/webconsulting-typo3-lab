@@ -3,7 +3,7 @@ plugin.tx_lms3scormplayer_scormplayeriframe.view.templateRootPaths.300 = EXT:sit
 
 # The course index is always available. Editors can choose a separate
 # destination that the runtime reveals on completion.
-[traverse(page, "slug") matches "#^/features/scorm/#"]
+[traverse(page, "slug") matches "#^/desiderio/extensions/scorm/#"]
 plugin.tx_lms3scormplayer_scormplayeriframe.settings.showCourseIndex = 1
 lib.labScormParent = TEXT
 lib.labScormParent.data = page:pid
