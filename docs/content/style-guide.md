@@ -78,6 +78,8 @@ used here.
 
 - **British English:** colour, organise, licence (noun), centre, catalogue,
   grey. The full list is under `spelling_uk` in the canon.
+- Write naturally and clearly. Keep sentences short for readability, but avoid
+  choppy telegraphic fragments—connect related thoughts smoothly.
 - Date format: 11 September 2026. Currency: €49, €1,490.
 - Serial comma only when a list would be unclear without it.
 - Contractions are fine ("you'll", "don't"). They keep the tone plain.
@@ -85,11 +87,25 @@ used here.
 ## German
 
 - **"Sie" on every site except the camp**, which uses "ihr" consistently. Never
-  mix forms of address on one page.
-- Use German words where common ones exist: "Inhaltselement", not
-  "Content-Element". Established terms stay as they are: Backend, Frontend,
-  Theme, Open Source.
-- Keep sentences shorter than you would in English, and put the verb early.
+  mix forms of address on one page (this includes demo shops such as Nook).
+- **Write idiomatic German, not literal English translations.** Rethink the
+  sentence from its meaning: use natural German verbs, clear phrasing and
+  smooth flow instead of mirroring English syntax word for word.
+- **Use established tech and TYPO3 Anglicisms** wherever they sound more natural
+  in a DACH web-agency environment than stiff Germanisations:
+  - Use **Content-Element** (plural: Content-Elemente), **Content Block**,
+    **Lab** (TYPO3 Lab, Powermail Lab), **Dark Mode / Light Mode**, **Button**,
+    **Tool** (Developer Tools, KI-Tools), **API-Key**, **Content-Wizard**,
+    **Fallback**, **Session**, **Setup**, **Workflow**, **Preview**,
+    **Release**, **Staging**, **Readiness-Check**, **Quick Fix**,
+    **Autocomplete**, **Checkbox**, **Focus Ring**, **Designsystem**.
+  - Avoid artificial translations like "Inhaltsassistent", "Schaltfläche",
+    "dunkler Modus", "TYPO3-Labor", "Bereitschaftsprüfung", "WebP als Rückfall",
+    "Umkehr-Schalter", "Ausblendung" or "Geschäftsargument".
+- **Consistent neutral phrasing:** prefer addressing readers directly ("Sie")
+  or functional terms ("Redaktion", "Team") instead of switching abruptly
+  between "Redakteure", "Redakteurin" and "Bewerbende" on the same page.
+- Keep sentences crisp and put the verb early, without sounding abrupt.
 - Date format: 11. September 2026. Currency: 49 €, 1.490 €.
 
 ## Glossary
@@ -98,13 +114,14 @@ One word for one thing. The canon rejects the alternatives.
 
 | Use | Not |
 |---|---|
-| content element | block, widget, content block element |
-| theme preset | skin, palette (for Desiderio presets) |
-| editor | content manager, author (for backend users) |
-| backend, frontend | back-end, front-end |
+| content element (DE: Content-Element) | block, widget, content block element (DE: Inhaltselement) |
+| theme preset (DE: Theme-Preset) | skin, palette (for Desiderio presets) |
+| editor (DE: Redaktion / Redakteur:innen) | content manager, author (for backend users) |
+| backend, frontend (DE: Backend, Frontend) | back-end, front-end (DE: Backend-Bereich) |
 | TYPO3 v14 | TYPO3 14, TYPO3 CMS 14 |
-| email | e-mail |
+| email (DE: E-Mail) | e-mail (DE: eMail) |
 | open source (noun), open-source (adjective) | opensource |
+| DE: Lab, Dark Mode, Button, Tool, API-Key, Content-Wizard, Fallback | DE: Labor (für das TYPO3 Lab), dunkler Modus, Schaltfläche, Werkzeug (für Software-Tools), API-Schlüssel, Inhaltsassistent, Rückfall |
 
 ## Calls to action per site
 

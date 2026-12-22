@@ -22,7 +22,7 @@ for (const [prefix, tools, dev, integrations] of [
     const nav = page.locator("[data-d-primary-nav]");
     const rootLinks = nav.locator('a.desiderio-header__nav-link');
     await expect(rootLinks).toHaveText(prefix
-      ? ["Desiderio", tools, "KI & Agenten", "Software", dev, "Pakete", "Preise", "Labor"]
+      ? ["Desiderio", tools, "KI & Agenten", "Software", dev, "Pakete", "Preise", "Lab"]
       : ["Desiderio", tools, "AI & agents", "Software", dev, "Packages", "Pricing", "Lab"]);
     const first = nav.locator('[data-d-nav-level="1"]').first();
     await expect(first.locator(".desiderio-header__nav-link")).toHaveAttribute("href", `${prefix}/desiderio/`);
@@ -61,7 +61,7 @@ for (const prefix of ["", "/de", "/hu", "/zh"]) {
     const branch = href => nav.locator(`[data-d-nav-sub]:has(> span > a[href="${href}"])`);
     const toggle = item => item.locator(":scope > span > [data-d-subnav-toggle]");
 
-    const catalogue = { "": "244 Content elements", "/de": "244 Inhaltselemente", "/hu": "244 tartalmi elem", "/zh": "244 个内容元素" };
+    const catalogue = { "": "244 Content elements", "/de": "244 Content-Elemente", "/hu": "244 tartalmi elem", "/zh": "244 个内容元素" };
     await expect(nav.locator(`a[href="${prefix}/content-types/"]`)).toHaveText(catalogue[prefix]);
     const forms = branch(`${index}powermail/`).locator('[data-d-nav-level="4"]');
     await expect(forms.locator(":scope > span > a")).toHaveAttribute("href", `${prefix}/desiderio/forms/`);

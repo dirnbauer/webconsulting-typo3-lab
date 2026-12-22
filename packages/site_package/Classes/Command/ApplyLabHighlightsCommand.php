@@ -126,9 +126,9 @@ final class ApplyLabHighlightsCommand extends Command
         $this->plan('pages', $root, $copy['page']);
         $db = $this->pool->getConnectionForTable('tt_content');
         foreach ([
-            'hero' => ['desiderio_hero', ['Ship TYPO3 client sites in days, not weeks', 'Your TYPO3 site starts with shadcn/ui Create', 'TYPO3 the way we always wanted it']],
-            'grid' => ['desiderio_featurecards', ['Six problems Desiderio solves', 'Six ways to work with content']],
-            'closing' => ['desiderio_ctabanner', ['Build your next TYPO3 site with Desiderio']],
+            'hero' => ['desiderio_hero', ['Ship TYPO3 client sites in days, not weeks', 'Your TYPO3 site starts with shadcn/ui Create', 'TYPO3 the way we always wanted it', 'TYPO3 the way we always wanted it - Desiderio']],
+            'grid' => ['desiderio_featurecards', ['Six problems Desiderio solves', 'Six ways to work with content', 'Six things we wanted to do in TYPO3']],
+            'closing' => ['desiderio_ctabanner', ['Build your next TYPO3 site with Desiderio', 'How this TYPO3 lab runs']],
         ] as $key => [$type, $headers]) {
             $headers[] = $copy[$key]['header'];
             $rows = $db->select(['uid', 'header'], 'tt_content', ['pid' => $root, 'CType' => $type] + self::LIVE)->fetchAllAssociative();
