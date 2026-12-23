@@ -707,6 +707,10 @@
     @media (min-width: 75rem) {
         grid-template-rows: [stage-start] auto auto auto [stage-end];
 
+        /* Keep the intro on the same number of lines as Inter replaces the
+           fallback font so the film below stays in place. */
+        --lab-hero-lead-width: 36em;
+
         /* Film left (8 columns), rail right (4): caption on top, photo below. */
         & > [data-sw="film"] .feature-video__player {
             grid-row: 2 / 4;
