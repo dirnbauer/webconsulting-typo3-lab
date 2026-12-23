@@ -22,5 +22,11 @@ for (const [home, search, term] of [
     for (const path of paths) {
       expect(path.match(/^\/(?:14|blog(?:\/(?:en|zh))?)\//)?.[0]).toBe(home);
     }
+    if (home === "/blog/en/" || home === "/blog/zh/") {
+      const news = links.and(page.locator('a[href*="/article/"]')).first();
+      const headline = await news.innerText();
+      await news.click();
+      await expect(page.locator(".news-single h1")).toHaveText(headline);
+    }
   });
 }

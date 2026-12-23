@@ -36,6 +36,9 @@ elementLibrary.hosts: 'desiderio,innesto,core'
 redirects:
   httpStatusCode: 301
 
+# Solr uses this page when it builds localized links for indexed news.
+news.pages.detail: 42
+
 # Header search: the search page with the Solr results plugin (WP22, seeded by
 # blog-classico/search-page.payload.json; until then the header had no search, as there was no results page).
 desiderio.search.targetPageId: '10781'
