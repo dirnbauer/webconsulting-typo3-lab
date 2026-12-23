@@ -158,6 +158,9 @@ return [
         'scheduler' => [
             'maxLifetime' => '1440',
         ],
+        'site_package' => [
+            'useBlogModuleIcons' => '1',
+        ],
         'styleguide' => [
             'boolean_1' => '0',
             'boolean_2' => '1',

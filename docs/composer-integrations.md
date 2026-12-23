@@ -57,7 +57,7 @@ lock together on deployment and rollback. No data migration is needed.
 | Jev rule operators | [Jev 0.3.5](https://github.com/dirnbauer/typo3-webcon-jev/tree/v0.3.5) uses Extbase's `AfterObjectThawedEvent` to adapt only operators 100–105 in memory. The original condition engine controls order and conjunctions. |
 | FriendlyCaptcha | The site set replaces only validator entry 981818. `FriendlyCaptchaValidator` handles absent relations and defaults missing confirmation and opt-in flags to off. The provider still verifies the challenge and reports errors. |
 | DOCX Editor | [DOCX Editor 2.5.6](https://github.com/dirnbauer/typo3-docx/tree/v2.5.6) checks the FAL permission result, requires permission evaluation for editors and handles folder selection on the Save As modal. |
-| Blog | Original extension icons. No custom SVG replacement. |
+| Blog | The site package uses `BeforeModuleCreationEvent` for the Blog menu group, Posts, Comments and Setup. Under Settings → Extension Configuration → site_package → Backend, disable **Use TYPO3 14 icons for Blog** to restore the original menu icons. Clear system caches and reload the backend. Record and plugin icons always come from Blog. |
 | NR Vault | Original inventory diagnostics. A missing row can have a recorded deletion. Review the audit history separately. The change affects reporting only. |
 
 ## Verification

@@ -5,6 +5,22 @@ declare(strict_types=1);
 use TYPO3\CMS\Core\Imaging\IconProvider\SvgIconProvider;
 
 return [
+    'module-site-blog' => [
+        'provider' => SvgIconProvider::class,
+        'source' => 'EXT:site_package/Resources/Public/Icons/module-blog.svg',
+    ],
+    'module-site-blog-posts' => [
+        'provider' => SvgIconProvider::class,
+        'source' => 'EXT:site_package/Resources/Public/Icons/module-blog-posts.svg',
+    ],
+    'module-site-blog-comments' => [
+        'provider' => SvgIconProvider::class,
+        'source' => 'EXT:site_package/Resources/Public/Icons/module-blog-comments.svg',
+    ],
+    'module-site-blog-setup' => [
+        'provider' => SvgIconProvider::class,
+        'source' => 'EXT:site_package/Resources/Public/Icons/module-blog-setup.svg',
+    ],
     'module-site-newsletter' => [
         'provider' => SvgIconProvider::class,
         'source' => 'EXT:site_package/Resources/Public/Icons/module-newsletter.svg',
