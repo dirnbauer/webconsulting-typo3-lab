@@ -336,7 +336,7 @@ registry pull credential. An image cannot update its own controller.
 ```sh
 cd docker/rolling
 install -d -m 700 /var/lib/typo3-lab-rollout/bin
-install -m 600 rollout.py reindex.py schema.php retain_images.py /var/lib/typo3-lab-rollout/bin/
+install -m 600 rollout.py reindex.py solr_slots.py schema.php retain_images.py /var/lib/typo3-lab-rollout/bin/
 install -m 644 typo3-lab-{rollout,retention}.{service,timer} /etc/systemd/system/
 systemctl daemon-reload
 systemctl enable --now typo3-lab-rollout.timer typo3-lab-retention.timer
