@@ -7,20 +7,17 @@
 <f:variable name="id" value="nook-{field}-{option.uid}" />
 <f:variable name="name" value="tx_wscommerce_cart[{field}][{option.uid}]" />
 <f:variable name="type" value="{option.input_type}" />
-<f:variable name="attrs" value="{aria-label:option.title}" />
 <f:if condition="{type} == 'multi' || {type} == 'multiple' || {type} == 'checkbox'">
+    <f:variable name="type" value="checkbox" />
     <f:variable name="name" value="{name}[]" />
-    <f:variable name="attrs" value="{aria-label:option.title, multiple:'multiple', size:4, aria-describedby:'{id}-hint'}" />
 </f:if>
 <div data-option-group="{field}" data-control="{type}" data-required="{f:if(condition:option.is_required, then:1, else:0)}">
     <d:molecule.fieldSet class="nook-field">
         <d:molecule.fieldLegend mandatory="{option.is_required}">{option.title}</d:molecule.fieldLegend>
-        <f:if condition="{type} == 'select' || {type} == 'dropdown' || {type} == 'multi' || {type} == 'multiple'">
+        <f:if condition="{type} == 'select' || {type} == 'dropdown'">
             <f:then>
-                <d:atom.select name="{name}" id="{id}" required="{option.is_required}" attributes="{attrs}">
-                    <f:if condition="!{attrs.multiple}">
-                        <option value=""><f:if condition="{option.is_required}"><f:then><f:translate key="site_package.product_types:choose" /></f:then><f:else><f:translate key="site_package.product_types:none" /></f:else></f:if></option>
-                    </f:if>
+                <d:atom.select name="{name}" id="{id}" required="{option.is_required}" attributes="{aria-label:option.title}">
+                    <option value=""><f:if condition="{option.is_required}"><f:then><f:translate key="site_package.product_types:choose" /></f:then><f:else><f:translate key="site_package.product_types:none" /></f:else></f:if></option>
                     <f:for each="{rows}" as="row">
                         <option value="{row.uid}" data-extra="{row.price}" data-price-type="{row.price_type}" data-qty="{row.defaultQty}"
                                 {f:if(condition: '{bundle} && !{row.inStock}', then:'disabled')}
@@ -31,11 +28,16 @@
                         </option>
                     </f:for>
                 </d:atom.select>
-                <f:if condition="{attrs.multiple}">
-                    <p class="nook-option-note" id="{id}-hint"><f:translate key="site_package.product_types:multiHint" /></p>
+                <f:if condition="{bundle}">
+                    <f:for each="{rows}" as="row">
+                        <f:render section="BundleQuantity" arguments="{row:row, label:row.title}" />
+                    </f:for>
                 </f:if>
             </f:then>
             <f:else>
+                <f:if condition="{option.input_type} == 'multi' || {option.input_type} == 'multiple'">
+                    <p class="nook-option-note"><f:translate key="{f:if(condition: option.is_required, then: 'site_package.product_types:selectOne', else: 'site_package.product_types:multiHint')}" /></p>
+                </f:if>
                 <f:if condition="{type} == 'radio' && !{option.is_required}">
                     <d:molecule.optionLabel variant="card" for="{id}-none" class="nook-choice">
                         <d:molecule.radioControl>
@@ -76,20 +78,22 @@
                             </f:if>
                         </small>
                     </d:molecule.optionLabel>
+                    <f:if condition="{bundle}">
+                        <f:render section="BundleQuantity" arguments="{row:row}" />
+                    </f:if>
                 </f:for>
             </f:else>
         </f:if>
-        <f:if condition="{bundle}">
-            <f:for each="{rows}" as="row">
-                <f:if condition="{row.canChangeQty} && {row.inStock}">
-                    <div class="nook-part" data-bundle-qty="{row.uid}">
-                        <span>{row.title}</span>
-                        <shop:quantity name="tx_wscommerce_cart[bundleQty][{row.uid}]" label="{row.title}"
-                                       value="{row.defaultQty}" min="1" max="999" />
-                    </div>
-                </f:if>
-            </f:for>
-        </f:if>
     </d:molecule.fieldSet>
 </div>
+
+<f:section name="BundleQuantity">
+    <f:if condition="{row.canChangeQty} && {row.inStock}">
+        <div class="nook-part" data-bundle-qty="{row.uid}">
+            <span><f:if condition="{label}"><f:then>{label}</f:then><f:else><f:translate key="site_package.nook:quantity" /></f:else></f:if></span>
+            <shop:quantity name="tx_wscommerce_cart[bundleQty][{row.uid}]" label="{row.title}"
+                           value="{row.defaultQty}" min="1" max="999" />
+        </div>
+    </f:if>
+</f:section>
 </html>
