@@ -22,9 +22,14 @@ required for anonymous submissions. Leave the global mail transport unchanged.
 ## Checking production email
 
 Hetzner manages the DNS records for `curt.at` separately from deployments.
-The job form uses DKIM selector `default2309`. DMARC starts with `p=none` for
-the domain and subdomains, relaxed alignment and no reporting address. Review
-all legitimate senders before moving to quarantine or rejection.
+The job form uses DKIM selector `default2309`. DMARC is in monitoring mode for
+the domain (`p=none`) and its subdomains (`sp=none`). Both DKIM and SPF use
+relaxed alignment (`adkim=r`, `aspf=r`).
+
+Receiving mail servers can send aggregate DMARC reports to `dmarc@curt.at`
+(`rua=mailto:dmarc@curt.at`). Review the reports to identify legitimate
+senders and resolve any alignment failures before switching to `quarantine`
+or `reject`.
 
 Run `bash Build/Scripts/check-job-mail-dns.sh` with `dig` installed. It checks
 that the authoritative servers agree on SPF, DKIM and DMARC. After a key
