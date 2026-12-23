@@ -179,6 +179,8 @@ test("Every card has a lead and routes to its own page or a named external sourc
   const lead = await cards.first().locator(".research-lead").textContent();
   await internal.press("Enter");
   await expect(page).toHaveTitle(/Schulhof/);
+  // Desiderio registers the keyboard handlers for the tabs on DOMContentLoaded.
+  await page.waitForLoadState("domcontentloaded");
   await expect(page.locator("h1")).toHaveText(title);
   await expect(panel.locator(".research-detail .research-lead")).toHaveText(lead);
   await expect(panel.locator(".research-body")).toContainText("Schattenverlauf");
