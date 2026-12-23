@@ -69,11 +69,20 @@ test("shadows, corners, controls and focus reach actual plan cards", async ({ pa
   await choose(page, "shadcnPreset", "ember");
   const button = plan.locator("[data-slot=button]");
   const menu = page.locator(isMobile ? ".desiderio-theme-switch__list" : "#desiderio-subnav-1");
-  const shadows = { none: /0px 0px 0px 0px/, sm: /0px 1px 3px 0px/, md: /0px 4px 6px -1px/, lg: /0px 10px 15px -3px/ };
+  // The wide, soft layer distinguishes the manual choices from Ember's default.
+  const shadows = {
+    none: /0px 0px 0px 0px/,
+    sm: /0px 4px 8px -2px/,
+    md: /0px 9px 18px -5px/,
+    lg: /0px 20px 36px -8px/,
+    preset: /0px 4px 6px -1px/,
+  };
+  const surfaces = [plan, menu, page.locator(".d-editor-preview .d-menu-popover")];
+  await choose(page, "theme", "light");
   for (const elevation of ["none", "lg", "sm", "md", "preset"]) {
     await choose(page, "elevation", elevation);
-    for (const surface of [plan, menu, page.locator(".d-editor-preview .d-menu-popover")]) {
-      await expect(surface).toHaveCSS("box-shadow", shadows[elevation] || shadows.md);
+    for (const surface of surfaces) {
+      await expect(surface).toHaveCSS("box-shadow", shadows[elevation]);
     }
     if (elevation === "none") {
       await expect(menu).toHaveCSS("box-shadow", /(?:rgba\(0, 0, 0, 0\)|\/ 0\))/);
@@ -88,6 +97,16 @@ test("shadows, corners, controls and focus reach actual plan cards", async ({ pa
       await page.locator(".d-editor-preview").hover();
     }
   }
+  await choose(page, "theme", "dark");
+  for (const [level, opacity] of Object.entries({ sm: "0.05", md: "0.1", lg: "0.16" })) {
+    await choose(page, "elevation", level);
+    for (const surface of surfaces) {
+      await expect(surface).toHaveCSS("box-shadow", shadows[level]);
+      await expect.poll(() => surface.evaluate(el => getComputedStyle(el).boxShadow))
+        .toContain(`rgba(255, 255, 255, ${opacity}) 0px 1px 0px 0px inset`);
+    }
+  }
+  await choose(page, "theme", "light");
   for (const [radius, px] of Object.entries({ none: 0, sm: 9, md: 15, lg: 18, full: 24 })) {
     await choose(page, "radius", radius);
     await expect(plan).toHaveCSS("border-top-left-radius", px + "px");

@@ -11,12 +11,18 @@ export function applyTheme(doc, values) {
   }
   for (const menu of doc.querySelectorAll('.toolbar [role="menu"]')) menu.classList.add("d-menu-surface");
 
-  // SVG filters have no spread parameter. Match the resolved surface level,
-  // including each preset's default, with a corresponding drop shadow.
-  const style = doc.defaultView.getComputedStyle(body);
-  const token = name => style.getPropertyValue(name).trim();
-  const shadow = token("--d-surface-shadow");
-  body.dataset.nodeShadow = ["sm", "md", "lg"].find(size => shadow && shadow === token("--shadow-" + size)) || "none";
+  // SVG filters have no spread parameter. Manual levels have their own
+  // shadow recipes, so only infer a level from the tokens for a preset.
+  const levels = ["sm", "md", "lg"];
+  const elevation = body.dataset.elevation;
+  if (!elevation || elevation === "preset") {
+    const style = doc.defaultView.getComputedStyle(body);
+    const token = name => style.getPropertyValue(name).trim();
+    const shadow = token("--d-surface-shadow");
+    body.dataset.nodeShadow = levels.find(size => shadow && shadow === token("--shadow-" + size)) || "none";
+  } else {
+    body.dataset.nodeShadow = levels.includes(elevation) ? elevation : "none";
+  }
 }
 
 if (document.querySelector('meta[name="generator"][content^="archify "]')) {
