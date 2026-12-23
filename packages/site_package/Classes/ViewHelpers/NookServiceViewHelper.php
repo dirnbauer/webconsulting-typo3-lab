@@ -8,12 +8,13 @@ use TYPO3\CMS\Core\Core\Environment;
 use TYPO3\CMS\Core\Site\Entity\SiteLanguage;
 use WapplerSystems\Commerce\Checkout\CheckoutSummary;
 use Webconsulting\Desiderio\ViewHelpers\AbstractRequestAwareViewHelper;
+use Webconsulting\SitePackage\Features\Shop\DemoDelivery;
 use Webconsulting\SitePackage\Features\Shop\DemoDocuments;
 use Webconsulting\SitePackage\Features\Shop\DemoOrders;
 
 final class NookServiceViewHelper extends AbstractRequestAwareViewHelper
 {
-    public function __construct(private readonly DemoOrders $orders, private readonly DemoDocuments $documents) {}
+    public function __construct(private readonly DemoOrders $orders, private readonly DemoDocuments $documents, private readonly DemoDelivery $delivery) {}
 
     public function initializeArguments(): void
     {
@@ -69,6 +70,14 @@ final class NookServiceViewHelper extends AbstractRequestAwareViewHelper
                 if (!in_array($action, DemoDocuments::TYPES, true) || $this->documents->available($order, $action)) {
                     $order['tokens'][$action] = $this->orders->token($owner, $action, (int)$order['uid']);
                 }
+            }
+            if (!empty($order['billing'])) {
+                $order['tokens']['verify'] = $this->orders->token($owner, 'verify', (int)$order['uid']);
+                $order['tokens']['requestCode'] = $this->orders->token($owner, 'requestCode', (int)$order['uid']);
+                $order['delivery'] = $order['invoice_sent_at'] ? 'sent'
+                    : $this->delivery->status($order['tokens']['verify'], $order['billing']['email']);
+            } else {
+                $order['billing'] = ['name' => 'Alex Muster', 'email' => 'alex@example.invalid'];
             }
             foreach (['paid_at', 'canceled_at'] as $field) {
                 if ($order[$field]) {

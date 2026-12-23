@@ -20,7 +20,7 @@ use TYPO3\CMS\Fluid\View\FluidViewAdapter;
 use Webconsulting\WebconNewsletter\Email\EmailRenderer;
 use Webconsulting\WebconNewsletter\Email\TokenRepository;
 
-/** A private demo mailbox. No transport, address input or token-bearing links. */
+/** Render the same MIME document for download and verified delivery. */
 final readonly class DemoOrderMail
 {
     public function __construct(
@@ -32,6 +32,22 @@ final readonly class DemoOrderMail
 
     /** @param array<string, mixed> $row */
     public function render(array $row, ServerRequestInterface $request, string $type, string $orderUrl, bool $download): ResponseInterface
+    {
+        $message = $this->compose($row, $request, $type, $orderUrl, $download);
+        if (!$message instanceof Email) {
+            return $message;
+        }
+        $response = new Response();
+        $response->getBody()->write($message->toString());
+        return $response->withHeader('Content-Type', 'message/rfc822')
+            ->withHeader('Content-Disposition', 'attachment; filename="' . $row['order_number'] . '-' . $type . '.eml"');
+    }
+
+    /**
+     * @param array<string,mixed> $row
+     * @return ($download is true ? Email : HtmlResponse)
+     */
+    public function compose(array $row, ServerRequestInterface $request, string $type, string $orderUrl, bool $download = true): Email|HtmlResponse
     {
         /** @var SiteLanguage $language */
         $language = $request->getAttribute('language');
@@ -53,7 +69,7 @@ final readonly class DemoOrderMail
             $row['digitalOnly'] && $type === 'credit' => 'digital.credit',
             default => 'mail.copy.' . $type,
         };
-        $subject = 'Nook · ' . $label . ' · ' . $row['order_number'];
+        $subject = '[DEMO] Nook · ' . $label . ' · ' . $row['order_number'];
         $mark = (string)file_get_contents(__DIR__ . '/../../../Resources/Private/Templates/Nook/Mark.png');
         $view = $this->views->create(new ViewFactoryData(
             templateRootPaths: ['EXT:site_package/Resources/Private/Templates/'],
@@ -81,7 +97,7 @@ final readonly class DemoOrderMail
 
         $email = (new Email())
             ->from(new Address('studio@nook.invalid', 'Nook Demo'))
-            ->to(new Address('alex@example.invalid', 'Alex Muster'))
+            ->to(new Address($data['billing']['email'], $data['billing']['name']))
             ->subject($subject)
             ->date(new \DateTimeImmutable('@' . $data['timestamp']))
             ->html($html)
@@ -92,9 +108,6 @@ final readonly class DemoOrderMail
             $email->attach($this->documents->pdf($attachment, $request), $attachment['filename'], 'application/pdf');
         }
 
-        $response = new Response();
-        $response->getBody()->write($email->toString());
-        return $response->withHeader('Content-Type', 'message/rfc822')
-            ->withHeader('Content-Disposition', 'attachment; filename="' . $row['order_number'] . '-' . $type . '.eml"');
+        return $email;
     }
 }

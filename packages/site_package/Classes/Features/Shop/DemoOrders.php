@@ -97,14 +97,15 @@ final readonly class DemoOrders
         return array_column($rows, null, 'uid');
     }
 
-    public function place(Site $site, SiteLanguage $language, string $owner, string $token): int
+    /** @param array<string,string> $billing */
+    public function place(Site $site, SiteLanguage $language, string $owner, string $token, array $billing = []): int
     {
         $cart = $this->session->getCart();
         if (!$cart || $site->getIdentifier() !== 'desiderio') {
             return 0;
         }
         $id = (int)$cart['uid'];
-        $uid = $this->connection()->transactional(function (Connection $db) use ($id, $cart, $site, $language, $owner, $token): int {
+        $uid = $this->connection()->transactional(function (Connection $db) use ($id, $cart, $site, $language, $owner, $token, $billing): int {
             // Serialize repeat submits before recalculating prices and checking the reviewed snapshot.
             $revision = $db->fetchOne('SELECT revision FROM ' . CartRepository::CART_TABLE . ' WHERE uid = ? FOR UPDATE', [$id]);
             if ($revision === false || (int)$revision !== (int)$cart['revision']) {
@@ -157,6 +158,10 @@ final readonly class DemoOrders
                 'order_number' => $this->number($db, 'order', 'ORD', $now),
                 'invoice_number' => $this->number($db, 'invoice', 'INV', $now),
                 'buyer_reference' => hash('sha256', $owner), 'comment' => self::MARK,
+                'additional_fields' => $billing === [] ? '' : json_encode([[
+                    'identifier' => 'privateBilling', 'label' => 'Private demo billing (encrypted)',
+                    'value' => DemoBilling::seal($billing, $owner),
+                ]], JSON_THROW_ON_ERROR),
                 'status' => 'on_hold', 'payment_status' => 'pending',
                 'billing_first_name' => 'Alex', 'billing_last_name' => 'Muster',
                 'billing_street' => 'Beispielgasse 2', 'billing_city' => 'Wien',
@@ -202,10 +207,19 @@ final readonly class DemoOrders
             $row['downloads'] = in_array('downloadable', array_column($row['lines'], 'product_type'), true)
                 ? $this->downloads->history($owner, $row) : [];
             foreach (json_decode($row['additional_fields'] ?: '[]', true, flags: JSON_THROW_ON_ERROR) as $field) {
+                if ($field['identifier'] === 'privateBilling') {
+                    $row['billing'] = DemoBilling::open($field['value'], $owner);
+                    continue;
+                }
                 $row['demo'][$field['identifier']] = $field['value'];
             }
         }
         return $rows;
+    }
+
+    public function markSent(string $owner, int $uid): void
+    {
+        $this->connection()->update(self::TABLE, ['invoice_sent_at' => time()], ['uid' => $uid] + $this->scope($owner));
     }
 
     public function change(string $owner, int $uid, string $action): bool

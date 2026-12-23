@@ -28,7 +28,7 @@
         .stamp { position: absolute; bottom: 12pt; left: 0; right: 0; line-height: 10pt; padding-top: 7pt; border-top: .6pt solid #d5dddb; }
         .meta { margin-bottom: 20pt; line-height: 1.42; }
         .sender { display: inline-block; font-size: 8pt; margin-bottom: 7pt; padding-bottom: 2pt; color: #526461; border-bottom: .5pt solid #c5d0ce; }
-        .address { width: 55%; }
+        .address { width: 55%; overflow-wrap: anywhere; }
         .address b { font-size: 11pt; }
         .details { vertical-align: bottom; }
         .details td { padding: 2.5pt 0; color: #526461; font-size: 9pt; }
@@ -89,7 +89,7 @@
         <tr>
             <td class="address">
                 <div class="sender">{seller.creditorName} · {seller.creditorStreet} {seller.creditorBuildingNumber} · {seller.creditorZip} {seller.creditorCity}</div><br />
-                <b>Alex Muster</b><br />Beispielgasse 2<br />1010 Wien · AT<br />alex@example.invalid
+                <b>{billing.name}</b><br />{billing.street}<br />{billing.zip} {billing.city} · AT<br />{billing.email}
             </td>
             <td class="details">
                 <table>

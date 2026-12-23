@@ -3,7 +3,7 @@
       data-namespace-typo3-fluid="true">
 {subject} · {issued}
 
-<f:translate key="site_package.nook:mail.greeting" />
+<f:translate key="site_package.nook:mail.greeting" arguments="{0:billing.name}" />
 <f:translate key="site_package.nook:{copyKey}" />
 <f:for each="{items}" as="item">
 {item.sku}  {item.quantity} × {item.description}  <commerce:price amount="{item.amount}" currency="EUR" /><f:if condition="{item.choices}">
