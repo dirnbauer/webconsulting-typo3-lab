@@ -33,6 +33,19 @@ All six packages contain one SCO. LMS3 launches the first SCO and leaves navigat
 the course. See [course credits](../../../../THIRD_PARTY_NOTICES.md#scorm-courses)
 and the [player manual](https://docs.typo3.org/p/lms3/lms3scormplayer/main/en-us/).
 
+### Reopening the English samples
+
+LMS3 restores the bookmark and suspend data at launch. Both v2 packages read that
+data before setting the attempt status. A finished course reports completion again.
+A submitted quiz reports its saved score and pass or fail result without recording
+another set of interactions. Existing bookmarks keep their format.
+
+To reproduce the change, unpack each original ZIP linked in the course credits,
+apply `xtoscorm-resume.patch` with `patch -p1` from its extracted root, then zip
+the contents with `imsmanifest.xml` at the archive root. To update an existing
+installation, run the SCORM feature seed above with `--dry-run` first. The two
+file references should change on the existing package records.
+
 ## Medien im Alltag
 
 These three original German courses have no external dependencies. Each package includes

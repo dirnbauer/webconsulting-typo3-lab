@@ -22,7 +22,8 @@ The German lesson *Social Media in der Familie* adapts the [APRICOT project’s 
 The adapted course, including its source in `family/`, is available under
 [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
 
-The two English sample packages come unchanged from [XtoSCORM](https://xtoscorm.com/scorm-example).
+The two English sample packages come from [XtoSCORM](https://xtoscorm.com/scorm-example).
+The lab adapted their shared JavaScript to restore completion and quiz results when reopening a course.
 Both courses credit XtoSCORM in the player. The overview film shows excerpts from all three courses.
 
 - [Procrastination 101](https://xtoscorm.com/scorm-example/download/procrastination-resume-test-scorm12.zip)

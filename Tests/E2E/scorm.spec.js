@@ -37,19 +37,44 @@ test("SCORM 1.2 restores a guest's bookmark and answers after exit", async ({ pa
   await expect(choice).toBeChecked();
 });
 
-test("SCORM 2004 submits the snack quiz and reports completion", async ({ page }) => {
-  const lesson = await course(page, "snack-safety");
-  const next = lesson.locator("#btn-next");
-  for (let i = 0; i < 3; i++) await next.click();
-  await lesson.locator("#q0a0").check();
-  await lesson.locator("#q1a1").check();
-  await next.click();
-  await lesson.locator("#q2a3").check();
-  await lesson.locator("#q3a0").check();
-  await next.click();
-  await expect(lesson.locator(".score")).toHaveText("100%");
+function reported(lesson, field) {
+  return lesson.locator("#data-rows .drow").filter({ hasText: field }).locator("code");
+}
+
+test("SCORM 1.2 keeps completion when reopening the last page", async ({ page }) => {
+  const lesson = await course(page, "procrastination");
+  const status = reported(lesson, "cmi.core.lesson_status");
+  await expect(status).toHaveText("incomplete");
+  for (let i = 0; i < 7; i++) await lesson.locator("#btn-next").click();
+  await expect(status).toHaveText("completed");
+  await page.reload();
+  await expect(lesson.locator("#page-title")).toContainText("You Finished");
+  await expect(status).toHaveText("completed");
   await expect(page.locator(".scorm-next-link")).toBeVisible();
 });
+
+for (const [answers, score, outcome] of [
+  [[0, 1, 3, 0], 100, "passed"],
+  [[1, 0, 3, 0], 50, "failed"],
+]) {
+  test(`SCORM 2004 keeps the ${outcome} snack quiz result on reopen`, async ({ page }) => {
+    const lesson = await course(page, "snack-safety");
+    const next = lesson.locator("#btn-next");
+    for (let i = 0; i < 3; i++) await next.click();
+    for (const [index, answer] of answers.entries()) {
+      await lesson.locator(`#q${index}a${answer}`).check();
+      if (index % 2 === 1) await next.click();
+    }
+    await expect(lesson.locator(".score")).toHaveText(`${score}%`);
+    await expect(page.locator(".scorm-next-link")).toBeVisible();
+    await page.reload();
+    await expect(lesson.locator(".score")).toHaveText(`${score}%`);
+    await expect(reported(lesson, "cmi.completion_status")).toHaveText("completed");
+    await expect(reported(lesson, "cmi.success_status")).toHaveText(outcome);
+    await expect(reported(lesson, "cmi.score.scaled")).toHaveText((score / 100).toFixed(2));
+    await expect(page.locator(".scorm-next-link")).toBeVisible();
+  });
+}
 
 for (const [language, heading] of Object.entries({
   en: "What is SCORM?",

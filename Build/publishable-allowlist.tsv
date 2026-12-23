@@ -20,4 +20,4 @@ database-dump	Build/Scripts/sql/webconsulting-contact-blog\.sql	*	a hand-written
 database-dump	Build/Scripts/check-vault-inventory\.sql	*	read-only inventory queries returning aggregate counts and audit ranges, without stored data
 ipv4	composer\.lock	*	Composer writes four-part normalised versions (1.54.0.1, 14.3.0.0), not addresses
 ipv4	.*	2\.3\.0\.[0-9]+|14\.0\.3\.[0-9]+	four-part versions of the lab's forks (friendlycaptcha 2.3.0.x, powermail_cond 14.0.3.x)
-archive	packages/site_package/Resources/Private/Fixtures/Scorm/((family|eltern|klassenchat|unterricht)-v1|procrastination-resume-test-scorm12|snack-safety-scorm2004)\.zip	*	Six public single-unit course fixtures for LMS3, with source and credits in the SCORM README and THIRD_PARTY_NOTICES.md
+archive	packages/site_package/Resources/Private/Fixtures/Scorm/((family|eltern|klassenchat|unterricht)-v1|procrastination-resume-test-scorm12-v2|snack-safety-scorm2004-v2)\.zip	*	Six public single-unit course fixtures for LMS3, with source and credits in the SCORM README and THIRD_PARTY_NOTICES.md

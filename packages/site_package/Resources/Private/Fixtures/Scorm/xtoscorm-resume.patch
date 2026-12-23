@@ -1,0 +1,27 @@
+--- a/shared/engine.js
++++ b/shared/engine.js
+@@ -429,2 +429,7 @@
+             restore();
++            // The LMS may restore only the bookmark and suspend data.
++            // Report the saved outcome without resubmitting interactions.
++            if (state.submitted) SCORM.setResult(state.score >= passMark, state.score);
++            else if (state.completed) SCORM.setComplete();
++            else SCORM.startAttempt();
+             if (typeof cfg.onReady === 'function') cfg.onReady(api);
+--- a/shared/scorm.js
++++ b/shared/scorm.js
+@@ -136,2 +136,6 @@
+         launchStatus = is12 ? get('cmi.core.lesson_status') : get('cmi.completion_status');
++        return true;
++    }
++
++    function startAttempt() {
+         if (is12) {
+@@ -144,3 +148,2 @@
+         commit();
+-        return true;
+     }
+@@ -362,2 +365,3 @@
+         init: init,
++        startAttempt: startAttempt,
+         get: get,
