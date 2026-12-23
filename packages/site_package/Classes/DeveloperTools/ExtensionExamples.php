@@ -101,14 +101,26 @@ final readonly class ExtensionExamples
             'news' => 't3://page?uid=992',
             'solr' => 't3://page?uid=738&tx_solr%5Bq%5D=Desiderio',
         };
-        $heroes = $this->pool->getConnectionForTable('tt_content')->select(['uid'], 'tt_content', self::LIVE + [
-            'pid' => $parent, 'CType' => 'desiderio_herosaas', 'secondary_button_link' => $old,
-        ])->fetchFirstColumn();
+        $links = [$old];
+        $target = $demo;
+        if ($topic === 'blog') {
+            // The screenshots show Blog classico. Also migrate buttons that
+            // an earlier seed pointed at the local list of example posts.
+            $links[] = 't3://page?uid=' . $demo;
+            $target = $this->sites->getSiteByIdentifier('blog')->getRootPageId();
+        }
+        $db = $this->pool->getConnectionForTable('tt_content');
+        $heroes = [];
+        foreach ($links as $link) {
+            $heroes = array_merge($heroes, $db->select(['uid'], 'tt_content', self::LIVE + [
+                'pid' => $parent, 'CType' => 'desiderio_herosaas', 'secondary_button_link' => $link,
+            ])->fetchFirstColumn());
+        }
         if ($heroes === []) {
             return;
         }
         $handler = GeneralUtility::makeInstance(DataHandler::class);
-        $handler->start(['tt_content' => array_fill_keys($heroes, ['secondary_button_link' => 't3://page?uid=' . $demo])], []);
+        $handler->start(['tt_content' => array_fill_keys($heroes, ['secondary_button_link' => 't3://page?uid=' . $target])], []);
         $handler->process_datamap();
         if ($handler->errorLog !== []) {
             throw new \RuntimeException(implode("\n", $handler->errorLog));

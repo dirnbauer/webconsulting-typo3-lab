@@ -56,6 +56,16 @@ const videoExtensionPattern = /\.(?:m4v|mov|mp4|og[gv]|webm)(?:[?#"']|$)/i;
 const MAX_FONT_PRELOADS = 4;
 
 for (const language of ["en", "de", "zh", "hu"]) {
+  test(`blog hero opens Blog classico (${language})`, async ({ page }) => {
+    const prefix = language === "en" ? "" : "/" + language;
+    await page.goto(prefix + "/desiderio/extensions/blog/");
+    // Blog classico defaults to German and has no Hungarian translation.
+    const path = { en: "/blog/en/", de: "/blog/", zh: "/blog/zh/", hu: "/blog/" }[language];
+    await page.locator("main .hero-saas__actions a[data-variant='outline']").click();
+    await expect(page).toHaveURL(path);
+    await expect(page).toHaveTitle("Blog classico");
+  });
+
   test(`blog screenshots follow the page language (${language})`, async ({ page }) => {
     const prefix = language === "en" ? "" : "/" + language;
     await page.goto(prefix + "/desiderio/extensions/blog/");
