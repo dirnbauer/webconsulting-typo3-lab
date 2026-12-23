@@ -273,16 +273,27 @@ blocks:
       de: 'Desiderio liest die Originalrezepte. Niemand zeichnet sie von Hand nach.'
       zh: 'Desiderio 直接读取原始配方，而不是手工仿制。'
       hu: 'A Desiderio az eredeti recepteket olvassa be, nem kézzel rajzolja újra őket.'
+  - id: registry-diagram
+    type: workflow
+    variant: registry
+    header:
+      en: 'How a button becomes a Fluid template'
+      de: 'So wird aus einem Button ein Fluid-Template'
+      zh: '从按钮到 Fluid 模板'
+      hu: 'Így lesz egy gombból Fluid-sablon'
+    text:
+      en: 'Follow button.json through the sync script to Button.fluid.html and the CSS built by Vite.'
+      de: 'Verfolgen Sie den Weg von button.json über das Sync-Skript bis zu Button.fluid.html und der von Vite gebauten CSS-Datei.'
+      zh: '查看同步脚本如何读取 button.json、生成 Button.fluid.html，再由 Vite 构建 CSS。'
+      hu: 'Kövesse a button.json útját a szinkronizáló szkripten át a Button.fluid.html fájlig és a Vite által előállított CSS-ig.'
+    link_text:
+      en: 'Open the registry diagram'
+      de: 'Registry-Diagramm öffnen'
+      zh: '打开 registry 流程图'
+      hu: 'A registry folyamatábrájának megnyitása'
   - id: registry-flow
     type: text
-    layout: media-above
-    image:
-      file: shadcn-registry.png
-      alt:
-        en: 'Sync script reads button.json from shadcn/ui, replaces fixed sizes with tokens and writes Button.fluid.html for Vite.'
-        de: 'Das Sync-Skript liest button.json aus shadcn/ui, ersetzt feste Größen durch Tokens und schreibt Button.fluid.html für Vite.'
-        zh: '同步脚本从 shadcn/ui registry 加载 button.json，提取配方，将固定尺寸替换为令牌，并写入 Button.fluid.html。随后由 Tailwind CSS 和 Vite 构建资源。'
-        hu: 'A szinkronizáló szkript betölti a button.json fájlt a shadcn/ui registryből, kiolvassa a recepteket, a rögzített méreteket tokenekre cseréli, majd megírja a Button.fluid.html fájlt. Ezután a Tailwind CSS és a Vite elkészíti az állományokat.'
+    space: joined
     html:
       en: '<p><code>npm run shadcn:sync-fluid</code> loads twelve registry items for the chosen style. It knows the same eight style families as Basecoat: Vega, Nova, Maia, Lyra, Mira, Luma, Sera and Rhea.</p><p>The script reads the base, variant and size classes. It replaces fixed heights, spacing and focus rings with variables such as <code>--d-control-h</code>. One recipe can then serve every theme preset.</p><p>With <code>--check</code> it only compares. If a generated file differs from the registry, the check fails. <strong>The cost:</strong> the script depends on how shadcn/ui structures its source. When that changes, we have to adapt the generator.</p>'
       de: '<p><code>npm run shadcn:sync-fluid</code> lädt zwölf Registry-Einträge für den gewählten Stil. Das Skript kennt dieselben acht Stilfamilien wie Basecoat: Vega, Nova, Maia, Lyra, Mira, Luma, Sera und Rhea.</p><p>Es liest die Klassen für Basis, Variante und Größe aus. Feste Höhen, Abstände und Focus Rings ersetzt es durch Variablen wie <code>--d-control-h</code>. So passt ein Rezept zu jedem Theme-Preset.</p><p>Mit <code>--check</code> vergleicht es nur. Weicht eine generierte Datei von der Registry ab, schlägt die Prüfung fehl. <strong>Der Preis:</strong> Das Skript hängt vom Aufbau des shadcn/ui-Quellcodes ab. Ändert sich dieser Aufbau, müssen wir den Generator anpassen.</p>'
@@ -301,16 +312,27 @@ blocks:
       de: 'Die Redaktion ändert Felder. Das Template legt fest, welche Komponente sie rendert.'
       zh: '编辑人员修改字段，由模板决定用哪个组件渲染。'
       hu: 'A szerkesztők a mezőket módosítják. A sablon dönti el, melyik komponens jeleníti meg őket.'
+  - id: rendering-diagram
+    type: workflow
+    variant: rendering
+    header:
+      en: 'How TYPO3 renders a link'
+      de: 'So rendert TYPO3 einen Link'
+      zh: 'TYPO3 如何渲染链接'
+      hu: 'Így jelenít meg a TYPO3 egy hivatkozást'
+    text:
+      en: 'Select d:atom.button to see which template calls it and how it passes the link to d:atom.typolink.'
+      de: 'Wählen Sie d:atom.button aus, um zu sehen, welches Template das Atom aufruft und wie es den Link an d:atom.typolink weitergibt.'
+      zh: '选择 d:atom.button，查看哪个模板调用它，以及它如何把链接传给 d:atom.typolink。'
+      hu: 'Válassza ki a d:atom.button elemet. Láthatja, melyik sablon hívja meg, és hogyan adja át a hivatkozást a d:atom.typolink elemnek.'
+    link_text:
+      en: 'Open the rendering diagram'
+      de: 'Rendering-Diagramm öffnen'
+      zh: '打开渲染流程图'
+      hu: 'A megjelenítés folyamatábrájának megnyitása'
   - id: rendering-flow
     type: text
-    layout: media-above
-    image:
-      file: shadcn-rendering.png
-      alt:
-        en: 'Visual Editor CTA in tt_content rendered via the button and typolink atoms as HTML styled by the active theme preset.'
-        de: 'CTA aus dem Visual Editor in tt_content: Button- und Typolink-Atom rendern HTML im Design des aktiven Theme-Presets.'
-        zh: 'Visual Editor 中的行动号召保存在 tt_content 中。其 Fluid 模板调用按钮原子，按钮原子再使用 typolink 原子。浏览器收到由当前主题预设定义样式的 HTML。'
-        hu: 'A Visual Editorban készült felhívás a tt_content táblába kerül. Fluid-sablonja a gomb atomot hívja meg, az pedig a typolink atomot. A böngésző az aktív témakészlettel formázott HTML-t kapja meg.'
+    space: joined
     html:
       en: '<p>In the call to action, <code>f:render.text</code> keeps the button label editable in the Visual Editor. <code>d:atom.button</code> chooses the appearance. <code>d:atom.typolink</code> turns the stored page link into a URL.</p><p>The colours stay out of the template. The body element carries <code>data-shadcn-preset</code>, and CSS variables do the rest. An editor can give one section of the site its own preset without a new build.</p>'
       de: '<p>Im CTA-Element sorgt <code>f:render.text</code> dafür, dass die Beschriftung im Visual Editor bearbeitbar bleibt. <code>d:atom.button</code> bestimmt das Aussehen. <code>d:atom.typolink</code> macht aus dem gespeicherten Seitenlink eine URL.</p><p>Farben stehen nicht im Template. Das Body-Element trägt <code>data-shadcn-preset</code>, den Rest erledigen CSS-Variablen. Die Redaktion kann einem Seitenbereich ein eigenes Preset geben, ganz ohne neuen Build.</p>'
@@ -329,16 +351,27 @@ blocks:
       de: 'Solr, News, Events, Formulare und Login bringen eigene Logik mit. Ihre Templates beziehen das Aussehen aus denselben Komponenten wie die Content-Elemente.'
       zh: 'Solr、News、活动、表单和登录各有自己的逻辑，但它们的模板与内容元素使用同一组组件来呈现外观。'
       hu: 'A Solr, a News, az események, az űrlapok és a bejelentkezés saját logikát hoz. Sablonjaik megjelenését ugyanazok a komponensek adják, mint a tartalmi elemekét.'
+  - id: integration-diagram
+    type: workflow
+    variant: integration
+    header:
+      en: 'How Powermail fields get their style'
+      de: 'So erhält ein Powermail-Feld sein Design'
+      zh: 'Powermail 字段的样式从何而来'
+      hu: 'Így kap stílust egy Powermail-mező'
+    text:
+      en: 'Select f:form.textfield to see where the CSS classes come from and which HTML element receives them.'
+      de: 'Wählen Sie f:form.textfield aus, um zu sehen, woher die CSS-Klassen kommen und welches HTML-Element sie erhält.'
+      zh: '选择 f:form.textfield，查看 CSS 类的来源以及使用它们的 HTML 元素。'
+      hu: 'Válassza ki az f:form.textfield elemet. Láthatja, honnan származnak a CSS-osztályok, és melyik HTML-elem kapja meg őket.'
+    link_text:
+      en: 'Open the Powermail diagram'
+      de: 'Powermail-Diagramm öffnen'
+      zh: '打开 Powermail 流程图'
+      hu: 'A Powermail folyamatábrájának megnyitása'
   - id: integration-flow
     type: text
-    layout: media-above
-    image:
-      file: shadcn-integration.png
-      alt:
-        en: 'Powermail field wrapped in d:molecule.field using controlClass recipes so f:form.textfield renders the styled input.'
-        de: 'Powermail-Feld in d:molecule.field mit Rezept aus controlClass: f:form.textfield bindet und rendert das Eingabefeld.'
-        zh: 'Powermail 提供字段。Desiderio 用 d:molecule.field 包裹它，并从 controlClass 获取输入框配方。f:form.textfield 将配方与表单绑定结合，并渲染输入框。'
-        hu: 'A mezőt a Powermail adja. A Desiderio a d:molecule.field komponensbe foglalja, és a controlClass segítségével kéri le a beviteli mező receptjét. Az f:form.textfield összekapcsolja a receptet az űrlapkötéssel, és megjeleníti a mezőt.'
+    space: joined
     html:
       en: '<p>A text field shows the split. Powermail knows its value, name and validation rules. Desiderio knows its height, border and focus ring. Neither has to copy the other.</p>'
       de: '<p>Ein Textfeld zeigt die Aufteilung. Powermail kennt Wert, Namen und Validierungsregeln. Desiderio kennt Höhe, Rahmen und Focus Ring. Keine Seite muss die andere kopieren.</p>'

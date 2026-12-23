@@ -1,7 +1,7 @@
 name: site-package/upgrade-workflow
 typeName: sitepackage_upgradeworkflow
 title: 'TYPO3 workflow'
-description: 'An interactive diagram of a TYPO3 upgrade, editorial review, Kaniko build or SCORM course.'
+description: 'An interactive diagram of a TYPO3 upgrade, editorial review, Kaniko build, SCORM course or Desiderio architecture.'
 group: data
 prefixFields: false
 basics:
@@ -18,6 +18,9 @@ fields:
       - { label: 'Editorial review', value: review }
       - { label: 'Kaniko to Coolify', value: kaniko }
       - { label: 'SCORM course', value: scorm }
+      - { label: 'shadcn/ui registry to Fluid', value: registry }
+      - { label: 'TYPO3 rendering', value: rendering }
+      - { label: 'Powermail integration', value: integration }
     default: upgrade
   - identifier: header
     useExistingField: true

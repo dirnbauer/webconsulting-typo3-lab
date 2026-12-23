@@ -72,28 +72,39 @@ for (const [url, names] of Object.entries(diagrams)) {
   });
 }
 
-test("architecture diagrams and their lightboxes follow the site theme", async ({ page }) => {
-  await page.goto("/shadcn-architecture/", { waitUntil: "domcontentloaded" });
-  for (const mode of ["dark", "light"]) {
-    await selectTheme(page, mode);
-    for (const name of ["registry", "rendering", "integration"]) {
-      const image = page.locator(`main img[src*="shadcn-${name}"]`).first();
-      await image.scrollIntoViewIfNeeded();
-      if (mode === "dark") {
-        await expect(image).not.toHaveAttribute("srcset");
-        await expect(image).toHaveAttribute("src", /-dark-.*\.png$/);
-      } else {
-        await expect(image).toHaveAttribute("srcset", /_processed_/);
+for (const language of ["en", "de", "zh", "hu"]) {
+  test(`interactive architecture diagrams in ${language}`, async ({ page, isMobile }) => {
+    const prefix = language === "en" ? "" : "/" + language;
+    await page.goto(prefix + "/shadcn-architecture/", { waitUntil: "domcontentloaded" });
+    await expect(page.locator("main [data-anx-diagram]")).toHaveCount(3);
+    const workflows = { registry: "tokens", rendering: "component", integration: "binding" };
+    for (const mode of ["light", "dark"]) {
+      await selectTheme(page, mode);
+      for (const [name, id] of Object.entries(workflows)) {
+        await expect(page.locator(`main img[src*="shadcn-${name}"]`)).toHaveCount(0);
+        const figure = page.locator(`main .typewright-diagram--${name}`);
+        const frame = figure.locator("[data-anx-diagram-frame]");
+        await frame.scrollIntoViewIfNeeded();
+        const reader = frame.contentFrame();
+        await expect(frame).toHaveAttribute("src", new RegExp(`typo3-${name}-${language}[.]html`));
+        await expect(reader.locator("html")).toHaveAttribute("data-theme", mode);
+        await expect(reader.locator("body")).toHaveAttribute("data-shadcn-preset", await page.locator("body").getAttribute("data-shadcn-preset"));
+        expect(await reader.locator("head title").textContent()).toContain(await figure.locator("h2").innerText());
+        const link = figure.locator("[data-anx-diagram-open]");
+        await expect(link).toHaveAttribute("href", new RegExp(`/archify/typo3-${name}-${language}[.]html.*theme=${mode}`));
+        const diagram = reader.locator("svg[data-layout-contract]");
+        const node = diagram.locator(`[data-node-id="${id}"]`);
+        if (isMobile) await node.tap();
+        else await node.press("Enter");
+        await expect(node).toHaveAttribute("aria-pressed", "true");
+        await expect(diagram.locator("[data-edge-from][data-focus-match]")).toHaveCount(2);
+        await page.keyboard.press("Escape");
+        await expect(node).toHaveAttribute("aria-pressed", "false");
       }
-      await image.click();
-      const enlarged = page.locator(".d-lightbox-dialog__img");
-      await expect(enlarged).toBeVisible();
-      await expect(enlarged).toHaveAttribute("src", mode === "dark" ? /-dark-.*\.png$/ : /_processed_/);
-      await expect.poll(() => enlarged.evaluate(img => img.complete && img.naturalWidth > 0)).toBe(true);
-      await page.keyboard.press("Escape");
     }
-  }
-});
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1)).toBe(true);
+  });
+}
 
 for (const url of [
   "/ai/typewright-connector/", "/desiderio/extensions/scorm/", "/resources/hosting-with-coolify/",
@@ -189,7 +200,7 @@ for (const [url, count] of [["/content-types/data-dashboards/", 11], ["/software
   });
 }
 
-for (const url of ["/de/resources/typo3-14-in-practice/", "/ai/typewright-connector/"]) {
+for (const url of ["/de/resources/typo3-14-in-practice/", "/ai/typewright-connector/", "/de/shadcn-architecture/"]) {
   test(`Archify preview and full reader use the theme editor on ${url}`, async ({ page }) => {
     await page.goto(url, { waitUntil: "domcontentloaded" });
     const frame = page.locator("[data-anx-diagram-frame]").first();

@@ -266,10 +266,12 @@ Vite publishes themed readers for the lab and Agent Nexus under
 Classic follows the Desiderio theme editor in embedded diagrams. The link to
 the full viewer carries the settings selected when the viewer is opened.
 
-To regenerate both PNG variants for the shadcn architecture comparison, run
-`node packages/site_package/Build/Diagrams/Architecture/build.mjs` with
-Playwright Chromium installed, followed by `npm run build`. TYPO3 still serves
-the light originals and Vite supplies the dark versions for the page and lightbox.
+The shadcn/ui architecture comparison uses the registry, rendering and
+integration workflows. Run `node packages/site_package/Build/Diagrams/Architecture/build.mjs`
+to generate the interactive diagrams in all four languages, then `npm run build`.
+To replace the old images on an existing site, run
+`ddev typo3 sitepackage:seed-developer-tools --architecture` and translate the
+reported page with `ddev typo3 sitepackage:content:translate --site=desiderio --pages=<uid> --fail-on-missing`.
 
 For the AI predictions article, edit `Content/predictions/jones.yaml` and run
 the translation memory builder and `sitepackage:seed-developer-tools` with
