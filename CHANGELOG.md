@@ -4,6 +4,12 @@ All notable changes to Webconsulting TYPO3 Lab are documented in this file.
 
 ## Unreleased
 
+### Extension updates — 2026-12-23
+
+- Update 16 extensions to bring the revised German and English labels into
+  the lab. Records List Examples and Records List Types move together to
+  2.1.4. Webcon Newsletter remains a pre-release at 0.1.0-alpha7.
+
 ### Styled extensions — 2026-12-22
 
 - Each of the 17 extensions has an overview with links to its examples.
