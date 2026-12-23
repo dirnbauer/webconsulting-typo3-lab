@@ -344,9 +344,8 @@
 
     /* Card stacks inside a tile become ruled cells: a hairline above each,
        no second frame. */
-    & [data-sw="tile"] :is(.feature-cards__grid, .use-case-grid__grid) > [data-slot="card"],
-    & [data-sw="tile"] .feature-checklist__body > [data-slot="card"],
-    & [data-sw="tile"] .category-cards__card {
+    & [data-sw="tile"] :is(.feature-cards__grid, .use-case-grid__grid, .category-cards__grid) > [data-slot="card"],
+    & [data-sw="tile"] .feature-checklist__body > [data-slot="card"] {
         padding: 1rem 0 0;
         border: 0;
         border-block-start: 1px solid var(--sw-line);
@@ -357,9 +356,12 @@
         gap: 0.5rem;
     }
 
-    /* The flattened cells no longer draw the card's focus ring; the link
-       itself shows it. */
-    & [data-sw="tile"] :is(.use-case-grid__link, .category-cards__link):focus-visible {
+    /* The stretched Explore link rings the whole cell in the grid gap. */
+    & [data-sw="tile"] .category-cards__card:has(.category-cards__link:focus-visible) {
+        outline-offset: 0.5rem;
+    }
+
+    & [data-sw="tile"] .use-case-grid__link:focus-visible {
         outline: 2px solid var(--ring);
         outline-offset: 3px;
         border-radius: calc(var(--radius, 0.625rem) * 0.5);
