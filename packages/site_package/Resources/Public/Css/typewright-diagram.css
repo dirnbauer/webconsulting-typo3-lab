@@ -49,3 +49,36 @@
     align-items: baseline;
     gap: 0.5rem 1rem;
 }
+
+/* Frame the scrollable surface so its corners stay visible on narrow screens. */
+#main-content [data-anx-diagram] {
+    --diagram-accent: var(--d-primary-text);
+    --diagram-border: var(--border);
+    --diagram-panel: var(--card);
+
+    body:is([data-shadcn-preset="b0"], [data-shadcn-preset="b6G5977cw"]) & {
+        --diagram-accent: light-dark(#145e74, #74d4ef);
+        --diagram-border: light-dark(#c2dfe8, #2a4752);
+        --diagram-panel: light-dark(#fff, #161d20);
+    }
+
+    & :is(.typewright-diagram-scroll, .anx-info__diagram-scroll) {
+        border: 1px solid var(--diagram-border);
+        border-radius: var(--d-radius-xl);
+        background: var(--diagram-panel);
+        box-shadow: var(--d-surface-shadow);
+    }
+
+    & :focus-visible { outline-width: var(--d-ring-width); }
+
+    & [data-anx-diagram-open] {
+        color: var(--diagram-accent);
+        font-weight: 600;
+        text-decoration: underline;
+        text-underline-offset: 0.2em;
+        text-decoration-color: color-mix(in srgb, currentColor 45%, transparent);
+    }
+    & [data-anx-diagram-open]:is(:hover, :focus-visible) {
+        text-decoration-color: currentColor;
+    }
+}

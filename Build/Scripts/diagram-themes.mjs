@@ -1,4 +1,5 @@
 import { readFileSync, readdirSync } from "node:fs";
+import { buildReaders } from "./archify.mjs";
 import { createHash } from "node:crypto";
 
 // Keep TYPO3's original file references. Derive both fixed palettes from the
@@ -11,9 +12,11 @@ const sources = [
 ];
 
 export function diagramThemes() {
+  let readers;
   return {
     name: "lab-diagram-themes",
     apply: "build",
+    buildStart() { readers = buildReaders(this); },
     transform(code, id) {
       if (!id.endsWith("/desiderio/Resources/Private/Assets/Components.entry.js")) return;
       const variants = {};
@@ -37,7 +40,9 @@ export function diagramThemes() {
         }
       }
       return code + '\nimport { syncDiagrams } from "/packages/site_package/Resources/Public/JavaScript/diagram-themes.js";\n'
-        + "syncDiagrams(" + JSON.stringify(variants) + ");";
+        + "syncDiagrams(" + JSON.stringify(variants) + ");"
+        + '\nimport { syncReaders } from "/packages/site_package/Resources/Public/JavaScript/archify-embeds.js";\n'
+        + "syncReaders(" + JSON.stringify(readers) + ");";
     },
   };
 }

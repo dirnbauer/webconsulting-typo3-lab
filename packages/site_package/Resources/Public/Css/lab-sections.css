@@ -474,29 +474,6 @@ body[data-lab-catalog] #main-content:has(.desiderio-corporate-template__content 
     }
 }
 
-/* Frame the scrollable surface so its corners stay visible on narrow screens. */
-#main-content [data-anx-diagram] {
-    --diagram-accent: light-dark(#145e74, #74d4ef);
-
-    & :is(.typewright-diagram-scroll, .anx-info__diagram-scroll) {
-        border: 1px solid light-dark(#c2dfe8, #2a4752);
-        border-radius: var(--d-radius-xl);
-        background: light-dark(#fff, #161d20);
-        box-shadow: var(--d-shadow-sm);
-    }
-
-    & [data-anx-diagram-open] {
-        color: var(--diagram-accent);
-        font-weight: 600;
-        text-decoration: underline;
-        text-underline-offset: 0.2em;
-        text-decoration-color: color-mix(in srgb, currentColor 45%, transparent);
-    }
-    & [data-anx-diagram-open]:is(:hover, :focus-visible) {
-        text-decoration-color: currentColor;
-    }
-}
-
 /* Keep the lab's data series and legends in the same petrol palette as the
    diagrams. Scope the tokens to figures so controls and other sites keep
    their own theme. Heatmap levels need a sequential scale. */

@@ -111,6 +111,10 @@ for (const url of [
       await expect(page.locator("[data-anx-diagram-open]").first()).toHaveAttribute("href", new RegExp("theme=" + mode));
       // A theme switch can replace the iframe document between reads.
       // Let the locator reacquire its root throughout the CSS assertion.
+      const preset = await page.locator("body").getAttribute("data-shadcn-preset");
+      await expect(frame.contentFrame().locator("body")).toHaveAttribute("data-shadcn-preset", preset);
+      await expect(frame.contentFrame().locator("body")).toHaveAttribute("data-node-shadow", /^(none|sm|md|lg)$/);
+      await expect(page.locator("[data-anx-diagram-open]").first()).toHaveAttribute("href", new RegExp("shadcnPreset=" + preset));
       const canvas = frame.contentFrame().locator(".diagram-container").first();
       await expect(canvas).toHaveCSS("background-image", "none");
       await expect(canvas).toHaveCSS("background-color",
@@ -182,5 +186,60 @@ for (const [url, count] of [["/content-types/data-dashboards/", 11], ["/software
         await expect(chart).toHaveCSS("--chart-1", /light-dark/);
       }
     }
+  });
+}
+
+for (const url of ["/de/resources/typo3-14-in-practice/", "/ai/typewright-connector/"]) {
+  test(`Archify preview and full reader use the theme editor on ${url}`, async ({ page }) => {
+    await page.goto(url, { waitUntil: "domcontentloaded" });
+    const frame = page.locator("[data-anx-diagram-frame]").first();
+    await frame.scrollIntoViewIfNeeded();
+    const reader = frame.contentFrame();
+    const node = "[data-node-id] > rect:not(.c-mask)";
+    const box = reader.locator(node).first();
+    const surface = frame.locator("..");
+    const link = page.locator("[data-anx-diagram-open]").first();
+    const choose = (key, value) => page.locator(`.d-editor-grid select[name="${key}"]`).selectOption(value);
+    await expect(reader.locator("body")).toHaveAttribute("data-node-shadow", "none");
+    const original = await box.evaluate(el => getComputedStyle(el).rx);
+    await page.locator("footer .d-editor-title").click();
+    await choose("shadcnPreset", "ember");
+    await expect(box).toHaveCSS("rx", "12px");
+    await expect(reader.locator("body")).toHaveAttribute("data-node-shadow", "md");
+    await expect(surface).toHaveCSS("box-shadow", /0px 4px 6px -1px/);
+    await choose("radius", "none");
+    await choose("elevation", "none");
+    await expect(box).toHaveCSS("rx", "0px");
+    await expect(box).toHaveCSS("filter", "none");
+    await expect(surface).toHaveCSS("border-top-left-radius", "0px");
+    await expect(surface).toHaveCSS("box-shadow", /0px 0px 0px 0px/);
+    await page.locator(".d-editor-reset").click();
+    await expect(box).toHaveCSS("rx", original);
+
+    for (const [key, value] of Object.entries({
+      shadcnPreset: "forest", radius: "full", elevation: "lg", density: "spacious",
+      font: "nunito", heading: "mono", controls: "compact", focusRing: "thick",
+      menuColor: "inverted", menuAccent: "bold", container: "narrow",
+    })) await choose(key, value);
+    await expect(box).toHaveCSS("rx", "16px");
+    await expect(box).toHaveCSS("filter", /drop-shadow.*6px/);
+    await expect(reader.locator("rect.c-lane").first()).toHaveCSS("rx", "22.4px");
+    await expect(reader.locator(".diagram-container").first()).toHaveCSS("padding-top", "10.6667px");
+    await expect(reader.locator("text[data-node-label]").first()).toHaveCSS("font-family", /JetBrains Mono/);
+    await expect(reader.locator("body")).toHaveCSS("font-family", /Nunito Sans/);
+    await expect(surface).toHaveCSS("box-shadow", /0px 10px 15px -3px/);
+    await expect(link).toHaveAttribute("href", /radius=full/);
+    await page.goto(await link.getAttribute("href"));
+    await expect(page.locator(node).first()).toHaveCSS("rx", "16px");
+    await expect(page.locator(".diagram-container").first()).toHaveCSS("box-shadow", /0px 10px 15px -3px/);
+    await expect(page.locator(".container").first()).toHaveCSS("max-width", "768px");
+    await expect(page.locator("#btn-export")).toHaveCSS("font-size", "12px");
+    await page.locator("#btn-preset").click();
+    await expect(page.locator("#preset-menu")).toHaveCSS("color-scheme", "dark");
+    await page.keyboard.press("Escape");
+    await page.locator("#btn-theme").click();
+    await expect(page.locator("html")).toHaveClass(/dark/);
+    await expect(page.locator(node).first()).toHaveCSS("rx", "16px");
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1)).toBe(true);
   });
 }
