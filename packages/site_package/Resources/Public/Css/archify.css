@@ -3,16 +3,17 @@
 @media screen {
     html[data-preset="classic"] body {
         font-family: var(--d-font-sans);
-        --node-shadow: none;
+        /* Archify appends a glow to this filter during playback. */
+        --node-shadow: initial;
     }
     html[data-preset="classic"] body[data-node-shadow="sm"] {
-        --node-shadow: drop-shadow(0 1px 1.5px rgb(0 0 0 / 14%));
+        --node-shadow: drop-shadow(0 1px 1.5px light-dark(rgb(0 0 0 / 14%), rgb(0 0 0 / 34%)));
     }
     html[data-preset="classic"] body[data-node-shadow="md"] {
-        --node-shadow: drop-shadow(0 3px 3px rgb(0 0 0 / 16%));
+        --node-shadow: drop-shadow(0 3px 3px light-dark(rgb(0 0 0 / 16%), rgb(0 0 0 / 42%)));
     }
     html[data-preset="classic"] body[data-node-shadow="lg"] {
-        --node-shadow: drop-shadow(0 6px 6px rgb(0 0 0 / 20%));
+        --node-shadow: drop-shadow(0 6px 6px light-dark(rgb(0 0 0 / 20%), rgb(0 0 0 / 55%)));
     }
 
     /* The Lab and Agent Nexus defaults retain the Webconsulting petrol palette. */
@@ -82,7 +83,7 @@
         }
         & .diagram-container > svg [data-node-id] > rect:not(.c-mask) {
             --ambient-node-base-filter: var(--node-shadow);
-            filter: var(--ambient-node-base-filter);
+            filter: var(--ambient-node-base-filter, none);
         }
         & .toolbar .d-menu-surface {
             --text: var(--popover-foreground);

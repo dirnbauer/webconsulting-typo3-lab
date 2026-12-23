@@ -2,6 +2,22 @@
 export const options = ["shadcnPreset", "radius", "elevation", "density", "font", "heading",
   "controls", "focusRing", "menuColor", "menuAccent", "container"];
 
+// Archify sized each node for its original monospace face. Fit only labels
+// that exceed the space in the chosen font, without moving any connectors.
+async function fitLabels(doc) {
+  await doc.fonts.ready;
+  for (const label of doc.querySelectorAll(".diagram-container [data-node-id] > text")) {
+    const rect = label.parentElement.querySelector("rect:not(.c-mask)");
+    if (!rect) continue;
+    label.removeAttribute("textLength");
+    const width = rect.width.baseVal.value - 8;
+    if (width > 0 && label.getComputedTextLength() > width) {
+      label.setAttribute("lengthAdjust", "spacingAndGlyphs");
+      label.setAttribute("textLength", width);
+    }
+  }
+}
+
 export function applyTheme(doc, values) {
   const { body, documentElement: root } = doc;
   root.classList.toggle("dark", root.dataset.theme === "dark");
@@ -23,6 +39,7 @@ export function applyTheme(doc, values) {
   } else {
     body.dataset.nodeShadow = levels.includes(elevation) ? elevation : "none";
   }
+  fitLabels(doc);
 }
 
 if (document.querySelector('meta[name="generator"][content^="archify "]')) {

@@ -260,6 +260,12 @@ pass Archify's showcase checks and include the version and software notices.
 The upgrade, review, Kaniko and SCORM workflows share the light and dark
 Webconsulting palettes in `Build/Diagrams/workflow.mjs`. The embedded view
 fits the lanes and return paths while the standalone viewer keeps its full canvas.
+After rebuilding an Archify diagram, run `npm run build` in the lab root.
+Vite publishes themed readers for the lab and Agent Nexus under
+`/_assets/vite/archify/` and keeps the portable HTML originals intact.
+Classic follows the Desiderio theme editor in embedded diagrams. The link to
+the full viewer carries the settings selected when the viewer is opened.
+
 To regenerate both PNG variants for the shadcn architecture comparison, run
 `node packages/site_package/Build/Diagrams/Architecture/build.mjs` with
 Playwright Chromium installed, followed by `npm run build`. TYPO3 still serves

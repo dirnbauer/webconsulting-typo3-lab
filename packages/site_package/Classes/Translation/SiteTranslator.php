@@ -10,6 +10,8 @@ use TYPO3\CMS\Core\Database\Query\QueryBuilder;
 use TYPO3\CMS\Core\DataHandling\DataHandler;
 use TYPO3\CMS\Core\DataHandling\Model\CorrelationId;
 use TYPO3\CMS\Core\DataHandling\TableColumnType;
+use TYPO3\CMS\Core\Resource\File;
+use TYPO3\CMS\Core\Resource\StorageRepository;
 use TYPO3\CMS\Core\Schema\Capability\FieldCapability;
 use TYPO3\CMS\Core\Schema\Capability\LanguageAwareSchemaCapability;
 use TYPO3\CMS\Core\Schema\Capability\TcaSchemaCapability;
@@ -42,6 +44,7 @@ final class SiteTranslator
     private TranslationMemory $memory;
     private TranslationScope $scope;
     private int $language = 0;
+    private bool $dryRun = true;
 
     /** @var array<string, array{source: string, role: string, where: array<string, true>}> normalised source => report */
     private array $missing = [];
@@ -69,6 +72,7 @@ final class SiteTranslator
         private readonly ConnectionPool $connectionPool,
         private readonly TcaSchemaFactory $tcaSchemaFactory,
         private readonly ContentCollector $collector,
+        private readonly StorageRepository $storageRepository,
     ) {
         // Replaced at the start of every translate() call.
         $this->memory = new TranslationMemory('');
@@ -93,6 +97,7 @@ final class SiteTranslator
         $this->memory = $memory;
         $this->scope = $scope;
         $this->language = $language;
+        $this->dryRun = $dryRun;
         $this->missing = [];
         $this->copied = [];
         $this->dataMap = [];
@@ -459,6 +464,12 @@ final class SiteTranslator
                     $alternative = $this->string($reference['file_alternative'] ?? '');
                 }
                 $changes = [];
+                // Screenshots with translated UI keep their connected FAL reference.
+                // Only an explicit file mapping in the site's memory changes its target.
+                $image = $this->memory->entry('file:' . $this->string($reference['identifier'] ?? ''));
+                if ($image !== null && $translated !== null) {
+                    $this->addChange($changes, $translated, 'uid_local', $this->localizedImage($image));
+                }
                 $this->addChange($changes, $translated, 'alternative', $this->translatedValue('sys_file_reference', 'alternative', $alternative, FieldRole::Alt, $where));
                 foreach (['title' => FieldRole::Headline, 'description' => FieldRole::Other] as $column => $role) {
                     $this->addChange($changes, $translated, $column, $this->translatedValue('sys_file_reference', $column, $this->string($reference[$column] ?? ''), $role, $where));
@@ -803,8 +814,9 @@ final class SiteTranslator
     {
         $queryBuilder = $this->queryBuilder('sys_file_reference');
         $rows = $queryBuilder
-            ->select('r.uid', 'r.alternative', 'r.title', 'r.description', 'r.link', 'm.alternative AS file_alternative')
+            ->select('r.uid', 'r.alternative', 'r.title', 'r.description', 'r.link', 'm.alternative AS file_alternative', 'f.identifier')
             ->from('sys_file_reference', 'r')
+            ->leftJoin('r', 'sys_file', 'f', 'f.uid = r.uid_local')
             ->leftJoin('r', 'sys_file_metadata', 'm', 'm.file = r.uid_local AND m.sys_language_uid = 0')
             ->where(
                 $queryBuilder->expr()->eq('r.tablenames', $queryBuilder->createNamedParameter($table)),
@@ -820,6 +832,28 @@ final class SiteTranslator
             ->fetchAllAssociative();
 
         return array_values($rows);
+    }
+
+    private function localizedImage(string $image): int
+    {
+        $source = __DIR__ . '/../../Resources/Private/ContentImages/' . $image;
+        if (!preg_match('#^[a-z0-9/-]+-[0-9a-f]{8}\.webp$#D', $image) || !is_file($source)) {
+            throw new \RuntimeException('Invalid localized screenshot: ' . $image);
+        }
+        $storage = $this->storageRepository->getDefaultStorage() ?? throw new \RuntimeException('No default file storage.');
+        $name = basename($image);
+        $root = $storage->getRootLevelFolder(false);
+        $folder = $root->hasFolder('content-images') ? $root->getSubfolder('content-images') : null;
+        $file = $folder?->getFile($name);
+        if ($file instanceof File) {
+            return $file->getUid();
+        }
+        // A missing file counts as a planned change without importing it in a dry run.
+        if ($this->dryRun) {
+            return 0;
+        }
+        $folder ??= $root->createFolder('content-images');
+        return $storage->addFile($source, $folder, $name, removeOriginal: false)->getUid();
     }
 
     private function translationUid(string $table, int $uid): ?int

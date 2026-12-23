@@ -242,6 +242,8 @@ for (const url of ["/de/resources/typo3-14-in-practice/", "/ai/typewright-connec
     await page.locator("#btn-theme").click();
     await expect(page.locator("html")).toHaveClass(/dark/);
     await expect(page.locator(node).first()).toHaveCSS("rx", "16px");
+    await expect(page.locator(node).first()).toHaveCSS("filter", /drop-shadow.*6px/);
+    await expect(page.locator(".diagram-container").first()).toHaveCSS("box-shadow", /0px 10px 15px -3px/);
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1)).toBe(true);
   });
 }

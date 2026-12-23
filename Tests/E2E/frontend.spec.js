@@ -55,6 +55,23 @@ const videoExtensionPattern = /\.(?:m4v|mov|mp4|og[gv]|webm)(?:[?#"']|$)/i;
 /** Upper bound for <link rel="preload" as="font"> per page (see the Vite block below). */
 const MAX_FONT_PRELOADS = 4;
 
+for (const language of ["en", "de", "zh", "hu"]) {
+  test(`blog screenshots follow the page language (${language})`, async ({ page }) => {
+    const prefix = language === "en" ? "" : "/" + language;
+    await page.goto(prefix + "/desiderio/extensions/blog/");
+    const suffix = language === "en" ? "" : "-" + language;
+    const featured = page.locator("main .gallery__featured-image");
+    for (const [index, shot] of ["list", "post", "comments"].entries()) {
+      const image = index === 0 ? page.locator("main .hero-saas__dashboard") : featured;
+      if (index > 0) await page.locator("main .gallery__thumb").nth(index - 1).click();
+      await expect(image).toHaveAttribute("src", new RegExp(`frontend-feature-blog-${shot}${suffix}-[a-f0-9]{8}`));
+      await expect(image).toHaveAttribute("alt", /\S/);
+      await image.scrollIntoViewIfNeeded();
+      await image.evaluate(element => element.decode());
+    }
+  });
+}
+
 for (const target of pages) {
   test(`${target.name} renders its complete styled page`, async ({ page, request }) => {
     const browserErrors = [];
