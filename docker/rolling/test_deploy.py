@@ -52,8 +52,14 @@ printf 'X-Lab-Release: %s\r\n' "$id"
         self.assertIn('Verified 2-', result.stdout)
         self.assertEqual(3220, now)
 
-    def test_still_locked_at_deadline(self):
+    def test_full_solr_build_then_rollout_can_exceed_65_minutes(self):
         result, now = self.run_deploy(3900)
+        self.assertEqual(0, result.returncode, result.stderr)
+        self.assertIn('Verified 2-', result.stdout)
+        self.assertEqual(4000, now)
+
+    def test_still_locked_at_deadline(self):
+        result, now = self.run_deploy(4800)
         self.assertEqual(1, result.returncode)
-        self.assertIn('unconfirmed', result.stderr)
-        self.assertEqual(3900, now)
+        self.assertIn('unconfirmed after 80 min', result.stderr)
+        self.assertEqual(4800, now)

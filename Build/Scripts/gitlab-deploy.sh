@@ -41,9 +41,10 @@ api PATCH "/applications/${app_uuid}/envs" -H 'Content-Type: application/json' -
 
 echo "Waiting for web release $release"
 # Solr indexing and backups share the rollout lock. A queued request may
-# wait nearly an hour before the controller can even start preparing it.
+# wait over an hour before image preparation and the five HTTP checks.
 start=$(date +%s)
-deadline=$((start + 3900))
+wait_minutes=80
+deadline=$((start + wait_minutes * 60))
 report=$start
 consecutive=0
 while [ "$(date +%s)" -lt "$deadline" ]; do
@@ -67,5 +68,5 @@ while [ "$(date +%s)" -lt "$deadline" ]; do
     fi
     sleep 10
 done
-echo "Release $release unconfirmed after 65 min. Check the rollout lock and typo3-lab-rollout.service journal before retrying. The request may still be pending." >&2
+echo "Release $release unconfirmed after $wait_minutes min. Check the rollout lock and typo3-lab-rollout.service journal before retrying. The request may still be pending." >&2
 exit 1
