@@ -1,0 +1,29 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" data-namespace-typo3-fluid="true">
+<div class="nook-delivery" id="delivery-{order.uid}">
+    <strong><f:translate key="site_package.nook:billing.send" /></strong>
+    <p>{order.billing.name} · {order.billing.email}</p>
+    <f:if condition="{order.delivery}">
+        <f:variable name="deliveryMessage" value="{order.delivery}" />
+        <f:if condition="{order.delivery} == 'limitedCode'"><f:variable name="deliveryMessage" value="limit" /></f:if>
+        <p role="status" data-delivery="{order.delivery}"><f:translate key="site_package.nook:billing.{deliveryMessage}" /></p>
+    </f:if>
+    <f:if condition="{order.delivery} == 'code' || {order.delivery} == 'wrong' || {order.delivery} == 'limitedCode'">
+        <form method="post" action="{f:uri.page(pageUid:nav.cartPid)}">
+            <input type="hidden" name="nook" value="verify" />
+            <input type="hidden" name="token" value="{order.tokens.verify}" />
+            <input type="hidden" name="order" value="{order.uid}" />
+            <label><f:translate key="site_package.nook:billing.digits" />
+                <input name="code" inputmode="numeric" pattern="[0-9][0-9][0-9][0-9][0-9][0-9]" maxlength="6" autocomplete="one-time-code" required="required" /></label>
+            <button type="submit" class="nook-paper-action" data-verify=""><f:translate key="site_package.nook:billing.confirm" /></button>
+        </form>
+    </f:if>
+    <f:if condition="{order.delivery} != 'sent'">
+        <form method="post" action="{f:uri.page(pageUid:nav.cartPid)}">
+            <input type="hidden" name="nook" value="requestCode" />
+            <input type="hidden" name="token" value="{order.tokens.requestCode}" />
+            <input type="hidden" name="order" value="{order.uid}" />
+            <button type="submit" data-request-code=""><f:translate key="site_package.nook:billing.request" /></button>
+        </form>
+    </f:if>
+</div>
+</html>

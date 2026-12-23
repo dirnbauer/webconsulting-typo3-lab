@@ -49,7 +49,7 @@
                     </f:if>
                     <f:if condition="{order.canceled_at}">
                         <p role="status"><b><f:translate key="site_package.nook:service.ack" /></b> · {order.date.canceled_at}<br />
-                            <f:translate key="site_package.nook:service.statement" /> {order.order_number} · Alex Muster · alex@example.invalid</p>
+                            <f:translate key="site_package.nook:service.statement" /> {order.order_number} · {order.billing.name} · {order.billing.email}</p>
                     </f:if>
                 </div>
                 <div class="nook-documents">
@@ -60,6 +60,7 @@
                             <f:render partial="Service/Action" arguments="{nav:nav, order:order, action:doc, number:number}" />
                         </f:if>
                     </f:for>
+                    <f:if condition="{order.tokens.verify}"><f:render partial="Service/Delivery" arguments="{nav:nav, order:order}" /></f:if>
                     <f:render partial="Service/Mail" arguments="{nav:nav, order:order}" />
                     <f:if condition="!{order.canceled_at} && !{order.paid_at}">
                         <f:render partial="Service/Action" arguments="{nav:nav, order:order, action:'cash', label:'cash'}" />
@@ -75,7 +76,7 @@
                     <details class="nook-withdraw">
                         <summary><f:translate key="site_package.nook:service.withdraw" /> <d:atom.icon name="chevron-down" size="sm" /></summary>
                         <p><f:translate key="site_package.nook:service.statement" /></p>
-                        <p><f:translate key="site_package.nook:service.identity" /><br />Alex Muster · {order.order_number} · alex@example.invalid</p>
+                        <p><f:translate key="site_package.nook:service.identity" /><br />{order.billing.name} · {order.order_number} · {order.billing.email}</p>
                         <f:render partial="Service/Action" arguments="{nav:nav, order:order, action:'withdraw', label:'confirm'}" />
                     </details>
                 </f:if>

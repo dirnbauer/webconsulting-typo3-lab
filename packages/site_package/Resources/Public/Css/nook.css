@@ -641,3 +641,18 @@ body:has(.nook dialog[open]) { overflow: hidden; }
     .nook .nook-line { break-inside: avoid; }
     .nook .nook-terms details::details-content { content-visibility: visible; }
 }
+
+.nook .nook-check { display: flex; align-items: flex-start; gap: .6rem; margin-block: .8rem; cursor: pointer; }
+.nook .nook-check input { flex: none; width: 1.15rem; height: 1.15rem; margin-top: .13rem; }
+.nook #billing-invalid:not(:target), .nook .nook-address:not(:has([name=personal]:checked)) #nook-billing,
+.nook .nook-address:has([name=personal]:checked) .nook-sample { display: none; }
+.nook #billing-invalid:target { padding: .8rem; border-inline-start: 3px solid var(--nk-mark); }
+.nook :is(#nook-billing, .nook-delivery) { display: grid; gap: .7rem; }
+.nook :is(#nook-billing, .nook-delivery) input:not([type=checkbox]) {
+    background: var(--background); color: var(--foreground); border: 1px solid var(--nk-line);
+    border-radius: var(--nk-corner); width: 100%; padding: .65rem; margin-top: .25rem; font-size: 1rem;
+}
+.nook .nook-delivery { padding: 1rem; border: 1px solid var(--nk-line); border-radius: var(--nk-corner); scroll-margin-top: 7rem; overflow-wrap: anywhere; }
+.nook .nook-delivery:target { border-inline-start: 3px solid var(--nk-mark); }
+.nook [data-verify] { background: var(--primary); color: var(--primary-foreground); margin-top: .7rem; padding: .7rem 1rem; border-radius: var(--nk-corner); cursor: pointer; }
+.nook [data-request-code] { padding-block: .6rem; text-decoration: underline; cursor: pointer; }

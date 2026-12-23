@@ -260,7 +260,7 @@ test("quick add, edit the quantity and finish the simulated checkout", async ({p
   await expect(page.locator(".nook-apply")).toBeHidden();
   await page.locator(".nook-totals a").click();
   await expect(page).toHaveURL(url => url.pathname === shop + "checkout/");
-  await expect(page.locator('.nook-order input:not([type="hidden"])')).toHaveCount(0);
+  await expect(page.locator("#nook-billing")).toBeHidden();
   await page.locator(".nook-order button[type=submit]").click();
   await expect(page.locator(".nook-document")).toContainText("DEMO-INV-");
   await expect(page.locator(".nook-document")).toContainText("2 ×");

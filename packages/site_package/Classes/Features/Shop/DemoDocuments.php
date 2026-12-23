@@ -89,6 +89,10 @@ final readonly class DemoDocuments
             ];
         }
         return [
+            'billing' => $row['billing'] ?? [
+                'name' => 'Alex Muster', 'street' => 'Beispielgasse 2', 'zip' => '1010',
+                'city' => 'Wien', 'email' => 'alex@example.invalid',
+            ],
             'filename' => $number . '-' . $type . '.pdf',
             'timestamp' => $at,
             'locale' => $locale,

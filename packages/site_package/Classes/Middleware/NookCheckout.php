@@ -15,6 +15,9 @@ use TYPO3\CMS\Core\Routing\PageArguments;
 use TYPO3\CMS\Core\Site\Entity\Site;
 use TYPO3\CMS\Core\Site\Entity\SiteLanguage;
 use TYPO3\CMS\Frontend\Cache\CacheInstruction;
+use Webconsulting\SitePackage\Features\Shop\AgentInvoice;
+use Webconsulting\SitePackage\Features\Shop\DemoBilling;
+use Webconsulting\SitePackage\Features\Shop\DemoDelivery;
 use Webconsulting\SitePackage\Features\Shop\DemoDocuments;
 use Webconsulting\SitePackage\Features\Shop\DemoOrderMail;
 use Webconsulting\SitePackage\Features\Shop\DemoOrders;
@@ -22,13 +25,18 @@ use Webconsulting\SitePackage\Features\Shop\Nook;
 
 final readonly class NookCheckout implements MiddlewareInterface
 {
-    public function __construct(private DemoOrders $orders, private DemoDocuments $documents, private DemoOrderMail $mail) {}
+    public function __construct(private DemoOrders $orders, private DemoDocuments $documents, private DemoOrderMail $mail, private DemoDelivery $delivery, private AgentInvoice $agentInvoice) {}
 
     public function process(ServerRequestInterface $request, RequestHandlerInterface $handler): ResponseInterface
     {
         $route = $request->getAttribute('routing');
         $site = $request->getAttribute('site');
         $language = $request->getAttribute('language');
+        if ($site instanceof Site && $site->getIdentifier() === 'agent-nexus' && $route instanceof PageArguments
+            && in_array($route->getPageId(), [1405, 1407], true) && $request->getMethod() === 'POST'
+            && isset(((array)$request->getParsedBody())['demoInvoice'])) {
+            return $this->agentInvoice->handle($request, (array)$request->getParsedBody())->withHeader('Cache-Control', 'private, no-store');
+        }
         if (!$route instanceof PageArguments || !in_array($route->getPageId(), [Nook::CART, Nook::CHECKOUT], true)
             || !$site instanceof Site || $site->getIdentifier() !== 'desiderio' || !$language instanceof SiteLanguage) {
             return $handler->handle($request);
@@ -62,11 +70,41 @@ final readonly class NookCheckout implements MiddlewareInterface
         $uid = (int)($post['order'] ?? 0);
         $url = (string)$site->getRouter()->generateUri(Nook::CART, ['_language' => $language]);
         if ($action === 'place') {
-            $uid = $this->orders->place($site, $language, $owner, $token);
+            $personal = ($post['personal'] ?? '') === '1';
+            $billing = $personal ? DemoBilling::validate((array)($post['billing'] ?? [])) : [];
+            if ($billing === null) {
+                $checkout = $site->getRouter()->generateUri(Nook::CHECKOUT, ['_language' => $language]);
+                return new RedirectResponse((string)$checkout . '#billing-invalid', 303);
+            }
+            $uid = $this->orders->place($site, $language, $owner, $token, $billing);
+            if ($uid && $billing && ($post['emailInvoice'] ?? '') === '1') {
+                $this->delivery->challenge($request, $this->orders->token($owner, 'verify', $uid), $billing['email']);
+                return new RedirectResponse($url . '#delivery-' . $uid, 303);
+            }
             return new RedirectResponse($url . ($uid ? '#demo-' . $uid : '#nook-changed'), 303);
         }
         if ($uid < 1 || !hash_equals($this->orders->token($owner, $action, $uid), $token)) {
             return new Response('php://temp', 403);
+        }
+        if (in_array($action, ['requestCode', 'verify'], true)) {
+            $row = $this->orders->history($owner, $uid, $language->getLocale()->getLanguageCode())[0] ?? null;
+            if (!$row || empty($row['billing']['email']) || $row['invoice_sent_at']) {
+                return new RedirectResponse($url . '#demo-' . $uid, 303);
+            }
+            $email = $row['billing']['email'];
+            $scope = $this->orders->token($owner, 'verify', $uid);
+            if ($action === 'requestCode') {
+                $this->delivery->challenge($request, $scope, $email);
+            } else {
+                $code = is_string($post['code'] ?? null) ? $post['code'] : '';
+                $result = $this->delivery->confirm($scope, $email, $code, fn() => $this->mail->compose(
+                    $row, $request, 'invoice', $url . '#demo-' . $uid,
+                ));
+                if ($result === 'sent') {
+                    $this->orders->markSent($owner, $uid);
+                }
+            }
+            return new RedirectResponse($url . '#delivery-' . $uid, 303);
         }
         if (in_array($action, DemoDocuments::TYPES, true)) {
             $order = $this->orders->history($owner, $uid, $language->getLocale()->getLanguageCode())[0] ?? null;
