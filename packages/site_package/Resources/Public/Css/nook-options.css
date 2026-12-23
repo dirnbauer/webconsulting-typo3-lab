@@ -2,22 +2,60 @@
 .nook .nook-types {
     display: flex;
     flex-wrap: wrap;
+    gap: .55rem;
+    margin: 0 0 1.65rem;
+}
+.nook-types > span {
+    display: flex;
     align-items: center;
-    gap: .12rem .25rem;
-    margin: -.25rem 0 1.25rem;
-    font-size: .865rem;
-    line-height: 1.4;
+    gap: .85rem;
+    width: 100%;
+    margin-bottom: .15rem;
+    color: var(--nk-subtle);
+    font-size: .73rem;
+    font-weight: 650;
+    letter-spacing: .12em;
+    text-transform: uppercase;
 }
-.nook-types > span { color: var(--nk-subtle); margin-inline-end: .5rem; }
+.nook-types > span::after {
+    content: "";
+    flex: 1;
+    height: 1px;
+    background: var(--nk-line);
+}
 .nook .nook-type-link {
-    min-height: 2rem;
+    flex: 1 1 0;
+    flex-direction: column;
+    gap: .5rem;
+    min-width: 0;
+    min-height: 5.25rem;
     height: auto;
-    font-size: inherit;
-    padding: .35rem .65rem;
+    border: 1px solid var(--nk-line);
+    border-radius: var(--nk-corner);
+    background: color-mix(in srgb, var(--nk-paper) 50%, var(--background));
+    padding: .8rem .35rem;
+    font-size: .85rem;
+    font-weight: 550;
+    line-height: 1.3;
     white-space: normal;
-    text-align: start;
+    overflow-wrap: anywhere;
+    text-align: center;
+    text-wrap: balance;
+    hyphens: manual;
 }
-.nook .nook-type-link:hover { text-decoration: underline; text-underline-offset: .22em; }
+.nook .nook-type-link .d-icon { width: 1.3rem; height: 1.3rem; color: var(--nk-mark); }
+.nook .nook-type-link:is(:hover, :focus-visible) {
+    background: var(--nk-mark);
+    border-color: var(--nk-mark);
+    color: var(--primary-foreground);
+}
+.nook .nook-type-link:is(:hover, :focus-visible) .d-icon { color: inherit; }
+@container nook (min-width: 65rem) and (max-width: 73rem) {
+    .nook .nook-type-link[data-kind="dynamic"] { flex-grow: 1.25; }
+}
+@container nook (max-width: 65rem) {
+    .nook .nook-type-link { flex-basis: calc(25% - .55rem); }
+}
 .nook .nook-type-badge {
     position: absolute;
     inset: .7rem auto auto .7rem;
@@ -79,20 +117,18 @@
 .nook-options :is([data-slot="input"], textarea, select) { min-height: 2.8rem; font-size: 1rem; }
 .nook-options select { text-overflow: ellipsis; }
 .nook-options textarea { resize: vertical; }
-.nook-options [data-slot="native-select"]:has([multiple]) > svg { display: none; }
-.nook-options select[multiple] {
-    display: block;
-    height: auto;
-    padding: .25rem;
-    white-space: normal;
-}
-.nook-options select[multiple] option { padding: .48rem .6rem; white-space: normal; }
 .nook-options .nook-choice {
     min-height: 2.9rem;
     font-size: .94rem;
     gap: .72rem;
     padding: .7rem .85rem;
     line-height: 1.38;
+}
+.nook-options .nook-choice > small { flex: none; white-space: nowrap; }
+.nook-options .nook-choice + [data-bundle-qty] {
+    padding: 0 .85rem .35rem;
+    color: var(--nk-subtle);
+    font-size: .875rem;
 }
 .nook-options .nook-choice:has(:disabled) { color: var(--nk-subtle); cursor: not-allowed; }
 .nook-options .nook-choice small, .nook-options [data-slot="label"] small {
@@ -135,17 +171,29 @@
 .nook .nook-line:has(.nook-bundle-part) .nook-preview { align-items: start; }
 
 @container nook (max-width: 46rem) {
-    .nook .nook-types { gap: .12rem; margin-bottom: .95rem; }
-    .nook .nook-types > span { width: 100%; margin-bottom: .2rem; }
-    .nook .nook-type-link { padding-inline: .5rem; }
+    .nook .nook-types { gap: .4rem; margin-bottom: 1rem; }
+    .nook .nook-type-link {
+        flex-basis: calc(50% - .4rem);
+        flex-direction: row;
+        justify-content: flex-start;
+        min-height: 3rem;
+        padding: .55rem .7rem;
+        font-size: .8125rem;
+        text-align: start;
+    }
+    .nook .nook-type-link[data-kind="dynamic"] { flex-basis: 100%; }
+    .nook .nook-type-link .d-icon { width: 1.1rem; height: 1.1rem; }
     .nook .nook-configure { inset: .55rem .55rem auto auto; }
     .nook .nook-type-badge { inset: auto auto .55rem .55rem; max-width: calc(100% - 1.1rem); }
 }
 @container nook (max-width: 26rem) {
+    .nook .nook-type-link { padding-inline: .5rem; gap: .4rem; }
     .nook .nook-add-row { gap: .5rem; }
     .nook .nook-add-row .nook-btn { min-width: 0; overflow-wrap: anywhere; }
 }
+@container nook (max-width: 20rem) {
+    .nook .nook-type-link { font-size: .78rem; padding-inline: .35rem; gap: .3rem; }
+}
 @media (forced-colors: active) {
     .nook-options .nook-choice:has(:checked) { outline: 2px solid Highlight; }
-    .nook-options select[multiple] { appearance: auto; }
 }

@@ -54,11 +54,13 @@
         <f:if condition="{types.examples}">
             <nav class="nook-types" aria-label="{f:translate(key:'site_package.product_types:explore')}">
                 <span><f:translate key="site_package.product_types:explore" /></span>
+                <f:variable name="typeIcons" value="{personalised:'sparkles', configurable:'layers', grouped:'layout-grid', fixed:'tag', dynamic:'component', virtual:'messages', downloadable:'download'}" />
                 <f:for each="{types.examples}" key="kind" as="sample">
                     <d:atom.button variant="ghost" size="sm" class="nook-type-link"
                         href="{f:uri.action(action:'show', controller:'Product', extensionName:'WsCommerce', pluginName:'ProductDetail', pageUid:settings.detailPid, arguments:{product:sample.uid})}"
                         attributes="{data-kind:kind, data-product-type:sample.type, title:sample.title}">
-                        <f:translate key="site_package.product_types:kind.{kind}" />
+                        <d:atom.icon name="{typeIcons.{kind}}" />
+                        <span><f:translate key="site_package.product_types:kind.{kind}" /></span>
                         <span class="sr-only"> · {sample.title}</span>
                     </d:atom.button>
                 </f:for>

@@ -94,11 +94,23 @@ test("simple personalisation and both bundle pricing models agree with checkout"
   await add(page);
   const dynamic = await example(page, "NK-140", "bundle");
   await expect(dynamic.locator("output")).toHaveText(/155,00/);
-  const base = dynamic.locator("label").filter({has: page.locator("input[type=checkbox]")});
+  const base = dynamic.locator("label").filter({hasText: "Relay Unterbau"});
   await base.click();
   await expect(dynamic.locator("output")).toBeHidden();
   await base.click();
-  await dynamic.locator("select[multiple]").selectOption([{index: 0}, {index: 1}, {index: 2}]);
+  const accessories = dynamic.locator('[data-required="0"] .nook-choice');
+  await expect(accessories).toHaveCount(3);
+  await accessories.nth(1).click();
+  await expect(dynamic.locator("output")).toHaveText(/187,00/);
+  await expect(dynamic.locator("[data-bundle-qty]:visible")).toHaveCount(1);
+  await expect(accessories.nth(1).locator("input")).toBeChecked();
+  await expect(dynamic.locator("[data-bundle-qty]:visible")).toContainText("Menge");
+  await accessories.nth(1).click();
+  await expect(dynamic.locator("output")).toHaveText(/155,00/);
+  await expect(dynamic.locator("[data-bundle-qty]:visible")).toHaveCount(0);
+  await accessories.nth(1).click();
+  await accessories.first().click();
+  await accessories.last().click();
   await expect(dynamic.locator("[data-bundle-qty]:visible")).toHaveCount(3);
   await dynamic.locator("[data-bundle-qty]:visible input").first().fill("2");
   await expect(dynamic.locator("output")).toHaveText(/420,00/);
@@ -135,7 +147,8 @@ async function payForPlan(page) {
 test("virtual appointment and private plan use a digital guest checkout, with five real downloads", async ({page}) => {
   const virtual = await example(page, "NK-093", "virtual");
   await virtual.locator('input[type="date"]').fill("2035-09-10");
-  await virtual.locator("select[multiple]").selectOption([{index: 0}, {index: 1}]);
+  await virtual.locator(".nook-choice").filter({hasText: "Sichtachsen"}).click();
+  await virtual.locator(".nook-choice").filter({hasText: "Tageslicht"}).click();
   await add(page);
   const href = await payForPlan(page);
   await expect(page.locator(".nook-document")).toContainText("Tageslicht");
