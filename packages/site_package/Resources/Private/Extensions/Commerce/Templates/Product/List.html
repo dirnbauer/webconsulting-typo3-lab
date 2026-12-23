@@ -4,7 +4,10 @@
       data-namespace-typo3-fluid="true">
 <f:layout name="Default" />
 <f:section name="Main">
+    <f:asset.css identifier="nook-options" href="EXT:site_package/Resources/Public/Css/nook-options.css" />
     <f:variable name="photos" value="{site:nookPhotos(products: products)}" />
+    <f:variable name="finder" value="{site:nookIndex()}" />
+    <f:variable name="types" value="{site:nookTypes(products: finder)}" />
     <f:if condition="{nav.currentPid} == {nav.shopPid} && {paginator.currentPageNumber} == 1">
         <f:then>
             <f:render partial="Product/Feature" arguments="{_all}" />
@@ -45,9 +48,22 @@
                         <span><f:translate key="site_package.nook:rooms" /></span>
                     </d:atom.button>
                 </div>
-                <f:render partial="Product/Finder" arguments="{settings: settings, currency: currency}" />
+                <f:render partial="Product/Finder" arguments="{settings:settings, currency:currency, finder:finder, types:types}" />
             </div>
         </div>
+        <f:if condition="{types.examples}">
+            <nav class="nook-types" aria-label="{f:translate(key:'site_package.product_types:explore')}">
+                <span><f:translate key="site_package.product_types:explore" /></span>
+                <f:for each="{types.examples}" key="kind" as="sample">
+                    <d:atom.button variant="ghost" size="sm" class="nook-type-link"
+                        href="{f:uri.action(action:'show', controller:'Product', extensionName:'WsCommerce', pluginName:'ProductDetail', pageUid:settings.detailPid, arguments:{product:sample.uid})}"
+                        attributes="{data-kind:kind, data-product-type:sample.type, title:sample.title}">
+                        <f:translate key="site_package.product_types:kind.{kind}" />
+                        <span class="sr-only"> · {sample.title}</span>
+                    </d:atom.button>
+                </f:for>
+            </nav>
+        </f:if>
         <f:if condition="{products}">
             <f:then>
                 <f:render partial="Product/Grid" arguments="{_all}" />

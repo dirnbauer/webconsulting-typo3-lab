@@ -25,7 +25,7 @@ final class SeedSolrContentCommand extends Command
 {
     private const DATA = __DIR__ . '/../../Resources/Private/Data/';
     private const LIVE = ['deleted' => 0, 't3ver_wsid' => 0];
-    private const OPEN_DATA = '/desiderio/extensions/open-data';
+    private const OPEN_DATA = '/desiderio/extensions/open-data/catalogue';
 
     public function __construct(private readonly ConnectionPool $pool, private readonly SiteFinder $sites)
     {

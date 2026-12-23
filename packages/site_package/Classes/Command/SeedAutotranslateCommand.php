@@ -39,7 +39,8 @@ use Webconsulting\SitePackage\Translation\RiverStoryProvider;
 )]
 final class SeedAutotranslateCommand extends Command
 {
-    private const SLUG = '/desiderio/extensions/autotranslate';
+    private const OVERVIEW = '/desiderio/extensions/autotranslate';
+    private const SLUG = self::OVERVIEW . '/story';
     // The lab's translation memory skips this UID, including on fresh imports.
     private const PAGE = 12320;
     private const OWNER = 'lab:autotranslate';
@@ -128,7 +129,7 @@ final class SeedAutotranslateCommand extends Command
     private function seed(Site $site, bool $dryRun, SymfonyStyle $io): array
     {
         $parent = $site->getRootPageId();
-        foreach (['/desiderio', '/desiderio/extensions'] as $slug) {
+        foreach (['/desiderio', '/desiderio/extensions', self::OVERVIEW] as $slug) {
             $record = $this->one('pages', ['pid' => $parent, 'slug' => $slug, 't3ver_wsid' => 0] + self::ENGLISH);
             if (!$record || $record['hidden']) {
                 throw new \RuntimeException('Expected a visible parent at ' . $slug);
@@ -309,8 +310,8 @@ final class SeedAutotranslateCommand extends Command
                     throw new \RuntimeException(sprintf('Autotranslate failed for %s %d. %s', $table, $uid, $result->getSkippedReasonSummary()));
                 }
                 if ($table === 'pages') {
-                    // The extension name in the menu and the path are shared by both languages.
-                    $navigation = ['slug' => self::SLUG, 'nav_title' => 'Autotranslate'];
+                    // Keep the public demo route stable in both languages.
+                    $navigation = ['slug' => self::SLUG, 'nav_title' => 'Fährgeschichte'];
                     $this->write(['pages' => [$translated['uid'] => $navigation]]);
                     if (!$this->one('pages', $where + $navigation)) {
                         throw new \RuntimeException('Could not retain the demo path and menu label in German.');

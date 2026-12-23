@@ -323,7 +323,50 @@
         });
     }
 
+    // The small floor plan uses a counted GET. Save that response once and
+    // reflect its consumption without leaving the guest's order history.
+    function enhanceDownload(file) {
+        const link = file.querySelector('a[download]');
+        if (!link || link.origin !== location.origin || !('download' in link)) return;
+        link.addEventListener('click', async event => {
+            if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+            event.preventDefault();
+            if (file.hasAttribute('aria-busy')) return;
+            file.setAttribute('aria-busy', 'true');
+            try {
+                const result = await fetch(link.href, {
+                    cache: 'no-store', mode: 'same-origin', redirect: 'error', referrerPolicy: 'no-referrer',
+                });
+                if (!result.ok) throw new Error('Download unavailable');
+                const pdf = await result.blob();
+                // A failed PHP response can carry an HTML error with status 200.
+                if (await pdf.slice(0, 5).text() !== '%PDF-') throw new Error('Invalid floor plan');
+                const save = document.createElement('a');
+                save.download = link.download;
+                save.href = URL.createObjectURL(pdf);
+                save.click();
+                setTimeout(() => URL.revokeObjectURL(save.href), 60000);
+                const remaining = file.querySelector('[data-remaining]');
+                const left = Number(remaining.textContent) - 1;
+                if (left > 0) {
+                    remaining.textContent = String(left);
+                } else {
+                    file.dataset.downloadState = 'exhausted';
+                    file.replaceChildren(file.querySelector('template').content);
+                }
+            } catch {
+                // A failed transfer might already have consumed one download.
+                // Ask for a fresh count without retrying the file automatically.
+                file.replaceChildren(file.querySelector('[data-transfer-error]').content);
+                file.querySelector('.nook-refresh').addEventListener('click', () => location.reload());
+            } finally {
+                file.removeAttribute('aria-busy');
+            }
+        });
+    }
+
     for (const shop of document.querySelectorAll('[data-nook]')) {
+        shop.querySelectorAll('[data-download-state="active"]').forEach(enhanceDownload);
         shop.querySelectorAll('[data-stepper]').forEach(enhanceQuantity);
         shop.querySelectorAll('[data-gallery]').forEach(enhanceGallery);
         shop.querySelectorAll('[data-finder]').forEach(enhanceFinder);
@@ -335,6 +378,25 @@
             });
         });
         shop.querySelectorAll('.nook-strip').forEach(enhanceCategories);
+        // File responses and previews leave the current page open. Reset Desiderio's
+        // POST guard after serialization only for these repeatable, read-only forms.
+        shop.querySelectorAll('[data-order-mail], .nook-documents form:has(.nook-download)').forEach(form => {
+            form.addEventListener('formdata', ({formData}) => {
+                if (form.hasAttribute('data-order-mail')) {
+                    const {shadcnPreset, themeCurrent} = document.body.dataset;
+                    if (shadcnPreset) formData.set('preset', shadcnPreset);
+                    if (themeCurrent) formData.set('scheme', themeCurrent);
+                }
+                if (form.dataset.dSubmitting !== 'true') return;
+                setTimeout(() => {
+                    delete form.dataset.dSubmitting;
+                    form.querySelectorAll('button[type="submit"][aria-disabled="true"]').forEach(button => {
+                        button.disabled = false;
+                        button.removeAttribute('aria-disabled');
+                    });
+                }, 0);
+            });
+        });
         enhanceRoomView(shop);
         enhanceBag(shop);
     }

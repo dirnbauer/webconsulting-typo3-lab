@@ -4,6 +4,12 @@ All notable changes to Webconsulting TYPO3 Lab are documented in this file.
 
 ## Unreleased
 
+### Styled extensions — 2026-12-22
+
+- Each of the 17 extensions has an overview with links to its examples.
+  The index and navigation also open examples directly. Blog, News and
+  Solr now have dedicated pages for browsing articles and searching the site.
+
 ### Skillflow 1.10.11 — 2026-12-20
 
 - On skill pages, checkboxes replace bullets and align with the first line

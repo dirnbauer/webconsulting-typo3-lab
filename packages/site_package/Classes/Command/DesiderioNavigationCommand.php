@@ -21,6 +21,7 @@ use Webconsulting\SitePackage\Translation\TranslationMemory;
 final class DesiderioNavigationCommand extends Command
 {
     private const EXTENSIONS = '/desiderio/extensions';
+    private const INTRO = 'Forms, lists and search results use the colours and typography of your Desiderio theme. Choose an extension for details or open an example directly.';
     private const TOPICS = ['blog', 'news', 'powermail', 'solr', 'addresses', 'events', 'glossary', 'jobs', 'login', 'members', 'downloads', 'scorm'];
     private const MOVES = [
         '/product' => '/desiderio',
@@ -117,6 +118,10 @@ final class DesiderioNavigationCommand extends Command
 
         // Between Themes and Website templates, keeping existing page positions.
         $placements['/desiderio/theme-editor'] = ['/desiderio', 448];
+        // Topics originally seeded directly under Styled extensions have no /features redirect.
+        foreach (['page-password' => 16, 'autotranslate' => 32, 'kuma-health' => 64, 'open-data' => 1472, 'shop' => 1664] as $topic => $sorting) {
+            $placements[self::EXTENSIONS . '/' . $topic] = [self::EXTENSIONS, $sorting];
+        }
 
         // Resolve only the live tree of this site. Never use installation-specific page IDs.
         $parents = [$root];
@@ -200,6 +205,20 @@ final class DesiderioNavigationCommand extends Command
                 }
                 ++$changes;
             }
+            // Fill the original menu's empty subheading, preserving editorial changes.
+            foreach ($languages as $language => $memory) {
+                $menu = [
+                    'pid' => $ids[self::EXTENSIONS], 'sys_language_uid' => $language, 'CType' => 'menu_subpages',
+                    'header' => $memory?->entry('Explore the extensions') ?? 'Explore the extensions',
+                    'subheader' => '', 'deleted' => 0, 't3ver_wsid' => 0,
+                ];
+                if ($db->count('*', 'tt_content', $menu)) {
+                    $output->writeln('Add the Styled extensions introduction for language ' . $language);
+                    if ($apply) {
+                        $db->update('tt_content', ['subheader' => $memory?->entry(self::INTRO) ?? self::INTRO, 'tstamp' => $now], $menu);
+                    }
+                }
+            }
             // Most links are t3://page references. These two demos also use literal routes.
             $links = 0;
             foreach ([
@@ -228,9 +247,15 @@ final class DesiderioNavigationCommand extends Command
                 $pattern = '#^/((?:de/|zh/|hu/)?)' . preg_quote(substr($old, 1), '#') . '((?:/.*)?)$#';
                 $rules[] = [$pattern, '/$1' . substr($new, 1) . '$2', 1, $old];
             }
-            // Jev has individual forms but no index. Exact paths take precedence over the
-            // subtree redirect. Cover its previous destination for cached 301s as well.
+            // Only the catalogue pager moved. Product, category, bag and checkout URLs stay the same.
+            $rules[] = [
+                '#^/((?:de/|zh/|hu/)?)desiderio/extensions/shop/(collection-[0-9]+)/?$#',
+                '/$1desiderio/extensions/shop/catalogue/$2/', 1, 'Nook catalogue pagination',
+            ];
+            // Exact paths take precedence over the subtree redirects. Old login links open the form.
             foreach (['', '/de', '/zh', '/hu'] as $prefix) {
+                $rules[] = [$prefix . '/features/login/', $prefix . self::EXTENSIONS . '/login/form/', 0, 'Login form'];
+                // Jev has no index. Cover its previous destination for cached 301s as well.
                 foreach (['/resources/desiderio-powermail-jev/', '/desiderio/forms/jev/'] as $path) {
                     $rules[] = [$prefix . $path, $prefix . '/desiderio/forms/', 0, $prefix . $path];
                 }

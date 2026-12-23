@@ -1,0 +1,93 @@
+key: shop
+parent: root
+slug: /desiderio/extensions/shop
+title: &name
+  en: 'An online shop with TYPO3 Commerce'
+  de: 'Ein Onlineshop mit TYPO3 Commerce'
+  zh: '用 TYPO3 Commerce 搭建网店'
+  hu: 'Webáruház a TYPO3 Commerce segítségével'
+nav_title:
+  en: 'Nook shop'
+  de: 'Nook-Shop'
+  zh: 'Nook 商店'
+  hu: 'Nook áruház'
+description: &intro
+  en: 'WS Commerce manages products, a shopping bag and checkout in TYPO3. Nook, a fictional furniture shop in Vienna, shows how the storefront fits into a Desiderio website.'
+  de: 'WS Commerce verwaltet Produkte, Warenkorb und Bestellablauf in TYPO3. Das fiktive Wiener Möbelgeschäft Nook zeigt, wie ein Shop in eine Desiderio-Website passt.'
+  zh: 'WS Commerce 在 TYPO3 中管理商品、购物袋和结账流程。虚构的维也纳家具店 Nook 展示了如何将店铺融入 Desiderio 网站。'
+  hu: 'A WS Commerce a TYPO3-ban kezeli a termékeket, a kosarat és a rendelési folyamatot. A képzeletbeli bécsi Nook bútorboltban megnézheti, hogyan illeszkedik az áruház egy Desiderio-webhelybe.'
+abstract: *intro
+example:
+  uid: 12300
+  path: catalogue
+  ctype: wscommerce_productlist
+  label: &demo
+    en: 'Furniture catalogue'
+    de: 'Möbelkatalog'
+    zh: '家具目录'
+    hu: 'Bútorkatalógus'
+blocks:
+  - id: intro
+    type: hero
+    eyebrow:
+      en: 'TYPO3 extensions'
+      de: 'TYPO3-Extensions'
+      zh: 'TYPO3 扩展'
+      hu: 'TYPO3-bővítmények'
+    header: *name
+    text: *intro
+  - id: details
+    type: cards
+    header:
+      en: 'From a room measurement to an order'
+      de: 'Vom Ausmessen bis zur Bestellung'
+      zh: '从测量房间到下单'
+      hu: 'A szoba felmérésétől a rendelésig'
+    items:
+      - icon: search
+        title:
+          en: 'Find a piece that fits'
+          de: 'Passende Möbel finden'
+          zh: '查找尺寸合适的家具'
+          hu: 'Méretre illő bútorok'
+        text:
+          en: '<p>Categories organise the catalogue. Customers can search by material or a problem they want to solve, then narrow the results by width and budget.</p>'
+          de: '<p>Kategorien gliedern den Katalog. Kunden suchen nach Material oder einem Problem und grenzen die Treffer nach Breite und Budget ein.</p>'
+          zh: '<p>目录按品类组织。顾客可以搜索材质或希望解决的问题，再按宽度和预算缩小范围。</p>'
+          hu: '<p>A katalógust kategóriák tagolják. A vásárlók anyagra vagy megoldandó problémára kereshetnek, majd szélesség és ár szerint szűrhetnek.</p>'
+      - icon: layout-grid
+        title:
+          en: 'Compare product details'
+          de: 'Produktdetails vergleichen'
+          zh: '比较商品详情'
+          hu: 'Termékek összehasonlítása'
+        text:
+          en: '<p>Product records bring dimensions, finishes, photos and reviews together. A room photo shows scale while a close-up shows the surface.</p>'
+          de: '<p>Produktdatensätze bündeln Maße, Ausführungen, Fotos und Bewertungen. Ein Wohnbild zeigt die Größenverhältnisse, eine Nahaufnahme die Oberfläche.</p>'
+          zh: '<p>商品记录汇集尺寸、表面处理、照片和评价。家居场景图展示比例，特写图展示表面细节。</p>'
+          hu: '<p>A termékadatlapokon együtt láthatók a méretek, felületek, képek és értékelések. A szobafotó az arányokat, a közeli kép a felületet mutatja.</p>'
+      - icon: badge-check
+        title:
+          en: 'Review the order'
+          de: 'Bestellung prüfen'
+          zh: '核对订单'
+          hu: 'A rendelés ellenőrzése'
+        text:
+          en: '<p>The shopping bag lists the quantities and prices. At checkout the shop recalculates the total and records the order. The sample invoice is available in the bag.</p>'
+          de: '<p>Im Warenkorb stehen Mengen und Preise. An der Kasse berechnet der Shop die Summe neu und speichert die Bestellung. Die Musterrechnung liegt im Warenkorb bereit.</p>'
+          zh: '<p>购物袋列出数量和价格。结账时商店会重新计算总额并保存订单。示例发票可以在购物袋中查看。</p>'
+          hu: '<p>A kosárban láthatók a mennyiségek és az árak. A pénztár újraszámolja a végösszeget és rögzíti a rendelést. A mintaszámla a kosárban érhető el.</p>'
+  - id: try
+    type: highlight
+    header:
+      en: 'Furnish a narrow hallway'
+      de: 'Einen schmalen Flur einrichten'
+      zh: '布置狭窄的玄关'
+      hu: 'Egy keskeny előszoba berendezése'
+    html:
+      en: '<p>Set a maximum width of 80 cm and compare two pieces. Add one to the bag and try checkout with the sample customer. The demo saves a test order without taking payment or shipping goods.</p>'
+      de: '<p>Stellen Sie 80 cm als maximale Breite ein und vergleichen Sie zwei Möbelstücke. Legen Sie eines in den Warenkorb und bestellen Sie mit den Beispieldaten. Die Demo speichert eine Testbestellung ohne Zahlung oder Versand.</p>'
+      zh: '<p>将最大宽度设为 80 厘米，比较两件家具。将其中一件加入购物袋，使用示例顾客信息体验结账。演示会保存测试订单，不会收款或发货。</p>'
+      hu: '<p>Adjon meg 80 cm-es maximális szélességet, és hasonlítson össze két bútort. Tegye az egyiket a kosárba, majd próbálja ki a pénztárat a mintavásárló adataival. A rendszer fizetés és kiszállítás nélkül menti a próbarendelést.</p>'
+    link: 't3://page?uid=12300'
+    link_text: *demo

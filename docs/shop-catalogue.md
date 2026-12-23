@@ -48,6 +48,24 @@ Check the alt text against the finished image, especially when substituting a di
 view. Run `ddev exec vendor/bin/typo3 sitepackage:seed-shop --dry-run --require-images`
 to check for the 600 expected files without changing the shop.
 
+## Product types
+
+Use **Product types** above the [collection](https://webconsulting-typo3-lab.ddev.site/desiderio/extensions/shop/catalogue/#collection) to open the seven examples. The catalogue has 200 public entries and nine additional simple products sold through a parent. The pieces inherit their parent's photos. The 203 simple items use their own price, stock and estimated weight in kilograms.
+
+| Type | Example | Try this |
+| --- | --- | --- |
+| Simple | Dimple jewellery drawer · NK-119 | Choose a lining or add a fictional engraving. Plain pieces such as the Cove chair support quick add. |
+| Configurable | Noon blackout panels · NK-117 | Select a width and drop. The bag contains one of NK-201 to NK-204. |
+| Grouped | Duet nesting tables · NK-046 | Accept the suggested quantities, or set one to zero. The two tables can be edited and removed independently. |
+| Fixed bundle | Snug cushion pair · NK-187 | Use the dropdown and radio group. Two striped cushions add €6 and 5% to the €95 base price. |
+| Dynamic bundle | Relay coffee station · NK-140 | Keep the required base checked and select several optional accessories. Each selection contributes its own price and quantity. |
+| Virtual | Breakwater consultation · NK-093 | Enter a sample date and choose discussion topics. There is no physical delivery or booked appointment. |
+| Downloadable | Fjord floor plan · NK-176 | Place a guest order and simulate payment to unlock the two-page 1:20 PDF. |
+
+The [seeder](../packages/site_package/Classes/Command/SeedShopCommand.php) creates native WS Commerce attributes, child links, bundle options, selections, custom options and localized labels. Run TYPO3 extension setup first to add the order item snapshot column. The seed copies the [Fjord plan](../packages/site_package/Resources/Private/Data/Shop/nook-fjord-1-20.pdf) to private TYPO3 storage under `var/nook-downloads/`. Run the seed again after restoring a database or replacing that directory. The private file stays outside the web root.
+
+The order view issues a personal link only after simulated payment. WS Commerce serves the file and counts each download. The seeded limit is five downloads in seven days. A withdrawal or refund revokes the link. The demo creates the purchase row directly to avoid dispatching real fulfilment email. Use only fictional text for custom options. Public database snapshots exclude carts, order lines and purchases.
+
 ## From Reddit discussions to products
 
 The discussions below informed the design briefs. Each row groups concepts that explore

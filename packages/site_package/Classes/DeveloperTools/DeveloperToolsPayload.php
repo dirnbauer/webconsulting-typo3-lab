@@ -146,11 +146,15 @@ final class DeveloperToolsPayload
 
     public static function featureSlug(string $topic): string
     {
-        $section = match ($topic) {
-            'addresses', 'downloads', 'events', 'glossary', 'jobs', 'members', 'scorm' => '/desiderio/extensions',
-            default => '/features',
+        return match ($topic) {
+            // These three overviews are already maintained by the styleguide.
+            'blog' => '/desiderio/extensions/blog/posts',
+            'news' => '/desiderio/extensions/news/list',
+            'solr' => '/desiderio/extensions/solr/search',
+            'addresses', 'downloads', 'events', 'glossary', 'jobs', 'members', 'scorm',
+            'autotranslate', 'kuma-health', 'login', 'open-data', 'page-password', 'shop' => '/desiderio/extensions/' . $topic,
+            default => '/features/' . $topic,
         };
-        return $section . '/' . $topic;
     }
 
     public static function architecture(): self
@@ -721,6 +725,9 @@ final class DeveloperToolsPayload
     private function translatable(array $page): array
     {
         $values = [$page['title'], $page['nav_title'] ?? $page['title'], $page['description'] ?? '', $page['abstract'] ?? ''];
+        if (isset($page['example']['label'])) {
+            $values[] = $page['example']['label'];
+        }
         foreach ($page['blocks'] ?? [] as $block) {
             foreach (['eyebrow', 'header', 'text', 'html', 'link_text', 'link2_text', 'privacy'] as $field) {
                 if (isset($block[$field])) {

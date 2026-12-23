@@ -5,7 +5,7 @@ declare(strict_types=1);
 namespace Webconsulting\SitePackage\Features\Shop;
 
 /**
- * @phpstan-type Product array{sku: string, slug: string, name: string, category: string, price: int|float, description: string, problem: string, dimensions: string, material: string, color: string, imageAlt: list<string>}
+ * @phpstan-type Product array{sku: string, slug: string, name: string, category: string, price: int|float, weightKg: int|float, description: string, problem: string, dimensions: string, material: string, color: string, imageAlt: list<string>}
  */
 final class NookCatalogue
 {
@@ -22,6 +22,18 @@ final class NookCatalogue
         'Workspace' => ['Seating', 'Lighting'],
         'Accessories' => ['Entryway', 'Workspace'],
     ];
+
+    public static function type(string $sku): string
+    {
+        return match ($sku) {
+            'NK-046' => 'grouped',
+            'NK-093' => 'virtual',
+            'NK-117' => 'configurable',
+            'NK-140', 'NK-187' => 'bundle',
+            'NK-176' => 'downloadable',
+            default => 'simple',
+        };
+    }
 
     /** @return array<string, Product> keyed by SKU, alternating categories on the shop page */
     public static function read(): array
@@ -46,6 +58,13 @@ final class NookCatalogue
                 || !in_array($product['category'], Nook::CATEGORIES, true)
                 || !(is_int($product['price'] ?? null) || is_float($product['price'] ?? null)) || $product['price'] <= 0) {
                 throw new \UnexpectedValueException(sprintf('Check SKU, slug, category and price for %s.', $sku));
+            }
+            // Only simple items ship. A group, variant family or bundle is
+            // weighed through its selected pieces, never a second time here.
+            $weight = $product['weightKg'] ?? null;
+            if ((!is_int($weight) && !is_float($weight)) || !is_finite($weight)
+                || (self::type($sku) === 'simple' ? $weight <= 0 : $weight != 0)) {
+                throw new \UnexpectedValueException('Check shipping weight in kg for ' . $sku);
             }
             foreach ([0, 1, 2] as $i) {
                 if (!is_string($product['imageAlt'][$i] ?? null) || trim($product['imageAlt'][$i]) === '') {

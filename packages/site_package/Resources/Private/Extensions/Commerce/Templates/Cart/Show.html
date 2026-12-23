@@ -1,39 +1,60 @@
 <html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers"
+      xmlns:site="http://typo3.org/ns/Webconsulting/SitePackage/ViewHelpers"
       xmlns:d="http://typo3.org/ns/Webconsulting/Desiderio/Components/ComponentCollection"
       xmlns:shop="http://typo3.org/ns/Webconsulting/SitePackage/Components/ShopCollection"
       xmlns:commerce="http://typo3.org/ns/WapplerSystems/Commerce/ViewHelpers"
       data-namespace-typo3-fluid="true">
 <f:layout name="Default" />
 <f:section name="Main">
-    <d:atom.typography tag="h1" variant="h1" class="nook-title"><f:translate key="site_package.nook:yourBag" /></d:atom.typography>
-    <f:for each="{cart.notices}" as="notice">
-        <p role="status" class="nook-alert">
-            <f:translate key="cart.notice.{notice.key}" extensionName="WsCommerce" arguments="{notice.arguments}" />
-        </p>
-    </f:for>
-    <f:if condition="{cart.lines}">
-        <f:then>
-            <form method="post" action="{f:uri.page()}" id="nook-remove-line" hidden="hidden">
-                <input type="hidden" name="tx_wscommerce_cart[action]" value="remove" />
-            </form>
-            <div class="nook-order">
-                <form method="post" action="{f:uri.page()}">
-                    <input type="hidden" name="tx_wscommerce_cart[action]" value="update" />
-                    <f:render partial="Bag/Lines" arguments="{lines:cart.lines, settings:settings, currency:currency, editing:1}" />
+    <f:variable name="service" value="{site:nookService()}" />
+    <div class="nook-account">
+        <div class="nook-account-head">
+            <f:if condition="{service.orders} && !{cart.lines}">
+                <f:then>
+                    <div>
+                        <d:atom.typography tag="h1" variant="h2"><f:translate key="site_package.nook:orders.title" /></d:atom.typography>
+                        <p class="nook-empty nook-empty-inline"><shop:mark name="bag" /> <f:translate key="site_package.nook:empty" /></p>
+                    </div>
+                </f:then>
+                <f:else><d:atom.typography tag="h1" variant="h2"><f:translate key="site_package.nook:yourBag" /></d:atom.typography></f:else>
+            </f:if>
+            <f:if condition="{cart.lines} || {service.orders}">
+                <d:atom.button href="{f:uri.page(pageUid:nav.shopPid, section:'collection')}" variant="outline" size="lg">
+                    <d:atom.icon name="arrow-left" size="sm" /> <f:translate key="site_package.nook:orders.continue" />
+                </d:atom.button>
+            </f:if>
+        </div>
+        <f:for each="{cart.notices}" as="notice">
+            <p role="status" class="nook-alert">
+                <f:translate key="cart.notice.{notice.key}" extensionName="WsCommerce" arguments="{notice.arguments}" />
+            </p>
+        </f:for>
+        <f:if condition="{cart.lines}">
+            <f:then>
+                <form method="post" action="{f:uri.page()}" id="nook-remove-line" hidden="hidden">
+                    <input type="hidden" name="tx_wscommerce_cart[action]" value="remove" />
                 </form>
-                <aside class="nook-totals">
-                    <h2><f:translate key="site_package.nook:summary" /></h2>
-                    <div class="nook-row"><span><f:translate key="site_package.nook:subtotal" /> ({cart.itemCount})</span><strong><commerce:price amount="{cart.subtotal}" currency="{currency}" /></strong></div>
-                    <p><f:translate key="site_package.nook:pickup" /></p>
-                    <p class="nook-apply" role="status"><f:translate key="site_package.nook:updateFirst" /></p>
-                    <d:atom.button href="{f:uri.page(pageUid:nav.checkoutPid)}" class="nook-btn" size="lg">
-                        <f:translate key="site_package.nook:checkout" /> <d:atom.icon name="arrow-right" />
-                    </d:atom.button>
-                </aside>
-            </div>
-        </f:then>
-    </f:if>
-    <f:render partial="Service/Desk" arguments="{nav:nav}" />
-    <f:if condition="!{cart.lines}"><shop:empty shopPid="{nav.shopPid}" /></f:if>
+                <div class="nook-order">
+                    <form method="post" action="{f:uri.page()}">
+                        <input type="hidden" name="tx_wscommerce_cart[action]" value="update" />
+                        <f:render partial="Bag/Lines" arguments="{lines:cart.lines, settings:settings, currency:currency, editing:1}" />
+                    </form>
+                    <d:molecule.card tag="aside" class="nook-totals">
+                        <h2><f:translate key="site_package.nook:summary" /></h2>
+                        <div class="nook-row"><span><f:translate key="site_package.nook:subtotal" /> ({cart.itemCount})</span><strong><commerce:price amount="{cart.subtotal}" currency="{currency}" /></strong></div>
+                        <f:variable name="physical" value="{false}" />
+                        <f:for each="{cart.lines}" as="line"><f:if condition="{line.shippable}"><f:variable name="physical" value="{true}" /></f:if></f:for>
+                        <p><f:if condition="{physical}"><f:then><f:translate key="site_package.nook:pickup" /></f:then><f:else><f:translate key="site_package.nook:digital.noShipping" /></f:else></f:if></p>
+                        <p class="nook-apply" role="status"><f:translate key="site_package.nook:updateFirst" /></p>
+                        <d:atom.button href="{f:uri.page(pageUid:nav.checkoutPid)}" class="nook-btn" size="lg">
+                            <f:translate key="site_package.nook:checkout" /> <d:atom.icon name="arrow-right" />
+                        </d:atom.button>
+                    </d:molecule.card>
+                </div>
+            </f:then>
+        </f:if>
+        <f:if condition="!{cart.lines} && !{service.orders}"><shop:empty shopPid="{nav.shopPid}" /></f:if>
+        <f:render partial="Service/Desk" arguments="{nav:nav, service:service, hasBag:cart.lines}" />
+    </div>
 </f:section>
 </html>

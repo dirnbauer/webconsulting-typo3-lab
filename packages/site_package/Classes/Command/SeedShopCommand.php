@@ -18,9 +18,11 @@ use TYPO3\CMS\Core\Database\ConnectionPool;
 use TYPO3\CMS\Core\Site\SiteFinder;
 use TYPO3\CMS\Core\Utility\GeneralUtility;
 use WapplerSystems\Commerce\Product\ProductRowRepository;
+use WapplerSystems\Commerce\Product\Visibility;
 use Webconsulting\SitePackage\Features\Shop\Nook;
 use Webconsulting\SitePackage\Features\Shop\NookCatalogue;
 use Webconsulting\SitePackage\Features\Shop\NookTranslations;
+use Webconsulting\SitePackage\Features\Shop\ShopDownloadFile;
 use Webconsulting\SitePackage\Features\Shop\ShopProducts;
 use Webconsulting\SitePackage\Features\Shop\ShopRecords;
 use Webconsulting\SitePackage\Features\Shop\ShopReviews;
@@ -65,18 +67,21 @@ final class SeedShopCommand extends Command
         $pages = $this->pages();
         $products = NookCatalogue::read();
         $reviews = ShopReviews::read(array_keys($products));
-        $translations = [];
+        ShopDownloadFile::check();
+        $translations = $locales = [];
         foreach ($this->sites->getSiteByIdentifier('desiderio')->getLanguages() as $language) {
             if ($language->getLanguageId() !== 0) {
-                $translations[$language->getLanguageId()] = NookTranslations::catalogue(
-                    $language->getLocale()->getLanguageCode(), $products, $reviews,
-                );
+                $locale = $language->getLocale()->getLanguageCode();
+                $locales[$language->getLanguageId()] = $locale;
+                $translations[$language->getLanguageId()] = NookTranslations::catalogue($locale, $products, $reviews);
             }
         }
         $images = $this->products->images($products);
         $files = array_sum(array_map(count(...), $images));
         $existing = $this->pool->getConnectionForTable(ProductRowRepository::TABLE)->count(
-            '*', ProductRowRepository::TABLE, ['pid' => Nook::RECORDS, 'sys_language_uid' => 0, 'deleted' => 0],
+            '*', ProductRowRepository::TABLE, [
+                'pid' => Nook::RECORDS, 'sys_language_uid' => 0, 'deleted' => 0, 'visibility' => Visibility::CATALOG_AND_SEARCH,
+            ],
         );
         $io->writeln(sprintf('%d products in the catalogue, %d in the shop folder. %d of %d images available.', count($products), $existing, $files, 3 * count($products)));
         if ($files < 3 * count($products)) {
@@ -113,7 +118,7 @@ final class SeedShopCommand extends Command
             $this->content($pid, $plugin);
         }
         $this->checkout();
-        $changed = $this->products->seed($products, $categories, $images, $reviews, $translations);
+        $changed = $this->products->seed($products, $categories, $images, $reviews, $translations, $locales);
         if ($changed + $this->records->writes > 0) {
             // An image replaced in fileadmin can change a whole listing
             // without a change to the page or the product's file reference.
@@ -122,7 +127,7 @@ final class SeedShopCommand extends Command
             $ids = [...array_keys($pages), $pages[Nook::SHOP]['pid']];
             $this->caches->flushCachesInGroupByTags('pages', array_map(static fn(int $id): string => 'pageId_' . $id, $ids));
         }
-        $io->success(sprintf('Nook at %s/ — %d record writes, %d products with changed attributes or image data.', Nook::PATH, $this->records->writes, $changed));
+        $io->success(sprintf('Nook at %s/catalogue/ — %d record writes, %d products with changed attributes or image data.', Nook::PATH, $this->records->writes, $changed));
 
         return Command::SUCCESS;
     }
@@ -133,7 +138,7 @@ final class SeedShopCommand extends Command
     private function pages(): array
     {
         $pid = $this->sites->getSiteByIdentifier('desiderio')->getRootPageId();
-        foreach (['/desiderio', '/desiderio/extensions'] as $path) {
+        foreach (['/desiderio', '/desiderio/extensions', Nook::PATH] as $path) {
             $parent = $this->records->find('pages', ['slug' => $path, 'pid' => $pid, 'sys_language_uid' => 0, 'deleted' => 0]);
             if ($parent === null) {
                 throw new \RuntimeException('Expected Desiderio page missing at ' . $path);
@@ -141,7 +146,7 @@ final class SeedShopCommand extends Command
             $pid = (int)$parent['uid'];
         }
         $definitions = [
-            Nook::SHOP => ['', 'Nook — furniture for real rooms', 'Nook shop'],
+            Nook::SHOP => ['/catalogue', 'Nook — furniture for real rooms', 'Furniture catalogue'],
             Nook::PRODUCT => ['/product', 'Product details', 'Product'],
             Nook::CART => ['/cart', 'Your shopping bag', 'Shopping bag'],
             Nook::CHECKOUT => ['/checkout', 'Demo checkout', 'Checkout'],

@@ -25,8 +25,8 @@ use Webconsulting\Desiderio\Seeding\DataHandlerRecordWriter;
 final class SeedKumaHealthCommand extends Command
 {
     private const int PAGE = 12340;
-    private const string PARENT = '/desiderio/extensions';
-    private const string SLUG = self::PARENT . '/kuma-health';
+    private const string PARENT = '/desiderio/extensions/kuma-health';
+    private const string SLUG = self::PARENT . '/incident';
     private const string MARKER = 'sitepackage:kuma-health';
 
     public function __construct(
@@ -53,7 +53,7 @@ final class SeedKumaHealthCommand extends Command
 
         $site = $this->sites->getSiteByIdentifier('desiderio');
         $parent = $site->getRootPageId();
-        foreach (['/desiderio', self::PARENT] as $slug) {
+        foreach (['/desiderio', '/desiderio/extensions', self::PARENT] as $slug) {
             $parent = $this->records->find('pages', ['pid' => $parent, 'slug' => $slug, 'sys_language_uid' => 0, 'hidden' => 0])
                 ?? throw new \RuntimeException('Missing Desiderio parent at ' . $slug);
         }
@@ -127,7 +127,8 @@ final class SeedKumaHealthCommand extends Command
         $page = [
             'pid' => $parent, 'slug' => self::SLUG, 'rowDescription' => self::MARKER,
             'doktype' => 1, 'nav_hide' => 0, 'tx_desiderio_h1_sronly' => 1,
-            'title' => $copy['intro']['header'], 'description' => $copy['description'], 'abstract' => $copy['intro']['subheadline'],
+            'title' => $copy['intro']['header'], 'nav_title' => $copy['incident'],
+            'description' => $copy['description'], 'abstract' => $copy['intro']['subheadline'],
         ];
         $handler = GeneralUtility::makeInstance(DataHandler::class);
         if ($language === 0) {

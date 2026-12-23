@@ -1,0 +1,95 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers"
+      xmlns:d="http://typo3.org/ns/Webconsulting/Desiderio/Components/ComponentCollection"
+      xmlns:shop="http://typo3.org/ns/Webconsulting/SitePackage/Components/ShopCollection"
+      xmlns:commerce="http://typo3.org/ns/WapplerSystems/Commerce/ViewHelpers"
+      data-namespace-typo3-fluid="true">
+<f:comment>Both WS Commerce form groups use UID values. Only many-valued options receive a trailing pair of brackets.</f:comment>
+<f:variable name="id" value="nook-{field}-{option.uid}" />
+<f:variable name="name" value="tx_wscommerce_cart[{field}][{option.uid}]" />
+<f:variable name="type" value="{option.input_type}" />
+<f:variable name="attrs" value="{aria-label:option.title}" />
+<f:if condition="{type} == 'multi' || {type} == 'multiple' || {type} == 'checkbox'">
+    <f:variable name="name" value="{name}[]" />
+    <f:variable name="attrs" value="{aria-label:option.title, multiple:'multiple', size:4, aria-describedby:'{id}-hint'}" />
+</f:if>
+<div data-option-group="{field}" data-control="{type}" data-required="{f:if(condition:option.is_required, then:1, else:0)}">
+    <d:molecule.fieldSet class="nook-field">
+        <d:molecule.fieldLegend mandatory="{option.is_required}">{option.title}</d:molecule.fieldLegend>
+        <f:if condition="{type} == 'select' || {type} == 'dropdown' || {type} == 'multi' || {type} == 'multiple'">
+            <f:then>
+                <d:atom.select name="{name}" id="{id}" required="{option.is_required}" attributes="{attrs}">
+                    <f:if condition="!{attrs.multiple}">
+                        <option value=""><f:if condition="{option.is_required}"><f:then><f:translate key="site_package.product_types:choose" /></f:then><f:else><f:translate key="site_package.product_types:none" /></f:else></f:if></option>
+                    </f:if>
+                    <f:for each="{rows}" as="row">
+                        <option value="{row.uid}" data-extra="{row.price}" data-price-type="{row.price_type}" data-qty="{row.defaultQty}"
+                                {f:if(condition: '{bundle} && !{row.inStock}', then:'disabled')}
+                                {f:if(condition: '{row.isDefault} && {row.inStock}', then:'selected')}>
+                            <f:if condition="{row.defaultQty} > 1 && !{row.canChangeQty}">{row.defaultQty} × </f:if>{row.title}
+                            <shop:adjustment row="{row}" currency="{currency}" bundle="{bundle}" />
+                            <f:if condition="{bundle} && !{row.inStock}"> · <f:translate key="site_package.nook:unavailable" /></f:if>
+                        </option>
+                    </f:for>
+                </d:atom.select>
+                <f:if condition="{attrs.multiple}">
+                    <p class="nook-option-note" id="{id}-hint"><f:translate key="site_package.product_types:multiHint" /></p>
+                </f:if>
+            </f:then>
+            <f:else>
+                <f:if condition="{type} == 'radio' && !{option.is_required}">
+                    <d:molecule.optionLabel variant="card" for="{id}-none" class="nook-choice">
+                        <d:molecule.radioControl>
+                            <input type="radio" class="{controls.radio -> f:format.trim()}" name="{name}" id="{id}-none" value="" />
+                            <span class="{controls.dot -> f:format.trim()}" aria-hidden="true"></span>
+                        </d:molecule.radioControl>
+                        <span><f:translate key="site_package.product_types:none" /></span>
+                    </d:molecule.optionLabel>
+                </f:if>
+                <f:for each="{rows}" as="row">
+                    <d:molecule.optionLabel variant="card" for="{id}-{row.uid}" class="nook-choice">
+                        <f:if condition="{type} == 'radio'">
+                            <f:then>
+                                <d:molecule.radioControl>
+                                    <input type="radio" class="{controls.radio -> f:format.trim()}" id="{id}-{row.uid}" name="{name}" value="{row.uid}"
+                                           data-extra="{row.price}" data-price-type="{row.price_type}" data-qty="{row.defaultQty}"
+                                           {f:if(condition: option.is_required, then:'required')}
+                                           {f:if(condition: '{row.isDefault} && {row.inStock}', then:'checked')}
+                                           {f:if(condition: '{bundle} && !{row.inStock}', then:'disabled')} />
+                                    <span class="{controls.dot -> f:format.trim()}" aria-hidden="true"></span>
+                                </d:molecule.radioControl>
+                            </f:then>
+                            <f:else>
+                                <d:molecule.checkboxControl>
+                                    <input type="checkbox" class="{controls.checkbox -> f:format.trim()}" id="{id}-{row.uid}" name="{name}" value="{row.uid}"
+                                           data-extra="{row.price}" data-price-type="{row.price_type}" data-qty="{row.defaultQty}"
+                                           {f:if(condition: '{row.isDefault} && {row.inStock}', then:'checked')}
+                                           {f:if(condition: '{bundle} && !{row.inStock}', then:'disabled')} />
+                                    <d:atom.icon name="check" size="sm" class="{controls.check -> f:format.trim()}" />
+                                </d:molecule.checkboxControl>
+                            </f:else>
+                        </f:if>
+                        <span><f:if condition="{row.defaultQty} > 1 && !{row.canChangeQty}">{row.defaultQty} × </f:if>{row.title}</span>
+                        <small>
+                            <f:if condition="{bundle} && !{row.inStock}">
+                                <f:then><f:translate key="site_package.nook:unavailable" /></f:then>
+                                <f:else><shop:adjustment row="{row}" currency="{currency}" bundle="{bundle}" /></f:else>
+                            </f:if>
+                        </small>
+                    </d:molecule.optionLabel>
+                </f:for>
+            </f:else>
+        </f:if>
+        <f:if condition="{bundle}">
+            <f:for each="{rows}" as="row">
+                <f:if condition="{row.canChangeQty} && {row.inStock}">
+                    <div class="nook-part" data-bundle-qty="{row.uid}">
+                        <span>{row.title}</span>
+                        <shop:quantity name="tx_wscommerce_cart[bundleQty][{row.uid}]" label="{row.title}"
+                                       value="{row.defaultQty}" min="1" max="999" />
+                    </div>
+                </f:if>
+            </f:for>
+        </f:if>
+    </d:molecule.fieldSet>
+</div>
+</html>

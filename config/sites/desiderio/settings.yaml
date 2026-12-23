@@ -43,7 +43,7 @@ commerce.withdrawal.enabled: false
 commerce.invoice.enabled: false
 commerce.invoice.send: 'none'
 commerce.invoice.attachToConfirmation: false
-commerce.invoice.creditorName: 'Nook Demo'
+commerce.invoice.creditorName: 'Nook Demo GmbH'
 commerce.invoice.creditorCountry: AT
 commerce.invoice.creditorStreet: 'Musterweg'
 commerce.invoice.creditorBuildingNumber: '1'
@@ -51,6 +51,16 @@ commerce.invoice.creditorZip: '1010'
 commerce.invoice.creditorCity: 'Wien'
 commerce.invoice.contactEmail: 'studio@nook.invalid'
 commerce.invoice.paymentTermDays: 0
+# Fictional company and deliberately invalid payment identifiers for the demo PDFs.
+commerce.invoice.vatId: 'ATU00000000'
+commerce.invoice.footer: |-
+  FN DEMO-000 · Sitz Wien
+  Mustergericht Wien
+  Geschäftsführung: Kim Beispiel
+commerce.bankDetails: |-
+  Nook Musterbank
+  BIC DEMOAT00
+commerce.invoice.iban: 'AT00 0000 0000 0000 0000'
 commerce.numbers.invoice.separate: true
 commerce.itemsPerPage: 20
 commerce.alerts.stock: false

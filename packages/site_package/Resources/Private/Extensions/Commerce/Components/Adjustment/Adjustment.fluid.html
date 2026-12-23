@@ -1,0 +1,15 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers"
+      xmlns:commerce="http://typo3.org/ns/WapplerSystems/Commerce/ViewHelpers"
+      data-namespace-typo3-fluid="true">
+<f:argument name="row" type="array" />
+<f:argument name="currency" type="string" />
+<f:argument name="bundle" type="bool" optional="{true}" default="{false}" />
+<f:comment>Plain text, also valid inside a native option. Fixed bundle adjustments are already monetary.</f:comment>
+<f:if condition="{bundle} && !{row.surcharge}">
+    <f:then><commerce:price amount="{row.price}" currency="{currency}" /></f:then>
+    <f:else if="{row.price} > 0 || {row.price} < 0">
+        <f:if condition="{row.price} > 0">+</f:if><f:if condition="{row.price_type} == 'percent'"><f:then><commerce:number value="{row.price}" />%</f:then><f:else><commerce:price amount="{row.price}" currency="{currency}" /></f:else></f:if>
+    </f:else>
+    <f:else if="{bundle}"><f:translate key="site_package.product_types:included" /></f:else>
+</f:if>
+</html>

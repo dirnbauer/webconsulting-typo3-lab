@@ -23,10 +23,18 @@ tt_content.desiderio_headerpage {
 }
 [END]
 
-# The login page has a section header and a form, without a film.
-[traverse(page, "slug") == "/desiderio/extensions/login"]
-tt_content.desiderio_headersection.templateRootPaths.99 = EXT:site_package/Resources/Private/Desiderio/ExtensionHero/
-tt_content.desiderio_headersection.dataProcessing.100 < tt_content.desiderio_headerpage.dataProcessing.100
+# The extension index already receives two levels from Desiderio's menu processor.
+[traverse(page, "slug") == "/desiderio/extensions"]
+tt_content.menu_subpages.templateRootPaths.300 = EXT:site_package/Resources/Private/Desiderio/ExtensionIndex/
+[END]
+
+# The example starts with browsable results. The header's normal search keeps its own defaults.
+[traverse(page, "slug") == "/desiderio/extensions/solr/search"]
+plugin.tx_solr.search {
+  initializeWithEmptyQuery = 1
+  showResultsOfInitialEmptyQuery = 1
+  query.allowEmptyQuery = 1
+}
 [END]
 
 # Use Skillflow's own template, search behaviour and catalogue configuration.

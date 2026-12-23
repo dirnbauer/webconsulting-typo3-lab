@@ -1,13 +1,15 @@
 <html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers"
+      xmlns:d="http://typo3.org/ns/Webconsulting/Desiderio/Components/ComponentCollection"
       xmlns:shop="http://typo3.org/ns/Webconsulting/SitePackage/Components/ShopCollection"
-      xmlns:commerce="http://typo3.org/ns/WapplerSystems/Commerce/ViewHelpers"
       data-namespace-typo3-fluid="true">
 <f:argument name="product" type="object" />
 <f:argument name="detailUrl" type="string" />
 <f:argument name="cartPid" type="integer" />
 <f:argument name="currency" type="string" />
 <f:argument name="alternate" type="mixed" optional="{true}" />
-<article class="nook-card" data-sku="{product.sku}">
+<f:argument name="kind" type="string" />
+<f:argument name="quick" type="bool" />
+<d:molecule.card tag="article" class="nook-card" attributes="{data-sku:product.sku, data-product-type:product.type}">
     <a class="nook-card-link" href="{detailUrl}">
         <div class="nook-media">
             <f:if condition="{product.image}">
@@ -19,19 +21,28 @@
                 </f:then>
                 <f:else><span class="nook-no-photo" aria-hidden="true">{product.sku}</span></f:else>
             </f:if>
+            <f:if condition="{kind} != 'simple'">
+                <d:atom.badge variant="secondary" class="nook-type-badge"><f:translate key="site_package.product_types:kind.{kind}" /></d:atom.badge>
+            </f:if>
         </div>
         <div class="nook-info">
             <h3>{product.title}</h3>
             <div class="nook-card-meta">
-                <span class="nook-price"><commerce:price amount="{product.price.price}" currency="{currency}" /></span>
+                <span class="nook-price"><shop:price product="{product}" currency="{currency}" /></span>
                 <f:if condition="{product.ratingCount}">
                     <shop:rating score="{product.ratingAverage}" count="{product.ratingCount}" compact="{true}" />
                 </f:if>
             </div>
         </div>
     </a>
-    <f:if condition="{product.price} && ({product.inStock} || !{product.tracksStock}) && {product.type} == 'simple'">
-        <shop:buy product="{product}" cartPid="{cartPid}" />
+    <f:if condition="{quick}">
+        <f:then><shop:buy product="{product}" cartPid="{cartPid}" /></f:then>
+        <f:else>
+            <d:atom.button href="{detailUrl}#nook-options" class="nook-configure" variant="outline" size="icon-lg">
+                <shop:mark name="open" />
+                <span class="sr-only"><f:translate key="site_package.product_types:details" /> · {product.title}</span>
+            </d:atom.button>
+        </f:else>
     </f:if>
-</article>
+</d:molecule.card>
 </html>

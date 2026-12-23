@@ -15,6 +15,7 @@ use WapplerSystems\Commerce\Attribute\AttributeDefinitionRepository;
 use WapplerSystems\Commerce\Attribute\AttributeSetRepository;
 use WapplerSystems\Commerce\Product\ProductRowRepository;
 use WapplerSystems\Commerce\Product\ProductValueService;
+use WapplerSystems\Commerce\Product\Visibility;
 
 /**
  * @phpstan-import-type Product from NookCatalogue
@@ -31,6 +32,9 @@ final readonly class ShopProducts
         private ProductValueService $values,
         private ShopRecords $records,
         private ShopReviews $reviews,
+        private ShopOptions $options,
+        private AttributeDefinitionRepository $definitions,
+        private AttributeSetRepository $sets,
     ) {}
 
     /**
@@ -81,27 +85,36 @@ final readonly class ShopProducts
      * @param array<string, array<int, string>> $images
      * @param array<string, list<Review>> $reviews
      * @param array<int, array<string, Copy>> $translations
+     * @param array<int, string> $locales
      * @return int number of products with changed values or reindexed files
      */
-    public function seed(array $products, array $categories, array $images, array $reviews, array $translations): int
+    public function seed(array $products, array $categories, array $images, array $reviews, array $translations, array $locales): int
     {
-        $set = $this->attributeSet();
+        [$axes, $sizes] = $this->options->axes($locales);
+        $set = $this->attributeSet('Nook furniture');
+        $panels = $this->attributeSet('Nook curtains', $axes);
+        $this->definitions->reset();
+        $this->sets->reset();
         $previous = 0;
-        $uids = [];
+        $uids = $localized = [];
         $changed = 0;
         foreach ($products as $sku => $product) {
             $fields = [
-                'product_type' => 'simple',
+                'product_type' => NookCatalogue::type($sku),
                 'sites' => 'desiderio',
                 'slug' => $product['slug'],
-                'attribute_set' => $set,
+                'attribute_set' => $sku === 'NK-117' ? $panels : $set,
                 'categories' => (string)$categories[$product['category']],
                 'price' => number_format($product['price'], 4, '.', ''),
+                'weight' => number_format($product['weightKg'], 4, '.', ''),
                 'stock' => 100,
                 'hidden' => 0,
             ];
+            if ($fields['product_type'] === 'bundle') {
+                $fields['price_type'] = $sku === 'NK-187' ? 'fixed' : 'dynamic';
+            }
             $uid = $this->records->ensure(ProductRowRepository::TABLE, Nook::RECORDS, ['sku' => $sku], $fields + self::text($product), $previous);
-            $previous = $uids[$sku] = $uid;
+            $previous = $uids[$sku] = $localized[$sku][0] = $uid;
             [$files, $reindexed] = $this->indexImages($images[$sku]);
             $originals = $this->attachImages($uid, $files, $product['imageAlt']);
             $updates = $this->values->save($uid, self::attributes($product));
@@ -111,6 +124,7 @@ final readonly class ShopProducts
                 $overlay = $this->records->ensure(ProductRowRepository::TABLE, Nook::RECORDS, [
                     'sys_language_uid' => $language, 'l10n_parent' => $uid,
                 ], ['l10n_source' => $uid, 'sku' => $sku] + $fields + self::text($copy));
+                $localized[$sku][$language] = $overlay;
                 $this->attachImages($overlay, $files, $copy['imageAlt'], $language, $originals);
                 // WS Commerce stores localised values against the original product.
                 $updates += $this->values->save($uid, self::attributes($copy), $language);
@@ -118,9 +132,49 @@ final readonly class ShopProducts
             $changed += (int)($updates !== [] || $reindexed);
         }
 
-        foreach (NookCatalogue::related($products) as $sku => $others) {
-            $this->related($uids[$sku], array_map(static fn(string $target): int => $uids[$target], $others));
+        // The extra SKUs are purchasable through a parent only. They are
+        // outside the catalogue, review and related-product rotations.
+        foreach (NookParts::PARTS as $sku => $part) {
+            $parent = $part['parent'];
+            $fields = [
+                'product_type' => 'simple', 'visibility' => Visibility::NOT_INDIVIDUALLY,
+                'sites' => 'desiderio', 'slug' => 'nook-part-' . substr($sku, 3),
+                'attribute_set' => $set, 'price' => number_format($part['price'], 4, '.', ''),
+                'weight' => number_format($part['weightKg'], 4, '.', ''),
+                'stock' => 100, 'hidden' => 0,
+            ];
+            $options = [];
+            if (isset($part['width'])) {
+                $fields['parent'] = $uids[$parent];
+                $fields['attribute_set'] = $panels;
+                $options = [
+                    'nook_panel_width' => $sizes['nook_panel_width'][$part['width']],
+                    'nook_panel_drop' => $sizes['nook_panel_drop'][$part['drop']],
+                ];
+            }
+            $uid = $this->records->ensure(ProductRowRepository::TABLE, Nook::RECORDS, ['sku' => $sku], [
+                'title' => NookParts::title($sku, 'en'),
+            ] + $fields, $previous);
+            $previous = $localized[$sku][0] = $uid;
+            [$files, $reindexed] = $this->indexImages(array_intersect_key($images[$parent], [0 => true]));
+            $originals = $this->attachImages($uid, $files, $products[$parent]['imageAlt']);
+            $updates = $this->values->save($uid, self::attributes(NookParts::specs($sku, 'en')) + $options);
+            foreach ($locales as $language => $locale) {
+                $overlay = $this->records->ensure(ProductRowRepository::TABLE, Nook::RECORDS, [
+                    'sys_language_uid' => $language, 'l10n_parent' => $uid,
+                ], ['l10n_source' => $uid, 'sku' => $sku, 'title' => NookParts::title($sku, $locale)] + $fields);
+                $localized[$sku][$language] = $overlay;
+                $this->attachImages($overlay, $files, $translations[$language][$parent]['imageAlt'], $language, $originals);
+                $updates += $this->values->save($uid, self::attributes(NookParts::specs($sku, $locale)), $language);
+            }
+            $changed += (int)($updates !== [] || $reindexed);
         }
+
+        foreach (NookCatalogue::related($products) as $sku => $others) {
+            $this->links($uids[$sku], array_map(static fn(string $target): int => $uids[$target], $others));
+        }
+        $this->links($uids['NK-046'], [$localized['NK-205'][0], $localized['NK-206'][0]], 'grouped');
+        $this->options->seed($localized, $locales);
 
         $added = $this->reviews->seed($uids, $reviews);
         $this->records->writes += $added;
@@ -142,7 +196,7 @@ final readonly class ShopProducts
     }
 
     /**
-     * @param Product|Copy $product
+     * @param array{dimensions: string, material: string, color: string} $product
      * @return array<string, string>
      */
     private static function attributes(array $product): array
@@ -155,7 +209,8 @@ final readonly class ShopProducts
         return $values;
     }
 
-    private function attributeSet(): int
+    /** @param list<int> $axes */
+    private function attributeSet(string $name, array $axes = []): int
     {
         $attributes = [];
         foreach (self::ATTRIBUTES as $field => $label) {
@@ -169,9 +224,9 @@ final readonly class ShopProducts
             ]);
         }
 
-        $set = $this->records->ensure(AttributeSetRepository::SET_TABLE, Nook::RECORDS, ['title' => 'Nook furniture']);
+        $set = $this->records->ensure(AttributeSetRepository::SET_TABLE, Nook::RECORDS, ['title' => $name]);
         $group = $this->records->ensure(AttributeSetRepository::GROUP_TABLE, Nook::RECORDS, ['title' => 'Product details', 'attribute_set' => $set], [
-            'attributes' => implode(',', $attributes),
+            'attributes' => implode(',', [...$attributes, ...$axes]),
         ]);
         $setRecord = $this->records->find(AttributeSetRepository::SET_TABLE, ['uid' => $set]);
         if ((int)($setRecord['groups'] ?? 0) === 0) {
@@ -182,12 +237,12 @@ final readonly class ShopProducts
     }
 
     /** @param list<int> $targets */
-    private function related(int $product, array $targets): void
+    private function links(int $product, array $targets, string $kind = 'related'): void
     {
         $table = ProductRowRepository::LINK_TABLE;
         $links = $this->pool->getConnectionForTable($table)->select(
             ['uid', 'linked_product'], $table,
-            ['pid' => Nook::RECORDS, 'product' => $product, 'link_type' => 'related', 'deleted' => 0], [], ['sorting' => 'asc'],
+            ['pid' => Nook::RECORDS, 'product' => $product, 'link_type' => $kind, 'deleted' => 0], [], ['sorting' => 'asc'],
         )->fetchAllAssociative();
         $map = [];
         $ids = [];
@@ -201,7 +256,7 @@ final readonly class ShopProducts
             }
         }
         if (count($ids) > count($links)) {
-            $map[ProductRowRepository::TABLE][$product] = ['links_related' => implode(',', $ids)];
+            $map[ProductRowRepository::TABLE][$product] = ['links_' . $kind => implode(',', $ids)];
         }
         $this->records->write($map);
     }

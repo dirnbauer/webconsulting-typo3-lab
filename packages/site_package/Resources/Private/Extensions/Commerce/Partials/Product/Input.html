@@ -1,0 +1,29 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers"
+      xmlns:d="http://typo3.org/ns/Webconsulting/Desiderio/Components/ComponentCollection"
+      xmlns:shop="http://typo3.org/ns/Webconsulting/SitePackage/Components/ShopCollection"
+      xmlns:commerce="http://typo3.org/ns/WapplerSystems/Commerce/ViewHelpers"
+      data-namespace-typo3-fluid="true">
+<f:variable name="id" value="nook-input-{option.uid}" />
+<f:variable name="name" value="tx_wscommerce_cart[options][{option.uid}]" />
+<d:molecule.field class="nook-field">
+    <d:atom.label for="{id}">
+        {option.title}
+        <f:if condition="{option.is_required}"><span aria-hidden="true">*</span></f:if>
+        <small><shop:adjustment row="{option}" currency="{currency}" /></small>
+    </d:atom.label>
+    <f:if condition="{option.input_type} == 'date'">
+        <f:then>
+            <d:atom.input type="date" name="{name}" id="{id}" required="{option.is_required}"
+                          attributes="{data-extra:option.price, data-price-type:option.price_type}" />
+        </f:then>
+        <f:else>
+            <f:variable name="limit" value="{f:if(condition:option.max_characters, then:option.max_characters, else:10000)}" />
+            <f:variable name="attributes" value="{maxlength:limit, aria-describedby:exampleHint, autocomplete:'off', data-extra:option.price, data-price-type:option.price_type}" />
+            <f:if condition="{option.input_type} == 'area'">
+                <f:then><d:atom.textarea name="{name}" id="{id}" required="{option.is_required}" rows="3" attributes="{attributes}" /></f:then>
+                <f:else><d:atom.input name="{name}" id="{id}" required="{option.is_required}" attributes="{attributes}" /></f:else>
+            </f:if>
+        </f:else>
+    </f:if>
+</d:molecule.field>
+</html>

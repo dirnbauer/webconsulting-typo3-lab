@@ -1,0 +1,21 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers"
+      xmlns:commerce="http://typo3.org/ns/WapplerSystems/Commerce/ViewHelpers"
+      data-namespace-typo3-fluid="true">
+{subject} · {issued}
+
+<f:translate key="site_package.nook:mail.greeting" />
+<f:translate key="site_package.nook:{copyKey}" />
+<f:for each="{items}" as="item">
+{item.sku}  {item.quantity} × {item.description}  <commerce:price amount="{item.amount}" currency="EUR" /><f:if condition="{item.choices}">
+{item.choices}</f:if></f:for>
+
+<f:translate key="site_package.nook:total" />  <commerce:price amount="{total}" currency="EUR" />
+<f:translate key="site_package.nook:vat" />  <commerce:price amount="{tax}" currency="EUR" />
+
+<f:translate key="site_package.nook:mail.open" />
+{orderUrl}
+
+{seller.creditorName} · {seller.creditorStreet} {seller.creditorBuildingNumber} · {seller.creditorZip} {seller.creditorCity} · {seller.creditorCountry}
+{seller.contactEmail}
+<f:translate key="site_package.nook:mail.demo" />
+</html>

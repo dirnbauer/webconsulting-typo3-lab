@@ -16,12 +16,13 @@ use TYPO3\CMS\Core\Site\Entity\Site;
 use TYPO3\CMS\Core\Site\Entity\SiteLanguage;
 use TYPO3\CMS\Frontend\Cache\CacheInstruction;
 use Webconsulting\SitePackage\Features\Shop\DemoDocuments;
+use Webconsulting\SitePackage\Features\Shop\DemoOrderMail;
 use Webconsulting\SitePackage\Features\Shop\DemoOrders;
 use Webconsulting\SitePackage\Features\Shop\Nook;
 
 final readonly class NookCheckout implements MiddlewareInterface
 {
-    public function __construct(private DemoOrders $orders, private DemoDocuments $documents) {}
+    public function __construct(private DemoOrders $orders, private DemoDocuments $documents, private DemoOrderMail $mail) {}
 
     public function process(ServerRequestInterface $request, RequestHandlerInterface $handler): ResponseInterface
     {
@@ -40,7 +41,7 @@ final readonly class NookCheckout implements MiddlewareInterface
         }
         $post = (array)$request->getParsedBody();
         if ($request->getMethod() === 'POST' && $route->getPageId() === Nook::CART && isset($post['nook'])) {
-            $response = $this->submit($site, $language, $owner, $post);
+            $response = $this->submit($request, $site, $language, $owner, $post);
         } else {
             $cache = $request->getAttribute('frontend.cache.instruction') ?? new CacheInstruction();
             $cache->disableCache('Private demo order history');
@@ -54,7 +55,7 @@ final readonly class NookCheckout implements MiddlewareInterface
     }
 
     /** @param array<string, mixed> $post */
-    private function submit(Site $site, SiteLanguage $language, string $owner, array $post): ResponseInterface
+    private function submit(ServerRequestInterface $request, Site $site, SiteLanguage $language, string $owner, array $post): ResponseInterface
     {
         $action = is_string($post['nook']) ? $post['nook'] : '';
         $token = is_string($post['token'] ?? null) ? $post['token'] : '';
@@ -68,9 +69,13 @@ final readonly class NookCheckout implements MiddlewareInterface
             return new Response('php://temp', 403);
         }
         if (in_array($action, DemoDocuments::TYPES, true)) {
-            $order = $this->orders->history($owner, $uid)[0] ?? null;
+            $order = $this->orders->history($owner, $uid, $language->getLocale()->getLanguageCode())[0] ?? null;
             if ($order && $this->documents->available($order, $action)) {
-                return $this->documents->download($order, $language, $action);
+                $channel = $post['channel'] ?? 'pdf';
+                if ($action !== 'contract' && in_array($channel, ['preview', 'eml'], true)) {
+                    return $this->mail->render($order, $request, $action, $url . '#demo-' . $uid, $channel === 'eml');
+                }
+                return $this->documents->download($order, $request, $action);
             }
             return new Response('php://temp', 404);
         }

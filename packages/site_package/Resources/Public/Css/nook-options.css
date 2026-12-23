@@ -1,0 +1,151 @@
+/* Product types share the active Desiderio preset, including dark mode. */
+.nook .nook-types {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: .12rem .25rem;
+    margin: -.25rem 0 1.25rem;
+    font-size: .865rem;
+    line-height: 1.4;
+}
+.nook-types > span { color: var(--nk-subtle); margin-inline-end: .5rem; }
+.nook .nook-type-link {
+    min-height: 2rem;
+    height: auto;
+    font-size: inherit;
+    padding: .35rem .65rem;
+    white-space: normal;
+    text-align: start;
+}
+.nook .nook-type-link:hover { text-decoration: underline; text-underline-offset: .22em; }
+.nook .nook-type-badge {
+    position: absolute;
+    inset: .7rem auto auto .7rem;
+    max-width: calc(100% - 1.4rem);
+    height: auto;
+    white-space: normal;
+    text-align: start;
+    overflow-wrap: anywhere;
+    padding: .27rem .54rem;
+    background: var(--card);
+    color: var(--card-foreground);
+    box-shadow: var(--d-surface-shadow);
+}
+.nook .nook-match-type { color: var(--foreground); font-weight: 500; }
+.nook .nook-configure {
+    position: absolute;
+    inset: auto .8rem 1rem auto;
+    width: 2.5rem;
+    height: 2.5rem;
+    background: var(--background);
+}
+.nook .nook-configure:hover { color: var(--primary-foreground); background: var(--primary); }
+.nook #nook-options { scroll-margin-block-start: calc(var(--d-header-height, 4rem) + 1rem); }
+
+/* Keep the whole square photo, thumbnail row and focus outline in view.
+   The product grid ends above reviews, which also ends the sticky area. */
+@media screen and (min-width: 64rem) and (min-height: 44rem) {
+    @container nook (min-width: 55rem) {
+        .nook .nook-detail:has(.nook-options) > .nook-gallery {
+            --nk-gallery-top: calc(var(--d-header-height, 4rem) + 1rem);
+            --nk-thumb-size: clamp(3.75rem, 7cqi, 5.5rem);
+            position: sticky;
+            inset-block-start: var(--nk-gallery-top);
+            justify-self: center;
+            inline-size: min(100%, 100dvh - var(--nk-gallery-top) - var(--nk-thumb-size) - 2rem);
+        }
+        .nook .nook-detail:has(.nook-options) .nook-thumbs [data-index] { inline-size: var(--nk-thumb-size); }
+        .nook .nook-detail:has(.nook-options) .nook-gallery img { object-fit: contain; }
+    }
+}
+
+.nook .nook-detail .nook-buy { flex-direction: column; min-width: 0; gap: .9rem; }
+.nook .nook-add-row { display: flex; flex-wrap: wrap; align-items: stretch; gap: .8rem; }
+.nook .nook-add-row .nook-btn { white-space: normal; height: auto; padding-block: .7rem; }
+.nook .nook-options {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.3rem;
+    font-size: .955rem;
+    line-height: 1.45;
+}
+.nook-options .nook-field { min-width: 0; display: flex; flex-direction: column; gap: .5rem; }
+.nook-options :is([data-slot="field-legend"], [data-slot="label"]) {
+    font-size: 1rem;
+    font-weight: 590;
+    line-height: 1.4;
+    flex-wrap: wrap;
+}
+.nook-options :is([data-slot="input"], textarea, select) { min-height: 2.8rem; font-size: 1rem; }
+.nook-options select { text-overflow: ellipsis; }
+.nook-options textarea { resize: vertical; }
+.nook-options [data-slot="native-select"]:has([multiple]) > svg { display: none; }
+.nook-options select[multiple] {
+    display: block;
+    height: auto;
+    padding: .25rem;
+    white-space: normal;
+}
+.nook-options select[multiple] option { padding: .48rem .6rem; white-space: normal; }
+.nook-options .nook-choice {
+    min-height: 2.9rem;
+    font-size: .94rem;
+    gap: .72rem;
+    padding: .7rem .85rem;
+    line-height: 1.38;
+}
+.nook-options .nook-choice:has(:disabled) { color: var(--nk-subtle); cursor: not-allowed; }
+.nook-options .nook-choice small, .nook-options [data-slot="label"] small {
+    margin-inline-start: auto;
+    font-variant-numeric: tabular-nums;
+    text-align: end;
+    font-size: .9rem;
+    font-weight: 500;
+}
+.nook-options :is(.nook-option-note, .nook-part small, .nook-variant small) {
+    display: block;
+    font-size: .85rem;
+    font-weight: 400;
+    color: var(--nk-subtle);
+}
+.nook-variants {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
+    gap: .6rem;
+}
+.nook-options .nook-variant { display: grid; gap: .2rem; }
+.nook-variant b { font-weight: 570; margin-block-start: .2rem; }
+.nook-options :is(.nook-part, .nook-estimate, .nook-included) {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: .65rem;
+    padding-block: .5rem;
+}
+.nook-options .nook-part { justify-content: space-between; }
+.nook-options .nook-estimate {
+    justify-content: space-between;
+    border-block-start: 1px solid var(--nk-line);
+    padding-block: 1rem .15rem;
+    font-weight: 530;
+}
+.nook-estimate output { font-size: 1.25rem; font-variant-numeric: tabular-nums; }
+.nook .nook-option-value { white-space: pre-line; }
+.nook .nook-bundle-part { padding-inline-start: .58rem; border-inline-start: 2px solid var(--nk-line); }
+.nook .nook-line:has(.nook-bundle-part) .nook-preview { align-items: start; }
+
+@container nook (max-width: 46rem) {
+    .nook .nook-types { gap: .12rem; margin-bottom: .95rem; }
+    .nook .nook-types > span { width: 100%; margin-bottom: .2rem; }
+    .nook .nook-type-link { padding-inline: .5rem; }
+    .nook .nook-configure { inset: .55rem .55rem auto auto; }
+    .nook .nook-type-badge { inset: auto auto .55rem .55rem; max-width: calc(100% - 1.1rem); }
+}
+@container nook (max-width: 26rem) {
+    .nook .nook-add-row { gap: .5rem; }
+    .nook .nook-add-row .nook-btn { min-width: 0; overflow-wrap: anywhere; }
+}
+@media (forced-colors: active) {
+    .nook-options .nook-choice:has(:checked) { outline: 2px solid Highlight; }
+    .nook-options select[multiple] { appearance: auto; }
+}

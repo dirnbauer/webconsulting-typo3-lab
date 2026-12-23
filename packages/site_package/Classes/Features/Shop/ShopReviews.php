@@ -15,6 +15,22 @@ use WapplerSystems\Commerce\Review\ReviewRepository;
  */
 final readonly class ShopReviews
 {
+    // Original title + LF + body, in fixture order. These two SKUs used
+    // to ship furniture. Only replace their untouched physical-item reviews.
+    private const array PHYSICAL_REVIEWS = [
+        'NK-093' => [
+            '1681bb647fb4eb09b629e81cabcd6c5812dfbd0294da3e313eb6c81af0f70a82',
+            '2ffadedb423f975e01d52a4915e238e874fded1a0be121b5cc80681402483c3b',
+            'b7fb35d50316529c32b2784e3226eb48ea03cf7837e0412fb4452d40dab898db',
+        ],
+        'NK-176' => [
+            '6ce4ffa03fe6ee33f4ded139de767d02d2c5fd09ee08e774dbb93372722856d3',
+            '9a4311359281e1b67e02efb5bb52b8fb230bbb15f0e203f75a4999cd8c96aa38',
+            '0f01b0ef661b3130580c587058fbfaa4bc85b7b9272d18650ab2b261b16f322f',
+            'f29e71e067e86ad3fdaadea8f6a4ff5264508e7b9213feb87e6a703aae2db327',
+        ],
+    ];
+
     public function __construct(
         private ConnectionPool $pool,
         private ReviewRepository $reviews,
@@ -118,11 +134,22 @@ final readonly class ShopReviews
             $byProduct[(int)$row['product']][$row['author']] = true;
         }
         $added = 0;
-        $answers = [];
+        $changes = [];
         foreach ($products as $sku => $product) {
             foreach ($groups[$sku] as $position => $entry) {
                 $author = self::byline($sku, $position);
                 if (isset($byProduct[$product][$author])) {
+                    $original = self::PHYSICAL_REVIEWS[$sku][$position] ?? null;
+                    if ($original !== null) {
+                        $row = $this->records->find(ReviewRepository::TABLE, [
+                            'pid' => Nook::RECORDS, 'product' => $product, 'author' => $author, 'rating' => $entry['rating'],
+                            'fe_user' => 0, 'language' => 0, 'verified' => 0, 'hidden' => 0, 'deleted' => 0,
+                        ]);
+                        if ($row !== null && $row['crdate'] === $row['tstamp'] && empty($row['answer'])
+                            && hash('sha256', $row['title'] . "\n" . $row['text']) === $original) {
+                            $changes[ReviewRepository::TABLE][$row['uid']] = ['title' => $entry['title'], 'text' => $entry['body']];
+                        }
+                    }
                     continue;
                 }
                 // Commerce maintains the average, rating count and cache tags.
@@ -137,13 +164,13 @@ final readonly class ShopReviews
                     'hidden' => false,
                 ]);
                 if (isset($entry['answer'])) {
-                    $answers[ReviewRepository::TABLE][$uid] = ['answer' => $entry['answer']];
+                    $changes[ReviewRepository::TABLE][$uid] = ['answer' => $entry['answer']];
                 }
                 ++$added;
             }
         }
         // Replies are editorial fields. Write them only on first import.
-        $this->records->write($answers);
+        $this->records->write($changes);
         return $added;
     }
 }

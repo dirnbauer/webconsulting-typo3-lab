@@ -1,5 +1,6 @@
 <html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers"
       xmlns:site="http://typo3.org/ns/Webconsulting/SitePackage/ViewHelpers"
+      xmlns:d="http://typo3.org/ns/Webconsulting/Desiderio/Components/ComponentCollection"
       xmlns:shop="http://typo3.org/ns/Webconsulting/SitePackage/Components/ShopCollection"
       xmlns:commerce="http://typo3.org/ns/WapplerSystems/Commerce/ViewHelpers"
       data-namespace-typo3-fluid="true">
@@ -24,7 +25,7 @@
     </div>
     <ul class="nook-feedback">
         <f:for each="{site:nookReviews(sku:product.sku, items:reviews.items)}" as="review">
-            <li>
+            <d:molecule.card tag="li">
                 <div class="nook-row">
                     <shop:rating score="{review.rating}" />
                     <span>{review.author}</span>
@@ -34,7 +35,7 @@
                 <f:if condition="{review.answer}">
                     <blockquote><strong><f:translate key="site_package.nook:reviewReply" /></strong> <span>{review.answer}</span></blockquote>
                 </f:if>
-            </li>
+            </d:molecule.card>
         </f:for>
     </ul>
 </section>

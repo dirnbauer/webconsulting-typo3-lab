@@ -1,14 +1,22 @@
 import { expect, test } from "@playwright/test";
 
-const extensions = ["blog", "news", "powermail", "solr", "addresses", "events", "glossary", "jobs", "login", "members", "downloads", "scorm"];
 const publicDemos = {
+  "page-password": ["preview"],
+  autotranslate: ["story"],
+  "kuma-health": ["incident"],
+  blog: ["posts"],
+  news: ["list"],
+  solr: ["search"],
   addresses: ["search", "directory"],
   events: ["list", "calendar", "search"],
   glossary: ["terms", "in-text", "previews"],
   jobs: ["list", "search", "apply"],
+  login: ["form"],
   members: ["register", "profile"],
   downloads: ["public"],
+  "open-data": ["catalogue"],
   scorm: ["family", "procrastination", "snack-safety", "klassenchat", "eltern", "unterricht"],
+  shop: ["catalogue"],
 };
 
 for (const [prefix, tools, dev, integrations] of [
@@ -35,7 +43,7 @@ for (const [prefix, tools, dev, integrations] of [
     await expect(nav.locator(`a[href="${prefix}/dev-tools/"]`)).toHaveText(dev);
     const group = first.locator('[data-d-nav-level="2"]').filter({ has: page.locator(`a[href="${index}"]`) });
     await expect(group.locator('[aria-current="page"]')).toHaveText(integrations);
-    for (const slug of extensions) {
+    for (const slug of [...Object.keys(publicDemos), "powermail"]) {
       const selector = `a[href="${index}${slug}/"]`;
       await expect(group.locator(selector)).toHaveCount(1);
       await expect(page.locator(`main ${selector}`)).toHaveCount(1);
@@ -53,6 +61,28 @@ for (const [prefix, tools, dev, integrations] of [
 
 for (const prefix of ["", "/de", "/hu", "/zh"]) {
   const jevForm = prefix === "/de" ? "support-triage-de" : "support-triage";
+
+  test(`${prefix || "en"} overview cards link directly to the same examples as the menu`, async ({ page }) => {
+    const index = `${prefix}/desiderio/extensions/`;
+    await page.goto(index);
+    await expect(page.locator("main .lab-extension-index .ce-fsc__subheadline")).toHaveText(/\S/);
+    const cards = page.locator("main .ce-fsc-menu__card");
+    const examples = { ...publicDemos, powermail: ["forms"] };
+    await expect(cards).toHaveCount(Object.keys(examples).length);
+    for (const [topic, children] of Object.entries(examples)) {
+      const path = `${index}${topic}/`;
+      const card = cards.filter({ has: page.locator(`a[href="${path}"]`) });
+      const urls = children.map(child => topic === "powermail" ? `${prefix}/desiderio/forms/` : `${path}${child}/`);
+      const links = card.locator("li a");
+      expect(await links.evaluateAll(items => items.map(item => item.pathname))).toEqual(urls);
+      for (const url of urls) {
+        await expect(card.locator(`a[href="${url}"]`)).toHaveText(
+          (await page.locator(`[data-d-primary-nav] a[href="${url}"]`).textContent()).trim(),
+        );
+      }
+    }
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+  });
 
   test(`${prefix || "en"} styled extensions expose their public demos and searches`, async ({ page, isMobile }) => {
     const index = `${prefix}/desiderio/extensions/`;
@@ -99,9 +129,11 @@ for (const prefix of ["", "/de", "/hu", "/zh"]) {
   test(`${prefix || "en"} old routes preserve language, path and query`, async ({ request }) => {
     for (const [oldPath, newPath] of [
       ["/product/", "/desiderio/"],
+      ["/features/login/", "/desiderio/extensions/login/form/"],
       ["/features/members/register/", "/desiderio/extensions/members/register/"],
       ["/features/scorm/", "/desiderio/extensions/scorm/"],
       ["/features/scorm/family/", "/desiderio/extensions/scorm/family/"],
+      ["/desiderio/extensions/shop/collection-2/", "/desiderio/extensions/shop/catalogue/collection-2/"],
       ["/resources/desiderio-powermail-lab/", "/desiderio/forms/"],
       ["/resources/desiderio-powermail-jev/", "/desiderio/forms/"],
       ["/desiderio/forms/jev/", "/desiderio/forms/"],

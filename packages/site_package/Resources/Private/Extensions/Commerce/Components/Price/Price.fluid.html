@@ -1,0 +1,12 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers"
+      xmlns:commerce="http://typo3.org/ns/WapplerSystems/Commerce/ViewHelpers"
+      data-namespace-typo3-fluid="true">
+<f:argument name="product" type="object" />
+<f:argument name="currency" type="string" />
+<f:if condition="{product.price}">
+    <f:then>
+        <f:if condition="{product.price.isFrom}"><f:translate key="site_package.product_types:from" /> </f:if><commerce:price amount="{product.price.price}" currency="{currency}" />
+    </f:then>
+    <f:else><f:translate key="site_package.product_types:choose" /></f:else>
+</f:if>
+</html>

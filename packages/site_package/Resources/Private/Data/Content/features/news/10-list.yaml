@@ -1,0 +1,32 @@
+key: newslist
+parent: root
+slug: /desiderio/extensions/news/list
+title: &name
+  en: 'Desiderio release news'
+  de: 'Neuigkeiten zu Desiderio-Releases'
+  zh: 'Desiderio 版本动态'
+  hu: 'Desiderio kiadási hírek'
+nav_title:
+  en: 'News list'
+  de: 'Nachrichtenliste'
+  zh: '新闻列表'
+  hu: 'Hírlista'
+description: &intro
+  en: 'Browse the sample releases in date order. Select a headline to read the full article, or load older stories at the end of the list.'
+  de: 'Blättern Sie durch die Beispielmeldungen nach Datum. Über die Überschrift öffnen Sie den ganzen Artikel. Am Ende der Liste laden Sie ältere Meldungen nach.'
+  zh: '按日期浏览示例版本公告。点击标题阅读全文，也可以在列表末尾加载更早的消息。'
+  hu: 'Böngésszen a mintahírek között dátum szerint. A címre kattintva elolvashatja a teljes cikket, a lista végén pedig korábbi híreket tölthet be.'
+blocks:
+  - id: intro
+    type: hero
+    header: *name
+    text: *intro
+  - id: list
+    type: plugin
+    ctype: news_pi1
+    flexform:
+      sDEF:
+        settings.orderBy: datetime
+        settings.orderDirection: desc
+        settings.startingpoint: '991'
+        settings.recursive: '0'

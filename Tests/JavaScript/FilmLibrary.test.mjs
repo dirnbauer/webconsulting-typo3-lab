@@ -144,7 +144,7 @@ test('the homepage tour keeps its demo links in every translation', () => {
     assert.deepEqual(destinations, [
         'desiderio/extensions/addresses/search', 'desiderio/extensions/events/calendar',
         'desiderio/extensions/jobs/list', 'desiderio/extensions/glossary/terms',
-        'desiderio/extensions/members/register', 'desiderio/extensions/login', 'desiderio/extensions/downloads',
+        'desiderio/extensions/members/register', 'desiderio/extensions/login/form', 'desiderio/extensions/downloads',
         'desiderio/extensions/scorm', 'features/forschungsdatenbank/forschungsatlas', 'features/newsletter',
         'features', 'desiderio/extensions',
     ]);

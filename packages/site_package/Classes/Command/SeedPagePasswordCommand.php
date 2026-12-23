@@ -77,8 +77,10 @@ final class SeedPagePasswordCommand extends Command
         }
         $section = $this->record('pages', ['slug' => '/desiderio', 'pid' => $site->getRootPageId()] + self::LIVE)
             ?? throw new \RuntimeException('The Desiderio section is missing.');
-        $parent = $this->record('pages', ['slug' => Demo::PARENT, 'pid' => $section['uid']] + self::LIVE)
+        $extensions = $this->record('pages', ['slug' => Demo::PARENT, 'pid' => $section['uid']] + self::LIVE)
             ?? throw new \RuntimeException('The Desiderio Styled extensions page is missing.');
+        $parent = $this->record('pages', ['slug' => Demo::OVERVIEW, 'pid' => $extensions['uid']] + self::LIVE)
+            ?? throw new \RuntimeException('The Page Password overview is missing.');
 
         // Check every pinned UID and path before the first write, including hidden and deleted records.
         $changes = [];

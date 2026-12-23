@@ -5,7 +5,7 @@ TYPO3 14.3 extension for publishing selected fields from the same Solr index tha
 ## Try it in the Desiderio lab
 
 1. In the [member profile](https://webconsulting-typo3-lab.ddev.site/desiderio/extensions/members/profile/#open-data-tokens), choose **Open Data access tokens**. A confirmed personal account can create up to five tokens with a name and a lifetime of 1, 7, 30 or 90 days. In the local lab, the shared demo account can create one 15-minute token per session. The public lab uses confirmed personal accounts.
-2. Select **Download data**. In the [catalogue](https://webconsulting-typo3-lab.ddev.site/desiderio/extensions/open-data/#open-data-downloads), choose **Full dataset** or **All datasets** and a format. Select an active token by name and download the file. The ZIP contains one complete file for each enabled dataset, including empty datasets. Every file uses the selected site language.
+2. Select **Download data**. In the [catalogue](https://webconsulting-typo3-lab.ddev.site/desiderio/extensions/open-data/catalogue/#open-data-downloads), choose **Full dataset** or **All datasets** and a format. Select an active token by name and download the file. The ZIP contains one complete file for each enabled dataset, including empty datasets. Every file uses the selected site language.
 3. For an external application, copy the secret immediately after creation and keep it in a secret manager. A lost secret requires replacing the token. Deleting a token revokes it immediately. Account expiry can end access before the chosen token expiry.
 
 **For developers** offers a ten-record API example and an optional pagination script. Set `OPEN_DATA_TOKEN` in your environment. To download the complete events file in a terminal, run

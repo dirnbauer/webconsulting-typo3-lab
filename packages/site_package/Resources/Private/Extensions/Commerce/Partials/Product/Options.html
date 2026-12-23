@@ -1,0 +1,117 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers"
+      xmlns:d="http://typo3.org/ns/Webconsulting/Desiderio/Components/ComponentCollection"
+      xmlns:shop="http://typo3.org/ns/Webconsulting/SitePackage/Components/ShopCollection"
+      xmlns:commerce="http://typo3.org/ns/WapplerSystems/Commerce/ViewHelpers"
+      data-namespace-typo3-fluid="true">
+<f:asset.script identifier="nook-options" src="EXT:site_package/Resources/Public/JavaScript/nook-options.js" defer="true" />
+<f:variable name="radio"><d:atom.controlClass slot="radioInput" /></f:variable>
+<f:variable name="dot"><d:atom.controlClass slot="radioDot" /></f:variable>
+<f:variable name="checkbox"><d:atom.controlClass slot="checkboxInput" /></f:variable>
+<f:variable name="check"><d:atom.controlClass slot="checkboxIcon" /></f:variable>
+<f:variable name="controls" value="{radio:radio, dot:dot, checkbox:checkbox, check:check}" />
+<div class="nook-options" data-options="{product.type}" data-currency="{currency}"
+     data-base="{f:if(condition: detail.bundleOptions, then: detail.bundleBase, else: product.price.price)}"
+     data-required-text="{f:translate(key:'site_package.product_types:selectOne')}">
+    <f:if condition="{detail.variants}">
+        <d:molecule.fieldSet class="nook-field">
+            <d:molecule.fieldLegend mandatory="{true}"><f:translate key="site_package.product_types:variant" /></d:molecule.fieldLegend>
+            <div class="nook-variants" data-slot="radio-group">
+                <f:for each="{detail.variants}" as="variant">
+                    <d:molecule.optionLabel variant="card" for="nook-variant-{variant.uid}" class="nook-choice">
+                        <d:molecule.radioControl>
+                            <input type="radio" class="{controls.radio -> f:format.trim()}" name="tx_wscommerce_cart[variant]" id="nook-variant-{variant.uid}"
+                                   value="{variant.uid}" data-variant-price="{variant.price.price}" required="required"
+                                   {f:if(condition:variant.inStock, else:'disabled')} />
+                            <span class="{controls.dot -> f:format.trim()}" aria-hidden="true"></span>
+                        </d:molecule.radioControl>
+                        <span class="nook-variant">
+                            <f:if condition="{variant.axisValues}">
+                                <f:then>
+                                    <f:for each="{variant.axisValues}" as="axis"><span>{axis.label} · {axis.text}</span> </f:for>
+                                </f:then>
+                                <f:else>{variant.title}</f:else>
+                            </f:if>
+                            <small>{variant.sku}</small>
+                            <b><f:if condition="{variant.inStock} && {variant.price}">
+                                <f:then><commerce:price amount="{variant.price.price}" currency="{currency}" /></f:then>
+                                <f:else><f:translate key="site_package.nook:unavailable" /></f:else>
+                            </f:if></b>
+                        </span>
+                    </d:molecule.optionLabel>
+                </f:for>
+            </div>
+        </d:molecule.fieldSet>
+    </f:if>
+    <f:if condition="{detail.parts}">
+        <d:molecule.fieldSet class="nook-field">
+            <d:molecule.fieldLegend><f:translate key="site_package.product_types:parts" /></d:molecule.fieldLegend>
+            <p class="nook-option-note"><f:translate key="site_package.product_types:partHint" /></p>
+            <f:for each="{detail.parts}" as="part">
+                <div class="nook-part" data-part-price="{part.price.price}">
+                    <span>{part.title} <small>{part.sku} · <shop:price product="{part}" currency="{currency}" /></small></span>
+                    <f:if condition="{part.inStock} && {part.price} && !{part.onRequest}">
+                        <f:then><shop:quantity name="tx_wscommerce_cart[parts][{part.uid}]" value="{part.quantity}" min="0" label="{part.title}" /></f:then>
+                        <f:else><d:atom.badge variant="secondary"><f:translate key="site_package.nook:unavailable" /></d:atom.badge></f:else>
+                    </f:if>
+                </div>
+            </f:for>
+        </d:molecule.fieldSet>
+    </f:if>
+    <f:if condition="{detail.bundleOptions}">
+        <p class="nook-option-note"><f:translate key="site_package.product_types:bundle.{detail.bundlePriceType}" /></p>
+        <f:for each="{detail.bundleOptions}" as="option">
+            <f:render partial="Product/Choice" arguments="{option:option, rows:option.selections, currency:currency, bundle:1, field:'bundle', controls:controls}" />
+        </f:for>
+    </f:if>
+    <f:if condition="{detail.downloadLinks}">
+        <d:molecule.fieldSet class="nook-field">
+            <d:molecule.fieldLegend><f:translate key="site_package.product_types:files" /></d:molecule.fieldLegend>
+            <f:for each="{detail.downloadLinks}" as="link">
+                <f:if condition="{link.optional}">
+                    <f:then>
+                        <d:molecule.optionLabel variant="card" for="nook-file-{link.uid}" class="nook-choice">
+                            <d:molecule.checkboxControl>
+                                <input type="checkbox" class="{controls.checkbox -> f:format.trim()}" name="tx_wscommerce_cart[links][]" id="nook-file-{link.uid}" value="{link.uid}" data-extra="{link.price}" />
+                                <d:atom.icon name="check" size="sm" class="{controls.check -> f:format.trim()}" />
+                            </d:molecule.checkboxControl>
+                            <span>{link.title}</span><small><shop:adjustment row="{link}" currency="{currency}" /></small>
+                        </d:molecule.optionLabel>
+                    </f:then>
+                    <f:else>
+                        <div class="nook-included"><d:atom.icon name="check" size="sm" /> {link.title}
+                            <d:atom.badge variant="secondary"><f:translate key="site_package.product_types:included" /></d:atom.badge>
+                        </div>
+                    </f:else>
+                </f:if>
+                <f:if condition="{link.max_downloads} && {link.expiry_days}">
+                    <p class="nook-option-note"><f:translate key="site_package.product_types:fileLimit" arguments="{0:link.max_downloads, 1:link.expiry_days}" /></p>
+                </f:if>
+                <f:if condition="{link.sampleUrl}">
+                    <d:atom.button href="{link.sampleUrl}" variant="link" target="_blank">
+                        <f:translate key="site_package.product_types:sample" /> · {link.title}
+                    </d:atom.button>
+                </f:if>
+            </f:for>
+        </d:molecule.fieldSet>
+    </f:if>
+    <f:variable name="exampleHint" value="" />
+    <f:for each="{detail.customOptions}" as="option">
+        <f:if condition="{option.input_type} == 'field' || {option.input_type} == 'area' || {option.input_type} == 'date'">
+            <f:then>
+                <f:if condition="!{exampleHint} && {option.input_type} != 'date'">
+                    <f:variable name="exampleHint" value="nook-example-{product.uid}" />
+                    <p class="nook-option-note" id="{exampleHint}"><f:translate key="site_package.product_types:fictional" /></p>
+                </f:if>
+                <f:render partial="Product/Input" arguments="{option:option, currency:currency, exampleHint:exampleHint}" />
+            </f:then>
+            <f:else if="{option.input_type} != 'file'">
+                <f:render partial="Product/Choice" arguments="{option:option, rows:option.values, currency:currency, bundle:0, field:'options', controls:controls}" />
+            </f:else>
+        </f:if>
+    </f:for>
+    <div class="nook-estimate" data-estimate="" hidden="hidden">
+        <span><f:translate key="site_package.product_types:estimate" /></span>
+        <output aria-live="polite"></output>
+    </div>
+</div>
+</html>

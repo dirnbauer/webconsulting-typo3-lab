@@ -11,7 +11,8 @@ final class Demo
     public const int UNLOCK = 12291;
     public const int SECRET = 12292;
     public const string PARENT = '/desiderio/extensions';
-    public const string SLUG = self::PARENT . '/page-password';
+    public const string OVERVIEW = self::PARENT . '/page-password';
+    public const string SLUG = self::OVERVIEW . '/preview';
     public const string PASSWORD = 'Studio-27';
     public const string MARKER = 'sitepackage:page-password';
 
@@ -34,17 +35,17 @@ final class Demo
             self::INTRO => [
                 'pid' => $parent,
                 'slug' => self::SLUG,
-                'title' => 'Page Password',
+                'title' => 'Studio invitation',
                 'abstract' => 'Try a shared password to open a private design preview without a member account.',
                 'description' => 'See how Page Password protects a hidden TYPO3 page. Use the demo password to open the studio notes.',
                 'nav_hide' => 0,
             ],
             self::UNLOCK => [
-                'slug' => self::SLUG . '/unlock',
+                'slug' => self::OVERVIEW . '/unlock',
                 'title' => 'Password required',
             ] + $private,
             self::SECRET => [
-                'slug' => self::SLUG . '/secret',
+                'slug' => self::OVERVIEW . '/secret',
                 'title' => 'Studio notes',
                 'tx_pagepassword_enable' => 1,
                 'tx_pagepassword_extend_to_subpages' => 0,

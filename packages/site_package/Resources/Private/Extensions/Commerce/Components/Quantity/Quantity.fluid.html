@@ -4,10 +4,10 @@
       data-namespace-typo3-fluid="true">
 <f:argument name="name" type="string" />
 <f:argument name="label" type="string" />
-<f:argument name="value" type="integer" optional="{true}" default="{1}" />
-<f:argument name="min" type="integer" optional="{true}" default="{1}" />
-<f:argument name="max" type="integer" optional="{true}" default="{0}" />
-<f:argument name="step" type="integer" optional="{true}" default="{1}" />
+<f:argument name="value" type="integer" optional="{true}" default="1" />
+<f:argument name="min" type="integer" optional="{true}" default="1" />
+<f:argument name="max" type="integer" optional="{true}" default="0" />
+<f:argument name="step" type="integer" optional="{true}" default="1" />
 <div class="nook-stepper" data-stepper="">
     <button type="button" data-step="-1" hidden="hidden" aria-label="{f:translate(key:'site_package.nook:less')} {label}"><d:atom.icon name="minus" size="sm" /></button>
     <input type="number" inputmode="numeric" name="{name}" value="{value}" required="required"

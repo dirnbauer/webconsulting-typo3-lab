@@ -44,12 +44,12 @@ export async function confirmAndLogin(page, link, { username, password }) {
     await page.goto(link);
     await page.getByRole('button', { name: 'Confirm account' }).click();
     await settled(page);
-    await open(page, '/desiderio/extensions/login/');
+    await open(page, '/desiderio/extensions/login/form/');
     await page.getByLabel('Username').first().fill(username);
     await page.getByLabel('Password', { exact: true }).first().fill(password);
     await page.locator('main form').getByRole('button', { name: 'Login' }).first().click();
     await settled(page);
-    if (!/\/features\/login\/members\//.test(page.url())) throw new Error(`Login of ${username} failed.`);
+    if (!/\/desiderio\/extensions\/login\/members\//.test(page.url())) throw new Error(`Login of ${username} failed.`);
 }
 
 export async function leave(page, { username }) {

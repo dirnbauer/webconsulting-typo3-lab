@@ -3,6 +3,62 @@ import { readFile } from "node:fs/promises";
 
 const section = "/desiderio/extensions/";
 
+for (const [topic, child, example] of [
+  ["page-password", "preview", ".lab-studio__password"],
+  ["autotranslate", "story", "img[alt]"],
+  ["kuma-health", "incident", ".timeline"],
+  ["login", "form", 'input[type="password"]'],
+  ["open-data", "catalogue", "[data-od-catalog]"],
+  ["shop", "catalogue", "[data-nook]"],
+]) {
+  test(`${topic} explains the extension before opening its working example`, async ({page}) => {
+    const path = section + topic + "/";
+    await page.goto(path);
+    const main = page.locator("main");
+    await expect(main.locator(".benefit-cards__item")).toHaveCount(3);
+    await expect(main.locator(example)).toHaveCount(0);
+    const link = main.locator(".lab-extension-hero a");
+    await expect(link).toHaveAttribute("href", path + child + "/");
+    await link.click();
+    await expect(page).toHaveURL(path + child + "/");
+    await expect(main.locator(example).first()).toBeVisible();
+    await expect(main.locator(`a[href="${path}"]`).first()).toBeVisible();
+  });
+}
+
+for (const [topic, child, item] of [
+  ["blog", "posts", 'article a[href^="/target-groups/success-stories/"]'],
+  ["news", "list", 'a[href^="/resources/news/article/"]'],
+]) {
+  test(`${topic} opens a paginated example with full articles`, async ({page}) => {
+    const path = section + topic + "/";
+    const list = path + child + "/";
+    await page.goto(path);
+    await page.locator(`main .hero-saas__actions a[href="${list}"]`).click();
+    const first = page.locator("main").locator(item).first();
+    const initial = await first.getAttribute("href");
+    await page.locator(`main a[href="${list}page-2/"]`).first().click();
+    await expect(page).toHaveURL(list + "page-2/");
+    await expect(first).not.toHaveAttribute("href", initial);
+    const detail = await first.getAttribute("href");
+    await first.click();
+    await expect(page).toHaveURL(detail);
+    await expect(page.locator("main h1")).toHaveText(/\S/);
+  });
+}
+
+test("the Solr example keeps queries on its own search page", async ({page}) => {
+  const search = section + "solr/search/";
+  await page.goto(section + "solr/");
+  await page.locator(`main .hero-saas__actions a[href="${search}"]`).click();
+  const input = page.locator('main input[name="tx_solr[q]"]');
+  await expect(page.locator("main .search-result").first()).toBeVisible();
+  await input.fill("Desiderio");
+  await input.press("Enter");
+  await expect(page).toHaveURL(url => url.pathname === search && url.searchParams.get("tx_solr[q]") === "Desiderio");
+  await expect(page.locator("main .search-result").first()).toBeVisible();
+});
+
 test("the public index links the demos and keeps the studio plan out of the navigation", async ({page}) => {
   await page.goto(section);
   for (const slug of ["open-data", "solr", "shop", "page-password", "autotranslate", "kuma-health", "scorm"]) {
@@ -29,7 +85,7 @@ test("the public request builder and the authenticated API agree on the availabl
       writeText: async text => { window.copiedForTest = text; },
     }});
   });
-  await page.goto(section + "open-data/");
+  await page.goto(section + "open-data/catalogue/");
   const ui = page.locator("[data-od-catalog]");
   const endpoint = await ui.getAttribute("data-api");
   const datasets = ["addresses", "events", "jobs", "glossary", "pages", "tt_content",
@@ -195,7 +251,7 @@ test("the public invitation copies its demo password without opening the plan", 
       writeText: async text => { window.copiedForTest = text; },
     }});
   });
-  await page.goto(section + "page-password/");
+  await page.goto(section + "page-password/preview/");
   await expect(page.locator(".lab-studio__password")).toHaveText("Studio-27");
   await page.getByRole("button", {name: "Copy password"}).click();
   await expect(page.getByRole("button", {name: "Password copied"})).toBeVisible();
@@ -231,7 +287,7 @@ test("the studio plan needs its own session even after another browser unlocked 
 test("the one translated story has four image descriptions in each language", async ({page}) => {
   const descriptions = [];
   for (const [prefix, title] of [["", "The ferry that moved on paper"], ["/de", "Wie die Fähre auf dem Papier umzog"]]) {
-    await page.goto(prefix + section + "autotranslate/");
+    await page.goto(prefix + section + "autotranslate/story/");
     await expect(page.locator("main h1")).toHaveText(title);
     const images = page.locator('main img[alt]:not([alt=""])');
     await expect(images).toHaveCount(4);
@@ -242,7 +298,7 @@ test("the one translated story has four image descriptions in each language", as
 
 test("Kuma shows an example without sharing an operational heartbeat URL", async ({page}) => {
   for (const prefix of ["", "/de"]) {
-    await page.goto(prefix + section + "kuma-health/");
+    await page.goto(prefix + section + "kuma-health/incident/");
     const main = page.locator("main");
     await expect(main).toContainText("Kuma Health");
     await expect(main).toContainText(/theat(er|re)/i);

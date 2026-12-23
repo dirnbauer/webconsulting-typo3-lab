@@ -16,7 +16,7 @@ async function open(page, url) {
 }
 
 test("browse the collection and search across all categories by a furnishing problem", async ({page}) => {
-  await open(page, shop);
+  await open(page, shop + "catalogue/");
   await expect(page.locator(".nook-categories a")).toHaveCount(11);
   await expect(page.locator(".nook-collection-title sup")).toHaveText("200");
   await expect(page.locator(".nook-card").first()).toBeVisible();
@@ -42,9 +42,9 @@ test("browse the collection and search across all categories by a furnishing pro
 
 test("translated category pages keep the shop navigation and link to the same catalogue", async ({page}) => {
   for (const [prefix, title, label, bag] of [
-    ["/de", "Nook-Shop", "Regale", "Warenkorb"],
-    ["/hu", "Nook áruház", "Polcok", "Kosár"],
-    ["/zh", "Nook 商店", "置物架", "购物袋"],
+    ["/de", "Möbelkatalog", "Regale", "Warenkorb"],
+    ["/hu", "Bútorkatalógus", "Polcok", "Kosár"],
+    ["/zh", "家具目录", "置物架", "购物袋"],
   ]) {
     await open(page, prefix + shop + "shelving/");
     await expect(page.locator(".desiderio-breadcrumb__list")).toContainText(title);
@@ -67,7 +67,7 @@ for (const [locale, material] of [["de", "Eiche"], ["hu", "tölgy"], ["zh", "橡
     const texts = catalogue(locale);
     const chair = texts["NK-021"];
     const shelf = texts["NK-001"];
-    await open(page, "/" + locale + shop);
+    await open(page, "/" + locale + shop + "catalogue/");
     await expect(page.locator(".nook-note")).toContainText("Sven Wappler");
     const card = page.locator('.nook-card[data-sku="NK-001"]');
     await expect(card.locator("h3")).toHaveText(shelf.name);
@@ -102,7 +102,7 @@ for (const [locale, material] of [["de", "Eiche"], ["hu", "tölgy"], ["zh", "橡
 
 test("enlarged text keeps the mobile shop actions and search results in reach", async ({page}) => {
   await page.setViewportSize({width: 320, height: 740});
-  await open(page, "/de" + shop);
+  await open(page, "/de" + shop + "catalogue/");
   await page.addStyleTag({content: "html { font-size: 125% !important; }"});
   await expect(page.getByRole("link", {name: "Warenkorb", exact: true})).toBeVisible();
   await page.locator("[data-open-finder]").click();
@@ -114,7 +114,7 @@ test("enlarged text keeps the mobile shop actions and search results in reach", 
 });
 
 test("the finder uses product specifications and sorts matches by price and rating", async ({page}) => {
-  await open(page, shop);
+  await open(page, shop + "catalogue/");
   await page.locator("[data-open-finder]").click();
   const dialog = page.locator(".nook-finder");
   const input = dialog.getByRole("searchbox");
@@ -139,7 +139,7 @@ test("the finder uses product specifications and sorts matches by price and rati
 });
 
 test("the finder combines space, budget and search without excluding exact matches", async ({page}) => {
-  await open(page, shop);
+  await open(page, shop + "catalogue/");
   await expect(page.locator(".nook-results li")).toHaveCount(0);
   await page.locator("[data-open-finder]").click();
   const finder = page.getByRole("dialog");
@@ -172,7 +172,7 @@ test("the finder combines space, budget and search without excluding exact match
 });
 
 test("switch between studio and room views across collection pages", async ({page}) => {
-  await open(page, shop);
+  await open(page, shop + "catalogue/");
   const control = page.locator(".nook-rooms");
   const card = page.locator(".nook-card").first();
   await expect(control).toHaveAttribute("aria-pressed", "false");
@@ -245,7 +245,7 @@ test("the rating links to the product's fictional reviews and matches their dist
 });
 
 test("quick add, edit the quantity and finish the simulated checkout", async ({page}) => {
-  await open(page, shop);
+  await open(page, shop + "catalogue/");
   await page.locator(".nook-quick").first().click();
   await expect(page.locator("[data-count]")).toHaveText("1");
   await expect(page.locator(".nook-toast")).toBeInViewport();
@@ -271,7 +271,7 @@ test("quick add, edit the quantity and finish the simulated checkout", async ({p
 
 test("a narrow bag applies both quantity edits and removes only the chosen item", async ({page}) => {
   await page.setViewportSize({width: 320, height: 900});
-  await open(page, shop);
+  await open(page, shop + "catalogue/");
   for (const index of [0, 1]) {
     await page.locator(".nook-quick").nth(index).click();
     await expect(page.locator("[data-count]")).toHaveText(String(index + 1));
@@ -322,7 +322,7 @@ async function documentCopy(page, name, filename) {
 
 test("German demo order, single cash receipt, confirmed withdrawal and full refund", async ({page, request}) => {
   const store = "/de" + shop;
-  await open(page, store);
+  await open(page, store + "catalogue/");
   await expect(page.locator(".nook-service-links")).toContainText("Keine Zahlung");
   await expect(page.locator(".nook-service-links a").last()).toHaveAttribute("href", /\/cart\/#nook-withdraw$/);
   const warranty = page.locator(".nook-terms img");
@@ -351,6 +351,31 @@ test("German demo order, single cash receipt, confirmed withdrawal and full refu
   const invoice = await page.locator('[data-service="invoice"]').evaluate(button => Object.fromEntries(new FormData(button.form)));
   expect((await request.post(cart, {form: invoice})).status()).toBe(403);
   await documentCopy(page, "invoice", /^DEMO-INV-\d+-invoice.pdf$/);
+  await expect(page.locator('[data-service="invoice"]')).toBeEnabled();
+  await documentCopy(page, "invoice", /^DEMO-INV-\d+-invoice.pdf$/);
+  await order.locator(".nook-mail summary").click();
+  const mail = order.locator('[data-order-mail="invoice"]');
+  expect((await request.post(cart, {form: {...invoice, channel: "eml"}})).status()).toBe(403);
+  const [preview] = await Promise.all([
+    page.context().waitForEvent("page"),
+    mail.locator('[value="preview"]').click(),
+  ]);
+  await expect(preview.locator("body")).toContainText(catalogue("de")["NK-001"].name);
+  await expect(preview.locator("img").first()).toHaveJSProperty("complete", true);
+  expect(await preview.locator("img").first().evaluate(img => img.naturalWidth)).toBeGreaterThan(0);
+  expect(await preview.evaluate(() => document.documentElement.scrollWidth - window.innerWidth)).toBeLessThanOrEqual(1);
+  await preview.close();
+  const [message] = await Promise.all([
+    page.waitForEvent("download"),
+    mail.locator('[value="eml"]').click(),
+  ]);
+  expect(message.suggestedFilename()).toMatch(/^DEMO-ORD-\d+-invoice.eml$/);
+  const mime = readFileSync(await message.path(), "utf8");
+  expect(mime).toContain("Content-Type: text/plain");
+  expect(mime).toContain("Content-Type: text/html");
+  expect(mime).toContain("Content-ID: <mark@nook.invalid>");
+  expect(mime.match(/Content-Type: application\/pdf/g)).toHaveLength(2);
+  await expect(mail.locator('[value="eml"]')).toBeEnabled();
   const cash = page.locator('[data-service="cash"]');
   const pay = await cash.evaluate(button => Object.fromEntries(new FormData(button.form)));
   await cash.click();
@@ -376,7 +401,7 @@ test("German demo order, single cash receipt, confirmed withdrawal and full refu
 for (const locale of ["zh", "hu"]) {
   test(locale + " demo invoice, contract and withdrawal before pickup", async ({page}) => {
     const store = "/" + locale + shop;
-    await open(page, store);
+    await open(page, store + "catalogue/");
     await page.locator('.nook-card[data-sku="NK-001"] .nook-quick').click();
     await expect(page.locator("[data-count]")).toHaveText("1");
     await open(page, store + "checkout/");

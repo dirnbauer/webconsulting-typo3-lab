@@ -1,0 +1,93 @@
+key: login
+parent: root
+slug: /desiderio/extensions/login
+title: &name
+  en: 'Member login with TYPO3'
+  de: 'Mitglieder-Login mit TYPO3'
+  zh: 'TYPO3 会员登录'
+  hu: 'Tagi bejelentkezés a TYPO3-ban'
+nav_title:
+  en: 'Login'
+  de: 'Login'
+  zh: '登录'
+  hu: 'Bejelentkezés'
+description: &intro
+  en: 'TYPO3’s felogin extension signs visitors in with a website account. Their user groups determine which pages, forms and downloads they can open.'
+  de: 'Mit der TYPO3-Extension felogin melden sich Besucher mit einem Website-Konto an. Ihre Benutzergruppen bestimmen, welche Seiten, Formulare und Downloads sie öffnen dürfen.'
+  zh: '访客可以通过 TYPO3 的 felogin 扩展使用网站账号登录。所属用户组决定了他们能访问哪些页面、表单和下载内容。'
+  hu: 'A TYPO3 felogin bővítményével a látogatók a webhelyen létrehozott fiókjukkal jelentkezhetnek be. Csoporttagságuk határozza meg, mely oldalakat, űrlapokat és fájlokat érhetik el.'
+abstract: *intro
+example:
+  uid: 10903
+  path: form
+  ctype: felogin_login
+  label: &demo
+    en: 'Login form'
+    de: 'Anmeldeformular'
+    zh: '登录表单'
+    hu: 'Bejelentkezési űrlap'
+blocks:
+  - id: intro
+    type: hero
+    eyebrow:
+      en: 'TYPO3 extensions'
+      de: 'TYPO3-Extensions'
+      zh: 'TYPO3 扩展'
+      hu: 'TYPO3-bővítmények'
+    header: *name
+    text: *intro
+  - id: details
+    type: cards
+    header:
+      en: 'From a protected link to the member area'
+      de: 'Vom geschützten Link in den Mitgliederbereich'
+      zh: '从受保护的链接进入会员区'
+      hu: 'Védett hivatkozástól a tagi területig'
+    items:
+      - icon: user
+        title:
+          en: 'Sign in on the website'
+          de: 'Auf der Website anmelden'
+          zh: '登录网站'
+          hu: 'Belépés a webhelyre'
+        text:
+          en: '<p>The form checks the username and password against frontend user records in TYPO3. Website members have a separate account from editors.</p>'
+          de: '<p>Das Formular prüft Benutzername und Passwort anhand der Frontend-Benutzer in TYPO3. Mitglieder und Redaktionsmitglieder verwenden getrennte Konten.</p>'
+          zh: '<p>表单使用 TYPO3 前端用户记录核对用户名和密码。网站会员账号与后台编辑账号相互独立。</p>'
+          hu: '<p>Az űrlap a TYPO3 webhelyfelhasználói rekordjai alapján ellenőrzi a nevet és a jelszót. A tagok és a szerkesztők külön fiókot használnak.</p>'
+      - icon: users
+        title:
+          en: 'Assign group access'
+          de: 'Zugriff über Gruppen vergeben'
+          zh: '按用户组分配权限'
+          hu: 'Hozzáférés csoportonként'
+        text:
+          en: '<p>Editors choose the groups that may see a page or a single content element. One member can belong to several groups.</p>'
+          de: '<p>Die Redaktion legt fest, welche Gruppen eine Seite oder ein einzelnes Inhaltselement sehen dürfen. Ein Mitglied kann mehreren Gruppen angehören.</p>'
+          zh: '<p>编辑可以指定哪些用户组能查看整个页面或单个内容元素。一个会员可以属于多个用户组。</p>'
+          hu: '<p>A szerkesztők beállíthatják, mely csoportok láthatnak egy oldalt vagy akár egyetlen tartalmi elemet. Egy tag több csoportba is tartozhat.</p>'
+      - icon: lock
+        title:
+          en: 'Return to the requested page'
+          de: 'Zur gewünschten Seite zurückkehren'
+          zh: '返回目标页面'
+          hu: 'Vissza a kért oldalra'
+        text:
+          en: '<p>A protected link can lead through the login form and back to the requested page. A direct login takes you to the member area.</p>'
+          de: '<p>Ein geschützter Link führt über das Anmeldeformular zurück zur gewünschten Seite. Wer sich direkt anmeldet, gelangt in den Mitgliederbereich.</p>'
+          zh: '<p>通过受保护的链接登录后，访客可以返回原先请求的页面。直接登录则会进入会员区。</p>'
+          hu: '<p>A védett hivatkozás a bejelentkezési űrlapon keresztül visszavezethet a kért oldalra. Közvetlen belépéskor a tagi terület nyílik meg.</p>'
+  - id: try
+    type: highlight
+    header:
+      en: 'Try the shared member account'
+      de: 'Das gemeinsame Demokonto ausprobieren'
+      zh: '体验共享会员账号'
+      hu: 'A közös próbafiók kipróbálása'
+    html:
+      en: '<p>Use the sample credentials shown above the form. Open the member area, then sign out and revisit the same link to see how access changes.</p>'
+      de: '<p>Verwenden Sie die Zugangsdaten über dem Formular. Öffnen Sie den Mitgliederbereich, melden Sie sich ab und rufen Sie denselben Link noch einmal auf.</p>'
+      zh: '<p>使用表单上方提供的示例账号登录。进入会员区后退出登录，再次打开同一链接，观察访问权限的变化。</p>'
+      hu: '<p>Lépjen be az űrlap felett látható próbaadatokkal. Nyissa meg a tagi területet, jelentkezzen ki, majd látogassa meg újra ugyanazt a hivatkozást.</p>'
+    link: 't3://page?uid=10903'
+    link_text: *demo

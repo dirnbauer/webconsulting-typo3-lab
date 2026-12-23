@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers"
+      xmlns:commerce="http://typo3.org/ns/WapplerSystems/Commerce/ViewHelpers"
+      data-namespace-typo3-fluid="true" lang="{locale}">
+<f:comment>
+    PDFcn Invoice Modern, ported from Forme to Fluid and Dompdf. See LICENSE-pdfcn.txt.
+    https://github.com/shadcn-labs/pdfcn/blob/b91cd4bb8b4cc3e5b8fce872c4d82c0db591f571/apps/web/registry/bases/forme/blocks/invoice-modern/invoice-modern.tsx
+</f:comment>
+<head>
+    <meta charset="UTF-8" />
+    <title>Nook · <f:translate key="site_package.nook:{titleKey}" /> · {number}</title>
+    <style>
+        @page { margin: 105pt 44pt 146pt; }
+        body { margin: 0; color: #172624; font: 10pt/1.35 "Nook Sans"; }
+        table { width: 100%; border-collapse: collapse; table-layout: fixed; }
+        td, th { padding: 0; text-align: left; vertical-align: top; }
+        header, footer { position: fixed; left: 0; right: 0; }
+        header { top: -74pt; padding-bottom: 13pt; border-bottom: 1.4pt solid #243b36; }
+        .brand { width: 27%; text-align: right; font: bold 26pt/1.2 "Nook Sans"; letter-spacing: -1.6pt; vertical-align: middle; }
+        .brand img { width: 32pt; height: 29pt; vertical-align: -6pt; margin-right: 5pt; }
+        .reference { vertical-align: middle; font-size: 9pt; color: #526461; }
+        h1 { margin: 0 0 3pt; font-size: 23pt; line-height: 1.08; letter-spacing: -.7pt; color: #142623; }
+        footer { bottom: -129pt; height: 120pt; border-top: 1pt solid #243b36; color: #526461; font-size: 8pt; line-height: 11pt; }
+        footer td { padding-top: 10pt; font: 8pt/1.1 "Nook Sans"; }
+        footer td:first-child { width: 32%; }
+        footer td:last-child { width: 32%; }
+        .label { font-size: 8pt; color: #243b36; font-weight: bold; letter-spacing: .45pt; text-transform: uppercase; margin-bottom: 4pt; }
+        .stamp { position: absolute; bottom: 12pt; left: 0; right: 0; line-height: 10pt; padding-top: 7pt; border-top: .6pt solid #d5dddb; }
+        .meta { margin-bottom: 20pt; line-height: 1.42; }
+        .sender { display: inline-block; font-size: 8pt; margin-bottom: 7pt; padding-bottom: 2pt; color: #526461; border-bottom: .5pt solid #c5d0ce; }
+        .address { width: 55%; }
+        .address b { font-size: 11pt; }
+        .details { vertical-align: bottom; }
+        .details td { padding: 2.5pt 0; color: #526461; font-size: 9pt; }
+        .details td + td { font-weight: bold; text-align: right; color: #172624; }
+        .items th { background: #eaf0ee; padding: 8pt 6pt; font-size: 8.5pt; color: #243b36; }
+        .items .pos { width: 7%; text-align: center; color: #526461; }
+        .items .qty { width: 10%; text-align: center; }
+        .items .price { width: 18%; text-align: right; white-space: nowrap; }
+        .item td { padding: 10pt 6pt; border-bottom: .6pt solid #d5dddb; }
+        .item .name { font-size: 10pt; overflow-wrap: anywhere; }
+        .specs { font-size: 8pt; color: #526461; margin-top: 2.5pt; }
+        .summary { page-break-before: avoid; }
+        .summary > td { padding-top: 14pt; }
+        .payment { width: 48%; padding: 4pt 12pt 0 6pt; }
+        .payment div + div { margin-top: 6pt; color: #526461; font-size: 8.5pt; }
+        .totals td { padding: 4pt 6pt; white-space: nowrap; color: #526461; }
+        .totals td + td { text-align: right; color: #172624; }
+        .totals .total td { border-top: 1pt solid #243b36; padding: 8pt 6pt; color: #142623; font-size: 12pt; font-weight: bold; }
+        .terms { page-break-before: always; }
+        h2 { font-size: 15pt; letter-spacing: -.3pt; margin: 0 0 12pt; page-break-after: avoid; }
+        p { margin: 0 0 11pt; page-break-inside: avoid; }
+        .zh { font-family: NookSC; overflow-wrap: anywhere; }
+        .zh footer .label { font-family: NookSC; }
+        .zh .reference, .zh h1 { line-height: 1; }
+        .zh b, .zh h1, .zh h2, .zh th, .zh .details td, .zh .label, .zh .total td { font-weight: normal; }
+    </style>
+</head>
+<body class="{locale}">
+    <header>
+        <table>
+            <tr>
+                <td class="reference"><h1><f:translate key="site_package.nook:{titleKey}" /></h1>{number}</td>
+                <td class="brand"><img alt="" src="data:image/svg+xml;base64,{logo}" />Nook</td>
+            </tr>
+        </table>
+    </header>
+    <footer>
+        <table>
+            <tr>
+                <td>
+                    <div class="label"><f:translate key="site_package.nook:document.contact" /></div>
+                    {seller.creditorName}<br />{seller.creditorStreet} {seller.creditorBuildingNumber}<br />
+                    {seller.creditorZip} {seller.creditorCity} · {seller.creditorCountry}<br />{seller.contactEmail}
+                </td>
+                <td>
+                    <div class="label"><f:translate key="site_package.nook:document.company" /></div>
+                    <f:format.nl2br>{seller.footer}</f:format.nl2br><br />UID {seller.vatId}
+                </td>
+                <td>
+                    <div class="label"><f:translate key="site_package.nook:document.bank" /></div>
+                    <f:format.nl2br>{bank}</f:format.nl2br><br />IBAN<br />{iban}
+                </td>
+            </tr>
+        </table>
+        <div class="stamp"><f:translate key="site_package.nook:service.stamp" /></div>
+    </footer>
+    <table class="meta">
+        <tr>
+            <td class="address">
+                <div class="sender">{seller.creditorName} · {seller.creditorStreet} {seller.creditorBuildingNumber} · {seller.creditorZip} {seller.creditorCity}</div><br />
+                <b>Alex Muster</b><br />Beispielgasse 2<br />1010 Wien · AT<br />alex@example.invalid
+            </td>
+            <td class="details">
+                <table>
+                    <tr><td><f:translate key="site_package.nook:document.date" /></td><td>{issued}</td></tr>
+                    <tr><td><f:translate key="site_package.nook:document.customer" /></td><td>DEMO-K-001</td></tr>
+                    <tr><td><f:translate key="site_package.nook:document.order" /></td><td>{orderNumber}</td></tr>
+                    <f:if condition="{type} != 'invoice'">
+                        <tr><td><f:translate key="site_package.nook:document.invoice" /></td><td>{invoiceNumber}</td></tr>
+                    </f:if>
+                </table>
+            </td>
+        </tr>
+    </table>
+    <f:if condition="{type} == 'ack'">
+        <p><b><f:translate key="site_package.nook:service.statement" /></b> {orderNumber} · {date}</p>
+    </f:if>
+    <table class="items">
+        <thead>
+            <tr>
+                <th class="pos"><f:translate key="site_package.nook:document.position" /></th>
+                <th><f:translate key="site_package.nook:document.product" /></th>
+                <th class="qty"><f:translate key="site_package.nook:document.qty" /></th>
+                <th class="price"><f:translate key="site_package.nook:document.price" /></th>
+                <th class="price"><f:translate key="site_package.nook:document.amount" /></th>
+            </tr>
+        </thead>
+        <tbody>
+            <f:for each="{items}" as="item" iteration="i">
+                <tr class="item">
+                    <td class="pos">{i.cycle}</td>
+                    <td class="name">
+                        <b>{item.description}</b>
+                        <f:if condition="{item.choices}"><div class="specs"><f:format.nl2br>{item.choices}</f:format.nl2br></div></f:if>
+                        <div class="specs">{item.sku}<f:if condition="{item.specs}"> · {item.specs}</f:if></div>
+                    </td>
+                    <td class="qty">{item.quantity}</td>
+                    <td class="price"><commerce:price amount="{item.unitPrice}" currency="EUR" /></td>
+                    <td class="price"><b><commerce:price amount="{item.amount}" currency="EUR" /></b></td>
+                </tr>
+            </f:for>
+            <f:comment>One unbreakable final row, kept with the last item by page-break-before.</f:comment>
+            <tr class="summary">
+                <td colspan="5">
+                    <table>
+                        <tr>
+                            <td class="payment">
+                                <div class="label"><f:translate key="site_package.nook:document.payment" /></div>
+                                <f:if condition="{digitalOnly}">
+                                    <f:then>
+                                        <b><f:translate key="site_package.nook:digital.payment" /></b>
+                                        <div><f:translate key="site_package.nook:digital.noShipping" /></div>
+                                    </f:then>
+                                    <f:else>
+                                        <b><f:translate key="site_package.nook:document.cash" /></b>
+                                        <div>{seller.creditorStreet} {seller.creditorBuildingNumber} · {seller.creditorZip} {seller.creditorCity}</div>
+                                        <f:if condition="{type} == 'receipt'"><div><f:translate key="site_package.nook:service.paid" /></div></f:if>
+                                    </f:else>
+                                </f:if>
+                                <f:if condition="{type} == 'credit'"><div><f:translate key="site_package.nook:service.credit" /></div></f:if>
+                            </td>
+                            <td>
+                                <table class="totals">
+                                    <f:if condition="!{digitalOnly}">
+                                        <tr><td><f:translate key="site_package.nook:collectionPoint" /></td><td><commerce:price amount="0" currency="EUR" /></td></tr>
+                                    </f:if>
+                                    <tr><td><f:translate key="site_package.nook:service.net" /></td><td><commerce:price amount="{net}" currency="EUR" /></td></tr>
+                                    <tr><td><f:translate key="site_package.nook:service.tax" /></td><td><commerce:price amount="{tax}" currency="EUR" /></td></tr>
+                                    <tr class="total"><td><f:translate key="site_package.nook:total" /></td><td><commerce:price amount="{total}" currency="EUR" /></td></tr>
+                                </table>
+                            </td>
+                        </tr>
+                    </table>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <f:if condition="{type} == 'contract'">
+        <section class="terms">
+            <h2><f:translate key="site_package.nook:service.terms" /></h2>
+            <f:for each="{0:'order',1:'conditions',2:'support',3:'privacy',4:'right',5:'returnPolicy',6:'model',7:'rights',8:'mediation'}" as="key">
+                <p><f:translate key="site_package.nook:service.{key}" /></p>
+            </f:for>
+            <p>Internet Ombudsstelle · www.ombudsstelle.at · kontakt@ombudsstelle.at</p>
+        </section>
+    </f:if>
+</body>
+</html>

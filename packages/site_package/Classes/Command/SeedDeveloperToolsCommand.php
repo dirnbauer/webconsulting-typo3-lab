@@ -17,6 +17,7 @@ use TYPO3\CMS\Core\DataHandling\DataHandler;
 use TYPO3\CMS\Core\Site\SiteFinder;
 use TYPO3\CMS\Core\Utility\GeneralUtility;
 use Webconsulting\SitePackage\DeveloperTools\DeveloperToolsPayload;
+use Webconsulting\SitePackage\DeveloperTools\ExtensionExamples;
 use Webconsulting\SitePackage\NetresearchTalk\TalkOrdering;
 
 /**
@@ -44,6 +45,7 @@ final class SeedDeveloperToolsCommand extends Command
     public function __construct(
         private readonly ConnectionPool $pool,
         private readonly SiteFinder $sites,
+        private readonly ExtensionExamples $examples,
     ) {
         parent::__construct();
     }
@@ -148,7 +150,11 @@ final class SeedDeveloperToolsCommand extends Command
             ]]], $dryRun, $output, false);
         }
         $payload = $section->payload($resource || $architecture || $feature !== '' ? $after : $root, $resolve);
-        $keys = $this->apply($payload, $dryRun, $output, true);
+        $publish = fn(): array => $this->apply($payload, $dryRun, $output, true);
+        $first = $section->pages()[0] ?? [];
+        $keys = isset($first['example'])
+            ? $this->examples->publishOverview($after, $first, $dryRun, $output, $publish)
+            : $publish();
         if ($dryRun) {
             $stale = $this->staleElements($section, $this->existingPages($section));
             $this->listStale($io, $stale, 'would be deleted');
@@ -159,6 +165,9 @@ final class SeedDeveloperToolsCommand extends Command
             $keys[DeveloperToolsPayload::pageKey('resources')] = $after;
         }
         $this->apply($section->linkPayload($keys), false, $output, false);
+        if (in_array($feature, ['blog', 'news', 'solr'], true)) {
+            $this->examples->linkFromHero($after, (int)$keys[DeveloperToolsPayload::pageKey($first['key'])], $feature);
+        }
         if ($feature === 'jobs') {
             $this->syncApplicationForms((int)$keys[DeveloperToolsPayload::elementKey('jobsapply', 'form')]);
         }

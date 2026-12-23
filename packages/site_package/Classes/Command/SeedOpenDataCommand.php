@@ -28,7 +28,8 @@ final class SeedOpenDataCommand extends Command
     private const int SORTING = 1472;
     private const int PROFILE = 10917;
     private const string PARENT = '/desiderio/extensions';
-    private const string SLUG = self::PARENT . '/open-data';
+    private const string OVERVIEW = self::PARENT . '/open-data';
+    private const string SLUG = self::OVERVIEW . '/catalogue';
     private const string MARKER = 'sitepackage:open-data';
     private const array TYPES = [
         'intro' => 'desiderio_headerpage',
@@ -98,6 +99,7 @@ final class SeedOpenDataCommand extends Command
     {
         $section = $this->child($site->getRootPageId(), '/desiderio');
         $extensions = $this->child($section, self::PARENT);
+        $overview = $this->child($extensions, self::OVERVIEW);
         $members = $this->child($extensions, self::PARENT . '/members');
         $copy = Yaml::parseFile(__DIR__ . '/../../Resources/Private/Data/Content/open-data.yaml');
         $languages = [];
@@ -124,7 +126,7 @@ final class SeedOpenDataCommand extends Command
                 throw new \RuntimeException('Missing member profile or edit form for ' . $code);
             }
 
-            $count += $this->landing($extensions, $id, $text, $dryRun);
+            $count += $this->landing($overview, $id, $text, $dryRun);
             $intro = 0;
             foreach (self::TYPES as $key => $type) {
                 $pid = $key === 'tokens' ? self::PROFILE : self::PAGE;
@@ -202,7 +204,7 @@ final class SeedOpenDataCommand extends Command
         return 1;
     }
 
-    /** @param array{title: string, intro: string, previousIntro: string} $text */
+    /** @param array{title: string, catalogue: string, intro: string, previousIntro: string} $text */
     private function landing(int $parent, int $language, array $text, bool $dryRun): int
     {
         $source = $language === 0 ? 0 : self::PAGE;
@@ -228,7 +230,7 @@ final class SeedOpenDataCommand extends Command
         if (!$dryRun) {
             $this->insert('pages', $identity + [
                 'l10n_source' => $source, 'tx_desiderio_h1_sronly' => 1,
-                'title' => $text['title'], 'nav_title' => $text['title'],
+                'title' => $text['title'], 'nav_title' => $text['catalogue'],
                 'description' => $text['intro'], 'abstract' => $text['intro'],
             ]);
         }

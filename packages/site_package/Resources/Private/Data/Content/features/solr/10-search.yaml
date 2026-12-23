@@ -1,0 +1,27 @@
+key: solrsearch
+parent: root
+slug: /desiderio/extensions/solr/search
+no_search: true
+title: &name
+  en: 'Search across the TYPO3 Lab'
+  de: 'Das gesamte TYPO3 Lab durchsuchen'
+  zh: '搜索整个 TYPO3 Lab'
+  hu: 'Keresés a teljes TYPO3 Labban'
+nav_title:
+  en: 'Site search'
+  de: 'Website-Suche'
+  zh: '站内搜索'
+  hu: 'Keresés a webhelyen'
+description: &intro
+  en: 'Search for “Desiderio” or “TYPO3” and filter by content type. Remove the filter to compare pages, articles and records in one list.'
+  de: 'Suchen Sie nach „Desiderio“ oder „TYPO3“ und filtern Sie nach Inhaltstyp. Entfernen Sie den Filter, um Seiten, Artikel und Datensätze in einer Liste zu vergleichen.'
+  zh: '搜索“Desiderio”或“TYPO3”，然后按内容类型筛选。移除筛选条件，即可在同一列表中比较页面、文章和记录。'
+  hu: 'Keressen rá a „Desiderio” vagy a „TYPO3” kifejezésre, és szűrjön tartalomtípus szerint. A szűrőt törölve egy listában láthatja az oldalakat, cikkeket és rekordokat.'
+blocks:
+  - id: intro
+    type: hero
+    header: *name
+    text: *intro
+  - id: results
+    type: plugin
+    ctype: solr_pi_results

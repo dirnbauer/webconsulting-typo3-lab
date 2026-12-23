@@ -26,3 +26,8 @@ CREATE TABLE tx_sitepackage_publicsite (
     PRIMARY KEY (uid),
     UNIQUE KEY public_site_slug (slug)
 );
+
+# Localized descriptions of the purchased configuration at checkout.
+CREATE TABLE tx_wscommerce_order_item (
+    tx_sitepackage_nook_copy text
+);

@@ -1,0 +1,89 @@
+key: autotranslate
+parent: root
+slug: /desiderio/extensions/autotranslate
+title: &name
+  en: 'Translating a TYPO3 page with Autotranslate'
+  de: 'Eine TYPO3-Seite mit Autotranslate übersetzen'
+  zh: '用 Autotranslate 翻译 TYPO3 页面'
+  hu: 'TYPO3-oldal fordítása az Autotranslate segítségével'
+nav_title: 'Autotranslate'
+description: &intro
+  en: 'Autotranslate creates a language version of a TYPO3 page. Editors can review the translated headings, paragraphs and image descriptions in the same page structure.'
+  de: 'Autotranslate erstellt eine Sprachversion einer TYPO3-Seite. Die Redaktion prüft die übersetzten Überschriften, Absätze und Bildbeschreibungen in der vertrauten Seitenstruktur.'
+  zh: 'Autotranslate 为 TYPO3 页面创建其他语言版本。编辑可以在相同的页面结构中审阅翻译后的标题、段落和图片说明。'
+  hu: 'Az Autotranslate elkészíti egy TYPO3-oldal másik nyelvű változatát. A szerkesztők az eredeti elrendezésben ellenőrizhetik a címeket, bekezdéseket és képleírásokat.'
+abstract: *intro
+example:
+  uid: 12320
+  path: story
+  ctype: desiderio_textmedia
+  label: &demo
+    en: 'Ferry story'
+    de: 'Fährgeschichte'
+    zh: '渡船故事'
+    hu: 'A komp története'
+blocks:
+  - id: intro
+    type: hero
+    eyebrow:
+      en: 'TYPO3 extensions'
+      de: 'TYPO3-Extensions'
+      zh: 'TYPO3 扩展'
+      hu: 'TYPO3-bővítmények'
+    header: *name
+    text: *intro
+  - id: details
+    type: cards
+    header:
+      en: 'From source text to a reviewed translation'
+      de: 'Vom Ausgangstext zur geprüften Übersetzung'
+      zh: '从原文到审校后的译文'
+      hu: 'A forrásszövegtől az ellenőrzött fordításig'
+    items:
+      - icon: file-text
+        title:
+          en: 'Select the fields'
+          de: 'Felder auswählen'
+          zh: '选择字段'
+          hu: 'Mezők kiválasztása'
+        text:
+          en: '<p>The site configuration determines which fields go to the translation provider. A heading and the text beneath it can be translated separately.</p>'
+          de: '<p>Die Website-Konfiguration legt fest, welche Felder der Übersetzungsdienst erhält. Eine Überschrift und der Text darunter lassen sich getrennt übersetzen.</p>'
+          zh: '<p>网站配置决定哪些字段交给翻译服务。标题和下方的正文可以分别翻译。</p>'
+          hu: '<p>A webhely beállításai határozzák meg, mely mezők kerülnek a fordítószolgáltatóhoz. A cím és az alatta lévő szöveg külön fordítható.</p>'
+      - icon: layers
+        title:
+          en: 'Reuse the image'
+          de: 'Ein Bild mehrfach nutzen'
+          zh: '复用图片'
+          hu: 'Közös kép'
+        text:
+          en: '<p>The same photo can appear in both versions. Its alternative text belongs to the image reference on each page, so editors can describe it in context.</p>'
+          de: '<p>Beide Versionen können dasselbe Foto zeigen. Der Alternativtext gehört zur Bildreferenz der jeweiligen Seite und lässt sich an den Kontext anpassen.</p>'
+          zh: '<p>两个版本可以使用同一张照片。替代文本保存在各自页面的图片引用中，编辑可以根据上下文描述图片。</p>'
+          hu: '<p>Mindkét változat ugyanazt a fotót használhatja. Az alternatív szöveg az adott oldal képhivatkozásához tartozik, így a leírás igazodhat a környezetéhez.</p>'
+      - icon: badge-check
+        title:
+          en: 'Check the meaning'
+          de: 'Bedeutung prüfen'
+          zh: '核对含义'
+          hu: 'A jelentés ellenőrzése'
+        text:
+          en: '<p>A word with two meanings can change a whole sentence. Compare names, directions and reference numbers before releasing the translation.</p>'
+          de: '<p>Ein mehrdeutiges Wort kann den Sinn eines ganzen Satzes ändern. Vergleichen Sie vor der Freigabe Namen, Wegbeschreibungen und Kennnummern.</p>'
+          zh: '<p>一个多义词可能改变整句话的意思。发布译文前，请对照检查名称、方向和编号。</p>'
+          hu: '<p>Egy többértelmű szó megváltoztathatja az egész mondat jelentését. Közzététel előtt vesse össze a neveket, az útbaigazításokat és az azonosítókat.</p>'
+  - id: try
+    type: highlight
+    header:
+      en: 'Where is the ferry landing?'
+      de: 'Wo liegt die Anlegestelle?'
+      zh: '渡口在哪里？'
+      hu: 'Hol a kompkikötő?'
+    html:
+      en: '<p>Switch between English and German in the story. Check the riverbank directions and the label <strong>F17</strong>. This example uses a local translation memory prepared for the story.</p>'
+      de: '<p>Wechseln Sie in der Geschichte zwischen Englisch und Deutsch. Prüfen Sie die Uferangabe und die Kennzeichnung <strong>F17</strong>. Für das Beispiel gibt es einen lokalen Übersetzungsspeicher mit den Texten der Geschichte.</p>'
+      zh: '<p>在故事页切换英语和德语，核对河岸方向和标签 <strong>F17</strong>。本示例使用专为这个故事准备的本地翻译记忆库。</p>'
+      hu: '<p>Váltson az angol és a német történet között. Ellenőrizze a folyópart megjelölését és az <strong>F17</strong> címkét. A példa a történethez készített helyi fordítási memóriát használja.</p>'
+    link: 't3://page?uid=12320'
+    link_text: *demo

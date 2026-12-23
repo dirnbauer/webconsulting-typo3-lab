@@ -4,14 +4,38 @@
       xmlns:shop="http://typo3.org/ns/Webconsulting/SitePackage/Components/ShopCollection"
       xmlns:commerce="http://typo3.org/ns/WapplerSystems/Commerce/ViewHelpers"
       data-namespace-typo3-fluid="true">
+<f:asset.css identifier="nook-options" href="EXT:site_package/Resources/Public/Css/nook-options.css" />
 <f:if condition="!{editing}"><f:variable name="specs" value="{site:nookSpecifications()}" /></f:if>
 <ul class="nook-lines">
-    <f:for each="{lines}" as="line">
-        <li class="nook-line">
-            <f:variable name="link" value="{f:uri.page(pageUid:settings.detailPid, additionalParams:{tx_wscommerce_productdetail:{controller:'Product',action:'show',product:line.linkProduct}})}" />
+    <f:for each="{site:nookCartRows(lines:lines, editing:editing)}" as="line">
+        <li class="nook-line" data-product-type="{line.productType}" data-sku="{line.sku}">
+            <f:if condition="{line.linkProduct}">
+                <f:then>
+                    <f:variable name="link" value="{f:uri.page(pageUid:settings.detailPid, additionalParams:{tx_wscommerce_productdetail:{controller:'Product',action:'show',product:line.linkProduct}})}" />
+                </f:then>
+                <f:else>
+                    <f:variable name="nav" value="{site:nookNavigation()}" />
+                    <f:variable name="link" value="{f:uri.page(pageUid:nav.shopPid, section:'collection')}" />
+                </f:else>
+            </f:if>
             <a class="nook-preview" href="{link}">
                 <f:if condition="{line.image}"><f:image image="{line.image}" maxWidth="276" alt="" /></f:if>
-                <span><strong>{line.title}</strong><small>{line.sku} · <commerce:price amount="{line.unitPrice}" currency="{currency}" /></small><f:if condition="!{editing}"><small data-specs>{specs.{line.sku}}</small></f:if></span>
+                <span>
+                    <strong>{line.title}</strong>
+                    <small>{line.sku} · <commerce:price amount="{line.unitPrice}" currency="{currency}" /></small>
+                    <f:if condition="!{editing}">
+                        <small data-specs><f:if condition="{line.childSpecs}"><f:then>{line.childSpecs}</f:then><f:else>{specs.{line.sku}}</f:else></f:if></small>
+                    </f:if>
+                    <f:for each="{line.variant}" as="axis"><small>{axis.label} · {axis.text}</small></f:for>
+                    <f:for each="{line.options}" as="option"><small>{option.title} · <span class="nook-option-value">{option.value}</span></small></f:for>
+                    <f:for each="{line.linkTitles}" as="file"><small><f:translate key="site_package.product_types:kind.downloadable" /> · {file}</small></f:for>
+                    <f:for each="{line.parts}" as="part">
+                        <small class="nook-bundle-part">
+                            {part.bundleOption} · {part.quantity} × {part.title}
+                            <f:if condition="!{part.bundleFixed}"> · <commerce:price amount="{part.rowTotal}" currency="{currency}" /></f:if>
+                        </small>
+                    </f:for>
+                </span>
             </a>
             <f:if condition="{editing}">
                 <span class="nook-line-subtotal"><f:translate key="site_package.nook:subtotal" /> ({line.quantity})</span>
@@ -22,7 +46,7 @@
                     <div class="nook-edit">
                         <div class="nook-edit-qty">
                             <shop:quantity name="tx_wscommerce_cart[quantities][{line.uid}]" value="{line.quantity}" label="{line.title}"
-                                           min="{1}" max="{line.maxQuantity}" step="{line.quantityStep}" />
+                                           min="{line.quantityStep}" max="{line.maxQuantity}" step="{line.quantityStep}" />
                             <d:atom.button type="submit" variant="ghost" size="sm"><f:translate key="site_package.nook:update" /><span class="sr-only"> {line.title}</span></d:atom.button>
                         </div>
                         <d:atom.button type="submit" variant="ghost" size="sm" class="nook-remove"

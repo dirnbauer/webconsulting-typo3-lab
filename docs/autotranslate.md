@@ -1,14 +1,15 @@
 # Autotranslate in Desiderio
 
-[The ferry that moved on paper](https://webconsulting-typo3-lab.ddev.site/desiderio/extensions/autotranslate/) and
-[Wie die Fähre auf dem Papier umzog](https://webconsulting-typo3-lab.ddev.site/de/desiderio/extensions/autotranslate/)
+[The ferry that moved on paper](https://webconsulting-typo3-lab.ddev.site/desiderio/extensions/autotranslate/story/) and
+[Wie die Fähre auf dem Papier umzog](https://webconsulting-typo3-lab.ddev.site/de/desiderio/extensions/autotranslate/story/)
 are two languages of one TYPO3 page. The English original has UID 12320.
-Its parent is the existing Styled extensions overview. The menu lists the
-page automatically.
+The [Autotranslate overview](https://webconsulting-typo3-lab.ddev.site/desiderio/extensions/autotranslate/)
+links to the story under Styled extensions.
 
 ## Reproduce the offline example
 
 ```sh
+ddev exec vendor/bin/typo3 sitepackage:seed-developer-tools --feature=autotranslate
 ddev exec vendor/bin/typo3 sitepackage:seed-autotranslate --translate-de-local --dry-run
 ddev exec vendor/bin/typo3 sitepackage:seed-autotranslate --translate-de-local
 ```
@@ -41,8 +42,8 @@ service or API key is needed.
 calls EXT:autotranslate 3.8’s `Translator::translateWithResult()` with the
 source page UID and then each of the six owned element UIDs. It always passes
 language 1 and create-only mode. The extension localizes the records and
-their media references and stamps `autotranslate_last`. The two languages
-share the menu label and slug. The command never visits subpages or runs
+their media references and stamps `autotranslate_last`. Both versions use
+the same slug and have their own menu labels. The command never visits subpages or runs
 the batch queue. It preserves existing German records, including editorial
 corrections. Later source changes therefore need German editorial review.
 

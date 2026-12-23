@@ -4,12 +4,12 @@ declare(strict_types=1);
 
 namespace Webconsulting\SitePackage\ViewHelpers;
 
+use TYPO3\CMS\Core\Core\Environment;
 use TYPO3\CMS\Core\Site\Entity\SiteLanguage;
 use WapplerSystems\Commerce\Checkout\CheckoutSummary;
 use Webconsulting\Desiderio\ViewHelpers\AbstractRequestAwareViewHelper;
 use Webconsulting\SitePackage\Features\Shop\DemoDocuments;
 use Webconsulting\SitePackage\Features\Shop\DemoOrders;
-use Webconsulting\SitePackage\Features\Shop\NookTranslations;
 
 final class NookServiceViewHelper extends AbstractRequestAwareViewHelper
 {
@@ -31,23 +31,46 @@ final class NookServiceViewHelper extends AbstractRequestAwareViewHelper
         if ($summary instanceof CheckoutSummary) {
             return ['token' => $this->orders->token($owner, 'place', 0, $summary)];
         }
-        $history = $this->orders->history($owner);
-        // The Commerce order keeps its canonical product titles. Mirror the PDF
-        // language here, including when a guest returns via a different storefront.
         $language = $this->request()?->getAttribute('language');
-        $copy = $history !== [] && $language instanceof SiteLanguage
-            ? NookTranslations::read($language->getLocale()->getLanguageCode()) : [];
+        $locale = $language instanceof SiteLanguage ? $language->getLocale()->getLanguageCode() : 'en';
+        $history = $this->orders->history($owner, 0, $locale);
+        $format = new \IntlDateFormatter(
+            $language instanceof SiteLanguage ? (string)$language->getLocale() : 'en',
+            \IntlDateFormatter::MEDIUM,
+            \IntlDateFormatter::SHORT,
+            'Europe/Vienna',
+        );
         foreach ($history as &$order) {
+            $order['placed'] = $format->format((int)$order['crdate']);
+            $order['paymentLabels'] = $order['digitalOnly'] ? 'digital' : 'service';
+            $order['hasFiles'] = !$order['canceled_at'] && in_array('downloadable', array_column($order['lines'], 'product_type'), true);
+            foreach ($order['downloads'] as &$file) {
+                $file['until'] = DemoDocuments::date($file['expires_at']);
+            }
+            unset($file);
+            $order['state'] = match (true) {
+                isset($order['demo']['credit']) => 'refunded',
+                $order['canceled_at'] && $order['payment_status'] === 'paid' => 'refunding',
+                (bool)$order['canceled_at'] => 'withdrawn',
+                (bool)$order['paid_at'] => $order['digitalOnly'] ? 'settled' : 'paid',
+                $order['digitalOnly'] => 'payment',
+                default => 'pending',
+            };
             foreach ($order['lines'] as &$line) {
-                $line['title'] = $copy[$line['sku']]['name'] ?? $line['title'];
+                // Reuse the 128 px thumbnail prepared for the product finder.
+                $path = '/nook/' . $line['catalogueSku'] . '/1.webp';
+                if (preg_match('/^NK-[0-9]{3}$/D', $line['catalogueSku']) && is_file(Environment::getPublicPath() . '/fileadmin' . $path)) {
+                    $line['image'] = '1:' . $path;
+                }
             }
             unset($line);
+            $order['additionalLines'] = array_splice($order['lines'], 3);
             foreach (['cash', 'withdraw', 'refund', ...DemoDocuments::TYPES] as $action) {
                 if (!in_array($action, DemoDocuments::TYPES, true) || $this->documents->available($order, $action)) {
                     $order['tokens'][$action] = $this->orders->token($owner, $action, (int)$order['uid']);
                 }
             }
-            foreach (['crdate', 'paid_at', 'canceled_at'] as $field) {
+            foreach (['paid_at', 'canceled_at'] as $field) {
                 if ($order[$field]) {
                     $order['date'][$field] = DemoDocuments::date((int)$order[$field]);
                 }

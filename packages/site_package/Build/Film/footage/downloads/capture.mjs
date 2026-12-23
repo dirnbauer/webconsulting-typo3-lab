@@ -70,7 +70,7 @@ try {
             await region(two, file('denied'), { at: title, left: 24, top: 30, width: 700, text: two.getByText('Did somebody send you this link?').first() });
             const nobody = await tab();
             await nobody.goto(copied);
-            if (!/\/features\/login\//.test(nobody.url())) throw new Error('A visitor without login did not reach the login page.');
+            if (!/\/desiderio\/extensions\/login\/form\//.test(nobody.url())) throw new Error('A visitor without login did not reach the login page.');
             await sleep(1000);
             if (wanted('members')) await region(nobody, file('login'), { at: nobody.getByText('Username', { exact: true }).first(), left: 24, top: 60, width: 700, text: nobody.getByText('Forgot your password?').first() });
             await nobody.context().close();

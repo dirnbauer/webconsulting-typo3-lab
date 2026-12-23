@@ -51,7 +51,7 @@ export default Object.fromEntries([hubFilm({
             chapter: 'A copied link',
             answer: [
                 pic('denied', { textPx: 59, url: `${HOST}/securedl/…`, label: label('Another member: refused') }),
-                pic('login', { textPx: 43, url: `${HOST}/desiderio/extensions/login/`, label: label('Without a login'), cue: 'visitor', lockFrame: true }),
+                pic('login', { textPx: 43, url: `${HOST}/desiderio/extensions/login/form/`, label: label('Without a login'), cue: 'visitor', lockFrame: true }),
             ],
             say: 'If another member opens a copied link, access is denied. A visitor without a login is sent to the login page.',
         },

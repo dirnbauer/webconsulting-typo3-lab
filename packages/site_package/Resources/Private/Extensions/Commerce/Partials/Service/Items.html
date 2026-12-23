@@ -1,0 +1,21 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers"
+      xmlns:d="http://typo3.org/ns/Webconsulting/Desiderio/Components/ComponentCollection"
+      xmlns:commerce="http://typo3.org/ns/WapplerSystems/Commerce/ViewHelpers"
+      data-namespace-typo3-fluid="true">
+<ul>
+    <f:for each="{lines}" as="line">
+        <li>
+            <f:if condition="{line.image}">
+                <f:then><f:image src="{line.image}" width="128c" height="128c" alt="" loading="lazy" decoding="async" /></f:then>
+                <f:else><span class="nook-doc-icon"><d:atom.icon name="tag" /></span></f:else>
+            </f:if>
+            <div>
+                <strong>{line.title}</strong>
+                <f:if condition="{line.details}"><p class="nook-details">{line.details}</p></f:if>
+                <p>{line.sku} <span>·</span> {line.quantity} × <commerce:price amount="{line.unit_price}" currency="EUR" /></p>
+            </div>
+            <strong><commerce:price amount="{line.row_total}" currency="EUR" /></strong>
+        </li>
+    </f:for>
+</ul>
+</html>

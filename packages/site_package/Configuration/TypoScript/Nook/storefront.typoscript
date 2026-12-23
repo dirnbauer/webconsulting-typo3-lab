@@ -1,6 +1,6 @@
 # Only the Nook pages use the shop components. Keep the upstream plugin and
 # controller actions for the catalogue and cart, without the stock CSS layout.
-[traverse(page, "slug") matches "#^/desiderio/extensions/shop(/|$)#"]
+[traverse(page, "slug") matches "#^/desiderio/extensions/shop/#"]
 plugin.tx_wscommerce.view {
   templateRootPaths.200 = EXT:site_package/Resources/Private/Extensions/Commerce/Templates/
   partialRootPaths.200 = EXT:site_package/Resources/Private/Extensions/Commerce/Partials/

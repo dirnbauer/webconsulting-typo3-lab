@@ -142,10 +142,11 @@ routeEnhancers:
         routeFieldName: name
   # EXT:blog's post list pager (imported below) claims /page-{page} on every
   # page, so /resources/news/page-2/ resolved to the blog pager and the news list stayed
-  # on page 1. The blog post list lives on the success stories page only.
+  # on page 1. Only the two pages with a blog post list use this pager.
   BlogPosts:
     limitToPages:
       - 987
+      - 'page["slug"] == "/desiderio/extensions/blog/posts"'
   # Topic "jobs" (EXT:jobapplications, /desiderio/extensions/jobs): short addresses for the
   # list's pages, a job and its form. The pages are named by their slug because
   # their uids differ between installations.
