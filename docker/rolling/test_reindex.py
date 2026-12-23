@@ -62,11 +62,23 @@ class ReindexTest(unittest.TestCase):
             self.assertIn('--generation=green', cmd)
         self.assertEqual(['--index', '--verify'], first[-2:])
         self.assertEqual('--check', second[-1])
+        script = second[second.index('-ec') + 1]
+        self.assertIn('as_www php "$@"; exec setpriv', script)
+        self.assertIn('sitepackage:research --no-interaction', script)
+        self.assertNotIn('--seed', script)
+        self.assertNotIn('sitepackage:research', ' '.join(first))
+
+    def test_atlas_requires_standby_and_full_scope(self):
+        for site, target in [(None, None), ('505', 'green')]:
+            with self.assertRaises(RuntimeError):
+                reindex.worker(self.source, 'a' * 40, 'finish', site=site, target=target)
+        self.run_cmd.assert_not_called()
 
     def test_check_does_not_index(self):
         reindex.run('check')
         args = self.run_cmd.call_args.args[0]
         self.assertEqual('--check', args[-1])
+        self.assertNotIn('sitepackage:research', ' '.join(args))
         self.assertNotIn('--index', args)
 
     def test_refuse_overlap_or_mismatched_release(self):

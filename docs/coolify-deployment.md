@@ -634,7 +634,10 @@ before a new build. Before reverting to a pre-switch application release,
 ensure blue is serving and current.
 
 The worker and each child must agree on the inactive generation. After indexing
-the controller rechecks every queue and compares live and candidate counts per
+the controller rechecks every queue. It then runs `sitepackage:research` on
+the standby to rebuild the Research Atlas under its own German site hash.
+This step runs without seeding, moving pages or refreshing external sources.
+The controller compares live and candidate counts per
 language, site and record type. Missing sites, losses over 10% in any type
 or changes to the serving index stop publication. Review intentional removals
 before adjusting thresholds. A single atomic rename of `solr-slot` on the

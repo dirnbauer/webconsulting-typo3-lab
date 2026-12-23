@@ -39,7 +39,7 @@ def run(action, site=None, only=None):
             def build(target):
                 worker(source, sha, 'index', target=target)
                 # Re-read all queues, including sites processed early in the run.
-                worker(source, sha, 'check', target=target)
+                worker(source, sha, 'finish', target=target)
             return solr_slots.switch(source, slot, build)
         worker(source, sha, action, site, only)
 
@@ -50,6 +50,15 @@ def worker(source, sha, action, site=None, only=None, target=None):
     opt, env = r.container_options(source, sha, 'typo3-lab-solr-indexer', 'indexer')
     if target:
         opt += ['--env', 'LAB_SOLR_TARGET=' + target]
+    # The Research Atlas uses a separate site hash outside EXT:solr's queues.
+    # First check all queues and the target with the same environment. Only
+    # then run the Atlas indexer (without --seed or --move) in a fresh PHP CLI.
+    finish = action == 'finish'
+    r.require(not finish or (target in ('blue', 'green') and not site and not only),
+              'Only finish a full standby build')
+    execute = 'exec setpriv --reuid=www-data --regid=www-data --init-groups php '
+    script = ('as_www php "$@"; ' + execute + '-d memory_limit=1536M vendor/bin/typo3 sitepackage:research --no-interaction'
+              if finish else execute + '"$@"')
     cmd = ['docker', 'run', '--rm', '--init', '--cpus', '1.5', '--cpu-shares', '256',
            *opt, '--entrypoint', '/bin/sh', source['Image'], '-ec',
            # First boot writes settings.php. Only touch this container's local
@@ -59,7 +68,7 @@ def worker(source, sha, action, site=None, only=None, target=None):
            # the queue manager and its first worker share the memory budget.
            'as_www() { setpriv --reuid=www-data --regid=www-data --init-groups "$@"; }; '
            'as_www php -d memory_limit=1536M vendor/bin/typo3 cache:warmup --group system --no-interaction; '
-           'exec setpriv --reuid=www-data --regid=www-data --init-groups php "$@"', 'php',
+           + script, 'php',
            '-d', 'memory_limit=1536M', 'vendor/bin/typo3', 'sitepackage:solr:reindex',
            '--no-interaction']
     if target:
@@ -68,7 +77,7 @@ def worker(source, sha, action, site=None, only=None, target=None):
         cmd.append('--site=' + site)
     if only:
         cmd.append('--only=' + only)
-    cmd.extend(['--index', '--verify'] if action == 'index' else ['--' + action])
+    cmd.extend(['--index', '--verify'] if action == 'index' else ['--check' if finish else '--' + action])
     subprocess.run(cmd, check=True, env=env)
 
 
