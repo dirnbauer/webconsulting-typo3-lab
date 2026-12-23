@@ -1,4 +1,5 @@
 <html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers"
+      xmlns:di="http://typo3.org/ns/Webconsulting/Desiderio/ViewHelpers"
       xmlns:d="http://typo3.org/ns/Webconsulting/Desiderio/Components/ComponentCollection"
       xmlns:shop="http://typo3.org/ns/Webconsulting/SitePackage/Components/ShopCollection"
       xmlns:site="http://typo3.org/ns/Webconsulting/SitePackage/ViewHelpers"
@@ -7,6 +8,7 @@
 <f:section name="Main">
     <f:asset.css identifier="nook-options" href="EXT:site_package/Resources/Public/Css/nook-options.css" />
     <f:variable name="product" value="{detail.product}" />
+    <di:breadcrumbTitle label="{product.title}" />
     <article class="nook-detail" data-sku="{product.sku}" data-product-type="{product.type}">
         <shop:gallery images="{detail.images}" label="{product.title}" />
         <div class="nook-detail-copy">
