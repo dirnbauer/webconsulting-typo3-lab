@@ -1,0 +1,27 @@
+key: eventssolr
+parent: events
+slug: /desiderio/extensions/events/solr-search
+title: &name
+  en: 'Event search with Solr'
+  de: 'Veranstaltungssuche mit Solr'
+  zh: '用 Solr 搜索活动'
+  hu: 'Rendezvénykeresés Solrral'
+nav_title:
+  en: 'Solr search with filters'
+  de: 'Solr-Suche mit Filtern'
+  zh: 'Solr 多条件搜索'
+  hu: 'Solr-keresés szűrőkkel'
+description: &description
+  en: 'Search the full text of 24 AI conferences. Combine filters for topic, month, location and price, then sort the results by date or relevance.'
+  de: 'Durchsuchen Sie die Texte aller 24 KI-Konferenzen. Kombinieren Sie Filter für Thema, Monat, Ort und Preis und sortieren Sie die Treffer nach Datum oder Relevanz.'
+  zh: '在 24 场人工智能会议的介绍和议程中进行全文搜索。可组合使用主题、月份、地点和价格筛选条件，并按日期或相关性排序。'
+  hu: 'Keressen a 24 MI-konferencia teljes szövegében. Szűrjön téma, hónap, helyszín és ár szerint, majd rendezze a találatokat dátum vagy relevancia alapján.'
+blocks:
+  - id: intro
+    type: hero
+    eyebrow: 'Apache Solr'
+    header: *name
+    text: *description
+  - id: results
+    type: plugin
+    ctype: solr_pi_results

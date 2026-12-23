@@ -1,0 +1,28 @@
+<html xmlns:lab="http://typo3.org/ns/Webconsulting/SitePackage/Components/ComponentCollection"
+      xmlns:d="http://typo3.org/ns/Webconsulting/Desiderio/Components/ComponentCollection"
+      data-namespace-typo3-fluid="true">
+<f:argument name="search" type="object" optional="true"/>
+<f:argument name="additionalFilters" type="array" optional="true"/>
+<f:argument name="pluginNamespace" type="string"/>
+<f:argument name="resultSet" type="object"/>
+<f:section name="Form">
+    <lab:molecule.recordSearchForm namespace="{pluginNamespace}" additionalFilters="{additionalFilters}" domain="site_package.eventsearch" />
+    <nav class="mt-4 flex flex-wrap items-center gap-2" aria-label="{f:translate(key: 'site_package.eventsearch:examples')}">
+        <span class="text-sm font-medium text-muted-foreground"><f:translate key="site_package.eventsearch:examples" /></span>
+        <d:atom.button variant="outline" size="sm" href="{f:uri.page(additionalParams: {tx_solr: {filter: {0: 'eventPrice:free'}}})}">
+            <d:atom.icon name="tag" size="sm" /> <f:translate key="site_package.eventsearch:free" />
+        </d:atom.button>
+        <d:atom.button variant="outline" size="sm" href="{f:uri.page(additionalParams: {tx_solr: {filter: {0: 'eventMonth:2027-02'}}})}">
+            <d:atom.icon name="calendar" size="sm" /> <f:translate key="site_package.eventsearch:february" />
+        </d:atom.button>
+        <d:atom.button variant="outline" size="sm" href="{f:uri.page(additionalParams: {tx_solr: {filter: {0: 'country:CN'}}})}">
+            <d:atom.icon name="map-pin" size="sm" /> <f:translate key="site_package.eventsearch:china" />
+        </d:atom.button>
+        <f:if condition="{resultSet.usedQuery.rawSearchTerm} || {resultSet.usedSearchRequest.activeFacets}">
+            <d:atom.button variant="ghost" size="sm" href="{f:uri.page()}">
+                <f:translate key="site_package.eventsearch:all" />
+            </d:atom.button>
+        </f:if>
+    </nav>
+</f:section>
+</html>

@@ -1,0 +1,56 @@
+# The same restriction applies to the results and their type 7384 suggestions.
+[traverse(page, "slug") == "/desiderio/extensions/events/solr-search"]
+plugin.tx_solr.view.partialRootPaths.220 = EXT:site_package/Resources/Private/Solr/Events/Partials/
+plugin.tx_solr.suggest {
+  numberOfSuggestions = 4
+  showTopResults = 1
+  numberOfTopResults = 4
+}
+
+# These facets normally require selecting Events in the site-wide type facet.
+lib.eventSearch.facets < plugin.tx_solr.search.faceting.facets
+lib.eventSearch.sorts < plugin.tx_solr.search.sorting.options
+plugin.tx_solr.search {
+  initializeWithEmptyQuery = 1
+  showResultsOfInitialEmptyQuery = 1
+  keepExistingParametersForNewSearches = 1
+  lastSearches = 0
+  frequentSearches = 0
+  query {
+    allowEmptyQuery = 1
+    filter.events = type:tx_sfeventmgt_domain_model_event
+    queryFields = title^30.0, keywords^10.0, content^4.0
+    sortBy = eventStart_dateS asc
+  }
+
+  faceting.facets >
+  faceting.facets {
+    type < lib.eventSearch.facets.type
+    eventTopic < lib.eventSearch.facets.eventTopic
+    eventTopic.requirements >
+    eventMonth < lib.eventSearch.facets.eventMonth
+    eventMonth.requirements >
+    eventPrice < lib.eventSearch.facets.eventPrice
+    eventPrice.requirements >
+    eventFormat < lib.eventSearch.facets.eventFormat
+    eventFormat.requirements >
+    eventAttendance < lib.eventSearch.facets.eventAttendance
+    eventAttendance.requirements >
+    eventRegion < lib.eventSearch.facets.eventRegion
+    eventRegion.requirements >
+    country < lib.desiderioSolr.facets.country
+    city < lib.desiderioSolr.facets.city
+  }
+
+  sorting.options >
+  sorting.options {
+    relevance < lib.eventSearch.sorts.relevance
+    start {
+      field = eventStart_dateS
+      label = TEXT
+      label.data = LLL:EXT:site_package/Resources/Private/Language/eventsearch.xlf:start
+    }
+    title < lib.eventSearch.sorts.title
+  }
+}
+[END]

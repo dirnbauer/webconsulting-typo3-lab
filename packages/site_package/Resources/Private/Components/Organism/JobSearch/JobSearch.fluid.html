@@ -1,31 +1,11 @@
 <html xmlns:d="http://typo3.org/ns/Webconsulting/Desiderio/Components/ComponentCollection"
-      xmlns:s="http://typo3.org/ns/ApacheSolrForTypo3/Solr/ViewHelpers"
+      xmlns:lab="http://typo3.org/ns/Webconsulting/SitePackage/Components/ComponentCollection"
       data-namespace-typo3-fluid="true">
 <f:argument name="namespace" type="string"/>
 <f:argument name="query" type="string" optional="true" default=""/>
 <f:argument name="additionalFilters" type="array" optional="true" default="{}"/>
 
-<d:molecule.card class="tx-solr-search-form d-solr-command" attributes="{data-shadcn-pattern: 'command-palette'}">
-    <s:searchForm id="tx-solr-search-form-pi-results" additionalFilters="{additionalFilters}"
-                  suggestHeader="{f:translate(key: 'site_package.jobsearch:suggest')}"
-                  data-suggest-allow-empty="true" role="search">
-        <f:for each="{existingParameters}" key="name" as="value">
-            <f:if condition="{name} != '[page]'">
-                <input type="hidden" name="{namespace}{name}" value="{value}" />
-            </f:if>
-        </f:for>
-        <div class="d-solr-command__bar">
-            <span class="d-solr-command__icon" aria-hidden="true"><d:atom.icon name="search" size="sm" /></span>
-            <d:atom.input type="search" name="{namespace}[q]" value="{q}" class="tx-solr-q js-solr-q d-solr-command__input"
-                placeholder="{f:translate(key: 'site_package.jobsearch:placeholder')}"
-                attributes="{maxlength: 50, autocomplete: 'off', aria-label: '{f:translate(key: \'site_package.jobsearch:query\')}',
-                    data-d-solr-suggest: '', data-d-solr-type-label-jobs: '{f:translate(key: \'desiderio.search:contentType.jobs\')}'}" />
-            <d:atom.button type="submit" class="tx-solr-submit d-solr-command__submit">
-                <f:translate key="desiderio.labels:solr.search.submit" />
-            </d:atom.button>
-        </div>
-    </s:searchForm>
-</d:molecule.card>
+<lab:molecule.recordSearchForm namespace="{namespace}" additionalFilters="{additionalFilters}" domain="site_package.jobsearch" />
 <f:variable name="vienna" value="{f:translate(key: 'site_package.jobsearch:vienna')}" />
 <f:variable name="entry" value="{f:translate(key: 'site_package.jobsearch:entry')}" />
 <nav class="mt-4 flex flex-wrap items-center gap-2" aria-label="{f:translate(key: 'site_package.jobsearch:examples')}">

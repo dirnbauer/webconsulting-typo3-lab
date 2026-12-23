@@ -205,6 +205,32 @@ tools seed and translation steps above. On the first installation of the content
 publish its assets with `ddev exec vendor/bin/typo3 content-blocks:assets:publish` and
 flush the system caches.
 
+## Event search pages
+
+The two searches under `/desiderio/extensions/events/` share the same 24 sample
+conferences. The `search/` page uses sf_event_mgt for keywords and a date range.
+The `solr-search/` page uses the EventSearch site set for both suggestions and
+full-text results. It reuses Desiderio's event index. For a quick check, choose
+**February 2027** and search for **Berlin**. Only the Berlin conference should remain.
+
+After changing `Data/Content/features/events/`, update the translation memory
+and seed the pages in the web container.
+
+```sh
+php packages/site_package/Build/Scripts/build-developer-tools-memory.php --feature=events
+vendor/bin/typo3 sitepackage:seed-developer-tools --feature=events
+```
+
+Set `EVENTS_SOLR_UID` to the default-language page ID printed for
+`/desiderio/extensions/events/solr-search`. The ID varies by installation.
+Translate the overview and all four menu entries together.
+
+```sh
+vendor/bin/typo3 sitepackage:content:translate --site=desiderio --pages="10921,10922,10923,10924,${EVENTS_SOLR_UID:?Set the Solr search page UID}" --fail-on-missing
+vendor/bin/typo3 cache:flush --group=system
+vendor/bin/typo3 cache:flush --group=pages
+```
+
 ## TYPO3 project reports, software factories and the Austrian directory
 
 Edit the four languages in `packages/site_package/Resources/Private/Data/Content/`.

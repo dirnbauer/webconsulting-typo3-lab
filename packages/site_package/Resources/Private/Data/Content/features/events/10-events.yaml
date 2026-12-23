@@ -64,15 +64,27 @@ blocks:
       - icon: search
         link: '@page:eventssearch'
         title:
-          en: 'Event search'
-          de: 'Veranstaltungssuche'
-          zh: '活动搜索'
-          hu: 'Rendezvénykeresés'
+          en: 'Keyword and date search'
+          de: 'Stichwort- und Datumssuche'
+          zh: '按关键词和日期搜索'
+          hu: 'Kulcsszó és dátum szerinti keresés'
         text:
           en: 'Find events by a word and a period.'
           de: 'Finden Sie Veranstaltungen nach Stichwort und Zeitraum.'
           zh: '按关键词和时间段查找活动。'
           hu: 'Rendezvények keresése szó és időszak szerint.'
+      - icon: layers
+        link: '@page:eventssolr'
+        title:
+          en: 'Solr search with filters'
+          de: 'Solr-Suche mit Filtern'
+          zh: 'Solr 多条件搜索'
+          hu: 'Solr-keresés szűrőkkel'
+        text:
+          en: 'Search the full programme and filter by month, location or price.'
+          de: 'Durchsuchen Sie das Programm und filtern Sie nach Monat, Ort oder Preis.'
+          zh: '搜索完整议程，并按月份、地点或价格筛选。'
+          hu: 'Keressen a teljes programban, és szűrjön hónap, helyszín vagy ár szerint.'
       - icon: file-text
         link: '/desiderio/extensions/events/event/ai-paris-2027'
         title:
