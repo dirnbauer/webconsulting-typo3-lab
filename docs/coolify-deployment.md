@@ -614,13 +614,41 @@ cd /var/lib/typo3-lab-rollout/bin
 python3 -B reindex.py --check                    # queue and core counts only
 python3 -B reindex.py --pending                  # process queued changes and verify
 python3 -B reindex.py --index --site=505         # rebuild one site and verify
-python3 -B reindex.py --index                    # all sites after a full database push
+python3 -B reindex.py --index                    # all sites on standby, validate, switch
+python3 -B reindex.py --rollback                 # previous verified generation, once
 ```
 
-Prefer `--pending` when TYPO3 has queued the edits. It cannot discover direct
-SQL changes. A rebuild deletes matching documents before replacing them, so
-search results are temporarily incomplete. Scope it with `--site` and, when
-appropriate, `--only=pages`. For content changes flush only the pages group
+The **unfiltered** `--index` builds in parallel with live searches. Each PHP
+request pins all four languages and both endpoints to one generation. Blue
+is the original Compose service. Green runs the same immutable Solr image on
+the private network with a separate data volume, no published port, restart
+unless stopped and a second 1536 MiB memory limit. Keep both services running.
+
+Install `solr_slots.py` and `reindex.py` next to the matching `rollout.py` under
+the rollout lock. Deploy the application with LabConnectionManager before
+the first switch. Once per new host run `python3 -B reindex.py --provision`
+and wait for `docker inspect -f '{{.State.Health.Status}}' typo3-lab-solr-green`
+to report healthy. Never replace or clean up the serving volume. When changing
+Solr images or schemas, coordinate both generations and verify compatibility
+before a new build. Before reverting to a pre-switch application release,
+ensure blue is serving and current.
+
+The worker and each child must agree on the inactive generation. After indexing
+the controller rechecks every queue and compares live and candidate counts per
+language, site and record type. Missing sites, losses over 10% in any type
+or changes to the serving index stop publication. Review intentional removals
+before adjusting thresholds. A single atomic rename of `solr-slot` on the
+existing read-only application mount selects all cores. Failed search probes
+restore the previous value. The rollback snapshot is valid only until the
+next full build and only if the previous index remains unchanged. A rollback
+can hide edits made since cutover. Reconcile those edits with a new full run.
+
+TYPO3's database queue is shared. Schedule a quiet window for edits, avoid
+other index writers and repeat the entire `--index` after an interrupted build.
+Use `--pending` for normal queued edits. It cannot discover direct SQL changes.
+Scoped `--site` and `--only` rebuilds still replace matching documents **in
+place** and may temporarily omit results. For uninterrupted search use
+the unfiltered rebuild. Flush only the pages group after content changes
 (`cache:flush --group pages`). A full cache flush forces concurrent Apache
 workers to recompile the system caches.
 
@@ -630,8 +658,7 @@ processes. The indexer now uses the active image with a private cache, a
 2304 MiB memory limit and 1.5 CPUs. It never serves traffic or runs migrations.
 System caches warm in a separate process. The queue manager runs at most
 50 items per PHP worker, sequentially, so rendering state cannot accumulate
-over the entire site. If interrupted after a site was queued, resume with
-`--pending` for that site. Rebuild any sites not yet queued separately.
+over the entire site.
 Docker removes the temporary container and its cache on exit.
 
 ## Memory: why Apache is capped at six workers

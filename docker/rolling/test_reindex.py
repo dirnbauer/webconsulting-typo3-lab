@@ -53,6 +53,16 @@ class ReindexTest(unittest.TestCase):
         self.assertEqual(['--site=505,69', '--only=pages', '--index', '--verify'],
                          self.run_cmd.call_args.args[0][-4:])
 
+    def test_full_rebuild_targets_standby_and_rechecks_all_sites(self):
+        with patch('solr_slots.switch', side_effect=lambda src, slot, build: build('green')):
+            reindex.run('index')
+        first, second = [call.args[0] for call in self.run_cmd.call_args_list]
+        for cmd in (first, second):
+            self.assertIn('LAB_SOLR_TARGET=green', cmd)
+            self.assertIn('--generation=green', cmd)
+        self.assertEqual(['--index', '--verify'], first[-2:])
+        self.assertEqual('--check', second[-1])
+
     def test_check_does_not_index(self):
         reindex.run('check')
         args = self.run_cmd.call_args.args[0]
