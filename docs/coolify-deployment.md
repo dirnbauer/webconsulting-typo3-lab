@@ -531,12 +531,32 @@ identifiers that were deleted after creation. Review the audit history before
 drawing conclusions about a missing row. Removing the earlier diagnostic
 customization requires no change to credentials, audit rows or keys.
 
+Run [the inventory comparison](../Build/Scripts/check-vault-inventory.sql)
+in a dedicated read-only MariaDB session against the same database as
+`vendor/bin/typo3 vault:doctor --format=json`. It returns counts and audit
+UID ranges without printing secret names or values. Compare `missing` with
+the native finding. A failed create alone does not establish that a row
+ever existed. A successful delete explains an absence only if it follows
+the last successful create. A later re-creation or a failed delete leaves
+the case open. Soft-deleted rows still count as present.
+
+For each unexplained absence, compare the last recorded use with a trusted
+backup from that period in an isolated environment. Verify the owner and
+whether the credential is still intended to work before recovery. Never
+insert placeholder records or remove audit entries to clear a finding.
+
 Full audit-history verification requires an existing authorized reviewer with
 `audit.view`; the configured technical provisioner has no such grant. The
 historical mixed-epoch and key-provider warnings need separate reconciliation.
 Do not re-sign an unexplained audit chain or rotate keys as part of this source
 deployment. Verify the complete chain and anchor first, preserve the original
 evidence, then review any HMAC migration as a separate maintenance action.
+Use `vendor/bin/typo3 vault:audit-verify --as-auditor --format=json` with
+the configured reviewer. A continuous sequence of UIDs and matching links
+alone cannot authenticate the records. Stop if verification fails or
+`vendor/bin/typo3 vault:audit-migrate-hmac --dry-run` refuses migration.
+Keep the original database, signing-key history and corresponding anchor
+backups available for the investigation. Do not grant the CLI broad access.
 
 The Records List and Blog demos had stale `tx_desiderio_h1_sronly` flags while
 providing no authored H1. Restore only those two page settings, through

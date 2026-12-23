@@ -35,7 +35,10 @@ test('editorial list markers align with paragraphs and only bullets use the them
         probe.remove();
         return {
           listPositions: lists.map(list => getComputedStyle(list).listStylePosition),
-          listPadding: lists.map(list => getComputedStyle(list).paddingInlineStart),
+          listPaddingEm: lists.map(list => {
+            const style = getComputedStyle(list);
+            return parseFloat(style.paddingInlineStart) / parseFloat(style.fontSize);
+          }),
           edgeOffsets: lists.map(list => el.dir === 'rtl' ? list.getBoundingClientRect().right - paragraph.right : list.getBoundingClientRect().left - paragraph.left),
           bulletColor: getComputedStyle(bullet, '::marker').color,
           primary,
@@ -45,8 +48,11 @@ test('editorial list markers align with paragraphs and only bullets use the them
           nativeValues: [el.querySelector('ol').start, el.querySelector('li[value]').value, el.querySelector('ol[reversed]').reversed],
         };
       });
-      expect(result.listPositions).toEqual(['inside', 'inside', 'inside']);
-      expect(result.listPadding).toEqual(['0px', '0px', '0px']);
+      // Desiderio reserves space for outside bullets. Numbered lists keep
+      // their native counters inside and indent continuations on the item.
+      expect(result.listPositions).toEqual(['outside', 'inside', 'inside']);
+      expect(result.listPaddingEm[0]).toBeCloseTo(0.88, 2);
+      expect(result.listPaddingEm.slice(1)).toEqual([0, 0]);
       expect(result.edgeOffsets.every(offset => Math.abs(offset) < 1)).toBe(true);
       expect(result.bulletColor).toBe(result.primary);
       expect(result.numberColor).toBe(result.textColor);
