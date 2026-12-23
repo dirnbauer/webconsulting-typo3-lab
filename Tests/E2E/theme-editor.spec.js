@@ -17,11 +17,17 @@ for (const [prefix, title, end] of [
     expect(themes).toBeGreaterThan(-1);
     expect(links.slice(themes + 1, themes + 3)).toEqual([path, prefix + "/templates/"]);
     await expect(dropdown.locator(`a[href="${path}"]`)).toHaveText(title);
-    await expect(page.locator('main source[src*="/films/theme-editor/"]')).toHaveCount(1);
+    const film = JSON.parse(await readFile("packages/site_package/Resources/Private/Fixtures/Films/theme-editor/film.json", "utf8"));
+    await expect(page.locator(`main source[src*="/films/theme-editor/${film.mp4}"]`)).toHaveCount(1);
     await expect(page.locator("main video track")).toHaveCount(4);
+    for (const [language, file] of Object.entries(film.captionTracks)) {
+      await expect(page.locator(`main video track[srclang="${language}"]`)).toHaveAttribute("src", new RegExp(file));
+    }
     await expect(page.locator(".lab-transcript")).toContainText(end);
-    await expect(page.locator('main img[src*="stills/theme-editor-"]')).toHaveCount(9);
-    await expect(page.locator('main img[src*="stills/theme-editor-shadow-"]')).toHaveCount(2);
+    await expect(page.locator('main img[src*="stills/theme-editor-"]')).toHaveCount(12);
+    for (const example of ["none", "small", "medium", "large", "dark"]) {
+      await expect(page.locator(`main img[src*="stills/theme-editor-shadow-${example}-"]`)).toHaveCount(1);
+    }
     await expect(page.locator('.feature-video__intro a[href$="/pricing/"]')).toHaveCount(1);
     await expect(page.locator("main")).toContainText("desiderio.shadcn.menuColor: inverted-translucent");
     await page.locator('main a[href$="#theme-editor"]').click();

@@ -146,6 +146,7 @@
         await change(35600, 'elevation', 'none');
         await move(37600, button, 0.84, 1050);
         await change(41500, 'elevation', 'sm');
+        await change(43400, 'elevation', 'md');
         await change(46000, 'elevation', 'lg');
         await change(50800, 'elevation', 'none');
         await change(54100, 'elevation', 'lg');

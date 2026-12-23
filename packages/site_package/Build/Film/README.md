@@ -29,7 +29,9 @@ Subtract the recording start from the returned epoch and convert to seconds for 
 1. On `/themes/`, start at the footer with the editor closed. Check all five dropdown
    openings in `window.editorTake.changes` and that Copper was saved (50 s).
 2. Navigate to `/pricing/`, open the editor with Copper selected and set
-   `window.editorChapter = 2`. Check the 1 px and 3 px outlines and finish in Dark (80 s).
+   `window.editorChapter = 2`. Check None, Small, Medium and Large on the plan cards,
+   then None and Large again for the close-up. Check the 1 px and 3 px outlines
+   and finish in Dark with Large selected (80 s).
 3. Keep the same page and open panel, and set `window.editorChapter = 3`. Check
    the three base designs and that Evening was saved (82 s).
 
@@ -40,6 +42,12 @@ node posters.mjs --film=theme-editor
 
 Use the measured lead-in for each take. For caption edits, run `node theme-editor/build.mjs --captions`
 with the cached movie and WAV files. Retire superseded hashed files after checking the new manifest.
+
+Take the gallery frames from the finished film, in seconds. Use 10.2, 17.2, 24.6, 31.2 and
+38.3 for the five menu states. Use 86.33, 92.23, 94.45 and 98.1 for the four shadow levels
+so the cards stay aligned. Use 123.56 for the focus ring, 128.65 for the dark cards and
+209.8 for the saved theme. Export 1920 × 1080 and 720 × 405 WebP files and use the first
+eight characters of the full-size file's SHA-256 digest in both filenames.
 
 ## Film designs
 
