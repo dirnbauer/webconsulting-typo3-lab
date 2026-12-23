@@ -68,27 +68,40 @@ test("the compact opening keeps the film above its caption or alongside it", asy
   }
 });
 
-test("the published sections occupy consecutive full-width rows below the film", async ({ page }) => {
+test("the published sections fill consecutive grid rows below the film", async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 });
   await open(page);
-  const tiles = page.locator(`${wall} > [data-sw="tile"]`);
-  const rows = await tiles.evaluateAll(nodes => nodes.map(node => {
-    const box = node.getBoundingClientRect();
-    return { span: node.dataset.swSpan, row: Number(node.dataset.swRow), top: box.top, bottom: box.bottom };
+  const cells = page.locator(`${wall} > :is([data-sw="tile"], [data-sw="connector"])`);
+  const items = await cells.evaluateAll(nodes => nodes.map(node => {
+    const { swRow, swRows, swCol, swSpan } = node.dataset;
+    const { left, right, top, bottom } = node.getBoundingClientRect();
+    return { row: Number(swRow), height: Number(swRows ?? 1), col: Number(swCol), span: Number(swSpan), left, right, top, bottom };
   }));
-  expect(rows.length).toBeGreaterThan(2);
-  for (const [index, row] of rows.entries()) {
-    expect(row.span).toBe("12");
-    expect(row.row).toBe(index + 4);
-    if (index) expect(row.top).toBeGreaterThanOrEqual(rows[index - 1].bottom - 1);
+  expect(items.length).toBeGreaterThan(2);
+  // Editors can split a row. A tall tile fills the rows beside its neighbour's connectors.
+  const columns = Array.from({ length: 12 }, () => ({ nextRow: 4, bottom: 0 }));
+  for (const item of items) {
+    expect(item.col).toBeGreaterThanOrEqual(1);
+    expect(item.span).toBeGreaterThan(0);
+    expect(item.col + item.span).toBeLessThanOrEqual(13);
+    expect(item.height).toBeGreaterThan(0);
+    expect(item.bottom).toBeGreaterThan(item.top);
+    for (const column of columns.slice(item.col - 1, item.col - 1 + item.span)) {
+      expect(item.row).toBe(column.nextRow);
+      expect(item.top).toBeGreaterThanOrEqual(column.bottom - 1);
+      column.nextRow += item.height;
+      column.bottom = item.bottom;
+    }
+    const previous = items.find(other => other.row === item.row && other.col + other.span === item.col);
+    if (previous) expect(item.left).toBeGreaterThanOrEqual(previous.right - 1);
   }
+  expect(new Set(columns.map(column => column.nextRow)).size).toBe(1);
 });
 
 test("desktop layout fixture: tiles share rows and connectors dock under their tile", async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 });
   await open(page);
-  // The live editorial layout uses only full rows. Exercise the two-column
-  // plan from StageWallPlanTest against the same CSS and real CTA markup.
+  // Exercise a known two-column plan regardless of the current editorial layout.
   await page.locator(wall).evaluate(root => {
     const tiles = root.querySelectorAll(".feature-cards[data-sw]");
     const connectors = root.querySelectorAll(".cta-inline[data-sw]");
