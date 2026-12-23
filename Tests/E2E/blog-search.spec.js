@@ -21,6 +21,7 @@ for (const [home, search, term] of [
     const paths = await links.evaluateAll(items => items.map(item => item.pathname));
     for (const path of paths) {
       expect(path.match(/^\/(?:14|blog(?:\/(?:en|zh))?)\//)?.[0]).toBe(home);
+      expect(path).not.toBe(`${home}news/detail`);
     }
     if (home === "/blog/en/" || home === "/blog/zh/") {
       const news = links.and(page.locator('a[href*="/article/"]')).first();
