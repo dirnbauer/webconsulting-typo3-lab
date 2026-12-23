@@ -2,7 +2,7 @@ import json
 from pathlib import Path
 from tempfile import TemporaryDirectory
 import unittest
-from unittest.mock import patch
+from unittest.mock import call, patch
 
 import rollout as r
 
@@ -17,6 +17,47 @@ class ReleaseTest(unittest.TestCase):
         self.addCleanup(env.stop)
         self.old = dict(name='blue', workers=[], exclude='video/mp4,audio/mpeg', release='2-' + 'b'*40)
         self.new = {**self.old, 'name': 'green', 'release': '3-' + 'c'*40}
+
+    def test_pull_retries_same_revision_with_remaining_budget(self):
+        with patch.object(r.time, 'sleep') as sleep, patch.object(r, 'capacity') as check, \
+                patch.object(r.time, 'monotonic', side_effect=[0, 0, 20, 35]), \
+                patch.object(r, 'docker', side_effect=[RuntimeError('pull'), 'ok']) as docker:
+            r.pull_image('web:sha')
+        self.assertEqual([call('pull', 'web:sha', timeout=600), call('pull', 'web:sha', timeout=565)],
+                         docker.call_args_list)
+        sleep.assert_called_once_with(15)
+        check.assert_called_once_with()
+
+    def test_permanent_pull_failure_stops_before_launch(self):
+        with patch.object(r.time, 'sleep') as sleep, patch.object(r, 'capacity'), \
+                patch.object(r, 'docker', side_effect=RuntimeError('pull')) as docker:
+            with self.assertRaisesRegex(RuntimeError, 'pull'):
+                r.prepare({}, 'b'*40, False)
+        self.assertEqual(3, docker.call_count)
+        self.assertEqual([call(15), call(45)], sleep.call_args_list)
+
+    def test_pull_never_retries_revision_mismatch(self):
+        obj = {'Config': {'Labels': {'org.opencontainers.image.revision': 'a'*40}}}
+        with patch.object(r, 'docker', side_effect=['ok', json.dumps([obj])]) as docker:
+            with self.assertRaisesRegex(RuntimeError, 'Unexpected image revision'):
+                r.prepare({}, 'b'*40, False)
+        self.assertEqual(2, docker.call_count)
+
+    def test_origin_requires_docker_and_https_to_recover(self):
+        healthy = {'State': {'Health': {'Status': 'healthy'}}}
+        starting = {'State': {'Health': {'Status': 'starting'}}}
+        with patch.object(r.time, 'sleep'), patch.object(r, 'inspect', side_effect=[starting, healthy, healthy]), \
+                patch.object(r, 'edge', side_effect=[False, True]) as edge:
+            self.assertIs(healthy, r.healthy_origin(self.old))
+        self.assertEqual([call(self.old['release'])]*2, edge.call_args_list)
+
+    def test_unhealthy_origin_blocks_rollout(self):
+        with patch.object(r.time, 'sleep'), patch.object(r, 'active', return_value=self.old), \
+                patch.object(r, 'inspect', return_value={'State': {'Health': {'Status': 'unhealthy'}}}) as inspect:
+            with self.assertRaisesRegex(RuntimeError, 'Origin is not healthy'):
+                r.rollout(self.new['release'])
+        self.assertEqual(4, inspect.call_count)
+        self.assertFalse((r.ROOT / 'transition.json').exists())
 
     def test_cold_worker_restart(self):
         with patch.object(r.time, 'sleep'), patch.object(r, 'docker', side_effect=[

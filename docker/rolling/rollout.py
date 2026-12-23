@@ -280,10 +280,26 @@ def make_room():
         print('Image cleanup skipped:', error, flush=True)  # capacity() decides
 
 
+def pull_image(ref):
+    # Host image cleanup can race containerd while it unpacks a layer. Retry
+    # only the pull, before starting a candidate, within the original budget.
+    deadline = time.monotonic() + 600
+    for delay in (15, 45, 0):
+        try:
+            docker('pull', ref, timeout=max(1, deadline - time.monotonic()))
+            return
+        except RuntimeError:
+            if not delay or time.monotonic() + delay >= deadline:
+                raise
+            print(f'Pull failed for {ref}, retrying in {delay}s', flush=True)
+            time.sleep(delay)
+            capacity()
+
+
 def prepare(source, sha, local):
     ref = ('typo3-lab-prepared:' if local else IMAGE) + revision(sha)
     if not local:
-        docker('pull', ref, timeout=600)
+        pull_image(ref)
     obj = json.loads(docker('image', 'inspect', ref))[0]
     require(obj['Config']['Labels']['org.opencontainers.image.revision'] == sha, 'Unexpected image revision')
     image = obj['Id']
@@ -318,14 +334,24 @@ def drain(old):
     raise RuntimeError('New release live. Legacy workers still busy, retained previous web')
 
 
+def healthy_origin(old):
+    # A single failed health probe used to consume the request permanently.
+    for delay in (0, 10, 10, 10):
+        if delay:
+            time.sleep(delay)
+        source = inspect(old['name'])
+        if source['State']['Health']['Status'] == 'healthy' and edge(old['release']):
+            return source
+    raise RuntimeError('Origin is not healthy')
+
+
 def rollout(release, local=False):
     sha = target(release)
     old = active()
     if old['release'] == release:
         validate_slot(old)
         return
-    source = inspect(old['name'])
-    require(source['State']['Health']['Status'] == 'healthy' and edge(old['release']), 'Origin is not healthy')
+    source = healthy_origin(old)
     single('database')
     single('typo3-solr')
     make_room()
@@ -389,6 +415,7 @@ def main():
         if last.exists():
             require(int(release.split('-')[0]) > int(last.read_text().split('-')[0]), 'Stale deploy job')
         atomic(last, release)
+        print('Starting web release', release, flush=True)
         rollout(release)
 
 

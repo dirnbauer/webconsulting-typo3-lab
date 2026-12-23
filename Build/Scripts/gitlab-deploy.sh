@@ -40,11 +40,18 @@ api PATCH "/applications/${app_uuid}/envs" -H 'Content-Type: application/json' -
     || api POST "/applications/${app_uuid}/envs" -H 'Content-Type: application/json' -d "$body" >/dev/null
 
 echo "Waiting for web release $release"
+# Solr indexing and backups share the rollout lock. A queued request may
+# wait nearly an hour before the controller can even start preparing it.
+start=$(date +%s)
+deadline=$((start + 3900))
+report=$start
 consecutive=0
-for _ in $(seq 1 150); do
-    headers="$(curl -fsS --max-time 10 -H 'DNT: 1' -D - -o /dev/null "$site_url" || true)"
-    if printf '%s\n' "$headers" | tr -d '\r' | grep -Eiq "^x-lab-release: ${release}$" &&
-       printf '%s\n' "$headers" | grep -q '^HTTP/[^ ]* 200'; then
+while [ "$(date +%s)" -lt "$deadline" ]; do
+    headers="$(curl -fsS --max-time 10 -H 'DNT: 1' -D - -o /dev/null "$site_url")" || headers=''
+    # Log only a well-formed release ID, never arbitrary response headers.
+    served="$(printf '%s\n' "$headers" | tr -d '\r' | awk 'tolower($1) == "x-lab-release:" {n++; if (NF == 2) id=$2} END {if (n == 1) print id}')"
+    printf '%s\n' "$served" | grep -Eq '^[1-9][0-9]{0,18}-[a-f0-9]{40}$' || served=''
+    if [ "$served" = "$release" ] && printf '%s\n' "$headers" | grep -q '^HTTP/[^ ]* 200'; then
         consecutive=$((consecutive + 1))
         if [ "$consecutive" -ge 5 ]; then
             echo "Verified $release via $site_url"
@@ -53,7 +60,12 @@ for _ in $(seq 1 150); do
     else
         consecutive=0
     fi
+    now=$(date +%s)
+    if [ "$now" -ge "$report" ]; then
+        echo "After $((now - start))s serving ${served:-unknown} ($consecutive/5 confirmations)."
+        report=$((now + 120))
+    fi
     sleep 10
 done
-echo "Release unconfirmed. Inspect typo3-lab-rollout.service on the host." >&2
+echo "Release $release unconfirmed after 65 min. Check the rollout lock and typo3-lab-rollout.service journal before retrying. The request may still be pending." >&2
 exit 1

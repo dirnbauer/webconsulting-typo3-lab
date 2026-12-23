@@ -124,7 +124,9 @@ deploy-production:
     - job: web-image
     - job: solr-image
   resource_group: production-deploy
-  timeout: 75 minutes
+  # 40 min for GitHub Quality, 65 min for lock contention and rollout,
+  # plus setup, API calls and cleanup.
+  timeout: 115 minutes
   environment:
     name: production
     url: https://typo3-lab.webconsulting.at
