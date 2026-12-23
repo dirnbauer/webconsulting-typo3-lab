@@ -16,10 +16,14 @@ use TYPO3\CMS\Core\Database\ConnectionPool;
 use TYPO3\CMS\Core\Http\RequestFactory;
 use TYPO3\CMS\Core\Http\Response;
 use Webconsulting\SitePackage\Features\Newsletter\AdminPreview;
-use Webconsulting\WebconNewsletter\Domain\Dto\CampaignPayload;
+use Symfony\Component\Mime\Email;
+use TYPO3\CMS\Core\Locking\LockFactory;
+use TYPO3\CMS\Core\Locking\LockingStrategyInterface;
+use Webconsulting\WebconNewsletter\Domain\Dto\EmailDocument;
 use Webconsulting\WebconNewsletter\Domain\Model\Issue;
 use Webconsulting\WebconNewsletter\Domain\Repository\IssueRepository;
-use Webconsulting\WebconNewsletter\Handover\CampaignPayloadFactory;
+use Webconsulting\WebconNewsletter\Email\EmailDocumentFactory;
+use Webconsulting\WebconNewsletter\Email\EmailRenderer;
 use Webconsulting\WebconNewsletter\Transport\TransportFactory;
 
 final class AdminPreviewTest extends TestCase
@@ -59,41 +63,55 @@ final class AdminPreviewTest extends TestCase
     {
         $http = $this->createMock(RequestFactory::class);
         $http->expects(self::never())->method('request');
-        self::assertFalse($this->service($http, $site, $state, $email, $profile)->send(7, 42));
+        self::assertSame('failed', $this->service($http, $site, $state, $email, $profile)->send(7, 42));
     }
 
-    public function testUnverifiedSenderStopsBeforeCreatingADraft(): void
+    public function testProtectedListMixedListsAndSegmentsNeverReachBrevo(): void
+    {
+        $http = $this->createMock(RequestFactory::class);
+        $http->expects(self::never())->method('request');
+        foreach ([['[8]', '[]'], ['[1,"8",10]', '[]'], ['[1]', '[3]']] as [$lists, $segments]) {
+            self::assertSame('failed', $this->service($http, lists: $lists, segments: $segments)->send(7, 42));
+        }
+    }
+
+    public function testCooldownStopsBeforeAnyRequest(): void
+    {
+        $http = $this->createMock(RequestFactory::class);
+        $http->expects(self::never())->method('request');
+        self::assertSame('wait', $this->service($http, coolingDown: true)->send(7, 42));
+    }
+
+    public function testUnverifiedSenderStopsBeforeDelivery(): void
     {
         $http = $this->createMock(RequestFactory::class);
         $http->expects(self::once())->method('request')->with('https://api.brevo.com/v3/senders', 'GET')
             ->willReturn($this->json(200, '{"senders":[{"id":2,"email":"admin@example.org","active":false}]}'));
-        self::assertFalse($this->service($http)->send(7, 42));
+        self::assertSame('failed', $this->service($http)->send(7, 42));
     }
 
     public function testOnlyOneTestRecipientAndNoAudienceOrScheduling(): void
     {
         $calls = [];
         $http = $this->createMock(RequestFactory::class);
-        $http->expects(self::exactly(3))->method('request')->willReturnCallback(
+        $http->expects(self::exactly(2))->method('request')->willReturnCallback(
             function (string $uri, string $method, array $options) use (&$calls): Response {
                 self::assertFalse($options['allow_redirects']);
                 self::assertSame('unit-test', $options['headers']['api-key']);
                 $calls[] = [$uri, $method, $options['json'] ?? null];
                 return match (count($calls)) {
                     1 => $this->json(200, '{"senders":[{"id":2,"email":"admin@example.org","active":true}]}'),
-                    2 => $this->json(201, '{"id":501}'),
-                    3 => $this->json(204, ''),
+                    2 => $this->json(201, '{"messageId":"proof-001"}'),
                 };
             },
         );
-        self::assertTrue($this->service($http)->send(7, 42));
+        self::assertSame('sent', $this->service($http)->send(7, 42));
         self::assertSame([
             ['https://api.brevo.com/v3/senders', 'GET', null],
-            ['https://api.brevo.com/v3/emailCampaigns', 'POST', [
-                'name' => '[Admin test] Letter', 'sender' => ['id' => 2], 'subject' => 'Subject',
-                'htmlContent' => '<p>Draft</p>', 'previewText' => 'Preview', 'replyTo' => self::EMAIL, 'mirrorActive' => true,
+            ['https://api.brevo.com/v3/smtp/email', 'POST', [
+                'sender' => ['email' => self::EMAIL], 'to' => [['email' => self::EMAIL]],
+                'subject' => 'Subject', 'htmlContent' => '<p>Draft</p>', 'textContent' => 'Draft',
             ]],
-            ['https://api.brevo.com/v3/emailCampaigns/501/sendTest', 'POST', ['emailTo' => [self::EMAIL]]],
         ], $calls);
     }
 
@@ -110,13 +128,16 @@ final class AdminPreviewTest extends TestCase
         string $state = 'draft',
         string|false $email = self::EMAIL,
         ?string $profile = self::PROFILE,
+        string $lists = '[1]',
+        string $segments = '[]',
+        bool $coolingDown = false,
     ): AdminPreview {
         $issues = $this->createStub(IssueRepository::class);
-        $issues->method('find')->willReturn(Issue::fromRow(['uid' => 42, 'site_identifier' => $site, 'state' => $state]));
+        $issues->method('find')->willReturn(Issue::fromRow(['uid' => 42, 'site_identifier' => $site, 'state' => $state, 'list_ids' => $lists, 'segment_ids' => $segments, 'brevo_campaign_id' => 501]));
         $result = $this->createStub(Result::class);
         $result->method('fetchOne')->willReturn($email);
         $connection = $this->createMock(Connection::class);
-        $connection->expects($site === 'desiderio' && $state === 'draft' ? self::once() : self::never())
+        $connection->expects($site === 'desiderio' && $state === 'draft' && $lists === '[1]' && $segments === '[]' ? self::once() : self::never())
             ->method('select')->with(['email'], 'be_users', ['uid' => 7, 'pid' => 0, 'admin' => 1])->willReturn($result);
         $pool = $this->createStub(ConnectionPool::class);
         $pool->method('getConnectionForTable')->willReturn($connection);
@@ -129,10 +150,17 @@ final class AdminPreviewTest extends TestCase
         });
         $vault = $this->createStub(VaultServiceInterface::class);
         $vault->method('retrieve')->willReturnMap([['site:desiderio:newsletter_admin_preview', $profile]]);
-        $payloads = $this->createStub(CampaignPayloadFactory::class);
-        $payloads->method('create')->willReturn(new CampaignPayload(
-            'Letter', 99, 'Subject', '<p>Draft</p>', 'Preview', 'untrusted@example.org', [1], [2], [3], 'tag',
-        ));
-        return new AdminPreview($pool, $issues, $payloads, $vault, $configuration, $actor, $http, $this->createStub(FrontendInterface::class));
+        $documents = $this->createStub(EmailDocumentFactory::class);
+        $documents->method('forIssue')->willReturn((new \ReflectionClass(EmailDocument::class))->newInstanceWithoutConstructor());
+        $renderer = $this->createStub(EmailRenderer::class);
+        $renderer->method('testMessage')->willReturn((new Email())->subject('Subject')->html('<p>Draft</p>')->text('Draft')
+            ->to('other@example.org')->bcc('bcc@example.org'));
+        $cache = $this->createStub(FrontendInterface::class);
+        $cache->method('has')->willReturn($coolingDown);
+        $lock = $this->createStub(LockingStrategyInterface::class);
+        $lock->method('acquire')->willReturn(true);
+        $locks = $this->createStub(LockFactory::class);
+        $locks->method('createLocker')->willReturn($lock);
+        return new AdminPreview($pool, $issues, $documents, $renderer, $vault, $configuration, $actor, $http, $cache, $locks);
     }
 }

@@ -11,83 +11,116 @@ use Symfony\Component\DependencyInjection\Attribute\Autowire;
 use TYPO3\CMS\Core\Cache\Frontend\FrontendInterface;
 use TYPO3\CMS\Core\Database\ConnectionPool;
 use TYPO3\CMS\Core\Http\RequestFactory;
+use TYPO3\CMS\Core\Locking\LockFactory;
 use Webconsulting\WebconNewsletter\Configuration\Secret;
-use Webconsulting\WebconNewsletter\Domain\Dto\CampaignPayload;
 use Webconsulting\WebconNewsletter\Domain\Enum\IssueState;
+use Webconsulting\WebconNewsletter\Domain\Model\Issue;
 use Webconsulting\WebconNewsletter\Domain\Repository\IssueRepository;
-use Webconsulting\WebconNewsletter\Handover\CampaignPayloadFactory;
+use Webconsulting\WebconNewsletter\Email\EmailDocumentFactory;
+use Webconsulting\WebconNewsletter\Email\EmailRenderer;
 use Webconsulting\WebconNewsletter\Transport\Brevo\BrevoClient;
 use Webconsulting\WebconNewsletter\Transport\Brevo\BrevoTransport;
 use Webconsulting\WebconNewsletter\Transport\Brevo\RateLimit;
+use Webconsulting\WebconNewsletter\Transport\BrevoProof;
 use Webconsulting\WebconNewsletter\Transport\TransportFactory;
 
-/** Private to the admin module. The demo transport and its site settings have no access to this profile. */
+/** The only real delivery in the lab. No campaign, even for an issue with an existing campaign ID. */
 final readonly class AdminPreview
 {
     public const string SITE = 'desiderio';
+    private const int PROTECTED_LIST = 8; // Newsletter 2027, regardless of its name or current size.
     private const string PROFILE = 'site:desiderio:newsletter_admin_preview';
+    private const string ORIGIN = 'https://typo3-lab.webconsulting.at';
+    private const string LOCK = 'newsletter_admin_preview';
 
     public function __construct(
         private ConnectionPool $pool,
         private IssueRepository $issues,
-        private CampaignPayloadFactory $payloads,
+        private EmailDocumentFactory $documents,
+        private EmailRenderer $renderer,
         private VaultServiceInterface $vault,
         private ExtensionConfigurationInterface $configuration,
         private TechnicalActorContextInterface $actor,
         private RequestFactory $http,
         #[Autowire(service: 'cache.webcon_newsletter')]
         private FrontendInterface $cache,
+        private LockFactory $locks,
     ) {}
 
-    /** Only the authenticated administrator's UID and the draft UID come from the backend. */
-    public function send(int $adminUid, int $issueUid): bool
+    public static function allowed(Issue $issue): bool
     {
-        if ($adminUid <= 0 || $issueUid <= 0 || !TransportFactory::isLocked()) {
-            return false;
+        return $issue->siteIdentifier === self::SITE && $issue->state === IssueState::Draft
+            && !in_array(self::PROTECTED_LIST, $issue->listIds, true) && $issue->segmentIds === [];
+    }
+
+    public function address(int $adminUid): string
+    {
+        try {
+            return $this->profile($adminUid)['email'] ?? '';
+        } catch (\Throwable) {
+            return '';
         }
-        $issue = $this->issues->find($issueUid);
-        if ($issue === null || $issue->siteIdentifier !== self::SITE || $issue->state !== IssueState::Draft) {
-            return false;
+    }
+
+    /** @return array{email: string, key: Secret}|null */
+    private function profile(int $adminUid): ?array
+    {
+        if ($adminUid <= 0 || !TransportFactory::isLocked()) {
+            return null;
         }
-        // Keep TYPO3's default restrictions for disabled, deleted and time-limited accounts.
         $email = $this->pool->getConnectionForTable('be_users')->select(
             ['email'], 'be_users', ['uid' => $adminUid, 'pid' => 0, 'admin' => 1],
         )->fetchOne();
         $owner = $this->configuration->getProvisioningBeUserUid();
         if (!is_string($email) || !filter_var($email, FILTER_VALIDATE_EMAIL) || $owner <= 0) {
-            return false;
+            return null;
         }
         $secret = $this->actor->runAs($owner, fn(): ?string => $this->vault->retrieve(self::PROFILE));
         $profile = json_decode((string)$secret, true);
         if (!is_array($profile) || ($profile['adminUid'] ?? null) !== $adminUid || ($profile['email'] ?? null) !== $email
             || !is_string($profile['key'] ?? null) || trim($profile['key']) === ''
         ) {
-            return false;
+            return null;
         }
-        $client = new BrevoClient($this->http, new Secret($profile['key']), new RateLimit($this->cache, 'newsletter_admin_preview'));
-        unset($secret, $profile);
-        $brevo = new BrevoTransport($client);
-        foreach ($brevo->senders() as $sender) {
-            if (!$sender->active || $sender->id <= 0 || strcasecmp($sender->email, $email) !== 0) {
-                continue;
+        return ['email' => $email, 'key' => new Secret($profile['key'])];
+    }
+
+    /** @return 'sent'|'wait'|'images'|'failed' */
+    public function send(int $adminUid, int $issueUid): string
+    {
+        try {
+            $issue = $issueUid > 0 ? $this->issues->find($issueUid) : null;
+            if ($issue === null || !self::allowed($issue) || ($profile = $this->profile($adminUid)) === null) {
+                return 'failed';
             }
-            // Never update a campaign referenced by the wizard or copy its audience, sender or reply address.
-            $source = $this->payloads->create($issue, '');
-            $draft = $brevo->createCampaign(new CampaignPayload(
-                name: '[Admin test] ' . $source->name,
-                senderId: $sender->id,
-                subject: $source->subject,
-                htmlContent: $source->htmlContent,
-                previewText: $source->previewText,
-                replyTo: $email,
-                listIds: [],
-                segmentIds: [],
-                exclusionListIds: [],
-                tag: '',
-            ));
-            $result = $brevo->sendTest($draft, [$email]);
-            return !$result->dryRun && $result->isSuccess() && $result->sent === [$email];
+            $lock = $this->locks->createLocker(self::LOCK);
+            if (!$lock->acquire()) {
+                return 'wait';
+            }
+            try {
+                if ($this->cache->has(self::LOCK)) {
+                    return 'wait';
+                }
+                $client = new BrevoClient($this->http, $profile['key'], new RateLimit($this->cache, self::SITE));
+                $senders = (new BrevoTransport($client))->senders();
+                if (!array_any($senders, static fn($sender): bool => $sender->active && $sender->email === $profile['email'])) {
+                    return 'failed';
+                }
+                $mail = $this->renderer->testMessage($this->documents->forIssue($issue), self::ORIGIN);
+                $proof = new BrevoProof($this->http, $this->cache, new PublicCrops());
+                $this->cache->set(self::LOCK, true, [], 60);
+                $status = $proof->sendWithStatus($mail, $profile['email'], self::ORIGIN, self::SITE, $profile['key']);
+                if ($status === 'images') {
+                    // The image preflight failed before contacting Brevo.
+                    $this->cache->remove(self::LOCK);
+                }
+                return $status;
+            } finally {
+                $lock->release();
+            }
+        } catch (\Throwable) {
+            // Never retry an ambiguous response or forward provider details to the backend.
+            return 'failed';
         }
-        return false;
     }
 }

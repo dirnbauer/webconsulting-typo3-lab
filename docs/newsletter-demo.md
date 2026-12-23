@@ -1,7 +1,7 @@
 # Newsletter demo
 
 `/features/newsletter` shows the extension `webcon_newsletter` on the site `desiderio`. Visitors can sign up with
-three forms, editors can take an issue through all seven steps. The demo can send nothing.
+three forms, editors can take an issue through all seven steps. Campaigns and sign-ups always run in simulation. Only the designated administrator can send a real preview.
 
 ## Why the public demo cannot send
 
@@ -21,17 +21,17 @@ settings is a demo value: nobody has checked a Brevo account.
 
 ## Admin test mail
 
-In production, open **Content → Newsletter → Admin test mail** in the live workspace.
-Choose a Desiderio draft and click **Send real test email** once. Check the inbox before retrying
-if Brevo does not confirm the request. The ordinary wizard continues to simulate delivery, including for admins.
+In the production live workspace open step 6 of a Desiderio draft, confirm the displayed address and
+choose **Send via Brevo**. **Content → Newsletter → Admin test mail** uses the same service.
+The standard campaign test remains a simulation. The real preview requires a valid form token, the
+demo lock and the active administrator whose UID and email match the encrypted profile and verified sender.
 
-The admin module requires a backend administrator, a valid form token and the demo lock.
-The account must be active and match both the UID and email in the encrypted profile.
-The address must also be an active Brevo sender. The form accepts no recipient.
-Each test creates a separate, unscheduled Brevo draft with an empty audience and calls
-`sendTest` for that one address. The Brevo draft remains available for the mirror link.
-The TYPO3 issue, its approval, lists and campaign reference stay unchanged.
-The newsletter content and its links are demo data. Only test drafts suitable for sharing with Brevo.
+The lab rejects drafts targeting Brevo list 8 (Newsletter 2027), including mixed selections, and any
+segment. It never submits any audience to Brevo. A single transactional request to `/smtp/email`
+names only the profile address, with no campaign creation, update, scheduling or list operations.
+The preview publishes missing JPEG and PNG crops under their content hashes and verifies the public
+bytes before sending. Only preview material suitable for public access. Both buttons share a one-minute
+cooldown. Check the inbox before retrying an ambiguous response. The issue stays a draft.
 
 ### Provisioning and rotation
 

@@ -51,7 +51,7 @@ final readonly class AdminTestController
         $view = $this->templates->create($request);
         if ($request->getMethod() === 'POST') {
             try {
-                $sent = $this->preview->send((int)$user->getUserId(), (int)($post['issue'] ?? 0));
+                $sent = $this->preview->send((int)$user->getUserId(), (int)($post['issue'] ?? 0)) === 'sent';
             } catch (\Throwable) {
                 // A failed request may already have reached Brevo. Never retry or display provider details.
                 $sent = false;
@@ -63,11 +63,12 @@ final readonly class AdminTestController
             return new RedirectResponse($action, 303);
         }
 
+        $email = $enabled ? $this->preview->address((int)$user->getUserId()) : '';
         $view->assignMultiple([
             'action' => $action,
             'formToken' => $form->generateToken(self::MODULE, 'send'),
-            'email' => $user->user['email'] ?? '',
-            'issues' => $enabled ? $this->issues->findBySite(AdminPreview::SITE, IssueState::Draft) : [],
+            'email' => $email,
+            'issues' => $email !== '' ? array_filter($this->issues->findBySite(AdminPreview::SITE, IssueState::Draft), AdminPreview::allowed(...)) : [],
         ]);
         return $view->renderResponse('NewsletterAdmin');
     }
