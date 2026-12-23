@@ -126,7 +126,7 @@ every change. For: TYPO3 teams (editors, developers, operators).
 | 1 | The AI chat's "Approval required" card (a real request), the title over it | AI can write for your TYPO3 site, review it and act on it. In this lab a person approves every change. |
 | 2 | The chat's restatement of the page it proposes; the "Create new page as draft" button | For editors: the AI chat proposes a page and waits. Nothing is saved until someone approves it. |
 | 3 | Skillflow's report of a review on a workspace draft; Skillspector's findings on one skill | Skillflow runs review skills on a draft before it is published, and Skillspector checks each skill before it may run. |
-| 4 | The skills hub's twelve groups; one skill's result in a terminal (the Extension Scanner) | For developers: 61 agentic skills teach coding agents how TYPO3 work is done. |
+| 4 | The skills hub's twelve groups; one skill's result in a terminal (the Extension Scanner) | For developers: 69 agentic skills teach coding agents how TYPO3 work is done. |
 | 5 | The MCP server's tools (69), the Abilities registry, llms.txt | For agents from outside: the MCP server and the Abilities registry open TYPO3 within rules you set, and llms.txt tells them what the site holds. |
 | 6 | The /ai/ hub with its badge "11 AI tools" | Eleven tools, one rule: people stay in charge. |
 | 7 | The close: the lab's /ai/ address typing, no prompt sign | Try them in the lab, or ask us for a demonstration. |
@@ -144,7 +144,7 @@ experienced TYPO3 developers do them. For: TYPO3 developers who use a coding age
 | # | Picture | Voice |
 |---|---|---|
 | 1 | The hub page's first screen ("Skills that teach your coding agent TYPO3 v14"), the title over it | Your coding agent knows TYPO3 in general. typo3-skills teaches it how experienced TYPO3 developers do the work. |
-| 2 | The install script's real run into a scratch project, no "project root" warning; the four clients | 61 open-source skills in twelve groups, for Claude Code, Codex, Cursor and Gemini. One clone, one install script. |
+| 2 | The install script's real run into a scratch project, no "project root" warning; the four clients | 69 open-source skills in thirteen groups, for Claude Code, Codex, Cursor and Gemini. One clone, one install script. |
 | 3 | Three results: the upgrade's final comparison, an accessibility finding with its template, a release's checks before the tag | Each skill is a whole job: an upgrade checked screen by screen against the old site, an accessibility scan that names the template, a release checked before the tag. |
 | 4 | The Dev Companion diagram on the hub; the community section | They build on the TYPO3 Dev Companion's version-aware knowledge, and on what the community teaches at MTUG and TYPO3camp München. |
 | 5 | The finder: "upgrade" typed, a group chosen, the install line copied | Find a skill in seconds: search, filter by group, copy the install line. |

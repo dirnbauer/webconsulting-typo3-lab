@@ -89,7 +89,7 @@ export default Object.fromEntries([hubFilm({
                 // One skill's result: the Extension Scanner run of the code-migration film (typo3-extension-upgrade).
                 { ...scannerPart, cue: 'teach', label: { eyebrow: 'For developers', head: 'One skill, one result' } },
             ],
-            say: 'For developers: 61 agentic skills teach coding agents how TYPO3 work is done.',
+            say: 'For developers: 69 agentic skills teach coding agents how TYPO3 work is done.',
         },
         {
             chapter: 'For agents',

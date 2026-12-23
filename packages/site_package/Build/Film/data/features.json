@@ -3194,13 +3194,13 @@
                         "slug": "agentic-skills",
                         "product": "typo3-skills",
                         "badge": "typo3-skills",
-                        "title": "Agentic skills: 61 TYPO3 skills for agents",
+                        "title": "Agentic skills: 69 TYPO3 skills for agents",
                         "navTitle": "Agentic skills",
-                        "description": "61 open-source TYPO3 skills for Claude Code, Codex, Cursor and Gemini in 12 groups: upgrades, content, editing, design, accessibility and security.",
+                        "description": "Explore 69 open-source TYPO3 skills for Claude Code, Codex, Cursor and Gemini. Browse 12 group pages and eight writing skills.",
                         "abstract": "Open-source skills that teach coding agents TYPO3 v14: what skills are, how to install them, ten superfeatures and 12 groups of skills.",
                         "hero": {
                             "header": "Skills that teach your coding agent TYPO3 v14",
-                            "subheadline": "A skill is a folder of instructions, references and scripts that your agent loads when a task matches. 61 open-source skills for Claude Code, Codex, Cursor and Gemini.",
+                            "subheadline": "A skill is a folder of instructions, references and scripts that your agent loads when a task matches. 69 open-source skills for Claude Code, Codex, Cursor and Gemini.",
                             "primaryButton": {
                                 "text": "Find a skill",
                                 "link": "{{page:ai/agentic-skills/find}}"
@@ -3210,12 +3210,12 @@
                                 "link": "{{page:ai/agentic-skills}}#install"
                             },
                             "image": {
-                                "file": "Resources/Public/Styleguide/Frontend/frontend-feature-skills-install-64d548d2.webp",
+                                "file": "Resources/Public/Styleguide/Frontend/frontend-feature-skills-install-bc9b771b.webp",
                                 "title": "One script for every client",
-                                "alternative": "Terminal running ./install.sh --generate-only: catalogue and instruction files for 61 skills written for each client.",
-                                "description": "Screenshot of the typo3-skills repository, 4 November 2026.",
+                                "alternative": "Terminal running ./install.sh --generate-only: catalogue and instruction files for 69 skills written for each client.",
+                                "description": "Screenshot of the typo3-skills repository, 23 December 2026.",
                                 "source": "https://github.com/dirnbauer/desiderio",
-                                "path": "vendor/webconsulting/desiderio/Resources/Public/Styleguide/Frontend/frontend-feature-skills-install-64d548d2.webp"
+                                "path": "vendor/webconsulting/desiderio/Resources/Public/Styleguide/Frontend/frontend-feature-skills-install-bc9b771b.webp"
                             }
                         },
                         "problem": null,
@@ -3271,7 +3271,7 @@
                                         },
                                         {
                                             "title": "Tested before they ship",
-                                            "description_text": "The 41 skills maintained here have evals: requests where they must load, and where they must not."
+                                            "description_text": "The 49 skills maintained here have evals: requests where they must load, and where they must not."
                                         }
                                     ]
                                 }
@@ -3386,12 +3386,12 @@
                                     "subheadline": "A local, read-only MCP server from the TYPO3 project, introduced by Benjamin Kott on 5 October 2026.",
                                     "content": "<p><strong>Diagram: Benjamin Kott / TYPO3, MIT licence, adapted.</strong> The original is part of his article <a href=\"https://news.typo3.com/article/meet-the-typo3-dev-companion-typo3-knowledge-for-your-coding-agent\">“Meet the TYPO3 Dev Companion”</a> on news.typo3.com (5 October 2026). The article publishes it under the <a href=\"https://opensource.org/license/mit\">MIT licence</a>. We redrew it in webconsulting colours and added one card for typo3-skills. The drawing, the idea and the Dev Companion itself are the work of Benjamin Kott and the TYPO3 project.</p><p>As <a href=\"https://news.typo3.com/article/meet-the-typo3-dev-companion-typo3-knowledge-for-your-coding-agent\">Benjamin Kott’s article on news.typo3.com</a> puts it, coding agents read a TYPO3 project well but know TYPO3 badly. The TYPO3 Dev Companion gives Claude Code, Cursor, GitHub Copilot, Codex and other MCP clients that knowledge. It covers TYPO3 12.4, 13.4, 14.3 and main, answers from your own installation and guides tasks step by step. Every answer names its source.</p><p>It runs on your machine and writes nothing into your installation. Its only outside connection is a read-only lookup in docs.typo3.org and the official TYPO3 services: Forge, Gerrit and the TER. It is experimental, MIT-licensed and well worth trying. Thank you to Benjamin Kott and everyone in the TYPO3 project who built it.</p><p>Our skills work next to it. The Dev Companion knows the facts: what your TYPO3 version offers and what your installation contains. A skill knows the procedure for a whole job, such as a proven upgrade or an accessibility scan with a CI gate. Your agent can use both: the Dev Companion to look things up, a skill to finish the job.</p>",
                                     "media": {
-                                        "file": "Resources/Public/Styleguide/Frontend/frontend-dev-companion-skills-3244eb20.svg",
+                                        "file": "Resources/Public/Styleguide/Frontend/frontend-dev-companion-skills-677fec60.svg",
                                         "title": "TYPO3 Dev Companion with typo3-skills. Adapted from a diagram by Benjamin Kott / TYPO3 (MIT licence)",
-                                        "alternative": "Diagram of the TYPO3 Dev Companion. On your machine, your coding agent asks the TYPO3 Dev Companion, which reads bundled knowledge and your installation and writes nothing. Outside, docs.typo3.org and TYPO3 services are read-only, and the new typo3-skills collection gives the agent 61 open TYPO3 skills. Adapted by webconsulting from a diagram by Benjamin Kott / TYPO3 (MIT licence).",
+                                        "alternative": "Diagram of the TYPO3 Dev Companion. On your machine, your coding agent asks the TYPO3 Dev Companion, which reads bundled knowledge and your installation and writes nothing. Outside, docs.typo3.org and TYPO3 services are read-only, and the new typo3-skills collection gives the agent 69 open TYPO3 skills. Adapted by webconsulting from a diagram by Benjamin Kott / TYPO3 (MIT licence).",
                                         "description": "Adapted from the diagram “One line leaves the machine” by Benjamin Kott / TYPO3, in his article on news.typo3.com (5 October 2026), MIT licence. Redrawn in webconsulting colours with AI by webconsulting, with the typo3-skills card added.",
                                         "source": "https://news.typo3.com/article/meet-the-typo3-dev-companion-typo3-knowledge-for-your-coding-agent",
-                                        "path": "vendor/webconsulting/desiderio/Resources/Public/Styleguide/Frontend/frontend-dev-companion-skills-3244eb20.svg"
+                                        "path": "vendor/webconsulting/desiderio/Resources/Public/Styleguide/Frontend/frontend-dev-companion-skills-677fec60.svg"
                                     },
                                     "media_rounded": 1,
                                     "button_text": "Try Dev Companion",
@@ -3486,6 +3486,58 @@
                                 "ctype": "desiderio_benefitcards",
                                 "colPos": 0,
                                 "fields": {
+                                    "eyebrow": "8 writing skills",
+                                    "header": "Write and edit TYPO3 content",
+                                    "subheadline": "Seven skills adapt the TYPO3 Association’s writing prompts by Mathias Bolt Lesniak with Felicity Brand in the TYPO3 Content and Marketing Guide. The eighth helps you build pages with Desiderio.",
+                                    "columns": "2",
+                                    "items": [
+                                        {
+                                            "title": "typo3-copyedit-news",
+                                            "description": "<p>Review a TYPO3 News submission and flag questions for the author.</p>",
+                                            "link": "{{page:ai/agentic-skills/find}}&tx_solr%5Bq%5D=typo3-copyedit-news"
+                                        },
+                                        {
+                                            "title": "typo3-copyedit-document",
+                                            "description": "<p>Fit a brochure, presentation or proposal to its audience and space.</p>",
+                                            "link": "{{page:ai/agentic-skills/find}}&tx_solr%5Bq%5D=typo3-copyedit-document"
+                                        },
+                                        {
+                                            "title": "typo3-copyedit-website",
+                                            "description": "<p>Edit website copy and check that each page serves its readers.</p>",
+                                            "link": "{{page:ai/agentic-skills/find}}&tx_solr%5Bq%5D=typo3-copyedit-website"
+                                        },
+                                        {
+                                            "title": "typo3-event-entry",
+                                            "description": "<p>Turn an organizer’s page into a calendar entry with verified details.</p>",
+                                            "link": "{{page:ai/agentic-skills/find}}&tx_solr%5Bq%5D=typo3-event-entry"
+                                        },
+                                        {
+                                            "title": "typo3-event-report",
+                                            "description": "<p>Write a first-person event report from an attendee’s notes.</p>",
+                                            "link": "{{page:ai/agentic-skills/find}}&tx_solr%5Bq%5D=typo3-event-report"
+                                        },
+                                        {
+                                            "title": "typo3-meeting-minutes",
+                                            "description": "<p>Prepare public minutes while protecting confidential agenda items.</p>",
+                                            "link": "{{page:ai/agentic-skills/find}}&tx_solr%5Bq%5D=typo3-meeting-minutes"
+                                        },
+                                        {
+                                            "title": "typo3-unit-report",
+                                            "description": "<p>Explain a unit’s progress and trace each outcome to a source.</p>",
+                                            "link": "{{page:ai/agentic-skills/find}}&tx_solr%5Bq%5D=typo3-unit-report"
+                                        },
+                                        {
+                                            "title": "typo3-desiderio-content",
+                                            "description": "<p>Create a Desiderio page and restore its translations after seeding.</p>",
+                                            "link": "{{page:ai/agentic-skills/find}}&tx_solr%5Bq%5D=typo3-desiderio-content"
+                                        }
+                                    ]
+                                }
+                            },
+                            {
+                                "ctype": "desiderio_benefitcards",
+                                "colPos": 0,
+                                "fields": {
                                     "eyebrow": "More skills",
                                     "header": "Also in the collection",
                                     "subheadline": "12 more skills, each next to the group it belongs with. Two more, not listed here, cover webconsulting’s own branding and Austrian legal notices.",
@@ -3565,11 +3617,11 @@
                                 },
                                 {
                                     "question": "Is it free?",
-                                    "answer": "Yes. The code is MIT and the content CC BY-SA 4.0. The 20 vendored skills keep their own licences."
+                                    "answer": "Yes. The code is MIT and webconsulting’s own content CC BY-SA 4.0. The 20 vendored skills keep their own licences, and the seven TYPO3 Association skills stay under CC BY 4.0."
                                 },
                                 {
                                     "question": "Is every skill tested?",
-                                    "answer": "The collection has 619 eval cases across 46 skills. A person has reviewed 52 of them, in five skills. The CI gate runs on every push."
+                                    "answer": "The collection has 667 eval cases across 54 skills. A person has reviewed 52 of them, in five skills. The CI gate runs on every push."
                                 },
                                 {
                                     "question": "Does the upgrade skill deploy?",
@@ -3593,7 +3645,7 @@
                             ],
                             "project": "the vendored skills",
                             "link": "https://github.com/lufox-digital",
-                            "text": "<p>20 of the 61 skills are vendored unchanged and pinned. 16 come from <a href=\"https://github.com/lufox-digital\">Netresearch DTT GmbH (now Lufox Digital GmbH)</a>, the others from Anthropic, Supabase, Vercel and ehmo. Cursor shared the code-quality review. Matt Pocock, Philipp Schmid, Lev Selector and Alex Sprogis shaped how the skills are written, tested and drawn.</p><p>The talks above are the work of Nikita Hovratov, Marcus Schwemer, Garvin Hicking, Lukas Fritze and Chris Müller. Stefan Busemann and Peter Kraume organise <a href=\"https://www.mtug.de/\">MTUG</a>, which you can also follow on <a href=\"https://www.meetup.com/munich-typo3-user-group\">Meetup</a>. Like <a href=\"https://www.typo3camp-muenchen.de/\">TYPO3camp München</a>, it is backed by the non-profit TYPO3 User Group München e.V. Thank you very much.</p>"
+                            "text": "<p>20 of the 69 skills are vendored unchanged and pinned. 16 come from <a href=\"https://github.com/lufox-digital\">Netresearch DTT GmbH (now Lufox Digital GmbH)</a>, the others from Anthropic, Supabase, Vercel and ehmo. Cursor shared the code-quality review. Matt Pocock, Philipp Schmid, Lev Selector and Alex Sprogis shaped how the skills are written, tested and drawn.</p><p>The talks above are the work of Nikita Hovratov, Marcus Schwemer, Garvin Hicking, Lukas Fritze and Chris Müller. Stefan Busemann and Peter Kraume organise <a href=\"https://www.mtug.de/\">MTUG</a>, which you can also follow on <a href=\"https://www.meetup.com/munich-typo3-user-group\">Meetup</a>. Like <a href=\"https://www.typo3camp-muenchen.de/\">TYPO3camp München</a>, it is backed by the non-profit TYPO3 User Group München e.V. Thank you very much.</p>"
                         },
                         "cta": {
                             "header": "Give your coding agent our TYPO3 rules",

@@ -9,7 +9,7 @@
  *   finder  the skill finder /ai/agentic-skills/find/ as a sequence: empty, a search typed, a group
  *           chosen, the install line of the group copied ("Copied")
  *
- * PNGs at 2 device px into footage/agentic-skills/shots/. The terminal pictures of the film (the install
+ * PNGs at 2 or 3 device px into footage/agentic-skills/shots/. The terminal pictures of the film (the install
  * run, the three results) are transcripts: footage/agentic-skills/raw/ and the skill films' footage.
  */
 
@@ -24,7 +24,12 @@ try {
         const page = await context.newPage();
         await open(page, '/ai/agentic-skills/');
         await noBrokenImages(page, 'hub-top');
-        await shoot(page, join(DIR, 'hub-top.png'));
+        // The hero needs a tighter crop than a 2x capture allows at 1080p.
+        const hero = await visitor(browser, { width: 1280, height: 720, dsf: 3 });
+        const top = await hero.newPage();
+        await open(top, '/ai/agentic-skills/');
+        await shoot(top, join(DIR, 'hub-top.png'));
+        await hero.close();
         for (const [name, heading, top] of [
             ['hub-companion', 'h2:has-text("Dev Companion")', 150],
             ['hub-groups', 'h2:has-text("12 groups")', 120],
@@ -36,18 +41,26 @@ try {
         }
         // The Dev Companion diagram as the page shows it (Benjamin Kott / TYPO3, MIT licence, adapted; the credit is on it).
         const diagram = page.locator('img[src*="dev-companion-skills"]').first();
-        await diagram.scrollIntoViewIfNeeded();
-        await page.evaluate(() => window.scrollBy(0, -120));
-        await sleep(900);
-        await noBrokenImages(page, 'hub-diagram');
-        await diagram.screenshot({ path: join(DIR, 'hub-diagram.png') });
+        // Render the linked vector at its native size, with room for the film's push-in.
+        const svg = await diagram.evaluate(image => image.currentSrc);
+        const vector = await context.newPage();
+        await vector.setViewportSize({ width: 1540, height: 900 });
+        await vector.goto(svg);
+        await vector.evaluate(() => {
+            const root = document.documentElement;
+            if (root.localName !== 'svg') throw new Error('Expected the Dev Companion SVG');
+            root.setAttribute('width', '1540');
+            root.setAttribute('viewBox', '-50 0 1540 900');
+            root.style.background = getComputedStyle(root).getPropertyValue('--canvas');
+        });
+        await vector.screenshot({ path: join(DIR, 'hub-diagram.png') });
         console.log('footage/agentic-skills/shots/hub-diagram.png');
         await context.close();
     }
     if (wanted('finder')) {
         // 3 device px: the last picture is taken in an 820 px window (below), and must still fill the film's band.
-        // 900 CSS px (round 3): the group chips wrap inside the window, so the picture can show the page's full width readably.
-        const context = await visitor(browser, { width: 900, height: 720, dsf: 3 });
+        // Use the desktop layout so the group filters are visible alongside the results.
+        const context = await visitor(browser, { width: 1120, height: 720, dsf: 3 });
         await context.grantPermissions(['clipboard-read', 'clipboard-write'], { origin: BASE });
         const page = await context.newPage();
         await open(page, '/ai/agentic-skills/find/');
@@ -70,6 +83,7 @@ try {
             page.locator('a.sf-chip[data-skillflow-key="group:proven-site-upgrade"]').first().click(),
         ]);
         await page.waitForURL(/group%3Aproven-site-upgrade|group:proven-site-upgrade/, { timeout: 60000 });
+        await page.locator('a.sf-chip[data-skillflow-key="group:proven-site-upgrade"][aria-current]').first().waitFor();
         await page.evaluate(() => document.fonts.ready);
         await sleep(1200);
         await scrollTo(page, 'text=Search the skills', 96);
