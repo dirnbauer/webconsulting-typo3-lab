@@ -44,3 +44,7 @@ services:
 
   Webconsulting\SitePackage\Research\RecordMonitor:
     public: true
+
+  ApacheSolrForTypo3\Solr\ConnectionManager:
+    class: Webconsulting\SitePackage\Search\LabConnectionManager
+    public: true

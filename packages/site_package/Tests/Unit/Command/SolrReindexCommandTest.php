@@ -62,6 +62,30 @@ final class SolrReindexCommandTest extends TestCase
         }
     }
 
+    public function testFullRebuildAndBatchFailClosedIfTargetIsMissingOrInvalid(): void
+    {
+        $old = [];
+        foreach (['LAB_WEB_REVISION', 'LAB_ROLE', 'LAB_SOLR_TARGET'] as $name) {
+            $old[$name] = getenv($name);
+        }
+        try {
+            putenv('LAB_WEB_REVISION=' . str_repeat('a', 40));
+            putenv('LAB_ROLE=indexer');
+            putenv('LAB_SOLR_TARGET');
+            self::assertSame(Command::FAILURE, $this->tester()->execute(['--index' => true]));
+            $batch = ['--pending' => true, '--single-batch' => true, '--site' => '69', '--generation' => 'green'];
+            self::assertSame(Command::FAILURE, $this->tester()->execute($batch));
+            putenv('LAB_SOLR_TARGET=blue');
+            self::assertSame(Command::FAILURE, $this->tester()->execute($batch));
+            putenv('LAB_SOLR_TARGET=invalid');
+            self::assertSame(Command::FAILURE, $this->tester()->execute(['--index' => true, '--generation' => 'invalid']));
+        } finally {
+            foreach ($old as $key => $value) {
+                putenv($value === false ? $key : $key . '=' . $value);
+            }
+        }
+    }
+
     public function testLiveContainersRejectWritesBeforeResolvingSites(): void
     {
         $old = ['LAB_WEB_REVISION' => getenv('LAB_WEB_REVISION'), 'LAB_ROLE' => getenv('LAB_ROLE')];

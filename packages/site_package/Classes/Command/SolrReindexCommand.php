@@ -20,6 +20,7 @@ use Symfony\Component\Process\Process;
 use TYPO3\CMS\Core\Core\Environment;
 use TYPO3\CMS\Core\Utility\GeneralUtility;
 use Webconsulting\SitePackage\PublicSites\Indexer;
+use Webconsulting\SitePackage\Search\LabConnectionManager;
 
 /**
  * Starts a full re-index of the Solr sites.
@@ -58,6 +59,7 @@ final class SolrReindexCommand extends Command
 
     protected function configure(): void
     {
+        $this->addOption('generation', null, InputOption::VALUE_REQUIRED, 'Expected inactive Solr generation for the lab controller');
         $this->addOption('site', null, InputOption::VALUE_REQUIRED, 'Only these site root page uids, comma-separated');
         $this->addOption('only', null, InputOption::VALUE_REQUIRED, 'Only these indexing configurations, comma-separated (for example addresses,events); the other documents stay');
         $this->addOption('index', null, InputOption::VALUE_NONE, 'Index the queued items right away, in batches of 50');
@@ -94,8 +96,40 @@ final class SolrReindexCommand extends Command
         $option = $input->getOption('only');
         $onlyNames = is_string($option) && $option !== '' ? array_map('trim', explode(',', $option)) : [];
 
+        $target = getenv('LAB_SOLR_TARGET');
+        if ($input->getOption('generation') !== ($target === false ? null : $target)
+            || ($target !== false && (
+                getenv('LAB_ROLE') !== 'indexer'
+                || !in_array($target, ['blue', 'green'], true)
+                || $target === LabConnectionManager::activeSlot()
+            ))
+        ) {
+            $io->error('Refusing to build on the serving or an unexpected Solr generation.');
+            return Command::FAILURE;
+        }
+        if (getenv('LAB_WEB_REVISION') && !$pendingOnly && !$check && $only === [] && $onlyNames === [] && !$target) {
+            $io->error('A full live rebuild requires an inactive Solr generation.');
+            return Command::FAILURE;
+        }
         $sites = GeneralUtility::makeInstance(SiteRepository::class)->getAvailableSites();
         $connectionManager = GeneralUtility::makeInstance(ConnectionManager::class);
+        if ($target !== false) {
+            if (!$connectionManager instanceof LabConnectionManager) {
+                $io->error('Missing lab Solr connection manager.');
+                return Command::FAILURE;
+            }
+            // Validate every effective endpoint before sending even the first delete.
+            foreach ($sites as $candidateSite) {
+                foreach ($connectionManager->getConnectionsBySite($candidateSite) as $connection) {
+                    foreach (['read', 'write'] as $mode) {
+                        if ($connection->getEndpoint($mode)->getHost() !== $connectionManager->labHost()) {
+                            $io->error('Unexpected Solr host for site ' . $candidateSite->getRootPageId());
+                            return Command::FAILURE;
+                        }
+                    }
+                }
+            }
+        }
         $initialization = GeneralUtility::makeInstance(QueueInitializationService::class);
         $failed = false;
 
@@ -231,9 +265,11 @@ final class SolrReindexCommand extends Command
             // Each uncached page renders once per language and access group.
             // A fresh CLI frees all request state, including third-party static
             // caches. Only this parent ever clears documents or initialises queues.
+            $target = getenv('LAB_SOLR_TARGET');
             $process = new Process([
                 PHP_BINARY, '-d', 'memory_limit=' . ini_get('memory_limit'),
                 Environment::getProjectPath() . '/vendor/bin/typo3', 'sitepackage:solr:reindex',
+                ...($target === false ? [] : ['--generation=' . $target]),
                 '--pending', '--single-batch', '--site=' . $site->getRootPageId(), '--no-interaction',
             ]);
             $process->setTimeout(1800); // Per batch, independent of total site size.
