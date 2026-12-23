@@ -201,6 +201,8 @@ for (const url of ["/de/resources/typo3-14-in-practice/", "/ai/typewright-connec
     const link = page.locator("[data-anx-diagram-open]").first();
     const choose = (key, value) => page.locator(`.d-editor-grid select[name="${key}"]`).selectOption(value);
     await expect(reader.locator("body")).toHaveAttribute("data-node-shadow", "none");
+    // The embed sets the shadow before its stylesheet replaces the SVG's native radius.
+    await expect.poll(() => reader.locator("link[data-lab-reader]").evaluate(link => Boolean(link.sheet))).toBe(true);
     const original = await box.evaluate(el => getComputedStyle(el).rx);
     await page.locator("footer .d-editor-title").click();
     await choose("shadcnPreset", "ember");
