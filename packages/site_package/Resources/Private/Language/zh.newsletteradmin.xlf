@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:1.2" version="1.2">
+  <file source-language="en" target-language="zh" datatype="plaintext" original="EXT:site_package/Resources/Private/Language/newsletteradmin.xlf">
+    <body>
+      <trans-unit id="title"><source>Admin test mail</source><target>管理员测试邮件</target></trans-unit>
+      <trans-unit id="short_description"><source>Send a preview to your verified address</source><target>向已验证的本人地址发送预览</target></trans-unit>
+      <trans-unit id="description"><source>Send one real test email via Brevo to the designated administrator.</source><target>通过 Brevo 向指定管理员发送一封真实的测试邮件。</target></trans-unit>
+      <trans-unit id="hint"><source>Only the designated administrator can send a real test. No lists are used. Your account address is</source><target>只有指定的管理员可以发送真实测试邮件。系统不会使用收件人列表。你的账户地址为</target></trans-unit>
+      <trans-unit id="send"><source>Send real test email</source><target>发送真实测试邮件</target></trans-unit>
+      <trans-unit id="sent"><source>Brevo accepted the test email.</source><target>Brevo 已接受测试邮件。</target></trans-unit>
+      <trans-unit id="failed"><source>No confirmation. Check your account permissions and inbox before trying again.</source><target>未收到确认。请先检查权限和收件箱，再重试。</target></trans-unit>
+      <trans-unit id="unavailable"><source>No draft is available for a live test in this environment.</source><target>此环境中没有可用于真实测试的草稿。</target></trans-unit>
+    </body>
+  </file>
+</xliff>

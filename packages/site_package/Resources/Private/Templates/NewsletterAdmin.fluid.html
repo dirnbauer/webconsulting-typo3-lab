@@ -1,0 +1,19 @@
+<f:layout name="Module"/>
+<f:section name="Content">
+    <h1>{f:translate(key: 'site_package.newsletteradmin:title')}</h1>
+    <f:if condition="{issues}">
+        <f:then>
+            <p>{f:translate(key: 'site_package.newsletteradmin:hint')} <strong>{email}</strong></p>
+            <f:for each="{issues}" as="issue">
+                <form action="{action}" method="post" class="border-top py-3">
+                    <input type="hidden" name="formToken" value="{formToken}"/>
+                    <input type="hidden" name="issue" value="{issue.uid}"/>
+                    <h2>{issue.title}</h2>
+                    <p>{issue.subject}</p>
+                    <button class="btn btn-primary" type="submit">{f:translate(key: 'site_package.newsletteradmin:send')}</button>
+                </form>
+            </f:for>
+        </f:then>
+        <f:else><p>{f:translate(key: 'site_package.newsletteradmin:unavailable')}</p></f:else>
+    </f:if>
+</f:section>
