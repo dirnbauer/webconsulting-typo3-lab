@@ -31,7 +31,7 @@ class SwitchTest(unittest.TestCase):
         ctrl = patch.multiple(r, ROOT=Path(tmp.name), active=lambda: self.slot, docker=docker,
                               edge=lambda rev: True, single=lambda svc: {
                                   'Id': 'first', 'State': {'Health': {'Status': 'healthy'}}})
-        host = patch.multiple(s, instances=lambda *args: {'blue': 'first', 'green': 'second'},
+        host = patch.multiple(s, check_window=Mock(), instances=lambda *args: {'blue': 'first', 'green': 'second'},
                               snapshot=lambda cid: self.old if cid == 'first' else self.new, probe=Mock())
         for context in (ctrl, host, redirect_stdout(StringIO())):
             context.__enter__()
@@ -90,3 +90,17 @@ class SwitchTest(unittest.TestCase):
         with self.assertRaises(RuntimeError):
             s.switch(self.web, self.slot, worker)
         worker.assert_not_called()
+
+
+class MaintenanceTest(unittest.TestCase):
+    @patch('solr_slots.time.time', return_value=1000)
+    @patch('solr_slots.subprocess.check_output')
+    def test_upcoming_or_active_reboot_check_defers_build(self, command, clock):
+        command.side_effect = ['[{"next":3100000000}]']
+        with self.assertRaisesRegex(RuntimeError, 'reboot'):
+            s.check_window()
+        command.side_effect = ['[{"next":9100000000}]', 'activating']
+        with self.assertRaisesRegex(RuntimeError, 'maintenance'):
+            s.check_window()
+        command.side_effect = ['[{"next":9100000000}]', 'inactive']
+        s.check_window()

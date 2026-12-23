@@ -2,13 +2,31 @@
 import json
 import os
 from pathlib import Path
+import subprocess
 import tempfile
+import time
 
 import rollout as r
 
 GREEN = 'typo3-lab-solr-green'
 VOLUME = GREEN + '-data'
 SEARCH = {'en': '/search/', 'de': '/de/suche/', 'zh': '/zh/search/', 'hu': '/hu/kereses/'}
+
+
+def check_window():
+    # The host reboot guard checks backups and CI, but cannot see the lab lock.
+    # Do not change the host's security-update policy. Budget 90 min for ~55 min
+    # of work and avoid racing a reboot check that is already in progress.
+    unit = 'webconsulting-guarded-reboot'
+    timers = json.loads(subprocess.check_output([
+        'systemctl', 'list-timers', '--all', '--no-pager', '--output=json', unit + '.timer',
+    ], timeout=10))
+    for timer in timers:
+        next_check = int(timer['next']) / 1_000_000
+        r.require(next_check > time.time() + 90 * 60, 'Too close to the host reboot check. Retry after maintenance.')
+        state = subprocess.check_output(['systemctl', 'show', '-p', 'ActiveState', '--value', unit + '.service'],
+                                        text=True, timeout=10).strip()
+        r.require(state == 'inactive', 'Wait for host maintenance to finish.')
 
 
 def provision(source, blue):
@@ -120,6 +138,7 @@ def switch(source, slot, build=None):
     old = current(path)
     target = 'green' if old == 'blue' else 'blue'
     if build:
+        check_window()
         ids = instances(source, r.single('typo3-solr'))
         probe(web)
         before = snapshot(ids[old])

@@ -643,6 +643,12 @@ restore the previous value. The rollback snapshot is valid only until the
 next full build and only if the previous index remains unchanged. A rollback
 can hide edits made since cutover. Reconcile those edits with a new full run.
 
+A full rebuild needs a quiet deployment window. Allow at least 90 minutes
+before the next host reboot check. The controller reads the systemd timer
+and refuses to start too close to it or while the check is active. It leaves
+the host update schedule unchanged. After a host restart check both Solr
+services and run the entire build again. A partial standby is never published.
+
 TYPO3's database queue is shared. Schedule a quiet window for edits, avoid
 other index writers and repeat the entire `--index` after an interrupted build.
 Use `--pending` for normal queued edits. It cannot discover direct SQL changes.
