@@ -121,6 +121,7 @@ ddev exec "${reseed[@]}" WEBCON_NEWSLETTER_FORCE_DRYRUN=1 vendor/bin/typo3 sitep
 # the English text, so they survive the new uids of a reseed.
 echo "==> Translating the Desiderio site (de, zh, hu)"
 ddev exec "${reseed[@]}" vendor/bin/typo3 sitepackage:content:translate --site=desiderio --no-interaction
+ddev exec "${reseed[@]}" php packages/site_package/Build/Scripts/localize-newsletter-gallery.php --apply
 # Sample records that bring their own translations. They need the translated
 # pages above.
 echo "==> Sample records of the extension topics"

@@ -44,12 +44,23 @@ typo3 sitepackage:seed-developer-tools --feature=newsletter
 typo3 sitepackage:seed-newsletter
 typo3 sitepackage:films:seed --film=newsletter,newsletter-images
 typo3 sitepackage:content:translate --site=desiderio --pages=11061,11062,11063,11064,11065,11066,11067,11100,12160,12161
+ddev exec php packages/site_package/Build/Scripts/localize-newsletter-gallery.php --apply
 typo3 cache:flush
 ```
 
-In production add `--allow-production` to the first four commands and run them in the web container, which has the lock
+In production add `--allow-production` to the four seed and translation commands and the gallery script. Run them in the web container, which has the lock
 from the image. `seed-newsletter` writes nothing when the lock is missing or when one of its uids belongs to
 another page. A second run changes nothing; `--reset` writes the sample issue again after a demonstration.
+
+## Theme gallery
+
+Run `node packages/site_package/Build/Film/footage/newsletter/gallery.mjs` from the lab root with DDEV running,
+Playwright, ffmpeg and cwebp installed. Use `--only=lagoon` to preview one theme in all four languages.
+The capture uses the extension’s email renderer with a short sample issue in memory. The workshop and book
+photos come from Desiderio. Their 108 px height applies only to these screenshots.
+
+After a gallery-only change, run the gallery script above and `typo3 cache:flushtags pageId_12160 --groups=pages`.
+Omit `--apply` to check the file and reference counts without writing anything.
 
 ## Clean up
 
