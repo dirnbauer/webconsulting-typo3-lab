@@ -1,0 +1,31 @@
+name: typo3-lab-standby
+services:
+  public-pages:
+    image: nginx@sha256:83cc137be6094da4a311e2882a048eb15d463ff06250f4c05dd611d27468bdce
+    pull_policy: never
+    container_name: typo3-lab-standby
+    restart: unless-stopped
+    entrypoint: [nginx, -g, "daemon off;"]
+    user: "101:101"
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    tmpfs:
+      - /tmp:rw,noexec,nosuid,size=32m,mode=1777
+    mem_limit: 256m
+    cpus: 1
+    labels:
+      traefik.enable: "false"
+    volumes:
+      - ./tls:/etc/nginx/standby:ro
+      - ./nginx.conf:/etc/nginx/nginx.conf:ro
+      - /srv/typo3-lab-standby:/mirror:ro
+    networks: [standby]
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO /dev/null http://127.0.0.1:8080/"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+networks:
+  standby:
+    internal: true

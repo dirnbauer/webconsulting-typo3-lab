@@ -1,0 +1,10 @@
+[Unit]
+Description=Refresh the public TYPO3 Lab fallback each morning
+
+[Timer]
+OnCalendar=*-*-* 04:15:00 Europe/Vienna
+RandomizedDelaySec=10min
+Persistent=false
+
+[Install]
+WantedBy=timers.target
