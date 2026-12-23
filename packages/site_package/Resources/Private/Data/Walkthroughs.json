@@ -262,5 +262,58 @@
         "caption": "AP2 · A cart over the approved limit fails verification."
       }
     ]
+  },
+  "/ai/mcp-server": {
+    "film": "mcp-setup",
+    "title": "Connect Codex and T3 Code to TYPO3",
+    "description": "The lab’s .mcp.json contains the start command. Register it separately in each client. With stdio, the client starts TYPO3 through DDEV on your computer. You need no public endpoint or token.",
+    "steps": [
+      {
+        "heading": "Start the lab",
+        "text": "Run these commands in the lab folder. Look for ApplicationInfo in the list.",
+        "snippet": "ddev start\nddev exec vendor/bin/typo3 mcp:tool:list"
+      },
+      {
+        "heading": "Register the server in Codex",
+        "text": "Run the first command once per user account. The second shows the saved entry. The project name after -p selects the lab even when you open Codex in another folder.",
+        "snippet": "codex mcp add typo3-local -- ddev exec -p webconsulting-typo3-lab -- php vendor/bin/typo3 mcp:server\ncodex mcp get typo3-local"
+      },
+      {
+        "heading": "Register the server in T3 Code",
+        "text": "Open the lab project in T3 Code. Send this request to an agent with permission to manage MCP servers.",
+        "snippet": "Register typo3-local for this project only. Use the stdio command and all arguments from .mcp.json. Enable the server and show me the saved command and arguments."
+      },
+      {
+        "heading": "Test each connection",
+        "text": "Start a new task in each client. Expect a TYPO3 version and Development/DDEV. If the tool is missing, compare the saved command with .mcp.json and check that DDEV is running.",
+        "snippet": "Call ApplicationInfo on typo3-local. Show only the TYPO3 version and application context. Do not change any data."
+      }
+    ],
+    "images": [
+      {
+        "id": "mcp-setup-01",
+        "caption": "DDEV lists the tools available in your installation."
+      },
+      {
+        "id": "mcp-setup-02",
+        "caption": "Keep both pairs of dashes in the Codex command."
+      },
+      {
+        "id": "mcp-setup-03",
+        "caption": "Check that Codex shows enabled, stdio and the lab project name."
+      },
+      {
+        "id": "mcp-setup-04",
+        "caption": "Ask T3 Code to limit the entry to the current project."
+      },
+      {
+        "id": "mcp-setup-05",
+        "caption": "The saved T3 Code entry passes the same arguments to DDEV."
+      },
+      {
+        "id": "mcp-setup-06",
+        "caption": "ApplicationInfo confirms which TYPO3 instance answered. Your version may differ."
+      }
+    ]
   }
 }

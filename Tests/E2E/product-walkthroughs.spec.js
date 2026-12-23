@@ -148,6 +148,24 @@ for (const language of ['en', 'de', 'hu', 'zh']) {
       await expect(section.getByRole('heading', { level: 2 })).toHaveText(translate(tour.title));
       await expect(section.locator('[data-caption]')).toHaveText(tour.images.map(shot => translate(shot.caption)));
       await expect(section.locator('.lab-tour__intro')).toContainText(translate(tour.description));
+      if (tour.steps) {
+        await expect(section.locator('.lab-tour__gallery-heading')).toHaveText(translate('Screenshots'));
+        const steps = section.locator('.lab-tour__steps li');
+        await expect(steps.locator('h3')).toHaveText(tour.steps.map(step => translate(step.heading)));
+        await expect(steps.locator('p')).toHaveText(tour.steps.map(step => translate(step.text)));
+        // Check the exact command, including newlines, without changing the system clipboard.
+        await page.evaluate(() => {
+          navigator.clipboard.writeText = async text => { window.copiedSnippet = text; };
+        });
+        for (const [index, item] of tour.steps.entries()) {
+          const step = steps.nth(index);
+          const snippet = translate(item.snippet) ?? item.snippet;
+          expect(await step.locator('code').textContent()).toBe(snippet);
+          await step.getByRole('button', { name: translate('Copy') }).click();
+          await expect(step.getByText(translate('Copied'), { exact: true }).first()).toBeVisible();
+          expect(await page.evaluate(() => window.copiedSnippet)).toBe(snippet);
+        }
+      }
       if (tour.film) {
         const video = section.locator('video');
         const tracks = await video.evaluate(async element => {

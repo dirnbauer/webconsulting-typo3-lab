@@ -94,6 +94,14 @@ final class WalkthroughProcessor implements DataProcessorInterface
         $tour['labels'] = array_map($translate, self::LABELS);
         $tour['title'] = $translate($tour['title']);
         $tour['description'] = $translate($tour['description']);
+        if (!empty($tour['steps'])) {
+            $tour['labels']['screenshots'] = $translate('Screenshots');
+            $tour['labels']['copy'] = $translate('Copy');
+            $tour['labels']['copied'] = $translate('Copied');
+            foreach ($tour['steps'] as $index => $step) {
+                $tour['steps'][$index] = array_map($translate, $step);
+            }
+        }
         foreach ($tour['images'] as $index => $shot) {
             $tour['images'][$index]['caption'] = $translate($shot['caption']);
         }

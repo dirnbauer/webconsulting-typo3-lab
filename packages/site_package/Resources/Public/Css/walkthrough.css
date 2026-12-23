@@ -59,3 +59,33 @@ body:has(.lab-tour__dialog[open]) { overflow: hidden; }
 
 .lab-tour__intro > *, .lab-tour__shots li { min-width: 0; overflow-wrap: anywhere; }
 .lab-tour > .lab-transcript-card { margin-block-start: var(--d-spacing-6); }
+.lab-tour__steps {
+    display: grid;
+    gap: 1.75rem;
+    list-style: decimal;
+    padding-inline-start: 1.5rem;
+    margin-block: 2rem;
+}
+.lab-tour__steps li { min-width: 0; padding-inline-start: .4rem; }
+.lab-tour__steps li::marker { font-weight: 650; }
+.lab-tour__steps h3, .lab-tour__gallery-heading { font-size: 1.25rem; font-weight: 650; }
+.lab-tour__steps p { max-width: 75ch; line-height: 1.55; margin-block: .5rem 1rem; }
+.lab-tour__snippet {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    gap: 1rem;
+    padding: 1rem;
+    border-radius: var(--tour-radius);
+    background: var(--muted);
+}
+.lab-tour__snippet pre {
+    flex: 1 1 38rem;
+    min-width: 0;
+    margin: 0;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    font-size: .9375rem;
+    line-height: 1.6;
+}
+.lab-tour__gallery-heading + .lab-tour__shots { margin-top: 1rem; }

@@ -44,10 +44,15 @@ The committed `.mcp.json` contains one project-scoped server:
 The explicit DDEV project name makes the command independent of the client's
 working directory.
 
+For Codex and T3 Code, use this file as the source for the command and its
+arguments. Each client stores its own registration. The lab's
+[MCP Server page](https://webconsulting-typo3-lab.ddev.site/ai/mcp-server/)
+includes the commands, a narrated walkthrough and six terminal screenshots.
+
 ## Codex
 
-Codex stores MCP servers in its user configuration. Add the same stdio command
-once if `typo3-local` is not already present:
+Run `codex mcp get typo3-local` first. If the entry is missing, add it once
+for your Codex user account. It is available across projects.
 
 ```bash
 codex mcp add typo3-local -- \
@@ -56,8 +61,31 @@ codex mcp add typo3-local -- \
 codex mcp get typo3-local
 ```
 
-Start a new Codex task after changing MCP configuration, then call a read-only
-TYPO3 tool such as the system-information or site-list operation.
+The first `--` separates the server name from the command. The second passes
+the PHP invocation to DDEV. Check for `enabled: true`, `transport: stdio` and
+the project name `webconsulting-typo3-lab`.
+
+## T3 Code
+
+Open the lab project and give an agent with MCP management access this request.
+
+> Register typo3-local for this project only. Use the stdio command and all
+> arguments from .mcp.json. Enable the server and show me the saved command
+> and arguments.
+
+The agent can use `t3_mcp_servers_read` and `t3_mcp_server_update` with the
+lab's `projectId`. Compare the saved entry with the command above. The
+executable is `ddev` and each argument is a separate array item.
+
+## Verify both clients
+
+Start a new task in each client and ask for a read-only check.
+
+> Call ApplicationInfo on typo3-local. Show only the TYPO3 version and
+> application context. Do not change any data.
+
+Expect the installed version and `Development/DDEV`. This checks the actual
+connection. Listing the saved configuration alone only checks registration.
 
 ## Claude Code
 
@@ -123,5 +151,5 @@ Common failures:
 | Cursor/Codex sees an old tool list | Restart the client after Composer or MCP configuration changes. |
 | A write is denied | Inspect MCP capabilities, workspace and local safety policy; do not weaken policy merely to make a test pass. |
 
-For any final release check, make a real read-only call from all three clients;
+For any final release check, make a real read-only call from each configured client;
 configuration presence alone does not prove that the subprocess can start.

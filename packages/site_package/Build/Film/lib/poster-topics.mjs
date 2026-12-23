@@ -95,6 +95,7 @@ export const topics = {
     workos: ['Sign-in', 'fingerprint'],
     x402: ['Paid access', 'lock-keyhole'],
 
+    'tour-mcp-setup': ['Local MCP', 'terminal', 'Codex & T3 Code'],
     'tour-winter-tree': ['Visual Editor', 'tree-pine', 'Christmas tree guide'],
     'tour-word-round-trip': ['Round trip', 'file-input', 'Word & TYPO3'],
     'tour-reuse': ['Step by step', 'copy', 'Reuse content'],
@@ -150,6 +151,7 @@ export const extensionCredits = {
     'technical-features': [blocks],
     templates: [editor],
     'tour-ai-draft': [chat],
+    'tour-mcp-setup': [mcp],
     'tour-winter-tree': [editor],
     'typo3-v14-strategy': [mcp],
     'visual-editor-news': [editor, news],
