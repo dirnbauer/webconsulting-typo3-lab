@@ -1,16 +1,16 @@
 # TYPO3 Lab maintenance reader on coolify-02
 
-This is an isolated, read-only second web server for rehearsing planned maintenance. The primary web, Solr and MariaDB are still authoritative. Public DNS and the live proxy are unchanged. The reader does not accept public traffic. An outage of coolify-01 still affects public visitors until an independent ingress is configured and tested.
+This isolated, read-only second web server serves anonymous pages through the Hostinger edge when the primary fails. The primary web, Solr and MariaDB are still authoritative. Only the edge has access to the reader through the restricted TLS passthrough route.
 
 ## Data flow
 
-The unprivileged snapshot service on coolify-02 connects to the primary IPv4 address in `/etc/typo3-lab/origin.ip`, sending the public hostname in SNI and Host and checking its certificate. No cookies, DB dump, private fileadmin sync, vault keys or user sessions are needed. It reads the public pages and news sitemaps in four languages. Assets include referenced fonts, styles, scripts, images, captions and videos. URLs created only at runtime, third-party embeds, downloads, satellite domains and content outside those sitemaps are outside the coverage guarantee.
+The unprivileged snapshot service on coolify-02 connects to the primary IPv4 address in `/etc/typo3-lab/origin.ip`, verifying the primary server certificate with its own SNI name and sending the public Lab HTTP Host. No cookies, DB dump, private fileadmin sync, vault keys or user sessions are needed. It reads the public pages and news sitemaps in four languages. Assets include referenced fonts, styles, scripts, images, captions and videos. URLs created only at runtime, third-party embeds, downloads, satellite domains and content outside those sitemaps are outside the coverage guarantee.
 
 The service builds a fresh directory, checks the release, responses, inventory and maintenance notices, then switches the current symlink atomically. It keeps the preceding successful snapshot. Unchanged assets can be hard-linked on HTTP 304. If a refresh fails, inspect the journal and the age of current. Previously public pages stay on that copy until refresh. Refresh or remove the snapshot promptly after sensitive content is unpublished. Do not serve a stale snapshot to visitors.
 
 The daily job starts between 04:15 and 04:25 Vienna time. It fetches one HTML page at a time with an adaptive pause, then up to three assets at once. It stops accepting downloads with less than 22 GiB available. Keep the primary IP and sitemap paths under review when changing the topology.
 
-The Nginx container runs as UID 101 with read-only mounts, no Docker socket, no public port, no default route and a separate preview certificate. Search routes, backend and writes return 503. HTML forms are disabled. The local certificate is for testing only. Its private key stays in the server's tls directory. Regenerate the preview certificate before expiration and recreate only this container if the mounted directory changes.
+The Nginx container runs as UID 101 with read-only mounts, no Docker socket, no public port, no default route and a separate preview certificate. Search routes, backend and writes return 503. HTML forms are disabled. The edge pins this reader certificate. Rotate both sides together before 23 December 2027. Its private key stays in the server's tls directory. Regenerate the preview certificate before expiration and recreate only this container if the mounted directory changes.
 
 ## Install on coolify-02
 
@@ -51,6 +51,10 @@ openssl x509 -in tls/preview.pem -pubkey -noout | openssl pkey -pubin -outform D
 
 To stop the rehearsal, disable the timer with `systemctl disable --now typo3-lab-standby.timer`, stop any refresh with `systemctl stop typo3-lab-standby.service`, then use `docker compose down` in this directory. Snapshots remain on disk. To revert content with refresh stopped, select the last validated snapshot directory and atomically replace current using a temporary relative symlink and mv -T. Run verify.py again before use.
 
-## Before handling public traffic
+## Public traffic
+
+See the [production edge](../edge/README.md) for active routing and rollback.
+
+## Planning a new installation
 
 Use an independent TLS endpoint with health checks and a tested way back to 01. A second A record alone does not provide health-aware routing. Check TTL, write handling, live proxies, DNS rights, public TLS, expired snapshots and client caches before changing DNS. First rehearse origin loss with a separate hostname and test that recovery restores live traffic. For fully dynamic service during a reboot, plan separate database, sessions, file storage and search availability with a single writer, failback and worker coordination. Do not reboot the primary as a test of this reader alone.

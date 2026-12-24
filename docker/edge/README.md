@@ -1,6 +1,29 @@
-# Lab failover rehearsal
+# TYPO3 Lab production edge
 
-The Hostinger Coolify proxy runs an isolated [Traefik failover service](https://doc.traefik.io/traefik/v3.8/reference/routing-configuration/http/load-balancing/service/#failover). Public DNS still goes directly to coolify-01. Never point DNS at this test router. It accepts only GET and HEAD with the expected host, source address and rehearsal header. It removes cookies and credentials and suppresses response cookies. Use anonymous public URLs only.
+On 24 December 2026 the single Lab A record moved to Hostinger. Abaton DNS Basic has a minimum record TTL of one hour. Public traffic goes through Hostinger's Coolify proxy to the active release on coolify-01. The [reader](../standby/README.md) on coolify-02 is a static fallback for anonymous GET and HEAD requests. This does not cover loss of the edge host. Never install the rehearsal configuration on a public DNS target.
+
+## Request handling
+
+- `public_edge.py` keeps the standard HTTP to HTTPS redirect. The HTTPS router excludes cookies, Authorization, upgrades and sensitive paths from retries. It preserves the upload path and never submits a write to the reader. A separate GET for a maintenance page can replace a gateway error. The anonymous path has bounded retry and a 35-second response header timeout.
+- The edge connects to `lab-ingress.internal` by fixed address using mutually authenticated TLS. The origin proxy passes through only the matching SNI and edge address. A separate Traefik container without host ports accepts the edge certificate and trusts forwarded headers on the internal Lab network. Confirm the application sees the correct address after changing proxies.
+- `ingress/mirror.py` follows atomic changes to the primary release and the two crawler rules. The systemd path unit watches both files and the timer reconciles them after boot. Preview requests and deployment checks still go to the primary. Internal probes and snapshot fetches use the origin's own TLS name and the Lab HTTP Host.
+- The standby route is withdrawn when the current snapshot is missing or 36 hours old. Also withdraw it immediately if unpublished content cannot wait until the next refresh. During an outage, search, login, forms and sessions need the primary. Some dynamic paths may return a maintenance page or a missing-page response.
+
+## Operators
+
+The edge uses /opt/lab-edge and /data/coolify/proxy/lab-edge. Keep all keys private. The bootstrap public certificate and key are live.pem and live.key. The other files are the public origin.pem and reader.pem, and client.pem with its private client.key. The public certificate was issued with DNS-01 and expires on 24 March 2027. The managed resolver is configured but its separate issuance failed at certificate download. Verify actual issuance in Traefik and the externally served chain before retiring the bootstrap pair. Renew through DNS-01 in advance if needed. Never assume a resolver setting will renew a manually loaded certificate.
+
+On coolify-01 the ingress files live in /opt/lab-ingress. The TLS directory holds server.pem, server.key and the public client.pem. Renew the internal pair before 23 December 2028. The image digest, network name, subnet and allowed address live in image, network, subnet and edge.ip outside Git. Install the three systemd units under /etc/systemd/system. Run mirror.py before start.sh, then tcp.sh. Enable lab-ingress.path and lab-ingress.timer. Check for healthy upstreams and matching release headers after every deployment. Keep the existing primary and reader network reconciliation timers.
+
+Test with `uv run --no-project --with pyyaml python3 -B -m unittest discover` in this directory. From outside, check all language roots, a media range and the backend using the public URL and explicit curl --resolve for each address. Expect X-Lab-Edge active on the edge, X-Lab-Release on primary responses and X-Lab-Standby read-only during fallback.
+
+## Rollback
+
+Confirm the original address still serves valid TLS for the Lab name and the current release before reverting its A record. The original certificate was valid until 24 January 2027 at cutover. Reissue it first if necessary. Keep both paths operational beyond the old record TTL and verify real traffic before removing any edge service. The rehearsal steps below are isolated test procedures only.
+
+# Historical private rehearsal
+
+The Hostinger Coolify proxy runs an isolated [Traefik failover service](https://doc.traefik.io/traefik/v3.8/reference/routing-configuration/http/load-balancing/service/#failover). At rehearsal time public DNS went directly to coolify-01. Never point DNS at this test router. It accepts only GET and HEAD with the expected host, source address and rehearsal header. It removes cookies and credentials and suppresses response cookies. Use anonymous public URLs only.
 
 Both upstreams receive HTTPS probes for the home page every 15 seconds. Only a direct 200 passes. On a primary 502 through 504, the service can also try the reader during the health check interval. The request body limit is 16 KiB. The [reader](../standby/README.md) serves a snapshot. Search, login and submissions are unavailable there. A successful health check alone cannot establish snapshot freshness.
 

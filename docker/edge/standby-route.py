@@ -3,6 +3,7 @@
 import json
 import os
 import subprocess
+import time
 from ipaddress import IPv4Address
 from pathlib import Path
 
@@ -45,8 +46,20 @@ def route():
     }
 
 
+def fresh(snapshot, now):
+    try:
+        return (
+            snapshot / "index.html"
+        ).is_file() and 0 <= now - snapshot.lstat().st_mtime < 36 * 3600
+    except OSError:
+        return False
+
+
 if __name__ == "__main__":
     os.umask(0o077)
+    if not fresh(Path("/srv/typo3-lab-standby/current"), time.time()):
+        ROUTE.unlink(missing_ok=True)
+        raise SystemExit("Reader unpublished because the snapshot is missing or stale")
     payload = json.dumps(route(), indent=2)
     if not ROUTE.exists() or ROUTE.read_text() != payload:
         pending = ROUTE.parent.parent / "lab-standby-tcp.pending"

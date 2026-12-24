@@ -20,6 +20,8 @@ import urllib3
 
 HOST = "typo3-lab.webconsulting.at"
 BASE = "https://" + HOST
+# Authenticate the origin directly even when the public Lab certificate moves.
+ORIGIN_TLS = "coolify.webconsulting.at"
 ROOT = Path("/srv/typo3-lab-standby")
 
 
@@ -29,8 +31,8 @@ def pool():
     return urllib3.HTTPSConnectionPool(
         str(primary),
         443,
-        assert_hostname=HOST,
-        server_hostname=HOST,
+        assert_hostname=ORIGIN_TLS,
+        server_hostname=ORIGIN_TLS,
         cert_reqs="CERT_REQUIRED",
         maxsize=4,
         block=True,

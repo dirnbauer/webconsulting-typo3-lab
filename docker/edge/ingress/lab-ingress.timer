@@ -1,0 +1,10 @@
+[Unit]
+Description=Reconcile the private Lab ingress after restarts
+
+[Timer]
+OnBootSec=15s
+OnUnitInactiveSec=30s
+AccuracySec=2s
+
+[Install]
+WantedBy=timers.target
