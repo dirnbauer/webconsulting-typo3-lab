@@ -24,7 +24,7 @@ final class DeferFriendlyCaptchaTest extends TestCase
             $this->createStub(SystemResourcePublisherInterface::class),
         );
         $assets = new AssetCollector();
-        $path = '/_assets/vite/friendlycaptcha/1.1.1/site.compat.min.js';
+        $path = '/_assets/vite/friendlycaptcha/1.1.5/site.compat.min.js';
         $assets->addJavaScript('friendlycaptcha', $path);
         $listener(new BeforeJavaScriptsRenderingEvent($assets, false, false));
         $script = $assets->getJavaScripts()['friendlycaptcha'];
