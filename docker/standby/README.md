@@ -4,7 +4,7 @@ This is an isolated, read-only second web server for rehearsing planned maintena
 
 ## Data flow
 
-The unprivileged snapshot service on coolify-02 connects to the primary IP configured in snapshot.py, sending the public hostname in SNI and Host and checking its certificate. No cookies, DB dump, private fileadmin sync, vault keys or user sessions are needed. It reads the public pages and news sitemaps in four languages. Assets include referenced fonts, styles, scripts, images, captions and videos. URLs created only at runtime, third-party embeds, downloads, satellite domains and content outside those sitemaps are outside the coverage guarantee.
+The unprivileged snapshot service on coolify-02 connects to the primary IPv4 address in `/etc/typo3-lab/origin.ip`, sending the public hostname in SNI and Host and checking its certificate. No cookies, DB dump, private fileadmin sync, vault keys or user sessions are needed. It reads the public pages and news sitemaps in four languages. Assets include referenced fonts, styles, scripts, images, captions and videos. URLs created only at runtime, third-party embeds, downloads, satellite domains and content outside those sitemaps are outside the coverage guarantee.
 
 The service builds a fresh directory, checks the release, responses, inventory and maintenance notices, then switches the current symlink atomically. It keeps the preceding successful snapshot. Unchanged assets can be hard-linked on HTTP 304. If a refresh fails, inspect the journal and the age of current. Previously public pages stay on that copy until refresh. Refresh or remove the snapshot promptly after sensitive content is unpublished. Do not serve a stale snapshot to visitors.
 
@@ -14,7 +14,7 @@ The Nginx container runs as UID 101 with read-only mounts, no Docker socket, no 
 
 ## Install on coolify-02
 
-Requires Python 3.12 with urllib3 2, Docker Compose, systemd and OpenSSL. Install the reviewed files in /opt/typo3-lab-standby, owned by root, outside the writable snapshot directory. Verify the pinned Nginx digest is present. For first installation only, create the unprivileged account, storage and TLS material.
+Requires Python 3.12 with urllib3 2, Docker Compose, systemd and OpenSSL. Install the reviewed files in /opt/typo3-lab-standby, owned by root, outside the writable snapshot directory. Verify the pinned Nginx digest is present. Configure that address in a root-owned file readable by labstandby. For first installation only, create the unprivileged account, storage and TLS material.
 
 ```sh
 cd /opt/typo3-lab-standby

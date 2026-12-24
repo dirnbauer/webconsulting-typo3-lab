@@ -9,7 +9,9 @@ import re
 import shutil
 import time
 from concurrent.futures import ThreadPoolExecutor
+from functools import cache
 from html import unescape
+from ipaddress import IPv4Address
 from pathlib import Path
 from urllib.parse import quote, unquote, urljoin, urlsplit
 from xml.etree import ElementTree
@@ -19,15 +21,22 @@ import urllib3
 HOST = "typo3-lab.webconsulting.at"
 BASE = "https://" + HOST
 ROOT = Path("/srv/typo3-lab-standby")
-POOL = urllib3.HTTPSConnectionPool(
-    "49.13.173.37",
-    443,
-    assert_hostname=HOST,
-    server_hostname=HOST,
-    cert_reqs="CERT_REQUIRED",
-    maxsize=4,
-    block=True,
-)
+
+
+@cache
+def pool():
+    primary = IPv4Address(Path("/etc/typo3-lab/origin.ip").read_text().strip())
+    return urllib3.HTTPSConnectionPool(
+        str(primary),
+        443,
+        assert_hostname=HOST,
+        server_hostname=HOST,
+        cert_reqs="CERT_REQUIRED",
+        maxsize=4,
+        block=True,
+    )
+
+
 LANG = {
     "": "Maintenance in progress. You can read the site. Search, forms and sign-in will return shortly.",
     "de/": "Wartungsarbeiten. Die Seiten bleiben lesbar. Suche, Formulare und Anmeldung sind bald wieder verfügbar.",
@@ -115,7 +124,7 @@ def fetch(path, file, limit, prior=None):
     for n in range(3):
         started = time.monotonic()
         try:
-            r = POOL.urlopen(
+            r = pool().urlopen(
                 "GET",
                 quote(path, safe="/@-_.~"),
                 headers=headers,
