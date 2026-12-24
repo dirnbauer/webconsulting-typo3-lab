@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Webconsulting\SitePackage\ViewHelpers;
 
+use TYPO3\CMS\Core\Cache\CacheTag;
 use TYPO3\CMS\Core\Domain\Repository\PageRepository;
 use TYPO3\CMS\Core\Routing\PageArguments;
 use TYPO3\CMS\Core\Site\Entity\Site;
@@ -31,6 +32,7 @@ final class NookNavigationViewHelper extends AbstractRequestAwareViewHelper
         $current = $routing instanceof PageArguments ? $routing->getPageId() : 0;
         $categories = [];
         if ($site instanceof Site) {
+            $request?->getAttribute('frontend.cache.collector')?->addCacheTags(new CacheTag('pageId_' . Nook::SHOP));
             $pages = GeneralUtility::makeInstance(PageRepository::class)->getMenu(Nook::SHOP);
             foreach (array_keys(Nook::CATEGORIES) as $pid) {
                 if (isset($pages[$pid])) {

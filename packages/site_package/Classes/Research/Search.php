@@ -7,6 +7,7 @@ namespace Webconsulting\SitePackage\Research;
 use ApacheSolrForTypo3\Solr\ConnectionManager;
 use ApacheSolrForTypo3\Solr\Domain\Site\SiteRepository;
 use ApacheSolrForTypo3\Solr\System\Solr\Document\Document;
+use TYPO3\CMS\Core\Cache\CacheManager;
 use TYPO3\CMS\Core\Localization\LanguageServiceFactory;
 use TYPO3\CMS\Core\Site\SiteFinder;
 use TYPO3\CMS\Core\Utility\GeneralUtility;
@@ -18,7 +19,12 @@ final readonly class Search
     private const PAGE_WINDOW = 10;
     private const SORTS = ['relevance', 'recent', 'oldest'];
 
-    public function __construct(private Catalog $catalog, private SiteFinder $sites, private LanguageServiceFactory $languages) {}
+    public function __construct(
+        private Catalog $catalog,
+        private SiteFinder $sites,
+        private LanguageServiceFactory $languages,
+        private CacheManager $caches,
+    ) {}
 
     /**
      * @return array{\ApacheSolrForTypo3\Solr\System\Solr\SolrConnection, string}
@@ -44,7 +50,8 @@ final readonly class Search
 
     public function index(): int
     {
-        if (!$this->catalog->pid()) {
+        $pid = $this->catalog->pid();
+        if (!$pid) {
             return 0;
         }
         [$connection, $hash] = $this->connection();
@@ -93,6 +100,8 @@ final readonly class Search
         }
         $write->deleteByQuery($scope . ' AND -revision_stringS:' . $version);
         $write->commit();
+        // Embedding pages carry the atlas tag, including when reindexing from CLI.
+        $this->caches->flushCachesInGroupByTags('pages', ['pageId_' . $pid]);
         return count($docs);
     }
 

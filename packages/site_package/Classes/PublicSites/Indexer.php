@@ -7,6 +7,7 @@ namespace Webconsulting\SitePackage\PublicSites;
 use ApacheSolrForTypo3\Solr\ConnectionManager;
 use ApacheSolrForTypo3\Solr\Domain\Site\Site;
 use ApacheSolrForTypo3\Solr\System\Solr\Document\Document;
+use TYPO3\CMS\Core\Cache\CacheManager;
 use TYPO3\CMS\Core\Core\Environment;
 use TYPO3\CMS\Core\Database\Connection;
 use TYPO3\CMS\Core\Database\ConnectionPool;
@@ -15,7 +16,7 @@ use TYPO3\CMS\Core\Utility\GeneralUtility;
 /** Bulk indexing the catalogue avoids 32,000 requests through the page crawler. */
 final readonly class Indexer
 {
-    public function __construct(private ConnectionPool $pool) {}
+    public function __construct(private ConnectionPool $pool, private CacheManager $caches) {}
 
     /** @return array<string,int> */
     public function refresh(Site $site, bool $skipMissingPage = false): array
@@ -49,6 +50,18 @@ final readonly class Indexer
             }
         });
 
+        try {
+            return $this->publish($site, $db, (int)$page);
+        } finally {
+            // The profile rows have committed even if a later Solr batch fails.
+            // Every language and routed profile shares the directory page tag.
+            $this->caches->flushCachesInGroupByTags('pages', ['pageId_' . (int)$page]);
+        }
+    }
+
+    /** @return array<string,int> */
+    private function publish(Site $site, Connection $db, int $page): array
+    {
         $connections = GeneralUtility::makeInstance(ConnectionManager::class)->getConnectionsBySite($site);
         $filter = 'siteHash:' . $site->getSiteHash() . ' AND type:' . Directory::TABLE;
         $version = bin2hex(random_bytes(8));
@@ -60,7 +73,7 @@ final readonly class Indexer
             $docs = [];
             foreach ($db->select(['uid', 'profile'], Directory::TABLE, [])->iterateAssociative() as $row) {
                 $profile = Snapshot::localize(json_decode($row['profile'], true, 32, JSON_THROW_ON_ERROR), $language);
-                $docs[] = self::document($site, $profile, (int)$row['uid'], (int)$page, $version);
+                $docs[] = self::document($site, $profile, (int)$row['uid'], $page, $version);
                 if (count($docs) === 200) {
                     $write->addDocuments($docs);
                     $docs = [];
