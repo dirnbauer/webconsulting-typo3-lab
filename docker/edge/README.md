@@ -11,7 +11,33 @@ On 24 December 2026 the single Lab A record moved to Hostinger. Abaton DNS Basic
 
 ## Operators
 
-The edge uses /opt/lab-edge and /data/coolify/proxy/lab-edge. Keep all keys private. The bootstrap public certificate and key are live.pem and live.key. The other files are the public origin.pem and reader.pem, and client.pem with its private client.key. The public certificate was issued with DNS-01 and expires on 24 March 2027. The managed resolver is configured but its separate issuance failed at certificate download. Verify actual issuance in Traefik and the externally served chain before retiring the bootstrap pair. Renew through DNS-01 in advance if needed. Never assume a resolver setting will renew a manually loaded certificate.
+The edge uses /opt/lab-edge and /data/coolify/proxy/lab-edge. Keep all keys private. Keep origin.pem and reader.pem for upstream verification, and client.pem with its private client.key for mutual TLS.
+
+### Public TLS on Hostinger
+
+Both HTTPS routers use the existing `letsencrypt` resolver and HTTP-01 on port 80. The resolver persists its account, certificate chain and key in /data/coolify/proxy/acme.json (mode 0600). Keep the proxy volume persistent and keep the challenge path reachable. [Traefik's ACME documentation](https://doc.traefik.io/traefik/v3.8/reference/install-configuration/tls/certificate-resolvers/acme/) describes the default renewal window for 90-day certificates.
+
+Run `python3 -B /opt/lab-edge/public_edge.py` to reconcile the production configuration. The optional `--managed` flag has the same effect. A normal run leaves unchanged routes alone and never references a static public key pair. The `--bootstrap` mode is reserved for a first deployment before DNS points at the edge. A matching file certificate can suppress automated issuance. Do not remove the only working certificate in front of live requests. Maintain a separate tested TLS path for visitors until the resolver has its own certificate.
+
+Check the stored and served public certificates on Hostinger without displaying any private material. Compare their SHA-256 fingerprints after a deployment or renewal.
+
+```sh
+cd /data/coolify/proxy
+host=typo3-lab.webconsulting.at
+python3 - "$host" <<'PYTHON'
+import base64, json, subprocess, sys
+with open('acme.json') as storage:
+    entries = json.load(storage)['letsencrypt']['Certificates']
+entry, = [e for e in entries if e['domain']['main'] == sys.argv[1]]
+subprocess.run(['openssl', 'x509', '-noout', '-dates', '-fingerprint', '-sha256'],
+               input=base64.b64decode(entry['certificate']), check=True)
+PYTHON
+openssl s_client -connect "$host:443" -servername "$host" -verify_hostname "$host" -verify_return_error </dev/null 2>/dev/null | openssl x509 -noout -dates -fingerprint -sha256
+```
+
+On 24 December 2026 two downloads returned HTTP 404 immediately after issuance. Both were later retrievable. Check the resolver logs and store before retrying. Repeated orders can exhaust issuance limits. The third managed order succeeded. An isolated cold start with external networking disabled served the same verified certificate as the public proxy.
+
+### Origin and standby
 
 On coolify-01 the ingress files live in /opt/lab-ingress. The TLS directory holds server.pem, server.key and the public client.pem. Renew the internal pair before 23 December 2028. The image digest, network name, subnet and allowed address live in image, network, subnet and edge.ip outside Git. Install the three systemd units under /etc/systemd/system. Run mirror.py before start.sh, then tcp.sh. Enable lab-ingress.path and lab-ingress.timer. Check for healthy upstreams and matching release headers after every deployment. Keep the existing primary and reader network reconciliation timers.
 

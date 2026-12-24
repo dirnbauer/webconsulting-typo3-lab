@@ -1,4 +1,4 @@
-"""Production Lab edge. Install first with local DNS overrides, then publish DNS."""
+"""Install the Lab edge with Traefik-managed public TLS."""
 
 import json
 import os
@@ -8,11 +8,15 @@ from configure import HOST, ROOT, TARGET, build
 BASE = "/traefik/lab-edge/"
 
 
-def public_config(managed=False):
+def public_config(managed=True):
     data = build()
-    data["tls"]["certificates"] = [
-        {"certFile": BASE + "live.pem", "keyFile": BASE + "live.key"}
-    ]
+    # A matching file certificate can suppress ACME discovery. Never mix them.
+    if managed:
+        del data["tls"]
+    else:
+        data["tls"]["certificates"] = [
+            {"certFile": BASE + "live.pem", "keyFile": BASE + "live.key"}
+        ]
     http = data["http"]
     origin = http["serversTransports"]["lab-origin"]
     origin.update(
@@ -79,16 +83,12 @@ def public_config(managed=False):
     return data
 
 
-def install(managed=False):
+def install(managed=True):
     os.umask(0o077)
-    for name in [
-        "origin.pem",
-        "client.key",
-        "client.pem",
-        "reader.pem",
-        "live.key",
-        "live.pem",
-    ]:
+    files = ["origin.pem", "client.key", "client.pem", "reader.pem"]
+    if not managed:
+        files.extend(["live.key", "live.pem"])
+    for name in files:
         if not (ROOT / "lab-edge" / name).is_file():
             raise SystemExit("Missing " + name)
     prior = json.loads(TARGET.read_text())
@@ -97,8 +97,16 @@ def install(managed=False):
         {"lab-read", "lab-direct", "lab-http"},
     ):
         raise SystemExit("Unexpected current routes")
+    if not managed and any(
+        router.get("tls", {}).get("certResolver")
+        for router in prior["http"]["routers"].values()
+    ):
+        raise SystemExit("Cannot replace managed TLS with a bootstrap certificate")
+    desired = public_config(managed)
+    if desired == prior:
+        return
     pending = ROOT / "lab-edge/public.pending"
-    pending.write_text(json.dumps(public_config(managed), indent=2))
+    pending.write_text(json.dumps(desired, indent=2))
     pending.replace(TARGET)
 
 
@@ -106,9 +114,17 @@ if __name__ == "__main__":
     import argparse
 
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument(
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument(
         "--managed",
         action="store_true",
-        help="Enable automatic issuance after DNS is live.",
+        help="Use the Let's Encrypt resolver (default).",
     )
+    mode.add_argument(
+        "--bootstrap",
+        dest="managed",
+        action="store_false",
+        help="Install the temporary file certificate before first DNS cutover only.",
+    )
+    parser.set_defaults(managed=True)
     install(parser.parse_args().managed)

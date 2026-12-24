@@ -1,3 +1,4 @@
+import json
 import os
 import runpy
 import tempfile
@@ -9,9 +10,38 @@ from test_edge import ADDRESSES, FILES
 
 
 class PublicEdgeTests(unittest.TestCase):
-    def config(self):
+    def script(self):
         with patch.object(Path, "read_text", lambda p: ADDRESSES[p.name]):
-            return runpy.run_path(str(FILES / "public_edge.py"))["public_config"](True)
+            return runpy.run_path(str(FILES / "public_edge.py"))
+
+    def config(self):
+        return self.script()["public_config"]()
+
+    def test_managed_install_drops_file_pair_and_is_idempotent(self):
+        script = self.script()
+        install = script["install"]
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            target = root / "lab-edge.yaml"
+            certs = root / "lab-edge"
+            certs.mkdir()
+            for name in ("origin.pem", "client.key", "client.pem", "reader.pem"):
+                (certs / name).touch()
+            bootstrap = script["public_config"](False)
+            self.assertIn("certificates", bootstrap["tls"])
+            target.write_text(json.dumps(bootstrap))
+            with (
+                patch.dict(install.__globals__, ROOT=root, TARGET=target),
+                patch("os.umask"),
+            ):
+                install()
+                self.assertEqual(json.loads(target.read_text()), self.config())
+                with patch.object(Path, "replace", side_effect=AssertionError):
+                    install(True)
+                for name in ("live.pem", "live.key"):
+                    (certs / name).touch()
+                with self.assertRaisesRegex(SystemExit, "Cannot replace managed TLS"):
+                    install(False)
 
     def test_only_anonymous_read_requests_can_fail_over(self):
         http = self.config()["http"]
@@ -36,6 +66,7 @@ class PublicEdgeTests(unittest.TestCase):
 
     def test_private_upstream_and_managed_resolver(self):
         data = self.config()
+        self.assertNotIn("tls", data)
         http = data["http"]
         for name in ("lab-origin", "lab-quick"):
             transport = http["serversTransports"][name]
