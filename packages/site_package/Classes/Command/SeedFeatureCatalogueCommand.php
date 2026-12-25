@@ -34,6 +34,7 @@ final class SeedFeatureCatalogueCommand extends Command
     /** Page path => replaced blocks, by type and by every heading the seeds gave them. */
     private const array REPLACED = [
         '/' => [
+            ['desiderio_contenthighlight', 'Poppy: connect personal agents to TYPO3'],
             ['desiderio_featurecards', 'Six things we wanted in TYPO3'],
             ['desiderio_featurecards', 'Six problems Desiderio solves'],
             ['desiderio_featurealternating', 'Change the theme in three steps'],
@@ -44,6 +45,7 @@ final class SeedFeatureCatalogueCommand extends Command
             ['desiderio_ctainline', 'See the lab'],
         ],
         '/extensions' => [
+            ['desiderio_contenthighlight', 'Poppy: connect personal agents to TYPO3'],
             ['desiderio_blogteasers', 'Design systems for finished pages'],
             ['desiderio_blogteasers', 'Editing that saves editors clicks'],
             ['desiderio_blogteasers', 'Search and forms that fit your site'],
