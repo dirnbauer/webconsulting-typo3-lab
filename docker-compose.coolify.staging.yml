@@ -6,6 +6,8 @@
 services:
   web:
     image: gitlab.webconsulting.at:5050/extensions/webconsulting-typo3-lab/web:${LAB_IMAGE_TAG:-develop}
+    # Provision staging.htpasswd in the dedicated secrets volume before launch.
+    command: ["apache2-foreground", "-D", "LAB_STAGING"]
     environment:
       TYPO3_CONTEXT: Production/Staging
       TYPO3_HEALTHCHECK_HOST: staging.typo3-lab.webconsulting.at
