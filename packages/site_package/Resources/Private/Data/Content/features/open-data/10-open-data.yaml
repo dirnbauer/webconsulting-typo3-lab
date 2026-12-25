@@ -1,0 +1,93 @@
+key: opendata
+parent: root
+slug: /desiderio/extensions/open-data
+title: &name
+  en: 'Publish TYPO3 records as Open Data'
+  de: 'TYPO3-Datensätze als Open Data veröffentlichen'
+  zh: '将 TYPO3 记录发布为开放数据'
+  hu: 'TYPO3-rekordok közzététele nyílt adatként'
+nav_title:
+  en: 'Open Data'
+  de: 'Open Data'
+  zh: '开放数据'
+  hu: 'Nyílt adatok'
+description: &intro
+  en: 'Open Data makes published content available to other applications. A spreadsheet can use the same addresses, events or vacancies that visitors find through Solr search.'
+  de: 'Open Data stellt veröffentlichte Inhalte für andere Anwendungen bereit. Eine Tabelle kann dieselben Adressen, Termine oder Stellen wie die Solr-Suche der Website nutzen.'
+  zh: '开放数据让其他应用也能使用已发布的内容。电子表格可以读取访客通过 Solr 搜索找到的地址、活动或招聘信息。'
+  hu: 'A nyílt adatok révén más alkalmazások is használhatják a közzétett tartalmakat. Egy táblázatba ugyanazok a címek, események vagy álláshirdetések kerülhetnek, amelyeket a látogatók a Solr keresőjében találnak.'
+abstract: *intro
+example:
+  uid: 12280
+  path: catalogue
+  ctype: webconopendata_catalog
+  label: &demo
+    en: 'Data catalogue'
+    de: 'Datenkatalog'
+    zh: '数据目录'
+    hu: 'Adatkatalógus'
+blocks:
+  - id: intro
+    type: hero
+    eyebrow:
+      en: 'TYPO3 extensions'
+      de: 'TYPO3-Extensions'
+      zh: 'TYPO3 扩展'
+      hu: 'TYPO3-bővítmények'
+    header: *name
+    text: *intro
+  - id: details
+    type: cards
+    header:
+      en: 'How an edit reaches an export'
+      de: 'Wie Änderungen in den Export gelangen'
+      zh: '编辑后的内容如何进入导出文件'
+      hu: 'Hogyan jut el egy módosítás az exportfájlba?'
+    items:
+      - icon: file-text
+        title:
+          en: 'Edit in TYPO3'
+          de: 'In TYPO3 bearbeiten'
+          zh: '在 TYPO3 中编辑'
+          hu: 'Szerkesztés a TYPO3-ban'
+        text:
+          en: '<p>Editors maintain each record in TYPO3. After the next indexing run, search results and exports pick up the published changes together.</p>'
+          de: '<p>Die Redaktion pflegt jeden Datensatz in TYPO3. Nach der nächsten Indexierung zeigen Suchergebnisse und Exporte gemeinsam den neuen Stand.</p>'
+          zh: '<p>编辑在 TYPO3 中维护记录。下次索引完成后，搜索结果和导出数据会同时反映已发布的更改。</p>'
+          hu: '<p>A szerkesztők a TYPO3-ban gondozzák a rekordokat. A következő indexelés után a keresés és az export egyszerre veszi át a közzétett változásokat.</p>'
+      - icon: download
+        title:
+          en: 'Choose a format'
+          de: 'Format wählen'
+          zh: '选择格式'
+          hu: 'Formátum kiválasztása'
+        text:
+          en: '<p>Use CSV in a spreadsheet or JSON and XML in an application. Choose one dataset or download a ZIP containing all datasets in the current language.</p>'
+          de: '<p>CSV eignet sich für Tabellen, JSON und XML für Anwendungen. Wählen Sie einen Datensatz oder eine ZIP-Datei mit allen Datensätzen in der aktuellen Sprache.</p>'
+          zh: '<p>电子表格可使用 CSV，应用可读取 JSON 或 XML。可以选择单个数据集，也可以下载包含当前语言全部数据集的 ZIP 文件。</p>'
+          hu: '<p>Táblázathoz válasszon CSV-t, alkalmazásokhoz JSON-t vagy XML-t. Egy adatkészletet is letölthet, vagy az összeset egy ZIP-fájlban az aktuális nyelven.</p>'
+      - icon: lock
+        title:
+          en: 'Control API access'
+          de: 'API-Zugriff steuern'
+          zh: '管理 API 访问权限'
+          hu: 'API-hozzáférés kezelése'
+        text:
+          en: '<p>Anyone can inspect the fields and build a request. Downloads need an access token that a signed-in member can create and revoke in their profile.</p>'
+          de: '<p>Felder ansehen und Anfragen zusammenstellen können alle. Für Downloads erstellen angemeldete Mitglieder im Profil ein Zugriffstoken und können es dort widerrufen.</p>'
+          zh: '<p>任何人都可以查看字段并构建请求。下载需要访问令牌，会员登录后可在个人资料中创建和撤销令牌。</p>'
+          hu: '<p>A mezőket bárki megnézheti és összeállíthat egy kérést. Letöltéshez hozzáférési token kell, amelyet a bejelentkezett tagok a profiljukban hozhatnak létre és vonhatnak vissza.</p>'
+  - id: try
+    type: highlight
+    header:
+      en: 'Start with ten rows'
+      de: 'Mit zehn Zeilen beginnen'
+      zh: '从十行数据开始'
+      hu: 'Kezdje tíz sorral'
+    html:
+      en: '<p>In the catalogue, choose addresses and open the developer tools. Switch between JSON and CSV and compare the example requests before downloading a full dataset.</p>'
+      de: '<p>Wählen Sie im Katalog die Adressen und öffnen Sie den Bereich für Entwickler. Vergleichen Sie die Beispielanfragen für JSON und CSV, bevor Sie alle Adressen herunterladen.</p>'
+      zh: '<p>在目录中选择地址并展开开发者选项。切换 JSON 和 CSV，对比示例请求，然后再下载完整的数据集。</p>'
+      hu: '<p>Válassza ki a címeket a katalógusban, majd nyissa meg a fejlesztői részt. A teljes adatkészlet letöltése előtt hasonlítsa össze a JSON- és a CSV-mintakérést.</p>'
+    link: 't3://page?uid=12280'
+    link_text: *demo

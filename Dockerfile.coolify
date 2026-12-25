@@ -1,12 +1,12 @@
 # syntax=docker/dockerfile:1.10
 
 ARG COMPOSER_VERSION=2.10.3
-ARG PHP_BASE_IMAGE=php:8.5.13-apache-trixie@sha256:f0c9ecc7b9e805cd37e1d9f385c78e8edd7766f62bce280b8c34370c3e8e6697
+ARG PHP_BASE_IMAGE=php:8.5.14-apache-trixie@sha256:52245f6a7419677c7564380cd0ea12910198550b8bf041de9726ab13aabac570
 FROM composer:${COMPOSER_VERSION}@sha256:b6dcd72ca98fa19d0e5b8476de179859704891fad06dd9e0b96833d4c430a5fc AS composer-runtime
-FROM node:26.12.1-bookworm-slim@sha256:28147155d47dc31abe0a46e0d12b59b2fb3d0a2dcc5dc65fce76a074180b16fe AS node-runtime
+FROM node:26.15.1-bookworm-slim@sha256:7aca44a7e957ff8170d0ea1fcfdc4c5828cd31927abd829007d4e5b668ad207e AS node-runtime
 FROM ${PHP_BASE_IMAGE}
 
-ARG NPM_VERSION=12.2.1
+ARG NPM_VERSION=12.2.3
 
 # pcntl (below) is for the AI chat worker (ai-chat:worker,
 # docker/coolify/ai-chat-worker.sh): with it a turn stops at its time limit.
@@ -14,6 +14,8 @@ ARG NPM_VERSION=12.2.1
 # when it exits the kernel kills the rest. The entrypoint therefore releases,
 # at the next start, every turn that was running when the container went down
 # (sitepackage:ai-chat:release-interrupted).
+# Rolling web and worker slots use the image directly. Keep the demo offline in both.
+ENV WEBCON_NEWSLETTER_FORCE_DRYRUN=1
 ENV APACHE_DOCUMENT_ROOT=/var/www/html/public \
     COMPOSER_ALLOW_SUPERUSER=1 \
     COMPOSER_HOME=/tmp/composer \
@@ -55,7 +57,7 @@ RUN apt-get update \
         /etc/locale.gen \
     && locale-gen \
     && docker-php-ext-configure gd --with-freetype --with-jpeg --with-webp \
-    && docker-php-ext-install -j"$(nproc)" gd intl mysqli pcntl pdo_mysql soap zip \
+    && docker-php-ext-install -j"$(nproc)" bcmath gd intl mysqli pcntl pdo_mysql soap zip \
     && a2enmod deflate expires headers remoteip rewrite setenvif \
     && rm -rf /var/lib/apt/lists/*
 
@@ -85,6 +87,8 @@ RUN mkdir -p -m 0700 /root/.ssh \
 # is deleted at the end of this step, and composer.lock records only
 # credential-free dist URLs. Never add `set -x` to this step.
 #
+# The private archives retain DDEV permissions. Before packaging the image,
+# give the runtime user read access and check the extracted files as www-data.
 # GitLab CI builds with kaniko, which ignores these --mount flags. Its job
 # writes both secrets to /kaniko/build-secrets instead: kaniko never puts
 # /kaniko into a layer, but RUN steps can read it (.gitlab-ci.yml).
@@ -115,13 +119,25 @@ RUN --mount=type=ssh \
     fi \
     && export COMPOSER_AUTH="{\"http-basic\":{\"in2code.repo.packagist.com\":{\"username\":\"token\",\"password\":\"${in2code_token}\"}}}" \
     && unset in2code_token IN2CODE_PACKAGIST_TOKEN \
+    && if [ -d /kaniko/build-secrets ]; then \
+        for package in news femanager powermail; do \
+            curl -fsS --retry 3 --header @/kaniko/build-secrets/registry-header \
+                "https://gitlab.webconsulting.at/api/v4/projects/200/packages/generic/lab-typo3-integrations/2026.12.21/${package}.zip" \
+                -o "${secret_dir}/${package}.zip" || exit 1; \
+        done; \
+        php Build/Scripts/production-integrations.php "${secret_dir}" \
+        && export COMPOSER=.lab-build.json; \
+    fi \
     && composer install \
         --no-dev \
         --no-interaction \
         --no-progress \
         --optimize-autoloader \
         --prefer-dist \
-    && unset COMPOSER_AUTH \
+    && unset COMPOSER_AUTH COMPOSER \
+    && rm -f .lab-build.json .lab-build.lock \
+    && chmod -R a+rX vendor/georgringer/news vendor/in2code/femanager vendor/in2code/powermail \
+    && setpriv --reuid=www-data --regid=www-data --init-groups php -r 'foreach (["georgringer/news", "in2code/femanager", "in2code/powermail"] as $name) { foreach (new RecursiveIteratorIterator(new RecursiveDirectoryIterator("vendor/" . $name, FilesystemIterator::SKIP_DOTS)) as $file) { if (!$file->isReadable()) { throw new RuntimeException("Unreadable extension file " . $file); } } }' \
     && npm ci --ignore-scripts \
     && npm run build \
     && php Build/Scripts/make-starter-package.php --output=public/starter/typo3-lab-starter.zip \
@@ -155,6 +171,7 @@ RUN --mount=type=ssh \
         public/typo3temp/assets/images \
         var \
         /run/typo3-secrets \
+    && install -d -o www-data -g www-data -m 0755 public/scorm \
     && printf 'ok\n' > public/healthz \
     && chown -R www-data:www-data public/fileadmin public/typo3temp var /run/typo3-secrets \
     && chmod 0755 public public/_assets \
@@ -165,16 +182,6 @@ RUN --mount=type=ssh \
         public/typo3temp/assets/_processed_ \
         public/typo3temp/assets/images \
         var
-
-# Release provenance receipt read by T3 Ops (/.well-known/t3ops-release.json)
-# and by EXT:t3ops_monitoring's SystemInformation toolbar item. Placed after
-# the Composer/npm layer so commit changes do not bust the dependency cache.
-ARG BUILD_COMMIT_SHA=""
-ARG T3OPS_RELEASE_ENV="production"
-RUN mkdir -p public/.well-known \
-    && BUILD_COMMIT_SHA="${BUILD_COMMIT_SHA}" T3OPS_RELEASE_ENV="${T3OPS_RELEASE_ENV}" php -r 'file_put_contents("/var/www/html/public/.well-known/t3ops-release.json", json_encode(["commit" => trim((string)getenv("BUILD_COMMIT_SHA")), "project" => "extensions/webconsulting-typo3-lab", "environment" => trim((string)getenv("T3OPS_RELEASE_ENV")) ?: "production", "deployedAt" => gmdate(DATE_ATOM)], JSON_UNESCAPED_SLASHES | JSON_THROW_ON_ERROR) . "\n");' \
-    && chmod 0755 public/.well-known \
-    && chmod 0644 public/.well-known/t3ops-release.json
 
 COPY docker/coolify/apache-vhost.conf /etc/apache2/sites-available/000-default.conf
 # Worker and recycling bounds; see the file for the outage that made them
@@ -223,7 +230,6 @@ EXPOSE 80
 # not mistaken for a broken one.
 HEALTHCHECK --interval=30s --timeout=20s --start-period=300s --retries=5 \
     CMD curl -fsS -o /dev/null --max-time 15 \
-        --user "${BASIC_AUTH_USER}:${BASIC_AUTH_PASSWORD}" \
         -H "Host: ${TYPO3_HEALTHCHECK_HOST:-typo3-lab.webconsulting.at}" \
         -H "X-Forwarded-Proto: https" \
         http://127.0.0.1/ || exit 1
@@ -242,3 +248,12 @@ RUN cd /tmp/webcon-security-backports \
     && rm -rf /tmp/webcon-security-backports
 USER 0
 # END webcon security backports
+
+# Outbound mail from the application only. No listener or daemon is started.
+RUN apt-get update \
+    && DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends sendmail-bin sendmail-cf \
+    && test -x /usr/sbin/sendmail \
+    && rm -rf /var/lib/apt/lists/*
+COPY docker/coolify/submit.mc /etc/mail/submit.mc
+RUN m4 /etc/mail/submit.mc > /etc/mail/submit.cf \
+    && grep -q '^Djtypo3-lab.webconsulting.at$' /etc/mail/submit.cf

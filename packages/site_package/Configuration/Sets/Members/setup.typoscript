@@ -1,0 +1,23 @@
+# The public demo: anybody can register here. This set is the switch for
+# Classes/Features/Members, which replaces e-mail addresses and keeps the
+# mails. Without the set femanager works as installed.
+plugin.tx_femanager {
+  view.partialRootPaths.300 = EXT:site_package/Resources/Private/Extensions/Femanager/Partials/
+
+  settings.new.validation.gender.inList = 0,1,2,3,4,5
+  settings.edit.validation.gender.inList < .settings.new.validation.gender.inList
+
+  # No picture of a visitor ends up on a public address.
+  settings.misc.uploadFolder =
+}
+
+[traverse(page, "slug") == "/desiderio/extensions/members/profile"]
+plugin.tx_femanager.view.partialRootPaths.310 = EXT:site_package/Resources/Private/Extensions/Femanager/Profile/
+plugin.tx_femanager.view.layoutRootPaths.300 = EXT:site_package/Resources/Private/Extensions/Femanager/Layouts/
+[global]
+
+# TYPO3 drops links to pages a visitor may not open. The cards of these two
+# topics keep them: the click leads to the login and from there to the page.
+[traverse(page, "slug") matches "#^/desiderio/extensions/(members|downloads)(/|$)#"]
+config.typolinkLinkAccessRestrictedPages = NONE
+[global]

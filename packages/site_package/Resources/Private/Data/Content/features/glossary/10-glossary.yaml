@@ -1,0 +1,267 @@
+key: glossary
+parent: root
+slug: /desiderio/extensions/glossary
+uid: 10929
+title: &name
+  en: 'Glossary: explain terms where they are read'
+  de: 'Glossar: Begriffe direkt im Text erklären'
+  zh: '术语表：在阅读之处解释术语'
+  hu: 'Fogalomtár: magyarázat ott, ahol olvassák'
+nav_title:
+  en: 'Glossary of terms'
+  de: 'Glossar'
+  zh: '术语表'
+  hu: 'Fogalomtár'
+description: &intro
+  en: 'A list from A to Z, a page for each term and short explanations inside the text. With the extension dpn_glossary and the templates of Desiderio.'
+  de: 'Eine Liste von A bis Z, eine Seite pro Begriff und kurze Erklärungen direkt im Text. Mit der Extension dpn_glossary und den Templates von Desiderio.'
+  zh: '按字母排列的列表、每个术语的独立页面，以及正文中的简短解释。基于扩展 dpn_glossary 和 Desiderio 的模板。'
+  hu: 'Lista A-tól Z-ig, minden fogalomnak saját oldal, és rövid magyarázatok a szövegben. A dpn_glossary bővítménnyel és a Desiderio sablonjaival.'
+abstract: *intro
+blocks:
+  - id: intro
+    type: hero
+    header: *name
+    text: *intro
+  - id: live
+    type: cards
+    columns: '3'
+    header:
+      en: 'See it at work'
+      de: 'Im Einsatz ansehen'
+      zh: '查看实际效果'
+      hu: 'Nézze meg működés közben'
+    text:
+      en: 'Eighty terms about TYPO3, AI, accessibility and web development, written for this demo in four languages.'
+      de: 'Achtzig Begriffe zu TYPO3, KI, Barrierefreiheit und Webentwicklung, für diese Demo in vier Sprachen verfasst.'
+      zh: '八十个关于 TYPO3、AI、无障碍和网页开发的术语，专为本演示以四种语言编写。'
+      hu: 'Nyolcvan fogalom a TYPO3, az MI, az akadálymentesség és a webfejlesztés témájában, ehhez a bemutatóhoz négy nyelven megírva.'
+    items:
+      - icon: search
+        link: '@page:glossaryterms'
+        title:
+          en: 'A to Z list'
+          de: 'Liste von A bis Z'
+          zh: '字母索引列表'
+          hu: 'Lista A-tól Z-ig'
+        text:
+          en: 'All terms with their short definition. A letter without terms is switched off.'
+          de: 'Alle Begriffe mit kurzer Definition. Ein Buchstabe ohne Begriffe ist deaktiviert.'
+          zh: '全部术语及其简短定义。没有术语的字母不可点击。'
+          hu: 'Az összes fogalom rövid meghatározással. A fogalom nélküli betű nem választható.'
+      - icon: file-code
+        link: '@page:glossarytext'
+        title:
+          en: 'Terms in running text'
+          de: 'Begriffe im Fließtext'
+          zh: '正文中的术语'
+          hu: 'Fogalmak a folyó szövegben'
+        text:
+          en: 'An article in which terms explain themselves by click, tap or keyboard.'
+          de: 'Ein Artikel, in dem sich Begriffe per Klick, Antippen oder Tastatur erklären lassen.'
+          zh: '一篇文章，可通过点击、触摸或键盘查看术语解释。'
+          hu: 'Egy cikk, amelyben a fogalmak magyarázata kattintásra, érintésre vagy billentyűzettel nyílik meg.'
+      - icon: layout-grid
+        link: '@page:glossarypreviews'
+        title:
+          en: 'Previews'
+          de: 'Vorschauen'
+          zh: '预览元素'
+          hu: 'Előnézetek'
+        text:
+          en: 'Selected, newest or random terms as a content element for any page.'
+          de: 'Ausgewählte, neueste oder zufällige Begriffe als Content-Element für jede Seite.'
+          zh: '以内容元素形式在任意页面显示选定、最新或随机的术语。'
+          hu: 'Kiválasztott, legújabb vagy véletlenszerű fogalmak tartalmi elemként bármelyik oldalon.'
+  - id: text
+    type: text
+    layout: media-right
+    header:
+      en: 'An explanation that everybody can open'
+      de: 'Eine Erklärung, die alle öffnen können'
+      zh: '人人都能打开的解释'
+      hu: 'Magyarázat, amelyet mindenki meg tud nyitni'
+    image:
+      file: glossary-explanation.png
+      alt:
+        en: 'The term "page tree" in a paragraph. Below it a small box gives a one-sentence explanation and a link to the page of the term.'
+        de: 'Der Begriff „Seitenbaum“ in einem Absatz. Darunter erklärt ihn ein kleines Infofeld in einem Satz und verlinkt auf die Seite des Begriffs.'
+        zh: '段落中的术语“页面树”。下方的小框用一句话加以解释，并附有通往术语页面的链接。'
+        hu: 'Az „oldalfa” fogalom egy bekezdésben. Alatta egy kis mező egy mondatban elmagyarázza, és a fogalom oldalára hivatkozik.'
+    html:
+      en: '<p>A term in the text is a button with a dotted underline. It opens with a click, a tap, Enter or Space and closes with Escape or a click next to it. Screen readers announce whether the explanation is open and then read it.</p><p>The browser does this on its own, without JavaScript. From the explanation a link leads to the page of the term, with the longer text, synonyms and related terms.</p>'
+      de: '<p>Ein Begriff im Text ist ein Button mit gepunkteter Unterstreichung. Er öffnet die Erklärung per Klick, Antippen, Enter oder Leertaste und schließt sie mit Escape oder einem Klick daneben. Screenreader sagen an, ob die Erklärung offen ist, und lesen sie dann vor.</p><p>Das erledigt der Browser selbst, ohne JavaScript. Aus der Erklärung führt ein Link zur Seite des Begriffs mit dem längeren Text, Synonymen und verwandten Begriffen.</p>'
+      zh: '<p>正文中的术语是带点状下划线的按钮。点击、触摸、按 Enter 或空格键即可打开，按 Esc 或点击旁边即可关闭。屏幕阅读器会播报解释是否已打开，并接着朗读内容。</p><p>这一切由浏览器自行完成，无需 JavaScript。解释中的链接通向术语页面，那里有详细说明、同义词和相关术语。</p>'
+      hu: '<p>A szövegben a fogalom pontozott aláhúzású gomb. Kattintásra, érintésre, Enterre vagy szóközre nyílik, Escape-re vagy mellé kattintva záródik. A képernyőolvasó bejelenti, nyitva van-e a magyarázat, majd felolvassa.</p><p>Ezt a böngésző maga végzi, JavaScript nélkül. A magyarázatból hivatkozás vezet a fogalom oldalára, ahol a bővebb szöveg, a szinonimák és a kapcsolódó fogalmak állnak.</p>'
+  - id: editors
+    type: accordion
+    header:
+      en: 'What editors decide'
+      de: 'Was die Redaktion festlegt'
+      zh: '编辑人员可以决定什么'
+      hu: 'Amiről a szerkesztők döntenek'
+    items:
+      - open: true
+        title:
+          en: 'One record per term'
+          de: 'Ein Datensatz pro Begriff'
+          zh: '每个术语一条记录'
+          hu: 'Fogalmanként egy rekord'
+        text:
+          en: '<p>The form asks for the name, a short definition of up to 255 characters, synonyms and any number of longer descriptions. Links between terms are set in the text editor: the link window has a tab with all glossary terms.</p>'
+          de: '<p>Das Formular fragt nach Name, kurzer Definition mit bis zu 255 Zeichen, Synonymen und beliebig vielen längeren Beschreibungen. Links zwischen Begriffen setzen Sie direkt im RTE: Das Linkfenster hat einen eigenen Tab mit allen Glossarbegriffen.</p>'
+          zh: '<p>表单包含名称、最多 255 个字符的简短定义、同义词，以及任意数量的详细描述。术语之间的链接在文本编辑器中设置：链接窗口有一个列出全部术语的选项卡。</p>'
+          hu: '<p>Az űrlap a nevet, egy legfeljebb 255 karakteres rövid meghatározást, szinonimákat és tetszőleges számú bővebb leírást kér. A fogalmak közötti hivatkozások a szövegszerkesztőben adhatók meg: a hivatkozásablakban külön lap sorolja fel az összes fogalmat.</p>'
+      - title:
+          en: 'Which terms are explained in the text'
+          de: 'Welche Begriffe im Text erklärt werden'
+          zh: '哪些术语会在正文中解释'
+          hu: 'Mely fogalmak kapnak magyarázatot a szövegben'
+        text:
+          en: '<p>A term can be left out of the text, for example the everyday word “record”. Another option makes the spelling count: “TCA” is then found, “tca” is not. Word forms such as plurals are entered as synonyms.</p>'
+          de: '<p>Ein Begriff lässt sich vom Fließtext ausnehmen, etwa ein alltägliches Wort wie „Extension“. Eine weitere Option beachtet die Schreibweise: „TCA“ wird dann gefunden, „tca“ nicht. Wortformen wie der Plural werden als Synonyme eingetragen.</p>'
+          zh: '<p>可以把某个术语排除在正文之外，例如“记录”这样的常用词。另一个选项区分大小写：能找到“TCA”，但找不到“tca”。复数等词形变化作为同义词录入。</p>'
+          hu: '<p>Egy fogalom kihagyható a folyó szövegből, például egy olyan hétköznapi szó, mint a „rekord”. Egy másik beállítás a kis- és nagybetűt is figyeli: a „TCA” szót megtalálja, a „tca” alakot nem. A ragozott alakokat szinonimaként kell felvenni.</p>'
+      - title:
+          en: 'Which pages take part'
+          de: 'Welche Seiten mitmachen'
+          zh: '哪些页面启用此功能'
+          hu: 'Mely oldalak vesznek részt'
+        text:
+          en: '<p>The site settings list the pages on which terms are explained. On this website these are only the pages of this topic. An editor can also switch the function off in the page properties.</p>'
+          de: '<p>Die Site-Einstellungen nennen die Seiten, auf denen Begriffe erklärt werden. Auf dieser Website sind das nur die Seiten dieses Themas. Die Redaktion kann die Funktion auch in den Seiteneigenschaften abschalten.</p>'
+          zh: '<p>站点设置中列出哪些页面会解释术语。在本网站上，只有本主题的页面启用。编辑人员也可以在页面属性中关闭此功能。</p>'
+          hu: '<p>A webhely beállításai sorolják fel azokat az oldalakat, ahol a fogalmak magyarázatot kapnak. Ezen a webhelyen csak ennek a témának az oldalai tartoznak ide. A szerkesztő az oldal tulajdonságaiban is kikapcsolhatja a funkciót.</p>'
+  - id: setup
+    type: section
+    anchor: setup
+    header:
+      en: 'Set it up'
+      de: 'Einrichten'
+      zh: '如何配置'
+      hu: 'Beállítás'
+    text:
+      en: 'You need a folder for the terms and a page with the content element “Glossary”.'
+      de: 'Sie brauchen einen Ordner für die Begriffe und eine Seite mit dem Content-Element „Glossar“.'
+      zh: '您需要一个存放术语的文件夹，以及一个带有“Glossary”内容元素的页面。'
+      hu: 'Szükség van egy mappára a fogalmaknak és egy oldalra a „Glossary” tartalmi elemmel.'
+  - id: install
+    type: code
+    header:
+      en: 'Install the extension'
+      de: 'Extension installieren'
+      zh: '安装扩展'
+      hu: 'A bővítmény telepítése'
+    language: 'Shell'
+    code: "composer require featdd/dpn-glossary\nvendor/bin/typo3 extension:setup\nvendor/bin/typo3 cache:flush"
+  - id: sets
+    type: code
+    space: joined
+    header:
+      en: 'Add the site set in config.yaml'
+      de: 'Site-Set in config.yaml eintragen'
+      zh: '在 config.yaml 中添加站点集'
+      hu: 'A site set felvétele a config.yaml fájlba'
+    language: 'YAML'
+    code: "dependencies:\n  - webconsulting/desiderio\n  - webconsulting/desiderio-glossary"
+  - id: settings
+    type: code
+    space: joined
+    header:
+      en: 'Set folder and pages in settings.yaml'
+      de: 'Ordner und Seiten in settings.yaml eintragen'
+      zh: '在 settings.yaml 中指定文件夹和页面'
+      hu: 'A mappa és az oldalak megadása a settings.yaml fájlban'
+    language: 'YAML'
+    code: "# folder with the terms\ndpn-glossary.storagePidList: '12'\n# page with the content element \"Glossary\"\ndpn-glossary.glossaryPage: 13\n# pages on which terms in the text are explained, 0 for all\ndpn-glossary.parsingPids: '14,15'"
+  - id: limits
+    type: accordion
+    header:
+      en: 'Good to know'
+      de: 'Gut zu wissen'
+      zh: '须知'
+      hu: 'Jó tudni'
+    items:
+      - open: true
+        title:
+          en: 'Building a page takes longer'
+          de: 'Der Seitenaufbau dauert länger'
+          zh: '生成页面需要更多时间'
+          hu: 'Az oldal felépítése tovább tart'
+        text:
+          en: '<p>With 80 terms, the example article took 1.0 second to build instead of 0.5. This is the median of eleven runs on our development system. The next visitor gets the page from the cache, where it takes about 0.01 seconds. So switch the function on only where it helps readers.</p>'
+          de: '<p>Mit 80 Begriffen brauchte der Beispielartikel 1,0 statt 0,5 Sekunden für den Aufbau. Das ist der Median aus elf Durchläufen auf unserem Entwicklungssystem. Der nächste Aufruf kommt aus dem Cache und dauert etwa 0,01 Sekunden. Schalten Sie die Funktion deshalb nur dort ein, wo sie beim Lesen hilft.</p>'
+          zh: '<p>有 80 个术语时，示例文章的生成时间为 1.0 秒，而不是 0.5 秒。这是在我们的开发系统上运行十一次的中位数。下一位访客从缓存获得页面，约需 0.01 秒。因此，请只在对读者有帮助的地方启用此功能。</p>'
+          hu: '<p>80 fogalommal a példacikk felépítése 0,5 helyett 1,0 másodpercig tartott. Ez tizenegy mérés mediánja a fejlesztői rendszerünkön. A következő látogató a gyorsítótárból kapja az oldalt, körülbelül 0,01 másodperc alatt. Ezért csak ott érdemes bekapcsolni, ahol segíti az olvasót.</p>'
+      - title:
+          en: 'Translations need the same number of synonyms'
+          de: 'Übersetzungen brauchen gleich viele Synonyme'
+          zh: '译文需要相同数量的同义词'
+          hu: 'A fordításokban ugyanannyi szinonima kell'
+        text:
+          en: '<p>A synonym in a translation belongs to one synonym of the original. Additional ones are neither shown nor found. If a language needs more word forms, the original gets a further synonym as well.</p>'
+          de: '<p>Ein Synonym der Übersetzung gehört zu einem Synonym des Originals. Zusätzliche werden weder angezeigt noch gefunden. Braucht eine Sprache mehr Wortformen, bekommt auch das Original ein weiteres Synonym.</p>'
+          zh: '<p>译文中的每个同义词都对应原文的一个同义词。多出来的既不会显示，也不会被识别。如果某种语言需要更多词形，原文也要增加同义词。</p>'
+          hu: '<p>A fordítás minden szinonimája az eredeti egyik szinonimájához tartozik. A többlet nem jelenik meg, és a rendszer nem is találja meg. Ha egy nyelvnek több szóalak kell, az eredetihez is fel kell venni egy újabb szinonimát.</p>'
+      - title:
+          en: 'Word boundaries in Chinese'
+          de: 'Wortgrenzen im Chinesischen'
+          zh: '中文的词语边界'
+          hu: 'Szóhatárok a kínaiban'
+        text:
+          en: '<p>The extension looks for spaces or punctuation around a term. Chinese has no spaces between words, so the site set allows neighbouring characters there. The list is sorted by Pinyin.</p>'
+          de: '<p>Die Extension erwartet Leerzeichen oder Satzzeichen rund um einen Begriff. Chinesisch kennt keine Leerzeichen zwischen Wörtern. Das Site-Set lässt dort deshalb benachbarte Zeichen zu. Sortiert wird die Liste nach Pinyin.</p>'
+          zh: '<p>扩展要求术语两侧有空格或标点。中文词语之间没有空格，因此站点集在中文页面允许相邻字符。列表按拼音排序。</p>'
+          hu: '<p>A bővítmény szóközt vagy írásjelet vár a fogalom körül. A kínaiban a szavak között nincs szóköz, ezért a webhelykészlet ott a szomszédos írásjegyeket is megengedi. A lista pinjin szerint rendezett.</p>'
+      - title:
+          en: 'Attributes that start with @'
+          de: 'Attribute, die mit @ beginnen'
+          zh: '以 @ 开头的属性'
+          hu: '@ jellel kezdődő attribútumok'
+        text:
+          en: '<p>To insert the explanations, the extension reads the finished page with PHP’s HTML parser. It drops attributes such as <code>@click</code>, which some JavaScript libraries use. The long form <code>x-on:click</code> is kept.</p>'
+          de: '<p>Um die Erklärungen einzusetzen, liest die Extension die fertige Seite mit dem HTML-Parser von PHP. Dieser verwirft Attribute wie <code>@click</code>, die manche JavaScript-Bibliotheken verwenden. Die Langform <code>x-on:click</code> bleibt erhalten.</p>'
+          zh: '<p>为了插入解释，扩展用 PHP 的 HTML 解析器读取生成的页面。解析器会丢弃 <code>@click</code> 之类的属性，某些 JavaScript 库会用到它们。完整写法 <code>x-on:click</code> 会保留。</p>'
+          hu: '<p>A magyarázatok beillesztéséhez a bővítmény a PHP HTML-elemzőjével olvassa be a kész oldalt. Ez elhagyja az olyan attribútumokat, mint a <code>@click</code>, amelyet egyes JavaScript-könyvtárak használnak. A hosszú alak, az <code>x-on:click</code> megmarad.</p>'
+      - title:
+          en: 'No form, no visitor data'
+          de: 'Kein Formular, keine Besucherdaten'
+          zh: '没有表单，不收集访客数据'
+          hu: 'Nincs űrlap, nincs látogatói adat'
+        text:
+          en: '<p>The glossary only shows texts. Visitors cannot enter anything, and it neither sets cookies nor sends mail.</p>'
+          de: '<p>Das Glossar zeigt nur Texte. Besucherinnen und Besucher können nichts eingeben. Es setzt keine Cookies und versendet keine E-Mails.</p>'
+          zh: '<p>术语表只显示文字。访客无法输入任何内容，它既不设置 Cookie，也不发送邮件。</p>'
+          hu: '<p>A fogalomtár csak szövegeket mutat. A látogatók semmit sem írhatnak be, sütit nem állít be, és e-mailt sem küld.</p>'
+  - id: thanks
+    type: highlight
+    alignment: center
+    header:
+      en: 'Thank you, Daniel Dorndorf'
+      de: 'Danke, Daniel Dorndorf'
+      zh: '感谢 Daniel Dorndorf'
+      hu: 'Köszönjük, Daniel Dorndorf'
+    html:
+      en: '<p><a href="https://github.com/featdd/dpn_glossary">dpn_glossary</a> is the work of Daniel Dorndorf and its contributors. Thank you so much for building and maintaining it.</p>'
+      de: '<p><a href="https://github.com/featdd/dpn_glossary">dpn_glossary</a> ist das Werk von Daniel Dorndorf und allen Mitwirkenden. Vielen herzlichen Dank für die Entwicklung und Pflege.</p>'
+      zh: '<p><a href="https://github.com/featdd/dpn_glossary">dpn_glossary</a> 由 Daniel Dorndorf 及所有贡献者共同打造。非常感谢他们的开发与维护。</p>'
+      hu: '<p>A <a href="https://github.com/featdd/dpn_glossary">dpn_glossary</a> Daniel Dorndorf és minden közreműködő munkája. Nagyon köszönjük a fejlesztést és a karbantartást.</p>'
+  - id: sources
+    type: sources
+    items:
+      - {title: 'dpn_glossary 7.0 · Documentation', url: 'https://docs.typo3.org/p/featdd/dpn-glossary/7.0/en-us/', read: '2026-12-19'}
+      - {title: 'TYPO3 Explained 14.3', url: 'https://docs.typo3.org/m/typo3/reference-coreapi/14.3/en-us/ApiOverview/SiteHandling/SiteSets/Index.html', read: '2026-12-19'}
+      - {title: 'TCA Reference 14.3', url: 'https://docs.typo3.org/m/typo3/reference-tca/14.3/en-us/', read: '2026-12-19'}
+      - {title: 'W3C · WCAG 2.2', url: 'https://www.w3.org/TR/WCAG22/', read: '2026-12-19'}
+      - {title: 'W3C · WAI-ARIA 1.2', url: 'https://www.w3.org/TR/wai-aria-1.2/', read: '2026-12-19'}
+      - {title: 'W3C · JSON-LD 1.1', url: 'https://www.w3.org/TR/json-ld11/', read: '2026-12-19'}
+      - {title: 'W3C · Content Security Policy Level 3', url: 'https://www.w3.org/TR/CSP3/', read: '2026-12-19'}
+      - {title: 'WHATWG · HTML, popover', url: 'https://html.spec.whatwg.org/multipage/popover.html', read: '2026-12-19'}
+      - {title: 'schema.org · DefinedTerm', url: 'https://schema.org/DefinedTerm', read: '2026-12-19'}
+      - {title: 'EUR-Lex · Regulation (EU) 2024/1689 (AI Act)', url: 'https://eur-lex.europa.eu/eli/reg/2024/1689/oj/eng', read: '2026-12-19'}
+      - {title: 'EUR-Lex · Regulation (EU) 2026/1744', url: 'https://eur-lex.europa.eu/eli/reg/2026/1744/oj/eng', read: '2026-12-19'}
+      - {title: 'EUR-Lex · Directive (EU) 2019/882 (Accessibility Act)', url: 'https://eur-lex.europa.eu/eli/dir/2019/882/oj/eng', read: '2026-12-19'}
+      - {title: 'ETSI · EN 301 549 V4.1.1', url: 'https://www.etsi.org/deliver/etsi_en/301500_301599/301549/04.01.01_60/en_301549v040101p.pdf', read: '2026-12-19'}
+      - {title: 'Model Context Protocol · Specification', url: 'https://modelcontextprotocol.io/specification/latest', read: '2026-12-19'}
+      - {title: 'OWASP · Prompt Injection', url: 'https://genai.owasp.org/llmrisk/llm01-prompt-injection/', read: '2026-12-19'}
+      - {title: 'web.dev · Web Vitals', url: 'https://web.dev/articles/vitals', read: '2026-12-19'}

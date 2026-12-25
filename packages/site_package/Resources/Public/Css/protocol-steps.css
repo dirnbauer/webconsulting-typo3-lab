@@ -1,0 +1,40 @@
+/* Keep the ordered list and interactive diagrams available to keyboard users. */
+.anx-info:has(.anx-info__diagram) .anx-info__steps,
+.textmedia:has(img[src*="poppy-flow"]) + a[id] + .feature-numbered .feature-numbered__grid {
+    display: flex;
+    flex-wrap: wrap;
+    padding-inline-start: 0;
+    gap: 1rem;
+}
+.anx-info:has(.anx-info__diagram) .anx-info__step,
+.textmedia:has(img[src*="poppy-flow"]) + a[id] + .feature-numbered .feature-numbered__item {
+    flex: 1 1 max(16rem, 30%);
+    min-inline-size: 0;
+    overflow-wrap: anywhere;
+    padding: 1.25rem;
+    border: 1px solid var(--anx-border, var(--border));
+    border-radius: var(--anx-radius, var(--d-radius-lg));
+    background: var(--anx-card, var(--card));
+}
+.anx-info:has(.anx-info__diagram) .anx-info__step {
+    list-style: decimal inside;
+}
+.anx-info:has(.anx-info__diagram) .anx-info__step::marker {
+    color: var(--anx-muted-fg);
+    font-weight: 600;
+}
+.anx-info:has(.anx-info__diagram) .anx-info__step span {
+    margin-block-start: 0.5rem;
+}
+.anx-info:has(.anx-info__diagram) .anx-info__steps:has(> :nth-child(4):last-child) > li,
+.textmedia:has(img[src*="poppy-flow"]) + a[id] + .feature-numbered .feature-numbered__grid:has(> :nth-child(4):last-child) > li {
+    flex-basis: max(16rem, 45%);
+}
+.textmedia--media-above .d-lightbox[data-d-lightbox-src*="poppy-flow"] {
+    display: block;
+    margin-inline: auto;
+    inline-size: min(100%, 52rem);
+}
+.textmedia:has(img[src*="poppy-flow"]) + a[id] + .feature-numbered {
+    padding-block-start: 0;
+}

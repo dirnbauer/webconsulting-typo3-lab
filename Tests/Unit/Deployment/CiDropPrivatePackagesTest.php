@@ -11,8 +11,7 @@ use Webconsulting\Lab\Build\CiDropPrivatePackages;
  * GitHub has no copy of the in2code token, so the Quality job drops Powermail
  * and Powermail Conditions from its throw-away checkout
  * (Build/Scripts/ci-drop-private-packages.php). The expected hashes of the
- * fixtures were computed with Composer's own Locker::getContentHash() and
- * cweagans' Locker::getCollectionHash(), not with the script.
+ * fixtures were computed with Composer's own Locker::getContentHash().
  */
 final class CiDropPrivatePackagesTest extends TestCase
 {
@@ -38,10 +37,8 @@ final class CiDropPrivatePackagesTest extends TestCase
 
     public function testFixtureHashesAreComposersOwn(): void
     {
-        self::assertSame('cad1b1841182300d34153fff4597ee0c', CiDropPrivatePackages::composerContentHash(self::read(self::FIXTURES . '/input/composer.json')));
-        self::assertSame('0144bdfb81aadc6eb0fbeacacae1e9f7', CiDropPrivatePackages::composerContentHash(self::read(self::FIXTURES . '/expected/composer.json')));
-        self::assertSame('e4db34acbd92172567a0e94991b04a5220349ad1a5c6cf0d840cd9439b550d9f', CiDropPrivatePackages::patchesLockHash(self::read(self::FIXTURES . '/input/patches.lock.json')));
-        self::assertSame('4b93e2269abc2cc5ab9823b5e7891a7f4bf5a7b0bb375cd95279aee1dabb5de2', CiDropPrivatePackages::patchesLockHash(self::read(self::FIXTURES . '/expected/patches.lock.json')));
+        self::assertSame('fc6db51fef2dfaf74d46408cc2a35bb7', CiDropPrivatePackages::composerContentHash(self::read(self::FIXTURES . '/input/composer.json')));
+        self::assertSame('741b906b70c6ca952f6b73e1f583846b', CiDropPrivatePackages::composerContentHash(self::read(self::FIXTURES . '/expected/composer.json')));
     }
 
     /**
@@ -53,11 +50,6 @@ final class CiDropPrivatePackagesTest extends TestCase
         $lock = json_decode(self::read(self::root() . '/composer.lock'), true, 512, JSON_THROW_ON_ERROR);
         self::assertIsArray($lock);
         self::assertSame($lock['content-hash'], CiDropPrivatePackages::composerContentHash(self::read(self::root() . '/composer.json')));
-
-        $patchesLock = self::read(self::root() . '/patches.lock.json');
-        $patches = json_decode($patchesLock, true, 512, JSON_THROW_ON_ERROR);
-        self::assertIsArray($patches);
-        self::assertSame($patches['_hash'], CiDropPrivatePackages::patchesLockHash($patchesLock));
     }
 
     public function testDropProducesTheExpectedFiles(): void
@@ -65,15 +57,12 @@ final class CiDropPrivatePackagesTest extends TestCase
         $result = CiDropPrivatePackages::drop(
             self::read(self::FIXTURES . '/input/composer.json'),
             self::read(self::FIXTURES . '/input/composer.lock'),
-            self::read(self::FIXTURES . '/input/patches.lock.json'),
         );
 
         self::assertSame(self::read(self::FIXTURES . '/expected/composer.json'), $result['composerJson']);
         self::assertSame(self::read(self::FIXTURES . '/expected/composer.lock'), $result['composerLock']);
-        self::assertSame(self::read(self::FIXTURES . '/expected/patches.lock.json'), $result['patchesLock']);
         self::assertStringNotContainsString('in2code', $result['composerJson']);
         self::assertStringNotContainsString('in2code', $result['composerLock']);
-        self::assertStringNotContainsString('in2code', (string)$result['patchesLock']);
         // Empty objects stay objects: Composer writes {} and so must we.
         self::assertStringContainsString('"stability-flags": {}', $result['composerLock']);
     }
@@ -82,13 +71,11 @@ final class CiDropPrivatePackagesTest extends TestCase
     {
         $composerJson = self::read(self::FIXTURES . '/expected/composer.json');
         $composerLock = self::read(self::FIXTURES . '/expected/composer.lock');
-        $patchesLock = self::read(self::FIXTURES . '/expected/patches.lock.json');
 
-        $result = CiDropPrivatePackages::drop($composerJson, $composerLock, $patchesLock);
+        $result = CiDropPrivatePackages::drop($composerJson, $composerLock);
 
         self::assertSame($composerJson, $result['composerJson']);
         self::assertSame($composerLock, $result['composerLock']);
-        self::assertSame($patchesLock, $result['patchesLock']);
         self::assertSame([], $result['messages']);
     }
 
@@ -124,7 +111,7 @@ final class CiDropPrivatePackagesTest extends TestCase
         self::assertSame($studio[0]['source']['reference'], $studio[0]['dist']['reference']);
         self::assertSame('zip', $studio[0]['dist']['type']);
 
-        $public = CiDropPrivatePackages::drop($composerJson, $composerLock, null);
+        $public = CiDropPrivatePackages::drop($composerJson, $composerLock);
         self::assertStringNotContainsString('powermail-studio', $public['composerJson']);
         self::assertStringNotContainsString('powermail-studio', $public['composerLock']);
     }
@@ -139,7 +126,6 @@ final class CiDropPrivatePackagesTest extends TestCase
         CiDropPrivatePackages::drop(
             self::read(self::FIXTURES . '/input/composer.json'),
             (string)json_encode($lock),
-            null,
         );
     }
 
@@ -153,7 +139,6 @@ final class CiDropPrivatePackagesTest extends TestCase
         CiDropPrivatePackages::drop(
             self::read(self::FIXTURES . '/input/composer.json'),
             (string)json_encode($lock),
-            null,
         );
     }
 
@@ -167,7 +152,6 @@ final class CiDropPrivatePackagesTest extends TestCase
         CiDropPrivatePackages::drop(
             (string)json_encode($json),
             self::read(self::FIXTURES . '/input/composer.lock'),
-            null,
         );
     }
 
@@ -175,13 +159,12 @@ final class CiDropPrivatePackagesTest extends TestCase
     {
         $json = json_decode(self::read(self::FIXTURES . '/input/composer.json'), true, 512, JSON_THROW_ON_ERROR);
         self::assertIsArray($json);
-        $json['repositories'][0]['only'][] = 'in2code/femanager';
+        $json['repositories'][0]['only'][] = 'in2code/luxletter';
 
         $this->expectExceptionCode(1790200005);
         CiDropPrivatePackages::drop(
             (string)json_encode($json),
             self::read(self::FIXTURES . '/input/composer.lock'),
-            null,
         );
     }
 
@@ -194,11 +177,41 @@ final class CiDropPrivatePackagesTest extends TestCase
         $result = CiDropPrivatePackages::drop(
             (string)json_encode($json),
             self::read(self::FIXTURES . '/input/composer.lock'),
-            null,
         );
 
         self::assertStringContainsString('https://repo.packagist.org', $result['composerJson']);
-        self::assertNull($result['patchesLock']);
+    }
+
+    public function testInstallerWithoutTokenAlsoDropsDependentSiteSets(): void
+    {
+        $directory = sys_get_temp_dir() . '/installer-' . bin2hex(random_bytes(6));
+        $site = $directory . '/config/sites/desiderio';
+        mkdir($site, 0700, true);
+        try {
+            foreach (['composer.json', 'composer.lock'] as $file) {
+                copy(self::FIXTURES . '/input/' . $file, $directory . '/' . $file);
+            }
+            copy(self::root() . '/config/sites/desiderio/config.yaml', $site . '/config.yaml');
+            $command = escapeshellarg(PHP_BINARY) . ' ' . escapeshellarg(self::root() . '/Build/Scripts/lib/drop-powermail.php')
+                . ' ' . escapeshellarg($directory);
+            exec($command, $output, $status);
+            self::assertSame(0, $status, implode("\n", $output));
+            self::assertSame(self::read(self::FIXTURES . '/expected/composer.lock'), self::read($directory . '/composer.lock'));
+            $config = self::read($site . '/config.yaml');
+            self::assertStringContainsString('webconsulting/webcon-jev', $config);
+            self::assertDoesNotMatchRegularExpression('/^\s*-.*(?:powermail|desiderio-conditions|femanager|desiderio-members|site-package-members|site-package-newsletter)/mi', $config);
+            self::assertStringContainsString('tt_content.powermail_pi1 = TEXT', self::read($site . '/setup.typoscript'));
+        } finally {
+            foreach ([$directory . '/composer.json', $directory . '/composer.lock', $site . '/config.yaml', $site . '/setup.typoscript'] as $file) {
+                if (is_file($file)) {
+                    unlink($file);
+                }
+            }
+            rmdir($site);
+            rmdir($directory . '/config/sites');
+            rmdir($directory . '/config');
+            rmdir($directory);
+        }
     }
 
     public function testItRefusesToRunOutsideCiWithoutForce(): void
@@ -206,7 +219,7 @@ final class CiDropPrivatePackagesTest extends TestCase
         $directory = sys_get_temp_dir() . '/ci-drop-' . bin2hex(random_bytes(6));
         mkdir($directory);
         try {
-            foreach (['composer.json', 'composer.lock', 'patches.lock.json'] as $file) {
+            foreach (['composer.json', 'composer.lock'] as $file) {
                 copy(self::FIXTURES . '/input/' . $file, $directory . '/' . $file);
             }
             $before = self::read($directory . '/composer.lock');

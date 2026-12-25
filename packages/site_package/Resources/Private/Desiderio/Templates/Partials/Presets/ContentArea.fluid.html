@@ -1,0 +1,36 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" data-namespace-typo3-fluid="true">
+<f:argument name="content" type="mixed" optional="{true}"/>
+
+<f:comment>
+    Group only the opening hero and its film. Both stay ordinary editable records
+    with their own anchors. Keep the content area even when it has no records,
+    so the visual editor can insert the first one.
+</f:comment>
+<!--TYPO3SEARCH_begin-->
+<f:if condition="{content.identifier}">
+    <f:variable name="hero" value="{content.records.0}"/>
+    <f:variable name="film" value="{content.records.1}"/>
+    <f:variable name="extensionHero" value="{f:cObject(typoscriptObjectPath: 'lib.labExtensionHero')}"/>
+    <f:if condition="{content.identifier} == 'main' && {film.recordType} == 'desiderio_featurevideo'
+        && ({hero.recordType} == 'desiderio_hero' || {hero.recordType} == 'desiderio_herosaas' || {hero.recordType} == 'desiderio_heroillustration'
+        || ({extensionHero} && {hero.recordType} == 'desiderio_headerpage'))">
+        <f:then>
+            <f:render.contentArea contentArea="{content}" recordAs="record">
+                <f:if condition="{record.uid} == {hero.uid}">
+                    <f:then>
+                        <section class="lab-film-stage{f:if(condition: extensionHero, then: ' lab-film-stage--extension')}">
+                            <f:render.record record="{hero}"/>
+                            <f:render.record record="{film}"/>
+                        </section>
+                    </f:then>
+                    <f:else if="{record.uid} != {film.uid}">
+                        <f:render.record record="{record}"/>
+                    </f:else>
+                </f:if>
+            </f:render.contentArea>
+        </f:then>
+        <f:else><f:render.contentArea contentArea="{content}"/></f:else>
+    </f:if>
+</f:if>
+<!--TYPO3SEARCH_end-->
+</html>

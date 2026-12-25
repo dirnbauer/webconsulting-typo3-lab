@@ -1,4 +1,5 @@
 .DS_Store
+/.phpunit.result.cache
 ._*
 .ddev/config.local.yaml
 # Secrets the local lab gets from production (Build/Scripts/pull-secrets-from-production.sh),
@@ -9,17 +10,10 @@ nbproject
 /var/*
 !/var/labels
 /vendor
+# Fileadmin is content, not code: it moves with Build/Scripts/sync-coolify.sh.
 /public/*
-# normally we would ignore the whole fileadmin folder. but for the demo we need to keep fileadmin
-!/public/fileadmin
-/public/fileadmin/*
-!/public/fileadmin/user_upload
-/public/fileadmin/user_upload/_temp_
-# Imported by sitepackage:seed-poppy from the versioned source diagrams.
-/public/fileadmin/user_upload/poppy/
 !/public/.htaccess
 node_modules/*
-apps/*/.next/
 .cursor
 .claude/
 .firecrawl/
@@ -30,12 +24,13 @@ scripts/*
 # them from GitHub; link a clone into vendor/ with Build/Scripts/lab-link.sh while developing.
 /packages/*/
 !/packages/site_package/
+!/packages/webcon_jobapplications/
+!/packages/webcon_open_data/
+!/packages/webcon_secure_downloads/
 !/packages/t3ops-monitoring/
-!/packages/t3ops-linkchecker/
 /.ddev/traefik/
 /backup-*/
-/.tarballs/*
-!/.tarballs/README.md
+/.tarballs/
 # Rotated passwords, wherever a script or a stray working directory puts them.
 be-password-*.txt
 /Build/.tarballs/
@@ -52,15 +47,6 @@ dump.sql.gz
 
 # Development links recorded by Build/Scripts/lab-link.sh (per checkout)
 /.lab-links
-
-# Generated FAL copies of the Redaktion source screenshots
-/public/fileadmin/user_upload/redaktion/
-# Imported by sitepackage:seed-netresearch-talk from Resources/Public/Images/NetresearchTalk
-/public/fileadmin/user_upload/netresearch-talk/
-# Copies the Developer tools seeder makes of the images in
-# packages/site_package/Resources/Public/Images/DeveloperTools/.
-/public/fileadmin/user_upload/developer-tools/
-/public/fileadmin/user_upload/powermail-studio/
 
 # Optional private Redaktion connector: local Composer profile only
 /.composer-redaktion-dev.json
@@ -94,3 +80,10 @@ __pycache__/
 # Content canon patterns that name real streets and numbers (see Canon.php).
 /packages/site_package/Resources/Private/Data/Content/canon.local.yaml
 /.ddev/.env.solr
+
+# Private campaign sources, including versioned exports from the film tools.
+*[Tt][Oo][Rr][Ll][Aa][Nn][Dd][Ee][Rr]*
+*[Bb][Oo][Cc][Kk][Ii]*
+
+# Scratch captures used while setting up newsletter film shots.
+/packages/site_package/Build/Film/footage/newsletter/_*.mjs

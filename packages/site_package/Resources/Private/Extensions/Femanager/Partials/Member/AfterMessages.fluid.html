@@ -1,0 +1,37 @@
+<html
+    xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers"
+    xmlns:d="http://typo3.org/ns/Webconsulting/Desiderio/Components/ComponentCollection"
+    xmlns:sp="http://typo3.org/ns/Webconsulting/SitePackage/ViewHelpers"
+    data-namespace-typo3-fluid="true"
+>
+<f:comment>
+    The public demo hands no mail to a server. The visitor who registered in
+    this session reads the mail here. Every text of it is escaped.
+</f:comment>
+<f:variable name="mail" value="{sp:memberDemoMail()}" />
+<f:if condition="{mail}">
+    <d:molecule.card tag="section" attributes="{aria-labelledby: 'member-demo-mail'}">
+        <d:molecule.cardContent>
+            <div class="space-y-2">
+                <d:atom.badge variant="secondary"><f:translate key="LLL:EXT:site_package/Resources/Private/Language/members.xlf:mail.badge" /></d:atom.badge>
+                <h3 id="member-demo-mail" class="text-base font-medium"><f:translate key="LLL:EXT:site_package/Resources/Private/Language/members.xlf:mail.title" /></h3>
+                <p class="text-muted-foreground"><f:translate key="LLL:EXT:site_package/Resources/Private/Language/members.xlf:mail.text" /></p>
+            </div>
+            <dl class="grid grid-cols-[max-content_minmax(0,1fr)] gap-x-4 gap-y-1 text-sm">
+                <dt class="text-muted-foreground"><f:translate key="LLL:EXT:site_package/Resources/Private/Language/members.xlf:mail.to" /></dt>
+                <dd class="break-words">{mail.to}</dd>
+                <dt class="text-muted-foreground"><f:translate key="LLL:EXT:site_package/Resources/Private/Language/members.xlf:mail.subject" /></dt>
+                <dd class="break-words">{mail.subject}</dd>
+            </dl>
+            <div class="border-t border-border pt-4 text-sm">
+                <f:for each="{mail.lines}" as="line">
+                    <f:if condition="{line.url}">
+                        <f:then><p class="break-words"><d:atom.link href="{line.url}" variant="underline">{line.text}</d:atom.link></p></f:then>
+                        <f:else><p class="min-h-5 break-words">{line.text}</p></f:else>
+                    </f:if>
+                </f:for>
+            </div>
+        </d:molecule.cardContent>
+    </d:molecule.card>
+</f:if>
+</html>

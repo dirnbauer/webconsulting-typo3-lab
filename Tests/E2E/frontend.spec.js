@@ -11,12 +11,12 @@ const pages = [
   },
   {
     name: "Powermail support",
-    path: "/desiderio-powermail/support/",
+    path: "/desiderio/forms/support/",
     modernHeading: true,
   },
   {
     name: "blog",
-    path: "/features/blog",
+    path: "/desiderio/extensions/blog",
     modernHeading: true,
     heroHeading: true,
     featureFilm: true,
@@ -37,7 +37,7 @@ const pages = [
   },
   {
     name: "Usability slogans",
-    path: "/usability-slogans/",
+    path: "/resources/usability-slogans/",
     featureFilm: true,
     pending: true,
   },
@@ -54,6 +54,33 @@ const videoExtensionPattern = /\.(?:m4v|mov|mp4|og[gv]|webm)(?:[?#"']|$)/i;
 
 /** Upper bound for <link rel="preload" as="font"> per page (see the Vite block below). */
 const MAX_FONT_PRELOADS = 4;
+
+for (const language of ["en", "de", "zh", "hu"]) {
+  test(`blog hero opens Blog classico (${language})`, async ({ page }) => {
+    const prefix = language === "en" ? "" : "/" + language;
+    await page.goto(prefix + "/desiderio/extensions/blog/");
+    // Blog classico defaults to German and has no Hungarian translation.
+    const path = { en: "/blog/en/", de: "/blog/", zh: "/blog/zh/", hu: "/blog/" }[language];
+    await page.locator("main .hero-saas__actions a[data-variant='outline']").click();
+    await expect(page).toHaveURL(path);
+    await expect(page).toHaveTitle("Blog classico");
+  });
+
+  test(`blog screenshots follow the page language (${language})`, async ({ page }) => {
+    const prefix = language === "en" ? "" : "/" + language;
+    await page.goto(prefix + "/desiderio/extensions/blog/");
+    const suffix = language === "en" ? "" : "-" + language;
+    const featured = page.locator("main .gallery__featured-image");
+    for (const [index, shot] of ["list", "post", "comments"].entries()) {
+      const image = index === 0 ? page.locator("main .hero-saas__dashboard") : featured;
+      if (index > 0) await page.locator("main .gallery__thumb").nth(index - 1).click();
+      await expect(image).toHaveAttribute("src", new RegExp(`frontend-feature-blog-${shot}${suffix}-[a-f0-9]{8}`));
+      await expect(image).toHaveAttribute("alt", /\S/);
+      await image.scrollIntoViewIfNeeded();
+      await image.evaluate(element => element.decode());
+    }
+  });
+}
 
 for (const target of pages) {
   test(`${target.name} renders its complete styled page`, async ({ page, request }) => {
@@ -149,13 +176,36 @@ for (const target of pages) {
       expect(headingStyle.fontWeight).toBeGreaterThanOrEqual(600);
     }
 
+    if (target.heroHeading && target.featureFilm) {
+      const stage = page.locator("main .lab-film-stage");
+      const screenshot = stage.locator(".hero-saas__dashboard");
+      await expect(screenshot).toBeVisible();
+      await screenshot.evaluate(image => image.decode());
+      await expect(visibleHeading).toHaveCSS("text-align", "center");
+      const title = await visibleHeading.boundingBox();
+      const width = page.viewportSize().width;
+      expect(Math.abs(title.x + title.width / 2 - width / 2)).toBeLessThan(12);
+      const player = await stage.locator(".feature-video__player").boundingBox();
+      const caption = await stage.locator(".feature-video__intro").boundingBox();
+      const image = await screenshot.boundingBox();
+      expect(player.y).toBeGreaterThan(title.y + title.height);
+      if (width < 768 || width >= 1200) {
+        expect(image.y).toBeGreaterThanOrEqual(caption.y + caption.height);
+      }
+      if (width >= 1200) {
+        expect(image.x).toBeGreaterThan(player.x + player.width);
+      } else {
+        expect(caption.y).toBeGreaterThan(player.y + player.height);
+      }
+    }
+
     if (target.featureFilm) {
-      // Feature pages carry their film (sitepackage:films:seed): one native player
-      // with controls and a poster, nothing that plays as a background.
+      // The cover starts playback. The native controls appear on the first frame.
       const film = page.locator("main video");
       await expect(film).toHaveCount(1);
-      await expect(film).toHaveAttribute("controls", "");
       await expect(film).toHaveAttribute("poster", /\S/);
+      await expect(film).toHaveJSProperty("paused", true);
+      await expect(page.locator("main .lab-film-cover")).toHaveAccessibleName(/Play video/);
       await expect(page.locator("video")).toHaveCount(1);
     } else {
       await expect(page.locator("video")).toHaveCount(0);
@@ -175,6 +225,13 @@ for (const target of pages) {
       (violation) => violation.impact === "serious" || violation.impact === "critical",
     );
     expect(seriousViolations).toEqual([]);
+    if (target.featureFilm) {
+      const film = page.locator("main video");
+      await page.locator("main .lab-film-cover").click();
+      await expect(film).toHaveJSProperty("controls", true);
+      await expect.poll(() => film.evaluate(video => video.currentTime)).toBeGreaterThan(0);
+      await film.evaluate(video => video.pause());
+    }
     expect(failedAssets).toEqual([]);
     expect(browserErrors).toEqual([]);
   });
@@ -182,7 +239,7 @@ for (const target of pages) {
 
 // The home page sells Desiderio (plan 2026-11-05, D5–D7): of its films only the
 // product film stays. The strategy film stays on /typo3-v14-strategy, the lab
-// film moves to /resources and the usability talk to /usability-slogans.
+// film moves to /resources and the usability talk to /resources/usability-slogans.
 test("the home page carries one film block, the product film", async ({ page, request }) => {
   test.skip(
     !(await roundSeeded(request)),
@@ -193,7 +250,8 @@ test("the home page carries one film block, the product film", async ({ page, re
   expect(response.status()).toBe(200);
   await expect(page.locator("h1")).toHaveCount(1);
   await expect(page.locator("main section.feature-video")).toHaveCount(1);
-  await expect(page.locator('main video source[src*="/fileadmin/films/"]')).toHaveCount(0);
+  await expect(page.locator("main video")).toHaveCount(1);
+  await expect(page.locator('main video source[type="video/mp4"]')).toHaveAttribute("src", /\/fileadmin\/films\/home\//);
 });
 
 // Lab and resources (plan 2026-11-05, 5.5): the lab overview film after the hero.
@@ -208,4 +266,56 @@ test("the lab and resources page plays the lab overview film", async ({ page, re
   await expect(page.locator("h1")).toHaveCount(1);
   await expect(page.locator("main video")).toHaveCount(1);
   await expect(page.locator('main video source[src*="/films/lab-overview/"]')).toHaveCount(1);
+});
+
+test("Fluid comments show literal delimiters and the copy button preserves the source", async ({ page }) => {
+  await page.goto("/technical-features/");
+  const code = page.locator('code[data-astro-filename$="feature-grid-3/templates/frontend.html"]');
+  const comments = code.locator(".token.comment");
+  await expect(comments).toHaveText([/^<!-- config\.yaml .* -->$/, /^<!-- The template .* -->$/]);
+  await expect(comments.first()).toHaveCSS("font-variant-ligatures", "none");
+  await expect(comments.first()).toHaveCSS("font-style", "italic");
+  const source = await code.getAttribute("data-astro-source");
+  expect(source).toContain(" -> f:render.text");
+  // Capture the copy request without touching the system clipboard.
+  await page.evaluate(() => {
+    navigator.clipboard.writeText = async text => { window.copiedSample = text; };
+  });
+  await page.locator(".code-block").filter({ has: code }).locator("[data-astro-copy]").click();
+  await expect.poll(() => page.evaluate(() => window.copiedSample)).toBe(source);
+});
+
+test("the Innesto steps keep their panel padding after the film transcript", async ({ page }) => {
+  await page.goto("/innesto-demo/");
+  const steps = page.locator("main .lab-transcript ~ .how-to-steps");
+  await expect(steps.locator(".how-to-steps__headline")).toBeVisible();
+  for (const density of ["comfortable", "compact", "spacious"]) {
+    await page.locator("body").evaluate((body, value) => body.dataset.density = value, density);
+    const { top, bottom } = await steps.evaluate(section => {
+      const style = getComputedStyle(section);
+      const panel = getComputedStyle(section, "::before");
+      return {
+        top: parseFloat(style.paddingTop) - parseFloat(panel.top),
+        bottom: parseFloat(style.paddingBottom) - parseFloat(panel.bottom),
+      };
+    });
+    expect(top, density).toBeGreaterThanOrEqual(24);
+    expect(top, density).toBeCloseTo(bottom);
+  }
+});
+
+test("German context editing pairs the opening film with its screenshot and an expandable transcript", async ({ page }) => {
+  const response = await page.goto("/de/features/context-edit-records/");
+  expect(response.status()).toBe(200);
+  const stage = page.locator("main .lab-film-stage");
+  await expect(stage.locator(".hero-saas__headline")).toHaveCSS("text-align", "center");
+  await expect(stage.locator(".hero-saas__dashboard")).toBeVisible();
+  await expect(stage.locator("video")).toHaveCount(1);
+  const card = page.locator("main .lab-transcript-card");
+  const lines = card.locator(".lab-transcript__line:visible");
+  await expect(lines).toHaveCount(1);
+  const trigger = card.getByRole("button", { name: /Transkript lesen/ });
+  await trigger.press("Enter");
+  await expect(trigger).toHaveAttribute("aria-expanded", "true");
+  await expect(lines.nth(1)).toBeVisible();
 });

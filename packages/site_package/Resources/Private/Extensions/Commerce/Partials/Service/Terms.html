@@ -1,0 +1,34 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers"
+      xmlns:commerce="http://typo3.org/ns/WapplerSystems/Commerce/ViewHelpers"
+      data-namespace-typo3-fluid="true">
+<section class="nook-terms" id="nook-terms" aria-labelledby="nook-terms-title">
+    <h2 id="nook-terms-title"><f:translate key="site_package.nook:service.terms" /></h2>
+    <p><f:translate key="site_package.nook:service.right" /></p>
+    <details>
+        <summary><f:translate key="site_package.nook:service.seller" /></summary>
+        <p data-merchant>Nook Demo GmbH · Musterweg 1 · 1010 Wien · AT · studio@nook.invalid</p>
+        <p data-conditions><f:translate key="site_package.nook:service.conditions" /></p>
+        <p data-support><f:translate key="site_package.nook:service.support" /></p>
+        <p><f:translate key="site_package.nook:service.mediation" />
+            <a href="https://www.ombudsstelle.at/">Internet Ombudsstelle</a> · Ungargasse 64–66/3/404, 1030 Wien · +43 1 595 211 275 · kontakt@ombudsstelle.at
+        </p>
+        <p><f:translate key="site_package.nook:service.privacy" /> <f:link.page pageUid="735"><f:translate key="site_package.nook:service.policy" /></f:link.page></p>
+    </details>
+    <details>
+        <summary><f:translate key="site_package.nook:service.returns" /></summary>
+        <p data-returns><f:translate key="site_package.nook:service.returnPolicy" /></p>
+        <p data-model><f:translate key="site_package.nook:service.model" /></p>
+        <f:link.page pageUid="{nav.cartPid}" section="nook-withdraw"><f:translate key="site_package.nook:service.withdraw" /></f:link.page>
+    </details>
+    <f:variable name="notice" value="{commerce:legalGuarantee()}" />
+    <f:if condition="{notice}">
+        <details>
+            <summary><f:translate key="site_package.nook:service.warranty" /></summary>
+            <p data-warranty><f:translate key="site_package.nook:service.rights" /></p>
+            <a href="{f:uri.resource(path: notice.image)}" hreflang="{notice.language}">
+                <img lang="{notice.language}" src="{f:uri.resource(path: notice.image)}" alt="{f:translate(key:'site_package.nook:service.warranty')}" loading="lazy" width="440" />
+            </a>
+        </details>
+    </f:if>
+</section>
+</html>

@@ -1,0 +1,66 @@
+key: jobsapply
+parent: jobs
+slug: /desiderio/extensions/jobs/apply
+uid: 10937
+title:
+  en: 'Apply for a job'
+  de: 'Online bewerben'
+  zh: '在线申请'
+  hu: 'Online jelentkezés'
+nav_title:
+  en: 'Application form'
+  de: 'Bewerbungsformular'
+  zh: '申请表'
+  hu: 'Jelentkezési űrlap'
+description:
+  en: 'Submit an application to webconsulting for a sample job or without selecting a job.'
+  de: 'Senden Sie webconsulting eine Bewerbung für eine Beispielstelle oder eine Initiativbewerbung.'
+  zh: '向 webconsulting 提交示例职位申请或主动求职申请。'
+  hu: 'Küldjön jelentkezést a webconsultingnak egy mintaállásra vagy állás megjelölése nélkül.'
+blocks:
+  - id: intro
+    type: hero
+    header:
+      en: 'Apply for a job'
+      de: 'Online bewerben'
+      zh: '在线申请'
+      hu: 'Online jelentkezés'
+    text:
+      en: 'The jobs are fictional. Your application is saved in TYPO3 for the webconsulting team. The form notifies the team and sends you a receipt. Check the next page for delivery problems.'
+      de: 'Die Stellen sind erfunden. Ihre Bewerbung wird in TYPO3 für das Team von webconsulting gespeichert. Das Formular benachrichtigt das Team und sendet Ihnen eine Bestätigung. Die nächste Seite weist auf Versandprobleme hin.'
+      zh: '职位是虚构的。您的申请将保存在 TYPO3 中，供 webconsulting 团队查看。表单会尝试通知 jobs@webconsulting.at 并向您发送回执。如发送失败，下一页会显示提示。'
+      hu: 'Az állások kitaláltak. A TYPO3 a webconsulting csapatának menti a jelentkezését. Az űrlap megpróbálja értesíteni a jobs@webconsulting.at címet és visszaigazolást küldeni Önnek. A következő oldal jelzi, ha a küldés sikertelen.'
+  - id: form
+    type: plugin
+    ctype: jobapplications_applicationform
+    pages: jobsrecords
+    flexform:
+      singleView:
+        settings.successPage: '@page:jobsthanks'
+        settings.sendEmailToContact: false
+        settings.sendEmailToInternal: 'jobs@webconsulting.at'
+        settings.sendEmailToApplicant: true
+        settings.emailSender: 'office@webconsulting.at'
+        settings.emailSenderName: 'webconsulting'
+        settings.sendEmailToApplicantSubject: 'Application received by webconsulting'
+        settings.sendEmailToApplicantText: '<p>Thank you. We received your application on the webconsulting TYPO3 Lab website. The job listings are fictional. For questions, contact jobs@webconsulting.at.</p>'
+        settings.saveApplicationInBackend: true
+        settings.showSalarayExpectation: true
+        settings.showEarliestDateOfJoining: true
+        settings.showMessage: true
+        settings.messageMaxLength: 2000
+        settings.honeypot: true
+        settings.linkPrivacy: 't3://page?uid=735'
+  - id: demo
+    type: callout
+    variant: info
+    header:
+      en: 'Files and follow-up'
+      de: 'Dateien und Rückfragen'
+      zh: '附件与后续联系'
+      hu: 'Fájlok és kapcsolatfelvétel'
+    html:
+      en: '<p>You can send the form without a CV. File uploads are disabled. For questions about your submission, use the contact page on webconsulting.at.</p>'
+      de: '<p>Sie können das Formular ohne Lebenslauf absenden. Datei-Uploads sind deaktiviert. Fragen zu Ihrer Bewerbung richten Sie bitte über die Kontaktseite auf webconsulting.at an uns.</p>'
+      zh: '<p>提交表单无需简历。文件上传功能已关闭。如对申请有疑问，请联系 jobs@webconsulting.at。</p>'
+      hu: '<p>Az űrlapot önéletrajz nélkül küldheti el. Fájlfeltöltésre nincs lehetőség. Kérdéseivel forduljon a jobs@webconsulting.at címhez.</p>'

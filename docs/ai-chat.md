@@ -1,9 +1,9 @@
-# AI Chat (Netresearch, backend)
+# AI Chat (Lufox, backend)
 
 The backend chat of this lab is the **AI Chat by
-[Netresearch DTT GmbH](https://www.netresearch.de/)**:
+[Lufox Digital GmbH](https://www.lufox.de/) (formerly Netresearch DTT GmbH)**:
 [`netresearch/nr-mcp-agent`](https://github.com/lufox-digital/t3x-nr-mcp-agent)
-(extension key `nr_mcp_agent`), on Netresearch's
+(extension key `nr_mcp_agent`), on Lufox's
 [`nr-llm`](https://github.com/lufox-digital/t3x-nr-llm) agent runtime and
 [`nr-vault`](https://github.com/lufox-digital/t3x-nr-vault) for the provider key.
 It replaced our own `webconsulting/typo3-ai-assistant` on 2026-11-20. That
@@ -107,10 +107,10 @@ get their strings from `TYPO3.lang` (the backend hands them
 into the JavaScript. Changes need `cache:flush` (labels are cached).
 
 `Tests/Unit/Translation/FormalGermanLabelsTest.php` reads every German label
-the six Netresearch packages ship, applies the overrides and fails on an
+the six Lufox packages ship, applies the overrides and fails on an
 informal address (canon.yaml's `address.sie` pattern, "dir", du-imperatives,
 "Bitte jemanden …, …"). It also fails when an overridden unit disappears
-upstream or its English source changes. After a Netresearch update, run the
+upstream or its English source changes. After a Lufox update, run the
 unit tests: a new "du" label shows up there with its file and id.
 
 The model's answers follow the task prompt (see the table above).
@@ -197,7 +197,7 @@ registered in `packages/site_package/ext_localconf.php` as
 TYPO3 adds every registered backend stylesheet to each backend document, so
 the file reaches the module iframe (`<nr-chat-app>`) and the top frame with
 the toolbar panel (`<ai-chat-panel>`). No JavaScript, no template override,
-no patch: the extension stays as Netresearch ships it.
+no patch: the extension stays as Lufox ships it.
 
 How it works: the chat is a Lit application in Shadow DOM without `::part()`
 or slots. Its theme (`Resources/Public/JavaScript/theme.js`) declares about
@@ -228,7 +228,7 @@ the backend in all three settings.
 
 ### What CSS cannot reach
 
-Hard-coded inside the shadow roots, so they stay Netresearch's: radii (4, 6,
+Hard-coded inside the shadow roots, so they stay Lufox's: radii (4, 6,
 8, 12 and 20 px pills, circles), paddings and gaps, font sizes (11–14 px) and
 weights, the monospace font of code and tool traces (`font-family: monospace`),
 focus-ring width and offset, the browser's default focus ring on buttons (the
@@ -247,7 +247,7 @@ Measured in lab-nr with Playwright on 2026-11-21: probe elements with the
 chat's own class names in the real shadow root, computed colours composited
 over their backgrounds, WCAG ratio. Text needs 4.5:1, boundaries and focus
 indicators 3:1. "auto" with the OS in dark/light gives the same numbers as
-the explicit dark/light setting. 0 failures in either scheme. (Netresearch's
+the explicit dark/light setting. 0 failures in either scheme. (Lufox's
 stock theme on the lab's backend tokens fails five of these pairs, e.g. the
 composer edge at 2.01:1.)
 

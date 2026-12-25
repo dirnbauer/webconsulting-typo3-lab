@@ -15,6 +15,9 @@ final class DeveloperToolsPayloadTest extends TestCase
 
     /** Fields each element type may set, besides the ones every element has. */
     private const FIELDS = [
+        'sitepackage_modelbenchmarks' => ['header'],
+        'desiderio_hero' => ['header', 'subheadline', 'variant', 'image_position', 'badge_text', 'primary_button_link', 'primary_button_text'],
+        'desiderio_featurevideo' => ['header', 'video_url'],
         'desiderio_headerpage' => ['eyebrow', 'header', 'subheadline', 'variant'],
         'desiderio_headersection' => ['header', 'subheadline', 'tx_desiderio_anchor', 'variant'],
         'desiderio_textmedia' => ['header', 'content', 'shadcn_layout', 'media_rounded', 'button_link', 'button_text'],
@@ -24,6 +27,7 @@ final class DeveloperToolsPayloadTest extends TestCase
         'desiderio_benefitcards' => ['eyebrow', 'header', 'subheadline', 'columns'],
         'desiderio_howtosteps' => ['header', 'description'],
         'desiderio_stats' => ['eyebrow', 'header', 'subheadline', 'columns'],
+        'desiderio_herosaas' => ['header', 'subheadline', 'primary_button_link', 'primary_button_text', 'secondary_button_link', 'secondary_button_text'],
         'desiderio_heroillustration' => ['header', 'subheadline', 'image_position', 'primary_button_link', 'primary_button_text', 'secondary_button_link', 'secondary_button_text'],
         'desiderio_accordion' => ['header', 'allow_multiple'],
         'desiderio_datatable' => ['header', 'show_header_row', 'show_caption'],
@@ -46,24 +50,106 @@ final class DeveloperToolsPayloadTest extends TestCase
         self::assertSame([], self::section()->problems(dirname(__DIR__, 3) . '/Resources/Public/Images/DeveloperTools'));
     }
 
-    public function testTheSectionHasItsSevenPagesBelowOneOverview(): void
+    public function testPracticeOverviewUsesTheHomeStageWithVisibleProjectLogos(): void
+    {
+        $records = array_column(DeveloperToolsPayload::practice()->payload(self::ROOT)['records'], null, 'key');
+        $page = $records[DeveloperToolsPayload::pageKey('updates')]['set'];
+        $hero = $records[DeveloperToolsPayload::elementKey('updates', 'hero')];
+        self::assertSame('pagets__StageWall', $page['backend_layout']);
+        self::assertArrayNotHasKey('backend_layout_next_level', $page);
+        self::assertSame('desiderio_hero', $hero['set']['CType']);
+        self::assertSame('split', $hero['set']['variant']);
+        self::assertStringEndsWith('/updates.webp', $hero['files']['hero_image'][0]['source']);
+    }
+
+    public function testPracticeSeedsPairedScreenshots(): void
+    {
+        $section = DeveloperToolsPayload::practice();
+        self::assertSame([], $section->problems(dirname(__DIR__, 3) . '/Resources/Public/Images/DeveloperTools', '/resources'));
+        $pairs = [
+            '@NEW_devtools_page_saferinternet' => 0,
+            '@NEW_devtools_page_guetezeichen' => 0,
+            '@NEW_devtools_page_combsol' => 0,
+        ];
+        $screenshots = [];
+        foreach ($section->payload(self::ROOT)['records'] as $record) {
+            $fields = $record['set'];
+            if (($fields['CType'] ?? '') === 'sitepackage_comparison') {
+                self::assertArrayHasKey($record['pid'], $pairs);
+                $number = ++$pairs[$record['pid']];
+                self::assertStringStartsWith($number . '. ', $fields['header']);
+                self::assertCount(2, $record['files']['media']);
+                foreach ($record['files']['media'] as $index => $image) {
+                    self::assertStringEndsWith($index === 0 ? '-before.webp' : '-after.webp', $image['source']);
+                    self::assertNotEmpty($image['alternative']);
+                    self::assertNotEmpty($image['description']);
+                    $screenshots[] = $image['source'];
+                }
+            }
+        }
+        foreach ($pairs as $page => $count) {
+            self::assertSame(10, $count, $page);
+        }
+        self::assertCount(60, array_unique($screenshots));
+    }
+
+    public function testEveryModelHasTheSameCoreAndACaptionedFilmAfterTheHero(): void
+    {
+        $core = ['hero', 'stats', 'benchmarks', 'section', 'code', 'text', 'text', 'text', 'callout'];
+        $count = 0;
+        foreach (self::section()->pages() as $page) {
+            if (($page['parent'] ?? '') !== 'localmodels' || str_ends_with($page['slug'], '/hardware')) {
+                continue;
+            }
+            ++$count;
+            $blocks = $page['blocks'];
+            self::assertSame($core, array_column(array_slice($blocks, 0, count($core)), 'type'), $page['key']);
+            self::assertSame(['check', 'cost', 'local', 'licence'], array_column(array_slice($blocks, 5, 4), 'id'));
+            self::assertCount(3, $blocks[1]['items']);
+            self::assertSame('sources', end($blocks)['type']);
+            $manifest = dirname(__DIR__, 3) . '/Resources/Private/Fixtures/Films/' . basename($page['slug']) . '/film.json';
+            $film = json_decode((string)file_get_contents($manifest), true, 16, JSON_THROW_ON_ERROR);
+            self::assertSame($page['slug'], $film['placements'][0]['slug']);
+            self::assertSame($blocks[0]['header'], $film['placements'][0]['after']['header']);
+            self::assertSame(['en', 'de', 'zh', 'hu'], array_keys($film['captionTracks']));
+            self::assertStringContainsString('Artificial Analysis', $film['transcript'][1]['text']);
+        }
+        self::assertGreaterThanOrEqual(5, $count);
+    }
+
+    public function testASingleStepCannotBePublishedAsAHowToSection(): void
+    {
+        $pages = self::section()->pages();
+        $pages[0]['blocks'][] = ['type' => 'steps', 'id' => 'one-step', 'items' => [['title' => 'Only item']]];
+        self::assertContains(
+            'overview:one-step: How-to Steps needs at least two items.',
+            (new DeveloperToolsPayload($pages))->problems(),
+        );
+    }
+
+    public function testTheSectionHasItsPagesBelowOneOverview(): void
     {
         $pages = array_values(array_filter(self::records(), static fn (array $record): bool => $record['table'] === 'pages'));
         self::assertSame([
-            '/developer-tools',
-            '/developer-tools/openidea-t3-idea',
-            '/developer-tools/t3-code',
-            '/developer-tools/local-models',
-            '/developer-tools/local-models/inkling-small',
-            '/developer-tools/local-models/qwen-4-35b',
-            '/developer-tools/local-models/hardware',
+            '/dev-tools',
+            '/dev-tools/openidea-t3-idea',
+            '/dev-tools/t3-code',
+            '/dev-tools/software-factories',
+            '/dev-tools/software-factories/devin',
+            '/dev-tools/local-models',
+            '/dev-tools/local-models/inkling-small',
+            '/dev-tools/local-models/qwen-4-35b',
+            '/dev-tools/local-models/deepseek-v4-1-flash-1214',
+            '/dev-tools/local-models/mistral-5-flash',
+            '/dev-tools/local-models/mistral-5-nano',
+            '/dev-tools/local-models/hardware',
         ], array_map(static fn (array $page): string => $page['set']['slug'], $pages));
         self::assertSame(self::ROOT, $pages[0]['pid'], 'the overview sits below the site root');
         foreach (array_slice($pages, 1) as $page) {
             self::assertStringStartsWith('@NEW_devtools_page_', (string)$page['pid']);
             self::assertSame(0, $page['set']['nav_hide'], 'every page is in the menu');
         }
-        self::assertSame(['root' => ['overview'], 'overview' => ['openidea', 't3code', 'localmodels'], 'localmodels' => ['inkling', 'qwen', 'hardware']], self::section()->pageOrder());
+        self::assertSame(['root' => ['overview'], 'overview' => ['openidea', 't3code', 'factories', 'localmodels'], 'factories' => ['devin'], 'localmodels' => ['inkling', 'qwen', 'deepseek', 'mistralflash', 'mistralnano', 'hardware']], self::section()->pageOrder());
     }
 
     public function testPagesComeFirstAndEveryReferenceNamesAnEarlierRecord(): void
@@ -112,6 +198,59 @@ final class DeveloperToolsPayloadTest extends TestCase
         }
     }
 
+    public function testDeveloperToolScreenshotsAndModelDiagramUseFullWidthLayouts(): void
+    {
+        $blocks = [];
+        foreach (self::records() as $record) {
+            if ($record['table'] === 'tt_content') {
+                $blocks[$record['set']['rowDescription']] = $record;
+            }
+        }
+        foreach (['openidea', 't3code'] as $tool) {
+            $hero = $blocks[DeveloperToolsPayload::marker($tool, 'hero')];
+            self::assertSame('desiderio_herosaas', $hero['set']['CType']);
+            self::assertNotEmpty($hero['files']['dashboard_image'][0]['alternative']);
+            self::assertSame('t3://page?uid=current#install', $hero['set']['primary_button_link']);
+        }
+        $diagram = $blocks[DeveloperToolsPayload::marker('localmodels', 'needs')];
+        self::assertSame('media-above', $diagram['set']['shadcn_layout']);
+        self::assertStringEndsWith('local-model-stack.svg', $diagram['files']['media'][0]['source']);
+        self::assertSame('desiderio_benefitcards', $blocks[DeveloperToolsPayload::marker('localmodels', 'needs-cards')]['set']['CType']);
+    }
+
+    public function testEveryGuideDiagramHasItsOwnRowAndThreeExplanationCards(): void
+    {
+        $count = 0;
+        foreach ([self::section(), DeveloperToolsPayload::hosting()] as $section) {
+            foreach ($section->pages() as $page) {
+                foreach ($page['blocks'] as $index => $block) {
+                    if (!str_ends_with($block['image']['file'] ?? '', '.svg')) {
+                        continue;
+                    }
+                    ++$count;
+                    self::assertSame('text', $block['type']);
+                    self::assertSame('media-above', $block['layout']);
+                    $cards = $page['blocks'][$index + 1];
+                    self::assertSame('cards', $cards['type']);
+                    self::assertCount(3, $cards['items']);
+                }
+            }
+        }
+        self::assertGreaterThanOrEqual(9, $count);
+    }
+
+    public function testDiagramCardsLeaveExistingAiPagesAlone(): void
+    {
+        $source = dirname(__DIR__, 3) . '/Resources/Private/Data/Content/diagram-cards.json';
+        $section = new DeveloperToolsPayload(json_decode((string)file_get_contents($source), true, 32, JSON_THROW_ON_ERROR));
+        $records = $section->additionalContent(['skills' => 101, 'connector' => 102])['records'];
+        self::assertSame([101, 101, 101, 101, 102, 102, 102, 102], array_column($records, 'pid'));
+        foreach ($records as $record) {
+            self::assertContains($record['table'], ['tt_content', 'desiderio_icon_card_link']);
+            self::assertSame($record['pid'], $record['match']['pid']);
+        }
+    }
+
     public function testTheSourcesListLinksAndDatesEveryEntry(): void
     {
         $records = self::records();
@@ -135,7 +274,7 @@ final class DeveloperToolsPayloadTest extends TestCase
             foreach ($entries[1] as $entry) {
                 self::assertLessThanOrEqual(1, substr_count($entry, 'read on'), $record['key'] . ': ' . $entry);
                 if (str_contains($entry, 'href=') || str_contains($entry, 'read on')) {
-                    self::assertMatchesRegularExpression('#, read on [56] December 2026$#', $entry, $record['key']);
+                    self::assertMatchesRegularExpression('#, read on (?:[56]|15|18) December 2026$#', $entry, $record['key']);
                 }
             }
             preg_match_all('/href="([^"]+)"/', $html, $links);
@@ -187,8 +326,8 @@ final class DeveloperToolsPayloadTest extends TestCase
             self::assertContains($record['set']['layout'], [0, 1], (string)$record['key']);
         }
         $layouts = array_column(array_column(array_filter(self::records(), static fn (array $r): bool => $r['table'] === 'pages'), 'set'), 'layout', 'slug');
-        self::assertSame(1, $layouts['/developer-tools/local-models/inkling-small']);
-        self::assertSame(1, $layouts['/developer-tools/local-models/qwen-4-35b']);
+        self::assertSame(1, $layouts['/dev-tools/local-models/inkling-small']);
+        self::assertSame(1, $layouts['/dev-tools/local-models/qwen-4-35b']);
     }
 
     public function testOnlyElementsOfTheSeederWhoseBlockLeftTheYamlAreStale(): void

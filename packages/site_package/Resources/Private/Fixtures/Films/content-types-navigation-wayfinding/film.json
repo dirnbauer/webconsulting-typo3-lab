@@ -4,9 +4,9 @@
   "slug": "/content-types/navigation-wayfinding",
   "title": "Navigation & Wayfinding: overview film",
   "header": "Navigation & Wayfinding in 34 seconds",
-  "description": "<p>Menus, breadcrumbs and pagination. A narrated tour, recorded in this TYPO3 v14 lab, with English captions.</p>",
-  "mp4": "content-types-navigation-wayfinding-fbc7dcbb.mp4",
-  "poster": "content-types-navigation-wayfinding-poster-fbc7dcbb.webp",
+  "description": "<p>Help visitors find a page and see where it sits in the site. Compare 24 navigation elements, from dropdown menus to breadcrumbs.</p><p>Try a header with a search field or use tabs to move between related topics without leaving the page.</p>",
+  "mp4": "content-types-navigation-wayfinding-facf600c.mp4",
+  "poster": "content-types-navigation-wayfinding-poster-af5c4b37.webp",
   "vtt": "content-types-navigation-wayfinding-9844252e.en.vtt",
   "duration": 33.599,
   "width": 1920,
@@ -38,9 +38,21 @@
     "burnedIn": false
   },
   "bytes": {
-    "mp4": 2158369,
-    "poster": 39354,
-    "vtt": 494
+    "mp4": 3226332,
+    "poster": 85842,
+    "vtt": 494,
+    "captionTracks": {
+      "en": 494,
+      "de": 588,
+      "hu": 667,
+      "zh": 487
+    }
   },
-  "generator": "packages/site_package/Build/Film/render-films.mjs"
+  "generator": "packages/site_package/Build/Film/render-films.mjs",
+  "captionTracks": {
+    "en": "content-types-navigation-wayfinding-9844252e.en.vtt",
+    "de": "content-types-navigation-wayfinding-9844252e.de.vtt",
+    "hu": "content-types-navigation-wayfinding-9844252e.hu.vtt",
+    "zh": "content-types-navigation-wayfinding-9844252e.zh.vtt"
+  }
 }

@@ -1,0 +1,223 @@
+key: predictions
+slug: /resources/ai-predictions-2027
+parent: root
+layout: reading
+title:
+  en: "Seven AI predictions for 2027 from Nate B. Jones"
+  de: "Sieben KI-Prognosen für 2027 von Nate B. Jones"
+  hu: "Nate B. Jones hét AI-előrejelzése 2027-re"
+  zh: "Nate B. Jones 对 2027 年 AI 的七个预测"
+nav_title:
+  en: "AI predictions for 2027"
+  de: "KI-Prognosen 2027"
+  hu: "AI-előrejelzések 2027-re"
+  zh: "2027 年 AI 预测"
+description:
+  en: "Nate B. Jones’s seven AI predictions for 2027, with examples for TYPO3 editors and a test to see whether a new model gets pages approved sooner."
+  de: "Sieben KI-Prognosen von Nate B. Jones für 2027 mit Beispielen aus der TYPO3-Redaktion. Testen Sie, ob ein neues Modell die Freigabe beschleunigt."
+  hu: "Nate B. Jones hét AI-előrejelzése 2027-re, TYPO3-as szerkesztőségi példákkal. Próbálja ki, hogy az új modellel hamarabb kapnak-e jóváhagyást az oldalak."
+  zh: "Nate B. Jones 对 2027 年 AI 的七项预测，结合 TYPO3 编辑实例，教你测试新模型能否让页面更早通过审核。"
+abstract: &intro
+  en: "A new model writes a draft twice as fast, yet pages rarely go live sooner. Nate B. Jones shows where work actually stalls and why you can skip many releases."
+  de: "Ein neues Modell schreibt den Entwurf doppelt so schnell, doch die Seite geht selten früher online. Nate B. Jones zeigt, wo Arbeit liegen bleibt und warum Sie viele Modellstarts auslassen können."
+  hu: "Egy új modell feleannyi idő alatt ír vázlatot, az oldal mégis ritkán jelenik meg hamarabb. Nate B. Jones megmutatja, hol akad el a munka, és miért hagyhat ki sok új kiadást."
+  zh: "新模型能把初稿时间缩短一半，页面却未必更早上线。Nate B. Jones 指出工作真正卡在哪一步，并解释为什么不必追逐每一次模型发布。"
+blocks:
+  - id: hero
+    type: hero
+    layout: split
+    eyebrow:
+      en: 'AI in 2027'
+      de: 'KI 2027'
+      hu: 'AI 2027-ben'
+      zh: '2027 年的 AI'
+    header:
+      en: "Which AI releases can you skip?"
+      de: "Welche KI-Updates können Sie auslassen?"
+      hu: "Mely AI-frissítéseket hagyhatja ki?"
+      zh: "哪些 AI 更新可以跳过？"
+    text:
+      en: 'A faster draft rarely means an earlier launch. Explore Nate B. Jones’s seven predictions and test a new model against the work that actually slows your TYPO3 team down.'
+      de: 'Ein schnellerer Entwurf bringt eine Seite selten früher online. Lesen Sie die sieben Prognosen von Nate B. Jones und testen Sie ein neues Modell dort, wo Ihr TYPO3-Team Zeit verliert.'
+      hu: 'A gyorsabb vázlat ritkán hozza előre a megjelenést. Olvassa el Nate B. Jones hét előrejelzését, majd tesztelje az új modellt azon a feladaton, amely lassítja a TYPO3-csapatát.'
+      zh: '初稿写得更快，页面却未必更早上线。了解 Nate B. Jones 的七项预测，再用真正拖慢 TYPO3 团队进度的任务测试新模型。'
+    image:
+      file: lib-editorial-workshop-wall-3d1334a5.webp
+      alt:
+        en: "One teal note among white cards."
+        de: "Eine petrolfarbene Karte zwischen weißen Notizzetteln."
+        hu: "Egy türkiz kártya fehér jegyzetlapok között."
+        zh: "一张蓝绿色卡片夹在白色便签中。"
+    link: t3://page?uid=current#chapters
+    link_text:
+      en: 'Read all predictions'
+      de: 'Alle Prognosen lesen'
+      hu: 'A hét előrejelzés'
+      zh: '阅读七项预测'
+    link2: t3://page?uid=current#practice
+    link2_text:
+      en: 'Run the test'
+      de: 'Zum Praxistest'
+      hu: 'Próba a TYPO3-ban'
+      zh: '用 TYPO3 做个测试'
+  - id: chapters
+    anchor: chapters
+    type: text
+    header:
+      en: "Seven AI predictions for 2027"
+      de: "Sieben KI-Prognosen für 2027"
+      hu: "Hét AI-előrejelzés 2027-re"
+      zh: "2027 年 AI 七大预测"
+    html:
+      en: >-
+        <h3>1. What the labs keep</h3>
+        <p>A lab might use a new model to find flaws in its own code for months before anyone else can try it. When the model finally comes out, your team still has to decide which files it may read and who checks its suggestions. Jones expects both delays to persist. The release date tells you very little about when the tool will save you work.</p>
+        <h3>2. One technology, different markets</h3>
+        <p>Give three models the same article and you may get three equally useful summaries. For that job, you can choose a supplier on price and speed. A tool that helps a lab decide which experiment to run next has a different value. Jones thinks the lab may gain more by keeping that advantage than it could earn by selling access.</p>
+        <h3>3. Work that used to cost too much</h3>
+        <p>Imagine checking ten pages after a site migration because that is all the budget allows. If a first pass gets cheap enough, you might check every page in every language and repeat the check after each fix. That is how Jones applies the Jevons paradox to AI. Each check costs less, yet the team may spend more in total because it runs so many more checks.</p>
+        <h3>4. Two different cost curves</h3>
+        <p>Better software could let the same servers translate more pages per hour. That gives providers room to cut the price of a translation. Meanwhile, an operator borrowing money to build a new data centre has loan payments to make even if customers sign up late. Jones sees a plausible year in which AI gets cheaper to use while some of the companies building the infrastructure struggle to pay their bills.</p>
+        <h3>5. Open models as another option</h3>
+        <p>Jones expects restrictions on access to advanced chips and feedback for training models to slow Chinese labs’ efforts to catch up. He thinks more businesses will consider US models whose weights they can download. For a TYPO3 team, the appeal is control over where the model runs. The practical question is who will install updates, monitor performance and keep the service available.</p>
+        <h3>6. Can you take your knowledge with you?</h3>
+        <p>Your editors know why an old product name must stay on the support pages even after a rebrand. Does the next model get that instruction too? Jones expects the cost of switching providers to depend on where those decisions live. Try exporting the rule, the reason for it and an example. Then see whether another model leaves the right pages alone.</p>
+        <h3>7. Which agent finishes the job?</h3>
+        <p>Ask an agent to update a page in three languages and leave each version ready for review. If an editor has to restart the translation, move the text into TYPO3 or repair a link, count each intervention. Jones expects reliability to drive the choice of agent. How many times out of ten can it get all three versions to the reviewer in one go?</p>
+      de: >-
+        <h3>1. Was die KI-Labore behalten</h3>
+        <p>Ein KI-Labor könnte mit einem neuen Modell schon monatelang Fehler im eigenen Code suchen, bevor andere es ausprobieren dürfen. Nach der Veröffentlichung muss Ihr Team erst klären, welche Dateien das Modell lesen darf und wer seine Vorschläge prüft. Jones rechnet damit, dass beide Verzögerungen bleiben. Wann Ihnen das Tool Arbeit abnimmt, lässt sich am Erscheinungstag kaum ablesen.</p>
+        <h3>2. Eine Technik, verschiedene Märkte</h3>
+        <p>Lassen Sie drei Modelle denselben Artikel zusammenfassen. Sind alle drei Fassungen brauchbar, können Sie nach Preis und Tempo entscheiden. Für ein Forschungslabor hat ein Tool, das bei der Auswahl des nächsten Experiments hilft, einen ganz anderen Wert. Jones vermutet, dass dieser Forschungsvorsprung dem Labor mehr einbringen könnte als der Verkauf von Zugängen.</p>
+        <h3>3. Was sich plötzlich lohnt</h3>
+        <p>Nach einem Relaunch reicht das Budget vielleicht für die Kontrolle von zehn Seiten. Wird die erste Prüfung günstig genug, können Sie jede Seite in allen Sprachen prüfen und den Durchlauf nach jeder Korrektur wiederholen. So überträgt Jones das Jevons-Paradoxon auf KI. Jede einzelne Prüfung kostet weniger, doch durch die vielen zusätzlichen Durchläufe können die Gesamtausgaben steigen.</p>
+        <h3>4. Warum die Kosten auseinanderlaufen</h3>
+        <p>Mit besserer Software könnten dieselben Server pro Stunde mehr Seiten übersetzen. Anbieter hätten damit Spielraum, den Preis pro Übersetzung zu senken. Wer ein neues Rechenzentrum auf Kredit baut, muss die Raten auch dann bedienen, wenn die ersten Aufträge später kommen als geplant. Jones hält es für möglich, dass die Nutzung von KI günstiger wird und zugleich manche Betreiber in Zahlungsschwierigkeiten geraten.</p>
+        <h3>5. Mehr Auswahl bei offenen Modellen</h3>
+        <p>Jones erwartet, dass der eingeschränkte Zugang zu leistungsfähigen Chips und zu Rückmeldungen für das Training chinesischen Laboren das Aufholen erschwert. US-Modelle mit herunterladbaren Gewichten könnten dadurch für mehr Unternehmen interessant werden. Als TYPO3-Team können Sie dann selbst entscheiden, wo das Modell läuft. Wer kümmert sich um Updates, überwacht die Leistung und hält den Dienst am Laufen?</p>
+        <h3>6. Lässt sich das Firmenwissen mitnehmen?</h3>
+        <p>Ihre Redaktion weiß, warum auf den Hilfeseiten auch nach einer Umbenennung der alte Produktname stehen muss. Weiß das nächste Modell es auch? Laut Jones hängen die Kosten eines Anbieterwechsels davon ab, wo solche Entscheidungen festgehalten sind. Exportieren Sie die Regel samt Begründung und einem Beispiel. Prüfen Sie dann, ob das andere Modell die richtigen Seiten unverändert lässt.</p>
+        <h3>7. Welcher Agent wird fertig?</h3>
+        <p>Geben Sie einem Agenten den Auftrag, eine Seite in drei Sprachen zu aktualisieren und zur Prüfung vorzulegen. Muss die Redaktion eine Übersetzung neu starten, Texte nach TYPO3 übertragen oder einen Link reparieren, zählt jeder Eingriff. Jones erwartet, dass die Zuverlässigkeit bei der Wahl des Agenten den Ausschlag gibt. Wie oft kommen bei zehn Versuchen alle drei Fassungen ohne Nachhilfe bei der Redaktion an?</p>
+      hu: >-
+        <h3>1. Ami a laborban marad</h3>
+        <p>Egy labor akár hónapokig kereshet hibákat a saját kódjában egy új modellel, mire más is kipróbálhatja. A megjelenés után a csapatnak még el kell döntenie, mely fájlokat olvashatja a modell, és ki ellenőrzi a javaslatait. Jones szerint mindkét lépés továbbra is időt vesz igénybe. A megjelenés dátumából aligha derül ki, mikortól takarít meg munkát az eszköz.</p>
+        <h3>2. Egy technológia, több piac</h3>
+        <p>Ha három modell egyformán jól foglalja össze ugyanazt a cikket, az ár és a sebesség alapján is választhat szolgáltatót. Egy labornak egészen mást ér az az eszköz, amely segít eldönteni, melyik kísérletet érdemes legközelebb elvégezni. Jones szerint a kutatási előny többet hozhat a labornak, mint a hozzáférés értékesítése.</p>
+        <h3>3. Mire futja, ha olcsóbb az ellenőrzés?</h3>
+        <p>Egy költöztetés után talán csak tíz oldal ellenőrzésére elég a keret. Ha az első vizsgálat elég olcsó lesz, minden oldalt átnézhetnek minden nyelven, és minden javítás után megismételhetik a vizsgálatot. Jones így alkalmazza a Jevons-paradoxont az AI-ra. Egy ellenőrzés kevesebbe kerül, de a sok újabb vizsgálat miatt az összkiadás akár nőhet is.</p>
+        <h3>4. Kétféle költség</h3>
+        <p>Jobb szoftverrel ugyanazok a szerverek óránként több oldalt fordíthatnak le. Így a szolgáltató csökkentheti a fordítás árát. Aki közben hitelből épít adatközpontot, annak akkor is törlesztenie kell, ha késnek a megrendelések. Jones szerint az AI használata úgy is olcsóbbá válhat, hogy közben egyes üzemeltetők nehezen fizetik a számláikat.</p>
+        <h3>5. Bővül a nyílt modellek választéka</h3>
+        <p>Jones szerint a fejlett chipekhez és a tanításhoz szükséges visszajelzésekhez való korlátozott hozzáférés lassíthatja a kínai laborok felzárkózását. Így több vállalatot érdekelhetnek azok az amerikai modellek, amelyeknek letölthetők a súlyai. A TYPO3-csapat maga döntheti el, hol fusson a modell. De ki telepíti a frissítéseket, figyeli a teljesítményt és gondoskodik a folyamatos működésről?</p>
+        <h3>6. Magával viheti a céges tudást?</h3>
+        <p>A szerkesztők tudják, miért kell a súgóoldalakon névváltás után is megtartani a régi terméknevet. Vajon az új modell is tudja? Jones szerint a szolgáltatóváltás költsége azon is múlik, hol rögzítik ezeket a döntéseket. Exportálja a szabályt az indoklással és egy példával együtt. Nézze meg, hogy a másik modell érintetlenül hagyja-e a megfelelő oldalakat.</p>
+        <h3>7. Melyik ágens fejezi be a munkát?</h3>
+        <p>Kérje meg az ágenst, hogy frissítsen egy oldalt három nyelven, és adja át mindhárom változatot ellenőrzésre. Ha a szerkesztőnek újra kell indítania a fordítást, át kell másolnia a szöveget a TYPO3-ba vagy javítania kell egy linket, minden beavatkozás számít. Jones szerint a megbízhatóság dönt majd az ágensek között. Tíz próbából hányszor jut el mindhárom változat segítség nélkül az ellenőrzésig?</p>
+      zh: >-
+        <h3>1. 实验室里先用上的能力</h3>
+        <p>实验室可能已经用新模型给自己的代码查了几个月的错，外界才有机会试用。模型发布后，团队还要决定它可以读取哪些文件、由谁核查它的建议。Jones 预计，这两段时间差都会继续存在。光看发布日期，很难判断这个工具什么时候才能帮你省下工夫。</p>
+        <h3>2. 同一种技术，不同的市场</h3>
+        <p>请三个模型为同一篇文章写摘要，如果三份都合用，你就可以按价格和速度挑选服务商。对实验室来说，能帮研究人员决定下一步做哪个实验的工具，价值又不一样。Jones 认为，实验室把工具留给自己，从研究优势中获得的回报可能比对外出售使用权更高。</p>
+        <h3>3. 以前做不起的工作</h3>
+        <p>网站迁移后，预算也许只够抽查十个页面。如果初查足够便宜，团队就可以检查每个页面的所有语言版本，每次修正后再查一遍。Jones 用杰文斯悖论来解释这种变化。单次检查的成本降了，检查次数却可能大幅增加，最后总支出反而更高。</p>
+        <h3>4. 两种成本为何走向不同</h3>
+        <p>软件改进后，同一批服务器每小时能翻译更多页面，服务商就有了降低单价的空间。与此同时，贷款建设新数据中心的运营商即使迟迟等不到客户，也要按期还款。Jones 认为，这两件事可能同时发生。使用 AI 越来越便宜，一些建设基础设施的企业却可能难以偿还贷款。</p>
+        <h3>5. 开放权重模型带来更多选择</h3>
+        <p>Jones 预计，获取先进芯片和模型训练所需的反馈受到限制，会让中国实验室更难迎头赶上。他认为，更多企业可能会考虑采用可下载权重的美国模型。对 TYPO3 团队来说，吸引力在于可以自行决定在哪里运行模型。接下来就要明确由谁安装更新、监控性能和保障服务持续运行。</p>
+        <h3>6. 业务知识能带走吗？</h3>
+        <p>产品改名后，为什么帮助页面还要保留旧名称？编辑知道原因，换个模型后，这条规则还在吗？Jones 认为，切换服务商要花多少钱，取决于团队把这些决定记在了哪里。试着把规则、理由和一个实例一起导出，交给另一个模型，看看它能否保留那些不该改动的页面。</p>
+        <h3>7. 哪个智能体能把事做完？</h3>
+        <p>让智能体更新同一页面的三个语言版本，并全部交给编辑审核。只要编辑需要重新启动翻译、把文字搬到 TYPO3 里或修复链接，就记一次人工干预。Jones 预计，可靠性将成为选择智能体的关键。连续试十次，有几次能让三个版本都顺利送审，全程无需人帮忙？</p>
+  - id: practice
+    anchor: practice
+    type: text
+    header:
+      en: 'Does a faster draft get approved sooner?'
+      de: 'Kommt der schnellere Entwurf früher zur Freigabe?'
+      hu: 'Hamarabb jóváhagyják a gyorsabban elkészülő vázlatot?'
+      zh: '初稿写得更快，审批也会更早吗？'
+    html:
+      en: '<p>Give your current model and its proposed replacement the same ten real TYPO3 briefs. For each page, record when the draft is ready, when an editor starts reviewing it and when they approve it. Count corrections and missed links. Say the new model saves ten minutes on a draft, yet review still takes two days. Try assigning a reviewer when you create the brief.</p>'
+      de: '<p>Geben Sie dem bisherigen und dem neuen Modell dieselben zehn echten Aufträge aus Ihrer TYPO3-Redaktion. Halten Sie für jede Seite fest, wann der Entwurf fertig ist, wann die Prüfung beginnt und wann die Redaktion die Seite freigibt. Zählen Sie Korrekturen und übersehene Links. Spart das neue Modell zehn Minuten beim Schreiben und wartet der Entwurf danach zwei Tage auf die Prüfung? Legen Sie schon beim Auftrag fest, wer die Seite prüft.</p>'
+      hu: '<p>Adja ugyanazt a tíz valós TYPO3-as szerkesztési feladatot a jelenlegi és az új modellnek. Minden oldalnál jegyezze fel, mikor készült el a vázlat, mikor kezdődött az ellenőrzés és mikor hagyták jóvá az oldalt. Számolja a javításokat és a kimaradt linkeket. Ha az új modell tíz percet nyer az íráson, de a vázlat két napig vár az ellenőrzésre, már a feladat kiadásakor jelölje ki az ellenőrzés felelősét.</p>'
+      zh: '<p>从 TYPO3 编辑工作中选出十份真实的任务说明，分别交给现用模型和候选模型。为每页记下初稿完成、编辑开始审核和审批通过的时间，再统计修改次数和遗漏的链接。如果新模型写初稿省了十分钟，稿子却仍要等两天才有人审核，试试在布置任务时就指定审核人。</p>'
+  - id: workflow
+    type: workflow
+    variant: review
+    header:
+      en: 'From brief to approval in TYPO3'
+      de: 'Vom Auftrag zur Freigabe in TYPO3'
+      hu: 'A feladattól a jóváhagyásig a TYPO3-ban'
+      zh: '从任务说明到 TYPO3 审批通过'
+    text:
+      en: 'Follow a draft through review. Each correction sends it back into the queue.'
+      de: 'Verfolgen Sie einen Entwurf durch die Redaktion. Nach jeder Korrektur wartet er erneut auf die Prüfung.'
+      hu: 'Kövesse a vázlat útját a szerkesztőségben. Minden javítás után újra ellenőrzésre vár.'
+      zh: '跟着一份草稿走完审核流程。每次修改后，它都要重新排队等待审核。'
+    link_text:
+      en: 'Open review diagram'
+      de: 'Review-Diagramm öffnen'
+      hu: 'Az ellenőrzés folyamatábrája'
+      zh: '打开审核流程图'
+  - id: references
+    type: text
+    header:
+      en: 'Article and video chapters'
+      de: 'Artikel und Videokapitel'
+      hu: 'Cikk és videófejezetek'
+      zh: '原文与视频章节'
+    html:
+      en: >-
+        <p><a href="https://natesnewsletter.substack.com/p/future-of-ai-predictions">Read the article by Nate B. Jones</a></p>
+        <ul>
+        <li><a href="https://www.youtube.com/watch?v=CbH_hTv5xfc&amp;t=58s">What the labs keep (00:58)</a></li>
+        <li><a href="https://www.youtube.com/watch?v=CbH_hTv5xfc&amp;t=173s">One technology, different markets (02:53)</a></li>
+        <li><a href="https://www.youtube.com/watch?v=CbH_hTv5xfc&amp;t=301s">Work that used to cost too much (05:01)</a></li>
+        <li><a href="https://www.youtube.com/watch?v=CbH_hTv5xfc&amp;t=418s">Two different cost curves (06:58)</a></li>
+        <li><a href="https://www.youtube.com/watch?v=CbH_hTv5xfc&amp;t=615s">Open models as another option (10:15)</a></li>
+        <li><a href="https://www.youtube.com/watch?v=CbH_hTv5xfc&amp;t=734s">Can you take your knowledge with you? (12:14)</a></li>
+        <li><a href="https://www.youtube.com/watch?v=CbH_hTv5xfc&amp;t=887s">Which agent finishes the job? (14:47)</a></li>
+        </ul>
+      de: >-
+        <p><a href="https://natesnewsletter.substack.com/p/future-of-ai-predictions">Zum Artikel von Nate B. Jones</a></p>
+        <ul>
+        <li><a href="https://www.youtube.com/watch?v=CbH_hTv5xfc&amp;t=58s">Was die KI-Labore behalten (00:58)</a></li>
+        <li><a href="https://www.youtube.com/watch?v=CbH_hTv5xfc&amp;t=173s">Eine Technik, verschiedene Märkte (02:53)</a></li>
+        <li><a href="https://www.youtube.com/watch?v=CbH_hTv5xfc&amp;t=301s">Was sich plötzlich lohnt (05:01)</a></li>
+        <li><a href="https://www.youtube.com/watch?v=CbH_hTv5xfc&amp;t=418s">Warum die Kosten auseinanderlaufen (06:58)</a></li>
+        <li><a href="https://www.youtube.com/watch?v=CbH_hTv5xfc&amp;t=615s">Mehr Auswahl bei offenen Modellen (10:15)</a></li>
+        <li><a href="https://www.youtube.com/watch?v=CbH_hTv5xfc&amp;t=734s">Lässt sich das Firmenwissen mitnehmen? (12:14)</a></li>
+        <li><a href="https://www.youtube.com/watch?v=CbH_hTv5xfc&amp;t=887s">Welcher Agent wird fertig? (14:47)</a></li>
+        </ul>
+      hu: >-
+        <p><a href="https://natesnewsletter.substack.com/p/future-of-ai-predictions">Nate B. Jones cikke</a></p>
+        <ul>
+        <li><a href="https://www.youtube.com/watch?v=CbH_hTv5xfc&amp;t=58s">Ami a laborban marad (00:58)</a></li>
+        <li><a href="https://www.youtube.com/watch?v=CbH_hTv5xfc&amp;t=173s">Egy technológia, több piac (02:53)</a></li>
+        <li><a href="https://www.youtube.com/watch?v=CbH_hTv5xfc&amp;t=301s">Mire futja, ha olcsóbb az ellenőrzés? (05:01)</a></li>
+        <li><a href="https://www.youtube.com/watch?v=CbH_hTv5xfc&amp;t=418s">Kétféle költség (06:58)</a></li>
+        <li><a href="https://www.youtube.com/watch?v=CbH_hTv5xfc&amp;t=615s">Bővül a nyílt modellek választéka (10:15)</a></li>
+        <li><a href="https://www.youtube.com/watch?v=CbH_hTv5xfc&amp;t=734s">Magával viheti a céges tudást? (12:14)</a></li>
+        <li><a href="https://www.youtube.com/watch?v=CbH_hTv5xfc&amp;t=887s">Melyik ágens fejezi be a munkát? (14:47)</a></li>
+        </ul>
+      zh: >-
+        <p><a href="https://natesnewsletter.substack.com/p/future-of-ai-predictions">阅读 Nate B. Jones 的文章</a></p>
+        <ul>
+        <li><a href="https://www.youtube.com/watch?v=CbH_hTv5xfc&amp;t=58s">实验室里先用上的能力 (00:58)</a></li>
+        <li><a href="https://www.youtube.com/watch?v=CbH_hTv5xfc&amp;t=173s">同一种技术，不同的市场 (02:53)</a></li>
+        <li><a href="https://www.youtube.com/watch?v=CbH_hTv5xfc&amp;t=301s">以前做不起的工作 (05:01)</a></li>
+        <li><a href="https://www.youtube.com/watch?v=CbH_hTv5xfc&amp;t=418s">两种成本为何走向不同 (06:58)</a></li>
+        <li><a href="https://www.youtube.com/watch?v=CbH_hTv5xfc&amp;t=615s">开放权重模型带来更多选择 (10:15)</a></li>
+        <li><a href="https://www.youtube.com/watch?v=CbH_hTv5xfc&amp;t=734s">业务知识能带走吗？ (12:14)</a></li>
+        <li><a href="https://www.youtube.com/watch?v=CbH_hTv5xfc&amp;t=887s">哪个智能体能把事做完？ (14:47)</a></li>
+        </ul>
+  - id: film
+    anchor: film
+    type: video
+    url: 'https://www.youtube-nocookie.com/embed/CbH_hTv5xfc'
+    header:
+      en: "Nate B. Jones · 8 December 2026"
+      de: "Nate B. Jones · 8. Dezember 2026"
+      hu: "Nate B. Jones · 2026. december 8."
+      zh: "Nate B. Jones · 2026年12月8日"

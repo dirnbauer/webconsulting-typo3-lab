@@ -1,0 +1,20 @@
+{
+    "language": "zh",
+    "source": "en",
+    "site": "desiderio",
+    "strings": {
+        "Check TYPO3 tasks with Kuma Health": "用 Kuma Health 检查 TYPO3 任务",
+        "Kuma Health": "Kuma Health",
+        "A website can load while scheduled imports stop running. Kuma Health checks TYPO3 from the command line and can report the result to a private Uptime Kuma monitor.": "即使定时导入已停止，网站仍可能正常打开。Kuma Health 通过命令行检查 TYPO3，并可将结果发送到私有的 Uptime Kuma 监控器。",
+        "Theatre incident": "剧院故障案例",
+        "What a heartbeat tells you": "心跳信号说明了什么",
+        "Run local checks": "本地检查",
+        "<p>A scheduled job checks the database connection, recent log errors and failed or overdue tasks in the TYPO3 Scheduler.</p>": "<p>定时作业检查数据库连接、近期日志错误以及 TYPO3 调度器中失败或逾期的任务。</p>",
+        "Keep reports private": "保护报告内容",
+        "<p>The detailed report stays on the server. With delivery enabled, the monitor gets a short status message without paths, task names or log entries.</p>": "<p>详细报告保留在服务器上。启用发送功能后，监控器只接收简短的状态信息，其中不包含路径、任务名称或日志条目。</p>",
+        "Investigate a missed signal": "排查心跳中断",
+        "<p>A <strong>down</strong> signal means the check found a problem. If the signal is missing, first check whether the job ran and reached the monitor.</p>": "<p><strong>down</strong> 表示检查发现了问题。如果未收到信号，请先确认作业是否已运行，以及能否连接监控器。</p>",
+        "Why is Friday’s show missing?": "周五的演出为什么消失了？",
+        "<p>Follow a fictional theatre team from the failed import to the next healthy signal. The timeline shows why the alert can outlast the fault.</p>": "<p>跟随虚构的剧院团队，从导入失败一直看到状态恢复。时间线解释了为什么故障修复后警报仍可能持续一段时间。</p>"
+    }
+}

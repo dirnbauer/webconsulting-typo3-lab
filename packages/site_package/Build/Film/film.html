@@ -31,10 +31,10 @@
   from the lab, everything else from /cache/footage/.
 -->
 <style>
-@font-face { font-family: "Geist"; font-weight: 100 900; font-display: block; src: url(/packages/webcon_templates/Resources/Public/Themes/QuietPages/Fonts/Geist-Variable.woff2) format("woff2"); }
-@font-face { font-family: "Geist Mono"; font-weight: 100 900; font-display: block; src: url(/packages/webcon_templates/Resources/Public/Themes/QuietPages/Fonts/GeistMono-Variable.woff2) format("woff2"); }
-@font-face { font-family: "Newsreader"; font-weight: 200 800; font-style: normal; font-display: block; src: url(/packages/webcon_templates/Resources/Public/Themes/QuietPages/Fonts/newsreader-latin.woff2) format("woff2"); }
-@font-face { font-family: "Newsreader"; font-weight: 200 800; font-style: italic; font-display: block; src: url(/packages/webcon_templates/Resources/Public/Themes/QuietPages/Fonts/newsreader-latin-italic.woff2) format("woff2"); }
+@font-face { font-family: "Geist"; font-weight: 100 900; font-display: block; src: url(/vendor/webconsulting/webcon-templates/Resources/Public/Themes/QuietPages/Fonts/Geist-Variable.woff2) format("woff2"); }
+@font-face { font-family: "Geist Mono"; font-weight: 100 900; font-display: block; src: url(/vendor/webconsulting/webcon-templates/Resources/Public/Themes/QuietPages/Fonts/GeistMono-Variable.woff2) format("woff2"); }
+@font-face { font-family: "Newsreader"; font-weight: 200 800; font-style: normal; font-display: block; src: url(/vendor/webconsulting/webcon-templates/Resources/Public/Themes/QuietPages/Fonts/newsreader-latin.woff2) format("woff2"); }
+@font-face { font-family: "Newsreader"; font-weight: 200 800; font-style: italic; font-display: block; src: url(/vendor/webconsulting/webcon-templates/Resources/Public/Themes/QuietPages/Fonts/newsreader-latin-italic.woff2) format("woff2"); }
 :root {
   --stage: #070709;
   --ink: #f4f1ec;
@@ -221,7 +221,7 @@ html.style-home :is(.headline, .serif, .wordmark, .end-head, .copy h2, .points-h
 .d-frame { border-radius: 12px; background: #fff; }
 .d-view { position: absolute; inset: 0; overflow: hidden; background: #fff; }
 .d-view.d-dark { background: #0b0c0f; }
-.d-push { position: absolute; inset: 0; will-change: transform; }
+.d-push { position: absolute; inset: 0; }
 .d-cam { position: absolute; }
 .d-cam img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: top left; }
 .d-hl { position: absolute; border-radius: 6px; box-shadow: 0 0 0 3px var(--accent), 0 0 0 4000px rgb(0 0 0 / 0.15); opacity: 0; z-index: 5; pointer-events: none; }
@@ -255,6 +255,10 @@ html.style-home :is(.headline, .serif, .wordmark, .end-head, .copy h2, .points-h
 .d-close-line .ps { color: var(--accent); }
 .d-close-line i { display: inline-block; width: 0.55em; height: 1.1em; margin-left: 2px; background: var(--ink); vertical-align: -0.18em; }
 .d-close-address { font-family: var(--sans); font-size: 36px; color: #d9d4cd; letter-spacing: -0.01em; }
+.d-close:has(.d-mentions) { bottom: 190px; }
+.d-mentions { display:grid; grid-template-columns:auto auto; gap:12px 56px; align-items:baseline; margin:0; font:500 50px/1.16 var(--sans); color:var(--ink); }
+.d-mentions dt { font:36px var(--mono); color:var(--accent); text-align:right; }
+.d-mentions dd { margin:0; }
 </style>
 </head>
 <body>
@@ -1114,9 +1118,16 @@ const slug = (text) => String(text ?? '').toLowerCase().replace(/<[^>]+>/g, '').
 
 /** Opacity over film time: in over [a, b], out over [c, d] (linear: the montage's even rate). */
 function opacity(element, a, b, c = null, d = null) {
-  const steps = [[a, { opacity: 0 }], [Math.max(a + 1, b), { opacity: 1 }]];
-  if (c != null) steps.push([Math.max(a + 2, b + 1, c), { opacity: 1 }], [Math.max(a + 3, b + 2, c + 1, d), { opacity: 0 }]);
-  track(element, steps);
+  // Seek opacity directly. Keeping dozens of hidden 1080p surfaces on
+  // compositor layers can leave later frames partially painted in Chromium.
+  const peak = Math.max(a + 1, b);
+  const out = c == null ? Infinity : Math.max(peak + 1, c);
+  const end = c == null ? Infinity : Math.max(out + 1, d);
+  custom.push(t => {
+    const value = t < peak ? clamp((t - a) / (peak - a)) : t <= out ? 1 : clamp((end - t) / (end - out));
+    element.style.opacity = String(value);
+    element.style.visibility = value > 0 ? 'visible' : 'hidden';
+  });
 }
 
 function sourceSize(part) {
@@ -1232,7 +1243,7 @@ function answerPart(layer, part, a, b, { full = false, focus = null, name = 'ans
   const oy = centre ? centre.y + centre.h / 2 : { top: g.h * 0.25, bottom: g.h * 0.75 }[focus] ?? g.h / 2;
   push.style.transformOrigin = `${ox}px ${oy}px`;
   const p0 = a - DISSOLVE.lead;
-  custom.push((t) => { push.style.transform = `scale(${(1 + (ANSWER.push - 1) * smooth((t - p0) / Math.max(1, b - p0))).toFixed(5)})`; });
+  if (!part.lockFrame) custom.push((t) => { push.style.transform = `scale(${(1 + (ANSWER.push - 1) * smooth((t - p0) / Math.max(1, b - p0))).toFixed(5)})`; });
   if (!full) {
     const problem = answerHeightProblem(view.getBoundingClientRect().height, name);
     if (problem) flag('answer-height', problem);
@@ -1275,17 +1286,10 @@ function coveredByNext(scene) {
   return next && next.type === 'askAnswer' && next.ask == null;
 }
 
-/**
- * The answers of a scene: each dissolves in under the veil; a picture leaves under the next one, or fades to
- * the stage before an ask or the close. Every framed answer fills the same band, so one simply covers the
- * one before; the full-frame opening fades over 0.9 s while the next comes up.
- */
-const VEIL_LIFT = 1600;
-/** The second half of the veil: the picture sinks into the stage colour before it leaves for an ask or the close. */
-function dimBefore(view, end) {
-  const veil = node('div', 'veil', view);
-  track(veil, [[end - 1300, { opacity: 0 }], [end - 80, { opacity: 0.72 }]]);
-}
+// Show the first image as the question types in its own band. Clip.timeAt
+// holds the first captured frame until playback begins at its original cue.
+// Only dissolve the frame once. Layering a second dark veil over the same
+// transition used to leave a nearly empty stage for a second or more.
 function answerFrames(layer, scene, parts, { full = false } = {}) {
   const covered = coveredByNext(scene);
   return parts.map((part, i) => {
@@ -1293,19 +1297,20 @@ function answerFrames(layer, scene, parts, { full = false } = {}) {
     const last = i === parts.length - 1;
     const name = `${scene.type === 'opening' ? 'opening picture' : `beat ${scene.index}${scene.chapter ? ` (${scene.chapter})` : ''}`}${parts.length > 1 ? `, picture ${i + 1}` : ''}`;
     const built = answerPart(layer, part, at, end, { full, focus: scene.focus ?? part.focus ?? null, name });
-    const inAt = full && i === 0 ? -1 : at - DISSOLVE.lead;
-    const inEnd = full && i === 0 ? 0 : at + DISSOLVE.tail;
-    // The veil lifts only for a picture that comes onto the dark stage (after an ask) or after a dark
-    // terminal; a picture that replaces another one dissolves over it directly, or it would dip and rise.
-    const onStage = !full && ((i === 0 && scene.ask != null) || (i > 0 && parts[i - 1].terminal != null && !part.terminal));
+    const asking = i === 0 && !full && scene.ask != null;
+    // A matched theme change holds the axes still and switches fonts without ghosting.
+    const matched = part.lockFrame && parts[i - 1]?.lockFrame && !part.dissolve;
+    const inAt = full ? -1 : asking ? scene.start - 110 : at - (matched ? 1 : DISSOLVE.lead);
+    const inEnd = full ? 0 : asking ? scene.start + 170 : at + (matched ? 0 : DISSOLVE.tail);
     if (last && !covered) {
-      if (onStage) veilOver(built.view, inAt, end, VEIL_LIFT);
-      else if (!full) dimBefore(built.view, end);
-      opacity(built.box, inAt, inEnd, end - DISSOLVE.lead, end);
+      // Let the incoming frame cover the outgoing image, with a short tail
+      // for the final cut to credits. Keep titles and highlights readable.
+      const close = TL.scenes[scene.index + 1]?.type === 'close';
+      opacity(built.box, inAt, inEnd, end - (close ? 240 : 90), end + (close ? 0 : 150));
+    } else if (full) {
+      opacity(built.box, inAt, inEnd, end - 200, end + 350);
     } else {
-      if (onStage) veilOver(built.view, inAt, end + 5000, VEIL_LIFT);
-      if (full) opacity(built.box, inAt, inEnd, end - 200, end + 700);
-      else opacity(built.box, inAt, inEnd, end + DISSOLVE.tail, end + DISSOLVE.tail + 1);
+      opacity(built.box, inAt, inEnd, end + DISSOLVE.tail, end + DISSOLVE.tail + 1);
     }
     return built;
   });
@@ -1320,8 +1325,6 @@ builders.opening = (scene) => {
   track(built.push.firstChild ?? built.push, [[0, { filter: `blur(${OPENING.blur}px)` }], [gone - 300, { filter: `blur(${OPENING.blur}px)` }, SOFT], [gone - 300 + OPENING.sharpen, { filter: 'blur(0px)' }]]);
   const veil = node('div', 'd-veil', built.view);
   const steps = [[0, { opacity: OPENING.veil }], [gone - 200, { opacity: OPENING.veil }, SOFT], [gone + 1400, { opacity: 0 }]];
-  // A full-frame page that leaves for the dark stage: an even rate, so its brightness never jumps.
-  if (!coveredByNext(scene)) steps.push([Math.max(gone + 1401, scene.end - 1600), { opacity: 0 }], [Math.max(gone + 1402, scene.end - 100), { opacity: 0.94 }], [Math.max(gone + 1403, scene.end), { opacity: 1 }]);
   track(veil, steps);
   const scrim = node('div', 'd-scrim', layer);
   const title = node('div', 'd-title', layer, `<h1>${scene.title}</h1><p>${scene.audience}</p>${scene.clients ? `<p class="d-clients">${escape(CLIENTS)}</p>` : ''}`);
@@ -1382,6 +1385,13 @@ builders.close = (scene) => {
   const layer = node('section', 'd-layer');
   // A command is typed after a prompt sign; an address (`promptSign: false`) is typed without one.
   const box = node('div', 'd-close', layer, `<div class="d-close-line"><span class="ps">${scene.promptSign === false ? '' : '$ '}</span><span></span><i></i></div><div class="d-close-address">${escape(scene.address)}</div>`);
+  if (scene.mentions) {
+    const list = node('dl', 'd-mentions', box);
+    for (const [project, name] of scene.mentions) {
+      node('dt', '', list).textContent = project;
+      node('dd', '', list).textContent = name;
+    }
+  }
   const line = box.children[0];
   const typed = line.children[1];
   const caret = line.children[2];
@@ -1405,13 +1415,17 @@ builders.close = (scene) => {
   STILLS.push({ name: '99-close', at: end - Math.round(1000 / 30) });
 };
 
-/** Reads the natural size of every image the design's answers use (the cover geometry needs it). */
-async function readSizes(spec) {
+function designParts(spec) {
   const parts = [];
   for (const scene of spec.scenes) {
     if (scene.type === 'opening') parts.push(scene.picture);
     if (scene.type === 'askAnswer') parts.push(...(Array.isArray(scene.answer) ? scene.answer : [scene.answer]));
   }
+  return parts;
+}
+
+/** Reads the natural size of every image the design's answers use (the cover geometry needs it). */
+async function readSizes(parts) {
   await Promise.all(parts.filter((part) => part?.image).map((part) => new Promise((done) => {
     const img = new Image();
     img.onload = () => { SIZES[part.image] = { width: img.naturalWidth, height: img.naturalHeight }; done(); };
@@ -1520,7 +1534,9 @@ window.seek = async (t) => {
 window.ready = (async () => {
   const json = async (url, fallback) => { try { const r = await fetch(url); return r.ok ? await r.json() : fallback; } catch { return fallback; } };
   const narration = await json(`audio/${SPEC.audio ?? ID}/narration.json`, null);
-  FOOTAGE = await json(`${FOOT}footage.json`, {});
+  const parts = DESIGN ? designParts(SPEC) : [];
+  // A film made entirely from stills needs no local clip catalogue.
+  if (!DESIGN || parts.some(part => part?.clip)) FOOTAGE = await json(`${FOOT}footage.json`, {});
   FOCUS = await json('data/focus.json', {});
   if (DESIGN) validateDesignSpec(SPEC, ID);
   TL = timeline(SPEC, narration);
@@ -1529,7 +1545,7 @@ window.ready = (async () => {
   // The design measures its type while it builds (title lines, label corners): its fonts first.
   if (DESIGN) await Promise.all(['650 96px "Geist"', '400 34px "Geist Mono"', '650 96px "Inter Variable"', '400 34px "JetBrains Mono Variable"'].map((font) => document.fonts.load(font)));
   if (DESIGN) $('aura').style.display = 'none';
-  if (DESIGN) await readSizes(SPEC);
+  if (DESIGN) await readSizes(parts);
   for (const scene of TL.scenes) builders[scene.type](scene);
   if (!DESIGN) {
     start(DURATION);

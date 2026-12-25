@@ -90,6 +90,7 @@ final class ContentTranslateCommand extends Command
             ->addOption('tables', null, InputOption::VALUE_REQUIRED, 'Only these record kinds, comma-separated: pages, tt_content and the record tables of the scope (default: all)')
             ->addOption('dry-run', null, InputOption::VALUE_NONE, 'Report what would change, write nothing')
             ->addOption('missing', null, InputOption::VALUE_REQUIRED, 'Write the source texts without a translation as JSON to this file ("-" for standard output)')
+            ->addOption('unused', null, InputOption::VALUE_REQUIRED, 'Write the unused memory keys as JSON to this file (whole-site runs only)')
             ->addOption('fail-on-missing', null, InputOption::VALUE_NONE, 'Exit with 1 if any source text has no translation')
             ->addOption('allow-production', null, InputOption::VALUE_NONE, 'Allow running in the Production context');
     }
@@ -186,6 +187,7 @@ final class ContentTranslateCommand extends Command
         }
 
         $missingReport = ['site' => $siteKey, 'root' => $root, 'languages' => []];
+        $unusedReport = ['site' => $siteKey, 'root' => $root, 'languages' => []];
         $missingTotal = 0;
         $rows = [];
         foreach ($languages as $code => $languageId) {
@@ -204,6 +206,9 @@ final class ContentTranslateCommand extends Command
             ];
             $missingReport['languages'][$code] = $result->missing;
             $missingReport['copied'][$code] = $result->copied;
+            if (!$filter->isActive()) {
+                $unusedReport['languages'][$code] = $result->unused;
+            }
             $missingTotal += count($result->missing);
         }
 
@@ -216,6 +221,17 @@ final class ContentTranslateCommand extends Command
             } else {
                 file_put_contents($missingTarget, $json . "\n");
                 $io->writeln(sprintf('Missing texts written to %s.', $missingTarget));
+            }
+        }
+
+        $unusedTarget = $this->option($input, 'unused');
+        if ($unusedTarget !== '') {
+            if ($filter->isActive()) {
+                $io->warning('Ignoring --unused because a page or table filter is active.');
+            } else {
+                $json = (string)json_encode($unusedReport, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);
+                file_put_contents($unusedTarget, $json . "\n");
+                $io->writeln(sprintf('Unused keys written to %s.', $unusedTarget));
             }
         }
 

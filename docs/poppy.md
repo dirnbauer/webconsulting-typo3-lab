@@ -31,23 +31,17 @@ copy of it and checks the lab without the two in2code packages; see
 
 ## Try it online
 
-Open `/poppy/demo` after the lab login. Select Poppy or Pi Durable, click
+Open `/poppy/demo`. Select Poppy or Pi Durable, click
 **Ask TYPO3 Lab**, then try **Renew session** and **Test replay protection**.
 The request trace shows actual HTTP outcomes without credentials. This is a
 protocol playground; Cloudflare model inference belongs to the separate Pi
 Durable example and requires a Cloudflare account.
 
 The lab enables `poppy.playground: true`. This registers only its own demo
-caller and exposes public metadata/JWKS; assertions remain behind the lab login
-and require an HttpOnly visitor cookie, a CSRF token and the canonical Origin.
+caller and exposes public metadata/JWKS; assertions require an HttpOnly visitor cookie, a CSRF token and the canonical Origin.
 Its signing key persists in `var/poppy/identity.json`, outside the web root.
-HTTP Basic Auth exempts the exact protocol paths because DPoP uses the same
-Authorization header. The Apache rule checks the original request line so the
-exception survives TYPO3's internal rewrite to `index.php`. Pages, the
-playground and its assertion route retain Basic.
-Only the knowledge endpoint accepts a simple `topic` query on public protocol
-routes. Other query strings retain Basic Auth so TYPO3's earlier eID handler
-cannot bypass the lab login through a protocol URL.
+The public playground and protocol metadata are available anonymously.
+The knowledge endpoint verifies its DPoP proof and access token in the application.
 
 ## Native content
 

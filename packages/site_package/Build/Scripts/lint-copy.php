@@ -34,7 +34,7 @@ use Webconsulting\SitePackage\ContentAudit\Finding;
 $root = dirname(__DIR__, 4);
 require $root . '/vendor/autoload.php';
 
-$options = ['site' => '', 'lang' => '', 'against' => '', 'warnings' => false, 'php' => []];
+$options = ['site' => '', 'lang' => '', 'against' => '', 'warnings' => false, 'includeXlf' => false, 'php' => []];
 $paths = [];
 foreach (array_slice($argv ?? [], 1) as $argument) {
     if (preg_match('/^--(site|lang|against|php)=(.*)$/', $argument, $match) === 1) {
@@ -45,12 +45,14 @@ foreach (array_slice($argv ?? [], 1) as $argument) {
         }
     } elseif ($argument === '--warnings') {
         $options['warnings'] = true;
+    } elseif ($argument === '--include-xlf') {
+        $options['includeXlf'] = true;
     } else {
         $paths[] = $argument;
     }
 }
 if ($paths === [] && $options['php'] === []) {
-    fwrite(STDERR, "usage: lint-copy.php [--site=key] [--lang=en|de] [--against=ref] [--php=Class::method] [--warnings] <file|dir>...\n");
+    fwrite(STDERR, "usage: lint-copy.php [--site=key] [--lang=en|de] [--against=ref] [--php=Class::method] [--warnings] [--include-xlf] <file|dir>...\n");
     exit(2);
 }
 
@@ -63,7 +65,13 @@ foreach ($paths as $path) {
     if (is_dir($path)) {
         $iterator = new RecursiveIteratorIterator(new RecursiveDirectoryIterator($path, FilesystemIterator::SKIP_DOTS));
         foreach ($iterator as $file) {
-            if ($file instanceof SplFileInfo && preg_match('/^(fixture|library(\.[a-z]{2})?)\.json$|\.payload\.json$/', $file->getFilename()) === 1) {
+            if (!$file instanceof SplFileInfo) {
+                continue;
+            }
+            $pattern = $options['includeXlf']
+                ? '/^(fixture|library(\.[a-z]{2})?)\.json$|\.payload\.json$|\.xlf$/'
+                : '/^(fixture|library(\.[a-z]{2})?)\.json$|\.payload\.json$/';
+            if (preg_match($pattern, $file->getFilename()) === 1) {
                 $files[] = $file->getPathname();
             }
         }
@@ -128,6 +136,10 @@ $walk = static function (array $data, string $source, string $table, string $lan
 };
 
 foreach ($files as $file) {
+    if (str_ends_with($file, '.xlf')) {
+        lintXliff($file, $checker, $options, $report);
+        continue;
+    }
     $data = json_decode((string)file_get_contents($file), true);
     if (!is_array($data)) {
         $report($file, '-', new Finding('error', 'json', 'not valid JSON'));
@@ -137,7 +149,21 @@ foreach ($files as $file) {
     $language = preg_match('/\.de\.json$/', $base) === 1 ? 'de' : ($options['lang'] !== '' ? $options['lang'] : ($siteLanguage !== '' ? $siteLanguage : 'en'));
     $library = str_starts_with($base, 'library');
 
-    if (isset($data['records']) && is_array($data['records'])) {
+    if (isset($data['strings']) && is_array($data['strings']) && is_string($data['language'] ?? null)) {
+        // Translation memory file (de.json, de.d/*.json, etc.).
+        $memLang = $options['lang'] !== '' ? $options['lang'] : $data['language'];
+        $memSite = $options['site'] !== '' ? $options['site'] : (is_string($data['site'] ?? null) ? $data['site'] : '');
+        foreach ($data['strings'] as $source => $translation) {
+            if (!is_string($translation) || trim($translation) === '') {
+                continue;
+            }
+            $text = CopyMetrics::plainText($translation);
+            $waived = $checker->quotedRules($translation, $memLang);
+            foreach ($checker->check($text, FieldRole::Other, $memLang, $memSite, false, $waived) as $finding) {
+                $report($file, mb_strimwidth((string)$source, 0, 50, '…'), $finding);
+            }
+        }
+    } elseif (isset($data['records']) && is_array($data['records'])) {
         // A content payload: check what it sets, per table.
         $language = is_string($data['languageCode'] ?? null) ? $data['languageCode'] : $language;
         foreach ($data['records'] as $index => $record) {
@@ -232,4 +258,59 @@ function compareShape(array $old, array $new, string $path = ''): array
     }
 
     return $messages;
+}
+
+/**
+ * Lints XLIFF 1.2 (<trans-unit>) and XLIFF 2.0 (<unit>) label files.
+ *
+ * @param array{site: string, lang: string, against: string, warnings: bool, includeXlf: bool, php: list<string>} $options
+ * @param callable(string, string, Finding): void $report
+ */
+function lintXliff(string $file, CanonChecker $checker, array $options, callable $report): void
+{
+    $dom = new DOMDocument();
+    $prev = libxml_use_internal_errors(true);
+    $ok = $dom->load($file);
+    libxml_clear_errors();
+    libxml_use_internal_errors($prev);
+    if (!$ok) {
+        $report($file, '-', new Finding('error', 'xml', 'not valid XML'));
+        return;
+    }
+
+    $root = $dom->documentElement;
+    $fileNode = $dom->getElementsByTagName('file')->item(0);
+    $targetLang = '';
+    if ($root instanceof DOMElement && $root->hasAttribute('trgLang')) {
+        $targetLang = strtolower(trim($root->getAttribute('trgLang')));
+    } elseif ($fileNode instanceof DOMElement && $fileNode->hasAttribute('target-language')) {
+        $targetLang = strtolower(trim($fileNode->getAttribute('target-language')));
+    } elseif (preg_match('/^([a-z]{2})\./', basename($file), $match) === 1) {
+        $targetLang = $match[1];
+    }
+
+    $language = $options['lang'] !== '' ? $options['lang'] : ($targetLang !== '' ? $targetLang : 'en');
+    $tagName = $targetLang !== '' ? 'target' : 'source';
+    $siteKey = $options['site'];
+
+    foreach (['trans-unit', 'unit'] as $unitTag) {
+        foreach ($dom->getElementsByTagName($unitTag) as $unit) {
+            if (!$unit instanceof DOMElement) {
+                continue;
+            }
+            $id = $unit->getAttribute('id') ?: '?';
+            $valueNode = $unit->getElementsByTagName($tagName)->item(0);
+            if (!$valueNode instanceof DOMElement) {
+                continue;
+            }
+            $raw = trim($valueNode->textContent);
+            if ($raw === '') {
+                continue;
+            }
+            $text = CopyMetrics::plainText($raw);
+            foreach ($checker->check($text, FieldRole::Other, $language, $siteKey) as $finding) {
+                $report($file, $id, $finding);
+            }
+        }
+    }
 }

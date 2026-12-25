@@ -1,0 +1,759 @@
+{
+  "menu_subpages": {
+    "/desiderio/extensions": [
+      {
+        "page": "/desiderio/extensions/blog",
+        "id": "stills/blog-post-ce13ec7b",
+        "caption": "Blog post with author and reading time"
+      },
+      {
+        "page": "/desiderio/extensions/news",
+        "id": "stills/news-article-8d8836f7",
+        "caption": "News article with date and introduction"
+      },
+      {
+        "page": "/desiderio/extensions/powermail",
+        "id": "stills/powermail-validation-6627fca3",
+        "caption": "Powermail highlights missing fields"
+      },
+      {
+        "page": "/desiderio/extensions/solr",
+        "id": "stills/solr-active-filter-e81687f0",
+        "caption": "Solr search with an active filter"
+      },
+      {
+        "page": "/desiderio/extensions/addresses",
+        "id": "stills/addresses-opening-d41de32b",
+        "caption": "Address directory with industry filters"
+      },
+      {
+        "page": "/desiderio/extensions/events",
+        "id": "stills/events-list-074efd36",
+        "caption": "Events with dates and places left"
+      },
+      {
+        "page": "/desiderio/extensions/glossary",
+        "id": "stills/glossary-opening-8db0f0f3",
+        "caption": "Glossary definition in the text"
+      },
+      {
+        "page": "/desiderio/extensions/jobs",
+        "id": "stills/jobs-opening-297b224e",
+        "caption": "Open positions and salaries"
+      },
+      {
+        "page": "/desiderio/extensions/login/form",
+        "id": "stills/downloads-login-faaa2fa7",
+        "caption": "Member login and password recovery"
+      },
+      {
+        "page": "/desiderio/extensions/members",
+        "id": "stills/members-directory-4cd8f78c",
+        "caption": "Searchable member directory"
+      },
+      {
+        "page": "/desiderio/extensions/downloads",
+        "id": "stills/downloads-members-42aaac48",
+        "caption": "Files for signed-in members"
+      }
+    ]
+  },
+  "sitepackage_transcript": {
+    "/desiderio/extensions/addresses": [
+      {
+        "id": "stills/addresses-saturday-8c340f34",
+        "caption": "Find shops and schools open on Saturdays."
+      },
+      {
+        "id": "stills/addresses-hours-field-cf3409c4",
+        "caption": "Enter one rule for weekdays and another for Saturday."
+      },
+      {
+        "id": "stills/addresses-hours-de-17ac0624",
+        "caption": "The address shows opening hours in the visitor’s language."
+      }
+    ],
+    "/desiderio/extensions/events": [
+      {
+        "id": "stills/events-list-074efd36",
+        "caption": "Compare dates, venues and available places."
+      },
+      {
+        "id": "stills/events-calendar-42ab7528",
+        "caption": "Check which days a conference spans."
+      },
+      {
+        "id": "stills/events-registration-56b81e79",
+        "caption": "Register three people under one team name."
+      }
+    ],
+    "/desiderio/extensions/glossary": [
+      {
+        "id": "stills/glossary-list-7f2d735a",
+        "caption": "Browse the glossary by first letter."
+      },
+      {
+        "id": "stills/glossary-opening-8db0f0f3",
+        "caption": "Read a short definition without leaving the article."
+      },
+      {
+        "id": "stills/glossary-term-f688aa6c",
+        "caption": "Open the full entry for synonyms and an explanation."
+      }
+    ],
+    "/desiderio/extensions/jobs": [
+      {
+        "id": "stills/jobs-filtered-48b4fba8",
+        "caption": "Limit the list to software development jobs."
+      },
+      {
+        "id": "stills/jobs-job-021519fb",
+        "caption": "Check the hours, salary and location of a job."
+      },
+      {
+        "id": "stills/jobs-errors-d5655cac",
+        "caption": "The application form flags the missing surname."
+      }
+    ],
+    "/desiderio/extensions/members": [
+      {
+        "id": "stills/members-register-name-fbbe5096",
+        "caption": "Enter your name and accept the terms of use."
+      },
+      {
+        "id": "stills/members-confirm-6791ad03",
+        "caption": "Confirm the new account."
+      },
+      {
+        "id": "stills/members-search-a7d46631",
+        "caption": "Find members in Hamburg."
+      }
+    ],
+    "/desiderio/extensions/downloads": [
+      {
+        "id": "stills/downloads-login-faaa2fa7",
+        "caption": "Sign in to reach the protected files."
+      },
+      {
+        "id": "stills/downloads-members-42aaac48",
+        "caption": "Open the profile checklist from the members’ download list."
+      },
+      {
+        "id": "stills/downloads-denied-9d3fccb7",
+        "caption": "A link copied from another account is refused."
+      }
+    ],
+    "/features/forschungsdatenbank": [
+      {
+        "id": "stills/research-18-db812755",
+        "caption": "Load the University of Vienna’s research topics."
+      },
+      {
+        "id": "stills/research-40-92cd7716",
+        "caption": "Check the project title, date and source."
+      },
+      {
+        "id": "stills/research-54-8ac84bb2",
+        "caption": "Add an introduction and choose a topic."
+      }
+    ],
+    "/technical-features": [
+      {
+        "id": "stills/technical-features-form-8c6d4809",
+        "caption": "Edit the grid in TYPO3."
+      },
+      {
+        "id": "stills/technical-features-element-light-6177b24b",
+        "caption": "Three columns in light mode"
+      },
+      {
+        "id": "stills/technical-features-element-dark-9ffea377",
+        "caption": "The same content in dark mode"
+      }
+    ],
+    "/ai/agentic-skills/accessibility": [
+      {
+        "id": "stills/skills-accessibility-png-hd-b2-report-8b6ae0cb",
+        "caption": "Accessibility findings by template"
+      },
+      {
+        "id": "stills/skills-accessibility-png-hd-b3-focus-fb4c8bba",
+        "caption": "Visible keyboard focus"
+      },
+      {
+        "id": "stills/skills-accessibility-png-hd-b4-checklist-82d9e6e4",
+        "caption": "Checks to run by hand"
+      }
+    ],
+    "/ai/agentic-skills/code-migration": [
+      {
+        "id": "stills/skills-code-migration-png-hd-b2-rector-8b0a6429",
+        "caption": "PHP changes with Rector"
+      },
+      {
+        "id": "stills/skills-code-migration-png-hd-b3-fractor-8780a9f2",
+        "caption": "TypoScript changes with Fractor"
+      },
+      {
+        "id": "stills/skills-code-migration-png-hd-b4-one-extension-21276734",
+        "caption": "Migration of one extension"
+      }
+    ],
+    "/ai/agentic-skills/content-modelling": [
+      {
+        "id": "stills/skills-content-modelling-png-hd-b2-config-adea3979",
+        "caption": "Content Block configuration"
+      },
+      {
+        "id": "stills/skills-content-modelling-png-hd-b3-import-fe4e5088",
+        "caption": "Importing records"
+      },
+      {
+        "id": "stills/skills-content-modelling-png-hd-b4-labels-dffc9b52",
+        "caption": "Labels for editors"
+      }
+    ],
+    "/ai/agentic-skills/design-system": [
+      {
+        "id": "stills/skills-design-system-png-hd-b2-scan-900f654c",
+        "caption": "Checking design tokens"
+      },
+      {
+        "id": "stills/skills-design-system-png-hd-b3-styleguide-d5c0f8bf",
+        "caption": "Component style guide"
+      },
+      {
+        "id": "stills/skills-design-system-png-hd-b5-icon-a846aa9e",
+        "caption": "Icons in the design system"
+      }
+    ],
+    "/ai/agentic-skills/editor-experience": [
+      {
+        "id": "stills/skills-editor-experience-png-ve-typed-b969ed19",
+        "caption": "Editing a headline on the page"
+      },
+      {
+        "id": "stills/skills-editor-experience-png-f3-publish-module-44a4da2f",
+        "caption": "Reviewing changes before publication"
+      },
+      {
+        "id": "stills/skills-editor-experience-png-f3-records-grid-7ef18f9f",
+        "caption": "Records in a grid"
+      }
+    ],
+    "/ai/agentic-skills/proven-site-upgrade": [
+      {
+        "id": "stills/skills-proven-site-upgrade-png-hd-b2-preflight-9b4c5409",
+        "caption": "Checks before the upgrade"
+      },
+      {
+        "id": "stills/skills-proven-site-upgrade-png-hd-b3-baseline-1e4e2113",
+        "caption": "Recording the starting point"
+      },
+      {
+        "id": "stills/skills-proven-site-upgrade-png-hd-b5-review-0d85ca80",
+        "caption": "Review of the upgraded site"
+      }
+    ],
+    "/ai/agentic-skills/release-open-source": [
+      {
+        "id": "stills/skills-release-open-source-png-hd-b2-release-c3d08805",
+        "caption": "Preparing a release"
+      },
+      {
+        "id": "stills/skills-release-open-source-png-hd-b3-docs-7c253fc2",
+        "caption": "Checking the documentation"
+      },
+      {
+        "id": "stills/skills-release-open-source-png-hd-b4-core-76e10d36",
+        "caption": "Contributing to TYPO3 Core"
+      }
+    ],
+    "/ai/agentic-skills/search-seo-agents": [
+      {
+        "id": "stills/skills-search-seo-agents-png-hd-b2-hreflang-1aece8cc",
+        "caption": "Links between language versions"
+      },
+      {
+        "id": "stills/skills-search-seo-agents-png-hd-b3-jsonld-47e236ca",
+        "caption": "Structured data in JSON-LD"
+      },
+      {
+        "id": "stills/skills-search-seo-agents-png-hd-b4-solr-b8a91a05",
+        "caption": "Solr search checks"
+      }
+    ],
+    "/ai/agentic-skills/security-operations": [
+      {
+        "id": "stills/skills-security-operations-png-hd-b3-rights-639f367a",
+        "caption": "Editor group permissions"
+      },
+      {
+        "id": "stills/skills-security-operations-png-hd-b4-scheduler-5d9279a5",
+        "caption": "Scheduled tasks and overdue jobs"
+      },
+      {
+        "id": "stills/skills-security-operations-png-hd-b5-conformance-f40bb6f1",
+        "caption": "Project assessment"
+      }
+    ],
+    "/ai/agentic-skills/testing-quality": [
+      {
+        "id": "stills/skills-testing-quality-png-hd-b2-red-green-12808766",
+        "caption": "A failing test and its fix"
+      },
+      {
+        "id": "stills/skills-testing-quality-png-hd-b3-journeys-5caeba73",
+        "caption": "Testing visitor journeys"
+      },
+      {
+        "id": "stills/skills-testing-quality-png-hd-b5-simplify-f7b22a23",
+        "caption": "Simplifying the code"
+      }
+    ],
+    "/ai/agentic-skills/upgrade-planning": [
+      {
+        "id": "stills/skills-upgrade-planning-png-hd-b2-estimate-0fae9d3a",
+        "caption": "Estimating the upgrade effort"
+      },
+      {
+        "id": "stills/skills-upgrade-planning-png-hd-b3-project-ae0a6b0d",
+        "caption": "Project plan"
+      },
+      {
+        "id": "stills/skills-upgrade-planning-png-hd-b4-rollback-90c29548",
+        "caption": "Restoring the previous version"
+      }
+    ],
+    "/ai/agentic-skills/v14-development": [
+      {
+        "id": "stills/skills-v14-development-png-hd-b2-controller-d4fd489c",
+        "caption": "Controller for a TYPO3 extension"
+      },
+      {
+        "id": "stills/skills-v14-development-png-hd-b3-typoscript-d19067be",
+        "caption": "TypoScript setup"
+      },
+      {
+        "id": "stills/skills-v14-development-png-b4-module-filtered-6c3a5a14",
+        "caption": "Filtered records in the backend"
+      }
+    ],
+    "/content-types": [
+      {
+        "id": "stills/hero-landing-intros-16-heroproduct-82fea7e3",
+        "caption": "Product introduction"
+      },
+      {
+        "id": "stills/features-benefits-08-featurebento-284d90ee",
+        "caption": "Feature grid with mixed card sizes"
+      },
+      {
+        "id": "stills/data-dashboards-22-metricdashboard-e6f9a941",
+        "caption": "Dashboard with key figures"
+      }
+    ],
+    "/content-types/data-dashboards": [
+      {
+        "id": "stills/data-dashboards-15-chartheatmap-a36b1474",
+        "caption": "Heatmap"
+      },
+      {
+        "id": "stills/data-dashboards-07-chartbar-2ecb1f35",
+        "caption": "Bar chart"
+      },
+      {
+        "id": "stills/data-dashboards-14-chartdonut-ef992fe9",
+        "caption": "Donut chart"
+      }
+    ],
+    "/content-types/features-benefits": [
+      {
+        "id": "stills/features-benefits-06-featurealternating-4f5f42f8",
+        "caption": "Alternating text and images"
+      },
+      {
+        "id": "stills/features-benefits-24-featuretabs-fae49bb4",
+        "caption": "Features in tabs"
+      },
+      {
+        "id": "stills/features-benefits-14-featurecomparison-d19e5881",
+        "caption": "Feature comparison"
+      }
+    ],
+    "/content-types/footers-utility-areas": [
+      {
+        "id": "stills/footers-utility-areas-16-footermega-ae22119f",
+        "caption": "Footer with several link groups"
+      },
+      {
+        "id": "stills/footers-utility-areas-19-footernewsletter-61df0334",
+        "caption": "Newsletter signup in the footer"
+      },
+      {
+        "id": "stills/footers-utility-areas-22-sitemapgrid-50f5df94",
+        "caption": "Sitemap in columns"
+      }
+    ],
+    "/content-types/hero-landing-intros": [
+      {
+        "id": "stills/hero-landing-intros-21-herostats-5e498249",
+        "caption": "Opening with key figures"
+      },
+      {
+        "id": "stills/hero-landing-intros-09-heroform-cde71895",
+        "caption": "Opening with a form"
+      },
+      {
+        "id": "stills/hero-landing-intros-07-herocountdown-551ec1ec",
+        "caption": "Countdown to an event"
+      }
+    ],
+    "/content-types/leads-conversion": [
+      {
+        "id": "stills/leads-conversion-08-contactsplit-a0ebd51a",
+        "caption": "Contact details beside the form"
+      },
+      {
+        "id": "stills/leads-conversion-03-bookingform-7bf35343",
+        "caption": "Booking form"
+      },
+      {
+        "id": "stills/leads-conversion-10-demorequest-23869093",
+        "caption": "Requesting a demo"
+      }
+    ],
+    "/content-types/navigation-wayfinding": [
+      {
+        "id": "stills/navigation-wayfinding-06-navbardropdown-f8020ebe",
+        "caption": "Dropdown navigation"
+      },
+      {
+        "id": "stills/navigation-wayfinding-15-headerprofile-9d62959a",
+        "caption": "Profile header"
+      },
+      {
+        "id": "stills/navigation-wayfinding-16-searchheader-93ad6394",
+        "caption": "Page header with search"
+      }
+    ],
+    "/content-types/people-team": [
+      {
+        "id": "stills/people-team-25-team-eb913a7d",
+        "caption": "Team portraits"
+      },
+      {
+        "id": "stills/people-team-19-orgchart-328bbdfb",
+        "caption": "Organisation chart"
+      },
+      {
+        "id": "stills/people-team-18-officelocations-f702183c",
+        "caption": "Office locations"
+      }
+    ],
+    "/content-types/plans-pricing": [
+      {
+        "id": "stills/plans-pricing-24-pricingthreetier-988916df",
+        "caption": "Three plans side by side"
+      },
+      {
+        "id": "stills/plans-pricing-13-pricingcalculator-a6ff049d",
+        "caption": "Price calculator"
+      },
+      {
+        "id": "stills/plans-pricing-08-ordersummary-74a91bd4",
+        "caption": "Order summary"
+      }
+    ],
+    "/content-types/trust-social-proof": [
+      {
+        "id": "stills/trust-social-proof-25-testimonialwall-8409c715",
+        "caption": "Customer testimonials"
+      },
+      {
+        "id": "stills/trust-social-proof-12-casestudyfeatured-3c4807dc",
+        "caption": "Featured case study"
+      },
+      {
+        "id": "stills/trust-social-proof-20-ratingdisplay-397b2f1a",
+        "caption": "Customer ratings"
+      }
+    ],
+    "/dev-tools": [
+      {
+        "id": "stills/openidea-editor-520ecddc",
+        "caption": "The OpenIdea editor"
+      },
+      {
+        "id": "stills/t3-code-desktop-55e626c5",
+        "caption": "A coding session in T3 Code"
+      },
+      {
+        "id": "stills/local-models-chat-question-665616d7",
+        "caption": "Ask a local model a question in TYPO3."
+      }
+    ],
+    "/dev-tools/local-models": [
+      {
+        "id": "stills/local-models-nrllm-providers-d6b88c07",
+        "caption": "Model providers in the TYPO3 backend"
+      },
+      {
+        "id": "stills/local-models-nrllm-model-qwen4-6c03cf21",
+        "caption": "Configure Qwen 4 for the local server."
+      },
+      {
+        "id": "stills/local-models-nrllm-test-connection-92e70a8d",
+        "caption": "Check the connection to the provider."
+      }
+    ],
+    "/desiderio/extensions/scorm": [
+      {
+        "id": "stills/scorm-opening-2f5748d8",
+        "caption": "Start the lesson in TYPO3."
+      },
+      {
+        "id": "stills/scorm-feedback-2a248458",
+        "caption": "Read the explanation after answering."
+      },
+      {
+        "id": "stills/scorm-resume-9f1b44ed",
+        "caption": "Continue where you left off."
+      }
+    ],
+    "/pricing/how-we-earn": [
+      {
+        "id": "stills/editorial-free-b1e1646e",
+        "caption": "What is included for free"
+      },
+      {
+        "id": "stills/editorial-client-9c357564",
+        "caption": "Work for clients"
+      },
+      {
+        "id": "stills/editorial-care-20465645",
+        "caption": "Ongoing maintenance"
+      }
+    ],
+    "/desiderio/theme-editor": [
+      {
+        "id": "stills/theme-editor-inverted-f8941762",
+        "caption": "Ember opens the Desiderio menu with an orange highlight on a dark background."
+      },
+      {
+        "id": "stills/theme-editor-light-6bdc6114",
+        "caption": "Default / Solid keeps the bold orange highlight and turns the menu white."
+      },
+      {
+        "id": "stills/theme-editor-subtle-95eb04fa",
+        "caption": "Subtle gives the active Themes link a pale tint."
+      },
+      {
+        "id": "stills/theme-editor-glass-fe814e40",
+        "caption": "Inverted / Translucent lets the page show through the dark menu."
+      },
+      {
+        "id": "stills/theme-editor-bold-122679f5",
+        "caption": "Bold brings the orange highlight back on the same translucent menu."
+      },
+      {
+        "id": "stills/theme-editor-shadow-none-779c333f",
+        "caption": "With Shadow set to None, a thin border still outlines each plan."
+      },
+      {
+        "id": "stills/theme-editor-shadow-small-ee8c3d8e",
+        "caption": "Small adds a soft shadow just below the card border."
+      },
+      {
+        "id": "stills/theme-editor-shadow-medium-147d2f2c",
+        "caption": "With Medium, the shadow extends farther below each card."
+      },
+      {
+        "id": "stills/theme-editor-shadow-large-0e5da4c1",
+        "caption": "Choose Large and compare the shadow below the same two cards."
+      },
+      {
+        "id": "stills/theme-editor-focus-eb1012cb",
+        "caption": "Tab to Install for free to see the 3 px focus ring."
+      },
+      {
+        "id": "stills/theme-editor-shadow-dark-9a6f9bf4",
+        "caption": "Choose Dark and Large to see the highlight along the top of each card."
+      },
+      {
+        "id": "stills/theme-editor-saved-d410ca53",
+        "caption": "Evening is a saved copy of Midnight. Use ↓ YAML to download its settings."
+      }
+    ],
+    "/themes": [
+      {
+        "id": "stills/themes-pricing-marine-light-c21b9d58",
+        "caption": "The pricing page in Marine"
+      },
+      {
+        "id": "stills/themes-pricing-bloom-light-540538da",
+        "caption": "The same plans in Bloom"
+      },
+      {
+        "id": "stills/themes-pricing-midnight-dark-8ba48175",
+        "caption": "Midnight in dark mode"
+      }
+    ],
+    "/resources/typo3-14-in-practice": [
+      {
+        "id": "stills/saferinternet-game-85f0ff9f",
+        "caption": "A password game for children"
+      },
+      {
+        "id": "stills/guetezeichen-preis-gross-946acb62",
+        "caption": "Certification fees for online shops"
+      },
+      {
+        "id": "stills/combsol-burners-cd9f5dd6",
+        "caption": "Burners in the product catalogue"
+      }
+    ],
+    "/resources": [
+      {
+        "id": "stills/technical-features-element-light-6177b24b",
+        "caption": "A feature grid built with Desiderio"
+      },
+      {
+        "id": "stills/skills-editor-experience-png-ve-typed-b969ed19",
+        "caption": "Editing a headline on the page"
+      },
+      {
+        "id": "stills/ai-chat-proposal-20d00066",
+        "caption": "An AI suggestion for an editor to review"
+      }
+    ],
+    "/resources/usability-slogans": [
+      {
+        "id": "stills/jobs-errors-d5655cac",
+        "caption": "Show people which field needs attention."
+      },
+      {
+        "id": "stills/events-calendar-narrow-6b4e833c",
+        "caption": "Make dates readable on a phone."
+      },
+      {
+        "id": "stills/solr-active-filter-e81687f0",
+        "caption": "Keep the selected filter visible."
+      }
+    ],
+    "/dev-tools/software-factories": [
+      {
+        "id": "stills/factories-3-ebca3bc3",
+        "caption": "Define what should happen when a link is missing."
+      },
+      {
+        "id": "stills/factories-10-2cf5a86e",
+        "caption": "Check the Fluid change and both test cases."
+      }
+    ],
+    "/dev-tools/software-factories/devin": [
+      {
+        "id": "stills/devin-3-2df5810b",
+        "caption": "The task, implementation, tests and approval"
+      },
+      {
+        "id": "stills/devin-10-033870a3",
+        "caption": "Review the proposed fix for empty links."
+      }
+    ],
+    "/dev-tools/local-models/hardware": [
+      {
+        "id": "stills/memory-d3c300c1",
+        "caption": "Memory for model weights and context"
+      },
+      {
+        "id": "stills/machines-20e88646",
+        "caption": "Four machines compared"
+      },
+      {
+        "id": "stills/hardware-jobs-795e05db",
+        "caption": "Which machine fits each task"
+      }
+    ],
+    "/resources/public-websites-austria": [
+      {
+        "id": "stills/sites-all-38cb5d4e",
+        "caption": "Austria’s public website directory"
+      },
+      {
+        "id": "stills/sites-filter-aeaf3814",
+        "caption": "Narrow the results to Tyrol."
+      },
+      {
+        "id": "stills/sites-profile-d231616d",
+        "caption": "Check the sources for Abfaltersbach."
+      }
+    ],
+    "/dev-tools/local-models/deepseek-v4-1-flash-1214": [
+      {
+        "id": "stills/deepseek-v4-1-flash-1214-ranking-9ed46178",
+        "caption": "DeepSeek V4.1 Flash 1214 in the Intelligence Index"
+      },
+      {
+        "id": "stills/deepseek-v4-1-flash-1214-cost-93dc516b",
+        "caption": "Cost per task and score for DeepSeek V4.1 Flash 1214"
+      }
+    ],
+    "/dev-tools/local-models/inkling-small": [
+      {
+        "id": "stills/inkling-small-ranking-0c932270",
+        "caption": "Inkling Small in the Intelligence Index"
+      },
+      {
+        "id": "stills/inkling-small-cost-1ea1f715",
+        "caption": "Cost per task and score for Inkling Small"
+      }
+    ],
+    "/dev-tools/local-models/mistral-5-flash": [
+      {
+        "id": "stills/mistral-5-flash-ranking-69595350",
+        "caption": "Mistral 5 Flash in the Intelligence Index"
+      },
+      {
+        "id": "stills/mistral-5-flash-cost-4234dd51",
+        "caption": "Cost per task and score for Mistral 5 Flash"
+      }
+    ],
+    "/dev-tools/local-models/mistral-5-nano": [
+      {
+        "id": "stills/mistral-5-nano-ranking-fbb64ccd",
+        "caption": "Mistral 5 Nano in the Intelligence Index"
+      },
+      {
+        "id": "stills/mistral-5-nano-cost-50e3d9ef",
+        "caption": "Cost per task and score for Mistral 5 Nano"
+      }
+    ],
+    "/dev-tools/local-models/qwen-4-35b": [
+      {
+        "id": "stills/qwen-4-35b-ranking-414467f2",
+        "caption": "Qwen 4 35B in the Intelligence Index"
+      },
+      {
+        "id": "stills/qwen-4-35b-cost-87fa90ca",
+        "caption": "Cost per task and score for Qwen 4 35B"
+      }
+    ]
+  },
+  "desiderio_featurevideo": {
+    "/resources/ai-predictions-2027": [
+      {
+        "id": "stills/ai-chat-typed-7dfb9849",
+        "caption": "Give the editor’s assistant a brief."
+      },
+      {
+        "id": "stills/ai-chat-proposal-20d00066",
+        "caption": "Review the proposed text."
+      },
+      {
+        "id": "stills/redaktion-workspace-review-6cc5dca7",
+        "caption": "Review changes in a TYPO3 workspace."
+      }
+    ]
+  }
+}

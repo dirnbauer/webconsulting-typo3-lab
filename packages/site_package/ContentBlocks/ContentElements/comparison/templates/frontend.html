@@ -1,0 +1,33 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers"
+      xmlns:cb="http://typo3.org/ns/TYPO3/CMS/ContentBlocks/ViewHelpers"
+      xmlns:d="http://typo3.org/ns/Webconsulting/Desiderio/Components/ComponentCollection"
+      data-namespace-typo3-fluid="true">
+<f:asset.css identifier="lab-comparison" href="{cb:assetPath()}/frontend.css"/>
+<f:asset.script identifier="lab-comparison" src="{cb:assetPath()}/frontend.js" type="module"/>
+<d:layout.section frame="{data.frame_class}" spaceBefore="{data.space_before_class}" spaceAfter="{data.space_after_class}" class="lab-comparison">
+    <d:layout.container>
+        <h2 class="lab-comparison__heading">{data -> f:render.text(field: 'header')}</h2>
+        <div class="lab-comparison__pair"
+             data-size="{f:translate(key:'LLL:EXT:site_package/Resources/Private/Language/media.xlf:compare.size')}"
+             data-close="{f:translate(key:'LLL:EXT:site_package/Resources/Private/Language/media.xlf:compare.close')}">
+            <f:for each="{data.media}" as="shot" iteration="loop">
+                <figure>
+                    <figcaption>
+                        <strong><f:if condition="{loop.isFirst}">
+                            <f:then><f:translate key="LLL:EXT:site_package/Resources/Private/Language/media.xlf:compare.before"/></f:then>
+                            <f:else><f:translate key="LLL:EXT:site_package/Resources/Private/Language/media.xlf:compare.after"/></f:else>
+                        </f:if></strong>
+                        <p>{shot.description}</p>
+                    </figcaption>
+                    <a href="{shot.publicUrl}" class="lab-comparison__view">
+                        <f:image image="{shot}" alt="{shot.alternative}" maxWidth="1320" loading="lazy" decoding="async"/>
+                        <span><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6M7 10h6m-3-3v6"/></svg>
+                            <f:translate key="LLL:EXT:site_package/Resources/Private/Language/media.xlf:compare.zoom"/>
+                        </span>
+                    </a>
+                </figure>
+            </f:for>
+        </div>
+    </d:layout.container>
+</d:layout.section>
+</html>

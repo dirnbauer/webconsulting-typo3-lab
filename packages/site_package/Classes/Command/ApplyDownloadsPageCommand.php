@@ -19,7 +19,7 @@ use TYPO3\CMS\Core\DataHandling\DataHandler;
 use TYPO3\CMS\Core\Utility\GeneralUtility;
 
 /**
- * Apply a page and its single content element from a JSON definition, in LIVE.
+ * Apply a page, its hero and its text element from a JSON definition, in LIVE.
  *
  * The Downloads page is a database record, so a deployment (code only) does not
  * carry it to the live site and neither does publishing the download snapshot
@@ -71,6 +71,13 @@ final class ApplyDownloadsPageCommand extends Command
             return Command::FAILURE;
         }
 
+        // Optional, for definitions that only carry the text.
+        $hero = $definition['hero'] ?? null;
+        if ($hero !== null && (!is_array($hero) || ($hero['CType'] ?? null) !== 'desiderio_hero')) {
+            $io->error('The "hero" object must be a desiderio_hero element.');
+            return Command::FAILURE;
+        }
+
         $contentType = $content['CType'] ?? null;
         if (!is_string($contentType) || $contentType === '') {
             $io->error('The definition has no content.CType.');
@@ -98,6 +105,10 @@ final class ApplyDownloadsPageCommand extends Command
             $io->writeln($contentUid === null
                 ? 'Would create its content element.'
                 : sprintf('Would update content element %d.', $contentUid));
+            if (is_array($hero)) {
+                $heroUid = $pageUid === null ? null : $this->findFirstContent($pageUid, 'desiderio_hero');
+                $io->writeln($heroUid === null ? 'Would create its hero.' : sprintf('Would update hero %d.', $heroUid));
+            }
             return Command::SUCCESS;
         }
 
@@ -145,6 +156,16 @@ final class ApplyDownloadsPageCommand extends Command
         } else {
             $this->runDataHandler(['tt_content' => [$contentUid => $content]], $io);
             $io->success(sprintf('Updated content element %d.', $contentUid));
+        }
+
+        if (is_array($hero)) {
+            $heroUid = $this->findFirstContent($pageUid, 'desiderio_hero');
+            // A positive pid puts a new element first on the page, above the text.
+            $this->runDataHandler(
+                ['tt_content' => $heroUid === null ? ['NEW_downloads_hero' => $hero + ['pid' => $pageUid]] : [$heroUid => $hero]],
+                $io
+            );
+            $io->success($heroUid === null ? 'Created its hero.' : sprintf('Updated hero %d.', $heroUid));
         }
 
         return Command::SUCCESS;

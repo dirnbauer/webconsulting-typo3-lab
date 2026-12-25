@@ -1,0 +1,409 @@
+# Sample jobs of /desiderio/extensions/jobs, written by sitepackage:seed-jobs. Employers,
+# people and positions are invented; cities and postal codes are real.
+postings:
+  firmware-engineer-zurich:
+    company: rautalp
+    locations:
+      - zurich
+    division: software
+    careerLevel: senior
+    employmentType:
+      - fulltime
+      - parttime
+    contract: permanent
+    start: '2027-04-01'
+    salary:
+      - 'CHF 118000'
+      - 'CHF 138000'
+      - YEAR
+    posted: '2026-12-02'
+    until: '2027-10-31'
+    benefits:
+      - flex
+      - home2
+      - training5
+      - pension
+    documents: cv
+    remote: ''
+    note: CH
+    title:
+      en: 'Firmware Engineer, 80 to 100 percent'
+      de: 'Firmware-Entwickler:in, 80 bis 100 Prozent'
+      zh: '固件工程师（工作量 80% 至 100%）'
+      hu: 'Firmware-fejlesztő, 80–100 százalék'
+    intro:
+      en: 'You write the software inside instruments that measure light and colour.'
+      de: 'Sie schreiben die Software in Geräten, die Licht und Farbe messen.'
+      zh: 您将为测量光线和颜色的仪器编写内部软件。
+      hu: 'A fényt és színt mérő műszerek belső szoftverét írja.'
+    tasks:
+      en:
+        - 'Program microcontrollers in C and Rust'
+        - 'Test the software on real devices'
+        - 'Document interfaces for other teams'
+      de:
+        - 'Mikrocontroller in C und Rust programmieren'
+        - 'Software an echten Geräten testen'
+        - 'Schnittstellen für andere Teams dokumentieren'
+      zh:
+        - '使用 C 和 Rust 编写微控制器程序'
+        - 在真实设备上测试软件
+        - 为其他团队编写接口文档
+      hu:
+        - 'Mikrovezérlők programozása C és Rust nyelven'
+        - 'A szoftver tesztelése valódi eszközökön'
+        - 'Interfészek dokumentálása más csapatoknak'
+    profile:
+      en:
+        - 'Degree in electronics or computer science'
+        - 'Five years of embedded development'
+        - 'Good English, German is welcome'
+      de:
+        - 'Studium Elektrotechnik oder Informatik'
+        - 'Fünf Jahre Embedded-Entwicklung'
+        - 'Gutes Englisch, Deutsch ist willkommen'
+      zh:
+        - 电子或计算机科学学位
+        - 五年嵌入式开发经验
+        - 英语良好，会德语者优先
+      hu:
+        - 'Villamosmérnöki vagy informatikai diploma'
+        - 'Öt év beágyazott fejlesztési tapasztalat'
+        - 'Jó angoltudás, a német előny'
+  quality-manager-basel:
+    company: rautalp
+    locations:
+      - basel
+    division: production
+    careerLevel: senior
+    employmentType:
+      - fulltime
+    contract: permanent
+    start: '2027-05-01'
+    salary:
+      - 'CHF 104000'
+      - 'CHF 122000'
+      - YEAR
+    posted: '2026-11-28'
+    until: '2027-09-30'
+    benefits:
+      - flex
+      - pension
+      - lunch
+    documents: certificates
+    remote: ''
+    note: CH
+    title:
+      en: 'Quality Manager for Measuring Instruments'
+      de: 'Qualitätsmanager:in Messgeräte'
+      zh: 测量仪器质量经理
+      hu: 'Mérőműszerek minőségügyi vezetője'
+    intro:
+      en: 'You make sure that every instrument measures correctly before it leaves the house.'
+      de: 'Sie sorgen dafür, dass jedes Gerät richtig misst, bevor es das Haus verlässt.'
+      zh: 您将确保每台仪器出厂前测量准确。
+      hu: 'Gondoskodik arról, hogy minden műszer pontosan mérjen, mielőtt elhagyja az üzemet.'
+    tasks:
+      en:
+        - 'Maintain the quality system according to ISO 9001'
+        - 'Lead internal audits'
+        - 'Analyse complaints and agree on measures'
+      de:
+        - 'Qualitätssystem nach ISO 9001 pflegen'
+        - 'Interne Audits leiten'
+        - 'Reklamationen auswerten und Maßnahmen vereinbaren'
+      zh:
+        - '按照 ISO 9001 维护质量体系'
+        - 主持内部审核
+        - 分析投诉并商定改进措施
+      hu:
+        - 'Az ISO 9001 szerinti minőségirányítási rendszer karbantartása'
+        - 'Belső auditok vezetése'
+        - 'Reklamációk elemzése és intézkedések egyeztetése'
+    profile:
+      en:
+        - 'Technical training and a certificate in quality management'
+        - 'Experience in the production of instruments'
+        - 'German and English'
+      de:
+        - 'Technische Ausbildung und Abschluss im Qualitätsmanagement'
+        - 'Erfahrung in der Geräteproduktion'
+        - 'Deutsch und Englisch'
+      zh:
+        - 技术教育背景及质量管理证书
+        - 有仪器生产经验
+        - 会德语和英语
+      hu:
+        - 'Műszaki végzettség és minőségirányítási képesítés'
+        - 'Műszergyártási tapasztalat'
+        - 'Német és angol nyelvtudás'
+  assembly-technician-basel:
+    company: rautalp
+    locations:
+      - basel
+    division: production
+    careerLevel: entry
+    employmentType:
+      - fulltime
+    contract: permanent
+    start: '2027-03-01'
+    salary:
+      - 'CHF 66000'
+      - 'CHF 74000'
+      - YEAR
+    posted: '2026-12-13'
+    until: '2027-08-31'
+    benefits:
+      - mentor
+      - lunch
+      - ticket
+    documents: cv
+    remote: ''
+    note: CH
+    title:
+      en: 'Precision Assembly Technician'
+      de: 'Feinmechanische Montagefachkraft'
+      zh: 精密装配技术员
+      hu: 'Finommechanikai összeszerelő'
+    intro:
+      en: 'You assemble instruments by hand, from the lens to the housing.'
+      de: 'Sie montieren Messgeräte von Hand, von der Linse bis zum Gehäuse.'
+      zh: 您将手工组装仪器，从镜头到外壳。
+      hu: 'Kézzel szereli össze a műszereket a lencsétől a házig.'
+    tasks:
+      en:
+        - 'Fit and adjust optical parts'
+        - 'Solder and test circuit boards'
+        - 'Record the results for each serial number'
+      de:
+        - 'Optische Teile einsetzen und justieren'
+        - 'Leiterplatten löten und prüfen'
+        - 'Ergebnisse je Seriennummer festhalten'
+      zh:
+        - 安装并调校光学部件
+        - 焊接并测试电路板
+        - 按序列号记录结果
+      hu:
+        - 'Optikai alkatrészek beszerelése és beállítása'
+        - 'Áramköri lapok forrasztása és tesztelése'
+        - 'Eredmények rögzítése sorozatszámonként'
+    profile:
+      en:
+        - 'Training in precision mechanics, optics or electronics'
+        - 'Skilled hands'
+        - 'Basic German'
+      de:
+        - 'Ausbildung in Feinmechanik, Optik oder Elektronik'
+        - 'Handwerkliches Geschick'
+        - 'Grundkenntnisse in Deutsch'
+      zh:
+        - 精密机械、光学或电子职业培训
+        - 动手能力强
+        - 具备基础德语能力
+      hu:
+        - 'Finommechanikai, optikai vagy elektronikai végzettség'
+        - 'Jó kézügyesség'
+        - 'Alapfokú németnyelv-tudás'
+  chef-lucerne:
+    company: firnquell
+    locations:
+      - lucerne
+    division: service
+    careerLevel: professional
+    employmentType:
+      - fulltime
+    contract: permanent
+    start: '2027-03-01'
+    salary:
+      - 'CHF 64000'
+      - 'CHF 72000'
+      - YEAR
+    posted: '2026-12-04'
+    until: '2027-07-31'
+    benefits:
+      - shiftplan
+      - housing
+      - lunch
+    documents: cv
+    remote: ''
+    note: CH
+    title:
+      en: 'Cook for Vegetable Dishes'
+      de: 'Köch:in für Gemüseküche'
+      zh: 蔬食厨师
+      hu: 'Szakács zöldséges ételekhez'
+    intro:
+      en: 'You cook a daily menu with vegetables from farms around the lake.'
+      de: 'Sie kochen ein tägliches Menü mit Gemüse von Höfen rund um den See.'
+      zh: 您将使用湖区周边农场的蔬菜烹制每日菜单。
+      hu: 'Naponta új menüt főz a tó környéki gazdaságok zöldségeiből.'
+    tasks:
+      en:
+        - 'Prepare lunch and dinner for up to 80 guests'
+        - 'Order from farms and check the goods'
+        - 'Train apprentices at the stove'
+      de:
+        - 'Mittag- und Abendessen für bis zu 80 Gäste zubereiten'
+        - 'Bei Höfen bestellen und Ware prüfen'
+        - 'Lernende am Herd anleiten'
+      zh:
+        - '为多达 80 位客人准备午餐和晚餐'
+        - 向农场订货并检查食材
+        - 在灶台旁指导学徒
+      hu:
+        - 'Ebéd és vacsora készítése legfeljebb 80 vendégnek'
+        - 'Rendelés a gazdaságoktól és az áru ellenőrzése'
+        - 'Tanulók betanítása a konyhában'
+    profile:
+      en:
+        - 'Completed training as a cook'
+        - 'Interest in seasonal cooking'
+        - 'Good German'
+      de:
+        - 'Abgeschlossene Kochlehre'
+        - 'Freude an saisonaler Küche'
+        - 'Gutes Deutsch'
+      zh:
+        - 完成厨师职业培训
+        - 热爱时令烹饪
+        - 德语良好
+      hu:
+        - Szakácsvégzettség
+        - 'Érdeklődés a szezonális konyha iránt'
+        - 'Jó németnyelv-tudás'
+  reception-season-lucerne:
+    company: firnquell
+    locations:
+      - lucerne
+    division: service
+    careerLevel: entry
+    employmentType:
+      - temporary
+      - fulltime
+    contract: fixed6
+    start: '2027-05-01'
+    salary:
+      - 'CHF 28.50'
+      - ''
+      - HOUR
+    posted: '2026-12-15'
+    until: '2027-04-15'
+    benefits:
+      - housing
+      - lunch
+      - language
+    documents: cv
+    remote: ''
+    note: hour
+    title:
+      en: 'Receptionist for the Summer Season'
+      de: 'Rezeptionist:in für die Sommersaison'
+      zh: 夏季前台接待员
+      hu: 'Recepciós a nyári szezonra'
+    intro:
+      en: 'You welcome guests from May to October in a house with 40 rooms.'
+      de: 'Sie empfangen von Mai bis Oktober Gäste in einem Haus mit 40 Zimmern.'
+      zh: '您将于 5 月至 10 月在一家拥有 40 间客房的客栈接待客人。'
+      hu: 'Májustól októberig fogadja a vendégeket egy 40 szobás házban.'
+    tasks:
+      en:
+        - 'Check guests in and out'
+        - 'Answer questions about hikes, boats and trains'
+        - 'Manage bookings and payments'
+      de:
+        - 'Gäste ein- und auschecken'
+        - 'Fragen zu Wanderungen, Schiffen und Zügen beantworten'
+        - 'Buchungen und Zahlungen verwalten'
+      zh:
+        - 办理入住和退房
+        - 解答有关徒步、船班和列车的问题
+        - 管理预订和付款
+      hu:
+        - 'Vendégek be- és kijelentkeztetése'
+        - 'Kérdések megválaszolása túrákról, hajókról és vonatokról'
+        - 'Foglalások és fizetések kezelése'
+    profile:
+      en:
+        - 'Experience with guests'
+        - 'German and English, French is welcome'
+        - 'Willing to work at weekends'
+      de:
+        - 'Erfahrung im Umgang mit Gästen'
+        - 'Deutsch und Englisch, Französisch ist willkommen'
+        - 'Bereitschaft zur Wochenendarbeit'
+      zh:
+        - 有接待客人的经验
+        - 会德语和英语，会法语者优先
+        - 愿意周末工作
+      hu:
+        - 'Vendégfogadási tapasztalat'
+        - 'Német és angol nyelvtudás, a francia előny'
+        - 'Hétvégi munka vállalása'
+  finance-lead-zurich:
+    company: rautalp
+    locations:
+      - zurich
+    division: office
+    careerLevel: lead
+    employmentType:
+      - fulltime
+    contract: permanent
+    start: '2027-06-01'
+    salary:
+      - 'CHF 142000'
+      - 'CHF 165000'
+      - YEAR
+    posted: '2026-12-10'
+    until: '2027-11-30'
+    benefits:
+      - flex
+      - home2
+      - pension
+      - training5
+    documents: cv
+    remote: ''
+    note: CH
+    title:
+      en: 'Head of Finance'
+      de: 'Leitung Finanzen'
+      zh: 财务负责人
+      hu: 'Pénzügyi vezető'
+    intro:
+      en: 'You are responsible for the figures of a company with 210 employees.'
+      de: 'Sie verantworten die Zahlen eines Unternehmens mit 210 Mitarbeitenden.'
+      zh: '您将负责一家拥有 210 名员工的公司的财务工作。'
+      hu: 'Egy 210 fős vállalat pénzügyeiért felel.'
+    tasks:
+      en:
+        - 'Prepare the annual accounts and the budget'
+        - 'Lead a team of five'
+        - 'Report to the management every month'
+      de:
+        - 'Jahresabschluss und Budget erstellen'
+        - 'Ein Team mit fünf Personen leiten'
+        - 'Monatlich an die Geschäftsleitung berichten'
+      zh:
+        - 编制年度财务报表和预算
+        - 领导一支五人团队
+        - 每月向管理层汇报
+      hu:
+        - 'Éves beszámoló és költségvetés készítése'
+        - 'Öt fős csapat vezetése'
+        - 'Havi jelentés a vezetőségnek'
+    profile:
+      en:
+        - 'Degree in finance or Swiss certified expert diploma'
+        - 'Experience in a manufacturing company'
+        - 'German and English'
+      de:
+        - 'Studium im Finanzbereich oder eidgenössisches Expertendiplom'
+        - 'Erfahrung in einem produzierenden Unternehmen'
+        - 'Deutsch und Englisch'
+      zh:
+        - 财务专业学位或瑞士联邦专家文凭
+        - 有制造企业工作经验
+        - 会德语和英语
+      hu:
+        - 'Pénzügyi diploma vagy svájci szövetségi szakértői oklevél'
+        - 'Gyártóvállalati tapasztalat'
+        - 'Német és angol nyelvtudás'

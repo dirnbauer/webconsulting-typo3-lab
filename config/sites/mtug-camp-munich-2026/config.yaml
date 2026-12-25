@@ -4,7 +4,7 @@ baseVariants:
     base: 'https://typo3-lab.webconsulting.at/mtug-camp-munich-2026/'
     condition: 'applicationContext == "Production"'
   -
-    base: '%env(TYPO3_STAGING_BASE_URL)%/mtug-camp-munich-2026/'
+    base: 'https://staging.typo3-lab.webconsulting.at/mtug-camp-munich-2026/'
     condition: 'applicationContext == "Production/Staging"'
 dependencies:
   - webconsulting/site-package-search
@@ -13,7 +13,7 @@ dependencies:
   - webconsulting/desiderio-preset-corporate
   - desiderio/content-blocks-bundle
   - webconsulting/lab-statistics
-friendlycaptcha_js_path: 'EXT:friendlycaptcha_official/Resources/Public/JavaScript/lib/sdk@1.1.1-site.compat.min.js'
+friendlycaptcha_js_path: '/_assets/vite/friendlycaptcha/1.1.1/site.compat.min.js'
 friendlycaptcha_secret_key: '%env(FRIENDLYCAPTCHA_API_KEY)%'
 friendlycaptcha_site_key: '%env(FRIENDLYCAPTCHA_SITE_KEY)%'
 friendlycaptcha_skip_dev_validation: true

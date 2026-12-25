@@ -7,13 +7,12 @@
 	"prefer-stable": true,
 	"config": {
 		"allow-plugins": {
-			"cweagans/composer-patches": true,
 			"php-http/discovery": true,
 			"typo3/class-alias-loader": true,
 			"typo3/cms-composer-installers": true
 		},
 		"platform": {
-			"php": "8.5.13"
+			"php": "8.5.14"
 		},
 		"use-github-api": false,
 		"preferred-install": {
@@ -23,10 +22,21 @@
 	},
 	"repositories": [
 		{
+			"name": "t3ops-monitoring",
+			"type": "path",
+			"url": "packages/t3ops-monitoring",
+			"options": {
+				"symlink": false,
+				"versions": {
+					"webconsulting/t3ops-monitoring": "1.6.0"
+				}
+			}
+		},
+		{
 			"name": "in2code",
 			"type": "composer",
 			"url": "https://in2code.repo.packagist.com/webconsulting/",
-			"only": ["in2code/powermail", "in2code/powermail_cleaner", "in2code/powermail_cond"]
+			"only": ["in2code/powermail", "in2code/powermail_cond", "in2code/femanager"]
 		},
 		{
 			"name": "poppy",
@@ -54,24 +64,41 @@
 			}
 		},
 		{
-			"name": "t3ops-monitoring",
+			"name": "webcon-jobapplications",
 			"type": "path",
-			"url": "packages/t3ops-monitoring",
+			"url": "packages/webcon_jobapplications",
 			"options": {
-				"symlink": false,
+				"symlink": true,
 				"versions": {
-					"webconsulting/t3ops-monitoring": "1.6.0"
+					"webconsulting/webcon-jobapplications": "0.1.0"
 				}
 			}
 		},
 		{
-			"name": "t3ops-linkchecker",
+			"name": "webcon-newsletter",
+			"type": "vcs",
+			"url": "https://github.com/dirnbauer/typo3-webcon-newsletter.git",
+			"only": ["webconsulting/webcon-newsletter"]
+		},
+		{
+			"name": "webcon-open-data",
 			"type": "path",
-			"url": "packages/t3ops-linkchecker",
+			"url": "packages/webcon_open_data",
 			"options": {
-				"symlink": false,
+				"symlink": true,
 				"versions": {
-					"webconsulting/t3ops-linkchecker": "1.0.0"
+					"webconsulting/webcon-open-data": "0.1.0"
+				}
+			}
+		},
+		{
+			"name": "webcon-secure-downloads",
+			"type": "path",
+			"url": "packages/webcon_secure_downloads",
+			"options": {
+				"symlink": true,
+				"versions": {
+					"webconsulting/webcon-secure-downloads": "0.1.0"
 				}
 			}
 		},
@@ -155,11 +182,6 @@
 			"url": "https://github.com/dirnbauer/typo3-docx.git"
 		},
 		{
-			"name": "friendlycaptcha",
-			"type": "vcs",
-			"url": "https://github.com/dirnbauer/friendlycaptcha-typo3.git"
-		},
-		{
 			"name": "solr-numbered-pagination",
 			"type": "vcs",
 			"url": "https://github.com/dirnbauer/solr_numbered_pagination.git"
@@ -178,31 +200,39 @@
 	"require": {
 		"php": "^8.5",
 		"apache-solr-for-typo3/solr": "^14.0.2",
-		"cweagans/composer-patches": "^2.0",
+		"apicodo/kuma-health": "^1.0",
+		"deepl/deepl-php": "1.21.0",
+		"derhansen/sf-event-mgt-contentelements": "^4.0",
+		"derhansen/sf_event_mgt": "^9.0.7",
+		"featdd/dpn-glossary": "^7.0.3",
 		"friendsoftypo3/tt-address": "^10.0.1",
 		"friendsoftypo3/visual-editor": "^1.12.0",
 		"georgringer/context-edit-records": "^1.0",
 		"georgringer/news": "^14.1.3",
 		"georgringer/numbered-pagination": "^2.2",
 		"hn/typo3-mcp-server": "^0.9.8",
+		"in2code/femanager": "^14.1",
 		"in2code/powermail": "^14.3",
-		"in2code/powermail_cleaner": "^14.0.1",
 		"in2code/powermail_cond": "^14.0.1",
+		"itx/jobapplications": "^5.1.2",
+		"leuchtfeuer/secure-downloads": "^14.1.1",
+		"lms3/lms3scormplayer": "^14.0.6",
 		"lochmueller/staticfilecache": "^16.3.0",
 		"netresearch/nr-browser-ai": "^0.9.0",
 		"netresearch/nr-llm": ">=0.51.1",
 		"netresearch/nr-mcp-agent": "^0.40",
-		"netresearch/nr-passkeys-be": "^1.1",
 		"netresearch/nr-vault": "^1.13",
 		"netresearch/t3-cowriter": "^3.28.11",
 		"paragonie/sodium_compat": "^2.6.0",
 		"praetorius/vite-asset-collector": "^2.0.1",
+		"rovitch/page-password": "^1.4.2",
 		"sgalinski/sg-apicore": "^3.2.0",
-		"studiomitte/friendlycaptcha": "~2.3.0.4",
+		"studiomitte/friendlycaptcha": "~2.3.0",
 		"studiomitte/solr-numbered-pagination": "^1.0.5",
 		"supseven/inline-page-module": "^4.0.5",
 		"t3g/blog": "^14.0.1",
 		"t3monitor/t3monitoring_client": "^11.0",
+		"thieleundklose/autotranslate": "^3.8",
 		"typo3/class-alias-loader": "^2.0.1",
 		"typo3/cms-adminpanel": "^14.3.12",
 		"typo3/cms-backend": "^14.3.12",
@@ -221,7 +251,6 @@
 		"typo3/cms-impexp": "^14.3.12",
 		"typo3/cms-info": "^14.3.12",
 		"typo3/cms-install": "^14.3.12",
-		"typo3/cms-linkvalidator": "^14.3.12",
 		"typo3/cms-lowlevel": "^14.3.12",
 		"typo3/cms-reactions": "^14.3.12",
 		"typo3/cms-recycler": "^14.3.12",
@@ -237,30 +266,34 @@
 		"typo3/cms-webhooks": "^14.3.12",
 		"typo3/cms-workspaces": "^14.3.12",
 		"typo3/theme-camino": "^14.3.12",
+		"wapplersystems/commerce": "^14.0.1",
 		"wapplersystems/multisite-belogin": "^14.2.0",
-		"webconsulting/agent-nexus": "^4.1.4",
+		"webconsulting/agent-nexus": "^4.2.2",
 		"webconsulting/agentation": "^1.5.2",
-		"webconsulting/astryx-typo3": "^2.7.1",
-		"webconsulting/desiderio": "^4.40.0",
-		"webconsulting/docx-editor": "^2.5.4",
-		"webconsulting/image-workbench": "^0.3.6",
-		"webconsulting/innesto": "^2.3.5",
-		"webconsulting/powermail-studio": "^0.1.0",
-		"webconsulting/records-list-examples": "^2.1.1",
-		"webconsulting/records-list-types": "^2.1.1",
+		"webconsulting/astryx-typo3": "^2.7.4",
+		"webconsulting/desiderio": "^4.46.7",
+		"webconsulting/docx-editor": "^2.5.7",
+		"webconsulting/image-workbench": "^0.3.8",
+		"webconsulting/innesto": "^2.3.8",
+		"webconsulting/powermail-studio": "^0.1.1",
+		"webconsulting/records-list-examples": "^2.1.4",
+		"webconsulting/records-list-types": "^2.1.4",
 		"webconsulting/site-package": "^14.3.6",
-		"webconsulting/skillflow": "^1.10.4",
-		"webconsulting/skillspector": "^1.2.6",
-		"webconsulting/t3ops-linkchecker": "^1.0",
+		"webconsulting/skillflow": "^1.10.12",
+		"webconsulting/skillspector": "^1.2.8",
 		"webconsulting/t3ops-monitoring": "^1.6",
 		"webconsulting/typo3-abilities": "^1.3.2",
 		"webconsulting/typo3-llms-txt": "^1.2.2",
 		"webconsulting/typo3-poppy": "^0.2.3",
-		"webconsulting/typo3-x402-paywall": "^1.4.3",
-		"webconsulting/visual-editor-enhancements": "^1.8.0",
-		"webconsulting/webcon-easy-workspace": "^1.12.0",
-		"webconsulting/webcon-jev": "^0.3.3",
-		"webconsulting/webcon-templates": "^1.0.5",
+		"webconsulting/typo3-x402-paywall": "^1.4.4",
+		"webconsulting/visual-editor-enhancements": "^1.8.1",
+		"webconsulting/webcon-easy-workspace": "^1.12.1",
+		"webconsulting/webcon-jev": "^0.3.6",
+		"webconsulting/webcon-jobapplications": "^0.1.0",
+		"webconsulting/webcon-newsletter": "^0.1.0-alpha7",
+		"webconsulting/webcon-open-data": "^0.1.0",
+		"webconsulting/webcon-secure-downloads": "^0.1.0",
+		"webconsulting/webcon-templates": "^1.0.10",
 		"webconsulting/workos-auth": "^2.4.0"
 	},
 	"require-dev": {
@@ -269,27 +302,8 @@
 		"saschaegerer/phpstan-typo3": "^3.1",
 		"typo3/testing-framework": "^9.2"
 	},
-	"extra": {
-		"composer-exit-on-patch-failure": true,
-		"patches": {
-			"in2code/powermail": {
-				"Accept the default-language form of a translated plugin": "patches/in2code-powermail-translated-plugin-form.patch"
-			},
-			"in2code/powermail_cleaner": {
-				"Fix forceCleanup file identifier, sys_file_reference query, and null storage handling": "patches/in2code-powermail-cleaner-force-cleanup.patch"
-			},
-			"in2code/powermail_cond": {
-				"Let extensions evaluate their own rule operators": "patches/in2code-powermail-cond-evaluate-rule-event.patch",
-				"Provide the Powermail Conditions site set and the prerender flag": "patches/in2code-powermail-cond-site-set-prerender.patch",
-				"Wait for the condition endpoint and announce processed responses": "patches/in2code-powermail-cond-frontend-wait-and-processed-event.patch"
-			},
-			"netresearch/nr-vault": {
-				"Distinguish missing current credentials from historical deleted inventory": "patches/netresearch-nr-vault-inventory-lifecycle.patch"
-			},
-			"t3g/blog": {
-				"Modernize blog backend, plugin, and record icons for TYPO3 v14": "patches/t3g-blog-typo3-v14-icons.patch"
-			}
-		}
+	"replace": {
+		"deeplcom/deepl-php": "1.21.0"
 	},
 	"scripts": {
 		"lab-relink": "sh -c 'test -s .lab-links || exit 0; bash Build/Scripts/lab-link.sh --relink || echo \"lab-relink failed: run Build/Scripts/lab-link.sh --relink\"'",

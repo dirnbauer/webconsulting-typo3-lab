@@ -25,8 +25,7 @@ cd "$(dirname "$0")/../.."
 # Filenames are chosen to clear TYPO3's shipped public/.htaccess, which denies
 # .sh and .sql* from the document root: the dump ships as a .tar.gz (which
 # `ddev import-db` reads natively) and the installer as .txt. That rule is
-# worth keeping intact - it travels with the repository, while the basic auth
-# that would otherwise have to justify an exemption does not.
+# kept intact regardless of the access policy on downloads.
 out="public/fileadmin/$SNAPSHOT_DIR_NAME"
 case "${1:-}" in
   --out) out="${2:?directory required}" ;;
@@ -75,14 +74,24 @@ for filter in $SNAPSHOT_ROW_FILTERS; do
   soft=$(echo " $soft " | sed "s/ $table / /; s/^ //; s/ $//")
 done
 unset IFS
+# Of those, the tables with a hidden column ship visible rows only.
+with_hidden=$(ddev mysql -N -e "SELECT DISTINCT table_name FROM information_schema.columns WHERE table_schema='db' AND column_name='hidden';" 2>/dev/null | sort | tr '\n' ' ')
+visible=""
+for t in $soft; do
+  case " $with_hidden " in *" $t "*) visible="$visible $t" ;; esac
+done
+for t in $visible; do soft=$(echo " $soft " | sed "s/ $t / /; s/^ //; s/ $//"); done
 
 ignore=""
-for t in $sensitive $soft $filtered; do ignore="$ignore --ignore-table=db.$t"; done
+for t in $sensitive $soft $visible $filtered; do ignore="$ignore --ignore-table=db.$t"; done
 
 # Everything else, with data.
 ddev exec "mysqldump -u db -pdb --no-tablespaces --skip-comments db $ignore" > "$sql" 2>/dev/null
-# The soft-delete tables, without their deleted rows.
-ddev exec "mysqldump -u db -pdb --no-tablespaces --skip-comments --where='deleted=0' db $soft" >> "$sql" 2>/dev/null
+# The soft-delete tables, without their deleted rows and without the records
+# on hidden pages. The condition reads pages, hence no table locks.
+# An empty table list would make mysqldump export the whole database.
+[ -z "$soft" ] || ddev exec "mysqldump -u db -pdb --no-tablespaces --skip-comments --single-transaction --skip-lock-tables --where='$SNAPSHOT_SOFT_CONDITION' db $soft" >> "$sql" 2>/dev/null
+[ -z "$visible" ] || ddev exec "mysqldump -u db -pdb --no-tablespaces --skip-comments --single-transaction --skip-lock-tables --where='$SNAPSHOT_VISIBLE_CONDITION' db $visible" >> "$sql" 2>/dev/null
 # The row-filtered tables, each with its own condition. A condition may
 # read another table, hence no table locks.
 IFS=';'
@@ -134,6 +143,9 @@ ddev exec "php Build/Scripts/lib/make-zip.php '$out/$SNAPSHOT_FILES_ARCHIVE' --d
 
 snapshot_readme "this DDEV project" "$revision" "$(date -u '+%Y-%m-%d %H:%M:%S UTC')" \
   > "$out/$SNAPSHOT_README"
+
+# install.txt checks both archives against this before it imports anything.
+(cd "$out" && shasum -a 256 "$SNAPSHOT_DB_ARCHIVE" "$SNAPSHOT_FILES_ARCHIVE" > SHA256SUMS.txt)
 
 printf '\ndone, revision %s:\n' "$revision"
 for f in "$out/$SNAPSHOT_DB_ARCHIVE" "$out/$SNAPSHOT_FILES_ARCHIVE" "$out/$SNAPSHOT_INSTALLER"; do

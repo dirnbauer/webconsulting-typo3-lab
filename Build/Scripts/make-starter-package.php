@@ -4,20 +4,22 @@ declare(strict_types=1);
 
 /*
  * Builds the public TYPO3 v14 starter archive (public/starter/typo3-lab-starter.zip)
- * from the repository's current composer.json, composer.lock, patches.lock.json,
- * public patches, package.json and vite.config.js.
+ * from the repository's current composer.json, composer.lock, package.json and vite.config.js.
  *
  * The starter ships a clean DDEV + Composer + Vite base installation with every
  * public TYPO3 Lab package (Desiderio, Astryx, Innesto, Poppy, Webcon Templates,
- * Netresearch AI stack, Solr 14, News 14, Blog 14 and all public webconsulting
+ * Lufox AI stack, Solr 14, News 14, Blog 14 and all public webconsulting
  * extensions) — without any database dump, Fileadmin files or secrets.
  *
  * Only packages that cannot be installed publicly without an in2code Early
- * Access token or the lab-internal site_package are excluded:
+ * Access token or that belong to the lab deployment are excluded:
+ * - in2code/femanager (in2code Early Access Packagist)
  * - in2code/powermail (in2code Early Access Packagist)
  * - in2code/powermail_cond (in2code Early Access Packagist)
  * - webconsulting/powermail-studio (public on GitHub, requires in2code/powermail)
  * - webconsulting/site-package (lab-internal path repository)
+ * - webconsulting/webcon-open-data (lab path repository with site-specific datasets)
+ * - webconsulting/t3ops-monitoring and t3monitor/t3monitoring_client (internal monitoring)
  *
  * Never modifies files in the lab checkout; all transformations happen in memory
  * and are written directly into the target zip archive.
@@ -35,20 +37,25 @@ final class StarterPackageBuilder
     /** @var list<string> */
     public const EXCLUDED_PACKAGES = [
         'in2code/powermail',
-        'in2code/powermail_cleaner',
         'in2code/powermail_cond',
+        'in2code/femanager',
         'webconsulting/powermail-studio',
+        'webconsulting/webcon-jobapplications',
+        'webconsulting/webcon-secure-downloads',
         'webconsulting/site-package',
-        'webconsulting/t3ops-linkchecker',
+        'webconsulting/webcon-open-data',
         'webconsulting/t3ops-monitoring',
+        't3monitor/t3monitoring_client',
     ];
 
     /** @var list<string> */
     public const EXCLUDED_REPOSITORY_URLS = [
         'https://in2code.repo.packagist.com/webconsulting/',
         'https://github.com/dirnbauer/typo3-powermail-studio.git',
+        'packages/webcon_jobapplications',
+        'packages/webcon_secure_downloads',
         'packages/site_package',
-        'packages/t3ops-linkchecker',
+        'packages/webcon_open_data',
         'packages/t3ops-monitoring',
     ];
 
@@ -89,21 +96,6 @@ final class StarterPackageBuilder
     }
 
     /**
-     * Exact cweagans\Composer\Locker::getCollectionHash() algorithm.
-     */
-    public static function patchesLockHash(string $patchesLockJson): string
-    {
-        $data = json_decode($patchesLockJson, true, 512, \JSON_THROW_ON_ERROR);
-        if (!is_array($data)) {
-            throw new \RuntimeException('patches.lock.json is not a JSON object.', 1790300002);
-        }
-        unset($data['_hash']);
-        ksort($data);
-
-        return hash('sha256', (string)json_encode($data, 0));
-    }
-
-    /**
      * Builds the in-memory file map for the starter archive (paths relative to starter root).
      *
      * @return array<string, string>
@@ -113,12 +105,10 @@ final class StarterPackageBuilder
         $root = rtrim($root, '/');
         $composerJsonRaw = self::readRequired($root . '/composer.json');
         $composerLockRaw = self::readRequired($root . '/composer.lock');
-        $patchesLockPath = $root . '/patches.lock.json';
-        $patchesLockRaw = is_file($patchesLockPath) ? self::readRequired($patchesLockPath) : null;
         $packageJsonRaw = self::readRequired($root . '/package.json');
         $viteConfigRaw = self::readRequired($root . '/vite.config.js');
 
-        $transformed = self::transformComposer($composerJsonRaw, $composerLockRaw, $patchesLockRaw);
+        $transformed = self::transformComposer($composerJsonRaw, $composerLockRaw);
 
         $files = [
             'composer.json' => $transformed['composerJson'],
@@ -129,17 +119,6 @@ final class StarterPackageBuilder
             '.gitignore' => self::buildGitignore(),
             'README.md' => self::buildReadme($transformed['publicPackageCount']),
         ];
-
-        if ($transformed['patchesLock'] !== null) {
-            $files['patches.lock.json'] = $transformed['patchesLock'];
-        }
-
-        foreach ($transformed['patchFiles'] as $relativePatchPath) {
-            if (!str_starts_with($relativePatchPath, 'patches/') || str_contains($relativePatchPath, '..')) {
-                throw new \RuntimeException(sprintf('Unexpected patch path "%s".', $relativePatchPath), 1790300010);
-            }
-            $files[$relativePatchPath] = self::readRequired($root . '/' . $relativePatchPath);
-        }
 
         ksort($files);
 
@@ -194,12 +173,10 @@ final class StarterPackageBuilder
      * @return array{
      *     composerJson: string,
      *     composerLock: string,
-     *     patchesLock: ?string,
-     *     patchFiles: list<string>,
      *     publicPackageCount: int
      * }
      */
-    public static function transformComposer(string $composerJson, string $composerLock, ?string $patchesLock): array
+    public static function transformComposer(string $composerJson, string $composerLock): array
     {
         $excluded = self::EXCLUDED_PACKAGES;
         $json = json_decode($composerJson, false, 512, \JSON_THROW_ON_ERROR);
@@ -254,28 +231,7 @@ final class StarterPackageBuilder
         }
         unset($json->{'require-dev'}, $json->scripts, $json->{'scripts-descriptions'});
 
-        // 3. Filter extra.patches and collect retained local patch paths.
-        $patchFiles = [];
-        if (isset($json->extra) && $json->extra instanceof \stdClass && isset($json->extra->patches) && $json->extra->patches instanceof \stdClass) {
-            foreach ($excluded as $name) {
-                unset($json->extra->patches->{$name});
-            }
-            foreach ((array)$json->extra->patches as $definitions) {
-                if ($definitions instanceof \stdClass || is_array($definitions)) {
-                    foreach ((array)$definitions as $def) {
-                        if (is_string($def)) {
-                            $patchFiles[] = $def;
-                        } elseif ($def instanceof \stdClass && is_string($def->url ?? null)) {
-                            $patchFiles[] = $def->url;
-                        }
-                    }
-                }
-            }
-        }
-        $patchFiles = array_values(array_unique($patchFiles));
-        sort($patchFiles);
-
-        // 4. Filter composer.lock packages and empty packages-dev.
+        // 3. Filter composer.lock packages and empty packages-dev.
         $excludedAliases = $excluded;
         foreach (is_array($lock->packages ?? null) ? $lock->packages : [] as $package) {
             if ($package instanceof \stdClass && in_array($package->name ?? null, $excluded, true)) {
@@ -334,28 +290,9 @@ final class StarterPackageBuilder
         $lock->{'content-hash'} = self::composerContentHash($newComposerJson);
         $newComposerLock = self::encode($lock, '    ');
 
-        // 5. Filter patches.lock.json and recompute its hash.
-        $newPatchesLock = null;
-        if ($patchesLock !== null) {
-            $patches = json_decode($patchesLock, false, 512, \JSON_THROW_ON_ERROR);
-            if (!$patches instanceof \stdClass) {
-                throw new \RuntimeException('patches.lock.json is not a JSON object.', 1790300009);
-            }
-            if (isset($patches->patches) && $patches->patches instanceof \stdClass) {
-                foreach ($excluded as $name) {
-                    unset($patches->patches->{$name});
-                }
-            }
-            $patches->_hash = '';
-            $patches->_hash = self::patchesLockHash(self::encode($patches, '    '));
-            $newPatchesLock = self::encode($patches, '    ');
-        }
-
         return [
             'composerJson' => $newComposerJson,
             'composerLock' => $newComposerLock,
-            'patchesLock' => $newPatchesLock,
-            'patchFiles' => $patchFiles,
             'publicPackageCount' => $publicPackageCount,
         ];
     }
@@ -400,7 +337,7 @@ database:
   version: "10.11"
 use_dns_when_possible: true
 composer_version: "2"
-nodejs_version: "26.12.1"
+nodejs_version: "26.15.1"
 ddev_version_constraint: ">= v1.25.4"
 web_environment:
   - TYPO3_CONTEXT=Development/DDEV
@@ -431,7 +368,7 @@ GITIGNORE . "\n";
 
 A clean TYPO3 v14 base installation preconfigured with {$publicPackageCount} public
 Composer packages from the Webconsulting TYPO3 Lab — including Desiderio, Astryx,
-Innesto, Visual Editor + Enhancements, Poppy, Webcon Templates, the Netresearch AI
+Innesto, Visual Editor + Enhancements, Poppy, Webcon Templates, the Lufox AI
 stack, Solr 14, News 14, Blog 14 and all public webconsulting extensions.
 
 This archive contains **no database dump, no Fileadmin files and no secrets**.

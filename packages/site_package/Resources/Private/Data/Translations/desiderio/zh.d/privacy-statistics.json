@@ -1,0 +1,19 @@
+{
+  "language": "zh",
+  "source": "en",
+  "site": "desiderio",
+  "strings": {
+    "How TYPO3 Lab counts public page views with Matomo, what is excluded and how to object.": "了解 TYPO3 Lab 如何使用 Matomo 统计公开页面的浏览量、哪些访问不计入统计，以及如何提出异议。",
+    "Privacy at TYPO3 Lab": "TYPO3 Lab 隐私说明",
+    "14 December 2026": "2026 年 12 月 14 日",
+    "<p>Controller for the lab and its page statistics is webconsulting business services gmbh, Johann Nepomuk Berger-Straße 7/2/14, 7210 Mattersburg, Austria. Contact us at <a href=\"mailto:office@webconsulting.at\">office@webconsulting.at</a>.</p>": "<p>本实验室及其页面统计的数据控制者为 webconsulting business services gmbh, Johann Nepomuk Berger-Straße 7/2/14, 7210 Mattersburg（奥地利）。联系方式为 <a href=\"mailto:office@webconsulting.at\">office@webconsulting.at</a>。</p>",
+    "Serving the website": "网站运行",
+    "<p>Our hosting infrastructure receives your IP address and the requested URL to deliver the site. Technical access logs for operation and security are separate from Matomo. Sign-in, forms and embedded services can process additional data when you use them.</p><p>Our server fetches and caches map images from OpenStreetMap. The embedded map uses no cookies and your browser connects only to this site. Following an OpenStreetMap link opens their website.</p><p>YouTube videos load only when you activate them. YouTube then receives your IP address and browser information. Your choice applies to that video and is not saved.</p><p>When you focus a field or click inside a protected form, your browser connects to <a href=\"https://friendlycaptcha.com/legal/privacy-end-users/\">Friendly Captcha</a> to prevent automated submissions. The service receives your IP address and technical information about your browser.</p>": "<p>为提供页面，托管系统会接收您的 IP 地址及请求的网址。用于运行与安全的技术访问日志与 Matomo 分开保存。使用登录、表单及嵌入式服务时可能会处理其他数据。</p><p>我们的服务器从 OpenStreetMap 获取并缓存地图图像。嵌入式地图不使用 Cookie，浏览器仅连接本站。点击 OpenStreetMap 链接会打开其网站。</p><p>只有当您主动播放 YouTube 视频时，我们才会加载该视频。届时，YouTube 会收到您的 IP 地址和浏览器信息。您的选择仅适用于当前视频，我们不会保存这一选择。</p><p>当您选中受保护表单中的输入框或点击表单时，浏览器会连接到 <a href=\"https://friendlycaptcha.com/legal/privacy-end-users/\">Friendly Captcha</a>。该服务会接收您的 IP 地址和浏览器的技术信息，以防止自动提交。</p>",
+    "Page counts with Matomo": "Matomo 页面浏览统计",
+    "<p>We count requests to see which examples are useful. Our web server sends only the published page path and fixed reporting fields to our self-hosted Matomo at statistics.webconsulting.at. It does not forward your IP address, browser details, referrer, form entries or a visitor ID. We do not set analytics cookies or run Matomo in your browser.</p>": "<p>我们统计访问量，以了解哪些示例受欢迎。服务器仅将已发布页面的路径和固定的统计字段发送到我们在 statistics.webconsulting.at 自行托管的 Matomo。它不会转发您的 IP 地址、浏览器信息、来源页面、表单内容或访客标识。我们不设置统计 Cookie，也不在浏览器中运行 Matomo。</p>",
+    "Retention and exclusions": "保留期限与排除范围",
+    "<p>Matomo deletes raw records older than 90 days. We keep aggregate reports for longer. Requests with query strings and requests carrying a Do Not Track or Global Privacy Control header set to 1 are excluded. You can enable these signals in a browser that supports them.</p>": "<p>Matomo 会删除超过 90 天的原始记录。汇总报告保留时间更长。含查询参数的请求，以及通过 HTTP 标头发送值为 1 的 Do Not Track 或 Global Privacy Control 信号的请求，不计入统计。您可以在支持这些信号的浏览器中启用它们。</p>",
+    "Legal basis and your rights": "法律依据和您的权利",
+    "<p>Where personal data is involved in operating the site and measuring usage, we rely on our legitimate interest in running and improving the lab under Article 6(1)(f) GDPR. You can object and request access, rectification, erasure or restriction at <a href=\"mailto:office@webconsulting.at\">office@webconsulting.at</a>. You can lodge a complaint with the Austrian Data Protection Authority (dsb.gv.at).</p>": "<p>若网站运行及使用量统计涉及个人数据，我们依据 GDPR 第 6 条第 1 款 f 项，以运营和改进实验室的合法利益为基础进行处理。您可通过 <a href=\"mailto:office@webconsulting.at\">office@webconsulting.at</a> 提出异议或要求查阅、更正、删除或限制处理。您也可向奥地利数据保护机构（dsb.gv.at）投诉。</p>"
+  }
+}

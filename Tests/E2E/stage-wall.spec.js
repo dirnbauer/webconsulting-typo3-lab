@@ -18,6 +18,7 @@ async function open(page, path = "/") {
 for (const path of ["/", "/de/", "/zh/", "/hu/"]) {
   test(`${path} is Stage and Wall in the English look`, async ({ page }) => {
     await open(page, path);
+    await expect(page).toHaveTitle(/^Desiderio \| .+/);
     await expect(page.locator(wall)).toHaveAttribute("data-sw-stage", "film");
     expect(await page.evaluate(() => document.body.dataset.shadcnPreset)).toBe("b0");
     await expect(page.locator("h1")).toHaveCount(1);
@@ -49,9 +50,73 @@ for (const width of [390, 820, 1440, 1920]) {
   });
 }
 
-test("desktop: tiles share rows and connectors dock under their tile", async ({ page }) => {
+test("the compact opening keeps the film above its caption or alongside it", async ({ page }) => {
+  await open(page);
+  await page.evaluate(() => document.fonts.ready);
+  for (const width of [390, 895, 896, 1440]) {
+    await page.setViewportSize({ width, height: 900 });
+    const hero = page.locator(`${wall} [data-sw="hero"] .hero__headline`);
+    expect(await hero.evaluate(el => parseFloat(getComputedStyle(el).fontSize))).toBeLessThanOrEqual(48);
+    const film = await page.locator(`${wall} [data-sw="film"] .feature-video__player`).boundingBox();
+    const caption = await page.locator(`${wall} [data-sw="film"] .feature-video__intro`).boundingBox();
+    expect(film.width).toBeLessThanOrEqual(680);
+    if (width < 896) {
+      expect(film.y + film.height).toBeLessThan(caption.y);
+    } else {
+      expect(film.x + film.width).toBeLessThan(caption.x);
+    }
+  }
+});
+
+test("the published sections fill consecutive grid rows below the film", async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 });
   await open(page);
+  const cells = page.locator(`${wall} > :is([data-sw="tile"], [data-sw="connector"])`);
+  const items = await cells.evaluateAll(nodes => nodes.map(node => {
+    const { swRow, swRows, swCol, swSpan } = node.dataset;
+    const { left, right, top, bottom } = node.getBoundingClientRect();
+    return { row: Number(swRow), height: Number(swRows ?? 1), col: Number(swCol), span: Number(swSpan), left, right, top, bottom };
+  }));
+  expect(items.length).toBeGreaterThan(2);
+  // Editors can split a row. A tall tile fills the rows beside its neighbour's connectors.
+  const columns = Array.from({ length: 12 }, () => ({ nextRow: 4, bottom: 0 }));
+  for (const item of items) {
+    expect(item.col).toBeGreaterThanOrEqual(1);
+    expect(item.span).toBeGreaterThan(0);
+    expect(item.col + item.span).toBeLessThanOrEqual(13);
+    expect(item.height).toBeGreaterThan(0);
+    expect(item.bottom).toBeGreaterThan(item.top);
+    for (const column of columns.slice(item.col - 1, item.col - 1 + item.span)) {
+      expect(item.row).toBe(column.nextRow);
+      expect(item.top).toBeGreaterThanOrEqual(column.bottom - 1);
+      column.nextRow += item.height;
+      column.bottom = item.bottom;
+    }
+    const previous = items.find(other => other.row === item.row && other.col + other.span === item.col);
+    if (previous) expect(item.left).toBeGreaterThanOrEqual(previous.right - 1);
+  }
+  expect(new Set(columns.map(column => column.nextRow)).size).toBe(1);
+});
+
+test("desktop layout fixture: tiles share rows and connectors dock under their tile", async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await open(page);
+  // Exercise a known two-column plan regardless of the current editorial layout.
+  await page.locator(wall).evaluate(root => {
+    const tiles = root.querySelectorAll(".feature-cards[data-sw]");
+    const connectors = root.querySelectorAll(".cta-inline[data-sw]");
+    for (const [index, col, span, size] of [[0, "1", "7", "medium"], [1, "8", "5", "narrow"]]) {
+      const tile = tiles[index].cloneNode(true);
+      const connector = connectors[index].cloneNode(true);
+      for (const el of [tile, connector]) {
+        Object.assign(el.dataset, { swCol: col, swSpan: span, swSize: size });
+        el.querySelectorAll("[id]").forEach(node => node.removeAttribute("id"));
+      }
+      Object.assign(tile.dataset, { swRow: "20", swDock: "" });
+      Object.assign(connector.dataset, { sw: "connector", swRow: "21" });
+      root.append(tile, connector);
+    }
+  });
   const boxes = await page.evaluate((selector) => [...document.querySelectorAll(`${selector} > [data-sw]`)].map((el) => {
     const r = el.getBoundingClientRect();
     return { sw: el.dataset.sw, row: el.dataset.swRow, col: el.dataset.swCol, x: Math.round(r.left), y: Math.round(r.top + scrollY), w: Math.round(r.width), bottom: Math.round(r.bottom + scrollY) };
@@ -102,16 +167,31 @@ test("the tab order follows the page order", async ({ page }) => {
   expect(order).toEqual([...order].sort((a, b) => a - b));
 });
 
-test("the film plays, the gallery switches and its lightbox opens and closes", async ({ page }, testInfo) => {
+test("the film starts from its cover with keyboard focus and captions", async ({ page }) => {
   await open(page);
   const film = page.locator(`${wall} [data-sw="film"] video`);
+  const cover = page.locator(`${wall} [data-sw="film"] .lab-film-cover`);
   await expect(film).toHaveCount(1);
-  await expect(film).toHaveAttribute("controls", "");
-  if (testInfo.project.name === "chromium-desktop") {
-    // It starts muted once it is in view (Desiderio's data-d-autoplay).
-    await film.scrollIntoViewIfNeeded();
-    await expect.poll(() => film.evaluate((video) => video.currentTime), { timeout: 15_000 }).toBeGreaterThan(0);
-  }
+  await expect(cover).toHaveAccessibleName(/Play video.*Desiderio/);
+  await expect(film).toHaveJSProperty("paused", true);
+  await cover.press("Enter");
+  await expect(film).toHaveJSProperty("controls", true);
+  await expect(film).toBeFocused();
+  await expect.poll(() => film.evaluate((video) => video.currentTime)).toBeGreaterThan(0);
+  await expect.poll(() => film.evaluate((video) =>
+    [...video.textTracks].some(track => track.language === "en" && track.cues?.length > 0),
+  )).toBe(true);
+  await film.evaluate(video => {
+    video.pause();
+    video.currentTime = video.duration - 0.3;
+    return video.play();
+  });
+  await expect(cover).toBeFocused();
+  await expect(cover).not.toHaveAttribute("inert");
+});
+
+test("the gallery switches and its lightbox opens and closes", async ({ page }) => {
+  await open(page);
   const thumbs = page.locator(".gallery__thumb");
   await thumbs.nth(2).scrollIntoViewIfNeeded();
   await thumbs.nth(2).click();
@@ -120,6 +200,16 @@ test("the film plays, the gallery switches and its lightbox opens and closes", a
   await expect(page.locator("dialog[open]")).toHaveCount(1);
   await page.keyboard.press("Escape");
   await expect(page.locator("dialog[open]")).toHaveCount(0);
+});
+
+test("feature screenshots offer smaller files and retain high density sources", async ({ page }) => {
+  await open(page);
+  const screenshots = page.locator(".feature-alternating__image");
+  await expect(screenshots.first()).toHaveAttribute("sizes", /^auto,/);
+  for (const image of await screenshots.all()) {
+    await expect(image).toHaveAttribute("srcset", /320w, .*640w, .*1280w/);
+    await expect(image).toHaveAttribute("loading", "lazy");
+  }
 });
 
 test("reduced motion: the film stands still on the stage", async ({ page }) => {

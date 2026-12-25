@@ -1,0 +1,15 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers"
+      xmlns:d="http://typo3.org/ns/Webconsulting/Desiderio/Components/ComponentCollection"
+      xmlns:shop="http://typo3.org/ns/Webconsulting/SitePackage/Components/ShopCollection"
+      data-namespace-typo3-fluid="true">
+<ul class="nook-grid">
+    <f:for each="{products}" as="item">
+        <li>
+            <shop:card product="{item}" currency="{currency}" cartPid="{settings.cartPid}"
+                       kind="{types.kind.{item.uid}}" quick="{types.quick.{item.uid}}"
+                       alternate="{photos.{item.uid}.2}"
+                       detailUrl="{f:uri.action(action: 'show', controller: 'Product', extensionName: 'WsCommerce', pluginName: 'ProductDetail', pageUid: settings.detailPid, arguments: {product: item.uid})}" />
+        </li>
+    </f:for>
+</ul>
+</html>

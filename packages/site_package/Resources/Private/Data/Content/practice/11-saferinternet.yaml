@@ -1,0 +1,588 @@
+key: saferinternet
+parent: updates
+slug: /resources/typo3-14-in-practice/saferinternet
+title:
+  en: Saferinternet.at
+  de: Saferinternet.at
+  zh: Saferinternet.at
+  hu: Saferinternet.at
+description:
+  en: 'Saferinternet.at moved from TYPO3 12 to 14.3. Familiar routes stayed recognisable while search, materials and navigation got easier to use.'
+  de: 'Saferinternet.at wechselte von TYPO3 12 auf 14.3. Vertraute Wege blieben erkennbar, Suche, Materialien und Navigation wurden einfacher.'
+  zh: 'Saferinternet.at 从 TYPO3 12 升到 14.3，保留熟悉的访问路径，同时简化搜索、资料获取和导航。'
+  hu: 'A Saferinternet.at TYPO3 12-ről 14.3-ra váltott. A megszokott útvonalak felismerhetők maradtak, a keresés, az anyagok és a navigáció egyszerűbb lett.'
+film:
+  header:
+    en: 'A password game for the classroom'
+    de: 'Ein Passwort-Spiel für den Kindergarten'
+    zh: 幼儿园里的密码游戏
+    hu: 'Jelszavas játék óvodásoknak'
+  description:
+    en: 'Follow a teacher from a search for “Passwort” to a game about keys and passwords. The age filter narrows the results to two activities.'
+    de: 'Vom Suchbegriff „Passwort“ zum Bewegungsspiel mit Schlüsseln und Passwörtern. Der Filter „Kindergarten“ grenzt die Auswahl auf zwei Übungen ein.'
+    zh: '跟随教师搜索“Passwort”，再按幼儿园年龄段筛选出两个活动，看看如何用钥匙向孩子解释密码。'
+    hu: 'A „Passwort” keresés után az óvodás korosztályra szűrve két játék marad. Az egyikben a gyerekek kulcsok segítségével ismerkednek a jelszavakkal.'
+  alt:
+    en: 'Finding a kindergarten activity and downloading the handbook on Saferinternet.at'
+    de: 'Übung für den Kindergarten finden und das Handbuch auf Saferinternet.at herunterladen'
+    zh: '在 Saferinternet.at 上查找幼儿园活动并下载教学手册'
+    hu: 'Óvodai játék keresése és a kézikönyv letöltése a Saferinternet.at oldalon'
+blocks:
+  - id: hero
+    type: hero
+    layout: split
+    eyebrow:
+      en: 'TYPO3 12 → 14.3'
+      de: 'TYPO3 12 → 14.3'
+      zh: '从 TYPO3 12 升到 14.3'
+      hu: 'Váltás TYPO3 12-ről 14.3-ra'
+    header:
+      en: Saferinternet.at
+      de: Saferinternet.at
+      zh: Saferinternet.at
+      hu: Saferinternet.at
+    text:
+      en: "Can a teacher find a class activity and can parents order a brochure on a phone? Explore 38 changes to Saferinternet.at, including ten before-and-after comparisons."
+      de: "Wie finden Lehrkräfte die passende Übung für ihre Klasse und wie bestellen Eltern am Handy eine Broschüre? Der Projektbericht zeigt 38 Änderungen auf Saferinternet.at, zehn davon im Bildvergleich."
+      zh: "教师怎样为班级找到合适的活动？家长如何用手机订购宣传册？本案例介绍 Saferinternet.at 的 38 项改动，其中十项附有改版前后对比图。"
+      hu: "Hogyan talál egy tanár megfelelő feladatot az osztályának? Hogyan rendelhet egy szülő telefonról kiadványt? A Saferinternet.at 38 változásából tízet képpárokon mutatunk be."
+    image:
+      file: saferinternet.webp
+      alt:
+        en: 'Homepage screenshot'
+        de: 'Screenshot der Startseite'
+        zh: 首页截图
+        hu: 'Képernyőkép a kezdőlapról'
+  - id: changes
+    anchor: changes
+    type: text
+    header:
+      en: 38 changes to Saferinternet.at
+      de: 38 Änderungen auf Saferinternet.at
+      zh: Saferinternet.at 的 38 项改动
+      hu: 38 változás a Saferinternet.at oldalon
+    html:
+      en: <p>Ten pairs of screenshots show how everyday tasks changed with the relaunch. The earlier views were captured on 12 September 2026 and the new ones on 13 September. Open either screenshot to switch between the two views.</p><p><a href="t3://page?uid=current#search">Search and teaching</a> · <a href="t3://page?uid=current#brochures">Ordering brochures</a> · <a href="t3://page?uid=current#newsletter">Newsletter and navigation</a> · <a href="t3://page?uid=current#more-changes">28 more changes</a></p>
+      de: <p>Zehn Bildpaare zeigen, wie sich typische Aufgaben beim Relaunch verändert haben. Die Aufnahmen vom 12. September 2026 zeigen die bisherige Website, jene vom 13. September die neue Fassung. Öffnen Sie ein Bild, um zwischen beiden Ansichten zu wechseln.</p><p><a href="t3://page?uid=current#search">Suche und Unterricht</a> · <a href="t3://page?uid=current#brochures">Broschüren bestellen</a> · <a href="t3://page?uid=current#newsletter">Newsletter und Navigation</a> · <a href="t3://page?uid=current#more-changes">28 weitere Änderungen</a></p>
+      zh: <p>十组截图展示了改版前后完成常用任务的不同方式。旧版截图拍摄于 2026 年 9 月 12 日，新版截图拍摄于 9 月 13 日。打开任一截图即可切换前后视图。</p><p><a href="t3://page?uid=current#search">搜索与教学</a> · <a href="t3://page?uid=current#brochures">订购手册</a> · <a href="t3://page?uid=current#newsletter">简报与导航</a> · <a href="t3://page?uid=current#more-changes">其余 28 项改动</a></p>
+      hu: <p>Tíz képpár mutatja be, hogyan változtak a gyakori feladatok az oldal megújításával. A régi felvételek 2026. szeptember 12-én, az újak szeptember 13-án készültek. Nyissa meg az egyik képet, és váltson a nézetek között.</p><p><a href="t3://page?uid=current#search">Keresés és oktatás</a> · <a href="t3://page?uid=current#brochures">Kiadványrendelés</a> · <a href="t3://page?uid=current#newsletter">Hírlevél és navigáció</a> · <a href="t3://page?uid=current#more-changes">További 28 változás</a></p>
+  - id: compare-startseite
+    anchor: homepage
+    type: comparison
+    header:
+      en: 1. Each service gets its own homepage space
+      de: 1. Auf der Startseite hat jedes Angebot Platz
+      zh: 1. 首页为每项服务留出独立空间
+      hu: 1. Külön helyet kapnak a szolgáltatások a nyitólapon
+    items:
+      - file: safer-01-startseite-before.webp
+        title:
+          en: Home page with a narrow right column beside the news
+          de: Startseite mit schmaler rechter Spalte neben den Nachrichten
+          zh: 旧首页的新闻旁有一列狭窄的侧栏
+          hu: A régi nyitólapon keskeny oldalsáv áll a hírek mellett
+        text:
+          en: News, advice and campaigns competed for space in the main column and a narrow sidebar. You had to scan both to find the guides.
+          de: Nachrichten, Ratgeber und Aktionen teilten sich die Hauptspalte und eine schmale Seitenleiste. Wer einen Ratgeber suchte, musste beide Spalten überblicken.
+          zh: 新闻、指南和活动分散在主栏和窄侧栏里。找一份指南要同时扫视两列。
+          hu: A hírek, útmutatók és kampányok a fő hasábon és egy keskeny oldalsávon osztoztak. Egy útmutatóért mindkét oszlopot át kellett nézni.
+      - file: safer-01-startseite-after.webp
+        title:
+          en: Full-width rows for news, services, advice and brochures
+          de: Startseite mit durchgehenden Zeilen für News, Angebote, Rat und Broschüren
+          zh: 新版首页用通栏分别展示新闻、服务、咨询和宣传册
+          hu: Teljes szélességű sorok a híreknek, szolgáltatásoknak és kiadványoknak
+        text:
+          en: Scroll down from the news to the guides, help services and brochures. Each fills its own row, so you can follow one reading order.
+          de: Auf die Nachrichten folgen eigene Bereiche für Angebote, Ratgeber, Hilfe und Broschüren. Wer nach unten scrollt, sieht die Bereiche in einer klaren Reihenfolge.
+          zh: 从新闻往下滚动，服务、指南、求助渠道和宣传册依次出现。每一类内容独占一行。
+          hu: A hírek alatt külön sorban következnek az ajánlatok, az útmutatók, a segítségnyújtás és a kiadványok. Elég lefelé görgetni.
+  - id: compare-zielgruppen
+    anchor: audiences
+    type: comparison
+    header:
+      en: 2. Teachers can open lessons from the header
+      de: 2. Vom Schulmenü direkt zu den Unterrichtsbeispielen
+      zh: 2. 教师从页首直接进入教学案例
+      hu: 2. A fejlécből egyenesen a tanórai példákhoz
+    items:
+      - file: safer-02-zielgruppen-before.webp
+        title:
+          en: Four links to audience landing pages below the old header
+          de: Vier Links zu den Zielgruppen unter dem alten Seitenkopf
+          zh: 旧页首下方的四个受众入口都指向概览页
+          hu: Négy célcsoport áttekintő oldalára mutató hivatkozás a régi fejléc alatt
+        text:
+          en: The Schools link led to an overview. A teacher looking for an activity had to find the teaching section there or use the main menu.
+          de: „Schulen“ führte zuerst auf eine Übersichtsseite. Von dort oder über das Hauptmenü mussten Lehrkräfte die Unterrichtsbeispiele suchen.
+          zh: 点击“学校”先进入概览页。教师还要在该页或主菜单中寻找教学案例。
+          hu: Az iskolák hivatkozása először egy áttekintő oldalra vitt. Ott vagy a főmenüben kellett megkeresni a tanórai példákat.
+      - file: safer-02-zielgruppen-after.webp
+        title:
+          en: Open Schools menu with a link to teaching activities
+          de: Geöffnetes Schulmenü mit dem Eintrag „Unterrichtsbeispiele“
+          zh: 展开的学校菜单显示教学案例入口
+          hu: Az iskolák nyitott menüjében látszik a tanórai példák hivatkozása
+        text:
+          en: Open “Schulen” and choose “Unterrichtsbeispiele”. Parents, youth workers and young people also have menus with direct links.
+          de: Im Seitenkopf lässt sich unter „Schulen“ direkt „Unterrichtsbeispiele“ wählen. Auch Eltern, Jugendarbeit und Jugendliche haben ein eigenes Menü mit direkten Zielen.
+          zh: 展开“Schulen”，选择“Unterrichtsbeispiele”即可进入教学案例。家长、青少年工作者和青少年也各有直达相关内容的菜单。
+          hu: A „Schulen” menüből közvetlenül elérhetők az „Unterrichtsbeispiele” példái. A szülők, az ifjúságsegítők és a fiatalok is saját menüt kaptak.
+  - id: compare-header-mobil
+    anchor: mobile-header
+    type: comparison
+    header:
+      en: 3. More room for the first mobile story
+      de: 3. Mehr Platz für die erste mobile Meldung
+      zh: 3. 手机上能看到更多首条新闻
+      hu: 3. Több hely jut az első hírnek mobilon
+    items:
+      - file: safer-03-header-mobil-before.webp
+        title:
+          en: Phone screen with a search field and four stacked audience links
+          de: Mobile Ansicht mit Suchfeld und vier Zielgruppen untereinander
+          zh: 手机搜索框下方依次排列四个受众链接
+          hu: Mobilnézet keresőmezővel és négy egymás alatti célcsoporttal
+        text:
+          en: Four audience links took up four rows below the search field. Only part of the first news item fitted on the screen.
+          de: Unter dem Suchfeld belegten die vier Zielgruppen vier eigene Zeilen. Vom ersten Beitrag war nur ein Ausschnitt zu sehen.
+          zh: 四个链接各占一行，首条新闻只能露出一部分。
+          hu: A kereső alatt négy külön sorban álltak a célcsoportok. Az első hírből alig látszott valami.
+      - file: safer-03-header-mobil-after.webp
+        title:
+          en: Compact phone header with a search button and audience selector
+          de: Kompakter mobiler Kopfbereich mit Lupe und Zielgruppenauswahl
+          zh: 紧凑的手机页首带搜索按钮和受众选择框
+          hu: Kompakt mobilfejléc nagyítóval és célcsoportválasztóval
+        text:
+          en: The magnifier opens search and one selector covers all four audiences. The first news item starts just below it, with the cart still in reach.
+          de: Die Lupe öffnet die Suche. Ein Auswahlfeld bündelt die vier Zielgruppen. Direkt darunter beginnt die erste Meldung, der Warenkorb bleibt oben erreichbar.
+          zh: 点放大镜即可搜索，四类受众合并到一个选择框。下方紧接着首条新闻，购物车仍在顶部。
+          hu: A nagyító nyitja a keresőt, a négy célcsoport egy választóba került. Alatta rögtön az első hír kezdődik, a kosár felül elérhető marad.
+  - id: compare-suche
+    anchor: search
+    type: comparison
+    header:
+      en: 4. Choose a search result before opening it
+      de: 4. Schon in der Trefferliste erkennen, was passt
+      zh: 4. 打开结果之前就能判断是否相关
+      hu: 4. Már a találati listán eldönthető, mi a hasznos
+    items:
+      - file: safer-13-suche-before.webp
+        title:
+          en: Results for “cybermobbing” with short titles and a column of filter links
+          de: Suche nach „cybermobbing“ mit kurzen Titeln und Filterlinks
+          zh: 搜索“cybermobbing”后显示的简短标题和筛选链接
+          hu: A „cybermobbing” találatai rövid címekkel és szűrőhivatkozásokkal
+        text:
+          en: Several results showed little beyond a title. To see which article addressed your question, you had to open it and go back to try the next one.
+          de: Bei manchen Treffern war kaum mehr als der Titel zu sehen. Um zu prüfen, ob der Artikel die eigene Frage beantwortet, musste man ihn öffnen und wieder zurückspringen.
+          zh: 部分结果几乎只有标题。要判断文章是否有用，读者必须点开，再返回列表查看下一条。
+          hu: Egyes találatoknál alig látszott több a címnél. Az olvasónak meg kellett nyitnia a cikket, majd visszalépnie a listára.
+      - file: safer-13-suche-after.webp
+        title:
+          en: Search results with highlighted words, excerpts and checkboxes
+          de: Suchergebnisse mit hervorgehobenen Begriffen, Auszügen und Checkboxen
+          zh: 新版搜索显示高亮词、摘要和复选框
+          hu: Kiemelt keresőszavak, szövegrészletek és jelölőnégyzetek a találatoknál
+        text:
+          en: A highlighted match sits in its sentence. Check the type and date, then narrow the list by topic or audience without retyping the query.
+          de: Der Suchbegriff ist im Textauszug markiert. Art und Datum des Treffers helfen bei der Auswahl. Thema und Zielgruppe lassen sich eingrenzen, ohne die Suche neu einzugeben.
+          zh: 搜索词在摘要中突出显示。读者可以查看内容类型和日期，再按主题或受众筛选，无需重新输入关键词。
+          hu: A kiemelt szó a mondatában olvasható. A típus és a dátum segít választani, majd témára vagy célcsoportra lehet szűrni a keresés újragépelése nélkül.
+  - id: compare-unterricht
+    anchor: activities
+    type: comparison
+    header:
+      en: 5. Combine a subject and an age group
+      de: 5. Thema und Schulstufe kombinieren
+      zh: 5. 同时按主题和学段查找活动
+      hu: 5. A téma és az iskolai szint együtt szűrhető
+    items:
+      - file: safer-15-unterricht-before.webp
+        title:
+          en: Teaching activities with topics and school levels shown as small links
+          de: Unterrichtsbeispiele mit Themen und Schulstufen als kleinen Links
+          zh: 教学案例旁的主题和学段以小号链接显示
+          hu: Tanórai példák kis betűs téma- és iskolaiszint-hivatkozásokkal
+        text:
+          en: Topics and school levels looked like ordinary links. It was hard to tell which filters were in use or how many activities matched.
+          de: Themen und Schulstufen sahen wie gewöhnliche Links aus. Welche Auswahl gerade galt und wie viele Übungen dazu passten, war schwer zu erkennen.
+          zh: 主题和学段看起来像普通链接。用户很难看出已选条件和符合条件的活动数量。
+          hu: A témák és az iskolai szintek egyszerű linkeknek tűntek. Nehéz volt látni, mi van kiválasztva és hány feladat illik hozzá.
+      - file: safer-15-unterricht-after.webp
+        title:
+          en: Teaching activity filters with tick boxes and counts beside each choice
+          de: Filter für Unterrichtsbeispiele mit Checkboxen und Trefferzahlen direkt daneben
+          zh: 教学筛选项旁显示复选框和结果数
+          hu: A szűrők mellett jelölőnégyzetek és találatszámok látszanak
+        text:
+          en: Choose a topic and a school level together. The check marks show what is active, and the number beside each choice helps you adjust the search.
+          de: Lehrkräfte können ein Thema mit einer Schulstufe kombinieren. Die Häkchen zeigen die aktive Auswahl. Die Trefferzahlen daneben helfen, die Suche zu erweitern oder einzugrenzen.
+          zh: 教师可以同时选择一个主题和一个学段。勾选标记显示当前条件，旁边的数字帮助判断是否需要扩大搜索范围。
+          hu: A pedagógus egyszerre jelölheti meg a témát és az iskolai szintet. A pipák mutatják az aktív feltételeket, a darabszámok segítenek szűkíteni vagy bővíteni a keresést.
+  - id: compare-material-suche
+    anchor: brochures
+    type: comparison
+    header:
+      en: 6. Find brochures available in print
+      de: 6. Gezielt nach bestellbaren Broschüren suchen
+      zh: 6. 专门查找可订购的纸质宣传册
+      hu: 6. Nyomtatásban is rendelhető füzetek keresése
+    items:
+      - file: safer-16-material-suche-before.webp
+        title:
+          en: Brochure catalogue with category filters but no search field of its own
+          de: Broschürenliste mit Kategorien ohne eigenes Suchfeld
+          zh: 旧目录只有分类筛选，没有独立搜索框
+          hu: Kategóriákkal szűrhető kiadványlista saját keresőmező nélkül
+        text:
+          en: You could filter the catalogue by subject, audience and availability. To find a title you knew, you still had to scan the list.
+          de: Thema, Zielgruppe und Bestellbarkeit ließen sich bereits filtern. Wer einen Titel kannte, musste die Liste trotzdem durchsehen.
+          zh: 原来可以按主题、受众和是否可订购筛选。即使知道书名，仍要逐项浏览列表。
+          hu: A témát, a célcsoportot és a rendelhetőséget már lehetett szűrni. Ismert cím esetén is végig kellett nézni a listát.
+      - file: safer-16-material-suche-after.webp
+        title:
+          en: Catalogue with a keyword field and the orderable filter at the top
+          de: Materialsuche mit Eingabefeld und „Bestellbar“ als erstem Filter
+          zh: 宣传册目录上方有关键词输入框和可订购筛选项
+          hu: Kulcsszómező és felül a rendelhetőségi szűrő a katalógusban
+        text:
+          en: Type a word from the title and select “Bestellbar”. The remaining materials can be ordered in print. The count shows how far the list has narrowed.
+          de: Ein Wort aus dem Titel eingeben und „Bestellbar“ wählen. Übrig bleiben Materialien, die sich gedruckt bestellen lassen. Die Trefferzahl zeigt, wie stark die Auswahl schrumpft.
+          zh: 输入标题中的一个词，再勾选“Bestellbar”，就能找出可以订购纸质版的资料。结果数会随选择变化。
+          hu: Írjon be egy szót a címből, és jelölje be a „Bestellbar” mezőt. A nyomtatásban rendelhető anyagok maradnak, a találatszám mutatja a változást.
+  - id: compare-material-dialog
+    anchor: brochure-details
+    type: comparison
+    header:
+      en: 7. Preview a brochure and choose the quantity
+      de: 7. Broschüre prüfen und Stückzahl wählen
+      zh: 7. 先预览宣传册，再选数量
+      hu: 7. Betekintés a füzetbe és a példányszám megadása
+    items:
+      - file: safer-18-material-dialog-before.webp
+        title:
+          en: Small cover, download link and a quantity field in the order window
+          de: Kleines Cover, Download-Link und Mengenfeld im Bestellfenster
+          zh: 订购窗口里有小封面、下载链接和数量框
+          hu: Kis borító, letöltési hivatkozás és mennyiségmező a rendelési ablakban
+        text:
+          en: The small cover made similar editions hard to distinguish. To change the number of copies you had to type it into the field.
+          de: Auf dem kleinen Cover waren ähnliche Ausgaben schwer zu unterscheiden. Die Stückzahl musste man ins Feld tippen.
+          zh: 小封面不易区分相似的版本。要修改订购数量，只能手动输入。
+          hu: A kis borító alapján nehéz volt megkülönböztetni a hasonló kiadásokat. A példányszámot kézzel kellett beírni.
+      - file: safer-18-material-dialog-after.webp
+        title:
+          en: Larger cover, reading and download buttons and quantity controls
+          de: Großes Cover, Lesen und Download sowie Mengenwahl mit Plus und Minus
+          zh: 大封面、阅读和下载按钮以及加减控件
+          hu: Nagyobb borító, olvasás, letöltés és mennyiségválasztó gombok
+        text:
+          en: Open the brochure with “Lesen” before ordering. Use plus and minus to change the number of copies. The maximum is next to the controls.
+          de: Über „Lesen“ lässt sich die Broschüre vor der Bestellung öffnen. Plus und Minus ändern die Stückzahl. Die Höchstmenge steht direkt am Feld.
+          zh: 点击“Lesen”可在订购前阅读宣传册。用加减按钮调整份数，数量上限就在输入框旁。
+          hu: A „Lesen” gombbal rendelés előtt bele lehet olvasni a füzetbe. A plusz és mínusz gombbal módosítható a darabszám. Mellette látható a felső határ.
+  - id: compare-warenkorb
+    anchor: basket
+    type: comparison
+    header:
+      en: 8. Check what went into the cart
+      de: 8. Prüfen, was im Warenkorb liegt
+      zh: 8. 确认购物车里是哪份资料
+      hu: 8. Mi került a kosárba?
+    items:
+      - file: safer-20-warenkorb-before.webp
+        title:
+          en: Cart window showing a small cover, title and quantity
+          de: Warenkorbfenster mit kleinem Cover, Titel und Menge
+          zh: 旧提示框显示小封面、标题和数量
+          hu: A kosárablakban kis borító, cím és darabszám szerepel
+        text:
+          en: The confirmation gave the title and quantity. Two similar titles could still leave you unsure which brochure you had added.
+          de: Die Bestätigung nannte Titel und Menge. Bei ähnlich benannten Broschüren war damit schwer zu prüfen, welche Ausgabe man gewählt hatte.
+          zh: 确认框列出了标题和数量。两本宣传册名称相近时，很难确定加进购物车的是哪一本。
+          hu: A visszaigazolás a címet és a mennyiséget mutatta. Hasonló című füzeteknél ebből nehéz volt megmondani, melyik kiadás került a kosárba.
+      - file: safer-20-warenkorb-after.webp
+        title:
+          en: Cart confirmation with a green success message, larger cover and a summary
+          de: Grüne Bestätigung mit größerem Titelbild und Kurzbeschreibung
+          zh: 绿色成功提示下方显示更大的封面和简介
+          hu: Zöld visszajelzés, nagyobb borító és rövid leírás a kosárablakban
+        text:
+          en: The green message confirms the addition. Check the cover, description and quantity, then choose whether to browse more or open the cart.
+          de: Die grüne Meldung bestätigt das Hinzufügen. Cover, Kurztext und Menge lassen sich noch einmal prüfen. Danach geht es mit „Weiterstöbern“ oder „Zum Warenkorb“ weiter.
+          zh: 绿色提示确认添加成功。核对封面、简介和数量后，可以继续浏览或进入购物车。
+          hu: A zöld üzenet jelzi a sikeres hozzáadást. Ellenőrizhető a borító, a leírás és a darabszám, majd lehet tovább böngészni vagy megnyitni a kosarat.
+  - id: compare-newsletter
+    anchor: newsletter
+    type: comparison
+    header:
+      en: 9. Give explicit consent to the newsletter
+      de: 9. Dem Newsletter ausdrücklich zustimmen
+      zh: 9. 明确同意订阅电子简报
+      hu: 9. Külön hozzájárulás a hírlevélhez
+    items:
+      - file: safer-21-newsletter-before.webp
+        title:
+          en: Email field and consent statement without a separate checkbox
+          de: E-Mail-Feld und Einwilligungstext ohne eigene Checkbox
+          zh: 旧表单有邮箱和同意声明，没有单独的复选框
+          hu: E-mail-mező és hozzájárulási szöveg külön jelölőnégyzet nélkül
+        text:
+          en: The form explained how the email address would be used. There was no separate control to confirm consent.
+          de: Das Formular erklärte, wofür die E-Mail-Adresse verwendet wird. Eine eigene Auswahl für die Zustimmung fehlte.
+          zh: 表单说明了邮箱地址的用途，但没有供订阅者主动确认的选项。
+          hu: Az űrlap leírta, mire használják az e-mail-címet. A hozzájárulást külön nem lehetett megerősíteni.
+      - file: safer-21-newsletter-after.webp
+        title:
+          en: Email and a required consent checkbox, empty by default
+          de: E-Mail-Feld mit zunächst leerer Pflicht-Checkbox für die Zustimmung
+          zh: 邮箱字段下方新增默认未选中的必填同意框
+          hu: Az e-mail-cím alatt kötelező, alapból üres jelölőnégyzet látszik
+        text:
+          en: Subscribers must actively check the box. They can still read how the newsletter is sent, how their data is used and how to unsubscribe.
+          de: Wer sich anmeldet, muss das Häkchen selbst setzen. Die Hinweise zu Versand, Datenverarbeitung und Widerruf bleiben neben dem Formular lesbar.
+          zh: 订阅者必须主动勾选同意。有关发送方式、数据用途和退订的说明仍可直接阅读。
+          hu: Feliratkozáskor a négyzetet a felhasználó jelöli be. A küldés, az adatkezelés és a leiratkozás feltételei továbbra is olvashatók.
+  - id: compare-abschnittsnavigation
+    anchor: sections
+    type: comparison
+    header:
+      en: 10. Keep your place while scrolling
+      de: 10. Beim Scrollen den aktuellen Abschnitt erkennen
+      zh: 10. 滚动时也能看出正在阅读的章节
+      hu: 10. Görgetés közben is látszik az aktuális szakasz
+    items:
+      - file: safer-24-abschnittsnavigation-before.webp
+        title:
+          en: Section links at the top of a long page with a subtle active marker
+          de: Sprunglinks mit unauffälliger Markierung über einem langen Text
+          zh: 长文上方的章节链接只有不明显的当前位置标记
+          hu: Ugróhivatkozások visszafogott jelöléssel egy hosszú szöveg fölött
+        text:
+          en: Jump links took you to a section, but as you scrolled the current section was easy to miss.
+          de: Über die Links ließ sich ein Abschnitt anspringen. Beim Weiterlesen war kaum zu erkennen, in welchem Abschnitt man gerade war.
+          zh: 点击链接可以跳到指定章节，继续往下滚动时却难以辨认当前所在位置。
+          hu: A hivatkozásokkal el lehetett jutni egy fejezethez. Görgetés közben nehéz volt észrevenni, éppen melyiknél járunk.
+      - file: safer-24-abschnittsnavigation-after.webp
+        title:
+          en: Pinned section bar with a highlighted tab and orange lower edge
+          de: Fixierte Leiste mit hervorgehobenem Abschnitt und orangefarbener Unterkante
+          zh: 固定在顶部的章节栏突出显示当前项，底部有橙色线条
+          hu: Rögzített szakaszsáv kiemelt füllel és narancssárga alsó vonallal
+        text:
+          en: The bar stays at the top of the screen and highlights the section you are reading. You can move directly to the next topic without returning to the top.
+          de: Die Leiste bleibt am oberen Bildschirmrand und markiert den aktuellen Abschnitt. Wer das Thema wechseln möchte, kann direkt weiterspringen.
+          zh: 章节栏停留在屏幕顶部并标出正在阅读的部分。切换主题时无需滚回页首。
+          hu: A sáv a képernyő tetején marad és kiemeli az olvasott részt. A következő témához közvetlenül tovább lehet ugrani.
+  - id: details-start
+    anchor: more-changes
+    type: text
+    header:
+      en: 11–18 · More changes on the homepage
+      de: 11–18 · Weitere Änderungen auf der Startseite
+      zh: 11–18 · 首页的其他调整
+      hu: 11–18 · A nyitólap további változásai
+    html:
+      en: |-
+        <p><strong>11. Main menu.</strong> Taller rows give each link a larger target. The menu title and close button share a dark strip above the list.</p>
+        <p><strong>12. News cards.</strong> The date sits above the headline, the news label on the picture. The reading links line up across each row.</p>
+        <p><strong>13. Campaigns.</strong> A Safer Internet Day card next to workshops and FAQs gives visitors a direct route to the event.</p>
+        <p><strong>14. Social media guides.</strong> An orange band groups the platform logos. Pick the service you use to go straight to its guide.</p>
+        <p><strong>15. Advice and help.</strong> Three support services share one section. A short introduction explains where to turn before you follow a partner link.</p>
+        <p><strong>16. Newsletter preview.</strong> Before signing up, readers can see what arrives, how often it comes and how to unsubscribe.</p>
+        <p><strong>17. Brochure carousel.</strong> Larger covers make titles easier to recognise. Arrows and position dots let readers browse or jump to the full catalogue.</p>
+        <p><strong>18. Footer.</strong> Topic, service and legal links are grouped separately. Partner logos share a baseline and the EU funding notice remains visible on phones.</p>
+      de: |-
+        <p><strong>11. Hauptmenü.</strong> Höhere Zeilen vergrößern die Fläche zum Antippen. „Menü“ und „Schließen“ stehen gemeinsam im dunklen Kopf der Liste.</p>
+        <p><strong>12. News-Karten.</strong> Das Datum steht über der Überschrift, die Kennzeichnung „News“ auf dem Bild. Die Weiterlesen-Buttons schließen in jeder Reihe bündig ab.</p>
+        <p><strong>13. Aktionen.</strong> Neben Workshops und häufigen Fragen führt eine eigene Karte zum Safer Internet Day. Schon auf der Startseite erklärt ein Kurztext, worum es geht.</p>
+        <p><strong>14. Social-Media-Ratgeber.</strong> Ein orangefarbenes Band bündelt die Plattformlogos. Wer einen Dienst erkennt, gelangt über das Logo direkt zur passenden Anleitung.</p>
+        <p><strong>15. Rat &amp; Hilfe.</strong> Drei Anlaufstellen stehen in einem gemeinsamen Bereich. Ein kurzer Einstieg hilft bei der Wahl, bevor man zur jeweiligen Partnerseite wechselt.</p>
+        <p><strong>16. Newsletter-Vorschau.</strong> Schon vor der Anmeldung ist sichtbar, welche Themen der Newsletter bringt, wie häufig er erscheint und wie er sich abbestellen lässt.</p>
+        <p><strong>17. Broschüren auf der Startseite.</strong> Größere Titelbilder machen Ausgaben erkennbar. Pfeile und Punkte zeigen die Position beim Blättern. Ein Link öffnet das gesamte Angebot.</p>
+        <p><strong>18. Fußzeile.</strong> Themen, Services und Rechtliches bilden eigene Linkgruppen. Partnerlogos stehen auf einer Linie. Der EU-Förderhinweis bleibt auch mobil sichtbar.</p>
+      zh: |-
+        <p><strong>11. 主菜单。</strong> 加高每行让链接更容易点中。菜单标题和关闭按钮并排放在列表上方的深色区域。</p>
+        <p><strong>12. 新闻卡片。</strong> 日期移到标题上方，“News”标签放在图上。同一排的继续阅读按钮保持对齐。</p>
+        <p><strong>13. 活动入口。</strong> 工作坊与常见问题旁新增网络安全日卡片。读者可以在首页先看简介，再进入活动页。</p>
+        <p><strong>14. 社交媒体指南。</strong> 各平台标志集中在橙色横栏中。点击熟悉的标志即可打开对应指南。</p>
+        <p><strong>15. 咨询与求助。</strong> 三个求助渠道集中在同一区域。用户可先读简短说明，再前往合适的合作机构。</p>
+        <p><strong>16. 简报预告。</strong> 读者在订阅前就能了解内容、发送频率和退订方式。</p>
+        <p><strong>17. 首页宣传册。</strong> 大封面便于辨认不同版本。箭头和圆点标明浏览位置，链接可打开完整目录。</p>
+        <p><strong>18. 页脚。</strong> 主题、服务和法律信息各自成组。合作伙伴标志对齐，欧盟资助说明在手机上也能看到。</p>
+      hu: |-
+        <p><strong>11. Főmenü.</strong> A magasabb sorokban könnyebb eltalálni a hivatkozásokat. A menü címe és a bezárógomb közös sötét sávba került.</p>
+        <p><strong>12. Hírkártyák.</strong> A dátum a cím fölé, a „News” jelzés a képre került. Az olvasást folytató gombok egy vonalban állnak.</p>
+        <p><strong>13. Kampányok.</strong> A műhelyek és a gyakori kérdések mellett külön kártyáról érhető el a Safer Internet Day. A rövid leírás már a nyitólapon bemutatja az eseményt.</p>
+        <p><strong>14. Közösségi útmutatók.</strong> Narancssárga sáv fogja össze a platformok emblémáit. Az ismert ikonról közvetlenül elérhető a hozzá tartozó útmutató.</p>
+        <p><strong>15. Tanács és segítség.</strong> Három segítő szolgáltatás közös helyet kapott. Egy rövid bevezető segít eldönteni, melyik partner oldalát érdemes felkeresni.</p>
+        <p><strong>16. Hírlevél-előzetes.</strong> Az olvasó már feliratkozás előtt látja a témákat, a küldés gyakoriságát és a leiratkozás módját.</p>
+        <p><strong>17. Kiadványajánló.</strong> A nagyobb borítókról felismerhetők az egyes füzetek. A nyilak és a pontok mutatják, hol tartunk. Külön link nyitja meg a teljes kínálatot.</p>
+        <p><strong>18. Lábléc.</strong> Külön csoportba kerültek a témák, a szolgáltatások és a jogi tudnivalók. A partnerlogók egy vonalban állnak, az uniós támogatás jelzése mobilon is látható.</p>
+  - id: details-materials
+    anchor: resources
+    type: text
+    header:
+      en: 19–21 · Search results and materials
+      de: 19–21 · Trefferlisten und Materialien
+      zh: 19–21 · 搜索结果与资料
+      hu: 19–21 · Találatok és tananyagok
+    html:
+      en: |-
+        <p><strong>19. Result layout.</strong> Switch between a list and a grid or show 10, 20, 50 or 100 results per page. The search term and selected filters stay in place.</p>
+        <p><strong>20. Material entries.</strong> Each row shows the full cover, category, description and date in the same order. Only available actions appear beside the entry.</p>
+        <p><strong>21. Mobile material details.</strong> The cover and buttons adapt to the screen width. Even on a phone the quantity and order action stay with the description.</p>
+      de: |-
+        <p><strong>19. Trefferansicht.</strong> Die Suche bietet Liste oder Kacheln und 10, 20, 50 oder 100 Ergebnisse pro Seite. Suchbegriff und Filter bleiben beim Wechsel erhalten.</p>
+        <p><strong>20. Materialeinträge.</strong> Cover, Kategorie, Beschreibung und Datum stehen bei jedem Treffer in derselben Reihenfolge. Daneben erscheinen die für dieses Material verfügbaren Aktionen.</p>
+        <p><strong>21. Materialdetails am Handy.</strong> Cover und Buttons passen sich der Bildschirmbreite an. Auch auf schmalen Geräten bleiben Stückzahl und Bestellaktion bei der Beschreibung.</p>
+      zh: |-
+        <p><strong>19. 结果布局。</strong> 可在列表和网格间切换，每页可显示 10、20、50 或 100 条结果。切换时保留搜索词和筛选条件。</p>
+        <p><strong>20. 资料条目。</strong> 每项资料按相同顺序展示完整封面、类别、简介和日期，旁边列出可用操作。</p>
+        <p><strong>21. 手机资料详情。</strong> 封面和按钮适应屏幕宽度。窄屏上也能在说明旁查看份数并下单。</p>
+      hu: |-
+        <p><strong>19. Találati nézet.</strong> Lista vagy rács választható, oldalanként 10, 20, 50 vagy 100 találattal. A keresőszó és a szűrők váltáskor megmaradnak.</p>
+        <p><strong>20. Kiadványok adatlapjai.</strong> A teljes borító, kategória, leírás és dátum minden találatnál azonos sorrendben jelenik meg. Mellettük az elérhető műveletek láthatók.</p>
+        <p><strong>21. Mobilos adatlap.</strong> A borító és a gombok a képernyő szélességéhez igazodnak. A példányszám és a rendelés keskeny kijelzőn is a leírás mellett érhető el.</p>
+  - id: details-orientation
+    anchor: navigation
+    type: text
+    header:
+      en: 22–25 · Privacy and navigation
+      de: 22–25 · Datenschutz und Orientierung
+      zh: 22–25 · 隐私和导航
+      hu: 22–25 · Adatvédelem és tájékozódás
+    html:
+      en: |-
+        <p><strong>22. Statistics settings.</strong> The analytics choice sits inside the privacy page and grows with the explanatory text so the whole control remains readable on a phone.</p>
+        <p><strong>23. Page location.</strong> A breadcrumb above the title shows where you are. Where enabled, “In diesem Bereich” links to neighbouring pages at the same level.</p>
+        <p><strong>24. Mobile section links.</strong> A horizontal strip replaces multiple rows of headings. Arrows reveal more sections beyond the edge of the screen.</p>
+        <p><strong>25. Glossary.</strong> An underline and heavier type identify the selected letter. On small screens arrows reveal the remaining letters.</p>
+      de: |-
+        <p><strong>22. Statistik-Auswahl.</strong> Die Einstellung zur Reichweitenmessung ist in die Datenschutzseite eingebettet. Der Bereich wächst mit dem Erklärungstext und bleibt am Handy vollständig lesbar.</p>
+        <p><strong>23. Breadcrumb.</strong> Über der Überschrift zeigt die Breadcrumb-Navigation die aktuelle Position. Wo die Redaktion „In diesem Bereich“ aktiviert, geht es direkt zu benachbarten Seiten derselben Ebene.</p>
+        <p><strong>24. Abschnitte am Handy.</strong> Eine horizontale Leiste ersetzt mehrere Zeilen mit Sprungzielen. Pfeile weisen auf weitere Abschnitte außerhalb des sichtbaren Bereichs hin.</p>
+        <p><strong>25. Glossar.</strong> Eine orange Linie und kräftigere Schrift markieren den gewählten Buchstaben. Am Handy führen Pfeile zu den weiteren Buchstaben.</p>
+      zh: |-
+        <p><strong>22. 统计设置。</strong> 访问统计选项嵌入隐私页面。区域高度随说明文字变化，在手机上也能完整阅读。</p>
+        <p><strong>23. 当前位置。</strong> 标题上方的面包屑显示所在位置。启用“In diesem Bereich”后，可以直接进入同级页面。</p>
+        <p><strong>24. 手机章节栏。</strong> 横向导航条取代多行跳转链接。箭头提示屏幕外还有更多章节。</p>
+        <p><strong>25. 术语表。</strong> 橙色下划线和粗体标明当前字母。小屏幕上可以通过箭头查看其余字母。</p>
+      hu: |-
+        <p><strong>22. Statisztikai beállítások.</strong> A látogatottságmérés beállítása az adatvédelmi oldalon kapott helyet. A mező együtt nő a magyarázattal, így mobilon is végigolvasható.</p>
+        <p><strong>23. Oldal helye.</strong> A cím fölötti útvonal mutatja az aktuális helyet. Ahol a szerkesztő bekapcsolja az „In diesem Bereich” menüt, onnan az azonos szintű oldalakra lehet lépni.</p>
+        <p><strong>24. Mobilos szakaszmenü.</strong> A több sorba tördelt ugrópontok helyett vízszintes sáv látszik. A nyilak jelzik a képernyőn kívüli szakaszokat.</p>
+        <p><strong>25. Szószedet.</strong> A kijelölt betűt narancssárga vonal és vastagabb betű jelöli. Mobilon nyilakkal érhetők el a többi betűk.</p>
+  - id: details-reading
+    anchor: reading
+    type: text
+    header:
+      en: 26–33 · Reading and ordering
+      de: 26–33 · Lesen und Bestellen
+      zh: 26–33 · 阅读与订购
+      hu: 26–33 · Olvasás és rendelés
+    html:
+      en: |-
+        <p><strong>26. Older articles.</strong> A box with a clock appears near the publication date on older news items. Readers can judge whether advice may be out of date before acting on it.</p>
+        <p><strong>27. Lists.</strong> Text lists and link lists use the same markers, indentation and spacing. A link that wraps to another line stays aligned with its first line.</p>
+        <p><strong>28. Tips.</strong> Orange icons on pale circles mark tips and related information. The explanation and any links sit beside the icon.</p>
+        <p><strong>29. Text and images.</strong> Consistent alignment and margins keep the picture with the paragraph it explains, even when the heading runs to two lines.</p>
+        <p><strong>30. Related pages.</strong> Editors decide whether the page needs a link bar to adjacent pages. New pages start with the bar switched off, keeping short articles free of an extra menu.</p>
+        <p><strong>31. PDF previews.</strong> A portrait cover fits inside the preview area in full. Readers can see the title at the top and the edition details at the bottom.</p>
+        <p><strong>32. Order confirmation email.</strong> The order details are laid out so the recipient can match each publication to the number of copies ordered.</p>
+        <p><strong>33. After the order.</strong> The confirmation page separates the next action from the receipt text. Readers see what they can do once the order has been sent.</p>
+      de: |-
+        <p><strong>26. Ältere Meldungen.</strong> Bei älteren News steht nahe dem Datum ein eigener „Hinweis zur Aktualität“ mit Uhrsymbol. So lässt sich vorab einschätzen, ob ein Rat noch gilt.</p>
+        <p><strong>27. Listen.</strong> Textlisten und Linklisten verwenden dieselben Aufzählungszeichen, Einzüge und Abstände. Bei langen Links beginnt die zweite Zeile bündig unter dem Text.</p>
+        <p><strong>28. Tipps.</strong> Orange Symbole auf hellen Kreisen kennzeichnen Tipps und ergänzende Hinweise. Erklärung und weiterführende Links stehen daneben.</p>
+        <p><strong>29. Text und Bild.</strong> Einheitliche Kanten und Abstände halten Bild und zugehörigen Text zusammen. Auch zweizeilige Überschriften haben ihren Platz.</p>
+        <p><strong>30. Verwandte Seiten.</strong> Die Redaktion kann die Leiste „In diesem Bereich“ je nach Seite einschalten. Standardmäßig bleibt sie aus, damit kurze Beiträge ohne zusätzliches Menü auskommen.</p>
+        <p><strong>31. PDF-Vorschau.</strong> Die erste Seite eines PDFs passt vollständig in den Vorschaurahmen. So bleiben bei Hochformaten der Titel oben und die Angaben am unteren Rand sichtbar.</p>
+        <p><strong>32. Bestellbestätigung per E-Mail.</strong> Die Bestätigung ordnet die Angaben zur Bestellung so an, dass sich jede Broschüre der bestellten Stückzahl zuordnen lässt.</p>
+        <p><strong>33. Nach der Bestellung.</strong> Auf der Bestätigungsseite hebt sich der nächste Schritt vom Bestätigungstext ab. Wer die Bestellung abgeschickt hat, sieht direkt, wie es weitergeht.</p>
+      zh: |-
+        <p><strong>26. 较早的文章。</strong> 旧新闻日期附近新增带时钟图标的时效提示，读者可以在采纳建议前判断内容是否仍然适用。</p>
+        <p><strong>27. 列表。</strong> 文字列表和链接列表统一了项目符号、缩进和间距。长链接换行后与首行文字对齐。</p>
+        <p><strong>28. 提示。</strong> 浅色圆底上的橙色图标标出建议和补充信息。说明和相关链接紧挨图标。</p>
+        <p><strong>29. 图文排版。</strong> 统一对齐方式和间距，让图片与对应段落保持在一起。两行标题也有足够空间。</p>
+        <p><strong>30. 相关页面。</strong> 编辑可按页开启同级页面导航。默认关闭，避免给简短文章增加额外菜单。</p>
+        <p><strong>31. PDF 预览。</strong> 预览框完整展示 PDF 首页。纵向封面顶部的标题和底部的版本信息都不会被裁掉。</p>
+        <p><strong>32. 订单确认邮件。</strong> 邮件重新排列了订单明细，收件人能逐项核对每本宣传册和对应份数。</p>
+        <p><strong>33. 提交订单后。</strong> 确认页把下一步操作与回执文字分开，读者提交订单后即可看清接下来能做什么。</p>
+      hu: |-
+        <p><strong>26. Régebbi cikkek.</strong> A dátum mellett órával jelölt figyelmeztetés mutatja, ha egy hír régi. Az olvasó mérlegelheti, hogy a tanács még időszerű-e.</p>
+        <p><strong>27. Listák.</strong> A szöveges és a hivatkozásokat tartalmazó listák azonos jeleket, behúzást és térközt használnak. A hosszú linkek folytatása a szöveghez igazodik.</p>
+        <p><strong>28. Tippek.</strong> A kiegészítő információkat és tippeket világos körön narancssárga ikon jelzi. Mellette áll a magyarázat és a kapcsolódó hivatkozás.</p>
+        <p><strong>29. Kép és szöveg.</strong> Az egységes igazítás és térköz összetartja a képet és a hozzá tartozó bekezdést. A kétsoros címeknek is marad hely.</p>
+        <p><strong>30. Kapcsolódó oldalak.</strong> A szerkesztő oldalanként dönt az „In diesem Bereich” sávról. Alapból ki van kapcsolva, így rövid cikkek elé nem kerül újabb menü.</p>
+        <p><strong>31. PDF-előnézet.</strong> A PDF teljes első oldala belefér az előnézetbe. Álló borítóknál is látszik a cím és az alsó szélen szereplő kiadási adat.</p>
+        <p><strong>32. Visszaigazoló e-mail.</strong> A rendelési adatok új elrendezésében könnyű összepárosítani az egyes füzeteket és a rendelt példányszámokat.</p>
+        <p><strong>33. A rendelés után.</strong> A visszaigazoló oldalon a következő lépés elkülönül a visszajelzéstől. A megrendelő rögtön látja, hogyan folytathatja.</p>
+  - id: details-editing
+    anchor: editing
+    type: text
+    header:
+      en: 34–38 · Working in the TYPO3 backend
+      de: 34–38 · Arbeiten im TYPO3-Backend
+      zh: 34–38 · TYPO3 后台编辑
+      hu: 34–38 · Szerkesztés a TYPO3-ban
+    html:
+      en: |-
+        <p><strong>34. Card labels.</strong> Editors can give an individual teaser or an item in a grid its own short label on the picture. The label can change without replacing the image.</p>
+        <p><strong>35. Internal search.</strong> Editors can assign up to five priority terms to an entry. When prioritisation is enabled, those terms affect the order of the site’s own results.</p>
+        <p><strong>36. Record search.</strong> The search field in the Records module stays visible when editors return. They can look up the next entry without reopening the search panel.</p>
+        <p><strong>37. Redirect review.</strong> A locally tested module flags duplicate rules and chains of redirects. Changes start disabled. The project record documents a local test only, with no production release confirmed.</p>
+        <p><strong>38. AI image label.</strong> An editor marks an image in its file metadata. The website then displays a round “AI” badge on that image, including when it is used again elsewhere.</p>
+      de: |-
+        <p><strong>34. Kartenlabels.</strong> Bei Einzelkarten und im Kartenraster gibt es das Feld „Label auf dem Bild“. Die Redaktion kann den kurzen Hinweis ändern, ohne das Bild zu ersetzen.</p>
+        <p><strong>35. Interne Suche.</strong> Pro Eintrag kann die Redaktion bis zu fünf Suchbegriffe priorisieren. Ist die Funktion aktiviert, beeinflussen diese Begriffe die Reihenfolge der Treffer auf der eigenen Website.</p>
+        <p><strong>36. Suche in den Datensätzen.</strong> Im Modul „Inhalt → Datensätze“ bleibt das Suchfeld bei jedem Aufruf sichtbar. Die nächste Suche kann ohne erneutes Einblenden beginnen.</p>
+        <p><strong>37. Weiterleitungen prüfen.</strong> Ein lokal erprobtes Modul zeigt doppelte Regeln und Weiterleitungsketten. Änderungen sind zunächst gesperrt. Der Projektstand belegt den lokalen Test, eine Freischaltung auf der Live-Seite ist nicht bestätigt.</p>
+        <p><strong>38. KI-Kennzeichnung.</strong> Die Redaktion markiert ein Bild in den Dateimetadaten. Auf der Website erscheint daran ein rundes „AI“-Badge, auch wenn dieselbe Datei an mehreren Stellen verwendet wird.</p>
+      zh: |-
+        <p><strong>34. 卡片标签。</strong> 单张预告卡片和卡片网格里的每一项都可单独设置图上标签。编辑更新标签时无需替换图片。</p>
+        <p><strong>35. 站内搜索。</strong> 编辑可为每条记录指定最多五个优先关键词。启用优先排序后，这些词会影响站内结果的顺序。</p>
+        <p><strong>36. 记录搜索。</strong> 每次回到记录模块时，搜索框都保持可见。编辑可以直接查找下一条记录。</p>
+        <p><strong>37. 重定向检查。</strong> 本地测试的模块能找出重复规则和重定向链。修改功能默认关闭。项目记录仅证实本地测试，尚未确认已在正式站点启用。</p>
+        <p><strong>38. AI 图片标记。</strong> 编辑在文件元数据中标记图片。网站会在该图上显示圆形“AI”徽标，重复使用同一文件时也会显示。</p>
+      hu: |-
+        <p><strong>34. Kártyafeliratok.</strong> Az önálló ajánlók és a rácsban lévő kártyák képén is megadható rövid felirat. A szerkesztő képcsere nélkül módosíthatja.</p>
+        <p><strong>35. Belső keresés.</strong> A szerkesztő bejegyzésenként legfeljebb öt kiemelt keresőkifejezést adhat meg. A funkció bekapcsolásakor ezek befolyásolják a saját oldal találati sorrendjét.</p>
+        <p><strong>36. Rekordkeresés.</strong> A Rekordok modul keresőmezője minden megnyitáskor látható. A következő kereséshez nem kell újra előhívni.</p>
+        <p><strong>37. Átirányítások ellenőrzése.</strong> A helyben kipróbált modul megmutatja a duplikált szabályokat és az átirányítási láncokat. A módosítás alapból tiltott. A projekt dokumentációja a helyi tesztet igazolja, az éles bevezetést még nem.</p>
+        <p><strong>38. MI-vel készített képek jelölése.</strong> A szerkesztő a fájl metaadataiban jelöli meg a képet. A webhely kerek „AI” jelzést tesz rá mindenhol, ahol ugyanazt a fájlt használják.</p>
+  - id: migration
+    type: text
+    header:
+      en: 'What changed underneath'
+      de: 'Was sich unter der Oberfläche änderte'
+      zh: 底层有哪些变化
+      hu: 'Mi változott a felszín alatt?'
+    html:
+      en: '<p>The route went through 13.4. Site Sets replaced sys_template, Content Blocks took over from Mask, and the unused Webpack build went away. Inline SVG replaced the icon font, processed images use AVIF with WebP fallback, and scripts load where needed. Solr and Powermail were checked in the upgraded environment.</p>'
+      de: '<p>Der Weg führte über 13.4. Site Sets ersetzten sys_template, Content Blocks übernahmen von Mask und der ungenutzte Webpack-Build entfiel. Inline-SVG ersetzte den Icon-Font, aufbereitete Bilder nutzen AVIF mit WebP als Fallback und Skripte laden erst bei Bedarf. Solr und Powermail wurden in der aktualisierten Umgebung geprüft.</p>'
+      zh: '<p>升级经由 13.4。Site Sets 取代 sys_template，Content Blocks 接替 Mask，移除了闲置的 Webpack 构建。内联 SVG 取代图标字体，处理后的图片优先用 AVIF、回退到 WebP，脚本按需加载。Solr 和 Powermail 在升级后的环境中验证。</p>'
+      hu: '<p>A frissítés a 13.4-en át vezetett. A Site Sets váltotta a sys_template-et, a Content Blocks a Maskot, a használaton kívüli Webpack-build kikerült. Az ikonbetűt inline SVG váltotta, a feldolgozott képek AVIF-et használnak WebP-tartalékkal, a szkriptek igény szerint töltődnek be. A Solrt és a Powermailt a frissített környezetben ellenőriztük.</p>'
+  - id: upgrade-skill
+    type: text
+    header:
+      en: 'From loop to checkpoints'
+      de: 'Von der Schleife zu Prüfpunkten'
+      zh: 从循环到分阶段检查
+      hu: 'A ciklustól az ellenőrzési pontokig'
+    html:
+      en: '<p>The old skill repeated the entire plan, build, check and repair loop after any mismatch. The current workflow inventories the site, records a baseline across two matching runs and upgrades in stages. Specialist tasks run in parallel with locks before a final comparison and human approval. A mismatch goes back to its cause and only affected pages are rechecked. Retries and patch size are capped.</p>'
+      de: '<p>Früher wiederholte der Skill bei jeder Abweichung die gesamte Schleife aus Planen, Umsetzen, Prüfen und Korrigieren. Heute folgen Bestandsaufnahme, zwei übereinstimmende Baseline-Messungen und ein gestuftes Upgrade. Danach laufen Spezialaufgaben parallel mit Locks, gefolgt von Abgleich und menschlicher Freigabe. Bei Abweichungen wird die Ursache behoben und nur der betroffene Bereich neu geprüft. Wiederholungen und Reparaturumfang sind begrenzt.</p>'
+      zh: '<p>旧技能遇到任何偏差都会重跑规划、实施、验证、修正的整个循环。新流程先盘点，两次测量一致后确立基线，再分段升级、加锁并行处理专项任务、复核差异并由人工批准。出现偏差时定位原因，只复检受影响页面。重试次数和修复范围均有限制。</p>'
+      hu: '<p>A régi skill eltéréskor újrakezdte a teljes tervezés, megvalósítás, ellenőrzés és javítás ciklust. Ma a leltárt két egyező kiinduló mérés, lépcsőzetes frissítés, zárolással védett párhuzamos szakfeladatok, összevetés és emberi jóváhagyás követi. Eltéréskor az okot javítjuk, és az érintett oldalakat mérjük újra. Az ismétlések és javítások mérete korlátozott.</p>'
+  - id: sources
+    type: sources
+    items:
+      - title: Saferinternet.at
+        url: 'https://www.saferinternet.at/'
+        read: '2026-12-18'
+      - title: 'Saferinternet.at · TYPO3 v14 Update'
+        url: 'https://www.webconsulting.at/blog/saferinternet-typo3-14-update-evolution'
+        read: '2026-12-18'

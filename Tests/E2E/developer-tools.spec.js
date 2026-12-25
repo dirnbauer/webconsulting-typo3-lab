@@ -4,13 +4,18 @@ import { expect, test } from "@playwright/test";
 // The Developer tools section of the Desiderio site
 // (sitepackage:seed-developer-tools, translated with sitepackage:content:translate).
 const PAGES = [
-  "/developer-tools/",
-  "/developer-tools/openidea-t3-idea/",
-  "/developer-tools/t3-code/",
-  "/developer-tools/local-models/",
-  "/developer-tools/local-models/inkling-small/",
-  "/developer-tools/local-models/qwen-4-35b/",
-  "/developer-tools/local-models/hardware/",
+  "/dev-tools/",
+  "/dev-tools/openidea-t3-idea/",
+  "/dev-tools/t3-code/",
+  "/dev-tools/software-factories/",
+  "/dev-tools/software-factories/devin/",
+  "/dev-tools/local-models/",
+  "/dev-tools/local-models/inkling-small/",
+  "/dev-tools/local-models/qwen-4-35b/",
+  "/dev-tools/local-models/deepseek-v4-1-flash-1214/",
+  "/dev-tools/local-models/mistral-5-flash/",
+  "/dev-tools/local-models/mistral-5-nano/",
+  "/dev-tools/local-models/hardware/",
 ];
 const LANGUAGES = ["", "/de", "/zh", "/hu"];
 
@@ -41,10 +46,40 @@ for (const prefix of LANGUAGES) {
 
       await expect(page.locator("h1")).toHaveCount(1);
       // The section's entry in the main menu (in the bar, in "More" or in the burger panel).
-      await expect(page.locator(`[data-d-primary-nav] a[href="${prefix}/developer-tools/"]`)).toHaveCount(1);
+      await expect(page.locator(`[data-d-primary-nav] a[href="${prefix}/dev-tools/"]`)).toHaveCount(1);
       await expect(page.locator("main")).toContainText(/Sources|Quellen|来源|Források/);
 
       await page.waitForLoadState("load");
+      if (path.startsWith("/dev-tools/local-models/") && !path.endsWith("/hardware/")) {
+        if (path !== "/dev-tools/local-models/") {
+          const main = page.locator("main");
+          await expect(main.locator(".stats__grid").first().locator(".stats__item")).toHaveCount(3);
+          const video = main.locator("video.feature-video__native");
+          await expect(video).toHaveCount(1);
+          await expect(video).toHaveAttribute("poster", /\S+/);
+          await expect(video.locator('source[type="video/mp4"]')).toHaveAttribute("src", /\.mp4$/);
+          for (const language of ["en", "de", "zh", "hu"]) {
+            await expect(video.locator(`track[srclang="${language}"]`)).toHaveCount(1);
+          }
+          const contentOrder = await main.locator(".hero-saas, video.feature-video__native, .lab-comparison").evaluateAll(
+            (elements) => elements.map((element) => ["hero-saas", "feature-video__native", "lab-comparison"]
+              .find((className) => element.classList.contains(className))),
+          );
+          expect(contentOrder).toEqual(["hero-saas", "feature-video__native", "lab-comparison"]);
+        }
+        const comparison = page.locator(".lab-comparison");
+        await expect(comparison.locator("figure")).toHaveCount(2);
+        await expect(comparison.getByRole("combobox")).toBeVisible();
+        await expect(comparison.locator(".lab-ranking li.is-active").first()).toBeVisible();
+        await expect(comparison.locator(".lab-dot.is-active").first()).toBeVisible();
+        await expect(comparison.locator(".lab-scatter polyline")).toHaveAttribute("points", /\d+,\d+/);
+        if (path.includes("mistral-5-")) {
+          const model = path.includes("flash") ? "Mistral 5 Flash" : "Mistral 5 Nano";
+          await expect(comparison.locator(".lab-ranking li.is-active")).toContainText(model);
+          await expect(comparison.locator(".lab-dot.is-active")).toContainText(model);
+          await expect(page.locator('main a[href="#intelligence"]')).toHaveCount(1);
+        }
+      }
       const accessibility = await new AxeBuilder({ page })
         .withTags(["wcag2a", "wcag2aa", "wcag21aa", "wcag22aa"])
         .analyze();
@@ -70,7 +105,7 @@ for (const prefix of LANGUAGES) {
 
   test(`${prefix || "/en"}: at 1280 px the header keeps one row and shows Developer tools in the bar`, async ({ page }) => {
     await page.setViewportSize({ width: 1280, height: 900 });
-    const response = await page.goto(`${prefix}/developer-tools/`, { waitUntil: "load" });
+    const response = await page.goto(`${prefix}/dev-tools/`, { waitUntil: "load" });
     test.skip(response?.status() === 404, "The Developer tools section has not been seeded.");
     await page.evaluate(() => document.fonts.ready);
     const header = await page.evaluate((href) => {
@@ -82,8 +117,43 @@ for (const prefix of LANGUAGES) {
         inBar: link !== null && link.closest("[data-d-nav-more-list]") === null,
         rows: new Set(barItems.map((item) => Math.round(item.getBoundingClientRect().top))).size,
       };
-    }, `${prefix}/developer-tools/`);
+    }, `${prefix}/dev-tools/`);
     expect(header.inBar).toBe(true);
     expect(header.rows).toBe(1);
   });
 }
+
+test("choosing a model changes the highlight in both figures", async ({ page }) => {
+  const response = await page.goto("/de/dev-tools/local-models/mistral-5-flash/");
+  test.skip(response?.status() === 404, "The model guides have not been seeded.");
+  const chart = page.locator(".lab-comparison");
+  const picker = chart.getByRole("combobox", { name: "Modell hervorheben" });
+  const nano = picker.locator("option").filter({ hasText: "Mistral 5 Nano" });
+  await picker.selectOption(await nano.getAttribute("value"));
+  await expect(chart.locator(".lab-ranking li.is-active")).toContainText("Mistral 5 Nano");
+  await expect(chart.locator(".lab-dot.is-active")).toContainText("Mistral 5 Nano");
+  await expect(chart.locator(".lab-dot.is-active span")).toBeVisible();
+});
+
+test("the T3 Code guide stays legible when scrolling stops mid-reveal", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "no-preference" });
+  const response = await page.goto("/dev-tools/t3-code/");
+  test.skip(response?.status() === 404, "The Developer tools section has not been seeded.");
+  const section = page.locator(".textmedia--media-left > .desiderio-container").first();
+  await expect(section).toBeAttached();
+  const opacity = await section.evaluate(async (container) => {
+    await document.fonts.ready;
+    // The animation runs for the first 28% of entry. The heading can be
+    // below the illustration on mobile, so measure their shared container.
+    const entry = Math.min(innerHeight, container.offsetHeight);
+    window.scrollBy({ top: container.getBoundingClientRect().top - innerHeight + entry * 0.14, behavior: "instant" });
+    await new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+    return getComputedStyle(container).opacity;
+  });
+  await expect(section).toBeInViewport();
+  expect(opacity).toBe("1");
+  const heading = section.getByRole("heading").first();
+  await heading.scrollIntoViewIfNeeded();
+  await expect(heading).toBeInViewport();
+  await expect(section).toHaveCSS("opacity", "1");
+});

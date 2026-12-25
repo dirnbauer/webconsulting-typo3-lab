@@ -1,0 +1,35 @@
+key: scormklassenchat
+parent: scorm
+slug: /desiderio/extensions/scorm/klassenchat
+title: &name
+  en: "Drama in the class chat"
+  de: "Wirbel im Klassenchat"
+  zh: "班级群里的风波"
+  hu: "Felfordulás az osztálycsoportban"
+nav_title: *name
+description: &intro
+  en: "Check a voice message, spot paid recommendations and help a classmate facing online bullying."
+  de: "Eine Sprachnachricht prüfen, Werbung erkennen und bei Cybermobbing helfen. Zum Mitnehmen gibt es drei Antworten für den Klassenchat."
+  zh: "核查语音消息、识别广告并帮助被网络欺凌的同学。最后可打印三句群聊回复。"
+  hu: "Ellenőrizzen egy hangüzenetet, ismerje fel a reklámot, és segítsen egy zaklatott osztálytársnak. Három válaszminta is jár a kurzushoz."
+blocks:
+  - id: intro
+    type: hero
+    eyebrow:
+      en: "Ages 12–15"
+      de: "12–15 Jahre"
+      zh: "12 至 15 岁 · 8–10 分钟"
+      hu: "12–15 évesek · 8–10 perc"
+    header: *name
+    text: *intro
+  - id: course
+    type: plugin
+    ctype: lms3scormplayer_scormplayeriframe
+    scorm:
+      name: 'Wirbel im Klassenchat'
+      file: klassenchat-v1.zip
+    flexform:
+      sDEF:
+        settings.runtimemode: all
+        settings.frameHeight: 720
+        settings.link: 't3://page?uid=@page:scorm#medien'

@@ -4,6 +4,10 @@
     margin: 0 auto;
 }
 
+.typewright-diagram--scorm {
+    max-inline-size: 55rem;
+}
+
 .typewright-diagram h2 {
     margin: 0;
     font-size: clamp(1.125rem, 2vw, 1.5rem);
@@ -12,6 +16,7 @@
 
 .typewright-diagram-scroll {
     overflow-x: auto;
+    overscroll-behavior-inline: contain;
 }
 
 .typewright-diagram iframe {
@@ -19,11 +24,25 @@
     inline-size: 100%;
     min-inline-size: 60rem;
     block-size: 36rem;
-    border: 1px solid var(--border, currentColor);
+    border: 0;
+}
+
+.typewright-diagram--review iframe,
+.typewright-diagram--kaniko iframe,
+.typewright-diagram--scorm iframe,
+.typewright-diagram--registry iframe,
+.typewright-diagram--rendering iframe,
+.typewright-diagram--integration iframe {
+    min-inline-size: 44rem;
 }
 
 .typewright-diagram figcaption {
-    margin-block-end: 0.75rem;
+    margin-block-end: var(--d-spacing-4);
+}
+
+.typewright-diagram figcaption p {
+    margin: var(--d-spacing-1) 0 0;
+    color: var(--muted-foreground);
 }
 
 .typewright-diagram-heading {
@@ -34,7 +53,35 @@
     gap: 0.5rem 1rem;
 }
 
-.typewright-diagram figcaption a {
-    text-decoration: underline;
-    text-underline-offset: 0.2em;
+/* Frame the scrollable surface so its corners stay visible on narrow screens. */
+#main-content [data-anx-diagram] {
+    --diagram-accent: var(--d-primary-text);
+    --diagram-border: var(--border);
+    --diagram-panel: var(--card);
+
+    body:is([data-shadcn-preset="b0"], [data-shadcn-preset="b6G5977cw"]) & {
+        --diagram-accent: light-dark(#145e74, #74d4ef);
+        --diagram-border: light-dark(#c2dfe8, #2a4752);
+        --diagram-panel: light-dark(#fff, #161d20);
+    }
+
+    & :is(.typewright-diagram-scroll, .anx-info__diagram-scroll) {
+        border: 1px solid var(--diagram-border);
+        border-radius: var(--d-radius-xl);
+        background: var(--diagram-panel);
+        box-shadow: var(--d-surface-shadow);
+    }
+
+    & :focus-visible { outline-width: var(--d-ring-width); }
+
+    & [data-anx-diagram-open] {
+        color: var(--diagram-accent);
+        font-weight: 600;
+        text-decoration: underline;
+        text-underline-offset: 0.2em;
+        text-decoration-color: color-mix(in srgb, currentColor 45%, transparent);
+    }
+    & [data-anx-diagram-open]:is(:hover, :focus-visible) {
+        text-decoration-color: currentColor;
+    }
 }

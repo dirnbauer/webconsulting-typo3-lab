@@ -1,0 +1,29 @@
+<html xmlns:d="http://typo3.org/ns/Webconsulting/Desiderio/Components/ComponentCollection" data-namespace-typo3-fluid="true">
+<f:argument name="text" type="array"/>
+<f:argument name="trigger" type="string"/>
+<f:argument name="open" type="bool" optional="{true}" default="{false}"/>
+
+<f:section name="line">
+    <f:if condition="{line.time}">
+        <f:then>
+            <p class="lab-transcript__line">
+                <d:atom.badge variant="secondary">{line.time}</d:atom.badge>
+                <span>{line.content}</span>
+            </p>
+        </f:then>
+        <f:else>
+            <div class="d-richtext"><f:format.html>{line.content}</f:format.html></div>
+        </f:else>
+    </f:if>
+</f:section>
+
+<f:render section="line" arguments="{line: text.lead}"/>
+<f:if condition="{text.rest}">
+    <d:atom.separator/>
+    <d:molecule.accordionItem trigger="{trigger}" open="{open}">
+        <f:for each="{text.rest}" as="line">
+            <f:render section="line" arguments="{line: line}"/>
+        </f:for>
+    </d:molecule.accordionItem>
+</f:if>
+</html>

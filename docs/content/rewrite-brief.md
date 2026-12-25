@@ -117,9 +117,12 @@ The German file is the German version of the element's `library.json`
 
 - Same keys, same order, same number of items, same names, numbers,
   links and settings as the English file — a test compares the key sets.
-- Natural German, not word for word: short sentences, verb early,
-  formal **"Sie"** where the reader is addressed. Numbers and dates in
-  German format (1.490 €, 11. September 2026).
+- Natural, idiomatic German, never word-for-word translationese: rewrite from
+  the meaning with natural verbs, clear phrasing and formal **"Sie"** where the
+  reader is addressed. Use established web/TYPO3 Anglicisms where natural
+  (Button, Dark Mode, Tool, Setup, Fallback, API-Key, Session, Workflow,
+  Content-Element) instead of stiff Germanisations. Numbers and dates in German
+  format (1.490 €, 11. September 2026).
 - Limits: headline 60 characters and 8 words, eyebrow 24 characters and
   3 words, button 28 characters and 4 words, sentences up to 25 words.
 - Never mention Desiderio, TYPO3, shadcn or "Content Block" (same rule

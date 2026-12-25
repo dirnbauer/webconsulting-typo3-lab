@@ -28,7 +28,7 @@
  */
 
 import { execFileSync } from 'node:child_process';
-import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, readFileSync, renameSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { CACHE, FILM, argument } from './lib/capture.mjs';
 import { linesOf, timeline } from './lib/timeline.mjs';
@@ -158,6 +158,13 @@ async function voice(id) {
         .map((take) => [take.file, readFileSync(join(dir, take.file))]));
     mkdirSync(join(FILM, 'audio', audioKey(id)), { recursive: true });
     const out = [];
+    // Checkpoint each paid take so an interrupted batch can resume without buying it twice.
+    function save() {
+        const path = narrationFile(id);
+        const pending = before.filter(take => !out.some(t => t.file === take.file));
+        writeFileSync(path + '.tmp', JSON.stringify({ voice: VOICE, delivery: DELIVERY, lines: [...out, ...pending] }, null, 2) + '\n');
+        renameSync(path + '.tmp', path);
+    }
     let made = 0;
     for (const [index, line] of lines.entries()) {
         const file = `voice-${String(index + 1).padStart(2, '0')}.mp3`;
@@ -191,6 +198,7 @@ async function voice(id) {
             heard = `(no transcript: ${error.message.slice(0, 80)})`;
         }
         out.push({ say: line.say, show: line.show, file, duration, ...(end ? { end } : {}), words: words(result.timestamps), heard });
+        save();
         made++;
         console.log(`${id} ${file} ${duration} ms  ${line.say}\n${' '.repeat(id.length)}   heard: ${heard}`);
     }
@@ -205,7 +213,7 @@ function check(id) {
     if (!narration) return console.log(`${id}: no narration`);
     const plain = (text) => text.toLowerCase().replace(/[^a-z0-9 ]+/g, ' ').replace(/\s+/g, ' ').trim();
     for (const [i, line] of narration.lines.entries()) {
-        if (plain(line.heard) !== plain(line.say)) console.log(`${id} ${i + 1}: said  ${line.say}\n${' '.repeat(id.length)}    heard ${line.heard}`);
+        if (line.heard && plain(line.heard) !== plain(line.say)) console.log(`${id} ${i + 1}: said  ${line.say}\n${' '.repeat(id.length)}    heard ${line.heard}`);
     }
 }
 
@@ -213,6 +221,10 @@ const which = argument('film');
 const ids = which === 'all' ? Object.keys(films) : which ? which.split(',') : [];
 
 if (has('voice')) {
+    const existing = ids.filter(id => readNarration(id)?.voice?.startsWith('Kokoro '));
+    if (existing.length) {
+        throw new Error('Use narrate-kokoro.py to refresh the homepage narration for ' + existing.join(', '));
+    }
     requireKey();
     for (const id of ids) await voice(id);
 }

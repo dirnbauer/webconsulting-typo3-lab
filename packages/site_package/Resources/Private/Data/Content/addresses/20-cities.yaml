@@ -1,0 +1,42 @@
+# Real cities with names and regions in English, German, Chinese and Hungarian.
+# The coordinates are those of the city centre, not of a building.
+vienna: {name: ['Vienna', 'Wien', '维也纳', 'Bécs'], zip: '1010', region: ['Vienna', 'Wien', '维也纳州', 'Bécs'], country: AT, latitude: 48.2082, longitude: 16.3738}
+graz: {name: ['Graz', 'Graz', '格拉茨', 'Graz'], zip: '8010', region: ['Styria', 'Steiermark', '施泰尔马克州', 'Stájerország'], country: AT, latitude: 47.0707, longitude: 15.4395}
+salzburg: {name: ['Salzburg', 'Salzburg', '萨尔茨堡', 'Salzburg'], zip: '5020', region: ['Salzburg', 'Salzburg', '萨尔茨堡州', 'Salzburg'], country: AT, latitude: 47.8095, longitude: 13.0550}
+linz: {name: ['Linz', 'Linz', '林茨', 'Linz'], zip: '4020', region: ['Upper Austria', 'Oberösterreich', '上奥地利州', 'Felső-Ausztria'], country: AT, latitude: 48.3069, longitude: 14.2858}
+innsbruck: {name: ['Innsbruck', 'Innsbruck', '因斯布鲁克', 'Innsbruck'], zip: '6020', region: ['Tyrol', 'Tirol', '蒂罗尔州', 'Tirol'], country: AT, latitude: 47.2692, longitude: 11.4041}
+berlin: {name: ['Berlin', 'Berlin', '柏林', 'Berlin'], zip: '10115', region: ['Berlin', 'Berlin', '柏林州', 'Berlin'], country: DE, latitude: 52.5200, longitude: 13.4050}
+hamburg: {name: ['Hamburg', 'Hamburg', '汉堡', 'Hamburg'], zip: '20095', region: ['Hamburg', 'Hamburg', '汉堡州', 'Hamburg'], country: DE, latitude: 53.5511, longitude: 9.9937}
+munich: {name: ['Munich', 'München', '慕尼黑', 'München'], zip: '80331', region: ['Bavaria', 'Bayern', '巴伐利亚州', 'Bajorország'], country: DE, latitude: 48.1351, longitude: 11.5820}
+cologne: {name: ['Cologne', 'Köln', '科隆', 'Köln'], zip: '50667', region: ['North Rhine-Westphalia', 'Nordrhein-Westfalen', '北莱茵-威斯特法伦州', 'Észak-Rajna-Vesztfália'], country: DE, latitude: 50.9375, longitude: 6.9603}
+leipzig: {name: ['Leipzig', 'Leipzig', '莱比锡', 'Lipcse'], zip: '04109', region: ['Saxony', 'Sachsen', '萨克森州', 'Szászország'], country: DE, latitude: 51.3397, longitude: 12.3731}
+zurich: {name: ['Zurich', 'Zürich', '苏黎世', 'Zürich'], zip: '8001', region: ['Zurich', 'Zürich', '苏黎世州', 'Zürich kanton'], country: CH, latitude: 47.3769, longitude: 8.5417}
+bern: {name: ['Bern', 'Bern', '伯尔尼', 'Bern'], zip: '3011', region: ['Bern', 'Bern', '伯尔尼州', 'Bern kanton'], country: CH, latitude: 46.9480, longitude: 7.4474}
+basel: {name: ['Basel', 'Basel', '巴塞尔', 'Bázel'], zip: '4051', region: ['Basel-Stadt', 'Basel-Stadt', '巴塞尔城市州', 'Bázel városi kanton'], country: CH, latitude: 47.5596, longitude: 7.5886}
+budapest: {name: ['Budapest', 'Budapest', '布达佩斯', 'Budapest'], zip: '1051', region: ['Budapest', 'Budapest', '布达佩斯', 'Budapest'], country: HU, latitude: 47.4979, longitude: 19.0402}
+debrecen: {name: ['Debrecen', 'Debrecen', '德布勒森', 'Debrecen'], zip: '4024', region: ['Hajdú-Bihar', 'Hajdú-Bihar', '豪伊杜-比哈尔州', 'Hajdú-Bihar vármegye'], country: HU, latitude: 47.5316, longitude: 21.6273}
+szeged: {name: ['Szeged', 'Szeged', '塞格德', 'Szeged'], zip: '6720', region: ['Csongrád-Csanád', 'Csongrád-Csanád', '琼格拉德-乔纳德州', 'Csongrád-Csanád vármegye'], country: HU, latitude: 46.2530, longitude: 20.1414}
+pecs: {name: ['Pécs', 'Pécs', '佩奇', 'Pécs'], zip: '7621', region: ['Baranya', 'Baranya', '巴兰尼亚州', 'Baranya vármegye'], country: HU, latitude: 46.0727, longitude: 18.2323}
+gyor: {name: ['Győr', 'Győr', '杰尔', 'Győr'], zip: '9021', region: ['Győr-Moson-Sopron', 'Győr-Moson-Sopron', '杰尔-莫松-肖普朗州', 'Győr-Moson-Sopron vármegye'], country: HU, latitude: 47.6875, longitude: 17.6504}
+shanghai: {name: ['Shanghai', 'Shanghai', '上海', 'Sanghaj'], zip: '200001', region: ['Shanghai', 'Shanghai', '上海市', 'Sanghaj'], country: CN, latitude: 31.2304, longitude: 121.4737}
+beijing: {name: ['Beijing', 'Peking', '北京', 'Peking'], zip: '100010', region: ['Beijing', 'Peking', '北京市', 'Peking'], country: CN, latitude: 39.9042, longitude: 116.4074}
+hangzhou: {name: ['Hangzhou', 'Hangzhou', '杭州', 'Hangcsou'], zip: '310000', region: ['Zhejiang', 'Zhejiang', '浙江省', 'Csöcsiang'], country: CN, latitude: 30.2741, longitude: 120.1551}
+chengdu: {name: ['Chengdu', 'Chengdu', '成都', 'Csengtu'], zip: '610000', region: ['Sichuan', 'Sichuan', '四川省', 'Szecsuan'], country: CN, latitude: 30.5728, longitude: 104.0668}
+london: {name: ['London', 'London', '伦敦', 'London'], zip: 'EC1A', region: ['Greater London', 'Greater London', '大伦敦', 'Nagy-London'], country: GB, latitude: 51.5074, longitude: -0.1278}
+bristol: {name: ['Bristol', 'Bristol', '布里斯托尔', 'Bristol'], zip: 'BS1', region: ['England', 'England', '英格兰', 'Anglia'], country: GB, latitude: 51.4545, longitude: -2.5879}
+edinburgh: {name: ['Edinburgh', 'Edinburgh', '爱丁堡', 'Edinburgh'], zip: 'EH1', region: ['Scotland', 'Schottland', '苏格兰', 'Skócia'], country: GB, latitude: 55.9533, longitude: -3.1883}
+dublin: {name: ['Dublin', 'Dublin', '都柏林', 'Dublin'], zip: 'D01', region: ['Leinster', 'Leinster', '伦斯特省', 'Leinster'], country: IE, latitude: 53.3498, longitude: -6.2603}
+newyork: {name: ['New York', 'New York', '纽约', 'New York'], zip: '10001', region: ['New York', 'New York', '纽约州', 'New York állam'], country: US, latitude: 40.7128, longitude: -74.0060}
+boston: {name: ['Boston', 'Boston', '波士顿', 'Boston'], zip: '02108', region: ['Massachusetts', 'Massachusetts', '马萨诸塞州', 'Massachusetts'], country: US, latitude: 42.3601, longitude: -71.0589}
+chicago: {name: ['Chicago', 'Chicago', '芝加哥', 'Chicago'], zip: '60601', region: ['Illinois', 'Illinois', '伊利诺伊州', 'Illinois'], country: US, latitude: 41.8781, longitude: -87.6298}
+portland: {name: ['Portland', 'Portland', '波特兰', 'Portland'], zip: '97201', region: ['Oregon', 'Oregon', '俄勒冈州', 'Oregon'], country: US, latitude: 45.5152, longitude: -122.6784}
+toronto: {name: ['Toronto', 'Toronto', '多伦多', 'Toronto'], zip: 'M5H', region: ['Ontario', 'Ontario', '安大略省', 'Ontario'], country: CA, latitude: 43.6532, longitude: -79.3832}
+paris: {name: ['Paris', 'Paris', '巴黎', 'Párizs'], zip: '75001', region: ['Île-de-France', 'Île-de-France', '法兰西岛大区', 'Île-de-France'], country: FR, latitude: 48.8566, longitude: 2.3522}
+lyon: {name: ['Lyon', 'Lyon', '里昂', 'Lyon'], zip: '69001', region: ['Auvergne-Rhône-Alpes', 'Auvergne-Rhône-Alpes', '奥弗涅-罗讷-阿尔卑斯大区', 'Auvergne-Rhône-Alpes'], country: FR, latitude: 45.7640, longitude: 4.8357}
+bologna: {name: ['Bologna', 'Bologna', '博洛尼亚', 'Bologna'], zip: '40121', region: ['Emilia-Romagna', 'Emilia-Romagna', '艾米利亚-罗马涅大区', 'Emilia-Romagna'], country: IT, latitude: 44.4949, longitude: 11.3426}
+trieste: {name: ['Trieste', 'Triest', '的里雅斯特', 'Trieszt'], zip: '34121', region: ['Friuli Venezia Giulia', 'Friaul-Julisch Venetien', '弗留利-威尼斯朱利亚大区', 'Friuli-Venezia Giulia'], country: IT, latitude: 45.6495, longitude: 13.7768}
+valencia: {name: ['Valencia', 'Valencia', '巴伦西亚', 'Valencia'], zip: '46001', region: ['Valencian Community', 'Valencianische Gemeinschaft', '巴伦西亚自治区', 'Valenciai Közösség'], country: ES, latitude: 39.4699, longitude: -0.3763}
+utrecht: {name: ['Utrecht', 'Utrecht', '乌得勒支', 'Utrecht'], zip: '3511', region: ['Utrecht', 'Utrecht', '乌得勒支省', 'Utrecht tartomány'], country: NL, latitude: 52.0907, longitude: 5.1214}
+brno: {name: ['Brno', 'Brünn', '布尔诺', 'Brünn'], zip: '602 00', region: ['South Moravia', 'Südmähren', '南摩拉维亚州', 'Dél-Morvaország'], country: CZ, latitude: 49.1951, longitude: 16.6068}
+bratislava: {name: ['Bratislava', 'Bratislava', '布拉迪斯拉发', 'Pozsony'], zip: '811 01', region: ['Bratislava Region', 'Region Bratislava', '布拉迪斯拉发州', 'Pozsonyi kerület'], country: SK, latitude: 48.1486, longitude: 17.1077}
+ljubljana: {name: ['Ljubljana', 'Ljubljana', '卢布尔雅那', 'Ljubljana'], zip: '1000', region: ['Central Slovenia', 'Zentralslowenien', '中斯洛文尼亚地区', 'Közép-Szlovénia'], country: SI, latitude: 46.0569, longitude: 14.5058}

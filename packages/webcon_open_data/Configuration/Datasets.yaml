@@ -1,0 +1,213 @@
+# Only the fields mapped here are read from Solr. The keys are the public export column names.
+addresses:
+  type: tt_address
+  labels:
+    en: Addresses
+    de: Adressen
+    hu: Címek
+    zh: 地址
+  fields:
+    id: uid
+    organisation: company_stringS
+    city: city_stringM
+    country: country_stringM
+    industry: addressIndustry_stringS
+    services: addressServices_stringM
+    languages: addressLanguages_stringM
+    url: url
+
+events:
+  type: tx_sfeventmgt_domain_model_event
+  labels:
+    en: Events
+    de: Veranstaltungen
+    hu: Események
+    zh: 活动
+  fields:
+    id: uid
+    title: title
+    start: eventStart_dateS
+    end: eventEnd_dateS
+    venue: eventLocation_stringS
+    city: city_stringM
+    country: country_stringM
+    topics: eventTopic_stringM
+    format: eventFormat_stringM
+    url: url
+
+jobs:
+  type: tx_jobapplications_domain_model_posting
+  labels:
+    en: Job openings
+    de: Stellenangebote
+    hu: Állásajánlatok
+    zh: 招聘信息
+  fields:
+    id: uid
+    title: title
+    employer: jobEmployer_stringS
+    department: jobDivision_stringS
+    level: jobCareerLevel_stringS
+    employment: jobEmployment_stringM
+    city: city_stringM
+    country: country_stringM
+    url: url
+
+glossary:
+  type: tx_dpnglossary_domain_model_term
+  labels:
+    en: Glossary
+    de: Glossar
+    hu: Szószedet
+    zh: 术语表
+  fields:
+    id: uid
+    term: title
+    definition: abstract
+    kind: termType_stringS
+    url: url
+
+pages:
+  type: pages
+  labels:
+    en: Pages
+    de: Seiten
+    hu: Oldalak
+    zh: 页面
+  fields:
+    id: uid
+    parent: pid
+    pageType: openDataPageType_intS
+    title: title
+    subtitle: subTitle
+    description: description
+    summary: abstract
+    text: content
+    updated: changed
+    url: url
+
+tt_content:
+  type: pages
+  items: openDataElements_stringM
+  labels:
+    en: Content elements
+    de: Inhaltselemente
+    hu: Tartalmi elemek
+    zh: 内容元素
+  fields:
+    id: uid
+    page: pid
+    type: CType
+    header: header
+    text: bodytext
+    url: url
+
+news:
+  type: tx_news_domain_model_news
+  labels:
+    en: News
+    de: Nachrichten
+    hu: Hírek
+    zh: 新闻
+  fields:
+    id: uid
+    title: title
+    published: datetime_dateS
+    summary: abstract
+    text: content
+    url: url
+
+blog:
+  type: pages
+  pageType: 137
+  labels:
+    en: Blog posts
+    de: Blogbeiträge
+    hu: Blogbejegyzések
+    zh: 博客文章
+  fields:
+    id: uid
+    title: title
+    summary: abstract
+    description: description
+    text: content
+    created: created
+    updated: changed
+    url: url
+
+products:
+  type: pages
+  items: openDataProducts_stringM
+  labels:
+    en: Shop products
+    de: Shop-Produkte
+    hu: Áruházi termékek
+    zh: 商店商品
+  fields:
+    id: uid
+    sku: sku
+    name: title
+    category: category
+    problem: abstract
+    description: description
+    dimensions: dimensions
+    material: material
+    colour: colour
+    price: price
+    currency: currency
+    rating: rating
+    reviewCount: reviewCount
+    images: images
+    imageAlt: imageAlt
+    url: url
+
+reviews:
+  type: pages
+  items: openDataReviews_stringM
+  labels:
+    en: Demo reviews
+    de: Demo-Bewertungen
+    hu: Mintaértékelések
+    zh: 示例评价
+  fields:
+    id: uid
+    product: product
+    sku: sku
+    rating: rating
+    title: title
+    text: content
+    reply: reply
+    url: url
+
+skills:
+  type: tx_nrllm_skill
+  labels:
+    en: AI skills
+    de: KI-Skills
+    hu: MI-készségek
+    zh: AI 技能
+  fields:
+    id: uid
+    name: title
+    description: description
+    group: skillGroupTitle_stringS
+    audience: skillAudience_stringM
+    license: license_stringS
+    updated: skillUpdated_dateS
+    url: url
+
+websites:
+  type: tx_sitepackage_publicsite
+  labels:
+    en: Austrian public websites
+    de: Öffentliche Websites in Österreich
+    hu: Osztrák közintézmények honlapjai
+    zh: 奥地利公共机构网站
+  fields:
+    id: uid
+    name: title
+    domain: domain_stringS
+    description: description
+    categories: categories_stringM
+    regions: regions_stringM
+    url: url

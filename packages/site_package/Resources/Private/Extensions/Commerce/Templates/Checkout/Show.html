@@ -1,0 +1,47 @@
+<html xmlns:site="http://typo3.org/ns/Webconsulting/SitePackage/ViewHelpers" xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers"
+      xmlns:d="http://typo3.org/ns/Webconsulting/Desiderio/Components/ComponentCollection"
+      xmlns:shop="http://typo3.org/ns/Webconsulting/SitePackage/Components/ShopCollection"
+      xmlns:commerce="http://typo3.org/ns/WapplerSystems/Commerce/ViewHelpers"
+      data-namespace-typo3-fluid="true">
+<f:layout name="Default" />
+<f:section name="Main">
+    <f:asset.script identifier="nook-service" src="EXT:site_package/Resources/Public/JavaScript/nook-service.js" defer="true" />
+    <div class="nook-account">
+        <d:atom.typography tag="h1" variant="h2" class="nook-checkout-title"><f:translate key="site_package.nook:checkout" /></d:atom.typography>
+        <f:if condition="{summary.cart.lines}">
+            <f:then>
+                <div class="nook-order">
+                    <f:render partial="Bag/Lines" arguments="{lines:summary.cart.lines, settings:settings, currency:currency}" />
+                    <d:molecule.card tag="aside" class="nook-totals">
+                        <h2><f:translate key="site_package.nook:summary" /></h2>
+                        <p class="nook-guest"><d:atom.icon name="user" size="sm" /> <f:translate key="site_package.nook:guest" /></p>
+                        <div class="nook-row"><span><f:translate key="site_package.nook:subtotal" /> ({summary.cart.itemCount})</span><span><commerce:price amount="{summary.goodsTotal}" currency="{currency}" /></span></div>
+                        <f:if condition="{summary.needsShipping}">
+                            <f:then>
+                                <div class="nook-row"><span><f:translate key="site_package.nook:collectionPoint" /></span><span><commerce:price amount="{summary.shippingCost}" currency="{currency}" /></span></div>
+                            </f:then>
+                            <f:else><p><f:translate key="site_package.nook:digital.noShipping" /></p></f:else>
+                        </f:if>
+                        <div class="nook-row nook-total"><strong><f:translate key="site_package.nook:total" /></strong><strong><commerce:price amount="{summary.grandTotal}" currency="{currency}" /></strong></div>
+                        <f:if condition="{summary.taxLines}">
+                            <small><f:translate key="site_package.nook:vat" /> <commerce:price amount="{summary.taxTotal}" currency="{currency}" /></small>
+                        </f:if>
+                        <p><f:translate key="site_package.nook:explain" /></p>
+                        <p><f:translate key="{f:if(condition:summary.needsShipping, then:'site_package.nook:service.right', else:'site_package.nook:digital.right')}" /> <a href="#nook-terms"><f:translate key="site_package.nook:service.terms" /></a></p>
+                        <d:atom.button variant="outline" class="nook-paper-action" type="button" attributes="{data-print-order:'',hidden:'hidden'}"><d:atom.icon name="file-text" size="sm" /> <f:translate key="site_package.nook:service.print" /></d:atom.button>
+                        <f:variable name="service" value="{site:nookService(summary:summary)}" />
+                        <form method="post" action="{f:uri.page(pageUid:nav.cartPid)}" data-finish>
+                            <f:render partial="Service/Billing" />
+                            <input type="hidden" name="nook" value="place" />
+                            <input type="hidden" name="token" value="{service.token}" />
+                            <d:atom.button type="submit" class="nook-btn" size="lg"><f:translate key="site_package.nook:finish" /> <d:atom.icon name="check" /></d:atom.button>
+                        </form>
+                        <f:link.page pageUid="{nav.cartPid}" class="nook-review"><f:translate key="site_package.nook:editBag" /></f:link.page>
+                    </d:molecule.card>
+                </div>
+            </f:then>
+            <f:else><shop:empty shopPid="{nav.shopPid}" /></f:else>
+        </f:if>
+    </div>
+</f:section>
+</html>

@@ -70,3 +70,8 @@ test('a split without punctuation never falls inside a name', () => {
     assert.ok(cues.every((cue) => !/(Mia's|AI)$/.test(cue.text)), cues.map((cue) => cue.text).join(' | '));
     assert.deepEqual(cueProblems(cues), []);
 });
+
+test('two adjacent phonetic names stay in their own sentences', () => {
+    const map = alignWords('from shadcn/ui. Innesto imports'.split(' '), 'from Shad C N. In nesto imports'.split(' '));
+    assert.deepEqual(map, [[0, 0], [1, 3], [4, 5], [6, 6]]);
+});

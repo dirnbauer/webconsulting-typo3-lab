@@ -4,6 +4,14 @@ declare(strict_types=1);
 
 defined('TYPO3') or die();
 
+// Only sitepackage:seed-autotranslate may send this demo to the translator.
+// In particular, keep the extension's automatic hooks off unrelated tables
+// without a TCA language field (null array keys are deprecated in PHP 8.5).
+unset(
+    $GLOBALS['TYPO3_CONF_VARS']['SC_OPTIONS']['t3lib/class.t3lib_tcemain.php']['processDatamapClass']['autotranslate'],
+    $GLOBALS['TYPO3_CONF_VARS']['SC_OPTIONS']['t3lib/class.t3lib_tcemain.php']['processCmdmapClass']['autotranslate'],
+);
+
 // Keep the compiled Vite manifest as the reliable default. The official
 // Vite Asset Collector otherwise enables its development server
 // automatically for every DDEV request, even when no Vite process is
@@ -72,7 +80,7 @@ $GLOBALS['TYPO3_CONF_VARS']['EXTENSIONS']['staticfilecache']['useFallbackMiddlew
 // German keeps the official language pack for every standard key.
 // The WorkOS templates address their labels by domain (workos_auth.messages),
 // so the override is registered under the file and the domain name.
-foreach (['de' => ['blog', 'news'], 'zh' => ['blog', 'news', 'powermail', 'workos_auth', 'friendlycaptcha_official', 'form'], 'hu' => ['blog', 'news', 'powermail', 'workos_auth', 'friendlycaptcha_official', 'form']] as $siteLabelLanguage => $siteLabelExtensions) {
+foreach (['de' => ['blog', 'news', 'femanager'], 'zh' => ['blog', 'news', 'powermail', 'workos_auth', 'friendlycaptcha_official', 'form', 'felogin', 'femanager'], 'hu' => ['blog', 'news', 'powermail', 'workos_auth', 'friendlycaptcha_official', 'form', 'felogin', 'femanager']] as $siteLabelLanguage => $siteLabelExtensions) {
     foreach ($siteLabelExtensions as $siteLabelExtension) {
         $siteLabelOverride = 'EXT:site_package/Resources/Private/Language/Overrides/' . $siteLabelLanguage . '.' . $siteLabelExtension . '.xlf';
         $GLOBALS['TYPO3_CONF_VARS']['LANG']['resourceOverrides'][$siteLabelLanguage]['EXT:' . $siteLabelExtension . '/Resources/Private/Language/locallang.xlf'][] = $siteLabelOverride;
@@ -80,6 +88,10 @@ foreach (['de' => ['blog', 'news'], 'zh' => ['blog', 'news', 'powermail', 'worko
     }
 }
 unset($siteLabelLanguage, $siteLabelExtensions, $siteLabelExtension, $siteLabelOverride);
+
+// English source labels for the additional gender choices in the lab.
+$GLOBALS['TYPO3_CONF_VARS']['LANG']['resourceOverrides']['default']['EXT:femanager/Resources/Private/Language/locallang.xlf'][]
+    = 'EXT:site_package/Resources/Private/Language/Overrides/femanager.xlf';
 
 // Backend login and site name per environment, the same way on DDEV and on
 // Coolify: both load this file, while config/system/additional.php is
@@ -111,7 +123,7 @@ $GLOBALS['TYPO3_CONF_VARS']['LANG']['resourceOverrides']['de']['EXT:backend/Reso
 $GLOBALS['TYPO3_CONF_VARS']['LANG']['resourceOverrides']['de']['EXT:seo/Resources/Private/Language/db.xlf'][]
     = 'EXT:site_package/Resources/Private/Language/Overrides/de.seo_db.xlf';
 
-// German labels of the Netresearch AI stack (chat, dashboard widgets, nr-llm)
+// German labels of the Lufox AI stack (chat, dashboard widgets, nr-llm)
 // in the "Sie" form: the shipped ones say "du". The list and the reasons are
 // in Translation\FormalGermanLabels.
 foreach (\Webconsulting\SitePackage\Translation\FormalGermanLabels::registrations() as $formalLabelKey => $formalLabelFiles) {
@@ -121,7 +133,7 @@ foreach (\Webconsulting\SitePackage\Translation\FormalGermanLabels::registration
 }
 unset($formalLabelKey, $formalLabelFiles, $formalLabelFile);
 
-// Netresearch AI Chat (EXT:nr_mcp_agent): every chat turn goes to a waiting
+// Lufox AI Chat (EXT:nr_mcp_agent): every chat turn goes to a waiting
 // `ai-chat:worker`. The extension's default, "exec", starts a PHP process per
 // turn from the web request and takes the binary from PHP_BINARY, which is an
 // empty string under Apache's mod_php in the production image, so no turn
@@ -158,3 +170,20 @@ $GLOBALS['TYPO3_CONF_VARS']['RTE']['Presets']['default'] = 'EXT:site_package/Con
 // as always. When it is on, the run says so on stderr. See
 // Classes/DatabaseCleanup/ReseedHistorySwitch.php.
 \Webconsulting\SitePackage\DatabaseCleanup\ReseedHistorySwitch::applyFromEnvironment($GLOBALS['TYPO3_CONF_VARS']);
+
+$GLOBALS['TYPO3_CONF_VARS']['EXTENSIONS']['desiderio']['libraryHostExtensions'][] = 'site_package';
+$GLOBALS['TYPO3_CONF_VARS']['SC_OPTIONS']['t3lib/class.t3lib_tcemain.php']['processDatamapClass'][] = \Webconsulting\SitePackage\Social\XPostHook::class;
+
+$GLOBALS['TYPO3_CONF_VARS']['SYS']['routing']['enhancers']['PublicSiteProfile']
+    = \Webconsulting\SitePackage\PublicSites\ProfileEnhancer::class;
+
+foreach (['processDatamapClass', 'processCmdmapClass'] as $hook) {
+    $GLOBALS['TYPO3_CONF_VARS']['SC_OPTIONS']['t3lib/class.t3lib_tcemain.php'][$hook]['site_package_research']
+        = \Webconsulting\SitePackage\Research\RecordMonitor::class;
+}
+
+\TYPO3\CMS\Extbase\Utility\ExtensionUtility::configurePlugin(
+    'SitePackage',
+    'ResearchSelection',
+    [\Webconsulting\SitePackage\Controller\ResearchSelectionController::class => 'list'],
+);

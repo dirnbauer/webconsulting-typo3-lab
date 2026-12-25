@@ -1,0 +1,53 @@
+en:
+  incident: Theatre incident
+  description: Follow a fictional theatre team as they trace a failed TYPO3 import with Kuma Health and a private heartbeat in Uptime Kuma.
+  intro:
+    eyebrow: Fictional example
+    header: Kuma Health
+    subheadline: The theatre’s website loads, but Friday’s extra show is missing. A TYPO3 health check helps the team find out why.
+  timeline:
+    header: The missing performance
+    subheadline: Every 5 minutes a job runs Kuma Health in TYPO3. It sends a short heartbeat to a private Uptime Kuma monitor and keeps the full report on the server.
+  items:
+    failure:
+      step: '08:05'
+      title: The import fails
+      content: <p>The monitor receives <strong>down</strong>. You open the local report, find a failed Scheduler task and check the import log. One date is missing.</p>
+    repair:
+      step: '08:15'
+      title: Friday’s show appears
+      content: <p>You add the date, rerun the import and check the programme in your browser. The show now has a start time.</p>
+    recovery:
+      step: '09:10'
+      title: The checks pass again
+      content: <p>The job counts errors in the TYPO3 log for the past hour. Once the import error falls outside that hour, the heartbeat returns to <strong>up</strong>.</p>
+  note:
+    header: When a heartbeat goes missing
+    content: <p>A <strong>down</strong> heartbeat signals a problem. If no heartbeat arrives in time, check whether the job ran and could reach Uptime Kuma.</p>
+
+de:
+  incident: Störung im Theater
+  description: Ein fiktives Theater findet mit Kuma Health und einem privaten Heartbeat in Uptime Kuma heraus, warum ein Import in TYPO3 scheitert.
+  intro:
+    eyebrow: Fiktives Beispiel
+    header: Kuma Health
+    subheadline: Die Website des Theaters lädt, doch die Zusatzvorstellung am Freitag fehlt. Eine Prüfung in TYPO3 hilft dem Team, die Ursache zu finden.
+  timeline:
+    header: Die fehlende Vorstellung
+    subheadline: Alle 5 Minuten startet ein Skript Kuma Health und sendet einen Heartbeat an einen privaten Monitor in Uptime Kuma. Der ausführliche Bericht bleibt auf dem Server.
+  items:
+    failure:
+      step: '08:05'
+      title: Der Import scheitert
+      content: <p>Der Monitor meldet <strong>down</strong>. Im lokalen Bericht sehen Sie eine fehlgeschlagene Aufgabe im TYPO3-Scheduler. Laut Importprotokoll fehlt ein Datum.</p>
+    repair:
+      step: '08:15'
+      title: Die Vorstellung steht im Spielplan
+      content: <p>Sie ergänzen das Datum, starten den Import erneut und öffnen den Spielplan im Browser. Jetzt sehen Sie die Uhrzeit für Freitag.</p>
+    recovery:
+      step: '09:10'
+      title: Alle Prüfungen sind wieder erfolgreich
+      content: <p>Das Skript zählt die Fehler der letzten Stunde im TYPO3-Protokoll. Sobald der Importfehler länger zurückliegt, meldet der Heartbeat wieder <strong>up</strong>.</p>
+  note:
+    header: Wenn der Heartbeat ausbleibt
+    content: <p>Bei <strong>down</strong> hat eine Prüfung ein Problem erkannt. Bleibt die Meldung aus, prüfen Sie, ob das Skript lief und Uptime Kuma erreichen konnte.</p>

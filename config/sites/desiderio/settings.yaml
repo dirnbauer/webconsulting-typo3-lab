@@ -6,15 +6,79 @@ desiderio.shadcn.style: radix-rhea
 desiderio.shadcn.iconLibrary: lucide
 desiderio.forms.friendlyCaptchaTestMode: true
 desiderio.shadcn.preset: lagoon
+desiderio.theme.editor: true
+# Keep the original three-column lab footer when enabling the style controls.
+desiderio.footer.style: columns
+
+# Public Solr exports. Registration and the member profile stay in Femanager.
+openData.enabled: true
+openData.endpoints: [addresses, events, jobs, glossary, pages, tt_content, news, blog, products, reviews, skills, websites]
+openData.requireConfirmedRegistration: true
+# The member seed resolves this folder under the site root. Its UID differs on live.
+openData.memberStorageSlug: '/website-users'
+openData.profilePid: 10917
+openData.catalogPid: 12280
+openData.demoMemberUid: 5
+openData.registerPid: 10916
+openData.loginPid: 10903
+openData.requestsPerMinute: 60
+
+# Nook. Page IDs are reserved by sitepackage:seed-shop.
+commerce.currency: EUR
+commerce.detailPid: 12301
+commerce.cartPid: 12302
+commerce.checkoutPid: 12303
+commerce.storagePid: '12304'
+commerce.countries: AT
+commerce.tax.originCountry: AT
+commerce.pricesIncludeTax: true
+# The cart hosts the demo terms and the demo withdrawal function.
+commerce.termsPid: 12302
+commerce.privacyPid: 735
+commerce.legalGuarantee.enabled: true
+commerce.withdrawal.pid: 12302
+commerce.withdrawal.days: 14
+# The separate Nook download marks every page as a sample. Disable commercial delivery.
+commerce.withdrawal.enabled: false
+commerce.invoice.enabled: false
+commerce.invoice.send: 'none'
+commerce.invoice.attachToConfirmation: false
+commerce.invoice.creditorName: 'Nook Demo GmbH'
+commerce.invoice.creditorCountry: AT
+commerce.invoice.creditorStreet: 'Musterweg'
+commerce.invoice.creditorBuildingNumber: '1'
+commerce.invoice.creditorZip: '1010'
+commerce.invoice.creditorCity: 'Wien'
+commerce.invoice.contactEmail: 'studio@nook.invalid'
+commerce.invoice.paymentTermDays: 0
+# Fictional company and deliberately invalid payment identifiers for the demo PDFs.
+commerce.invoice.vatId: 'ATU00000000'
+commerce.invoice.footer: |-
+  FN DEMO-000 · Sitz Wien
+  Mustergericht Wien
+  Geschäftsführung: Kim Beispiel
+commerce.bankDetails: |-
+  Nook Musterbank
+  BIC DEMOAT00
+commerce.invoice.iban: 'AT00 0000 0000 0000 0000'
+commerce.numbers.invoice.separate: true
+commerce.itemsPerPage: 20
+commerce.alerts.stock: false
+commerce.wishlist: false
+commerce.header.css: false
+commerce.reviews.enabled: true
+commerce.reviews.who: buyers
+commerce.reviews.moderation: true
+commerce.reviews.notify: false
 
 # Visual Editor element-library picker: per-site sysfolder seeded by
 # desiderio:library:seed --parent=505 (previews render in this site's shadcn preset).
 elementLibrary.storagePid: 1065
-elementLibrary.hosts: 'desiderio,innesto,core'
+elementLibrary.hosts: 'desiderio,innesto,core,site_package'
 
 news.pages.detail: 992
 news.pages.list: 992
-# The news list on /news sits below the section heading "Desiderio news (demo)" (h2),
+# The news list on /resources/news sits below the section heading "Desiderio news (demo)" (h2),
 # so its item titles are h3 (the set's default, 2, fits a list right after the h1).
 desiderio.news.listHeadingLevel: 3
 
@@ -55,3 +119,71 @@ desiderio.footer.trademarkNotice: true
 # preview renders a form with Desiderio's single-element template and its CSS.
 powermailStudio.storagePid: 10608
 powermailStudio.preview.template: 'EXT:desiderio/Resources/Private/Templates/Pages/ElementPreview.fluid.html'
+
+# Frontend Users uses the registration and edit plugins for workflow links.
+# After "Login as", show the member's profile.
+plugin.tx_femanager.settings.backend.workflow.registrationPageUid: 10916
+plugin.tx_femanager.settings.backend.workflow.updatePageUid: 10917
+plugin.tx_femanager.settings.backend.loginAsTargetPid: 10917
+
+# Topic "addresses" (sets webconsulting/desiderio-addresses and
+# webconsulting/desiderio-solr-records): the pages by path, because their uids
+# differ between installations. A type without a detail page is not indexed.
+desiderio.addresses.searchPage: /desiderio/extensions/addresses/search
+desiderio.addresses.detailPage: /desiderio/extensions/addresses/directory
+desiderio.solrRecords.eventDetailPage: /desiderio/extensions/events/event
+desiderio.solrRecords.glossaryPage: /desiderio/extensions/glossary/terms
+desiderio.solrRecords.jobDetailPage: /desiderio/extensions/jobs/detail
+desiderio.solrRecords.excludedPages: '/desiderio/extensions/events/event,/desiderio/extensions/events/registration,/desiderio/extensions/jobs/detail,/desiderio/extensions/jobs/apply,/desiderio/extensions/jobs/thanks,/desiderio/extensions/members/profile'
+
+# Topic "glossary" (set webconsulting/desiderio-glossary): uids of this
+# installation; `sitepackage:seed-glossary` prints them. Terms in running text
+# are explained only on the pages in parsingPids.
+dpn-glossary.storagePidList: '10933'
+dpn-glossary.glossaryPage: 10930
+dpn-glossary.parsingPids: '10929,10930,10931,10932'
+
+# Newsletter demo (webcon_newsletter), see docs/newsletter-demo.md. Dry run: lists, counts and
+# contacts are invented and nothing leaves the server. WEBCON_NEWSLETTER_FORCE_DRYRUN=1 in
+# .ddev/config.yaml and docker-compose.coolify.yml locks this, whatever stands here.
+newsletter.transport: dryrun
+newsletter.storagePid: 12161
+newsletter.brevo.defaultListIds: ['1']
+newsletter.brevo.senderId: 1
+newsletter.brevo.replyTo: 'newsletter@example.org'
+newsletter.brevo.testAddresses: ['editor@example.org']
+# The fictional company of the lab, the same as in the imprint element on the demo pages.
+newsletter.company.name: 'Northstar Advisory Group GmbH'
+newsletter.company.street: 'Beispielstraße 8'
+newsletter.company.postcode: '10117'
+newsletter.company.city: 'Berlin'
+newsletter.company.country: 'DE'
+newsletter.company.registerCourt: 'Amtsgericht Charlottenburg'
+newsletter.company.registerNumber: 'HRB 000000 B'
+newsletter.company.vatId: 'DE000000000'
+newsletter.company.representatives: 'Mara Stein'
+newsletter.company.mediaOwner: 'Northstar Advisory Group GmbH'
+newsletter.company.publisher: 'Northstar Advisory Group GmbH'
+newsletter.company.phone: '+49 30 000 000 00'
+newsletter.company.email: 'northstar@example.com'
+newsletter.legal.profiles: ['de', 'at', 'ch']
+newsletter.legal.imprintPid: 734
+newsletter.legal.privacyPid: 735
+newsletter.legal.disclosurePid: 734
+# Demo values: no Brevo account stands behind them. With "undecided" the checks would stop every issue.
+newsletter.legal.tracking: 'off'
+newsletter.legal.trackingVerifiedDate: '2026-12-20'
+newsletter.texts.en.footerNote: 'Demo newsletter. All company and contact details are fictional.'
+newsletter.texts.de.footerNote: 'Demo-Newsletter. Alle Firmen- und Kontaktdaten sind frei erfunden.'
+newsletter.texts.hu.footerNote: 'Bemutató hírlevél. Minden cégadat és elérhetőség kitalált.'
+newsletter.texts.zh.footerNote: '此为演示通讯，所有公司信息和联系方式均属虚构。'
+newsletter.sources.newsDetailPid: 992
+newsletter.signup.listIds: ['1']
+newsletter.signup.femanagerListIds: ['1']
+newsletter.signup.pages.pending: 11061
+newsletter.signup.pages.confirmed: 11062
+newsletter.signup.pages.already: 11063
+newsletter.signup.pages.expired: 11064
+newsletter.signup.pages.unsubscribed: 11065
+newsletter.signup.pages.preferences: 11066
+newsletter.signup.pages.error: 11067

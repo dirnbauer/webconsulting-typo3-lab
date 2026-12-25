@@ -1,0 +1,87 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers"
+      xmlns:d="http://typo3.org/ns/Webconsulting/Desiderio/Components/ComponentCollection"
+      xmlns:commerce="http://typo3.org/ns/WapplerSystems/Commerce/ViewHelpers"
+      data-namespace-typo3-fluid="true">
+<p id="nook-changed" class="nook-alert" role="alert"><f:translate key="site_package.nook:service.changed" /></p>
+<section class="nook-desk" id="nook-withdraw" aria-label="{f:translate(key:'site_package.nook:orders.title')}">
+    <f:if condition="{hasBag} || !{service.orders}">
+        <h2><f:translate key="site_package.nook:orders.title" /></h2>
+    </f:if>
+    <f:if condition="!{service.orders}"><p><f:translate key="site_package.nook:service.intro" /></p></f:if>
+    <f:for each="{service.orders}" as="order">
+        <d:molecule.card tag="article" class="nook-document" attributes="{id:'demo-{order.uid}', aria-labelledby:'order-{order.uid}'}">
+            <d:molecule.cardHeader class="nook-document-head">
+                <span class="nook-doc-icon"><d:atom.icon name="list-checks" /></span>
+                <div>
+                    <f:if condition="{hasBag}">
+                        <f:then><h3 id="order-{order.uid}">{order.order_number}</h3></f:then>
+                        <f:else><h2 id="order-{order.uid}">{order.order_number}</h2></f:else>
+                    </f:if>
+                    <p>{order.placed}</p>
+                </div>
+                <d:atom.badge variant="secondary" attributes="{data-order-state:order.state}">
+                    <f:switch expression="{order.state}">
+                        <f:case value="withdrawn"><d:atom.icon name="x-circle" size="xs" /></f:case>
+                        <f:case value="payment"><d:atom.icon name="clock" size="xs" /></f:case>
+                        <f:case value="pending"><d:atom.icon name="clock" size="xs" /></f:case>
+                        <f:case value="refunding"><d:atom.icon name="clock" size="xs" /></f:case>
+                        <f:defaultCase><d:atom.icon name="check-circle" size="xs" /></f:defaultCase>
+                    </f:switch>
+                    <f:translate key="site_package.nook:orders.{order.state}" />
+                </d:atom.badge>
+            </d:molecule.cardHeader>
+            <d:molecule.cardContent class="nook-document-body">
+                <div class="nook-purchases">
+                    <f:render partial="Service/Items" arguments="{lines:order.lines}" />
+                    <f:if condition="{order.additionalLines}">
+                        <details class="nook-more">
+                            <summary><f:translate key="site_package.nook:orders.more" /> ({order.additionalLines -> f:count()}) <d:atom.icon name="chevron-down" size="sm" /></summary>
+                            <f:render partial="Service/Items" arguments="{lines:order.additionalLines}" />
+                        </details>
+                    </f:if>
+                    <div class="nook-order-total">
+                        <div class="nook-row"><span><f:translate key="site_package.nook:total" /></span><span><commerce:price amount="{order.grand_total}" currency="EUR" /></span></div>
+                        <p class="nook-row"><span><f:translate key="site_package.nook:vat" /></span><span><commerce:price amount="{order.tax_total}" currency="EUR" /></span></p>
+                    </div>
+                    <f:if condition="{order.paid_at}">
+                        <p><f:translate key="site_package.nook:{order.paymentLabels}.paid" /> · {order.date.paid_at}<br />
+                            <f:translate key="site_package.nook:{order.paymentLabels}.until" /> · {order.date.until}</p>
+                    </f:if>
+                    <f:if condition="{order.canceled_at}">
+                        <p role="status"><b><f:translate key="site_package.nook:service.ack" /></b> · {order.date.canceled_at}<br />
+                            <f:translate key="site_package.nook:service.statement" /> {order.order_number} · {order.billing.name} · {order.billing.email}</p>
+                    </f:if>
+                </div>
+                <div class="nook-documents">
+                    <f:render partial="Service/Downloads" arguments="{order:order}" />
+                    <strong><f:translate key="site_package.nook:orders.files" /></strong>
+                    <f:for each="{invoice:order.invoice_number, contract:order.order_number, receipt:order.demo.receipt, ack:order.order_number, credit:order.demo.credit}" as="number" key="doc">
+                        <f:if condition="{order.tokens.{doc}}">
+                            <f:render partial="Service/Action" arguments="{nav:nav, order:order, action:doc, number:number}" />
+                        </f:if>
+                    </f:for>
+                    <f:if condition="{order.tokens.verify}"><f:render partial="Service/Delivery" arguments="{nav:nav, order:order}" /></f:if>
+                    <f:render partial="Service/Mail" arguments="{nav:nav, order:order}" />
+                    <f:if condition="!{order.canceled_at} && !{order.paid_at}">
+                        <f:render partial="Service/Action" arguments="{nav:nav, order:order, action:'cash', label:'cash'}" />
+                    </f:if>
+                    <f:if condition="{order.canceled_at} && {order.payment_status} == 'paid'">
+                        <f:render partial="Service/Action" arguments="{nav:nav, order:order, action:'refund', label:'refund'}" />
+                    </f:if>
+                </div>
+            </d:molecule.cardContent>
+            <d:molecule.cardFooter class="nook-document-footer">
+                <p><d:atom.icon name="info" size="sm" /> <f:translate key="site_package.nook:service.stamp" /></p>
+                <f:if condition="!{order.canceled_at}">
+                    <details class="nook-withdraw">
+                        <summary><f:translate key="site_package.nook:service.withdraw" /> <d:atom.icon name="chevron-down" size="sm" /></summary>
+                        <p><f:translate key="site_package.nook:service.statement" /></p>
+                        <p><f:translate key="site_package.nook:service.identity" /><br />{order.billing.name} · {order.order_number} · {order.billing.email}</p>
+                        <f:render partial="Service/Action" arguments="{nav:nav, order:order, action:'withdraw', label:'confirm'}" />
+                    </details>
+                </f:if>
+            </d:molecule.cardFooter>
+        </d:molecule.card>
+    </f:for>
+</section>
+</html>

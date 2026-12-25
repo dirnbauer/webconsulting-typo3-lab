@@ -1,0 +1,62 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "extends": ["config:recommended"],
+  "timezone": "Europe/Vienna",
+  "schedule": ["* 2-5 * * *"],
+  "minimumReleaseAge": "3 days",
+  "automerge": false,
+  "dependencyDashboard": { "enabled": true },
+  "prConcurrentLimit": 4,
+  "prHourlyLimit": 4,
+  "enabledManagers": ["composer", "npm", "dockerfile", "gitlabci"],
+  "includePaths": ["composer.json", "package.json", "Dockerfile.coolify", "Dockerfile.solr.coolify", ".gitlab-ci.yml"],
+  "packageRules": [
+    {
+      "matchManagers": ["composer"],
+      "matchDatasources": ["packagist"],
+      "registryUrls": ["https://repo.packagist.org"]
+    },
+    {
+      "matchManagers": ["composer"],
+      "matchDepNames": ["in2code/powermail", "in2code/powermail_cond"],
+      "registryUrls": ["https://in2code.repo.packagist.com/webconsulting/"]
+    },
+    {
+      "description": "Refresh the locked versions within compatible ranges.",
+      "matchManagers": ["composer", "npm"],
+      "rangeStrategy": "update-lockfile"
+    },
+    {
+      "description": "Maintain the PHP runtime constraint by hand.",
+      "matchManagers": ["composer"],
+      "matchDepNames": ["php"],
+      "enabled": false
+    },
+    {
+      "description": "Keep the npm toolchain in sync with Docker and GitHub Actions by hand.",
+      "matchManagers": ["npm"],
+      "matchDepTypes": ["packageManager"],
+      "enabled": false
+    },
+    {
+      "matchManagers": ["npm"],
+      "matchUpdateTypes": ["minor", "patch"],
+      "groupName": "Lab npm dependencies"
+    },
+    {
+      "matchManagers": ["composer"],
+      "matchDepNames": ["typo3/cms-**"],
+      "groupName": "TYPO3 core"
+    },
+    {
+      "description": "Review major releases before opening a branch.",
+      "matchUpdateTypes": ["major"],
+      "dependencyDashboardApproval": true
+    },
+    {
+      "matchManagers": ["composer"],
+      "matchDepNames": ["in2code/powermail", "in2code/powermail_cond", "netresearch/nr-vault", "studiomitte/friendlycaptcha", "t3g/blog", "webconsulting/docx-editor"],
+      "dependencyDashboardApproval": true
+    }
+  ]
+}

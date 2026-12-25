@@ -1,0 +1,232 @@
+# The two category trees of the address sample: industries with their services.
+# Every text in English, German, Chinese and Hungarian. `text` opens the short
+# description of an address, `text` of a service continues it, `role` is the
+# position of a contact person who does this work.
+- key: accounting
+  title: ['Accounting and tax', 'Buchhaltung und Steuern', '会计与税务', 'Könyvelés és adózás']
+  role: ['Tax advice', 'Steuerberatung', '税务咨询', 'Adótanácsadás']
+  text:
+    - ['Accounting office for sole traders and small companies.', 'Buchhaltungsbüro für Selbstständige und kleine Unternehmen.', '为个体经营者和小型企业服务的会计事务所。', 'Könyvelőiroda egyéni vállalkozóknak és kis cégeknek.']
+    - ['Looks after the books of companies that have no finance department of their own.', 'Führt die Bücher von Unternehmen, die keine eigene Finanzabteilung haben.', '为没有财务部门的企业管理账目。', 'Olyan cégek könyvelését vezeti, amelyeknek nincs saját pénzügyi osztályuk.']
+  services:
+    - key: tax-returns
+      title: ['Tax returns', 'Steuererklärungen', '纳税申报', 'Adóbevallás']
+      text: ['Prepares tax returns and submits them on time.', 'Erstellt Steuererklärungen und reicht sie fristgerecht ein.', '编制纳税申报表并按时提交。', 'Elkészíti és határidőre beadja az adóbevallást.']
+    - key: payroll
+      title: ['Payroll', 'Lohnverrechnung', '薪酬核算', 'Bérszámfejtés']
+      text: ['Runs the monthly payroll for teams of up to 100 people.', 'Rechnet monatlich die Löhne von Teams mit bis zu 100 Personen ab.', '每月为最多 100 人的团队核算工资。', 'Havonta elvégzi legfeljebb 100 fős csapatok bérszámfejtését.']
+    - key: annual-accounts
+      title: ['Annual accounts', 'Jahresabschluss', '年度决算', 'Éves beszámoló']
+      text: ['Draws up the annual accounts and explains them in a meeting.', 'Erstellt den Jahresabschluss und erklärt ihn im Gespräch.', '编制年度决算并当面讲解。', 'Összeállítja az éves beszámolót, és személyesen el is magyarázza.']
+    - key: start-up-advice
+      title: ['Advice for founders', 'Gründungsberatung', '创业咨询', 'Tanácsadás induló cégeknek']
+      text: ['Helps founders choose a legal form and plan the first year.', 'Hilft beim Gründen: Rechtsform wählen und das erste Jahr planen.', '帮助创业者选择企业形式并规划第一年。', 'Segít az induló cégeknek a cégforma kiválasztásában és az első év megtervezésében.']
+- key: legal
+  title: ['Legal services', 'Rechtsberatung', '法律服务', 'Jogi szolgáltatások']
+  role: ['Legal advice', 'Rechtsberatung', '法律咨询', 'Jogi tanácsadás']
+  text:
+    - ['Law office for private clients and small companies.', 'Kanzlei für Privatpersonen und kleine Unternehmen.', '为个人和小型企业服务的律师事务所。', 'Ügyvédi iroda magánszemélyeknek és kis cégeknek.']
+    - ['Advises in plain language and names the costs beforehand.', 'Berät in klarer Sprache und nennt die Kosten vorab.', '用通俗的语言提供咨询，并事先说明费用。', 'Közérthetően ad tanácsot, és előre megmondja a költségeket.']
+  services:
+    - key: contracts
+      title: ['Contracts', 'Vertragsprüfung', '合同审查', 'Szerződések']
+      text: ['Checks contracts before you sign them.', 'Prüft Verträge, bevor Sie unterschreiben.', '在您签字之前审查合同。', 'Aláírás előtt ellenőrzi a szerződéseket.']
+    - key: employment-law
+      title: ['Employment law', 'Arbeitsrecht', '劳动法', 'Munkajog']
+      text: ['Advises employees and employers on dismissal and notice.', 'Berät Beschäftigte und Betriebe zu Kündigung und Fristen.', '就解雇和通知期限为员工和雇主提供咨询。', 'Felmondási ügyekben ad tanácsot munkavállalóknak és munkáltatóknak.']
+    - key: tenancy-law
+      title: ['Tenancy law', 'Mietrecht', '租赁法', 'Bérleti jog']
+      text: ['Deals with rent increases, deposits and repairs.', 'Klärt Mieterhöhungen, Kautionen und Reparaturen.', '处理涨租、押金和维修问题。', 'Béremeléssel, kaucióval és javításokkal kapcsolatos ügyeket intéz.']
+    - key: mediation
+      title: ['Mediation', 'Mediation', '调解', 'Mediáció']
+      text: ['Leads conversations between parties who want to avoid a court case.', 'Leitet Gespräche zwischen Parteien, die ein Gerichtsverfahren vermeiden möchten.', '为希望避免诉讼的双方主持对话。', 'Egyeztetést vezet olyan felek között, akik el akarják kerülni a pert.']
+- key: it
+  title: ['IT and software', 'IT und Software', 'IT 与软件', 'Informatika és szoftver']
+  role: ['Software development', 'Softwareentwicklung', '软件开发', 'Szoftverfejlesztés']
+  text:
+    - ['Develops and runs software for companies in the region.', 'Entwickelt und betreibt Software für Unternehmen in der Region.', '为本地区企业开发和运行软件。', 'Szoftvert fejleszt és üzemeltet a régió cégeinek.']
+    - ['IT team for companies without an IT department.', 'IT-Team für Unternehmen ohne eigene IT-Abteilung.', '为没有 IT 部门的企业提供 IT 团队。', 'Informatikai csapat olyan cégeknek, amelyeknek nincs saját informatikai osztályuk.']
+  services:
+    - key: websites
+      title: ['Websites', 'Websites', '网站建设', 'Weboldalak']
+      text: ['Builds accessible websites and trains the editors.', 'Baut barrierefreie Websites und schult die Redaktion.', '建设无障碍网站并培训编辑人员。', 'Akadálymentes weboldalakat készít, és betanítja a szerkesztőket.']
+    - key: software-development
+      title: ['Software development', 'Softwareentwicklung', '软件开发', 'Szoftverfejlesztés']
+      text: ['Writes software for tasks that no ready-made product covers.', 'Programmiert Software für Aufgaben, die kein fertiges Produkt abdeckt.', '为现成产品无法满足的任务编写软件。', 'Olyan feladatokra ír szoftvert, amelyekre nincs kész termék.']
+    - key: it-support
+      title: ['IT support', 'IT-Support', 'IT 支持', 'Informatikai támogatás']
+      text: ['Answers support calls and visits the office when needed.', 'Hilft am Telefon und kommt bei Bedarf ins Büro.', '提供电话支持，必要时上门服务。', 'Telefonon segít, és szükség esetén kimegy az irodába.']
+    - key: it-security
+      title: ['IT security', 'IT-Sicherheit', 'IT 安全', 'Informatikai biztonság']
+      text: ['Checks networks and backups and writes down what to repair first.', 'Prüft Netzwerke und Backups und hält fest, was zuerst zu beheben ist.', '检查网络和备份，并列出应优先修复的问题。', 'Ellenőrzi a hálózatot és a mentéseket, és leírja, mit kell először kijavítani.']
+- key: design
+  title: ['Design and communication', 'Design und Kommunikation', '设计与传播', 'Design és kommunikáció']
+  role: ['Design', 'Gestaltung', '设计', 'Tervezés']
+  text:
+    - ['Studio for printed and digital communication.', 'Studio für gedruckte und digitale Kommunikation.', '从事印刷与数字传播的工作室。', 'Nyomtatott és digitális kommunikációval foglalkozó stúdió.']
+    - ['Works with museums, associations and small companies.', 'Arbeitet mit Museen, Vereinen und kleinen Unternehmen.', '与博物馆、协会和小型企业合作。', 'Múzeumokkal, egyesületekkel és kis cégekkel dolgozik.']
+  services:
+    - key: brand-design
+      title: ['Brand design', 'Markendesign', '品牌设计', 'Arculattervezés']
+      text: ['Designs logos, colours and typefaces and documents how to use them.', 'Entwirft Logo, Farben und Schriften und dokumentiert ihre Verwendung.', '设计标志、色彩和字体，并编写使用说明。', 'Logót, színeket és betűtípusokat tervez, és leírja a használatukat.']
+    - key: photography
+      title: ['Photography', 'Fotografie', '摄影', 'Fotózás']
+      text: ['Photographs products, rooms and teams.', 'Fotografiert Produkte, Räume und Teams.', '拍摄产品、空间和团队。', 'Termékeket, helyiségeket és csapatokat fotóz.']
+    - key: translations
+      title: ['Translations', 'Übersetzungen', '翻译', 'Fordítás']
+      text: ['Translates specialist texts; a second person checks each one.', 'Übersetzt Fachtexte; eine zweite Person prüft jeden Text.', '翻译专业文本，每篇均由第二人审校。', 'Szakszövegeket fordít; minden szöveget egy második fordító is ellenőriz.']
+    - key: printing
+      title: ['Printing', 'Druck', '印刷', 'Nyomtatás']
+      text: ['Prints short runs on recycled paper.', 'Druckt kleine Auflagen auf Recyclingpapier.', '用再生纸进行小批量印刷。', 'Kis példányszámban nyomtat újrahasznosított papírra.']
+- key: crafts
+  title: ['Crafts and construction', 'Handwerk und Bau', '手工业与建筑施工', 'Kézművesség és építőipar']
+  role: ['Workshop manager', 'Werkstattleitung', '车间负责人', 'Műhelyvezető']
+  text:
+    - ['Craft business with its own workshop.', 'Handwerksbetrieb mit eigener Werkstatt.', '拥有自己车间的手工业企业。', 'Kézműves vállalkozás saját műhellyel.']
+    - ['Works on old buildings and new ones, from the first visit to the final check.', 'Arbeitet im Altbau und im Neubau, vom ersten Termin bis zur Abnahme.', '承接旧楼和新建工程，从首次上门到最终验收。', 'Régi és új épületeken is dolgozik, az első felméréstől az átadásig.']
+  services:
+    - key: carpentry
+      title: ['Carpentry', 'Tischlerei', '木工', 'Asztalosmunka']
+      text: ['Builds windows, doors and fitted furniture from local wood.', 'Baut Fenster, Türen und Einbaumöbel aus regionalem Holz.', '用本地木材制作门窗和嵌入式家具。', 'Ablakot, ajtót és beépített bútort készít helyi fából.']
+    - key: electrical
+      title: ['Electrical installation', 'Elektroinstallation', '电气安装', 'Villanyszerelés']
+      text: ['Renews wiring and connects solar panels.', 'Erneuert Leitungen und schließt Photovoltaik an.', '更新线路并接入太阳能板。', 'Vezetékeket újít fel, és napelemeket köt be.']
+    - key: roofing
+      title: ['Roofing', 'Dachdeckerei', '屋面工程', 'Tetőfedés']
+      text: ['Repairs roofs and seals flat roofs.', 'Repariert Dächer und dichtet Flachdächer ab.', '维修屋顶并为平屋顶做防水。', 'Tetőt javít, és lapostetőt szigetel.']
+    - key: heating
+      title: ['Heating and plumbing', 'Heizung und Sanitär', '供暖与水暖', 'Fűtés és vízvezeték']
+      text: ['Installs heat pumps and services existing heating systems.', 'Baut Wärmepumpen ein und wartet bestehende Heizungen.', '安装热泵并保养现有供暖设备。', 'Hőszivattyút szerel be, és karbantartja a meglévő fűtést.']
+- key: architecture
+  title: ['Architecture and engineering', 'Architektur und Planung', '建筑设计与工程', 'Építészet és mérnöki munka']
+  role: ['Architecture', 'Architektur', '建筑设计', 'Építészet']
+  text:
+    - ['Planning office for homes, schools and small public buildings.', 'Planungsbüro für Wohnhäuser, Schulen und kleine öffentliche Bauten.', '从事住宅、学校和小型公共建筑设计的事务所。', 'Lakóházakat, iskolákat és kisebb középületeket tervező iroda.']
+    - ['Converts existing buildings instead of replacing them.', 'Baut bestehende Gebäude um, statt sie zu ersetzen.', '专注于改造既有建筑，而不是拆除重建。', 'Meglévő épületeket alakít át ahelyett, hogy újat építene a helyükre.']
+  services:
+    - key: building-design
+      title: ['Building design', 'Gebäudeplanung', '建筑设计', 'Épülettervezés']
+      text: ['Plans conversions and new buildings up to the building permit.', 'Plant Umbauten und Neubauten bis zur Baubewilligung.', '负责改建和新建项目的设计直至取得施工许可。', 'Átalakítást és új épületet tervez az építési engedélyig.']
+    - key: surveying
+      title: ['Surveying', 'Vermessung', '测量', 'Földmérés']
+      text: ['Surveys plots and buildings and delivers the plans as a file.', 'Vermisst Grundstücke und Gebäude und liefert die Pläne als Datei.', '测量地块和建筑，并以文件形式交付图纸。', 'Telkeket és épületeket mér fel, a tervrajzot fájlban adja át.']
+    - key: energy-advice
+      title: ['Energy advice', 'Energieberatung', '节能咨询', 'Energetikai tanácsadás']
+      text: ['Calculates which renovation saves the most energy.', 'Berechnet, welche Sanierung am meisten Energie spart.', '计算哪种改造最节能。', 'Kiszámítja, melyik felújítás takarítja meg a legtöbb energiát.']
+    - key: site-supervision
+      title: ['Site supervision', 'Bauaufsicht', '施工监理', 'Építésfelügyelet']
+      text: ['Visits the building site every week and reports on costs and dates.', 'Ist jede Woche auf der Baustelle und berichtet über Kosten und Termine.', '每周巡视工地，并报告费用和进度。', 'Hetente jár az építkezésen, és beszámol a költségekről és a határidőkről.']
+- key: health
+  title: ['Health', 'Gesundheit', '健康', 'Egészség']
+  role: ['Treatment and advice', 'Behandlung und Beratung', '诊疗与咨询', 'Kezelés és tanácsadás']
+  text:
+    - ['Practice with step-free access.', 'Praxis mit stufenlosem Zugang.', '设有无台阶通道的诊所。', 'Lépcső nélkül megközelíthető rendelő.']
+    - ['Practice for patients of all ages; appointments by phone or online.', 'Praxis für alle Altersgruppen; Termine am Telefon oder online.', '面向各年龄段患者的诊所，可电话或在线预约。', 'Rendelő minden korosztálynak; időpont telefonon vagy online kérhető.']
+  services:
+    - key: physiotherapy
+      title: ['Physiotherapy', 'Physiotherapie', '物理治疗', 'Gyógytorna']
+      text: ['Treats back, shoulder and knee pain.', 'Behandelt Schmerzen an Rücken, Schulter und Knie.', '治疗背部、肩部和膝部疼痛。', 'Hát-, váll- és térdfájdalmat kezel.']
+    - key: dentistry
+      title: ['Dentistry', 'Zahnmedizin', '牙科', 'Fogászat']
+      text: ['Offers check-ups, fillings and dental hygiene.', 'Bietet Kontrollen, Füllungen und Mundhygiene an.', '提供检查、补牙和洁牙服务。', 'Ellenőrzést, tömést és szájhigiéniai kezelést végez.']
+    - key: occupational-health
+      title: ['Occupational health', 'Arbeitsmedizin', '职业健康', 'Munkahelyi egészségügy']
+      text: ['Visits companies and checks workplaces.', 'Besucht Betriebe und beurteilt Arbeitsplätze.', '走访企业并评估工作场所。', 'Cégekhez jár ki, és megvizsgálja a munkahelyeket.']
+    - key: nutrition-advice
+      title: ['Nutrition advice', 'Ernährungsberatung', '营养咨询', 'Táplálkozási tanácsadás']
+      text: ['Draws up meal plans together with the patient.', 'Stellt Ernährungspläne gemeinsam mit den Patientinnen und Patienten auf.', '与患者一起制定饮食计划。', 'A pácienssel közösen állít össze étrendet.']
+- key: education
+  title: ['Education', 'Bildung', '教育', 'Oktatás']
+  role: ['Teaching', 'Unterricht', '教学', 'Oktatás']
+  text:
+    - ['School for adults with classes of up to ten people.', 'Schule für Erwachsene mit höchstens zehn Personen pro Kurs.', '面向成年人的学校，每班最多十人。', 'Felnőttképző iskola legfeljebb tízfős csoportokkal.']
+    - ['Teaches on site and by video.', 'Unterrichtet vor Ort und per Video.', '提供面授和视频教学。', 'Helyben és videón is oktat.']
+  services:
+    - key: language-courses
+      title: ['Language courses', 'Sprachkurse', '语言课程', 'Nyelvtanfolyamok']
+      text: ['Runs language courses in the evening.', 'Hält Sprachkurse am Abend ab.', '晚间开设语言课程。', 'Esti nyelvtanfolyamokat tart.']
+    - key: vocational-training
+      title: ['Vocational training', 'Berufliche Weiterbildung', '职业培训', 'Szakmai továbbképzés']
+      text: ['Prepares people for professional examinations.', 'Bereitet auf Berufsprüfungen vor.', '帮助学员准备职业考试。', 'Szakmai vizsgákra készít fel.']
+    - key: tutoring
+      title: ['Tutoring', 'Nachhilfe', '课外辅导', 'Korrepetálás']
+      text: ['Helps pupils with mathematics and languages.', 'Hilft Schülerinnen und Schülern in Mathematik und Sprachen.', '辅导学生数学和语言科目。', 'Matematikából és nyelvekből segít a diákoknak.']
+    - key: music-lessons
+      title: ['Music lessons', 'Musikunterricht', '音乐课', 'Zeneoktatás']
+      text: ['Teaches piano, guitar and singing.', 'Unterrichtet Klavier, Gitarre und Gesang.', '教授钢琴、吉他和声乐。', 'Zongorát, gitárt és éneket tanít.']
+- key: hospitality
+  title: ['Hospitality and events', 'Gastgewerbe und Veranstaltungen', '餐旅与活动', 'Vendéglátás és rendezvények']
+  role: ['Event planning', 'Veranstaltungsplanung', '活动策划', 'Rendezvényszervezés']
+  text:
+    - ['Host for travellers, meetings and private parties.', 'Gastgeber für Reisende, Tagungen und private Feiern.', '接待旅客、会议和私人聚会。', 'Utazókat, tárgyalásokat és magánrendezvényeket fogad.']
+    - ['Family business with a kitchen of its own.', 'Familienbetrieb mit eigener Küche.', '拥有自家厨房的家族企业。', 'Családi vállalkozás saját konyhával.']
+  services:
+    - key: catering
+      title: ['Catering', 'Catering', '餐饮承办', 'Catering']
+      text: ['Cooks for 20 to 200 guests, vegetarian on request.', 'Kocht für 20 bis 200 Gäste, auf Wunsch vegetarisch.', '可为 20 至 200 位宾客备餐，可按需提供素食。', '20–200 vendégre főz, kérésre vegetáriánus ételeket is.']
+    - key: meeting-rooms
+      title: ['Meeting rooms', 'Tagungsräume', '会议室', 'Tárgyalótermek']
+      text: ['Rents out meeting rooms by the hour or the day.', 'Vermietet Tagungsräume stunden- oder tageweise.', '按小时或按天出租会议室。', 'Órára vagy napra ad bérbe tárgyalótermeket.']
+    - key: guided-tours
+      title: ['Guided tours', 'Führungen', '导览', 'Vezetett séták']
+      text: ['Shows groups the city on foot.', 'Zeigt Gruppen die Stadt zu Fuß.', '带领团队步行游览城市。', 'Gyalogosan mutatja be a várost csoportoknak.']
+    - key: accommodation
+      title: ['Accommodation', 'Übernachtung', '住宿', 'Szállás']
+      text: ['Has rooms for one night or a whole month.', 'Hat Zimmer für eine Nacht oder einen ganzen Monat.', '提供短至一晚、长至一个月的客房。', 'Egy éjszakára vagy egész hónapra is ad ki szobát.']
+- key: retail
+  title: ['Retail', 'Handel', '零售', 'Kiskereskedelem']
+  role: ['Shop manager', 'Filialleitung', '店铺负责人', 'Üzletvezető']
+  text:
+    - ['Independent shop with personal advice.', 'Unabhängiges Geschäft mit persönlicher Beratung.', '提供个人咨询服务的独立商店。', 'Független üzlet személyes tanácsadással.']
+    - ['Sells in the shop and delivers in the city by cargo bike.', 'Verkauft im Geschäft und liefert in der Stadt mit dem Lastenrad.', '店内销售，市内由货运自行车配送。', 'Az üzletben árul, a városban teherkerékpárral szállít.']
+  services:
+    - key: bicycles
+      title: ['Bicycles', 'Fahrräder', '自行车', 'Kerékpárok']
+      text: ['Sells and repairs bicycles.', 'Verkauft und repariert Fahrräder.', '销售和维修自行车。', 'Kerékpárokat árul és javít.']
+    - key: books
+      title: ['Books', 'Bücher', '图书', 'Könyvek']
+      text: ['Orders any book in print by the next day.', 'Bestellt jedes lieferbare Buch bis zum nächsten Tag.', '任何在售图书均可次日到货。', 'Bármely kapható könyvet másnapra megrendel.']
+    - key: organic-food
+      title: ['Organic food', 'Biolebensmittel', '有机食品', 'Bioélelmiszer']
+      text: ['Buys fruit and vegetables straight from the farm.', 'Kauft Obst und Gemüse direkt ab Hof.', '直接从农场采购果蔬。', 'Közvetlenül a termelőtől vásárol gyümölcsöt és zöldséget.']
+    - key: furniture
+      title: ['Furniture', 'Möbel', '家具', 'Bútorok']
+      text: ['Sells restored furniture and new pieces from small makers.', 'Verkauft restaurierte Möbel und neue Stücke kleiner Hersteller.', '销售修复的旧家具和小型制造商的新品。', 'Felújított bútorokat és kis gyártók új darabjait árulja.']
+- key: logistics
+  title: ['Transport and logistics', 'Transport und Logistik', '运输与物流', 'Szállítás és logisztika']
+  role: ['Dispatch', 'Disposition', '调度', 'Diszpécserszolgálat']
+  text:
+    - ['Haulier with electric vans for city deliveries.', 'Spedition mit Elektrotransportern für Lieferungen in der Stadt.', '用电动货车进行市内配送的运输公司。', 'Elektromos furgonokkal szállító cég városi fuvarokra.']
+    - ['Moves goods between the region and the neighbouring countries.', 'Befördert Waren zwischen der Region und den Nachbarländern.', '在本地区与邻国之间运送货物。', 'Árut szállít a régió és a szomszédos országok között.']
+  services:
+    - key: removals
+      title: ['Removals', 'Umzüge', '搬家', 'Költöztetés']
+      text: ['Moves households and offices and lends boxes.', 'Übersiedelt Haushalte und Büros und verleiht Kartons.', '承接家庭和办公室搬迁，并提供纸箱租借。', 'Háztartásokat és irodákat költöztet, és dobozokat is kölcsönöz.']
+    - key: courier
+      title: ['Courier service', 'Kurierdienst', '快递', 'Futárszolgálat']
+      text: ['Delivers within the city in under two hours.', 'Liefert innerhalb der Stadt in weniger als zwei Stunden.', '市内两小时内送达。', 'A városon belül két órán belül kézbesít.']
+    - key: storage
+      title: ['Storage', 'Lagerung', '仓储', 'Raktározás']
+      text: ['Stores goods by the pallet or by the room.', 'Lagert Waren nach Palette oder Raum.', '按托盘或按仓间存放货物。', 'Raklaponként vagy helyiségenként tárol árut.']
+    - key: cold-chain
+      title: ['Refrigerated transport', 'Kühltransport', '冷链运输', 'Hűtött szállítás']
+      text: ['Transports food at a steady 4 °C.', 'Transportiert Lebensmittel bei konstant 4 °C.', '以恒定 4 °C 运输食品。', 'Állandó 4 °C-on szállít élelmiszert.']
+- key: environment
+  title: ['Agriculture and environment', 'Landwirtschaft und Umwelt', '农业与环境', 'Mezőgazdaság és környezet']
+  role: ['Gardening', 'Gartenbau', '园艺', 'Kertészet']
+  text:
+    - ['Nursery that grows its plants without peat.', 'Gärtnerei, die ihre Pflanzen ohne Torf zieht.', '不使用泥炭育苗的苗圃。', 'Tőzeg nélkül termesztő kertészet.']
+    - ['Looks after gardens, parks and orchards.', 'Pflegt Gärten, Parks und Obstwiesen.', '养护花园、公园和果园。', 'Kerteket, parkokat és gyümölcsösöket gondoz.']
+  services:
+    - key: garden-design
+      title: ['Garden design', 'Gartengestaltung', '花园设计', 'Kerttervezés']
+      text: ['Plans gardens that need little water.', 'Plant Gärten, die wenig Wasser brauchen.', '设计节水型花园。', 'Kevés vizet igénylő kerteket tervez.']
+    - key: tree-care
+      title: ['Tree care', 'Baumpflege', '树木养护', 'Faápolás']
+      text: ['Prunes old trees and checks that they are safe.', 'Schneidet alte Bäume und prüft ihre Standsicherheit.', '修剪老树并检查其安全性。', 'Idős fákat metsz, és ellenőrzi a biztonságukat.']
+    - key: beekeeping
+      title: ['Beekeeping', 'Imkerei', '养蜂', 'Méhészet']
+      text: ['Keeps bees and sells the honey.', 'Hält Bienen und verkauft den Honig.', '养蜂并销售蜂蜜。', 'Méheket tart, és mézet árul.']
+    - key: soil-analysis
+      title: ['Soil analysis', 'Bodenanalyse', '土壤分析', 'Talajvizsgálat']
+      text: ['Takes soil samples and recommends what to plant.', 'Nimmt Bodenproben und empfiehlt passende Pflanzen.', '采集土壤样本并推荐适宜种植的作物。', 'Talajmintát vesz, és javaslatot tesz az ültethető növényekre.']

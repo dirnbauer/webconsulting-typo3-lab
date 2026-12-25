@@ -9,9 +9,9 @@
   ],
   "title": "MedAtlas Austria: overview film",
   "header": "MedAtlas Austria in 64 seconds",
-  "description": "<p>Medicines and shortages, from the public registers. A narrated tour of the MedAtlas Austria demo, figures as of 4 November 2026, with English captions. Not medical advice.</p>",
-  "mp4": "medatlas-36d393c6.mp4",
-  "poster": "medatlas-poster-36d393c6.webp",
+  "description": "<p>Search MedAtlas by active ingredient. The demo groups products by reported availability so you can compare packages at a glance.</p><p>The film shows a snapshot. Check current stock with a pharmacy and discuss alternatives with a pharmacist or doctor.</p>",
+  "mp4": "medatlas-9831014b.mp4",
+  "poster": "medatlas-poster-738eecc2.webp",
   "vtt": "medatlas-578ad487.en.vtt",
   "duration": 63.596,
   "width": 1920,
@@ -63,9 +63,21 @@
     "burnedIn": false
   },
   "bytes": {
-    "mp4": 5713916,
-    "poster": 49204,
-    "vtt": 830
+    "mp4": 10340402,
+    "poster": 88502,
+    "vtt": 830,
+    "captionTracks": {
+      "en": 830,
+      "de": 995,
+      "hu": 1061,
+      "zh": 917
+    }
   },
-  "generator": "packages/site_package/Build/Film/render-films.mjs"
+  "generator": "packages/site_package/Build/Film/render-films.mjs",
+  "captionTracks": {
+    "en": "medatlas-578ad487.en.vtt",
+    "de": "medatlas-578ad487.de.vtt",
+    "hu": "medatlas-578ad487.hu.vtt",
+    "zh": "medatlas-578ad487.zh.vtt"
+  }
 }

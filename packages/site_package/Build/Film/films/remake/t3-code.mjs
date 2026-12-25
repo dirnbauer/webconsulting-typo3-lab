@@ -1,5 +1,5 @@
 /**
- * t3-code: film of the page /developer-tools/t3-code, design of 2026-12-05. Interim form (film plan section 7;
+ * t3-code: film of the page /dev-tools/t3-code, design of 2026-12-05. Interim form (film plan section 7;
  * planning thread, 2026-12-05): built from what needs nobody's screen, the page (which follows T3 Code's README
  * and user documentation), our diagram, and Homebrew's record of the cask on this Mac. Lines that only a
  * screen could prove (two threads running, a diff view, an approval on the phone) are rewritten to what the
@@ -17,7 +17,7 @@ import { hubFilm } from './design-film.mjs';
 const FOOT = 'packages/site_package/Build/Film/footage/t3-code-f7/';
 const DIAGRAM = 'packages/site_package/Build/Film/footage/developer-tools/diagrams/t3-code-remote@3x.png';
 const LAB = 'webconsulting-typo3-lab.ddev.site';
-const URL = `${LAB}/developer-tools/t3-code/`;
+const URL = `${LAB}/dev-tools/t3-code/`;
 const PAGE = `${FOOT}shots/t3code-960.png`;
 const ok = (text) => ['success', text];
 const dim = (text) => ['muted', text];
@@ -29,7 +29,7 @@ export default Object.fromEntries([hubFilm({
     title: 'T3 Code for TYPO3 work',
     audience: 'One desk for your coding agents, on desktop, web and phone.',
     page: 10677,
-    slug: '/developer-tools/t3-code',
+    slug: '/dev-tools/t3-code',
     url: `https://${URL}`,
     accent: '#a3e635',
     music: 'focus',

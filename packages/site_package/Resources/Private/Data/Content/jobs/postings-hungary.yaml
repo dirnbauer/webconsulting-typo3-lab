@@ -1,0 +1,475 @@
+# Sample jobs of /desiderio/extensions/jobs, written by sitepackage:seed-jobs. Employers,
+# people and positions are invented; cities and postal codes are real.
+postings:
+  php-developer-budapest:
+    company: holdkavics
+    locations:
+      - budapest
+    division: software
+    careerLevel: professional
+    employmentType:
+      - fulltime
+    contract: permanent
+    start: '2027-03-01'
+    salary:
+      - 'HUF 1050000'
+      - 'HUF 1350000'
+      - MONTH
+    posted: '2026-12-01'
+    until: '2027-10-31'
+    benefits:
+      - flex
+      - home2
+      - equipment
+      - health
+    documents: cv
+    remote: ''
+    note: HU
+    title:
+      en: 'PHP Developer'
+      de: 'PHP-Entwickler:in'
+      zh: 'PHP 开发工程师'
+      hu: PHP-fejlesztő
+    intro:
+      en: 'You develop the timetable software of 600 schools.'
+      de: 'Sie entwickeln die Stundenplansoftware von 600 Schulen weiter.'
+      zh: '您将为 600 所学校开发课程表软件。'
+      hu: '600 iskola órarendszoftverét fejleszti.'
+    tasks:
+      en:
+        - 'Build new functions with PHP and PostgreSQL'
+        - 'Make old parts of the code testable'
+        - 'Answer technical questions from support'
+      de:
+        - 'Neue Funktionen mit PHP und PostgreSQL umsetzen'
+        - 'Ältere Codeteile testbar machen'
+        - 'Technische Fragen des Supports beantworten'
+      zh:
+        - '使用 PHP 和 PostgreSQL 开发新功能'
+        - 使旧代码可测试
+        - 解答支持团队的技术问题
+      hu:
+        - 'Új funkciók fejlesztése PHP-val és PostgreSQL-lel'
+        - 'Régi kódrészek tesztelhetővé tétele'
+        - 'Az ügyfélszolgálat technikai kérdéseinek megválaszolása'
+    profile:
+      en:
+        - 'Three years of PHP development'
+        - 'Experience with automated tests'
+        - 'Good Hungarian or English'
+      de:
+        - 'Drei Jahre PHP-Entwicklung'
+        - 'Erfahrung mit automatisierten Tests'
+        - 'Gutes Ungarisch oder Englisch'
+      zh:
+        - '三年 PHP 开发经验'
+        - 有自动化测试经验
+        - 匈牙利语或英语良好
+      hu:
+        - 'Hároméves PHP-fejlesztői tapasztalat'
+        - 'Automatizált tesztek ismerete'
+        - 'Jó magyar- vagy angoltudás'
+  library-support-szeged:
+    company: holdkavics
+    locations:
+      - szeged
+    division: service
+    careerLevel: entry
+    employmentType:
+      - fulltime
+    contract: permanent
+    start: '2027-02-15'
+    salary:
+      - 'HUF 560000'
+      - 'HUF 680000'
+      - MONTH
+    posted: '2026-11-29'
+    until: '2027-08-31'
+    benefits:
+      - mentor
+      - ticket
+      - language
+    documents: cv
+    remote: ''
+    note: HU
+    title:
+      en: 'Library Software Consultant'
+      de: 'Berater:in für Bibliothekssoftware'
+      zh: 图书馆软件顾问
+      hu: 'Könyvtári szoftver tanácsadója'
+    intro:
+      en: 'You introduce city libraries to their new lending software.'
+      de: 'Sie führen Stadtbibliotheken in ihre neue Ausleihsoftware ein.'
+      zh: 您将帮助城市图书馆启用新的借阅软件。
+      hu: 'Városi könyvtáraknak mutatja be az új kölcsönzőszoftvert.'
+    tasks:
+      en:
+        - 'Train library staff on site and online'
+        - 'Move catalogues to the new system'
+        - 'Collect wishes for the development team'
+      de:
+        - 'Bibliothekspersonal vor Ort und online schulen'
+        - 'Kataloge in das neue System übertragen'
+        - 'Wünsche für die Entwicklung sammeln'
+      zh:
+        - 现场及在线培训图书馆员工
+        - 将馆藏目录迁移至新系统
+        - 为开发团队收集需求
+      hu:
+        - 'Könyvtárosok képzése helyszínen és online'
+        - 'Katalógusok átvitele az új rendszerbe'
+        - 'Igények összegyűjtése a fejlesztőknek'
+    profile:
+      en:
+        - 'Training in a library or in IT'
+        - 'Enjoys explaining things'
+        - 'Hungarian, English is welcome'
+      de:
+        - 'Ausbildung im Bibliothekswesen oder in der IT'
+        - 'Freude am Erklären'
+        - 'Ungarisch, Englisch ist willkommen'
+      zh:
+        - '图书馆学或 IT 教育背景'
+        - 乐于讲解
+        - 会匈牙利语，会英语者优先
+      hu:
+        - 'Könyvtárosi vagy informatikai végzettség'
+        - 'Szeret magyarázni'
+        - 'Magyar nyelvtudás, az angol előny'
+  devops-remote-eu:
+    company: holdkavics
+    locations:
+      - remote
+    division: software
+    careerLevel: senior
+    employmentType:
+      - fulltime
+      - contractor
+    contract: permanent
+    start: '2027-04-01'
+    salary:
+      - 'EUR 4200'
+      - 'EUR 5200'
+      - MONTH
+    posted: '2026-12-08'
+    until: '2027-11-30'
+    benefits:
+      - anywhere
+      - equipment
+      - fourday
+    documents: cv
+    remote: eu
+    note: HU
+    title:
+      en: 'DevOps Engineer'
+      de: 'DevOps Engineer (alle Geschlechter)'
+      zh: 'DevOps 工程师'
+      hu: DevOps-mérnök
+    intro:
+      en: 'You operate the servers on which schools work every morning at eight.'
+      de: 'Sie betreiben die Server, auf denen Schulen jeden Morgen um acht Uhr arbeiten.'
+      zh: 您将负责运维学校每天早上八点开始使用的服务器。
+      hu: 'Azokat a szervereket üzemelteti, amelyeken az iskolák minden reggel nyolckor dolgozni kezdenek.'
+    tasks:
+      en:
+        - 'Automate releases with containers and pipelines'
+        - 'Plan backups and practise the restore'
+        - 'Be on call one week in six'
+      de:
+        - 'Veröffentlichungen mit Containern und Pipelines automatisieren'
+        - 'Backups planen und die Wiederherstellung üben'
+        - 'Jede sechste Woche Rufbereitschaft übernehmen'
+      zh:
+        - 使用容器和流水线实现自动化发布
+        - 规划备份并演练恢复
+        - 每六周值班一周
+      hu:
+        - 'Kiadások automatizálása konténerekkel és pipeline-okkal'
+        - 'Mentések tervezése és a visszaállítás gyakorlása'
+        - 'Hathetente egy hét készenlét'
+    profile:
+      en:
+        - 'Several years of Linux administration'
+        - 'Experience with Kubernetes or similar'
+        - 'Good English'
+      de:
+        - 'Mehrjährige Linux-Administration'
+        - 'Erfahrung mit Kubernetes oder Ähnlichem'
+        - 'Gutes Englisch'
+      zh:
+        - '多年 Linux 管理经验'
+        - '有 Kubernetes 或类似平台经验'
+        - 英语良好
+      hu:
+        - 'Többéves Linux-üzemeltetés'
+        - 'Kubernetes vagy hasonló rendszer ismerete'
+        - 'Jó angoltudás'
+  cnc-operator-gyor:
+    company: ronaszel
+    locations:
+      - gyor
+    division: production
+    careerLevel: professional
+    employmentType:
+      - fulltime
+    contract: permanent
+    start: '2027-02-01'
+    salary:
+      - 'HUF 620000'
+      - 'HUF 780000'
+      - MONTH
+    posted: '2026-12-03'
+    until: '2027-09-30'
+    benefits:
+      - shiftplan
+      - lunch
+      - health
+    documents: certificates
+    remote: ''
+    note: HU
+    title:
+      en: 'CNC Machine Operator'
+      de: CNC-Fachkraft
+      zh: 数控机床操作员
+      hu: CNC-gépkezelő
+    intro:
+      en: 'You mill brake parts that stop trains safely.'
+      de: 'Sie fräsen Bremsteile, die Züge sicher anhalten lassen.'
+      zh: 您将铣削确保列车安全制动的部件。
+      hu: 'Olyan fékalkatrészeket mar, amelyek biztonságosan állítják meg a vonatokat.'
+    tasks:
+      en:
+        - 'Set up machines and change tools'
+        - 'Measure parts and correct programs'
+        - 'Keep the workplace clean and safe'
+      de:
+        - 'Maschinen einrichten und Werkzeuge wechseln'
+        - 'Teile messen und Programme korrigieren'
+        - 'Den Arbeitsplatz sauber und sicher halten'
+      zh:
+        - 调试机床并更换刀具
+        - 测量零件并修正程序
+        - 保持工作区清洁安全
+      hu:
+        - 'Gépek beállítása és szerszámcsere'
+        - 'Alkatrészek mérése és programok javítása'
+        - 'A munkahely tisztán és biztonságosan tartása'
+    profile:
+      en:
+        - 'Training as a machine operator'
+        - 'Two years with five-axis machines'
+        - 'Willing to work in two shifts'
+      de:
+        - 'Ausbildung in der Zerspanung'
+        - 'Zwei Jahre Arbeit an Fünf-Achs-Maschinen'
+        - 'Bereitschaft zur Arbeit in zwei Schichten'
+      zh:
+        - 机床操作职业培训
+        - 两年五轴机床操作经验
+        - 愿意两班倒
+      hu:
+        - 'Gépkezelői vagy forgácsolói szakképesítés'
+        - 'Kétéves tapasztalat öttengelyes gépekkel'
+        - 'Két műszak vállalása'
+  maintenance-lead-gyor:
+    company: ronaszel
+    locations:
+      - gyor
+    division: production
+    careerLevel: lead
+    employmentType:
+      - fulltime
+    contract: permanent
+    start: '2027-04-01'
+    salary:
+      - 'HUF 950000'
+      - 'HUF 1150000'
+      - MONTH
+    posted: '2026-12-09'
+    until: '2027-10-31'
+    benefits:
+      - training5
+      - lunch
+      - health
+      - ticket
+    documents: cv
+    remote: ''
+    note: HU
+    title:
+      en: 'Maintenance Team Lead'
+      de: 'Teamleitung Instandhaltung'
+      zh: 设备维护团队负责人
+      hu: 'Karbantartási csoportvezető'
+    intro:
+      en: 'You and nine technicians keep 70 machines running.'
+      de: 'Sie halten mit neun Technikerinnen und Technikern 70 Maschinen in Betrieb.'
+      zh: '您将与九名技术员一起保障 70 台设备的运行。'
+      hu: 'Kilenc technikussal közösen 70 gépet tart üzemben.'
+    tasks:
+      en:
+        - 'Plan maintenance outside production hours'
+        - 'Analyse failures and prevent them'
+        - 'Order spare parts and manage the store'
+      de:
+        - 'Wartungen außerhalb der Produktionszeiten planen'
+        - 'Ausfälle auswerten und vermeiden'
+        - 'Ersatzteile bestellen und das Lager führen'
+      zh:
+        - 安排非生产时段的维护
+        - 分析故障并加以预防
+        - 订购备件并管理仓库
+      hu:
+        - 'Karbantartás tervezése a termelési időn kívül'
+        - 'Meghibásodások elemzése és megelőzése'
+        - 'Pótalkatrészek rendelése és a raktár kezelése'
+    profile:
+      en:
+        - 'Training in mechanics or electrical engineering'
+        - 'Experience in leading a team'
+        - 'Hungarian and basic English'
+      de:
+        - 'Ausbildung in Mechanik oder Elektrotechnik'
+        - 'Erfahrung in der Teamleitung'
+        - 'Ungarisch und Grundkenntnisse in Englisch'
+      zh:
+        - 机械或电气职业培训
+        - 有团队领导经验
+        - 会匈牙利语，具备基础英语能力
+      hu:
+        - 'Gépész vagy elektrotechnikai végzettség'
+        - 'Csapatvezetői tapasztalat'
+        - 'Magyar és alapfokú angol nyelvtudás'
+  payroll-specialist-gyor:
+    company: ronaszel
+    locations:
+      - gyor
+    division: office
+    careerLevel: professional
+    employmentType:
+      - parttime
+    contract: fixed12
+    start: '2027-03-01'
+    salary:
+      - 'HUF 410000'
+      - 'HUF 490000'
+      - MONTH
+    posted: '2026-12-12'
+    until: '2027-06-30'
+    benefits:
+      - flex
+      - home2
+      - health
+    documents: cv
+    remote: ''
+    note: HU
+    title:
+      en: 'Payroll Specialist, 30 hours'
+      de: 'Fachkraft Lohnverrechnung, 30 Stunden'
+      zh: '薪资核算专员（每周 30 小时）'
+      hu: 'Bérszámfejtő, heti 30 óra'
+    intro:
+      en: 'You make sure that 260 people receive the right pay on time.'
+      de: 'Sie sorgen dafür, dass 260 Menschen pünktlich den richtigen Lohn erhalten.'
+      zh: '您将确保 260 人按时获得准确的薪资。'
+      hu: 'Gondoskodik arról, hogy 260 ember időben és pontosan megkapja a bérét.'
+    tasks:
+      en:
+        - 'Record working hours, holidays and sick leave'
+        - 'Prepare payroll and reports to the authorities'
+        - 'Answer questions about payslips'
+      de:
+        - 'Arbeitszeiten, Urlaube und Krankenstände erfassen'
+        - 'Lohnabrechnung und Meldungen an Behörden erstellen'
+        - 'Fragen zur Abrechnung beantworten'
+      zh:
+        - 记录工时、休假和病假
+        - 编制工资单及向主管部门的申报
+        - 解答有关工资单的问题
+      hu:
+        - 'Munkaidő, szabadság és betegszabadság rögzítése'
+        - 'Bérszámfejtés és hatósági bejelentések készítése'
+        - 'Bérjegyzékkel kapcsolatos kérdések megválaszolása'
+    profile:
+      en:
+        - 'Certificate in payroll accounting'
+        - 'Knowledge of Hungarian labour law'
+        - 'Careful with personal data'
+      de:
+        - 'Abschluss in Lohnverrechnung'
+        - 'Kenntnis des ungarischen Arbeitsrechts'
+        - 'Sorgfältiger Umgang mit Personaldaten'
+      zh:
+        - 薪资核算证书
+        - 熟悉匈牙利劳动法
+        - 谨慎处理个人数据
+      hu:
+        - 'Bérügyintézői képesítés'
+        - 'A magyar munkajog ismerete'
+        - 'Gondos adatkezelés'
+  data-analyst-remote-hungary:
+    company: holdkavics
+    locations:
+      - remote
+    division: data
+    careerLevel: entry
+    employmentType:
+      - parttime
+    contract: permanent
+    start: '2027-03-15'
+    salary:
+      - 'HUF 480000'
+      - 'HUF 600000'
+      - MONTH
+    posted: '2026-12-14'
+    until: '2027-08-31'
+    benefits:
+      - anywhere
+      - mentor
+      - training5
+    documents: work
+    remote: hungary
+    note: HU
+    title:
+      en: 'Junior Data Analyst, 30 hours'
+      de: 'Junior-Datenanalyst:in, 30 Stunden'
+      zh: '初级数据分析师（每周 30 小时）'
+      hu: 'Junior adatelemző, heti 30 óra'
+    intro:
+      en: 'You show libraries which books are read and when.'
+      de: 'Sie zeigen Bibliotheken, welche Bücher wann gelesen werden.'
+      zh: 您将向图书馆展示哪些书籍在何时被借阅。
+      hu: 'Megmutatja a könyvtáraknak, mely könyveket mikor olvassák.'
+    tasks:
+      en:
+        - 'Build reports and charts'
+        - 'Check data for errors and gaps'
+        - 'Explain results in plain words'
+      de:
+        - 'Berichte und Diagramme erstellen'
+        - 'Daten auf Fehler und Lücken prüfen'
+        - 'Ergebnisse in einfachen Worten erklären'
+      zh:
+        - 制作报告和图表
+        - 检查数据中的错误和缺失
+        - 用简单易懂的语言说明结果
+      hu:
+        - 'Jelentések és diagramok készítése'
+        - 'Adatok ellenőrzése hibák és hiányok szempontjából'
+        - 'Eredmények közérthető magyarázata'
+    profile:
+      en:
+        - 'Studies with statistics or comparable knowledge'
+        - 'First experience with SQL'
+        - Hungarian
+      de:
+        - 'Studium mit Statistik oder vergleichbare Kenntnisse'
+        - 'Erste Erfahrung mit SQL'
+        - Ungarisch
+      zh:
+        - 修读过统计学或具备同等知识
+        - '有 SQL 初步经验'
+        - 会匈牙利语
+      hu:
+        - 'Statisztikai tanulmányok vagy hasonló ismeretek'
+        - 'Kezdeti SQL-tapasztalat'
+        - 'Magyar nyelvtudás'

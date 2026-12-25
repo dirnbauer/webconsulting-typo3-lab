@@ -2,23 +2,20 @@
 #
 # ddev check-powermail: the one local proof, before a merge, of what GitHub CI
 # cannot check. Powermail 14 and Powermail Conditions 14 come from in2code's
-# Early Access Packagist; its token lives only in Coolify and in
+# Early Access Packagist; its token lives only in the GitLab image build and in
 # ~/.config/in2code/eap-packagist-token on this machine, so CI drops both
 # packages (Build/Scripts/ci-drop-private-packages.php). This script checks,
 # against the DDEV instance of the checkout it runs in:
 #
-#   1. patch declarations: every patch is locked with its sha256 and is a
-#      well-formed diff (the static guard CI runs too)
+#   1. check that dependency patches are disabled
 #   2. composer validate
 #   3. the installed in2code packages are exactly the ones composer.lock names
-#   4. a fresh reinstall from in2code applies all four lab patches (Composer
-#      aborts on a patch that does not apply), then dump-autoload
-#   5. the installed code contains every patch (un-patched in a scratch copy)
-#   6. the lab's unit tests and webcon_jev's unit tests (at the locked commit)
+#   4. reinstall the original packages and regenerate the autoloader
+#   5. the lab's unit tests and webcon_jev's unit tests (at the locked commit)
 #      against this vendor/
-#   7. the Powermail, Conditions and Jev journeys in Playwright
-#   8. composer audit, including the two in2code packages
-#   9. no file holds the token afterwards
+#   6. the Powermail, Conditions and Jev journeys in Playwright
+#   7. composer audit, including the two in2code packages
+#   8. no file holds the token afterwards
 #
 # It prints one PASS/FAIL summary and exits 0 only when everything passed.
 # A full pass is recorded (by content fingerprint) for the opt-in pre-push
@@ -208,8 +205,8 @@ vendor_digest() {
 step_reinstall() {
   local before after
   before="$(vendor_digest)" || return 1
-  if ! composer_with_token reinstall in2code/powermail in2code/powermail_cleaner in2code/powermail_cond --no-progress; then
-    echo "Composer could not reinstall the in2code packages with their patches: a patch that no longer applies aborts here, as it aborts the Coolify build." >&2
+  if ! composer_with_token reinstall in2code/powermail in2code/powermail_cond --no-progress; then
+    echo "Composer could not reinstall the in2code packages from the private repository." >&2
     blocked="the reinstall failed"
     return 1
   fi
@@ -233,9 +230,9 @@ step_reinstall() {
   in_web bash -c 'rm -rf /tmp/opcache/* 2>/dev/null' || true
   after="$(vendor_digest)" || return 1
   if [[ "${before}" != "${after}" ]]; then
-    echo "The installed in2code code differed from a clean install with the patches; it is clean now."
+    echo "The installed in2code code differed from a clean install from the private repository; it is clean now."
   else
-    echo "The installed code was already identical to a clean install with the patches."
+    echo "The installed code was already identical to a clean install from the private repository."
   fi
   # Always flush: a request that arrived while the packages were briefly
   # absent can have cached a configuration without Powermail ("The default
@@ -243,10 +240,6 @@ step_reinstall() {
   in_web ${lock_prefix[@]+"${lock_prefix[@]}"} vendor/bin/typo3 cache:flush || return 1
   # Rebuild the TCA schema and DI container here, not in the next web request (wp24).
   in_web ${lock_prefix[@]+"${lock_prefix[@]}"} vendor/bin/typo3 cache:warmup --group system >/dev/null || return 1
-}
-
-step_patches() {
-  in_web php Build/Scripts/check-powermail.php patches
 }
 
 step_audit() {
@@ -375,15 +368,14 @@ step_token_scan() {
   echo "No file in the project, var/, Composer's state or the container's temp and Composer directories contains the token."
 }
 
-run_step "Patch declarations (static, same as CI)" step_declarations
+run_step "No dependency patches" step_declarations
 run_step "composer validate" step_validate
 run_step "Installed in2code packages match composer.lock" step_installed
 if [[ ${reinstall} -eq 1 ]]; then
-  run_step "Reinstall from in2code: all patches apply, dump-autoload" step_reinstall
+  run_step "Reinstall from in2code: original packages, dump-autoload" step_reinstall
 else
   record SKIP "Reinstall from in2code" "--no-reinstall"
 fi
-run_step "Installed code contains every lab patch" step_patches
 if [[ -z "${blocked}" && ${failed} -eq 1 ]]; then
   blocked="the install is not proven"
 fi

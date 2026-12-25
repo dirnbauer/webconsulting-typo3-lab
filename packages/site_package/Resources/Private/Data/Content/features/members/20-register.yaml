@@ -1,0 +1,49 @@
+key: membersregister
+parent: members
+slug: /desiderio/extensions/members/register
+uid: 10916
+title:
+  en: 'Register as a member'
+  de: 'Als Mitglied registrieren'
+  zh: '注册会员'
+  hu: 'Regisztráció tagként'
+nav_title:
+  en: 'Register'
+  de: 'Registrieren'
+  zh: '注册'
+  hu: 'Regisztráció'
+description:
+  en: 'Create a demo account, confirm it and log in to the member area.'
+  de: 'Legen Sie ein Demokonto an, bestätigen Sie es und melden Sie sich im Mitgliederbereich an.'
+  zh: '创建演示账户，确认后即可登录会员区。'
+  hu: 'Hozzon létre egy demófiókot, erősítse meg, és jelentkezzen be a tagi területre.'
+blocks:
+  - id: intro
+    type: hero
+    header:
+      en: 'Register as a member'
+      de: 'Als Mitglied registrieren'
+      zh: '注册会员'
+      hu: 'Regisztráció tagként'
+    text:
+      en: 'Create a member account, confirm it and log in. With it you can open the profile, the member directory and the protected downloads. This is a demonstration: please use an invented name and a password you use nowhere else.'
+      de: 'Legen Sie ein Mitgliedskonto an, bestätigen Sie es und melden Sie sich an. Danach stehen Ihnen das Profil, das Mitgliederverzeichnis und die geschützten Downloads offen. Dies ist eine Demo: Bitte verwenden Sie einen erfundenen Namen und ein Passwort, das Sie sonst nirgends nutzen.'
+      zh: '创建会员账户，确认后即可登录，并使用个人资料、会员名录和受保护的下载。这是一个演示：请使用虚构的姓名，以及您在其他地方都不使用的密码。'
+      hu: 'Hozzon létre tagsági fiókot, erősítse meg, majd jelentkezzen be. Ezután megnyithatja a profilját, a tagnévsort és a védett letöltéseket. Ez bemutató: kérjük, kitalált nevet és olyan jelszót adjon meg, amelyet máshol nem használ.'
+  - id: form
+    type: plugin
+    ctype: femanager_registration
+  - id: rules
+    type: callout
+    space: joined
+    variant: info
+    header:
+      en: 'This is a demo'
+      de: 'Das ist eine Demo'
+      zh: '这是演示'
+      hu: 'Ez egy demó'
+    html:
+      en: '<p>Please do not use your real name or a password you use elsewhere. The demo displays the confirmation email on the next page instead of sending it. Whatever address you enter, it is stored as your username with the ending @example.org.</p>'
+      de: '<p>Bitte verwenden Sie weder Ihren echten Namen noch ein Passwort, das Sie anderswo nutzen. Die Demo verschickt keine E-Mails: Die Bestätigungs-E-Mail erscheint direkt auf der nächsten Seite. Welche Adresse Sie auch eingeben, gespeichert wird Ihr Benutzername mit der Endung @example.org.</p>'
+      zh: '<p>请不要使用您的真实姓名或在其他地方使用的密码。本演示不会发送邮件：您将在下一页直接看到确认邮件。无论您输入什么邮箱，系统都会将其保存为“用户名@example.org”。</p>'
+      hu: '<p>Kérjük, ne a valódi nevét és ne máshol is használt jelszavát adja meg. A demó nem küld e-mailt: a megerősítő levelet a következő oldalon olvashatja el. Bármilyen címet ad meg, a rendszer a felhasználónevét tárolja @example.org végződéssel.</p>'

@@ -10,6 +10,8 @@ use TYPO3\CMS\Core\Database\Query\QueryBuilder;
 use TYPO3\CMS\Core\DataHandling\DataHandler;
 use TYPO3\CMS\Core\DataHandling\Model\CorrelationId;
 use TYPO3\CMS\Core\DataHandling\TableColumnType;
+use TYPO3\CMS\Core\Resource\File;
+use TYPO3\CMS\Core\Resource\StorageRepository;
 use TYPO3\CMS\Core\Schema\Capability\FieldCapability;
 use TYPO3\CMS\Core\Schema\Capability\LanguageAwareSchemaCapability;
 use TYPO3\CMS\Core\Schema\Capability\TcaSchemaCapability;
@@ -42,6 +44,7 @@ final class SiteTranslator
     private TranslationMemory $memory;
     private TranslationScope $scope;
     private int $language = 0;
+    private bool $dryRun = true;
 
     /** @var array<string, array{source: string, role: string, where: array<string, true>}> normalised source => report */
     private array $missing = [];
@@ -69,6 +72,7 @@ final class SiteTranslator
         private readonly ConnectionPool $connectionPool,
         private readonly TcaSchemaFactory $tcaSchemaFactory,
         private readonly ContentCollector $collector,
+        private readonly StorageRepository $storageRepository,
     ) {
         // Replaced at the start of every translate() call.
         $this->memory = new TranslationMemory('');
@@ -93,6 +97,7 @@ final class SiteTranslator
         $this->memory = $memory;
         $this->scope = $scope;
         $this->language = $language;
+        $this->dryRun = $dryRun;
         $this->missing = [];
         $this->copied = [];
         $this->dataMap = [];
@@ -197,22 +202,22 @@ final class SiteTranslator
                 continue;
             }
             $hasContent = !in_array($page['doktype'], self::CONTENT_DOKTYPES_WITHOUT_CONTENT, true);
-            if ($hasContent) {
-                if ($filter->includesTable(TranslationFilter::PAGES)) {
-                    $pages[] = ['uid' => $page['uid']];
-                }
-                if ($filter->includesTable(TranslationFilter::CONTENT)) {
-                    foreach ($this->defaultRows('tt_content', ['pid' => $page['uid']], ['colPos', 'sorting']) as $row) {
-                        $records[] = ['tt_content', $this->int($row['uid'] ?? 0)];
-                    }
+            // Folder records (including event content) keep their own seeders.
+            $recordFolder = $page['doktype'] === 254 && in_array($page['slug'], $this->scope->recordFolders, true);
+            if (($hasContent || $recordFolder) && $filter->includesTable(TranslationFilter::PAGES)) {
+                $pages[] = ['uid' => $page['uid']];
+            }
+            if ($hasContent && $filter->includesTable(TranslationFilter::CONTENT)) {
+                foreach ($this->defaultUids('tt_content', ['pid' => $page['uid']], ['colPos', 'sorting']) as $uid) {
+                    $records[] = ['tt_content', $uid];
                 }
             }
             foreach ($this->scope->recordTables as $table) {
                 if (!$filter->includesTable($table) || !$this->tcaSchemaFactory->has($table)) {
                     continue;
                 }
-                foreach ($this->defaultRows($table, ['pid' => $page['uid']], ['sorting', 'uid']) as $row) {
-                    $records[] = [$table, $this->int($row['uid'] ?? 0)];
+                foreach ($this->defaultUids($table, ['pid' => $page['uid']], ['sorting', 'uid']) as $uid) {
+                    $records[] = [$table, $uid];
                 }
             }
         }
@@ -270,7 +275,7 @@ final class SiteTranslator
             // translation keeps the value it got when it was made, and a
             // seeder that changes the source later (the styleguide seed sets
             // tx_desiderio_h1_sronly on pages whose hero shows the title)
-            // left /de|zh|hu/features/blog with a visible second title.
+            // left /de|zh|hu/desiderio/extensions/blog with a visible second title.
             $columns = $GLOBALS['TCA']['pages']['columns'] ?? [];
             $changes = [...$changes, ...self::excludedScalarChanges(is_array($columns) ? $columns : [], $source, $translation)];
             $changes = [...$changes, ...self::linkChanges(is_array($columns) ? $columns : [], $source, $translation, fn(string $link): ?string => $this->memory->entry($link))];
@@ -352,6 +357,30 @@ final class SiteTranslator
             $columns = $GLOBALS['TCA'][$table]['columns'] ?? [];
             $changes = [...$changes, ...self::excludedScalarChanges(is_array($columns) ? $columns : [], $source, $translation)];
             $changes = [...$changes, ...self::linkChanges(is_array($columns) ? $columns : [], $source, $translation, fn(string $link): ?string => $this->memory->entry($link))];
+            // A converted section heading retains its old alignment in translated
+            // rows. A split hero needs both layout fields to show the image.
+            if ($table === 'tt_content' && ($source['CType'] ?? '') === 'desiderio_hero'
+                && ($source['variant'] ?? '') === 'split'
+                && str_starts_with($this->string($source['rowDescription'] ?? ''), 'devtools:')
+            ) {
+                foreach (['variant', 'image_position'] as $name) {
+                    $this->addChange($changes, $translation, $name, $this->string($source[$name]));
+                }
+            }
+            // Guide translations share the media position defined in the source YAML.
+            // Content Blocks makes this select editable in each language.
+            if ($table === 'tt_content' && ($source['CType'] ?? '') === 'desiderio_textmedia'
+                && str_starts_with($this->string($source['rowDescription'] ?? ''), 'devtools:')
+            ) {
+                $this->addChange($changes, $translation, 'shadcn_layout', $this->string($source['shadcn_layout'] ?? ''));
+            }
+            // A highlight box, such as the thank-you at the end of a page, has the
+            // same frame and alignment in every language.
+            if ($table === 'tt_content' && ($source['CType'] ?? '') === 'desiderio_contenthighlight') {
+                foreach (['variant', 'alignment'] as $name) {
+                    $this->addChange($changes, $translation, $name, $this->string($source[$name] ?? ''));
+                }
+            }
             // Record slugs (news, tags, categories) of a new translation are
             // the source's, not one built from the "[Translate to …]" title
             // that localize starts from, so detail URLs match across languages.
@@ -378,10 +407,9 @@ final class SiteTranslator
             if ($children === null) {
                 continue;
             }
-            [$childTable, $childRows] = $children;
+            [$childTable, $childUids] = $children;
             $unsynchronized = false;
-            foreach ($childRows as $childRow) {
-                $childUid = $this->int($childRow['uid'] ?? 0);
+            foreach ($childUids as $childUid) {
                 if ($this->translationUid($childTable, $childUid) === null) {
                     $unsynchronized = true;
                     continue;
@@ -394,8 +422,8 @@ final class SiteTranslator
             }
             if (!$syncOnly && $translationUid === null) {
                 // Dry run or a failed localize: still report what the children need.
-                foreach ($childRows as $childRow) {
-                    $this->planRecord($childTable, $this->int($childRow['uid'] ?? 0), false, $depth + 1);
+                foreach ($childUids as $childUid) {
+                    $this->planRecord($childTable, $childUid, false, $depth + 1);
                 }
             }
         }
@@ -436,6 +464,12 @@ final class SiteTranslator
                     $alternative = $this->string($reference['file_alternative'] ?? '');
                 }
                 $changes = [];
+                // Screenshots with translated UI keep their connected FAL reference.
+                // Only an explicit file mapping in the site's memory changes its target.
+                $image = $this->memory->entry('file:' . $this->string($reference['identifier'] ?? ''));
+                if ($image !== null && $translated !== null) {
+                    $this->addChange($changes, $translated, 'uid_local', $this->localizedImage($image));
+                }
                 $this->addChange($changes, $translated, 'alternative', $this->translatedValue('sys_file_reference', 'alternative', $alternative, FieldRole::Alt, $where));
                 foreach (['title' => FieldRole::Headline, 'description' => FieldRole::Other] as $column => $role) {
                     $this->addChange($changes, $translated, $column, $this->translatedValue('sys_file_reference', $column, $this->string($reference[$column] ?? ''), $role, $where));
@@ -742,7 +776,7 @@ final class SiteTranslator
     }
 
     /**
-     * @return array{0: string, 1: list<array<string, mixed>>}|null
+     * @return array{0: string, 1: list<int>}|null
      */
     private function inlineChildren(FieldTypeInterface $field, string $parentTable, int $parentUid): ?array
     {
@@ -768,7 +802,7 @@ final class SiteTranslator
         }
         $sorting = $this->string($config['foreign_sortby'] ?? '');
 
-        return [$childTable, $this->defaultRows($childTable, $conditions, $sorting !== '' ? [$sorting] : ['uid'], true)];
+        return [$childTable, $this->defaultUids($childTable, $conditions, $sorting !== '' ? [$sorting] : ['uid'], true)];
     }
 
     /**
@@ -780,8 +814,9 @@ final class SiteTranslator
     {
         $queryBuilder = $this->queryBuilder('sys_file_reference');
         $rows = $queryBuilder
-            ->select('r.uid', 'r.alternative', 'r.title', 'r.description', 'r.link', 'm.alternative AS file_alternative')
+            ->select('r.uid', 'r.alternative', 'r.title', 'r.description', 'r.link', 'm.alternative AS file_alternative', 'f.identifier')
             ->from('sys_file_reference', 'r')
+            ->leftJoin('r', 'sys_file', 'f', 'f.uid = r.uid_local')
             ->leftJoin('r', 'sys_file_metadata', 'm', 'm.file = r.uid_local AND m.sys_language_uid = 0')
             ->where(
                 $queryBuilder->expr()->eq('r.tablenames', $queryBuilder->createNamedParameter($table)),
@@ -797,6 +832,28 @@ final class SiteTranslator
             ->fetchAllAssociative();
 
         return array_values($rows);
+    }
+
+    private function localizedImage(string $image): int
+    {
+        $source = __DIR__ . '/../../Resources/Private/ContentImages/' . $image;
+        if (!preg_match('#^[a-z0-9/-]+-[0-9a-f]{8}\.webp$#D', $image) || !is_file($source)) {
+            throw new \RuntimeException('Invalid localized screenshot: ' . $image);
+        }
+        $storage = $this->storageRepository->getDefaultStorage() ?? throw new \RuntimeException('No default file storage.');
+        $name = basename($image);
+        $root = $storage->getRootLevelFolder(false);
+        $folder = $root->hasFolder('content-images') ? $root->getSubfolder('content-images') : null;
+        $file = $folder?->getFile($name);
+        if ($file instanceof File) {
+            return $file->getUid();
+        }
+        // A missing file counts as a planned change without importing it in a dry run.
+        if ($this->dryRun) {
+            return 0;
+        }
+        $folder ??= $root->createFolder('content-images');
+        return $storage->addFile($source, $folder, $name, removeOriginal: false)->getUid();
     }
 
     private function translationUid(string $table, int $uid): ?int
@@ -838,12 +895,12 @@ final class SiteTranslator
      *
      * @param array<string, scalar> $conditions
      * @param list<string> $orderBy
-     * @return list<array<string, mixed>>
+     * @return list<int>
      */
-    private function defaultRows(string $table, array $conditions, array $orderBy, bool $includeHidden = false): array
+    private function defaultUids(string $table, array $conditions, array $orderBy, bool $includeHidden = false): array
     {
         $queryBuilder = $this->queryBuilder($table);
-        $queryBuilder->select('*')->from($table);
+        $queryBuilder->select('uid')->from($table);
         foreach ($conditions as $column => $value) {
             $queryBuilder->andWhere($queryBuilder->expr()->eq(
                 $column,
@@ -865,7 +922,7 @@ final class SiteTranslator
             }
         }
 
-        return array_values($queryBuilder->executeQuery()->fetchAllAssociative());
+        return array_map($this->int(...), $queryBuilder->executeQuery()->fetchFirstColumn());
     }
 
     private function liveOnly(QueryBuilder $queryBuilder, string $table): void

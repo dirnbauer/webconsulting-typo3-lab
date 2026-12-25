@@ -1,0 +1,43 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers"
+      xmlns:d="http://typo3.org/ns/Webconsulting/Desiderio/Components/ComponentCollection"
+      xmlns:shop="http://typo3.org/ns/Webconsulting/SitePackage/Components/ShopCollection"
+      data-namespace-typo3-fluid="true">
+<f:argument name="images" type="array" />
+<f:argument name="label" type="string" />
+<div class="nook-gallery" data-gallery="" role="group" aria-label="{label}">
+    <f:if condition="{images}">
+        <f:then>
+            <div class="nook-track" data-track="" tabindex="0">
+                <f:for each="{images}" as="photo" iteration="i">
+                    <a href="{f:uri.image(image:photo)}" data-zoom="" aria-label="{f:translate(key: 'site_package.nook:zoom')} · {photo.alternative}">
+                        <f:image image="{photo}" maxWidth="1240" loading="{f:if(condition:i.isFirst,then:'eager',else:'lazy')}" decoding="async" alt="{photo.alternative}" />
+                    </a>
+                </f:for>
+            </div>
+            <div class="nook-thumbs" hidden="hidden" data-thumbs="">
+                <f:for each="{images}" as="photo" iteration="i">
+                    <button type="button" aria-pressed="{f:if(condition:i.isFirst,then:'true',else:'false')}" data-index="{i.index}">
+                        <f:image image="{photo}" maxWidth="172" alt="{photo.alternative}" />
+                    </button>
+                </f:for>
+                <button type="button" class="nook-enlarge" data-enlarge="" aria-label="{f:translate(key:'site_package.nook:zoom')}"><shop:mark name="expand" /></button>
+            </div>
+            <dialog class="nook-viewer" aria-label="{label}">
+                <form method="dialog"><button type="submit" aria-label="{f:translate(key:'site_package.nook:close')}"><d:atom.icon name="x" /></button></form>
+                <div data-full-photo=""></div>
+                <f:if condition="{images -> f:count()} > 1">
+                    <div class="nook-photo-controls">
+                        <button type="button" data-photo-step="-1" aria-label="{f:translate(key:'site_package.nook:previousPhoto')}"><d:atom.icon name="arrow-left" size="sm" /></button>
+                        <span role="status" aria-atomic="true">
+                            <span data-photo-position=""></span> / {images -> f:count()}
+                            <span class="sr-only" data-photo-description=""></span>
+                        </span>
+                        <button type="button" data-photo-step="1" aria-label="{f:translate(key:'site_package.nook:nextPhoto')}"><d:atom.icon name="arrow-right" size="sm" /></button>
+                    </div>
+                </f:if>
+            </dialog>
+        </f:then>
+        <f:else><span class="nook-no-photo" aria-hidden="true">Nook</span></f:else>
+    </f:if>
+</div>
+</html>

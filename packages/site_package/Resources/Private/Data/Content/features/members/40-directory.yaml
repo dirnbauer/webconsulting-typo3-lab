@@ -1,0 +1,55 @@
+key: membersdirectory
+parent: members
+slug: /desiderio/extensions/members/directory
+uid: 10918
+fe_group: '-2'
+title:
+  en: 'Member directory'
+  de: 'Mitgliederverzeichnis'
+  zh: '会员名录'
+  hu: 'Tagnévsor'
+nav_title:
+  en: 'Member directory'
+  de: 'Mitgliederverzeichnis'
+  zh: '会员名录'
+  hu: 'Tagnévsor'
+description:
+  en: 'Forty sample members. Only logged-in members see this page.'
+  de: 'Vierzig Beispielmitglieder. Diese Seite sehen nur angemeldete Mitglieder.'
+  zh: '四十位示例会员。只有登录的会员才能看到此页面。'
+  hu: 'Negyven mintatag. Ezt az oldalt csak a bejelentkezett tagok látják.'
+blocks:
+  - id: intro
+    type: hero
+    header:
+      en: 'Member directory'
+      de: 'Mitgliederverzeichnis'
+      zh: '会员名录'
+      hu: 'Tagnévsor'
+    text:
+      en: 'Find members by name, company or city and open their profiles. The directory is visible only to people who are logged in, so contact details stay within the community.'
+      de: 'Finden Sie Mitglieder nach Name, Firma oder Ort und öffnen Sie ihre Profile. Das Verzeichnis sehen nur angemeldete Personen. So bleiben Kontaktdaten innerhalb der Community.'
+      zh: '按姓名、公司或城市查找会员并打开其个人资料。只有登录用户才能看到此名录，因此联系方式仅在会员之间可见。'
+      hu: 'Keressen tagokat név, cég vagy város szerint, és nyissa meg a profiljukat. A névsort csak bejelentkezett tagok látják, így az elérhetőségek a közösségen belül maradnak.'
+  - id: list
+    type: plugin
+    ctype: femanager_list
+    pages: membersrecords
+    flexform:
+      list:
+        settings.list.filterActivate: '1'
+        settings.list.orderby: last_name
+        settings.list.sorting: asc
+  - id: note
+    type: callout
+    variant: info
+    header:
+      en: 'Sample members only'
+      de: 'Nur Beispielmitglieder'
+      zh: '仅包含示例会员'
+      hu: 'Csak mintatagok'
+    html:
+      en: '<p>All people and companies in this list are invented. Accounts created by visitors do not appear here.</p>'
+      de: '<p>Alle Personen und Firmen in dieser Liste sind erfunden. Konten, die Besucherinnen und Besucher anlegen, erscheinen hier nicht.</p>'
+      zh: '<p>此名录中的所有人物和公司均为虚构。访客创建的账户不会显示在这里。</p>'
+      hu: '<p>A listában szereplő összes személy és cég kitalált. A látogatók által létrehozott fiókok itt nem jelennek meg.</p>'

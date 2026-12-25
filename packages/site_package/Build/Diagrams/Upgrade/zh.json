@@ -1,0 +1,182 @@
+{
+  "schema_version": 2,
+  "diagram_type": "workflow",
+  "meta": {
+    "title": "逐步升级至 TYPO3 14",
+    "locale": "zh-CN",
+    "output": "typo3-upgrade-zh.html",
+    "quality_profile": "showcase"
+  },
+  "lanes": [
+    {
+      "id": "team",
+      "label": "项目组"
+    },
+    {
+      "id": "upgrade",
+      "label": "升级技能"
+    },
+    {
+      "id": "test",
+      "label": "验证"
+    }
+  ],
+  "mainPath": [
+    "scope",
+    "before",
+    "migrate",
+    "specialists",
+    "compare",
+    "release",
+    "design"
+  ],
+  "nodes": [
+    {
+      "id": "scope",
+      "lane": "team",
+      "col": 0,
+      "type": "external",
+      "label": "盘点",
+      "sublabel": "页面与扩展",
+      "icon": "person"
+    },
+    {
+      "id": "before",
+      "lane": "test",
+      "col": 0,
+      "type": "database",
+      "label": "采集基准",
+      "sublabel": "两次结果一致",
+      "icon": "database"
+    },
+    {
+      "id": "migrate",
+      "lane": "upgrade",
+      "col": 1,
+      "type": "backend",
+      "label": "升级核心",
+      "sublabel": "12 → 13.4 → 14.3",
+      "icon": "active"
+    },
+    {
+      "id": "specialists",
+      "lane": "upgrade",
+      "col": 2,
+      "type": "backend",
+      "label": "专项处理",
+      "sublabel": "区块、搜索、权限",
+      "icon": "backend"
+    },
+    {
+      "id": "compare",
+      "lane": "test",
+      "col": 3,
+      "type": "security",
+      "label": "对比",
+      "sublabel": "相同页面",
+      "icon": "decision"
+    },
+    {
+      "id": "fix",
+      "lane": "test",
+      "col": 4,
+      "type": "backend",
+      "label": "针对性修复",
+      "sublabel": "数据、布局、测量",
+      "icon": "backend"
+    },
+    {
+      "id": "release",
+      "lane": "team",
+      "col": 4,
+      "type": "security",
+      "label": "人工批准",
+      "sublabel": "人工核查依据",
+      "icon": "person"
+    },
+    {
+      "id": "design",
+      "lane": "team",
+      "col": 5,
+      "type": "frontend",
+      "label": "改进设计",
+      "sublabel": "单独验收",
+      "icon": "success"
+    }
+  ],
+  "edges": [
+    {
+      "id": "scope-before",
+      "from": "scope",
+      "to": "before",
+      "variant": "emphasis"
+    },
+    {
+      "id": "before-migrate",
+      "from": "before",
+      "to": "migrate",
+      "variant": "emphasis"
+    },
+    {
+      "id": "migrate-specialists",
+      "from": "migrate",
+      "to": "specialists",
+      "variant": "emphasis"
+    },
+    {
+      "id": "specialists-compare",
+      "from": "specialists",
+      "to": "compare",
+      "variant": "emphasis"
+    },
+    {
+      "id": "compare-release",
+      "from": "compare",
+      "to": "release",
+      "variant": "emphasis",
+      "fromSide": "top",
+      "toSide": "left",
+      "label": "一致"
+    },
+    {
+      "id": "release-design",
+      "from": "release",
+      "to": "design",
+      "variant": "emphasis"
+    },
+    {
+      "id": "deviation",
+      "from": "compare",
+      "to": "fix",
+      "label": "差异",
+      "role": "error",
+      "variant": "security"
+    },
+    {
+      "id": "retry",
+      "from": "fix",
+      "to": "compare",
+      "role": "return",
+      "variant": "dashed",
+      "fromSide": "bottom",
+      "toSide": "bottom",
+      "route": "bottom-channel"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "cyan",
+      "title": "升级前",
+      "items": [
+        "先解决测量不稳定的问题。"
+      ]
+    },
+    {
+      "dot": "emerald",
+      "title": "修复后",
+      "items": [
+        "仅复查受影响的页面。"
+      ]
+    }
+  ]
+}

@@ -5,7 +5,7 @@ declare(strict_types=1);
 namespace Webconsulting\SitePackage\NetresearchTalk;
 
 /**
- * The Netresearch talk pages as one content payload, read from the files of
+ * The Lufox talk pages as one content payload, read from the files of
  * Resources/Private/Data/Content/netresearch-talk/ and made ready for
  * sitepackage:content:apply.
  *

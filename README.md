@@ -9,6 +9,36 @@ content editing, search, forms, APIs and governed agent workflows.
 [Poppy + Pi Durable](docs/poppy.md) ·
 [GitHub](https://github.com/dirnbauer/webconsulting-typo3-lab)
 
+> **Building a new TYPO3 extension?** Reuse Desiderio’s ten Fluid components
+> for lists, detail pages and search. Extbase records and Solr results share
+> the same cards, icons and pagination.
+> [Explore the design concept](docs/plans/2026-12-20-record-views-one-design.md)
+> or [start with the Fluid example](https://github.com/dirnbauer/desiderio/blob/main/Documentation/Developer/RecordViews.rst).
+
+## Install your own copy (DDEV installer)
+
+Run the complete lab on your computer, with every page, element and film, in
+one command. Three separate downloads:
+
+- [`install.txt`](https://typo3-lab.webconsulting.at/fileadmin/_downloads/install.txt): the installer, a Bash script (about 6 KB)
+- [`db-public.zip`](https://typo3-lab.webconsulting.at/fileadmin/_downloads/db-public.zip): the database (about 7 MB)
+- [`fileadmin-public.zip`](https://typo3-lab.webconsulting.at/fileadmin/_downloads/fileadmin-public.zip): images, films and documents (about 1.4 GB)
+
+You need DDEV 1.25.4 or newer with Docker Desktop or OrbStack, Git and about
+6 GB of free disk space. The installer fetches and checks both archives itself:
+
+```bash
+curl -fLO https://typo3-lab.webconsulting.at/fileadmin/_downloads/install.txt
+bash install.txt          # optional before: export IN2CODE_PACKAGIST_TOKEN=... for Powermail
+```
+
+After 20 to 40 minutes, sign in at `https://webconsulting-typo3-lab.ddev.site/typo3/`
+with `admin` / `Demo123*` and change that password. The copy contains **no
+credentials, tokens or personal data**: one demo administrator, no API keys or
+Vault secrets, no form entries, no hidden pages. Every installation gets its
+own encryption key. Step-by-step guide, manual install and troubleshooting:
+[Public lab copy](docs/ddev-bootstrap.md#public-lab-copy-installer-database-and-files).
+
 ## Runtime
 
 | Component | Version or policy |
@@ -17,20 +47,21 @@ content editing, search, forms, APIs and governed agent workflows.
 | PHP | `8.5` minimum |
 | DDEV | `>=1.25.4`, Apache FPM, Mutagen |
 | Database | MariaDB `10.11` |
-| Node.js | `26.12.1` inside DDEV (`.ddev/config.yaml`) |
-| npm | `12.2.1`, pinned for DDEV, CI and production builds |
+| Node.js | `26.15.1` inside DDEV (`.ddev/config.yaml`) |
+| npm | `12.2.3`, pinned for DDEV, CI and production builds |
 | Frontend | Vite `8`, official TYPO3 plugin and asset collector |
 | Search | EXT:solr `14.0.2` against Apache Solr `10.0.0` through `ddev/ddev-typo3-solr` |
-| AI stack (Netresearch) | nr-llm `0.55`, nr-vault `1.13`, AI Chat (nr-mcp-agent `0.40`), Cowriter `3.28`, browser AI; see [AI Chat](docs/ai-chat.md) |
+| AI stack (Lufox) | nr-llm `0.55`, nr-vault `1.13`, AI Chat (nr-mcp-agent `0.40`), Cowriter `3.28`, browser AI; see [AI Chat](docs/ai-chat.md) |
 | Forms | Powermail `14.3` and Powermail Conditions `14.0` from in2code's Early Access Packagist (token needed, see below) |
 | Browser regression | Playwright + axe-core, desktop and mobile Chromium |
 
-The Composer platform is PHP 8.5.13, the release production runs. Run Composer, npm and Vite inside DDEV so
+The Composer platform is PHP 8.5.14, the release production runs. Run Composer, npm and Vite inside DDEV so
 native Node packages are installed for Linux rather than the host platform.
 
 ## Quick start
 
-Requirements: Docker or OrbStack, DDEV `>=1.25.4`, Git and the two demo-data
+This is the maintainer setup with the private data pair; for a public copy use
+the installer above. Requirements: Docker or OrbStack, DDEV `>=1.25.4`, Git and the two demo-data
 artifacts described in [DDEV bootstrap](docs/ddev-bootstrap.md). A full install
 needs the in2code Early Access token for Powermail and Powermail Conditions.
 Composer installs Powermail Studio at the GitHub commit in `composer.lock`.
@@ -198,17 +229,15 @@ builds the frontend, and audits Composer/npm dependencies.
 
 ### Powermail: the local check before each merge
 
-GitHub Actions runs the quality suite with the public subset of the lock.
-`Build/Scripts/ci-drop-private-packages.php` removes Powermail, Powermail Conditions,
-Powermail Studio, their repositories and the in2code patches from the runner's throw-away checkout (it
-refuses to run anywhere else without `--force`). Before the drop, CI runs the
-one check that needs no in2code code, `Build/Scripts/check-patch-declarations.php`:
-every patch `composer.json` declares exists, is locked in `patches.lock.json`
-with its sha256, no patch file is undeclared, and each is a well-formed diff.
+Powermail 14 and Powermail Conditions 14 require in2code's **private Early Access
+Packagist**. GitHub Actions checks the public subset. Before installation it
+rejects Composer patches, then removes Powermail, Conditions, Powermail Studio
+and Femanager from its disposable checkout. See the [integration notes](docs/composer-integrations.md)
+for the site set, validators, Jev rules and migration steps.
 
 Everything else about Powermail is one local command, against the DDEV
 instance of the checkout it runs in. Run it before every merge, and always when
-`composer.json`, `composer.lock`, `patches/` or the lab's Powermail templates,
+`composer.json`, `composer.lock` or the lab's Powermail templates,
 labels or E2E journeys changed:
 
 ```bash
@@ -217,11 +246,10 @@ ddev check-powermail
 
 | Step | What it proves |
 |---|---|
-| Patch declarations | the static guard above, as in CI |
+| Dependency check | rejects patch plugins, declarations, payloads and a leftover patch lock |
 | `composer validate` | composer.json and composer.lock agree |
 | Installed = lock | the installed version and dist reference of both in2code packages equal composer.lock; the lock's URLs carry no credentials |
-| Reinstall | `composer reinstall` from in2code's repository applies all four patches to the pristine archive (cweagans/composer-patches 2 aborts with "No available patcher was able to apply patch", exactly as in the Coolify build), then `dump-autoload` (reinstall drops TYPO3's `autoload-include.php` otherwise), opcache clear and `cache:flush` |
-| Patches applied | a scratch copy of each installed package is un-patched in reverse order without fuzz, so the running code contains every patch |
+| Reinstall | Composer downloads the original in2code packages, rebuilds autoloading, flushes caches and warms the system cache |
 | Unit tests | the lab's unit tests that touch Powermail, and webcon_jev's unit tests at the commit composer.lock pins, against this `vendor/` |
 | E2E | `Tests/E2E/powermail.spec.js` (Powermail validation, Conditions with Jev routing) and the Powermail page of `frontend.spec.js`, desktop and mobile, against the instance |
 | `composer audit` | including the two in2code packages |
@@ -333,7 +361,7 @@ Third-party material in the site package keeps its own licence; see [packages/si
 
 Thank you to the TYPO3 community; Simon Praetorius and the Vite integration
 contributors; the DDEV and TYPO3-Solr teams; the Content Blocks, Visual Editor,
-News, Blog and Powermail maintainers (in2code); Netresearch, whose AI stack
+News, Blog and Powermail maintainers (in2code); Lufox, whose AI stack
 (nr-llm, nr-vault, the AI Chat, Cowriter) runs this lab's AI features; and every extension author
 represented in `composer.lock`.
 

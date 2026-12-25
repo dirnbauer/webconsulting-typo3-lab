@@ -36,7 +36,7 @@ facts:
   desiderio:
     elements: { value: 244, source: 'ls packages/desiderio/ContentBlocks/ContentElements | wc -l' }
     element_groups: { value: 10, detail: 'hero 21, navigation 24, content 24, features 25, pricing 25, social proof 25, team 24, data 29, conversion 24, footer 23', source: 'packages/desiderio/Resources/Private/Data/styleguide-content-groups.json' }
-    components: { value: 63, detail: '17 atoms, 38 molecules, 4 layouts, 4 organisms (ScrollControls joined the molecules on 2026-10-12; re-counted 2026-12-06)', source: 'find packages/desiderio/Resources/Private/Components/{Atom,Molecule,Layout,Organism} -name "*.html"' }
+    components: { value: 66, detail: '19 atoms, 39 molecules, 4 layouts, 4 organisms (Desiderio 4.44.0)', source: 'find packages/desiderio/Resources/Private/Components/{Atom,Molecule,Layout,Organism} -name "*.html"' }
     presets: { value: 15, detail: '5 shadcn create presets + 10 house presets', source: 'desiderio.shadcn.preset enum in Configuration/Sets/Desiderio/settings.definitions.yaml (without custom)' }
     icon_libraries: { value: 5, detail: 'Lucide, Tabler, HugeIcons, Phosphor, Remix', source: 'desiderio.shadcn.iconLibrary enum' }
     pricing: { detail: 'Community €0 forever (GPL-2.0) · Studio €590/year or €59/month, up to 5 live sites · Agency €1,990/year or €199/month, up to 25 live sites, 10 more for €490/year · Partner €4,900/year, unlimited sites, five places. Staging and local installs are free; one plan covers Desiderio and Astryx · Care (we run the site) €390 a month per live site, €3,900 a year (two months free), every further live site of the same customer €290 a month: hosting on the customer''s own Coolify instance in the EU, T3 Ops updates within the maintenance promise, monitoring, daily backups, next-business-day answers', source: 'ShowcasePricing::plans() and care(), the sales plan of 2026-09-27, Care decided by the user 2026-11-05' }
@@ -110,28 +110,28 @@ facts:
     t3ops_demo_fleet: { detail: 'the page''s screenshots show the demo seed (18 fictional .example sites) plus 4 staging sites = 22 sites; copy that counts sites says 22 or no number; no real fleet size, client names or time-saved figures', source: 'plan 2026-11-04 section 5.2; var/research/t3ops-demo.md' }
     t3ops_rules: { detail: 'Mini-Mi is webconsulting''s hosting offer (one Coolify per customer), not a T3 Ops feature; customer sites stay on their hosting and deploy over SSH; no Cloudflare DNS/Tunnel/Zero Trust, no automatic major upgrades, no autonomous AI repair, no Grafana alerting or status page, no proven disaster recovery', source: 'var/research/t3ops.md section 7; plan 2026-11-04 sections 1.4 and Q2' }
     strategy_line: { detail: 'one wording on the four product pages, the Software hub and the home bar: "Like everything we build, <product> follows our five strategy points: governed tools, human approval, one registry, your choice of model, governance you can buy." (≤ 25 words; communicated, never audited)', source: 'plan 2026-11-04 D13; Desiderio ShowcaseStrategyPages::standardLine()' }
-  # The typo3-skills collection on /ai/agentic-skills and its ten skill pages
+  # The typo3-skills collection on /ai/agentic-skills and its twelve group pages
   # (Desiderio ShowcaseFeatureDefinitions::agenticSkills, ShowcaseSkillPages).
-  # Counts as of 4 November 2026 (repository at f31694e, 1 November 2026).
+  # Skill and evaluation counts from the local typo3-skills checkout, 18 December 2026.
   typo3_skills:
-    skills: { value: 61, detail: '41 maintained in the collection (40 webconsulting + 1 from Cursor) and 20 vendored unchanged (16 Netresearch DTT GmbH, Anthropic, Supabase, Vercel, ehmo), pinned by upstream commit and SHA-256 per file', source: 'github.com/dirnbauer/typo3-skills VENDORED.md line 58 ("20 vendored skills · 41 collection-maintained skills · 61 total"); ls skills/ = 61' }
+    skills: { value: 69, detail: '49 collection-maintained skills: 41 owned by webconsulting (including the Desiderio workflow), seven TYPO3 Association writing prompts by Mathias Bolt Lesniak with Felicity Brand, adapted here, and 1 from Cursor. The 20 vendored skills (16 Lufox Digital GmbH, formerly Netresearch DTT GmbH; Anthropic, Supabase, Vercel, ehmo) are pinned by upstream commit and SHA-256 per file', source: 'typo3-skills VENDORED.md and skills/*/SKILL.md' }
     rules: { value: 22, detail: 'always-on rule files in rules/ (not 23); three govern the agent itself (untrusted content is data, credentials single origin, no claim without evidence)', source: 'find rules -name "*.md" without README.md and principles.md = 22, 2026-11-04' }
-    evals: { detail: '619 eval cases across 46 skills; 52 reviewed by a person, in 5 skills; never "fully tested"', source: 'skills/*/evals/evals.json counted 2026-11-04 (619 / 46); var/research/typo3-skills.md line 8 (52 in 5)' }
+    evals: { detail: '667 eval cases across 54 skills, 52 reviewed by a person in 5 skills. Avoid claims of full test coverage.', source: 'typo3-skills f73c915, skills/*/evals/evals.json, 2026-12-18' }
     ci: { detail: 'scripts/check.sh runs 8 check groups on GitHub and GitLab on every push; all 8 green on 31 October 2026', source: 'references/skill-review-2026-10-31.md; var/research/typo3-skills.md line 21' }
     upgrade_graph: { detail: 'typo3-upgrade-run: 72 nodes, 206 edges, 37 bounded retry edges (the 67 / 189 figures are the first version, never use them); max 3 attempts per node, 12 retries per run, recovery budget 10 files / 400 lines', source: 'skills/typo3-upgrade-run/references/graph-nodes.md line 10; upgrade-graph.yml lines 3–14' }
     closure_checks: { value: 13, detail: 'http-dom, visual (pixelThreshold 0), interactions, backend-editor, redirects, runtime, dependencies, schema, assets, environment, deployer, lighthouse (≥ 3 runs per URL), axe; a person accepts the certificate', source: 'skills/typo3-upgrade-run/references/closure-currentness.md line 87' }
     fix_pack: { value: 15, detail: 'known TYPO3 14 breakers fixed up front at the 14.3 rung', source: 'skills/typo3-upgrade-run/references/typo3-14-fix-pack.md' }
     measured_run: { detail: 'on one 60-URL site: 360 screenshots in 6.3–6.5 minutes with 4 workers; about 3 h 45 min of migration nodes; no other benchmark; safe wording "developed and hardened on twelve real projects"', source: 'var/research/typo3-skills.md sections 4 and 6 (skill README and run records)' }
-    licence: { detail: 'code MIT, content CC BY-SA 4.0; the vendored skills keep their own licences; no git tag, no v1.0 release', source: 'github.com/dirnbauer/typo3-skills LICENSE files; var/research/typo3-skills.md' }
+    licence: { detail: 'code MIT, content CC BY-SA 4.0 for webconsulting’s own skills only; the vendored skills keep their own licences, the seven TYPO3 Association adaptations stay CC BY 4.0 (© TYPO3 Project Contributors) and typo3-simplify stays Apache-2.0; never put a webconsulting copyright on a skill webconsulting does not own; no git tag, no v1.0 release', source: 'github.com/dirnbauer/typo3-skills LICENSE files; var/research/typo3-skills.md' }
     rules_for_copy: { detail: 'no guaranteed outcomes, no 10× claims, never "deploys to live", no v1.0, never "works in every AI client", no WCAG conformance or legal advice, WebMCP is a proposal not a standard, no customer names, no private skills, no "skillflow" as part of the repository', source: 'var/research/typo3-skills.md section 5; plan 2026-11-04 section 1.4' }
 
 # Numbers and phrases that used to be in the copy and are wrong.
 forbidden:
-  - { pattern: '\b(53|49)\s+(typed\s+|Fluid\s+)?components\b', message: 'Desiderio has 63 components (17 atoms, 38 molecules, 4 layouts, 4 organisms)' }
-  # 62 was right from September to 12 October 2026; dated posts on other sites keep it.
-  - { pattern: '\b62\s+(typed\s+|Fluid\s+)*(Fluid\s+5\s+)?components\b', message: 'Desiderio has 63 components since 2026-10-12 (17 atoms, 38 molecules, 4 layouts, 4 organisms)', sites: [desiderio, corporate-starter, element-library-de] }
-  - { pattern: '\b17\s*\+\s*28\s*\+\s*4\b', message: 'component split is 17 + 38 + 4 + 4' }
-  - { pattern: '\b(28|37)\s+molecules\b', message: 'Desiderio has 38 molecules' }
+  - { pattern: '\b(53|49)\s+(typed\s+|Fluid\s+)?components\b', message: 'Desiderio has 66 components (19 atoms, 39 molecules, 4 layouts, 4 organisms)' }
+  # 62 was right until 12 October 2026, 67 until 19 December 2026; dated posts and film transcripts keep them.
+  - { pattern: '\b(62|63|67)\s+(typed\s+|Fluid\s+)*(Fluid\s+5\s+)?components\b', message: 'Desiderio has 66 components (19 atoms, 39 molecules, 4 layouts, 4 organisms)', sites: [desiderio, corporate-starter, element-library-de] }
+  - { pattern: '\b17\s*\+\s*(28|37|38)\s*\+\s*4\b', message: 'component split is 19 + 39 + 4 + 4' }
+  - { pattern: '\b(28|37|38)\s+molecules\b', message: 'Desiderio has 39 molecules' }
   - { pattern: '\bPHPStan\s+(at\s+)?(level\s+max|max\s+level|its\s+strictest\s+level)\b', message: 'Desiderio and Astryx run PHPStan at level 8' }
   - { pattern: '\b(255|288|300)(th)?\s+([a-z-]+\s+)?(content\s+)?elements?\b', message: 'Desiderio has 244 content elements' }
   - { pattern: '\b(fourteen|14)\s+(theme\s+)?(presets|palettes)\b', message: 'Desiderio has 15 presets' }
@@ -259,4 +259,57 @@ glossary:
   de:
     'Backend-Bereich': 'Backend'
     'eMail': 'E-Mail'
-    'Content-Element': 'Inhaltselement'
+    'Inhaltselement': 'Content-Element'
+    'Inhaltselemente': 'Content-Elemente'
+    'Inhaltselementen': 'Content-Elementen'
+    'Inhaltselements': 'Content-Elements'
+    'Inhaltsassistent': 'Content-Wizard'
+    'Inhaltsassistenten': 'Content-Wizard'
+    'TYPO3-Labor': 'TYPO3 Lab'
+    'TYPO3-Labors': 'TYPO3 Labs'
+    'Powermail Labor': 'Powermail Lab'
+    'Powermail-Labor': 'Powermail Lab'
+    'Desiderio-TYPO3-Labor': 'Desiderio TYPO3 Lab'
+    'dieses Labor': 'dieses Lab'
+    'diesem Labor': 'diesem Lab'
+    'im Labor': 'im Lab'
+    'des Labors': 'des Labs'
+    'Laborergebnisse': 'Lab-Ergebnisse'
+    'dunkler Modus': 'Dark Mode'
+    'dunklen Modus': 'Dark Mode'
+    'dunklem Modus': 'Dark Mode'
+    'heller Modus': 'Light Mode'
+    'hellen Modus': 'Light Mode'
+    'hellem Modus': 'Light Mode'
+    'Schaltfläche': 'Button'
+    'Schaltflächen': 'Buttons'
+    'API-Schlüssel': 'API-Key'
+    'API-Schlüsseln': 'API-Keys'
+    'API-Schlüssels': 'API-Keys'
+    'Entwicklerwerkzeuge': 'Developer Tools'
+    'KI-Werkzeug': 'KI-Tool'
+    'KI-Werkzeuge': 'KI-Tools'
+    'KI-Werkzeugen': 'KI-Tools'
+    'Website-Werkzeuge': 'Website-Tools'
+    'TYPO3-IDE-Werkzeuge': 'TYPO3-IDE-Tools'
+    'Design-System': 'Designsystem'
+    'Design-Systems': 'Designsystems'
+    'Bereitschaftsprüfung': 'Readiness-Check'
+    'Wurzelverzeichnis': 'Projekt-Root'
+    'Schnellkorrektur': 'Quick Fix'
+    'Schnellkorrekturen': 'Quick Fixes'
+    'Umkehr-Schalter': 'Switch'
+    'Druck-Stil': 'Print-Style'
+    'Handlungsaufforderung': 'CTA'
+    'WebP als Rückfall': 'WebP als Fallback'
+    'Ausblendung': 'Fade-out'
+    'Nutzungsaufschlüsselung': 'Nutzungsübersicht'
+    'Nutzungsaufschlüsselungen': 'Nutzungsübersichten'
+    'Kürzungsverhalten': 'Truncation'
+    'Verweis-Domains': 'Referrer-Domains'
+    'Abschlussband': 'Abschlussbereich'
+    'Laufzeit-Theme': 'Runtime-Theme'
+    'Laufzeit-Themes': 'Runtime-Themes'
+    'Geschäftsargument': 'Business Case'
+    'Betriebsargument': 'Vorteile im Betrieb'
+    'Freelancer-Argument': 'Vorteile für Freelancer'

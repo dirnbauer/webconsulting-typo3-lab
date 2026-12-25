@@ -49,9 +49,12 @@ routeEnhancers:
         _controller: 'News::detail'
         _arguments:
           news-title: news
+      # Keep the former unnumbered pagination URL reachable.
+      -
+        routePath: '/page'
+        _controller: 'News::list'
     defaultController: 'News::list'
-    defaults:
-      page: '0'
+    # A default page of zero produces a spurious /page on unpaginated URLs.
     aspects:
       news-title:
         type: NewsTitle

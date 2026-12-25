@@ -4,9 +4,9 @@
   "slug": "/content-types/features-benefits",
   "title": "Features & Benefits: overview film",
   "header": "Features & Benefits in 32 seconds",
-  "description": "<p>Ways to explain what you offer. A narrated tour, recorded in this TYPO3 v14 lab, with English captions.</p>",
-  "mp4": "content-types-features-benefits-cb607bac.mp4",
-  "poster": "content-types-features-benefits-poster-cb607bac.webp",
+  "description": "<p>Features and Benefits has 25 ways to explain what you offer. Bento grids, alternating rows, tabs, numbers, cards and comparisons.</p><p>Every layout has a backend preview, so editors see the result before they save.</p>",
+  "mp4": "content-types-features-benefits-4128cfb0.mp4",
+  "poster": "content-types-features-benefits-poster-6854f2f1.webp",
   "vtt": "content-types-features-benefits-feece9d4.en.vtt",
   "duration": 31.982,
   "width": 1920,
@@ -38,9 +38,21 @@
     "burnedIn": false
   },
   "bytes": {
-    "mp4": 2045576,
-    "poster": 47404,
-    "vtt": 466
+    "mp4": 3014636,
+    "poster": 89652,
+    "vtt": 466,
+    "captionTracks": {
+      "en": 466,
+      "de": 530,
+      "hu": 638,
+      "zh": 445
+    }
   },
-  "generator": "packages/site_package/Build/Film/render-films.mjs"
+  "generator": "packages/site_package/Build/Film/render-films.mjs",
+  "captionTracks": {
+    "en": "content-types-features-benefits-feece9d4.en.vtt",
+    "de": "content-types-features-benefits-feece9d4.de.vtt",
+    "hu": "content-types-features-benefits-feece9d4.hu.vtt",
+    "zh": "content-types-features-benefits-feece9d4.zh.vtt"
+  }
 }

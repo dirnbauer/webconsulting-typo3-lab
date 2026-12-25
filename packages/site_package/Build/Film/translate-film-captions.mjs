@@ -5,7 +5,7 @@
  * node translate-film-captions.mjs --film=visual-editor --languages=de,zh,hu
  * Fails before writing when a narration line has no translation.
  */
-import {readFileSync, writeFileSync, statSync} from 'node:fs';
+import {existsSync, readdirSync, readFileSync, writeFileSync, statSync} from 'node:fs';
 import {dirname, resolve} from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {fits, wrapCaption} from './lib/captions.mjs';
@@ -43,8 +43,14 @@ for (const language of [...new Set(languages)]) {
     const path = resolve(memoryRoot, `${language}.json`);
     const raw = readFileSync(path, 'utf8');
     const memory = JSON.parse(raw);
+    // Topic fragments in <language>.d/ count as memory too; a new transcript still goes to the main file.
+    const fragments = resolve(memoryRoot, `${language}.d`);
+    const known = {...memory.strings};
+    for (const name of existsSync(fragments) ? readdirSync(fragments).filter(file => file.endsWith('.json')).sort() : []) {
+        Object.assign(known, JSON.parse(readFileSync(resolve(fragments, name), 'utf8')).strings);
+    }
     const lookup = source => {
-        const translated = memory.strings[source];
+        const translated = known[source];
         if (typeof translated !== 'string' || translated.trim() === '') throw new Error(`${language}: missing translation for ${source}`);
         return translated;
     };
@@ -57,12 +63,12 @@ for (const language of [...new Set(languages)]) {
         if (!fits(cue)) throw new Error(`${language}: cue ${index + 1} is longer than two lines of 42 characters: ${cue}`);
     }
     const translatedTranscript = transcript(texts);
-    if (memory.strings[sourceTranscript] && memory.strings[sourceTranscript] !== translatedTranscript) {
+    if (known[sourceTranscript] && known[sourceTranscript] !== translatedTranscript) {
         throw new Error(`${language}: transcript already has a different translation; reconcile the memory first.`);
     }
     const ending = raw.match(/\n[ \t]*}\s*\n}\s*$/);
     if (!ending) throw new Error(`${path}: unexpected memory layout.`);
-    const updated = memory.strings[sourceTranscript] ? raw : raw.slice(0, ending.index)
+    const updated = known[sourceTranscript] ? raw : raw.slice(0, ending.index)
         + `,\n  ${JSON.stringify(sourceTranscript)}: ${JSON.stringify(translatedTranscript)}` + ending[0];
     output.push({language, path, memory: updated, texts, cues});
 }

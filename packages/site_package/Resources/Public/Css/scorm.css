@@ -1,0 +1,31 @@
+.lab-scorm {
+    overflow: hidden;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: var(--card);
+    color: var(--card-foreground);
+    box-shadow: var(--d-surface-shadow);
+}
+.lab-scorm__bar, .lab-scorm__bar > span {
+    display: flex;
+    align-items: center;
+    gap: .5rem;
+}
+.lab-scorm__bar {
+    flex-wrap: wrap;
+    padding: .875rem 1rem;
+    font-size: .9rem;
+    gap: .75rem 1rem;
+}
+.lab-scorm__bar > a { margin-inline-start: auto; }
+.lab-scorm .scorm-player-frame {
+    display: block;
+    border: 0;
+    border-block-start: 1px solid var(--border);
+    background: white;
+    color-scheme: light;
+}
+.lab-scorm .scorm-next-link {
+    border-block-start: 1px solid var(--border);
+    background: var(--muted);
+}

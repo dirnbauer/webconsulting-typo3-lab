@@ -129,7 +129,7 @@ foreach ($definitions['posts'] as $post) {
         'slug' => $post['slug'],
         'abstract' => $post['abstract'],
         'description' => $post['description'],
-        'og_title' => $post['title'],
+        'og_title' => $post['seoTitle'] ?? $post['title'],
         'og_description' => $post['description'],
         'publish_date' => $publishDate,
         'backend_layout' => $layout,
@@ -143,6 +143,12 @@ foreach ($definitions['posts'] as $post) {
         'authors' => '@' . $authorKey,
         'sys_language_uid' => 0,
     ];
+    if (isset($post['seoTitle'])) {
+        $set['seo_title'] = $post['seoTitle'];
+    }
+    if (isset($post['twitterDescription'])) {
+        $set['twitter_description'] = $post['twitterDescription'];
+    }
     if (($post['subtitle'] ?? '') !== '') {
         $set['subtitle'] = $post['subtitle'];
     }

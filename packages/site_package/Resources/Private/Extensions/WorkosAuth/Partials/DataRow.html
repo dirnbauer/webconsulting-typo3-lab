@@ -1,0 +1,13 @@
+<html
+    xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers"
+    xmlns:d="http://typo3.org/ns/Webconsulting/Desiderio/Components/ComponentCollection"
+    data-namespace-typo3-fluid="true"
+>
+<f:argument name="label" type="string" />
+<f:argument name="value" type="string" />
+
+<d:molecule.tableRow>
+    <d:molecule.tableCell header="{true}" attributes="{scope: 'row'}">{label}</d:molecule.tableCell>
+    <d:molecule.tableCell class="workos-data-value">{value}</d:molecule.tableCell>
+</d:molecule.tableRow>
+</html>

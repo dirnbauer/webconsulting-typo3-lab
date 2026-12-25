@@ -45,34 +45,6 @@ if (getenv('IS_DDEV_PROJECT') !== 'true') {
         $mail['defaultMailFromName'] = trim((string)getenv('TYPO3_MAIL_FROM_NAME')) ?: 'webconsulting';
     }
 
-    $t3monitoringClient = [
-        'secret' => trim((string)getenv('TYPO3_T3MONITORING_SECRET')),
-        'allowedIps' => trim((string)getenv('TYPO3_T3MONITORING_ALLOWED_IPS')),
-        'enableDebugForErrors' => filter_var(getenv('TYPO3_T3MONITORING_ENABLE_DEBUG'), FILTER_VALIDATE_BOOL) ? '1' : '0',
-    ];
-
-    $t3opsLinkchecker = [
-        'secret' => trim((string)getenv('T3OPS_LINKS_SECRET')),
-        'backendUser' => max(0, (int)getenv('T3OPS_LINKS_BACKEND_USER')),
-        'sites' => trim((string)getenv('T3OPS_LINKS_SITES')),
-        'backendUrl' => trim((string)getenv('T3OPS_LINKS_BACKEND_URL')),
-    ];
-    $t3opsLinksSelfAuthUsername = trim((string)getenv('T3OPS_LINKS_SELF_AUTH_USERNAME'));
-    $t3opsLinksSelfAuthPassword = (string)getenv('T3OPS_LINKS_SELF_AUTH_PASSWORD');
-    if ($t3opsLinksSelfAuthUsername !== '' && $t3opsLinksSelfAuthPassword !== '') {
-        $t3opsLinkchecker['selfAuthUsername'] = $t3opsLinksSelfAuthUsername;
-        $t3opsLinkchecker['selfAuthPassword'] = $t3opsLinksSelfAuthPassword;
-    }
-
-    $trustedHostsPattern = '^typo3-lab\\.webconsulting\\.at$';
-    $applicationContext = trim((string)getenv('TYPO3_CONTEXT'));
-    if ($applicationContext === 'Production/Staging' || str_starts_with($applicationContext, 'Production/Staging/')) {
-        $stagingHost = strtolower((string)parse_url(trim((string)getenv('TYPO3_STAGING_BASE_URL')), PHP_URL_HOST));
-        if ($stagingHost !== '' && preg_match('/\A[a-z0-9](?:[a-z0-9-]*[a-z0-9])?(?:\.[a-z0-9](?:[a-z0-9-]*[a-z0-9])?)+\z/', $stagingHost) === 1) {
-            $trustedHostsPattern = '^' . str_replace('.', '\\.', $stagingHost) . '$';
-        }
-    }
-
     $GLOBALS['TYPO3_CONF_VARS'] = array_replace_recursive(
         $GLOBALS['TYPO3_CONF_VARS'],
         [
@@ -113,8 +85,18 @@ if (getenv('IS_DDEV_PROJECT') !== 'true') {
                 ],
             ],
             'EXTENSIONS' => [
-                't3monitoring_client' => $t3monitoringClient,
-                't3ops_linkchecker' => $t3opsLinkchecker,
+                // Each environment owns its monitoring secret outside the image and starter download.
+                't3monitoring_client' => [
+                    'secret' => is_readable('/run/typo3-secrets/t3monitoring')
+                        ? trim((string)file_get_contents('/run/typo3-secrets/t3monitoring'))
+                        : '',
+                    // The client rejects an empty allowlist. Keep each stack's
+                    // ingress addresses with its credentials, outside the image.
+                    'allowedIps' => is_readable('/run/typo3-secrets/t3monitoring-ips')
+                        ? trim((string)file_get_contents('/run/typo3-secrets/t3monitoring-ips'))
+                        : '127.0.0.1',
+                    'enableDebugForErrors' => '0',
+                ],
                 'workos_auth' => [
                     // WorkOS owns authentication for its sessions, including
                     // email-code sign-in. Classic administrator logins keep
@@ -126,6 +108,21 @@ if (getenv('IS_DDEV_PROJECT') !== 'true') {
                 'processor' => 'GraphicsMagick',
                 'processor_enabled' => true,
                 'processor_path' => '/usr/bin/',
+            ],
+            // One deprecation line per Solr facet option filled the disk: 18 GB in
+            // five days. Deprecations are read on DDEV, never here.
+            'LOG' => [
+                'TYPO3' => [
+                    'CMS' => [
+                        'deprecations' => [
+                            'writerConfiguration' => [
+                                'notice' => [
+                                    \TYPO3\CMS\Core\Log\Writer\FileWriter::class => ['disabled' => true],
+                                ],
+                            ],
+                        ],
+                    ],
+                ],
             ],
             'MAIL' => $mail,
             'SYS' => [
@@ -142,7 +139,9 @@ if (getenv('IS_DDEV_PROJECT') !== 'true') {
                 'reverseProxySSL' => '10.0.0.0/8,172.16.0.0/12,192.168.0.0/16',
                 // SYS.sitename ("webconsulting TYPO3 Lab · Live") comes from
                 // packages/site_package/ext_localconf.php, the same on DDEV and here.
-                'trustedHostsPattern' => $trustedHostsPattern,
+                'trustedHostsPattern' => getenv('TYPO3_CONTEXT') === 'Production/Staging'
+                    ? '^staging\\.typo3-lab\\.webconsulting\\.at$'
+                    : '^typo3-lab\\.webconsulting\\.at$',
             ],
         ]
     );
@@ -170,6 +169,8 @@ if (getenv('IS_DDEV_PROJECT') !== 'true') {
         (string)getenv('TYPO3_VAULT_MASTER_KEY_FILE'),
         dirname(__DIR__, 2) . '/public'
     );
+
+    require __DIR__ . '/secure-downloads.php';
 
     // WorkOS keys from Coolify's variables, shared with the DDEV checkout
     // (additional.php.example). settings.php.example reads them too, but

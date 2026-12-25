@@ -2,7 +2,7 @@
 #   feature branches  nothing automatic; images on demand (manual jobs)
 #   develop           images web/solr:<commit> and :develop
 #   main              images :<commit> and :main, then the automatic deploy
-#                     of exactly these images to Coolify (deploy-production)
+#                     of the web image through the lab controller (deploy-production)
 # Coolify never builds this repository; it only pulls and starts the images.
 # GitLab mirrors main and develop to GitHub, where .github/workflows/quality.yml
 # runs the quality suite; deploy-production waits until it passed for the commit.
@@ -10,10 +10,42 @@ workflow:
   rules:
     - if: '$CI_COMMIT_BRANCH'
 
-stages: [image, deploy]
+stages: [maintenance, image, deploy]
 
 default:
   interruptible: false
+
+# Only the dedicated protected schedule may use the project bot.
+renovate:
+  stage: maintenance
+  # Through GitLab's dependency proxy: the runner's direct downloads from Docker
+  # Hub time out. Renovate recognises this prefix and still updates the image.
+  image:
+    name: $CI_DEPENDENCY_PROXY_GROUP_IMAGE_PREFIX/renovate/renovate:45.14.1-full@sha256:02685eec294b6e672fdfea93600f280ee18d57b3e061237ff1feac612ef59e35
+    entrypoint: [""]
+  resource_group: lab-renovate
+  timeout: 45 minutes
+  retry:
+    max: 2
+    when: runner_system_failure
+  environment:
+    name: dependency-updates
+    action: access
+  rules:
+    - if: '$CI_PIPELINE_SOURCE == "schedule" && $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH && $CI_COMMIT_REF_PROTECTED == "true" && $RENOVATE_RUN == "true"'
+  variables:
+    RENOVATE_PLATFORM: gitlab
+    RENOVATE_ENDPOINT: $CI_API_V4_URL
+    RENOVATE_CONFIG_FILE: Build/Scripts/renovate.cjs
+    RENOVATE_ONBOARDING: "false"
+    RENOVATE_REQUIRE_CONFIG: required
+    RENOVATE_BINARY_SOURCE: global
+    RENOVATE_ALLOW_SCRIPTS: "false"
+    RENOVATE_ALLOW_PLUGINS: "false"
+  script:
+    - test -n "$RENOVATE_TOKEN" && test -n "$IN2CODE_PACKAGIST_TOKEN" || exit 1
+    - unset GITLAB_EXTENSIONS_READ_KEY
+    - renovate "$CI_PROJECT_PATH"
 
 # Builds one image with kaniko (no Docker daemon, so the shared runner can
 # build unprivileged) and pushes <image>:<commit>; on develop and main also
@@ -26,6 +58,8 @@ default:
   resource_group: typo3-lab-image-build
   timeout: 60 minutes
   rules:
+    - if: '$CI_PIPELINE_SOURCE == "schedule"'
+      when: never
     - if: '($CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH || $CI_COMMIT_BRANCH == "develop") && $CI_PIPELINE_SOURCE == "push"'
     # Other branches can build an image on demand. The build secrets are
     # protected variables, so the web image only builds on protected branches.
@@ -38,8 +72,6 @@ default:
   script:
     - BRANCH_DESTINATION=""
     - 'if [ "$CI_COMMIT_BRANCH" = "$CI_DEFAULT_BRANCH" ] || [ "$CI_COMMIT_BRANCH" = "develop" ]; then BRANCH_DESTINATION="--destination $CI_REGISTRY_IMAGE/$IMAGE:$CI_COMMIT_BRANCH"; fi'
-    - EXTRA_BUILD_ARGS=""
-    - 'if [ "$IMAGE" = "web" ]; then RELEASE_ENV="${T3OPS_RELEASE_ENV:-}"; if [ -z "$RELEASE_ENV" ]; then if [ "$CI_COMMIT_BRANCH" = "$CI_DEFAULT_BRANCH" ]; then RELEASE_ENV="production"; else RELEASE_ENV="staging"; fi; fi; EXTRA_BUILD_ARGS="--build-arg BUILD_COMMIT_SHA=$CI_COMMIT_SHA --build-arg T3OPS_RELEASE_ENV=$RELEASE_ENV"; fi'
     - >-
       /kaniko/executor
       --context "$CI_PROJECT_DIR"
@@ -50,7 +82,6 @@ default:
       --compressed-caching=false
       --snapshot-mode=redo
       --use-new-run
-      $EXTRA_BUILD_ARGS
       --label "org.opencontainers.image.revision=$CI_COMMIT_SHA"
       --destination "$CI_REGISTRY_IMAGE/$IMAGE:$CI_COMMIT_SHA"
       $BRANCH_DESTINATION
@@ -71,6 +102,8 @@ web-image:
     - mkdir -p -m 0700 /kaniko/build-secrets
     - printf '%s' "$IN2CODE_PACKAGIST_TOKEN" > /kaniko/build-secrets/in2code-packagist-token
     - cp "$GITLAB_EXTENSIONS_READ_KEY" /kaniko/build-secrets/gitlab-extensions-read-key
+    - |
+      printf 'JOB-TOKEN: %s\n' "$CI_JOB_TOKEN" > /kaniko/build-secrets/registry-header
     - chmod 0600 /kaniko/build-secrets/*
 
 solr-image:
@@ -83,7 +116,7 @@ solr-image:
 # COOLIFY_DEPLOY_TOKEN_B64 is protected and scoped to the production
 # environment, so only this job on main can read it. GitLab's "Prevent
 # outdated deployment jobs" keeps an older pipeline from deploying last.
-# To roll back, re-run this job in an earlier main pipeline.
+# Roll back only to a pipeline that uses the web-only controller.
 deploy-production:
   stage: deploy
   image: alpine:3.23@sha256:469c9ea410b9215eaee7976ba6c0639039b444be8e5d638f7abbada189971eb2
@@ -91,13 +124,16 @@ deploy-production:
     - job: web-image
     - job: solr-image
   resource_group: production-deploy
-  timeout: 75 minutes
+  # 40 min for GitHub Quality, 80 min for lock contention and rollout,
+  # plus setup, API calls and cleanup.
+  timeout: 130 minutes
   environment:
     name: production
     url: https://typo3-lab.webconsulting.at
   rules:
     - if: '$CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH && $CI_PIPELINE_SOURCE == "push"'
   script:
-    - apk add --no-cache curl jq >/dev/null
+    - apk add --no-cache curl jq python3 >/dev/null
+    - python3 -m unittest discover -s docker/rolling
     - sh Build/Scripts/wait-github-quality.sh
     - sh Build/Scripts/gitlab-deploy.sh

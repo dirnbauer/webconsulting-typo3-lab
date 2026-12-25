@@ -1,0 +1,99 @@
+.research {
+    color: var(--foreground);
+    overflow-wrap: anywhere;
+    line-height: 1.55;
+    --line: color-mix(in srgb, var(--foreground) 58%, var(--background));
+}
+.research :is(a,button,input,[tabindex],form) { scroll-margin-block: 9rem; }
+.research :focus-visible { outline: 3px solid var(--foreground); outline-offset: 4px; }
+.research header { display: grid; grid-template-columns: 2fr 1fr; align-items: center; gap: 2rem; }
+.research header svg { width: 100%; color: var(--primary); }
+.research-kicker { font-weight: 650; letter-spacing: .12em; font-size: .85rem; text-transform: uppercase; }
+.research h1 { font-size: clamp(2rem,4vw,3.8rem); max-width: 25ch; line-height: 1.09; letter-spacing: -.035em; font-weight: 650; text-wrap: balance; margin: .85rem 0 1.2rem; }
+.research header p:last-child { font-size: 1.125rem; max-width: 62ch; }
+.research h2:not(.sr-only) { font-size: clamp(1.5rem,3vw,2.1rem); font-weight: 600; margin-bottom: .6rem; line-height: 1.25; }
+.research form { margin-top: 2rem; }
+.research form#treffer { scroll-margin-block-start: 1rem; }
+.research #treffer:focus-visible { outline: none; }
+.research #treffer:focus-visible .d-solr-command__bar { outline: 2px solid currentColor; outline-offset: 3px; }
+.research form .d-solr-command__bar { border-color: var(--line); }
+.research form .d-solr-command__input { font-size: 1rem; border: 0; padding: 0; width: auto; }
+.research .d-solr-filters__body { display: grid; gap: 1rem; }
+.research [data-filter-hint] { margin-bottom: .75rem; font-size: .9rem; }
+.research fieldset { min-inline-size: 0; }
+.research legend { font-weight: 650; margin-bottom: .4rem; }
+.research fieldset p { font-size: .9rem; margin-bottom: .5rem; }
+.research fieldset label:not(.list-facet) { display: grid; gap: .25rem; margin-top: .5rem; }
+.research fieldset input[type=date] { border-color: var(--line); font-size: 1rem; min-height: 2.5rem; color-scheme: inherit; }
+.research .list-facet { border-color: transparent; background: transparent; color: inherit; font-size: .93rem; min-height: 2.65rem; }
+.research .list-facet + .list-facet { margin-block-start: .375rem; }
+.research .list-facet:hover, .research .list-facet:has(:checked) { background: var(--accent); color: var(--accent-foreground); }
+.research .list-facet:has(:focus-visible) { outline: 2px solid currentColor; outline-offset: -2px; }
+.research .list-facet > svg { flex: none; width: 1.15rem; }
+.research .d-solr-active-facets [data-slot=badge] { height: auto; min-height: 2rem; max-width: 100%; white-space: normal; font-size: .93rem; }
+.research .d-solr-active-facets { min-width: 0; }
+.research-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem 1rem; }
+.research .research-actions summary { cursor: pointer; transition-property: transform, box-shadow; }
+.research .research-actions details { position: relative; }
+.research .research-actions .d-menu-popover { min-width: 100%; width: max-content; }
+.research .research-actions .d-menu-row { text-decoration: none; min-height: 2.5rem; }
+.research .research-actions .d-menu-row[aria-current=true] { font-weight: bold; text-decoration: underline; }
+.research .research-actions .d-menu-row:focus-visible { outline-offset: -3px; }
+.research .research-cards { margin-block: 0; }
+.research .research-cards li { min-width: 0; }
+.research .results-highlight { padding: 0; border-radius: 0; color: var(--foreground); background: color-mix(in srgb, var(--foreground) 12%, var(--background)); font-weight: 700; }
+@media (max-width: 44rem) {
+    .research .research-actions { gap: .5rem; }
+    .research .research-actions details:first-child .d-menu-popover { left: 0; right: auto; }
+    .research .d-solr-command__icon { display: none; }
+    .research .d-solr-command__input { margin-inline-start: .45rem; }
+}
+.research a:not([data-slot],.d-menu-row,.d-solr-active-facets__clear) { text-decoration: underline; text-underline-offset: .22em; color: inherit; }
+.research-cards time { margin-inline-start: auto; font-size: .9rem; }
+.research .research-topic[data-slot=badge] { gap: .45rem; height: auto; padding: .35rem .65rem; border: 1px solid var(--border); font-size: .875rem; white-space: normal; }
+.research .research-topic svg { flex: none; width: 1.1rem; height: 1.1rem; }
+.research .d-pagination { container-type: inline-size; }
+.research .d-pagination ul { display: flex; flex-wrap: wrap; justify-content: center; gap: .5rem; margin-inline: auto; }
+@container (width < 27rem) {
+    /* Two rows of five when ten 2.25rem buttons cannot fit side by side. */
+    .research .d-pagination ul:has(> li:nth-child(10)) { max-width: 13.25rem; }
+}
+.research aside { margin-top: 2.5rem; border-block-start: 1px solid var(--border); padding-top: 2rem; }
+.research aside li { padding-block: .8rem; display: grid; gap: .4rem; }
+.research aside a { font-weight: 600; }
+@media (max-width: 62rem) {
+    .research header { grid-template-columns: 1fr; }
+    .research header svg { display: none; }
+}
+@media (max-width: 44rem) {
+    .research-cards time { margin-inline-start: 0; }
+}
+.research-external { display: inline-block; font-size: .9rem; font-weight: 500; margin-inline-start: .4rem; }
+.research-lead { max-width: 75ch; }
+.research-detail :is(.research-back,.research-labels,.research-labels a,.research-facts dt) { display: inline-flex; gap: .55rem; align-items: center; }
+.research-detail .research-back { padding-block: .4rem; }
+.research-intro { display: grid; align-items: center; gap: clamp(1.5rem,4vw,4rem); margin-block: 1.5rem 2rem; }
+.research-labels { flex-wrap: wrap; font-weight: 550; }
+.research-labels [data-slot=badge] { font-size: .9rem; height: auto; padding: .3rem .6rem; }
+.research-intro h1 { font-size: clamp(2.15rem,4.35vw,4.3rem); max-width: 22ch; line-height: 1.04; letter-spacing: -.042em; }
+.research-intro .research-lead { font-size: clamp(1.08rem,1.45vw,1.33rem); line-height: 1.55; }
+.research-intro img { display: block; width: 100%; height: auto; border-radius: calc(1.5 * var(--radius)); }
+.research-facts { display: flex; flex-wrap: wrap; gap: 1rem clamp(2rem,7vw,7rem); padding-block: 1.35rem; border-block: 1px solid var(--border); }
+.research-facts dt { font-weight: 600; }
+.research-facts dd { margin-inline-start: 1.55rem; }
+.research-sections { display: grid; gap: 2rem; margin-block: clamp(2rem,4vw,4rem); }
+.research-story { display: grid; gap: 2rem; align-content: start; max-width: 68ch; }
+.research-story p { white-space: pre-line; font-size: 1.08rem; line-height: 1.7; }
+.research .research-story h2, .research .data-comparison h2 { font-size: clamp(1.4rem,2.1vw,1.8rem); letter-spacing: -.025em; }
+.research-more { border-top: 1px solid var(--border); padding-top: 2rem; }
+.research .research-more .research-cards { margin-block: 1.4rem; }
+@media (min-width: 50rem) {
+    .research-intro:has(img) { grid-template-columns: minmax(0,1.13fr) minmax(0,1fr); }
+    .research-sections:has(.data-comparison) { grid-template-columns: minmax(0,1.3fr) minmax(20rem,1fr); gap: clamp(2rem,5vw,5rem); }
+}
+@media (max-width: 49.99rem) {
+    .research-intro img { aspect-ratio: 16/9; object-fit: cover; object-position: center 58%; }
+    .research .research-more .research-cards { grid-template-columns: minmax(0,1fr); }
+}
+/* Switch foreground and surface together. Interpolating inverse palettes passes through grey on grey. */
+.research :is([data-slot=button], [data-slot=badge], [data-slot=input], nav a) { transition-property: box-shadow, transform; }

@@ -1,0 +1,223 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xliff version="2.0" xmlns="urn:oasis:names:tc:xliff:document:2.0" srcLang="en" trgLang="hu">
+  <file id="felogin">
+    <unit id="login_user_info">
+      <segment state="final">
+        <source>You are now logged in as '%s'</source>
+        <target>Bejelentkezve mint „%s”</target>
+      </segment>
+    </unit>
+    <unit id="welcome_header">
+      <segment state="final">
+        <source>User login</source>
+        <target>Bejelentkezés</target>
+      </segment>
+    </unit>
+    <unit id="welcome_message">
+      <segment state="final">
+        <source>Enter your username and password here in order to log in on the website</source>
+        <target>A bejelentkezéshez adja meg felhasználónevét és jelszavát.</target>
+      </segment>
+    </unit>
+    <unit id="logout_header">
+      <segment state="final">
+        <source>You have logged out.</source>
+        <target>Ön kijelentkezett.</target>
+      </segment>
+    </unit>
+    <unit id="logout_message">
+      <segment state="final">
+        <source>You just logged out from your user session on this website. You can login again or as another user by the form below.</source>
+        <target>Munkamenete véget ért. Az alábbi űrlapon újra bejelentkezhet.</target>
+      </segment>
+    </unit>
+    <unit id="error_header">
+      <segment state="final">
+        <source>Login failure</source>
+        <target>Sikertelen bejelentkezés</target>
+      </segment>
+    </unit>
+    <unit id="error_message">
+      <segment state="final">
+        <source>An error occurred during login. Most likely you didn't enter the username or password correctly.
+Be certain that you enter them precisely as they are, including upper/lower case.
+Another possibility is that cookies might be disabled in your web browser.</source>
+        <target>A felhasználónév vagy a jelszó valószínűleg hibás. Ellenőrizze őket, és ügyeljen a kis- és nagybetűkre. Ha így sem sikerül, engedélyezze a sütiket a böngészőben.</target>
+      </segment>
+    </unit>
+    <unit id="success_header">
+      <segment state="final">
+        <source>Login successful</source>
+        <target>Sikeres bejelentkezés</target>
+      </segment>
+    </unit>
+    <unit id="success_message">
+      <segment state="final">
+        <source>You are now logged in as '###USER###'</source>
+        <target>Bejelentkezve mint „###USER###”</target>
+      </segment>
+    </unit>
+    <unit id="status_header">
+      <segment state="final">
+        <source>Current status</source>
+        <target>Jelenlegi állapot</target>
+      </segment>
+    </unit>
+    <unit id="status_message">
+      <segment state="final">
+        <source>This is your current status</source>
+        <target>Ez az Ön jelenlegi állapota</target>
+      </segment>
+    </unit>
+    <unit id="username">
+      <segment state="final">
+        <source>Username</source>
+        <target>Felhasználónév</target>
+      </segment>
+    </unit>
+    <unit id="password">
+      <segment state="final">
+        <source>Password</source>
+        <target>Jelszó</target>
+      </segment>
+    </unit>
+    <unit id="login">
+      <segment state="final">
+        <source>Login</source>
+        <target>Bejelentkezés</target>
+      </segment>
+    </unit>
+    <unit id="permalogin">
+      <segment state="final">
+        <source>Stay logged in</source>
+        <target>Maradjak bejelentkezve</target>
+      </segment>
+    </unit>
+    <unit id="logout">
+      <segment state="final">
+        <source>Logout</source>
+        <target>Kijelentkezés</target>
+      </segment>
+    </unit>
+    <unit id="reset_password">
+      <segment state="final">
+        <source>Reset Password</source>
+        <target>Új jelszó kérése</target>
+      </segment>
+    </unit>
+    <unit id="change_password_header">
+      <segment state="final">
+        <source>Change your password</source>
+        <target>Jelszó módosítása</target>
+      </segment>
+    </unit>
+    <unit id="change_password_description">
+      <segment state="final">
+        <source>Please enter your new password twice.</source>
+        <target>Adja meg kétszer az új jelszót.</target>
+      </segment>
+    </unit>
+    <unit id="password_requirement">
+      <segment state="final">
+        <source>Ensure that your new password matches the following requirements:</source>
+        <target>Az új jelszónak meg kell felelnie ezeknek a követelményeknek:</target>
+      </segment>
+    </unit>
+    <unit id="change_password_notvalid_message">
+      <segment state="final">
+        <source>The link you clicked is not valid. Please repeat the forgot password procedure.</source>
+        <target>Ez a hivatkozás érvénytelen. Kérje újra a jelszó visszaállítását.</target>
+      </segment>
+    </unit>
+    <unit id="change_password_done_message">
+      <segment state="final">
+        <source>Your password has been saved. You can now login with your new password.</source>
+        <target>Az új jelszót elmentettük. Most már ezzel jelentkezhet be.</target>
+      </segment>
+    </unit>
+    <unit id="change_password">
+      <segment state="final">
+        <source>Change your password</source>
+        <target>Jelszó módosítása</target>
+      </segment>
+    </unit>
+    <unit id="newpassword_label1">
+      <segment state="final">
+        <source>Enter new password</source>
+        <target>Új jelszó</target>
+      </segment>
+    </unit>
+    <unit id="newpassword_label2">
+      <segment state="final">
+        <source>Repeat new password</source>
+        <target>Új jelszó még egyszer</target>
+      </segment>
+    </unit>
+    <unit id="your_email">
+      <segment state="final">
+        <source>Your email</source>
+        <target>Az Ön e-mail-címe</target>
+      </segment>
+    </unit>
+    <unit id="forgot_header">
+      <segment state="final">
+        <source>Forgot your password?</source>
+        <target>Elfelejtette a jelszavát?</target>
+      </segment>
+    </unit>
+    <unit id="forgot_reset_message">
+      <segment state="final">
+        <source>Please enter your username or email address. Instructions for resetting the password will be immediately emailed to you.</source>
+        <target>Adja meg felhasználónevét vagy e-mail-címét. A jelszó visszaállításához szükséges tudnivalókat e-mailben küldjük el.</target>
+      </segment>
+    </unit>
+    <unit id="forgot_reset_message_emailSent">
+      <segment state="final">
+        <source>An email has been sent to the address stored in your account and contains a link to reset your password. If you do not receive an email, your account or email address was not found.</source>
+        <target>E-mailt küldtünk a fiókjában tárolt címre. Ebben talál egy hivatkozást a jelszó visszaállításához. Ha nem kap e-mailt, nem találtuk a fiókot vagy a címet.</target>
+      </segment>
+    </unit>
+    <unit id="forgot_header_backToLogin">
+      <segment state="final">
+        <source>Return to login form</source>
+        <target>Vissza a bejelentkezéshez</target>
+      </segment>
+    </unit>
+    <unit id="enter_your_data">
+      <segment state="final">
+        <source>Username or email address</source>
+        <target>Felhasználónév vagy e-mail-cím</target>
+      </segment>
+    </unit>
+    <unit id="password_recovery_mail_header">
+      <segment state="final">
+        <source>Your new password</source>
+        <target>Az Ön új jelszava</target>
+      </segment>
+    </unit>
+    <unit id="password_recovery_link">
+      <segment state="final">
+        <source>Password recovery link</source>
+        <target>Hivatkozás a jelszó visszaállításához</target>
+      </segment>
+    </unit>
+    <unit id="password_recovery_link_expired">
+      <segment state="final">
+        <source>Your password recovery link is expired.</source>
+        <target>A jelszó visszaállítására szolgáló hivatkozás lejárt.</target>
+      </segment>
+    </unit>
+    <unit id="empty_password_and_password_repeat">
+      <segment state="final">
+        <source>New password and new password repeat cannot be empty</source>
+        <target>Adja meg az új jelszót mindkét mezőben.</target>
+      </segment>
+    </unit>
+    <unit id="password_must_match_repeated">
+      <segment state="final">
+        <source>New Password must match repeated password.</source>
+        <target>A két új jelszónak meg kell egyeznie.</target>
+      </segment>
+    </unit>
+  </file>
+</xliff>

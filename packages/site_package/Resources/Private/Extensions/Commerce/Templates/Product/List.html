@@ -1,0 +1,95 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers"
+      xmlns:d="http://typo3.org/ns/Webconsulting/Desiderio/Components/ComponentCollection"
+      xmlns:site="http://typo3.org/ns/Webconsulting/SitePackage/ViewHelpers"
+      data-namespace-typo3-fluid="true">
+<f:layout name="Default" />
+<f:section name="Main">
+    <f:asset.css identifier="nook-options" href="EXT:site_package/Resources/Public/Css/nook-options.css" />
+    <f:variable name="photos" value="{site:nookPhotos(products: products)}" />
+    <f:variable name="finder" value="{site:nookIndex()}" />
+    <f:variable name="types" value="{site:nookTypes(products: finder)}" />
+    <f:if condition="{nav.currentPid} == {nav.shopPid} && {paginator.currentPageNumber} == 1">
+        <f:then>
+            <f:render partial="Product/Feature" arguments="{_all}" />
+        </f:then>
+        <f:else>
+            <d:atom.typography tag="h1" variant="h1" class="nook-title">
+                <f:if condition="{nav.currentPid} == {nav.shopPid}"><f:translate key="site_package.nook:collectionPage" /> {paginator.currentPageNumber}</f:if>
+                <f:for each="{nav.categories}" as="category"><f:if condition="{category.active}"><f:translate key="site_package.nook:category.{category.pid}" default="{category.title}" /></f:if></f:for>
+            </d:atom.typography>
+        </f:else>
+    </f:if>
+    <div id="collection" class="nook-collection">
+        <nav class="nook-strip" aria-label="{f:translate(key:'site_package.nook:categories')}">
+            <button type="button" class="nook-scroll-button" data-direction="-1" hidden="hidden" aria-label="{f:translate(key:'site_package.nook:previousCategories')}">
+                <d:atom.icon name="arrow-left" size="sm" />
+            </button>
+            <div class="nook-categories">
+                <a href="{f:uri.page(pageUid:nav.shopPid, section:'collection')}" aria-current="{f:if(condition: '{nav.currentPid} == {nav.shopPid}', then: 'page', else: 'false')}">
+                    <f:translate key="site_package.nook:all" />
+                </a>
+                <f:for each="{nav.categories}" as="category">
+                    <a href="{f:uri.page(pageUid:category.pid)}" aria-current="{f:if(condition: category.active, then: 'page', else: 'false')}">
+                        <f:translate key="site_package.nook:category.{category.pid}" default="{category.title}" />
+                    </a>
+                </f:for>
+            </div>
+            <button type="button" class="nook-scroll-button" data-direction="1" hidden="hidden" aria-label="{f:translate(key:'site_package.nook:nextCategories')}">
+                <d:atom.icon name="arrow-right" size="sm" />
+            </button>
+        </nav>
+        <div class="nook-collection-title">
+            <h2><f:translate key="site_package.nook:collection" /> <sup>{paginator.totalNumberOfItems}</sup></h2>
+            <div class="nook-tools">
+                <div data-rooms="" hidden="hidden">
+                    <d:atom.button type="button" class="nook-rooms" variant="outline"
+                                   attributes="{aria-pressed:'false', title:'{f:translate(key: \'site_package.nook:roomsTitle\')}'}">
+                        <d:atom.icon name="house" size="sm" />
+                        <span><f:translate key="site_package.nook:rooms" /></span>
+                    </d:atom.button>
+                </div>
+                <f:render partial="Product/Finder" arguments="{settings:settings, currency:currency, finder:finder, types:types}" />
+            </div>
+        </div>
+        <f:if condition="{types.examples}">
+            <nav class="nook-types" aria-label="{f:translate(key:'site_package.product_types:explore')}">
+                <span><f:translate key="site_package.product_types:explore" /></span>
+                <f:variable name="typeIcons" value="{personalised:'sparkles', configurable:'layers', grouped:'layout-grid', fixed:'tag', dynamic:'component', virtual:'messages', downloadable:'download'}" />
+                <f:for each="{types.examples}" key="kind" as="sample">
+                    <d:atom.button variant="ghost" size="sm" class="nook-type-link"
+                        href="{f:uri.action(action:'show', controller:'Product', extensionName:'WsCommerce', pluginName:'ProductDetail', pageUid:settings.detailPid, arguments:{product:sample.uid})}"
+                        attributes="{data-kind:kind, data-product-type:sample.type, title:sample.title}">
+                        <d:atom.icon name="{typeIcons.{kind}}" />
+                        <span><f:translate key="site_package.product_types:kind.{kind}" /></span>
+                        <span class="sr-only"> · {sample.title}</span>
+                    </d:atom.button>
+                </f:for>
+            </nav>
+        </f:if>
+        <f:if condition="{products}">
+            <f:then>
+                <f:render partial="Product/Grid" arguments="{_all}" />
+                <f:if condition="{paginator.numberOfPages} > 1">
+                    <nav class="nook-pagination" aria-label="{f:translate(key:'site_package.nook:pages')}">
+                        <ul>
+                            <f:if condition="{pagination.previousPageNumber}">
+                                <d:molecule.paginationItem step="prev" href="{f:uri.action(action:'list', arguments:{currentPage:pagination.previousPageNumber}, section:'collection')}"
+                                    currentPage="{paginator.currentPageNumber}" totalPages="{paginator.numberOfPages}" />
+                            </f:if>
+                            <f:for each="{pagination.allPageNumbers}" as="number">
+                                <d:molecule.paginationItem page="{number}" href="{f:uri.action(action:'list', arguments:{currentPage:number}, section:'collection')}"
+                                    currentPage="{paginator.currentPageNumber}" totalPages="{paginator.numberOfPages}" />
+                            </f:for>
+                            <f:if condition="{pagination.nextPageNumber}">
+                                <d:molecule.paginationItem step="next" href="{f:uri.action(action:'list', arguments:{currentPage:pagination.nextPageNumber}, section:'collection')}"
+                                    currentPage="{paginator.currentPageNumber}" totalPages="{paginator.numberOfPages}" />
+                            </f:if>
+                        </ul>
+                    </nav>
+                </f:if>
+            </f:then>
+            <f:else><p><f:translate key="site_package.nook:emptyCollection" /></p></f:else>
+        </f:if>
+    </div>
+</f:section>
+</html>

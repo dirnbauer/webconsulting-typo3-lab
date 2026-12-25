@@ -1,6 +1,6 @@
-# Local models overview (/developer-tools/local-models). Facts read on 2026-12-05.
+# Local models overview (/dev-tools/local-models). Facts read on 2026-12-05.
 key: localmodels
-slug: "/developer-tools/local-models"
+slug: "/dev-tools/local-models"
 parent: overview
 layout: reading
 title:
@@ -14,13 +14,13 @@ nav_title:
   zh: 本地模型
   hu: Helyi modellek
 description:
-  en: When to run an open-weight model on your own machine for TYPO3 work, what it needs, how to install a runtime on macOS, Windows and Linux, and how to connect it.
-  de: Wann sich ein Modell mit offenen Gewichten auf dem eigenen Rechner für die TYPO3-Arbeit lohnt, was es braucht, wie Sie eine Laufzeit unter macOS, Windows und Linux installieren und anbinden.
-  zh: 何时在自己的机器上为 TYPO3 工作运行开放权重模型、需要什么，以及如何在 macOS、Windows 和 Linux 上安装和连接运行环境。
-  hu: Mikor érdemes a TYPO3-munkához nyílt súlyú modellt futtatni a saját gépen, mi kell hozzá, és hogyan telepíthet és köthet be futtatókörnyezetet macOS-en, Windowson és Linuxon.
+  en: 'Run open-weight models locally for TYPO3: memory rules, runtimes on macOS, Windows and Linux, and setup for IDEs, agents and nr-llm.'
+  de: 'Lokale Modelle für TYPO3 betreiben: Speicherbedarf, Runtimes unter macOS, Windows und Linux sowie Anbindung an IDE, Agenten und nr-llm.'
+  zh: '为 TYPO3 本地运行开放权重模型：内存要求、macOS/Windows/Linux 运行环境，以及与 IDE、智能体和 nr-llm 的连接方法。'
+  hu: 'Nyílt súlyú modellek helyi futtatása TYPO3-hoz: memóriaigény, futtatókörnyezetek macOS-en, Windowson és Linuxon, valamint bekötés IDE-be és nr-llm-be.'
 abstract:
   en: Why and when to run a model locally, the runtimes, the models compared and how they connect to your tools.
-  de: Warum und wann ein Modell lokal laufen sollte, die Laufzeiten, die Modelle im Vergleich und wie sie sich mit Ihren Werkzeugen verbinden.
+  de: Wann sich ein lokales Modell lohnt, welche Runtimes infrage kommen, die Modelle im Vergleich und die Anbindung an Ihre Tools.
   zh: 为什么以及何时在本地运行模型、运行环境、模型对比，以及如何连接您的工具。
   hu: Miért és mikor futtasson modellt helyben, a futtatókörnyezetek, a modellek összehasonlítása, és hogyan kapcsolódnak az eszközeihez.
 blocks:
@@ -37,13 +37,13 @@ blocks:
     zh: 用于 TYPO3 工作的本地模型
     hu: Helyi modellek a TYPO3-munkához
   text:
-    en: When it pays to run an open-weight model on your own machine, what it needs, how to install a runtime on macOS, Windows and Linux, and how to connect it to your coding agent, your IDE and TYPO3.
-    de: Wann es sich lohnt, ein Modell mit offenen Gewichten auf dem eigenen Rechner zu betreiben, was es braucht, wie Sie eine Laufzeit unter macOS, Windows und Linux installieren und wie Sie sie mit Ihrem Coding-Agenten, Ihrer IDE und TYPO3 verbinden.
-    zh: 何时值得在自己的机器上运行开放权重模型、需要什么、如何在 macOS、Windows 和 Linux 上安装运行环境，以及如何把它连接到编程智能体、IDE 和 TYPO3。
-    hu: Mikor éri meg nyílt súlyú modellt futtatni a saját gépén, mi kell hozzá, hogyan telepíthet futtatókörnyezetet macOS-en, Windowson és Linuxon, és hogyan kötheti össze a kódoló ágensével, az IDE-jével és a TYPO3-mal.
+    en: Learn when local open-weight models fit TYPO3 work. See hardware requirements, runtime installs on macOS, Windows and Linux, and integration with your IDE, coding agent and TYPO3.
+    de: Erfahren Sie, wann sich lokale Modelle für die TYPO3-Arbeit lohnen. Hier finden Sie Speicherbedarf, Runtimes für macOS, Windows und Linux sowie die Anbindung an IDE, Agenten und TYPO3.
+    zh: 了解何时适合在本地运行开放权重模型辅助 TYPO3 开发。本页涵盖硬件要求、macOS/Windows/Linux 运行环境安装，以及如何连接 IDE、编程智能体和 TYPO3。
+    hu: Ismerje meg, mikor érdemes helyi nyílt súlyú modellt használni a TYPO3-munkához. Megtalálja a memóriaigényt, a futtatókörnyezetek telepítését, valamint az IDE, az ágens és a TYPO3 bekötését.
 - id: pages
   type: cards
-  columns: '3'
+  columns: '2'
   items:
   - icon: sparkles
     link: "@page:inkling"
@@ -61,6 +61,30 @@ blocks:
       de: "<p>Das neue Modell des Qwen-Teams von Alibaba mit 35 Milliarden Parametern, davon 3 Milliarden aktiv. Sein 4-Bit-Build ist für einen Laptop mit 32 GB Speicher bemessen.</p>"
       zh: "<p>阿里巴巴 Qwen 团队的新模型，共 350 亿参数，其中 30 亿处于激活状态。其 4 位版本按 32 GB 内存的笔记本设计。</p>"
       hu: "<p>Az Alibaba Qwen-csapatának új, 35 milliárd paraméteres modellje, ebből 3 milliárd aktív. 4 bites buildje 32 GB memóriás laptophoz van méretezve.</p>"
+  - icon: layers
+    link: "@page:deepseek"
+    title: DeepSeek V4.1 Flash 1214
+    text:
+      en: "<p>Compare five benchmarks with October’s release. Estimate API costs and check how much memory and SSD space you need for a local setup.</p>"
+      de: "<p>Vergleichen Sie fünf Benchmarks mit der Oktoberversion. Prüfen Sie die API-Kosten und den Bedarf an Arbeitsspeicher und SSD-Platz für den Eigenbetrieb.</p>"
+      zh: "<p>对照 10 月版查看五项基准测试，估算 API 费用，并了解本地部署所需的内存和 SSD 空间。</p>"
+      hu: "<p>Hasonlítsa össze az öt teszt eredményeit az októberi verzióval. Becsülje meg az API költségét és a helyi futtatáshoz szükséges memóriát és SSD-kapacitást.</p>"
+  - icon: code
+    link: "@page:mistralflash"
+    title: Mistral 5 Flash
+    text:
+      en: <p>Trace a TYPO3 rendering error across PHP, TypoScript and Fluid. See what the Flash preview costs via API and which GPUs Mistral lists for hosting it yourself.</p>
+      de: <p>Verfolgen Sie einen TYPO3-Anzeigefehler durch PHP, TypoScript und Fluid. Vergleichen Sie die API-Kosten der Flash-Vorschau mit dem Hardwarebedarf für den Eigenbetrieb.</p>
+      zh: <p>从 PHP、TypoScript 和 Fluid 中查找 TYPO3 显示错误的原因。了解 Flash 预览版的 API 成本和 Mistral 列出的自托管 GPU 配置。</p>
+      hu: <p>Kövessen végig egy TYPO3-megjelenítési hibát a PHP-, TypoScript- és Fluid-kódban. Nézze meg a Flash előzetesének API-díjait és a saját futtatáshoz szükséges GPU-kat.</p>
+  - icon: messages
+    link: "@page:mistralnano"
+    title: Mistral 5 Nano
+    text:
+      en: <p>Test short summaries and translations with the smaller Mistral 5 model. Mistral lists a single H100 or H200 for the preview.</p>
+      de: <p>Testen Sie kurze Zusammenfassungen und Übersetzungen mit dem kleineren Mistral-5-Modell. Für die Vorschau nennt Mistral eine einzelne H100 oder H200.</p>
+      zh: <p>用较小的 Mistral 5 模型测试简短摘要和翻译。Mistral 列出的预览版配置为单张 H100 或 H200。</p>
+      hu: <p>Próbáljon ki rövid összefoglalókat és fordításokat a kisebb Mistral 5 modellel. Az előzeteshez a Mistral egy H100 vagy H200 kártyát ad meg.</p>
   - icon: server
     link: "@page:hardware"
     title:
@@ -70,7 +94,7 @@ blocks:
       hu: Hardver
     text:
       en: "<p>Four machines as worked examples, with the memory arithmetic, the right runtime and the jobs each one suits.</p>"
-      de: "<p>Vier Rechner als durchgerechnete Beispiele, mit der Speicherrechnung, der passenden Laufzeit und den Aufgaben, für die jeder taugt.</p>"
+      de: "<p>Vier Rechner als durchgerechnete Beispiele – mit Speicherrechnung, passender Runtime und den Aufgaben, für die sich jeder eignet.</p>"
       zh: "<p>以四台机器为实例，给出内存计算、合适的运行环境以及各自适合的工作。</p>"
       hu: "<p>Négy gép kidolgozott példaként, memóriaszámítással, a megfelelő futtatókörnyezettel és azokkal a feladatokkal, amelyekre mindegyik alkalmas.</p>"
 - id: why-intro
@@ -84,10 +108,10 @@ blocks:
 - id: why
   type: text
   html:
-    en: "<p><strong>For it:</strong> code and content stay on your machine, which matters for client code under a confidentiality agreement and for texts not yet published. There is no meter per request, so batch jobs over a whole site cost electricity, not tokens. It works offline, and you decide when the model version changes.</p><p><strong>Against it:</strong> the hardware costs money up front, you maintain the runtime yourself, and on many tasks a model that fits on a desk is slower and makes more mistakes than the largest hosted models.</p><p><strong>Good first jobs in TYPO3 work:</strong> code completion in the IDE, drafts and summaries for editors, alternative texts for images, translations of internal texts and batch checks across many pages, always where a person reviews the result before it goes live.</p>"
-    de: "<p><strong>Dafür:</strong> Code und Inhalte bleiben auf Ihrem Rechner, was bei Kundencode unter Geheimhaltung und bei noch nicht veröffentlichten Texten zählt. Es gibt keinen Zähler pro Anfrage, Batch-Aufgaben über eine ganze Website kosten also Strom statt Tokens. Es funktioniert offline, und Sie bestimmen, wann sich die Modellversion ändert.</p><p><strong>Dagegen:</strong> Die Hardware kostet vorab Geld, die Laufzeit pflegen Sie selbst, und bei vielen Aufgaben ist ein Modell, das auf einen Schreibtisch passt, langsamer und macht mehr Fehler als die größten gehosteten Modelle.</p><p><strong>Gute erste Aufgaben in der TYPO3-Arbeit:</strong> Code-Vervollständigung in der IDE, Entwürfe und Zusammenfassungen für Redakteure, Alternativtexte für Bilder, Übersetzungen interner Texte und Batch-Prüfungen über viele Seiten, immer dort, wo ein Mensch das Ergebnis prüft, bevor es live geht.</p>"
-    zh: "<p><strong>优点：</strong>代码和内容留在您的机器上，这对受保密协议约束的客户代码和尚未发布的文本很重要。没有按请求计费，因此对整个网站的批量任务花的是电费而不是 token。它可以离线工作，模型版本何时更换也由您决定。</p><p><strong>缺点：</strong>硬件需要前期投入，运行环境要自己维护；在许多任务上，能放在办公桌上的模型比最大的托管模型更慢、出错更多。</p><p><strong>TYPO3 工作中适合先尝试的任务：</strong>IDE 中的代码补全、为编辑撰写草稿和摘要、图片替代文本、内部文本翻译以及跨大量页面的批量检查——前提是结果上线前都有人审核。</p>"
-    hu: "<p><strong>Mellette szól:</strong> a kód és a tartalom a saját gépén marad, ami titoktartási megállapodás alá eső ügyfélkódnál és még meg nem jelent szövegeknél számít. Nincs kérésenkénti díj, így egy egész webhelyre kiterjedő kötegelt feladat áramba kerül, nem tokenekbe. Offline is működik, és Ön dönti el, mikor vált modellverziót.</p><p><strong>Ellene szól:</strong> a hardver előre pénzbe kerül, a futtatókörnyezetet maga tartja karban, és sok feladatnál egy asztalra férő modell lassabb, és több hibát ejt, mint a legnagyobb hosztolt modellek.</p><p><strong>Jó első feladatok a TYPO3-munkában:</strong> kódkiegészítés az IDE-ben, vázlatok és összefoglalók szerkesztőknek, alternatív szövegek képekhez, belső szövegek fordítása és sok oldalra kiterjedő kötegelt ellenőrzések, mindig ott, ahol egy ember átnézi az eredményt, mielőtt élesbe kerül.</p>"
+    en: "<p><strong>For it:</strong> code and content stay on your machine, which matters for client code under NDA and unpublished drafts. Without per-request billing, site-wide batch jobs cost electricity instead of tokens. Everything works offline, and you control model updates.</p><p><strong>Against it:</strong> hardware costs money up front and you maintain the runtime yourself. On complex tasks, a desk-sized model is slower and makes more mistakes than the largest hosted models.</p><p><strong>Good first jobs in TYPO3 work:</strong> IDE code completion, editor drafts and summaries, image alt texts, internal translations and batch checks across pages. Keep a human review step before anything goes live.</p>"
+    de: "<p><strong>Dafür:</strong> Code und Inhalte bleiben auf Ihrem Rechner – wichtig bei Kundencode unter Geheimhaltung und unveröffentlichten Entwürfen. Ohne Anfragezähler kosten Batch-Aufgaben über ganze Websites nur Strom statt Tokens. Alles läuft offline, und Sie bestimmen Modellwechsel selbst.</p><p><strong>Dagegen:</strong> Hardware kostet vorab Geld und Sie pflegen die Runtime selbst. Bei komplexen Aufgaben ist ein lokales Modell oft langsamer und fehleranfälliger als die größten gehosteten Modelle.</p><p><strong>Gute erste Aufgaben in der TYPO3-Arbeit:</strong> Code-Autocomplete in der IDE, Redaktionsentwürfe, Zusammenfassungen, Bild-Alt-Texte, interne Übersetzungen und Batch-Prüfungen. Lassen Sie Ergebnisse vor dem Veröffentlichen immer von einem Menschen prüfen.</p>"
+    zh: "<p><strong>优势：</strong>代码和内容留在本地机器上，适合受保密协议约束的客户代码和未发布草稿。没有按次计费，全站批量任务只需电费，不花 token。完全支持离线运行，模型版本何时更新也由您决定。</p><p><strong>局限：</strong>硬件需要前期投入，运行环境需自行维护。在复杂任务上，桌面级模型通常比大型托管模型更慢、出错更多。</p><p><strong>适合优先尝试的 TYPO3 任务：</strong>IDE 代码补全、编辑草稿与摘要、图片替代文本、内部文档翻译及跨页面批量检查。所有结果上线前都应经过人工审核。</p>"
+    hu: "<p><strong>Mellette szól:</strong> a kód és a tartalom a saját gépén marad, ami titoktartás alá eső ügyfélkódnál és megjelenés előtti vázlatoknál döntő. Kérésenkénti díj nélkül a teljes webhelyre kiterjedő kötegelt feladatok áramot fogyasztanak, nem tokeneket. Offline is működik, és Ön dönt a modellfrissítésekről.</p><p><strong>Ellene szól:</strong> a hardver előre pénzbe kerül, a futtatókörnyezetet pedig maga tartja karban. Összetettebb feladatoknál az asztali gépbe férő modell lassabb és többet hibázik, mint a legnagyobb hosztolt modellek.</p><p><strong>Jó első feladatok a TYPO3-munkában:</strong> kódkiegészítés az IDE-ben, szerkesztői vázlatok és összefoglalók, képek alternatív szövege, belső fordítások és kötegelt ellenőrzések. Élesítés előtt mindig maradjon emberi jóváhagyás.</p>"
 - id: needs-intro
   type: section
   anchor: needs
@@ -98,23 +122,57 @@ blocks:
     hu: Mire van szüksége egy modellnek
 - id: needs
   type: text
+  layout: media-above
   image:
     file: local-model-stack.svg
     alt:
-      en: Diagram of the local model stack, from model weights through a runtime with an OpenAI-compatible API to the coding agent, the IDE and nr-llm in TYPO3
-      de: Diagramm des lokalen Modell-Stacks, von den Modellgewichten über eine Laufzeit mit OpenAI-kompatibler API bis zum Coding-Agenten, der IDE und nr-llm in TYPO3
-      zh: 本地模型技术栈示意图：从模型权重，经由带 OpenAI 兼容 API 的运行环境，到编程智能体、IDE 和 TYPO3 中的 nr-llm
-      hu: A helyi modellverem ábrája a modellsúlyoktól egy OpenAI-kompatibilis API-t nyújtó futtatókörnyezeten át a kódoló ágensig, az IDE-ig és a TYPO3-ban futó nr-llm-ig
+      en: Local model stack diagram from model weights and an OpenAI-compatible runtime to coding agents, the IDE and TYPO3 nr-llm.
+      de: Diagramm des lokalen Modell-Stacks von den Modellgewichten über eine OpenAI-kompatible Runtime bis zu Coding-Agent, IDE und nr-llm.
+      zh: 本地模型技术栈示意图：从模型权重与 OpenAI 兼容运行环境，到编程智能体、IDE 和 TYPO3 的 nr-llm。
+      hu: A helyi modellverem ábrája a modellsúlyoktól és az OpenAI-kompatibilis futtatókörnyezettől a kódoló ágensig, az IDE-ig és az nr-llm-ig.
     caption:
       en: Our diagram of how the pieces fit together.
       de: Unser Diagramm, wie die Teile zusammenpassen.
       zh: 我们绘制的各部分关系示意图。
       hu: Saját ábránk arról, hogyan illeszkednek a részek.
-  html:
-    en: "<p><strong>Memory first.</strong> The weights must fit into the memory the model runs from: the graphics card’s memory, or the unified memory of an Apple silicon Mac or a DGX Spark. As a rule of thumb, weights need parameters × bits per weight ÷ 8 bytes, so 35 billion parameters at 4 bits are about 17.5 GB, plus what the quantisation keeps at higher precision. On top come the context (the KV cache, which grows with the length of the conversation), the runtime and the operating system. Unsloth’s advice is to have more total memory than the model file by a comfortable margin.</p><p><strong>Then speed.</strong> Both models on these pages are mixture-of-experts models: all expert weights must be in memory, but only the active ones are computed for each token. Qwen 4’s n-gram table is the exception: llama.cpp can read it from the SSD. That is why Qwen 4 35B with 3 billion active parameters answers quickly on a laptop, and why memory bandwidth decides how fast a model writes.</p><p><strong>Quantisation</strong> stores weights with fewer bits: 8, 6, 5, 4, 3, 2 or even about 1 bit per weight. Smaller files fit on smaller machines, at some loss of quality that grows as the bits go down.</p>"
-    de: "<p><strong>Zuerst der Speicher.</strong> Die Gewichte müssen in den Speicher passen, aus dem das Modell läuft: den Speicher der Grafikkarte oder den gemeinsamen Speicher eines Macs mit Apple Silicon oder eines DGX Spark. Als Faustregel brauchen Gewichte Parameter × Bits pro Gewicht ÷ 8 Byte, 35 Milliarden Parameter mit 4 Bit also etwa 17,5 GB, plus das, was die Quantisierung in höherer Genauigkeit behält. Dazu kommen der Kontext (der KV-Cache, der mit der Länge des Gesprächs wächst), die Laufzeit und das Betriebssystem. Unsloth rät, insgesamt deutlich mehr Speicher zu haben, als die Modelldatei groß ist.</p><p><strong>Dann die Geschwindigkeit.</strong> Beide Modelle auf diesen Seiten sind Mixture-of-Experts-Modelle: Alle Gewichte der Experten müssen im Speicher liegen, aber für jedes Token werden nur die aktiven berechnet. Die N-Gramm-Tabelle von Qwen 4 ist die Ausnahme: llama.cpp kann sie von der SSD lesen. Deshalb antwortet Qwen 4 35B mit 3 Milliarden aktiven Parametern auf einem Laptop schnell, und deshalb bestimmt die Speicherbandbreite, wie schnell ein Modell schreibt.</p><p><strong>Quantisierung</strong> speichert Gewichte mit weniger Bits: 8, 6, 5, 4, 3, 2 oder sogar etwa 1 Bit pro Gewicht. Kleinere Dateien passen auf kleinere Rechner, mit etwas Qualitätsverlust, der wächst, je weniger Bits es sind.</p>"
-    zh: "<p><strong>首先是内存。</strong>权重必须放进模型运行所用的内存：显卡显存，或 Apple 芯片 Mac 和 DGX Spark 的统一内存。经验公式是：权重所需字节数 = 参数量 × 每个权重的位数 ÷ 8，因此 350 亿参数按 4 位约为 17.5 GB，再加上量化时保留为更高精度的部分。此外还需要上下文（KV 缓存，随对话长度增长）、运行环境和操作系统所占的内存。Unsloth 建议总内存要比模型文件大出足够的余量。</p><p><strong>其次是速度。</strong>本栏目的两个模型都是混合专家（MoE）模型：所有专家权重都必须在内存中，但每个 token 只计算激活的参数。Qwen 4 的 n-gram 表是例外：llama.cpp 可以从 SSD 读取它。所以激活参数只有 30 亿的 Qwen 4 35B 在笔记本上也能很快回答，也正因为如此，内存带宽决定了模型的输出速度。</p><p><strong>量化</strong>用更少的位数存储权重：每个权重 8、6、5、4、3、2 位，甚至约 1 位。文件越小，越能放进小机器，但位数越低，质量损失越大。</p>"
-    hu: "<p><strong>Először a memória.</strong> A súlyoknak bele kell férniük abba a memóriába, amelyből a modell fut: a videokártya memóriájába, illetve egy Apple siliconos Mac vagy egy DGX Spark egyesített memóriájába. Ökölszabályként a súlyok paraméterszám × bit/súly ÷ 8 bájtot igényelnek, így 35 milliárd paraméter 4 biten nagyjából 17,5 GB, plusz amit a kvantálás nagyobb pontossággal megtart. Ehhez jön a kontextus (a KV-gyorsítótár, amely a beszélgetés hosszával nő), a futtatókörnyezet és az operációs rendszer. Az Unsloth azt tanácsolja, hogy az összes memória kényelmes ráhagyással haladja meg a modellfájl méretét.</p><p><strong>Aztán a sebesség.</strong> Az oldalakon szereplő mindkét modell mixture-of-experts modell: minden szakértő súlyainak a memóriában kell lenniük, de tokenenként csak az aktívakat számítja. A Qwen 4 n-gram-táblája a kivétel: a llama.cpp az SSD-ről is olvashatja. Ezért válaszol gyorsan egy laptopon a 3 milliárd aktív paraméterű Qwen 4 35B, és ezért a memória-sávszélesség dönti el, milyen gyorsan ír egy modell.</p><p><strong>A kvantálás</strong> kevesebb biten tárolja a súlyokat: 8, 6, 5, 4, 3, 2 vagy akár nagyjából 1 bit súlyonként. A kisebb fájlok kisebb gépekre is elférnek, némi minőségvesztéssel, amely a bitek csökkenésével nő.</p>"
+- id: needs-cards
+  space: joined
+  type: cards
+  columns: "3"
+  items:
+  - icon: database
+    title:
+      en: "Memory"
+      de: "Speicher"
+      zh: "内存"
+      hu: "Memória"
+    text:
+      en: "<p>Rule of thumb: parameters × bits ÷ 8. At 4 bits, 35 billion weights take 17.5 GB before KV cache and higher-precision layers.</p>"
+      de: "<p>Faustformel: Parameter × Bit ÷ 8. Bei 4 Bit belegen 35 Milliarden Gewichte 17,5 GB – noch vor KV-Cache und präziseren Schichten.</p>"
+      zh: "<p>经验公式：参数量 × 位数 ÷ 8。350 亿参数按 4 位计算，仅权重就占 17.5 GB，还需为 KV 缓存和高精度层留出余量。</p>"
+      hu: "<p>Ökölszabály: paraméterek × bit ÷ 8. 4 biten 35 milliárd súly 17,5 GB-ot foglal, még a KV-gyorsítótár és a pontosabb rétegek előtt.</p>"
+  - icon: zap
+    title:
+      en: "Speed"
+      de: "Geschwindigkeit"
+      zh: "速度"
+      hu: "Sebesség"
+    text:
+      en: "<p>Mixture-of-experts models keep every expert in memory but compute only the active subset per token. Memory bandwidth sets output speed.</p>"
+      de: "<p>Mixture-of-Experts-Modelle halten alle Experten im Speicher, berechnen pro Token aber nur den aktiven Teil. Die Speicherbandbreite bestimmt das Tempo.</p>"
+      zh: "<p>混合专家模型会把全部专家加载到内存，但每个 token 仅计算激活部分。内存带宽决定了输出速度。</p>"
+      hu: "<p>A Mixture-of-Experts modellek minden szakértőt a memóriában tartanak, de tokenenként csak az aktív részt számolják. A tempót a memória sávszélessége szabja meg.</p>"
+  - icon: layers
+    title:
+      en: "Quantisation"
+      de: "Quantisierung"
+      zh: "量化"
+      hu: "Kvantálás"
+    text:
+      en: "<p>Fewer bits per weight shrink the file at some quality cost. Compare 4-bit and 8-bit builds on the same TYPO3 task before choosing.</p>"
+      de: "<p>Weniger Bit pro Gewicht verkleinern die Datei bei leichtem Qualitätsverlust. Vergleichen Sie 4- und 8-Bit-Builds an derselben TYPO3-Aufgabe.</p>"
+      zh: "<p>每个权重位数越少，文件越小，但质量会有所下降。选型前请用同一项 TYPO3 任务对比 4 位和 8 位版本。</p>"
+      hu: "<p>Súlyonként kevesebb bittel kisebb a fájl, enyhe minőségvesztés árán. Választás előtt vesse össze a 4 és a 8 bites változatot ugyanazon a TYPO3-feladaton.</p>"
 - id: runtimes-intro
   type: section
   anchor: runtimes
@@ -125,14 +183,14 @@ blocks:
     hu: Modellfuttatási módok
   text:
     en: The runtimes on these pages, at their newest release on 5 December 2026. A runtime loads the weights and offers an HTTP API that other tools call.
-    de: Die Laufzeiten auf diesen Seiten mit ihrem neuesten Release am 5. Dezember 2026. Eine Laufzeit lädt die Gewichte und bietet eine HTTP-API, die andere Werkzeuge aufrufen.
+    de: Die Runtimes auf diesen Seiten mit ihrem neuesten Release vom 5. Dezember 2026. Eine Runtime lädt die Gewichte und stellt eine HTTP-API für andere Tools bereit.
     zh: 本栏目涉及的运行环境，均为 2026 年 12 月 5 日的最新版本。运行环境负责加载权重，并提供供其他工具调用的 HTTP API。
     hu: Az oldalakon szereplő futtatókörnyezetek a 2026. december 5-i legújabb kiadásukkal. A futtatókörnyezet betölti a súlyokat, és HTTP API-t kínál, amelyet más eszközök hívnak.
 - id: runtimes
   type: table
   columns:
   - en: Runtime
-    de: Laufzeit
+    de: Runtime
     zh: 运行环境
     hu: Futtatókörnyezet
   - en: Newest release
@@ -144,7 +202,7 @@ blocks:
     zh: 支持平台
     hu: Platformok
   - en: API for your tools
-    de: API für Ihre Werkzeuge
+    de: API für Ihre Tools
     zh: 供工具调用的 API
     hu: API az eszközeinek
   rows:
@@ -210,12 +268,12 @@ blocks:
   anchor: install
   header:
     en: Install a runtime
-    de: Eine Laufzeit installieren
+    de: Eine Runtime installieren
     zh: 安装运行环境
     hu: Futtatókörnyezet telepítése
   text:
     en: Ollama and llama.cpp cover all three operating systems. The commands follow the vendors’ install pages of 5 December 2026. Install one, check that it runs, then follow the model page for the download.
-    de: Ollama und llama.cpp decken alle drei Betriebssysteme ab. Die Befehle folgen den Installationsseiten der Hersteller vom 5. Dezember 2026. Installieren Sie eine Laufzeit, prüfen Sie, dass sie läuft, und folgen Sie dann der Modellseite für den Download.
+    de: Ollama und llama.cpp decken alle drei Betriebssysteme ab. Die Befehle folgen den Installationsseiten der Hersteller vom 5. Dezember 2026. Installieren Sie eine Runtime, prüfen Sie, ob sie läuft, und folgen Sie dann der Modellseite für den Download.
     zh: Ollama 和 llama.cpp 覆盖全部三种操作系统。命令依据各厂商 2026 年 12 月 5 日的安装页面。先安装一个，确认能够运行，再按模型页面下载模型。
     hu: Az Ollama és a llama.cpp mindhárom operációs rendszert lefedi. A parancsok a gyártók 2026. december 5-i telepítési oldalait követik. Telepítsen egyet, ellenőrizze, hogy fut, majd a letöltéshez kövesse a modell oldalát.
 - id: ollama-unix
@@ -274,10 +332,10 @@ blocks:
     zh: 模型对比
     hu: A modellek összehasonlítása
   text:
-    en: Figures from the model cards and the Unsloth guides of 5 December 2026. Memory is total memory for the whole model (RAM plus graphics memory, or unified memory), as Unsloth publishes it.
-    de: Werte aus den Model Cards und den Unsloth-Anleitungen vom 5. Dezember 2026. Speicher meint den gesamten Speicher für das ganze Modell (RAM plus Grafikspeicher oder gemeinsamer Speicher), wie Unsloth ihn angibt.
-    zh: 数据来自 2026 年 12 月 5 日的模型卡和 Unsloth 指南。内存指运行整个模型所需的总内存（内存加显存，或统一内存），与 Unsloth 公布的口径一致。
-    hu: Az adatok a modellkártyákból és az Unsloth 2026. december 5-i útmutatóiból származnak. A memória a teljes modellhez szükséges összes memória (RAM plusz grafikus memória, vagy egyesített memória), ahogy az Unsloth közli.
+    en: Unsloth counts RAM plus graphics memory or unified memory. The DeepSeek estimate keeps the Engram table on SSD. For Flash and Nano the table gives GPU configurations from Mistral’s model cards.
+    de: Unsloth zählt Arbeits- und Grafikspeicher zusammen oder rechnet mit gemeinsamem Speicher. Bei DeepSeek bleibt die Engram-Tabelle auf der SSD. Für Flash und Nano stehen hier die GPU-Konfigurationen aus Mistrals Modellkarten.
+    zh: Unsloth 将内存与显存相加，或按统一内存计算。DeepSeek 一栏假设 Engram 表保留在 SSD 上。Flash 和 Nano 两行列出 Mistral 模型卡中的 GPU 配置。
+    hu: Az Unsloth a RAM és a videomemória összegével vagy az egyesített memóriával számol. A DeepSeek esetében az Engram táblázat az SSD-n marad. A Flash és a Nano GPU-konfigurációi a Mistral modellkártyáiról származnak.
 - id: compare
   type: table
   columns:
@@ -293,12 +351,12 @@ blocks:
     de: Parameter
     zh: 参数量
     hu: Paraméterek
-  - en: Memory at 4 bits
-    de: Speicher bei 4 Bit
-    zh: 4 位所需内存
-    hu: Memória 4 biten
+  - en: Memory at 4 bits or GPU setup
+    de: Speicher bei 4 Bit oder GPU-Konfiguration
+    zh: 4 位所需内存或 GPU 配置
+    hu: Memória 4 biten vagy GPU-konfiguráció
   - en: Local runtimes
-    de: Lokale Laufzeiten
+    de: Lokale Runtimes
     zh: 本地运行环境
     hu: Helyi futtatókörnyezetek
   rows:
@@ -310,7 +368,7 @@ blocks:
       hu: 276 milliárd, 12 milliárd aktív
     - 132–170 GB
     - en: vLLM, SGLang, MLX (mlx-vlm); llama.cpp only with an unmerged pull request
-      de: vLLM, SGLang, MLX (mlx-vlm); llama.cpp nur mit einem noch nicht übernommenen Pull Request
+      de: vLLM, SGLang, MLX (mlx-vlm); llama.cpp nur mit einem offenen Pull Request
       zh: vLLM、SGLang、MLX（mlx-vlm）；llama.cpp 需使用尚未合并的 pull request
       hu: vLLM, SGLang, MLX (mlx-vlm); a llama.cpp csak egy még be nem olvasztott pull requesttel
   - - Qwen4-35B-A3B
@@ -338,28 +396,56 @@ blocks:
       zh: 检查点约 20 GB；建议 32 GB 内存
       hu: körülbelül 20 GB-os checkpoint; 32 GB memória ajánlott
     - Ollama, llama.cpp, vLLM, SGLang, Unsloth
+  - - DeepSeek V4.1 Flash 1214
+    - DeepSeek, MIT
+    - en: 763 billion
+      de: 763 Milliarden
+      zh: 7630 亿
+      hu: 763 milliárd
+    - ≈ 128 GB (UD-Q4_K_XL)
+    - Unsloth Desktop, llama.cpp
+  - - Mistral 5 Flash
+    - Mistral, Mistral 5 Ecosystem Open-Weight Licence
+    - en: 422.1 billion, 24.1 billion active
+      de: 422,1 Milliarden, 24,1 Milliarden aktiv
+      zh: 4221 亿，激活 241 亿
+      hu: 422,1 milliárd, 24,1 milliárd aktív
+    - 8 × H100 / 4 × H200 / 2 × B200 / 2 × B300
+    - vLLM (Mistral5-NemoChonk-Preview)
+  - - Mistral 5 Nano
+    - Mistral, Mistral 5 Ecosystem Open-Weight Licence
+    - en: 95.2 billion, 6.7 billion active
+      de: 95,2 Milliarden, 6,7 Milliarden aktiv
+      zh: 952 亿，激活 67 亿
+      hu: 95,2 milliárd, 6,7 milliárd aktív
+    - 1 × H100 / 1 × H200
+    - vLLM (Mistral5-NemoChonk-Preview)
+- id: intelligence
+  type: benchmarks
+  header: Artificial Analysis Intelligence Index
+  anchor: intelligence
 - id: connect-intro
   type: section
   anchor: connect
   header:
     en: Connect a local model to your tools
-    de: Ein lokales Modell mit Ihren Werkzeugen verbinden
+    de: Lokales Modell mit Ihren Tools verbinden
     zh: 把本地模型连接到您的工具
     hu: Helyi modell bekötése az eszközeibe
 - id: connect
   type: text
   html:
-    en: "<p><strong>Coding agent.</strong> Ollama’s model page for Qwen 4 shows how to start Claude Code with a local model: <code>ollama launch claude --model qwen4</code>. It writes its settings into <code>~/.ollama/config.json</code> and Claude Code’s <code>~/.claude.json</code>, and Claude Code does not know the model’s context window (see the Qwen 4 35B page). In T3 Code, such an agent then appears like any other.</p><p><strong>IDE.</strong> OpenIDEA reaches agents through its MCP server, so the agent decides which model it uses.</p><p><strong>nr-llm in TYPO3.</strong> nr-llm 0.55.2, installed in this lab, has an adapter called ollama that needs no API key and an adapter called custom for any OpenAI-compatible endpoint, such as llama-server. In this lab’s DDEV web container the host machine answers as host.docker.internal, also while Ollama listens on 127.0.0.1 only (checked on 5 December 2026 with DDEV 1.25.4 and OrbStack), so the endpoint is <code>http://host.docker.internal:11434</code>. nr-llm only calls that address once it is allowed: add <code>host.docker.internal</code> to <code>$GLOBALS['TYPO3_CONF_VARS']['HTTP']['allowed_hosts']</code> in <code>config/system/additional.php</code> (second code block below); until then the connection test reports that the SSRF host filter refuses the host.</p><p><strong>The AI chat needs a large context.</strong> In the lab’s test nr-llm estimated that its instructions and tools take about 46,000 tokens, so start Ollama with <code>OLLAMA_CONTEXT_LENGTH=65536</code> or more and enter the same context length on the model record in nr-llm. With 16,384 tokens the chat stopped without an answer, while nr-llm’s shorter tasks, such as a configuration test, worked. On a machine with 48 GiB or more of graphics memory, Ollama 0.40.21’s default is already 262,144 tokens (its context-length documentation). At 16,384 tokens Ollama held about 25 GB for Qwen 4 35B on a MacBook Pro with M1 Max and 64 GB; how much more 65,536 tokens need was not measured.</p>"
-    de: "<p><strong>Coding-Agent.</strong> Die Modellseite von Ollama für Qwen 4 zeigt, wie Sie Claude Code mit einem lokalen Modell starten: <code>ollama launch claude --model qwen4</code>. Der Befehl schreibt seine Einstellungen in <code>~/.ollama/config.json</code> und in <code>~/.claude.json</code> von Claude Code, und Claude Code kennt das Kontextfenster des Modells nicht (siehe die Seite zu Qwen 4 35B). In T3 Code erscheint ein solcher Agent dann wie jeder andere.</p><p><strong>IDE.</strong> OpenIDEA erreicht Agenten über ihren MCP-Server, daher entscheidet der Agent, welches Modell er nutzt.</p><p><strong>nr-llm in TYPO3.</strong> nr-llm 0.55.2, in diesem Labor installiert, hat einen Adapter namens ollama, der keinen API-Schlüssel braucht, und einen Adapter namens custom für jeden OpenAI-kompatiblen Endpunkt, etwa llama-server. Im DDEV-Web-Container dieses Labors antwortet der Host-Rechner als host.docker.internal, auch wenn Ollama nur auf 127.0.0.1 lauscht (geprüft am 5. Dezember 2026 mit DDEV 1.25.4 und OrbStack), der Endpunkt ist also <code>http://host.docker.internal:11434</code>. nr-llm ruft diese Adresse erst auf, wenn sie erlaubt ist: Tragen Sie <code>host.docker.internal</code> in <code>$GLOBALS['TYPO3_CONF_VARS']['HTTP']['allowed_hosts']</code> in <code>config/system/additional.php</code> ein (zweiter Codeblock unten); bis dahin meldet der Verbindungstest, dass der SSRF-Host-Filter den Host ablehnt.</p><p><strong>Der KI-Chat braucht einen großen Kontext.</strong> Im Test des Labors schätzte nr-llm, dass seine Anweisungen und Werkzeuge etwa 46.000 Tokens belegen; starten Sie Ollama also mit <code>OLLAMA_CONTEXT_LENGTH=65536</code> oder mehr und tragen Sie dieselbe Kontextlänge im Modell-Datensatz von nr-llm ein. Mit 16.384 Tokens hielt der Chat ohne Antwort an, während kürzere Aufgaben von nr-llm, etwa ein Konfigurationstest, funktionierten. Auf einem Rechner mit 48 GiB Grafikspeicher oder mehr ist der Standard von Ollama 0.40.21 bereits 262.144 Tokens (seine Dokumentation zur Kontextlänge). Bei 16.384 Tokens belegte Ollama für Qwen 4 35B auf einem MacBook Pro mit M1 Max und 64 GB etwa 25 GB; wie viel mehr 65.536 Tokens brauchen, wurde nicht gemessen.</p>"
-    zh: "<p><strong>编程智能体。</strong>Ollama 的 Qwen 4 模型页面展示了如何用本地模型启动 Claude Code：<code>ollama launch claude --model qwen4</code>。该命令会把设置写入 <code>~/.ollama/config.json</code> 和 Claude Code 的 <code>~/.claude.json</code>，而且 Claude Code 不知道该模型的上下文窗口（见 Qwen 4 35B 页面）。这样的智能体在 T3 Code 中会像其他智能体一样出现。</p><p><strong>IDE。</strong>OpenIDEA 通过其 MCP 服务器连接智能体，因此使用哪个模型由智能体决定。</p><p><strong>TYPO3 中的 nr-llm。</strong>本实验室安装的 nr-llm 0.55.2 有一个名为 ollama 的适配器（无需 API 密钥），以及一个名为 custom 的适配器，可连接任何 OpenAI 兼容端点，例如 llama-server。在本实验室的 DDEV Web 容器中，宿主机的地址是 host.docker.internal，即使 Ollama 只监听 127.0.0.1 也可访问（2026 年 12 月 5 日用 DDEV 1.25.4 和 OrbStack 验证），因此端点为 <code>http://host.docker.internal:11434</code>。只有在允许该地址后 nr-llm 才会调用它：请在 <code>config/system/additional.php</code> 中把 <code>host.docker.internal</code> 加入 <code>$GLOBALS['TYPO3_CONF_VARS']['HTTP']['allowed_hosts']</code>（见下方第二个代码块）；在此之前，连接测试会报告 SSRF 主机过滤器拒绝该主机。</p><p><strong>AI 聊天需要很大的上下文。</strong>在本实验室的测试中，nr-llm 估计其指令和工具约占 46,000 个 token，因此请用 <code>OLLAMA_CONTEXT_LENGTH=65536</code> 或更大的值启动 Ollama，并在 nr-llm 的模型记录中填写相同的上下文长度。使用 16,384 token 时，聊天在没有回答的情况下停止，而 nr-llm 的较短任务（如配置测试）可以正常运行。在显存为 48 GiB 或以上的机器上，Ollama 0.40.21 的默认值已经是 262,144 token（见其上下文长度文档）。在 16,384 token 时，Ollama 在一台 M1 Max、64 GB 的 MacBook Pro 上为 Qwen 4 35B 占用约 25 GB；65,536 token 还需要多少内存，没有测量。</p>"
-    hu: "<p><strong>Kódoló ágens.</strong> Az Ollama Qwen 4-modelloldala megmutatja, hogyan indíthatja a Claude Code-ot helyi modellel: <code>ollama launch claude --model qwen4</code>. A parancs a <code>~/.ollama/config.json</code> és a Claude Code <code>~/.claude.json</code> fájljába írja a beállításait, és a Claude Code nem ismeri a modell kontextusablakát (lásd a Qwen 4 35B oldalát). A T3 Code-ban egy ilyen ágens ugyanúgy megjelenik, mint bármely más.</p><p><strong>IDE.</strong> Az OpenIDEA az MCP-szerverén keresztül éri el az ágenseket, így az ágens dönti el, melyik modellt használja.</p><p><strong>nr-llm a TYPO3-ban.</strong> A laborban telepített nr-llm 0.55.2 rendelkezik egy ollama nevű adapterrel, amelyhez nem kell API-kulcs, és egy custom nevű adapterrel bármely OpenAI-kompatibilis végponthoz, például a llama-serverhez. A labor DDEV-webkonténerében a gazdagép host.docker.internal néven érhető el, akkor is, ha az Ollama csak a 127.0.0.1 címen figyel (2026. december 5-én ellenőrizve, DDEV 1.25.4 és OrbStack), így a végpont <code>http://host.docker.internal:11434</code>. Az nr-llm csak akkor hívja ezt a címet, ha engedélyezték: vegye fel a <code>host.docker.internal</code> címet a <code>$GLOBALS['TYPO3_CONF_VARS']['HTTP']['allowed_hosts']</code> listába a <code>config/system/additional.php</code> fájlban (lent a második kódblokk); addig a kapcsolatteszt azt jelzi, hogy az SSRF-hosztszűrő elutasítja a hosztot.</p><p><strong>Az AI-csevegéshez nagy kontextus kell.</strong> A labor tesztjében az nr-llm úgy becsülte, hogy utasításai és eszközei kb. 46 000 tokent foglalnak, ezért indítsa az Ollamát <code>OLLAMA_CONTEXT_LENGTH=65536</code> vagy nagyobb értékkel, és ugyanezt a kontextushosszt adja meg az nr-llm modellrekordjában. 16 384 tokennel a csevegés válasz nélkül leállt, míg az nr-llm rövidebb feladatai, például egy konfigurációteszt, működtek. 48 GiB vagy több videomemóriájú gépen az Ollama 0.40.21 alapértéke már 262 144 token (a kontextushosszról szóló dokumentációja). 16 384 tokennél az Ollama a Qwen 4 35B-hez egy M1 Max-os, 64 GB-os MacBook Prón kb. 25 GB-ot foglalt; hogy 65 536 tokenhez mennyivel több kell, nem mértük.</p>"
+    en: "<p><strong>Coding agent.</strong> Ollama’s Qwen 4 page shows how to launch Claude Code locally: <code>ollama launch claude --model qwen4</code>. It writes settings into <code>~/.ollama/config.json</code> and <code>~/.claude.json</code>. Claude Code does not know the model’s context window (see the Qwen 4 35B page). In T3 Code, the agent then appears like any other.</p><p><strong>IDE.</strong> OpenIDEA reaches agents through its MCP server, so the agent decides which model it uses.</p><p><strong>nr-llm in TYPO3.</strong> Installed version nr-llm 0.55.2 ships an ollama adapter that needs no API key. Its custom adapter calls any OpenAI-compatible endpoint such as llama-server. In this lab’s DDEV container, the host responds as host.docker.internal even when Ollama listens only on 127.0.0.1. That was verified on 5 December 2026 with DDEV 1.25.4 and OrbStack, giving <code>http://host.docker.internal:11434</code>. Allow the host first by adding <code>host.docker.internal</code> to <code>$GLOBALS['TYPO3_CONF_VARS']['HTTP']['allowed_hosts']</code> in <code>config/system/additional.php</code> (below). Until then, the connection test reports an SSRF host-filter refusal.</p><p><strong>The AI chat needs a large context.</strong> In our lab test, nr-llm estimated about 46,000 tokens for its instructions and tools. Start Ollama with <code>OLLAMA_CONTEXT_LENGTH=65536</code> or higher and set the same value in nr-llm. At 16,384 tokens the chat stopped without an answer, while shorter tasks such as a connection test worked. With 48 GiB or more of VRAM, Ollama 0.40.21 defaults to 262,144 tokens (context-length docs). At 16,384 tokens Ollama held about 25 GB for Qwen 4 35B on a MacBook Pro M1 Max (64 GB). Extra memory for 65,536 tokens was not measured.</p>"
+    de: "<p><strong>Coding-Agent.</strong> Die Ollama-Seite für Qwen 4 zeigt den Start von Claude Code: <code>ollama launch claude --model qwen4</code>. Der Befehl schreibt Einstellungen nach <code>~/.ollama/config.json</code> und <code>~/.claude.json</code>. Claude Code kennt das Kontextfenster des Modells nicht (siehe Qwen-4-35B-Seite). In T3 Code erscheint der Agent wie jeder andere.</p><p><strong>IDE.</strong> OpenIDEA erreicht Agenten über den MCP-Server; damit entscheidet der Agent über das Modell.</p><p><strong>nr-llm in TYPO3.</strong> Das hier installierte nr-llm 0.55.2 bietet einen ollama-Adapter ohne API-Key. Der custom-Adapter spricht jeden OpenAI-kompatiblen Endpunkt wie llama-server an. Im DDEV-Web-Container antwortet der Host als host.docker.internal, auch wenn Ollama nur auf 127.0.0.1 lauscht. Geprüft am 5. Dezember 2026 mit DDEV 1.25.4 und OrbStack ergibt sich <code>http://host.docker.internal:11434</code>. Tragen Sie zuerst <code>host.docker.internal</code> in <code>$GLOBALS['TYPO3_CONF_VARS']['HTTP']['allowed_hosts']</code> in <code>config/system/additional.php</code> ein (Codeblock unten). Sonst lehnt der SSRF-Host-Filter die Verbindung ab.</p><p><strong>Der KI-Chat braucht einen großen Kontext.</strong> Im Lab-Test schätzte nr-llm rund 46.000 Tokens für Anweisungen und Tools. Starten Sie Ollama mit <code>OLLAMA_CONTEXT_LENGTH=65536</code> oder mehr und tragen Sie denselben Wert in nr-llm ein. Mit 16.384 Tokens brach der Chat ohne Antwort ab, während kurze Konfigurationstests liefen. Ab 48 GiB Grafikspeicher nutzt Ollama 0.40.21 standardmäßig 262.144 Tokens (Kontextlängen-Dokumentation). Bei 16.384 Tokens belegte Ollama für Qwen 4 35B auf einem MacBook Pro M1 Max (64 GB) rund 25 GB. Der Mehrbedarf bei 65.536 Tokens wurde nicht gemessen.</p>"
+    zh: "<p><strong>编程智能体。</strong>Ollama 的 Qwen 4 页面展示了如何用本地模型启动 Claude Code：<code>ollama launch claude --model qwen4</code>。该命令会把设置写入 <code>~/.ollama/config.json</code> 和 <code>~/.claude.json</code>。Claude Code 不知道模型的上下文窗口（详见 Qwen 4 35B 页面）。在 T3 Code 中，该智能体会像其他智能体一样出现。</p><p><strong>IDE。</strong>OpenIDEA 通过 MCP 服务器连接智能体，因此由智能体决定使用哪个模型。</p><p><strong>TYPO3 中的 nr-llm。</strong>本实验室安装的 nr-llm 0.55.2 内置无需 API 密钥的 ollama 适配器，也提供可连接 llama-server 等 OpenAI 兼容端点的 custom 适配器。在 DDEV Web 容器中，即使 Ollama 仅监听 127.0.0.1，宿主机仍可通过 host.docker.internal 访问。我们在 2026 年 12 月 5 日用 DDEV 1.25.4 和 OrbStack 验证了这一点。端点为 <code>http://host.docker.internal:11434</code>。请先在 <code>config/system/additional.php</code> 中将 <code>host.docker.internal</code> 加入 <code>$GLOBALS['TYPO3_CONF_VARS']['HTTP']['allowed_hosts']</code>（见下方代码），否则连接测试会被 SSRF 主机过滤器拒绝。</p><p><strong>AI 聊天需要大上下文。</strong>本实验室测试中，nr-llm 估算其指令与工具约占 46,000 个 token。请用 <code>OLLAMA_CONTEXT_LENGTH=65536</code> 或更高值启动 Ollama，并在 nr-llm 模型记录中填入相同数值。在 16,384 token 下聊天会无响应停止，但配置测试等短任务可正常运行。显存达 48 GiB 及以上时，Ollama 0.40.21 默认使用 262,144 token（见上下文长度文档）。在 16,384 token 下，Ollama 于 M1 Max 64 GB 的 MacBook Pro 上运行 Qwen 4 35B 约占 25 GB；65,536 token 的额外内存占用尚未实测。</p>"
+    hu: "<p><strong>Kódoló ágens.</strong> Az Ollama Qwen 4 oldalán szerepel a Claude Code helyi indítása: <code>ollama launch claude --model qwen4</code>. A parancs a <code>~/.ollama/config.json</code> és a <code>~/.claude.json</code> fájlba írja a beállításokat. A Claude Code nem ismeri a modell kontextusablakát (lásd a Qwen 4 35B oldalt). A T3 Code-ban az ágens ugyanúgy jelenik meg, mint bármely másik.</p><p><strong>IDE.</strong> Az OpenIDEA az MCP-szerverén át éri el az ágenseket, ezért az ágens választja ki a modellt.</p><p><strong>nr-llm a TYPO3-ban.</strong> A telepített nr-llm 0.55.2 API-kulcs nélküli ollama adaptert és OpenAI-kompatibilis végpontokhoz (pl. llama-server) való custom adaptert kínál. A DDEV-webkonténerben a gazdagép host.docker.internal néven akkor is elérhető, ha az Ollama csak a 127.0.0.1 címen figyel. Ezt ellenőriztük (2026. december 5-én ellenőrizve, DDEV 1.25.4 és OrbStack). A végpont <code>http://host.docker.internal:11434</code>. Először engedélyezze a <code>host.docker.internal</code> hosztot a <code>$GLOBALS['TYPO3_CONF_VARS']['HTTP']['allowed_hosts']</code> tömbben a <code>config/system/additional.php</code> fájlban (lent). Addig az SSRF-szűrő elutasítja a kapcsolatot.</p><p><strong>Az AI-csevegéshez nagy kontextus kell.</strong> Tesztünkben az nr-llm kb. 46 000 tokent becsült az utasításaira és eszközeire. Indítsa az Ollamát <code>OLLAMA_CONTEXT_LENGTH=65536</code> vagy nagyobb értékkel, és ugyanezt állítsa be az nr-llm-ben. 16 384 tokennel a csevegés válasz nélkül leállt, míg a rövid konfigurációtesztek lefutottak. 48 GiB vagy több videomemória esetén az Ollama 0.40.21 alapértéke 262 144 token (kontextushossz-dokumentáció). 16 384 tokennél a Qwen 4 35B kb. 25 GB-ot foglalt M1 Max, 64 GB-os MacBook Prón; a 65 536 token többletigényét nem mértük.</p>"
 - id: connect-test
   type: code
   header:
-    en: Test the OpenAI-compatible endpoint of Ollama from the host
-    de: Den OpenAI-kompatiblen Endpunkt von Ollama vom Host aus testen
+    en: Test Ollama’s OpenAI endpoint from the host
+    de: OpenAI-Endpunkt von Ollama lokal testen
     zh: 在主机上测试 Ollama 的 OpenAI 兼容端点
-    hu: Az Ollama OpenAI-kompatibilis végpontjának tesztelése a gazdagépről
+    hu: Az Ollama OpenAI-végpontjának tesztelése
   language: Bash
   code: |-
     curl http://localhost:11434/v1/chat/completions \
@@ -395,10 +481,10 @@ blocks:
     zh: 感谢 Mia
     hu: Köszönjük, Mia
   html:
-    en: "<p>Mia, of Mia’s AI Lab, publishes free recipes for running open models on NVIDIA DGX Sparks and RTX GPUs, with the launch scripts, patches and measured numbers on GitHub. Mia’s recipe for Inkling Small on two DGX Sparks is the recipe our Inkling Small page describes for a pair of Sparks, and it credits the work it builds on. Thank you, Mia, for testing in the open and sharing every step. And thank you, Ash (ashhart on GitHub) of TensorFold Labs, for TensorFold, the engine several of Mia’s recipes run on.</p>"
-    de: "<p>Mia von Mia’s AI Lab veröffentlicht kostenlose Rezepte, um offene Modelle auf NVIDIA DGX Spark und RTX-GPUs zu betreiben, mit Startskripten, Patches und gemessenen Werten auf GitHub. Mias Rezept für Inkling Small auf zwei DGX Spark ist das Rezept, das unsere Seite zu Inkling Small für ein Paar Spark beschreibt, und es nennt die Arbeit, auf der es aufbaut. Danke, Mia, dass Sie offen testen und jeden Schritt teilen. Und danke, Ash (ashhart auf GitHub) bei TensorFold Labs, für TensorFold, die Engine, auf der mehrere Rezepte von Mia laufen.</p>"
-    zh: "<p>Mia’s AI Lab 的 Mia 免费发布在 NVIDIA DGX Spark 和 RTX GPU 上运行开放模型的部署方案，并在 GitHub 上公开启动脚本、补丁和实测数据。Mia 在两台 DGX Spark 上运行 Inkling Small 的方案，正是我们的 Inkling Small 页面为两台 Spark 介绍的方案，方案中也注明了所依据的前人工作。感谢 Mia 公开测试并分享每一个步骤。也感谢 TensorFold Labs 的 Ash（GitHub 上的 ashhart）开发了 TensorFold，Mia 的多个方案正是运行在这个引擎之上。</p>"
-    hu: "<p>Mia (Mia’s AI Lab) ingyenes recepteket tesz közzé nyílt modellek futtatásához NVIDIA DGX Sparkokon és RTX GPU-kon, indítószkriptekkel, javításokkal és mért értékekkel a GitHubon. Mia Inkling Small két DGX Sparkon való futtatására írt receptje az, amelyet Inkling Small oldalunk egy Spark-párhoz leír, és a recept megnevezi azokat a munkákat, amelyekre épít. Köszönjük, Mia, hogy nyíltan tesztel, és minden lépést megoszt. És köszönjük, Ash (GitHubon: ashhart), a TensorFold Labs részéről, a TensorFoldot, azt a motort, amelyen Mia több receptje fut.</p>"
+    en: "<p>Mia, of Mia’s AI Lab, publishes free recipes for running open models on NVIDIA DGX Sparks and RTX GPUs. Her GitHub repositories include launch scripts, patches and measured numbers. Our Inkling Small page uses Mia’s recipe for a pair of DGX Sparks, which credits the upstream work it builds on. Thank you, Mia, for testing in the open and sharing every step. Thank you also to Ash (ashhart on GitHub) of TensorFold Labs for TensorFold, the engine behind several of Mia’s recipes.</p>"
+    de: "<p>Mia von Mia’s AI Lab veröffentlicht freie Rezepte für offene Modelle auf NVIDIA DGX Spark und RTX-GPUs. Ihre GitHub-Repositories enthalten Startskripte, Patches und Messwerte. Unsere Inkling-Small-Seite beschreibt Mias Rezept für zwei DGX Spark, das alle Vorarbeiten nennt. Danke, Mia, fürs offene Testen und Teilen jedes Schritts. Danke auch an Ash (ashhart auf GitHub) von TensorFold Labs für TensorFold, die Engine hinter mehreren Rezepten von Mia.</p>"
+    zh: "<p>Mia’s AI Lab 的 Mia 免费发布在 NVIDIA DGX Spark 和 RTX GPU 上运行开放模型的方案，并在 GitHub 公开启动脚本、补丁和实测数据。我们的 Inkling Small 页面介绍了 Mia 在两台 DGX Spark 上的部署方案，方案中也注明了前人贡献。感谢 Mia 公开测试并分享每个步骤，也感谢 TensorFold Labs 的 Ash（GitHub：ashhart）开发了支持多套方案的 TensorFold 引擎。</p>"
+    hu: "<p>Mia (Mia’s AI Lab) ingyenes recepteket tesz közzé nyílt modellekhez NVIDIA DGX Sparkokon és RTX GPU-kon. GitHub-tárolói indítószkripteket, javításokat és mért adatokat is tartalmaznak. Inkling Small oldalunk Mia két DGX Sparkra írt receptjét írja le, amely az előzményeket is megnevezi. Köszönjük, Mia, a nyílt tesztelést és a lépések megosztását. Köszönjük Ashnek (GitHub: ashhart, TensorFold Labs) a TensorFold motort, amely Mia több receptjét hajtja.</p>"
   link: https://mia-ai.net/
   link_text:
     en: Mia’s AI Lab
@@ -413,16 +499,16 @@ blocks:
     link: https://unsloth.ai/docs/models/qwen4
     title: Unsloth
     text:
-      en: "<p>Quantised GGUF builds of both models and an MLX build of Qwen 4, with guides that publish the memory each size needs and their own speed tests.</p>"
-      de: "<p>Quantisierte GGUF-Builds beider Modelle und ein MLX-Build von Qwen 4, mit Anleitungen, die den Speicherbedarf jeder Größe und eigene Geschwindigkeitstests veröffentlichen.</p>"
-      zh: "<p>两个模型的量化 GGUF 构建以及 Qwen 4 的 MLX 构建，并附有指南，公布各种大小所需的内存以及他们自己的速度测试。</p>"
-      hu: "<p>Mindkét modell kvantált GGUF-buildjei és a Qwen 4 MLX-buildje, útmutatókkal, amelyek közlik az egyes méretek memóriaigényét és saját sebességméréseiket.</p>"
+      en: "<p>Unsloth offers GGUF builds for Inkling Small and Qwen 4, plus an MLX build for Qwen 4. Their guides publish memory requirements and speed tests for each size.</p>"
+      de: "<p>Unsloth bietet GGUF-Builds für Inkling Small und Qwen 4 sowie einen MLX-Build für Qwen 4. Die Anleitungen nennen Speicherbedarf und eigene Geschwindigkeitstests für jede Größe.</p>"
+      zh: "<p>提供 Inkling Small 和 Qwen 4 的量化 GGUF 构建和 Qwen 4 的 MLX 构建，指南中公开各规格的内存需求与实测速度。</p>"
+      hu: "<p>Az Inkling Small és a Qwen 4 kvantált GGUF-buildjei és a Qwen 4 MLX-buildje. Útmutatóik minden mérethez közlik a memóriaigényt és a sebességméréseket.</p>"
   - icon: terminal
     link: https://github.com/ggml-org/llama.cpp
     title: llama.cpp (ggml-org)
     text:
       en: "<p>The runtime behind many local tools. Qwen 4 support arrived with release v1.1.1 on 4 December 2026.</p>"
-      de: "<p>Die Laufzeit hinter vielen lokalen Werkzeugen. Die Unterstützung für Qwen 4 kam mit Release v1.1.1 am 4. Dezember 2026.</p>"
+      de: "<p>Die Runtime hinter vielen lokalen Tools. Die Unterstützung für Qwen 4 kam mit Release v1.1.1 am 4. Dezember 2026.</p>"
       zh: "<p>许多本地工具背后的运行环境。对 Qwen 4 的支持随 2026 年 12 月 4 日的 v1.1.1 版发布。</p>"
       hu: "<p>Sok helyi eszköz mögötti futtatókörnyezet. A Qwen 4 támogatása a 2026. december 4-i v1.1.1-es kiadással érkezett.</p>"
   - icon: zap
@@ -467,3 +553,15 @@ blocks:
     url: https://mia-ai.net/
   - title: Mia’s AI Lab on GitHub
     url: https://github.com/MiaAI-Lab
+  - title: DeepSeek · V4.1 Flash 1214
+    url: https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214
+    read: '2026-12-15'
+  - title: Unsloth · DeepSeek V4.1 Flash 1214
+    url: https://unsloth.ai/docs/models/deepseek-v4.1-flash
+    read: '2026-12-15'
+  - title: Mistral 5 Flash Preview · NemoChonk
+    url: https://huggingface.co/mistralai/NemoChonk-Flash-422B-A24B-Preview
+    read: '2026-12-18'
+  - title: Mistral 5 Nano Preview · NemoChonk
+    url: https://huggingface.co/mistralai/NemoChonk-Nano-95B-A7B-Preview
+    read: '2026-12-18'

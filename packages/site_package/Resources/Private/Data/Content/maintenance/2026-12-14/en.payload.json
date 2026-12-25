@@ -1,0 +1,853 @@
+{
+  "version": 1,
+  "site": "mixed-db-only",
+  "language": 0,
+  "languageCode": "en",
+  "_note": "Editorial corrections for existing lab records. Apply the English changes before reseeding Poppy and Typewright. Each record requires its previous values.",
+  "records": [
+    {
+      "table": "pages",
+      "uid": 712,
+      "expect": {
+        "description": ""
+      },
+      "set": {
+        "description": "Powermail Lab on TYPO3 v14: test six classic forms and five AI-assisted Jev forms with live rules, validation and backend mail logs."
+      }
+    },
+    {
+      "table": "pages",
+      "uid": 720,
+      "expect": {
+        "description": ""
+      },
+      "set": {
+        "description": "Powermail 01 contact form demo on TYPO3 v14 with Desiderio styling, validation rules, privacy consent and server-side test mail logging."
+      }
+    },
+    {
+      "table": "pages",
+      "uid": 716,
+      "expect": {
+        "description": ""
+      },
+      "set": {
+        "description": "Powermail 02 newsletter sign-up demo on TYPO3 v14 with Desiderio layout, email validation and safe local test submission without delivery."
+      }
+    },
+    {
+      "table": "pages",
+      "uid": 796,
+      "expect": {
+        "description": ""
+      },
+      "set": {
+        "description": "Powermail 03 callback request form on TYPO3 v14 with time-slot fields, accessible validation and Desiderio form styling in the live lab."
+      }
+    },
+    {
+      "table": "pages",
+      "uid": 800,
+      "expect": {
+        "description": ""
+      },
+      "set": {
+        "description": "Powermail 04 appointment request form on TYPO3 v14 with date and time inputs, accessible error states and Desiderio templates."
+      }
+    },
+    {
+      "table": "pages",
+      "uid": 804,
+      "expect": {
+        "description": ""
+      },
+      "set": {
+        "description": "Powermail 05 support request form on TYPO3 v14 with category selection, priority fields and Desiderio validation templates."
+      }
+    },
+    {
+      "table": "pages",
+      "uid": 1022,
+      "expect": {
+        "description": ""
+      },
+      "set": {
+        "description": "Powermail 06 multi-step project enquiry form on TYPO3 v14 with budget and scope fields styled with Desiderio components."
+      }
+    },
+    {
+      "table": "pages",
+      "uid": 10804,
+      "expect": {
+        "description": ""
+      },
+      "set": {
+        "description": "Powermail 07 smart contact routing with Jev on TYPO3 v14: classify incoming messages into five departments with confidence thresholds."
+      }
+    },
+    {
+      "table": "pages",
+      "uid": 10806,
+      "expect": {
+        "description": ""
+      },
+      "set": {
+        "description": "Powermail 08 support triage with Jev on TYPO3 v14: reveal reproduction steps and escalation prompts based on message severity."
+      }
+    },
+    {
+      "table": "pages",
+      "uid": 10808,
+      "expect": {
+        "description": ""
+      },
+      "set": {
+        "description": "Powermail 09 spam and quality gate with Jev on TYPO3 v14: check message substance before enabling submit without hurting real leads."
+      }
+    },
+    {
+      "table": "pages",
+      "uid": 10810,
+      "expect": {
+        "description": ""
+      },
+      "set": {
+        "description": "Powermail 10 branching project enquiry with Jev on TYPO3 v14: show procurement and NDA questions only when the project text requires them."
+      }
+    },
+    {
+      "table": "pages",
+      "uid": 10812,
+      "expect": {
+        "description": ""
+      },
+      "set": {
+        "description": "Powermail 11 job application routing with Jev on TYPO3 v14: infer role, seniority and remote preference with conservative human fallback."
+      }
+    },
+    {
+      "table": "pages",
+      "uid": 994,
+      "expect": {
+        "description": "All example Desiderio success stories in one category."
+      },
+      "set": {
+        "description": "Browse Desiderio example success stories filtered by category: agency projects, multi-site setups and accessible TYPO3 v14 rollouts."
+      }
+    },
+    {
+      "table": "pages",
+      "uid": 995,
+      "expect": {
+        "description": "All example Desiderio success stories with one tag."
+      },
+      "set": {
+        "description": "Browse Desiderio example success stories filtered by tag: themes, Fluid components, workspaces and TYPO3 v14 project examples."
+      }
+    },
+    {
+      "table": "pages",
+      "uid": 1253,
+      "expect": {
+        "description": "Visual regression test for Desiderio rich text. 100 fixed blocks combine p, h2–h6, ul, ol and blockquote in every order, with short, long, linked, bold and italic text."
+      },
+      "set": {
+        "description": "Visual regression test for Desiderio rich text: 100 fixed blocks combining p, h2–h6, lists, quotes, links and emphasis in every order."
+      }
+    },
+    {
+      "table": "pages",
+      "uid": 2084,
+      "expect": {
+        "description": "The backend AI chat of this TYPO3 v14 lab is nr-mcp-agent by Lufox: ask in plain language, approve every change, see usage and cost in nr-llm.",
+        "og_description": "The backend AI chat of this TYPO3 v14 lab is nr-mcp-agent by Lufox: ask in plain language, approve every change, see usage and cost in nr-llm.",
+        "twitter_description": "The backend AI chat of this TYPO3 v14 lab is nr-mcp-agent by Lufox: ask in plain language, approve every change, see usage and cost in nr-llm."
+      },
+      "set": {
+        "description": "The TYPO3 backend uses Lufox’s nr-mcp-agent for AI chat. Ask a question, approve changes and check model costs in nr-llm.",
+        "og_description": "The TYPO3 backend uses Lufox’s nr-mcp-agent for AI chat. Ask a question, approve changes and check model costs in nr-llm.",
+        "twitter_description": "The TYPO3 backend uses Lufox’s nr-mcp-agent for AI chat. Ask a question, approve changes and check model costs in nr-llm."
+      }
+    },
+    {
+      "table": "tt_content",
+      "uid": 242789,
+      "expect": {
+        "primary_button_text": "Meet the AI chat"
+      },
+      "set": {
+        "primary_button_text": "Open AI chat"
+      }
+    },
+    {
+      "table": "tt_content",
+      "uid": 242795,
+      "expect": {
+        "secondary_button_text": "See the Lufox stack"
+      },
+      "set": {
+        "secondary_button_text": "View Lufox stack"
+      }
+    },
+    {
+      "table": "tt_content",
+      "uid": 242800,
+      "expect": {
+        "link_text": "Read the talk pages"
+      },
+      "set": {
+        "link_text": "Read talk pages"
+      }
+    },
+    {
+      "table": "tt_content",
+      "uid": 235978,
+      "expect": {
+        "secondary_button_text": "See the AI chat"
+      },
+      "set": {
+        "secondary_button_text": "Open AI chat"
+      }
+    },
+    {
+      "table": "tt_content",
+      "uid": 236217,
+      "expect": {
+        "eyebrow": "Why it is useful"
+      },
+      "set": {
+        "eyebrow": "Why it helps"
+      }
+    },
+    {
+      "table": "desiderio_qa_item",
+      "uid": 17183,
+      "expect": {
+        "answer": "<p>TYPO3 v13.4 or v14.3 on PHP 8.2 or newer, Lufox’s nr-llm 0.45 or newer with a model that can call tools, and an nr-llm task for the chat. This lab runs nr-mcp-agent 0.40 on nr-llm 0.55, TYPO3 v14.3 and PHP 8.5.</p>"
+      },
+      "set": {
+        "answer": "<p>You need TYPO3 v13.4 or v14.3 on PHP 8.2+, Lufox’s nr-llm 0.45.x–0.55.x, a tool-capable model and an nr-llm chat task. This lab runs nr-mcp-agent 0.40 on nr-llm 0.55, TYPO3 v14.3 and PHP 8.5.</p>"
+      }
+    },
+    {
+      "table": "desiderio_qa_item",
+      "uid": 17185,
+      "expect": {
+        "answer": "<p>Our skin changes colours, fonts and shadows only: radii, spacing and icons stay Lufox’s, and a chat popped out into its own window shows TYPO3’s colours. The chat uses nr-llm’s built-in tools, not the tools of our MCP Server. Answers appear when a turn ends, and on a phone the chat list keeps its full width.</p>"
+      },
+      "set": {
+        "answer": "<p>Our theme changes the colours, fonts and shadows. Lufox sets the corner radii, spacing and icons. A popped-out chat window uses TYPO3’s colours. The chat uses nr-llm’s built-in tools, not the tools of our MCP Server. Answers appear when a turn ends, and on a phone the chat list keeps its full width.</p>"
+      }
+    },
+    {
+      "table": "desiderio_qa_item",
+      "uid": 17186,
+      "expect": {
+        "question": "Where does our data go, and what does it cost?"
+      },
+      "set": {
+        "question": "Where does data go, and at what cost?"
+      }
+    },
+    {
+      "table": "desiderio_qa_item",
+      "uid": 16356,
+      "expect": {
+        "answer": "<p>TYPO3 v14.3.7 or later with PHP 8.4, nr_llm 0.34, 0.35, 0.41.3 or a later 0.41 release, or 0.51.1 and every later release (tested up to 0.55.2) for skills and models, and EXT:solr 14.0.1 for the catalogue. Install it with Composer, run extension:setup and add a skill source in nr_llm.</p>"
+      },
+      "set": {
+        "answer": "<p>You need TYPO3 v14.3.7+ with PHP 8.4 and EXT:solr 14.0.1 for the catalogue. It also needs nr_llm (0.34.x, 0.35.x, 0.41.3–0.41.x or 0.51.1 and later). Install it with Composer, run extension:setup and add a skill source in nr_llm.</p>"
+      }
+    },
+    {
+      "table": "desiderio_qa_item",
+      "uid": 16360,
+      "expect": {
+        "answer": "<p>TYPO3 v14.3 with PHP 8.4 and nr_llm 0.34, 0.35, 0.41.3 or a later 0.41 release, or 0.51.1 and every later release (tested up to 0.55.2), which stores the skills. The scheduler and the NVIDIA scanner are optional. Add the GitHub repository to Composer, require the package and run extension:setup.</p>"
+      },
+      "set": {
+        "answer": "<p>You need TYPO3 v14.3.7+ with PHP 8.4 and nr_llm (0.34.x, 0.35.x, 0.41.3–0.41.x or 0.51.1 and later) to store skills. The scheduler and the NVIDIA scanner are optional. Add the GitHub repository to Composer, require the package and run extension:setup.</p>"
+      }
+    },
+    {
+      "table": "sys_file_reference",
+      "uid": 163618,
+      "expect": {
+        "alternative": "AI Chat module by Lufox in the shadcn/ui look: the chat list, a question about the pages below Features and the answer as a table of page IDs and titles."
+      },
+      "set": {
+        "alternative": "AI Chat module by Lufox in the shadcn/ui look. It shows the chat list, a question about Features pages and a table of IDs and titles."
+      }
+    },
+    {
+      "table": "sys_file_reference",
+      "uid": 163629,
+      "expect": {
+        "alternative": "AI Chat module by Lufox in the shadcn/ui look: the chat list, a question about the pages below Features and the answer as a table of page IDs and titles."
+      },
+      "set": {
+        "alternative": "AI Chat module by Lufox in the shadcn/ui look. It shows the chat list, a question about Features pages and a table of IDs and titles."
+      }
+    },
+    {
+      "table": "accordion_items",
+      "uid": 23546,
+      "expect": {
+        "title": "Does it follow TYPO3’s rules for links and files?"
+      },
+      "set": {
+        "title": "Does it follow TYPO3 link and file rules?"
+      }
+    },
+    {
+      "table": "accordion_items",
+      "uid": 23504,
+      "expect": {
+        "title": "Is a local draft already visible on the website?"
+      },
+      "set": {
+        "title": "Are local drafts visible on the website?"
+      }
+    },
+    {
+      "table": "tt_content",
+      "uid": 161338,
+      "expect": {
+        "header": "What can I do with Poppy — and why is it useful?"
+      },
+      "set": {
+        "header": "What Poppy does and why it helps"
+      }
+    },
+    {
+      "table": "tt_content",
+      "uid": 161346,
+      "expect": {
+        "header": "The five building blocks — and what this lab implements"
+      },
+      "set": {
+        "header": "Five building blocks and this lab’s scope"
+      }
+    },
+    {
+      "table": "tt_content",
+      "uid": 135395,
+      "expect": {
+        "bodytext": "<ul><li><strong>244 content elements</strong> in 10 groups, each with English and German demo content.</li><li><strong>63 Fluid components</strong>: 17 atoms, 38 molecules, 4 layouts and 4 organisms.</li><li><strong>15 theme presets</strong> and five icon libraries, chosen in the site settings.</li><li><strong>Site sets</strong> that restyle the Blog extension, News, Apache Solr and Powermail with the same components.</li><li><strong>8 Form Framework forms</strong>, ready to place and wired to the elements.</li><li><strong>A seed command</strong> that builds a demo page tree with every element.</li></ul>\r\n<p>For new elements from shadcn registries, read <a href=\"/14/innesto-new-content-elements-in-one-command\">our post on Innesto</a>.</p>"
+      },
+      "set": {
+        "bodytext": "<ul><li><strong>244 content elements</strong> in 10 groups, each with English and German demo content.</li><li><strong>67 Fluid components</strong>: 20 atoms, 39 molecules, 4 layouts and 4 organisms.</li><li><strong>15 theme presets</strong> and five icon libraries, chosen in the site settings.</li><li><strong>Site sets</strong> that restyle the Blog extension, News, Apache Solr and Powermail with the same components.</li><li><strong>9 Form Framework forms</strong>, ready to place and wired to the elements.</li><li><strong>A seed command</strong> that builds a demo page tree with every element.</li></ul>\r\n<p>For new elements from shadcn registries, read <a href=\"/14/innesto-new-content-elements-in-one-command\">our post on Innesto</a>.</p>"
+      }
+    },
+    {
+      "table": "tt_content",
+      "uid": 135410,
+      "expect": {
+        "bodytext": "<ul><li><strong>250 content elements</strong> in 10 groups, with demo content in two languages.</li><li><strong>189 Fluid components</strong>, reached through one namespace.</li><li><strong>25 themes</strong> for a site or a page tree, in light and dark mode.</li><li><strong>A page shell</strong> with header, footer, breadcrumb and error pages, driven by site settings.</li><li><strong>A contrast gate</strong> that checks 1,600 colour pairs against WCAG 2.2 AA and fails the build on a miss.</li><li><strong>Self-hosted fonts</strong>, so nothing loads from Meta or a CDN.</li></ul>"
+      },
+      "set": {
+        "bodytext": "<ul><li><strong>250 content elements</strong> in 10 groups, with demo content in two languages.</li><li><strong>205 Fluid components</strong>, reached through one namespace.</li><li><strong>25 themes</strong> for a site or a page tree, in light and dark mode.</li><li><strong>A page shell</strong> with header, footer, breadcrumb and error pages, driven by site settings.</li><li><strong>A contrast gate</strong> that checks 9,256 colour pairs against WCAG 2.2 AA and fails the build on a miss.</li><li><strong>Self-hosted fonts</strong>, so nothing loads from Meta or a CDN.</li></ul>"
+      }
+    },
+    {
+      "table": "tt_content",
+      "uid": 135480,
+      "expect": {
+        "bodytext": "<p>Skillflow needs TYPO3 v14.3.7 or later with PHP 8.4, nr-llm 0.34, 0.35, 0.41.3 or a later 0.41 release, or 0.51.1 and every later release (tested up to 0.55.2) and EXT:solr 14.0.1 for the catalogue. Content leaves the server only when a skill runs: the page goes to the model provider you configured. By default, skills run only in a local DDEV installation in the Development context.</p>\r\n<p>Skills can declare the <a href=\"/14/abilities-registry-one-rulebook-for-ai-agents\">abilities</a> they need, and <code>skillflow:skills:check</code> reports missing or denied ones. With the Claude Code runner, a skill may use only the tools and abilities it declares. Skillflow is free under GPL-2.0-or-later, like TYPO3.</p>"
+      },
+      "set": {
+        "bodytext": "<p>Skillflow needs TYPO3 v14.3.7+ with PHP 8.4 and EXT:solr 14.0.1 for the catalogue. It also needs nr-llm (0.34.x, 0.35.x, 0.41.3–0.41.x or 0.51.1 and later). Content leaves the server only when a skill runs: the page goes to the model provider you configured. By default, skills run only in a local DDEV installation in the Development context.</p>\r\n<p>Skills can declare the <a href=\"/14/abilities-registry-one-rulebook-for-ai-agents\">abilities</a> they need, and <code>skillflow:skills:check</code> reports missing or denied ones. With the Claude Code runner, a skill may use only the tools and abilities it declares. Skillflow is free under GPL-2.0-or-later, like TYPO3.</p>"
+      }
+    },
+    {
+      "table": "tt_content",
+      "uid": 135487,
+      "expect": {
+        "bodytext": "<p>Skillspector needs TYPO3 v14.3 with PHP 8.4 and nr-llm 0.34, 0.35, 0.41.3 or a later 0.41 release, or 0.51.1 and every later release (tested up to 0.55.2), which stores the skills. The scheduler and the NVIDIA scanner are optional. The built-in checks run locally and never fetch or run referenced scripts. Only the optional semantic analysis sends skill content to nr-llm's default provider, and it is off by default.</p>\r\n<p>Skillspector is free under GPL-2.0-or-later. NVIDIA SkillSpector is a separate program that you install yourself.</p>"
+      },
+      "set": {
+        "bodytext": "<p>Skillspector needs TYPO3 v14.3.7+ with PHP 8.4 and nr-llm (0.34.x, 0.35.x, 0.41.3–0.41.x or 0.51.1 and later) to store skills. The scheduler and the NVIDIA scanner are optional. The built-in checks run locally and never fetch or run referenced scripts. Only the optional semantic analysis sends skill content to nr-llm's default provider, and it is off by default.</p>\r\n<p>Skillspector is free under GPL-2.0-or-later. NVIDIA SkillSpector is a separate program that you install yourself.</p>"
+      }
+    },
+    {
+      "table": "sys_file_reference",
+      "uid": 163423,
+      "expect": {
+        "alternative": "Desiderio home page with the headline “Ship TYPO3 client sites in days, not weeks”, download and pricing buttons, and a photo of an agency team working together."
+      },
+      "set": {
+        "alternative": "Desiderio home page with the headline “Ship TYPO3 client sites in days, not weeks”. Below sit download and pricing buttons beside an agency team photo."
+      }
+    },
+    {
+      "table": "sys_file_reference",
+      "uid": 163426,
+      "expect": {
+        "alternative": "Desiderio home page with the headline “Ship TYPO3 client sites in days, not weeks”, download and pricing buttons, and a photo of an agency team working together."
+      },
+      "set": {
+        "alternative": "Desiderio home page with the headline “Ship TYPO3 client sites in days, not weeks”. Below sit download and pricing buttons beside an agency team photo."
+      }
+    },
+    {
+      "table": "pages",
+      "uid": 10696,
+      "expect": {
+        "seo_title": "",
+        "og_title": "European Civilization Atlas: official statistics on the map of Karpathy's usaciv",
+        "description": "How to read the European Civilization Atlas: units, reference dates and sources of its figures, how it reconciles them, and what it takes from Karpathy's usaciv.",
+        "og_description": "How to read the European Civilization Atlas: units, reference dates and sources of its figures, how it reconciles them, and what it takes from Karpathy's usaciv."
+      },
+      "set": {
+        "seo_title": "European Civilization Atlas: official map data",
+        "og_title": "European Civilization Atlas: official map data",
+        "description": "How to read the European Civilization Atlas: units, reference dates, official sources and reconciliation checks, plus what comes from usaciv.",
+        "og_description": "How to read the European Civilization Atlas: units, reference dates, official sources and reconciliation checks, plus what comes from usaciv."
+      }
+    },
+    {
+      "table": "tt_content",
+      "uid": 229409,
+      "expect": {
+        "bodytext": "<p>Karpathy's README calls usaciv “a visualizer (not a game) that draws the real United States like a turn-based strategy map”: a static site in JavaScript and Canvas, with a Python pipeline that puts 31 public sources on a 25 km hex grid and checks the result. Its <a href=\"https://karpathy.ai/usaciv/usaciv-source.zip\">source code</a> is under the MIT licence.</p>\r\n<p>The Atlas says: “The map, the artwork and the way it all works come from usaciv; the data, the wording and the German translation are new.” It ships Karpathy's licence and credits him on each map. For Austria, register-based full counts replace the American Community Survey, a national projection and a 7 km grid replace the American ones, and cities get no GDP, because none is published.</p>\r\n<p>Reports of Karpathy's announcement say that the coding agent Claude Code wrote usaciv in about seven hours and 45,000 lines and skipped a few states (<a href=\"https://thenewstack.io/karpathy-claude-code-map/\">The New Stack</a>). The map covers the lower 48; the README lists Alaska and Hawaii as ideas. The Atlas does not say which tools built its own code.</p>"
+      },
+      "set": {
+        "bodytext": "<p>Karpathy's README calls usaciv “a visualizer (not a game) that draws the real United States like a turn-based strategy map”. It is a static JavaScript and Canvas site with a Python pipeline placing 31 public sources on a 25 km hex grid. Its <a href=\"https://karpathy.ai/usaciv/usaciv-source.zip\">source code</a> is under the MIT licence.</p>\r\n<p>Atlas note: “The map, the artwork and the way it all works come from usaciv; the data, the wording and the German translation are new.” It ships Karpathy's licence and credits him on each map. For Austria, register-based full counts replace the American Community Survey, using a national projection and a 7 km grid. Cities show no GDP because none is published.</p>\r\n<p>Reports of Karpathy's announcement say Claude Code wrote usaciv in about seven hours and 45,000 lines (<a href=\"https://thenewstack.io/karpathy-claude-code-map/\">The New Stack</a>). That version skipped a few states. The map covers the lower 48; the README lists Alaska and Hawaii as ideas. The Atlas does not say which tools built its own code.</p>"
+      }
+    },
+    {
+      "table": "tt_content",
+      "uid": 229411,
+      "expect": {
+        "bodytext": "<p>The Austrian dossier lists 46 sources with 156 files, most from Statistik Austria: population on 1 January 2026, Abgestimmte Erwerbsstatistik 2024, regional accounts 2023, wage-tax statistics 2024, property prices 2025. For 149 of the files it gives the address, retrieval time, size and SHA-256 checksum. The Austrian map is drawn from Statistik Austria's municipal boundaries of 1 January 2026 (CC BY 4.0) and Natural Earth (public domain); the EU map uses Eurostat's GISCO boundaries, © EuroGeographics, free of charge for non-commercial use only.</p>\r\n<p>Employed people by industry (ÖNACE sections) are counted where they live. GDP is counted where the work is done, and Austria publishes it for 35 NUTS 3 regions, not for municipalities. Only Vienna, a NUTS 3 region itself (AT130), has a GDP of its own. Graz shows that of the NUTS 3 region Graz (AT221).</p>"
+      },
+      "set": {
+        "bodytext": "<p>The Austrian dossier lists 46 sources with 156 files, mostly from Statistik Austria. Key datasets include population (1 January 2026), Abgestimmte Erwerbsstatistik 2024, regional accounts 2023, wage-tax statistics 2024 and property prices 2025. For 149 of the files it gives the address, retrieval time, size and SHA-256 checksum. The Austrian map uses Statistik Austria's municipal boundaries of 1 January 2026 (CC BY 4.0) and Natural Earth (public domain). The EU map uses Eurostat's GISCO boundaries, © EuroGeographics, free of charge for non-commercial use only.</p>\r\n<p>Employed people by industry (ÖNACE sections) are counted where they live. GDP is counted where the work is done, and Austria publishes it for 35 NUTS 3 regions, not for municipalities. Only Vienna, a NUTS 3 region itself (AT130), has a GDP of its own. Graz shows that of the NUTS 3 region Graz (AT221).</p>"
+      }
+    },
+    {
+      "table": "tt_content",
+      "uid": 229412,
+      "expect": {
+        "bodytext": "<p>The Austrian atlas projects the country in MGI / Austria Lambert and cuts it into 2,635 hexes, each 7 km from corner to corner. A hex belongs to the municipality that covers most of it. Of the 2,114 municipalities and Vienna districts, 133 appear as cities.</p>\r\n<p>A <strong>lens</strong> colours every hex by one measure; Austria has 19. The unemployment lens shows unemployed people as a share of the labour force (employed plus unemployed) on 31 October 2024, from Statistik Austria's register-based Abgestimmte Erwerbsstatistik. A hex that covers several municipalities shows their population-weighted mean. The colours span the 2nd to the 98th percentile of the hexes. The legend is a histogram, and dragging over it keeps only that range on the map.</p>"
+      },
+      "set": {
+        "bodytext": "<p>The Austrian atlas projects the country in MGI / Austria Lambert and cuts it into 2,635 hexes, each 7 km from corner to corner. A hex belongs to the municipality that covers most of it. Of the 2,114 municipalities and Vienna districts, 133 appear as cities.</p>\r\n<p>A <strong>lens</strong> colours every hex by one measure; Austria has 19. The unemployment lens shows unemployed people as a share of the labour force (employed plus unemployed) on 31 October 2024. The figures come from Statistik Austria's register-based Abgestimmte Erwerbsstatistik. A hex that covers several municipalities shows their population-weighted mean. The colours span the 2nd to the 98th percentile of the hexes. The legend is a histogram, and dragging over it keeps only that range on the map.</p>"
+      }
+    },
+    {
+      "table": "sys_file_reference",
+      "uid": 152403,
+      "expect": {
+        "alternative": "The head of the Austrian atlas's data dossier: the title, the note that every figure names its source, year and vintage, and the table Country and build."
+      },
+      "set": {
+        "alternative": "Head of the Austrian atlas data dossier: title, source-and-vintage note and the Country and build summary table."
+      }
+    },
+    {
+      "table": "sys_file_reference",
+      "uid": 152945,
+      "expect": {
+        "alternative": "Table Reconciliation and source quality: 34 checks, with the status pass for the GDP of cities, the GDP of Vienna against Eurostat's AT130 and the GDP of the NUTS 3 regions."
+      },
+      "set": {
+        "alternative": "Reconciliation and source quality table: 34 passing checks covering city GDP, Vienna GDP against Eurostat AT130 and NUTS 3 regions."
+      }
+    },
+    {
+      "table": "sys_file_reference",
+      "uid": 152946,
+      "expect": {
+        "alternative": "The Graz city panel of the Austrian atlas: 306,971 people, unemployment 8.2 % against 6.6 % for Austria, average gross pay €42,620, and the GDP of the NUTS 3 region Graz, €27.7 billion in 2023."
+      },
+      "set": {
+        "alternative": "Graz city panel of the Austrian atlas: 306,971 residents, 8.2 % unemployment (6.6 % national), €42,620 gross pay and €27.7 billion NUTS 3 GDP (2023)."
+      }
+    },
+    {
+      "table": "sys_file_reference",
+      "uid": 152947,
+      "expect": {
+        "alternative": "Hex map of Austria coloured from dark purple to pale pink by unemployment rate, with city labels and a legend that shows a histogram from 1.7 % to 11 %."
+      },
+      "set": {
+        "alternative": "Hex map of Austria shaded from dark purple to pale pink by unemployment rate, with city labels and a 1.7 % to 11 % histogram legend."
+      }
+    },
+    {
+      "table": "pages",
+      "uid": 1291,
+      "expect": {
+        "description": "Every content element of this theme, grouped as in the content wizard."
+      },
+      "set": {
+        "description": "Browse all 250 Astryx for TYPO3 content elements grouped as in the backend wizard: heroes, features, pricing, data tables and navigation."
+      }
+    },
+    {
+      "table": "pages",
+      "uid": 1294,
+      "expect": {
+        "description": "How this theme supports keyboards, screen readers and reduced motion."
+      },
+      "set": {
+        "description": "How Astryx for TYPO3 meets WCAG 2.2 AA: keyboard navigation, native dialogs, reduced motion and 9,256 verified contrast pairs across 25 themes."
+      }
+    },
+    {
+      "table": "pages",
+      "uid": 1307,
+      "expect": {
+        "description": "All 25 themes side by side, each card shown in its own theme."
+      },
+      "set": {
+        "description": "Compare all 25 Astryx themes for TYPO3 v14 side by side in light and dark mode. Every preview card renders in its own theme tokens."
+      }
+    },
+    {
+      "table": "pages",
+      "uid": 1308,
+      "expect": {
+        "description": "Full-text search across this site."
+      },
+      "set": {
+        "description": "Full-text search across the Astryx for TYPO3 showcase: find any of the 250 content elements, 25 themes and accessibility documentation."
+      }
+    },
+    {
+      "table": "pages",
+      "uid": 1296,
+      "expect": {
+        "description": "The opening section of a page. It says what the product is, who it is for and what to do next."
+      },
+      "set": {
+        "description": "Astryx hero and landing intro elements for TYPO3 v14: clear value propositions, primary actions and split media layouts without React."
+      }
+    },
+    {
+      "table": "pages",
+      "uid": 1297,
+      "expect": {
+        "description": "Feature grids, benefit lists and comparisons for the middle of a landing page, where claims get specific."
+      },
+      "set": {
+        "description": "Astryx feature grids, benefit lists and comparison elements for TYPO3 v14 landing pages, rendered server-side with semantic design tokens."
+      }
+    },
+    {
+      "table": "pages",
+      "uid": 1298,
+      "expect": {
+        "description": "Elements for long articles: rich text, quotes, media, accordions and everything else an article needs."
+      },
+      "set": {
+        "description": "Astryx content and editorial elements for TYPO3 v14: rich text, quotes, media blocks, accordions and long-form article layouts."
+      }
+    },
+    {
+      "table": "pages",
+      "uid": 1299,
+      "expect": {
+        "description": "Plan tables, tier cards and the small print, for the page where visitors compare prices."
+      },
+      "set": {
+        "description": "Astryx plans and pricing elements for TYPO3 v14: tier cards, comparison tables, billing switches and small-print notes in pure Fluid."
+      }
+    },
+    {
+      "table": "pages",
+      "uid": 1300,
+      "expect": {
+        "description": "Testimonials, logos, ratings and case study teasers that back up a claim."
+      },
+      "set": {
+        "description": "Astryx trust and social-proof elements for TYPO3 v14: customer quotes, logo walls, ratings and case-study teasers backed by real markup."
+      }
+    },
+    {
+      "table": "pages",
+      "uid": 1301,
+      "expect": {
+        "description": "Portraits, role cards and team overviews for pages that introduce the people behind the work."
+      },
+      "set": {
+        "description": "Astryx people and team elements for TYPO3 v14: portraits, role cards, leadership letters and contact panels with semantic HTML."
+      }
+    },
+    {
+      "table": "pages",
+      "uid": 1302,
+      "expect": {
+        "description": "Metrics, progress bars and comparisons, drawn in CSS, so no number waits for a chart library to load."
+      },
+      "set": {
+        "description": "Astryx data and dashboard elements for TYPO3 v14: metrics, progress bars and benchmark tables rendered in CSS with no chart library."
+      }
+    },
+    {
+      "table": "pages",
+      "uid": 1303,
+      "expect": {
+        "description": "Calls to action, forms and newsletter sign-ups, so visitors can get in touch."
+      },
+      "set": {
+        "description": "Astryx leads and conversion elements for TYPO3 v14: calls to action, trial bands, forms and newsletter sign-ups styled with theme tokens."
+      }
+    },
+    {
+      "table": "pages",
+      "uid": 1304,
+      "expect": {
+        "description": "Menus, tabs, breadcrumbs and tables of contents that show readers where they are and what else there is."
+      },
+      "set": {
+        "description": "Astryx navigation and wayfinding elements for TYPO3 v14: menus, tabs, breadcrumbs and tables of contents built on native browser controls."
+      }
+    },
+    {
+      "table": "pages",
+      "uid": 1305,
+      "expect": {
+        "description": "Site footers, legal links and contact details for the end of a page."
+      },
+      "set": {
+        "description": "Astryx footer and utility elements for TYPO3 v14: multi-column site footers, legal link bars and contact blocks for every page end."
+      }
+    },
+    {
+      "table": "pages",
+      "uid": 1313,
+      "expect": {
+        "description": "Cream paper with one bright blue accent."
+      },
+      "set": {
+        "description": "Astryx Butter theme for TYPO3 v14: warm cream paper surfaces with a bright blue accent, self-hosted fonts and WCAG 2.2 AA contrast."
+      }
+    },
+    {
+      "table": "pages",
+      "uid": 1314,
+      "expect": {
+        "description": "Warm browns, with serif headings over a sans-serif body."
+      },
+      "set": {
+        "description": "Astryx Chocolate theme for TYPO3 v14: warm brown tones pairing serif headings with sans-serif body text in light and dark modes."
+      }
+    },
+    {
+      "table": "pages",
+      "uid": 1325,
+      "expect": {
+        "description": "Terracotta and warm stone, with the roundest corners of all the themes."
+      },
+      "set": {
+        "description": "Astryx Clay theme for TYPO3 v14: terracotta accents and warm stone surfaces with the softest rounded corners in the 25-theme set."
+      }
+    },
+    {
+      "table": "pages",
+      "uid": 1323,
+      "expect": {
+        "description": "A strong blue on near-white, for dashboards and documentation where the accent appears many times on a page."
+      },
+      "set": {
+        "description": "Astryx Cobalt theme for TYPO3 v14: crisp blue accents on near-white surfaces, built for TYPO3 dashboards, portals and technical docs."
+      }
+    },
+    {
+      "table": "pages",
+      "uid": 1320,
+      "expect": {
+        "description": "Warm charcoal with one ember-orange accent, kept for the most important thing on the page."
+      },
+      "set": {
+        "description": "Astryx Ember theme for TYPO3 v14: warm charcoal surfaces with a focused ember-orange accent reserved for primary calls to action."
+      }
+    },
+    {
+      "table": "pages",
+      "uid": 1371,
+      "expect": {
+        "description": "Calm arctic blue-grey, adapted from the Nord palette (MIT) and easy to read in bright office light."
+      },
+      "set": {
+        "description": "Astryx Frost theme for TYPO3 v14: calm arctic blue-grey palette adapted from Nord (MIT) for clear reading in bright office light."
+      }
+    },
+    {
+      "table": "pages",
+      "uid": 1317,
+      "expect": {
+        "description": "Near-white text on near-black, and the only theme that stays dark in light mode too."
+      },
+      "set": {
+        "description": "Astryx Gothic theme for TYPO3 v14: high-contrast near-white text on near-black surfaces that stays dark even in light-mode previews."
+      }
+    },
+    {
+      "table": "pages",
+      "uid": 1331,
+      "expect": {
+        "description": "Cool monochrome with no hue in the brand colours, for sites where the images supply all the colour."
+      },
+      "set": {
+        "description": "Astryx Graphite theme for TYPO3 v14: cool monochrome palette with zero brand hue so photography and product visuals take centre stage."
+      }
+    },
+    {
+      "table": "pages",
+      "uid": 1319,
+      "expect": {
+        "description": "Deep navy on a cool grey page, for sites that need to look institutional."
+      },
+      "set": {
+        "description": "Astryx Harbour theme for TYPO3 v14: deep navy accents on cool grey surfaces for institutional, public-sector and corporate websites."
+      }
+    },
+    {
+      "table": "pages",
+      "uid": 1328,
+      "expect": {
+        "description": "Near-black on white, for sites that need the highest possible contrast."
+      },
+      "set": {
+        "description": "Astryx Ink theme for TYPO3 v14: crisp near-black on white surfaces designed for maximum legibility and high-contrast publishing."
+      }
+    },
+    {
+      "table": "pages",
+      "uid": 1329,
+      "expect": {
+        "description": "Blue-green on a pale page, fresher than Cobalt and warmer than Harbour, but not turquoise."
+      },
+      "set": {
+        "description": "Astryx Lagoon theme for TYPO3 v14: balanced blue-green accents on pale surfaces—fresher than Cobalt and warmer than Harbour."
+      }
+    },
+    {
+      "table": "pages",
+      "uid": 1315,
+      "expect": {
+        "description": "Deep green on paper, with headings in a handwriting font and soft, rounded corners."
+      },
+      "set": {
+        "description": "Astryx Matcha theme for TYPO3 v14: deep botanical green on warm paper with expressive headings and softly rounded component corners."
+      }
+    },
+    {
+      "table": "pages",
+      "uid": 1324,
+      "expect": {
+        "description": "Deep forest green, cooler and quieter than Matcha, for organisations that want green without a wellness look."
+      },
+      "set": {
+        "description": "Astryx Moss theme for TYPO3 v14: deep forest green palette, cooler and quieter than Matcha, for organisations wanting understated green."
+      }
+    },
+    {
+      "table": "pages",
+      "uid": 1312,
+      "expect": {
+        "description": "Pure greyscale with a near-black accent, so nothing on the page competes with the content."
+      },
+      "set": {
+        "description": "Astryx Neutral theme for TYPO3 v14: pure greyscale surfaces with a near-black accent so layout chrome never competes with your content."
+      }
+    },
+    {
+      "table": "pages",
+      "uid": 1322,
+      "expect": {
+        "description": "Muted purple on a cool page. Distinctive but calm, and more decorative than corporate."
+      },
+      "set": {
+        "description": "Astryx Orchid theme for TYPO3 v14: muted purple accents on cool surfaces—distinctive yet calm for creative and editorial brands."
+      }
+    },
+    {
+      "table": "pages",
+      "uid": 1326,
+      "expect": {
+        "description": "Deep aubergine on a slightly warm page, suited to a publication rather than a product."
+      },
+      "set": {
+        "description": "Astryx Plum theme for TYPO3 v14: deep aubergine accents on slightly warm paper, tailored to editorial publications and long-form sites."
+      }
+    },
+    {
+      "table": "pages",
+      "uid": 1374,
+      "expect": {
+        "description": "Warm amber on yellowed cream, adapted from Gruvbox (MIT), with the look of a printed manual."
+      },
+      "set": {
+        "description": "Astryx Retro theme for TYPO3 v14: warm amber accents on yellowed cream, adapted from Gruvbox (MIT) with the feel of a printed manual."
+      }
+    },
+    {
+      "table": "pages",
+      "uid": 1330,
+      "expect": {
+        "description": "Muted dusty rose that looks calm rather than sweet, with serif headings over a plain body."
+      },
+      "set": {
+        "description": "Astryx Rose theme for TYPO3 v14: muted dusty rose tones that stay calm rather than sweet, pairing serif headings with plain body text."
+      }
+    },
+    {
+      "table": "pages",
+      "uid": 1327,
+      "expect": {
+        "description": "Dark umber text on pale ochre paper: bright but not white, for sites read outdoors or on low-cost screens."
+      },
+      "set": {
+        "description": "Astryx Sand theme for TYPO3 v14: dark umber text on pale ochre paper—bright without harsh glare for outdoor and budget-screen reading."
+      }
+    },
+    {
+      "table": "pages",
+      "uid": 1316,
+      "expect": {
+        "description": "Cool grey with Montserrat headings over a Figtree body, quiet and formal."
+      },
+      "set": {
+        "description": "Astryx Stone theme for TYPO3 v14: cool grey surfaces pairing Montserrat headings with Figtree body copy for quiet, formal websites."
+      }
+    },
+    {
+      "table": "pages",
+      "uid": 1318,
+      "expect": {
+        "description": "Lavender background and square corners with no rounding at all."
+      },
+      "set": {
+        "description": "Astryx Y2K theme for TYPO3 v14: bold lavender surfaces with crisp square corners and zero border radius across all 250 elements."
+      }
+    },
+    {
+      "table": "pages",
+      "uid": 2248,
+      "expect": {
+        "description": "Desiderio brings 244 content elements, 63 Fluid components and 15 theme presets to TYPO3 v14. Change the look in the site settings, without a rebuild.",
+        "og_description": "Desiderio brings 244 content elements, 63 Fluid components and 15 theme presets to TYPO3 v14. Change the look in the site settings, without a rebuild.",
+        "twitter_description": "Desiderio brings 244 content elements, 62 Fluid components and 15 theme presets to TYPO3 v14. Change the look in the site settings, without a rebuild."
+      },
+      "set": {
+        "description": "Desiderio brings 244 content elements, 67 Fluid components and 15 theme presets to TYPO3 v14. Change the look in the site settings, without a rebuild.",
+        "og_description": "Desiderio brings 244 content elements, 67 Fluid components and 15 theme presets to TYPO3 v14. Change the look in the site settings, without a rebuild.",
+        "twitter_description": "Desiderio brings 244 content elements, 67 Fluid components and 15 theme presets to TYPO3 v14. Change the look in the site settings, without a rebuild."
+      }
+    },
+    {
+      "table": "tt_content",
+      "uid": 135412,
+      "expect": {
+        "bodytext": "<p>The 250 content elements sit in the 10 wizard groups that Desiderio uses. So editors read the same group names in both design systems. Each group holds 25 elements. Every element has demo content in English and German and a backend preview.</p>\r\n<p>Behind them are 189 Fluid components in four layers: layout, atom, molecule and organism. They render 159 of upstream's 164 components. The other five are React context providers that output no markup. Native HTML handles menus, dialogs and carousels, and one small script covers the rest.</p>"
+      },
+      "set": {
+        "bodytext": "<p>The 250 content elements sit in the 10 wizard groups that Desiderio uses. So editors read the same group names in both design systems. Each group holds 25 elements. Every element has demo content in English and German and a backend preview.</p>\r\n<p>Behind them are 205 Fluid components in four layers: layout, atom, molecule and organism. They render 159 of upstream's 164 components. The other five are React context providers that output no markup. Native HTML handles menus, dialogs and carousels, and one small script covers the rest.</p>"
+      }
+    }
+  ]
+}

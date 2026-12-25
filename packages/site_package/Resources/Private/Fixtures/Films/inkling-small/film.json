@@ -1,102 +1,77 @@
 {
   "id": "inkling-small",
-  "page": 10679,
-  "slug": "/developer-tools/local-models/inkling-small",
+  "slug": "/dev-tools/local-models/inkling-small",
   "placements": [
     {
-      "slug": "/developer-tools/local-models/inkling-small"
+      "slug": "/dev-tools/local-models/inkling-small",
+      "after": {
+        "header": "Inkling Small"
+      }
     }
   ],
-  "title": "Inkling Small: overview film",
-  "header": "Inkling Small",
-  "description": "<p>What it takes to run it: a Mac Studio with 256 GB, or two DGX Sparks. Narrated, with selectable captions.</p>",
-  "mp4": "inkling-small-29e139b8.mp4",
-  "poster": "inkling-small-poster-29e139b8.webp",
-  "vtt": "inkling-small-29e139b8.en.vtt",
-  "duration": 61.889,
-  "width": 1920,
-  "height": 1080,
+  "title": "Inkling Small · Local Models film",
+  "header": "Inkling Small on film",
+  "description": "<p>Inkling Small has 276 billion parameters, with 12 billion active per token. For a four-bit build, compare a 256 gigabyte Mac Studio with two linked DGX Sparks.</p>",
+  "alt": "Inkling Small film with English narration and selectable captions",
+  "mp4": "inkling-small-904734db2b80.mp4",
+  "poster": "inkling-small-2c072fc24316.webp",
+  "vtt": "inkling-small-fdc9d5e0d29e.en.vtt",
+  "captionTracks": {
+    "en": "inkling-small-fdc9d5e0d29e.en.vtt",
+    "de": "inkling-small-76192274cdc5.de.vtt",
+    "zh": "inkling-small-5577c93f7801.zh.vtt",
+    "hu": "inkling-small-2a45f2c2514f.hu.vtt"
+  },
+  "duration": 27.121354,
+  "width": 1600,
+  "height": 900,
   "fps": 30,
   "sound": true,
-  "alt": "Overview film, 62 seconds: Inkling Small. What it takes to run it: a Mac Studio with 256 GB, or two DGX Sparks. Narrated, with selectable captions.",
   "transcript": [
     {
       "at": "0:00",
-      "text": "Inkling Small, the open model of Thinking Machines: 276 billion parameters, 12 billion of them active."
+      "text": "Inkling Small has 276 billion parameters, with 12 billion active per token."
     },
     {
-      "at": "0:09",
-      "text": "At four bits it needs 132 to 170 gigabytes: a Mac Studio with 256 gigabytes, or two DGX Sparks that share it over their cable."
+      "at": "0:06",
+      "text": "Artificial Analysis snapshot, 2026-12-18. Intelligence Index: 13. Cost per task: 0.20 dollars. Reasoning effort: unlisted."
     },
     {
-      "at": "0:21",
-      "text": "The page does the sum for each machine. One Spark or a laptop with 128 gigabytes is not enough."
-    },
-    {
-      "at": "0:30",
-      "text": "On the Mac Studio it is one mlx-vlm command, the one on the model card."
-    },
-    {
-      "at": "0:36",
-      "text": "On two Sparks, the recipe of Mia's AI Lab splits every layer across both, built on the runtime of keys."
-    },
-    {
-      "at": "0:45",
-      "text": "keys measured about 24 tokens a second for open-ended work; Mia's AI Lab 34 for a single request."
-    },
-    {
-      "at": "0:54",
-      "text": "It does not run in llama.cpp or Ollama yet."
-    },
-    {
-      "at": "0:59",
-      "text": "Every source is linked on the page."
+      "at": "0:19",
+      "text": "For a four-bit build, compare a 256 gigabyte Mac Studio with two linked DGX Sparks."
     }
   ],
   "captions": {
     "language": "en",
     "label": "English",
     "burnedIn": false,
-    "cueLines": [
-      0,
-      0,
-      1,
-      1,
-      1,
-      2,
-      2,
-      3,
-      3,
-      4,
-      4,
-      5,
-      5,
-      6,
-      7
-    ],
     "languages": [
       "en",
       "de",
       "zh",
       "hu"
+    ],
+    "cueLines": [
+      0,
+      1,
+      1,
+      2,
+      2
     ]
   },
   "bytes": {
-    "mp4": 4507093,
-    "poster": 23516,
-    "vtt": 1224,
+    "mp4": 858354,
+    "poster": 20454,
+    "vtt": 445,
     "captionTracks": {
-      "en": 1224,
-      "de": 1273,
-      "zh": 1264,
-      "hu": 1273
+      "en": 445,
+      "de": 500,
+      "zh": 546,
+      "hu": 518
     }
   },
-  "generator": "packages/site_package/Build/Film/render-films.mjs",
-  "captionTracks": {
-    "en": "inkling-small-29e139b8.en.vtt",
-    "de": "inkling-small-29e139b8.de.vtt",
-    "zh": "inkling-small-29e139b8.zh.vtt",
-    "hu": "inkling-small-29e139b8.hu.vtt"
-  }
+  "generator": "packages/site_package/Build/Film/build-model-films.py",
+  "inputSha256": "29bd2ab1be6309e3ae136fd983b02772204d6eca94464092b8995faa09d45251",
+  "page": 10679,
+  "voice": "Kokoro bm_george"
 }

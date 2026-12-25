@@ -1,0 +1,8 @@
+<html xmlns:d="http://typo3.org/ns/Webconsulting/Desiderio/Components/ComponentCollection"
+      data-namespace-typo3-fluid="true">
+<f:argument name="item" type="array"/>
+<d:atom.badge variant="secondary" class="research-topic">
+    <span class="inline-flex"><d:atom.icon name="{item.icon}" size="sm"/></span>
+    <span class="sr-only">{f:translate(key: 'site_package.research:topic')} </span><span lang="{item.subjectLanguage}">{item.subject}</span>
+</d:atom.badge>
+</html>

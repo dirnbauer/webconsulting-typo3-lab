@@ -1,0 +1,24 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers"
+      xmlns:d="http://typo3.org/ns/Webconsulting/Desiderio/Components/ComponentCollection"
+      data-namespace-typo3-fluid="true">
+<details class="nook-mail">
+    <summary><d:atom.icon name="mail" size="sm" /> <f:translate key="site_package.nook:mail.title" /> <d:atom.icon name="chevron-down" size="sm" /></summary>
+    <p><f:translate key="site_package.nook:mail.intro" /></p>
+    <f:for each="{0:'invoice',1:'receipt',2:'ack',3:'credit'}" as="doc">
+        <f:if condition="{order.tokens.{doc}}">
+            <form method="post" action="{f:uri.page(pageUid:nav.cartPid)}" data-order-mail="{doc}" rel="noopener">
+                <input type="hidden" name="nook" value="{doc}" />
+                <input type="hidden" name="token" value="{order.tokens.{doc}}" />
+                <input type="hidden" name="order" value="{order.uid}" />
+                <strong><f:translate key="site_package.nook:mail.{doc}" /></strong>
+                <d:atom.button type="submit" variant="outline" attributes="{name:'channel', value:'preview', formtarget:'_blank'}">
+                    <f:translate key="site_package.nook:mail.preview" /><span class="sr-only"> · <f:translate key="site_package.nook:mail.{doc}" /></span>
+                </d:atom.button>
+                <d:atom.button type="submit" variant="outline" attributes="{name:'channel', value:'eml'}">
+                    <d:atom.icon name="download" size="sm" /><span class="sr-only"><f:translate key="site_package.nook:mail.save" /> · <f:translate key="site_package.nook:mail.{doc}" /></span>.eml
+                </d:atom.button>
+            </form>
+        </f:if>
+    </f:for>
+</details>
+</html>

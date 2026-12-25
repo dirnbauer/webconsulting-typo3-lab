@@ -1,0 +1,10 @@
+WEBVTT
+
+00:00:00.300 --> 00:00:05.507
+Start with a precise ticket: a teaser without a destination should render without an empty link.
+
+00:00:06.367 --> 00:00:13.479
+Guard the Fluid link and render both cases. The linked teaser should still work, and the unlinked teaser should still show its text.
+
+00:00:14.333 --> 00:00:19.391
+Give the reviewer the diff and the test results. A teammate checks the change before approving it.

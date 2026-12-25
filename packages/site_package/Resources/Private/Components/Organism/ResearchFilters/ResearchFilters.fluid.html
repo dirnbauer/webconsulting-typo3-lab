@@ -1,0 +1,32 @@
+<html xmlns:d="http://typo3.org/ns/Webconsulting/Desiderio/Components/ComponentCollection"
+      xmlns:list="http://typo3.org/ns/Webconsulting/SitePackage/Components/ComponentCollection"
+      data-namespace-typo3-fluid="true">
+<f:argument name="s" type="array"/>
+<div class="d-solr-create__sidebar" role="region" aria-label="{f:translate(key: 'site_package.research:filters')}" tabindex="0">
+    <details class="d-solr-filters">
+        <summary class="d-solr-filters__summary">{f:translate(key: 'site_package.research:filters')}</summary>
+        <p data-filter-hint="" hidden="hidden">{f:translate(key: 'site_package.research:autoFilter')}</p>
+        <div class="d-solr-filters__body">
+            <fieldset>
+                <legend>{f:translate(key: 'site_package.research:kind')}</legend>
+                <f:for each="{s.facets.kind}" as="option">
+                    <list:molecule.iconFacet option="{option}" name="r[kind]"/>
+                </f:for>
+            </fieldset>
+            <fieldset class="research-topics">
+                <legend>{f:translate(key: 'site_package.research:topics')}</legend>
+                <f:for each="{s.facets.topic}" as="option">
+                    <list:molecule.iconFacet option="{option}" name="r[topic]"/>
+                </f:for>
+            </fieldset>
+            <fieldset>
+                <legend>{f:translate(key: 'site_package.research:period')}</legend>
+                <p>{f:translate(key: 'site_package.research:dateHint')}</p>
+                <label>{f:translate(key: 'site_package.research:from')}<d:atom.input type="date" name="r[from]" value="{s.from}"/></label>
+                <label>{f:translate(key: 'site_package.research:to')}<d:atom.input type="date" name="r[to]" value="{s.to}"/></label>
+            </fieldset>
+            <d:atom.button type="submit" variant="outline">{f:translate(key: 'site_package.research:apply')}</d:atom.button>
+        </div>
+    </details>
+</div>
+</html>

@@ -60,7 +60,7 @@ export function skillFilm({ slug, name, title = name, audience, opening, beats, 
  * A hub film (lab-overview, ai): pictures and voice, no asks. A beat's answer is a list of pictures, each
  * held at least 1.2 s, each with its own label ({ eyebrow, head }) and the word (`cue`) that brings it up.
  */
-export function hubFilm({ id, name, title = name, audience, page, slug, url, placements, opening, beats, close, maxSeconds = 60, music = 'calm', musicAt = 0, accent, palette, alt, description, newFilm = false }) {
+export function hubFilm({ id, name, header = name, title = name, audience, page, slug, url, placements, opening, beats, close, maxSeconds = 60, music = 'calm', musicAt = 0, accent, palette, alt, description, newFilm = false }) {
     return [id, {
         format: 2,
         kind: 'hub',
@@ -78,7 +78,7 @@ export function hubFilm({ id, name, title = name, audience, page, slug, url, pla
         maxSeconds,
         audio: `remake/${id}`,
         placements: placements ?? [{ slug }],
-        video: { header: name, description: description ?? `<p>${audience} Narrated, with selectable captions.</p>` },
+        video: { header, description: description ?? `<p>${audience} Narrated, with selectable captions.</p>` },
         alt: alt ?? `Overview film, {duration} seconds: ${name}. ${audience} Narrated, with selectable captions.`,
         scenes: [
             { type: 'opening', title, audience, clients: false, ...opening },

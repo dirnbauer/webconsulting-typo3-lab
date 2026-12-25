@@ -9,9 +9,9 @@
   ],
   "title": "Ledger: overview film",
   "header": "Ledger in 57 seconds",
-  "description": "<p>Hours, receipts and bank in one place. A narrated tour of Ledger on synthetic demo data, with English captions.</p>",
-  "mp4": "ledger-e2521dec.mp4",
-  "poster": "ledger-poster-e2521dec.webp",
+  "description": "<p>Follow a month’s work from Redmine to a draft invoice in Ledger. Each ticket gets its own line so you can check the hours against the work.</p><p>Check the date and VAT on incoming receipts, then review the bank transactions that still need a match.</p>",
+  "mp4": "ledger-b28a16b9.mp4",
+  "poster": "ledger-poster-a3833173.webp",
   "vtt": "ledger-77fd3e4f.en.vtt",
   "duration": 57,
   "width": 1920,
@@ -55,9 +55,21 @@
     "burnedIn": false
   },
   "bytes": {
-    "mp4": 3304584,
-    "poster": 45662,
-    "vtt": 833
+    "mp4": 4437847,
+    "poster": 83684,
+    "vtt": 833,
+    "captionTracks": {
+      "en": 833,
+      "de": 1080,
+      "hu": 1191,
+      "zh": 912
+    }
   },
-  "generator": "packages/site_package/Build/Film/render-films.mjs"
+  "generator": "packages/site_package/Build/Film/render-films.mjs",
+  "captionTracks": {
+    "en": "ledger-77fd3e4f.en.vtt",
+    "de": "ledger-77fd3e4f.de.vtt",
+    "hu": "ledger-77fd3e4f.hu.vtt",
+    "zh": "ledger-77fd3e4f.zh.vtt"
+  }
 }

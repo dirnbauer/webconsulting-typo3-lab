@@ -1,0 +1,27 @@
+<html
+    xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers"
+    xmlns:sp="http://typo3.org/ns/Webconsulting/SitePackage/ViewHelpers"
+    xmlns:d="http://typo3.org/ns/Webconsulting/Desiderio/Components/ComponentCollection"
+    data-namespace-typo3-fluid="true"
+>
+<f:variable name="gender" value="{sp:memberGender(value: user.gender)}" />
+<f:variable name="radioClass"><d:atom.controlClass slot="radioInput" /></f:variable>
+<f:variable name="dotClass"><d:atom.controlClass slot="radioDot" /></f:variable>
+<f:variable name="textClass"><d:atom.controlClass slot="optionText" /></f:variable>
+<f:variable name="gridClass"><d:atom.controlClass slot="optionGrid" /></f:variable>
+
+<d:molecule.fieldSet>
+    <d:molecule.fieldLegend><f:translate key="{gender.label}" /></d:molecule.fieldLegend>
+    <div data-slot="radio-group" class="{gridClass -> f:format.trim()}">
+        <f:for each="{gender.items}" as="item">
+            <d:molecule.optionLabel variant="card" for="femanager_field_gender{item.value}">
+                <d:molecule.radioControl>
+                    <f:form.radio id="femanager_field_gender{item.value}" property="gender" value="{item.value}" checked="{item.value} == {gender.selected}" class="{radioClass -> f:format.trim()}" />
+                    <span class="{dotClass -> f:format.trim()}" aria-hidden="true"></span>
+                </d:molecule.radioControl>
+                <span data-slot="label" class="{textClass -> f:format.trim()}"><f:translate key="{item.label}" /></span>
+            </d:molecule.optionLabel>
+        </f:for>
+    </div>
+</d:molecule.fieldSet>
+</html>

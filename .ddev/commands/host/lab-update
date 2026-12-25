@@ -78,10 +78,6 @@ ddev exec "${reseed[@]}" vendor/bin/typo3 sitepackage:seed-utility-translations 
 # again, together with the forms, decisions and conditions it lists.
 echo "==> Refreshing the Jev Powermail examples"
 ddev exec "${reseed[@]}" vendor/bin/typo3 webcon-jev:examples:seed --no-interaction
-# The styleguide seed deletes every Desiderio element on its pages, the
-# overview films and their transcripts too.
-echo "==> Putting the overview films back on their pages"
-ddev exec "${reseed[@]}" vendor/bin/typo3 sitepackage:films:seed --no-interaction
 # It also rebuilds the breadcrumb demo and the RTE regression page with the
 # core Text element. They are Desiderio pages, so the HTML moves into Split
 # Text & Media before the translations are made.
@@ -93,11 +89,49 @@ ddev exec "${reseed[@]}" vendor/bin/typo3 sitepackage:classic-text:convert --no-
 # runs before the translation step, which translates it with the rest.
 echo "==> Developer tools section"
 ddev exec "${reseed[@]}" vendor/bin/typo3 sitepackage:seed-developer-tools --no-interaction
+ddev exec "${reseed[@]}" vendor/bin/typo3 sitepackage:seed-developer-tools --practice --no-interaction
+# Move existing demo pages before the topic seed looks up their new paths.
+echo "==> Styled extensions and other extension topics"
+ddev exec "${reseed[@]}" vendor/bin/typo3 sitepackage:desiderio-navigation --apply --no-interaction
+ddev exec "${reseed[@]}" vendor/bin/typo3 sitepackage:seed-developer-tools --feature=all --no-interaction
+# The styleguide seed deletes every Desiderio element on its pages, the
+# overview films and their transcripts too.
+echo "==> Putting the overview films back on their pages"
+ddev exec "${reseed[@]}" vendor/bin/typo3 sitepackage:films:seed --no-interaction
+# The lab home links to both pages by slug. Restore them before applying
+# the lab copy to the freshly seeded Desiderio elements.
+echo "==> Powermail Studio, hosting guide and lab highlights"
+ddev exec "${reseed[@]}" vendor/bin/typo3 sitepackage:seed-powermail-studio --no-interaction
+ddev exec "${reseed[@]}" vendor/bin/typo3 sitepackage:seed-developer-tools --hosting --no-interaction
+ddev exec "${reseed[@]}" vendor/bin/typo3 sitepackage:seed-developer-tools --architecture --no-interaction
+# Events of the extension topics: the translation step translates their
+# content elements with the pages.
+echo "==> Events of the extension topics"
+ddev exec "${reseed[@]}" vendor/bin/typo3 sitepackage:seed-events --no-interaction
+ddev exec "${reseed[@]}" vendor/bin/typo3 sitepackage:apply-lab-highlights --no-interaction
+# The pages a newsletter sign-up ends on, the Powermail sample form and the
+# sample issue. It needs the topic pages (the issue is made of them) and comes
+# before the translation step, which translates the introductions. The command
+# refuses to run without the lock that keeps the demo from sending; the
+# container has it from .ddev/config.yaml after a restart, so it is named here.
+echo "==> Newsletter demo: sign-up pages and sample issue"
+ddev exec "${reseed[@]}" WEBCON_NEWSLETTER_FORCE_DRYRUN=1 vendor/bin/typo3 sitepackage:seed-newsletter --no-interaction
 # The seeders above create the site in English. Its German, Chinese and
 # Hungarian pages come from the translation memories in site_package, keyed by
 # the English text, so they survive the new uids of a reseed.
 echo "==> Translating the Desiderio site (de, zh, hu)"
 ddev exec "${reseed[@]}" vendor/bin/typo3 sitepackage:content:translate --site=desiderio --no-interaction
+ddev exec "${reseed[@]}" php packages/site_package/Build/Scripts/localize-newsletter-gallery.php --apply
+# Sample records that bring their own translations. They need the translated
+# pages above.
+echo "==> Sample records of the extension topics"
+for topic in glossary jobs members downloads addresses open-data solr-content page-password shop kuma-health; do
+  ddev exec "${reseed[@]}" vendor/bin/typo3 "sitepackage:seed-${topic}" --no-interaction
+done
+# Keep the single illustrated translation reproducible, even without an API account.
+ddev exec "${reseed[@]}" vendor/bin/typo3 sitepackage:seed-autotranslate --translate-de-local --no-interaction
+# Translate the new shop pages. The shop seeder already localized the products and image descriptions.
+ddev exec "${reseed[@]}" vendor/bin/typo3 sitepackage:content:translate --site=desiderio --pages=12300 --recursive --tables=pages,tt_content --no-interaction
 # The reseed creates the start page's elements anew, as full-width tiles. The
 # start page is "Stage and Wall": its backend layout and the tile widths of
 # the design are put back (idempotent; translations follow the default

@@ -4,7 +4,7 @@ baseVariants:
     base: 'https://typo3-lab.webconsulting.at/templates/parley/'
     condition: 'applicationContext == "Production"'
   -
-    base: '%env(TYPO3_STAGING_BASE_URL)%/templates/parley/'
+    base: 'https://staging.typo3-lab.webconsulting.at/templates/parley/'
     condition: 'applicationContext == "Production/Staging"'
 rootPageId: 7050
 websiteTitle: Parley

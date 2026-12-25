@@ -90,10 +90,6 @@ foreach ($cases as $case) {
         if ($case['expected_actions'] !== []) {
             $url = $matrix['condition_urls'][$language][$case['slug']];
             $headers = "Content-Type: application/x-www-form-urlencoded\r\n";
-            $basicUser = getenv('BASIC_AUTH_USER');
-            if (is_string($basicUser) && $basicUser !== '') {
-                $headers .= 'Authorization: Basic ' . base64_encode($basicUser . ':' . getenv('BASIC_AUTH_PASSWORD')) . "\r\n";
-            }
             $context = stream_context_create(['http' => ['method' => 'POST', 'header' => $headers, 'content' => http_build_query(['tx_powermail_pi1' => ['mail' => ['form' => $config['form']], 'field' => $fields]]), 'timeout' => 40, 'ignore_errors' => true]]);
             $raw = file_get_contents($url, false, $context);
             $data = json_decode($raw === false ? '' : $raw, true);

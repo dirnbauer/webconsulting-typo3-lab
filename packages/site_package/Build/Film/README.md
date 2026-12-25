@@ -7,6 +7,50 @@ narration timings are in `audio/<id>/narration.json`, the takes in `~/.cache/lab
 `capture-docx.mjs`. Review output goes to the review notes outside the public repository (see
 [Raw records and review notes](#raw-records-and-review-notes)).
 
+## Still images for film pages
+
+Keep the existing screenshot gallery when a page already has one. Otherwise, add the source page slug
+under `sitepackage_transcript` in `Resources/Private/Data/FilmScreenshots.json` and choose representative
+captures from the film. The viewer follows the transcript. The extensions index uses `menu_subpages`
+and the external talk uses `desiderio_featurevideo` because those pages have no Lab transcript.
+
+Store both `<id>.webp` and `<id>-small.webp` under `Resources/Public/Walkthroughs/`. Use the same ID when
+reusing an image. Add caption translations to `Resources/Private/Data/Walkthroughs.{de,hu,zh}.json`.
+Run `node --test Tests/JavaScript/FilmLibrary.test.mjs` to check the files and caption coverage.
+
+## Theme editor recording
+
+Run `~/.cache/lab-films/kokoro-venv/bin/python theme-editor/voice.py` from this directory.
+Use a fresh disposable browser profile, English, light mode, 1360 × 765 at 2×.
+Record three parts in the same tab. For each, start capture, evaluate
+`theme-editor/capture.js` in the page and stop when `window.editorTake.finished` is true.
+Subtract the recording start from the returned epoch and convert to seconds for each lead-in.
+
+1. On `/themes/`, start at the footer with the editor closed. Check all five dropdown
+   openings in `window.editorTake.changes` and that Copper was saved (50 s).
+2. Navigate to `/pricing/`, open the editor with Copper selected and set
+   `window.editorChapter = 2`. Check None, Small, Medium and Large on the plan cards,
+   then None and Large again for the close-up. Check the 1 px and 3 px outlines
+   and finish in Dark with Large selected (80 s).
+3. Keep the same page and open panel, and set `window.editorChapter = 3`. Check
+   the three base designs and that Evening was saved (82 s).
+
+```sh
+node theme-editor/build.mjs menus.mp4 1.216 cards.mp4 1.219 layout.mp4 1.234
+node posters.mjs --film=theme-editor
+```
+
+Use the measured lead-in for each take. For caption edits, run `node theme-editor/build.mjs --captions`
+with the cached movie and WAV files. Retire superseded hashed files after checking the new manifest.
+
+Take the gallery frames from the finished film, in seconds. Use 10.2, 17.2, 24.6, 31.2 and
+38.3 for the five menu states. Use 86.33, 92.23, 94.45 and 98.1 for the four shadow levels
+so the cards stay aligned. Use 123.56 for the focus ring, 128.65 for the dark cards and
+209.8 for the saved theme. Export 1920 × 1080 and 720 × 405 WebP files and use the first
+eight characters of the full-size file's SHA-256 digest in both filenames.
+
+## Film designs
+
 There are two designs:
 
 | | old films | the design of 2026-12-05 |
@@ -140,7 +184,7 @@ With no boundary that fits, the check `close-length` fails: shorten the line.
 close: { line: 'ddev start', address: 'typo3-lab.webconsulting.at/downloads/', say: '…' }
 ```
 
-**`maxSeconds`**: skill films 75 (the factory's default), hub films 60, `redaktion` 90. The render fails above it.
+**`maxSeconds`**: skill films 75 (the factory's default), hub films 60 by default, `home` 105, `redaktion` 90. The render fails above it.
 
 ### Example: a skill film
 
@@ -305,4 +349,172 @@ English captions again, so run `translate-film-captions.mjs --film=<id>` after i
 
 `skillFilm`/`hubFilm` set `audio: 'remake/<id>'`: `audio/remake/<id>/narration.json` and the takes in
 `~/.cache/lab-films/audio/remake/<id>/`, so the old film's narration (and with it `--refresh-picture` of the old
-film) stays intact. `generate-film-audio.mjs --remake --film=<id> --voice` writes there (paid, fal.ai).
+film) stays intact. Use `narrate-kokoro.py` for these cuts. The historical paid generator
+refuses to overwrite a recorded Kokoro script.
+
+A new film has no earlier cut to fit: `python3 narrate-kokoro.py /path/to/models --new <id>` records first
+takes of the spec's lines in the homepage voice and writes `narration.json`; it refuses when that file exists.
+`motion/finish.py` treats such films (its `NEW` list) differently: there is no older picture, so the first render
+is kept once in `~/.cache/lab-films/motion-masters/<id>/` as the master. After a new render of the film, delete
+that folder before running `finish.py` again.
+
+## Local screening of the 33 December cuts
+
+The review registry selects the 33 films from the remake series. Run these commands from this directory
+with the capture cache available and LAB_INTERNAL_DIR pointing to a fresh private workspace.
+Outputs go to its film/reviews directory. Use a fresh directory to preserve older cuts.
+
+```sh
+node build-review.mjs --check
+ids=$(node --input-type=module -e "import films from './films/remake/review.mjs'; console.log(Object.keys(films).join(','))")
+node render-films.mjs --remake --spec=films/remake/review.mjs --film="$ids" --silent
+node build-review.mjs
+```
+
+Open film/reviews/index.html locally. Keep the subdirectories alongside it. The player uses silent
+MP4s and inline captions for file URLs. Each downloadable review MP4 also contains German and
+English subtitle tracks. SPRECHERTEXTE.md pairs the English script with the German translation.
+Timing is estimated until narration is recorded. Do not publish these review files.
+
+## Narrated December series
+
+Keep the same list of ids as above. With the recorded takes in the private audio cache,
+run the following from this directory. The renderer writes the English manifests and films.
+The localization pass uses the actual English speech intervals for German, Hungarian and Chinese.
+It also builds the translation fragments used by the TYPO3 content translator.
+
+```sh
+node localize-series.mjs --check
+node render-films.mjs --remake --film="$ids"
+node localize-series.mjs
+```
+
+Run the full localization pass after any individual re-render. A partial pass with
+`--film=<id>` updates the selected tracks and manifests and merges their translated texts. After deployment, seed the films
+by id, then translate the affected pages and flush page caches. The home film replaces the
+previous showcase video on the lab root. The old records remain hidden for rollback.
+
+### Films of the extension topics
+
+Events, glossary, addresses, jobs, downloads and members below `/features` have a hub film each
+(`films/remake/<topic>.mjs`, pictures from `footage/<topic>/capture.mjs`). `region()` in
+`footage/_tools/hub-capture.mjs` shoots a part of a page in the shape of the answer band and prints its
+`textPx` and highlight rectangle, so the specification needs no crop. The downloads and members captures
+register invented accounts on the demo page (`footage/_tools/demo-member.mjs`) and delete them in their
+profile. Run `ddev typo3 sitepackage:purge-demo-members` afterwards; it removes the deleted rows. The form
+accepts ten registrations per hour, and the members capture refuses a form that shows a newsletter field.
+
+### Film posters
+
+Run `node posters.mjs` to refresh the library, the portrait talk, the templates overview and the six recorded walkthroughs. For one cover use `--film=innesto` or `--film=tour-winter-tree`. Each entry in `lib/poster-topics.mjs` supplies the short topic, the Lucide glyph and an optional shorter title. When a film or walkthrough features a third-party extension, add its author or company to `extensionCredits` in the same file. Use the extension name in the credit for a task, integration or overview, with one entry per project. Check names against the feature page or the extension’s package metadata. The artwork uses the local webconsulting wordmark, Hanken Grotesk and the icon font shipped by Desiderio. It reserves the centre for the player button and fits titles before writing any images.
+
+The renderer reads duration from the film manifest or from the walkthrough MP4 via ffprobe. It hashes library WebPs independently of the MP4. Audio, timing, subtitles and transcripts stay unchanged. Check the planned file changes with `ddev typo3 sitepackage:films:seed --posters-only --dry-run` before using `--posters-only`. The walkthroughs load their posters directly from the site package. Use `--sync-playback` only if you also intend to change autoplay settings.
+
+### Expandable transcripts
+
+Run `ddev typo3 sitepackage:films:seed --transcripts-only --dry-run` and then
+`ddev typo3 sitepackage:films:seed --transcripts-only` to migrate the lab's
+existing film records, including the translated templates overview. The dedicated
+transcript block retains the original item relation so that timestamps, translations
+and glossary entries stay editable. The first paragraph is always visible.
+The remaining paragraphs use native details and summary elements.
+
+### Desiderio home cut
+
+Run `node footage/editorial/home.mjs` with the updated lab homepage in DDEV to
+capture the homepage, three Desiderio presets, the skills list, three skill
+searches and the [shadcn/ui Blocks directory](https://ui.shadcn.com/blocks).
+The developer examples are retained for other cuts. The overview uses real
+editor and page views to explain fields, layout and caching. The 237 demo
+pages are the standard pages of the ten Webcon Templates sites, including
+their home and error pages and excluding redirects.
+
+For just the theme comparison, run `node footage/editorial/home.mjs --charts-only`.
+This frames the dashboard's area chart and heatmap together in the style guide
+and cycles through Aurora, Ember and Lagoon (dark). Both charts use the preset
+tokens in this preview. The article keeps its own petrol palette. `lockFrame`
+keeps the plots aligned and cuts directly between presets. Run
+`node render-films.mjs --remake --film=home --refresh-picture` to update the
+picture while preserving the original audio, captions and poster.
+
+For the Innesto sequence, run this from the lab root with DDEV running before
+rendering the home film on a fresh machine.
+
+```sh
+film=packages/site_package/Build/Film
+bash "$film/footage/_tools/with-film-admin.sh" node "$film/footage/editorial/home-innesto.mjs"
+```
+
+The shot pairs [Blocks.so Stats 10](https://blocks.so/stats/stats-10) with
+the shipped [Innesto demo](https://typo3-lab.webconsulting.at/innesto-demo/).
+It captures the existing fields locally and records the heading change and
+reset into the film cache. It never saves the edit or runs a new AI import.
+
+The Lab uses the English Kokoro v1.0 voice `bm_george` from the
+[homepage recording](audio/remake/home/narration.json). Model guides, practice slides,
+the Lab campaign copy and the avatar talk use `homepage_voice.py`. Set
+`KOKORO_MODELS` to the model directory, which defaults to `~/.cache/lab-films/kokoro-v1.0`.
+To record a voiceover for an existing English subtitle track, run
+`python3 homepage_voice.py captions.en.vtt 305.28 voice.wav` using the duration of
+the original film in seconds. Always check pacing against the picture and the original cues.
+When reapplying a motion graphic, `motion/finish.py` copies the current audio stream and
+uses the original picture as the master.
+
+The renderer checks the voice against the homepage and verifies checksums for
+re-recorded takes. Run the recorder again if a cache still contains older files.
+
+The phoneme override in `narrate-kokoro.py` reads both TYPO3 and the legacy
+spoken form “typo three” with a long German o and English three. The captions keep
+the product name. To refresh the voice of an unchanged cut, generate its takes and
+run `node render-films.mjs --remake --refresh-audio --film=home`. The command checks
+the timing, transcript and English cues before replacing the soundtrack. It preserves
+the poster, video stream and caption tracks. Omit `--remake` for the older films with
+opening and closing cards. Keep separately recorded walkthroughs on their own edit
+timeline.
+
+For an existing cut, use a Python
+environment with kokoro-onnx 0.4.9, soundfile and numpy. Run
+`python narrate-kokoro.py /path/to/models home desiderio innesto features how-we-earn`
+from this directory with kokoro-v1.0.onnx and voices-v1.0.bin in the model
+directory. The script applies a single pronunciation dictionary before
+synthesis and fits each take to the original cue. Keep the names in their
+normal spelling in the spec and subtitles. The existing word times describe
+the cut, not a new forced alignment. Render home with `--workers=1` and
+inspect the opening of the encoded MP4, including the title at 1.5 seconds,
+the language panel at 3.7 seconds, the heading reset at 22.3 seconds and
+the Element Library at 25 seconds.
+Use `node posters.mjs --film=content-types` to refresh a single poster.
+
+The cache example reports a local DDEV measurement on 13 December 2026.
+ApacheBench used 50 sequential requests with keep-alive and gzip, directly
+against Apache inside the web container. A warm StaticFileCache hit averaged
+0.341 ms and the PHP path averaged 100.315 ms (294.2×, rounded to ≈300×).
+These are server response times for this test only. Remeasure when updating
+the figures. Warm the homepage and check that StaticFileCache wrote index.gz
+before running the following inside DDEV.
+
+```sh
+for route in / '/?no_cache=1'; do
+  ab -k -n 50 -c 1 -H 'Accept-Encoding: gzip' -H 'X-Forwarded-Port: 443' \
+    -H 'X-Forwarded-Proto: https' -H 'Host: webconsulting-typo3-lab.ddev.site' \
+    "http://127.0.0.1$route"
+done
+```
+
+The throughput comparison uses the same local setup with ten concurrent
+connections, three six-second runs per path. Use the median requests per second
+for each path. On 13 December 2026 the warm file served 14,097.77, 10,306.33
+and 12,971.82 responses/s. Uncached PHP served 57.97, 65.84 and 65.12.
+The median ratio is 199.2×. All runs had zero failed requests and no non-2xx
+responses. These counts measure homepage HTML, excluding assets, network
+latency and browser rendering. They do not measure simultaneous users.
+
+```sh
+for run in 1 2 3; do
+  for route in / '/?no_cache=1'; do
+    ab -k -t 6 -n 200000 -c 10 -H 'Accept-Encoding: gzip' -H 'X-Forwarded-Port: 443' \
+      -H 'X-Forwarded-Proto: https' -H 'Host: webconsulting-typo3-lab.ddev.site' \
+      "http://127.0.0.1$route"
+  done
+done
+```

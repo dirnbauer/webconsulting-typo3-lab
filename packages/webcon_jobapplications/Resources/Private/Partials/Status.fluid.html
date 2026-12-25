@@ -1,0 +1,4 @@
+<f:variable name="color" value="secondary" />
+<f:if condition="{row.stage} == 'new'"><f:variable name="color" value="primary" /></f:if>
+<f:if condition="{row.stage} == 'ongoing' && {row.statusName}"><f:variable name="color" value="info" /></f:if>
+<span class="badge badge-{color}">{row.statusName ?: l.noStatus}</span>

@@ -1,0 +1,32 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers"
+      xmlns:d="http://typo3.org/ns/Webconsulting/Desiderio/Components/ComponentCollection"
+      xmlns:shop="http://typo3.org/ns/Webconsulting/SitePackage/Components/ShopCollection"
+      data-namespace-typo3-fluid="true">
+<f:argument name="product" type="object" />
+<f:argument name="cartPid" type="integer" />
+<f:argument name="limits" type="array" optional="{true}" default="{}" />
+<form method="post" action="{f:uri.page(pageUid: cartPid)}" class="nook-buy" data-buy="">
+    <input type="hidden" name="tx_wscommerce_cart[action]" value="add" />
+    <input type="hidden" name="tx_wscommerce_cart[product]" value="{product.uid}" />
+    <f:if condition="{limits}">
+        <f:then>
+            <f:slot />
+            <div class="nook-add-row">
+                <f:if condition="{product.type} != 'grouped'">
+                    <shop:quantity name="tx_wscommerce_cart[quantity]" label="{product.title}" value="{limits.min}" min="{limits.min}" max="{limits.max}" step="{limits.step}" />
+                </f:if>
+                <d:atom.button type="submit" class="nook-btn" size="lg">
+                    <shop:mark name="bag" /> <f:translate key="site_package.nook:add" />
+                </d:atom.button>
+            </div>
+        </f:then>
+        <f:else>
+            <input type="hidden" name="tx_wscommerce_cart[quantity]" value="1" />
+            <d:atom.button type="submit" class="nook-quick" variant="outline" size="icon-lg">
+                <shop:mark name="add" />
+                <span class="sr-only"><f:translate key="site_package.nook:add" /> · {product.title}</span>
+            </d:atom.button>
+        </f:else>
+    </f:if>
+</form>
+</html>

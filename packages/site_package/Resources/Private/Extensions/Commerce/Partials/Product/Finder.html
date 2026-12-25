@@ -1,0 +1,69 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers"
+      xmlns:d="http://typo3.org/ns/Webconsulting/Desiderio/Components/ComponentCollection"
+      xmlns:commerce="http://typo3.org/ns/WapplerSystems/Commerce/ViewHelpers"
+      xmlns:shop="http://typo3.org/ns/Webconsulting/SitePackage/Components/ShopCollection"
+      data-namespace-typo3-fluid="true">
+<div data-finder="" hidden="hidden">
+    <d:atom.button variant="outline" class="nook-search" attributes="{data-open-finder:'', aria-haspopup:'dialog'}">
+        <d:atom.icon name="search" size="sm" /> <f:translate key="site_package.nook:search" />
+    </d:atom.button>
+    <dialog class="nook-finder" aria-labelledby="nook-search-title">
+        <div class="nook-row nook-finder-header">
+            <h2 id="nook-search-title"><f:translate key="site_package.nook:finder" /></h2>
+            <button type="button" class="nook-clear" hidden="hidden" data-clear-search=""><f:translate key="site_package.nook:clear" /></button>
+            <form method="dialog">
+                <button type="submit" aria-label="{f:translate(key:'site_package.nook:close')}"><d:atom.icon name="x" /></button>
+            </form>
+        </div>
+        <label class="nook-query">
+            <d:atom.icon name="search" size="sm" />
+            <input type="search" autofocus="autofocus" placeholder="{f:translate(key:'site_package.nook:example')}" aria-label="{f:translate(key:'site_package.nook:search')}" />
+        </label>
+        <div class="nook-limits">
+            <label>
+                <span><f:translate key="site_package.nook:maxWidth" /></span>
+                <input type="number" min="0" step="any" inputmode="decimal" data-max-width="" aria-describedby="nook-width-note" placeholder="—" />
+                <span>cm</span>
+            </label>
+            <label>
+                <span><f:translate key="site_package.nook:maxPrice" /></span>
+                <input type="number" min="0" step="any" inputmode="decimal" data-max-price="" placeholder="—" />
+                <span>{currency}</span>
+            </label>
+        </div>
+        <p id="nook-width-note" hidden="hidden"><f:translate key="site_package.nook:widthNote" /></p>
+        <div class="nook-row nook-sort">
+            <p data-result-count="" role="status" data-suffix="{f:translate(key:'site_package.nook:results')}" data-singular="{f:translate(key:'site_package.nook:result')}"></p>
+            <select aria-label="{f:translate(key:'site_package.nook:sort')}">
+                <option value="title"><f:translate key="site_package.nook:alphabetical" /></option>
+                <option value="rating"><f:translate key="site_package.nook:bestRated" /></option>
+                <option value="low"><f:translate key="site_package.nook:lowFirst" /></option>
+                <option value="high"><f:translate key="site_package.nook:highFirst" /></option>
+            </select>
+        </div>
+        <ul class="nook-results"></ul>
+        <template data-matches="">
+            <f:for each="{finder}" as="entry">
+                <f:variable name="piece" value="{entry.card}" />
+                <f:variable name="kind" value="{types.kind.{piece.uid}}" />
+                <f:variable name="typeLabel" value="{f:translate(key:'site_package.product_types:kind.{kind}')}" />
+                <li data-terms="{entry.terms} {piece.type} {typeLabel}" data-product-type="{piece.type}" data-score="{piece.ratingAverage}" data-price="{piece.price.price}" data-width="{entry.width}">
+                    <f:link.action action="show" controller="Product" extensionName="WsCommerce" pluginName="ProductDetail" pageUid="{settings.detailPid}" arguments="{product:piece.uid}">
+                    <f:if condition="{piece.image}"><f:image image="{piece.image}" width="128c" height="128c" alt="" loading="lazy" decoding="async" /></f:if>
+                    <span class="nook-match">
+                        <strong>{piece.title}</strong>
+                        <span>{entry.problem}</span>
+                        <f:if condition="{kind} != 'simple'"><span class="nook-match-type">{typeLabel}</span></f:if>
+                        <f:if condition="{entry.dimensions}"><span class="nook-match-size">{entry.dimensions}</span></f:if>
+                    </span>
+                    <span class="nook-match-meta">
+                        <shop:price product="{piece}" currency="{currency}" />
+                        <f:if condition="{piece.ratingCount}"><span class="nook-match-score"><span aria-hidden="true">★</span> <commerce:number value="{piece.ratingAverage}" maxDecimals="1" /><span class="sr-only"> <f:translate key="site_package.nook:outOfFive" /></span></span></f:if>
+                    </span>
+                </f:link.action></li>
+            </f:for>
+        </template>
+        <p data-no-results="" hidden="hidden"><f:translate key="site_package.nook:noResults" /></p>
+    </dialog>
+</div>
+</html>

@@ -27,6 +27,15 @@ final class TranslationMemoryTest extends TestCase
         );
     }
 
+    public function testMatchesRteLineBreaksAcrossHtmlAndXhtmlSerializations(): void
+    {
+        $memory = new TranslationMemory('de', ['<p>First<br>Second</p>' => '<p>Erste<br>Zweite</p>']);
+
+        self::assertSame('<p>Erste<br>Zweite</p>', $memory->translate('<p>First<br />Second</p>'));
+        self::assertSame('<p>Erste<br>Zweite</p>', $memory->translate('<p>First<br/>Second</p>'));
+        self::assertNull($memory->translate('<p>First Second</p>'));
+    }
+
     public function testLinksKeepPointingWhereTheCurrentSourcePoints(): void
     {
         $memory = new TranslationMemory('de', [

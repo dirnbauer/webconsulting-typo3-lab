@@ -1,0 +1,47 @@
+<html xmlns:d="http://typo3.org/ns/Webconsulting/Desiderio/Components/ComponentCollection" data-namespace-typo3-fluid="true">
+<f:argument name="id" type="string"/>
+<f:argument name="data" type="array"/>
+<f:argument name="tableLabel" type="string"/>
+<f:argument name="rowLabel" type="string"/>
+<f:asset.css identifier="site-package-comparison" href="EXT:site_package/Resources/Public/Css/comparison.css"/>
+<d:molecule.card tag="section" class="data-comparison">
+    <div><f:slot name="heading"/><p>{data.label}</p></div>
+    <d:molecule.tabs defaultValue="col-0">
+        <d:molecule.tabsList>
+            <f:for each="{data.columns}" as="column" iteration="i">
+                <d:molecule.tabsTrigger id="{id}-tab-{i.index}" controls="{id}-panel-{i.index}" value="col-{i.index}" active="{i.isFirst}">{column.title}</d:molecule.tabsTrigger>
+            </f:for>
+        </d:molecule.tabsList>
+        <f:for each="{data.columns}" as="column" iteration="i">
+            <d:molecule.tabsContent id="{id}-panel-{i.index}" labelledBy="{id}-tab-{i.index}" value="col-{i.index}" active="{i.isFirst}">
+                <dl>
+                    <f:for each="{column.bars}" as="bar">
+                        <div>
+                            <dt>{bar.name}</dt>
+                            <dd>{bar.value}
+                                <svg viewBox="0 0 100 8" preserveAspectRatio="none" aria-hidden="true">
+                                    <rect width="{bar.percent}" height="8" fill="currentColor"/>
+                                </svg>
+                            </dd>
+                        </div>
+                    </f:for>
+                </dl>
+            </d:molecule.tabsContent>
+        </f:for>
+    </d:molecule.tabs>
+    <details>
+        <summary>{tableLabel}</summary>
+        <div class="data-comparison__table" role="region" aria-label="{data.label}" tabindex="0">
+            <table>
+                <caption>{data.label}</caption>
+                <thead><tr><th scope="col">{rowLabel}</th><f:for each="{data.columns}" as="column"><th scope="col">{column.title}</th></f:for></tr></thead>
+                <tbody>
+                    <f:for each="{data.rows}" as="row">
+                        <tr><th scope="row">{row.name}</th><f:for each="{row.values}" as="value"><td>{value}</td></f:for></tr>
+                    </f:for>
+                </tbody>
+            </table>
+        </div>
+    </details>
+</d:molecule.card>
+</html>

@@ -19,6 +19,9 @@
         <testsuite name="site_package functional">
             <directory>../packages/site_package/Tests/Functional</directory>
         </testsuite>
+        <testsuite name="webcon_open_data functional">
+            <directory>../packages/webcon_open_data/Tests/Functional</directory>
+        </testsuite>
     </testsuites>
     <groups>
         <exclude>

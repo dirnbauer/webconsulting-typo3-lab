@@ -1,0 +1,679 @@
+# Sample jobs of /desiderio/extensions/jobs, written by sitepackage:seed-jobs. Employers,
+# people and positions are invented; cities and postal codes are real.
+postings:
+  typo3-developer-vienna:
+    company: brueckstein
+    locations:
+      - vienna
+    division: software
+    careerLevel: professional
+    employmentType:
+      - fulltime
+      - parttime
+    contract: permanent
+    start: '2027-03-01'
+    salary:
+      - '3900'
+      - ''
+      - MONTH
+    posted: '2026-12-01'
+    until: '2027-10-31'
+    benefits:
+      - flex
+      - home2
+      - equipment
+      - training5
+    documents: cv
+    remote: ''
+    note: AT
+    title:
+      en: 'TYPO3 Developer'
+      de: 'TYPO3-Entwickler:in'
+      zh: 'TYPO3 开发工程师'
+      hu: TYPO3-fejlesztő
+    intro:
+      en: 'You develop the websites through which theatres and concert halls sell their tickets.'
+      de: 'Sie entwickeln die Websites, über die Theater und Konzerthäuser ihre Karten verkaufen.'
+      zh: 您将开发剧院和音乐厅用于售票的网站。
+      hu: 'Azokat a webhelyeket fejleszti, amelyeken színházak és koncerttermek jegyet árulnak.'
+    tasks:
+      en:
+        - 'Develop extensions with PHP and Extbase'
+        - 'Build accessible templates with Fluid'
+        - 'Review code with two colleagues'
+      de:
+        - 'Erweiterungen mit PHP und Extbase entwickeln'
+        - 'Barrierefreie Templates mit Fluid umsetzen'
+        - 'Code gemeinsam mit zwei Personen prüfen'
+      zh:
+        - '使用 PHP 和 Extbase 开发扩展'
+        - '使用 Fluid 编写无障碍模板'
+        - 与两位同事一起进行代码评审
+      hu:
+        - 'Bővítmények fejlesztése PHP-val és Extbase-zel'
+        - 'Akadálymentes sablonok készítése Fluiddal'
+        - 'Kódellenőrzés két munkatárssal közösen'
+    profile:
+      en:
+        - 'At least two years of work with TYPO3'
+        - 'Sound knowledge of PHP, HTML and CSS'
+        - 'Good German, English for documentation'
+      de:
+        - 'Mindestens zwei Jahre Arbeit mit TYPO3'
+        - 'Solide Kenntnisse in PHP, HTML und CSS'
+        - 'Gutes Deutsch, Englisch für die Dokumentation'
+      zh:
+        - '至少两年 TYPO3 工作经验'
+        - '熟练掌握 PHP、HTML 和 CSS'
+        - 德语良好，能用英语编写文档
+      hu:
+        - 'Legalább két év TYPO3-tapasztalat'
+        - 'Biztos PHP-, HTML- és CSS-ismeretek'
+        - 'Jó németnyelv-tudás, angol a dokumentációhoz'
+  software-tester-remote-austria:
+    company: brueckstein
+    locations:
+      - remote
+    division: software
+    careerLevel: entry
+    employmentType:
+      - fulltime
+    contract: permanent
+    start: '2027-04-01'
+    salary:
+      - '3100'
+      - ''
+      - MONTH
+    posted: '2026-12-03'
+    until: '2027-09-30'
+    benefits:
+      - anywhere
+      - equipment
+      - mentor
+    documents: cv
+    remote: austria
+    note: AT
+    title:
+      en: 'Software Tester'
+      de: 'Softwaretester:in'
+      zh: 软件测试工程师
+      hu: Szoftvertesztelő
+    intro:
+      en: 'You test the booking software before each release, by hand and with automated tests.'
+      de: 'Sie testen die Buchungssoftware vor jeder Veröffentlichung, von Hand und mit automatisierten Tests.'
+      zh: 您将在每次发布前以手动和自动化方式测试预订软件。
+      hu: 'Minden kiadás előtt kézzel és automatizált tesztekkel ellenőrzi a foglalási szoftvert.'
+    tasks:
+      en:
+        - 'Write test cases for new functions'
+        - 'Maintain automated tests with Playwright'
+        - 'Describe errors so that others can repeat them'
+      de:
+        - 'Testfälle für neue Funktionen schreiben'
+        - 'Automatisierte Tests mit Playwright pflegen'
+        - 'Fehler so beschreiben, dass andere sie nachstellen können'
+      zh:
+        - 为新功能编写测试用例
+        - '使用 Playwright 维护自动化测试'
+        - 清晰描述缺陷以便他人复现
+      hu:
+        - 'Tesztesetek írása új funkciókhoz'
+        - 'Automatizált tesztek karbantartása Playwrighttal'
+        - 'Hibák leírása úgy, hogy mások is reprodukálhassák'
+    profile:
+      en:
+        - 'Training in IT or comparable experience'
+        - 'Careful and structured work'
+        - 'Good German'
+      de:
+        - 'IT-Ausbildung oder vergleichbare Erfahrung'
+        - 'Sorgfältige und strukturierte Arbeitsweise'
+        - 'Gutes Deutsch'
+      zh:
+        - 'IT 相关教育背景或同等经验'
+        - 工作细致、有条理
+        - 德语良好
+      hu:
+        - 'Informatikai végzettség vagy hasonló tapasztalat'
+        - 'Gondos és rendszerezett munkavégzés'
+        - 'Jó németnyelv-tudás'
+  billing-clerk-vienna:
+    company: brueckstein
+    locations:
+      - vienna
+    division: office
+    careerLevel: professional
+    employmentType:
+      - parttime
+    contract: permanent
+    start: '2027-02-01'
+    salary:
+      - '2450'
+      - ''
+      - MONTH
+    posted: '2026-11-24'
+    until: '2027-08-31'
+    benefits:
+      - flex
+      - home2
+      - ticket
+    documents: cv
+    remote: ''
+    note: AT
+    title:
+      en: 'Accounting Clerk, 25 hours'
+      de: 'Sachbearbeiter:in Buchhaltung, 25 Stunden'
+      zh: '会计文员（每周 25 小时）'
+      hu: 'Könyvelési ügyintéző, heti 25 óra'
+    intro:
+      en: 'You keep the books for a software company with 300 customers.'
+      de: 'Sie führen die Buchhaltung eines Softwareunternehmens mit 300 Kundinnen und Kunden.'
+      zh: '您将负责一家拥有 300 家客户的软件公司的账务。'
+      hu: 'Egy 300 ügyfelet kiszolgáló szoftvercég könyvelését vezeti.'
+    tasks:
+      en:
+        - 'Enter incoming and outgoing invoices'
+        - 'Check payments and send reminders'
+        - 'Prepare the monthly figures for the tax adviser'
+      de:
+        - 'Eingangs- und Ausgangsrechnungen verbuchen'
+        - 'Zahlungen prüfen und Mahnungen versenden'
+        - 'Monatszahlen für die Steuerberatung vorbereiten'
+      zh:
+        - 录入进项和销项发票
+        - 核对付款并发送催款通知
+        - 为税务顾问准备月度数据
+      hu:
+        - 'Bejövő és kimenő számlák rögzítése'
+        - 'Fizetések ellenőrzése és felszólítások küldése'
+        - 'Havi adatok előkészítése az adótanácsadónak'
+    profile:
+      en:
+        - 'Commercial training'
+        - "Bookkeeper's certificate or several years of practice"
+        - 'Confident with spreadsheets'
+      de:
+        - 'Kaufmännische Ausbildung'
+        - 'Buchhaltungsprüfung oder mehrjährige Praxis'
+        - 'Sicherer Umgang mit Tabellenkalkulation'
+      zh:
+        - 商科教育背景
+        - 会计证书或多年实务经验
+        - 熟练使用电子表格
+      hu:
+        - 'Kereskedelmi vagy közgazdasági végzettség'
+        - 'Könyvelői képesítés vagy többéves gyakorlat'
+        - 'Magabiztos táblázatkezelés'
+  hydropower-engineer-graz:
+    company: quellwind
+    locations:
+      - graz
+    division: engineering
+    careerLevel: senior
+    employmentType:
+      - fulltime
+    contract: permanent
+    start: '2027-03-15'
+    salary:
+      - '4600'
+      - ''
+      - MONTH
+    posted: '2026-11-30'
+    until: '2027-11-30'
+    benefits:
+      - flex
+      - bike
+      - training5
+      - pension
+    documents: cv
+    remote: ''
+    note: AT
+    title:
+      en: 'Hydropower Project Engineer'
+      de: 'Projektingenieur:in Wasserkraft'
+      zh: 水电项目工程师
+      hu: Vízerőmű-projektmérnök
+    intro:
+      en: 'You plan small hydropower plants from the first measurement to the handover.'
+      de: 'Sie planen Kleinwasserkraftwerke von der ersten Messung bis zur Übergabe.'
+      zh: 您将负责小型水电站从首次测量到移交的全过程规划。
+      hu: 'Kisméretű vízerőműveket tervez az első méréstől az átadásig.'
+    tasks:
+      en:
+        - 'Calculate flow rates and annual output'
+        - 'Prepare the documents for permits'
+        - 'Supervise construction companies on site'
+      de:
+        - 'Durchfluss und Jahresertrag berechnen'
+        - 'Unterlagen für Genehmigungen erstellen'
+        - 'Baufirmen vor Ort betreuen'
+      zh:
+        - 计算流量和年发电量
+        - 准备审批所需文件
+        - 在现场监督施工单位
+      hu:
+        - 'Vízhozam és éves termelés számítása'
+        - 'Engedélyezési dokumentáció összeállítása'
+        - 'Kivitelezők helyszíni felügyelete'
+    profile:
+      en:
+        - 'Degree in civil or mechanical engineering'
+        - 'Five years of experience with water or energy projects'
+        - 'Driving licence for cars'
+      de:
+        - 'Studium Bauingenieurwesen oder Maschinenbau'
+        - 'Fünf Jahre Erfahrung mit Wasser- oder Energieprojekten'
+        - 'Führerschein B'
+      zh:
+        - 土木或机械工程学位
+        - 五年水利或能源项目经验
+        - 持有小型汽车驾照
+      hu:
+        - 'Építő- vagy gépészmérnöki diploma'
+        - 'Öt év tapasztalat víz- vagy energiaprojektekben'
+        - 'B kategóriás jogosítvány'
+  solar-technician-linz:
+    company: quellwind
+    locations:
+      - linz
+    division: production
+    careerLevel: professional
+    employmentType:
+      - fulltime
+    contract: permanent
+    start: '2027-02-15'
+    salary:
+      - '2950'
+      - ''
+      - MONTH
+    posted: '2026-12-07'
+    until: '2027-09-30'
+    benefits:
+      - fourday
+      - bike
+      - training5
+    documents: certificates
+    remote: ''
+    note: AT
+    title:
+      en: 'Service Technician for Solar Plants'
+      de: 'Servicetechniker:in für Solaranlagen'
+      zh: 太阳能设备服务技术员
+      hu: 'Napelemes rendszerek szerviztechnikusa'
+    intro:
+      en: 'You keep solar plants on schools and town halls running.'
+      de: 'Sie halten Solaranlagen auf Schulen und Rathäusern in Betrieb.'
+      zh: 您将负责学校和市政厅屋顶太阳能设备的正常运行。
+      hu: 'Iskolák és városházák napelemes rendszereit tartja üzemben.'
+    tasks:
+      en:
+        - 'Inspect plants once a year and record the results'
+        - 'Find and repair faults in inverters and cables'
+        - 'Explain the system to caretakers'
+      de:
+        - 'Anlagen jährlich prüfen und Ergebnisse festhalten'
+        - 'Störungen an Wechselrichtern und Leitungen beheben'
+        - 'Hausverantwortlichen die Anlage erklären'
+      zh:
+        - 每年检查设备并记录结果
+        - 查找并修复逆变器和线路故障
+        - 向楼宇管理人员讲解系统
+      hu:
+        - 'A rendszerek éves ellenőrzése és dokumentálása'
+        - 'Inverterek és kábelek hibáinak javítása'
+        - 'A rendszer bemutatása a gondnokoknak'
+    profile:
+      en:
+        - 'Completed training in electrical engineering'
+        - 'Comfortable with working at heights'
+        - 'Driving licence for cars'
+      de:
+        - 'Abgeschlossene Ausbildung in Elektrotechnik'
+        - 'Sicheres Arbeiten in der Höhe'
+        - 'Führerschein B'
+      zh:
+        - 完成电气工程职业培训
+        - 能够进行高空作业
+        - 持有小型汽车驾照
+      hu:
+        - 'Elektrotechnikai szakképesítés'
+        - 'Biztonságos munkavégzés magasban'
+        - 'B kategóriás jogosítvány'
+  electrical-apprentice-graz:
+    company: quellwind
+    locations:
+      - graz
+    division: production
+    careerLevel: trainee
+    employmentType:
+      - fulltime
+    contract: fixed36
+    start: '2027-09-01'
+    salary:
+      - '1050'
+      - ''
+      - MONTH
+    posted: '2026-12-10'
+    until: '2027-07-31'
+    benefits:
+      - mentor
+      - ticket
+      - lunch
+      - takeover
+    documents: cv
+    remote: ''
+    note: allowance
+    title:
+      en: 'Apprenticeship in Electrical Engineering'
+      de: 'Lehre Elektrotechnik'
+      zh: 电气工程学徒
+      hu: 'Elektrotechnikai tanuló'
+    intro:
+      en: 'You learn the trade of electrical engineering at hydropower and solar plants.'
+      de: 'Sie lernen den Beruf Elektrotechnik an Wasserkraft- und Solaranlagen.'
+      zh: 您将在水电和太阳能设施中学习电气技术。
+      hu: 'Víz- és naperőművekben tanulja meg az elektrotechnikai szakmát.'
+    tasks:
+      en:
+        - 'Install cables and switch cabinets'
+        - 'Measure and test systems with the team'
+        - 'Attend vocational school for ten weeks a year'
+      de:
+        - 'Leitungen und Schaltschränke installieren'
+        - 'Anlagen gemeinsam mit dem Team messen und prüfen'
+        - 'Zehn Wochen pro Jahr die Berufsschule besuchen'
+      zh:
+        - 安装线路和配电柜
+        - 与团队一起测量和检测设备
+        - 每年在职业学校学习十周
+      hu:
+        - 'Kábelek és kapcsolószekrények szerelése'
+        - 'Rendszerek mérése és vizsgálata a csapattal'
+        - 'Évi tíz hét szakiskolai oktatás'
+    profile:
+      en:
+        - 'Completed compulsory schooling'
+        - 'Interest in technology and physics'
+        - 'Reliable and able to work in a team'
+      de:
+        - 'Abgeschlossene Pflichtschule'
+        - 'Interesse an Technik und Physik'
+        - 'Zuverlässigkeit und Teamfähigkeit'
+      zh:
+        - 完成义务教育
+        - 对技术和物理感兴趣
+        - 可靠且具有团队精神
+      hu:
+        - 'Befejezett általános iskolai tanulmányok'
+        - 'Érdeklődés a technika és a fizika iránt'
+        - 'Megbízhatóság és csapatmunka'
+  physiotherapist-salzburg:
+    company: lindmoos
+    locations:
+      - salzburg
+    division: care
+    careerLevel: professional
+    employmentType:
+      - fulltime
+      - parttime
+    contract: permanent
+    start: '2027-03-01'
+    salary:
+      - '3150'
+      - ''
+      - MONTH
+    posted: '2026-12-02'
+    until: '2027-10-31'
+    benefits:
+      - shiftplan
+      - childcare
+      - training5
+    documents: certificates
+    remote: ''
+    note: AT
+    title:
+      en: Physiotherapist
+      de: 'Physiotherapeut:in'
+      zh: 物理治疗师
+      hu: Gyógytornász
+    intro:
+      en: 'You help people walk and move again after an operation.'
+      de: 'Sie helfen Menschen, nach einer Operation wieder zu gehen und sich zu bewegen.'
+      zh: 您将帮助患者在手术后恢复行走和活动能力。
+      hu: 'Műtét után segít az embereknek újra járni és mozogni.'
+    tasks:
+      en:
+        - 'Treat patients one to one and in small groups'
+        - 'Agree therapy goals and record progress'
+        - 'Show relatives how they can help'
+      de:
+        - 'Einzel- und Kleingruppentherapie durchführen'
+        - 'Therapieziele vereinbaren und Fortschritte festhalten'
+        - 'Angehörigen zeigen, wie sie unterstützen können'
+      zh:
+        - 进行个人及小组治疗
+        - 制定治疗目标并记录进展
+        - 指导家属如何提供协助
+      hu:
+        - 'Egyéni és kiscsoportos kezelések'
+        - 'Terápiás célok meghatározása és a haladás rögzítése'
+        - 'A hozzátartozók felkészítése a segítségnyújtásra'
+    profile:
+      en:
+        - 'Degree in physiotherapy'
+        - 'Entry in the Austrian register of health professions'
+        - 'Patience and clear communication'
+      de:
+        - 'Abgeschlossenes Studium Physiotherapie'
+        - 'Eintragung im Gesundheitsberuferegister'
+        - 'Geduld und klare Kommunikation'
+      zh:
+        - 物理治疗专业学位
+        - 已在奥地利卫生职业登记册注册
+        - 有耐心，沟通清晰
+      hu:
+        - 'Gyógytornász diploma'
+        - 'Bejegyzés az osztrák egészségügyi szakmai nyilvántartásba'
+        - 'Türelem és világos kommunikáció'
+  night-nurse-innsbruck:
+    company: lindmoos
+    locations:
+      - innsbruck
+    division: care
+    careerLevel: professional
+    employmentType:
+      - parttime
+    contract: permanent
+    start: '2027-02-01'
+    salary:
+      - '3250'
+      - ''
+      - MONTH
+    posted: '2026-11-18'
+    until: '2027-08-31'
+    benefits:
+      - shiftplan
+      - housing
+      - health
+    documents: certificates
+    remote: ''
+    note: AT
+    title:
+      en: 'Registered Nurse, night shift'
+      de: 'Diplomierte Pflegefachkraft, Nachtdienst'
+      zh: 注册护士（夜班）
+      hu: 'Diplomás ápoló, éjszakai műszak'
+    intro:
+      en: 'You look after a ward with 18 beds at night, together with a care assistant.'
+      de: 'Sie betreuen nachts eine Station mit 18 Betten, gemeinsam mit einer Pflegeassistenz.'
+      zh: '您将与一名护理助理一起负责一个 18 张床位病区的夜间护理。'
+      hu: 'Egy 18 ágyas osztályt lát el éjszaka, egy ápolási asszisztenssel közösen.'
+    tasks:
+      en:
+        - 'Observe patients and give medication'
+        - 'Respond to emergencies'
+        - 'Hand over to the day shift in writing and in person'
+      de:
+        - 'Patientinnen und Patienten beobachten und Medikamente geben'
+        - 'Bei Notfällen handeln'
+        - 'Schriftlich und persönlich an den Tagdienst übergeben'
+      zh:
+        - 观察患者并发放药物
+        - 处理紧急情况
+        - 以书面和口头方式与日班交接
+      hu:
+        - 'A betegek megfigyelése és a gyógyszerek beadása'
+        - 'Intézkedés vészhelyzetben'
+        - 'Írásbeli és személyes átadás a nappali műszaknak'
+    profile:
+      en:
+        - 'Diploma in nursing'
+        - 'Experience in rehabilitation or surgery is welcome'
+        - 'Calm in unexpected situations'
+      de:
+        - 'Diplom in Gesundheits- und Krankenpflege'
+        - 'Erfahrung in Rehabilitation oder Chirurgie ist willkommen'
+        - 'Ruhe in unerwarteten Situationen'
+      zh:
+        - 护理专业文凭
+        - 有康复或外科经验者优先
+        - 遇突发情况保持冷静
+      hu:
+        - 'Ápolói diploma'
+        - 'Rehabilitációs vagy sebészeti tapasztalat előny'
+        - 'Nyugalom váratlan helyzetekben'
+  care-team-lead-salzburg:
+    company: lindmoos
+    locations:
+      - salzburg
+    division: care
+    careerLevel: lead
+    employmentType:
+      - fulltime
+    contract: permanent
+    start: '2027-05-01'
+    salary:
+      - '3900'
+      - ''
+      - MONTH
+    posted: '2026-12-09'
+    until: '2027-10-15'
+    benefits:
+      - childcare
+      - training5
+      - pension
+      - fourday
+    documents: certificates
+    remote: ''
+    note: AT
+    title:
+      en: 'Ward Manager'
+      de: Stationsleitung
+      zh: 病区护士长
+      hu: 'Osztályvezető ápoló'
+    intro:
+      en: 'You lead a team of 22 nurses and care assistants.'
+      de: 'Sie leiten ein Team aus 22 Pflegefachkräften und Pflegeassistenzen.'
+      zh: '您将领导一支由 22 名护士和护理助理组成的团队。'
+      hu: '22 ápolóból és ápolási asszisztensből álló csapatot vezet.'
+    tasks:
+      en:
+        - 'Write fair shift plans six weeks ahead'
+        - 'Introduce new colleagues to the ward'
+        - 'Agree treatment plans with doctors and therapists'
+      de:
+        - 'Faire Dienstpläne sechs Wochen im Voraus erstellen'
+        - 'Neue Kolleginnen und Kollegen einarbeiten'
+        - 'Behandlungspläne mit Medizin und Therapie abstimmen'
+      zh:
+        - 提前六周制定公平的排班表
+        - 指导新同事熟悉病区
+        - 与医生和治疗师协商治疗方案
+      hu:
+        - 'Igazságos beosztás készítése hat héttel előre'
+        - 'Új kollégák betanítása'
+        - 'Kezelési tervek egyeztetése orvosokkal és terapeutákkal'
+    profile:
+      en:
+        - 'Diploma in nursing and management training'
+        - 'Three years of experience in leading a team'
+        - 'Confident in conflicts'
+      de:
+        - 'Diplom in der Pflege und Führungsausbildung'
+        - 'Drei Jahre Führungserfahrung'
+        - 'Sicherer Umgang mit Konflikten'
+      zh:
+        - 护理文凭及管理培训
+        - 三年团队领导经验
+        - 善于处理冲突
+      hu:
+        - 'Ápolói diploma és vezetői képzés'
+        - 'Három év csapatvezetői tapasztalat'
+        - 'Magabiztos konfliktuskezelés'
+  customer-support-remote-austria:
+    company: brueckstein
+    locations:
+      - remote
+    division: service
+    careerLevel: entry
+    employmentType:
+      - parttime
+    contract: fixed12
+    start: '2027-03-01'
+    salary:
+      - '2350'
+      - ''
+      - MONTH
+    posted: '2026-12-14'
+    until: '2027-06-30'
+    benefits:
+      - anywhere
+      - mentor
+      - equipment
+    documents: cv
+    remote: austria
+    note: AT
+    title:
+      en: 'Customer Support Agent, 20 to 30 hours'
+      de: 'Mitarbeiter:in Kundensupport, 20 bis 30 Stunden'
+      zh: '客户支持专员（每周 20 至 30 小时）'
+      hu: 'Ügyfélszolgálati munkatárs, heti 20–30 óra'
+    intro:
+      en: 'You answer questions from box offices and venues by phone and email.'
+      de: 'Sie beantworten Fragen von Kassen und Veranstaltungshäusern am Telefon und per E-Mail.'
+      zh: 您将通过电话和电子邮件解答售票处和场馆的问题。
+      hu: 'Jegypénztárak és rendezvényhelyszínek kérdéseire válaszol telefonon és e-mailben.'
+    tasks:
+      en:
+        - 'Explain the booking software step by step'
+        - 'Pass on faults to the development team'
+        - 'Keep the help pages up to date'
+      de:
+        - 'Buchungssoftware Schritt für Schritt erklären'
+        - 'Störungen an die Entwicklung weitergeben'
+        - 'Hilfeseiten aktuell halten'
+      zh:
+        - 逐步讲解预订软件的使用
+        - 将故障反馈给开发团队
+        - 及时更新帮助页面
+      hu:
+        - 'A foglalási szoftver lépésről lépésre történő magyarázata'
+        - 'Hibák továbbítása a fejlesztőknek'
+        - 'A súgóoldalak frissítése'
+    profile:
+      en:
+        - 'Experience with customers, for example in ticket sales'
+        - 'Friendly on the phone'
+        - 'Very good German'
+      de:
+        - 'Erfahrung im Kontakt mit Kundschaft, zum Beispiel im Kartenverkauf'
+        - 'Freundlich am Telefon'
+        - 'Sehr gutes Deutsch'
+      zh:
+        - 有客户服务经验，例如票务销售
+        - 电话沟通友善
+        - 德语非常流利
+      hu:
+        - 'Ügyfélkapcsolati tapasztalat, például jegyértékesítésben'
+        - 'Barátságos telefonos kommunikáció'
+        - 'Nagyon jó németnyelv-tudás'

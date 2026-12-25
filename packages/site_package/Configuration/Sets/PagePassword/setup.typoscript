@@ -1,0 +1,11 @@
+# Desiderio renders EXT:page_password's non-cacheable Extbase plugin in its Generic layout.
+plugin.tx_pagepassword_form.view.templateRootPaths.200 = EXT:site_package/Resources/Private/Extensions/PagePassword/Templates/
+
+# The shared Styled extensions header uses path 99. Only the invitation needs a copyable demo code.
+[traverse(page, "slug") == "/desiderio/extensions/page-password/preview"]
+tt_content.desiderio_headerpage.templateRootPaths.110 = EXT:site_package/Resources/Private/Desiderio/PagePassword/Invitation/
+[END]
+
+[traverse(page, "slug") == "/desiderio/extensions/page-password/secret"]
+tt_content.desiderio_headerpage.templateRootPaths.99 = EXT:site_package/Resources/Private/Desiderio/PagePassword/
+[END]

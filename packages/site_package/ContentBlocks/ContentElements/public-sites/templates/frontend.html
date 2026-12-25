@@ -1,0 +1,101 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers"
+      xmlns:sp="http://typo3.org/ns/Webconsulting/SitePackage/ViewHelpers"
+      xmlns:cb="http://typo3.org/ns/TYPO3/CMS/ContentBlocks/ViewHelpers"
+      xmlns:d="http://typo3.org/ns/Webconsulting/Desiderio/Components/ComponentCollection"
+      data-namespace-typo3-fluid="true">
+
+<f:asset.css identifier="lab-public-sites" href="{cb:assetPath()}/frontend.css"/>
+<f:variable name="directory" value="{sp:publicSites()}"/>
+<f:variable name="labels" value="{directory.labels}"/>
+<d:layout.section frame="{data.frame_class}" spaceBefore="{data.space_before_class}" spaceAfter="{data.space_after_class}">
+    <d:layout.container>
+        <f:if condition="{directory.profile}">
+            <f:then>
+                <f:variable name="profile" value="{directory.profile}"/>
+                <article class="public-sites public-sites__profile">
+                    <a href="{directory.base}">{labels.back}</a>
+                    <h1>{profile.title}</h1>
+                    <f:if condition="{profile.summary}"><p class="public-sites__lead">{profile.summary}</p></f:if>
+                    <p><a class="public-sites__primary" href="{profile.url}">{labels.open}</a></p>
+                    <dl class="public-sites__facts">
+                        <dt>{labels.domain}</dt><dd>{profile.domain}</dd>
+                        <f:if condition="{profile.region}"><dt>{labels.region}</dt><dd>{profile.region}</dd></f:if>
+                        <f:if condition="{profile.category}"><dt>{labels.category}</dt><dd>{profile.category}</dd></f:if>
+                        <f:if condition="{profile.purpose}"><dt>{labels.purpose}</dt><dd>{profile.purpose}</dd></f:if>
+                        <f:if condition="{profile.feature}"><dt>{labels.feature}</dt><dd>{profile.feature}</dd></f:if>
+                        <dt>{labels.operator}</dt>
+                        <dd>
+                            <f:if condition="{profile.operator}">
+                                <f:then>{profile.operator}</f:then>
+                                <f:else><span class="public-sites__status">{labels.unverified}</span></f:else>
+                            </f:if>
+                        </dd>
+                        <f:if condition="{profile.imprint}"><dt>{labels.imprint}</dt><dd><a href="{profile.imprint}">{labels.openImprint}</a></dd></f:if>
+                        <f:if condition="{profile.checked}"><dt>{labels.checked}</dt><dd><time datetime="{profile.checked}">{profile.checked}</time></dd></f:if>
+                    </dl>
+                    <f:if condition="{profile.evidence}">
+                        <details class="public-sites__panel">
+                            <summary>{labels.evidence}</summary>
+                            <ul>
+                                <f:for each="{profile.evidence}" as="entry">
+                                    <li><a href="{entry.url}">{entry.name}</a> <span>({entry.source})</span></li>
+                                </f:for>
+                            </ul>
+                        </details>
+                    </f:if>
+                </article>
+            </f:then>
+            <f:else>
+                <f:asset.script identifier="lab-public-sites" src="{cb:assetPath()}/frontend.js" type="module"/>
+                <div class="public-sites" data-public-sites data-language="{directory.language}"
+                     data-initial-page="{directory.results.page}" data-initial-pages="{directory.results.pages}"
+                     data-loading="{labels.loading}" data-error="{labels.error}"
+                     data-count="{labels.count}" data-page-label="{labels.pageLabel}">
+                    <f:if condition="{data.header}"><h2>{data.header}</h2></f:if>
+                    <dl class="public-sites__stats">
+                        <div><dt>{labels.websites}</dt><dd>{directory.stats.websites}</dd></div>
+                        <div><dt>{labels.domains}</dt><dd>{directory.stats.domains}</dd></div>
+                        <div><dt>{labels.relationships}</dt><dd>{directory.stats.relationships}</dd></div>
+                        <div><dt>{labels.missing}</dt><dd>{directory.stats.missing}</dd></div>
+                        <div><dt>{labels.verified}</dt><dd>{directory.stats.verified}</dd></div>
+                    </dl>
+                    <form class="public-sites__filters public-sites__panel" hidden>
+                        <label>{labels.query}<input type="search" name="q" maxlength="120"/></label>
+                        <label>{labels.region}
+                            <select name="region">
+                                <option value="">{labels.allRegions}</option>
+                                <f:for each="{directory.regions}" as="region"><option value="{region}">{region}</option></f:for>
+                            </select>
+                        </label>
+                        <label>{labels.category}
+                            <select name="category">
+                                <option value="">{labels.allCategories}</option>
+                                <f:for each="{directory.categories}" as="category" key="code"><option value="{code}">{category}</option></f:for>
+                            </select>
+                        </label>
+                        <div class="public-sites__actions">
+                            <button class="public-sites__primary" type="submit">{labels.search}</button>
+                            <button type="reset">{labels.reset}</button>
+                        </div>
+                    </form>
+                    <p role="status" aria-atomic="true" tabindex="-1" data-status>{directory.results.total} {labels.results}</p>
+                    <ul class="public-sites__results" data-results>
+                        <f:for each="{directory.results.items}" as="item">
+                            <li class="d-solr-result-card" data-slot="card">
+                                <h3 class="d-solr-result-card__title"><a href="{item.detailUrl}">{item.title}</a></h3>
+                                <p class="public-sites__meta">{item.domain}<f:if condition="{item.region}"> · {item.region}</f:if><f:if condition="{item.category}"> · {item.category}</f:if></p>
+                                <f:if condition="{item.summary}"><p>{item.summary}</p></f:if>
+                            </li>
+                        </f:for>
+                    </ul>
+                    <nav class="public-sites__actions" aria-label="{labels.pagination}" data-pagination hidden>
+                        <button type="button" data-previous>{labels.previous}</button>
+                        <span data-page></span>
+                        <button type="button" data-next>{labels.next}</button>
+                    </nav>
+                </div>
+            </f:else>
+        </f:if>
+    </d:layout.container>
+</d:layout.section>
+</html>

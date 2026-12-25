@@ -1,18 +1,21 @@
 # DDEV bootstrap and backups
 
-A fresh checkout needs a matching database dump and Fileadmin archive from the
-lab maintainer. Neither artifact is committed: `dump.sql.gz` and `.tarballs/`
-are ignored. Keep the two exports together so TYPO3 file references match the
-physical files.
+> **Install your own copy:** the sanitised database, the files and an
+> installer are public downloads. Follow
+> [Public lab copy](#public-lab-copy-installer-database-and-files) below:
+> `curl -fLO https://typo3-lab.webconsulting.at/fileadmin/_downloads/install.txt && bash install.txt`.
+
+The rest of this page covers the private pair. A maintainer's checkout uses a
+matching database dump and Fileadmin archive with the full data. Neither
+artifact is committed: `dump.sql.gz` and `.tarballs/` are ignored. Keep the two
+exports together so TYPO3 file references match the physical files;
+`Build/Scripts/make-bootstrap-pair.sh` exports both in one run. The pair
+carries accounts, credentials and application data: never publish it.
 
 | Artifact | Local path |
 |---|---|
 | Database export | `dump.sql.gz` |
 | Matching Fileadmin export | `.tarballs/fileadmin.tar.gz` |
-
-The [historical v1.2.0 Fileadmin archive](https://curt.at/downloads/typo3-lab/fileadmin-v1.2.0.tar.gz)
-belongs to that old demo snapshot. It is not a replacement for the matching
-archive of the current database.
 
 ## First-time setup
 
@@ -33,10 +36,14 @@ ddev typo3 cache:flush
 ddev exec Build/Scripts/runTests.sh -s ci -p 8.5
 ```
 
-`additional.php` is copied before the first `ddev start`: DDEV would otherwise
-write its own, and that one lacks the last line, which reads the WorkOS keys
-from the environment the way production does. With access to production
-(`TYPO3_LAB_REMOTE_HOST`), give the lab the same WorkOS keys:
+Copy `additional.php` before the first `ddev start` so TYPO3 loads the lab's
+download settings and reads the WorkOS keys from the environment. On existing
+checkouts, keep local changes and make sure `config/system/additional.php`
+includes `require __DIR__ . '/secure-downloads.php';` as shown in the example.
+Secure Downloads reads its settings early in startup. This keeps public images
+and PDFs on permanent URLs while member files use the protected storage.
+
+With access to production (`TYPO3_LAB_REMOTE_HOST`), give the lab the same WorkOS keys:
 
 ```bash
 Build/Scripts/pull-secrets-from-production.sh   # writes .ddev/config.secrets.local.yaml (0600, git-ignored)
@@ -47,9 +54,9 @@ Without it the lab boots all the same; only the WorkOS sign-in stays inactive.
 Where every secret lives: [Coolify deployment](coolify-deployment.md#secrets-where-they-live).
 
 Open `https://webconsulting-typo3-lab.ddev.site/typo3/`. The supplied local demo
-account is `admin` / `Demo123*`. PHP 8.5, Node.js 26.12.1 and the DDEV services are
+account is `admin` / `Demo123*`. PHP 8.5, Node.js 26.15.1 and the DDEV services are
 configured in `.ddev/config.yaml`. DDEV 1.25.4 or newer is required.
-The build uses npm 12.2.1 on the host, CI and DDEV.
+The build uses npm 12.2.3 on the host, CI and DDEV.
 
 Run npm inside DDEV. Host-installed native dependencies can make the Linux
 build fail with missing Rolldown bindings. `ddev npm ci` reinstalls exactly the
@@ -171,119 +178,153 @@ quality suite. Demo seed commands are opt-in maintenance tools documented in
 the [site-package README](../packages/site_package/README.md); an ordinary
 restore does not require reseeding or purging records.
 
-## Published snapshot
+## Public lab copy: installer, database and files
 
-`dump.sql.gz` and `.tarballs/fileadmin.tar.gz` stay private, and
-`Build/Scripts/make-bootstrap-pair.sh` exports that pair in one run.
+Anyone can install a complete copy of the lab with DDEV. The three downloads
+are separate, and the installer fetches the two archives itself:
 
-> **The public download is withdrawn (2026-12-05).** `install.txt` and
-> `db-public.zip` were removed from `fileadmin/_downloads` on the live site and
-> locally; the lab is clicked through online, and a copy or a demonstration is
-> available on request. `/downloads/` now says exactly that
-> (`Build/Scripts/lib/downloads-page.json`) and links to the callback form, as
-> the product pages' "Book a call" buttons do. The scripts below stay so the
-> offer can come back in a protected form; do **not** run
-> `make-public-snapshot.sh` followed by `sync-coolify.sh push`, or
-> `sync-coolify.sh publish-snapshot`, unless that offer is back.
+| Download | What it is | Size |
+|---|---|---|
+| [`install.txt`](https://typo3-lab.webconsulting.at/fileadmin/_downloads/install.txt) | The installer, a Bash script (source: `Build/Scripts/install.sh`) | about 6 KB |
+| [`db-public.zip`](https://typo3-lab.webconsulting.at/fileadmin/_downloads/db-public.zip) | The sanitised database | about 7 MB |
+| [`fileadmin-public.zip`](https://typo3-lab.webconsulting.at/fileadmin/_downloads/fileadmin-public.zip) | Images, films and documents | about 1.4 GB |
+| [`SHA256SUMS.txt`](https://typo3-lab.webconsulting.at/fileadmin/_downloads/SHA256SUMS.txt) | Checksums of both archives | |
 
-What could be handed out is a different artifact, built by
-`Build/Scripts/make-public-snapshot.sh`:
+The [Downloads page](https://typo3-lab.webconsulting.at/downloads/) explains
+the same in German, English, Hungarian and Chinese.
 
-```bash
-Build/Scripts/make-public-snapshot.sh
-```
+### Install with the installer
 
-It writes `db-public.zip`, `fileadmin-public.zip`, `snapshot-readme.txt`
-and a copy of `Build/Scripts/install.sh` (published as `install.txt`) into
-`public/fileadmin/_downloads/`, which the *Downloads* page (`/downloads/`)
-linked to until 2026-12-05. `public/fileadmin` is a bind mount rather than part of the Mutagen
-sync, so serving 350 MB from there costs the file watcher nothing.
+1. Install [DDEV 1.25.4 or newer](https://ddev.com/get-started/) with Docker
+   Desktop or OrbStack, and Git. Plan for about 6 GB of free disk space.
+2. Optional, for the Powermail forms: export your own in2code Early Access
+   token. Without one, the installer removes Powermail before
+   `composer install` (`Build/Scripts/lib/drop-powermail.php`); everything
+   else works and the forms show a short notice instead.
 
-Those extensions are deliberate, and they dodge two separate Apache rules.
+   ```bash
+   export IN2CODE_PACKAGIST_TOKEN=...
+   ```
 
-TYPO3's shipped `public/.htaccess` denies `.sh` and `.sql*` from the document
-root, and that file travels with the repository while the basic auth that would
-justify an exemption does not — so the artifacts are named to clear the stock
-rule instead of weakening it. The installer runs with `bash install.txt`.
+3. Open a terminal in the folder that should hold the lab and run:
 
-Zip rather than `.tar.gz` because Apache's stock `AddEncoding x-gzip .gz .tgz`
-makes it serve any `.gz` with `Content-Encoding: gzip`. HTTP clients then
-transparently decode it, so a browser saves a file called `db-public.tar.gz`
-that is really a plain tar and `ddev import-db` rejects it — the first
-published snapshot had exactly that defect. A `.zip` carries no
-`Content-Encoding`, arrives byte-for-byte, and both `import-db` and
-`import-files` read it. The archives are built with PHP's `ZipArchive`
-(`Build/Scripts/lib/make-zip.php`) rather than the `zip` command, because the
-production image is `php:8.4-apache` and ships `unzip` and the PHP zip
-extension but no `zip` binary.
+   ```bash
+   curl -fLO https://typo3-lab.webconsulting.at/fileadmin/_downloads/install.txt
+   bash install.txt
+   ```
 
-Every table whose name matches `vault|secret|token|credential|oauth|identity|
-payment_log|_provider$`, both user tables and the log and history tables, keeps
-its structure and ships with no rows; a single `admin` / `Demo123*` account is
-inserted in their place. Matching on the name means a credential table added by
-a future extension is stripped by default instead of silently shipping. Verify
-before publishing:
+4. Wait 20 to 40 minutes. The installer clones this repository from GitHub,
+   gives the copy its own TYPO3 encryption key (`.ddev/config.local.yaml`),
+   downloads and checks both archives, starts DDEV, installs the Composer and
+   npm packages, creates the search cores, imports the database and the files, runs
+   `extension:setup`, rebuilds the reference index, builds the frontend and
+   sets a new Install Tool password.
+5. Open `https://webconsulting-typo3-lab.ddev.site/typo3/`, sign in with
+   `admin` / `Demo123*` and change that password first. The search index
+   starts empty: `ddev typo3 sitepackage:solr:reindex --index` fills it.
 
-```bash
-tar -xzOf public/fileadmin/_downloads/db-public.tar.gz db-public.sql \
-  | grep -c "INSERT INTO \`be_users\`"
-```
+The token reaches Composer only through the environment of one `docker exec`;
+it is not written to `auth.json`, the shell history or any file.
 
-One INSERT is expected: the demo administrator.
+Installer options, all optional:
 
-The deployed lab is behind HTTP basic auth (`<Location />` in
-`docker/coolify/apache-vhost.conf`), but that block lets the addresses in
-`TYPO3_LAB_ALLOWED_IPS` and the Poppy protocol paths through without a login.
-Until 2026-12-06 that exception covered `/fileadmin/_downloads/` too, so an
-allow-listed address fetched old snapshot files without credentials while the
-page said the downloads asked for them. The vhost now denies
-`/fileadmin/_downloads/` to everyone (`Require all denied`, a `<LocationMatch>`
-after the `<Location />` block); if the offer comes back, that line becomes
-`Require valid-user`, without the allow-list. `public/.htaccess` is
-untouched: an earlier version of this carried an exemption for the download
-path, which worked but only stayed safe as long as that `<Location />` block
-existed, and it is the `.htaccess` that ships with a clone, not the vhost.
+| Variable | Effect |
+|---|---|
+| `IN2CODE_PACKAGIST_TOKEN` | Install with Powermail 14 and Powermail Conditions 14 |
+| `LAB_PROJECT_NAME` | Another DDEV project name, for a second copy next to an existing one; the site configuration follows the new address (`https://<name>.ddev.site`) |
+| `LAB_DOWNLOADS` | Fetch the archives from another URL or a local `python3 -m http.server` |
+| `LAB_REPO` | Clone another repository or an absolute local path |
+| `LAB_REF` | Install another commit (full ID), branch or tag. The default is the commit the archives were built from; newer code may need newer archives |
 
-Worth knowing if that ever gets revisited: a grant in the vhost cannot lift a
-deny written in `.htaccess`. Authorization from `.htaccess` is merged last, and
-a `<Location>` grant does not override it — verified by testing, where a
-`<Location>` *deny* took effect immediately while a `<Location>` *grant* on the
-same path stayed 403. The exemption can only live in `.htaccess`, or not exist.
+Pass a target folder as the first argument: `bash install.txt my-lab`.
 
-`public/fileadmin` is git-ignored and a deployment ships code only, so neither
-the artifacts nor the *Downloads* page record travel with a push. For the live
-site there is a matching command that builds the snapshot from the **live**
-database and fileadmin, on the server:
+### Install by hand
 
 ```bash
-Build/Scripts/sync-coolify.sh publish-snapshot --confirm
+git clone https://github.com/dirnbauer/webconsulting-typo3-lab.git
+cd webconsulting-typo3-lab
+git reset --hard 6f031f9ea04100d9c4ea06494b3defa361da1f17   # the version the archives belong to
+cp config/system/settings.php.example config/system/settings.php
+cp config/system/additional.php.example config/system/additional.php
+printf 'web_environment:\n  - TYPO3_ENCRYPTION_KEY=%s\n' "$(openssl rand -hex 48)" > .ddev/config.local.yaml
+mkdir -p .tarballs && cd .tarballs
+curl -fLO https://typo3-lab.webconsulting.at/fileadmin/_downloads/SHA256SUMS.txt
+curl -fLO https://typo3-lab.webconsulting.at/fileadmin/_downloads/db-public.zip
+curl -fLO https://typo3-lab.webconsulting.at/fileadmin/_downloads/fileadmin-public.zip
+shasum -a 256 -c SHA256SUMS.txt && cd ..
+ddev start
+ddev exec php Build/Scripts/lib/drop-powermail.php   # only without an in2code token
+ddev composer install
+ddev solrctl apply                                   # `ddev start` ran before EXT:solr was installed
+ddev npm ci
+ddev import-db --file=.tarballs/db-public.zip
+ddev import-files --source=.tarballs/fileadmin-public.zip
+ddev typo3 extension:setup
+ddev typo3 referenceindex:update
+ddev vite build
+ddev typo3 cache:flush
+ddev typo3 install:password:set
 ```
 
-It reads production and writes only inside `public/fileadmin/_downloads`, so it
-adds the downloads without touching existing content — unlike `push`, which
-replaces the production database wholesale. The sanitiser matches table names
-using the same pattern as the local script, because both source
-`Build/Scripts/lib/public-snapshot.sh`; the rule that decides what is safe to
-publish is defined once, in that file.
+With a token, run `composer install` as in the [quick start](../README.md#quick-start)
+instead of the two lines marked for the tokenless install.
 
-Both scripts refuse to build while
-`vendor/bin/typo3 sitepackage:addresses:anonymise --dry-run` reports selected
-address records, or while that command is missing: until 2026-12-06 the row
-filter kept the address records of every page but one, real people's among
-them, so a snapshot is built only from a database whose addresses are
-fictional. Run the command without `--dry-run` first.
+### What the copy leaves out
 
-Sanitisation is checked against the *local* database, whose demo content is
-known to be synthetic. Before announcing the links, confirm the published dump
-from the live site carries exactly one `INSERT` — the demo administrator — and
-satisfy yourself that the remaining live content is meant to be public:
+The database is built by `Build/Scripts/make-public-snapshot.sh`, and the rules
+live in `Build/Scripts/lib/public-snapshot.sh`:
+
+- **No credentials.** Every table whose name matches the sanitiser pattern
+  keeps its structure and ships without rows: Vault secrets, API, MCP and OAuth
+  tokens, WorkOS identities, LLM provider credentials, all backend and frontend
+  accounts and their sessions. One demo administrator, `admin` / `Demo123*`,
+  is added in their place. A skill source with a GitHub token stays out.
+- **No personal data.** Form submissions, comments, chat and agent
+  conversations, logs and history, search statistics, browser reports and
+  rate-limit counters ship empty. Address records must all be fictional, or
+  the script refuses to build.
+- **Nothing that is not public.** Deleted records, hidden pages with their
+  translations, subpages and records, and hidden records on visible pages stay
+  out, as do private campaign files, AI chat uploads, personal documents,
+  retired brand logos and `_processed_` (TYPO3 rebuilds thumbnails on demand).
+- **No reference index.** It repeated addresses from the emptied tables; the
+  installer rebuilds it.
+
+### Troubleshooting
+
+| Problem | Fix |
+|---|---|
+| `A DDEV project called webconsulting-typo3-lab already exists` | Remove the old one with `ddev delete webconsulting-typo3-lab`, or install a second copy with `LAB_PROJECT_NAME=my-lab bash install.txt` |
+| `checksum mismatch` | A download was cut off. Delete `.tarballs/` in the new folder and run the installer again; `curl` resumes partial files |
+| Composer stops at the GitHub API rate limit | Create a [GitHub token](https://github.com/settings/tokens) without scopes and run `ddev composer config --global github-oauth.github.com <token>`, then `ddev composer install` |
+| `composer install` asks for `in2code.repo.packagist.com` | The token is missing or expired; unset `IN2CODE_PACKAGIST_TOKEN` to install without Powermail |
+| Docker is not running | Start Docker Desktop or OrbStack, then run the installer again |
+| Apple Silicon is slow on the first start | The web image runs as `linux/amd64` for the PHP security release (see above); the first build takes longest |
+
+### Build and publish the copy (maintainers)
 
 ```bash
-# only once the vhost serves the folder again (Require valid-user)
-curl -u lab:PASSWORD -fsSLO \
-  https://typo3-lab.webconsulting.at/fileadmin/_downloads/db-public.zip
-unzip -p db-public.zip db-public.sql | grep -c "INSERT INTO .be_users."
+ddev typo3 sitepackage:addresses:anonymise --dry-run   # must report 0 selected
+# Set REF in Build/Scripts/install.sh to the commit the archives are built from;
+# it must be on GitHub before the installer is uploaded.
+Build/Scripts/make-public-snapshot.sh                  # writes public/fileadmin/_downloads/
+ddev exec php -d memory_limit=3G Build/Scripts/lib/scan-snapshot.php /tmp/snapshot-pattern.txt /var/www/html/public/fileadmin/_downloads
+Build/Scripts/sync-coolify.sh upload-snapshot --confirm
+Build/Scripts/sync-coolify.sh publish-downloads-page --confirm
 ```
 
-The *Downloads* page itself is a database record and exists only in DDEV; the
-live site needs it created there, or brought over by a deliberate data move.
+`scan-snapshot.php` reads the sanitiser pattern from a file
+(`. Build/Scripts/lib/public-snapshot.sh; printf %s "$SNAPSHOT_SENSITIVE_PATTERN"`)
+and reports secret-shaped strings, e-mail domains outside its allow list and
+rows in tables the pattern empties. `upload-snapshot` copies the five files
+into the live `fileadmin/_downloads` and checks the SHA-256 sums there; the
+alternative `publish-snapshot` builds the copy from the live database instead
+(same rules). After `publish-downloads-page`, translate the page with
+`vendor/bin/typo3 sitepackage:content:translate --site=desiderio --pages=<uid> --allow-production`
+in the web container; its memory is `Translations/desiderio/*.d/downloads-lab-copy.json`.
+
+`docker/coolify/apache-vhost.conf` serves `fileadmin/_downloads` and keeps
+denying `fileadmin/ai-chat`. TYPO3's stock `.htaccess` denies `.sh` and
+`.sql*`, so the installer ships as `.txt` and the dump inside a `.zip`; a
+`.gz` would be served with `Content-Encoding: gzip` and saved decompressed.
+The archives are built with PHP's `ZipArchive` (`Build/Scripts/lib/make-zip.php`).

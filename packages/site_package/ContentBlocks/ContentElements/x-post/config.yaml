@@ -1,0 +1,31 @@
+name: site-package/x-post
+typeName: sitepackage_xpost
+title: 'X post / thread'
+description: 'Quote a public X (Twitter) post or a conversation by one author. The original text is saved locally.'
+group: content
+prefixFields: false
+basics:
+  - Desiderio/Appearance
+  - TYPO3/Links
+  - TYPO3/Categories
+fields:
+  - identifier: header
+    useExistingField: true
+  - identifier: tx_sitepackage_x_url
+    type: Text
+    label: 'X post URL'
+    description: 'Paste a post URL. Saving retrieves public text via FxTwitter. Media stays on X.'
+    required: true
+    max: 255
+    exclude: false
+    l10n_mode: exclude
+  - identifier: tx_sitepackage_xthread
+    type: Checkbox
+    renderType: checkboxToggle
+    label: 'Include the author’s thread'
+    description: 'Checks the public conversation on X for replies by the same author. Saves up to 25 connected posts.'
+    exclude: false
+    l10n_mode: exclude
+  - identifier: tx_sitepackage_xsnapshot
+    type: Pass
+    useExistingField: true

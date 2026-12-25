@@ -1,0 +1,26 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers"
+      xmlns:d="http://typo3.org/ns/Webconsulting/Desiderio/Components/ComponentCollection"
+      xmlns:shop="http://typo3.org/ns/Webconsulting/SitePackage/Components/ShopCollection"
+      data-namespace-typo3-fluid="true">
+<f:variable name="lead" value="{products.0}" />
+<f:for each="{products}" as="piece">
+    <f:if condition="{piece.sku} == 'NK-021'"><f:variable name="lead" value="{piece}" /></f:if>
+</f:for>
+<div class="nook-feature">
+    <div class="nook-intro">
+        <div class="nook-kicker"><span aria-hidden="true"></span> <f:translate key="site_package.nook:edition" /></div>
+        <d:atom.typography tag="h1" variant="h1" class="nook-display"><f:translate key="site_package.nook:headline" /></d:atom.typography>
+        <p><f:translate key="site_package.nook:intro" /></p>
+        <d:atom.button href="#collection" size="lg" class="nook-btn"><f:translate key="site_package.nook:explore" /> <d:atom.icon name="arrow-down" /></d:atom.button>
+    </div>
+    <f:if condition="{lead}">
+        <f:link.action class="nook-cover" action="show" controller="Product" extensionName="WsCommerce" pluginName="ProductDetail" pageUid="{settings.detailPid}" arguments="{product:lead.uid}">
+            <f:if condition="{photos.{lead.uid}.2}">
+                <f:then><f:image image="{photos.{lead.uid}.2}" maxWidth="1460" loading="eager" additionalAttributes="{fetchpriority:'high'}" alt="{photos.{lead.uid}.2.alternative}" /></f:then>
+                <f:else if="{lead.image}"><f:image image="{lead.image}" maxWidth="1460" loading="eager" /></f:else>
+            </f:if>
+            <span class="nook-caption-link">{lead.title} <shop:mark name="open" /></span>
+        </f:link.action>
+    </f:if>
+</div>
+</html>

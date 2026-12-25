@@ -1,0 +1,78 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers"
+      xmlns:di="http://typo3.org/ns/Webconsulting/Desiderio/ViewHelpers"
+      xmlns:d="http://typo3.org/ns/Webconsulting/Desiderio/Components/ComponentCollection"
+      xmlns:shop="http://typo3.org/ns/Webconsulting/SitePackage/Components/ShopCollection"
+      xmlns:site="http://typo3.org/ns/Webconsulting/SitePackage/ViewHelpers"
+      data-namespace-typo3-fluid="true">
+<f:layout name="Default" />
+<f:section name="Main">
+    <f:asset.css identifier="nook-options" href="EXT:site_package/Resources/Public/Css/nook-options.css" />
+    <f:variable name="product" value="{detail.product}" />
+    <di:breadcrumbTitle label="{product.title}" />
+    <article class="nook-detail" data-sku="{product.sku}" data-product-type="{product.type}">
+        <shop:gallery images="{detail.images}" label="{product.title}" />
+        <div class="nook-detail-copy">
+            <p class="nook-kicker"><span aria-hidden="true"></span> {product.sku}
+                <f:if condition="{product.type} != 'simple' || {detail.customOptions}">
+                    · <f:translate key="site_package.product_types:kind.{product.type}" />
+                </f:if>
+            </p>
+            <d:atom.typography tag="h1" variant="h1" class="nook-title">{product.title}</d:atom.typography>
+            <div class="nook-row nook-price-row">
+                <p class="nook-amount"><shop:price product="{product}" currency="{currency}" /></p>
+                <f:if condition="{reviews.enabled} && {product.ratingCount}">
+                    <a href="#reviews"><shop:rating score="{product.ratingAverage}" count="{product.ratingCount}" /></a>
+                </f:if>
+            </div>
+            <p class="nook-problem">{product.shortDescription}</p>
+            <p>{product.description}</p>
+            <dl class="nook-facts">
+                <f:for each="{detail.groups}" as="group">
+                    <f:for each="{group.attributes}" as="attribute">
+                        <div>
+                            <dt>
+                                <f:if condition="({product.type} == 'virtual' || {product.type} == 'downloadable') && {attribute.code} == 'nook_material'">
+                                    <f:then><f:translate key="site_package.product_types:format" /></f:then>
+                                    <f:else if="{product.type} == 'downloadable' && {attribute.code} == 'nook_color'">
+                                        <f:translate key="site_package.product_types:print" />
+                                    </f:else>
+                                    <f:else><f:translate key="site_package.nook:attribute.{attribute.code}" default="{attribute.label}" /></f:else>
+                                </f:if>
+                            </dt>
+                            <dd>{attribute.text}</dd>
+                        </div>
+                    </f:for>
+                </f:for>
+            </dl>
+            <div id="nook-options">
+                <f:if condition="{detail.purchasable} && !{product.onRequest}">
+                    <f:then>
+                        <shop:buy product="{product}" cartPid="{nav.cartPid}" limits="{detail.quantityLimits}">
+                            <f:if condition="{detail.variants} || {detail.parts} || {detail.customOptions} || {detail.bundleOptions} || {detail.downloadLinks}">
+                                <f:render partial="Product/Options" arguments="{detail:detail, product:product, currency:currency}" />
+                            </f:if>
+                        </shop:buy>
+                    </f:then>
+                    <f:else><d:atom.badge variant="secondary"><f:translate key="site_package.nook:unavailable" /></d:atom.badge></f:else>
+                </f:if>
+            </div>
+            <p class="nook-detail-note">
+                <f:switch expression="{product.type}">
+                    <f:case value="downloadable"><d:atom.icon name="download" size="sm" /> <f:translate key="site_package.product_types:downloadNote" /></f:case>
+                    <f:case value="virtual"><d:atom.icon name="info" size="sm" /> <f:translate key="site_package.product_types:virtualNote" /></f:case>
+                    <f:defaultCase><d:atom.icon name="map-pin" size="sm" /> <f:translate key="site_package.nook:pickup" /></f:defaultCase>
+                </f:switch>
+            </p>
+        </div>
+    </article>
+    <f:if condition="{reviews.enabled} && {reviews.items}">
+        <f:render partial="Product/Reviews" arguments="{product:product, reviews:reviews}" />
+    </f:if>
+    <f:if condition="{detail.links.related}">
+        <section class="nook-related">
+            <h2><f:translate key="site_package.nook:related" /></h2>
+            <f:render partial="Product/Grid" arguments="{products:detail.links.related, currency:currency, settings:settings, photos:'{site:nookPhotos(products:detail.links.related)}', types:'{site:nookTypes(products:detail.links.related)}'}" />
+        </section>
+    </f:if>
+</f:section>
+</html>

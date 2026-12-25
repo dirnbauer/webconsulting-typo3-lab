@@ -1,0 +1,37 @@
+{
+  "inkling-small": {
+    "en": ["Inkling Small has 276 billion parameters, with 12 billion active per token.", "For a four-bit build, compare a 256 gigabyte Mac Studio with two linked DGX Sparks."],
+    "de": ["Inkling Small hat 276 Milliarden Parameter, davon sind 12 Milliarden pro Token aktiv.", "Vergleichen Sie für die 4-Bit-Version einen Mac Studio mit 256 GB und zwei gekoppelte DGX Spark."],
+    "zh": ["Inkling Small 共有 2760 亿个参数，每个 token 激活其中的 120 亿个。", "运行 4 位版本时，可以对比配备 256 GB 内存的 Mac Studio 与两台互联的 DGX Spark。"],
+    "hu": ["Az Inkling Small 276 milliárd paraméteréből tokenenként 12 milliárd aktív.", "A 4 bites változathoz vesse össze a 256 GB-os Mac Studiót két összekötött DGX Sparkkal."],
+    "cards": ["276B / 12B active", "256 GB Mac Studio or 2 DGX Sparks"]
+  },
+  "qwen-4-35b": {
+    "en": ["Qwen 4 35B uses three billion active parameters per token and has a one-million-token context.", "Unsloth targets a 32 gigabyte laptop with its four-bit build. The lab tested on a 64 gigabyte MacBook Pro."],
+    "de": ["Qwen 4 35B nutzt drei Milliarden aktive Parameter pro Token und hat ein Kontextfenster von einer Million Tokens.", "Unsloth bemisst den 4-Bit-Build für ein Notebook mit 32 GB. Das Lab testete auf einem MacBook Pro mit 64 GB."],
+    "zh": ["Qwen 4 35B 每个 token 激活 30 亿个参数，上下文窗口为 100 万 token。", "Unsloth 的 4 位版本面向 32 GB 笔记本。实验室在 64 GB 的 MacBook Pro 上进行了测试。"],
+    "hu": ["A Qwen 4 35B tokenenként hárommilliárd aktív paramétert használ, kontextusablaka egymillió token.", "Az Unsloth 4 bites buildje 32 GB-os laptophoz készült. A labor 64 GB-os MacBook Prón tesztelte."],
+    "cards": ["3B active / 1M context", "32 GB target / 64 GB lab test"]
+  },
+  "deepseek-v4-1-flash-1214": {
+    "en": ["Try DeepSeek Flash on a missing button in a translated TYPO3 page. Check the field, its translated value and the Fluid condition.", "Unsloth lists about 128 gigabytes of memory with offloading for its four-bit build. Leave extra room for context."],
+    "de": ["Testen Sie DeepSeek Flash an einem fehlenden Button auf einer übersetzten TYPO3-Seite. Prüfen Sie Feld, übersetzten Wert und Fluid-Bedingung.", "Für die 4-Bit-Version nennt Unsloth rund 128 GB Speicher mit Auslagerung. Planen Sie zusätzlichen Speicher für den Kontext ein."],
+    "zh": ["用 DeepSeek Flash 排查翻译后的 TYPO3 页面缺少按钮的问题。检查字段、翻译值以及 Fluid 条件。", "Unsloth 估算，启用卸载后，其 4 位版本约需 128 GB 内存。请为上下文预留额外空间。"],
+    "hu": ["Próbálja ki a DeepSeek Flasht egy lefordított TYPO3-oldal hiányzó gombján. Ellenőrizze a mezőt, a fordított értéket és a Fluid-feltételt.", "Az Unsloth 4 bites változatához kihelyezéssel körülbelül 128 GB memória kell. A kontextushoz hagyjon tartalékot."],
+    "cards": ["TYPO3 / translated button", "~128 GB with offloading"]
+  },
+  "mistral-5-flash": {
+    "en": ["Ask Mistral 5 Flash to trace a missing button from the translated TYPO3 record through TypoScript to Fluid.", "The local preview has 258.3 gigabytes of weight files. Mistral lists eight H100, four H200, two B200 or two B300 GPUs."],
+    "de": ["Lassen Sie Mistral 5 Flash einen fehlenden Button vom übersetzten TYPO3-Datensatz über TypoScript bis zu Fluid verfolgen.", "Die Gewichtsdateien der lokalen Vorschau belegen 258,3 GB. Mistral nennt acht H100, vier H200, zwei B200 oder zwei B300."],
+    "zh": ["让 Mistral 5 Flash 从 TYPO3 翻译记录出发，经由 TypoScript 到 Fluid，追查按钮消失的原因。", "本地预览版的权重文件共 258.3 GB。Mistral 列出的配置为 8 张 H100、4 张 H200、2 张 B200 或 2 张 B300。"],
+    "hu": ["Kérje meg a Mistral 5 Flasht, hogy kövesse a hiányzó gombot a lefordított TYPO3-rekordtól a TypoScripten át a Fluidig.", "A helyi előzetes súlyfájljai 258,3 GB-osak. A Mistral nyolc H100, négy H200, két B200 vagy két B300 kártyát ad meg."],
+    "cards": ["TYPO3 / record to Fluid", "258.3 GB weight files"]
+  },
+  "mistral-5-nano": {
+    "en": ["Ask Mistral 5 Nano to shorten and translate a TYPO3 news item. Check that the teaser keeps both dates.", "Mistral lists one H100 or one H200 for the preview. The runtime and context cache add to the memory needed for the weight files."],
+    "de": ["Lassen Sie Mistral 5 Nano eine TYPO3-Meldung kürzen und übersetzen. Prüfen Sie, ob beide Termine im Teaser erhalten bleiben.", "Mistral nennt für die Vorschau eine H100 oder H200. Laufzeitumgebung und Kontext-Cache benötigen zusätzlich zu den Gewichten Speicher."],
+    "zh": ["让 Mistral 5 Nano 精简并翻译一则 TYPO3 新闻。检查摘要是否保留两个日期。", "Mistral 为预览版列出的配置是单张 H100 或 H200。运行环境和上下文缓存需要额外显存。"],
+    "hu": ["Kérje meg a Mistral 5 Nanót egy TYPO3-hír rövidítésére és fordítására. Ellenőrizze, hogy mindkét dátum megmaradt-e az ajánlóban.", "A Mistral egy H100 vagy egy H200 kártyát ad meg az előzeteshez. A súlyokon felül a futtatókörnyezet és a kontextus gyorsítótára is memóriát igényel."],
+    "cards": ["TYPO3 / news teaser", "1 H100 or 1 H200"]
+  }
+}

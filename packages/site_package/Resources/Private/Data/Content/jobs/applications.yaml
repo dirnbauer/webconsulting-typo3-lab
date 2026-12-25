@@ -1,0 +1,27 @@
+# Sample applications for the backend module of EXT:jobapplications, written by
+# sitepackage:seed-jobs. Nobody here exists; no application has a file. The
+# telephone numbers are from the ranges the German regulator keeps for fiction.
+statuses:
+  new: { name: 'New', isNew: 1, isEnd: 0, next: [review, rejected] }
+  review: { name: 'In review', isNew: 0, isEnd: 0, next: [interview, rejected, pool] }
+  interview: { name: 'Invited to an interview', isNew: 0, isEnd: 0, next: [offer, rejected, pool] }
+  offer: { name: 'Offer made', isNew: 0, isEnd: 0, next: [hired, rejected] }
+  hired: { name: 'Hired', isNew: 0, isEnd: 1, next: [] }
+  rejected: { name: 'Rejected', isNew: 0, isEnd: 1, next: [] }
+  pool: { name: 'Applicant pool', isNew: 0, isEnd: 1, next: [review] }
+applications:
+  typo3-vienna-1: { posting: typo3-developer-vienna, status: new, firstName: Samira, lastName: Feldhasl, phone: '+49 30 23125 411', salary: '4200 EUR', start: '2027-04-01', message: 'I have built TYPO3 sites for a publishing house for four years. I would like to work for cultural venues.' }
+  typo3-vienna-2: { posting: typo3-developer-vienna, status: interview, firstName: Korbinian, lastName: Auerspitz, phone: '', salary: '4500 EUR', start: '2027-03-01', message: 'Ich arbeite seit TYPO3 11 mit Extbase und Fluid und suche eine Stelle mit 32 Stunden.' }
+  hydropower-graz-1: { posting: hydropower-engineer-graz, status: review, firstName: Ilvy, lastName: Murgrabner, phone: '+49 30 23125 412', salary: '5000 EUR', start: '2027-05-01', message: 'Zuletzt habe ich drei Fischaufstiege an bestehenden Wehren geplant.' }
+  solar-linz-1: { posting: solar-technician-linz, status: offer, firstName: Tarik, lastName: Donaublick, phone: '', salary: '3200 EUR', start: '2027-02-15', message: 'Ich habe 60 Anlagen auf Einfamilienhäusern gebaut und möchte in den Service wechseln.' }
+  physio-salzburg-1: { posting: physiotherapist-salzburg, status: new, firstName: Annelies, lastName: Gaisbergl, phone: '+49 30 23125 413', salary: '', start: '2027-06-01', message: 'Ich möchte nach der Karenz mit 25 Stunden beginnen. Ist das möglich?' }
+  designer-munich-1: { posting: mechanical-designer-munich, status: review, firstName: Oksana, lastName: Birkenrode, phone: '+49 89 99998 415', salary: '66000 EUR', start: '2027-04-01', message: 'I design conveyor systems and would like to work on packaging without plastic.' }
+  welder-munich-1: { posting: welder-munich, status: hired, firstName: Leopold, lastName: Zwirngibler, phone: '+49 89 99998 416', salary: '26 EUR', start: '2027-02-01', message: 'WIG-Schein ist bis 2028 gültig.' }
+  dispatcher-hamburg-1: { posting: train-dispatcher-hamburg, status: rejected, firstName: Malte, lastName: Priwallsen, phone: '+49 40 66969 417', salary: '52000 EUR', start: '2027-03-01', message: 'Ich disponiere derzeit Lkw im Nahverkehr und interessiere mich für die Schiene.' }
+  data-remote-1: { posting: data-engineer-remote-germany, status: interview, firstName: Nerea, lastName: Wolkenstett, phone: '', salary: '88000 EUR', start: '2027-07-01', message: 'I built the event pipeline of a bike sharing service. A link to a talk about it is in my profile.' }
+  ux-berlin-1: { posting: ux-designer-berlin, status: pool, firstName: Ruben, lastName: Spreewinkel, phone: '+49 30 23125 418', salary: '60000 EUR', start: '2027-10-01', message: 'Ab Oktober habe ich wieder Zeit für eine feste Stelle.' }
+  firmware-zurich-1: { posting: firmware-engineer-zurich, status: new, firstName: Seraina, lastName: Tobelhorn, phone: '', salary: 'CHF 128000', start: '2027-05-01', message: 'I have written Rust for microcontrollers since 2022.' }
+  chef-lucerne-1: { posting: chef-lucerne, status: interview, firstName: Dario, lastName: Seerosli, phone: '', salary: 'CHF 70000', start: '2027-03-15', message: 'Gemüse steht bei mir nie am Tellerrand.' }
+  php-budapest-1: { posting: php-developer-budapest, status: review, firstName: Emőke, lastName: Harangvári, phone: '', salary: '1200000 HUF', start: '2027-04-01', message: 'Öt éve fejlesztek Symfony alapú rendszereket, és szívesen dolgoznék iskoláknak.' }
+  cnc-gyor-1: { posting: cnc-operator-gyor, status: new, firstName: Zsombor, lastName: Rábaközi-Tölgy, phone: '', salary: '', start: '2027-02-15', message: 'Két műszakban dolgozom jelenleg is, öttengelyes géppel.' }
+  robotics-shenzhen-1: { posting: robotics-engineer-shenzhen, status: interview, firstName: Linxi, lastName: Ouyang, phone: '', salary: '40000 CNY', start: '2027-04-06', message: '我在仓储机器人的路径规划方面有六年经验。' }

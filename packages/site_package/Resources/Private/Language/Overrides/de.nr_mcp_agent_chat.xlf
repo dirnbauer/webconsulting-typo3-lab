@@ -17,7 +17,7 @@
     <unit id="activity.notPermittedHint">
       <segment state="final">
         <source>Switched off or for administrators only. Ask an administrator to allow it again.</source>
-        <target>Abgeschaltet oder nur für Administratoren. Bitten Sie die Administration, es wieder freizugeben.</target>
+        <target>Deaktiviert oder nur für die Administration. Bitten Sie die Administration, es wieder freizugeben.</target>
       </segment>
     </unit>
     <unit id="activity.waiting">
@@ -41,25 +41,25 @@
     <unit id="altText.note.analysisOff">
       <segment state="final">
         <source>Image analysis is switched off in the settings. The proposal is based on the page, the content element and the file name only. Check that it fits the image.</source>
-        <target>Die Bildanalyse ist in den Einstellungen abgeschaltet. Der Vorschlag beruht nur auf Seite, Inhaltselement und Dateiname. Prüfen Sie, ob er zum Bild passt.</target>
+        <target>Die Bildanalyse ist in den Einstellungen deaktiviert. Der Vorschlag beruht nur auf Seite, Content-Element und Dateiname. Prüfen Sie, ob er zum Bild passt.</target>
       </segment>
     </unit>
     <unit id="altText.note.excludedFolder">
       <segment state="final">
         <source>Images from the folder %1$s are not sent to the AI. The proposal is based on the page, the content element and the file name only. Check that it fits the image.</source>
-        <target>Bilder aus dem Ordner %1$s werden nicht an die KI übertragen. Der Vorschlag beruht nur auf Seite, Inhaltselement und Dateiname. Prüfen Sie, ob er zum Bild passt.</target>
+        <target>Bilder aus dem Ordner %1$s werden nicht an die KI übertragen. Der Vorschlag beruht nur auf Seite, Content-Element und Dateiname. Prüfen Sie, ob er zum Bild passt.</target>
       </segment>
     </unit>
     <unit id="altText.note.noVision">
       <segment state="final">
         <source>The image itself is not analysed: the AI provider of this chat cannot see images. The proposal is based on the page, the content element and the file name only. Check that it fits the image.</source>
-        <target>Das Bild selbst wird nicht ausgewertet: Der KI-Anbieter dieses Chats kann keine Bilder auswerten. Der Vorschlag beruht nur auf Seite, Inhaltselement und Dateiname. Prüfen Sie, ob er zum Bild passt.</target>
+        <target>Das Bild selbst wird nicht ausgewertet: Der KI-Anbieter dieses Chats unterstützt keine Bildanalyse. Der Vorschlag beruht nur auf Seite, Content-Element und Dateiname. Prüfen Sie, ob er zum Bild passt.</target>
       </segment>
     </unit>
     <unit id="altText.note.unreadable">
       <segment state="final">
         <source>The image could not be analysed. The proposal is based on the page, the content element and the file name only. Check that it fits the image.</source>
-        <target>Das Bild konnte nicht analysiert werden. Der Vorschlag beruht nur auf Seite, Inhaltselement und Dateiname. Prüfen Sie, ob er zum Bild passt.</target>
+        <target>Das Bild konnte nicht analysiert werden. Der Vorschlag beruht nur auf Seite, Content-Element und Dateiname. Prüfen Sie, ob er zum Bild passt.</target>
       </segment>
     </unit>
     <unit id="altText.otherImage">
@@ -107,7 +107,7 @@
     <unit id="chat.empty.body">
       <segment state="final">
         <source>The assistant can look things up in this installation and act on them — find pages and content, explain how something is configured, and prepare changes for you to review.</source>
-        <target>Der Assistent kann in dieser Installation nachsehen und darin arbeiten: Seiten und Inhalte finden, erklären, wie etwas konfiguriert ist, und Änderungen vorbereiten, die Sie prüfen können.</target>
+        <target>Der Assistent kann diese Installation durchsuchen und darin arbeiten. Er findet Seiten und Inhalte, erklärt Konfigurationen und bereitet Änderungen vor, die Sie anschließend prüfen.</target>
       </segment>
     </unit>
     <unit id="chat.empty.hintTabs">
@@ -185,7 +185,7 @@
     <unit id="error.altTextHitDone">
       <segment state="final">
         <source>This image is no longer in your list: it may have an alt text or a decorative mark by now, or you may no longer change it. The list is updated.</source>
-        <target>Dieses Bild steht nicht mehr in Ihrer Liste: Es hat inzwischen vielleicht einen Alt-Text oder eine Markierung als dekorativ, oder Sie dürfen es nicht mehr ändern. Die Liste wird aktualisiert.</target>
+        <target>Dieses Bild steht nicht mehr in Ihrer Liste. Es hat inzwischen möglicherweise einen Alt-Text, wurde als dekorativ markiert oder Sie dürfen es nicht mehr ändern. Die Liste wird aktualisiert.</target>
       </segment>
     </unit>
     <unit id="error.altTextLiveOnly">
@@ -245,7 +245,7 @@
     <unit id="error.handBack.inputSiteConfig">
       <segment state="final">
         <source>The AI configuration the site of this page uses has changed, or can no longer be used, since this question was asked, so the answer was not taken. Write a new message to continue: the chat then works with the site's current configuration, or says why it cannot.</source>
-        <target>Die KI-Konfiguration, die die Site dieser Seite verwendet, hat sich seit dieser Rückfrage geändert oder ist nicht mehr nutzbar, deshalb wurde die Antwort nicht übernommen. Schreiben Sie eine neue Nachricht, um fortzufahren: Der Chat arbeitet dann mit der aktuellen Konfiguration der Site oder sagt, warum das nicht geht.</target>
+        <target>Die KI-Konfiguration dieser Site hat sich seit der Rückfrage geändert oder ist nicht mehr nutzbar. Die Antwort wurde daher nicht übernommen. Schreiben Sie eine neue Nachricht, um fortzufahren. Der Chat arbeitet dann mit der aktuellen Konfiguration der Site oder nennt den Grund, falls das nicht geht.</target>
       </segment>
     </unit>
     <unit id="error.handBack.secondApprover">
@@ -257,7 +257,7 @@
     <unit id="error.handBack.siteConfig">
       <segment state="final">
         <source>The AI configuration the site of this page uses has changed, or can no longer be used, since this proposal was made, so the decision was not carried out. The proposal stays open. Write a new message to continue: the chat then works with the site's current configuration, or says why it cannot.</source>
-        <target>Die KI-Konfiguration, die die Site dieser Seite verwendet, hat sich seit diesem Vorschlag geändert oder ist nicht mehr nutzbar, deshalb wurde die Entscheidung nicht ausgeführt. Der Vorschlag bleibt offen. Schreiben Sie eine neue Nachricht, um fortzufahren: Der Chat arbeitet dann mit der aktuellen Konfiguration der Site oder sagt, warum das nicht geht.</target>
+        <target>Die KI-Konfiguration dieser Site hat sich seit dem Vorschlag geändert oder ist nicht mehr nutzbar. Die Entscheidung wurde daher nicht ausgeführt; der Vorschlag bleibt offen. Schreiben Sie eine neue Nachricht, um fortzufahren. Der Chat arbeitet dann mit der aktuellen Konfiguration der Site oder nennt den Grund, falls das nicht geht.</target>
       </segment>
     </unit>
     <unit id="error.languageNotAccessible">
@@ -287,7 +287,7 @@
     <unit id="error.siteConfig.unusable">
       <segment state="final">
         <source>This page belongs to the site "%1$s", which uses its own AI configuration. That configuration cannot be used: it does not exist, is switched off, or is restricted to backend groups you are not in. For this site the chat does not switch to another configuration. An administrator can correct the configuration, or change the site setting "LLM configuration" (nrllm.configuration).</source>
-        <target>Diese Seite gehört zur Site „%1$s“, die eine eigene KI-Konfiguration verwendet. Diese Konfiguration ist nicht nutzbar: Es gibt sie nicht, sie ist ausgeschaltet oder auf Backend-Gruppen beschränkt, denen Sie nicht angehören. Für diese Site weicht der Chat nicht auf eine andere Konfiguration aus. Die Administration kann die Konfiguration korrigieren oder die Site-Einstellung „LLM-Konfiguration“ (nrllm.configuration) ändern.</target>
+        <target>Diese Seite gehört zur Site „%1$s“, die eine eigene KI-Konfiguration verwendet. Diese Konfiguration ist nicht nutzbar: Es gibt sie nicht, sie ist deaktiviert oder auf Backend-Gruppen beschränkt, denen Sie nicht angehören. Für diese Site weicht der Chat nicht auf eine andere Konfiguration aus. Die Administration kann die Konfiguration korrigieren oder die Site-Einstellung „LLM-Konfiguration“ (nrllm.configuration) ändern.</target>
       </segment>
     </unit>
     <unit id="export.roleUser">
@@ -317,7 +317,7 @@
     <unit id="instructions.help">
       <segment state="final">
         <source>They are added to the instructions configured for the chat, which stay in force and win where the two contradict each other. They apply from the next message on. The assistant's identity, its tools and permissions, and the rules about languages stay the same. Leave the field empty to remove them.</source>
-        <target>Diese Anweisungen ergänzen die für den Chat konfigurierten Anweisungen. Die konfigurierten bleiben gültig und haben Vorrang, wo sich beide widersprechen. Ihre Anweisungen gelten ab der nächsten Nachricht. Identität des Assistenten, seine Werkzeuge und Berechtigungen sowie die Regeln zu Sprachen bleiben gleich. Leeren Sie das Feld, um sie zu entfernen.</target>
+        <target>Diese Anweisungen ergänzen die für den Chat konfigurierten Anweisungen. Die konfigurierten bleiben gültig und haben Vorrang, wo sich beide widersprechen. Ihre Anweisungen gelten ab der nächsten Nachricht. Identität des Assistenten, seine Tools und Berechtigungen sowie die Regeln zu Sprachen bleiben gleich. Leeren Sie das Feld, um sie zu entfernen.</target>
       </segment>
     </unit>
     <unit id="status.awaitingApproval">

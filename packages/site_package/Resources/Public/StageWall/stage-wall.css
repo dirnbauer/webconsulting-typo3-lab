@@ -3,7 +3,7 @@
  * backend layout pagets__StageWall). Loaded by that template only, in the
  * head, so every language of the start page has it before the first paint.
  *
- *   Stage  The hero text stands centred above one large object: the product
+ *   Stage  The hero text stands centred above the product
  *          film in a bezel on a softly lit floor. Its caption and the hero
  *          photo sit in a side rail. The film tilts back a little and
  *          flattens as it scrolls into place (CSS scroll timeline only).
@@ -55,9 +55,7 @@
     --sw-r: calc(var(--radius, 0.625rem) * 1.4 + 0.25rem);
     --sw-row: clamp(0.75rem, 0.35rem + 1vw, 1.25rem);
     --sw-lead: clamp(4rem, 3rem + 4vw, 7rem);
-    --sw-display: clamp(2.5rem, 1.15rem + 4.4vw, 5rem);
     --sw-h2: clamp(1.5rem, 1.2rem + 0.75vw, 1.875rem);
-    --sw-ink-soft: color-mix(in oklch, var(--foreground) 72%, var(--muted-foreground));
     --sw-wall: color-mix(in oklch, var(--muted) 72%, var(--background));
     --sw-tile: var(--card);
     --sw-line: var(--border);
@@ -90,15 +88,13 @@
         --sw-wall: var(--background);
         --sw-lift: 0 0 0 1px color-mix(in oklch, var(--foreground) 3%, transparent), 0 28px 56px -36px color-mix(in oklch, black 70%, transparent);
         --sw-edge-light: inset 0 1px 0 color-mix(in oklch, var(--foreground) 7%, transparent);
-        --sw-ink-soft: color-mix(in oklch, var(--foreground) 78%, var(--muted-foreground));
     }
 
     /* ---------------------------------------------------------------- */
     /*  1. Backdrops: stage light (::after) and the wall ground (::before) */
     /* ---------------------------------------------------------------- */
     /* Absolutely positioned on grid lines, so they take no grid cell.
-       Stage: a fine dot floor that fades out behind the headline and at the
-       foot of the stage, and one glow of the preset's primary behind the
+       The preset’s primary colour adds a soft glow behind the
        film (alpha from chroma, so the neutral b0 preset gets none). In dark
        mode a soft light falls from above (and follows a fine pointer, see
        stage-wall.js); in light mode the page is already the light. */
@@ -111,8 +107,7 @@
         z-index: -1;
         pointer-events: none;
         background:
-            radial-gradient(42% 30% at 50% 72%, oklch(from var(--primary) l c h / clamp(0, c * 0.9, 0.14)), transparent 70%),
-            radial-gradient(circle at 1px 1px, color-mix(in oklch, var(--foreground) 13%, transparent) 1px, transparent 1.6px) 0 0 / 22px 22px;
+            radial-gradient(42% 30% at 50% 72%, oklch(from var(--primary) l c h / clamp(0, c * 0.9, 0.14)), transparent 70%);
         -webkit-mask-image:
             radial-gradient(ellipse 62% 48% at 50% 26%, transparent 55%, #000 100%),
             linear-gradient(to bottom, #000 70%, transparent);
@@ -126,8 +121,7 @@
     :root.dark &::after {
         background:
             radial-gradient(ellipse 55% 60% at var(--sw-mx, 50%) var(--sw-my, 0%), color-mix(in oklch, var(--foreground) 7%, transparent), transparent 72%),
-            radial-gradient(42% 30% at 50% 72%, oklch(from var(--primary) l c h / clamp(0, c * 0.9, 0.14)), transparent 70%),
-            radial-gradient(circle at 1px 1px, color-mix(in oklch, var(--foreground) 16%, transparent) 1px, transparent 1.6px) 0 0 / 22px 22px;
+            radial-gradient(42% 30% at 50% 72%, oklch(from var(--primary) l c h / clamp(0, c * 0.9, 0.14)), transparent 70%);
         -webkit-mask-image: linear-gradient(to bottom, #000 70%, transparent);
         mask-image: linear-gradient(to bottom, #000 70%, transparent);
     }
@@ -186,61 +180,6 @@
 
     &[data-sw-stage="hero"] > [data-sw="hero"] .hero__media { grid-row: 2; }
 
-    & [data-sw="hero"] .hero__content {
-        justify-self: center;
-        /* A set width, not shrink-to-fit: when the web font arrives the
-           lines reflow inside the box instead of moving the box (CLS). */
-        width: min(100%, 60rem);
-        padding-block: clamp(2.75rem, 1.5rem + 5vh, 5.5rem) clamp(2.25rem, 1rem + 4vh, 3.75rem);
-        text-align: center;
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-    }
-
-    & [data-sw="hero"] .hero__headline {
-        margin-block: clamp(1rem, 0.6rem + 1vw, 1.5rem) clamp(1rem, 0.7rem + 0.8vw, 1.5rem);
-        font-size: var(--sw-display);
-        font-weight: 700;
-        line-height: 1.02;
-        letter-spacing: -0.042em;
-        text-wrap: balance;
-        max-width: 18ch;
-    }
-
-    /* The headline is lit from above: full ink at the top, a softer ink at
-       the bottom (still far above 4.5:1). Solid ink where clip-text is
-       missing. */
-    @supports ((-webkit-background-clip: text) or (background-clip: text)) {
-        & [data-sw="hero"] .hero__headline {
-            background-image: linear-gradient(180deg, var(--foreground) 30%, var(--sw-ink-soft) 100%);
-            -webkit-background-clip: text;
-            background-clip: text;
-            color: transparent;
-            /* Descenders of the last line stay inside the painted box. */
-            padding-block-end: 0.06em;
-        }
-    }
-
-    & [data-sw="hero"] .hero__subheadline {
-        max-width: 40rem;
-        margin-inline: auto;
-        margin-block-end: clamp(1.5rem, 1rem + 1.2vw, 2.25rem);
-        font-size: clamp(1.0625rem, 0.95rem + 0.4vw, 1.25rem);
-        line-height: 1.55;
-        text-wrap: pretty;
-    }
-
-    & [data-sw="hero"] .hero__actions {
-        justify-content: center;
-        gap: 0.75rem;
-    }
-
-    & [data-sw="hero"] .hero__actions > [data-slot="button"] {
-        min-height: 2.75rem;
-        padding-inline: 1.375rem;
-    }
-
     /* The film: the object on the stage. */
     & [data-sw="film"] .feature-video__player {
         position: relative;
@@ -259,6 +198,8 @@
     }
 
     :root.dark & [data-sw="film"] .feature-video__player {
+        background: var(--film-mat, var(--card));
+        border-color: var(--film-rim, var(--sw-line));
         box-shadow:
             var(--sw-edge-light),
             0 0 0 1px color-mix(in oklch, var(--foreground) 4%, transparent),
@@ -282,7 +223,6 @@
     & [data-sw="film"] .feature-video__native {
         border-radius: var(--sw-r);
         border-color: color-mix(in oklch, var(--border) 60%, transparent);
-        background: var(--muted);
     }
 
     & [data-sw="film"] .feature-video__intro {
@@ -404,9 +344,8 @@
 
     /* Card stacks inside a tile become ruled cells: a hairline above each,
        no second frame. */
-    & [data-sw="tile"] :is(.feature-cards__grid, .use-case-grid__grid) > [data-slot="card"],
-    & [data-sw="tile"] .feature-checklist__body > [data-slot="card"],
-    & [data-sw="tile"] .category-cards__card {
+    & [data-sw="tile"] :is(.feature-cards__grid, .use-case-grid__grid, .category-cards__grid) > [data-slot="card"],
+    & [data-sw="tile"] .feature-checklist__body > [data-slot="card"] {
         padding: 1rem 0 0;
         border: 0;
         border-block-start: 1px solid var(--sw-line);
@@ -417,9 +356,12 @@
         gap: 0.5rem;
     }
 
-    /* The flattened cells no longer draw the card's focus ring; the link
-       itself shows it. */
-    & [data-sw="tile"] :is(.use-case-grid__link, .category-cards__link):focus-visible {
+    /* The stretched Explore link rings the whole cell in the grid gap. */
+    & [data-sw="tile"] .category-cards__card:has(.category-cards__link:focus-visible) {
+        outline-offset: 0.5rem;
+    }
+
+    & [data-sw="tile"] .use-case-grid__link:focus-visible {
         outline: 2px solid var(--ring);
         outline-offset: 3px;
         border-radius: calc(var(--radius, 0.625rem) * 0.5);
@@ -657,20 +599,6 @@
     /*  5. Phone                                                          */
     /* ---------------------------------------------------------------- */
     @media (max-width: 47.99rem) {
-        & [data-sw="hero"] .hero__actions {
-            width: 100%;
-            flex-direction: column;
-            align-items: stretch;
-        }
-
-        & [data-sw="hero"] .hero__actions > [data-slot="button"] {
-            width: 100%;
-        }
-
-        & [data-sw="hero"] .hero__headline {
-            max-width: none;
-        }
-
         & [data-sw="film"] .feature-video__player::after {
             inset-block-end: -1.5rem;
             height: 2rem;
@@ -779,7 +707,9 @@
     @media (min-width: 75rem) {
         grid-template-rows: [stage-start] auto auto auto [stage-end];
 
-        & [data-sw="hero"] .hero__content { padding-block-end: clamp(2.5rem, 1rem + 4vh, 4rem); }
+        /* Keep the intro on the same number of lines as Inter replaces the
+           fallback font so the film below stays in place. */
+        --lab-hero-lead-width: 36em;
 
         /* Film left (8 columns), rail right (4): caption on top, photo below. */
         & > [data-sw="film"] .feature-video__player {
@@ -1182,4 +1112,43 @@
 @keyframes sw-stage {
     from { transform: perspective(1600px) rotateX(13deg) scale(0.955); }
     to { transform: none; }
+}
+
+/* Without a hero photo the film and its caption can share the same
+   compact row as on a guide page, independently of the wider wall. */
+:root:not([data-lab-home]) .desiderio-stage-wall:not(:has([data-sw="hero"] .hero__media img)) {
+    & [data-sw="hero"] .hero__media { display: none; }
+    & > [data-sw-anchor="film"] { grid-row: 2; }
+    & > [data-sw="film"] > .desiderio-container {
+        grid-column: full-start / full-end;
+        grid-row: 2 / stage-end;
+        display: grid;
+        max-width: 45rem;
+        align-items: center;
+        gap: var(--d-spacing-6);
+        animation: none;
+
+        @media (min-width: 56rem) {
+            max-width: 72rem;
+            &:has(.feature-video__intro) {
+                grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr);
+            }
+        }
+    }
+
+    & > [data-sw="film"] .feature-video__player {
+        grid-area: auto;
+        order: -1;
+        align-self: center;
+        min-width: 0;
+        animation: none;
+        box-shadow: var(--sw-edge-light), var(--sw-lift);
+    }
+    & > [data-sw="film"] .feature-video__player::after { content: none; }
+    & > [data-sw="film"] .feature-video__intro {
+        grid-area: auto;
+        padding: 0;
+        margin: 0;
+        align-self: center;
+    }
 }

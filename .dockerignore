@@ -6,7 +6,7 @@
 auth.json
 **/auth.json
 # The CI-only script that drops Powermail from GitHub's throw-away checkout
-# must never run in the image build: the image carries Powermail and its patches.
+# must never run in the image build: the image carries the full Powermail stack.
 Build/Scripts/ci-drop-private-packages.php
 .composer
 .abilities-demo-token
@@ -37,11 +37,13 @@ npm-debug.log*
 
 # Local checkouts of separately versioned extensions. Production installs the
 # locked Git revisions through Composer instead of copying these worktrees; only
-# the repository-owned path packages are needed by the image.
+# the site package is a path repository that the image needs.
 packages/*
 !packages/site_package
+!packages/webcon_jobapplications
+!packages/webcon_open_data
+!packages/webcon_secure_downloads
 !packages/t3ops-monitoring
-!packages/t3ops-linkchecker
 
 # Local development-link state (Build/Scripts/lab-link.sh)
 .lab-links

@@ -1,0 +1,99 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers"
+      xmlns:sp="http://typo3.org/ns/Webconsulting/SitePackage/ViewHelpers"
+      xmlns:list="http://typo3.org/ns/Webconsulting/SitePackage/Components/ComponentCollection"
+      xmlns:cb="http://typo3.org/ns/TYPO3/CMS/ContentBlocks/ViewHelpers"
+      xmlns:d="http://typo3.org/ns/Webconsulting/Desiderio/Components/ComponentCollection"
+      data-namespace-typo3-fluid="true">
+<f:asset.css identifier="research" href="{cb:assetPath()}/frontend.css"/>
+<f:asset.script identifier="research" src="{cb:assetPath()}/frontend.js" type="module"/>
+<f:variable name="s" value="{sp:research()}"/>
+<d:layout.section spacing="sm">
+<d:layout.container>
+<div class="research">
+    <f:if condition="{s.detail}">
+        <f:then>
+            <f:page.title>{s.detail.title} · {f:translate(key: 'site_package.research:title')}</f:page.title>
+            <article class="research-detail">
+                <a class="research-back" href="{s.back}"><d:atom.icon name="arrow-left" size="sm"/> {f:translate(key: 'site_package.research:back')}</a>
+                <div class="research-intro">
+                    <div>
+                        <div class="research-labels">
+                            <d:atom.badge variant="secondary">{f:translate(key: 'site_package.research:{s.detail.kind}')}</d:atom.badge>
+                            <a href="?r[topic][]={s.detail.topic}#treffer"><list:molecule.researchTopic item="{s.detail}"/></a>
+                        </div>
+                        <h1 lang="{s.detail.title_language}">{s.detail.title}</h1>
+                        <p class="research-lead"><span lang="{s.detail.text_language}">{s.detail.summary}</span></p>
+                    </div>
+                    <f:if condition="{s.detail.scene}">
+                        <img src="{f:uri.resource(path: 'ContentBlocks/site-package/research/scenes/{s.detail.scene}.svg', extensionName: 'SitePackage')}" alt="" width="640" height="480"/>
+                    </f:if>
+                </div>
+                <dl class="research-facts">
+                    <div><dt><d:atom.icon name="calendar" size="sm"/>{f:translate(key: 'site_package.research:date.{s.detail.kind}')}</dt>
+                    <dd><time datetime="{s.detail.publication_date}">{s.detail.date}</time></dd></div>
+                    <f:if condition="{s.detail.organization}"><div><dt><d:atom.icon name="building" size="sm"/>{f:translate(key: 'site_package.research:institution')}</dt><dd><span lang="{s.detail.organizationLanguage}">{s.detail.organization}</span></dd></div></f:if>
+                    <div><dt><d:atom.icon name="book-open" size="sm"/>{f:translate(key: 'site_package.research:source')}</dt><dd><f:if condition="{s.detail.demo}"><f:then>{f:translate(key: 'site_package.research:demo')}</f:then><f:else>{f:translate(key: 'site_package.research:editors')}</f:else></f:if></dd></div>
+                    <f:if condition="{s.detail.priority}"><div><dt><d:atom.icon name="star" size="sm"/>{f:translate(key: 'site_package.research:selection')}</dt><dd>{f:translate(key: 'site_package.research:editorsPick')}</dd></div></f:if>
+                </dl>
+                <div class="research-sections">
+                    <div class="research-story">
+                        <f:if condition="{s.detail.question}">
+                            <section><h2>{f:translate(key: 'site_package.research:question')}</h2><p><span lang="{s.detail.text_language}">{s.detail.question}</span></p></section>
+                        </f:if>
+                        <f:if condition="{s.detail.details}">
+                            <section><h2>{f:translate(key: 'site_package.research:method')}</h2><p class="research-body"><span lang="{s.detail.text_language}">{s.detail.details}</span></p></section>
+                        </f:if>
+                        <f:if condition="{s.detail.impact}">
+                            <section><h2>{f:translate(key: 'site_package.research:impact')}</h2><p><span lang="{s.detail.text_language}">{s.detail.impact}</span></p></section>
+                        </f:if>
+                    </div>
+                    <f:if condition="{s.detail.chart}">
+                        <list:molecule.comparison id="werte-{s.detail.uid}" data="{s.detail.chart}" tableLabel="{f:translate(key: 'site_package.research:table')}" rowLabel="{f:translate(key: 'site_package.research:comparison')}">
+                            <f:fragment name="heading">
+                                <h2><f:if condition="{s.detail.demo}"><f:then>{f:translate(key: 'site_package.research:sample')}</f:then><f:else>{f:translate(key: 'site_package.research:measurements')}</f:else></f:if></h2>
+                            </f:fragment>
+                        </list:molecule.comparison>
+                    </f:if>
+                </div>
+            </article>
+            <section class="research-more">
+                <h2>{f:translate(key: 'site_package.research:more', arguments: {topic: s.detail.subject})}</h2>
+                <f:if condition="{s.more}">
+                    <d:layout.recordGrid layout="cards" class="research-cards">
+                        <f:for each="{s.more}" as="item"><li><list:molecule.researchCard item="{item}"/></li></f:for>
+                    </d:layout.recordGrid>
+                </f:if>
+                <a href="?r[topic][]={s.detail.topic}#treffer">{f:translate(key: 'site_package.research:all', arguments: {topic: s.detail.subject})}</a>
+            </section>
+        </f:then>
+        <f:else>
+            <header>
+                <div>
+                    <p class="research-kicker">{f:translate(key: 'site_package.research:title')}</p>
+                    <h1>{data.header}</h1>
+                    <p>{data.subheadline}</p>
+                </div>
+                <svg viewBox="0 0 320 226" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6">
+                    <circle cx="181" cy="106" r="87" stroke-dasharray="2 5"/>
+                    <circle cx="181" cy="106" r="66" fill="currentColor" fill-opacity=".09"/>
+                    <path d="M181 8v154M86 106h192" stroke-dasharray="5 6"/>
+                    <circle cx="181" cy="106" r="7" fill="currentColor"/>
+                    <path d="M8 152Q66 83 126 143T312 124M8 163Q69 97 126 152T312 135M8 174Q69 111 126 161T312 146M8 185Q69 125 126 170T312 157M8 196Q69 139 126 179T312 168M8 207Q69 153 126 188T312 179"/>
+                    <path d="M32 100V58m0 22Q2 79 9 50q24 4 23 30Zm0-12q-2-29 26-35 5 26-26 35Z"/>
+                </svg>
+            </header>
+            <list:organism.researchSearch s="{s}"/>
+            <p class="sr-only" role="status" data-research-status=""></p>
+        </f:else>
+    </f:if>
+    <f:if condition="{s.related}">
+        <aside id="vergleich" tabindex="-1" data-related="{s.related}" data-loading="{f:translate(key: 'site_package.research:loading')}"
+               data-offline="{f:translate(key: 'site_package.research:offline')}" data-stale="{f:translate(key: 'site_package.research:stale')}" data-external="{f:translate(key: 'site_package.research:external')}" hidden="hidden">
+            <h2>{f:translate(key: 'site_package.research:others')}</h2>
+            <p role="status"></p><ul></ul>
+        </aside>
+    </f:if>
+</div>
+</d:layout.container>
+</d:layout.section>
+</html>

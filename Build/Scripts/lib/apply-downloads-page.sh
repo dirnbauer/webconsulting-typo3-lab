@@ -36,4 +36,4 @@ if grep -q 't3://' "$DEF"; then
 fi
 
 vendor/bin/typo3 sitepackage:apply-downloads-page "$DEF" "$ROOT"
-vendor/bin/typo3 cache:flush >/dev/null 2>&1 || true
+vendor/bin/typo3 cache:flush --group pages

@@ -44,10 +44,7 @@ export default Object.fromEntries([hubFilm({
     palette: ['#2c5a52', '#7c5cff', '#c7863f'],
     music: 'calm',
     description: '<p>The Mac app for TYPO3 editors: pages and elements, TYPO3\'s element wizard, every field, translation, media, news and review before publishing. The app\'s screens show version 2.4.0 with its German interface. Narrated, with selectable captions.</p>',
-    alt: 'Overview film, {duration} seconds: Typewright, a Mac app for TYPO3 editors. The screens show the app\'s version 2.4.0 '
-        + 'with its German interface and the lab\'s demo content: the page tree with elements as cards, TYPO3\'s element wizard, '
-        + 'a form with a heading being typed, a translation, the media library, a news article with its images and video, and the '
-        + 'review of waiting changes, then TYPO3\'s workspace module. Narrated, with selectable captions.',
+    alt: 'Typewright on Mac shows how to edit, translate and review a TYPO3 news article before publishing.',
     opening: {
         // The lab's English product page: "Typewright: a calm Mac workspace for TYPO3 content", "Write now. Publish
         // when you are ready." 59 px; the line under it 31 px (typewright-page.png 0.02,0.71,0.5,0.03) × 0.971 = 30.1 px.

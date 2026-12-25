@@ -1,0 +1,159 @@
+{
+  "version": 1,
+  "site": "mixed-db-only",
+  "language": 2,
+  "languageCode": "zh",
+  "_note": "Editorial corrections for existing lab records. Apply the English changes before reseeding Poppy and Typewright. Each record requires its previous values.",
+  "records": [
+    {
+      "table": "pages",
+      "uid": 1786,
+      "expect": {
+        "description": ""
+      },
+      "set": {
+        "description": "TYPO3 v14 Powermail 实验室：在线测试六个经典表单与五个由 Jev 驱动的智能表单，体验实时条件规则、校验与本地邮件日志。"
+      }
+    },
+    {
+      "table": "pages",
+      "uid": 1787,
+      "expect": {
+        "description": ""
+      },
+      "set": {
+        "description": "Powermail 01 联系表单演示（TYPO3 v14）：Desiderio 表单样式、无障碍校验、隐私同意选项与安全的本地邮件日志记录。"
+      }
+    },
+    {
+      "table": "pages",
+      "uid": 1789,
+      "expect": {
+        "description": ""
+      },
+      "set": {
+        "description": "Powermail 02 新闻通讯订阅演示（TYPO3 v14）：采用 Desiderio 布局、邮箱校验与安全的本地测试提交，不向外发送邮件。"
+      }
+    },
+    {
+      "table": "pages",
+      "uid": 1791,
+      "expect": {
+        "description": ""
+      },
+      "set": {
+        "description": "Powermail 03 回电请求表单（TYPO3 v14）：支持预约回电时段、无障碍错误提示与 Desiderio 组件样式的在线演示。"
+      }
+    },
+    {
+      "table": "pages",
+      "uid": 1793,
+      "expect": {
+        "description": ""
+      },
+      "set": {
+        "description": "Powermail 04 预约请求表单（TYPO3 v14）：包含日期与时间选择、清晰校验反馈与 Desiderio 模板的实战示例。"
+      }
+    },
+    {
+      "table": "pages",
+      "uid": 1795,
+      "expect": {
+        "description": ""
+      },
+      "set": {
+        "description": "Powermail 05 支持请求表单（TYPO3 v14）：带分类、优先级与 Desiderio 无障碍校验模板的客户支持表单演示。"
+      }
+    },
+    {
+      "table": "pages",
+      "uid": 1797,
+      "expect": {
+        "description": ""
+      },
+      "set": {
+        "description": "Powermail 06 多步骤项目咨询表单（TYPO3 v14）：使用 Desiderio 组件分步收集项目范围、时间计划与预算信息。"
+      }
+    },
+    {
+      "table": "pages",
+      "uid": 10814,
+      "expect": {
+        "description": ""
+      },
+      "set": {
+        "description": "Powermail 07 智能联系路由（Jev + TYPO3 v14）：自动按留言语义分配至五个部门，低于置信阈值时转交默认收件人。"
+      }
+    },
+    {
+      "table": "pages",
+      "uid": 10815,
+      "expect": {
+        "description": ""
+      },
+      "set": {
+        "description": "Powermail 08 支持请求分诊（Jev + TYPO3 v14）：根据问题描述自动判断是否故障及严重程度，按需显示复现与升级字段。"
+      }
+    },
+    {
+      "table": "pages",
+      "uid": 10816,
+      "expect": {
+        "description": ""
+      },
+      "set": {
+        "description": "Powermail 09 垃圾信息与质量关卡（Jev + TYPO3 v14）：发送前评估留言内容质量，过滤无效噪声同时避免误拦真实咨询。"
+      }
+    },
+    {
+      "table": "pages",
+      "uid": 10817,
+      "expect": {
+        "description": ""
+      },
+      "set": {
+        "description": "Powermail 10 分支式项目咨询（Jev + TYPO3 v14）：依据项目描述自动决定是否追问招标流程与保密协议（NDA）信息。"
+      }
+    },
+    {
+      "table": "pages",
+      "uid": 10818,
+      "expect": {
+        "description": ""
+      },
+      "set": {
+        "description": "Powermail 11 求职申请智能路由（Jev + TYPO3 v14）：从自述文本识别岗位、资历与远程意向，低于阈值时由人工审核。"
+      }
+    },
+    {
+      "table": "pages",
+      "uid": 1780,
+      "expect": {
+        "description": "某一分类下的全部 Desiderio 示例成功案例。"
+      },
+      "set": {
+        "description": "按分类浏览 Desiderio 示例成功案例：涵盖开发机构项目、多站点架构以及无障碍 TYPO3 v14 落地实践。"
+      }
+    },
+    {
+      "table": "pages",
+      "uid": 1781,
+      "expect": {
+        "description": "带有某一标签的全部 Desiderio 示例成功案例。"
+      },
+      "set": {
+        "description": "按标签浏览 Desiderio 示例成功案例：快速查找主题预设、Fluid 组件、工作区发布与 TYPO3 v14 演示站点。"
+      }
+    },
+    {
+      "table": "pages",
+      "uid": 1747,
+      "expect": {
+        "description": "Desiderio 富文本的视觉回归测试。100 个固定块以各种顺序组合 p、h2–h6、ul、ol 和 blockquote，包含短文本、长文本、链接、粗体和斜体。"
+      },
+      "set": {
+        "description": "Desiderio 富文本视觉回归测试：100 个固定测试块按各种顺序组合段落、h2–h6 标题、列表、引用、链接与加粗斜体。"
+      }
+    }
+  ]
+}

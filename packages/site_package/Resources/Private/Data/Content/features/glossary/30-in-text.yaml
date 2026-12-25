@@ -1,0 +1,73 @@
+key: glossarytext
+parent: glossary
+slug: /desiderio/extensions/glossary/in-text
+uid: 10931
+title: &name
+  en: 'From the editor to the visitor'
+  de: 'Von der Redaktion ins Frontend'
+  zh: '从编辑到访客'
+  hu: 'A szerkesztőtől a látogatóig'
+nav_title:
+  en: 'Terms in running text'
+  de: 'Begriffe im Fließtext'
+  zh: '正文中的术语'
+  hu: 'Fogalmak a folyó szövegben'
+description: &intro
+  en: 'What happens to a text between saving and reading. Underlined terms open a short explanation.'
+  de: 'Was mit einem Text zwischen Speichern und Lesen geschieht. Unterstrichene Begriffe öffnen eine kurze Erklärung.'
+  zh: '一段文字从保存到阅读之间经历了什么。点击带下划线的术语可查看简短解释。'
+  hu: 'Mi történik egy szöveggel a mentés és az olvasás között. Az aláhúzott fogalmak rövid magyarázatot nyitnak meg.'
+blocks:
+  - id: intro
+    type: hero
+    header: *name
+    text: *intro
+  - id: editing
+    type: text
+    header:
+      en: 'Writing in the backend'
+      de: 'Schreiben im Backend'
+      zh: '在后台撰写'
+      hu: 'Írás a háttérfelületen'
+    html:
+      en: '<p>An editor logs in to the backend, opens a page in the page tree and adds a content element with a heading and a text. TYPO3 checks the input against the TCA. The DataHandler then writes it to the database.</p><p>If the text should not be public yet, it is saved in a workspace. Colleagues open a preview, and the change goes live only when somebody publishes it.</p>'
+      de: '<p>Die Redaktion meldet sich im Backend an, öffnet eine Seite im Seitenbaum und legt ein Content-Element mit Überschrift und Text an. TYPO3 prüft die Eingabe anhand des TCA. Danach schreibt der DataHandler sie in die Datenbank.</p><p>Soll der Text noch nicht öffentlich sein, wird er in einem Workspace gespeichert. Das Team öffnet eine Vorschau, und die Änderung geht erst live, wenn jemand sie veröffentlicht.</p>'
+      zh: '<p>编辑人员登录后台，在页面树中打开一个页面，并添加一个包含标题和正文的内容元素。TYPO3 根据 TCA 检查输入，随后由 DataHandler 写入数据库。</p><p>如果文字暂时不应公开，就把它保存在工作区中。同事可以打开预览，只有在有人发布之后，更改才会上线。</p>'
+      hu: '<p>A szerkesztő bejelentkezik, és a háttérfelületen megnyit egy oldalt. Az oldalfában kiválasztja a helyét, majd új tartalmi elemet vesz fel címsorral és szöveggel. A TYPO3 a TCA alapján ellenőrzi a bevitelt, ezután a DataHandler az adatbázisba írja.</p><p>Ha a szöveg még nem nyilvános, a szerkesztő egy munkaterületen menti el. A munkatársak előnézetben nyitják meg, és a módosítás csak akkor válik láthatóvá, amikor valaki közzéteszi.</p>'
+  - id: output
+    type: text
+    header:
+      en: 'Rendering the page'
+      de: 'Die Seite ausgeben'
+      zh: '渲染页面'
+      hu: 'Az oldal megjelenítése'
+    html:
+      en: '<p>When a visitor opens the page, TypoScript says what belongs on it and Fluid writes the HTML. The result is kept in a cache, so the next request is answered without the database.</p><p>Good templates use semantic HTML. A screen reader can then name every heading, list and button, and the focus indicator shows where the keyboard is.</p>'
+      de: '<p>Ruft jemand die Seite auf, legt TypoScript fest, was dazugehört, und Fluid schreibt das HTML. Das Ergebnis bleibt in einem Cache. Die nächste Anfrage kommt deshalb ohne Datenbank aus.</p><p>Gute Templates verwenden semantisches HTML. Ein Screenreader kann dann jede Überschrift, jede Liste und jeden Button benennen, und der Fokusindikator zeigt, wo der Tastaturfokus steht.</p>'
+      zh: '<p>访客打开页面时，TypoScript 决定页面包含哪些内容，Fluid 写出 HTML。结果保存在缓存中，下一次请求便无需查询数据库。</p><p>好的模板使用语义化 HTML。这样屏幕阅读器就能说出每个标题、列表和按钮，焦点指示则显示键盘所在的位置。</p>'
+      hu: '<p>Amikor egy látogató megnyitja az oldalt, a TypoScript mondja meg, mi tartozik rá, a Fluid pedig megírja a HTML-t. Az eredmény gyorsítótárba kerül, így a következő kérés adatbázis nélkül is megválaszolható.</p><p>A jó sablon alapja a szemantikus HTML. A képernyőolvasó így minden címsort, listát és gombot meg tud nevezni, a fókuszjelzés pedig mutatja, hol jár a billentyűzet.</p>'
+  - id: assistant
+    type: text
+    header:
+      en: 'When an AI agent helps'
+      de: 'Wenn ein KI-Agent mithilft'
+      zh: '当 AI 智能体参与时'
+      hu: 'Ha egy MI-ügynök segít'
+    html:
+      en: '<p>An AI agent can prepare a draft. It reaches TYPO3 through the Model Context Protocol, reads the existing pages and writes a new version. The large language model behind it may invent facts, so every hallucination has to be found before the text is published.</p><p>Instructions hidden in a web page are a further risk. Prompt injection is harder to exploit if the agent may write drafts but not publish them.</p>'
+      de: '<p>Ein KI-Agent kann einen Entwurf vorbereiten. Er erreicht TYPO3 über das Model Context Protocol, liest die vorhandenen Seiten und schreibt eine neue Fassung. Das große Sprachmodell dahinter kann Fakten erfinden. Jede Halluzination muss deshalb vor dem Veröffentlichen gefunden werden.</p><p>Anweisungen, die in einer Webseite versteckt sind, sind ein weiteres Risiko. Prompt Injection lässt sich schwerer ausnutzen, wenn der Agent Entwürfe schreiben, aber nicht veröffentlichen darf.</p>'
+      zh: '<p>AI 智能体可以准备草稿。它通过模型上下文协议连接 TYPO3，读取现有页面并写出新版本。其背后的大语言模型可能编造事实，因此发布之前必须找出每一处幻觉。</p><p>隐藏在网页中的指令是另一种风险。如果智能体只能写草稿而不能发布，提示词注入就更难得逞。</p>'
+      hu: '<p>Egy MI-ügynök elkészítheti a vázlatot. A TYPO3-at a Model Context Protocol segítségével éri el, elolvassa a meglévő oldalakat, és új változatot ír. A mögötte álló nagy nyelvi modell tényeket is kitalálhat, ezért minden hallucináció kiszűrendő a közzététel előtt.</p><p>További kockázat a weboldalakban elrejtett utasítás. A promptinjektálás nehezebben használható ki, ha az ügynök vázlatot írhat, de nem tehet közzé semmit.</p>'
+  - id: rules
+    type: callout
+    variant: info
+    header:
+      en: 'What is linked and what is not'
+      de: 'Was verlinkt wird und was nicht'
+      zh: '哪些会加链接，哪些不会'
+      hu: 'Mi kap hivatkozást, és mi nem'
+    html:
+      en: '<p>Only the first mention of a term on a page gets an explanation. Headings, links, buttons, code and the navigation stay as they are: the word “cache” in <code>vendor/bin/typo3 cache:flush</code> is not linked.</p>'
+      de: '<p>Nur die erste Nennung eines Begriffs auf einer Seite bekommt eine Erklärung. Überschriften, Links, Buttons, Code und die Navigation bleiben unverändert: Das Wort „cache“ in <code>vendor/bin/typo3 cache:flush</code> wird nicht verlinkt.</p>'
+      zh: '<p>每个术语在页面上只有首次出现时才附带解释。标题、链接、按钮、代码和导航保持不变：<code>vendor/bin/typo3 cache:flush</code> 中的 cache 不会加链接。</p>'
+      hu: '<p>Egy oldalon csak a fogalom első előfordulása kap magyarázatot. A címsorok, hivatkozások, gombok, kódrészletek és a navigáció változatlan marad: a <code>vendor/bin/typo3 cache:flush</code> parancsban a „cache” szó nem kap hivatkozást.</p>'

@@ -1,0 +1,9 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" data-namespace-typo3-fluid="true">
+<f:layout name="Preview"/>
+<f:section name="Header">{data.header}</f:section>
+<f:section name="Content">
+    <strong>{f:if(condition: data.tx_sitepackage_xthread, then: 'X thread', else: 'X post')}</strong>
+    <p>{data.tx_sitepackage_x_url}</p>
+    <f:if condition="!{data.tx_sitepackage_xsnapshot} || {data.tx_sitepackage_xsnapshot} == '[]'">No saved text. Check the URL and save again.</f:if>
+</f:section>
+</html>

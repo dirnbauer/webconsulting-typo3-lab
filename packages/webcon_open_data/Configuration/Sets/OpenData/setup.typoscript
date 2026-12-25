@@ -1,0 +1,8 @@
+tt_content.webconopendata_catalog = USER_INT
+tt_content.webconopendata_catalog {
+    userFunc = Webconsulting\WebconOpenData\Frontend\Elements->render
+    view = Catalog
+}
+
+tt_content.webconopendata_tokens < tt_content.webconopendata_catalog
+tt_content.webconopendata_tokens.view = Tokens

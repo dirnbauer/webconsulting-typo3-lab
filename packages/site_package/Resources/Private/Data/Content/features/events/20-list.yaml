@@ -1,0 +1,65 @@
+key: eventslist
+parent: events
+slug: /desiderio/extensions/events/list
+uid: 10922
+title:
+  en: 'AI conferences 2027'
+  de: 'KI-Konferenzen 2027'
+  zh: '2027 年人工智能会议'
+  hu: 'MI-konferenciák 2027'
+nav_title:
+  en: 'List with filters'
+  de: 'Liste mit Filtern'
+  zh: '带筛选的列表'
+  hu: 'Szűrhető lista'
+description:
+  en: 'Twenty-four sample conferences in Europe, the USA and China, filtered by region, topic, format and attendance.'
+  de: 'Vierundzwanzig Beispielkonferenzen in Europa, den USA und China, filterbar nach Region, Thema, Format und Teilnahme.'
+  zh: '欧洲、美国和中国的二十四场示例会议，可按地区、主题、形式和参加方式筛选。'
+  hu: 'Huszonnégy mintakonferencia Európában, az USA-ban és Kínában, régió, téma, forma és részvétel szerint szűrhetően.'
+blocks:
+  - id: intro
+    type: hero
+    header:
+      en: 'AI conferences 2027'
+      de: 'KI-Konferenzen 2027'
+      zh: '2027 年人工智能会议'
+      hu: 'MI-konferenciák 2027'
+    text:
+      en: 'Twenty-four conferences on artificial intelligence in Europe, the USA and China. Filter by region, topic, format and attendance. Every conference has its own page with programme, speakers, prices and travel information.'
+      de: 'Vierundzwanzig Konferenzen zu künstlicher Intelligenz in Europa, den USA und China. Filtern Sie nach Region, Thema, Format und Teilnahme. Jede Konferenz hat eine eigene Seite mit Programm, Vortragenden, Preisen und Anreise.'
+      zh: '欧洲、美国和中国的二十四场人工智能会议。您可以按地区、主题、形式和参加方式筛选。每场会议都有独立页面，介绍日程、演讲者、价格和交通。'
+      hu: 'Huszonnégy konferencia a mesterséges intelligenciáról Európában, az USA-ban és Kínában. Szűrjön régió, téma, formátum és részvétel szerint. Minden konferenciának saját oldala van programmal, előadókkal, árakkal és utazási tudnivalókkal.'
+  - id: list
+    type: plugin
+    ctype: sfeventmgt_pieventlist
+    flexform:
+      sDEF:
+        settings.displayMode: all
+        settings.orderField: startdate
+        settings.orderDirection: asc
+        settings.categoryConjunction: and
+        settings.storagePage: '@page:eventsrecords'
+        settings.recursive: '0'
+      additional:
+        settings.detailPid: '@page:eventsevent'
+        settings.listPid: '@page:eventslist'
+        settings.registrationPid: '@page:eventsregistration'
+        settings.restrictForeignRecordsToStoragePage: '1'
+      pagination:
+        settings.pagination.enablePagination: '1'
+        settings.pagination.itemsPerPage: '9'
+        settings.pagination.maxNumPages: '5'
+  - id: note
+    type: callout
+    variant: info
+    header:
+      en: 'Sample events'
+      de: 'Beispielveranstaltungen'
+      zh: '示例活动'
+      hu: 'Mintarendezvények'
+    html:
+      en: '<p>All conferences, venues, speakers and prices on these pages are invented. The cities, stations and airports are real.</p>'
+      de: '<p>Alle Konferenzen, Veranstaltungsorte, Vortragenden und Preise auf diesen Seiten sind erfunden. Die Städte, Bahnhöfe und Flughäfen gibt es wirklich.</p>'
+      zh: '<p>这些页面上的会议、场馆、演讲者和价格均为虚构。城市、车站和机场是真实的。</p>'
+      hu: '<p>Az oldalakon szereplő konferenciák, helyszínek, előadók és árak kitaláltak. A városok, pályaudvarok és repülőterek valódiak.</p>'

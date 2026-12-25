@@ -1,0 +1,11 @@
+# EXT:autotranslate 3.8, Desiderio. An empty target list keeps new records opt-in.
+# The demo command supplies language 1 only for its own records, in create-only mode.
+autotranslatePagesEnabled: true
+autotranslatePagesLanguages: ''
+autotranslatePagesTextfields: 'title,abstract,description,seo_title'
+autotranslatePagesUpdateSlug: false
+autotranslateTtContentEnabled: true
+autotranslateTtContentLanguages: ''
+autotranslateTtContentTextfields: 'header,subheadline,eyebrow,content'
+autotranslateTtContentFileReferences: 'media'
+autotranslateSysFileReferenceTextfields: 'alternative'

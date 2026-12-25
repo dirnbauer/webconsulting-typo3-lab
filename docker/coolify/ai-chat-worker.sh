@@ -1,5 +1,5 @@
 #!/bin/sh
-# Keeps one Netresearch AI Chat worker (`typo3 ai-chat:worker`, EXT:nr_mcp_agent)
+# Keeps one Lufox AI Chat worker (`typo3 ai-chat:worker`, EXT:nr_mcp_agent)
 # running: whenever it ends, a new one starts.
 #
 # The chat runs with processingStrategy=worker (packages/site_package/
@@ -34,6 +34,17 @@ set -u
 
 cd "${TYPO3_PROJECT_ROOT:-/var/www/html}" || exit 1
 
+# Drain the current turn before the controller retires a worker slot.
+child=
+drain() {
+    trap '' TERM INT
+    if [ -n "$child" ]; then
+        kill -TERM "$child" 2>/dev/null || true
+        wait "$child" || true
+    fi
+    exit 0
+}
+trap drain TERM INT
 while :; do
     started=$(date +%s)
     php -d memory_limit=2G vendor/bin/typo3 ai-chat:worker \
@@ -41,8 +52,11 @@ while :; do
         --time-limit=3600 \
         --memory-limit=256 \
         --turn-limit=600 \
-        --no-interaction
+        --no-interaction &
+    child=$!
+    wait "$child"
     status=$?
+    child=
     if [ "$status" -ne 0 ] && [ $(( $(date +%s) - started )) -lt 30 ]; then
         echo "ai-chat-worker: worker exited with status ${status} after a short run; restarting in 30 s" >&2
         sleep 30

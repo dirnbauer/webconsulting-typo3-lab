@@ -1,0 +1,34 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers"
+      xmlns:d="http://typo3.org/ns/Webconsulting/Desiderio/Components/ComponentCollection"
+      data-namespace-typo3-fluid="true">
+<form method="post" action="{f:uri.page(pageUid:nav.cartPid)}">
+    <input type="hidden" name="nook" value="{action}" />
+    <input type="hidden" name="token" value="{order.tokens.{action}}" />
+    <input type="hidden" name="order" value="{order.uid}" />
+    <f:if condition="{number}">
+        <f:then>
+            <d:atom.button type="submit" variant="outline" class="nook-download" attributes="{data-service:action}">
+                <d:atom.icon name="file-text" />
+                <span>
+                    <f:if condition="{order.digitalOnly} && {action} == 'receipt'">
+                        <f:then><f:translate key="site_package.nook:digital.receipt" /></f:then>
+                        <f:else><f:translate key="site_package.nook:document.{action}" /></f:else>
+                    </f:if>
+                    <small>{number} · PDF</small>
+                </span>
+                <d:atom.icon name="download" size="sm" />
+            </d:atom.button>
+        </f:then>
+        <f:else>
+            <d:atom.button type="submit" variant="{f:if(condition: '{action} == \'withdraw\'', then: 'destructive', else: 'default')}"
+                           size="lg" class="nook-service-action" attributes="{data-service:action}">
+                <f:if condition="{order.digitalOnly} && {action} != 'withdraw'">
+                    <f:then><f:translate key="site_package.nook:digital.{label}" /></f:then>
+                    <f:else><f:translate key="site_package.nook:service.{label}" /></f:else>
+                </f:if>
+                <f:if condition="{action} != 'withdraw'"><d:atom.icon name="arrow-right" size="sm" /></f:if>
+            </d:atom.button>
+        </f:else>
+    </f:if>
+</form>
+</html>

@@ -1,0 +1,26 @@
+key: jobsdetail
+parent: jobs
+slug: /desiderio/extensions/jobs/detail
+uid: 10936
+plain: true
+nav_hide: true
+title:
+  en: 'Job details'
+  de: 'Stellendetails'
+  zh: '职位详情'
+  hu: 'Állás részletei'
+description:
+  en: 'One sample job with tasks, profile, salary, location and contact person.'
+  de: 'Eine Beispielstelle mit Aufgaben, Profil, Gehalt, Standort und Ansprechperson.'
+  zh: '一个示例职位，包含职责、要求、薪资、地点和联系人。'
+  hu: 'Egy mintaállás feladatokkal, elvárásokkal, fizetéssel, helyszínnel és kapcsolattartóval.'
+blocks:
+  - id: job
+    type: plugin
+    ctype: jobapplications_detailview
+    pages: jobsrecords
+    flexform:
+      singleView:
+        settings.applicationsEnabled: true
+        settings.applicationFormUid: '@page:jobsapply'
+        settings.showContact: true

@@ -1,0 +1,30 @@
+<html xmlns:d="http://typo3.org/ns/Webconsulting/Desiderio/Components/ComponentCollection"
+      xmlns:s="http://typo3.org/ns/ApacheSolrForTypo3/Solr/ViewHelpers"
+      data-namespace-typo3-fluid="true">
+<f:argument name="namespace" type="string"/>
+<f:argument name="domain" type="string"/>
+<f:argument name="additionalFilters" type="array" optional="true" default="{}"/>
+
+<d:molecule.card class="tx-solr-search-form d-solr-command" attributes="{data-shadcn-pattern: 'command-palette'}">
+    <s:searchForm id="tx-solr-search-form-pi-results" additionalFilters="{additionalFilters}"
+                  suggestHeader="{f:translate(key: '{domain}:suggest')}"
+                  data-suggest-allow-empty="true" role="search">
+        <f:for each="{existingParameters}" key="name" as="value">
+            <f:if condition="{name} != '[page]'">
+                <input type="hidden" name="{namespace}{name}" value="{value}" />
+            </f:if>
+        </f:for>
+        <div class="d-solr-command__bar">
+            <span class="d-solr-command__icon" aria-hidden="true"><d:atom.icon name="search" size="sm" /></span>
+            <d:atom.input type="search" name="{namespace}[q]" value="{q}" class="tx-solr-q js-solr-q d-solr-command__input"
+                placeholder="{f:translate(key: '{domain}:placeholder')}"
+                attributes="{maxlength: 50, autocomplete: 'off', aria-label: '{f:translate(key: \'{domain}:query\')}',
+                    data-d-solr-suggest: '', data-d-solr-type-label-events: '{f:translate(key: \'desiderio.search:contentType.events\')}',
+                    data-d-solr-type-label-jobs: '{f:translate(key: \'desiderio.search:contentType.jobs\')}'}" />
+            <d:atom.button type="submit" class="tx-solr-submit d-solr-command__submit">
+                <f:translate key="desiderio.labels:solr.search.submit" />
+            </d:atom.button>
+        </div>
+    </s:searchForm>
+</d:molecule.card>
+</html>

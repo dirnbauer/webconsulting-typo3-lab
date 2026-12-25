@@ -1,0 +1,35 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers"
+      xmlns:d="http://typo3.org/ns/Webconsulting/Desiderio/Components/ComponentCollection"
+      data-namespace-typo3-fluid="true">
+<f:if condition="{order.hasFiles} || {order.downloads}">
+    <div class="nook-delivery">
+        <strong><f:translate key="site_package.nook:files.title" /></strong>
+        <f:if condition="{order.downloads}">
+            <f:then>
+                <f:for each="{order.downloads}" as="file">
+                    <div class="nook-file" data-download-state="{file.state}" aria-live="polite">
+                        <f:if condition="{file.state} == 'active' && {file.url}">
+                            <f:then>
+                                <d:atom.button href="{file.url}" variant="outline" class="nook-download" attributes="{rel:'noreferrer nofollow', download:file.filename}">
+                                    <d:atom.icon name="download" size="sm" /> <span>{file.title}</span>
+                                </d:atom.button>
+                                <p><f:translate key="site_package.nook:files.remaining" /> · <span data-remaining="">{file.remaining}</span> / {file.max_downloads}</p>
+                                <p><f:translate key="site_package.nook:files.expires" /> · {file.until}</p>
+                                <template><p>{file.title} · <f:translate key="site_package.nook:files.exhausted" /></p></template>
+                                <template data-transfer-error="">
+                                    <p role="alert"><f:translate key="site_package.nook:files.error" /></p>
+                                    <d:atom.button type="button" class="nook-refresh" variant="outline"><f:translate key="site_package.nook:files.refresh" /></d:atom.button>
+                                </template>
+                            </f:then>
+                            <f:else>
+                                <p>{file.title} · <f:translate key="site_package.nook:files.{file.state}" /></p>
+                            </f:else>
+                        </f:if>
+                    </div>
+                </f:for>
+            </f:then>
+            <f:else if="!{order.canceled_at}"><p><f:translate key="site_package.nook:files.pending" /></p></f:else>
+        </f:if>
+    </div>
+</f:if>
+</html>

@@ -7,6 +7,7 @@
  *   node render-films.mjs --film=docx-editor --stills=1500,9000   # PNG stills into <cache>/stills/
  *   node render-films.mjs --film=docx-editor --range=0,8000  # a quick test render into <cache>/out/
  *   node render-films.mjs --film=docx-editor --remix         # new soundtrack on the current picture
+ *   node render-films.mjs --remake --film=home --refresh-picture  # refresh motion and preserve the approved format-2 poster
  *   node render-films.mjs --film=solr --refresh-picture    # redraw only (new screenshots); preserve audio, captions and copy
  *   node render-films.mjs --film=all --check-picture       # check unchanged timing/copy before redrawing
  *   node render-films.mjs --film=solr --remix --audio-bitrate=80k   # soundtrack at another AAC bitrate (default 112k)
@@ -15,6 +16,7 @@
  *                                                            # a spec module not in films/index.mjs
  *
  * Films in the design of 2026-12-05 (films/remake/, `format: 2`; README.md):
+ *   node render-films.mjs --remake --film=home --refresh-audio  # same picture, poster and caption tracks
  *   node render-films.mjs --remake --film=lab-overview --review        # checks, review stills, contact sheet
  *   node render-films.mjs --remake --film=lab-overview --silent        # + a silent picture cut, into the review folder
  *   node render-films.mjs --remake --film=skills-design-system --silent --skip-unanswered
@@ -40,7 +42,7 @@
  * name it has), next to film.json, which names them for the seeder.
  *
  * The soundtrack: each narration line (<cache>/audio/<id>/, from
- * generate-film-audio.mjs) at the time film.html gives it, the music bed
+ * narrate-kokoro.py) at the time film.html gives it, the music bed
  * (the film's `music`, synthesised by lib/music.mjs to the length it plays)
  * 15 LU under the voice and 10 % louder in the pauses, faded in and out, then
  * one measured gain to -16 LUFS and a limiter.
@@ -57,7 +59,8 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 import { CACHE, FILM, LAB, argument, chromium, internal } from './lib/capture.mjs';
 import { films as registry } from './films/index.mjs';
 import { remakes } from './films/remake/index.mjs';
-import { header } from './lib/timeline.mjs';
+import { poster as renderPoster } from './lib/poster.mjs';
+import { header, leadOf, tailOf, timeline as filmTimeline } from './lib/timeline.mjs';
 import { CLOSE, soundProblems, verdict } from './lib/design.mjs';
 import { mixDesign, trailingSilence } from './lib/sound.mjs';
 import { bedFile } from './lib/music.mjs';
@@ -65,6 +68,10 @@ import { captionCues, cueProblems, wrapCaption } from './lib/captions.mjs';
 import { pictureRefreshSource } from './lib/picture-refresh.mjs';
 import { audioArgs, audioBitrate, intermediateArgs, webArgs } from './lib/encode.mjs';
 
+const REFRESH_AUDIO = process.argv.includes('--refresh-audio');
+if (REFRESH_AUDIO && ['refresh-picture', 'check-picture', 'silent', 'review', 'range', 'stills', 'spec', 'query', 'remix', 'list'].some(name => argument(name) !== undefined)) {
+    throw new Error('--refresh-audio requires the complete, unchanged registered film');
+}
 const REFRESH_PICTURE = process.argv.includes('--refresh-picture') || process.argv.includes('--check-picture');
 /** The design of 2026-12-05: films from films/remake/ (same ids as the old films, which stay in films/index.mjs). */
 const REMAKE = process.argv.includes('--remake');
@@ -72,12 +79,14 @@ const SILENT = process.argv.includes('--silent');
 const REVIEW_ONLY = process.argv.includes('--review');
 const SKIP_UNANSWERED = process.argv.includes('--skip-unanswered');
 const films = REMAKE ? remakes : registry;
-if (REMAKE && REFRESH_PICTURE) throw new Error('--refresh-picture/--check-picture are for films already rendered; a remake renders whole');
+if (REMAKE && REFRESH_PICTURE && (SILENT || REVIEW_ONLY || !argument('film') || argument('film') === 'all')) {
+    throw new Error('Refresh published remakes by film id, without --silent or --review');
+}
 if (SKIP_UNANSWERED && !(SILENT || REVIEW_ONLY || process.argv.includes('--list'))) throw new Error('--skip-unanswered is for silent review cuts only (--silent or --review): a film that ships has an answer in every beat');
 /** Review stills, contact sheets and silent cuts: with the review notes, outside the public lab (lib/capture.mjs internal()). */
-const REVIEWS = (REMAKE ? internal('film/reviews') : null);
+const REVIEWS = (REMAKE && !REFRESH_AUDIO ? internal('film/reviews') : null);
 // Independent renders must never share intermediate frame parts.
-const OUT = REFRESH_PICTURE ? join(CACHE, 'out', `refresh-${process.pid}`) : join(CACHE, 'out');
+const OUT = REFRESH_PICTURE || REFRESH_AUDIO ? join(CACHE, 'out', `refresh-${process.pid}`) : join(CACHE, 'out');
 if (REFRESH_PICTURE && ['remix', 'range', 'stills', 'spec', 'query'].some((name) => argument(name) !== undefined)) {
     throw new Error('--refresh-picture/--check-picture require the complete, unchanged registered film');
 }
@@ -93,7 +102,7 @@ const CRF = Number(argument('crf') ?? 30);
 /** AAC bitrate of new soundtracks (--audio-bitrate=80k); lib/encode.mjs holds the default (112k, as committed). */
 const AUDIO_BITRATE = audioBitrate(argument('audio-bitrate'));
 
-const TYPES = { '.html': 'text/html', '.mjs': 'text/javascript', '.js': 'text/javascript', '.json': 'application/json', '.png': 'image/png', '.jpg': 'image/jpeg', '.webp': 'image/webp', '.woff2': 'font/woff2', '.css': 'text/css' };
+const TYPES = { '.html': 'text/html', '.mjs': 'text/javascript', '.js': 'text/javascript', '.json': 'application/json', '.png': 'image/png', '.svg': 'image/svg+xml', '.jpg': 'image/jpeg', '.webp': 'image/webp', '.woff2': 'font/woff2', '.css': 'text/css' };
 // The lab at /, the film cache at /cache/.
 const server = createServer((request, response) => {
     const path = normalize(decodeURIComponent(new URL(request.url, 'http://localhost').pathname));
@@ -174,6 +183,25 @@ function captions(spec, lines, duration) {
     return `WEBVTT - ${spec.name} (narration, English)\n\n${cues.join('\n')}`;
 }
 
+/** Old takes in the private cache can have the same names as the new recordings. */
+function approvedTakes(key) {
+    const load = name => JSON.parse(readFileSync(join(FILM, 'audio', name, 'narration.json'), 'utf8'));
+    const takes = load(key);
+    const home = load('remake/home');
+    const mentionsTypo3 = takes.lines.some(line => /typo(?:3| three)/i.test(line.say));
+    if (!home.voice.startsWith('Kokoro ') || takes.voice !== home.voice || (mentionsTypo3 && takes.delivery.TYPO3 !== home.delivery.TYPO3)) {
+        throw new Error(key + ': record the homepage voice with narrate-kokoro.py first');
+    }
+    for (const { file, sha256 } of takes.lines) {
+        if (!sha256) continue;
+        const path = join(VOICE, key, file);
+        if (!existsSync(path) || createHash('sha256').update(readFileSync(path)).digest('hex') !== sha256) {
+            throw new Error(key + '/' + file + ': missing or stale recording. Run narrate-kokoro.py for this cut.');
+        }
+    }
+    return takes;
+}
+
 /** The soundtrack under the picture, when the voice lines are there. */
 async function score(id, spec, mp4, timeline) {
     const { lines, duration, lead = 0, content = duration } = timeline;
@@ -183,10 +211,7 @@ async function score(id, spec, mp4, timeline) {
     const from = lead / 1000;
     const until = (lead + content) / 1000;
     const missing = lines.filter((line) => !line.measured || !existsSync(join(VOICE, id, line.file)));
-    if (missing.length) {
-        console.warn(`${id}: ${missing.length} narration lines missing, rendering without sound`);
-        return false;
-    }
+    if (missing.length) throw new Error(id + ': missing or stale narration. Run narrate-kokoro.py before publishing.');
     // The lab's own bed (lib/music.mjs), exactly as long as the scenes: its last chord rings out where they end.
     const music = bedFile(OUT, spec.music ?? 'calm', until * 1000 - from * 1000);
     const voiceLufs = lines.reduce((sum, line) => sum + lufs(join(VOICE, id, line.file)), 0) / lines.length;
@@ -265,6 +290,7 @@ function designScore(id, spec, mp4, timeline) {
 
 async function finish(id, spec, mp4, posterPng, timeline) {
     if (REFRESH_PICTURE) return refreshPicture(id, spec, mp4, posterPng, timeline);
+    approvedTakes(spec.audio ?? id);
     // Format 2: several cues per line; `cueLines` names each cue's line, for translate-film-captions.mjs.
     const cues = spec.format === 2 ? captionCues(timeline.lines, timeline.duration) : null;
     if (cues && cueProblems(cues).length) throw new Error(`${id}: captions: ${cueProblems(cues).join('; ')}`);
@@ -281,6 +307,9 @@ async function finish(id, spec, mp4, posterPng, timeline) {
     const size = (name) => statSync(join(target, name)).size;
     const seconds = Math.round(timeline.duration / 1000);
     const sub = spec.scenes.find((scene) => scene.type === 'title')?.sub ?? '';
+    // Film introductions are edited independently of the narration and artwork.
+    const manifestPath = join(target, 'film.json');
+    const introduction = existsSync(manifestPath) ? JSON.parse(readFileSync(manifestPath, 'utf8')).description : null;
     const manifest = {
         id,
         page: spec.page,
@@ -289,7 +318,7 @@ async function finish(id, spec, mp4, posterPng, timeline) {
         ...(spec.placements ? { placements: spec.placements } : {}),
         title: spec.title ?? spec.name,
         header: header(spec, timeline.duration),
-        description: spec.video?.description
+        description: introduction ?? spec.video?.description
             ?? `<p>${sub.replace(/[.\s]*$/, '.')} A narrated tour, recorded in this TYPO3 v14 lab, with English captions.</p>`,
         mp4: names.mp4,
         poster: names.poster,
@@ -305,7 +334,7 @@ async function finish(id, spec, mp4, posterPng, timeline) {
         bytes: { mp4: size(names.mp4), poster: size(names.poster), vtt: size(names.vtt) },
         generator: 'packages/site_package/Build/Film/render-films.mjs',
     };
-    writeFileSync(join(target, 'film.json'), JSON.stringify(manifest, null, 2) + '\n');
+    writeFileSync(manifestPath, JSON.stringify(manifest, null, 2) + '\n');
     console.log(`${id}: ${names.mp4} ${(size(names.mp4) / 1024 / 1024).toFixed(2)} MB, ${manifest.duration} s`);
 }
 
@@ -316,9 +345,11 @@ async function refreshPicture(id, spec, mp4, posterPng, timeline) {
     const scored = join(OUT, `${id}-original-audio.mp4`);
     await ffmpeg(['-i', mp4, '-i', join(target, current.mp4), '-map', '0:v:0', '-map', '1:a:0', '-c', 'copy', '-movflags', '+faststart', scored]);
     const hash = createHash('sha256').update(readFileSync(scored)).digest('hex').slice(0, 8);
-    const names = { mp4: `${id}-${hash}.mp4`, poster: `${id}-poster-${hash}.webp` };
-    const webp = spawnSync('cwebp', ['-quiet', '-q', '82', '-m', '6', '-resize', '1600', '0', posterPng, '-o', join(target, names.poster)]);
-    if (webp.status !== 0) throw new Error(`cwebp failed: ${webp.stderr}`);
+    const names = { mp4: `${id}-${hash}.mp4`, poster: REMAKE ? current.poster : `${id}-poster-${hash}.webp` };
+    if (!REMAKE) {
+        const webp = spawnSync('cwebp', ['-quiet', '-q', '82', '-m', '6', '-resize', '1600', '0', posterPng, '-o', join(target, names.poster)]);
+        if (webp.status !== 0) throw new Error(`cwebp failed: ${webp.stderr}`);
+    }
     renameSync(scored, join(target, names.mp4));
     const manifest = {
         ...current,
@@ -374,7 +405,8 @@ async function review(browser, page, id, timeline) {
 async function contactSheet(browser, shots, file, id, timeline) {
     const page = await browser.newPage({ viewport: { width: 1920, height: 800 }, deviceScaleFactor: 1 });
     const time = (ms) => `${(ms / 1000).toFixed(2)} s`;
-    const tiles = shots.map(({ file: still, name, at }) => `<figure><img src="${base}/${relative(LAB, still)}"><figcaption><b>${name}</b><span>${time(at)}</span></figcaption></figure>`).join('');
+    // Review frames live outside the lab's HTTP root. Keep the private directory off the server.
+    const tiles = shots.map(({ file: still, name, at }) => `<figure><img src="data:image/png;base64,${readFileSync(still).toString('base64')}"><figcaption><b>${name}</b><span>${time(at)}</span></figcaption></figure>`).join('');
     const notes = [
         `${(timeline.duration / 1000).toFixed(1)} s of at most ${timeline.maxSeconds} s`,
         `${timeline.lines.filter((line) => line.measured).length}/${timeline.lines.length} lines with takes`,
@@ -387,7 +419,7 @@ async function contactSheet(browser, shots, file, id, timeline) {
         figure { margin: 0; } img { width: 100%; display: block; border-radius: 6px; border: 1px solid #333; }
         figcaption { display: flex; justify-content: space-between; gap: 12px; margin-top: 6px; font-family: ui-monospace, Menlo, monospace; font-size: 16px; }
         figcaption span { color: #9a9a9a; }</style><h1>${id}</h1><p>${notes}</p><main>${tiles}</main>`, { waitUntil: 'load' });
-    await page.evaluate(() => Promise.all([...document.images].map((img) => img.decode().catch(() => {}))));
+    await page.evaluate(() => Promise.all([...document.images].map((img) => img.decode())));
     await page.screenshot({ path: file, fullPage: true });
     await page.close();
 }
@@ -435,7 +467,8 @@ async function frames(pages, from, to, file, crf = 8, preset = 'veryfast') {
 }
 
 mkdirSync(OUT, { recursive: true });
-const browser = await chromium.launch();
+// Capture a complete frame after every seek, including layers outside the last scene.
+const browser = await chromium.launch({ args: ['--disable-gpu', '--disable-threaded-animation', '--run-all-compositor-stages-before-draw'] });
 const which = argument('film') ?? 'docx-editor';
 const ids = which === 'all' ? Object.keys(films) : [...new Set(which.split(','))];
 const workers = Number(argument('workers') ?? 4);
@@ -470,7 +503,41 @@ try {
     for (const id of process.argv.includes('--list') ? [] : ids) {
         const spec = films[id];
         if (!spec) throw new Error(`No film ${id}`);
-        const { page, duration } = await open(browser, id);
+        // A bulk render can recreate scripted tours only. Keep real editor recordings intact.
+        const manifestPath = join(TARGET, id, 'film.json');
+        if (which === 'all' && existsSync(manifestPath)
+            && JSON.parse(readFileSync(manifestPath, 'utf8')).source === 'recording') {
+            console.log(`${id}: keeping the recorded walkthrough`);
+            continue;
+        }
+        if (REFRESH_AUDIO) {
+            const target = join(TARGET, id);
+            const takes = approvedTakes(spec.audio ?? id);
+            // Match film.html's scene-to-film clock, including legacy title cards.
+            const scenes = filmTimeline(spec, takes);
+            const lead = leadOf(spec);
+            const cut = {
+                lead, content: scenes.duration, duration: lead + scenes.duration + tailOf(spec),
+                lines: scenes.lines.map(line => ({ ...line, at: line.at + lead })),
+            };
+            const current = pictureRefreshSource(target, spec, cut, captions(spec, cut.lines, cut.duration));
+            if (cut.lines.some(line => !line.measured || !existsSync(join(VOICE, spec.audio ?? id, line.file)))) {
+                throw new Error(id + ': missing or stale takes');
+            }
+            const picture = join(OUT, id + '.mp4');
+            await ffmpeg(['-i', join(target, current.mp4), '-map', '0:v:0', '-c:v', 'copy', '-an', picture]);
+            const sound = spec.format === 2 ? designScore(id, spec, picture, cut) : await score(id, spec, picture, cut);
+            if (!sound) throw new Error(id + ': no soundtrack');
+            const hash = createHash('sha256').update(readFileSync(picture)).digest('hex').slice(0, 8);
+            const mp4 = id + '-' + hash + '.mp4';
+            const updated = { ...current, mp4, bytes: { ...current.bytes, mp4: statSync(picture).size } };
+            renameSync(picture, join(target, mp4));
+            writeFileSync(manifestPath, JSON.stringify(updated, null, 2) + '\n');
+            if (current.mp4 !== mp4) unlinkSync(join(target, current.mp4));
+            console.log(id + ': ' + mp4);
+            continue;
+        }
+        let { page, duration } = await open(browser, id);
         const timeline = await page.evaluate(() => window.TIMELINE);
         if (timeline.design && !argument('stills') && !argument('range')) {
             await review(browser, page, id, timeline);
@@ -479,6 +546,12 @@ try {
             if (REVIEW_ONLY) {
                 await page.close();
                 continue;
+            }
+            // Review finishes at the credits. Seeking that page back to frame zero can
+            // leave stale compositor tiles over the opening title in the encoded film.
+            if (!argument('remix')) {
+                await page.close();
+                ({ page } = await open(browser, id));
             }
             if (SILENT) {
                 // The silent picture cut for the planning thread: into the review folder, never into Fixtures.
@@ -542,8 +615,7 @@ try {
             const mp4 = join(OUT, `${id}.mp4`);
             await ffmpeg(['-i', join(target, current), '-map', '0:v', '-c:v', 'copy', '-an', mp4]);
             const poster = join(OUT, `${id}-poster.png`);
-            await page.evaluate((time) => window.seek(time), await page.evaluate(() => window.POSTER_AT));
-            await page.screenshot({ path: poster });
+            writeFileSync(poster, await renderPoster(page, id, header(spec, duration), false, duration / 1000));
             await finish(id, spec, mp4, poster, timeline);
         } else {
             console.log(`${id}: ${(duration / 1000).toFixed(1)} s, ${timeline.lines.length} lines`);
@@ -553,8 +625,7 @@ try {
             await Promise.all(pages.slice(1).map((p) => p.close()));
             const mp4 = join(OUT, `${id}.mp4`);
             const poster = join(OUT, `${id}-poster.png`);
-            await page.evaluate((time) => window.seek(time), await page.evaluate(() => window.POSTER_AT));
-            await page.screenshot({ path: poster });
+            if (!(REMAKE && REFRESH_PICTURE)) writeFileSync(poster, await renderPoster(page, id, header(spec, duration), false, duration / 1000));
             await finishEncoding();
             encoding = (async () => {
                 await ffmpeg(webArgs({ input: master, crf: CRF, output: mp4 }));
@@ -571,5 +642,6 @@ try {
     } finally {
         await browser.close();
         server.close();
+        if (REFRESH_AUDIO) rmSync(OUT, { recursive: true, force: true });
     }
 }

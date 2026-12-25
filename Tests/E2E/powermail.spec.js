@@ -38,7 +38,7 @@ const test = base.extend({
 });
 
 test('Powermail exposes required labels and validates the minimum team size without submitting', async ({ page }) => {
-  await page.goto('/desiderio-powermail/contact/', { waitUntil: 'domcontentloaded' });
+  await page.goto('/desiderio/forms/contact/', { waitUntil: 'domcontentloaded' });
   const form = page.locator('form.desiderio-powermail-contact');
   await expect(form).toBeVisible();
   const attemptedSubmissions = [];
@@ -74,7 +74,7 @@ test('Powermail exposes required labels and validates the minimum team size with
 
 test('Powermail Conditions shows outage follow-up fields and removes them again for a usage question', async ({ page }) => {
   test.setTimeout(60_000);
-  await page.goto('/desiderio-powermail-jev/support-triage/', { waitUntil: 'domcontentloaded' });
+  await page.goto('/desiderio/forms/jev/support-triage/', { waitUntil: 'domcontentloaded' });
   const form = page.locator('form.webcon-jev-support-triage');
   const reproduction = form.getByLabel('How can we reproduce it?', { exact: true });
   const escalation = form.locator('.powermail_fieldwrap_escalation');
@@ -120,4 +120,92 @@ test('Powermail Conditions shows outage follow-up fields and removes them again 
   }
   // This existing demo intentionally makes the conditional follow-up optional.
   await expect(reproduction).not.toHaveAttribute('required');
+});
+
+test('Powermail scripts load once on form pages and stay off the homepage', async ({ page }) => {
+  const sources = ['Powermail/Form.min.js', 'desiderio-powermail-a11y.js', 'PowermailCondition.js'];
+  for (const [path, expected] of [['/', 0], ['/desiderio/extensions/powermail/', 0], ['/desiderio/forms/support/', 1]]) {
+    await page.goto(path, { waitUntil: 'load' });
+    for (const source of sources) {
+      await expect(page.locator(`script[src*="${source}"]`)).toHaveCount(expected);
+    }
+    await expect(page.locator('[data-condition-uri]')).toHaveCount(expected);
+    if (expected) {
+      await expect(page.locator('[data-condition-uri]')).toHaveAttribute('data-condition-uri', /\/support\/condition\.json$/);
+    }
+  }
+});
+
+for (const language of ['', 'de/', 'hu/', 'zh/']) {
+  test(`confirmation pages in ${language || 'en'} announce the heading once`, async ({ page }) => {
+    const path = language === 'de/' ? 'danke' : 'thank-you';
+    for (const form of ['contact', 'newsletter', 'callback', 'appointment', 'support', 'project']) {
+      const response = await page.goto(`/${language}desiderio/forms/${form}/${path}/`);
+      expect(response.status()).toBe(200);
+      const main = page.locator('main');
+      const heading = (await main.locator('h1').innerText()).trim();
+      expect(heading).not.toBe('');
+      expect(await main.locator('h2').allInnerTexts()).not.toContain(heading);
+      await expect(main.locator('form')).toHaveCount(0);
+      await expect(main.locator('p').first()).toHaveText(/\S/);
+      await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', /noindex/);
+    }
+  });
+}
+
+test('Powermail waits for the latest condition before submitting and preserves field requirements', async ({ page }) => {
+  await page.setContent(`
+    <form class="powermail_form" data-condition-uri="/conditions">
+      <input class="powermail_form_uid" type="hidden" value="8">
+      <input name="question">
+      <div class="powermail_fieldwrap_extra">
+        <input name="extra" required data-powermail-required="yes" value="follow-up">
+        <button type="submit">Conditional submit</button>
+      </div>
+      <button type="button" data-powermail-morestep-show="1">Next</button>
+    </form>
+    <script type="application/json" id="form-8-actions">{"todo":{"8":{"1":{"extra":{"#action":"hide"}}}}}</script>
+  `);
+  await page.evaluate(() => {
+    const form = document.forms[0];
+    window.results = [];
+    window.requests = [];
+    window.fetch = (_, { body }) => new Promise(resolve => {
+      window.requests.push({ question: body.get('question'), resolve });
+    });
+    window.answer = action => window.requests.shift().resolve(Response.json({
+      todo: { 8: { 1: { extra: { '#action': action } } } },
+    }));
+    form.submit = () => window.results.push(['submit', new FormData(form).get('extra')]);
+    form.querySelector('button[type=button]').onclick = () => window.results.push('step');
+    form.addEventListener('powermailcond:processed', event => window.results.push(event.detail.todo[8][1].extra['#action']));
+  });
+  await page.addScriptTag({ path: 'packages/site_package/Resources/Public/JavaScript/PowermailCondition.js' });
+  const extra = page.locator('[name=extra]');
+  await expect(extra).toBeDisabled();
+  await expect(extra).not.toHaveAttribute('required');
+  await expect(page.locator('button[type=submit]')).toBeDisabled();
+  const change = value => page.evaluate(text => {
+    const input = document.forms[0].elements.question;
+    input.value = text;
+    input.dispatchEvent(new Event('change', { bubbles: true }));
+  }, value);
+  await change('first');
+  await page.getByText('Next').click();
+  expect(await page.evaluate(() => window.results)).toEqual(['hide']);
+  await page.evaluate(() => window.answer('un_hide'));
+  await expect(extra).toBeEnabled();
+  await expect(extra).toHaveAttribute('required');
+  await expect(extra).toHaveAttribute('data-powermail-required', 'yes');
+  await change('old');
+  await change('latest');
+  await page.evaluate(() => {
+    document.forms[0].requestSubmit();
+    document.forms[0].requestSubmit();
+    window.answer('un_hide');
+  });
+  await expect.poll(() => page.evaluate(() => window.requests[0]?.question)).toBe('latest');
+  expect(await page.evaluate(() => window.results)).toEqual(['hide', 'un_hide', 'step']);
+  await page.evaluate(() => window.answer('hide'));
+  await expect.poll(() => page.evaluate(() => window.results)).toEqual(['hide', 'un_hide', 'step', 'hide', ['submit', null]]);
 });

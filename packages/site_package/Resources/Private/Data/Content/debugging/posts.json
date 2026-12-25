@@ -1,0 +1,80 @@
+[
+    {
+        "id": "2131534036761768316",
+        "text": "Stop telling GPT-6.3 Astra \"fix this.\"\nStop telling GPT-6.3 Astra \"make it cleaner.\"\nStop telling GPT-6.3 Astra \"build me an app.\"\n\nVague input = generic output.\n\nHere are 5 prompts that get you WAY better results 👇",
+        "lang": "en",
+        "created_timestamp": 1797032291,
+        "replying_to_status": null,
+        "replying_to": null,
+        "author": {
+            "screen_name": "LDT0545",
+            "name": "Tobi",
+            "id": "2055365184907063296"
+        }
+    },
+    {
+        "id": "2131534063345291743",
+        "text": "1. Instead of \"fix this\":\n\n\"You're debugging a production issue. Here's the error message, the file it comes from, and what I expected to happen instead.\n\nBefore touching any code:\n- explain the root cause in 2-3 sentences\n- tell me which other files could be affected\n- tell me how confident you are\n\nThen fix only the root cause. Don't refactor, rename or 'improve' anything else. After the fix, run the relevant tests and show me the output. If you're not sure, ask me instead of guessing.\"",
+        "lang": "en",
+        "created_timestamp": 1797032297,
+        "replying_to_status": "2131534036761768316",
+        "replying_to": "LDT0545",
+        "author": {
+            "screen_name": "LDT0545",
+            "name": "Tobi",
+            "id": "2055365184907063296"
+        }
+    },
+    {
+        "id": "2131534078801223812",
+        "text": "2. Instead of \"make it cleaner\":\n\n\"Refactor this file for readability and maintainability.\n\nRules:\n- the behavior must stay exactly the same\n- keep the public function names and signatures\n- no new dependencies\n- split any function longer than 40 lines\n- replace unclear variable names with descriptive ones\n- remove dead code, but list it before deleting it\n\nWhen you're done, give me a table of every change: what you changed, why, and the risk level (low/medium/high). Run the tests before and after to prove nothing broke.\"",
+        "lang": "en",
+        "created_timestamp": 1797032301,
+        "replying_to_status": "2131534036761768316",
+        "replying_to": "LDT0545",
+        "author": {
+            "screen_name": "LDT0545",
+            "name": "Tobi",
+            "id": "2055365184907063296"
+        }
+    },
+    {
+        "id": "2131534097163931857",
+        "text": "3. Instead of \"build me an app\":\n\n\"I want to build [describe the app in 2-3 sentences]. The users are [who]. The one thing it must do well is [core feature].\n\nDon't write any code yet. First give me:\n- the stack you recommend and why\n- the folder structure\n- the data model\n- the list of features, split into v1 (must have) and v2 (later)\n- the build steps in order, each one small enough to test on its own\n- the 3 biggest risks you see\n\nWait for my OK on the plan. Then build step 1 only, test it, and stop so I can review.\"",
+        "lang": "en",
+        "created_timestamp": 1797032305,
+        "replying_to_status": "2131534036761768316",
+        "replying_to": "LDT0545",
+        "author": {
+            "screen_name": "LDT0545",
+            "name": "Tobi",
+            "id": "2055365184907063296"
+        }
+    },
+    {
+        "id": "2131534113051959442",
+        "text": "4. Instead of \"add tests\":\n\n\"Act as a QA engineer whose job is to break this code.\n\nRead the function and list every way it could fail: bad inputs, empty values, edge cases, wrong types, network errors, race conditions, whatever applies.\n\nRank them by how likely they are to happen in real use. Then write tests for the top 5, using the test framework this project already uses. Run them and show me which ones fail.\n\nDon't fix the code yet. Just give me the failures and your suggested fix for each one.\"",
+        "lang": "en",
+        "created_timestamp": 1797032309,
+        "replying_to_status": "2131534036761768316",
+        "replying_to": "LDT0545",
+        "author": {
+            "screen_name": "LDT0545",
+            "name": "Tobi",
+            "id": "2055365184907063296"
+        }
+    },
+    {
+        "id": "2131534131066482969",
+        "text": "5. Instead of \"is this good?\":\n\n\"Review this code like a senior engineer who's about to approve it for production and will get paged at 3am if it breaks.\n\nCheck for:\n- bugs and logic errors\n- security issues\n- performance problems at 10× the current traffic\n- anything that will be painful to change in 6 months\n- missing error handling\n\nGive me the 5 biggest problems, ranked by impact. For each one: where it is, why it matters, and the exact fix. Be brutal. Don't tell me what's good about it.\"\n\nSave this before you burn your limits.",
+        "lang": "en",
+        "created_timestamp": 1797032313,
+        "replying_to_status": "2131534036761768316",
+        "replying_to": "LDT0545",
+        "author": {
+            "screen_name": "LDT0545",
+            "name": "Tobi",
+            "id": "2055365184907063296"
+        }
+    }
+]

@@ -3,10 +3,10 @@
  * of film worker F6).
  *
  * Pictures:
- *   the hub page and the finder          node footage/agentic-skills/capture.mjs (visitor, 2 device px, 2026-12-05)
- *   the install run                      footage/agentic-skills/raw/02-install-project-only.txt: typo3-skills at
- *                                        a78913a (branch fixes-2026-12, cloned from ~/projects/skill-fixes/typo3-skills
- *                                        into ~/projects/film-runs/agentic-skills/), installed into the scratch project
+ *   the hub page and the finder          node footage/agentic-skills/capture.mjs (visitor, December 2026)
+ *   the install run                      footage/agentic-skills/raw/02-install-project-only-7292a95.txt: typo3-skills at
+ *                                        7292a95 (exported from the skills repository
+ *                                        into ~/film-runs/agentic-skills/), installed into the scratch project
  *                                        my-site next to it (a composer.json that requires typo3/cms-core ^14.3),
  *                                        `--project-only` so nothing reached the user's own client folders.
  *                                        No "Could not detect project root" in this run; the README's way (run in the
@@ -17,7 +17,7 @@
  *                                        checks before the tag)
  *
  * Opening: the hub page's first screen, not a terminal (plan section 6). It is the one real picture that says
- * line 1 by itself: "Skills that teach your coding agent TYPO3 v14", "61 open-source skills for Claude Code,
+ * line 1 by itself: "Skills that teach your coding agent TYPO3 v14", "69 open-source skills for Claude Code,
  * Codex, Cursor and Gemini".
  */
 
@@ -53,15 +53,14 @@ export default Object.fromEntries([hubFilm({
     slug: '/ai/agentic-skills',
     url: `${HOST}/ai/agentic-skills/`,
     // After the superfeature box, the hub's second element (as the film of 2026-11-08).
-    placements: [{ slug: '/ai/agentic-skills', after: { header: 'Start with the ten superfeature skills' } }],
+    placements: [{ slug: '/ai/agentic-skills' }],
     maxSeconds: 65,
     accent: '#c4b5fd',
     palette: ['#7c5cff', '#2c5a52', '#c7863f'],
     music: 'focus',
     opening: {
-        // "A skill is a folder … 61 open-source skills for Claude Code, Codex, Cursor and Gemini.": 39 px
-        // (measure-text.mjs hub-top.png 0.22,0.625,0.56,0.03) × 0.971 = 37.9 px.
-        picture: { image: `${FOOT}shots/hub-top.png`, crop: [0.2, 0.39, 0.6, 0.3], textPx: 39, url: `${LAB}/ai/agentic-skills/` },
+        // Keep the hero text and both buttons in frame, above the embedded player.
+        picture: { image: `${FOOT}shots/hub-top.png`, crop: [0.22, 0.305, 0.56, 0.44], textPx: 57, url: `${LAB}/ai/agentic-skills/` },
         say: 'Your coding agent knows TYPO3 in general. typo3-skills teaches it how experienced TYPO3 developers do the work.',
     },
     beats: [
@@ -69,23 +68,23 @@ export default Object.fromEntries([hubFilm({
             chapter: 'One install',
             answer: {
                 terminal: {
-                    title: 'Terminal · ~/projects/film-runs/agentic-skills/my-site · typo3-skills @ a78913a',
-                    source: `${FOOT}raw/02-install-project-only.txt`,
+                    title: 'Terminal · ~/film-runs/agentic-skills/my-site · typo3-skills @ 7292a95',
+                    source: `${FOOT}raw/02-install-project-only-7292a95.txt`,
                     prompt: '../typo3-skills/install.sh --project-only',
                     lines: [
                         GAP,
-                        // The run printed the absolute path; the film shows it from the home folder (no local user name in a public picture).
-                        '→ Project root (from cwd): ~/projects/film-runs/agentic-skills/my-site',
+                        // The transcript and picture use the same anonymised scratch directory.
+                        '→ Project root (from cwd): ~/film-runs/agentic-skills/my-site',
                         GAP,
-                        'Refreshed README/AGENTS/VENDORED inventories: 61 skills, 16 pinned Netresearch skills.',
+                        'Refreshed README/AGENTS/VENDORED inventories: 69 skills, 16 pinned Lufox skills.',
                         GAP,
                         '→ Installing project-level skills...',
-                        '  ✓ Generic agents (.agents/skills): 61 skills available',
-                        '  ✓ Claude Code (.claude/skills): 61 skills available',
-                        '  ✓ Cursor (.cursor/skills): 61 skills available',
-                        '  ✓ Gemini CLI (.gemini/skills): 61 skills available',
-                        '  ✓ Codex (.codex/skills): 61 skills available',
-                        '  ✓ Windsurf (.windsurf/skills): 61 skills available',
+                        '  ✓ Generic agents (.agents/skills): 69 skills available',
+                        '  ✓ Claude Code (.claude/skills): 69 skills available',
+                        '  ✓ Cursor (.cursor/skills): 69 skills available',
+                        '  ✓ Gemini CLI (.gemini/skills): 69 skills available',
+                        '  ✓ Codex (.codex/skills): 69 skills available',
+                        '  ✓ Windsurf (.windsurf/skills): 69 skills available',
                         GAP,
                         ok('Installation Complete!'),
                     ],
@@ -94,7 +93,7 @@ export default Object.fromEntries([hubFilm({
                 label: { eyebrow: 'One clone, one script', head: 'install.sh' },
             },
             focus: 'top',
-            say: '61 open-source skills in twelve groups, for Claude Code, Codex, Cursor and Gemini. One clone, one install script.',
+            say: '69 open-source skills in thirteen groups, for Claude Code, Codex, Cursor and Gemini. One clone, one install script.',
         },
         {
             chapter: 'Whole jobs',
@@ -116,9 +115,8 @@ export default Object.fromEntries([hubFilm({
             chapter: 'Built on',
             answer: [
                 // The Dev Companion diagram as the hub shows it (Benjamin Kott / TYPO3, MIT licence per his news.typo3.com
-                // article, adapted; the credit is in the picture and in the source line). Round 3: from the two boxes down to the diagram's last line, the title above out of the window (the
-                // window had cut the bottom boxes). "61 open agent skills for TYPO3 14": 43 px (hub-diagram.png 0.67,0.4,0.27,0.035) × 0.711 = 30.6 px.
-                { image: `${FOOT}shots/hub-diagram.png`, crop: [0, 0.2, 1, 0.778], textPx: 43, focus: 'top', url: `${LAB}/ai/agentic-skills/ · diagram: Benjamin Kott / TYPO3, MIT, adapted`, label: { eyebrow: 'Built on', head: 'TYPO3 Dev Companion' } },
+                // article, adapted). Keep the credit and all the labelled boxes in view.
+                { image: `${FOOT}shots/hub-diagram.png`, crop: [0, 0.137, 1, 0.834], textPx: 43, focus: 'top', url: `${LAB}/ai/agentic-skills/ · diagram: Benjamin Kott / TYPO3, MIT, adapted`, label: { eyebrow: 'Built on', head: 'TYPO3 Dev Companion' } },
                 // "Built on talks from the TYPO3 community", the first talk card: 32 px (hub-community.png
                 // 0.56,0.515,0.25,0.035) × 0.794 = 25.4 px.
                 { image: `${FOOT}shots/hub-community.png`, crop: [0.1, 0.12, 0.85, 0.68], textPx: 32, focus: 'top', cue: 'community', url: `${LAB}/ai/agentic-skills/`, label: { eyebrow: 'Built on', head: 'MTUG and TYPO3camp München' } },
@@ -128,15 +126,12 @@ export default Object.fromEntries([hubFilm({
         {
             chapter: 'Find a skill',
             answer: [
-                // Round 3: recaptured in a 900 px window (3 device px) and shown at the page's full width, so no chip is cut at the
-                // frame's edge; search, chips, filters and the count, ending above the first result. "upgrade" typed; the count "28 skills for 'upgrade'": 38 px (finder-1-search.png
-                // 0.02,0.525,0.2,0.03) × 0.64 = 24.3 px.
-                { image: `${FOOT}shots/finder-1-search.png`, crop: [0, 0.11, 1, 0.61], textPx: 38, focus: 'top', url: `${LAB}/ai/agentic-skills/find/`, label: { eyebrow: 'Find a skill', head: 'Search' } },
-                // The group "Proven site upgrade" chosen: the chips 54 px (finder-2-group.png 0.13,0.322,0.19,0.025) × 0.64 = 34.6 px.
-                { image: `${FOOT}shots/finder-2-group.png`, crop: [0, 0.11, 1, 0.61], textPx: 54, focus: 'top', cue: 'filter', url: `${LAB}/ai/agentic-skills/find/?…group:proven-site-upgrade`, label: { eyebrow: 'Find a skill', head: 'Filter by group' } },
+                // Show the search and results first, then the topic selected in the desktop sidebar.
+                { image: `${FOOT}shots/finder-1-search.png`, crop: [0, 0.13, 0.72, 0.54], textPx: 38, focus: 'top', url: `${LAB}/ai/agentic-skills/find/`, label: { eyebrow: 'Find a skill', head: 'Search' } },
+                { image: `${FOOT}shots/finder-2-group.png`, crop: [0, 0.32, 0.72, 0.54], textPx: 48, focus: 'top', cue: 'filter', url: `${LAB}/ai/agentic-skills/find/?…group:proven-site-upgrade`, label: { eyebrow: 'Find a skill', head: 'Filter by group' } },
                 // The group's install line copied, in an 820 px window: the line 40 px (finder-3-copied.png 0.07,0.49,0.5,0.03)
                 // and "Copied" 38 px, × 0.702 = 28.1 and 26.7 px; round 3: the page's full width, so its own margin keeps the push-in off the text.
-                { image: `${FOOT}shots/finder-3-copied.png`, crop: [0, 0.2, 1, 0.527], textPx: 38, focus: 'right', cue: 'copy', highlight: [0.835, 0.475, 0.11, 0.14], url: `${LAB}/ai/agentic-skills/find/`, label: { eyebrow: 'Find a skill', head: 'Copy the install line' } },
+                { image: `${FOOT}shots/finder-3-copied.png`, crop: [0, 0.17, 1, 0.527], textPx: 38, focus: 'right', cue: 'copy', highlight: [0.82, 0.445, 0.12, 0.14], url: `${LAB}/ai/agentic-skills/find/`, label: { eyebrow: 'Find a skill', head: 'Copy the install line' } },
             ],
             say: 'Find a skill in seconds: search, filter by group, copy the install line.',
         },

@@ -1,0 +1,14 @@
+<html xmlns:d="http://typo3.org/ns/Webconsulting/Desiderio/Components/ComponentCollection" data-namespace-typo3-fluid="true">
+<f:argument name="label" type="string"/>
+<f:argument name="value" type="string"/>
+<f:argument name="options" type="array"/>
+<d:molecule.linkMenu>
+    <f:fragment name="label"><span class="sr-only">{label} </span>{value}</f:fragment>
+    <f:fragment name="options">
+        <f:for each="{options}" as="option">
+            <a class="d-menu-row flex items-center rounded-md px-3 py-2 text-sm {f:if(condition: option.current, then: 'is-current')}"
+                href="{option.href}" aria-current="{f:if(condition: option.current, then: 'true', else: 'false')}">{option.label}</a>
+        </f:for>
+    </f:fragment>
+</d:molecule.linkMenu>
+</html>

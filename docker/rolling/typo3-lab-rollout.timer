@@ -1,0 +1,10 @@
+[Unit]
+Description=Check for a new TYPO3 Lab web release
+
+[Timer]
+OnBootSec=90s
+OnUnitInactiveSec=30s
+AccuracySec=3s
+
+[Install]
+WantedBy=timers.target

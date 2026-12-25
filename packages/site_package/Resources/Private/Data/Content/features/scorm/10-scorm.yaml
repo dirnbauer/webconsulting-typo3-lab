@@ -1,0 +1,166 @@
+key: scorm
+parent: root
+slug: /desiderio/extensions/scorm
+title: &name
+  en: Take a short course in TYPO3
+  de: Einen Kurzkurs in TYPO3 ausprobieren
+  zh: 在 TYPO3 上体验短课
+  hu: Próbáljon ki egy rövid tanfolyamot a TYPO3-ban
+nav_title: LMS3 SCORM Player
+description: &intro
+  en: 'Can you leave a lesson halfway through and pick up where you stopped? Try it with six courses that run right here in the LMS3 SCORM Player.'
+  de: 'Mitten im Kurs aufhören und später an derselben Stelle weitermachen? Probieren Sie es mit sechs Kursen direkt im LMS3 SCORM Player aus.'
+  zh: '学到一半离开，下次还能接着学吗？在 LMS3 SCORM Player 中试试这六门课。'
+  hu: 'Félbehagyhat egy leckét, hogy később ugyanott folytassa? Próbálja ki az LMS3 SCORM Player hat tanfolyamával.'
+abstract: *intro
+blocks:
+  - id: intro
+    type: hero
+    eyebrow: LMS3 SCORM Player
+    header: *name
+    text: *intro
+  - id: explanation
+    type: workflow
+    variant: scorm
+    header:
+      en: 'What is SCORM?'
+      de: 'Was ist SCORM?'
+      zh: '什么是 SCORM？'
+      hu: 'Mi az a SCORM?'
+    text:
+      en: 'SCORM stands for Sharable Content Object Reference Model. It is a standard that lets you use the same online course on different learning platforms. Course authors bundle the lessons, images and quizzes into a ZIP file. Here, the LMS3 player opens the course in TYPO3 and receives updates from it about your progress and quiz scores. If you pause at question three, for example, the course can take you back to that question on your next visit.'
+      de: 'SCORM steht für Sharable Content Object Reference Model. Mit diesem Standard lässt sich derselbe Onlinekurs auf verschiedenen Lernplattformen nutzen. Wer den Kurs erstellt, packt Lektionen, Bilder und Quizfragen in eine ZIP-Datei. Hier öffnet der LMS3-Player den Kurs direkt in TYPO3 und erhält vom Kurs Ihren Lernstand und Ihre Ergebnisse. Wenn Sie zum Beispiel bei der dritten Frage eine Pause machen, können Sie beim nächsten Besuch genau dort weitermachen.'
+      zh: 'SCORM 的全称是 Sharable Content Object Reference Model（可共享内容对象参考模型）。有了这套标准，同一门在线课程就能在不同的学习平台上使用。课程制作者将课程内容、图片和测验打包成一个 ZIP 文件。在这里，LMS3 播放器会在 TYPO3 中打开课程，课程则将学习进度和测验成绩传给播放器。比如，您在第 3 题暂停，下次打开课程时就可以从这一题继续。'
+      hu: 'A SCORM a Sharable Content Object Reference Model rövidítése. Ez a szabvány lehetővé teszi, hogy ugyanazt az online tanfolyamot több oktatási felületen is használja. A kurzus készítője egy ZIP-fájlba csomagolja a leckéket, a képeket és a kvízeket. Itt az LMS3 lejátszó nyitja meg a kurzust a TYPO3-ban, a kurzus pedig jelzi a lejátszónak, hogy Ön hol tart és hány pontot ért el. Ha például a harmadik kérdésnél szünetet tart, legközelebb onnan folytathatja.'
+    link_text:
+      en: 'Open the SCORM diagram'
+      de: 'SCORM-Diagramm öffnen'
+      zh: '打开 SCORM 流程图'
+      hu: 'A SCORM folyamatábrájának megnyitása'
+  - id: courses
+    type: section
+    anchor: courses
+    header: {en: Choose a course, de: Kurs auswählen, zh: 选择课程, hu: Válasszon tanfolyamot}
+    text:
+      en: 'Start as a guest to keep your place in this browser. Sign in before you start to save progress to your demo account.'
+      de: 'Als Gast behalten Sie Ihren Lernstand in diesem Browser. Melden Sie sich vor Kursbeginn an, um ihn im Demokonto zu speichern.'
+      zh: '访客的进度保存在当前浏览器中。开始前登录即可把进度保存到演示账户。'
+      hu: 'Vendégként a böngésző jegyzi meg, hol tart. Ha a demófiókjába szeretné menteni a haladást, kezdés előtt jelentkezzen be.'
+  - id: lessons
+    type: cards
+    columns: '3'
+    items:
+      - icon: message-circle
+        title: {en: Social media in the family, de: Social Media in der Familie, zh: 家庭与社交媒体, hu: Közösségi média a családban}
+        text:
+          en: '<p>German · SCORM 1.2</p><p>Would you share a school photo? Parents and teens compare their answers in three everyday situations.</p>'
+          de: '<p>Deutsch · SCORM 1.2</p><p>Ein Foto vom Schulfest teilen? Eltern und Jugendliche vergleichen ihre Antworten in drei Alltagssituationen.</p>'
+          zh: '<p>德语 · SCORM 1.2</p><p>学校活动的照片可以发吗？家长和孩子对照三个日常场景，聊聊各自的选择。</p>'
+          hu: '<p>Német · SCORM 1.2</p><p>Megosztaná az iskolai fotót? Három hétköznapi helyzetet beszélhetnek át a szülők és a fiatalok.</p>'
+        link: '@page:scormfamily'
+      - icon: bookmark
+        title: Procrastination 101
+        text:
+          en: '<p>English · SCORM 1.2</p><p>Tick a few boxes, save and leave. Come back to see which choices the course remembers.</p>'
+          de: '<p>Englisch · SCORM 1.2</p><p>Ein paar Checkboxen ankreuzen, speichern und aussteigen. Was merkt sich der Kurs bis zum nächsten Besuch?</p>'
+          zh: '<p>英语 · SCORM 1.2</p><p>勾选几项，保存并退出。再打开课程，看看它记住了哪些选择。</p>'
+          hu: '<p>Angol · SCORM 1.2</p><p>Jelöljön be néhány négyzetet, mentsen és lépjen ki. Mire emlékszik a tanfolyam, amikor visszatér?</p>'
+        link: '@page:scormresume'
+      - icon: clipboard-check
+        title: Snack Safety
+        text:
+          en: '<p>English · SCORM 2004</p><p>Who owns the last biscuit? Take a mock office training course and check your quiz score.</p>'
+          de: '<p>Englisch · SCORM 2004</p><p>Wem gehört der letzte Keks? Eine Büro-Schulung mit Augenzwinkern und einem Quiz zum Schluss.</p>'
+          zh: '<p>英语 · SCORM 2004</p><p>最后一块饼干归谁？参加这场幽默的办公室培训，通过测验查看得分。</p>'
+          hu: '<p>Angol · SCORM 2004</p><p>Kié az utolsó keksz? Vegyen részt egy tréfás irodai képzésen, majd nézze meg a kvíz pontszámát.</p>'
+        link: '@page:scormsnacks'
+  - id: medien
+    type: section
+    anchor: medien
+    header: {en: Everyday digital life, de: Medien im Alltag, zh: 日常数字生活, hu: Digitális mindennapok}
+    text:
+      en: 'Three German courses for different age groups and roles. Each includes six decisions, feedback and a printable handout.'
+      de: 'Drei deutschsprachige Kurse für verschiedene Zielgruppen. Jeder enthält sechs Entscheidungen, Rückmeldungen und ein Merkblatt zum Ausdrucken.'
+      zh: '三门德语课程面向不同人群。每门课有六个决策场景、反馈和可打印的资料。'
+      hu: 'Három német nyelvű tanfolyam különböző célcsoportoknak. Mindegyikben hat döntés, visszajelzés és nyomtatható segédlet található.'
+  - id: medienkurse
+    type: cards
+    columns: '3'
+    items:
+      - icon: messages-square
+        title:
+          en: "Drama in the class chat"
+          de: "Wirbel im Klassenchat"
+          zh: "班级群里的风波"
+          hu: "Felfordulás az osztálycsoportban"
+        text:
+          en: "<p>Ages 12–15 · 8–10 minutes</p><p>Check a voice message, spot paid recommendations and help a classmate facing online bullying.</p>"
+          de: "<p>12 bis 15 Jahre · 8–10 Minuten</p><p>Eine Sprachnachricht prüfen, Werbung erkennen und bei Cybermobbing helfen. Zum Mitnehmen gibt es drei Antworten für den Klassenchat.</p>"
+          zh: "<p>12 至 15 岁 · 8–10 分钟</p><p>核查语音消息、识别广告并帮助被网络欺凌的同学。最后可打印三句群聊回复。</p>"
+          hu: "<p>12–15 évesek · 8–10 perc</p><p>Ellenőrizzen egy hangüzenetet, ismerje fel a reklámot, és segítsen egy zaklatott osztálytársnak. Három válaszminta is jár a kurzushoz.</p>"
+        link: '@page:scormklassenchat'
+      - icon: smartphone
+        title:
+          en: "A first smartphone"
+          de: "Das erste eigene Handy"
+          zh: "第一部手机"
+          hu: "Az első saját telefon"
+        text:
+          en: "<p>Parents of children aged 9–12 · 10–12 minutes</p><p>Decide which permissions an app needs, discuss game purchases and agree on family rules for the first week.</p>"
+          de: "<p>Eltern von 9- bis 12-Jährigen · 10–12 Minuten</p><p>Welche Rechte braucht eine App? Was kostet das Spiel wirklich? Entwickeln Sie gemeinsam eine Familienvereinbarung für die erste Woche.</p>"
+          zh: "<p>9 至 12 岁孩子的家长 · 10–12 分钟</p><p>应用需要哪些权限？游戏实际花费多少？为第一周制定一份家庭约定。</p>"
+          hu: "<p>9–12 éves gyerekek szülei · 10–12 perc</p><p>Milyen hozzáférés kell egy alkalmazásnak? Mennyibe kerül a játék? Kössenek családi megállapodást az első hétre.</p>"
+        link: '@page:scormeltern'
+      - icon: graduation-cap
+        title:
+          en: "Real or out of context?"
+          de: "Echt oder aus dem Kontext?"
+          zh: "真实还是断章取义？"
+          hu: "Valódi vagy kiragadott?"
+        text:
+          en: "<p>Teachers in grades 6–8 · 10–12 minutes</p><p>Investigate a supposed school closure with your class and leave with a 15-minute lesson plan on source checking.</p>"
+          de: "<p>Lehrkräfte der 6. bis 8. Schulstufe · 10–12 Minuten</p><p>Prüfen Sie mit der Klasse eine angebliche Schulschließung. Am Ende steht ein Unterrichtsplan für 15 Minuten Quellenarbeit bereit.</p>"
+          zh: "<p>六至八年级教师 · 10–12 分钟</p><p>带领学生核实学校停课的传闻，获得一份 15 分钟的信息来源核查教案。</p>"
+          hu: "<p>6–8. évfolyamon tanító pedagógusok · 10–12 perc</p><p>Járjon utána az állítólagos iskolabezárásnak az osztállyal. A végén 15 perces óratervet kap a források ellenőrzéséhez.</p>"
+        link: '@page:scormunterricht'
+  - id: account
+    type: highlight
+    header: {en: Continue on another device, de: Auf einem anderen Gerät weiterlernen, zh: 在其他设备上继续学习, hu: Folytatás másik eszközön}
+    html:
+      en: '<p>Use the same demo account on both devices. Guest progress stays in the original browser.</p>'
+      de: '<p>Nutzen Sie auf beiden Geräten dasselbe Demokonto. Der Lernstand als Gast bleibt im ersten Browser.</p>'
+      zh: '<p>请在两台设备上使用同一演示账户。访客进度保留在原浏览器中。</p>'
+      hu: '<p>Mindkét eszközön ugyanazzal a demófiókkal lépjen be. A vendégként elért eredmény az eredeti böngészőben marad.</p>'
+    link: 't3://page?uid=@/desiderio/extensions/login/form'
+    link_text: {en: Sign in first, de: Zuerst anmelden, zh: 开始前登录, hu: Bejelentkezés kezdés előtt}
+  - id: setup
+    type: section
+    header: {en: How editors add a course, de: So fügt die Redaktion einen Kurs hinzu, zh: 编辑如何添加课程, hu: Tanfolyam hozzáadása szerkesztőként}
+  - id: guide
+    type: steps
+    items:
+      - title: {en: Check the ZIP, de: ZIP prüfen, zh: 检查 ZIP 文件, hu: A ZIP ellenőrzése}
+        text:
+          en: '<p>Choose a trusted SCORM 1.2 or 2004 package with one learning unit. LMS3 launches only the first unit.</p>'
+          de: '<p>Verwenden Sie ein vertrauenswürdiges SCORM-Paket (1.2 oder 2004) mit einer Lerneinheit. LMS3 startet nur die erste.</p>'
+          zh: '<p>选择可信的 SCORM 1.2 或 2004 单单元包。LMS3 只启动第一个单元。</p>'
+          hu: '<p>Megbízható, egy tanegységes SCORM 1.2 vagy 2004 csomagot válasszon. Az LMS3 csak az első egységet indítja el.</p>'
+      - title: {en: Attach the file, de: Datei zuordnen, zh: 关联文件, hu: A fájl csatolása}
+        text:
+          en: '<p>Upload the ZIP to fileadmin in Media. Create a SCORM package record and select that file.</p>'
+          de: '<p>Laden Sie die ZIP-Datei unter Medien in fileadmin hoch. Legen Sie einen SCORM-Paketdatensatz an und wählen Sie die Datei aus.</p>'
+          zh: '<p>在媒体中把 ZIP 上传至 fileadmin。创建 SCORM 包记录并选择文件。</p>'
+          hu: '<p>A Média modulban töltse fel a ZIP-et a fileadmin mappába. Hozzon létre egy SCORM-csomagrekordot és válassza ki a fájlt.</p>'
+      - title: {en: Place one player per page, de: Einen Player pro Seite einfügen, zh: 每页放置一个播放器, hu: Oldalanként egy lejátszó}
+        text:
+          en: '<p>Add the LMS3 player, select the package and choose All visitors. The unpacked files have public URLs. Use material you can share publicly.</p>'
+          de: '<p>Fügen Sie den LMS3-Player ein, wählen Sie das Paket und als Zielgruppe „Alle Besucher“. Die entpackten Dateien sind öffentlich erreichbar. Verwenden Sie nur frei zugängliche Inhalte.</p>'
+          zh: '<p>添加 LMS3 播放器，选择包并允许所有人访问。解压后的文件有公开网址，请仅使用可公开分享的内容。</p>'
+          hu: '<p>Adja hozzá az LMS3 lejátszót, válassza ki a csomagot és az összes látogatót. A kicsomagolt fájlok nyilvánosak, ezért csak közzétehető anyagot használjon.</p>'
+  - id: sources
+    type: sources
+    items:
+      - {title: 'SCORM.com · SCORM Explained', url: 'https://scorm.com/scorm-explained/', read: '2026-12-21'}
+      - {title: 'Learntube · LMS3 SCORM Player', url: 'https://github.com/learntube/lms3scormplayer', read: '2026-12-21'}
+      - {title: 'APRICOT · Erasmus+ · Familienkurs nach dem Elternleitfaden (CC BY-SA 4.0)', url: 'https://apricot4parents.org/parents-and-grandparents-de/', read: '2026-12-21'}
+      - {title: 'XtoSCORM · Procrastination 101 & Snack Safety (MIT)', url: 'https://xtoscorm.com/scorm-example', read: '2026-12-21'}

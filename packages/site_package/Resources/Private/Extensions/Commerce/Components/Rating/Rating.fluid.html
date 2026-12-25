@@ -1,0 +1,29 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers"
+      xmlns:commerce="http://typo3.org/ns/WapplerSystems/Commerce/ViewHelpers"
+      data-namespace-typo3-fluid="true">
+<f:argument name="score" type="float" />
+<f:argument name="count" type="integer" default="0" optional="{true}" />
+<f:argument name="compact" type="boolean" default="{false}" optional="{true}" />
+<f:variable name="value"><commerce:number value="{score}" maxDecimals="1" /></f:variable>
+<span class="nook-rating">
+    <span class="nook-stars" aria-hidden="true">
+        <f:if condition="{compact}">
+            <f:then>★</f:then>
+            <f:else>
+                <span>★★★★★</span>
+                <span class="nook-stars-fill" style="width: {score * 20}%">★★★★★</span>
+            </f:else>
+        </f:if>
+    </span>
+    <f:if condition="{count}">
+        <f:then>
+            <strong>{value}</strong><span class="sr-only"> <f:translate key="site_package.nook:outOfFive" /></span>
+            <f:if condition="{compact}">
+                <f:then><span>({count}<span class="sr-only"> <f:translate key="site_package.nook:reviews" /></span>)</span></f:then>
+                <f:else><span>· {count} <f:translate key="site_package.nook:reviews" /></span></f:else>
+            </f:if>
+        </f:then>
+        <f:else><span class="sr-only">{value} <f:translate key="site_package.nook:outOfFive" /></span></f:else>
+    </f:if>
+</span>
+</html>

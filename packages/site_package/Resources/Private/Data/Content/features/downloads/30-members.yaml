@@ -1,0 +1,78 @@
+key: downloadsmembers
+parent: downloads
+slug: /desiderio/extensions/downloads/members
+uid: 10996
+fe_group: '-2'
+title: &name
+  en: 'Downloads for members'
+  de: 'Downloads für Mitglieder'
+  zh: '会员下载'
+  hu: 'Letöltések tagoknak'
+nav_title: *name
+description:
+  en: 'Only logged-in members see this page. Its links work only for the member who opened it.'
+  de: 'Diese Seite sehen nur angemeldete Mitglieder. Ihre Links funktionieren nur für das Mitglied, das sie geöffnet hat.'
+  zh: '只有登录的会员才能看到此页面，其中的链接仅对打开页面的会员本人有效。'
+  hu: 'Ezt az oldalt csak a bejelentkezett tagok látják. Hivatkozásai csak annál a tagnál működnek, aki megnyitotta.'
+blocks:
+  - id: intro
+    type: hero
+    header:
+      en: 'Downloads for members'
+      de: 'Downloads für Mitglieder'
+      zh: '会员下载'
+      hu: 'Letöltések tagoknak'
+    text:
+      en: 'Documents for logged-in members. The links on this page are made for you personally and expire after a while. If somebody else opens one, the file stays closed.'
+      de: 'Dokumente für angemeldete Mitglieder. Die Links auf dieser Seite gelten nur für Sie persönlich und laufen nach einiger Zeit ab. Öffnet jemand anderes einen Link, bleibt die Datei gesperrt.'
+      zh: '供已登录会员使用的文件。本页的链接仅对您本人有效，并会在一段时间后过期。他人打开时无法访问文件。'
+      hu: 'Dokumentumok bejelentkezett tagoknak. Az oldal hivatkozásai személyesen Önnek szólnak, és egy idő után lejárnak. Ha valaki más nyitja meg őket, a fájl zárva marad.'
+  - id: members
+    type: plugin
+    ctype: uploads
+    header:
+      en: 'Profile and access'
+      de: 'Profil und Zugang'
+      zh: '个人资料与访问权限'
+      hu: 'Profil és hozzáférés'
+    set: &options {filelink_size: 1, uploads_description: 1, uploads_type: 1}
+  - id: workshops
+    type: plugin
+    ctype: uploads
+    header:
+      en: 'Workshop materials'
+      de: 'Workshop-Unterlagen'
+      zh: '工作坊资料'
+      hu: 'Műhelymunka anyagai'
+    set: *options
+  - id: meetings
+    type: plugin
+    ctype: uploads
+    header:
+      en: 'Meeting templates'
+      de: 'Vorlagen für Besprechungen'
+      zh: '会议模板'
+      hu: 'Megbeszéléssablonok'
+    set: *options
+  - id: team
+    type: plugin
+    ctype: uploads
+    header:
+      en: 'For the project team'
+      de: 'Für das Projektteam'
+      zh: '面向项目团队'
+      hu: 'A projektcsapatnak'
+    set: *options
+  - id: groups
+    type: callout
+    variant: info
+    header:
+      en: 'One more list for one group'
+      de: 'Eine weitere Liste für eine Gruppe'
+      zh: '另一个仅供特定用户组的列表'
+      hu: 'Még egy lista egyetlen csoportnak'
+    html:
+      en: '<p>Members of the group “Project team” see an additional list on this page. Demo accounts do not belong to that group.</p>'
+      de: '<p>Mitglieder der Gruppe „Project team“ sehen auf dieser Seite eine zusätzliche Liste. Demokonten gehören nicht zu dieser Gruppe.</p>'
+      zh: '<p>“Project team”用户组的成员会在此页面看到额外的列表。演示账户不属于该用户组。</p>'
+      hu: '<p>A „Project team” csoport tagjai egy további listát is látnak ezen az oldalon. A demófiókok nem tartoznak ebbe a csoportba.</p>'

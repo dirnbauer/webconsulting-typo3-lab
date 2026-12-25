@@ -11,7 +11,7 @@ const film = (definition) => featureFilm({ section: 'features', music: 'calm', .
 
 export default Object.fromEntries([
     film({
-        id: 'desiderio', page: 1073, name: 'Desiderio', music: 'bright',
+        id: 'desiderio', section: 'desiderio', slug: 'design-system', page: 1073, name: 'Desiderio', music: 'bright',
         accent: '#c4b5fd', palette: ['#7c5cff', '#e08a36', '#2c5a52'],
         hook: { head: 'Every relaunch, <em>the same sections.</em>', say: 'Every relaunch, you build the same heroes, pricing tables and footers again. A new brand colour means another deployment.' },
         title: { sub: '244 finished content elements for TYPO3', key: 'webconsulting/desiderio', say: 'Desiderio gives editors 244 finished content elements, in ten groups.' },
@@ -25,7 +25,7 @@ export default Object.fromEntries([
         end: { head: 'Finished pages, <em>without template work.</em>', cta: 'See all elements', url: 'typo3-lab.webconsulting.at/content-types/', install: 'composer require webconsulting/desiderio', note: 'Innesto turns shadcn components into new elements in one command', say: 'Desiderio. Browse all 244 elements in the lab.' },
     }),
     film({
-        id: 'innesto', page: 8180, name: 'Innesto', music: 'bright',
+        id: 'innesto', section: 'desiderio', page: 8180, name: 'Innesto', music: 'bright',
         accent: '#c4b5fd', palette: ['#7c5cff', '#2c5a52', '#e08a36'],
         hook: { head: 'Great components, <em>written for React.</em>', say: 'The shadcn and Magic UI registries publish hundreds of polished components, all written for React.' },
         title: { sub: '19 registry components as content elements', key: 'webconsulting/innesto', say: 'Innesto turns them into TYPO3 content elements, in your Desiderio theme.' },
@@ -51,7 +51,7 @@ export default Object.fromEntries([
         end: { head: 'Meta’s design system, <em>on TYPO3.</em>', cta: 'View on GitHub', url: 'github.com/dirnbauer/astryx-typo3', install: 'composer require webconsulting/astryx-typo3', note: 'Fluid renders on the server · contrast checked against WCAG 2.2 AA', say: 'Astryx for TYPO3. Fluid on the server, with no build step.' },
     }),
     film({
-        id: 'blog', page: 1072, name: 'TYPO3 Blog',
+        id: 'blog', section: 'desiderio/extensions', page: 1072, name: 'TYPO3 Blog',
         accent: '#f0c38e', palette: ['#c7863f', '#2c5a52', '#3a2f6a'],
         hook: { head: 'A blog that feels <em>like another tool.</em>', say: 'Many blog add-ons keep posts in their own tables, with their own editor and their own rules.' },
         title: { sub: 'Posts are pages, styled by Desiderio', key: 't3g/blog', say: 'The TYPO3 Blog extension turns pages into posts, and Desiderio gives them your theme.' },
@@ -61,10 +61,10 @@ export default Object.fromEntries([
             { image: 'Frontend/frontend-feature-blog-post-ce13ec7b.webp', eyebrow: 'Post', head: 'Metadata and a featured image', say: 'Posts open with the date, the title, a teaser and the reading time.' },
             { image: 'Frontend/frontend-feature-blog-comments-41108afd.webp', eyebrow: 'Comments', head: 'Comments you approve', say: 'Readers comment under the post, and editors can approve each comment first.' },
         ],
-        end: { head: 'Blogging with <em>the pages you know.</em>', cta: 'Read the docs', url: 'typo3-lab.webconsulting.at/features/blog/', install: 'composer require t3g/blog', note: 'Two templates, Classic and Modern, in light and dark mode', say: 'TYPO3 Blog, styled by Desiderio.' },
+        end: { head: 'Blogging with <em>the pages you know.</em>', cta: 'Read the docs', url: 'typo3-lab.webconsulting.at/desiderio/extensions/blog/', install: 'composer require t3g/blog', note: 'Two templates, Classic and Modern, in light and dark mode', say: 'TYPO3 Blog, styled by Desiderio.' },
     }),
     film({
-        id: 'news', page: 8181, name: 'News',
+        id: 'news', section: 'desiderio/extensions', page: 8181, name: 'News',
         accent: '#f0c38e', palette: ['#c7863f', '#2c5a52', '#4a57ff'],
         hook: { head: 'Every news list <em>gets styled again.</em>', say: 'The News extension is the standard for articles in TYPO3, but every project restyles its list and its articles.' },
         title: { sub: 'Articles and releases in your theme', key: 'georgringer/news', say: 'Desiderio’s templates give News your theme, from the list to the article.' },
@@ -146,7 +146,7 @@ export default Object.fromEntries([
         end: { head: 'Edit images <em>where they live.</em>', cta: 'View on GitHub', url: 'github.com/dirnbauer/typo3-image-workbench', install: 'composer require webconsulting/image-workbench', note: 'Model, budget and costs managed centrally in nr-llm', say: 'Image Workbench for TYPO3.' },
     }),
     film({
-        id: 'solr', page: 1074, name: 'Apache Solr',
+        id: 'solr', section: 'desiderio/extensions', page: 1074, name: 'Apache Solr',
         accent: '#fdba74', palette: ['#d9411e', '#2c5a52', '#4a57ff'],
         hook: { head: 'Good search, <em>off-brand results.</em>', say: 'Solr finds your content, but its default templates look like another site.' },
         title: { sub: 'Search results in your design, with Desiderio', key: 'apache-solr-for-typo3/solr', say: 'Desiderio’s templates give Solr’s results, filters and page numbers your theme.' },
@@ -155,10 +155,10 @@ export default Object.fromEntries([
             { image: 'Frontend/frontend-feature-solr-active-filter-4d0c9899.webp', eyebrow: 'Filters', head: 'One click narrows the results', say: 'Active filters show as chips, and every option keeps its own count.' },
             { image: 'Frontend/frontend-feature-solr-dark-mode-31146e1f.webp', eyebrow: 'Dark mode', head: 'The same page in dark mode', say: 'Switch the preset or dark mode, and search follows, with no CSS of its own.' },
         ],
-        end: { head: 'Search that <em>looks like your site.</em>', cta: 'Read the docs', url: 'typo3-lab.webconsulting.at/features/solr/', install: 'composer require apache-solr-for-typo3/solr', note: 'Labelled page numbers and filters, ready for screen readers', say: 'Apache Solr, styled by Desiderio.' },
+        end: { head: 'Search that <em>looks like your site.</em>', cta: 'Read the docs', url: 'typo3-lab.webconsulting.at/desiderio/extensions/solr/', install: 'composer require apache-solr-for-typo3/solr', note: 'Labelled page numbers and filters, ready for screen readers', say: 'Apache Solr, styled by Desiderio.' },
     }),
     film({
-        id: 'powermail', page: 1076, name: 'Powermail',
+        id: 'powermail', section: 'desiderio/extensions', page: 1076, name: 'Powermail',
         accent: '#fdba74', palette: ['#e08a36', '#2c5a52', '#4a57ff'],
         hook: { head: 'Forms are where <em>leads get lost.</em>', say: 'Long forms put people off, spam fills the inbox, and many captchas make visitors solve puzzles.' },
         title: { sub: 'Forms your editors build, in your theme', key: 'in2code/powermail', say: 'Powermail lets editors build forms in the backend, and Desiderio styles every field.' },
@@ -168,7 +168,7 @@ export default Object.fromEntries([
             { image: 'Frontend/frontend-feature-powermail-final-step-25b84154.webp', eyebrow: 'Final step', head: 'Consent and spam protection', say: 'Long forms split into steps, and Friendly Captcha guards the last one.' },
             { image: 'Frontend/frontend-feature-powermail-dark-mode-ae44bd50.webp', eyebrow: 'Dark mode', head: 'Every field in your theme', say: 'Every field follows the theme preset, in light and dark mode.' },
         ],
-        end: { head: 'Forms without <em>a developer.</em>', cta: 'Read the docs', url: 'typo3-lab.webconsulting.at/features/powermail/', install: 'composer require in2code/powermail', note: '19 field partials, one per Powermail field type', say: 'Powermail, styled by Desiderio.' },
+        end: { head: 'Forms without <em>a developer.</em>', cta: 'Read the docs', url: 'typo3-lab.webconsulting.at/desiderio/extensions/powermail/', install: 'composer require in2code/powermail', note: '19 field partials, one per Powermail field type', say: 'Powermail, styled by Desiderio.' },
     }),
     film({
         id: 'workos', page: 1075, name: 'WorkOS Auth',

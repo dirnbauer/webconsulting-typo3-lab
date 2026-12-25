@@ -1,26 +1,20 @@
-<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" data-namespace-typo3-fluid="true">
-
-<section class="workos-auth-plugin workos-ui workos-ui--auth" aria-label="{f:translate(key: 'workos_auth.messages:frontend.magicauth.checkEmail')}">
+<html
+    xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers"
+    xmlns:d="http://typo3.org/ns/Webconsulting/Desiderio/Components/ComponentCollection"
+    data-namespace-typo3-fluid="true"
+>
+<section class="workos-ui workos-ui--auth" aria-label="{f:translate(key: 'workos_auth.messages:frontend.magicauth.checkEmail')}">
     <f:if condition="{configured}">
         <f:then>
-            <div class="workos-card" data-slot="card">
-                <div class="workos-card__header" data-slot="card-header">
-                    <h2 class="workos-card__title" id="workos-magic-code-title"><f:translate key="workos_auth.messages:frontend.magicauth.checkEmail" /></h2>
-                    <p class="workos-card__description"><f:translate key="workos_auth.messages:frontend.magicauth.codeSent" arguments="{email: magicAuthEmail}" /></p>
-                </div>
+            <f:render partial="Section" arguments="{title: '{f:translate(key: \'workos_auth.messages:frontend.magicauth.checkEmail\')}', description: '{f:translate(key: \'workos_auth.messages:frontend.magicauth.codeSent\', arguments: {email: magicAuthEmail})}'}" contentAs="content">
                 <f:form action="magicAuthVerify" method="post" class="workos-form" requestToken="{requestToken}">
-                    <label class="workos-field">
-                        <span class="workos-label"><f:translate key="workos_auth.messages:frontend.magicauth.verifyCode" /></span>
-                        <input class="workos-input workos-input--code" data-slot="input" type="text" name="code" required="required" autofocus="autofocus" autocomplete="one-time-code" inputmode="numeric" pattern="[0-9]*" maxlength="6" placeholder="000000" />
-                    </label>
-                    <button type="submit" class="workos-button workos-button--block" data-slot="button"><f:translate key="workos_auth.messages:frontend.magicauth.verifyCode" /></button>
+                    <f:render partial="Field" arguments="{id: 'workos-code', name: 'code', label: '{f:translate(key: \'workos_auth.messages:frontend.magicauth.verifyCode\')}', placeholder: '123456', class: 'workos-code-input', required: 1, attributes: {autofocus: 'autofocus', autocomplete: 'one-time-code', inputmode: 'numeric', pattern: '[0-9]*', maxlength: 6}}" />
+                    <d:atom.button type="submit" class="w-full"><f:translate key="workos_auth.messages:frontend.magicauth.verifyCode" /></d:atom.button>
                 </f:form>
-                <p class="workos-footnote"><f:link.action action="show"><f:translate key="workos_auth.messages:frontend.magicauth.backToSignIn" /></f:link.action></p>
-            </div>
+                <p class="workos-footnote text-sm text-muted-foreground"><d:atom.link href="{f:uri.action(action: 'show')}"><f:translate key="workos_auth.messages:frontend.magicauth.backToSignIn" /></d:atom.link></p>
+            </f:render>
         </f:then>
-        <f:else>
-            <div class="workos-alert workos-alert--warning" role="status" data-slot="alert"><f:translate key="workos_auth.messages:common.notConfigured" /></div>
-        </f:else>
+        <f:else><f:render partial="Alert" arguments="{type: 'warning', message: '{f:translate(key: \'workos_auth.messages:common.notConfigured\')}'}" /></f:else>
     </f:if>
 </section>
 </html>

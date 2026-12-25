@@ -4,9 +4,9 @@
   "slug": "/content-types/leads-conversion",
   "title": "Leads & Conversion: overview film",
   "header": "Leads & Conversion in 37 seconds",
-  "description": "<p>Turn visits into leads without a developer. A narrated tour, recorded in this TYPO3 v14 lab, with English captions.</p>",
-  "mp4": "content-types-leads-conversion-2bce54da.mp4",
-  "poster": "content-types-leads-conversion-poster-2bce54da.webp",
+  "description": "<p>Leads and Conversion has 24 elements that turn visits into enquiries. Every form is a real TYPO3 form.</p><p>Let visitors book a meeting, request a demo or sign up for your newsletter. Pick the form that fits the page.</p>",
+  "mp4": "content-types-leads-conversion-68a65020.mp4",
+  "poster": "content-types-leads-conversion-poster-c750d88a.webp",
   "vtt": "content-types-leads-conversion-5be33100.en.vtt",
   "duration": 36.525,
   "width": 1920,
@@ -38,9 +38,21 @@
     "burnedIn": false
   },
   "bytes": {
-    "mp4": 2471580,
-    "poster": 46018,
-    "vtt": 511
+    "mp4": 3179140,
+    "poster": 92798,
+    "vtt": 511,
+    "captionTracks": {
+      "en": 511,
+      "de": 628,
+      "hu": 750,
+      "zh": 559
+    }
   },
-  "generator": "packages/site_package/Build/Film/render-films.mjs"
+  "generator": "packages/site_package/Build/Film/render-films.mjs",
+  "captionTracks": {
+    "en": "content-types-leads-conversion-5be33100.en.vtt",
+    "de": "content-types-leads-conversion-5be33100.de.vtt",
+    "hu": "content-types-leads-conversion-5be33100.hu.vtt",
+    "zh": "content-types-leads-conversion-5be33100.zh.vtt"
+  }
 }

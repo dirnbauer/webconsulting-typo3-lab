@@ -1,0 +1,65 @@
+<?php
+
+// Analysis-only contracts for the two events consumed by PhoneFields.
+namespace In2code\Powermail\Domain\Model;
+
+class Field
+{
+    public function getType(): string {}
+    public function getMarker(): string {}
+    public function getValidation(): int {}
+}
+
+class Answer
+{
+    public function getField(): ?Field {}
+    public function getValue(): string|array|int|null {}
+}
+
+class Mail
+{
+    /** @return iterable<Answer> */
+    public function getAnswers(): iterable {}
+}
+
+namespace In2code\Powermail\Domain\Validator;
+
+class CustomValidator
+{
+    public function setErrorAndMessage(\In2code\Powermail\Domain\Model\Field $field, string $label): void {}
+}
+
+namespace In2code\Powermail\Events;
+
+use In2code\Powermail\Domain\Model\Field;
+use In2code\Powermail\Domain\Model\Mail;
+use In2code\Powermail\Domain\Validator\CustomValidator;
+
+final class ValidationDataAttributeViewHelperEvent
+{
+    public function getField(): Field {}
+    public function getAdditionalAttributes(): array {}
+    public function setAdditionalAttributes(array $attributes): self {}
+}
+
+final class CustomValidatorEvent
+{
+    public function getMail(): Mail {}
+    public function getCustomValidator(): CustomValidator {}
+}
+
+final class FormControllerInitializeObjectEvent
+{
+    /** @return array<string, mixed> */
+    public function getSettings(): array {}
+    /** @param array<string, mixed> $settings */
+    public function setSettings(array $settings): self {}
+}
+
+namespace In2code\Powermail\Domain\Validator;
+
+abstract class AbstractValidator
+{
+    /** @var array<string, mixed> */
+    protected array $flexForm = [];
+}

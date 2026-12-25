@@ -1,0 +1,76 @@
+key: styleguide
+slug: /desiderio/styleguide
+parent: root
+title: &name
+  en: Desiderio style guide
+  de: Desiderio Styleguide
+  hu: Desiderio stíluskalauz
+  zh: Desiderio 设计指南
+nav_title:
+  en: Style guide
+  de: Styleguide
+  zh: 设计指南
+  hu: Stíluskalauz
+description: &intro
+  en: 'Choose a TYPO3 theme. Preview its colours, type and components, then download the design guide or the complete set of tokens.'
+  de: 'Wählen Sie ein TYPO3-Theme. Prüfen Sie Farben, Schriften und Komponenten und laden Sie den Designleitfaden oder alle Tokens herunter.'
+  hu: 'Válasszon TYPO3-témát. Nézze meg a színeket, a betűtípusokat és a komponenseket, majd töltse le a tervezési útmutatót vagy az összes tokent.'
+  zh: '选择 TYPO3 主题，预览配色、字体和组件，然后下载设计指南或完整的设计令牌。'
+abstract: *intro
+blocks:
+  - id: intro
+    type: hero
+    layout: split
+    eyebrow:
+      en: 'Theme preview'
+      de: 'Theme-Vorschau'
+      hu: 'Téma előnézete'
+      zh: '主题预览'
+    header: *name
+    text:
+      en: 'Switch themes to compare colours, type and components. Download DESIGN.md for the design rules or TOKENS.md for the exact values behind the theme.'
+      de: 'Wechseln Sie das Theme und vergleichen Sie Farben, Schriften und Komponenten. In DESIGN.md finden Sie die Designregeln, in TOKENS.md die genauen Werte.'
+      hu: 'Váltson témát, és hasonlítsa össze a színeket, a betűtípusokat és a komponenseket. A DESIGN.md a tervezési szabályokat, a TOKENS.md a pontos értékeket tartalmazza.'
+      zh: '切换主题，比较配色、字体和组件。下载 DESIGN.md 查看设计规范，或下载 TOKENS.md 获取主题的具体数值。'
+    image:
+      library: Library
+      file: lib-editorial-studio-c9fa5521.webp
+    link: t3://page?uid=1311
+    link_text:
+      en: 'Try the themes'
+      de: 'Themes ausprobieren'
+      hu: 'Témák kipróbálása'
+      zh: '试用主题'
+    link2: t3://page?uid=1093
+    link2_text:
+      en: 'Browse content elements'
+      de: 'Content-Elemente ansehen'
+      hu: 'Tartalmi elemek böngészése'
+      zh: '浏览内容元素'
+  - id: handoff
+    type: section
+    anchor: handoff
+    header:
+      en: 'Which file should I share?'
+      de: 'Welche Datei gebe ich weiter?'
+      hu: 'Melyik fájlt osszam meg?'
+      zh: '该分享哪个文件？'
+  - id: files
+    type: text
+    html:
+      en: >-
+        <p><strong>For a design review, share design.md.</strong> Say you’re adding a booking form. The guide shows which font to use, how rounded the corners are and how to make the main action stand out from Cancel.</p>
+        <p><strong>For development, share tokens.md.</strong> Use <code>--primary</code> for the booking button and <code>--primary-foreground</code> for its label. The file lists the CSS values for both light and dark mode. When you change themes, the names stay the same.</p>
+        <p>Try switching from Lagoon to Forest above. Only the preview changes. Both downloads follow your selection and include both modes.</p>
+      de: >-
+        <p><strong>Für die Designabstimmung eignet sich design.md.</strong> Sie planen zum Beispiel ein Buchungsformular. Der Leitfaden zeigt, welche Schrift dazu passt, wie stark die Ecken abgerundet sind und wie sich „Buchen“ von „Abbrechen“ abhebt.</p>
+        <p><strong>Für die Entwicklung geben Sie tokens.md weiter.</strong> Verwenden Sie <code>--primary</code> für den Button „Buchen“ und <code>--primary-foreground</code> für die Beschriftung. Die Datei enthält die CSS-Werte für Light Mode und Dark Mode. Die Namen bleiben beim Theme-Wechsel gleich.</p>
+        <p>Wechseln Sie oben von Lagoon zu Forest. Das verändert nur die Vorschau. Beide Downloads enthalten das gewählte Theme für beide Modi.</p>
+      hu: >-
+        <p><strong>A látványterv egyeztetéséhez a design.md fájlt ossza meg.</strong> Ha például foglalási űrlapot tervez, az útmutató megmutatja, milyen betűtípust és sarokkerekítést használjon, és hogyan emelje ki a „Foglalás” gombot a „Mégse” mellett.</p>
+        <p><strong>A fejlesztőknek a tokens.md fájlt küldje el.</strong> A „Foglalás” gomb hátterét a <code>--primary</code>, a felirat színét a <code>--primary-foreground</code> adja meg. A fájl a világos és a sötét mód CSS-értékeit is tartalmazza. A változók neve témaváltáskor is ugyanaz marad.</p>
+        <p>Váltson fent a Lagoon témáról a Forest témára. Csak az előnézet változik. Mindkét fájl a kiválasztott téma mindkét módját tartalmazza.</p>
+      zh: >-
+        <p><strong>评审设计时，分享 design.md。</strong>例如，设计预订表单时，可以查看该用什么字体、圆角多大，以及如何让“预订”按钮比“取消”按钮更醒目。</p>
+        <p><strong>交给开发人员时，分享 tokens.md。</strong>用 <code>--primary</code> 设置“预订”按钮的背景色，用 <code>--primary-foreground</code> 设置文字颜色。文件列出了浅色和深色模式下的 CSS 值。切换主题时，变量名保持不变。</p>
+        <p>试着在上方将 Lagoon 切换为 Forest。只有预览区域会改变。两份下载文件都包含所选主题的浅色和深色模式。</p>

@@ -1,0 +1,262 @@
+# Sample jobs of /desiderio/extensions/jobs, written by sitepackage:seed-jobs. Employers,
+# people and positions are invented; cities and postal codes are real.
+locations:
+  vienna:
+    postalCode: '1020'
+    country: AT
+    name:
+      en: Vienna
+      de: Wien
+      zh: 维也纳
+      hu: Bécs
+  graz:
+    postalCode: '8010'
+    country: AT
+    name:
+      en: Graz
+      de: Graz
+      zh: 格拉茨
+      hu: Graz
+    region:
+      en: Styria
+      de: Steiermark
+      zh: 施蒂利亚州
+      hu: Stájerország
+  linz:
+    postalCode: '4020'
+    country: AT
+    name:
+      en: Linz
+      de: Linz
+      zh: 林茨
+      hu: Linz
+    region:
+      en: 'Upper Austria'
+      de: Oberösterreich
+      zh: 上奥地利州
+      hu: Felső-Ausztria
+  salzburg:
+    postalCode: '5020'
+    country: AT
+    name:
+      en: Salzburg
+      de: Salzburg
+      zh: 萨尔茨堡
+      hu: Salzburg
+  innsbruck:
+    postalCode: '6020'
+    country: AT
+    name:
+      en: Innsbruck
+      de: Innsbruck
+      zh: 因斯布鲁克
+      hu: Innsbruck
+    region:
+      en: Tyrol
+      de: Tirol
+      zh: 蒂罗尔州
+      hu: Tirol
+  berlin:
+    postalCode: '10115'
+    country: DE
+    name:
+      en: Berlin
+      de: Berlin
+      zh: 柏林
+      hu: Berlin
+  hamburg:
+    postalCode: '20457'
+    country: DE
+    name:
+      en: Hamburg
+      de: Hamburg
+      zh: 汉堡
+      hu: Hamburg
+  munich:
+    postalCode: '80331'
+    country: DE
+    name:
+      en: Munich
+      de: München
+      zh: 慕尼黑
+      hu: München
+    region:
+      en: Bavaria
+      de: Bayern
+      zh: 巴伐利亚州
+      hu: Bajorország
+  cologne:
+    postalCode: '50667'
+    country: DE
+    name:
+      en: Cologne
+      de: Köln
+      zh: 科隆
+      hu: Köln
+    region:
+      en: 'North Rhine-Westphalia'
+      de: Nordrhein-Westfalen
+      zh: 北莱茵-威斯特法伦州
+      hu: Észak-Rajna-Vesztfália
+  leipzig:
+    postalCode: '04109'
+    country: DE
+    name:
+      en: Leipzig
+      de: Leipzig
+      zh: 莱比锡
+      hu: Lipcse
+    region:
+      en: Saxony
+      de: Sachsen
+      zh: 萨克森州
+      hu: Szászország
+  zurich:
+    postalCode: '8001'
+    country: CH
+    name:
+      en: Zurich
+      de: Zürich
+      zh: 苏黎世
+      hu: Zürich
+  basel:
+    postalCode: '4051'
+    country: CH
+    name:
+      en: Basel
+      de: Basel
+      zh: 巴塞尔
+      hu: Bázel
+  lucerne:
+    postalCode: '6003'
+    country: CH
+    name:
+      en: Lucerne
+      de: Luzern
+      zh: 卢塞恩
+      hu: Luzern
+  budapest:
+    postalCode: '1051'
+    country: HU
+    name:
+      en: Budapest
+      de: Budapest
+      zh: 布达佩斯
+      hu: Budapest
+  szeged:
+    postalCode: '6720'
+    country: HU
+    name:
+      en: Szeged
+      de: Szeged
+      zh: 塞格德
+      hu: Szeged
+    region:
+      en: 'Csongrád-Csanád County'
+      de: 'Komitat Csongrád-Csanád'
+      zh: 琼格拉德-乔纳德州
+      hu: 'Csongrád-Csanád vármegye'
+  gyor:
+    postalCode: '9021'
+    country: HU
+    name:
+      en: Győr
+      de: Győr
+      zh: 杰尔
+      hu: Győr
+    region:
+      en: 'Győr-Moson-Sopron County'
+      de: 'Komitat Győr-Moson-Sopron'
+      zh: 杰尔-莫松-肖普朗州
+      hu: 'Győr-Moson-Sopron vármegye'
+  shanghai:
+    postalCode: '200120'
+    country: CN
+    name:
+      en: Shanghai
+      de: Shanghai
+      zh: 上海
+      hu: Sanghaj
+  shenzhen:
+    postalCode: '518000'
+    country: CN
+    name:
+      en: Shenzhen
+      de: Shenzhen
+      zh: 深圳
+      hu: Sencsen
+    region:
+      en: Guangdong
+      de: Guangdong
+      zh: 广东省
+      hu: Kuangtung
+  suzhou:
+    postalCode: '215000'
+    country: CN
+    name:
+      en: Suzhou
+      de: Suzhou
+      zh: 苏州
+      hu: Szucsou
+    region:
+      en: Jiangsu
+      de: Jiangsu
+      zh: 江苏省
+      hu: Csiangszu
+  chengdu:
+    postalCode: '610000'
+    country: CN
+    name:
+      en: Chengdu
+      de: Chengdu
+      zh: 成都
+      hu: Csengtu
+    region:
+      en: Sichuan
+      de: Sichuan
+      zh: 四川省
+      hu: Szecsuan
+  remote:
+    postalCode: ''
+    country: ''
+    name:
+      en: Remote
+      de: Remote
+      zh: 远程办公
+      hu: Távmunka
+requirements:
+  austria:
+    type: Country
+    name:
+      en: Austria
+      de: Österreich
+      zh: 奥地利
+      hu: Ausztria
+  germany:
+    type: Country
+    name:
+      en: Germany
+      de: Deutschland
+      zh: 德国
+      hu: Németország
+  hungary:
+    type: Country
+    name:
+      en: Hungary
+      de: Ungarn
+      zh: 匈牙利
+      hu: Magyarország
+  china:
+    type: Country
+    name:
+      en: China
+      de: China
+      zh: 中国
+      hu: Kína
+  eu:
+    type: AdministrativeArea
+    name:
+      en: 'European Union'
+      de: 'Europäische Union'
+      zh: 欧盟
+      hu: 'Európai Unió'

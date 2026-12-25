@@ -27,6 +27,7 @@ const closer = (head, eyebrow, cue, pending, was) => ({ pending, was, label: { e
 export default Object.fromEntries([hubFilm({
     id: 'lab-overview',
     name: 'The webconsulting TYPO3 lab',
+    header: 'A tour of the TYPO3 Lab',
     title: 'Everything we build for TYPO3 v14',
     audience: 'One installation for agencies and their clients to click through.',
     page: 2232,

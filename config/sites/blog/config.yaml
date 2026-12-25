@@ -4,7 +4,7 @@ baseVariants:
     base: 'https://typo3-lab.webconsulting.at/blog/'
     condition: 'applicationContext == "Production"'
   -
-    base: '%env(TYPO3_STAGING_BASE_URL)%/blog/'
+    base: 'https://staging.typo3-lab.webconsulting.at/blog/'
     condition: 'applicationContext == "Production/Staging"'
 dependencies:
   - georgringer/news
@@ -88,9 +88,12 @@ routeEnhancers:
         _controller: 'News::detail'
         _arguments:
           news-title: news
+      # Keep the former unnumbered pagination URL reachable.
+      -
+        routePath: '/page'
+        _controller: 'News::list'
     defaultController: 'News::list'
-    defaults:
-      page: '0'
+    # A default page of zero produces a spurious /page on unpaginated URLs.
     aspects:
       news-title:
         type: NewsTitle
@@ -102,8 +105,6 @@ routeEnhancers:
         type: NewsCategory
       tag-name:
         type: NewsTag
-settings:
-  news.pages.detail: 42
 solr_enabled_read: true
 solr_host_read: typo3-solr
 solr_path_read: /

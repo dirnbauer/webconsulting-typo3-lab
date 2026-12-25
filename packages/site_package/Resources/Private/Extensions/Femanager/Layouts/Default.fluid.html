@@ -1,0 +1,25 @@
+<html xmlns:d="http://typo3.org/ns/Webconsulting/Desiderio/Components/ComponentCollection" data-namespace-typo3-fluid="true">
+<div class="tx-femanager">
+    <f:if condition="{user}">
+        <f:asset.script identifier="member-profile-navigation" src="EXT:site_package/Resources/Public/JavaScript/member-profile.js" type="module"/>
+        <f:asset.css identifier="member-profile-navigation" href="EXT:site_package/Resources/Public/Css/member-profile.css"/>
+        <nav class="member-profile-nav" aria-labelledby="member-profile-heading" hidden>
+            <h2 id="member-profile-heading"><f:translate key="LLL:EXT:site_package/Resources/Private/Language/members.xlf:profile.overview"/></h2>
+            <ul></ul>
+            <template data-link>
+                <li><d:atom.button href="#" variant="ghost" size="sm"><span data-label></span></d:atom.button></li>
+            </template>
+            <f:for each="{0: 'user', 1: 'phone', 2: 'map-pin', 3: 'lock', 4: 'mail', 5: 'database', 6: 'x-circle', 7: 'settings'}" as="icon">
+                <template data-symbol="{icon}"><d:atom.icon name="{icon}" size="sm"/></template>
+            </f:for>
+            <template data-back>
+                <d:atom.button href="#profile-overview" variant="ghost" size="sm" class="member-profile-back">
+                    <d:atom.icon name="arrow-up" size="sm"/>
+                    <f:translate key="LLL:EXT:site_package/Resources/Private/Language/members.xlf:profile.back"/>
+                </d:atom.button>
+            </template>
+        </nav>
+    </f:if>
+    <f:render section="main"/>
+</div>
+</html>

@@ -5,6 +5,18 @@ set -eu
 # were last touched before this moment (see the release step at the end).
 container_started=$(date +%s)
 
+# Docker gives the container a short hostname. Sendmail waits a minute for
+# DNS on every invocation unless it can resolve that name to a qualified alias.
+if [ -x /usr/sbin/sendmail ]; then
+    mail_host=$(hostname)
+    case "$mail_host" in
+        *.*) ;;
+        *) if ! grep -Fq " $mail_host.internal $mail_host" /etc/hosts; then
+               printf '127.0.0.1 %s.internal %s\n' "$mail_host" "$mail_host" >> /etc/hosts
+           fi ;;
+    esac
+fi
+
 # Opt-in custody validation must fail before startup writes or migrations.
 # Run as Apache's user so a root-readable but runtime-unreadable file fails.
 if [ -n "${TYPO3_VAULT_MASTER_KEY_FILE:-}" ]; then
@@ -17,39 +29,7 @@ if [ -n "${TYPO3_VAULT_MASTER_KEY_FILE:-}" ]; then
     su -s /bin/sh -c 'exec php /var/www/html/docker/coolify/validate-vault-master-key.php' www-data
 fi
 
-if [ -z "${BASIC_AUTH_USER:-}" ] || [ -z "${BASIC_AUTH_PASSWORD:-}" ]; then
-    echo "BASIC_AUTH_USER and BASIC_AUTH_PASSWORD are required" >&2
-    exit 1
-fi
-
 umask 077
-htpasswd -bcB /etc/apache2/typo3-lab.htpasswd "${BASIC_AUTH_USER}" "${BASIC_AUTH_PASSWORD}" >/dev/null
-chown root:www-data /etc/apache2/typo3-lab.htpasswd
-chmod 0640 /etc/apache2/typo3-lab.htpasswd
-
-# Addresses that skip the lab login (apache-vhost.conf includes this file in
-# its RequireAny). TYPO3_LAB_ALLOWED_IPS holds IPs or CIDR ranges, separated by
-# spaces or commas; it lives in Coolify, not in this public repository. PHP
-# validates every entry as a full IPv4 or IPv6 address with an optional prefix
-# (IPv4 /8 to /32, IPv6 /16 to /128), so a typo can neither inject directives,
-# break Apache's start nor open the lab to the whole internet (/0).
-allowed_ips_conf=/etc/apache2/typo3-lab-allowed-ips.conf
-TYPO3_LAB_ALLOWED_IPS="${TYPO3_LAB_ALLOWED_IPS:-}" php -r '
-    foreach (preg_split("/[\s,]+/", (string)getenv("TYPO3_LAB_ALLOWED_IPS"), -1, PREG_SPLIT_NO_EMPTY) as $entry) {
-        [$ip, $prefix] = array_pad(explode("/", $entry, 2), 2, null);
-        $v4 = filter_var($ip, FILTER_VALIDATE_IP, FILTER_FLAG_IPV4) !== false;
-        $v6 = !$v4 && filter_var($ip, FILTER_VALIDATE_IP, FILTER_FLAG_IPV6) !== false;
-        $ok = ($v4 || $v6) && ($prefix === null || (ctype_digit($prefix)
-            && (int)$prefix >= ($v4 ? 8 : 16) && (int)$prefix <= ($v4 ? 32 : 128)));
-        if ($ok) {
-            echo "Require ip ", $entry, "\n";
-        } else {
-            fwrite(STDERR, "entrypoint: ignoring invalid TYPO3_LAB_ALLOWED_IPS entry\n");
-        }
-    }
-' > "$allowed_ips_conf"
-chmod 0644 "$allowed_ips_conf"
-
 mkdir -p \
     /run/typo3-secrets \
     /var/www/html/config/system \
@@ -58,34 +38,38 @@ mkdir -p \
     /var/www/html/public/typo3temp/assets/images \
     /var/www/html/var
 
-if [ ! -s /run/typo3-secrets/encryption-key ]; then
-    php -r 'echo bin2hex(random_bytes(48));' > /run/typo3-secrets/encryption-key
-fi
+if [ -n "${LAB_WEB_REVISION:-}" ]; then
+    # Another release is serving from these volumes. Only the nested cache
+    # and the image-local config and temporary assets belong to this boot.
+    test -s /run/typo3-secrets/encryption-key
+    grep -q ' /var/www/html/var/cache ' /proc/self/mountinfo
+    chown www-data:www-data /var/www/html/var/cache
+    chown -R www-data:www-data /var/www/html/config/system /var/www/html/public/typo3temp
+    export TYPO3_RUN_SETUP=0 TYPO3_RUN_WIZARDS=0 TYPO3_FLUSH_PAGE_CACHE=0 TYPO3_LANGUAGE_UPDATE=0
+    export TYPO3_CHAT_CLEANUP=0 TYPO3_CHAT_RELEASE=0 TYPO3_AGENTNEXUS_CLEANUP=0 TYPO3_CHAT_WORKERS=0
+    export TYPO3_CACHE_WARMUP=1
+else
+    if [ ! -s /run/typo3-secrets/encryption-key ]; then
+        php -r 'echo bin2hex(random_bytes(48));' > /run/typo3-secrets/encryption-key
+    fi
 
-chown -R www-data:www-data \
-    /run/typo3-secrets \
-    /var/www/html/public/fileadmin \
-    /var/www/html/public/typo3temp \
-    /var/www/html/var
-chmod 0700 /run/typo3-secrets
-chmod 0600 /run/typo3-secrets/encryption-key
-# Keep config/system and additional.php root-owned and read-only for www-data so
-# HardeningProvider's files.codeWritable check passes; only settings.php stays
-# writable for TYPO3's ConfigurationManager (extension:setup, seed-ai-stack).
-chown root:www-data /var/www/html/config/system
-chmod 0750 /var/www/html/config/system
-find /var/www/html/config/system -type f -exec chown root:www-data {} + -exec chmod 0644 {} +
-if [ -f /var/www/html/config/system/settings.php ]; then
-    chown www-data:www-data /var/www/html/config/system/settings.php
-    chmod 0640 /var/www/html/config/system/settings.php
+    chown -R www-data:www-data \
+        /run/typo3-secrets \
+        /var/www/html/config/system \
+        /var/www/html/public/fileadmin \
+        /var/www/html/public/typo3temp \
+        /var/www/html/var
+    chmod 0755 /var/www/html/public/fileadmin /var/www/html/var
+    chmod 0700 /run/typo3-secrets
+    chmod 0600 /run/typo3-secrets/encryption-key
 fi
+chmod 0750 /var/www/html/config/system
+find /var/www/html/config/system -type f -exec chmod 0640 {} +
 chmod 0755 \
-    /var/www/html/public/fileadmin \
     /var/www/html/public/typo3temp \
     /var/www/html/public/typo3temp/assets \
     /var/www/html/public/typo3temp/assets/_processed_ \
-    /var/www/html/public/typo3temp/assets/images \
-    /var/www/html/var
+    /var/www/html/public/typo3temp/assets/images
 
 /usr/local/bin/typo3-provision-powermail-uploads
 
@@ -114,7 +98,10 @@ install -d -o www-data -g www-data -m 0700 /tmp/opcache
 # made the log useless to read and slow to search. Roll anything oversized at
 # start, keeping one previous generation, which bounds growth without a cron
 # daemon. Nothing is serving yet, so no writer holds these open.
+# Rolling releases (LAB_WEB_REVISION) share var/log with the web still serving
+# and skip this; there the host rotates (docker/rolling/typo3-lab-logs.logrotate).
 for log in /var/www/html/var/log/*.log; do
+    [ -z "${LAB_WEB_REVISION:-}" ] || break
     [ -f "$log" ] || continue
     size=$(wc -c < "$log")
     if [ "$size" -gt "${TYPO3_LOG_MAX_BYTES:-52428800}" ]; then
@@ -151,7 +138,7 @@ fi
 # stamped (without it a provider falls back to the strictest zone, and runs
 # lose their diagnostics, code and configuration tools), the never-applied 30 s
 # API timeout becomes 120 s, and well-known embedding models get their vector
-# size. nr-mcp-agent 0.39 (the Netresearch AI Chat): a stored English
+# size. nr-mcp-agent 0.39 (the Lufox AI Chat): a stored English
 # "waiting for approval" sentence is cleared; the messages of the chats from
 # its earlier install move from the conversation rows into their own table,
 # then each conversation gets its last-message time. All of them only fill or
@@ -214,7 +201,7 @@ if [ "${TYPO3_FLUSH_PAGE_CACHE:-1}" = "1" ]; then
         || echo "entrypoint: WARNING page cache flush failed; pages may render from the previous release" >&2
 fi
 
-# The Netresearch AI Chat (EXT:nr_mcp_agent) finds the nr-llm task it runs on
+# The Lufox AI Chat (EXT:nr_mcp_agent) finds the nr-llm task it runs on
 # by uid (llmTaskUid). The uid belongs to this database, and settings.php is
 # rebuilt from settings.php.example by every image, so the start writes it again
 # from the task's identifier ("backend-ai-chat"). It only reads the database and
@@ -287,6 +274,14 @@ if [ "${TYPO3_CACHE_WARMUP:-1}" = "1" ]; then
     echo "entrypoint: system caches built"
 fi
 
+if [ "${LAB_ROLE:-}" = worker ]; then
+    # No worker accepts a turn until this revision has passed the web probes.
+    touch /run/lab-worker-ready
+    while [ ! -f /run/lab-worker-active ]; do sleep 1; done
+    exec /usr/bin/setpriv --reuid=www-data --regid=www-data --init-groups \
+        sh docker/coolify/ai-chat-worker.sh
+fi
+
 # Chat workers (processingStrategy=worker, packages/site_package/
 # ext_localconf.php). Each loop keeps one `ai-chat:worker` alive and restarts it
 # whenever it ends (docker/coolify/ai-chat-worker.sh); one worker runs one turn
@@ -306,11 +301,11 @@ while [ "$worker" -lt "$chat_workers" ]; do
     su -s /bin/sh -c 'exec sh /var/www/html/docker/coolify/ai-chat-worker.sh' www-data </dev/null &
 done
 
-# Opt-in T3 Ops link checker worker (EXT:t3ops_linkchecker). Default 0 so it
-# never runs unexpectedly until T3OPS_LINKS_SECRET and the service user are set.
-if [ "${TYPO3_LINKS_WORKER:-0}" = "1" ]; then
-    echo "entrypoint: starting T3 Ops link checker worker loop"
-    su -s /bin/sh -c 'exec sh /var/www/html/docker/coolify/t3ops-links-worker.sh' www-data </dev/null &
+# Only server-side page counts. Failure must not stop Apache or allow unknown paths.
+if ! su -s /bin/sh -c 'cd /var/www/html && php -d memory_limit=1536M docker/coolify/statistics-pages.php' www-data > /run/lab-statistics.json; then
+    echo '{}' > /run/lab-statistics.json
+    echo "entrypoint: statistics disabled, could not read public paths" >&2
 fi
+chmod 0644 /run/lab-statistics.json
 
 exec docker-php-entrypoint "$@"

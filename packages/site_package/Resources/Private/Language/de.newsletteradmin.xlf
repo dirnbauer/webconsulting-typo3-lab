@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:1.2" version="1.2">
+  <file source-language="en" target-language="de" datatype="plaintext" original="EXT:site_package/Resources/Private/Language/newsletteradmin.xlf">
+    <body>
+      <trans-unit id="title"><source>Admin test mail</source><target>Admin-Testmail</target></trans-unit>
+      <trans-unit id="short_description"><source>Send a preview to your verified address</source><target>Vorschau an die bestätigte eigene Adresse senden</target></trans-unit>
+      <trans-unit id="description"><source>Send one real test email via Brevo to the designated administrator.</source><target>Eine echte Testmail über Brevo an das freigeschaltete Administratorkonto senden.</target></trans-unit>
+      <trans-unit id="hint"><source>Only the designated administrator can send a real test. No lists are used. Your account address is</source><target>Nur das freigeschaltete Administratorkonto kann eine echte Testmail senden. Es werden keine Listen verwendet. Deine Konto-Adresse ist</target></trans-unit>
+      <trans-unit id="send"><source>Send real test email</source><target>Echte Testmail senden</target></trans-unit>
+      <trans-unit id="sent"><source>Brevo accepted the test email.</source><target>Brevo hat die Testmail angenommen.</target></trans-unit>
+      <trans-unit id="failed"><source>No confirmation. Check your account permissions and inbox before trying again.</source><target>Keine Bestätigung. Bitte prüfe vor einem neuen Versuch deine Freigabe und dein Postfach.</target></trans-unit>
+      <trans-unit id="unavailable"><source>No draft is available for a live test in this environment.</source><target>In dieser Umgebung steht kein Entwurf für einen echten Test zur Verfügung.</target></trans-unit>
+    </body>
+  </file>
+</xliff>

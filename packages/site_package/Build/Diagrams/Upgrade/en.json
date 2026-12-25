@@ -1,0 +1,182 @@
+{
+  "schema_version": 2,
+  "diagram_type": "workflow",
+  "meta": {
+    "title": "The path to TYPO3 14",
+    "locale": "en",
+    "output": "typo3-upgrade-en.html",
+    "quality_profile": "showcase"
+  },
+  "lanes": [
+    {
+      "id": "team",
+      "label": "Project team"
+    },
+    {
+      "id": "upgrade",
+      "label": "Upgrade skill"
+    },
+    {
+      "id": "test",
+      "label": "Checks"
+    }
+  ],
+  "mainPath": [
+    "scope",
+    "before",
+    "migrate",
+    "specialists",
+    "compare",
+    "release",
+    "design"
+  ],
+  "nodes": [
+    {
+      "id": "scope",
+      "lane": "team",
+      "col": 0,
+      "type": "external",
+      "label": "Inventory",
+      "sublabel": "Pages and extensions",
+      "icon": "person"
+    },
+    {
+      "id": "before",
+      "lane": "test",
+      "col": 0,
+      "type": "database",
+      "label": "Baseline",
+      "sublabel": "Two identical runs",
+      "icon": "database"
+    },
+    {
+      "id": "migrate",
+      "lane": "upgrade",
+      "col": 1,
+      "type": "backend",
+      "label": "Update core",
+      "sublabel": "12 → 13.4 → 14.3",
+      "icon": "active"
+    },
+    {
+      "id": "specialists",
+      "lane": "upgrade",
+      "col": 2,
+      "type": "backend",
+      "label": "Specialist work",
+      "sublabel": "Blocks, search, roles",
+      "icon": "backend"
+    },
+    {
+      "id": "compare",
+      "lane": "test",
+      "col": 3,
+      "type": "security",
+      "label": "Compare",
+      "sublabel": "Same pages",
+      "icon": "decision"
+    },
+    {
+      "id": "fix",
+      "lane": "test",
+      "col": 4,
+      "type": "backend",
+      "label": "Targeted repair",
+      "sublabel": "Data, layout, capture",
+      "icon": "backend"
+    },
+    {
+      "id": "release",
+      "lane": "team",
+      "col": 4,
+      "type": "security",
+      "label": "Sign-off",
+      "sublabel": "Human reviews evidence",
+      "icon": "person"
+    },
+    {
+      "id": "design",
+      "lane": "team",
+      "col": 5,
+      "type": "frontend",
+      "label": "Refresh design",
+      "sublabel": "Separate approval",
+      "icon": "success"
+    }
+  ],
+  "edges": [
+    {
+      "id": "scope-before",
+      "from": "scope",
+      "to": "before",
+      "variant": "emphasis"
+    },
+    {
+      "id": "before-migrate",
+      "from": "before",
+      "to": "migrate",
+      "variant": "emphasis"
+    },
+    {
+      "id": "migrate-specialists",
+      "from": "migrate",
+      "to": "specialists",
+      "variant": "emphasis"
+    },
+    {
+      "id": "specialists-compare",
+      "from": "specialists",
+      "to": "compare",
+      "variant": "emphasis"
+    },
+    {
+      "id": "compare-release",
+      "from": "compare",
+      "to": "release",
+      "variant": "emphasis",
+      "fromSide": "top",
+      "toSide": "left",
+      "label": "match"
+    },
+    {
+      "id": "release-design",
+      "from": "release",
+      "to": "design",
+      "variant": "emphasis"
+    },
+    {
+      "id": "deviation",
+      "from": "compare",
+      "to": "fix",
+      "label": "difference",
+      "role": "error",
+      "variant": "security"
+    },
+    {
+      "id": "retry",
+      "from": "fix",
+      "to": "compare",
+      "role": "return",
+      "variant": "dashed",
+      "fromSide": "bottom",
+      "toSide": "bottom",
+      "route": "bottom-channel"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "cyan",
+      "title": "Before the upgrade",
+      "items": [
+        "Resolve unstable captures first."
+      ]
+    },
+    {
+      "dot": "emerald",
+      "title": "After a fix",
+      "items": [
+        "Recheck only affected pages."
+      ]
+    }
+  ]
+}

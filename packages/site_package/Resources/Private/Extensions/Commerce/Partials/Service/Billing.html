@@ -1,0 +1,19 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" data-namespace-typo3-fluid="true">
+<div class="nook-address">
+    <strong><f:translate key="site_package.nook:document.to" /></strong>
+    <p id="billing-invalid" role="alert"><f:translate key="site_package.nook:billing.invalid" /></p>
+    <label class="nook-check"><input type="checkbox" name="personal" value="1" aria-controls="nook-billing" />
+        <f:translate key="site_package.nook:billing.personal" /></label>
+    <p class="nook-sample">Alex Muster · Beispielgasse 2 · 1010 Wien · AT<br />alex@example.invalid</p>
+    <div id="nook-billing">
+        <label><f:translate key="site_package.nook:billing.name" /><input name="billing[name]" autocomplete="billing name" maxlength="80" /></label>
+        <label><f:translate key="site_package.nook:billing.street" /><input name="billing[street]" autocomplete="billing address-line1" maxlength="100" /></label>
+        <label><f:translate key="site_package.nook:billing.zip" /><input name="billing[zip]" autocomplete="billing postal-code" inputmode="numeric" pattern="[1-9][0-9][0-9][0-9]" maxlength="4" /></label>
+        <label><f:translate key="site_package.nook:billing.city" /><input name="billing[city]" autocomplete="billing address-level2" maxlength="65" /></label>
+        <label><f:translate key="site_package.nook:billing.email" /><input type="email" name="billing[email]" autocomplete="billing email" maxlength="160" /></label>
+        <label class="nook-check"><input type="checkbox" name="emailInvoice" value="1" />
+            <f:translate key="site_package.nook:billing.send" /></label>
+        <p><f:translate key="site_package.nook:billing.note" /> <f:link.page pageUid="735"><f:translate key="site_package.nook:service.policy" /></f:link.page></p>
+    </div>
+</div>
+</html>

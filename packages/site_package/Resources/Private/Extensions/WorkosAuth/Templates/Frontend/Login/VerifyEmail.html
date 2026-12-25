@@ -1,40 +1,27 @@
-<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" data-namespace-typo3-fluid="true">
-
-<section class="workos-auth-plugin workos-ui workos-ui--auth" aria-label="{f:translate(key: 'workos_auth.messages:frontend.verifyEmail.title')}">
+<html
+    xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers"
+    xmlns:d="http://typo3.org/ns/Webconsulting/Desiderio/Components/ComponentCollection"
+    data-namespace-typo3-fluid="true"
+>
+<section class="workos-ui workos-ui--auth" aria-label="{f:translate(key: 'workos_auth.messages:frontend.verifyEmail.title')}">
     <f:if condition="{configured}">
         <f:then>
-            <div class="workos-card" data-slot="card">
-                <div class="workos-card__header" data-slot="card-header">
-                    <h2 class="workos-card__title" id="workos-verify-email-title"><f:translate key="workos_auth.messages:frontend.verifyEmail.title" /></h2>
-                    <p class="workos-card__description"><f:translate key="workos_auth.messages:frontend.verifyEmail.subtitle" arguments="{email: verifyEmail}" /></p>
-                </div>
-
-                <f:if condition="{authError}"><div class="workos-alert workos-alert--danger" role="alert" data-slot="alert">{authError}</div></f:if>
-                <f:if condition="{notice}"><div class="workos-alert workos-alert--success" role="status" data-slot="alert">{notice}</div></f:if>
-
+            <f:render partial="Section" arguments="{title: '{f:translate(key: \'workos_auth.messages:frontend.verifyEmail.title\')}', description: '{f:translate(key: \'workos_auth.messages:frontend.verifyEmail.subtitle\', arguments: {email: verifyEmail})}', error: authError}" contentAs="content">
+                <f:if condition="{notice}"><f:render partial="Alert" arguments="{type: 'success', message: notice}" /></f:if>
                 <f:form action="verifyEmailSubmit" method="post" class="workos-form" requestToken="{requestToken}">
-                    <label class="workos-field">
-                        <span class="workos-label"><f:translate key="workos_auth.messages:frontend.verifyEmail.submit" /></span>
-                        <input class="workos-input workos-input--code" data-slot="input" type="text" name="code" required="required" autofocus="autofocus" autocomplete="one-time-code" inputmode="numeric" pattern="[0-9]*" maxlength="6" placeholder="000000" />
-                    </label>
-                    <button type="submit" class="workos-button workos-button--block" data-slot="button"><f:translate key="workos_auth.messages:frontend.verifyEmail.submit" /></button>
+                    <f:render partial="Field" arguments="{id: 'workos-code', name: 'code', label: '{f:translate(key: \'workos_auth.messages:frontend.verifyEmail.submit\')}', placeholder: '123456', class: 'workos-code-input', required: 1, attributes: {autofocus: 'autofocus', autocomplete: 'one-time-code', inputmode: 'numeric', pattern: '[0-9]*', maxlength: 6}}" />
+                    <d:atom.button type="submit" class="w-full"><f:translate key="workos_auth.messages:frontend.verifyEmail.submit" /></d:atom.button>
                 </f:form>
-
                 <f:if condition="{canResend}">
-                    <div class="workos-footnote">
+                    <div class="workos-footnote text-sm text-muted-foreground">
                         <f:translate key="workos_auth.messages:frontend.verifyEmail.noCode" />
-                        <f:form action="verifyEmailResend" method="post" requestToken="{requestToken}">
-                            <button type="submit" class="workos-link-button"><f:translate key="workos_auth.messages:frontend.verifyEmail.resend" /></button>
-                        </f:form>
+                        <f:form action="verifyEmailResend" method="post" requestToken="{requestToken}"><d:atom.button type="submit" variant="link" size="sm"><f:translate key="workos_auth.messages:frontend.verifyEmail.resend" /></d:atom.button></f:form>
                     </div>
                 </f:if>
-
-                <p class="workos-footnote"><f:link.action action="show"><f:translate key="workos_auth.messages:frontend.magicauth.backToSignIn" /></f:link.action></p>
-            </div>
+                <p class="workos-footnote text-sm text-muted-foreground"><d:atom.link href="{f:uri.action(action: 'show')}"><f:translate key="workos_auth.messages:frontend.magicauth.backToSignIn" /></d:atom.link></p>
+            </f:render>
         </f:then>
-        <f:else>
-            <div class="workos-alert workos-alert--warning" role="status" data-slot="alert"><f:translate key="workos_auth.messages:common.notConfigured" /></div>
-        </f:else>
+        <f:else><f:render partial="Alert" arguments="{type: 'warning', message: '{f:translate(key: \'workos_auth.messages:common.notConfigured\')}'}" /></f:else>
     </f:if>
 </section>
 </html>

@@ -1,0 +1,120 @@
+/* Desiderio supplies the tokens on body. Keep Archify's optional styles
+   and print stylesheet independent of the site's Classic presentation. */
+@media screen {
+    html[data-preset="classic"] body {
+        font-family: var(--d-font-sans);
+        /* Archify appends a glow to this filter during playback. */
+        --node-shadow: initial;
+    }
+    html[data-preset="classic"] body[data-node-shadow="sm"] {
+        --node-shadow: drop-shadow(0 1px 1.5px light-dark(rgb(0 0 0 / 14%), rgb(0 0 0 / 34%)));
+    }
+    html[data-preset="classic"] body[data-node-shadow="md"] {
+        --node-shadow: drop-shadow(0 3px 3px light-dark(rgb(0 0 0 / 16%), rgb(0 0 0 / 42%)));
+    }
+    html[data-preset="classic"] body[data-node-shadow="lg"] {
+        --node-shadow: drop-shadow(0 6px 6px light-dark(rgb(0 0 0 / 20%), rgb(0 0 0 / 55%)));
+    }
+
+    /* The Lab and Agent Nexus defaults retain the Webconsulting petrol palette. */
+    html[data-preset="classic"] body[data-shadcn-preset]:not([data-shadcn-preset="b0"], [data-shadcn-preset="b6G5977cw"]) {
+        --bg: var(--background);
+        --panel: var(--card);
+        --mask: var(--card);
+        --text: var(--foreground);
+        --text-muted: color-mix(in oklch, var(--foreground) 75%, var(--card));
+        --text-dim: var(--text-muted);
+        --text-faint: var(--text-muted);
+        --panel-border: var(--border);
+        --lane-fill: color-mix(in oklch, var(--primary) 5%, var(--card));
+        --lane-stroke: color-mix(in oklch, var(--primary) 22%, var(--card));
+        --arrow: var(--text-muted);
+        --arrow-emphasis: var(--d-primary-text);
+        --arrow-security: var(--arrow-emphasis);
+        --arrow-dashed: var(--arrow);
+        --edge-label: var(--text-muted);
+        --reader-accent: var(--d-primary-text);
+        --backend-stroke: var(--d-primary-text);
+        --frontend-stroke: var(--primary);
+        --security-stroke: var(--d-primary-text);
+        --database-stroke: var(--d-primary-text);
+        --cloud-stroke: var(--primary);
+        --messagebus-stroke: var(--primary);
+        --external-stroke: var(--text-muted);
+        --backend-fill: var(--accent);
+        --frontend-fill: var(--lane-fill);
+        --security-fill: var(--accent);
+        --database-fill: var(--accent);
+        --cloud-fill: var(--accent);
+        --messagebus-fill: var(--lane-fill);
+        --external-fill: var(--card);
+        --toolbar-bg: var(--card);
+        --toolbar-text: var(--text);
+        --toolbar-border: var(--border);
+        --toolbar-hover: var(--accent);
+    }
+
+    html[data-preset="classic"][data-theme] {
+        & .diagram-container > svg { font-family: var(--d-font-sans); }
+        & :is(h1, h2, h3, text[data-node-label], .c-lane + text) { font-family: var(--d-font-heading); }
+        & .diagram-container > svg rect.c-lane { rx: var(--d-radius-xl); }
+        & .diagram-container > svg [data-node-id] > rect { rx: var(--radius); }
+        & .diagram-container > svg[data-node-ui] g[data-edge-from] > rect.c-mask { rx: var(--d-radius-sm); }
+        & svg [data-node-id]:focus-visible {
+            outline: var(--d-ring-width) solid var(--ring);
+            outline-offset: 3px;
+        }
+        & svg [data-node-id]:is(:focus-visible, :hover) { filter: none; }
+        & svg [data-node-id]:hover > rect:not(.c-mask) { stroke: var(--arrow-emphasis); stroke-width: 2px; }
+        & :is(button, input, a):focus-visible { outline-width: var(--d-ring-width); }
+        & .card, & .toolbar-group::before, & .diagram-nav, & .toolbar #btn-export::before {
+            border-radius: var(--d-radius-xl);
+            box-shadow: var(--d-surface-shadow);
+        }
+        & .cards { gap: var(--d-content-gap, 1.5rem); }
+        & .toolbar button:not(#btn-theme), & .diagram-nav button {
+            font-size: var(--d-control-text);
+            border-radius: var(--d-radius-md);
+        }
+        & .diagram-nav button { height: var(--d-control-h); }
+        & .toolbar button[aria-controls]:not(#btn-theme)::before, & .toolbar #btn-export::before {
+            border-radius: var(--d-radius-md);
+            inset-block: calc((2.75rem - var(--d-control-h)) / 2);
+        }
+        & .diagram-container > svg [data-node-id] > rect:not(.c-mask) {
+            --ambient-node-base-filter: var(--node-shadow);
+            filter: var(--ambient-node-base-filter, none);
+        }
+        & .toolbar .d-menu-surface {
+            --text: var(--popover-foreground);
+            --text-muted: var(--d-menu-muted);
+            --text-faint: var(--d-menu-muted);
+            --toolbar-menu-bg: var(--d-menu-bg);
+            --panel-border: var(--d-menu-separator);
+            background: var(--d-menu-bg);
+            color: var(--text);
+            backdrop-filter: var(--d-menu-backdrop, none);
+            border-radius: var(--radius);
+            box-shadow: var(--d-raised-shadow, var(--shadow-md));
+        }
+        & .toolbar .d-menu-surface button:is(:hover, :focus-visible) {
+            --text: var(--d-menu-highlight-foreground);
+            --text-muted: var(--d-menu-highlight-foreground);
+            --text-faint: var(--d-menu-highlight-foreground);
+            background: var(--d-menu-highlight);
+            color: var(--d-menu-highlight-foreground);
+        }
+    }
+
+    html[data-preset="classic"]:not([data-embed]):not([data-present="true"]) {
+        & .diagram-container {
+            border-radius: var(--d-radius-xl);
+            box-shadow: var(--d-surface-shadow);
+        }
+        & body[data-container="narrow"] .container { max-width: 48rem; }
+        & body[data-container="full"] .container { max-width: none; }
+    }
+    html[data-preset="classic"][data-embed="true"] .diagram-container {
+        padding: calc(var(--d-content-gap, 1.5rem) / 3);
+    }
+}

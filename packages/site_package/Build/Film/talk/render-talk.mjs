@@ -1,8 +1,8 @@
 #!/usr/bin/env node
 /**
  * Renders the portrait talk films (1080 × 1920, 25 fps): the clean HeyGen
- * presenter render underneath, the overlay stage (talk.html) on top, Kurt's
- * voice with a ducked music bed, English WebVTT captions, a poster and
+ * presenter render underneath, the overlay stage (talk.html) on top, Lab
+ * narration with a ducked music bed, English WebVTT captions, a poster and
  * review sheets.
  *
  *   node render-talk.mjs --cut=short --timeline        # align script ↔ whisper, resolve cuts/short.mjs → <cache>/short.timeline.json
@@ -351,7 +351,8 @@ async function sound(file) {
     const duration = timeline.duration;
     const rate = 48000;
     const voiceRaw = join(CACHE, `${cut}-voice.wav`);
-    run('ffmpeg', ['-v', 'error', '-y', '-i', presenter, '-vn', '-ac', '2', '-ar', String(rate), '-af', `apad=whole_dur=${duration}`, '-t', duration.toFixed(3), voiceRaw]);
+    vtt();
+    run('python3', [join(TALK, '..', 'homepage_voice.py'), join(OUT, NAME + '.en.vtt'), String(duration), voiceRaw, '--presenter', presenter]);
     const voice = loudness(voiceRaw);
     const voiceGain = -16 - voice.I;
     // The lab's own bed (lib/music.mjs) is made to the film's length: it needs no placing; its last chord rings out with the film.
@@ -570,7 +571,6 @@ try {
     if (argument('render') !== undefined) {
         await picture(final);
         await sound(final);
-        vtt();
         poster(final);
         sheets(final);
         reviewStills(final);
@@ -580,7 +580,7 @@ try {
     } else {
         if (argument('picture') !== undefined) await picture(final);
         if (argument('audio') !== undefined) await sound(final);
-        if (argument('captions') !== undefined) vtt();
+        else if (argument('captions') !== undefined) vtt();
         if (argument('review') !== undefined) { poster(final); sheets(final); reviewStills(final); }
         if (argument('cards') !== undefined) cardPositions(final);
     }

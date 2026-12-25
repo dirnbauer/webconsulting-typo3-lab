@@ -8,9 +8,29 @@
     "_note": "WP22: the blog's search page, as the other sites have theirs (a page with the Solr results plugin). The header search goes there (config/sites/blog/settings.yaml, desiderio.search.targetPageId). The page is left out of the navigation and of the index (no_search), so it never finds itself. The element header names the plugin in the backend; header_layout 100 because the page title is the heading.",
     "records": [
         {
+            "table": "pages",
+            "uid": 42,
+            "expect": {"pid": 15, "slug": "/news/detail", "sys_language_uid": 0},
+            "set": {"no_search": 1},
+            "_note": "The detail page needs an article argument. Only the individual news records belong in search results."
+        },
+        {
+            "table": "pages",
+            "uid": 288,
+            "expect": {"pid": 15, "slug": "/news/detail", "l10n_parent": 42, "sys_language_uid": 1},
+            "set": {"no_search": 1}
+        },
+        {
+            "table": "pages",
+            "uid": 323,
+            "expect": {"pid": 15, "slug": "/news/detail", "l10n_parent": 42, "sys_language_uid": 2},
+            "set": {"no_search": 1}
+        },
+        {
             "action": "create",
             "table": "pages",
             "key": "NEW_blog_search_page",
+            "uid": 10781,
             "pid": 15,
             "match": {
                 "pid": 15,
@@ -51,6 +71,7 @@
             "action": "create",
             "table": "pages",
             "key": "NEW_blog_search_page_en",
+            "uid": 10782,
             "pid": 15,
             "match": {
                 "l10n_parent": "@NEW_blog_search_page",
@@ -94,6 +115,7 @@
             "action": "create",
             "table": "pages",
             "key": "NEW_blog_search_page_zh",
+            "uid": 10783,
             "pid": 15,
             "match": {
                 "l10n_parent": "@NEW_blog_search_page",

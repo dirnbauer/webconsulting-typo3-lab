@@ -10,8 +10,10 @@ use Psr\Http\Server\MiddlewareInterface;
 use Psr\Http\Server\RequestHandlerInterface;
 use TYPO3\CMS\Core\Http\Stream;
 use TYPO3\CMS\Core\Localization\LanguageServiceFactory;
-use TYPO3\CMS\Core\Security\ContentSecurityPolicy\ConsumableNonce;
 use TYPO3\CMS\Core\Site\Entity\SiteLanguage;
+use TYPO3\CMS\Core\SystemResource\Publishing\SystemResourcePublisherInterface;
+use TYPO3\CMS\Core\SystemResource\Publishing\UriGenerationOptions;
+use TYPO3\CMS\Core\SystemResource\SystemResourceFactory;
 
 /**
  * The TYPO3 trademark notice on every HTML page of the lab, in the page's
@@ -29,7 +31,11 @@ final readonly class TrademarkNotice implements MiddlewareInterface
     public const MARKER = 'data-trademark-notice';
     private const LABEL = 'LLL:EXT:site_package/Resources/Private/Language/trademark.xlf:notice';
 
-    public function __construct(private LanguageServiceFactory $languageServiceFactory) {}
+    public function __construct(
+        private LanguageServiceFactory $languageServiceFactory,
+        private SystemResourceFactory $resourceFactory,
+        private SystemResourcePublisherInterface $publisher,
+    ) {}
 
     public function process(ServerRequestInterface $request, RequestHandlerInterface $handler): ResponseInterface
     {
@@ -42,10 +48,19 @@ final readonly class TrademarkNotice implements MiddlewareInterface
         ) {
             return $response;
         }
+        $source = (string)$response->getBody();
+        if (str_contains($source, self::MARKER)) {
+            return $response;
+        }
         $text = $this->languageServiceFactory->createFromSiteLanguage($language)->sL(self::LABEL);
-        $nonce = $request->getAttribute('nonce');
-        // With a content security policy, the style needs the request's nonce.
-        $html = self::withNotice((string)$response->getBody(), $text, $language->getLocale()->getLanguageCode(), $nonce instanceof ConsumableNonce ? $nonce->consumeInline() : null);
+        // Keep the notice compatible with both cached and dynamic pages,
+        // including sites whose CSP does not use per-request nonces.
+        $styleUrl = (string)$this->publisher->generateUri(
+            $this->resourceFactory->createPublicResource('EXT:site_package/Resources/Public/Css/trademark-notice.css'),
+            $request,
+            new UriGenerationOptions(cacheBusting: true),
+        );
+        $html = self::withNotice($source, $text, $language->getLocale()->getLanguageCode(), $styleUrl);
         if ($html === null) {
             return $response;
         }
@@ -58,17 +73,20 @@ final readonly class TrademarkNotice implements MiddlewareInterface
      * The page with the notice before its last `</body>`, or null when the
      * page has no body end, already shows the notice, or the text is empty.
      */
-    public static function withNotice(string $html, string $text, string $lang, ?string $nonce = null): ?string
+    public static function withNotice(string $html, string $text, string $lang, string $styleUrl = ''): ?string
     {
         $end = strripos($html, '</body>');
         if ($text === '' || $end === false || str_contains($html, self::MARKER)) {
             return null;
         }
-        $style = '<style' . ($nonce !== null && $nonce !== '' ? ' nonce="' . htmlspecialchars($nonce) . '"' : '') . '>'
-            . '.site-trademark-notice{margin:0;padding:14px 20px 22px;font-size:12px;line-height:1.5;text-align:center;}'
-            . '</style>';
         $notice = '<p class="site-trademark-notice" ' . self::MARKER . ' lang="' . htmlspecialchars($lang) . '">'
             . htmlspecialchars($text) . '</p>';
-        return substr($html, 0, $end) . $style . $notice . substr($html, $end);
+        $html = substr_replace($html, $notice, $end, 0);
+        $head = stripos($html, '</head>');
+        if ($head === false || $styleUrl === '') {
+            return $html;
+        }
+        $link = '<link rel="stylesheet" href="' . htmlspecialchars($styleUrl) . '">';
+        return substr_replace($html, $link, $head, 0);
     }
 }

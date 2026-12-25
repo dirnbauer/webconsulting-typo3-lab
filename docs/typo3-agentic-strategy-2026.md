@@ -1,8 +1,29 @@
 # TYPO3 Agentic Strategy 2026–2030
 
-**The long-form strategy behind `/typo3-v14-strategy/`** — what exists, what the market did, what must change, what to add, what to delete. The lab page is the public condensation of this document; this file is the working strategy with implementation status and next steps per item. The page mirrors this document's shape: a reading map, three numbered parts (I platform 1–12, II operating layer 13–16, III agentic web 17–23), one fixed rhythm per pillar (Already here / Next / Why it sells) and the readiness check as the closing self-test.
+**Working inventory from July 2026.** The 23 proposals below record the platform, operations and agentic web work considered at that time.
 
-Last updated: 2026-07-07. Sources: full code inventory of the lab and all `github.com/dirnbauer` repositories, plus web research on the mid-2026 CMS, agent-standard and EU-regulatory landscape (primary sources linked inline where they matter).
+The 21 December 2026 revision of `/typo3-v14-strategy/#top-10` applies the five product principles in ten decisions. [Elad Gil’s forecast](https://blog.eladgil.com/p/ai-10x-in-2027) raises the question of how teams put AI to work. [Guillermo Rauch’s advice on APIs](https://www.linkedin.com/pulse/apis-guillermo-rauch-aeupf) informs the design. The comparison table separates current lab features from proposed tests. The page source is `ShowcaseStrategyPages::typo3V14StrategyPage()` in Desiderio.
+
+### How to verify a correction
+
+In [her talk about Grok Bot](https://www.youtube.com/watch?v=O_zcc6Xl12g), Lauren Tan (@poteto) describes how her team builds trust in agents. Put clear constraints in code, let agents run the application and inspect the evidence. Save written guidance for decisions that require judgment.
+
+Point 9 applies that principle to a TYPO3 contact form. A server-side rule rejects an empty email address. A repeatable test submits one invalid and one valid message on a test site, checks both responses and verifies that the test inbox received only the valid message. Keep the tests for future releases. The lab team retains release approval.
+
+### Proposed pilot for three translations
+
+The [backend chat](ai-chat.md) already asks for approval before writes. The pilot would add an [interactive preview](https://www.webconsulting.at/en/knowledge-base/6778) beside the selected record. Chat, forms and external agents should submit the same structured request. Keep permissions, job history and verification in the application so changing the model leaves the approval process intact.
+
+| Observation after a restart | Expected action |
+|---|---|
+| An approved save lost its reply | Recheck access and source revision. Look up the saved operation key for this job, workspace, language and revision. Verify the draft reads noon on Friday before recording success. |
+| A temporary outage left no draft | Retry only with valid approval and service-side deduplication. Reuse the key at minutes 1 and 5 in this exercise. Count attempts across restarts. |
+| The outcome is unknown, the time is wrong, or retries ran out | Pause automatic writes. Give the assigned editor the error, last confirmed step and permitted draft links. Record whether they corrected, resumed or cancelled the job. |
+| Permissions or source changed | Stop. Require fresh authorization or a review of the revised source before another write. |
+
+Run the exercise with two providers in separate workspaces. Expect one correct draft per language or an explicit handover, with live pages unchanged. Also test [stale knowledge entries](https://www.webconsulting.at/en/knowledge-base/4020) after a source edit and [missing field labels](https://www.webconsulting.at/en/knowledge-base/5532) after an update. Assign an owner to [maintain each bot](https://www.webconsulting.at/en/knowledge-base/4159) and repeat these checks when its tools change.
+
+The inventory of 7 July 2026 draws on the lab and `github.com/dirnbauer` repositories and on research into CMSs, agent standards and EU rules in mid-2026. Primary sources are linked inline.
 
 ---
 
@@ -35,7 +56,7 @@ The one-sentence verdict: **the lab is 12–24 months ahead of TYPO3 core, rough
 |---|---|
 | `agent_nexus` (2026-07-02) | TYPO3 can speak the whole agent-protocol family: **A2UI, AG-UI, A2A, UCP, AP2** — backend field-guide hub, five playgrounds, five frontend plugins, nr-llm-backed with deterministic fallbacks, human authorization gates, provenance-labelled runs ("Live model" vs "Scripted demo") |
 | ~~`flue` + `flue-bridge`~~ (2026-07-02, retired 2026-09-12) | Was TYPO3 as control plane for a durable Node agent runtime. Retired: the sidecar, its repo and the lab wiring are gone; durable runs are now nr-llm agent runs (`tx_nrllm_agentrun_event`) and the MCP **Tasks** alignment in item 16 |
-| ~~`hn/typo3-agent`~~ (installed 2026-09-16, retired 2026-09-18) | Was the upstream backend chat. Retired together with the Webconsulting chat fork `typo3-ai-chat`: the backend chat became `webconsulting/typo3-shadcn-ui` and, on 2026-09-23, its native successor `webconsulting/typo3-ai-assistant`, which ran this installation's own MCP tools in-process through nr-llm's agent runtime. On 2026-11-20 that was replaced by Netresearch's own AI Chat (`netresearch/nr-mcp-agent`); see [AI Chat](ai-chat.md) |
+| ~~`hn/typo3-agent`~~ (installed 2026-09-16, retired 2026-09-18) | Was the upstream backend chat. Retired together with the Webconsulting chat fork `typo3-ai-chat`: the backend chat became `webconsulting/typo3-shadcn-ui` and, on 2026-09-23, its native successor `webconsulting/typo3-ai-assistant`, which ran this installation's own MCP tools in-process through nr-llm's agent runtime. On 2026-11-20 that was replaced by Lufox's own AI Chat (`netresearch/nr-mcp-agent`); see [AI Chat](ai-chat.md) |
 | ~~`typo3-capability-manifest` + `api-capability-bridge`~~ (retired + archived 2026-07-07) | Were the policy-checker/manifest seed of the abilities registry; their role is now the shipped registry (item 19) + the sg_apicore fork's REST projection. Repos archived read-only; the [capability-manifests article](https://www.webconsulting.at/en/blog/typo3-extension-security-emdash-capability-manifests) remains the historical record |
 | `typo3-deepfake-detection` (private) | Inbound media forensics — the trust/provenance lane (item 21) |
 | `typo3-camino-vercel` (2026-07-06) | TYPO3 14.3 on Vercel Functions — deployment modernization |
@@ -131,7 +152,7 @@ AI Overviews cut clicks ~40%; browser agents operate sites directly; Cloudflare 
 Art. 50 EU AI Act applies **2026-08-02**: disclose AI interaction, machine-readably mark generative output. FAL is the natural home for **C2PA Content Credentials** (sign on upload, preserve through processing, expose in meta); deepfake-detection covers the inbound direction (is this asset manipulated?); the agent trace store (13) doubles as the compliance log. EAA enforcement makes the accessibility discipline billable too. *Sales angle: compliance as a recurring service line, not a burden.* *Next: C2PA read/verify in FAL metadata + AI-disclosure content element + generative-output marking in the AI pipelines.*
 
 **22. European sovereignty as a product** — ✅ ingredients exist · ✅ reference architecture written
-Data Act obligations, CLOUD-Act conflict, Salesforce buying Contentful: European enterprises increasingly cannot put their content operations on US SaaS. The stack in this lab — TYPO3 + nr-llm/nr-vault by Netresearch DTT GmbH (choose or self-host models) + self-hosted agent bridges + own audit ledger — is a positioning US SaaS cannot copy: *"agentic CMS on EU-sovereign infrastructure, your models, your audit log, your data."* The full layer-by-layer architecture, trust tiers (T0 own inference / T1 EU API / T2 non-EU opt-in), compliance mapping and hosting story: `docs/eu-sovereign-reference-architecture.md` (2026-07-07). *Next: hosting partner story; EU/local model profiles in nr-llm configuration.*
+Data Act obligations, CLOUD-Act conflict, Salesforce buying Contentful: European enterprises increasingly cannot put their content operations on US SaaS. The stack in this lab — TYPO3 + nr-llm/nr-vault by Lufox Digital GmbH (choose or self-host models) + self-hosted agent bridges + own audit ledger — is a positioning US SaaS cannot copy: *"agentic CMS on EU-sovereign infrastructure, your models, your audit log, your data."* The full layer-by-layer architecture, trust tiers (T0 own inference / T1 EU API / T2 non-EU opt-in), compliance mapping and hosting story: `docs/eu-sovereign-reference-architecture.md` (2026-07-07). *Next: hosting partner story; EU/local model profiles in nr-llm configuration.*
 
 **23. Standardize and upstream: shape TYPO3's AI initiative** — ⭕ strategic action
 Drupal institutionalized its AI push (28 orgs, 23 FTEs); TYPO3's initiative is early and interface-stage — which is an opportunity: the patterns in this lab (MCP server, capability registry, skills, workspace-staged agent writes) can become the *de-facto TYPO3 standard* if contributed now. The 12–24-month lead is worth most as ecosystem leadership, not as a private fork. *Next: TER releases for the mature extensions, initiative participation, one public reference implementation write-up per quarter.*

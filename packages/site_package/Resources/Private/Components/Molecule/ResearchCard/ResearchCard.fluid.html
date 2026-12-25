@@ -1,0 +1,27 @@
+<html xmlns:list="http://typo3.org/ns/Webconsulting/SitePackage/Components/ComponentCollection"
+      xmlns:d="http://typo3.org/ns/Webconsulting/Desiderio/Components/ComponentCollection"
+      xmlns:di="http://typo3.org/ns/Webconsulting/Desiderio/ViewHelpers" data-namespace-typo3-fluid="true">
+<f:argument name="item" type="array"/>
+<f:argument name="query" type="string" optional="{true}" default=""/>
+<d:molecule.recordCard headingTag="h3" layout="row" class="search-result results-entry d-solr-result-card">
+    <f:fragment name="badges">
+        <f:if condition="{item.priority}"><d:atom.badge><d:atom.icon name="star" size="xs"/> {f:translate(key: 'site_package.research:pick')}</d:atom.badge></f:if>
+        <d:atom.badge variant="secondary">{f:translate(key: 'site_package.research:{item.kind}')}</d:atom.badge>
+        <f:if condition="{item.demo}"><d:atom.badge variant="outline">{f:translate(key: 'site_package.research:demo')}</d:atom.badge></f:if>
+        <time datetime="{item.publication_date}">{item.date}</time>
+    </f:fragment>
+    <f:fragment name="title">
+        <f:if condition="{item.origin}">
+            <f:then><a href="{item.origin}" rel="noreferrer" data-slot="link" data-variant="title" class="text-foreground hover:underline underline-offset-4"><span lang="{item.title_language}"><di:searchSnippet text="{item.title}" query="{query}" maxCharacters="10000"/></span> <span class="research-external">↗ {f:translate(key: 'site_package.research:external')} · {item.domain}</span></a></f:then>
+            <f:else><d:atom.link variant="title" href="{item.detailUrl}"><span lang="{item.title_language}"><di:searchSnippet text="{item.title}" query="{query}" maxCharacters="10000"/></span></d:atom.link></f:else>
+        </f:if>
+    </f:fragment>
+    <f:fragment name="text"><p class="result-content research-lead"><span lang="{item.text_language}"><di:searchSnippet text="{item.summary}" query="{query}" maxCharacters="10000"/></span></p></f:fragment>
+    <f:fragment name="facts">
+        <div class="flex flex-wrap items-center gap-2">
+            <list:molecule.researchTopic item="{item}"/>
+            <f:if condition="{item.organization}"><span class="inline-flex items-center gap-2"><d:atom.icon name="building" size="sm"/><span lang="{item.organizationLanguage}">{item.organization}</span></span></f:if>
+        </div>
+    </f:fragment>
+</d:molecule.recordCard>
+</html>

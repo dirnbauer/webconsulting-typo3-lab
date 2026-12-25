@@ -1,0 +1,13 @@
+<html xmlns:d="http://typo3.org/ns/Webconsulting/Desiderio/Components/ComponentCollection" data-namespace-typo3-fluid="true">
+<f:argument name="option" type="array"/>
+<f:argument name="name" type="string"/>
+<f:asset.css identifier="site-package-icon-facet" href="EXT:site_package/Resources/Public/Css/icon-facet.css"/>
+<label class="list-facet">
+    <d:molecule.checkboxControl>
+        <input type="checkbox" name="{name}[]" value="{option.value}" {f:if(condition: option.checked, then: 'checked="checked"')}/>
+    </d:molecule.checkboxControl>
+    <f:if condition="{option.icon}"><d:atom.icon name="{option.icon}" /></f:if>
+    <span lang="{option.language}">{option.label}</span>
+    <d:atom.badge variant="secondary"><span aria-hidden="true">{option.count}</span> <span class="sr-only">{option.countLabel}</span></d:atom.badge>
+</label>
+</html>

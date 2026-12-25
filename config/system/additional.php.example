@@ -62,6 +62,8 @@ if (getenv('IS_DDEV_PROJECT') == 'true') {
     unset($ddevConfig, $ddevDriver);
 }
 
+require __DIR__ . '/secure-downloads.php';
+
 // WorkOS keys from the environment (.ddev/config.secrets.local.yaml, written by
 // Build/Scripts/pull-secrets-from-production.sh); unset, settings.php decides.
 require __DIR__ . '/secrets-from-environment.php';

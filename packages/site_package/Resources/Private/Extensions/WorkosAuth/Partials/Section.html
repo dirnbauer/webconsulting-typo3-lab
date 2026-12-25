@@ -1,0 +1,23 @@
+<html
+    xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers"
+    xmlns:d="http://typo3.org/ns/Webconsulting/Desiderio/Components/ComponentCollection"
+    data-namespace-typo3-fluid="true"
+>
+<f:argument name="title" type="string" />
+<f:argument name="description" type="string" optional="{true}" default="" />
+<f:argument name="badge" type="string" optional="{true}" default="" />
+<f:argument name="error" type="string" optional="{true}" default="" />
+<f:argument name="content" type="string" />
+
+<d:molecule.card tag="section">
+    <d:molecule.cardHeader title="{title}" description="{description}">
+        <f:if condition="{badge}">
+            <div class="workos-card-action" data-slot="card-action"><d:atom.badge variant="secondary">{badge}</d:atom.badge></div>
+        </f:if>
+    </d:molecule.cardHeader>
+    <d:molecule.cardContent>
+        <f:if condition="{error}"><f:render partial="Alert" arguments="{type: 'danger', message: error}" /></f:if>
+        {content -> f:format.raw()}
+    </d:molecule.cardContent>
+</d:molecule.card>
+</html>

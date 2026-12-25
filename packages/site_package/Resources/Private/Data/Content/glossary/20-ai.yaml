@@ -1,0 +1,688 @@
+# Glossary terms about artificial intelligence, see 10-typo3.yaml for the keys.
+# The legal terms follow Regulation (EU) 2024/1689, amended by (EU) 2026/1744.
+- key: large-language-model
+  related: [token, inference, hallucination]
+  en:
+    name: Large language model
+    short: An AI model trained on very large amounts of text that continues a text step by step.
+    text: |-
+      The model calculates which piece of text is likely to come next and adds it. Repeated many times, this produces answers, summaries, translations or code.
+
+      A language model has no database of facts to look things up in. What it seems to know comes from patterns in the training data, so its answers need checking.
+    also: [large language models, LLM]
+  de:
+    name: Großes Sprachmodell
+    short: Ein KI-Modell, das mit sehr viel Text trainiert wurde und einen Text Schritt für Schritt fortsetzt.
+    text: |-
+      Das Modell berechnet, welches Textstück wahrscheinlich als Nächstes kommt, und hängt es an. Oft wiederholt entstehen so Antworten, Zusammenfassungen, Übersetzungen oder Code.
+
+      Ein Sprachmodell hat keine Datenbank mit Fakten, in der es nachschlägt. Was es zu wissen scheint, stammt aus Mustern der Trainingsdaten. Antworten müssen deshalb geprüft werden.
+    also: [Sprachmodell, LLM]
+  zh:
+    name: 大语言模型
+    short: 用海量文本训练的 AI 模型，逐步续写文本。
+    text: |-
+      模型计算接下来最可能出现的文本片段并把它接上。不断重复这一过程，就得到回答、摘要、译文或代码。
+
+      语言模型并没有可供查询的事实数据库。它看似知道的内容来自训练数据中的模式，因此回答需要核实。
+    also: [大型语言模型, LLM]
+  hu:
+    name: Nagy nyelvi modell
+    short: Nagyon sok szöveggel betanított MI-modell, amely lépésről lépésre folytat egy szöveget.
+    text: |-
+      A modell kiszámítja, melyik szövegrész következik a legnagyobb eséllyel, és hozzáfűzi. Sok ismétléssel így születnek válaszok, összefoglalók, fordítások vagy kódok.
+
+      A nyelvi modellnek nincs tényeket tartalmazó adatbázisa, amelyben utánanézhetne. Amit tudni látszik, a tanítóadatok mintáiból ered, ezért a válaszait ellenőrizni kell.
+    also: [nagy nyelvi modellek, LLM]
+- key: token
+  related: [context-window, large-language-model, inference]
+  en:
+    name: Token
+    short: The unit in which a language model reads and writes text, often a word or part of a word.
+    text: |-
+      Before a model processes text, the text is split into tokens, and each token gets a number. A short English word is often one token. Long or rare words fall into several.
+
+      Limits and prices of AI services are usually given in tokens. The same sentence can need a different number of tokens in another language or with another model.
+    also: [tokens, text token]
+  de:
+    name: Token
+    short: Die Einheit, in der ein Sprachmodell Text liest und schreibt, oft ein Wort oder ein Wortteil.
+    text: |-
+      Bevor ein Modell Text verarbeitet, wird er in Tokens zerlegt, und jedes Token bekommt eine Nummer. Ein kurzes englisches Wort ist oft ein einziges Token. Lange oder seltene Wörter zerfallen in mehrere.
+
+      Grenzen und Preise von KI-Diensten werden meist in Tokens angegeben. Derselbe Satz kann in einer anderen Sprache oder mit einem anderen Modell unterschiedlich viele Tokens brauchen.
+    also: [Tokens, Text-Token]
+  zh:
+    name: 词元
+    short: 语言模型读写文本的单位，通常是一个词或词的一部分。
+    text: |-
+      模型处理文本之前，会先把文本切分为词元，并为每个词元分配编号。较短的英文单词往往是一个词元，较长或少见的词会拆成几个。
+
+      AI 服务的上限和价格通常以词元计算。同一句话换一种语言或换一个模型，所需的词元数量可能不同。
+    also: [token, 标记]
+  hu:
+    name: Token
+    short: Az az egység, amelyben a nyelvi modell a szöveget olvassa és írja, gyakran egy szó vagy szórész.
+    text: |-
+      A feldolgozás előtt a szöveg tokenekre bomlik, és minden token kap egy számot. Egy rövid angol szó gyakran egyetlen token, a hosszú vagy ritka szavak többre esnek szét.
+
+      Az MI-szolgáltatások korlátait és árait többnyire tokenben adják meg. Ugyanaz a mondat más nyelven vagy más modellel eltérő számú tokent igényelhet.
+    also: [tokenek, tokent]
+- key: context-window
+  related: [token, prompt, retrieval-augmented-generation]
+  en:
+    name: Context window
+    short: The largest amount of text, counted in tokens, that a language model can take into account at once.
+    text: |-
+      Everything counts towards it: the instructions, the conversation so far, attached documents and, with most models, the answer itself. What does not fit has to be shortened or left out.
+
+      A large window does not mean that the model pays equal attention to every part of it. Short, well-chosen material often gives better answers.
+    also: [context windows, context length]
+  de:
+    name: Kontextfenster
+    short: Die größte Textmenge in Tokens, die ein Sprachmodell auf einmal berücksichtigen kann.
+    text: |-
+      Alles zählt mit: die Anweisungen, das bisherige Gespräch, angehängte Dokumente und bei den meisten Modellen auch die Antwort selbst. Was nicht hineinpasst, muss gekürzt oder weggelassen werden.
+
+      Ein großes Fenster bedeutet nicht, dass das Modell jeden Teil gleich gut beachtet. Kurzes, gut ausgewähltes Material führt oft zu besseren Antworten.
+    also: [Kontextfensters, Kontextlänge]
+  zh:
+    name: 上下文窗口
+    short: 语言模型一次能够考虑的最大文本量，以词元计算。
+    text: |-
+      所有内容都计算在内：指令、此前的对话、附加的文档，对大多数模型来说还包括回答本身。放不下的部分只能缩短或省略。
+
+      窗口大并不表示模型对每一部分都同样留意。简短而精心挑选的材料往往能带来更好的回答。
+    also: [上下文长度, context window]
+  hu:
+    name: Kontextusablak
+    short: A legnagyobb, tokenben mért szövegmennyiség, amelyet a nyelvi modell egyszerre figyelembe tud venni.
+    text: |-
+      Minden beleszámít: az utasítások, az eddigi beszélgetés, a csatolt dokumentumok, és a legtöbb modellnél maga a válasz is. Ami nem fér bele, azt rövidíteni kell vagy el kell hagyni.
+
+      A nagy ablak nem jelenti azt, hogy a modell minden részletre egyformán figyel. A rövid, jól megválogatott anyag gyakran jobb választ ad.
+    also: [kontextusablakba, kontextushossz]
+- key: prompt
+  related: [system-prompt, prompt-injection, context-window]
+  en:
+    name: Prompt
+    short: The input that tells an AI model what to do, usually a text with a question or an instruction.
+    text: |-
+      A useful prompt names the goal, the material to work with and the form of the answer. Examples help when the form matters.
+
+      The same prompt can give different answers, because most services choose among several likely continuations.
+    also: [prompts, instruction to the model]
+  de:
+    name: Prompt
+    short: Die Eingabe, die einem KI-Modell sagt, was es tun soll, meist ein Text mit Frage oder Anweisung.
+    text: |-
+      Ein brauchbarer Prompt nennt das Ziel, das Material und die Form der Antwort. Beispiele helfen, wenn es auf die Form ankommt.
+
+      Derselbe Prompt kann verschiedene Antworten liefern, weil die meisten Dienste unter mehreren wahrscheinlichen Fortsetzungen auswählen.
+    also: [Prompts, Eingabeaufforderung]
+  zh:
+    name: 提示词
+    short: 告诉 AI 模型要做什么的输入，通常是一段包含问题或指令的文字。
+    text: |-
+      有用的提示词会说明目标、所依据的材料和回答的形式。如果形式很重要，给出示例会有帮助。
+
+      同一个提示词可能得到不同的回答，因为大多数服务会在几种可能的续写中进行选择。
+    also: [提示语, prompt]
+  hu:
+    name: Prompt
+    short: Az a bemenet, amely megmondja az MI-modellnek, mit tegyen. Többnyire kérdést vagy utasítást tartalmazó szöveg.
+    text: |-
+      A jó prompt megnevezi a célt, a felhasználandó anyagot és a válasz formáját. Ha a forma fontos, a példák sokat segítenek.
+
+      Ugyanaz a prompt eltérő válaszokat adhat, mert a legtöbb szolgáltatás több valószínű folytatás közül választ.
+    also: [promptok, promptot]
+- key: system-prompt
+  related: [prompt, prompt-injection, ai-agent]
+  en:
+    name: System prompt
+    short: Instructions an operator gives an AI model before the conversation starts, such as its role and its limits.
+    text: |-
+      The system prompt stays in force for the whole conversation, and users normally do not see it. It can set the tone, name forbidden topics or describe the tools the model may use.
+
+      It is not a safe place for secrets. A model can be brought to repeat its instructions, so access rights have to be enforced outside the model.
+    also: [system prompts, system message]
+  de:
+    name: Systemprompt
+    short: Anweisungen des Betreibers an ein KI-Modell vor Gesprächsbeginn, etwa zu Rolle und Grenzen.
+    text: |-
+      Der Systemprompt gilt für das ganze Gespräch und ist für Nutzende normalerweise nicht sichtbar. Er kann den Ton festlegen, Themen ausschließen oder die erlaubten Werkzeuge beschreiben.
+
+      Für Geheimnisse ist er kein sicherer Ort. Ein Modell lässt sich dazu bringen, seine Anweisungen zu wiederholen. Zugriffsrechte müssen deshalb außerhalb des Modells durchgesetzt werden.
+    also: [Systemprompts, Systemnachricht]
+  zh:
+    name: 系统提示词
+    short: 运营者在对话开始前给 AI 模型的指令，例如角色和限制。
+    text: |-
+      系统提示词在整个对话中都有效，用户通常看不到。它可以规定语气、排除某些话题，或说明模型可以使用哪些工具。
+
+      系统提示词不适合存放机密。模型可能被诱导复述自己的指令，因此访问权限必须在模型之外加以控制。
+    also: [系统消息, system prompt]
+  hu:
+    name: Rendszerprompt
+    short: Az üzemeltető utasításai az MI-modellnek a beszélgetés kezdete előtt, például a szerepéről és a korlátairól.
+    text: |-
+      A rendszerprompt az egész beszélgetésre érvényes, és a felhasználók általában nem látják. Megadhatja a hangnemet, kizárhat témákat, vagy leírhatja a használható eszközöket.
+
+      Titkok tárolására nem biztonságos. A modell rávehető, hogy megismételje az utasításait, ezért a hozzáférési jogokat a modellen kívül kell érvényesíteni.
+    also: [rendszerpromptok, rendszerüzenet]
+- key: prompt-injection
+  related: [prompt, system-prompt, ai-agent]
+  en:
+    name: Prompt injection
+    short: An attack in which text slips new instructions to an AI model that its operator never intended.
+    text: |-
+      The text can come from the user or be hidden in a web page, an e-mail or a document the model reads. The model cannot reliably tell content from instructions.
+
+      No filter stops this completely. It helps to give the model few rights, to have people confirm important actions and to treat its output as untrusted. OWASP lists prompt injection first among the risks of applications with language models.
+    also: [prompt injections, indirect prompt injection]
+  de:
+    name: Prompt Injection
+    english: true
+    short: Ein Angriff, bei dem ein Text einem KI-Modell Anweisungen unterschiebt, die der Betreiber nicht wollte.
+    text: |-
+      Der Text kann von der nutzenden Person kommen oder in einer Webseite, einer E-Mail oder einem Dokument versteckt sein, das das Modell liest. Das Modell kann Inhalt und Anweisung nicht zuverlässig unterscheiden.
+
+      Kein Filter verhindert das vollständig. Es hilft, dem Modell wenige Rechte zu geben, wichtige Aktionen von Menschen bestätigen zu lassen und seine Ausgaben als nicht vertrauenswürdig zu behandeln. OWASP führt Prompt Injection als erstes Risiko von Anwendungen mit Sprachmodellen.
+    also: [Prompt-Injection, indirekte Prompt Injection]
+  zh:
+    name: 提示词注入
+    short: 一种攻击方式：用文本向 AI 模型塞入运营者并未打算给出的指令。
+    text: |-
+      这段文本可能来自用户，也可能藏在模型读取的网页、电子邮件或文档中。模型无法可靠地区分内容和指令。
+
+      没有任何过滤器能完全阻止这种攻击。有效的做法是只给模型很少的权限，重要操作由人确认，并把模型的输出视为不可信。OWASP 把提示词注入列为语言模型应用的首要风险。
+    also: [提示注入, prompt injection]
+  hu:
+    name: Promptinjektálás
+    short: Támadás, amelyben egy szöveg olyan utasítást csempész az MI-modellhez, amelyet az üzemeltető nem akart.
+    text: |-
+      A szöveg jöhet a felhasználótól, de lehet elrejtve egy weboldalon, e-mailben vagy dokumentumban is, amelyet a modell beolvas. A modell nem tudja megbízhatóan megkülönböztetni a tartalmat az utasítástól.
+
+      Teljes védelmet egyetlen szűrő sem ad. Segít, ha a modellnek kevés joga van, ha a fontos műveleteket ember hagyja jóvá, és ha a kimenetét nem tekintik megbízhatónak. Az OWASP a nyelvi modellekre épülő alkalmazások első kockázataként sorolja fel.
+    also: [promptinjekció, prompt injection]
+- key: hallucination
+  related: [large-language-model, retrieval-augmented-generation, ai-literacy]
+  en:
+    name: Hallucination
+    short: An answer of an AI model that sounds plausible but is wrong or made up.
+    text: |-
+      Typical cases are invented quotations, sources that do not exist or wrong figures. The model gives no warning, because it writes likely text and does not check facts.
+
+      Access to reliable sources lowers the risk but does not remove it. Numbers, names, quotations and legal statements should be compared with the original.
+    also: [hallucinations, confabulation]
+  de:
+    name: Halluzination
+    short: Eine Antwort eines KI-Modells, die plausibel klingt, aber falsch oder erfunden ist.
+    text: |-
+      Typisch sind erfundene Zitate, Quellen, die es nicht gibt, oder falsche Zahlen. Das Modell warnt nicht davor, denn es schreibt wahrscheinlichen Text und prüft keine Fakten.
+
+      Zugriff auf verlässliche Quellen senkt das Risiko, beseitigt es aber nicht. Zahlen, Namen, Zitate und rechtliche Aussagen gehören mit dem Original verglichen.
+    also: [Halluzinationen, Konfabulation]
+  zh:
+    name: 幻觉
+    short: AI 模型给出的听起来合理、实际上却错误或虚构的回答。
+    text: |-
+      常见的例子有编造的引文、不存在的来源或错误的数字。模型不会发出提醒，因为它只是写出可能的文字，并不核对事实。
+
+      提供可靠的来源可以降低风险，但不能消除风险。数字、人名、引文和法律表述都应与原文对照。
+    also: [AI 幻觉, 模型幻觉]
+  hu:
+    name: Hallucináció
+    short: Az MI-modell olyan válasza, amely hihetően hangzik, de téves vagy kitalált.
+    text: |-
+      Jellemző példa a kitalált idézet, a nem létező forrás vagy a hibás szám. A modell nem figyelmeztet rá, mert valószínű szöveget ír, és nem ellenőriz tényeket.
+
+      A megbízható források csökkentik a kockázatot, de nem szüntetik meg. A számokat, neveket, idézeteket és jogi állításokat össze kell vetni az eredetivel.
+    also: [hallucinációk, konfabuláció]
+- key: embedding
+  related: [vector-database, retrieval-augmented-generation, token]
+  en:
+    name: Embedding
+    short: A list of numbers that represents the meaning of a text or image, so that similar content lies close together.
+    text: |-
+      A model calculates the numbers. Two texts about the same subject get similar lists even if they share no word. Computers can then compare meaning by distance.
+
+      Embeddings are used for semantic search, recommendations and grouping. Lists from different models cannot be compared with each other.
+    also: [embeddings, vector embedding]
+  de:
+    name: Embedding
+    short: Eine Zahlenliste für die Bedeutung eines Textes oder Bildes. Ähnliche Inhalte liegen nahe beieinander.
+    text: |-
+      Ein Modell berechnet die Zahlen. Zwei Texte zum selben Thema bekommen ähnliche Listen, auch wenn sie kein Wort gemeinsam haben. Bedeutung lässt sich so als Abstand vergleichen.
+
+      Embeddings dienen der semantischen Suche, Empfehlungen und dem Gruppieren. Listen aus verschiedenen Modellen sind nicht miteinander vergleichbar.
+    also: [Embeddings, Vektordarstellung]
+  zh:
+    name: 嵌入向量
+    short: 用一串数字表示文本或图像的含义，含义相近的内容彼此靠近。
+    text: |-
+      这些数字由模型计算得出。主题相同的两段文字即使没有一个相同的词，也会得到相近的向量，因此可以用距离来比较含义。
+
+      嵌入向量用于语义搜索、推荐和分组。不同模型生成的向量不能互相比较。
+    also: [向量嵌入, embedding]
+  hu:
+    name: Beágyazás
+    short: Számsor, amely egy szöveg vagy kép jelentését írja le. A hasonló tartalmak közel kerülnek egymáshoz.
+    text: |-
+      A számokat egy modell számítja ki. Két azonos témájú szöveg hasonló számsort kap akkor is, ha egyetlen közös szavuk sincs. A jelentés így távolságként hasonlítható össze.
+
+      A beágyazásokat szemantikus kereséshez, ajánlásokhoz és csoportosításhoz használják. A különböző modellek számsorai nem vethetők össze egymással.
+    also: [beágyazások, embedding]
+- key: vector-database
+  related: [embedding, retrieval-augmented-generation]
+  en:
+    name: Vector database
+    short: A database that stores embeddings and quickly finds the entries most similar to a query.
+    text: |-
+      The question is turned into an embedding as well, and the database returns its nearest neighbours. Most systems use approximate methods, which are much faster and may miss a hit now and then.
+
+      A separate product is not always needed. Search engines and relational databases offer vector fields too, for example Apache Solr.
+    also: [vector databases, vector store]
+  de:
+    name: Vektordatenbank
+    short: Eine Datenbank, die Embeddings speichert und zu einer Anfrage rasch die ähnlichsten Einträge findet.
+    text: |-
+      Auch die Frage wird in ein Embedding umgerechnet, und die Datenbank liefert die nächsten Nachbarn. Die meisten Systeme arbeiten mit Näherungsverfahren. Diese sind viel schneller, übersehen aber ab und zu einen Treffer.
+
+      Ein eigenes Produkt ist nicht immer nötig. Auch Suchmaschinen wie Apache Solr und relationale Datenbanken bieten Vektorfelder.
+    also: [Vektordatenbanken, Vektorspeicher]
+  zh:
+    name: 向量数据库
+    short: 存储嵌入向量，并能快速找出与查询最相似条目的数据库。
+    text: |-
+      问题同样会转换为嵌入向量，数据库返回与它距离最近的条目。大多数系统采用近似算法，速度快得多，但偶尔会漏掉某个结果。
+
+      不一定需要单独的产品。Apache Solr 等搜索引擎和一些关系数据库也提供向量字段。
+    also: [向量库, 向量存储]
+  hu:
+    name: Vektoradatbázis
+    short: Beágyazásokat tároló adatbázis, amely gyorsan megtalálja a lekérdezéshez leghasonlóbb bejegyzéseket.
+    text: |-
+      A kérdésből is beágyazás készül, és az adatbázis a legközelebbi szomszédokat adja vissza. A legtöbb rendszer közelítő eljárást használ. Ez sokkal gyorsabb, de néha kihagy egy találatot.
+
+      Nem mindig kell hozzá külön termék. Az Apache Solrhoz hasonló keresőmotorok és a relációs adatbázisok is kínálnak vektormezőket.
+    also: [vektoradatbázisok, vektortároló]
+- key: retrieval-augmented-generation
+  related: [embedding, vector-database, hallucination]
+  en:
+    name: Retrieval-augmented generation
+    short: A method that first looks up fitting documents and then lets a language model answer with them.
+    text: |-
+      The system searches its own collection, puts the best passages into the prompt and asks the model to answer from them. The knowledge stays up to date without training the model again, and sources can be shown.
+
+      The answer is only as good as the search. If it finds the wrong passage, the model answers from the wrong passage.
+    also: [RAG, retrieval augmented generation]
+  de:
+    name: Retrieval-Augmented Generation
+    english: true
+    short: Ein Verfahren, das zuerst passende Dokumente sucht und ein Sprachmodell dann damit antworten lässt.
+    text: |-
+      Das System durchsucht den eigenen Bestand, setzt die besten Stellen in den Prompt und lässt das Modell daraus antworten. Das Wissen bleibt aktuell, ohne das Modell neu zu trainieren, und Quellen lassen sich anzeigen.
+
+      Die Antwort ist nur so gut wie die Suche. Findet sie die falsche Stelle, antwortet das Modell aus der falschen Stelle.
+    also: [RAG, Retrieval Augmented Generation]
+  zh:
+    name: 检索增强生成
+    short: 先检索合适的文档，再让语言模型据此回答的方法。
+    text: |-
+      系统在自有资料中搜索，把最合适的段落放入提示词，再让模型据此回答。这样无需重新训练模型就能保持知识更新，还可以显示来源。
+
+      回答的质量取决于搜索。如果找到的是错误的段落，模型就会根据错误的段落作答。
+    also: [RAG, 检索增强]
+  hu:
+    name: Kereséssel bővített szöveggenerálás
+    short: Eljárás, amely előbb megkeresi a megfelelő dokumentumokat, majd ezekkel válaszoltatja meg a nyelvi modellt.
+    text: |-
+      A rendszer a saját állományában keres, a legjobb részleteket beilleszti a promptba, és a modell ezekből válaszol. A tudás így újratanítás nélkül is naprakész marad, és a források megmutathatók.
+
+      A válasz csak annyira jó, mint a keresés. Ha az rossz részletet talál, a modell is rossz részletből válaszol.
+    also: [RAG, Retrieval-Augmented Generation]
+- key: ai-agent
+  related: [tool-use, model-context-protocol, prompt-injection]
+  en:
+    name: AI agent
+    short: A program in which a language model plans steps, uses tools and works towards a goal.
+    text: |-
+      The model decides what to do next, calls a tool, reads the result and goes on until the task is finished or it needs help. A chatbot only answers, while an agent acts.
+
+      Its rights therefore matter more than its wording. An agent for a website should work in a draft or a workspace and leave publishing to a person.
+    also: [AI agents, agentic AI]
+  de:
+    name: KI-Agent
+    short: Ein Programm, in dem ein Sprachmodell Schritte plant, Werkzeuge nutzt und auf ein Ziel hinarbeitet.
+    text: |-
+      Das Modell entscheidet über den nächsten Schritt, ruft ein Werkzeug auf, liest das Ergebnis und macht weiter, bis die Aufgabe erledigt ist oder es Hilfe braucht. Ein Chatbot antwortet nur, ein Agent handelt.
+
+      Seine Rechte sind deshalb wichtiger als seine Formulierungen. Ein Agent für eine Website sollte in einem Entwurf oder Arbeitsbereich arbeiten und das Veröffentlichen einem Menschen überlassen.
+    also: [KI-Agenten, agentische KI]
+  zh:
+    name: AI 智能体
+    short: 由语言模型规划步骤、使用工具并朝目标推进的程序。
+    text: |-
+      模型决定下一步做什么，调用工具，读取结果，然后继续，直到任务完成或需要帮助。聊天机器人只回答问题，智能体会采取行动。
+
+      因此，它的权限比它的措辞更重要。用于网站的智能体应在草稿或工作区中工作，把发布留给人来决定。
+    also: [AI 代理, AI agent]
+  hu:
+    name: MI-ügynök
+    short: Program, amelyben a nyelvi modell lépéseket tervez, eszközöket használ, és egy cél felé halad.
+    text: |-
+      A modell eldönti a következő lépést, meghív egy eszközt, elolvassa az eredményt, és addig folytatja, amíg a feladat el nem készül, vagy segítségre nem szorul. A csevegőrobot csak válaszol, az ügynök cselekszik.
+
+      Ezért a jogosultságai fontosabbak a megfogalmazásainál. A webhelyen dolgozó ügynök vázlatban vagy munkaterületen dolgozzon, a közzétételt pedig hagyja emberre.
+    also: [MI-ügynökök, ügynökalapú MI]
+- key: model-context-protocol
+  related: [tool-use, ai-agent, rest-api]
+  en:
+    name: Model Context Protocol
+    short: An open protocol through which AI applications connect to tools and data sources in a uniform way.
+    text: |-
+      A server offers tools, resources and prompt templates. A client, for example a chat program, asks what is available and calls it. Messages follow JSON-RPC 2.0.
+
+      A tool written once can therefore serve many AI applications. The protocol does not decide who may do what, so the server has to check access itself.
+    also: [MCP, MCP server]
+  de:
+    name: Model Context Protocol
+    english: true
+    short: Ein offenes Protokoll, über das KI-Anwendungen einheitlich auf Werkzeuge und Datenquellen zugreifen.
+    text: |-
+      Ein Server bietet Werkzeuge, Ressourcen und Prompt-Vorlagen an. Ein Client, etwa ein Chatprogramm, fragt ab, was es gibt, und ruft es auf. Die Nachrichten folgen JSON-RPC 2.0.
+
+      Ein einmal geschriebenes Werkzeug kann so vielen KI-Anwendungen dienen. Das Protokoll entscheidet nicht, wer was darf. Den Zugriff muss der Server selbst prüfen.
+    also: [MCP, MCP-Server]
+  zh:
+    name: 模型上下文协议
+    short: 一种开放协议，让 AI 应用以统一的方式连接工具和数据源。
+    text: |-
+      服务器提供工具、资源和提示词模板。客户端（例如聊天程序）查询有哪些可用内容并进行调用。消息遵循 JSON-RPC 2.0。
+
+      因此，一次编写的工具可以服务于许多 AI 应用。协议并不决定谁可以做什么，访问权限必须由服务器自行检查。
+    also: [MCP, MCP 服务器]
+  hu:
+    name: Model Context Protocol
+    english: true
+    short: Nyílt protokoll, amellyel az MI-alkalmazások egységes módon érnek el eszközöket és adatforrásokat.
+    text: |-
+      A kiszolgáló eszközöket, erőforrásokat és promptsablonokat kínál. Az ügyfél, például egy csevegőprogram, lekérdezi, mi érhető el, és meghívja. Az üzenetek a JSON-RPC 2.0 szabályait követik.
+
+      Az egyszer megírt eszköz így sok MI-alkalmazást kiszolgálhat. A protokoll nem dönti el, ki mit tehet, a hozzáférést a kiszolgálónak kell ellenőriznie.
+    also: [MCP, MCP-kiszolgáló]
+- key: tool-use
+  related: [ai-agent, model-context-protocol, rest-api]
+  en:
+    name: Tool use
+    short: The ability of a language model to ask for a function call and to work with the result.
+    text: |-
+      The application describes the available functions with name, purpose and parameters. When the model needs one, it returns a structured request. The application runs the function and passes the result back.
+
+      The model never runs anything itself. The application can check, limit or refuse each call.
+    also: [tool calling, function calling]
+  de:
+    name: Werkzeugnutzung
+    short: Die Fähigkeit eines Sprachmodells, einen Funktionsaufruf anzufordern und mit dem Ergebnis zu arbeiten.
+    text: |-
+      Die Anwendung beschreibt die verfügbaren Funktionen mit Name, Zweck und Parametern. Braucht das Modell eine davon, liefert es eine strukturierte Anforderung. Die Anwendung führt die Funktion aus und gibt das Ergebnis zurück.
+
+      Das Modell führt selbst nichts aus. Die Anwendung kann jeden Aufruf prüfen, begrenzen oder ablehnen.
+    also: [Tool Use, Function Calling]
+  zh:
+    name: 工具调用
+    short: 语言模型请求调用函数并利用返回结果的能力。
+    text: |-
+      应用程序说明可用函数的名称、用途和参数。模型需要某个函数时，会返回结构化的请求，由应用程序执行函数并把结果传回。
+
+      模型本身不执行任何操作。应用程序可以检查、限制或拒绝每一次调用。
+    also: [函数调用, tool use]
+  hu:
+    name: Eszközhasználat
+    short: A nyelvi modell képessége arra, hogy függvényhívást kérjen, és az eredménnyel dolgozzon tovább.
+    text: |-
+      Az alkalmazás név, cél és paraméterek szerint leírja az elérhető függvényeket. Ha a modellnek szüksége van az egyikre, strukturált kérést ad. Az alkalmazás lefuttatja a függvényt, és visszaadja az eredményt.
+
+      A modell maga semmit sem futtat. Az alkalmazás minden hívást ellenőrizhet, korlátozhat vagy elutasíthat.
+    also: [eszközhívás, függvényhívás]
+- key: fine-tuning
+  related: [large-language-model, retrieval-augmented-generation, quantization]
+  en:
+    name: Fine-tuning
+    short: Further training of an existing AI model with examples for a particular task.
+    text: |-
+      Fine-tuning changes the weights of the model. It suits style, format or a narrow task with many good examples.
+
+      It is a poor way to teach facts that change, because each change means training again. Looking the facts up is usually the better choice.
+    also: [fine-tuned, model fine-tuning]
+  de:
+    name: Fine-Tuning
+    english: true
+    short: Das Weitertrainieren eines vorhandenen KI-Modells mit Beispielen für eine bestimmte Aufgabe.
+    text: |-
+      Fine-Tuning verändert die Gewichte des Modells. Es eignet sich für Stil, Format oder eine eng begrenzte Aufgabe mit vielen guten Beispielen.
+
+      Für Fakten, die sich ändern, taugt es wenig, weil jede Änderung neues Training verlangt. Nachschlagen ist dann meist die bessere Wahl.
+    also: [Feinabstimmung, Finetuning]
+  zh:
+    name: 微调
+    short: 用特定任务的示例继续训练已有的 AI 模型。
+    text: |-
+      微调会改变模型的权重，适合文风、格式，或有大量优质示例的单一任务。
+
+      它不适合用来教授经常变化的事实，因为每次变化都要重新训练。这种情况下，检索资料通常是更好的选择。
+    also: [模型微调, fine-tuning]
+  hu:
+    name: Finomhangolás
+    short: Egy meglévő MI-modell továbbtanítása egy adott feladat példáival.
+    text: |-
+      A finomhangolás megváltoztatja a modell súlyait. Stílushoz, formátumhoz vagy szűk feladathoz való, ha sok jó példa áll rendelkezésre.
+
+      Változó tények megtanítására kevésbé alkalmas, mert minden változás új tanítást igényel. Ilyenkor többnyire jobb megoldás a tények kikeresése.
+    also: [finomhangolással, fine-tuning]
+- key: inference
+  related: [large-language-model, token, quantization]
+  en:
+    name: Inference
+    short: Running a trained AI model to get a result, as opposed to training it.
+    text: |-
+      Every question to a chatbot triggers an inference. The weights of the model stay the same. The cost depends on the size of the model and on the number of tokens read and written.
+
+      Inference can run in a data centre, on an own server or on a laptop, if the model is small enough.
+    also: [model inference, inference request]
+  de:
+    name: Inferenz
+    short: Das Ausführen eines trainierten KI-Modells, um ein Ergebnis zu erhalten, im Unterschied zum Training.
+    text: |-
+      Jede Frage an einen Chatbot löst eine Inferenz aus. Die Gewichte des Modells bleiben dabei gleich. Der Aufwand hängt von der Größe des Modells und der Zahl der gelesenen und geschriebenen Tokens ab.
+
+      Inferenz kann im Rechenzentrum laufen, auf einem eigenen Server oder auf einem Notebook, wenn das Modell klein genug ist.
+    also: [Inferenzen, Modellausführung]
+  zh:
+    name: 推理
+    short: 运行训练好的 AI 模型以得到结果，与训练相对。
+    text: |-
+      向聊天机器人提出的每个问题都会触发一次推理，模型的权重保持不变。成本取决于模型的大小以及读写的词元数量。
+
+      推理可以在数据中心、自有服务器上运行；如果模型足够小，也可以在笔记本电脑上运行。
+    also: [模型推理, AI 推理]
+  hu:
+    name: Következtetés
+    short: A betanított MI-modell futtatása eredmény előállításához, szemben a tanítással.
+    text: |-
+      A csevegőrobotnak feltett minden kérdés egy következtetést indít. A modell súlyai közben nem változnak. A költség a modell méretétől, valamint a beolvasott és kiírt tokenek számától függ.
+
+      Futhat adatközpontban, saját kiszolgálón, vagy ha a modell elég kicsi, akár laptopon is.
+    also: [inferencia, modellfuttatás]
+- key: quantization
+  related: [inference, fine-tuning, large-language-model]
+  en:
+    name: Quantization
+    short: Storing the weights of an AI model with fewer bits so that it needs less memory.
+    text: |-
+      A weight that takes 16 bits can be rounded to 8 or 4 bits. A model with 8 billion weights then needs about 4 GB instead of 16 GB, plus some working memory.
+
+      Rounding costs some accuracy. With 8 bits the loss is usually small, and the fewer bits are left, the more it shows.
+    also: [quantized model, quantisation]
+  de:
+    name: Quantisierung
+    short: Das Speichern der Gewichte eines KI-Modells mit weniger Bits, damit es weniger Speicher braucht.
+    text: |-
+      Ein Gewicht mit 16 Bit lässt sich auf 8 oder 4 Bit runden. Ein Modell mit 8 Milliarden Gewichten braucht dann rund 4 GB statt 16 GB, dazu etwas Arbeitsspeicher.
+
+      Das Runden kostet Genauigkeit. Bei 8 Bit ist der Verlust meist klein. Je weniger Bits übrig bleiben, desto deutlicher wird er.
+    also: [quantisiertes Modell, quantisierte Modelle]
+  zh:
+    name: 量化
+    short: 用更少的位数存储 AI 模型的权重，以减少内存占用。
+    text: |-
+      原本占 16 位的权重可以舍入为 8 位或 4 位。一个有 80 亿个权重的模型因此只需约 4 GB，而不是 16 GB，另外还需要一些工作内存。
+
+      舍入会损失一定精度。8 位时损失通常很小，位数越少，影响越明显。
+    also: [模型量化, 量化模型]
+  hu:
+    name: Kvantálás
+    short: Az MI-modell súlyainak tárolása kevesebb biten, hogy a modell kevesebb memóriát igényeljen.
+    text: |-
+      Egy 16 bites súly 8 vagy 4 bitre kerekíthető. Egy 8 milliárd súlyból álló modellnek így 16 GB helyett nagyjából 4 GB kell, és ehhez jön még némi munkamemória.
+
+      A kerekítés a pontosságból vesz el. 8 biten a veszteség többnyire kicsi, de minél kevesebb bit marad, annál jobban látszik.
+    also: [kvantált modell, kvantált modellek]
+- key: temperature
+  parse: false
+  related: [inference, token, prompt]
+  en:
+    name: Temperature
+    short: A setting that controls how much chance is involved when a language model picks the next token.
+    text: |-
+      At a low value the model nearly always takes the most likely token, and the answers resemble each other. A higher value gives less likely tokens a better chance, which brings variety and more mistakes.
+
+      A value of 0 does not guarantee identical answers. Not every service lets you change the setting.
+    also: [sampling temperature, temperature setting]
+  de:
+    name: Temperatur
+    short: Eine Einstellung dafür, wie viel Zufall mitspielt, wenn ein Sprachmodell das nächste Token wählt.
+    text: |-
+      Bei einem niedrigen Wert nimmt das Modell fast immer das wahrscheinlichste Token, und die Antworten ähneln sich. Ein höherer Wert gibt unwahrscheinlicheren Tokens mehr Chancen. Das bringt Abwechslung und mehr Fehler.
+
+      Auch der Wert 0 garantiert keine identischen Antworten. Nicht jeder Dienst lässt die Einstellung zu.
+    also: [Sampling-Temperatur, Temperatureinstellung]
+  zh:
+    name: 温度
+    short: 控制语言模型选择下一个词元时随机程度的设置。
+    text: |-
+      数值较低时，模型几乎总是选择最可能的词元，回答彼此相似。数值较高时，不太可能的词元有更多机会，内容更多样，错误也更多。
+
+      即使设为 0，也不能保证每次回答完全相同。并非所有服务都允许更改这一设置。
+    also: [采样温度, 温度参数]
+  hu:
+    name: Hőmérséklet
+    short: Beállítás, amely megadja, mennyi véletlen játsszon szerepet a következő token kiválasztásában.
+    text: |-
+      Alacsony értéknél a modell szinte mindig a legvalószínűbb tokent választja, ezért a válaszok hasonlítanak egymásra. Magasabb értéknél a kevésbé valószínű tokenek is esélyt kapnak. Ez változatosságot és több hibát hoz.
+
+      A 0 érték sem garantál azonos válaszokat. Nem minden szolgáltatásban módosítható ez a beállítás.
+    also: [mintavételi hőmérséklet, hőmérséklet-beállítás]
+- key: ai-system
+  related: [ai-literacy, deepfake, ai-agent]
+  en:
+    name: AI system
+    short: In EU law, a machine-based system that infers from its input how to produce outputs such as content or decisions.
+    text: |-
+      Article 3 of the AI Act gives the definition. It names predictions, content, recommendations and decisions as outputs and says that such a system works with some degree of autonomy. It may, but need not, adapt after it has been put into use.
+
+      The Act sorts systems by risk. What an operator has to do depends on the purpose of the system and on the role, for example provider or deployer.
+    also: [AI systems, artificial intelligence system]
+  de:
+    name: KI-System
+    short: Im EU-Recht ein maschinengestütztes System, das aus Eingaben ableitet, wie es Inhalte oder Entscheidungen erzeugt.
+    text: |-
+      Die Definition steht in Artikel 3 der KI-Verordnung. Sie nennt Vorhersagen, Inhalte, Empfehlungen und Entscheidungen als Ausgaben und setzt einen gewissen Grad an Autonomie voraus. Nach der Inbetriebnahme kann sich das System anpassen, muss es aber nicht.
+
+      Die Verordnung ordnet Systeme nach Risiko. Welche Pflichten gelten, hängt vom Zweck des Systems ab und von der Rolle, etwa als Anbieter oder Betreiber.
+    also: [KI-Systeme, KI-Systemen]
+  zh:
+    name: AI 系统
+    short: 欧盟法律中的定义：基于机器的系统，从输入中推断如何生成内容或决定等输出。
+    text: |-
+      该定义见《人工智能法》第 3 条。其中列举的输出包括预测、内容、建议和决定，并指出系统具有一定程度的自主性。系统投入使用后可能会自我调整，但这不是必要条件。
+
+      该法按风险对系统分类。具体义务取决于系统的用途以及相关方的角色，例如提供者或部署者。
+    also: [人工智能系统, AI system]
+  hu:
+    name: MI-rendszer
+    short: Az uniós jogban olyan gépi alapú rendszer, amely a bemenetből kikövetkezteti, hogyan állítson elő kimenetet.
+    text: |-
+      A meghatározás a mesterséges intelligenciáról szóló rendelet 3. cikkében található. Kimenetként előrejelzéseket, tartalmakat, ajánlásokat és döntéseket említ, és bizonyos fokú önállóságot feltételez. Bevezetése után a rendszer alkalmazkodhat, de ez nem feltétel.
+
+      A rendelet kockázat szerint sorolja be a rendszereket. A kötelezettségek a rendszer céljától és a szereptől függnek, például attól, hogy valaki szolgáltató vagy alkalmazó.
+    also: [MI-rendszerek, mesterségesintelligencia-rendszer]
+- key: ai-literacy
+  related: [ai-system, hallucination, deepfake]
+  en:
+    name: AI literacy
+    short: The skills and knowledge needed to use AI systems in an informed way and to see their chances and risks.
+    text: |-
+      The AI Act defines the term in Article 3. Under Article 4, as amended in 2026, providers and deployers take measures to support the AI literacy of their staff. The text does not prescribe a particular course or certificate.
+
+      In daily work this means knowing what a tool can do, which data may be entered and when an answer has to be checked.
+    also: [AI competence, AI skills]
+  de:
+    name: KI-Kompetenz
+    short: Fähigkeiten und Wissen, um KI-Systeme sachkundig einzusetzen und ihre Chancen und Risiken zu erkennen.
+    text: |-
+      Die KI-Verordnung definiert den Begriff in Artikel 3. Nach Artikel 4 in der Fassung von 2026 ergreifen Anbieter und Betreiber Maßnahmen, um die KI-Kompetenz ihres Personals zu fördern. Einen bestimmten Kurs oder ein Zertifikat schreibt der Text nicht vor.
+
+      Im Alltag heißt das: wissen, was ein Werkzeug kann, welche Daten eingegeben werden dürfen und wann eine Antwort zu prüfen ist.
+    also: [KI-Kompetenzen, AI Literacy]
+  zh:
+    name: AI 素养
+    short: 在充分了解的基础上使用 AI 系统，并认识其机会与风险所需的技能和知识。
+    text: |-
+      《人工智能法》第 3 条给出了定义。根据 2026 年修订后的第 4 条，提供者和部署者应采取措施，支持员工提升 AI 素养。条文没有规定特定的课程或证书。
+
+      在日常工作中，这意味着了解工具能做什么、可以输入哪些数据，以及何时需要核实回答。
+    also: [人工智能素养, AI literacy]
+  hu:
+    name: MI-jártasság
+    short: Készségek és ismeretek, amelyekkel az MI-rendszerek tudatosan használhatók, lehetőségeikkel és kockázataikkal együtt.
+    text: |-
+      A fogalmat a mesterséges intelligenciáról szóló rendelet 3. cikke határozza meg. A 2026-ban módosított 4. cikk szerint a szolgáltatók és az alkalmazók intézkedésekkel támogatják munkatársaik MI-jártasságát. A szöveg nem ír elő meghatározott tanfolyamot vagy tanúsítványt.
+
+      A mindennapokban ez azt jelenti: tudni, mire képes egy eszköz, milyen adat adható meg neki, és mikor kell ellenőrizni a választ.
+    also: [MI-kompetencia, AI literacy]
+- key: deepfake
+  related: [ai-system, ai-literacy, alternative-text]
+  en:
+    name: Deepfake
+    short: An image, sound or video made or changed with AI that could wrongly be taken for genuine.
+    text: |-
+      The AI Act speaks of content that resembles existing persons, objects, places, entities or events. Whoever uses an AI system for this at work has to disclose that the content was artificially generated or manipulated. Limited rules apply to evidently artistic or satirical works.
+
+      A label next to the image or in its caption is clearer for visitors than a note in the legal notice.
+    also: [deepfakes, deep fake]
+  de:
+    name: Deepfake
+    short: Ein mit KI erzeugtes oder verändertes Bild, Ton- oder Videomaterial, das fälschlich für echt gehalten werden kann.
+    text: |-
+      Die KI-Verordnung meint Inhalte, die bestehenden Personen, Gegenständen, Orten, Einrichtungen oder Ereignissen ähneln. Wer sie beruflich mit einem KI-System herstellt, muss offenlegen, dass sie künstlich erzeugt oder manipuliert wurden. Für offensichtlich künstlerische oder satirische Werke gelten eingeschränkte Regeln.
+
+      Ein Hinweis beim Bild oder in der Bildunterschrift ist für Besucherinnen und Besucher klarer als ein Satz im Impressum.
+    also: [Deepfakes, Deep Fake]
+  zh:
+    name: 深度伪造
+    short: 用 AI 生成或修改、可能被误认为真实的图像、音频或视频。
+    text: |-
+      《人工智能法》所指的是与现有人物、物品、地点、实体或事件相似的内容。在职业活动中使用 AI 系统制作此类内容的人必须说明内容是人工生成或经过篡改的。对于明显的艺术或讽刺作品，适用范围有限的规则。
+
+      对访客来说，把说明放在图片旁边或图片说明中，比放在法律声明里更清楚。
+    also: [深伪, deepfake]
+  hu:
+    name: Deepfake
+    short: MI-vel készített vagy módosított kép, hang vagy videó, amelyet tévesen valódinak lehet hinni.
+    text: |-
+      A mesterséges intelligenciáról szóló rendelet olyan tartalomról beszél, amely létező személyekre, tárgyakra, helyekre, szervezetekre vagy eseményekre hasonlít. Aki munkája során MI-rendszerrel készít ilyet, annak közölnie kell, hogy a tartalom mesterségesen jött létre vagy manipulált. A nyilvánvalóan művészi vagy szatirikus művekre korlátozottabb szabályok vonatkoznak.
+
+      A látogatóknak a kép melletti vagy a képaláírásban szereplő jelzés érthetőbb, mint egy mondat az impresszumban.
+    also: [deepfake-ek, mélyhamisítvány]

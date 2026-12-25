@@ -1,0 +1,10 @@
+<html xmlns:lab="http://typo3.org/ns/Webconsulting/SitePackage/Components/ComponentCollection"
+      data-namespace-typo3-fluid="true">
+<f:argument name="document" type="object"/>
+<f:argument name="resultSet" type="object"/>
+<f:section name="Document">
+    <lab:molecule.jobResult document="{document}" query="{resultSet.usedQuery.rawSearchTerm}">
+        <f:render partial="Result/Facts" arguments="{document: document}" />
+    </lab:molecule.jobResult>
+</f:section>
+</html>

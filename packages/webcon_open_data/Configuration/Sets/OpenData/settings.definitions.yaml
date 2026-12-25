@@ -1,0 +1,65 @@
+categories:
+  openData:
+    label: 'Open Data from Solr'
+
+settings:
+  openData.enabled:
+    label: 'Enable the export API and member tokens'
+    category: openData
+    type: bool
+    default: false
+  openData.endpoints:
+    label: 'Dataset identifiers from the extension configuration'
+    category: openData
+    type: stringlist
+    default: ['addresses', 'events', 'jobs', 'glossary']
+  openData.formats:
+    label: 'Available download formats'
+    category: openData
+    type: stringlist
+    default: ['json', 'csv', 'xml']
+  openData.requestsPerMinute:
+    label: 'Export requests per minute for each member across all tokens'
+    category: openData
+    type: int
+    default: 60
+  openData.catalogPid:
+    label: 'Catalogue page for the link from the member profile'
+    category: openData
+    type: page
+    default: 0
+  openData.demoMemberUid:
+    label: 'Shared demo user ID for one 15-minute token per session (0 disables this exception)'
+    category: openData
+    type: int
+    default: 0
+  openData.profilePid:
+    label: 'Member profile with token management'
+    category: openData
+    type: page
+    default: 0
+  openData.registerPid:
+    label: 'Registration page'
+    category: openData
+    type: page
+    default: 0
+  openData.loginPid:
+    label: 'Login page'
+    category: openData
+    type: page
+    default: 0
+  openData.memberStoragePid:
+    label: 'Restrict tokens to members in this folder'
+    category: openData
+    type: page
+    default: 0
+  openData.memberStorageSlug:
+    label: 'Restrict tokens to one folder directly under the site root by slug'
+    category: openData
+    type: string
+    default: ''
+  openData.requireConfirmedRegistration:
+    label: 'Only allow members who confirmed their own Femanager registration'
+    category: openData
+    type: bool
+    default: false

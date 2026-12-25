@@ -1,0 +1,60 @@
+# The search plugin and its type 7384 suggest request share this page and filter.
+[traverse(page, "slug") == "/desiderio/extensions/jobs/search"]
+plugin.tx_solr.view.partialRootPaths.220 = EXT:site_package/Resources/Private/Solr/Jobs/Partials/
+plugin.tx_solr.suggest {
+  numberOfSuggestions = 4
+  showTopResults = 1
+  numberOfTopResults = 4
+}
+
+# Reuse Desiderio's field mappings, option labels, counts and OR operators.
+# Here the type is fixed, so the visitor need not select it to unlock job facets.
+lib.jobSearch.facets < plugin.tx_solr.search.faceting.facets
+lib.jobSearch.sorts < plugin.tx_solr.search.sorting.options
+plugin.tx_solr.search {
+  initializeWithEmptyQuery = 1
+  showResultsOfInitialEmptyQuery = 1
+  keepExistingParametersForNewSearches = 1
+  lastSearches = 0
+  frequentSearches = 0
+  query {
+    allowEmptyQuery = 1
+    filter.jobPostings = type:tx_jobapplications_domain_model_posting
+    queryFields = title^30.0, keywords^10.0, content^4.0
+  }
+
+  faceting.facets >
+  faceting.facets {
+    # PublicSites extends the type facet. Its only value stays hidden.
+    type < lib.jobSearch.facets.type
+    jobWorkingTime < lib.jobSearch.facets.jobWorkingTime
+    jobWorkingTime.requirements >
+    jobRemote < lib.jobSearch.facets.jobRemote
+    jobRemote.requirements >
+    category < lib.jobSearch.facets.category
+    jobCareerLevel < lib.jobSearch.facets.jobCareerLevel
+    jobCareerLevel.requirements >
+    country < lib.desiderioSolr.facets.country
+    city < lib.desiderioSolr.facets.city
+    # Remote postings without a city carry an empty string in the index.
+    city.excludeValues =
+    jobContract < lib.jobSearch.facets.jobContract
+    jobContract.requirements >
+    jobEmployer < lib.jobSearch.facets.jobEmployer
+    jobEmployer.requirements >
+    jobDivision < lib.jobSearch.facets.jobDivision
+    jobDivision.requirements >
+  }
+
+  sorting.options >
+  sorting.options {
+    relevance < lib.jobSearch.sorts.relevance
+    title < lib.jobSearch.sorts.title
+    employer {
+      field = jobEmployer_stringS
+      label = TEXT
+      label.data = LLL:EXT:desiderio/Resources/Private/Language/search.xlf:facet.employer
+    }
+  }
+}
+[END]

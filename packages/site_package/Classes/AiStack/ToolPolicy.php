@@ -5,7 +5,7 @@ declare(strict_types=1);
 namespace Webconsulting\SitePackage\AiStack;
 
 /**
- * Which nr-llm tools the Netresearch chat may call in this lab.
+ * Which nr-llm tools the Lufox chat may call in this lab.
  *
  * Reading tools keep the state nr-llm ships them in (almost all are on), plus
  * three readers the chat needs that ship off. The readers whose names end in

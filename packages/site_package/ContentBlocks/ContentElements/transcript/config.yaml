@@ -1,0 +1,38 @@
+name: site-package/transcript
+typeName: sitepackage_transcript
+title: 'Film transcript'
+description: 'Shows the first spoken paragraph, with the remaining timestamps and optional glossary available on demand.'
+group: content
+prefixFields: false
+basics:
+  - Desiderio/Appearance
+  - TYPO3/Links
+  - TYPO3/Categories
+fields:
+  - identifier: header
+    useExistingField: true
+  - identifier: desiderio_accordion_items
+    type: Collection
+    table: accordion_items
+    prefixField: false
+    label: 'Transcript and optional notes'
+    minitems: 1
+    fields:
+      -
+        identifier: title
+        type: Textarea
+        rows: 1
+        label: 'Question / Title'
+        required: true
+      -
+        identifier: content
+        type: Textarea
+        label: 'Answer / Content'
+        enableRichtext: true
+        richtextConfiguration: desiderio
+        rows: 5
+      -
+        identifier: open_by_default
+        type: Checkbox
+        label: 'Open by Default'
+        default: 0

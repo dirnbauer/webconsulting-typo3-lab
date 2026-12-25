@@ -1,0 +1,271 @@
+key: deepseek
+slug: /dev-tools/local-models/deepseek-v4-1-flash-1214
+parent: localmodels
+layout: reading
+title: DeepSeek V4.1 Flash 1214
+nav_title: DeepSeek V4.1 Flash 1214
+description:
+  en: Compare DeepSeek V4.1 Flash 1214 with 1017 on five benchmarks. See API costs, local memory needs and a TYPO3 test you can repeat.
+  de: DeepSeek V4.1 Flash 1214 und 1017 im Vergleich. Fünf Benchmarks, API-Kosten, Speicherbedarf und ein Beispiel zum Nachtesten in TYPO3.
+  zh: 对比 DeepSeek V4.1 Flash 1214 与 1017 的五项基准测试，了解 API 费用、本地内存需求，并用 TYPO3 实例自行验证。
+  hu: A DeepSeek V4.1 Flash 1214 és az 1017 összevetése öt mérés alapján. API-díjak, helyi memóriaigény és egy megismételhető TYPO3-próba.
+abstract:
+  en: "Compare the December and October releases on five tasks. Check the cost of the API and the memory you need to run Flash locally."
+  de: "Vergleichen Sie die Dezember- und Oktoberversion in fünf Tests. Prüfen Sie die API-Kosten und den Speicherbedarf für den lokalen Betrieb."
+  zh: "通过五项测试对比 12 月版与 10 月版，了解 API 费用和本地运行 Flash 所需的内存。"
+  hu: "Öt mérés alapján hasonlítsa össze a decemberi és az októberi kiadást. Ellenőrizze az API díjait és a helyi futtatáshoz szükséges memóriát."
+blocks:
+- id: hero
+  type: hero
+  layout: dashboard
+  header: DeepSeek V4.1 Flash 1214
+  text:
+    en: When a button disappears from a translation, an agent can check the Fluid template, the field definition and the translated link text in parallel. DeepSeek’s 14 December 2026 update cuts the time spent waiting between these steps.
+    de: Fehlt in einer Übersetzung ein Button, kann ein Agent das Fluid-Template, die Felddefinition und den übersetzten Linktext parallel prüfen. Mit dem Update vom 14. Dezember 2026 verkürzt DeepSeek die Wartezeit zwischen diesen Schritten.
+    zh: 如果翻译后的页面少了一个按钮，智能体可以同时检查 Fluid 模板、字段定义和翻译后的链接文字。DeepSeek 于 2026 年 12 月 14 日发布的更新减少了各步骤之间的等待时间。
+    hu: Ha eltűnik egy gomb a lefordított oldalon, az ágens egyszerre ellenőrizheti a Fluid-sablont, a mező definícióját és a lefordított hivatkozásszöveget. A DeepSeek 2026. december 14-i frissítése csökkenti a lépések közötti várakozást.
+  link: t3://page?uid=current#intelligence
+  link_text:
+    en: Compare models
+    de: Modelle vergleichen
+    zh: 比较模型
+    hu: Modellek összehasonlítása
+  link2: t3://page?uid=current#run
+  link2_text:
+    en: API or local?
+    de: API oder Eigenbetrieb?
+    zh: 用 API 还是本地部署？
+    hu: API vagy helyi futtatás?
+- id: numbers
+  type: stats
+  columns: '3'
+  items:
+  - value: 1M
+    title:
+      en: Tokens of context
+      de: Tokens Kontext
+      zh: 上下文 token 数
+      hu: Token kontextus
+    text:
+      en: Include the relevant code and a cropped screenshot. The API accepts both text and images.
+      de: Senden Sie den Code und einen passenden Bildausschnitt. Die API verarbeitet Text und Bilder.
+      zh: 可提交相关代码和截图中的关键区域。API 支持文本和图片。
+      hu: Küldje el a kódot és a képernyőkép érintett részét. Az API szöveget és képet is fogad.
+  - value: 384K
+    title:
+      en: Maximum output tokens
+      de: Maximale Ausgabetokens
+      zh: 最大输出 token 数
+      hu: A kimeneti tokenek felső határa
+    text:
+      en: This is the API limit for one reply. Use max_tokens to set a lower limit.
+      de: Das ist die Obergrenze für eine API-Antwort. Mit max_tokens setzen Sie ein niedrigeres Limit.
+      zh: 这是 API 单次回复的上限。可用 max_tokens 设置更低的上限。
+      hu: Ez egyetlen API-válasz felső határa. A max_tokens paraméterrel kisebb értéket is beállíthat.
+  - value: 763B
+    title:
+      en: Model parameters
+      de: Modellparameter
+      zh: 模型参数量
+      hu: Modellparaméterek
+    text:
+      en: DeepSeek publishes the weights under the MIT licence. The file size matters if you run them yourself.
+      de: DeepSeek veröffentlicht die Gewichte unter der MIT-Lizenz. Für den Eigenbetrieb zählt die Dateigröße.
+      zh: DeepSeek 以 MIT 许可证发布权重。自行部署时要考虑文件大小。
+      hu: A DeepSeek MIT-licenc alatt adja ki a súlyokat. Helyi futtatásnál számít a fájl mérete.
+- id: intelligence
+  type: benchmarks
+  header: Artificial Analysis Intelligence Index
+  anchor: intelligence
+- id: run
+  type: section
+  anchor: run
+  header:
+    en: Try Flash 1214 on a TYPO3 task
+    de: Flash 1214 an einer TYPO3-Aufgabe testen
+    zh: 用 TYPO3 任务测试 DeepSeek V4.1 Flash 1214
+    hu: A DeepSeek V4.1 Flash 1214 kipróbálása egy TYPO3-feladaton
+  text:
+    en: On 15 December 2026 the API name deepseek-flash points to 1214. DeepSeek can update this alias. For a reproducible local test, record the exact checkpoint, runtime and settings.
+    de: Am 15. Dezember 2026 verweist der API-Name deepseek-flash auf 1214. DeepSeek kann diese Zuordnung ändern. Für einen reproduzierbaren lokalen Test halten Sie den genauen Checkpoint, die Runtime und die Einstellungen fest.
+    zh: 截至 2026 年 12 月 15 日，API 名称 deepseek-flash 指向 1214。DeepSeek 可以调整此映射。要复现本地测试，请记录确切的权重版本、运行环境和设置。
+    hu: 2026. december 15-én a deepseek-flash API-név az 1214-es verzióra mutat. A DeepSeek ezt megváltoztathatja. A megismételhető helyi teszthez jegyezze fel a súlyok verzióját, a futtatókörnyezetet és a beállításokat.
+- id: api
+  type: code
+  language: Bash
+  header:
+    en: First request using DEEPSEEK_API_KEY
+    de: Erste Anfrage mit DEEPSEEK_API_KEY
+    zh: 使用 DEEPSEEK_API_KEY 环境变量中的密钥发送首次请求
+    hu: Első kérés a DEEPSEEK_API_KEY változóban tárolt kulccsal
+  code: |
+    curl --fail-with-body https://api.deepseek.com/chat/completions \
+      -H "Authorization: Bearer ${DEEPSEEK_API_KEY}" \
+      -H "Content-Type: application/json" \
+      -d '{
+        "model": "deepseek-flash",
+        "messages": [{
+          "role": "user",
+          "content": "Suggest three read-only checks for a missing button in a translated TYPO3 page."
+        }]
+      }'
+- id: check
+  type: text
+  space: joined
+  html:
+    en: <p>In a test workspace, clear the German link label and keep the English one. Give the agent anonymised field values, the Fluid template and both previews. Ask which condition hides the button and request a minimal fix. Keep access read-only.</p><p>Check that the agent identifies the missing label and leaves English unchanged. Record the time, calls and tokens for each run. Try the same inputs again with a different model.</p>
+    de: <p>Leeren Sie in einem Test-Workspace den deutschen Linktext und lassen Sie den englischen stehen. Geben Sie dem Agenten anonymisierte Feldwerte, das Fluid-Template und beide Vorschauen. Fragen Sie, welche Bedingung den Button ausblendet und welche kleine Änderung hilft. Erteilen Sie nur Leserechte.</p><p>Erkennt der Agent den fehlenden Linktext? Bleibt die englische Fassung unverändert? Erfassen Sie Dauer, Aufrufe und Tokens je Durchlauf. Vergleichen Sie ein zweites Modell mit denselben Eingaben.</p>
+    zh: <p>在测试工作区中清空德语链接文字，保留英语文字。向智能体提供匿名化的字段值、Fluid 模板和两种语言的预览。请它找出隐藏按钮的条件并提出最小改动。仅授予读取权限。</p><p>检查它是否找到了缺失的链接文字，并保留了原有英文。记录每次运行的耗时、调用次数和 token 用量。再用相同输入测试另一个模型。</p>
+    hu: <p>Egy tesztmunkaterületen törölje a német hivatkozás szövegét, az angolt hagyja meg. Adja át az ágensnek az anonimizált mezőértékeket, a Fluid-sablont és mindkét előnézetet. Kérdezze meg, melyik feltétel rejti el a gombot, és mi a legkisebb javítás. Csak olvasási jogot adjon.</p><p>Felismeri az ágens a hiányzó feliratot? Érintetlen marad az angol változat? Futtatásonként jegyezze fel az időt, a hívások és a tokenek számát. Ismételje meg a próbát egy másik modellel, azonos bemenettel.</p>
+- id: cost
+  type: text
+  header:
+    en: How much does an API request cost?
+    de: Was kostet eine API-Anfrage?
+    zh: 一次 API 请求要多少钱？
+    hu: Mennyibe kerül egy API-kérés?
+  html:
+    en: <p>For 100,000 uncached input tokens and 10,000 output tokens, the token bill is <strong>USD 0.021 off-peak or USD 0.042 at peak times</strong>. Peak hours run from 01:00 to 04:00 and 06:00 to 10:00 UTC on weekdays, except Chinese public holidays. Server-side search incurs only token charges. Direct Search and Fetch API calls cost USD 0.75 per 1,000 successful requests.</p>
+    de: <p>100.000 Eingabetokens ohne Cache-Treffer und 10.000 Ausgabetokens kosten <strong>0,021 USD in der Nebenzeit oder 0,042 USD in der Hauptzeit</strong>. Die Hauptzeit gilt montags bis freitags von 01:00 bis 04:00 und von 06:00 bis 10:00 Uhr UTC, außer an chinesischen Feiertagen. Bei der serverseitigen Suche zahlen Sie nur für Tokens. Für direkte Aufrufe der Search- und Fetch-APIs berechnet DeepSeek 0,75 USD je 1.000 erfolgreiche Anfragen.</p>
+    zh: <p>10 万个未命中缓存的输入 token 加上 1 万个输出 token，费用为<strong>非高峰期 0.021 美元，高峰期 0.042 美元</strong>。高峰期为周一至周五 UTC 01:00–04:00 和 06:00–10:00，中国法定节假日除外。服务端搜索仅按 token 计费。直接调用 Search 或 Fetch API 时，每 1,000 次成功请求收费 0.75 美元。</p>
+    hu: <p>100 000 bemeneti token gyorsítótár-találat nélkül és 10 000 kimeneti token <strong>csúcsidőn kívül 0,021 USD, csúcsidőben 0,042 USD</strong>. A csúcsidő hétfőtől péntekig 01:00–04:00 és 06:00–10:00 UTC, a kínai munkaszüneti napok kivételével. A szerveroldali keresésért csak a tokenek díját kell fizetni. A Search és a Fetch API közvetlen hívásakor 1000 sikeres kérés díja 0,75 USD.</p>
+- id: local
+  type: text
+  header:
+    en: Can I run 1214 on my laptop?
+    de: Läuft 1214 auf meinem Laptop?
+    zh: 笔记本电脑能运行 1214 吗？
+    hu: Elfut az 1214-es verzió a laptopomon?
+  html:
+    en: <p><strong>With 32 GB, start with Qwen 4 35B.</strong> Unsloth’s smallest 1-bit build of Flash 1214 needs about 64 GB of combined RAM and graphics memory, or unified memory. It also needs 233 GB of SSD space.</p><p>For the 4-bit UD-Q4_K_XL build, Unsloth lists a <strong>506.9 GB download</strong> and about <strong>128 GB of memory</strong> with offloading. Unsloth Desktop or a compatible llama.cpp build can read the Engram lookup table from the SSD as needed. Allow extra space for context and test the speed on your own workload.</p>
+    de: <p><strong>Mit 32 GB empfehlen wir Qwen 4 35B.</strong> Für die kleinste 1-Bit-Variante von Flash 1214 nennt Unsloth rund 64 GB Arbeits- und Grafikspeicher zusammen oder ebenso viel gemeinsamen Speicher. Hinzu kommen 233 GB auf einer SSD.</p><p>Für die 4-Bit-Variante UD-Q4_K_XL gibt Unsloth <strong>506,9 GB Downloadgröße</strong> und mit Auslagerung rund <strong>128 GB Speicherbedarf</strong> an. Unsloth Desktop oder ein kompatibler llama.cpp-Build lesen die Engram-Tabelle bei Bedarf von der SSD. Planen Sie Reserven für den Kontext ein und testen Sie die Geschwindigkeit an einer typischen Aufgabe.</p>
+    zh: <p><strong>如果只有 32 GB 内存，建议先试 Qwen 4 35B。</strong>据 Unsloth 估算，最小的 1 位 Flash 1214 版本需要约 64 GB 内存和显存（合计）或同等容量的统一内存，另需 233 GB SSD 空间。</p><p>4 位 UD-Q4_K_XL 版本的<strong>下载大小为 506.9 GB</strong>，启用卸载后约需 <strong>128 GB 内存和显存</strong>。Unsloth Desktop 或兼容的 llama.cpp 版本可以按需从 SSD 读取 Engram 查找表。请为上下文预留空间，并用实际任务测试速度。</p>
+    hu: <p><strong>32 GB memóriával a Qwen 4 35B modellt ajánljuk.</strong> Az Unsloth szerint a Flash 1214 legkisebb, 1 bites változatához összesen körülbelül 64 GB RAM és videomemória vagy ugyanennyi egyesített memória szükséges. Az SSD-n további 233 GB hely kell.</p><p>A 4 bites UD-Q4_K_XL esetében a <strong>letöltés 506,9 GB</strong>, a memóriaigény tehermentesítéssel körülbelül <strong>128 GB</strong>. Az Unsloth Desktop vagy egy kompatibilis llama.cpp-verzió szükség szerint az SSD-ről olvassa be az Engram táblázatot. Hagyjon helyet a kontextusnak, és mérje meg egy jellemző feladat futási idejét.</p>
+  link: '@page:qwen'
+  link_text: Qwen 4 35B
+- id: licence
+  type: callout
+  variant: info
+  header:
+    en: MIT licence
+    de: MIT-Lizenz
+    zh: MIT 许可证
+    hu: MIT-licenc
+  html:
+    en: <p>DeepSeek publishes the weights under the MIT licence. Keep a copy of the licence and the copyright notice with any weights you redistribute.</p>
+    de: <p>DeepSeek veröffentlicht die Modellgewichte unter der MIT-Lizenz. Geben Sie die Gewichte weiter, legen Sie den Lizenztext und den Urheberrechtshinweis bei.</p>
+    zh: <p>DeepSeek 按 MIT 许可证发布权重。再次分发权重时，请保留许可证文本和版权声明。</p>
+    hu: <p>A DeepSeek MIT-licenc alatt adja ki a modellsúlyokat. Továbbadáskor mellékelje a licenc szövegét és a szerzői jogi nyilatkozatot.</p>
+- id: cost-table
+  type: table
+  header:
+    en: API prices in USD per million tokens
+    de: API-Preise in USD je Million Tokens
+    zh: API 价格（美元／百万 token）
+    hu: Az API díja millió tokenenként, USD-ben
+  columns:
+  - en: Token type
+    de: Tokenart
+    zh: Token 类型
+    hu: Tokentípus
+  - en: Off-peak
+    de: Nebenzeit
+    zh: 非高峰期
+    hu: Csúcsidőn kívül
+  - en: Peak hours
+    de: Hauptzeit
+    zh: 高峰期
+    hu: Csúcsidőben
+  rows:
+  - - en: Input, cache hit
+      de: Eingabe mit Cache-Treffer
+      zh: 输入（缓存命中）
+      hu: Bemenet gyorsítótár-találattal
+    - '0.003'
+    - '0.006'
+  - - en: Input, cache miss
+      de: Eingabe ohne Cache-Treffer
+      zh: 输入（缓存未命中）
+      hu: Bemenet gyorsítótár-találat nélkül
+    - '0.15'
+    - '0.30'
+  - - en: Output tokens
+      de: Ausgabetokens
+      zh: 输出 token
+      hu: Kimeneti tokenek
+    - '0.60'
+    - '1.20'
+- id: scores-intro
+  type: section
+  anchor: benchmarks
+  header:
+    en: Where did Flash improve?
+    de: Wo hat sich Flash verbessert?
+    zh: Flash 在哪些方面有提升？
+    hu: Miben fejlődött a Flash?
+  text:
+    en: DeepSeek reports these scores for the October and December releases. The largest gain was 35.2 points on Terminal-Bench Science. We have not repeated these tests in the lab.
+    de: Die Werte stammen von DeepSeek und vergleichen die Oktober- mit der Dezemberversion. Den größten Sprung machte Flash bei Terminal-Bench Science mit einem Plus von 35,2 Punkten. Wir haben die Tests im Lab nicht wiederholt.
+    zh: 数据来自 DeepSeek，比较的是 10 月版与 12 月版。Terminal-Bench Science 提升最大，增加了 35.2 分。我们尚未在实验室复测。
+    hu: A DeepSeek az októberi és a decemberi változatra közölte ezeket az eredményeket. A legnagyobb javulást a Terminal-Bench Science teszt mutatja, 35,2 ponttal. A méréseket a laborban nem ismételtük meg.
+- id: scores
+  type: table
+  columns:
+  - Benchmark
+  - '1017'
+  - '1214'
+  - en: Change in points
+    de: Differenz in Punkten
+    zh: 分数变化
+    hu: Változás pontban
+  rows:
+  - ['Terminal-Bench 4.1', '39.2', '61.1', '+21.9']
+  - ['Terminal-Bench Science 0.1', '11.3', '46.5', '+35.2']
+  - ['SWE-sweep', '4.9', '13.1', '+8.2']
+  - ['OSWorld V2.1', '74.9', '83.3', '+8.4']
+  - ['THU-ResearchMath', '42.7', '65.7', '+23.0']
+- id: method
+  type: text
+  space: joined
+  html:
+    en: <p>DeepSeek tested 1214 in Claude Code for the coding tasks. OSWorld covers 82 desktop tasks without internet access. THU-ResearchMath uses 65 private maths problems from Tsinghua University.</p><p>Parallel calls save time when checks are independent. If the second step needs the first result, it still has to wait. The scores above measure task performance, not elapsed time.</p>
+    de: <p>DeepSeek testete die Version 1214 bei den Programmieraufgaben mit Claude Code. Bei OSWorld zählen hier 82 Desktop-Aufgaben ohne Internetzugang. THU-ResearchMath umfasst 65 unveröffentlichte Mathematikaufgaben der Tsinghua-Universität.</p><p>Parallele Aufrufe sparen bei unabhängigen Prüfungen Zeit. Braucht der zweite Schritt das erste Ergebnis, muss er weiter warten. Die Tabelle zeigt, wie gut das Modell die Aufgaben löst. Sie misst keine Laufzeiten.</p>
+    zh: <p>DeepSeek 使用 Claude Code 对 1214 版进行了编程测试。这里的 OSWorld 涵盖 82 项离线桌面任务。THU-ResearchMath 包含清华大学的 65 道非公开数学题。</p><p>独立的检查可以并行执行，节省时间。如果第二步依赖第一步的结果，仍然需要等待。表中分数衡量任务表现，不代表运行时间。</p>
+    hu: <p>A DeepSeek az 1214-es verziót a Claude Code környezetében tesztelte a programozási feladatokon. Az OSWorld itt 82 offline asztali feladatot fed le. A THU-ResearchMath a Csinghua Egyetem 65 nem nyilvános matematikai feladatát tartalmazza.</p><p>A párhuzamos hívások független ellenőrzéseknél nyernek időt. Ha a második lépéshez kell az első eredménye, várni kell. A táblázat a feladatmegoldást pontozza, az időt külön kell mérni.</p>
+- id: film
+  type: video
+  url: 'https://www.youtube-nocookie.com/embed/hJ92nVuIqRk'
+  header:
+    en: RepoChad explains the 1214 update
+    de: RepoChad erklärt das Update 1214
+    zh: RepoChad 解读 1214 更新
+    hu: Az 1214-es frissítés a RepoChad bemutatójában
+- id: chapters
+  type: text
+  space: joined
+  html:
+    en: '<p>Watch in English · 15:38 · <a href="https://www.youtube.com/watch?v=hJ92nVuIqRk&amp;t=137s">02:17 Benchmarks</a> · <a href="https://www.youtube.com/watch?v=hJ92nVuIqRk&amp;t=241s">04:01 Parallel calls</a> · <a href="https://www.youtube.com/watch?v=hJ92nVuIqRk&amp;t=639s">10:39 Desktop control</a></p><p>The speed examples in the video use a 2-bit build of 1017. They do not measure 1214.</p>'
+    de: '<p>Englisch · 15:38 · <a href="https://www.youtube.com/watch?v=hJ92nVuIqRk&amp;t=137s">02:17 Benchmarks</a> · <a href="https://www.youtube.com/watch?v=hJ92nVuIqRk&amp;t=241s">04:01 Parallele Aufrufe</a> · <a href="https://www.youtube.com/watch?v=hJ92nVuIqRk&amp;t=639s">10:39 Desktop-Steuerung</a></p><p>Die Geschwindigkeitsbeispiele im Video beziehen sich auf die 2-Bit-Version von 1017. Für 1214 liegen hier keine eigenen Messungen vor.</p>'
+    zh: '<p>英语 · 15:38 · <a href="https://www.youtube.com/watch?v=hJ92nVuIqRk&amp;t=137s">02:17 基准测试</a> · <a href="https://www.youtube.com/watch?v=hJ92nVuIqRk&amp;t=241s">04:01 并行调用</a> · <a href="https://www.youtube.com/watch?v=hJ92nVuIqRk&amp;t=639s">10:39 桌面操作</a></p><p>视频中的速度示例来自 1017 的 2 位版本，并非 1214 的实测结果。</p>'
+    hu: '<p>Angolul · 15:38 · <a href="https://www.youtube.com/watch?v=hJ92nVuIqRk&amp;t=137s">02:17 Mérések</a> · <a href="https://www.youtube.com/watch?v=hJ92nVuIqRk&amp;t=241s">04:01 Párhuzamos hívások</a> · <a href="https://www.youtube.com/watch?v=hJ92nVuIqRk&amp;t=639s">10:39 Az asztal vezérlése</a></p><p>A videó sebességadatai az 1017-es kiadás 2 bites változatára vonatkoznak. Az 1214-es kiadást itt nem mértük.</p>'
+- id: sources
+  type: sources
+  items:
+  - title: DeepSeek · V4.1 Flash 1214
+    url: https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214
+    read: '2026-12-15'
+  - title: DeepSeek · Change Log
+    url: https://api-docs.deepseek.com/updates/
+    read: '2026-12-15'
+  - title: DeepSeek · Models & Pricing
+    url: https://api-docs.deepseek.com/quick_start/pricing
+    read: '2026-12-15'
+  - title: DeepSeek · Minimal Inference
+    url: https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214/blob/main/inference/README.md
+    read: '2026-12-15'
+  - title: Unsloth · DeepSeek V4.1 Flash 1214
+    url: https://unsloth.ai/docs/models/deepseek-v4.1-flash
+    read: '2026-12-15'
+  - title: RepoChad · We Just Got DeepSeek V4.1 Flash 1214
+    url: https://www.youtube.com/watch?v=hJ92nVuIqRk
+    read: '2026-12-15'

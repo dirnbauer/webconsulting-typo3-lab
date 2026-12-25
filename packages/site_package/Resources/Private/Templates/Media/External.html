@@ -1,0 +1,12 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers"
+      xmlns:d="http://typo3.org/ns/Webconsulting/Desiderio/Components/ComponentCollection"
+      data-namespace-typo3-fluid="true">
+<f:asset.css identifier="lab-external-media" href="EXT:site_package/Resources/Public/Css/external-media.css"/>
+<f:asset.script identifier="lab-external-media" src="EXT:site_package/Resources/Public/JavaScript/external-media.js" type="module"/>
+<div class="lab-external-media" data-provider="{provider}" data-title="{title}">
+    <p><f:translate key="LLL:EXT:site_package/Resources/Private/Language/media.xlf:notice" arguments="{0: provider}"/></p>
+    <d:atom.button href="{url}" target="_blank">
+        <f:translate key="LLL:EXT:site_package/Resources/Private/Language/media.xlf:load" arguments="{0: provider}"/>
+    </d:atom.button>
+</div>
+</html>

@@ -1,0 +1,19 @@
+.lab-external-media {
+    display: grid;
+    place-items: center;
+    align-content: center;
+    gap: 1rem;
+    min-height: 100%;
+    padding: 1.5rem 1rem;
+    text-align: center;
+    color: var(--card-foreground);
+    background-color: var(--card);
+}
+.lab-external-media p { max-inline-size: 46ch; text-wrap: pretty; }
+.lab-external-media [data-slot="button"] {
+    max-inline-size: 100%;
+    height: auto;
+    min-height: 2.75rem;
+    white-space: normal;
+}
+.feature-video__embed:has(.lab-external-media) { min-height: min-content; aspect-ratio: auto; }

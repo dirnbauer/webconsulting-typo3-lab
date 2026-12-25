@@ -1,0 +1,658 @@
+/* Nook uses the current Desiderio shadcn preset throughout the storefront. */
+.desiderio-main:has(.nook) {
+    --d-section-y: 1.5rem;
+}
+.desiderio-main:has(.nook) .desiderio-breadcrumb__list { padding-top: 1rem; }
+.desiderio-main .ce-fsc:has(.nook) { padding-block: 0 2rem; }
+.nook {
+    --nk-line: var(--border);
+    --nk-subtle: var(--muted-foreground);
+    --nk-paper: var(--muted);
+    --nk-mark: var(--primary);
+    --nk-gap: clamp(.85rem, 1.7vw, 1.5rem);
+    --nk-corner: clamp(0px, var(--radius, .5rem), 1.25rem);
+    margin-block: 0 clamp(2rem, 6vw, 5rem);
+    background: var(--background);
+    color: var(--foreground);
+    font-size: 1rem;
+    line-height: 1.5;
+    container: nook / inline-size;
+}
+.nook [hidden] { display: none !important; }
+.nook :is(ul, dl, p, h1, h2, h3, figure, dd, form) { margin: 0; padding: 0; }
+.nook ul { list-style: none; }
+.nook :is(a, button, input) { -webkit-tap-highlight-color: transparent; }
+.nook a { color: inherit; text-decoration: none; }
+.nook :is(a, button, input, select):focus-visible {
+    outline: max(2px, var(--d-ring-width, 2px)) solid var(--ring);
+    outline-offset: 3px;
+}
+.nook svg { flex: none; }
+.nook button { cursor: pointer; }
+.nook button:disabled { opacity: .46; cursor: default; }
+/* Swap both button colours together so text stays legible when the theme inverts. */
+.nook [data-slot="button"] { transition-property: transform, translate, box-shadow; }
+.nook img { display: block; width: 100%; height: 100%; border-radius: 0; object-fit: cover; }
+.nook :is(.nook-bar, .nook-brand, .nook-actions, .nook-row, .nook-kicker, .nook-caption-link, .nook-detail-note, .nook-collection-title, .nook-query, .nook-note, .nook-review, .nook-toast, .nook-toast a) {
+    display: flex;
+    align-items: center;
+    gap: .55rem;
+}
+.nook :is(.nook-collection-title, .nook-row) { justify-content: space-between; }
+.nook :is(.nook-bag, .nook-search, .nook-rooms, .nook-btn, .nook-back) {
+    min-height: 2.7rem;
+    padding-inline: 1.15rem;
+    gap: .55rem;
+    font-size: .925rem;
+}
+.nook .nook-btn {
+    min-height: 3.125rem;
+    padding-inline: 1.5rem;
+    background: var(--primary);
+    color: var(--primary-foreground);
+    font-weight: 580;
+    gap: .85rem;
+}
+.nook .nook-btn:hover { background: var(--primary-hover, var(--foreground)); }
+.nook .nook-btn svg { transition: transform .24s; }
+.nook .nook-intro .nook-btn:hover svg { transform: translateY(3px); }
+.nook-bar { padding-block: 1.15rem; border-block-end: 1px solid var(--nk-line); }
+.nook-bar .nook-brand {
+    gap: .3rem;
+    width: fit-content;
+    font-size: 2.15rem;
+    font-weight: 780;
+    line-height: 1;
+    letter-spacing: -.083em;
+}
+.nook-brand svg { width: 1.05em; height: auto; color: var(--nk-mark); }
+.nook-caption {
+    margin-inline-start: .85rem;
+    padding-inline-start: 1.1rem;
+    border-inline-start: 1px solid var(--nk-line);
+    font-size: .9rem;
+    color: var(--nk-subtle);
+}
+.nook-actions { margin-inline-start: auto; }
+.nook-bag [data-count] { color: var(--primary-foreground); background: var(--primary); padding-inline: .35rem; min-width: 1.4rem; line-height: 1.4rem; text-align: center; border-radius: 99px; font-size: .8rem; }
+.nook-feature {
+    display: grid;
+    grid-template-columns: 46fr 54fr;
+    overflow: hidden;
+    margin-top: 1rem;
+    border-radius: calc(1.6 * var(--nk-corner));
+    background: var(--nk-paper);
+}
+.nook-intro {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+    gap: clamp(1.2rem, 2.1cqi, 2rem);
+    padding: clamp(2rem, 4.7cqi, 5rem);
+}
+.nook-kicker {
+    font-size: .75rem;
+    font-weight: 620;
+    line-height: 1.35;
+    text-transform: uppercase;
+    letter-spacing: .13em;
+}
+.nook-kicker span { background: var(--nk-mark); width: .68rem; height: .68rem; border-radius: 50%; }
+.nook .nook-display {
+    max-width: 5.3ch;
+    font-size: clamp(4.5rem, 8.2cqi, 8.5rem);
+    line-height: .91;
+    letter-spacing: -.074em;
+    font-weight: 590;
+    text-wrap: balance;
+    overflow-wrap: normal;
+    word-break: normal;
+}
+.nook-intro p {
+    max-width: 34ch;
+    font-size: clamp(1rem, 1.42cqi, 1.2rem);
+    letter-spacing: -.012em;
+    line-height: 1.5;
+    text-wrap: pretty;
+}
+.nook-cover {
+    position: relative;
+    min-height: 44.5cqi;
+    background: var(--muted);
+    isolation: isolate;
+    overflow: hidden;
+}
+.nook-cover img {
+    position: absolute;
+    inset: 0;
+    object-position: center 54%;
+    transition: transform .8s cubic-bezier(.25,.5,.15,1);
+}
+.nook-cover:hover img { transform: scale(1.025); }
+.nook-caption-link {
+    position: absolute;
+    inset: auto clamp(.85rem, 2cqi, 1.65rem) clamp(.85rem, 2cqi, 1.65rem) auto;
+    max-inline-size: calc(100% - 2 * clamp(.85rem, 2cqi, 1.65rem));
+    border-radius: var(--nk-corner);
+    color: var(--card-foreground);
+    background: var(--card);
+    padding: .65rem .95rem;
+    box-shadow: var(--d-surface-shadow);
+    font-weight: 550;
+    font-size: .875rem;
+    backdrop-filter: blur(7px);
+}
+.nook-collection { scroll-margin-top: 5.4rem; }
+.nook-strip { position: relative; border-bottom: 1px solid var(--nk-line); }
+.nook-scroll-button {
+    position: absolute;
+    display: grid;
+    place-items: center;
+    top: 50%;
+    translate: 0 -50%;
+    width: 2.65rem;
+    height: 2.75rem;
+    background: var(--background);
+    color: var(--foreground);
+    z-index: 1;
+}
+.nook-scroll-button:first-child { left: 0; box-shadow: .45rem 0 .45rem var(--background); }
+.nook-scroll-button:last-child { right: 0; box-shadow: -.45rem 0 .45rem var(--background); }
+.nook-scroll-button:hover { color: var(--nk-mark); }
+.nook-categories {
+    position: relative;
+    display: flex;
+    gap: clamp(.15rem, .45cqi, .5rem);
+    padding-block: 1.15rem;
+    overflow-x: auto;
+    overscroll-behavior-inline: contain;
+    scroll-padding-inline: 3.25rem;
+    scrollbar-width: none;
+}
+.nook-categories a {
+    flex: none;
+    padding: .66rem clamp(.68rem, 1cqi, 1rem);
+    font-size: .93rem;
+    font-weight: 520;
+    line-height: 1.3;
+    border-radius: var(--nk-corner);
+}
+.nook-categories a:hover { background: var(--muted); }
+.nook-categories [aria-current="page"] { color: var(--primary-foreground); background: var(--primary); }
+.nook .nook-collection-title { padding-block: 2rem 1.3rem; }
+.nook-tools { display: flex; align-items: center; gap: .55rem; }
+.nook .nook-rooms[aria-pressed="true"] { background: var(--primary); color: var(--primary-foreground); }
+.nook h2 { font-size: clamp(1.6rem, 2.75cqi, 2.3rem); font-weight: 560; line-height: 1.14; letter-spacing: -.045em; }
+.nook-collection-title sup { top: -.8em; margin-inline-start: .12em; font-weight: 500; font-size: .46em; letter-spacing: -.02em; color: var(--nk-subtle); }
+.nook-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: calc(var(--nk-gap) * 1.6) var(--nk-gap);
+}
+.nook .nook-card { position: relative; height: 100%; padding: 0; gap: 0; }
+.nook :is(.nook-caption-link, .nook-info h3, .nook-detail-copy, .nook-feedback) {
+    overflow-wrap: anywhere;
+    hyphens: auto;
+}
+.nook :is(.nook-title, .nook-info h3, .nook-feedback h3):lang(zh) {
+    letter-spacing: normal;
+    line-height: 1.3;
+}
+.nook-card-link { display: block; flex: 1; }
+.nook .nook-card-link:focus-visible { outline-offset: -3px; }
+.nook-card .nook-media { border-radius: 0; }
+.nook-media {
+    aspect-ratio: 1;
+    overflow: hidden;
+    border-radius: var(--nk-corner);
+    background: var(--nk-paper);
+    position: relative;
+}
+.nook-no-photo { display: grid; place-items: center; aspect-ratio: 1; background: var(--muted); color: var(--muted-foreground); }
+.nook-media img {
+    position: absolute;
+    inset: 0;
+    transition: transform .65s cubic-bezier(.22,.6,.16,1), opacity .32s ease;
+}
+/* Keep the lazy room photographs out of layout until someone asks for them. */
+.nook-media .nook-alt {
+    display: none;
+    opacity: 0;
+    transition-property: transform, opacity, display;
+    transition-duration: .65s, .32s, .32s;
+    transition-behavior: allow-discrete;
+}
+.nook-in-rooms .nook-alt { display: block; opacity: 1; }
+@media (hover: hover) {
+    .nook-card-link:hover img { transform: scale(1.037); }
+    .nook-card-link:hover .nook-alt { display: block; opacity: 1; }
+    .nook-in-rooms .nook-card-link:hover .nook-alt { opacity: 0; }
+    .nook-card-link:hover h3 { text-decoration: underline; text-underline-offset: .2em; }
+}
+@starting-style {
+    .nook-in-rooms .nook-alt, .nook-card-link:hover .nook-alt { opacity: 0; }
+}
+.nook-info { padding: .9rem 3.8rem 1rem 1rem; }
+.nook-info h3 { font-weight: 580; font-size: clamp(.98rem, 1.35cqi, 1.13rem); line-height: 1.32; text-wrap: pretty; letter-spacing: -.025em; }
+.nook-card-meta { display: flex; flex-wrap: wrap; align-items: baseline; gap: .25rem .8rem; margin-block-start: .38rem; }
+.nook-price { font-size: .92rem; color: var(--nk-subtle); }
+.nook-card .nook-buy { position: absolute; inset: auto .8rem 1rem auto; }
+.nook .nook-quick { width: 2.5rem; height: 2.5rem; padding: 0; }
+.nook button.nook-quick:hover { background: var(--primary); color: var(--primary-foreground); }
+.nook .nook-pagination ul { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: .42rem; margin-block: 3rem 1rem; }
+.nook :is(.nook-pagination, .nook-categories) a:focus-visible { outline-offset: -3px; }
+.nook .nook-note { margin-top: 2.6rem; padding-block: 1.4rem; border-top: 1px solid var(--nk-line); font-size: .87rem; color: var(--nk-subtle); }
+/* Ratings use the approved entries and distribution supplied by Commerce. */
+.nook-rating, .nook-score { display: inline-flex; gap: .38rem; align-items: center; }
+.nook-rating { font-size: .91rem; line-height: 1.4; color: var(--nk-subtle); }
+.nook-rating strong { font-weight: 580; color: var(--foreground); }
+.nook-card-meta .nook-rating { font-size: .81rem; gap: .22rem; }
+.nook-stars { display: inline-block; position: relative; letter-spacing: .045em; font-size: 1.16em; line-height: 1; color: var(--nk-mark); }
+.nook-stars > :first-child { color: var(--nk-line); }
+.nook-stars-fill { position: absolute; inset: 0 auto 0 0; overflow: hidden; white-space: nowrap; }
+.nook-price-row { flex-wrap: wrap; }
+.nook-price-row a:hover { text-decoration: underline; text-underline-offset: .24em; }
+.nook-reviews {
+    display: grid;
+    grid-template-columns: minmax(0, .9fr) minmax(0, 1.45fr);
+    gap: clamp(2rem, 8cqi, 8rem);
+    align-items: start;
+    border-block-start: 1px solid var(--nk-line);
+    margin-block-start: clamp(2.5rem, 6cqi, 5rem);
+    padding-block-start: clamp(2rem, 4cqi, 3.5rem);
+    scroll-margin-top: 5rem;
+}
+.nook-overview { display: grid; gap: 1.2rem; }
+.nook-score { gap: .8rem; color: var(--nk-subtle); }
+.nook-score strong { font-size: 2.45rem; line-height: 1; font-weight: 540; color: var(--foreground); letter-spacing: -.05em; }
+.nook-score .nook-stars { font-size: 1.35rem; }
+.nook-distribution li { display: grid; grid-template-columns: 4.7rem 1fr 1.1rem; gap: .75rem; align-items: center; font-size: .875rem; line-height: 1.85; font-variant-numeric: tabular-nums; }
+.nook-distribution meter { width: 100%; height: .42rem; background: var(--nk-line); border: 0; border-radius: 1rem; }
+.nook-distribution meter::-webkit-meter-bar { border: 0; border-radius: 1rem; background: var(--nk-line); height: .42rem; }
+.nook-distribution meter::-webkit-meter-optimum-value { background: var(--foreground); border-radius: 1rem; }
+.nook-distribution meter::-moz-meter-bar { background: var(--foreground); border-radius: 1rem; }
+.nook-feedback > li { font-size: 1rem; gap: 0; }
+.nook-feedback > li + li { margin-top: 1rem; }
+.nook-feedback h3 { margin-block: .6rem .45rem; font-size: 1.18rem; font-weight: 575; letter-spacing: -.025em; }
+.nook-feedback p { max-width: 62ch; line-height: 1.6; }
+.nook-feedback .nook-row, .nook-overview p { font-size: .875rem; color: var(--nk-subtle); }
+.nook-feedback blockquote { margin: 1rem 0 0; padding: 1.15rem; background: var(--nk-paper); border-radius: var(--nk-corner); font-size: .96rem; font-style: normal; line-height: 1.6; }
+.nook-feedback blockquote strong { display: block; margin-bottom: .35rem; font-size: .875rem; }
+/* Individual pieces */
+.nook .nook-title {
+    margin-block: clamp(1.6rem, 3.7cqi, 3.4rem);
+    font-size: clamp(2.4rem, 4.5cqi, 4rem);
+    line-height: 1.01;
+    letter-spacing: -.055em;
+    font-weight: 570;
+    text-wrap: balance;
+}
+.nook-detail, .nook-order {
+    display: grid;
+    grid-template-columns: minmax(0, 1.23fr) minmax(0, 1fr);
+    gap: clamp(2rem, 6cqi, 6rem);
+    align-items: start;
+}
+.nook-detail { padding-top: clamp(1.15rem, 2.9cqi, 2.5rem); }
+.nook-track {
+    display: flex;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    overscroll-behavior-x: contain;
+    border-radius: var(--nk-corner);
+}
+.nook-gallery:has(.nook-thumbs:not([hidden])) .nook-track { scrollbar-width: none; }
+.nook-track a { position: relative; flex: 0 0 100%; scroll-snap-align: start; aspect-ratio: 1; cursor: zoom-in; }
+.nook-track a:focus-visible { outline-offset: -5px; }
+.nook-thumbs { display: flex; align-items: center; gap: .8rem; margin-top: 1rem; }
+.nook-thumbs button { width: clamp(3.75rem, 7cqi, 5.5rem); aspect-ratio: 1; overflow: hidden; border-radius: var(--nk-corner); }
+.nook-thumbs [aria-pressed=true] { outline: 2px solid var(--foreground); outline-offset: 3px; }
+.nook-thumbs .nook-enlarge { display: grid; place-items: center; margin-inline-start: auto; width: 2.75rem; border: 1px solid var(--nk-line); }
+.nook-detail-copy { font-size: clamp(1rem, 1.4cqi, 1.16rem); padding-top: clamp(.25rem, 2cqi, 1.6rem); }
+.nook-detail .nook-title { margin-block: 1.25rem .9rem; }
+.nook .nook-amount { font-size: 1.55rem; font-weight: 480; font-variant-numeric: tabular-nums; }
+.nook .nook-problem { margin-block: 1.9rem .35rem; font-weight: 620; }
+.nook .nook-facts { margin-block: 1.85rem; font-size: .95rem; }
+.nook-facts div { display: grid; grid-template-columns: 34% minmax(0, 1fr); padding-block: .85rem; border-top: 1px solid var(--nk-line); gap: .4rem; }
+.nook-facts div:last-child { border-bottom: 1px solid var(--nk-line); }
+.nook-facts dt { color: var(--nk-subtle); }
+.nook-detail .nook-buy { display: flex; align-items: stretch; gap: .8rem; }
+.nook-buy .nook-btn { flex: auto; }
+.nook .nook-detail-note { margin-top: 1.1rem; font-size: .89rem; color: var(--nk-subtle); }
+.nook .nook-related { padding-block-start: clamp(3rem, 6cqi, 5rem); }
+.nook-related h2 { margin-bottom: 1.4rem; }
+/* Native number field, enhanced with step controls. */
+.nook-stepper { display: inline-flex; align-items: center; min-height: 2.8rem; border-radius: var(--nk-corner); border: 1px solid var(--nk-line); }
+.nook-stepper button { width: 2.5rem; height: 100%; min-height: 2.65rem; display: grid; place-items: center; }
+.nook .nook-stepper input { width: 3rem; padding-inline: .16rem; border: 0; box-shadow: none; background: transparent; font: inherit; font-size: 1rem; text-align: center; font-variant-numeric: tabular-nums; }
+.nook-stepper:has(button:not([hidden])) input { appearance: textfield; }
+.nook-stepper:has(button:not([hidden])) input::-webkit-inner-spin-button { appearance: none; }
+.nook-order:not(:has([data-changed])) .nook-apply { display: none; }
+.nook-edit-qty[data-changed] [type="submit"] { background: var(--primary); color: var(--primary-foreground); }
+.nook-order:has([data-changed]) .nook-totals a { opacity: .6; }
+/* Bag, pickup and confirmation */
+.nook .nook-order { grid-template-columns: minmax(0, 1.55fr) minmax(18rem, 1fr); gap: clamp(1.6rem, 4cqi, 3.5rem); }
+.nook .nook-alert { display: flex; gap: .55rem; align-items: center; margin-block: 1rem 2rem; padding: 1rem; border-radius: var(--nk-corner); background: var(--muted); }
+.nook-lines { border-top: 1px solid var(--nk-line); }
+.nook-line { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 1rem; padding-block: 1.4rem; border-bottom: 1px solid var(--nk-line); }
+.nook-preview, .nook-edit, .nook-edit-qty { display: flex; align-items: center; gap: .8rem; }
+.nook-preview > span { min-width: 0; overflow-wrap: anywhere; }
+.nook-preview strong { font-size: 1.1rem; font-weight: 570; }
+.nook-preview:hover strong { text-decoration: underline; }
+.nook-preview img { width: clamp(4rem, 8cqi, 7rem); height: auto; aspect-ratio: 1; border-radius: var(--nk-corner); }
+.nook-preview small { display: block; margin-top: .25rem; color: var(--nk-subtle); }
+.nook-edit { grid-column: 1 / -1; flex-wrap: wrap; justify-content: space-between; }
+.nook-edit-qty { gap: .3rem; }
+.nook-line-count, .nook-line-subtotal { color: var(--nk-subtle); font-size: .95rem; }
+.nook-line-subtotal { display: none; }
+.nook .nook-totals { padding: clamp(1.15rem, 2.5cqi, 1.85rem); gap: 0; font-size: 1rem; line-height: 1.5; }
+.nook-totals h2, .nook-empty h2 { font-size: clamp(1.5rem, 2.1cqi, 1.9rem); }
+.nook .nook-totals h2 { margin-bottom: 1rem; font-size: 1.3rem; font-weight: 610; letter-spacing: -.025em; }
+.nook .nook-totals .nook-address { border-block: 1px solid var(--border); padding-block: .9rem; margin-top: 1rem; font-size: .9rem; }
+.nook .nook-address p { margin: .25rem 0 0; font-size: .85rem; }
+.nook .nook-totals .nook-review { margin-top: 1rem; font-size: .9rem; }
+.nook .nook-totals [data-print-order] { min-height: 2.5rem; height: auto; white-space: normal; }
+@media screen and (min-height: 48rem) {
+    @container nook (min-width: 55rem) {
+        .nook .nook-totals { position: sticky; top: 5.5rem; }
+    }
+}
+.nook-totals .nook-row { margin-top: .72rem; flex-wrap: wrap; row-gap: .18rem; }
+.nook-totals .nook-row > :last-child { margin-inline-start: auto; font-variant-numeric: tabular-nums; }
+.nook .nook-totals > p { margin-block: .85rem; color: var(--muted-foreground); font-size: .89rem; }
+.nook .nook-totals > p + p { margin-top: 0; }
+.nook-totals .nook-btn { width: 100%; margin-top: 1rem; }
+.nook-total { padding-block: 1rem .25rem; border-top: 1px solid var(--nk-line); font-size: 1.25rem; }
+.nook-review { justify-content: center; margin-top: 1.25rem; text-decoration: underline !important; }
+.nook-empty:not(.nook-empty-inline) { border: 1px dashed var(--border); border-radius: var(--radius); display: grid; justify-items: center; text-align: center; gap: 1.3rem; padding-block: 4.5rem; }
+/* Native modal focus containment works without a framework. */
+.nook dialog { position: fixed; margin: auto; border: 0; color: var(--foreground); background: var(--background); }
+.nook dialog::backdrop { background: rgb(15 14 12 / 65%); backdrop-filter: blur(5px); }
+body:has(.nook dialog[open]) { overflow: hidden; }
+.nook dialog form button { display: grid; place-items: center; width: 2.6rem; height: 2.6rem; border-radius: 50%; background: var(--background); }
+.nook-viewer { padding: 0; max-width: 95vw; max-height: 92dvh; border-radius: var(--nk-corner); }
+.nook-viewer form { position: absolute; inset: .8rem .8rem auto auto; }
+.nook-viewer [data-full-photo] { width: min(94vw, 90dvh, 85rem); aspect-ratio: 1; background: var(--nk-paper); touch-action: pan-y pinch-zoom; }
+.nook-photo-controls {
+    display: flex;
+    align-items: center;
+    gap: .75rem;
+    position: absolute;
+    inset: auto auto .8rem 50%;
+    transform: translateX(-50%);
+    color: var(--foreground);
+    background: var(--background);
+    border-radius: 2rem;
+    font-variant-numeric: tabular-nums;
+    font-size: .88rem;
+}
+.nook-photo-controls button { display: grid; place-items: center; width: 2.75rem; height: 2.75rem; border-radius: 50%; }
+.nook-photo-controls button:hover, .nook-viewer form button:hover { background: var(--muted); }
+.nook-finder { padding: clamp(1.1rem, 3vw, 2.2rem); border-radius: calc(1.5 * var(--nk-corner)); width: min(94vw, 42rem); max-height: 90dvh; }
+.nook-finder[open] { display: flex; flex-direction: column; }
+.nook-finder > :not(.nook-results) { flex-shrink: 0; }
+.nook-finder h2 { font-size: clamp(1.2rem, 5vw, 1.65rem); margin-inline-end: auto; min-width: 0; }
+.nook-finder-header form, .nook-clear { flex: none; }
+.nook-clear { font-size: .86rem; padding-block: .5rem; text-decoration: underline; text-underline-offset: .2rem; }
+.nook-finder .nook-query { gap: .75rem; margin: 1rem 0 .45rem; border: 1px solid var(--nk-line); border-radius: var(--nk-corner); padding-inline: 1rem; }
+.nook .nook-query input { min-width: 0; width: 100%; height: 3.3rem; font-size: 1rem; background: transparent; border: 0; box-shadow: none; }
+.nook-limits { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .6rem; }
+.nook-limits label { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; column-gap: .4rem; border-radius: var(--nk-corner); background: var(--nk-paper); padding: .38rem .8rem; font-size: .86rem; }
+.nook-limits label > :last-child { color: var(--nk-subtle); }
+.nook .nook-limits input { padding: .25rem 0; color: var(--foreground); font-size: 1rem; background: transparent; appearance: textfield; border: 0; min-width: 0; width: 100%; text-align: end; box-shadow: none; }
+.nook-limits input::-webkit-inner-spin-button { appearance: none; }
+.nook-limits input::placeholder { font-size: .85rem; color: var(--nk-subtle); }
+.nook-finder :is(.nook-query, .nook-limits label):focus-within { outline: 2px solid var(--ring); }
+.nook .nook-finder input:is(:focus, :focus-visible) { outline: none; box-shadow: none; }
+.nook-finder p { color: var(--nk-subtle); font-size: .88rem; padding-block: .55rem; }
+.nook-sort { flex-wrap: wrap; margin-bottom: .42rem; }
+.nook-sort select { cursor: pointer; color: var(--foreground); background-color: var(--background); max-width: 100%; font-size: .9rem; padding: .55rem .25rem; border: 0; }
+.nook-results { position: relative; max-height: 48dvh; overflow-y: auto; overscroll-behavior: contain; }
+.nook-results:has(li:not([hidden])) { min-height: 7rem; }
+.nook-results a { display: flex; padding: .95rem .3rem; align-items: center; gap: clamp(.55rem, 1.6vw, 1.1rem); border-top: 1px solid var(--nk-line); }
+.nook-results a:is(:hover, :focus-visible) { background: var(--muted); }
+.nook .nook-results a:focus-visible { outline-offset: -2px; }
+.nook-results img { flex: 0 0 auto; width: clamp(2.8rem, 9vw, 4rem); height: auto; aspect-ratio: 1; border-radius: var(--nk-corner); }
+.nook-match, .nook-match-meta { display: grid; gap: .2rem; }
+.nook-match { overflow-wrap: anywhere; }
+.nook-match-meta { flex: none; margin-inline-start: auto; text-align: end; font-size: .92rem; font-variant-numeric: tabular-nums; }
+.nook-match > span, .nook-match-score { font-size: .875rem; color: var(--nk-subtle); }
+.nook-finder:has(#nook-width-note[hidden]) .nook-match-size { display: none; }
+.nook-match .nook-match-size { font-variant-numeric: tabular-nums; color: var(--foreground); }
+.nook-match-score > [aria-hidden] { color: var(--nk-mark); }
+@media (max-width: 33rem) {
+    .nook-limits label { grid-template-columns: minmax(0, 1fr) auto; font-size: .8rem; padding-inline: .55rem; }
+    .nook-limits label > :first-child { grid-column: 1 / -1; }
+    .nook .nook-limits input { text-align: start; }
+    .nook-results a { align-items: start; padding-inline: 0; }
+    .nook-match strong, .nook-match-meta { font-size: .88rem; }
+    .nook-match > span { font-size: .8rem; }
+}
+@media (max-height: 31rem) {
+    /* A short landscape viewport has room for only one scrolling surface. */
+    .nook-finder[open] { display: block; overscroll-behavior: contain; }
+    .nook-finder-header { position: sticky; inset-block-start: 0; z-index: 1; background: var(--background); }
+    .nook-results { max-height: none; overflow-y: visible; }
+}
+.nook .nook-toast {
+    position: fixed;
+    z-index: 90;
+    inset: auto 1.3rem 1.3rem auto;
+    max-width: min(calc(100vw - 2.6rem), 30rem);
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: .85rem;
+    padding: 1rem 1.2rem;
+    background: var(--foreground);
+    color: var(--background);
+    box-shadow: 0 1rem 3rem rgb(0 0 0 / 16%);
+    border-radius: var(--nk-corner);
+    font-size: .94rem;
+}
+.nook-toast a { font-weight: 650; text-decoration: underline; text-underline-offset: 3px; }
+.nook-toast button { display: grid; place-items: center; width: 1.7rem; height: 1.7rem; }
+@container nook (max-width: 63rem) {
+    .nook-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .nook-feature { grid-template-columns: 1fr 1.15fr; }
+    .nook-intro { padding: 3.9cqi; }
+    .nook-detail { gap: 3cqi; grid-template-columns: 1fr 1fr; }
+}
+@container nook (max-width: 46rem) {
+    .nook-caption { display: none; }
+    .nook-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .nook-feature { grid-template-columns: minmax(0, 1fr); }
+    .nook-cover { grid-row: 1; min-height: 0; aspect-ratio: 1.23; }
+    .nook-intro { padding: 1.65rem 1.25rem 1.8rem; gap: 1rem; }
+    .nook .nook-display { max-width: none; font-size: clamp(2.7rem, 12.6cqi, 4rem); line-height: .99; }
+    .nook-intro p { max-width: 42ch; }
+    .nook-caption-link { padding: .53rem .75rem; font-size: .8rem; }
+    .nook-categories { padding-block: .85rem; }
+    .nook .nook-collection-title { padding-block: 1.45rem 1rem; }
+    .nook :is(.nook-search, .nook-rooms, .nook-bag, .nook-back) { padding-inline: .85rem; }
+    .nook .nook-pagination ul { gap: .25rem; }
+    .nook .nook-order, .nook-detail, .nook-reviews { grid-template-columns: minmax(0,1fr); gap: 1.55rem; }
+    .nook-detail-copy { padding-top: 0; }
+    .nook .nook-note { align-items: flex-start; }
+    .nook-note svg { margin-top: .15rem; }
+    .nook-card .nook-buy { inset: .55rem .55rem auto auto; }
+    .nook .nook-quick { background: var(--background); color: var(--foreground); }
+    .nook-info { padding: .75rem; }
+    .nook-collection-title h2 { font-size: 1.48rem; }
+}
+@container nook (max-width: 26rem) {
+    .nook-bar .nook-brand { font-size: 1.78rem; }
+    .nook .nook-back { padding-inline: 0; width: 2.75rem; font-size: 0; gap: 0; }
+    .nook-actions { gap: .3rem; }
+    .nook .nook-bag { padding-inline: .68rem; }
+    .nook-bar { padding-block: .7rem; }
+    .nook-detail .nook-buy { gap: .55rem; }
+    .nook-buy .nook-btn { padding-inline: .9rem; }
+    .nook .nook-search, .nook .nook-rooms { font-size: 0; gap: 0; padding-inline: .8rem; }
+    .nook-tools { gap: .34rem; }
+    .nook-intro .nook-btn { width: 100%; height: auto; padding: .7rem 1rem; white-space: normal; }
+    .nook-line { row-gap: .85rem; }
+    .nook-line .nook-preview { grid-column: 1 / -1; }
+    .nook-line > strong { grid-column: 2; grid-row: 2; text-align: end; }
+    .nook-line-count, .nook-line-subtotal { display: block; grid-column: 1; grid-row: 2; }
+    .nook .nook-remove { height: 2.75rem; width: 2.75rem; padding: 0; }
+    .nook-remove > span { position: absolute; width: 1px; height: 1px; overflow: hidden; white-space: nowrap; clip-path: inset(50%); }
+    .nook .nook-remove svg { width: 1.15rem; height: 1.15rem; }
+}
+@container nook (max-width: 21rem) {
+    .nook-collection-title h2 { font-size: 1.22rem; }
+    .nook .nook-back { display: none; }
+    .nook-detail .nook-buy { flex-wrap: wrap; }
+}
+/* Give enlarged text room to reflow on a narrow phone. */
+@container nook (max-width: 17rem) {
+    .nook .nook-bag { font-size: 0; gap: 0; }
+    .nook-bag [data-count] { margin-inline-start: .4rem; }
+    .nook-intro { padding-inline: .8rem; }
+    .nook-grid { grid-template-columns: minmax(0, 1fr); }
+    .nook-price-row a { min-width: 0; }
+    .nook-price-row .nook-rating, .nook-finder-header, .nook-edit-qty { flex-wrap: wrap; }
+    .nook-finder { padding: .8rem; }
+    .nook-finder h2 { overflow-wrap: normal; }
+    .nook-finder-header .nook-clear { order: 1; }
+    .nook-results a { display: grid; grid-template-columns: 2.8rem minmax(0, 1fr); }
+    .nook-match-meta { grid-column: 1 / -1; display: flex; justify-content: space-between; margin-inline-start: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .nook *, .nook *::before, .nook *::after { transition: none !important; scroll-behavior: auto !important; }
+}
+@media (forced-colors: active) {
+    /* A solid background row would otherwise make every review look like five stars. */
+    .nook-stars > :first-child {
+        forced-color-adjust: none;
+        color: Canvas;
+        -webkit-text-stroke: .06em CanvasText;
+    }
+    .nook-stars-fill { forced-color-adjust: none; color: CanvasText; }
+    .nook-categories [aria-current="page"], .nook-rooms[aria-pressed="true"] {
+        font-weight: 700;
+        text-decoration: underline;
+        text-underline-offset: .22em;
+    }
+    .nook :is(.nook-finder, .nook-limits label, .nook-toast) { border: 1px solid CanvasText; }
+    .nook button:disabled { color: GrayText; opacity: 1; }
+}
+
+/* Customer service and private demo documents */
+.nook .nook-service-links { display: flex; flex-wrap: wrap; align-items: center; gap: .55rem 1rem; }
+.nook .nook-service-links { padding-block: .9rem; font-size: .88rem; border-bottom: 1px solid var(--nk-line); }
+.nook-service-links strong { font-weight: 550; }
+.nook-service-links span { margin-inline-end: auto; }
+.nook :is(.nook-service-links, .nook-terms, .nook-totals p) a { text-decoration: underline; text-underline-offset: .22em; }
+.nook :is(.nook-desk, .nook-terms, .nook-document, .nook-totals, .nook-service-links) { overflow-wrap: anywhere; scroll-margin-top: 7rem; }
+.nook :is(.nook-desk, .nook-terms) { margin-block: 2rem; }
+.nook :is(.nook-desk, .nook-terms) > h2 { font-size: clamp(1.3rem, 3cqi, 1.8rem); margin-bottom: .6rem; }
+.nook .nook-terms details { border-top: 1px solid var(--nk-line); }
+.nook .nook-terms > p { margin-bottom: 1rem; }
+.nook .nook-terms summary { cursor: pointer; font-weight: 600; padding-block: .9rem; }
+.nook details p { max-width: 76ch; margin-bottom: 1rem; }
+.nook .nook-terms img { width: min(440px, 100%); height: auto; margin-block: 1rem; }
+/* The order list shares Desiderio's Card, Badge and Button presets. */
+.nook-account { max-width: 67rem; margin-inline: auto; }
+.nook-account-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem; margin-block: 2rem 1.6rem; }
+.nook :is(.nook-account-head h1, .nook-checkout-title) { font-size: clamp(1.55rem, 3.2cqi, 2rem); line-height: 1.2; letter-spacing: -.035em; font-weight: 625; border: 0; }
+.nook .nook-checkout-title { margin-block: 2rem 1.6rem; }
+.nook .nook-empty-inline { display: flex; gap: .45rem; align-items: center; font-size: .9rem; margin-top: .5rem; color: var(--muted-foreground); }
+.nook-desk:not(:has(.nook-document), :target) { display: none; }
+.nook .nook-desk { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.5rem; }
+.nook .nook-document {
+    --card-spacing: clamp(1rem, 2.25cqi, 1.5rem);
+    font-size: .925rem;
+    line-height: 1.45;
+    font-variant-numeric: tabular-nums;
+    gap: 0;
+    padding: 0;
+    scroll-margin-top: 9rem;
+}
+.nook .nook-guest { display: flex; align-items: center; gap: .5rem; margin-top: 0; }
+.nook-document .nook-purchases strong { color: var(--card-foreground); }
+.nook-document .nook-more { margin-top: 1rem; }
+.nook-document .nook-more[open] ul { margin-top: .75rem; }
+.nook-mail summary [data-icon-name="chevron-down"] { margin-inline-start: auto; }
+.nook-mail form { display: flex; flex-wrap: wrap; align-items: center; gap: .45rem; }
+.nook-mail strong { width: 100%; font-size: .865rem; }
+.nook .nook-mail form + form { margin-top: .85rem; }
+.nook-document strong { font-weight: 590; }
+.nook-document .nook-document-head {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: .75rem;
+    padding: 1.125rem var(--card-spacing);
+    border-radius: 0;
+    border-bottom: 1px solid var(--border);
+}
+.nook-doc-icon { background: var(--muted); color: var(--foreground); border-radius: var(--d-radius-md, var(--radius)); display: grid; place-items: center; width: 2.65rem; height: 2.65rem; }
+.nook .nook-document-head :is(h2,h3) { font-size: 1.05rem; font-weight: 620; letter-spacing: -.015em; }
+.nook-document-head [data-order-state] { margin-inline-start: auto; height: auto; white-space: normal; gap: .35rem; padding: .25rem .55rem; }
+.nook-document :is(p,small) { font-size: .835rem; color: var(--muted-foreground); font-weight: 400; }
+.nook-document .nook-document-body { display: grid; grid-template-columns: minmax(0, 1fr) minmax(19.5rem, 36%); gap: var(--card-spacing); padding-block: var(--card-spacing); }
+.nook-document .nook-document-body > * { min-width: 0; margin: 0; }
+.nook-purchases li { display: grid; grid-template-columns: 4.25rem 1fr auto; align-items: center; gap: .9rem; }
+.nook-purchases li + li { border-top: 1px solid var(--border); margin-top: 1rem; padding-top: 1rem; }
+.nook-purchases li img { aspect-ratio: 1; height: auto; border-radius: var(--d-radius-md, var(--radius)); }
+.nook-purchases li p { margin-block-start: .25rem; }
+.nook-purchases li p span { padding-inline: .2rem; }
+.nook .nook-purchases > p { margin-top: 1rem; }
+.nook-order-total { border-block-start: 1px solid var(--border); margin-top: 1.25rem; padding-top: 1.1rem; }
+.nook-order-total div { font-size: 1.08rem; font-weight: 620; letter-spacing: -.018em; margin-bottom: .2rem; }
+.nook-order-total .nook-row { flex-wrap: wrap; }
+.nook-documents { display: flex; flex-direction: column; gap: .55rem; border-inline-start: 1px solid var(--border); padding-inline-start: var(--card-spacing); }
+.nook .nook-details { white-space: pre-line; }
+.nook-delivery { display: grid; gap: .6rem; padding-bottom: 1rem; margin-bottom: .4rem; border-bottom: 1px solid var(--border); }
+.nook-file .nook-download { margin-bottom: .4rem; }
+.nook-documents > strong { margin-bottom: .1rem; }
+.nook-document :is(.nook-download, .nook-service-action) { width: 100%; height: auto; min-height: 2.625rem; white-space: normal; padding: .65rem .85rem; gap: .7rem; }
+.nook-document .nook-download { justify-content: flex-start; text-align: start; line-height: 1.4; }
+.nook-download span { flex: 1; }
+.nook-download small { display: block; font-size: .75rem; }
+.nook-documents .nook-service-action { margin-top: .35rem; }
+.nook-document .nook-document-footer { flex-wrap: wrap; justify-content: space-between; gap: .5rem 1rem; padding-block: .75rem; border-radius: 0; }
+.nook-document-footer > p, .nook-document summary { display: flex; align-items: center; gap: .5rem; }
+.nook-document summary { cursor: pointer; font-size: .875rem; font-weight: 500; list-style: none; padding-block: .45rem; }
+.nook-document summary::-webkit-details-marker { display: none; }
+.nook-document summary:hover { text-decoration: underline; text-underline-offset: .25em; }
+.nook-document summary:focus-visible { outline: 2px solid var(--ring); outline-offset: 3px; }
+.nook-document details[open] > summary [data-icon-name="chevron-down"] { transform: rotate(180deg); }
+.nook .nook-withdraw[open] { width: 100%; border-top: 1px solid var(--border); padding-block: .5rem; }
+.nook .nook-withdraw[open] p { color: var(--foreground); margin-block: .5rem; }
+.nook .nook-withdraw .nook-service-action { width: auto; }
+@container nook (max-width: 48rem) {
+    .nook-document .nook-document-body { grid-template-columns: minmax(0, 1fr); }
+    .nook-documents { border-inline: none; border-top: 1px solid var(--border); padding: 1rem 0 0; }
+    .nook-document .nook-document-footer { display: flex; flex-direction: column; align-items: start; }
+}
+@container nook (max-width: 30rem) {
+    .nook-document-head [data-order-state] { margin-inline-start: 0; }
+    .nook-purchases li { grid-template-columns: 3.5rem 1fr; gap: .25rem .75rem; }
+    .nook-purchases li > :first-child { grid-row: span 2; }
+    .nook-purchases li > strong { grid-column: 2; }
+}
+.nook .nook-totals .nook-btn { white-space: normal; height: auto; padding-block: .85rem; }
+.nook #nook-changed:not(:target) { display: none; }
+@media print {
+    .nook :is(.nook-bar, .nook-paper-action, .nook-documents, .nook-withdraw, .nook-btn, .nook-review, .nook-toast) { display: none !important; }
+    .nook .nook-order { display: block; }
+    .nook .nook-line { break-inside: avoid; }
+    .nook .nook-terms details::details-content { content-visibility: visible; }
+}
+
+.nook .nook-check { display: flex; align-items: flex-start; gap: .6rem; margin-block: .8rem; cursor: pointer; }
+.nook .nook-check input { flex: none; width: 1.15rem; height: 1.15rem; margin-top: .13rem; }
+.nook #billing-invalid:not(:target), .nook .nook-address:not(:has([name=personal]:checked)) #nook-billing,
+.nook .nook-address:has([name=personal]:checked) .nook-sample { display: none; }
+.nook #billing-invalid:target { padding: .8rem; border-inline-start: 3px solid var(--nk-mark); }
+.nook :is(#nook-billing, .nook-delivery) { display: grid; gap: .7rem; }
+.nook :is(#nook-billing, .nook-delivery) input:not([type=checkbox]) {
+    background: var(--background); color: var(--foreground); border: 1px solid var(--nk-line);
+    border-radius: var(--nk-corner); width: 100%; padding: .65rem; margin-top: .25rem; font-size: 1rem;
+}
+.nook .nook-delivery { padding: 1rem; border: 1px solid var(--nk-line); border-radius: var(--nk-corner); scroll-margin-top: 7rem; overflow-wrap: anywhere; }
+.nook .nook-delivery:target { border-inline-start: 3px solid var(--nk-mark); }
+.nook [data-verify] { background: var(--primary); color: var(--primary-foreground); margin-top: .7rem; padding: .7rem 1rem; border-radius: var(--nk-corner); cursor: pointer; }
+.nook [data-request-code] { padding-block: .6rem; text-decoration: underline; cursor: pointer; }

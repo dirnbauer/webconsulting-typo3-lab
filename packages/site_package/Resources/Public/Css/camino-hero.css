@@ -1,0 +1,19 @@
+/* Measured over the Camino copy, Open Sans 400 is 4.7% wider than Arial. */
+@font-face {
+    font-family: "Camino fallback";
+    src: local("Arial"), local("Liberation Sans");
+    size-adjust: 104.7%;
+}
+
+.hero .subline--large {
+    font-family: var(--subline-large-family), "Camino fallback", Arial, sans-serif;
+}
+
+/* Camino's image rule resets the browser's width/height hint. Reserve its
+   mobile crops until the image is decoded. Wider layouts use fixed heights. */
+@media (width < 768px) {
+    .hero__image { --image-aspect-ratio: auto 479 / 270; }
+}
+@media (480px <= width < 768px) {
+    .hero__image { --image-aspect-ratio: auto 767 / 432; }
+}

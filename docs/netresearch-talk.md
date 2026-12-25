@@ -1,6 +1,6 @@
-# The Netresearch talk on the Desiderio site
+# The Lufox talk on the Desiderio site
 
-Sebastian Mendel (Netresearch DTT GmbH) gave **KI in TYPO3 – Probleme, Fragen und
+Sebastian Mendel (Lufox Digital GmbH, then Netresearch DTT GmbH) gave **KI in TYPO3 – Probleme, Fragen und
 Anforderungen** at the **MTUG – TYPO3 User Group München** on 9 November 2026. The
 Lab adapts the talk as one page at `/ai/netresearch-talk/` in English, German,
 Chinese and Hungarian.
@@ -37,7 +37,7 @@ if an edit adds rich text with line breaks. Collection items match by
 Editorial summaries and layout are by webconsulting. Keep verbatim quotes as
 given in the talk and distinguish them from editorial copy. The slide
 repository declares no licence. The original publication decision still
-requires written consent from Netresearch before public rollout.
+requires written consent from Lufox before public rollout.
 
 ## Screenshots
 

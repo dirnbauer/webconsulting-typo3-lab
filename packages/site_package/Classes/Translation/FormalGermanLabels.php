@@ -5,7 +5,7 @@ declare(strict_types=1);
 namespace Webconsulting\SitePackage\Translation;
 
 /**
- * German labels of the Netresearch AI stack in the "Sie" form.
+ * German labels of the Lufox AI stack in the "Sie" form.
  *
  * nr-mcp-agent and nr-llm ship German labels that address the reader with
  * "du" ("Wartet auf deine Freigabe", "Wähle eine Seite …"). The

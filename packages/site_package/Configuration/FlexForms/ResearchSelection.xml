@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<T3DataStructure>
+    <ROOT>
+        <type>array</type>
+        <el>
+            <settings.entries>
+                <label>LLL:EXT:site_package/Resources/Private/Language/research.xlf:manual.entries</label>
+                <description>LLL:EXT:site_package/Resources/Private/Language/research.xlf:manual.hint</description>
+                <config>
+                    <type>select</type>
+                    <renderType>selectMultipleSideBySide</renderType>
+                    <foreign_table>tx_sitepackage_research</foreign_table>
+                    <foreign_table_where>AND {#tx_sitepackage_research}.{#hidden}=0 AND {#tx_sitepackage_research}.{#origin}='' ORDER BY title</foreign_table_where>
+                    <size>10</size>
+                    <minitems>1</minitems>
+                </config>
+            </settings.entries>
+        </el>
+    </ROOT>
+</T3DataStructure>

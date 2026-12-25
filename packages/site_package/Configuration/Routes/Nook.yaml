@@ -1,0 +1,39 @@
+# Keep the shop's slug and pager routes off the rest of the lab. News already
+# uses /page-{page} and the blog and glossary have their own detail routes.
+routeEnhancers:
+  NookProduct:
+    type: Extbase
+    extension: WsCommerce
+    plugin: ProductDetail
+    limitToPages:
+      - 'page["slug"] == "/desiderio/extensions/shop/product"'
+    routes:
+      - routePath: '/{product}'
+        _controller: 'Product::show'
+    defaultController: 'Product::show'
+    aspects:
+      product:
+        type: PersistedAliasMapper
+        tableName: tx_wscommerce_domain_model_product
+        routeFieldName: slug
+  NookCollection:
+    type: Extbase
+    extension: WsCommerce
+    plugin: ProductList
+    limitToPages:
+      - 'page["slug"] matches "#^/desiderio/extensions/shop/(catalogue|shelving|seating|tables|lighting|entryway|bedroom|kitchen|bath|workspace|accessories)$#"'
+    routes:
+      - routePath: '/'
+        _controller: 'Product::list'
+      - routePath: '/collection-{page}'
+        _controller: 'Product::list'
+        _arguments:
+          page: currentPage
+    defaultController: 'Product::list'
+    defaults:
+      page: '1'
+    aspects:
+      page:
+        type: StaticRangeMapper
+        start: '1'
+        end: '100'

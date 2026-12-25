@@ -1,0 +1,66 @@
+{
+  "voice": "Kokoro bm_george",
+  "delivery": {
+    "language": "en-gb",
+    "timing": "first takes",
+    "TYPO3": "tˈaɪpoː θɹˈiː"
+  },
+  "lines": [
+    {
+      "say": "A login protects a page, but not the files on it. Whoever knows the address of a file can open it.",
+      "show": "A login protects a page, but not the files on it. Whoever knows the address of a file can open it.",
+      "file": "voice-01.mp3",
+      "duration": 6080,
+      "sha256": "458aef41578b685d147d315c89c3ac0be5d126be4c56ee8b60d17a09411be7af"
+    },
+    {
+      "say": "For a public file, that is fine. The link works without a login and does not expire.",
+      "show": "For a public file, that is fine. The link works without a login and does not expire.",
+      "file": "voice-02.mp3",
+      "duration": 5269,
+      "sha256": "52189889a54549060aaf695614d24464622d9bc6038ef02b6bbeafc1f9d44640"
+    },
+    {
+      "say": "The files for members lie outside the web directory. The web server has no address for them.",
+      "show": "The files for members lie outside the web directory. The web server has no address for them.",
+      "file": "voice-03.mp3",
+      "duration": 5760,
+      "sha256": "e7013df5796fbfcd7d4edb2b93bc3ea1a16426b3a4d1f905623a60ce5910b610"
+    },
+    {
+      "say": "Secure Downloads checks a signed link instead. It carries the file, the member and the expiry time.",
+      "show": "Secure Downloads checks a signed link instead. It carries the file, the member and the expiry time.",
+      "file": "voice-04.mp3",
+      "duration": 6507,
+      "sha256": "72fd28e79a27c4ebc41295fb5a108e71436bbeeb23a3312a47b351749d7c810b"
+    },
+    {
+      "say": "If another member opens a copied link, access is denied. A visitor without a login is sent to the login page.",
+      "show": "If another member opens a copied link, access is denied. A visitor without a login is sent to the login page.",
+      "file": "voice-05.mp3",
+      "duration": 7488,
+      "sha256": "0caba47ac4b440601cc5af5163ab7718115c4c12f9b0391b7533e8b1e843ee2a"
+    },
+    {
+      "say": "Editors decide who sees a list. On this page, a second list appears only for the project team.",
+      "show": "Editors decide who sees a list. On this page, a second list appears only for the project team.",
+      "file": "voice-06.mp3",
+      "duration": 6248,
+      "sha256": "e0ad75d814700849d85ce7165b0c6d26812283e1a4b2783ecc492e7c42ed0887"
+    },
+    {
+      "say": "A copied link also stops working after a while. On the sample page, that takes about a day.",
+      "show": "A copied link also stops working after a while. On the sample page, that takes about a day.",
+      "file": "voice-07.mp3",
+      "duration": 5931,
+      "sha256": "11aab4c48ad357b300a54c38fc72fb6356d028abc1cce3e32c864d387c465bc2"
+    },
+    {
+      "say": "Open both pages and compare the links.",
+      "show": "Open both pages and compare the links.",
+      "file": "voice-08.mp3",
+      "duration": 2880,
+      "sha256": "65c08b333491870309c41172f9b2403d8509b0e1483d39da9216c3d6d994f680"
+    }
+  ]
+}

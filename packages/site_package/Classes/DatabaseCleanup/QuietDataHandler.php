@@ -57,12 +57,12 @@ class QuietDataHandler extends DataHandler
      *
      * @param array<string, mixed> $recordToDelete
      */
-    protected function deleteRecord_procFields(string $table, array $recordToDelete, bool $forceHardDelete = false): void
+    protected function deleteRecord_procFields(string $table, array $recordToDelete, bool $forceHardDelete = false, bool $noRecordCheck = false): void
     {
         if ($this->skipChildlessRelationFields) {
             $recordToDelete = $this->withoutChildlessRelationFields($table, $recordToDelete);
         }
-        parent::deleteRecord_procFields($table, $recordToDelete, $forceHardDelete);
+        parent::deleteRecord_procFields($table, $recordToDelete, $forceHardDelete, $noRecordCheck);
     }
 
     /**

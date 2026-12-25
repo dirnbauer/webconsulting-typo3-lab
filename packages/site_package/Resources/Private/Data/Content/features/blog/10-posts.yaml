@@ -1,0 +1,26 @@
+key: blogposts
+parent: root
+slug: /desiderio/extensions/blog/posts
+title: &name
+  en: 'A blog about imaginary websites'
+  de: 'Ein Blog über erfundene Websites'
+  zh: '虚构网站的博客'
+  hu: 'Blog képzeletbeli webhelyekről'
+nav_title:
+  en: 'Blog posts'
+  de: 'Blogbeiträge'
+  zh: '博客文章'
+  hu: 'Blogbejegyzések'
+description: &intro
+  en: 'How would a game studio or a space agency use TYPO3? Open a story, then follow a tag to find posts on the same topic.'
+  de: 'Wie würden ein Spielestudio oder eine Raumfahrtagentur TYPO3 einsetzen? Öffnen Sie einen Beitrag und folgen Sie einem Schlagwort zu weiteren Artikeln zum Thema.'
+  zh: '游戏工作室或航天机构会如何使用 TYPO3？打开一篇文章，再点击标签查找同一主题的其他文章。'
+  hu: 'Hogyan használná a TYPO3-at egy játékstúdió vagy egy űrügynökség? Nyisson meg egy történetet, majd válasszon egy címkét a kapcsolódó bejegyzésekhez.'
+blocks:
+  - id: intro
+    type: hero
+    header: *name
+    text: *intro
+  - id: posts
+    type: plugin
+    ctype: blog_posts

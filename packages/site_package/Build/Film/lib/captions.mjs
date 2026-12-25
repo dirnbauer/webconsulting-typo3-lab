@@ -93,6 +93,15 @@ export function alignWords(shown, spoken) {
         const to = k === a.length ? b.length - 1 : match[k] - 1;
         const first = Math.min(from, b.length - 1);
         const last = Math.max(first, Math.min(to, b.length - 1));
+        // Adjacent phonetic names can straddle two sentences ("Shad C N. In nesto").
+        // Keep their cues separate when both versions agree on the sentence break.
+        const endsSentence = (word) => /[.!?]$/.test(word);
+        const stops = spoken.slice(first, last).flatMap((word, n) => endsSentence(word) ? [first + n] : []);
+        if (k === i + 2 && endsSentence(shown[i]) && stops.length === 1) {
+            map.push([first, stops[0]], [stops[0] + 1, last]);
+            i = k;
+            continue;
+        }
         for (; i < k; i++) map.push([first, last]);
     }
     return map;

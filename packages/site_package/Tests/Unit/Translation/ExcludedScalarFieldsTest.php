@@ -44,7 +44,7 @@ final class ExcludedScalarFieldsTest extends TestCase
         ];
         $source = ['title' => 'Blog', 'tx_desiderio_h1_sronly' => 1, 'backend_layout' => 'pagets__DesiderioFeature', 'no_index' => 0];
 
-        // /de/features/blog as the reseed left it: the flag of the day it was translated.
+        // /de/desiderio/extensions/blog as the reseed left it: the flag of the day it was translated.
         $translation = ['title' => 'Blog', 'tx_desiderio_h1_sronly' => 0, 'backend_layout' => 'pagets__DesiderioFeature', 'no_index' => '0'];
         self::assertSame(['tx_desiderio_h1_sronly' => 1], SiteTranslator::excludedScalarChanges($columns, $source, $translation));
 

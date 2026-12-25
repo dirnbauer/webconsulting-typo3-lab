@@ -4,9 +4,9 @@
   "slug": "/content-types/people-team",
   "title": "People & Team: overview film",
   "header": "People & Team in 31 seconds",
-  "description": "<p>Introduce the people behind the work. A narrated tour, recorded in this TYPO3 v14 lab, with English captions.</p>",
-  "mp4": "content-types-people-team-0953cc9c.mp4",
-  "poster": "content-types-people-team-poster-0953cc9c.webp",
+  "description": "<p>People and Team has 24 elements for the people behind the work. Team grids, an org chart, company history, offices, open roles and a founder quote.</p><p>Show how the team is organised, introduce the people at each office and point applicants to open roles.</p>",
+  "mp4": "content-types-people-team-cb296432.mp4",
+  "poster": "content-types-people-team-poster-f085e128.webp",
   "vtt": "content-types-people-team-98abece6.en.vtt",
   "duration": 30.832,
   "width": 1920,
@@ -38,9 +38,21 @@
     "burnedIn": false
   },
   "bytes": {
-    "mp4": 2116644,
-    "poster": 37202,
-    "vtt": 459
+    "mp4": 2933108,
+    "poster": 87818,
+    "vtt": 459,
+    "captionTracks": {
+      "en": 459,
+      "de": 551,
+      "hu": 620,
+      "zh": 511
+    }
   },
-  "generator": "packages/site_package/Build/Film/render-films.mjs"
+  "generator": "packages/site_package/Build/Film/render-films.mjs",
+  "captionTracks": {
+    "en": "content-types-people-team-98abece6.en.vtt",
+    "de": "content-types-people-team-98abece6.de.vtt",
+    "hu": "content-types-people-team-98abece6.hu.vtt",
+    "zh": "content-types-people-team-98abece6.zh.vtt"
+  }
 }

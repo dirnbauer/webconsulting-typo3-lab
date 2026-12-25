@@ -1,0 +1,17 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers"
+      xmlns:vite="http://typo3.org/ns/Praetorius/ViteAssetCollector/ViewHelpers"
+      data-namespace-typo3-fluid="true">
+<f:if condition="{tiles}">
+    <f:then>
+        <vite:asset entry="EXT:site_package/Resources/Private/Assets/Map.entry.js"/>
+        <div class="lab-map map-embed__iframe" role="region" aria-label="{title}"
+             data-lat="{point.lat}" data-lng="{point.lng}" data-zoom="{zoom}" data-tiles="{tiles}"
+             data-marker="{f:if(condition: point.exact, then: '1', else: '0')}"
+             data-zoom-in="{f:translate(key: 'LLL:EXT:site_package/Resources/Private/Language/media.xlf:map.in')}"
+             data-zoom-out="{f:translate(key: 'LLL:EXT:site_package/Resources/Private/Language/media.xlf:map.out')}">
+            <a class="lab-map__fallback" href="{openUrl}" rel="noreferrer">{title} ↗</a>
+        </div>
+    </f:then>
+    <f:else><a href="{url}" rel="noreferrer">{title} ↗</a></f:else>
+</f:if>
+</html>

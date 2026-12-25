@@ -1,4 +1,6 @@
 includes:
+    - powermail.php
+    - femanager.php
     - ../../vendor/saschaegerer/phpstan-typo3/extension.neon
 
 parameters:
@@ -8,6 +10,7 @@ parameters:
     phpVersion: 80500
     paths:
         - ../../packages/site_package/Classes
+        - ../../packages/webcon_open_data/Classes
         - ../../packages/site_package/Build/Scripts/lint-copy.php
         - ../../Build/Scripts/ci-drop-private-packages.php
         - ../../Build/Scripts/check-patch-declarations.php

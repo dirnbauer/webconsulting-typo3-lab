@@ -1,0 +1,87 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers"
+      xmlns:d="http://typo3.org/ns/Webconsulting/Desiderio/Components/ComponentCollection"
+      xmlns:lab="http://typo3.org/ns/Webconsulting/SitePackage/Components/ComponentCollection" data-namespace-typo3-fluid="true">
+<f:if condition="{tour}">
+    <f:asset.css identifier="lab-walkthrough" href="EXT:site_package/Resources/Public/Css/walkthrough.css"/>
+    <f:asset.script identifier="lab-walkthrough" src="EXT:site_package/Resources/Public/JavaScript/walkthrough.js" type="module"/>
+    <section class="lab-tour" lang="{tour.language}" aria-labelledby="tour-{data.uid}" data-lab-tour>
+        <div class="lab-tour__intro">
+            <div>
+                <f:if condition="!{tour.screenshotsOnly}">
+                    <p class="lab-tour__label">{tour.labels.steps}</p>
+                </f:if>
+                <h2 id="tour-{data.uid}">{tour.title}</h2>
+                <p>{tour.description}</p>
+                <f:if condition="!{tour.film} && !{tour.screenshotsOnly}">
+                    <a class="lab-tour__try" href="/agent-nexus/playground/">{tour.labels.demo} <span aria-hidden="true">→</span></a>
+                </f:if>
+            </div>
+            <f:if condition="{tour.film}">
+                <div class="lab-tour__player">
+                    <video controls playsinline preload="none" width="1600" height="900" aria-label="{tour.title}"
+                           poster="{f:uri.resource(path:'Walkthroughs/{tour.film}.webp', extensionName:'site_package')}">
+                        <source src="{f:uri.resource(path:'Walkthroughs/{tour.film}.mp4', extensionName:'site_package')}" type="video/mp4"/>
+                        <f:for each="{tour.tracks}" as="name" key="language">
+                            <f:variable name="url" value="{f:uri.resource(path:'Walkthroughs/{tour.film}.{language}.vtt', extensionName:'site_package')}"/>
+                            <f:if condition="{language} == {tour.language}">
+                                <f:then><track kind="captions" label="{name}" srclang="{language}" src="{url}" default/></f:then>
+                                <f:else><track kind="captions" label="{name}" srclang="{language}" src="{url}"/></f:else>
+                            </f:if>
+                        </f:for>
+                    </video>
+                </div>
+            </f:if>
+        </div>
+        <f:if condition="{tour.transcript}">
+            <lab:molecule.transcript headingTag="h3">
+                <f:fragment name="heading">{tour.labels.transcriptHeading}</f:fragment>
+                <f:fragment name="body">
+                    <div>
+                        <lab:molecule.transcriptBody text="{tour.transcript}" trigger="{tour.labels.transcript}"/>
+                    </div>
+                </f:fragment>
+            </lab:molecule.transcript>
+        </f:if>
+        <f:if condition="{tour.steps}">
+            <ol class="lab-tour__steps">
+                <f:for each="{tour.steps}" as="item">
+                    <li>
+                        <h3>{item.heading}</h3>
+                        <p>{item.text}</p>
+                        <div class="lab-tour__snippet">
+                            <pre><code>{item.snippet}</code></pre>
+                            <d:atom.button variant="outline" size="sm" attributes="{data-d-copy-link: item.snippet, hidden: 'hidden'}">
+                                <span data-d-copy-label="">{tour.labels.copy}</span>
+                                <span data-d-copy-done="">{tour.labels.copied}</span>
+                            </d:atom.button>
+                        </div>
+                    </li>
+                </f:for>
+            </ol>
+            <h3 class="lab-tour__gallery-heading">{tour.labels.screenshots}</h3>
+        </f:if>
+        <ol class="lab-tour__shots">
+            <f:for each="{tour.images}" as="shot" iteration="step">
+                <li>
+                    <a href="{f:uri.resource(path:'Walkthroughs/{shot.id}.webp', extensionName:'site_package')}" data-shot>
+                        <img src="{f:uri.resource(path:'Walkthroughs/{shot.id}-small.webp', extensionName:'site_package')}" alt="" loading="lazy" decoding="async" width="720" height="405"/>
+                        <span><b aria-hidden="true">{step.cycle}</b><span data-caption>{shot.caption}</span></span>
+                    </a>
+                </li>
+            </f:for>
+        </ol>
+        <dialog aria-label="{tour.labels.viewer}" class="lab-tour__dialog">
+            <div class="lab-tour__controls">
+                <button type="button" data-prev aria-label="{tour.labels.previous}">←</button>
+                <span data-count></span>
+                <button type="button" data-next aria-label="{tour.labels.next}">→</button>
+                <button type="button" data-close autofocus>{tour.labels.close}</button>
+            </div>
+            <div class="lab-tour__image" tabindex="0" role="region" aria-label="{tour.labels.image}">
+                <button type="button" data-zoom aria-label="{tour.labels.zoom}" aria-pressed="false"></button>
+            </div>
+            <p data-current aria-live="polite"></p>
+        </dialog>
+    </section>
+</f:if>
+</html>

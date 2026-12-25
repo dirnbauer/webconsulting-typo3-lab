@@ -1,0 +1,20 @@
+{
+    "language": "hu",
+    "source": "en",
+    "site": "desiderio",
+    "strings": {
+        "Check TYPO3 tasks with Kuma Health": "TYPO3-feladatok ellenőrzése a Kuma Health segítségével",
+        "Kuma Health": "Kuma Health",
+        "A website can load while scheduled imports stop running. Kuma Health checks TYPO3 from the command line and can report the result to a private Uptime Kuma monitor.": "A webhely akkor is betöltődhet, ha az ütemezett import leállt. A Kuma Health parancssorból ellenőrzi a TYPO3-at, és az eredményt egy privát Uptime Kuma figyelőnek is elküldheti.",
+        "Theatre incident": "Színházi üzemzavar",
+        "What a heartbeat tells you": "Miről árulkodik az állapotjelzés?",
+        "Run local checks": "Helyi ellenőrzések",
+        "<p>A scheduled job checks the database connection, recent log errors and failed or overdue tasks in the TYPO3 Scheduler.</p>": "<p>Az ütemezett parancs ellenőrzi az adatbázis-kapcsolatot, a friss naplóhibákat és a TYPO3 ütemezőjének sikertelen vagy késésben lévő feladatait.</p>",
+        "Keep reports private": "A jelentés a szerveren marad",
+        "<p>The detailed report stays on the server. With delivery enabled, the monitor gets a short status message without paths, task names or log entries.</p>": "<p>A részletes jelentés a szerveren marad. Ha az átvitel engedélyezett, a figyelő rövid állapotjelzést kap elérési utak, feladatnevek és naplóbejegyzések nélkül.</p>",
+        "Investigate a missed signal": "Kimaradt jelzés",
+        "<p>A <strong>down</strong> signal means the check found a problem. If the signal is missing, first check whether the job ran and reached the monitor.</p>": "<p>A <strong>down</strong> jelzés hibát jelez. Ha nem érkezik állapotjelzés, először ellenőrizze, hogy lefutott-e a feladat, és elérte-e a figyelőt.</p>",
+        "Why is Friday’s show missing?": "Hová tűnt a pénteki előadás?",
+        "<p>Follow a fictional theatre team from the failed import to the next healthy signal. The timeline shows why the alert can outlast the fault.</p>": "<p>Kövesse egy képzeletbeli színház csapatát a sikertelen importtól az első rendben lévő jelzésig. Az idővonal megmutatja, miért maradhat fenn a riasztás a javítás után is.</p>"
+    }
+}

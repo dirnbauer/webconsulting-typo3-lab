@@ -227,7 +227,7 @@ final class VaultFileProviderTest extends TestCase
     {
         $entrypoint = file_get_contents($this->root . '/docker/coolify/entrypoint.sh');
         self::assertStringContainsString('su -s /bin/sh -c \'exec php /var/www/html/docker/coolify/validate-vault-master-key.php\' www-data', $entrypoint);
-        self::assertLessThan(strpos($entrypoint, 'htpasswd -bcB'), strpos($entrypoint, 'validate-vault-master-key.php'));
+        self::assertLessThan(strpos($entrypoint, 'mkdir -p '), strpos($entrypoint, 'validate-vault-master-key.php'));
         self::assertLessThan(strpos($entrypoint, 'validate-vault-master-key.php'), strpos($entrypoint, '[ ! -s /run/typo3-secrets/encryption-key ]'));
         self::assertStringContainsString('existing TYPO3 signing key file is required before enabling Vault file custody', $entrypoint);
         self::assertStringNotContainsString('/run/typo3-vault-secrets', $entrypoint, 'The entrypoint must not create/chown/write the read-only custody mount.');

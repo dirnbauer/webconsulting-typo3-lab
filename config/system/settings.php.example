@@ -98,15 +98,6 @@ return [
             'rateLimitTokenWindow' => '300',
             'refreshTokenLifetime' => '2592000',
         ],
-        'nr_passkeys_be' => [
-            'disablePasswordLogin' => '0',
-            'discoverableLoginEnabled' => '1',
-            'origin' => '',
-            'rpId' => '',
-            'rpName' => 'TYPO3 Lab Backend',
-            'skipMfaOnPasskeyAuth' => '1',
-            'userVerification' => 'required',
-        ],
         'nr_vault' => [
             // The backend user webcon-jev:vault:setup-provisioner created on
             // the server. It is not an administrator and cannot sign in; it
@@ -166,6 +157,9 @@ return [
         ],
         'scheduler' => [
             'maxLifetime' => '1440',
+        ],
+        'site_package' => [
+            'useBlogModuleIcons' => '1',
         ],
         'styleguide' => [
             'boolean_1' => '0',

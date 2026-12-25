@@ -1,0 +1,281 @@
+key: members
+parent: root
+slug: /desiderio/extensions/members
+uid: 10915
+title: &name
+  en: 'Member area: register, edit, find each other'
+  de: 'Mitgliederbereich: Konto, Profil, Verzeichnis'
+  zh: '会员区：注册、编辑与查找'
+  hu: 'Tagi terület: regisztráció, szerkesztés, keresés'
+nav_title:
+  en: 'Member area'
+  de: 'Mitgliederbereich'
+  zh: '会员区'
+  hu: 'Tagi terület'
+description: &intro
+  en: 'Visitors create an account, confirm it and look after their own details. The extension femanager does the work, the pages use the Desiderio components.'
+  de: 'Besucherinnen und Besucher legen ein Konto an, bestätigen es und pflegen ihre Angaben selbst. Die Arbeit übernimmt die Extension femanager, die Seiten verwenden die Desiderio-Komponenten.'
+  zh: '访客可以创建账户、确认账户，并自行维护个人资料。功能由扩展 femanager 提供，页面使用 Desiderio 组件。'
+  hu: 'A látogatók fiókot hoznak létre, megerősítik, és maguk gondozzák adataikat. A működést a femanager bővítmény adja, az oldalak a Desiderio komponenseit használják.'
+abstract: *intro
+blocks:
+  - id: intro
+    type: hero
+    eyebrow: 'femanager 14'
+    header: *name
+    text: *intro
+  - id: try
+    type: section
+    anchor: try
+    header:
+      en: 'Try it'
+      de: 'Ausprobieren'
+      zh: '立即试用'
+      hu: 'Próbálja ki'
+    text:
+      en: 'Start with the registration. The profile and the directory open after the login.'
+      de: 'Beginnen Sie mit der Registrierung. Profil und Verzeichnis öffnen sich nach der Anmeldung.'
+      zh: '请先注册。登录后即可打开个人资料和会员名录。'
+      hu: 'Kezdje a regisztrációval. A profil és a névsor bejelentkezés után nyílik meg.'
+  - id: pages
+    type: cards
+    columns: '2'
+    items:
+      - icon: badge-check
+        title: {en: 'Register', de: 'Registrieren', zh: '注册', hu: 'Regisztráció'}
+        text:
+          en: '<p>Create an account and confirm it with the link in the confirmation email.</p>'
+          de: '<p>Konto anlegen und mit dem Link in der Bestätigungsmail bestätigen.</p>'
+          zh: '<p>创建账户，并通过确认邮件中的链接完成确认。</p>'
+          hu: '<p>Fiók létrehozása és megerősítése a megerősítő levélben kapott hivatkozással.</p>'
+        link: '@page:membersregister'
+      - icon: lock
+        title: {en: 'Login', de: 'Login', zh: '登录', hu: 'Bejelentkezés'}
+        text:
+          en: '<p>Log in, request a new password and return to the page you wanted.</p>'
+          de: '<p>Anmelden, ein neues Passwort anfordern und zur gewünschten Seite zurückkehren.</p>'
+          zh: '<p>登录、申请新密码，并返回原先要访问的页面。</p>'
+          hu: '<p>Bejelentkezés, új jelszó kérése és visszatérés a keresett oldalra.</p>'
+        link: 't3://page?uid=@/desiderio/extensions/login/form'
+      - icon: user
+        title: {en: 'Profile', de: 'Profil', zh: '个人资料', hu: 'Profil'}
+        text:
+          en: '<p>Change your details and password, or delete the account.</p>'
+          de: '<p>Angaben und Passwort ändern oder das Konto löschen.</p>'
+          zh: '<p>修改个人资料和密码，或删除账户。</p>'
+          hu: '<p>Adatok és jelszó módosítása vagy a fiók törlése.</p>'
+        link: '@page:membersprofile'
+      - icon: users
+        title: {en: 'Member directory', de: 'Mitgliederverzeichnis', zh: '会员名录', hu: 'Tagnévsor'}
+        text:
+          en: '<p>Search forty sample members and open their profiles. Only for logged-in members.</p>'
+          de: '<p>Vierzig Beispielmitglieder durchsuchen und ihre Profile öffnen. Nur für angemeldete Mitglieder.</p>'
+          zh: '<p>搜索四十位示例会员并查看其资料，仅限已登录的会员。</p>'
+          hu: '<p>Negyven mintatag keresése és profiljuk megnyitása. Csak bejelentkezett tagoknak.</p>'
+        link: '@page:membersdirectory'
+  - id: demo
+    type: callout
+    variant: info
+    header:
+      en: 'What is different in this demo'
+      de: 'Was in dieser Demo anders ist'
+      zh: '本演示的不同之处'
+      hu: 'Miben más ez a demó'
+    html:
+      en: '<p>Nobody receives an email from here. The confirmation email appears on the page, and only for the visitor who sent the form. The demo replaces the address you enter with your username and the ending @example.org, unless it is an example address already. Files cannot be uploaded.</p>'
+      de: '<p>Von hier bekommt niemand eine E-Mail. Die Bestätigungsmail erscheint auf der Seite, und zwar nur für die Person, die das Formular abgeschickt hat. Die eingegebene Adresse ersetzt die Demo durch Ihren Benutzernamen mit der Endung @example.org, außer es ist schon eine Beispieladresse. Dateien lassen sich nicht hochladen.</p>'
+      zh: '<p>本演示不会向任何人发送邮件。确认邮件直接显示在页面上，并且只有提交表单的访客本人可以看到。除非您填写的已是示例地址，否则系统会将其替换为“用户名@example.org”。演示不支持上传文件。</p>'
+      hu: '<p>Innen senki sem kap e-mailt. A megerősítő levél az oldalon jelenik meg, és csak annak, aki az űrlapot elküldte. A megadott címet a demó a felhasználónevére cseréli @example.org végződéssel, kivéve, ha az már példacím. Fájlt nem lehet feltölteni.</p>'
+  - id: roles
+    type: section
+    anchor: roles
+    header:
+      en: 'What the member area does'
+      de: 'Was der Mitgliederbereich kann'
+      zh: '功能一览'
+      hu: 'Mit tud'
+    text:
+      en: 'Members look after their own data. Editors decide which fields are shown and who may join.'
+      de: 'Mitglieder pflegen ihre Daten selbst. Die Redaktion entscheidet, welche Felder erscheinen und wer beitreten darf.'
+      zh: '会员自行维护资料，编辑决定显示哪些字段以及谁可以加入。'
+      hu: 'A tagok maguk gondozzák adataikat. A szerkesztők döntik el, mely mezők látszanak, és ki csatlakozhat.'
+  - id: roles-table
+    type: table
+    columns:
+      - {en: 'Task', de: 'Aufgabe', zh: '任务', hu: 'Feladat'}
+      - {en: 'Member', de: 'Mitglied', zh: '会员', hu: 'Tag'}
+      - {en: 'Editor', de: 'Redaktion', zh: '编辑', hu: 'Szerkesztő'}
+    rows:
+      -
+        - {en: 'New account', de: 'Neues Konto', zh: '新账户', hu: 'Új fiók'}
+        - {en: 'Fills in the form and confirms the email address', de: 'Füllt das Formular aus und bestätigt die E-Mail-Adresse', zh: '填写表单并确认邮箱地址', hu: 'Kitölti az űrlapot, és megerősíti az e-mail-címét'}
+        - {en: 'Chooses fields, user group and, if wanted, approval by an administrator', de: 'Wählt Felder, Benutzergruppe und auf Wunsch eine Freigabe durch die Administration', zh: '选择字段、用户组，并可启用管理员审批', hu: 'Kiválasztja a mezőket, a felhasználói csoportot és igény szerint az adminisztrátori jóváhagyást'}
+      -
+        - {en: 'Confirmation email is missing', de: 'Bestätigungsmail fehlt', zh: '未收到确认邮件', hu: 'Nem jött meg a megerősítő levél'}
+        - {en: 'Requests it again', de: 'Fordert sie erneut an', zh: '重新申请发送', hu: 'Újra kéri'}
+        - {en: 'Nothing to do', de: 'Muss nichts tun', zh: '无需操作', hu: 'Nincs teendője'}
+      -
+        - {en: 'Details and password', de: 'Angaben und Passwort', zh: '资料与密码', hu: 'Adatok és jelszó'}
+        - {en: 'Changes them in the profile', de: 'Ändert sie im Profil', zh: '在个人资料中修改', hu: 'A profilban módosítja'}
+        - {en: 'Chooses which fields the profile shows', de: 'Legt fest, welche Felder das Profil zeigt', zh: '决定个人资料显示哪些字段', hu: 'Meghatározza, mely mezők látszanak a profilban'}
+      -
+        - {en: 'Leaving', de: 'Austritt', zh: '退出', hu: 'Kilépés'}
+        - {en: 'Deletes the own account and is logged out', de: 'Löscht das eigene Konto und wird abgemeldet', zh: '删除自己的账户并自动退出登录', hu: 'Törli a saját fiókját, és a rendszer kijelentkezteti'}
+        - {en: 'Can switch this option off', de: 'Kann diese Möglichkeit abschalten', zh: '可以关闭此功能', hu: 'Kikapcsolhatja ezt a lehetőséget'}
+      -
+        - {en: 'Finding others', de: 'Andere finden', zh: '查找其他会员', hu: 'Mások keresése'}
+        - {en: 'Searches by name, company, city or postal code', de: 'Sucht nach Name, Firma, Ort oder Postleitzahl', zh: '按姓名、公司、城市或邮编搜索', hu: 'Név, cég, város vagy irányítószám szerint keres'}
+        - {en: 'Chooses the folder and the group that are listed', de: 'Wählt den Ordner und die Gruppe, die erscheinen', zh: '选择要列出的文件夹和用户组', hu: 'Kiválasztja a listázott mappát és csoportot'}
+  - id: protection
+    type: section
+    anchor: protection
+    header:
+      en: 'How accounts are protected'
+      de: 'Wie Konten geschützt sind'
+      zh: '账户如何受到保护'
+      hu: 'Hogyan védettek a fiókok'
+    text:
+      en: 'All checks run on the server. The forms work without JavaScript.'
+      de: 'Alle Prüfungen laufen auf dem Server. Die Formulare funktionieren ohne JavaScript.'
+      zh: '所有检查都在服务器端进行，表单无需 JavaScript 即可使用。'
+      hu: 'Minden ellenőrzés a kiszolgálón fut. Az űrlapok JavaScript nélkül is működnek.'
+  - id: protection-items
+    type: accordion
+    items:
+      - title: {en: 'Confirming takes a click on the page', de: 'Bestätigung erst per Klick auf der Seite', zh: '需在页面上点击才算确认', hu: 'A megerősítéshez az oldalon kell kattintani'}
+        open: true
+        text:
+          en: '<p>Some mail programs open every link to scan it. The link therefore leads to a page with a button, and only the button confirms the account. The link is valid for one day.</p>'
+          de: '<p>Manche E-Mail-Programme öffnen jeden Link zur Prüfung. Der Link führt deshalb zu einer Seite mit einem Button, und erst der Button bestätigt das Konto. Der Link gilt einen Tag.</p>'
+          zh: '<p>有些邮件程序会自动打开每个链接进行扫描，因此链接只会打开一个带按钮的页面，点击按钮后账户才会确认。链接有效期为一天。</p>'
+          hu: '<p>Egyes levelezőprogramok ellenőrzésképpen minden hivatkozást megnyitnak. A hivatkozás ezért egy gombot tartalmazó oldalra vezet, és csak a gomb erősíti meg a fiókot. A hivatkozás egy napig érvényes.</p>'
+      - title: {en: 'Ten registrations per hour', de: 'Zehn Registrierungen pro Stunde', zh: '每小时最多十次注册', hu: 'Óránként tíz regisztráció'}
+        text:
+          en: '<p>After ten registrations from one IP address femanager refuses more for an hour. Both numbers are site settings.</p>'
+          de: '<p>Nach zehn Registrierungen von einer IP-Adresse lehnt femanager für eine Stunde weitere ab. Beide Werte sind Site-Einstellungen.</p>'
+          zh: '<p>同一 IP 地址注册十次后，femanager 会在一小时内拒绝新的注册。这两个数值都可在站点设置中调整。</p>'
+          hu: '<p>Egy IP-címről tíz regisztráció után a femanager egy órán át nem fogad többet. Mindkét érték webhelybeállítás.</p>'
+      - title: {en: 'Members change only their own account', de: 'Mitglieder ändern nur ihr eigenes Konto', zh: '会员只能修改自己的账户', hu: 'A tagok csak saját fiókjukat módosíthatják'}
+        text:
+          en: '<p>A form that names another account, adds a user group or sends a picture is refused. A username that somebody else uses is refused in the profile too.</p>'
+          de: '<p>Ein Formular, das ein anderes Konto nennt, eine Benutzergruppe ergänzt oder ein Bild mitschickt, wird abgelehnt. Auch im Profil lässt sich kein Benutzername wählen, den schon jemand verwendet.</p>'
+          zh: '<p>如果表单指向他人账户、附加用户组或夹带图片，系统会拒绝提交。在个人资料中也不能使用他人已占用的用户名。</p>'
+          hu: '<p>A rendszer elutasítja az űrlapot, ha az másik fiókra hivatkozik, felhasználói csoportot ad hozzá vagy képet küld. Már foglalt felhasználónév a profilban sem választható.</p>'
+      - title: {en: 'Member pages stay out of search engines', de: 'Mitgliederseiten bleiben Suchmaschinen verborgen', zh: '搜索引擎看不到会员页面', hu: 'A tagi oldalak nem kerülnek a keresőkbe'}
+        text:
+          en: '<p>The directory needs a login. For that reason its pages carry no structured data about persons.</p>'
+          de: '<p>Das Verzeichnis verlangt eine Anmeldung. Seine Seiten enthalten deshalb keine strukturierten Daten über Personen.</p>'
+          zh: '<p>查看名录需要登录，因此这些页面不包含人物的结构化数据。</p>'
+          hu: '<p>A névsorhoz be kell jelentkezni. Oldalai ezért nem tartalmaznak személyekre vonatkozó strukturált adatokat.</p>'
+  - id: setup
+    type: section
+    anchor: setup
+    header:
+      en: 'Set it up'
+      de: 'Einrichten'
+      zh: '如何配置'
+      hu: 'Beállítás'
+    text:
+      en: 'Five steps in an existing TYPO3 v14 site with Desiderio.'
+      de: 'Fünf Schritte in einer bestehenden TYPO3-v14-Site mit Desiderio.'
+      zh: '在已有 Desiderio 的 TYPO3 14 站点中分五步完成。'
+      hu: 'Öt lépés egy meglévő, Desideriót használó TYPO3 14 webhelyen.'
+  - id: setup-steps
+    type: steps
+    items:
+      - title: {en: 'Install femanager', de: 'femanager installieren', zh: '安装 femanager', hu: 'A femanager telepítése'}
+        text:
+          en: '<p>Version 14 is part of the Early Access Program of in2code. With that access, run <code>composer require in2code/femanager:^14.1</code>, then <code>vendor/bin/typo3 extension:setup</code>.</p>'
+          de: '<p>Version 14 gehört zum Early Access Program von in2code. Mit diesem Zugang führen Sie <code>composer require in2code/femanager:^14.1</code> aus, danach <code>vendor/bin/typo3 extension:setup</code>.</p>'
+          zh: '<p>14 版属于 in2code 的 Early Access Program。获得访问权限后，先执行 <code>composer require in2code/femanager:^14.1</code>，再执行 <code>vendor/bin/typo3 extension:setup</code>。</p>'
+          hu: '<p>A 14-es verzió az in2code Early Access Programjának része. Hozzáféréssel futtassa a <code>composer require in2code/femanager:^14.1</code>, majd a <code>vendor/bin/typo3 extension:setup</code> parancsot.</p>'
+      - title: {en: 'Add the site set', de: 'Site-Set einbinden', zh: '添加站点集', hu: 'Adja hozzá a site setet'}
+        text:
+          en: '<p>Add <code>webconsulting/desiderio-members</code> to the dependencies in the <code>config.yaml</code> of the site. It brings the set of femanager with it.</p>'
+          de: '<p>Tragen Sie <code>webconsulting/desiderio-members</code> in der <code>config.yaml</code> der Site als Abhängigkeit ein. Das Site-Set von femanager wird dabei automatisch mitgeladen.</p>'
+          zh: '<p>把 <code>webconsulting/desiderio-members</code> 加入站点 <code>config.yaml</code> 的依赖项，femanager 自带的站点集会随之加载。</p>'
+          hu: '<p>Vegye fel a <code>webconsulting/desiderio-members</code> nevet a webhely <code>config.yaml</code> fájljában a függőségek közé. Ez a femanager készletét is betölti.</p>'
+      - title: {en: 'Create login page, folder and group', de: 'Login-Seite, Ordner und Gruppe anlegen', zh: '创建登录页、文件夹和用户组', hu: 'Bejelentkezési oldal, mappa és csoport létrehozása'}
+        text:
+          en: '<p>Run <code>vendor/bin/typo3 desiderio:login:seed-pages --parent=&lt;page uid&gt;</code>. It also prints the error handler that sends visitors from protected pages to the login and back.</p>'
+          de: '<p>Führen Sie <code>vendor/bin/typo3 desiderio:login:seed-pages --parent=&lt;page uid&gt;</code> aus. Der Befehl zeigt auch den Error-Handler, der Besucherinnen und Besucher von geschützten Seiten zum Login und wieder zurück führt.</p>'
+          zh: '<p>执行 <code>vendor/bin/typo3 desiderio:login:seed-pages --parent=&lt;page uid&gt;</code>。命令还会输出错误处理配置：访问受保护页面的访客会先转到登录页，登录后再返回。</p>'
+          hu: '<p>Futtassa a <code>vendor/bin/typo3 desiderio:login:seed-pages --parent=&lt;page uid&gt;</code> parancsot. Kiírja azt a hibakezelőt is, amely a védett oldalakról a bejelentkezéshez, majd vissza vezeti a látogatókat.</p>'
+      - title: {en: 'Place the plugins', de: 'Plugins platzieren', zh: '放置插件', hu: 'A beépülő modulok elhelyezése'}
+        text:
+          en: '<p>Create one page each for the femanager plugins Registration, Edit and List. Choose the folder of the accounts as record storage page, and the group new members get.</p>'
+          de: '<p>Legen Sie je eine Seite für die femanager-Plugins Registrierung, Bearbeiten und Liste an. Wählen Sie den Ordner der Konten als Datensatzsammlung und die Gruppe für neue Mitglieder.</p>'
+          zh: '<p>为 femanager 的注册、编辑和列表插件各建一个页面，把账户文件夹设为记录存储页，并选择新会员所属的用户组。</p>'
+          hu: '<p>Hozzon létre egy-egy oldalt a femanager regisztrációs, szerkesztő és lista moduljának. Rekordtárolónak a fiókok mappáját válassza, és adja meg az új tagok csoportját.</p>'
+      - title: {en: 'Test mail and approval', de: 'E-Mail und Freigabe testen', zh: '测试邮件与审批', hu: 'E-mail és jóváhagyás kipróbálása'}
+        text:
+          en: '<p>Set sender name and address in the site settings. Register once yourself before you link the page.</p>'
+          de: '<p>Tragen Sie Absendername und Absenderadresse in den Site-Einstellungen ein. Registrieren Sie sich einmal selbst, bevor Sie die Seite verlinken.</p>'
+          zh: '<p>在站点设置中填写发件人名称和地址。发布页面链接之前，请自己先注册一次。</p>'
+          hu: '<p>Adja meg a feladó nevét és címét a webhely beállításaiban. Mielőtt linkelné az oldalt, regisztráljon egyszer saját maga.</p>'
+  - id: setup-code
+    type: code
+    header: {en: 'Site settings', de: 'Site-Einstellungen', zh: '站点设置', hu: 'Webhely-beállítások'}
+    language: YAML
+    filename: config/sites/<site>/settings.yaml
+    code: |-
+      plugin.tx_femanager.settings.adminEmail: admin@example.org
+      plugin.tx_femanager.settings.adminName: 'Example website'
+      plugin.tx_femanager.settings.ratelimiter.timeframe: 3600
+      plugin.tx_femanager.settings.ratelimiter.limit: 10
+  - id: demo-code
+    type: code
+    header: {en: 'Sample members and cleaning up in this lab', de: 'Beispielmitglieder und Bereinigung in diesem Lab', zh: '本实验站的示例会员与清理命令', hu: 'Mintatagok és takarítás ebben a laborban'}
+    language: Bash
+    code: |-
+      # Forty sample members, and the folder and group for the plugins
+      vendor/bin/typo3 sitepackage:seed-members
+
+      # Delete demo accounts that are older than a day
+      vendor/bin/typo3 sitepackage:purge-demo-members --hours=24
+  - id: limits
+    type: section
+    anchor: limits
+    header:
+      en: 'Good to know'
+      de: 'Gut zu wissen'
+      zh: '须知'
+      hu: 'Jó tudni'
+  - id: limits-text
+    type: text
+    html:
+      en: '<ul><li>femanager checks the length of a password and which characters it contains. It does not read the password policy of TYPO3.</li><li>It can protect the form with the captcha of the extension sr_freecap. It documents no connection to Friendly Captcha.</li><li>Accounts a member deletes stay in the database, marked as deleted, until a clean-up removes them.</li><li>The Desiderio templates cover registration, profile, list and detail. The invitation plugin and the upload of a picture keep the templates of femanager.</li></ul>'
+      de: '<ul><li>femanager prüft die Länge eines Passworts und welche Zeichen es enthält. Die Passwortrichtlinie von TYPO3 liest es nicht.</li><li>Das Formular lässt sich mit dem Captcha der Extension sr_freecap schützen. Eine Anbindung an Friendly Captcha ist nicht dokumentiert.</li><li>Konten, die ein Mitglied löscht, bleiben als gelöscht markiert in der Datenbank, bis ein Bereinigungslauf sie entfernt.</li><li>Die Desiderio-Templates decken Registrierung, Profil, Liste und Detail ab. Das Einladungs-Plugin und der Bild-Upload behalten die Templates von femanager.</li></ul>'
+      zh: '<ul><li>femanager 会检查密码长度和字符类型，但不会读取 TYPO3 的密码策略。</li><li>表单可用扩展 sr_freecap 的验证码保护；文档中没有与 Friendly Captcha 的对接方法。</li><li>会员删除的账户仍以“已删除”标记保留在数据库中，直到执行清理。</li><li>Desiderio 模板涵盖注册、个人资料、列表和详情。邀请插件和图片上传仍使用 femanager 自带的模板。</li></ul>'
+      hu: '<ul><li>A femanager a jelszó hosszát és a benne lévő karaktereket ellenőrzi. A TYPO3 jelszóházirendjét nem olvassa.</li><li>Az űrlap az sr_freecap bővítmény captchájával védhető. Friendly Captchához nincs dokumentált kapcsolat.</li><li>A tag által törölt fiókok töröltként megjelölve az adatbázisban maradnak, amíg egy takarítás el nem távolítja őket.</li><li>A Desiderio sablonjai a regisztrációt, a profilt, a listát és a részletes oldalt fedik le. A meghívó modul és a képfeltöltés a femanager sablonjait használja.</li></ul>'
+  - id: thanks
+    type: highlight
+    alignment: center
+    header:
+      en: 'Thank you, in2code'
+      de: 'Danke, in2code'
+      zh: '感谢 in2code'
+      hu: 'Köszönjük, in2code'
+    html:
+      en: '<p><a href="https://github.com/in2code-de/femanager">femanager</a> is the work of in2code, with Stefan Busemann as product owner and Sebastian Stein as developer, and its contributors. Thank you so much for building and maintaining it.</p>'
+      de: '<p><a href="https://github.com/in2code-de/femanager">femanager</a> ist das Werk von in2code, mit Stefan Busemann (Product Owner) und Sebastian Stein (Entwicklung), und allen Mitwirkenden. Vielen herzlichen Dank für die Entwicklung und Pflege.</p>'
+      zh: '<p><a href="https://github.com/in2code-de/femanager">femanager</a> 由 in2code（产品负责人 Stefan Busemann，开发者 Sebastian Stein）及所有贡献者共同打造。非常感谢他们的开发与维护。</p>'
+      hu: '<p>A <a href="https://github.com/in2code-de/femanager">femanager</a> az in2code (terméktulajdonos: Stefan Busemann, fejlesztő: Sebastian Stein) és minden közreműködő munkája. Nagyon köszönjük a fejlesztést és a karbantartást.</p>'
+  - id: sources
+    type: sources
+    items:
+      - title: 'femanager · Documentation'
+        url: 'https://docs.typo3.org/p/in2code/femanager/main/en-us/'
+        read: '2026-12-19'
+      - title: 'femanager · Source code'
+        url: 'https://github.com/in2code-de/femanager'
+        read: '2026-12-19'
+      - title: 'in2code · Early Access Program'
+        url: 'https://www.in2code.de/produkte/early-access-programm/'
+        read: '2026-12-19'
+      - title: 'TYPO3 · Frontend login (felogin)'
+        url: 'https://docs.typo3.org/c/typo3/cms-felogin/main/en-us/'
+        read: '2026-12-19'
+      - title: 'RFC 2606 · Reserved domain names'
+        url: 'https://www.rfc-editor.org/info/rfc2606/'
+        read: '2026-12-19'

@@ -1,0 +1,9 @@
+[Unit]
+Description=Reconcile the TYPO3 Lab web release
+After=docker.service network-online.target
+
+[Service]
+Type=oneshot
+UMask=0077
+ExecStart=/usr/bin/python3 /var/lib/typo3-lab-rollout/bin/rollout.py reconcile
+TimeoutStartSec=55min

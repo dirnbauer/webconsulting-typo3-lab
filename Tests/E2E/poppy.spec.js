@@ -80,16 +80,13 @@ test('Poppy playground cannot mint assertions without its browser CSRF context',
   expect(jwks.keys[0].d).toBeUndefined();
 });
 
-test('Poppy public routes cannot bypass the deployed lab login with other TYPO3 handlers', async ({ playwright, baseURL }) => {
-  test.skip(new URL(baseURL).hostname.endsWith('.ddev.site'), 'DDEV has no Apache Basic Auth; this boundary is tested on the deployed lab.');
-  // Override the suite's lab login; new request contexts inherit its defaults.
-  const anonymous = await playwright.request.newContext({ baseURL, httpCredentials: { username: '', password: '' } });
+test('Anonymous pages load while the Poppy knowledge API still requires a token', async ({ playwright, baseURL }) => {
+  const anonymous = await playwright.request.newContext({ baseURL, extraHTTPHeaders: { DNT: '1' } });
   try {
-    expect((await anonymous.get('/.well-known/poppy.json')).status()).toBe(200);
-    for (const path of ['/poppy/demo', '/poppy/demo/assertions', '/agent-nexus/poppy/', '/.well-known/poppy.json?eID=unknown', '/poppy/knowledge?topic=poppy&eID=unknown']) {
+    for (const path of ['/', '/poppy/demo', '/agent-nexus/poppy/', '/.well-known/poppy.json']) {
       const response = await anonymous.get(path);
-      expect(response.status(), path).toBe(401);
-      expect(response.headers()['www-authenticate'], path).toContain('Basic');
+      expect(response.status(), path).toBe(200);
+      expect(response.headers()['www-authenticate'], path).toBeUndefined();
     }
     const api = await anonymous.get('/poppy/knowledge?topic=poppy');
     expect(api.status()).toBe(401);

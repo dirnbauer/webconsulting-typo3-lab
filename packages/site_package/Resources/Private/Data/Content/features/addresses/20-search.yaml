@@ -1,0 +1,48 @@
+key: addressessearch
+parent: addresses
+slug: /desiderio/extensions/addresses/search
+uid: 10953
+title:
+  en: 'Find an address'
+  de: 'Adresse finden'
+  zh: '查找地址'
+  hu: 'Cím keresése'
+nav_title:
+  en: 'Address search'
+  de: 'Adresssuche'
+  zh: '地址搜索'
+  hu: 'Címkereső'
+description:
+  en: '299 invented companies and contact people in 17 countries. Search by name or service and filter by industry, country, city, language, company size and opening hours.'
+  de: '299 erfundene Unternehmen und Ansprechpersonen in 17 Ländern. Suchen Sie nach Name oder Leistung und filtern Sie nach Branche, Land, Ort, Sprache, Unternehmensgröße und Öffnungszeiten.'
+  zh: '17 个国家的 299 个虚构企业和联系人。可按名称或服务搜索，并按行业、国家、城市、语言、企业规模和营业时间筛选。'
+  hu: '299 kitalált cég és kapcsolattartó 17 országban. Keressen név vagy szolgáltatás szerint, és szűrjön iparágra, országra, városra, nyelvre, cégméretre és nyitvatartásra.'
+blocks:
+  - id: intro
+    type: hero
+    header:
+      en: 'Find an address'
+      de: 'Adresse finden'
+      zh: '查找地址'
+      hu: 'Cím keresése'
+    text:
+      en: 'Search 299 companies and contact people in 17 countries by name or service. Narrow the results by industry, country, city, language, company size or opening hours. Try “heat pump” or “Budapest”.'
+      de: 'Durchsuchen Sie 299 Unternehmen und Ansprechpersonen in 17 Ländern nach Name oder Leistung. Grenzen Sie die Treffer nach Branche, Land, Ort, Sprache, Unternehmensgröße oder Öffnungszeiten ein. Probieren Sie „Wärmepumpen“ oder „Budapest“.'
+      zh: '按名称或服务搜索 17 个国家的 299 家企业和联系人。您可以按行业、国家、城市、语言、企业规模或营业时间缩小范围。不妨试试“热泵”或“布达佩斯”。'
+      hu: 'Keressen név vagy szolgáltatás szerint 17 ország 299 cége és kapcsolattartója között. Szűkítse a találatokat iparág, ország, város, nyelv, cégméret vagy nyitvatartás szerint. Próbálja ki: „hőszivattyú” vagy „Budapest”.'
+  - id: results
+    type: plugin
+    ctype: solr_pi_results
+  - id: sample
+    type: callout
+    variant: info
+    header:
+      en: 'Sample data'
+      de: 'Beispieldaten'
+      zh: '示例数据'
+      hu: 'Mintaadatok'
+    html:
+      en: '<p>All people, companies, streets and telephone numbers are invented. The cities are real. Try “heat pump”, “website” or “Budapest”.</p>'
+      de: '<p>Alle Personen, Unternehmen, Straßen und Telefonnummern sind erfunden. Die Städte gibt es wirklich. Probieren Sie „Wärmepumpen“, „Website“ oder „Budapest“.</p>'
+      zh: '<p>所有人物、企业、街道和电话号码均为虚构，城市真实存在。可以试试“热泵”“网站”或“布达佩斯”。</p>'
+      hu: '<p>Minden személy, cég, utca és telefonszám kitalált. A városok valódiak. Próbálja ki: „hőszivattyú”, „weboldal” vagy „Budapest”.</p>'

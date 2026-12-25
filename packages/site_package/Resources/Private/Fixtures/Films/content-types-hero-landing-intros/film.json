@@ -4,9 +4,9 @@
   "slug": "/content-types/hero-landing-intros",
   "title": "Hero & Landing Intros: overview film",
   "header": "Hero & Landing Intros in 31 seconds",
-  "description": "<p>Heroes for the first screen of a page. A narrated tour, recorded in this TYPO3 v14 lab, with English captions.</p>",
-  "mp4": "content-types-hero-landing-intros-c78e27d3.mp4",
-  "poster": "content-types-hero-landing-intros-poster-c78e27d3.webp",
+  "description": "<p>Compare 21 ways to open a landing page. Decide what visitors should see first and which action they can take right away.</p><p>Pick a hero with a product shot, key numbers, a quote, a sign-up form or a countdown.</p>",
+  "mp4": "content-types-hero-landing-intros-fd456429.mp4",
+  "poster": "content-types-hero-landing-intros-poster-8a97bf6e.webp",
   "vtt": "content-types-hero-landing-intros-e2eb59a5.en.vtt",
   "duration": 30.911,
   "width": 1920,
@@ -38,9 +38,21 @@
     "burnedIn": false
   },
   "bytes": {
-    "mp4": 2058968,
-    "poster": 30164,
-    "vtt": 454
+    "mp4": 3050896,
+    "poster": 87096,
+    "vtt": 454,
+    "captionTracks": {
+      "en": 454,
+      "de": 554,
+      "hu": 569,
+      "zh": 445
+    }
   },
-  "generator": "packages/site_package/Build/Film/render-films.mjs"
+  "generator": "packages/site_package/Build/Film/render-films.mjs",
+  "captionTracks": {
+    "en": "content-types-hero-landing-intros-e2eb59a5.en.vtt",
+    "de": "content-types-hero-landing-intros-e2eb59a5.de.vtt",
+    "hu": "content-types-hero-landing-intros-e2eb59a5.hu.vtt",
+    "zh": "content-types-hero-landing-intros-e2eb59a5.zh.vtt"
+  }
 }

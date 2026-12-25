@@ -15,7 +15,10 @@
 			"name": "in2code",
 			"type": "composer",
 			"url": "https://in2code.repo.packagist.com/webconsulting/",
-			"only": ["in2code/powermail", "in2code/powermail_cond"]
+			"only": [
+				"in2code/powermail",
+				"in2code/powermail_cond"
+			]
 		},
 		{
 			"type": "vcs",
@@ -26,15 +29,5 @@
 		"in2code/powermail": "^14.2",
 		"in2code/powermail_cond": "^14.0.1",
 		"psr/log": "^3.0"
-	},
-	"extra": {
-		"patches": {
-			"in2code/powermail": {
-				"Example powermail patch": "patches/in2code-powermail-example.patch"
-			},
-			"psr/log": {
-				"Example kept patch": "patches/psr-log-example.patch"
-			}
-		}
 	}
 }

@@ -1,7 +1,7 @@
 import { expect, test } from "@playwright/test";
 
 // Kurt's usability talk (plan 2026-11-05, D6 and 6.1): the long cut (about
-// five minutes) on its own page /usability-slogans (a child of Lab and
+// five minutes) on its own page /resources/usability-slogans (a child of Lab and
 // resources), placed by sitepackage:films:seed as a portrait Video Feature
 // Section after the page's header section, from
 // packages/site_package/Resources/Private/Fixtures/Films/usability-slogans/long/
@@ -13,7 +13,7 @@ import { expect, test } from "@playwright/test";
 // reseed of the round has not run) or carries no block yet (run
 // sitepackage:films:seed --film=usability-slogans). USABILITY_TALK_PATH points
 // them at another page that carries the block.
-const path = process.env.USABILITY_TALK_PATH ?? "/usability-slogans/";
+const path = process.env.USABILITY_TALK_PATH ?? "/resources/usability-slogans/";
 
 test("the usability talk on its page is the long cut as a click-to-play portrait video", async ({ page }) => {
   test.setTimeout(240_000);
@@ -57,7 +57,8 @@ test("the usability talk on its page is the long cut as a click-to-play portrait
   await expect(block.locator(".feature-video__text a", { hasText: "Watch the full talk" })).toHaveCount(0);
 
   await expect(video).toHaveAttribute("poster", /\S/);
-  await expect(video).toHaveAttribute("controls", "");
+  const play = block.locator(".lab-film-cover");
+  await expect(play).toBeVisible();
   await expect(video).toHaveAttribute("preload", "metadata");
   await expect(video.locator('track[kind="captions"][srclang="en"]')).toHaveCount(1);
   for (const name of ["autoplay", "muted", "loop", "data-d-autoplay"]) {
@@ -85,13 +86,14 @@ test("the usability talk on its page is the long cut as a click-to-play portrait
 
   // Nothing plays on load; a click on the player starts it.
   expect(await video.evaluate((element) => element.paused)).toBe(true);
-  await video.click();
+  await play.click();
+  await expect(video).toHaveAttribute("controls", "");
   await expect.poll(() => video.evaluate((element) => element.paused), { timeout: 20_000 }).toBe(false);
 });
 
 test("the home page does not play the usability talk any more", async ({ page, request }) => {
   test.setTimeout(120_000);
-  const talkPage = await request.get("/usability-slogans/", { ignoreHTTPSErrors: true, maxRedirects: 0 });
+  const talkPage = await request.get("/resources/usability-slogans/", { ignoreHTTPSErrors: true, maxRedirects: 0 });
   test.skip(
     talkPage.status() === 404,
     "The talk page does not exist yet, so the home page still has the talk: run the styleguide seed of the 2026-11-05 round.",

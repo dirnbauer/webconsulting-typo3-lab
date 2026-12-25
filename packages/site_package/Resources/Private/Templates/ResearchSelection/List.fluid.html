@@ -1,0 +1,51 @@
+<html xmlns:d="http://typo3.org/ns/Webconsulting/Desiderio/Components/ComponentCollection"
+      data-namespace-typo3-fluid="true">
+<f:if condition="{items}">
+    <f:variable name="atlasUrl" value="{f:uri.page(pageUid: atlasPid)}"/>
+    <ul role="list" class="research-selection grid min-w-0 grid-cols-1 gap-3">
+        <f:for each="{items}" as="item">
+            <f:if condition="{item.scene}">
+                <f:variable name="image" value="{f:uri.resource(path: 'ContentBlocks/site-package/research/scenes/{item.scene}.svg', extensionName: 'SitePackage')}"/>
+            </f:if>
+            <d:molecule.card tag="li" class="d-card-link min-w-0">
+                <div class="flex items-center gap-4">
+                    <div class="hidden shrink-0 sm:block">
+                        <f:if condition="{item.scene}">
+                            <f:then>
+                                <d:atom.image src="{image}" width="128" height="96" alt="" class="rounded-lg"/>
+                            </f:then>
+                            <f:else>
+                                <d:atom.avatar size="xl" class="items-center justify-center bg-muted text-foreground">
+                                    <d:atom.icon name="{item.icon}"/>
+                                </d:atom.avatar>
+                            </f:else>
+                        </f:if>
+                    </div>
+                    <div class="flex min-w-0 flex-1 flex-col gap-2">
+                        <div class="flex items-center gap-3">
+                            <f:if condition="{item.scene}">
+                                <span class="sm:hidden"><d:atom.avatar src="{image}" size="lg"/></span>
+                            </f:if>
+                            <div class="flex flex-1 flex-wrap items-center gap-1.5">
+                                <d:atom.badge variant="secondary">{f:translate(key: 'site_package.research:{item.kind}')}</d:atom.badge>
+                                <f:if condition="{item.demo}"><d:atom.badge variant="outline">{f:translate(key: 'site_package.research:demo')}</d:atom.badge></f:if>
+                            </div>
+                            <span class="sm:hidden"><d:atom.icon name="arrow-right" size="sm"/></span>
+                        </div>
+                        <d:atom.typography tag="h3" variant="large" class="text-balance leading-snug">
+                            <d:atom.link href="{atlasUrl}?r%5Bid%5D={item.uid}" variant="title"><span lang="{item.title_language}">{item.title}</span></d:atom.link>
+                        </d:atom.typography>
+                        <d:atom.typography tag="div" variant="muted" class="flex flex-col gap-x-4 gap-y-1 sm:flex-row sm:items-center">
+                            <span class="inline-flex items-center gap-1.5"><d:atom.icon name="{item.icon}" size="sm"/><span lang="{item.subjectLanguage}">{item.subject}</span></span>
+                            <time datetime="{item.publication_date}" class="inline-flex items-center gap-1.5 tabular-nums"><d:atom.icon name="calendar" size="sm"/>{item.date}</time>
+                        </d:atom.typography>
+                    </div>
+                    <span class="hidden size-9 shrink-0 items-center justify-center rounded-full border border-border text-foreground sm:flex" aria-hidden="true">
+                        <d:atom.icon name="arrow-right" size="sm"/>
+                    </span>
+                </div>
+            </d:molecule.card>
+        </f:for>
+    </ul>
+</f:if>
+</html>

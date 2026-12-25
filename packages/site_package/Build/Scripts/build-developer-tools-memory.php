@@ -16,6 +16,8 @@ declare(strict_types=1);
  *     ddev exec php packages/site_package/Build/Scripts/build-developer-tools-memory.php
  *     ddev exec php packages/site_package/Build/Scripts/build-developer-tools-memory.php --check
  *
+ * --feature=<topic> builds the fragment of one extension topic.
+ *
  * --check writes nothing and exits 1 when a fragment is out of date.
  */
 
@@ -26,8 +28,29 @@ $root = dirname(__DIR__, 4);
 require $root . '/vendor/autoload.php';
 
 $check = in_array('--check', $_SERVER['argv'] ?? [], true);
-$section = DeveloperToolsPayload::fromDirectory();
-$problems = $section->problems(dirname(__DIR__, 2) . '/Resources/Public/Images/DeveloperTools');
+$openings = in_array('--openings', $_SERVER['argv'] ?? [], true);
+$practice = in_array('--practice', $_SERVER['argv'] ?? [], true);
+$hosting = in_array('--hosting', $_SERVER['argv'] ?? [], true);
+$architecture = in_array('--architecture', $_SERVER['argv'] ?? [], true);
+$debugging = in_array('--debugging', $_SERVER['argv'] ?? [], true);
+$styleguide = in_array('--styleguide', $_SERVER['argv'] ?? [], true);
+$predictions = in_array('--predictions', $_SERVER['argv'] ?? [], true);
+$feature = (string)(getopt('', ['feature:', 'check'])['feature'] ?? '');
+if (count(array_filter([$feature !== '', $openings, $debugging, $practice, $hosting, $architecture, $predictions, $styleguide])) > 1) {
+    throw new InvalidArgumentException('Select one resource at a time.');
+}
+[$section, $slug, $name] = match (true) {
+    $feature !== '' => [DeveloperToolsPayload::feature($feature), DeveloperToolsPayload::featureSlug($feature), 'feature-' . $feature],
+    $architecture => [DeveloperToolsPayload::architecture(), DeveloperToolsPayload::ARCHITECTURE_SLUG, 'architecture'],
+    $openings => [DeveloperToolsPayload::openings(), '', 'openings'],
+    $styleguide => [DeveloperToolsPayload::styleguide(), DeveloperToolsPayload::STYLEGUIDE_SLUG, 'styleguide'],
+    $predictions => [DeveloperToolsPayload::predictions(), DeveloperToolsPayload::PREDICTIONS_SLUG, 'predictions'],
+    $debugging => [DeveloperToolsPayload::debugging(), DeveloperToolsPayload::DEBUGGING_SLUG, 'debugging'],
+    $practice => [DeveloperToolsPayload::practice(), '/resources', 'practice'],
+    $hosting => [DeveloperToolsPayload::hosting(), DeveloperToolsPayload::HOSTING_SLUG, 'hosting'],
+    default => [DeveloperToolsPayload::fromDirectory(), DeveloperToolsPayload::SECTION_SLUG, 'developer-tools'],
+};
+$problems = $openings ? [] : $section->problems(dirname(__DIR__, 2) . '/Resources/Public/Images/DeveloperTools', $slug);
 if ($problems !== []) {
     fwrite(STDERR, implode(PHP_EOL, $problems) . PHP_EOL);
     exit(1);
@@ -36,7 +59,7 @@ if ($problems !== []) {
 $directory = dirname(__DIR__, 2) . '/Resources/Private/Data/Translations/desiderio';
 $status = 0;
 foreach (DeveloperToolsPayload::LANGUAGES as $language) {
-    $target = $directory . '/' . $language . '.d/developer-tools.json';
+    $target = $directory . '/' . $language . '.d/' . $name . '.json';
     $conflicts = [];
     $strings = $section->memory($language, existingMemory($directory, $language, $target), $conflicts);
     if ($conflicts !== []) {
@@ -57,7 +80,7 @@ foreach (DeveloperToolsPayload::LANGUAGES as $language) {
         continue;
     }
     file_put_contents($target, $json);
-    printf("%s: %d entries\n", $language . '.d/developer-tools.json', count($strings));
+    printf("%s: %d entries\n", $language . '.d/' . $name . '.json', count($strings));
 }
 exit($status);
 

@@ -4,6 +4,142 @@ All notable changes to Webconsulting TYPO3 Lab are documented in this file.
 
 ## Unreleased
 
+### Extension updates — 2026-12-23
+
+- Update 16 extensions to bring the revised German and English labels into
+  the lab. Records List Examples and Records List Types move together to
+  2.1.4. Webcon Newsletter remains a pre-release at 0.1.0-alpha7.
+
+### Styled extensions — 2026-12-22
+
+- Each of the 17 extensions has an overview with links to its examples.
+  The index and navigation also open examples directly. Blog, News and
+  Solr now have dedicated pages for browsing articles and searching the site.
+
+### Skillflow 1.10.11 — 2026-12-20
+
+- On skill pages, checkboxes replace bullets and align with the first line
+  of each task. Wrapped text stays aligned on narrow screens.
+
+### Conference calendar — 2026-12-20
+
+- Desiderio 4.45.6 keeps the month grid visible on phones and lists each
+  conference with its dates and location. The Today button returns to the
+  current month in all four languages.
+
+### Address search — 2026-12-20
+
+- Desiderio 4.45.5 shows the industry and services as badges on address
+  results. Long labels wrap on phones. The address link stays on the name.
+
+### Maps and address search — 2026-12-20
+
+- The Lab serves OpenStreetMap tiles through its own cache and displays them
+  with locally bundled Leaflet. Maps load without an activation prompt.
+- Desiderio 4.45.3 adapts map cards to the available space and theme. Address
+  autocomplete includes cities and companies after reindexing.
+
+### Newsletter preview — 2026-12-20
+
+- Step 5 shows the selected theme immediately. It keeps the chosen width and
+  light or dark appearance. Editors can restore hidden images and review AI
+  suggestions for missing pictures and descriptions.
+- Public newsletter images load on the first preview. Protected downloads
+  continue to use their separate storage. Each demo footer shows the notice
+  in the language of the issue.
+
+### Desiderio 4.45.2 — 2026-12-20
+
+- “Show more” now expands Solr filters beyond the first ten options. The
+  sidebar shows the scrollbar and leaves space for keyboard focus outlines.
+
+### Skillflow 1.10.10 — 2026-12-20
+
+- The skill search now shows 20 December for `typo3-security` and
+  `typo3-upgrade-run`. The catalog follows typo3-skills `6df3224`.
+
+### Desiderio 4.45.1 and the live demos — 2026-12-20
+
+- The homepage tour now shows the address directory, calendar, jobs, glossary,
+  member login, protected files and newsletter. Its introduction links directly
+  to the demos. Both new cuts have captions and transcripts in four languages.
+- Desiderio shares record cards, filters and pagination across the extensions
+  and Solr. Editors can change text in lists and detail views.
+- The newsletter demo uses the first 0.1.0 alpha with delivery locked to a dry
+  run. See [the setup and cleanup commands](docs/newsletter-demo.md).
+- The lab includes backend modules for job applications and secure downloads.
+  Their local Composer repositories are excluded from the standalone starter.
+
+### Image Workbench 0.3.7 and Skillspector 1.2.7 — 2026-12-19
+
+- `webconsulting/image-workbench` 0.3.7 (was 0.3.6): **Save as copy** previews
+  and fills transparent backgrounds of PNG and WebP copies. Both packages now
+  ship their GPL-2.0 `LICENSE`, which they declared but never contained;
+  Image Workbench also lists the MIT notices of its bundled editor.
+- `webconsulting/skillspector` 1.2.7 (was 1.2.6): the licence file only.
+- `.ddev/mutagen/mutagen.yml` no longer carries ignore rules for the removed
+  `apps/` folder (run `ddev mutagen reset` once).
+
+### Innesto demo and Technical features — 2026-12-19
+
+- `/innesto-demo/` opens with a hero, a 56-second overview film and the
+  four-step guide "Add a new element in four steps" (tested with Magic UI's
+  Bento Grid); the six grafted elements follow under "Examples".
+- `/technical-features/` opens with the hero "How Desiderio is built" and a
+  53-second film, and explains Content Blocks and typed Fluid components.
+- Both pages and films in German, Chinese and Hungarian.
+- Innesto 2.3.7 (was 2.3.6): `innesto:add` names `cache:flush` before
+  `extension:setup`, and registering a graft keeps the comments of the site
+  set's `config.yaml`.
+
+### European Civilization Atlas on the Software hub — 2026-12-19
+
+- Desiderio 4.43.1 (was 4.42.3): `/software/civilization-atlas` presents the
+  European Civilization Atlas (Beta) with ten screenshots of the start page and
+  the Austrian atlas, the credits of every data source and a thank-you to
+  Andrej Karpathy for usaciv. The release also brings the Technical features
+  hero of the earlier commit. The Software hub lists five products; the
+  "Everything in this lab" card on the home page and on Lab and resources says
+  "5 products" and names the Atlas.
+- A 63-second overview film of the Atlas, narrated with Kokoro in the homepage
+  voice, with captions in English, German, Chinese and Hungarian
+  (`Build/Film/films/remake/civilization-atlas.mjs`). `narrate-kokoro.py` says
+  Graz as "Grahts".
+- `sitepackage:seed-redaktion` maps the new hub wording of Desiderio to the
+  lab's own and names the Atlas in the hub's description and stack card.
+- German, Chinese and Hungarian for the page, the hub, the overview card and
+  the film in `Translations/desiderio/<lang>.d/civilization-atlas.json`.
+
+### Repository cleanup — 2026-12-19
+
+- Removed what nothing uses any more: the `.tarballs/` README about the
+  v1.2.0 Fileadmin archive (the folder stays ignored for local exports), 14
+  unreferenced demo images in `public/fileadmin/user_upload` (Fileadmin moves
+  with `sync-coolify.sh`, so all of it is ignored now), the July demo skills in
+  `skills/` (Skillflow reads its skills from typo3-skills since 1.7), the
+  parked `.ai/mcp/mcp.json.disabled`, the completed Visual Editor 1.5/1.6 and
+  Typewright plans, and four one-off reports from October.
+- Removed `apps/news-native-studio`, the PULSE prototype of July 2026. Its
+  successor is Typewright (formerly webconsulting Redaktion), developed in its
+  own repository.
+
+### Lufox, formerly Netresearch — 2026-12-19
+
+- Netresearch DTT GmbH is now Lufox Digital GmbH (`github.com/lufox-digital`).
+  Docs, comments, command descriptions and the AI Chat's system prompt name
+  Lufox. Composer packages keep their `netresearch/*` names, PHP namespaces
+  and the `/ai/netresearch-talk/` slug stay. Seed data and Desiderio's
+  showcase keep the old English source on purpose:
+  `sitepackage:apply-lab-highlights` rewrites it to the Lufox credits with
+  their existing translations.
+- Skillflow 1.10.7 (was 1.10.6): the skill search names Lufox as publisher of
+  the 16 vendored skills, after typo3-skills re-synced them from Lufox.
+- Skillflow 1.10.9: the skill dates follow typo3-skills e01ccc0, which credits
+  every skill's author and the work it adapts. The TYPO3 Skills source is
+  synced and both skill indexes are rebuilt.
+- Skillflow 1.10.8: the seven writing skills are listed under the TYPO3
+  Association, whose Content and Marketing Guide holds the original prompts.
+
 ### Records List Types & Examples 2.1.1 — 2026-12-08
 
 - `webconsulting/records-list-types` ^2.1.1 and

@@ -66,6 +66,7 @@ final class SeedWorkosFrontendDemoCommand extends Command
                 self::OVERVIEW_SLUG,
                 [
                     'title' => 'WorkOS frontend plugins',
+                    'tx_desiderio_h1_sronly' => 1,
                     'nav_title' => 'WorkOS login and account pages',
                     'abstract' => 'Live demos of the WorkOS Auth frontend plugins: login and registration, account settings and team administration for signed-in visitors.',
                     'doktype' => 1,
@@ -82,6 +83,7 @@ final class SeedWorkosFrontendDemoCommand extends Command
                 self::LOGIN_SLUG,
                 [
                     'title' => 'Login and registration',
+                    'tx_desiderio_h1_sronly' => 1,
                     'nav_title' => 'Login & registration',
                     'doktype' => 1,
                     'hidden' => 0,
@@ -97,6 +99,7 @@ final class SeedWorkosFrontendDemoCommand extends Command
                 self::ACCOUNT_SLUG,
                 [
                     'title' => 'Account center',
+                    'tx_desiderio_h1_sronly' => 1,
                     'nav_title' => 'Account center',
                     'doktype' => 1,
                     'hidden' => 0,
@@ -112,6 +115,7 @@ final class SeedWorkosFrontendDemoCommand extends Command
                 self::TEAM_SLUG,
                 [
                     'title' => 'Team administration',
+                    'tx_desiderio_h1_sronly' => 1,
                     'nav_title' => 'Team administration',
                     'doktype' => 1,
                     'hidden' => 0,

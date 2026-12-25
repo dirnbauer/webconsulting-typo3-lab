@@ -19,7 +19,7 @@ use TYPO3\CMS\Core\Site\SiteFinder;
  * the root of a host (RFC 9309), so a robots.txt below a path is never seen,
  * and the root one named only the Desiderio sitemap (QA crawl 2026-12-05).
  * The root robots.txt (Desiderio's page type 201) now lists the sitemap of
- * every other site on the same host whose sets include TYPO3's XML sitemap
+ * every enabled language of each site on the host with TYPO3's XML sitemap
  * (typo3/seo-sitemap); the template sites do not include it, they are not
  * meant for search engines.
  *
@@ -48,7 +48,13 @@ final class HostSitemaps
         $candidates = [];
         foreach ($this->siteFinder->getAllSites() as $site) {
             $sets = array_map(static fn(SetDefinition $set): string => $set->name, $this->setRegistry->getSets(...$site->getSets()));
-            $candidates[] = ['base' => (string)$site->getBase(), 'sitemap' => in_array(self::SITEMAP_SET, $sets, true)];
+            if (!in_array(self::SITEMAP_SET, $sets, true)) {
+                continue;
+            }
+            // Each language index contains only its own translated pages.
+            foreach ($site->getLanguages() as $language) {
+                $candidates[] = ['base' => (string)$language->getBase(), 'sitemap' => true];
+            }
         }
 
         return self::lines((string)$current->getBase(), $candidates);

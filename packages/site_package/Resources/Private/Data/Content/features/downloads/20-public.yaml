@@ -1,0 +1,65 @@
+key: downloadspublic
+parent: downloads
+slug: /desiderio/extensions/downloads/public
+uid: 10995
+title: &name
+  en: 'Public downloads'
+  de: 'Öffentliche Downloads'
+  zh: '公开下载'
+  hu: 'Nyilvános letöltések'
+nav_title: *name
+description: &intro
+  en: 'Download guides, checklists and templates without logging in. The links never expire and you can share them.'
+  de: 'Laden Sie Anleitungen, Checklisten und Vorlagen ohne Anmeldung herunter. Die Links laufen nicht ab und lassen sich weitergeben.'
+  zh: '无需登录即可下载指南、清单和模板。链接不会过期，可以分享给他人。'
+  hu: 'Az útmutatók, ellenőrzőlisták és sablonok bejelentkezés nélkül letölthetők. A hivatkozások nem járnak le, és megoszthatók.'
+blocks:
+  - id: intro
+    type: hero
+    header: *name
+    text: *intro
+  - id: files
+    type: plugin
+    ctype: uploads
+    header:
+      en: 'Getting started'
+      de: 'Erste Schritte'
+      zh: '入门'
+      hu: 'Első lépések'
+    set: &options {filelink_size: 1, uploads_description: 1, uploads_type: 1}
+  - id: checklists
+    type: plugin
+    ctype: uploads
+    header:
+      en: 'Editorial checklists'
+      de: 'Checklisten für die Redaktion'
+      zh: '编辑检查清单'
+      hu: 'Szerkesztői ellenőrzőlisták'
+    set: *options
+  - id: templates
+    type: plugin
+    ctype: uploads
+    header:
+      en: 'Planning templates'
+      de: 'Vorlagen für die Planung'
+      zh: '规划模板'
+      hu: 'Tervezési sablonok'
+    set: *options
+  - id: memberfiles
+    type: highlight
+    header:
+      en: 'The other case'
+      de: 'Der andere Fall'
+      zh: '另一种情况'
+      hu: 'A másik eset'
+    html:
+      en: '<p>The files for members look the same, but their links work only for you.</p>'
+      de: '<p>Die Dateien für Mitglieder sehen gleich aus, ihre Links funktionieren aber nur für Sie.</p>'
+      zh: '<p>会员文件看起来一样，但链接只对您本人有效。</p>'
+      hu: '<p>A tagoknak szánt fájlok ugyanígy néznek ki, de a hivatkozásaik csak Önnél működnek.</p>'
+    link: '@page:downloadsmembers'
+    link_text:
+      en: 'Downloads for members'
+      de: 'Downloads für Mitglieder'
+      zh: '会员下载'
+      hu: 'Letöltések tagoknak'

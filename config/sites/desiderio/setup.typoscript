@@ -1,0 +1,69 @@
+# Desiderio → Styled extensions → Powermail → Demo forms → individual form.
+lib.fluidPage.dataProcessing.10.levels = 5
+
+@import 'EXT:site_package/Configuration/TypoScript/Nook/setup.typoscript'
+@import 'EXT:site_package/Configuration/TypoScript/Nook/storefront.typoscript'
+
+# Only direct extension pages get the homepage opening. Their search, list
+# and detail pages keep their own headers. The menu respects visitor access.
+lib.labExtensionHero = TEXT
+[traverse(page, "slug") matches "#^/desiderio/extensions/[^/]+$#"]
+lib.labExtensionHero.value = 1
+tt_content.desiderio_headerpage {
+  templateRootPaths.99 = EXT:site_package/Resources/Private/Desiderio/ExtensionHero/
+  dataProcessing.100 = menu
+  dataProcessing.100 {
+    special = directory
+    special.value.data = page:uid
+    levels = 1
+    titleField = nav_title // title
+    as = heroSubpages
+  }
+  dataProcessing.110 = Webconsulting\SitePackage\Walkthrough\WalkthroughProcessor
+}
+[END]
+
+# The extension index already receives two levels from Desiderio's menu processor.
+[traverse(page, "slug") == "/desiderio/extensions"]
+tt_content.menu_subpages.templateRootPaths.300 = EXT:site_package/Resources/Private/Desiderio/ExtensionIndex/
+[END]
+
+# The example starts with browsable results. The header's normal search keeps its own defaults.
+[traverse(page, "slug") == "/desiderio/extensions/solr/search"]
+plugin.tx_solr.search {
+  initializeWithEmptyQuery = 1
+  showResultsOfInitialEmptyQuery = 1
+  query.allowEmptyQuery = 1
+}
+[END]
+
+# Use Skillflow's own template, search behaviour and catalogue configuration.
+[traverse(page, "uid") == 1030]
+page.includeCSS.skillFinder = EXT:site_package/Resources/Public/Css/skill-finder.css
+page.includeJSFooter.skillFinder = EXT:site_package/Resources/Public/JavaScript/skill-finder.js
+page.includeJSFooter.skillFinder.defer = 1
+[END]
+
+# Form, validation and conditions scripts belong to the rendered form layout.
+page.includeJSFooter.powermailForm >
+plugin.tx_powermail.view.layoutRootPaths.2000000 = EXT:site_package/Resources/Private/Extensions/Powermail/Layouts/
+
+# Only the Desiderio newsroom. The other lab sites have their own storage.
+plugin.tx_seo.config.xmlSitemap.sitemaps.news {
+  provider = GeorgRinger\News\Seo\NewsXmlSitemapDataProvider
+  config {
+    pid = 991
+    recursive = 0
+    excludedTypes = 1,2
+    lastModifiedField = tstamp
+    sortField = datetime
+    url {
+      pageId = {$news.pages.detail}
+      fieldToParameterMap.uid = tx_news_pi1[news]
+      additionalGetParameters {
+        tx_news_pi1.controller = News
+        tx_news_pi1.action = detail
+      }
+    }
+  }
+}

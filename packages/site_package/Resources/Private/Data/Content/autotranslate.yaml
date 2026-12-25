@@ -1,0 +1,66 @@
+page:
+  title: The ferry that moved on paper
+  nav_title: Ferry story
+  seo_title: The ferry that moved on paper | Autotranslate
+  abstract: A river, two landings and a missing word. Follow a field note from the riverbank to a bilingual town bulletin in this Autotranslate example.
+  description: Read a short story about a river survey and see how TYPO3 Autotranslate handles headings, rich text and four image descriptions in English and German.
+
+elements:
+  opening:
+    CType: desiderio_headerpage
+    eyebrow: Autotranslate demo
+    header: The ferry that moved on paper
+    subheadline: Every Thursday, Mara collects a bottle of river water at the old ferry. One morning a letter arrives from a man who can see the landing from his kitchen. He has never seen her there.
+
+  gauge:
+    CType: desiderio_textmedia
+    header: A good view of the wrong place
+    shadcn_layout: media-right
+    image: river-gauge.jpg
+    alternative: A graduated staff stands in shallow water across from a solar panel and a grey instrument box on the gravel bank.
+    content: |-
+      <p>The letter comes folded around a drawing. A square for the kitchen window, two lines for the river, a short flight of steps. On the top step the writer has put a small cross in blue ink. “I have my breakfast here at seven,” he writes. “I would be glad to open the gate for you.”</p>
+      <p>At seven on Thursday, Mara is usually a bend downstream. She can hear the bakery van changing gear on the bridge. From where she stands she can see a striped gauge, a metal box and the back of a sign that says <em>Private fishing</em>. The nearest kitchen window is half a kilometre away.</p>
+      <p>She turns the drawing over. On the back is a clipping from the town bulletin. Someone has underlined the first four words of her own report. <strong>At the old ferry.</strong></p>
+
+  bank:
+    CType: desiderio_textmedia
+    header: Which side is left?
+    shadcn_layout: media-left
+    image: field-sampling.jpg
+    alternative: A woman in waders lowers a white bottle into the river. Her open notebook and a pen lie on the stony bank.
+    content: |-
+      <p>Her field book gives the spot a longer name. <em>Old ferry, left bank, below the gauge.</em> There is a little arrow beside it. On her first morning her predecessor had stood with his back to the hills and held out both arms. “Face downstream,” he said. “Now we can agree on left.”</p>
+      <p>She tries it again. The water slides past her boots towards the bridge. To her left, just beyond the open notebook on the stones, two iron rings stick out of a slab of concrete. She has hung her coat on one of them for years.</p>
+      <p>On the walk back she takes the long way round, over the bridge and up the opposite bank. The man is sweeping his steps. He points out two more rings, polished bright where the chain of his garden gate rubs against them.</p>
+
+  sample:
+    CType: desiderio_textmedia
+    header: The name on the bottle
+    shadcn_layout: media-right
+    image: lab-bench.jpg
+    alternative: A technician in blue gloves holds a pipette beside a wire rack of capped sample bottles on a laboratory bench.
+    content: |-
+      <p>At the laboratory the bottle goes into a wire rack. Its label reads <strong>F17</strong>. Those three characters appear on a shelf, in a spreadsheet and on a green folder. The plastic has split at both corners.</p>
+      <p>Inside the cover is a photograph of the ferry. A woman in a white apron is wheeling a bicycle down the steps beside the kitchen. Across the water, much further along than Mara would have guessed, a boy is waiting with a basket. Behind him she recognises the slab where she leaves her coat.</p>
+      <p>She had always pictured the crossing as a straight line across the page. It ran diagonally. The old ferry had two addresses, and for thirty years the laboratory had needed only one of them.</p>
+
+  bulletin:
+    CType: desiderio_textmedia
+    header: One more line in the bulletin
+    shadcn_layout: media-left
+    image: lib-editorial-notes-79c619d6.webp
+    alternative: A hand writes in an open notebook beside a silver laptop and a green cup of coffee.
+    content: |-
+      <p>I edit the town bulletin. I am also the person who cut the words after the comma. We print the English and German editions side by side. Above the fold, the German heading ran to a third line, so I shortened both versions until the columns matched.</p>
+      <p>On Friday Mara brings me the drawing and the photograph. We try half a dozen ways of describing the spot before she asks me where I would go if I wanted to find her. I put my finger on the striped post.</p>
+      <p>In the next issue we print <em>at the old ferry landing beside the gauge, on the left bank looking downstream</em>. The German takes an extra line. I borrow it from the weather forecast.</p>
+      <p>On Thursday a second letter arrives. There is no drawing this time. “I found you,” it says. “How do you take your coffee?”</p>
+
+  review:
+    CType: desiderio_callout
+    variant: note
+    header: How would you translate “landing”?
+    content: |-
+      <p>This story is fiction. In the offline demo, the <a href="https://extensions.typo3.org/extension/autotranslate">Autotranslate extension for TYPO3</a> looks up each passage in a local translation memory prepared for this story. In German, would a reader find a boat landing or the top of a staircase?</p>
+      <p>When reviewing the translation, follow the directions with a finger on the drawing you imagine. Check that <strong>F17</strong> still matches the bottle. Then read the four image descriptions without looking at the pictures. Can you tell where the notebook was left?</p>

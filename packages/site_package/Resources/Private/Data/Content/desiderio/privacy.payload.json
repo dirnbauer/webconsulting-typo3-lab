@@ -1,0 +1,127 @@
+{
+  "version": 1,
+  "site": "desiderio",
+  "root": 505,
+  "language": 0,
+  "languageCode": "en",
+  "records": [
+    {
+      "table": "pages",
+      "uid": 735,
+      "expect": {
+        "slug": "/privacy",
+        "pid": 505
+      },
+      "set": {
+        "description": "How TYPO3 Lab counts public page views with Matomo, what is excluded and how to object.",
+        "abstract": "How TYPO3 Lab counts public page views with Matomo, what is excluded and how to object."
+      }
+    },
+    {
+      "table": "tt_content",
+      "action": "create",
+      "key": "NEW_notice",
+      "pid": 735,
+      "match": {
+        "CType": "desiderio_privacynotice",
+        "pid": 735,
+        "sys_language_uid": 0
+      },
+      "set": {
+        "CType": "desiderio_privacynotice",
+        "sys_language_uid": 0,
+        "header": "Privacy at TYPO3 Lab",
+        "last_updated": "14 December 2026",
+        "intro": "<p>Controller for the lab and its page statistics is webconsulting business services gmbh, Johann Nepomuk Berger-Straße 7/2/14, 7210 Mattersburg, Austria. Contact us at <a href=\"mailto:office@webconsulting.at\">office@webconsulting.at</a>.</p>"
+      }
+    },
+    {
+      "table": "desiderio_title_content",
+      "action": "create",
+      "key": "NEW_section1",
+      "pid": 735,
+      "match": {
+        "tablenames": "tt_content",
+        "fieldname": "desiderio_privacynotice_sections",
+        "foreign_table_parent_uid": "@NEW_notice",
+        "pid": 735,
+        "sys_language_uid": 0,
+        "_position": 1
+      },
+      "set": {
+        "tablenames": "tt_content",
+        "fieldname": "desiderio_privacynotice_sections",
+        "foreign_table_parent_uid": "@NEW_notice",
+        "sys_language_uid": 0,
+        "title": "Serving the website",
+        "content": "<p>Our hosting infrastructure receives your IP address and the requested URL to deliver the site. Technical access logs for operation and security are separate from Matomo. Sign-in, forms and embedded services can process additional data when you use them.</p><p>Our server fetches and caches map images from OpenStreetMap. The embedded map uses no cookies and your browser connects only to this site. Following an OpenStreetMap link opens their website.</p><p>YouTube videos load only when you activate them. YouTube then receives your IP address and browser information. Your choice applies to that video and is not saved.</p><p>When you focus a field or click inside a protected form, your browser connects to <a href=\"https://friendlycaptcha.com/legal/privacy-end-users/\">Friendly Captcha</a> to prevent automated submissions. The service receives your IP address and technical information about your browser.</p>"
+      }
+    },
+    {
+      "table": "desiderio_title_content",
+      "action": "create",
+      "key": "NEW_section2",
+      "pid": 735,
+      "match": {
+        "tablenames": "tt_content",
+        "fieldname": "desiderio_privacynotice_sections",
+        "foreign_table_parent_uid": "@NEW_notice",
+        "pid": 735,
+        "sys_language_uid": 0,
+        "_position": 2
+      },
+      "set": {
+        "tablenames": "tt_content",
+        "fieldname": "desiderio_privacynotice_sections",
+        "foreign_table_parent_uid": "@NEW_notice",
+        "sys_language_uid": 0,
+        "title": "Page counts with Matomo",
+        "content": "<p>We count requests to see which examples are useful. Our web server sends only the published page path and fixed reporting fields to our self-hosted Matomo at statistics.webconsulting.at. It does not forward your IP address, browser details, referrer, form entries or a visitor ID. We do not set analytics cookies or run Matomo in your browser.</p>"
+      }
+    },
+    {
+      "table": "desiderio_title_content",
+      "action": "create",
+      "key": "NEW_section3",
+      "pid": 735,
+      "match": {
+        "tablenames": "tt_content",
+        "fieldname": "desiderio_privacynotice_sections",
+        "foreign_table_parent_uid": "@NEW_notice",
+        "pid": 735,
+        "sys_language_uid": 0,
+        "_position": 3
+      },
+      "set": {
+        "tablenames": "tt_content",
+        "fieldname": "desiderio_privacynotice_sections",
+        "foreign_table_parent_uid": "@NEW_notice",
+        "sys_language_uid": 0,
+        "title": "Retention and exclusions",
+        "content": "<p>Matomo deletes raw records older than 90 days. We keep aggregate reports for longer. Requests with query strings and requests carrying a Do Not Track or Global Privacy Control header set to 1 are excluded. You can enable these signals in a browser that supports them.</p>"
+      }
+    },
+    {
+      "table": "desiderio_title_content",
+      "action": "create",
+      "key": "NEW_section4",
+      "pid": 735,
+      "match": {
+        "tablenames": "tt_content",
+        "fieldname": "desiderio_privacynotice_sections",
+        "foreign_table_parent_uid": "@NEW_notice",
+        "pid": 735,
+        "sys_language_uid": 0,
+        "_position": 4
+      },
+      "set": {
+        "tablenames": "tt_content",
+        "fieldname": "desiderio_privacynotice_sections",
+        "foreign_table_parent_uid": "@NEW_notice",
+        "sys_language_uid": 0,
+        "title": "Legal basis and your rights",
+        "content": "<p>Where personal data is involved in operating the site and measuring usage, we rely on our legitimate interest in running and improving the lab under Article 6(1)(f) GDPR. You can object and request access, rectification, erasure or restriction at <a href=\"mailto:office@webconsulting.at\">office@webconsulting.at</a>. You can lodge a complaint with the Austrian Data Protection Authority (dsb.gv.at).</p>"
+      }
+    }
+  ]
+}

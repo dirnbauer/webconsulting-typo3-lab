@@ -1,0 +1,15 @@
+.lab-thread { max-width: 42rem; margin-inline: auto; }
+.lab-thread__post { position: relative; margin: 0; padding-inline-start: 1.4rem; }
+.lab-thread__post:not(:last-child) { padding-bottom: 2rem; }
+.lab-thread__post:not(:last-child)::after {
+    content: ""; position: absolute; inset: .7rem auto -.7rem .22rem;
+    border-inline-start: 1px solid var(--border, #b6cecc);
+}
+.lab-thread__post::before {
+    content: ""; position: absolute; inset: .45rem auto auto 0;
+    width: .5rem; height: .5rem; background: currentColor; border-radius: 50%;
+}
+.lab-thread__post figcaption { display: flex; flex-wrap: wrap; gap: .3rem 1rem; font-size: .9rem; }
+.lab-thread__post a { text-underline-offset: .2em; }
+.lab-thread__post time { color: var(--muted-foreground); }
+.lab-thread__post blockquote { margin: .75rem 0 0; line-height: 1.65; white-space: pre-wrap; overflow-wrap: anywhere; }

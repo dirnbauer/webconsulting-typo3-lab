@@ -13,7 +13,7 @@ DB="$1"; WEB="$2"; STAGE="$3"; REV="$4"; TS="$5"
 PATTERN="$6"; DEMO_USER="$7"; DEMO_PASSWORD="$8"; DB_ARCHIVE="$9"
 shift 9
 DB_MEMBER="$1"; FILES_ARCHIVE="$2"; INSTALLER="$3"; README="$4"; DIR_NAME="$5"
-PRIVATE_PATHS="${6:-}"; ROW_FILTERS="${7:-}"
+PRIVATE_PATHS="${6:-}"; ROW_FILTERS="${7:-}"; SOFT_CONDITION="${8:-deleted=0}"; VISIBLE_CONDITION="${9:-${SOFT_CONDITION} AND hidden=0}"
 
 DEST="/var/www/html/public/fileadmin/${DIR_NAME}"
 
@@ -45,9 +45,17 @@ for filter in $ROW_FILTERS; do
   SOFT=$(echo " $SOFT " | sed "s/ $table / /; s/^ //; s/ $//")
 done
 unset IFS
+# Of those, the tables with a hidden column ship visible rows only.
+WITH_HIDDEN=$(echo "SELECT DISTINCT table_name FROM information_schema.columns WHERE table_schema=DATABASE() AND column_name='hidden';" \
+  | docker exec -i "$DB" sh -c 'MYSQL_PWD="$MARIADB_PASSWORD" exec mariadb -u"$MARIADB_USER" -N -B "$MARIADB_DATABASE"' | tr '\n' ' ')
+VISIBLE=""
+for t in $SOFT; do
+  case " $WITH_HIDDEN " in *" $t "*) VISIBLE="$VISIBLE $t" ;; esac
+done
+for t in $VISIBLE; do SOFT=$(echo " $SOFT " | sed "s/ $t / /; s/^ //; s/ $//"); done
 
 IGNORE=""
-for t in $SENSITIVE $SOFT $FILTERED; do IGNORE="$IGNORE --ignore-table=${DBNAME}.${t}"; done
+for t in $SENSITIVE $SOFT $VISIBLE $FILTERED; do IGNORE="$IGNORE --ignore-table=${DBNAME}.${t}"; done
 
 DUMP=mariadb-dump
 docker exec "$DB" sh -c 'command -v mariadb-dump >/dev/null 2>&1' || DUMP=mysqldump
@@ -59,8 +67,12 @@ docker exec "$DB" sh -c 'command -v mariadb-dump >/dev/null 2>&1' || DUMP=mysqld
 docker exec "$DB" sh -c \
   "MYSQL_PWD=\"\$MARIADB_PASSWORD\" $DUMP -u\"\$MARIADB_USER\" --no-tablespaces --skip-comments \"\$MARIADB_DATABASE\" $IGNORE" \
   > "${STAGE}/${DB_MEMBER}"
-docker exec "$DB" sh -c \
-  "MYSQL_PWD=\"\$MARIADB_PASSWORD\" $DUMP -u\"\$MARIADB_USER\" --no-tablespaces --skip-comments --where='deleted=0' \"\$MARIADB_DATABASE\" $SOFT" \
+# An empty table list would make the dump export the whole database.
+[ -z "$SOFT" ] || docker exec "$DB" sh -c \
+  "MYSQL_PWD=\"\$MARIADB_PASSWORD\" $DUMP -u\"\$MARIADB_USER\" --no-tablespaces --skip-comments --single-transaction --skip-lock-tables --where='${SOFT_CONDITION}' \"\$MARIADB_DATABASE\" $SOFT" \
+  >> "${STAGE}/${DB_MEMBER}"
+[ -z "$VISIBLE" ] || docker exec "$DB" sh -c \
+  "MYSQL_PWD=\"\$MARIADB_PASSWORD\" $DUMP -u\"\$MARIADB_USER\" --no-tablespaces --skip-comments --single-transaction --skip-lock-tables --where='${VISIBLE_CONDITION}' \"\$MARIADB_DATABASE\" $VISIBLE" \
   >> "${STAGE}/${DB_MEMBER}"
 # Each row-filtered table with its own condition; a condition may read
 # another table, hence no table locks.
@@ -116,7 +128,8 @@ docker exec "$WEB" php /tmp/make-zip.php "/tmp/${FILES_ARCHIVE}" "$@" >/dev/null
 docker cp "${WEB}:/tmp/${FILES_ARCHIVE}" "${STAGE}/${FILES_ARCHIVE}"
 docker exec "$WEB" rm -f "/tmp/${FILES_ARCHIVE}" /tmp/make-zip.php
 
-for f in "$DB_ARCHIVE" "$FILES_ARCHIVE" "$INSTALLER" "$README"; do
+(cd "$STAGE" && sha256sum "$DB_ARCHIVE" "$FILES_ARCHIVE" > SHA256SUMS.txt)
+for f in "$DB_ARCHIVE" "$FILES_ARCHIVE" "$INSTALLER" "$README" SHA256SUMS.txt; do
     docker cp "${STAGE}/${f}" "${WEB}:${DEST}/${f}"
 done
 docker exec "$WEB" sh -c "chown -R www-data:www-data '${DEST}' && chmod 0644 ${DEST}/*"

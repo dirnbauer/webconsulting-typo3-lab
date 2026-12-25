@@ -1,0 +1,169 @@
+{
+  "version": 1,
+  "site": "mixed-db-only",
+  "language": 3,
+  "languageCode": "hu",
+  "_note": "Editorial corrections for existing lab records. Apply the English changes before reseeding Poppy and Typewright. Each record requires its previous values.",
+  "records": [
+    {
+      "table": "pages",
+      "uid": 1705,
+      "expect": {
+        "description": ""
+      },
+      "set": {
+        "description": "Powermail labor TYPO3 v14-en: próbáljon ki hat klasszikus és öt AI-alapú Jev-űrlapot élő feltételekkel, ellenőrzéssel és helyi naplózással."
+      }
+    },
+    {
+      "table": "pages",
+      "uid": 1706,
+      "expect": {
+        "description": ""
+      },
+      "set": {
+        "description": "Powermail 01 kapcsolatfelvételi űrlap TYPO3 v14-en: Desiderio-megjelenés, akadálymentes validáció, adatvédelmi jelölő és helyi tesztnapló."
+      }
+    },
+    {
+      "table": "pages",
+      "uid": 1708,
+      "expect": {
+        "description": ""
+      },
+      "set": {
+        "description": "Powermail 02 hírlevél-feliratkozás TYPO3 v14-en: kompakt Desiderio-űrlap e-mail-ellenőrzéssel, külső kézbesítés nélküli helyi teszteléssel."
+      }
+    },
+    {
+      "table": "pages",
+      "uid": 1710,
+      "expect": {
+        "description": ""
+      },
+      "set": {
+        "description": "Powermail 03 visszahívási kérés TYPO3 v14-en: idősáv-választással, akadálymentes hibajelzésekkel és Desiderio-stílussal az élő laborban."
+      }
+    },
+    {
+      "table": "pages",
+      "uid": 1712,
+      "expect": {
+        "description": ""
+      },
+      "set": {
+        "description": "Powermail 04 időpontkérő űrlap TYPO3 v14-en: dátum- és időpontmezők akadálymentes validációval és Desiderio-sablonokkal."
+      }
+    },
+    {
+      "table": "pages",
+      "uid": 1714,
+      "expect": {
+        "description": ""
+      },
+      "set": {
+        "description": "Powermail 05 támogatási kérés TYPO3 v14-en: kategóriaválasztással, prioritással és akadálymentes Desiderio-űrlapsablonokkal."
+      }
+    },
+    {
+      "table": "pages",
+      "uid": 1716,
+      "expect": {
+        "description": ""
+      },
+      "set": {
+        "description": "Powermail 06 többlépcsős projektmegkeresés TYPO3 v14-en: projektterjedelem, ütemezés és költségkeret bekérése Desiderio-komponensekkel."
+      }
+    },
+    {
+      "table": "pages",
+      "uid": 10819,
+      "expect": {
+        "description": ""
+      },
+      "set": {
+        "description": "Powermail 07 intelligens kapcsolat-továbbítás Jevvel: az üzenet tartalma alapján öt osztály egyikéhez irányít, bizonytalanságnál tartalékra."
+      }
+    },
+    {
+      "table": "pages",
+      "uid": 10820,
+      "expect": {
+        "description": ""
+      },
+      "set": {
+        "description": "Powermail 08 támogatási előszűrés Jevvel TYPO3 v14-en: hiba és súlyosság alapján dinamikusan jeleníti meg a reprodukálási és eszkalációs mezőket."
+      }
+    },
+    {
+      "table": "pages",
+      "uid": 10821,
+      "expect": {
+        "description": ""
+      },
+      "set": {
+        "description": "Powermail 09 spam- és minőségszűrő Jevvel: elküldés előtt értékeli az üzenet tartalmát, kiszűri a zajt, de nem blokkolja a valódi kérdéseket."
+      }
+    },
+    {
+      "table": "pages",
+      "uid": 10822,
+      "expect": {
+        "description": ""
+      },
+      "set": {
+        "description": "Powermail 10 elágazó projektmegkeresés Jevvel: közbeszerzési és titoktartási (NDA) kérdéseket csak akkor mutat, ha a leírás indokolja."
+      }
+    },
+    {
+      "table": "pages",
+      "uid": 10823,
+      "expect": {
+        "description": ""
+      },
+      "set": {
+        "description": "Powermail 11 álláspályázat irányítása Jevvel: felismeri a szerepkört, tapasztalatot és távmunka-igényt; alacsony bizonyosságnál ember dönt."
+      }
+    },
+    {
+      "table": "pages",
+      "uid": 1699,
+      "expect": {
+        "description": "Egy kategória összes példaként szolgáló Desiderio-sikertörténete."
+      },
+      "set": {
+        "description": "Böngésszen a Desiderio példaként szolgáló sikertörténetei között kategória szerint: ügynökségi projektek, többwebhelyes és akadálymentes oldalak."
+      }
+    },
+    {
+      "table": "pages",
+      "uid": 1700,
+      "expect": {
+        "description": "Egy címke összes példaként szolgáló Desiderio-sikertörténete."
+      },
+      "set": {
+        "description": "Böngésszen a Desiderio példaként szolgáló sikertörténetei között címke szerint: témák, Fluid-komponensek, munkaterületek és TYPO3 v14-demók."
+      }
+    },
+    {
+      "table": "pages",
+      "uid": 1666,
+      "expect": {
+        "description": "Vizuális regressziós teszt a Desiderio formázott szövegéhez. 100 rögzített blokk kombinálja minden sorrendben a p, h2–h6, ul, ol és blockquote elemeket, rövid, hosszú, linkelt, félkövér és dőlt szöveggel."
+      },
+      "set": {
+        "description": "Vizuális regressziós teszt a Desiderio formázott szövegéhez: 100 rögzített blokk kombinálja a p, h2–h6, lista, idézet, link és kiemelés elemeket."
+      }
+    },
+    {
+      "table": "pages",
+      "uid": 2133,
+      "expect": {
+        "description": "Ennek a TYPO3 v14-labornak a backend AI-chatje a Lufox nr-mcp-agentje: kérdezzen saját szavaival, hagyjon jóvá minden módosítást, és lássa a használatot és a költséget az nr-llm-ben."
+      },
+      "set": {
+        "description": "A TYPO3 v14-labor backend AI-chatje a Lufox nr-mcp-agent bővítménye. Kérdezzen saját szavaival, hagyjon jóvá minden módosítást, kövesse a költséget."
+      }
+    }
+  ]
+}

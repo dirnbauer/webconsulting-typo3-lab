@@ -1,29 +1,29 @@
-# Developer tools: section overview (/developer-tools).
+# Developer tools: section overview (/dev-tools).
 # Source of truth for the page and its translations. Applied by
 # sitepackage:seed-developer-tools; the German, Chinese and Hungarian texts
 # go into Translations/desiderio/<lang>.d/developer-tools.json through
 # Build/Scripts/build-developer-tools-memory.php. Facts read on 2026-12-05.
 key: overview
-slug: /developer-tools
+slug: /dev-tools
 parent: root
 title:
   en: Developer tools
-  de: Entwicklerwerkzeuge
+  de: Developer Tools
   zh: 开发者工具
   hu: Fejlesztői eszközök
 nav_title:
-  en: Developer tools
-  de: Entwicklerwerkzeuge
+  en: Dev tools
+  de: Dev-Tools
   zh: 开发者工具
   hu: Fejlesztői eszközök
 description:
-  en: An IDE with a TYPO3 plugin, a desk for coding agents and local models for TYPO3 work, with install steps for macOS, Windows and Linux.
-  de: Eine IDE mit TYPO3-Plugin, ein Arbeitsplatz für Coding-Agenten und lokale Modelle für die TYPO3-Arbeit, mit Installationsschritten für macOS, Windows und Linux.
-  zh: 带 TYPO3 插件的 IDE、编程智能体工作台以及用于 TYPO3 工作的本地模型，附 macOS、Windows 和 Linux 的安装步骤。
-  hu: IDE TYPO3-bővítménnyel, munkafelület kódoló ágensekhez és helyi modellek a TYPO3-munkához, telepítési lépésekkel macOS-re, Windowsra és Linuxra.
+  en: From a TYPO3 editor to a reviewed pull request. Explore OpenIDEA, T3 Code, software factories with Devin and local models.
+  de: Vom TYPO3-Editor bis zum geprüften Pull Request. Lernen Sie OpenIDEA, T3 Code, Software Factories mit Devin und lokale Modelle kennen.
+  zh: 从 TYPO3 编辑器到通过审查的拉取请求，了解 OpenIDEA、T3 Code、使用 Devin 的软件工厂和本地模型。
+  hu: A TYPO3 szerkesztőtől az ellenőrzött pull requestig. Ismerje meg az OpenIDEA, a T3 Code, a Devinnel működő szoftvergyárak és a helyi modellek szerepét.
 abstract:
   en: The tools we use around this TYPO3 lab, what they are and how they connect to a TYPO3 project.
-  de: Die Werkzeuge, die wir rund um dieses TYPO3-Labor verwenden, was sie sind und wie sie sich mit einem TYPO3-Projekt verbinden.
+  de: Die Tools rund um dieses TYPO3 Lab – was sie können und wie sie mit einem TYPO3-Projekt zusammenspielen.
   zh: 我们在这个 TYPO3 实验室周围使用的工具：它们是什么，以及如何与 TYPO3 项目连接。
   hu: 'Az eszközök, amelyeket e TYPO3-labor körül használunk: mik ezek, és hogyan kapcsolódnak egy TYPO3-projekthez.'
 blocks:
@@ -36,25 +36,25 @@ blocks:
       hu: TYPO3-fejlesztőknek
     header:
       en: Developer tools
-      de: Entwicklerwerkzeuge
+      de: Developer Tools
       zh: 开发者工具
       hu: Fejlesztői eszközök
     text:
-      en: The editor, the desk for coding agents and the local models we use around this TYPO3 lab. Each page says what a tool is, how to install it and how it connects to a TYPO3 project.
-      de: Der Editor, der Arbeitsplatz für Coding-Agenten und die lokalen Modelle, die wir rund um dieses TYPO3-Labor verwenden. Jede Seite erklärt, was ein Werkzeug ist, wie Sie es installieren und wie es sich mit einem TYPO3-Projekt verbindet.
-      zh: 我们在这个 TYPO3 实验室周围使用的编辑器、编程智能体工作台和本地模型。每一页都说明工具是什么、如何安装，以及如何与 TYPO3 项目连接。
-      hu: A szerkesztő, a kódoló ágensek munkafelülete és a helyi modellek, amelyeket e TYPO3-labor körül használunk. Minden oldal leírja, mi az eszköz, hogyan telepítheti, és hogyan kapcsolódik egy TYPO3-projekthez.
+      en: From a TYPO3 editor to a reviewed pull request. Explore OpenIDEA, T3 Code, software factories with Devin and local models.
+      de: Vom TYPO3-Editor bis zum geprüften Pull Request. Lernen Sie OpenIDEA, T3 Code, Software Factories mit Devin und lokale Modelle kennen.
+      zh: 从 TYPO3 编辑器到通过审查的拉取请求，了解 OpenIDEA、T3 Code、使用 Devin 的软件工厂和本地模型。
+      hu: A TYPO3 szerkesztőtől az ellenőrzött pull requestig. Ismerje meg az OpenIDEA, a T3 Code, a Devinnel működő szoftvergyárak és a helyi modellek szerepét.
   - id: tools-intro
     type: section
     anchor: tools
     header:
       en: The tools
-      de: Die Werkzeuge
+      de: Die Tools
       zh: 工具
       hu: Az eszközök
   - id: tools
     type: cards
-    columns: '3'
+    columns: '2'
     items:
       - icon: code
         link: '@page:openidea'
@@ -65,7 +65,7 @@ blocks:
           hu: OpenIDEA a t3-ideával
         text:
           en: <p>An open-source desktop IDE with a Rust core, and Patrick Gaumond’s plugin that adds TypoScript, Fluid, XLIFF labels and TCA support to it.</p>
-          de: <p>Eine quelloffene Desktop-IDE mit Rust-Kern und das Plugin von Patrick Gaumond, das ihr TypoScript, Fluid, XLIFF-Labels und TCA beibringt.</p>
+          de: <p>Eine Open-Source-Desktop-IDE mit Rust-Kern und Patrick Gaumonds Plugin für TypoScript, Fluid, XLIFF-Labels und TCA.</p>
           zh: <p>一款以 Rust 为核心的开源桌面 IDE，以及 Patrick Gaumond 为其编写的插件，为它加入 TypoScript、Fluid、XLIFF 标签和 TCA 支持。</p>
           hu: <p>Nyílt forráskódú asztali IDE Rust maggal, és Patrick Gaumond bővítménye, amely TypoScript-, Fluid-, XLIFF-címke- és TCA-támogatást ad hozzá.</p>
       - icon: bot
@@ -76,6 +76,18 @@ blocks:
           de: <p>Eine Oberfläche für die Coding-Agenten auf Ihrem Rechner, mit einem Worktree pro Aufgabe, einem Diff zur Prüfung und Freigaben vom Handy.</p>
           zh: <p>为您电脑上已安装的编程智能体提供统一界面：每个任务一个 worktree，可审阅的 diff，并可在手机上批准操作。</p>
           hu: '<p>Egyetlen felület a számítógépén telepített kódoló ágensekhez: feladatonként saját worktree, ellenőrizhető diff és jóváhagyás a telefonról.</p>'
+      - icon: code
+        link: '@page:factories'
+        title:
+          en: Software factories for TYPO3
+          de: Software Factories für TYPO3
+          zh: TYPO3 软件工厂
+          hu: Szoftvergyárak TYPO3-hoz
+        text:
+          en: <p>Follow a change to a Fluid template from a ticket to a browser test. See where Devin fits in and who approves the result.</p>
+          de: <p>Verfolgen Sie eine Änderung am Fluid-Template vom Ticket bis zum Browsertest. Wo kommt Devin ins Spiel und wer gibt das Ergebnis frei?</p>
+          zh: <p>从工单到浏览器测试，跟踪一次 Fluid 模板变更。看看 Devin 适合哪些步骤，以及谁来批准结果。</p>
+          hu: <p>Kövessen egy Fluid-sablonmódosítást a feladattól a böngészőtesztig. Hol kap szerepet a Devin, és ki hagyja jóvá az eredményt?</p>
       - icon: server
         link: '@page:localmodels'
         title:
@@ -84,23 +96,23 @@ blocks:
           zh: 本地模型
           hu: Helyi modellek
         text:
-          en: '<p>Open-weight models on your own machine: Inkling Small and Qwen 4 35B, the runtimes for macOS, Windows and Linux, and the hardware they need.</p>'
-          de: '<p>Modelle mit offenen Gewichten auf Ihrem eigenen Rechner: Inkling Small und Qwen 4 35B, die Laufzeitumgebungen für macOS, Windows und Linux und die nötige Hardware.</p>'
-          zh: <p>在自己的机器上运行开放权重模型：Inkling Small 和 Qwen 4 35B、适用于 macOS、Windows 和 Linux 的运行环境，以及所需的硬件。</p>
-          hu: '<p>Nyílt súlyú modellek a saját gépén: Inkling Small és Qwen 4 35B, a futtatókörnyezetek macOS-re, Windowsra és Linuxra, valamint a szükséges hardver.</p>'
+          en: "<p>Compare Mistral 5 Flash and Nano with Qwen 4 35B, Inkling Small and DeepSeek V4.1 Flash 1214. Check benchmark scores, API costs and hardware requirements.</p>"
+          de: "<p>Vergleichen Sie Mistral 5 Flash und Nano mit Qwen 4 35B, Inkling Small und DeepSeek V4.1 Flash 1214. Prüfen Sie Benchmarks, API-Kosten und Hardwarebedarf.</p>"
+          zh: "<p>将 Mistral 5 Flash 和 Nano 与 Qwen 4 35B、Inkling Small 和 DeepSeek V4.1 Flash 1214 进行比较，查看基准测试成绩、API 成本和硬件要求。</p>"
+          hu: "<p>Hasonlítsa össze a Mistral 5 Flash és Nano eredményeit a Qwen 4 35B, az Inkling Small és a DeepSeek V4.1 Flash 1214 modellével. Ellenőrizze az API-költségeket és a gépigényt.</p>"
   - id: lab-intro
     type: section
     anchor: in-this-lab
     header:
       en: What in this lab matters to a developer
-      de: Was in diesem Labor für Entwickler wichtig ist
+      de: Was in diesem Lab für Entwickler wichtig ist
       zh: 本实验室中与开发者相关的部分
       hu: Mi fontos ebben a laborban egy fejlesztőnek
     text:
-      en: Extensions and packages installed in this lab, with the versions of 5 December 2026, that you meet when you work on it with the tools of this section.
-      de: Extensions und Pakete dieses Labors, mit den Versionen vom 5. Dezember 2026, denen Sie begegnen, wenn Sie mit den Werkzeugen dieses Bereichs daran arbeiten.
-      zh: 本实验室中安装的扩展和软件包（版本截至 2026 年 12 月 5 日），使用本栏目工具开发时会接触到它们。
-      hu: A laborban telepített bővítmények és csomagok a 2026. december 5-i verziókkal, amelyekkel e szakasz eszközeivel dolgozva találkozik.
+      en: Extensions and packages installed in this lab as of 5 December 2026. These are the pieces you touch with the tools below.
+      de: Extensions und Pakete dieses Labs (Stand 5. Dezember 2026). Mit diesen Bausteinen arbeiten die Tools in diesem Bereich.
+      zh: 本实验室截至 2026 年 12 月 5 日安装的扩展和软件包。使用本栏目工具开发时会直接接触它们。
+      hu: A laborban 2026. december 5-én telepített bővítmények és csomagok. Ezekkel dolgozik együtt az alábbi eszközökkel.
   - id: lab-table
     type: table
     columns:
@@ -113,13 +125,13 @@ blocks:
         zh: 在这里的作用
         hu: Mit csinál itt
       - en: Where the tools meet it
-        de: Wo die Werkzeuge darauf treffen
+        de: Wo die Tools ansetzen
         zh: 与工具的关联
         hu: Hol találkoznak vele az eszközök
     rows:
       - - typo3/cms-core 14.3.12
         - en: The TYPO3 core the lab runs on, in DDEV.
-          de: Der TYPO3-Core, auf dem das Labor in DDEV läuft.
+          de: Der TYPO3-Core, auf dem das Lab in DDEV läuft.
           zh: 实验室在 DDEV 中运行所用的 TYPO3 核心。
           hu: A TYPO3-mag, amelyen a labor DDEV-ben fut.
         - en: t3-idea checks code against the TYPO3 version each extension declares.
@@ -128,7 +140,7 @@ blocks:
           hu: A t3-idea a kódot az egyes bővítmények által megadott TYPO3-verzióhoz méri.
       - - webconsulting/desiderio 4.39.0
         - en: 244 content elements built with Content Blocks, Fluid 5 components and themes.
-          de: 244 Inhaltselemente aus Content Blocks, Fluid-5-Komponenten und Themes.
+          de: 244 Content-Elemente aus Content Blocks, Fluid-5-Komponenten und Themes.
           zh: 用 Content Blocks 构建的 244 个内容元素、Fluid 5 组件和主题。
           hu: 244 Content Blocks-alapú tartalmi elem, Fluid 5 komponensek és témák.
         - en: Fluid templates, partials and XLIFF labels that t3-idea indexes.
@@ -137,7 +149,7 @@ blocks:
           hu: Fluid-sablonok, partialok és XLIFF-címkék, amelyeket a t3-idea indexel.
       - - netresearch/nr-llm 0.55.2
         - en: Named LLM configurations for every AI extension of the lab.
-          de: Benannte LLM-Konfigurationen für alle KI-Extensions des Labors.
+          de: Benannte LLM-Konfigurationen für alle KI-Extensions des Labs.
           zh: 为实验室中所有 AI 扩展提供命名的 LLM 配置。
           hu: Elnevezett LLM-konfigurációk a labor minden AI-bővítményéhez.
         - en: Its Ollama adapter and its adapter for OpenAI-compatible endpoints can use a local model.
@@ -164,7 +176,7 @@ blocks:
           hu: A T3 Code kódoló ágense az OpenIDEA saját MCP-szervere mellett ezt is használhatja.
       - - webconsulting/site-package 14.3.6
         - en: The lab’s seeders, content payloads and translation memories.
-          de: Die Seeder, Content-Payloads und Übersetzungsspeicher des Labors.
+          de: Die Seeder, Content-Payloads und Übersetzungsspeicher des Labs.
           zh: 实验室的 seeder、内容 payload 和翻译记忆库。
           hu: A labor seederei, tartalmi payloadjai és fordítási memóriái.
         - en: These pages come from it; agents change content there, not in the backend.
@@ -175,10 +187,10 @@ blocks:
     type: callout
     variant: note
     html:
-      en: <p><strong>How these pages are written.</strong> Every fact comes from the project’s own website, repository, model card or release notes, read on 5 December 2026 and listed under Sources on each page. Numbers that change, such as versions, sizes and stars, carry their date. What we checked on our own machines is marked as such.</p>
-      de: <p><strong>Wie diese Seiten entstehen.</strong> Jede Angabe stammt von der Website, dem Repository, der Model Card oder den Release Notes des Projekts selbst, gelesen am 5. Dezember 2026 und auf jeder Seite unter Quellen aufgeführt. Werte, die sich ändern, etwa Versionen, Größen und Sterne, tragen ihr Datum. Was wir auf unseren eigenen Rechnern geprüft haben, ist als solches gekennzeichnet.</p>
-      zh: <p><strong>这些页面的写法。</strong>所有事实均来自项目自己的网站、代码仓库、模型卡或发布说明，于 2026 年 12 月 5 日查阅，并列在每页的“来源”中。会变化的数字（如版本、大小和星标数）都注明日期。我们在自己机器上核实过的内容会单独标注。</p>
-      hu: <p><strong>Hogyan készülnek ezek az oldalak.</strong> Minden adat a projekt saját weboldaláról, tárolójából, modellkártyájából vagy kiadási jegyzeteiből származik, 2026. december 5-én olvasva, és minden oldalon a Források alatt szerepel. A változó számok, például verziók, méretek és csillagok, dátumot kapnak. Amit saját gépeinken ellenőriztünk, azt külön jelöljük.</p>
+      en: <p><strong>How we check the figures.</strong> Each guide links to the project documentation and dates its sources. The model charts use Artificial Analysis results. We label measurements from our own machines separately.</p>
+      de: <p><strong>Woher die Zahlen stammen.</strong> Jede Anleitung verlinkt die Projektdokumentation und nennt das Abrufdatum. Die Modelldiagramme zeigen Ergebnisse von Artificial Analysis. Eigene Messungen kennzeichnen wir gesondert.</p>
+      zh: <p><strong>数据来源。</strong>每篇指南都附有项目文档链接和查阅日期。模型图表使用 Artificial Analysis 的结果。本实验室的实测数据会单独标注。</p>
+      hu: <p><strong>Az adatok forrása.</strong> Minden útmutatóban szerepel a projektdokumentáció hivatkozása és a források megtekintésének dátuma. A modellek ábrái az Artificial Analysis eredményeit mutatják. A saját méréseinket külön jelöljük.</p>
   - id: sources
     type: sources
     items:
@@ -192,7 +204,7 @@ blocks:
         url: https://github.com/lufox-digital/t3x-nr-llm
       - title:
           en: Installed versions in this lab’s composer.lock
-          de: Installierte Versionen in der composer.lock dieses Labors
+          de: Installierte Versionen in der composer.lock dieses Labs
           zh: 本实验室的 composer.lock 中记录的已安装版本
           hu: A labor composer.lock fájljában rögzített telepített verziók
         url: ''

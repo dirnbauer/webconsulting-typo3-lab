@@ -4,37 +4,65 @@ baseVariants:
     base: 'https://typo3-lab.webconsulting.at/'
     condition: 'applicationContext == "Production"'
   -
-    base: '%env(TYPO3_STAGING_BASE_URL)%/'
+    base: 'https://staging.typo3-lab.webconsulting.at/'
     condition: 'applicationContext == "Production/Staging"'
 dependencies:
   - webconsulting/solr-defaults
   - webconsulting/desiderio-powermail
-  - in2code/powermail-cond
+  - webconsulting/desiderio-conditions
   - webconsulting/webcon-jev
   # Powermail Studio (Content → Powermail Studio): defaults for Powermail plugins and the form preview.
   - webconsulting/powermail-studio
   - webconsulting/desiderio-content-elements
   - webconsulting/desiderio-blog
+  - webconsulting/desiderio-glossary
+  - webconsulting/desiderio-members
+  - webconsulting/site-package-members
+  - webconsulting/site-package-scorm
+  # Newsletter demo in dry run: webcon_newsletter with its Powermail and femanager sets, the presets
+  # of the wizard. After the members sets: the checkbox sits in their registration and profile form.
+  - webconsulting/site-package-newsletter
+  - webconsulting/desiderio-events
+  - webconsulting/desiderio-addresses
+  - webconsulting/desiderio-jobs
   - webconsulting/desiderio-preset-corporate
   - webconsulting/innesto
   - webconsulting/site-package-workos
   - webconsulting/agent-nexus
+  # Topic "addresses": addresses, events, glossary terms and jobs in the search.
+  # Like skillflow-solr below, after solr-defaults.
+  - webconsulting/desiderio-solr-records
+  - webconsulting/webcon-open-data
+  - webconsulting/site-package-page-password
+  - wapplersystems/commerce
   # Skills index and the skills search on /ai/agentic-skills/find (1030,
   # site settings skillflow.*). Listed after solr-defaults on purpose: its
   # page-scoped search settings must load after EXT:solr's default TypoScript.
   - webconsulting/skillflow-solr
-  # Netresearch: the on-device browser AI plugins (page Q&A, form assistant).
+  - webconsulting/public-sites
+  - webconsulting/site-package-job-search
+  - webconsulting/site-package-event-search
+  - webconsulting/research
+  # Lufox: the on-device browser AI plugins (page Q&A, form assistant).
   # They show nothing until an editor adds one of their elements; the script
   # only starts on a page that has one.
   - netresearch/browser-ai
-  # Statistics load last, after the theme (Tests/Unit/LabStatisticsTest.php).
+  # Opt in to server-side counting of published page paths. No browser tracker.
   - webconsulting/lab-statistics
+pagepassword_default_login_page: 't3://page?uid=12291'
 errorHandling:
   -
     errorCode: 404
     errorHandler: Page
     errorContentSource: 't3://page?uid=737'
-friendlycaptcha_js_path: 'EXT:friendlycaptcha_official/Resources/Public/JavaScript/lib/sdk@1.1.1-site.compat.min.js'
+  -
+    errorCode: 403
+    errorHandler: PHP
+    errorPhpClassFQCN: Webconsulting\SitePackage\Error\AccessDeniedErrorHandler
+    errorContentSource: 't3://page?uid=11150'
+    loginRedirectTarget: 't3://page?uid=10903'
+    loginRedirectParameter: return_url
+friendlycaptcha_js_path: '/_assets/vite/friendlycaptcha/1.1.1/site.compat.min.js'
 friendlycaptcha_secret_key: '%env(FRIENDLYCAPTCHA_API_KEY)%'
 friendlycaptcha_site_key: '%env(FRIENDLYCAPTCHA_SITE_KEY)%'
 friendlycaptcha_skip_dev_validation: true
@@ -43,6 +71,7 @@ friendlycaptcha_verify_url: 'https://global.frcapi.com/api/v2/captcha/siteverify
 languages:
   -
     languageId: 0
+    deeplSourceLang: EN
     desiderioSeoDefaultDescription: 'Desiderio lab site for TYPO3 page templates and content elements.'
     title: English
     navigationTitle: English
@@ -54,6 +83,7 @@ languages:
     solr_core_read: core_en
   -
     languageId: 1
+    deeplTargetLang: DE
     desiderioSeoDefaultDescription: 'Desiderio-Laborsite für TYPO3-Seitenvorlagen und Inhaltselemente.'
     title: German
     navigationTitle: Deutsch
@@ -90,6 +120,14 @@ languages:
     solr_core_read: core_hu
 rootPageId: 505
 routeEnhancers:
+  PublicWebsites:
+    type: PublicSiteProfile
+    routePath: '/profile/{publicSite}'
+    aspects:
+      publicSite:
+        type: PersistedAliasMapper
+        tableName: tx_sitepackage_publicsite
+        routeFieldName: slug
   # Skill detail pages: /ai/agentic-skills/find/skill/<skill name>/ (1066).
   SkillDetail:
     type: Extbase
@@ -107,11 +145,208 @@ routeEnhancers:
         tableName: tx_nrllm_skill
         routeFieldName: name
   # EXT:blog's post list pager (imported below) claims /page-{page} on every
-  # page, so /news/page-2/ resolved to the blog pager and the news list stayed
-  # on page 1. The blog post list lives on the success stories page only.
+  # page, so /resources/news/page-2/ resolved to the blog pager and the news list stayed
+  # on page 1. Only the two pages with a blog post list use this pager.
   BlogPosts:
     limitToPages:
       - 987
+      - 'page["slug"] == "/desiderio/extensions/blog/posts"'
+  # Topic "jobs" (EXT:jobapplications, /desiderio/extensions/jobs): short addresses for the
+  # list's pages, a job and its form. The pages are named by their slug because
+  # their uids differ between installations.
+  JobList:
+    type: Extbase
+    namespace: tx_jobapplications_frontend
+    limitToPages:
+      - 'page["slug"] == "/desiderio/extensions/jobs/list"'
+    routes:
+      # Not "/page-{page}": the News pager of shared/route-enhancers.yaml
+      # claims that on every page.
+      - routePath: '/positions-{page}'
+        _controller: 'Posting::list'
+        _arguments:
+          page: page
+        requirements:
+          page: '\d+'
+    defaultController: 'Posting::list'
+    aspects:
+      page:
+        type: StaticRangeMapper
+        start: '1'
+        end: '50'
+  JobDetail:
+    type: Extbase
+    namespace: tx_jobapplications_detailview
+    limitToPages:
+      - 'page["slug"] == "/desiderio/extensions/jobs/detail"'
+    routes:
+      - routePath: '/{job}'
+        _controller: 'Posting::show'
+        _arguments:
+          job: posting
+    defaultController: 'Posting::show'
+    aspects:
+      job:
+        type: PersistedAliasMapper
+        tableName: tx_jobapplications_domain_model_posting
+        routeFieldName: slug
+  JobApplication:
+    type: Extbase
+    namespace: tx_jobapplications_applicationform
+    limitToPages:
+      - 'page["slug"] == "/desiderio/extensions/jobs/apply"'
+    routes:
+      - routePath: '/{job}'
+        _controller: 'Application::new'
+        _arguments:
+          job: posting
+    defaultController: 'Application::new'
+    aspects:
+      job:
+        type: PersistedAliasMapper
+        tableName: tx_jobapplications_domain_model_posting
+        routeFieldName: slug
+  # Topic "addresses" (EXT:tt_address, /desiderio/extensions/addresses/directory): the A to Z
+  # list's pages and one address. Named by slug, because uids differ between
+  # installations.
+  AddressDirectory:
+    type: Extbase
+    namespace: tx_ttaddress_listview
+    limitToPages:
+      - 'page["slug"] == "/desiderio/extensions/addresses/directory"'
+    routes:
+      # Not "/page-{page}": the News pager of shared/route-enhancers.yaml
+      # claims that on every page.
+      - routePath: '/list-{page}'
+        _controller: 'Address::list'
+        _arguments:
+          page: currentPage
+        requirements:
+          page: '\d+'
+      - routePath: '/{address}'
+        _controller: 'Address::show'
+        _arguments:
+          address: address
+    defaultController: 'Address::list'
+    defaults:
+      page: '1'
+    aspects:
+      page:
+        type: StaticRangeMapper
+        start: '1'
+        end: '100'
+      address:
+        type: PersistedAliasMapper
+        tableName: tt_address
+        routeFieldName: slug
+  # Topic "events" (EXT:sf_event_mgt, /desiderio/extensions/events): short addresses for the
+  # list's pages, the months of the calendar, an event and its registration
+  # form. Pages by slug, because uids differ between installations.
+  EventList:
+    type: Extbase
+    namespace: tx_sfeventmgt_pieventlist
+    limitToPages:
+      - 'page["slug"] == "/desiderio/extensions/events/list"'
+    routes:
+      # Not "/page-{page}": the News pager of shared/route-enhancers.yaml
+      # claims that on every page.
+      - routePath: '/events-{page}'
+        _controller: 'Event::list'
+        _arguments:
+          page: currentPage
+        requirements:
+          page: '\d+'
+    defaultController: 'Event::list'
+    aspects:
+      page:
+        type: StaticRangeMapper
+        start: '1'
+        end: '50'
+  EventCalendar:
+    type: Extbase
+    namespace: tx_sfeventmgt_pieventcalendar
+    limitToPages:
+      - 'page["slug"] == "/desiderio/extensions/events/calendar"'
+    routes:
+      - routePath: '/{year}/{month}'
+        _controller: 'Event::calendar'
+        _arguments:
+          year: overwriteDemand/year
+          month: overwriteDemand/month
+    defaultController: 'Event::calendar'
+    aspects:
+      year:
+        type: StaticRangeMapper
+        start: '2025'
+        end: '2035'
+      month:
+        type: StaticRangeMapper
+        start: '1'
+        end: '12'
+  EventDetail:
+    type: Extbase
+    namespace: tx_sfeventmgt_pieventdetail
+    limitToPages:
+      - 'page["slug"] == "/desiderio/extensions/events/event"'
+    routes:
+      - routePath: '/{event}'
+        _controller: 'Event::detail'
+        _arguments:
+          event: event
+      - routePath: '/{event}/calendar-file'
+        _controller: 'Event::icalDownload'
+        _arguments:
+          event: event
+    defaultController: 'Event::detail'
+    aspects:
+      event:
+        type: PersistedAliasMapper
+        tableName: tx_sfeventmgt_domain_model_event
+        routeFieldName: slug
+  EventRegistration:
+    type: Extbase
+    namespace: tx_sfeventmgt_pieventregistration
+    limitToPages:
+      - 'page["slug"] == "/desiderio/extensions/events/registration"'
+    routes:
+      - routePath: '/{event}'
+        _controller: 'Event::registration'
+        _arguments:
+          event: event
+    defaultController: 'Event::registration'
+    aspects:
+      event:
+        type: PersistedAliasMapper
+        tableName: tx_sfeventmgt_domain_model_event
+        routeFieldName: slug
+  # Topic "glossary" (EXT:dpn_glossary, /desiderio/extensions/glossary/terms): the address of
+  # a term is the page plus its slug. "dpnGlossary" comes with the extension's
+  # set and would apply to every page; page 0 does not exist, so it applies to
+  # none. Page by slug, because uids differ between installations.
+  dpnGlossary:
+    limitToPages:
+      - 0
+  GlossaryTerm:
+    type: Extbase
+    namespace: tx_dpnglossary_glossary
+    limitToPages:
+      - 'page["slug"] == "/desiderio/extensions/glossary/terms"'
+    routes:
+      - routePath: '/{term_name}'
+        _controller: 'Term::show'
+        _arguments:
+          term_name: term
+    defaultController: 'Term::list'
+    aspects:
+      term_name:
+        type: PersistedAliasMapper
+        tableName: tx_dpnglossary_domain_model_term
+        routeFieldName: url_segment
+  Sitemap:
+    aspects:
+      sitemap:
+        map:
+          news: news
   PageTypeSuffix:
     type: PageType
     default: /
@@ -133,6 +368,8 @@ imports:
     resource: 'EXT:blog/Configuration/Routes/Default.yaml'
   -
     resource: '../../shared/route-enhancers.yaml'
+  - resource: 'EXT:site_package/Configuration/Autotranslate/Demo.yaml'
+  - resource: 'EXT:site_package/Configuration/Routes/Nook.yaml'
 
 # Domain-wide Personal Agent Protocol draft 0.1 (guest knowledge profile).
 poppy:

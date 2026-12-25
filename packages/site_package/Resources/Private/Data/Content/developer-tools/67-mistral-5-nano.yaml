@@ -1,0 +1,192 @@
+key: mistralnano
+slug: /dev-tools/local-models/mistral-5-nano
+parent: localmodels
+layout: reading
+title: Mistral 5 Nano
+description:
+  en: Try Mistral 5 Nano on a short TYPO3 news item. Compare its scores and cost per task with Flash and check the download size and single-GPU setup.
+  de: Mistral 5 Nano an einer TYPO3-Meldung testen. Ergebnisse und Aufgabenkosten mit Flash vergleichen, Downloadgröße und Betrieb auf einer GPU prüfen.
+  zh: 用一则 TYPO3 短新闻测试 Mistral 5 Nano。对比 Nano 和 Flash 的得分及任务成本，了解下载大小和单卡部署配置。
+  hu: Tesztelje a Mistral 5 Nanót egy rövid TYPO3-híren. Vesse össze a pontszámot és a feladatköltséget a Flash adataival, majd nézze meg az egy GPU-s beállítást.
+abstract:
+  en: Mistral 5 Nano in TYPO3, from a first API request to the requirements for running the preview on your own GPUs.
+  de: Mistral 5 Nano in TYPO3, von der ersten API-Anfrage bis zu den Voraussetzungen für die Vorschau auf eigenen GPUs.
+  zh: 在 TYPO3 中使用 Mistral 5 Nano，从首次 API 请求到在自有 GPU 上运行预览版的要求。
+  hu: Mistral 5 Nano a TYPO3-ban az első API-kéréstől a saját GPU-kon futtatott előzetes követelményeiig.
+blocks:
+- id: hero
+  type: hero
+  layout: dashboard
+  header: Mistral 5 Nano
+  text:
+    en: Can a short teaser keep two dates intact across languages? Try the smaller Mistral 5 model on a news item before processing a whole section. The public preview released on 17 December 2026 accepts text and images and returns text.
+    de: Bleiben beim Übersetzen und Kürzen einer Meldung beide Termine erhalten? Prüfen Sie das kleinere Mistral-5-Modell an einer einzelnen Nachricht, bevor Sie eine ganze Rubrik bearbeiten. Die öffentliche Vorschau vom 17. Dezember 2026 verarbeitet Text und Bilder und antwortet mit Text.
+    zh: 翻译并压缩一则新闻后，两个日期都能保留吗？先用一则新闻测试较小的 Mistral 5 模型，再处理整个栏目。2026 年 12 月 17 日发布的公开预览版接受文本和图像输入，输出文本。
+    hu: Megmarad mindkét dátum a rövidre vágott fordításban? Próbálja ki a kisebb Mistral 5 modellt egyetlen híren, mielőtt egy teljes rovatot feldolgozna. A 2026. december 17-én kiadott nyilvános előzetes szöveget és képet fogad, és szöveggel válaszol.
+  link: t3://page?uid=current#intelligence
+  link_text:
+    en: Compare models
+    de: Modelle vergleichen
+    zh: 比较模型
+    hu: Modellek összehasonlítása
+  link2: t3://page?uid=current#run
+  link2_text:
+    en: API or local?
+    de: API oder Eigenbetrieb?
+    zh: 用 API 还是本地部署？
+    hu: API vagy helyi futtatás?
+- id: numbers
+  type: stats
+  columns: '3'
+  items:
+  - value:
+      en: 95.2B
+      de: 95,2 Mrd.
+      zh: 952 亿
+      hu: 95,2 milliárd
+    title:
+      en: Total parameters
+      de: Parameter insgesamt
+      zh: 总参数量
+      hu: Összes paraméter
+    text:
+      en: 6.7 billion parameters are active for each token.
+      de: Pro Token sind 6,7 Milliarden Parameter aktiv.
+      zh: 每个 token 激活 67 亿个参数。
+      hu: Tokenenként 6,7 milliárd paraméter aktív.
+  - value: 1M
+    title:
+      en: Tokens of context
+      de: Tokens Kontext
+      zh: 上下文 token 数
+      hu: Token kontextus
+    text:
+      en: The API limits a single response to 256K tokens.
+      de: Die API begrenzt eine Antwort auf 256K Tokens.
+      zh: 每次 API 回复的上限为 256K 个 token。
+      hu: Az API egy válaszban legfeljebb 256K tokent ad vissza.
+  - value:
+      en: 63.3 GB
+      de: 63,3 GB
+      zh: 63.3 GB
+      hu: 63,3 GB
+    title:
+      en: Weight files
+      de: Gewichtsdateien
+      zh: 权重文件
+      hu: Súlyfájlok
+    text:
+      en: Total size of the safetensors files in the preview download.
+      de: Gesamtgröße der Safetensors-Dateien im Download der Vorschau.
+      zh: 预览版下载包中所有 safetensors 文件的总大小。
+      hu: Az előzetes safetensors fájljainak összesített mérete.
+- id: intelligence
+  type: benchmarks
+  header: Artificial Analysis Intelligence Index
+  anchor: intelligence
+- id: run
+  type: section
+  anchor: run
+  header:
+    en: Try Nano on a TYPO3 task
+    de: Nano an einer TYPO3-Aufgabe testen
+    zh: 用 TYPO3 任务测试 Nano
+    hu: A Nano kipróbálása egy TYPO3-feladaton
+  text:
+    en: Mistral offers low, high and max reasoning effort. This example uses the default high setting. Artificial Analysis tested Nano at max.
+    de: Mistral bietet die Denkstufen low, high und max. Das Beispiel nutzt die Voreinstellung high. Artificial Analysis hat Nano mit max getestet.
+    zh: Mistral 提供 low、high 和 max 三档推理强度。示例使用默认的 high，Artificial Analysis 使用 max 测试了 Nano。
+    hu: A Mistral három gondolkodási szintet kínál (low, high, max). A példa az alapértelmezett high beállítást használja. Az Artificial Analysis a Nano modellt max szinten tesztelte.
+- id: api
+  type: code
+  language: Bash
+  header:
+    en: First request using MISTRAL_API_KEY
+    de: Erste Anfrage mit MISTRAL_API_KEY
+    zh: 使用 MISTRAL_API_KEY 中的密钥发送首次请求
+    hu: Első kérés a MISTRAL_API_KEY változóban tárolt kulccsal
+  code: |
+    curl --fail-with-body https://api.mistral.ai/v1/chat/completions \
+      -H "Authorization: Bearer ${MISTRAL_API_KEY}" \
+      -H "Content-Type: application/json" \
+      -d '{
+        "model": "mistral-5-nano",
+        "reasoning_effort": "high",
+        "messages": [{
+          "role": "user",
+          "content": "Write a German TYPO3 news teaser in at most 90 characters. Keep both dates. The library closes on 20 December and reopens on 7 January. Return just the teaser."
+        }]
+      }'
+- id: check
+  type: text
+  space: joined
+  html:
+    en: <p>Count characters including spaces. Check that the library closes on 20 December and reopens on 7 January. A teaser that reverses the dates fails even if it fits. Repeat with Flash and count how many drafts an editor can use without corrections.</p>
+    de: <p>Zählen Sie die Zeichen einschließlich Leerzeichen. Schließt die Bibliothek am 20. Dezember und öffnet sie wieder am 7. Januar? Auch ein kurzer Teaser fällt durch, wenn die Daten vertauscht sind. Wiederholen Sie den Test mit Flash und zählen Sie die Entwürfe, die die Redaktion ohne Korrektur übernehmen kann.</p>
+    zh: <p>统计字符数时计入空格。确认图书馆在 12 月 20 日闭馆、1 月 7 日重新开放。如果日期颠倒，即使字数合格也不能采用。再用 Flash 测试，统计编辑无需修改即可使用的草稿数量。</p>
+    hu: <p>Számolja meg a karaktereket a szóközökkel együtt. A könyvtár december 20-án zár be és január 7-én nyit ki újra? A felcserélt dátumok akkor is hibásak, ha a szöveg elég rövid. Ismételje meg a tesztet a Flash modellel, és számolja össze a javítás nélkül használható változatokat.</p>
+  link: "@page:mistralflash"
+  link_text: Mistral 5 Flash
+- id: cost
+  type: text
+  header:
+    en: How much does an API request cost?
+    de: Was kostet eine API-Anfrage?
+    zh: 一次 API 请求要多少钱？
+    hu: Mennyibe kerül egy API-kérés?
+  html:
+    en: <p>On 18 December 2026 Mistral charges USD 0.105 per million input tokens, USD 0.0125 for cached input and USD 0.30 for output. With 100,000 uncached input tokens and 10,000 output tokens, the bill comes to <strong>USD 0.0135</strong>.</p>
+    de: <p>Am 18. Dezember 2026 berechnet Mistral pro Million Tokens 0,105 USD für Eingaben, 0,0125 USD für Eingaben aus dem Cache und 0,30 USD für Ausgaben. Bei 100.000 Eingabetokens ohne Cache und 10.000 Ausgabetokens kostet die Anfrage <strong>0,0135 USD</strong>.</p>
+    zh: <p>2026 年 12 月 18 日，Mistral 每百万 token 收费为输入 0.105 美元、缓存输入 0.0125 美元、输出 0.30 美元。一次请求含 10 万个未命中缓存的输入 token 和 1 万个输出 token，费用为 <strong>0.0135 美元</strong>。</p>
+    hu: <p>2026. december 18-án a Mistral egymillió tokenért 0,105 USD-t számít fel bemenetnél, 0,0125 USD-t gyorsítótárból olvasott bemenetnél és 0,30 USD-t kimenetnél. 100 000 gyorsítótáron kívüli bemeneti és 10 000 kimeneti token díja <strong>0,0135 USD</strong>.</p>
+- id: local
+  type: text
+  header:
+    en: Run Nano on your own hardware
+    de: Nano auf eigener Hardware betreiben
+    zh: 在本地硬件上运行 Nano
+    hu: A Nano futtatása saját hardveren
+  html:
+    en: <p>Mistral lists <strong>one H100 or one H200</strong> for <code>NemoChonk-Nano-95B-A7B-Preview</code>. The four MXFP4 weight files nearly fill 64 GB on their own. The runtime and context cache need additional GPU memory, which increases with the length and number of simultaneous requests.</p>
+    de: <p>Für <code>NemoChonk-Nano-95B-A7B-Preview</code> nennt Mistral <strong>eine H100 oder eine H200</strong>. Die vier MXFP4-Gewichtsdateien füllen allein schon fast 64 GB. Runtime und Kontext-Cache brauchen zusätzlichen Grafikspeicher. Längere und parallele Anfragen erhöhen den Bedarf.</p>
+    zh: <p>Mistral 为 <code>NemoChonk-Nano-95B-A7B-Preview</code> 列出<strong>一张 H100 或一张 H200</strong>。仅四个 MXFP4 权重文件就接近 64 GB。运行环境与上下文缓存还需要额外显存。请求越长，并发越多，显存需求越大。</p>
+    hu: <p>A <code>NemoChonk-Nano-95B-A7B-Preview</code> modellhez a Mistral <strong>egy H100 vagy egy H200</strong> kártyát ad meg. A négy MXFP4 súlyfájl önmagában közel 64 GB. A futtatókörnyezet és a kontextus gyorsítótára további videomemóriát igényel. A hosszabb és párhuzamos kérések növelik az igényt.</p>
+  link: https://huggingface.co/mistralai/NemoChonk-Nano-95B-A7B-Preview#installation
+  link_text:
+    en: Mistral vLLM guide
+    de: Mistrals vLLM-Anleitung
+    zh: 查看 Mistral 的 vLLM 说明
+    hu: A Mistral vLLM-útmutatója
+- id: licence
+  type: callout
+  variant: info
+  header: Mistral 5 Ecosystem Open-Weight Licence
+  html:
+    en: <p>Before hosting the weights commercially, check sections 2 and 3 of the licence. They cover model hosting services and group revenue above USD 1 billion in any 12 consecutive months. Exceptions apply to internal testing and Mistral’s official products.</p>
+    de: <p>Prüfen Sie vor dem kommerziellen Eigenbetrieb die Abschnitte 2 und 3 der Lizenz. Sie regeln Model-Hosting-Dienste und Gruppenumsätze über einer Milliarde USD in zwölf aufeinanderfolgenden Monaten. Ausnahmen gelten für interne Tests und die Nutzung über offizielle Mistral-Produkte.</p>
+    zh: <p>自行部署权重用于商业用途前，请查阅许可证第 2、3 条。条款涉及模型托管服务、连续 12 个月集团收入超过 10 亿美元的情形，以及内部测试和通过 Mistral 官方产品使用时的例外。</p>
+    hu: <p>Üzleti célú saját üzemeltetés előtt olvassa el a licenc 2. és 3. pontját. Ezek a modellszolgáltatásra, a bármely 12 egymást követő hónapban egymilliárd USD-t meghaladó csoportszintű bevételre, valamint a belső tesztek és a hivatalos Mistral-termékek kivételeire térnek ki.</p>
+- id: sources
+  type: sources
+  items:
+  - title: Mistral 5 · Nano and Flash
+    url: https://mistral.ai/news/mistral-5/
+    read: '2026-12-18'
+  - title: Mistral 5 Nano · API
+    url: https://docs.mistral.ai/models/mistral-5-nano
+    read: '2026-12-18'
+  - title: Mistral · Chat Completions
+    url: https://docs.mistral.ai/api/endpoint/chat
+    read: '2026-12-18'
+  - title: Mistral 5 Nano Preview · NemoChonk
+    url: https://huggingface.co/mistralai/NemoChonk-Nano-95B-A7B-Preview
+    read: '2026-12-18'
+  - title: NemoChonk Nano · Safetensors
+    url: https://huggingface.co/mistralai/NemoChonk-Nano-95B-A7B-Preview/tree/main
+    read: '2026-12-18'
+  - title: Mistral 5 Ecosystem Open-Weight Licence
+    url: https://huggingface.co/mistralai/NemoChonk-Nano-95B-A7B-Preview/blob/main/LICENSE.md
+    read: '2026-12-18'
+  - title: Artificial Analysis · Mistral 5 Flash and Nano
+    url: https://artificialanalysis.ai/articles/mistral-5-flash-and-nano
+    read: '2026-12-18'

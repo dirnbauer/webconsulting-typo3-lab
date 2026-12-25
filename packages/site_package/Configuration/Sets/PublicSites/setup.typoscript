@@ -1,0 +1,19 @@
+# Skillflow replaces the type facet with its own fields on both catalogue pages.
+# Extending that removed facet here would leave Solr with a facet without a field.
+[!(traverse(page, "uid") in [{$skillflow.search.pages}] || traverse(page, "uid") in [{$skillflow.search.typo3Pages}])]
+plugin.tx_solr.view.partialRootPaths.210 = EXT:site_package/Resources/Private/Solr/Partials/
+plugin.tx_solr.search.faceting.facets.type {
+  manualSortOrder := addToList(tx_sitepackage_publicsite)
+  renderingInstruction.tx_sitepackage_publicsite = TEXT
+  renderingInstruction.tx_sitepackage_publicsite.data = LLL:EXT:site_package/Resources/Private/Language/directory.xlf:publicSites
+}
+[END]
+
+# On a resolved profile, leave the header, navigation and footer in place.
+# The content processor fires AfterContentHasBeenFetchedEvent for the main column.
+[traverse(request.getQueryParams(), 'publicSite') > 0 && page["slug"] == "/resources/public-websites-austria"]
+  lib.fluidPage.dataProcessing.2026 = page-content
+  lib.fluidPage.variables.pageHeadingOwnedByContent = TEXT
+  lib.fluidPage.variables.pageHeadingOwnedByContent.value = 1
+  lib.fluidPage.variables.pageHeadingOwnedByContent.if >
+[END]

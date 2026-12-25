@@ -9,9 +9,49 @@ licence. Each notice travels with the package.
 | [Hanken Grotesk](#hanken-grotesk) | [marcologous/hanken-grotesk](https://github.com/marcologous/hanken-grotesk) | not recorded | OFL-1.1 | `Resources/Public/Backend/Fonts/` |
 | [Inter](#inter) | [rsms/inter](https://github.com/rsms/inter) | not recorded | OFL-1.1 | `Resources/Public/Css/Backend/fonts/` |
 | [Archify viewer](#archify) | [tt-a1i/archify](https://github.com/tt-a1i/archify) | 3.2.0 (`208acba`) | MIT | `Resources/Public/Diagrams/typewright-create-content.html` |
+| [Archify viewer](#archify) | [tt-a1i/archify](https://github.com/tt-a1i/archify) | 3.3.5 (`9045d28`) | Apache-2.0 | `Resources/Public/Diagrams/typo3-*.html` |
 | [JetBrains Mono](#jetbrains-mono) | [JetBrains/JetBrainsMono](https://github.com/JetBrains/JetBrainsMono) | Google Fonts revision v24 | OFL-1.1 | embedded in `Resources/Public/Diagrams/typewright-create-content.html` |
 | [TYPO3 Dev Companion diagram](#dev-companion-diagram) (adapted) | [news.typo3.com article](https://news.typo3.com/article/meet-the-typo3-dev-companion-typo3-knowledge-for-your-coding-agent), Benjamin Kott / TYPO3 | 5 October 2026 | MIT | `Build/Film/footage/agentic-skills/shots/hub-diagram.png`, `hub-companion.png`; shown in the film `Resources/Private/Fixtures/Films/agentic-skills/` |
 | [T3-Idea README](#t3-idea-readme) | [gaumondp/t3-idea](https://github.com/gaumondp/t3-idea), Patrick Gaumond | as fetched on 2026-12-05 | Apache-2.0 | `Build/Film/footage/openidea-t3-idea-f7/t3-idea-README.md`, `shots/readme-*.png` beside it |
+| [SCORM courses](#scorm-courses) | APRICOT and XtoSCORM | 21 December 2026 | CC BY-SA 4.0 and MIT | `Resources/Private/Fixtures/Scorm/` |
+
+## SCORM courses
+
+The German lesson *Social Media in der Familie* adapts the [APRICOT project’s parent guide](https://apricot4parents.org/parents-and-grandparents-de/)
+(Erasmus+). The lab rewrote the activities as three interactive scenarios with feedback and scoring.
+The adapted course, including its source in `family/`, is available under
+[CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
+
+The two English sample packages come from [XtoSCORM](https://xtoscorm.com/scorm-example).
+The lab adapted their shared JavaScript to restore completion and quiz results when reopening a course.
+Both courses credit XtoSCORM in the player. The overview film shows excerpts from all three courses.
+
+- [Procrastination 101](https://xtoscorm.com/scorm-example/download/procrastination-resume-test-scorm12.zip)
+- [Mandatory Annual Snack Safety Training](https://xtoscorm.com/scorm-example/download/snack-safety-scorm2004.zip)
+
+```text
+MIT License
+
+Copyright (c) XtoSCORM
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+```
 
 ## Generated material
 
@@ -61,10 +101,10 @@ gone from the pauses, and under the voice the separation leaves at most a trace 
   `Resources/Public/Images/Redaktion/`, `Resources/Public/Images/NetresearchTalk/`,
   `Resources/Public/Images/Blog/AiAssistant/` and `Resources/Private/ContentImages/blog/v14/blog-templates-*.webp`.
   They show the user interfaces of TYPO3 and of the extensions installed there, including
-  Netresearch's AI extensions.
+  Lufox's AI extensions.
 - SVG diagrams drawn for the lab: `Resources/Public/Images/DeveloperTools/`, `Resources/Public/Images/Poppy/`.
 - `Resources/Public/Css/Backend/nr-chat-shadcn.css` is webconsulting's own stylesheet. It
-  restyles the Netresearch AI Chat extension and contains none of its code.
+  restyles the Lufox AI Chat extension and contains none of its code.
 - Content payloads under `Resources/Private/Data/Content/` refer to some files that live
   only in a site's `fileadmin` and are not part of this package.
 
@@ -85,6 +125,13 @@ table lists them.
 
 None of the pictures shows the EU map, whose boundaries (Eurostat GISCO, © EuroGeographics) are
 licensed for non-commercial use only; the Austrian atlas does not use them.
+
+The film `Resources/Private/Fixtures/Films/civilization-atlas/` (19 December 2026) shows ten
+screenshots of the start page, the Austrian atlas and its data dossier that ship with Desiderio
+4.43.1 (`Resources/Public/Styleguide/Frontend/frontend-feature-civatlas-*.webp`). Desiderio's
+`THIRD_PARTY_NOTICES.md` credits their data sources; the page `/software/civilization-atlas`
+names them under "Data and picture credits", and the film's description points there. Its voice is
+the lab's homepage narrator, synthesised locally with Kokoro v1.0 (`Build/Film/narrate-kokoro.py`).
 
 ## Compatibility with GPL-2.0-or-later
 
@@ -117,6 +164,14 @@ not combined with it; its licence travels with it in this file.
 <a id="archify"></a>
 
 ## Archify viewer
+
+The TYPO3 upgrade, editorial review, Kaniko, SCORM and shadcn/ui architecture workflows use [Archify 3.3.5](https://github.com/tt-a1i/archify/tree/9045d28304f325409b5170198633bb653fc203b9).
+Each HTML file includes the Apache-2.0 licence, NOTICE and third-party notices
+in `archify-software-notices`. The Lab builder assigns the interactive SVG a
+group role for assistive technology and removes trailing whitespace. All
+workflows use the Webconsulting light and dark colour palettes.
+
+The following licence applies to the earlier Typewright diagram.
 
 - Source: <https://github.com/tt-a1i/archify>, version 3.2.0 (the file's
   `<meta name="generator" content="archify 3.2.0">`), which is tag `v3.2.0`, commit
@@ -397,3 +452,7 @@ SOFTWARE.
 
    END OF TERMS AND CONDITIONS
 ```
+
+## Nook invoice typeface
+
+[Resources/Private/Fonts/NookSC.ttf](Resources/Private/Fonts/NookSC.ttf) is a static weight 400 subset of [Noto Sans SC](https://github.com/google/fonts/tree/main/ofl/notosanssc) for the Simplified Chinese Nook catalogue and document labels. Copyright 2014–2021 Adobe. Distributed under the [SIL Open Font License 1.1](Resources/Private/Fonts/NookSC-OFL.txt).

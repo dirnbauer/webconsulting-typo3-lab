@@ -1,0 +1,41 @@
+import { buildWorkflow } from '../workflow.mjs';
+
+buildWorkflow('kaniko', local => ({
+  title: local('From Kaniko to Coolify', 'Von Kaniko zu Coolify', '从 Kaniko 到 Coolify', 'A Kanikótól a Coolifyig'),
+  lanes: [
+    { id: 'pipeline', label: 'GitLab CI' },
+    { id: 'runner', label: 'Hostinger' },
+    { id: 'host', label: local('Nuremberg', 'Nürnberg', '纽伦堡', 'Nürnberg') },
+  ],
+  mainPath: ['push', 'runner', 'kaniko', 'registry', 'checks', 'deploy', 'coolify', 'controller'],
+  nodes: [
+    { id: 'push', lane: 'pipeline', col: 0, type: 'external', icon: 'person',
+      label: local('Push to main', 'Push auf main', '推送到 main', 'Push a main ágra'),
+      sublabel: local('Start pipeline', 'Pipeline starten', '启动流水线', 'Folyamat indítása') },
+    { id: 'runner', lane: 'runner', col: 0, type: 'frontend', icon: 'backend',
+      label: 'GitLab Runner', sublabel: local('Two build jobs', 'Zwei Build-Jobs', '两个构建任务', 'Két buildfeladat') },
+    { id: 'kaniko', lane: 'runner', col: 1, type: 'backend', icon: 'active',
+      label: 'Kaniko', sublabel: local('Build web + Solr', 'Web + Solr bauen', '构建 Web 和 Solr', 'Web + Solr készítése') },
+    { id: 'registry', lane: 'pipeline', col: 1, type: 'database', icon: 'database',
+      label: 'GitLab Registry', sublabel: local('Tag: commit SHA', 'Tag: Commit-SHA', '标签：提交 SHA', 'Címke: commit SHA') },
+    { id: 'checks', lane: 'pipeline', col: 2, type: 'security', icon: 'decision',
+      label: local('GitHub checks', 'GitHub-Tests', 'GitHub 检查', 'GitHub-tesztek'),
+      sublabel: local('Same commit', 'Derselbe Commit', '同一次提交', 'Ugyanaz a commit') },
+    { id: 'deploy', lane: 'runner', col: 2, type: 'frontend', icon: 'messagebus',
+      label: 'deploy-production', sublabel: local('Send job ID + SHA', 'Job-ID + SHA senden', '发送任务 ID 和 SHA', 'Feladatazonosító + SHA') },
+    { id: 'coolify', lane: 'host', col: 2, type: 'cloud', icon: 'cloud',
+      label: 'Coolify', sublabel: local('Store request', 'Auftrag speichern', '保存发布请求', 'Kérés mentése') },
+    { id: 'controller', lane: 'host', col: 3, type: 'backend', icon: 'backend',
+      label: local('Host controller', 'Host-Dienst', '主机控制器', 'Helyi vezérlő'),
+      sublabel: local('Pull web by SHA', 'Web per SHA laden', '按 SHA 拉取 Web', 'Web letöltése SHA-val') },
+  ],
+  edges: [
+    { id: 'schedule', from: 'push', to: 'runner', variant: 'emphasis' },
+    { id: 'build', from: 'runner', to: 'kaniko', variant: 'emphasis' },
+    { id: 'publish', from: 'kaniko', to: 'registry', variant: 'emphasis' },
+    { id: 'verify', from: 'registry', to: 'checks', variant: 'emphasis' },
+    { id: 'passed', from: 'checks', to: 'deploy', variant: 'emphasis', label: local('passed', 'bestanden', '通过', 'sikeres') },
+    { id: 'request', from: 'deploy', to: 'coolify', variant: 'emphasis' },
+    { id: 'pull', from: 'coolify', to: 'controller', variant: 'emphasis' },
+  ],
+}));

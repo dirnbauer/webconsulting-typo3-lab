@@ -4,9 +4,9 @@
   "slug": "/content-types/data-dashboards",
   "title": "Data & Dashboards: overview film",
   "header": "Data & Dashboards in 36 seconds",
-  "description": "<p>Charts that render on the server. A narrated tour, recorded in this TYPO3 v14 lab, with English captions.</p>",
-  "mp4": "content-types-data-dashboards-98447c45.mp4",
-  "poster": "content-types-data-dashboards-poster-98447c45.webp",
+  "description": "<p>Enter a series of numbers in TYPO3 and compare how they look as a bar chart, a heatmap or a set of KPI cards.</p><p>Change a number in the backend, and the chart follows on the next page load.</p>",
+  "mp4": "content-types-data-dashboards-037e6847.mp4",
+  "poster": "content-types-data-dashboards-poster-72c4a772.webp",
   "vtt": "content-types-data-dashboards-ac19d117.en.vtt",
   "duration": 35.794,
   "width": 1920,
@@ -38,9 +38,21 @@
     "burnedIn": false
   },
   "bytes": {
-    "mp4": 2166724,
-    "poster": 26874,
-    "vtt": 510
+    "mp4": 3143947,
+    "poster": 91168,
+    "vtt": 510,
+    "captionTracks": {
+      "en": 510,
+      "de": 670,
+      "hu": 710,
+      "zh": 536
+    }
   },
-  "generator": "packages/site_package/Build/Film/render-films.mjs"
+  "generator": "packages/site_package/Build/Film/render-films.mjs",
+  "captionTracks": {
+    "en": "content-types-data-dashboards-ac19d117.en.vtt",
+    "de": "content-types-data-dashboards-ac19d117.de.vtt",
+    "hu": "content-types-data-dashboards-ac19d117.hu.vtt",
+    "zh": "content-types-data-dashboards-ac19d117.zh.vtt"
+  }
 }

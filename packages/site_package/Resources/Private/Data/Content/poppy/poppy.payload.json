@@ -45,7 +45,7 @@
         "hidden": 0,
         "sys_language_uid": 0,
         "content": "",
-        "eyebrow": "Personal Agent Protocol · Draft 0.1",
+        "eyebrow": "Poppy · Draft 0.1",
         "subheadline": "A registered personal agent discovers the lab, proves its identity and reads an explanation through a documented API. The text stays editable in TYPO3."
       }
     },
@@ -56,11 +56,11 @@
       "pid": "@NEW_poppy_feature",
       "match": {
         "pid": "@NEW_poppy_feature",
-        "header": "What can I do with Poppy — and why is it useful?",
+        "header": "What Poppy does and why it helps",
         "sys_language_uid": 0
       },
       "set": {
-        "header": "What can I do with Poppy — and why is it useful?",
+        "header": "What Poppy does and why it helps",
         "header_layout": 2,
         "colPos": 0,
         "hidden": 0,
@@ -645,11 +645,11 @@
       "pid": "@NEW_poppy_feature",
       "match": {
         "pid": "@NEW_poppy_feature",
-        "header": "The five building blocks — and what this lab implements",
+        "header": "Five building blocks and this lab’s scope",
         "sys_language_uid": 0
       },
       "set": {
-        "header": "The five building blocks — and what this lab implements",
+        "header": "Five building blocks and this lab’s scope",
         "header_layout": 2,
         "colPos": 0,
         "hidden": 0,
@@ -943,7 +943,7 @@
         "alignment": "left",
         "content": "<p>In its <a href=\"https://sierra.ai/blog/poppy\">9 October 2026 announcement</a>, Sierra described plans for design workshops and a reference implementation over the following month, and invited companies to contribute. These were announced plans, not released features.</p><p>TYPO3 Lab follows draft 0.1 and tracks changes to the specification and reference work. The lab’s implementation is the <a href=\"https://github.com/dirnbauer/typo3-poppy\">typo3-poppy extension</a>. Its repository is public on GitHub.</p>",
         "link": "https://personalagentprotocol.org/",
-        "link_text": "Read the Personal Agent Protocol draft"
+        "link_text": "Read Poppy draft"
       }
     },
     {
@@ -1190,7 +1190,7 @@
         "hidden": 0,
         "nav_hide": 0,
         "sys_language_uid": 0,
-        "seo_title": "Pi Durable + TYPO3: a personal agent example | TYPO3 Lab",
+        "seo_title": "Pi Durable + TYPO3: Poppy example | TYPO3 Lab",
         "description": "Use Pi Durable on Cloudflare to discover TYPO3 through Poppy and read a published explanation with a source URL.",
         "nav_title": "Pi Durable"
       }
@@ -1213,7 +1213,7 @@
         "hidden": 0,
         "sys_language_uid": 0,
         "content": "",
-        "eyebrow": "Personal Agent Protocol · Draft 0.1",
+        "eyebrow": "Poppy · Draft 0.1",
         "subheadline": "A durable personal agent calls the TYPO3 Lab knowledge API through Poppy. Its session state survives between tool calls."
       }
     },
@@ -1425,7 +1425,7 @@
         "hidden": 0,
         "sys_language_uid": 0,
         "content": "",
-        "eyebrow": "Personal Agent Protocol · Draft 0.1",
+        "eyebrow": "Poppy · Draft 0.1",
         "subheadline": "Install the extension, connect a registered agent and keep the lab’s explanation current in TYPO3."
       }
     },
@@ -1506,7 +1506,7 @@
         "colPos": 0,
         "hidden": 0,
         "sys_language_uid": 0,
-        "bodytext": "<ul><li><strong>invalid_client:</strong> check the exact allowlist URL, public metadata, same-host HTTPS JWKS, signing algorithm and assertion audience.</li><li><strong>invalid_grant:</strong> create fresh independent assertions. Check expiry, clock and unique assertion IDs.</li><li><strong>invalid_dpop_proof:</strong> sign the current HTTP method and URL without query or fragment. Use the bound key and the token hash. Never reuse a proof.</li><li><strong>invalid_session:</strong> start a new guest session. Do not reuse another agent’s or user’s session ID.</li><li><strong>not_found:</strong> check the configured topic, source slug, exact section heading and publication permissions.</li><li><strong>rate_limited:</strong> wait for the response’s Retry-After interval.</li></ul><p>Guest sessions grant no account scopes. Requests for account scopes are rejected. Tokens belong in the Authorization header.</p>"
+        "bodytext": "<ul><li><strong>invalid_client:</strong> check the exact allowlist URL, public metadata, same-host HTTPS JWKS, signing algorithm and assertion audience.</li><li><strong>invalid_grant:</strong> create fresh independent assertions. Check expiry, clock and unique assertion IDs.</li><li><strong>invalid_dpop_proof:</strong> sign the current HTTP method and URL without query or fragment. Use the bound key and the token hash. Never reuse a proof.</li><li><strong>invalid_session:</strong> start a new guest session. Do not reuse another agent’s or user’s session ID.</li><li><strong>not_found:</strong> check the configured topic, source slug, exact section heading and publication permissions.</li><li><strong>rate_limited:</strong> wait for the response’s Retry-After interval.</li></ul><p>Guest sessions grant no account scopes. Requests for account scopes are rejected. Tokens belong in the <code>Authorization</code> header.</p>"
       }
     },
     {
@@ -1623,7 +1623,7 @@
         "colPos": 0,
         "hidden": 0,
         "sys_language_uid": 0,
-        "bodytext": "<p><strong>Identity and access → Poppy.</strong> Start here to understand how a site recognises a personal agent. Continue to A2UI for interfaces, AG-UI for streaming and approvals, A2A for delegated tasks, UCP for checkout and AP2 for payment authorisation.</p><p>Use the <a href=\"/agent-nexus/playground/\">shared playground</a> to compare the five embedded demos, or open the <a href=\"/poppy/demo\">Poppy playground</a> to discover the lab, start a session and request a sourced explanation. The <a href=\"/agent-nexus/poppy/pi-durable/\">Pi Durable example</a> shows how the calling agent can preserve its work.</p>"
+        "bodytext": "<p><strong>Identity and access → Poppy.</strong> Start here to understand how a site recognises a personal agent. Continue to A2UI for interfaces, AG-UI for streaming and approvals, A2A for delegated tasks, UCP for checkout and AP2 for payment authorisation.</p><p>Use the <a href=\"/agent-nexus/playground/\">shared playground</a> to compare the five embedded demos. Open the <a href=\"/poppy/demo\">Poppy playground</a> to discover the lab, start a session and request a sourced explanation. The <a href=\"/agent-nexus/poppy/pi-durable/\">Pi Durable example</a> shows how the calling agent can preserve its work.</p>"
       }
     },
     {
@@ -1638,7 +1638,7 @@
       },
       "set": {
         "header": "Compare the agent protocols",
-        "bodytext": "<p>Try A2UI, AG-UI, A2A, UCP and AP2 in the five embedded demos below. Each uses its own endpoint. For identity and access, <a href=\"/poppy/demo\">open the Poppy playground</a>: discover the lab, start a verified guest session, read published knowledge, renew the session and test replay rejection.</p>"
+        "bodytext": "<p>Try A2UI, AG-UI, A2A, UCP and AP2 in the five embedded demos below. Each uses its own endpoint. For identity and access, <a href=\"/poppy/demo\">open the Poppy playground</a>. Discover the lab, start a verified guest session, read published knowledge, renew the session and test replay rejection.</p>"
       }
     },
     {

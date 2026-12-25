@@ -1,105 +1,78 @@
 {
   "id": "qwen-4-35b",
-  "page": 10680,
-  "slug": "/developer-tools/local-models/qwen-4-35b",
+  "slug": "/dev-tools/local-models/qwen-4-35b",
   "placements": [
     {
-      "slug": "/developer-tools/local-models/qwen-4-35b"
+      "slug": "/dev-tools/local-models/qwen-4-35b",
+      "after": {
+        "header": "Qwen 4 35B"
+      }
     }
   ],
-  "title": "Qwen 4 35B: overview film",
-  "header": "Qwen 4 35B",
-  "description": "<p>Run it locally for coding and TYPO3 questions, and check what it says. Narrated, with selectable captions.</p>",
-  "mp4": "qwen-4-35b-0f0b154f.mp4",
-  "poster": "qwen-4-35b-poster-0f0b154f.webp",
-  "vtt": "qwen-4-35b-0f0b154f.en.vtt",
-  "duration": 73.879,
-  "width": 1920,
-  "height": 1080,
+  "title": "Qwen 4 35B · Local Models film",
+  "header": "Qwen 4 35B on film",
+  "description": "<p>Qwen 4 35B uses three billion active parameters per token and has a one-million-token context. Unsloth targets a 32 gigabyte laptop with its four-bit build. The lab tested on a 64 gigabyte MacBook Pro.</p>",
+  "alt": "Qwen 4 35B film with English narration and selectable captions",
+  "mp4": "qwen-4-35b-b0bcb026d62b.mp4",
+  "poster": "qwen-4-35b-23d363d95a2c.webp",
+  "vtt": "qwen-4-35b-27a9676fe6be.en.vtt",
+  "captionTracks": {
+    "en": "qwen-4-35b-27a9676fe6be.en.vtt",
+    "de": "qwen-4-35b-91ea66f6ef85.de.vtt",
+    "zh": "qwen-4-35b-f1efa3f14056.zh.vtt",
+    "hu": "qwen-4-35b-5198aa5f350a.hu.vtt"
+  },
+  "duration": 28.554687,
+  "width": 1600,
+  "height": 900,
   "fps": 30,
   "sound": true,
-  "alt": "Overview film, 74 seconds: Qwen 4 35B. Run it locally for coding and TYPO3 questions, and check what it says. Narrated, with selectable captions.",
   "transcript": [
     {
       "at": "0:00",
-      "text": "Qwen 4 35B: three billion active parameters per token, a million tokens of context, Apache 2.0."
+      "text": "Qwen 4 35B uses three billion active parameters per token and has a one-million-token context."
     },
     {
-      "at": "0:10",
-      "text": "What stays in memory, plus the context, must fit; the page does the sum for five machines."
+      "at": "0:07",
+      "text": "Artificial Analysis snapshot, 2026-12-18. Intelligence Index: 25. Cost per task: 0.55 dollars. Reasoning effort: xhigh."
     },
     {
-      "at": "0:18",
-      "text": "With Ollama it is one command. It lists 35 gigabytes; on this 64-gigabyte MacBook Pro it took 24 in memory."
-    },
-    {
-      "at": "0:29",
-      "text": "Ask a TYPO3 question, then check: here it wrote the old item format, which TYPO3 14 only migrates."
-    },
-    {
-      "at": "0:39",
-      "text": "Unsloth published 91 tokens a second with llama.cpp on an M5 Max; our M1 Max wrote 40 to 45."
-    },
-    {
-      "at": "0:50",
-      "text": "Ten TYPO3 questions, three runs each: four right in most runs. PAGEVIEW, site sets and Content Blocks were not."
-    },
-    {
-      "at": "1:00",
-      "text": "As your coding agent's model, asked about TYPO3 14, it called FLUIDTEMPLATE the standard; the object made for pages is PAGEVIEW."
-    },
-    {
-      "at": "1:11",
-      "text": "The steps are on the page."
+      "at": "0:20",
+      "text": "Unsloth targets a 32 gigabyte laptop with its four-bit build. The lab tested on a 64 gigabyte MacBook Pro."
     }
   ],
   "captions": {
     "language": "en",
     "label": "English",
     "burnedIn": false,
-    "cueLines": [
-      0,
-      0,
-      0,
-      1,
-      1,
-      2,
-      2,
-      2,
-      3,
-      3,
-      4,
-      4,
-      5,
-      5,
-      6,
-      6,
-      6,
-      7
-    ],
     "languages": [
       "en",
       "de",
       "zh",
       "hu"
+    ],
+    "cueLines": [
+      0,
+      0,
+      1,
+      1,
+      2,
+      2
     ]
   },
   "bytes": {
-    "mp4": 5407307,
-    "poster": 21732,
-    "vtt": 1398,
+    "mp4": 898266,
+    "poster": 22074,
+    "vtt": 516,
     "captionTracks": {
-      "en": 1398,
-      "de": 1477,
-      "zh": 1508,
-      "hu": 1503
+      "en": 516,
+      "de": 532,
+      "zh": 545,
+      "hu": 537
     }
   },
-  "generator": "packages/site_package/Build/Film/render-films.mjs",
-  "captionTracks": {
-    "en": "qwen-4-35b-0f0b154f.en.vtt",
-    "de": "qwen-4-35b-0f0b154f.de.vtt",
-    "zh": "qwen-4-35b-0f0b154f.zh.vtt",
-    "hu": "qwen-4-35b-0f0b154f.hu.vtt"
-  }
+  "generator": "packages/site_package/Build/Film/build-model-films.py",
+  "inputSha256": "a5660875b83719bb0da7742c18ed1fba9d349b81e61dac6da30bf9ecb577a33a",
+  "page": 10680,
+  "voice": "Kokoro bm_george"
 }

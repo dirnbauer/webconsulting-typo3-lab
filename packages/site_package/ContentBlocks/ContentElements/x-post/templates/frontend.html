@@ -1,0 +1,24 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers"
+      xmlns:sp="http://typo3.org/ns/Webconsulting/SitePackage/ViewHelpers"
+      xmlns:cb="http://typo3.org/ns/TYPO3/CMS/ContentBlocks/ViewHelpers"
+      xmlns:d="http://typo3.org/ns/Webconsulting/Desiderio/Components/ComponentCollection"
+      data-namespace-typo3-fluid="true">
+
+<f:asset.css identifier="site-x-post" href="{cb:assetPath()}/frontend.css"/>
+
+<d:layout.section frame="{data.frame_class}" spaceBefore="{data.space_before_class}" spaceAfter="{data.space_after_class}" class="site-x-section">
+    <d:layout.container size="md">
+        <div class="lab-thread">
+            <f:if condition="{data.header}"><h2>{data.header}</h2></f:if>
+            <f:for each="{sp:xPosts(snapshot: data.tx_sitepackage_xsnapshot, url: data.tx_sitepackage_x_url)}" as="post">
+                <figure class="lab-thread__post" translate="no">
+                    <figcaption><a href="{post.url}"><strong>{post.name}</strong> @{post.handle} · X</a>
+                        <f:if condition="{post.date}"><time datetime="{post.date}">{post.date}</time></f:if>
+                    </figcaption>
+                    <f:if condition="{post.text}"><blockquote lang="{post.lang}" cite="{post.url}" translate="no">{post.text}</blockquote></f:if>
+                </figure>
+            </f:for>
+        </div>
+    </d:layout.container>
+</d:layout.section>
+</html>

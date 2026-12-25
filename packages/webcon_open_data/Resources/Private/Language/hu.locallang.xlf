@@ -1,0 +1,89 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xliff version="2.0" xmlns="urn:oasis:names:tc:xliff:document:2.0" srcLang="en" trgLang="hu">
+  <file id="webcon-open-data">
+    <unit id="plugin.catalog"><segment state="final"><source>Open Data catalogue</source><target>Nyílt adatok katalógusa</target></segment></unit>
+    <unit id="plugin.tokens"><segment state="final"><source>Open Data access tokens</source><target>A nyílt adatok hozzáférési tokenjei</target></segment></unit>
+    <unit id="catalog.title"><segment state="final"><source>Download public data</source><target>Nyilvános adatok letöltése</target></segment></unit>
+    <unit id="catalog.member"><segment state="final"><source>Choose a dataset or download the entire catalogue as a ZIP file. Select an active token to start the download.</source><target>Válassz egy adatkészletet, vagy töltsd le a teljes katalógust ZIP-fájlként. A letöltéshez aktív token szükséges.</target></segment></unit>
+    <unit id="catalog.guest"><segment state="final"><source>Sign in to download files with an access token. Register and confirm your account to create a personal token.</source><target>Jelentkezz be a fájlok letöltéséhez hozzáférési tokennel. Személyes token létrehozásához regisztrálj, és erősítsd meg a fiókodat.</target></segment></unit>
+    <unit id="registrationRequired"><segment state="final"><source>Access tokens require a confirmed personal account. Sign out to register or sign in with your own account.</source><target>Hozzáférési tokent csak megerősített személyes fiókkal hozhat létre. Jelentkezzen ki, majd regisztráljon vagy jelentkezzen be saját fiókjával.</target></segment></unit>
+    <unit id="manage"><segment state="final"><source>Manage tokens</source><target>Tokenek kezelése</target></segment></unit>
+    <unit id="login"><segment state="final"><source>Sign in</source><target>Bejelentkezés</target></segment></unit>
+    <unit id="logout"><segment state="final"><source>Sign out</source><target>Kijelentkezés</target></segment></unit>
+    <unit id="register"><segment state="final"><source>Register</source><target>Regisztráció</target></segment></unit>
+    <unit id="scope"><segment state="final"><source>Export scope</source><target>Az export terjedelme</target></segment></unit>
+    <unit id="scope.sample"><segment state="final"><source>First 10 records</source><target>Első 10 rekord</target></segment></unit>
+    <unit id="scope.dataset"><segment state="final"><source>Full dataset</source><target>Teljes adatkészlet</target></segment></unit>
+    <unit id="scope.all"><segment state="final"><source>All datasets</source><target>Minden adatkészlet</target></segment></unit>
+    <unit id="scope.inspect"><segment state="final"><source>All datasets are included. Choose one to inspect its fields.</source><target>Az export minden adatkészletet tartalmaz. Válasszon egyet a mezőinek megtekintéséhez.</target></segment></unit>
+    <unit id="dataset"><segment state="final"><source>Dataset</source><target>Adatkészlet</target></segment></unit>
+    <unit id="format"><segment state="final"><source>Export format</source><target>Exportformátum</target></segment></unit>
+    <unit id="copyRequest"><segment state="final"><source>Copy command</source><target>Parancs másolása</target></segment></unit>
+    <unit id="copyUrl"><segment state="final"><source>Copy URL</source><target>URL másolása</target></segment></unit>
+    <unit id="commandHint"><segment state="final"><source>Set OPEN_DATA_TOKEN to your secret in the terminal. Run the command to display up to 10 records.</source><target>A terminálban állítsa az OPEN_DATA_TOKEN értékét a titkos kulcsra. A parancs legfeljebb 10 rekordot jelenít meg.</target></segment></unit>
+    <unit id="bulkHint"><segment state="final"><source>Set OPEN_DATA_TOKEN in your terminal. The script fetches up to %1$d records at a time until the export is complete. It saves each batch as a numbered file in a new folder.</source><target>Állítsa be az OPEN_DATA_TOKEN változót a terminálban. A szkript kérésenként legfeljebb %1$d rekordot tölt le, amíg az export el nem készül. A számozott fájlokat új mappába menti.</target></segment></unit>
+    <unit id="downloadScript"><segment state="final"><source>Download script (.sh)</source><target>Szkript letöltése (.sh)</target></segment></unit>
+    <unit id="runScript"><segment state="final"><source>Run in terminal</source><target>Futtatás a terminálban</target></segment></unit>
+    <unit id="command"><segment state="final"><source>Terminal command</source><target>Terminálparancs</target></segment></unit>
+    <unit id="files"><segment state="final"><source>Example files</source><target>Példafájlok</target></segment></unit>
+    <unit id="fields"><segment state="final"><source>Fields</source><target>Mezők</target></segment></unit>
+    <unit id="pagination"><segment state="final"><source>Use limit to request up to %1$d records and offset to skip records. Each account can make %2$d requests per minute across all datasets.</source><target>A limit paraméterrel legfeljebb %1$d rekordot kérhet le, az offset értékével rekordokat hagyhat ki. Egy fiókkal összesen %2$d kérés küldhető percenként.</target></segment></unit>
+    <unit id="tokens.title"><segment state="final"><source>Open Data access tokens</source><target>Nyílt adatok hozzáférési tokenjei</target></segment></unit>
+    <unit id="tokens.intro"><segment state="final"><source>Use a token to download public datasets from the Open Data API.</source><target>A hozzáférési tokenekkel alkalmazásai nyilvános adatkészleteket tölthetnek le a nyílt adatok API-ján keresztül.</target></segment></unit>
+    <unit id="tokens.active"><segment state="final"><source>Active tokens</source><target>Aktív tokenek</target></segment></unit>
+    <unit id="tokens.access"><segment state="final"><source>API access</source><target>API-hozzáférés</target></segment></unit>
+    <unit id="tokens.readOnly"><segment state="final"><source>Read only</source><target>Csak olvasás</target></segment></unit>
+    <unit id="tokens.restricted"><segment state="final"><source>Not enabled</source><target>Nincs engedélyezve</target></segment></unit>
+    <unit id="tokens.limit"><segment state="final"><source>Request limit</source><target>Kérések korlátja</target></segment></unit>
+    <unit id="tokens.perMinute"><segment state="final"><source>%1$d per minute</source><target>%1$d percenként</target></segment></unit>
+    <unit id="tokens.loading"><segment state="final"><source>Loading access tokens…</source><target>Hozzáférési tokenek betöltése…</target></segment></unit>
+    <unit id="tokens.id"><segment state="final"><source>Token ID</source><target>Tokenazonosító</target></segment></unit>
+    <unit id="tokens.unused"><segment state="final"><source>Never</source><target>Még nem használták</target></segment></unit>
+    <unit id="tokens.getStarted"><segment state="final"><source>Enter a name for your application and choose how long the token should be valid.</source><target>Adja meg az alkalmazás nevét, és válassza ki, meddig legyen érvényes a token.</target></segment></unit>
+    <unit id="tokens.hint"><segment state="final"><source>Use a separate token for each application. All tokens share the request limit and expire when your account expires.</source><target>Minden alkalmazáshoz külön tokent használjon. A korlát az összes tokenre együttesen vonatkozik. A fiók lejártakor a tokenek is érvényüket vesztik.</target></segment></unit>
+    <unit id="label"><segment state="final"><source>Token name</source><target>Token neve</target></segment></unit>
+    <unit id="exampleLabel"><segment state="final"><source>Event calendar</source><target>Eseménynaptár</target></segment></unit>
+    <unit id="duration"><segment state="final"><source>Expires in</source><target>Érvényesség</target></segment></unit>
+    <unit id="days.1"><segment state="final"><source>1 day</source><target>1 nap</target></segment></unit>
+    <unit id="days.7"><segment state="final"><source>7 days</source><target>7 nap</target></segment></unit>
+    <unit id="days.30"><segment state="final"><source>30 days</source><target>30 nap</target></segment></unit>
+    <unit id="days.90"><segment state="final"><source>90 days</source><target>90 nap</target></segment></unit>
+    <unit id="create"><segment state="final"><source>Create token</source><target>Token létrehozása</target></segment></unit>
+    <unit id="issued"><segment state="final"><source>Copy your secret now</source><target>Másolja le a titkos kulcsot most</target></segment></unit>
+    <unit id="copyOnce"><segment state="final"><source>You can copy this secret once. Store it in your password manager. Once you close this message, you will need a new token to get another secret.</source><target>A titkos kulcsot egyszer másolhatja le. Mentse el a jelszókezelőjében. Az üzenet bezárása után új tokent kell létrehoznia egy másik kulcshoz.</target></segment></unit>
+    <unit id="copySecret"><segment state="final"><source>Copy secret</source><target>Titkos kulcs másolása</target></segment></unit>
+    <unit id="dismiss"><segment state="final"><source>Close</source><target>Bezárás</target></segment></unit>
+    <unit id="empty"><segment state="final"><source>No active access tokens</source><target>Nincs aktív hozzáférési token</target></segment></unit>
+    <unit id="maxed"><segment state="final"><source>Delete a token before creating another one.</source><target>Új token létrehozása előtt töröljön egy meglévőt.</target></segment></unit>
+    <unit id="expires"><segment state="final"><source>Expires</source><target>Lejárat</target></segment></unit>
+    <unit id="lastUsed"><segment state="final"><source>Last used</source><target>Utoljára használva</target></segment></unit>
+    <unit id="copyId"><segment state="final"><source>Copy ID</source><target>Azonosító másolása</target></segment></unit>
+    <unit id="delete"><segment state="final"><source>Delete</source><target>Törlés</target></segment></unit>
+    <unit id="confirm"><segment state="final"><source>Delete this token? Applications using it will immediately lose access.</source><target>Törli ezt a tokent? Az azt használó alkalmazások azonnal elveszítik a hozzáférést.</target></segment></unit>
+    <unit id="deleted"><segment state="final"><source>Token deleted.</source><target>A tokent töröltük.</target></segment></unit>
+    <unit id="copied"><segment state="final"><source>Copied to clipboard.</source><target>A vágólapra másolva.</target></segment></unit>
+    <unit id="copyFailed"><segment state="final"><source>Allow clipboard access in your browser and try again.</source><target>Engedélyezze a vágólap elérését a böngészőjében, majd próbálja újra.</target></segment></unit>
+    <unit id="error"><segment state="final"><source>Check your sign-in and reload the page to try again.</source><target>Ellenőrizze, hogy be van-e jelentkezve, majd töltse be újra az oldalt.</target></segment></unit>
+    <unit id="rateLimit"><segment state="final"><source>Too many requests. Try again in a minute.</source><target>Túl sok kérés. Próbálja újra egy perc múlva.</target></segment></unit>
+    <unit id="requiresJs"><segment state="final"><source>Enable JavaScript to manage tokens and copy your secret.</source><target>A tokenek kezeléséhez és a titkos kulcs másolásához engedélyezze a JavaScriptet.</target></segment></unit>
+    <unit id="download.one"><segment state="final"><source>Download file</source><target>Fájl letöltése</target></segment></unit>
+    <unit id="download.all"><segment state="final"><source>Download ZIP</source><target>ZIP letöltése</target></segment></unit>
+    <unit id="download.token"><segment state="final"><source>Access token</source><target>Hozzáférési token</target></segment></unit>
+    <unit id="download.login"><segment state="final"><source>Sign in to download</source><target>Bejelentkezés a letöltéshez</target></segment></unit>
+    <unit id="download.wait"><segment state="final"><source>Preparing your download…</source><target>Letöltés előkészítése…</target></segment></unit>
+    <unit id="download.done"><segment state="final"><source>Download started.</source><target>A letöltés elindult.</target></segment></unit>
+    <unit id="download.error"><segment state="final"><source>The download failed. Please try again.</source><target>Sikertelen letöltés. Próbáld újra.</target></segment></unit>
+    <unit id="download.singleHint"><segment state="final"><source>One file containing all records.</source><target>Az összes rekord egyetlen fájlban.</target></segment></unit>
+    <unit id="download.zipHint"><segment state="final"><source>One complete file per dataset in a ZIP archive.</source><target>Egy ZIP-archívum, benne adatkészletenként egy teljes fájl.</target></segment></unit>
+    <unit id="developer"><segment state="final"><source>For developers</source><target>Fejlesztőknek</target></segment></unit>
+    <unit id="developer.script"><segment state="final"><source>Pagination script</source><target>Lapozó szkript</target></segment></unit>
+    <unit id="developer.example"><segment state="final"><source>API example</source><target>API-példa</target></segment></unit>
+    <unit id="tokens.demo"><segment state="final"><source>Demo token</source><target>Demótoken</target></segment></unit>
+    <unit id="tokens.demoInfo"><segment state="final"><source>Create a token for 15 minutes. Only this browser session can manage it. Register a personal account for longer access.</source><target>Hozz létre egy 15 percig érvényes tokent. Csak ebből a böngésző-munkamenetből kezelhető. Hosszabb használathoz regisztrálj saját fiókot.</target></segment></unit>
+    <unit id="tokens.demoAccess"><segment state="final"><source>Demo · 15 min</source><target>Demó · 15 perc</target></segment></unit>
+    <unit id="tokens.demoCreate"><segment state="final"><source>Create demo token</source><target>Demótoken létrehozása</target></segment></unit>
+    <unit id="tokens.catalog"><segment state="final"><source>Download data</source><target>Adatok letöltése</target></segment></unit>
+    <unit id="tokens.activeHint"><segment state="final"><source>To download files here, select your token by name. You only need the secret for external applications.</source><target>A webhelyen a letöltéshez elég kiválasztanod a tokent. A titkos kulcs csak külső alkalmazásokhoz szükséges.</target></segment></unit>
+    <unit id="tokens.secretHint"><segment state="final"><source>Save the secret now if you plan to use the API in another application. You cannot retrieve it later.</source><target>Mentsd el most a titkos kulcsot, ha másik alkalmazásból is szeretnéd használni az API-t. Később nem kérheted le újra.</target></segment></unit>
+  </file>
+</xliff>

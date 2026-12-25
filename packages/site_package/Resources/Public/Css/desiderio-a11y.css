@@ -1,5 +1,11 @@
+/* Keep the contrast halo and the original 2px outline until a site or
+   visitor chooses a specific ring width. */
+body[data-focus-ring]:not([data-focus-ring="preset"]) {
+    --lab-focus-width: var(--d-ring-width);
+}
+
 .content-highlight__cta:focus-visible {
-    outline: 2px solid var(--ring, currentColor);
+    outline: var(--lab-focus-width, 2px) solid var(--ring, currentColor);
     outline-offset: 2px;
     box-shadow: 0 0 0 3px color-mix(in oklch, var(--ring, currentColor) 50%, transparent);
 }
@@ -7,7 +13,7 @@
 .desiderio-content-element :where(a, button, input, select, textarea, summary):focus-visible,
 [data-slot="button"]:focus-visible,
 [data-slot="input"]:focus-visible {
-    outline: 2px solid var(--ring, currentColor) !important;
+    outline: var(--lab-focus-width, 2px) solid var(--ring, currentColor) !important;
     outline-offset: 2px !important;
     box-shadow: 0 0 0 3px color-mix(in oklch, var(--ring, currentColor) 50%, transparent) !important;
 }
@@ -24,7 +30,7 @@ a[href^="/success-stories/"] {
 }
 
 .gallery__thumb:focus-visible {
-    outline: 2px solid var(--ring, currentColor) !important;
+    outline: var(--lab-focus-width, 2px) solid var(--ring, currentColor) !important;
     outline-offset: 2px !important;
     box-shadow: 0 0 0 3px color-mix(in oklch, var(--ring, currentColor) 50%, transparent) !important;
 }
@@ -44,13 +50,22 @@ a[href^="/success-stories/"] {
 }
 
 .desiderio-footer__wordmark:focus-visible {
-    outline: 2px solid var(--ring, currentColor);
+    outline: var(--lab-focus-width, 2px) solid var(--ring, currentColor);
     outline-offset: 2px;
 }
 
 /* The Powermail field wrapper already supplies an 8px gap. */
 .d-powermail :where([data-powermail-field-error]:not(:empty)) {
     margin-top: 0;
+}
+
+/* Keep HTML comments and Fluid operators legible as the characters readers copy. */
+.code-block__code {
+    font-variant-ligatures: none;
+}
+
+.code-block .code-block__code .token.comment {
+    color: color-mix(in oklch, var(--d-code-comment) 75%, var(--foreground));
 }
 
 .technical-features-page .content-grid .content-grid__item {
@@ -79,4 +94,109 @@ a[href^="/success-stories/"] {
 
 .technical-features-page .content-grid .content-grid__link {
     min-block-size: 2.75rem;
+}
+
+/* Keep Coolify diagrams compact and let the lightbox show the original SVG. */
+.textmedia--media-above .d-lightbox[data-d-lightbox-src*="/developer-tools/coolify-"] {
+    max-width: 36rem;
+}
+
+/* Override the article layout's fixed diagram width on narrow screens. */
+body[data-page-layout="1"] .desiderio-section.textmedia--media-above .d-lightbox[data-d-lightbox-src*="/developer-tools/"][data-d-lightbox-src*=".svg"] .textmedia__media {
+    width: 100%;
+    max-width: 100%;
+}
+
+/* Keep the lab wordmark legible beside all four mobile controls. */
+@media (max-width: 26.25rem) {
+    .desiderio-header .desiderio-header__inner { column-gap: .375rem; }
+    .desiderio-header .desiderio-header__logo { gap: .375rem; }
+    .desiderio-header .desiderio-header__actions { gap: .25rem; }
+    .desiderio-header .desiderio-header__lang-summary {
+        min-width: 2.5rem;
+        padding-inline: .125rem;
+        gap: .125rem;
+    }
+    .desiderio-header .desiderio-header__wordmark { font-size: clamp(1rem, 5vw, 1.125rem); }
+}
+
+@media (max-width: 20rem) {
+    .desiderio-header > .desiderio-container { padding-inline: .5rem; }
+    .desiderio-header .desiderio-header__actions { gap: 0; }
+    .desiderio-header .desiderio-header__brand-mark { width: 1.375rem; height: 1.375rem; }
+}
+
+@media (max-width: 17.5rem) {
+    .desiderio-header .desiderio-header__inner { display: flex; flex-wrap: wrap; row-gap: .25rem; }
+    .desiderio-header .desiderio-header__actions { margin-inline-start: auto; }
+}
+
+/* A query can stay open across page loads. Give it its own line. */
+@media (max-width: 32rem) {
+    .desiderio-header__inner:has(.desiderio-header__search:not(.desiderio-header__search--collapsed)) {
+        padding-block-end: 3.75rem;
+    }
+    .desiderio-header .desiderio-header__search:not(.desiderio-header__search--collapsed) {
+        position: absolute;
+        inset: auto 0 .75rem;
+        width: 100%;
+        transition: none;
+    }
+}
+
+/* Keep the diagram on the same reading edge as its heading and cards. */
+.textmedia--media-above .d-lightbox:is([data-d-lightbox-src*="/developer-tools/"], [data-d-lightbox-src*="dev-companion-skills"])[data-d-lightbox-src*=".svg"]:not([data-d-lightbox-src*="/coolify-"]) {
+    display: block;
+    inline-size: min(100%, 52rem);
+}
+
+/* Mini-Mi shares its editable list with the feature split. Put the workflow
+   before its steps and preserve the illustration's native aspect ratio. */
+.feature-split__grid:has(.feature-split__image[src*="t3ops-illustration-workspace"]) {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--d-spacing-md);
+
+    .feature-split__copy { display: contents; }
+    .feature-split__description { margin-block-start: 0; }
+    .feature-split__media { inline-size: min(100%, 52rem); margin-inline: auto; }
+    .feature-split__image { aspect-ratio: auto; object-fit: contain; }
+    .feature-split__list {
+        order: 1;
+        flex-flow: row wrap;
+        margin-block-start: 0;
+    }
+    .feature-split__item {
+        flex: 1 1 max(17rem, 30%);
+        min-inline-size: 0;
+        padding: var(--d-spacing-lg);
+        border: 1px solid var(--border);
+        border-radius: var(--d-radius-lg);
+        background: var(--card);
+        color: var(--card-foreground);
+    }
+}
+
+/* Start the opening text at full contrast while keeping its movement. */
+@media (prefers-reduced-motion: no-preference) {
+    :is(.desiderio-main > .desiderio-section, .desiderio-main > * > .desiderio-section,
+        .desiderio-corporate-template__content > .desiderio-section):first-of-type > .desiderio-container > * > *,
+    .desiderio-main > .desiderio-page-title-container > * > * {
+        animation-name: d-enter-media !important;
+    }
+}
+
+/* These T3 Code captures have black backgrounds. The two documentation
+   images also contain a baked-in spotlight. Lift their shadows in both
+   the responsive previews and the full-size view, preserving the originals. */
+img[src*="t3-code-desktop-55e626c5"] {
+    filter: brightness(1.15) contrast(.82);
+}
+
+img:is([src*="t3-code-right-panel-59379b47"], [src*="t3-code-provider-instance-card-3e718c00"]) {
+    filter: brightness(2.15) contrast(.84);
+}
+
+/* Interpolating inverted text and fill colours briefly removes the contrast. */
+.header-page__actions [data-slot="button"][data-variant="default"] {
+    transition-property: transform, box-shadow;
 }

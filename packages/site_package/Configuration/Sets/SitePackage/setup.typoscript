@@ -3,6 +3,11 @@
 #
 config.admPanel = 1
 
+# The translated home SEO titles already contain the Desiderio name.
+[site("identifier") == "desiderio" && page["uid"] == 505]
+config.showWebsiteTitle = 0
+[END]
+
 plugin.tx_news.view.partialRootPaths.100 = EXT:desiderio/Resources/Private/Partials/
 plugin.tx_blog.view.partialRootPaths.100 = EXT:desiderio/Resources/Private/Partials/
 
@@ -13,10 +18,18 @@ tt_content.sitepackage_typewrightdiagram =< lib.contentElement
 tt_content.sitepackage_typewrightdiagram.templateName = TypewrightDiagram
 
 [site("identifier") == "desiderio"]
+# The winter guide is a recording workspace with an empty public parent.
+plugin.tx_seo.config.xmlSitemap.sitemaps.pages.config.excludePagesRecursive := addToList(10844)
 page.includeCSS.sitePackageDesiderioA11y = EXT:site_package/Resources/Public/Css/desiderio-a11y.css
+page.includeCSS.sitePackageDesiderioHorizon = EXT:site_package/Resources/Public/Css/desiderio-horizon.css
+page.bodyTagCObject.47 = USER
+page.bodyTagCObject.47.userFunc = Webconsulting\SitePackage\StartPage\SectionLevel->bodyAttribute
+page.10.paths.110 = EXT:site_package/Resources/Private/Desiderio/Templates/
+page.includeCSS.labSections = EXT:site_package/Resources/Public/Css/lab-sections.css
+page.includeCSS.labFilmPreview = EXT:site_package/Resources/Public/Css/film-preview.css
+page.includeJSFooter.labFilmPreview = EXT:site_package/Resources/Public/JavaScript/film-preview.js
+page.includeJSFooter.labFilmPreview.defer = 1
 page.includeCSS.sitePackageSystemPages = EXT:site_package/Resources/Public/Css/system-pages.css
-page.includeJSFooter.sitePackageDesiderioPowermailA11y = EXT:site_package/Resources/Public/JavaScript/desiderio-powermail-a11y.js
-page.includeJSFooter.sitePackageDesiderioPowermailA11y.defer = 1
 
 plugin.tx_powermail.view.partialRootPaths.2000000 = EXT:site_package/Resources/Private/Extensions/Powermail/Partials/
 [END]
@@ -50,10 +63,66 @@ tt_content.blog_footer.templateName = BlogPlugin
 # robots.txt at the host root names the sitemap of every site on the host
 # (crawlers read /robots.txt only; the other sites live below paths of the
 # same host). Classes/Seo/HostSitemaps.php. QA4, 2026-12-06.
+# Result and filter URLs of the searches are closed to crawlers: every filter
+# links to more combinations, and GPTBot and ClaudeBot followed them 15,000
+# times in four hours (2026-12-20). The search pages without parameters stay
+# open. The wildcard covers every site of the host, the plain prefixes serve
+# crawlers without wildcards. Rules come before "Allow: /" for readers that
+# take the first match.
 [site("identifier") == "desiderio"]
+desiderioRobotsTxt.10.value (
+User-agent: *
+Disallow: /*?*tx_solr
+Disallow: /search/?
+Disallow: /de/suche/?
+Disallow: /zh/search/?
+Disallow: /hu/kereses/?
+Disallow: /ai/agentic-skills/find/?
+Disallow: /de/ai/agentic-skills/find/?
+Disallow: /zh/ai/agentic-skills/find/?
+Disallow: /hu/ai/agentic-skills/find/?
+Allow: /
+Sitemap: {site:base}{$desiderio.seo.sitemapPath}
+)
 desiderioRobotsTxt.20 = USER
 desiderioRobotsTxt.20 {
   if.isTrue = {$desiderio.seo.robotsTxtEnabled}
   userFunc = Webconsulting\SitePackage\Seo\HostSitemaps->render
 }
+[END]
+
+[site("identifier") == "desiderio" && page["slug"] == "/desiderio/styleguide"]
+page.includeCSS.desiderioSamples = EXT:desiderio/Resources/Public/Css/preset-samples.css
+page.includeCSS.desiderioGuide = EXT:site_package/Resources/Public/Css/desiderio-guide.css
+page.includeJSFooter.desiderioGuide = EXT:site_package/Resources/Public/JavaScript/desiderio-guide.js
+page.includeJSFooter.desiderioGuide.defer = 1
+[END]
+
+# Render film screenshots inside the transcript's section. The Stage Wall
+# assigns one grid cell per record, so a second root would escape its cell.
+[site("identifier") == "desiderio"]
+lib.labWalkthrough = FLUIDTEMPLATE
+lib.labWalkthrough {
+  file = EXT:site_package/Resources/Private/Walkthrough/Overview.html
+  dataProcessing.10 = Webconsulting\SitePackage\Walkthrough\WalkthroughProcessor
+}
+tt_content.stdWrap.append = COA
+tt_content.stdWrap.append {
+  if.value = desiderio_gallery
+  if.isInList.field = CType
+  10 < lib.labWalkthrough
+}
+[END]
+
+[site("identifier") == "desiderio" && page["slug"] == "/desiderio/extensions"]
+tt_content.stdWrap.append.if.value := addToList(menu_subpages)
+[END]
+
+[site("identifier") == "desiderio" && page["slug"] == "/resources/ai-predictions-2027"]
+# This external talk has no Lab transcript.
+tt_content.stdWrap.append.if.value := addToList(desiderio_featurevideo)
+[END]
+
+[site("identifier") == "desiderio"]
+tt_content.stdWrap.postUserFunc = Webconsulting\SitePackage\Media\ExternalMedia->defer
 [END]

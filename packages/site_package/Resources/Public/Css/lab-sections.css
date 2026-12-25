@@ -1,0 +1,584 @@
+/* One opening sequence for the lab. Only the leading section is a hero.
+   Keep the home stage, example content further down and independent sites intact. */
+body[data-lab-level] #main-content {
+    --lab-measure: 72rem;
+    --lab-title: clamp(2rem, 1.65rem + 1.4vw, 3rem);
+    --lab-space: var(--d-spacing-8);
+    --lab-gap: var(--d-spacing-6);
+    --lab-lead: var(--d-text-lg);
+}
+body[data-lab-level="section"] #main-content {
+    --lab-measure: 80rem;
+    --lab-title: clamp(2.25rem, 1.6rem + 2.5vw, 4rem);
+    --lab-space: clamp(var(--d-spacing-8), 5vw, var(--d-spacing-16));
+    --lab-gap: var(--d-spacing-8);
+    --lab-lead: var(--d-text-xl);
+}
+body[data-lab-level="overview"] #main-content {
+    --lab-measure: 76rem;
+    --lab-title: clamp(2.125rem, 1.6rem + 2vw, 3.5rem);
+    --lab-space: var(--d-spacing-10);
+    --lab-gap: var(--d-spacing-8);
+}
+
+/* The lab's opening sequence has a shorter rhythm than a full section.
+   Carry the site settings through without changing the default composition. */
+body[data-lab-level][data-container="narrow"] #main-content { --lab-measure: 48rem; }
+body[data-lab-level][data-container="full"] #main-content { --lab-measure: none; }
+body[data-lab-level][data-density="compact"] #main-content {
+    --lab-space: var(--d-spacing-6);
+    --lab-gap: var(--d-spacing-4);
+}
+body[data-lab-level][data-density="spacious"] #main-content {
+    --lab-space: max(var(--d-spacing-12), min(7vw, var(--d-spacing-20)));
+    --lab-gap: var(--d-spacing-10);
+}
+
+/* Keep opening text readable during motion, including guides without a film.
+   The player handles its own transition, independent of the scroll position. */
+body[data-lab-level] #main-content {
+    & :is(.header-page, .header-section):first-of-type :is(.header-page__inner, .header-section__inner) > * {
+        animation-name: d-enter-media;
+    }
+    & .feature-video--default > .desiderio-container { animation: none; }
+}
+
+body[data-lab-level] #main-content:is(:has(.feature-video), :has(.hero--split), :has(.hero-saas), :has(.category-cards)) {
+    & > .desiderio-container:has([data-slot="page-header"]) { max-width: var(--lab-measure); }
+    & [data-slot="page-header"] {
+        padding-block: var(--lab-space) 0;
+        max-width: var(--lab-measure);
+        margin-inline: auto;
+    }
+    & [data-slot="page-header"] h1 {
+        font-size: var(--lab-title);
+        /* Keep descenders inside the title before the next section paints its background. */
+        line-height: 1.18;
+        text-align: start;
+        text-wrap: balance;
+    }
+    /* One heading group, even when TYPO3 emits the page title separately. */
+    &:has(.desiderio-corporate-template__content > .header-section:first-of-type) {
+        & .desiderio-page-title-container [data-slot="separator"] { display: none; }
+        & .header-section:first-of-type { padding-block-end: 0; }
+        & .header-section:first-of-type + a[id] + .feature-video::before,
+        & .header-section:first-of-type + a[id] + .feature-video::after { content: none; }
+    }
+    /* Pages with a separate h1 use the opening section as a deck. */
+    &:has([data-slot="page-header"]) .desiderio-section.header-section:first-of-type {
+        padding-block-start: var(--d-spacing-3);
+        & .header-section__title { font-size: var(--d-text-xl); line-height: 1.3; letter-spacing: normal; }
+        & .header-section__eyebrow { margin-bottom: var(--d-spacing-2); }
+    }
+    & :is(.hero-saas__content, .hero__content) > [data-slot="badge"]:not(.lab-film-stage *) {
+        margin-block-end: var(--d-spacing-3);
+    }
+    & :is(.desiderio-corporate-template__content, .desiderio-blog-list__content)
+        > :is(.header-section, .header-page, :is(.hero--split, .hero-saas, .hero-illustration, .hero-stats):not(:has(~ .feature-video))):first-of-type {
+        padding-block: var(--lab-space);
+        text-align: start;
+        & > .desiderio-container {
+            max-width: var(--lab-measure);
+            margin-inline: auto;
+        }
+        & :is(.hero__grid, .hero-illustration__grid, .hero-stats__grid),
+        &.hero-saas > .desiderio-container {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr);
+            align-items: center;
+            gap: var(--lab-gap);
+        }
+        & :is(.hero__content, .hero-saas__content, .hero-illustration__content, .hero-stats__copy, .header-section__inner, .header-page__inner) {
+            min-width: 0;
+            text-align: start;
+            margin: 0;
+            max-width: 48rem;
+            order: 0;
+        }
+        & :is(.hero__headline, .hero-saas__headline, .hero-illustration__headline, .hero-stats__headline, .header-section__title, .header-page__title) {
+            font-size: var(--lab-title);
+            line-height: 1.08;
+            letter-spacing: -.035em;
+            font-weight: var(--d-weight-bold);
+            overflow-wrap: anywhere;
+            text-wrap: balance;
+            margin-block: 0;
+        }
+        & :is(.hero__subheadline, .hero-saas__subheadline, .hero-illustration__subheadline, .hero-stats__description, .header-section__subtitle, .header-page__description) {
+            margin-block: var(--d-spacing-4) 0;
+            max-width: 62ch;
+            font-size: var(--lab-lead);
+            line-height: 1.5;
+            text-wrap: pretty;
+        }
+        & [data-slot="action-group"] { justify-content: flex-start; margin-block-start: var(--d-spacing-6); }
+        & :is(.hero__media, .hero-saas__preview, .hero-illustration__media, .hero-stats__cards) {
+            margin: 0;
+            min-width: 0;
+            order: 1;
+        }
+        & :is(.hero__media:empty, .hero__media:not(:has(img, video))) { display: none; }
+        & :is(.hero__image, .hero-saas__dashboard, .hero-illustration__image) {
+            display: block;
+            width: 100%;
+            height: auto;
+            max-height: 24rem;
+            aspect-ratio: 16 / 10;
+            object-fit: contain;
+            border: 1px solid var(--border);
+            border-radius: var(--d-radius-xl);
+            background: var(--muted);
+            box-shadow: var(--d-shadow-sm);
+        }
+        /* Keep the native proportions of the model diagrams, including on phones. */
+        & .hero-illustration__image[src*="/developer-tools/"][src*=".svg"] {
+            aspect-ratio: auto;
+            max-width: 27rem;
+            background: transparent;
+        }
+        & .hero__image { object-fit: cover; }
+        & .hero-saas__trust { grid-column: 1 / -1; order: 2; }
+        @media (min-width: 56rem) {
+            & .hero__grid:has(.hero__media :is(img, video)),
+            & .hero-illustration__grid:has(.hero-illustration__media img),
+            & .hero-stats__grid:has(.hero-stats__cards),
+            &.hero-saas > .desiderio-container:has(.hero-saas__preview) {
+                grid-template-columns: minmax(0, 1.08fr) minmax(0, 1fr);
+            }
+        }
+    }
+
+    /* Standalone films only. The opening grids place the player and caption themselves. */
+    & .feature-video--default:not([data-sw="film"], .lab-film-stage *) {
+        padding-block: var(--lab-gap);
+        & > .desiderio-container {
+            max-width: var(--lab-measure);
+            display: grid;
+            align-items: center;
+            gap: var(--lab-gap);
+        }
+        & .feature-video__intro {
+            margin: 0;
+            max-width: 64ch;
+            text-align: start;
+            align-items: flex-start;
+        }
+        & .feature-video__intro :is(.d-section-intro__heading, .d-section-intro__lead, .feature-video__eyebrow) {
+            text-align: start;
+            margin-inline: 0;
+            overflow-wrap: anywhere;
+        }
+        & .feature-video__player { width: 100%; min-width: 0; margin: 0; }
+        @media (min-width: 56rem) {
+            &:not([data-container="narrow"] *) {
+                & > .desiderio-container:has(.feature-video__intro) {
+                    grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr);
+                }
+                & .feature-video__player { grid-row: 1; grid-column: 1; }
+                & .feature-video__intro { grid-row: 1; grid-column: 2; }
+            }
+            & .feature-video__note { grid-column: 1 / -1; }
+        }
+    }
+    /* Keep the transcript close to its film. */
+    & .lab-transcript {
+        padding-block: var(--d-spacing-3) var(--lab-space);
+        & > .desiderio-container { max-width: var(--lab-measure); }
+    }
+    /* Balance plain sections across the boundary, with or without a TYPO3 anchor.
+       Keep specificity below Desiderio's inset panels, which need their own padding. */
+    :where(& .lab-transcript, & .lab-transcript + a[id]) + .desiderio-section.bg-background {
+        padding-block-start: var(--lab-space);
+    }
+}
+
+/* The home stage and inner pages with a film share one centered opening. */
+:root:not([data-lab-home]) .desiderio-stage-wall [data-sw="hero"],
+body[data-lab-level] .lab-film-stage,
+body[data-lab-level] .desiderio-corporate-template__content > .lab-extension-hero,
+body[data-lab-level] .desiderio-corporate-template__content > :is(.hero--split, .hero-saas, .hero-illustration, .hero-stats):first-of-type:has(~ .feature-video) {
+    --sw-display: clamp(2rem, 1.65rem + 1.4vw, 3rem);
+    --sw-ink-soft: color-mix(in oklch, var(--foreground) 72%, var(--muted-foreground));
+    :root.dark & {
+        --sw-ink-soft: color-mix(in oklch, var(--foreground) 78%, var(--muted-foreground));
+    }
+    & :is(.hero__content, .hero-saas__content, .hero-illustration__content, .hero-stats__copy) {
+        justify-self: center;
+        /* A set width, not shrink-to-fit: when the web font arrives the
+           lines reflow inside the box instead of moving the box (CLS). */
+        width: min(100%, 60rem);
+        min-width: 0;
+        padding-block: clamp(1.5rem, 3vw, 3rem) var(--d-spacing-8);
+        text-align: center;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+    }
+
+    & :is(.hero__headline, .hero-saas__headline, .hero-illustration__headline, .hero-stats__headline) {
+        margin-block: 1rem;
+        font-size: var(--sw-display);
+        font-weight: 700;
+        line-height: 1.08;
+        letter-spacing: -0.035em;
+        text-wrap: balance;
+        overflow-wrap: anywhere;
+        max-width: 18ch;
+    }
+
+    /* The headline is lit from above: full ink at the top, a softer ink at
+       the bottom (still far above 4.5:1). Solid ink where clip-text is
+       missing. */
+    @supports ((-webkit-background-clip: text) or (background-clip: text)) {
+        & :is(.hero__headline, .hero-saas__headline, .hero-illustration__headline, .hero-stats__headline) {
+            background-image: linear-gradient(180deg, var(--foreground) 30%, var(--sw-ink-soft) 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            /* Descenders of the last line stay inside the painted box. */
+            padding-block-end: 0.06em;
+        }
+    }
+
+    & :is(.hero__subheadline, .hero-saas__subheadline, .hero-illustration__subheadline, .hero-stats__description) {
+        max-width: var(--lab-hero-lead-width, 62ch);
+        margin: 0 auto var(--d-spacing-6);
+        font-size: var(--d-text-lg);
+        line-height: 1.5;
+        text-wrap: pretty;
+    }
+
+    & :is(.hero__actions, .hero-saas__actions, .hero-illustration__actions, .hero-stats__actions) {
+        justify-content: center;
+        gap: 0.75rem;
+    }
+
+    & :is(.hero__actions, .hero-saas__actions, .hero-illustration__actions, .hero-stats__actions) > [data-slot="button"] {
+        min-height: 2.75rem;
+        padding-inline: 1.375rem;
+    }
+
+    @media (max-width: 47.99rem) {
+        & :is(.hero__actions, .hero-saas__actions, .hero-illustration__actions, .hero-stats__actions) {
+            width: 100%;
+            flex-direction: column;
+            align-items: stretch;
+        }
+
+        & :is(.hero__actions, .hero-saas__actions, .hero-illustration__actions, .hero-stats__actions) > [data-slot="button"] {
+            width: 100%;
+        }
+
+        & :is(.hero__headline, .hero-saas__headline, .hero-illustration__headline, .hero-stats__headline) {
+            max-width: none;
+        }
+    }
+}
+
+/* When the video belongs to a later chapter, keep the chapter in place.
+   Stack the opening image or statistics directly below the centered copy. */
+body[data-lab-level] #main-content .desiderio-corporate-template__content > :is(.hero--split, .hero-saas, .hero-illustration, .hero-stats):first-of-type:has(~ .feature-video) {
+    padding-block: 0 var(--lab-space);
+    & :is(.hero__grid, .hero-illustration__grid, .hero-stats__grid) {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 0;
+    }
+    & :is(.hero__content, .hero-saas__content, .hero-illustration__content, .hero-stats__copy) { margin: 0 auto; }
+    & :is(.hero__media, .hero-saas__preview, .hero-illustration__media, .hero-stats__cards) {
+        width: min(100%, 48rem);
+        margin: 0 auto;
+        order: 1;
+    }
+    & [data-slot="badge"] { margin-block-end: 0; }
+}
+
+/* Only the two opening records participate in this grid. The original hero
+   image keeps its alt text and responsive sources. The rest of the page and
+   any later films keep their own layout. */
+body[data-lab-level] #main-content .lab-film-stage {
+    --d-seam-line: none;
+    --d-seam-mark: none;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    column-gap: var(--d-spacing-6);
+    width: min(100% - 2 * var(--d-spacing-4), 72rem);
+    margin-inline: auto;
+    padding-block-end: var(--d-spacing-4);
+
+    & > .desiderio-section,
+    & > .desiderio-section > .desiderio-container,
+    & :is(.hero__grid, .hero-illustration__grid, .feature-video__layout, .feature-video__text) {
+        display: contents;
+        animation: none;
+    }
+    & > a[id] {
+        grid-area: 1 / 1;
+        place-self: start;
+        scroll-margin-top: var(--d-header-height);
+    }
+    & > .desiderio-section ~ a[id] { grid-row: 2; }
+    & :is(.hero__content, .hero-saas__content, .hero-illustration__content) {
+        grid-area: 1 / 1 / 2 / -1;
+        margin: 0;
+        max-width: 100%;
+    }
+    & :is(.feature-video--default .feature-video__player, .feature-video__media) {
+        grid-area: 2 / 1 / 3 / -1;
+        align-self: center;
+        min-width: 0;
+    }
+    & .feature-video__player {
+        padding: clamp(.375rem, .2rem + .4vw, .625rem);
+        border-radius: var(--d-radius-xl);
+        border: 1px solid var(--border);
+        background: var(--card);
+        box-shadow: var(--d-surface-shadow);
+    }
+    & .feature-video__intro {
+        grid-area: 3 / 1;
+        margin: var(--d-spacing-6) auto 0;
+        min-width: 0;
+        overflow-wrap: anywhere;
+        text-align: center;
+    }
+    & .feature-video__intro .d-section-intro__heading {
+        font-size: clamp(1.5rem, 1.2rem + .75vw, 1.875rem);
+        letter-spacing: -.03em;
+    }
+    & .feature-video__intro .d-section-intro__lead {
+        font-size: var(--d-text-base);
+        line-height: 1.6;
+    }
+    & :is(.hero__media, .hero-saas__preview, .hero-illustration__media) {
+        grid-area: 4 / 1;
+        justify-self: center;
+        width: min(100%, 36rem);
+        min-width: 0;
+        margin: var(--d-spacing-6) 0 0;
+        &:not(:has(img)) { display: none; }
+        & img {
+            display: block;
+            width: 100%;
+            height: auto;
+            aspect-ratio: auto;
+            border: 1px solid var(--border);
+            border-radius: var(--d-radius-xl);
+            box-shadow: var(--d-shadow-sm);
+        }
+    }
+    & .feature-video__note, & .hero-saas__trust {
+        grid-column: 1 / -1;
+        margin-block-start: var(--d-spacing-4);
+    }
+
+    @media (min-width: 48rem) {
+        &:has(:is(.hero__media, .hero-saas__preview, .hero-illustration__media) img) {
+            grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+            & :is(.hero__media, .hero-saas__preview, .hero-illustration__media) {
+                grid-area: 3 / 2;
+                align-self: center;
+            }
+        }
+        & .feature-video__intro {
+            align-self: center;
+            margin-inline: 0;
+            text-align: start;
+            & > * { margin-inline: 0; text-align: start; }
+        }
+    }
+    @media (min-width: 56rem) {
+        &:not(:has(:is(.hero__media, .hero-saas__preview, .hero-illustration__media) img)):has(.feature-video__intro) {
+            grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr);
+            & .feature-video__player { grid-column: 1; }
+            & .feature-video__intro { grid-area: 2 / 2; margin-top: 0; }
+        }
+    }
+    /* The extension demo keeps its short caption and thumbnail beside the
+       film on laptops too. The full gallery stays below the transcript. */
+    &.lab-film-stage--extension {
+        & :is(.hero__subheadline, .hero-saas__subheadline) {
+            font-size: var(--d-text-base);
+            max-width: 70ch;
+            color: var(--muted-foreground);
+        }
+        & .feature-video__intro .d-section-intro__heading {
+            font-size: var(--d-text-xl);
+            margin-block: var(--d-spacing-2);
+        }
+        & .feature-video__intro .d-section-intro__lead {
+            font-size: var(--d-text-sm);
+            line-height: 1.5;
+        }
+        & :is(.hero__media, .hero-saas__preview) {
+            max-width: 24rem;
+            margin-top: var(--d-spacing-4);
+        }
+        @media (min-width: 56rem) {
+            &:has(> .feature-video--default) {
+                grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+                & .feature-video__player { grid-area: 2 / 1 / 4 / 2; }
+                & .feature-video__intro { grid-area: 2 / 2; margin-top: 0; align-self: end; }
+                & :is(.hero__media, .hero-saas__preview) { place-self: start; }
+            }
+        }
+    }
+    @media (min-width: 75rem) {
+        &:has(> .feature-video--default):has(:is(.hero__media, .hero-saas__preview, .hero-illustration__media) img) {
+            width: min(100% - 2 * var(--d-spacing-6), 84rem);
+            grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+            & .feature-video__player { grid-area: 2 / 1 / 4 / 2; }
+            & .feature-video__intro { grid-area: 2 / 2; margin-top: 0; }
+        }
+    }
+    /* A portrait film and its note form one narrow column. */
+    @media (min-width: 48rem) {
+        &:has(> .feature-video--portrait) {
+            max-width: 60rem;
+            grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr);
+            & .feature-video__media { grid-area: 2 / 1 / 4 / 2; }
+            & .feature-video__intro { grid-area: 2 / 2; align-self: end; margin-top: 0; }
+            & :is(.hero__media, .hero-saas__preview, .hero-illustration__media) {
+                grid-area: 3 / 2;
+                align-self: start;
+            }
+        }
+    }
+}
+
+body[data-lab-level] #main-content .desiderio-corporate-template__content > .lab-extension-hero {
+    padding-block: 0;
+    & .hero__content { margin-inline: auto; }
+    & .hero__subheadline { font-size: var(--d-text-base); }
+}
+
+/* The count and introduction already describe the catalogue film. */
+body[data-lab-catalog] #main-content:has(.desiderio-corporate-template__content > .header-section:first-of-type) {
+    --lab-measure: 64rem;
+    & [data-slot="page-header"] h1 {
+        font-size: var(--d-text-sm);
+        font-weight: var(--d-weight-medium);
+        letter-spacing: .02em;
+        color: var(--d-muted-foreground);
+    }
+    & .header-section:first-of-type .header-section__eyebrow,
+    & .feature-video--default .feature-video__intro { display: none; }
+    & .header-section:first-of-type .header-section__inner { max-width: none; }
+    & .header-section:first-of-type .header-section__title {
+        font-size: var(--lab-title);
+        line-height: 1.1;
+        letter-spacing: -.035em;
+    }
+    & .header-section:first-of-type .header-section__subtitle { max-width: 62ch; }
+    & .feature-video--default > .desiderio-container:has(.feature-video__intro) {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+
+/* Keep the lab's data series and legends in the same petrol palette as the
+   diagrams. Scope the tokens to figures so controls and other sites keep
+   their own theme. Heatmap levels need a sequential scale. */
+body[data-lab-level] #main-content figure:is(.chart, [class^="chart-"]) {
+    --chart-1: light-dark(#145e74, #74d4ef);
+    --chart-2: light-dark(#66c4e1, #1b7a95);
+    --chart-3: light-dark(#123340, #c4dce5);
+    --chart-4: #2ea1c2;
+    --chart-5: light-dark(#1b7a95, #66c4e1);
+
+    & svg {
+        --primary: var(--chart-1);
+    }
+
+    &.chart-heatmap {
+        --chart-1: light-dark(#cde8f0, #21323a);
+        --chart-2: light-dark(#66c4e1, #1d4959);
+        --chart-3: light-dark(#2ea1c2, #1b7a95);
+        --chart-4: light-dark(#1b7a95, #2ea1c2);
+        --chart-5: light-dark(#123340, #74d4ef);
+    }
+}
+
+/* Keep the registration actions and demo note in the form's reading column. */
+body[data-lab-level] #main-content .ce-fsc--femanager_registration {
+    & label:has(> [data-slot="checkbox"]) {
+        align-items: flex-start;
+        & ~ p { padding-inline-start: calc(1rem + var(--d-spacing-3)); }
+    }
+
+    & [data-slot="card-footer"] {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        gap: var(--d-spacing-2) var(--d-spacing-6);
+        & [data-variant="link"] {
+            padding-inline: 0;
+            height: auto;
+            min-height: 2rem;
+            white-space: normal;
+            text-align: center;
+            font-size: var(--d-text-sm);
+            text-decoration: underline;
+            text-decoration-color: var(--muted-foreground);
+            &:hover { text-decoration-color: currentColor; }
+        }
+        @media (min-width: 40rem) {
+            grid-template-columns: auto minmax(0, 1fr);
+            row-gap: 0;
+            & button { grid-row: span 2; }
+            & [data-variant="link"] {
+                justify-self: end;
+                text-align: end;
+            }
+        }
+    }
+
+    & ~ .callout-section.frame-space-before-joined:last-of-type .callout {
+        max-width: var(--container-2xl);
+        padding: var(--d-spacing-4);
+        & .callout__title {
+            font-size: var(--d-text-base);
+            line-height: 1.5;
+        }
+        & .callout__icon { block-size: calc(1.5 * var(--d-text-base)); }
+        @media (width < 40rem) {
+            & .callout__icon { grid-row: 1; }
+            & .callout__content { grid-column: 1 / -1; }
+        }
+    }
+}
+
+/* Lab edition, independent of the Composer package version. */
+.desiderio-footer__wordmark::after {
+    content: "1214";
+    content: "1214" / "Version 1214";
+    font: 600 .6875rem/1.35 var(--font-mono, monospace);
+    font-variant-numeric: tabular-nums;
+    letter-spacing: .035em;
+    color: var(--foreground);
+    background-color: color-mix(in oklch, var(--primary) 8%, var(--background));
+    border: 1px solid color-mix(in oklch, var(--foreground) 17%, transparent);
+    border-radius: .375rem;
+    padding: .0625rem .35rem;
+    margin-inline-start: .55rem;
+}
+
+/* The classic blog places the list and its introduction in the same column.
+   Let the introduction span the sidebar and keep one accessible page title. */
+body[data-lab-level] .desiderio-blog--classic:has(.desiderio-blog-list__content > .hero--split:first-of-type) {
+    & .desiderio-blog-classic__masthead {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip-path: inset(50%);
+        & > :not(h1) { display: none; }
+    }
+    & .desiderio-blog-classic__columns { row-gap: var(--lab-gap); }
+    & .desiderio-blog-list__content {
+        display: contents;
+        & > a[id] { position: absolute; }
+        & > .desiderio-section { grid-column: 1; }
+        & > .hero--split:first-of-type { grid-column: 1 / -1; }
+    }
+    @media (min-width: 64rem) {
+        & .desiderio-blog-classic__sidebar { grid-column: 2; grid-row: 2; }
+    }
+}

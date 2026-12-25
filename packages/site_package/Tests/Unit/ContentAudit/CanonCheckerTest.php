@@ -110,6 +110,20 @@ final class CanonCheckerTest extends TestCase
         self::assertNotContains('spelling', $this->rules($this->errors("GET /v2/sites/17/rota\nAuthorization: Bearer <token>", FieldRole::Card)));
     }
 
+    public function testGermanGlossaryPrefersModernTechTerms(): void
+    {
+        $warnings = static fn (array $findings): array => array_map(
+            static fn (Finding $finding): string => $finding->message,
+            array_filter($findings, static fn (Finding $finding): bool => !$finding->isError() && $finding->rule === 'glossary'),
+        );
+
+        self::assertContains('write "Content-Elemente", not "Inhaltselemente"', $warnings($this->checker()->check('244 Inhaltselemente für TYPO3.', FieldRole::Card, 'de', 'desiderio')));
+        self::assertContains('write "Dark Mode", not "dunklen Modus"', $warnings($this->checker()->check('Wechseln Sie in den dunklen Modus.', FieldRole::Card, 'de', 'desiderio')));
+        self::assertContains('write "Button", not "Schaltfläche"', $warnings($this->checker()->check('Klicken Sie auf die Schaltfläche.', FieldRole::Card, 'de', 'desiderio')));
+        self::assertContains('write "TYPO3 Lab", not "TYPO3-Labor"', $warnings($this->checker()->check('Das TYPO3-Labor läuft lokal.', FieldRole::Card, 'de', 'desiderio')));
+        self::assertSame([], $warnings($this->checker()->check('244 Content-Elemente im Dark Mode im TYPO3 Lab testen.', FieldRole::Card, 'de', 'desiderio')));
+    }
+
     public function testSkippedFieldsAreNotChecked(): void
     {
         self::assertSame([], $this->checker()->check('lucide:rocket color', FieldRole::Skip, 'en'));

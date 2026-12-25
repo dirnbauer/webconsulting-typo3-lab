@@ -1,0 +1,35 @@
+key: scormeltern
+parent: scorm
+slug: /desiderio/extensions/scorm/eltern
+title: &name
+  en: "A first smartphone"
+  de: "Das erste eigene Handy"
+  zh: "第一部手机"
+  hu: "Az első saját telefon"
+nav_title: *name
+description: &intro
+  en: "Decide which permissions an app needs, discuss game purchases and agree on family rules for the first week."
+  de: "Welche Rechte braucht eine App? Was kostet das Spiel wirklich? Entwickeln Sie gemeinsam eine Familienvereinbarung für die erste Woche."
+  zh: "应用需要哪些权限？游戏实际花费多少？为第一周制定一份家庭约定。"
+  hu: "Milyen hozzáférés kell egy alkalmazásnak? Mennyibe kerül a játék? Kössenek családi megállapodást az első hétre."
+blocks:
+  - id: intro
+    type: hero
+    eyebrow:
+      en: "Parents (9–12)"
+      de: "Eltern: 9–12-Jährige"
+      zh: "9 至 12 岁孩子的家长 · 10–12 分钟"
+      hu: "9–12 éves gyerekek szülei · 10–12 perc"
+    header: *name
+    text: *intro
+  - id: course
+    type: plugin
+    ctype: lms3scormplayer_scormplayeriframe
+    scorm:
+      name: 'Das erste eigene Handy'
+      file: eltern-v1.zip
+    flexform:
+      sDEF:
+        settings.runtimemode: all
+        settings.frameHeight: 720
+        settings.link: 't3://page?uid=@page:scorm#medien'

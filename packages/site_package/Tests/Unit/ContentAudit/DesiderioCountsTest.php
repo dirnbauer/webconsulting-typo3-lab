@@ -47,6 +47,8 @@ final class DesiderioCountsTest extends TestCase
         ['file' => 'ShowcaseSuccessStories.php', 'phrase' => 'Presets in use', 'reason' => 'how many presets one (fictional) customer uses'],
         ['file' => 'NewsDemoSeeder.php', 'phrase' => '6 Powermail demo forms', 'reason' => 'Powermail, not the Form Framework (canon powermail_forms)'],
         ['file' => 'NewsDemoSeeder.php', 'phrase' => '6 demo forms', 'reason' => 'the Powermail demo forms (canon powermail_forms)'],
+        ['file' => 'CivilizationAtlas.php', 'phrase' => '24 languages', 'reason' => 'the languages of the European Civilization Atlas, not of the lab'],
+        ['file' => 'CivilizationAtlas.php', 'phrase' => 'Languages', 'reason' => 'the Atlas in figures: its 24 languages'],
     ];
 
     /** @var array<string, int> */
@@ -299,6 +301,18 @@ final class DesiderioCountsTest extends TestCase
     }
 
     #[Test]
+    public function blogAndFilmUseCurrentDesiderioCounts(): void
+    {
+        $build = dirname(__DIR__, 3) . '/Build/';
+        $posts = json_decode((string)file_get_contents($build . 'Data/v14-blog/extension-posts.json'), true, 512, JSON_THROW_ON_ERROR);
+        $desiderio = array_column($posts['posts'], null, 'key')['desiderio'];
+        $article = json_encode($desiderio, JSON_THROW_ON_ERROR | JSON_PRETTY_PRINT);
+        self::assertStringContainsString('Fluid components', $article);
+        self::assertSame([], self::mismatches('extension-posts.json', $article));
+        self::assertSame([], self::mismatches('features.json', (string)file_get_contents($build . 'Film/data/features.json')));
+    }
+
+    #[Test]
     public function everyCountInDesiderioDemoContentFollowsTheCanon(): void
     {
         $files = self::sources();
@@ -313,7 +327,7 @@ final class DesiderioCountsTest extends TestCase
             // not copy: blank it out (keeping the line numbers).
             if (str_ends_with($file, '.payload.json')) {
                 $text = (string)preg_replace_callback(
-                    '/"expect"\s*:\s*\{[^{}]*\}/',
+                    '/"expect"\s*:\s*\{(?:[^"{}]|"(?:[^"\\\\]|\\\\.)*")*\}/',
                     static fn(array $m): string => (string)preg_replace('/[^\n]/', ' ', $m[0]),
                     $text,
                 );
@@ -349,13 +363,14 @@ final class DesiderioCountsTest extends TestCase
             '"chart_data": "[{\"label\":\"Atoms\",\"value\":17},{\"label\":\"Molecules\",\"value\":37},{\"label\":\"Layouts\",\"value\":4},{\"label\":\"Organisms\",\"value\":4}]",',
         ]));
         $all = implode("\n", $found);
-        self::assertCount(4, $found, $all);
+        self::assertCount(6, $found, $all);
+        self::assertSame(2, substr_count($all, 'states 17 atoms'), $all);
         self::assertSame(2, substr_count($all, 'states 37 molecules'), $all);
         self::assertSame(2, substr_count($all, 'states 62 components'), $all);
 
         $right = self::mismatches('chart-pie/fixture.json', implode("\n", [
-            '"segments": "Atoms | 17\nMolecules | 38\nLayouts | 4\nOrganisms | 4",',
-            '"chart_data": "[{\"label\":\"Atoms\",\"value\":17},{\"label\":\"Molecules\",\"value\":38},{\"label\":\"Layouts\",\"value\":4},{\"label\":\"Organisms\",\"value\":4}]",',
+            '"segments": "Atoms | 19\nMolecules | 39\nLayouts | 4\nOrganisms | 4",',
+            '"chart_data": "[{\"label\":\"Atoms\",\"value\":19},{\"label\":\"Molecules\",\"value\":39},{\"label\":\"Layouts\",\"value\":4},{\"label\":\"Organisms\",\"value\":4}]",',
             '"segments": "Hero | 21\nNavigation | 24",',
         ]));
         self::assertSame([], $right, implode("\n", $right));

@@ -27,21 +27,6 @@ sync:
         # and Examples/. Keep every node_modules tree out of source sync.
         - "node_modules"
         - "/vendor/webconsulting/docx-editor/node_modules"
-        # The desktop apps are separate projects that happen to live in this
-        # repository: nothing in composer.json or config/ refers to them, and
-        # the TYPO3 container never runs them. Pushing their build output
-        # through the sync is what made it time out mid-flush and drop files,
-        # which cost a vendor/autoload.php more than once. news-api-studio,
-        # which was most of it, has since been removed from the repository;
-        # these rules stay for news-native-studio and anything added later.
-        - "/apps/*/node_modules"
-        - "/apps/*/dist"
-        - "/apps/*/.next"
-        - "/apps/*/out"
-        - "/apps/news-native-studio/node_modules"
-        - "/apps/news-native-studio/dist"
-        - "/apps/news-native-studio/.next"
-        - "/apps/news-native-studio/out"
         # packages/ holds live development clones of our own extensions
         # (github.com/dirnbauer/*). Composer installs every one of them from its
         # GitHub repository into vendor/, so the container never reads a single

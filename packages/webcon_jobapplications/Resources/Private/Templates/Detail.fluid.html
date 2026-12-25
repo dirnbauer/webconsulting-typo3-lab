@@ -1,0 +1,128 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers"
+      xmlns:be="http://typo3.org/ns/TYPO3/CMS/Backend/ViewHelpers"
+      data-namespace-typo3-fluid="true">
+<f:layout name="Module" />
+<f:section name="Content">
+    <f:asset.css identifier="job-inbox" href="EXT:webcon_jobapplications/Resources/Public/Css/inbox.css" />
+    <f:if condition="{row}">
+        <f:then>
+            <header class="jobs-title">
+                <div>
+                    <h1>
+                        <f:if condition="{row.first_name} || {row.last_name}">
+                            <f:then>{row.first_name} {row.last_name}</f:then>
+                            <f:else>{l.anonymized} #{row.uid}</f:else>
+                        </f:if>
+                    </h1>
+                    <f:if condition="{row.posting}">
+                        <f:then>{row.title ?: l.unknown}<f:if condition="{row.division}"> · {row.division}</f:if></f:then>
+                        <f:else>{l.unsolicited}</f:else>
+                    </f:if>
+                </div>
+                <f:if condition="{admin}">
+                    <be:link.editRecord table="tx_jobapplications_domain_model_application" uid="{row.uid}" returnUrl="{returnUrl}" class="btn btn-default">
+                        <core:icon identifier="actions-document-edit" size="small" /> {l.edit}
+                    </be:link.editRecord>
+                </f:if>
+            </header>
+            <div class="jobs-detail">
+                <div>
+                    <section class="panel panel-default">
+                        <h2 class="panel-heading">{l.personal}</h2>
+                        <div class="panel-body">
+                            <dl class="jobs-data">
+                                <dt>{l.email}</dt>
+                                <dd><f:if condition="{row.email}"><f:then><a href="mailto:{row.email}">{row.email}</a></f:then><f:else>–</f:else></f:if></dd>
+                                <f:if condition="{row.phone}">
+                                    <dt>{l.phone}</dt><dd><a href="tel:{row.phone}">{row.phone}</a></dd>
+                                </f:if>
+                                <f:if condition="{row.address_street_and_number} || {row.address_addition} || {row.address_city} || {row.address_country} || {row.address_post_code}">
+                                    <dt>{l.address}</dt>
+                                    <dd>
+                                        <f:if condition="{row.address_street_and_number}">{row.address_street_and_number}<br /></f:if>
+                                        <f:if condition="{row.address_addition}">{row.address_addition}<br /></f:if>
+                                        <f:if condition="{row.address_post_code}">{row.address_post_code}</f:if> {row.address_city}
+                                        <f:if condition="{row.address_country}"><br />{row.address_country}</f:if>
+                                    </dd>
+                                </f:if>
+                            </dl>
+                        </div>
+                    </section>
+                    <section class="panel panel-default">
+                        <h2 class="panel-heading">{l.details}</h2>
+                        <div class="panel-body">
+                            <dl class="jobs-data">
+                                <dt>{l.received}</dt><dd><f:format.date format="d.m.Y H:i">{row.crdate}</f:format.date></dd>
+                                <f:if condition="{row.contactFirst} || {row.contactLast}">
+                                    <dt>{l.contact}</dt><dd>{row.contactFirst} {row.contactLast}</dd>
+                                </f:if>
+                                <f:if condition="{row.salary_expectation}">
+                                    <dt>{l.salary}</dt><dd>{row.salary_expectation}</dd>
+                                </f:if>
+                                <f:if condition="{row.earliest_date_of_joining}">
+                                    <dt>{l.available}</dt><dd><f:format.date format="d.m.Y">{row.earliest_date_of_joining}</f:format.date></dd>
+                                </f:if>
+                                <dt>{l.privacy}</dt><dd>{f:if(condition: row.privacy_agreement, then: l.yes, else: l.no)}</dd>
+                            </dl>
+                            <f:if condition="{row.message}">
+                                <hr />
+                                <strong>{l.message}</strong>
+                                <p class="jobs-message">{row.message}</p>
+                            </f:if>
+                        </div>
+                    </section>
+                </div>
+                <div>
+                    <section class="panel panel-default">
+                        <h2 class="panel-heading">{l.workflow}</h2>
+                        <div class="panel-body">
+                            <f:render partial="Status" arguments="{row: row, l: l}" />
+                            <f:if condition="{row.archived}"><span class="badge badge-secondary">{l.archived}</span></f:if>
+                            <f:if condition="{next}">
+                                <form method="post" action="{updateUrl}" class="mt-3">
+                                    <f:render partial="Identity" arguments="{row: row}" />
+                                    <label for="job-next" class="form-label">{l.change}</label>
+                                    <select name="status" id="job-next" class="form-select" required>
+                                        <option value="">{l.choose}</option>
+                                        <f:for each="{next}" key="id" as="name"><option value="{id}">{name}</option></f:for>
+                                    </select>
+                                    <button type="submit" class="btn btn-primary mt-2" name="operation" value="status">
+                                        <core:icon identifier="actions-check" size="small" /> {l.save}
+                                    </button>
+                                </form>
+                            </f:if>
+                            <f:if condition="{editable}">
+                                <hr />
+                                <form method="post" action="{updateUrl}">
+                                    <f:render partial="Identity" arguments="{row: row}" />
+                                    <f:if condition="{row.archived}">
+                                        <f:then><button type="submit" class="btn btn-default" name="operation" value="restore"><core:icon identifier="actions-undo" size="small" /> {l.restore}</button></f:then>
+                                        <f:else><button type="submit" class="btn btn-default" name="operation" value="archive"><core:icon identifier="actions-archive" size="small" /> {l.archiveAction}</button></f:else>
+                                    </f:if>
+                                </form>
+                            </f:if>
+                        </div>
+                    </section>
+                    <section class="panel panel-default">
+                        <h2 class="panel-heading">{l.documents} <span class="badge badge-secondary">{files -> f:count()}</span></h2>
+                        <div class="panel-body">
+                            <f:if condition="{files}">
+                                <f:then>
+                                    <f:for each="{files}" as="file">
+                                        <a href="{file.url}" class="d-block" download>
+                                            <core:icon identifier="actions-download" size="small" /> {file.name}
+                                            <span class="jobs-meta">{l.{file.field}} · <f:format.bytes value="{file.size}" /></span>
+                                        </a>
+                                    </f:for>
+                                </f:then>
+                                <f:else>{l.noFiles}</f:else>
+                            </f:if>
+                        </div>
+                    </section>
+                </div>
+            </div>
+        </f:then>
+        <f:else><f:be.infobox title="{l.missing}" /></f:else>
+    </f:if>
+</f:section>
+</html>
