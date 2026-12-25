@@ -33,13 +33,13 @@ async function background(image) {
 }
 
 const diagrams = {
-  "/dev-tools/t3-code/": ["t3-code-remote"],
-  "/dev-tools/openidea-t3-idea/": ["openidea-t3-idea"],
-  "/dev-tools/local-models/": ["local-model-stack"],
-  "/dev-tools/local-models/hardware/": ["hardware-four-machines"],
-  "/dev-tools/local-models/inkling-small/": ["inkling-small-routes"],
-  "/dev-tools/local-models/qwen-4-35b/": ["qwen-4-35b-memory"],
-  "/resources/hosting-with-coolify/": ["coolify-release-wc", "coolify-sites-wc", "coolify-servers-wc"],
+  "/developers/t3-code/": ["t3-code-remote"],
+  "/developers/openidea-t3-idea/": ["openidea-t3-idea"],
+  "/developers/local-models/": ["local-model-stack"],
+  "/developers/local-models/hardware/": ["hardware-four-machines"],
+  "/developers/local-models/inkling-small/": ["inkling-small-routes"],
+  "/developers/local-models/qwen-4-35b/": ["qwen-4-35b-memory"],
+  "/developers/hosting-with-coolify/": ["coolify-release-wc", "coolify-sites-wc", "coolify-servers-wc"],
   "/agent-nexus/poppy/": ["poppy-flow-v1"],
   "/ai/agentic-skills/": ["frontend-dev-companion-skills"],
   "/software/t3-ops/": ["frontend-feature-t3ops-illustration-release-flow", "frontend-feature-t3ops-illustration-workspace"],
@@ -72,10 +72,30 @@ for (const [url, names] of Object.entries(diagrams)) {
   });
 }
 
+test("Hungarian Archify controls in the full viewer", async ({ page }) => {
+  await page.goto("/hu/desiderio/shadcn-architecture/", { waitUntil: "domcontentloaded" });
+  const link = page.locator("main [data-anx-diagram-open]").first();
+  await expect(link).toHaveAttribute("href", /archify\/typo3-registry-hu\.html/);
+  await page.goto(await link.getAttribute("href"));
+  await expect(page.locator("html")).toHaveAttribute("lang", "hu");
+  await expect(page.locator("#btn-theme")).toHaveAccessibleName("Színtéma váltása");
+  await expect(page.locator("#btn-theme")).toBeInViewport({ ratio: 1 });
+  await page.locator("#btn-preset").click();
+  await expect(page.locator("#preset-menu")).toContainText("Tervrajz");
+  await page.keyboard.press("Escape");
+  await page.keyboard.press("e");
+  await expect(page.locator("#export-menu")).toBeVisible();
+  await expect(page.locator("#export-menu")).toContainText("Diagram másolása");
+  await page.keyboard.press("Escape");
+  await page.keyboard.press("/");
+  await expect(page.locator("#node-finder-input")).toHaveAttribute("placeholder", "Keresés címke vagy azonosító alapján");
+  await expect(page.locator("#node-finder-input")).toBeFocused();
+});
+
 for (const language of ["en", "de", "zh", "hu"]) {
   test(`interactive architecture diagrams in ${language}`, async ({ page, isMobile }) => {
     const prefix = language === "en" ? "" : "/" + language;
-    await page.goto(prefix + "/shadcn-architecture/", { waitUntil: "domcontentloaded" });
+    await page.goto(prefix + "/desiderio/shadcn-architecture/", { waitUntil: "domcontentloaded" });
     await expect(page.locator("main [data-anx-diagram]")).toHaveCount(3);
     const workflows = { registry: "tokens", rendering: "component", integration: "binding" };
     for (const mode of ["light", "dark"]) {
@@ -87,6 +107,7 @@ for (const language of ["en", "de", "zh", "hu"]) {
         await frame.scrollIntoViewIfNeeded();
         const reader = frame.contentFrame();
         await expect(frame).toHaveAttribute("src", new RegExp(`typo3-${name}-${language}[.]html`));
+        await expect(reader.locator("html")).toHaveAttribute("lang", language === "zh" ? "zh-CN" : language);
         await expect(reader.locator("html")).toHaveAttribute("data-theme", mode);
         await expect(reader.locator("body")).toHaveAttribute("data-shadcn-preset", await page.locator("body").getAttribute("data-shadcn-preset"));
         expect(await reader.locator("head title").textContent()).toContain(await figure.locator("h2").innerText());
@@ -106,8 +127,33 @@ for (const language of ["en", "de", "zh", "hu"]) {
   });
 }
 
+for (const [language, locale, step, action, card] of [
+  ["de", "de", "Entwurfs-Workspace wählen", "Diagramm exportieren", "Speichern in TYPO3"],
+  ["zh", "zh-CN", "选择草稿工作区", "导出图表", "在 TYPO3 中保存"],
+]) {
+  test(`Typewright sequence and full viewer in ${language}`, async ({ page }) => {
+    await page.goto(`/${language}/ai/typewright-connector/`, { waitUntil: "domcontentloaded" });
+    const frame = page.locator("main [data-anx-diagram-frame]");
+    await frame.scrollIntoViewIfNeeded();
+    const reader = frame.contentFrame();
+    await expect(reader.locator("html")).toHaveAttribute("lang", locale);
+    await expect(reader.locator('[data-edge-id="workspace-selection"]')).toContainText(step);
+    await expect(reader.locator("svg[data-sequence-column-fit] [data-edge-id]")).toHaveCount(14);
+    await expect(page.locator("main figcaption")).not.toContainText(/englische Diagramm|英文图解/);
+    await selectTheme(page, "dark");
+    const link = page.locator("main [data-anx-diagram-open]");
+    await expect(link).toHaveAttribute("href", new RegExp(`/archify/typewright-create-content-${language}[.]html.*theme=dark`));
+    await page.goto(await link.getAttribute("href"));
+    await expect(page.locator("html")).toHaveAttribute("lang", locale);
+    await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
+    await expect(page.locator(".cards")).toContainText(card);
+    await expect(page.locator("#btn-export")).toHaveAccessibleName(action);
+    await expect(page.locator("#btn-theme")).toBeInViewport({ ratio: 1 });
+  });
+}
+
 for (const url of [
-  "/ai/typewright-connector/", "/desiderio/extensions/scorm/", "/resources/hosting-with-coolify/",
+  "/ai/typewright-connector/", "/hu/ai/typewright-connector/", "/extensions/scorm/", "/developers/hosting-with-coolify/",
   "/resources/ai-predictions-2027/",
   ...["", "/de", "/zh", "/hu"].map(prefix => prefix + "/resources/typo3-14-in-practice/"),
   ...["a2a", "a2ui", "ag-ui", "ap2", "ucp"].map(id => "/agent-nexus/" + id + "/"),
@@ -119,6 +165,10 @@ for (const url of [
     for (const mode of ["light", "dark"]) {
       await selectTheme(page, mode);
       await expect(frame.contentFrame().locator("html")).toHaveAttribute("data-theme", mode);
+      if (url.startsWith("/hu/")) {
+        await expect(frame.contentFrame().locator("html")).toHaveAttribute("lang", "hu");
+        await expect(frame.contentFrame().locator("#btn-export")).toHaveAttribute("aria-label", "Diagram exportálása");
+      }
       await expect(page.locator("[data-anx-diagram-open]").first()).toHaveAttribute("href", new RegExp("theme=" + mode));
       // A theme switch can replace the iframe document between reads.
       // Let the locator reacquire its root throughout the CSS assertion.
@@ -160,7 +210,7 @@ for (const url of [
 for (const language of ["en", "de", "zh", "hu"]) {
   test(`Kaniko workflow on the ${language} hosting guide`, async ({ page, isMobile }) => {
     const prefix = language === "en" ? "" : "/" + language;
-    await page.goto(prefix + "/resources/hosting-with-coolify/", { waitUntil: "domcontentloaded" });
+    await page.goto(prefix + "/developers/hosting-with-coolify/", { waitUntil: "domcontentloaded" });
     const frame = page.locator("main [data-anx-diagram-frame]");
     await expect(frame).toHaveAttribute("src", new RegExp(`typo3-kaniko-${language}\\.html`));
     await frame.scrollIntoViewIfNeeded();
@@ -183,7 +233,7 @@ for (const language of ["en", "de", "zh", "hu"]) {
   });
 }
 
-for (const [url, count] of [["/content-types/data-dashboards/", 11], ["/software/medatlas/", 3]]) {
+for (const [url, count] of [["/desiderio/content-elements/data-dashboards/", 11], ["/software/medatlas/", 3]]) {
   test(`lab chart palette on ${url}`, async ({ page }) => {
     await page.goto(url, { waitUntil: "domcontentloaded" });
     const charts = page.locator('#main-content figure:is(.chart, [class^="chart-"])');
@@ -200,7 +250,7 @@ for (const [url, count] of [["/content-types/data-dashboards/", 11], ["/software
   });
 }
 
-for (const url of ["/de/resources/typo3-14-in-practice/", "/ai/typewright-connector/", "/de/shadcn-architecture/"]) {
+for (const url of ["/de/resources/typo3-14-in-practice/", "/ai/typewright-connector/", "/de/desiderio/shadcn-architecture/"]) {
   test(`Archify preview and full reader use the theme editor on ${url}`, async ({ page }) => {
     await page.goto(url, { waitUntil: "domcontentloaded" });
     const frame = page.locator("[data-anx-diagram-frame]").first();

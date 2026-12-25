@@ -37,7 +37,7 @@ export default Object.fromEntries([hubFilm({
     title: 'Word documents, edited inside TYPO3',
     audience: 'For editors who work with Word files and TYPO3 pages.',
     page: 2081,
-    slug: '/features/docx-editor',
+    slug: '/extensions/docx-editor',
     url: `${HOST}/features/docx-editor/`,
     music: 'calm',
     maxSeconds: 60,

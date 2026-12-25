@@ -21,12 +21,12 @@ final class SampleIssue
 
     /** @var list<string> slugs, in the order of the mail */
     public const array PAGES = [
-        '/desiderio/extensions/events',
-        '/desiderio/extensions/glossary',
-        '/desiderio/extensions/addresses',
-        '/desiderio/extensions/members',
-        '/desiderio/extensions/downloads',
-        '/desiderio/extensions/jobs',
+        '/extensions/events',
+        '/extensions/glossary',
+        '/extensions/addresses',
+        '/extensions/members',
+        '/extensions/downloads',
+        '/extensions/jobs',
     ];
 
     /** @var list<string> path segments */

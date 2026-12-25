@@ -1,0 +1,25 @@
+{
+    "name": "webconsulting/scheduler-advisor",
+    "description": "Review and create recommended TYPO3 Scheduler tasks from local rules",
+    "type": "typo3-cms-extension",
+    "license": "GPL-2.0-or-later",
+    "require": {
+        "php": "^8.3",
+        "typo3/cms-backend": "^14.3",
+        "typo3/cms-fluid": "^14.3",
+        "typo3/cms-scheduler": "^14.3"
+    },
+    "suggest": {
+        "netresearch/nr-llm": "Optional second opinion using an existing LLM configuration"
+    },
+    "autoload": {
+        "psr-4": {
+            "Webconsulting\\SchedulerAdvisor\\": "Classes/"
+        }
+    },
+    "extra": {
+        "typo3/cms": {
+            "extension-key": "scheduler_advisor"
+        }
+    }
+}

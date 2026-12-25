@@ -5,7 +5,7 @@
  * both switch the page's own theme preset the way the site does it
  * (body[data-shadcn-preset]); every preset is already in the site bundle, so
  * a switch loads no stylesheet. The swatches use the generated element-scoped
- * presets (preset-samples.css, the /themes mechanism), loaded once.
+ * presets (preset-samples.css, the /desiderio/themes mechanism), loaded once.
  *
  * The choice is play, not a setting: it lives in this document only. Nothing
  * is stored, so every other page and every new visit shows the site's look.

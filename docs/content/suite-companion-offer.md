@@ -72,5 +72,5 @@ Their native `tt_content.endtime` is **1798758000** (1 January 2027, 00:00 Vienn
 including all translations. TYPO3 visibility and cache expiry handle the
 deadline; no manual New Year's cleanup is required.
 
-Keep `/target-groups/` stable; rename the navigation label to Packages / Pakete /
-套餐 / Csomagok. The new detail page is `/target-groups/for-typo3-suite-buyers/`.
+Keep `/pricing/packages/` stable; rename the navigation label to Packages / Pakete /
+套餐 / Csomagok. The new detail page is `/pricing/packages/for-typo3-suite-buyers/`.

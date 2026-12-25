@@ -32,7 +32,7 @@ export default Object.fromEntries([hubFilm({
     title: 'OpenIDEA with T3-Idea',
     audience: 'An editor that knows TypoScript, Fluid, labels and TCA.',
     page: 10676,
-    slug: '/dev-tools/openidea-t3-idea',
+    slug: '/developers/openidea-t3-idea',
     url: `https://${URL}`,
     accent: '#a3e635',
     music: 'focus',

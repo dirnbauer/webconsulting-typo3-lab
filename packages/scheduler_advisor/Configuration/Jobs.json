@@ -1,0 +1,832 @@
+{
+    "cache": {
+        "tier": "essential",
+        "type": "TYPO3\\CMS\\Scheduler\\Task\\CachingFrameworkGarbageCollectionTask",
+        "when": {
+            "extension": "scheduler",
+            "cacheBackends": true
+        },
+        "cron": "5 3 * * *",
+        "why": {
+            "en": "Database and file caches keep expired entries until this job removes them.",
+            "de": "Datenbank- und Datei-Caches behalten abgelaufene Einträge, bis diese Aufgabe sie entfernt.",
+            "zh": "数据库和文件缓存会保留过期条目，直到此任务将其删除。",
+            "hu": "Az adatbázis- és fájlalapú gyorsítótárak megőrzik a lejárt bejegyzéseket, amíg ez a feladat nem törli őket."
+        }
+    },
+    "mask-ips": {
+        "tier": "essential",
+        "type": "TYPO3\\CMS\\Scheduler\\Task\\IpAnonymizationTask",
+        "when": {
+            "extension": "scheduler"
+        },
+        "cron": "0 2 * * *",
+        "parameters": {
+            "selected_tables": "sys_log",
+            "number_of_days": 30,
+            "ip_mask": 2
+        },
+        "why": {
+            "en": "The log stays readable, but no longer shows full IP addresses.",
+            "de": "Das Protokoll bleibt lesbar, zeigt aber keine vollständigen IP-Adressen mehr.",
+            "zh": "日志仍可阅读，但不再显示完整的 IP 地址。",
+            "hu": "A napló olvasható marad, de nem mutat teljes IP-címeket."
+        }
+    },
+    "solr-index": {
+        "tier": "essential",
+        "type": "ApacheSolrForTypo3\\Solr\\Task\\IndexQueueWorkerTask",
+        "when": {
+            "extension": "solr",
+            "perSolrSite": true
+        },
+        "cron": "*/5 * * * *",
+        "parameters": {
+            "documentsToIndexLimit": 50
+        },
+        "why": {
+            "en": "New and changed pages appear in the search on their own.",
+            "de": "Neue und geänderte Seiten erscheinen von selbst in der Suche.",
+            "zh": "新增和修改的页面会自动出现在搜索中。",
+            "hu": "Az új és módosított oldalak maguktól megjelennek a keresőben."
+        }
+    },
+    "solr-events": {
+        "tier": "essential",
+        "type": "ApacheSolrForTypo3\\Solr\\Task\\EventQueueWorkerTask",
+        "when": {
+            "extension": "solr",
+            "setting": [
+                "monitoringType",
+                1
+            ]
+        },
+        "cron": "*/5 * * * *",
+        "why": {
+            "en": "Only with monitoringType = 1. With 0, TYPO3 notes changes when an editor saves.",
+            "de": "Nur mit monitoringType = 1. Bei 0 merkt TYPO3 Änderungen gleich beim Speichern vor.",
+            "zh": "仅在 monitoringType = 1 时需要。为 0 时，编辑保存时 TYPO3 会立即登记修改。",
+            "hu": "Csak monitoringType = 1 mellett. 0 esetén a TYPO3 már mentéskor feljegyzi a módosítást."
+        },
+        "parameters": {
+            "limit": 100
+        }
+    },
+    "mailer:spool:send": {
+        "tier": "essential",
+        "type": "mailer:spool:send",
+        "when": {
+            "extension": "core",
+            "mailSpool": true
+        },
+        "cron": "* * * * *",
+        "options": {
+            "message-limit": "100"
+        },
+        "why": {
+            "en": "Only if a mail spool is configured. Otherwise mails leave at once.",
+            "de": "Nur wenn ein Mail-Spool eingerichtet ist. Sonst gehen Mails sofort hinaus.",
+            "zh": "仅当配置了邮件缓冲时需要，否则邮件会立即发送。",
+            "hu": "Csak ha be van állítva levélsor. Egyébként a levelek azonnal elmennek."
+        }
+    },
+    "staticfilecache:boostQueue": {
+        "tier": "essential",
+        "type": "staticfilecache:boostQueue",
+        "when": {
+            "extension": "staticfilecache",
+            "setting": [
+                "boostMode",
+                1
+            ]
+        },
+        "cron": "*/5 * * * *",
+        "options": {
+            "limit-items": "500"
+        },
+        "why": {
+            "en": "Only with boostMode = 1: rebuilds static pages after a change.",
+            "de": "Nur mit boostMode = 1: baut statische Seiten nach Änderungen neu auf.",
+            "zh": "仅在 boostMode = 1 时需要：修改后重建静态页面。",
+            "hu": "Csak boostMode = 1 mellett: módosítás után újraépíti a statikus oldalakat."
+        }
+    },
+    "workspace:autopublish": {
+        "tier": "recommended",
+        "type": "workspace:autopublish",
+        "when": {
+            "extension": "workspaces"
+        },
+        "cron": "*/15 * * * *",
+        "why": {
+            "en": "Publishes a workspace on the date set in it. Without this job the date does nothing.",
+            "de": "Veröffentlicht einen Workspace zum eingetragenen Termin. Ohne diese Aufgabe bleibt der Termin wirkungslos.",
+            "zh": "按工作区中设定的日期发布。没有这个任务，日期不起作用。",
+            "hu": "A munkaterületet a megadott napon teszi közzé. E feladat nélkül a dátumnak nincs hatása."
+        }
+    },
+    "cleanup:previewlinks": {
+        "tier": "recommended",
+        "type": "cleanup:previewlinks",
+        "when": {
+            "extension": "workspaces"
+        },
+        "cron": "35 3 * * *",
+        "why": {
+            "en": "Removes expired links to workspace previews.",
+            "de": "Entfernt abgelaufene Links zur Workspace-Vorschau.",
+            "zh": "删除已过期的工作区预览链接。",
+            "hu": "Törli a munkaterület-előnézetek lejárt hivatkozásait."
+        }
+    },
+    "language:update": {
+        "tier": "recommended",
+        "type": "language:update",
+        "when": {
+            "extension": "core",
+            "multilingual": true
+        },
+        "cron": "0 5 * * 0",
+        "why": {
+            "en": "Fetches new translations of the backend.",
+            "de": "Holt neue Übersetzungen für das Backend.",
+            "zh": "获取后台的最新翻译。",
+            "hu": "Letölti a háttérfelület új fordításait."
+        }
+    },
+    "autotranslate:batch:run": {
+        "tier": "recommended",
+        "type": "autotranslate:batch:run",
+        "when": {
+            "extension": "autotranslate",
+            "multilingual": true
+        },
+        "cron": "*/5 * * * *",
+        "arguments": {
+            "translationsPerRun": "10"
+        },
+        "why": {
+            "en": "Works through the queued translations, ten at a time.",
+            "de": "Arbeitet die Übersetzungen in der Warteschlange ab, zehn je Lauf.",
+            "zh": "处理排队中的翻译，每次十条。",
+            "hu": "Tízesével dolgozza fel a sorban álló fordításokat."
+        }
+    },
+    "referenceindex:update": {
+        "tier": "optional",
+        "type": "referenceindex:update",
+        "when": {
+            "extension": "core"
+        },
+        "cron": "15 4 * * 0",
+        "why": {
+            "en": "Repairs the list of which record uses which page or file.",
+            "de": "Repariert die Liste, welcher Datensatz welche Seite oder Datei verwendet.",
+            "zh": "修复记录与页面、文件之间的引用列表。",
+            "hu": "Helyreállítja, melyik rekord melyik oldalt vagy fájlt használja."
+        }
+    },
+    "redirects:checkintegrity": {
+        "tier": "recommended",
+        "type": "redirects:checkintegrity",
+        "when": {
+            "extension": "redirects"
+        },
+        "cron": "0 4 * * *",
+        "why": {
+            "en": "Finds redirects that clash with a page or lead back to themselves.",
+            "de": "Findet Weiterleitungen, die mit einer Seite kollidieren oder auf sich selbst zeigen.",
+            "zh": "找出与页面冲突或指向自身的重定向。",
+            "hu": "Megtalálja az oldallal ütköző vagy önmagukra mutató átirányításokat."
+        }
+    },
+    "form:maillog:check": {
+        "tier": "recommended",
+        "type": "form:maillog:check",
+        "when": {
+            "extension": "form"
+        },
+        "cron": "30 * * * *",
+        "options": {
+            "max-age": "120"
+        },
+        "why": {
+            "en": "The job turns red when a form mail failed or got stuck.",
+            "de": "Die Aufgabe wird rot, wenn eine Formular-Mail fehlschlägt oder hängen bleibt.",
+            "zh": "表单邮件发送失败或卡住时，任务会显示为红色。",
+            "hu": "A feladat pirosra vált, ha egy űrlapüzenet elakadt vagy nem ment ki."
+        }
+    },
+    "powermail:cleanupExports": {
+        "tier": "essential",
+        "type": "powermail:cleanupExports",
+        "when": {
+            "extension": "powermail"
+        },
+        "cron": "10 2 * * *",
+        "arguments": {
+            "period": "86400"
+        },
+        "why": {
+            "en": "Exported form data does not stay on the server for longer than a day.",
+            "de": "Exportierte Formulardaten liegen höchstens einen Tag auf dem Server.",
+            "zh": "导出的表单数据在服务器上最多保留一天。",
+            "hu": "Az exportált űrlapadatok legfeljebb egy napig maradnak a szerveren."
+        }
+    },
+    "prune-sys_log": {
+        "tier": "recommended",
+        "type": "TYPO3\\CMS\\Scheduler\\Task\\TableGarbageCollectionTask",
+        "when": {
+            "extension": "scheduler"
+        },
+        "cron": "15 3 * * *",
+        "parameters": {
+            "selected_tables": "sys_log",
+            "number_of_days": 180
+        },
+        "why": {
+            "en": "Logs grow every day and are rarely read after a few months.",
+            "de": "Protokolle wachsen täglich und werden nach einigen Monaten kaum noch gelesen.",
+            "zh": "日志每天增长，几个月后很少有人查看。",
+            "hu": "A naplók naponta nőnek, és néhány hónap után alig olvassa őket valaki."
+        }
+    },
+    "prune-sys_history": {
+        "tier": "recommended",
+        "type": "TYPO3\\CMS\\Scheduler\\Task\\TableGarbageCollectionTask",
+        "when": {
+            "extension": "scheduler"
+        },
+        "cron": "10 3 * * *",
+        "parameters": {
+            "selected_tables": "sys_history",
+            "number_of_days": 90
+        },
+        "why": {
+            "en": "Editors can undo changes for three months.",
+            "de": "Die Redaktion kann Änderungen drei Monate lang rückgängig machen.",
+            "zh": "编辑可在三个月内撤销修改。",
+            "hu": "A szerkesztők három hónapig vonhatnak vissza módosításokat."
+        }
+    },
+    "prune-sys_http_report": {
+        "tier": "recommended",
+        "type": "TYPO3\\CMS\\Scheduler\\Task\\TableGarbageCollectionTask",
+        "when": {
+            "extension": "scheduler"
+        },
+        "cron": "15 3 * * *",
+        "parameters": {
+            "selected_tables": "sys_http_report",
+            "number_of_days": 30
+        },
+        "why": {
+            "en": "Logs grow every day and are rarely read after a few months.",
+            "de": "Protokolle wachsen täglich und werden nach einigen Monaten kaum noch gelesen.",
+            "zh": "日志每天增长，几个月后很少有人查看。",
+            "hu": "A naplók naponta nőnek, és néhány hónap után alig olvassa őket valaki."
+        }
+    },
+    "prune-tx_powermail_domain_model_mail": {
+        "tier": "essential",
+        "type": "TYPO3\\CMS\\Scheduler\\Task\\TableGarbageCollectionTask",
+        "when": {
+            "extension": "powermail"
+        },
+        "cron": "5 2 * * *",
+        "parameters": {
+            "selected_tables": "tx_powermail_domain_model_mail",
+            "number_of_days": 30
+        },
+        "why": {
+            "en": "Submitted Powermail forms leave the database after a month.",
+            "de": "Abgeschickte Powermail-Formulare verschwinden nach einem Monat aus der Datenbank.",
+            "zh": "提交的 Powermail 表单一个月后从数据库中删除。",
+            "hu": "A beküldött Powermail-űrlapok egy hónap után törlődnek az adatbázisból."
+        }
+    },
+    "prune-tx_powermail_domain_model_answer": {
+        "tier": "essential",
+        "type": "TYPO3\\CMS\\Scheduler\\Task\\TableGarbageCollectionTask",
+        "when": {
+            "extension": "powermail"
+        },
+        "cron": "5 2 * * *",
+        "parameters": {
+            "selected_tables": "tx_powermail_domain_model_answer",
+            "number_of_days": 30
+        },
+        "why": {
+            "en": "Submitted Powermail forms leave the database after a month.",
+            "de": "Abgeschickte Powermail-Formulare verschwinden nach einem Monat aus der Datenbank.",
+            "zh": "提交的 Powermail 表单一个月后从数据库中删除。",
+            "hu": "A beküldött Powermail-űrlapok egy hónap után törlődnek az adatbázisból."
+        }
+    },
+    "prune-tx_solr_statistics": {
+        "tier": "recommended",
+        "type": "TYPO3\\CMS\\Scheduler\\Task\\TableGarbageCollectionTask",
+        "when": {
+            "extension": "solr"
+        },
+        "cron": "20 3 * * *",
+        "parameters": {
+            "selected_tables": "tx_solr_statistics",
+            "number_of_days": 180
+        },
+        "why": {
+            "en": "Search terms, translation logs and downloads are only useful for recent reports.",
+            "de": "Suchbegriffe, Übersetzungsprotokolle und Downloads braucht man nur für aktuelle Auswertungen.",
+            "zh": "搜索词、翻译日志和下载记录只对近期分析有用。",
+            "hu": "A keresőszavak, fordítási naplók és letöltések csak a friss kimutatásokhoz kellenek."
+        }
+    },
+    "prune-tx_autotranslate_log": {
+        "tier": "recommended",
+        "type": "TYPO3\\CMS\\Scheduler\\Task\\TableGarbageCollectionTask",
+        "when": {
+            "extension": "autotranslate"
+        },
+        "cron": "20 3 * * *",
+        "parameters": {
+            "selected_tables": "tx_autotranslate_log",
+            "number_of_days": 180
+        },
+        "why": {
+            "en": "Search terms, translation logs and downloads are only useful for recent reports.",
+            "de": "Suchbegriffe, Übersetzungsprotokolle und Downloads braucht man nur für aktuelle Auswertungen.",
+            "zh": "搜索词、翻译日志和下载记录只对近期分析有用。",
+            "hu": "A keresőszavak, fordítási naplók és letöltések csak a friss kimutatásokhoz kellenek."
+        }
+    },
+    "prune-tx_securedownloads_domain_model_log": {
+        "tier": "recommended",
+        "type": "TYPO3\\CMS\\Scheduler\\Task\\TableGarbageCollectionTask",
+        "when": {
+            "extension": "secure_downloads"
+        },
+        "cron": "20 3 * * *",
+        "parameters": {
+            "selected_tables": "tx_securedownloads_domain_model_log",
+            "number_of_days": 180
+        },
+        "why": {
+            "en": "Search terms, translation logs and downloads are only useful for recent reports.",
+            "de": "Suchbegriffe, Übersetzungsprotokolle und Downloads braucht man nur für aktuelle Auswertungen.",
+            "zh": "搜索词、翻译日志和下载记录只对近期分析有用。",
+            "hu": "A keresőszavak, fordítási naplók és letöltések csak a friss kimutatásokhoz kellenek."
+        }
+    },
+    "prune-tx_apicore_rate_limit": {
+        "tier": "recommended",
+        "type": "TYPO3\\CMS\\Scheduler\\Task\\TableGarbageCollectionTask",
+        "when": {
+            "extension": "sg_apicore"
+        },
+        "cron": "25 3 * * *",
+        "parameters": {
+            "selected_tables": "tx_apicore_rate_limit",
+            "number_of_days": 30
+        },
+        "why": {
+            "en": "Every API visitor leaves entries that nobody needs later.",
+            "de": "Jeder API-Zugriff hinterlässt Einträge, die später niemand braucht.",
+            "zh": "每次 API 访问都会留下以后无人需要的条目。",
+            "hu": "Minden API-hozzáférés olyan bejegyzést hagy, amelyre később nincs szükség."
+        }
+    },
+    "recycled-files": {
+        "tier": "optional",
+        "type": "TYPO3\\CMS\\Scheduler\\Task\\RecyclerGarbageCollectionTask",
+        "when": {
+            "extension": "scheduler"
+        },
+        "cron": "40 3 * * 0",
+        "parameters": {
+            "number_of_days": 30
+        },
+        "why": {
+            "en": "Deletes old files from the _recycler_ folders.",
+            "de": "Löscht alte Dateien aus den _recycler_-Ordnern.",
+            "zh": "删除 _recycler_ 文件夹中的旧文件。",
+            "hu": "Törli a _recycler_ mappák régi fájljait."
+        }
+    },
+    "cleanup:deletedrecords": {
+        "tier": "optional",
+        "type": "cleanup:deletedrecords",
+        "when": {
+            "extension": "lowlevel"
+        },
+        "cron": "0 3 * * 0",
+        "options": {
+            "min-age": "30"
+        },
+        "why": {
+            "en": "Empties the recycler. For a month, editors can still restore a deleted record.",
+            "de": "Leert den Papierkorb. Einen Monat lang lässt sich ein gelöschter Datensatz noch zurückholen.",
+            "zh": "清空回收站。删除的记录在一个月内仍可恢复。",
+            "hu": "Kiüríti a lomtárat. A törölt rekord egy hónapig még visszaállítható."
+        }
+    },
+    "femanager:cleanup-logs": {
+        "tier": "recommended",
+        "type": "femanager:cleanup-logs",
+        "when": {
+            "extension": "femanager"
+        },
+        "cron": "20 2 * * *",
+        "options": {
+            "older-than-days": "90"
+        },
+        "why": {
+            "en": "Removes old entries about registrations and profile changes.",
+            "de": "Entfernt alte Einträge zu Registrierungen und Profiländerungen.",
+            "zh": "删除有关注册和资料修改的旧记录。",
+            "hu": "Törli a regisztrációk és profilmódosítások régi bejegyzéseit."
+        }
+    },
+    "femanager:cleanup-pending-uploads": {
+        "tier": "recommended",
+        "type": "femanager:cleanup-pending-uploads",
+        "when": {
+            "extension": "femanager"
+        },
+        "cron": "25 2 * * *",
+        "options": {
+            "older-than-hours": "24"
+        },
+        "why": {
+            "en": "Deletes profile pictures of change requests that no longer exist.",
+            "de": "Löscht Profilbilder zu Änderungsanträgen, die es nicht mehr gibt.",
+            "zh": "删除已不存在的修改申请所附的头像。",
+            "hu": "Törli a már nem létező módosítási kérelmek profilképeit."
+        }
+    },
+    "sf_event_mgt:cleanup:expired": {
+        "tier": "recommended",
+        "type": "sf_event_mgt:cleanup:expired",
+        "when": {
+            "extension": "sf_event_mgt"
+        },
+        "cron": "10 * * * *",
+        "options": {
+            "delete": true
+        },
+        "why": {
+            "en": "Gives unconfirmed event places back to others.",
+            "de": "Gibt unbestätigte Plätze für andere frei.",
+            "zh": "将未确认的活动名额让给他人。",
+            "hu": "A meg nem erősített helyeket mások számára felszabadítja."
+        }
+    },
+    "sf_event_mgt:cleanup:gdpr": {
+        "tier": "optional",
+        "type": "sf_event_mgt:cleanup:gdpr",
+        "when": {
+            "extension": "sf_event_mgt"
+        },
+        "cron": "30 2 * * *",
+        "arguments": {
+            "days": "30"
+        },
+        "why": {
+            "en": "Deletes registrations 30 days after the event.",
+            "de": "Löscht Anmeldungen 30 Tage nach der Veranstaltung.",
+            "zh": "活动结束 30 天后删除报名信息。",
+            "hu": "A rendezvény után 30 nappal törli a jelentkezéseket."
+        }
+    },
+    "jobapplications:anonymizeApplicationsCommand": {
+        "tier": "optional",
+        "type": "jobapplications:anonymizeApplicationsCommand",
+        "when": {
+            "extension": "jobapplications"
+        },
+        "cron": "35 2 * * *",
+        "arguments": {
+            "days": "180"
+        },
+        "options": {
+            "withStatus": true
+        },
+        "why": {
+            "en": "Removes names and files from closed applications. Agree the period with your data protection officer.",
+            "de": "Entfernt Namen und Dateien aus abgeschlossenen Bewerbungen. Stimmen Sie die Frist mit Ihren Datenschutzbeauftragten ab.",
+            "zh": "从已结束的申请中删除姓名和文件。保留期限请与数据保护负责人商定。",
+            "hu": "A lezárt pályázatokból eltávolítja a neveket és a fájlokat. A határidőt egyeztesse az adatvédelmi tisztviselővel."
+        }
+    },
+    "newsletter:signup:expire": {
+        "tier": "recommended",
+        "type": "newsletter:signup:expire",
+        "when": {
+            "extension": "webcon_newsletter"
+        },
+        "cron": "15 * * * *",
+        "why": {
+            "en": "Deletes addresses that nobody confirmed.",
+            "de": "Löscht Adressen, die niemand bestätigt hat.",
+            "zh": "删除无人确认的邮箱地址。",
+            "hu": "Törli a senki által meg nem erősített címeket."
+        }
+    },
+    "newsletter:signup:retry": {
+        "tier": "recommended",
+        "type": "newsletter:signup:retry",
+        "when": {
+            "extension": "webcon_newsletter"
+        },
+        "cron": "*/15 * * * *",
+        "why": {
+            "en": "Sends sign-ups and withdrawals again that Brevo did not accept.",
+            "de": "Sendet Anmeldungen und Abmeldungen erneut, die Brevo nicht angenommen hat.",
+            "zh": "重新发送 Brevo 未接受的订阅和退订。",
+            "hu": "Újraküldi a feliratkozásokat és leiratkozásokat, amelyeket a Brevo nem fogadott el."
+        }
+    },
+    "webcon-newsletter:sync-status": {
+        "tier": "optional",
+        "type": "webcon-newsletter:sync-status",
+        "when": {
+            "extension": "webcon_newsletter"
+        },
+        "cron": "*/15 * * * *",
+        "why": {
+            "en": "Shows editors whether an issue was sent and how many people opened it.",
+            "de": "Zeigt der Redaktion, ob eine Ausgabe verschickt und wie oft sie geöffnet wurde.",
+            "zh": "让编辑看到通讯是否已发送以及打开次数。",
+            "hu": "Megmutatja a szerkesztőknek, hogy a hírlevél elment-e, és hányan nyitották meg."
+        }
+    },
+    "wscommerce:price:index": {
+        "tier": "essential",
+        "type": "wscommerce:price:index",
+        "when": {
+            "extension": "ws_commerce"
+        },
+        "cron": "* * * * *",
+        "options": {
+            "limit": "500"
+        },
+        "why": {
+            "en": "Special prices start and end on time.",
+            "de": "Aktionspreise beginnen und enden pünktlich.",
+            "zh": "特价准时开始和结束。",
+            "hu": "Az akciós árak pontosan kezdődnek és érnek véget."
+        }
+    },
+    "wscommerce:webhooks:send": {
+        "tier": "recommended",
+        "type": "wscommerce:webhooks:send",
+        "when": {
+            "extension": "ws_commerce"
+        },
+        "cron": "* * * * *",
+        "options": {
+            "limit": "200",
+            "keep-days": "30"
+        },
+        "why": {
+            "en": "Reports orders to other systems and repeats failed deliveries.",
+            "de": "Meldet Bestellungen an andere Systeme und wiederholt fehlgeschlagene Zustellungen.",
+            "zh": "向其他系统报告订单，并重试失败的投递。",
+            "hu": "Jelzi a rendeléseket más rendszereknek, és megismétli a sikertelen kézbesítést."
+        }
+    },
+    "wscommerce:cart:cleanup": {
+        "tier": "recommended",
+        "type": "wscommerce:cart:cleanup",
+        "when": {
+            "extension": "ws_commerce"
+        },
+        "cron": "40 2 * * *",
+        "options": {
+            "guest-days": "30",
+            "customer-days": "180"
+        },
+        "why": {
+            "en": "Removes abandoned shopping bags.",
+            "de": "Entfernt verlassene Warenkörbe.",
+            "zh": "删除被放弃的购物袋。",
+            "hu": "Törli az elhagyott kosarakat."
+        }
+    },
+    "wscommerce:currency:update": {
+        "tier": "optional",
+        "type": "wscommerce:currency:update",
+        "when": {
+            "extension": "ws_commerce"
+        },
+        "cron": "0 17 * * *",
+        "why": {
+            "en": "Fetches the reference exchange rates of the European Central Bank.",
+            "de": "Holt die Referenzkurse der Europäischen Zentralbank.",
+            "zh": "获取欧洲中央银行的参考汇率。",
+            "hu": "Lekéri az Európai Központi Bank referencia-árfolyamait."
+        }
+    },
+    "wscommerce:alert:send": {
+        "tier": "optional",
+        "type": "wscommerce:alert:send",
+        "when": {
+            "extension": "ws_commerce"
+        },
+        "cron": "*/15 * * * *",
+        "why": {
+            "en": "Tells customers when a product is back or cheaper. Deletes unconfirmed requests after 7 days.",
+            "de": "Meldet Kunden, wenn ein Produkt wieder da oder günstiger ist. Löscht unbestätigte Anfragen nach 7 Tagen.",
+            "zh": "商品到货或降价时通知顾客，并在 7 天后删除未确认的请求。",
+            "hu": "Értesíti a vásárlót, ha egy termék újra kapható vagy olcsóbb. A meg nem erősített kéréseket 7 nap után törli."
+        }
+    },
+    "wscommerce:values:cleanup": {
+        "tier": "optional",
+        "type": "wscommerce:values:cleanup",
+        "when": {
+            "extension": "ws_commerce"
+        },
+        "cron": "55 3 * * 0",
+        "why": {
+            "en": "Removes product values without a product.",
+            "de": "Entfernt Produktwerte ohne Produkt.",
+            "zh": "删除没有对应商品的属性值。",
+            "hu": "Törli a termék nélkül maradt értékeket."
+        }
+    },
+    "vault-verify": {
+        "tier": "recommended",
+        "type": "Netresearch\\NrVault\\Task\\AuditVerifyTask",
+        "when": {
+            "extension": "nr_vault"
+        },
+        "cron": "5 4 * * *",
+        "why": {
+            "en": "Checks the vault audit log for unexpected changes.",
+            "de": "Prüft das Vault-Auditprotokoll auf unerwartete Änderungen.",
+            "hu": "Ellenőrzi a Vault napló váratlan változásait.",
+            "zh": "检查密钥库审计日志是否发生意外更改。"
+        }
+    },
+    "vault-anchor": {
+        "tier": "recommended",
+        "type": "Netresearch\\NrVault\\Task\\AuditAnchorTask",
+        "when": {
+            "extension": "nr_vault",
+            "setting": [
+                "auditSinkFileEnabled",
+                1
+            ]
+        },
+        "cron": "35 * * * *",
+        "why": {
+            "en": "Shows later whether someone removed entries from the key log.",
+            "de": "Zeigt später, ob jemand Einträge aus dem Schlüsselprotokoll entfernt hat.",
+            "zh": "日后可以看出是否有人删除了密钥日志中的条目。",
+            "hu": "Később megmutatja, törölt-e valaki a kulcsnapló bejegyzéseiből."
+        }
+    },
+    "vault-orphans": {
+        "tier": "optional",
+        "type": "Netresearch\\NrVault\\Task\\OrphanCleanupTask",
+        "when": {
+            "extension": "nr_vault"
+        },
+        "cron": "45 3 * * 0",
+        "parameters": {
+            "nr_vault_retention_days": 30
+        },
+        "why": {
+            "en": "Deletes encrypted keys whose record no longer exists.",
+            "de": "Löscht verschlüsselte Schlüssel, deren Datensatz nicht mehr existiert.",
+            "zh": "删除所属记录已不存在的加密密钥。",
+            "hu": "Törli azokat a titkosított kulcsokat, amelyek rekordja már nem létezik."
+        }
+    },
+    "nrllm:privacy:purge": {
+        "tier": "recommended",
+        "type": "nrllm:privacy:purge",
+        "when": {
+            "extension": "nr_llm"
+        },
+        "cron": "45 2 * * *",
+        "why": {
+            "en": "Deletes AI conversations, agent runs and their logs in one go.",
+            "de": "Löscht KI-Unterhaltungen, Agentenläufe und deren Protokolle in einem Durchgang.",
+            "zh": "一次性删除 AI 对话、智能体任务及其日志。",
+            "hu": "Egyszerre törli az MI-beszélgetéseket, az ágensfutásokat és a naplóikat."
+        }
+    },
+    "nrllm:agent:reap": {
+        "tier": "optional",
+        "type": "nrllm:agent:reap",
+        "when": {
+            "extension": "nr_llm"
+        },
+        "cron": "*/5 * * * *",
+        "options": {
+            "limit": "50"
+        },
+        "why": {
+            "en": "Frees agent runs whose worker has stopped.",
+            "de": "Gibt Agentenläufe frei, deren Worker abgebrochen ist.",
+            "zh": "释放工作进程已中断的智能体任务。",
+            "hu": "Felszabadítja azokat a futásokat, amelyek feldolgozója leállt."
+        }
+    },
+    "nrllm:agent:work": {
+        "tier": "optional",
+        "type": "nrllm:agent:work",
+        "when": {
+            "extension": "nr_llm"
+        },
+        "cron": "* * * * *",
+        "options": {
+            "limit": "20",
+            "time-limit": "240"
+        },
+        "why": {
+            "en": "Starts waiting AI agent runs, oldest first.",
+            "de": "Startet wartende Läufe der KI-Agenten, die ältesten zuerst.",
+            "zh": "启动等待中的 AI 智能体任务，最早的优先。",
+            "hu": "Elindítja a várakozó MI-ágensfutásokat, a legrégebbivel kezdve."
+        }
+    },
+    "nrllm:outcome:derive": {
+        "tier": "optional",
+        "type": "nrllm:outcome:derive",
+        "when": {
+            "extension": "nr_llm"
+        },
+        "cron": "30 5 * * *",
+        "why": {
+            "en": "Records which AI texts your editors kept.",
+            "de": "Hält fest, welche KI-Texte die Redaktion behalten hat.",
+            "zh": "记录编辑保留了哪些 AI 文本。",
+            "hu": "Rögzíti, mely MI-szövegeket tartották meg a szerkesztők."
+        }
+    },
+    "agentnexus:cleanup": {
+        "tier": "recommended",
+        "type": "agentnexus:cleanup",
+        "when": {
+            "extension": "agent_nexus"
+        },
+        "cron": "55 2 * * *",
+        "why": {
+            "en": "Recorded agent traffic can contain personal data.",
+            "de": "Aufgezeichneter Agentenverkehr kann personenbezogene Daten enthalten.",
+            "zh": "记录的智能体通信可能包含个人数据。",
+            "hu": "Az ágensek rögzített forgalma személyes adatokat tartalmazhat."
+        }
+    },
+    "webcon-jev:log:prune": {
+        "tier": "recommended",
+        "type": "webcon-jev:log:prune",
+        "when": {
+            "extension": "webcon_jev"
+        },
+        "cron": "0 3 * * *",
+        "why": {
+            "en": "Deletes the log of messages that Jev has sorted.",
+            "de": "Löscht das Protokoll der Nachrichten, die Jev eingeordnet hat.",
+            "zh": "删除 Jev 已分类消息的日志。",
+            "hu": "Törli a Jev által besorolt üzenetek naplóját."
+        }
+    },
+    "skillflow:skills:sync": {
+        "tier": "optional",
+        "type": "skillflow:skills:sync",
+        "when": {
+            "extension": "skillflow"
+        },
+        "cron": "15 5 * * 0",
+        "options": {
+            "all": true
+        },
+        "why": {
+            "en": "Fetches new versions of the AI skills. They stay off until someone has reviewed them.",
+            "de": "Holt neue Versionen der KI-Skills. Sie bleiben aus, bis jemand sie geprüft hat.",
+            "zh": "获取 AI 技能的新版本。在有人审核之前保持停用。",
+            "hu": "Letölti az MI-skillek új változatait. Ellenőrzésig kikapcsolva maradnak."
+        }
+    },
+    "lms3scormplayer:cleanup": {
+        "tier": "optional",
+        "type": "lms3scormplayer:cleanup",
+        "when": {
+            "extension": "lms3scormplayer"
+        },
+        "cron": "50 3 * * 0",
+        "options": {
+            "grace-hours": "24"
+        },
+        "why": {
+            "en": "Removes unpacked course files that no course uses any more.",
+            "de": "Entfernt entpackte Kursdateien, die kein Kurs mehr verwendet.",
+            "zh": "删除不再被任何课程使用的解压文件。",
+            "hu": "Törli a kicsomagolt fájlokat, amelyeket már egy tanfolyam sem használ."
+        }
+    }
+}

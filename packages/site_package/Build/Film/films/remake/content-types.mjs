@@ -43,7 +43,7 @@ export default Object.fromEntries([hubFilm({
     title: 'Build pages from finished elements',
     audience: 'For TYPO3 editors and the agencies who build their sites.',
     page: 1093,
-    slug: '/content-types',
+    slug: '/desiderio/content-elements',
     url: `${HOST}/content-types/`,
     accent: '#9fb4ff',
     palette: ['#4a57ff', '#c7863f', '#2c5a52'],

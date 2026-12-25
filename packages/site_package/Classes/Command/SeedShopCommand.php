@@ -37,7 +37,7 @@ use Webconsulting\SitePackage\Features\Shop\ShopReviews;
 #[AsCommand(name: 'sitepackage:seed-shop', description: 'Create or update the Nook shop and its ws_commerce catalogue in Desiderio.')]
 final class SeedShopCommand extends Command
 {
-    private const string INTRO = 'Find furniture for tight corners and small rooms. Browse 200 pieces and try the basket and demo checkout with ws_commerce and Desiderio.';
+    private const string INTRO = 'Find furniture for tight corners and small rooms. Browse 200 pieces and try the basket and demo checkout with T3 Commerce by Sven Wappler.';
 
     public function __construct(
         private readonly ConnectionPool $pool,
@@ -138,7 +138,7 @@ final class SeedShopCommand extends Command
     private function pages(): array
     {
         $pid = $this->sites->getSiteByIdentifier('desiderio')->getRootPageId();
-        foreach (['/desiderio', '/desiderio/extensions', Nook::PATH] as $path) {
+        foreach (['/extensions', Nook::PATH] as $path) {
             $parent = $this->records->find('pages', ['slug' => $path, 'pid' => $pid, 'sys_language_uid' => 0, 'deleted' => 0]);
             if ($parent === null) {
                 throw new \RuntimeException('Expected Desiderio page missing at ' . $path);

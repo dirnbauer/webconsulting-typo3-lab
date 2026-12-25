@@ -1,0 +1,115 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:1.2" version="1.2">
+  <file source-language="en" target-language="zh" datatype="plaintext" original="EXT:scheduler_advisor/Resources/Private/Language/module.xlf" product-name="scheduler_advisor">
+    <body>
+      <trans-unit id="title">
+        <source>Recommended tasks</source>
+        <target state="final">推荐任务</target>
+      </trans-unit>
+      <trans-unit id="short_description">
+        <source>Scheduler recommendations</source>
+        <target state="final">计划任务建议</target>
+      </trans-unit>
+      <trans-unit id="description">
+        <source>Local rules check active extensions, site languages and settings. Select the missing tasks you need.</source>
+        <target state="final">本地规则会检查已启用的扩展、站点语言和设置。请勾选需要补充的任务。</target>
+      </trans-unit>
+      <trans-unit id="essential">
+        <source>Essential</source>
+        <target state="final">必备</target>
+      </trans-unit>
+      <trans-unit id="recommended">
+        <source>Recommended</source>
+        <target state="final">建议启用</target>
+      </trans-unit>
+      <trans-unit id="optional">
+        <source>Optional</source>
+        <target state="final">按需选用</target>
+      </trans-unit>
+      <trans-unit id="review">
+        <source>Ask AI for a second opinion</source>
+        <target state="final">征求 AI 意见</target>
+      </trans-unit>
+      <trans-unit id="privacy">
+        <source>Sends missing job IDs, priorities and schedules to the configured provider. Usage may incur charges.</source>
+        <target state="final">将缺少的任务标识、优先级和时间表发送给已配置的服务商。可能产生费用。</target>
+      </trans-unit>
+      <trans-unit id="unavailable">
+        <source>For an optional AI review, set an active nr_llm configuration in Scheduler Advisor settings.</source>
+        <target state="final">如需 AI 评估，请在 Scheduler Advisor 设置中指定有效的 nr_llm 配置。</target>
+      </trans-unit>
+      <trans-unit id="picks">
+        <source>AI suggestions to review first. Your selection is unchanged.</source>
+        <target state="final">AI 建议优先检查以下任务。您的选择保持不变。</target>
+      </trans-unit>
+      <trans-unit id="create">
+        <source>Create selected tasks</source>
+        <target state="final">创建所选任务</target>
+      </trans-unit>
+      <trans-unit id="hint">
+        <source>Created disabled. Review schedules and retention in Scheduler before enabling.</source>
+        <target state="final">新任务默认为停用。启用前请在 Scheduler 中核对时间表和保留期限。</target>
+      </trans-unit>
+      <trans-unit id="all">
+        <source>Select this group</source>
+        <target state="final">选择本组</target>
+      </trans-unit>
+      <trans-unit id="multilingual">
+        <source>Multilingual site</source>
+        <target state="final">多语言站点</target>
+      </trans-unit>
+      <trans-unit id="empty">
+        <source>No missing tasks in this group.</source>
+        <target state="final">本组没有缺少的任务。</target>
+      </trans-unit>
+      <trans-unit id="existing">
+        <source>Already in Scheduler</source>
+        <target state="final">Scheduler 中已有的任务</target>
+      </trans-unit>
+      <trans-unit id="disabled">
+        <source>Disabled</source>
+        <target state="final">已停用</target>
+      </trans-unit>
+      <trans-unit id="cron">
+        <source>Set the server to run this command every minute.</source>
+        <target state="final">请将服务器设置为每分钟执行一次此命令。</target>
+      </trans-unit>
+      <trans-unit id="created">
+        <source>Created %d disabled tasks. Open Scheduler to review and enable them.</source>
+        <target state="final">已创建 %d 个停用的任务。请在 Scheduler 中检查并启用。</target>
+      </trans-unit>
+      <trans-unit id="none">
+        <source>No new tasks selected.</source>
+        <target state="final">未选择新任务。</target>
+      </trans-unit>
+      <trans-unit id="failed">
+        <source>Creation stopped. Check the tasks already saved before retrying.</source>
+        <target state="final">创建已停止。请在重试前检查已保存的任务。</target>
+      </trans-unit>
+      <trans-unit id="aiFailed">
+        <source>AI review unavailable. The local recommendations and your selection are unchanged.</source>
+        <target state="final">AI 评估暂不可用。本地建议和您的选择保持不变。</target>
+      </trans-unit>
+      <trans-unit id="daily">
+        <source>Daily</source>
+        <target state="final">每天</target>
+      </trans-unit>
+      <trans-unit id="minute">
+        <source>Every minute</source>
+        <target state="final">每分钟</target>
+      </trans-unit>
+      <trans-unit id="minutes">
+        <source>Every %d minutes</source>
+        <target state="final">每 %d 分钟</target>
+      </trans-unit>
+      <trans-unit id="sunday">
+        <source>Sundays</source>
+        <target state="final">周日</target>
+      </trans-unit>
+      <trans-unit id="hourly">
+        <source>Hourly</source>
+        <target state="final">每小时</target>
+      </trans-unit>
+    </body>
+  </file>
+</xliff>

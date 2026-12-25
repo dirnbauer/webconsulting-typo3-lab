@@ -138,23 +138,12 @@ test('each film and walkthrough has its own cover in the orientation of its vide
     }
 });
 
-test('the homepage tour keeps its demo links in every translation', () => {
+test('the homepage film text is short, has no links and exists in every language', () => {
     const { description } = json(join(library, 'home/film.json'));
-    const destinations = Array.from(description.matchAll(/href="{{page:([^}]+)}}"/g), match => match[1]);
-    assert.deepEqual(destinations, [
-        'desiderio/extensions/addresses/search', 'desiderio/extensions/events/calendar',
-        'desiderio/extensions/jobs/list', 'desiderio/extensions/glossary/terms',
-        'desiderio/extensions/members/register', 'desiderio/extensions/login/form', 'desiderio/extensions/downloads',
-        'desiderio/extensions/scorm', 'features/forschungsdatenbank/forschungsatlas', 'features/newsletter',
-        'features', 'desiderio/extensions',
-    ]);
-    const normalize = text => text.replace(/{{page:[^}]+}}|t3:\/\/[^"]+/g, 't3://');
-    const targets = text => text.match(/t3:\/\/page\?uid=\d+/g)?.sort();
+    assert.ok(description.replace(/<[^>]+>/g, ' ').split(/\s+/).filter(Boolean).length <= 45);
+    assert.doesNotMatch(description, /href=/);
     for (const language of ['de', 'hu', 'zh']) {
         const { strings } = json(join(library, '../../Data/Translations/desiderio', language + '.d/short-films.json'));
-        const key = Object.keys(strings).find(text => normalize(text) === normalize(description));
-        assert.ok(key, language);
-        assert.equal(new Set(targets(key)).size, destinations.length);
-        assert.deepEqual(targets(strings[key]), targets(key), language);
+        assert.ok(strings[description], language);
     }
 });

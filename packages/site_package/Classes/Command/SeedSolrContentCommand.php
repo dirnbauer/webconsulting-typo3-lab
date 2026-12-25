@@ -25,7 +25,7 @@ final class SeedSolrContentCommand extends Command
 {
     private const DATA = __DIR__ . '/../../Resources/Private/Data/';
     private const LIVE = ['deleted' => 0, 't3ver_wsid' => 0];
-    private const OPEN_DATA = '/desiderio/extensions/open-data/catalogue';
+    private const OPEN_DATA = '/extensions/open-data/catalogue';
 
     public function __construct(private readonly ConnectionPool $pool, private readonly SiteFinder $sites)
     {
@@ -47,7 +47,7 @@ final class SeedSolrContentCommand extends Command
             return Command::FAILURE;
         }
 
-        $page = $this->page('/desiderio/extensions/solr');
+        $page = $this->page('/extensions/solr');
         $anchor = $this->element($page, ['sys_language_uid' => 0, 'colPos' => 0, 'CType' => 'desiderio_gallery']);
         if ($anchor === null) {
             throw new \RuntimeException('The existing Solr showcase gallery is missing.');
@@ -111,8 +111,8 @@ final class SeedSolrContentCommand extends Command
         $settings = [
             'examples' => [
                 'CType' => 'desiderio_ctasplit',
-                'left_button_link' => 't3://page?uid=' . $this->page('/desiderio/extensions/addresses/search'),
-                'right_button_link' => 't3://page?uid=' . $this->page('/desiderio/extensions/jobs/search') . '&tx_solr%5Bq%5D=PHP',
+                'left_button_link' => 't3://page?uid=' . $this->page('/extensions/addresses/search'),
+                'right_button_link' => 't3://page?uid=' . $this->page('/extensions/jobs/search') . '&tx_solr%5Bq%5D=PHP',
             ],
             'delivery' => ['CType' => 'desiderio_contenthighlight', 'variant' => 'muted', 'alignment' => 'center'],
         ];

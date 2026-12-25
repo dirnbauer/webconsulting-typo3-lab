@@ -4,9 +4,9 @@ test.use({ reducedMotion: "reduce" });
 
 for (const [path, enter, leave] of [
   ["/", "Fullscreen", "Exit fullscreen"],
-  ["/de/features/", "Vollbild", "Vollbild beenden"],
-  ["/zh/features/", "全屏", "退出全屏"],
-  ["/hu/features/", "Teljes képernyő", "Kilépés a teljes képernyőből"],
+  ["/de/extensions/", "Vollbild", "Vollbild beenden"],
+  ["/zh/extensions/", "全屏", "退出全屏"],
+  ["/hu/extensions/", "Teljes képernyő", "Kilépés a teljes képernyőből"],
 ]) {
   test(`film fullscreen and return on ${path}`, async ({ page }) => {
     await page.goto(path, { waitUntil: "domcontentloaded" });

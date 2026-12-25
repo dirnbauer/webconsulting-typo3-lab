@@ -15,13 +15,13 @@ use TYPO3\CMS\Core\Cache\CacheManager;
 use TYPO3\CMS\Core\Core\Environment;
 use TYPO3\CMS\Core\Database\Connection;
 use TYPO3\CMS\Core\Database\ConnectionPool;
-use TYPO3\CMS\Core\Database\Query\QueryBuilder;
 use TYPO3\CMS\Core\DataHandling\DataHandler;
 use TYPO3\CMS\Core\Resource\File;
 use TYPO3\CMS\Core\Resource\StorageRepository;
 use TYPO3\CMS\Core\Site\Entity\Site;
 use TYPO3\CMS\Core\Site\SiteFinder;
 use TYPO3\CMS\Core\Utility\GeneralUtility;
+use Webconsulting\SitePackage\Navigation\RootScopedPageFinder;
 use Webconsulting\SitePackage\NetresearchTalk\TalkOrdering;
 use Webconsulting\SitePackage\NetresearchTalk\TalkPayload;
 
@@ -534,70 +534,16 @@ final class SeedNetresearchTalkCommand extends Command
 
     private function pageWithinRootOrNull(string $slug, int $root): ?int
     {
-        try {
-            return $this->pageWithinRoot($slug, $root);
-        } catch (\RuntimeException) {
-            return null;
-        }
+        return RootScopedPageFinder::findOptional($this->pool, $slug, $root, includeHidden: true);
     }
 
     /**
-     * The one live default-language page with this slug below the site root.
-     * Slugs repeat across the installation's sites, and uids differ between
-     * the lab and production.
-     *
      * Hidden pages count: hiding the hub is the documented rollback, and a
      * hidden /ai or ancestor must not make the seeder lose its pages.
-     * Connection::select() would drop them silently (it applies the default
-     * hidden/starttime/endtime restrictions), so both lookups use a
-     * QueryBuilder without restrictions and filter deleted and workspace rows
-     * themselves.
      */
     private function pageWithinRoot(string $slug, int $root): int
     {
-        $candidates = $this->livePages()
-            ->select('uid')
-            ->andWhere('slug = :slug', 'sys_language_uid = 0')
-            ->setParameter('slug', $slug)
-            ->executeQuery()
-            ->fetchFirstColumn();
-        $matches = [];
-        foreach ($candidates as $candidate) {
-            $uid = (int)self::text($candidate);
-            $visited = [];
-            while ($uid > 0 && !isset($visited[$uid])) {
-                if ($uid === $root) {
-                    $matches[] = (int)self::text($candidate);
-                    break;
-                }
-                $visited[$uid] = true;
-                $uid = (int)self::text($this->livePages()
-                    ->select('pid')
-                    ->andWhere('uid = :uid')
-                    ->setParameter('uid', $uid, Connection::PARAM_INT)
-                    ->executeQuery()
-                    ->fetchOne());
-            }
-        }
-        if (count($matches) !== 1) {
-            throw new \RuntimeException(sprintf('Expected one page %s within the Desiderio site, found %d.', $slug, count($matches)), 1794000207);
-        }
-
-        return $matches[0];
-    }
-
-    /**
-     * A pages query over every live row that is not deleted, hidden or not;
-     * the caller adds select() and its own conditions with andWhere().
-     */
-    private function livePages(): QueryBuilder
-    {
-        $queryBuilder = $this->pool->getQueryBuilderForTable('pages');
-        $queryBuilder->getRestrictions()->removeAll();
-
-        return $queryBuilder
-            ->from('pages')
-            ->where('deleted = 0', 't3ver_wsid = 0');
+        return RootScopedPageFinder::findOne($this->pool, $slug, $root, includeHidden: true);
     }
 
     private static function text(mixed $value): string

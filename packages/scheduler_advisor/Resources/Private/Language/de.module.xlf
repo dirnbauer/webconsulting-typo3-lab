@@ -1,0 +1,115 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:1.2" version="1.2">
+  <file source-language="en" target-language="de" datatype="plaintext" original="EXT:scheduler_advisor/Resources/Private/Language/module.xlf" product-name="scheduler_advisor">
+    <body>
+      <trans-unit id="title">
+        <source>Recommended tasks</source>
+        <target state="final">Empfohlene Aufgaben</target>
+      </trans-unit>
+      <trans-unit id="short_description">
+        <source>Scheduler recommendations</source>
+        <target state="final">Scheduler-Empfehlungen</target>
+      </trans-unit>
+      <trans-unit id="description">
+        <source>Local rules check active extensions, site languages and settings. Select the missing tasks you need.</source>
+        <target state="final">Lokale Regeln prüfen aktive Erweiterungen, Website-Sprachen und Einstellungen. Wählen Sie die fehlenden Aufgaben aus.</target>
+      </trans-unit>
+      <trans-unit id="essential">
+        <source>Essential</source>
+        <target state="final">Unverzichtbar</target>
+      </trans-unit>
+      <trans-unit id="recommended">
+        <source>Recommended</source>
+        <target state="final">Empfehlenswert</target>
+      </trans-unit>
+      <trans-unit id="optional">
+        <source>Optional</source>
+        <target state="final">Bei Bedarf</target>
+      </trans-unit>
+      <trans-unit id="review">
+        <source>Ask AI for a second opinion</source>
+        <target state="final">KI um Einschätzung bitten</target>
+      </trans-unit>
+      <trans-unit id="privacy">
+        <source>Sends missing job IDs, priorities and schedules to the configured provider. Usage may incur charges.</source>
+        <target state="final">Sendet Kennungen, Prioritäten und Zeitpläne fehlender Aufgaben an den eingerichteten Anbieter. Dabei können Kosten entstehen.</target>
+      </trans-unit>
+      <trans-unit id="unavailable">
+        <source>For an optional AI review, set an active nr_llm configuration in Scheduler Advisor settings.</source>
+        <target state="final">Für eine optionale KI-Einschätzung hinterlegen Sie in Scheduler Advisor eine aktive nr_llm-Konfiguration.</target>
+      </trans-unit>
+      <trans-unit id="picks">
+        <source>AI suggestions to review first. Your selection is unchanged.</source>
+        <target state="final">Diese Aufgaben empfiehlt die KI zuerst zu prüfen. Ihre Auswahl bleibt unverändert.</target>
+      </trans-unit>
+      <trans-unit id="create">
+        <source>Create selected tasks</source>
+        <target state="final">Auswahl anlegen</target>
+      </trans-unit>
+      <trans-unit id="hint">
+        <source>Created disabled. Review schedules and retention in Scheduler before enabling.</source>
+        <target state="final">Die Aufgaben sind zunächst deaktiviert. Prüfen Sie Zeitpläne und Löschfristen vor der Aktivierung im Scheduler.</target>
+      </trans-unit>
+      <trans-unit id="all">
+        <source>Select this group</source>
+        <target state="final">Diese Gruppe auswählen</target>
+      </trans-unit>
+      <trans-unit id="multilingual">
+        <source>Multilingual site</source>
+        <target state="final">Mehrsprachige Website</target>
+      </trans-unit>
+      <trans-unit id="empty">
+        <source>No missing tasks in this group.</source>
+        <target state="final">In dieser Gruppe fehlt keine Aufgabe.</target>
+      </trans-unit>
+      <trans-unit id="existing">
+        <source>Already in Scheduler</source>
+        <target state="final">Bereits im Scheduler</target>
+      </trans-unit>
+      <trans-unit id="disabled">
+        <source>Disabled</source>
+        <target state="final">Deaktiviert</target>
+      </trans-unit>
+      <trans-unit id="cron">
+        <source>Set the server to run this command every minute.</source>
+        <target state="final">Lassen Sie diesen Befehl auf dem Server jede Minute ausführen.</target>
+      </trans-unit>
+      <trans-unit id="created">
+        <source>Created %d disabled tasks. Open Scheduler to review and enable them.</source>
+        <target state="final">%d deaktivierte Aufgaben angelegt. Im Scheduler prüfen und aktivieren.</target>
+      </trans-unit>
+      <trans-unit id="none">
+        <source>No new tasks selected.</source>
+        <target state="final">Keine neuen Aufgaben ausgewählt.</target>
+      </trans-unit>
+      <trans-unit id="failed">
+        <source>Creation stopped. Check the tasks already saved before retrying.</source>
+        <target state="final">Anlegen abgebrochen. Prüfen Sie vor dem nächsten Versuch die gespeicherten Aufgaben.</target>
+      </trans-unit>
+      <trans-unit id="aiFailed">
+        <source>AI review unavailable. The local recommendations and your selection are unchanged.</source>
+        <target state="final">KI-Einschätzung nicht verfügbar. Lokale Empfehlungen und Auswahl bleiben unverändert.</target>
+      </trans-unit>
+      <trans-unit id="daily">
+        <source>Daily</source>
+        <target state="final">Täglich</target>
+      </trans-unit>
+      <trans-unit id="minute">
+        <source>Every minute</source>
+        <target state="final">Jede Minute</target>
+      </trans-unit>
+      <trans-unit id="minutes">
+        <source>Every %d minutes</source>
+        <target state="final">Alle %d Minuten</target>
+      </trans-unit>
+      <trans-unit id="sunday">
+        <source>Sundays</source>
+        <target state="final">Sonntags</target>
+      </trans-unit>
+      <trans-unit id="hourly">
+        <source>Hourly</source>
+        <target state="final">Stündlich</target>
+      </trans-unit>
+    </body>
+  </file>
+</xliff>

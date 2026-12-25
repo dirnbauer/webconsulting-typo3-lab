@@ -27,7 +27,7 @@ final class SeedOpenDataCommand extends Command
     private const int PAGE = 12280;
     private const int SORTING = 1472;
     private const int PROFILE = 10917;
-    private const string PARENT = '/desiderio/extensions';
+    private const string PARENT = '/extensions';
     private const string OVERVIEW = self::PARENT . '/open-data';
     private const string SLUG = self::OVERVIEW . '/catalogue';
     private const string MARKER = 'sitepackage:open-data';
@@ -97,8 +97,7 @@ final class SeedOpenDataCommand extends Command
 
     private function seed(Site $site, bool $dryRun): int
     {
-        $section = $this->child($site->getRootPageId(), '/desiderio');
-        $extensions = $this->child($section, self::PARENT);
+        $extensions = $this->child($site->getRootPageId(), self::PARENT);
         $overview = $this->child($extensions, self::OVERVIEW);
         $members = $this->child($extensions, self::PARENT . '/members');
         $copy = Yaml::parseFile(__DIR__ . '/../../Resources/Private/Data/Content/open-data.yaml');

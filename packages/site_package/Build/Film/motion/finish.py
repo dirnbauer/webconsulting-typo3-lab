@@ -17,6 +17,7 @@ BASE = '046d13372c830f32d6b2506f9c5cebd0370cf885'
 # such a film, delete its folder.
 MASTERS = Path.home() / '.cache/lab-films/motion-masters'
 NEW = {'visual-editor-news', 'home', 'newsletter', 'events', 'glossary', 'addresses', 'jobs', 'downloads', 'members',
+       'powermail-studio',
        'innesto-demo', 'technical-features', 'civilization-atlas',
        'news', 'blog', 'workos', 't3-ops', 'x402', 'jev', 'agentation', 'agent-nexus', 'llms-txt', 'mcp-server',
        'nr-llm-manual', 'nr-vault', 'sg-apicore', 'skillflow', 'skillspector', 'typo3-abilities'}

@@ -1,0 +1,31 @@
+/* Allow longer translated labels in Archify menus and narrow toolbars. */
+@media screen {
+    .export-item-copy { flex-wrap: wrap; row-gap: 0.125rem; }
+    .diagram-guide-action :is(strong, small) {
+        white-space: normal;
+        overflow-wrap: anywhere;
+        -webkit-line-clamp: unset;
+    }
+}
+@media screen and (max-width: 480px) {
+    .toolbar #btn-preset { min-width: 2.75rem; padding-inline: 0.5rem; }
+    .toolbar #preset-label { display: none; }
+    .toolbar #btn-motion, .toolbar #btn-export { padding-inline: 0.5rem; min-width: 0; }
+    .diagram-nav { max-width: calc(100% - 1rem); }
+    .diagram-nav button { min-width: 2.375rem; }
+    .diagram-nav :is(#btn-route-probe, #btn-overview-map, #btn-semantic-lens) {
+        min-width: 2.375rem;
+        font-size: 0;
+        gap: 0;
+        justify-content: center;
+        padding-inline: 0;
+    }
+}
+@media screen and (max-width: 380px) {
+    .toolbar #motion-label, #btn-export .toolbar-chevron { display: none; }
+    .toolbar #btn-motion { min-width: 2.25rem; justify-content: center; }
+    .diagram-nav button, .diagram-nav :is(#btn-route-probe, #btn-overview-map, #btn-semantic-lens) {
+        min-width: 2rem;
+    }
+    .diagram-nav [data-view="reset"] { min-width: 3rem; }
+}

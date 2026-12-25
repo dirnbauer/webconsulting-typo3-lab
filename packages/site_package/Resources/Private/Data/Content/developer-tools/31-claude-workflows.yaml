@@ -1,0 +1,405 @@
+# Claude subscription workflows and prompts (/developers/claude-workflows).
+# Summary and prompt library from Theo (t3.gg), "If you have a Claude sub, watch this"
+# (24 December 2026). Read on 25 December 2026.
+key: claudeworkflows
+slug: /developers/claude-workflows
+parent: overview
+layout: reading
+title:
+  en: 'Claude subscription workflows and prompts'
+  de: 'Claude-Abo: Workflows und Prompts'
+  zh: 'Claude 订阅工作流与提示词'
+  hu: 'Claude munkafolyamatok és promptok'
+nav_title:
+  en: Claude workflows
+  de: Claude-Workflows
+  zh: Claude 工作流
+  hu: Claude munkafolyamatok
+description:
+  en: 'Key ideas and copy-ready prompts from Theo’s Claude subscription video, including inbox triage, Astra and Neon 5-loop reviews, history evals and slop audits.'
+  de: 'Die wichtigsten Ideen und Prompts aus Theos Video zum Claude-Abo: Inbox-Workflow, 5-Loop-Reviews mit Astra und Neon, History-Evals und Slop-Audits.'
+  zh: '整理 Theo 关于 Claude 订阅视频的核心思路与可复制提示词，涵盖收件箱式管理、Astra 与 Neon 的 5 轮审查循环、历史记录评测与冗余代码清理。'
+  hu: 'Theo Claude-előfizetésről szóló videójának fő gondolatai és másolható promptjai: inbox-módszer, 5 körös Astra–Neon ellenőrzés, előzmény-evalok és slop-audit.'
+abstract: &intro
+  en: How to turn spare Claude subscription quota into mergeable code with inbox triage, measurable goals, 5-loop cross-model reviews and history-based evals.
+  de: So machen Sie aus freiem Claude-Kontingent mergefähigen Code – mit Inbox-Triage, messbaren Zielen, 5-Loop-Cross-Model-Reviews und History-Evals.
+  zh: 如何通过收件箱式分诊、量化目标、5 轮跨模型审查和基于历史记录的评测，把富余的 Claude 订阅额度转化为可合并的高质量代码。
+  hu: Így alakíthatja a szabad Claude-keretet biztonságosan merge-elhető kóddá inbox-rendezéssel, mérhető célokkal, 5 körös keresztmodell-ellenőrzéssel és evalokkal.
+blocks:
+  - id: hero
+    type: hero
+    eyebrow:
+      en: Coding workflows
+      de: Coding-Workflows
+      zh: 编程工作流
+      hu: Fejlesztési folyamatok
+    header:
+      en: Get more out of your Claude subscription
+      de: Mehr aus dem Claude-Abo herausholen
+      zh: 充分用好您的 Claude 订阅
+      hu: Hozzon ki többet a Claude-előfizetésből
+    text: *intro
+    image:
+      file: debugging-notes-79c619d6.webp
+      alt:
+        en: Taking structured workflow notes beside an open laptop.
+        de: Handschriftliche Workflow-Notizen neben einem geöffneten Laptop.
+        zh: 在打开的笔记本电脑旁记录结构化工作流笔记。
+        hu: Strukturált munkafolyamat-jegyzetek egy nyitott laptop mellett.
+    link: t3://page?uid=current#prompts
+    link_text:
+      en: Copy the prompts
+      de: Prompts kopieren
+      zh: 复制提示词
+      hu: Promptok másolása
+    link2: https://www.youtube.com/watch?v=vndWIXZtD1A
+    link2_text:
+      en: Watch the video
+      de: Video ansehen
+      zh: 观看原视频
+      hu: Videó megtekintése
+  - id: tldr-intro
+    type: section
+    anchor: tldr
+    header:
+      en: Six core ideas at a glance
+      de: Sechs Kernideen auf einen Blick
+      zh: 六大核心思路一览
+      hu: Hat alapelv röviden
+    text:
+      en: Anthropic doubled holiday Claude Code limits. The bottleneck is no longer token quota, but attention, local verification and prompt ambition.
+      de: Anthropic hat die Claude-Code-Limits über die Feiertage verdoppelt. Der Engpass liegt nicht mehr bei den Tokens, sondern bei Fokus, lokaler Prüfung und klaren Zielen.
+      zh: Anthropic 在节日期间将 Claude Code 额度翻倍。如今瓶颈不再是 Token，而是注意力管理、本地验证能力和提示词目标。
+      hu: Az Anthropic megduplázta a Claude Code kereteit. A szűk keresztmetszet ma már nem a tokenmennyiség, hanem a figyelem, a helyi ellenőrzés és a célok pontossága.
+  - id: tldr
+    type: cards
+    columns: '2'
+    items:
+      - icon: layout-grid
+        title:
+          en: Treat the sidebar as an inbox
+          de: Sidebar als Inbox nutzen
+          zh: 把侧边栏当作收件箱
+          hu: Kezelje beérkezőként az oldalsávot
+        text:
+          en: <p>Fold running threads under Working, archive finished threads right away and snooze low-priority work. Only threads waiting for your decision stay visible.</p>
+          de: <p>Falten Sie laufende Threads unter Working ein, haken Sie Fertiges sofort ab und verschieben Sie Unwichtiges per Snooze. Sichtbar bleibt nur, was eine Entscheidung braucht.</p>
+          zh: <p>将运行中的会话折叠进 Working，完成后立即归档，不急的任务稍后提醒。侧边栏只保留需要您决策的会话。</p>
+          hu: <p>Csukja a futó szálakat a Working részbe, zárja le azonnal a készeket, és halassza el a kevésbé fontosakat. Csak a döntésére váró szálak maradjanak szem előtt.</p>
+      - icon: zap
+        title:
+          en: Set measurable bars instead of /goal
+          de: Messbare Ziele statt /goal
+          zh: 用量化指标替代 /goal 循环
+          hu: Mérhető célok a /goal helyett
+        text:
+          en: <p>Skip generic /goal loops that wake up to check nothing. Ask for a 50% payload cut with tagged PRs such as [OPT] so weak batches close in seconds.</p>
+          de: <p>Meiden Sie pauschale /goal-Schleifen im Leerlauf. Setzen Sie klare Messziele wie 50 % weniger Datenlast und ein PR-Präfix wie [OPT] zum schnellen Aufräumen.</p>
+          zh: <p>避免让 /goal 空转检查。给出明确的量化目标，例如减少 50% 传输数据，并为 PR 加上 [OPT] 前缀，方便批量审核或关闭。</p>
+          hu: <p>Kerülje az üresjáratban futó /goal ciklusokat. Adjon mérhető célt, például 50%-os adatcsökkentést és [OPT] PR-előtagot a gyors szűréshez.</p>
+      - icon: shield-check
+        title:
+          en: Counter slop with cross-model reviews
+          de: Modell-Slop per Cross-Model-Review stoppen
+          zh: 用跨模型审查对抗代码冗余
+          hu: Keresztmodell-ellenőrzés a slop ellen
+        text:
+          en: <p>Every model has its own blind spots. Have Astra and Neon verify soundness and simplify another model’s work, strictly capped at 5 loops.</p>
+          de: <p>Jedes Modell hat eigene blinde Flecken. Lassen Sie Astra und Neon Korrektheit und Vereinfachung prüfen – strikt gedeckelt auf maximal 5 Loops.</p>
+          zh: <p>每个模型都有各自的盲区。让 Astra 和 Neon 独立核验代码正确性并寻找简化方案，并严格限制最多 5 轮循环。</p>
+          hu: <p>Minden modellnek megvannak a maga vakfoltjai. Vizsgáltassa át az eredményt az Astrával és a Neonnal egyszerűsítésre is, legfeljebb 5 körben.</p>
+      - icon: server
+        title:
+          en: Parallel verification needs local compute
+          de: Parallele Prüfung braucht CPU und RAM
+          zh: 并行验证离不开本地算力
+          hu: A párhuzamos ellenőrzéshez helyi erőforrás kell
+        text:
+          en: <p>Worktrees only scale when several dev servers, databases and test suites run at once. Offload heavy runs over SSH to machines with more CPU and RAM.</p>
+          de: <p>Worktrees skalieren nur, wenn mehrere Dev-Server, Datenbanken und Tests parallel laufen. Lagern Sie schwere Läufe per SSH auf Maschinen mit mehr CPU und RAM aus.</p>
+          zh: <p>只有支持同时运行多个开发服务器、数据库和测试套件，worktree 并行才能真正提速。必要时通过 SSH 分流到高配机器。</p>
+          hu: <p>A worktree-k csak akkor skálázódnak, ha több fejlesztői szerver, adatbázis és teszt futhat egyszerre. A nehéz futásokat küldje SSH-n erősebb gépre.</p>
+      - icon: database
+        title:
+          en: Turn agent history into evals
+          de: Agenten-Historie in Evals verwandeln
+          zh: 把智能体历史转化为评测集
+          hu: Alakítsa evalokká az ágens-előzményeket
+        text:
+          en: <p>Extend session history from 30 days to at least 6 months. Mine recurring failures into evals, optimise skills to 100% and then trim the context.</p>
+          de: <p>Verlängern Sie die Verlaufsdauer von 30 Tagen auf mindestens 6 Monate. Bauen Sie aus häufigen Fehlern Evals, optimieren Sie Skills auf 100 % und kürzen Sie den Kontext.</p>
+          zh: <p>把默认的 30 天会话保留期延长至至少 6 个月。从常见失败中提炼评测集，把技能优化到满分后再精简上下文。</p>
+          hu: <p>Növelje a 30 napos naplómegőrzést legalább 6 hónapra. Készítsen evalokat a visszatérő hibákból, javítsa 100%-ra, majd rövidítse a kontextust.</p>
+      - icon: sparkles
+        title:
+          en: Run deep slop audits before quota resets
+          de: Slop-Audits vor dem Kontingent-Reset fahren
+          zh: 在额度重置前做深度冗余清理
+          hu: Futtasson slop-auditot a keret újraindulása előtt
+        text:
+          en: <p>Code is cheap now. Spend remaining quota closing obsolete PRs, deleting unit tests that never catch regressions and removing dead LLM boilerplate.</p>
+          de: <p>Code ist billig geworden. Nutzen Sie Restkontingent für veraltete PRs, wertlose Unit-Tests ohne Regressionsschutz und überflüssigen KI-Code.</p>
+          zh: <p>如今编写代码的成本大幅下降。利用重置前的余量关闭过时 PR、删掉从不拦截回归的单元测试，并清理冗余样板代码。</p>
+          hu: <p>A kód ma már olcsó. A megmaradt kerettel zárja le az elavult PR-eket, törölje a regressziót nem védő teszteket és a felesleges kódot.</p>
+  - id: loops-intro
+    type: section
+    anchor: five-loops
+    header:
+      en: How the 5-loop cross-model review works
+      de: So läuft der 5-Loop-Cross-Model-Review ab
+      zh: 5 轮跨模型审查如何运作
+      hu: Így működik az 5 körös keresztmodell-ellenőrzés
+    text:
+      en: At 26:33–27:46 in the video, Theo shows why running reviewers from other model families on the same machine catches bugs single models miss.
+      de: Ab 26:33 im Video zeigt Theo, warum Prüf-Agenten anderer Modellfamilien auf derselben Maschine Fehler finden, die ein einzelnes Modell übersieht.
+      zh: 在视频 26:33–27:46 处，Theo 演示了为什么在同一台机器上调用其他模型家族进行审查，能发现单一模型漏掉的缺陷。
+      hu: A videó 26:33–27:46 szakaszában Theo bemutatja, miért találnak meg más modellcsaládok olyan hibákat, amelyeket egyetlen modell nem lát.
+  - id: five-loops
+    type: steps
+    header:
+      en: Five steps to low-risk, simple code
+      de: Fünf Schritte zu sauberem, einfachem Code
+      zh: 获得简洁低风险代码的五个步骤
+      hu: Öt lépés az egyszerű, alacsony kockázatú kódhoz
+    text:
+      en: '<p>Apply this review loop after feature work or refactoring, and use a 3-loop cap for smaller bugfixes.</p>'
+      de: '<p>Setzen Sie diese Schleife nach größeren Features oder Refactorings ein – bei kleineren Bugfixes reichen maximal 3 Loops.</p>'
+      zh: '<p>大型功能开发或重构后采用最多 5 轮循环；小型缺陷修复限制在 3 轮即可。</p>'
+      hu: '<p>Nagyobb funkciók és átalakítások után használjon 5 körös korlátot; kisebb hibajavításoknál elég 3 kör.</p>'
+    items:
+      - title:
+          en: Implement and verify locally first
+          de: Zuerst umsetzen und lokal verifizieren
+          zh: 先实现并在本地完成验证
+          hu: Először valósítsa meg és ellenőrizze helyben
+        text:
+          en: <p>The authoring agent writes the change in an isolated worktree and runs unit, integration and static checks before asking for a review.</p>
+          de: <p>Der Autor-Agent setzt die Änderung im eigenen Worktree um und führt Tests sowie statische Prüfungen aus, bevor der Review startet.</p>
+          zh: <p>开发智能体在独立 worktree 中完成修改，并先运行单元测试、集成测试和静态检查。</p>
+          hu: <p>A fejlesztő ágens külön worktree-ben dolgozik, és az ellenőrzés előtt lefuttatja a teszteket és a statikus elemzést.</p>
+      - title:
+          en: Send the diff to Astra and Neon
+          de: Diff an Astra und Neon übergeben
+          zh: 交给 Astra 和 Neon 独立审查
+          hu: Adja át a diffet az Astrának és a Neonnak
+        text:
+          en: <p>Both models inspect the git diff, recent history and test output on the same machine. Ask them to check soundness and look for simpler code.</p>
+          de: <p>Beide Modelle prüfen Diff, Git-Historie und Tests direkt auf derselben Maschine – mit klarem Auftrag auf Korrektheit und Vereinfachung.</p>
+          zh: <p>两个模型在同一台机器上检查 git diff、历史记录并运行测试，同时核验正确性与简化空间。</p>
+          hu: <p>Mindkét modell ugyanazon a gépen vizsgálja meg a git diffet, az előzményeket és a teszteket, hibát és egyszerűsítést keresve.</p>
+      - title:
+          en: Let reviewers challenge the author directly
+          de: Rückfragen direkt zwischen den Agenten klären
+          zh: 让审查者与作者直接对话核实
+          hu: Az ellenőrzők közvetlenül egyeztessenek
+        text:
+          en: <p>Because reviewers run on the same host, they can reproduce failures locally and message the authoring agent when behaviour does not match.</p>
+          de: <p>Da die Prüfer lokal laufen, stellen sie Fehler selbst nach und stimmen unklare Stellen direkt mit dem Autor-Agenten ab.</p>
+          zh: <p>由于审查智能体运行在同一主机，它们可以复现问题并与开发智能体来回确认细节。</p>
+          hu: <p>Mivel helyben futnak, reprodukálhatják a hibát, és közvetlenül egyeztethetnek a kódot író ágenssel.</p>
+      - title:
+          en: Simplify and re-verify each round
+          de: In jeder Runde vereinfachen und neu testen
+          zh: 每轮修改后简化并重新验证
+          hu: Minden körben egyszerűsítsen és teszteljen újra
+        text:
+          en: <p>Fix confirmed findings, remove dead branches and unnecessary wrappers, then re-run the test suite and send the updated diff back for re-review.</p>
+          de: <p>Beheben Sie bestätigte Funde, streichen Sie unnötige Wrapper, lassen Sie die Tests neu laufen und starten Sie die nächste Prüfrunde.</p>
+          zh: <p>修复确认的问题、删除多余封装，重新运行全部测试，再提交下一轮复审。</p>
+          hu: <p>Javítsa a jogos észrevételeket, törölje a felesleges burkolókat, futtassa újra a teszteket, majd indítsa a következő kört.</p>
+      - title:
+          en: Stop on consensus or at loop 5
+          de: Bei Konsens oder spätestens nach Loop 5 stoppen
+          zh: 达成一致或满 5 轮即停止
+          hu: Álljon meg egyetértésnél vagy az 5. körnél
+        text:
+          en: <p>End as soon as all models agree the code is sound and minimal, or after 5 loops at the latest. Without a cap, agents can loop past 40 rounds.</p>
+          de: <p>Beenden Sie die Schleife bei Einigkeit oder spätestens nach 5 Runden. Ohne Obergrenze können sich Agenten in über 40 Durchläufen verlieren.</p>
+          zh: <p>一旦各方确认代码稳妥简洁即结束，最多不超过 5 轮。如果不设上限，智能体可能反复拉扯 40 轮以上。</p>
+          hu: <p>Fejezze be, amint minden modell egyetért, de legkésőbb 5 kör után. Korlát nélkül az ágensek 40 kör fölé is futhatnak.</p>
+  - id: prompts-intro
+    type: section
+    anchor: prompts
+    header:
+      en: Copy-ready prompts from the video
+      de: Die besten Prompts direkt zum Kopieren
+      zh: 可直接复制的视频实用提示词
+      hu: Azonnal másolható promptok a videóból
+    text:
+      en: Each prompt below includes its timestamp from the original video so you can inspect the live walkthrough.
+      de: Jeder Prompt nennt den genauen Zeitstempel im Originalvideo, damit Sie die Anwendung im Kontext nachsehen können.
+      zh: 每条提示词都附带原视频时间戳，方便回看对应的实操演示。
+      hu: Minden promptnál szerepel a videó időbélyege, így az eredeti bemutatóban is megnézheti.
+  - id: prompt-cross-model
+    type: code
+    header:
+      en: Cross-model review with Astra and Neon (26:33–27:46)
+      de: Cross-Model-Review mit Astra und Neon (26:33–27:46)
+      zh: Astra 与 Neon 跨模型审查（26:33–27:46）
+      hu: Keresztmodell-ellenőrzés Astrával és Neonnal (26:33–27:46)
+    language: Text
+    code: |-
+      Have Astra and Neon look at this work. They should verify it is sound
+      and find ways to simplify. Keep iterating and re-reviewing until they
+      all agree the code is as good and simple as it possibly can be.
+      Cap at 5 loops.
+  - id: prompt-triage
+    type: code
+    header:
+      en: Numbered triage to parallel PRs (11:14–12:25)
+      de: Nummern-Triage in parallele PRs (11:14–12:25)
+      zh: 编号分诊并拆分并行 PR（11:14–12:25）
+      hu: Számozott szűrés párhuzamos PR-ekké (11:14–12:25)
+    language: Text
+    code: |-
+      Make sure all of the numbers I listed above are addressed. Ignore the others.
+      First verify that these issues are still relevant after recent merges.
+      Once confirmed as real problems worth fixing, spin up a separate thread for
+      each one and open a PR.
+
+      Once each implementation is done, verify the work and have Neon and Astra
+      review it (max 3 loops). Only come back to me when the bug is confirmed fixed,
+      worth shipping, the PR is ready to go, and merge risk is low.
+  - id: prompt-target
+    type: code
+    header:
+      en: Quantitative reduction with PR prefix (19:16–20:56)
+      de: Messbare Optimierung mit PR-Präfix (19:16–20:56)
+      zh: 量化优化目标与 PR 标签（19:16–20:56）
+      hu: Mérhető optimalizálás PR-előtaggal (19:16–20:56)
+    language: Text
+    code: |-
+      Minimise the total payload loaded on initial page open (especially on mobile).
+      Aim for a 50%–80% reduction and open focused PRs as you go.
+      Prefix every PR title with [OPT] so I can review or close the batch easily.
+      Verify every change with automated tests before opening a PR.
+  - id: prompt-history-eval
+    type: code
+    header:
+      en: History audit and eval self-optimisation (24:48 & 33:46–36:08)
+      de: History-Audit und Eval-Selbstoptimierung (24:48 & 33:46–36:08)
+      zh: 历史记录审计与评测自优化（24:48 & 33:46–36:08）
+      hu: Előzmény-audit és eval alapú finomhangolás (24:48 & 33:46–36:08)
+    language: Text
+    code: |-
+      First, configure all agent tools on this machine to preserve history for at
+      least 6 months. Then scan my history from the last 30 days for slow tool
+      calls, compute bottlenecks and recurring failure cases.
+
+      Turn the recurring failures into a reproducible eval covering our skills,
+      tools, system prompts and AGENTS.md. Confirm they fail as in real usage,
+      iterate until the eval hits 100%, then trim the context as small as possible
+      without losing score. Commit the eval suite to the repo.
+  - id: prompt-reasoning
+    type: code
+    header:
+      en: Reasoning-level calibration eval (36:15–36:54)
+      de: Reasoning-Stufen kalibrieren (36:15–36:54)
+      zh: 推理强度校准评测（36:15–36:54）
+      hu: Gondolkodási szint kalibrálása evalokkal (36:15–36:54)
+    language: Text
+    code: |-
+      Review my history of tasks where I used high, xhigh or max reasoning.
+      Turn at least 10 representative tasks into evals and test where low or
+      medium reasoning completes the work without meaningful quality regression.
+      Give me a clear rule for when lower reasoning is enough.
+  - id: prompt-slop-audit
+    type: code
+    header:
+      en: Deep slop audit and unit-test cleanup (28:58 & 37:26–38:10)
+      de: Tiefer Slop-Audit und Test-Bereinigung (28:58 & 37:26–38:10)
+      zh: 深度冗余代码审计与测试清理（28:58 & 37:26–38:10）
+      hu: Mély slop-audit és teszttisztítás (28:58 & 37:26–38:10)
+    language: Text
+    code: |-
+      I am sending you deep on a slop audit. Find code patterns that feel like
+      useless junk an LLM added, unnecessary abstractions, dead code and unit
+      tests that have never prevented a real regression. Use subagents in parallel
+      and leave no stone unturned.
+
+      Return a detailed itinerary of each type of slop, where it lives, how much
+      can be safely deleted and concrete simplification wins. Stop immediately at
+      [YYYY-MM-DD HH:MM] before my next quota reset.
+  - id: video-intro
+    type: section
+    anchor: video
+    header:
+      en: Original video and chapters
+      de: Originalvideo und Kapitel
+      zh: 原视频与章节导航
+      hu: Eredeti videó és fejezetek
+  - id: video
+    type: video
+    url: 'https://www.youtube-nocookie.com/embed/vndWIXZtD1A'
+    header:
+      en: 'Theo (t3.gg) · If you have a Claude sub, watch this'
+      de: 'Theo (t3.gg) · If you have a Claude sub, watch this'
+      zh: 'Theo (t3.gg) · If you have a Claude sub, watch this'
+      hu: 'Theo (t3.gg) · If you have a Claude sub, watch this'
+  - id: chapters
+    type: text
+    header:
+      en: Key timestamps in the video
+      de: Wichtige Zeitstempel im Video
+      zh: 视频关键时间点
+      hu: Fontos időbélyegek a videóban
+    html:
+      en: >-
+        <ul>
+        <li><a href="https://www.youtube.com/watch?v=vndWIXZtD1A&amp;t=0s">Why Anthropic doubled Claude Code limits (00:00)</a></li>
+        <li><a href="https://www.youtube.com/watch?v=vndWIXZtD1A&amp;t=331s">Sidebar as an inbox: Working, Settle and Snooze (05:31)</a></li>
+        <li><a href="https://www.youtube.com/watch?v=vndWIXZtD1A&amp;t=628s">Numbered triage into parallel PRs with 3-loop reviews (10:28)</a></li>
+        <li><a href="https://www.youtube.com/watch?v=vndWIXZtD1A&amp;t=1101s">Why measurable targets beat /goal loops and PR prefixes (18:21)</a></li>
+        <li><a href="https://www.youtube.com/watch?v=vndWIXZtD1A&amp;t=1279s">Local verification, multi-worktree compute and 6-month history (21:19)</a></li>
+        <li><a href="https://www.youtube.com/watch?v=vndWIXZtD1A&amp;t=1564s">Cross-model validation with Astra and Neon, capped at 5 loops (26:04)</a></li>
+        <li><a href="https://www.youtube.com/watch?v=vndWIXZtD1A&amp;t=1671s">Stale PR triage, history-to-eval loops and reasoning calibration (27:51)</a></li>
+        <li><a href="https://www.youtube.com/watch?v=vndWIXZtD1A&amp;t=2234s">Deep slop audits and pruning low-value unit tests (37:14)</a></li>
+        </ul>
+      de: >-
+        <ul>
+        <li><a href="https://www.youtube.com/watch?v=vndWIXZtD1A&amp;t=0s">Warum Anthropic die Claude-Code-Limits verdoppelt hat (00:00)</a></li>
+        <li><a href="https://www.youtube.com/watch?v=vndWIXZtD1A&amp;t=331s">Sidebar als Inbox: Working, Settle und Snooze (05:31)</a></li>
+        <li><a href="https://www.youtube.com/watch?v=vndWIXZtD1A&amp;t=628s">Nummern-Triage in parallele PRs mit 3-Loop-Reviews (10:28)</a></li>
+        <li><a href="https://www.youtube.com/watch?v=vndWIXZtD1A&amp;t=1101s">Messbare Ziele statt /goal-Schleifen und PR-Präfixe (18:21)</a></li>
+        <li><a href="https://www.youtube.com/watch?v=vndWIXZtD1A&amp;t=1279s">Lokale Verifikation, Parallel-Rechenleistung und 6-Monats-Historie (21:19)</a></li>
+        <li><a href="https://www.youtube.com/watch?v=vndWIXZtD1A&amp;t=1564s">Cross-Model-Reviews mit Astra und Neon, gedeckelt auf 5 Loops (26:04)</a></li>
+        <li><a href="https://www.youtube.com/watch?v=vndWIXZtD1A&amp;t=1671s">Alte PRs schließen, History-Evals bauen und Reasoning kalibrieren (27:51)</a></li>
+        <li><a href="https://www.youtube.com/watch?v=vndWIXZtD1A&amp;t=2234s">Tiefe Slop-Audits und wertlose Unit-Tests entfernen (37:14)</a></li>
+        </ul>
+      zh: >-
+        <ul>
+        <li><a href="https://www.youtube.com/watch?v=vndWIXZtD1A&amp;t=0s">Anthropic 为何将 Claude Code 额度翻倍 (00:00)</a></li>
+        <li><a href="https://www.youtube.com/watch?v=vndWIXZtD1A&amp;t=331s">收件箱式侧边栏：Working、Settle 与 Snooze (05:31)</a></li>
+        <li><a href="https://www.youtube.com/watch?v=vndWIXZtD1A&amp;t=628s">编号分诊拆分并行 PR 与 3 轮审查 (10:28)</a></li>
+        <li><a href="https://www.youtube.com/watch?v=vndWIXZtD1A&amp;t=1101s">用量化目标与 PR 前缀替代 /goal 循环 (18:21)</a></li>
+        <li><a href="https://www.youtube.com/watch?v=vndWIXZtD1A&amp;t=1279s">本地验证、多 worktree 算力与 6 个月历史保留 (21:19)</a></li>
+        <li><a href="https://www.youtube.com/watch?v=vndWIXZtD1A&amp;t=1564s">Astra 与 Neon 跨模型验证，最多 5 轮循环 (26:04)</a></li>
+        <li><a href="https://www.youtube.com/watch?v=vndWIXZtD1A&amp;t=1671s">清理陈旧 PR、历史转评测集与推理档位校准 (27:51)</a></li>
+        <li><a href="https://www.youtube.com/watch?v=vndWIXZtD1A&amp;t=2234s">深度冗余代码审计与精简低价值单元测试 (37:14)</a></li>
+        </ul>
+      hu: >-
+        <ul>
+        <li><a href="https://www.youtube.com/watch?v=vndWIXZtD1A&amp;t=0s">Miért duplázta meg az Anthropic a Claude Code kereteket (00:00)</a></li>
+        <li><a href="https://www.youtube.com/watch?v=vndWIXZtD1A&amp;t=331s">Oldalsáv mint inbox: Working, Settle és Snooze (05:31)</a></li>
+        <li><a href="https://www.youtube.com/watch?v=vndWIXZtD1A&amp;t=628s">Számozott szűrés párhuzamos PR-ekké 3 körös ellenőrzéssel (10:28)</a></li>
+        <li><a href="https://www.youtube.com/watch?v=vndWIXZtD1A&amp;t=1101s">Mérhető célok a /goal helyett és PR-előtagok (18:21)</a></li>
+        <li><a href="https://www.youtube.com/watch?v=vndWIXZtD1A&amp;t=1279s">Helyi ellenőrzés, több worktree és 6 hónapos előzmény (21:19)</a></li>
+        <li><a href="https://www.youtube.com/watch?v=vndWIXZtD1A&amp;t=1564s">Keresztmodell-ellenőrzés Astrával és Neonnal, max. 5 körben (26:04)</a></li>
+        <li><a href="https://www.youtube.com/watch?v=vndWIXZtD1A&amp;t=1671s">Régi PR-ek lezárása, evalok építése és gondolkodási szint kalibrálása (27:51)</a></li>
+        <li><a href="https://www.youtube.com/watch?v=vndWIXZtD1A&amp;t=2234s">Mély slop-audit és gyenge egységtesztek törlése (37:14)</a></li>
+        </ul>
+  - id: sources
+    type: sources
+    items:
+      - title: 'Theo (t3.gg): If you have a Claude sub, watch this (YouTube, 24 December 2026)'
+        url: https://www.youtube.com/watch?v=vndWIXZtD1A
+        read: '2026-12-25'
+      - title: 'webconsulting Blog: Claude-Abo optimal nutzen – Theos beste Workflows und Prompts'
+        url: https://www.webconsulting.at/blog/claude-abo-optimal-nutzen-theo-prompts
+        read: '2026-12-25'
+      - title: T3 Code (t3.codes)
+        url: https://t3.codes
+        read: '2026-12-25'
+      - title: t3.gg, Theo’s website
+        url: https://t3.gg
+        read: '2026-12-25'

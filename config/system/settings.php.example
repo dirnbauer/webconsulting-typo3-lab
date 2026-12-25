@@ -158,6 +158,9 @@ return [
         'scheduler' => [
             'maxLifetime' => '1440',
         ],
+        'scheduler_advisor' => [
+            'aiConfiguration' => 'code-assistant',
+        ],
         'site_package' => [
             'useBlogModuleIcons' => '1',
         ],
@@ -231,7 +234,7 @@ return [
             'frontendLoginPath' => '/workos-auth/frontend/login',
             'frontendLogoutPath' => '/workos-auth/frontend/logout',
             'frontendStoragePid' => $workosFrontendStoragePid,
-            'frontendSuccessRedirect' => '/features/workos/frontend-plugins/account-center',
+            'frontendSuccessRedirect' => '/extensions/workos/frontend-plugins/account-center',
         ],
     ],
     'FE' => [

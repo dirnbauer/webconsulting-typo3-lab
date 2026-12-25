@@ -68,7 +68,7 @@ ddev exec vendor/bin/typo3 cache:flush
 ```
 
 The seeder resolves English parent pages by slug within the configured site
-root, so production and local page IDs may differ. Existing Poppy pages are moved into the Agent Nexus site with DataHandler; their content and FAL references retain their IDs. Former `/poppy/`, `/features/poppy/`, its Pi Durable child and `/resources/poppy-help/` paths redirect permanently to the canonical pages. The domain-level `/poppy/demo` and protocol endpoints remain stable. It then uses the existing content payload command and applies
+root, so production and local page IDs may differ. Existing Poppy pages are moved into the Agent Nexus site with DataHandler; their content and FAL references retain their IDs. Former `/poppy/`, `/extensions/poppy/`, its Pi Durable child and `/resources/poppy-help/` paths redirect permanently to the canonical pages. The domain-level `/poppy/demo` and protocol endpoints remain stable. It then uses the existing content payload command and applies
 DataHandler move commands to establish the intended reading order. TYPO3
 manages sort values itself; direct sorting-field values in an import are not
 an ordering contract. Reapply this lab-owned seeder after the general

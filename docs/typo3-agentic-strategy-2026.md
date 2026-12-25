@@ -2,7 +2,7 @@
 
 **Working inventory from July 2026.** The 23 proposals below record the platform, operations and agentic web work considered at that time.
 
-The 21 December 2026 revision of `/typo3-v14-strategy/#top-10` applies the five product principles in ten decisions. [Elad Gil’s forecast](https://blog.eladgil.com/p/ai-10x-in-2027) raises the question of how teams put AI to work. [Guillermo Rauch’s advice on APIs](https://www.linkedin.com/pulse/apis-guillermo-rauch-aeupf) informs the design. The comparison table separates current lab features from proposed tests. The page source is `ShowcaseStrategyPages::typo3V14StrategyPage()` in Desiderio.
+The 21 December 2026 revision of `/ai/typo3-v14-strategy/#top-10` applies the five product principles in ten decisions. [Elad Gil’s forecast](https://blog.eladgil.com/p/ai-10x-in-2027) raises the question of how teams put AI to work. [Guillermo Rauch’s advice on APIs](https://www.linkedin.com/pulse/apis-guillermo-rauch-aeupf) informs the design. The comparison table separates current lab features from proposed tests. The page source is `ShowcaseStrategyPages::typo3V14StrategyPage()` in Desiderio.
 
 ### How to verify a correction
 

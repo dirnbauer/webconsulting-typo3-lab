@@ -21,7 +21,7 @@ final readonly class ApplicationRepository
     public function __construct(private ConnectionPool $pool) {}
 
     /** Use the same access scope for totals, filter choices, individual records and downloads. */
-    private function applications(BackendUserAuthentication $user): QueryBuilder
+    private function applications(BackendUserAuthentication $user, ?int $onlyUid = null): QueryBuilder
     {
         $query = $this->pool->getQueryBuilderForTable(self::TABLE);
         // Keep applications visible when a related posting expires or a contact is deleted.
@@ -44,14 +44,23 @@ final readonly class ApplicationRepository
         if (!$user->isAdmin()) {
             $scope = $this->pool->getQueryBuilderForTable(self::TABLE);
             $scope->getRestrictions()->removeAll();
-            $folders = $scope->select('pid', 'sys_language_uid')->distinct()->from(self::TABLE)
-                ->executeQuery()->fetchAllAssociative();
+            $scope->select('pid', 'sys_language_uid')->distinct()->from(self::TABLE)
+                ->where($scope->expr()->eq('t3ver_wsid', 0), $scope->expr()->eq('t3ver_oid', 0));
+            if ($onlyUid !== null) {
+                $scope->andWhere($scope->expr()->eq('uid', $onlyUid));
+            }
+            $folders = $scope->executeQuery()->fetchAllAssociative();
             $allowed = [];
+            $pageAccess = [];
             $permissions = $user->getPagePermsClause(Permission::PAGE_SHOW);
             foreach ($folders as $folder) {
                 $pid = (int)$folder['pid'];
                 $language = (int)$folder['sys_language_uid'];
-                if ($user->checkLanguageAccess($language) && BackendUtility::readPageAccess($pid, $permissions)) {
+                if (!$user->checkLanguageAccess($language)) {
+                    continue;
+                }
+                $pageAccess[$pid] ??= (bool)BackendUtility::readPageAccess($pid, $permissions);
+                if ($pageAccess[$pid]) {
                     $allowed[] = $expr->and($expr->eq('a.pid', $pid), $expr->eq('a.sys_language_uid', $language));
                 }
             }
@@ -140,7 +149,7 @@ final readonly class ApplicationRepository
     /** @return array<string, mixed>|false */
     public function find(BackendUserAuthentication $user, int $uid): array|false
     {
-        $query = $this->applications($user);
+        $query = $this->applications($user, $uid);
         return $query->select('a.*', 'p.title', 'p.division', 'c.first_name AS contactFirst',
             'c.last_name AS contactLast', 's.name AS statusName', 's.is_new_status', 's.is_end_status')
             ->andWhere($query->expr()->eq('a.uid', $uid))->executeQuery()->fetchAssociative();

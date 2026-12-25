@@ -1,5 +1,5 @@
 # The search plugin and its type 7384 suggest request share this page and filter.
-[traverse(page, "slug") == "/desiderio/extensions/jobs/search"]
+[traverse(page, "slug") == "/extensions/jobs/search"]
 plugin.tx_solr.view.partialRootPaths.220 = EXT:site_package/Resources/Private/Solr/Jobs/Partials/
 plugin.tx_solr.suggest {
   numberOfSuggestions = 4

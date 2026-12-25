@@ -13,12 +13,24 @@ use TYPO3\CMS\Core\Utility\GeneralUtility;
 /** No new endpoint or credentials: runs inside the existing authenticated provider chain. */
 final class InstalledVersionsProvider implements DataProviderInterface
 {
+    /**
+     * @param array<string, mixed> $data
+     * @return array<string, mixed>
+     */
     public function get(array $data): array
     {
         $data['core']['typo3Version'] = (new Typo3Version())->getVersion();
         $data['core']['versionSource'] = 'runtime-core';
         $manager = GeneralUtility::makeInstance(PackageManager::class);
         $fallback = $this->installedInventory();
+        $packagesByPath = [];
+        foreach ($fallback as $installedName => $installed) {
+            if ($installed['_realPath'] !== null
+                && is_string($installed['version'] ?? null)
+                && $installed['version'] !== '') {
+                $packagesByPath[$installed['_realPath']][] = $installedName;
+            }
+        }
         foreach (array_keys(is_array($data['extensions'] ?? null) ? $data['extensions'] : []) as $key) {
             $extension = &$data['extensions'][$key];
             if (!is_array($extension)) {
@@ -31,15 +43,7 @@ final class InstalledVersionsProvider implements DataProviderInterface
                 $name = $package->getValueFromComposerManifest('name');
                 $reportedName = $name;
                 $actualPath = realpath($package->getPackagePath());
-                $matches = [];
-                if ($actualPath !== false) {
-                    foreach ($fallback as $installedName => $installed) {
-                        if ($installed['_path'] !== null && realpath($installed['_path']) === $actualPath
-                            && is_string($installed['version'] ?? null) && $installed['version'] !== '') {
-                            $matches[] = $installedName;
-                        }
-                    }
-                }
+                $matches = $actualPath !== false ? ($packagesByPath[$actualPath] ?? []) : [];
                 // A package may rename itself in composer.json before the installed
                 // Composer identity changes. A unique actual installation path proves it.
                 if (count($matches) === 1) {
@@ -58,7 +62,8 @@ final class InstalledVersionsProvider implements DataProviderInterface
                         // Provided/replaced packages have no installed version or path. Never infer one.
                         if (InstalledVersions::isInstalled($name)) {
                             $installedPath = InstalledVersions::getInstallPath($name);
-                            if ($installedPath !== null && realpath($installedPath) !== false && realpath($installedPath) === realpath($package->getPackagePath())) {
+                            $realInstalledPath = $installedPath !== null ? realpath($installedPath) : false;
+                            if ($actualPath !== false && $realInstalledPath !== false && $realInstalledPath === $actualPath) {
                                 $version = InstalledVersions::getPrettyVersion($name);
                                 if (is_string($version) && $version !== '') {
                                     $extension['versionSource'] = 'composer-runtime';
@@ -73,8 +78,9 @@ final class InstalledVersionsProvider implements DataProviderInterface
                 if (!$version && isset($fallback[$name])) {
                     $row = $fallback[$name];
                     $path = $row['_path'];
+                    $realPath = $row['_realPath'];
                     // Composer 1 inventories have no install-path. The name was read from the live TYPO3 package manifest.
-                    if ($path === null || (realpath($path) !== false && realpath($path) === realpath($package->getPackagePath()))) {
+                    if ($path === null || ($actualPath !== false && $realPath !== null && $realPath === $actualPath)) {
                         $version = $row['version'] ?? null;
                         if (is_string($version) && $version !== '') {
                             $extension['versionSource'] = 'composer-installed';
@@ -95,6 +101,7 @@ final class InstalledVersionsProvider implements DataProviderInterface
         return $data;
     }
 
+    /** @return array<string, array<string, mixed>> */
     private function installedInventory(): array
     {
         if (!Environment::isComposerMode()) {
@@ -127,7 +134,10 @@ final class InstalledVersionsProvider implements DataProviderInterface
                 }
                 // Composer 2 records install-path relative to vendor/composer.
                 $installPath = $row['install-path'] ?? null;
-                $row['_path'] = is_string($installPath) ? $directory . '/' . $installPath : null;
+                $resolvedPath = is_string($installPath) ? $directory . '/' . $installPath : null;
+                $realPath = $resolvedPath !== null ? realpath($resolvedPath) : false;
+                $row['_path'] = $resolvedPath;
+                $row['_realPath'] = $realPath !== false ? $realPath : null;
                 $result[$row['name']] = $row;
             }
             return $result;

@@ -21,7 +21,7 @@ export default Object.fromEntries([hubFilm({
     title: 'Files only for those who may have them',
     audience: 'For websites that offer files to members or customers.',
     page: 10994,
-    slug: '/desiderio/extensions/downloads',
+    slug: '/extensions/downloads',
     url: URL,
     accent: '#86d7c9',
     music: 'focus',

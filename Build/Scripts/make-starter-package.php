@@ -30,6 +30,8 @@ declare(strict_types=1);
 
 namespace Webconsulting\Lab\Build;
 
+require_once __DIR__ . '/lib/ComposerManifest.php';
+
 final class StarterPackageBuilder
 {
     public const ARCHIVE_ROOT = 'typo3-lab-starter';
@@ -43,6 +45,7 @@ final class StarterPackageBuilder
         'webconsulting/webcon-jobapplications',
         'webconsulting/webcon-secure-downloads',
         'webconsulting/site-package',
+        'webconsulting/scheduler-advisor',
         'webconsulting/webcon-open-data',
         'webconsulting/t3ops-monitoring',
         't3monitor/t3monitoring_client',
@@ -55,6 +58,7 @@ final class StarterPackageBuilder
         'packages/webcon_jobapplications',
         'packages/webcon_secure_downloads',
         'packages/site_package',
+        'packages/scheduler_advisor',
         'packages/webcon_open_data',
         'packages/t3ops-monitoring',
     ];
@@ -65,34 +69,12 @@ final class StarterPackageBuilder
         'https://packagist.org',
     ];
 
-    private const JSON_FLAGS = \JSON_UNESCAPED_SLASHES | \JSON_PRETTY_PRINT | \JSON_UNESCAPED_UNICODE;
-
     /**
      * Exact Composer\Package\Locker::getContentHash() algorithm.
      */
     public static function composerContentHash(string $composerJson): string
     {
-        $content = json_decode($composerJson, true, 512, \JSON_THROW_ON_ERROR);
-        if (!is_array($content)) {
-            throw new \RuntimeException('composer.json is not a JSON object.', 1790300001);
-        }
-        $relevantKeys = [
-            'name', 'version', 'require', 'require-dev', 'conflict', 'replace', 'provide',
-            'minimum-stability', 'prefer-stable', 'repositories', 'extra',
-        ];
-        $relevant = [];
-        foreach (array_intersect($relevantKeys, array_keys($content)) as $key) {
-            $relevant[$key] = $content[$key];
-        }
-        if (is_array($content['config'] ?? null) && isset($content['config']['platform'])) {
-            $relevant['config']['platform'] = $content['config']['platform'];
-        }
-        if (is_array($content['config'] ?? null) && isset($content['config']['policy'])) {
-            $relevant['config']['policy'] = $content['config']['policy'];
-        }
-        ksort($relevant);
-
-        return hash('md5', (string)json_encode($relevant, 0));
+        return ComposerManifest::contentHash($composerJson, 1790300001);
     }
 
     /**
@@ -431,16 +413,7 @@ MD . "\n";
 
     public static function encode(mixed $data, string $indent): string
     {
-        $json = json_encode($data, self::JSON_FLAGS | \JSON_THROW_ON_ERROR);
-        if ($indent !== '    ') {
-            $json = (string)preg_replace_callback(
-                '#^ {4,}#m',
-                static fn(array $match): string => str_repeat($indent, intdiv(strlen($match[0]), 4)),
-                $json,
-            );
-        }
-
-        return $json . "\n";
+        return ComposerManifest::encode($data, $indent);
     }
 
     private static function readRequired(string $path): string

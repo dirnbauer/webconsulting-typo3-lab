@@ -32,7 +32,7 @@ final readonly class DemoOrders
 {
     public const COOKIE = '__Host-nook-demo';
     private const TABLE = OrderRepository::TABLE;
-    private const MARK = 'DEMO · No payment, delivery or fiscal value';
+    public const MARK = 'DEMO · No payment, delivery or fiscal value';
 
     public function __construct(
         private ConnectionPool $pool,
@@ -44,6 +44,7 @@ final readonly class DemoOrders
         private OrderRepository $orders,
         private HashService $hash,
         private DemoDownloads $downloads,
+        private DemoTerms $terms,
     ) {}
 
     private function connection(): Connection
@@ -51,18 +52,26 @@ final readonly class DemoOrders
         return $this->pool->getConnectionForTable(self::TABLE);
     }
 
-    public function token(string $owner, string $action, int $uid = 0, ?CheckoutSummary $summary = null): string
+    public function reviewToken(string $owner, CheckoutSummary $summary, SiteLanguage $language): string
     {
-        $parts = [$owner, $action, $uid];
-        if ($summary !== null) {
-            $parts[] = [
-                $summary->cart->version, $summary->currency, $summary->grandTotal, $summary->taxTotal,
-                $summary->needsShipping, $summary->shippingMethod['uid'] ?? 0, $summary->paymentMethod['uid'] ?? 0,
-            ];
-            foreach ($summary->cart->lines as $line) {
-                $parts[] = DemoOrderLine::reviewed($line);
-            }
+        $parts = [$owner, 'place', $language->getLanguageId(), $this->terms->text($language), [
+            $summary->cart->version, $summary->currency, $summary->grandTotal, $summary->taxTotal,
+            $summary->needsShipping, $summary->shippingMethod['uid'] ?? 0, $summary->paymentMethod['uid'] ?? 0,
+        ]];
+        foreach ($summary->cart->lines as $line) {
+            $parts[] = DemoOrderLine::reviewed($line);
         }
+        return $this->sign($parts);
+    }
+
+    public function token(string $owner, string $action, int $uid): string
+    {
+        return $this->sign([$owner, $action, $uid]);
+    }
+
+    /** @param list<mixed> $parts */
+    private function sign(array $parts): string
+    {
         return $this->hash->hmac(json_encode($parts, JSON_THROW_ON_ERROR), self::class, HashAlgo::SHA256);
     }
 
@@ -125,7 +134,7 @@ final readonly class DemoOrders
             } finally {
                 $this->context->setAspect('language', $previousLanguage);
             }
-            if (!hash_equals($this->token($owner, 'place', 0, $summary), $token)
+            if (!hash_equals($this->reviewToken($owner, $summary, $language), $token)
                 || $summary->cart->isEmpty() || $summary->cart->hasLinesOnRequest() || $summary->belowMinimum
                 || $summary->currency !== 'EUR' || !$summary->pricesIncludeTax || $summary->taxCountry !== 'AT'
                 || ($summary->paymentMethod['provider'] ?? '') !== 'cash'
@@ -153,15 +162,27 @@ final readonly class DemoOrders
             }
             $now = time();
             $base = ['pid' => Nook::RECORDS, 'crdate' => $now, 'tstamp' => $now];
+            // The order desk can switch languages after checkout. Preserve every offered translation.
+            $fields = [];
+            foreach ($site->getLanguages() as $translation) {
+                $fields[] = [
+                    'identifier' => 'terms_' . $translation->getLocale()->getLanguageCode(),
+                    'label' => 'Nook demo terms',
+                    'value' => $this->terms->text($translation),
+                ];
+            }
+            if ($billing !== []) {
+                $fields[] = [
+                    'identifier' => 'privateBilling', 'label' => 'Private demo billing (encrypted)',
+                    'value' => DemoBilling::seal($billing, $owner),
+                ];
+            }
             $db->insert(self::TABLE, $base + [
                 'site' => 'desiderio', 'order_language' => $language->getLanguageId(),
                 'order_number' => $this->number($db, 'order', 'ORD', $now),
                 'invoice_number' => $this->number($db, 'invoice', 'INV', $now),
                 'buyer_reference' => hash('sha256', $owner), 'comment' => self::MARK,
-                'additional_fields' => $billing === [] ? '' : json_encode([[
-                    'identifier' => 'privateBilling', 'label' => 'Private demo billing (encrypted)',
-                    'value' => DemoBilling::seal($billing, $owner),
-                ]], JSON_THROW_ON_ERROR),
+                'additional_fields' => json_encode($fields, JSON_THROW_ON_ERROR | JSON_UNESCAPED_UNICODE),
                 'status' => 'on_hold', 'payment_status' => 'pending',
                 'billing_first_name' => 'Alex', 'billing_last_name' => 'Muster',
                 'billing_street' => 'Beispielgasse 2', 'billing_city' => 'Wien',
@@ -253,7 +274,7 @@ final readonly class DemoOrders
             } else {
                 return false;
             }
-            $db->update(self::TABLE, $changes + ['tstamp' => $now, 'additional_fields' => json_encode($fields, JSON_THROW_ON_ERROR)], $where);
+            $db->update(self::TABLE, $changes + ['tstamp' => $now, 'additional_fields' => json_encode($fields, JSON_THROW_ON_ERROR | JSON_UNESCAPED_UNICODE)], $where);
             if (isset($purchases)) {
                 $this->downloads->grant($db, $owner, $uid, $now, $purchases);
             } else {

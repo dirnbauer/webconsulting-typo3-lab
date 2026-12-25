@@ -73,6 +73,19 @@ final readonly class DownloadLog
         $invalid = ($filter['from'] !== '' && $from === null)
             || ($filter['until'] !== '' && $until === null)
             || ($from !== null && $until !== null && $until < $from);
+        if ($invalid) {
+            return [
+                'hasHistory' => true,
+                'types' => array_filter($types),
+                'users' => $users,
+                'filter' => $filter,
+                'invalid' => true,
+                'summary' => ['downloads' => 0, 'bytes' => 0],
+                'rows' => [],
+                'current' => 1,
+                'last' => 1,
+            ];
+        }
         if ($from !== null) {
             $query->andWhere($query->expr()->gte('tstamp', $query->createNamedParameter($from, ParameterType::INTEGER)));
         }
@@ -83,7 +96,7 @@ final readonly class DownloadLog
             ->executeQuery()->fetchAssociative() ?: ['downloads' => 0, 'bytes' => 0];
         $last = max(1, (int)ceil($summary['downloads'] / self::PAGE_SIZE));
         $current = min($last, max(1, (int)($params['currentPage'] ?? 1)));
-        $rows = $invalid ? [] : $query->select('file_path', 'file_name', 'file_type', 'media_type', 'file_size', 'user', 'tstamp', 'page')
+        $rows = $query->select('file_path', 'file_name', 'file_type', 'media_type', 'file_size', 'user', 'tstamp', 'page')
             ->orderBy('tstamp', 'DESC')->addOrderBy('uid', 'DESC')
             ->setFirstResult(($current - 1) * self::PAGE_SIZE)->setMaxResults(self::PAGE_SIZE)
             ->executeQuery()->fetchAllAssociative();
@@ -92,7 +105,7 @@ final readonly class DownloadLog
             'types' => array_filter($types),
             'users' => $users,
             'filter' => $filter,
-            'invalid' => $invalid,
+            'invalid' => false,
             'summary' => $summary,
             'rows' => $rows,
             'current' => $current,

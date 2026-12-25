@@ -9,11 +9,11 @@ and Team are separate plugins.
 
 | Page | URL / role | Plugin CType |
 |---|---|---|
-| WorkOS Auth | `/features/workos/` | parent feature page |
-| WorkOS frontend plugins | `/features/workos/frontend-plugins/` | overview |
-| Login and registration | `/features/workos/frontend-plugins/login/` | `workosauth_login` |
-| Account center | `/features/workos/frontend-plugins/account-center/` | `workosauth_account` |
-| Team administration | `/features/workos/frontend-plugins/team-administration/` | `workosauth_team` |
+| WorkOS Auth | `/extensions/workos/` | parent feature page |
+| WorkOS frontend plugins | `/extensions/workos/frontend-plugins/` | overview |
+| Login and registration | `/extensions/workos/frontend-plugins/login/` | `workosauth_login` |
+| Account center | `/extensions/workos/frontend-plugins/account-center/` | `workosauth_account` |
+| Team administration | `/extensions/workos/frontend-plugins/team-administration/` | `workosauth_team` |
 | WorkOS frontend users | sysfolder below the root page | frontend users and their default group |
 
 Recreate or refresh these records idempotently through TYPO3 DataHandler:
@@ -38,7 +38,7 @@ The committed defaults in `config/system/settings.php.example` use:
 | `cookiePassword` | `TYPO3_WORKOS_COOKIE_PASSWORD` environment variable |
 | `frontendStoragePid` | `TYPO3_WORKOS_FRONTEND_STORAGE_PID` environment variable (printed by the seeder) |
 | `frontendDefaultGroupUids` | `TYPO3_WORKOS_FRONTEND_DEFAULT_GROUP_UIDS` environment variable (printed by the seeder) |
-| `frontendSuccessRedirect` | `/features/workos/frontend-plugins/account-center` |
+| `frontendSuccessRedirect` | `/extensions/workos/frontend-plugins/account-center` |
 | `frontendCallbackPath` | `/workos-auth/frontend/callback` |
 | `frontendLoginPath` | `/workos-auth/frontend/login` |
 | `frontendLogoutPath` | `/workos-auth/frontend/logout` |
@@ -187,10 +187,10 @@ ddev typo3 sitepackage:seed-workos-frontend
 ddev typo3 cache:flush
 
 for url in \
-  /features/workos/frontend-plugins/ \
-  /features/workos/frontend-plugins/login/ \
-  /features/workos/frontend-plugins/account-center/ \
-  /features/workos/frontend-plugins/team-administration/; do
+  /extensions/workos/frontend-plugins/ \
+  /extensions/workos/frontend-plugins/login/ \
+  /extensions/workos/frontend-plugins/account-center/ \
+  /extensions/workos/frontend-plugins/team-administration/; do
   ddev exec curl -k -s -o /dev/null -w "$url %{http_code}\\n" \
     "https://webconsulting-typo3-lab.ddev.site$url"
 done

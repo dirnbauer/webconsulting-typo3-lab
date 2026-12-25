@@ -106,8 +106,8 @@ test("desktop layout fixture: tiles share rows and connectors dock under their t
     const tiles = root.querySelectorAll(".feature-cards[data-sw]");
     const connectors = root.querySelectorAll(".cta-inline[data-sw]");
     for (const [index, col, span, size] of [[0, "1", "7", "medium"], [1, "8", "5", "narrow"]]) {
-      const tile = tiles[index].cloneNode(true);
-      const connector = connectors[index].cloneNode(true);
+      const tile = tiles[index % tiles.length].cloneNode(true);
+      const connector = connectors[index % connectors.length].cloneNode(true);
       for (const el of [tile, connector]) {
         Object.assign(el.dataset, { swCol: col, swSpan: span, swSize: size });
         el.querySelectorAll("[id]").forEach(node => node.removeAttribute("id"));
@@ -191,7 +191,7 @@ test("the film starts from its cover with keyboard focus and captions", async ({
 });
 
 test("the gallery switches and its lightbox opens and closes", async ({ page }) => {
-  await open(page);
+  await open(page, "/desiderio/content-elements/content-editorial/");
   const thumbs = page.locator(".gallery__thumb");
   await thumbs.nth(2).scrollIntoViewIfNeeded();
   await thumbs.nth(2).click();
@@ -203,7 +203,7 @@ test("the gallery switches and its lightbox opens and closes", async ({ page }) 
 });
 
 test("feature screenshots offer smaller files and retain high density sources", async ({ page }) => {
-  await open(page);
+  await open(page, "/desiderio/content-elements/features-benefits/");
   const screenshots = page.locator(".feature-alternating__image");
   await expect(screenshots.first()).toHaveAttribute("sizes", /^auto,/);
   for (const image of await screenshots.all()) {

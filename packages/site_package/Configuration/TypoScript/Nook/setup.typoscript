@@ -1,9 +1,34 @@
 # Fictional products should stay out of public product feeds.
 plugin.tx_seo.config.xmlSitemap.sitemaps.wscommerceProducts >
 
-[traverse(page, "slug") matches "#^/desiderio/extensions/shop/#"]
+[traverse(page, "slug") matches "#^/extensions/shop/#"]
 # The shop templates render their own heading, including the product name.
 lib.pageHeadingOwnedByContent.140 = TEXT
 lib.pageHeadingOwnedByContent.140.value = 1
 
+[END]
+
+# One offer for the storefront, extension overview and Gütezeichen case study.
+lib.nookCertification = FLUIDTEMPLATE
+lib.nookCertification.file = EXT:site_package/Resources/Private/Templates/Nook/Certification.html
+# Preview the issuer's artwork locally only. Public use requires permission.
+[getenv("IS_DDEV_PROJECT") == "true"]
+lib.nookCertification.variables.showLogo = TEXT
+lib.nookCertification.variables.showLogo.value = 1
+[END]
+
+[traverse(page, "slug") == "/extensions/shop"]
+tt_content.desiderio_contenthighlight.stdWrap.append < lib.nookCertification
+[END]
+[traverse(page, "slug") == "/resources/typo3-14-in-practice/guetezeichen"]
+tt_content.desiderio_hero.stdWrap.append < lib.nookCertification
+[END]
+
+[page["uid"] == 735]
+tt_content.desiderio_privacynotice.stdWrap.append = FLUIDTEMPLATE
+tt_content.desiderio_privacynotice.stdWrap.append.file = EXT:site_package/Resources/Private/Templates/Nook/Privacy.html
+[END]
+[page["uid"] == 734]
+tt_content.desiderio_imprint.stdWrap.append = FLUIDTEMPLATE
+tt_content.desiderio_imprint.stdWrap.append.file = EXT:site_package/Resources/Private/Templates/Nook/Operator.html
 [END]

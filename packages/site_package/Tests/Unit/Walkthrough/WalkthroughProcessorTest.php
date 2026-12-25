@@ -15,15 +15,15 @@ final class WalkthroughProcessorTest extends TestCase
 {
     public function testTranslatedPageWithAnOlderSlugUsesTheSourceGallery(): void
     {
-        $result = $this->render('desiderio_gallery', '/features/docx-editor/');
+        $result = $this->render('desiderio_gallery', '/extensions/docx-editor/');
         self::assertSame('word-round-trip', $result['tour']['film']);
-        self::assertSame([], $this->render('sitepackage_transcript', '/features/docx-editor/'));
+        self::assertSame([], $this->render('sitepackage_transcript', '/extensions/docx-editor/'));
     }
 
     public function testHeroReusesTheMatchingFrontendStillFromTheOverview(): void
     {
-        $slug = '/desiderio/extensions/addresses';
-        $overview = $this->render('menu_subpages', '/desiderio/extensions');
+        $slug = '/extensions/addresses';
+        $overview = $this->render('menu_subpages', '/extensions');
         $shots = array_column($overview['tour']['images'], null, 'page');
         $hero = $this->render('desiderio_headerpage', $slug);
         self::assertSame([$shots[$slug]], $hero['tour']['images']);
@@ -32,7 +32,7 @@ final class WalkthroughProcessorTest extends TestCase
 
     public function testScreenshotGalleryAppearsOnlyAfterItsConfiguredElement(): void
     {
-        $slug = '/desiderio/extensions/events';
+        $slug = '/extensions/events';
         $result = $this->render('sitepackage_transcript', $slug);
         self::assertTrue($result['tour']['screenshotsOnly']);
         self::assertCount(3, $result['tour']['images']);

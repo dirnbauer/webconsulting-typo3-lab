@@ -29,6 +29,10 @@ final class ReleaseLookupGuard implements DataProviderInterface
 {
     public const HOSTS = ['get.typo3.org', 'extensions.typo3.org'];
 
+    /**
+     * @param array<string, mixed> $data
+     * @return array<string, mixed>
+     */
     public function get(array $data): array
     {
         $guard = static fn (callable $next): callable => static function (RequestInterface $request, array $options) use ($next) {

@@ -25,7 +25,7 @@ trap cleanup EXIT
 
 usage() {
     cat <<'USAGE'
-Usage: Build/Scripts/sync-coolify.sh <status|deploy|upload-snapshot|publish-snapshot|publish-downloads-page|publish-poppy|push|pull> [--confirm]
+Usage: Build/Scripts/sync-coolify.sh <status|deploy|upload-snapshot|publish-snapshot|publish-downloads-page|publish-poppy|publish-agent-nexus|push|pull> [--confirm]
 
   status            Show the local DDEV and remote Coolify container state.
   deploy            Disabled. Retry a rolling deploy-production job in GitLab.
@@ -48,9 +48,14 @@ Usage: Build/Scripts/sync-coolify.sh <status|deploy|upload-snapshot|publish-snap
                     carries it over. Matched by slug, so re-running updates
                     rather than duplicating.
   publish-poppy --confirm
-                    Back up live data, then apply only the Poppy feature,
-                    Pi Durable example, help and their native images through
-                    the deployed TYPO3 DataHandler seeder.
+                    Back up live data, then apply the Poppy feature, Pi Durable
+                    example, help and their native images, followed by the
+                    modern Agent Nexus stages through the deployed TYPO3
+                    DataHandler seeders.
+  publish-agent-nexus --confirm
+                    Back up live data, run site_package extension:setup for the
+                    nexus-stage schema, then apply Poppy and the modern Agent
+                    Nexus stages with 3D protocol loops.
   push --confirm    Back up Coolify, then replace its database and fileadmin
                     with exports from this DDEV project; last, rebuild and
                     verify the search index (SKIP_SOLR_REINDEX=1 skips it).
@@ -355,13 +360,33 @@ publish_poppy() {
     web_container="$(remote_container web)"
     database_container="$(remote_container database)"
     ssh "${SSH_OPTIONS[@]}" "${REMOTE_HOST}" \
-        "docker exec -u www-data '${web_container}' vendor/bin/typo3 help sitepackage:seed-poppy >/dev/null"
+        "docker exec -u www-data '${web_container}' vendor/bin/typo3 help sitepackage:seed-poppy >/dev/null \
+         && docker exec -u www-data '${web_container}' vendor/bin/typo3 help sitepackage:seed-agent-nexus-modern >/dev/null"
     timestamp="poppy-$(date -u +%Y%m%dT%H%M%SZ)"
     remote_backup "${timestamp}" "${database_container}" "${web_container}"
     ssh "${SSH_OPTIONS[@]}" "${REMOTE_HOST}" \
-        "docker exec -u www-data '${web_container}' vendor/bin/typo3 sitepackage:seed-poppy --allow-production \
+        "docker exec -u www-data '${web_container}' vendor/bin/typo3 extension:setup --extension=site_package --no-interaction \
+         && docker exec -u www-data '${web_container}' env SITEPACKAGE_RESEED_WITHOUT_HISTORY=1 vendor/bin/typo3 sitepackage:seed-poppy --allow-production \
+         && docker exec -u www-data '${web_container}' env SITEPACKAGE_RESEED_WITHOUT_HISTORY=1 vendor/bin/typo3 sitepackage:seed-agent-nexus-modern --allow-production \
          && docker exec -u www-data '${web_container}' vendor/bin/typo3 cache:flush --group pages"
-    echo 'Poppy native content published. Test /poppy/demo.'
+    echo 'Poppy and modern Agent Nexus stages published. Test /agent-nexus/ and /agent-nexus/poppy/.'
+}
+
+publish_agent_nexus() {
+    local web_container database_container timestamp
+    web_container="$(remote_container web)"
+    database_container="$(remote_container database)"
+    ssh "${SSH_OPTIONS[@]}" "${REMOTE_HOST}" \
+        "docker exec -u www-data '${web_container}' vendor/bin/typo3 help sitepackage:seed-poppy >/dev/null \
+         && docker exec -u www-data '${web_container}' vendor/bin/typo3 help sitepackage:seed-agent-nexus-modern >/dev/null"
+    timestamp="agent-nexus-$(date -u +%Y%m%dT%H%M%SZ)"
+    remote_backup "${timestamp}" "${database_container}" "${web_container}"
+    ssh "${SSH_OPTIONS[@]}" "${REMOTE_HOST}" \
+        "docker exec -u www-data '${web_container}' vendor/bin/typo3 extension:setup --extension=site_package --no-interaction \
+         && docker exec -u www-data '${web_container}' env SITEPACKAGE_RESEED_WITHOUT_HISTORY=1 vendor/bin/typo3 sitepackage:seed-poppy --allow-production \
+         && docker exec -u www-data '${web_container}' env SITEPACKAGE_RESEED_WITHOUT_HISTORY=1 vendor/bin/typo3 sitepackage:seed-agent-nexus-modern --allow-production \
+         && docker exec -u www-data '${web_container}' vendor/bin/typo3 cache:flush --group pages"
+    echo 'Agent Nexus modern showcase published. Test /agent-nexus/ and all six protocol pages.'
 }
 
 publish_downloads_page() {
@@ -429,7 +454,7 @@ upload_snapshot() {
 command="${1:-}"
 
 case "${command}" in
-    status|deploy|upload-snapshot|publish-snapshot|publish-downloads-page|publish-poppy|push|pull)
+    status|deploy|upload-snapshot|publish-snapshot|publish-downloads-page|publish-poppy|publish-agent-nexus|push|pull)
         if [ -z "${REMOTE_HOST}" ]; then
             echo "Set TYPO3_LAB_REMOTE_HOST to the SSH target of the production host (user@host or a ~/.ssh/config alias)." >&2
             exit 2
@@ -459,6 +484,10 @@ case "${command}" in
     publish-poppy)
         require_confirmation "$@"
         publish_poppy
+        ;;
+    publish-agent-nexus)
+        require_confirmation "$@"
+        publish_agent_nexus
         ;;
     push)
         require_confirmation "$@"

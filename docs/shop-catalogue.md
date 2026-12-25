@@ -9,6 +9,8 @@ The same trade-offs run through the collection. Pale oak, brushed steel and chal
 form the base. Tomato red and ultramarine pick out the parts people touch, from the legs
 that swing out under the Kite table to the pull tabs on a toy bin.
 
+See the [Austrian E-Commerce-Gütezeichen checklist](nook-guetezeichen.md) for the legal pages, checkout tests and open merchant obligations.
+
 ## Catalogue and photography
 
 [The product file](../packages/site_package/Resources/Private/Data/Shop/products.json)
@@ -50,7 +52,7 @@ to check for the 600 expected files without changing the shop.
 
 ## Product types
 
-Use **Product types** above the [collection](https://webconsulting-typo3-lab.ddev.site/desiderio/extensions/shop/catalogue/#collection) to open the seven examples. The catalogue has 200 public entries and nine additional simple products sold through a parent. The pieces inherit their parent's photos. The 203 simple items use their own price, stock and estimated weight in kilograms.
+Use **Product types** above the [collection](https://webconsulting-typo3-lab.ddev.site/extensions/shop/catalogue/#collection) to open the seven examples. The catalogue has 200 public entries and nine additional simple products sold through a parent. The pieces inherit their parent's photos. The 203 simple items use their own price, stock and estimated weight in kilograms.
 
 | Type | Example | Try this |
 | --- | --- | --- |

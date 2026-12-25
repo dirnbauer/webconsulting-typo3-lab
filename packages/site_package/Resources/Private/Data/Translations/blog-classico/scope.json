@@ -1,0 +1,11 @@
+{
+  "site": "blog-classico",
+  "_note": "The existing English and Chinese overlays are maintained by content:apply. Comments stay in their original language. EXT:blog shares the author across post translations.",
+  "skip": [{"tree": 15, "languages": ["en", "zh"]}],
+  "recordFolders": ["/data", "/news-data"],
+  "recordTables": ["tx_blog_domain_model_tag", "tx_news_domain_model_news", "tx_news_domain_model_tag", "sys_category"],
+  "translateFields": {
+    "pages": ["keywords", "slug", "tx_x402_paywall_enabled", "tx_x402_paywall_price", "tx_x402_paywall_description"],
+    "tx_news_domain_model_news": ["author", "keywords", "description"]
+  }
+}

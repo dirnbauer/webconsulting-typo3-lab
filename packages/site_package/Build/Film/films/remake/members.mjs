@@ -21,7 +21,7 @@ export default Object.fromEntries([hubFilm({
     title: 'Register, edit, find each other',
     audience: 'For associations and companies with a member area.',
     page: 10915,
-    slug: '/desiderio/extensions/members',
+    slug: '/extensions/members',
     url: URL,
     accent: '#ffb3a1',
     music: 'calm',

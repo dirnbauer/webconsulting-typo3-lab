@@ -1,21 +1,21 @@
 key: shop
 parent: root
-slug: /desiderio/extensions/shop
+slug: /extensions/shop
 title: &name
-  en: 'An online shop with TYPO3 Commerce'
-  de: 'Ein Onlineshop mit TYPO3 Commerce'
-  zh: '用 TYPO3 Commerce 搭建网店'
-  hu: 'Webáruház a TYPO3 Commerce segítségével'
+  en: 'T3 Commerce: an online shop in TYPO3'
+  de: 'T3 Commerce: ein Onlineshop in TYPO3'
+  zh: 'T3 Commerce：TYPO3 中的网店'
+  hu: 'T3 Commerce: webáruház TYPO3-ban'
 nav_title:
-  en: 'Nook shop'
-  de: 'Nook-Shop'
-  zh: 'Nook 商店'
-  hu: 'Nook áruház'
+  en: 'T3 Commerce'
+  de: 'T3 Commerce'
+  zh: 'T3 Commerce'
+  hu: 'T3 Commerce'
 description: &intro
-  en: 'WS Commerce manages products, a shopping bag and checkout in TYPO3. Nook, a fictional furniture shop in Vienna, shows how the storefront fits into a Desiderio website.'
-  de: 'WS Commerce verwaltet Produkte, Warenkorb und Bestellablauf in TYPO3. Das fiktive Wiener Möbelgeschäft Nook zeigt, wie ein Shop in eine Desiderio-Website passt.'
-  zh: 'WS Commerce 在 TYPO3 中管理商品、购物袋和结账流程。虚构的维也纳家具店 Nook 展示了如何将店铺融入 Desiderio 网站。'
-  hu: 'A WS Commerce a TYPO3-ban kezeli a termékeket, a kosarat és a rendelési folyamatot. A képzeletbeli bécsi Nook bútorboltban megnézheti, hogyan illeszkedik az áruház egy Desiderio-webhelybe.'
+  en: 'T3 Commerce by Sven Wappler manages products, the shopping bag and checkout in TYPO3. The demo shop Nook sells 200 pieces of furniture with it.'
+  de: 'T3 Commerce von Sven Wappler verwaltet Produkte, Warenkorb und Bestellablauf in TYPO3. Der Demoshop Nook verkauft damit 200 Möbelstücke.'
+  zh: 'Sven Wappler 开发的 T3 Commerce 在 TYPO3 中管理商品、购物袋和结账流程。演示商店 Nook 用它销售 200 件家具。'
+  hu: 'Sven Wappler T3 Commerce bővítménye a TYPO3-ban kezeli a termékeket, a kosarat és a rendelést. A Nook bemutatóáruház 200 bútort árul vele.'
 abstract: *intro
 example:
   uid: 12300
@@ -91,3 +91,15 @@ blocks:
       hu: '<p>Adjon meg 80 cm-es maximális szélességet, és hasonlítson össze két bútort. Tegye az egyiket a kosárba, majd próbálja ki a pénztárat a mintavásárló adataival. A rendszer fizetés és kiszállítás nélkül menti a próbarendelést.</p>'
     link: 't3://page?uid=12300'
     link_text: *demo
+  - id: extension
+    type: text
+    header:
+      en: 'Who makes T3 Commerce'
+      de: 'Wer T3 Commerce entwickelt'
+      zh: 'T3 Commerce 的开发者'
+      hu: 'Ki fejleszti a T3 Commerce-t?'
+    html:
+      en: '<p><a href="https://wappler.systems">Sven Wappler</a> develops T3 Commerce (<code>ws_commerce</code>) and publishes the code <a href="https://github.com/WapplerSystems/t3-commerce">on GitHub</a>. The extension is still an alpha version: its readme advises against production use.</p>'
+      de: '<p><a href="https://wappler.systems">Sven Wappler</a> entwickelt T3 Commerce (<code>ws_commerce</code>) und veröffentlicht den Code <a href="https://github.com/WapplerSystems/t3-commerce">auf GitHub</a>. Die Extension ist noch eine Alpha-Version: Ihre Readme rät vom Produktivbetrieb ab.</p>'
+      zh: '<p><a href="https://wappler.systems">Sven Wappler</a> 开发了 T3 Commerce（<code>ws_commerce</code>），并<a href="https://github.com/WapplerSystems/t3-commerce">在 GitHub 上</a>公开代码。该扩展仍是 alpha 版本，其自述文件不建议用于正式环境。</p>'
+      hu: '<p>A T3 Commerce (<code>ws_commerce</code>) fejlesztője <a href="https://wappler.systems">Sven Wappler</a>, a kód <a href="https://github.com/WapplerSystems/t3-commerce">a GitHubon</a> érhető el. A bővítmény még alfa változat: a leírása szerint éles használatra nem ajánlott.</p>'

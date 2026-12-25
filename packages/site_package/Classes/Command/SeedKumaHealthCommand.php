@@ -25,7 +25,7 @@ use Webconsulting\Desiderio\Seeding\DataHandlerRecordWriter;
 final class SeedKumaHealthCommand extends Command
 {
     private const int PAGE = 12340;
-    private const string PARENT = '/desiderio/extensions/kuma-health';
+    private const string PARENT = '/extensions/kuma-health';
     private const string SLUG = self::PARENT . '/incident';
     private const string MARKER = 'sitepackage:kuma-health';
 
@@ -53,7 +53,7 @@ final class SeedKumaHealthCommand extends Command
 
         $site = $this->sites->getSiteByIdentifier('desiderio');
         $parent = $site->getRootPageId();
-        foreach (['/desiderio', '/desiderio/extensions', self::PARENT] as $slug) {
+        foreach (['/extensions', self::PARENT] as $slug) {
             $parent = $this->records->find('pages', ['pid' => $parent, 'slug' => $slug, 'sys_language_uid' => 0, 'hidden' => 0])
                 ?? throw new \RuntimeException('Missing Desiderio parent at ' . $slug);
         }

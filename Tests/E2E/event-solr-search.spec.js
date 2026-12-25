@@ -2,7 +2,7 @@ import { expect, test } from "@playwright/test";
 
 test.describe.configure({ timeout: 90_000 });
 
-const events = "/desiderio/extensions/events/";
+const events = "/extensions/events/";
 const search = events + "solr-search/";
 const results = "main .search-result";
 const quick = "main .d-solr-search__command nav";
@@ -71,9 +71,10 @@ for (const [prefix, labels] of [
 ]) {
   test(`event navigation and filters in ${prefix || "English"}`, async ({ page, isMobile }) => {
     if (isMobile) await page.setViewportSize({ width: 320, height: 800 });
+    // The menu stops at the event calendar; its page leads to the four views.
+    await page.goto(prefix + events);
+    await expect(page.locator(".lab-film-stage .hero__actions a")).toHaveText(labels);
     await page.goto(prefix + search);
-    const menu = page.locator(`header ul:has(> li > a.desiderio-header__subnav-link[href="${prefix + search}"])`);
-    await expect(menu.locator(":scope > li > a")).toHaveText(labels);
     const examples = page.locator(quick + " a");
     for (const [index, count] of [1, 2, 7].entries()) {
       await examples.nth(index).click();

@@ -75,10 +75,8 @@ final class SeedPagePasswordCommand extends Command
         if (($site->getConfiguration()['pagepassword_default_login_page'] ?? '') !== 't3://page?uid=' . Demo::UNLOCK) {
             throw new \RuntimeException('Configure the Desiderio Page Password login page before seeding.');
         }
-        $section = $this->record('pages', ['slug' => '/desiderio', 'pid' => $site->getRootPageId()] + self::LIVE)
-            ?? throw new \RuntimeException('The Desiderio section is missing.');
-        $extensions = $this->record('pages', ['slug' => Demo::PARENT, 'pid' => $section['uid']] + self::LIVE)
-            ?? throw new \RuntimeException('The Desiderio Styled extensions page is missing.');
+        $extensions = $this->record('pages', ['slug' => Demo::PARENT, 'pid' => $site->getRootPageId()] + self::LIVE)
+            ?? throw new \RuntimeException('The Desiderio Extensions page is missing.');
         $parent = $this->record('pages', ['slug' => Demo::OVERVIEW, 'pid' => $extensions['uid']] + self::LIVE)
             ?? throw new \RuntimeException('The Page Password overview is missing.');
 

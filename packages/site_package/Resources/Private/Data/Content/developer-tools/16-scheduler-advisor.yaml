@@ -1,0 +1,133 @@
+key: scheduleradvisor
+parent: overview
+slug: /developers/scheduler-advisor
+title: &title
+  en: Recommended Scheduler tasks for TYPO3
+  de: Empfohlene Scheduler-Aufgaben für TYPO3
+  zh: TYPO3 计划任务推荐
+  hu: Ajánlott TYPO3 Scheduler-feladatok
+nav_title:
+  en: Scheduler Advisor
+  de: Scheduler Advisor
+  zh: 计划任务助手
+  hu: Ütemezési tanácsadó
+description:
+  en: Find missing TYPO3 tasks with local rules, check the proposed schedules and get an optional second opinion through nr_llm.
+  de: Fehlende TYPO3-Aufgaben mit lokalen Regeln finden, Zeitpläne prüfen und auf Wunsch über nr_llm eine zweite Einschätzung einholen.
+  zh: 使用本地规则查找缺少的 TYPO3 任务，核对建议的时间表，也可以通过 nr_llm 征求第二意见。
+  hu: Helyi szabályokkal keresse meg a hiányzó TYPO3-feladatokat, ellenőrizze az ütemezést, és kérjen második véleményt az nr_llm segítségével.
+blocks:
+- id: hero
+  type: hero
+  eyebrow:
+    en: Scheduler Advisor
+    de: Scheduler Advisor
+    zh: 计划任务助手
+    hu: Ütemezési tanácsadó
+  header: *title
+  text:
+    en: You add a second language. Which recurring tasks should you check? Scheduler Advisor checks the installation and shows what is missing. You decide which tasks to create.
+    de: Sie fügen eine zweite Sprache hinzu. Welche regelmäßigen Aufgaben sollten Sie jetzt prüfen? Scheduler Advisor prüft die Installation und zeigt, was fehlt. Sie entscheiden, welche Aufgaben Sie anlegen.
+    zh: 添加第二种语言后，哪些定期任务值得检查？计划任务助手会检查当前安装并列出缺少的任务，由您决定创建哪些任务。
+    hu: Új nyelvet vett fel a webhelyre. Milyen rendszeres feladatokat érdemes most ellenőrizni? Az ütemezési tanácsadó megvizsgálja a rendszert és megmutatja, mi hiányzik. Ön dönti el, mit hoz létre.
+- id: rules
+  type: steps
+  header:
+    en: Use local rules
+    de: Lokale Regeln nutzen
+    zh: 使用本地规则
+    hu: Helyi szabályok használata
+  text:
+    en: This is the default. It works without AI, an API key or a network request to a model.
+    de: Das ist die Voreinstellung. Sie funktioniert ohne KI, API-Schlüssel oder Anfrage an ein Modell.
+    zh: 这是默认方式，无需 AI、API 密钥，也不会向模型发送请求。
+    hu: Ez az alapbeállítás. MI és API-kulcs nélkül működik, nem küld kérést modellnek.
+  items:
+  - title:
+      en: Open Recommended tasks
+      de: Empfohlene Aufgaben öffnen
+      zh: 打开“推荐任务”
+      hu: Az Ajánlott feladatok megnyitása
+    text:
+      en: <p>As an administrator in the live workspace, open Scheduler and click <strong>Recommended tasks</strong>. The module checks active extensions, registered tasks and site settings. Existing jobs, including disabled ones, are listed separately.</p>
+      de: <p>Öffnen Sie als Administrator im Live-Workspace den Scheduler und klicken Sie auf <strong>Empfohlene Aufgaben</strong>. Das Modul prüft aktive Erweiterungen, registrierte Aufgaben und Website-Einstellungen. Vorhandene Aufgaben stehen separat, auch deaktivierte.</p>
+      zh: <p>以管理员身份进入正式工作区，在 Scheduler 中点击<strong>推荐任务</strong>。模块会检查已启用的扩展、已注册的任务和站点设置。现有任务单独列出，包括已停用的任务。</p>
+      hu: <p>Rendszergazdaként az élő munkaterületen nyissa meg a Schedulert, majd az <strong>Ajánlott feladatok</strong> nézetet. A modul ellenőrzi az aktív bővítményeket, a regisztrált feladatokat és a webhely beállításait. A meglévő feladatokat külön jelzi, a letiltottakat is.</p>
+  - title:
+      en: Compare the three groups
+      de: Die drei Gruppen vergleichen
+      zh: 比较三组建议
+      hu: A három csoport összehasonlítása
+    text:
+      en: <p><strong>Essential</strong> covers routine work such as clearing expired cache entries. <strong>Recommended</strong> includes weekly language pack updates for multilingual sites. <strong>Optional</strong> includes a Sunday rebuild of the reference index, which can take time on a large site.</p>
+      de: <p><strong>Unverzichtbar</strong> sind etwa Aufgaben, die abgelaufene Cache-Einträge entfernen. <strong>Empfehlenswert</strong> ist bei mehrsprachigen Websites das wöchentliche Aktualisieren der Sprachpakete. <strong>Bei Bedarf</strong> lässt sich sonntags der Referenzindex neu aufbauen. Das kann bei großen Websites dauern.</p>
+      zh: <p><strong>必备</strong>任务包括清除过期缓存。对于多语言站点，<strong>建议启用</strong>每周更新语言包的任务。周日重建引用索引则可<strong>按需选用</strong>，大型站点执行此任务可能要花较长时间。</p>
+      hu: <p>Az <strong>Alapvető</strong> csoportba tartozik például a lejárt gyorsítótár-bejegyzések törlése. Többnyelvű webhelyen <strong>Ajánlott</strong> a nyelvi csomagok heti frissítése. <strong>Igény szerint</strong> vasárnap újraépítheti a hivatkozási indexet. Ez nagy webhelyen időigényes lehet.</p>
+  - title:
+      en: Select, review and enable
+      de: Auswählen, prüfen und aktivieren
+      zh: 选择、检查并启用
+      hu: Kijelölés, ellenőrzés és engedélyezés
+    text:
+      en: <p>Tick individual tasks or a group and click <strong>Create selected tasks</strong>. They start disabled, with parallel runs off. Review the times, recipients and retention periods in Scheduler before enabling them. For Solr, check each site separately. The suggested limit is 50 documents every five minutes.</p>
+      de: <p>Markieren Sie einzelne Aufgaben oder eine Gruppe und klicken Sie auf <strong>Auswahl anlegen</strong>. Die Aufgaben sind zunächst deaktiviert, parallele Läufe gesperrt. Prüfen Sie im Scheduler Zeiten, Empfänger und Löschfristen vor der Aktivierung. Prüfen Sie Solr für jede Website einzeln. Vorgeschlagen sind 50 Dokumente alle fünf Minuten.</p>
+      zh: <p>勾选单个任务或整组，点击<strong>创建所选任务</strong>。任务初始为停用状态，禁止并行执行。启用前，请在 Scheduler 中核对时间、收件人和保留期限。Solr 需要逐站检查，建议每五分钟处理 50 个文档。</p>
+      hu: <p>Jelöljön ki feladatokat vagy egy csoportot, majd kattintson a <strong>Kijelöltek létrehozása</strong> gombra. A feladatok letiltva jönnek létre, párhuzamos futás nélkül. Engedélyezés előtt ellenőrizze az időpontokat, a címzetteket és a megőrzési időt. A Solrt webhelyenként ellenőrizze. A javaslat ötpercenként 50 dokumentum.</p>
+- id: ai
+  type: text
+  header:
+    en: Ask AI for a second opinion
+    de: KI um Einschätzung bitten
+    zh: 征求 AI 意见
+    hu: MI-vélemény kérése
+  html:
+    en: <p>Click <strong>Ask AI for a second opinion</strong> to highlight up to five jobs and see what to verify first. Scheduler Advisor sends the catalog IDs, priorities and schedules of missing jobs to the provider via <code>nr_llm</code>. These IDs can reveal which extensions you use. Provider charges may apply.</p><p>The model cannot tick boxes, change schedules or create tasks. If it is unavailable, you can continue with the local list.</p>
+    de: <p>Mit <strong>KI um Einschätzung bitten</strong> erhalten Sie für bis zu fünf Aufgaben Hinweise, was Sie zuerst prüfen sollten. Scheduler Advisor sendet Katalogkennungen, Prioritäten und Zeitpläne fehlender Aufgaben über <code>nr_llm</code> an den Anbieter. Die Kennungen können verwendete Erweiterungen erkennen lassen. Es können Kosten anfallen.</p><p>Das Modell kann keine Häkchen setzen, Zeitpläne ändern oder Aufgaben anlegen. Ist es nicht erreichbar, arbeiten Sie mit der lokalen Liste weiter.</p>
+    zh: <p>点击<strong>征求 AI 意见</strong>，即可查看最多五项建议及优先检查的内容。助手通过 <code>nr_llm</code> 将缺少任务的目录标识、优先级和时间表发送给服务商。这些标识可能透露您使用的扩展，服务商可能收费。</p><p>模型无法勾选任务、修改时间表或创建任务。即使模型不可用，您仍可使用本地列表。</p>
+    hu: <p>Az <strong>MI-vélemény kérése</strong> gombbal legfeljebb öt feladathoz kap ellenőrzési szempontokat. Az <code>nr_llm</code> a hiányzó feladatok katalógusazonosítóját, prioritását és ütemezését továbbítja a szolgáltatónak. Az azonosítókból kiderülhet, milyen bővítményeket használ. A szolgáltató díjat számíthat fel.</p><p>A modell nem jelölhet ki és nem hozhat létre feladatokat, az ütemezést sem módosíthatja. Ha nem elérhető, a helyi listát továbbra is használhatja.</p>
+- id: provider
+  type: callout
+  variant: note
+  header:
+    en: Reuse an existing provider
+    de: Vorhandenen Anbieter verwenden
+    zh: 复用已有的服务商配置
+    hu: Meglévő szolgáltató használata
+  html:
+    en: <p>In T3Lab, the <code>code-assistant</code> configuration in <code>nr_llm</code> uses OpenAI GPT-5.6 Terra. Keep the API key with the provider in <code>nr_llm</code>. In the extension settings for <code>scheduler_advisor</code>, enter only the configuration identifier in <code>aiConfiguration</code>. To use GLM 5.4, first set up an active configuration for it in <code>nr_llm</code> and enter its identifier instead. Leave the field empty to disable AI review.</p>
+    de: <p>Im T3Lab verwendet die Konfiguration <code>code-assistant</code> in <code>nr_llm</code> OpenAI GPT-5.6 Terra. Der API-Schlüssel bleibt beim Anbieter in <code>nr_llm</code>. Tragen Sie in den Erweiterungseinstellungen von <code>scheduler_advisor</code> unter <code>aiConfiguration</code> nur die Konfigurationskennung ein. Für GLM 5.4 richten Sie zuerst eine aktive Konfiguration in <code>nr_llm</code> ein und tragen deren Kennung ein. Ein leeres Feld schaltet die KI-Einschätzung aus.</p>
+    zh: <p>T3Lab 的 <code>nr_llm</code> 配置 <code>code-assistant</code> 使用 OpenAI GPT-5.6 Terra。API 密钥保留在 <code>nr_llm</code> 的服务商设置中。只需在 <code>scheduler_advisor</code> 扩展设置的 <code>aiConfiguration</code> 字段中填写配置标识。如需使用 GLM 5.4，请先在 <code>nr_llm</code> 中创建并启用相应配置，再填写其标识。留空可关闭 AI 评估。</p>
+    hu: <p>A T3Labban az <code>nr_llm</code> <code>code-assistant</code> konfigurációja az OpenAI GPT-5.6 Terra modellt használja. Az API-kulcs az <code>nr_llm</code> szolgáltatójánál marad. A <code>scheduler_advisor</code> bővítmény beállításainál az <code>aiConfiguration</code> mezőbe csak a konfiguráció azonosítója kerül. A GLM 5.4 használatához először hozzon létre és aktiváljon hozzá egy konfigurációt az <code>nr_llm</code> felületén, majd adja meg annak azonosítóját. Üres mezővel az MI-vélemény kikapcsolható.</p>
+- id: guide
+  type: highlight
+  header:
+    en: Check the server schedule
+    de: Zeitplan auf dem Server prüfen
+    zh: 检查服务器的定时设置
+    hu: A szerver ütemezésének ellenőrzése
+  html:
+    en: <p>The server still needs to call <code>vendor/bin/typo3 scheduler:run</code> every minute. The guide includes the cron entry and explains each job.</p>
+    de: <p>Der Server muss weiterhin jede Minute <code>vendor/bin/typo3 scheduler:run</code> aufrufen. Die Anleitung enthält den Cron-Eintrag und erklärt die einzelnen Aufgaben.</p>
+    zh: <p>服务器仍需每分钟执行一次 <code>vendor/bin/typo3 scheduler:run</code>。指南提供了 cron 配置并逐项介绍任务。</p>
+    hu: <p>A szervernek továbbra is percenként futtatnia kell a <code>vendor/bin/typo3 scheduler:run</code> parancsot. Az útmutatóban megtalálja a cron-bejegyzést és a feladatok leírását.</p>
+  link: '@page:scheduler'
+  link_text:
+    en: Read the Scheduler guide
+    de: Zur Scheduler-Anleitung
+    zh: 阅读计划任务指南
+    hu: Az ütemezési útmutató megnyitása
+- id: sources
+  type: sources
+  items:
+  - title:
+      en: Scheduler Advisor 0.1.0, local rules and default schedules in Configuration/Jobs.json
+      de: Scheduler Advisor 0.1.0, lokale Regeln und Zeitpläne in Configuration/Jobs.json
+      zh: Scheduler Advisor 0.1.0，Configuration/Jobs.json 中的本地规则和默认时间表
+      hu: Scheduler Advisor 0.1.0, helyi szabályok és alapértelmezett ütemezések a Configuration/Jobs.json fájlban
+    read: none
+  - title: TYPO3 Scheduler
+    url: https://docs.typo3.org/c/typo3/cms-scheduler/main/en-us/
+    read: '2026-12-25'
+  - title: nr_llm
+    url: https://github.com/lufox-digital/t3x-nr-llm
+    read: '2026-12-25'

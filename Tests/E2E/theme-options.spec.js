@@ -26,7 +26,7 @@ const open = page => page.locator("footer .d-editor-title").click();
 
 test("every editor option is offered, saved, reloaded and exported to its TYPO3 key", async ({ page }) => {
   test.setTimeout(180_000);
-  await page.goto("/themes/");
+  await page.goto("/desiderio/themes/");
   await open(page);
   const panel = page.locator(".d-editor-panel");
   await expect(panel.locator(".d-editor-grid select")).toHaveCount(fields.length);
@@ -157,7 +157,7 @@ test("the icon selector previews the artwork used on actual plan cards", async (
 
 test("body text and headings use their selected faces independently, including on films", async ({ page, isMobile }) => {
   if (!isMobile) await page.setViewportSize({ width: 1360, height: 765 });
-  await page.goto("/themes/");
+  await page.goto("/desiderio/themes/");
   await open(page);
   const families = { inter: "Inter Variable", geist: "Geist Variable", nunito: "Nunito Sans Variable",
     mono: "JetBrains Mono Variable", system: "ui-sans-serif", serif: "ui-serif" };

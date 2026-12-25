@@ -16,7 +16,7 @@ use Symfony\Component\Yaml\Yaml;
  * presets, ready forms and languages Desiderio has. The copy that states those
  * numbers lives in many places: the element fixtures, the showcase data, the
  * news seeder and the lab's Desiderio payloads. A film checked frame by frame
- * found "Fluid 5 components 62" on /content-types/data-dashboards/ three weeks
+ * found "Fluid 5 components 62" on /desiderio/content-elements/data-dashboards/ three weeks
  * after the 63rd component, and "8 ready forms" outlived the ninth form in
  * nine places. This test reads every one of those sources and fails on a
  * stated count that differs from the canon.
@@ -357,7 +357,7 @@ final class DesiderioCountsTest extends TestCase
     #[Test]
     public function aSeriesWithAWrongPartOrTotalIsFound(): void
     {
-        // The pie chart of /content-types/data-dashboards/ until 2026-12-06: "Molecules 37 … Total 62 components".
+        // The pie chart of /desiderio/content-elements/data-dashboards/ until 2026-12-06: "Molecules 37 … Total 62 components".
         $found = self::mismatches('chart-pie/fixture.json', implode("\n", [
             '"segments": "Atoms | 17\nMolecules | 37\nLayouts | 4\nOrganisms | 4",',
             '"chart_data": "[{\"label\":\"Atoms\",\"value\":17},{\"label\":\"Molecules\",\"value\":37},{\"label\":\"Layouts\",\"value\":4},{\"label\":\"Organisms\",\"value\":4}]",',

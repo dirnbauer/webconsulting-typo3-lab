@@ -1,0 +1,397 @@
+# The menu of the Desiderio site and the features shown on its home page.
+#
+# One source for three things: the order and labels of the menu, the paths of
+# the pages, and the feature list (screenshot, name, hint) on the home page and
+# on /extensions. `sitepackage:desiderio-navigation` applies it through the
+# DataHandler; see docs/navigation.md.
+#
+# Texts are English here. German, Chinese and Hungarian come from the
+# translation memory (Data/Translations/desiderio/*.d/menu.json).
+
+# Old path: new path. The longest match wins, subpages follow their parent.
+# Core writes a 301 redirect for every page and language that moves.
+moves:
+  /desiderio/extensions: /extensions
+  /desiderio/forms: /extensions/powermail/forms
+  /features/desiderio: /desiderio/design-system
+  /features/innesto: /desiderio/innesto
+  /features/astryx: /desiderio/astryx
+  /features: /extensions
+  /content-types: /desiderio/content-elements
+  /themes: /desiderio/themes
+  /innesto-demo: /desiderio/innesto/demo
+  /technical-features: /desiderio/technology
+  /shadcn-architecture: /desiderio/shadcn-architecture
+  /geo-ai-search: /ai/geo-ai-search
+  /typo3-v14-strategy: /ai/typo3-v14-strategy
+  /dev-tools: /developers
+  /resources/hosting-with-coolify: /developers/hosting-with-coolify
+  /resources/debugging-with-ai: /developers/debugging-with-ai
+  /target-groups/success-stories: /resources/success-stories
+  /target-groups: /pricing/packages
+
+# Overview pages that another page replaces: hidden, their path redirects.
+replaced:
+  /desiderio/extensions: /extensions
+
+# First level: a page. Below it either groups (headings in the dropdown, one
+# menu separator page each) or a plain list of pages. A page with an image is
+# a feature and appears in the feature list with that screenshot.
+menu:
+  - page: /extensions
+    label: 'Extensions'
+    groups:
+      - key: edit
+        label: 'Edit content'
+        pages:
+          - page: /extensions/visual-editor
+            label: 'Visual editor'
+            hint: 'Edit right on the page'
+            image: visual-editor.webp
+          - page: /extensions/easy-workspace
+            label: 'Easy Workspace'
+            hint: 'Review, then publish'
+            image: easy-workspace.webp
+          - page: /extensions/records-list
+            label: 'Records List Types'
+            hint: 'Tables, cards and teasers'
+            image: records-list.webp
+          - page: /extensions/context-edit-records
+            label: 'Quick edit'
+            hint: 'Edit beside the list'
+            image: context-edit-records.webp
+          - page: /extensions/docx-editor
+            label: 'DOCX Editor'
+            hint: 'Word files inside TYPO3'
+            image: docx-editor.webp
+          - page: /extensions/image-workbench
+            label: 'Image Workbench'
+            hint: 'Crop and create images'
+            image: image-workbench.webp
+          - page: /extensions/autotranslate
+            label: 'Autotranslate'
+            hint: 'New language versions'
+            image: autotranslate.webp
+      - key: publish
+        label: 'Publish'
+        pages:
+          - page: /extensions/blog
+            label: 'Blog'
+            hint: 'Posts, authors and comments'
+            image: blog.webp
+          - page: /extensions/news
+            label: 'News'
+            hint: 'Articles by date and topic'
+            image: news.webp
+          - page: /extensions/events
+            label: 'Event calendar'
+            hint: 'Dates and registration'
+            image: events.webp
+          - page: /extensions/jobs
+            label: 'Jobs'
+            hint: 'Openings and applications'
+            image: jobs.webp
+          - page: /extensions/glossary
+            label: 'Glossary'
+            hint: 'Explain terms in the text'
+            image: glossary.webp
+          - page: /extensions/addresses
+            label: 'Address directory'
+            hint: 'Find places by service'
+            image: addresses.webp
+          - page: /extensions/forschungsdatenbank
+            label: 'Research Atlas'
+            hint: 'Browse funded projects'
+            image: research-atlas.webp
+          - page: /extensions/scorm
+            label: 'SCORM courses'
+            hint: 'Lessons that save progress'
+            image: scorm.webp
+      - key: forms
+        label: 'Search and forms'
+        pages:
+          - page: /extensions/solr
+            label: 'Solr search'
+            hint: 'Fast results with filters'
+            image: solr.webp
+          - page: /extensions/powermail
+            label: 'Powermail'
+            hint: '11 forms to try'
+            image: powermail.webp
+          - page: /extensions/powermail-studio
+            label: 'Powermail Studio'
+            hint: 'Build a form in one editor'
+            image: powermail-studio.webp
+          - page: /extensions/newsletter
+            label: 'Newsletter'
+            hint: 'From pages to Brevo'
+            image: newsletter.webp
+      - key: shop
+        label: 'Shop and payments'
+        pages:
+          - page: /extensions/shop
+            label: 'T3 Commerce'
+            hint: 'Online shop by Sven Wappler'
+            image: shop.webp
+          - page: /extensions/x402-paywall
+            label: 'x402 Paywall'
+            hint: 'Sell single pages'
+            image: x402-paywall.webp
+      - key: access
+        label: 'Members and access'
+        pages:
+          - page: /extensions/login
+            label: 'Login'
+            hint: 'Sign in as a visitor'
+            image: login.webp
+          - page: /extensions/members
+            label: 'Member area'
+            hint: 'Register and edit profiles'
+            image: members.webp
+          - page: /extensions/workos
+            label: 'WorkOS sign-in'
+            hint: 'Single sign-on for teams'
+            image: workos.webp
+          - page: /extensions/page-password
+            label: 'Page Password'
+            hint: 'Share a draft privately'
+            image: page-password.webp
+          - page: /extensions/downloads
+            label: 'Protected downloads'
+            hint: 'Files for members only'
+            image: downloads.webp
+      - key: data
+        label: 'Data and operations'
+        pages:
+          - page: /extensions/open-data
+            label: 'Open Data'
+            hint: 'Records for spreadsheets'
+            image: open-data.webp
+          - page: /extensions/sg-apicore
+            label: 'REST API'
+            hint: 'Content for other apps'
+            image: sg-apicore.webp
+          - page: /extensions/nr-vault
+            label: 'nr-vault'
+            hint: 'Keep API keys encrypted'
+            image: nr-vault.webp
+          - page: /extensions/kuma-health
+            label: 'Kuma Health'
+            hint: 'Notice when a task stops'
+            image: kuma-health.webp
+  - page: /desiderio
+    label: 'Design system'
+    groups:
+      # Keep the category pages under their overview in the page tree.
+      - key: layout
+        parent: /desiderio/content-elements
+        label: 'Page layout'
+        pages:
+          - page: /desiderio/content-elements/hero-landing-intros
+            label: 'Heroes and page intros'
+            hint: 'Video, countdowns and stats'
+          - page: /desiderio/content-elements/navigation-wayfinding
+            label: 'Navigation'
+            hint: 'Menus and breadcrumbs'
+          - page: /desiderio/content-elements/content-editorial
+            label: 'Content and editorial'
+            hint: 'Text, images and quotes'
+          - page: /desiderio/content-elements/data-dashboards
+            label: 'Data and dashboards'
+            hint: 'Charts and key figures'
+          - page: /desiderio/content-elements/footers-utility-areas
+            label: 'Footers and utility areas'
+            hint: 'Cookie banners and legal notices'
+      - key: products
+        parent: /desiderio/content-elements
+        label: 'Products and customers'
+        pages:
+          - page: /desiderio/content-elements/features-benefits
+            label: 'Features and benefits'
+            hint: 'Grids and comparisons'
+          - page: /desiderio/content-elements/plans-pricing
+            label: 'Plans and pricing'
+            hint: 'Tables and calculators'
+          - page: /desiderio/content-elements/trust-social-proof
+            label: 'Trust and social proof'
+            hint: 'Logos and testimonials'
+          - page: /desiderio/content-elements/people-team
+            label: 'People and team'
+            hint: 'Profiles and organisation charts'
+          - page: /desiderio/content-elements/leads-conversion
+            label: 'Leads and conversion'
+            hint: 'Forms and calls to action'
+      - key: pages
+        label: 'Build pages'
+        pages:
+          - page: /desiderio/content-elements
+            label: '244 content elements'
+            hint: 'Heroes, prices, forms, charts'
+            image: content-elements.webp
+          - page: /templates
+            label: 'Website templates'
+            hint: 'Ten finished websites'
+            image: templates.webp
+          - page: /desiderio/innesto
+            label: 'Innesto'
+            hint: 'shadcn/ui parts for editors'
+            image: innesto.webp
+      - key: inside
+        label: 'How it works'
+        pages:
+          - page: /desiderio/design-system
+            label: 'Desiderio at a glance'
+            hint: 'What the package includes'
+          - page: /desiderio/technology
+            label: 'Technology & quality'
+            hint: 'Fluid, tokens and tests'
+          - page: /desiderio/shadcn-architecture
+            label: 'shadcn/ui architecture'
+            hint: 'From React recipe to Fluid'
+      - key: look
+        label: 'Design the look'
+        pages:
+          - page: /desiderio/themes
+            label: 'Themes'
+            hint: '15 looks, light and dark'
+            image: themes.webp
+          - page: /desiderio/theme-editor
+            label: 'Theme editor'
+            hint: 'Try your own colours'
+            image: theme-editor.webp
+          - page: /desiderio/styleguide
+            label: 'Style guide'
+            hint: 'Colours, type, components'
+          - page: /desiderio/astryx
+            label: 'Astryx'
+            hint: 'A second design system'
+            image: astryx.webp
+  - page: /ai
+    label: 'AI & agents'
+    groups:
+      - key: editors
+        label: 'AI for editors'
+        pages:
+          - page: /ai/ai-assistant
+            label: 'AI chat'
+            hint: 'Asks before it writes'
+            image: ai-assistant.webp
+          - page: /ai/jev
+            label: 'Jev form logic'
+            hint: 'Routes messages by meaning'
+            image: jev.webp
+          - page: /ai/nr-llm-manual
+            label: 'AI model setup'
+            hint: 'One setup for every extension'
+            image: nr-llm-manual.webp
+          - page: /ai/typewright-connector
+            label: 'Typewright Connector'
+            hint: 'How an element is made'
+      - key: skills
+        label: 'Skills'
+        pages:
+          - page: /ai/agentic-skills
+            label: 'Agentic skills'
+            hint: 'Teach agents TYPO3 v14'
+            image: agentic-skills.webp
+          - page: /ai/skillflow
+            label: 'Skillflow'
+            hint: 'Let skills review pages'
+            image: skillflow.webp
+          - page: /ai/skillspector
+            label: 'Skillspector'
+            hint: 'Check skills for risks'
+            image: skillspector.webp
+      - key: agents
+        label: 'Connect agents'
+        pages:
+          - page: /ai/mcp-server
+            label: 'MCP Server'
+            hint: 'Connect Claude or Cursor'
+            image: mcp-server.webp
+          - page: /ai/typo3-abilities
+            label: 'Abilities Registry'
+            hint: 'Decide what agents may do'
+            image: typo3-abilities.webp
+          - page: /ai/agent-nexus
+            label: 'Agent Nexus'
+            hint: 'Six agent protocols, live'
+            image: agent-nexus.webp
+          - page: /ai/agentation
+            label: 'Agentation'
+            hint: 'Click and leave a note'
+            image: agentation.webp
+      - key: discovery
+        label: 'AI search and strategy'
+        pages:
+          - page: /ai/llms-txt
+            label: 'llms.txt'
+            hint: 'Explain your site to AI'
+            image: llms-txt.webp
+          - page: /ai/geo-ai-search
+            label: 'Visibility in AI search'
+            hint: 'What GEO means for you'
+            image: geo-ai-search.webp
+          - page: /ai/typo3-v14-strategy
+            label: 'TYPO3 v14 strategy'
+            hint: 'Rules for safe agents'
+          - page: /ai/netresearch-talk
+            label: 'Lufox talk'
+            hint: 'AI in TYPO3, with slides'
+  - page: /developers
+    label: 'Developers'
+    groups:
+      - key: operate
+        label: 'Run TYPO3'
+        pages:
+          - page: /developers/scheduler-and-settings
+            label: 'Scheduler and settings'
+            hint: 'Every job, its timing and why'
+          - page: /developers/scheduler-advisor
+            label: 'Scheduler Advisor'
+            hint: 'Find missing tasks'
+          - page: /developers/hosting-with-coolify
+            label: 'Hosting with Coolify'
+            hint: 'Follow a release to the server'
+          - page: /developers/debugging-with-ai
+            label: 'Debugging with AI'
+            hint: 'Five prompts to copy'
+      - key: coding
+        label: 'Coding tools'
+        pages:
+          - page: /developers/openidea-t3-idea
+            label: 'OpenIDEA with t3-idea'
+            hint: 'A free IDE that knows TYPO3'
+          - page: /developers/t3-code
+            label: 'T3 Code'
+            hint: 'One place for coding agents'
+          - page: /developers/claude-workflows
+            label: 'Claude workflows'
+            hint: 'Prompts and 5-loop reviews'
+          - page: /developers/software-factories
+            label: 'Software factories'
+            hint: 'From ticket to review'
+      - key: models
+        label: 'Local AI'
+        pages:
+          - page: /developers/local-models
+            label: 'Local models'
+            hint: 'Models and hardware compared'
+  - page: /software
+    label: 'Software'
+  - page: /resources
+    label: 'Resources'
+    pages:
+      - page: /resources/news
+      - page: /resources/typo3-14-in-practice
+      - page: /resources/success-stories
+        label: 'Example stories'
+      - page: /resources/ai-predictions-2027
+      - page: /resources/public-websites-austria
+      - page: /resources/usability-slogans
+  - page: /pricing
+    label: 'Pricing'
+    pages:
+      - page: /pricing/how-we-earn
+      - page: /pricing/packages
+        label: 'Packages'

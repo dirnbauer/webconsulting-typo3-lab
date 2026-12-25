@@ -1,0 +1,1021 @@
+key: scheduler
+parent: overview
+slug: /developers/scheduler-and-settings
+title:
+  en: Scheduler jobs and settings for TYPO3
+  de: Scheduler-Aufgaben und Einstellungen für TYPO3
+  zh: TYPO3 计划任务与设置
+  hu: TYPO3 Scheduler-feladatok és beállítások
+nav_title:
+  en: Scheduler and settings
+  de: Scheduler und Einstellungen
+  zh: 计划任务与设置
+  hu: Ütemező és beállítások
+description:
+  en: Which TYPO3 Scheduler jobs does a website need? Every job with its schedule, settings and the reason, from Solr and forms to AI logs.
+  de: 'Welche Aufgaben braucht der TYPO3 Scheduler? Alle Jobs mit Zeitplan, Einstellungen und Begründung: von Solr über Formulare bis zu KI-Protokollen.'
+  zh: 网站需要哪些 TYPO3 计划任务？列出每个任务的时间、设置和原因，涵盖 Solr、表单和 AI 日志。
+  hu: Milyen TYPO3 Scheduler-feladatok kellenek egy webhelyhez? Minden feladat ütemezéssel, beállításokkal és indoklással, a Solrtól az MI-naplókig.
+blocks:
+- id: hero
+  type: hero
+  eyebrow:
+    en: Run TYPO3
+    de: TYPO3 betreiben
+    zh: 运行 TYPO3
+    hu: TYPO3 üzemeltetése
+  header:
+    en: Scheduler jobs and settings for TYPO3
+    de: Scheduler-Aufgaben und Einstellungen für TYPO3
+    zh: TYPO3 计划任务与设置
+    hu: TYPO3 Scheduler-feladatok és beállítások
+  text:
+    en: 'The TYPO3 Scheduler does the work nobody should have to remember: fill the search, delete personal data on time and report problems. This page lists every job we recommend, with its settings and the reason.'
+    de: 'Der TYPO3 Scheduler erledigt, woran niemand denken müssen sollte: Suche füllen, personenbezogene Daten rechtzeitig löschen und Probleme melden. Hier stehen alle Aufgaben, die wir empfehlen, mit Einstellungen und Begründung.'
+    zh: TYPO3 Scheduler 负责那些不该靠人记住的工作：更新搜索、按时删除个人数据、报告问题。本页列出我们推荐的所有任务，以及设置和原因。
+    hu: 'A TYPO3 Scheduler elvégzi, amire senkinek sem kellene emlékeznie: feltölti a keresőt, időben törli a személyes adatokat, és jelzi a hibákat. Itt minden javasolt feladatot megtalál, beállításokkal és indoklással.'
+- id: start
+  type: steps
+  header:
+    en: Start the Scheduler in four steps
+    de: Den Scheduler in vier Schritten starten
+    zh: 四步启动计划任务
+    hu: A Scheduler indítása négy lépésben
+  text:
+    en: The jobs only run if the server starts the Scheduler every minute.
+    de: Die Aufgaben laufen nur, wenn der Server den Scheduler jede Minute startet.
+    zh: 只有服务器每分钟启动 Scheduler，任务才会运行。
+    hu: A feladatok csak akkor futnak, ha a szerver percenként elindítja a Schedulert.
+  items:
+  - title:
+      en: Add the cron entry
+      de: Cron-Eintrag anlegen
+      zh: 添加 cron 条目
+      hu: Cron-bejegyzés felvétele
+    text:
+      en: <p>Use the line below, once per TYPO3 installation, as the user of the web server.</p>
+      de: <p>Verwenden Sie die Zeile unten, einmal je TYPO3-Installation, mit dem Benutzer des Webservers.</p>
+      zh: <p>以 Web 服务器用户的身份，为每个 TYPO3 安装添加一次下面的命令。</p>
+      hu: <p>TYPO3-telepítésenként egyszer vegye fel az alábbi sort, a webszerver felhasználójával.</p>
+  - title:
+      en: Create the jobs
+      de: Aufgaben anlegen
+      zh: 创建任务
+      hu: Feladatok létrehozása
+    text:
+      en: '<p>Open the Scheduler module. A name with a colon is a command: choose “Execute console commands”, then the command.</p>'
+      de: '<p>Öffnen Sie das Modul „Scheduler“. Ein Name mit Doppelpunkt ist ein Befehl: Wählen Sie „Execute console commands“ und dann den Befehl.</p>'
+      zh: <p>打开 Scheduler 模块。名称中带冒号的是命令：先选择“Execute console commands”，再选择命令。</p>
+      hu: '<p>Nyissa meg a Scheduler modult. A kettőspontos név parancs: válassza az „Execute console commands” feladatot, majd a parancsot.</p>'
+  - title:
+      en: Forbid parallel runs
+      de: Parallele Läufe verbieten
+      zh: 禁止并行运行
+      hu: Párhuzamos futás tiltása
+    text:
+      en: <p>Leave “Allow parallel execution” off. A slow run then finishes before the next one starts.</p>
+      de: <p>Lassen Sie „Parallele Ausführung erlauben“ aus. So endet ein langsamer Lauf, bevor der nächste beginnt.</p>
+      zh: <p>不要勾选“允许并行执行”。这样，较慢的运行会先结束，下一次才开始。</p>
+      hu: <p>A párhuzamos futtatást hagyja kikapcsolva. Így a lassú futás befejeződik, mielőtt a következő elindul.</p>
+  - title:
+      en: Check the first run
+      de: Ersten Lauf prüfen
+      zh: 检查首次运行
+      hu: Az első futás ellenőrzése
+    text:
+      en: <p>Test deleting jobs with <code>--dry-run</code> where the command offers it. After a day, no job should show as late.</p>
+      de: <p>Testen Sie löschende Aufgaben mit <code>--dry-run</code>, wo es der Befehl anbietet. Nach einem Tag sollte keine Aufgabe überfällig sein.</p>
+      zh: <p>如果命令支持，请先用 <code>--dry-run</code> 测试会删除数据的任务。一天后，不应有任务显示为逾期。</p>
+      hu: <p>A törlő feladatokat próbálja ki <code>--dry-run</code> kapcsolóval, ha a parancs támogatja. Egy nap múlva egyik feladat se legyen késésben.</p>
+- id: cron
+  type: code
+  language: bash
+  filename: crontab
+  header:
+    en: The cron entry
+    de: Der Cron-Eintrag
+    zh: cron 条目
+    hu: A cron-bejegyzés
+  code: '# On a server with PHP
+
+    * * * * * /usr/bin/php /var/www/html/vendor/bin/typo3 scheduler:run
+
+
+    # On a Docker host, if the image contains no cron
+
+    * * * * * docker exec -u www-data typo3-web php vendor/bin/typo3 scheduler:run'
+- id: docker
+  type: callout
+  variant: note
+  html:
+    en: <p><strong>Containers need their own answer.</strong> The Docker image of this lab contains no cron. Without the second line, jobs would appear in the module and never run.</p>
+    de: <p><strong>Container brauchen eine eigene Lösung.</strong> Das Docker-Image dieses Labs enthält kein Cron. Ohne die zweite Zeile stünden Aufgaben im Modul und liefen nie.</p>
+    zh: <p><strong>容器需要单独处理。</strong>本实验室的 Docker 镜像不包含 cron。没有第二行，任务会出现在模块中，却永远不会运行。</p>
+    hu: <p><strong>A konténerekhez külön megoldás kell.</strong> A labor Docker-képe nem tartalmaz cront. A második sor nélkül a feladatok megjelennének a modulban, de sosem futnának.</p>
+- id: current
+  type: table
+  header:
+    en: Keep the website up to date
+    de: Die Website aktuell halten
+    zh: 保持网站内容最新
+    hu: A webhely frissen tartása
+  columns:
+  - en: Job
+    de: Aufgabe
+    zh: 任务
+    hu: Feladat
+  - en: Why
+    de: Warum
+    zh: 原因
+    hu: Miért
+  - en: When
+    de: Wann
+    zh: 时间
+    hu: Mikor
+  - en: Settings
+    de: Einstellungen
+    zh: 设置
+    hu: Beállítások
+  rows:
+  - - Index Queue Worker (Solr)
+    - en: New and changed pages appear in the search on their own.
+      de: Neue und geänderte Seiten erscheinen von selbst in der Suche.
+      zh: 新增和修改的页面会自动出现在搜索中。
+      hu: Az új és módosított oldalak maguktól megjelennek a keresőben.
+    - en: Every 5 minutes · */5 * * * *
+      de: Alle 5 Minuten · */5 * * * *
+      zh: 每 5 分钟 · */5 * * * *
+      hu: 5 percenként · */5 * * * *
+    - en: One task per site, 50 documents per run
+      de: Eine Aufgabe je Website, 50 Dokumente je Lauf
+      zh: 每个网站一个任务，每次 50 个文档
+      hu: Webhelyenként egy feladat, futásonként 50 dokumentum
+  - - workspace:autopublish
+    - en: Publishes a workspace on the date set in it. Without this job the date does nothing.
+      de: Veröffentlicht einen Workspace zum eingetragenen Termin. Ohne diese Aufgabe bleibt der Termin wirkungslos.
+      zh: 按工作区中设定的日期发布。没有这个任务，日期不起作用。
+      hu: A munkaterületet a megadott napon teszi közzé. E feladat nélkül a dátumnak nincs hatása.
+    - en: Every 15 minutes · */15 * * * *
+      de: Alle 15 Minuten · */15 * * * *
+      zh: 每 15 分钟 · */15 * * * *
+      hu: 15 percenként · */15 * * * *
+    - en: No options needed
+      de: Keine Optionen nötig
+      zh: 无需选项
+      hu: Nem kell opció
+  - - autotranslate:batch:run
+    - en: Works through the queued translations, ten at a time.
+      de: Arbeitet die Übersetzungen in der Warteschlange ab, zehn je Lauf.
+      zh: 处理排队中的翻译，每次十条。
+      hu: Tízesével dolgozza fel a sorban álló fordításokat.
+    - en: Every 5 minutes · */5 * * * *
+      de: Alle 5 Minuten · */5 * * * *
+      zh: 每 5 分钟 · */5 * * * *
+      hu: 5 percenként · */5 * * * *
+    - en: 10 (translations per run)
+      de: 10 (Übersetzungen je Lauf)
+      zh: 10（每次翻译数）
+      hu: 10 (fordítás futásonként)
+  - - wscommerce:price:index
+    - en: Special prices start and end on time.
+      de: Aktionspreise beginnen und enden pünktlich.
+      zh: 特价准时开始和结束。
+      hu: Az akciós árak pontosan kezdődnek és érnek véget.
+    - en: Every minute · * * * * *
+      de: Jede Minute · * * * * *
+      zh: 每分钟 · * * * * *
+      hu: Percenként · * * * * *
+    - --limit=500
+  - - wscommerce:webhooks:send
+    - en: Reports orders to other systems and repeats failed deliveries.
+      de: Meldet Bestellungen an andere Systeme und wiederholt fehlgeschlagene Zustellungen.
+      zh: 向其他系统报告订单，并重试失败的投递。
+      hu: Jelzi a rendeléseket más rendszereknek, és megismétli a sikertelen kézbesítést.
+    - en: Every minute · * * * * *
+      de: Jede Minute · * * * * *
+      zh: 每分钟 · * * * * *
+      hu: Percenként · * * * * *
+    - --limit=200 --keep-days=30
+  - - wscommerce:alert:send
+    - en: Tells customers when a product is back or cheaper. Deletes unconfirmed requests after 7 days.
+      de: Meldet Kunden, wenn ein Produkt wieder da oder günstiger ist. Löscht unbestätigte Anfragen nach 7 Tagen.
+      zh: 商品到货或降价时通知顾客，并在 7 天后删除未确认的请求。
+      hu: Értesíti a vásárlót, ha egy termék újra kapható vagy olcsóbb. A meg nem erősített kéréseket 7 nap után törli.
+    - en: Every 15 minutes · */15 * * * *
+      de: Alle 15 Minuten · */15 * * * *
+      zh: 每 15 分钟 · */15 * * * *
+      hu: 15 percenként · */15 * * * *
+    - en: No options needed
+      de: Keine Optionen nötig
+      zh: 无需选项
+      hu: Nem kell opció
+  - - wscommerce:payment:expire
+    - en: Cancels unpaid online orders and releases the stock.
+      de: Storniert unbezahlte Online-Bestellungen und gibt den Bestand frei.
+      zh: 取消未付款的在线订单并释放库存。
+      hu: Törli a kifizetetlen online rendeléseket, és felszabadítja a készletet.
+    - en: Hourly · 20 * * * *
+      de: Stündlich · 20 * * * *
+      zh: 每小时 · 20 * * * *
+      hu: Óránként · 20 * * * *
+    - --hours=24
+  - - wscommerce:currency:update
+    - en: Fetches the reference exchange rates of the European Central Bank.
+      de: Holt die Referenzkurse der Europäischen Zentralbank.
+      zh: 获取欧洲中央银行的参考汇率。
+      hu: Lekéri az Európai Központi Bank referencia-árfolyamait.
+    - en: Daily · 0 17 * * *
+      de: Täglich · 0 17 * * *
+      zh: 每天 · 0 17 * * *
+      hu: Naponta · 0 17 * * *
+    - en: No options needed
+      de: Keine Optionen nötig
+      zh: 无需选项
+      hu: Nem kell opció
+  - - newsletter:signup:retry
+    - en: Sends sign-ups and withdrawals again that Brevo did not accept.
+      de: Sendet Anmeldungen und Abmeldungen erneut, die Brevo nicht angenommen hat.
+      zh: 重新发送 Brevo 未接受的订阅和退订。
+      hu: Újraküldi a feliratkozásokat és leiratkozásokat, amelyeket a Brevo nem fogadott el.
+    - en: Every 15 minutes · */15 * * * *
+      de: Alle 15 Minuten · */15 * * * *
+      zh: 每 15 分钟 · */15 * * * *
+      hu: 15 percenként · */15 * * * *
+    - en: No options needed
+      de: Keine Optionen nötig
+      zh: 无需选项
+      hu: Nem kell opció
+  - - webcon-newsletter:sync-status
+    - en: Shows editors whether an issue was sent and how many people opened it.
+      de: Zeigt der Redaktion, ob eine Ausgabe verschickt und wie oft sie geöffnet wurde.
+      zh: 让编辑看到通讯是否已发送以及打开次数。
+      hu: Megmutatja a szerkesztőknek, hogy a hírlevél elment-e, és hányan nyitották meg.
+    - en: Every 15 minutes · */15 * * * *
+      de: Alle 15 Minuten · */15 * * * *
+      zh: 每 15 分钟 · */15 * * * *
+      hu: 15 percenként · */15 * * * *
+    - en: No options needed
+      de: Keine Optionen nötig
+      zh: 无需选项
+      hu: Nem kell opció
+  - - nrllm:agent:work
+    - en: Starts waiting AI agent runs, oldest first.
+      de: Startet wartende Läufe der KI-Agenten, die ältesten zuerst.
+      zh: 启动等待中的 AI 智能体任务，最早的优先。
+      hu: Elindítja a várakozó MI-ágensfutásokat, a legrégebbivel kezdve.
+    - en: Every minute · * * * * *
+      de: Jede Minute · * * * * *
+      zh: 每分钟 · * * * * *
+      hu: Percenként · * * * * *
+    - --limit=20 --time-limit=240
+  - - nrllm:agent:reap
+    - en: Frees agent runs whose worker has stopped.
+      de: Gibt Agentenläufe frei, deren Worker abgebrochen ist.
+      zh: 释放工作进程已中断的智能体任务。
+      hu: Felszabadítja azokat a futásokat, amelyek feldolgozója leállt.
+    - en: Every 5 minutes · */5 * * * *
+      de: Alle 5 Minuten · */5 * * * *
+      zh: 每 5 分钟 · */5 * * * *
+      hu: 5 percenként · */5 * * * *
+    - --limit=50
+- id: privacy
+  type: table
+  header:
+    en: Delete personal data on time
+    de: Personenbezogene Daten rechtzeitig löschen
+    zh: 按时删除个人数据
+    hu: A személyes adatok időben történő törlése
+  columns:
+  - en: Job
+    de: Aufgabe
+    zh: 任务
+    hu: Feladat
+  - en: Why
+    de: Warum
+    zh: 原因
+    hu: Miért
+  - en: When
+    de: Wann
+    zh: 时间
+    hu: Mikor
+  - en: Settings
+    de: Einstellungen
+    zh: 设置
+    hu: Beállítások
+  rows:
+  - - Anonymize IP addresses in database tables
+    - en: The log stays readable, but no longer shows full IP addresses.
+      de: Das Protokoll bleibt lesbar, zeigt aber keine vollständigen IP-Adressen mehr.
+      zh: 日志仍可阅读，但不再显示完整的 IP 地址。
+      hu: A napló olvasható marad, de nem mutat teljes IP-címeket.
+    - en: Daily · 0 2 * * *
+      de: Täglich · 0 2 * * *
+      zh: 每天 · 0 2 * * *
+      hu: Naponta · 0 2 * * *
+    - en: 'sys_log, 30 days (default: 180)'
+      de: 'sys_log, 30 Tage (Standard: 180)'
+      zh: sys_log，30 天（默认 180）
+      hu: 'sys_log, 30 nap (alapérték: 180)'
+  - - Table garbage collection
+    - en: Submitted Powermail forms leave the database after a month.
+      de: Abgeschickte Powermail-Formulare verschwinden nach einem Monat aus der Datenbank.
+      zh: 提交的 Powermail 表单一个月后从数据库中删除。
+      hu: A beküldött Powermail-űrlapok egy hónap után törlődnek az adatbázisból.
+    - en: Daily · 5 2 * * *
+      de: Täglich · 5 2 * * *
+      zh: 每天 · 5 2 * * *
+      hu: Naponta · 5 2 * * *
+    - en: tx_powermail_domain_model_mail and tx_powermail_domain_model_answer, 30 days
+      de: tx_powermail_domain_model_mail und tx_powermail_domain_model_answer, 30 Tage
+      zh: tx_powermail_domain_model_mail 和 tx_powermail_domain_model_answer，30 天
+      hu: tx_powermail_domain_model_mail és tx_powermail_domain_model_answer, 30 nap
+  - - powermail:cleanupExports
+    - en: Exported form data does not stay on the server for longer than a day.
+      de: Exportierte Formulardaten liegen höchstens einen Tag auf dem Server.
+      zh: 导出的表单数据在服务器上最多保留一天。
+      hu: Az exportált űrlapadatok legfeljebb egy napig maradnak a szerveren.
+    - en: Daily · 10 2 * * *
+      de: Täglich · 10 2 * * *
+      zh: 每天 · 10 2 * * *
+      hu: Naponta · 10 2 * * *
+    - en: 86400 (seconds)
+      de: 86400 (Sekunden)
+      zh: 86400（秒）
+      hu: 86400 (másodperc)
+  - - form:cleanup:uploads
+    - en: Files sent with a TYPO3 form are deleted after 14 days.
+      de: Mit TYPO3-Formularen gesendete Dateien werden nach 14 Tagen gelöscht.
+      zh: 通过 TYPO3 表单发送的文件在 14 天后删除。
+      hu: A TYPO3-űrlapokkal küldött fájlok 14 nap után törlődnek.
+    - en: Daily · 15 2 * * *
+      de: Täglich · 15 2 * * *
+      zh: 每天 · 15 2 * * *
+      hu: Naponta · 15 2 * * *
+    - 1:/user_upload/ --retention-period=336
+  - - Delete old form submissions (webcon_templates)
+    - en: Keeps the promise in the privacy note below each template form.
+      de: Hält ein, was der Datenschutzhinweis unter jedem Template-Formular verspricht.
+      zh: 兑现每个模板表单下方隐私说明中的承诺。
+      hu: Betartja, amit a sablonűrlapok adatvédelmi tájékoztatója ígér.
+    - en: Daily · 30 3 * * *
+      de: Täglich · 30 3 * * *
+      zh: 每天 · 30 3 * * *
+      hu: Naponta · 30 3 * * *
+    - en: 10 folders, 3 months
+      de: 10 Ordner, 3 Monate
+      zh: 10 个文件夹，3 个月
+      hu: 10 mappa, 3 hónap
+  - - femanager:cleanup-logs
+    - en: Removes old entries about registrations and profile changes.
+      de: Entfernt alte Einträge zu Registrierungen und Profiländerungen.
+      zh: 删除有关注册和资料修改的旧记录。
+      hu: Törli a regisztrációk és profilmódosítások régi bejegyzéseit.
+    - en: Daily · 20 2 * * *
+      de: Täglich · 20 2 * * *
+      zh: 每天 · 20 2 * * *
+      hu: Naponta · 20 2 * * *
+    - --older-than-days=90
+  - - femanager:cleanup-pending-uploads
+    - en: Deletes profile pictures of change requests that no longer exist.
+      de: Löscht Profilbilder zu Änderungsanträgen, die es nicht mehr gibt.
+      zh: 删除已不存在的修改申请所附的头像。
+      hu: Törli a már nem létező módosítási kérelmek profilképeit.
+    - en: Daily · 25 2 * * *
+      de: Täglich · 25 2 * * *
+      zh: 每天 · 25 2 * * *
+      hu: Naponta · 25 2 * * *
+    - --older-than-hours=24
+  - - sf_event_mgt:cleanup:expired
+    - en: Gives unconfirmed event places back to others.
+      de: Gibt unbestätigte Plätze für andere frei.
+      zh: 将未确认的活动名额让给他人。
+      hu: A meg nem erősített helyeket mások számára felszabadítja.
+    - en: Hourly · 10 * * * *
+      de: Stündlich · 10 * * * *
+      zh: 每小时 · 10 * * * *
+      hu: Óránként · 10 * * * *
+    - --delete
+  - - sf_event_mgt:cleanup:gdpr
+    - en: Deletes registrations 30 days after the event.
+      de: Löscht Anmeldungen 30 Tage nach der Veranstaltung.
+      zh: 活动结束 30 天后删除报名信息。
+      hu: A rendezvény után 30 nappal törli a jelentkezéseket.
+    - en: Daily · 30 2 * * *
+      de: Täglich · 30 2 * * *
+      zh: 每天 · 30 2 * * *
+      hu: Naponta · 30 2 * * *
+    - en: 30 (days)
+      de: 30 (Tage)
+      zh: 30（天）
+      hu: 30 (nap)
+  - - jobapplications:anonymizeApplicationsCommand
+    - en: Removes names and files from closed applications. Agree the period with your data protection officer.
+      de: Entfernt Namen und Dateien aus abgeschlossenen Bewerbungen. Stimmen Sie die Frist mit Ihren Datenschutzbeauftragten ab.
+      zh: 从已结束的申请中删除姓名和文件。保留期限请与数据保护负责人商定。
+      hu: A lezárt pályázatokból eltávolítja a neveket és a fájlokat. A határidőt egyeztesse az adatvédelmi tisztviselővel.
+    - en: Daily · 35 2 * * *
+      de: Täglich · 35 2 * * *
+      zh: 每天 · 35 2 * * *
+      hu: Naponta · 35 2 * * *
+    - en: 180 (days) --withStatus
+      de: 180 (Tage) --withStatus
+      zh: 180（天）--withStatus
+      hu: 180 (nap) --withStatus
+  - - newsletter:signup:expire
+    - en: Deletes addresses that nobody confirmed.
+      de: Löscht Adressen, die niemand bestätigt hat.
+      zh: 删除无人确认的邮箱地址。
+      hu: Törli a senki által meg nem erősített címeket.
+    - en: Hourly · 15 * * * *
+      de: Stündlich · 15 * * * *
+      zh: 每小时 · 15 * * * *
+      hu: Óránként · 15 * * * *
+    - en: No options needed
+      de: Keine Optionen nötig
+      zh: 无需选项
+      hu: Nem kell opció
+  - - wscommerce:cart:cleanup
+    - en: Removes abandoned shopping bags.
+      de: Entfernt verlassene Warenkörbe.
+      zh: 删除被放弃的购物袋。
+      hu: Törli az elhagyott kosarakat.
+    - en: Daily · 40 2 * * *
+      de: Täglich · 40 2 * * *
+      zh: 每天 · 40 2 * * *
+      hu: Naponta · 40 2 * * *
+    - --guest-days=30 --customer-days=180
+  - - nrllm:privacy:purge
+    - en: Deletes AI conversations, agent runs and their logs in one go.
+      de: Löscht KI-Unterhaltungen, Agentenläufe und deren Protokolle in einem Durchgang.
+      zh: 一次性删除 AI 对话、智能体任务及其日志。
+      hu: Egyszerre törli az MI-beszélgetéseket, az ágensfutásokat és a naplóikat.
+    - en: Daily · 45 2 * * *
+      de: Täglich · 45 2 * * *
+      zh: 每天 · 45 2 * * *
+      hu: Naponta · 45 2 * * *
+    - en: 'Period from the extension settings: 30 days'
+      de: 'Frist aus den Extension-Einstellungen: 30 Tage'
+      zh: 期限取自扩展设置：30 天
+      hu: 'Határidő a bővítmény beállításaiból: 30 nap'
+  - - ai-chat:cleanup
+    - en: Closes stuck chats and deletes archived ones after 90 days.
+      de: Beendet hängende Chats und löscht archivierte nach 90 Tagen.
+      zh: 关闭卡住的聊天，并在 90 天后删除已归档的聊天。
+      hu: Lezárja az elakadt csevegéseket, az archiváltakat 90 nap után törli.
+    - en: Daily · 50 2 * * *
+      de: Täglich · 50 2 * * *
+      zh: 每天 · 50 2 * * *
+      hu: Naponta · 50 2 * * *
+    - --delete-after-days=90
+  - - agentnexus:cleanup
+    - en: Recorded agent traffic can contain personal data.
+      de: Aufgezeichneter Agentenverkehr kann personenbezogene Daten enthalten.
+      zh: 记录的智能体通信可能包含个人数据。
+      hu: Az ágensek rögzített forgalma személyes adatokat tartalmazhat.
+    - en: Daily · 55 2 * * *
+      de: Täglich · 55 2 * * *
+      zh: 每天 · 55 2 * * *
+      hu: Naponta · 55 2 * * *
+    - en: 'Periods from the extension settings: 14 and 90 days'
+      de: 'Fristen aus den Extension-Einstellungen: 14 und 90 Tage'
+      zh: 期限取自扩展设置：14 天和 90 天
+      hu: 'Határidők a bővítmény beállításaiból: 14 és 90 nap'
+  - - webcon-jev:log:prune
+    - en: Deletes the log of messages that Jev has sorted.
+      de: Löscht das Protokoll der Nachrichten, die Jev eingeordnet hat.
+      zh: 删除 Jev 已分类消息的日志。
+      hu: Törli a Jev által besorolt üzenetek naplóját.
+    - en: Daily · 0 3 * * *
+      de: Täglich · 0 3 * * *
+      zh: 每天 · 0 3 * * *
+      hu: Naponta · 0 3 * * *
+    - en: 'Period from the extension settings: 30 days'
+      de: 'Frist aus den Extension-Einstellungen: 30 Tage'
+      zh: 期限取自扩展设置：30 天
+      hu: 'Határidő a bővítmény beállításaiból: 30 nap'
+  - - sitepackage:purge-demo-members, sitepackage:purge-demo-registrations, sitepackage:purge-demo-signups
+    - en: 'Only in this lab: what visitors enter in the demos is gone after a day.'
+      de: 'Nur in diesem Lab: Was Besucher in den Demos eingeben, ist nach einem Tag gelöscht.'
+      zh: 仅限本实验室：访客在演示中输入的内容一天后删除。
+      hu: 'Csak ebben a laborban: amit a látogatók a bemutatókban megadnak, egy nap után törlődik.'
+    - en: Hourly · 5 * * * *
+      de: Stündlich · 5 * * * *
+      zh: 每小时 · 5 * * * *
+      hu: Óránként · 5 * * * *
+    - --hours=24 --allow-production
+- id: tidy
+  type: table
+  header:
+    en: Keep the database and files small
+    de: Datenbank und Dateien klein halten
+    zh: 控制数据库和文件的大小
+    hu: Kis adatbázis, kevés felesleges fájl
+  columns:
+  - en: Job
+    de: Aufgabe
+    zh: 任务
+    hu: Feladat
+  - en: Why
+    de: Warum
+    zh: 原因
+    hu: Miért
+  - en: When
+    de: Wann
+    zh: 时间
+    hu: Mikor
+  - en: Settings
+    de: Einstellungen
+    zh: 设置
+    hu: Beállítások
+  rows:
+  - - Caching framework garbage collection
+    - en: Database and file caches keep expired entries until this job removes them.
+      de: Datenbank- und Datei-Caches behalten abgelaufene Einträge, bis diese Aufgabe sie entfernt.
+      zh: 数据库和文件缓存会保留过期条目，直到此任务将其删除。
+      hu: Az adatbázis- és fájlalapú gyorsítótárak megőrzik a lejárt bejegyzéseket, amíg ez a feladat nem törli őket.
+    - en: Daily · 5 3 * * *
+      de: Täglich · 5 3 * * *
+      zh: 每天 · 5 3 * * *
+      hu: Naponta · 5 3 * * *
+    - en: Select the cache backends you use
+      de: Verwendete Cache-Backends auswählen
+      zh: 选择所使用的缓存后端
+      hu: A használt gyorsítótárak kiválasztása
+  - - Table garbage collection
+    - en: Editors can undo changes for three months. In our database this is the second largest table.
+      de: Die Redaktion kann Änderungen drei Monate lang rückgängig machen. In unserer Datenbank ist das die zweitgrößte Tabelle.
+      zh: 编辑可在三个月内撤销修改。它是我们数据库中第二大的表。
+      hu: A szerkesztők három hónapig vonhatnak vissza módosításokat. Adatbázisunkban ez a második legnagyobb tábla.
+    - en: Daily · 10 3 * * *
+      de: Täglich · 10 3 * * *
+      zh: 每天 · 10 3 * * *
+      hu: Naponta · 10 3 * * *
+    - en: 'sys_history, 90 days (default: 30)'
+      de: 'sys_history, 90 Tage (Standard: 30)'
+      zh: sys_history，90 天（默认 30）
+      hu: 'sys_history, 90 nap (alapérték: 30)'
+  - - Table garbage collection
+    - en: Logs grow every day and are rarely read after a few months.
+      de: Protokolle wachsen täglich und werden nach einigen Monaten kaum noch gelesen.
+      zh: 日志每天增长，几个月后很少有人查看。
+      hu: A naplók naponta nőnek, és néhány hónap után alig olvassa őket valaki.
+    - en: Daily · 15 3 * * *
+      de: Täglich · 15 3 * * *
+      zh: 每天 · 15 3 * * *
+      hu: Naponta · 15 3 * * *
+    - en: sys_log 180 days, sys_http_report 30 days, one task each
+      de: sys_log 180 Tage, sys_http_report 30 Tage, je eine Aufgabe
+      zh: sys_log 180 天，sys_http_report 30 天，各建一个任务
+      hu: sys_log 180 nap, sys_http_report 30 nap, külön feladatként
+  - - Table garbage collection
+    - en: Search terms, translation logs and downloads are only useful for recent reports.
+      de: Suchbegriffe, Übersetzungsprotokolle und Downloads braucht man nur für aktuelle Auswertungen.
+      zh: 搜索词、翻译日志和下载记录只对近期分析有用。
+      hu: A keresőszavak, fordítási naplók és letöltések csak a friss kimutatásokhoz kellenek.
+    - en: Daily · 20 3 * * *
+      de: Täglich · 20 3 * * *
+      zh: 每天 · 20 3 * * *
+      hu: Naponta · 20 3 * * *
+    - en: 'tx_solr_statistics, tx_autotranslate_log, tx_securedownloads_domain_model_log: 180 days each'
+      de: 'tx_solr_statistics, tx_autotranslate_log, tx_securedownloads_domain_model_log: je 180 Tage'
+      zh: tx_solr_statistics、tx_autotranslate_log、tx_securedownloads_domain_model_log：各 180 天
+      hu: 'tx_solr_statistics, tx_autotranslate_log, tx_securedownloads_domain_model_log: egyenként 180 nap'
+  - - Table garbage collection
+    - en: Every API visitor leaves entries that nobody needs later.
+      de: Jeder API-Zugriff hinterlässt Einträge, die später niemand braucht.
+      zh: 每次 API 访问都会留下以后无人需要的条目。
+      hu: Minden API-hozzáférés olyan bejegyzést hagy, amelyre később nincs szükség.
+    - en: Daily · 25 3 * * *
+      de: Täglich · 25 3 * * *
+      zh: 每天 · 25 3 * * *
+      hu: Naponta · 25 3 * * *
+    - en: tx_apicore_rate_limit 30 days, tx_webconopendata_token when expired
+      de: tx_apicore_rate_limit 30 Tage, tx_webconopendata_token nach Ablauf
+      zh: tx_apicore_rate_limit 30 天，tx_webconopendata_token 过期后
+      hu: tx_apicore_rate_limit 30 nap, tx_webconopendata_token lejárat után
+  - - cleanup:previewlinks
+    - en: Removes expired links to workspace previews.
+      de: Entfernt abgelaufene Links zur Workspace-Vorschau.
+      zh: 删除已过期的工作区预览链接。
+      hu: Törli a munkaterület-előnézetek lejárt hivatkozásait.
+    - en: Daily · 35 3 * * *
+      de: Täglich · 35 3 * * *
+      zh: 每天 · 35 3 * * *
+      hu: Naponta · 35 3 * * *
+    - en: No options needed
+      de: Keine Optionen nötig
+      zh: 无需选项
+      hu: Nem kell opció
+  - - cleanup:deletedrecords
+    - en: Empties the recycler. For a month, editors can still restore a deleted record.
+      de: Leert den Papierkorb. Einen Monat lang lässt sich ein gelöschter Datensatz noch zurückholen.
+      zh: 清空回收站。删除的记录在一个月内仍可恢复。
+      hu: Kiüríti a lomtárat. A törölt rekord egy hónapig még visszaállítható.
+    - en: Sundays · 0 3 * * 0
+      de: Sonntags · 0 3 * * 0
+      zh: 每周日 · 0 3 * * 0
+      hu: Vasárnaponként · 0 3 * * 0
+    - --min-age=30
+  - - Fileadmin garbage collection
+    - en: Deletes old files from the _recycler_ folders.
+      de: Löscht alte Dateien aus den _recycler_-Ordnern.
+      zh: 删除 _recycler_ 文件夹中的旧文件。
+      hu: Törli a _recycler_ mappák régi fájljait.
+    - en: Sundays · 40 3 * * 0
+      de: Sonntags · 40 3 * * 0
+      zh: 每周日 · 40 3 * * 0
+      hu: Vasárnaponként · 40 3 * * 0
+    - en: 30 days
+      de: 30 Tage
+      zh: 30 天
+      hu: 30 nap
+  - - Vault Orphan Cleanup
+    - en: Deletes encrypted keys whose record no longer exists.
+      de: Löscht verschlüsselte Schlüssel, deren Datensatz nicht mehr existiert.
+      zh: 删除所属记录已不存在的加密密钥。
+      hu: Törli azokat a titkosított kulcsokat, amelyek rekordja már nem létezik.
+    - en: Sundays · 45 3 * * 0
+      de: Sonntags · 45 3 * * 0
+      zh: 每周日 · 45 3 * * 0
+      hu: Vasárnaponként · 45 3 * * 0
+    - en: '30 days (default: 7)'
+      de: '30 Tage (Standard: 7)'
+      zh: 30 天（默认 7）
+      hu: '30 nap (alapérték: 7)'
+  - - lms3scormplayer:cleanup
+    - en: Removes unpacked course files that no course uses any more.
+      de: Entfernt entpackte Kursdateien, die kein Kurs mehr verwendet.
+      zh: 删除不再被任何课程使用的解压文件。
+      hu: Törli a kicsomagolt fájlokat, amelyeket már egy tanfolyam sem használ.
+    - en: Sundays · 50 3 * * 0
+      de: Sonntags · 50 3 * * 0
+      zh: 每周日 · 50 3 * * 0
+      hu: Vasárnaponként · 50 3 * * 0
+    - --grace-hours=24
+  - - wscommerce:values:cleanup
+    - en: Removes product values without a product.
+      de: Entfernt Produktwerte ohne Produkt.
+      zh: 删除没有对应商品的属性值。
+      hu: Törli a termék nélkül maradt értékeket.
+    - en: Sundays · 55 3 * * 0
+      de: Sonntags · 55 3 * * 0
+      zh: 每周日 · 55 3 * * 0
+      hu: Vasárnaponként · 55 3 * * 0
+    - en: No options needed
+      de: Keine Optionen nötig
+      zh: 无需选项
+      hu: Nem kell opció
+  - - Optimize MySQL database tables
+    - en: Frees the disk space of deleted rows. Run it at night, because tables may be locked meanwhile.
+      de: Gibt den Speicherplatz gelöschter Zeilen frei. Nachts ausführen, weil Tabellen dabei gesperrt sein können.
+      zh: 释放已删除行占用的磁盘空间。请在夜间运行，因为期间表可能被锁定。
+      hu: Felszabadítja a törölt sorok helyét. Éjszaka futtassa, mert közben a táblák zároltak lehetnek.
+    - en: Monthly · 30 4 1 * *
+      de: Monatlich · 30 4 1 * *
+      zh: 每月 · 30 4 1 * *
+      hu: Havonta · 30 4 1 * *
+    - en: sys_history, sys_log, sys_http_report
+      de: sys_history, sys_log, sys_http_report
+      zh: sys_history、sys_log、sys_http_report
+      hu: sys_history, sys_log, sys_http_report
+- id: watch
+  type: table
+  header:
+    en: Notice problems early
+    de: Probleme früh bemerken
+    zh: 及早发现问题
+    hu: A hibák korai észlelése
+  columns:
+  - en: Job
+    de: Aufgabe
+    zh: 任务
+    hu: Feladat
+  - en: Why
+    de: Warum
+    zh: 原因
+    hu: Miért
+  - en: When
+    de: Wann
+    zh: 时间
+    hu: Mikor
+  - en: Settings
+    de: Einstellungen
+    zh: 设置
+    hu: Beállítások
+  rows:
+  - - redirects:checkintegrity
+    - en: Finds redirects that clash with a page or lead back to themselves.
+      de: Findet Weiterleitungen, die mit einer Seite kollidieren oder auf sich selbst zeigen.
+      zh: 找出与页面冲突或指向自身的重定向。
+      hu: Megtalálja az oldallal ütköző vagy önmagukra mutató átirányításokat.
+    - en: Daily · 0 4 * * *
+      de: Täglich · 0 4 * * *
+      zh: 每天 · 0 4 * * *
+      hu: Naponta · 0 4 * * *
+    - desiderio
+  - - form:maillog:check
+    - en: The job turns red when a form mail failed or got stuck.
+      de: Die Aufgabe wird rot, wenn eine Formular-Mail fehlschlägt oder hängen bleibt.
+      zh: 表单邮件发送失败或卡住时，任务会显示为红色。
+      hu: A feladat pirosra vált, ha egy űrlapüzenet elakadt vagy nem ment ki.
+    - en: Hourly · 30 * * * *
+      de: Stündlich · 30 * * * *
+      zh: 每小时 · 30 * * * *
+      hu: Óránként · 30 * * * *
+    - --max-age=120
+  - - Vault Audit Chain Anchoring
+    - en: Shows later whether someone removed entries from the key log.
+      de: Zeigt später, ob jemand Einträge aus dem Schlüsselprotokoll entfernt hat.
+      zh: 日后可以看出是否有人删除了密钥日志中的条目。
+      hu: Később megmutatja, törölt-e valaki a kulcsnapló bejegyzéseiből.
+    - en: Hourly · 35 * * * *
+      de: Stündlich · 35 * * * *
+      zh: 每小时 · 35 * * * *
+      hu: Óránként · 35 * * * *
+    - en: 'Needs a target outside the database: auditSinkFileEnabled = 1'
+      de: 'Braucht ein Ziel außerhalb der Datenbank: auditSinkFileEnabled = 1'
+      zh: 需要数据库之外的目标：auditSinkFileEnabled = 1
+      hu: 'Az adatbázison kívüli célt igényel: auditSinkFileEnabled = 1'
+  - - Vault Audit Integrity Verification
+    - en: Checks that log daily for changes.
+      de: Prüft dieses Protokoll täglich auf Änderungen.
+      zh: 每天检查该日志是否被改动。
+      hu: Naponta ellenőrzi, módosult-e ez a napló.
+    - en: Daily · 5 4 * * *
+      de: Täglich · 5 4 * * *
+      zh: 每天 · 5 4 * * *
+      hu: Naponta · 5 4 * * *
+    - en: No options needed
+      de: Keine Optionen nötig
+      zh: 无需选项
+      hu: Nem kell opció
+  - - System Status Update
+    - en: Sends a mail when TYPO3 reports a problem, such as a missing security update.
+      de: Schickt eine Mail, wenn TYPO3 ein Problem meldet, etwa ein fehlendes Sicherheitsupdate.
+      zh: TYPO3 报告问题（例如缺少安全更新）时发送邮件。
+      hu: E-mailt küld, ha a TYPO3 hibát jelez, például hiányzó biztonsági frissítést.
+    - en: Daily · 0 6 * * *
+      de: Täglich · 0 6 * * *
+      zh: 每天 · 0 6 * * *
+      hu: Naponta · 0 6 * * *
+    - en: Email address of your technical team
+      de: E-Mail-Adresse Ihres Technik-Teams
+      zh: 技术团队的邮箱地址
+      hu: A műszaki csapat e-mail-címe
+  - - referenceindex:update
+    - en: Repairs the list of which record uses which page or file. In this lab it takes about 18 minutes.
+      de: Repariert die Liste, welcher Datensatz welche Seite oder Datei verwendet. In diesem Lab dauert das rund 18 Minuten.
+      zh: 修复记录与页面、文件之间的引用列表。在本实验室约需 18 分钟。
+      hu: Helyreállítja, melyik rekord melyik oldalt vagy fájlt használja. Ebben a laborban kb. 18 percig tart.
+    - en: Sundays · 15 4 * * 0
+      de: Sonntags · 15 4 * * 0
+      zh: 每周日 · 15 4 * * 0
+      hu: Vasárnaponként · 15 4 * * 0
+    - en: No options needed
+      de: Keine Optionen nötig
+      zh: 无需选项
+      hu: Nem kell opció
+  - - language:update
+    - en: Fetches new translations of the backend.
+      de: Holt neue Übersetzungen für das Backend.
+      zh: 获取后台的最新翻译。
+      hu: Letölti a háttérfelület új fordításait.
+    - en: Sundays · 0 5 * * 0
+      de: Sonntags · 0 5 * * 0
+      zh: 每周日 · 0 5 * * 0
+      hu: Vasárnaponként · 0 5 * * 0
+    - en: The languages of your editors, for example de
+      de: Die Sprachen Ihrer Redaktion, zum Beispiel de
+      zh: 编辑所用的语言，例如 de
+      hu: A szerkesztők nyelvei, például de
+  - - skillflow:skills:sync
+    - en: Fetches new versions of the AI skills. They stay off until someone has reviewed them.
+      de: Holt neue Versionen der KI-Skills. Sie bleiben aus, bis jemand sie geprüft hat.
+      zh: 获取 AI 技能的新版本。在有人审核之前保持停用。
+      hu: Letölti az MI-skillek új változatait. Ellenőrzésig kikapcsolva maradnak.
+    - en: Sundays · 15 5 * * 0
+      de: Sonntags · 15 5 * * 0
+      zh: 每周日 · 15 5 * * 0
+      hu: Vasárnaponként · 15 5 * * 0
+    - --all
+  - - nrllm:outcome:derive
+    - en: Records which AI texts your editors kept.
+      de: Hält fest, welche KI-Texte die Redaktion behalten hat.
+      zh: 记录编辑保留了哪些 AI 文本。
+      hu: Rögzíti, mely MI-szövegeket tartották meg a szerkesztők.
+    - en: Daily · 30 5 * * *
+      de: Täglich · 30 5 * * *
+      zh: 每天 · 30 5 * * *
+      hu: Naponta · 30 5 * * *
+    - en: No options needed
+      de: Keine Optionen nötig
+      zh: 无需选项
+      hu: Nem kell opció
+- id: only
+  type: table
+  header:
+    en: Only if you use the feature
+    de: Nur wenn Sie die Funktion nutzen
+    zh: 仅在使用相应功能时
+    hu: Csak ha használja a funkciót
+  columns:
+  - en: Job
+    de: Aufgabe
+    zh: 任务
+    hu: Feladat
+  - en: Why
+    de: Warum
+    zh: 原因
+    hu: Miért
+  - en: When
+    de: Wann
+    zh: 时间
+    hu: Mikor
+  - en: Settings
+    de: Einstellungen
+    zh: 设置
+    hu: Beállítások
+  rows:
+  - - messenger:consume
+    - en: Only if messages go to a queue. By default TYPO3 handles them at once.
+      de: Nur wenn Nachrichten in eine Warteschlange gehen. Standardmäßig verarbeitet TYPO3 sie sofort.
+      zh: 仅当消息进入队列时需要。默认情况下 TYPO3 会立即处理。
+      hu: Csak ha az üzenetek sorba kerülnek. Alapesetben a TYPO3 azonnal feldolgozza őket.
+    - en: Every 5 minutes · */5 * * * *
+      de: Alle 5 Minuten · */5 * * * *
+      zh: 每 5 分钟 · */5 * * * *
+      hu: 5 percenként · */5 * * * *
+    - doctrine --time-limit=240
+  - - mailer:spool:send
+    - en: Only if a mail spool is configured. Otherwise mails leave at once.
+      de: Nur wenn ein Mail-Spool eingerichtet ist. Sonst gehen Mails sofort hinaus.
+      zh: 仅当配置了邮件缓冲时需要，否则邮件会立即发送。
+      hu: Csak ha be van állítva levélsor. Egyébként a levelek azonnal elmennek.
+    - en: Every minute · * * * * *
+      de: Jede Minute · * * * * *
+      zh: 每分钟 · * * * * *
+      hu: Percenként · * * * * *
+    - --message-limit=100
+  - - staticfilecache:boostQueue
+    - en: 'Only with boostMode = 1: rebuilds static pages after a change.'
+      de: 'Nur mit boostMode = 1: baut statische Seiten nach Änderungen neu auf.'
+      zh: 仅在 boostMode = 1 时需要：修改后重建静态页面。
+      hu: 'Csak boostMode = 1 mellett: módosítás után újraépíti a statikus oldalakat.'
+    - en: Every 5 minutes · */5 * * * *
+      de: Alle 5 Minuten · */5 * * * *
+      zh: 每 5 分钟 · */5 * * * *
+      hu: 5 percenként · */5 * * * *
+    - --limit-items=500
+  - - Event Queue Worker (Solr)
+    - en: Only with monitoringType = 1. With 0, TYPO3 notes changes when an editor saves.
+      de: Nur mit monitoringType = 1. Bei 0 merkt TYPO3 Änderungen gleich beim Speichern vor.
+      zh: 仅在 monitoringType = 1 时需要。为 0 时，编辑保存时 TYPO3 会立即登记修改。
+      hu: Csak monitoringType = 1 mellett. 0 esetén a TYPO3 már mentéskor feljegyzi a módosítást.
+    - en: Every 5 minutes · */5 * * * *
+      de: Alle 5 Minuten · */5 * * * *
+      zh: 每 5 分钟 · */5 * * * *
+      hu: 5 percenként · */5 * * * *
+    - en: One task for all sites
+      de: Eine Aufgabe für alle Websites
+      zh: 所有网站共用一个任务
+      hu: Egy feladat minden webhelyhez
+  - - redirects:cleanup
+    - en: Only with the feature redirects.hitCount switched on for a year. Otherwise every redirect counts as unused.
+      de: Nur wenn das Feature redirects.hitCount seit einem Jahr aktiv ist. Sonst gilt jede Weiterleitung als unbenutzt.
+      zh: 仅当 redirects.hitCount 功能已启用一年时使用，否则所有重定向都会被视为未使用。
+      hu: Csak ha a redirects.hitCount funkció egy éve aktív. Egyébként minden átirányítás használatlannak számít.
+    - en: Monthly · 0 5 1 * *
+      de: Monatlich · 0 5 1 * *
+      zh: 每月 · 0 5 1 * *
+      hu: Havonta · 0 5 1 * *
+    - --days=365 --hitCount=1
+  - - wscommerce:cart:remind
+    - en: 'Only with commerce.cartReminder.enabled: sends one reminder to customers who agreed to it.'
+      de: 'Nur mit commerce.cartReminder.enabled: erinnert Kunden einmal, die zugestimmt haben.'
+      zh: 仅在启用 commerce.cartReminder.enabled 时需要：向同意的顾客发送一次提醒。
+      hu: 'Csak commerce.cartReminder.enabled mellett: egyszer emlékezteti a hozzájáruló vásárlókat.'
+    - en: Every 15 minutes · */15 * * * *
+      de: Alle 15 Minuten · */15 * * * *
+      zh: 每 15 分钟 · */15 * * * *
+      hu: 15 percenként · */15 * * * *
+    - en: No options needed
+      de: Keine Optionen nötig
+      zh: 无需选项
+      hu: Nem kell opció
+  - - wscommerce:search:index
+    - en: 'Only with Meilisearch: rebuilds the product search every night.'
+      de: 'Nur mit Meilisearch: baut die Produktsuche jede Nacht neu auf.'
+      zh: 仅在使用 Meilisearch 时需要：每晚重建商品搜索。
+      hu: 'Csak Meilisearch mellett: minden éjjel újraépíti a termékkeresőt.'
+    - en: Daily · 0 1 * * *
+      de: Täglich · 0 1 * * *
+      zh: 每天 · 0 1 * * *
+      hu: Naponta · 0 1 * * *
+    - en: No options needed
+      de: Keine Optionen nötig
+      zh: 无需选项
+      hu: Nem kell opció
+- id: never
+  type: callout
+  variant: warning
+  html:
+    en: <p><strong>Do not schedule these.</strong> <code>powermail:cleanupUploads</code> deletes every uploaded file, not only old ones. <code>cleanup:orphanrecords</code> and <code>cleanup:missingrelations</code> belong in the hands of a person who reads the result first. The three single nr_llm purges are part of <code>nrllm:privacy:purge</code>.</p>
+    de: <p><strong>Diese Befehle gehören nicht in den Scheduler.</strong> <code>powermail:cleanupUploads</code> löscht alle hochgeladenen Dateien, nicht nur alte. Bei <code>cleanup:orphanrecords</code> und <code>cleanup:missingrelations</code> sollte zuerst jemand das Ergebnis lesen. Die drei einzelnen Löschbefehle von nr_llm stecken bereits in <code>nrllm:privacy:purge</code>.</p>
+    zh: <p><strong>不要定时运行这些命令。</strong><code>powermail:cleanupUploads</code> 会删除所有上传的文件，而不仅仅是旧文件。<code>cleanup:orphanrecords</code> 和 <code>cleanup:missingrelations</code> 应由人先查看结果。nr_llm 的三个单独清理命令已包含在 <code>nrllm:privacy:purge</code> 中。</p>
+    hu: <p><strong>Ezeket ne ütemezze.</strong> A <code>powermail:cleanupUploads</code> minden feltöltött fájlt töröl, nem csak a régieket. A <code>cleanup:orphanrecords</code> és a <code>cleanup:missingrelations</code> eredményét előbb egy embernek kell átnéznie. Az nr_llm három külön törlőparancsát a <code>nrllm:privacy:purge</code> már tartalmazza.</p>
+- id: settings
+  type: table
+  header:
+    en: Settings the jobs depend on
+    de: Einstellungen, von denen die Aufgaben abhängen
+    zh: 任务所依赖的设置
+    hu: Beállítások, amelyekre a feladatok épülnek
+  columns:
+  - en: Setting
+    de: Einstellung
+    zh: 设置
+    hu: Beállítás
+  - en: Value
+    de: Wert
+    zh: 值
+    hu: Érték
+  - en: Why
+    de: Warum
+    zh: 原因
+    hu: Miért
+  rows:
+  - - scheduler.maxLifetime
+    - en: 1440 minutes
+      de: 1440 Minuten
+      zh: 1440 分钟
+      hu: 1440 perc
+    - en: After a day a stuck job counts as failed and can start again.
+      de: Nach einem Tag gilt eine hängende Aufgabe als gescheitert und kann neu starten.
+      zh: 卡住的任务一天后视为失败，可以重新启动。
+      hu: Az elakadt feladat egy nap után hibásnak számít, és újraindulhat.
+  - - 'nr_llm: privacy.level'
+    - metadata
+    - en: The logs show that a model was used, but not what was written.
+      de: Die Protokolle zeigen, dass ein Modell benutzt wurde, aber nicht den Text.
+      zh: 日志显示使用了模型，但不包含文本内容。
+      hu: A napló mutatja, hogy modellt használtak, a szöveget nem.
+  - - 'nr_llm: privacy.retentionDays'
+    - '30'
+    - en: nrllm:privacy:purge reads this period.
+      de: nrllm:privacy:purge richtet sich nach dieser Frist.
+      zh: nrllm:privacy:purge 使用此期限。
+      hu: A nrllm:privacy:purge ezt a határidőt használja.
+  - - 'agent_nexus: trafficRetentionDays, objectRetentionDays'
+    - 14, 90
+    - en: Traffic is only needed for debugging; tasks and checkouts live longer.
+      de: Den Datenverkehr braucht man nur zur Fehlersuche; Aufgaben und Checkouts bleiben länger.
+      zh: 通信记录仅用于排查问题；任务和结账数据保留更久。
+      hu: A forgalom csak hibakereséshez kell; a feladatok és fizetések tovább maradnak.
+  - - 'webcon_jev: logRetentionDays'
+    - '30'
+    - en: webcon-jev:log:prune reads this period.
+      de: webcon-jev:log:prune richtet sich nach dieser Frist.
+      zh: webcon-jev:log:prune 使用此期限。
+      hu: A webcon-jev:log:prune ezt a határidőt használja.
+  - - 'abilities: traceRetentionDays'
+    - '30'
+    - en: This log cleans up after itself and needs no job.
+      de: Dieses Protokoll räumt sich selbst auf und braucht keine Aufgabe.
+      zh: 此日志会自行清理，无需任务。
+      hu: Ez a napló magától ürül, nem kell hozzá feladat.
+  - - 'nr_vault: auditSinkFileEnabled'
+    - '1'
+    - en: Without a copy outside the database, the hourly anchoring job fails.
+      de: Ohne Kopie außerhalb der Datenbank schlägt die stündliche Verankerung fehl.
+      zh: 如果数据库之外没有副本，每小时的锚定任务会失败。
+      hu: Az adatbázison kívüli másolat nélkül az óránkénti rögzítés hibára fut.
+  - - 'solr: monitoringType'
+    - '0'
+    - en: A saved change is queued at once, so the Index Queue Worker is enough.
+      de: Gespeicherte Änderungen kommen sofort in die Warteschlange. Der Index Queue Worker genügt.
+      zh: 保存的修改会立即排队，因此只需 Index Queue Worker。
+      hu: A mentett módosítás azonnal sorba kerül, így elég az Index Queue Worker.
+  - - redirects.httpStatusCode
+    - '301'
+    - en: When a page gets a new address, search engines take over the new one.
+      de: Bekommt eine Seite eine neue Adresse, übernehmen Suchmaschinen die neue.
+      zh: 页面地址变更后，搜索引擎会采用新地址。
+      hu: Ha egy oldal új címet kap, a keresők átveszik az újat.
+- id: sources
+  type: sources
+  items:
+  - title: TYPO3 Scheduler documentation
+    url: https://docs.typo3.org/c/typo3/cms-scheduler/main/en-us/
+    read: '2026-12-25'
+  - title: TYPO3 Redirects documentation
+    url: https://docs.typo3.org/c/typo3/cms-redirects/main/en-us/
+    read: '2026-12-25'
+  - title: T3 Commerce, README
+    url: https://github.com/WapplerSystems/t3-commerce
+    read: '2026-12-25'
+  - title:
+      en: Command help and default values of the versions installed in this lab, checked on 25 December 2026
+      de: Befehlshilfe und Standardwerte der in diesem Lab installierten Versionen, geprüft am 25. Dezember 2026
+      zh: 本实验室所装版本的命令帮助和默认值，核对于 2026 年 12 月 25 日
+      hu: A laborban telepített verziók parancssúgója és alapértékei, ellenőrizve 2026. december 25-én
+    read: none

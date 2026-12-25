@@ -24,7 +24,7 @@ const editorialDecision = {
 for (const [language, heading] of Object.entries(headings)) {
   const prefix = language === "en" ? "" : `/${language}`;
   test(`TYPO3 v14 strategy in ${language} follows the clear structure, evidence and safeguards`, async ({ page }) => {
-    const response = await page.goto(`${prefix}/typo3-v14-strategy/`, { waitUntil: "domcontentloaded" });
+    const response = await page.goto(`${prefix}/ai/typo3-v14-strategy/`, { waitUntil: "domcontentloaded" });
     expect(response.status()).toBe(200);
     const main = page.getByRole("main");
 
@@ -43,7 +43,7 @@ for (const [language, heading] of Object.entries(headings)) {
     // 3. Ten principles in logical order, with working anchor links
     const rules = main.locator(".feature-numbered");
     await hero.locator('a[href$="#principles"]').click();
-    await expect(page).toHaveURL(`${prefix}/typo3-v14-strategy/#principles`);
+    await expect(page).toHaveURL(`${prefix}/ai/typo3-v14-strategy/#principles`);
     await expect(rules.getByRole("heading", { name: heading, exact: true })).toBeInViewport();
     const points = rules.locator("ol > li");
     await expect(points).toHaveCount(10);
@@ -88,14 +88,14 @@ for (const [language, heading] of Object.entries(headings)) {
     expect(sections).toEqual(["OL", "TABLE", "VIDEO"]);
 
     // 7. Required internal and webconsulting knowledge base links
-    const callbacks = main.locator('a[href*="/desiderio/forms/callback"], a[href*="/desiderio-powermail/callback"]');
+    const callbacks = main.locator('a[href*="/extensions/powermail/forms/callback"], a[href*="/desiderio-powermail/callback"]');
     await expect(callbacks).toHaveCount(1);
     expect(await callbacks.first().getAttribute("href")).toMatch(new RegExp(`^${prefix}/`));
     await expect(main.locator('a[href*="/blog/ki-workshop"]')).toHaveCount(1);
     for (const id of [6778, 5532, 4020, 4159, 6877, 6173, 6650]) {
       await expect(main.locator(`a[href$="/knowledge-base/${id}"], a[href$="/wissensbasis/${id}"]`)).toHaveCount(1);
     }
-    await expect(main.locator(`a[href="${prefix}/dev-tools/software-factories/"], a[href="${prefix}/developer-tools/software-factories/"]`)).toHaveCount(1);
+    await expect(main.locator(`a[href="${prefix}/developers/software-factories/"], a[href="${prefix}/developer-tools/software-factories/"]`)).toHaveCount(1);
 
     // 8. Safeguards FAQ (5 Reddit cases + go-live readiness)
     const cases = main.locator(".faq details");

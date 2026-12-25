@@ -23,7 +23,7 @@ export default Object.fromEntries([hubFilm({
     title: 'Developer tools for TYPO3',
     audience: 'An editor that knows TYPO3, one desk for coding agents, and local models.',
     page: 10675,
-    slug: '/dev-tools',
+    slug: '/developers',
     url: `https://${LAB}/dev-tools/`,
     accent: '#a3e635',
     music: 'focus',   // F5 round 7: a developer film; it shares 'focus' with the skill films, ai and agentic-skills ('calm' is for the client and editor films)

@@ -138,8 +138,8 @@ final class ApplyLabOnRequestCommand extends Command
             }
         }
 
-        // 7. /target-groups/for-freelancers (and legacy /solutions/agencies) "Live demos for prospects" card
-        foreach (['/target-groups/for-freelancers', '/solutions/agencies'] as $cardSlug) {
+        // 7. /pricing/packages/for-freelancers (and legacy /solutions/agencies) "Live demos for prospects" card
+        foreach (['/pricing/packages/for-freelancers', '/solutions/agencies'] as $cardSlug) {
             $cardPageUid = $this->findPageBySlug($treePids, $cardSlug);
             if ($cardPageUid > 0) {
                 $cardUid = $this->findIconCard($cardPageUid, 'Live demos for prospects');

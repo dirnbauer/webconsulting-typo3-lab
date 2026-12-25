@@ -98,6 +98,10 @@ page.includeJSFooter.desiderioGuide = EXT:site_package/Resources/Public/JavaScri
 page.includeJSFooter.desiderioGuide.defer = 1
 [END]
 
+[site("identifier") == "desiderio" && page["slug"] == "/developers/scheduler-and-settings"]
+page.includeCSS.jobTables = EXT:site_package/Resources/Public/Css/job-tables.css
+[END]
+
 # Render film screenshots inside the transcript's section. The Stage Wall
 # assigns one grid cell per record, so a second root would escape its cell.
 [site("identifier") == "desiderio"]
@@ -112,10 +116,6 @@ tt_content.stdWrap.append {
   if.isInList.field = CType
   10 < lib.labWalkthrough
 }
-[END]
-
-[site("identifier") == "desiderio" && page["slug"] == "/desiderio/extensions"]
-tt_content.stdWrap.append.if.value := addToList(menu_subpages)
 [END]
 
 [site("identifier") == "desiderio" && page["slug"] == "/resources/ai-predictions-2027"]

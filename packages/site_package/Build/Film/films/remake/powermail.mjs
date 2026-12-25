@@ -31,7 +31,7 @@ export default Object.fromEntries([hubFilm({
     title: 'Forms your editors build themselves',
     audience: 'For editors and site owners on TYPO3 v14.',
     page: 1076,
-    slug: '/desiderio/extensions/powermail',
+    slug: '/extensions/powermail',
     url: `${HOST}/desiderio/extensions/powermail/`,
     accent: '#fdba74',
     palette: ['#e08a36', '#2c5a52', '#4a57ff'],

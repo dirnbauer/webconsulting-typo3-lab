@@ -4,7 +4,7 @@
   "root": 505,
   "language": 0,
   "languageCode": "en",
-  "_note": "Agent Nexus field guide and native Poppy/Pi Durable/help content; seed-poppy migrates existing pages with DataHandler and preserves former URLs.",
+  "_note": "Native Poppy/Pi Durable/help content and the lab's links to it; seed-poppy migrates existing pages with DataHandler and preserves former URLs. The Agent Nexus overview, protocol, playground and docs introductions belong to sitepackage:seed-agent-nexus-modern (Data/Content/agent-nexus/pages.yaml): run it afterwards.",
   "records": [
     {
       "table": "pages",
@@ -1589,91 +1589,6 @@
         "hidden": 0,
         "sys_language_uid": 0,
         "bodytext": "<p>The lab includes the standalone <code>webconsulting/typo3-poppy</code> extension: domain discovery, verified guest sessions, DPoP proofs and a read-only OpenAPI content endpoint. <a href=\"/agent-nexus/poppy/\">See the supported draft 0.1 profile</a>.</p>"
-      }
-    },
-    {
-      "table": "tt_content",
-      "action": "create",
-      "key": "NEW_nexus_intro",
-      "pid": 1400,
-      "match": {
-        "pid": 1400,
-        "CType": "textmedia",
-        "sys_language_uid": 0
-      },
-      "set": {
-        "header": "Six agent protocols running on TYPO3",
-        "bodytext": "<p>Explore how a personal agent identifies itself, builds interfaces, streams its work, delegates tasks and prepares purchases. Agent Nexus brings six protocols together in one field guide: A2UI, AG-UI, A2A, UCP, AP2 and Poppy.</p><p>Choose a protocol below, read how it works and try its demo. The first five run sandbox workflows; Poppy makes verified, read-only requests to published TYPO3 knowledge. Nothing is charged or sent to another person.</p>"
-      }
-    },
-    {
-      "table": "tt_content",
-      "action": "create",
-      "key": "NEW_nexus_roles",
-      "pid": 1400,
-      "match": {
-        "pid": 1400,
-        "header": "Which protocol should I try?",
-        "sys_language_uid": 0
-      },
-      "set": {
-        "CType": "text",
-        "header": "Which protocol should I try?",
-        "header_layout": 2,
-        "colPos": 0,
-        "hidden": 0,
-        "sys_language_uid": 0,
-        "bodytext": "<p><strong>Identity and access → Poppy.</strong> Start here to understand how a site recognises a personal agent. Continue to A2UI for interfaces, AG-UI for streaming and approvals, A2A for delegated tasks, UCP for checkout and AP2 for payment authorisation.</p><p>Use the <a href=\"/agent-nexus/playground/\">shared playground</a> to compare the five embedded demos. Open the <a href=\"/poppy/demo\">Poppy playground</a> to discover the lab, start a session and request a sourced explanation. The <a href=\"/agent-nexus/poppy/pi-durable/\">Pi Durable example</a> shows how the calling agent can preserve its work.</p>"
-      }
-    },
-    {
-      "table": "tt_content",
-      "action": "create",
-      "key": "NEW_nexus_playground_intro",
-      "pid": 1407,
-      "match": {
-        "pid": 1407,
-        "CType": "textmedia",
-        "sys_language_uid": 0
-      },
-      "set": {
-        "header": "Compare the agent protocols",
-        "bodytext": "<p>Try A2UI, AG-UI, A2A, UCP and AP2 in the five embedded demos below. Each uses its own endpoint. For identity and access, <a href=\"/poppy/demo\">open the Poppy playground</a>. Discover the lab, start a verified guest session, read published knowledge, renew the session and test replay rejection.</p>"
-      }
-    },
-    {
-      "table": "tt_content",
-      "action": "create",
-      "key": "NEW_nexus_playground_poppy",
-      "pid": 1407,
-      "match": {
-        "pid": 1407,
-        "header": "Poppy — identify the agent and read published knowledge",
-        "sys_language_uid": 0
-      },
-      "set": {
-        "CType": "text",
-        "header": "Poppy — identify the agent and read published knowledge",
-        "header_layout": 2,
-        "colPos": 0,
-        "hidden": 0,
-        "sys_language_uid": 0,
-        "bodytext": "<p><a href=\"/poppy/demo\">Open the Poppy playground</a>. Select Poppy or Pi Durable, choose “Ask the lab”, renew the session and test replay protection. Inspect “See the requests” to follow the protocol. <a href=\"/agent-nexus/poppy/\">Read how it works</a> · <a href=\"/agent-nexus/poppy/help/\">Help and troubleshooting</a>.</p>"
-      }
-    },
-    {
-      "table": "tt_content",
-      "action": "create",
-      "key": "NEW_nexus_docs_intro",
-      "pid": 1408,
-      "match": {
-        "pid": 1408,
-        "CType": "textmedia",
-        "sys_language_uid": 0
-      },
-      "set": {
-        "header": "Specifications, explanations and setup",
-        "bodytext": "<p>Agent Nexus is a field guide to six protocols. Its bundled extension implements A2UI, AG-UI, A2A, UCP and AP2; the independent TYPO3 Poppy extension adds personal-agent identity and guest access. Each protocol has an explanation and a working demo.</p><p><a href=\"/agent-nexus/poppy/\">Poppy: purpose, request flow and supported profile</a> · <a href=\"/agent-nexus/poppy/pi-durable/\">Pi Durable example</a> · <a href=\"/agent-nexus/poppy/help/\">Poppy installation and troubleshooting</a> · <a href=\"https://personalagentprotocol.org/docs/spec\">Poppy draft specification</a>.</p>"
       }
     },
     {

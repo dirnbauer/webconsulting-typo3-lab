@@ -54,7 +54,7 @@ final class WalkthroughProcessor implements DataProcessorInterface
             $pages = json_decode((string)file_get_contents($directory . 'FilmScreenshots.json'), true, flags: JSON_THROW_ON_ERROR);
             if ($type === 'desiderio_headerpage') {
                 // Reuse the overview's frontend still, independent of menu order.
-                $shots = array_column($pages['menu_subpages']['/desiderio/extensions'], null, 'page');
+                $shots = array_column($pages['menu_subpages']['/extensions'], null, 'page');
                 $images = isset($shots[$slug]) ? [$shots[$slug]] : [];
             } else {
                 $images = $pages[$type][$slug] ?? [];

@@ -1,7 +1,7 @@
 import { expect, test } from "@playwright/test";
 
 for (const [path, width, target, request] of [
-  ["/target-groups/success-stories/category/", 1350, "#main-content", "**/Components.entry-*.js"],
+  ["/resources/success-stories/category/", 1350, "#main-content", "**/Components.entry-*.js"],
   ["/ai/agentic-skills/find/", 412, ".sf-search__region", "**/skill-finder.js*"],
   ["/camino/", 412, ".hero__image img", "**/fileadmin/**/*.webp"],
 ]) {
@@ -46,7 +46,7 @@ test.describe("No scripts", () => {
   test.use({ javaScriptEnabled: false });
   test("navigation wraps and the mobile filters remain available", async ({ page }) => {
     await page.setViewportSize({ width: 1100, height: 860 });
-    await page.goto("/target-groups/success-stories/category/");
+    await page.goto("/resources/success-stories/category/");
     const list = page.locator(".desiderio-header__nav-list");
     await expect(list).toHaveCSS("flex-wrap", "wrap");
     await expect(list).toHaveCSS("max-height", "none");

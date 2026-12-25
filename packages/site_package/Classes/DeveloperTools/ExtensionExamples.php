@@ -116,11 +116,21 @@ final readonly class ExtensionExamples
                 'pid' => $parent, 'CType' => 'desiderio_herosaas', 'secondary_button_link' => $link,
             ])->fetchFirstColumn());
         }
-        if ($heroes === []) {
+        $data = array_fill_keys($heroes, ['secondary_button_link' => 't3://page?uid=' . $target]);
+        if ($topic === 'blog') {
+            // The menu stops at /extensions/blog, so the page itself has to lead to the example posts.
+            foreach ($db->select(['uid', 'sys_language_uid'], 'tt_content', self::LIVE + [
+                'pid' => $parent, 'CType' => 'desiderio_ctabanner', 'cta_link' => 'https://github.com/TYPO3GmbH/blog',
+            ])->fetchAllAssociative() as $banner) {
+                $data[(int)$banner['uid']] = ['cta_link' => 't3://page?uid=' . $demo]
+                    + ((int)$banner['sys_language_uid'] === 0 ? ['cta_text' => 'Read example posts'] : []);
+            }
+        }
+        if ($data === []) {
             return;
         }
         $handler = GeneralUtility::makeInstance(DataHandler::class);
-        $handler->start(['tt_content' => array_fill_keys($heroes, ['secondary_button_link' => 't3://page?uid=' . $target])], []);
+        $handler->start(['tt_content' => $data], []);
         $handler->process_datamap();
         if ($handler->errorLog !== []) {
             throw new \RuntimeException(implode("\n", $handler->errorLog));

@@ -65,8 +65,16 @@ final class TranslationMemoryFilesTest extends TestCase
 
     public function testEverySiteHasAScopeAndAMemory(): void
     {
-        self::assertNotEmpty(iterator_to_array(self::scopeFiles()));
-        self::assertNotEmpty(iterator_to_array(self::memoryFiles()));
+        $siteDirectories = glob(ContentTranslateCommand::MEMORY_DIRECTORY . '/*', GLOB_ONLYDIR) ?: [];
+        self::assertNotEmpty($siteDirectories);
+        foreach ($siteDirectories as $directory) {
+            self::assertFileExists($directory . '/scope.json');
+            $baseMemories = array_filter(
+                glob($directory . '/*.json') ?: [],
+                static fn (string $file): bool => basename($file) !== 'scope.json'
+            );
+            self::assertNotEmpty($baseMemories, basename($directory) . ' must have at least one base translation memory');
+        }
     }
 
     public function testLocalizedRecordFoldersHavePageTranslations(): void
@@ -120,19 +128,27 @@ final class TranslationMemoryFilesTest extends TestCase
         self::assertSame([], $problems);
     }
 
-    #[DataProvider('memoryFiles')]
-    public function testGermanAddressesTheReaderWithSie(string $path, string $language): void
+    /**
+     * @return iterable<string, array{0: string}>
+     */
+    public static function germanMemoryFiles(): iterable
     {
-        if ($language !== 'de') {
-            self::assertNotSame('de', $language);
-            return;
+        foreach (self::memoryFiles() as $label => [$path, $language]) {
+            if ($language === 'de') {
+                yield $label => [$path];
+            }
         }
+    }
+
+    #[DataProvider('germanMemoryFiles')]
+    public function testGermanAddressesTheReaderWithSie(string $path): void
+    {
         $canon = Canon::fromFile();
         $pattern = $canon->address['sie'] ?? '';
         self::assertNotSame('', $pattern);
         $fragment = str_ends_with(basename(dirname($path)), '.d');
         $informal = [];
-        foreach ($this->strings($path, $language) as $translation) {
+        foreach ($this->strings($path, 'de') as $translation) {
             if ($fragment && in_array('address', $canon->quotedRules($translation, 'de'), true)) {
                 continue;
             }

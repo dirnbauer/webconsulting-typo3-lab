@@ -42,11 +42,11 @@ use Webconsulting\SitePackage\Features\Downloads\SampleFiles;
  * differ between installations. A second run changes nothing. The command
  * deletes nothing.
  */
-#[AsCommand(name: 'sitepackage:seed-downloads', description: 'Create the protected file storage, the sample files and the lists of /desiderio/extensions/downloads.')]
+#[AsCommand(name: 'sitepackage:seed-downloads', description: 'Create the protected file storage, the sample files and the lists of /extensions/downloads.')]
 final class SeedDownloadsCommand extends Command
 {
-    private const string RECORDS_SLUG = '/desiderio/extensions/downloads/records';
-    private const string MEMBERS_SLUG = '/desiderio/extensions/downloads/members';
+    private const string RECORDS_SLUG = '/extensions/downloads/records';
+    private const string MEMBERS_SLUG = '/extensions/downloads/members';
     /** One day, in seconds. */
     private const string CACHE_LIFETIME = '86400';
     private const string USER_FOLDER_SLUG = '/website-users';

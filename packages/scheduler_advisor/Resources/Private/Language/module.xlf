@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:1.2" version="1.2">
+  <file source-language="en" datatype="plaintext" original="EXT:scheduler_advisor/Resources/Private/Language/module.xlf" product-name="scheduler_advisor">
+    <body>
+      <trans-unit id="title">
+        <source>Recommended tasks</source>
+      </trans-unit>
+      <trans-unit id="short_description">
+        <source>Scheduler recommendations</source>
+      </trans-unit>
+      <trans-unit id="description">
+        <source>Local rules check active extensions, site languages and settings. Select the missing tasks you need.</source>
+      </trans-unit>
+      <trans-unit id="essential">
+        <source>Essential</source>
+      </trans-unit>
+      <trans-unit id="recommended">
+        <source>Recommended</source>
+      </trans-unit>
+      <trans-unit id="optional">
+        <source>Optional</source>
+      </trans-unit>
+      <trans-unit id="review">
+        <source>Ask AI for a second opinion</source>
+      </trans-unit>
+      <trans-unit id="privacy">
+        <source>Sends missing job IDs, priorities and schedules to the configured provider. Usage may incur charges.</source>
+      </trans-unit>
+      <trans-unit id="unavailable">
+        <source>For an optional AI review, set an active nr_llm configuration in Scheduler Advisor settings.</source>
+      </trans-unit>
+      <trans-unit id="picks">
+        <source>AI suggestions to review first. Your selection is unchanged.</source>
+      </trans-unit>
+      <trans-unit id="create">
+        <source>Create selected tasks</source>
+      </trans-unit>
+      <trans-unit id="hint">
+        <source>Created disabled. Review schedules and retention in Scheduler before enabling.</source>
+      </trans-unit>
+      <trans-unit id="all">
+        <source>Select this group</source>
+      </trans-unit>
+      <trans-unit id="multilingual">
+        <source>Multilingual site</source>
+      </trans-unit>
+      <trans-unit id="empty">
+        <source>No missing tasks in this group.</source>
+      </trans-unit>
+      <trans-unit id="existing">
+        <source>Already in Scheduler</source>
+      </trans-unit>
+      <trans-unit id="disabled">
+        <source>Disabled</source>
+      </trans-unit>
+      <trans-unit id="cron">
+        <source>Set the server to run this command every minute.</source>
+      </trans-unit>
+      <trans-unit id="created">
+        <source>Created %d disabled tasks. Open Scheduler to review and enable them.</source>
+      </trans-unit>
+      <trans-unit id="none">
+        <source>No new tasks selected.</source>
+      </trans-unit>
+      <trans-unit id="failed">
+        <source>Creation stopped. Check the tasks already saved before retrying.</source>
+      </trans-unit>
+      <trans-unit id="aiFailed">
+        <source>AI review unavailable. The local recommendations and your selection are unchanged.</source>
+      </trans-unit>
+      <trans-unit id="daily">
+        <source>Daily</source>
+      </trans-unit>
+      <trans-unit id="minute">
+        <source>Every minute</source>
+      </trans-unit>
+      <trans-unit id="minutes">
+        <source>Every %d minutes</source>
+      </trans-unit>
+      <trans-unit id="sunday">
+        <source>Sundays</source>
+      </trans-unit>
+      <trans-unit id="hourly">
+        <source>Hourly</source>
+      </trans-unit>
+    </body>
+  </file>
+</xliff>

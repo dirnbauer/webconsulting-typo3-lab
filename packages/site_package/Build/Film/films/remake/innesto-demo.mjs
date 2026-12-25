@@ -25,7 +25,7 @@ export default Object.fromEntries([hubFilm({
     title: 'A new TYPO3 element in one run',
     audience: 'Innesto for TYPO3 developers and the editors who use their elements.',
     page: 1032,
-    slug: '/innesto-demo',
+    slug: '/desiderio/innesto/demo',
     url: `https://${URL}`,
     accent: '#9fb4ff',
     music: 'bright',

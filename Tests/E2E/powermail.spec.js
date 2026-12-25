@@ -38,7 +38,7 @@ const test = base.extend({
 });
 
 test('Powermail exposes required labels and validates the minimum team size without submitting', async ({ page }) => {
-  await page.goto('/desiderio/forms/contact/', { waitUntil: 'domcontentloaded' });
+  await page.goto('/extensions/powermail/forms/contact/', { waitUntil: 'domcontentloaded' });
   const form = page.locator('form.desiderio-powermail-contact');
   await expect(form).toBeVisible();
   const attemptedSubmissions = [];
@@ -74,7 +74,7 @@ test('Powermail exposes required labels and validates the minimum team size with
 
 test('Powermail Conditions shows outage follow-up fields and removes them again for a usage question', async ({ page }) => {
   test.setTimeout(60_000);
-  await page.goto('/desiderio/forms/jev/support-triage/', { waitUntil: 'domcontentloaded' });
+  await page.goto('/extensions/powermail/forms/jev/support-triage/', { waitUntil: 'domcontentloaded' });
   const form = page.locator('form.webcon-jev-support-triage');
   const reproduction = form.getByLabel('How can we reproduce it?', { exact: true });
   const escalation = form.locator('.powermail_fieldwrap_escalation');
@@ -124,7 +124,7 @@ test('Powermail Conditions shows outage follow-up fields and removes them again 
 
 test('Powermail scripts load once on form pages and stay off the homepage', async ({ page }) => {
   const sources = ['Powermail/Form.min.js', 'desiderio-powermail-a11y.js', 'PowermailCondition.js'];
-  for (const [path, expected] of [['/', 0], ['/desiderio/extensions/powermail/', 0], ['/desiderio/forms/support/', 1]]) {
+  for (const [path, expected] of [['/', 0], ['/extensions/powermail/', 0], ['/extensions/powermail/forms/support/', 1]]) {
     await page.goto(path, { waitUntil: 'load' });
     for (const source of sources) {
       await expect(page.locator(`script[src*="${source}"]`)).toHaveCount(expected);
@@ -140,7 +140,7 @@ for (const language of ['', 'de/', 'hu/', 'zh/']) {
   test(`confirmation pages in ${language || 'en'} announce the heading once`, async ({ page }) => {
     const path = language === 'de/' ? 'danke' : 'thank-you';
     for (const form of ['contact', 'newsletter', 'callback', 'appointment', 'support', 'project']) {
-      const response = await page.goto(`/${language}desiderio/forms/${form}/${path}/`);
+      const response = await page.goto(`/${language}extensions/powermail/forms/${form}/${path}/`);
       expect(response.status()).toBe(200);
       const main = page.locator('main');
       const heading = (await main.locator('h1').innerText()).trim();

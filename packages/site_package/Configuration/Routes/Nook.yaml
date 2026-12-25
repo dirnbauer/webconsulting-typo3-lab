@@ -6,7 +6,7 @@ routeEnhancers:
     extension: WsCommerce
     plugin: ProductDetail
     limitToPages:
-      - 'page["slug"] == "/desiderio/extensions/shop/product"'
+      - 'page["slug"] == "/extensions/shop/product"'
     routes:
       - routePath: '/{product}'
         _controller: 'Product::show'
@@ -21,7 +21,7 @@ routeEnhancers:
     extension: WsCommerce
     plugin: ProductList
     limitToPages:
-      - 'page["slug"] matches "#^/desiderio/extensions/shop/(catalogue|shelving|seating|tables|lighting|entryway|bedroom|kitchen|bath|workspace|accessories)$#"'
+      - 'page["slug"] matches "#^/extensions/shop/(catalogue|shelving|seating|tables|lighting|entryway|bedroom|kitchen|bath|workspace|accessories)$#"'
     routes:
       - routePath: '/'
         _controller: 'Product::list'

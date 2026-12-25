@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "0fb6a9094f440e00aa0596aa879600b0",
+    "content-hash": "260eaa9de12368546896ec1a428ca057",
     "packages": [
         {
             "name": "apache-solr-for-typo3/solr",
@@ -14527,16 +14527,16 @@
         },
         {
             "name": "webconsulting/agent-nexus",
-            "version": "v4.2.2",
+            "version": "v4.2.3",
             "source": {
                 "type": "git",
                 "url": "https://github.com/dirnbauer/typo3-agent-nexus.git",
-                "reference": "0bbb8f7aa737b4eaf83c62de84e53e05fabd7dd3"
+                "reference": "f9fb7bf53faa4e439cdac49a95ad157aa50477c6"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/dirnbauer/typo3-agent-nexus/zipball/0bbb8f7aa737b4eaf83c62de84e53e05fabd7dd3",
-                "reference": "0bbb8f7aa737b4eaf83c62de84e53e05fabd7dd3",
+                "url": "https://api.github.com/repos/dirnbauer/typo3-agent-nexus/zipball/f9fb7bf53faa4e439cdac49a95ad157aa50477c6",
+                "reference": "f9fb7bf53faa4e439cdac49a95ad157aa50477c6",
                 "shasum": ""
             },
             "require": {
@@ -14569,7 +14569,7 @@
                 "typo3/cms": {
                     "extension-key": "agent_nexus",
                     "web-dir": ".Build/Web",
-                    "version": "4.2.2",
+                    "version": "4.2.3",
                     "Package": {
                         "providesPackages": []
                     }
@@ -14639,7 +14639,7 @@
                 "issues": "https://github.com/dirnbauer/typo3-agent-nexus/issues",
                 "source": "https://github.com/dirnbauer/typo3-agent-nexus"
             },
-            "time": "2026-12-23T03:43:58+00:00"
+            "time": "2026-12-25T17:53:46+00:00"
         },
         {
             "name": "webconsulting/agentation",
@@ -14757,16 +14757,16 @@
         },
         {
             "name": "webconsulting/astryx-typo3",
-            "version": "v2.7.4",
+            "version": "v2.7.5",
             "source": {
                 "type": "git",
                 "url": "https://github.com/dirnbauer/astryx-typo3.git",
-                "reference": "0e7102adefa686584bab4f4d487db5d16756b0dd"
+                "reference": "e6deee685528136dda7327b2218be6750e035f3f"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/dirnbauer/astryx-typo3/zipball/0e7102adefa686584bab4f4d487db5d16756b0dd",
-                "reference": "0e7102adefa686584bab4f4d487db5d16756b0dd",
+                "url": "https://api.github.com/repos/dirnbauer/astryx-typo3/zipball/e6deee685528136dda7327b2218be6750e035f3f",
+                "reference": "e6deee685528136dda7327b2218be6750e035f3f",
                 "shasum": ""
             },
             "require": {
@@ -14795,7 +14795,7 @@
                 "typo3/cms": {
                     "extension-key": "astryx_typo3",
                     "web-dir": "public",
-                    "version": "2.7.4",
+                    "version": "2.7.5",
                     "Package": {
                         "providesPackages": []
                     }
@@ -14848,20 +14848,20 @@
                 }
             ],
             "description": "Astryx for TYPO3 — the Astryx design system, server-rendered for TYPO3 14: 250 Content Blocks, 205 Fluid components, 25 runtime-switchable themes, no JavaScript framework",
-            "time": "2026-12-23T03:43:59+00:00"
+            "time": "2026-12-25T17:53:49+00:00"
         },
         {
             "name": "webconsulting/desiderio",
-            "version": "v4.46.7",
+            "version": "v4.46.8",
             "source": {
                 "type": "git",
                 "url": "https://github.com/dirnbauer/desiderio.git",
-                "reference": "a031cdcccb621619c3750e63bb47c23565656574"
+                "reference": "5aa2e89e66fb8c6e159f89ccf7a7f9e69a1f204e"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/dirnbauer/desiderio/zipball/a031cdcccb621619c3750e63bb47c23565656574",
-                "reference": "a031cdcccb621619c3750e63bb47c23565656574",
+                "url": "https://api.github.com/repos/dirnbauer/desiderio/zipball/5aa2e89e66fb8c6e159f89ccf7a7f9e69a1f204e",
+                "reference": "5aa2e89e66fb8c6e159f89ccf7a7f9e69a1f204e",
                 "shasum": ""
             },
             "require": {
@@ -14913,7 +14913,7 @@
             "extra": {
                 "typo3/cms": {
                     "extension-key": "desiderio",
-                    "version": "4.46.7",
+                    "version": "4.46.8",
                     "Package": {
                         "providesPackages": []
                     }
@@ -14964,20 +14964,20 @@
                 }
             ],
             "description": "Desiderio — shadcn/ui-inspired Fluid 5 component library, 244 Desiderio Content Blocks, and theme layer for TYPO3 14",
-            "time": "2026-12-23T06:29:00+00:00"
+            "time": "2026-12-25T17:53:53+00:00"
         },
         {
             "name": "webconsulting/docx-editor",
-            "version": "v2.5.7",
+            "version": "v2.5.8",
             "source": {
                 "type": "git",
                 "url": "https://github.com/dirnbauer/typo3-docx.git",
-                "reference": "82ae50f8a69142c9482ec59411e234da71f7ef9d"
+                "reference": "94973aed09d81460eaec358e763176df504bc7a7"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/dirnbauer/typo3-docx/zipball/82ae50f8a69142c9482ec59411e234da71f7ef9d",
-                "reference": "82ae50f8a69142c9482ec59411e234da71f7ef9d",
+                "url": "https://api.github.com/repos/dirnbauer/typo3-docx/zipball/94973aed09d81460eaec358e763176df504bc7a7",
+                "reference": "94973aed09d81460eaec358e763176df504bc7a7",
                 "shasum": ""
             },
             "require": {
@@ -15009,7 +15009,7 @@
             "extra": {
                 "typo3/cms": {
                     "extension-key": "docx_editor",
-                    "version": "2.5.7"
+                    "version": "2.5.8"
                 }
             },
             "autoload": {
@@ -15084,20 +15084,20 @@
                 "issues": "https://github.com/dirnbauer/typo3-docx/issues",
                 "source": "https://github.com/dirnbauer/typo3-docx"
             },
-            "time": "2026-12-23T03:43:59+00:00"
+            "time": "2026-12-25T17:53:59+00:00"
         },
         {
             "name": "webconsulting/image-workbench",
-            "version": "v0.3.8",
+            "version": "v0.3.9",
             "source": {
                 "type": "git",
                 "url": "https://github.com/dirnbauer/typo3-image-workbench.git",
-                "reference": "bd3ed645441e96c1860ddc9dc7c787c1c53242a4"
+                "reference": "2d1bb9fa0602d37fc28541dd2d83df2e7e68ffa0"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/dirnbauer/typo3-image-workbench/zipball/bd3ed645441e96c1860ddc9dc7c787c1c53242a4",
-                "reference": "bd3ed645441e96c1860ddc9dc7c787c1c53242a4",
+                "url": "https://api.github.com/repos/dirnbauer/typo3-image-workbench/zipball/2d1bb9fa0602d37fc28541dd2d83df2e7e68ffa0",
+                "reference": "2d1bb9fa0602d37fc28541dd2d83df2e7e68ffa0",
                 "shasum": ""
             },
             "require": {
@@ -15120,7 +15120,7 @@
             "extra": {
                 "typo3/cms": {
                     "extension-key": "image_workbench",
-                    "version": "0.3.8",
+                    "version": "0.3.9",
                     "web-dir": ".Build/public",
                     "Package": {
                         "providesPackages": []
@@ -15151,7 +15151,7 @@
                     "@ci:tests:functional"
                 ],
                 "ci:cgl": [
-                    "php-cs-fixer fix --config .php-cs-fixer.dist.php --diff --verbose"
+                    "php-cs-fixer fix --config .php-cs-fixer.dist.php --dry-run --diff --verbose"
                 ],
                 "ci:phpstan": [
                     "phpstan analyse --configuration phpstan.neon --no-progress"
@@ -15161,6 +15161,9 @@
                 ],
                 "ci:tests:unit": [
                     "phpunit --configuration Build/phpunit/UnitTests.xml"
+                ],
+                "fix:cgl": [
+                    "php-cs-fixer fix --config .php-cs-fixer.dist.php --diff --verbose"
                 ]
             },
             "license": [
@@ -15189,25 +15192,29 @@
                 "source": "https://github.com/dirnbauer/typo3-image-workbench",
                 "docs": "https://github.com/dirnbauer/typo3-image-workbench/tree/main/Documentation"
             },
-            "time": "2026-12-23T03:44:00+00:00"
+            "time": "2026-12-25T17:54:04+00:00"
         },
         {
             "name": "webconsulting/innesto",
-            "version": "v2.3.8",
+            "version": "v2.3.9",
             "source": {
                 "type": "git",
                 "url": "https://github.com/dirnbauer/innesto",
-                "reference": "9f69f859b118d7105c58705dce8f42dfcdc8b7d2"
+                "reference": "44684f9081ef8cac86e3fbe3edc48ed79653345e"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/dirnbauer/innesto/zipball/9f69f859b118d7105c58705dce8f42dfcdc8b7d2",
-                "reference": "9f69f859b118d7105c58705dce8f42dfcdc8b7d2",
+                "url": "https://api.github.com/repos/dirnbauer/innesto/zipball/44684f9081ef8cac86e3fbe3edc48ed79653345e",
+                "reference": "44684f9081ef8cac86e3fbe3edc48ed79653345e",
                 "shasum": ""
             },
             "require": {
                 "friendsoftypo3/content-blocks": "^2.4",
                 "php": "^8.4",
+                "symfony/console": "^7.4 || ^8.0",
+                "symfony/filesystem": "^7.4 || ^8.0",
+                "symfony/process": "^7.4 || ^8.0",
+                "symfony/yaml": "^7.4 || ^8.0",
                 "typo3/cms-core": "^14.3.7",
                 "typo3/cms-fluid-styled-content": "^14.3.7",
                 "webconsulting/desiderio": "^4.3"
@@ -15226,7 +15233,7 @@
                 "typo3/cms": {
                     "web-dir": ".Build/public",
                     "extension-key": "innesto",
-                    "version": "2.3.8",
+                    "version": "2.3.9",
                     "Package": {
                         "providesPackages": []
                     }
@@ -15292,20 +15299,20 @@
                 "source": "https://github.com/dirnbauer/innesto",
                 "docs": "https://github.com/dirnbauer/innesto/tree/main/Documentation"
             },
-            "time": "2026-12-23T03:44:00+00:00"
+            "time": "2026-12-25T17:54:07+00:00"
         },
         {
             "name": "webconsulting/powermail-studio",
-            "version": "v0.1.1",
+            "version": "v0.1.2",
             "source": {
                 "type": "git",
                 "url": "https://github.com/dirnbauer/typo3-powermail-studio.git",
-                "reference": "3e337eda1ba49227711e9d6fc34eaf7203c5e42b"
+                "reference": "9de98b3097bafb6db6b064716e5ed1a62a7bf9a5"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/dirnbauer/typo3-powermail-studio/zipball/3e337eda1ba49227711e9d6fc34eaf7203c5e42b",
-                "reference": "3e337eda1ba49227711e9d6fc34eaf7203c5e42b",
+                "url": "https://api.github.com/repos/dirnbauer/typo3-powermail-studio/zipball/9de98b3097bafb6db6b064716e5ed1a62a7bf9a5",
+                "reference": "9de98b3097bafb6db6b064716e5ed1a62a7bf9a5",
                 "shasum": ""
             },
             "require": {
@@ -15335,7 +15342,7 @@
                         "providesPackages": []
                     },
                     "extension-key": "powermail_studio",
-                    "version": "0.1.1",
+                    "version": "0.1.2",
                     "web-dir": ".Build/Web"
                 }
             },
@@ -15394,20 +15401,20 @@
                 "issues": "https://github.com/dirnbauer/typo3-powermail-studio/issues",
                 "source": "https://github.com/dirnbauer/typo3-powermail-studio"
             },
-            "time": "2026-12-23T03:44:03+00:00"
+            "time": "2026-12-25T17:54:30+00:00"
         },
         {
             "name": "webconsulting/records-list-examples",
-            "version": "v2.1.4",
+            "version": "v2.1.5",
             "source": {
                 "type": "git",
                 "url": "https://github.com/dirnbauer/typo3-records-list-examples.git",
-                "reference": "6f85bff0fb4eaf0df6d6186937870f53877e955f"
+                "reference": "faeb4651ac1987c72b46085b658b400a998e5d08"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/dirnbauer/typo3-records-list-examples/zipball/6f85bff0fb4eaf0df6d6186937870f53877e955f",
-                "reference": "6f85bff0fb4eaf0df6d6186937870f53877e955f",
+                "url": "https://api.github.com/repos/dirnbauer/typo3-records-list-examples/zipball/faeb4651ac1987c72b46085b658b400a998e5d08",
+                "reference": "faeb4651ac1987c72b46085b658b400a998e5d08",
                 "shasum": ""
             },
             "require": {
@@ -15415,7 +15422,7 @@
                 "typo3/cms-backend": "^14.3.11",
                 "typo3/cms-core": "^14.3.11",
                 "typo3/cms-fluid": "^14.3.11",
-                "webconsulting/records-list-types": "2.1.4"
+                "webconsulting/records-list-types": "^2.1"
             },
             "require-dev": {
                 "friendsofphp/php-cs-fixer": "^3.95.27",
@@ -15431,7 +15438,7 @@
             "extra": {
                 "typo3/cms": {
                     "extension-key": "records_list_examples",
-                    "version": "2.1.4"
+                    "version": "2.1.5"
                 }
             },
             "autoload": {
@@ -15483,20 +15490,20 @@
                 "issues": "https://github.com/dirnbauer/typo3-records-list-examples/issues",
                 "source": "https://github.com/dirnbauer/typo3-records-list-examples"
             },
-            "time": "2026-12-23T03:48:04+00:00"
+            "time": "2026-12-25T17:54:10+00:00"
         },
         {
             "name": "webconsulting/records-list-types",
-            "version": "v2.1.4",
+            "version": "v2.1.5",
             "source": {
                 "type": "git",
                 "url": "https://github.com/dirnbauer/typo3-records-list-types.git",
-                "reference": "2a51dfce2fe8fc67d08efd462433589fa7474108"
+                "reference": "0ab418e5f755db1d7952374053d32bc8d764fb61"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/dirnbauer/typo3-records-list-types/zipball/2a51dfce2fe8fc67d08efd462433589fa7474108",
-                "reference": "2a51dfce2fe8fc67d08efd462433589fa7474108",
+                "url": "https://api.github.com/repos/dirnbauer/typo3-records-list-types/zipball/0ab418e5f755db1d7952374053d32bc8d764fb61",
+                "reference": "0ab418e5f755db1d7952374053d32bc8d764fb61",
                 "shasum": ""
             },
             "require": {
@@ -15523,7 +15530,7 @@
             "extra": {
                 "typo3/cms": {
                     "extension-key": "records_list_types",
-                    "version": "2.1.4",
+                    "version": "2.1.5",
                     "web-dir": "public"
                 }
             },
@@ -15576,7 +15583,44 @@
                 "issues": "https://github.com/dirnbauer/typo3-records-list-types/issues",
                 "source": "https://github.com/dirnbauer/typo3-records-list-types"
             },
-            "time": "2026-12-23T03:47:39+00:00"
+            "time": "2026-12-25T17:54:13+00:00"
+        },
+        {
+            "name": "webconsulting/scheduler-advisor",
+            "version": "0.1.0",
+            "dist": {
+                "type": "path",
+                "url": "packages/scheduler_advisor",
+                "reference": "00f26bdbb7846318a155ef68e03eae4cb76b1965"
+            },
+            "require": {
+                "php": "^8.3",
+                "typo3/cms-backend": "^14.3",
+                "typo3/cms-fluid": "^14.3",
+                "typo3/cms-scheduler": "^14.3"
+            },
+            "suggest": {
+                "netresearch/nr-llm": "Optional second opinion using an existing LLM configuration"
+            },
+            "type": "typo3-cms-extension",
+            "extra": {
+                "typo3/cms": {
+                    "extension-key": "scheduler_advisor"
+                }
+            },
+            "autoload": {
+                "psr-4": {
+                    "Webconsulting\\SchedulerAdvisor\\": "Classes/"
+                }
+            },
+            "license": [
+                "GPL-2.0-or-later"
+            ],
+            "description": "Review and create recommended TYPO3 Scheduler tasks from local rules",
+            "transport-options": {
+                "symlink": true,
+                "relative": true
+            }
         },
         {
             "name": "webconsulting/site-package",
@@ -15636,16 +15680,16 @@
         },
         {
             "name": "webconsulting/skillflow",
-            "version": "v1.10.12",
+            "version": "v1.10.13",
             "source": {
                 "type": "git",
                 "url": "https://github.com/dirnbauer/skillflow.git",
-                "reference": "183444fbb431e54e4228102cfb99e4d2d6e6d7b2"
+                "reference": "b5903ebc94fcc1f141c6c31d145a12175178ac08"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/dirnbauer/skillflow/zipball/183444fbb431e54e4228102cfb99e4d2d6e6d7b2",
-                "reference": "183444fbb431e54e4228102cfb99e4d2d6e6d7b2",
+                "url": "https://api.github.com/repos/dirnbauer/skillflow/zipball/b5903ebc94fcc1f141c6c31d145a12175178ac08",
+                "reference": "b5903ebc94fcc1f141c6c31d145a12175178ac08",
                 "shasum": ""
             },
             "require": {
@@ -15681,7 +15725,7 @@
             "extra": {
                 "typo3/cms": {
                     "extension-key": "skillflow",
-                    "version": "1.10.12"
+                    "version": "1.10.13"
                 }
             },
             "autoload": {
@@ -15747,25 +15791,29 @@
                 "source": "https://github.com/dirnbauer/skillflow",
                 "docs": "https://github.com/dirnbauer/skillflow/tree/main/Documentation"
             },
-            "time": "2026-12-23T03:44:01+00:00"
+            "time": "2026-12-25T17:54:17+00:00"
         },
         {
             "name": "webconsulting/skillspector",
-            "version": "v1.2.8",
+            "version": "v1.2.9",
             "source": {
                 "type": "git",
                 "url": "https://github.com/dirnbauer/typo3-skillspector.git",
-                "reference": "02953382feef2ff346749d55dd2659561ed7518a"
+                "reference": "bfb0bdd814f0196e9a9da13e6eba02e82229a7ee"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/dirnbauer/typo3-skillspector/zipball/02953382feef2ff346749d55dd2659561ed7518a",
-                "reference": "02953382feef2ff346749d55dd2659561ed7518a",
+                "url": "https://api.github.com/repos/dirnbauer/typo3-skillspector/zipball/bfb0bdd814f0196e9a9da13e6eba02e82229a7ee",
+                "reference": "bfb0bdd814f0196e9a9da13e6eba02e82229a7ee",
                 "shasum": ""
             },
             "require": {
                 "netresearch/nr-llm": "^0.34 || ^0.35 || ^0.41.3 || >=0.51.1",
                 "php": "^8.4",
+                "psr/http-message": "^1.1 || ^2.0",
+                "psr/log": "^3.0",
+                "symfony/console": "^7.4",
+                "symfony/mime": "^7.4",
                 "symfony/process": "^7.4",
                 "symfony/yaml": "^7.4",
                 "typo3/cms-backend": "^14.3.7",
@@ -15786,7 +15834,7 @@
             "extra": {
                 "typo3/cms": {
                     "extension-key": "skillspector",
-                    "version": "1.2.8",
+                    "version": "1.2.9",
                     "web-dir": ".Build/public"
                 }
             },
@@ -15847,7 +15895,7 @@
                 "issues": "https://github.com/dirnbauer/typo3-skillspector/issues",
                 "source": "https://github.com/dirnbauer/typo3-skillspector"
             },
-            "time": "2026-12-23T03:44:01+00:00"
+            "time": "2026-12-25T17:54:20+00:00"
         },
         {
             "name": "webconsulting/t3ops-monitoring",
@@ -16151,16 +16199,16 @@
         },
         {
             "name": "webconsulting/typo3-x402-paywall",
-            "version": "v1.4.4",
+            "version": "v1.4.5",
             "source": {
                 "type": "git",
                 "url": "https://github.com/dirnbauer/typo3-x402-paywall.git",
-                "reference": "c8fcfdae37b334d7f7299f21e33470bd6cabcff1"
+                "reference": "8c901c92bf2fbffe04d8441bfc40220a47d7e7cd"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/dirnbauer/typo3-x402-paywall/zipball/c8fcfdae37b334d7f7299f21e33470bd6cabcff1",
-                "reference": "c8fcfdae37b334d7f7299f21e33470bd6cabcff1",
+                "url": "https://api.github.com/repos/dirnbauer/typo3-x402-paywall/zipball/8c901c92bf2fbffe04d8441bfc40220a47d7e7cd",
+                "reference": "8c901c92bf2fbffe04d8441bfc40220a47d7e7cd",
                 "shasum": ""
             },
             "require": {
@@ -16199,6 +16247,7 @@
             "extra": {
                 "typo3/cms": {
                     "extension-key": "x402_paywall",
+                    "version": "1.4.5",
                     "web-dir": ".Build/public"
                 }
             },
@@ -16267,20 +16316,20 @@
                 "source": "https://github.com/dirnbauer/typo3-x402-paywall",
                 "docs": "https://github.com/dirnbauer/typo3-x402-paywall/tree/main/Documentation"
             },
-            "time": "2026-12-23T03:44:05+00:00"
+            "time": "2026-12-25T17:54:43+00:00"
         },
         {
             "name": "webconsulting/visual-editor-enhancements",
-            "version": "v1.8.1",
+            "version": "v1.9.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/dirnbauer/typo3-visual-editor-enhancements.git",
-                "reference": "24efbf0afdefb7f11765b05dc80011fb1cb20884"
+                "reference": "c1ed2c82ccbf13920fde68ef716387700f20a274"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/dirnbauer/typo3-visual-editor-enhancements/zipball/24efbf0afdefb7f11765b05dc80011fb1cb20884",
-                "reference": "24efbf0afdefb7f11765b05dc80011fb1cb20884",
+                "url": "https://api.github.com/repos/dirnbauer/typo3-visual-editor-enhancements/zipball/c1ed2c82ccbf13920fde68ef716387700f20a274",
+                "reference": "c1ed2c82ccbf13920fde68ef716387700f20a274",
                 "shasum": ""
             },
             "require": {
@@ -16376,20 +16425,20 @@
                 "issues": "https://github.com/dirnbauer/typo3-visual-editor-enhancements/issues",
                 "source": "https://github.com/dirnbauer/typo3-visual-editor-enhancements"
             },
-            "time": "2026-12-23T03:44:02+00:00"
+            "time": "2026-12-25T17:54:24+00:00"
         },
         {
             "name": "webconsulting/webcon-easy-workspace",
-            "version": "v1.12.1",
+            "version": "v1.13.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/dirnbauer/typo3-webcon-easy-workspace.git",
-                "reference": "ac97d663a7e705003328932e660ec7a156cc27c8"
+                "reference": "c81360bd1bb659088bcad1f5bc8a17a0a5d88765"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/dirnbauer/typo3-webcon-easy-workspace/zipball/ac97d663a7e705003328932e660ec7a156cc27c8",
-                "reference": "ac97d663a7e705003328932e660ec7a156cc27c8",
+                "url": "https://api.github.com/repos/dirnbauer/typo3-webcon-easy-workspace/zipball/c81360bd1bb659088bcad1f5bc8a17a0a5d88765",
+                "reference": "c81360bd1bb659088bcad1f5bc8a17a0a5d88765",
                 "shasum": ""
             },
             "require": {
@@ -16410,13 +16459,14 @@
             },
             "suggest": {
                 "friendsoftypo3/visual-editor": "Enables the per-row eye icon to scroll & outline a content element inside the Visual Editor iframe. The dropdown works without it; the eye gracefully falls back to typo3/cms-viewpage's preview iframe.",
-                "georgringer/news": "Adds news-bundle publishing (news record + content elements via tx_news_related_news)."
+                "georgringer/news": "Adds news-bundle publishing (news record + content elements via tx_news_related_news).",
+                "thieleundklose/autotranslate": "Adds optional Publish & Translate and Translate all languages actions via EXT:autotranslate (^3.8)."
             },
             "type": "typo3-cms-extension",
             "extra": {
                 "typo3/cms": {
                     "extension-key": "webcon_easy_workspace",
-                    "version": "1.12.1",
+                    "version": "1.13.0",
                     "Package": {
                         "providesPackages": []
                     }
@@ -16485,20 +16535,20 @@
                 "issues": "https://github.com/dirnbauer/typo3-webcon-easy-workspace/issues",
                 "source": "https://github.com/dirnbauer/typo3-webcon-easy-workspace"
             },
-            "time": "2026-12-23T03:44:02+00:00"
+            "time": "2026-12-25T17:54:27+00:00"
         },
         {
             "name": "webconsulting/webcon-jev",
-            "version": "v0.3.6",
+            "version": "v0.3.7",
             "source": {
                 "type": "git",
                 "url": "https://github.com/dirnbauer/typo3-webcon-jev.git",
-                "reference": "4bda08b0f284b04819757a1fa539b782881cc60d"
+                "reference": "d4cf886fcfd70299cf69641365b8ffe5cc9685af"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/dirnbauer/typo3-webcon-jev/zipball/4bda08b0f284b04819757a1fa539b782881cc60d",
-                "reference": "4bda08b0f284b04819757a1fa539b782881cc60d",
+                "url": "https://api.github.com/repos/dirnbauer/typo3-webcon-jev/zipball/d4cf886fcfd70299cf69641365b8ffe5cc9685af",
+                "reference": "d4cf886fcfd70299cf69641365b8ffe5cc9685af",
                 "shasum": ""
             },
             "require": {
@@ -16595,7 +16645,7 @@
                 "issues": "https://github.com/dirnbauer/typo3-webcon-jev/issues",
                 "source": "https://github.com/dirnbauer/typo3-webcon-jev"
             },
-            "time": "2026-12-23T03:44:03+00:00"
+            "time": "2026-12-25T17:54:34+00:00"
         },
         {
             "name": "webconsulting/webcon-jobapplications",
@@ -16632,16 +16682,16 @@
         },
         {
             "name": "webconsulting/webcon-newsletter",
-            "version": "v0.1.0-alpha7",
+            "version": "v0.1.0-alpha8",
             "source": {
                 "type": "git",
                 "url": "https://github.com/dirnbauer/typo3-webcon-newsletter.git",
-                "reference": "80f5ce1b7583d0841c7eece726511de00138577a"
+                "reference": "17ab086b58905b129af212ab0affa721506964d4"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/dirnbauer/typo3-webcon-newsletter/zipball/80f5ce1b7583d0841c7eece726511de00138577a",
-                "reference": "80f5ce1b7583d0841c7eece726511de00138577a",
+                "url": "https://api.github.com/repos/dirnbauer/typo3-webcon-newsletter/zipball/17ab086b58905b129af212ab0affa721506964d4",
+                "reference": "17ab086b58905b129af212ab0affa721506964d4",
                 "shasum": ""
             },
             "require": {
@@ -16653,12 +16703,16 @@
                 "typo3/cms-frontend": "^14.3"
             },
             "require-dev": {
-                "georgringer/news": "^14.1",
+                "georgringer/news": "dev-typo3-14-bootstrap-deprecations",
                 "netresearch/nr-llm": ">=0.55",
                 "netresearch/nr-vault": "^1.13",
                 "phpstan/phpstan": "^2.4",
                 "phpunit/phpunit": "^13.5",
                 "saschaegerer/phpstan-typo3": "^3.1",
+                "typo3/cms-redirects": "^14.3",
+                "typo3/cms-reports": "^14.3",
+                "typo3/cms-seo": "^14.3",
+                "typo3/cms-workspaces": "^14.3",
                 "typo3/testing-framework": "^9.2"
             },
             "suggest": {
@@ -16733,7 +16787,7 @@
                 "issues": "https://github.com/dirnbauer/typo3-webcon-newsletter/issues",
                 "source": "https://github.com/dirnbauer/typo3-webcon-newsletter"
             },
-            "time": "2026-12-23T03:44:04+00:00"
+            "time": "2026-12-25T17:54:37+00:00"
         },
         {
             "name": "webconsulting/webcon-open-data",
@@ -16811,16 +16865,16 @@
         },
         {
             "name": "webconsulting/webcon-templates",
-            "version": "v1.0.10",
+            "version": "v1.0.11",
             "source": {
                 "type": "git",
                 "url": "https://github.com/dirnbauer/typo3-webcon-templates.git",
-                "reference": "74202d2be1f16e01d13b1e21950c9f626888b61e"
+                "reference": "8a4bcbfaf8647c06b467fbb9f4e64bb29571cf97"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/dirnbauer/typo3-webcon-templates/zipball/74202d2be1f16e01d13b1e21950c9f626888b61e",
-                "reference": "74202d2be1f16e01d13b1e21950c9f626888b61e",
+                "url": "https://api.github.com/repos/dirnbauer/typo3-webcon-templates/zipball/8a4bcbfaf8647c06b467fbb9f4e64bb29571cf97",
+                "reference": "8a4bcbfaf8647c06b467fbb9f4e64bb29571cf97",
                 "shasum": ""
             },
             "require": {
@@ -16901,7 +16955,7 @@
                 "templates",
                 "themes"
             ],
-            "time": "2026-12-23T03:44:04+00:00"
+            "time": "2026-12-25T17:54:40+00:00"
         },
         {
             "name": "webconsulting/workos-auth",

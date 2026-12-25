@@ -1,7 +1,7 @@
 import { expect, test } from "@playwright/test";
 
 test("the navigation title has room for descenders before the next section", async ({ page }) => {
-  await page.goto("/content-types/navigation-wayfinding/");
+  await page.goto("/desiderio/content-elements/navigation-wayfinding/");
   const title = page.locator('[data-slot="page-header"] h1');
   await expect(title).toBeVisible();
   const leading = await title.evaluate((node) => {
@@ -11,7 +11,7 @@ test("the navigation title has room for descenders before the next section", asy
   expect(leading).toBeGreaterThanOrEqual(1.15);
 });
 
-for (const path of ["/", "/features/"]) {
+for (const path of ["/", "/extensions/"]) {
   test(`dark film frame keeps the player size on ${path}`, async ({ page }) => {
     await page.emulateMedia({ reducedMotion: "reduce" });
     await page.goto(path);

@@ -27,8 +27,8 @@ export default {
     'typo3-v14-strategy': {
         name: 'Our TYPO3 v14 strategy',
         page: 1121,
-        slug: '/typo3-v14-strategy',
-        placements: [{ slug: '/typo3-v14-strategy', after: { header: 'Where each part stands today' } }],
+        slug: '/ai/typo3-v14-strategy',
+        placements: [{ slug: '/ai/typo3-v14-strategy', after: { header: 'Where each part stands today' } }],
         title: 'TYPO3 v14 and AI agents: strategy film',
         video: { description: '<p>Our strategy for TYPO3 v14 and AI agents, 2026 to 2030: five points that are the standard for everything we build. Narrated, with English captions.</p>' },
         url: `${HOST}/typo3-v14-strategy/`,

@@ -43,6 +43,18 @@ languages:
     fallbackType: fallback
     fallbacks: '0'
     solr_core_read: core_zh
+  -
+    title: Hungarian
+    enabled: true
+    languageId: 3
+    base: /hu/
+    locale: hu_HU.UTF-8
+    navigationTitle: Magyar
+    flag: hu
+    iso-639-1: hu
+    fallbackType: fallback
+    fallbacks: '0'
+    solr_core_read: core_hu
 rootPageId: 15
 routeEnhancers:
   News:

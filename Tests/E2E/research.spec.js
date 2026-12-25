@@ -1,7 +1,7 @@
 import { expect, test } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
 
-const guide = "features/forschungsdatenbank/";
+const guide = "extensions/forschungsdatenbank/";
 const atlas = guide + "forschungsatlas/";
 const portal = "/de/" + atlas;
 

@@ -67,4 +67,4 @@ for the label and sponsor name, and replace `medien/sponsor.svg` with the approv
 The logo is decorative because the name is rendered as text. Set `sponsor` to `null`
 to hide this area. Run `python3 medien/build.py` from this directory to rebuild the three
 ZIPs. When publishing a replacement, bump the filename suffix in the builder and in the
-corresponding page YAML files. The course index is at `/de/desiderio/extensions/scorm/#medien`.
+corresponding page YAML files. The course index is at `/de/extensions/scorm/#medien`.

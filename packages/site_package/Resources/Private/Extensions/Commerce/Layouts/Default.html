@@ -33,9 +33,12 @@
         <strong><f:translate key="site_package.nook:service.stamp" /></strong>
         <span><f:translate key="site_package.nook:service.payment" /></span>
         <a href="#nook-terms"><f:translate key="site_package.nook:service.terms" /></a>
+        <f:link.page pageUid="734" section="nook-operator"><f:translate key="site_package.nook:service.imprint" /></f:link.page>
+        <f:link.page pageUid="735" section="nook-privacy"><f:translate key="site_package.nook:service.policy" /></f:link.page>
         <f:link.page pageUid="{nav.cartPid}" section="nook-withdraw"><f:translate key="site_package.nook:service.withdraw" /></f:link.page>
     </div>
     <f:render section="Main" arguments="{_all}" />
+    <f:cObject typoscriptObjectPath="lib.nookCertification" />
     <f:render partial="Service/Terms" arguments="{nav:nav}" />
     <aside class="nook-note">
         <d:atom.icon name="info" size="sm" />

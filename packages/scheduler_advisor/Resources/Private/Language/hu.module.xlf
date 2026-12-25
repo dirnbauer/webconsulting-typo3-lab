@@ -1,0 +1,115 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:1.2" version="1.2">
+  <file source-language="en" target-language="hu" datatype="plaintext" original="EXT:scheduler_advisor/Resources/Private/Language/module.xlf" product-name="scheduler_advisor">
+    <body>
+      <trans-unit id="title">
+        <source>Recommended tasks</source>
+        <target state="final">Ajánlott feladatok</target>
+      </trans-unit>
+      <trans-unit id="short_description">
+        <source>Scheduler recommendations</source>
+        <target state="final">Ütemezési javaslatok</target>
+      </trans-unit>
+      <trans-unit id="description">
+        <source>Local rules check active extensions, site languages and settings. Select the missing tasks you need.</source>
+        <target state="final">Helyi szabályok vizsgálják a bővítményeket, a webhelyek nyelveit és a beállításokat. Válassza ki a szükséges feladatokat.</target>
+      </trans-unit>
+      <trans-unit id="essential">
+        <source>Essential</source>
+        <target state="final">Alapvető</target>
+      </trans-unit>
+      <trans-unit id="recommended">
+        <source>Recommended</source>
+        <target state="final">Ajánlott</target>
+      </trans-unit>
+      <trans-unit id="optional">
+        <source>Optional</source>
+        <target state="final">Igény szerint</target>
+      </trans-unit>
+      <trans-unit id="review">
+        <source>Ask AI for a second opinion</source>
+        <target state="final">MI-vélemény kérése</target>
+      </trans-unit>
+      <trans-unit id="privacy">
+        <source>Sends missing job IDs, priorities and schedules to the configured provider. Usage may incur charges.</source>
+        <target state="final">A hiányzó feladatok azonosítóját, prioritását és ütemezését elküldi a beállított szolgáltatónak. Ez költséggel járhat.</target>
+      </trans-unit>
+      <trans-unit id="unavailable">
+        <source>For an optional AI review, set an active nr_llm configuration in Scheduler Advisor settings.</source>
+        <target state="final">Az MI-véleményhez adjon meg egy aktív nr_llm-konfigurációt a Scheduler Advisor beállításaiban.</target>
+      </trans-unit>
+      <trans-unit id="picks">
+        <source>AI suggestions to review first. Your selection is unchanged.</source>
+        <target state="final">Az MI szerint ezeket érdemes először ellenőrizni. A kijelölés nem változott.</target>
+      </trans-unit>
+      <trans-unit id="create">
+        <source>Create selected tasks</source>
+        <target state="final">Kijelöltek létrehozása</target>
+      </trans-unit>
+      <trans-unit id="hint">
+        <source>Created disabled. Review schedules and retention in Scheduler before enabling.</source>
+        <target state="final">A feladatok letiltva jönnek létre. Engedélyezés előtt ellenőrizze az ütemezést és a megőrzési időt.</target>
+      </trans-unit>
+      <trans-unit id="all">
+        <source>Select this group</source>
+        <target state="final">A csoport kijelölése</target>
+      </trans-unit>
+      <trans-unit id="multilingual">
+        <source>Multilingual site</source>
+        <target state="final">Többnyelvű webhely</target>
+      </trans-unit>
+      <trans-unit id="empty">
+        <source>No missing tasks in this group.</source>
+        <target state="final">Ebben a csoportban nincs hiányzó feladat.</target>
+      </trans-unit>
+      <trans-unit id="existing">
+        <source>Already in Scheduler</source>
+        <target state="final">Már az ütemezőben</target>
+      </trans-unit>
+      <trans-unit id="disabled">
+        <source>Disabled</source>
+        <target state="final">Letiltva</target>
+      </trans-unit>
+      <trans-unit id="cron">
+        <source>Set the server to run this command every minute.</source>
+        <target state="final">Futtassa ezt a parancsot a szerveren percenként.</target>
+      </trans-unit>
+      <trans-unit id="created">
+        <source>Created %d disabled tasks. Open Scheduler to review and enable them.</source>
+        <target state="final">%d letiltott feladat létrejött. Ellenőrizze és engedélyezze az ütemezőben.</target>
+      </trans-unit>
+      <trans-unit id="none">
+        <source>No new tasks selected.</source>
+        <target state="final">Nincs új feladat kijelölve.</target>
+      </trans-unit>
+      <trans-unit id="failed">
+        <source>Creation stopped. Check the tasks already saved before retrying.</source>
+        <target state="final">A létrehozás leállt. Újrapróbálkozás előtt ellenőrizze a mentett feladatokat.</target>
+      </trans-unit>
+      <trans-unit id="aiFailed">
+        <source>AI review unavailable. The local recommendations and your selection are unchanged.</source>
+        <target state="final">Az MI-vélemény nem érhető el. A helyi javaslatok és a kijelölés változatlanok.</target>
+      </trans-unit>
+      <trans-unit id="daily">
+        <source>Daily</source>
+        <target state="final">Naponta</target>
+      </trans-unit>
+      <trans-unit id="minute">
+        <source>Every minute</source>
+        <target state="final">Percenként</target>
+      </trans-unit>
+      <trans-unit id="minutes">
+        <source>Every %d minutes</source>
+        <target state="final">%d percenként</target>
+      </trans-unit>
+      <trans-unit id="sunday">
+        <source>Sundays</source>
+        <target state="final">Vasárnap</target>
+      </trans-unit>
+      <trans-unit id="hourly">
+        <source>Hourly</source>
+        <target state="final">Óránként</target>
+      </trans-unit>
+    </body>
+  </file>
+</xliff>

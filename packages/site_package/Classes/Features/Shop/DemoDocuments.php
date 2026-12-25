@@ -25,7 +25,7 @@ final readonly class DemoDocuments
 {
     public const TYPES = ['invoice', 'contract', 'receipt', 'ack', 'credit'];
 
-    public function __construct(private ViewFactoryInterface $views) {}
+    public function __construct(private ViewFactoryInterface $views, private DemoTerms $terms) {}
 
     public static function date(int $timestamp, bool $day14 = false): string
     {
@@ -96,6 +96,8 @@ final readonly class DemoDocuments
             'filename' => $number . '-' . $type . '.pdf',
             'timestamp' => $at,
             'locale' => $locale,
+            // Older demo orders predate the per-language snapshot.
+            'terms' => $type === 'contract' ? explode("\n\n", $demo['terms_' . $locale] ?? $this->terms->text($language)) : [],
             'seller' => $invoice,
             'bank' => (string)$store->get('commerce.bankDetails', ''),
             'iban' => implode(' ', str_split($invoice->iban, 4)),

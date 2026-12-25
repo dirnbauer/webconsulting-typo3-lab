@@ -1,0 +1,266 @@
+/* Agent Nexus on the lab: stage element, animated hub cards, explainer.
+   Loads after the agent_nexus widgets and only on the Agent Nexus site.
+   Source of the loops: Build/Blender/agent-nexus. */
+
+/* Poppy has its own extension and no accent in nexus-tokens.css. */
+.anx-accent--poppy {
+    --accent: #0e7490;
+    --accent: light-dark(#0e7490, #22d3ee);
+}
+
+/* --- the loop ------------------------------------------------------------- */
+
+.nexus-motion {
+    position: relative;
+    overflow: hidden;
+    aspect-ratio: 16 / 9;
+    background: #050a1f;
+}
+.nexus-motion__video {
+    display: block;
+    inline-size: 100%;
+    block-size: 100%;
+    object-fit: cover;
+    /* The theme gives every video a surface, a border and rounded corners. */
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+}
+.nexus-motion__toggle {
+    position: absolute;
+    inset-block-end: 0.5rem;
+    inset-inline-end: 0.5rem;
+    display: grid;
+    place-items: center;
+    inline-size: 2rem;
+    block-size: 2rem;
+    padding: 0;
+    border: 1px solid rgb(255 255 255 / 0.28);
+    border-radius: 999px;
+    background: rgb(5 10 31 / 0.72);
+    color: #fff;
+    cursor: pointer;
+}
+.nexus-motion__toggle[hidden] { display: none; }
+.nexus-motion__toggle:hover { background: rgb(5 10 31 / 0.95); }
+.nexus-motion__toggle:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+
+/* --- the stage ------------------------------------------------------------ */
+
+.nexus-stage__panel {
+    --nexus-accent: #a5b4fc;
+    --nexus-deep: #060b22;
+}
+.nexus-stage__panel[data-nexus-accent="a2ui"] { --nexus-accent: #c4b5fd; }
+.nexus-stage__panel[data-nexus-accent="agui"] { --nexus-accent: #93c5fd; }
+.nexus-stage__panel[data-nexus-accent="a2a"] { --nexus-accent: #6ee7b7; --nexus-deep: #04121c; }
+.nexus-stage__panel[data-nexus-accent="ucp"] { --nexus-accent: #fcd34d; --nexus-deep: #0b0b1a; }
+.nexus-stage__panel[data-nexus-accent="ap2"] { --nexus-accent: #fda4af; --nexus-deep: #0c0719; }
+.nexus-stage__panel[data-nexus-accent="poppy"] { --nexus-accent: #67e8f9; --nexus-deep: #031224; }
+
+/* With a loop the panel stays dark in both schemes, because the film is. */
+.nexus-stage__panel:has(.nexus-stage__media) {
+    display: grid;
+    overflow: hidden;
+    border: 1px solid color-mix(in srgb, var(--nexus-accent) 28%, transparent);
+    border-radius: calc(var(--radius, 0.625rem) + 0.5rem);
+    background:
+        radial-gradient(80% 120% at 100% 0%, color-mix(in srgb, var(--nexus-accent) 14%, transparent), transparent 70%),
+        var(--nexus-deep);
+    box-shadow: 0 24px 60px -32px color-mix(in srgb, var(--nexus-accent) 55%, #000);
+    color: #e6ebfb;
+}
+.nexus-stage__copy { min-inline-size: 0; }
+.nexus-stage__panel:has(.nexus-stage__media) .nexus-stage__copy {
+    align-self: center;
+    padding: clamp(1.25rem, 4vw, 3rem);
+}
+.nexus-stage__media { min-inline-size: 0; order: -1; }
+
+.nexus-stage__kicker {
+    margin: 0 0 0.75rem;
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    color: var(--muted-foreground);
+}
+.nexus-stage__title {
+    margin: 0;
+    font-size: clamp(1.5rem, 1.1rem + 1.6vw, 2.25rem);
+    font-weight: 700;
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+    text-wrap: balance;
+}
+.nexus-stage__text { margin-block-start: 1rem; line-height: 1.65; }
+.nexus-stage__text > :is(p, ul, table) { margin: 0 0 1rem; }
+.nexus-stage__text > :last-child { margin-block-end: 0; }
+.nexus-stage__panel:has(.nexus-stage__media) :is(.nexus-stage__title, strong) { color: #fff; }
+.nexus-stage__panel:has(.nexus-stage__media) :is(.nexus-stage__text, .nexus-stage__text p, .nexus-stage__text li) { color: #cbd5ee; }
+.nexus-stage__panel:has(.nexus-stage__media) .nexus-stage__kicker { color: var(--nexus-accent); }
+.nexus-stage__panel:has(.nexus-stage__media) .nexus-stage__text a {
+    color: #fff;
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+}
+
+/* Takeaways next to a protocol loop. */
+.nexus-stage__panel:has(.nexus-stage__media) .nexus-stage__text ul {
+    display: grid;
+    gap: 0.75rem;
+    padding: 0;
+    list-style: none;
+}
+.nexus-stage__panel:has(.nexus-stage__media) .nexus-stage__text li {
+    margin: 0;
+    padding-inline-start: 0.9rem;
+    border-inline-start: 2px solid var(--nexus-accent);
+    font-size: 0.92em;
+}
+.nexus-stage__panel:has(.nexus-stage__media) .nexus-stage__text li strong { display: block; }
+
+/* Jump links next to the hub loop. */
+.nexus-stage--hub .nexus-stage__panel:has(.nexus-stage__media) .nexus-stage__text ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+}
+.nexus-stage--hub .nexus-stage__panel:has(.nexus-stage__media) .nexus-stage__text li { padding: 0; border: 0; }
+.nexus-stage--hub .nexus-stage__panel:has(.nexus-stage__media) .nexus-stage__text li a {
+    display: inline-block;
+    padding: 0.35rem 0.8rem;
+    border: 1px solid rgb(165 180 252 / 0.45);
+    border-radius: 999px;
+    background: rgb(99 102 241 / 0.16);
+    font-weight: 600;
+    text-decoration: none;
+}
+.nexus-stage--hub .nexus-stage__text li a:hover { background: rgb(99 102 241 / 0.4); }
+
+.nexus-stage__actions { display: flex; flex-wrap: wrap; gap: 0.75rem; margin: 1.5rem 0 0; }
+.nexus-stage__button {
+    display: inline-flex;
+    align-items: center;
+    min-block-size: 2.75rem;
+    padding: 0.5rem 1.1rem;
+    border: 1px solid var(--primary);
+    border-radius: var(--radius, 0.625rem);
+    background: var(--primary);
+    color: var(--primary-foreground);
+    font-weight: 600;
+    text-decoration: none;
+}
+.nexus-stage__button--quiet { border-color: var(--border); background: transparent; color: var(--foreground); }
+.nexus-stage__panel:has(.nexus-stage__media) .nexus-stage__button {
+    border-color: var(--nexus-accent);
+    background: var(--nexus-accent);
+    color: #0b1020;
+}
+.nexus-stage__panel:has(.nexus-stage__media) .nexus-stage__button--quiet { background: transparent; color: #fff; }
+.nexus-stage__button:hover { text-decoration: underline; text-underline-offset: 0.2em; }
+.nexus-stage__panel:has(.nexus-stage__media) a:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+
+@media (width >= 64rem) {
+    .nexus-stage__panel:has(.nexus-stage__media) {
+        grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+        align-items: center;
+    }
+    .nexus-stage__media { order: 0; align-self: stretch; }
+    .nexus-stage__media .nexus-motion { block-size: 100%; aspect-ratio: auto; background: none; }
+    /* The film has its own dark set: fade it into the panel instead of framing it. */
+    .nexus-stage__media .nexus-motion__video {
+        position: absolute;
+        inset-block-start: 50%;
+        inset-inline: 0;
+        block-size: auto;
+        aspect-ratio: 16 / 9;
+        translate: 0 -50%;
+        mask-image: linear-gradient(90deg, transparent, #000 12%), linear-gradient(transparent, #000 12% 88%, transparent);
+        mask-composite: intersect;
+    }
+    .nexus-stage--hub .nexus-stage__panel { min-block-size: 30rem; }
+}
+
+/* --- plain stage: text and the comparison table --------------------------- */
+
+.nexus-stage--plain .nexus-stage__panel { border: 0; border-radius: 0; background: none; box-shadow: none; }
+.nexus-stage--plain .nexus-stage__text a { color: var(--foreground); text-decoration: underline; text-underline-offset: 0.2em; }
+.nexus-stage--plain .nexus-stage__text > p { max-inline-size: 68ch; color: var(--muted-foreground); }
+.nexus-stage--plain table {
+    inline-size: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    border: 1px solid var(--border);
+    border-radius: calc(var(--radius, 0.625rem) + 0.25rem);
+    background: var(--card);
+    overflow: hidden;
+}
+.nexus-stage--plain :is(th, td) {
+    padding: 0.9rem 1.1rem;
+    border: 0;
+    border-block-end: 1px solid var(--border);
+    text-align: start;
+    vertical-align: baseline;
+}
+.nexus-stage--plain tr:last-child td { border-block-end: 0; }
+.nexus-stage--plain thead th { background: var(--muted); font-size: 0.8rem; color: var(--foreground); }
+.nexus-stage--plain tbody td:first-child { font-weight: 600; color: var(--foreground); }
+.nexus-stage--plain tbody td:last-child { color: var(--muted-foreground); }
+.nexus-stage--plain tbody tr:hover { background: var(--muted); }
+.nexus-stage--plain td a { font-weight: 700; }
+@media (width < 48rem) {
+    .nexus-stage--plain :is(table, tbody, tr, td) { display: block; }
+    .nexus-stage--plain thead { position: absolute; inline-size: 1px; block-size: 1px; overflow: hidden; clip-path: inset(50%); }
+    .nexus-stage--plain tr { padding: 0.9rem 1rem; border-block-end: 1px solid var(--border); }
+    .nexus-stage--plain tr:last-child { border-block-end: 0; }
+    .nexus-stage--plain td { padding: 0.15rem 0; border: 0; }
+}
+
+/* --- hub cards ------------------------------------------------------------ */
+
+.anx-hub .anx-hub__grid { gap: 1.5rem; }
+.anx-hub .anx-hub__card {
+    display: flex;
+    flex-direction: column;
+    gap: 0.7rem;
+    padding: 0 1.25rem 1.25rem;
+    overflow: hidden;
+    border-block-start: 1px solid var(--anx-border);
+    border-radius: calc(var(--anx-radius) + 0.5rem);
+    transition: box-shadow 0.25s ease, transform 0.25s ease, border-color 0.25s ease;
+}
+.anx-hub .anx-hub__card:is(:hover, :focus-within) {
+    border-color: color-mix(in srgb, var(--accent) 55%, var(--anx-border));
+    box-shadow: 0 18px 40px -22px color-mix(in srgb, var(--accent) 70%, #000);
+}
+.anx-hub .anx-hub__card:hover { transform: translateY(-4px); }
+.anx-hub .anx-hub__media {
+    margin: 0 -1.25rem 0.5rem;
+    border-block-end: 2px solid var(--accent);
+}
+.anx-hub .anx-hub__name { font-size: 1.2rem; }
+.anx-hub .anx-hub__tagline { line-height: 1.6; }
+.anx-hub .anx-hub__fact-label { text-transform: none; letter-spacing: 0; font-size: var(--anx-text-sm); }
+.anx-hub .anx-hub__card[data-accent="ap2"] .anx-hub__fact-value { font-size: var(--anx-text-base); }
+.anx-hub .anx-hub__foot { align-self: stretch; margin-block-start: auto; }
+
+/* --- explainer ------------------------------------------------------------ */
+
+.anx.anx-info { border-radius: calc(var(--anx-radius) + 0.5rem); }
+.anx-info .anx-info__intro { display: grid; gap: 1.25rem; align-items: center; }
+.anx-info .anx-info__still {
+    display: block;
+    inline-size: 100%;
+    block-size: auto;
+    border-radius: var(--anx-radius);
+}
+.anx-info .anx-info__fact { border-inline-start: 3px solid var(--accent); }
+.anx-info .anx-info__fact dt { text-transform: none; letter-spacing: 0; }
+@media (width >= 48rem) {
+    .anx-info .anx-info__intro { grid-template-columns: minmax(0, 1fr) 16rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .anx-hub .anx-hub__card { transition: none; }
+    .anx-hub .anx-hub__card:hover { transform: none; }
+}

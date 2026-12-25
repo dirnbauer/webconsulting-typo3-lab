@@ -6,9 +6,9 @@ between English, German, Hungarian and Chinese.
 
 ## Try the menu at the top
 
-1. On [Themes](https://typo3-lab.webconsulting.at/themes/), open **Theme editor** in the footer.
+1. On [Themes](https://typo3-lab.webconsulting.at/desiderio/themes/), open **Theme editor** in the footer.
    Choose **Ember** under **Base theme**, then **Light** under **Colour scheme**.
-2. Hover over **Desiderio** in the header. On touch devices close the editor and tap the navigation
+2. Hover over **Design system** in the header. On touch devices close the editor and tap the navigation
    button. The active **Themes** link is orange on a dark surface.
 3. Switch **Menu** to **Default / Solid** and reopen the same dropdown. Keep **Menu accent** on **Bold**.
 

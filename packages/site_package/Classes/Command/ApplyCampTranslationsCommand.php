@@ -85,6 +85,35 @@ final class ApplyCampTranslationsCommand extends Command
             ? array_map(static fn (string $v): int => (int)trim($v), explode(',', $only))
             : null;
 
+        $selectedElements = [];
+        foreach ($this->items($payload['elements'] ?? null) as $index => $item) {
+            if (!is_array($item)) {
+                $io->error(sprintf('Element entry #%d is not an object.', $index));
+                return Command::FAILURE;
+            }
+            $element = $this->fields($item);
+            $source = $this->number($element['source'] ?? null);
+            if ($source <= 0) {
+                $io->error(sprintf('Element entry #%d has an invalid source uid.', $index));
+                return Command::FAILURE;
+            }
+            if ($onlyUids !== null && !in_array($source, $onlyUids, true)) {
+                continue;
+            }
+            if (isset($element['lang']) && !is_array($element['lang'])) {
+                $io->error(sprintf('Element %d has an invalid "lang" map.', $source));
+                return Command::FAILURE;
+            }
+            $selectedElements[] = ['source' => $source, 'element' => $element];
+        }
+        $pages = $onlyUids === null ? $this->fields($payload['pages'] ?? null) : [];
+        foreach ($pages as $uid => $fields) {
+            if (!is_numeric($uid) || (int)$uid <= 0 || !is_array($fields)) {
+                $io->error(sprintf('Invalid page translation entry for "%s".', $uid));
+                return Command::FAILURE;
+            }
+        }
+
         Bootstrap::initializeBackendAuthentication();
         $backendUser = $GLOBALS['BE_USER'] ?? null;
         if (!$backendUser instanceof CommandLineUserAuthentication) {
@@ -95,16 +124,10 @@ final class ApplyCampTranslationsCommand extends Command
         // In this process only: setWorkspace() would also store it on the shared command-line user, which every other command-line process starts in.
         $backendUser->setTemporaryWorkspace(0);
 
-        foreach ($this->items($payload['elements'] ?? null) as $item) {
-            $element = $this->fields($item);
-            $source = $this->number($element['source'] ?? null);
-            if ($source <= 0 || ($onlyUids !== null && !in_array($source, $onlyUids, true))) {
-                continue;
-            }
-            $this->handleElement($element, $source, $io);
+        foreach ($selectedElements as $entry) {
+            $this->handleElement($entry['element'], $entry['source'], $io);
         }
 
-        $pages = $this->fields($payload['pages'] ?? null);
         if ($pages !== []) {
             $data = [];
             foreach ($pages as $uid => $fields) {
@@ -127,20 +150,26 @@ final class ApplyCampTranslationsCommand extends Command
         $childTable = $childTable === '' ? null : $childTable;
         $germanChildren = $childTable !== null ? $this->childUids($childTable, $source) : [];
 
-        $this->purgeTranslations($source, $childTable, $germanChildren);
-
         $langPayloads = $this->fields($element['lang'] ?? null);
+        $targetLanguages = [];
         foreach (self::LANGUAGES as $lang) {
-            $spec = $this->fields($langPayloads[(string)$lang] ?? null);
-            if ($spec === []) {
-                continue;
+            if ($this->fields($langPayloads[(string)$lang] ?? null) !== []) {
+                $targetLanguages[] = $lang;
             }
+        }
+        if ($targetLanguages === []) {
+            return;
+        }
+
+        $this->purgeTranslations($source, $childTable, $germanChildren, $targetLanguages);
+
+        foreach ($targetLanguages as $lang) {
+            $spec = $this->fields($langPayloads[(string)$lang] ?? null);
 
             $this->localize('tt_content', $source, $lang);
             $translation = $this->translationUid('tt_content', 'l18n_parent', $source, $lang);
             if ($translation === null) {
-                $io->error(sprintf('Localizing tt_content %d into language %d produced nothing.', $source, $lang));
-                continue;
+                throw new \RuntimeException(sprintf('Localizing tt_content %d into language %d produced nothing.', $source, $lang), 1758400003);
             }
 
             $fields = $this->fields($spec['fields'] ?? null);
@@ -148,22 +177,7 @@ final class ApplyCampTranslationsCommand extends Command
             /** @var array<string, array<int, array<string, mixed>>> $data */
             $data = ['tt_content' => [$translation => $fields]];
 
-            // FAL references on the element itself.
-            foreach ($this->fields($spec['files'] ?? null) as $field => $refSpecs) {
-                $germanRefs = $this->fileReferenceUids('tt_content', $source, $field);
-                foreach ($this->items($refSpecs) as $i => $refFields) {
-                    $germanRef = $germanRefs[$i] ?? null;
-                    if ($germanRef === null) {
-                        continue;
-                    }
-                    $localRef = $this->translationUid('sys_file_reference', 'l10n_parent', $germanRef, $lang);
-                    if ($localRef !== null) {
-                        $data['sys_file_reference'][$localRef] = $this->fields($refFields);
-                    } else {
-                        $io->warning(sprintf('No localized sys_file_reference for %d (%s, lang %d).', $germanRef, $field, $lang));
-                    }
-                }
-            }
+            $this->mapFileReferences('tt_content', $source, $this->fields($spec['files'] ?? null), $lang, $data, $io);
 
             // Collection children, matched positionally against the German ones.
             $childSpecs = $this->items($spec['children'] ?? null);
@@ -183,21 +197,7 @@ final class ApplyCampTranslationsCommand extends Command
                     $childFields['hidden'] = 0;
                     $data[$childTable][$localChild] = $childFields;
 
-                    foreach ($this->fields($childSpec['files'] ?? null) as $field => $refSpecs) {
-                        $germanRefs = $this->fileReferenceUids($childTable, $germanChild, $field);
-                        foreach ($this->items($refSpecs) as $j => $refFields) {
-                            $germanRef = $germanRefs[$j] ?? null;
-                            if ($germanRef === null) {
-                                continue;
-                            }
-                            $localRef = $this->translationUid('sys_file_reference', 'l10n_parent', $germanRef, $lang);
-                            if ($localRef !== null) {
-                                $data['sys_file_reference'][$localRef] = $this->fields($refFields);
-                            } else {
-                                $io->warning(sprintf('No localized sys_file_reference for child ref %d (lang %d).', $germanRef, $lang));
-                            }
-                        }
-                    }
+                    $this->mapFileReferences($childTable, $germanChild, $this->fields($childSpec['files'] ?? null), $lang, $data, $io);
                 }
             }
 
@@ -214,13 +214,37 @@ final class ApplyCampTranslationsCommand extends Command
     }
 
     /**
-     * Hard-delete the translations this command owns so `localize` starts clean.
+     * @param array<string, mixed> $filesByField
+     * @param array<string, array<int, array<string, mixed>>> $data
+     */
+    private function mapFileReferences(string $table, int $sourceUid, array $filesByField, int $lang, array &$data, SymfonyStyle $io): void
+    {
+        foreach ($filesByField as $field => $refSpecs) {
+            $germanRefs = $this->fileReferenceUids($table, $sourceUid, $field);
+            foreach ($this->items($refSpecs) as $index => $refFields) {
+                $germanRef = $germanRefs[$index] ?? null;
+                if ($germanRef === null) {
+                    continue;
+                }
+                $localRef = $this->translationUid('sys_file_reference', 'l10n_parent', $germanRef, $lang);
+                if ($localRef !== null) {
+                    $data['sys_file_reference'][$localRef] = $this->fields($refFields);
+                } else {
+                    $io->warning(sprintf('No localized sys_file_reference for %s:%d ref %d (%s, lang %d).', $table, $sourceUid, $germanRef, $field, $lang));
+                }
+            }
+        }
+    }
+
+    /**
+     * Hard-delete only the live translations for the languages being rebuilt so `localize` starts clean.
      *
      * @param int[] $germanChildren
+     * @param int[] $languages
      */
-    private function purgeTranslations(int $source, ?string $childTable, array $germanChildren): void
+    private function purgeTranslations(int $source, ?string $childTable, array $germanChildren, array $languages): void
     {
-        $oldTranslations = $this->translationUids('tt_content', 'l18n_parent', $source);
+        $oldTranslations = $this->translationUids('tt_content', 'l18n_parent', $source, $languages);
         $oldChildren = [];
         foreach ($oldTranslations as $old) {
             if ($childTable !== null) {
@@ -228,7 +252,7 @@ final class ApplyCampTranslationsCommand extends Command
             }
         }
         foreach ($germanChildren as $germanChild) {
-            $oldChildren = array_merge($oldChildren, $this->translationUids($childTable ?? '', 'l10n_parent', $germanChild));
+            $oldChildren = array_merge($oldChildren, $this->translationUids($childTable ?? '', 'l10n_parent', $germanChild, $languages));
         }
         $oldChildren = array_values(array_unique($oldChildren));
 
@@ -248,7 +272,7 @@ final class ApplyCampTranslationsCommand extends Command
         }
         $in = implode(',', array_map($this->number(...), $uids));
         $this->connectionPool->getConnectionForTable($table)
-            ->executeStatement("DELETE FROM `$table` WHERE uid IN ($in)");
+            ->executeStatement("DELETE FROM `$table` WHERE uid IN ($in) AND t3ver_wsid = 0");
     }
 
     /** @param int[] $uids */
@@ -259,7 +283,7 @@ final class ApplyCampTranslationsCommand extends Command
         }
         $in = implode(',', array_map($this->number(...), $uids));
         $this->connectionPool->getConnectionForTable('sys_file_reference')->executeStatement(
-            "DELETE FROM `sys_file_reference` WHERE tablenames = :t AND uid_foreign IN ($in)",
+            "DELETE FROM `sys_file_reference` WHERE tablenames = :t AND uid_foreign IN ($in) AND t3ver_wsid = 0",
             ['t' => $table]
         );
     }
@@ -300,10 +324,13 @@ final class ApplyCampTranslationsCommand extends Command
             )->orderBy('sorting_foreign')->executeQuery()->fetchFirstColumn());
     }
 
-    /** @return int[] */
-    private function translationUids(string $table, string $parentField, int $sourceUid): array
+    /**
+     * @param int[] $languages
+     * @return int[]
+     */
+    private function translationUids(string $table, string $parentField, int $sourceUid, array $languages): array
     {
-        if ($table === '') {
+        if ($table === '' || $languages === []) {
             return [];
         }
         $qb = $this->connectionPool->getQueryBuilderForTable($table);
@@ -313,7 +340,7 @@ final class ApplyCampTranslationsCommand extends Command
         return array_map($this->number(...), $qb->select('uid')->from($table)
             ->where(
                 $qb->expr()->eq($parentField, $sourceUid),
-                $qb->expr()->in('sys_language_uid', self::LANGUAGES),
+                $qb->expr()->in('sys_language_uid', $languages),
                 $qb->expr()->eq('t3ver_wsid', 0),
             )->executeQuery()->fetchFirstColumn());
     }

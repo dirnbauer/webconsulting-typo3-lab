@@ -41,7 +41,7 @@ final class SeedPoppyCommand extends Command
         $payload = json_decode($json, true, 512, JSON_THROW_ON_ERROR);
         // The local seed and production tree have different page IDs.
         $parents = [];
-        foreach ([1068 => '/features', 1149 => '/technical-features', 2232 => '/resources', 2229 => '/ai'] as $oldPid => $slug) {
+        foreach ([1068 => '/extensions', 1149 => '/desiderio/technology', 2232 => '/resources', 2229 => '/ai'] as $oldPid => $slug) {
             $parents[$oldPid] = $this->pageWithinRoot($slug, (int)$payload['root']);
         }
         $nexusRoot = $this->siteFinder->getSiteByIdentifier('agent-nexus')->getRootPageId();

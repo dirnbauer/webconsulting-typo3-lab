@@ -11,7 +11,7 @@ final readonly class Catalog
     public const ENTRY = 'tx_sitepackage_research';
     public const TOPIC = self::ENTRY . 'topic';
     public const INSTITUTION = self::ENTRY . 'institution';
-    public const GUIDE_SLUG = '/features/forschungsdatenbank';
+    public const GUIDE_SLUG = '/extensions/forschungsdatenbank';
     public const SLUG = self::GUIDE_SLUG . '/forschungsatlas';
     public const PREVIOUS_SLUG = '/resources/forschungsatlas';
     public const TYPES = ['project' => 'briefcase', 'paper' => 'book-open'];

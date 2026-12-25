@@ -1,12 +1,12 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="dark" data-preset="classic">
+<html lang="hu" data-theme="dark" data-preset="classic">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="color-scheme" content="dark light">
   <meta name="generator" content="archify 3.3.5">
   <meta name="archify-reader-contract" content="declared-wide-v1">
-  <title>Így jegyzi meg a kurzus, hol tart Diagram</title>
+  <title>Így jegyzi meg a kurzus, hol tart – diagram</title>
   <script>
     // Resolve the theme before first paint so light-preference users don't
     // see a dark flash. The toolbar script below re-applies with UI state.
@@ -6067,103 +6067,134 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       --edge-label: var(--text-muted); --reader-accent: var(--backend-stroke);
     }
     html[data-preset="classic"][data-theme="dark"] { color-scheme: dark; }
+/* Allow longer translated labels in Archify menus and narrow toolbars. */
+@media screen {
+    .export-item-copy { flex-wrap: wrap; row-gap: 0.125rem; }
+    .diagram-guide-action :is(strong, small) {
+        white-space: normal;
+        overflow-wrap: anywhere;
+        -webkit-line-clamp: unset;
+    }
+}
+@media screen and (max-width: 480px) {
+    .toolbar #btn-preset { min-width: 2.75rem; padding-inline: 0.5rem; }
+    .toolbar #preset-label { display: none; }
+    .toolbar #btn-motion, .toolbar #btn-export { padding-inline: 0.5rem; min-width: 0; }
+    .diagram-nav { max-width: calc(100% - 1rem); }
+    .diagram-nav button { min-width: 2.375rem; }
+    .diagram-nav :is(#btn-route-probe, #btn-overview-map, #btn-semantic-lens) {
+        min-width: 2.375rem;
+        font-size: 0;
+        gap: 0;
+        justify-content: center;
+        padding-inline: 0;
+    }
+}
+@media screen and (max-width: 380px) {
+    .toolbar #motion-label, #btn-export .toolbar-chevron { display: none; }
+    .toolbar #btn-motion { min-width: 2.25rem; justify-content: center; }
+    .diagram-nav button, .diagram-nav :is(#btn-route-probe, #btn-overview-map, #btn-semantic-lens) {
+        min-width: 2rem;
+    }
+    .diagram-nav [data-view="reset"] { min-width: 3rem; }
+}
   </style></head>
 <body>
   <!-- Toolbar: theme, live visual style, trace motion, presentation stage, and export.
        Motion appears only for trace-enabled artifacts and has no shortcut;
        Keyboard: T toggles theme, S cycles style, F toggles the stage, E opens export. -->
-  <div class="toolbar" role="toolbar" aria-label="Diagram actions">
+  <div class="toolbar" role="toolbar" aria-label="Diagramműveletek">
     <div class="toolbar-group">
     <button id="btn-theme" type="button"
-            title="Toggle theme (T)"
-            aria-label="Toggle color theme"
+            title="Témaváltás (T)"
+            aria-label="Színtéma váltása"
             aria-pressed="false">
       <span id="theme-icon" class="toolbar-icon" aria-hidden="true"></span>
-      <span id="theme-label">Dark</span>
+      <span id="theme-label">Sötét</span>
     </button>
     <div class="preset-wrap">
       <button id="btn-preset" type="button"
-              title="Choose visual style (S cycles)"
-              aria-label="Choose visual style"
+              title="Stílusválasztás (váltás az S billentyűvel)"
+              aria-label="Stílus kiválasztása"
               aria-haspopup="menu"
               aria-expanded="false"
               aria-controls="preset-menu"
               aria-keyshortcuts="S">
         <span class="preset-control-mark" aria-hidden="true"></span>
-        <span id="preset-label">Style</span>
+        <span id="preset-label">Stílus</span>
         <span class="toolbar-icon toolbar-chevron" aria-hidden="true"></span>
       </button>
-      <div class="preset-menu" id="preset-menu" role="menu" aria-label="Visual style">
-        <div class="preset-menu-heading" role="presentation"><span>Visual identity</span><span class="preset-menu-shortcut"><kbd>S</kbd>to cycle</span></div>
+      <div class="preset-menu" id="preset-menu" role="menu" aria-label="Megjelenési stílus">
+        <div class="preset-menu-heading" role="presentation"><span>Arculat</span><span class="preset-menu-shortcut"><kbd>S</kbd>a váltáshoz</span></div>
         <button class="preset-option" data-preset-value="classic" type="button" role="menuitemradio" aria-checked="false" tabindex="-1">
           <span class="preset-option-swatch classic" aria-hidden="true"></span>
-          <span class="preset-option-copy"><strong>Classic</strong><small>Stable technical default</small></span>
+          <span class="preset-option-copy"><strong>Klasszikus</strong><small>Bevált műszaki alapstílus</small></span>
           <span class="preset-option-check" aria-hidden="true"></span>
         </button>
         <button class="preset-option" data-preset-value="signal-flow" type="button" role="menuitemradio" aria-checked="false" tabindex="-1">
           <span class="preset-option-swatch signal-flow" aria-hidden="true"></span>
-          <span class="preset-option-copy"><strong>Signal Flow</strong><small>Motion-forward presentation</small></span>
+          <span class="preset-option-copy"><strong>Jeláramlás</strong><small>Mozgalmas bemutató</small></span>
           <span class="preset-option-check" aria-hidden="true"></span>
         </button>
         <button class="preset-option" data-preset-value="blueprint" type="button" role="menuitemradio" aria-checked="false" tabindex="-1">
           <span class="preset-option-swatch blueprint" aria-hidden="true"></span>
-          <span class="preset-option-copy"><strong>Blueprint</strong><small>Engineering review</small></span>
+          <span class="preset-option-copy"><strong>Tervrajz</strong><small>Műszaki áttekintés</small></span>
           <span class="preset-option-check" aria-hidden="true"></span>
         </button>
         <button class="preset-option" data-preset-value="editorial" type="button" role="menuitemradio" aria-checked="false" tabindex="-1">
           <span class="preset-option-swatch editorial" aria-hidden="true"></span>
-          <span class="preset-option-copy"><strong>Editorial</strong><small>Publication and launch notes</small></span>
+          <span class="preset-option-copy"><strong>Kiadvány</strong><small>Kiadványok és kiadási megjegyzések</small></span>
           <span class="preset-option-check" aria-hidden="true"></span>
         </button>
       </div>
     </div>
     <button id="btn-motion" type="button" hidden
-            title="Pause motion"
-            aria-label="Pause motion"
+            title="Animáció szüneteltetése"
+            aria-label="Animáció szüneteltetése"
             aria-pressed="true">
       <span class="motion-control-dot" aria-hidden="true"></span>
-      <span id="motion-label">Live</span>
+      <span id="motion-label">Élő</span>
     </button>
     <button id="btn-present" type="button"
-            title="Presentation stage (F)"
-            aria-label="Enter presentation stage"
+            title="Bemutató (F)"
+            aria-label="Bemutató indítása"
             aria-pressed="false">
       <span id="present-icon" class="toolbar-icon" aria-hidden="true"></span>
-      <span id="present-label">Present</span>
+      <span id="present-label">Bemutató</span>
     </button>
     </div>
     <div class="export-wrap">
       <button id="btn-export" type="button"
-              title="Export diagram (E)"
-              aria-label="Export diagram"
+              title="Diagram exportálása (E)"
+              aria-label="Diagram exportálása"
               aria-haspopup="menu"
               aria-expanded="false"
               aria-controls="export-menu">
-        Export <span class="toolbar-icon toolbar-chevron" aria-hidden="true"></span>
+        Exportálás <span class="toolbar-icon toolbar-chevron" aria-hidden="true"></span>
       </button>
-      <div class="export-menu" id="export-menu" role="menu" aria-label="Export">
+      <div class="export-menu" id="export-menu" role="menu" aria-label="Exportálás">
         <div class="export-menu-header" role="presentation">
-          <div><strong>Export diagram</strong><span>Portable, clean outputs</span></div>
+          <div><strong>Diagram exportálása</strong><span>Önállóan használható fájlok</span></div>
           <kbd>E</kbd>
         </div>
-        <div class="export-menu-section" role="group" aria-label="Share">
-          <span class="export-menu-heading" aria-hidden="true">Share</span>
-          <button data-action="route-share-card" type="button" role="menuitem" tabindex="-1" hidden disabled><span class="export-item-copy"><strong>Route Share Card</strong><small class="hint">1200&times;630 PNG</small></span></button>
-          <button data-action="reach-share-card" type="button" role="menuitem" tabindex="-1" hidden disabled><span class="export-item-copy"><strong>Reach Share Card</strong><small class="hint">1200&times;630 PNG</small></span></button>
-          <button data-action="copy" type="button" role="menuitem" tabindex="-1"><span class="export-item-copy"><strong>Copy diagram</strong><small class="hint">PNG to clipboard</small></span></button>
+        <div class="export-menu-section" role="group" aria-label="Megosztás">
+          <span class="export-menu-heading" aria-hidden="true">Megosztás</span>
+          <button data-action="route-share-card" type="button" role="menuitem" tabindex="-1" hidden disabled><span class="export-item-copy"><strong>Útvonalkártya</strong><small class="hint">1200&times;630 PNG</small></span></button>
+          <button data-action="reach-share-card" type="button" role="menuitem" tabindex="-1" hidden disabled><span class="export-item-copy"><strong>Elérhetőségi kártya</strong><small class="hint">1200&times;630 PNG</small></span></button>
+          <button data-action="copy" type="button" role="menuitem" tabindex="-1"><span class="export-item-copy"><strong>Diagram másolása</strong><small class="hint">PNG a vágólapra</small></span></button>
         </div>
-        <div class="export-menu-section" role="group" aria-label="Raster images">
-          <span class="export-menu-heading" aria-hidden="true">Image</span>
-          <button data-format="png" type="button" role="menuitem" tabindex="-1"><span class="export-item-copy"><strong>PNG</strong><small class="hint">Lossless image</small></span></button>
-          <button data-format="jpeg" type="button" role="menuitem" tabindex="-1"><span class="export-item-copy"><strong>JPEG</strong><small class="hint">Compact image</small></span></button>
-          <button data-format="webp" type="button" role="menuitem" tabindex="-1"><span class="export-item-copy"><strong>WebP</strong><small class="hint">Modern image</small></span></button>
+        <div class="export-menu-section" role="group" aria-label="Raszteres képek">
+          <span class="export-menu-heading" aria-hidden="true">Kép</span>
+          <button data-format="png" type="button" role="menuitem" tabindex="-1"><span class="export-item-copy"><strong>PNG</strong><small class="hint">Veszteségmentes kép</small></span></button>
+          <button data-format="jpeg" type="button" role="menuitem" tabindex="-1"><span class="export-item-copy"><strong>JPEG</strong><small class="hint">Kis méretű kép</small></span></button>
+          <button data-format="webp" type="button" role="menuitem" tabindex="-1"><span class="export-item-copy"><strong>WebP</strong><small class="hint">Korszerű képformátum</small></span></button>
         </div>
-        <div class="export-menu-section" role="group" aria-label="Vector and motion">
-          <span class="export-menu-heading" aria-hidden="true">Vector &amp; motion</span>
-          <button data-format="svg" type="button" role="menuitem" tabindex="-1"><span class="export-item-copy"><strong>SVG · Auto</strong><small class="hint">Matches host theme</small></span></button>
-          <button data-format="svg-light" type="button" role="menuitem" tabindex="-1"><span class="export-item-copy"><strong>SVG · Light</strong><small class="hint">Always light</small></span></button>
-          <button data-format="svg-dark" type="button" role="menuitem" tabindex="-1"><span class="export-item-copy"><strong>SVG · Dark</strong><small class="hint">Always dark</small></span></button>
-          <button data-format="webm" type="button" role="menuitem" tabindex="-1"><span class="export-item-copy"><strong>WebM</strong><small class="hint">6s motion</small></span></button>
+        <div class="export-menu-section" role="group" aria-label="Vektorgrafika és animáció">
+          <span class="export-menu-heading" aria-hidden="true">Vektor és animáció</span>
+          <button data-format="svg" type="button" role="menuitem" tabindex="-1"><span class="export-item-copy"><strong>SVG · Automatikus</strong><small class="hint">Az oldal témáját követi</small></span></button>
+          <button data-format="svg-light" type="button" role="menuitem" tabindex="-1"><span class="export-item-copy"><strong>SVG · Világos</strong><small class="hint">Mindig világos</small></span></button>
+          <button data-format="svg-dark" type="button" role="menuitem" tabindex="-1"><span class="export-item-copy"><strong>SVG · Sötét</strong><small class="hint">Mindig sötét</small></span></button>
+          <button data-format="webm" type="button" role="menuitem" tabindex="-1"><span class="export-item-copy"><strong>WebM</strong><small class="hint">6 mp-es animáció</small></span></button>
         </div>
       </div>
     </div>
@@ -6173,15 +6204,15 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     <!-- Header -->
     <div class="header">
       <div class="parent-back-bar no-print" id="parent-back-bar" hidden>
-        <button id="btn-parent-back" type="button" aria-label="Return to the parent diagram" title="Return to the parent diagram">
+        <button id="btn-parent-back" type="button" aria-label="Visszatérés a szülődiagramhoz" title="Visszatérés a szülődiagramhoz">
           <span class="parent-back-arrow" aria-hidden="true">&#8592;</span>
-          <span>Back to parent</span>
+          <span>Vissza a szülődiagramhoz</span>
         </button>
       </div>
       <div class="header-row"
-           data-preset-badge-signal-flow="SIGNAL FLOW"
-           data-preset-badge-blueprint="BLUEPRINT / REV 01"
-           data-preset-badge-editorial="EDITORIAL / FIELD NOTE">
+           data-preset-badge-signal-flow="JELÁRAMLÁS"
+           data-preset-badge-blueprint="TERVRAJZ / 01. VÁLTOZAT"
+           data-preset-badge-editorial="KIADVÁNY / TEREPJEGYZET">
         <div class="pulse-dot"></div>
         <h1>Így jegyzi meg a kurzus, hol tart</h1>
       </div>
@@ -6190,13 +6221,13 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 
 
 
-    <script id="archify-i18n-data" type="application/json">{"locale":"en","messages":{"viewer.kind.frontend":"Frontend","viewer.kind.backend":"Backend","viewer.kind.database":"Database","viewer.kind.cloud":"Cloud","viewer.kind.security":"Security","viewer.kind.messagebus":"Message bus","viewer.kind.external":"External","viewer.kind.neutral":"Neutral","viewer.kind.node":"Node","viewer.kind.start":"Start","viewer.kind.active":"Active","viewer.kind.waiting":"Waiting","viewer.kind.decision":"Decision","viewer.kind.success":"Success","viewer.kind.failure":"Failure","viewer.toolbar.actions":"Diagram actions","viewer.diagnosis.button":"Code Analysis","viewer.diagnosis.title":"Architecture Diagnosis","viewer.diagnosis.local":"Built into Archify, runs locally","viewer.diagnosis.starMapTitle":"Radial star map","viewer.diagnosis.starMap":"Explore dependencies across files and functions in a radial star map.","viewer.diagnosis.modelTitle":"Rotatable 3D model","viewer.diagnosis.model":"Rotate a 3D model to see how modules connect.","viewer.diagnosis.countsTitle":"Issues per component","viewer.diagnosis.counts":"See issue counts on each component in this diagram, including the most crowded areas, dependency cycles, and dependencies the diagram doesn’t show.","viewer.diagnosis.findingsTitle":"Source and AI fixes","viewer.diagnosis.findings":"Open the source behind each finding and hand it to an AI as a fix task.","viewer.diagnosis.ask":"Ask your AI assistant:","viewer.diagnosis.prompt":"Use Archify to create an architecture diagram for this project and start Architecture Diagnosis.","viewer.diagnosis.copy":"Copy prompt","viewer.theme.toggle.title":"Toggle theme (T)","viewer.theme.toggle":"Toggle color theme","viewer.theme.dark":"Dark","viewer.theme.light":"Light","viewer.preset.choose.title":"Choose visual style (S cycles)","viewer.preset.choose":"Choose visual style","viewer.preset.style":"Style","viewer.preset.menu":"Visual style","viewer.preset.identity":"Visual identity","viewer.preset.cycles":"to cycle","viewer.preset.classic":"Classic","viewer.preset.classic.short":"Classic","viewer.preset.classic.hint":"Stable technical default","viewer.preset.flow":"Signal Flow","viewer.preset.flow.short":"Flow","viewer.preset.flow.hint":"Motion-forward presentation","viewer.preset.blueprint":"Blueprint","viewer.preset.blueprint.hint":"Engineering review","viewer.preset.editorial":"Editorial","viewer.preset.editorial.hint":"Publication and launch notes","viewer.preset.badge.signalFlow":"SIGNAL FLOW","viewer.preset.badge.blueprint":"BLUEPRINT / REV 01","viewer.preset.badge.editorial":"EDITORIAL / FIELD NOTE","viewer.preset.badge.editorialPlate":"ARCHIFY / PLATE 04","viewer.preset.current":"Visual style: {style}. Choose visual style","viewer.motion.live":"Live","viewer.motion.still":"Still","viewer.motion.pause":"Pause motion","viewer.motion.resume":"Resume motion","viewer.motion.reduced":"Motion paused by reduced-motion preference","viewer.motion.hidden":"Motion paused while this page is hidden","viewer.motion.yielding":"Pause motion; currently yielding to {owner}","viewer.motion.yielding.title":"Live preview enabled · yielding to {owner}","viewer.owner.route":"Route Probe","viewer.owner.lens":"Semantic Lens","viewer.owner.relationship":"Relationship Preview","viewer.owner.intent":"Intent Trace","viewer.owner.focus":"semantic focus","viewer.owner.legend":"legend preview","viewer.owner.reader":"reader interaction","viewer.present.enter":"Enter presentation stage","viewer.present.enter.title":"Presentation stage (F)","viewer.present.exit":"Exit presentation stage","viewer.present.exit.title":"Exit presentation stage (F or Escape)","viewer.present.present":"Present","viewer.present.exit.label":"Exit","viewer.export.button":"Export","viewer.export.button.title":"Export diagram (E)","viewer.export.diagram":"Export diagram","viewer.export.menu":"Export","viewer.export.subtitle":"Portable, clean outputs","viewer.export.share":"Share","viewer.export.shareCard":"Share Card","viewer.export.routeShareCard":"Route Share Card","viewer.export.reachShareCard":"Reach Share Card","viewer.export.copyDiagram":"Copy diagram","viewer.export.clipboardPng":"PNG to clipboard","viewer.export.raster":"Raster images","viewer.export.image":"Image","viewer.export.lossless":"Lossless image","viewer.export.compact":"Compact image","viewer.export.modern":"Modern image","viewer.export.vectorMotion":"Vector and motion","viewer.export.vectorMotion.heading":"Vector \u0026 motion","viewer.export.editable":"Editable vector","viewer.export.svg.auto":"SVG · Auto","viewer.export.svg.auto.hint":"Matches host theme","viewer.export.svg.light":"SVG · Light","viewer.export.svg.light.hint":"Always light","viewer.export.svg.dark":"SVG · Dark","viewer.export.svg.dark.hint":"Always dark","viewer.export.motion6s":"6s motion","viewer.export.unsupported":"Not supported by this browser","viewer.export.clipboardUnsupported":"Clipboard image write not supported by this browser","viewer.export.clipboardUnsupported.short":"Clipboard image write not supported in this browser.","viewer.export.motionUnavailable":"Motion capture unavailable in this browser","viewer.export.webmUnavailable":"WebM unavailable in this browser","viewer.export.failed":"Export failed: {message}","viewer.export.unknownVariant":"Unknown Share Card variant: {variant}","viewer.export.routeRequired":"Trace a route before exporting a Route Share Card","viewer.export.reachRequired":"Trace authored reach before exporting a Reach Share Card","viewer.export.unknown":"unknown","viewer.export.routeFailed":"Route Share Card export failed: {message}","viewer.export.reachFailed":"Reach Share Card export failed: {message}","viewer.export.copyFailed":"Copy failed: {message}","viewer.export.copiedPng":"Copied PNG to clipboard","viewer.export.downloadedRoute":"Downloaded Route Share Card","viewer.export.downloadedReach":"Downloaded Reach Share Card","viewer.export.downloadedWebm":"Downloaded WebM","viewer.export.recording":"Recording 6 seconds of motion…","viewer.export.card.routeSummary.one":"Path: {source} → {target} · {count} step","viewer.export.card.routeSummary.other":"Path: {source} → {target} · {count} steps","viewer.export.card.reachSummary":"Authored {direction} from {origin} · {nodes} · {links} · max {hops}","viewer.export.card.node.one":"{count} node","viewer.export.card.node.other":"{count} nodes","viewer.export.card.link.one":"{count} link","viewer.export.card.link.other":"{count} links","viewer.export.card.hop.one":"{count} hop","viewer.export.card.hop.other":"{count} hops","viewer.export.card.routeBadge":"ARCHIFY · ROUTE · {hops}","viewer.export.card.reachBadge":"ARCHIFY · {direction} REACH","viewer.export.direction.upstream":"Upstream","viewer.export.direction.downstream":"Downstream","viewer.export.error.canvasUnavailable":"Canvas unavailable for {label}","viewer.export.error.contextUnavailable":"2D canvas context unavailable for {label}","viewer.export.error.toBlobUnavailable":"canvas.toBlob unavailable for {label}","viewer.export.error.toBlobNull":"canvas.toBlob returned no data for {label}","viewer.export.error.variantsCombined":"Share Card variants cannot be combined","viewer.export.error.viewerState":"Share Card export could not remove temporary viewer state","viewer.export.error.routeState":"Route Card export could not preserve the resolved route safely","viewer.export.error.reachState":"Reach Card export could not preserve authored reach safely","viewer.export.error.webmRequirements":"WebM motion export requires a trace animation and browser MediaRecorder support","viewer.export.error.mediaRecorder":"MediaRecorder failed","viewer.export.error.emptyWebm":"MediaRecorder produced an empty WebM","viewer.export.error.webmBackground":"SVG background could not be loaded for WebM export","viewer.guide.title":"Explore this system","viewer.focus.selectedNodes":"{count} selected nodes","viewer.guide.eyebrow":"Diagram guide","viewer.guide.close":"Close diagram guide","viewer.guide.inspecting":"Inspecting compiled semantics","viewer.guide.actions":"Diagram exploration actions","viewer.guide.find":"Find any node","viewer.guide.find.hint":"Search labels, responsibilities, kinds, and stable IDs.","viewer.guide.route":"Trace a route","viewer.guide.route.aria":"Trace a directed route","viewer.guide.route.hint":"Ask how two semantic nodes connect in authored direction.","viewer.guide.map":"See the whole system","viewer.guide.map.hint":"Open Semantic Radar with a live viewport and stable nodes.","viewer.guide.lens":"Compare semantic kinds","viewer.guide.lens.hint":"Count roles, reveal their traffic, and compare direct authored links.","viewer.guide.present":"Enter Presentation Stage","viewer.guide.present.hint":"Give the live diagram the viewport without changing export.","viewer.guide.shortcuts":"Additional keyboard shortcuts","viewer.guide.shortcut.export":"Export","viewer.guide.shortcut.theme":"Theme","viewer.guide.shortcut.style":"Style","viewer.guide.shortcut.reset":"Reset","viewer.guide.shortcut.zoomIn":"Zoom in","viewer.guide.shortcut.zoomOut":"Zoom out","viewer.guide.shortcut.close":"Close","viewer.guide.credit":"Find Archify useful? A star on GitHub helps","viewer.guide.star":"Star","viewer.feedback.label":"Feedback and support","viewer.feedback.tagline":"Turn anything you want to understand, plan, or share into an interactive visual.","viewer.feedback.trigger":"Feedback","viewer.feedback.issue":"Open an issue","viewer.feedback.issueHint":"Bug report or suggestion","viewer.feedback.email":"Send email","viewer.feedback.copyEmail":"Copy email address","viewer.feedback.starPrompt":"If Archify helped you","viewer.feedback.star":"Star","viewer.feedback.starLabel":"Star Archify on GitHub","viewer.feedback.starTitle":"Support Archify on GitHub","viewer.feedback.starBody":"Every star helps us keep building and sharing it openly.","viewer.guide.facts":"{nodes} · {relationships}","viewer.guide.fact.node.one":"{count} semantic node","viewer.guide.fact.node.other":"{count} semantic nodes","viewer.guide.fact.relationship.one":"{count} relationship","viewer.guide.fact.relationship.other":"{count} relationships","viewer.guide.open":"Open diagram guide","viewer.finder.title":"Find a node","viewer.finder.close":"Close node finder","viewer.finder.placeholder":"Search labels or IDs","viewer.finder.search":"Search diagram nodes","viewer.finder.results":"Diagram nodes","viewer.finder.empty":"No matching nodes","viewer.finder.result.focus":"Focus {label}","viewer.finder.result.routeStart":"Choose {label} as route start","viewer.finder.result.routeTarget":"Choose {label} as route destination, {links}","viewer.finder.status.empty":"No matching nodes","viewer.finder.status.count.one":"{count} matching node","viewer.finder.status.count.other":"{count} matching nodes","viewer.finder.noun.nodes":"nodes","viewer.finder.link.one":"{count} link","viewer.finder.link.other":"{count} links","viewer.finder.result.focus.one":"Focus {label}, {count} related connection","viewer.finder.result.focus.other":"Focus {label}, {count} related connections","viewer.finder.status.filtered":"{visible} of {available} {noun}","viewer.finder.status.all":"{available} {noun}","viewer.passport.eyebrow":"Semantic passport","viewer.passport.metadata":"Node metadata","viewer.passport.evidence":"Verified source evidence","viewer.passport.verified":"Verified source","viewer.passport.verificationScope":"Verified against local Git at the pinned revision. Remote access has not been checked.","viewer.passport.payload":"Payload","viewer.passport.payload.role.request":"Request","viewer.passport.payload.role.response":"Response","viewer.passport.payload.role.flow":"Flow","viewer.passport.payload.diff":"{added} added · {removed} removed · {modified} changed · {unchanged} unchanged","viewer.passport.payload.unchanged":"{count} unchanged fields","viewer.passport.payload.sample":"Sample payload (read-only)","viewer.passport.payload.after":"Payload after this change (read-only)","viewer.passport.payload.before":"Payload before this change (read-only)","viewer.passport.payload.field.added":"Added {path}: {after}","viewer.passport.payload.field.removed":"Removed {path}: {before}","viewer.passport.payload.field.modified":"Changed {path}: {before} → {after}","viewer.passport.payload.field.unchanged":"{path}: {after}","viewer.passport.reach":"Authored reach","viewer.passport.reach.trace":"Trace authored reachability","viewer.passport.upstream":"Upstream","viewer.passport.downstream":"Downstream","viewer.passport.upstream.trace":"Trace upstream authored reachability","viewer.passport.downstream.trace":"Trace downstream authored reachability","viewer.passport.close":"Close semantic passport","viewer.passport.move":"Move semantic passport. Drag, use arrow keys, or press Home to reset.","viewer.passport.copy":"Copy link","viewer.passport.copy.focus":"Copy link to focused node","viewer.passport.relations":"Relations","viewer.passport.relations.show":"Show connected relationships","viewer.passport.relations.hide":"Hide connected relationships","viewer.passport.relations.list":"Connected relationships","viewer.passport.copyRelation":"Copy relation","viewer.passport.copyNode":"Copy node","viewer.passport.copyPinned":"Copy link to pinned relationship","viewer.passport.copySource":"Copy link to source node","viewer.passport.copy.focused.success":"Focused node link copied","viewer.passport.copy.pinned.success":"Pinned relationship link copied","viewer.passport.copy.focused.failed":"Could not copy focused node link","viewer.passport.copy.pinned.failed":"Could not copy pinned relationship link","viewer.passport.relationship.none":"No connected relationships","viewer.passport.relationship.count.one":"{count} relation","viewer.passport.relationship.count.other":"{count} relations","viewer.passport.relationship.show.one":"Show {count} connected relationship","viewer.passport.relationship.show.other":"Show {count} connected relationships","viewer.passport.relationship.summary":"{out} outgoing · {in} incoming{loops}","viewer.passport.relationship.loops":" · {count} loop","viewer.passport.relationship.explorer":"Direct relationship explorer","viewer.passport.relationship.help":"Use arrow keys to explore relationships. Press Enter or Space to pin details; Escape clears.","viewer.passport.relationship.loopsBack":"loops back","viewer.passport.relationship.connectsTo":"connects to","viewer.passport.relationship.connectsFrom":"connects from","viewer.passport.relationship.pinned":"Pinned relationship · {from} → {to} · {label}","viewer.passport.relationship.inspect":"Inspect relationship {index} of {total}: {from} to {to}, {label}. Press Enter for details.","viewer.passport.relationship.group.out":"Outgoing","viewer.passport.relationship.group.in":"Incoming","viewer.passport.relationship.group.loop":"Self loops","viewer.passport.relationship.row":"{group}: {relationship}, {neighbor}","viewer.passport.relationship.direction.out":"OUT →","viewer.passport.relationship.direction.in":"← IN","viewer.passport.relationship.direction.loop":"LOOP","viewer.passport.sourceCount.one":"{count} verified source reference","viewer.passport.sourceCount.other":"{count} verified source references","viewer.passport.repository.open":"Open verified repository revision {revision}","viewer.passport.source.open":"Open verified source {path} at revision {revision}","viewer.passport.source.openLink":"Open ↗","viewer.passport.reach.upstream.one":"Trace {count} upstream authored node","viewer.passport.reach.upstream.other":"Trace {count} upstream authored nodes","viewer.passport.reach.downstream.one":"Trace {count} downstream authored node","viewer.passport.reach.downstream.other":"Trace {count} downstream authored nodes","viewer.passport.reach.noUpstream":"No upstream authored nodes","viewer.passport.reach.noDownstream":"No downstream authored nodes","viewer.passport.reach.status":"{direction} · {nodes} nodes · {links} links · max {hops} hops","viewer.route.eyebrow":"Path","viewer.route.start":"Click where the path starts","viewer.route.start.find":"Find start","viewer.route.start.find.aria":"Find a route start","viewer.route.copy":"Copy link","viewer.route.copy.aria":"Copy link to traced route","viewer.route.clear":"Clear","viewer.route.clear.aria":"Clear route probe","viewer.route.traced":"Path","viewer.route.pickTwo":"Click two nodes on the diagram","viewer.route.pickOne":"Click a node on the diagram","viewer.route.controls":"Route journey controls","viewer.route.previous":"Previous route position","viewer.route.play":"Play route journey","viewer.route.pause":"Pause route journey","viewer.route.replay":"Replay route journey","viewer.route.next":"Next route position","viewer.route.journey":"Journey","viewer.route.pause.label":"Pause","viewer.route.replay.label":"Replay","viewer.route.overview":"Overview","viewer.route.overview.aria":"Show complete route overview","viewer.route.instructions":"Click a start, then an end. Paths follow the arrows.","viewer.route.destination":"Where does the path from {label} end?","viewer.route.destination.find":"Find target","viewer.route.destination.find.aria":"Find a reachable route destination","viewer.route.differentDestination":"Choose a different destination","viewer.route.distinct":"Pick two different nodes.","viewer.route.unreachable":"Cannot reach {label} from here","viewer.route.unreachable.detail":"{target} cannot be reached from {source} along the arrows. Pick a highlighted node.","viewer.route.start.instructions":"Next, pick the end. Only nodes you can reach will light up.","viewer.route.copy.success":"Traced route link copied","viewer.route.copy.failed":"Could not copy traced route link","viewer.route.position":"Route position {index} of {total}: {label}","viewer.route.step":"Step {index} of {total} · {phase} · {label}","viewer.route.motionRequired":"Automatic journey requires Live motion","viewer.route.trigger.clear":"Clear traced route","viewer.route.overview.status":"{nodes} · {hops} · shortest path","viewer.route.overview.node.one":"{count} node","viewer.route.overview.node.other":"{count} nodes","viewer.route.overview.hop.one":"{count} step","viewer.route.overview.hop.other":"{count} steps","viewer.route.phase.playing":"Playing","viewer.route.phase.complete":"Complete","viewer.route.phase.inspecting":"Inspecting","viewer.route.destination.count.one":"{count} reachable node is highlighted. Click it.","viewer.route.destination.count.other":"{count} reachable nodes are highlighted. Click one.","viewer.route.noOutgoing":"No arrows lead out of this node. Clear it and pick another start.","viewer.route.result.title":"{source} to {target}","viewer.route.finder.source.title":"Choose route start","viewer.route.finder.source.placeholder":"Search route sources","viewer.route.finder.source.empty":"No matching route sources","viewer.route.finder.source.results":"Nodes that can start a route","viewer.route.finder.source.noun":"route sources","viewer.route.finder.source.badge":"start","viewer.route.finder.target.title":"Destination from {label}","viewer.route.finder.target.placeholder":"Search reachable destinations","viewer.route.finder.target.empty":"No matching reachable destinations","viewer.route.finder.target.results":"Reachable route destinations","viewer.route.finder.target.noun":"reachable destinations","viewer.route.hop.one":"{count} hop","viewer.route.hop.other":"{count} hops","viewer.lens.eyebrow":"Semantic lens","viewer.lens.title":"Compare system roles","viewer.lens.close":"Close semantic lens","viewer.lens.instruction":"Choose up to two semantic kinds. One reveals its real traffic; two compare only direct authored relationships.","viewer.lens.kinds":"Semantic kinds","viewer.lens.choose":"Choose a kind to inspect its nodes and touching relationships.","viewer.lens.copy":"Copy link to semantic lens","viewer.lens.clear":"Clear semantic lens","viewer.lens.open":"Open semantic lens","viewer.lens.openActive":"Open active semantic lens","viewer.lens.legend":"Semantic legend","viewer.lens.legend.inspect.one":"Inspect {label}, {count} node","viewer.lens.legend.inspect.other":"Inspect {label}, {count} nodes","viewer.lens.kind.count.one":"{label}, {count} node","viewer.lens.kind.count.other":"{label}, {count} nodes","viewer.lens.compare.one":"{first} → {second}: {forward} · {second} → {first}: {reverse} · {count} direct relationship","viewer.lens.compare.other":"{first} → {second}: {forward} · {second} → {first}: {reverse} · {count} direct relationships","viewer.lens.single":"{nodes} · {relationships} · connected peers remain visible","viewer.lens.node.one":"{count} {label} node","viewer.lens.node.other":"{count} {label} nodes","viewer.lens.relationship.one":"{count} touching relationship","viewer.lens.relationship.other":"{count} touching relationships","viewer.radar.title":"Semantic radar","viewer.radar.building":"Building overview","viewer.radar.openFull":"Open full semantic radar","viewer.radar.open":"Open radar","viewer.radar.close":"Close semantic radar","viewer.radar.surface":"Diagram overview. Click a node to focus it, or use arrow keys to pan.","viewer.radar.click":"Click node","viewer.radar.drag":"Drag to pan","viewer.radar.space":"Semantic radar needs more MAP space.","viewer.radar.nodes":"Semantic diagram radar nodes","viewer.radar.focus":"Focus {label} from Semantic Radar","viewer.radar.status":"{count} nodes · {viewport}","viewer.radar.fullMap":"{count} nodes · full map","viewer.radar.compacted":"Radar compacted to avoid covering the Semantic Passport or MAP controls.","viewer.radar.cancelWaiting":"Cancel semantic radar waiting for more MAP space","viewer.radar.needsSpace":"Semantic radar needs more visible MAP space","viewer.radar.viewport.full":"full map","viewer.radar.viewport.width":"{percent}% width","viewer.radar.viewport.scale":"{percent}% viewport","viewer.nav.controls":"Diagram view controls","viewer.nav.route":"Trace a directed route","viewer.nav.route.title":"Trace route (R)","viewer.nav.route.short":"ROUTE","viewer.nav.radar":"Open semantic radar","viewer.nav.radar.title":"Semantic radar (M)","viewer.nav.radar.short":"MAP","viewer.nav.lens":"Open semantic lens","viewer.nav.lens.title":"Semantic lens (L)","viewer.nav.lens.short":"LENS","viewer.nav.find":"Find a node","viewer.nav.find.title":"Find a node (/)","viewer.outline.title":"Node index","viewer.rail.show":"Notes \u0026 index","viewer.rail.controls":"Side panel","viewer.rail.collapse":"Collapse side panel","viewer.rail.bottom":"Move panel below the diagram","viewer.rail.right":"Move panel beside the diagram","viewer.nav.guide":"Open diagram guide","viewer.nav.guide.title":"Diagram guide (?)","viewer.nav.zoomOut":"Zoom out","viewer.nav.zoomOut.title":"Zoom out (-)","viewer.nav.reset":"Reset diagram view","viewer.nav.reset.title":"Reset view (0)","viewer.nav.read":"READ","viewer.nav.zoomIn":"Zoom in","viewer.nav.zoomIn.title":"Zoom in (+)","viewer.nav.camera":"{hint}. Reset diagram view","viewer.nav.camera.title":"{semantic}{hint} · reset view (0)","viewer.nav.camera.semantic":"Semantic camera active · ","viewer.nav.level.map":"MAP","viewer.nav.level.read":"READ","viewer.nav.level.full":"FULL","viewer.nav.level.auto":"AUTO","viewer.nav.detail.map":"Zoom in to reveal relationship labels and node context","viewer.nav.detail.read":"Zoom in again to reveal tags and annotations","viewer.nav.detail.full":"Full diagram detail","viewer.intent.summary":"{label}. {out} outgoing, {in} incoming{loops}. {total} connections. Press Enter for details.","viewer.intent.loops":", {count} self loop","viewer.common.copied":"Copied","viewer.common.copyFailed":"Copy failed","viewer.common.copyLink":"Copy link","viewer.common.clear":"Clear","viewer.common.close":"Close","viewer.passport.explain":"Explain","viewer.passport.explain.show":"Show the explanation for this node","viewer.passport.explanation":"Explanation","viewer.passport.explanation.back":"{label} explanation. Activate to return to the passport","viewer.passport.explanation.backLink":"Back to passport","viewer.passport.drilldowns":"Child diagrams","viewer.passport.drilldowns.list":"Open a child diagram","viewer.passport.drilldowns.hint":"Ctrl+click or double-click opens the first entry","viewer.passport.drilldowns.open":"Open {label}","viewer.passport.back":"Back to parent","viewer.passport.back.aria":"Return to the parent diagram","viewer.nav.back":"Back","viewer.nav.back.title":"Return to the parent diagram"}}</script>
+    <script id="archify-i18n-data" type="application/json">{"locale":"hu","messages":{"viewer.kind.frontend":"Frontend","viewer.kind.backend":"Backend","viewer.kind.database":"Adatbázis","viewer.kind.cloud":"Felhő","viewer.kind.security":"Biztonság","viewer.kind.messagebus":"Üzenetbusz","viewer.kind.external":"Külső","viewer.kind.neutral":"Semleges","viewer.kind.node":"Csomópont","viewer.kind.start":"Kezdés","viewer.kind.active":"Aktív","viewer.kind.waiting":"Várakozás","viewer.kind.decision":"Döntés","viewer.kind.success":"Siker","viewer.kind.failure":"Hiba","viewer.toolbar.actions":"Diagramműveletek","viewer.diagnosis.button":"Kódelemzés","viewer.diagnosis.title":"Architektúradiagnosztika","viewer.diagnosis.local":"Az Archify beépített funkciója, helyben fut","viewer.diagnosis.starMapTitle":"Sugárirányú csillagtérkép","viewer.diagnosis.starMap":"Fedezze fel a fájlok és függvények közötti függőségeket egy sugárirányú csillagtérképen.","viewer.diagnosis.modelTitle":"Forgatható 3D-s modell","viewer.diagnosis.model":"Forgassa el a 3D-s modellt a modulok kapcsolatainak megtekintéséhez.","viewer.diagnosis.countsTitle":"Problémák komponensenként","viewer.diagnosis.counts":"Nézze meg, hány probléma érinti az egyes komponenseket. Az elemzés a túlzsúfolt részeket, a körkörös függőségeket és a diagramról hiányzó függőségeket is jelzi.","viewer.diagnosis.findingsTitle":"Forráskód és MI-alapú javítások","viewer.diagnosis.findings":"Nyissa meg az adott problémához tartozó forráskódot, és bízza a javítást egy MI-asszisztensre.","viewer.diagnosis.ask":"Kérje meg az MI-asszisztensét","viewer.diagnosis.prompt":"Készíts architektúradiagramot erről a projektről az Archify segítségével, és indítsd el az architektúradiagnosztikát.","viewer.diagnosis.copy":"Utasítás másolása","viewer.theme.toggle.title":"Témaváltás (T)","viewer.theme.toggle":"Színtéma váltása","viewer.theme.dark":"Sötét","viewer.theme.light":"Világos","viewer.preset.choose.title":"Stílusválasztás (váltás az S billentyűvel)","viewer.preset.choose":"Stílus kiválasztása","viewer.preset.style":"Stílus","viewer.preset.menu":"Megjelenési stílus","viewer.preset.identity":"Arculat","viewer.preset.cycles":"a váltáshoz","viewer.preset.classic":"Klasszikus","viewer.preset.classic.short":"Klasszikus","viewer.preset.classic.hint":"Bevált műszaki alapstílus","viewer.preset.flow":"Jeláramlás","viewer.preset.flow.short":"Áramlás","viewer.preset.flow.hint":"Mozgalmas bemutató","viewer.preset.blueprint":"Tervrajz","viewer.preset.blueprint.hint":"Műszaki áttekintés","viewer.preset.editorial":"Kiadvány","viewer.preset.editorial.hint":"Kiadványok és kiadási megjegyzések","viewer.preset.badge.signalFlow":"JELÁRAMLÁS","viewer.preset.badge.blueprint":"TERVRAJZ / 01. VÁLTOZAT","viewer.preset.badge.editorial":"KIADVÁNY / TEREPJEGYZET","viewer.preset.badge.editorialPlate":"ARCHIFY / 04. ÁBRA","viewer.preset.current":"Jelenlegi stílus: {style}. Másik stílus kiválasztása","viewer.motion.live":"Élő","viewer.motion.still":"Állókép","viewer.motion.pause":"Animáció szüneteltetése","viewer.motion.resume":"Animáció folytatása","viewer.motion.reduced":"Az animáció a csökkentett mozgás beállítása miatt szünetel","viewer.motion.hidden":"Az animáció szünetel, amíg az oldal nem látható","viewer.motion.yielding":"Animáció szüneteltetése. Jelenleg ez élvez elsőbbséget: {owner}","viewer.motion.yielding.title":"Élő előnézet bekapcsolva · Elsőbbséget élvez: {owner}","viewer.owner.route":"Útvonalvizsgáló","viewer.owner.lens":"Szemantikai nézet","viewer.owner.relationship":"Kapcsolat előnézete","viewer.owner.intent":"Szándék követése","viewer.owner.focus":"szemantikai kiemelés","viewer.owner.legend":"jelmagyarázat előnézete","viewer.owner.reader":"olvasói művelet","viewer.present.enter":"Bemutató indítása","viewer.present.enter.title":"Bemutató (F)","viewer.present.exit":"Kilépés a bemutatóból","viewer.present.exit.title":"Kilépés a bemutatóból (F vagy Esc)","viewer.present.present":"Bemutató","viewer.present.exit.label":"Kilépés","viewer.export.button":"Exportálás","viewer.export.button.title":"Diagram exportálása (E)","viewer.export.diagram":"Diagram exportálása","viewer.export.menu":"Exportálás","viewer.export.subtitle":"Önállóan használható fájlok","viewer.export.share":"Megosztás","viewer.export.shareCard":"Megosztási kártya","viewer.export.routeShareCard":"Útvonalkártya","viewer.export.reachShareCard":"Elérhetőségi kártya","viewer.export.copyDiagram":"Diagram másolása","viewer.export.clipboardPng":"PNG a vágólapra","viewer.export.raster":"Raszteres képek","viewer.export.image":"Kép","viewer.export.lossless":"Veszteségmentes kép","viewer.export.compact":"Kis méretű kép","viewer.export.modern":"Korszerű képformátum","viewer.export.vectorMotion":"Vektorgrafika és animáció","viewer.export.vectorMotion.heading":"Vektor és animáció","viewer.export.editable":"Szerkeszthető vektorgrafika","viewer.export.svg.auto":"SVG · Automatikus","viewer.export.svg.auto.hint":"Az oldal témáját követi","viewer.export.svg.light":"SVG · Világos","viewer.export.svg.light.hint":"Mindig világos","viewer.export.svg.dark":"SVG · Sötét","viewer.export.svg.dark.hint":"Mindig sötét","viewer.export.motion6s":"6 mp-es animáció","viewer.export.unsupported":"Ez a böngésző nem támogatja","viewer.export.clipboardUnsupported":"Ez a böngésző nem támogatja a képek vágólapra másolását","viewer.export.clipboardUnsupported.short":"Ebben a böngészőben nem lehet képet másolni a vágólapra.","viewer.export.motionUnavailable":"Ebben a böngészőben nem rögzíthető az animáció","viewer.export.webmUnavailable":"Ebben a böngészőben nem érhető el a WebM","viewer.export.failed":"Sikertelen exportálás: {message}","viewer.export.unknownVariant":"A megosztási kártya típusa ismeretlen: {variant}","viewer.export.routeRequired":"Az útvonalkártya exportálása előtt kövessen végig egy útvonalat","viewer.export.reachRequired":"Az elérhetőségi kártya exportálása előtt vizsgálja meg, mely csomópontok érhetők el a megadott kapcsolatokon keresztül","viewer.export.unknown":"ismeretlen","viewer.export.routeFailed":"Az útvonalkártya exportálása sikertelen: {message}","viewer.export.reachFailed":"Az elérhetőségi kártya exportálása sikertelen: {message}","viewer.export.copyFailed":"Sikertelen másolás: {message}","viewer.export.copiedPng":"A PNG a vágólapra került","viewer.export.downloadedRoute":"Az útvonalkártya letöltve","viewer.export.downloadedReach":"Az elérhetőségi kártya letöltve","viewer.export.downloadedWebm":"A WebM-fájl letöltve","viewer.export.recording":"6 másodperces animáció rögzítése…","viewer.export.card.routeSummary.one":"Útvonal: {source} → {target} · {count} lépés","viewer.export.card.routeSummary.other":"Útvonal: {source} → {target} · {count} lépés","viewer.export.card.reachSummary":"Megadott kapcsolatok · {origin} · {direction} · {nodes} · {links} · legfeljebb {hops}","viewer.export.card.node.one":"{count} csomópont","viewer.export.card.node.other":"{count} csomópont","viewer.export.card.link.one":"{count} kapcsolat","viewer.export.card.link.other":"{count} kapcsolat","viewer.export.card.hop.one":"{count} ugrás","viewer.export.card.hop.other":"{count} ugrás","viewer.export.card.routeBadge":"ARCHIFY · ÚTVONAL · {hops}","viewer.export.card.reachBadge":"ARCHIFY · ELÉRHETŐSÉG · {direction}","viewer.export.direction.upstream":"Visszafelé","viewer.export.direction.downstream":"Előre","viewer.export.error.canvasUnavailable":"Nem érhető el a rajzfelület ehhez: {label}","viewer.export.error.contextUnavailable":"Nem érhető el a 2D-s rajzolási környezet ehhez: {label}","viewer.export.error.toBlobUnavailable":"A canvas.toBlob nem érhető el ehhez: {label}","viewer.export.error.toBlobNull":"A canvas.toBlob nem adott vissza adatot ehhez: {label}","viewer.export.error.variantsCombined":"A megosztási kártyák típusai nem kombinálhatók","viewer.export.error.viewerState":"A megosztási kártya exportálásakor nem sikerült eltávolítani a nézet ideiglenes állapotát","viewer.export.error.routeState":"Az útvonalkártya exportálásakor nem sikerült biztonságosan megőrizni a talált útvonalat","viewer.export.error.reachState":"Az elérhetőségi kártya exportálásakor nem sikerült biztonságosan megőrizni a megadott elérhetőségi adatokat","viewer.export.error.webmRequirements":"A WebM-exportáláshoz nyomkövetési animáció és a MediaRecorder böngészőbeli támogatása szükséges","viewer.export.error.mediaRecorder":"A MediaRecorder hibát jelzett","viewer.export.error.emptyWebm":"A MediaRecorder üres WebM-fájlt készített","viewer.export.error.webmBackground":"Nem sikerült betölteni az SVG-hátteret a WebM-exportáláshoz","viewer.guide.title":"A rendszer felfedezése","viewer.focus.selectedNodes":"{count} kijelölt csomópont","viewer.guide.eyebrow":"Útmutató a diagramhoz","viewer.guide.close":"Útmutató bezárása","viewer.guide.inspecting":"A feldolgozott szemantikai adatok vizsgálata","viewer.guide.actions":"A diagram felfedezésének eszközei","viewer.guide.find":"Csomópont keresése","viewer.guide.find.hint":"Keresés címke, feladatkör, típus és állandó azonosító alapján.","viewer.guide.route":"Útvonal követése","viewer.guide.route.aria":"Irányított útvonal követése","viewer.guide.route.hint":"Nézze meg, hogyan kapcsolódik két csomópont a megadott irányban.","viewer.guide.map":"A teljes rendszer áttekintése","viewer.guide.map.hint":"A szemantikai radar megnyitása élő nézetablakkal és rögzített csomópontokkal.","viewer.guide.lens":"Csomóponttípusok összehasonlítása","viewer.guide.lens.hint":"Számolja meg a szerepköröket, tekintse meg a forgalmukat, és hasonlítsa össze a megadott közvetlen kapcsolatokat.","viewer.guide.present":"Bemutató indítása","viewer.guide.present.hint":"Az élő diagram kitölti a nézetablakot. Az exportált kép változatlan marad.","viewer.guide.shortcuts":"További billentyűparancsok","viewer.guide.shortcut.export":"Exportálás","viewer.guide.shortcut.theme":"Téma","viewer.guide.shortcut.style":"Stílus","viewer.guide.shortcut.reset":"Alaphelyzet","viewer.guide.shortcut.zoomIn":"Nagyítás","viewer.guide.shortcut.zoomOut":"Kicsinyítés","viewer.guide.shortcut.close":"Bezárás","viewer.guide.credit":"Hasznos az Archify? Segítsen egy csillaggal a GitHubon","viewer.guide.star":"Csillagozás","viewer.feedback.label":"Visszajelzés és támogatás","viewer.feedback.tagline":"Készítsen interaktív ábrát bármiről, amit meg szeretne érteni, megtervezni vagy másokkal megosztani.","viewer.feedback.trigger":"Visszajelzés","viewer.feedback.issue":"Hibajegy nyitása","viewer.feedback.issueHint":"Hibajelentés vagy javaslat","viewer.feedback.email":"E-mail küldése","viewer.feedback.copyEmail":"E-mail-cím másolása","viewer.feedback.starPrompt":"Ha segített Önnek az Archify","viewer.feedback.star":"Csillagozás","viewer.feedback.starLabel":"Adjon csillagot az Archifynak a GitHubon","viewer.feedback.starTitle":"Támogassa az Archifyt a GitHubon","viewer.feedback.starBody":"Minden csillag segít abban, hogy továbbra is nyíltan fejleszthessük és megoszthassuk az Archifyt.","viewer.guide.facts":"{nodes} · {relationships}","viewer.guide.fact.node.one":"{count} szemantikai csomópont","viewer.guide.fact.node.other":"{count} szemantikai csomópont","viewer.guide.fact.relationship.one":"{count} kapcsolat","viewer.guide.fact.relationship.other":"{count} kapcsolat","viewer.guide.open":"A diagram útmutatójának megnyitása","viewer.finder.title":"Csomópont keresése","viewer.finder.close":"A csomópontkereső bezárása","viewer.finder.placeholder":"Keresés címke vagy azonosító alapján","viewer.finder.search":"Keresés a diagram csomópontjaiban","viewer.finder.results":"A diagram csomópontjai","viewer.finder.empty":"Nincs megfelelő csomópont","viewer.finder.result.focus":"{label} kiemelése","viewer.finder.result.routeStart":"{label} kiválasztása az útvonal kezdőpontjaként","viewer.finder.result.routeTarget":"{label} kiválasztása az útvonal végpontjaként, {links}","viewer.finder.status.empty":"Nincs megfelelő csomópont","viewer.finder.status.count.one":"{count} találat","viewer.finder.status.count.other":"{count} találat","viewer.finder.noun.nodes":"csomópont","viewer.finder.link.one":"{count} kapcsolat","viewer.finder.link.other":"{count} kapcsolat","viewer.finder.result.focus.one":"{label} kiemelése, {count} kapcsolódó él","viewer.finder.result.focus.other":"{label} kiemelése, {count} kapcsolódó él","viewer.finder.status.filtered":"{visible} / {available} {noun}","viewer.finder.status.all":"{available} {noun}","viewer.passport.eyebrow":"Csomópont adatlapja","viewer.passport.metadata":"Csomópont metaadatai","viewer.passport.evidence":"Ellenőrzött forráshivatkozások","viewer.passport.verified":"Ellenőrzött forrás","viewer.passport.verificationScope":"A rögzített verziót ellenőriztük a helyi Git-tárolóban. A távoli hozzáférést nem ellenőriztük.","viewer.passport.payload":"Adattartalom","viewer.passport.payload.role.request":"Kérés","viewer.passport.payload.role.response":"Válasz","viewer.passport.payload.role.flow":"Áramlás","viewer.passport.payload.diff":"{added} hozzáadva · {removed} eltávolítva · {modified} módosítva · {unchanged} változatlan","viewer.passport.payload.unchanged":"{count} változatlan mező","viewer.passport.payload.sample":"Mintaadatok (csak olvasható)","viewer.passport.payload.after":"Adatok a módosítás után (csak olvasható)","viewer.passport.payload.before":"Adatok a módosítás előtt (csak olvasható)","viewer.passport.payload.field.added":"Hozzáadva: {path} – {after}","viewer.passport.payload.field.removed":"Eltávolítva: {path} – {before}","viewer.passport.payload.field.modified":"Módosítva: {path} – {before} → {after}","viewer.passport.payload.field.unchanged":"{path}: {after}","viewer.passport.reach":"Elérhetőség a megadott kapcsolatok mentén","viewer.passport.reach.trace":"Elérhetőség vizsgálata a megadott kapcsolatok mentén","viewer.passport.upstream":"Visszafelé","viewer.passport.downstream":"Előre","viewer.passport.upstream.trace":"Elérhetőség vizsgálata a nyilakkal ellentétes irányban","viewer.passport.downstream.trace":"Elérhetőség vizsgálata a nyilak irányában","viewer.passport.close":"Adatlap bezárása","viewer.passport.move":"Az adatlap mozgatásához húzza az egérrel, vagy használja a nyílbillentyűket. A Home billentyű visszaállítja az eredeti helyzetet.","viewer.passport.copy":"Hivatkozás másolása","viewer.passport.copy.focus":"A kiemelt csomópont hivatkozásának másolása","viewer.passport.relations":"Kapcsolatok","viewer.passport.relations.show":"Kapcsolatok megjelenítése","viewer.passport.relations.hide":"Kapcsolatok elrejtése","viewer.passport.relations.list":"A csomópont kapcsolatai","viewer.passport.copyRelation":"Kapcsolat másolása","viewer.passport.copyNode":"Csomópont másolása","viewer.passport.copyPinned":"A rögzített kapcsolat hivatkozásának másolása","viewer.passport.copySource":"A forráscsomópont hivatkozásának másolása","viewer.passport.copy.focused.success":"A kiemelt csomópont hivatkozása a vágólapra került","viewer.passport.copy.pinned.success":"A rögzített kapcsolat hivatkozása a vágólapra került","viewer.passport.copy.focused.failed":"Nem sikerült másolni a kiemelt csomópont hivatkozását","viewer.passport.copy.pinned.failed":"Nem sikerült másolni a rögzített kapcsolat hivatkozását","viewer.passport.relationship.none":"Nincsenek kapcsolatok","viewer.passport.relationship.count.one":"{count} kapcsolat","viewer.passport.relationship.count.other":"{count} kapcsolat","viewer.passport.relationship.show.one":"{count} kapcsolat megjelenítése","viewer.passport.relationship.show.other":"{count} kapcsolat megjelenítése","viewer.passport.relationship.summary":"{out} kimenő · {in} bejövő{loops}","viewer.passport.relationship.loops":" · {count} hurok","viewer.passport.relationship.explorer":"Közvetlen kapcsolatok böngészése","viewer.passport.relationship.help":"A nyílbillentyűkkel böngészhet a kapcsolatok között. Az Enter vagy a szóköz rögzíti a részleteket, az Esc törli a kijelölést.","viewer.passport.relationship.loopsBack":"önmagába tér vissza","viewer.passport.relationship.connectsTo":"ide kapcsolódik","viewer.passport.relationship.connectsFrom":"innen kapcsolódik","viewer.passport.relationship.pinned":"Rögzített kapcsolat · {from} → {to} · {label}","viewer.passport.relationship.inspect":"Kapcsolat vizsgálata ({index}/{total}): {from} → {to}, {label}. A részletekhez nyomja meg az Entert.","viewer.passport.relationship.group.out":"Kimenő","viewer.passport.relationship.group.in":"Bejövő","viewer.passport.relationship.group.loop":"Hurokélek","viewer.passport.relationship.row":"{group}: {relationship}, {neighbor}","viewer.passport.relationship.direction.out":"KI →","viewer.passport.relationship.direction.in":"← BE","viewer.passport.relationship.direction.loop":"HUROK","viewer.passport.sourceCount.one":"{count} ellenőrzött forráshivatkozás","viewer.passport.sourceCount.other":"{count} ellenőrzött forráshivatkozás","viewer.passport.repository.open":"A tároló ellenőrzött verziójának megnyitása ({revision})","viewer.passport.source.open":"Ellenőrzött forrás megnyitása: {path} (verzió: {revision})","viewer.passport.source.openLink":"Megnyitás ↗","viewer.passport.reach.upstream.one":"{count} csomópont követése a nyilakkal ellentétes irányban","viewer.passport.reach.upstream.other":"{count} csomópont követése a nyilakkal ellentétes irányban","viewer.passport.reach.downstream.one":"{count} csomópont követése a nyilak irányában","viewer.passport.reach.downstream.other":"{count} csomópont követése a nyilak irányában","viewer.passport.reach.noUpstream":"A nyilakkal ellentétes irányban nincs elérhető csomópont","viewer.passport.reach.noDownstream":"A nyilak irányában nincs elérhető csomópont","viewer.passport.reach.status":"{direction} · {nodes} csomópont · {links} kapcsolat · legfeljebb {hops} ugrás","viewer.route.eyebrow":"Útvonal","viewer.route.start":"Kattintson az útvonal kezdőpontjára","viewer.route.start.find":"Kezdőpont keresése","viewer.route.start.find.aria":"Az útvonal kezdőpontjának keresése","viewer.route.copy":"Hivatkozás másolása","viewer.route.copy.aria":"A követett útvonal hivatkozásának másolása","viewer.route.clear":"Törlés","viewer.route.clear.aria":"Az útvonalvizsgáló alaphelyzetbe állítása","viewer.route.traced":"Útvonal","viewer.route.pickTwo":"Kattintson két csomópontra a diagramon","viewer.route.pickOne":"Kattintson egy csomópontra a diagramon","viewer.route.controls":"Az útvonal bejárásának vezérlői","viewer.route.previous":"Az útvonal előző pontja","viewer.route.play":"Útvonal bejárása","viewer.route.pause":"Bejárás szüneteltetése","viewer.route.replay":"Útvonal újbóli bejárása","viewer.route.next":"Az útvonal következő pontja","viewer.route.journey":"Bejárás","viewer.route.pause.label":"Szünet","viewer.route.replay.label":"Ismétlés","viewer.route.overview":"Áttekintés","viewer.route.overview.aria":"A teljes útvonal megjelenítése","viewer.route.instructions":"Kattintson a kezdőpontra, majd a végpontra. Az útvonal a nyilakat követi.","viewer.route.destination":"Hol legyen a végpont? Kezdőpont: {label}","viewer.route.destination.find":"Cél keresése","viewer.route.destination.find.aria":"Elérhető végpont keresése","viewer.route.differentDestination":"Másik végpont választása","viewer.route.distinct":"Válasszon két különböző csomópontot.","viewer.route.unreachable":"Innen nem érhető el: {label}","viewer.route.unreachable.detail":"A nyilakat követve innen ({source}) nem érhető el a cél ({target}). Válasszon egy kiemelt csomópontot.","viewer.route.start.instructions":"Most válassza ki a végpontot. Csak az elérhető csomópontok jelennek meg kiemelve.","viewer.route.copy.success":"Az útvonal hivatkozása a vágólapra került","viewer.route.copy.failed":"Nem sikerült másolni az útvonal hivatkozását","viewer.route.position":"Az útvonal pontja ({index}/{total}): {label}","viewer.route.step":"Lépés: {index}/{total} · {phase} · {label}","viewer.route.motionRequired":"Az automatikus bejáráshoz kapcsolja be az élő animációt","viewer.route.trigger.clear":"Útvonal törlése","viewer.route.overview.status":"{nodes} · {hops} · legrövidebb út","viewer.route.overview.node.one":"{count} csomópont","viewer.route.overview.node.other":"{count} csomópont","viewer.route.overview.hop.one":"{count} lépés","viewer.route.overview.hop.other":"{count} lépés","viewer.route.phase.playing":"Lejátszás folyamatban","viewer.route.phase.complete":"Kész","viewer.route.phase.inspecting":"Vizsgálat","viewer.route.destination.count.one":"{count} elérhető csomópont van kiemelve. Kattintson rá.","viewer.route.destination.count.other":"{count} elérhető csomópont van kiemelve. Kattintson az egyikre.","viewer.route.noOutgoing":"Ebből a csomópontból nem indul nyíl. Törölje a kijelölést, és válasszon másik kezdőpontot.","viewer.route.result.title":"{source} → {target}","viewer.route.finder.source.title":"Kezdőpont kiválasztása","viewer.route.finder.source.placeholder":"Keresés a kezdőpontok között","viewer.route.finder.source.empty":"Nincs megfelelő kezdőpont","viewer.route.finder.source.results":"Lehetséges kezdőpontok","viewer.route.finder.source.noun":"kezdőpont","viewer.route.finder.source.badge":"kezdőpont","viewer.route.finder.target.title":"Végpont innen: {label}","viewer.route.finder.target.placeholder":"Keresés az elérhető végpontok között","viewer.route.finder.target.empty":"Nincs megfelelő elérhető végpont","viewer.route.finder.target.results":"Elérhető végpontok","viewer.route.finder.target.noun":"elérhető végpont","viewer.route.hop.one":"{count} ugrás","viewer.route.hop.other":"{count} ugrás","viewer.lens.eyebrow":"Szemantikai nézet","viewer.lens.title":"Rendszerszerepek összehasonlítása","viewer.lens.close":"Szemantikai nézet bezárása","viewer.lens.instruction":"Válasszon legfeljebb két típust. Egy típusnál a tényleges forgalom látható, kettőnél csak a köztük megadott közvetlen kapcsolatok.","viewer.lens.kinds":"Csomóponttípusok","viewer.lens.choose":"Válasszon típust a hozzá tartozó csomópontok és kapcsolataik megtekintéséhez.","viewer.lens.copy":"A szemantikai nézet hivatkozásának másolása","viewer.lens.clear":"Szemantikai nézet alaphelyzetbe állítása","viewer.lens.open":"Szemantikai nézet megnyitása","viewer.lens.openActive":"Az aktív szemantikai nézet megnyitása","viewer.lens.legend":"Típusok jelmagyarázata","viewer.lens.legend.inspect.one":"{label} vizsgálata, {count} csomópont","viewer.lens.legend.inspect.other":"{label} vizsgálata, {count} csomópont","viewer.lens.kind.count.one":"{label}, {count} csomópont","viewer.lens.kind.count.other":"{label}, {count} csomópont","viewer.lens.compare.one":"{first} → {second}: {forward} · {second} → {first}: {reverse} · {count} közvetlen kapcsolat","viewer.lens.compare.other":"{first} → {second}: {forward} · {second} → {first}: {reverse} · {count} közvetlen kapcsolat","viewer.lens.single":"{nodes} · {relationships} · a kapcsolódó csomópontok láthatók maradnak","viewer.lens.node.one":"{count} csomópont ({label})","viewer.lens.node.other":"{count} csomópont ({label})","viewer.lens.relationship.one":"{count} érintett kapcsolat","viewer.lens.relationship.other":"{count} érintett kapcsolat","viewer.radar.title":"Szemantikai radar","viewer.radar.building":"Áttekintés készítése","viewer.radar.openFull":"A teljes szemantikai radar megnyitása","viewer.radar.open":"Radar megnyitása","viewer.radar.close":"Szemantikai radar bezárása","viewer.radar.surface":"A diagram áttekintése. Kattintson egy csomópontra a kiemeléséhez, vagy mozgassa a nézetet a nyílbillentyűkkel.","viewer.radar.click":"Kattintson egy csomópontra","viewer.radar.drag":"Húzással mozgathatja a nézetet","viewer.radar.space":"A szemantikai radarnak több helyre van szüksége a térképen.","viewer.radar.nodes":"A szemantikai radar csomópontjai","viewer.radar.focus":"{label} kiemelése a szemantikai radaron","viewer.radar.status":"{count} csomópont · {viewport}","viewer.radar.fullMap":"{count} csomópont · teljes térkép","viewer.radar.compacted":"A radar kisebb lett, hogy ne takarja el az adatlapot vagy a térkép vezérlőit.","viewer.radar.cancelWaiting":"Várakozás megszakítása és a radar bezárása","viewer.radar.needsSpace":"A szemantikai radarhoz nagyobb látható térképterület szükséges","viewer.radar.viewport.full":"teljes térkép","viewer.radar.viewport.width":"{percent}% szélesség","viewer.radar.viewport.scale":"a nézetablak {percent}%-a","viewer.nav.controls":"A diagram nézetének vezérlői","viewer.nav.route":"Irányított útvonal követése","viewer.nav.route.title":"Útvonal követése (R)","viewer.nav.route.short":"ÚTVONAL","viewer.nav.radar":"Szemantikai radar megnyitása","viewer.nav.radar.title":"Szemantikai radar (M)","viewer.nav.radar.short":"TÉRKÉP","viewer.nav.lens":"Szemantikai nézet megnyitása","viewer.nav.lens.title":"Szemantikai nézet (L)","viewer.nav.lens.short":"NÉZET","viewer.nav.find":"Csomópont keresése","viewer.nav.find.title":"Csomópont keresése (/)","viewer.outline.title":"Csomópontjegyzék","viewer.rail.show":"Jegyzetek és tárgymutató","viewer.rail.controls":"Oldalpanel","viewer.rail.collapse":"Oldalpanel összecsukása","viewer.rail.bottom":"A panel áthelyezése a diagram alá","viewer.rail.right":"A panel áthelyezése a diagram mellé","viewer.nav.guide":"A diagram útmutatójának megnyitása","viewer.nav.guide.title":"Útmutató a diagramhoz (?)","viewer.nav.zoomOut":"Kicsinyítés","viewer.nav.zoomOut.title":"Kicsinyítés (-)","viewer.nav.reset":"A diagram nézetének visszaállítása","viewer.nav.reset.title":"Nézet visszaállítása (0)","viewer.nav.read":"OLVASÁS","viewer.nav.zoomIn":"Nagyítás","viewer.nav.zoomIn.title":"Nagyítás (+)","viewer.nav.camera":"{hint}. A diagram nézetének visszaállítása","viewer.nav.camera.title":"{semantic}{hint} · nézet visszaállítása (0)","viewer.nav.camera.semantic":"Szemantikai kamera aktív · ","viewer.nav.level.map":"TÉRKÉP","viewer.nav.level.read":"OLVASÁS","viewer.nav.level.full":"TELJES","viewer.nav.level.auto":"AUTO","viewer.nav.detail.map":"Nagyítson a kapcsolatok címkéinek és a csomópontok környezetének megtekintéséhez","viewer.nav.detail.read":"Nagyítson tovább a címkék és megjegyzések megjelenítéséhez","viewer.nav.detail.full":"A diagram összes részlete","viewer.intent.summary":"{label}. {out} kimenő, {in} bejövő{loops}. Összesen {total} kapcsolat. A részletekhez nyomja meg az Entert.","viewer.intent.loops":", {count} hurokél","viewer.common.copied":"Másolva","viewer.common.copyFailed":"Sikertelen másolás","viewer.common.copyLink":"Hivatkozás másolása","viewer.common.clear":"Törlés","viewer.common.close":"Bezárás","viewer.passport.explain":"Magyarázat","viewer.passport.explain.show":"A csomópont magyarázatának megjelenítése","viewer.passport.explanation":"Magyarázat","viewer.passport.explanation.back":"{label} magyarázata. Aktiválja az adatlaphoz való visszatéréshez.","viewer.passport.explanation.backLink":"Vissza az adatlaphoz","viewer.passport.drilldowns":"Aldiagramok","viewer.passport.drilldowns.list":"Aldiagram megnyitása","viewer.passport.drilldowns.hint":"A Ctrl+kattintás vagy a dupla kattintás az első elemet nyitja meg","viewer.passport.drilldowns.open":"{label} megnyitása","viewer.passport.back":"Vissza a szülődiagramhoz","viewer.passport.back.aria":"Visszatérés a szülődiagramhoz","viewer.nav.back":"Vissza","viewer.nav.back.title":"Visszatérés a szülődiagramhoz"}}</script>
     <!-- Main Diagram -->
     <div class="diagram-container" data-detail-level="read"
-         data-preset-badge-editorial-plate="ARCHIFY / PLATE 04">
-      <svg viewBox="0 0 580 316" data-layout-contract="readable-v2" role="group" lang="en" aria-labelledby="archify-diagram-title archify-diagram-description" data-animation="trace" data-preset="classic" data-quality-profile="showcase" data-node-ui="">
+         data-preset-badge-editorial-plate="ARCHIFY / 04. ÁBRA">
+      <svg viewBox="0 0 580 316" data-layout-contract="readable-v2" role="group" lang="hu" aria-labelledby="archify-diagram-title archify-diagram-description" data-animation="trace" data-preset="classic" data-quality-profile="showcase" data-node-ui="">
         <title id="archify-diagram-title">Így jegyzi meg a kurzus, hol tart</title>
-        <desc id="archify-diagram-description">A workflow diagram generated by Archify.</desc>
+        <desc id="archify-diagram-description">Az Archify által készített folyamatábra.</desc>
         <!-- Definitions -->
         <defs>
           <marker id="arrowhead" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
@@ -6263,7 +6294,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         <path data-edge-from="zip" data-edge-to="import" data-edge-key="6" data-edge-id="upload" data-composition-routing="workflow-v2-auto" data-edge-role="" data-composition-points="48,119;32,119;32,243;48,243" d="M 48 119 L 40 119 Q 32 119 32 127 L 32 235 Q 32 243 40 243 L 48 243" class="a-emphasis" data-animate="edge" style="--step:0" stroke-width="1.8" marker-end="url(#arrowhead-emphasis)"/>
 
         <!-- Nodes -->
-        <g id="node-zip" data-node-id="zip" data-node-label="SCORM-csomag" tabindex="0" role="button" aria-label="Focus SCORM-csomag, Lecke ZIP-fájlban, Kurzus" aria-pressed="false" data-node-kind="database" data-node-sublabel="Lecke ZIP-fájlban" data-node-context="Kurzus">
+        <g id="node-zip" data-node-id="zip" data-node-label="SCORM-csomag" tabindex="0" role="button" aria-label="SCORM-csomag kiemelése, Lecke ZIP-fájlban, Kurzus" aria-pressed="false" data-node-kind="database" data-node-sublabel="Lecke ZIP-fájlban" data-node-context="Kurzus">
           <title>SCORM-csomag · Lecke ZIP-fájlban · Kurzus</title>
           <rect x="48" y="93" width="92" height="52" rx="8" class="c-mask"/>
           <rect x="48" y="93" width="92" height="52" rx="8" class="c-database" data-animate="node" style="--step:0" stroke-width="1.5"/>
@@ -6275,7 +6306,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
           <text data-detail="context" x="94" y="140.1" class="t-muted" font-size="8" text-anchor="middle">Lecke ZIP-fájlban</text>
         </g>
 
-        <g id="node-quiz" data-node-id="quiz" data-node-label="Kvíz indítása" tabindex="0" role="button" aria-label="Focus Kvíz indítása, Kérdések és válaszok, Kurzus" aria-pressed="false" data-node-kind="frontend" data-node-sublabel="Kérdések és válaszok" data-node-context="Kurzus">
+        <g id="node-quiz" data-node-id="quiz" data-node-label="Kvíz indítása" tabindex="0" role="button" aria-label="Kvíz indítása kiemelése, Kérdések és válaszok, Kurzus" aria-pressed="false" data-node-kind="frontend" data-node-sublabel="Kérdések és válaszok" data-node-context="Kurzus">
           <title>Kvíz indítása · Kérdések és válaszok · Kurzus</title>
           <rect x="182" y="93" width="92" height="52" rx="8" class="c-mask"/>
           <rect x="182" y="93" width="92" height="52" rx="8" class="c-frontend" data-animate="node" style="--step:3" stroke-width="1.5"/>
@@ -6289,7 +6320,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
           <text data-detail="context" x="228" y="138.6" class="t-muted" font-size="7" text-anchor="middle">Kérdések és válaszok</text>
         </g>
 
-        <g id="node-pause" data-node-id="pause" data-node-label="Szünet" tabindex="0" role="button" aria-label="Focus Szünet, A 3. kérdésnél, Kurzus" aria-pressed="false" data-node-kind="external" data-node-sublabel="A 3. kérdésnél" data-node-context="Kurzus">
+        <g id="node-pause" data-node-id="pause" data-node-label="Szünet" tabindex="0" role="button" aria-label="Szünet kiemelése, A 3. kérdésnél, Kurzus" aria-pressed="false" data-node-kind="external" data-node-sublabel="A 3. kérdésnél" data-node-context="Kurzus">
           <title>Szünet · A 3. kérdésnél · Kurzus</title>
           <rect x="318" y="93" width="92" height="52" rx="8" class="c-mask"/>
           <rect x="318" y="93" width="92" height="52" rx="8" class="c-external" data-animate="node" style="--step:4" stroke-width="1.5"/>
@@ -6300,7 +6331,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
           <text data-detail="context" x="364" y="131" class="t-muted" font-size="8" text-anchor="middle">A 3. kérdésnél</text>
         </g>
 
-        <g id="node-resume" data-node-id="resume" data-node-label="Folytatás" tabindex="0" role="button" aria-label="Focus Folytatás, Újra a 3. kérdésnél, Kurzus" aria-pressed="false" data-node-kind="frontend" data-node-sublabel="Újra a 3. kérdésnél" data-node-context="Kurzus">
+        <g id="node-resume" data-node-id="resume" data-node-label="Folytatás" tabindex="0" role="button" aria-label="Folytatás kiemelése, Újra a 3. kérdésnél, Kurzus" aria-pressed="false" data-node-kind="frontend" data-node-sublabel="Újra a 3. kérdésnél" data-node-context="Kurzus">
           <title>Folytatás · Újra a 3. kérdésnél · Kurzus</title>
           <rect x="454" y="93" width="92" height="52" rx="8" class="c-mask"/>
           <rect x="454" y="93" width="92" height="52" rx="8" class="c-frontend" data-animate="node" style="--step:7" stroke-width="1.5"/>
@@ -6311,7 +6342,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
           <text data-detail="context" x="500" y="131" class="t-muted" font-size="7.3" text-anchor="middle">Újra a 3. kérdésnél</text>
         </g>
 
-        <g id="node-import" data-node-id="import" data-node-label="Importálás" tabindex="0" role="button" aria-label="Focus Importálás, ZIP kibontása, LMS3 · TYPO3" aria-pressed="false" data-node-kind="backend" data-node-sublabel="ZIP kibontása" data-node-context="LMS3 · TYPO3">
+        <g id="node-import" data-node-id="import" data-node-label="Importálás" tabindex="0" role="button" aria-label="Importálás kiemelése, ZIP kibontása, LMS3 · TYPO3" aria-pressed="false" data-node-kind="backend" data-node-sublabel="ZIP kibontása" data-node-context="LMS3 · TYPO3">
           <title>Importálás · ZIP kibontása · LMS3 · TYPO3</title>
           <rect x="48" y="217" width="92" height="52" rx="8" class="c-mask"/>
           <rect x="48" y="217" width="92" height="52" rx="8" class="c-backend" data-animate="node" style="--step:1" stroke-width="1.5"/>
@@ -6322,7 +6353,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
           <text data-detail="context" x="94" y="255" class="t-muted" font-size="8" text-anchor="middle">ZIP kibontása</text>
         </g>
 
-        <g id="node-start" data-node-id="start" data-node-label="Kurzus megnyitása" tabindex="0" role="button" aria-label="Focus Kurzus megnyitása, A böngészőben, LMS3 · TYPO3" aria-pressed="false" data-node-kind="external" data-node-sublabel="A böngészőben" data-node-context="LMS3 · TYPO3">
+        <g id="node-start" data-node-id="start" data-node-label="Kurzus megnyitása" tabindex="0" role="button" aria-label="Kurzus megnyitása kiemelése, A böngészőben, LMS3 · TYPO3" aria-pressed="false" data-node-kind="external" data-node-sublabel="A böngészőben" data-node-context="LMS3 · TYPO3">
           <title>Kurzus megnyitása · A böngészőben · LMS3 · TYPO3</title>
           <rect x="172" y="217" width="112" height="52" rx="8" class="c-mask"/>
           <rect x="172" y="217" width="112" height="52" rx="8" class="c-external" data-animate="node" style="--step:2" stroke-width="1.5"/>
@@ -6333,7 +6364,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
           <text data-detail="context" x="228" y="262.9" class="t-muted" font-size="8" text-anchor="middle">A böngészőben</text>
         </g>
 
-        <g id="node-save" data-node-id="save" data-node-label="Haladás mentése" tabindex="0" role="button" aria-label="Focus Haladás mentése, Böngésző vagy fiók, LMS3 · TYPO3" aria-pressed="false" data-node-kind="database" data-node-sublabel="Böngésző vagy fiók" data-node-context="LMS3 · TYPO3">
+        <g id="node-save" data-node-id="save" data-node-label="Haladás mentése" tabindex="0" role="button" aria-label="Haladás mentése kiemelése, Böngésző vagy fiók, LMS3 · TYPO3" aria-pressed="false" data-node-kind="database" data-node-sublabel="Böngésző vagy fiók" data-node-context="LMS3 · TYPO3">
           <title>Haladás mentése · Böngésző vagy fiók · LMS3 · TYPO3</title>
           <rect x="316" y="217" width="96" height="52" rx="8" class="c-mask"/>
           <rect x="316" y="217" width="96" height="52" rx="8" class="c-database" data-animate="node" style="--step:5" stroke-width="1.5"/>
@@ -6345,7 +6376,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
           <text data-detail="context" x="364" y="262.3" class="t-muted" font-size="8" text-anchor="middle">Böngésző vagy fiók</text>
         </g>
 
-        <g id="node-restore" data-node-id="restore" data-node-label="Haladás betöltése" tabindex="0" role="button" aria-label="Focus Haladás betöltése, A következő indításkor, LMS3 · TYPO3" aria-pressed="false" data-node-kind="backend" data-node-sublabel="A következő indításkor" data-node-context="LMS3 · TYPO3">
+        <g id="node-restore" data-node-id="restore" data-node-label="Haladás betöltése" tabindex="0" role="button" aria-label="Haladás betöltése kiemelése, A következő indításkor, LMS3 · TYPO3" aria-pressed="false" data-node-kind="backend" data-node-sublabel="A következő indításkor" data-node-context="LMS3 · TYPO3">
           <title>Haladás betöltése · A következő indításkor · LMS3 · TYPO3</title>
           <rect x="444" y="217" width="112" height="52" rx="8" class="c-mask"/>
           <rect x="444" y="217" width="112" height="52" rx="8" class="c-backend" data-animate="node" style="--step:6" stroke-width="1.5"/>
@@ -6375,101 +6406,101 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       <div class="diagram-guide no-print" id="diagram-guide" hidden role="dialog" aria-modal="false" aria-labelledby="diagram-guide-title">
         <div class="diagram-guide-head">
           <span>
-            <span class="diagram-guide-eyebrow">Diagram guide</span>
-            <strong class="diagram-guide-title" id="diagram-guide-title">Explore this system</strong>
+            <span class="diagram-guide-eyebrow">Útmutató a diagramhoz</span>
+            <strong class="diagram-guide-title" id="diagram-guide-title">A rendszer felfedezése</strong>
           </span>
-          <button class="diagram-guide-close" id="diagram-guide-close" type="button" aria-label="Close diagram guide">&#215;</button>
+          <button class="diagram-guide-close" id="diagram-guide-close" type="button" aria-label="Útmutató bezárása">&#215;</button>
         </div>
-        <p class="diagram-guide-stats" id="diagram-guide-stats">Inspecting compiled semantics</p>
-        <div class="diagram-guide-actions" id="diagram-guide-actions" role="group" aria-label="Diagram exploration actions">
-          <button class="diagram-guide-action" type="button" data-guide-action="find" aria-label="Find any node">
+        <p class="diagram-guide-stats" id="diagram-guide-stats">A feldolgozott szemantikai adatok vizsgálata</p>
+        <div class="diagram-guide-actions" id="diagram-guide-actions" role="group" aria-label="A diagram felfedezésének eszközei">
+          <button class="diagram-guide-action" type="button" data-guide-action="find" aria-label="Csomópont keresése">
             <span class="diagram-guide-index" aria-hidden="true">01</span>
-            <span class="diagram-guide-action-copy"><strong>Find any node</strong><small>Search labels, responsibilities, kinds, and stable IDs.</small></span>
+            <span class="diagram-guide-action-copy"><strong>Csomópont keresése</strong><small>Keresés címke, feladatkör, típus és állandó azonosító alapján.</small></span>
             <kbd aria-hidden="true">/</kbd>
           </button>
-          <button class="diagram-guide-action" type="button" data-guide-action="route" aria-label="Trace a directed route">
+          <button class="diagram-guide-action" type="button" data-guide-action="route" aria-label="Irányított útvonal követése">
             <span class="diagram-guide-index" aria-hidden="true">02</span>
-            <span class="diagram-guide-action-copy"><strong>Trace a route</strong><small>Ask how two semantic nodes connect in authored direction.</small></span>
+            <span class="diagram-guide-action-copy"><strong>Útvonal követése</strong><small>Nézze meg, hogyan kapcsolódik két csomópont a megadott irányban.</small></span>
             <kbd aria-hidden="true">R</kbd>
           </button>
-          <button class="diagram-guide-action" type="button" data-guide-action="map" aria-label="See the whole system">
+          <button class="diagram-guide-action" type="button" data-guide-action="map" aria-label="A teljes rendszer áttekintése">
             <span class="diagram-guide-index" aria-hidden="true">03</span>
-            <span class="diagram-guide-action-copy"><strong>See the whole system</strong><small>Open Semantic Radar with a live viewport and stable nodes.</small></span>
+            <span class="diagram-guide-action-copy"><strong>A teljes rendszer áttekintése</strong><small>A szemantikai radar megnyitása élő nézetablakkal és rögzített csomópontokkal.</small></span>
             <kbd aria-hidden="true">M</kbd>
           </button>
-          <button class="diagram-guide-action" type="button" data-guide-action="lens" aria-label="Compare semantic kinds">
+          <button class="diagram-guide-action" type="button" data-guide-action="lens" aria-label="Csomóponttípusok összehasonlítása">
             <span class="diagram-guide-index" aria-hidden="true">04</span>
-            <span class="diagram-guide-action-copy"><strong>Compare semantic kinds</strong><small>Count roles, reveal their traffic, and compare direct authored links.</small></span>
+            <span class="diagram-guide-action-copy"><strong>Csomóponttípusok összehasonlítása</strong><small>Számolja meg a szerepköröket, tekintse meg a forgalmukat, és hasonlítsa össze a megadott közvetlen kapcsolatokat.</small></span>
             <kbd aria-hidden="true">L</kbd>
           </button>
-          <button class="diagram-guide-action" type="button" data-guide-action="present" aria-label="Enter presentation stage">
+          <button class="diagram-guide-action" type="button" data-guide-action="present" aria-label="Bemutató indítása">
             <span class="diagram-guide-index" aria-hidden="true">05</span>
-            <span class="diagram-guide-action-copy"><strong>Enter Presentation Stage</strong><small>Give the live diagram the viewport without changing export.</small></span>
+            <span class="diagram-guide-action-copy"><strong>Bemutató indítása</strong><small>Az élő diagram kitölti a nézetablakot. Az exportált kép változatlan marad.</small></span>
             <kbd aria-hidden="true">F</kbd>
           </button>
         </div>
-        <div class="diagram-guide-shortcuts" aria-label="Additional keyboard shortcuts">
-          <span><kbd>E</kbd> Export</span><span><kbd>T</kbd> Theme</span><span><kbd>S</kbd> Style</span><span><kbd>0</kbd> Reset</span><span><kbd>+</kbd> Zoom in</span><span><kbd>-</kbd> Zoom out</span><span><kbd>Esc</kbd> Close</span>
+        <div class="diagram-guide-shortcuts" aria-label="További billentyűparancsok">
+          <span><kbd>E</kbd> Exportálás</span><span><kbd>T</kbd> Téma</span><span><kbd>S</kbd> Stílus</span><span><kbd>0</kbd> Alaphelyzet</span><span><kbd>+</kbd> Nagyítás</span><span><kbd>-</kbd> Kicsinyítés</span><span><kbd>Esc</kbd> Bezárás</span>
         </div>
         <p class="diagram-guide-feedback" id="diagram-guide-feedback" aria-live="polite"></p>
-        <a class="diagram-guide-credit" href="https://github.com/tt-a1i/archify" target="_blank" rel="noopener noreferrer"><span>Find Archify useful? A star on GitHub helps</span><span class="diagram-guide-credit-link"><span class="diagram-guide-star" aria-hidden="true"></span>Star <span aria-hidden="true">&#8599;</span></span></a>
+        <a class="diagram-guide-credit" href="https://github.com/tt-a1i/archify" target="_blank" rel="noopener noreferrer"><span>Hasznos az Archify? Segítsen egy csillaggal a GitHubon</span><span class="diagram-guide-credit-link"><span class="diagram-guide-star" aria-hidden="true"></span>Csillagozás <span aria-hidden="true">&#8599;</span></span></a>
       </div>
       <div class="node-finder no-print" id="node-finder" hidden role="dialog" aria-modal="false" aria-labelledby="node-finder-title">
         <div class="node-finder-head">
-          <strong id="node-finder-title">Find a node</strong>
-          <button class="node-finder-close" id="node-finder-close" type="button" aria-label="Close node finder">&#215;</button>
+          <strong id="node-finder-title">Csomópont keresése</strong>
+          <button class="node-finder-close" id="node-finder-close" type="button" aria-label="A csomópontkereső bezárása">&#215;</button>
         </div>
         <div class="node-finder-search">
           <span aria-hidden="true">&#8981;</span>
-          <input class="node-finder-input" id="node-finder-input" type="search" autocomplete="off" spellcheck="false" placeholder="Search labels or IDs" aria-label="Search diagram nodes" aria-describedby="node-finder-status">
+          <input class="node-finder-input" id="node-finder-input" type="search" autocomplete="off" spellcheck="false" placeholder="Keresés címke vagy azonosító alapján" aria-label="Keresés a diagram csomópontjaiban" aria-describedby="node-finder-status">
           <kbd aria-hidden="true">/</kbd>
         </div>
-        <div class="node-finder-results" id="node-finder-results" role="group" aria-label="Diagram nodes"></div>
-        <p class="node-finder-empty" id="node-finder-empty" hidden>No matching nodes</p>
+        <div class="node-finder-results" id="node-finder-results" role="group" aria-label="A diagram csomópontjai"></div>
+        <p class="node-finder-empty" id="node-finder-empty" hidden>Nincs megfelelő csomópont</p>
         <p class="node-finder-status" id="node-finder-status" aria-live="polite"></p>
       </div>
       <div class="focus-chip relationship-lens no-print" id="focus-chip" hidden role="region" aria-labelledby="relationship-lens-title">
         <div class="relationship-lens-head">
-          <button class="relationship-lens-drag-handle" id="btn-focus-move" type="button" data-focus-drag-handle aria-label="Move semantic passport. Drag, use arrow keys, or press Home to reset." title="Move semantic passport. Drag, use arrow keys, or press Home to reset."></button>
+          <button class="relationship-lens-drag-handle" id="btn-focus-move" type="button" data-focus-drag-handle aria-label="Az adatlap mozgatásához húzza az egérrel, vagy használja a nyílbillentyűket. A Home billentyű visszaállítja az eredeti helyzetet." title="Az adatlap mozgatásához húzza az egérrel, vagy használja a nyílbillentyűket. A Home billentyű visszaállítja az eredeti helyzetet."></button>
           <div class="relationship-lens-copy">
-            <span class="relationship-lens-eyebrow">Semantic passport</span>
+            <span class="relationship-lens-eyebrow">Csomópont adatlapja</span>
             <strong class="relationship-lens-title" id="relationship-lens-title"><span id="focus-label"></span></strong>
             <span class="semantic-passport-detail" id="focus-detail" hidden></span>
-            <div class="semantic-passport-meta" id="focus-passport-meta" aria-label="Node metadata">
+            <div class="semantic-passport-meta" id="focus-passport-meta" aria-label="Csomópont metaadatai">
               <span id="focus-kind" data-passport="kind"></span>
               <span id="focus-context" data-passport="context" hidden></span>
               <span id="focus-tag" data-passport="tag" hidden></span>
               <span id="focus-brand" data-passport="brand" hidden></span>
               <code id="focus-id" data-passport="id"></code>
             </div>
-            <div class="semantic-passport-evidence" id="focus-evidence" hidden aria-label="Verified source evidence">
+            <div class="semantic-passport-evidence" id="focus-evidence" hidden aria-label="Ellenőrzött forráshivatkozások">
               <div class="semantic-passport-evidence-head">
-                <span class="semantic-passport-evidence-status">Verified source</span>
+                <span class="semantic-passport-evidence-status">Ellenőrzött forrás</span>
                 <a class="semantic-passport-repository" id="focus-repository" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer"></a>
               </div>
               <div class="semantic-passport-evidence-links" id="focus-evidence-links"></div>
             </div>
             <div class="semantic-passport-drilldowns" id="focus-drilldowns" hidden>
-              <span class="semantic-passport-drilldowns-label">Child diagrams</span>
-              <div class="semantic-passport-drilldowns-list" id="focus-drilldowns-list" role="group" aria-label="Open a child diagram"></div>
-              <small class="semantic-passport-drilldowns-hint">Ctrl+click or double-click opens the first entry</small>
+              <span class="semantic-passport-drilldowns-label">Aldiagramok</span>
+              <div class="semantic-passport-drilldowns-list" id="focus-drilldowns-list" role="group" aria-label="Aldiagram megnyitása"></div>
+              <small class="semantic-passport-drilldowns-hint">A Ctrl+kattintás vagy a dupla kattintás az első elemet nyitja meg</small>
             </div>
             <span class="relationship-lens-summary" id="focus-summary" aria-live="polite"></span>
             <div class="semantic-passport-reach" id="focus-reach" hidden>
-              <span class="semantic-passport-reach-label">Authored reach</span>
-              <div class="semantic-passport-reach-actions" role="group" aria-label="Trace authored reachability">
-                <button id="btn-reach-upstream" type="button" aria-label="Trace upstream authored reachability" aria-pressed="false">
-                  <span>Upstream</span><strong id="focus-reach-upstream-count">0</strong>
+              <span class="semantic-passport-reach-label">Elérhetőség a megadott kapcsolatok mentén</span>
+              <div class="semantic-passport-reach-actions" role="group" aria-label="Elérhetőség vizsgálata a megadott kapcsolatok mentén">
+                <button id="btn-reach-upstream" type="button" aria-label="Elérhetőség vizsgálata a nyilakkal ellentétes irányban" aria-pressed="false">
+                  <span>Visszafelé</span><strong id="focus-reach-upstream-count">0</strong>
                 </button>
-                <button id="btn-reach-downstream" type="button" aria-label="Trace downstream authored reachability" aria-pressed="false">
-                  <span>Downstream</span><strong id="focus-reach-downstream-count">0</strong>
+                <button id="btn-reach-downstream" type="button" aria-label="Elérhetőség vizsgálata a nyilak irányában" aria-pressed="false">
+                  <span>Előre</span><strong id="focus-reach-downstream-count">0</strong>
                 </button>
               </div>
               <small class="semantic-passport-reach-status" id="focus-reach-status" hidden aria-live="polite"></small>
             </div>
             <div class="semantic-passport-payload" id="focus-payload" hidden role="group" aria-labelledby="focus-payload-title">
               <div class="semantic-passport-payload-head">
-                <span class="semantic-passport-payload-label" id="focus-payload-title">Payload</span>
+                <span class="semantic-passport-payload-label" id="focus-payload-title">Adattartalom</span>
                 <span class="semantic-passport-payload-role" id="focus-payload-role" hidden></span>
                 <code class="semantic-passport-payload-type" id="focus-payload-type" hidden></code>
               </div>
@@ -6479,93 +6510,93 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
             </div>
           </div>
           <div class="relationship-lens-actions">
-            <button id="btn-focus-clear" type="button" aria-label="Close semantic passport" title="Close">&#215;</button>
-            <button id="btn-focus-copy" type="button" aria-label="Copy link to focused node">Copy link</button>
-            <button id="btn-focus-explain" type="button" hidden aria-label="Show the explanation for this node">Explain</button>
-            <button id="btn-focus-relations" type="button" aria-label="Show connected relationships" aria-expanded="false" aria-controls="relationship-lens-list">Relations</button>
+            <button id="btn-focus-clear" type="button" aria-label="Adatlap bezárása" title="Bezárás">&#215;</button>
+            <button id="btn-focus-copy" type="button" aria-label="A kiemelt csomópont hivatkozásának másolása">Hivatkozás másolása</button>
+            <button id="btn-focus-explain" type="button" hidden aria-label="A csomópont magyarázatának megjelenítése">Magyarázat</button>
+            <button id="btn-focus-relations" type="button" aria-label="Kapcsolatok megjelenítése" aria-expanded="false" aria-controls="relationship-lens-list">Kapcsolatok</button>
           </div>
         </div>
-        <div class="relationship-lens-list" id="relationship-lens-list" aria-label="Connected relationships"></div>
+        <div class="relationship-lens-list" id="relationship-lens-list" aria-label="A csomópont kapcsolatai"></div>
         <div class="semantic-passport-explanation" id="focus-explanation" hidden>
-          <span class="semantic-passport-explanation-eyebrow">Explanation</span>
+          <span class="semantic-passport-explanation-eyebrow">Magyarázat</span>
           <strong class="semantic-passport-explanation-title" id="focus-explanation-title"></strong>
           <div class="semantic-passport-explanation-body" id="focus-explanation-body" tabindex="0" aria-labelledby="focus-explanation-title"></div>
-          <button class="semantic-passport-explanation-back" id="focus-explanation-back" type="button">Back to passport</button>
+          <button class="semantic-passport-explanation-back" id="focus-explanation-back" type="button">Vissza az adatlaphoz</button>
         </div>
       </div>
       <div class="route-probe no-print" id="route-probe" hidden role="region" aria-labelledby="route-probe-title" data-state="idle">
         <div class="route-probe-head">
           <span class="route-probe-copy">
-            <span class="route-probe-eyebrow">Path</span>
-            <strong class="route-probe-title" id="route-probe-title">Click where the path starts</strong>
+            <span class="route-probe-eyebrow">Útvonal</span>
+            <strong class="route-probe-title" id="route-probe-title">Kattintson az útvonal kezdőpontjára</strong>
           </span>
           <span class="route-probe-actions">
-            <button class="route-probe-find" id="route-probe-find" type="button" aria-label="Find a route start" data-node-finder-trigger>Find start</button>
-            <button class="route-probe-copy-link" id="route-probe-copy" type="button" aria-label="Copy link to traced route" hidden>Copy link</button>
-            <button id="route-probe-clear" type="button" aria-label="Clear route probe">Clear</button>
+            <button class="route-probe-find" id="route-probe-find" type="button" aria-label="Az útvonal kezdőpontjának keresése" data-node-finder-trigger>Kezdőpont keresése</button>
+            <button class="route-probe-copy-link" id="route-probe-copy" type="button" aria-label="A követett útvonal hivatkozásának másolása" hidden>Hivatkozás másolása</button>
+            <button id="route-probe-clear" type="button" aria-label="Az útvonalvizsgáló alaphelyzetbe állítása">Törlés</button>
           </span>
         </div>
-        <div class="route-probe-path" id="route-probe-path" aria-label="Path">
-          <span class="route-probe-placeholder">Click two nodes on the diagram</span>
+        <div class="route-probe-path" id="route-probe-path" aria-label="Útvonal">
+          <span class="route-probe-placeholder">Kattintson két csomópontra a diagramon</span>
         </div>
-        <div class="route-journey-controls" id="route-journey-controls" hidden role="group" aria-label="Route journey controls" data-playing="false">
-          <button id="route-journey-prev" type="button" aria-label="Previous route position" title="Previous route position">&#8592;</button>
-          <button class="route-journey-play" id="route-journey-play" type="button" aria-label="Play route journey" aria-pressed="false" title="Play route journey">
+        <div class="route-journey-controls" id="route-journey-controls" hidden role="group" aria-label="Az útvonal bejárásának vezérlői" data-playing="false">
+          <button id="route-journey-prev" type="button" aria-label="Az útvonal előző pontja" title="Az útvonal előző pontja">&#8592;</button>
+          <button class="route-journey-play" id="route-journey-play" type="button" aria-label="Útvonal bejárása" aria-pressed="false" title="Útvonal bejárása">
             <span id="route-journey-play-icon" aria-hidden="true">&#9654;</span>
-            <span id="route-journey-play-label">Journey</span>
+            <span id="route-journey-play-label">Bejárás</span>
           </button>
-          <button id="route-journey-next" type="button" aria-label="Next route position" title="Next route position">&#8594;</button>
-          <button class="route-journey-overview" id="route-journey-overview" type="button" aria-label="Show complete route overview" title="Show complete route overview">Overview</button>
+          <button id="route-journey-next" type="button" aria-label="Az útvonal következő pontja" title="Az útvonal következő pontja">&#8594;</button>
+          <button class="route-journey-overview" id="route-journey-overview" type="button" aria-label="A teljes útvonal megjelenítése" title="A teljes útvonal megjelenítése">Áttekintés</button>
         </div>
-        <small class="route-probe-status" id="route-probe-status" aria-live="polite">Click a start, then an end. Paths follow the arrows.</small>
+        <small class="route-probe-status" id="route-probe-status" aria-live="polite">Kattintson a kezdőpontra, majd a végpontra. Az útvonal a nyilakat követi.</small>
       </div>
       <div class="semantic-lens no-print" id="semantic-lens" hidden role="dialog" aria-modal="false" aria-labelledby="semantic-lens-title">
         <div class="semantic-lens-head">
           <span>
-            <span class="semantic-lens-eyebrow">Semantic lens</span>
-            <strong class="semantic-lens-title" id="semantic-lens-title">Compare system roles</strong>
+            <span class="semantic-lens-eyebrow">Szemantikai nézet</span>
+            <strong class="semantic-lens-title" id="semantic-lens-title">Rendszerszerepek összehasonlítása</strong>
           </span>
-          <button class="semantic-lens-close" id="semantic-lens-close" type="button" aria-label="Close semantic lens">&#215;</button>
+          <button class="semantic-lens-close" id="semantic-lens-close" type="button" aria-label="Szemantikai nézet bezárása">&#215;</button>
         </div>
-        <p class="semantic-lens-instruction">Choose up to two semantic kinds. One reveals its real traffic; two compare only direct authored relationships.</p>
-        <div class="semantic-lens-kinds" id="semantic-lens-kinds" role="group" aria-label="Semantic kinds"></div>
-        <p class="semantic-lens-status" id="semantic-lens-status" aria-live="polite">Choose a kind to inspect its nodes and touching relationships.</p>
+        <p class="semantic-lens-instruction">Válasszon legfeljebb két típust. Egy típusnál a tényleges forgalom látható, kettőnél csak a köztük megadott közvetlen kapcsolatok.</p>
+        <div class="semantic-lens-kinds" id="semantic-lens-kinds" role="group" aria-label="Csomóponttípusok"></div>
+        <p class="semantic-lens-status" id="semantic-lens-status" aria-live="polite">Válasszon típust a hozzá tartozó csomópontok és kapcsolataik megtekintéséhez.</p>
         <div class="semantic-lens-actions">
-          <button id="semantic-lens-copy" type="button" aria-label="Copy link to semantic lens" hidden>Copy link</button>
-          <button id="semantic-lens-clear" type="button" aria-label="Clear semantic lens">Clear</button>
+          <button id="semantic-lens-copy" type="button" aria-label="A szemantikai nézet hivatkozásának másolása" hidden>Hivatkozás másolása</button>
+          <button id="semantic-lens-clear" type="button" aria-label="Szemantikai nézet alaphelyzetbe állítása">Törlés</button>
         </div>
       </div>
       <div class="overview-map no-print" id="overview-map" hidden role="region" aria-labelledby="overview-map-title">
         <div class="overview-map-head">
           <span class="overview-map-live" aria-hidden="true"></span>
           <span class="overview-map-copy">
-            <strong id="overview-map-title">Semantic radar</strong>
-            <small id="overview-map-status" aria-live="polite">Building overview</small>
+            <strong id="overview-map-title">Szemantikai radar</strong>
+            <small id="overview-map-status" aria-live="polite">Áttekintés készítése</small>
           </span>
-          <button class="overview-map-expand" id="overview-map-expand" type="button" aria-label="Open full semantic radar">Open radar</button>
-          <button class="overview-map-close" id="overview-map-close" type="button" aria-label="Close semantic radar">&#215;</button>
+          <button class="overview-map-expand" id="overview-map-expand" type="button" aria-label="A teljes szemantikai radar megnyitása">Radar megnyitása</button>
+          <button class="overview-map-close" id="overview-map-close" type="button" aria-label="Szemantikai radar bezárása">&#215;</button>
         </div>
-        <div class="overview-map-surface" id="overview-map-surface" tabindex="0" role="group" aria-label="Diagram overview. Click a node to focus it, or use arrow keys to pan."></div>
-        <div class="overview-map-hint" aria-hidden="true"><span>Click node</span><span>Drag to pan</span></div>
+        <div class="overview-map-surface" id="overview-map-surface" tabindex="0" role="group" aria-label="A diagram áttekintése. Kattintson egy csomópontra a kiemeléséhez, vagy mozgassa a nézetet a nyílbillentyűkkel."></div>
+        <div class="overview-map-hint" aria-hidden="true"><span>Kattintson egy csomópontra</span><span>Húzással mozgathatja a nézetet</span></div>
       </div>
-      <p class="overview-map-feedback no-print" id="overview-map-feedback" role="status" aria-live="polite" hidden>Semantic radar needs more MAP space.</p>
-      <button class="rail-reveal no-print" id="rail-reveal" type="button" hidden aria-controls="reader-rail" aria-expanded="false"><span class="rail-reveal-icon" aria-hidden="true"></span><span>Notes &amp; index</span></button>
-      <div class="diagram-nav no-print" role="toolbar" aria-label="Diagram view controls">
-        <button id="btn-route-probe" type="button" aria-label="Trace a directed route" aria-pressed="false" aria-controls="route-probe" title="Trace route (R)">ROUTE</button>
-        <button id="btn-overview-map" type="button" aria-label="Open semantic radar" aria-expanded="false" aria-controls="overview-map" title="Semantic radar (M)">MAP</button>
-        <button id="btn-semantic-lens" type="button" aria-label="Open semantic lens" aria-haspopup="dialog" aria-expanded="false" aria-pressed="false" aria-controls="semantic-lens" title="Semantic lens (L)">LENS</button>
-        <button id="btn-node-finder" type="button" aria-label="Find a node" aria-haspopup="dialog" aria-expanded="false" aria-controls="node-finder" title="Find a node (/)" data-node-finder-trigger><span class="diagram-nav-icon find" aria-hidden="true"></span></button>
-        <button id="btn-diagram-guide" type="button" aria-label="Open diagram guide" aria-haspopup="dialog" aria-expanded="false" aria-controls="diagram-guide" title="Diagram guide (?)"><span class="diagram-nav-icon guide" aria-hidden="true"></span></button>
-        <button data-view="out" type="button" aria-label="Zoom out" title="Zoom out (-)"><span class="diagram-nav-icon minus" aria-hidden="true"></span></button>
-        <button data-view="reset" type="button" aria-label="Reset diagram view" title="Reset view (0)"><span class="diagram-nav-detail" data-view-detail hidden>READ</span><span class="diagram-nav-percent" data-view-percent>100%</span></button>
-        <button data-view="in" type="button" aria-label="Zoom in" title="Zoom in (+)"><span class="diagram-nav-icon plus" aria-hidden="true"></span></button>
+      <p class="overview-map-feedback no-print" id="overview-map-feedback" role="status" aria-live="polite" hidden>A szemantikai radarnak több helyre van szüksége a térképen.</p>
+      <button class="rail-reveal no-print" id="rail-reveal" type="button" hidden aria-controls="reader-rail" aria-expanded="false"><span class="rail-reveal-icon" aria-hidden="true"></span><span>Jegyzetek és tárgymutató</span></button>
+      <div class="diagram-nav no-print" role="toolbar" aria-label="A diagram nézetének vezérlői">
+        <button id="btn-route-probe" type="button" aria-label="Irányított útvonal követése" aria-pressed="false" aria-controls="route-probe" title="Útvonal követése (R)">ÚTVONAL</button>
+        <button id="btn-overview-map" type="button" aria-label="Szemantikai radar megnyitása" aria-expanded="false" aria-controls="overview-map" title="Szemantikai radar (M)">TÉRKÉP</button>
+        <button id="btn-semantic-lens" type="button" aria-label="Szemantikai nézet megnyitása" aria-haspopup="dialog" aria-expanded="false" aria-pressed="false" aria-controls="semantic-lens" title="Szemantikai nézet (L)">NÉZET</button>
+        <button id="btn-node-finder" type="button" aria-label="Csomópont keresése" aria-haspopup="dialog" aria-expanded="false" aria-controls="node-finder" title="Csomópont keresése (/)" data-node-finder-trigger><span class="diagram-nav-icon find" aria-hidden="true"></span></button>
+        <button id="btn-diagram-guide" type="button" aria-label="A diagram útmutatójának megnyitása" aria-haspopup="dialog" aria-expanded="false" aria-controls="diagram-guide" title="Útmutató a diagramhoz (?)"><span class="diagram-nav-icon guide" aria-hidden="true"></span></button>
+        <button data-view="out" type="button" aria-label="Kicsinyítés" title="Kicsinyítés (-)"><span class="diagram-nav-icon minus" aria-hidden="true"></span></button>
+        <button data-view="reset" type="button" aria-label="A diagram nézetének visszaállítása" title="Nézet visszaállítása (0)"><span class="diagram-nav-detail" data-view-detail hidden>OLVASÁS</span><span class="diagram-nav-percent" data-view-percent>100%</span></button>
+        <button data-view="in" type="button" aria-label="Nagyítás" title="Nagyítás (+)"><span class="diagram-nav-icon plus" aria-hidden="true"></span></button>
       </div>
     </div>
 
     <aside class="reader-rail" id="reader-rail">
-    <div class="rail-controls no-print" role="toolbar" aria-label="Side panel">
-      <button class="rail-control" id="rail-placement" type="button" hidden aria-label="Move panel below the diagram" title="Move panel below the diagram" data-placement="right"><span class="rail-control-icon placement" aria-hidden="true"></span></button>
-      <button class="rail-control" id="rail-collapse" type="button" hidden aria-controls="reader-rail" aria-expanded="true" aria-label="Collapse side panel" title="Collapse side panel"><span class="rail-control-icon collapse" aria-hidden="true"></span></button>
+    <div class="rail-controls no-print" role="toolbar" aria-label="Oldalpanel">
+      <button class="rail-control" id="rail-placement" type="button" hidden aria-label="A panel áthelyezése a diagram alá" title="A panel áthelyezése a diagram alá" data-placement="right"><span class="rail-control-icon placement" aria-hidden="true"></span></button>
+      <button class="rail-control" id="rail-collapse" type="button" hidden aria-controls="reader-rail" aria-expanded="true" aria-label="Oldalpanel összecsukása" title="Oldalpanel összecsukása"><span class="rail-control-icon collapse" aria-hidden="true"></span></button>
     </div>
     <!-- Info Cards -->
     <div class="cards">
@@ -6573,7 +6604,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     </div>
     <nav class="node-outline no-print" id="node-outline" hidden aria-labelledby="node-outline-title">
       <div class="node-outline-head">
-        <strong id="node-outline-title">Node index</strong>
+        <strong id="node-outline-title">Csomópontjegyzék</strong>
         <span class="node-outline-count" id="node-outline-count"></span>
       </div>
       <ol class="node-outline-list" id="node-outline-list"></ol>

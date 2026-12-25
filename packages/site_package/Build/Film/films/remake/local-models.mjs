@@ -26,7 +26,7 @@ export default Object.fromEntries([hubFilm({
     title: 'Local models for TYPO3 work',
     audience: 'When a model on your own machine is worth it, and how TYPO3 uses it.',
     page: 10678,
-    slug: '/dev-tools/local-models',
+    slug: '/developers/local-models',
     url: `https://${LAB}/dev-tools/local-models/`,
     accent: '#a3e635',
     music: 'focus',   // F5 round 7: a developer film; it shares 'focus' with the skill films, ai and agentic-skills ('calm' is for the client and editor films)

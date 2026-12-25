@@ -32,7 +32,7 @@ export default Object.fromEntries([hubFilm({
     title: 'The right view for every record',
     audience: 'Records List Types, an extension for the TYPO3 Records module. For editors.',
     page: 1069,
-    slug: '/features/records-list',
+    slug: '/extensions/records-list',
     url: `${HOST}/features/records-list/`,
     accent: '#86efac',
     palette: ['#2c5a52', '#4a57ff', '#c7863f'],

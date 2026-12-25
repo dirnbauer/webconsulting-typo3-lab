@@ -382,6 +382,7 @@ After installing dependencies and running extension setup:
 
 ```bash
 ddev exec vendor/bin/typo3 sitepackage:seed-poppy
+ddev exec vendor/bin/typo3 sitepackage:seed-agent-nexus-modern
 ddev exec vendor/bin/typo3 cache:flush
 ```
 

@@ -8,6 +8,7 @@ extension-specific behaviour remains in each extension repository.
 |---|---|
 | [Kuma Health](kuma-health.md) | Private TYPO3 health checks, Uptime Kuma push setup and T3 Ops coverage. |
 | [Autotranslate](autotranslate.md) | One illustrated English story and its German translation. |
+| [Navigation](navigation.md) | Order, labels, moved pages, redirects and the feature list with screenshots. |
 | [Styled extensions](styled-extensions.md) | Install the demos, use the Solr exports and restore Nook's products and photos. |
 | [Nook catalogue](shop-catalogue.md) | Interior design problems behind the 200 demo products and their research sources. |
 | [Writing skills](content/writing-skills.md) | Review copy, create Desiderio pages and maintain the Skillflow writing list. |

@@ -27,7 +27,7 @@ assert.match(pin || '', /^[a-zA-Z0-9+/]{43}=$/);
       page.on('response', r => {
         if (r.status() >= 400) errors.add(r.status() + ' ' + new URL(r.url()).pathname);
       });
-      for (const path of ['/', '/de/', '/hu/', '/zh/', '/pricing/', '/features/', '/resources/hosting-with-coolify/', '/content-types/navigation-wayfinding/']) {
+      for (const path of ['/', '/de/', '/hu/', '/zh/', '/pricing/', '/extensions/', '/developers/hosting-with-coolify/', '/desiderio/content-elements/navigation-wayfinding/']) {
         const res = await page.goto(base + path, {waitUntil:'domcontentloaded'});
         assert.equal(res.headers()['x-lab-standby'], 'read-only');
         assert.equal(res.status(), 200);
@@ -44,7 +44,7 @@ assert.match(pin || '', /^[a-zA-Z0-9+/]{43}=$/);
         }));
         console.log(width,path,JSON.stringify(metrics));
         if (metrics.overflow > 1 || metrics.styles < 3 || !metrics.banner || metrics.failed) failed = true;
-        if (path === '/resources/hosting-with-coolify/') {
+        if (path === '/developers/hosting-with-coolify/') {
           for (const mode of ['light', 'dark']) {
             await page.evaluate(dark => document.documentElement.classList.toggle('dark',dark), mode === 'dark');
             await page.waitForFunction(mode => {

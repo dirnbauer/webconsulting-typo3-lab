@@ -42,11 +42,11 @@ final class ConvertClassicTextCommand extends Command
 
     /** @var list<string> */
     private const array SLUGS = [
-        '/content-types/navigation-wayfinding/wayfinding-patterns',
-        '/content-types/navigation-wayfinding/wayfinding-patterns/breadcrumb-trails',
-        '/content-types/navigation-wayfinding/wayfinding-patterns/breadcrumb-trails/truncation-behaviour',
-        '/content-types/navigation-wayfinding/wayfinding-patterns/breadcrumb-trails/truncation-behaviour/deeply-nested-example',
-        '/content-types/rte-combinations',
+        '/desiderio/content-elements/navigation-wayfinding/wayfinding-patterns',
+        '/desiderio/content-elements/navigation-wayfinding/wayfinding-patterns/breadcrumb-trails',
+        '/desiderio/content-elements/navigation-wayfinding/wayfinding-patterns/breadcrumb-trails/truncation-behaviour',
+        '/desiderio/content-elements/navigation-wayfinding/wayfinding-patterns/breadcrumb-trails/truncation-behaviour/deeply-nested-example',
+        '/desiderio/content-elements/rte-combinations',
     ];
 
     private bool $dryRun = false;

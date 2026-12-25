@@ -83,24 +83,13 @@ function memoryLanguages(string $dir): array
 
 /**
  * Keys that must never be pruned even if a dry run did not touch them
- * (navigation short labels, utility labels, and any key also in a fragment).
+ * (utility labels, and any key also in a fragment, such as the menu labels).
  *
  * @return array<string, true>
  */
 function protectedKeys(string $dir): array
 {
     $keep = [];
-    // DesiderioNavigationCommand::LABELS
-    $navFile = dirname(__DIR__, 2) . '/Classes/Command/DesiderioNavigationCommand.php';
-    if (is_file($navFile)) {
-        $code = (string)file_get_contents($navFile);
-        if (preg_match('/private const LABELS\s*=\s*\[(.*?)\];/s', $code, $m) === 1) {
-            preg_match_all("/=>\s*'([^']+)'/", $m[1], $vals);
-            foreach ($vals[1] as $label) {
-                $keep[TranslationMemory::key($label)] = true;
-            }
-        }
-    }
     // Keep any key present in lab-home.json or any *.d/*.json fragment
     $labHome = dirname(__DIR__, 2) . '/Resources/Private/Data/Content/desiderio/lab-home.json';
     if (is_file($labHome)) {

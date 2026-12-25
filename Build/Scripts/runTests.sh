@@ -47,7 +47,7 @@ case "${SUITE}" in
         vendor/bin/phpstan analyse --configuration=Build/phpstan/phpstan.neon --memory-limit=512M --no-progress
         ;;
     phpLint|lint)
-        find packages/site_package packages/webcon_open_data -name '*.php' -not -path '*/vendor/*' -print0 \
+        find packages/site_package packages/scheduler_advisor packages/webcon_open_data packages/webcon_jobapplications packages/webcon_secure_downloads packages/t3ops-monitoring -name '*.php' -not -path '*/vendor/*' -print0 \
             | xargs -0 -n 1 php -l
         ;;
     unit)
@@ -64,9 +64,14 @@ case "${SUITE}" in
         export typo3DatabaseHost="${typo3DatabaseHost:-db}"
         export typo3DatabaseUsername="${typo3DatabaseUsername:-root}"
         export typo3DatabasePassword="${typo3DatabasePassword:-root}"
-        export typo3DatabaseName="${typo3DatabaseName:-sitepackage_ft}"
-        if [[ "${typo3DatabaseName}" == "db" ]]; then
-            echo "typo3DatabaseName must not be the lab's database name (db)." >&2
+        if [[ -z "${typo3DatabaseName:-}" ]]; then
+            RUN_SUFFIX="$(php -r 'echo bin2hex(random_bytes(4));')"
+            export typo3DatabaseName="sitepackage_ft_${RUN_SUFFIX}"
+        else
+            export typo3DatabaseName
+        fi
+        if [[ "${typo3DatabaseName}" == "db" ]] || [[ ! "${typo3DatabaseName}" =~ ^[a-zA-Z0-9_]+$ ]]; then
+            echo "typo3DatabaseName must be an alphanumeric/underscore name and not 'db'." >&2
             exit 2
         fi
         status=0
@@ -76,11 +81,13 @@ case "${SUITE}" in
             # FUNCTIONAL_FILTER=<pattern> runs only the matching tests (phpunit --filter).
             vendor/bin/phpunit --configuration=Build/FunctionalTests.xml ${FUNCTIONAL_FILTER:+--filter="${FUNCTIONAL_FILTER}"} || status=$?
         fi
-        # The framework keeps one database per test class; drop this run's.
+        # The framework keeps one database per test class (<prefix>_ft<7 hex chars>); drop only this run's.
         if command -v mysql >/dev/null 2>&1; then
             for database in $(MYSQL_PWD="${typo3DatabasePassword}" mysql -h "${typo3DatabaseHost}" -u "${typo3DatabaseUsername}" -N \
-                -e "SHOW DATABASES LIKE '${typo3DatabaseName//_/\\_}\\_ft%'"); do
-                MYSQL_PWD="${typo3DatabasePassword}" mysql -h "${typo3DatabaseHost}" -u "${typo3DatabaseUsername}" -e "DROP DATABASE \`${database}\`"
+                -e "SHOW DATABASES LIKE '${typo3DatabaseName//_/\\_}\\_ft_______'"); do
+                if [[ "${database}" =~ ^${typo3DatabaseName}_ft[0-9a-f]{7}$ ]]; then
+                    MYSQL_PWD="${typo3DatabasePassword}" mysql -h "${typo3DatabaseHost}" -u "${typo3DatabaseUsername}" -e "DROP DATABASE \`${database}\`"
+                fi
             done
         fi
         exit "${status}"
@@ -92,7 +99,7 @@ case "${SUITE}" in
             YAML_FILE_COUNT=$((YAML_FILE_COUNT + 1))
         # Match the repository-owned scope used by PHP lint. Local packages/*
         # can contain ignored development checkouts with other YAML dialects.
-        done < <(find config packages/site_package packages/webcon_open_data -type f \( -name '*.yaml' -o -name '*.yml' \) \
+        done < <(find config packages/site_package packages/scheduler_advisor packages/webcon_open_data packages/webcon_jobapplications packages/webcon_secure_downloads packages/t3ops-monitoring -type f \( -name '*.yaml' -o -name '*.yml' \) \
             -not -path '*/vendor/*' -not -path '*/node_modules/*' -print0)
         echo "Validated ${YAML_FILE_COUNT} YAML files."
         ;;

@@ -48,6 +48,7 @@
                             <f:translate key="site_package.nook:{order.paymentLabels}.until" /> · {order.date.until}</p>
                     </f:if>
                     <f:if condition="{order.canceled_at}">
+                        <p class="nook-ack-error" id="ack-error-{order.uid}" role="alert"><f:translate key="site_package.nook:service.ackError" /></p>
                         <p role="status"><b><f:translate key="site_package.nook:service.ack" /></b> · {order.date.canceled_at}<br />
                             <f:translate key="site_package.nook:service.statement" /> {order.order_number} · {order.billing.name} · {order.billing.email}</p>
                     </f:if>

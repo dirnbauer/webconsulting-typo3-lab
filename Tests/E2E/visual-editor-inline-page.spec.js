@@ -1,7 +1,7 @@
 import { expect, test } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
 
-const slug = '/content-types/visual-editor-inline/';
+const slug = '/desiderio/content-elements/visual-editor-inline/';
 const counts = [
   ['.feature-cards__item', 3], ['.accordion__item', 3], ['.faq details', 4],
   ['.pricing-faq__item', 3], ['.tabs-section [role="tab"]', 3], ['.timeline__item', 4],

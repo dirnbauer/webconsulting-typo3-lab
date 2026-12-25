@@ -4,18 +4,18 @@ import { expect, test } from "@playwright/test";
 // The Developer tools section of the Desiderio site
 // (sitepackage:seed-developer-tools, translated with sitepackage:content:translate).
 const PAGES = [
-  "/dev-tools/",
-  "/dev-tools/openidea-t3-idea/",
-  "/dev-tools/t3-code/",
-  "/dev-tools/software-factories/",
-  "/dev-tools/software-factories/devin/",
-  "/dev-tools/local-models/",
-  "/dev-tools/local-models/inkling-small/",
-  "/dev-tools/local-models/qwen-4-35b/",
-  "/dev-tools/local-models/deepseek-v4-1-flash-1214/",
-  "/dev-tools/local-models/mistral-5-flash/",
-  "/dev-tools/local-models/mistral-5-nano/",
-  "/dev-tools/local-models/hardware/",
+  "/developers/",
+  "/developers/openidea-t3-idea/",
+  "/developers/t3-code/",
+  "/developers/software-factories/",
+  "/developers/software-factories/devin/",
+  "/developers/local-models/",
+  "/developers/local-models/inkling-small/",
+  "/developers/local-models/qwen-4-35b/",
+  "/developers/local-models/deepseek-v4-1-flash-1214/",
+  "/developers/local-models/mistral-5-flash/",
+  "/developers/local-models/mistral-5-nano/",
+  "/developers/local-models/hardware/",
 ];
 const LANGUAGES = ["", "/de", "/zh", "/hu"];
 
@@ -46,12 +46,12 @@ for (const prefix of LANGUAGES) {
 
       await expect(page.locator("h1")).toHaveCount(1);
       // The section's entry in the main menu (in the bar, in "More" or in the burger panel).
-      await expect(page.locator(`[data-d-primary-nav] a[href="${prefix}/dev-tools/"]`)).toHaveCount(1);
+      await expect(page.locator(`[data-d-primary-nav] a[href="${prefix}/developers/"]`)).toHaveCount(1);
       await expect(page.locator("main")).toContainText(/Sources|Quellen|来源|Források/);
 
       await page.waitForLoadState("load");
-      if (path.startsWith("/dev-tools/local-models/") && !path.endsWith("/hardware/")) {
-        if (path !== "/dev-tools/local-models/") {
+      if (path.startsWith("/developers/local-models/") && !path.endsWith("/hardware/")) {
+        if (path !== "/developers/local-models/") {
           const main = page.locator("main");
           await expect(main.locator(".stats__grid").first().locator(".stats__item")).toHaveCount(3);
           const video = main.locator("video.feature-video__native");
@@ -105,7 +105,7 @@ for (const prefix of LANGUAGES) {
 
   test(`${prefix || "/en"}: at 1280 px the header keeps one row and shows Developer tools in the bar`, async ({ page }) => {
     await page.setViewportSize({ width: 1280, height: 900 });
-    const response = await page.goto(`${prefix}/dev-tools/`, { waitUntil: "load" });
+    const response = await page.goto(`${prefix}/developers/`, { waitUntil: "load" });
     test.skip(response?.status() === 404, "The Developer tools section has not been seeded.");
     await page.evaluate(() => document.fonts.ready);
     const header = await page.evaluate((href) => {
@@ -117,14 +117,14 @@ for (const prefix of LANGUAGES) {
         inBar: link !== null && link.closest("[data-d-nav-more-list]") === null,
         rows: new Set(barItems.map((item) => Math.round(item.getBoundingClientRect().top))).size,
       };
-    }, `${prefix}/dev-tools/`);
+    }, `${prefix}/developers/`);
     expect(header.inBar).toBe(true);
     expect(header.rows).toBe(1);
   });
 }
 
 test("choosing a model changes the highlight in both figures", async ({ page }) => {
-  const response = await page.goto("/de/dev-tools/local-models/mistral-5-flash/");
+  const response = await page.goto("/de/developers/local-models/mistral-5-flash/");
   test.skip(response?.status() === 404, "The model guides have not been seeded.");
   const chart = page.locator(".lab-comparison");
   const picker = chart.getByRole("combobox", { name: "Modell hervorheben" });
@@ -137,7 +137,7 @@ test("choosing a model changes the highlight in both figures", async ({ page }) 
 
 test("the T3 Code guide stays legible when scrolling stops mid-reveal", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "no-preference" });
-  const response = await page.goto("/dev-tools/t3-code/");
+  const response = await page.goto("/developers/t3-code/");
   test.skip(response?.status() === 404, "The Developer tools section has not been seeded.");
   const section = page.locator(".textmedia--media-left > .desiderio-container").first();
   await expect(section).toBeAttached();

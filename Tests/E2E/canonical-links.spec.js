@@ -45,6 +45,7 @@ test("sitemaps exclude the recording parent, paid articles and the separate blog
     ["/de", "/winter-guide"],
     ["/blog", "/wintersachen-richtig-verstauen"],
     ["/blog/en", "/storing-winter-clothes-properly"],
+    ["/blog/hu", "/igy-tegyuk-el-a-teli-ruhakat"],
     ["/14", "/typo3-blog/"],
   ]) {
     const response = await request.get(prefix + "/sitemap-type/pages/sitemap.xml");

@@ -61,7 +61,7 @@ test.describe('rich text while it is edited', () => {
   }
 
   for (const [name, uid, path] of [
-    ['Split Text & Media (desiderio preset)', 1253, '/content-types/rte-combinations'],
+    ['Split Text & Media (desiderio preset)', 1253, '/desiderio/content-elements/rte-combinations'],
     ['classic text (default preset)', 1423, '/downloads'],
   ]) {
     test(`${name}: the Visual Editor shows the published look`, async ({ browser }, testInfo) => {
@@ -103,7 +103,7 @@ test.describe('rich text while it is edited', () => {
     // The reference: the element's saved HTML in a box on the published page, styled by the desiderio preset's
     // content stylesheet (the rich-text look most content blocks share), in this browser only. The form cannot know
     // which element a field belongs to; it shows that shared look, and nothing of the backend may leak into it.
-    const { page, context } = await published(browser, '/content-types/rte-combinations', 1360, testInfo);
+    const { page, context } = await published(browser, '/desiderio/content-elements/rte-combinations', 1360, testInfo);
     const html = await page.evaluate(() => document.querySelector('.textmedia__richtext').innerHTML);
     await page.addStyleTag({ content: sharedLookCss() });
     await page.evaluate((markup) => {
@@ -177,7 +177,7 @@ test.describe('rich text while it is edited', () => {
   });
 
   test('the Visual Editor\'s editor writes <em> and no list-item ids either', async () => {
-    const frame = await visualEditorFrame(backend, 1253, '/content-types/rte-combinations');
+    const frame = await visualEditorFrame(backend, 1253, '/desiderio/content-elements/rte-combinations');
     const data = await frame.evaluate(() => document.querySelector('.d-richtext .ck-editor__editable').ckeditorInstance.getData());
     expect(data).toContain('<em>');
     expect(data).not.toMatch(/<i[ >]/);

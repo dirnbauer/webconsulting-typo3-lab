@@ -27,7 +27,7 @@ use Webconsulting\WebconNewsletter\Domain\Repository\IssueRepository;
 use Webconsulting\WebconNewsletter\Transport\TransportFactory;
 
 /**
- * The data of the newsletter demo on /features/newsletter: the pages a sign-up
+ * The data of the newsletter demo on /extensions/newsletter: the pages a sign-up
  * ends on, the Powermail sample form and the issue "Lab letter, January 2027"
  * with eight items from pages and news of the lab.
  *
@@ -47,7 +47,7 @@ use Webconsulting\WebconNewsletter\Transport\TransportFactory;
 #[AsCommand(name: 'sitepackage:seed-newsletter', description: 'Write the pages, the Powermail form and the sample issue of the newsletter demo.')]
 final class SeedNewsletterCommand extends Command
 {
-    private const string FOLDER_SLUG = '/features/newsletter/records';
+    private const string FOLDER_SLUG = '/extensions/newsletter/records';
     private const string HOOKS = 't3lib/class.t3lib_tcemain.php';
 
     public function __construct(
@@ -139,7 +139,7 @@ final class SeedNewsletterCommand extends Command
         $allow = $production ? ['--allow-production' => true] : [];
         try {
             foreach ([
-                'newsletter:pages:seed' => ['--articles-page' => '992', '--contact-page' => '734', '--profile-page' => (string)($this->uid('pages', 'slug', '/desiderio/extensions/members/profile') ?? 0), '--print-settings' => true],
+                'newsletter:pages:seed' => ['--articles-page' => '992', '--contact-page' => '734', '--profile-page' => (string)($this->uid('pages', 'slug', '/extensions/members/profile') ?? 0), '--print-settings' => true],
                 'newsletter:powermail:seed' => [],
             ] as $name => $options) {
                 $command = $this->getApplication()?->find($name);

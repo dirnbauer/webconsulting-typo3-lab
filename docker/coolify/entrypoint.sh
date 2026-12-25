@@ -237,6 +237,10 @@ if [ "${TYPO3_CHAT_RELEASE:-1}" = "1" ]; then
         || echo "entrypoint: WARNING interrupted chat turns could not be released; they stay claimed" >&2
 fi
 
+# Nook is a simulation. Expire its private history and abandoned guest carts.
+su -s /bin/sh -c 'cd /var/www/html && php -d memory_limit=1536M vendor/bin/typo3 sitepackage:nook:cleanup --no-interaction' www-data \
+    || echo "entrypoint: WARNING Nook cleanup failed; retry sitepackage:nook:cleanup" >&2
+
 # Agent Nexus logs every protocol request and keeps the objects the demos create
 # (tasks, checkouts, mandates). Its scheduler task would never fire here (no
 # cron), so the retention settings are applied at start instead.

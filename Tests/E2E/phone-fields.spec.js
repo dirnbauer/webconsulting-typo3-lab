@@ -1,7 +1,7 @@
 import { expect, test } from "@playwright/test";
 
 test("Powermail explains invalid phone numbers before submission", async ({ page }) => {
-  await page.goto("/desiderio/forms/callback/", { waitUntil: "domcontentloaded" });
+  await page.goto("/extensions/powermail/forms/callback/", { waitUntil: "domcontentloaded" });
   const field = page.locator("#powermail_field_phone");
   const error = page.locator("#powermail_field_error_phone");
   await field.fill("abc");
@@ -13,7 +13,7 @@ test("Powermail explains invalid phone numbers before submission", async ({ page
 });
 
 test("Booking and callback forms preserve optional and required telephone fields", async ({ page }) => {
-  await page.goto("/content-types/leads-conversion/", { waitUntil: "domcontentloaded" });
+  await page.goto("/desiderio/content-elements/leads-conversion/", { waitUntil: "domcontentloaded" });
   const phones = page.locator('input[type="tel"][name$="[phone]"]');
   await expect(phones).toHaveCount(2);
   for (const phone of await phones.all()) {

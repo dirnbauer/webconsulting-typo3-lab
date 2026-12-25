@@ -21,6 +21,7 @@ import { HOST, hubFilm, shot } from './design-film.mjs';
 const BACKEND = 'TYPO3 backend';
 const SELECTION = shot('Backend/feature-easy-workspace-selection-440f2fe1.webp');
 const LANGUAGES = shot('Backend/feature-easy-workspace-languages-23de7971.webp');
+const TRANSLATE = shot('Backend/feature-easy-workspace-translate-f9f53a38.webp');
 const PUBLISHED = shot('Backend/feature-easy-workspace-published-f5f8a356.webp');
 
 export default Object.fromEntries([hubFilm({
@@ -29,7 +30,7 @@ export default Object.fromEntries([hubFilm({
     title: 'Easy Workspace: publish the page you are on',
     audience: 'For TYPO3 editors who work in a workspace.',
     page: 1071,
-    slug: '/features/easy-workspace',
+    slug: '/extensions/easy-workspace',
     url: `${HOST}/features/easy-workspace/`,
     accent: '#86efac',
     palette: ['#2c5a52', '#c7863f', '#4a57ff'],
@@ -65,6 +66,14 @@ export default Object.fromEntries([hubFilm({
             // "Publish 4 changes". "Translations": 24 px (…languages… 0.555,0.692,0.07,0.026).
             answer: { image: LANGUAGES, crop: [0.495, 0.425, 0.36, 0.525], textPx: 24, focus: 'bottom', highlight: [0.497, 0.68, 0.357, 0.19], title: `${BACKEND} · Easy Workspace · Translations` },
             say: 'Yes. Changes in other languages get their own section, and they publish with the rest.',
+        },
+        {
+            chapter: 'Also translate',
+            ask: 'Can it translate right after?',
+            // "Also translate" block with language pills (DE, ZH, HU) and "Publish & translate (2)":
+            // 24 px in the 2560x1600 capture, cropped at 1:1.
+            answer: { image: TRANSLATE, crop: [0.54, 0.085, 0.39, 0.515], textPx: 24, focus: 'bottom', highlight: [0.555, 0.428, 0.362, 0.160], title: `${BACKEND} · Easy Workspace · Publish & translate` },
+            say: 'With Autotranslate installed, tick Also translate, pick the languages and publish in one step.',
         },
         {
             chapter: 'After publishing',

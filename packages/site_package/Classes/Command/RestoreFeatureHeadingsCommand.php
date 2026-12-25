@@ -46,8 +46,8 @@ final class RestoreFeatureHeadingsCommand extends Command
                 $query->expr()->eq('sys_language_uid', 0),
                 $query->expr()->eq('t3ver_wsid', 0),
                 $query->expr()->in('slug', $query->createNamedParameter([
-                    '/features/records-list', '/features/records-list/',
-                    '/desiderio/extensions/blog', '/desiderio/extensions/blog/',
+                    '/extensions/records-list', '/extensions/records-list/',
+                    '/extensions/blog', '/extensions/blog/',
                 ], Connection::PARAM_STR_ARRAY)),
             )
             ->executeQuery()

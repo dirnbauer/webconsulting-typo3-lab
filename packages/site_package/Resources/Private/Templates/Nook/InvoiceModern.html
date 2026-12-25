@@ -169,10 +169,11 @@
     <f:if condition="{type} == 'contract'">
         <section class="terms">
             <h2><f:translate key="site_package.nook:service.terms" /></h2>
-            <f:for each="{0:'order',1:'conditions',2:'support',3:'privacy',4:'right',5:'returnPolicy',6:'model',7:'rights',8:'mediation'}" as="key">
-                <p><f:translate key="site_package.nook:service.{key}" /></p>
+            <f:for each="{terms}" as="paragraph">
+                <p>{paragraph}</p>
             </f:for>
-            <p>Internet Ombudsstelle · www.ombudsstelle.at · kontakt@ombudsstelle.at</p>
+            <p>webconsulting business services gmbh · Johann Nepomuk Berger-Straße 7/2/14, 7210 Mattersburg, AT · +43 2626 20156 · office@webconsulting.at</p>
+            <p>Internet Ombudsstelle · Ungargasse 64–66/3/404, 1030 Wien · +43 1 595 211 275 · www.ombudsstelle.at · kontakt@ombudsstelle.at</p>
         </section>
     </f:if>
 </body>

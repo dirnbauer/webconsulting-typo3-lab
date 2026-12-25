@@ -1,5 +1,5 @@
 # The same restriction applies to the results and their type 7384 suggestions.
-[traverse(page, "slug") == "/desiderio/extensions/events/solr-search"]
+[traverse(page, "slug") == "/extensions/events/solr-search"]
 plugin.tx_solr.view.partialRootPaths.220 = EXT:site_package/Resources/Private/Solr/Events/Partials/
 plugin.tx_solr.suggest {
   numberOfSuggestions = 4

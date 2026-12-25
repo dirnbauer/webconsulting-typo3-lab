@@ -111,8 +111,8 @@ values after updating from an older nr-llm release.
 
 ## The nr-llm manual
 
-`/features/nr-llm-manual` ("nr-llm: one AI setup for every extension") is one
-of the Desiderio /features pages. `desiderio:styleguide:seed` creates it with
+`/extensions/nr-llm-manual` ("nr-llm: one AI setup for every extension") is one
+of the Desiderio /extensions pages. `desiderio:styleguide:seed` creates it with
 the others, with live screenshots that
 `packages/desiderio/Build/Scripts/capture-feature-screenshots.mjs` takes from
 this lab. The former `sitepackage:seed-ai-manuals` command is gone.

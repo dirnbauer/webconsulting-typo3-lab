@@ -131,25 +131,28 @@ final class DeveloperToolsPayloadTest extends TestCase
     {
         $pages = array_values(array_filter(self::records(), static fn (array $record): bool => $record['table'] === 'pages'));
         self::assertSame([
-            '/dev-tools',
-            '/dev-tools/openidea-t3-idea',
-            '/dev-tools/t3-code',
-            '/dev-tools/software-factories',
-            '/dev-tools/software-factories/devin',
-            '/dev-tools/local-models',
-            '/dev-tools/local-models/inkling-small',
-            '/dev-tools/local-models/qwen-4-35b',
-            '/dev-tools/local-models/deepseek-v4-1-flash-1214',
-            '/dev-tools/local-models/mistral-5-flash',
-            '/dev-tools/local-models/mistral-5-nano',
-            '/dev-tools/local-models/hardware',
+            '/developers',
+            '/developers/scheduler-and-settings',
+            '/developers/scheduler-advisor',
+            '/developers/openidea-t3-idea',
+            '/developers/t3-code',
+            '/developers/claude-workflows',
+            '/developers/software-factories',
+            '/developers/software-factories/devin',
+            '/developers/local-models',
+            '/developers/local-models/inkling-small',
+            '/developers/local-models/qwen-4-35b',
+            '/developers/local-models/deepseek-v4-1-flash-1214',
+            '/developers/local-models/mistral-5-flash',
+            '/developers/local-models/mistral-5-nano',
+            '/developers/local-models/hardware',
         ], array_map(static fn (array $page): string => $page['set']['slug'], $pages));
         self::assertSame(self::ROOT, $pages[0]['pid'], 'the overview sits below the site root');
         foreach (array_slice($pages, 1) as $page) {
             self::assertStringStartsWith('@NEW_devtools_page_', (string)$page['pid']);
             self::assertSame(0, $page['set']['nav_hide'], 'every page is in the menu');
         }
-        self::assertSame(['root' => ['overview'], 'overview' => ['openidea', 't3code', 'factories', 'localmodels'], 'factories' => ['devin'], 'localmodels' => ['inkling', 'qwen', 'deepseek', 'mistralflash', 'mistralnano', 'hardware']], self::section()->pageOrder());
+        self::assertSame(['root' => ['overview'], 'overview' => ['scheduler', 'scheduleradvisor', 'openidea', 't3code', 'claudeworkflows', 'factories', 'localmodels'], 'factories' => ['devin'], 'localmodels' => ['inkling', 'qwen', 'deepseek', 'mistralflash', 'mistralnano', 'hardware']], self::section()->pageOrder());
     }
 
     public function testPagesComeFirstAndEveryReferenceNamesAnEarlierRecord(): void
@@ -274,7 +277,7 @@ final class DeveloperToolsPayloadTest extends TestCase
             foreach ($entries[1] as $entry) {
                 self::assertLessThanOrEqual(1, substr_count($entry, 'read on'), $record['key'] . ': ' . $entry);
                 if (str_contains($entry, 'href=') || str_contains($entry, 'read on')) {
-                    self::assertMatchesRegularExpression('#, read on (?:[56]|15|18) December 2026$#', $entry, $record['key']);
+                    self::assertMatchesRegularExpression('#, read on (?:[56]|15|18|25) December 2026$#', $entry, $record['key']);
                 }
             }
             preg_match_all('/href="([^"]+)"/', $html, $links);
@@ -326,8 +329,8 @@ final class DeveloperToolsPayloadTest extends TestCase
             self::assertContains($record['set']['layout'], [0, 1], (string)$record['key']);
         }
         $layouts = array_column(array_column(array_filter(self::records(), static fn (array $r): bool => $r['table'] === 'pages'), 'set'), 'layout', 'slug');
-        self::assertSame(1, $layouts['/dev-tools/local-models/inkling-small']);
-        self::assertSame(1, $layouts['/dev-tools/local-models/qwen-4-35b']);
+        self::assertSame(1, $layouts['/developers/local-models/inkling-small']);
+        self::assertSame(1, $layouts['/developers/local-models/qwen-4-35b']);
     }
 
     public function testOnlyElementsOfTheSeederWhoseBlockLeftTheYamlAreStale(): void

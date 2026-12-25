@@ -120,6 +120,23 @@ final readonly class DemoDelivery
         }
     }
 
+    /** Only the first successful withdrawal can trigger this, to the verified invoice recipient.
+     * @param array<string,mixed> $order
+     * @param callable(): Email $build
+     */
+    public function acknowledge(array $order, callable $build): bool
+    {
+        if (empty($order['invoice_sent_at']) || empty($order['canceled_at']) || empty($order['billing']['email'])) {
+            return false;
+        }
+        try {
+            return $this->send($build(), $order['billing']['email']);
+        } catch (\Throwable) {
+            // The withdrawal is already committed and its PDF remains available.
+            return false;
+        }
+    }
+
     private function send(Email $message, string $email): bool
     {
         try {

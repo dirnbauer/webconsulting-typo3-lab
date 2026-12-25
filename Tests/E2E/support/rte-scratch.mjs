@@ -11,7 +11,7 @@ import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const lab = join(dirname(fileURLToPath(import.meta.url)), '../../..');
-export const SCRATCH_SLUG = '/content-types/rte-parity-scratch';
+export const SCRATCH_SLUG = '/desiderio/content-elements/rte-parity-scratch';
 
 export function sql(query) {
   return execFileSync('ddev', ['mysql', '-N', '-B', '-e', query], { cwd: lab, encoding: 'utf8', maxBuffer: 64 * 1024 * 1024 });

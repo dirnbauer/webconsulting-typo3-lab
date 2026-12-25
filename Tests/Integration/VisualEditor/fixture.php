@@ -138,7 +138,7 @@ if ($mode === 'fixture') {
     $handler = dh([
         'pages' => ['NEWpage' => [
             'pid' => SHOWCASE, 'title' => 'VEE disposable integration ' . $run,
-            'slug' => '/content-types/visual-editor-inline/integration-' . $run,
+            'slug' => '/desiderio/content-elements/visual-editor-inline/integration-' . $run,
             'nav_hide' => 1, 'no_search' => 1, 'hidden' => 0, 'perms_everybody' => 31, 'TSconfig' => pageTsconfig(0),
         ]],
         'be_groups' => ['NEWgroup' => [

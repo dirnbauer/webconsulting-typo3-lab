@@ -8,7 +8,7 @@ const shot = (name, head, cue) => ({
 
 export default Object.fromEntries([hubFilm({
     id: 'newsletter', name: 'Newsletter', title: 'From pages to an inbox', page: 12160,
-    slug: '/features/newsletter', url, newFilm: true, music: 'focus', accent: '#a4e7da',
+    slug: '/extensions/newsletter', url, newFilm: true, music: 'focus', accent: '#a4e7da',
     audience: 'For editors who publish news on the web and by email.',
     description: '<p>Follow one issue from the first draft to the final checks. See how a broken link stops the handover and how to fix it. The demo sends no email.</p>',
     opening: {

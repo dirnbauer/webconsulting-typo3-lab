@@ -2,7 +2,7 @@
 //
 //   node Tests/E2E/support/rte-cta-contrast.mjs <out.json> [path]
 //
-// No login. On the published page (default /content-types/leads-conversion, which shows both), in the measuring
+// No login. On the published page (default /desiderio/content-elements/leads-conversion, which shows both), in the measuring
 // browser only: each preset of shadcn-theme.css is switched on through body[data-shadcn-preset] (plus the page's own
 // preset), light and dark, a span.text-muted is added to each description, and every text element of the two elements
 // is measured against the surface behind it (for a gradient, the worst of its colour stops).
@@ -15,7 +15,7 @@ const lab = join(dirname(fileURLToPath(import.meta.url)), '../../..');
 const require = createRequire(join(lab, 'package.json'));
 const { chromium } = require('@playwright/test');
 const base = process.env.PLAYWRIGHT_BASE_URL ?? 'https://webconsulting-typo3-lab.ddev.site';
-const [outFile, path = '/content-types/leads-conversion'] = process.argv.slice(2);
+const [outFile, path = '/desiderio/content-elements/leads-conversion'] = process.argv.slice(2);
 const theme = readFileSync(join(lab, 'packages/desiderio/Resources/Public/Css/shadcn-theme.css'), 'utf8');
 const PRESETS = ['(page)', '(theme default)', ...new Set([...theme.matchAll(/^body\[data-shadcn-preset="([^"]+)"\]/gm)].map((match) => match[1]))];
 

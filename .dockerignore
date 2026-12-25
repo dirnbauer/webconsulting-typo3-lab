@@ -34,13 +34,27 @@ config/system/settings.php
 *.sql
 *.sql.gz
 npm-debug.log*
+Build/backup/
+Build/.tarballs/
+.composer-redaktion-dev.*
+.openidea/
+.ruff_cache/
+.phpunit.result.cache
+**/be-password-*.txt
+**/install-tool-password-*.txt
+packages/site_package/Build/Film/
+packages/site_package/Resources/Private/Data/Content/canon.local.yaml
+public/typo3temp/
+public/uploads/
+public/_assets_install/
 
 # Local checkouts of separately versioned extensions. Production installs the
-# locked Git revisions through Composer instead of copying these worktrees; only
-# the site package is a path repository that the image needs.
+# locked Git revisions through Composer instead of copying these worktrees;
+# only the tracked path repositories listed below are needed by the image.
 packages/*
 !packages/site_package
 !packages/webcon_jobapplications
+!packages/scheduler_advisor
 !packages/webcon_open_data
 !packages/webcon_secure_downloads
 !packages/t3ops-monitoring

@@ -25,7 +25,7 @@ export default Object.fromEntries([hubFilm({
     title: 'Inkling Small on your desk',
     audience: 'What it takes to run it: a Mac Studio with 256 GB, or two DGX Sparks.',
     page: 10679,
-    slug: '/dev-tools/local-models/inkling-small',
+    slug: '/developers/local-models/inkling-small',
     url: `https://${URL}`,
     accent: '#a3e635',
     music: 'focus',   // F5 round 7: a developer film; it shares 'focus' with the skill films, ai and agentic-skills ('calm' is for the client and editor films)

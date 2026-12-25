@@ -1,6 +1,6 @@
 import { expect, test } from "@playwright/test";
 
-const base = "/desiderio/extensions/scorm/";
+const base = "/extensions/scorm/";
 
 async function course(page, slug) {
   await page.goto(base + slug + "/");
@@ -105,7 +105,7 @@ test("Styled extensions offers six lessons and a captioned film", async ({ page 
   for (const slug of ["family", "procrastination", "snack-safety", "klassenchat", "eltern", "unterricht"]) {
     await expect(page.locator(`main a[href="${base}${slug}/"]`).first()).toBeVisible();
   }
-  await expect(page.locator('main a[href="/desiderio/extensions/login/form/"]').first()).toBeVisible();
+  await expect(page.locator('main a[href="/extensions/login/form/"]').first()).toBeVisible();
   const video = page.locator("main video");
   await expect(video.locator("track[kind=captions]")).toHaveCount(4);
   await video.evaluate(async element => {

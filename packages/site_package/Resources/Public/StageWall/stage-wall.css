@@ -122,8 +122,10 @@
         background:
             radial-gradient(ellipse 55% 60% at var(--sw-mx, 50%) var(--sw-my, 0%), color-mix(in oklch, var(--foreground) 7%, transparent), transparent 72%),
             radial-gradient(42% 30% at 50% 72%, oklch(from var(--primary) l c h / clamp(0, c * 0.9, 0.14)), transparent 70%);
-        -webkit-mask-image: linear-gradient(to bottom, #000 70%, transparent);
-        mask-image: linear-gradient(to bottom, #000 70%, transparent);
+        /* The stage begins below the light of the header, so its own light
+           fades in from the top instead of starting on a straight edge. */
+        -webkit-mask-image: linear-gradient(to bottom, transparent, #000 9rem, #000 70%, transparent);
+        mask-image: linear-gradient(to bottom, transparent, #000 9rem, #000 70%, transparent);
     }
 
     &[data-sw-stage="none"]::after { content: none; }

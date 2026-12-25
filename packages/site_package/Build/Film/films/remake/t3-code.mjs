@@ -29,7 +29,7 @@ export default Object.fromEntries([hubFilm({
     title: 'T3 Code for TYPO3 work',
     audience: 'One desk for your coding agents, on desktop, web and phone.',
     page: 10677,
-    slug: '/dev-tools/t3-code',
+    slug: '/developers/t3-code',
     url: `https://${URL}`,
     accent: '#a3e635',
     music: 'focus',

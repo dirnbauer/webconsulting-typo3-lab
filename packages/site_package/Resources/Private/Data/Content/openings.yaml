@@ -1,5 +1,4 @@
 - key: earn
-  section: /pricing
   slug: /pricing/how-we-earn
   first: desiderio_hero
   original: Free software, paid care
@@ -43,7 +42,6 @@
       hu: Bemutató kérése
       zh: 申请演示
 - key: order
-  section: /pricing
   slug: /pricing/order
   first: desiderio_howtosteps
   original: How ordering works
@@ -86,8 +84,7 @@
       hu: Támogatási csomagok összehasonlítása
       zh: 比较支持方案
 - key: agencies
-  section: /target-groups
-  slug: /target-groups/for-agencies
+  slug: /pricing/packages/for-agencies
   first: desiderio_headersection
   original: Deliver fixed-price TYPO3 projects faster
   insert: false
@@ -116,7 +113,7 @@
       library: Library
       file: lib-hero-workshop-074283e5.webp
       alt: ''
-    link: /desiderio|/themes
+    link: /desiderio/themes
     link_text:
       en: Try the themes
       de: Themes ausprobieren
@@ -129,8 +126,7 @@
       hu: Támogatási csomagok összehasonlítása
       zh: 比较支持方案
 - key: inhouse
-  section: /target-groups
-  slug: /target-groups/for-inhouse-teams
+  slug: /pricing/packages/for-inhouse-teams
   first: desiderio_headersection
   original: Campaign pages without developer tickets
   insert: false
@@ -159,7 +155,7 @@
       library: Heroes
       file: hero-product-74e1a392.webp
       alt: ''
-    link: /features|/features/visual-editor
+    link: /extensions/visual-editor
     link_text:
       en: Explore Visual Editor
       de: Visual Editor ansehen
@@ -172,8 +168,7 @@
       hu: Támogatási csomagok összehasonlítása
       zh: 比较支持方案
 - key: solo
-  section: /target-groups
-  slug: /target-groups/for-freelancers
+  slug: /pricing/packages/for-freelancers
   first: desiderio_headersection
   original: A full design system for solo developers
   insert: false
@@ -208,15 +203,14 @@
       de: Desiderio holen
       hu: Desiderio letöltése
       zh: 获取 Desiderio
-    link2: /desiderio|/content-types
+    link2: /desiderio/content-elements
     link2_text:
       en: Browse content elements
       de: Content-Elemente ansehen
       hu: Tartalmi elemek böngészése
       zh: 浏览内容元素
 - key: suite
-  section: /target-groups
-  slug: /target-groups/for-typo3-suite-buyers
+  slug: /pricing/packages/for-typo3-suite-buyers
   first: desiderio_headersection
   original: Your Suite. Our tools. Personal support.
   insert: false
@@ -246,7 +240,7 @@
       library: Library
       file: lib-editorial-support-call-b3d1784f.webp
       alt: ''
-    link: /target-groups
+    link: /pricing/packages
     link_text:
       en: Explore team packages
       de: Pakete für Teams ansehen
@@ -259,8 +253,7 @@
       hu: Bemutató kérése
       zh: 申请演示
 - key: stories
-  section: /target-groups
-  slug: /target-groups/success-stories
+  slug: /resources/success-stories
   first: blog_posts
   original: ''
   insert: true
@@ -291,21 +284,20 @@
       library: Library
       file: lib-hero-onboarding-0d483242.webp
       alt: ''
-    link: /target-groups
+    link: /pricing/packages
     link_text:
       en: Explore team packages
       de: Pakete für Teams ansehen
       hu: Csapatcsomagok áttekintése
       zh: 查看团队方案
-    link2: /desiderio|/content-types
+    link2: /desiderio/content-elements
     link2_text:
       en: Browse content elements
       de: Content-Elemente ansehen
       hu: Tartalmi elemek böngészése
       zh: 浏览内容元素
 - key: forms
-  section: /desiderio
-  slug: /desiderio/forms
+  slug: /extensions/powermail/forms
   first: text
   original: Powermail form patterns
   insert: false
@@ -335,20 +327,19 @@
       library: Library
       file: lib-hero-quiet-desk-f18a180d.webp
       alt: ''
-    link: /desiderio|/desiderio/extensions|/desiderio/extensions/powermail
+    link: /extensions/powermail
     link_text:
       en: Explore Powermail
       de: Powermail kennenlernen
       hu: A Powermail bemutatása
       zh: 了解 Powermail
-    link2: /desiderio|/content-types
+    link2: /desiderio/content-elements
     link2_text:
       en: Browse content elements
       de: Content-Elemente ansehen
       hu: Tartalmi elemek böngészése
       zh: 浏览内容元素
 - key: news
-  section: /resources
   slug: /resources/news
   first: desiderio_headersection
   original: Desiderio news (demo)
@@ -378,20 +369,19 @@
       library: Heroes
       file: hero-home-e44c53bc.webp
       alt: ''
-    link: /desiderio|/desiderio/extensions|/desiderio/extensions/news
+    link: /extensions/news
     link_text:
       en: Explore News extension
       de: News-Extension ansehen
       hu: A hírbővítmény bemutatása
       zh: 了解新闻扩展
-    link2: /desiderio|/themes
+    link2: /desiderio/themes
     link2_text:
       en: Try the themes
       de: Themes ausprobieren
       hu: Témák kipróbálása
       zh: 试用主题
 - key: talk
-  section: /resources
   slug: /resources/usability-slogans
   first: desiderio_headersection
   original: Ten usability slogans, explained by Kurt Dirnbauer
@@ -422,13 +412,13 @@
       library: Library
       file: lib-editorial-workshop-wall-3d1334a5.webp
       alt: ''
-    link: /desiderio|/content-types
+    link: /desiderio/content-elements
     link_text:
       en: Browse content elements
       de: Content-Elemente ansehen
       hu: Tartalmi elemek böngészése
       zh: 浏览内容元素
-    link2: /desiderio|/themes
+    link2: /desiderio/themes
     link2_text:
       en: Try the themes
       de: Themes ausprobieren

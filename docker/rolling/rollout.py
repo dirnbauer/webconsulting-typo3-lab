@@ -25,7 +25,7 @@ HERE = Path(__file__).resolve().parent
 CACHE = '/var/www/html/var/cache'
 VOLUMES = {'/var/www/html/public/fileadmin', '/var/www/html/var',
            '/run/typo3-secrets', '/run/typo3-vault-secrets'}
-PATHS = ['/', '/de/', '/hu/', '/zh/', '/features/', '/content-types/navigation-wayfinding/']
+PATHS = ['/', '/de/', '/hu/', '/zh/', '/extensions/', '/desiderio/content-elements/navigation-wayfinding/']
 
 
 def require(ok, message):

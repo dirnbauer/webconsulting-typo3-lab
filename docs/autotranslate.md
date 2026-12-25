@@ -1,10 +1,10 @@
 # Autotranslate in Desiderio
 
-[The ferry that moved on paper](https://webconsulting-typo3-lab.ddev.site/desiderio/extensions/autotranslate/story/) and
-[Wie die Fähre auf dem Papier umzog](https://webconsulting-typo3-lab.ddev.site/de/desiderio/extensions/autotranslate/story/)
+[The ferry that moved on paper](https://webconsulting-typo3-lab.ddev.site/extensions/autotranslate/story/) and
+[Wie die Fähre auf dem Papier umzog](https://webconsulting-typo3-lab.ddev.site/de/extensions/autotranslate/story/)
 are two languages of one TYPO3 page. The English original has UID 12320.
-The [Autotranslate overview](https://webconsulting-typo3-lab.ddev.site/desiderio/extensions/autotranslate/)
-links to the story under Styled extensions.
+The [Autotranslate overview](https://webconsulting-typo3-lab.ddev.site/extensions/autotranslate/)
+links to the story under TYPO3 tools.
 
 ## Reproduce the offline example
 
