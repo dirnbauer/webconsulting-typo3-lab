@@ -1,78 +1,222 @@
+<html
+    xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers"
+    xmlns:be="http://typo3.org/ns/TYPO3/CMS/Backend/ViewHelpers"
+    xmlns:core="http://typo3.org/ns/TYPO3/CMS/Core/ViewHelpers"
+    data-namespace-typo3-fluid="true"
+>
+
 <f:layout name="Module" />
+
 <f:section name="Content">
-    <f:asset.css identifier="scheduler-advisor" href="EXT:scheduler_advisor/Resources/Public/Css/advisor.css" />
+    <f:asset.module identifier="@typo3/backend/element/status-indicator-element.js" />
+    <f:asset.module identifier="@typo3/scheduler/setup-check-button.js" />
     <f:asset.module identifier="@webconsulting/scheduler-advisor/advisor.js" />
-    <div class="scheduler-advisor">
-        <a class="btn btn-default float-end" href="{schedulerUrl}"><core:icon identifier="module-scheduler" size="small" /> Scheduler</a>
-        <h1><f:translate key="scheduler_advisor.module:title" /></h1>
-        <p><f:translate key="scheduler_advisor.module:description" /></p>
-        <form method="post" action="{url}" id="scheduler-advisor">
-            <f:if condition="{missing}">
-                <div class="card card-body mb-3">
-                    <div class="d-flex flex-wrap align-items-center gap-3">
-                        <f:if condition="{model}">
-                            <f:then>
-                                <button type="submit" class="btn btn-default" name="action" value="review"><f:translate key="scheduler_advisor.module:review" /></button>
-                                <div class="flex-grow-1"><strong>nr_llm · {model}</strong><br><f:translate key="scheduler_advisor.module:privacy" /></div>
-                            </f:then>
-                            <f:else><f:translate key="scheduler_advisor.module:unavailable" /></f:else>
-                        </f:if>
-                    </div>
-                    <f:if condition="{picks}">
-                        <p class="mt-2 mb-0"><f:translate key="scheduler_advisor.module:picks" /></p>
-                        <div class="d-flex gap-2 flex-wrap mt-2">
-                            <f:for each="{groups}" as="group">
-                                <f:for each="{group.jobs}" as="job">
-                                    <f:if condition="{job.advice}"><a href="#row-{job.id}">{job.title} {job.site} {job.parameters.selected_tables}</a></f:if>
-                                </f:for>
+
+    <h1><f:translate key="scheduler_advisor.module:title" /></h1>
+
+    <f:if condition="{cronMissing}">
+        <f:be.infobox state="{f:constant(name: 'TYPO3\CMS\Core\Type\ContextualFeedbackSeverity::WARNING')}" title="{f:translate(key: 'scheduler_advisor.module:noCron')}">
+            <p><f:translate key="scheduler_advisor.module:cron" /> <code>vendor/bin/typo3 scheduler:run</code></p>
+        </f:be.infobox>
+    </f:if>
+
+    <f:if condition="{picks}">
+        <f:be.infobox iconName="actions-sparkles" state="{f:constant(name: 'TYPO3\CMS\Core\Type\ContextualFeedbackSeverity::INFO')}" title="{f:translate(key: 'scheduler_advisor.module:picks')}">
+            <ol class="mb-2 ps-3">
+                <f:for each="{picks}" as="pick" iteration="rank">
+                    <li class="{f:if(condition: '!{rank.isLast}', then: 'mb-3')}">
+                        <strong>
+                            <f:if condition="{pick.targets.0.site}">{pick.name} · </f:if>
+                            <f:for each="{pick.targets}" as="target" iteration="link">
+                                <a href="#row-{target.id}" data-advisor-jump="job-{target.id}">{f:if(condition: target.site, then: target.site, else: pick.name)}</a><f:if condition="!{link.isLast}">, </f:if>
                             </f:for>
-                        </div>
-                    </f:if>
-                </div>
-                <div class="advisor-actions d-flex flex-wrap align-items-center gap-3 py-3">
-                    <button class="btn btn-primary" type="submit" name="action" value="create"><f:translate key="scheduler_advisor.module:create" /> <span data-count="" aria-live="polite"></span></button>
-                    <span><f:translate key="scheduler_advisor.module:hint" /></span>
-                </div>
-                <f:for each="{groups}" as="group">
-                    <fieldset class="mb-4">
-                        <legend class="d-flex align-items-center gap-2">{group.title} <span class="badge badge-default">{group.jobs -> f:count()}</span></legend>
-                        <f:if condition="{group.jobs}">
-                            <f:then>
-                                <label class="mb-2" hidden data-toggle-group=""><input class="form-check-input me-2" type="checkbox" /> <f:translate key="scheduler_advisor.module:all" /></label>
-                                <div class="card">
-                                    <f:for each="{group.jobs}" as="job">
-                                        <label class="advisor-row" id="row-{job.id}">
-                                            <f:if condition="{job.checked}"><f:then><input class="form-check-input" type="checkbox" name="jobs[]" value="{job.id}" checked="checked" /></f:then><f:else><input class="form-check-input" type="checkbox" name="jobs[]" value="{job.id}" /></f:else></f:if>
-                                            <span>
-                                                <strong>{job.title} {job.site}</strong>
-                                                <span class="badge badge-default">{job.when.extension}</span>
-                                                <f:if condition="{job.when.multilingual}"><span class="badge badge-info"><f:translate key="scheduler_advisor.module:multilingual" /></span></f:if>
-                                                <f:if condition="{job.when.setting}"><small>{job.when.setting.0} = {job.when.setting.1}</small></f:if>
-                                                <span class="d-block">{job.reason}</span>
-                                                <f:if condition="{job.defaults}"><code>{job.defaults}</code></f:if>
-                                                <f:if condition="{job.advice}"><span class="d-block mt-2"><span class="badge badge-info">nr_llm</span> {job.advice}</span></f:if>
-                                            </span>
-                                            <span class="advisor-time"><strong class="d-block">{job.frequency}</strong><code>{job.cron}</code></span>
-                                        </label>
-                                    </f:for>
-                                </div>
-                            </f:then>
-                            <f:else><p><f:translate key="scheduler_advisor.module:empty" /></p></f:else>
-                        </f:if>
-                    </fieldset>
-                </f:for>
-            </f:if>
-        </form>
-        <details class="mb-4">
-            <summary><strong><f:translate key="scheduler_advisor.module:existing" /> ({existing -> f:count()})</strong></summary>
-            <ul class="mt-2">
-                <f:for each="{existing}" as="job">
-                    <li>#{job.existing} · {job.title} {job.site} {job.parameters.selected_tables} <code>{job.currentCron}</code>
-                        <f:if condition="{job.disabled}"><span class="badge badge-warning"><f:translate key="scheduler_advisor.module:disabled" /></span></f:if>
+                        </strong>
+                        <span class="badge badge-default">{pick.frequency}</span>
+                        <div>{pick.reason}</div>
+                        <div><span class="badge badge-info"><f:translate key="scheduler_advisor.module:aiCheck" /></span> {pick.check}</div>
                     </li>
                 </f:for>
-            </ul>
-        </details>
-        <p><f:translate key="scheduler_advisor.module:cron" /> <code>vendor/bin/typo3 scheduler:run</code></p>
+            </ol>
+            <small>{model} · <f:translate key="scheduler_advisor.module:aiNote" /></small>
+        </f:be.infobox>
+    </f:if>
+
+    <f:if condition="{missing}">
+        <f:then>
+            <p><f:translate key="scheduler_advisor.module:description" /> <f:translate key="scheduler_advisor.module:hint" /></p>
+            <div class="form-row">
+                <div class="form-group">
+                    <label class="form-label" for="advisor-filter"><f:translate key="scheduler_advisor.module:filter" /></label>
+                    <input type="search" size="40" id="advisor-filter" class="form-control" autocomplete="off" placeholder="{f:translate(key: 'scheduler_advisor.module:filterHint')}" />
+                </div>
+            </div>
+            <p id="advisor-no-match" role="status" hidden><f:translate key="scheduler_advisor.module:noMatch" /></p>
+
+            <form method="post" action="{url}" id="scheduler-advisor" data-label-selected="{f:translate(key: 'scheduler_advisor.module:selected')}">
+                <f:for each="{groups}" as="group" key="tier">
+                    <f:render section="Group" arguments="{group: group, tier: tier}" />
+                </f:for>
+            </form>
+        </f:then>
+        <f:else>
+            <f:be.infobox state="{f:constant(name: 'TYPO3\CMS\Core\Type\ContextualFeedbackSeverity::OK')}" title="{f:translate(key: 'scheduler_advisor.module:allSet')}">
+                <p><f:translate key="scheduler_advisor.module:allSetText" /></p>
+            </f:be.infobox>
+        </f:else>
+    </f:if>
+
+    <f:if condition="{existing}">
+        <f:render section="Existing" arguments="{existing: existing, returnUrl: url}" />
+    </f:if>
+</f:section>
+
+<f:section name="Group">
+    <div class="panel panel-default" data-advisor-group="{tier}" data-multi-record-selection-identifier="advisor-{tier}">
+        <div class="panel-heading">
+            <div class="panel-heading-row">
+                <button
+                    type="button"
+                    class="panel-button{f:if(condition: '!{group.open}', then: ' collapsed')}"
+                    data-bs-toggle="collapse"
+                    data-bs-target="#advisor-{tier}"
+                    aria-controls="advisor-{tier}"
+                    aria-expanded="{f:if(condition: group.open, then: 'true', else: 'false')}"
+                >
+                    <span class="caret"></span>
+                    <span class="panel-title">
+                        <strong>{group.title}</strong> <span class="badge badge-pill badge-default" data-advisor-total>{group.jobs -> f:count()}</span>
+                        <span class="d-block text-variant">{group.text}</span>
+                    </span>
+                </button>
+                <f:if condition="{group.jobs}">
+                    <div class="panel-badge"><span class="badge badge-primary" data-advisor-selected hidden></span></div>
+                    <div class="panel-actions">
+                        <button type="button" class="btn btn-default btn-sm" data-advisor-toggle="check">
+                            <core:icon identifier="actions-selection-elements-all" size="small" /> <f:translate key="scheduler_advisor.module:all" />
+                        </button>
+                        <button type="button" class="btn btn-default btn-sm" data-advisor-toggle="uncheck" hidden>
+                            <core:icon identifier="actions-selection-elements-none" size="small" /> <f:translate key="scheduler_advisor.module:clear" />
+                        </button>
+                    </div>
+                </f:if>
+            </div>
+        </div>
+        <div class="panel-collapse collapse{f:if(condition: group.open, then: ' show')}" id="advisor-{tier}">
+            <f:if condition="{group.jobs}">
+                <f:then>
+                    <div class="table-fit">
+                        <table class="table table-striped table-hover">
+                            <thead>
+                                <tr>
+                                    <th class="col-checkbox"><span class="visually-hidden"><f:translate key="scheduler_advisor.module:create" /></span></th>
+                                    <th class="col-task"><f:translate key="scheduler_advisor.module:task" /></th>
+                                    <th class="col-state"><f:translate key="scheduler_advisor.module:detected" /></th>
+                                    <th class="col-state"><f:translate key="scheduler_advisor.module:schedule" /></th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <f:for each="{group.jobs}" as="job">
+                                    <f:render section="Job" arguments="{job: job}" />
+                                </f:for>
+                            </tbody>
+                        </table>
+                    </div>
+                </f:then>
+                <f:else>
+                    <div class="panel-body"><f:translate key="scheduler_advisor.module:empty" /></div>
+                </f:else>
+            </f:if>
+        </div>
     </div>
 </f:section>
+
+<f:section name="Job">
+    <tr id="row-{job.id}" data-multi-record-selection-element="true"{f:if(condition: job.checked, then: ' class="active"')}>
+        <td class="col-checkbox">
+            <span class="form-check form-check-type-toggle">
+                <input type="checkbox" class="form-check-input t3js-multi-record-selection-check" id="job-{job.id}" name="jobs[]" value="{job.id}" {f:if(condition: job.checked, then: 'checked')} />
+            </span>
+        </td>
+        <td class="col-task">
+            <label for="job-{job.id}"><strong>{job.name}</strong></label>
+            <f:if condition="{job.site}"><span class="badge badge-default">{job.site}</span></f:if>
+            <div class="text-variant">{job.reason}</div>
+            <f:if condition="{job.aiCheck}">
+                <div class="mt-1">
+                    <span class="badge badge-info"><core:icon identifier="actions-sparkles" size="small" /> <f:translate key="scheduler_advisor.module:aiCheck" /></span>
+                    {job.aiCheck}
+                </div>
+            </f:if>
+            <details class="mt-1">
+                <summary><f:translate key="scheduler_advisor.module:settings" /></summary>
+                <div><f:translate key="scheduler_advisor.module:task" />: {job.title}</div>
+                <f:for each="{job.settings}" as="value" key="setting">
+                    <div><code>{setting}</code> {value}</div>
+                </f:for>
+            </details>
+        </td>
+        <td class="col-state">
+            <span class="badge badge-default">{job.when.extension}</span>
+            <f:if condition="{job.when.setting}"><div><code>{job.when.setting.0} = {job.when.setting.1}</code></div></f:if>
+            <f:if condition="{job.when.multilingual}"><div><span class="badge badge-default"><f:translate key="scheduler_advisor.module:multilingual" /></span></div></f:if>
+        </td>
+        <td class="col-state text-nowrap">
+            {job.frequency}
+            <div><code>{job.cron}</code></div>
+        </td>
+    </tr>
+</f:section>
+
+<f:section name="Existing">
+    <div class="panel panel-default">
+        <div class="panel-heading">
+            <div class="panel-heading-row">
+                <button type="button" class="panel-button collapsed" data-bs-toggle="collapse" data-bs-target="#advisor-existing" aria-controls="advisor-existing" aria-expanded="false">
+                    <span class="caret"></span>
+                    <span class="panel-title">
+                        <strong><f:translate key="scheduler_advisor.module:existing" /></strong> <span class="badge badge-pill badge-default">{existing -> f:count()}</span>
+                    </span>
+                </button>
+            </div>
+        </div>
+        <div class="panel-collapse collapse" id="advisor-existing">
+            <div class="table-fit">
+                <table class="table table-striped table-hover">
+                    <thead>
+                        <tr>
+                            <th class="col-task"><f:translate key="scheduler_advisor.module:task" /></th>
+                            <th class="col-state"><f:translate key="scheduler_advisor.module:status" /></th>
+                            <th class="col-state"><f:translate key="scheduler_advisor.module:schedule" /></th>
+                            <th class="col-control"></th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <f:for each="{existing}" as="job">
+                            <tr>
+                                <td class="col-task">
+                                    <strong>{job.name}</strong>
+                                    <f:if condition="{job.site}"><span class="badge badge-default">{job.site}</span></f:if>
+                                    <div class="text-variant">{job.title} [{job.existing}]</div>
+                                </td>
+                                <td class="col-state">
+                                    <span class="badge badge-default">
+                                        <typo3-backend-status-indicator state="{f:if(condition: job.disabled, then: 'disabled', else: 'active')}"></typo3-backend-status-indicator>
+                                        <f:translate key="scheduler_advisor.module:{f:if(condition: job.disabled, then: 'disabled', else: 'active')}" />
+                                    </span>
+                                </td>
+                                <td class="col-state text-nowrap">{job.frequency}<div><code>{job.currentCron}</code></div></td>
+                                <td class="col-control">
+                                    <be:link.editRecord uid="{job.existing}" table="tx_scheduler_task" returnUrl="{returnUrl}" class="btn btn-default" title="{f:translate(key: 'scheduler_advisor.module:edit')}">
+                                        <core:icon identifier="actions-open" />
+                                    </be:link.editRecord>
+                                </td>
+                            </tr>
+                        </f:for>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</f:section>
+
+</html>

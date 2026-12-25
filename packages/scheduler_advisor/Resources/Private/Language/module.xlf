@@ -9,7 +9,7 @@
         <source>Scheduler recommendations</source>
       </trans-unit>
       <trans-unit id="description">
-        <source>Local rules check active extensions, site languages and settings. Select the missing tasks you need.</source>
+        <source>Based on your extensions, site languages and settings, these recurring tasks are missing. Select the ones you need.</source>
       </trans-unit>
       <trans-unit id="essential">
         <source>Essential</source>
@@ -30,16 +30,22 @@
         <source>For an optional AI review, set an active nr_llm configuration in Scheduler Advisor settings.</source>
       </trans-unit>
       <trans-unit id="picks">
-        <source>AI suggestions to review first. Your selection is unchanged.</source>
+        <source>AI review priorities</source>
+      </trans-unit>
+      <trans-unit id="aiCheck">
+        <source>Before enabling</source>
+      </trans-unit>
+      <trans-unit id="aiNote">
+        <source>Based on the task catalog. Your selection is unchanged.</source>
       </trans-unit>
       <trans-unit id="create">
         <source>Create selected tasks</source>
       </trans-unit>
       <trans-unit id="hint">
-        <source>Created disabled. Review schedules and retention in Scheduler before enabling.</source>
+        <source>New tasks start disabled, so you can review the schedule and retention period in Scheduler first.</source>
       </trans-unit>
       <trans-unit id="all">
-        <source>Select this group</source>
+        <source>Select all</source>
       </trans-unit>
       <trans-unit id="multilingual">
         <source>Multilingual site</source>
@@ -54,7 +60,7 @@
         <source>Disabled</source>
       </trans-unit>
       <trans-unit id="cron">
-        <source>Set the server to run this command every minute.</source>
+        <source>For tasks to run on time, the server must run this command every minute:</source>
       </trans-unit>
       <trans-unit id="created">
         <source>Created %d disabled tasks. Open Scheduler to review and enable them.</source>
@@ -82,6 +88,63 @@
       </trans-unit>
       <trans-unit id="hourly">
         <source>Hourly</source>
+      </trans-unit>
+      <trans-unit id="essentialText">
+        <source>Without these, functions stall or data stays longer than it should.</source>
+      </trans-unit>
+      <trans-unit id="recommendedText">
+        <source>Keep the system tidy and up to date.</source>
+      </trans-unit>
+      <trans-unit id="optionalText">
+        <source>Useful in some projects. Check first whether you need them.</source>
+      </trans-unit>
+      <trans-unit id="clear">
+        <source>Clear selection</source>
+      </trans-unit>
+      <trans-unit id="selected">
+        <source>%d selected</source>
+      </trans-unit>
+      <trans-unit id="filter">
+        <source>Filter tasks</source>
+      </trans-unit>
+      <trans-unit id="filterHint">
+        <source>Name, extension or command</source>
+      </trans-unit>
+      <trans-unit id="noMatch">
+        <source>No task matches this filter.</source>
+      </trans-unit>
+      <trans-unit id="task">
+        <source>Task</source>
+      </trans-unit>
+      <trans-unit id="detected">
+        <source>Suggested because of</source>
+      </trans-unit>
+      <trans-unit id="schedule">
+        <source>Schedule</source>
+      </trans-unit>
+      <trans-unit id="status">
+        <source>Status</source>
+      </trans-unit>
+      <trans-unit id="active">
+        <source>Active</source>
+      </trans-unit>
+      <trans-unit id="edit">
+        <source>Edit task</source>
+      </trans-unit>
+      <trans-unit id="settings">
+        <source>Settings</source>
+      </trans-unit>
+      <trans-unit id="openScheduler">
+        <source>Open Scheduler</source>
+      </trans-unit>
+      <trans-unit id="noCron">
+        <source>No automatic Scheduler run in the last hour</source>
+      </trans-unit>
+      <trans-unit id="allSet">
+        <source>No tasks are missing</source>
+      </trans-unit>
+      <trans-unit id="allSetText">
+        <source>Every task suggested for this installation is already in Scheduler.</source>
       </trans-unit>
     </body>
   </file>

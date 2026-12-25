@@ -1,5 +1,11 @@
 {
     "cache": {
+        "name": {
+            "en": "Clear expired cache entries",
+            "de": "Abgelaufene Cache-Einträge löschen",
+            "zh": "清除过期缓存条目",
+            "hu": "Lejárt gyorsítótár-bejegyzések törlése"
+        },
         "tier": "essential",
         "type": "TYPO3\\CMS\\Scheduler\\Task\\CachingFrameworkGarbageCollectionTask",
         "when": {
@@ -15,6 +21,12 @@
         }
     },
     "mask-ips": {
+        "name": {
+            "en": "Anonymise IP addresses in the log",
+            "de": "IP-Adressen im Protokoll anonymisieren",
+            "zh": "匿名化日志中的 IP 地址",
+            "hu": "IP-címek anonimizálása a naplóban"
+        },
         "tier": "essential",
         "type": "TYPO3\\CMS\\Scheduler\\Task\\IpAnonymizationTask",
         "when": {
@@ -34,6 +46,12 @@
         }
     },
     "solr-index": {
+        "name": {
+            "en": "Update the search index",
+            "de": "Suchindex aktualisieren",
+            "zh": "更新搜索索引",
+            "hu": "Keresési index frissítése"
+        },
         "tier": "essential",
         "type": "ApacheSolrForTypo3\\Solr\\Task\\IndexQueueWorkerTask",
         "when": {
@@ -52,6 +70,12 @@
         }
     },
     "solr-events": {
+        "name": {
+            "en": "Process search index changes",
+            "de": "Änderungen für den Suchindex verarbeiten",
+            "zh": "处理搜索索引变更",
+            "hu": "A keresési index változásainak feldolgozása"
+        },
         "tier": "essential",
         "type": "ApacheSolrForTypo3\\Solr\\Task\\EventQueueWorkerTask",
         "when": {
@@ -73,6 +97,12 @@
         }
     },
     "mailer:spool:send": {
+        "name": {
+            "en": "Send queued emails",
+            "de": "Wartende E-Mails versenden",
+            "zh": "发送排队中的邮件",
+            "hu": "Várakozó e-mailek küldése"
+        },
         "tier": "essential",
         "type": "mailer:spool:send",
         "when": {
@@ -91,6 +121,12 @@
         }
     },
     "staticfilecache:boostQueue": {
+        "name": {
+            "en": "Rebuild static pages",
+            "de": "Statische Seiten neu erzeugen",
+            "zh": "重新生成静态页面",
+            "hu": "Statikus oldalak újragenerálása"
+        },
         "tier": "essential",
         "type": "staticfilecache:boostQueue",
         "when": {
@@ -112,6 +148,12 @@
         }
     },
     "workspace:autopublish": {
+        "name": {
+            "en": "Publish workspaces on schedule",
+            "de": "Arbeitsbereiche termingerecht veröffentlichen",
+            "zh": "按计划发布工作区",
+            "hu": "Munkaterületek ütemezett közzététele"
+        },
         "tier": "recommended",
         "type": "workspace:autopublish",
         "when": {
@@ -126,6 +168,12 @@
         }
     },
     "cleanup:previewlinks": {
+        "name": {
+            "en": "Delete expired preview links",
+            "de": "Abgelaufene Vorschau-Links löschen",
+            "zh": "删除过期的预览链接",
+            "hu": "Lejárt előnézeti hivatkozások törlése"
+        },
         "tier": "recommended",
         "type": "cleanup:previewlinks",
         "when": {
@@ -140,6 +188,12 @@
         }
     },
     "language:update": {
+        "name": {
+            "en": "Update backend translations",
+            "de": "Backend-Übersetzungen aktualisieren",
+            "zh": "更新后台翻译",
+            "hu": "A backend fordításainak frissítése"
+        },
         "tier": "recommended",
         "type": "language:update",
         "when": {
@@ -155,6 +209,12 @@
         }
     },
     "autotranslate:batch:run": {
+        "name": {
+            "en": "Process queued translations",
+            "de": "Wartende Übersetzungen verarbeiten",
+            "zh": "处理排队中的翻译",
+            "hu": "Várakozó fordítások feldolgozása"
+        },
         "tier": "recommended",
         "type": "autotranslate:batch:run",
         "when": {
@@ -173,6 +233,12 @@
         }
     },
     "referenceindex:update": {
+        "name": {
+            "en": "Repair the reference index",
+            "de": "Referenzindex reparieren",
+            "zh": "修复引用索引",
+            "hu": "Hivatkozási index javítása"
+        },
         "tier": "optional",
         "type": "referenceindex:update",
         "when": {
@@ -187,6 +253,12 @@
         }
     },
     "redirects:checkintegrity": {
+        "name": {
+            "en": "Check redirects for conflicts",
+            "de": "Weiterleitungen auf Konflikte prüfen",
+            "zh": "检查重定向冲突",
+            "hu": "Átirányítások ütközéseinek ellenőrzése"
+        },
         "tier": "recommended",
         "type": "redirects:checkintegrity",
         "when": {
@@ -201,6 +273,12 @@
         }
     },
     "form:maillog:check": {
+        "name": {
+            "en": "Monitor form emails",
+            "de": "Formular-Mails überwachen",
+            "zh": "监控表单邮件",
+            "hu": "Űrlap-e-mailek figyelése"
+        },
         "tier": "recommended",
         "type": "form:maillog:check",
         "when": {
@@ -218,6 +296,12 @@
         }
     },
     "powermail:cleanupExports": {
+        "name": {
+            "en": "Delete old Powermail exports",
+            "de": "Alte Powermail-Exporte löschen",
+            "zh": "删除旧的 Powermail 导出文件",
+            "hu": "Régi Powermail-exportok törlése"
+        },
         "tier": "essential",
         "type": "powermail:cleanupExports",
         "when": {
@@ -235,6 +319,12 @@
         }
     },
     "prune-sys_log": {
+        "name": {
+            "en": "Clean up the system log",
+            "de": "Systemprotokoll aufräumen",
+            "zh": "清理系统日志",
+            "hu": "Rendszernapló tisztítása"
+        },
         "tier": "recommended",
         "type": "TYPO3\\CMS\\Scheduler\\Task\\TableGarbageCollectionTask",
         "when": {
@@ -253,6 +343,12 @@
         }
     },
     "prune-sys_history": {
+        "name": {
+            "en": "Clean up the edit history",
+            "de": "Änderungsverlauf aufräumen",
+            "zh": "清理编辑历史",
+            "hu": "Szerkesztési előzmények tisztítása"
+        },
         "tier": "recommended",
         "type": "TYPO3\\CMS\\Scheduler\\Task\\TableGarbageCollectionTask",
         "when": {
@@ -271,6 +367,12 @@
         }
     },
     "prune-sys_http_report": {
+        "name": {
+            "en": "Clean up browser security reports",
+            "de": "Sicherheitsberichte der Browser aufräumen",
+            "zh": "清理浏览器安全报告",
+            "hu": "Böngészők biztonsági jelentéseinek tisztítása"
+        },
         "tier": "recommended",
         "type": "TYPO3\\CMS\\Scheduler\\Task\\TableGarbageCollectionTask",
         "when": {
@@ -289,6 +391,12 @@
         }
     },
     "prune-tx_powermail_domain_model_mail": {
+        "name": {
+            "en": "Delete old Powermail submissions",
+            "de": "Alte Powermail-Einsendungen löschen",
+            "zh": "删除旧的 Powermail 提交记录",
+            "hu": "Régi Powermail-beküldések törlése"
+        },
         "tier": "essential",
         "type": "TYPO3\\CMS\\Scheduler\\Task\\TableGarbageCollectionTask",
         "when": {
@@ -307,6 +415,12 @@
         }
     },
     "prune-tx_powermail_domain_model_answer": {
+        "name": {
+            "en": "Delete old Powermail answers",
+            "de": "Alte Powermail-Antworten löschen",
+            "zh": "删除旧的 Powermail 回答",
+            "hu": "Régi Powermail-válaszok törlése"
+        },
         "tier": "essential",
         "type": "TYPO3\\CMS\\Scheduler\\Task\\TableGarbageCollectionTask",
         "when": {
@@ -325,6 +439,12 @@
         }
     },
     "prune-tx_solr_statistics": {
+        "name": {
+            "en": "Clean up search statistics",
+            "de": "Suchstatistik aufräumen",
+            "zh": "清理搜索统计",
+            "hu": "Keresési statisztika tisztítása"
+        },
         "tier": "recommended",
         "type": "TYPO3\\CMS\\Scheduler\\Task\\TableGarbageCollectionTask",
         "when": {
@@ -343,6 +463,12 @@
         }
     },
     "prune-tx_autotranslate_log": {
+        "name": {
+            "en": "Clean up the translation log",
+            "de": "Übersetzungsprotokoll aufräumen",
+            "zh": "清理翻译日志",
+            "hu": "Fordítási napló tisztítása"
+        },
         "tier": "recommended",
         "type": "TYPO3\\CMS\\Scheduler\\Task\\TableGarbageCollectionTask",
         "when": {
@@ -361,6 +487,12 @@
         }
     },
     "prune-tx_securedownloads_domain_model_log": {
+        "name": {
+            "en": "Clean up the download log",
+            "de": "Download-Protokoll aufräumen",
+            "zh": "清理下载日志",
+            "hu": "Letöltési napló tisztítása"
+        },
         "tier": "recommended",
         "type": "TYPO3\\CMS\\Scheduler\\Task\\TableGarbageCollectionTask",
         "when": {
@@ -379,6 +511,12 @@
         }
     },
     "prune-tx_apicore_rate_limit": {
+        "name": {
+            "en": "Clean up API rate limits",
+            "de": "API-Zugriffslimits aufräumen",
+            "zh": "清理 API 限流记录",
+            "hu": "API-korlátozási bejegyzések tisztítása"
+        },
         "tier": "recommended",
         "type": "TYPO3\\CMS\\Scheduler\\Task\\TableGarbageCollectionTask",
         "when": {
@@ -397,6 +535,12 @@
         }
     },
     "recycled-files": {
+        "name": {
+            "en": "Empty file recycler folders",
+            "de": "Papierkorb-Ordner der Dateien leeren",
+            "zh": "清空文件回收站文件夹",
+            "hu": "Fájlok lomtármappáinak ürítése"
+        },
         "tier": "optional",
         "type": "TYPO3\\CMS\\Scheduler\\Task\\RecyclerGarbageCollectionTask",
         "when": {
@@ -414,6 +558,12 @@
         }
     },
     "cleanup:deletedrecords": {
+        "name": {
+            "en": "Remove deleted records for good",
+            "de": "Gelöschte Datensätze endgültig entfernen",
+            "zh": "彻底移除已删除的记录",
+            "hu": "Törölt rekordok végleges eltávolítása"
+        },
         "tier": "optional",
         "type": "cleanup:deletedrecords",
         "when": {
@@ -431,6 +581,12 @@
         }
     },
     "femanager:cleanup-logs": {
+        "name": {
+            "en": "Clean up the registration log",
+            "de": "Registrierungsprotokoll aufräumen",
+            "zh": "清理注册日志",
+            "hu": "Regisztrációs napló tisztítása"
+        },
         "tier": "recommended",
         "type": "femanager:cleanup-logs",
         "when": {
@@ -448,6 +604,12 @@
         }
     },
     "femanager:cleanup-pending-uploads": {
+        "name": {
+            "en": "Delete leftover profile pictures",
+            "de": "Verwaiste Profilbilder löschen",
+            "zh": "删除遗留的个人头像",
+            "hu": "Megmaradt profilképek törlése"
+        },
         "tier": "recommended",
         "type": "femanager:cleanup-pending-uploads",
         "when": {
@@ -465,6 +627,12 @@
         }
     },
     "sf_event_mgt:cleanup:expired": {
+        "name": {
+            "en": "Release unconfirmed event places",
+            "de": "Unbestätigte Veranstaltungsplätze freigeben",
+            "zh": "释放未确认的活动名额",
+            "hu": "Meg nem erősített eseményhelyek felszabadítása"
+        },
         "tier": "recommended",
         "type": "sf_event_mgt:cleanup:expired",
         "when": {
@@ -482,6 +650,12 @@
         }
     },
     "sf_event_mgt:cleanup:gdpr": {
+        "name": {
+            "en": "Delete old event registrations",
+            "de": "Alte Veranstaltungsanmeldungen löschen",
+            "zh": "删除旧的活动报名",
+            "hu": "Régi eseményregisztrációk törlése"
+        },
         "tier": "optional",
         "type": "sf_event_mgt:cleanup:gdpr",
         "when": {
@@ -499,6 +673,12 @@
         }
     },
     "jobapplications:anonymizeApplicationsCommand": {
+        "name": {
+            "en": "Anonymise closed job applications",
+            "de": "Abgeschlossene Bewerbungen anonymisieren",
+            "zh": "匿名化已结束的求职申请",
+            "hu": "Lezárt álláspályázatok anonimizálása"
+        },
         "tier": "optional",
         "type": "jobapplications:anonymizeApplicationsCommand",
         "when": {
@@ -519,6 +699,12 @@
         }
     },
     "newsletter:signup:expire": {
+        "name": {
+            "en": "Delete unconfirmed newsletter sign-ups",
+            "de": "Unbestätigte Newsletter-Anmeldungen löschen",
+            "zh": "删除未确认的新闻通讯订阅",
+            "hu": "Meg nem erősített hírlevél-feliratkozások törlése"
+        },
         "tier": "recommended",
         "type": "newsletter:signup:expire",
         "when": {
@@ -533,6 +719,12 @@
         }
     },
     "newsletter:signup:retry": {
+        "name": {
+            "en": "Retry failed newsletter sign-ups",
+            "de": "Fehlgeschlagene Newsletter-Anmeldungen wiederholen",
+            "zh": "重试失败的新闻通讯订阅",
+            "hu": "Sikertelen hírlevél-feliratkozások újraküldése"
+        },
         "tier": "recommended",
         "type": "newsletter:signup:retry",
         "when": {
@@ -547,6 +739,12 @@
         }
     },
     "webcon-newsletter:sync-status": {
+        "name": {
+            "en": "Update newsletter sending status",
+            "de": "Versandstatus der Newsletter aktualisieren",
+            "zh": "更新新闻通讯发送状态",
+            "hu": "Hírlevelek küldési állapotának frissítése"
+        },
         "tier": "optional",
         "type": "webcon-newsletter:sync-status",
         "when": {
@@ -561,6 +759,12 @@
         }
     },
     "wscommerce:price:index": {
+        "name": {
+            "en": "Update shop prices",
+            "de": "Shop-Preise aktualisieren",
+            "zh": "更新商店价格",
+            "hu": "Bolti árak frissítése"
+        },
         "tier": "essential",
         "type": "wscommerce:price:index",
         "when": {
@@ -578,6 +782,12 @@
         }
     },
     "wscommerce:webhooks:send": {
+        "name": {
+            "en": "Send shop webhooks",
+            "de": "Shop-Webhooks versenden",
+            "zh": "发送商店 Webhook",
+            "hu": "Bolti webhookok küldése"
+        },
         "tier": "recommended",
         "type": "wscommerce:webhooks:send",
         "when": {
@@ -596,6 +806,12 @@
         }
     },
     "wscommerce:cart:cleanup": {
+        "name": {
+            "en": "Delete abandoned shopping bags",
+            "de": "Verlassene Warenkörbe löschen",
+            "zh": "删除被遗弃的购物袋",
+            "hu": "Elhagyott kosarak törlése"
+        },
         "tier": "recommended",
         "type": "wscommerce:cart:cleanup",
         "when": {
@@ -614,6 +830,12 @@
         }
     },
     "wscommerce:currency:update": {
+        "name": {
+            "en": "Update exchange rates",
+            "de": "Wechselkurse aktualisieren",
+            "zh": "更新汇率",
+            "hu": "Árfolyamok frissítése"
+        },
         "tier": "optional",
         "type": "wscommerce:currency:update",
         "when": {
@@ -628,6 +850,12 @@
         }
     },
     "wscommerce:alert:send": {
+        "name": {
+            "en": "Send product alerts",
+            "de": "Produktbenachrichtigungen versenden",
+            "zh": "发送商品提醒",
+            "hu": "Termékértesítések küldése"
+        },
         "tier": "optional",
         "type": "wscommerce:alert:send",
         "when": {
@@ -642,6 +870,12 @@
         }
     },
     "wscommerce:values:cleanup": {
+        "name": {
+            "en": "Delete orphaned product values",
+            "de": "Verwaiste Produktwerte löschen",
+            "zh": "删除无主的商品属性值",
+            "hu": "Árva termékértékek törlése"
+        },
         "tier": "optional",
         "type": "wscommerce:values:cleanup",
         "when": {
@@ -656,6 +890,12 @@
         }
     },
     "vault-verify": {
+        "name": {
+            "en": "Verify the vault audit log",
+            "de": "Audit-Protokoll des Vaults prüfen",
+            "zh": "校验密钥库审计日志",
+            "hu": "A Vault auditnaplójának ellenőrzése"
+        },
         "tier": "recommended",
         "type": "Netresearch\\NrVault\\Task\\AuditVerifyTask",
         "when": {
@@ -670,6 +910,12 @@
         }
     },
     "vault-anchor": {
+        "name": {
+            "en": "Anchor the vault audit log",
+            "de": "Audit-Protokoll des Vaults verankern",
+            "zh": "锚定密钥库审计日志",
+            "hu": "A Vault auditnaplójának rögzítése"
+        },
         "tier": "recommended",
         "type": "Netresearch\\NrVault\\Task\\AuditAnchorTask",
         "when": {
@@ -688,6 +934,12 @@
         }
     },
     "vault-orphans": {
+        "name": {
+            "en": "Delete orphaned vault keys",
+            "de": "Verwaiste Vault-Schlüssel löschen",
+            "zh": "删除无主的密钥库密钥",
+            "hu": "Árva Vault-kulcsok törlése"
+        },
         "tier": "optional",
         "type": "Netresearch\\NrVault\\Task\\OrphanCleanupTask",
         "when": {
@@ -705,6 +957,12 @@
         }
     },
     "nrllm:privacy:purge": {
+        "name": {
+            "en": "Delete old AI conversations",
+            "de": "Alte KI-Unterhaltungen löschen",
+            "zh": "删除旧的 AI 对话",
+            "hu": "Régi MI-beszélgetések törlése"
+        },
         "tier": "recommended",
         "type": "nrllm:privacy:purge",
         "when": {
@@ -719,6 +977,12 @@
         }
     },
     "nrllm:agent:reap": {
+        "name": {
+            "en": "Release stuck AI agent runs",
+            "de": "Hängende KI-Agentenläufe freigeben",
+            "zh": "释放卡住的 AI 代理运行",
+            "hu": "Elakadt MI-ügynökfutások felszabadítása"
+        },
         "tier": "optional",
         "type": "nrllm:agent:reap",
         "when": {
@@ -736,6 +1000,12 @@
         }
     },
     "nrllm:agent:work": {
+        "name": {
+            "en": "Start waiting AI agent runs",
+            "de": "Wartende KI-Agentenläufe starten",
+            "zh": "启动等待中的 AI 代理运行",
+            "hu": "Várakozó MI-ügynökfutások indítása"
+        },
         "tier": "optional",
         "type": "nrllm:agent:work",
         "when": {
@@ -754,6 +1024,12 @@
         }
     },
     "nrllm:outcome:derive": {
+        "name": {
+            "en": "Evaluate the use of AI texts",
+            "de": "Nutzung von KI-Texten auswerten",
+            "zh": "评估 AI 文本的使用情况",
+            "hu": "MI-szövegek felhasználásának kiértékelése"
+        },
         "tier": "optional",
         "type": "nrllm:outcome:derive",
         "when": {
@@ -768,6 +1044,12 @@
         }
     },
     "agentnexus:cleanup": {
+        "name": {
+            "en": "Clean up agent traffic",
+            "de": "Agenten-Datenverkehr aufräumen",
+            "zh": "清理代理通信记录",
+            "hu": "Ügynökforgalom tisztítása"
+        },
         "tier": "recommended",
         "type": "agentnexus:cleanup",
         "when": {
@@ -782,6 +1064,12 @@
         }
     },
     "webcon-jev:log:prune": {
+        "name": {
+            "en": "Clean up the Jev log",
+            "de": "Jev-Protokoll aufräumen",
+            "zh": "清理 Jev 日志",
+            "hu": "Jev-napló tisztítása"
+        },
         "tier": "recommended",
         "type": "webcon-jev:log:prune",
         "when": {
@@ -796,6 +1084,12 @@
         }
     },
     "skillflow:skills:sync": {
+        "name": {
+            "en": "Fetch new AI skill versions",
+            "de": "Neue Versionen der KI-Skills abrufen",
+            "zh": "获取 AI 技能新版本",
+            "hu": "MI-készségek új verzióinak lekérése"
+        },
         "tier": "optional",
         "type": "skillflow:skills:sync",
         "when": {
@@ -813,6 +1107,12 @@
         }
     },
     "lms3scormplayer:cleanup": {
+        "name": {
+            "en": "Delete unused course files",
+            "de": "Ungenutzte Kursdateien löschen",
+            "zh": "删除未使用的课程文件",
+            "hu": "Nem használt kurzusfájlok törlése"
+        },
         "tier": "optional",
         "type": "lms3scormplayer:cleanup",
         "when": {

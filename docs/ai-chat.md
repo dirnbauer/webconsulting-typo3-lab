@@ -60,7 +60,7 @@ fields that differ.
 
 | What | Value |
 |---|---|
-| nr-llm configuration `backend-ai-chat` | The lab's tool model `gpt-5-mini` (found by identifier; without it the default model if it can call tools, else the first active tool-capable one). The default GPT-5.6 Terra cannot: OpenAI refuses function tools with `reasoning_effort` on Chat Completions for it; temperature 0.3 (dropped by nr-llm for reasoning models); 4096 tokens; an identity and tool-use system prompt adapted from [netresearch/typo3-demo](https://github.com/lufox-digital/typo3-demo) that names this lab |
+| nr-llm configuration `backend-ai-chat` | GPT-6.2 Sol (`gpt-6.2-sol`, record identifier `gpt-6-2-sol`). If unavailable during setup, the seeder prefers a tool-capable default and then the first active model with tools. The configuration has a 4096-token budget and an identity and tool-use prompt adapted from [netresearch/typo3-demo](https://github.com/lufox-digital/typo3-demo). |
 | nr-llm task `backend-ai-chat` | Category system, points at that configuration; the chat runs on it. Its prompt also says: when you answer in German, address the user with "Sie" (the task prompt reaches every conversation, also on a site with its own `nrllm.configuration`) |
 | Cowriter tasks | `improve-text`, `summarize`, `extend`, `fix-grammar`, `translate-en`, `translate-de` (category content, on the existing `content-assistant` configuration, in this order), as in typo3-demo; t3-cowriter ships none. `translate-de` renders "you" as "Sie"; the others keep the address of the text they get |
 | Reading tools | As nr-llm ships them (nearly all on), plus `ask_choice`, `highlight_record` and `check_page_metadata`. The `*_raw` readers and `send_fal_file` stay off |

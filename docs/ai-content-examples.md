@@ -25,45 +25,36 @@ ddev typo3 sitepackage:configure-ai-examples
 ddev typo3 cache:flush
 ```
 
-The command is idempotent. It:
+For an existing lab database, apply just the Sol changes with the following command.
+It leaves the global default, image settings, task records and tool permissions intact.
 
-- creates active model records for `gpt-5.6-terra`, `gpt-5.6-luna`,
-  `gpt-5-mini`, and `gpt-image-2`;
-- makes Terra the sole global default model while leaving other explicitly
-  configured models available as non-default alternatives;
-- routes the Content Assistant, summarizer, translator, SEO, code, default,
-  and analytics configurations to Terra;
-- reserves Luna for genuinely low-complexity transformations: grammar fixes,
-  table/list conversion, and the short Solr query enhancer;
-- deletes the ten Cowriter tasks earlier runs created;
-- replaces the broken legacy RTE task in `nr-mcp-agent` with a dedicated
-  `gpt-5-mini` configuration and backend-assistant task;
-- copies only the OpenAI provider's opaque nr-vault identifier into the
-  specialized image-service setting; the secret remains encrypted in
-  nr-vault; and
-- routes the named `image-generation` configuration to `gpt-image-2` and
-  gives the OpenAI image service a 300-second timeout.
+```bash
+ddev typo3 sitepackage:configure-ai-examples --sol-only
+```
 
-The default Content Assistant uses Terra because content quality, factual
-preservation, and translation nuance are not low-end work. Luna is used only
-where the output is tightly constrained and cheaply verifiable.
+This creates or updates the `gpt-6-2-sol` model record and the dedicated
+`scheduler-advisor` configuration. It switches Scheduler Advisor from the
+old `code-assistant` setting and preserves a blank or custom setting.
+It also updates the existing `backend-ai-chat`, `backend-assistant`,
+`content-assistant-fast` and `solr-search-query-enhancer` configurations.
+The previous Mini and Luna model records remain available for historical usage reports.
 
-The lab does not patch nr-llm. Stock nr-llm 0.25 sends OpenAI tool calls through
-`/v1/chat/completions`, and current GPT-5.6 Chat Completions support function
-tools directly. The former lab patch that switched selected configurations to
-the Responses API is therefore no longer required.
+The full setup also performs these steps.
 
-nr-llm 0.25 does not translate its generic `think` option to OpenAI's
-`reasoning_effort` parameter on this path. The old configuration JSON
-`{"api_mode":"responses","reasoning_effort":"none"}` was consequently both
-provider-specific and ineffective in stock 0.25; the setup command now clears
-that stale `options` value from all lab-owned configurations. The dedicated
-`TYPO3 Backend Assistant` remains on `gpt-5-mini`, while editorial configurations
-use Terra or Luna according to their quality/cost tier.
+- Set `gpt-5.6-terra` as the global default and route Content Assistant, summarization,
+  translation, SEO, code and analytics to Terra.
+- Create the fast content and backend assistant configurations on Sol if missing.
+  The separate `sitepackage:seed-ai-stack` command creates the backend chat on Sol.
+- Retire the ten old Cowriter tasks and replace the legacy RTE task with the
+  backend assistant task.
+- Copy the OpenAI provider's opaque nr-vault identifier to the image service,
+  keeping the secret in nr-vault. Set `image-generation` to `gpt-image-2` and the
+  image service timeout to 300 seconds.
 
-References: [GPT-5.6 model guidance](https://developers.openai.com/api/docs/guides/latest-model),
-[GPT-5.6 Terra](https://developers.openai.com/api/docs/models/gpt-5.6-terra),
-and [function tools](https://developers.openai.com/api/docs/guides/tools).
+The installed nr-llm adapter uses the Responses API for GPT-6 tool calls to OpenAI
+and Chat Completions for plain text and JSON. The lab uses the standard adapter.
+See [GPT-6.2 Sol](https://developers.openai.com/api/docs/models/gpt-6.2-sol)
+for the model limits and token prices used by the setup command.
 
 ## TYPO3 settings
 

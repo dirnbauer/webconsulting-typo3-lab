@@ -110,7 +110,7 @@ final class AiStackSeederTest extends TestCase
 
     public function testTheLabsToolModelIsPreferredOverTheDefault(): void
     {
-        $this->connection->executeStatement("INSERT INTO tx_nrllm_model (uid, identifier, capabilities, is_active, is_default, sorting) VALUES (35, 'gpt-5-mini', 'chat,tools', 1, 0, 99)");
+        $this->connection->executeStatement("INSERT INTO tx_nrllm_model (uid, identifier, capabilities, is_active, is_default, sorting) VALUES (35, 'gpt-6-2-sol', 'chat,tools', 1, 0, 99), (36, 'gpt-5-mini', 'chat,tools', 1, 0, 1)");
         $this->connection->executeStatement("UPDATE tx_nrllm_model SET is_default = 1, capabilities = 'chat,tools' WHERE uid = 32");
 
         $this->seeder()->seed(false);

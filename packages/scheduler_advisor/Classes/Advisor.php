@@ -98,6 +98,7 @@ final readonly class Advisor
             }
             $job['catalogId'] = $id;
             $job['reason'] = $job['why'][$language] ?? $job['why']['en'];
+            $job['name'] = $job['name'][$language] ?? $job['name']['en'];
             $job['title'] = $type['title'] ?: $job['type'];
             $scopes = isset($job['when']['perSolrSite']) ? $facts['solrSites'] : [0 => ''];
             foreach ($scopes as $root => $site) {
@@ -113,7 +114,7 @@ final readonly class Advisor
                     'existing' => $existing['uid'] ?? null,
                     'disabled' => $existing['disable'] ?? false,
                     'currentCron' => json_decode($existing['execution_details'] ?? '', true)['cronCmd'] ?? '',
-                    'defaults' => $this->describe($job),
+                    'settings' => $this->settings($job),
                 ];
             }
         }
@@ -135,26 +136,26 @@ final readonly class Advisor
         }
     }
 
-    /** @param array<string, mixed> $job */
-    private function describe(array $job): string
+    /**
+     * @param array<string, mixed> $job
+     * @return array<string, string>
+     */
+    private function settings(array $job): array
     {
-        $parts = [];
         if (isset($job['when']['cacheBackends'])) {
-            return implode(', ', array_map(static fn(string $class): string => basename(str_replace('\\', '/', $class)), explode(',', $job['parameters']['cache_backends'])));
+            return ['cache_backends' => implode(', ', array_map(
+                static fn(string $class): string => basename(str_replace('\\', '/', $class)),
+                explode(',', $job['parameters']['cache_backends']),
+            ))];
         }
-        if (isset($job['parameters']['commandIdentifier'])) {
-            foreach ($job['arguments'] ?? [] as $name => $value) {
-                $parts[] = $name . '=' . $value;
-            }
-            foreach ($job['options'] ?? [] as $name => $value) {
-                $parts[] = '--' . $name . ($value === true ? '' : '=' . $value);
-            }
-        } else {
-            foreach ($job['parameters'] ?? [] as $name => $value) {
-                $parts[] = $name . '=' . $value;
-            }
+        if (!isset($job['parameters']['commandIdentifier'])) {
+            return array_map(strval(...), $job['parameters'] ?? []);
         }
-        return implode(' ', $parts);
+        $settings = array_map(strval(...), $job['arguments'] ?? []);
+        foreach ($job['options'] ?? [] as $name => $value) {
+            $settings['--' . $name] = $value === true ? '' : (string)$value;
+        }
+        return $settings;
     }
 
     /** Re-evaluate the server-side allowlist inside the lock, including on repeated POSTs.

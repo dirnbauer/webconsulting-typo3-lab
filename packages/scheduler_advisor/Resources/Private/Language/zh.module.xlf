@@ -11,8 +11,8 @@
         <target state="final">计划任务建议</target>
       </trans-unit>
       <trans-unit id="description">
-        <source>Local rules check active extensions, site languages and settings. Select the missing tasks you need.</source>
-        <target state="final">本地规则会检查已启用的扩展、站点语言和设置。请勾选需要补充的任务。</target>
+        <source>Based on your extensions, site languages and settings, these recurring tasks are missing. Select the ones you need.</source>
+        <target state="final">根据您的扩展、站点语言和设置，缺少以下定期任务。请选择需要的任务。</target>
       </trans-unit>
       <trans-unit id="essential">
         <source>Essential</source>
@@ -39,20 +39,28 @@
         <target state="final">如需 AI 评估，请在 Scheduler Advisor 设置中指定有效的 nr_llm 配置。</target>
       </trans-unit>
       <trans-unit id="picks">
-        <source>AI suggestions to review first. Your selection is unchanged.</source>
-        <target state="final">AI 建议优先检查以下任务。您的选择保持不变。</target>
+        <source>AI review priorities</source>
+        <target state="final">AI 建议的检查顺序</target>
+      </trans-unit>
+      <trans-unit id="aiCheck">
+        <source>Before enabling</source>
+        <target state="final">启用前检查</target>
+      </trans-unit>
+      <trans-unit id="aiNote">
+        <source>Based on the task catalog. Your selection is unchanged.</source>
+        <target state="final">建议基于任务目录。您的选择未更改。</target>
       </trans-unit>
       <trans-unit id="create">
         <source>Create selected tasks</source>
         <target state="final">创建所选任务</target>
       </trans-unit>
       <trans-unit id="hint">
-        <source>Created disabled. Review schedules and retention in Scheduler before enabling.</source>
-        <target state="final">新任务默认为停用。启用前请在 Scheduler 中核对时间表和保留期限。</target>
+        <source>New tasks start disabled, so you can review the schedule and retention period in Scheduler first.</source>
+        <target state="final">新任务默认为停用，您可以先在 Scheduler 中核对时间表和保留期限。</target>
       </trans-unit>
       <trans-unit id="all">
-        <source>Select this group</source>
-        <target state="final">选择本组</target>
+        <source>Select all</source>
+        <target state="final">全选</target>
       </trans-unit>
       <trans-unit id="multilingual">
         <source>Multilingual site</source>
@@ -71,8 +79,8 @@
         <target state="final">已停用</target>
       </trans-unit>
       <trans-unit id="cron">
-        <source>Set the server to run this command every minute.</source>
-        <target state="final">请将服务器设置为每分钟执行一次此命令。</target>
+        <source>For tasks to run on time, the server must run this command every minute:</source>
+        <target state="final">为使任务按时运行，服务器必须每分钟执行一次此命令：</target>
       </trans-unit>
       <trans-unit id="created">
         <source>Created %d disabled tasks. Open Scheduler to review and enable them.</source>
@@ -109,6 +117,82 @@
       <trans-unit id="hourly">
         <source>Hourly</source>
         <target state="final">每小时</target>
+      </trans-unit>
+      <trans-unit id="essentialText">
+        <source>Without these, functions stall or data stays longer than it should.</source>
+        <target state="final">缺少这些任务，部分功能会停滞，或数据保留过久。</target>
+      </trans-unit>
+      <trans-unit id="recommendedText">
+        <source>Keep the system tidy and up to date.</source>
+        <target state="final">让系统保持整洁和最新。</target>
+      </trans-unit>
+      <trans-unit id="optionalText">
+        <source>Useful in some projects. Check first whether you need them.</source>
+        <target state="final">适用于部分项目。请先确认是否需要。</target>
+      </trans-unit>
+      <trans-unit id="clear">
+        <source>Clear selection</source>
+        <target state="final">取消选择</target>
+      </trans-unit>
+      <trans-unit id="selected">
+        <source>%d selected</source>
+        <target state="final">已选 %d 项</target>
+      </trans-unit>
+      <trans-unit id="filter">
+        <source>Filter tasks</source>
+        <target state="final">筛选任务</target>
+      </trans-unit>
+      <trans-unit id="filterHint">
+        <source>Name, extension or command</source>
+        <target state="final">名称、扩展或命令</target>
+      </trans-unit>
+      <trans-unit id="noMatch">
+        <source>No task matches this filter.</source>
+        <target state="final">没有符合筛选条件的任务。</target>
+      </trans-unit>
+      <trans-unit id="task">
+        <source>Task</source>
+        <target state="final">任务</target>
+      </trans-unit>
+      <trans-unit id="detected">
+        <source>Suggested because of</source>
+        <target state="final">推荐依据</target>
+      </trans-unit>
+      <trans-unit id="schedule">
+        <source>Schedule</source>
+        <target state="final">时间表</target>
+      </trans-unit>
+      <trans-unit id="status">
+        <source>Status</source>
+        <target state="final">状态</target>
+      </trans-unit>
+      <trans-unit id="active">
+        <source>Active</source>
+        <target state="final">已启用</target>
+      </trans-unit>
+      <trans-unit id="edit">
+        <source>Edit task</source>
+        <target state="final">编辑任务</target>
+      </trans-unit>
+      <trans-unit id="settings">
+        <source>Settings</source>
+        <target state="final">设置</target>
+      </trans-unit>
+      <trans-unit id="openScheduler">
+        <source>Open Scheduler</source>
+        <target state="final">打开 Scheduler</target>
+      </trans-unit>
+      <trans-unit id="noCron">
+        <source>No automatic Scheduler run in the last hour</source>
+        <target state="final">过去一小时内 Scheduler 没有自动运行</target>
+      </trans-unit>
+      <trans-unit id="allSet">
+        <source>No tasks are missing</source>
+        <target state="final">没有缺少的任务</target>
+      </trans-unit>
+      <trans-unit id="allSetText">
+        <source>Every task suggested for this installation is already in Scheduler.</source>
+        <target state="final">为此安装推荐的所有任务都已在 Scheduler 中。</target>
       </trans-unit>
     </body>
   </file>

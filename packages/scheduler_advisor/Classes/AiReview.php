@@ -48,30 +48,41 @@ final readonly class AiReview
 
     /**
      * @param array<string, array<string, mixed>> $jobs
-     * @return array<string, string>
+     * @return array{model: string, picks: array<string, array{reason: string, check: string}>}
      */
     public function review(LlmConfiguration $config, array $jobs, string $language): array
     {
         $choices = self::candidates($jobs);
         if (!$choices || !$this->llm) {
-            return [];
+            return ['model' => '', 'picks' => []];
         }
-        $prompt = 'Review the missing TYPO3 Scheduler jobs below. Pick up to five to check first. '
-            . 'For each, give one concrete prerequisite or operational risk to verify before enabling. '
-            . 'Write in ' . $language . '. Return only JSON in the form {"picks":[{"id":"exact catalog key","reason":"one short sentence"}]}. '
-            . 'The values are priority and cron expression. '
-            . json_encode($choices, JSON_THROW_ON_ERROR);
+        $catalog = json_encode($choices, JSON_THROW_ON_ERROR);
+        $prompt = <<<PROMPT
+            Advise a TYPO3 administrator about missing Scheduler tasks. Each catalog ID maps to [local priority, proposed cron].
+            "cache" removes expired cache entries, "mask-ips" anonymises logged IPs and "solr-index" processes the index queue.
+            Rank up to five distinct IDs by the impact of leaving them unscheduled, highest first. Prefer essential tasks.
+            Return only JSON: {"picks":[{"id":"exact catalog ID","reason":"...","check":"..."}]}.
+            Write both fields in language "{$language}" as plain text, one short sentence each (max 180 characters).
+            reason: Explain the specific consequence for users, editors or operations if this task is missing.
+            check: Give one practical check before enabling it, naming what to inspect and what result to look for.
+            Consider timing, dependencies, data loss or external effects where relevant. Avoid generic advice.
+            You cannot see live settings, logs or queue contents. Do not invent findings, thresholds or commands.
+            Missing tasks: {$catalog}
+            PROMPT;
         $response = $this->llm->completeForConfiguration($prompt, $config, new ChatOptions(
             maxTokens: 1800,
             responseFormat: 'json',
             beUserUid: (int)$GLOBALS['BE_USER']->user['uid'],
         ));
-        return self::parse($response->getText(), $choices);
+        return [
+            'model' => $response->model ?: $config->getModelId(),
+            'picks' => self::parse($response->getText(), $choices),
+        ];
     }
 
     /**
      * @param array<string, array{string, string}> $choices
-     * @return array<string, string>
+     * @return array<string, array{reason: string, check: string}>
      */
     public static function parse(string $json, array $choices): array
     {
@@ -80,9 +91,16 @@ final readonly class AiReview
         foreach (is_array($data['picks'] ?? null) ? $data['picks'] : [] as $pick) {
             $id = $pick['id'] ?? null;
             $reason = $pick['reason'] ?? null;
-            if (is_string($id) && isset($choices[$id]) && is_string($reason) && trim($reason) !== '') {
-                $result[$id] = mb_substr(trim($reason), 0, 320);
+            $check = $pick['check'] ?? null;
+            if (!is_string($id) || !isset($choices[$id]) || isset($result[$id])
+                || !is_string($reason) || trim($reason) === ''
+                || !is_string($check) || trim($check) === '' || trim($check) === trim($reason)) {
+                continue;
             }
+            $result[$id] = [
+                'reason' => mb_substr(trim($reason), 0, 240),
+                'check' => mb_substr(trim($check), 0, 240),
+            ];
             if (count($result) === 5) {
                 break;
             }

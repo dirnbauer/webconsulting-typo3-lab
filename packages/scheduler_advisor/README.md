@@ -1,10 +1,10 @@
 # Scheduler Advisor for TYPO3 14.3
 
-Open **Scheduler → Recommended tasks** as an administrator in the live workspace. The same view is available beside Scheduler in the administration menu. Select tasks individually or by group. New tasks are recurring, disabled and disallow parallel runs. Review timing, retention and any external effects in Scheduler before enabling them. Configure the server to run `vendor/bin/typo3 scheduler:run` every minute.
+Open **Scheduler → Recommended tasks** as an administrator in the live workspace. The same view is available beside Scheduler in the administration menu. The module uses the components of the TYPO3 styleguide and ships no stylesheet of its own. Filter by name, extension or command, then select tasks individually or by group. The selection applies across groups. A warning appears if the Scheduler has not run automatically within the last hour. New tasks are recurring, disabled and disallow parallel runs. Review timing, retention and any external effects in Scheduler before enabling them. Configure the server to run `vendor/bin/typo3 scheduler:run` every minute.
 
 ## Local rules
 
-[Configuration/Jobs.json](Configuration/Jobs.json) contains the catalog derived from T3Lab’s Scheduler guide. Each key is a stable identifier. Each entry defines a tier, registered TYPO3 task type or command name, five-field cron expression, conditions and translated explanation. Command defaults use named `arguments` and `options` without leading dashes. Native task defaults use `parameters`.
+[Configuration/Jobs.json](Configuration/Jobs.json) contains the catalog derived from T3Lab’s Scheduler guide. Each key is a stable identifier. Each entry defines a readable translated name, a tier, registered TYPO3 task type or command name, five-field cron expression, conditions and translated explanation. Command defaults use named `arguments` and `options` without leading dashes. Native task defaults use `parameters`.
 
 All conditions in `when` must match. The supported checks are
 
@@ -19,9 +19,11 @@ The module checks registration and command arguments, then compares existing rec
 
 ## Optional AI review
 
-Set `scheduler_advisor.aiConfiguration` in TYPO3 extension settings to an active, accessible text configuration in `nr_llm`. T3Lab uses `code-assistant`. To switch models, configure the provider and model in `nr_llm` and change the configuration identifier. An empty identifier disables the review. Keep credentials with the provider.
+Set `scheduler_advisor.aiConfiguration` in TYPO3 extension settings to an active, accessible text configuration in `nr_llm`. T3Lab uses a dedicated `scheduler-advisor` configuration on GPT-6.2 Sol. To switch models, configure the provider and model in `nr_llm` and change the configuration identifier. An empty identifier disables the review. Keep credentials with the provider.
 
-Only an explicit review submits missing catalog IDs, tiers and cron expressions with a prompt in the backend language. IDs can indicate installed software. The module omits site names, record IDs, task parameters and credentials from the prompt. The provider may charge for the request. The response is limited to five matching catalog IDs and plain text advice. Selection and task creation remain separate from the model.
+Only an explicit review sends the missing catalog IDs, tiers and proposed cron expressions to the provider. IDs can indicate installed software. The module omits site names, record IDs, task parameters and credentials from the prompt. The provider may charge for the request.
+
+The review ranks up to five tasks in the backend language. Each suggestion explains the impact of leaving the task unscheduled and gives one check before enabling it. The module adds the schedule and links to all matching sites locally. The check also appears beside each affected task. The model cannot select, create or change tasks.
 
 ## Local checks
 

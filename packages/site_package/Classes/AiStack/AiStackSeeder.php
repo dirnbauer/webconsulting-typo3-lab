@@ -33,14 +33,8 @@ final readonly class AiStackSeeder
     public const CONTENT_CONFIGURATION = 'content-assistant';
     public const LLM_TASK_SETTING = 'EXTENSIONS/nr_mcp_agent/llmTaskUid';
 
-    /**
-     * The lab's tool model (sitepackage:configure-ai-examples: "Tool model").
-     * The default model, GPT-5.6 Terra, cannot run the chat: on Chat
-     * Completions OpenAI refuses function tools together with
-     * reasoning_effort for it ("use /v1/responses or set reasoning_effort to
-     * 'none'", measured in the rehearsal on 2026-11-20).
-     */
-    public const CHAT_MODEL = 'gpt-5-mini';
+    /** Model record identifier shared with sitepackage:configure-ai-examples. */
+    public const CHAT_MODEL = 'gpt-6-2-sol';
 
     /**
      * Groups by title. The old chat (webconsulting/typo3-ai-assistant) was
@@ -98,8 +92,7 @@ PROMPT;
     /**
      * The task prompt reaches every conversation, also on a site with its own
      * configuration (nrllm.configuration), so the form of address is here:
-     * the lab's German copy says "Sie", and gpt-5-mini otherwise answers
-     * German users with "du".
+     * the lab's German copy uses the formal "Sie".
      */
     public const CHAT_TASK_PROMPT = 'Look facts up with the tools before you answer. Every change waits for the approval of the person in the chat; say what will change before you propose it. When you answer in German, address the user formally with "Sie", never with "du"; German text you write for the sites addresses its readers with "Sie" too.';
 

@@ -27,6 +27,7 @@ final class AdvisorTest extends TestCase
             self::assertNotContains($job['type'], ['powermail:cleanupUploads', 'cleanup:orphanrecords', 'cleanup:missingrelations']);
             foreach (['en', 'de', 'zh', 'hu'] as $language) {
                 self::assertNotEmpty($job['why'][$language], $id);
+                self::assertNotEmpty($job['name'][$language], $id);
             }
         }
     }
@@ -85,11 +86,30 @@ final class AdvisorTest extends TestCase
             'cache' => ['existing' => 3],
         ]);
         self::assertSame(['solr-index' => ['essential', '*/5 * * * *']], $choices);
-        self::assertSame(['solr-index' => 'Check site'], AiReview::parse(
-            '{"picks":[{"id":"unsafe","reason":"run it"},{"id":"solr-index","reason":"Check site","cron":"* * * * *"}]}',
+        self::assertSame(['solr-index' => ['reason' => 'Stale results', 'check' => 'Check site']], AiReview::parse(
+            '{"picks":[{"id":"unsafe","reason":"run it","check":"now"},{"id":"solr-index","reason":"Stale results","check":"Check site","cron":"* * * * *"}]}',
             $choices,
         ));
         $this->expectException(\UnexpectedValueException::class);
-        AiReview::parse('{"picks":[{"id":"cache","reason":"already present"}]}', $choices);
+        AiReview::parse('{"picks":[{"id":"cache","reason":"already present","check":"now"}]}', $choices);
+    }
+
+    public function testAiReviewKeepsFirstFiveCompleteDistinctPicksInModelOrder(): void
+    {
+        $choices = array_fill_keys(['a', 'b', 'c', 'd', 'e', 'f'], ['recommended', '0 1 * * *']);
+        $picks = [
+            ['id' => 'a', 'reason' => 'No check'],
+            ['id' => 'a', 'reason' => 'Empty', 'check' => '  '],
+            ['id' => 'a', 'reason' => 'Repeated', 'check' => 'Repeated'],
+            ['id' => 'a', 'reason' => ['invalid'], 'check' => 'Check'],
+            ['id' => 'c', 'reason' => ' First ', 'check' => ' Verify '],
+        ];
+        foreach (['b', 'c', 'd', 'f', 'e', 'a'] as $id) {
+            $picks[] = ['id' => $id, 'reason' => 'Another reason', 'check' => str_repeat('ä', 300)];
+        }
+        $result = AiReview::parse(json_encode(['picks' => $picks], JSON_THROW_ON_ERROR), $choices);
+        self::assertSame(['c', 'b', 'd', 'f', 'e'], array_keys($result));
+        self::assertSame(['reason' => 'First', 'check' => 'Verify'], $result['c']);
+        self::assertSame(str_repeat('ä', 240), $result['b']['check']);
     }
 }

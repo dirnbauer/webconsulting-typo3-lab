@@ -11,8 +11,8 @@
         <target state="final">Ütemezési javaslatok</target>
       </trans-unit>
       <trans-unit id="description">
-        <source>Local rules check active extensions, site languages and settings. Select the missing tasks you need.</source>
-        <target state="final">Helyi szabályok vizsgálják a bővítményeket, a webhelyek nyelveit és a beállításokat. Válassza ki a szükséges feladatokat.</target>
+        <source>Based on your extensions, site languages and settings, these recurring tasks are missing. Select the ones you need.</source>
+        <target state="final">A bővítmények, a webhelyek nyelvei és a beállítások alapján ezek az ismétlődő feladatok hiányoznak. Válassza ki a szükségeseket.</target>
       </trans-unit>
       <trans-unit id="essential">
         <source>Essential</source>
@@ -39,20 +39,28 @@
         <target state="final">Az MI-véleményhez adjon meg egy aktív nr_llm-konfigurációt a Scheduler Advisor beállításaiban.</target>
       </trans-unit>
       <trans-unit id="picks">
-        <source>AI suggestions to review first. Your selection is unchanged.</source>
-        <target state="final">Az MI szerint ezeket érdemes először ellenőrizni. A kijelölés nem változott.</target>
+        <source>AI review priorities</source>
+        <target state="final">Az MI által javasolt ellenőrzési sorrend</target>
+      </trans-unit>
+      <trans-unit id="aiCheck">
+        <source>Before enabling</source>
+        <target state="final">Engedélyezés előtt</target>
+      </trans-unit>
+      <trans-unit id="aiNote">
+        <source>Based on the task catalog. Your selection is unchanged.</source>
+        <target state="final">A javaslatok a feladatkatalóguson alapulnak. A kijelölés nem változott.</target>
       </trans-unit>
       <trans-unit id="create">
         <source>Create selected tasks</source>
         <target state="final">Kijelöltek létrehozása</target>
       </trans-unit>
       <trans-unit id="hint">
-        <source>Created disabled. Review schedules and retention in Scheduler before enabling.</source>
-        <target state="final">A feladatok letiltva jönnek létre. Engedélyezés előtt ellenőrizze az ütemezést és a megőrzési időt.</target>
+        <source>New tasks start disabled, so you can review the schedule and retention period in Scheduler first.</source>
+        <target state="final">Az új feladatok letiltva jönnek létre, így előbb ellenőrizheti az ütemezést és a megőrzési időt az ütemezőben.</target>
       </trans-unit>
       <trans-unit id="all">
-        <source>Select this group</source>
-        <target state="final">A csoport kijelölése</target>
+        <source>Select all</source>
+        <target state="final">Összes kijelölése</target>
       </trans-unit>
       <trans-unit id="multilingual">
         <source>Multilingual site</source>
@@ -71,8 +79,8 @@
         <target state="final">Letiltva</target>
       </trans-unit>
       <trans-unit id="cron">
-        <source>Set the server to run this command every minute.</source>
-        <target state="final">Futtassa ezt a parancsot a szerveren percenként.</target>
+        <source>For tasks to run on time, the server must run this command every minute:</source>
+        <target state="final">A feladatok pontos futásához a szervernek percenként futtatnia kell ezt a parancsot:</target>
       </trans-unit>
       <trans-unit id="created">
         <source>Created %d disabled tasks. Open Scheduler to review and enable them.</source>
@@ -109,6 +117,82 @@
       <trans-unit id="hourly">
         <source>Hourly</source>
         <target state="final">Óránként</target>
+      </trans-unit>
+      <trans-unit id="essentialText">
+        <source>Without these, functions stall or data stays longer than it should.</source>
+        <target state="final">Nélkülük egyes funkciók leállnak, vagy az adatok túl sokáig megmaradnak.</target>
+      </trans-unit>
+      <trans-unit id="recommendedText">
+        <source>Keep the system tidy and up to date.</source>
+        <target state="final">Rendben és naprakészen tartják a rendszert.</target>
+      </trans-unit>
+      <trans-unit id="optionalText">
+        <source>Useful in some projects. Check first whether you need them.</source>
+        <target state="final">Egyes projektekben hasznosak. Előbb mérje fel, szükség van-e rájuk.</target>
+      </trans-unit>
+      <trans-unit id="clear">
+        <source>Clear selection</source>
+        <target state="final">Kijelölés törlése</target>
+      </trans-unit>
+      <trans-unit id="selected">
+        <source>%d selected</source>
+        <target state="final">%d kijelölve</target>
+      </trans-unit>
+      <trans-unit id="filter">
+        <source>Filter tasks</source>
+        <target state="final">Feladatok szűrése</target>
+      </trans-unit>
+      <trans-unit id="filterHint">
+        <source>Name, extension or command</source>
+        <target state="final">Név, bővítmény vagy parancs</target>
+      </trans-unit>
+      <trans-unit id="noMatch">
+        <source>No task matches this filter.</source>
+        <target state="final">Egy feladat sem felel meg a szűrőnek.</target>
+      </trans-unit>
+      <trans-unit id="task">
+        <source>Task</source>
+        <target state="final">Feladat</target>
+      </trans-unit>
+      <trans-unit id="detected">
+        <source>Suggested because of</source>
+        <target state="final">A javaslat alapja</target>
+      </trans-unit>
+      <trans-unit id="schedule">
+        <source>Schedule</source>
+        <target state="final">Ütemezés</target>
+      </trans-unit>
+      <trans-unit id="status">
+        <source>Status</source>
+        <target state="final">Állapot</target>
+      </trans-unit>
+      <trans-unit id="active">
+        <source>Active</source>
+        <target state="final">Aktív</target>
+      </trans-unit>
+      <trans-unit id="edit">
+        <source>Edit task</source>
+        <target state="final">Feladat szerkesztése</target>
+      </trans-unit>
+      <trans-unit id="settings">
+        <source>Settings</source>
+        <target state="final">Beállítások</target>
+      </trans-unit>
+      <trans-unit id="openScheduler">
+        <source>Open Scheduler</source>
+        <target state="final">Scheduler megnyitása</target>
+      </trans-unit>
+      <trans-unit id="noCron">
+        <source>No automatic Scheduler run in the last hour</source>
+        <target state="final">Az elmúlt órában nem futott automatikusan a Scheduler</target>
+      </trans-unit>
+      <trans-unit id="allSet">
+        <source>No tasks are missing</source>
+        <target state="final">Nem hiányzik feladat</target>
+      </trans-unit>
+      <trans-unit id="allSetText">
+        <source>Every task suggested for this installation is already in Scheduler.</source>
+        <target state="final">A telepítéshez javasolt összes feladat már szerepel az ütemezőben.</target>
       </trans-unit>
     </body>
   </file>
