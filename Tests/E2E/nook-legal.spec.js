@@ -2,6 +2,15 @@ import { expect, test } from "@playwright/test";
 
 const store = "/extensions/shop/";
 const certificate = "#nook-certification";
+async function checkLogo(promo, baseURL) {
+  const host = new URL(baseURL).hostname;
+  if (host === "typo3-lab.webconsulting.at" || host.endsWith(".ddev.site")) {
+    const logo = promo.getByRole("img", {name: "Österreichisches E-Commerce-Gütezeichen"});
+    await expect(logo).toBeVisible();
+    await expect.poll(() => logo.evaluate(img => img.naturalWidth)).toBeGreaterThan(0);
+  }
+}
+
 const statuses = [
   ["", "not certified", "10%"],
   ["/de", "nicht zertifiziert", "10 %"],
@@ -22,9 +31,7 @@ for (const [prefix, status, discount] of statuses) {
     expect(email.pathname).toBe("office@guetezeichen.at");
     expect(email.searchParams.get("body")).toContain("ecg2027");
     await expect(promo.locator('a[href="https://www.guetezeichen.at/unternehmen/kriterien-1/"]')).toBeVisible();
-    if (new URL(baseURL).hostname.endsWith(".ddev.site")) {
-      await expect.poll(() => promo.locator("img").evaluate(img => img.naturalWidth)).toBeGreaterThan(0);
-    }
+    await checkLogo(promo, baseURL);
     await expect(page.locator("#nook-terms")).toContainText("2026");
     await expect(page.locator("[data-model]")).toContainText("studio@nook.invalid");
     await expect(page.locator("[data-conditions]")).toContainText("20");
@@ -53,10 +60,11 @@ test("the German terms print separately from the order and promotion", async ({p
   await expect(page.locator(".nook-print-copy")).toHaveCount(0);
 });
 
-test("one consistent notice on the German shop and Gütezeichen pages", async ({page}) => {
+test("one consistent notice on the German shop and Gütezeichen pages", async ({page, baseURL}) => {
   test.setTimeout(90000);
   for (const path of [store, store + "catalogue/", store + "cart/", "/resources/typo3-14-in-practice/guetezeichen/"]) {
     await page.goto("/de" + path);
+    await checkLogo(page.locator(certificate), baseURL);
     await expect(page.locator(certificate)).toContainText("nicht zertifiziert");
     await expect(page.locator(certificate)).toContainText("10 %");
     await expect(page.locator(certificate)).toContainText("ecg2027");

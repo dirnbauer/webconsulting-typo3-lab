@@ -459,4 +459,4 @@ SOFTWARE.
 
 ## Österreichisches E-Commerce-Gütezeichen
 
-[Issuer artwork](Resources/Public/Images/guetezeichen-logo.svg) from [guetezeichen.at](https://www.guetezeichen.at/unternehmen/kriterien-1/), used in the local Nook certification enquiry preview. All rights remain with the issuer. No trademark licence or certification is implied. Do not enable public display without permission.
+[Issuer artwork](Resources/Public/Images/guetezeichen-logo.svg) from [guetezeichen.at](https://www.guetezeichen.at/unternehmen/kriterien-1/), displayed with permission in the public TYPO3 Lab’s Nook certification enquiry and its local preview. Nook remains uncertified. All rights remain with the issuer. Other sites must obtain their own permission.

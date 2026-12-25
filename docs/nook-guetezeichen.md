@@ -23,11 +23,11 @@ Reviewed 25 December 2026 against the issuer’s [22 B2C criteria](https://www.g
 | 13 | Language | English, German, Hungarian and Simplified Chinese storefronts, legal notices and documents. Arrange support in every language offered. |
 | 14 | Mediation | Terms explain escalation and provide [Internet Ombudsstelle contact details](https://www.ombudsstelle.at/impressum/). Webconsulting’s current imprint disclaims voluntary participation. The applicant must formally accept the required mediation, recommendations and publication terms before claiming participation. |
 | 15 | Jurisdiction | Sample terms preserve the consumer’s home forum and mandatory protections. Review the final merchant terms in every market. |
-| 16 | Advertising | The separate Webconsulting promotion offers a 10% certification discount enquiry using **ecg2027**. The issuer confirms it in the quotation. It has no effect on the bag. Confirm campaign eligibility, validity and logo permission before public promotion. |
+| 16 | Advertising | The separate Webconsulting promotion offers a 10% certification discount enquiry using **ecg2027**. The issuer confirms it in the quotation. It has no effect on the bag. Webconsulting confirmed permission to display the logo with the certification disclaimer on the public Lab. |
 | 17 | Other law | Reviewed the FAQ and relevant shop flows. Obtain a current legal review including ECG, FAGG, KSchG, VGG, GDPR, TKG, UWG, product safety, pricing and accessibility. Mobile, keyboard and zoom tests alone cannot establish accessibility compliance. |
 | 18 | Award | Open. Only the issuer can grant the mark. The stated validity period is one year. No guarantee that the applicant needs no changes. |
 | 19 | Verification | Open. Submit the production domain and test order evidence for the initial review. Assign an owner for annual reviews and spot checks. |
-| 20 | Withdrawal of mark | Open for a future licence. Remove all licensed displays immediately upon expiry or withdrawal. The preview artwork is local to DDEV. |
+| 20 | Withdrawal of mark | Open for a future licence. Remove licensed displays immediately upon expiry or withdrawal. If permission for the promotional artwork ends, disable `showLogo` in the shared Nook TypoScript. |
 | 21 | Changes | Assign a compliance owner to check notices, update the shop promptly and repeat the tests when criteria change. |
 | 22 | Agreements | Open. Obtain the signed usage agreement for the correct domain and accept the dispute-resolution procedure. Verify scope and dates before enabling any certificate link. |
 

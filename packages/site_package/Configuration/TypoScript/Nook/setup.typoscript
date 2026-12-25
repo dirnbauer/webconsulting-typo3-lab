@@ -11,8 +11,8 @@ lib.pageHeadingOwnedByContent.140.value = 1
 # One offer for the storefront, extension overview and Gütezeichen case study.
 lib.nookCertification = FLUIDTEMPLATE
 lib.nookCertification.file = EXT:site_package/Resources/Private/Templates/Nook/Certification.html
-# Preview the issuer's artwork locally only. Public use requires permission.
-[getenv("IS_DDEV_PROJECT") == "true"]
+# Logo permission covers the public Lab promotion and its local preview.
+[site("base").getHost() == "typo3-lab.webconsulting.at" || getenv("IS_DDEV_PROJECT") == "true"]
 lib.nookCertification.variables.showLogo = TEXT
 lib.nookCertification.variables.showLogo.value = 1
 [END]
