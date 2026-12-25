@@ -9,6 +9,17 @@ on:
       - main
   workflow_dispatch:
 
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
+
+env:
+  COMPOSER_AUTH: '{"github-oauth":{"github.com":"${{ github.token }}"}}'
+  COMPOSER_CACHE_DIR: /home/runner/.cache/composer
+
 jobs:
   typo3-14-quality:
     name: TYPO3 14 quality
@@ -42,8 +53,10 @@ jobs:
       - name: Cache Composer
         uses: actions/cache@v6
         with:
-          path: ~/.composer/cache/files
+          path: /home/runner/.cache/composer/files
           key: composer-files-${{ runner.os }}-${{ hashFiles('composer.lock') }}
+          restore-keys: |
+            composer-files-${{ runner.os }}-
 
       - name: Configure private extension access
         env:

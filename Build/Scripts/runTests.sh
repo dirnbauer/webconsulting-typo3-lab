@@ -41,7 +41,7 @@ case "${SUITE}" in
         composer validate --strict --no-check-publish --no-check-all
         ;;
     composerAudit)
-        composer audit
+        composer audit --no-interaction
         ;;
     phpstan)
         vendor/bin/phpstan analyse --configuration=Build/phpstan/phpstan.neon --memory-limit=512M --no-progress
