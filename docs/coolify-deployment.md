@@ -318,6 +318,24 @@ Work on `develop` (or a feature branch merged into it) and merge `develop`
 into `main` to go live. The images live in
 `gitlab.webconsulting.at:5050/extensions/webconsulting-typo3-lab/{web,solr}`.
 
+### Solr dependency reviews
+
+Renovate requires dashboard approval for the Solr Dockerfile and the TYPO3
+Solr extension. It opens draft infrastructure merge requests. Keep them out
+of routine web dependency merges, including changes to image digests.
+Before merging, check the extension and configset pins with
+`php Build/Scripts/check-deploy-pins.php` and plan the infrastructure release.
+
+Use a separately reviewed Solr image pinned to the build revision. Under the
+rollout lock, identify the serving index, back up the standby and update it
+first. Compare each core's index version and document counts by site and type,
+verify search in all four languages and keep the previous image for rollback.
+Switch traffic only to a verified index. Repeat for the other instance and
+check that both now use the same image, with distinct original data volumes.
+Verify the serving slot and rollback snapshot before accepting the exact
+reviewed change for the web release. Routine deployments still reject any
+difference in the protected inputs.
+
 ### Rolling web releases
 
 `deploy-production` sets only `LAB_ROLLING_RELEASE=<job-id>-<full-sha>` in
