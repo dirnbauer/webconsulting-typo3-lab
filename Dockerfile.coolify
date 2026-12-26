@@ -4,9 +4,13 @@ ARG COMPOSER_VERSION=2.11.4
 ARG PHP_BASE_IMAGE=php:8.5.14-apache-trixie@sha256:482f5e761acf3dae9115046094165205ec33f6492de9d0f1fc714a634f2b2d5e
 FROM composer:${COMPOSER_VERSION}@sha256:e9b7acaf51666397cca0df2e570b7e1bf01a3bb8154737244025b6e215baaa0e AS composer-runtime
 FROM node:26.15.1-bookworm-slim@sha256:91800df00693b328158b9ed5ed77eb28d63afdba500fed37789eed57dc17e214 AS node-runtime
-FROM ${PHP_BASE_IMAGE}
-
+# Keep the bundled npm intact. Replacing it in a cached RUN layer leaves
+# Kaniko tracking paths that no longer exist on the next build.
 ARG NPM_VERSION=12.2.3
+RUN npm install --global --prefix /opt/lab-npm "npm@${NPM_VERSION}" \
+    && test "$(/opt/lab-npm/bin/npm --version)" = "${NPM_VERSION}"
+
+FROM ${PHP_BASE_IMAGE}
 
 # pcntl (below) is for the AI chat worker (ai-chat:worker,
 # docker/coolify/ai-chat-worker.sh): with it a turn stops at its time limit.
@@ -63,10 +67,9 @@ RUN apt-get update \
 
 COPY --from=composer-runtime /usr/bin/composer /usr/local/bin/composer
 COPY --from=node-runtime /usr/local/bin/node /usr/local/bin/node
-COPY --from=node-runtime /usr/local/lib/node_modules /usr/local/lib/node_modules
+COPY --from=node-runtime /opt/lab-npm/lib/node_modules /usr/local/lib/node_modules
 RUN ln -s /usr/local/lib/node_modules/npm/bin/npm-cli.js /usr/local/bin/npm \
-    && ln -s /usr/local/lib/node_modules/npm/bin/npx-cli.js /usr/local/bin/npx \
-    && npm install --global "npm@${NPM_VERSION}"
+    && ln -s /usr/local/lib/node_modules/npm/bin/npx-cli.js /usr/local/bin/npx
 
 WORKDIR /var/www/html
 COPY . .
