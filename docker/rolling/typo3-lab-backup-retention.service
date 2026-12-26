@@ -1,0 +1,11 @@
+[Unit]
+Description=Expire TYPO3 Lab pre-change backups after seven days
+RequiresMountsFor=/var/backups/typo3-lab
+
+[Service]
+Type=oneshot
+UMask=0077
+ExecStart=/usr/bin/python3 -B /var/lib/typo3-lab-rollout/bin/retain_backups.py --apply
+TimeoutStartSec=30min
+Nice=19
+IOSchedulingClass=idle

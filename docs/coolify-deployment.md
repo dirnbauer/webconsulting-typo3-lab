@@ -354,10 +354,10 @@ registry pull credential. An image cannot update its own controller.
 ```sh
 cd docker/rolling
 install -d -m 700 /var/lib/typo3-lab-rollout/bin
-install -m 600 rollout.py reindex.py solr_slots.py schema.php retain_images.py /var/lib/typo3-lab-rollout/bin/
-install -m 644 typo3-lab-{rollout,retention}.{service,timer} /etc/systemd/system/
+install -m 600 rollout.py reindex.py solr_slots.py schema.php retain_images.py retain_backups.py /var/lib/typo3-lab-rollout/bin/
+install -m 644 typo3-lab-{rollout,retention,backup-retention}.{service,timer} /etc/systemd/system/
 systemctl daemon-reload
-systemctl enable --now typo3-lab-rollout.timer typo3-lab-retention.timer
+systemctl enable --now typo3-lab-rollout.timer typo3-lab-retention.timer typo3-lab-backup-retention.timer
 journalctl -u typo3-lab-rollout.service -n 40
 ```
 
@@ -375,6 +375,13 @@ back-to-back rollouts hold the lock and starve the timer. With less than 15 GB
 free it also drops the two local fallbacks. Treat those as a cache: Coolify's
 own cleanup of coolify-01 (05:50 and 17:50 UTC) removes every unused image.
 The registry copy is what a rollback relies on.
+
+`typo3-lab-backup-retention.timer` removes pre-change backups below
+`/var/backups/typo3-lab/` daily at 06:50 UTC once nothing in them has changed for
+seven days. The five newest always stay. To keep one longer, create an empty file
+named `KEEP` in its directory. Preview with
+`python3 -B /var/lib/typo3-lab-rollout/bin/retain_backups.py`. The nightly lab
+backups in S3 and Google Drive are separate and unaffected.
 
 The previous web keeps serving whilst the next web and workers warm private
 caches. Sessions, uploads and Fileadmin stay shared. Database page caches are
