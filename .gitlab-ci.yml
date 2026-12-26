@@ -21,7 +21,7 @@ renovate:
   # Through GitLab's dependency proxy: the runner's direct downloads from Docker
   # Hub time out. Renovate recognises this prefix and still updates the image.
   image:
-    name: $CI_DEPENDENCY_PROXY_GROUP_IMAGE_PREFIX/renovate/renovate:45.14.1-full@sha256:02685eec294b6e672fdfea93600f280ee18d57b3e061237ff1feac612ef59e35
+    name: $CI_DEPENDENCY_PROXY_GROUP_IMAGE_PREFIX/renovate/renovate:45.54.6-full@sha256:d92cbd300fbc6a7ced32cdc89fc3d0d527fd25ff7794c04ca3c8756e0b2c21e0
     entrypoint: [""]
   resource_group: lab-renovate
   timeout: 45 minutes
@@ -53,7 +53,7 @@ renovate:
 .image:
   stage: image
   image:
-    name: ghcr.io/osscontainertools/kaniko:v1.24.1-debug@sha256:a9a1e844cb6e649f3923a706eca580ad301376f584ab2089b05e33360f4e2dbe
+    name: ghcr.io/osscontainertools/kaniko:v1.29.4-debug@sha256:7530b84d61662a85932d563bfc100cfa81918ec50d3ec6c779b87c30caa660df
     entrypoint: [""]
   resource_group: typo3-lab-image-build
   timeout: 60 minutes
@@ -119,7 +119,7 @@ solr-image:
 # Roll back only to a pipeline that uses the web-only controller.
 deploy-production:
   stage: deploy
-  image: alpine:3.23@sha256:469c9ea410b9215eaee7976ba6c0639039b444be8e5d638f7abbada189971eb2
+  image: alpine:3.25@sha256:deacde40308b959536d03736c06b3d40e090189155a25fe244ec5c606cf9dc2e
   needs:
     - job: web-image
     - job: solr-image

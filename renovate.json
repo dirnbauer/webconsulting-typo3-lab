@@ -27,6 +27,12 @@
       "rangeStrategy": "update-lockfile"
     },
     {
+      "description": "Keep the Lab on the PHP 8.5 runtime, including patch and digest updates.",
+      "matchManagers": ["dockerfile"],
+      "matchDepNames": ["php"],
+      "allowedVersions": "/^8[.]5[.][0-9]+-apache-trixie$/"
+    },
+    {
       "description": "Maintain the PHP runtime constraint by hand.",
       "matchManagers": ["composer"],
       "matchDepNames": ["php"],

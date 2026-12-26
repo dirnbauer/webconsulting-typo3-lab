@@ -212,7 +212,7 @@
 		"php": "^8.5",
 		"apache-solr-for-typo3/solr": "^14.0.2",
 		"apicodo/kuma-health": "^1.0",
-		"deepl/deepl-php": "1.21.0",
+		"deepl/deepl-php": "^2.3",
 		"derhansen/sf-event-mgt-contentelements": "^4.0",
 		"derhansen/sf_event_mgt": "^9.0.7",
 		"featdd/dpn-glossary": "^7.0.3",
@@ -313,6 +313,9 @@
 		"phpunit/phpunit": "^13.5.1",
 		"saschaegerer/phpstan-typo3": "^3.1",
 		"typo3/testing-framework": "^9.2"
+	},
+	"autoload": {
+		"classmap": ["config/compat/Translator.php"]
 	},
 	"replace": {
 		"deeplcom/deepl-php": "1.21.0"

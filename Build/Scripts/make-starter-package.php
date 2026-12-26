@@ -95,6 +95,7 @@ final class StarterPackageBuilder
         $files = [
             'composer.json' => $transformed['composerJson'],
             'composer.lock' => $transformed['composerLock'],
+            'config/compat/Translator.php' => self::readRequired($root . '/config/compat/Translator.php'),
             'package.json' => self::buildPackageJson($packageJsonRaw),
             'vite.config.js' => $viteConfigRaw,
             '.ddev/config.yaml' => self::buildDdevConfig(),

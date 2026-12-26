@@ -45,7 +45,7 @@ how it lists VCS repositories. It maps the locked packages to Git tags
 and excludes Composer packages with a `path` distribution in `composer.lock`
 from registry lookups. Keep the lockfile in sync when adding a local package.
 The PHP constraint is managed by hand, while Renovate checks the PHP
-Docker base image. No GitHub token is needed for these Git tag lookups.
+Docker base image for 8.5.x Apache Trixie patches and digests. No GitHub token is needed for these Git tag lookups.
 
 For a critical advisory, assess
 exposure immediately and prepare a targeted update through the normal

@@ -60,13 +60,15 @@ DeepL key was configured.
 
 ## Integration and checks
 
-Autotranslate 3.8.0 [requires the old Composer name](https://packagist.org/packages/thieleundklose/autotranslate#v3.8.0).
-The Lab requires [deepl/deepl-php 1.21.0](https://packagist.org/packages/deepl/deepl-php#v1.21.0)
-and declares the former name `deeplcom/deepl-php` replaced at that exact version.
-Both names resolve to the [same DeepL source revision](https://github.com/DeepL/deepl-php/tree/119bcdf81a20ba1d2dc0f91fe3b373cb21fe68d6),
-archive, dependencies and autoload rules. Composer audits the installed SDK.
-Remove the two root declarations together once Autotranslate uses the new name
-directly. The bridge makes no claim about compatibility with DeepL 2.x.
+Autotranslate 3.8 requires `deeplcom/deepl-php ^1.5` and nr-llm subclasses
+the old translator. The Lab installs the official DeepL 2 SDK and keeps
+a [small adapter](../config/compat/Translator.php) for the five operations
+these integrations use. A class alias cannot preserve the non-null options
+signature of the nr-llm override. The root replacement covers this specific
+integration only. Check any new consumer of the old package separately.
+Remove the adapter, its classmap entry and the replacement together once
+both extensions use the new client. The
+[offline tests](../Tests/Unit/DeepLCompatibilityTest.php) exercise both paths.
 
 - Install `thieleundklose/autotranslate` 3.8 and apply its TYPO3 schema.
   Keep `additionalReferenceTables` at `sys_file_reference`.
