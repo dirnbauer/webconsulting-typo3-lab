@@ -471,11 +471,11 @@ final class SiteTranslator
                     $alternative = $this->string($reference['file_alternative'] ?? '');
                 }
                 $changes = [];
-                // Change only the target of an explicitly mapped, connected FAL reference.
-                $identifier = $this->string($reference['identifier'] ?? '');
-                $asset = $this->memory->entry('file:' . $identifier);
-                if ($asset !== null && $translated !== null) {
-                    $this->addChange($changes, $translated, 'uid_local', $this->localizedFile($identifier, $asset));
+                // Screenshots with translated UI keep their connected FAL reference.
+                // Only an explicit file mapping in the site's memory changes its target.
+                $image = $this->memory->entry('file:' . $this->string($reference['identifier'] ?? ''));
+                if ($image !== null && $translated !== null) {
+                    $this->addChange($changes, $translated, 'uid_local', $this->localizedImage($image));
                 }
                 $this->addChange($changes, $translated, 'alternative', $this->translatedValue('sys_file_reference', 'alternative', $alternative, FieldRole::Alt, $where));
                 foreach (['title' => FieldRole::Headline, 'description' => FieldRole::Other] as $column => $role) {
@@ -841,30 +841,16 @@ final class SiteTranslator
         return array_values($rows);
     }
 
-    private function localizedFile(string $identifier, string $asset): int
+    private function localizedImage(string $image): int
     {
-        $private = __DIR__ . '/../../Resources/Private/';
-        if (preg_match('#^/films/([a-z0-9-]+)/[^/]+\.(mp4|vtt)$#D', $identifier, $film)) {
-            // A dub and its timed captions live beside the original, in the same film folder.
-            if (!preg_match('#^[a-z0-9-]+-[0-9a-f]{8}\.(mp4|[a-z]{2}\.vtt)$#D', $asset)
-                || !str_ends_with($asset, '.' . $film[2])) {
-                throw new \RuntimeException('Invalid localized film asset: ' . $asset);
-            }
-            $source = $private . 'Fixtures/Films/' . $film[1] . '/' . $asset;
-            $target = '/films/' . $film[1] . '/';
-        } else {
-            if (!preg_match('#^[a-z0-9/-]+-[0-9a-f]{8}\.webp$#D', $asset)) {
-                throw new \RuntimeException('Invalid localized screenshot: ' . $asset);
-            }
-            $source = $private . 'ContentImages/' . $asset;
-            $target = '/content-images/';
-        }
-        if (!is_file($source)) {
-            throw new \RuntimeException('Missing localized file: ' . $asset);
+        $source = __DIR__ . '/../../Resources/Private/ContentImages/' . $image;
+        if (!preg_match('#^[a-z0-9/-]+-[0-9a-f]{8}\.webp$#D', $image) || !is_file($source)) {
+            throw new \RuntimeException('Invalid localized screenshot: ' . $image);
         }
         $storage = $this->storageRepository->getDefaultStorage() ?? throw new \RuntimeException('No default file storage.');
-        $name = basename($asset);
-        $folder = $storage->hasFolder($target) ? $storage->getFolder($target) : null;
+        $name = basename($image);
+        $root = $storage->getRootLevelFolder(false);
+        $folder = $root->hasFolder('content-images') ? $root->getSubfolder('content-images') : null;
         $file = $folder?->getFile($name);
         if ($file instanceof File) {
             return $file->getUid();
@@ -873,7 +859,7 @@ final class SiteTranslator
         if ($this->dryRun) {
             return 0;
         }
-        $folder ??= $storage->createFolder(trim($target, '/'));
+        $folder ??= $root->createFolder('content-images');
         return $storage->addFile($source, $folder, $name, removeOriginal: false)->getUid();
     }
 
