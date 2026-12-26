@@ -50,7 +50,7 @@ own encryption key. Step-by-step guide, manual install and troubleshooting:
 | Node.js | `26.15.1` inside DDEV (`.ddev/config.yaml`) |
 | npm | `12.2.3`, pinned for DDEV, CI and production builds |
 | Frontend | Vite `8`, official TYPO3 plugin and asset collector |
-| Search | EXT:solr `14.0.2` against Apache Solr `10.0.0` through `ddev/ddev-typo3-solr` |
+| Search | EXT:solr `14.0.4` with Solr `10.1.0` in production and `10.0.0` in DDEV |
 | AI stack (Lufox) | nr-llm `0.55`, nr-vault `1.13`, AI Chat (nr-mcp-agent `0.40`), Cowriter `3.28`, browser AI; see [AI Chat](docs/ai-chat.md) |
 | Forms | Powermail `14.3` and Powermail Conditions `14.0` from in2code's Early Access Packagist (token needed, see below) |
 | Browser regression | Playwright + axe-core, desktop and mobile Chromium |

@@ -336,6 +336,16 @@ Verify the serving slot and rollback snapshot before accepting the exact
 reviewed change for the web release. Routine deployments still reject any
 difference in the protected inputs.
 
+Solr 10.1 moved the text-to-vector parser and processor factory. The image
+adapts the two class names in the EXT:solr 14.0.4 configset for fresh volumes.
+For an existing 10.0 volume, stop and back up the inactive generation first.
+Apply the same two substitutions in its own
+`configsets/ext_solr_14_0_0/conf/solrconfig.xml` before starting 10.1. Preserve
+each generation's highlighting settings. On downgrade restore the matching
+10.0 data and config together. Verify all four cores, including replication
+index versions, before switching. DDEV still consumes the original upstream
+configset with Solr 10.0.
+
 ### Rolling web releases
 
 `deploy-production` sets only `LAB_ROLLING_RELEASE=<job-id>-<full-sha>` in
