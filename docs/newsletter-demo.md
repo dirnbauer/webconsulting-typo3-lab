@@ -93,6 +93,15 @@ photos come from Desiderio. Their 108 px height applies only to these screenshot
 After a gallery-only change, run the gallery script above and `typo3 cache:flushtags pageId_12160 --groups=pages`.
 Omit `--apply` to check the file and reference counts without writing anything.
 
+### German walkthrough narration
+
+The German translation of the newsletter image walkthrough uses Piper
+[`de_DE-thorsten-high`](https://huggingface.co/rhasspy/piper-voices/blob/main/de/de_DE/thorsten/high/MODEL_CARD)
+and the Lab’s Focus score. Its MP4 and German WebVTT use the same picture and timeline as the English recording.
+The two `file:` entries in `de.d/newsletter-images-film.json` map the original file identifiers to the German
+files in the same fixture folder. Update those keys if the source filenames change. Run the translation command
+after seeding so TYPO3 updates the connected German references. The other languages keep the original files.
+
 ## Clean up
 
 Confirmed sign-ups stay for good in a real installation, as proof of the consent. In the demo they prove nothing:

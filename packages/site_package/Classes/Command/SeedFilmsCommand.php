@@ -736,7 +736,7 @@ final class SeedFilmsCommand extends Command
      */
     private function refreshPictureReference(int $video, string $field, string $path, string $film): void
     {
-        $rows = $this->pictureReferences($video, $field);
+        $rows = $this->pictureReferences($video, $field, sharedFileOnly: $field === 'video_file');
         $sha1 = (string)sha1_file($path);
         $changed = array_filter($rows, static fn(array $row): bool => $row['sha1'] !== $sha1);
         if ($changed === []) {
@@ -800,14 +800,14 @@ final class SeedFilmsCommand extends Command
     }
 
     /** @return list<array<string, mixed>> */
-    private function pictureReferences(int $video, string $field): array
+    private function pictureReferences(int $video, string $field, bool $sharedFileOnly = false): array
     {
         $source = $this->references($video, $field);
         if (count($source) !== 1) {
             throw new \RuntimeException(sprintf('Expected one existing reference for %d.%s.', $video, $field));
         }
         $query = $this->queryBuilder('sys_file_reference');
-        return $query->select('r.uid', 'r.autoplay', 'f.sha1')->from('sys_file_reference', 'r')
+        $query->select('r.uid', 'r.autoplay', 'f.sha1')->from('sys_file_reference', 'r')
             ->innerJoin('r', 'sys_file', 'f', 'f.uid = r.uid_local')
             ->innerJoin('r', 'tt_content', 'c', 'c.uid = r.uid_foreign')
             ->where(
@@ -822,7 +822,13 @@ final class SeedFilmsCommand extends Command
                 $query->expr()->eq('r.tablenames', $query->createNamedParameter('tt_content')),
                 $query->expr()->eq('r.fieldname', $query->createNamedParameter($field)),
                 'r.deleted = 0', 'r.t3ver_wsid = 0', 'c.deleted = 0', 'c.t3ver_wsid = 0',
-            )->executeQuery()->fetchAllAssociative();
+            );
+        // A translation with its own soundtrack must keep its separate MP4.
+        if ($sharedFileOnly) {
+            $query->andWhere($query->expr()->eq('f.sha1', $query->createNamedParameter($source[0]['sha1'])));
+        }
+
+        return $query->executeQuery()->fetchAllAssociative();
     }
 
     private function import(string $path, string $film, string $sha1): File

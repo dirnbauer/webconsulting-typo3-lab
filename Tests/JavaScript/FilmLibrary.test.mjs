@@ -34,6 +34,26 @@ test('film screenshots have thumbnails, full-size images and translated captions
     }
 });
 
+test('the German newsletter walkthrough keeps the picture and has its own narration and captions', t => {
+    const dir = join(library, 'newsletter-images');
+    const film = json(join(dir, 'film.json'));
+    const { strings } = json(join(library, '../../Data/Translations/desiderio/de.d/newsletter-images-film.json'));
+    const dub = strings['file:/films/newsletter-images/' + film.mp4];
+    const track = strings['file:/films/newsletter-images/' + film.captionTracks.de];
+    assert.match(dub, /^newsletter-images-de-[a-f0-9]{8}\.mp4$/);
+    assert.match(track, /^newsletter-images-de-[a-f0-9]{8}\.de\.vtt$/);
+    assert.ok(statSync(join(dir, dub)).size > 0);
+    const captions = readFileSync(join(dir, track), 'utf8').trim().split(/\n\n/).slice(1);
+    const spoken = captions.map(cue => cue.split('\n').slice(2).join(' ')).join(' ');
+    const transcript = Object.entries(strings).find(([key]) => key.startsWith('<p><strong>0:00'))[1];
+    assert.equal(spoken, transcript.replace(/<strong>.*?<\/strong> /g, '').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim());
+    if (spawnSync('ffmpeg', ['-version']).error?.code === 'ENOENT') return t.diagnostic('Stream hashes need FFmpeg');
+    const hash = (file, stream) => execFileSync('ffmpeg', ['-v', 'error', '-i', join(dir, file),
+        '-map', '0:' + stream + ':0', '-c', 'copy', '-f', 'hash', '-hash', 'sha256', '-'], { encoding: 'utf8' }).trim();
+    assert.equal(hash(dub, 'v'), hash(film.mp4, 'v'));
+    assert.equal(hash(dub, 'a'), 'SHA256=05834bc9413cee9c5c4bb0b0dae4b8fda13a799e527536fc7b20c094006a8d86');
+});
+
 test('every narrated cut uses the homepage voice and the matching script', () => {
     const home = json(join(audio, 'remake/home/narration.json'));
     assert.match(home.voice, /^Kokoro /);
