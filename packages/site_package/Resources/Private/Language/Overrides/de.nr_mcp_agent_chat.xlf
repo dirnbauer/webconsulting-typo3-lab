@@ -74,6 +74,12 @@
         <target>Ihr LLM-Modell unterstützt keine Dateianhänge</target>
       </segment>
     </unit>
+    <unit id="attachment.originalImageNotice">
+      <segment state="final">
+        <source>The original file goes to the AI provider with your message, including all data embedded in it, for example the place and time of a photo.</source>
+        <target>Mit Ihrer Nachricht erhält der KI-Anbieter die Originaldatei mit allen eingebetteten Daten, etwa Aufnahmeort und Aufnahmezeit eines Fotos.</target>
+      </segment>
+    </unit>
     <unit id="chat.answerNotKept">
       <segment state="final">
         <source>The run finished after the remote agent answered, but its answer was not kept, so it cannot be shown here. Open the run under AI &gt; AI Tasks to see what it did.</source>
