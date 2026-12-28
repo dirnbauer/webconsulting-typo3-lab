@@ -4,6 +4,13 @@ All notable changes to Webconsulting TYPO3 Lab are documented in this file.
 
 ## Unreleased
 
+### The Technology film no longer names an old number — 2026-12-28
+
+- The film on the Technology page said and showed 67 Fluid components. The
+  sentence is recorded again without the number, and the pictures show the
+  current 76. Captions and transcript follow in all four languages, and so do
+  the pictures beside the film.
+
 ### Scheduler Advisor warns before it creates tasks — 2026-12-28
 
 - Before creating tasks, the Scheduler Advisor now says that they will change
