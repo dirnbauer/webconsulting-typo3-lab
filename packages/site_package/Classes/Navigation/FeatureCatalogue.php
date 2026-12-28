@@ -4,32 +4,64 @@ declare(strict_types=1);
 
 namespace Webconsulting\SitePackage\Navigation;
 
+use Symfony\Component\Yaml\Yaml;
 use TYPO3\CMS\Core\Database\Connection;
 use TYPO3\CMS\Core\Database\ConnectionPool;
 use TYPO3\CMS\Core\Domain\Repository\PageRepository;
 use TYPO3\CMS\Core\Exception\SiteNotFoundException;
 use TYPO3\CMS\Core\Site\Entity\Site;
+use TYPO3\CMS\Core\Site\Entity\SiteLanguage;
 use TYPO3\CMS\Core\Site\SiteFinder;
 use TYPO3\CMS\Core\Utility\GeneralUtility;
 
 /**
- * The features the lab shows with a screenshot. Order and pictures come from
- * the navigation plan, names and hints from the pages themselves. A page that
- * is hidden or not translated is neither shown nor counted.
+ * The features the lab shows with a screenshot. Order, pictures and creator
+ * credits come from the navigation plan, names and hints from the pages
+ * themselves. A page that is hidden or not translated is neither shown nor
+ * counted.
  */
 final readonly class FeatureCatalogue
 {
+    public const string LABELS_FILE = __DIR__ . '/../../ContentBlocks/ContentElements/feature-catalogue/labels.yaml';
+
     public function __construct(private ConnectionPool $connections, private SiteFinder $sites) {}
 
     /**
-     * @return array{count: int, sections: list<array{title: string, features: list<array{uid: int, title: string, hint: string, image: string}>}>}
+     * @return array<string, array{by: string, contribution: array<string, string>}>
      */
-    public function forSite(Site $site): array
+    public static function labels(string $file = self::LABELS_FILE): array
+    {
+        /** @var array<string, array{by: string, contribution: array<string, string>}> $labels */
+        $labels = Yaml::parseFile($file);
+
+        return $labels;
+    }
+
+    /**
+     * @return array{creator: string, creatorLabel: string, contribution: string, contributionLabel: string}
+     */
+    public static function formatAttribution(string $creator, ?string $contribution, string $languageCode = 'en', string $labelsFile = self::LABELS_FILE): array
+    {
+        $allLabels = self::labels($labelsFile);
+        $copy = $allLabels[$languageCode] ?? $allLabels['en'];
+
+        return [
+            'creator' => $creator,
+            'creatorLabel' => $creator !== '' ? str_replace('{creator}', $creator, $copy['by']) : '',
+            'contribution' => $contribution ?? '',
+            'contributionLabel' => $contribution !== null ? ($copy['contribution'][$contribution] ?? '') : '',
+        ];
+    }
+
+    /**
+     * @return array{count: int, sections: list<array{title: string, features: list<array{uid: int, title: string, hint: string, image: string, creator: string, creatorLabel: string, contribution: string, contributionLabel: string}>}>}
+     */
+    public function forSite(Site $site, ?SiteLanguage $language = null): array
     {
         $sections = [];
         foreach (NavigationPlan::fromFile()->features() as $group) {
             foreach ($group['features'] as $feature) {
-                $sections[$group['section']][$feature['page']] = $feature['image'];
+                $sections[$group['section']][$feature['page']] = $feature;
             }
         }
         $slugs = array_keys($sections);
@@ -37,13 +69,16 @@ final readonly class FeatureCatalogue
             array_push($slugs, ...array_keys($features));
         }
         $pages = $this->pages($site, $slugs);
+        $languageCode = ($language ?? $site->getDefaultLanguage())->getLocale()->getLanguageCode();
 
         $result = ['count' => 0, 'sections' => []];
         foreach ($sections as $section => $features) {
             $cards = [];
-            foreach ($features as $slug => $image) {
+            foreach ($features as $slug => $feature) {
                 if (isset($pages[$slug])) {
-                    $cards[] = $pages[$slug] + ['image' => $image];
+                    $cards[] = $pages[$slug]
+                        + ['image' => $feature['image']]
+                        + self::formatAttribution($feature['creator'], $feature['contribution'], $languageCode);
                 }
             }
             if ($cards !== []) {

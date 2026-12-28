@@ -2,7 +2,8 @@
  * technical-features: film of the page /technical-features/ (2026-12-19). How Desiderio is built: one element,
  * desiderio/feature-grid-3, from its Content Blocks schema through its Fluid components to the page.
  *
- * Evidence: footage/technical-features/ (capture.mjs makes the shots, tt_content 235590 in the local lab).
+ * Evidence: footage/technical-features/ (capture.mjs makes the shots). The pictures show the element's own text, component
+ *   count included: retake them when that count changes. The narration names no component count.
  *   Terminals print files of packages/desiderio as they are on that day, shortened with "…", never reworded:
  *   ContentBlocks/ContentElements/feature-grid-3/config.yaml and templates/frontend.html,
  *   Resources/Private/Components/Molecule/FeatureItem/FeatureItem.fluid.html.
@@ -15,7 +16,7 @@ import { hubFilm } from './design-film.mjs';
 const FOOT = 'packages/site_package/Build/Film/footage/technical-features/shots/';
 const LAB = 'webconsulting-typo3-lab.ddev.site';
 const URL = `${LAB}/technical-features/`;
-const ELEMENT = `${LAB}/content-types/features-benefits/`;
+const ELEMENT = `${LAB}/desiderio/content-elements/features-benefits/`;
 const DIR = 'ContentBlocks/ContentElements/feature-grid-3';
 const dim = (text) => ['muted', text];
 const label = (head) => ({ eyebrow: 'Desiderio', head });
@@ -32,10 +33,10 @@ export default Object.fromEntries([hubFilm({
     music: 'focus',
     maxSeconds: 75,
     newFilm: true,
-    description: '<p>Each Desiderio element is a Content Block: one config.yaml for its fields, and a template that combines typed Fluid components.</p><p>All 244 elements share 67 components and one set of design tokens, so one preset or dark mode changes them all.</p>',
+    description: '<p>Each Desiderio element is a Content Block: one config.yaml for its fields, and a template that combines typed Fluid components.</p><p>All 244 elements share 76 components and one set of design tokens, so one preset or dark mode changes them all.</p>',
     opening: {
         picture: { image: `${FOOT}hero.png`, crop: [0.01, 0.02, 0.98, 0.62], textPx: 33, focus: 'top', url: ELEMENT },
-        say: 'Desiderio builds 244 content elements from 67 typed Fluid components. Here is one of them, from its schema to the page.',
+        say: 'Desiderio builds 244 content elements from typed Fluid components. Here is one of them, from its schema to the page.',
     },
     beats: [
         {

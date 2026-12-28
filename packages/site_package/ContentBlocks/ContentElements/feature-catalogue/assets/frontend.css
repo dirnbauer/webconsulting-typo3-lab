@@ -77,7 +77,8 @@
 }
 
 .lab-catalogue__card {
-    display: block;
+    display: flex;
+    flex-direction: column;
     height: 100%;
     border-radius: var(--radius);
     color: var(--foreground);
@@ -98,11 +99,19 @@
 }
 
 .lab-catalogue__card strong,
-.lab-catalogue__card span {
+.lab-catalogue__hint {
     display: block;
     line-height: 1.35;
     overflow-wrap: anywhere;
     hyphens: auto;
+}
+
+.lab-catalogue__creator,
+.lab-catalogue__contribution {
+    display: block;
+    line-height: 1.35;
+    overflow-wrap: break-word;
+    hyphens: none;
 }
 
 .lab-catalogue__card strong {
@@ -110,9 +119,30 @@
     font-weight: 600;
 }
 
-.lab-catalogue__card span {
+.lab-catalogue__hint {
     margin-top: 0.125rem;
+    margin-bottom: 0.625rem;
     font-size: 0.8125rem;
+    color: var(--muted-foreground);
+}
+
+.lab-catalogue__credit {
+    display: flex;
+    flex-direction: column;
+    gap: 0.125rem;
+    margin-top: auto;
+    padding-top: 0.5rem;
+    border-top: 1px solid color-mix(in oklch, var(--border) 75%, transparent);
+}
+
+.lab-catalogue__creator {
+    font-size: 0.75rem;
+    font-weight: 500;
+    color: var(--foreground);
+}
+
+.lab-catalogue__contribution {
+    font-size: 0.75rem;
     color: var(--muted-foreground);
 }
 

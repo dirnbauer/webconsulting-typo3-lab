@@ -16,6 +16,7 @@ holds four things:
 | `replaced` | Overview pages that another page replaces. They are hidden, and their path redirects. |
 | `menu` | Order, groups, labels and the short hint below each label. |
 | `image` on a page | Makes the page a feature. It then appears in the feature list with this screenshot. |
+| `creator`, `contribution` | Names who built the extension or feature (`webconsulting` for own work) and, where applicable, whether webconsulting added templates, styling or an extension. |
 
 Preview a change, then apply it:
 

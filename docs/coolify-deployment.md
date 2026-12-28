@@ -311,12 +311,53 @@ Coolify only pulls and starts them.
 | Branch | A push does |
 | --- | --- |
 | feature branches | nothing automatic; the image jobs can be started by hand |
-| `develop` | builds `web` and `solr` as `:<commit>` and `:develop` |
-| `main` | builds `:<commit>` and `:main`, then `deploy-production` switches the web slot only |
+| `develop` | builds `web:<commit>` and `web:develop` |
+| `main` | builds `web:<commit>` and `web:main`, then `deploy-production` switches the web slot and `sync-staging` merges that release into `develop` |
+
+On both branches GitLab also builds and tags `solr` when a push changes
+`Dockerfile.solr.coolify`, `docker/security/solr-library-patches.tsv` or
+`docker/security/patch-solr-libraries.sh`. The deployment waits for that job
+to succeed when present. Other pushes leave the Solr tags unchanged. The
+Quality suite checks the EXT:solr reference in `composer.lock` against the
+Dockerfile on every push to `main`.
+
+For initial Compose setup, a shared `LAB_IMAGE_TAG` requires both images
+to exist at that tag. To publish both for a specific revision, run the
+manual image jobs from a branch pipeline started in GitLab. Routine web
+rollouts only pull the web revision.
 
 Work on `develop` (or a feature branch merged into it) and merge `develop`
 into `main` to go live. The images live in
 `gitlab.webconsulting.at:5050/extensions/webconsulting-typo3-lab/{web,solr}`.
+
+### Automatic Lab staging
+
+After production passes its release checks, `sync-staging` merges the verified
+commit into `develop`. The Lab project bot pushes a normal two-parent merge.
+That push builds the staging images and runs `deploy-staging` in the **develop
+pipeline**. Other pushes to develop only build images. Keep Coolify auto-deploy
+off. The deployment shares the image-build lock and verifies the registry
+digest, branch head, live release, Coolify target and resulting revision. It
+checks container health, the password challenge and the noindex header. T3 Ops
+imports the updated inventory on its regular five-minute cycle.
+
+Keep the staging Compose file, host rules and Basic Auth on develop. Staging
+keeps its own database, uploads and search indexes. Startup applies extension
+setup. Mail goes to mbox. Never copy production data as part of this job.
+
+Use protected, masked, hidden GitLab variables with expansion disabled.
+Scope `LAB_SYNC_TOKEN` to `staging-sync` (Lab project access token, Developer,
+`write_repository` only). Scope `LAB_STAGING_UUID` and `LAB_STAGING_TOKEN_B64`
+to `staging` (application UUID and base64 of a Coolify token restricted to
+read and deploy on that single application). Rotate both tokens before expiry.
+
+If the live revision changes, the superseded job skips delivery. A conflict
+or missing merge base stops the sync. Reconcile develop manually if needed,
+preserving staging settings, and retry the sync while that release is live.
+If the merge was already pushed, retry the failed job in the develop
+pipeline. Check persistent Solr configuration before changing Solr versions.
+A staging failure does not roll back production. Disable the two staging
+jobs together to suspend syncing.
 
 ### Solr dependency reviews
 

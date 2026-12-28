@@ -210,6 +210,10 @@
         <source>Deletes or anonymises data</source>
         <target state="final">删除数据或将其匿名化</target>
       </trans-unit>
+      <trans-unit id="notConfirmed">
+        <source>Nothing was created, because the warning could not be shown. Reload the page without the browser cache and try again.</source>
+        <target state="final">由于无法显示警告，未创建任何任务。请清除浏览器缓存并重新加载页面，然后重试。</target>
+      </trans-unit>
     </body>
   </file>
 </xliff>

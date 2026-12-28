@@ -1,9 +1,9 @@
 # The menu of the Desiderio site and the features shown on its home page.
 #
 # One source for three things: the order and labels of the menu, the paths of
-# the pages, and the feature list (screenshot, name, hint) on the home page and
-# on /extensions. `sitepackage:desiderio-navigation` applies it through the
-# DataHandler; see docs/navigation.md.
+# the pages, and the feature list (screenshot, name, hint, creator) on the home
+# page and on /extensions. `sitepackage:desiderio-navigation` applies it through
+# the DataHandler; see docs/navigation.md.
 #
 # Texts are English here. German, Chinese and Hungarian come from the
 # translation memory (Data/Translations/desiderio/*.d/menu.json).
@@ -48,30 +48,38 @@ menu:
             label: 'Visual editor'
             hint: 'Edit right on the page'
             image: visual-editor.webp
+            creator: 'Matthis Vogel, anders und sehr'
+            contribution: addon
           - page: /extensions/easy-workspace
             label: 'Easy Workspace'
             hint: 'Review, then publish'
             image: easy-workspace.webp
+            creator: 'webconsulting'
           - page: /extensions/records-list
             label: 'Records List Types'
             hint: 'Tables, cards and teasers'
             image: records-list.webp
+            creator: 'webconsulting'
           - page: /extensions/context-edit-records
             label: 'Quick edit'
             hint: 'Edit beside the list'
             image: context-edit-records.webp
+            creator: 'Georg Ringer'
           - page: /extensions/docx-editor
             label: 'DOCX Editor'
             hint: 'Word files inside TYPO3'
             image: docx-editor.webp
+            creator: 'webconsulting'
           - page: /extensions/image-workbench
             label: 'Image Workbench'
             hint: 'Crop and create images'
             image: image-workbench.webp
+            creator: 'webconsulting'
           - page: /extensions/autotranslate
             label: 'Autotranslate'
             hint: 'New language versions'
             image: autotranslate.webp
+            creator: 'Thiele & Klose GmbH'
       - key: publish
         label: 'Publish'
         pages:
@@ -79,34 +87,49 @@ menu:
             label: 'Blog'
             hint: 'Posts, authors and comments'
             image: blog.webp
+            creator: 'TYPO3 GmbH'
+            contribution: template
           - page: /extensions/news
             label: 'News'
             hint: 'Articles by date and topic'
             image: news.webp
+            creator: 'Georg Ringer'
+            contribution: template
           - page: /extensions/events
             label: 'Event calendar'
             hint: 'Dates and registration'
             image: events.webp
+            creator: 'Torben Hansen'
+            contribution: template
           - page: /extensions/jobs
             label: 'Jobs'
             hint: 'Openings and applications'
             image: jobs.webp
+            creator: 'it.x informationssysteme gmbh'
+            contribution: template
           - page: /extensions/glossary
             label: 'Glossary'
             hint: 'Explain terms in the text'
             image: glossary.webp
+            creator: 'Daniel Dorndorf'
+            contribution: template
           - page: /extensions/addresses
             label: 'Address directory'
             hint: 'Find places by service'
             image: addresses.webp
+            creator: 'Friends of TYPO3'
+            contribution: template
           - page: /extensions/forschungsdatenbank
             label: 'Research Atlas'
             hint: 'Browse funded projects'
             image: research-atlas.webp
+            creator: 'webconsulting'
           - page: /extensions/scorm
             label: 'SCORM courses'
             hint: 'Lessons that save progress'
             image: scorm.webp
+            creator: 'Learntube GmbH'
+            contribution: template
       - key: forms
         label: 'Search and forms'
         pages:
@@ -114,29 +137,38 @@ menu:
             label: 'Solr search'
             hint: 'Fast results with filters'
             image: solr.webp
+            creator: 'dkd Internet Service GmbH'
+            contribution: template
           - page: /extensions/powermail
             label: 'Powermail'
             hint: '11 forms to try'
             image: powermail.webp
+            creator: 'in2code'
+            contribution: template
           - page: /extensions/powermail-studio
             label: 'Powermail Studio'
             hint: 'Build a form in one editor'
             image: powermail-studio.webp
+            creator: 'webconsulting'
           - page: /extensions/newsletter
             label: 'Newsletter'
             hint: 'From pages to Brevo'
             image: newsletter.webp
+            creator: 'webconsulting'
       - key: shop
         label: 'Shop and payments'
         pages:
           - page: /extensions/shop
             label: 'T3 Commerce'
-            hint: 'Online shop by Sven Wappler'
+            hint: 'Online shop and checkout'
             image: shop.webp
+            creator: 'Sven Wappler'
+            contribution: template
           - page: /extensions/x402-paywall
             label: 'x402 Paywall'
             hint: 'Sell single pages'
             image: x402-paywall.webp
+            creator: 'webconsulting'
       - key: access
         label: 'Members and access'
         pages:
@@ -144,22 +176,30 @@ menu:
             label: 'Login'
             hint: 'Sign in as a visitor'
             image: login.webp
+            creator: 'TYPO3 Core'
+            contribution: template
           - page: /extensions/members
             label: 'Member area'
             hint: 'Register and edit profiles'
             image: members.webp
+            creator: 'in2code'
+            contribution: template
           - page: /extensions/workos
             label: 'WorkOS sign-in'
             hint: 'Single sign-on for teams'
             image: workos.webp
+            creator: 'webconsulting'
           - page: /extensions/page-password
             label: 'Page Password'
             hint: 'Share a draft privately'
             image: page-password.webp
+            creator: 'rovitch'
+            contribution: template
           - page: /extensions/downloads
             label: 'Protected downloads'
             hint: 'Files for members only'
             image: downloads.webp
+            creator: 'Leuchtfeuer Digital Marketing'
       - key: data
         label: 'Data and operations'
         pages:
@@ -167,18 +207,22 @@ menu:
             label: 'Open Data'
             hint: 'Records for spreadsheets'
             image: open-data.webp
+            creator: 'webconsulting'
           - page: /extensions/sg-apicore
             label: 'REST API'
             hint: 'Content for other apps'
             image: sg-apicore.webp
+            creator: 'Stefan Galinski'
           - page: /extensions/nr-vault
             label: 'nr-vault'
             hint: 'Keep API keys encrypted'
             image: nr-vault.webp
+            creator: 'Lufox Digital GmbH'
           - page: /extensions/kuma-health
             label: 'Kuma Health'
             hint: 'Notice when a task stops'
             image: kuma-health.webp
+            creator: 'apicodo'
   - page: /desiderio
     label: 'Design system'
     groups:
@@ -228,14 +272,17 @@ menu:
             label: '244 content elements'
             hint: 'Heroes, prices, forms, charts'
             image: content-elements.webp
+            creator: 'webconsulting'
           - page: /templates
             label: 'Website templates'
             hint: 'Ten finished websites'
             image: templates.webp
+            creator: 'webconsulting'
           - page: /desiderio/innesto
             label: 'Innesto'
             hint: 'shadcn/ui parts for editors'
             image: innesto.webp
+            creator: 'webconsulting'
       - key: inside
         label: 'How it works'
         pages:
@@ -255,10 +302,12 @@ menu:
             label: 'Themes'
             hint: '15 looks, light and dark'
             image: themes.webp
+            creator: 'webconsulting'
           - page: /desiderio/theme-editor
             label: 'Theme editor'
             hint: 'Try your own colours'
             image: theme-editor.webp
+            creator: 'webconsulting'
           - page: /desiderio/styleguide
             label: 'Style guide'
             hint: 'Colours, type, components'
@@ -266,6 +315,8 @@ menu:
             label: 'Astryx'
             hint: 'A second design system'
             image: astryx.webp
+            creator: 'Meta'
+            contribution: typo3
   - page: /ai
     label: 'AI & agents'
     groups:
@@ -276,14 +327,18 @@ menu:
             label: 'AI chat'
             hint: 'Asks before it writes'
             image: ai-assistant.webp
+            creator: 'Lufox Digital GmbH'
+            contribution: style
           - page: /ai/jev
             label: 'Jev form logic'
             hint: 'Routes messages by meaning'
             image: jev.webp
+            creator: 'webconsulting'
           - page: /ai/nr-llm-manual
             label: 'AI model setup'
             hint: 'One setup for every extension'
             image: nr-llm-manual.webp
+            creator: 'Lufox Digital GmbH'
           - page: /ai/typewright-connector
             label: 'Typewright Connector'
             hint: 'How an element is made'
@@ -294,14 +349,17 @@ menu:
             label: 'Agentic skills'
             hint: 'Teach agents TYPO3 v14'
             image: agentic-skills.webp
+            creator: 'webconsulting'
           - page: /ai/skillflow
             label: 'Skillflow'
             hint: 'Let skills review pages'
             image: skillflow.webp
+            creator: 'webconsulting'
           - page: /ai/skillspector
             label: 'Skillspector'
             hint: 'Check skills for risks'
             image: skillspector.webp
+            creator: 'webconsulting'
       - key: agents
         label: 'Connect agents'
         pages:
@@ -309,18 +367,23 @@ menu:
             label: 'MCP Server'
             hint: 'Connect Claude or Cursor'
             image: mcp-server.webp
+            creator: 'Marco Pfeiffer, hauptsacheNet'
+            contribution: fork
           - page: /ai/typo3-abilities
             label: 'Abilities Registry'
             hint: 'Decide what agents may do'
             image: typo3-abilities.webp
+            creator: 'webconsulting'
           - page: /ai/agent-nexus
             label: 'Agent Nexus'
             hint: 'Six agent protocols, live'
             image: agent-nexus.webp
+            creator: 'webconsulting'
           - page: /ai/agentation
             label: 'Agentation'
             hint: 'Click and leave a note'
             image: agentation.webp
+            creator: 'webconsulting'
       - key: discovery
         label: 'AI search and strategy'
         pages:
@@ -328,10 +391,12 @@ menu:
             label: 'llms.txt'
             hint: 'Explain your site to AI'
             image: llms-txt.webp
+            creator: 'webconsulting'
           - page: /ai/geo-ai-search
             label: 'Visibility in AI search'
             hint: 'What GEO means for you'
             image: geo-ai-search.webp
+            creator: 'webconsulting'
           - page: /ai/typo3-v14-strategy
             label: 'TYPO3 v14 strategy'
             hint: 'Rules for safe agents'

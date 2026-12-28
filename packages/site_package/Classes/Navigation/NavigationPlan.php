@@ -13,7 +13,7 @@ use Symfony\Component\Yaml\Yaml;
  *
  * It holds no page IDs, because they differ between installations.
  *
- * @phpstan-type NavigationPage array{page: string, label?: string, hint?: string, image?: string}
+ * @phpstan-type NavigationPage array{page: string, label?: string, hint?: string, image?: string, creator?: string, contribution?: string}
  * @phpstan-type NavigationGroup array{key: string, label: string, parent?: string, pages: list<NavigationPage>}
  * @phpstan-type NavigationSection array{page: string, label: string, groups?: list<NavigationGroup>, pages?: list<NavigationPage>}
  */
@@ -119,7 +119,7 @@ final readonly class NavigationPlan
     /**
      * Every page with a screenshot, by section and group.
      *
-     * @return list<array{section: string, key: string, label: string, features: list<array{page: string, image: string}>}>
+     * @return list<array{section: string, key: string, label: string, features: list<array{page: string, image: string, creator: string, contribution: ?string}>}>
      */
     public function features(): array
     {
@@ -129,7 +129,12 @@ final readonly class NavigationPlan
                 $features = [];
                 foreach ($group['pages'] as $page) {
                     if (isset($page['image'])) {
-                        $features[] = ['page' => $page['page'], 'image' => $page['image']];
+                        $features[] = [
+                            'page' => $page['page'],
+                            'image' => $page['image'],
+                            'creator' => $page['creator'] ?? '',
+                            'contribution' => $page['contribution'] ?? null,
+                        ];
                     }
                 }
                 if ($features !== []) {

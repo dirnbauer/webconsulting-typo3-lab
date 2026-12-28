@@ -21,7 +21,15 @@
                             <f:link.page pageUid="{feature.uid}" class="lab-catalogue__card">
                                 <img src="{f:uri.resource(path: 'Features/{feature.image}', extensionName: 'site_package')}" alt="" width="560" height="350" loading="lazy" decoding="async"/>
                                 <strong>{feature.title}</strong>
-                                <span>{feature.hint}</span>
+                                <span class="lab-catalogue__hint">{feature.hint}</span>
+                                <f:if condition="{feature.creatorLabel}">
+                                    <span class="lab-catalogue__credit">
+                                        <span class="lab-catalogue__creator">{feature.creatorLabel}</span>
+                                        <f:if condition="{feature.contributionLabel}">
+                                            <span class="lab-catalogue__contribution">{feature.contributionLabel}</span>
+                                        </f:if>
+                                    </span>
+                                </f:if>
                             </f:link.page>
                         </li>
                     </f:for>
