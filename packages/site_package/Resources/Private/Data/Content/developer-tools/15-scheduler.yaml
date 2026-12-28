@@ -31,7 +31,7 @@ blocks:
     hu: TYPO3 Scheduler-feladatok és beállítások
   text:
     en: 'The TYPO3 Scheduler does the work nobody should have to remember: fill the search, delete personal data on time and report problems. This page lists every job we recommend, with its settings and the reason.'
-    de: 'Der TYPO3 Scheduler erledigt, woran niemand denken müssen sollte: Suche füllen, personenbezogene Daten rechtzeitig löschen und Probleme melden. Hier stehen alle Aufgaben, die wir empfehlen, mit Einstellungen und Begründung.'
+    de: 'Der TYPO3 Scheduler erledigt Routineaufgaben automatisch: Suchindex aktualisieren, personenbezogene Daten rechtzeitig löschen und Probleme melden. Hier stehen alle Aufgaben, die wir empfehlen, mit Einstellungen und Begründung.'
     zh: TYPO3 Scheduler 负责那些不该靠人记住的工作：更新搜索、按时删除个人数据、报告问题。本页列出我们推荐的所有任务，以及设置和原因。
     hu: 'A TYPO3 Scheduler elvégzi, amire senkinek sem kellene emlékeznie: feltölti a keresőt, időben törli a személyes adatokat, és jelzi a hibákat. Itt minden javasolt feladatot megtalál, beállításokkal és indoklással.'
 - id: start
@@ -84,7 +84,7 @@ blocks:
       hu: Az első futás ellenőrzése
     text:
       en: <p>Test deleting jobs with <code>--dry-run</code> where the command offers it. After a day, no job should show as late.</p>
-      de: <p>Testen Sie löschende Aufgaben mit <code>--dry-run</code>, wo es der Befehl anbietet. Nach einem Tag sollte keine Aufgabe überfällig sein.</p>
+      de: <p>Testen Sie Löschaufgaben mit <code>--dry-run</code>, sofern der Befehl es anbietet. Nach einem Tag sollte keine Aufgabe überfällig sein.</p>
       zh: <p>如果命令支持，请先用 <code>--dry-run</code> 测试会删除数据的任务。一天后，不应有任务显示为逾期。</p>
       hu: <p>A törlő feladatokat próbálja ki <code>--dry-run</code> kapcsolóval, ha a parancs támogatja. Egy nap múlva egyik feladat se legyen késésben.</p>
 - id: cron
@@ -436,7 +436,7 @@ blocks:
       hu: Nem kell opció
   - - wscommerce:cart:cleanup
     - en: Removes abandoned shopping bags.
-      de: Entfernt verlassene Warenkörbe.
+      de: Entfernt abgebrochene Warenkörbe.
       zh: 删除被放弃的购物袋。
       hu: Törli az elhagyott kosarakat.
     - en: Daily · 40 2 * * *
@@ -469,7 +469,7 @@ blocks:
     - --delete-after-days=90
   - - agentnexus:cleanup
     - en: Recorded agent traffic can contain personal data.
-      de: Aufgezeichneter Agentenverkehr kann personenbezogene Daten enthalten.
+      de: Aufgezeichneter Agenten-Traffic kann personenbezogene Daten enthalten.
       zh: 记录的智能体通信可能包含个人数据。
       hu: Az ágensek rögzített forgalma személyes adatokat tartalmazhat.
     - en: Daily · 55 2 * * *
@@ -891,7 +891,7 @@ blocks:
     - --days=365 --hitCount=1
   - - wscommerce:cart:remind
     - en: 'Only with commerce.cartReminder.enabled: sends one reminder to customers who agreed to it.'
-      de: 'Nur mit commerce.cartReminder.enabled: erinnert Kunden einmal, die zugestimmt haben.'
+      de: 'Nur mit commerce.cartReminder.enabled: erinnert Kunden, die zugestimmt haben, einmalig.'
       zh: 仅在启用 commerce.cartReminder.enabled 时需要：向同意的顾客发送一次提醒。
       hu: 'Csak commerce.cartReminder.enabled mellett: egyszer emlékezteti a hozzájáruló vásárlókat.'
     - en: Every 15 minutes · */15 * * * *

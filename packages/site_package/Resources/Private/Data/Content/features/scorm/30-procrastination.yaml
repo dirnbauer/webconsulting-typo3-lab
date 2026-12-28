@@ -11,7 +11,11 @@ description: &intro
 blocks:
   - id: intro
     type: hero
-    eyebrow: 'English · SCORM 1.2'
+    eyebrow:
+      en: 'English · SCORM 1.2'
+      de: 'Englisch · SCORM 1.2'
+      zh: '英语 · SCORM 1.2'
+      hu: 'Angol · SCORM 1.2'
     header: *name
     text: *intro
   - id: course

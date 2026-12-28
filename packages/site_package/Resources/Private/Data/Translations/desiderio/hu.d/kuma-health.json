@@ -1,0 +1,24 @@
+{
+  "language": "hu",
+  "source": "en",
+  "site": "desiderio",
+  "_note": "Kuma Health incident timeline example (page 12340).",
+  "strings": {
+    "Follow a fictional theatre team as they trace a failed TYPO3 import with Kuma Health and a private heartbeat in Uptime Kuma.": "Kövesse egy fiktív színházi csapat munkáját, amint a Kuma Health és egy privát Uptime Kuma-szívverés segítségével felderítenek egy hibás TYPO3-importot.",
+    "Fictional example": "Fiktív példa",
+    "The theatre’s website loads, but Friday’s extra show is missing. A TYPO3 health check helps the team find out why.": "A színház weboldala betöltődik, de hiányzik a pénteki plusz előadás. A TYPO3 állapotellenőrzése segít megtalálni az okot.",
+    "The missing performance": "A hiányzó előadás",
+    "Every 5 minutes a job runs Kuma Health in TYPO3. It sends a short heartbeat to a private Uptime Kuma monitor and keeps the full report on the server.": "Ötpercenként egy feladat futtatja a Kuma Health ellenőrzést a TYPO3-ban. Rövid szívverést küld egy privát Uptime Kuma-monitornak, a teljes jelentést pedig a szerveren tartja.",
+    "08:05": "08:05",
+    "The import fails": "Az import meghiúsul",
+    "<p>The monitor receives <strong>down</strong>. You open the local report, find a failed Scheduler task and check the import log. One date is missing.</p>": "<p>A monitor <strong>down</strong> jelzést kap. Megnyitja a helyi jelentést, megtalálja a hibás Scheduler-feladatot, és megnézi az importnaplót: egy dátum hiányzik.</p>",
+    "08:15": "08:15",
+    "Friday’s show appears": "Megjelenik a pénteki előadás",
+    "<p>You add the date, rerun the import and check the programme in your browser. The show now has a start time.</p>": "<p>Pótolja a dátumot, újrafuttatja az importot, és ellenőrzi a műsort a böngészőben. Az előadásnak már van kezdési időpontja.</p>",
+    "09:10": "09:10",
+    "The checks pass again": "Az ellenőrzések ismét sikeresek",
+    "<p>The job counts errors in the TYPO3 log for the past hour. Once the import error falls outside that hour, the heartbeat returns to <strong>up</strong>.</p>": "<p>A feladat megszámolja az elmúlt óra hibáit a TYPO3-naplóban. Amint az importhiba kicsúszik ebből az órából, a szívverés visszaáll <strong>up</strong> állapotba.</p>",
+    "When a heartbeat goes missing": "Ha elmarad a szívverés",
+    "<p>A <strong>down</strong> heartbeat signals a problem. If no heartbeat arrives in time, check whether the job ran and could reach Uptime Kuma.</p>": "<p>A <strong>down</strong> jelzés hibát jelez. Ha időben egyáltalán nem érkezik szívverés, ellenőrizze, hogy lefutott-e a feladat, és elérte-e az Uptime Kumát.</p>"
+  }
+}

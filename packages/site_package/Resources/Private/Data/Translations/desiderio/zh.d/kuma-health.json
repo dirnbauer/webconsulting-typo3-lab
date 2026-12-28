@@ -1,0 +1,24 @@
+{
+  "language": "zh",
+  "source": "en",
+  "site": "desiderio",
+  "_note": "Kuma Health incident timeline example (page 12340).",
+  "strings": {
+    "Follow a fictional theatre team as they trace a failed TYPO3 import with Kuma Health and a private heartbeat in Uptime Kuma.": "跟随一支虚构的剧院团队，使用 Kuma Health 和 Uptime Kuma 私有心跳排查失败的 TYPO3 导入任务。",
+    "Fictional example": "虚构示例",
+    "The theatre’s website loads, but Friday’s extra show is missing. A TYPO3 health check helps the team find out why.": "剧院网站可以正常打开，但周五的加演场次不见了。TYPO3 健康检查帮助团队迅速找出原因。",
+    "The missing performance": "消失的演出场次",
+    "Every 5 minutes a job runs Kuma Health in TYPO3. It sends a short heartbeat to a private Uptime Kuma monitor and keeps the full report on the server.": "每 5 分钟有一项任务在 TYPO3 中运行 Kuma Health。它向私有的 Uptime Kuma 监控器发送简短心跳，并将完整报告保留在服务器上。",
+    "08:05": "08:05",
+    "The import fails": "导入失败",
+    "<p>The monitor receives <strong>down</strong>. You open the local report, find a failed Scheduler task and check the import log. One date is missing.</p>": "<p>监控器收到 <strong>down</strong> 状态。您打开本地报告，发现一个失败的 Scheduler 任务，并查看导入日志：缺少一个日期。</p>",
+    "08:15": "08:15",
+    "Friday’s show appears": "周五场次恢复显示",
+    "<p>You add the date, rerun the import and check the programme in your browser. The show now has a start time.</p>": "<p>您补全日期，重新运行导入，并在浏览器中检查演出日程。该场次现在显示了开演时间。</p>",
+    "09:10": "09:10",
+    "The checks pass again": "检查再次通过",
+    "<p>The job counts errors in the TYPO3 log for the past hour. Once the import error falls outside that hour, the heartbeat returns to <strong>up</strong>.</p>": "<p>任务会统计过去一小时内 TYPO3 日志中的错误。当该导入错误超出这一小时窗口后，心跳状态恢复为 <strong>up</strong>。</p>",
+    "When a heartbeat goes missing": "心跳中断时怎么办",
+    "<p>A <strong>down</strong> heartbeat signals a problem. If no heartbeat arrives in time, check whether the job ran and could reach Uptime Kuma.</p>": "<p><strong>down</strong> 心跳表示检测到问题。如果迟迟未收到心跳，请检查任务是否已执行以及是否能访问 Uptime Kuma。</p>"
+  }
+}

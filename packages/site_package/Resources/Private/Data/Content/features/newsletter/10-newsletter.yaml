@@ -89,7 +89,7 @@ blocks:
       - title: {en: 'Let the checks run', de: 'Prüfen lassen', zh: '运行检查', hu: 'Ellenőrzés futtatása'}
         text:
           en: '<p>The checks look at the unsubscribe link, company data, links, images, size and subject line. A blocking result stops the issue and links to the place where it is fixed.</p>'
-          de: '<p>Geprüft werden Abmeldelink, Firmendaten, Links, Bilder, Größe und Betreff. Ein blockierendes Ergebnis hält die Ausgabe an und verlinkt die Stelle, an der es sich beheben lässt.</p>'
+          de: '<p>Geprüft werden Abmeldelink, Firmendaten, Links, Bilder, Größe und Betreff. Ein blockierendes Problem hält die Ausgabe an und verlinkt die Stelle, an der es sich beheben lässt.</p>'
           zh: '<p>检查退订链接、公司信息、链接、图片、大小和主题。出现阻止性问题时，该期不能继续，并会给出修复位置的链接。</p>'
           hu: '<p>Az ellenőrzés a leiratkozási hivatkozást, a cégadatokat, a hivatkozásokat, a képeket, a méretet és a tárgysort nézi. A súlyos hiba megállítja a számot, és a javítás helyére mutat.</p>'
       - title: {en: 'Approve and hand over', de: 'Freigeben und übergeben', zh: '审批并移交', hu: 'Jóváhagyás és átadás'}
@@ -244,7 +244,7 @@ blocks:
           hu: 'Listák és szegmensek a Brevóból, itt kitalált számokkal.'
         alt:
           en: 'Step 4 of 7 with three fictional demo lists. List A with 120 contacts is chosen.'
-          de: 'Schritt 4 von 7 mit drei erfundenen Demo-Listen. Gewählt ist Liste A mit 120 Kontakten.'
+          de: 'Schritt 4 von 7 mit drei erfundenen Demolisten. Gewählt ist Liste A mit 120 Kontakten.'
           zh: '第 4 步（共 7 步），显示三个虚构的演示列表，已选择有 120 个联系人的列表 A。'
           hu: 'A 7 lépésből a 4., három kitalált bemutatólistával. A 120 kapcsolatot tartalmazó A lista van kiválasztva.'
       - file: newsletter/backend-theme.webp
@@ -271,12 +271,12 @@ blocks:
           hu: '5. lépés: a levél előnézete'
         text:
           en: 'Switch between desktop and phone widths and check the mail in light and dark mode.'
-          de: 'Wechseln Sie zwischen Desktop- und Mobilansicht und prüfen Sie die E-Mail im Light und Dark Mode.'
+          de: 'Wechseln Sie zwischen Desktop- und Mobilansicht und prüfen Sie die E-Mail im Light Mode und Dark Mode.'
           zh: '切换桌面和手机宽度，检查邮件在浅色和深色模式下的显示效果。'
           hu: 'Váltson az asztali és a mobilnézet között, és nézze meg a levelet világos és sötét módban.'
         alt:
           en: 'TYPO3 shows the January lab letter in the desktop preview, with controls for screen width and colour scheme above the mail.'
-          de: 'TYPO3 zeigt die Januarausgabe des Lab Letters in der Desktop-Vorschau. Über der Mail lässt sich die Bildschirmbreite und das Farbschema wählen.'
+          de: 'TYPO3 zeigt die Januarausgabe des Lab Letters in der Desktop-Vorschau. Darüber lassen sich Breite und Farbschema wählen.'
           zh: 'TYPO3 在桌面预览中显示一月刊，邮件上方可选择屏幕宽度和配色方案。'
           hu: 'A januári Lab letter asztali előnézete a TYPO3-ban. A levél fölött a képernyő szélessége és a színséma állítható be.'
       - file: newsletter/backend-checks.webp
@@ -340,7 +340,7 @@ blocks:
           hu: 'Nyolc beépített ellenőrzés, utána az út egy tesztszolgáltatáshoz.'
         alt:
           en: 'Client tests with the choice of an issue and the result: all eight built-in checks found nothing.'
-          de: 'E-Mail-Client-Tests mit der Auswahl einer Ausgabe und dem Ergebnis: Alle acht integrierten Prüfungen haben keine Probleme gefunden.'
+          de: 'E-Mail-Client-Tests mit der Auswahl einer Ausgabe und dem Ergebnis: Alle acht integrierten Prüfungen blieben ohne Befund.'
           zh: '邮件客户端测试，可选择某一期并显示结果：八项内置检查均未发现问题。'
           hu: 'Levelezőprogram-tesztek egy szám kiválasztásával és az eredménnyel: mind a nyolc beépített ellenőrzés hibátlan.'
   - id: setup
@@ -369,7 +369,7 @@ blocks:
     type: code
     header:
       en: 'Add the site sets'
-      de: 'Site-Sets eintragen'
+      de: 'Site Sets eintragen'
       zh: '添加站点集'
       hu: 'A site setek felvétele'
     language: 'YAML'
@@ -790,18 +790,18 @@ blocks:
     type: sources
     items:
       - {title: {en: 'Brevo · Create an email campaign', de: 'Brevo · E-Mail-Kampagne anlegen', zh: 'Brevo · Create an email campaign', hu: 'Brevo · Create an email campaign'}, url: 'https://developers.brevo.com/reference/create-email-campaign', read: '2026-12-19'}
-      - {title: 'Brevo · Create a contact with double opt-in', url: 'https://developers.brevo.com/reference/create-doi-contact', read: '2026-12-19'}
-      - {title: 'Brevo · Rate limits', url: 'https://developers.brevo.com/docs/api-limits', read: '2026-12-19'}
-      - {title: 'UWG § 7 (Germany)', url: 'https://www.gesetze-im-internet.de/uwg_2004/__7.html', read: '2026-12-19'}
-      - {title: 'DDG § 5 (Germany)', url: 'https://www.gesetze-im-internet.de/ddg/__5.html', read: '2026-12-19'}
-      - {title: 'TDDDG § 25 (Germany)', url: 'https://www.gesetze-im-internet.de/ttdsg/__25.html', read: '2026-12-19'}
-      - {title: 'TKG 2021 § 174 (Austria)', url: 'https://www.ris.bka.gv.at/NormDokument.wxe?Abfrage=Bundesnormen&Gesetzesnummer=20011678&Paragraf=174', read: '2026-12-19'}
-      - {title: 'ECG § 5 (Austria)', url: 'https://www.ris.bka.gv.at/NormDokument.wxe?Abfrage=Bundesnormen&Gesetzesnummer=20001703&Paragraf=5', read: '2026-12-19'}
-      - {title: 'MedienG § 24 (Austria)', url: 'https://www.ris.bka.gv.at/NormDokument.wxe?Abfrage=Bundesnormen&Gesetzesnummer=10000719&Paragraf=24', read: '2026-12-19'}
-      - {title: 'UWG Art. 3 (Switzerland)', url: 'https://www.fedlex.admin.ch/eli/cc/1988/223_223_223/de', read: '2026-12-19'}
-      - {title: 'GDPR, Regulation (EU) 2016/679', url: 'https://eur-lex.europa.eu/eli/reg/2016/679/oj', read: none}
-      - {title: 'nr-llm · Source code', url: 'https://github.com/lufox-digital/t3x-nr-llm', read: none}
-      - {title: 'nr-vault · Source code', url: 'https://github.com/lufox-digital/t3x-nr-vault', read: none}
-      - {title: 'Powermail · Source code', url: 'https://github.com/in2code-de/powermail', read: none}
-      - {title: 'femanager · Source code', url: 'https://github.com/in2code-de/femanager', read: none}
-      - {title: 'Desiderio · Source code', url: 'https://github.com/dirnbauer/desiderio', read: none}
+      - {title: {en: 'Brevo · Create a contact with double opt-in', de: 'Brevo · Kontakt mit Double-Opt-in anlegen', zh: 'Brevo · Create a contact with double opt-in', hu: 'Brevo · Create a contact with double opt-in'}, url: 'https://developers.brevo.com/reference/create-doi-contact', read: '2026-12-19'}
+      - {title: {en: 'Brevo · Rate limits', de: 'Brevo · Rate Limits', zh: 'Brevo · Rate limits', hu: 'Brevo · Rate limits'}, url: 'https://developers.brevo.com/docs/api-limits', read: '2026-12-19'}
+      - {title: {en: 'UWG § 7 (Germany)', de: 'UWG § 7 (Deutschland)', zh: 'UWG § 7 (Germany)', hu: 'UWG § 7 (Germany)'}, url: 'https://www.gesetze-im-internet.de/uwg_2004/__7.html', read: '2026-12-19'}
+      - {title: {en: 'DDG § 5 (Germany)', de: 'DDG § 5 (Deutschland)', zh: 'DDG § 5 (Germany)', hu: 'DDG § 5 (Germany)'}, url: 'https://www.gesetze-im-internet.de/ddg/__5.html', read: '2026-12-19'}
+      - {title: {en: 'TDDDG § 25 (Germany)', de: 'TDDDG § 25 (Deutschland)', zh: 'TDDDG § 25 (Germany)', hu: 'TDDDG § 25 (Germany)'}, url: 'https://www.gesetze-im-internet.de/ttdsg/__25.html', read: '2026-12-19'}
+      - {title: {en: 'TKG 2021 § 174 (Austria)', de: 'TKG 2021 § 174 (Österreich)', zh: 'TKG 2021 § 174 (Austria)', hu: 'TKG 2021 § 174 (Austria)'}, url: 'https://www.ris.bka.gv.at/NormDokument.wxe?Abfrage=Bundesnormen&Gesetzesnummer=20011678&Paragraf=174', read: '2026-12-19'}
+      - {title: {en: 'ECG § 5 (Austria)', de: 'ECG § 5 (Österreich)', zh: 'ECG § 5 (Austria)', hu: 'ECG § 5 (Austria)'}, url: 'https://www.ris.bka.gv.at/NormDokument.wxe?Abfrage=Bundesnormen&Gesetzesnummer=20001703&Paragraf=5', read: '2026-12-19'}
+      - {title: {en: 'MedienG § 24 (Austria)', de: 'MedienG § 24 (Österreich)', zh: 'MedienG § 24 (Austria)', hu: 'MedienG § 24 (Austria)'}, url: 'https://www.ris.bka.gv.at/NormDokument.wxe?Abfrage=Bundesnormen&Gesetzesnummer=10000719&Paragraf=24', read: '2026-12-19'}
+      - {title: {en: 'UWG Art. 3 (Switzerland)', de: 'UWG Art. 3 (Schweiz)', zh: 'UWG Art. 3 (Switzerland)', hu: 'UWG Art. 3 (Switzerland)'}, url: 'https://www.fedlex.admin.ch/eli/cc/1988/223_223_223/de', read: '2026-12-19'}
+      - {title: {en: 'GDPR, Regulation (EU) 2016/679', de: 'DSGVO, Verordnung (EU) 2016/679', zh: 'GDPR, Regulation (EU) 2016/679', hu: 'GDPR, Regulation (EU) 2016/679'}, url: 'https://eur-lex.europa.eu/eli/reg/2016/679/oj', read: none}
+      - {title: {en: 'nr-llm · Source code', de: 'nr-llm · Quellcode', zh: 'nr-llm · Source code', hu: 'nr-llm · Source code'}, url: 'https://github.com/lufox-digital/t3x-nr-llm', read: none}
+      - {title: {en: 'nr-vault · Source code', de: 'nr-vault · Quellcode', zh: 'nr-vault · Source code', hu: 'nr-vault · Source code'}, url: 'https://github.com/lufox-digital/t3x-nr-vault', read: none}
+      - {title: {en: 'Powermail · Source code', de: 'Powermail · Quellcode', zh: 'Powermail · Source code', hu: 'Powermail · Source code'}, url: 'https://github.com/in2code-de/powermail', read: none}
+      - {title: {en: 'femanager · Source code', de: 'femanager · Quellcode', zh: 'femanager · Source code', hu: 'femanager · Source code'}, url: 'https://github.com/in2code-de/femanager', read: none}
+      - {title: {en: 'Desiderio · Source code', de: 'Desiderio · Quellcode', zh: 'Desiderio · Source code', hu: 'Desiderio · Source code'}, url: 'https://github.com/dirnbauer/desiderio', read: none}

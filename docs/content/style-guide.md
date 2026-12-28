@@ -88,6 +88,9 @@ used here.
 
 - **"Sie" on every site except the camp**, which uses "ihr" consistently. Never
   mix forms of address on one page (this includes demo shops such as Nook).
+- **Austrian German standard:** Use Austrian month names (`Jänner`, `Jän`) consistently across German copy, matching webconsulting's base in Austria.
+- **Gender-inclusive and neutral forms:** Prefer direct `Sie` address or neutral collectives (`Redaktion`, `Team`, `Agenturen`, `alle, die …`). Avoid mixing generic masculine, double forms and single feminine forms on the same page.
+- **Consistent terminology:** Use `Agent-Protokolle` (not `Agenten-Protokolle`), `Site Set` (not `Site-Set`), `Dark Mode` / `Light Mode`, and `Content-Element` / `Content-Elemente`.
 - **Write idiomatic German, not literal English translations.** Rethink the
   sentence from its meaning: use natural German verbs, clear phrasing and
   smooth flow instead of mirroring English syntax word for word.
@@ -143,7 +146,7 @@ Pick from these. A new label needs a reason.
 | Desiderio (/) | Sells Desiderio, the shadcn/ui design system for TYPO3 v14 | Agencies, in-house teams, freelancers |
 | Astryx (/astryx-typo3/) | Presents Astryx, Meta's design system rendered by TYPO3 | The same readers, comparing themes |
 | Corporate starter | Shows a finished corporate site built with Desiderio (fictional firm Northstar Advisory Group) | Buyers judging the starter |
-| Agent Nexus | Five agent protocols running live on TYPO3 | Developers |
+| Agent Nexus | Six agent protocols running live on TYPO3 | Developers |
 | Camp | Recap of TYPO3 Camp München 2026 (11–13 September 2026) | Attendees and the community |
 | Blog classico (/blog/) | German lifestyle blog demo: spring, Easter, everyday topics | Blog readers |
 | TYPO3 v14 blog, The TYPO3 blog | English TYPO3 blog demos | TYPO3 users |

@@ -8,12 +8,11 @@
  *
  * Every picture is a screenshot of the Records module of this lab from Desiderio's Styleguide folder, the same
  * files the page shows today under "Six views of the same records" (grid, compact and catalogue of 2026-11-22,
- * 3272 × 2044 px; canvas of 2026-12-09, 3060 × 1912 px). No new capture was made for this draft.
+ * 3272 × 2044 px; canvas V3 of 2026-12-27, 3060 × 1912 px, captured at 90 % zoom with adaptive Pill Shelf /
+ * Compact Stack density, port-anchored channel routing and bottom Action Dock with relation jump pills).
  *
  * Each picture: `crop` (fractions of the source) and `textPx` (measure-text.mjs; the rectangle measured is in
- * the comment). The canvas board was captured at its 55 % zoom: its card titles are 17 to 21 px in the source
- * and cannot reach 24 px, so its two pictures point at the layout (`evidence: 'visual'`: boards and lines);
- * a closer capture of the canvas is open (see the review notes).
+ * the comment). The canvas pictures point at the spatial layout and routed relation lines (`evidence: 'visual'`).
  */
 
 import { HOST, hubFilm, shot } from './design-film.mjs';
@@ -66,13 +65,12 @@ export default Object.fromEntries([hubFilm({
             chapter: 'Canvas view',
             ask: 'How are these records connected?',
             answer: [
-                // The boards "Category" and "News" with the selected news record and its floating action bar, at 1:1.
-                // The voice points at the boards, not at a text (titles 17 to 21 px in the source).
-                pic(CANVAS, 'Canvas view: every table on a board', 'Canvas view',
-                    { crop: [0.045, 0.275, 0.56, 0.43], evidence: 'visual', focus: 'left' }),
-                // The same record with its lines to the category above and to the tag "shadcn UI" below.
+                // Full Canvas V3 stage at 90 % zoom: Category & News Tag shelves, 20-card News stack, dock and controls.
+                pic(CANVAS, 'Canvas view: adaptive tables at 90%', 'Canvas view',
+                    { crop: [0.005, 0.315, 0.99, 0.675], evidence: 'visual', focus: 'top' }),
+                // Selected news record with port-anchored teal/amber bus lines to Category and News Tag.
                 pic(CANVAS, 'Lines link related records', 'Canvas view',
-                    { crop: [0.04, 0.265, 0.6, 0.61], evidence: 'visual', focus: 'left', cue: 'Lines' }),
+                    { crop: [0.025, 0.385, 0.56, 0.45], evidence: 'visual', focus: 'left', cue: 'Lines' }),
             ],
             say: 'Canvas view lays out each table as a board. Lines link related records.',
         },

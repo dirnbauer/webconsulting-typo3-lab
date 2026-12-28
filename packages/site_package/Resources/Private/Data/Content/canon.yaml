@@ -36,7 +36,7 @@ facts:
   desiderio:
     elements: { value: 244, source: 'ls packages/desiderio/ContentBlocks/ContentElements | wc -l' }
     element_groups: { value: 10, detail: 'hero 21, navigation 24, content 24, features 25, pricing 25, social proof 25, team 24, data 29, conversion 24, footer 23', source: 'packages/desiderio/Resources/Private/Data/styleguide-content-groups.json' }
-    components: { value: 66, detail: '19 atoms, 39 molecules, 4 layouts, 4 organisms (Desiderio 4.44.0)', source: 'find packages/desiderio/Resources/Private/Components/{Atom,Molecule,Layout,Organism} -name "*.html"' }
+    components: { value: 76, detail: '19 atoms, 47 molecules, 6 layouts, 4 organisms (Desiderio 4.47.0)', source: 'find packages/desiderio/Resources/Private/Components/{Atom,Molecule,Layout,Organism} -name "*.html"' }
     presets: { value: 15, detail: '5 shadcn create presets + 10 house presets', source: 'desiderio.shadcn.preset enum in Configuration/Sets/Desiderio/settings.definitions.yaml (without custom)' }
     icon_libraries: { value: 5, detail: 'Lucide, Tabler, HugeIcons, Phosphor, Remix', source: 'desiderio.shadcn.iconLibrary enum' }
     pricing: { detail: 'Community €0 forever (GPL-2.0) · Studio €590/year or €59/month, up to 5 live sites · Agency €1,990/year or €199/month, up to 25 live sites, 10 more for €490/year · Partner €4,900/year, unlimited sites, five places. Staging and local installs are free; one plan covers Desiderio and Astryx · Care (we run the site) €390 a month per live site, €3,900 a year (two months free), every further live site of the same customer €290 a month: hosting on the customer''s own Coolify instance in the EU, T3 Ops updates within the maintenance promise, monitoring, daily backups, next-business-day answers', source: 'ShowcasePricing::plans() and care(), the sales plan of 2026-09-27, Care decided by the user 2026-11-05' }
@@ -45,7 +45,7 @@ facts:
     static_analysis: { detail: 'PHPStan level 8; CI on PHP 8.4 and 8.5', source: 'packages/desiderio/phpstan.neon, .github/workflows/ci.yml' }
     services: { detail: 'Kickstart workshop €1,490 · Brand Theme €2,490 · custom element S €890, M €1,690, L by quote · upgrade audit €690, credited to the upgrade · editor training €790 · support hours €690 for 5 · Supporter €190 a year (recognition only: name or logo on the How we earn page, thank-you in the release notes, no support) · sponsored feature from €1,290 (built by a date, released free for everyone, sponsor named) · Launch Pack €5,970 (Agency for a year, Kickstart and a Brand Theme, editor training included) · founding offer: the first 20 agencies keep their price, until 31 March 2027. No discount code, no Creator Care; Care is the only hosting-related offer and is never called managed hosting', source: 'ShowcasePricing::services(), supporter(), sponsoredFeature(), launchPack(), foundingOffer(); support hours, Supporter and sponsored feature decided by the user 2026-11-05' }
     model: { detail: 'Free software, paid care. Use it: install it and sell client sites, every release and fix free under GPL-2.0, no licence key. Support it: stars, bug reports, articles, or Supporter for €190 a year. Ask for features: issues feed the public roadmap; a sponsored feature from €1,290 is built by a date and released for everyone. Let us take care: plans from €590 a year add answers and the maintenance promise; Care runs the site for €390 a month per live site. The model sentence on every page: "Desiderio is free with every release. Paid plans add our time." No paid early access, no private repository, no licence keys, no feature gating', source: 'ShowcasePricing::ways(), modelSentence(); decided by the user 2026-11-05' }
-    seller: { detail: 'webconsulting GmbH, Austria invoices the plans, services, Care, Supporter and sponsored features; the sales pages link https://www.webconsulting.at/impressum and /agb; the Desiderio demo imprint stays fictional', source: 'the user, 2026-11-05 (plan Q4a); ShowcasePricing::SELLER_NAME, SELLER_IMPRINT_URL, SELLER_TERMS_URL' }
+    seller: { detail: 'webconsulting GmbH, Austria invoices the plans, services, Care, Supporter and sponsored features; the sales pages link https://www.webconsulting.at/impressum and /agb; the live lab legal pages (/imprint, /privacy, /accessibility) show webconsulting business services gmbh, while demo elements keep fictional data', source: 'the user, 2026-11-05 (plan Q4a) and 2026-12-26; ShowcasePricing::SELLER_NAME, SELLER_IMPRINT_URL, SELLER_TERMS_URL' }
     suite_companion: { detail: 'Suite Companion by webconsulting is an independent add-on for buyers of the official TYPO3 Suite, not an official product of TYPO3 GmbH or the TYPO3 Association. Public software stays free for everyone. Optional annual Studio support costs €590 plus VAT, up to 5 live sites and 1 named developer. Official Suite licences and support are separate. Requests received by 31 December 2026, 23:59 Europe/Vienna qualify for one 60-minute remote onboarding per company, held by 31 March 2027, with verified Suite purchase and annual Studio before the session. Existing annual Studio customers qualify without paying twice. Implementation, migration and hosting are separate. Campaign blocks expire 1 January 2027, 00:00 Europe/Vienna. Real enquiries use the seller contact page, not a demo form.', source: 'ShowcasePricing::suiteCompanion(), suitePromotionEnd(), ShowcaseSuiteCompanionPage; user-requested independent add-on and pricing recommendation, 2026-11-07; official Suite checked at https://suite.typo3.com/de and https://news.typo3.com/de/artikel/die-typo3-suite-ist-da' }
     powermail_forms: { detail: 'Desiderio seeds 6 Powermail demo forms (01–06) and webcon_jev adds 5 (07–11), so the Powermail Lab lists 11; copy about the lab names no count', source: 'PowermailDemoFormDefinitions::demoForms() and packages/webcon_jev/Classes/Data/JevExampleDefinitions.php' }
     # Contact data in Desiderio's demo content (the site, its element library and
@@ -108,7 +108,7 @@ facts:
     t3ops_update_runs: { detail: 'batches of up to 25 projects; screenshot samples of 3, 6 or 12 staging pages (twice that on live) in 3 screen sizes; evidence kept 6 months; ticket and 30 minutes booked only after a verified production release; runner images PHP 8.2–8.5; major upgrades plan-only', source: 't3ops docs/t3ops-project-concept.md lines 27–41 and 73–74, README.md' }
     t3ops_operations: { detail: 'Loki logs kept 60 days; Uptime Kuma 60-second frontend check and 300-second cache-bypass check per site; image clean-up at 75 % disk; nightly encrypted off-site backups, daily verification at 09:00, updates held when the backup fails (webconsulting''s own servers)', source: 't3ops deploy/observability/README.md, deploy/monitoring/typo3-profile.json, docs/coolify.md, deploy/backups/README.md' }
     t3ops_demo_fleet: { detail: 'the page''s screenshots show the demo seed (18 fictional .example sites) plus 4 staging sites = 22 sites; copy that counts sites says 22 or no number; no real fleet size, client names or time-saved figures', source: 'plan 2026-11-04 section 5.2; var/research/t3ops-demo.md' }
-    t3ops_rules: { detail: 'Mini-Mi is webconsulting''s hosting offer (one Coolify per customer), not a T3 Ops feature; customer sites stay on their hosting and deploy over SSH; no Cloudflare DNS/Tunnel/Zero Trust, no automatic major upgrades, no autonomous AI repair, no Grafana alerting or status page, no proven disaster recovery', source: 'var/research/t3ops.md section 7; plan 2026-11-04 sections 1.4 and Q2' }
+    t3ops_rules: { detail: 'Dedicated Coolify hosting (one Coolify per customer on their own VPS) is webconsulting''s hosting offer, not a T3 Ops feature; customer sites stay on their hosting and deploy over SSH; no Cloudflare DNS/Tunnel/Zero Trust, no automatic major upgrades, no autonomous AI repair, no Grafana alerting or status page, no proven disaster recovery', source: 'var/research/t3ops.md section 7; plan 2026-11-04 sections 1.4 and Q2' }
     strategy_line: { detail: 'one wording on the four product pages, the Software hub and the home bar: "Like everything we build, <product> follows our five strategy points: governed tools, human approval, one registry, your choice of model, governance you can buy." (≤ 25 words; communicated, never audited)', source: 'plan 2026-11-04 D13; Desiderio ShowcaseStrategyPages::standardLine()' }
   # The typo3-skills collection on /ai/agentic-skills and its twelve group pages
   # (Desiderio ShowcaseFeatureDefinitions::agenticSkills, ShowcaseSkillPages).
@@ -127,11 +127,11 @@ facts:
 
 # Numbers and phrases that used to be in the copy and are wrong.
 forbidden:
-  - { pattern: '\b(53|49)\s+(typed\s+|Fluid\s+)?components\b', message: 'Desiderio has 66 components (19 atoms, 39 molecules, 4 layouts, 4 organisms)' }
-  # 62 was right until 12 October 2026, 67 until 19 December 2026; dated posts and film transcripts keep them.
-  - { pattern: '\b(62|63|67)\s+(typed\s+|Fluid\s+)*(Fluid\s+5\s+)?components\b', message: 'Desiderio has 66 components (19 atoms, 39 molecules, 4 layouts, 4 organisms)', sites: [desiderio, corporate-starter, element-library-de] }
-  - { pattern: '\b17\s*\+\s*(28|37|38)\s*\+\s*4\b', message: 'component split is 19 + 39 + 4 + 4' }
-  - { pattern: '\b(28|37|38)\s+molecules\b', message: 'Desiderio has 39 molecules' }
+  - { pattern: '\b(53|49)\s+(typed\s+|Fluid\s+)?components\b', message: 'Desiderio has 76 components (19 atoms, 47 molecules, 6 layouts, 4 organisms)' }
+  # 62 was right until 12 October 2026, 67 until 19 December 2026, 66 in v4.44.0; dated posts and film transcripts keep them.
+  - { pattern: '\b(62|63|66|67)\s+(typed\s+|Fluid\s+|Fluid\s+5(?:\.\d+)?\s+|Desiderio\s+)*(?:Fluid\s+5(?:\.\d+)?\s+)?(?:components|Komponenten|Fluid-Komponenten|Fluid-5(?:\.\d+)?-Komponenten|typisierte\s+Komponenten|typisierten\s+Komponenten)\b', message: 'Desiderio has 76 components (19 atoms, 47 molecules, 6 layouts, 4 organisms)', sites: [desiderio, corporate-starter, element-library-de] }
+  - { pattern: '\b17\s*\+\s*(28|37|38)\s*\+\s*4\b|\b19\s*\+\s*39\s*\+\s*4\s*\+\s*4\b', message: 'component split is 19 + 47 + 6 + 4' }
+  - { pattern: '\b(28|37|38|39)\s+(molecules|Moleküle)\b', message: 'Desiderio has 47 molecules' }
   - { pattern: '\bPHPStan\s+(at\s+)?(level\s+max|max\s+level|its\s+strictest\s+level)\b', message: 'Desiderio and Astryx run PHPStan at level 8' }
   - { pattern: '\b(255|288|300)(th)?\s+([a-z-]+\s+)?(content\s+)?elements?\b', message: 'Desiderio has 244 content elements' }
   - { pattern: '\b(fourteen|14)\s+(theme\s+)?(presets|palettes)\b', message: 'Desiderio has 15 presets' }
@@ -143,7 +143,7 @@ forbidden:
   # live in canon.local.yaml beside this file (git-ignored, merged when present).
   - { pattern: '@(webconsulting\.example|desiderio\.example|desiderio\.studio|meridiangroup\.at|helio-systems\.eu|atlasstudio\.example|northstarlabs\.example|falkensteg\.at|aichbrunn-kasse\.at|typo3camp-muenchen\.example)\b|\bteam@webconsulting\.at\b|\bdirnbauer@webconsulting\.at\b', message: 'retired or personal email address; contact email is office@webconsulting.at (careers@, press@ where they fit; facts.webconsulting.email)' }
   - { pattern: '\b(legal|privacy|accessibility|office|abrechnung)@example\.(com|org)\b', message: 'this site gives webconsulting''s contact email, office@webconsulting.at (facts.webconsulting.email)', sites: [astryx, agent-nexus, camp, blog-classico, v14-blog, typo3-blog, camino] }
-  - { pattern: 'Mattersburg|Ungargasse|Berger-Stra(ß|ss)e|\+43\s?2626\s?20156|\+43262620156|@webconsulting\.at\b|\bFN\s?401904\s?k\b|\bATU68140807\b|Landesgericht\s+Eisenstadt|\bRennweg\b', message: 'Desiderio''s demo content gives no real address, phone number or email, webconsulting''s included: use facts.desiderio.demo_contact', sites: [desiderio, corporate-starter, element-library-de] }
+  - { pattern: 'Mattersburg|Ungargasse|Berger-Stra(ß|ss)e|\+43\s?2626\s?20156|\+43262620156|@webconsulting\.at\b|\bFN\s?401904\s?k\b|\bATU68140807\b|Landesgericht\s+Eisenstadt|\bRennweg\b', message: 'Desiderio''s demo content gives no real address, phone number or email, webconsulting''s included: use facts.desiderio.demo_contact', sites: [desiderio, corporate-starter, element-library-de], skip_legal: true }
   - { pattern: '\b9\s?am\s?[–-]\s?5\s?pm\b|\bMo(n)?[–-]Fr(i)?,?\s+9[–-]17\b|\bSaturday\s+10:00\s*[–-]\s*14:00\b', message: 'retired demo office hours; webconsulting is open Mon–Thu 8:00–18:00, Fri 8:00–16:00 (facts.webconsulting.office_hours)', sites: [desiderio] }
   # Retired offers of the price scheme before 2026-09-27 (facts.desiderio.pricing and .services).
   - { pattern: '€\s?(49|149)\s*(\/|per|a)\s*(month|mo\b)|€\s?1,490\s*(\/|per|a)\s*year', message: 'retired plan prices: Studio €590, Agency €1,990, Partner €4,900 a year (facts.desiderio.pricing)', sites: [desiderio, astryx, corporate-starter, element-library-de] }
@@ -240,6 +240,7 @@ sites:
 # words and spelling still apply. Paths are relative to this file.
 quoted_copy:
   - netresearch-talk/quoted-copy.json
+  - civilization-atlas/quoted-copy.json
 
 # German forms of address that each setting rejects.
 address:
@@ -313,3 +314,7 @@ glossary:
     'Geschäftsargument': 'Business Case'
     'Betriebsargument': 'Vorteile im Betrieb'
     'Freelancer-Argument': 'Vorteile für Freelancer'
+    'Agenten-Protokolle': 'Agent-Protokolle'
+    'Agentenprotokolle': 'Agent-Protokolle'
+    'Site-Set': 'Site Set'
+    'Site-Sets': 'Site Sets'

@@ -300,7 +300,7 @@
     text: |-
       TypoScript ist ein Baum von Einstellungen aus Pfaden und Werten: `page.10 = PAGEVIEW`. Es ist keine Programmiersprache. PHP liest die Einstellungen und erledigt die Arbeit.
 
-      Heute kommt TypoScript oft mit einem Site-Set, also als versionierte Datei. Es kann weiterhin in einem Datensatz im Backend liegen.
+      Heute kommt TypoScript oft mit einem Site Set, also als versionierte Datei. Es kann weiterhin in einem Datensatz im Backend liegen.
     also: [TypoScript-Setup, TypoScript-Konfiguration]
   zh:
     name: TypoScript
@@ -433,13 +433,13 @@
       Site sets arrived with TYPO3 13.1. They replace records in the backend with files that can be reviewed and deployed.
     also: [site sets, set of a site]
   de:
-    name: Site-Set
+    name: Site Set
     short: Ein Paket aus TypoScript, TSconfig und Einstellungen, das eine TYPO3-Site einbinden kann.
     text: |-
-      Eine Extension liefert ein Site-Set als Ordner in `Configuration/Sets` mit. Die Site-Konfiguration nennt die verwendeten Sets als Abhängigkeiten, und ein Set kann von anderen abhängen. TYPO3 lädt sie in der richtigen Reihenfolge.
+      Eine Extension liefert ein Site Set als Ordner in `Configuration/Sets` mit. Die Site-Konfiguration nennt die verwendeten Sets als Abhängigkeiten, und ein Set kann von anderen abhängen. TYPO3 lädt sie in der richtigen Reihenfolge.
 
-      Site-Sets gibt es seit TYPO3 13.1. Sie ersetzen Datensätze im Backend durch Dateien, die sich prüfen und ausrollen lassen.
-    also: [Site-Sets, Site Set]
+      Site Sets gibt es seit TYPO3 13.1. Sie ersetzen Datensätze im Backend durch Dateien, die sich prüfen und ausrollen lassen.
+    also: [Site Sets, Site-Set]
   zh:
     name: 站点集
     short: 由 TypoScript、TSconfig 和设置组成的组合包，TYPO3 站点可以按需启用。
@@ -507,7 +507,7 @@
     text: |-
       Ohne Regel trägt eine Detailseite lange Parameter hinter einem Fragezeichen. Ein Route Enhancer bildet sie auf Teile des Pfads ab, etwa auf das URL-Segment eines Artikels. Das funktioniert in beide Richtungen: beim Erzeugen von Links und beim Auflösen einer Anfrage.
 
-      Seit TYPO3 14.1 kann ein Site-Set eigene Route Enhancer mitbringen.
+      Seit TYPO3 14.1 kann ein Site Set eigene Route Enhancer mitbringen.
     also: [Route Enhancers, Routing-Regel]
   zh:
     name: 路由增强器

@@ -35,7 +35,7 @@ final readonly class CanonChecker
         if (!in_array('limits', $waived, true)) {
             array_push($findings, ...$this->checkLimits($text, $role, $language, $legal));
         }
-        array_push($findings, ...$this->checkPhrases(self::withoutCode($text), $role, $language, $siteKey, in_array('address', $waived, true)));
+        array_push($findings, ...$this->checkPhrases(self::withoutCode($text), $role, $language, $siteKey, $legal, in_array('address', $waived, true)));
         if ($waived !== []) {
             $findings[] = new Finding('warning', 'quoted', sprintf('quotation: %s waived (quoted_copy)', implode(', ', $waived)), $text);
         }
@@ -96,12 +96,15 @@ final readonly class CanonChecker
     /**
      * @return list<Finding>
      */
-    private function checkPhrases(string $text, FieldRole $role, string $language, string $siteKey, bool $addressWaived = false): array
+    private function checkPhrases(string $text, FieldRole $role, string $language, string $siteKey, bool $legal = false, bool $addressWaived = false): array
     {
         $findings = [];
 
         foreach ($this->canon->forbidden as $rule) {
             if ($rule['sites'] !== [] && !in_array($siteKey, $rule['sites'], true)) {
+                continue;
+            }
+            if ($rule['skip_legal'] && $legal) {
                 continue;
             }
             if (preg_match('/' . $rule['pattern'] . '/iu', $text, $match) === 1) {

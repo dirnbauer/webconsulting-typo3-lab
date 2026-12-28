@@ -343,7 +343,7 @@ blocks:
       - file: gz-09-certificate-after.webp
         title:
           en: Certificate ECG-122 with a status indicator, prominent domain and dates in one row
-          de: Zertifikat ECG-122 mit grünem Status, großer Domain und einer Zeile für Website und Daten
+          de: Zertifikat ECG-122 mit grünem Status, großer Domain und einer Zeile für Website und Gültigkeitsdaten
           zh: 同一张 ECG-122 证书突出显示状态和域名，网址与日期并列
           hu: Az ECG-122 tanúsítvány állapotjelzéssel, nagy domainnévvel és egymás mellé rendezett dátumokkal
         text:
@@ -519,7 +519,7 @@ blocks:
         <p><strong>29. Bilder und Urheber.</strong> Ein Foto kann direkt beim Beitrag eine Bildunterschrift und einen Bildnachweis erhalten. Beide Angaben bleiben beim Bild, auch wenn sich der Text rundherum ändert.</p>
         <p><strong>30. Stellenprofile.</strong> Eckdaten, Anforderungen und Angebot einer Stelle stehen in einem gemeinsamen Element. So kann die Redaktion zum Beispiel die Wochenstunden am selben Ort wie das Anforderungsprofil ändern.</p>
         <p><strong>31. Schrift und Listen.</strong> Der Editor nutzt die Schrift der Website. Einheitliche Abstände in Aufzählungen und bereinigte Leerabsätze machen die Gliederung schon beim Schreiben erkennbar.</p>
-        <p><strong>32. Rechte und Verlinkung.</strong> Wir haben die Redaktionsrechte für die neuen Elemente angepasst und den TYPO3 Link-Browser repariert. Interne Ziele lassen sich wieder direkt auswählen.</p>
+        <p><strong>32. Rechte und Verlinkung.</strong> Wir haben die Redaktionsrechte für die neuen Elemente angepasst und den TYPO3-Link-Browser repariert. Interne Ziele lassen sich wieder direkt auswählen.</p>
       zh: |-
         <p><strong>27. 费用页的五个模块。</strong> 服务、流程、优惠、问答和相关链接各有专用字段。折扣有变化时，编辑只需打开对应的模块。</p>
         <p><strong>28. 英文费用表。</strong> 英文版也加上了表题，并标明员工人数和年费两列。小屏幕上仍能看清每个数值的含义。</p>
@@ -562,7 +562,7 @@ blocks:
         <p><strong>35. Ladezeit.</strong> Nur Seiten mit einem Formular laden das dafür nötige Powermail-Skript. Für die Logos in der Fußzeile liefert TYPO3 kleinere Bilddateien in der passenden Größe aus.</p>
         <p><strong>36. Tastaturbedienung.</strong> Wer mit der Tabulatortaste zu „Alle öffnen“ wechselt, sieht einen deutlichen Focus Ring um den Button. Der geöffnete oder geschlossene Zustand wird auch an assistive Technologien übermittelt.</p>
         <p><strong>37. Besucherstatistik.</strong> Die überarbeitete Matomo-Einbindung berücksichtigt einen bereits gespeicherten Widerspruch. Ein Test prüft ausdrücklich, dass in diesem Fall kein Seitenaufruf gezählt wird.</p>
-        <p><strong>38. Wiederholbare Prüfungen.</strong> Automatisierte Browsertests wechseln durch alle fünf Mitarbeitergruppen, öffnen die Kriterien und prüfen das Menü auf kleinen Bildschirmen. So fallen Regressionen bei späteren Änderungen sofort auf.</p>
+        <p><strong>38. Wiederholbare Prüfungen.</strong> Automatisierte Browsertests wechseln durch alle fünf Größenklassen, öffnen die Kriterien und prüfen das Menü auf kleinen Bildschirmen. So fallen Regressionen bei späteren Änderungen sofort auf.</p>
       zh: |-
         <p><strong>33. 迁移现有内容。</strong> 我们将 Bootstrap Package 中的旧元素迁移为 TYPO3 Content Blocks，让原有文章、文档和图片得以继续使用。</p>
         <p><strong>34. 图片展示。</strong> 图片查看器和企业标志轮播已不再依赖 jQuery。旧版 Bootstrap 4 专用的布局规则也已移除。</p>

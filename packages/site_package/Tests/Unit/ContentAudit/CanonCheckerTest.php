@@ -70,9 +70,11 @@ final class CanonCheckerTest extends TestCase
     {
         foreach (['Call +43 2626 20156.', 'Write to office@webconsulting.at.', 'Johann Nepomuk Berger-Straße 7/2/14, 7210 Mattersburg'] as $real) {
             self::assertContains('fact', $this->rules($this->errors($real, FieldRole::Card, site: 'desiderio')), $real);
+            self::assertNotContains('fact', $this->rules($this->errors($real, FieldRole::Body, site: 'desiderio', legal: true)), 'Legal pages may give operator data: ' . $real);
             self::assertContains('fact', $this->rules($this->errors($real, FieldRole::Card, site: 'element-library-de')), $real);
             self::assertNotContains('fact', $this->rules($this->errors($real, FieldRole::Card, site: 'camp')), $real);
         }
+        self::assertContains('fact', $this->rules($this->errors('Write to dirnbauer@webconsulting.at.', FieldRole::Body, site: 'desiderio', legal: true)), 'Personal addresses stay forbidden even on legal pages.');
         self::assertNotContains('fact', $this->rules($this->errors('Musterstraße 12, 10115 Berlin, +49 30 23125 100', FieldRole::Card, site: 'desiderio')));
         self::assertNotContains('fact', $this->rules($this->errors('Write to privacy@example.com.', FieldRole::Card, site: 'desiderio')));
         self::assertContains('fact', $this->rules($this->errors('Write to privacy@example.com.', FieldRole::Card, site: 'camp')));

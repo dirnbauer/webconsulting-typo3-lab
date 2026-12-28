@@ -62,7 +62,11 @@ blocks:
       de: Das ist die Obergrenze für eine API-Antwort. Mit max_tokens setzen Sie ein niedrigeres Limit.
       zh: 这是 API 单次回复的上限。可用 max_tokens 设置更低的上限。
       hu: Ez egyetlen API-válasz felső határa. A max_tokens paraméterrel kisebb értéket is beállíthat.
-  - value: 763B
+  - value:
+      en: 763B
+      de: 763 Mrd.
+      zh: 763B
+      hu: 763B
     title:
       en: Model parameters
       de: Modellparameter
@@ -126,7 +130,7 @@ blocks:
     hu: Mennyibe kerül egy API-kérés?
   html:
     en: <p>For 100,000 uncached input tokens and 10,000 output tokens, the token bill is <strong>USD 0.021 off-peak or USD 0.042 at peak times</strong>. Peak hours run from 01:00 to 04:00 and 06:00 to 10:00 UTC on weekdays, except Chinese public holidays. Server-side search incurs only token charges. Direct Search and Fetch API calls cost USD 0.75 per 1,000 successful requests.</p>
-    de: <p>100.000 Eingabetokens ohne Cache-Treffer und 10.000 Ausgabetokens kosten <strong>0,021 USD in der Nebenzeit oder 0,042 USD in der Hauptzeit</strong>. Die Hauptzeit gilt montags bis freitags von 01:00 bis 04:00 und von 06:00 bis 10:00 Uhr UTC, außer an chinesischen Feiertagen. Bei der serverseitigen Suche zahlen Sie nur für Tokens. Für direkte Aufrufe der Search- und Fetch-APIs berechnet DeepSeek 0,75 USD je 1.000 erfolgreiche Anfragen.</p>
+    de: <p>100.000 Eingabetokens ohne Cache-Treffer und 10.000 Ausgabetokens kosten <strong>0,021 USD in der Nebenzeit oder 0,042 USD in der Hauptzeit</strong>. Die Hauptzeit gilt montags bis freitags von 01:00 bis 04:00 Uhr und von 06:00 bis 10:00 Uhr UTC. Chinesische Feiertage sind ausgenommen. Bei der serverseitigen Suche zahlen Sie nur für Tokens. Für direkte Aufrufe der Search- und Fetch-APIs berechnet DeepSeek 0,75 USD je 1.000 erfolgreiche Anfragen.</p>
     zh: <p>10 万个未命中缓存的输入 token 加上 1 万个输出 token，费用为<strong>非高峰期 0.021 美元，高峰期 0.042 美元</strong>。高峰期为周一至周五 UTC 01:00–04:00 和 06:00–10:00，中国法定节假日除外。服务端搜索仅按 token 计费。直接调用 Search 或 Fetch API 时，每 1,000 次成功请求收费 0.75 美元。</p>
     hu: <p>100 000 bemeneti token gyorsítótár-találat nélkül és 10 000 kimeneti token <strong>csúcsidőn kívül 0,021 USD, csúcsidőben 0,042 USD</strong>. A csúcsidő hétfőtől péntekig 01:00–04:00 és 06:00–10:00 UTC, a kínai munkaszüneti napok kivételével. A szerveroldali keresésért csak a tokenek díját kell fizetni. A Search és a Fetch API közvetlen hívásakor 1000 sikeres kérés díja 0,75 USD.</p>
 - id: local
@@ -245,7 +249,7 @@ blocks:
   space: joined
   html:
     en: '<p>Watch in English · 15:38 · <a href="https://www.youtube.com/watch?v=hJ92nVuIqRk&amp;t=137s">02:17 Benchmarks</a> · <a href="https://www.youtube.com/watch?v=hJ92nVuIqRk&amp;t=241s">04:01 Parallel calls</a> · <a href="https://www.youtube.com/watch?v=hJ92nVuIqRk&amp;t=639s">10:39 Desktop control</a></p><p>The speed examples in the video use a 2-bit build of 1017. They do not measure 1214.</p>'
-    de: '<p>Englisch · 15:38 · <a href="https://www.youtube.com/watch?v=hJ92nVuIqRk&amp;t=137s">02:17 Benchmarks</a> · <a href="https://www.youtube.com/watch?v=hJ92nVuIqRk&amp;t=241s">04:01 Parallele Aufrufe</a> · <a href="https://www.youtube.com/watch?v=hJ92nVuIqRk&amp;t=639s">10:39 Desktop-Steuerung</a></p><p>Die Geschwindigkeitsbeispiele im Video beziehen sich auf die 2-Bit-Version von 1017. Für 1214 liegen hier keine eigenen Messungen vor.</p>'
+    de: '<p>Englisch · 15:38 · <a href="https://www.youtube.com/watch?v=hJ92nVuIqRk&amp;t=137s">02:17 Benchmarks</a> · <a href="https://www.youtube.com/watch?v=hJ92nVuIqRk&amp;t=241s">04:01 Parallele Aufrufe</a> · <a href="https://www.youtube.com/watch?v=hJ92nVuIqRk&amp;t=639s">10:39 Desktop-Steuerung</a></p><p>Die Geschwindigkeitsbeispiele im Video beziehen sich auf die 2-Bit-Version von 1017. Sie messen nicht Version 1214.</p>'
     zh: '<p>英语 · 15:38 · <a href="https://www.youtube.com/watch?v=hJ92nVuIqRk&amp;t=137s">02:17 基准测试</a> · <a href="https://www.youtube.com/watch?v=hJ92nVuIqRk&amp;t=241s">04:01 并行调用</a> · <a href="https://www.youtube.com/watch?v=hJ92nVuIqRk&amp;t=639s">10:39 桌面操作</a></p><p>视频中的速度示例来自 1017 的 2 位版本，并非 1214 的实测结果。</p>'
     hu: '<p>Angolul · 15:38 · <a href="https://www.youtube.com/watch?v=hJ92nVuIqRk&amp;t=137s">02:17 Mérések</a> · <a href="https://www.youtube.com/watch?v=hJ92nVuIqRk&amp;t=241s">04:01 Párhuzamos hívások</a> · <a href="https://www.youtube.com/watch?v=hJ92nVuIqRk&amp;t=639s">10:39 Az asztal vezérlése</a></p><p>A videó sebességadatai az 1017-es kiadás 2 bites változatára vonatkoznak. Az 1214-es kiadást itt nem mértük.</p>'
 - id: sources
