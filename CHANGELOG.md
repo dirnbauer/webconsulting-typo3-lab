@@ -15,7 +15,8 @@ All notable changes to Webconsulting TYPO3 Lab are documented in this file.
 
 - Before creating tasks, the Scheduler Advisor now says that they will change
   the installation and names the selected ones that delete or anonymise data.
-  Those tasks also carry a badge in the list.
+  Those tasks also carry a badge in the list. Without a confirmed warning, for
+  example with an outdated script in the browser cache, nothing is created.
 - Suggested tasks for old Powermail submissions and answers now keep the data
   for 90 days instead of 30.
 

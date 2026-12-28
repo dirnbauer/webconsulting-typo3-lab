@@ -123,6 +123,11 @@ if (form) {
                 btnClass: 'btn-warning',
                 trigger: (e, modal) => {
                     modal.hideModal();
+                    const confirmed = document.createElement('input');
+                    confirmed.type = 'hidden';
+                    confirmed.name = 'confirmed';
+                    confirmed.value = '1';
+                    form.append(confirmed);
                     form.requestSubmit(createButton);
                 },
             },

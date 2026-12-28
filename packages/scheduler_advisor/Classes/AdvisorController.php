@@ -40,6 +40,11 @@ final readonly class AdvisorController
         $post = $request->getMethod() === 'POST' ? (array)$request->getParsedBody() : [];
         $action = $post['action'] ?? '';
         $selected = array_filter((array)($post['jobs'] ?? []), 'is_string');
+        // The script sets this field after the warning. A stale script or none at all must not skip it.
+        if ($action === 'create' && ($post['confirmed'] ?? '') !== '1') {
+            $view->addFlashMessage($label('notConfirmed'), '', Severity::WARNING, false);
+            $action = '';
+        }
         if ($action === 'create') {
             try {
                 $count = $this->advisor->create($selected, $language);
