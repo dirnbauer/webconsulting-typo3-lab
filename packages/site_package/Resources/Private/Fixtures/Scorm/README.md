@@ -40,11 +40,12 @@ data before setting the attempt status. A finished course reports completion aga
 A submitted quiz reports its saved score and pass or fail result without recording
 another set of interactions. Existing bookmarks keep their format.
 
-To reproduce the change, unpack each original ZIP linked in the course credits,
-apply `xtoscorm-resume.patch` with `patch -p1` from its extracted root, then zip
-the contents with `imsmanifest.xml` at the archive root. To update an existing
-installation, run the SCORM feature seed above with `--dry-run` first. The two
-file references should change on the existing package records.
+Use the bundled `procrastination-resume-test-scorm12-v2.zip` and
+`snack-safety-scorm2004-v2.zip` directly. Both include the corrected JavaScript.
+For future edits, start from these archives and keep `imsmanifest.xml` at the
+archive root. To update an existing installation, run the SCORM feature seed
+above with `--dry-run` first. The two file references should change on the
+existing package records.
 
 ## Medien im Alltag
 
