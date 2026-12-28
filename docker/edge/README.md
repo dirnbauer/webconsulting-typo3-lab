@@ -39,13 +39,17 @@ On 24 December 2026 two downloads returned HTTP 404 immediately after issuance. 
 
 ### Origin and standby
 
+The public Lab hostname belongs to Hostinger. The staging hostname belongs to coolify-01 and requires basic authentication. Keep the older Hostinger staging copy on its private Compose network with Traefik disabled. The release, preview and crawler routers on coolify-01 use `tls: {}` without a public certificate resolver. Direct deployment checks authenticate the origin's own TLS name and send the Lab hostname in the HTTP Host header.
+
+When changing certificate ownership, check the old proxy's certificate store as well as router labels. Traefik can continue renewing an unused certificate. Back up the store privately, verify the exact hostname and serial, and preserve every other entry including any shared or wildcard certificate. Verify the store again after the proxy's next routine restart. Never restart a shared proxy just to test the Lab.
+
 On coolify-01 the ingress files live in /opt/lab-ingress. The TLS directory holds server.pem, server.key and the public client.pem. Renew the internal pair before 23 December 2028. The image digest, network name, subnet and allowed address live in image, network, subnet and edge.ip outside Git. Install the three systemd units under /etc/systemd/system. Run mirror.py before start.sh, then tcp.sh. Enable lab-ingress.path and lab-ingress.timer. Check for healthy upstreams and matching release headers after every deployment. Keep the existing primary and reader network reconciliation timers.
 
-Test with `uv run --no-project --with pyyaml python3 -B -m unittest discover` in this directory. From outside, check all language roots, a media range and the backend using the public URL and explicit curl --resolve for each address. Expect X-Lab-Edge active on the edge, X-Lab-Release on primary responses and X-Lab-Standby read-only during fallback.
+Test with `uv run --no-project --with pyyaml python3 -B -m unittest discover` in this directory. From outside, check all language roots, a media range and the backend using the public URL. Expect X-Lab-Edge active on the edge, X-Lab-Release on primary responses and X-Lab-Standby read-only during fallback. Test direct origin access using the same SNI and Host combination as the deployment probes.
 
 ## Rollback
 
-Confirm the original address still serves valid TLS for the Lab name and the current release before reverting its A record. The original certificate was valid until 24 January 2027 at cutover. Reissue it first if necessary. Keep both paths operational beyond the old record TTL and verify real traffic before removing any edge service. The rehearsal steps below are isolated test procedures only.
+Before reverting the A record, provision a valid Lab certificate on the original address and verify the release there using curl --resolve. After DNS propagation, enable renewal only on the host receiving HTTP-01 challenges. Keep both paths operational beyond the old record TTL and verify real traffic before removing any edge service. The rehearsal steps below are isolated test procedures only.
 
 # Historical private rehearsal
 

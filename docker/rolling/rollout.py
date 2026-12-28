@@ -171,8 +171,10 @@ def config(slot, canary=''):
     rule = 'Host(`' + HOST + '`)'
     if canary:
         rule += ' && Header(`X-Lab-Preview`, `' + canary + '`)'
+    # Public HTTP-01 challenges reach the independent edge. The origin only
+    # needs TLS for direct deployment probes using ORIGIN_TLS as their SNI.
     router = dict(rule=rule, entryPoints=['https'], service=key, priority=1200 if canary else 1100,
-                  tls=dict(certResolver='letsencrypt'), middlewares=[key, key + '-marker'])
+                  tls={}, middlewares=[key, key + '-marker'])
     routers = {key: router}
     middlewares = {
         key: dict(compress=dict(excludedContentTypes=slot['exclude'].split(','))),
