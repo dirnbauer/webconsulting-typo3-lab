@@ -1,5 +1,5 @@
 # Isolated, right-sized Coolify Compose stack for Production/Staging on
-# coolify.webconsulting.at (total cgroup ceiling: 3584m = 2048m web + 512m
+# coolify.webconsulting.at (total cgroup ceiling: 4608m = 3072m web + 512m
 # database + 1024m typo3-solr). Keeps outgoing mail forced to mbox, AI chat
 # workers disabled (TYPO3_CHAT_WORKERS=0), Powermail Cleaner scheduler disabled,
 # and completely separate persistent volumes from production.
@@ -37,8 +37,11 @@ services:
       - typo3_staging_runtime:/var/www/html/var
       - typo3_staging_secrets:/run/typo3-secrets
       - typo3_staging_vault_keys:/run/typo3-vault-secrets:ro
-    mem_limit: 2048m
-    memswap_limit: 2048m
+    # The first command after a cache rebuild compiles the 360 MB TCA schema: a
+    # 1.3 GB process beside Apache's 0.7 GB. At 2048m it was killed every time,
+    # so no command (T3 Ops worker, Scheduler) ran again. Later ones need 0.5 GB.
+    mem_limit: 3072m
+    memswap_limit: 3072m
     labels:
       - at.webconsulting.stack=typo3-lab-staging
     restart: unless-stopped
