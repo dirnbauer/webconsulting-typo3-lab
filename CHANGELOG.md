@@ -4,6 +4,12 @@ All notable changes to Webconsulting TYPO3 Lab are documented in this file.
 
 ## Unreleased
 
+### MFA optional for backend logins — 2026-12-28
+
+- Production no longer requires administrators to set up MFA when they sign in
+  with a password (`BE.requireMfa` is `0` instead of `3`). Accounts that already
+  use an authenticator are still asked for it.
+
 ### Scheduler tasks run in production — 2026-12-28
 
 - The server now runs the due TYPO3 Scheduler tasks every minute in the active

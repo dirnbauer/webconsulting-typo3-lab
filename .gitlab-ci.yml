@@ -21,7 +21,7 @@ renovate:
   # Through GitLab's dependency proxy: the runner's direct downloads from Docker
   # Hub time out. Renovate recognises this prefix and still updates the image.
   image:
-    name: $CI_DEPENDENCY_PROXY_GROUP_IMAGE_PREFIX/renovate/renovate:45.56.3-full@sha256:3e2630bf69d48d11c19df60268538f86af76f37ecc339d3e792666e78af104ca
+    name: $CI_DEPENDENCY_PROXY_GROUP_IMAGE_PREFIX/renovate/renovate:45.56.4-full@sha256:be002bbeb0f45e3d4c59d66fa4b0ea70263bd810469dd8b3dcbfee0d3f72b67c
     entrypoint: [""]
   resource_group: lab-renovate
   timeout: 45 minutes

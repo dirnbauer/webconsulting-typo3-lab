@@ -71,9 +71,10 @@ values.
 
 The lab sets `EXTENSIONS.workos_auth.backendRequireMfa = false` in production
 so a successful WorkOS email-code login opens the backend without an additional
-TYPO3 authenticator enrollment or challenge. The global `BE.requireMfa = 3`
-remains in force for classic administrator password logins. WorkOS keeps its
-own authentication policy, and existing authenticators are preserved.
+TYPO3 authenticator enrollment or challenge. The global `BE.requireMfa` is `0`
+for now, so classic password logins do not require MFA either; `3` requires it
+for administrators again. WorkOS keeps its own authentication policy, and
+existing authenticators are preserved.
 
 The WorkOS login tab presents an email field and send-code button first.
 Password login expands separately and has its own email field. Start a fresh
