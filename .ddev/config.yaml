@@ -25,6 +25,8 @@ corepack_enable: false
 
 hooks:
   post-start:
+    # Mutagen excludes var/ even when the database still has the private FAL reference.
+    - exec: bash /mnt/ddev_config/commands/web/nook-download
     - exec: >-
         if [ "$(npm --version)" != "12.2.3" ]; then
           npm install --global npm@12.2.3;

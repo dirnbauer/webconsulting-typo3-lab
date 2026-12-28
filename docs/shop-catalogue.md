@@ -64,7 +64,9 @@ Use **Product types** above the [collection](https://webconsulting-typo3-lab.dde
 | Virtual | Breakwater consultation · NK-093 | Enter a sample date and choose discussion topics. There is no physical delivery or booked appointment. |
 | Downloadable | Fjord floor plan · NK-176 | Place a guest order and simulate payment to unlock the two-page 1:20 PDF. |
 
-The [seeder](../packages/site_package/Classes/Command/SeedShopCommand.php) creates native WS Commerce attributes, child links, bundle options, selections, custom options and localized labels. Run TYPO3 extension setup first to add the order item snapshot column. The seed copies the [Fjord plan](../packages/site_package/Resources/Private/Data/Shop/nook-fjord-1-20.pdf) to private TYPO3 storage under `var/nook-downloads/`. Run the seed again after restoring a database or replacing that directory. The private file stays outside the web root.
+The [seeder](../packages/site_package/Classes/Command/SeedShopCommand.php) creates native WS Commerce attributes, child links, bundle options, selections, custom options and localized labels. Run TYPO3 extension setup first to add the order item snapshot column. The seed registers the [Fjord plan](../packages/site_package/Resources/Private/Data/Shop/nook-fjord-1-20.pdf) in private TYPO3 storage under `var/nook-downloads/`, outside the web root.
+
+DDEV restores the private copy on startup because Mutagen excludes `var/`. If the file disappears while DDEV is running, run `ddev nook-download`. This preserves existing files and makes no database changes. Rerun the shop seed if the restored database lacks the file reference.
 
 The order view issues a personal link only after simulated payment. WS Commerce serves the file and counts each download. The seeded limit is five downloads in seven days. A withdrawal or refund revokes the link. The demo creates the purchase row directly to avoid dispatching real fulfilment email. Use only fictional text for custom options. Public database snapshots exclude carts, order lines and purchases.
 

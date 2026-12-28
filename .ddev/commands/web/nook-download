@@ -1,0 +1,26 @@
+#!/usr/bin/env bash
+## Description: Restore the private Nook floor plan after a DDEV volume reset
+## Usage: nook-download
+## Example: "ddev nook-download"
+set -euo pipefail
+
+cd /var/www/html
+plan=nook-fjord-1-20.pdf
+source_file="packages/site_package/Resources/Private/Data/Shop/$plan"
+directory=var/nook-downloads
+target="$directory/$plan"
+
+if [[ -L var || -L "$directory" || -L "$target" ]]; then
+    echo "Refusing to follow a symlink in the private Nook download path." >&2
+    exit 1
+fi
+
+umask 077
+mkdir -p "$directory"
+if [[ ! -e "$target" ]]; then
+    cp -nT "$source_file" "$target"
+fi
+if [[ ! -f "$target" ]] || ! cmp -s "$source_file" "$target"; then
+    echo "Check $target. The existing file differs from the catalogue and was left untouched." >&2
+    exit 1
+fi
