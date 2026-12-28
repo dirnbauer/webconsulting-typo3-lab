@@ -1,0 +1,581 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xliff version="2.0" xmlns="urn:oasis:names:tc:xliff:document:2.0" srcLang="en" trgLang="de">
+  <file id="messages">
+    <unit id="action.checkNow">
+      <segment state="final">
+        <source>Check now</source>
+        <target>Jetzt prüfen</target>
+      </segment>
+    </unit>
+    <unit id="action.checking">
+      <segment state="final">
+        <source>Queueing…</source>
+        <target>Wird gestartet …</target>
+      </segment>
+    </unit>
+    <unit id="action.connectT3Ops">
+      <segment state="final">
+        <source>Connect with T3 Ops</source>
+        <target>Mit T3 Ops verbinden</target>
+      </segment>
+    </unit>
+    <unit id="action.refreshNow">
+      <segment state="final">
+        <source>Refresh view</source>
+        <target>Ansicht aktualisieren</target>
+      </segment>
+    </unit>
+    <unit id="connection.connected">
+      <segment state="final">
+        <source>Connected to T3 Ops</source>
+        <target>Mit T3 Ops verbunden</target>
+      </segment>
+    </unit>
+    <unit id="connection.notConnected">
+      <segment state="final">
+        <source>This site is not connected to T3 Ops.</source>
+        <target>Diese Website ist nicht mit T3 Ops verbunden.</target>
+      </segment>
+    </unit>
+    <unit id="queued.title">
+      <segment state="final">
+        <source>Check queued</source>
+        <target>Prüfung eingereiht</target>
+      </segment>
+    </unit>
+    <unit id="queued.message">
+      <segment state="final">
+        <source>Fresh results follow within a minute. This page refreshes automatically.</source>
+        <target>Aktuelle Ergebnisse folgen innerhalb einer Minute. Diese Ansicht aktualisiert sich selbst.</target>
+      </segment>
+    </unit>
+    <unit id="queued.error">
+      <segment state="final">
+        <source>Could not queue a fresh check. Please try again.</source>
+        <target>Die Prüfung konnte nicht gestartet werden. Bitte versuchen Sie es erneut.</target>
+      </segment>
+    </unit>
+    <unit id="verdict.workerStopped.title">
+      <segment state="final">
+        <source>Automatic checks are not running.</source>
+        <target>Die automatischen Prüfungen laufen nicht.</target>
+      </segment>
+    </unit>
+    <unit id="verdict.workerStopped.admin">
+      <segment state="final">
+        <source>Make sure the worker runs every minute (t3ops:work) so results stay current.</source>
+        <target>Prüfen Sie, ob die Hintergrundprüfung jede Minute läuft (t3ops:work), damit die Ergebnisse aktuell bleiben.</target>
+      </segment>
+    </unit>
+    <unit id="verdict.workerStopped.editor">
+      <segment state="final">
+        <source>Please ask your administrator to check the automatic background checks.</source>
+        <target>Bitte informieren Sie Ihre Administration, damit die automatischen Prüfungen wieder laufen.</target>
+      </segment>
+    </unit>
+    <unit id="verdict.workerStopped.lastRun">
+      <segment state="final">
+        <source>Last run: {time}</source>
+        <target>Letzter Lauf: {time}</target>
+      </segment>
+    </unit>
+    <unit id="verdict.workerStopped.neverRun">
+      <segment state="final">
+        <source>No completed run recorded yet.</source>
+        <target>Es wurde noch kein abgeschlossener Lauf erfasst.</target>
+      </segment>
+    </unit>
+    <unit id="verdict.attention.one">
+      <segment state="final">
+        <source>1 check needs your attention.</source>
+        <target>1 Prüfung braucht Ihre Aufmerksamkeit.</target>
+      </segment>
+    </unit>
+    <unit id="verdict.attention.many">
+      <segment state="final">
+        <source>{count} checks need your attention.</source>
+        <target>{count} Prüfungen brauchen Ihre Aufmerksamkeit.</target>
+      </segment>
+    </unit>
+    <unit id="verdict.unknown.one">
+      <segment state="final">
+        <source>1 check could not be verified.</source>
+        <target>1 Prüfung konnte nicht geprüft werden.</target>
+      </segment>
+    </unit>
+    <unit id="verdict.unknown.many">
+      <segment state="final">
+        <source>{count} checks could not be verified.</source>
+        <target>{count} Prüfungen konnten nicht geprüft werden.</target>
+      </segment>
+    </unit>
+    <unit id="verdict.fine.title">
+      <segment state="final">
+        <source>This site is fine.</source>
+        <target>Diese Website ist in Ordnung.</target>
+      </segment>
+    </unit>
+    <unit id="verdict.empty.title">
+      <segment state="final">
+        <source>No checks are available for your account.</source>
+        <target>Für Ihr Konto sind derzeit keine Prüfungen sichtbar.</target>
+      </segment>
+    </unit>
+    <unit id="verdict.empty.sub">
+      <segment state="final">
+        <source>Only checks relevant to editors are shown here.</source>
+        <target>Hier werden nur Prüfungen angezeigt, die für die Redaktion freigegeben sind.</target>
+      </segment>
+    </unit>
+    <unit id="verdict.sub.otherFine.one">
+      <segment state="final">
+        <source>1 other check is fine</source>
+        <target>1 weitere Prüfung ist in Ordnung</target>
+      </segment>
+    </unit>
+    <unit id="verdict.sub.otherFine.many">
+      <segment state="final">
+        <source>{count} other checks are fine</source>
+        <target>{count} weitere Prüfungen sind in Ordnung</target>
+      </segment>
+    </unit>
+    <unit id="verdict.sub.allFine.one">
+      <segment state="final">
+        <source>1 check is fine</source>
+        <target>1 Prüfung ist in Ordnung</target>
+      </segment>
+    </unit>
+    <unit id="verdict.sub.allFine.many">
+      <segment state="final">
+        <source>All {count} checks are fine</source>
+        <target>Alle {count} Prüfungen sind in Ordnung</target>
+      </segment>
+    </unit>
+    <unit id="verdict.sub.unknownCount.one">
+      <segment state="final">
+        <source>1 of them could not be checked</source>
+        <target>1 davon konnte nicht geprüft werden</target>
+      </segment>
+    </unit>
+    <unit id="verdict.sub.unknownCount.many">
+      <segment state="final">
+        <source>{count} of them could not be checked</source>
+        <target>{count} davon konnten nicht geprüft werden</target>
+      </segment>
+    </unit>
+    <unit id="verdict.sub.checked">
+      <segment state="final">
+        <source>Checked {time}</source>
+        <target>Geprüft {time}</target>
+      </segment>
+    </unit>
+    <unit id="area.updates">
+      <segment state="final">
+        <source>Updates</source>
+        <target>Updates</target>
+      </segment>
+    </unit>
+    <unit id="area.links">
+      <segment state="final">
+        <source>Links</source>
+        <target>Links</target>
+      </segment>
+    </unit>
+    <unit id="area.security">
+      <segment state="final">
+        <source>Security</source>
+        <target>Sicherheit</target>
+      </segment>
+    </unit>
+    <unit id="area.content">
+      <segment state="final">
+        <source>Content</source>
+        <target>Inhalte</target>
+      </segment>
+    </unit>
+    <unit id="area.operation">
+      <segment state="final">
+        <source>Operation</source>
+        <target>Betrieb</target>
+      </segment>
+    </unit>
+    <unit id="report.environmentstatusreport">
+      <segment state="final">
+        <source>Environment</source>
+        <target>Umgebung</target>
+      </segment>
+    </unit>
+    <unit id="report.configurationstatus">
+      <segment state="final">
+        <source>Configuration</source>
+        <target>Konfiguration</target>
+      </segment>
+    </unit>
+    <unit id="report.falstatus">
+      <segment state="final">
+        <source>File storage</source>
+        <target>Dateispeicher</target>
+      </segment>
+    </unit>
+    <unit id="report.imageprocessingstatus">
+      <segment state="final">
+        <source>Image processing</source>
+        <target>Bildverarbeitung</target>
+      </segment>
+    </unit>
+    <unit id="report.securitystatus">
+      <segment state="final">
+        <source>Security</source>
+        <target>Sicherheit</target>
+      </segment>
+    </unit>
+    <unit id="report.systemstatus">
+      <segment state="final">
+        <source>System</source>
+        <target>System</target>
+      </segment>
+    </unit>
+    <unit id="report.typo3status">
+      <segment state="final">
+        <source>TYPO3</source>
+        <target>TYPO3</target>
+      </segment>
+    </unit>
+    <unit id="state.fail">
+      <segment state="final">
+        <source>Action needed</source>
+        <target>Handlungsbedarf</target>
+      </segment>
+    </unit>
+    <unit id="state.warn">
+      <segment state="final">
+        <source>Attention</source>
+        <target>Hinweis</target>
+      </segment>
+    </unit>
+    <unit id="state.unknown">
+      <segment state="final">
+        <source>Could not check</source>
+        <target>Konnte nicht geprüft werden</target>
+      </segment>
+    </unit>
+    <unit id="state.ok">
+      <segment state="final">
+        <source>Fine</source>
+        <target>In Ordnung</target>
+      </segment>
+    </unit>
+    <unit id="toolbar.filterLabel">
+      <segment state="final">
+        <source>Filter checks</source>
+        <target>Prüfungen filtern</target>
+      </segment>
+    </unit>
+    <unit id="toolbar.filterPlaceholder">
+      <segment state="final">
+        <source>Filter checks</source>
+        <target>Prüfungen filtern</target>
+      </segment>
+    </unit>
+    <unit id="toolbar.filterClear">
+      <segment state="final">
+        <source>Clear filter</source>
+        <target>Filter löschen</target>
+      </segment>
+    </unit>
+    <unit id="toolbar.filterMatch">
+      <segment state="final">
+        <source>{shown} of {total}</source>
+        <target>{shown} von {total}</target>
+      </segment>
+    </unit>
+    <unit id="toolbar.stateLabel">
+      <segment state="final">
+        <source>Filter by state</source>
+        <target>Nach Status filtern</target>
+      </segment>
+    </unit>
+    <unit id="toolbar.stateAll">
+      <segment state="final">
+        <source>All ({count})</source>
+        <target>Alle ({count})</target>
+      </segment>
+    </unit>
+    <unit id="toolbar.stateAttention">
+      <segment state="final">
+        <source>Needs attention ({count})</source>
+        <target>Aufmerksamkeit nötig ({count})</target>
+      </segment>
+    </unit>
+    <unit id="toolbar.stateUnknown">
+      <segment state="final">
+        <source>Could not check ({count})</source>
+        <target>Konnte nicht geprüft werden ({count})</target>
+      </segment>
+    </unit>
+    <unit id="toolbar.stateFine">
+      <segment state="final">
+        <source>Fine ({count})</source>
+        <target>In Ordnung ({count})</target>
+      </segment>
+    </unit>
+    <unit id="toolbar.hint">
+      <segment state="final">
+        <source>Select a card to see what belongs together</source>
+        <target>Karte wählen, um Zusammenhänge zu sehen</target>
+      </segment>
+    </unit>
+    <unit id="section.attention">
+      <segment state="final">
+        <source>Needs attention</source>
+        <target>Erfordert Aufmerksamkeit</target>
+      </segment>
+    </unit>
+    <unit id="section.peekTitle">
+      <segment state="final">
+        <source>Connected checks</source>
+        <target>Verbundene Prüfungen</target>
+      </segment>
+    </unit>
+    <unit id="section.peekShowAll">
+      <segment state="final">
+        <source>Show all fine checks</source>
+        <target>Alle zeigen</target>
+      </segment>
+    </unit>
+    <unit id="fine.toggle.one">
+      <segment state="final">
+        <source>1 check is fine</source>
+        <target>1 Prüfung ist in Ordnung</target>
+      </segment>
+    </unit>
+    <unit id="fine.toggle.many">
+      <segment state="final">
+        <source>{count} checks are fine</source>
+        <target>{count} Prüfungen sind in Ordnung</target>
+      </segment>
+    </unit>
+    <unit id="fine.show">
+      <segment state="final">
+        <source>Show</source>
+        <target>Anzeigen</target>
+      </segment>
+    </unit>
+    <unit id="fine.hide">
+      <segment state="final">
+        <source>Hide</source>
+        <target>Ausblenden</target>
+      </segment>
+    </unit>
+    <unit id="calmBanner.title">
+      <segment state="final">
+        <source>Nothing needs your attention right now.</source>
+        <target>Gerade ist nichts zu tun.</target>
+      </segment>
+    </unit>
+    <unit id="calmBanner.sub.one">
+      <segment state="final">
+        <source>1 check is fine. Open the section below to inspect details.</source>
+        <target>1 Prüfung ist in Ordnung. Unten können Sie das Detail jederzeit aufklappen.</target>
+      </segment>
+    </unit>
+    <unit id="calmBanner.sub.many">
+      <segment state="final">
+        <source>All {count} checks are fine. Open the section below anytime to inspect details.</source>
+        <target>Alle {count} Prüfungen sind in Ordnung. Unten können Sie jederzeit jedes Detail aufklappen.</target>
+      </segment>
+    </unit>
+    <unit id="card.more">
+      <segment state="final">
+        <source>and {count} more</source>
+        <target>und {count} weitere</target>
+      </segment>
+    </unit>
+    <unit id="card.related.one">
+      <segment state="final">
+        <source>1 connected</source>
+        <target>1 verbunden</target>
+      </segment>
+    </unit>
+    <unit id="card.related.many">
+      <segment state="final">
+        <source>{count} connected</source>
+        <target>{count} verbunden</target>
+      </segment>
+    </unit>
+    <unit id="card.relatedAria">
+      <segment state="final">
+        <source>Connected checks: {names}</source>
+        <target>Verbundene Prüfungen: {names}</target>
+      </segment>
+    </unit>
+    <unit id="card.externalHint">
+      <segment state="final">
+        <source>Opens in a new tab</source>
+        <target>Öffnet in einem neuen Tab</target>
+      </segment>
+    </unit>
+    <unit id="editor.noBrokenLinksOnEditablePages">
+      <segment state="final">
+        <source>No broken links on pages you can edit.</source>
+        <target>Keine defekten Links auf Seiten, die Sie bearbeiten dürfen.</target>
+      </segment>
+    </unit>
+    <unit id="selection.label">
+      <segment state="final">
+        <source>Selected check</source>
+        <target>Ausgewählte Prüfung</target>
+      </segment>
+    </unit>
+    <unit id="selection.connectedTo">
+      <segment state="final">
+        <source>Connected to:</source>
+        <target>Verbunden mit:</target>
+      </segment>
+    </unit>
+    <unit id="selection.none">
+      <segment state="final">
+        <source>No connected checks</source>
+        <target>Keine verbundenen Prüfungen</target>
+      </segment>
+    </unit>
+    <unit id="selection.clear">
+      <segment state="final">
+        <source>Clear selection</source>
+        <target>Auswahl aufheben</target>
+      </segment>
+    </unit>
+    <unit id="empty.filterQuery">
+      <segment state="final">
+        <source>No checks match “{query}”.</source>
+        <target>Keine Prüfungen passen zu „{query}“.</target>
+      </segment>
+    </unit>
+    <unit id="empty.filterState">
+      <segment state="final">
+        <source>No checks match the selected state.</source>
+        <target>Keine Prüfungen im gewählten Status.</target>
+      </segment>
+    </unit>
+    <unit id="empty.reset">
+      <segment state="final">
+        <source>Reset filter</source>
+        <target>Filter zurücksetzen</target>
+      </segment>
+    </unit>
+    <unit id="time.justNow">
+      <segment state="final">
+        <source>just now</source>
+        <target>gerade eben</target>
+      </segment>
+    </unit>
+    <unit id="time.minutesAgo.one">
+      <segment state="final">
+        <source>1 minute ago</source>
+        <target>vor 1 Minute</target>
+      </segment>
+    </unit>
+    <unit id="time.minutesAgo.many">
+      <segment state="final">
+        <source>{count} minutes ago</source>
+        <target>vor {count} Minuten</target>
+      </segment>
+    </unit>
+    <unit id="time.hoursAgo.one">
+      <segment state="final">
+        <source>1 hour ago</source>
+        <target>vor 1 Stunde</target>
+      </segment>
+    </unit>
+    <unit id="time.hoursAgo.many">
+      <segment state="final">
+        <source>{count} hours ago</source>
+        <target>vor {count} Stunden</target>
+      </segment>
+    </unit>
+    <unit id="time.daysAgo.one">
+      <segment state="final">
+        <source>1 day ago</source>
+        <target>vor 1 Tag</target>
+      </segment>
+    </unit>
+    <unit id="time.daysAgo.many">
+      <segment state="final">
+        <source>{count} days ago</source>
+        <target>vor {count} Tagen</target>
+      </segment>
+    </unit>
+    <unit id="time.sinceJustNow">
+      <segment state="final">
+        <source>Just now</source>
+        <target>Gerade eben</target>
+      </segment>
+    </unit>
+    <unit id="time.sinceMinutes.one">
+      <segment state="final">
+        <source>For 1 minute</source>
+        <target>Seit 1 Minute</target>
+      </segment>
+    </unit>
+    <unit id="time.sinceMinutes.many">
+      <segment state="final">
+        <source>For {count} minutes</source>
+        <target>Seit {count} Minuten</target>
+      </segment>
+    </unit>
+    <unit id="time.sinceHours.one">
+      <segment state="final">
+        <source>For 1 hour</source>
+        <target>Seit 1 Stunde</target>
+      </segment>
+    </unit>
+    <unit id="time.sinceHours.many">
+      <segment state="final">
+        <source>For {count} hours</source>
+        <target>Seit {count} Stunden</target>
+      </segment>
+    </unit>
+    <unit id="time.sinceDays.one">
+      <segment state="final">
+        <source>For 1 day</source>
+        <target>Seit 1 Tag</target>
+      </segment>
+    </unit>
+    <unit id="time.sinceDays.many">
+      <segment state="final">
+        <source>For {count} days</source>
+        <target>Seit {count} Tagen</target>
+      </segment>
+    </unit>
+    <unit id="time.notYet">
+      <segment state="final">
+        <source>Not checked yet</source>
+        <target>Noch nicht geprüft</target>
+      </segment>
+    </unit>
+    <unit id="announce.selected">
+      <segment state="final">
+        <source>{title} selected.</source>
+        <target>{title} ausgewählt.</target>
+      </segment>
+    </unit>
+    <unit id="announce.selectedConnected">
+      <segment state="final">
+        <source>{title} selected. Connected to {names}.</source>
+        <target>{title} ausgewählt. Verbunden mit {names}.</target>
+      </segment>
+    </unit>
+    <unit id="announce.cleared">
+      <segment state="final">
+        <source>Selection cleared.</source>
+        <target>Auswahl aufgehoben.</target>
+      </segment>
+    </unit>
+    <unit id="announce.filter">
+      <segment state="final">
+        <source>{shown} of {total} checks shown.</source>
+        <target>{shown} von {total} Prüfungen angezeigt.</target>
+      </segment>
+    </unit>
+  </file>
+</xliff>

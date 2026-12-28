@@ -19,7 +19,7 @@ declare(strict_types=1);
  * - webconsulting/powermail-studio (public on GitHub, requires in2code/powermail)
  * - webconsulting/site-package (lab-internal path repository)
  * - webconsulting/webcon-open-data (lab path repository with site-specific datasets)
- * - webconsulting/t3ops-monitoring and t3monitor/t3monitoring_client (internal monitoring)
+ * - webconsulting/t3ops, webconsulting/t3ops-monitoring and t3monitor/t3monitoring_client (internal monitoring)
  *
  * Never modifies files in the lab checkout; all transformations happen in memory
  * and are written directly into the target zip archive.
@@ -47,6 +47,7 @@ final class StarterPackageBuilder
         'webconsulting/site-package',
         'webconsulting/scheduler-advisor',
         'webconsulting/webcon-open-data',
+        'webconsulting/t3ops',
         'webconsulting/t3ops-monitoring',
         't3monitor/t3monitoring_client',
     ];
@@ -60,6 +61,7 @@ final class StarterPackageBuilder
         'packages/site_package',
         'packages/scheduler_advisor',
         'packages/webcon_open_data',
+        'packages/t3ops',
         'packages/t3ops-monitoring',
     ];
 

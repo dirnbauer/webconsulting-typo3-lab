@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "1c3831e93009464a68eb7e5d2fee9d74",
+    "content-hash": "9dc74c9d54471c50f9a091aee3d2915f",
     "packages": [
         {
             "name": "apache-solr-for-typo3/solr",
@@ -13150,6 +13150,74 @@
             "published-time": "2026-12-15T08:31:12+00:00"
         },
         {
+            "name": "typo3/cms-linkvalidator",
+            "version": "v14.3.14",
+            "source": {
+                "type": "git",
+                "url": "https://github.com/TYPO3-CMS/linkvalidator.git",
+                "reference": "b939e2e62aea521c2fdf544e6ecb82ac17e61e9e"
+            },
+            "dist": {
+                "type": "zip",
+                "url": "https://api.github.com/repos/TYPO3-CMS/linkvalidator/zipball/b939e2e62aea521c2fdf544e6ecb82ac17e61e9e",
+                "reference": "b939e2e62aea521c2fdf544e6ecb82ac17e61e9e",
+                "shasum": ""
+            },
+            "require": {
+                "typo3/cms-core": "14.3.14"
+            },
+            "conflict": {
+                "typo3/cms": "*"
+            },
+            "suggest": {
+                "typo3/cms-scheduler": "Regular checks of links"
+            },
+            "type": "typo3-cms-framework",
+            "extra": {
+                "typo3/cms": {
+                    "extension-key": "linkvalidator"
+                },
+                "branch-alias": {
+                    "dev-main": "14.3.x-dev"
+                }
+            },
+            "autoload": {
+                "psr-4": {
+                    "TYPO3\\CMS\\Linkvalidator\\": "Classes/"
+                }
+            },
+            "notification-url": "https://packagist.org/downloads/",
+            "license": [
+                "GPL-2.0-or-later"
+            ],
+            "authors": [
+                {
+                    "name": "TYPO3 Core Team",
+                    "email": "typo3cms@typo3.org",
+                    "role": "Developer"
+                }
+            ],
+            "description": "TYPO3 CMS LinkValidator - Checks for broken links and displays results in the (Info>LinkValidator) backend module.",
+            "homepage": "https://typo3.community/",
+            "support": {
+                "chat": "https://typo3.community/meet/slack/",
+                "docs": "https://docs.typo3.org/c/typo3/cms-linkvalidator/main/en-us/",
+                "forum": "https://talk.typo3.org/",
+                "issues": "https://forge.typo3.org/issues/",
+                "rss": "https://news.typo3.com/rss/",
+                "security": "https://typo3.org/security/",
+                "source": "https://github.com/TYPO3/typo3/"
+            },
+            "funding": [
+                {
+                    "url": "https://typo3.org/membership",
+                    "type": "membership"
+                }
+            ],
+            "time": "2026-12-15T08:25:04+00:00",
+            "published-time": "2026-12-15T08:31:19+00:00"
+        },
+        {
             "name": "typo3/cms-lowlevel",
             "version": "v14.3.14",
             "source": {
@@ -15902,6 +15970,57 @@
                 "source": "https://github.com/dirnbauer/typo3-skillspector"
             },
             "time": "2026-12-25T18:18:33+00:00"
+        },
+        {
+            "name": "webconsulting/t3ops",
+            "version": "1.0.0",
+            "dist": {
+                "type": "path",
+                "url": "packages/t3ops",
+                "reference": "955925fb94c267f087bca5778d2e646f941a3ca6"
+            },
+            "require": {
+                "ext-sodium": "*",
+                "php": "^8.4",
+                "typo3/cms-backend": "^14.3",
+                "typo3/cms-core": "^14.3",
+                "typo3/cms-frontend": "^14.3",
+                "typo3/cms-linkvalidator": "^14.3",
+                "typo3/cms-reports": "^14.3"
+            },
+            "conflict": {
+                "webprofil/wp-t3monitoring-client": "*"
+            },
+            "suggest": {
+                "apache-solr-for-typo3/solr": "Reports search connections and index progress.",
+                "typo3/cms-scheduler": "Reports failed and overdue tasks.",
+                "webconsulting/typo3-abilities": "Offers the checks as MCP tools on this installation."
+            },
+            "type": "typo3-cms-extension",
+            "extra": {
+                "typo3/cms": {
+                    "extension-key": "t3ops",
+                    "version": "1.0.0"
+                }
+            },
+            "autoload": {
+                "psr-4": {
+                    "Webconsulting\\T3ops\\": "Classes/"
+                }
+            },
+            "autoload-dev": {
+                "psr-4": {
+                    "Webconsulting\\T3ops\\Tests\\": "Tests/"
+                }
+            },
+            "license": [
+                "GPL-2.0-or-later"
+            ],
+            "description": "One TYPO3 extension for site health: updates, security, links, content and operation. One screen, one signed API, one command line.",
+            "transport-options": {
+                "symlink": false,
+                "relative": true
+            }
         },
         {
             "name": "webconsulting/t3ops-monitoring",

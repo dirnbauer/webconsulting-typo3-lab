@@ -1,0 +1,33 @@
+{
+    "name": "webconsulting/t3ops",
+    "description": "One TYPO3 extension for site health: updates, security, links, content and operation. One screen, one signed API, one command line.",
+    "type": "typo3-cms-extension",
+    "license": "GPL-2.0-or-later",
+    "version": "1.0.0",
+    "require": {
+        "php": "^8.4",
+        "ext-sodium": "*",
+        "typo3/cms-backend": "^14.3",
+        "typo3/cms-core": "^14.3",
+        "typo3/cms-frontend": "^14.3",
+        "typo3/cms-linkvalidator": "^14.3",
+        "typo3/cms-reports": "^14.3"
+    },
+    "suggest": {
+        "typo3/cms-scheduler": "Reports failed and overdue tasks.",
+        "apache-solr-for-typo3/solr": "Reports search connections and index progress.",
+        "webconsulting/typo3-abilities": "Offers the checks as MCP tools on this installation."
+    },
+    "conflict": {
+        "webprofil/wp-t3monitoring-client": "*"
+    },
+    "autoload": {
+        "psr-4": { "Webconsulting\\T3ops\\": "Classes/" }
+    },
+    "autoload-dev": {
+        "psr-4": { "Webconsulting\\T3ops\\Tests\\": "Tests/" }
+    },
+    "extra": {
+        "typo3/cms": { "extension-key": "t3ops", "version": "1.0.0" }
+    }
+}

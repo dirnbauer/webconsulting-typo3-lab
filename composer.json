@@ -22,6 +22,17 @@
 	},
 	"repositories": [
 		{
+			"name": "t3ops",
+			"type": "path",
+			"url": "packages/t3ops",
+			"options": {
+				"symlink": false,
+				"versions": {
+					"webconsulting/t3ops": "1.0.0"
+				}
+			}
+		},
+		{
 			"name": "t3ops-monitoring",
 			"type": "path",
 			"url": "packages/t3ops-monitoring",
@@ -293,6 +304,7 @@
 		"webconsulting/site-package": "^14.3.6",
 		"webconsulting/skillflow": "^1.10.13",
 		"webconsulting/skillspector": "^1.2.10",
+		"webconsulting/t3ops": "^1.0",
 		"webconsulting/t3ops-monitoring": "^1.6",
 		"webconsulting/typo3-abilities": "^1.3.2",
 		"webconsulting/typo3-llms-txt": "^1.2.2",

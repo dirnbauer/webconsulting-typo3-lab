@@ -45,6 +45,18 @@ if (getenv('IS_DDEV_PROJECT') !== 'true') {
         $mail['defaultMailFromName'] = trim((string)getenv('TYPO3_MAIL_FROM_NAME')) ?: 'webconsulting';
     }
 
+    // The pairing with T3 Ops (site ID and public key, no secret) lives beside
+    // the secrets of one environment, so live and staging never share it and
+    // the website and its command line always read the same one.
+    $t3opsPairing = is_readable('/run/typo3-secrets/t3ops.json')
+        ? json_decode((string)file_get_contents('/run/typo3-secrets/t3ops.json'), true)
+        : null;
+    if (is_array($t3opsPairing)) {
+        foreach (['T3OPS_SITE_ID' => 'id', 'T3OPS_PUBLIC_KEY' => 'key', 'T3OPS_SCOPES' => 'scopes'] as $name => $field) {
+            putenv($name . '=' . (string)($t3opsPairing[$field] ?? ''));
+        }
+    }
+
     $GLOBALS['TYPO3_CONF_VARS'] = array_replace_recursive(
         $GLOBALS['TYPO3_CONF_VARS'],
         [

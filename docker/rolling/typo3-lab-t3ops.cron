@@ -1,0 +1,4 @@
+# TYPO3 Lab only. Refresh the T3 Ops checks on live and staging.
+# Logs only what is not the usual answer; the reasons are in the TYPO3 log.
+* * * * * root /var/lib/typo3-lab-rollout/bin/t3ops-work live 2>&1 | grep -v '^Worker finished\.$' | /usr/bin/logger -t typo3-lab-t3ops
+* * * * * root sleep 30; /var/lib/typo3-lab-rollout/bin/t3ops-work staging 2>&1 | grep -v '^Worker finished\.$' | /usr/bin/logger -t typo3-lab-t3ops-staging
