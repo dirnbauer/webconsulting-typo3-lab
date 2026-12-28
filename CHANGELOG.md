@@ -4,6 +4,14 @@ All notable changes to Webconsulting TYPO3 Lab are documented in this file.
 
 ## Unreleased
 
+### Scheduler tasks run in production — 2026-12-28
+
+- The server now runs the due TYPO3 Scheduler tasks every minute in the active
+  release. It pauses during a deploy or a search index rebuild.
+- The daily re-index of the Astryx demo site is off, because it emptied that
+  site's search for up to two hours. Changed pages are still indexed every two
+  hours.
+
 ### A light for dark mode — 2026-12-25
 
 - In dark mode a thin lit thread runs below the menu, in the colours of the

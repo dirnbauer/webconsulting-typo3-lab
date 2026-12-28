@@ -365,7 +365,9 @@ registry pull credential. An image cannot update its own controller.
 cd docker/rolling
 install -d -m 700 /var/lib/typo3-lab-rollout/bin
 install -m 600 rollout.py reindex.py solr_slots.py schema.php retain_images.py retain_backups.py /var/lib/typo3-lab-rollout/bin/
+install -m 700 scheduler-run /var/lib/typo3-lab-rollout/bin/
 install -m 644 typo3-lab-{rollout,retention,backup-retention}.{service,timer} /etc/systemd/system/
+install -m 644 typo3-lab-scheduler.cron /etc/cron.d/typo3-lab-scheduler
 systemctl daemon-reload
 systemctl enable --now typo3-lab-rollout.timer typo3-lab-retention.timer typo3-lab-backup-retention.timer
 journalctl -u typo3-lab-rollout.service -n 40
@@ -392,6 +394,17 @@ seven days. The five newest always stay. To keep one longer, create an empty fil
 named `KEEP` in its directory. Preview with
 `python3 -B /var/lib/typo3-lab-rollout/bin/retain_backups.py`. The nightly lab
 backups in S3 and Google Drive are separate and unaffected.
+
+`/etc/cron.d/typo3-lab-scheduler` calls `scheduler-run` every minute. It runs the
+due TYPO3 Scheduler tasks in the active web release and skips the minute while a
+rollout or a Solr rebuild is in progress. Cron ignores file names with a dot, so
+install the file without its `.cron` suffix. Read the task output with
+`journalctl -t typo3-lab-scheduler` (no entries means no task printed anything)
+and list the tasks with `/var/lib/typo3-lab-rollout/bin/scheduler-run scheduler:list`.
+To pause all tasks, move the file out of `/etc/cron.d`. The daily "Force
+Re-Indexing" task of the Astryx site is disabled on purpose: it empties that
+site's page index until the next queue run, and the queue worker already picks up
+changes every two hours.
 
 The previous web keeps serving whilst the next web and workers warm private
 caches. Sessions, uploads and Fileadmin stay shared. Database page caches are
@@ -507,8 +520,9 @@ turns that the last stop interrupted as failed
 (`sitepackage:ai-chat:release-interrupted`, `TYPO3_CHAT_RELEASE=0` to skip),
 and last starts `TYPO3_CHAT_WORKERS` (default 2, `0` for none) supervised loops of
 `ai-chat:worker`: the chat cannot start a PHP process from a mod_php request.
-There is no cron daemon here to run a scheduler task, and at start nothing can
-be mid-turn. For the same reason it runs `agentnexus:cleanup`
+There is no cron daemon in the container: the host runs the Scheduler, see
+"Rolling web releases". At start nothing can be mid-turn. The start also runs
+`agentnexus:cleanup`
 (`TYPO3_AGENTNEXUS_CLEANUP=0`), the data-only upgrade wizards named in the
 entrypoint (nr-llm's trust zone, API timeout and embedding sizes,
 nr-mcp-agent's approval notice, `nrMcpAgent_migrateMessagesToTable` and, after

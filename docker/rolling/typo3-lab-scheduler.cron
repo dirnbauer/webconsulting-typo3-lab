@@ -1,0 +1,2 @@
+# TYPO3 Lab only. Run the due TYPO3 Scheduler tasks in the active release.
+* * * * * root /usr/bin/flock -n /run/lock/typo3-lab-scheduler.lock /var/lib/typo3-lab-rollout/bin/scheduler-run 2>&1 | /usr/bin/logger -t typo3-lab-scheduler
