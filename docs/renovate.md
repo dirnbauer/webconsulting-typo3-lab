@@ -37,7 +37,8 @@ the proxy enabled. GitLab retries the job twice if the runner still fails.
 The pipeline schedule starts the job. The separate window in
 [`renovate.json`](../renovate.json) allows new update branches every night
 from 02:00 until 06:00. Adjust both when changing the cadence.
-We normally wait three days after a release. Keep automatic merging off.
+Renovate can propose a release on the next nightly run regardless of its age.
+Keep automatic merging off.
 Review major versions and patched dependencies on the dashboard before
 creating their branches. Keep TYPO3 core packages together. Check the
 [host configuration](../Build/Scripts/renovate.cjs) if Composer changes
