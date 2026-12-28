@@ -19,7 +19,7 @@ export default Object.fromEntries([
         'Turn the titles and descriptions your editors already write into a guide that AI tools can read.', 0, [
             [2, 'Where does the text come from?', 'Reuse the page title and description', 'Editors keep working in page properties. The title names the link and the description explains what readers will find.', [0, 0.24, 0.757, 0.36]],
             [1, 'What about translations?', 'Each language gets its own links', 'Open the translated file. Its titles and addresses point to the matching language version of each page.', 0.35, 0.37],
-            [0, 'How do agents find site tools?', 'The companion guide lists interfaces', 'The companion file, agents dot M D, tells an agent which interfaces the site actually provides.', 0.39, 0.34],
+            [0, 'How do agents find site tools?', 'The companion guide lists interfaces', 'The companion file, agents dot M D, tells an agent which interfaces the site actually provides.', 0.35, 0.34],
         ], 'Inspect the files in the lab.'),
     tour('mcp-server', 'Review an AI edit before it goes live', 'MCP Server for TYPO3 teams.',
         'Give an assistant access to specific TYPO3 tools. Editors can review proposed changes before visitors see them.', 0, [

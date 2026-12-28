@@ -41,7 +41,7 @@ export function tour(id, title, audience, promise, first, steps, close) {
                 ['News', 'Georg Ringer'],
                 ['Lufox AI-Extensions', 'Sebastian Mendel'],
                 ['Solr for TYPO3', 'Olivier Dobberkau'],
-                ['Visual Editor', 'Matthias “Kanti” Vogel'],
+                ['Visual Editor', 'Matthis “Kanti” Vogel'],
                 ['Content Blocks', 'Nikita Hovratov'],
                 ['Fluid components', 'Simon Praetorius'],
                 ['StaticFileCache', 'Tim Lochmüller'],

@@ -1,4 +1,4 @@
-/** Build after voice.py and capture.js. See ../README.md. */
+/** Build after voice.py and record.mjs. See ../README.md. */
 import { execFileSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
 import { existsSync, mkdirSync, readFileSync, statSync, writeFileSync } from 'node:fs';
@@ -73,9 +73,9 @@ const vtt = captionTracks.en;
 const header = 'Try all 16 theme settings';
 writeFileSync(manifest, JSON.stringify({
     id, slug, placements: [{ slug }], title: header, header,
-    description: '<p><a href="#theme-editor">Open the theme editor</a> and choose Ember. Hover over Desiderio at the top to see your menu and accent together. On a touch screen, close the editor first.</p><p>Save a copy, then open <a href="{{page:pricing}}">Pricing</a>. Switch Shadow from None to Large and look below the plan cards. Tab to a button to check the focus ring. Compare all 15 base designs on <a href="{{page:themes}}">Themes</a>.</p>',
+    description: '<p><a href="#theme-editor">Open the theme editor</a> and choose Ember. Hover over Design system at the top to see your menu and accent together. On a touch screen, close the editor first.</p><p>Save a copy, then open <a href="{{page:pricing}}">Pricing</a>. Switch Shadow from None to Large and look below the plan cards. Tab to a button to check the focus ring. Compare all 15 base designs on <a href="{{page:desiderio/themes}}">Themes</a>.</p>',
     mp4, poster, vtt, duration: duration / 1000, width: 1920, height: 1080, fps: 30, sound: true,
-    alt: 'The Desiderio navigation beside the theme editor, with Themes highlighted in orange',
+    alt: 'The Design system menu beside the theme editor, with Navigation highlighted in orange',
     transcript: lines.map(({ at, text }) => ({ at: time(at).slice(4, 8), text })),
     captions: { language: 'en', label: 'English', burnedIn: false, cueLines: lines.map((_, i) => i),
         languages: Object.keys(tracks) },

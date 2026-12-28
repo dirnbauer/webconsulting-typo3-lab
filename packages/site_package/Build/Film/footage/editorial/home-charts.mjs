@@ -9,7 +9,7 @@ export async function captureHomeCharts(context) {
         await page.setViewportSize({ width: 1240, height: 605 });
         await page.emulateMedia({ reducedMotion: 'reduce' });
         await open(page, '/content-types/data-dashboards/', { scroll: false });
-        const area = page.locator('figure.chart-area').filter({ hasText: '244 elements, with more in each release' });
+        const area = page.locator('figure.chart-area').filter({ hasText: '244 elements across ten groups' });
         const heatmap = page.locator('figure.chart-heatmap').filter({ hasText: 'One component library behind every group' });
         await area.locator('polyline').waitFor({ state: 'attached' });
         await heatmap.locator('.chart-heatmap__grid').waitFor({ state: 'attached' });
@@ -30,21 +30,23 @@ export async function captureHomeCharts(context) {
             document.body.replaceChildren(guide);
         }, charts);
         await page.addStyleTag({ content: `
-            .dg { margin:0 }
+            .dg { margin:0; max-width:none; padding:0 }
             .dg-preview { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:22px;
                 grid-template-rows:66px 1fr; margin:0; border:none; border-radius:0; height:605px; padding:24px 28px 30px }
-            .dg-preview > :is(.dg-grid,h3,.dg-colours), .dg-files, .dg-docs, .dg pre { display:none }
+            .dg > h2, .dg-preview > :is(.dg-grid,h3,.dg-colours), .dg-files, .dg-docs, .dg pre { display:none }
             .dg-bar { grid-column:1/-1; gap:20px; font-size:17px }
             .dg-bar .dg-type { font-size:36px; min-height:0; margin-inline:auto }
             .dg-bar .dg-demo span, .dg-bar select, .dg-bar .dg-switch button { font-size:17px }
             .dg-bar .dg-demo span { min-height:44px; padding-inline:20px }
             .chart-area__card, .chart-heatmap__card { height:100% }
             .chart-area__header, .chart-heatmap__header { padding:22px 22px 0; min-height:122px }
-            .chart-area__title, .chart-heatmap__title { font-size:22px }
+            .chart-area__title, .chart-heatmap__title { font-size:22px !important; line-height:1.3 !important; margin:0 }
             .chart-area__description, .chart-heatmap__description { font-size:16px }
             .chart-area__content { padding:0 20px }
             .chart-area__canvas { width:100% }
             .chart-area .chart__axis-label, .chart-area .chart__tick-label { font-size:15px }
+            /* Ten group names do not fit side by side at this size. Every second one names the axis. */
+            .chart-area .chart__tick-label:nth-child(odd of .chart__tick-label) { visibility:hidden }
             /* Peak and latest coincide for this series. Keep the three distinct figures. */
             .chart-area__stat:nth-child(3) { display:none }
             .chart-area__stats { grid-template-columns:1fr 1fr 1.2fr }

@@ -92,7 +92,7 @@ try {
         const frames = page.frames().filter((frame) => frame !== page.mainFrame());
         let clicked = false;
         for (const frame of frames) {
-            const headline = frame.locator('text=/Ship TYPO3 client sites/').first();
+            const headline = frame.locator('text=/we always wanted it/').first();
             if (await headline.count()) {
                 await headline.click();
                 clicked = true;
@@ -100,8 +100,8 @@ try {
             }
         }
         if (!clicked) {
-            for (const frame of frames) console.log(`frame ${frame.url().slice(0, 120)}: ${await frame.locator('text=/Ship TYPO3/').count()}`);
-            throw new Error('visual editor: no headline "Ship TYPO3 client sites" in the page frames');
+            for (const frame of frames) console.log(`frame ${frame.url().slice(0, 120)}: ${await frame.locator('text=/we always wanted/').count()}`);
+            throw new Error('visual editor: no headline "Desiderio — TYPO3 as we always wanted it" in the page frames');
         }
         await sleep(2500);
         await shoot(page, join(DIR, 'visual-editor-editing.png'));

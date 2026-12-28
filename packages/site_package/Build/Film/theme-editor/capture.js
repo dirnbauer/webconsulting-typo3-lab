@@ -1,15 +1,15 @@
-// Record part 1 on /themes/ and parts 2 and 3 on /pricing/ (English, 1360 × 765).
-// For each recording prepare the page first, then evaluate this file. See ../README.md.
-// The only overlay is a visible pointer for the recording. The editor, navigation
-// and saved theme are the site's own controls. Start recording before evaluation.
+// Part 1 plays on /desiderio/themes/, parts 2 and 3 on /pricing/ (English, 1360 × 765).
+// record.mjs prepares the page, evaluates this file and moves the real mouse to
+// window.editorPointer in every frame. See ../README.md. The only overlay is a visible
+// pointer for the recording. The editor, navigation and saved theme are the site's own controls.
 (() => {
     const part = window.editorChapter || 1;
     const find = selector => document.querySelector(selector);
-    const toggle = find('[data-d-subnav-toggle][aria-controls="desiderio-subnav-1"]');
-    const nav = toggle.closest('li');
+    const toggle = find('[data-d-subnav-toggle][aria-controls="desiderio-subnav-2"]'); // Design system
+    const entry = find('#desiderio-subnav-2 a[href*="/navigation-wayfinding"]'); // Navigation, left of the editor
     const footer = find('.d-editor-title');
     const panel = find('.d-editor-panel');
-    if (part === 1 && (!footer || !nav || !find('#desiderio-subnav-1 [aria-current="page"]') ||
+    if (part === 1 && (!footer || !entry || !find('#desiderio-subnav-2 [aria-current="page"]') ||
         find('.d-editor-grid [name="shadcnPreset"]').value !== 'b0' ||
         find('.d-editor-scroll select').options.length > 1)) throw Error('Start with a clean Themes tab.');
     document.documentElement.style.cssText += ';scroll-behavior:auto;overflow-anchor:none';
@@ -40,6 +40,7 @@
         x = a;
         y = b;
         arrow.style.transform = 'translate(' + a + 'px,' + b + 'px)';
+        window.editorPointer = [a, b];
     }
     put(x, y);
     arrow.showPopover();
@@ -69,13 +70,9 @@
         pulse.animate([{ transform: 'scale(0.35)' }, { transform: 'scale(1.35)', opacity: 0 }], 470)
             .finished.then(() => pulse.remove());
     }
-    function mouse(event) {
-        nav.dispatchEvent(new PointerEvent(event, { pointerType: 'mouse', clientX: x, clientY: y }));
-    }
     async function change(ms, field, value, travel = 0) {
         const control = find('.d-editor-grid [name="' + field + '"]');
         await at(ms - 1400);
-        if (travel) mouse('pointerleave');
         const rect = control.getBoundingClientRect();
         const frame = scroll.getBoundingClientRect();
         if (rect.top < frame.top + 22 || rect.bottom > frame.bottom - 3) {
@@ -92,9 +89,8 @@
         control.blur();
         if (travel) {
             await move(ms + travel + 570, toggle, 0.42, travel);
-            mouse('pointerenter');
             await at(ms + travel + 935);
-            await move(ms + travel + 1420, find('#desiderio-subnav-1 [aria-current="page"]'), 0.69, 455);
+            await move(ms + travel + 1420, entry, 0.69, 455);
         }
         window.editorTake.changes.push([Date.now() - epoch, field, value,
             travel ? toggle.getAttribute('aria-expanded') : control.value]);
@@ -132,8 +128,6 @@
         await change(20500, 'menuAccent', 'subtle', 820);
         await change(27400, 'menuColor', 'inverted-translucent', 820);
         await change(34300, 'menuAccent', 'bold', 820);
-        await at(39800);
-        mouse('pointerleave');
         await saveTheme(41400, 'Copper');
     }
     async function cards() {

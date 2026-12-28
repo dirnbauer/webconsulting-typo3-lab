@@ -11,6 +11,19 @@ All notable changes to Webconsulting TYPO3 Lab are documented in this file.
   current 76. Captions and transcript follow in all four languages, and so do
   the pictures beside the film.
 
+### Films and pictures show the current numbers — 2026-12-28
+
+- Fifteen films showed older pages with numbers such as 63, 66 or 67 Fluid
+  components: the homepage film, the llms.txt film, the overview of the lab,
+  the content element films and the theme editor film. Their pictures are new.
+  Fourteen keep their narration and captions.
+- The theme editor film is recorded again, because the header menu it explains
+  is now called "Design system". Two sentences, the captions in four languages
+  and the steps on the page use the new name.
+- 42 pictures in the galleries beside the films and three tiles in the feature
+  list are new as well.
+- `theme-editor/record.mjs` records the theme editor film without manual steps.
+
 ### Scheduler Advisor warns before it creates tasks — 2026-12-28
 
 - Before creating tasks, the Scheduler Advisor now says that they will change

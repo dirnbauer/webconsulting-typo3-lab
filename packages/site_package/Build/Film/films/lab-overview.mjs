@@ -21,7 +21,7 @@ import { CHAT } from './hubs.mjs';
 const TEMPLATES = 'vendor/webconsulting/webcon-templates/Resources/Private/Fixtures/Overview/';
 const frontend = (name) => `${SHOTS}Frontend/frontend-feature-${name}.webp`;
 /** The lab's home page, for hook and title. */
-const HOME = frontend('desiderio-home-hero-76303610');
+const HOME = frontend('desiderio-home-hero-04e5dabd');
 /**
  * Desiderio's film opens on a backend wizard shot whose name 4.27 replaced; the
  * montage shows its theme presets screenshot instead (a frontend page, like its neighbours).
