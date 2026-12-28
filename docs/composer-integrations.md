@@ -7,12 +7,17 @@ extension configuration, validation and request handling. Public CI checks
 the upstream lock before removing the licensed dependencies.
 
 The web job reads the three ZIPs from the private GitLab generic package
-`lab-typo3-integrations` version `2026.12.21` with its short-lived job token.
+`lab-typo3-integrations` version `2026.12.28` with its short-lived job token.
 `Build/Scripts/production-integrations.php` checks each upstream revision,
 archive checksum and package name before generating a temporary Composer
 profile for the image build. It never changes the public lock. A change to
 any base revision stops the build until the corresponding pin is reviewed.
 Remove the distribution override when the upstream release contains the fix.
+
+The 28 December builds use the normalized request URL for News menu links
+and share page filters and user group updates in Femanager. The Powermail
+archive is unchanged from 21 December.
+
 Keep the archives and their sources out of public branches. Local Docker
 builds outside GitLab use the upstream releases.
 

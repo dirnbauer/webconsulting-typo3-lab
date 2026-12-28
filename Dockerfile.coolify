@@ -125,7 +125,7 @@ RUN --mount=type=ssh \
     && if [ -d /kaniko/build-secrets ]; then \
         for package in news femanager powermail; do \
             curl -fsS --retry 3 --header @/kaniko/build-secrets/registry-header \
-                "https://gitlab.webconsulting.at/api/v4/projects/200/packages/generic/lab-typo3-integrations/2026.12.21/${package}.zip" \
+                "https://gitlab.webconsulting.at/api/v4/projects/200/packages/generic/lab-typo3-integrations/2026.12.28/${package}.zip" \
                 -o "${secret_dir}/${package}.zip" || exit 1; \
         done; \
         php Build/Scripts/production-integrations.php "${secret_dir}" \
