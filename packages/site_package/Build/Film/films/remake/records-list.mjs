@@ -7,7 +7,7 @@
  * Page TSconfig", "New views without PHP", open source).
  *
  * Every picture is a screenshot of the Records module of this lab from Desiderio's Styleguide folder, the same
- * files the page shows today under "Six views of the same records" (grid, compact and catalogue of 2026-11-22,
+ * files the page showed until 2026-12-28 under "Six views of the same records" (grid, compact and catalogue of 2026-11-22,
  * 3272 × 2044 px; canvas V3 of 2026-12-27, 3060 × 1912 px, captured at 90 % zoom with adaptive Pill Shelf /
  * Compact Stack density, port-anchored channel routing and bottom Action Dock with relation jump pills).
  *
@@ -19,7 +19,7 @@ import { HOST, hubFilm, shot } from './design-film.mjs';
 
 const BACKEND = 'TYPO3 backend';
 const GRID = shot('Backend/feature-records-list-grid-a479f78b.webp');
-const CANVAS = shot('Backend/feature-records-list-canvas-60f3efc5.webp');
+const CANVAS = shot('Backend/feature-records-list-canvas-29540d91.webp');
 const COMPACT = shot('Backend/feature-records-list-compact-9beea1fe.webp');
 const CATALOGUE = shot('Backend/feature-records-list-catalog-9c116153.webp');
 

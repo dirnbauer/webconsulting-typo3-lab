@@ -1,10 +1,10 @@
 import { expect, test } from "@playwright/test";
 
 const headings = {
-  en: "Our strategy in 10 principles",
-  de: "Unsere Strategie in 10 Prinzipien",
-  zh: "我们的 10 项战略原则",
-  hu: "Stratégiánk 10 alapelvben",
+  en: "Our strategy in 11 principles",
+  de: "Unsere Strategie in 11 Prinzipien",
+  zh: "我们的 11 项战略原则",
+  hu: "Stratégiánk 11 alapelvben",
 };
 
 const contextualChat = {
@@ -40,13 +40,13 @@ for (const [language, heading] of Object.entries(headings)) {
     await expect(thesis.locator('a[href="https://x.com/eladgil/status/2133665154470683001"]')).toBeVisible();
     await expect(thesis.getByRole("link", { name: "Elad Gil" })).toHaveAttribute("href", "https://blog.eladgil.com/p/ai-10x-in-2027");
 
-    // 3. Ten principles in logical order, with working anchor links
+    // 3. Eleven principles in logical order, with working anchor links
     const rules = main.locator(".feature-numbered");
     await hero.locator('a[href$="#principles"]').click();
     await expect(page).toHaveURL(`${prefix}/ai/typo3-v14-strategy/#principles`);
     await expect(rules.getByRole("heading", { name: heading, exact: true })).toBeInViewport();
     const points = rules.locator("ol > li");
-    await expect(points).toHaveCount(10);
+    await expect(points).toHaveCount(11);
     await expect(points.first().locator("h3")).toHaveText(contextualChat[language]);
 
     const agentAccess = points.nth(1);
@@ -59,8 +59,11 @@ for (const [language, heading] of Object.entries(headings)) {
     await expect(verification).toContainText("Lauren Tan");
     await expect(verification.getByRole("link")).toHaveAttribute("href", "#verification");
 
-    await expect(rules.locator("ol > li p")).toHaveCount(10);
-    await expect(rules.locator("ol > li a")).toHaveCount(10);
+    // The last principle: a system that is down cannot report, so silence counts as failure.
+    await expect(points.last().getByRole("link")).toHaveAttribute("href", /\/software\/t3-ops/);
+
+    await expect(rules.locator("ol > li p")).toHaveCount(11);
+    await expect(rules.locator("ol > li a")).toHaveCount(11);
     const anchors = rules.locator('a[href^="#"]');
     await expect(anchors).toHaveCount(6);
     for (const id of await anchors.evaluateAll(links => links.map(link => link.hash))) {

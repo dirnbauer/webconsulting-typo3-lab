@@ -252,7 +252,7 @@
                 "Workspaces"
             ],
             "featuredImage": {
-                "file": "feature-records-list-grid-a479f78b.webp",
+                "file": "feature-records-list-grid-4e1a55d1.webp",
                 "alternative": "Records module grid view: news cards with Easter-egg photos, German titles, dates and language flags."
             },
             "content": [
@@ -264,7 +264,7 @@
                     "header": "Grid, compact and teaser beside the list",
                     "body": "<p>The List view stays the core table, with your chosen columns and every record action. <strong>Grid</strong> shows records as photo cards. <strong>Compact</strong> keeps icon, ID and title fixed while the other columns scroll, with sortable headers. <strong>Teaser</strong> reads like a news list, with title, date and a two-line excerpt.</p><p>Built-in filters cover title, date range, visibility, category and select fields. Sites that prefer <code>georgringer/recordlist-filter</code> can switch the filter provider in Extension Configuration. Views of a single table paginate, and editors can reorder records by drag and drop, with mouse or keyboard.</p>",
                     "image": {
-                        "file": "feature-records-list-compact-9beea1fe.webp",
+                        "file": "feature-records-list-compact-80d4eba3.webp",
                         "alternative": "Records module compact view: a dense table of news with fixed title column and sortable headers.",
                         "caption": "Compact view keeps long lists on one screen."
                     }
@@ -273,8 +273,8 @@
                     "header": "Canvas view: tables and relations together",
                     "body": "<p><strong>Canvas view</strong> is opt-in through Page TSconfig (<code>mod.web_list.viewMode.allowed := addToList(canvas)</code>). It places every table on the page into a zone on a zoomable board, with quick search and state filters.</p><p>Select a card to trace its TCA relations across tables and use its floating action bar. Switch to Arrange mode to drag zones and cards into a layout saved per page and user.</p>",
                     "image": {
-                        "file": "feature-records-list-canvas-60f3efc5.webp",
-                        "alternative": "Records module canvas view: Category, News and News Tag zones with relation arrows and a floating action bar.",
+                        "file": "feature-records-list-canvas-f295d40f.webp",
+                        "alternative": "Records module canvas view: Category, News and News Tag zones with labelled relation lines and a floating action bar.",
                         "caption": "Canvas view shows tables, cards and live relations on one zoomable board."
                     }
                 },
@@ -282,7 +282,7 @@
                     "header": "Six example views from TSconfig and Fluid",
                     "body": "<p>Records List Examples adds six ready views: Timeline, Catalogue, Address book, Event list, Gallery and Dashboard. Timeline and Catalogue bring their own Fluid template, partials and CSS. The other four are a TSconfig block each, reusing a built-in template.</p><p>So most new views need no PHP and no template of their own. For more, register a view in Page TSconfig with your own Fluid template, or through a PSR-14 event.</p>",
                     "image": {
-                        "file": "feature-records-list-catalog-9c116153.webp",
+                        "file": "feature-records-list-catalog-abf11319.webp",
                         "alternative": "Records module catalogue view: large photo cards with title and teaser for each news record.",
                         "caption": "Catalogue is one of the six example views."
                     }
