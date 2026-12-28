@@ -11,6 +11,12 @@ const languages = {
   "/zh": null,
   "/hu": null,
 };
+const credits = {
+  "": { own: "By webconsulting", thirdParty: "By Georg Ringer", shopCreator: "By Sven Wappler", template: "Template by webconsulting" },
+  "/de": { own: "Von webconsulting", thirdParty: "Von Georg Ringer", shopCreator: "Von Sven Wappler", template: "Template von webconsulting" },
+  "/zh": { own: "作者：webconsulting", thirdParty: "作者：Georg Ringer", shopCreator: "作者：Sven Wappler", template: "模板：webconsulting" },
+  "/hu": { own: "Készítő: webconsulting", thirdParty: "Készítő: Georg Ringer", shopCreator: "Készítő: Sven Wappler", template: "Sablon: webconsulting" },
+};
 const extensions = [
   "visual-editor", "easy-workspace", "records-list", "context-edit-records", "docx-editor", "image-workbench", "autotranslate",
   "blog", "news", "events", "jobs", "glossary", "addresses", "forschungsdatenbank", "scorm",
@@ -76,14 +82,47 @@ for (const [prefix, labels] of Object.entries(languages)) {
     await expect(active).toHaveAttribute("aria-current", "page");
   });
 
-  test(`${name} feature list shows a screenshot for every extension`, async ({ page }) => {
-    await page.goto(`${prefix}/extensions/`);
-    const list = page.locator("main #features");
-    const links = await paths(list.locator("a"));
-    for (const slug of extensions) expect(links).toContain(`${prefix}/extensions/${slug}/`);
-    expect(links).toHaveLength(48);
-    await expect(list.locator("a img")).toHaveCount(48);
-    await expect(list).toContainText("48");
+  test(`${name} feature list shows screenshots and creator credits identically on / and /extensions`, async ({ page }) => {
+    const expected = credits[prefix];
+    const snapshots = [];
+    for (const url of [`${prefix}/extensions/`, `${prefix || ""}/`]) {
+      await page.goto(url);
+      const list = page.locator("main #features");
+      const links = await paths(list.locator("a"));
+      for (const slug of extensions) expect(links).toContain(`${prefix}/extensions/${slug}/`);
+      expect(links).toHaveLength(48);
+      await expect(list.locator("a img")).toHaveCount(48);
+      await expect(list).toContainText("48");
+      await expect(list.locator(".lab-catalogue__creator")).toHaveCount(48);
+
+      const ownCard = list.locator(`a[href="${prefix}/extensions/easy-workspace/"]`);
+      await expect(ownCard.locator(".lab-catalogue__creator")).toHaveText(expected.own);
+      await expect(ownCard.locator(".lab-catalogue__contribution")).toHaveCount(0);
+
+      const thirdPartyCard = list.locator(`a[href="${prefix}/extensions/context-edit-records/"]`);
+      await expect(thirdPartyCard.locator(".lab-catalogue__creator")).toHaveText(expected.thirdParty);
+      await expect(thirdPartyCard.locator(".lab-catalogue__contribution")).toHaveCount(0);
+
+      const newsCard = list.locator(`a[href="${prefix}/extensions/news/"]`);
+      await expect(newsCard.locator(".lab-catalogue__creator")).toHaveText(expected.thirdParty);
+      await expect(newsCard.locator(".lab-catalogue__contribution")).toHaveText(expected.template);
+
+      const shopCard = list.locator(`a[href="${prefix}/extensions/shop/"]`);
+      await expect(shopCard.locator(".lab-catalogue__hint")).not.toContainText("Sven Wappler");
+      await expect(shopCard.locator(".lab-catalogue__creator")).toHaveText(expected.shopCreator);
+      await expect(shopCard.locator(".lab-catalogue__contribution")).toHaveText(expected.template);
+
+      snapshots.push(
+        await list.locator("a.lab-catalogue__card").evaluateAll(cards =>
+          cards.map(card => ({
+            href: card.getAttribute("href"),
+            creator: card.querySelector(".lab-catalogue__creator")?.textContent?.trim() ?? "",
+            contribution: card.querySelector(".lab-catalogue__contribution")?.textContent?.trim() ?? "",
+          })),
+        ),
+      );
+    }
+    expect(snapshots[0]).toEqual(snapshots[1]);
   });
 
   test(`${name} old addresses lead to the new page and keep the query`, async ({ request }) => {
