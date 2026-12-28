@@ -1,0 +1,293 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xliff version="2.0" xmlns="urn:oasis:names:tc:xliff:document:2.0" srcLang="en">
+  <file id="messages">
+    <unit id="action.checkNow">
+      <segment><source>Check now</source></segment>
+    </unit>
+    <unit id="action.checking">
+      <segment><source>Queueing…</source></segment>
+    </unit>
+    <unit id="action.connectT3Ops">
+      <segment><source>Connect with T3 Ops</source></segment>
+    </unit>
+    <unit id="action.refreshNow">
+      <segment><source>Refresh view</source></segment>
+    </unit>
+    <unit id="connection.connected">
+      <segment><source>Connected to T3 Ops</source></segment>
+    </unit>
+    <unit id="connection.notConnected">
+      <segment><source>This site is not connected to T3 Ops.</source></segment>
+    </unit>
+    <unit id="queued.title">
+      <segment><source>Check queued</source></segment>
+    </unit>
+    <unit id="queued.message">
+      <segment><source>Fresh results follow within a minute. This page refreshes automatically.</source></segment>
+    </unit>
+    <unit id="queued.error">
+      <segment><source>Could not queue a fresh check. Please try again.</source></segment>
+    </unit>
+    <unit id="verdict.workerStopped.title">
+      <segment><source>Automatic checks are not running.</source></segment>
+    </unit>
+    <unit id="verdict.workerStopped.admin">
+      <segment><source>Make sure the worker runs every minute (t3ops:work) so results stay current.</source></segment>
+    </unit>
+    <unit id="verdict.workerStopped.editor">
+      <segment><source>Please ask your administrator to check the automatic background checks.</source></segment>
+    </unit>
+    <unit id="verdict.workerStopped.lastRun">
+      <segment><source>Last run: {time}</source></segment>
+    </unit>
+    <unit id="verdict.workerStopped.neverRun">
+      <segment><source>No completed run recorded yet.</source></segment>
+    </unit>
+    <unit id="verdict.attention.one">
+      <segment><source>1 check needs your attention.</source></segment>
+    </unit>
+    <unit id="verdict.attention.many">
+      <segment><source>{count} checks need your attention.</source></segment>
+    </unit>
+    <unit id="verdict.unknown.one">
+      <segment><source>1 check could not be verified.</source></segment>
+    </unit>
+    <unit id="verdict.unknown.many">
+      <segment><source>{count} checks could not be verified.</source></segment>
+    </unit>
+    <unit id="verdict.fine.title">
+      <segment><source>This site is fine.</source></segment>
+    </unit>
+    <unit id="verdict.empty.title">
+      <segment><source>No checks are available for your account.</source></segment>
+    </unit>
+    <unit id="verdict.empty.sub">
+      <segment><source>Only checks relevant to editors are shown here.</source></segment>
+    </unit>
+    <unit id="verdict.sub.otherFine.one">
+      <segment><source>1 other check is fine</source></segment>
+    </unit>
+    <unit id="verdict.sub.otherFine.many">
+      <segment><source>{count} other checks are fine</source></segment>
+    </unit>
+    <unit id="verdict.sub.allFine.one">
+      <segment><source>1 check is fine</source></segment>
+    </unit>
+    <unit id="verdict.sub.allFine.many">
+      <segment><source>All {count} checks are fine</source></segment>
+    </unit>
+    <unit id="verdict.sub.unknownCount.one">
+      <segment><source>1 of them could not be checked</source></segment>
+    </unit>
+    <unit id="verdict.sub.unknownCount.many">
+      <segment><source>{count} of them could not be checked</source></segment>
+    </unit>
+    <unit id="verdict.sub.checked">
+      <segment><source>Checked {time}</source></segment>
+    </unit>
+    <unit id="area.updates">
+      <segment><source>Updates</source></segment>
+    </unit>
+    <unit id="area.links">
+      <segment><source>Links</source></segment>
+    </unit>
+    <unit id="area.security">
+      <segment><source>Security</source></segment>
+    </unit>
+    <unit id="area.content">
+      <segment><source>Content</source></segment>
+    </unit>
+    <unit id="area.operation">
+      <segment><source>Operation</source></segment>
+    </unit>
+    <unit id="report.environmentstatusreport">
+      <segment><source>Environment</source></segment>
+    </unit>
+    <unit id="report.configurationstatus">
+      <segment><source>Configuration</source></segment>
+    </unit>
+    <unit id="report.falstatus">
+      <segment><source>File storage</source></segment>
+    </unit>
+    <unit id="report.imageprocessingstatus">
+      <segment><source>Image processing</source></segment>
+    </unit>
+    <unit id="report.securitystatus">
+      <segment><source>Security</source></segment>
+    </unit>
+    <unit id="report.systemstatus">
+      <segment><source>System</source></segment>
+    </unit>
+    <unit id="report.typo3status">
+      <segment><source>TYPO3</source></segment>
+    </unit>
+    <unit id="state.fail">
+      <segment><source>Action needed</source></segment>
+    </unit>
+    <unit id="state.warn">
+      <segment><source>Attention</source></segment>
+    </unit>
+    <unit id="state.unknown">
+      <segment><source>Could not check</source></segment>
+    </unit>
+    <unit id="state.ok">
+      <segment><source>Fine</source></segment>
+    </unit>
+    <unit id="toolbar.filterLabel">
+      <segment><source>Filter checks</source></segment>
+    </unit>
+    <unit id="toolbar.filterPlaceholder">
+      <segment><source>Filter checks</source></segment>
+    </unit>
+    <unit id="toolbar.filterClear">
+      <segment><source>Clear filter</source></segment>
+    </unit>
+    <unit id="toolbar.filterMatch">
+      <segment><source>{shown} of {total}</source></segment>
+    </unit>
+    <unit id="toolbar.stateLabel">
+      <segment><source>Filter by state</source></segment>
+    </unit>
+    <unit id="toolbar.stateAll">
+      <segment><source>All ({count})</source></segment>
+    </unit>
+    <unit id="toolbar.stateAttention">
+      <segment><source>Needs attention ({count})</source></segment>
+    </unit>
+    <unit id="toolbar.stateUnknown">
+      <segment><source>Could not check ({count})</source></segment>
+    </unit>
+    <unit id="toolbar.stateFine">
+      <segment><source>Fine ({count})</source></segment>
+    </unit>
+    <unit id="toolbar.hint">
+      <segment><source>Select a card to see what belongs together</source></segment>
+    </unit>
+    <unit id="section.attention">
+      <segment><source>Needs attention</source></segment>
+    </unit>
+    <unit id="section.peekTitle">
+      <segment><source>Connected checks</source></segment>
+    </unit>
+    <unit id="section.peekShowAll">
+      <segment><source>Show all fine checks</source></segment>
+    </unit>
+    <unit id="fine.toggle.one">
+      <segment><source>1 check is fine</source></segment>
+    </unit>
+    <unit id="fine.toggle.many">
+      <segment><source>{count} checks are fine</source></segment>
+    </unit>
+    <unit id="fine.show">
+      <segment><source>Show</source></segment>
+    </unit>
+    <unit id="fine.hide">
+      <segment><source>Hide</source></segment>
+    </unit>
+    <unit id="calmBanner.title">
+      <segment><source>Nothing needs your attention right now.</source></segment>
+    </unit>
+    <unit id="calmBanner.sub.one">
+      <segment><source>1 check is fine. Open the section below to inspect details.</source></segment>
+    </unit>
+    <unit id="calmBanner.sub.many">
+      <segment><source>All {count} checks are fine. Open the section below anytime to inspect details.</source></segment>
+    </unit>
+    <unit id="card.more">
+      <segment><source>and {count} more</source></segment>
+    </unit>
+    <unit id="card.related.one">
+      <segment><source>1 connected</source></segment>
+    </unit>
+    <unit id="card.related.many">
+      <segment><source>{count} connected</source></segment>
+    </unit>
+    <unit id="card.relatedAria">
+      <segment><source>Connected checks: {names}</source></segment>
+    </unit>
+    <unit id="card.externalHint">
+      <segment><source>Opens in a new tab</source></segment>
+    </unit>
+    <unit id="editor.noBrokenLinksOnEditablePages">
+      <segment><source>No broken links on pages you can edit.</source></segment>
+    </unit>
+    <unit id="selection.label">
+      <segment><source>Selected check</source></segment>
+    </unit>
+    <unit id="selection.connectedTo">
+      <segment><source>Connected to:</source></segment>
+    </unit>
+    <unit id="selection.none">
+      <segment><source>No connected checks</source></segment>
+    </unit>
+    <unit id="selection.clear">
+      <segment><source>Clear selection</source></segment>
+    </unit>
+    <unit id="empty.filterQuery">
+      <segment><source>No checks match “{query}”.</source></segment>
+    </unit>
+    <unit id="empty.filterState">
+      <segment><source>No checks match the selected state.</source></segment>
+    </unit>
+    <unit id="empty.reset">
+      <segment><source>Reset filter</source></segment>
+    </unit>
+    <unit id="time.justNow">
+      <segment><source>just now</source></segment>
+    </unit>
+    <unit id="time.minutesAgo.one">
+      <segment><source>1 minute ago</source></segment>
+    </unit>
+    <unit id="time.minutesAgo.many">
+      <segment><source>{count} minutes ago</source></segment>
+    </unit>
+    <unit id="time.hoursAgo.one">
+      <segment><source>1 hour ago</source></segment>
+    </unit>
+    <unit id="time.hoursAgo.many">
+      <segment><source>{count} hours ago</source></segment>
+    </unit>
+    <unit id="time.daysAgo.one">
+      <segment><source>1 day ago</source></segment>
+    </unit>
+    <unit id="time.daysAgo.many">
+      <segment><source>{count} days ago</source></segment>
+    </unit>
+    <unit id="time.sinceJustNow">
+      <segment><source>Just now</source></segment>
+    </unit>
+    <unit id="time.sinceMinutes.one">
+      <segment><source>For 1 minute</source></segment>
+    </unit>
+    <unit id="time.sinceMinutes.many">
+      <segment><source>For {count} minutes</source></segment>
+    </unit>
+    <unit id="time.sinceHours.one">
+      <segment><source>For 1 hour</source></segment>
+    </unit>
+    <unit id="time.sinceHours.many">
+      <segment><source>For {count} hours</source></segment>
+    </unit>
+    <unit id="time.sinceDays.one">
+      <segment><source>For 1 day</source></segment>
+    </unit>
+    <unit id="time.sinceDays.many">
+      <segment><source>For {count} days</source></segment>
+    </unit>
+    <unit id="time.notYet">
+      <segment><source>Not checked yet</source></segment>
+    </unit>
+    <unit id="announce.selected">
+      <segment><source>{title} selected.</source></segment>
+    </unit>
+    <unit id="announce.selectedConnected">
+      <segment><source>{title} selected. Connected to {names}.</source></segment>
+    </unit>
+    <unit id="announce.cleared">
+      <segment><source>Selection cleared.</source></segment>
+    </unit>
+    <unit id="announce.filter">
+      <segment><source>{shown} of {total} checks shown.</source></segment>
+    </unit>
+  </file>
+</xliff>

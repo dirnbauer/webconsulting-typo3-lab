@@ -1,0 +1,29 @@
+#!/bin/bash
+# Refresh the T3 Ops checks and its queue (EXT:t3ops). The images have no cron
+# daemon, so the host calls this every minute (typo3-lab-t3ops.cron):
+#   t3ops-work live | staging [command]
+# The worker holds its own locks: a long link scan never delays the checks, so
+# there is no lock around this script. The timeout runs inside the container,
+# where it reaches the PHP process. Another command can be passed for a check,
+# e.g. "t3ops-work live t3ops:status".
+set -euo pipefail
+case "${1:-}" in
+    live)
+        cd /var/lib/typo3-lab-rollout
+        # As in scheduler-run: skip this minute while a rollout is in progress.
+        flock -s -w 10 lock true || exit 0
+        test ! -e transition.json || exit 0
+        web=$(python3 -B bin/rollout.py active)
+        ;;
+    staging)
+        web=$(docker ps -q -f label=at.webconsulting.stack=typo3-lab-staging \
+            -f label=com.docker.compose.service=web -f health=healthy | head -n 1)
+        test -n "$web" || exit 0
+        ;;
+    *)
+        echo 'Usage: t3ops-work live|staging [command]' >&2
+        exit 2
+        ;;
+esac
+exec docker exec -u www-data "$web" timeout 7200 php -d memory_limit=1536M \
+    vendor/bin/typo3 "${2:-t3ops:work}" --no-interaction

@@ -1,0 +1,390 @@
+<html
+    xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers"
+    xmlns:core="http://typo3.org/ns/TYPO3/CMS/Core/ViewHelpers"
+    data-namespace-typo3-fluid="true"
+>
+
+<f:layout name="Module" />
+
+<f:section name="Content">
+<div class="mon-module" id="t3ops-site-health" data-site-health data-site-health-config="{configJson}">
+    <div class="visually-hidden" role="status" aria-live="polite" aria-atomic="true" data-sh-live></div>
+
+    <header class="mon-verdict mon-verdict--{verdict.tone}">
+        <span class="mon-verdict__badge" aria-hidden="true">
+            <core:icon identifier="{verdict.icon}" size="small" />
+        </span>
+        <div class="mon-verdict__text">
+            <h1 class="mon-verdict__title">{verdict.title}</h1>
+            <p class="mon-verdict__sub">{verdict.sub}</p>
+        </div>
+        <f:if condition="{isAdmin} && {isPaired}">
+            <span class="mon-conn-pill">
+                <span class="mon-conn-pill__dot" aria-hidden="true"></span>
+                <span><f:translate key="t3ops.messages:connection.connected" /></span>
+            </span>
+        </f:if>
+    </header>
+
+    <f:if condition="{isAdmin} && !{isPaired}">
+        <div class="mon-connect-bar">
+            <span class="mon-connect-bar__lead">
+                <span class="mon-connect-bar__icon" aria-hidden="true">
+                    <core:icon identifier="actions-plug" size="small" />
+                </span>
+                <span><f:translate key="t3ops.messages:connection.notConnected" /></span>
+            </span>
+            <a class="mon-btn mon-btn--primary" href="{t3opsUrl}" target="_blank" rel="noopener noreferrer">
+                <span><f:translate key="t3ops.messages:action.connectT3Ops" /></span>
+                <core:icon identifier="actions-window-open" size="small" />
+                <span class="visually-hidden"> (<f:translate key="t3ops.messages:card.externalHint" />)</span>
+            </a>
+        </div>
+    </f:if>
+
+    <div class="mon-queued-bar" role="status" aria-live="polite" data-sh-queued hidden>
+        <span class="mon-queued-bar__icon" aria-hidden="true">
+            <core:icon identifier="actions-refresh" size="small" />
+        </span>
+        <span class="mon-queued-bar__text">
+            <f:translate key="t3ops.messages:queued.message" />
+        </span>
+        <a class="mon-btn mon-btn--quiet mon-queued-bar__refresh" href="{moduleUrl}">
+            <f:translate key="t3ops.messages:action.refreshNow" />
+        </a>
+    </div>
+
+    <f:if condition="{cardCounts.total}">
+        <div class="mon-toolbar mon-js-only" data-sh-toolbar>
+            <div class="mon-filter" role="search" data-sh-filter-wrap>
+                <span class="mon-filter__icon" aria-hidden="true">
+                    <core:icon identifier="actions-search" size="small" />
+                </span>
+                <label class="visually-hidden" for="t3ops-filter-input">
+                    <f:translate key="t3ops.messages:toolbar.filterLabel" />
+                </label>
+                <input
+                    type="search"
+                    class="mon-input"
+                    id="t3ops-filter-input"
+                    autocomplete="off"
+                    spellcheck="false"
+                    placeholder="{f:translate(key: 't3ops.messages:toolbar.filterPlaceholder')}"
+                    data-sh-filter-input
+                />
+                <span class="mon-filter__meta">
+                    <span class="mon-filter__count" data-sh-filter-count></span>
+                    <button
+                        type="button"
+                        class="mon-filter__clear"
+                        aria-label="{f:translate(key: 't3ops.messages:toolbar.filterClear')}"
+                        title="{f:translate(key: 't3ops.messages:toolbar.filterClear')}"
+                        data-sh-filter-clear
+                        hidden
+                    >
+                        <core:icon identifier="actions-close" size="small" />
+                    </button>
+                </span>
+            </div>
+
+            <div class="mon-select-wrap">
+                <label class="visually-hidden" for="t3ops-state-select">
+                    <f:translate key="t3ops.messages:toolbar.stateLabel" />
+                </label>
+                <select class="mon-select" id="t3ops-state-select" data-sh-state-select>
+                    <option value="all">
+                        <f:translate key="t3ops.messages:toolbar.stateAll" arguments="{count: cardCounts.total}" />
+                    </option>
+                    <option value="attention">
+                        <f:translate key="t3ops.messages:toolbar.stateAttention" arguments="{count: cardCounts.attention}" />
+                    </option>
+                    <f:if condition="{cardCounts.unknown} > 0">
+                        <option value="unknown">
+                            <f:translate key="t3ops.messages:toolbar.stateUnknown" arguments="{count: cardCounts.unknown}" />
+                        </option>
+                    </f:if>
+                    <option value="fine">
+                        <f:translate key="t3ops.messages:toolbar.stateFine" arguments="{count: cardCounts.fine}" />
+                    </option>
+                </select>
+                <span class="mon-select-wrap__icon" aria-hidden="true">
+                    <core:icon identifier="actions-chevron-down" size="small" />
+                </span>
+            </div>
+
+            <p class="mon-toolbar__hint" data-sh-toolbar-hint>
+                <f:translate key="t3ops.messages:toolbar.hint" />
+            </p>
+        </div>
+
+        <div class="mon-board" data-sh-board>
+            <svg class="mon-links mon-js-only" data-sh-links-svg aria-hidden="true" focusable="false">
+                <defs>
+                    <marker id="t3ops-arrow" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+                        <path class="mon-link-arrow" d="M 1 1.5 L 9 5 L 1 8.5 z" />
+                    </marker>
+                </defs>
+                <g data-sh-links-layer></g>
+            </svg>
+
+            <div
+                class="mon-selection mon-js-only"
+                role="region"
+                aria-label="{f:translate(key: 't3ops.messages:selection.label')}"
+                data-sh-selection
+                hidden
+            >
+                <span class="mon-selection__title" data-sh-selection-title></span>
+                <div class="mon-selection__rel" data-sh-selection-rel></div>
+                <div class="mon-selection__actions">
+                    <span data-sh-selection-action-slot></span>
+                    <button
+                        type="button"
+                        class="mon-btn mon-btn--icon"
+                        aria-label="{f:translate(key: 't3ops.messages:selection.clear')}"
+                        title="{f:translate(key: 't3ops.messages:selection.clear')}"
+                        data-sh-selection-clear
+                    >
+                        <core:icon identifier="actions-close" size="small" />
+                    </button>
+                </div>
+            </div>
+
+            <div class="mon-board__content" data-sh-board-content>
+                <div class="mon-empty mon-js-only" data-sh-empty hidden>
+                    <p data-sh-empty-text></p>
+                    <button type="button" class="mon-btn" data-sh-empty-reset>
+                        <f:translate key="t3ops.messages:empty.reset" />
+                    </button>
+                </div>
+
+                <f:if condition="{calmBannerSub}">
+                    <div class="mon-calm-banner" data-sh-calm-banner>
+                        <span class="mon-fine-toggle__check" aria-hidden="true">
+                            <core:icon identifier="actions-check" size="small" />
+                        </span>
+                        <div>
+                            <p class="mon-calm-banner__title">
+                                <f:translate key="t3ops.messages:calmBanner.title" />
+                            </p>
+                            <p class="mon-calm-banner__sub">{calmBannerSub}</p>
+                        </div>
+                    </div>
+                </f:if>
+
+                <f:if condition="{attentionZones}">
+                    <section class="mon-section" aria-labelledby="t3ops-sec-attention" data-sh-attention-section>
+                        <div class="mon-section-head">
+                            <h2 class="mon-section-head__title" id="t3ops-sec-attention">
+                                <f:translate key="t3ops.messages:section.attention" />
+                            </h2>
+                            <span class="mon-count-pill mon-count-pill--attention" data-sh-attention-count>{cardCounts.attention}</span>
+                        </div>
+                        <div class="mon-zones">
+                            <f:for each="{attentionZones}" as="zone">
+                                <f:render section="Zone" arguments="{zone: zone, sectionKey: 'attention'}" />
+                            </f:for>
+                        </div>
+                    </section>
+                </f:if>
+
+                <section class="mon-zone mon-zone--peek mon-js-only" aria-labelledby="t3ops-peek-heading" data-sh-peek hidden>
+                    <header class="mon-zone__header mon-zone__header--static">
+                        <h3 class="mon-zone__title" id="t3ops-peek-heading">
+                            <span class="mon-zone__title-icon" aria-hidden="true">
+                                <core:icon identifier="actions-link" size="small" />
+                            </span>
+                            <span><f:translate key="t3ops.messages:section.peekTitle" /></span>
+                        </h3>
+                        <span class="mon-count-pill" data-sh-peek-count>0</span>
+                        <div class="mon-zone__actions">
+                            <button type="button" class="mon-btn mon-btn--quiet" data-sh-peek-show-all>
+                                <f:translate key="t3ops.messages:section.peekShowAll" />
+                            </button>
+                        </div>
+                    </header>
+                    <div class="mon-zone__cards" role="list" data-sh-peek-cards></div>
+                </section>
+
+                <f:if condition="{fineZones}">
+                    <details class="mon-fine-details" data-sh-fine-details>
+                        <summary class="mon-fine-toggle">
+                            <span class="mon-fine-toggle__lead">
+                                <span class="mon-fine-toggle__check" aria-hidden="true">
+                                    <core:icon identifier="actions-check" size="small" />
+                                </span>
+                                <span>{fineToggleTitle}</span>
+                            </span>
+                            <span class="mon-fine-toggle__groups">{fineGroupSummary}</span>
+                            <span class="mon-fine-toggle__end">
+                                <span class="mon-fine-toggle__show"><f:translate key="t3ops.messages:fine.show" /></span>
+                                <span class="mon-fine-toggle__hide"><f:translate key="t3ops.messages:fine.hide" /></span>
+                                <span class="mon-fine-toggle__chevron" aria-hidden="true">
+                                    <core:icon identifier="actions-chevron-down" size="small" />
+                                </span>
+                            </span>
+                        </summary>
+
+                        <div class="mon-fine-body">
+                            <div class="mon-zones mon-zones--fine">
+                                <f:for each="{fineZones}" as="zone">
+                                    <f:render section="Zone" arguments="{zone: zone, sectionKey: 'fine'}" />
+                                </f:for>
+                            </div>
+                        </div>
+                    </details>
+                </f:if>
+            </div>
+        </div>
+    </f:if>
+</div>
+</f:section>
+
+<f:section name="Zone">
+    <details
+        class="mon-zone{f:if(condition: zone.wide, then: ' mon-zone--wide')}{f:if(condition: zone.single, then: ' mon-zone--single')}"
+        open="open"
+        data-sh-zone="{sectionKey}:{zone.key}"
+    >
+        <summary class="mon-zone__header">
+            <span class="mon-zone__title">
+                <span class="mon-zone__title-icon" aria-hidden="true">
+                    <core:icon identifier="{zone.icon}" size="small" />
+                </span>
+                <span>{zone.title}</span>
+            </span>
+            <span class="mon-count-pill{f:if(condition: '{sectionKey} == \'attention\'', then: ' mon-count-pill--attention')}" data-sh-zone-count>{zone.count}</span>
+            <span class="mon-zone__chevron" aria-hidden="true">
+                <core:icon identifier="actions-chevron-up" size="small" />
+            </span>
+        </summary>
+        <div class="mon-zone__cards" role="list">
+            <f:for each="{zone.cards}" as="card">
+                <f:render section="Card" arguments="{card: card}" />
+            </f:for>
+        </div>
+    </details>
+</f:section>
+
+<f:section name="Card">
+    <f:if condition="{card.isMore}">
+        <f:then>
+            <article
+                class="mon-card mon-card--more mon-card--{card.state}"
+                id="{card.domId}"
+                role="listitem"
+                data-sh-more-for="{card.checkId}"
+                data-sh-state="{card.state}"
+            >
+                <p class="mon-card__eyebrow">{card.eyebrow}</p>
+                <h3 class="mon-card__title">{card.title}</h3>
+                <f:if condition="{card.action}">
+                    <div class="mon-card__footer">
+                        <span></span>
+                        <f:render section="CardAction" arguments="{action: card.action, isProblem: card.isProblem}" />
+                    </div>
+                </f:if>
+            </article>
+        </f:then>
+        <f:else>
+            <article
+                class="mon-card mon-card--{card.state}"
+                id="{card.domId}"
+                role="listitem"
+                aria-labelledby="{card.domId}-title"
+                data-sh-card="{card.id}"
+                data-sh-check="{card.checkId}"
+                data-sh-state="{card.state}"
+                data-sh-area="{card.area}"
+                data-sh-area-label="{card.areaLabel}"
+                data-sh-search="{card.searchText}"
+            >
+                <div class="mon-card__top">
+                    <span class="mon-pill mon-pill--{card.state}">
+                        <core:icon identifier="{card.pillIcon}" size="small" />
+                        <span>{card.pillLabel}</span>
+                    </span>
+                    <span class="mon-card__since"{f:if(condition: card.sinceTitle, then: ' title="{card.sinceTitle}"')}>
+                        <core:icon identifier="actions-clock" size="small" />
+                        <span>{card.sinceText}</span>
+                    </span>
+                </div>
+
+                <f:if condition="{card.eyebrow}">
+                    <p class="mon-card__eyebrow">{card.eyebrow}</p>
+                </f:if>
+
+                <h3 class="mon-card__title" id="{card.domId}-title">{card.title}</h3>
+
+                <f:if condition="{card.summary}">
+                    <p class="mon-card__desc">{card.summary}</p>
+                </f:if>
+
+                <f:if condition="{card.relatedAria}">
+                    <p class="visually-hidden">{card.relatedAria}</p>
+                </f:if>
+
+                <f:if condition="{card.relatedCount} > 0 || {card.action}">
+                    <div class="mon-card__footer">
+                        <f:if condition="{card.relatedCount} > 0">
+                            <f:then>
+                                <a class="mon-rel-chip" href="#{card.firstRelatedDomId}" data-sh-rel-select="{card.id}">
+                                    <core:icon identifier="actions-link" size="small" />
+                                    <span>{card.relatedLabel}</span>
+                                </a>
+                            </f:then>
+                            <f:else>
+                                <f:if condition="{card.action.url}">
+                                    <span></span>
+                                </f:if>
+                            </f:else>
+                        </f:if>
+
+                        <f:if condition="{card.action}">
+                            <f:render section="CardAction" arguments="{action: card.action, isProblem: card.isProblem}" />
+                        </f:if>
+                    </div>
+                </f:if>
+            </article>
+        </f:else>
+    </f:if>
+</f:section>
+
+<f:section name="CardAction">
+    <f:if condition="{action.url}">
+        <f:then>
+            <f:if condition="{action.external}">
+                <f:then>
+                    <a
+                        class="mon-btn {f:if(condition: isProblem, then: 'mon-btn--primary', else: 'mon-btn--quiet')}"
+                        href="{action.url}"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        data-sh-card-action
+                    >
+                        <span>{action.label}</span>
+                        <core:icon identifier="actions-window-open" size="small" />
+                        <span class="visually-hidden"> (<f:translate key="t3ops.messages:card.externalHint" />)</span>
+                    </a>
+                </f:then>
+                <f:else>
+                    <a
+                        class="mon-btn {f:if(condition: isProblem, then: 'mon-btn--primary', else: 'mon-btn--quiet')}"
+                        href="{action.url}"
+                        data-sh-card-action
+                    >
+                        <span>{action.label}</span>
+                        <f:if condition="{isProblem}">
+                            <core:icon identifier="actions-arrow-right" size="small" />
+                        </f:if>
+                    </a>
+                </f:else>
+            </f:if>
+        </f:then>
+        <f:else>
+            <span class="mon-card__step-text">{action.label}</span>
+        </f:else>
+    </f:if>
+</f:section>
+
+</html>

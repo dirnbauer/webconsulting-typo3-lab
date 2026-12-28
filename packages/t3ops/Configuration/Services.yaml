@@ -1,0 +1,31 @@
+services:
+  _defaults:
+    autowire: true
+    autoconfigure: true
+    public: false
+
+  Webconsulting\T3ops\:
+    resource: '../Classes/*'
+    exclude: ['../Classes/Check', '../Classes/Run.php']
+
+  Webconsulting\T3ops\Registry:
+    public: true
+    arguments:
+      $checks: !tagged_locator t3ops.check
+
+  Webconsulting\T3ops\Checks\Reports:
+    arguments:
+      $providers: !tagged_locator reports.status
+
+  Webconsulting\T3ops\Surface\Api:
+    public: true
+
+  t3ops.readOnlyAnalyzer:
+    class: TYPO3\CMS\Linkvalidator\LinkAnalyzer
+    arguments:
+      $visibleSchemaFieldsCollector: '@Webconsulting\T3ops\Links\VisibleFields'
+
+  Webconsulting\T3ops\Links\Scanner:
+    arguments:
+      $analyzer: '@t3ops.readOnlyAnalyzer'
+    public: true
