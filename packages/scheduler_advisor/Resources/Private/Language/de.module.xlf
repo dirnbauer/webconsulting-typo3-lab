@@ -194,6 +194,22 @@
         <source>Every task suggested for this installation is already in Scheduler.</source>
         <target state="final">Alle für diese Installation vorgeschlagenen Aufgaben sind bereits im Scheduler.</target>
       </trans-unit>
+      <trans-unit id="confirmTitle">
+        <source>Create these tasks?</source>
+        <target state="final">Diese Aufgaben anlegen?</target>
+      </trans-unit>
+      <trans-unit id="confirmText">
+        <source>This adds the selected tasks to the Scheduler of this installation. They start disabled. Once you enable them, they change the installation automatically.</source>
+        <target state="final">Das trägt die ausgewählten Aufgaben in den Scheduler dieser Installation ein. Sie sind zunächst deaktiviert. Sobald Sie sie aktivieren, ändern sie die Installation automatisch.</target>
+      </trans-unit>
+      <trans-unit id="confirmRemoves">
+        <source>These tasks permanently delete or anonymise data. Check the retention period and your backup before you enable them.</source>
+        <target state="final">Diese Aufgaben löschen oder anonymisieren Daten endgültig. Prüfen Sie vor dem Aktivieren die Löschfrist und Ihr Backup.</target>
+      </trans-unit>
+      <trans-unit id="removesData">
+        <source>Deletes or anonymises data</source>
+        <target state="final">Löscht oder anonymisiert Daten</target>
+      </trans-unit>
     </body>
   </file>
 </xliff>

@@ -194,6 +194,22 @@
         <source>Every task suggested for this installation is already in Scheduler.</source>
         <target state="final">A telepítéshez javasolt összes feladat már szerepel az ütemezőben.</target>
       </trans-unit>
+      <trans-unit id="confirmTitle">
+        <source>Create these tasks?</source>
+        <target state="final">Létrehozza ezeket a feladatokat?</target>
+      </trans-unit>
+      <trans-unit id="confirmText">
+        <source>This adds the selected tasks to the Scheduler of this installation. They start disabled. Once you enable them, they change the installation automatically.</source>
+        <target state="final">Ezzel a kijelölt feladatok bekerülnek a telepítés ütemezőjébe. Kezdetben le vannak tiltva. Ha engedélyezi őket, automatikusan módosítják a telepítést.</target>
+      </trans-unit>
+      <trans-unit id="confirmRemoves">
+        <source>These tasks permanently delete or anonymise data. Check the retention period and your backup before you enable them.</source>
+        <target state="final">Ezek a feladatok véglegesen törölnek vagy anonimizálnak adatokat. Engedélyezés előtt ellenőrizze a megőrzési időt és a biztonsági mentést.</target>
+      </trans-unit>
+      <trans-unit id="removesData">
+        <source>Deletes or anonymises data</source>
+        <target state="final">Adatokat töröl vagy anonimizál</target>
+      </trans-unit>
     </body>
   </file>
 </xliff>

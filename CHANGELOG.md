@@ -4,6 +4,14 @@ All notable changes to Webconsulting TYPO3 Lab are documented in this file.
 
 ## Unreleased
 
+### Scheduler Advisor warns before it creates tasks — 2026-12-28
+
+- Before creating tasks, the Scheduler Advisor now says that they will change
+  the installation and names the selected ones that delete or anonymise data.
+  Those tasks also carry a badge in the list.
+- Suggested tasks for old Powermail submissions and answers now keep the data
+  for 90 days instead of 30.
+
 ### MFA optional for backend logins — 2026-12-28
 
 - Production no longer requires administrators to set up MFA when they sign in

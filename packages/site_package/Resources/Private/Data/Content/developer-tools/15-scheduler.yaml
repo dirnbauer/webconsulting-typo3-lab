@@ -317,18 +317,18 @@ blocks:
       zh: sys_log，30 天（默认 180）
       hu: 'sys_log, 30 nap (alapérték: 180)'
   - - Table garbage collection
-    - en: Submitted Powermail forms leave the database after a month.
-      de: Abgeschickte Powermail-Formulare verschwinden nach einem Monat aus der Datenbank.
-      zh: 提交的 Powermail 表单一个月后从数据库中删除。
-      hu: A beküldött Powermail-űrlapok egy hónap után törlődnek az adatbázisból.
+    - en: Submitted Powermail forms leave the database after 90 days.
+      de: Abgeschickte Powermail-Formulare verschwinden nach 90 Tagen aus der Datenbank.
+      zh: 提交的 Powermail 表单在 90 天后从数据库中删除。
+      hu: A beküldött Powermail-űrlapok 90 nap után törlődnek az adatbázisból.
     - en: Daily · 5 2 * * *
       de: Täglich · 5 2 * * *
       zh: 每天 · 5 2 * * *
       hu: Naponta · 5 2 * * *
-    - en: tx_powermail_domain_model_mail and tx_powermail_domain_model_answer, 30 days
-      de: tx_powermail_domain_model_mail und tx_powermail_domain_model_answer, 30 Tage
-      zh: tx_powermail_domain_model_mail 和 tx_powermail_domain_model_answer，30 天
-      hu: tx_powermail_domain_model_mail és tx_powermail_domain_model_answer, 30 nap
+    - en: tx_powermail_domain_model_mail and tx_powermail_domain_model_answer, 90 days
+      de: tx_powermail_domain_model_mail und tx_powermail_domain_model_answer, 90 Tage
+      zh: tx_powermail_domain_model_mail 和 tx_powermail_domain_model_answer，90 天
+      hu: tx_powermail_domain_model_mail és tx_powermail_domain_model_answer, 90 nap
   - - powermail:cleanupExports
     - en: Exported form data does not stay on the server for longer than a day.
       de: Exportierte Formulardaten liegen höchstens einen Tag auf dem Server.

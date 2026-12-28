@@ -28,6 +28,7 @@
             "hu": "IP-címek anonimizálása a naplóban"
         },
         "tier": "essential",
+        "removesData": true,
         "type": "TYPO3\\CMS\\Scheduler\\Task\\IpAnonymizationTask",
         "when": {
             "extension": "scheduler"
@@ -175,6 +176,7 @@
             "hu": "Lejárt előnézeti hivatkozások törlése"
         },
         "tier": "recommended",
+        "removesData": true,
         "type": "cleanup:previewlinks",
         "when": {
             "extension": "workspaces"
@@ -303,6 +305,7 @@
             "hu": "Régi Powermail-exportok törlése"
         },
         "tier": "essential",
+        "removesData": true,
         "type": "powermail:cleanupExports",
         "when": {
             "extension": "powermail"
@@ -326,6 +329,7 @@
             "hu": "Rendszernapló tisztítása"
         },
         "tier": "recommended",
+        "removesData": true,
         "type": "TYPO3\\CMS\\Scheduler\\Task\\TableGarbageCollectionTask",
         "when": {
             "extension": "scheduler"
@@ -350,6 +354,7 @@
             "hu": "Szerkesztési előzmények tisztítása"
         },
         "tier": "recommended",
+        "removesData": true,
         "type": "TYPO3\\CMS\\Scheduler\\Task\\TableGarbageCollectionTask",
         "when": {
             "extension": "scheduler"
@@ -374,6 +379,7 @@
             "hu": "Böngészők biztonsági jelentéseinek tisztítása"
         },
         "tier": "recommended",
+        "removesData": true,
         "type": "TYPO3\\CMS\\Scheduler\\Task\\TableGarbageCollectionTask",
         "when": {
             "extension": "scheduler"
@@ -398,6 +404,7 @@
             "hu": "Régi Powermail-beküldések törlése"
         },
         "tier": "essential",
+        "removesData": true,
         "type": "TYPO3\\CMS\\Scheduler\\Task\\TableGarbageCollectionTask",
         "when": {
             "extension": "powermail"
@@ -405,13 +412,13 @@
         "cron": "5 2 * * *",
         "parameters": {
             "selected_tables": "tx_powermail_domain_model_mail",
-            "number_of_days": 30
+            "number_of_days": 90
         },
         "why": {
-            "en": "Submitted Powermail forms leave the database after a month.",
-            "de": "Abgeschickte Powermail-Formulare verschwinden nach einem Monat aus der Datenbank.",
-            "zh": "提交的 Powermail 表单一个月后从数据库中删除。",
-            "hu": "A beküldött Powermail-űrlapok egy hónap után törlődnek az adatbázisból."
+            "en": "Submitted Powermail forms leave the database after 90 days.",
+            "de": "Abgeschickte Powermail-Formulare verschwinden nach 90 Tagen aus der Datenbank.",
+            "zh": "提交的 Powermail 表单在 90 天后从数据库中删除。",
+            "hu": "A beküldött Powermail-űrlapok 90 nap után törlődnek az adatbázisból."
         }
     },
     "prune-tx_powermail_domain_model_answer": {
@@ -422,6 +429,7 @@
             "hu": "Régi Powermail-válaszok törlése"
         },
         "tier": "essential",
+        "removesData": true,
         "type": "TYPO3\\CMS\\Scheduler\\Task\\TableGarbageCollectionTask",
         "when": {
             "extension": "powermail"
@@ -429,13 +437,13 @@
         "cron": "5 2 * * *",
         "parameters": {
             "selected_tables": "tx_powermail_domain_model_answer",
-            "number_of_days": 30
+            "number_of_days": 90
         },
         "why": {
-            "en": "Submitted Powermail forms leave the database after a month.",
-            "de": "Abgeschickte Powermail-Formulare verschwinden nach einem Monat aus der Datenbank.",
-            "zh": "提交的 Powermail 表单一个月后从数据库中删除。",
-            "hu": "A beküldött Powermail-űrlapok egy hónap után törlődnek az adatbázisból."
+            "en": "Submitted Powermail forms leave the database after 90 days.",
+            "de": "Abgeschickte Powermail-Formulare verschwinden nach 90 Tagen aus der Datenbank.",
+            "zh": "提交的 Powermail 表单在 90 天后从数据库中删除。",
+            "hu": "A beküldött Powermail-űrlapok 90 nap után törlődnek az adatbázisból."
         }
     },
     "prune-tx_solr_statistics": {
@@ -446,6 +454,7 @@
             "hu": "Keresési statisztika tisztítása"
         },
         "tier": "recommended",
+        "removesData": true,
         "type": "TYPO3\\CMS\\Scheduler\\Task\\TableGarbageCollectionTask",
         "when": {
             "extension": "solr"
@@ -470,6 +479,7 @@
             "hu": "Fordítási napló tisztítása"
         },
         "tier": "recommended",
+        "removesData": true,
         "type": "TYPO3\\CMS\\Scheduler\\Task\\TableGarbageCollectionTask",
         "when": {
             "extension": "autotranslate"
@@ -494,6 +504,7 @@
             "hu": "Letöltési napló tisztítása"
         },
         "tier": "recommended",
+        "removesData": true,
         "type": "TYPO3\\CMS\\Scheduler\\Task\\TableGarbageCollectionTask",
         "when": {
             "extension": "secure_downloads"
@@ -518,6 +529,7 @@
             "hu": "API-korlátozási bejegyzések tisztítása"
         },
         "tier": "recommended",
+        "removesData": true,
         "type": "TYPO3\\CMS\\Scheduler\\Task\\TableGarbageCollectionTask",
         "when": {
             "extension": "sg_apicore"
@@ -542,6 +554,7 @@
             "hu": "Fájlok lomtármappáinak ürítése"
         },
         "tier": "optional",
+        "removesData": true,
         "type": "TYPO3\\CMS\\Scheduler\\Task\\RecyclerGarbageCollectionTask",
         "when": {
             "extension": "scheduler"
@@ -565,6 +578,7 @@
             "hu": "Törölt rekordok végleges eltávolítása"
         },
         "tier": "optional",
+        "removesData": true,
         "type": "cleanup:deletedrecords",
         "when": {
             "extension": "lowlevel"
@@ -588,6 +602,7 @@
             "hu": "Regisztrációs napló tisztítása"
         },
         "tier": "recommended",
+        "removesData": true,
         "type": "femanager:cleanup-logs",
         "when": {
             "extension": "femanager"
@@ -611,6 +626,7 @@
             "hu": "Megmaradt profilképek törlése"
         },
         "tier": "recommended",
+        "removesData": true,
         "type": "femanager:cleanup-pending-uploads",
         "when": {
             "extension": "femanager"
@@ -634,6 +650,7 @@
             "hu": "Meg nem erősített eseményhelyek felszabadítása"
         },
         "tier": "recommended",
+        "removesData": true,
         "type": "sf_event_mgt:cleanup:expired",
         "when": {
             "extension": "sf_event_mgt"
@@ -657,6 +674,7 @@
             "hu": "Régi eseményregisztrációk törlése"
         },
         "tier": "optional",
+        "removesData": true,
         "type": "sf_event_mgt:cleanup:gdpr",
         "when": {
             "extension": "sf_event_mgt"
@@ -680,6 +698,7 @@
             "hu": "Lezárt álláspályázatok anonimizálása"
         },
         "tier": "optional",
+        "removesData": true,
         "type": "jobapplications:anonymizeApplicationsCommand",
         "when": {
             "extension": "jobapplications"
@@ -706,6 +725,7 @@
             "hu": "Meg nem erősített hírlevél-feliratkozások törlése"
         },
         "tier": "recommended",
+        "removesData": true,
         "type": "newsletter:signup:expire",
         "when": {
             "extension": "webcon_newsletter"
@@ -789,6 +809,7 @@
             "hu": "Bolti webhookok küldése"
         },
         "tier": "recommended",
+        "removesData": true,
         "type": "wscommerce:webhooks:send",
         "when": {
             "extension": "ws_commerce"
@@ -813,6 +834,7 @@
             "hu": "Elhagyott kosarak törlése"
         },
         "tier": "recommended",
+        "removesData": true,
         "type": "wscommerce:cart:cleanup",
         "when": {
             "extension": "ws_commerce"
@@ -857,6 +879,7 @@
             "hu": "Termékértesítések küldése"
         },
         "tier": "optional",
+        "removesData": true,
         "type": "wscommerce:alert:send",
         "when": {
             "extension": "ws_commerce"
@@ -877,6 +900,7 @@
             "hu": "Árva termékértékek törlése"
         },
         "tier": "optional",
+        "removesData": true,
         "type": "wscommerce:values:cleanup",
         "when": {
             "extension": "ws_commerce"
@@ -941,6 +965,7 @@
             "hu": "Árva Vault-kulcsok törlése"
         },
         "tier": "optional",
+        "removesData": true,
         "type": "Netresearch\\NrVault\\Task\\OrphanCleanupTask",
         "when": {
             "extension": "nr_vault"
@@ -964,6 +989,7 @@
             "hu": "Régi MI-beszélgetések törlése"
         },
         "tier": "recommended",
+        "removesData": true,
         "type": "nrllm:privacy:purge",
         "when": {
             "extension": "nr_llm"
@@ -1051,6 +1077,7 @@
             "hu": "Ügynökforgalom tisztítása"
         },
         "tier": "recommended",
+        "removesData": true,
         "type": "agentnexus:cleanup",
         "when": {
             "extension": "agent_nexus"
@@ -1071,6 +1098,7 @@
             "hu": "Jev-napló tisztítása"
         },
         "tier": "recommended",
+        "removesData": true,
         "type": "webcon-jev:log:prune",
         "when": {
             "extension": "webcon_jev"
@@ -1114,6 +1142,7 @@
             "hu": "Nem használt kurzusfájlok törlése"
         },
         "tier": "optional",
+        "removesData": true,
         "type": "lms3scormplayer:cleanup",
         "when": {
             "extension": "lms3scormplayer"

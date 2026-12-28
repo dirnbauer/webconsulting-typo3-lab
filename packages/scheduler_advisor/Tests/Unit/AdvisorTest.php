@@ -32,6 +32,27 @@ final class AdvisorTest extends TestCase
         }
     }
 
+    public function testJobsThatCleanUpTablesFilesOrCommandsAreMarkedForTheWarning(): void
+    {
+        foreach ($this->catalog() as $id => $job) {
+            if (str_ends_with($job['type'], 'TableGarbageCollectionTask')
+                || str_ends_with($job['type'], 'RecyclerGarbageCollectionTask')
+                || str_ends_with($job['type'], 'IpAnonymizationTask')
+                || preg_match('/cleanup|prune|purge|expire|anonymize/i', $job['type'])
+            ) {
+                self::assertTrue($job['removesData'] ?? false, $id);
+            }
+        }
+    }
+
+    public function testPowermailDataIsKeptForNinetyDays(): void
+    {
+        foreach (['mail', 'answer'] as $table) {
+            $job = $this->catalog()['prune-tx_powermail_domain_model_' . $table];
+            self::assertSame(90, $job['parameters']['number_of_days']);
+        }
+    }
+
     public function testInstalledExtensionAndSiteLanguageAreBothRequired(): void
     {
         $when = $this->catalog()['autotranslate:batch:run']['when'];

@@ -134,12 +134,13 @@
     <tr id="row-{job.id}" data-multi-record-selection-element="true"{f:if(condition: job.checked, then: ' class="active"')}>
         <td class="col-checkbox">
             <span class="form-check form-check-type-toggle">
-                <input type="checkbox" class="form-check-input t3js-multi-record-selection-check" id="job-{job.id}" name="jobs[]" value="{job.id}" {f:if(condition: job.checked, then: 'checked')} />
+                <input type="checkbox" class="form-check-input t3js-multi-record-selection-check" id="job-{job.id}" name="jobs[]" value="{job.id}"{f:if(condition: job.removesData, then: ' data-advisor-removes="1"')} {f:if(condition: job.checked, then: 'checked')} />
             </span>
         </td>
         <td class="col-task">
             <label for="job-{job.id}"><strong>{job.name}</strong></label>
             <f:if condition="{job.site}"><span class="badge badge-default">{job.site}</span></f:if>
+            <f:if condition="{job.removesData}"><span class="badge badge-warning"><f:translate key="scheduler_advisor.module:removesData" /></span></f:if>
             <div class="text-variant">{job.reason}</div>
             <f:if condition="{job.aiCheck}">
                 <div class="mt-1">

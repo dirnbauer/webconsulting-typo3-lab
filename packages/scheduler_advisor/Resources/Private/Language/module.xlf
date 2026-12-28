@@ -146,6 +146,18 @@
       <trans-unit id="allSetText">
         <source>Every task suggested for this installation is already in Scheduler.</source>
       </trans-unit>
+      <trans-unit id="confirmTitle">
+        <source>Create these tasks?</source>
+      </trans-unit>
+      <trans-unit id="confirmText">
+        <source>This adds the selected tasks to the Scheduler of this installation. They start disabled. Once you enable them, they change the installation automatically.</source>
+      </trans-unit>
+      <trans-unit id="confirmRemoves">
+        <source>These tasks permanently delete or anonymise data. Check the retention period and your backup before you enable them.</source>
+      </trans-unit>
+      <trans-unit id="removesData">
+        <source>Deletes or anonymises data</source>
+      </trans-unit>
     </body>
   </file>
 </xliff>

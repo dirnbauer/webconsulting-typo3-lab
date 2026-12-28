@@ -1,3 +1,4 @@
+import { html, nothing } from 'lit';
 import Modal from '@typo3/backend/modal.js';
 import '@typo3/backend/multi-record-selection.js';
 import '@typo3/backend/element/spinner-element.js';
@@ -102,6 +103,30 @@ if (form) {
         expand(box.closest('[data-advisor-group]'), true);
         box.closest('tr').scrollIntoView({ block: 'center' });
         box.focus({ preventScroll: true });
+    });
+
+    // Creating tasks changes the installation, so name the ones that remove data first.
+    createButton.addEventListener('click', event => {
+        event.preventDefault();
+        const { title, content, removes, cancel } = createButton.dataset;
+        const label = createButton.title;
+        const removing = boxes(form)
+            .filter(box => box.checked && box.dataset.advisorRemoves)
+            .map(box => box.labels[0].textContent.trim());
+        const body = html`<p>${content}</p>${removing.length
+            ? html`<p><strong>${removes}</strong></p><ul>${removing.map(name => html`<li>${name}</li>`)}</ul>`
+            : nothing}`;
+        Modal.confirm(title, body, SeverityEnum.warning, [
+            { text: cancel, btnClass: 'btn-default', active: true, trigger: (e, modal) => modal.hideModal() },
+            {
+                text: label,
+                btnClass: 'btn-warning',
+                trigger: (e, modal) => {
+                    modal.hideModal();
+                    form.requestSubmit(createButton);
+                },
+            },
+        ]);
     });
 
     reviewButton?.addEventListener('click', event => {

@@ -116,7 +116,13 @@ final readonly class AdvisorController
                 ->setTitle($label('create'))
                 ->setShowLabelText(true)
                 ->setDisabled(true)
-                ->setDataAttributes(['advisor-create' => '1']));
+                ->setDataAttributes([
+                    'advisor-create' => '1',
+                    'title' => $label('confirmTitle'),
+                    'content' => $label('confirmText'),
+                    'removes' => $label('confirmRemoves'),
+                    'cancel' => $GLOBALS['LANG']->sL('core.common:cancel'),
+                ]));
             $review = $this->components->createInputButton()
                 ->setForm('scheduler-advisor')
                 ->setName('action')
