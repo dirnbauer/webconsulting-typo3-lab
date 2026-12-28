@@ -1,0 +1,16 @@
+name: site-package/feature-catalogue
+typeName: sitepackage_featurecatalogue
+title: 'Feature catalogue'
+description: 'Counts and shows every feature of the lab with a screenshot. The list comes from the main menu, so a new feature appears here on its own.'
+group: content
+prefixFields: false
+basics:
+  - Desiderio/Appearance
+  - TYPO3/Links
+  - TYPO3/Categories
+fields:
+  - identifier: header
+    useExistingField: true
+    description: 'The number of features stands in front of this text.'
+  - identifier: bodytext
+    useExistingField: true

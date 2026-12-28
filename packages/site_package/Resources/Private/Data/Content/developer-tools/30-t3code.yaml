@@ -1,13 +1,13 @@
-# T3 Code (/dev-tools/t3-code). Facts read on 2026-12-05 from the T3 Code
+# T3 Code (/developers/t3-code). Facts read on 2026-12-05 from the T3 Code
 # README, docs/user/*.md and the GitHub releases.
 key: t3code
-slug: /dev-tools/t3-code
+slug: /developers/t3-code
 parent: overview
 title: T3 Code
 nav_title: T3 Code
 description:
   en: T3 Code runs the coding agents on your computer in one interface, with worktrees, diffs and approvals from your phone. Install, use with TYPO3, connect a phone.
-  de: T3 Code steuert die Coding-Agenten auf Ihrem Rechner in einer Oberfläche, mit Worktrees, Diffs und Freigaben vom Handy. Installation, Einsatz mit TYPO3, Handy verbinden.
+  de: T3 Code steuert Ihre Coding-Agenten in einer Oberfläche – mit Worktrees, Diffs und Handy-Freigaben. Installation, TYPO3-Einsatz und mobile Kopplung.
   zh: T3 Code 在一个界面中运行您电脑上的编程智能体，支持 worktree、diff 和手机审批。介绍安装、在 TYPO3 中使用以及连接手机。
   hu: A T3 Code egyetlen felületen futtatja a számítógépén lévő kódoló ágenseket, worktree-kkel, diffekkel és telefonos jóváhagyással. Telepítés, használat TYPO3-mal, telefon csatlakoztatása.
 abstract:
@@ -289,7 +289,7 @@ blocks:
       hu: A telefon csatlakoztatása
     text:
       en: Install the T3 Code app from the App Store or Google Play. The phone connects to the computer that runs your agents, the host, which must stay awake while you work.
-      de: Installieren Sie die T3-Code-App aus dem App Store oder von Google Play. Das Handy verbindet sich mit dem Rechner, auf dem Ihre Agenten laufen, dem Host; er muss wach bleiben, solange Sie arbeiten.
+      de: Installieren Sie die T3-Code-App aus dem App Store oder von Google Play. Das Handy verbindet sich mit dem Host-Rechner, auf dem Ihre Agenten laufen. Er muss während der Arbeit eingeschaltet und aktiv bleiben.
       zh: 从 App Store 或 Google Play 安装 T3 Code 应用。手机连接的是运行智能体的电脑（主机），工作期间主机必须保持唤醒。
       hu: Telepítse a T3 Code alkalmazást az App Store-ból vagy a Google Playről. A telefon az ágenseit futtató számítógéphez, a gazdagéphez csatlakozik, amelynek ébren kell maradnia, amíg dolgozik.
   - id: what
@@ -299,7 +299,7 @@ blocks:
       file: t3-code-remote.svg
       alt:
         en: Diagram of a host computer running coding agents in T3 Code, with the desktop app, the web app and a phone connected to it
-        de: Diagramm eines Host-Rechners, der Coding-Agenten in T3 Code ausführt, mit Desktop-App, Web-App und Handy als verbundene Geräte
+        de: Diagramm eines Host-Rechners mit Coding-Agenten in T3 Code sowie Desktop-App, Web-App und Handy als verbundenen Geräten.
         zh: 示意图：主机在 T3 Code 中运行编程智能体，桌面应用、网页应用和手机与其连接
         hu: Ábra egy gazdagépről, amely a T3 Code-ban kódoló ágenseket futtat, és amelyhez az asztali alkalmazás, a webes alkalmazás és egy telefon kapcsolódik
       caption:
@@ -380,7 +380,7 @@ blocks:
           hu: Követeljen jóváhagyást az új eszközökhöz
         text:
           en: <p>By default, every device signed in to your account can connect. Turn on Require approval for new devices on the host. New devices then show a 10-minute code that you approve from a trusted device.</p>
-          de: <p>Standardmäßig darf sich jedes angemeldete Gerät verbinden. Aktivieren Sie auf dem Host Require approval for new devices. Neue Geräte zeigen dann einen zehn Minuten gültigen Code, den Sie auf einem vertrauten Gerät freigeben.</p>
+          de: <p>Standardmäßig darf sich jedes angemeldete Gerät verbinden. Aktivieren Sie auf dem Host Require approval for new devices. Neue Geräte zeigen dann einen zehn Minuten gültigen Code, den Sie auf einem vertrauenswürdigen Gerät freigeben.</p>
           zh: <p>默认情况下，所有登录该账户的设备都能连接。请在主机上开启 Require approval for new devices。之后新设备会显示一个有效期 10 分钟的短代码，需在已信任设备上批准。</p>
           hu: <p>Alapértelmezés szerint a fiókba bejelentkezett minden eszköz csatlakozhat. Kapcsolja be a gazdagépen a Require approval for new devices opciót. Ekkor az új eszköz 10 percig érvényes kódot mutat, amelyet egy megbízható eszközről hagyhat jóvá.</p>
   - id: phone-lan

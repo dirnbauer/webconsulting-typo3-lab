@@ -51,7 +51,7 @@ The knowledge endpoint verifies its DPoP proof and access token in the applicati
 | Pi Durable personal agent example | `/agent-nexus/poppy/pi-durable/` |
 | Installation, editorial workflow, errors and testing | `/agent-nexus/poppy/help/` |
 
-Poppy is the sixth protocol in the Agent Nexus field guide. Its native page contains purpose, practical uses, the request flow, endpoint explanations, scope and comparisons with the other five protocols, followed by a sourced summary of Sierra's draft announcement: the draft at a glance, the five building blocks (each marked with what the lab implements), the standards it builds on, Sierra's three examples, next steps and a numbered source list. Those sections paraphrase the sources and link them inline; keep them in the lab's own wording when the draft changes. Pi Durable and Help are child pages. Features, Resources, Technical features, the Agent Nexus product page, overview, shared playground and docs link to this structure. The repeatable
+Poppy is the sixth protocol in the Agent Nexus field guide. Its native page contains purpose, practical uses, the request flow, endpoint explanations, scope and comparisons with the other five protocols, followed by a sourced summary of Sierra's draft announcement: the draft at a glance, the five building blocks (each marked with what the lab implements), the standards it builds on, Sierra's three examples, next steps and a numbered source list. Those sections paraphrase the sources and link them inline; keep them in the lab's own wording when the draft changes. Pi Durable and Help are child pages. Resources, Technical features, the Agent Nexus product page, overview, shared playground and docs link to this structure. The repeatable
 source is `packages/site_package/Resources/Private/Data/Content/poppy/poppy.payload.json`.
 The Poppy SVG diagram is imported into FAL with alternative text and a caption.
 The Pi Durable flow uses the existing `desiderio_featurenumbered` Content Block
@@ -68,7 +68,7 @@ ddev exec vendor/bin/typo3 cache:flush
 ```
 
 The seeder resolves English parent pages by slug within the configured site
-root, so production and local page IDs may differ. Existing Poppy pages are moved into the Agent Nexus site with DataHandler; their content and FAL references retain their IDs. Former `/poppy/`, `/features/poppy/`, its Pi Durable child and `/resources/poppy-help/` paths redirect permanently to the canonical pages. The domain-level `/poppy/demo` and protocol endpoints remain stable. It then uses the existing content payload command and applies
+root, so production and local page IDs may differ. Existing Poppy pages are moved into the Agent Nexus site with DataHandler; their content and FAL references retain their IDs. Former `/poppy/`, `/extensions/poppy/`, its Pi Durable child and `/resources/poppy-help/` paths redirect permanently to the canonical pages. The domain-level `/poppy/demo` and protocol endpoints remain stable. It then uses the existing content payload command and applies
 DataHandler move commands to establish the intended reading order. TYPO3
 manages sort values itself; direct sorting-field values in an import are not
 an ordering contract. Reapply this lab-owned seeder after the general

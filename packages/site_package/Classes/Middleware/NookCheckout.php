@@ -117,7 +117,16 @@ final readonly class NookCheckout implements MiddlewareInterface
             }
             return new Response('php://temp', 404);
         }
-        $this->orders->change($owner, $uid, $action);
+        $changed = $this->orders->change($owner, $uid, $action);
+        if ($changed && $action === 'withdraw' && ($post['emailAck'] ?? '') === '1') {
+            $order = $this->orders->history($owner, $uid, $language->getLocale()->getLanguageCode())[0] ?? [];
+            $sent = $this->delivery->acknowledge($order, fn() => $this->mail->compose(
+                $order, $request, 'ack', $url . '#demo-' . $uid,
+            ));
+            if (!$sent) {
+                return new RedirectResponse($url . '#ack-error-' . $uid, 303);
+            }
+        }
         return new RedirectResponse($url . '#demo-' . $uid, 303);
     }
 }

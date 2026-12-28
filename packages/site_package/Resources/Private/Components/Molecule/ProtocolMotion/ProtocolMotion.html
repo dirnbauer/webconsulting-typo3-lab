@@ -1,0 +1,27 @@
+<f:argument name="name" type="string" />
+<f:argument name="class" type="string" optional="{true}" default="" />
+<f:comment>
+    One Agent Nexus loop from Build/Blender/agent-nexus. The media condition on
+    the sources keeps the film away from visitors who prefer reduced motion,
+    with or without JavaScript: they see the poster. agent-nexus-motion.js
+    plays only what is on screen and adds the pause button.
+</f:comment>
+<f:variable name="file">{f:if(condition: '{name} == \'hub\'', then: 'agent-nexus-hub', else: 'protocol-{name}')}</f:variable>
+<f:variable name="label"><f:switch expression="{name}">
+    <f:case value="hub">Animation: six protocol tiles, A2UI, AG-UI, A2A, UCP, AP2 and Poppy, exchange data with a glass core.</f:case>
+    <f:case value="a2ui">Animation: JSON fragments fly into a validation frame and become form fields. A component outside the catalogue is turned away.</f:case>
+    <f:case value="agui">Animation: typed events run along a rail. A tool call waits at a gate until a person approves it.</f:case>
+    <f:case value="a2a">Animation: an Agent Card crosses between two agents, a task crosses a bridge, and a checked artifact comes back.</f:case>
+    <f:case value="ucp">Animation: priced products move from a catalogue into a cart, and a lock closes above it after approval.</f:case>
+    <f:case value="ap2">Animation: a user mandate ring and an agent key ring link around a payment vault and seal it.</f:case>
+    <f:case value="poppy">Animation: a personal agent passes a handshake ring, then published knowledge lights up and sends its sources back.</f:case>
+</f:switch></f:variable>
+<div class="nexus-motion {class}" data-nexus-motion>
+    <video class="nexus-motion__video" muted loop playsinline autoplay preload="none"
+           width="{f:if(condition: '{name} == \'hub\'', then: '1280', else: '960')}" height="{f:if(condition: '{name} == \'hub\'', then: '720', else: '540')}"
+           poster="{f:uri.resource(path: 'EXT:site_package/Resources/Public/Media/AgentNexus/{file}.webp')}"
+           aria-label="{label -> f:format.trim()}">
+        <source src="{f:uri.resource(path: 'EXT:site_package/Resources/Public/Media/AgentNexus/{file}.webm')}" type="video/webm" media="(prefers-reduced-motion: no-preference)">
+        <source src="{f:uri.resource(path: 'EXT:site_package/Resources/Public/Media/AgentNexus/{file}.mp4')}" type="video/mp4" media="(prefers-reduced-motion: no-preference)">
+    </video>
+</div>

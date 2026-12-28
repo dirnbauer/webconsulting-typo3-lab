@@ -23,7 +23,7 @@ export default Object.fromEntries([hubFilm({
     title: 'Events with registration and a waiting list',
     audience: 'For editors who publish conferences, courses and trade fairs in TYPO3.',
     page: 10921,
-    slug: '/desiderio/extensions/events',
+    slug: '/extensions/events',
     url: URL,
     accent: '#8fd3ff',
     music: 'bright',

@@ -2,7 +2,14 @@
 
 **Working inventory from July 2026.** The 23 proposals below record the platform, operations and agentic web work considered at that time.
 
-The 21 December 2026 revision of `/typo3-v14-strategy/#top-10` applies the five product principles in ten decisions. [Elad Gil’s forecast](https://blog.eladgil.com/p/ai-10x-in-2027) raises the question of how teams put AI to work. [Guillermo Rauch’s advice on APIs](https://www.linkedin.com/pulse/apis-guillermo-rauch-aeupf) informs the design. The comparison table separates current lab features from proposed tests. The page source is `ShowcaseStrategyPages::typo3V14StrategyPage()` in Desiderio.
+The 21 December 2026 revision of `/ai/typo3-v14-strategy/#top-10` applies the five product principles in ten decisions. [Elad Gil’s forecast](https://blog.eladgil.com/p/ai-10x-in-2027) raises the question of how teams put AI to work. [Guillermo Rauch’s advice on APIs](https://www.linkedin.com/pulse/apis-guillermo-rauch-aeupf) informs the design. The comparison table separates current lab features from proposed tests. The page source is `ShowcaseStrategyPages::typo3V14StrategyPage()` in Desiderio.
+
+### Watch from outside
+
+The 28 December 2026 revision adds an eleventh principle and extends the second. Both come from monitoring live sites with T3 Ops.
+
+- **Silence is a failure.** A site that is down reports nothing, and a check that stopped running looks like a check that passed. T3 Ops therefore checks each site from a separate system, and an overdue result becomes unknown instead of keeping its last good state.
+- **A key belongs to one environment.** Live databases are copied to staging and to test machines, and stored keys and queued jobs travel with them. A copied site must refuse the original key.
 
 ### How to verify a correction
 

@@ -1,6 +1,6 @@
 key: jobs
 parent: root
-slug: /desiderio/extensions/jobs
+slug: /extensions/jobs
 uid: 10934
 title: &name
   en: 'Jobs and applications'
@@ -149,7 +149,7 @@ blocks:
     type: code
     header:
       en: 'Add the site set in config.yaml'
-      de: 'Site-Set in config.yaml eintragen'
+      de: 'Site Set in config.yaml eintragen'
       zh: '在 config.yaml 中添加站点集'
       hu: 'A site set felvétele a config.yaml fájlba'
     language: 'YAML'
@@ -257,7 +257,7 @@ blocks:
           hu: 'A bővítmény szkriptjei'
         text:
           en: '<p>The extension also ships site sets for jQuery and Bootstrap. The Desiderio templates need neither, so leave them out.</p>'
-          de: '<p>Die Extension liefert auch Site-Sets für jQuery und Bootstrap. Die Desiderio-Templates brauchen beide nicht. Binden Sie sie nicht ein.</p>'
+          de: '<p>Die Extension liefert auch Site Sets für jQuery und Bootstrap. Die Desiderio-Templates brauchen keines von beiden. Binden Sie sie nicht ein.</p>'
           zh: '<p>该扩展还提供 jQuery 和 Bootstrap 的站点集。Desiderio 模板两者都不需要，因此无需启用。</p>'
           hu: '<p>A bővítmény jQueryhez és Bootstraphez is ad site setet. A Desiderio sablonjainak egyikre sincs szükségük, ezért hagyja ki őket.</p>'
   - id: thanks

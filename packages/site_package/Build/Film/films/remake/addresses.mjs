@@ -23,7 +23,7 @@ export default Object.fromEntries([hubFilm({
     title: 'An address directory people can search',
     audience: 'For associations, chambers and companies with many contacts in TYPO3.',
     page: 10948,
-    slug: '/desiderio/extensions/addresses',
+    slug: '/extensions/addresses',
     url: URL,
     accent: '#f5c98b',
     music: 'focus',

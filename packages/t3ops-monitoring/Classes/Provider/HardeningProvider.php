@@ -35,6 +35,10 @@ final class HardeningProvider implements DataProviderInterface
         'security.system.enforceFileExtensionMimeTypeConsistency',
     ];
 
+    /**
+     * @param array<string, mixed> $data
+     * @return array<string, mixed>
+     */
     public function get(array $data): array
     {
         try {
@@ -368,9 +372,9 @@ final class HardeningProvider implements DataProviderInterface
      * Counts over active backend users; never a name or value.
      *
      * @param array<string, mixed> $conf
-     * @return ?array<string, int|bool|null>
+     * @return array<string, int|bool>
      */
-    private static function backendUsers(array $conf): ?array
+    private static function backendUsers(array $conf): array
     {
         $connection = GeneralUtility::makeInstance(ConnectionPool::class)->getConnectionForTable('be_users');
         $columns = array_map('strtolower', array_keys($connection->createSchemaManager()->listTableColumns('be_users')));

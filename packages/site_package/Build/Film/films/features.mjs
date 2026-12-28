@@ -77,7 +77,7 @@ export default Object.fromEntries([
         end: { head: 'News that looks <em>like your site.</em>', cta: 'Read the news', url: 'typo3-lab.webconsulting.at/news/', install: 'composer require georgringer/news', note: 'EXT:news by Georg Ringer, templates by Desiderio', say: 'News by Georg Ringer, styled by Desiderio.' },
     }),
     film({
-        id: 'visual-editor', page: 2080, name: 'Visual Editor Enhancements',
+        id: 'visual-editor', section: 'extensions', page: 2080, name: 'Visual Editor Enhancements',
         accent: '#a5b4fc', palette: ['#4a57ff', '#c7863f', '#2c5a52'],
         background: 'orbits', burnedInCaptions: false,
         video: {description: '<p>See the Entries panel, the editing form and field settings in action. English narration with captions in English, German, Chinese and Hungarian.</p>'},

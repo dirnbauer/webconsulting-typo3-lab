@@ -5,18 +5,19 @@ declare(strict_types=1);
 namespace Webconsulting\SitePackage\ViewHelpers;
 
 use Doctrine\DBAL\ArrayParameterType;
+use TYPO3\CMS\Core\Cache\CacheTag;
 use TYPO3\CMS\Core\Database\ConnectionPool;
-use TYPO3Fluid\Fluid\Core\ViewHelper\AbstractViewHelper;
 use WapplerSystems\Commerce\Catalog\View\ProductCard;
 use WapplerSystems\Commerce\Product\CustomOptionRepository;
 use WapplerSystems\Commerce\Product\ProductRowRepository;
+use Webconsulting\Desiderio\ViewHelpers\AbstractRequestAwareViewHelper;
 
 /**
  * Enrich only visible Commerce cards. ProductCard omits custom options,
  * quantity restrictions and bundle pricing mode. Look them up in one batch
  * so quick add never skips an editor's choices or posts an invalid quantity.
  */
-final class NookTypesViewHelper extends AbstractViewHelper
+final class NookTypesViewHelper extends AbstractRequestAwareViewHelper
 {
     private const array EXAMPLES = ['personalised', 'configurable', 'grouped', 'fixed', 'dynamic', 'virtual', 'downloadable'];
 
@@ -38,6 +39,8 @@ final class NookTypesViewHelper extends AbstractViewHelper
         if ($cards === []) {
             return compact('kind', 'quick', 'examples');
         }
+        // The first option disables quick add even if the product row is unchanged.
+        $this->request()?->getAttribute('frontend.cache.collector')?->addCacheTags(new CacheTag(CustomOptionRepository::OPTION_TABLE));
         $query = $this->connections->getQueryBuilderForTable(ProductRowRepository::TABLE);
         // A restriction on the optional side in WHERE would drop plain products.
         $query->limitRestrictionsToTables(['p']);

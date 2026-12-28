@@ -87,13 +87,27 @@ class ReleaseTest(unittest.TestCase):
         self.assertEqual(['lab-preview'], list(http['routers']))
         self.assertIn('Header(`X-Lab-Preview`, `xyz`)', http['routers']['lab-preview']['rule'])
         self.assertEqual(['https'], http['routers']['lab-preview']['entryPoints'])
+        self.assertEqual({}, http['routers']['lab-preview']['tls'])
 
     def test_tls_and_redirect(self):
         http = json.loads(r.config(self.new))['http']
-        self.assertEqual('letsencrypt', http['routers']['lab-release']['tls']['certResolver'])
+        self.assertEqual({}, http['routers']['lab-release']['tls'])
         self.assertEqual(['lab-release-redirect'], http['routers']['lab-release-http']['middlewares'])
         self.assertEqual('http://green:80', http['services']['lab-release']['loadBalancer']['servers'][0]['url'])
         self.assertNotIn('blue', str(http))
+
+    def test_origin_probe_uses_its_own_tls_name_and_the_lab_host(self):
+        release = self.new['release']
+        with patch.object(r.sp, 'run') as request:
+            request.return_value.returncode = 0
+            request.return_value.stdout = f'HTTP/2 200 OK\nX-Lab-Release: {release}\n'
+            self.assertTrue(r.edge(release, '/de/', 'preview-token'))
+        args = request.call_args.args[0]
+        self.assertNotEqual(r.ORIGIN_TLS, r.HOST)
+        self.assertIn(r.ORIGIN_TLS + ':443:127.0.0.1', args)
+        self.assertIn('Host: ' + r.HOST, args)
+        self.assertIn('X-Lab-Preview: preview-token', args)
+        self.assertEqual('https://' + r.ORIGIN_TLS + '/de/', args[-1])
 
     def test_protect_non_lab_containers(self):
         with self.assertRaises(RuntimeError):

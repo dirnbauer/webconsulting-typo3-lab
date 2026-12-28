@@ -130,7 +130,7 @@ function groupFilm(group) {
 const hub = ['content-types', {
     name: 'Content types',
     page: 1093,
-    slug: '/content-types',
+    slug: '/desiderio/content-elements',
     title: 'Content types: overview film',
     url: `${HOST}/content-types/`,
     accent: '#9fb4ff',

@@ -129,12 +129,12 @@ plugin.tx_femanager.settings.backend.loginAsTargetPid: 10917
 # Topic "addresses" (sets webconsulting/desiderio-addresses and
 # webconsulting/desiderio-solr-records): the pages by path, because their uids
 # differ between installations. A type without a detail page is not indexed.
-desiderio.addresses.searchPage: /desiderio/extensions/addresses/search
-desiderio.addresses.detailPage: /desiderio/extensions/addresses/directory
-desiderio.solrRecords.eventDetailPage: /desiderio/extensions/events/event
-desiderio.solrRecords.glossaryPage: /desiderio/extensions/glossary/terms
-desiderio.solrRecords.jobDetailPage: /desiderio/extensions/jobs/detail
-desiderio.solrRecords.excludedPages: '/desiderio/extensions/events/event,/desiderio/extensions/events/registration,/desiderio/extensions/jobs/detail,/desiderio/extensions/jobs/apply,/desiderio/extensions/jobs/thanks,/desiderio/extensions/members/profile'
+desiderio.addresses.searchPage: /extensions/addresses/search
+desiderio.addresses.detailPage: /extensions/addresses/directory
+desiderio.solrRecords.eventDetailPage: /extensions/events/event
+desiderio.solrRecords.glossaryPage: /extensions/glossary/terms
+desiderio.solrRecords.jobDetailPage: /extensions/jobs/detail
+desiderio.solrRecords.excludedPages: '/extensions/events/event,/extensions/events/registration,/extensions/jobs/detail,/extensions/jobs/apply,/extensions/jobs/thanks,/extensions/members/profile'
 
 # Topic "glossary" (set webconsulting/desiderio-glossary): uids of this
 # installation; `sitepackage:seed-glossary` prints them. Terms in running text
@@ -187,3 +187,6 @@ newsletter.signup.pages.expired: 11064
 newsletter.signup.pages.unsubscribed: 11065
 newsletter.signup.pages.preferences: 11066
 newsletter.signup.pages.error: 11067
+
+# A page that gets a new path keeps its old URLs: TYPO3 writes the redirects, permanent ones.
+redirects.httpStatusCode: 301

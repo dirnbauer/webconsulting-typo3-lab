@@ -1,0 +1,150 @@
+# Introductions of the Agent Nexus pages, written by sitepackage:seed-agent-nexus-modern.
+#
+# Each page lists the elements the lab owns, in reading order. The live demos and
+# explainers belong to agentnexus:seed-site, the Poppy field guide to
+# sitepackage:seed-poppy: they are never written here, only kept in place.
+#
+#   marker   rowDescription of the element, its identity on every installation
+#   adopt    how to find the older element this one replaces, so its uid stays
+#   after    CType or marker of the element it follows; without it the
+#            element opens the page
+#
+# Links: {page:/slug} is a page of this site, {element:key} an element with that
+# seed key or marker. Both become t3:// links.
+# The help link on /docs is a plain path: Tests/E2E/poppy.spec.js looks for it.
+pages:
+  /:
+    - marker: 'agent-nexus:home:stage'
+      adopt: { tx_agentnexus_seed_key: 'home:intro' }
+      nexus_animation: hub
+      subheader: 'A2UI, AG-UI, A2A, UCP, AP2 and Poppy'
+      header: 'Six agent protocols running on TYPO3'
+      bodytext: |
+        <p>An agent protocol sets the rules for how an AI agent talks to an interface, a person, another agent or a shop. Each one here has its own page, a working demo and real endpoints.</p>
+        <p>Five demos run sandbox workflows. Poppy answers verified, read-only requests for published knowledge. Nothing is charged or sent to another person.</p>
+        <ul><li><a href="{element:ce:a2ui:demo}">A2UI</a></li><li><a href="{element:ce:agui:demo}">AG-UI</a></li><li><a href="{element:ce:a2a:demo}">A2A</a></li><li><a href="{element:ce:ucp:demo}">UCP</a></li><li><a href="{element:ce:ap2:demo}">AP2</a></li><li><a href="{page:/poppy}">Poppy</a></li></ul>
+      primary_button_text: 'Open the playground'
+      primary_button_link: '{page:/playground}'
+      secondary_button_text: 'Choose a protocol'
+      secondary_button_link: '{element:agent-nexus:home:jobs}'
+    - marker: 'agent-nexus:home:jobs'
+      adopt: { header: 'Which protocol should I try?' }
+      after: 'agent-nexus:home:stage'
+      header: 'Which protocol fits which job?'
+      bodytext: |
+        <p>The protocols solve different problems and work together. Start with the job, then check what stays under the control of the site.</p>
+        <table><thead><tr><th scope="col">Job</th><th scope="col">Protocol</th><th scope="col">What the site controls</th></tr></thead><tbody><tr><td>Recognise a personal agent</td><td><a href="{page:/poppy}">Poppy</a></td><td>Verified guest sessions with read-only access to published content</td></tr><tr><td>Let an agent build a form</td><td><a href="{page:/a2ui}">A2UI</a></td><td>Only components from the catalogue reach the page</td></tr><tr><td>Follow a run and approve its result</td><td><a href="{page:/ag-ui}">AG-UI</a></td><td>Nothing is saved until a person approves</td></tr><tr><td>Hand a task to another agent</td><td><a href="{page:/a2a}">A2A</a></td><td>The Agent Card lists the skills on offer</td></tr><tr><td>Let an agent prepare an order</td><td><a href="{page:/ucp}">UCP</a></td><td>Prices come from the catalogue, and the order waits for approval</td></tr><tr><td>Prove that a payment was authorised</td><td><a href="{page:/ap2}">AP2</a></td><td>Signatures, merchant and spending cap are checked</td></tr></tbody></table>
+
+  /a2ui:
+    - marker: 'agent-nexus:a2ui:stage'
+      adopt: { tx_agentnexus_seed_key: 'ce:a2ui:intro' }
+      nexus_animation: a2ui
+      subheader: 'Agent to interface'
+      header: 'The agent builds the form, TYPO3 renders it'
+      bodytext: |
+        <p>Describe what you need in one line. The agent answers with a form as JSON, not as HTML, and TYPO3 builds it from components it already knows.</p>
+        <ul><li><strong>The catalogue is the limit</strong> Unknown components and properties are dropped before they reach the page.</li><li><strong>Data, not code</strong> The agent sends a flat list of components. It cannot send HTML or a script.</li><li><strong>Actions come back to the server</strong> A submitted form is stored with the surface it belongs to.</li></ul>
+      primary_button_text: 'Try the demo'
+      primary_button_link: '{element:ce:a2ui:demo}'
+      secondary_button_text: 'How A2UI works'
+      secondary_button_link: '{element:ce:a2ui:info}'
+
+  /ag-ui:
+    - marker: 'agent-nexus:agui:stage'
+      adopt: { tx_agentnexus_seed_key: 'ce:agui:intro' }
+      nexus_animation: agui
+      subheader: 'Agent to user'
+      header: 'Watch the run, then approve it'
+      bodytext: |
+        <p>AG-UI sends an agent run to the browser as a stream of typed events. You see reasoning, answers and tool calls while they happen.</p>
+        <ul><li><strong>A person holds the gate</strong> The run stops before it saves anything. Only an approval carries out the change.</li><li><strong>Every step has a type</strong> The page can tell an answer from a tool call without guessing.</li><li><strong>The traffic stays inspectable</strong> The backend log keeps each request and event, with personal data masked.</li></ul>
+      primary_button_text: 'Try the demo'
+      primary_button_link: '{element:ce:agui:demo}'
+      secondary_button_text: 'How AG-UI works'
+      secondary_button_link: '{element:ce:agui:info}'
+
+  /a2a:
+    - marker: 'agent-nexus:a2a:stage'
+      adopt: { tx_agentnexus_seed_key: 'ce:a2a:intro' }
+      nexus_animation: a2a
+      subheader: 'Agent to agent'
+      header: 'Delegate a task to the site agent'
+      bodytext: |
+        <p>A2A lets one agent hand a task to another. The calling agent reads this site’s Agent Card, sends a task and gets a named artifact back. The concierge below does the same from your browser.</p>
+        <ul><li><strong>Discovery comes first</strong> The Agent Card states the skills, the endpoints and the protocol version.</li><li><strong>A task has a state</strong> It can work, wait for input or complete, and each change is reported.</li><li><strong>Results are named</strong> An artifact can be read again later, after the conversation has ended.</li></ul>
+      primary_button_text: 'Try the demo'
+      primary_button_link: '{element:ce:a2a:demo}'
+      secondary_button_text: 'How A2A works'
+      secondary_button_link: '{element:ce:a2a:info}'
+
+  /ucp:
+    - marker: 'agent-nexus:ucp:stage'
+      adopt: { tx_agentnexus_seed_key: 'ce:ucp:intro' }
+      nexus_animation: ucp
+      subheader: 'Agent to merchant'
+      header: 'Let a shopping agent build the cart'
+      bodytext: |
+        <p>UCP describes how a shopping agent buys from an online shop. The agent reads the shop’s profile, fills a cart and stops for your approval. Every checkout here is simulated.</p>
+        <ul><li><strong>The server sets the price</strong> Products and prices come from the shop’s catalogue, never from the model.</li><li><strong>No approval, no order</strong> The agent shows the priced checkout to a person and waits.</li><li><strong>One profile to read</strong> Version, endpoints and payment handlers sit at a fixed address.</li></ul>
+      primary_button_text: 'Try the demo'
+      primary_button_link: '{element:ce:ucp:demo}'
+      secondary_button_text: 'How UCP works'
+      secondary_button_link: '{element:ce:ucp:info}'
+
+  /ap2:
+    - marker: 'agent-nexus:ap2:stage'
+      adopt: { tx_agentnexus_seed_key: 'ce:ap2:intro' }
+      nexus_animation: ap2
+      subheader: 'Agent to payment'
+      header: 'Prove the purchase was authorised'
+      bodytext: |
+        <p>AP2 proves that a person approved a payment an agent makes. You sign what the agent may buy and how much it may spend. The agent signs the checkout with its own key.</p>
+        <ul><li><strong>Two signatures, one purchase</strong> The site checks both, and the link between them.</li><li><strong>The cap is part of the proof</strong> A checkout above the limit or at another merchant is refused.</li><li><strong>Sandbox keys only</strong> The cryptography is real, the money is not.</li></ul>
+      primary_button_text: 'Try the demo'
+      primary_button_link: '{element:ce:ap2:demo}'
+      secondary_button_text: 'How AP2 works'
+      secondary_button_link: '{element:ce:ap2:info}'
+
+  /poppy:
+    - marker: 'agent-nexus:poppy:stage'
+      after: desiderio_headerpage
+      nexus_animation: poppy
+      subheader: 'Personal agent to business'
+      header: 'Identify the agent, then share what is public'
+      bodytext: |
+        <p>Poppy gives a personal agent a standard way to introduce itself. This site verifies the agent, opens a guest session and answers from published TYPO3 content.</p>
+        <ul><li><strong>Identity before access</strong> The agent signs its request, and a replayed proof is rejected.</li><li><strong>Read-only by design</strong> A guest session reads published topics. It cannot edit or sign in.</li><li><strong>Every answer names its source</strong> The reply carries the address of the page it comes from.</li></ul>
+      primary_button_text: 'Open the Poppy playground'
+      primary_button_link: '/poppy/demo'
+      secondary_button_text: 'Installation and help'
+      secondary_button_link: '{page:/poppy/help}'
+
+  /playground:
+    - marker: 'agent-nexus:playground:stage'
+      adopt: { tx_agentnexus_seed_key: 'ce:playground:intro' }
+      nexus_animation: hub
+      subheader: 'Five demos here, one next door'
+      header: 'Compare the agent protocols'
+      bodytext: |
+        <p>Run A2UI, AG-UI, A2A, UCP and AP2 on this page. Each demo talks to its own endpoint, so you can compare how they behave. Poppy has a playground of its own.</p>
+        <p>Use fictional data. Prompts may go to an AI provider, and submissions are logged.</p>
+        <ul><li><a href="{element:ce:playground:demo:a2ui}">A2UI</a></li><li><a href="{element:ce:playground:demo:agui}">AG-UI</a></li><li><a href="{element:ce:playground:demo:a2a}">A2A</a></li><li><a href="{element:ce:playground:demo:ucp}">UCP</a></li><li><a href="{element:ce:playground:demo:ap2}">AP2</a></li><li><a href="{element:agent-nexus:playground:poppy}">Poppy</a></li></ul>
+      primary_button_text: 'Open the Poppy playground'
+      primary_button_link: '/poppy/demo'
+      secondary_button_text: 'Which protocol fits?'
+      secondary_button_link: '{element:agent-nexus:home:jobs}'
+    - marker: 'agent-nexus:playground:poppy'
+      adopt: { header: 'Poppy — identify the agent and read published knowledge' }
+      after: 'agent-nexus:playground:stage'
+      header: 'Poppy — identify the agent and read published knowledge'
+      bodytext: |
+        <p>Choose Poppy or Pi Durable, select “Ask the lab”, renew the session and test the replay protection. “See the requests” shows each step of the protocol.</p>
+        <p><a href="/poppy/demo">Open the Poppy playground</a> · <a href="{page:/poppy}">Read how it works</a> · <a href="{page:/poppy/help}">Help and troubleshooting</a></p>
+
+  /docs:
+    - marker: 'agent-nexus:docs:stage'
+      adopt: { tx_agentnexus_seed_key: 'ce:docs:intro' }
+      header: 'Specifications, explanations and setup'
+      bodytext: |
+        <p>Agent Nexus does not define these protocols. It implements them on TYPO3, so you can read a specification and see it working side by side.</p>
+        <table><thead><tr><th scope="col">Topic</th><th scope="col">Where to read</th><th scope="col">What you find</th></tr></thead><tbody><tr><td>A2UI, AG-UI, A2A, UCP and AP2</td><td><a href="{element:ce:docs:specs}">Specifications and demos</a></td><td>One extension, five protocols, each with its endpoints</td></tr><tr><td>Poppy</td><td><a href="{page:/poppy}">Purpose and request flow</a></td><td>A separate extension for agent identity and guest access</td></tr><tr><td>Poppy setup</td><td><a href="/agent-nexus/poppy/help/">Installation and help</a></td><td>Install, connect a client, test and fix errors</td></tr><tr><td>A calling agent</td><td><a href="{page:/poppy/pi-durable}">Pi Durable example</a></td><td>How an agent keeps its work between requests</td></tr><tr><td>Poppy draft 0.1</td><td><a href="https://personalagentprotocol.org/docs/spec">Specification</a></td><td>The draft this site implements in part</td></tr></tbody></table>

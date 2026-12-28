@@ -1,47 +1,51 @@
 {
   "id": "easy-workspace",
   "page": 1071,
-  "slug": "/features/easy-workspace",
+  "slug": "/extensions/easy-workspace",
   "placements": [
     {
-      "slug": "/features/easy-workspace"
+      "slug": "/extensions/easy-workspace"
     }
   ],
   "title": "Easy Workspace: overview film",
   "header": "Easy Workspace",
   "description": "<p>Open the workspace menu in the top bar to see pending changes on this page. Select the ones that are ready to go live.</p><p>Press Publish. What you left unticked stays in the workspace for later.</p>",
-  "mp4": "easy-workspace-08a37500.mp4",
-  "poster": "easy-workspace-poster-ec23baca.webp",
-  "vtt": "easy-workspace-5bdbf78e.en.vtt",
-  "duration": 39.801,
+  "mp4": "easy-workspace-79f29460.mp4",
+  "poster": "easy-workspace-poster-79f29460.webp",
+  "vtt": "easy-workspace-79f29460.en.vtt",
+  "duration": 42.63,
   "width": 1920,
   "height": 1080,
   "fps": 30,
   "sound": true,
-  "alt": "Overview film, 40 seconds: Easy Workspace. For TYPO3 editors who work in a workspace. Narrated, with selectable captions.",
+  "alt": "Overview film, 43 seconds: Easy Workspace. For TYPO3 editors who work in a workspace. Narrated, with selectable captions.",
   "transcript": [
     {
       "at": "0:00",
       "text": "For TYPO3 editors: review and publish the page you are on, without opening the Workspaces module."
     },
     {
-      "at": "0:09",
+      "at": "0:08",
       "text": "A dropdown in the top bar lists every change that waits on this page."
     },
     {
-      "at": "0:16",
+      "at": "0:14",
       "text": "Every change starts ticked. Untick what is not ready yet."
     },
     {
-      "at": "0:22",
+      "at": "0:20",
       "text": "Yes. Changes in other languages get their own section, and they publish with the rest."
     },
     {
-      "at": "0:30",
+      "at": "0:27",
+      "text": "With Autotranslate installed, tick Also translate, pick the languages and publish in one step."
+    },
+    {
+      "at": "0:35",
       "text": "Press Publish. What you left unticked stays in the workspace for later."
     },
     {
-      "at": "0:36",
+      "at": "0:39",
       "text": "Free and open source. Get it on GitHub."
     }
   ],
@@ -58,31 +62,33 @@
       3,
       3,
       4,
-      5
+      4,
+      5,
+      6
     ],
     "languages": [
       "en",
       "de",
-      "hu",
-      "zh"
+      "zh",
+      "hu"
     ]
   },
   "bytes": {
-    "mp4": 4848889,
-    "poster": 89968,
-    "vtt": 767,
+    "mp4": 2969818,
+    "poster": 56360,
+    "vtt": 929,
     "captionTracks": {
-      "en": 767,
-      "de": 811,
-      "hu": 883,
-      "zh": 663
+      "en": 929,
+      "de": 1012,
+      "zh": 924,
+      "hu": 1030
     }
   },
   "generator": "packages/site_package/Build/Film/render-films.mjs",
   "captionTracks": {
-    "en": "easy-workspace-5bdbf78e.en.vtt",
-    "de": "easy-workspace-5bdbf78e.de.vtt",
-    "hu": "easy-workspace-5bdbf78e.hu.vtt",
-    "zh": "easy-workspace-5bdbf78e.zh.vtt"
+    "en": "easy-workspace-79f29460.en.vtt",
+    "de": "easy-workspace-79f29460.de.vtt",
+    "zh": "easy-workspace-79f29460.zh.vtt",
+    "hu": "easy-workspace-79f29460.hu.vtt"
   }
 }

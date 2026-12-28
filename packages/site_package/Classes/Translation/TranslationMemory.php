@@ -80,29 +80,40 @@ final class TranslationMemory
     {
         $strings = self::fromFile($path, $language)->sourceStrings();
         $origin = array_fill_keys(array_keys($strings), basename($path));
+        $keyed = [];
+        foreach ($strings as $source => $translation) {
+            $keyed[self::key($source)] = $source;
+        }
         foreach (self::fragmentPaths($path, $language) as $fragment) {
             $data = json_decode((string)file_get_contents($fragment), true);
             if (!is_array($data) || ($data['language'] ?? null) !== $language) {
                 throw new \InvalidArgumentException(sprintf('%s is not a "%s" translation memory fragment.', $fragment, $language), 1790100002);
             }
-            $keyed = [];
-            foreach ($strings as $source => $translation) {
-                $keyed[self::key($source)] = $source;
+            if (!is_array($data['strings'] ?? null)) {
+                throw new \InvalidArgumentException(sprintf('%s is not a translation memory ({"strings": {…}}).', $fragment), 1790100001);
             }
-            foreach (self::fromFile($fragment, $language)->sourceStrings() as $source => $translation) {
-                $existing = $keyed[self::key($source)] ?? null;
+            $fragmentLabel = basename(dirname($fragment)) . '/' . basename($fragment);
+            $fragmentStrings = [];
+            foreach ($data['strings'] as $source => $translation) {
+                if (is_string($translation)) {
+                    $fragmentStrings[(string)$source] = $translation;
+                }
+            }
+            foreach ((new self($language, $fragmentStrings))->sourceStrings() as $source => $translation) {
+                $normalisedKey = self::key($source);
+                $existing = $keyed[$normalisedKey] ?? null;
                 if ($existing !== null && $strings[$existing] !== $translation) {
                     throw new \InvalidArgumentException(sprintf(
                         '%s translates "%s" differently than %s.',
-                        basename(dirname($fragment)) . '/' . basename($fragment),
+                        $fragmentLabel,
                         mb_strimwidth($source, 0, 80, '…'),
                         $origin[$existing]
                     ), 1790100003);
                 }
                 if ($existing === null) {
                     $strings[$source] = $translation;
-                    $origin[$source] = basename(dirname($fragment)) . '/' . basename($fragment);
-                    $keyed[self::key($source)] = $source;
+                    $origin[$source] = $fragmentLabel;
+                    $keyed[$normalisedKey] = $source;
                 }
             }
         }
@@ -139,10 +150,6 @@ final class TranslationMemory
     }
 
     /**
-     * The translation of a source text, the text itself when it has nothing
-     * to translate (a number, a percentage), or null when it is missing.
-     */
-    /**
      * The memory's own entry for exactly this source, nothing derived: no
      * paragraph variant and no "language neutral, so the same" answer. A
      * link target (a `link` field) uses it: the original's target is the
@@ -159,6 +166,10 @@ final class TranslationMemory
         return self::retarget($this->strings[$key], $this->sources[$key], $source);
     }
 
+    /**
+     * The translation of a source text, the text itself when it has nothing
+     * to translate (a number, a percentage), or null when it is missing.
+     */
     public function translate(string $source): ?string
     {
         $key = self::key($source);

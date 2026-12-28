@@ -67,6 +67,9 @@ $byTable = [];
 $offset = 0;
 while (($start = strpos($sql, 'INSERT INTO `', $offset)) !== false) {
     $nameEnd = strpos($sql, '`', $start + 13);
+    if ($nameEnd === false) {
+        break;
+    }
     $table = substr($sql, $start + 13, $nameEnd - $start - 13);
     $end = strpos($sql, ");\n", $nameEnd);
     $end = $end === false ? strlen($sql) : $end + 2;
@@ -131,7 +134,11 @@ $zip = new ZipArchive();
 $zip->open("$dir/fileadmin-public.zip");
 $scanned = 0; $names = []; $fileHits = []; $fileDomains = [];
 for ($i = 0; $i < $zip->numFiles; $i++) {
-    $st = $zip->statIndex($i); $n = $st['name'];
+    $st = $zip->statIndex($i);
+    if (!is_array($st)) {
+        continue;
+    }
+    $n = $st['name'];
     if (preg_match('/(^|\/)(\.env|\.htpasswd|id_rsa|id_ed25519)|\.(pem|key|p12|pfx|kdbx|sql|sqlite|db)$/i', $n)) { $leaks[] = "key or database file $n"; }
     if (preg_match('/secret|credential|token|password|lebenslauf|rechnung|invoice|steuer/i', $n)) { $names[] = $n; }
     if ($st['size'] > 0 && $st['size'] < 3000000 && preg_match('/\.(txt|md|json|ya?ml|xml|csv|html?|js|css|php|ts|ini|conf|log|env|svg|mdx|xlf|vcf|ics)$/i', $n)) {

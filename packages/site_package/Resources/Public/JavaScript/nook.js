@@ -401,3 +401,23 @@
         enhanceBag(shop);
     }
 })();
+
+// Print a standalone copy without basket contents, billing details or promotions.
+const printTerms = document.querySelector("[data-print-terms]");
+if (printTerms) {
+    printTerms.hidden = false;
+    printTerms.addEventListener("click", () => {
+        const copy = document.getElementById("nook-terms").cloneNode(true);
+        copy.querySelectorAll("button, [id]").forEach(node => {
+            if (node.matches("button")) node.remove();
+            else node.removeAttribute("id");
+        });
+        copy.removeAttribute("id");
+        copy.removeAttribute("aria-labelledby");
+        copy.classList.add("nook-print-copy");
+        copy.querySelectorAll("details").forEach(details => details.open = true);
+        document.body.append(copy);
+        window.addEventListener("afterprint", () => copy.remove(), {once: true});
+        window.print();
+    });
+}

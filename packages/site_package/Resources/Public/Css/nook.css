@@ -656,3 +656,21 @@ body:has(.nook dialog[open]) { overflow: hidden; }
 .nook .nook-delivery:target { border-inline-start: 3px solid var(--nk-mark); }
 .nook [data-verify] { background: var(--primary); color: var(--primary-foreground); margin-top: .7rem; padding: .7rem 1rem; border-radius: var(--nk-corner); cursor: pointer; }
 .nook [data-request-code] { padding-block: .6rem; text-decoration: underline; cursor: pointer; }
+
+.nook .nook-ack-error:not(:target) { display: none; }
+.nook .nook-totals [data-finish] > p { font-size: .9rem; margin-top: .9rem; }
+.nook [data-print-terms] {
+    margin-bottom: 1rem;
+    padding: .6rem 1rem;
+    border: 1px solid var(--nk-line);
+    border-radius: var(--nk-corner);
+    color: inherit;
+    background: var(--nk-paper);
+}
+.nook-print-copy { display: none; }
+@media print {
+    body:has(> .nook-print-copy) > :not(.nook-print-copy) { display: none !important; }
+    body > .nook-print-copy { display: block; color: black; background: white; font: 11pt/1.45 sans-serif; }
+    .nook-print-copy summary { font-weight: bold; break-after: avoid; }
+    .nook-print-copy img { max-width: 100%; height: auto; }
+}

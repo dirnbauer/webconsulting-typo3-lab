@@ -1,0 +1,56 @@
+name: site-package/nexus-stage
+typeName: sitepackage_nexusstage
+title: 'Agent Nexus stage'
+description: 'Opens an Agent Nexus page: headline, short text and buttons next to a looping protocol animation. Without an animation it is a plain text section, for example with a table.'
+group: content
+prefixFields: false
+basics:
+  - Desiderio/Appearance
+  - TYPO3/Links
+  - TYPO3/Categories
+fields:
+  - identifier: nexus_animation
+    type: Select
+    renderType: selectSingle
+    label: 'Animation'
+    items:
+      - label: 'No animation'
+        value: ''
+      - label: 'Hub: all six protocols'
+        value: hub
+      - label: A2UI
+        value: a2ui
+      - label: AG-UI
+        value: agui
+      - label: A2A
+        value: a2a
+      - label: UCP
+        value: ucp
+      - label: AP2
+        value: ap2
+      - label: Poppy
+        value: poppy
+    default: ''
+  - identifier: subheader
+    useExistingField: true
+    label: 'Line above the headline'
+  - identifier: header
+    useExistingField: true
+  - identifier: bodytext
+    useExistingField: true
+    enableRichtext: true
+    description: 'Next to the hub animation a list becomes a row of links. Next to a protocol animation it becomes the list of takeaways.'
+  - identifier: primary_button_text
+    type: Textarea
+    rows: 1
+    label: 'LLL:EXT:desiderio/Resources/Private/Language/labels.xlf:primary_button_text'
+  - identifier: primary_button_link
+    type: Link
+    label: 'LLL:EXT:desiderio/Resources/Private/Language/labels.xlf:primary_button_link'
+  - identifier: secondary_button_text
+    type: Textarea
+    rows: 1
+    label: 'LLL:EXT:desiderio/Resources/Private/Language/labels.xlf:secondary_button_text'
+  - identifier: secondary_button_link
+    type: Link
+    label: 'LLL:EXT:desiderio/Resources/Private/Language/labels.xlf:secondary_button_link'

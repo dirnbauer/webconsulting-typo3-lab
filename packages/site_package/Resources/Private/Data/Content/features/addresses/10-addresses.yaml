@@ -1,6 +1,6 @@
 key: addresses
 parent: root
-slug: /desiderio/extensions/addresses
+slug: /extensions/addresses
 uid: 10948
 title: &name
   en: 'Address directory with search'
@@ -187,14 +187,14 @@ blocks:
       hu: 'Egy kereső az egész webhelyhez'
     text:
       en: 'The same set indexes events, glossary terms and jobs. In the site search, visitors pick a content type; the filters of that type then appear.'
-      de: 'Dasselbe Site-Set indexiert auch Veranstaltungen, Glossarbegriffe und Stellen. In der Website-Suche wählen Sie eine Inhaltsart, danach erscheinen die passenden Filter.'
+      de: 'Dasselbe Site Set indexiert auch Veranstaltungen, Glossarbegriffe und Stellen. In der Website-Suche wählen Sie einen Inhaltstyp, danach erscheinen die passenden Filter.'
       zh: '同一站点集还会索引活动、术语和职位。在全站搜索中选择内容类型后，会显示该类型的筛选条件。'
       hu: 'Ugyanez a set indexeli az eseményeket, a szószedet kifejezéseit és az állásokat is. A webhely keresőjében a látogató tartalomtípust választ, ekkor megjelennek az ahhoz tartozó szűrők.'
   - id: facets
     type: table
     columns:
       - en: 'Content type'
-        de: 'Inhaltsart'
+        de: 'Inhaltstyp'
         zh: '内容类型'
         hu: 'Tartalomtípus'
       - en: 'Filters'
@@ -281,7 +281,7 @@ blocks:
     type: code
     header:
       en: 'Add site sets in config.yaml'
-      de: 'Site-Sets in config.yaml eintragen'
+      de: 'Site Sets in config.yaml eintragen'
       zh: '在 config.yaml 中添加站点集'
       hu: 'A site setek felvétele a config.yaml fájlba'
     language: 'YAML'

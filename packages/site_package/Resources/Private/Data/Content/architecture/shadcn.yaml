@@ -1,5 +1,5 @@
 key: architecture
-slug: /shadcn-architecture
+slug: /desiderio/shadcn-architecture
 parent: root
 layout: reading
 title: &name
@@ -60,17 +60,17 @@ blocks:
           de: 'TYPO3 Content Blocks mit Feldern, Backend-Labels und Fluid-Template.'
           zh: '包含字段、后台标签和 Fluid 模板的 TYPO3 Content Blocks。'
           hu: 'TYPO3 Content Blocks mezőkkel, háttérfelületi címkékkel és Fluid-sablonnal.'
-      - value: '66'
+      - value: '76'
         title:
           en: 'Fluid components'
           de: 'Fluid-Komponenten'
           zh: 'Fluid 组件'
           hu: 'Fluid-komponens'
         text:
-          en: '19 atoms, 39 molecules, 4 organisms and 4 layouts.'
-          de: '19 Atoms, 39 Molecules, 4 Organisms und 4 Layouts.'
-          zh: '19 个原子、39 个分子、4 个有机体和 4 个布局组件。'
-          hu: '19 atom, 39 molekula, 4 organizmus és 4 elrendezés.'
+          en: '19 atoms, 47 molecules, 6 layouts and 4 organisms.'
+          de: '19 Atoms, 47 Molecules, 6 Layouts und 4 Organisms.'
+          zh: '19 个原子、47 个分子、6 个布局和 4 个有机体组件。'
+          hu: '19 atom, 47 molekula, 6 elrendezés és 4 organizmus.'
       - value: '12'
         title:
           en: 'Registry items'
@@ -148,7 +148,7 @@ blocks:
           zh: '自有样式表，提供八种样式包'
           hu: 'Saját stíluslap nyolc stíluscsomagban'
         - en: 'Registry recipes, generated into Fluid'
-          de: 'Registry-Rezepte, in Fluid generiert'
+          de: 'Registry-Rezepte, für Fluid generiert'
           zh: '由 registry 配方生成的 Fluid'
           hu: 'Registry-receptekből generált Fluid'
       -
@@ -596,7 +596,7 @@ blocks:
           zh: '列表、详情页、分类、标签和搜索'
           hu: 'Lista, részletes oldal, kategóriák, címkék és keresés'
         - en: 'Site set webconsulting/desiderio-news'
-          de: 'Site-Set webconsulting/desiderio-news'
+          de: 'Site Set webconsulting/desiderio-news'
           zh: '站点 Set：webconsulting/desiderio-news'
           hu: 'Webhelykészlet: webconsulting/desiderio-news'
       -
@@ -606,7 +606,7 @@ blocks:
           zh: 'Classic 和 Modern 两种页面模板，以及侧边栏、评论和归档'
           hu: 'Két oldalsablon, Classic és Modern, valamint oldalsáv, hozzászólások és archívum'
         - en: 'Site set webconsulting/desiderio-blog'
-          de: 'Site-Set webconsulting/desiderio-blog'
+          de: 'Site Set webconsulting/desiderio-blog'
           zh: '站点 Set：webconsulting/desiderio-blog'
           hu: 'Webhelykészlet: webconsulting/desiderio-blog'
       -
@@ -616,7 +616,7 @@ blocks:
           zh: '搜索表单、搜索建议、结果卡片，以及每种记录类型的筛选'
           hu: 'Keresőűrlap, javaslatok, találati kártyák és szűrők minden rekordtípushoz'
         - en: 'Site set webconsulting/desiderio-solr'
-          de: 'Site-Set webconsulting/desiderio-solr'
+          de: 'Site Set webconsulting/desiderio-solr'
           zh: '站点 Set：webconsulting/desiderio-solr'
           hu: 'Webhelykészlet: webconsulting/desiderio-solr'
       -
@@ -626,7 +626,7 @@ blocks:
           zh: '所有字段类型、多步骤表单和错误提示'
           hu: 'Minden mezőtípus, többlépcsős űrlapok és hibaüzenetek'
         - en: 'Site set webconsulting/desiderio-powermail'
-          de: 'Site-Set webconsulting/desiderio-powermail'
+          de: 'Site Set webconsulting/desiderio-powermail'
           zh: '站点 Set：webconsulting/desiderio-powermail'
           hu: 'Webhelykészlet: webconsulting/desiderio-powermail'
       -
@@ -659,7 +659,7 @@ blocks:
           zh: '带筛选的列表、日历、详情页、报名和邮件'
           hu: 'Lista szűrőkkel, naptár, részletes oldal, jelentkezés és e-mailek'
         - en: 'Site set webconsulting/desiderio-events'
-          de: 'Site-Set webconsulting/desiderio-events'
+          de: 'Site Set webconsulting/desiderio-events'
           zh: '站点 Set：webconsulting/desiderio-events'
           hu: 'Webhelykészlet: webconsulting/desiderio-events'
       -
@@ -669,7 +669,7 @@ blocks:
           zh: '按字母排列的列表、术语页和正文中的术语解释'
           hu: 'Betűrendes lista, fogalomoldalak és magyarázatok a folyó szövegben'
         - en: 'Site set webconsulting/desiderio-glossary'
-          de: 'Site-Set webconsulting/desiderio-glossary'
+          de: 'Site Set webconsulting/desiderio-glossary'
           zh: '站点 Set：webconsulting/desiderio-glossary'
           hu: 'Webhelykészlet: webconsulting/desiderio-glossary'
       -
@@ -679,7 +679,7 @@ blocks:
           zh: '带筛选的地址搜索、按字母排列的列表和含营业时间的详情页'
           hu: 'Címkereső szűrőkkel, betűrendes lista és részletes oldal nyitvatartással'
         - en: 'Site set webconsulting/desiderio-addresses'
-          de: 'Site-Set webconsulting/desiderio-addresses'
+          de: 'Site Set webconsulting/desiderio-addresses'
           zh: '站点 Set：webconsulting/desiderio-addresses'
           hu: 'Webhelykészlet: webconsulting/desiderio-addresses'
       -
@@ -689,7 +689,7 @@ blocks:
           zh: '带确认步骤的注册、个人资料和会员名录'
           hu: 'Regisztráció megerősítéssel, profil és tagnévsor'
         - en: 'Site set webconsulting/desiderio-members'
-          de: 'Site-Set webconsulting/desiderio-members'
+          de: 'Site Set webconsulting/desiderio-members'
           zh: '站点 Set：webconsulting/desiderio-members'
           hu: 'Webhelykészlet: webconsulting/desiderio-members'
       -
@@ -699,7 +699,7 @@ blocks:
           zh: '带筛选的职位列表、详情页和申请表'
           hu: 'Álláslista szűrőkkel, részletes oldal és jelentkezési űrlap'
         - en: 'Site set webconsulting/desiderio-jobs'
-          de: 'Site-Set webconsulting/desiderio-jobs'
+          de: 'Site Set webconsulting/desiderio-jobs'
           zh: '站点 Set：webconsulting/desiderio-jobs'
           hu: 'Webhelykészlet: webconsulting/desiderio-jobs'
       -
@@ -978,7 +978,7 @@ blocks:
     space: joined
     html:
       en: '<h4>Our wish</h4><p>TYPO3 itself checks whether partials exist, with the template paths of the site set.</p>'
-      de: '<h4>Unser Wunsch</h4><p>TYPO3 prüft selbst, ob Partials existieren, und zwar mit den Template-Pfaden des Site-Sets.</p>'
+      de: '<h4>Unser Wunsch</h4><p>TYPO3 prüft selbst, ob Partials existieren, und zwar mit den Template-Pfaden des Site Sets.</p>'
       zh: '<h4>我们的期望</h4><p>由 TYPO3 自身按照站点集合的模板路径检查 partial 是否存在。</p>'
       hu: '<h4>Amit szeretnénk</h4><p>A TYPO3 maga ellenőrizze, hogy léteznek-e a partialok, a site set sablonútvonalai alapján.</p>'
   - id: fluid-partials-wish-code

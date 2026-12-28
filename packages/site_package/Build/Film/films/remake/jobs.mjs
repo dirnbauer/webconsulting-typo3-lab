@@ -23,7 +23,7 @@ export default Object.fromEntries([hubFilm({
     title: 'Job list, job page and application form',
     audience: 'For companies and associations that publish jobs in TYPO3.',
     page: 10934,
-    slug: '/desiderio/extensions/jobs',
+    slug: '/extensions/jobs',
     url: URL,
     accent: '#9fb4ff',
     music: 'bright',

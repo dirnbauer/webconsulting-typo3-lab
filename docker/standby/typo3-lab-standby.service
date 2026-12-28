@@ -1,0 +1,19 @@
+[Unit]
+Description=Build and validate the public TYPO3 Lab snapshot
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+User=labstandby
+Group=labstandby
+ExecStart=/usr/bin/python3 -Bu /opt/typo3-lab-standby/snapshot.py
+TimeoutStartSec=2h
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+NoNewPrivileges=true
+ReadWritePaths=/srv/typo3-lab-standby
+MemoryMax=768M
+CPUQuota=100%
+Nice=15

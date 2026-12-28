@@ -5,6 +5,7 @@ for (const [home, search, term] of [
   ["/blog/", "/blog/suche", "Ostern"],
   ["/blog/en/", "/blog/en/search", "Easter"],
   ["/blog/zh/", "/blog/zh/search", "复活节"],
+  ["/blog/hu/", "/blog/hu/kereses", "húsvéti"],
 ]) {
   test(`header search on ${home} returns posts in the same blog and language`, async ({ page }) => {
     await page.goto(home);
@@ -20,10 +21,10 @@ for (const [home, search, term] of [
     await expect(links.first()).toBeVisible();
     const paths = await links.evaluateAll(items => items.map(item => item.pathname));
     for (const path of paths) {
-      expect(path.match(/^\/(?:14|blog(?:\/(?:en|zh))?)\//)?.[0]).toBe(home);
+      expect(path.match(/^\/(?:14|blog(?:\/(?:en|zh|hu))?)\//)?.[0]).toBe(home);
       expect(path).not.toBe(`${home}news/detail`);
     }
-    if (home === "/blog/en/" || home === "/blog/zh/") {
+    if (home.startsWith("/blog/") && home !== "/blog/") {
       const news = links.and(page.locator('a[href*="/article/"]')).first();
       const headline = await news.innerText();
       await news.click();

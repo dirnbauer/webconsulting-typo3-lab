@@ -6,47 +6,33 @@
   "hero": {
     "badge_text": "TYPO3 v14 Lab",
     "header": "Desiderio — TYPO3 as we always wanted it",
-    "subheadline": "Desiderio means “wish” in Italian. Alongside Powermail, News, Solr and Lufox AI, we built what we missed in TYPO3—with 244 content elements styled via shadcn/ui.",
-    "primary_button_text": "Try shadcn/ui",
-    "primary_button_link": "https://ui.shadcn.com/create",
-    "secondary_button_text": "Explore TYPO3 tools",
-    "secondary_button_link": "@/features"
+    "subheadline": "Desiderio means “wish” in Italian. This lab shows what we wished for in TYPO3, alongside Powermail, News, Solr and Lufox AI. Try every feature here.",
+    "primary_button_text": "See all features",
+    "primary_button_link": "@/#features",
+    "secondary_button_text": "Compare the plans",
+    "secondary_button_link": "@/pricing"
   },
-  "grid": {
-    "eyebrow": "Inside TYPO3",
-    "header": "Six things we wanted in TYPO3",
-    "subheadline": "Bring edits back from Word, preview drafts with your team while the live page stays online, and try each tool right inside the TYPO3 backend."
+  "catalogue": {
+    "header": "TYPO3 features to try",
+    "bodytext": "Each picture opens the page that explains the feature and shows it working."
   },
-  "cards": [
-    {
-      "title": "Records List Types",
-      "description": "<p>Show the same records as a compact table, photo grid, teaser list or canvas. <a href=\"@/features/records-list\">Pick the view</a> that fits the task.</p>"
+  "extensions": {
+    "hero": {
+      "badge_text": "TYPO3 extensions",
+      "header": "Extensions you can try before you install"
     },
-    {
-      "title": "Word export and import",
-      "description": "<p><a href=\"@/features/docx-editor\">Export a page as DOCX</a>, let a colleague edit the schedule in Word, then re-import it to compare and accept changes.</p>"
-    },
-    {
-      "title": "Easy Workspace",
-      "description": "<p>Edit a published content element in <a href=\"@/features/easy-workspace\">Easy Workspace</a> and preview the draft with your team while visitors still see the live version.</p>"
-    },
-    {
-      "title": "Powermail Studio + Jev",
-      "description": "<p>Build forms in <a href=\"@/features/powermail-studio\">Powermail Studio</a> using Desiderio’s <a href=\"@/desiderio/extensions/powermail\">Powermail templates</a>, while <a href=\"@/ai/jev\">Jev</a> reads each message and routes requests to the right team.</p>"
-    },
-    {
-      "title": "244 content elements",
-      "description": "<p>Combine heroes, pricing tables and booking forms. Browse <a href=\"@/content-types\">all 10 groups</a> and preview every element in the TYPO3 content wizard.</p>"
-    },
-    {
-      "title": "Innesto",
-      "description": "<p>Use <a href=\"@/desiderio/innesto\">Innesto</a> to turn any shadcn/ui registry component into a TYPO3 Content Block—starting with an editable logo strip.</p>"
+    "page": {
+      "seo_title": "Extensions for TYPO3 v14 websites",
+      "abstract": "The TYPO3 extensions in this lab, each with a screenshot and a working example.",
+      "description": "TYPO3 v14 extensions for editing, search, forms, events, shops and sign-in. See each one working in this lab, with a screenshot.",
+      "og_description": "TYPO3 v14 extensions for editing, search, forms, events, shops and sign-in. See each one working in this lab, with a screenshot.",
+      "twitter_description": "TYPO3 v14 extensions for editing, search, forms, events, shops and sign-in. See each one working in this lab, with a screenshot."
     }
-  ],
+  },
   "closing": {
     "header": "How this TYPO3 Lab runs",
     "description": "Follow a release from GitLab to Coolify, see how we test updates and compare hosting costs at Hostinger and Hetzner.",
     "cta_text": "Explore our hosting",
-    "cta_link": "@/resources/hosting-with-coolify"
+    "cta_link": "@/developers/hosting-with-coolify"
   }
 }

@@ -1,6 +1,6 @@
 key: glossary
 parent: root
-slug: /desiderio/extensions/glossary
+slug: /extensions/glossary
 uid: 10929
 title: &name
   en: 'Glossary: explain terms where they are read'
@@ -58,7 +58,7 @@ blocks:
           hu: 'Fogalmak a folyó szövegben'
         text:
           en: 'An article in which terms explain themselves by click, tap or keyboard.'
-          de: 'Ein Artikel, in dem sich Begriffe per Klick, Antippen oder Tastatur erklären lassen.'
+          de: 'Ein Artikel, in dem Begriffe per Klick, Antippen oder Tastatur erklärt werden.'
           zh: '一篇文章，可通过点击、触摸或键盘查看术语解释。'
           hu: 'Egy cikk, amelyben a fogalmak magyarázata kattintásra, érintésre vagy billentyűzettel nyílik meg.'
       - icon: layout-grid
@@ -109,7 +109,7 @@ blocks:
           hu: 'Fogalmanként egy rekord'
         text:
           en: '<p>The form asks for the name, a short definition of up to 255 characters, synonyms and any number of longer descriptions. Links between terms are set in the text editor: the link window has a tab with all glossary terms.</p>'
-          de: '<p>Das Formular fragt nach Name, kurzer Definition mit bis zu 255 Zeichen, Synonymen und beliebig vielen längeren Beschreibungen. Links zwischen Begriffen setzen Sie direkt im RTE: Das Linkfenster hat einen eigenen Tab mit allen Glossarbegriffen.</p>'
+          de: '<p>Das Formular fragt nach Name, kurzer Definition mit bis zu 255 Zeichen, Synonymen und beliebig vielen längeren Beschreibungen. Links zwischen Begriffen setzen Sie direkt im Texteditor: Das Linkfenster hat einen eigenen Tab mit allen Glossarbegriffen.</p>'
           zh: '<p>表单包含名称、最多 255 个字符的简短定义、同义词，以及任意数量的详细描述。术语之间的链接在文本编辑器中设置：链接窗口有一个列出全部术语的选项卡。</p>'
           hu: '<p>Az űrlap a nevet, egy legfeljebb 255 karakteres rövid meghatározást, szinonimákat és tetszőleges számú bővebb leírást kér. A fogalmak közötti hivatkozások a szövegszerkesztőben adhatók meg: a hivatkozásablakban külön lap sorolja fel az összes fogalmat.</p>'
       - title:
@@ -119,7 +119,7 @@ blocks:
           hu: 'Mely fogalmak kapnak magyarázatot a szövegben'
         text:
           en: '<p>A term can be left out of the text, for example the everyday word “record”. Another option makes the spelling count: “TCA” is then found, “tca” is not. Word forms such as plurals are entered as synonyms.</p>'
-          de: '<p>Ein Begriff lässt sich vom Fließtext ausnehmen, etwa ein alltägliches Wort wie „Extension“. Eine weitere Option beachtet die Schreibweise: „TCA“ wird dann gefunden, „tca“ nicht. Wortformen wie der Plural werden als Synonyme eingetragen.</p>'
+          de: '<p>Ein Begriff lässt sich vom Fließtext ausnehmen, etwa ein alltägliches Wort wie „Datensatz“. Eine weitere Option beachtet die Schreibweise: „TCA“ wird dann gefunden, „tca“ nicht. Wortformen wie der Plural werden als Synonyme eingetragen.</p>'
           zh: '<p>可以把某个术语排除在正文之外，例如“记录”这样的常用词。另一个选项区分大小写：能找到“TCA”，但找不到“tca”。复数等词形变化作为同义词录入。</p>'
           hu: '<p>Egy fogalom kihagyható a folyó szövegből, például egy olyan hétköznapi szó, mint a „rekord”. Egy másik beállítás a kis- és nagybetűt is figyeli: a „TCA” szót megtalálja, a „tca” alakot nem. A ragozott alakokat szinonimaként kell felvenni.</p>'
       - title:
@@ -159,7 +159,7 @@ blocks:
     space: joined
     header:
       en: 'Add the site set in config.yaml'
-      de: 'Site-Set in config.yaml eintragen'
+      de: 'Site Set in config.yaml eintragen'
       zh: '在 config.yaml 中添加站点集'
       hu: 'A site set felvétele a config.yaml fájlba'
     language: 'YAML'
@@ -210,7 +210,7 @@ blocks:
           hu: 'Szóhatárok a kínaiban'
         text:
           en: '<p>The extension looks for spaces or punctuation around a term. Chinese has no spaces between words, so the site set allows neighbouring characters there. The list is sorted by Pinyin.</p>'
-          de: '<p>Die Extension erwartet Leerzeichen oder Satzzeichen rund um einen Begriff. Chinesisch kennt keine Leerzeichen zwischen Wörtern. Das Site-Set lässt dort deshalb benachbarte Zeichen zu. Sortiert wird die Liste nach Pinyin.</p>'
+          de: '<p>Die Extension erwartet Leerzeichen oder Satzzeichen rund um einen Begriff. Chinesisch kennt keine Leerzeichen zwischen Wörtern. Das Site Set lässt dort deshalb benachbarte Zeichen zu. Sortiert wird die Liste nach Pinyin.</p>'
           zh: '<p>扩展要求术语两侧有空格或标点。中文词语之间没有空格，因此站点集在中文页面允许相邻字符。列表按拼音排序。</p>'
           hu: '<p>A bővítmény szóközt vagy írásjelet vár a fogalom körül. A kínaiban a szavak között nincs szóköz, ezért a webhelykészlet ott a szomszédos írásjegyeket is megengedi. A lista pinjin szerint rendezett.</p>'
       - title:

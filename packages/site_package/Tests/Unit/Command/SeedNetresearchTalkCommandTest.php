@@ -6,7 +6,6 @@ namespace Webconsulting\SitePackage\Tests\Unit\Command;
 
 use Doctrine\DBAL\DriverManager;
 use PHPUnit\Framework\TestCase;
-use Symfony\Component\Console\Tester\CommandTester;
 use TYPO3\CMS\Core\Cache\CacheManager;
 use TYPO3\CMS\Core\Database\Connection;
 use TYPO3\CMS\Core\Database\ConnectionPool;
@@ -91,7 +90,6 @@ final class SeedNetresearchTalkCommandTest extends TestCase
         self::assertTrue($definition->hasOption('dry-run'));
         self::assertTrue($definition->hasOption('allow-production'));
         self::assertSame('sitepackage:seed-netresearch-talk', $this->command()->getName());
-        self::assertInstanceOf(CommandTester::class, new CommandTester($this->command()));
     }
 
     public function testContentApplyReportsTheUidOfEveryKey(): void

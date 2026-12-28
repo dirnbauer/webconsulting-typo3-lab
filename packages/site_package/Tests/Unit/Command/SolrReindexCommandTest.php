@@ -9,6 +9,7 @@ use ApacheSolrForTypo3\Solr\Domain\Site\Site;
 use PHPUnit\Framework\TestCase;
 use Symfony\Component\Console\Command\Command;
 use Symfony\Component\Console\Tester\CommandTester;
+use TYPO3\CMS\Core\Cache\CacheManager;
 use TYPO3\CMS\Core\Database\ConnectionPool;
 use TYPO3\CMS\Core\Http\Uri;
 use TYPO3\CMS\Core\Site\Entity\Site as Typo3Site;
@@ -20,7 +21,7 @@ final class SolrReindexCommandTest extends TestCase
 {
     private function tester(): CommandTester
     {
-        return new CommandTester(new SolrReindexCommand(new Indexer($this->createStub(ConnectionPool::class))));
+        return new CommandTester(new SolrReindexCommand(new Indexer($this->createStub(ConnectionPool::class), $this->createStub(CacheManager::class))));
     }
 
     public function testPendingCannotClearOrNarrowTheQueue(): void
@@ -50,7 +51,7 @@ final class SolrReindexCommandTest extends TestCase
             return true;
         });
         GeneralUtility::addInstance(IndexService::class, $service);
-        $command = new SolrReindexCommand(new Indexer($this->createStub(ConnectionPool::class)));
+        $command = new SolrReindexCommand(new Indexer($this->createStub(ConnectionPool::class), $this->createStub(CacheManager::class)));
         $server = $_SERVER;
         try {
             unset($_SERVER['SERVER_NAME'], $_SERVER['HTTPS']);

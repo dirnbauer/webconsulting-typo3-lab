@@ -1,6 +1,6 @@
-# Inkling Small (/dev-tools/local-models/inkling-small). WP17, round 2 (design); facts read on 2026-12-05.
+# Inkling Small (/developers/local-models/inkling-small). WP17, round 2 (design); facts read on 2026-12-05.
 key: inkling
-slug: "/dev-tools/local-models/inkling-small"
+slug: "/developers/local-models/inkling-small"
 parent: localmodels
 layout: reading
 title: Inkling Small
@@ -243,7 +243,7 @@ blocks:
     file: inkling-small-routes.svg
     alt:
       en: 'Two hardware routes for Inkling Small: 256 GB Mac Studio (140.3 GB MXFP4) and two 128 GB DGX Sparks (170.8 GB NVFP4 split).'
-      de: 'Zwei Hardware-Wege für Inkling Small: Mac Studio mit 256 GB (140,3 GB MXFP4) und zwei DGX Spark mit je 128 GB (170,8 GB NVFP4).'
+      de: 'Zwei Hardware-Wege für Inkling Small: Mac Studio (256 GB, 140,3 GB MXFP4) und zwei DGX Spark (je 128 GB, 170,8 GB NVFP4).'
       zh: 'Inkling Small 的两种硬件方案：256 GB Mac Studio（140.3 GB MXFP4）与两台 128 GB DGX Spark（拆分 170.8 GB NVFP4）。'
       hu: 'Az Inkling Small két hardverútja: 256 GB-os Mac Studio (140,3 GB MXFP4) és két 128 GB-os DGX Spark (170,8 GB NVFP4 megosztva).'
     caption:
@@ -671,7 +671,7 @@ blocks:
   anchor: spark-step
   text:
     en: <p>The steps of this route:</p><ol><li><a href="t3://page?uid=current#spark-step-1">Connect the cable and check the link</a></li><li><a href="t3://page?uid=current#spark-step-2">Give the cable its own network</a></li><li><a href="t3://page?uid=current#spark-step-3">Set up SSH and SSHFS</a></li><li><a href="t3://page?uid=current#spark-step-4">Download the weights on the first Spark</a></li><li><a href="t3://page?uid=current#spark-step-5">Get the recipe and match its settings</a></li><li><a href="t3://page?uid=current#spark-step-6">Start both Sparks from the first one</a></li><li><a href="t3://page?uid=current#spark-step-7">Check that it answers</a></li><li><a href="t3://page?uid=current#spark-step-8">Connect your tools</a></li><li><a href="t3://page?uid=current#spark-step-9">Stop it</a></li></ol>
-    de: <p>Die Schritte dieses Wegs:</p><ol><li><a href="t3://page?uid=current#spark-step-1">Kabel stecken und Verbindung prüfen</a></li><li><a href="t3://page?uid=current#spark-step-2">Dem Kabel ein eigenes Netz geben</a></li><li><a href="t3://page?uid=current#spark-step-3">SSH und SSHFS einrichten</a></li><li><a href="t3://page?uid=current#spark-step-4">Die Gewichte auf den ersten Spark laden</a></li><li><a href="t3://page?uid=current#spark-step-5">Das Rezept holen und seine Einstellungen anpassen</a></li><li><a href="t3://page?uid=current#spark-step-6">Beide Spark vom ersten aus starten</a></li><li><a href="t3://page?uid=current#spark-step-7">Prüfen, dass es antwortet</a></li><li><a href="t3://page?uid=current#spark-step-8">Ihre Tools anbinden</a></li><li><a href="t3://page?uid=current#spark-step-9">Beenden</a></li></ol>
+    de: '<p>Die Schritte dieses Wegs:</p><ol><li><a href="t3://page?uid=current#spark-step-1">Kabel stecken und Verbindung prüfen</a></li><li><a href="t3://page?uid=current#spark-step-2">Dem Kabel ein eigenes Netz geben</a></li><li><a href="t3://page?uid=current#spark-step-3">SSH und SSHFS einrichten</a></li><li><a href="t3://page?uid=current#spark-step-4">Die Gewichte auf den ersten Spark laden</a></li><li><a href="t3://page?uid=current#spark-step-5">Das Rezept holen und seine Einstellungen anpassen</a></li><li><a href="t3://page?uid=current#spark-step-6">Beide Spark vom ersten aus starten</a></li><li><a href="t3://page?uid=current#spark-step-7">Prüfen, ob es antwortet</a></li><li><a href="t3://page?uid=current#spark-step-8">Ihre Tools anbinden</a></li><li><a href="t3://page?uid=current#spark-step-9">Beenden</a></li></ol>'
     zh: <p>此方式的步骤：</p><ol><li><a href="t3://page?uid=current#spark-step-1">连接线缆并检查链路</a></li><li><a href="t3://page?uid=current#spark-step-2">为线缆配置独立网络</a></li><li><a href="t3://page?uid=current#spark-step-3">配置 SSH 和 SSHFS</a></li><li><a href="t3://page?uid=current#spark-step-4">在第一台 Spark 上下载权重</a></li><li><a href="t3://page?uid=current#spark-step-5">获取方案并调整设置</a></li><li><a href="t3://page?uid=current#spark-step-6">从第一台启动两台 Spark</a></li><li><a href="t3://page?uid=current#spark-step-7">检查是否应答</a></li><li><a href="t3://page?uid=current#spark-step-8">连接您的工具</a></li><li><a href="t3://page?uid=current#spark-step-9">停止</a></li></ol>
     hu: <p>Az út lépései:</p><ol><li><a href="t3://page?uid=current#spark-step-1">A kábel csatlakoztatása és a kapcsolat ellenőrzése</a></li><li><a href="t3://page?uid=current#spark-step-2">Saját hálózat a kábelnek</a></li><li><a href="t3://page?uid=current#spark-step-3">Az SSH és az SSHFS beállítása</a></li><li><a href="t3://page?uid=current#spark-step-4">A súlyok letöltése az első Sparkra</a></li><li><a href="t3://page?uid=current#spark-step-5">A recept letöltése és beállításainak igazítása</a></li><li><a href="t3://page?uid=current#spark-step-6">Mindkét Spark indítása az elsőről</a></li><li><a href="t3://page?uid=current#spark-step-7">A válasz ellenőrzése</a></li><li><a href="t3://page?uid=current#spark-step-8">Eszközök kapcsolása</a></li><li><a href="t3://page?uid=current#spark-step-9">Leállítás</a></li></ol>
   items:
@@ -768,7 +768,7 @@ blocks:
       de: |-
         <p>Der erste Spark steuert den zweiten per SSH mit einem gemeinsamen Schlüssel. Das sind die Befehle des Rezepts; ersetzen Sie mia@10.0.0.2 durch Ihren Benutzer und die Adresse des zweiten Spark:</p><pre><code>ssh-keygen -t ed25519 -f ~/.ssh/id_ed25519_shared -N ""
         ssh-copy-id -i ~/.ssh/id_ed25519_shared.pub mia@10.0.0.2
-        ssh mia@10.0.0.2 "cat ~/.ssh/id_ed25519_shared.pub &gt;&gt; ~/.ssh/authorized_keys"</code></pre><p>Installieren Sie sshfs auf beiden Spark (<code>apt install sshfs</code>, als root) und erlauben Sie auf dem zweiten anderen Benutzern FUSE-Mounts; das Startskript erledigt das auch selbst:</p><pre><code>sudo sh -c 'grep -q user_allow_other /etc/fuse.conf || echo user_allow_other &gt;&gt; /etc/fuse.conf'</code></pre>
+        ssh mia@10.0.0.2 "cat ~/.ssh/id_ed25519_shared.pub &gt;&gt; ~/.ssh/authorized_keys"</code></pre><p>Installieren Sie sshfs auf beiden Spark (<code>apt install sshfs</code>, als root) und erlauben Sie auf dem zweiten Spark anderen Benutzern FUSE-Mounts; das Startskript erledigt das auch selbst:</p><pre><code>sudo sh -c 'grep -q user_allow_other /etc/fuse.conf || echo user_allow_other &gt;&gt; /etc/fuse.conf'</code></pre>
       zh: |-
         <p>第一台 Spark 通过共享密钥用 SSH 控制第二台。以下是方案中的命令；请把 mia@10.0.0.2 换成您的用户名和第二台 Spark 的地址：</p><pre><code>ssh-keygen -t ed25519 -f ~/.ssh/id_ed25519_shared -N ""
         ssh-copy-id -i ~/.ssh/id_ed25519_shared.pub mia@10.0.0.2
@@ -829,7 +829,7 @@ blocks:
       hu: "<pre><code>./start_sglang.sh</code></pre><p>A szkript ellenőrzi az SSH-t és a Dockert mindkét Sparkon, majd letölti a ghcr.io/drowzeys/inkling-sglang-gb10:kvquant képet (kb. 43 GB, ~473 MB keys módosítása). Átmásolja a második Sparkra, csatolja a gyorsítótárat, és elindítja a második, majd az első gépet. Legfeljebb 20 percet vár az API-ra (Mia: 5–15 perc, keys: ~8 perc betöltés). Siker esetén kiírja: „SGLang + DSpark is up and running!” és „Parallel: TP=2 nnodes=2”. A „1/2 clients joined” üzenet azt jelzi, hogy a második Spark nem indult el.</p>"
   - title:
       en: Check that it answers
-      de: Prüfen, dass es antwortet
+      de: Prüfen, ob es antwortet
       zh: 检查是否应答
       hu: A válasz ellenőrzése
     text:
@@ -1061,7 +1061,7 @@ blocks:
       zh: 2026 年 8 月 2 日
       hu: 2026. augusztus 2.
   - - en: nobody found
-      de: niemand gefunden
+      de: keine Quelle gefunden
       zh: 未找到
       hu: nem találtunk
     - Mac Studio
@@ -1115,7 +1115,7 @@ blocks:
   variant: warning
   html:
     en: "<p><strong>What does not work today.</strong></p><ul><li><strong>llama.cpp and Ollama:</strong> no release runs Inkling Small yet. Support in llama.cpp sits in draft pull request 25731 (open on 5 December 2026, updated 14 November). Ollama has no Inkling Small model, and Hugging Face GGUFs need that pull request.</li><li><strong>Other runtimes:</strong> vLLM and SGLang need NVIDIA or AMD data-centre or DGX hardware; MLX needs Apple silicon. Unsloth’s desktop app offers Inkling on macOS, Windows and Linux, with the same memory limits.</li><li><strong>Machines below 132 GB:</strong> a single machine under ~132 GB cannot run a 4-bit build. At 2 bits Unsloth lists 89 GB, with clear quality loss.</li><li><strong>The model itself:</strong> the model card notes hallucinations, imprecise instruction following, weaker long chats, a knowledge cutoff and possible bias. Always keep human review where results matter.</li></ul>"
-    de: "<p><strong>Was heute nicht funktioniert.</strong></p><ul><li><strong>llama.cpp und Ollama:</strong> Kein Release betreibt Inkling Small. Die Unterstützung steckt im offenen Draft-PR 25731 (Stand 5. Dezember 2026, zuletzt aktualisiert am 14. November). Ollama führt kein Inkling-Small-Modell; GGUFs von Hugging Face brauchen diesen PR.</li><li><strong>Andere Runtimes:</strong> vLLM und SGLang erfordern NVIDIA-/AMD-Rechenzentrumshardware oder DGX; MLX erfordert Apple Silicon. Die Unsloth-App läuft auf macOS, Windows und Linux, braucht aber denselben Speicher.</li><li><strong>Rechner unter 132 GB:</strong> Unter rund 132 GB läuft kein 4-Bit-Build. Für 2 Bit nennt Unsloth 89 GB bei deutlichem Qualitätsverlust.</li><li><strong>Das Modell selbst:</strong> Die Model Card nennt Halluzinationen, ungenaues Befolgen von Anweisungen, schwächere Langgespräche, einen Knowledge-Cutoff und mögliche Verzerrungen. Wo Ergebnisse zählen, bleibt menschliche Prüfung nötig.</li></ul>"
+    de: "<p><strong>Was heute nicht funktioniert.</strong></p><ul><li><strong>llama.cpp und Ollama:</strong> Kein Release betreibt Inkling Small. Die Unterstützung steckt im offenen Draft-PR 25731 (Stand 5. Dezember 2026, zuletzt aktualisiert am 14. November). Ollama führt kein Inkling-Small-Modell; GGUFs von Hugging Face brauchen diesen PR.</li><li><strong>Andere Runtimes:</strong> vLLM und SGLang erfordern NVIDIA-/AMD-Rechenzentrumshardware oder DGX; MLX erfordert Apple Silicon. Die Unsloth-App läuft auf macOS, Windows und Linux, braucht aber denselben Speicher.</li><li><strong>Rechner unter 132 GB:</strong> Unter rund 132 GB läuft kein 4-Bit-Build. Für 2 Bit nennt Unsloth 89 GB bei deutlichem Qualitätsverlust.</li><li><strong>Das Modell selbst:</strong> Die Model Card nennt Halluzinationen, ungenaues Befolgen von Anweisungen, schwächere Ergebnisse bei langen Chats, einen Knowledge-Cutoff und mögliche Verzerrungen. Wo Ergebnisse zählen, bleibt menschliche Prüfung nötig.</li></ul>"
     zh: "<p><strong>目前不可行的部分。</strong></p><ul><li><strong>llama.cpp 与 Ollama：</strong>尚无正式版支持 Inkling Small。llama.cpp 支持仍在未合并草稿 PR 25731 中（截至 2026 年 12 月 5 日，11 月 14 日更新）；Ollama 没有该模型，Hugging Face GGUF 需自行编译此 PR。</li><li><strong>其他运行环境：</strong>vLLM 与 SGLang 需 NVIDIA/AMD 数据中心卡或 DGX；MLX 需 Apple 芯片。Unsloth 桌面应用支持三大系统，但内存要求相同。</li><li><strong>低于 132 GB 的单机：</strong>无法运行 4 位版本；Unsloth 给出 2 位需 89 GB，但质量明显下降。</li><li><strong>模型本身：</strong>模型卡提示存在幻觉、指令遵循偏差、长对话退化、知识截止与潜在偏见，关键结果务必人工审核。</li></ul>"
     hu: "<p><strong>Ami ma nem működik.</strong></p><ul><li><strong>llama.cpp és Ollama:</strong> egyetlen kiadás sem futtatja az Inkling Smallt. A llama.cpp-támogatás a 25731-es nyitott vázlat-PR-ben van (2026. december 5., frissítve nov. 14.). Az Ollamában nincs ilyen modell, a GGUF-fájlokhoz ez a PR kell.</li><li><strong>Más futtatókörnyezetek:</strong> a vLLM és SGLang adatközponti NVIDIA/AMD hardvert vagy DGX-et kér; az MLX Apple silicont. Az Unsloth alkalmazás mindhárom rendszeren fut, azonos memóriaigénnyel.</li><li><strong>132 GB alatti egyedi gépek:</strong> 4 bites build nem fut el; 2 biten az Unsloth 89 GB-ot ad meg, érezhető minőségvesztéssel.</li><li><strong>Maga a modell:</strong> a modellkártya hallucinációt, pontatlan utasításkövetést, gyengülő hosszú párbeszédeket, tudáshatárt és torzításokat jelez. Fontos eredményeknél emberi ellenőrzés szükséges.</li></ul>"
 - id: family

@@ -1,6 +1,6 @@
-# syntax=docker/dockerfile:1.10
+# syntax=docker/dockerfile:1.29
 
-FROM alpine:3.23 AS ext-solr
+FROM alpine:3.25 AS ext-solr
 
 # EXT:solr 14.0.4, the tag composer.lock resolves to. Keep both values in
 # step with the lock: the configsets this image serves have to match the
@@ -17,7 +17,7 @@ RUN apk add --no-cache ca-certificates curl tar \
     && mkdir -p /source \
     && tar -xzf /tmp/ext-solr.tar.gz -C /source --strip-components=1
 
-FROM solr:10.0.0@sha256:4316295f16175f676ac6798769f7a21729131ab555f1ba8663839dd7abd92e13
+FROM solr:10.1.0@sha256:b9d33f9975b64f1d59d553e4c4b9841d08c1a9cf48ddae17b585da559aef96ba
 
 ENV TERM=linux
 
@@ -36,6 +36,13 @@ RUN chmod 0755 /usr/local/bin/healthcheck.sh /docker-entrypoint-initdb.d/disable
 COPY docker/security/solr-library-patches.tsv /tmp/solr-library-patches.tsv
 COPY docker/security/patch-solr-libraries.sh /usr/local/sbin/patch-solr-libraries
 RUN sh /usr/local/sbin/patch-solr-libraries
+
+# Solr 10.1 moved both vector plugins. Keep EXT:solr's handlers enabled.
+RUN config=/var/solr/data/configsets/ext_solr_14_0_0/conf/solrconfig.xml \
+    && grep -qF 'languagemodels.textvectorisation.search.TextToVectorQParserPlugin' "$config" \
+    && grep -qF 'languagemodels.textvectorisation.update.processor.TextToVectorUpdateProcessorFactory' "$config" \
+    && sed -i -e 's/languagemodels\.textvectorisation\.search\./languagemodels.search./' \
+              -e 's/languagemodels\.textvectorisation\.update\.processor\./languagemodels.update.processor.factory./' "$config"
 
 USER solr
 

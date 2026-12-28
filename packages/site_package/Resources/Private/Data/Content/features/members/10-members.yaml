@@ -1,6 +1,6 @@
 key: members
 parent: root
-slug: /desiderio/extensions/members
+slug: /extensions/members
 uid: 10915
 title: &name
   en: 'Member area: register, edit, find each other'
@@ -56,7 +56,7 @@ blocks:
           de: '<p>Anmelden, ein neues Passwort anfordern und zur gewünschten Seite zurückkehren.</p>'
           zh: '<p>登录、申请新密码，并返回原先要访问的页面。</p>'
           hu: '<p>Bejelentkezés, új jelszó kérése és visszatérés a keresett oldalra.</p>'
-        link: 't3://page?uid=@/desiderio/extensions/login/form'
+        link: 't3://page?uid=@/extensions/login/form'
       - icon: user
         title: {en: 'Profile', de: 'Profil', zh: '个人资料', hu: 'Profil'}
         text:
@@ -83,7 +83,7 @@ blocks:
       hu: 'Miben más ez a demó'
     html:
       en: '<p>Nobody receives an email from here. The confirmation email appears on the page, and only for the visitor who sent the form. The demo replaces the address you enter with your username and the ending @example.org, unless it is an example address already. Files cannot be uploaded.</p>'
-      de: '<p>Von hier bekommt niemand eine E-Mail. Die Bestätigungsmail erscheint auf der Seite, und zwar nur für die Person, die das Formular abgeschickt hat. Die eingegebene Adresse ersetzt die Demo durch Ihren Benutzernamen mit der Endung @example.org, außer es ist schon eine Beispieladresse. Dateien lassen sich nicht hochladen.</p>'
+      de: '<p>Von hier bekommt niemand eine E-Mail. Die Bestätigungsmail erscheint auf der Seite, und zwar nur für die Person, die das Formular abgeschickt hat. Die Demo ersetzt die eingegebene Adresse durch Ihren Benutzernamen mit der Endung @example.org, außer es ist schon eine Beispieladresse. Dateien lassen sich nicht hochladen.</p>'
       zh: '<p>本演示不会向任何人发送邮件。确认邮件直接显示在页面上，并且只有提交表单的访客本人可以看到。除非您填写的已是示例地址，否则系统会将其替换为“用户名@example.org”。演示不支持上传文件。</p>'
       hu: '<p>Innen senki sem kap e-mailt. A megerősítő levél az oldalon jelenik meg, és csak annak, aki az űrlapot elküldte. A megadott címet a demó a felhasználónevére cseréli @example.org végződéssel, kivéve, ha az már példacím. Fájlt nem lehet feltölteni.</p>'
   - id: roles
@@ -189,10 +189,10 @@ blocks:
           de: '<p>Version 14 gehört zum Early Access Program von in2code. Mit diesem Zugang führen Sie <code>composer require in2code/femanager:^14.1</code> aus, danach <code>vendor/bin/typo3 extension:setup</code>.</p>'
           zh: '<p>14 版属于 in2code 的 Early Access Program。获得访问权限后，先执行 <code>composer require in2code/femanager:^14.1</code>，再执行 <code>vendor/bin/typo3 extension:setup</code>。</p>'
           hu: '<p>A 14-es verzió az in2code Early Access Programjának része. Hozzáféréssel futtassa a <code>composer require in2code/femanager:^14.1</code>, majd a <code>vendor/bin/typo3 extension:setup</code> parancsot.</p>'
-      - title: {en: 'Add the site set', de: 'Site-Set einbinden', zh: '添加站点集', hu: 'Adja hozzá a site setet'}
+      - title: {en: 'Add the site set', de: 'Site Set einbinden', zh: '添加站点集', hu: 'Adja hozzá a site setet'}
         text:
           en: '<p>Add <code>webconsulting/desiderio-members</code> to the dependencies in the <code>config.yaml</code> of the site. It brings the set of femanager with it.</p>'
-          de: '<p>Tragen Sie <code>webconsulting/desiderio-members</code> in der <code>config.yaml</code> der Site als Abhängigkeit ein. Das Site-Set von femanager wird dabei automatisch mitgeladen.</p>'
+          de: '<p>Tragen Sie <code>webconsulting/desiderio-members</code> in der <code>config.yaml</code> der Site als Abhängigkeit ein. Das Site Set von femanager wird dabei automatisch mitgeladen.</p>'
           zh: '<p>把 <code>webconsulting/desiderio-members</code> 加入站点 <code>config.yaml</code> 的依赖项，femanager 自带的站点集会随之加载。</p>'
           hu: '<p>Vegye fel a <code>webconsulting/desiderio-members</code> nevet a webhely <code>config.yaml</code> fájljában a függőségek közé. Ez a femanager készletét is betölti.</p>'
       - title: {en: 'Create login page, folder and group', de: 'Login-Seite, Ordner und Gruppe anlegen', zh: '创建登录页、文件夹和用户组', hu: 'Bejelentkezési oldal, mappa és csoport létrehozása'}

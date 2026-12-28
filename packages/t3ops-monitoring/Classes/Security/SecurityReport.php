@@ -5,6 +5,10 @@ namespace Webconsulting\T3opsMonitoring\Security;
 
 final class SecurityReport
 {
+    /**
+     * @param array<string, mixed> $report
+     * @return array<string, list<array{label: string, status: string}>>
+     */
     public static function sections(array $report): array
     {
         $backend = $report['backend'] ?? [];
@@ -81,6 +85,10 @@ final class SecurityReport
         ];
     }
 
+    /**
+     * @param list<mixed> $accepted
+     * @return array{label: string, status: string}
+     */
     private static function check(string $label, mixed $actual, array $accepted): array
     {
         return [
@@ -89,11 +97,16 @@ final class SecurityReport
         ];
     }
 
+    /** @return array{label: string, status: string} */
     private static function atLeast(string $label, ?int $actual, int $minimum): array
     {
         return self::check($label, $actual === null ? null : $actual >= $minimum, [true]);
     }
 
+    /**
+     * @param array<string, mixed> $data
+     * @param list<string> $keys
+     */
     private static function allFalse(array $data, array $keys): ?bool
     {
         $complete = true;
@@ -106,6 +119,7 @@ final class SecurityReport
         return $complete ? true : null;
     }
 
+    /** @return array{label: string, status: string} */
     private static function review(string $label): array
     {
         return ['label' => $label, 'status' => 'External evidence'];

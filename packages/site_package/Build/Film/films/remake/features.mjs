@@ -34,7 +34,7 @@ export default Object.fromEntries([hubFilm({
     title: '17 tools you do not have to build',
     audience: 'For TYPO3 agencies and editors.',
     page: 1068,
-    slug: '/features',
+    slug: '/extensions',
     url: `${HOST}/features/`,
     accent: '#9fb4ff',
     palette: ['#4a57ff', '#2c5a52', '#c7863f'],

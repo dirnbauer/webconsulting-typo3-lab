@@ -16,8 +16,8 @@ final class SeedFilmsPlacementsTest extends TestCase
     public function testWithoutPlacementsTheFilmGoesOnItsSlugAfterTheIntro(): void
     {
         self::assertSame(
-            [['slug' => '/features/docx-editor', 'afterHeader' => null, 'afterFilm' => null]],
-            SeedFilmsCommand::placementsOf(['id' => 'docx-editor', 'slug' => '/features/docx-editor']),
+            [['slug' => '/extensions/docx-editor', 'afterHeader' => null, 'afterFilm' => null]],
+            SeedFilmsCommand::placementsOf(['id' => 'docx-editor', 'slug' => '/extensions/docx-editor']),
         );
     }
 
@@ -27,13 +27,13 @@ final class SeedFilmsPlacementsTest extends TestCase
             'id' => 'typo3-v14-strategy',
             'slug' => '/ignored',
             'placements' => [
-                ['slug' => '/typo3-v14-strategy'],
+                ['slug' => '/ai/typo3-v14-strategy'],
                 ['slug' => '/', 'after' => ['header' => 'Five points for every website agents visit']],
             ],
         ];
 
         self::assertSame([
-            ['slug' => '/typo3-v14-strategy', 'afterHeader' => null, 'afterFilm' => null],
+            ['slug' => '/ai/typo3-v14-strategy', 'afterHeader' => null, 'afterFilm' => null],
             ['slug' => '/', 'afterHeader' => 'Five points for every website agents visit', 'afterFilm' => null],
         ], SeedFilmsCommand::placementsOf($film));
     }
@@ -103,7 +103,7 @@ final class SeedFilmsPlacementsTest extends TestCase
     {
         self::assertSame(
             ['variant' => 'default', 'autoplay' => false, 'eyebrow' => 'Film', 'caption' => ''],
-            SeedFilmsCommand::videoOptionsOf(['id' => 'docx-editor', 'slug' => '/features/docx-editor']),
+            SeedFilmsCommand::videoOptionsOf(['id' => 'docx-editor', 'slug' => '/extensions/docx-editor']),
         );
     }
 

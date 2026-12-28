@@ -1,6 +1,6 @@
 import { expect, test } from "@playwright/test";
 
-const extensions = "/de/desiderio/extensions/";
+const extensions = "/de/extensions/";
 const trail = "main .desiderio-breadcrumb";
 const current = '[aria-current="page"]';
 
@@ -20,7 +20,7 @@ for (const [prefix, title] of [
   ["/zh", "Cove 阅读椅"],
 ]) {
   test(`product breadcrumb uses the localized product name for ${prefix || "English"}`, async ({ page }) => {
-    const shop = prefix + "/desiderio/extensions/shop/";
+    const shop = prefix + "/extensions/shop/";
     const breadcrumb = await openTrail(page, shop + "product/cove-reading-chair/");
     await expect(breadcrumb.locator(current)).toHaveText(title);
     await expect(breadcrumb.locator("a").last()).toHaveAttribute("href", shop + "catalogue/");

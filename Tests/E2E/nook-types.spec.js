@@ -4,7 +4,7 @@ import { expect, test } from "@playwright/test";
 // Each flow exercises several real Commerce requests, including PDF delivery.
 test.setTimeout(120_000);
 
-const store = "/de/desiderio/extensions/shop/";
+const store = "/de/extensions/shop/";
 const catalogue = JSON.parse(readFileSync(
   new URL("../../packages/site_package/Resources/Private/Data/Shop/products.json", import.meta.url), "utf8",
 ));
@@ -230,7 +230,7 @@ test("mixed pickup and digital orders also work with JavaScript disabled", async
     await expect(order.locator(".nook-delivery a")).toHaveCount(0);
     await order.locator('[data-service="cash"]').click();
     await expect(order.locator('[data-download-state="active"]')).toBeVisible();
-    await page.goto("/zh/desiderio/extensions/shop/cart/");
+    await page.goto("/zh/extensions/shop/cart/");
     await expect(order).toContainText("单幅宽度");
     await expect(order).toContainText("摆放图");
     await expect(order.locator('[data-download-state="active"]')).toBeVisible();

@@ -15,7 +15,7 @@ const require = createRequire(join(lab, 'package.json'));
 const { chromium } = require('@playwright/test');
 
 const base = process.env.PLAYWRIGHT_BASE_URL ?? 'https://webconsulting-typo3-lab.ddev.site';
-const [out = 'var/rte-parity', pageUidArg = '1253', contentUidArg = '216114', pathArg = '/content-types/rte-combinations'] = process.argv.slice(2);
+const [out = 'var/rte-parity', pageUidArg = '1253', contentUidArg = '216114', pathArg = '/desiderio/content-elements/rte-combinations'] = process.argv.slice(2);
 const pageUid = Number(pageUidArg);
 const contentUid = Number(contentUidArg);
 const shots = process.env.RTE_PARITY_SHOTS !== '0';

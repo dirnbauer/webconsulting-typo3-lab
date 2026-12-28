@@ -11,13 +11,13 @@ plugin.tx_femanager {
   settings.misc.uploadFolder =
 }
 
-[traverse(page, "slug") == "/desiderio/extensions/members/profile"]
+[traverse(page, "slug") == "/extensions/members/profile"]
 plugin.tx_femanager.view.partialRootPaths.310 = EXT:site_package/Resources/Private/Extensions/Femanager/Profile/
 plugin.tx_femanager.view.layoutRootPaths.300 = EXT:site_package/Resources/Private/Extensions/Femanager/Layouts/
 [global]
 
 # TYPO3 drops links to pages a visitor may not open. The cards of these two
 # topics keep them: the click leads to the login and from there to the page.
-[traverse(page, "slug") matches "#^/desiderio/extensions/(members|downloads)(/|$)#"]
+[traverse(page, "slug") matches "#^/extensions/(members|downloads)(/|$)#"]
 config.typolinkLinkAccessRestrictedPages = NONE
 [global]

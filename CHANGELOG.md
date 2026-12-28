@@ -4,11 +4,62 @@ All notable changes to Webconsulting TYPO3 Lab are documented in this file.
 
 ## Unreleased
 
+### Scheduler Advisor warns before it creates tasks — 2026-12-28
+
+- Before creating tasks, the Scheduler Advisor now says that they will change
+  the installation and names the selected ones that delete or anonymise data.
+  Those tasks also carry a badge in the list.
+- Suggested tasks for old Powermail submissions and answers now keep the data
+  for 90 days instead of 30.
+
+### MFA optional for backend logins — 2026-12-28
+
+- Production no longer requires administrators to set up MFA when they sign in
+  with a password (`BE.requireMfa` is `0` instead of `3`). Accounts that already
+  use an authenticator are still asked for it.
+
+### Scheduler tasks run in production — 2026-12-28
+
+- The server now runs the due TYPO3 Scheduler tasks every minute in the active
+  release. It pauses during a deploy or a search index rebuild.
+- The daily re-index of the Astryx demo site is off, because it emptied that
+  site's search for up to two hours. Changed pages are still indexed every two
+  hours.
+
+### A light for dark mode — 2026-12-25
+
+- In dark mode a thin lit thread runs below the menu, in the colours of the
+  chosen theme. Page, cards and panels take on the theme's hue. Light mode is
+  unchanged.
+
+### New menu, homepage and shop name — 2026-12-25
+
+- The menu shows all 30 extensions at once, in groups with headings and short
+  hints. Pages moved to shorter addresses such as `/extensions/news`, and the
+  old ones redirect permanently in all four languages.
+- The homepage has less text. One list counts and shows 48 features with
+  screenshots. The same list is on the Extensions page.
+- A new page lists the Scheduler jobs we recommend, with the reason, schedule
+  and settings for each: `/developers/scheduler-and-settings`.
+- The menu entry of the demo shop is T3 Commerce, the name of Sven Wappler’s
+  extension. The shop itself is still called Nook.
+
+### Powermail Studio film — 2026-12-23
+
+- The Powermail Studio page has a 44-second film with narration, captions
+  and transcripts in four languages. It follows a contact form from the
+  template to the preview.
+
 ### Extension updates — 2026-12-23
 
 - Update 16 extensions to bring the revised German and English labels into
   the lab. Records List Examples and Records List Types move together to
   2.1.4. Webcon Newsletter remains a pre-release at 0.1.0-alpha7.
+
+### Navigation — 2026-12-23
+
+- Autotranslate and Kuma Health moved from Styled extensions to TYPO3 tools.
+  The old addresses redirect in all four languages.
 
 ### Styled extensions — 2026-12-22
 

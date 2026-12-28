@@ -16,6 +16,7 @@ use TYPO3\CMS\Core\DataHandling\DataHandler;
 use TYPO3\CMS\Core\Database\ConnectionPool;
 use TYPO3\CMS\Core\Site\SiteFinder;
 use TYPO3\CMS\Core\Utility\GeneralUtility;
+use Webconsulting\SitePackage\Navigation\RootScopedPageFinder;
 use Webconsulting\SitePackage\NetresearchTalk\TalkOrdering;
 
 /**
@@ -322,34 +323,11 @@ final class SeedRedaktionCommand extends Command
 
     private function pageWithinRootOrNull(string $slug, int $root): ?int
     {
-        try {
-            return $this->pageWithinRoot($slug, $root);
-        } catch (\RuntimeException) {
-            return null;
-        }
+        return RootScopedPageFinder::findOptional($this->pool, $slug, $root, includeHidden: false);
     }
 
     private function pageWithinRoot(string $slug, int $root): int
     {
-        $connection = $this->pool->getConnectionForTable('pages');
-        // Live records only: a workspace version carries the same slug.
-        $candidates = $connection->select(['uid'], 'pages', ['slug' => $slug, 'deleted' => 0, 'sys_language_uid' => 0, 't3ver_wsid' => 0])->fetchFirstColumn();
-        $matches = [];
-        foreach ($candidates as $candidate) {
-            $uid = (int)$candidate;
-            $visited = [];
-            while ($uid > 0 && !isset($visited[$uid])) {
-                if ($uid === $root) {
-                    $matches[] = (int)$candidate;
-                    break;
-                }
-                $visited[$uid] = true;
-                $uid = (int)$connection->select(['pid'], 'pages', ['uid' => $uid, 'deleted' => 0])->fetchOne();
-            }
-        }
-        if (count($matches) !== 1) {
-            throw new \RuntimeException('Expected one Software page within the lab.');
-        }
-        return $matches[0];
+        return RootScopedPageFinder::findOne($this->pool, $slug, $root, includeHidden: false);
     }
 }

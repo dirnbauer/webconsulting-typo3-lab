@@ -8,7 +8,7 @@ use Symfony\Component\Yaml\Yaml;
 use TYPO3\CMS\Core\Localization\DateFormatter;
 
 /**
- * The sample records of /desiderio/extensions/jobs as rows for DataHandler, read from
+ * The sample records of /extensions/jobs as rows for DataHandler, read from
  * Resources/Private/Data/Content/jobs. Every record has a key; a relation names
  * the keys of its targets, because uids differ between installations.
  *

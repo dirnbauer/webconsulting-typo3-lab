@@ -12,7 +12,8 @@
 # Keep entries narrow: a path, not a folder, wherever one file is meant.
 
 archive	packages/site_package/Resources/Private/Data/public-(sites|profiles)\.json\.gz	*	reproducible JSON snapshots of public Austrian institutions and their websites, read by the directory importer
-ipv4	packages/site_package/Resources/Public/Diagrams/typo3-(upgrade|review|kaniko|scorm|registry|rendering|integration)-(de|en|hu|zh)\.html	1\.23\.82\.72	adjacent coordinates in Archify's inline GitHub SVG mask
+ipv4	packages/site_package/Resources/Public/Diagrams/(typo3-(upgrade|review|kaniko|scorm|registry|rendering|integration)|typewright-create-content)-(de|en|hu|zh)\.html	1\.23\.82\.72	adjacent coordinates in Archify's inline GitHub SVG mask
+ipv4	packages/site_package/Resources/Public/Images/guetezeichen-logo\.svg	1\.(27\.9\.16|34\.34\.12|27\.86\.68|28\.43\.1|4\.1\.75|31\.67\.17|32\.4\.38)	decimal path coordinates in the Austrian Guetezeichen vector logo SVG
 
 *	Build/Scripts/check-publishable\.sh|Build/publishable-allowlist\.tsv|Tests/Unit/Deployment/CheckPublishableTest\.php	*	the guard's own patterns, this list and the made-up samples of its test
 reports-path	\.gitignore	*	the entry that keeps internal reports out of the repository

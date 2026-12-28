@@ -1,0 +1,32 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers"
+      xmlns:lab="http://typo3.org/ns/Webconsulting/SitePackage/Components/ComponentCollection"
+      xmlns:d="http://typo3.org/ns/Webconsulting/Desiderio/Components/ComponentCollection"
+      data-namespace-typo3-fluid="true">
+<f:asset.css identifier="agent-nexus-modern" href="EXT:site_package/Resources/Public/Css/agent-nexus-modern.css"/>
+<f:variable name="variant">{f:if(condition: data.nexus_animation, then: data.nexus_animation, else: 'plain')}</f:variable>
+<d:layout.section frame="{data.frame_class}" spaceBefore="{data.space_before_class}" spaceAfter="{data.space_after_class}"
+                  class="nexus-stage nexus-stage--{variant}" attributes="{aria-labelledby: 'nexus-stage-{data.uid}'}">
+    <d:layout.container>
+        <div class="nexus-stage__panel" data-nexus-accent="{variant}">
+            <div class="nexus-stage__copy">
+                <f:if condition="{data.subheader}"><p class="nexus-stage__kicker">{data.subheader}</p></f:if>
+                <h2 class="nexus-stage__title" id="nexus-stage-{data.uid}">{data -> f:render.text(field: 'header')}</h2>
+                <div class="nexus-stage__text">{data -> f:render.text(field: 'bodytext')}</div>
+                <f:if condition="{data.primary_button_text} || {data.secondary_button_text}">
+                    <p class="nexus-stage__actions">
+                        <f:if condition="{data.primary_button_text}">
+                            <f:link.typolink parameter="{data.primary_button_link}" class="nexus-stage__button">{data.primary_button_text}</f:link.typolink>
+                        </f:if>
+                        <f:if condition="{data.secondary_button_text}">
+                            <f:link.typolink parameter="{data.secondary_button_link}" class="nexus-stage__button nexus-stage__button--quiet">{data.secondary_button_text}</f:link.typolink>
+                        </f:if>
+                    </p>
+                </f:if>
+            </div>
+            <f:if condition="{data.nexus_animation}">
+                <div class="nexus-stage__media"><lab:molecule.protocolMotion name="{data.nexus_animation}"/></div>
+            </f:if>
+        </div>
+    </d:layout.container>
+</d:layout.section>
+</html>

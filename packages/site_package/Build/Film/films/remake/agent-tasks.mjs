@@ -8,8 +8,9 @@ export default Object.fromEntries([
             [0, 'What should I write?', 'Describe the change beside the item', 'Write what you expected to see. The marker supplies the location, so you can keep the note short.', [0.23, 0.48, 0.63, 0.32]],
             [1, 'How does the agent get my note?', 'Connect the agent in the module', 'Copy the connection settings into your coding agent. Use the module to check its status and review notes.', [0, 0.24, 0.74, 0.58]],
         ], 'See the setup in the lab.'),
-    tour('agent-nexus', 'Let an agent prepare the order', 'Agent Nexus for TYPO3 teams testing checkout.',
-        'A shopping agent can prepare a priced cart. The customer still decides whether to place the order.', 2, [
+    tour('agent-nexus', 'Six agent protocols on TYPO3', 'Agent Nexus for TYPO3 teams testing agents.',
+        'Run six agent protocols on your TYPO3 site. A shopping agent prepares a cart, and a person decides.', { image: 'vendor/webconsulting/desiderio/Resources/Public/Styleguide/Frontend/frontend-feature-agent-nexus-stage-24bfd54e.webp', evidence: 'visual' }, [
+            [{ image: 'vendor/webconsulting/desiderio/Resources/Public/Styleguide/Frontend/frontend-feature-agent-nexus-hub-ed95db24.webp', evidence: 'visual', focus: 'top', crop: [0.04, 0.14, 0.92, 0.78] }, 'Which protocols can I try?', 'Six protocols with live demos', 'Open the hub to inspect six agent protocols, each with its endpoints and a working demo.'],
             [2, 'What did the agent choose?', 'Review the cart and prices', 'Check the products, quantities and total. Nothing is ordered while the cart is waiting for approval.', 0.45, 0.54],
             [1, 'Can I stop a proposed action?', 'The run waits for a decision', 'See the steps as they happen. When a step needs approval, a person can accept or decline.', 0.49, 0.65],
             [3, 'How do I check what happened?', 'Trace requests in the traffic log', 'Open the traffic log to follow the requests and events. Personal details are masked in the log.', [0, 0.3, 1, 0.6]],

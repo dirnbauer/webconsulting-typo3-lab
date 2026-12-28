@@ -30,7 +30,7 @@ export default Object.fromEntries([hubFilm({
     title: 'Hardware for local models',
     audience: 'Which machine runs which model, and which job each one suits.',
     page: 10681,
-    slug: '/dev-tools/local-models/hardware',
+    slug: '/developers/local-models/hardware',
     url: `https://${URL}`,
     accent: '#a3e635',
     music: 'focus',   // F5 round 7: a developer film; it shares 'focus' with the skill films, ai and agentic-skills ('calm' is for the client and editor films)

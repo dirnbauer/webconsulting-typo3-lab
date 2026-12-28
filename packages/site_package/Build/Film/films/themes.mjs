@@ -19,7 +19,7 @@ export default {
     themes: {
         name: 'Themes',
         page: 1311,
-        slug: '/themes',
+        slug: '/desiderio/themes',
         title: 'Themes: overview film',
         url: `${HOST}/themes/`,
         accent: '#f0abfc',

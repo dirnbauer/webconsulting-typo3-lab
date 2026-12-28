@@ -19,11 +19,11 @@ const tab = async (size = {}) => (await visitor(browser, { width: 700, height: 9
 try {
     if (wanted('pages')) {
         const page = await tab();
-        await open(page, '/desiderio/extensions/downloads/public/');
+        await open(page, '/extensions/downloads/public/');
         const title = page.getByText('Guide to the member area').first();
         await region(page, file('public'), { at: page.getByRole('heading', { name: 'Getting started' }).first(), left: 24, top: 70, width: 700, text: title });
         const wide = await tab({ width: 900 });
-        await open(wide, '/desiderio/extensions/downloads/');
+        await open(wide, '/extensions/downloads/');
         const table = wide.getByText('Member with the link of somebody else').first();
         await region(wide, file('table'), { at: wide.locator('table').first(), left: 12, top: 50, width: 876, text: table, box: wide.locator('tr').filter({ hasText: 'Member of the project team' }).first() });
         await page.goto(wide.url());
@@ -51,7 +51,7 @@ try {
                 await confirmAndLogin(page, await submitRegistration(page), person);
                 joined.push([page, person]);
             }
-            await open(one, '/desiderio/extensions/downloads/members/');
+            await open(one, '/extensions/downloads/members/');
             if (wanted('members')) {
                 const heading = one.getByRole('heading', { name: 'Profile and access' }).first();
                 await region(one, file('members'), { at: heading, left: 24, top: 30, width: 700, text: one.getByText('Checklist for a complete profile').first() });
@@ -70,7 +70,7 @@ try {
             await region(two, file('denied'), { at: title, left: 24, top: 30, width: 700, text: two.getByText('Did somebody send you this link?').first() });
             const nobody = await tab();
             await nobody.goto(copied);
-            if (!/\/desiderio\/extensions\/login\/form\//.test(nobody.url())) throw new Error('A visitor without login did not reach the login page.');
+            if (!/\/extensions\/login\/form\//.test(nobody.url())) throw new Error('A visitor without login did not reach the login page.');
             await sleep(1000);
             if (wanted('members')) await region(nobody, file('login'), { at: nobody.getByText('Username', { exact: true }).first(), left: 24, top: 60, width: 700, text: nobody.getByText('Forgot your password?').first() });
             await nobody.context().close();

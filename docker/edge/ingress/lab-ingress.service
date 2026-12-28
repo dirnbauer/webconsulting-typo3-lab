@@ -1,0 +1,8 @@
+[Unit]
+Description=Mirror active TYPO3 Lab release for the private edge ingress
+After=docker.service
+
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/python3 -B /opt/lab-ingress/mirror.py
+NoNewPrivileges=true

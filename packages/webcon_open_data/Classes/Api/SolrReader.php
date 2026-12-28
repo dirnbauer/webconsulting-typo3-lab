@@ -53,9 +53,9 @@ final readonly class SolrReader
             do {
                 $result = $client->select($query->setStart($start)->setRows(100));
                 foreach ($result->getDocuments() as $document) {
-                    foreach (self::elements($dataset, $hash, $document->getFields(), $now) as $record) {
+                    foreach (self::eligibleElements($dataset, $hash, $document->getFields(), $now) as $row) {
                         if ($total >= $offset && ($limit === null || $total < $offset + $limit)) {
-                            yield $record;
+                            yield self::columns($dataset, $row);
                         }
                         ++$total;
                     }
@@ -87,19 +87,31 @@ final readonly class SolrReader
      */
     public static function elements(array $dataset, string $hash, array $document, int $now): array
     {
+        $records = [];
+        foreach (self::eligibleElements($dataset, $hash, $document, $now) as $row) {
+            $records[] = self::columns($dataset, $row);
+        }
+        return $records;
+    }
+
+    /**
+     * @param Dataset $dataset
+     * @param array<string, mixed> $document
+     * @return \Generator<int, array<string, mixed>>
+     */
+    private static function eligibleElements(array $dataset, string $hash, array $document, int $now): \Generator
+    {
         if ($dataset['type'] !== 'pages' || !isset($dataset['items']) || !self::publicPage($document, $hash)
             || (isset($dataset['pageType']) && $dataset['pageType'] !== (int)$document['openDataPageType_intS'])) {
-            return [];
+            return;
         }
-        $records = [];
         foreach ($document[$dataset['items']] ?? [] as $json) {
             $row = json_decode($json, true, 8, JSON_THROW_ON_ERROR);
             if (!empty($row['endtime']) && (int)$row['endtime'] <= $now) {
                 continue;
             }
-            $records[] = self::columns($dataset, $row);
+            yield $row;
         }
-        return $records;
     }
 
     /** @param array<string, mixed> $document */

@@ -17,15 +17,15 @@ final class FeaturePayloadTest extends TestCase
     public function testAPluginGetsItsFolderAndTheUidsInItsFlexForm(): void
     {
         $section = new DeveloperToolsPayload([
-            ['key' => 'demo', 'parent' => 'root', 'slug' => '/features/demo', 'title' => 'Demo', 'blocks' => [
+            ['key' => 'demo', 'parent' => 'root', 'slug' => '/extensions/demo', 'title' => 'Demo', 'blocks' => [
                 ['id' => 'hero', 'type' => 'hero', 'header' => 'Demo'],
             ]],
-            ['key' => 'demofolder', 'parent' => 'demo', 'slug' => '/features/demo/records', 'title' => 'Records', 'doktype' => 254, 'uid' => 77],
-            ['key' => 'demolist', 'parent' => 'demo', 'slug' => '/features/demo/list', 'title' => 'List', 'plain' => true, 'fe_group' => '-2', 'blocks' => [
+            ['key' => 'demofolder', 'parent' => 'demo', 'slug' => '/extensions/demo/records', 'title' => 'Records', 'doktype' => 254, 'uid' => 77],
+            ['key' => 'demolist', 'parent' => 'demo', 'slug' => '/extensions/demo/list', 'title' => 'List', 'plain' => true, 'fe_group' => '-2', 'blocks' => [
                 ['id' => 'list', 'type' => 'plugin', 'ctype' => 'demo_list', 'pages' => 'demofolder', 'flexform' => ['sDEF' => ['settings.detailPid' => '@page:demo', 'settings.note' => 'A & B', 'settings.on' => true]]],
             ]],
         ]);
-        self::assertSame([], $section->problems(null, '/features/demo'));
+        self::assertSame([], $section->problems(null, '/extensions/demo'));
 
         $records = array_column($section->payload(1068)['records'], null, 'key');
         self::assertSame(1068, $records['NEW_devtools_page_demo']['pid']);
@@ -48,16 +48,16 @@ final class FeaturePayloadTest extends TestCase
     public function testAPluginMustNameAPageOfItsTopic(): void
     {
         $section = new DeveloperToolsPayload([
-            ['key' => 'demo', 'parent' => 'root', 'slug' => '/features/demo', 'title' => 'Demo', 'plain' => true, 'blocks' => [
+            ['key' => 'demo', 'parent' => 'root', 'slug' => '/extensions/demo', 'title' => 'Demo', 'plain' => true, 'blocks' => [
                 ['id' => 'list', 'type' => 'plugin', 'ctype' => 'demo_list', 'pages' => 'elsewhere'],
             ]],
         ]);
-        self::assertSame(['demo:list: the plugin names the unknown page "elsewhere".'], $section->problems(null, '/features/demo'));
+        self::assertSame(['demo:list: the plugin names the unknown page "elsewhere".'], $section->problems(null, '/extensions/demo'));
     }
 
     public function testAGalleryAndASignUpFormBecomeDesiderioElements(): void
     {
-        $page = ['key' => 'demo', 'parent' => 'root', 'slug' => '/features/demo', 'title' => 'Demo', 'blocks' => [
+        $page = ['key' => 'demo', 'parent' => 'root', 'slug' => '/extensions/demo', 'title' => 'Demo', 'blocks' => [
             ['id' => 'hero', 'type' => 'hero', 'header' => 'Demo'],
             ['id' => 'pictures', 'type' => 'gallery', 'header' => 'Themes', 'items' => [
                 ['file' => 'demo/one.webp', 'title' => 'One', 'alt' => 'The first theme'],
@@ -65,7 +65,7 @@ final class FeaturePayloadTest extends TestCase
             ['id' => 'form', 'type' => 'signup', 'header' => 'Subscribe', 'privacy' => 'Use an invented address.', 'items' => [['title' => 'Short']]],
         ]];
         $section = new DeveloperToolsPayload([$page]);
-        self::assertSame([], $section->problems(null, '/features/demo'));
+        self::assertSame([], $section->problems(null, '/extensions/demo'));
 
         $records = array_column($section->payload(1068)['records'], null, 'key');
         self::assertSame('desiderio_gallery', $records['NEW_devtools_demo_pictures']['set']['CType']);
@@ -78,7 +78,7 @@ final class FeaturePayloadTest extends TestCase
         self::assertSame('Short', $records['NEW_devtools_demo_form_1']['set']['text']);
 
         unset($page['blocks'][1]['items'][0]['alt']);
-        self::assertSame(['demo:pictures: gallery image demo/one.webp has no alternative text.'], (new DeveloperToolsPayload([$page]))->problems(null, '/features/demo'));
+        self::assertSame(['demo:pictures: gallery image demo/one.webp has no alternative text.'], (new DeveloperToolsPayload([$page]))->problems(null, '/extensions/demo'));
     }
 
     public function testEveryTopicIsConsistentAndTranslated(): void

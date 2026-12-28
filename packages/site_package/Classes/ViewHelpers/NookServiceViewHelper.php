@@ -29,10 +29,10 @@ final class NookServiceViewHelper extends AbstractRequestAwareViewHelper
             return [];
         }
         $summary = $this->arguments['summary'];
-        if ($summary instanceof CheckoutSummary) {
-            return ['token' => $this->orders->token($owner, 'place', 0, $summary)];
-        }
         $language = $this->request()?->getAttribute('language');
+        if ($summary instanceof CheckoutSummary && $language instanceof SiteLanguage) {
+            return ['token' => $this->orders->reviewToken($owner, $summary, $language)];
+        }
         $locale = $language instanceof SiteLanguage ? $language->getLocale()->getLanguageCode() : 'en';
         $history = $this->orders->history($owner, 0, $locale);
         $format = new \IntlDateFormatter(
@@ -85,7 +85,7 @@ final class NookServiceViewHelper extends AbstractRequestAwareViewHelper
                 }
             }
             if ($order['paid_at']) {
-                $order['date']['until'] = DemoDocuments::date((int)$order['paid_at'], true);
+                $order['date']['until'] = DemoDocuments::date((int)($order['digitalOnly'] ? $order['crdate'] : $order['paid_at']), true);
             }
         }
         return ['orders' => $history];

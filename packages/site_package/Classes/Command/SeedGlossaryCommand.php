@@ -23,22 +23,22 @@ use Webconsulting\SitePackage\DeveloperTools\DeveloperToolsPayload;
 use Webconsulting\SitePackage\Features\Glossary\GlossaryData;
 
 /**
- * The sample glossary of /desiderio/extensions/glossary in four languages, after
+ * The sample glossary of /extensions/glossary in four languages, after
  * `sitepackage:seed-developer-tools --feature=glossary` created its pages.
  *
  * The terms come from Resources/Private/Data/Content/glossary/. They are found
- * by their slug in the folder /desiderio/extensions/glossary/records. A term that left the
+ * by their slug in the folder /extensions/glossary/records. A term that left the
  * files is deleted only when this command created it. A second run changes
  * nothing.
  *
  *     ddev exec env SITEPACKAGE_RESEED_WITHOUT_HISTORY=1 vendor/bin/typo3 sitepackage:seed-glossary
  */
-#[AsCommand(name: 'sitepackage:seed-glossary', description: 'Create the sample terms of /desiderio/extensions/glossary in four languages.')]
+#[AsCommand(name: 'sitepackage:seed-glossary', description: 'Create the sample terms of /extensions/glossary in four languages.')]
 final class SeedGlossaryCommand extends Command
 {
-    private const string FOLDER_SLUG = '/desiderio/extensions/glossary/records';
-    private const string LIST_SLUG = '/desiderio/extensions/glossary/terms';
-    private const string TOPIC_SLUG = '/desiderio/extensions/glossary';
+    private const string FOLDER_SLUG = '/extensions/glossary/records';
+    private const string LIST_SLUG = '/extensions/glossary/terms';
+    private const string TOPIC_SLUG = '/extensions/glossary';
     private const string TERM = 'tx_dpnglossary_domain_model_term';
     private const string SYNONYM = 'tx_dpnglossary_domain_model_synonym';
     private const string DESCRIPTION = 'tx_dpnglossary_domain_model_description';

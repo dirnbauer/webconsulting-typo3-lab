@@ -29,7 +29,7 @@ final class MakeStarterPackageTest extends TestCase
         $output = sys_get_temp_dir() . '/typo3-lab-starter-test-' . bin2hex(random_bytes(6)) . '.zip';
         try {
             $count = StarterPackageBuilder::writeZip(self::root(), $output);
-            self::assertSame(7, $count);
+            self::assertSame(8, $count);
             self::assertFileExists($output);
 
             $zip = new \ZipArchive();
@@ -45,6 +45,7 @@ final class MakeStarterPackageTest extends TestCase
                 foreach ([
                     'typo3-lab-starter/composer.json',
                     'typo3-lab-starter/composer.lock',
+                    'typo3-lab-starter/config/compat/Translator.php',
                     'typo3-lab-starter/package.json',
                     'typo3-lab-starter/vite.config.js',
                     'typo3-lab-starter/.ddev/config.yaml',

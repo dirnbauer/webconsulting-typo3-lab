@@ -11,7 +11,7 @@ test('section eyebrows use the theme font without a decorative marker', async ({
 });
 
 test('editorial list markers align with paragraphs and only bullets use the theme colour', async ({ page }) => {
-  await page.goto('/content-types/content-editorial/');
+  await page.goto('/desiderio/content-elements/content-editorial/');
   // Exercise the actual rich-text wrapper alongside all catalog styles,
   // including wrapped text, CKEditor paragraphs, nesting and native counters.
   const sample = page.locator('.d-richtext').first();
@@ -63,7 +63,7 @@ test('editorial list markers align with paragraphs and only bullets use the them
 });
 
 test('closed and open native accordions keep horizontal separators only', async ({ page }) => {
-  await page.goto('/content-types/content-editorial/');
+  await page.goto('/desiderio/content-elements/content-editorial/');
   for (const selector of ['.accordion__item', '.faq__item']) {
     const item = page.locator(selector).first();
     for (const open of [false, true]) {
@@ -76,7 +76,7 @@ test('closed and open native accordions keep horizontal separators only', async 
 });
 
 test('feature FAQ hover follows the shadcn accordion without a side surface', async ({ page, isMobile }) => {
-  await page.goto('/features/docx-editor/');
+  await page.goto('/extensions/docx-editor/');
   const question = page.locator('.faq__question').first();
   await expect(page.locator('.faq h2')).toHaveText('Questions before you install');
   await question.scrollIntoViewIfNeeded();

@@ -8,10 +8,12 @@ use Doctrine\DBAL\ParameterType;
 use Symfony\Component\Console\Attribute\AsCommand;
 use Symfony\Component\Console\Command\Command;
 use Symfony\Component\Console\Input\InputInterface;
+use Symfony\Component\Console\Input\InputOption;
 use Symfony\Component\Console\Output\OutputInterface;
 use Symfony\Component\Console\Style\SymfonyStyle;
 use TYPO3\CMS\Core\Configuration\ExtensionConfiguration;
 use TYPO3\CMS\Core\Database\ConnectionPool;
+use Webconsulting\SitePackage\AiStack\AiStackSeeder;
 
 /**
  * Keeps the lab's nr-llm model routing and editor examples reproducible.
@@ -22,10 +24,13 @@ use TYPO3\CMS\Core\Database\ConnectionPool;
  */
 #[AsCommand(
     name: 'sitepackage:configure-ai-examples',
-    description: 'Configure GPT-5.6 Terra/Luna, GPT-5 mini for tools, GPT Image 2, and the AI examples.',
+    description: 'Configure GPT-5.6 Terra, GPT-6.2 Sol, GPT Image 2 and the AI examples.',
 )]
 final class ConfigureAiExamplesCommand extends Command
 {
+    private const FAST_DESCRIPTION = 'Short content transformations using GPT-6.2 Sol.';
+    private const BACKEND_DESCRIPTION = 'GPT-6.2 Sol for TYPO3 backend workflows.';
+
     private const CONTENT_SYSTEM_PROMPT = <<<'PROMPT'
 You are a professional web content writer and editor. Preserve factual meaning and valid HTML. Follow the requested audience, tone, language, and structure. Return only the requested content without commentary unless the user explicitly asks for an explanation.
 PROMPT;
@@ -53,6 +58,11 @@ PROMPT;
         parent::__construct();
     }
 
+    protected function configure(): void
+    {
+        $this->addOption('sol-only', null, InputOption::VALUE_NONE, 'Set up Sol for Scheduler Advisor and switch existing backend, fast content and Solr configurations only.');
+    }
+
     protected function execute(InputInterface $input, OutputInterface $output): int
     {
         $io = new SymfonyStyle($input, $output);
@@ -65,6 +75,13 @@ PROMPT;
             }
 
             $providerUid = (int)$provider['uid'];
+            $solOnly = (bool)$input->getOption('sol-only');
+            $solUid = $this->configureSol($providerUid, $solOnly);
+            if ($solOnly) {
+                $io->success('GPT-6.2 Sol is configured for Scheduler Advisor and the existing backend, fast content and Solr configurations.');
+                return Command::SUCCESS;
+            }
+
             $terraUid = $this->ensureModel(
                 'gpt-5-6-terra',
                 [
@@ -80,40 +97,6 @@ PROMPT;
                     'cost_output' => 1500,
                     'is_active' => 1,
                     'is_default' => 1,
-                ],
-            );
-            $lunaUid = $this->ensureModel(
-                'gpt-5-6-luna',
-                [
-                    'name' => 'GPT-5.6 Luna',
-                    'description' => 'Cost-efficient GPT-5.6 model for short, high-volume, low-complexity transformations.',
-                    'provider_uid' => $providerUid,
-                    'model_id' => 'gpt-5.6-luna',
-                    'context_length' => 1_050_000,
-                    'max_output_tokens' => 128_000,
-                    'capabilities' => 'chat,vision,streaming,tools,json_mode',
-                    'default_timeout' => 120,
-                    'cost_input' => 100,
-                    'cost_output' => 600,
-                    'is_active' => 1,
-                    'is_default' => 0,
-                ],
-            );
-            $toolModelUid = $this->ensureModel(
-                'gpt-5-mini',
-                [
-                    'name' => 'GPT-5 mini',
-                    'description' => 'Tool-capable OpenAI model for nr-llm agent workflows using Chat Completions.',
-                    'provider_uid' => $providerUid,
-                    'model_id' => 'gpt-5-mini',
-                    'context_length' => 128_000,
-                    'max_output_tokens' => 32_000,
-                    'capabilities' => 'chat,vision,streaming,tools',
-                    'default_timeout' => 120,
-                    'cost_input' => 30,
-                    'cost_output' => 120,
-                    'is_active' => 1,
-                    'is_default' => 0,
                 ],
             );
             $imageUid = $this->ensureModel(
@@ -151,8 +134,8 @@ PROMPT;
                 'content-assistant-fast',
                 [
                     'name' => 'Content Assistant Fast',
-                    'description' => 'Low-cost deterministic content transformations using GPT-5.6 Luna.',
-                    'model_uid' => $lunaUid,
+                    'description' => self::FAST_DESCRIPTION,
+                    'model_uid' => $solUid,
                     'system_prompt' => self::FAST_CONTENT_SYSTEM_PROMPT,
                     'max_tokens' => 4096,
                     'timeout' => 120,
@@ -163,8 +146,8 @@ PROMPT;
                 'backend-assistant',
                 [
                     'name' => 'TYPO3 Backend Assistant',
-                    'description' => 'Shared tool-compatible GPT-5 mini configuration for nr-llm backend workflows.',
-                    'model_uid' => $toolModelUid,
+                    'description' => self::BACKEND_DESCRIPTION,
+                    'model_uid' => $solUid,
                     'system_prompt' => self::BACKEND_CONFIGURATION_PROMPT,
                     'max_tokens' => 16_384,
                     'timeout' => 120,
@@ -185,7 +168,7 @@ PROMPT;
             );
             $this->makeDefault('tx_nrllm_configuration', $contentConfigurationUid);
 
-            $this->routeExistingConfigurations($terraUid, $lunaUid);
+            $this->routeExistingConfigurations($terraUid);
             $this->retireCowriterTasks();
             $backendTaskUid = $this->ensureTask(
                 'backend-assistant',
@@ -209,8 +192,7 @@ PROMPT;
             $io->success('AI models, Content Assistant and image generation are configured.');
             $io->definitionList(
                 ['Default content model' => 'gpt-5.6-terra'],
-                ['Low-end model' => 'gpt-5.6-luna'],
-                ['Tool model' => 'gpt-5-mini'],
+                ['Backend, Scheduler Advisor, fast content and Solr' => 'gpt-6.2-sol'],
                 ['Image model' => 'gpt-image-2'],
                 ['Backend assistant task UID' => (string)$backendTaskUid],
             );
@@ -336,7 +318,7 @@ PROMPT;
         $connection->update($table, ['is_default' => 1, 'tstamp' => $now], ['uid' => $recordUid, 'deleted' => 0]);
     }
 
-    private function routeExistingConfigurations(int $terraUid, int $lunaUid): void
+    private function routeExistingConfigurations(int $terraUid): void
     {
         $connection = $this->connectionPool->getConnectionForTable('tx_nrllm_configuration');
         foreach ([
@@ -353,11 +335,57 @@ PROMPT;
                 ['identifier' => $identifier, 'deleted' => 0],
             );
         }
-        $connection->update(
-            'tx_nrllm_configuration',
-            ['model_uid' => $lunaUid, 'temperature' => '1.00', 'top_p' => '1.00', 'options' => '', 'tstamp' => time()],
-            ['identifier' => 'solr-search-query-enhancer', 'deleted' => 0],
-        );
+    }
+
+    private function configureSol(int $providerUid, bool $solOnly): int
+    {
+        $solUid = $this->ensureModel(AiStackSeeder::CHAT_MODEL, [
+            'name' => 'GPT-6.2 Sol',
+            'description' => 'OpenAI model for backend tools, Scheduler Advisor, short content tasks and search.',
+            'provider_uid' => $providerUid,
+            'model_id' => 'gpt-6.2-sol',
+            'context_length' => 1_050_000,
+            'max_output_tokens' => 128_000,
+            'capabilities' => 'chat,vision,streaming,tools,json_mode',
+            'default_timeout' => 120,
+            'cost_input' => 200,
+            'cost_output' => 1000,
+            'is_active' => 1,
+            'is_default' => 0,
+        ]);
+        $this->ensureConfiguration('scheduler-advisor', [
+            'name' => 'Scheduler Advisor',
+            'description' => 'Review missing TYPO3 Scheduler tasks using GPT-6.2 Sol.',
+            'model_uid' => $solUid,
+            'system_prompt' => 'Advise TYPO3 administrators about recurring tasks. Base your advice on the supplied catalog and return only the requested JSON.',
+            'max_tokens' => 1800,
+            'timeout' => 120,
+            'is_default' => 0,
+        ]);
+
+        // Keep existing task links, prompts, tool permissions and token budgets.
+        $connection = $this->connectionPool->getConnectionForTable('tx_nrllm_configuration');
+        $routes = [AiStackSeeder::CHAT_IDENTIFIER => null, 'solr-search-query-enhancer' => null];
+        if ($solOnly) {
+            // A full setup creates these two configurations with their prompts below.
+            $routes['backend-assistant'] = self::BACKEND_DESCRIPTION;
+            $routes['content-assistant-fast'] = self::FAST_DESCRIPTION;
+        }
+        foreach ($routes as $identifier => $description) {
+            $fields = ['model_uid' => $solUid, 'model_selection_mode' => 'fixed', 'tstamp' => time()];
+            if ($description !== null) {
+                $fields['description'] = $description;
+            }
+            $connection->update('tx_nrllm_configuration', $fields, ['identifier' => $identifier, 'deleted' => 0]);
+        }
+
+        // Migrate the lab's previous default, preserving an explicit opt-out or custom configuration.
+        $settings = (array)$this->extensionConfiguration->get('scheduler_advisor');
+        if (($settings['aiConfiguration'] ?? null) === 'code-assistant') {
+            $settings['aiConfiguration'] = 'scheduler-advisor';
+            $this->extensionConfiguration->set('scheduler_advisor', $settings);
+        }
+        return $solUid;
     }
 
     /**

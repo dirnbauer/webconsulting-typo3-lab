@@ -36,7 +36,7 @@ export default Object.fromEntries([hubFilm({
     title: 'One theme preset, a new look',
     audience: 'For teams who want to change the look of their TYPO3 site.',
     page: 1311,
-    slug: '/themes',
+    slug: '/desiderio/themes',
     url: `${HOST}/themes/`,
     accent: '#f0abfc',
     palette: ['#a21caf', '#0f766e', '#c7863f'],

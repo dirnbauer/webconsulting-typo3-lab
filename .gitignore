@@ -14,17 +14,21 @@ nbproject
 /public/*
 !/public/.htaccess
 node_modules/*
+**/node_modules/
+.env
+.env.*
+!.env.example
 .cursor
 .claude/
 .firecrawl/
 scripts/*
 /var/labels/*
-/packages/bad_shop_watch/
 # Nested development clones of own extensions (github.com/dirnbauer/*). Composer installs
 # them from GitHub; link a clone into vendor/ with Build/Scripts/lab-link.sh while developing.
 /packages/*/
 !/packages/site_package/
 !/packages/webcon_jobapplications/
+!/packages/scheduler_advisor/
 !/packages/webcon_open_data/
 !/packages/webcon_secure_downloads/
 !/packages/t3ops-monitoring/
@@ -33,13 +37,12 @@ scripts/*
 /.tarballs/
 # Rotated passwords, wherever a script or a stray working directory puts them.
 be-password-*.txt
+install-tool-password-*.txt
 /Build/.tarballs/
 /.abilities-demo-token
-/backup-abilities-reseed/
 
 # Ad-hoc local DB dumps (20 MB+, stale the moment they are written) stay out
 # of version control. Real backups live in .ddev/db_snapshots and ~/backups.
-dump.sql.gz
 *.sql.gz
 # Safety copies taken before a destructive migration (table dumps, pre-update
 # composer.lock). Same reasoning: local, large and stale on arrival.

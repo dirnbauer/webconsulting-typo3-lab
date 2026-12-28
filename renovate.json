@@ -3,7 +3,6 @@
   "extends": ["config:recommended"],
   "timezone": "Europe/Vienna",
   "schedule": ["* 2-5 * * *"],
-  "minimumReleaseAge": "3 days",
   "automerge": false,
   "dependencyDashboard": { "enabled": true },
   "prConcurrentLimit": 4,
@@ -25,6 +24,12 @@
       "description": "Refresh the locked versions within compatible ranges.",
       "matchManagers": ["composer", "npm"],
       "rangeStrategy": "update-lockfile"
+    },
+    {
+      "description": "Keep the Lab on the PHP 8.5 runtime, including patch and digest updates.",
+      "matchManagers": ["dockerfile"],
+      "matchDepNames": ["php"],
+      "allowedVersions": "/^8[.]5[.][0-9]+-apache-trixie$/"
     },
     {
       "description": "Maintain the PHP runtime constraint by hand.",
@@ -57,6 +62,27 @@
       "matchManagers": ["composer"],
       "matchDepNames": ["in2code/powermail", "in2code/powermail_cond", "netresearch/nr-vault", "studiomitte/friendlycaptcha", "t3g/blog", "webconsulting/docx-editor"],
       "dependencyDashboardApproval": true
+    },
+    {
+      "description": "Review Solr infrastructure separately before creating a branch. Both search instances need a coordinated rollout.",
+      "matchFileNames": ["Dockerfile.solr.coolify", "docker-compose.coolify.yml", "docker/security/solr-library-patches.tsv", "docker/security/patch-solr-libraries.sh"],
+      "groupName": "Lab Solr infrastructure",
+      "dependencyDashboardApproval": true,
+      "automerge": false,
+      "draftPR": true,
+      "addLabels": ["infrastructure", "manual-deployment"],
+      "prBodyNotes": ["Coordinate both Solr generations before releasing the web image. Keep this change out of routine web dependency merges. See docs/coolify-deployment.md."]
+    },
+    {
+      "description": "Keep the EXT:solr lockfile and the production Solr configsets in sync.",
+      "matchManagers": ["composer"],
+      "matchDepNames": ["apache-solr-for-typo3/solr"],
+      "groupName": "Lab Solr infrastructure",
+      "dependencyDashboardApproval": true,
+      "automerge": false,
+      "draftPR": true,
+      "addLabels": ["infrastructure", "manual-deployment"],
+      "prBodyNotes": ["Update EXT_SOLR_REF and EXT_SOLR_SHA256 in Dockerfile.solr.coolify and run php Build/Scripts/check-deploy-pins.php. Review both Solr generations separately."]
     }
   ]
 }

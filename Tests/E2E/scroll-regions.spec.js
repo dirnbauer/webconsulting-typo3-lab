@@ -2,7 +2,7 @@ import { expect, test } from "@playwright/test";
 
 test("a focused chart keeps focus but leaves the tab order when it fits", async ({ page }) => {
   await page.setViewportSize({ width: 320, height: 900 });
-  const response = await page.goto("/content-types/data-dashboards/");
+  const response = await page.goto("/desiderio/content-elements/data-dashboards/");
   test.skip(response?.status() === 404, "The dashboard examples have not been seeded.");
   const chart = page.locator(".chart-area__figure[data-d-scroll-region]").first();
   const overflows = () => chart.evaluate((el) => el.scrollWidth > el.clientWidth + 1);

@@ -32,10 +32,10 @@ final class SeedWorkosFrontendDemoCommand extends Command
     private const WORKOS_FEATURE_PAGE_UID = 1075;
 
     private const STORAGE_SLUG = '/workos-frontend-users';
-    private const OVERVIEW_SLUG = '/features/workos/frontend-plugins';
-    private const LOGIN_SLUG = '/features/workos/frontend-plugins/login';
-    private const ACCOUNT_SLUG = '/features/workos/frontend-plugins/account-center';
-    private const TEAM_SLUG = '/features/workos/frontend-plugins/team-administration';
+    private const OVERVIEW_SLUG = '/extensions/workos/frontend-plugins';
+    private const LOGIN_SLUG = '/extensions/workos/frontend-plugins/login';
+    private const ACCOUNT_SLUG = '/extensions/workos/frontend-plugins/account-center';
+    private const TEAM_SLUG = '/extensions/workos/frontend-plugins/team-administration';
 
     public function __construct(
         private readonly ConnectionPool $connectionPool,

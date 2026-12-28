@@ -1,0 +1,9 @@
+[Unit]
+Description=Connect the Coolify proxy to the isolated TYPO3 Lab reader
+After=docker.service
+
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/python3 -B /opt/typo3-lab-standby/standby-route.py
+TimeoutStartSec=45
+NoNewPrivileges=true

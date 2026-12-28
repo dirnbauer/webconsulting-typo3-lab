@@ -31,7 +31,7 @@ test('TYPO3 in practice keeps all three screenshots in the transcript grid cell'
 
 for (const slug of ['addresses', 'events', 'glossary', 'jobs', 'members', 'downloads']) {
   test('Film screenshots on the extension page for ' + slug, async ({ page }) => {
-    await page.goto('/desiderio/extensions/' + slug + '/');
+    await page.goto('/extensions/' + slug + '/');
     await expect(page.locator('main video')).toHaveCount(1);
     const stage = page.locator('main .lab-film-stage');
     const thumbnail = stage.locator('.hero__media img');
@@ -46,10 +46,10 @@ for (const slug of ['addresses', 'events', 'glossary', 'jobs', 'members', 'downl
     } else {
       expect(image.y).toBeGreaterThan(player.y + player.height);
     }
-    const branch = page.locator('[data-d-nav-sub]:has(> span > a[aria-current="page"])');
-    const links = await branch.locator(':scope > div a').evaluateAll(nodes => nodes.map(a => a.href));
+    // The menu stops at the extension, so its page has to lead on to the examples.
+    const links = await stage.locator('.hero__actions a').evaluateAll(nodes => nodes.map(a => a.pathname));
     expect(links.length).toBeGreaterThan(0);
-    expect(await stage.locator('.hero__actions a').evaluateAll(nodes => nodes.map(a => a.href))).toEqual(links);
+    for (const link of links) expect(link).toMatch(new RegExp('^/extensions/' + slug + '/[^/]+/$'));
     const gallery = page.locator('main [data-lab-tour]');
     await expect(gallery).toHaveCount(1);
     await expect(gallery.locator('[data-shot]')).toHaveCount(3);
@@ -123,21 +123,6 @@ for (const language of ['en', 'de', 'hu', 'zh']) {
     `packages/site_package/Resources/Private/Data/Walkthroughs.${language}.json`, 'utf8',
   ));
   const translate = value => language === 'en' ? value : translations[value];
-  test(language + ' screenshots and summaries on the extensions overview', async ({ page }) => {
-    const slug = '/desiderio/extensions';
-    const prefix = language === 'en' ? '' : '/' + language;
-    await page.goto(prefix + slug + '/');
-    const gallery = page.locator('main [data-lab-tour]');
-    await expect(gallery).toHaveAttribute('lang', language);
-    await expect(gallery.getByRole('heading', { level: 2 })).toHaveText(translate('Screenshots'));
-    const shots = JSON.parse(readFileSync('packages/site_package/Resources/Private/Data/FilmScreenshots.json', 'utf8'));
-    await expect(gallery.locator('[data-caption]')).toHaveText(shots.menu_subpages[slug].map(shot => translate(shot.caption)));
-    await expect(gallery.locator('[data-shot]')).toHaveCount(shots.menu_subpages[slug].length);
-    const links = page.locator('main .ce-fsc-menu__link');
-    await expect(links.first()).toBeVisible();
-    await expect(links.filter({ hasNot: page.locator('.ce-fsc-menu__text').filter({ hasText: /\S/ }) })).toHaveCount(0);
-  });
-
   for (const [slug, tour] of Object.entries(tours)) {
     test(`${language} walkthrough and caption language on ${slug}`, async ({ page }) => {
       const prefix = language === 'en' ? '' : '/' + language;

@@ -28,6 +28,7 @@ export default Object.fromEntries([
             [1, 'How do I change the wording?', 'Rename the entry in the list', 'Edit the title in the list. For longer text or media, open the full form from the same entry.', 0.71, 0.45],
             [2, 'How do I add a question?', 'Add an entry below the list', 'Choose Add entry under the existing questions. The panel stays open while you work.', 0.62, 0.67],
             [3, 'Where do I change the layout?', 'Adjust the whole accordion', 'Open the settings beside the element to change the layout for all its questions together.', 0.31, 0.44],
+            [{ image: 'vendor/webconsulting/desiderio/Resources/Public/Styleguide/Backend/feature-visual-editor-drop-zones-0f90dd60.webp', evidence: 'visual', focus: 'top', crop: [0.02, 0.22, 0.96, 0.62] }, 'Where does a new block land?', 'Drop straight onto a labelled line', 'Drag a preview from the library. A highlighted line marks the exact slot before you release.'],
         ], 'Explore on-page editing in the lab.'),
     tour('astryx', 'Give one section its own look', 'Astryx themes for TYPO3 site builders.',
         'Give a section of your site a different theme without rebuilding its pages. Here is how the pricing section changes.', 2, [

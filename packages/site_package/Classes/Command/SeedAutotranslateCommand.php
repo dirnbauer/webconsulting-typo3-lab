@@ -39,7 +39,7 @@ use Webconsulting\SitePackage\Translation\RiverStoryProvider;
 )]
 final class SeedAutotranslateCommand extends Command
 {
-    private const OVERVIEW = '/desiderio/extensions/autotranslate';
+    private const OVERVIEW = '/extensions/autotranslate';
     private const SLUG = self::OVERVIEW . '/story';
     // The lab's translation memory skips this UID, including on fresh imports.
     private const PAGE = 12320;
@@ -129,7 +129,7 @@ final class SeedAutotranslateCommand extends Command
     private function seed(Site $site, bool $dryRun, SymfonyStyle $io): array
     {
         $parent = $site->getRootPageId();
-        foreach (['/desiderio', '/desiderio/extensions', self::OVERVIEW] as $slug) {
+        foreach (['/extensions', self::OVERVIEW] as $slug) {
             $record = $this->one('pages', ['pid' => $parent, 'slug' => $slug, 't3ver_wsid' => 0] + self::ENGLISH);
             if (!$record || $record['hidden']) {
                 throw new \RuntimeException('Expected a visible parent at ' . $slug);

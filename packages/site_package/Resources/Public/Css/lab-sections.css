@@ -186,8 +186,10 @@ body[data-lab-level] #main-content:is(:has(.feature-video), :has(.hero--split), 
         & > .desiderio-container { max-width: var(--lab-measure); }
     }
     /* Balance plain sections across the boundary, with or without a TYPO3 anchor.
-       Keep specificity below Desiderio's inset panels, which need their own padding. */
-    :where(& .lab-transcript, & .lab-transcript + a[id]) + .desiderio-section.bg-background {
+       Tinted highlights keep their own symmetric padding. Keep specificity
+       below Desiderio's inset panels. */
+    :where(& .lab-transcript, & .lab-transcript + a[id])
+        + .desiderio-section.bg-background:not(:where(.content-highlight--muted, .content-highlight--primary)) {
         padding-block-start: var(--lab-space);
     }
 }

@@ -1,0 +1,14 @@
+#!/bin/bash
+# Run the due TYPO3 Scheduler tasks in the active web release. The image has no
+# cron daemon, so the host calls this every minute (typo3-lab-scheduler.cron).
+# Another command can be passed for a check, e.g. scheduler:list.
+set -euo pipefail
+cd /var/lib/typo3-lab-rollout
+# A rollout replaces the container and a Solr rebuild reads the queues. Skip
+# this minute while either holds the lock or left a transition behind. The
+# release timer also takes the lock for about a second, hence the short wait.
+flock -s -w 10 lock true || exit 0
+test ! -e transition.json || exit 0
+web=$(python3 -B bin/rollout.py active)
+exec docker exec -u www-data "$web" php -d memory_limit=1536M \
+    vendor/bin/typo3 "${1:-scheduler:run}" --no-interaction

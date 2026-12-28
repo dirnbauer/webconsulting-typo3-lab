@@ -3,10 +3,6 @@
   "_note": "What sitepackage:content:translate writes for the Desiderio site (root 505). Pages listed under skip have translations another command owns; recordTables are translated wherever they are stored in the tree.",
   "skip": [
     {
-      "tree": 12290,
-      "owner": "sitepackage:seed-page-password"
-    },
-    {
       "page": 12280,
       "owner": "sitepackage:seed-open-data"
     },
@@ -16,10 +12,16 @@
     },
     {
       "page": 12340,
-      "owner": "sitepackage:seed-kuma-health"
+      "languages": [
+        "de"
+      ],
+      "owner": "sitepackage:seed-kuma-health (English and German)"
     },
     {
       "page": 12320,
+      "languages": [
+        "de"
+      ],
       "owner": "sitepackage:seed-autotranslate (German through EXT:autotranslate only)"
     },
     {
@@ -54,9 +56,9 @@
     }
   ],
   "recordFolders": [
-    "/desiderio/extensions/events/records",
-    "/desiderio/extensions/glossary/records",
-    "/desiderio/extensions/jobs/records"
+    "/extensions/events/records",
+    "/extensions/glossary/records",
+    "/extensions/jobs/records"
   ],
   "recordTables": [
     "tx_news_domain_model_news",

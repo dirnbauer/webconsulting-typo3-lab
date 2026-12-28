@@ -1,5 +1,5 @@
 key: hosting
-slug: /resources/hosting-with-coolify
+slug: /developers/hosting-with-coolify
 parent: root
 layout: reading
 title:
@@ -267,18 +267,17 @@ blocks:
       {
         "extends": ["config:recommended"],
         "timezone": "Europe/Vienna",
-        "schedule": ["* 2-5 * * 1"],
-        "minimumReleaseAge": "3 days",
+        "schedule": ["* 2-5 * * *"],
         "automerge": false
       }
   -
     id: renovate-cadence
     type: text
     html:
-      en: '<p><strong>3. Schedule a test run.</strong> In GitLab, open Build → Pipeline schedules. Choose main, set RENOVATE_RUN=true and add RENOVATE_DRY_RUN=lookup. Run once and check that the log lists the expected packages. Remove the dry-run variable to allow merge requests.</p><p><strong>How often?</strong> We check the Lab weekly, on Mondays at 03:15 Vienna time (15 3 * * 1). The example allows new branches from 02:00 to 06:00 and normally waits three days after a release. For a fast-moving project, check daily and adjust both schedules. Investigate critical security alerts immediately. See the <a href="https://github.com/dirnbauer/webconsulting-typo3-lab/blob/main/renovate.json">full Lab configuration</a>.</p>'
-      de: '<p><strong>3. Den ersten Lauf testen.</strong> Öffnen Sie in GitLab unter Build → Pipeline schedules den Zeitplan für main. Setzen Sie RENOVATE_RUN=true und für den Test RENOVATE_DRY_RUN=lookup. Starten Sie den Job und prüfen Sie im Protokoll, ob alle erwarteten Pakete auftauchen. Entfernen Sie danach die Testvariable, damit Renovate Merge Requests anlegen kann.</p><p><strong>Wie oft?</strong> Für das Lab reicht ein wöchentlicher Lauf am Montag um 03:15 Uhr Wiener Zeit (15 3 * * 1). Das Beispiel erlaubt neue Branches von 02:00 bis 06:00 Uhr. Releases müssen in der Regel drei Tage alt sein. Bei häufigen Änderungen lohnt sich ein täglicher Lauf. Passen Sie dann beide Zeitpläne an. Kritische Sicherheitsmeldungen prüfen wir sofort. Hier finden Sie die <a href="https://github.com/dirnbauer/webconsulting-typo3-lab/blob/main/renovate.json">vollständige Lab-Konfiguration</a>.</p>'
-      zh: '<p><strong>3. 安排一次试运行。</strong>在 GitLab 的 Build → Pipeline schedules 中选择 main 分支，设置 RENOVATE_RUN=true 和 RENOVATE_DRY_RUN=lookup。运行一次，检查日志中是否列出了预期的软件包。删除试运行变量后，Renovate 就能创建合并请求。</p><p><strong>多久运行一次？</strong>实验室每周一维也纳时间 03:15 运行一次（15 3 * * 1）。示例仅允许在 02:00 至 06:00 创建新分支，通常会等版本发布满三天。更新频繁的项目可以每天检查，记得同时调整两处时间设置。遇到严重安全警报应立即排查。参阅<a href="https://github.com/dirnbauer/webconsulting-typo3-lab/blob/main/renovate.json">实验室的完整配置</a>。</p>'
-      hu: '<p><strong>3. Ütemezzen próbafutást.</strong> A GitLab Build → Pipeline schedules menüjében válassza a main ágat. Állítsa be a RENOVATE_RUN=true és a RENOVATE_DRY_RUN=lookup változót. Indítsa el a feladatot, majd nézze meg, hogy minden várt csomag szerepel-e a naplóban. Törölje a próbafutás változóját, hogy a Renovate összevonási kérelmeket nyithasson.</p><p><strong>Milyen gyakran?</strong> A Labot hetente ellenőrizzük, hétfőnként bécsi idő szerint 03:15-kor (15 3 * * 1). A példában új ágak 02:00 és 06:00 között készülhetnek, általában legalább három nappal a kiadás után. Gyorsan változó projektnél érdemes naponta ellenőrizni és mindkét ütemezést módosítani. A kritikus biztonsági jelzéseket azonnal kivizsgáljuk. Itt található a <a href="https://github.com/dirnbauer/webconsulting-typo3-lab/blob/main/renovate.json">Lab teljes konfigurációja</a>.</p>'
+      en: '<p><strong>3. Schedule a test run.</strong> In GitLab, open Build → Pipeline schedules. Choose main, set RENOVATE_RUN=true and add RENOVATE_DRY_RUN=lookup. Run once and check that the log lists the expected packages. Remove the dry-run variable to allow merge requests.</p><p><strong>How often?</strong> We check the Lab every night at 03:15 Vienna time (15 3 * * *). Renovate can propose new releases on the next run. It can open branches between 02:00 and 06:00. Investigate critical security alerts immediately. See the <a href="https://github.com/dirnbauer/webconsulting-typo3-lab/blob/main/renovate.json">full Lab configuration</a>.</p>'
+      de: '<p><strong>3. Den ersten Lauf testen.</strong> Öffnen Sie in GitLab unter Build → Pipeline schedules den Zeitplan für main. Setzen Sie RENOVATE_RUN=true und für den Test RENOVATE_DRY_RUN=lookup. Starten Sie den Job und prüfen Sie im Protokoll, ob alle erwarteten Pakete auftauchen. Entfernen Sie danach die Testvariable, damit Renovate Merge Requests anlegen kann.</p><p><strong>Wie oft?</strong> Wir prüfen das Lab jede Nacht um 03:15 Uhr Wiener Zeit (15 3 * * *). Renovate kann neue Versionen beim nächsten Lauf vorschlagen und zwischen 02:00 und 06:00 Uhr Branches anlegen. Kritische Sicherheitsmeldungen prüfen wir sofort. Hier finden Sie die <a href="https://github.com/dirnbauer/webconsulting-typo3-lab/blob/main/renovate.json">vollständige Lab-Konfiguration</a>.</p>'
+      zh: '<p><strong>3. 安排一次试运行。</strong>在 GitLab 的 Build → Pipeline schedules 中选择 main 分支，设置 RENOVATE_RUN=true 和 RENOVATE_DRY_RUN=lookup。运行一次，检查日志中是否列出了预期的软件包。删除试运行变量后，Renovate 就能创建合并请求。</p><p><strong>多久运行一次？</strong>我们每天在维也纳时间 03:15（15 3 * * *）检查实验室的依赖项。Renovate 可以在下次运行时提议更新到新版本，并在 02:00 至 06:00 之间创建分支。遇到严重安全警报应立即排查。参阅<a href="https://github.com/dirnbauer/webconsulting-typo3-lab/blob/main/renovate.json">实验室的完整配置</a>。</p>'
+      hu: '<p><strong>3. Ütemezzen próbafutást.</strong> A GitLab Build → Pipeline schedules menüjében válassza a main ágat. Állítsa be a RENOVATE_RUN=true és a RENOVATE_DRY_RUN=lookup változót. Indítsa el a feladatot, majd nézze meg, hogy minden várt csomag szerepel-e a naplóban. Törölje a próbafutás változóját, hogy a Renovate összevonási kérelmeket nyithasson.</p><p><strong>Milyen gyakran?</strong> A Labot minden éjjel bécsi idő szerint 03:15-kor ellenőrizzük (15 3 * * *). A Renovate már a következő futáskor javasolhatja az új verziókat, és 02:00 és 06:00 között hozhat létre új ágakat. A kritikus biztonsági jelzéseket azonnal kivizsgáljuk. Itt található a <a href="https://github.com/dirnbauer/webconsulting-typo3-lab/blob/main/renovate.json">Lab teljes konfigurációja</a>.</p>'
   -
     id: lab-check
     type: text

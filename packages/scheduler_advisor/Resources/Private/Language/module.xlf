@@ -1,0 +1,163 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:1.2" version="1.2">
+  <file source-language="en" datatype="plaintext" original="EXT:scheduler_advisor/Resources/Private/Language/module.xlf" product-name="scheduler_advisor">
+    <body>
+      <trans-unit id="title">
+        <source>Recommended tasks</source>
+      </trans-unit>
+      <trans-unit id="short_description">
+        <source>Scheduler recommendations</source>
+      </trans-unit>
+      <trans-unit id="description">
+        <source>Based on your extensions, site languages and settings, these recurring tasks are missing. Select the ones you need.</source>
+      </trans-unit>
+      <trans-unit id="essential">
+        <source>Essential</source>
+      </trans-unit>
+      <trans-unit id="recommended">
+        <source>Recommended</source>
+      </trans-unit>
+      <trans-unit id="optional">
+        <source>Optional</source>
+      </trans-unit>
+      <trans-unit id="review">
+        <source>Ask AI for a second opinion</source>
+      </trans-unit>
+      <trans-unit id="privacy">
+        <source>Sends missing job IDs, priorities and schedules to the configured provider. Usage may incur charges.</source>
+      </trans-unit>
+      <trans-unit id="unavailable">
+        <source>For an optional AI review, set an active nr_llm configuration in Scheduler Advisor settings.</source>
+      </trans-unit>
+      <trans-unit id="picks">
+        <source>AI review priorities</source>
+      </trans-unit>
+      <trans-unit id="aiCheck">
+        <source>Before enabling</source>
+      </trans-unit>
+      <trans-unit id="aiNote">
+        <source>Based on the task catalog. Your selection is unchanged.</source>
+      </trans-unit>
+      <trans-unit id="create">
+        <source>Create selected tasks</source>
+      </trans-unit>
+      <trans-unit id="hint">
+        <source>New tasks start disabled, so you can review the schedule and retention period in Scheduler first.</source>
+      </trans-unit>
+      <trans-unit id="all">
+        <source>Select all</source>
+      </trans-unit>
+      <trans-unit id="multilingual">
+        <source>Multilingual site</source>
+      </trans-unit>
+      <trans-unit id="empty">
+        <source>No missing tasks in this group.</source>
+      </trans-unit>
+      <trans-unit id="existing">
+        <source>Already in Scheduler</source>
+      </trans-unit>
+      <trans-unit id="disabled">
+        <source>Disabled</source>
+      </trans-unit>
+      <trans-unit id="cron">
+        <source>For tasks to run on time, the server must run this command every minute:</source>
+      </trans-unit>
+      <trans-unit id="created">
+        <source>Created %d disabled tasks. Open Scheduler to review and enable them.</source>
+      </trans-unit>
+      <trans-unit id="none">
+        <source>No new tasks selected.</source>
+      </trans-unit>
+      <trans-unit id="failed">
+        <source>Creation stopped. Check the tasks already saved before retrying.</source>
+      </trans-unit>
+      <trans-unit id="aiFailed">
+        <source>AI review unavailable. The local recommendations and your selection are unchanged.</source>
+      </trans-unit>
+      <trans-unit id="daily">
+        <source>Daily</source>
+      </trans-unit>
+      <trans-unit id="minute">
+        <source>Every minute</source>
+      </trans-unit>
+      <trans-unit id="minutes">
+        <source>Every %d minutes</source>
+      </trans-unit>
+      <trans-unit id="sunday">
+        <source>Sundays</source>
+      </trans-unit>
+      <trans-unit id="hourly">
+        <source>Hourly</source>
+      </trans-unit>
+      <trans-unit id="essentialText">
+        <source>Without these, functions stall or data stays longer than it should.</source>
+      </trans-unit>
+      <trans-unit id="recommendedText">
+        <source>Keep the system tidy and up to date.</source>
+      </trans-unit>
+      <trans-unit id="optionalText">
+        <source>Useful in some projects. Check first whether you need them.</source>
+      </trans-unit>
+      <trans-unit id="clear">
+        <source>Clear selection</source>
+      </trans-unit>
+      <trans-unit id="selected">
+        <source>%d selected</source>
+      </trans-unit>
+      <trans-unit id="filter">
+        <source>Filter tasks</source>
+      </trans-unit>
+      <trans-unit id="filterHint">
+        <source>Name, extension or command</source>
+      </trans-unit>
+      <trans-unit id="noMatch">
+        <source>No task matches this filter.</source>
+      </trans-unit>
+      <trans-unit id="task">
+        <source>Task</source>
+      </trans-unit>
+      <trans-unit id="detected">
+        <source>Suggested because of</source>
+      </trans-unit>
+      <trans-unit id="schedule">
+        <source>Schedule</source>
+      </trans-unit>
+      <trans-unit id="status">
+        <source>Status</source>
+      </trans-unit>
+      <trans-unit id="active">
+        <source>Active</source>
+      </trans-unit>
+      <trans-unit id="edit">
+        <source>Edit task</source>
+      </trans-unit>
+      <trans-unit id="settings">
+        <source>Settings</source>
+      </trans-unit>
+      <trans-unit id="openScheduler">
+        <source>Open Scheduler</source>
+      </trans-unit>
+      <trans-unit id="noCron">
+        <source>No automatic Scheduler run in the last hour</source>
+      </trans-unit>
+      <trans-unit id="allSet">
+        <source>No tasks are missing</source>
+      </trans-unit>
+      <trans-unit id="allSetText">
+        <source>Every task suggested for this installation is already in Scheduler.</source>
+      </trans-unit>
+      <trans-unit id="confirmTitle">
+        <source>Create these tasks?</source>
+      </trans-unit>
+      <trans-unit id="confirmText">
+        <source>This adds the selected tasks to the Scheduler of this installation. They start disabled. Once you enable them, they change the installation automatically.</source>
+      </trans-unit>
+      <trans-unit id="confirmRemoves">
+        <source>These tasks permanently delete or anonymise data. Check the retention period and your backup before you enable them.</source>
+      </trans-unit>
+      <trans-unit id="removesData">
+        <source>Deletes or anonymises data</source>
+      </trans-unit>
+    </body>
+  </file>
+</xliff>

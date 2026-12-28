@@ -10,7 +10,7 @@ final class Demo
     public const int INTRO = 12290;
     public const int UNLOCK = 12291;
     public const int SECRET = 12292;
-    public const string PARENT = '/desiderio/extensions';
+    public const string PARENT = '/extensions';
     public const string OVERVIEW = self::PARENT . '/page-password';
     public const string SLUG = self::OVERVIEW . '/preview';
     public const string PASSWORD = 'Studio-27';

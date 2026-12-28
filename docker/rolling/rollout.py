@@ -14,6 +14,9 @@ import time
 ROOT = Path('/var/lib/typo3-lab-rollout')
 ROUTE = Path('/data/coolify/proxy/dynamic/typo3-lab-rollout.yaml')
 HOST = 'typo3-lab.webconsulting.at'
+# The public Lab name now terminates at the edge. Verify the origin's own
+# certificate on loopback and keep the Lab Host for the candidate route.
+ORIGIN_TLS = 'coolify.webconsulting.at'
 IMAGE = 'gitlab.webconsulting.at:5050/extensions/webconsulting-typo3-lab/web:'
 LAB = 'at.webconsulting.stack=typo3-lab'
 TAG = 'at.webconsulting.rollout'
@@ -22,7 +25,7 @@ HERE = Path(__file__).resolve().parent
 CACHE = '/var/www/html/var/cache'
 VOLUMES = {'/var/www/html/public/fileadmin', '/var/www/html/var',
            '/run/typo3-secrets', '/run/typo3-vault-secrets'}
-PATHS = ['/', '/de/', '/hu/', '/zh/', '/features/', '/content-types/navigation-wayfinding/']
+PATHS = ['/', '/de/', '/hu/', '/zh/', '/extensions/', '/desiderio/content-elements/navigation-wayfinding/']
 
 
 def require(ok, message):
@@ -168,8 +171,10 @@ def config(slot, canary=''):
     rule = 'Host(`' + HOST + '`)'
     if canary:
         rule += ' && Header(`X-Lab-Preview`, `' + canary + '`)'
+    # Public HTTP-01 challenges reach the independent edge. The origin only
+    # needs TLS for direct deployment probes using ORIGIN_TLS as their SNI.
     router = dict(rule=rule, entryPoints=['https'], service=key, priority=1200 if canary else 1100,
-                  tls=dict(certResolver='letsencrypt'), middlewares=[key, key + '-marker'])
+                  tls={}, middlewares=[key, key + '-marker'])
     routers = {key: router}
     middlewares = {
         key: dict(compress=dict(excludedContentTypes=slot['exclude'].split(','))),
@@ -185,9 +190,10 @@ def config(slot, canary=''):
 
 
 def edge(release, path='/', canary=''):
-    result = sp.run(['curl', '-fsS', '--max-time', '12', '--resolve', HOST + ':443:127.0.0.1',
+    result = sp.run(['curl', '-fsS', '--max-time', '12', '--resolve', ORIGIN_TLS + ':443:127.0.0.1',
+                     '-H', 'Host: ' + HOST,
                      '-H', 'DNT: 1', '-H', 'X-Lab-Preview: ' + canary,
-                     '-D', '-', '-o', '/dev/null', 'https://' + HOST + path],
+                     '-D', '-', '-o', '/dev/null', 'https://' + ORIGIN_TLS + path],
                     stdout=sp.PIPE, text=True)
     fields = result.stdout.splitlines()
     marker = next((s.split(':', 1)[1].strip() for s in fields if s.lower().startswith('x-lab-release:')), '')

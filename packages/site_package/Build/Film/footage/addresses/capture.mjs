@@ -30,7 +30,7 @@ const tick = async (page, facet, value) => {
 
 try {
     if (wanted('filters')) {
-        const page = await view('/desiderio/extensions/addresses/search/');
+        const page = await view('/extensions/addresses/search/');
         const found = () => page.getByText(/^\s*Found /).first();
         const shot = async (name, extra = {}) => {
             await page.evaluate(() => document.activeElement?.blur());
@@ -47,7 +47,7 @@ try {
     }
     if (wanted('address')) {
         for (const [language, prefix, heading] of [['en', '', 'Opening hours'], ['de', '/de', 'Öffnungszeiten']]) {
-            const page = await view(`${prefix}/desiderio/extensions/addresses/directory/ulmotal-school`, { width: 700 });
+            const page = await view(`${prefix}/extensions/addresses/directory/ulmotal-school`, { width: 700 });
             await region(page, file(`hours-${language}`), { at: page.getByText(heading, { exact: true }).first(), left: 60, top: 60, width: 700, text: page.getByText(/Tuesday|Dienstag/).first() });
             await page.context().close();
         }

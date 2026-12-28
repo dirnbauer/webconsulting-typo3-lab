@@ -24,13 +24,13 @@ use Webconsulting\SitePackage\NetresearchTalk\TalkPayload;
 
 #[AsCommand(
     name: 'sitepackage:seed-powermail-studio',
-    description: 'Publish the Powermail Studio feature page at /features/powermail-studio and link it from /features and /desiderio/extensions/powermail.',
+    description: 'Publish the Powermail Studio feature page at /extensions/powermail-studio and link it from /extensions and /extensions/powermail.',
 )]
 final class SeedPowermailStudioCommand extends Command
 {
     private const PAYLOAD_PATH = 'EXT:site_package/Resources/Private/Data/Content/powermail/powermail-studio.payload.json';
     private const OLD_SLUG = '/features/powermail/studio';
-    private const NEW_SLUG = '/features/powermail-studio';
+    private const NEW_SLUG = '/extensions/powermail-studio';
     private const FEATURES_TEASER_HEADER = 'Search and forms that fit your site';
 
     public function __construct(
@@ -63,7 +63,7 @@ final class SeedPowermailStudioCommand extends Command
             $this->initializeLiveBackendUser();
             $migrated = $this->migrateFormerSubpage($featuresUid, $powermailUid, $io);
             if ($migrated > 0) {
-                $io->writeln(sprintf('Migrated page uid=%d from %s to %s under /features.', $migrated, self::OLD_SLUG, self::NEW_SLUG));
+                $io->writeln(sprintf('Migrated page uid=%d from %s to %s under /extensions.', $migrated, self::OLD_SLUG, self::NEW_SLUG));
             }
         }
 
@@ -169,7 +169,7 @@ final class SeedPowermailStudioCommand extends Command
     }
 
     /**
-     * Moves the former Powermail subpage to /features/powermail-studio
+     * Moves the former Powermail subpage to /extensions/powermail-studio
      * while preserving all content elements, FAL files and translations.
      */
     private function migrateFormerSubpage(int $featuresUid, int $powermailUid, SymfonyStyle $io): int
@@ -228,28 +228,24 @@ final class SeedPowermailStudioCommand extends Command
         $conn = $this->pool->getConnectionForTable('pages');
         $features = $conn->select(['uid'], 'pages', [
             'pid' => $root,
-            'slug' => '/features',
+            'slug' => '/extensions',
             'sys_language_uid' => 0,
             'deleted' => 0,
             't3ver_wsid' => 0,
         ])->fetchFirstColumn();
         if (count($features) !== 1) {
-            throw new \RuntimeException('Expected one /features overview below the Desiderio site root.');
+            throw new \RuntimeException('Expected one /extensions overview below the Desiderio site root.');
         }
         $featuresUid = (int)$features[0];
 
-        $parent = $root;
-        foreach (['/desiderio', '/desiderio/extensions', '/desiderio/extensions/powermail'] as $slug) {
-            $matches = $conn->select(['uid'], 'pages', [
-                'pid' => $parent, 'slug' => $slug, 'sys_language_uid' => 0, 'deleted' => 0, 't3ver_wsid' => 0,
-            ])->fetchFirstColumn();
-            if (count($matches) !== 1) {
-                throw new \RuntimeException('Expected one page at ' . $slug);
-            }
-            $parent = (int)$matches[0];
+        $powermail = $conn->select(['uid'], 'pages', [
+            'pid' => $featuresUid, 'slug' => '/extensions/powermail', 'sys_language_uid' => 0, 'deleted' => 0, 't3ver_wsid' => 0,
+        ])->fetchFirstColumn();
+        if (count($powermail) !== 1) {
+            throw new \RuntimeException('Expected one page at /extensions/powermail');
         }
 
-        return [$featuresUid, $parent];
+        return [$featuresUid, (int)$powermail[0]];
     }
 
     private function findFeaturesTeaserUid(int $featuresUid): int
@@ -341,7 +337,8 @@ final class SeedPowermailStudioCommand extends Command
                     }
                 }
             }
-            $current = array_column($this->contentOn($pageUid), 'uid');
+            // The film and its transcript (sitepackage:films:seed) stand between these elements: only their own order counts.
+            $current = array_values(array_intersect(array_column($this->contentOn($pageUid), 'uid'), $ordered));
             if ($ordered !== [] && $current !== $ordered) {
                 $prev = null;
                 foreach ($ordered as $uid) {
@@ -351,7 +348,7 @@ final class SeedPowermailStudioCommand extends Command
             }
         }
 
-        // Place the /desiderio/extensions/powermail link card right after desiderio_benefitcards
+        // Place the /extensions/powermail link card right after desiderio_benefitcards
         $cardUid = $uids['NEW_ps_parent_link'] ?? 0;
         if ($cardUid > 0) {
             $parentContent = $this->contentOn($powermailUid);

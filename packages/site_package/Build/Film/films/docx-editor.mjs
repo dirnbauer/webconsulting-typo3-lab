@@ -29,7 +29,7 @@ export default {
     'docx-editor': {
         name: 'DOCX Editor',
         page: 2081,
-        slug: '/features/docx-editor',
+        slug: '/extensions/docx-editor',
         title: 'DOCX Editor: edit Word files inside TYPO3',
         video: {
             header: 'DOCX Editor in two minutes',

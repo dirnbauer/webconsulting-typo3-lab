@@ -10,7 +10,7 @@ namespace Webconsulting\SitePackage\Features\Shop;
  */
 final class Nook
 {
-    public const string PATH = '/desiderio/extensions/shop';
+    public const string PATH = '/extensions/shop';
     public const int SHOP = 12300;
     public const int PRODUCT = 12301;
     public const int CART = 12302;

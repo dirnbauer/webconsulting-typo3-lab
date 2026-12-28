@@ -1,0 +1,22 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" data-namespace-typo3-fluid="true">
+<f:asset.css identifier="nook-information" href="EXT:site_package/Resources/Public/Css/nook-information.css" />
+<aside class="nook-information nook-certification" id="nook-certification" aria-labelledby="nook-certification-title">
+    <f:if condition="{showLogo}">
+        <img src="{f:uri.resource(path:'EXT:site_package/Resources/Public/Images/guetezeichen-logo.svg')}"
+             width="129" height="88" alt="Österreichisches E-Commerce-Gütezeichen" />
+    </f:if>
+    <div>
+        <small><f:translate key="site_package.nook:ecg.ad" /> · webconsulting business services gmbh</small>
+        <h2 id="nook-certification-title"><f:translate key="site_package.nook:ecg.status" /></h2>
+        <p><f:translate key="site_package.nook:ecg.offer" />
+            <strong>ecg2027</strong>.</p>
+        <p><a href="mailto:office@guetezeichen.at?subject=Zertifizierung%20%E2%80%93%20ecg2027&amp;body=Bitte%20um%20ein%20Angebot%20zur%20Zertifizierung%20meines%20Shops%20mit%2010%20%25%20Rabatt%20%28Code%20ecg2027%29.">office@guetezeichen.at</a></p>
+        <p><f:translate key="site_package.nook:ecg.scope" /></p>
+        <div class="nook-resources">
+            <a href="https://www.guetezeichen.at/unternehmen/kriterien-1/" hreflang="de"><f:translate key="site_package.nook:ecg.criteria" /></a>
+            <a href="https://www.webconsulting.at/blog/recht-fuer-websites-faq#3-agb-onlineshop-und-verbraucherrecht" hreflang="de"><f:translate key="site_package.nook:ecg.guide" /></a>
+            <f:link.page pageUid="12300" section="nook-terms"><f:translate key="site_package.nook:service.terms" /></f:link.page>
+        </div>
+    </div>
+</aside>
+</html>

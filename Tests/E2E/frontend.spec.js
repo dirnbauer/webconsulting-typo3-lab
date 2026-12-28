@@ -4,19 +4,19 @@ import { expect, test } from "@playwright/test";
 const pages = [
   {
     name: "records list",
-    path: "/features/records-list/",
+    path: "/extensions/records-list/",
     modernHeading: true,
     heroHeading: true,
     featureFilm: true,
   },
   {
     name: "Powermail support",
-    path: "/desiderio/forms/support/",
+    path: "/extensions/powermail/forms/support/",
     modernHeading: true,
   },
   {
     name: "blog",
-    path: "/desiderio/extensions/blog",
+    path: "/extensions/blog",
     modernHeading: true,
     heroHeading: true,
     featureFilm: true,
@@ -58,9 +58,8 @@ const MAX_FONT_PRELOADS = 4;
 for (const language of ["en", "de", "zh", "hu"]) {
   test(`blog hero opens Blog classico (${language})`, async ({ page }) => {
     const prefix = language === "en" ? "" : "/" + language;
-    await page.goto(prefix + "/desiderio/extensions/blog/");
-    // Blog classico defaults to German and has no Hungarian translation.
-    const path = { en: "/blog/en/", de: "/blog/", zh: "/blog/zh/", hu: "/blog/" }[language];
+    await page.goto(prefix + "/extensions/blog/");
+    const path = language === "de" ? "/blog/" : `/blog/${language}/`;
     await page.locator("main .hero-saas__actions a[data-variant='outline']").click();
     await expect(page).toHaveURL(path);
     await expect(page).toHaveTitle("Blog classico");
@@ -68,7 +67,7 @@ for (const language of ["en", "de", "zh", "hu"]) {
 
   test(`blog screenshots follow the page language (${language})`, async ({ page }) => {
     const prefix = language === "en" ? "" : "/" + language;
-    await page.goto(prefix + "/desiderio/extensions/blog/");
+    await page.goto(prefix + "/extensions/blog/");
     const suffix = language === "en" ? "" : "-" + language;
     const featured = page.locator("main .gallery__featured-image");
     for (const [index, shot] of ["list", "post", "comments"].entries()) {
@@ -238,7 +237,7 @@ for (const target of pages) {
 }
 
 // The home page sells Desiderio (plan 2026-11-05, D5–D7): of its films only the
-// product film stays. The strategy film stays on /typo3-v14-strategy, the lab
+// product film stays. The strategy film stays on /ai/typo3-v14-strategy, the lab
 // film moves to /resources and the usability talk to /resources/usability-slogans.
 test("the home page carries one film block, the product film", async ({ page, request }) => {
   test.skip(
@@ -269,7 +268,7 @@ test("the lab and resources page plays the lab overview film", async ({ page, re
 });
 
 test("Fluid comments show literal delimiters and the copy button preserves the source", async ({ page }) => {
-  await page.goto("/technical-features/");
+  await page.goto("/desiderio/technology/");
   const code = page.locator('code[data-astro-filename$="feature-grid-3/templates/frontend.html"]');
   const comments = code.locator(".token.comment");
   await expect(comments).toHaveText([/^<!-- config\.yaml .* -->$/, /^<!-- The template .* -->$/]);
@@ -285,8 +284,22 @@ test("Fluid comments show literal delimiters and the copy button preserves the s
   await expect.poll(() => page.evaluate(() => window.copiedSample)).toBe(source);
 });
 
+test("the blog highlight keeps equal padding after the film transcript", async ({ page }) => {
+  await page.goto("/de/extensions/blog/");
+  const highlight = page.locator("main .lab-transcript ~ .content-highlight--muted");
+  await expect(highlight).toBeVisible();
+  for (const density of ["comfortable", "compact", "spacious"]) {
+    await page.locator("body").evaluate((body, value) => body.dataset.density = value, density);
+    const [top, bottom] = await highlight.evaluate(section => {
+      const style = getComputedStyle(section);
+      return [style.paddingTop, style.paddingBottom];
+    });
+    expect(top, density).toBe(bottom);
+  }
+});
+
 test("the Innesto steps keep their panel padding after the film transcript", async ({ page }) => {
-  await page.goto("/innesto-demo/");
+  await page.goto("/desiderio/innesto/demo/");
   const steps = page.locator("main .lab-transcript ~ .how-to-steps");
   await expect(steps.locator(".how-to-steps__headline")).toBeVisible();
   for (const density of ["comfortable", "compact", "spacious"]) {
@@ -305,7 +318,7 @@ test("the Innesto steps keep their panel padding after the film transcript", asy
 });
 
 test("German context editing pairs the opening film with its screenshot and an expandable transcript", async ({ page }) => {
-  const response = await page.goto("/de/features/context-edit-records/");
+  const response = await page.goto("/de/extensions/context-edit-records/");
   expect(response.status()).toBe(200);
   const stage = page.locator("main .lab-film-stage");
   await expect(stage.locator(".hero-saas__headline")).toHaveCSS("text-align", "center");
@@ -318,4 +331,18 @@ test("German context editing pairs the opening film with its screenshot and an e
   await trigger.press("Enter");
   await expect(trigger).toHaveAttribute("aria-expanded", "true");
   await expect(lines.nth(1)).toBeVisible();
+});
+
+test("Hungarian Blog classico keeps the article, author and comment form in Hungarian", async ({ page }) => {
+  await page.goto("/blog/hu/");
+  const title = "Fűszernövények vetése az erkélyen";
+  await page.getByRole("link", { name: title, exact: true }).first().click();
+  await expect(page).toHaveURL("/blog/hu/fuszernovenyek-vetese-az-erkelyen");
+  await expect(page.locator("html")).toHaveAttribute("lang", "hu-HU");
+  await expect(page.locator("h1")).toHaveText(title);
+  await expect(page.getByText("Fűszernövények kezdőknek", { exact: true })).toBeVisible();
+  const author = page.locator("[data-blog-author] [itemprop=description]");
+  await expect(author).toHaveAttribute("lang", "hu-HU");
+  await expect(author).toContainText("A Desiderio blogsablonjait");
+  await expect(page.getByRole("button", { name: "Hozzászólás küldése" })).toBeVisible();
 });

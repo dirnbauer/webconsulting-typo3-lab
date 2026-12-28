@@ -44,7 +44,7 @@ use TYPO3\CMS\Core\Utility\GeneralUtility;
  * Placements: without `placements` the film goes on the page with its
  * `slug`, after the intro. With them it goes on every page listed:
  *
- *     "placements": [{"slug": "/typo3-v14-strategy"}, {"slug": "/", "after": {"header": "Five points …"}}]
+ *     "placements": [{"slug": "/ai/typo3-v14-strategy"}, {"slug": "/", "after": {"header": "Five points …"}}]
  *
  * A placement with `after.header` puts the video right after the first
  * default-language element in colPos 0 of that page whose header is exactly
@@ -66,7 +66,7 @@ use TYPO3\CMS\Core\Utility\GeneralUtility;
  * and `caption` (the quiet note below the player, default empty).
  *
  * Links to pages of the Desiderio site in `description` and `caption` are
- * written as `{{page:<slug>}}` (`{{page:typo3-v14-strategy}}`); the seeder
+ * written as `{{page:<slug>}}` (`{{page:ai/typo3-v14-strategy}}`); the seeder
  * replaces each with `t3://page?uid=<uid>` of the default-language page with
  * that slug, so TYPO3 renders it in the reader's language. A slug the site
  * does not have stops the film with an error.

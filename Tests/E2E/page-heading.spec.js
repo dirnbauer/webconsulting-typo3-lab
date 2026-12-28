@@ -12,7 +12,7 @@ const pages = [
   { name: "news detail in a blog tree", path: "/blog/news/detail/article/basket-makers-see-early-easter-demand-from-local-markets" },
   { name: "news detail in a blog tree (en)", path: "/blog/en/news/detail/article/basket-makers-see-early-easter-demand-from-local-markets" },
   { name: "news detail", path: "/resources/news/article/inline-editing-for-every-element/" },
-  { name: "RTE combinations", path: "/content-types/rte-combinations/" },
+  { name: "RTE combinations", path: "/desiderio/content-elements/rte-combinations/" },
   { name: "content page", path: "/desiderio-corporate-starter/advisory-services/" },
 ];
 
@@ -33,7 +33,7 @@ for (const target of pages) {
 // hidden from assistive technology (hidden, aria-hidden) are left out;
 // screen-reader-only ones count, as a screen reader announces them.
 const listPages = [
-  ...["/blog/", "/blog/en/", "/blog/zh/"].flatMap((root) => [
+  ...["/blog/", "/blog/en/", "/blog/zh/", "/blog/hu/"].flatMap((root) => [
     root,
     `${root}category/category/typo3`,
     `${root}tag/tag/easter`,
@@ -79,6 +79,7 @@ for (const [path, title] of [
   ["/blog/", "Blog classico"],
   ["/blog/en/", "Blog classico"],
   ["/blog/zh/", "Blog classico"],
+  ["/blog/hu/", "Blog classico"],
   ["/14/", "TYPO3 v14 blog"],
   ["/camino/", "Camino"],
   ["/astryx-typo3/", "Astryx"],

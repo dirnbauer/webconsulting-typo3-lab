@@ -279,9 +279,9 @@ final class SiteTranslator
             $columns = $GLOBALS['TCA']['pages']['columns'] ?? [];
             $changes = [...$changes, ...self::excludedScalarChanges(is_array($columns) ? $columns : [], $source, $translation)];
             $changes = [...$changes, ...self::linkChanges(is_array($columns) ? $columns : [], $source, $translation, fn(string $link): ?string => $this->memory->entry($link))];
-            // A new translation gets the address of its source under the
-            // language prefix (/de/features/…); existing addresses stay.
-            if ($isNew) {
+            // Keep the source path under the language prefix unless the
+            // site explicitly translates page slugs in the loop above.
+            if ($isNew && !$this->scope->translates('pages', 'slug')) {
                 $this->addChange($changes, $translation, 'slug', $this->string($source['slug'] ?? ''));
             }
             if ($changes !== [] && $translationUid !== null) {
@@ -331,6 +331,13 @@ final class SiteTranslator
                     $wanted = $this->translatedValue($table, $name, $value, $role, $where);
                 }
                 $this->addChange($changes, $translation, $name, $wanted);
+                // DataHandler otherwise replaces synchronized text (e.g. news
+                // descriptions) with the original, even on an explicit update.
+                if (isset($changes[$name]) && $wanted !== $value && $this->scope->translates($table, $name)
+                    && ($field->getConfiguration()['behaviour']['allowLanguageSynchronization'] ?? false)
+                ) {
+                    $changes['l10n_state'][$name] = 'custom';
+                }
             }
             foreach ($this->scope->flexFormFields[$table] ?? [] as $flexField => $keys) {
                 $flexForm = self::translateFlexFormValues(

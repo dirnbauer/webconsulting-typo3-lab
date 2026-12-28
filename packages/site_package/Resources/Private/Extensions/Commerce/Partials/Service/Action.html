@@ -5,6 +5,10 @@
     <input type="hidden" name="nook" value="{action}" />
     <input type="hidden" name="token" value="{order.tokens.{action}}" />
     <input type="hidden" name="order" value="{order.uid}" />
+    <f:if condition="{action} == 'withdraw' && {order.invoice_sent_at} && {order.tokens.verify}">
+        <label class="nook-check"><input type="checkbox" name="emailAck" value="1" />
+            <f:translate key="site_package.nook:service.emailAck" /></label>
+    </f:if>
     <f:if condition="{number}">
         <f:then>
             <d:atom.button type="submit" variant="outline" class="nook-download" attributes="{data-service:action}">

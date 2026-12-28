@@ -22,12 +22,12 @@ const view = async (path, size = {}) => {
 
 try {
     if (wanted('list')) {
-        const page = await view('/desiderio/extensions/glossary/terms/');
+        const page = await view('/extensions/glossary/terms/');
         await region(page, file('list'), { at: page.locator('a[href$="#A" i], nav a').filter({ hasText: /^\s*A\s*$/ }).first(), left: 24, top: 30, width: 1024, text: page.getByRole('link', { name: 'Accessibility tree' }).first() });
         await page.context().close();
     }
     if (wanted('text')) {
-        const page = await view('/desiderio/extensions/glossary/in-text/', { width: 720 });
+        const page = await view('/extensions/glossary/in-text/', { width: 720 });
         const heading = page.getByRole('heading', { name: 'Writing in the backend' }).first();
         const term = page.getByRole('button', { name: 'page tree' }).first();
         await region(page, file('text'), { at: heading, left: 28, top: 40, width: 720, text: term });
@@ -41,12 +41,12 @@ try {
         await page.context().close();
     }
     if (wanted('rules')) {
-        const page = await view('/desiderio/extensions/glossary/in-text/', { width: 900 });
+        const page = await view('/extensions/glossary/in-text/', { width: 900 });
         await region(page, file('rules'), { at: page.getByText('What is linked and what is not').first(), left: 60, top: 170, width: 860, text: page.getByText('Only the first mention of a term').first() });
         await page.context().close();
     }
     if (wanted('term')) {
-        const page = await view('/desiderio/extensions/glossary/terms/page-tree/', { width: 760 });
+        const page = await view('/extensions/glossary/terms/page-tree/', { width: 760 });
         await region(page, file('term'), { at: page.getByRole('heading', { name: 'Page tree' }).first(), left: 28, top: 20, width: 760, text: page.getByText('page trees').first() });
         await page.context().close();
     }

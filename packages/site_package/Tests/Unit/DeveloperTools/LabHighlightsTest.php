@@ -21,7 +21,7 @@ final class LabHighlightsTest extends TestCase
         self::assertCount(1, $section->pages());
         $records = $section->payload(123)['records'];
         self::assertSame(123, $records[0]['pid']);
-        self::assertSame('/resources/hosting-with-coolify', $records[0]['set']['slug']);
+        self::assertSame('/developers/hosting-with-coolify', $records[0]['set']['slug']);
         self::assertCount(3, array_filter($records, static fn (array $record): bool => isset($record['files']['media'][0])));
         $workflow = array_column($records, 'set', 'key')[DeveloperToolsPayload::elementKey('hosting', 'kaniko')];
         self::assertSame('sitepackage_upgradeworkflow', $workflow['CType']);
@@ -104,19 +104,19 @@ final class LabHighlightsTest extends TestCase
     }
 
     #[DataProvider('languages')]
-    public function testTranslationsPreserveTheThreeDifferentFormLinks(string $language): void
+    public function testHomepageAndExtensionsCopyIsTranslatedAndNamesNoNumber(string $language): void
     {
         $memory = TranslationMemory::fromFiles(self::RESOURCES . 'Private/Data/Translations/desiderio/' . $language . '.json', $language);
         foreach (DeveloperToolsPayload::hosting()->memory($language) as $source => $translation) {
             self::assertSame($translation, $memory->translate($source), $source);
         }
         $home = json_decode((string)file_get_contents(self::RESOURCES . 'Private/Data/Content/desiderio/lab-home.json'), true, 512, JSON_THROW_ON_ERROR);
-        self::assertCount(6, $home['cards']);
-        $text = str_replace(['@/features/powermail-studio', '@/desiderio/extensions/powermail', '@/ai/jev'], ['t3://page?uid=41', 't3://page?uid=42', 't3://page?uid=43'], $home['cards'][3]['description']);
-        $translated = $memory->translate($text);
-        self::assertNotNull($translated);
-        preg_match_all('/uid=(\d+)/', $translated, $matches);
-        self::assertSame(['41', '42', '43'], $matches[1]);
+        foreach ([$home['catalogue'], $home['extensions']['hero'], $home['extensions']['page']] as $copy) {
+            foreach ($copy as $source) {
+                self::assertNotNull($memory->translate($source), $source);
+                self::assertDoesNotMatchRegularExpression('/\b\d+ (?:website )?(?:tools|extensions|features)/i', $source, 'The feature list counts, the copy does not.');
+            }
+        }
     }
 
     public function testBothGenerationsOfCreditsLinkToLufoxAndMendel(): void

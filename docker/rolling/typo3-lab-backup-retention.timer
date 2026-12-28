@@ -1,0 +1,10 @@
+[Unit]
+Description=Expire TYPO3 Lab pre-change backups after seven days
+
+[Timer]
+# After the nightly host backup, which reads the same directory.
+OnCalendar=*-*-* 06:50:00 UTC
+Persistent=true
+
+[Install]
+WantedBy=timers.target

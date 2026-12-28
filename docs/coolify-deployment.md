@@ -318,6 +318,34 @@ Work on `develop` (or a feature branch merged into it) and merge `develop`
 into `main` to go live. The images live in
 `gitlab.webconsulting.at:5050/extensions/webconsulting-typo3-lab/{web,solr}`.
 
+### Solr dependency reviews
+
+Renovate requires dashboard approval for the Solr Dockerfile and the TYPO3
+Solr extension. It opens draft infrastructure merge requests. Keep them out
+of routine web dependency merges, including changes to image digests.
+Before merging, check the extension and configset pins with
+`php Build/Scripts/check-deploy-pins.php` and plan the infrastructure release.
+
+Use a separately reviewed Solr image pinned to the build revision. Under the
+rollout lock, identify the serving index, back up the standby and update it
+first. Compare each core's index version and document counts by site and type,
+verify search in all four languages and keep the previous image for rollback.
+Switch traffic only to a verified index. Repeat for the other instance and
+check that both now use the same image, with distinct original data volumes.
+Verify the serving slot and rollback snapshot before accepting the exact
+reviewed change for the web release. Routine deployments still reject any
+difference in the protected inputs.
+
+Solr 10.1 moved the text-to-vector parser and processor factory. The image
+adapts the two class names in the EXT:solr 14.0.4 configset for fresh volumes.
+For an existing 10.0 volume, stop and back up the inactive generation first.
+Apply the same two substitutions in its own
+`configsets/ext_solr_14_0_0/conf/solrconfig.xml` before starting 10.1. Preserve
+each generation's highlighting settings. On downgrade restore the matching
+10.0 data and config together. Verify all four cores, including replication
+index versions, before switching. DDEV still consumes the original upstream
+configset with Solr 10.0.
+
 ### Rolling web releases
 
 `deploy-production` sets only `LAB_ROLLING_RELEASE=<job-id>-<full-sha>` in
@@ -336,10 +364,12 @@ registry pull credential. An image cannot update its own controller.
 ```sh
 cd docker/rolling
 install -d -m 700 /var/lib/typo3-lab-rollout/bin
-install -m 600 rollout.py reindex.py solr_slots.py schema.php retain_images.py /var/lib/typo3-lab-rollout/bin/
-install -m 644 typo3-lab-{rollout,retention}.{service,timer} /etc/systemd/system/
+install -m 600 rollout.py reindex.py solr_slots.py schema.php retain_images.py retain_backups.py /var/lib/typo3-lab-rollout/bin/
+install -m 700 scheduler-run /var/lib/typo3-lab-rollout/bin/
+install -m 644 typo3-lab-{rollout,retention,backup-retention}.{service,timer} /etc/systemd/system/
+install -m 644 typo3-lab-scheduler.cron /etc/cron.d/typo3-lab-scheduler
 systemctl daemon-reload
-systemctl enable --now typo3-lab-rollout.timer typo3-lab-retention.timer
+systemctl enable --now typo3-lab-rollout.timer typo3-lab-retention.timer typo3-lab-backup-retention.timer
 journalctl -u typo3-lab-rollout.service -n 40
 ```
 
@@ -357,6 +387,24 @@ back-to-back rollouts hold the lock and starve the timer. With less than 15 GB
 free it also drops the two local fallbacks. Treat those as a cache: Coolify's
 own cleanup of coolify-01 (05:50 and 17:50 UTC) removes every unused image.
 The registry copy is what a rollback relies on.
+
+`typo3-lab-backup-retention.timer` removes pre-change backups below
+`/var/backups/typo3-lab/` daily at 06:50 UTC once nothing in them has changed for
+seven days. The five newest always stay. To keep one longer, create an empty file
+named `KEEP` in its directory. Preview with
+`python3 -B /var/lib/typo3-lab-rollout/bin/retain_backups.py`. The nightly lab
+backups in S3 and Google Drive are separate and unaffected.
+
+`/etc/cron.d/typo3-lab-scheduler` calls `scheduler-run` every minute. It runs the
+due TYPO3 Scheduler tasks in the active web release and skips the minute while a
+rollout or a Solr rebuild is in progress. Cron ignores file names with a dot, so
+install the file without its `.cron` suffix. Read the task output with
+`journalctl -t typo3-lab-scheduler` (no entries means no task printed anything)
+and list the tasks with `/var/lib/typo3-lab-rollout/bin/scheduler-run scheduler:list`.
+To pause all tasks, move the file out of `/etc/cron.d`. The daily "Force
+Re-Indexing" task of the Astryx site is disabled on purpose: it empties that
+site's page index until the next queue run, and the queue worker already picks up
+changes every two hours.
 
 The previous web keeps serving whilst the next web and workers warm private
 caches. Sessions, uploads and Fileadmin stay shared. Database page caches are
@@ -472,8 +520,9 @@ turns that the last stop interrupted as failed
 (`sitepackage:ai-chat:release-interrupted`, `TYPO3_CHAT_RELEASE=0` to skip),
 and last starts `TYPO3_CHAT_WORKERS` (default 2, `0` for none) supervised loops of
 `ai-chat:worker`: the chat cannot start a PHP process from a mod_php request.
-There is no cron daemon here to run a scheduler task, and at start nothing can
-be mid-turn. For the same reason it runs `agentnexus:cleanup`
+There is no cron daemon in the container: the host runs the Scheduler, see
+"Rolling web releases". At start nothing can be mid-turn. The start also runs
+`agentnexus:cleanup`
 (`TYPO3_AGENTNEXUS_CLEANUP=0`), the data-only upgrade wizards named in the
 entrypoint (nr-llm's trust zone, API timeout and embedding sizes,
 nr-mcp-agent's approval notice, `nrMcpAgent_migrateMessagesToTable` and, after

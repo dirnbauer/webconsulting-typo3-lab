@@ -63,7 +63,7 @@ final class TalkOrderingTest extends TestCase
         self::assertSame(5, TalkOrdering::cardAnchor($inPlace, 50));
         self::assertTrue(TalkOrdering::cardInPlace($inPlace, 50, 5));
 
-        // A card that a seeder appended after the call to action (/features, /software) moves before it.
+        // A card that a seeder appended after the call to action (/extensions, /software) moves before it.
         $appended = [
             ['uid' => 1, 'rowDescription' => '', 'CType' => 'desiderio_hero'],
             ['uid' => 4, 'rowDescription' => '', 'CType' => 'desiderio_blogteasers'],

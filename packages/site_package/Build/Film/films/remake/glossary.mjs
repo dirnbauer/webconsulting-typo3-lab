@@ -24,7 +24,7 @@ export default Object.fromEntries([hubFilm({
     title: 'Explain terms where they are read',
     audience: 'For editors whose texts need technical terms.',
     page: 10929,
-    slug: '/desiderio/extensions/glossary',
+    slug: '/extensions/glossary',
     url: URL,
     accent: '#b9e6a5',
     music: 'calm',

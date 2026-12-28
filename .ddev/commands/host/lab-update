@@ -68,6 +68,10 @@ ddev exec php -d memory_limit=1536M vendor/bin/typo3 language:update de --no-int
 # wrote 28,043 rows (127 MB) without it.
 reseed=(env SITEPACKAGE_RESEED_WITHOUT_HISTORY=1)
 
+# Page paths first: the seeders below look their pages up by slug. The
+# DataHandler moves the pages, and EXT:redirects records the old addresses.
+echo "==> Menu order, page paths and redirects"
+ddev exec "${reseed[@]}" vendor/bin/typo3 sitepackage:desiderio-navigation --apply --no-interaction
 echo "==> Refreshing Desiderio styleguide seed content"
 ddev exec "${reseed[@]}" vendor/bin/typo3 desiderio:styleguide:seed --no-interaction
 # The styleguide seed replaces content in every language, which takes the
@@ -83,25 +87,24 @@ ddev exec "${reseed[@]}" vendor/bin/typo3 webcon-jev:examples:seed --no-interact
 # Text & Media before the translations are made.
 echo "==> Using Desiderio elements on the remaining subpages"
 ddev exec "${reseed[@]}" vendor/bin/typo3 sitepackage:classic-text:convert --no-interaction
-# The Developer tools section (/developer-tools after /software in the main
-# menu) is lab-owned: its pages come from YAML in site_package and survive a
-# styleguide seed, but its order after /software is checked again here. It
-# runs before the translation step, which translates it with the rest.
+# The Developers section (/developers) is lab-owned: its pages come from YAML
+# in site_package and survive a styleguide seed. It runs before the
+# translation step, which translates it with the rest.
 echo "==> Developer tools section"
 ddev exec "${reseed[@]}" vendor/bin/typo3 sitepackage:seed-developer-tools --no-interaction
 ddev exec "${reseed[@]}" vendor/bin/typo3 sitepackage:seed-developer-tools --practice --no-interaction
-# Move existing demo pages before the topic seed looks up their new paths.
-echo "==> Styled extensions and other extension topics"
-ddev exec "${reseed[@]}" vendor/bin/typo3 sitepackage:desiderio-navigation --apply --no-interaction
+echo "==> Extension topics"
 ddev exec "${reseed[@]}" vendor/bin/typo3 sitepackage:seed-developer-tools --feature=all --no-interaction
+# The film of Powermail Studio needs its page.
+echo "==> Powermail Studio"
+ddev exec "${reseed[@]}" vendor/bin/typo3 sitepackage:seed-powermail-studio --no-interaction
 # The styleguide seed deletes every Desiderio element on its pages, the
 # overview films and their transcripts too.
 echo "==> Putting the overview films back on their pages"
 ddev exec "${reseed[@]}" vendor/bin/typo3 sitepackage:films:seed --no-interaction
-# The lab home links to both pages by slug. Restore them before applying
+# The lab home links to these pages by slug. Restore them before applying
 # the lab copy to the freshly seeded Desiderio elements.
-echo "==> Powermail Studio, hosting guide and lab highlights"
-ddev exec "${reseed[@]}" vendor/bin/typo3 sitepackage:seed-powermail-studio --no-interaction
+echo "==> Hosting guide and lab highlights"
 ddev exec "${reseed[@]}" vendor/bin/typo3 sitepackage:seed-developer-tools --hosting --no-interaction
 ddev exec "${reseed[@]}" vendor/bin/typo3 sitepackage:seed-developer-tools --architecture --no-interaction
 # Events of the extension topics: the translation step translates their
@@ -109,6 +112,9 @@ ddev exec "${reseed[@]}" vendor/bin/typo3 sitepackage:seed-developer-tools --arc
 echo "==> Events of the extension topics"
 ddev exec "${reseed[@]}" vendor/bin/typo3 sitepackage:seed-events --no-interaction
 ddev exec "${reseed[@]}" vendor/bin/typo3 sitepackage:apply-lab-highlights --no-interaction
+# Every feature with a screenshot, on the home page and on /extensions. The
+# styleguide seed brings back the blocks this replaces, so they are hidden again.
+ddev exec "${reseed[@]}" vendor/bin/typo3 sitepackage:seed-feature-catalogue --no-interaction
 # The pages a newsletter sign-up ends on, the Powermail sample form and the
 # sample issue. It needs the topic pages (the issue is made of them) and comes
 # before the translation step, which translates the introductions. The command
@@ -121,6 +127,9 @@ ddev exec "${reseed[@]}" WEBCON_NEWSLETTER_FORCE_DRYRUN=1 vendor/bin/typo3 sitep
 # the English text, so they survive the new uids of a reseed.
 echo "==> Translating the Desiderio site (de, zh, hu)"
 ddev exec "${reseed[@]}" vendor/bin/typo3 sitepackage:content:translate --site=desiderio --no-interaction
+# Blog classico has a German source. Its English and Chinese versions use separate payloads.
+echo "==> Translating Blog classico (hu)"
+ddev exec "${reseed[@]}" vendor/bin/typo3 sitepackage:content:translate --site=blog-classico --languages=hu --fail-on-missing --no-interaction
 ddev exec "${reseed[@]}" php packages/site_package/Build/Scripts/localize-newsletter-gallery.php --apply
 # Sample records that bring their own translations. They need the translated
 # pages above.
@@ -132,12 +141,22 @@ done
 ddev exec "${reseed[@]}" vendor/bin/typo3 sitepackage:seed-autotranslate --translate-de-local --no-interaction
 # Translate the new shop pages. The shop seeder already localized the products and image descriptions.
 ddev exec "${reseed[@]}" vendor/bin/typo3 sitepackage:content:translate --site=desiderio --pages=12300 --recursive --tables=pages,tt_content --no-interaction
+# The seeders write their own page titles and append new pages. The menu file
+# has the last word on order, labels and hints, in every language.
+echo "==> Menu order and labels"
+ddev exec "${reseed[@]}" vendor/bin/typo3 sitepackage:desiderio-navigation --apply --no-interaction
 # The reseed creates the start page's elements anew, as full-width tiles. The
 # start page is "Stage and Wall": its backend layout and the tile widths of
 # the design are put back (idempotent; translations follow the default
 # language when the page renders).
 echo "==> Start page: Stage and Wall"
 ddev exec "${reseed[@]}" vendor/bin/typo3 sitepackage:home:stage-wall --no-interaction
+# Agent Nexus showcase: Poppy native pages first, then the modern animated
+# stages and protocol comparison (which takes over plain intro elements, so
+# it always runs after agentnexus:seed-site and sitepackage:seed-poppy).
+echo "==> Agent Nexus: Poppy and modern showcase stages"
+ddev exec "${reseed[@]}" vendor/bin/typo3 sitepackage:seed-poppy --no-interaction
+ddev exec "${reseed[@]}" vendor/bin/typo3 sitepackage:seed-agent-nexus-modern --no-interaction
 
 # Legacy URLs from when Desiderio lived below /desiderio/ keep working: each
 # points at the page that holds that content now, resolved by slug at run time
@@ -153,19 +172,19 @@ redirects=()
 # Pairs of "legacy path|current slug". A plain list rather than an associative
 # array: macOS ships bash 3.2, where `declare -A` does not exist.
 slug_map='
-/desiderio/content-types/content-editorial|/content-types/content-editorial
-/desiderio/content-types/leads-conversion|/content-types/leads-conversion
-/desiderio/content-types/data-dashboards|/content-types/data-dashboards
-/desiderio/content-types/features-benefits|/content-types/features-benefits
-/desiderio/content-types/footers-utility-areas|/content-types/footers-utility-areas
-/desiderio/content-types/hero-landing-intros|/content-types/hero-landing-intros
-/desiderio/content-types/navigation-wayfinding|/content-types/navigation-wayfinding
-/desiderio/content-types/plans-pricing|/content-types/plans-pricing
-/desiderio/content-types/trust-social-proof|/content-types/trust-social-proof
-/desiderio/content-types/people-team|/content-types/people-team
-/desiderio/target-groups/for-agencies-integrators/|/target-groups/for-agencies
-/desiderio/target-groups/for-in-house-marketing-product-teams/|/target-groups/for-inhouse-teams
-/desiderio/target-groups/for-freelancers-solo-developers/|/target-groups/for-freelancers
+/desiderio/content-types/content-editorial|/desiderio/content-elements/content-editorial
+/desiderio/content-types/leads-conversion|/desiderio/content-elements/leads-conversion
+/desiderio/content-types/data-dashboards|/desiderio/content-elements/data-dashboards
+/desiderio/content-types/features-benefits|/desiderio/content-elements/features-benefits
+/desiderio/content-types/footers-utility-areas|/desiderio/content-elements/footers-utility-areas
+/desiderio/content-types/hero-landing-intros|/desiderio/content-elements/hero-landing-intros
+/desiderio/content-types/navigation-wayfinding|/desiderio/content-elements/navigation-wayfinding
+/desiderio/content-types/plans-pricing|/desiderio/content-elements/plans-pricing
+/desiderio/content-types/trust-social-proof|/desiderio/content-elements/trust-social-proof
+/desiderio/content-types/people-team|/desiderio/content-elements/people-team
+/desiderio/target-groups/for-agencies-integrators/|/pricing/packages/for-agencies
+/desiderio/target-groups/for-in-house-marketing-product-teams/|/pricing/packages/for-inhouse-teams
+/desiderio/target-groups/for-freelancers-solo-developers/|/pricing/packages/for-freelancers
 '
 while IFS='|' read -r source_path slug; do
   [ -n "${source_path}" ] || continue
@@ -244,7 +263,7 @@ ddev exec composer show --direct --no-interaction \
   | awk '/^(webconsulting|dirnbauer|sgalinski|studiomitte|hn|in2code|georgringer|t3g|apache-solr-for-typo3)\// { print }'
 
 echo "Done. If a browser tab still shows old CSS, hard-refresh it; TYPO3 and published extension assets are updated."
-echo "Not reseeded here: the corporate starter, the element library folders, Astryx and Agent Nexus (see docs/content/seeding.md)."
+echo "Not reseeded here: the corporate starter, the element library folders, Astryx and agentnexus:seed-site (see docs/content/seeding.md)."
 
 if [ "${cleanup_status}" -ne 0 ]; then
   echo "lab-update FAILED: the database cleanup exited ${cleanup_status}; read ${cleanup_report} (ddev exec cat ${cleanup_report})." >&2

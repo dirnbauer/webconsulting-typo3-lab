@@ -1,0 +1,215 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:1.2" version="1.2">
+  <file source-language="en" target-language="de" datatype="plaintext" original="EXT:scheduler_advisor/Resources/Private/Language/module.xlf" product-name="scheduler_advisor">
+    <body>
+      <trans-unit id="title">
+        <source>Recommended tasks</source>
+        <target state="final">Empfohlene Aufgaben</target>
+      </trans-unit>
+      <trans-unit id="short_description">
+        <source>Scheduler recommendations</source>
+        <target state="final">Scheduler-Empfehlungen</target>
+      </trans-unit>
+      <trans-unit id="description">
+        <source>Based on your extensions, site languages and settings, these recurring tasks are missing. Select the ones you need.</source>
+        <target state="final">Gemessen an Erweiterungen, Website-Sprachen und Einstellungen fehlen diese wiederkehrenden Aufgaben. Wählen Sie die benötigten aus.</target>
+      </trans-unit>
+      <trans-unit id="essential">
+        <source>Essential</source>
+        <target state="final">Unverzichtbar</target>
+      </trans-unit>
+      <trans-unit id="recommended">
+        <source>Recommended</source>
+        <target state="final">Empfehlenswert</target>
+      </trans-unit>
+      <trans-unit id="optional">
+        <source>Optional</source>
+        <target state="final">Bei Bedarf</target>
+      </trans-unit>
+      <trans-unit id="review">
+        <source>Ask AI for a second opinion</source>
+        <target state="final">KI um Einschätzung bitten</target>
+      </trans-unit>
+      <trans-unit id="privacy">
+        <source>Sends missing job IDs, priorities and schedules to the configured provider. Usage may incur charges.</source>
+        <target state="final">Sendet Kennungen, Prioritäten und Zeitpläne fehlender Aufgaben an den eingerichteten Anbieter. Dabei können Kosten entstehen.</target>
+      </trans-unit>
+      <trans-unit id="unavailable">
+        <source>For an optional AI review, set an active nr_llm configuration in Scheduler Advisor settings.</source>
+        <target state="final">Für eine optionale KI-Einschätzung hinterlegen Sie in Scheduler Advisor eine aktive nr_llm-Konfiguration.</target>
+      </trans-unit>
+      <trans-unit id="picks">
+        <source>AI review priorities</source>
+        <target state="final">Was Sie laut KI zuerst prüfen sollten</target>
+      </trans-unit>
+      <trans-unit id="aiCheck">
+        <source>Before enabling</source>
+        <target state="final">Vor der Aktivierung</target>
+      </trans-unit>
+      <trans-unit id="aiNote">
+        <source>Based on the task catalog. Your selection is unchanged.</source>
+        <target state="final">Grundlage ist der Aufgabenkatalog. Ihre Auswahl bleibt unverändert.</target>
+      </trans-unit>
+      <trans-unit id="create">
+        <source>Create selected tasks</source>
+        <target state="final">Auswahl anlegen</target>
+      </trans-unit>
+      <trans-unit id="hint">
+        <source>New tasks start disabled, so you can review the schedule and retention period in Scheduler first.</source>
+        <target state="final">Neue Aufgaben sind zunächst deaktiviert. So können Sie Zeitplan und Löschfrist zuerst im Scheduler prüfen.</target>
+      </trans-unit>
+      <trans-unit id="all">
+        <source>Select all</source>
+        <target state="final">Alle auswählen</target>
+      </trans-unit>
+      <trans-unit id="multilingual">
+        <source>Multilingual site</source>
+        <target state="final">Mehrsprachige Website</target>
+      </trans-unit>
+      <trans-unit id="empty">
+        <source>No missing tasks in this group.</source>
+        <target state="final">In dieser Gruppe fehlt keine Aufgabe.</target>
+      </trans-unit>
+      <trans-unit id="existing">
+        <source>Already in Scheduler</source>
+        <target state="final">Bereits im Scheduler</target>
+      </trans-unit>
+      <trans-unit id="disabled">
+        <source>Disabled</source>
+        <target state="final">Deaktiviert</target>
+      </trans-unit>
+      <trans-unit id="cron">
+        <source>For tasks to run on time, the server must run this command every minute:</source>
+        <target state="final">Damit Aufgaben pünktlich laufen, muss der Server diesen Befehl jede Minute ausführen:</target>
+      </trans-unit>
+      <trans-unit id="created">
+        <source>Created %d disabled tasks. Open Scheduler to review and enable them.</source>
+        <target state="final">%d deaktivierte Aufgaben angelegt. Im Scheduler prüfen und aktivieren.</target>
+      </trans-unit>
+      <trans-unit id="none">
+        <source>No new tasks selected.</source>
+        <target state="final">Keine neuen Aufgaben ausgewählt.</target>
+      </trans-unit>
+      <trans-unit id="failed">
+        <source>Creation stopped. Check the tasks already saved before retrying.</source>
+        <target state="final">Anlegen abgebrochen. Prüfen Sie vor dem nächsten Versuch die gespeicherten Aufgaben.</target>
+      </trans-unit>
+      <trans-unit id="aiFailed">
+        <source>AI review unavailable. The local recommendations and your selection are unchanged.</source>
+        <target state="final">KI-Einschätzung nicht verfügbar. Lokale Empfehlungen und Auswahl bleiben unverändert.</target>
+      </trans-unit>
+      <trans-unit id="daily">
+        <source>Daily</source>
+        <target state="final">Täglich</target>
+      </trans-unit>
+      <trans-unit id="minute">
+        <source>Every minute</source>
+        <target state="final">Jede Minute</target>
+      </trans-unit>
+      <trans-unit id="minutes">
+        <source>Every %d minutes</source>
+        <target state="final">Alle %d Minuten</target>
+      </trans-unit>
+      <trans-unit id="sunday">
+        <source>Sundays</source>
+        <target state="final">Sonntags</target>
+      </trans-unit>
+      <trans-unit id="hourly">
+        <source>Hourly</source>
+        <target state="final">Stündlich</target>
+      </trans-unit>
+      <trans-unit id="essentialText">
+        <source>Without these, functions stall or data stays longer than it should.</source>
+        <target state="final">Ohne sie bleiben Funktionen stehen oder Daten zu lange gespeichert.</target>
+      </trans-unit>
+      <trans-unit id="recommendedText">
+        <source>Keep the system tidy and up to date.</source>
+        <target state="final">Halten das System aufgeräumt und aktuell.</target>
+      </trans-unit>
+      <trans-unit id="optionalText">
+        <source>Useful in some projects. Check first whether you need them.</source>
+        <target state="final">In manchen Projekten nützlich. Prüfen Sie zuerst den Bedarf.</target>
+      </trans-unit>
+      <trans-unit id="clear">
+        <source>Clear selection</source>
+        <target state="final">Auswahl aufheben</target>
+      </trans-unit>
+      <trans-unit id="selected">
+        <source>%d selected</source>
+        <target state="final">%d ausgewählt</target>
+      </trans-unit>
+      <trans-unit id="filter">
+        <source>Filter tasks</source>
+        <target state="final">Aufgaben filtern</target>
+      </trans-unit>
+      <trans-unit id="filterHint">
+        <source>Name, extension or command</source>
+        <target state="final">Name, Erweiterung oder Befehl</target>
+      </trans-unit>
+      <trans-unit id="noMatch">
+        <source>No task matches this filter.</source>
+        <target state="final">Keine Aufgabe passt zu diesem Filter.</target>
+      </trans-unit>
+      <trans-unit id="task">
+        <source>Task</source>
+        <target state="final">Aufgabe</target>
+      </trans-unit>
+      <trans-unit id="detected">
+        <source>Suggested because of</source>
+        <target state="final">Vorgeschlagen wegen</target>
+      </trans-unit>
+      <trans-unit id="schedule">
+        <source>Schedule</source>
+        <target state="final">Zeitplan</target>
+      </trans-unit>
+      <trans-unit id="status">
+        <source>Status</source>
+        <target state="final">Status</target>
+      </trans-unit>
+      <trans-unit id="active">
+        <source>Active</source>
+        <target state="final">Aktiv</target>
+      </trans-unit>
+      <trans-unit id="edit">
+        <source>Edit task</source>
+        <target state="final">Aufgabe bearbeiten</target>
+      </trans-unit>
+      <trans-unit id="settings">
+        <source>Settings</source>
+        <target state="final">Einstellungen</target>
+      </trans-unit>
+      <trans-unit id="openScheduler">
+        <source>Open Scheduler</source>
+        <target state="final">Scheduler öffnen</target>
+      </trans-unit>
+      <trans-unit id="noCron">
+        <source>No automatic Scheduler run in the last hour</source>
+        <target state="final">Kein automatischer Scheduler-Lauf in der letzten Stunde</target>
+      </trans-unit>
+      <trans-unit id="allSet">
+        <source>No tasks are missing</source>
+        <target state="final">Es fehlen keine Aufgaben</target>
+      </trans-unit>
+      <trans-unit id="allSetText">
+        <source>Every task suggested for this installation is already in Scheduler.</source>
+        <target state="final">Alle für diese Installation vorgeschlagenen Aufgaben sind bereits im Scheduler.</target>
+      </trans-unit>
+      <trans-unit id="confirmTitle">
+        <source>Create these tasks?</source>
+        <target state="final">Diese Aufgaben anlegen?</target>
+      </trans-unit>
+      <trans-unit id="confirmText">
+        <source>This adds the selected tasks to the Scheduler of this installation. They start disabled. Once you enable them, they change the installation automatically.</source>
+        <target state="final">Das trägt die ausgewählten Aufgaben in den Scheduler dieser Installation ein. Sie sind zunächst deaktiviert. Sobald Sie sie aktivieren, ändern sie die Installation automatisch.</target>
+      </trans-unit>
+      <trans-unit id="confirmRemoves">
+        <source>These tasks permanently delete or anonymise data. Check the retention period and your backup before you enable them.</source>
+        <target state="final">Diese Aufgaben löschen oder anonymisieren Daten endgültig. Prüfen Sie vor dem Aktivieren die Löschfrist und Ihr Backup.</target>
+      </trans-unit>
+      <trans-unit id="removesData">
+        <source>Deletes or anonymises data</source>
+        <target state="final">Löscht oder anonymisiert Daten</target>
+      </trans-unit>
+    </body>
+  </file>
+</xliff>

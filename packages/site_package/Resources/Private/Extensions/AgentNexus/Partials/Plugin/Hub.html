@@ -1,4 +1,5 @@
 <html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers"
+      xmlns:lab="http://typo3.org/ns/Webconsulting/SitePackage/Components/ComponentCollection"
       data-namespace-typo3-fluid="true">
 
 <f:comment>
@@ -6,7 +7,8 @@
     demo. Everything on a card is derived — the description and the headline
     figure come from the catalogue, the health chip from the status service, the
     link from the routed page — so a card can never describe something this
-    installation does not actually have.
+    installation does not actually have. The loop on top shows what the protocol
+    does; see Components/Molecule/ProtocolMotion.
 </f:comment>
 
 <section class="anx anx--frontend anx-hub">
@@ -23,6 +25,7 @@
     <ul class="anx-hub__grid">
         <f:for each="{cards}" as="card">
             <li class="anx-hub__card anx-accent--{card.key}" data-accent="{card.key}">
+                <lab:molecule.protocolMotion name="{card.key}" class="anx-hub__media"/>
 
                 <p class="anx-hub__eyebrow">
                     <span class="anx-hub__badge">{card.label}</span>
@@ -86,7 +89,8 @@
             </li>
         </f:for>
         <f:if condition="{settings.poppyDemoUrl}">
-            <li class="anx-hub__card" data-accent="poppy">
+            <li class="anx-hub__card anx-accent--poppy" data-accent="poppy">
+                <lab:molecule.protocolMotion name="poppy" class="anx-hub__media"/>
                 <p class="anx-hub__eyebrow"><span class="anx-hub__badge">Poppy</span><span class="anx-hub__edge">personal agent ↔ business</span></p>
                 <h3 class="anx-hub__name">Personal Agent Protocol</h3>
                 <p class="anx-hub__version">Implements Poppy draft 0.1 · guest knowledge profile</p>

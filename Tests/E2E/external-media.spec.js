@@ -37,8 +37,8 @@ test("the native home film needs no third-party player or loader", async ({ page
 });
 
 for (const path of [
-  ...["", "/de", "/hu", "/zh"].map(lang => lang + "/content-types/navigation-wayfinding/"),
-  "/desiderio/extensions/addresses/directory/alistair-elderwick/",
+  ...["", "/de", "/hu", "/zh"].map(lang => lang + "/desiderio/content-elements/navigation-wayfinding/"),
+  "/extensions/addresses/directory/alistair-elderwick/",
 ]) {
   test(`map on ${path} loads locally without activation`, async ({ page }) => {
     const external = [];
@@ -52,7 +52,7 @@ for (const path of [
       body: Buffer.from("iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNk+A8AAQUBAScY42YAAAAASUVORK5CYII=", "base64"),
     }));
     await page.goto(path);
-    if (path.startsWith("/desiderio/extensions/addresses/")) {
+    if (path.startsWith("/extensions/addresses/")) {
       const open = page.locator(".desiderio-address__map .map-embed__open");
       await expect(open).toBeVisible();
       await expect(open).toHaveAttribute("href", /^https:\/\/www\.openstreetmap\.org\//);

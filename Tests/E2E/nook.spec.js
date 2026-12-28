@@ -1,7 +1,7 @@
 import { readFileSync } from "node:fs";
 import { expect, test } from "@playwright/test";
 
-const shop = "/desiderio/extensions/shop/";
+const shop = "/extensions/shop/";
 const product = shop + "product/cove-reading-chair/";
 
 async function open(page, url) {

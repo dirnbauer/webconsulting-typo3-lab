@@ -4,22 +4,25 @@ declare(strict_types=1);
 
 namespace Webconsulting\SitePackage\ViewHelpers;
 
+use TYPO3\CMS\Core\Cache\CacheTag;
 use TYPO3\CMS\Core\Context\Context;
-use TYPO3Fluid\Fluid\Core\ViewHelper\AbstractViewHelper;
 use WapplerSystems\Commerce\Attribute\AttributeDefinitionRepository;
 use WapplerSystems\Commerce\Catalog\CatalogQuery;
 use WapplerSystems\Commerce\Catalog\CatalogRepository;
 use WapplerSystems\Commerce\Catalog\ProductViewFactory;
 use WapplerSystems\Commerce\Catalog\View\ProductCard;
 use WapplerSystems\Commerce\Pricing\PriceContext;
+use WapplerSystems\Commerce\Product\ProductRowRepository;
+use WapplerSystems\Commerce\Promotion\PriceRuleRepository;
 use WapplerSystems\Commerce\Value\ValueRepository;
+use Webconsulting\Desiderio\ViewHelpers\AbstractRequestAwareViewHelper;
 use Webconsulting\SitePackage\Features\Shop\Nook;
 
 /**
  * Compact finder for the 200-piece demo. Read the visible catalogue through
  * Commerce so a hidden product or a draft cannot leak via the seed data.
  */
-final class NookIndexViewHelper extends AbstractViewHelper
+final class NookIndexViewHelper extends AbstractRequestAwareViewHelper
 {
     public function __construct(
         private readonly CatalogRepository $products,
@@ -32,6 +35,13 @@ final class NookIndexViewHelper extends AbstractViewHelper
     /** @return list<array{card: ProductCard, problem: string, terms: string, dimensions: string, width: ?float}> */
     public function render(): array
     {
+        $collector = $this->request()?->getAttribute('frontend.cache.collector');
+        $collector?->addCacheTags(
+            new CacheTag('pageId_' . Nook::RECORDS),
+            new CacheTag(ProductRowRepository::TABLE),
+            new CacheTag(PriceRuleRepository::TABLE),
+            new CacheTag(AttributeDefinitionRepository::TABLE),
+        );
         $query = new CatalogQuery([Nook::RECORDS], orderBy: CatalogQuery::ORDER_TITLE);
         $rows = $this->products->find($query, 200);
         $cards = $this->views->cards($rows, PriceContext::fromContext($this->context));
@@ -48,6 +58,8 @@ final class NookIndexViewHelper extends AbstractViewHelper
 
         $index = [];
         foreach ($cards as $card) {
+            // Commerce refreshes ratings by flushing just the individual product.
+            $collector?->addCacheTags(new CacheTag(ProductRowRepository::TABLE . '_' . $card->uid));
             $specs = [];
             foreach ($public as $uid => $code) {
                 $value = $values[$card->uid][$uid] ?? null;

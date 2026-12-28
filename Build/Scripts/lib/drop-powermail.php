@@ -24,7 +24,7 @@ const PRIVATE_SETS = [
     'in2code/femanager',
 ];
 
-$root = rtrim($argv[1] ?? getcwd(), '/');
+$root = rtrim($argv[1] ?? (getcwd() ?: '.'), '/');
 $result = CiDropPrivatePackages::drop(
     (string)file_get_contents($root . '/composer.json'),
     (string)file_get_contents($root . '/composer.lock'),

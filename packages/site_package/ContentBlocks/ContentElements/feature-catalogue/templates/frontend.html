@@ -1,0 +1,33 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers"
+      xmlns:sp="http://typo3.org/ns/Webconsulting/SitePackage/ViewHelpers"
+      xmlns:cb="http://typo3.org/ns/TYPO3/CMS/ContentBlocks/ViewHelpers"
+      xmlns:d="http://typo3.org/ns/Webconsulting/Desiderio/Components/ComponentCollection"
+      data-namespace-typo3-fluid="true">
+<f:asset.css identifier="lab-feature-catalogue" href="{cb:assetPath()}/frontend.css"/>
+<f:variable name="catalogue" value="{sp:featureCatalogue()}"/>
+<d:layout.section frame="{data.frame_class}" spaceBefore="{data.space_before_class}" spaceAfter="{data.space_after_class}"
+                  class="lab-catalogue" attributes="{id: 'features', aria-labelledby: 'features-title'}">
+    <d:layout.container>
+        <header class="lab-catalogue__header">
+            <h2 id="features-title"><span class="lab-catalogue__count">{catalogue.count}</span> {data.header}</h2>
+            <f:if condition="{data.bodytext}"><p>{data.bodytext}</p></f:if>
+        </header>
+        <f:for each="{catalogue.sections}" as="section" iteration="loop">
+            <section class="lab-catalogue__section" aria-labelledby="features-{loop.cycle}">
+                <h3 id="features-{loop.cycle}">{section.title} <small>{section.features -> f:count()}</small></h3>
+                <ul role="list">
+                    <f:for each="{section.features}" as="feature">
+                        <li>
+                            <f:link.page pageUid="{feature.uid}" class="lab-catalogue__card">
+                                <img src="{f:uri.resource(path: 'Features/{feature.image}', extensionName: 'site_package')}" alt="" width="560" height="350" loading="lazy" decoding="async"/>
+                                <strong>{feature.title}</strong>
+                                <span>{feature.hint}</span>
+                            </f:link.page>
+                        </li>
+                    </f:for>
+                </ul>
+            </section>
+        </f:for>
+    </d:layout.container>
+</d:layout.section>
+</html>

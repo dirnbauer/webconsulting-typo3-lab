@@ -118,16 +118,15 @@ final class ApplyLabHighlightsCommand extends Command
     private function home(int $root, array $pages): void
     {
         $json = (string)file_get_contents(self::DATA . 'Content/desiderio/lab-home.json');
-        $json = preg_replace_callback('~@(/[a-z0-9/-]+)~', static function (array $match) use ($pages): string {
+        $json = preg_replace_callback('~@(/[a-z0-9/-]*)~', static function (array $match) use ($pages): string {
             return 't3://page?uid=' . ($pages[$match[1]] ?? throw new \RuntimeException('Missing page ' . $match[1]));
         }, $json);
-        /** @var array{page:array<string,string>,hero:array<string,string>,closing:array<string,string>,grid:array<string,string>,cards:list<array<string,string>>} $copy */
+        /** @var array{page:array<string,string>,hero:array<string,string>,closing:array<string,string>} $copy */
         $copy = json_decode((string)$json, true, 512, JSON_THROW_ON_ERROR);
         $this->plan('pages', $root, $copy['page']);
         $db = $this->pool->getConnectionForTable('tt_content');
         foreach ([
             'hero' => ['desiderio_hero', ['Ship TYPO3 client sites in days, not weeks', 'Your TYPO3 site starts with shadcn/ui Create', 'TYPO3 the way we always wanted it', 'TYPO3 the way we always wanted it - Desiderio']],
-            'grid' => ['desiderio_featurecards', ['Six problems Desiderio solves', 'Six ways to work with content', 'Six things we wanted to do in TYPO3']],
             'closing' => ['desiderio_ctabanner', ['Build your next TYPO3 site with Desiderio', 'How this TYPO3 lab runs']],
         ] as $key => [$type, $headers]) {
             $headers[] = $copy[$key]['header'];
@@ -136,19 +135,7 @@ final class ApplyLabHighlightsCommand extends Command
             if (count($matches) !== 1) {
                 throw new \RuntimeException('Expected one lab home block: ' . $key);
             }
-            $uid = (int)$matches[0]['uid'];
-            $this->plan('tt_content', $uid, $copy[$key]);
-            if ($key === 'grid') {
-                $cards = $this->pool->getConnectionForTable('feature_cards_items')->select(['uid'], 'feature_cards_items', [
-                    'pid' => $root, 'foreign_table_parent_uid' => $uid,
-                ] + self::LIVE, [], ['sorting' => 'ASC', 'uid' => 'ASC'])->fetchFirstColumn();
-                if (count($cards) !== count($copy['cards'])) {
-                    throw new \RuntimeException('Unexpected number of cards on the lab home page.');
-                }
-                foreach ($cards as $i => $card) {
-                    $this->plan('feature_cards_items', (int)$card, $copy['cards'][$i]);
-                }
-            }
+            $this->plan('tt_content', (int)$matches[0]['uid'], $copy[$key]);
         }
     }
 

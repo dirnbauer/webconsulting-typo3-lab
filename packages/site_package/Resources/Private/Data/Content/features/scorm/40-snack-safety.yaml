@@ -1,6 +1,6 @@
 key: scormsnacks
 parent: scorm
-slug: /desiderio/extensions/scorm/snack-safety
+slug: /extensions/scorm/snack-safety
 title: &name Snack Safety
 nav_title: *name
 description: &intro
@@ -11,7 +11,11 @@ description: &intro
 blocks:
   - id: intro
     type: hero
-    eyebrow: 'English · SCORM 2004'
+    eyebrow:
+      en: 'English · SCORM 2004'
+      de: 'Englisch · SCORM 2004'
+      zh: '英语 · SCORM 2004'
+      hu: 'Angol · SCORM 2004'
     header: *name
     text: *intro
   - id: course

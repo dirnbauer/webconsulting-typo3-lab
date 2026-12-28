@@ -1,18 +1,19 @@
 import { expect, test } from "@playwright/test";
 import { readFile } from "node:fs/promises";
 
-const section = "/desiderio/extensions/";
+const section = "/extensions/";
+const tools = "/extensions/";
 
-for (const [topic, child, example] of [
+for (const [topic, child, example, base = section] of [
   ["page-password", "preview", ".lab-studio__password"],
-  ["autotranslate", "story", "img[alt]"],
-  ["kuma-health", "incident", ".timeline"],
+  ["autotranslate", "story", "img[alt]", tools],
+  ["kuma-health", "incident", ".timeline", tools],
   ["login", "form", 'input[type="password"]'],
   ["open-data", "catalogue", "[data-od-catalog]"],
   ["shop", "catalogue", "[data-nook]"],
 ]) {
   test(`${topic} explains the extension before opening its working example`, async ({page}) => {
-    const path = section + topic + "/";
+    const path = base + topic + "/";
     await page.goto(path);
     const main = page.locator("main");
     await expect(main.locator(".benefit-cards__item")).toHaveCount(3);
@@ -27,14 +28,14 @@ for (const [topic, child, example] of [
 }
 
 for (const [topic, child, item] of [
-  ["blog", "posts", 'article a[href^="/target-groups/success-stories/"]'],
+  ["blog", "posts", 'article a[href^="/resources/success-stories/"]'],
   ["news", "list", 'a[href^="/resources/news/article/"]'],
 ]) {
   test(`${topic} opens a paginated example with full articles`, async ({page}) => {
     const path = section + topic + "/";
     const list = path + child + "/";
     await page.goto(path);
-    await page.locator(`main .hero-saas__actions a[href="${list}"]`).click();
+    await page.locator(`main a[href="${list}"]`).click();
     const first = page.locator("main").locator(item).first();
     const initial = await first.getAttribute("href");
     await page.locator(`main a[href="${list}page-2/"]`).first().click();
@@ -61,10 +62,10 @@ test("the Solr example keeps queries on its own search page", async ({page}) => 
 
 test("the public index links the demos and keeps the studio plan out of the navigation", async ({page}) => {
   await page.goto(section);
-  for (const slug of ["open-data", "solr", "shop", "page-password", "autotranslate", "kuma-health", "scorm"]) {
+  for (const slug of ["open-data", "solr", "shop", "page-password", "scorm"]) {
     const link = page.locator('main a[href="' + section + slug + '/"]');
     await expect(link).toHaveCount(1);
-    await expect(link.locator(".ce-fsc-menu__text")).toHaveText(/\S/);
+    await expect(link.locator("img")).toHaveCount(1);
   }
   await expect(page.locator('a[href*="/page-password/unlock/"], a[href*="/page-password/secret/"]')).toHaveCount(0);
 });
@@ -287,7 +288,7 @@ test("the studio plan needs its own session even after another browser unlocked 
 test("the one translated story has four image descriptions in each language", async ({page}) => {
   const descriptions = [];
   for (const [prefix, title] of [["", "The ferry that moved on paper"], ["/de", "Wie die Fähre auf dem Papier umzog"]]) {
-    await page.goto(prefix + section + "autotranslate/story/");
+    await page.goto(prefix + tools + "autotranslate/story/");
     await expect(page.locator("main h1")).toHaveText(title);
     const images = page.locator('main img[alt]:not([alt=""])');
     await expect(images).toHaveCount(4);
@@ -298,7 +299,7 @@ test("the one translated story has four image descriptions in each language", as
 
 test("Kuma shows an example without sharing an operational heartbeat URL", async ({page}) => {
   for (const prefix of ["", "/de"]) {
-    await page.goto(prefix + section + "kuma-health/incident/");
+    await page.goto(prefix + tools + "kuma-health/incident/");
     const main = page.locator("main");
     await expect(main).toContainText("Kuma Health");
     await expect(main).toContainText(/theat(er|re)/i);

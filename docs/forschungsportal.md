@@ -1,6 +1,6 @@
 # Forschungsatlas im Desiderio-Lab
 
-Die deutsche Seite liegt unter [TYPO3-Tools → Forschungsatlas in TYPO3 → Forschungsatlas](https://webconsulting-typo3-lab.ddev.site/de/features/forschungsdatenbank/forschungsatlas/). Sie verwendet den Content Block `sitepackage_research`. Das Lab-Beispiel ist für Suchmaschinen auf `noindex` gesetzt.
+Die deutsche Seite liegt unter [TYPO3-Tools → Forschungsatlas in TYPO3 → Forschungsatlas](https://webconsulting-typo3-lab.ddev.site/de/extensions/forschungsdatenbank/forschungsatlas/). Sie verwendet den Content Block `sitepackage_research`. Das Lab-Beispiel ist für Suchmaschinen auf `noindex` gesetzt.
 
 Der Forschungsatlas und die Anleitung sind auf Deutsch, Englisch, Ungarisch und Chinesisch verfügbar. Der Seed verschiebt die bestehende Atlas-Seite mit ihren Übersetzungen unter die Anleitung. Die früheren Adressen `/resources/forschungsatlas/` und `/resources/forschungsportal/` leiten mit HTTP 301 auf die jeweilige Sprachfassung weiter. Suchfilter und Detail-IDs bleiben erhalten. Die Oberfläche verwendet die TYPO3-Sprachdateien der Domain `site_package.research` mit ICU für Trefferzahlen und Seitenangaben.
 
@@ -10,11 +10,11 @@ Der Forschungsatlas und die Anleitung sind auf Deutsch, Englisch, Ungarisch und 
 
 Legen Sie unter **Neues Inhaltselement → Plugins → Forschungsatlas – manuelle Auswahl** eine Liste an. Die Überschrift ist optional. Wählen Sie im Reiter **Plugin** unter **Forschungsbeiträge** einen oder mehrere Beiträge aus. Mit den Pfeilen können Sie die Auswahl sortieren. Diese Reihenfolge gilt nur für das aktuelle Inhaltselement und ist unabhängig von den „Top Picks“ im Atlas.
 
-Jede Zeile öffnet die Detailseite in der aktuellen Seitensprache. Einträge mit externer Quelladresse stehen nicht zur Auswahl. Ausgeblendete oder gelöschte Beiträge verschwinden aus der Liste. Ein Beispiel steht unter dem Transkript der [Videoanleitung](https://webconsulting-typo3-lab.ddev.site/de/features/forschungsdatenbank/).
+Jede Zeile öffnet die Detailseite in der aktuellen Seitensprache. Einträge mit externer Quelladresse stehen nicht zur Auswahl. Ausgeblendete oder gelöschte Beiträge verschwinden aus der Liste. Ein Beispiel steht unter dem Transkript der [Videoanleitung](https://webconsulting-typo3-lab.ddev.site/de/extensions/forschungsdatenbank/).
 
 ### Beiträge anlegen und importieren
 
-Die [Videoanleitung unter Website-Tools](https://webconsulting-typo3-lab.ddev.site/de/features/forschungsdatenbank/) zeigt den Import am Beispiel der Universität Wien und eines Crossref-Projekts. Der Film verwendet die Lab-Stimme George und die Hintergrundmusik „calm“. Er startet auf Wunsch und hat deutsche, englische, ungarische und chinesische Untertitel sowie ein Transkript.
+Die [Videoanleitung unter Website-Tools](https://webconsulting-typo3-lab.ddev.site/de/extensions/forschungsdatenbank/) zeigt den Import am Beispiel der Universität Wien und eines Crossref-Projekts. Der Film verwendet die Lab-Stimme George und die Hintergrundmusik „calm“. Er startet auf Wunsch und hat deutsche, englische, ungarische und chinesische Untertitel sowie ein Transkript.
 
 Unter **Inhalt → Forschungsatlas** können Administratoren im Live-Arbeitsbereich recherchieren. Die Vorschau schreibt noch keine Daten. Erst **Übernehmen** legt den gewählten Datensatz auf der Portalseite an. Beiträge werden damit öffentlich. Die Quelladresse dient zur Dublettenprüfung. Prüfen Sie beim Import die thematische Zuordnung, die Titelsprache und gegebenenfalls die zugehörige Einrichtung.
 
@@ -71,8 +71,8 @@ ddev typo3 cache:flush
 ddev typo3 extension:setup -e site_package
 ddev typo3 sitepackage:research --seed
 ddev typo3 sitepackage:films:seed --film=research
-guide=$(ddev mysql -N -e "SELECT uid FROM pages WHERE pid=1068 AND slug='/features/forschungsdatenbank' AND sys_language_uid=0 AND deleted=0")
-atlas=$(ddev mysql -N -e "SELECT uid FROM pages WHERE slug='/features/forschungsdatenbank/forschungsatlas' AND sys_language_uid=0 AND deleted=0")
+guide=$(ddev mysql -N -e "SELECT uid FROM pages WHERE pid=1068 AND slug='/extensions/forschungsdatenbank' AND sys_language_uid=0 AND deleted=0")
+atlas=$(ddev mysql -N -e "SELECT uid FROM pages WHERE slug='/extensions/forschungsdatenbank/forschungsatlas' AND sys_language_uid=0 AND deleted=0")
 ddev typo3 sitepackage:content:translate --site=505 --pages="$atlas,$guide" --fail-on-missing
 ddev typo3 cache:flush -g pages
 ddev typo3 sitepackage:research --refresh-related

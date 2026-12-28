@@ -1,6 +1,6 @@
 key: scorm
 parent: root
-slug: /desiderio/extensions/scorm
+slug: /extensions/scorm
 title: &name
   en: Take a short course in TYPO3
   de: Einen Kurzkurs in TYPO3 ausprobieren
@@ -131,7 +131,7 @@ blocks:
       de: '<p>Nutzen Sie auf beiden Geräten dasselbe Demokonto. Der Lernstand als Gast bleibt im ersten Browser.</p>'
       zh: '<p>请在两台设备上使用同一演示账户。访客进度保留在原浏览器中。</p>'
       hu: '<p>Mindkét eszközön ugyanazzal a demófiókkal lépjen be. A vendégként elért eredmény az eredeti böngészőben marad.</p>'
-    link: 't3://page?uid=@/desiderio/extensions/login/form'
+    link: 't3://page?uid=@/extensions/login/form'
     link_text: {en: Sign in first, de: Zuerst anmelden, zh: 开始前登录, hu: Bejelentkezés kezdés előtt}
   - id: setup
     type: section

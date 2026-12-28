@@ -26,7 +26,7 @@ export default Object.fromEntries([hubFilm({
     title: 'How Desiderio is built',
     audience: 'For TYPO3 developers who want to know what is under the elements.',
     page: 1149,
-    slug: '/technical-features',
+    slug: '/desiderio/technology',
     url: `https://${URL}`,
     accent: '#9fb4ff',
     music: 'focus',

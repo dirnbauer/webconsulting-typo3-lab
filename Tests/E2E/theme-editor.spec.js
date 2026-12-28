@@ -11,12 +11,12 @@ for (const [prefix, title, end] of [
     const path = prefix + "/desiderio/theme-editor/";
     expect((await page.goto(path)).status()).toBe(200);
     await expect(page.locator("main h1")).toHaveText(title);
-    const dropdown = page.locator("#desiderio-subnav-1");
+    const dropdown = page.locator("#desiderio-subnav-2");
     const links = await dropdown.locator("a").evaluateAll(nodes => nodes.map(a => a.pathname));
-    const themes = links.indexOf(prefix + "/themes/");
+    const themes = links.indexOf(prefix + "/desiderio/themes/");
     expect(themes).toBeGreaterThan(-1);
-    expect(links.slice(themes + 1, themes + 3)).toEqual([path, prefix + "/templates/"]);
-    await expect(dropdown.locator(`a[href="${path}"]`)).toHaveText(title);
+    expect(links.slice(themes + 1, themes + 3)).toEqual([path, prefix + "/desiderio/styleguide/"]);
+    await expect(dropdown.locator(`a[href="${path}"] .desiderio-header__subnav-name`)).toHaveText(title);
     const film = JSON.parse(await readFile("packages/site_package/Resources/Private/Fixtures/Films/theme-editor/film.json", "utf8"));
     await expect(page.locator(`main source[src*="/films/theme-editor/${film.mp4}"]`)).toHaveCount(1);
     await expect(page.locator("main video track")).toHaveCount(4);
@@ -34,17 +34,17 @@ for (const [prefix, title, end] of [
     const editor = page.getByRole("dialog", { name: title });
     await expect(editor).toBeVisible();
     await editor.locator('[name="shadcnPreset"]').selectOption("ember");
-    if (await page.locator('[aria-controls="desiderio-subnav-1"]').isVisible()) {
-      await page.locator('[aria-controls="desiderio-subnav-1"]').hover();
+    if (await page.locator('[aria-controls="desiderio-subnav-2"]').isVisible()) {
+      await page.locator('[aria-controls="desiderio-subnav-2"]').hover();
       await expect(dropdown).toBeVisible();
       await expect(editor).toBeVisible();
-      await expect(dropdown.locator('[aria-current="page"]')).toHaveText(title);
+      await expect(dropdown.locator('[aria-current="page"] .desiderio-header__subnav-name')).toHaveText(title);
     }
   });
 }
 
 test("the preset cards preview every menu pair and keep Default neutral", async ({ page }) => {
-  await page.goto("/de/themes/");
+  await page.goto("/de/desiderio/themes/");
   const editor = page.getByRole("dialog", { name: "Theme-Editor" });
   const body = page.locator("body");
   const cards = page.locator(".preset-card");
@@ -71,7 +71,7 @@ test("the preset cards preview every menu pair and keep Default neutral", async 
 });
 
 test("save, reopen, export and remove a personal theme across pages", async ({ page }, testInfo) => {
-  await page.goto("/de/themes/");
+  await page.goto("/de/desiderio/themes/");
   const body = page.locator("body");
   const open = page.locator("footer .d-editor-title");
   const editor = page.locator(".d-editor-panel");
@@ -101,7 +101,7 @@ test("save, reopen, export and remove a personal theme across pages", async ({ p
   await page.goto("/de/");
   await expect(body).toHaveAttribute("data-shadcn-preset", "midnight");
   await expect(page.locator("html")).toHaveClass(/dark/);
-  await page.goto("/de/themes/");
+  await page.goto("/de/desiderio/themes/");
   await open.click();
   for (const [key, value] of Object.entries(settings)) await expect(field(key)).toHaveValue(value);
   await expect(body).toHaveCSS("--d-control-h", "2rem");
@@ -126,7 +126,7 @@ test("blocked storage still allows a page preview and YAML export", async ({ pag
       get() { throw new DOMException("Unavailable", "SecurityError"); },
     });
   });
-  await page.goto("/themes/");
+  await page.goto("/desiderio/themes/");
   await page.locator("footer .d-editor-title").click();
   const panel = page.locator(".d-editor-panel");
   await panel.locator('[name="shadcnPreset"]').selectOption("aurora");
@@ -142,11 +142,11 @@ test("blocked storage still allows a page preview and YAML export", async ({ pag
 });
 
 test("the header menu renders all eight combinations on the neutral canvas", async ({ page, isMobile }) => {
-  await page.goto("/de/themes/");
+  await page.goto("/de/desiderio/themes/");
   const summary = page.locator("[data-d-theme-summary]");
   const menu = page.locator(".desiderio-theme-switch__list");
-  const dropdown = page.locator("#desiderio-subnav-1");
-  const trigger = page.locator('[aria-controls="desiderio-subnav-1"]');
+  const dropdown = page.locator("#desiderio-subnav-2");
+  const trigger = page.locator('[aria-controls="desiderio-subnav-2"]');
   const navigation = new Set();
   const appearances = new Set();
   for (const surface of ["default", "inverted", "default-translucent", "inverted-translucent"]) {

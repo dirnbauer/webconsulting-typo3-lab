@@ -138,7 +138,7 @@ for (const [site, url, row, title, snippet] of [
 }
 
 test("address autocomplete suggests Budapest and its directory entries", async ({ page }) => {
-  await page.goto("/desiderio/extensions/addresses/search/?tx_solr%5Bq%5D=Budapest");
+  await page.goto("/extensions/addresses/search/?tx_solr%5Bq%5D=Budapest");
   const form = page.locator("#tx-solr-search-form-pi-results");
   const input = form.getByRole("combobox");
   await input.focus();
@@ -151,7 +151,7 @@ test("address autocomplete suggests Budapest and its directory entries", async (
 });
 
 test("Chinese address autocomplete completes the whole city name", async ({ page }) => {
-  await page.goto("/zh/desiderio/extensions/addresses/search/");
+  await page.goto("/zh/extensions/addresses/search/");
   const form = page.locator("#tx-solr-search-form-pi-results");
   const input = form.getByRole("combobox");
   await input.fill("布达");
@@ -161,7 +161,7 @@ test("Chinese address autocomplete completes the whole city name", async ({ page
 });
 
 test("the address sort button reflects the applied field and direction", async ({ page }) => {
-  await page.goto("/desiderio/extensions/addresses/search/");
+  await page.goto("/extensions/addresses/search/");
   const menu = page.locator("#tx-solr-sorting");
   const button = menu.locator("summary");
   const current = menu.locator('a[aria-current="true"]');
@@ -187,7 +187,7 @@ test("the address sort button reflects the applied field and direction", async (
 
 test("the address contact card keeps long links readable on narrow screens", async ({ page }) => {
   await page.setViewportSize({ width: 320, height: 900 });
-  await page.goto("/desiderio/extensions/addresses/directory/alistair-elderwick/");
+  await page.goto("/extensions/addresses/directory/alistair-elderwick/");
   const card = page.locator(".desiderio-address aside");
   await expect(card.getByRole("heading", { name: "Contact" })).toBeVisible();
   await expect(card.locator('a[href^="tel:"]')).toBeVisible();
@@ -197,7 +197,7 @@ test("the address contact card keeps long links readable on narrow screens", asy
 });
 
 test("address filters expand and collapse the extra industry and city options", async ({ page }) => {
-  await page.goto("/desiderio/extensions/addresses/search/");
+  await page.goto("/extensions/addresses/search/");
   const sidebar = page.locator(".d-solr-create__sidebar");
   const summary = sidebar.locator("summary.d-solr-filters__summary");
   if (await summary.isVisible()) await summary.click();
@@ -258,13 +258,13 @@ for (const article of ["chef", "growers"]) {
 }
 
 for (const path of [
-  "/features/workos/frontend-plugins/",
-  "/de/features/workos/frontend-plugins/login/",
-  "/hu/features/workos/frontend-plugins/team-administration/",
-  "/zh/features/workos/frontend-plugins/account-center/",
+  "/extensions/workos/frontend-plugins/",
+  "/de/extensions/workos/frontend-plugins/login/",
+  "/hu/extensions/workos/frontend-plugins/team-administration/",
+  "/zh/extensions/workos/frontend-plugins/account-center/",
   "/mtug-camp-munich-2026/impressum/",
   "/mtug-camp-munich-2026/en/privacy/",
-  "/content-types/visual-editor-inline/",
+  "/desiderio/content-elements/visual-editor-inline/",
 ]) {
   test(`one visible introductory title on ${path}`, async ({ page }) => {
     const response = await page.goto(path, { waitUntil: "domcontentloaded" });

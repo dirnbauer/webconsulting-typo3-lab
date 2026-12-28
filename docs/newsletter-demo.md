@@ -1,6 +1,6 @@
 # Newsletter demo
 
-`/features/newsletter` shows the extension `webcon_newsletter` on the site `desiderio`. Visitors can sign up with
+`/extensions/newsletter` shows the extension `webcon_newsletter` on the site `desiderio`. Visitors can sign up with
 three forms, editors can take an issue through all seven steps. Campaigns and sign-ups always run in simulation. Only the designated administrator can send a real preview.
 
 ## Why the public demo cannot send

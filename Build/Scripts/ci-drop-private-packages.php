@@ -29,6 +29,8 @@ declare(strict_types=1);
 
 namespace Webconsulting\Lab\Build;
 
+require_once __DIR__ . '/lib/ComposerManifest.php';
+
 final class CiDropPrivatePackages
 {
     public const PRIVATE_PACKAGES = ['in2code/powermail', 'in2code/powermail_cond', 'in2code/femanager', 'webconsulting/powermail-studio'];
@@ -42,35 +44,13 @@ final class CiDropPrivatePackages
     /** Public "composer" repositories that may stay. */
     public const PUBLIC_REPOSITORY_URLS = ['https://repo.packagist.org', 'https://packagist.org'];
 
-    private const JSON_FLAGS = \JSON_UNESCAPED_SLASHES | \JSON_PRETTY_PRINT | \JSON_UNESCAPED_UNICODE;
-
     /**
      * Composer\Package\Locker::getContentHash(): the md5 of the relevant
      * composer.json keys, decoded as arrays, sorted, encoded with flags 0.
      */
     public static function composerContentHash(string $composerJson): string
     {
-        $content = json_decode($composerJson, true, 512, \JSON_THROW_ON_ERROR);
-        if (!is_array($content)) {
-            throw new \RuntimeException('composer.json is not a JSON object.', 1790200001);
-        }
-        $relevantKeys = [
-            'name', 'version', 'require', 'require-dev', 'conflict', 'replace', 'provide',
-            'minimum-stability', 'prefer-stable', 'repositories', 'extra',
-        ];
-        $relevant = [];
-        foreach (array_intersect($relevantKeys, array_keys($content)) as $key) {
-            $relevant[$key] = $content[$key];
-        }
-        if (is_array($content['config'] ?? null) && isset($content['config']['platform'])) {
-            $relevant['config']['platform'] = $content['config']['platform'];
-        }
-        if (is_array($content['config'] ?? null) && isset($content['config']['policy'])) {
-            $relevant['config']['policy'] = $content['config']['policy'];
-        }
-        ksort($relevant);
-
-        return hash('md5', (string)json_encode($relevant, 0));
+        return ComposerManifest::contentHash($composerJson, 1790200001);
     }
 
     /**
@@ -207,16 +187,7 @@ final class CiDropPrivatePackages
     /** Composer's JsonFile::write(): pretty, unescaped, a trailing newline. */
     public static function encode(mixed $data, string $indent): string
     {
-        $json = json_encode($data, self::JSON_FLAGS | \JSON_THROW_ON_ERROR);
-        if ($indent !== '    ') {
-            $json = (string)preg_replace_callback(
-                '#^ {4,}#m',
-                static fn(array $match): string => str_repeat($indent, intdiv(strlen($match[0]), 4)),
-                $json,
-            );
-        }
-
-        return $json . "\n";
+        return ComposerManifest::encode($data, $indent);
     }
 
     private static function indentationOf(string $json): string

@@ -3,7 +3,10 @@
     <testsuites>
         <testsuite name="Local packages">
             <directory>../packages/site_package/Tests/Unit</directory>
+            <directory>../packages/scheduler_advisor/Tests/Unit</directory>
             <directory>../packages/webcon_open_data/Tests/Unit</directory>
+            <directory>../packages/webcon_jobapplications/Tests/Unit</directory>
+            <directory>../packages/webcon_secure_downloads/Tests/Unit</directory>
             <directory>../Tests/Unit</directory>
         </testsuite>
     </testsuites>

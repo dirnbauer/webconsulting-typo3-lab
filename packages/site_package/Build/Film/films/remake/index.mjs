@@ -41,5 +41,7 @@ import jobs from './jobs.mjs';
 import downloads from './downloads.mjs';
 import scorm from './scorm.mjs';
 import members from './members.mjs';
+// The Powermail Studio page (2026-12-23)
+import powermailStudio from './powermail-studio.mjs';
 
-export const remakes = { ...visualEditorNews, ...labOverview, ...ai, ...agenticSkills, ...redaktion, ...accessibility, ...contentModelling, ...designSystem, ...editorExperience, ...searchSeoAgents, ...securityOperations, ...codeMigration, ...v14Development, ...testingQuality, ...releaseOpenSource, ...upgradePlanning, ...provenSiteUpgrade, ...developerTools, ...localModels, ...hardware, ...inklingSmall, ...openideaT3Idea, ...t3Code, ...qwen4, ...innestoDemo, ...technicalFeatures, ...civilizationAtlas, ...events, ...glossary, ...addresses, ...jobs, ...downloads, ...scorm, ...members, ...approved };
+export const remakes = { ...visualEditorNews, ...labOverview, ...ai, ...agenticSkills, ...redaktion, ...accessibility, ...contentModelling, ...designSystem, ...editorExperience, ...searchSeoAgents, ...securityOperations, ...codeMigration, ...v14Development, ...testingQuality, ...releaseOpenSource, ...upgradePlanning, ...provenSiteUpgrade, ...developerTools, ...localModels, ...hardware, ...inklingSmall, ...openideaT3Idea, ...t3Code, ...qwen4, ...innestoDemo, ...technicalFeatures, ...civilizationAtlas, ...events, ...glossary, ...addresses, ...jobs, ...downloads, ...scorm, ...members, ...powermailStudio, ...approved };

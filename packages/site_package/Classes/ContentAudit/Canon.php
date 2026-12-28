@@ -25,7 +25,7 @@ final readonly class Canon
      * @param array<string, array<string, int>> $hardLimits
      * @param array<string, array<string, int>> $softLimits
      * @param array<string, array<string, int|float>> $pageLimits
-     * @param list<array{pattern: string, message: string, sites: list<string>}> $forbidden
+     * @param list<array{pattern: string, message: string, sites: list<string>, skip_legal: bool}> $forbidden
      * @param list<string> $bannedHard
      * @param list<string> $bannedSoft
      * @param list<string> $leftovers
@@ -122,6 +122,7 @@ final readonly class Canon
                 'pattern' => self::string($rule['pattern'] ?? ''),
                 'message' => self::string($rule['message'] ?? ''),
                 'sites' => array_map(self::string(...), self::list($rule['sites'] ?? [])),
+                'skip_legal' => (bool)self::scalar($rule['skip_legal'] ?? false),
             ];
         }
 

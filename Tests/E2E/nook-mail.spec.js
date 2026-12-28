@@ -4,7 +4,7 @@ import {randomUUID} from "node:crypto";
 // Sending mail is deliberately limited to a DDEV project with its own local Mailpit.
 const local = "https://webconsulting-typo3-lab.ddev.site";
 const pit = local + ":8026/api/v1";
-const shop = "/de/desiderio/extensions/shop/";
+const shop = "/de/extensions/shop/";
 test.beforeEach(({baseURL}) => {
   test.skip(baseURL !== local, "Mailpit only");
 });
@@ -69,6 +69,19 @@ test("a private personalized invoice goes only to the verified address", async (
   await page.reload();
   await expect(page.locator("[data-verify]")).toHaveCount(0);
   await expect(delivery).toContainText(email);
+  await page.locator(".nook-withdraw summary").click();
+  const ack = page.locator("[name=emailAck]");
+  await expect(ack).not.toBeChecked();
+  await ack.check();
+  const withdraw = page.locator("[data-service=withdraw]");
+  const withdrawal = await withdraw.evaluate(button => Object.fromEntries(new FormData(button.form)));
+  await withdraw.click();
+  await expect(page.locator("[data-service=ack]")).toBeVisible();
+  const confirmation = await inbox(request,email,3);
+  expect(confirmation.Subject).toContain("Widerruf");
+  expect(confirmation.Attachments.some(file => file.FileName.endsWith("-ack.pdf"))).toBe(true);
+  await page.request.post(shop + "cart/", {form:withdrawal});
+  expect((await (await request.get(pit + "/search?query=" + encodeURIComponent("to:" + email))).json()).messages).toHaveLength(3);
   expect(await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth)).toBeLessThanOrEqual(1);
 });
 

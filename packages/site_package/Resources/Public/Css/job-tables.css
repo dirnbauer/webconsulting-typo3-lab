@@ -1,0 +1,32 @@
+/* Reference tables with sentences in them (/developers/scheduler-and-settings):
+   the text wraps, and on a phone every row becomes a block of its own. */
+.data-table-section :is(th, td) {
+    height: auto;
+    padding: 0.625rem 1rem 0.625rem 0;
+    white-space: normal;
+    overflow-wrap: anywhere;
+    vertical-align: top;
+}
+
+@media (min-width: 48rem) {
+    .data-table-section table { table-layout: fixed; }
+    .data-table-section th:first-child { width: 23%; }
+    .data-table-section th:nth-child(2):not(:last-child) { width: 35%; }
+    .data-table-section th:nth-child(3):not(:last-child) { width: 20%; }
+}
+
+@media (max-width: 47.99rem) {
+    .data-table-section :is(table, tbody, tr, th, td) { display: block; }
+    .data-table-section thead {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip-path: inset(50%);
+    }
+    .data-table-section tr { padding-block: 0.875rem; }
+    .data-table-section :is(th, td) { padding: 0.125rem 0; }
+    /* The element pins its first column while a table scrolls sideways; stacked rows do not scroll. */
+    .data-table-section .data-table__region tr > :first-child { position: static; box-shadow: none; }
+    .data-table-section td:nth-child(n + 3) { color: var(--muted-foreground); }
+}

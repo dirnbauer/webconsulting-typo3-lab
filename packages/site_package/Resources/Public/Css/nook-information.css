@@ -1,0 +1,23 @@
+.nook-information {
+    max-width: 67rem;
+    margin: 2rem auto;
+    border: 1px solid var(--border);
+    border-radius: var(--radius, .5rem);
+    padding: clamp(1rem, 3vw, 2rem);
+    color: var(--foreground);
+    background: var(--background);
+    overflow-wrap: anywhere;
+    scroll-margin-top: 7rem;
+    line-height: 1.55;
+}
+.nook-information.nook-certification { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 2rem; background: var(--muted); }
+.nook-certification > div { flex: 1 1 30rem; min-width: 0; }
+.nook-information.nook-certification img { width: 7.5rem; height: auto; }
+.nook-information.nook-certification small { font-size: .85rem; }
+:is(aside, section).nook-information h2 { font-size: clamp(1.15rem, 2.2vw, 1.45rem); line-height: 1.3; margin: .35rem 0 .65rem; }
+:is(aside, section).nook-information p { max-width: 78ch; margin: .5rem 0; }
+.nook-information .nook-resources { display: flex; flex-wrap: wrap; gap: .5rem 1.4rem; margin-top: 1rem; }
+:is(aside, section).nook-information a { color: inherit; text-decoration: underline; text-underline-offset: .2em; }
+@media print {
+    .nook-certification { display: none !important; }
+}

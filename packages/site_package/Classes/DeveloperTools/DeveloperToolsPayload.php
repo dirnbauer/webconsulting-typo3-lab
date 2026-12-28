@@ -52,15 +52,14 @@ use Webconsulting\SitePackage\Translation\TranslationMemory;
 final class DeveloperToolsPayload
 {
     public const LANGUAGES = ['de', 'zh', 'hu'];
-    public const ARCHITECTURE_SLUG = '/shadcn-architecture';
+    public const ARCHITECTURE_SLUG = '/desiderio/shadcn-architecture';
     public const STYLEGUIDE_SLUG = '/desiderio/styleguide';
 
     public const PREDICTIONS_SLUG = '/resources/ai-predictions-2027';
 
-    public const DEBUGGING_SLUG = '/resources/debugging-with-ai';
-    public const HOSTING_SLUG = '/resources/hosting-with-coolify';
-    public const SECTION_SLUG = '/dev-tools';
-    public const AFTER_SLUG = '/software';
+    public const DEBUGGING_SLUG = '/developers/debugging-with-ai';
+    public const HOSTING_SLUG = '/developers/hosting-with-coolify';
+    public const SECTION_SLUG = '/developers';
     public const IMAGE_DIRECTORY = 'EXT:site_package/Resources/Public/Images/DeveloperTools/';
     public const IMAGE_FOLDER = '1:/user_upload/developer-tools/';
     public const MARKER_PREFIX = 'devtools:';
@@ -72,6 +71,12 @@ final class DeveloperToolsPayload
     ];
     /** A source read on another day names it on the item: `read: '2026-12-06'`. `read: none` is our own record, which has no reading date. */
     public const SOURCES_DATES = [
+        '2026-12-25' => [
+            'en' => 'read on 25 December 2026',
+            'de' => 'gelesen am 25. Dezember 2026',
+            'zh' => '2026 年 12 月 25 日查阅',
+            'hu' => 'olvasva: 2026. december 25.',
+        ],
         '2026-12-21' => [
             'en' => 'read on 21 December 2026',
             'de' => 'gelesen am 21. Dezember 2026',
@@ -148,12 +153,10 @@ final class DeveloperToolsPayload
     {
         return match ($topic) {
             // These three overviews are already maintained by the styleguide.
-            'blog' => '/desiderio/extensions/blog/posts',
-            'news' => '/desiderio/extensions/news/list',
-            'solr' => '/desiderio/extensions/solr/search',
-            'addresses', 'downloads', 'events', 'glossary', 'jobs', 'members', 'scorm',
-            'autotranslate', 'kuma-health', 'login', 'open-data', 'page-password', 'shop' => '/desiderio/extensions/' . $topic,
-            default => '/features/' . $topic,
+            'blog' => '/extensions/blog/posts',
+            'news' => '/extensions/news/list',
+            'solr' => '/extensions/solr/search',
+            default => '/extensions/' . $topic,
         };
     }
 

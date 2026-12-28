@@ -1,0 +1,9 @@
+[Unit]
+Description=Refresh private Lab ingress on release or crawler rule changes
+
+[Path]
+PathChanged=/data/coolify/proxy/dynamic/typo3-lab-rollout.yaml
+PathChanged=/data/coolify/proxy/dynamic/typo3-lab-search-crawler.yaml
+
+[Install]
+WantedBy=multi-user.target

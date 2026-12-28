@@ -21,8 +21,7 @@ use Webconsulting\SitePackage\DeveloperTools\ExtensionExamples;
 use Webconsulting\SitePackage\NetresearchTalk\TalkOrdering;
 
 /**
- * The Developer tools section of the Desiderio site: /dev-tools in the
- * main menu, right after /software, with OpenIDEA and t3-idea, T3 Code and the
+ * The Developer tools section of the Desiderio site: /developers with OpenIDEA and t3-idea, T3 Code and the
  * local models pages below it.
  *
  * The pages come from the YAML files in
@@ -30,7 +29,7 @@ use Webconsulting\SitePackage\NetresearchTalk\TalkOrdering;
  * Everything is written through sitepackage:content:apply (DataHandler, live
  * workspace): first the pages, elements, collection items and images, then
  * the collections are linked to their items by uid, then the elements and
- * pages are put in order. A second run reports no changes.
+ * deeper pages are put in order. sitepackage:desiderio-navigation orders the menu. A second run reports no changes.
  *
  *     ddev exec vendor/bin/typo3 sitepackage:seed-developer-tools --dry-run
  *     ddev exec env SITEPACKAGE_RESEED_WITHOUT_HISTORY=1 vendor/bin/typo3 sitepackage:seed-developer-tools
@@ -39,7 +38,7 @@ use Webconsulting\SitePackage\NetresearchTalk\TalkOrdering;
  * translate only these pages, pass the uids it prints to
  * `sitepackage:content:translate --site=desiderio --pages=<uids>`.
  */
-#[AsCommand(name: 'sitepackage:seed-developer-tools', description: 'Publish the Developer tools section of the Desiderio site (/dev-tools and its pages).')]
+#[AsCommand(name: 'sitepackage:seed-developer-tools', description: 'Publish the Developer tools section of the Desiderio site (/developers and its pages).')]
 final class SeedDeveloperToolsCommand extends Command
 {
     public function __construct(
@@ -52,7 +51,7 @@ final class SeedDeveloperToolsCommand extends Command
 
     protected function configure(): void
     {
-        $this->addOption('hosting', null, InputOption::VALUE_NONE, 'Publish only the hosting guide below /resources.')
+        $this->addOption('hosting', null, InputOption::VALUE_NONE, 'Publish only the hosting guide below /developers.')
             ->addOption('architecture', null, InputOption::VALUE_NONE, 'Publish the shadcn/ui architecture comparison below /desiderio.')
             ->addOption('feature', null, InputOption::VALUE_REQUIRED, 'Publish one extension topic (a folder name in Content/features), or "all".')
             ->addOption('practice', null, InputOption::VALUE_NONE, 'Add the practice guides and their links to /resources.')
@@ -60,7 +59,7 @@ final class SeedDeveloperToolsCommand extends Command
             ->addOption('diagram-cards', null, InputOption::VALUE_NONE, 'Add explanations to the existing AI diagrams.')
             ->addOption('styleguide', null, InputOption::VALUE_NONE, 'Publish only the Desiderio style guide below /desiderio.')
             ->addOption('predictions', null, InputOption::VALUE_NONE, 'Publish only the AI predictions below /resources.')
-            ->addOption('debugging', null, InputOption::VALUE_NONE, 'Publish only the debugging prompt below /resources.')
+            ->addOption('debugging', null, InputOption::VALUE_NONE, 'Publish only the debugging prompt below /developers.')
             ->addOption('dry-run', null, InputOption::VALUE_NONE, 'Show what content:apply would change; write nothing.')
             ->addOption('allow-production', null, InputOption::VALUE_NONE, 'Publish in the Production context.');
     }
@@ -104,7 +103,6 @@ final class SeedDeveloperToolsCommand extends Command
         if ($diagrams) {
             return $this->diagramCards($dryRun, $output);
         }
-        $resource = $practice || $hosting || $debugging || $predictions || $styleguide;
         [$section, $slug] = match (true) {
             $feature !== '' => [DeveloperToolsPayload::feature($feature), DeveloperToolsPayload::featureSlug($feature)],
             $architecture => [DeveloperToolsPayload::architecture(), DeveloperToolsPayload::ARCHITECTURE_SLUG],
@@ -124,22 +122,9 @@ final class SeedDeveloperToolsCommand extends Command
             return Command::FAILURE;
         }
         $root = $this->sites->getSiteByIdentifier('desiderio')->getRootPageId();
-        $anchor = match (true) {
-            $feature !== '' => dirname($slug),
-            $architecture || $styleguide => '/desiderio',
-            $resource => '/resources',
-            default => DeveloperToolsPayload::AFTER_SLUG,
-        };
-        $resolve = function (string $slug) use ($root): int {
-            $parent = $root;
-            $path = '';
-            foreach (explode('/', trim($slug, '/')) as $part) {
-                $path .= '/' . $part;
-                $parent = $this->pageUid($path, $parent) ?? throw new \RuntimeException('Missing page ' . $path);
-            }
-            return $parent;
-        };
-        $after = $resolve($anchor);
+        $resolve = fn (string $slug): int => $this->resolve($slug, $root);
+        // The pages of a section sit below the page their address names.
+        $after = $resolve($practice ? '/resources' : dirname($slug));
 
         if ($debugging && ($folder = $this->pageUid('/element-library', $root)) !== null) {
             $example = json_decode((string)file_get_contents(dirname(__DIR__, 2) . '/ContentBlocks/ContentElements/x-post/library.json'), true, 16, JSON_THROW_ON_ERROR);
@@ -149,7 +134,7 @@ final class SeedDeveloperToolsCommand extends Command
                 'set' => ['CType' => 'sitepackage_xpost', 'sys_language_uid' => 0] + $example,
             ]]], $dryRun, $output, false);
         }
-        $payload = $section->payload($resource || $architecture || $feature !== '' ? $after : $root, $resolve);
+        $payload = $section->payload($after, $resolve);
         $publish = fn(): array => $this->apply($payload, $dryRun, $output, true);
         $first = $section->pages()[0] ?? [];
         $keys = isset($first['example'])
@@ -178,18 +163,7 @@ final class SeedDeveloperToolsCommand extends Command
         $stale = $this->staleElements($section, $pages);
         $this->listStale($io, $stale, 'deleted');
         $this->deleteElements($stale);
-        $moves = $this->orderContent($section, $pages);
-        if ($architecture) {
-            $technical = $this->pageUid('/technical-features', $after);
-            $siblings = $this->childPages($after);
-            $position = array_search($technical, $siblings, true);
-            if ($position !== false && ($siblings[$position + 1] ?? null) !== $pages['architecture']) {
-                $this->move('pages', $pages['architecture'], -$siblings[$position]);
-                $moves++;
-            }
-        } elseif (!$resource || $practice) {
-            $moves += $this->orderPages($section, $pages, $after, $root);
-        }
+        $moves = $this->orderContent($section, $pages) + $this->orderPages($section, $pages);
         $io->writeln(sprintf('Order: %d move(s).', $moves));
         $io->success(sprintf('Developer tools pages: %s', implode(',', $pages)));
 
@@ -247,11 +221,7 @@ final class SeedDeveloperToolsCommand extends Command
         $where = ['sys_language_uid' => 0, 'colPos' => 0, 'hidden' => 0, 'deleted' => 0, 't3ver_wsid' => 0];
         $records = [];
         foreach ($definitions as $page) {
-            $parent = $this->pageUid($page['section'], $root);
-            $pid = $parent ? $this->pageUid($page['slug'], $parent) : null;
-            if (!$pid) {
-                throw new \RuntimeException('Expected one page at ' . $page['slug']);
-            }
+            $pid = $this->resolve($page['slug'], $root);
             $first = $db->select(['uid', 'CType', 'header', 'rowDescription'], 'tt_content', ['pid' => $pid] + $where, [], ['sorting' => 'ASC'], 1)->fetchAssociative();
             $record = (new DeveloperToolsPayload([$page]))->additionalContent([$page['key'] => $pid])['records'][0];
             $same = $first && $first['rowDescription'] === $record['set']['rowDescription'];
@@ -266,12 +236,7 @@ final class SeedDeveloperToolsCommand extends Command
             foreach (['primary_button_link', 'secondary_button_link'] as $field) {
                 $link = $record['set'][$field] ?? '';
                 if (str_starts_with($link, '/')) {
-                    $parts = explode('|', $link);
-                    $target = $root;
-                    foreach ($parts as $slug) {
-                        $target = $this->pageUid($slug, $target) ?? throw new \RuntimeException('Missing page ' . $slug);
-                    }
-                    $record['set'][$field] = 't3://page?uid=' . $target;
+                    $record['set'][$field] = 't3://page?uid=' . $this->resolve($link, $root);
                 }
             }
             $records[] = $record;
@@ -423,21 +388,17 @@ final class SeedDeveloperToolsCommand extends Command
         return $moves;
     }
 
-    /** @param array<string, int> $pages */
-    private function orderPages(DeveloperToolsPayload $section, array $pages, int $after, int $root): int
+    /**
+     * Pages below a page of this section. The two levels of the menu belong
+     * to sitepackage:desiderio-navigation.
+     *
+     * @param array<string, int> $pages
+     */
+    private function orderPages(DeveloperToolsPayload $section, array $pages): int
     {
         $moves = 0;
-        if (isset($pages['overview'])) {
-            $siblings = $this->childPages($root);
-            $overview = $pages['overview'];
-            $position = array_search($after, $siblings, true);
-            if ($position === false || ($siblings[$position + 1] ?? null) !== $overview) {
-                $this->move('pages', $overview, -$after);
-                $moves++;
-            }
-        }
         foreach ($section->pageOrder() as $parentKey => $children) {
-            if ($parentKey === 'root') {
+            if (in_array($parentKey, ['root', 'overview', 'resources'], true)) {
                 continue;
             }
             $parent = $pages[$parentKey];
@@ -537,6 +498,19 @@ final class SeedDeveloperToolsCommand extends Command
         ], [], ['sorting' => 'ASC', 'uid' => 'ASC'])->fetchFirstColumn();
 
         return array_map('intval', $uids);
+    }
+
+    /** Follows an address from the site root down, page by page. */
+    private function resolve(string $slug, int $root): int
+    {
+        $page = $root;
+        $path = '';
+        foreach (array_filter(explode('/', $slug)) as $part) {
+            $path .= '/' . $part;
+            $page = $this->pageUid($path, $page) ?? throw new \RuntimeException('Missing page ' . $path);
+        }
+
+        return $page;
     }
 
     private function pageUid(string $slug, int $root): ?int

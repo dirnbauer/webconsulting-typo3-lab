@@ -45,7 +45,7 @@ export default {
     features: {
         name: 'Website tools',
         page: 1068,
-        slug: '/features',
+        slug: '/extensions',
         title: 'Website tools: overview film',
         url: `${HOST}/features/`,
         accent: '#9fb4ff',

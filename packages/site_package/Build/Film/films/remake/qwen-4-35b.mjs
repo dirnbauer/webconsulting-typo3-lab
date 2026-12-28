@@ -35,7 +35,7 @@ export default Object.fromEntries([hubFilm({
     title: 'Qwen 4 35B on a laptop',
     audience: 'Run it locally for coding and TYPO3 questions, and check what it says.',
     page: 10680,
-    slug: '/dev-tools/local-models/qwen-4-35b',
+    slug: '/developers/local-models/qwen-4-35b',
     url: `https://${URL}`,
     accent: '#a3e635',
     music: 'focus',   // F5 round 7: a developer film; it shares 'focus' with the skill films, ai and agentic-skills ('calm' is for the client and editor films)
