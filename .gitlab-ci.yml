@@ -1,8 +1,9 @@
 # Branches and what a push does (docs/coolify-deployment.md, "Deploy"):
 #   feature branches  nothing automatic; images on demand (manual jobs)
-#   develop           images web/solr:<commit> and :develop
-#   main              images :<commit> and :main, then the automatic deploy
+#   develop           web:<commit> and :develop
+#   main              web:<commit> and :main, then the automatic deploy
 #                     of the web image through the lab controller (deploy-production)
+#   Solr gets the same tags only when its build inputs change.
 # Coolify never builds this repository; it only pulls and starts the images.
 # GitLab mirrors main and develop to GitHub, where .github/workflows/quality.yml
 # runs the quality suite; deploy-production waits until it passed for the commit.
@@ -58,12 +59,14 @@ renovate:
   resource_group: typo3-lab-image-build
   timeout: 60 minutes
   rules:
-    - if: '$CI_PIPELINE_SOURCE == "schedule"'
+    - &skip_schedule
+      if: '$CI_PIPELINE_SOURCE == "schedule"'
       when: never
-    - if: '($CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH || $CI_COMMIT_BRANCH == "develop") && $CI_PIPELINE_SOURCE == "push"'
+    - if: &image_push '($CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH || $CI_COMMIT_BRANCH == "develop") && $CI_PIPELINE_SOURCE == "push"'
     # Other branches can build an image on demand. The build secrets are
     # protected variables, so the web image only builds on protected branches.
-    - if: '$CI_COMMIT_BRANCH'
+    - &manual_image
+      if: '$CI_COMMIT_BRANCH'
       when: manual
       allow_failure: true
   before_script:
@@ -108,6 +111,19 @@ web-image:
 
 solr-image:
   extends: .image
+  rules:
+    - *skip_schedule
+    # EXT:solr is pinned in the Dockerfile. The deployPins check rejects
+    # a Composer update that changes its reference without updating that pin.
+    - if: *image_push
+      changes:
+        - Dockerfile.solr.coolify
+        - docker/security/solr-library-patches.tsv
+        - docker/security/patch-solr-libraries.sh
+    # Omit the job entirely on ordinary pushes, including from the deploy DAG.
+    - if: *image_push
+      when: never
+    - *manual_image
   variables:
     IMAGE: solr
     DOCKERFILE: Dockerfile.solr.coolify
@@ -123,6 +139,7 @@ deploy-production:
   needs:
     - job: web-image
     - job: solr-image
+      optional: true
   resource_group: production-deploy
   # 40 min for GitHub Quality, 80 min for lock contention and rollout,
   # plus setup, API calls and cleanup.

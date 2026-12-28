@@ -311,8 +311,20 @@ Coolify only pulls and starts them.
 | Branch | A push does |
 | --- | --- |
 | feature branches | nothing automatic; the image jobs can be started by hand |
-| `develop` | builds `web` and `solr` as `:<commit>` and `:develop` |
-| `main` | builds `:<commit>` and `:main`, then `deploy-production` switches the web slot only |
+| `develop` | builds `web:<commit>` and `web:develop` |
+| `main` | builds `web:<commit>` and `web:main`, then `deploy-production` switches the web slot only |
+
+On both branches GitLab also builds and tags `solr` when a push changes
+`Dockerfile.solr.coolify`, `docker/security/solr-library-patches.tsv` or
+`docker/security/patch-solr-libraries.sh`. The deployment waits for that job
+to succeed when present. Other pushes leave the Solr tags unchanged. The
+Quality suite checks the EXT:solr reference in `composer.lock` against the
+Dockerfile on every push to `main`.
+
+For initial Compose setup, a shared `LAB_IMAGE_TAG` requires both images
+to exist at that tag. To publish both for a specific revision, run the
+manual image jobs from a branch pipeline started in GitLab. Routine web
+rollouts only pull the web revision.
 
 Work on `develop` (or a feature branch merged into it) and merge `develop`
 into `main` to go live. The images live in
