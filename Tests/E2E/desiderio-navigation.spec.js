@@ -125,6 +125,35 @@ for (const [prefix, labels] of Object.entries(languages)) {
     expect(snapshots[0]).toEqual(snapshots[1]);
   });
 
+  test(`${name} catalogue keeps translated text visible and aligns credits across each row`, async ({ page, isMobile }) => {
+    await page.goto(`${prefix}/extensions/`);
+    await page.evaluate(() => document.fonts.ready);
+    const cards = await page.locator("#features .lab-catalogue__card").evaluateAll(links => links.map(link => {
+      const box = link.getBoundingClientRect();
+      const image = link.querySelector("img").getBoundingClientRect();
+      const title = link.querySelector("strong").getBoundingClientRect();
+      const hint = link.querySelector(".lab-catalogue__hint").getBoundingClientRect();
+      const credit = link.querySelector(".lab-catalogue__credit").getBoundingClientRect();
+      return {
+        path: link.pathname,
+        fits: [title, hint, credit].every(rect => rect.left >= box.left && rect.right <= box.right && rect.bottom <= box.bottom)
+          && link.scrollWidth <= link.clientWidth && link.scrollHeight <= link.clientHeight,
+        beside: image.right <= title.left,
+        row: box.top,
+        lines: [title.top, hint.top, credit.top, box.bottom],
+      };
+    }));
+    expect(cards).toHaveLength(48);
+    expect(cards.filter(card => !card.fits)).toEqual([]);
+    expect(cards[0].beside).toBe(isMobile);
+    expect(cards[0].row === cards[1].row).toBe(!isMobile);
+    const rows = new Map();
+    for (const card of cards) {
+      if (!rows.has(card.row)) rows.set(card.row, card.lines);
+      expect(card.lines, card.path).toEqual(rows.get(card.row));
+    }
+  });
+
   test(`${name} old addresses lead to the new page and keep the query`, async ({ request }) => {
     for (const [oldPath, newPath] of [
       ["/features/", "/extensions/"],
