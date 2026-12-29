@@ -1,4 +1,4 @@
-/* Every feature of the lab as a small card: screenshot, name, one line. */
+/* Shared by the homepage and the extensions overview. */
 .lab-catalogue {
     container-type: inline-size;
     scroll-margin-top: var(--d-header-height, 5rem);
@@ -56,33 +56,37 @@
 
 .lab-catalogue ul {
     display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 1.25rem 1rem;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+    gap: 1.25rem;
     margin: 0;
     padding: 0;
     list-style: none;
-}
-
-/* 30, 6 and 12 cards: two, three and six columns fill every row. */
-@container (min-width: 40rem) {
-    .lab-catalogue ul { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-}
-
-@container (min-width: 60rem) {
-    .lab-catalogue ul { grid-template-columns: repeat(6, minmax(0, 1fr)); }
 }
 
 .lab-catalogue li {
     margin: 0;
 }
 
+/* Share the screenshot, title, description and credit rows. A longer
+   translation or a second credit only grows its own row. */
+.lab-catalogue li,
 .lab-catalogue__card {
-    display: flex;
-    flex-direction: column;
-    height: 100%;
+    display: grid;
+    grid-row: span 4;
+    grid-template-rows: subgrid;
+    row-gap: 0;
+    min-width: 0;
+}
+
+.lab-catalogue__card {
+    --card-spacing: 1rem;
+    padding: 0;
+    border: 1px solid var(--border);
     border-radius: var(--radius);
-    color: var(--foreground);
+    overflow: clip;
+    color: var(--card-foreground);
     text-decoration: none;
+    transition: border-color 0.15s;
 }
 
 .lab-catalogue__card img {
@@ -90,60 +94,80 @@
     width: 100%;
     height: auto;
     aspect-ratio: 8 / 5;
-    margin-bottom: 0.625rem;
-    border: 1px solid var(--border);
-    border-radius: var(--radius);
+    border: 0;
+    border-bottom: 1px solid var(--border);
+    box-shadow: none;
     background: var(--muted);
     object-fit: cover;
-    transition: border-color 0.15s;
 }
 
 .lab-catalogue__card strong,
-.lab-catalogue__hint {
-    display: block;
-    line-height: 1.35;
+.lab-catalogue__hint,
+.lab-catalogue__credit {
+    padding-inline: var(--card-spacing);
     overflow-wrap: anywhere;
-    hyphens: auto;
-}
-
-.lab-catalogue__creator,
-.lab-catalogue__contribution {
-    display: block;
-    line-height: 1.35;
-    overflow-wrap: break-word;
-    hyphens: none;
+    line-height: 1.4;
 }
 
 .lab-catalogue__card strong {
-    font-size: 0.9375rem;
+    padding-top: 0.875rem;
+    font-size: 1.0625rem;
     font-weight: 600;
+    text-wrap: balance;
+    hyphens: auto;
 }
 
 .lab-catalogue__hint {
-    margin-top: 0.125rem;
-    margin-bottom: 0.625rem;
-    font-size: 0.8125rem;
+    padding-block: 0.25rem 0.875rem;
+    font-size: 0.875rem;
     color: var(--muted-foreground);
+    hyphens: auto;
 }
 
 .lab-catalogue__credit {
     display: flex;
     flex-direction: column;
     gap: 0.125rem;
-    margin-top: auto;
-    padding-top: 0.5rem;
-    border-top: 1px solid color-mix(in oklch, var(--border) 75%, transparent);
+    padding-block: 0.625rem;
+    border-top: 1px solid var(--border);
+    background: color-mix(in oklch, var(--muted) 55%, transparent);
+    font-size: 0.8125rem;
+    hyphens: none;
 }
 
 .lab-catalogue__creator {
-    font-size: 0.75rem;
     font-weight: 500;
-    color: var(--foreground);
 }
 
 .lab-catalogue__contribution {
-    font-size: 0.75rem;
     color: var(--muted-foreground);
+}
+
+/* One column: keep the preview beside the copy and the credits full width. */
+@container (width < 33.25rem) {
+    .lab-catalogue__card {
+        --card-spacing: 0.75rem;
+        grid-template-columns: min(32%, 7.5rem) minmax(0, 1fr);
+        grid-template-rows: auto auto auto;
+    }
+
+    .lab-catalogue__card img {
+        grid-row: span 2;
+        align-self: center;
+        margin-block: 0.625rem;
+        margin-inline-start: var(--card-spacing);
+        width: calc(100% - var(--card-spacing));
+        border: 1px solid var(--border);
+        border-radius: calc(var(--radius) / 2);
+    }
+
+    .lab-catalogue__card strong {
+        align-self: end;
+        font-size: 1rem;
+    }
+
+    .lab-catalogue__hint { align-self: start; }
+    .lab-catalogue__credit { grid-column: 1 / -1; }
 }
 
 .lab-catalogue__card:is(:hover, :focus-visible) strong {
@@ -151,8 +175,8 @@
     text-underline-offset: 0.2em;
 }
 
-.lab-catalogue__card:is(:hover, :focus-visible) img {
-    border-color: var(--foreground);
+.lab-catalogue__card:is(:hover, :focus-visible) {
+    border-color: var(--muted-foreground);
 }
 
 .lab-catalogue__card:focus-visible {
@@ -161,5 +185,5 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-    .lab-catalogue__card img { transition: none; }
+    .lab-catalogue__card { transition: none; }
 }
