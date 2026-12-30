@@ -6,10 +6,11 @@ use Doctrine\DBAL\Platforms\{AbstractMySQLPlatform, PostgreSQLPlatform, SQLitePl
 use TYPO3\CMS\Core\Core\Environment;
 use TYPO3\CMS\Core\Database\ConnectionPool;
 use TYPO3\CMS\Core\Information\Typo3Version;
+use Webconsulting\T3ops\Pairing;
 
 final readonly class Collector
 {
-    public function __construct(private ConnectionPool $pool, private InstalledVersionsProvider $extensions, private HardeningProvider $hardening) {}
+    public function __construct(private ConnectionPool $pool, private InstalledVersionsProvider $extensions, private HardeningProvider $hardening, private Pairing $pairing) {}
 
     public function collect(): array
     {
@@ -17,7 +18,7 @@ final readonly class Collector
             'schema' => 1, 'complete' => true, 'reportedAt' => gmdate('Y-m-d\TH:i:s\Z'),
             'core' => ['version' => (new Typo3Version())->getVersion(), 'source' => 'runtime-core'],
             'php' => ['version' => PHP_VERSION], 'composerMode' => Environment::isComposerMode(),
-            'hardening' => $this->hardening->collect(),
+            'hardening' => $this->hardening->collect((string)parse_url($this->pairing->backendUrl(), PHP_URL_HOST)),
         ];
         if (isset($report['hardening']['error']) || !isset($report['hardening']['users'])) {
             $report['complete'] = false;
