@@ -37,10 +37,9 @@ export default Object.fromEntries([hubFilm({
     palette: ['#4a57ff', '#7c5cff', '#2c5a52', '#c7863f'],
     music: 'calm',   // F5 round 4: no 'bright' take was chosen; the hub films' default bed (calm-1)
     opening: {
-        // The live start page (footage/lab-overview/capture.mjs --only=home; the Styleguide screenshot showed an older
-        // line under the headline). The line "244 finished content elements and 15 theme presets …": 39 px
-        // (home-page.png 0.25,0.545,0.5,0.035) × 0.964 = 37.6 px; the headline far larger.
-        picture: { image: `${F6}home-page.png`, crop: [0.15, 0.2, 0.7, 0.55], textPx: 39, url: `${LAB}/` },
+        // The start page of 2026-12-28 (footage/lab-overview/capture.mjs --only=home). The lines under the headline,
+        // "Desiderio means “wish” in Italian …": 38 px (home-page.png 0.27,0.415,0.46,0.035) × 0.964; the headline far larger.
+        picture: { image: `${F6}home-page.png`, crop: [0.15, 0.15, 0.7, 0.5], textPx: 38, url: `${LAB}/` },
         say: 'Everything webconsulting builds for TYPO3 version 14 runs in one installation. Agencies and their clients can click through all of it.',
     },
     beats: [
@@ -53,10 +52,9 @@ export default Object.fromEntries([hubFilm({
                     { focus: 'top', crop: [0, 0, 1, 1], textPx: 32, url: `${LAB}/themes/` }),
                 // The Visual Editor on the Desiderio start page, its headline clicked: selected, editable on the page, the element's
                 // action bar below the site's sticky header (footage/lab-overview/capture.mjs --only=visual-editor through
-                // with-film-admin.sh; recaptured 21:41 on visual_editor_enhancements 1.8.0 final, clone at c77bfad, which Composer
-                // in the lab still reports as v1.7.0; visual_editor 1.12.0). The line under the headline, "244 finished content
-                // elements and 15 theme presets …": 56 px (visual-editor-editing.png 0.35,0.808,0.5,0.025) × 0.6 = 33.6 px; the
-                // window starts below the site's header and ends after that line.
+                // with-film-admin.sh; recaptured on 2026-12-28, visual_editor 1.13.2, visual_editor_enhancements 1.9.0). The line
+                // under the headline, "Desiderio means “wish” in Italian …": 56 px × 0.6 = 33.6 px; the window starts below the
+                // site's header and ends after the buttons.
                 tool(`${F6}visual-editor-editing.png`, 'Visual Editor', 'Website tools', 'editing',
                     { focus: 'top', crop: [0.19, 0.33, 0.755, 0.57], textPx: 56, url: `${LAB}/typo3 · Edit · Desiderio` }),
                 // The lab's search page, "acces" typed, Solr's suggestions open (footage/lab-overview/capture.mjs --only=solr,

@@ -7,6 +7,9 @@
  *
  *   node capture-frontend.mjs [--only=elements|themes|pages|skills|clips] [--slug=plans-pricing]
  *
+ * `elements` tells an element by the class of its section, not by its database record, so it can also read the
+ * public site: LAB_BASE=https://typo3-lab.webconsulting.at (the local forms print a captcha note there).
+ *
  * Writes JPEG stills to <cache>/footage/stills/<group>/ and their list to
  * footage.json under "stills-<group>"; `skills` writes the agentic-skills
  * film's three PNGs to <cache>/footage/stills/ (no manifest entry: the film
@@ -87,18 +90,25 @@ function stillsDir(group) {
 
 async function elements(browser) {
     const titles = elementTitles();
-    const pages = Object.fromEntries(sql(`SELECT slug, uid FROM pages WHERE pid=1093 AND sys_language_uid=0 AND deleted=0 AND t3ver_wsid=0`).map(([slug, uid]) => [slug.split('/').pop(), uid]));
     const slugs = argument('slug') ? [argument('slug')] : CATEGORIES;
     const context = await visitor(browser);
     const page = await context.newPage();
     for (const slug of slugs) {
-        const types = Object.fromEntries(sql(`SELECT uid, CType, header FROM tt_content WHERE pid=${pages[slug]} AND deleted=0 AND hidden=0 AND sys_language_uid=0 AND t3ver_wsid=0`).map(([uid, type, header]) => [uid, { type, header }]));
         const dir = stillsDir(`elements/${slug}`);
-        await open(page, `/content-types/${slug}/`);
+        await open(page, `/desiderio/content-elements/${slug}/`);
         const preset = await page.evaluate(() => document.body.dataset.shadcnPreset ?? '');
         const anchors = await page.evaluate(() => {
             const list = [...document.querySelectorAll('a[id^="c"]')].filter((a) => /^c\d+$/.test(a.id))
-                .map((a) => ({ uid: a.id.slice(1), top: a.getBoundingClientRect().top + window.scrollY }));
+                .map((a) => {
+                    // A second anchor with a readable name can stand between the record's anchor and its section.
+                    let section = a.nextElementSibling;
+                    while (section?.tagName === 'A' && !section.textContent.trim()) section = section.nextElementSibling;
+                    return {
+                        classes: [...(section?.classList ?? [])],
+                        header: section?.querySelector('h1, h2, h3')?.textContent.trim() ?? '',
+                        top: a.getBoundingClientRect().top + window.scrollY,
+                    };
+                });
             const end = document.querySelector('footer')?.getBoundingClientRect().top + window.scrollY;
             return list.map((item, index) => ({ ...item, height: (list[index + 1]?.top ?? end) - item.top }));
         });
@@ -106,13 +116,14 @@ async function elements(browser) {
         await shoot(page, join(dir, '00-top.jpg'), 0);
         stills.push({ file: 'elements/' + slug + '/00-top.jpg', type: 'top' });
         for (const [index, anchor] of anchors.entries()) {
-            const type = types[anchor.uid]?.type;
+            const type = anchor.classes.flatMap((name) => [name, name.replace(/-section$/, ''), 'nav-' + name])
+                .map((name) => `desiderio_${name.replaceAll('-', '')}`).find((name) => titles[name]);
             if (!type || index === 0) continue;
             const free = VIEW.height - HEADER - 24;
             const top = anchor.height < free ? anchor.top - HEADER - 12 - (free - anchor.height) / 2 : anchor.top - HEADER - 12;
             const name = `${String(index).padStart(2, '0')}-${type.replace('desiderio_', '')}.jpg`;
             await shoot(page, join(dir, name), top);
-            stills.push({ file: `elements/${slug}/${name}`, type, title: titles[type] ?? type, header: types[anchor.uid].header, height: Math.round(anchor.height) });
+            stills.push({ file: `elements/${slug}/${name}`, type, title: titles[type] ?? type, header: anchor.header, height: Math.round(anchor.height) });
         }
         remember(`stills-elements-${slug}`, { kind: 'stills', preset, width: VIEW.width * DSF, height: VIEW.height * DSF, stills });
         console.log(`${slug}: ${stills.length} stills (${preset})`);

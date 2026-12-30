@@ -20,27 +20,28 @@ Run `node --test Tests/JavaScript/FilmLibrary.test.mjs` to check the files and c
 
 ## Theme editor recording
 
-Run `~/.cache/lab-films/kokoro-venv/bin/python theme-editor/voice.py` from this directory.
-Use a fresh disposable browser profile, English, light mode, 1360 × 765 at 2×.
-Record three parts in the same tab. For each, start capture, evaluate
-`theme-editor/capture.js` in the page and stop when `window.editorTake.finished` is true.
-Subtract the recording start from the returned epoch and convert to seconds for each lead-in.
-
-1. On `/themes/`, start at the footer with the editor closed. Check all five dropdown
-   openings in `window.editorTake.changes` and that Copper was saved (50 s).
-2. Navigate to `/pricing/`, open the editor with Copper selected and set
-   `window.editorChapter = 2`. Check None, Small, Medium and Large on the plan cards,
-   then None and Large again for the close-up. Check the 1 px and 3 px outlines
-   and finish in Dark with Large selected (80 s).
-3. Keep the same page and open panel, and set `window.editorChapter = 3`. Check
-   the three base designs and that Evening was saved (82 s).
+Run these commands from this directory:
 
 ```sh
-node theme-editor/build.mjs menus.mp4 1.216 cards.mp4 1.219 layout.mp4 1.234
+~/.cache/lab-films/kokoro-venv/bin/python theme-editor/voice.py
+node theme-editor/record.mjs
+T=~/.cache/lab-films/footage/theme-editor-long/takes
+node theme-editor/build.mjs $T/menus.mp4 1.2 $T/cards.mp4 1.2 $T/layout.mp4 1.2
 node posters.mjs --film=theme-editor
 ```
 
-Use the measured lead-in for each take. For caption edits, run `node theme-editor/build.mjs --captions`
+`record.mjs` opens the local site in a fresh browser (English, light mode, 1360 × 765 at 2×) and plays
+`theme-editor/capture.js` on a fake clock, one film frame at a time. It records three parts, which build on each other:
+
+1. `/desiderio/themes/`: five menu states in the header menu "Design system", then Copper is saved (50 s).
+2. `/pricing/` with Copper: headings, fonts, icons, corners, the four shadow levels, None and Large again
+   for the close-up, button sizes, the 1 px and 3 px outlines, Dark (80 s).
+3. The same page: dividers, spacing, width, header, footer, three base designs, then Evening is saved (82 s).
+
+It stops with the second and the reason when a control is missing. `--part=1` stops after the first part and
+`--seconds=12` shortens every part for a test. Look at the printed `changes` and at the frames of each take.
+
+The number after each take is its lead-in in seconds. For caption edits, run `node theme-editor/build.mjs --captions`
 with the cached movie and WAV files. Retire superseded hashed files after checking the new manifest.
 
 Take the gallery frames from the finished film, in seconds. Use 10.2, 17.2, 24.6, 31.2 and
@@ -247,7 +248,7 @@ export default Object.fromEntries([hubFilm({
     page: 2232, slug: '/resources', url: `${HOST}/`,
     music: 'bright',                             // maxSeconds: 60 by default
     opening: {
-        picture: { image: shot('Frontend/frontend-feature-desiderio-home-hero-76303610.webp'), url: 'webconsulting-typo3-lab.ddev.site/', textPx: 94 },
+        picture: { image: shot('Frontend/frontend-feature-desiderio-home-hero-04e5dabd.webp'), url: 'webconsulting-typo3-lab.ddev.site/', textPx: 94 },
         say: 'Everything webconsulting builds for TYPO3 version 14 runs in one installation. Agencies and their clients can click through it, or download it.',
     },
     beats: [

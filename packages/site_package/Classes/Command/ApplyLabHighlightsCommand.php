@@ -20,7 +20,7 @@ use TYPO3\CMS\Core\Utility\GeneralUtility;
 use Webconsulting\SitePackage\Translation\TranslationMemory;
 
 /** Lab-specific copy applied after the upstream Desiderio showcase seed. */
-#[AsCommand(name: 'sitepackage:apply-lab-highlights', description: 'Refresh the lab home page and Lufox credits, including existing translations.')]
+#[AsCommand(name: 'sitepackage:apply-lab-highlights', description: 'Refresh lab home, Easy Workspace and Lufox copy, including existing translations.')]
 final class ApplyLabHighlightsCommand extends Command
 {
     private const DATA = __DIR__ . '/../../Resources/Private/Data/';
@@ -51,6 +51,7 @@ final class ApplyLabHighlightsCommand extends Command
     protected function configure(): void
     {
         $this->addOption('dry-run', null, InputOption::VALUE_NONE, 'Show changes without writing.')
+            ->addOption('easy-workspace-only', null, InputOption::VALUE_NONE, 'Only update the Easy Workspace introduction and translation notice.')
             ->addOption('allow-production', null, InputOption::VALUE_NONE, 'Publish in the Production context.');
     }
 
@@ -68,9 +69,18 @@ final class ApplyLabHighlightsCommand extends Command
             $this->memories[$id] = TranslationMemory::fromFiles(self::DATA . 'Translations/desiderio/' . $code . '.json', $code);
         }
         $pages = $this->sitePages($root);
-        $this->home($root, $pages);
-        $this->createLabels($pages);
-        $this->credits($pages);
+        $onlyWorkspace = (bool)$input->getOption('easy-workspace-only');
+        $workspace = $pages['/extensions/easy-workspace'] ?? $pages['/features/easy-workspace'] ?? null;
+        if ($workspace !== null) {
+            $this->easyWorkspace($workspace);
+        } elseif ($onlyWorkspace) {
+            throw new \RuntimeException('Missing Easy Workspace page.');
+        }
+        if (!$onlyWorkspace) {
+            $this->home($root, $pages);
+            $this->createLabels($pages);
+            $this->credits($pages);
+        }
 
         foreach ($this->changes as $table => $records) {
             $io->writeln(sprintf('%s: %d', $table, count($records)));
@@ -136,6 +146,20 @@ final class ApplyLabHighlightsCommand extends Command
                 throw new \RuntimeException('Expected one lab home block: ' . $key);
             }
             $this->plan('tt_content', (int)$matches[0]['uid'], $copy[$key]);
+        }
+    }
+
+    private function easyWorkspace(int $page): void
+    {
+        /** @var array<string, array<string, string>> $copy */
+        $copy = json_decode((string)file_get_contents(self::DATA . 'Content/desiderio/easy-workspace.json'), true, 512, JSON_THROW_ON_ERROR);
+        $db = $this->pool->getConnectionForTable('tt_content');
+        foreach ($copy as $type => $fields) {
+            $ids = $db->select(['uid'], 'tt_content', ['pid' => $page, 'colPos' => 0, 'hidden' => 0, 'CType' => $type] + self::LIVE)->fetchFirstColumn();
+            if (count($ids) !== 1) {
+                throw new \RuntimeException('Expected one Easy Workspace block of type ' . $type);
+            }
+            $this->plan('tt_content', (int)$ids[0], $fields);
         }
     }
 

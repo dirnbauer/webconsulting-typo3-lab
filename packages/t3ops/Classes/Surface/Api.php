@@ -9,6 +9,7 @@ use Symfony\Component\Uid\Uuid;
 use TYPO3\CMS\Core\Http\{JsonResponse, Response};
 use TYPO3\CMS\Core\Log\LogManager;
 use Webconsulting\T3ops\{Pairing, Registry, Signature, Store};
+use Webconsulting\T3ops\Inventory\HardeningProvider;
 
 final readonly class Api implements MiddlewareInterface
 {
@@ -127,10 +128,20 @@ final readonly class Api implements MiddlewareInterface
         }
         return match ($path) {
             'status' => new JsonResponse($this->status->report()),
-            'inventory' => new JsonResponse($this->registry->inventory()),
+            'inventory' => new JsonResponse($this->inventory($request)),
             'metrics' => $this->text($this->registry->metrics(), 200, 'text/plain; version=0.0.4'),
             default => new JsonResponse((array)($this->registry->run(substr($path, 5)) ?? throw new \RuntimeException('', 404))),
         };
+    }
+
+    /** The worker collects on the command line; this request knows the web server it could not see. */
+    private function inventory(ServerRequestInterface $request): array
+    {
+        $inventory = $this->registry->inventory();
+        if (($inventory['hardening']['uploads']['server'] ?? '') === 'unknown') {
+            $inventory['hardening']['uploads']['server'] = HardeningProvider::server((string)($request->getServerParams()['SERVER_SOFTWARE'] ?? ''));
+        }
+        return $inventory;
     }
 
     private function text(string $body, int $status, string $type = 'text/plain'): ResponseInterface

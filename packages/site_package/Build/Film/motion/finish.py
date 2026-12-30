@@ -20,7 +20,11 @@ NEW = {'visual-editor-news', 'home', 'newsletter', 'events', 'glossary', 'addres
        'powermail-studio',
        'innesto-demo', 'technical-features', 'civilization-atlas',
        'news', 'blog', 'workos', 't3-ops', 'x402', 'jev', 'agentation', 'agent-nexus', 'llms-txt', 'mcp-server',
-       'nr-llm-manual', 'nr-vault', 'sg-apicore', 'skillflow', 'skillspector', 'typo3-abilities'}
+       'nr-llm-manual', 'nr-vault', 'sg-apicore', 'skillflow', 'skillspector', 'typo3-abilities',
+       'lab-overview', 'content-types', 'content-types-content-editorial', 'content-types-data-dashboards',
+       'content-types-features-benefits', 'content-types-footers-utility-areas', 'content-types-hero-landing-intros',
+       'content-types-leads-conversion', 'content-types-navigation-wayfinding', 'content-types-people-team',
+       'content-types-plans-pricing', 'content-types-trust-social-proof'}
 TEMPLATES = 'templates-film-a3dd8342.mp4'
 
 
