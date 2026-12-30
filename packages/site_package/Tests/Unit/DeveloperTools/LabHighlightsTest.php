@@ -119,6 +119,24 @@ final class LabHighlightsTest extends TestCase
         }
     }
 
+    #[DataProvider('languages')]
+    public function testEasyWorkspaceExplainsAutomaticPublicationInEveryLanguage(string $language): void
+    {
+        $copy = json_decode((string)file_get_contents(self::RESOURCES . 'Private/Data/Content/desiderio/easy-workspace.json'), true, 512, JSON_THROW_ON_ERROR);
+        $memory = TranslationMemory::fromFiles(self::RESOURCES . 'Private/Data/Translations/desiderio/' . $language . '.json', $language);
+        foreach ($copy as $fields) {
+            foreach ($fields as $source) {
+                $translation = $memory->translate($source);
+                self::assertNotEmpty($translation, $source);
+                self::assertNotSame($source, $translation);
+            }
+        }
+        $notice = $memory->translate($copy['desiderio_contenthighlight']['content']);
+        self::assertNotNull($notice);
+        self::assertStringContainsString('Autotranslate', $notice);
+        self::assertSame(2, substr_count($notice, '<strong>'));
+    }
+
     public function testBothGenerationsOfCreditsLinkToLufoxAndMendel(): void
     {
         foreach (['Netresearch DTT GmbH', 'Netresearch DTT GmbH (now Lufox Digital GmbH)'] as $name) {
