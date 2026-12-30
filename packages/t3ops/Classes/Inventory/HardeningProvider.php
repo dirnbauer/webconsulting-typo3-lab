@@ -246,18 +246,24 @@ final class HardeningProvider
             return (string)preg_replace('/^\s*#.*$/m', '', $text);
         };
         $root = $read($public . '/.htaccess');
-        $result = ['server' => match (true) {
-            stripos($serverSoftware, 'apache') !== false => 'apache',
-            stripos($serverSoftware, 'litespeed') !== false => 'litespeed',
-            stripos($serverSoftware, 'nginx') !== false => 'nginx',
-            $serverSoftware === '' => 'unknown',
-            default => 'other',
-        }];
+        $result = ['server' => self::server($serverSoftware)];
         foreach (['fileadmin', 'typo3temp'] as $folder) {
             $own = $read($public . '/' . $folder . '/.htaccess');
             $result[$folder] = self::deniesPhp($own) || self::rewriteForbids($root, $folder) ? 'denied' : 'none';
         }
         return $result;
+    }
+
+    /** The command line has no web server, so only a web request can name it. */
+    public static function server(string $software): string
+    {
+        return match (true) {
+            stripos($software, 'apache') !== false => 'apache',
+            stripos($software, 'litespeed') !== false => 'litespeed',
+            stripos($software, 'nginx') !== false => 'nginx',
+            $software === '' => 'unknown',
+            default => 'other',
+        };
     }
 
     /** A folder .htaccess that turns PHP off or refuses *.php. */
