@@ -25,12 +25,15 @@ final class HardeningProvider
         'security.system.enforceFileExtensionMimeTypeConsistency',
     ];
 
-    public function collect(): array
+    /** @param string $siteHost the site's own host name; the command line has no request that names it */
+    public function collect(string $siteHost = ''): array
     {
         try {
             $conf = $GLOBALS['TYPO3_CONF_VARS'] ?? [];
-            $host = (string)($_SERVER['HTTP_HOST'] ?? '');
-            $server = $_SERVER;
+            $host = (string)($_SERVER['HTTP_HOST'] ?? $siteHost);
+            // Core compares with the name and port of the web server when the pattern is SERVER_NAME.
+            $server = isset($_SERVER['SERVER_NAME'], $_SERVER['SERVER_PORT']) ? $_SERVER
+                : ['SERVER_NAME' => $host, 'SERVER_PORT' => '443', 'HTTPS' => 'on'];
             return self::summarize($conf, [
                 'context' => (string)Environment::getContext(),
                 'enableInstallToolFile' => self::installToolEnabled(),
