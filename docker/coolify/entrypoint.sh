@@ -276,6 +276,20 @@ if [ "${TYPO3_CACHE_WARMUP:-1}" = "1" ]; then
         exit 1
     fi
     echo "entrypoint: system caches built"
+
+    # The warmup wrote the TCA schema as PHP source. The first process that reads
+    # it compiles it with 1.5 GB; from the CLI's OPcache file cache every later
+    # one needs 220 MB. Compile it here, alone. On 2026-12-30 the minute worker,
+    # the search index and the first visitors met right after a staging start and
+    # passed 3 GB together. PHP does not store a file younger than two seconds,
+    # hence file_update_protection. t3ops:status only reads; it exits with 1 when
+    # a check of the site fails, so the stored file is what counts here.
+    su -s /bin/sh -c 'cd /var/www/html && php -d memory_limit=2G -d opcache.file_update_protection=0 vendor/bin/typo3 t3ops:status --no-interaction' www-data >/dev/null 2>&1 || true
+    if ls /tmp/opcache/*/var/www/html/var/cache/code/core/TcaSchema_*.php.bin >/dev/null 2>&1; then
+        echo "entrypoint: TCA schema compiled for the command line"
+    else
+        echo "entrypoint: WARNING the TCA schema is not compiled yet; the first commands need up to 1.5 GB each" >&2
+    fi
 fi
 
 if [ "${LAB_ROLE:-}" = worker ]; then
