@@ -348,6 +348,7 @@ prints the PHPStan level, CI, README and docs state of every own extension clone
 - [MCP clients](docs/mcp-clients.md)
 - [WorkOS frontend plugins](docs/workos-frontend-plugins.md)
 - [Site-package internals](packages/site_package/README.md)
+- [Scheduler Advisor](packages/scheduler_advisor/README.md): `ddev typo3 scheduler:suggest` lists the recommended Scheduler tasks that are still missing
 
 ## Licence
 

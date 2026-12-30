@@ -8,6 +8,7 @@ use PHPUnit\Framework\TestCase;
 use TYPO3\CMS\Scheduler\CronCommand\NormalizeCommand;
 use Webconsulting\SchedulerAdvisor\AiReview;
 use Webconsulting\SchedulerAdvisor\Rules;
+use Webconsulting\SchedulerAdvisor\SuggestCommand;
 
 final class AdvisorTest extends TestCase
 {
@@ -132,5 +133,25 @@ final class AdvisorTest extends TestCase
         self::assertSame(['c', 'b', 'd', 'f', 'e'], array_keys($result));
         self::assertSame(['reason' => 'First', 'check' => 'Verify'], $result['c']);
         self::assertSame(str_repeat('ä', 240), $result['b']['check']);
+    }
+
+    public function testSuggestCommandListsMissingTasksAndReportsTheStateOfExistingOnes(): void
+    {
+        $job = ['name' => 'Name', 'tier' => 'essential', 'site' => '', 'type' => 'demo:run', 'cron' => '0 1 * * *',
+            'currentCron' => '', 'settings' => [], 'reason' => 'Why', 'existing' => null, 'disabled' => false];
+        $jobs = [
+            'new' => ['id' => 'new', 'removesData' => true] + $job,
+            'later' => ['id' => 'later', 'tier' => 'optional'] + $job,
+            'on' => ['id' => 'on', 'existing' => '7', 'disabled' => 0] + $job,
+            'off' => ['id' => 'off', 'existing' => 8, 'disabled' => 1] + $job,
+        ];
+        $missing = SuggestCommand::select($jobs, false, null);
+        self::assertSame(['new', 'later'], array_column($missing, 'id'));
+        self::assertSame([true, false], array_column($missing, 'removesData'));
+        self::assertSame(['new'], array_column(SuggestCommand::select($jobs, false, 'essential'), 'id'));
+        $all = SuggestCommand::select($jobs, true, 'essential');
+        self::assertSame(['missing', 'enabled', 'disabled'], array_column($all, 'status'));
+        self::assertSame([null, 7, 8], array_column($all, 'task'));
+        self::assertStringContainsString('"settings":{}', json_encode($all[0], JSON_THROW_ON_ERROR));
     }
 }

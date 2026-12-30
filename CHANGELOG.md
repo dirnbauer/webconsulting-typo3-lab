@@ -4,6 +4,14 @@ All notable changes to Webconsulting TYPO3 Lab are documented in this file.
 
 ## Unreleased
 
+### Ask TYPO3 which Scheduler tasks are missing — 2026-12-30
+
+- `vendor/bin/typo3 scheduler:suggest` lists the recommended Scheduler tasks
+  that do not exist yet, with schedule, reason and a note if a task deletes
+  data. `--all` adds the existing ones, `--format=json` is for scripts. The
+  command only reads. The Scheduler Advisor page explains it in all four
+  languages, and the Scheduler guide links to it.
+
 ### The Technology film no longer names an old number — 2026-12-28
 
 - The film on the Technology page said and showed 67 Fluid components. The

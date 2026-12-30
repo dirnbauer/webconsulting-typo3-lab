@@ -31,5 +31,6 @@ extension-specific behaviour remains in each extension repository.
 Package and app documentation:
 
 - [Local site package](../packages/site_package/README.md)
+- [Scheduler Advisor](../packages/scheduler_advisor/README.md): find missing Scheduler tasks in the backend or with `scheduler:suggest`
 - [Skills Inspector](https://github.com/dirnbauer/typo3-skillspector) (own repository since 2026-09-23)
 - [Composer integrations and migration from local patches](composer-integrations.md)

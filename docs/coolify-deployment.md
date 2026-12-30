@@ -443,6 +443,8 @@ rollout or a Solr rebuild is in progress. Cron ignores file names with a dot, so
 install the file without its `.cron` suffix. Read the task output with
 `journalctl -t typo3-lab-scheduler` (no entries means no task printed anything)
 and list the tasks with `/var/lib/typo3-lab-rollout/bin/scheduler-run scheduler:list`.
+The same script with `scheduler:suggest` lists the recommended tasks that are
+still missing; it only reads.
 To pause all tasks, move the file out of `/etc/cron.d`. The daily "Force
 Re-Indexing" task of the Astryx site is disabled on purpose: it empties that
 site's page index until the next queue run, and the queue worker already picks up
