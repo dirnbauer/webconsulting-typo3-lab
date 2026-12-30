@@ -1001,6 +1001,24 @@ blocks:
       de: Bekommt eine Seite eine neue Adresse, übernehmen Suchmaschinen die neue.
       zh: 页面地址变更后，搜索引擎会采用新地址。
       hu: Ha egy oldal új címet kap, a keresők átveszik az újat.
+- id: advisor
+  type: highlight
+  header:
+    en: Find the tasks your installation is missing
+    de: Fehlende Aufgaben Ihrer Installation finden
+    zh: 找出您的安装缺少的任务
+    hu: Keresse meg, mely feladatok hiányoznak
+  html:
+    en: <p>Scheduler Advisor compares this list with your extensions and existing tasks. In the terminal, <code>vendor/bin/typo3 scheduler:suggest</code> shows the same result.</p>
+    de: <p>Scheduler Advisor vergleicht diese Liste mit Ihren Erweiterungen und vorhandenen Aufgaben. Im Terminal zeigt <code>vendor/bin/typo3 scheduler:suggest</code> dasselbe Ergebnis.</p>
+    zh: <p>计划任务助手会将此列表与您的扩展和现有任务进行比较。在终端中，<code>vendor/bin/typo3 scheduler:suggest</code> 会显示相同的结果。</p>
+    hu: <p>Az ütemezési tanácsadó összeveti ezt a listát a bővítményeivel és a meglévő feladatokkal. A terminálban a <code>vendor/bin/typo3 scheduler:suggest</code> ugyanezt az eredményt mutatja.</p>
+  link: '@page:scheduleradvisor'
+  link_text:
+    en: Open the Scheduler Advisor guide
+    de: Zur Anleitung für Scheduler Advisor
+    zh: 查看计划任务助手指南
+    hu: Az ütemezési tanácsadó útmutatója
 - id: sources
   type: sources
   items:

@@ -73,6 +73,39 @@ blocks:
       de: <p>Markieren Sie einzelne Aufgaben oder eine Gruppe und klicken Sie auf <strong>Auswahl anlegen</strong>. Die Aufgaben sind zunächst deaktiviert, parallele Läufe gesperrt. Prüfen Sie im Scheduler Zeiten, Empfänger und Löschfristen vor der Aktivierung. Prüfen Sie Solr für jede Website einzeln. Vorgeschlagen sind 50 Dokumente alle fünf Minuten.</p>
       zh: <p>勾选单个任务或整组，点击<strong>创建所选任务</strong>。任务初始为停用状态，禁止并行执行。启用前，请在 Scheduler 中核对时间、收件人和保留期限。Solr 需要逐站检查，建议每五分钟处理 50 个文档。</p>
       hu: <p>Jelöljön ki feladatokat vagy egy csoportot, majd kattintson a <strong>Kijelöltek létrehozása</strong> gombra. A feladatok letiltva jönnek létre, párhuzamos futás nélkül. Engedélyezés előtt ellenőrizze az időpontokat, a címzetteket és a megőrzési időt. A Solrt webhelyenként ellenőrizze. A javaslat ötpercenként 50 dokumentum.</p>
+- id: command
+  type: text
+  header:
+    en: Ask TYPO3 in the terminal
+    de: TYPO3 im Terminal fragen
+    zh: 在终端中查询 TYPO3
+    hu: Kérdezze a TYPO3-at a terminálban
+  html:
+    en: "<p><code>scheduler:suggest</code> applies the same local rules on the command line. For each missing task you see the schedule, the reason and whether it deletes data. The command only reads: it creates no task and contacts no AI.</p>"
+    de: "<p><code>scheduler:suggest</code> nutzt dieselben lokalen Regeln auf der Kommandozeile. Zu jeder fehlenden Aufgabe sehen Sie den Zeitplan, den Grund und ob sie Daten löscht. Der Befehl liest nur: Er legt keine Aufgabe an und fragt keine KI.</p>"
+    zh: <p><code>scheduler:suggest</code> 在命令行中使用同一套本地规则。对于每个缺少的任务，您会看到时间表、原因以及是否删除数据。该命令只读取信息，不会创建任务，也不会联系 AI。</p>
+    hu: "<p>A <code>scheduler:suggest</code> ugyanezeket a helyi szabályokat használja a parancssorban. Minden hiányzó feladatnál látja az ütemezést, az indokot és azt, hogy töröl-e adatokat. A parancs csak olvas: nem hoz létre feladatot, és nem fordul MI-hez.</p>"
+- id: commands
+  type: code
+  language: bash
+  filename: Terminal
+  header:
+    en: The command and its options
+    de: Der Befehl und seine Optionen
+    zh: 命令及其选项
+    hu: A parancs és kapcsolói
+  code: |-
+    # Recommended tasks that do not exist yet
+    vendor/bin/typo3 scheduler:suggest
+
+    # Also the existing ones, with their state
+    vendor/bin/typo3 scheduler:suggest --all
+
+    # One group, or names and reasons in another language
+    vendor/bin/typo3 scheduler:suggest --tier=essential --language=de
+
+    # For scripts
+    vendor/bin/typo3 scheduler:suggest --format=json
 - id: ai
   type: text
   header:
