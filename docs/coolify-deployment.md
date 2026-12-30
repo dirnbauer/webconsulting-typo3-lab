@@ -350,7 +350,7 @@ Use protected, masked, hidden GitLab variables with expansion disabled.
 Scope `LAB_SYNC_TOKEN` to `staging-sync` (Lab project access token, Developer,
 `write_repository` only). Scope `LAB_STAGING_UUID` and `LAB_STAGING_TOKEN_B64`
 to `staging` (application UUID and base64 of a Coolify token restricted to
-read and deploy on that single application). Rotate both tokens before expiry.
+read and deploy on that single application). The [host timer](../docker/staging-rotation/README.md) rotates both tokens every 90 days.
 
 If the live revision changes, the superseded job skips delivery. A conflict
 or missing merge base stops the sync. Reconcile develop manually if needed,

@@ -1,0 +1,14 @@
+#!/bin/bash
+# Host-installed files only. No checkout or environment supplied by CI.
+set -euo pipefail
+cd "$(dirname "$0")"
+case ${1:-run} in run|check|rotate) mode=${1:-run} ;; *) exit 2 ;; esac
+exec 9>/run/lock/typo3-lab-staging-rotation.lock
+flock -n 9
+{
+    echo '<?php'
+    echo "\$ruby = <<<'RUBY'"
+    cat gitlab.rb
+    echo 'RUBY;'
+    cat coolify.inc
+} | docker exec -i -e LAB_MODE="$mode" -e LAB_UUID -e LAB_GITLAB_HOST -e LAB_GITLAB_CONTAINER -e LAB_MAINTAINER coolify php -d display_errors=0

@@ -1,0 +1,15 @@
+[Unit]
+Description=Rotate and verify TYPO3 Lab staging credentials
+After=docker.service network-online.target
+
+[Service]
+Type=oneshot
+UMask=0077
+EnvironmentFile=/etc/typo3-lab-staging-rotation.conf
+ExecStart=/var/lib/typo3-lab-rollout/rotation/run
+TimeoutStartSec=6min
+NoNewPrivileges=yes
+ProtectHome=true
+ProtectSystem=strict
+ReadWritePaths=/run/lock
+PrivateTmp=true
