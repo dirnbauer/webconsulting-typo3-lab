@@ -62,3 +62,6 @@ packages/*
 
 # Local development-link state (Build/Scripts/lab-link.sh)
 .lab-links
+
+# Operator scripts run from a reviewed host installation only.
+docker/staging-rotation/
