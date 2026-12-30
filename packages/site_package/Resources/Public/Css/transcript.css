@@ -21,6 +21,20 @@
         overflow-wrap: anywhere;
         text-wrap: pretty;
     }
+    & .lab-transcript__continuation {
+        display: none;
+    }
+    @media (forced-colors: none) {
+        & .lab-transcript__line:has(~ [data-slot="accordion-item"][data-state="closed"]) > .lab-transcript__text {
+            max-block-size: 5lh;
+            overflow: clip;
+            mask-image: linear-gradient(#000 max(1lh, 26%), transparent 98%);
+
+            & .lab-transcript__continuation {
+                display: inline;
+            }
+        }
+    }
     & [data-slot="badge"] {
         min-width: 6ch;
         font-variant-numeric: tabular-nums;

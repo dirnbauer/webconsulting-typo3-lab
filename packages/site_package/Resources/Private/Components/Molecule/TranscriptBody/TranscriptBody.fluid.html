@@ -8,7 +8,16 @@
         <f:then>
             <p class="lab-transcript__line">
                 <d:atom.badge variant="secondary">{line.time}</d:atom.badge>
-                <span>{line.content}</span>
+                <span class="lab-transcript__text">
+                    {line.content}
+                    <f:if condition="{preview}">
+                        <span class="lab-transcript__continuation" aria-hidden="true">
+                            <f:for each="{preview}" as="cue" key="index">
+                                <f:if condition="{index} < 5"> {cue.content}</f:if>
+                            </f:for>
+                        </span>
+                    </f:if>
+                </span>
             </p>
         </f:then>
         <f:else>
@@ -17,7 +26,7 @@
     </f:if>
 </f:section>
 
-<f:render section="line" arguments="{line: text.lead}"/>
+<f:render section="line" arguments="{line: text.lead, preview: text.rest}"/>
 <f:if condition="{text.rest}">
     <d:atom.separator/>
     <d:molecule.accordionItem trigger="{trigger}" open="{open}">
