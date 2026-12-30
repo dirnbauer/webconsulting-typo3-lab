@@ -71,7 +71,11 @@ final readonly class Scanner
                         ++$excluded;
                         continue;
                     }
+                    $shown = null;
                     foreach ($this->inspect($site, $table, $names, $record, $types) as $finding) {
+                        if (!($shown ??= $this->visibility->shown($table, $record))) {
+                            continue 2;
+                        }
                         $findings[$finding['id']] = $finding;
                         if (count($findings) > 20000 || mb_strlen($finding['target']) > 4000) {
                             throw new \RuntimeException('Findings exceed snapshot limits.');
@@ -140,6 +144,10 @@ final readonly class Scanner
                         continue;
                     }
                     $url = (string)(($entry['pageAndAnchor'] ?? '') ?: $entry['substr']['tokenValue']);
+                    if ($key === 'db' && ctype_digit($url) && preg_match('~^(?:t3://page\?uid=current\b[^#]*)?#~', (string)$record[$field])) {
+                        // For a link within the page, TYPO3 reports the content element alone.
+                        $url = 'current#c' . $url;
+                    }
                     // Record handlers can point to pages too. The raw record URI is not a numeric page target.
                     if (LinkField::classify($url) === 'record') {
                         continue;
@@ -176,6 +184,16 @@ final readonly class Scanner
         if ($key === 'external' && preg_match(Worker::RELEASE_HOSTS, rtrim((string)parse_url($url, PHP_URL_HOST), '.'))) {
             return ['state' => 'review', 'reason' => 'Requests to this destination are disabled.'];
         }
+        if ($key === 'db' && ($url === 'current' || str_starts_with($url, 'current#'))) {
+            // TYPO3's own check would look for a page 0.
+            $row = $entry['row'];
+            $page = match ($entry['table']) { 'pages' => $row['l10n_parent'] ?: $row['uid'], 'tt_content' => $row['pid'], default => 0 };
+            if (!$page) {
+                // For example a news text: any detail page can show it, and the link stays on that page.
+                return null;
+            }
+            $url = $page . substr($url, strlen('current'));
+        }
         $validator = $this->types->getLinktype($key);
         if ($validator->checkLink($url, $entry, $this->analyzer)) {
             return null;
@@ -202,9 +220,7 @@ final readonly class Scanner
         $uid = is_string($params['uid'] ?? null) ? $params['uid'] : '';
         $entry = ['table' => $table, 'row' => $record, 'field' => $field, 'substr' => ['recordRef' => 'pages:' . $uid]];
         if ($type === 'page') {
-            $fragment = (string)parse_url($target, PHP_URL_FRAGMENT);
-            $page = $uid !== '' ? $uid : explode('#', $target)[0];
-            return $this->native('db', $page . ($fragment ? '#' . $fragment : ''), $entry);
+            return $this->native('db', $this->pageTarget($target), $entry);
         }
         if ($type === 'file' && $uid) {
             return $this->native('file', $target, $entry);
@@ -237,15 +253,21 @@ final readonly class Scanner
     {
         $native = html_entity_decode($native, ENT_QUOTES | ENT_HTML5, 'UTF-8');
         if ($target === $native) return true;
-        if (str_starts_with($target, 't3://')) {
-            $expected = match (LinkField::classify($target)) { 'page' => 'db', 'file' => 'file', default => null };
-            if ($expected !== $nativeType) return false;
+        $type = LinkField::classify($target);
+        if ($type === 'page') return $nativeType === 'db' && $this->pageTarget($target) === $native;
+        if ($type === 'file' && $nativeType === 'file' && str_starts_with($target, 't3://')) {
             parse_str(parse_url($target, PHP_URL_QUERY) ?? '', $query);
-            if (!is_string($query['uid'] ?? null)) return false;
-            if ($expected === 'file') return 'file:' . $query['uid'] === $native || (string)$query['uid'] === $native;
-            return ((string)$query['uid'] . (parse_url($target, PHP_URL_FRAGMENT) ? '#' . parse_url($target, PHP_URL_FRAGMENT) : '')) === $native;
+            return is_string($query['uid'] ?? null) && in_array($native, [$query['uid'], 'file:' . $query['uid']], true);
         }
         return false;
+    }
+
+    /** Page and content element as TYPO3's check reads them. "12" and "c12" name an element; any other anchor is part of the text. */
+    private function pageTarget(string $target): string
+    {
+        parse_str((string)parse_url($target, PHP_URL_QUERY), $query);
+        $page = is_string($query['uid'] ?? null) && $query['uid'] !== '' ? $query['uid'] : (explode('#', $target)[0] ?: 'current');
+        return $page . (preg_match('/^c?(\d+)$/D', (string)parse_url($target, PHP_URL_FRAGMENT), $anchor) ? '#c' . $anchor[1] : '');
     }
 
     private function nativeReason(string $type, array $error): string
