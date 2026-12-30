@@ -327,10 +327,19 @@ test("German context editing pairs the opening film with its screenshot and an e
   const card = page.locator("main .lab-transcript-card");
   const lines = card.locator(".lab-transcript__line:visible");
   await expect(lines).toHaveCount(1);
+  const lead = lines.first().locator(".lab-transcript__text");
+  const continuation = lead.locator(".lab-transcript__continuation");
+  await expect(lead).toHaveCSS("mask-image", /^linear-gradient/);
+  await expect(continuation).toBeVisible();
   const trigger = card.getByRole("button", { name: /Transkript lesen/ });
   await trigger.press("Enter");
   await expect(trigger).toHaveAttribute("aria-expanded", "true");
+  await expect(lead).toHaveCSS("mask-image", "none");
+  await expect(continuation).toBeHidden();
   await expect(lines.nth(1)).toBeVisible();
+  await trigger.press("Space");
+  await expect(lead).toHaveCSS("mask-image", /^linear-gradient/);
+  await expect(lines).toHaveCount(1);
 });
 
 test("Hungarian Blog classico keeps the article, author and comment form in Hungarian", async ({ page }) => {
