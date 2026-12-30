@@ -87,6 +87,32 @@ final readonly class Visibility
         }
     }
 
+    /** An image or a related link belongs to another record. Without that record, or while it is hidden, no visitor sees it. */
+    public function shown(string $table, array $row, int $depth = 0): bool
+    {
+        $child = false;
+        foreach ($GLOBALS['TCA'] as $owner => $tca) {
+            foreach ($tca['columns'] ?? [] as $column) {
+                $config = $column['config'] ?? [];
+                if (($config['foreign_table'] ?? '') !== $table || !isset($config['foreign_field'])) {
+                    continue;
+                }
+                $uid = (int)($row[$config['foreign_field']] ?? 0);
+                if ($uid <= 0 || ($row[$config['foreign_table_field'] ?? ''] ?? $owner) !== $owner) {
+                    // Content elements also stand alone. Records that editors never see in a list do not.
+                    $child = $child || !empty($GLOBALS['TCA'][$table]['ctrl']['hideTable']);
+                    continue;
+                }
+                $child = true;
+                $parent = $this->destination($owner, $uid);
+                if ($parent && ($depth > 9 || $this->shown($owner, $parent, $depth + 1))) {
+                    return true;
+                }
+            }
+        }
+        return !$child;
+    }
+
     public function destination(string $table, int $uid): ?array
     {
         $qb = $this->query($table);

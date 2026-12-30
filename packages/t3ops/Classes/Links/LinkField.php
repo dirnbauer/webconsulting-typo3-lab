@@ -81,7 +81,7 @@ final class LinkField
     public static function classify(string $target): string
     {
         if (preg_match('#^t3://(page|file|folder|record)\?#i', $target, $match)) return strtolower($match[1]);
-        if (preg_match('/^\d+(?:#c\d+)?$/', $target)) return 'page';
+        if (preg_match('/^(?:\d+(?:#c?\d+)?|#.+)$/D', $target)) return 'page';
         if (str_starts_with(strtolower($target), 'mailto:') || filter_var($target, FILTER_VALIDATE_EMAIL)) return 'email';
         if (str_starts_with(strtolower($target), 'tel:')) return 'telephone';
         if (preg_match('#^https?://#i', $target)) return 'external';

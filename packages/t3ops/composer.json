@@ -3,7 +3,7 @@
     "description": "One TYPO3 extension for site health: updates, security, links, content and operation. One screen, one signed API, one command line.",
     "type": "typo3-cms-extension",
     "license": "GPL-2.0-or-later",
-    "version": "1.0.1",
+    "version": "1.0.2",
     "require": {
         "php": "^8.4",
         "ext-sodium": "*",
@@ -28,6 +28,6 @@
         "psr-4": { "Webconsulting\\T3ops\\Tests\\": "Tests/" }
     },
     "extra": {
-        "typo3/cms": { "extension-key": "t3ops", "version": "1.0.1" }
+        "typo3/cms": { "extension-key": "t3ops", "version": "1.0.2" }
     }
 }
