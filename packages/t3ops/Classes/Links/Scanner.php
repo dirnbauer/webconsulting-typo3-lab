@@ -62,8 +62,9 @@ final readonly class Scanner
                 throw new \RuntimeException('Cannot establish the site scope.', 422);
             }
             $this->analyzer->init($fields, $pages, $ts);
+            $this->resolver->start($site);
             $excludedFields += count($missing);
-            $excluded = 0;
+            $excluded = $unopened = 0;
             foreach ($fields as $table => $names) {
                 $language = $GLOBALS['TCA'][$table]['ctrl']['languageField'] ?? '';
                 foreach ($this->visibility->records($table, $pages) as $record) {
@@ -75,6 +76,10 @@ final readonly class Scanner
                     foreach ($this->inspect($site, $table, $names, $record, $types) as $finding) {
                         if (!($shown ??= $this->visibility->shown($table, $record))) {
                             continue 2;
+                        }
+                        if ($finding['state'] === 'unopened') {
+                            ++$unopened;
+                            continue;
                         }
                         $findings[$finding['id']] = $finding;
                         if (count($findings) > 20000 || mb_strlen($finding['target']) > 4000) {
@@ -91,6 +96,9 @@ final readonly class Scanner
             $scope .= ' Records in other languages: ' . $excluded . '.';
             if (!in_array('external', $types, true)) {
                 $scope .= ' Links to other websites are not checked.';
+            }
+            if ($unopened) {
+                $scope .= ' Record links with an existing record that could not be opened, because the website refuses its own server: ' . $unopened . '.';
             }
             if ($missing) {
                 $scope .= ' Fields outside the installed schema: ' . implode(', ', $missing) . '.';

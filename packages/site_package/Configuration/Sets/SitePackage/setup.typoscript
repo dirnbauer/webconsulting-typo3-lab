@@ -69,10 +69,17 @@ tt_content.blog_footer.templateName = BlogPlugin
 # open. The wildcard covers every site of the host, the plain prefixes serve
 # crawlers without wildcards. Rules come before "Allow: /" for readers that
 # take the first match.
+# The same goes for the events: every filter combination, every month of the
+# calendar (2025 to 2035) and every calendar file has an address in four
+# languages. Google followed them although the links say nofollow (Search
+# Console, 2026-12-28). The list, the calendar and the events stay open.
 [site("identifier") == "desiderio"]
 desiderioRobotsTxt.10.value (
 User-agent: *
 Disallow: /*?*tx_solr
+Disallow: /*?*overwriteDemand
+Disallow: /*/events/calendar/2
+Disallow: /*/calendar-file/
 Disallow: /search/?
 Disallow: /de/suche/?
 Disallow: /zh/search/?

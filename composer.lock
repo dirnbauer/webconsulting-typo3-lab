@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "174a0ff7c131bc549a3abb9b7b30f20c",
+    "content-hash": "e4fb21b3f5dddd22ffbae50c69eff89f",
     "packages": [
         {
             "name": "apache-solr-for-typo3/solr",
@@ -131,47 +131,6 @@
             ],
             "time": "2026-12-15T09:27:22+00:00",
             "published-time": "2026-12-15T09:40:46+00:00"
-        },
-        {
-            "name": "apicodo/kuma-health",
-            "version": "1.0.0",
-            "source": {
-                "type": "git",
-                "url": "https://github.com/Make66/typo3-ext-kuma.git",
-                "reference": "5af490ea02ad94ee0c84c62f759a5dc0b5e19be5"
-            },
-            "dist": {
-                "type": "zip",
-                "url": "https://api.github.com/repos/Make66/typo3-ext-kuma/zipball/5af490ea02ad94ee0c84c62f759a5dc0b5e19be5",
-                "reference": "5af490ea02ad94ee0c84c62f759a5dc0b5e19be5",
-                "shasum": ""
-            },
-            "require": {
-                "php": "^8.1",
-                "typo3/cms-core": "^12.4 || ^13.4 || ^14.0"
-            },
-            "type": "typo3-cms-extension",
-            "extra": {
-                "typo3/cms": {
-                    "extension-key": "kuma_health"
-                }
-            },
-            "autoload": {
-                "psr-4": {
-                    "Apicodo\\KumaHealth\\": "Classes/"
-                }
-            },
-            "notification-url": "https://packagist.org/downloads/",
-            "license": [
-                "GPL-2.0-or-later"
-            ],
-            "description": "Health report for kuma-typo3 monitoring: `typo3 kuma:health --json [--schema]` (install tool, context, debug settings, scheduler, sys_log errors, DB size, DB schema incl. indices, upgrade wizards)",
-            "support": {
-                "issues": "https://github.com/Make66/typo3-ext-kuma/issues",
-                "source": "https://github.com/Make66/typo3-ext-kuma/tree/1.0.0"
-            },
-            "time": "2026-12-18T13:55:49+00:00",
-            "published-time": "2026-12-18T13:57:55+00:00"
         },
         {
             "name": "bacon/bacon-qr-code",
@@ -11533,87 +11492,6 @@
             "published-time": "2026-08-20T14:56:23+00:00"
         },
         {
-            "name": "t3monitor/t3monitoring_client",
-            "version": "11.0.4",
-            "source": {
-                "type": "git",
-                "url": "https://github.com/georgringer/t3monitoring_client.git",
-                "reference": "3f9bca8d817fc183ae04271bd7620ffaf507f754"
-            },
-            "dist": {
-                "type": "zip",
-                "url": "https://api.github.com/repos/georgringer/t3monitoring_client/zipball/3f9bca8d817fc183ae04271bd7620ffaf507f754",
-                "reference": "3f9bca8d817fc183ae04271bd7620ffaf507f754",
-                "shasum": ""
-            },
-            "require": {
-                "ext-mbstring": "*",
-                "php": "^8.2",
-                "typo3/cms-core": "^12 || ^13 || ^14",
-                "typo3/cms-extensionmanager": "^12 || ^13 || ^14",
-                "typo3/cms-install": "^12 || ^13 || ^14",
-                "typo3/cms-reports": "^12 || ^13 || ^14"
-            },
-            "require-dev": {
-                "friendsofphp/php-cs-fixer": "^3.13.0",
-                "typo3/coding-standards": "^v0.8.0",
-                "typo3/minimal": "^12 || ^13 || ^14",
-                "typo3/testing-framework": "^8 || ^9"
-            },
-            "type": "typo3-cms-extension",
-            "extra": {
-                "typo3/cms": {
-                    "Package": {
-                        "providesPackages": []
-                    },
-                    "version": "11.0.4",
-                    "web-dir": ".Build/web",
-                    "extension-key": "t3monitoring_client"
-                },
-                "branch-alias": {
-                    "dev-master": "11.x-dev"
-                }
-            },
-            "autoload": {
-                "psr-4": {
-                    "T3Monitor\\T3monitoringClient\\": "Classes"
-                }
-            },
-            "notification-url": "https://packagist.org/downloads/",
-            "license": [
-                "GPL-2.0-or-later"
-            ],
-            "description": "Client extension for the t3monitoring service",
-            "support": {
-                "issues": "https://github.com/georgringer/t3monitoring_client/issues",
-                "source": "https://github.com/georgringer/t3monitoring_client/tree/11.0.4"
-            },
-            "funding": [
-                {
-                    "url": "https://www.buymeacoffee.com/just2b",
-                    "type": "buy_me_a_coffee"
-                },
-                {
-                    "url": "https://paypal.me/GeorgRinger/10",
-                    "type": "custom"
-                },
-                {
-                    "url": "https://www.amazon.de/hz/wishlist/ls/8F573K08TSDG",
-                    "type": "custom"
-                },
-                {
-                    "url": "https://github.com/georgringer",
-                    "type": "github"
-                },
-                {
-                    "url": "https://www.patreon.com/georgringer",
-                    "type": "patreon"
-                }
-            ],
-            "time": "2026-12-21T18:27:53+00:00",
-            "published-time": "2026-12-21T18:28:44+00:00"
-        },
-        {
             "name": "thieleundklose/autotranslate",
             "version": "v3.8.0",
             "source": {
@@ -14919,16 +14797,16 @@
         },
         {
             "name": "webconsulting/desiderio",
-            "version": "v4.47.5",
+            "version": "v4.47.6",
             "source": {
                 "type": "git",
                 "url": "https://github.com/dirnbauer/desiderio.git",
-                "reference": "d81c184f27564c86dc1aac8caae8eef178a23725"
+                "reference": "2f4085cbed67f0dfbb22961cf2f06ccfadf5a26b"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/dirnbauer/desiderio/zipball/d81c184f27564c86dc1aac8caae8eef178a23725",
-                "reference": "d81c184f27564c86dc1aac8caae8eef178a23725",
+                "url": "https://api.github.com/repos/dirnbauer/desiderio/zipball/2f4085cbed67f0dfbb22961cf2f06ccfadf5a26b",
+                "reference": "2f4085cbed67f0dfbb22961cf2f06ccfadf5a26b",
                 "shasum": ""
             },
             "require": {
@@ -14980,7 +14858,7 @@
             "extra": {
                 "typo3/cms": {
                     "extension-key": "desiderio",
-                    "version": "4.47.5",
+                    "version": "4.47.6",
                     "Package": {
                         "providesPackages": []
                     }
@@ -15031,7 +14909,7 @@
                 }
             ],
             "description": "Desiderio — shadcn/ui-inspired Fluid 5 component library, 244 Desiderio Content Blocks, and theme layer for TYPO3 14",
-            "time": "2026-12-30T09:10:22+00:00"
+            "time": "2027-01-01T00:45:20+00:00"
         },
         {
             "name": "webconsulting/docx-editor",
@@ -15966,11 +15844,11 @@
         },
         {
             "name": "webconsulting/t3ops",
-            "version": "1.0.2",
+            "version": "1.0.3",
             "dist": {
                 "type": "path",
                 "url": "packages/t3ops",
-                "reference": "c707fffb5781cf5d00dc3440e8683fbd4e516bef"
+                "reference": "de6d1d4522ad0e2bbb5c50c79fc2d86bb4767e09"
             },
             "require": {
                 "ext-sodium": "*",
@@ -15993,7 +15871,7 @@
             "extra": {
                 "typo3/cms": {
                     "extension-key": "t3ops",
-                    "version": "1.0.2"
+                    "version": "1.0.3"
                 }
             },
             "autoload": {
@@ -16010,44 +15888,6 @@
                 "GPL-2.0-or-later"
             ],
             "description": "One TYPO3 extension for site health: updates, security, links, content and operation. One screen, one signed API, one command line.",
-            "transport-options": {
-                "symlink": false,
-                "relative": true
-            }
-        },
-        {
-            "name": "webconsulting/t3ops-monitoring",
-            "version": "1.6.0",
-            "dist": {
-                "type": "path",
-                "url": "packages/t3ops-monitoring",
-                "reference": "19fe29aedcea8899b872b5849a5f3c1c3b7007cc"
-            },
-            "require": {
-                "php": "^8.3",
-                "t3monitor/t3monitoring_client": "*",
-                "typo3/cms-backend": "^12.4 || ^13.4 || ^14.3",
-                "typo3/cms-core": "^12.4 || ^13.4 || ^14.3"
-            },
-            "suggest": {
-                "mfd/typo3-prometheus": "Optional TYPO3 metrics exporter for 13.4 and 14.3. See the T3 Ops Prometheus setup."
-            },
-            "type": "typo3-cms-extension",
-            "extra": {
-                "typo3/cms": {
-                    "extension-key": "t3ops_monitoring",
-                    "version": "1.6.0"
-                }
-            },
-            "autoload": {
-                "psr-4": {
-                    "Webconsulting\\T3opsMonitoring\\": "Classes/"
-                }
-            },
-            "license": [
-                "GPL-2.0-or-later"
-            ],
-            "description": "Reports TYPO3 package versions and security configuration to T3 Ops and provides an administrator-only security review.",
             "transport-options": {
                 "symlink": false,
                 "relative": true

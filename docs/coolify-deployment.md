@@ -509,8 +509,10 @@ Confirm the deployed commit with `Build/Scripts/sync-coolify.sh status`.
 
 EXT:t3ops (`packages/t3ops`, copied from the T3 Ops repository, change it there)
 answers T3 Ops through a signed API below `/_t3ops/v1/` and shows editors one
-Site Health screen. It runs beside the older monitoring packages until T3 Ops
-has compared both. Two things belong to an environment, not to the image:
+Site Health screen. Use only `webconsulting/t3ops` for TYPO3 monitoring.
+The signed API and its worker replace the legacy eID and the optional Kuma
+CLI adapter. Keep external uptime probes in place. Configure the following
+for each environment separately.
 
 1. The pairing. T3 Ops, site → Settings → Connection shows a site ID and a
    public key. Write them as `www-data` to the secrets volume, mode 600:
