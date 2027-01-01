@@ -4,6 +4,17 @@ All notable changes to Webconsulting TYPO3 Lab are documented in this file.
 
 ## Unreleased
 
+### Search engines skip the invented conferences — 2027-01-01
+
+- Google Search Console listed a sample conference as a real event and reported
+  missing fields. The event and registration pages now carry `noindex`, like
+  the sample jobs and the sample shop. Run `sitepackage:seed-events` once after
+  the update.
+- `robots.txt` closes the filter combinations, the months of the calendar and
+  the calendar files of the events. Google had followed them by the thousand.
+- Desiderio 4.47.6 adds the image and the organiser's address to the structured
+  data of an event.
+
 ### Ask TYPO3 which Scheduler tasks are missing — 2026-12-30
 
 - `vendor/bin/typo3 scheduler:suggest` lists the recommended Scheduler tasks

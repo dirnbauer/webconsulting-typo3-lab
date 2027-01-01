@@ -13,7 +13,9 @@ use Symfony\Component\Console\Style\SymfonyStyle;
 use TYPO3\CMS\Core\Core\Bootstrap;
 use TYPO3\CMS\Core\Core\Environment;
 use TYPO3\CMS\Core\Database\ConnectionPool;
+use TYPO3\CMS\Core\DataHandling\DataHandler;
 use TYPO3\CMS\Core\Site\SiteFinder;
+use TYPO3\CMS\Core\Utility\GeneralUtility;
 use Webconsulting\SitePackage\Features\Events\EventSeeder;
 use Webconsulting\SitePackage\Features\Events\SampleEvents;
 
@@ -24,11 +26,16 @@ use Webconsulting\SitePackage\Features\Events\SampleEvents;
  * Everything goes into the folder /extensions/events/records, found by its slug:
  * uids differ between installations. A second run changes nothing. Events that
  * left the sample data are deleted, but only those this command created.
+ *
+ * It also keeps the pages of a single event out of search engines, like
+ * sitepackage:seed-jobs: an invented conference must not reach the event
+ * search, and the page source has no field for that.
  */
 #[AsCommand(name: 'sitepackage:seed-events', description: 'Create the sample conferences and registrations of /extensions/events in four languages.')]
 final class SeedEventsCommand extends Command
 {
     public const string FOLDER_SLUG = '/extensions/events/records';
+    private const array EVENT_SLUGS = ['/extensions/events/event', '/extensions/events/registration'];
     private const string MEMBER = 'demo-member';
 
     public function __construct(
@@ -74,8 +81,44 @@ final class SeedEventsCommand extends Command
         if (!is_numeric($member)) {
             $io->note(sprintf('There is no website user "%s": the page "My registrations" stays empty.', self::MEMBER));
         }
-        $io->success(sprintf($dryRun ? '%d records would be written, %d deleted.' : '%d records written, %d deleted.', $result['written'], $result['deleted']));
+        $pages = $this->pagesOutOfSearchEngines();
+        if ($pages !== [] && !$dryRun) {
+            $handler = GeneralUtility::makeInstance(DataHandler::class);
+            $handler->start(['pages' => $pages], []);
+            $handler->process_datamap();
+            if ($handler->errorLog !== []) {
+                $io->error($handler->errorLog);
+                return Command::FAILURE;
+            }
+        }
+        $io->success(sprintf($dryRun ? '%d records would be written, %d deleted.' : '%d records written, %d deleted.', $result['written'] + count($pages), $result['deleted']));
 
         return Command::SUCCESS;
+    }
+
+    /**
+     * The pages of a single event, in every language, that search engines may
+     * still list.
+     *
+     * @return array<int, array{no_index: 1}>
+     */
+    private function pagesOutOfSearchEngines(): array
+    {
+        $pages = [];
+        foreach (self::EVENT_SLUGS as $slug) {
+            $uid = $this->pool->getConnectionForTable('pages')
+                ->select(['uid'], 'pages', ['slug' => $slug, 'sys_language_uid' => 0, 'deleted' => 0])->fetchOne();
+            if (!is_numeric($uid)) {
+                continue;
+            }
+            $query = $this->pool->getQueryBuilderForTable('pages');
+            $rows = $query->select('uid')->from('pages')->where(
+                $query->expr()->or($query->expr()->eq('uid', (int)$uid), $query->expr()->eq('l10n_parent', (int)$uid)),
+                $query->expr()->eq('no_index', 0),
+            )->executeQuery()->fetchFirstColumn();
+            $pages += array_fill_keys(array_map(intval(...), $rows), ['no_index' => 1]);
+        }
+
+        return $pages;
     }
 }
