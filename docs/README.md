@@ -6,7 +6,7 @@ extension-specific behaviour remains in each extension repository.
 
 | Document | Purpose |
 |---|---|
-| [Kuma Health](kuma-health.md) | Private TYPO3 health checks, Uptime Kuma push setup and T3 Ops coverage. |
+| [T3 Ops](coolify-deployment.md) | Site health, signed monitoring and the worker for each environment. |
 | [Autotranslate](autotranslate.md) | One illustrated English story and its German translation. |
 | [Navigation](navigation.md) | Order, labels, moved pages, redirects and the feature list with screenshots. |
 | [Styled extensions](styled-extensions.md) | Install the demos, use the Solr exports and restore Nook's products and photos. |
