@@ -2,6 +2,8 @@
 # Extending that removed facet here would leave Solr with a facet without a field.
 [!(traverse(page, "uid") in [{$skillflow.search.pages}] || traverse(page, "uid") in [{$skillflow.search.typo3Pages}])]
 plugin.tx_solr.view.partialRootPaths.210 = EXT:site_package/Resources/Private/Solr/Partials/
+# Ten frequent searches; Desiderio shows eight.
+plugin.tx_solr.search.frequentSearches.limit = 10
 plugin.tx_solr.search.faceting.facets.type {
   manualSortOrder := addToList(tx_sitepackage_publicsite)
   renderingInstruction.tx_sitepackage_publicsite = TEXT

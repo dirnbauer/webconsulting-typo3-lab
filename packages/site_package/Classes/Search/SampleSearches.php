@@ -8,8 +8,9 @@ use TYPO3\CMS\Core\Database\ConnectionPool;
 use TYPO3\CMS\Core\Site\SiteFinder;
 
 /**
- * The 100 sample entries behind "Frequent searches" while no visitor search
- * is recorded. Every term finds results on its site in that language.
+ * The 100 starter entries of "Frequent searches". They stay beside the
+ * recorded searches, so the list is never empty. Every term finds results on
+ * its site in that language.
  */
 final readonly class SampleSearches
 {
@@ -55,17 +56,17 @@ final readonly class SampleSearches
     }
 
     /**
-     * Brings the sample entries in line with the catalogue, or removes them.
+     * Brings the starter entries in line with the catalogue.
      * Their dates move along, so EXT:solr's 30-day reports keep showing them.
      *
      * @return bool whether entries were added or removed
      */
-    public function sync(bool $wanted, int $now): bool
+    public function sync(int $now): bool
     {
         $table = SearchStatisticsPolicy::TABLE;
         $db = $this->pool->getConnectionForTable($table);
         $marker = ['parameters' => SearchStatisticsPolicy::SAMPLE];
-        $rows = $wanted ? $this->rows() : [];
+        $rows = $this->rows();
         $stored = array_map(
             static fn(array $row): string => implode('|', $row),
             $db->select(['pid', 'root_pid', 'language', 'keywords', 'num_found'], $table, $marker, [], ['uid' => 'ASC'])->fetchAllNumeric(),

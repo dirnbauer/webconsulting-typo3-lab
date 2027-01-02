@@ -32,7 +32,7 @@ final class SearchStatisticsMaintenanceTest extends FunctionalTestCase
         self::assertSame(4, $this->entries());
     }
 
-    public function testSampleEntriesReplaceRecordedSearchesAndLeaveWhenRecordingStarts(): void
+    public function testStarterEntriesReplaceOldSearchesOnceAndOutliveTheRetention(): void
     {
         $pool = $this->getConnectionPool();
         $db = $pool->getConnectionForTable(SearchStatisticsPolicy::TABLE);
@@ -46,23 +46,23 @@ final class SearchStatisticsMaintenanceTest extends FunctionalTestCase
         $samples = new SampleSearches($pool, $sites);
         $maintenance = new SearchStatisticsMaintenance($pool, $samples, $sites, $this->get(CacheManager::class));
         $expected = count($samples->rows());
-        self::assertSame(26, $expected);
+        self::assertSame(32, $expected);
 
         $now = time();
         $db->insert(SearchStatisticsPolicy::TABLE, ['root_pid' => 1, 'pid' => 1, 'keywords' => 'crawler', 'tstamp' => $now]);
-        $maintenance->apply($maintenance->surplus(false, $now), false, $now);
+        $maintenance->apply($maintenance->surplus($now, true), $now);
         self::assertSame($expected, $this->entries());
         self::assertSame(0, (int)$db->count('*', SearchStatisticsPolicy::TABLE, ['keywords' => 'crawler']));
 
         $later = $now + 60 * 86400;
-        self::assertSame([], $maintenance->surplus(false, $later));
-        self::assertFalse($samples->sync(true, $later));
+        self::assertSame([], $maintenance->surplus($later));
+        self::assertFalse($samples->sync($later));
         $oldest = (int)$db->executeQuery('SELECT MIN(tstamp) FROM ' . SearchStatisticsPolicy::TABLE)->fetchOne();
         self::assertGreaterThan($later - 30 * 86400, $oldest);
 
         $db->insert(SearchStatisticsPolicy::TABLE, ['root_pid' => 1, 'pid' => 99, 'keywords' => 'gone', 'tstamp' => $later]);
-        $maintenance->apply($maintenance->surplus(true, $later), true, $later);
-        self::assertSame(0, $this->entries());
+        $maintenance->apply($maintenance->surplus($later), $later);
+        self::assertSame($expected, $this->entries());
     }
 
     private function entries(): int

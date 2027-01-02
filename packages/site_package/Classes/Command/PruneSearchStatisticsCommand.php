@@ -9,10 +9,9 @@ use Symfony\Component\Console\Command\Command;
 use Symfony\Component\Console\Input\InputInterface;
 use Symfony\Component\Console\Output\OutputInterface;
 use Webconsulting\SitePackage\Search\SearchStatisticsMaintenance;
-use Webconsulting\SitePackage\Search\SearchStatisticsPolicy;
 
 /** The daily Scheduler job that sitepackage:search-statistics:setup creates. */
-#[AsCommand(name: self::NAME, description: 'Delete search statistics older than 30 days and keep the sample entries current.')]
+#[AsCommand(name: self::NAME, description: 'Delete search statistics older than 30 days and keep the starter entries current.')]
 final class PruneSearchStatisticsCommand extends Command
 {
     public const string NAME = 'sitepackage:search-statistics:prune';
@@ -24,10 +23,9 @@ final class PruneSearchStatisticsCommand extends Command
 
     protected function execute(InputInterface $input, OutputInterface $output): int
     {
-        $records = SearchStatisticsPolicy::records();
         $now = time();
-        $surplus = $this->maintenance->surplus($records, $now);
-        $this->maintenance->apply($surplus, $records, $now);
+        $surplus = $this->maintenance->surplus($now);
+        $this->maintenance->apply($surplus, $now);
         $output->writeln(sprintf('%d search statistics entries deleted.', count($surplus)));
         return Command::SUCCESS;
     }

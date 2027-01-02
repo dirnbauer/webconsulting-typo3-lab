@@ -50,7 +50,7 @@ final class SearchStatisticsPolicyTest extends TestCase
         foreach (SampleSearches::catalogue() as $site => $languages) {
             self::assertFileExists(dirname(__DIR__, 5) . "/config/sites/$site/config.yaml");
             foreach ($languages as $entries) {
-                self::assertLessThanOrEqual(8, count($entries));
+                self::assertLessThanOrEqual(10, count($entries));
                 foreach ($entries as $entry) {
                     self::assertGreaterThan(0, $entry['results']);
                     $total += $entry['count'];

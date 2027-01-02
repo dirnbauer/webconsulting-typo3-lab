@@ -29,9 +29,10 @@ use Webconsulting\SitePackage\Search\SearchStatisticsPolicy;
  *
  *     vendor/bin/typo3 sitepackage:search-statistics:setup [--execute] [--allow-production]
  *
- * Creates the daily Scheduler task for sitepackage:search-statistics:prune,
- * runs the same cleanup now and gives the space back. An existing task stays
- * as it is. Without --execute nothing changes.
+ * Creates the daily Scheduler task for sitepackage:search-statistics:prune.
+ * The first run replaces all recorded searches with the starter entries and
+ * gives the space back. Later runs leave the task alone and only do what the
+ * daily task does. Without --execute nothing changes.
  */
 #[AsCommand(name: 'sitepackage:search-statistics:setup', description: 'Schedule the daily cleanup of the search statistics and clean up now.')]
 #[AsNonSchedulableCommand]
@@ -81,16 +82,12 @@ final class SetupSearchStatisticsCommand extends Command
         $GLOBALS['LANG'] ??= $this->languages->createFromUserPreferences($user);
 
         $table = SearchStatisticsPolicy::TABLE;
-        $records = SearchStatisticsPolicy::records();
         $now = time();
         $before = $this->metrics->measure([$table])[$table] ?? ['rows' => 0, 'bytes' => 0];
-        $surplus = $this->maintenance->surplus($records, $now);
-        $io->writeln($records
-            ? sprintf('Searches are recorded and kept for %d days.', SearchStatisticsPolicy::RETENTION_DAYS)
-            : sprintf('Searches are not recorded. %d sample entries fill the list of frequent searches.', count($this->samples->rows())));
-        $io->writeln(sprintf('%d entries in %s (%.1f MB), %d recorded searches to delete.', $before['rows'], $table, $before['bytes'] / 1048576, count($surplus)));
-
         $task = $this->existingTask();
+        $surplus = $this->maintenance->surplus($now, $task === null);
+        $io->writeln(sprintf('%d entries in %s (%.1f MB), %d recorded searches to delete.', $before['rows'], $table, $before['bytes'] / 1048576, count($surplus)));
+        $io->writeln(sprintf('%d starter entries; recorded searches are kept for %d days.', count($this->samples->rows()), SearchStatisticsPolicy::RETENTION_DAYS));
         if ($task !== null) {
             $io->writeln(sprintf('Scheduler task %d exists already%s and stays unchanged.', $task['uid'], $task['disabled'] ? ' (disabled)' : ''));
         }
@@ -102,10 +99,10 @@ final class SetupSearchStatisticsCommand extends Command
             return Command::SUCCESS;
         }
 
+        $this->maintenance->apply($surplus, $now);
         if ($task === null) {
             $io->writeln(sprintf('Created Scheduler task %d.', $this->createTask()));
         }
-        $this->maintenance->apply($surplus, $records, $now);
         if ($surplus !== []) {
             $db = $this->pool->getConnectionForTable($table);
             $db->executeStatement('ALTER TABLE ' . $db->quoteIdentifier($table) . ' FORCE, ALGORITHM=INPLACE, LOCK=NONE');
@@ -136,7 +133,7 @@ final class SetupSearchStatisticsCommand extends Command
         return $this->create('tx_scheduler_task', [
             'tasktype' => PruneSearchStatisticsCommand::NAME,
             'task_group' => $group,
-            'description' => sprintf('Search statistics (tx_solr_statistics): recorded searches are deleted after %d days. While recording is off, only the sample entries stay. Created by %s.', SearchStatisticsPolicy::RETENTION_DAYS, (string)$this->getName()),
+            'description' => sprintf('Search statistics (tx_solr_statistics): recorded searches are deleted after %d days, the starter entries stay. Created by %s.', SearchStatisticsPolicy::RETENTION_DAYS, (string)$this->getName()),
             'disable' => 0,
             'parameters' => ['commandIdentifier' => PruneSearchStatisticsCommand::NAME, 'arguments' => [], 'options' => [], 'optionValues' => []],
             'execution_details' => ['start' => time(), 'end' => 0, 'frequency' => self::CRON, 'runningType' => 2, 'multiple' => false],

@@ -13,9 +13,8 @@ use TYPO3\CMS\Core\Site\SiteFinder;
 use TYPO3\CMS\Core\Utility\GeneralUtility;
 
 /**
- * Keeps tx_solr_statistics in the state SearchStatisticsPolicy asks for:
- * only the sample entries while recording is off, otherwise the recorded
- * searches of the last 30 days.
+ * Keeps tx_solr_statistics small: the starter entries and the recorded
+ * searches of the last 30 days that SearchStatisticsPolicy would count.
  */
 final readonly class SearchStatisticsMaintenance
 {
@@ -26,15 +25,18 @@ final readonly class SearchStatisticsMaintenance
         private CacheManager $caches,
     ) {}
 
-    /** @return list<int> recorded searches that have to go */
-    public function surplus(bool $records, int $now): array
+    /**
+     * @param bool $all every recorded search, for a fresh start
+     * @return list<int> recorded searches that have to go
+     */
+    public function surplus(int $now, bool $all = false): array
     {
         $rows = $this->recorded();
-        return $records ? SearchStatisticsPolicy::surplus($rows, $this->silentPages($rows), $now) : array_column($rows, 'uid');
+        return $all ? array_column($rows, 'uid') : SearchStatisticsPolicy::surplus($rows, $this->silentPages($rows), $now);
     }
 
     /** @param list<int> $surplus */
-    public function apply(array $surplus, bool $records, int $now): void
+    public function apply(array $surplus, int $now): void
     {
         $table = SearchStatisticsPolicy::TABLE;
         $db = $this->pool->getConnectionForTable($table);
@@ -42,7 +44,7 @@ final readonly class SearchStatisticsMaintenance
             $query = $db->createQueryBuilder();
             $query->delete($table)->where($query->expr()->in('uid', $query->createNamedParameter($chunk, Connection::PARAM_INT_ARRAY)))->executeStatement();
         }
-        if ($this->samples->sync(!$records, $now) || $surplus !== []) {
+        if ($this->samples->sync($now) || $surplus !== []) {
             $this->caches->getCache('tx_solr')->flush();
             $tags = array_map(static fn(array $row): string => 'pageId_' . $row['pid'], $this->samples->rows());
             if ($tags !== []) {

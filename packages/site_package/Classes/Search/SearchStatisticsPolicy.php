@@ -13,12 +13,6 @@ use Psr\Http\Message\ServerRequestInterface;
  */
 final class SearchStatisticsPolicy
 {
-    /**
-     * Off: no visitor search is recorded and the list shows the sample
-     * entries of SampleSearches. Set to true to record real searches again.
-     */
-    public const bool RECORD_SEARCHES = false;
-
     public const string TABLE = 'tx_solr_statistics';
 
     /** EXT:solr's backend reports cover the same period. */
@@ -27,13 +21,8 @@ final class SearchStatisticsPolicy
     /** The same term from the same address range counts once in this period. */
     public const int REPEAT_SECONDS = 86400;
 
-    /** Marks sample entries in the column `parameters`, which EXT:solr never reads. */
+    /** Marks the starter entries in the column `parameters`, which EXT:solr never reads. */
     public const string SAMPLE = 'lab-sample';
-
-    public static function records(): bool
-    {
-        return self::RECORD_SEARCHES;
-    }
 
     /**
      * The rollout and health probes of the lab call from inside the container

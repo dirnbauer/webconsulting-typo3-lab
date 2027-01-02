@@ -461,10 +461,10 @@
         },
         "cron": "20 3 * * *",
         "why": {
-            "en": "Recorded searches are deleted after 30 days. While recording is off, only the sample entries stay.",
-            "de": "Aufgezeichnete Suchen werden nach 30 Tagen gelöscht. Solange die Aufzeichnung aus ist, bleiben nur die Beispieleinträge.",
-            "zh": "记录的搜索在 30 天后删除。记录功能关闭期间，只保留示例条目。",
-            "hu": "A rögzített keresések 30 nap után törlődnek. Amíg a rögzítés ki van kapcsolva, csak a mintabejegyzések maradnak meg."
+            "en": "Recorded searches are deleted after 30 days. The starter entries of the frequent searches stay.",
+            "de": "Aufgezeichnete Suchen werden nach 30 Tagen gelöscht. Der Startbestand der häufigen Suchanfragen bleibt.",
+            "zh": "记录的搜索在 30 天后删除。热门搜索的初始条目会保留。",
+            "hu": "A rögzített keresések 30 nap után törlődnek. A gyakori keresések kezdő bejegyzései megmaradnak."
         }
     },
     "prune-tx_autotranslate_log": {
