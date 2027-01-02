@@ -290,7 +290,7 @@ final class DeveloperToolsPayloadTest extends TestCase
             foreach ($entries[1] as $entry) {
                 self::assertLessThanOrEqual(1, substr_count($entry, 'read on'), $record['key'] . ': ' . $entry);
                 if (str_contains($entry, 'href=') || str_contains($entry, 'read on')) {
-                    self::assertMatchesRegularExpression('#, read on (?:[56]|15|18|25|30) December 2026$#', $entry, $record['key']);
+                    self::assertMatchesRegularExpression('#, read on (?:(?:[56]|15|18|25|30) December 2026|2 January 2027)$#', $entry, $record['key']);
                 }
             }
             preg_match_all('/href="([^"]+)"/', $html, $links);
