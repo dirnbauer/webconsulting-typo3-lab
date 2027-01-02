@@ -7,19 +7,33 @@ namespace Webconsulting\SitePackage\Search;
 use Psr\Http\Message\ServerRequestInterface;
 
 /**
- * Which searches count in tx_solr_statistics, the source of the "Frequent
- * searches" list. EXT:solr records every search, so a crawler that walks the
- * facet links of one term fills the table and decides that list.
+ * What tx_solr_statistics holds, the source of the "Frequent searches" list.
+ * EXT:solr records every search, so a crawler that walks the facet links of
+ * one term fills the table and decides that list.
  */
 final class SearchStatisticsPolicy
 {
+    /**
+     * Off: no visitor search is recorded and the list shows the sample
+     * entries of SampleSearches. Set to true to record real searches again.
+     */
+    public const bool RECORD_SEARCHES = false;
+
     public const string TABLE = 'tx_solr_statistics';
 
-    /** EXT:solr's backend reports and the Scheduler task cover the same period. */
+    /** EXT:solr's backend reports cover the same period. */
     public const int RETENTION_DAYS = 30;
 
     /** The same term from the same address range counts once in this period. */
     public const int REPEAT_SECONDS = 86400;
+
+    /** Marks sample entries in the column `parameters`, which EXT:solr never reads. */
+    public const string SAMPLE = 'lab-sample';
+
+    public static function records(): bool
+    {
+        return self::RECORD_SEARCHES;
+    }
 
     /**
      * The rollout and health probes of the lab call from inside the container

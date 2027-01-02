@@ -1,0 +1,40 @@
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en"
+    xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers"
+    xmlns:s="http://typo3.org/ns/ApacheSolrForTypo3/Solr/ViewHelpers"
+    xmlns:d="http://typo3.org/ns/Webconsulting/Desiderio/Components/ComponentCollection"
+    xmlns:sp="http://typo3.org/ns/Webconsulting/SitePackage/ViewHelpers"
+    data-namespace-typo3-fluid="true"
+>
+
+<f:argument name="frequentSearches" type="iterable" optional="true"/>
+
+<f:comment>Desiderio's list, plus a note while it shows sample entries.</f:comment>
+<f:section name="FrequentlySearched">
+    <s:frequentlySearched>
+        <f:if condition="{frequentSearches}">
+            <section id="tx-solr-frequent-searches" class="d-solr-frequent" aria-labelledby="tx-solr-frequent-searches-label">
+                <h2 class="d-solr-frequent__heading" id="tx-solr-frequent-searches-label">
+                    <f:translate key="solr.frequentSearches" domain="desiderio.labels">Frequent searches</f:translate>
+                </h2>
+
+                <ul role="list" class="d-solr-frequent__list">
+                    <f:for each="{frequentSearches}" as="searchedForInfo">
+                        <li class="d-solr-frequent__item">
+                            <d:atom.badge variant="outline" href="{s:uri.search.startNewSearch(queryString: searchedForInfo.q)}" class="solr-ajaxified d-solr-frequent__term">
+                                <span class="d-solr-frequent__label">{searchedForInfo.q}</span>
+                            </d:atom.badge>
+                        </li>
+                    </f:for>
+                </ul>
+                <f:if condition="{sp:sampleSearches()}">
+                    <details class="lab-search-samples">
+                        <summary><f:translate key="LLL:EXT:site_package/Resources/Private/Language/searchsamples.xlf:note"/></summary>
+                        <p><f:translate key="LLL:EXT:site_package/Resources/Private/Language/searchsamples.xlf:howTo"/> <code>RECORD_SEARCHES = true</code> <f:translate key="LLL:EXT:site_package/Resources/Private/Language/searchsamples.xlf:where"/> <code>site_package/Classes/Search/SearchStatisticsPolicy.php</code></p>
+                    </details>
+                </f:if>
+            </section>
+        </f:if>
+    </s:frequentlySearched>
+</f:section>
+
+</html>

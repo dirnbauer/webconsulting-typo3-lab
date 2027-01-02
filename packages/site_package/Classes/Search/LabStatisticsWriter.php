@@ -23,6 +23,9 @@ final class LabStatisticsWriter extends StatisticsWriterProcessor
 
     public function process(SearchResultSet $resultSet): SearchResultSet
     {
+        if (!SearchStatisticsPolicy::records()) {
+            return $resultSet;
+        }
         $configuration = $resultSet->getUsedSearchRequest()?->getContextTypoScriptConfiguration();
         $request = $this->getServerRequest();
         if ($configuration?->getSearchFrequentSearches() !== true

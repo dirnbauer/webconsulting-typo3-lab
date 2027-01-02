@@ -455,20 +455,16 @@
         },
         "tier": "recommended",
         "removesData": true,
-        "type": "TYPO3\\CMS\\Scheduler\\Task\\TableGarbageCollectionTask",
+        "type": "sitepackage:search-statistics:prune",
         "when": {
-            "extension": "solr"
+            "extension": "site_package"
         },
         "cron": "20 3 * * *",
-        "parameters": {
-            "selected_tables": "tx_solr_statistics",
-            "number_of_days": 30
-        },
         "why": {
-            "en": "Search terms, translation logs and downloads are only useful for recent reports.",
-            "de": "Suchbegriffe, Übersetzungsprotokolle und Downloads braucht man nur für aktuelle Auswertungen.",
-            "zh": "搜索词、翻译日志和下载记录只对近期分析有用。",
-            "hu": "A keresőszavak, fordítási naplók és letöltések csak a friss kimutatásokhoz kellenek."
+            "en": "Recorded searches are deleted after 30 days. While recording is off, only the sample entries stay.",
+            "de": "Aufgezeichnete Suchen werden nach 30 Tagen gelöscht. Solange die Aufzeichnung aus ist, bleiben nur die Beispieleinträge.",
+            "zh": "记录的搜索在 30 天后删除。记录功能关闭期间，只保留示例条目。",
+            "hu": "A rögzített keresések 30 nap után törlődnek. Amíg a rögzítés ki van kapcsolva, csak a mintabejegyzések maradnak meg."
         }
     },
     "prune-tx_autotranslate_log": {

@@ -49,7 +49,7 @@ services:
     class: Webconsulting\SitePackage\Search\LabConnectionManager
     public: true
 
-  # Records each term once a day per address range, and no probes.
+  # Records searches only when switched on, each term once a day per address range.
   ApacheSolrForTypo3\Solr\Domain\Search\Statistics\StatisticsWriterProcessor:
     class: Webconsulting\SitePackage\Search\LabStatisticsWriter
 

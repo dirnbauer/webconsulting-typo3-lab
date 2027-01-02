@@ -6,6 +6,7 @@ namespace Webconsulting\SitePackage\Tests\Unit\Search;
 
 use PHPUnit\Framework\TestCase;
 use TYPO3\CMS\Core\Http\ServerRequest;
+use Webconsulting\SitePackage\Search\SampleSearches;
 use Webconsulting\SitePackage\Search\SearchStatisticsPolicy;
 
 final class SearchStatisticsPolicyTest extends TestCase
@@ -41,6 +42,22 @@ final class SearchStatisticsPolicyTest extends TestCase
             $row(9, ['time' => $start + 86500]),
         ];
         self::assertSame([1, 3, 6, 7, 9], SearchStatisticsPolicy::surplus($rows, [20 => true], $now));
+    }
+
+    public function testThereAreOneHundredSampleEntries(): void
+    {
+        $total = 0;
+        foreach (SampleSearches::catalogue() as $site => $languages) {
+            self::assertFileExists(dirname(__DIR__, 5) . "/config/sites/$site/config.yaml");
+            foreach ($languages as $entries) {
+                self::assertLessThanOrEqual(8, count($entries));
+                foreach ($entries as $entry) {
+                    self::assertGreaterThan(0, $entry['results']);
+                    $total += $entry['count'];
+                }
+            }
+        }
+        self::assertSame(100, $total);
     }
 
     public function testSideSearchesRecordNothing(): void

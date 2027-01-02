@@ -7,14 +7,18 @@ All notable changes to Webconsulting TYPO3 Lab are documented in this file.
 ### Search statistics stay small — 2027-01-02
 
 - `tx_solr_statistics` had grown to 539 MB on production, mostly through
-  automated requests. Searches on pages without a list of frequent searches
-  (skills, addresses, events, jobs) are no longer recorded. Elsewhere the same
-  term counts once in 24 hours per address range, and internal probes and
-  requests with DNT or Global Privacy Control are skipped.
+  automated requests. Visitor searches are no longer recorded for now. The
+  list of frequent searches stays visible and shows 100 sample entries from
+  `Resources/Private/Data/Search/frequent-searches.json`, spread over all
+  sites and languages with a search. A small note below the list on the
+  Desiderio site says how to switch recording on.
+- With `SearchStatisticsPolicy::RECORD_SEARCHES = true`, real searches replace
+  the samples. The same term then counts once in 24 hours per address range,
+  and side searches, internal probes and requests with DNT are skipped.
 - Run `sitepackage:search-statistics:setup` once after the update. It previews
   the cleanup; `--execute` (on production with `--allow-production`) creates
-  the daily Scheduler task that deletes entries after 30 days, removes surplus
-  entries and rebuilds the table. Then run `sitepackage:seed-developer-tools`
+  the daily Scheduler task `sitepackage:search-statistics:prune`, cleans up
+  and rebuilds the table. Then run `sitepackage:seed-developer-tools`
   and translate `/developers/scheduler-and-settings`.
 - The Friendly Captcha test mode setting is gone from the Desiderio site. It
   only produced a warning in the production log.

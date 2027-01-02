@@ -584,3 +584,14 @@ body[data-lab-level] .desiderio-blog--classic:has(.desiderio-blog-list__content 
         & .desiderio-blog-classic__sidebar { grid-column: 2; grid-row: 2; }
     }
 }
+
+/* Note below the frequent searches while they are sample entries. */
+.lab-search-samples {
+    margin-block-start: 0.25rem;
+    font-size: 0.6875rem;
+    line-height: 1.45;
+    color: var(--muted-foreground);
+    & summary { cursor: pointer; width: fit-content; }
+    & p { margin: 0.25rem 0 0; }
+    & code { font-size: inherit; overflow-wrap: anywhere; }
+}
