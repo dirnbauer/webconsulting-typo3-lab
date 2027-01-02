@@ -58,6 +58,10 @@ for (const prefix of LANGUAGES) {
         const main = page.locator("main");
         await expect(main).toContainText("gpt-oss-120b");
         await expect(main).toContainText("181–188");
+        await expect(main).toContainText("203–215");
+        await expect(main).toContainText("DeepSeek V4.1 Flash 1214");
+        await expect(main).toContainText("Qwen4 35B-A3B");
+        await expect(main).not.toContainText(/Qwen3|GLM[ -]5|Bienenelfe|gpt-oss-20b|Mistral|Kolibri/i);
         for (const anchor of ["speed", "setup"]) {
           await expect(main.locator("#" + anchor)).toHaveCount(1);
         }

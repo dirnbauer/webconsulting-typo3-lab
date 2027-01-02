@@ -69,10 +69,10 @@ OpenAI-compatible API. Prices, limits, quantisation and speed are on
 
    | Provider | Endpoint URL | Example model ID |
    | --- | --- | --- |
-   | Hetzner | `https://inference.hetzner.com/v1` | `Aleph-Alpha/Bienenelfe-1` |
+   | Hetzner | `https://inference.hetzner.com/v1` | `Qwen/Qwen4-35B-A3B` |
    | mittwald | `https://llm.aihosting.mittwald.de/v1` | `gpt-oss-120b` |
    | IONOS | `https://openai.inference.de-txl.ionos.com/v1` | `openai/gpt-oss-120b` |
-   | STACKIT | `https://api.openai-compat.model-serving.eu01.onstackit.cloud/v1` | `Qwen/Qwen3.8-27B` |
+   | STACKIT | `https://api.openai-compat.model-serving.eu01.onstackit.cloud/v1` | `openai/gpt-oss-120b` |
    | T-Systems | `https://llm-server.ai.t-systems.net/v1` | `gpt-oss-120b` |
 
 3. Store the key in nr-vault. The command reads it from standard input only:
@@ -93,9 +93,8 @@ For another model of the same provider, repeat step 4. Any other service with
 - `cost_input` and `cost_output` are cents per million tokens, and nr-llm labels
   them USD. Convert euro prices first. There is no field for cached input.
 - nr-llm sends `max_completion_tokens`. In a local test with nr-llm 0.55.6,
-  Hetzner returned its model list and respected this limit. Bienenelfe 1,
-  Qwen4 35B and GLM-5.3 Flash exhausted 50 tokens before writing any visible
-  text. All three answered with a budget of 4,000. If you see
+  Hetzner returned its model list and respected this limit. Qwen4 35B
+  exhausted 50 tokens before writing any visible text. It answered with a budget of 4,000. If you see
   `OutputBudgetExhaustedException`, check the configuration and the caller's
   own limit. The temporary records and key were removed after the test.
 
@@ -109,11 +108,10 @@ Throughput uses `(completion_tokens - 1) / (last_chunk_s - first_chunk_s)`.
 Report the median and range of five runs per model. The separate TYPO3
 configuration checks above used a shorter German prompt.
 
-Keep these quantised deployments separate from comparisons at original
-precision. [Qwen publishes Qwen3.8 27B in BF16](https://huggingface.co/Qwen/Qwen3.8-27B).
-[STACKIT lists 16 bits](https://docs.stackit.cloud/products/data-and-ai/ai-model-serving/basics/available-shared-models/).
-Confirm that the provider uses the original weights before treating it as
-a baseline. The mittwald Qwen3.8 model uses NVFP4.
+Only the Qwen4 35B-A3B rows are relevant to the current guide.
+Hetzner serves FP8, mittwald serves NVFP4 and T-Systems lists FP8.
+[Qwen publishes BF16](https://huggingface.co/Qwen/Qwen4-35B-A3B).
+Do not use these results as a comparison at original precision.
 
 #### Reproducing the mittwald timings
 
@@ -131,6 +129,13 @@ first non-blank answer text and 185 tokens/s including reasoning (181–188).
 does not specify the weight format. The [original release](https://huggingface.co/openai/gpt-oss-120b)
 already uses MXFP4 for expert weights. This run cannot establish a comparison
 at identical precision across providers.
+
+At 09:04–09:05 CET the [DeepSeek V4.1 Flash 1214 runs](mittwald-deepseek-2027-01-02.csv)
+used the same task and five fresh request IDs. Median latency was 226 ms for
+the first chunk and 3,867 ms for visible text, with 207 tokens/s (203–215).
+The API IDs are `DeepSeek-V4.1-Flash-1214` on mittwald and `DeepSeek-V4.1-Flash`
+on T-Systems. The latter documents version 1214. Neither service confirms the
+weight format in the cited model description.
 
 The page content is `developer-tools/75-german-providers.yaml`. When prices
 change, update the tables, the monthly example and the reading dates together,
