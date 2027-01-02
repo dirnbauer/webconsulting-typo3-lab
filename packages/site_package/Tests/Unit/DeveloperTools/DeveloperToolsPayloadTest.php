@@ -98,7 +98,7 @@ final class DeveloperToolsPayloadTest extends TestCase
         $core = ['hero', 'stats', 'benchmarks', 'section', 'code', 'text', 'text', 'text', 'callout'];
         $count = 0;
         foreach (self::section()->pages() as $page) {
-            if (($page['parent'] ?? '') !== 'localmodels' || str_ends_with($page['slug'], '/hardware')) {
+            if (($page['parent'] ?? '') !== 'localmodels' || in_array($page['key'], ['hardware', 'germanproviders'], true)) {
                 continue;
             }
             ++$count;
@@ -127,6 +127,18 @@ final class DeveloperToolsPayloadTest extends TestCase
         );
     }
 
+    public function testLocalModelsCanBeSeededUnderDevelopersIndependently(): void
+    {
+        $section = DeveloperToolsPayload::localModels();
+        self::assertSame([], $section->problems(null, DeveloperToolsPayload::LOCAL_MODELS_SLUG));
+        self::assertSame([
+            'root' => ['localmodels'],
+            'localmodels' => self::section()->pageOrder()['localmodels'],
+        ], $section->pageOrder());
+        self::assertContains('germanproviders', $section->pageOrder()['localmodels']);
+        self::assertSame(self::ROOT, $section->payload(self::ROOT)['records'][0]['pid']);
+    }
+
     public function testTheSectionHasItsPagesBelowOneOverview(): void
     {
         $pages = array_values(array_filter(self::records(), static fn (array $record): bool => $record['table'] === 'pages'));
@@ -146,13 +158,14 @@ final class DeveloperToolsPayloadTest extends TestCase
             '/developers/local-models/mistral-5-flash',
             '/developers/local-models/mistral-5-nano',
             '/developers/local-models/hardware',
+            '/developers/local-models/german-providers',
         ], array_map(static fn (array $page): string => $page['set']['slug'], $pages));
         self::assertSame(self::ROOT, $pages[0]['pid'], 'the overview sits below the site root');
         foreach (array_slice($pages, 1) as $page) {
             self::assertStringStartsWith('@NEW_devtools_page_', (string)$page['pid']);
             self::assertSame(0, $page['set']['nav_hide'], 'every page is in the menu');
         }
-        self::assertSame(['root' => ['overview'], 'overview' => ['scheduler', 'scheduleradvisor', 'openidea', 't3code', 'claudeworkflows', 'factories', 'localmodels'], 'factories' => ['devin'], 'localmodels' => ['inkling', 'qwen', 'deepseek', 'mistralflash', 'mistralnano', 'hardware']], self::section()->pageOrder());
+        self::assertSame(['root' => ['overview'], 'overview' => ['scheduler', 'scheduleradvisor', 'openidea', 't3code', 'claudeworkflows', 'factories', 'localmodels'], 'factories' => ['devin'], 'localmodels' => ['inkling', 'qwen', 'deepseek', 'mistralflash', 'mistralnano', 'hardware', 'germanproviders']], self::section()->pageOrder());
     }
 
     public function testPagesComeFirstAndEveryReferenceNamesAnEarlierRecord(): void
@@ -277,7 +290,7 @@ final class DeveloperToolsPayloadTest extends TestCase
             foreach ($entries[1] as $entry) {
                 self::assertLessThanOrEqual(1, substr_count($entry, 'read on'), $record['key'] . ': ' . $entry);
                 if (str_contains($entry, 'href=') || str_contains($entry, 'read on')) {
-                    self::assertMatchesRegularExpression('#, read on (?:[56]|15|18|25) December 2026$#', $entry, $record['key']);
+                    self::assertMatchesRegularExpression('#, read on (?:[56]|15|18|25|30) December 2026$#', $entry, $record['key']);
                 }
             }
             preg_match_all('/href="([^"]+)"/', $html, $links);

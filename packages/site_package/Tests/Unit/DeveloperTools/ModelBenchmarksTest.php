@@ -18,7 +18,7 @@ final class ModelBenchmarksTest extends TestCase
         $pages = DeveloperToolsPayload::fromDirectory()->pages();
         $expected = [];
         foreach ($pages as $page) {
-            $guide = $page['parent'] === 'localmodels' && $page['key'] !== 'hardware';
+            $guide = $page['parent'] === 'localmodels' && !in_array($page['key'], ['hardware', 'germanproviders'], true);
             if ($guide) {
                 $expected[] = basename($page['slug']);
             }

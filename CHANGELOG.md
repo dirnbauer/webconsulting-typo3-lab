@@ -4,6 +4,14 @@ All notable changes to Webconsulting TYPO3 Lab are documented in this file.
 
 ## Unreleased
 
+### German LLM providers for TYPO3 — 2027-01-02
+
+- The local models overview links to a comparison of five German APIs in English,
+  German, Chinese and Hungarian. It includes prices, quantisation, separate
+  Hetzner and mittwald measurements and setup instructions for nr-llm.
+- Run `sitepackage:seed-developer-tools --local-models` and translate the local
+  models overview and the new provider page with `sitepackage:content:translate`.
+
 ### Search engines skip the invented conferences — 2027-01-01
 
 - Google Search Console listed a sample conference as a real event and reported

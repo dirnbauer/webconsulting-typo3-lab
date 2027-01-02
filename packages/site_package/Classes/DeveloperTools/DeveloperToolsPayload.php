@@ -59,6 +59,7 @@ final class DeveloperToolsPayload
 
     public const DEBUGGING_SLUG = '/developers/debugging-with-ai';
     public const HOSTING_SLUG = '/developers/hosting-with-coolify';
+    public const LOCAL_MODELS_SLUG = '/developers/local-models';
     public const SECTION_SLUG = '/developers';
     public const IMAGE_DIRECTORY = 'EXT:site_package/Resources/Public/Images/DeveloperTools/';
     public const IMAGE_FOLDER = '1:/user_upload/developer-tools/';
@@ -71,6 +72,12 @@ final class DeveloperToolsPayload
     ];
     /** A source read on another day names it on the item: `read: '2026-12-06'`. `read: none` is our own record, which has no reading date. */
     public const SOURCES_DATES = [
+        '2026-12-30' => [
+            'en' => 'read on 30 December 2026',
+            'de' => 'gelesen am 30. Dezember 2026',
+            'zh' => '2026 年 12 月 30 日查阅',
+            'hu' => 'olvasva: 2026. december 30.',
+        ],
         '2026-12-25' => [
             'en' => 'read on 25 December 2026',
             'de' => 'gelesen am 25. Dezember 2026',
@@ -183,6 +190,21 @@ final class DeveloperToolsPayload
     public static function practice(): self
     {
         return self::fromDirectory(dirname(self::directory()) . '/practice');
+    }
+
+    public static function localModels(): self
+    {
+        $pages = [];
+        foreach (self::fromDirectory()->pages() as $page) {
+            if ($page['slug'] === self::LOCAL_MODELS_SLUG) {
+                $page['parent'] = 'root';
+            } elseif (!str_starts_with($page['slug'], self::LOCAL_MODELS_SLUG . '/')) {
+                continue;
+            }
+            $pages[] = $page;
+        }
+
+        return new self($pages);
     }
 
     public static function hosting(): self

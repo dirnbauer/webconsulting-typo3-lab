@@ -16,6 +16,7 @@ const PAGES = [
   "/developers/local-models/mistral-5-flash/",
   "/developers/local-models/mistral-5-nano/",
   "/developers/local-models/hardware/",
+  "/developers/local-models/german-providers/",
 ];
 const LANGUAGES = ["", "/de", "/zh", "/hu"];
 
@@ -50,7 +51,18 @@ for (const prefix of LANGUAGES) {
       await expect(page.locator("main")).toContainText(/Sources|Quellen|来源|Források/);
 
       await page.waitForLoadState("load");
-      if (path.startsWith("/developers/local-models/") && !path.endsWith("/hardware/")) {
+      if (path === "/developers/local-models/") {
+        await expect(page.locator('main a[href="' + prefix + path + 'german-providers/"]').first()).toBeVisible();
+      }
+      if (path === "/developers/local-models/german-providers/") {
+        const main = page.locator("main");
+        await expect(main).toContainText("gpt-oss-120b");
+        await expect(main).toContainText("181–188");
+        for (const anchor of ["speed", "setup"]) {
+          await expect(main.locator("#" + anchor)).toHaveCount(1);
+        }
+      }
+      if (path.startsWith("/developers/local-models/") && !/\/(hardware|german-providers)\/$/.test(path)) {
         if (path !== "/developers/local-models/") {
           const main = page.locator("main");
           await expect(main.locator(".stats__grid").first().locator(".stats__item")).toHaveCount(3);
