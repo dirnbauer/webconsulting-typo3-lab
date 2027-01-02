@@ -449,50 +449,50 @@ blocks:
       zh: 对比全部五家
       hu: Mind az öt összevetése
     text:
-      en: "<p>Input, output and cached prices, quantisation, limits, speed and the setup in TYPO3.</p>"
-      de: "<p>Preise für Eingabe, Ausgabe und Cache, Quantisierung, Limits, Tempo und Einrichtung in TYPO3.</p>"
-      zh: "<p>输入、输出和缓存价格，量化方式、限制、速度，以及在 TYPO3 中的设置。</p>"
-      hu: "<p>Bemeneti, kimeneti és gyorsítótáras árak, kvantálás, korlátok, sebesség és beállítás a TYPO3-ban.</p>"
+      en: "<p>Compare DeepSeek V4.1 Flash 1214, Qwen4 35B-A3B and GLM 5.3 Flash. Check availability, prices and speed, then connect a model to TYPO3.</p>"
+      de: "<p>Vergleichen Sie Verfügbarkeit, Preise und Tempo von DeepSeek V4.1 Flash 1214, Qwen4 35B-A3B und GLM 5.3 Flash. Die Anleitung zeigt die Einrichtung in TYPO3.</p>"
+      zh: "<p>比较 DeepSeek V4.1 Flash 1214、Qwen4 35B-A3B 和 GLM 5.3 Flash 的可用性、价格与速度，并了解如何接入 TYPO3。</p>"
+      hu: "<p>Hasonlítsa össze a DeepSeek V4.1 Flash 1214, a Qwen4 35B-A3B és a GLM 5.3 Flash elérhetőségét, árát és sebességét. Az útmutató a TYPO3 beállításait is bemutatja.</p>"
   - icon: server
     link: https://www.hetzner.com/ai/inference-api/
     title: Hetzner Inference API
     text:
-      en: "<p>Pay per token without a base fee. Qwen4 35B costs €0.055 per million input tokens. Servers are in Germany and Finland.</p>"
-      de: "<p>Abrechnung pro Token ohne Grundgebühr. Qwen4 35B kostet 0,055 € pro Million Eingabe-Tokens. Die Server stehen in Deutschland und Finnland.</p>"
-      zh: "<p>按 token 计费，无基本费。Qwen4 35B 每百万输入 token €0.055。服务器位于德国和芬兰。</p>"
-      hu: "<p>Tokenenkénti díj, alapdíj nélkül. A Qwen4 35B egymillió bemeneti tokenje 0,055 €. A szerverek Németországban és Finnországban vannak.</p>"
+      en: "<p>One million input tokens cost €0.055 for Qwen4 and €0.10 for GLM 5.3 Flash. There is no base fee.</p>"
+      de: "<p>Eine Million Eingabe-Tokens kostet bei Qwen4 0,055 € und bei GLM 5.3 Flash 0,10 €. Es gibt keine Grundgebühr.</p>"
+      zh: "<p>每百万输入 token，Qwen4 收费 €0.055，GLM 5.3 Flash 收费 €0.10。无基本费。</p>"
+      hu: "<p>Egymillió bemeneti token a Qwen4 esetében 0,055 €, a GLM 5.3 Flash esetében 0,10 €. Nincs alapdíj.</p>"
   - icon: database
     link: https://www.mittwald.de/mstudio/ai-hosting
     title: mittwald AI Hosting
     text:
-      en: "<p>Fixed monthly packages from €9 for 5 million tokens, with a 10-day free trial. Servers are in Germany.</p>"
-      de: "<p>Feste Monatspakete ab 9 € für 5 Millionen Tokens, 10 Tage kostenlos testen. Die Server stehen in Deutschland.</p>"
-      zh: "<p>固定月度套餐，€9 起，含 500 万 token，可免费试用 10 天。服务器位于德国。</p>"
-      hu: "<p>Fix havi csomagok 9 €-tól 5 millió tokennel, 10 napos ingyenes próbával. A szerverek Németországban vannak.</p>"
+      en: "<p>DeepSeek and Qwen4 are in testing. Monthly packages start at €9 for 5 million tokens, with a 10-day free trial.</p>"
+      de: "<p>DeepSeek und Qwen4 sind in der Testphase. Monatspakete ab 9 € für 5 Millionen Tokens, 10 Tage kostenlos testen.</p>"
+      zh: "<p>DeepSeek 和 Qwen4 均处于测试阶段。月套餐 €9 起，含 500 万 token，可免费试用 10 天。</p>"
+      hu: "<p>A DeepSeek és a Qwen4 tesztelés alatt áll. A havi csomagok 9 €-tól indulnak 5 millió tokenért, 10 napos ingyenes próbaidővel.</p>"
   - icon: users
     link: https://cloud.ionos.de/managed/ai-model-hub
     title: IONOS AI Model Hub
     text:
-      en: "<p>Pay per token, for business customers. gpt-oss-120b costs €0.15 for input and €0.65 for output. Servers are in Germany.</p>"
-      de: "<p>Abrechnung pro Token, für Geschäftskunden. gpt-oss-120b kostet 0,15 € für Eingabe und 0,65 € für Ausgabe. Die Server stehen in Deutschland.</p>"
-      zh: "<p>按 token 计费，面向企业客户。gpt-oss-120b 输入 €0.15，输出 €0.65。服务器位于德国。</p>"
-      hu: "<p>Tokenenkénti díj, üzleti ügyfeleknek. A gpt-oss-120b bemenete 0,15 €, kimenete 0,65 €. A szerverek Németországban vannak.</p>"
+      en: "<p>The public AI Model Hub catalogue lists none of the three models.</p>"
+      de: "<p>Im öffentlichen Katalog des AI Model Hub ist keines der drei Modelle gelistet.</p>"
+      zh: "<p>AI Model Hub 的公开目录中没有这三个模型。</p>"
+      hu: "<p>Az AI Model Hub nyilvános kínálatában a három modell egyike sem szerepel.</p>"
   - icon: shield-check
     link: https://stackit.com/en/products/data-ai/stackit-ai-model-serving
     title: STACKIT AI Model Serving
     text:
-      en: "<p>STACKIT runs gpt-oss-120b in Germany. A million tokens cost €0.45 for input and €0.65 for output.</p>"
-      de: "<p>STACKIT betreibt gpt-oss-120b in Deutschland. Eine Million Tokens kostet 0,45 € für die Eingabe und 0,65 € für die Ausgabe.</p>"
-      zh: "<p>STACKIT 在德国运行 gpt-oss-120b。每百万 token 的输入价格为 €0.45，输出价格为 €0.65。</p>"
-      hu: "<p>A STACKIT Németországban futtatja a gpt-oss-120b-t. Egymillió bemeneti token 0,45 €, ugyanennyi kimeneti token 0,65 €.</p>"
+      en: "<p>None of the three models appears in the shared model catalogue.</p>"
+      de: "<p>Im Katalog für gemeinsam genutzte Modelle ist keines der drei Modelle gelistet.</p>"
+      zh: "<p>共享模型目录中没有这三个模型。</p>"
+      hu: "<p>A megosztott modellek katalógusában a három modell egyike sem szerepel.</p>"
   - icon: key-round
     link: https://docs.llmhub.t-systems.net/plans/
     title: T-Systems AI Foundation Services
     text:
-      en: "<p>For large contracts, with a minimum of €1,000 a month. Check the cache rate for each model. Servers are in Germany.</p>"
-      de: "<p>Für große Verträge, mit mindestens 1.000 € im Monat. Prüfen Sie den Cache-Preis des jeweiligen Modells. Die Server stehen in Deutschland.</p>"
-      zh: "<p>面向大型合同，每月最低消费 €1,000。请核对各模型的缓存价格。服务器位于德国。</p>"
-      hu: "<p>Nagy szerződésekhez, havi legalább 1000 €-val. Ellenőrizze a gyorsítótár díját modellenként. A szerverek Németországban vannak.</p>"
+      en: "<p>DeepSeek and Qwen4 are available. The monthly minimum is €1,000. Check the cache rate for each model.</p>"
+      de: "<p>DeepSeek und Qwen4 sind verfügbar. Der Mindestumsatz beträgt 1.000 € im Monat. Prüfen Sie den Cache-Preis des jeweiligen Modells.</p>"
+      zh: "<p>提供 DeepSeek 和 Qwen4。每月最低消费 €1,000。请核对各模型的缓存价格。</p>"
+      hu: "<p>A DeepSeek és a Qwen4 elérhető. A havi minimum 1000 €. Ellenőrizze a gyorsítótár díját modellenként.</p>"
 - id: connect-intro
   type: section
   anchor: connect

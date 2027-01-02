@@ -56,12 +56,21 @@ for (const prefix of LANGUAGES) {
       }
       if (path === "/developers/local-models/german-providers/") {
         const main = page.locator("main");
-        await expect(main).toContainText("gpt-oss-120b");
-        await expect(main).toContainText("181–188");
+        await expect(main).toContainText("GLM 5.3 Flash");
+        await expect(main).toContainText("78–114");
         await expect(main).toContainText("203–215");
         await expect(main).toContainText("DeepSeek V4.1 Flash 1214");
         await expect(main).toContainText("Qwen4 35B-A3B");
-        await expect(main).not.toContainText(/Qwen3|GLM[ -]5|Bienenelfe|gpt-oss-20b|Mistral|Kolibri/i);
+        await expect(main).not.toContainText(/Qwen3|GLM[ -]5\.3(?![ -]Flash)|Bienenelfe|gpt-oss|Mistral|Kolibri/i);
+        const catalogue = main.locator("table").filter({ hasText: "GLM 5.3 Flash" }).filter({ hasText: "NVFP4" });
+        const missing = { "": "Not listed", "/de": "Nicht gelistet", "/zh": "未列出", "/hu": "Nem szerepel" }[prefix];
+        const unknown = { "": "Not disclosed", "/de": "Keine Angabe", "/zh": "未说明", "/hu": "Nincs adat" }[prefix];
+        await expect(catalogue.getByRole("rowheader")).toHaveText(["DeepSeek V4.1 Flash 1214", "Qwen4 35B-A3B", "GLM 5.3 Flash"]);
+        await expect(catalogue.getByRole("cell")).toHaveText([
+          missing, unknown, missing, missing, unknown,
+          "FP8", "NVFP4", missing, missing, "FP8",
+          "NVFP4", missing, missing, missing, missing,
+        ]);
         for (const anchor of ["speed", "setup"]) {
           await expect(main.locator("#" + anchor)).toHaveCount(1);
         }
