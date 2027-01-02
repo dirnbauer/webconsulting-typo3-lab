@@ -450,6 +450,13 @@ Re-Indexing" task of the Astryx site is disabled on purpose: it empties that
 site's page index until the next queue run, and the queue worker already picks up
 changes every two hours.
 
+`sitepackage:search-statistics:setup` previews the cleanup of
+`tx_solr_statistics`. Run it once with `--execute --allow-production` as
+`www-data` in the active web container. It creates the daily Scheduler task
+(03:20, entries older than 30 days), deletes the entries the filter in
+`packages/site_package/Classes/Search/` would not have recorded and rebuilds
+the table online.
+
 The previous web keeps serving whilst the next web and workers warm private
 caches. Sessions, uploads and Fileadmin stay shared. Database page caches are
 keyed by revision. The controller checks six real pages internally and through

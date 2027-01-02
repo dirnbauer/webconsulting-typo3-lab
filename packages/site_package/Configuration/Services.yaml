@@ -49,6 +49,10 @@ services:
     class: Webconsulting\SitePackage\Search\LabConnectionManager
     public: true
 
+  # Records each term once a day per address range, and no probes.
+  ApacheSolrForTypo3\Solr\Domain\Search\Statistics\StatisticsWriterProcessor:
+    class: Webconsulting\SitePackage\Search\LabStatisticsWriter
+
   Webconsulting\SitePackage\Features\Newsletter\WizardProof:
     decorates: Webconsulting\WebconNewsletter\Transport\SingleTestMail
     arguments:

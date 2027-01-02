@@ -54,6 +54,11 @@ final class AdvisorTest extends TestCase
         }
     }
 
+    public function testSearchStatisticsAreKeptForThirtyDays(): void
+    {
+        self::assertSame(30, $this->catalog()['prune-tx_solr_statistics']['parameters']['number_of_days']);
+    }
+
     public function testInstalledExtensionAndSiteLanguageAreBothRequired(): void
     {
         $when = $this->catalog()['autotranslate:batch:run']['when'];

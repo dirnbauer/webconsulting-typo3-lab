@@ -462,7 +462,7 @@
         "cron": "20 3 * * *",
         "parameters": {
             "selected_tables": "tx_solr_statistics",
-            "number_of_days": 180
+            "number_of_days": 30
         },
         "why": {
             "en": "Search terms, translation logs and downloads are only useful for recent reports.",

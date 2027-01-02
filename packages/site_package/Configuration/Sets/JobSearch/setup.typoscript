@@ -11,6 +11,8 @@ plugin.tx_solr.suggest {
 # Here the type is fixed, so the visitor need not select it to unlock job facets.
 lib.jobSearch.facets < plugin.tx_solr.search.faceting.facets
 lib.jobSearch.sorts < plugin.tx_solr.search.sorting.options
+# No frequent searches on this page, so nothing is recorded.
+plugin.tx_solr.statistics = 0
 plugin.tx_solr.search {
   initializeWithEmptyQuery = 1
   showResultsOfInitialEmptyQuery = 1

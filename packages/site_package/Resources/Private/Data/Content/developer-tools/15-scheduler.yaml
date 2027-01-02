@@ -576,10 +576,10 @@ blocks:
       de: Täglich · 20 3 * * *
       zh: 每天 · 20 3 * * *
       hu: Naponta · 20 3 * * *
-    - en: 'tx_solr_statistics, tx_autotranslate_log, tx_securedownloads_domain_model_log: 180 days each'
-      de: 'tx_solr_statistics, tx_autotranslate_log, tx_securedownloads_domain_model_log: je 180 Tage'
-      zh: tx_solr_statistics、tx_autotranslate_log、tx_securedownloads_domain_model_log：各 180 天
-      hu: 'tx_solr_statistics, tx_autotranslate_log, tx_securedownloads_domain_model_log: egyenként 180 nap'
+    - en: 'tx_solr_statistics 30 days, tx_autotranslate_log and tx_securedownloads_domain_model_log 180 days each'
+      de: 'tx_solr_statistics 30 Tage, tx_autotranslate_log und tx_securedownloads_domain_model_log je 180 Tage'
+      zh: tx_solr_statistics 30 天，tx_autotranslate_log、tx_securedownloads_domain_model_log 各 180 天
+      hu: 'tx_solr_statistics 30 nap, tx_autotranslate_log és tx_securedownloads_domain_model_log egyenként 180 nap'
   - - Table garbage collection
     - en: Every API visitor leaves entries that nobody needs later.
       de: Jeder API-Zugriff hinterlässt Einträge, die später niemand braucht.
