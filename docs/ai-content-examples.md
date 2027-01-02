@@ -69,11 +69,11 @@ OpenAI-compatible API. Prices, limits, quantisation and speed are on
 
    | Provider | Endpoint URL | Example model ID |
    | --- | --- | --- |
-   | Hetzner | `https://inference.hetzner.com/v1` | `Qwen/Qwen4-35B-A3B` |
-   | mittwald | `https://llm.aihosting.mittwald.de/v1` | `gpt-oss-120b` |
-   | IONOS | `https://openai.inference.de-txl.ionos.com/v1` | `openai/gpt-oss-120b` |
-   | STACKIT | `https://api.openai-compat.model-serving.eu01.onstackit.cloud/v1` | `openai/gpt-oss-120b` |
-   | T-Systems | `https://llm-server.ai.t-systems.net/v1` | `gpt-oss-120b` |
+   | Hetzner | `https://inference.hetzner.com/v1` | `zai-org/GLM-5.3-Flash` |
+   | mittwald | `https://llm.aihosting.mittwald.de/v1` | `DeepSeek-V4.1-Flash-1214` |
+   | IONOS | `https://openai.inference.de-txl.ionos.com/v1` | None of the three listed |
+   | STACKIT | `https://api.openai-compat.model-serving.eu01.onstackit.cloud/v1` | None of the three listed |
+   | T-Systems | `https://llm-server.ai.t-systems.net/v1` | `DeepSeek-V4.1-Flash` |
 
 3. Store the key in nr-vault. The command reads it from standard input only:
 
@@ -108,30 +108,24 @@ Throughput uses `(completion_tokens - 1) / (last_chunk_s - first_chunk_s)`.
 Report the median and range of five runs per model. The separate TYPO3
 configuration checks above used a shorter German prompt.
 
-Only the Qwen4 35B-A3B rows are relevant to the current guide.
-Hetzner serves FP8, mittwald serves NVFP4 and T-Systems lists FP8.
+The comparison uses only `Qwen/Qwen4-35B-A3B` and `zai-org/GLM-5.3-Flash`
+from this CSV. At Hetzner, GLM 5.3 Flash reached 94 tokens/s (78–114)
+with a median of 204 ms to the first chunk. We did not record time to visible
+text for either model. [Z.ai releases GLM 5.3 Flash in FP8](https://huggingface.co/zai-org/GLM-5.3-Flash).
+[Hetzner serves NVFP4](https://docs.hetzner.com/ai/inference-api/models/models-and-licences/).
+
+For Qwen4, Hetzner serves FP8, mittwald serves NVFP4 and T-Systems lists FP8.
 [Qwen publishes BF16](https://huggingface.co/Qwen/Qwen4-35B-A3B).
 Do not use these results as a comparison at original precision.
 
 #### Reproducing the mittwald timings
 
-On 2 January 2027, nr-llm 0.55.6 listed 16 models on mittwald. With a budget
-of 4,000 output tokens, `gpt-oss-120b` finished a German answer in 503 tokens.
-The temporary TYPO3 vault entry was removed after the connection check.
-
-For the [five streaming requests](mittwald-speed-2027-01-02.csv) at 08:22 CET
-we passed a different request ID as the third argument to `llm-speed.php`.
-Use fresh IDs for a new test. Repeating the second ID in a separate control
-returned identical text at 8,527 tokens/s. We excluded this possible replay.
-The medians were 170 ms to the first reasoning or text chunk, 409 ms to the
-first non-blank answer text and 185 tokens/s including reasoning (181–188).
-[mittwald's model page](https://developer.mittwald.de/de/docs/v2/platform/aihosting/models/gpt-oss-120b/)
-does not specify the weight format. The [original release](https://huggingface.co/openai/gpt-oss-120b)
-already uses MXFP4 for expert weights. This run cannot establish a comparison
-at identical precision across providers.
+On 2 January 2027, nr-llm 0.55.6 listed 16 models on mittwald.
+We removed the temporary TYPO3 vault entry after the connection check.
 
 At 09:04–09:05 CET the [DeepSeek V4.1 Flash 1214 runs](mittwald-deepseek-2027-01-02.csv)
-used the same task and five fresh request IDs. Median latency was 226 ms for
+used the same task and five fresh request IDs. Pass a new ID as the third
+argument to `llm-speed.php` for each request. Median latency was 226 ms for
 the first chunk and 3,867 ms for visible text, with 207 tokens/s (203–215).
 The API IDs are `DeepSeek-V4.1-Flash-1214` on mittwald and `DeepSeek-V4.1-Flash`
 on T-Systems. The latter documents version 1214. Neither service confirms the
