@@ -52,6 +52,7 @@ final class SeedDeveloperToolsCommand extends Command
     protected function configure(): void
     {
         $this->addOption('hosting', null, InputOption::VALUE_NONE, 'Publish only the hosting guide below /developers.')
+            ->addOption('local-models', null, InputOption::VALUE_NONE, 'Publish only the local models overview and its guides below /developers.')
             ->addOption('architecture', null, InputOption::VALUE_NONE, 'Publish the shadcn/ui architecture comparison below /desiderio.')
             ->addOption('feature', null, InputOption::VALUE_REQUIRED, 'Publish one extension topic (a folder name in Content/features), or "all".')
             ->addOption('practice', null, InputOption::VALUE_NONE, 'Add the practice guides and their links to /resources.')
@@ -89,11 +90,12 @@ final class SeedDeveloperToolsCommand extends Command
         $diagrams = (bool)$input->getOption('diagram-cards');
         $practice = (bool)$input->getOption('practice');
         $hosting = (bool)$input->getOption('hosting');
+        $localModels = (bool)$input->getOption('local-models');
         $architecture = (bool)$input->getOption('architecture');
         $debugging = (bool)$input->getOption('debugging');
         $styleguide = (bool)$input->getOption('styleguide');
         $predictions = (bool)$input->getOption('predictions');
-        if (count(array_filter([$openings, $diagrams, $practice, $hosting, $architecture, $debugging, $predictions, $styleguide, $feature !== ''])) > 1) {
+        if (count(array_filter([$openings, $diagrams, $practice, $hosting, $localModels, $architecture, $debugging, $predictions, $styleguide, $feature !== ''])) > 1) {
             $io->error('Select one resource at a time.');
             return Command::INVALID;
         }
@@ -110,6 +112,7 @@ final class SeedDeveloperToolsCommand extends Command
             $predictions => [DeveloperToolsPayload::predictions(), DeveloperToolsPayload::PREDICTIONS_SLUG],
             $debugging => [DeveloperToolsPayload::debugging(), DeveloperToolsPayload::DEBUGGING_SLUG],
             $practice => [DeveloperToolsPayload::practice(), '/resources'],
+            $localModels => [DeveloperToolsPayload::localModels(), DeveloperToolsPayload::LOCAL_MODELS_SLUG],
             $hosting => [DeveloperToolsPayload::hosting(), DeveloperToolsPayload::HOSTING_SLUG],
             default => [DeveloperToolsPayload::fromDirectory(), DeveloperToolsPayload::SECTION_SLUG],
         };

@@ -56,6 +56,86 @@ and Chat Completions for plain text and JSON. The lab uses the standard adapter.
 See [GPT-6.2 Sol](https://developers.openai.com/api/docs/models/gpt-6.2-sol)
 for the model limits and token prices used by the setup command.
 
+### Connect a German or other hosted provider
+
+Hetzner, mittwald, IONOS, STACKIT and T-Systems offer open models behind an
+OpenAI-compatible API. Prices, limits, quantisation and speed are on
+`/developers/local-models/german-providers`. The lab ships without provider keys.
+
+1. In **AI > Setup > Providers**, create a provider with the adapter
+   **Custom (OpenAI-compatible)**. Set the trust zone to
+   **External service, EU jurisdiction**.
+2. Enter the endpoint URL, including `/v1`:
+
+   | Provider | Endpoint URL | Example model ID |
+   | --- | --- | --- |
+   | Hetzner | `https://inference.hetzner.com/v1` | `Aleph-Alpha/Bienenelfe-1` |
+   | mittwald | `https://llm.aihosting.mittwald.de/v1` | `gpt-oss-120b` |
+   | IONOS | `https://openai.inference.de-txl.ionos.com/v1` | `openai/gpt-oss-120b` |
+   | STACKIT | `https://api.openai-compat.model-serving.eu01.onstackit.cloud/v1` | `Qwen/Qwen3.8-27B` |
+   | T-Systems | `https://llm-server.ai.t-systems.net/v1` | `gpt-oss-120b` |
+
+3. Store the key in nr-vault. The command reads it from standard input only:
+
+   ```bash
+   read -rs LLM_API_KEY
+   # Replace hetzner with the identifier of your provider record.
+   printf '%s' "$LLM_API_KEY" | vendor/bin/typo3 nrllm:provider:set-key hetzner
+   unset LLM_API_KEY
+   ```
+
+4. Run **Test Connection**, add the model with its context length, then create a
+   configuration and run **Test Configuration**.
+
+For another model of the same provider, repeat step 4. Any other service with
+`/v1/chat/completions` works the same way.
+
+- `cost_input` and `cost_output` are cents per million tokens, and nr-llm labels
+  them USD. Convert euro prices first. There is no field for cached input.
+- nr-llm sends `max_completion_tokens`. In a local test with nr-llm 0.55.6,
+  Hetzner returned its model list and respected this limit. Bienenelfe 1,
+  Qwen4 35B and GLM-5.3 Flash exhausted 50 tokens before writing any visible
+  text. All three answered with a budget of 4,000. If you see
+  `OutputBudgetExhaustedException`, check the configuration and the caller's
+  own limit. The temporary records and key were removed after the test.
+
+#### Reproducing the Hetzner timings
+
+The [20 streaming requests](hetzner-speed-2026-12-30.csv) ran sequentially
+from 12:25 to 12:36 CET on 30 December 2026. Use the PHP script on the page
+with the model IDs in the CSV, in order, and the same prompt and defaults.
+The first non-empty reasoning or content chunk counts towards latency.
+Throughput uses `(completion_tokens - 1) / (last_chunk_s - first_chunk_s)`.
+Report the median and range of five runs per model. The separate TYPO3
+configuration checks above used a shorter German prompt.
+
+Keep these quantised deployments separate from comparisons at original
+precision. [Qwen publishes Qwen3.8 27B in BF16](https://huggingface.co/Qwen/Qwen3.8-27B).
+[STACKIT lists 16 bits](https://docs.stackit.cloud/products/data-and-ai/ai-model-serving/basics/available-shared-models/).
+Confirm that the provider uses the original weights before treating it as
+a baseline. The mittwald Qwen3.8 model uses NVFP4.
+
+#### Reproducing the mittwald timings
+
+On 2 January 2027, nr-llm 0.55.6 listed 16 models on mittwald. With a budget
+of 4,000 output tokens, `gpt-oss-120b` finished a German answer in 503 tokens.
+The temporary TYPO3 vault entry was removed after the connection check.
+
+For the [five streaming requests](mittwald-speed-2027-01-02.csv) at 08:22 CET
+we passed a different request ID as the third argument to `llm-speed.php`.
+Use fresh IDs for a new test. Repeating the second ID in a separate control
+returned identical text at 8,527 tokens/s. We excluded this possible replay.
+The medians were 170 ms to the first reasoning or text chunk, 409 ms to the
+first non-blank answer text and 185 tokens/s including reasoning (181–188).
+[mittwald's model page](https://developer.mittwald.de/de/docs/v2/platform/aihosting/models/gpt-oss-120b/)
+does not specify the weight format. The [original release](https://huggingface.co/openai/gpt-oss-120b)
+already uses MXFP4 for expert weights. This run cannot establish a comparison
+at identical precision across providers.
+
+The page content is `developer-tools/75-german-providers.yaml`. When prices
+change, update the tables, the monthly example and the reading dates together,
+then follow [Seeding](content/seeding.md).
+
 ## TYPO3 settings
 
 ### nr-llm
