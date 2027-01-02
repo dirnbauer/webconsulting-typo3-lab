@@ -4,6 +4,25 @@ All notable changes to Webconsulting TYPO3 Lab are documented in this file.
 
 ## Unreleased
 
+### Search statistics stay small — 2027-01-02
+
+- `tx_solr_statistics` had grown to 539 MB on production, mostly through
+  automated requests. Searches on pages without a list of frequent searches
+  (skills, addresses, events, jobs) are no longer recorded. Elsewhere the same
+  term counts once in 24 hours per address range, and internal probes and
+  requests with DNT or Global Privacy Control are skipped.
+- The list now shows up to ten terms. It starts from 100 selected entries in
+  `Resources/Private/Data/Search/frequent-searches.json`, spread over all
+  sites and languages with a search.
+- Run `sitepackage:search-statistics:setup` once after the update. It previews
+  the cleanup; `--execute` (on production with `--allow-production`) replaces
+  the old entries with the starter entries, rebuilds the table and creates the
+  daily Scheduler task `sitepackage:search-statistics:prune`, which deletes
+  recorded searches after 30 days. Then run `sitepackage:seed-developer-tools`
+  and translate `/developers/scheduler-and-settings`.
+- The Friendly Captcha test mode setting is gone from the Desiderio site. It
+  only produced a warning in the production log.
+
 ### German LLM providers for TYPO3 — 2027-01-02
 
 - The local models overview links to a comparison of five German APIs in English,

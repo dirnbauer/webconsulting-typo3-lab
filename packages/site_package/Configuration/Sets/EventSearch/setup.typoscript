@@ -10,6 +10,8 @@ plugin.tx_solr.suggest {
 # These facets normally require selecting Events in the site-wide type facet.
 lib.eventSearch.facets < plugin.tx_solr.search.faceting.facets
 lib.eventSearch.sorts < plugin.tx_solr.search.sorting.options
+# No frequent searches on this page, so nothing is recorded.
+plugin.tx_solr.statistics = 0
 plugin.tx_solr.search {
   initializeWithEmptyQuery = 1
   showResultsOfInitialEmptyQuery = 1

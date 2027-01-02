@@ -54,6 +54,11 @@ final class AdvisorTest extends TestCase
         }
     }
 
+    public function testSearchStatisticsUseTheCleanupThatKeepsSampleEntries(): void
+    {
+        self::assertSame('sitepackage:search-statistics:prune', $this->catalog()['prune-tx_solr_statistics']['type']);
+    }
+
     public function testInstalledExtensionAndSiteLanguageAreBothRequired(): void
     {
         $when = $this->catalog()['autotranslate:batch:run']['when'];
